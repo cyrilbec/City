@@ -6,7 +6,7 @@ Lancé sans interface (voir docs/UNREAL.md) :
 
 Réglages par variables d'environnement (aucun argument n'est transmis à -script) :
     VC_EXPORT   dossier de l'export Blender          (défaut : out/vieux_carre/unreal)
-    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, interieur (défaut : materiaux,meshes,niveau,balade,foule,oiseaux,interieur)
+    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, tissus, interieur (défaut : materiaux,meshes,niveau,balade,foule,oiseaux,tissus,interieur)
     VC_FORCE    1 : réimporter même ce qui existe déjà (défaut : on saute les maillages déjà importés)
     VC_LOT      taille des lots d'import FBX (défaut 40)
     VC_LIMITE   n'importer que les N premiers modules (essais)
@@ -45,7 +45,7 @@ ENV = os.environ
 PROJET = Path(unreal.Paths.project_dir())                     # .../unreal/VieuxCarre/
 RACINE = PROJET.parent.parent                                 # E:/Cities/CityGame
 EXPORT = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal")
-ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,foule,oiseaux,interieur").split(",") if e]
+ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,foule,oiseaux,tissus,interieur").split(",") if e]
 FORCE = ENV.get("VC_FORCE") == "1"
 LOT = int(ENV.get("VC_LOT") or 40)
 LIMITE = int(ENV.get("VC_LIMITE") or 0)
@@ -176,6 +176,11 @@ def affecte_materiaux(mesh, corr, par_slot):
             mesh.set_material(i, mi)
         else:
             manque.append(slot)
+    try:                                                      # drapeaux, stores, parasols... : instances de M_Tissu (mouvement au vent), voir tissus.py
+        import tissus
+        tissus.applique(mesh)
+    except Exception as e:
+        log("tissus :", str(e)[:100])
     return manque
 
 
@@ -922,6 +927,11 @@ def main():
         import oiseaux
         oiseaux.main()
         sauve_etape("oiseaux")
+    if "tissus" in etapes:                                 # drapeaux, fanions, stores, parasols, nappes, portants : mouvement au vent (matériau M_Tissu), voir tissus.py
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import tissus
+        tissus.main()
+        sauve_etape("tissus")
     if "interieur" in etapes:                              # intérieur de la cathédrale (export --interieur-seul) : voir interieur.py et docs/UNREAL.md
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import interieur

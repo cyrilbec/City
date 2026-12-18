@@ -291,7 +291,7 @@ Drapeaux, fanions, stores, parasols, nappes et portants bougent au vent, par dé
 
 | Module (copies) | Emplacement | Instance | Mouvement |
 |---|---|---|---|
-| `flag_*` (413 : drapeaux sur hampe, cathédrale comprise) | `clothc` | `MI_TissuDrapeau` | la toile pend de la hampe et gonfle côté vent (rotation autour de la hampe jusqu'à 0,85 rad), ondes qui partent de l'attache et grandissent avec la distance, frisure du bord libre ; l'attache (distance à la hampe, calculée d'après la géométrie de `printed_flag`) ne bouge pas |
+| `flag_*` (413 : drapeaux sur hampe, cathédrale comprise) | `clothc` | `MI_TissuDrapeau` | la toile pend de la hampe et gonfle côté vent (rotation autour de la hampe jusqu'à 0,7 rad), ondes qui partent de l'attache et grandissent avec la distance, frisure du bord libre ; l'attache (distance à la hampe, calculée d'après la géométrie de `printed_flag`) ne bouge pas |
 | `pennant` (892 : fanions de carnaval sur les garde-corps) | `cloth` | `MI_TissuFanion` | balancement autour du bord haut, uniquement vers l'extérieur (jamais dans le garde-corps), dérive latérale, ondulation |
 | `store` (110 : stores de toile des boutiques) | `clothc`, `canvas` | `MI_TissuStoreToile`, `MI_TissuStoreCanvas` | frémissement de la toile tendue (normale à la pente), lambrequin qui bat |
 | `parasol` (43) | `canvas` | `MI_TissuParasol` | le bord des pans frémit, le lambrequin se balance ; le mât et les baleines (`alloy`) restent fixes |
@@ -302,8 +302,9 @@ Drapeaux, fanions, stores, parasols, nappes et portants bougent au vent, par dé
 - **Normales** : recalculées dans le pixel par différences finies sur la même fonction de décalage (`n' = n - sum n_k grad D_k`, normale du matériau en espace du monde, tournée vers l'oeil) : la lumière suit les plis.
 - **Rattachement aux maillages** : `tissus.applique(mesh)` remplace, dans les seuls maillages du tableau `TISSUS`, l'instance de l'emplacement (`MI_clothc`, `MI_cloth`, `MI_canvas` restent pour tous les autres modules : `clothc` sert à 69 modules). Il est appelé par `importer.affecte_materiaux` : un réimport du maillage ou la réaffectation après un changement de correspondance ne le défait pas ; l'étape `materiaux` ne touche pas aux assets `MI_Tissu*`.
 - Pour ajouter un tissu : écrire son corps HLSL dans `CORPS` (masque d'attache en repère local en cm, +Y vers l'extérieur du mur), l'ajouter à `macro_disp` (ordre des types), à `EMPLOIS` et à `TISSUS`. Les maillages tissus restent Nanite (décalage des sommets Nanite) ; `max_world_position_offset_displacement` = 160 cm.
+- Reste : le vent est le même partout (pas d'abri derrière les bâtiments) ; pas de Chaos Cloth ; les enseignes pendues et les lanternes ne se balancent pas encore (même méthode).
 - Rien de plus pour : le linge étendu (aucun module n'en a), les rideaux extérieurs, les guirlandes de tissu (les guirlandes de carnaval sont du feuillage et des perles), les toiles des peintres (`toiles0..3` : le tableau est un autre matériau).
-- Vérification en jeu : `unreal/scripts/jeu_tissus.py` (deux verrous ; paires d'images à 0,3 s d'écart) : captures dans `out/vieux_carre/unreal/captures/tissus/`.
+- Vérification en jeu : `unreal/scripts/jeu_tissus.py` (deux verrous ; paires d'images à 0,3 s d'écart) : captures dans `out/vieux_carre/unreal/captures/tissus/`. Vérifié (rue Royale et place Jackson) : drapeaux, fanions, stores, parasol, nappe et portant changent d'une image à l'autre, rien ne se détache de son attache ni ne traverse un mur ; la première version des drapeaux tordait la toile par vent fort (ondes de 15 cm ramenées à 9 cm).
 
 ## Intérieur de la cathédrale (`unreal/scripts/interieur.py`)
 
