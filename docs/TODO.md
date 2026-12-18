@@ -17,7 +17,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 | 0 | Dépôt git, `.gitignore` des fichiers générés | fait (`1e09e19`) | `.gitignore` | |
 | 1 | **Déplacement façon Red Dead Redemption 2** (priorité) : inertie, pas/trot/course/sprint, virages en arc, départs et arrêts, pieds sur les marches et les pentes, caméra à l'épaule, balancement de la marche | en cours | `BP_Promeneur`, étape `balade`/`graphisme`, nouveau `deplacement.py` | |
 | 2 | Mule : texture de poil, pattes qui marchent | fait (`f13dcdb`, captures `mule_*.png` regardées) | `foule.py`, `blender/vehicles.py`, matériau de la mule | |
-| 3 | Soleil à travers les vitraux | en cours | `interieur.py`, `jeu_interieur.py` | |
+| 3 | Soleil à travers les vitraux, **et fenêtres des galeries (1er étage) à ajouter à l'intérieur** (photo de l'utilisateur : l'extérieur les a, `cathedral.py` 7,9–10,4 m ; la coque non) | en cours | `interieur.py`, `jeu_interieur.py`, `vitraux.py`, coque `build_coque.py` + `plan_modelisation.json` | |
 | 4 | Eau de la fontaine du square Jackson | en cours | nouveau `fontaine.py` | |
 | 5 | Collisions avec les objets et les humains | en cours | nouveau `collisions.py`, `AVEC_COLLISION` d'`importer.py` | |
 | 6 | Héros MetaHuman original à la place du mannequin (connexion Epic et téléchargements acceptés par l'utilisateur ; c'est lui qui se connecte) | à faire | `BP_Promeneur`, `/Game/MetaHumans` | 1 |
