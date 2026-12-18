@@ -202,5 +202,30 @@
     "page": "https://commons.wikimedia.org/wiki/File%3ASaint_Louis_Cathedral%2C_New_Orleans%2C_November_2025_-_17.jpg",
     "license": "CC BY 4.0",
     "artist": "Roller Coaster Philosophy"
+  },
+  {
+    "file": "vitraux/2.2-St.-Louis-Cathedral-019.jpg",
+    "origin": "fournie par l'utilisateur, source non précisée",
+    "use": "vitraux des bas-côtés : modele/vitraux_photos.py redresse le verre et écrit modele/textures/vitrail_p<k>[m]_lat.png"
+  },
+  {
+    "file": "vitraux/IMG_1165.webp",
+    "origin": "fournie par l'utilisateur, source non précisée",
+    "use": "vitraux des bas-côtés : modele/vitraux_photos.py redresse le verre et écrit modele/textures/vitrail_p<k>[m]_lat.png"
+  },
+  {
+    "file": "vitraux/IMG_7601.JPG",
+    "origin": "fournie par l'utilisateur, source non précisée",
+    "use": "vitraux des bas-côtés : modele/vitraux_photos.py redresse le verre et écrit modele/textures/vitrail_p<k>[m]_lat.png"
+  },
+  {
+    "file": "vitraux/images (1).jpg",
+    "origin": "fournie par l'utilisateur, source non précisée",
+    "use": "vitraux des bas-côtés : modele/vitraux_photos.py redresse le verre et écrit modele/textures/vitrail_p<k>[m]_lat.png"
+  },
+  {
+    "file": "vitraux/images.jpg",
+    "origin": "fournie par l'utilisateur, source non précisée",
+    "use": "vitraux des bas-côtés : modele/vitraux_photos.py redresse le verre et écrit modele/textures/vitrail_p<k>[m]_lat.png"
   }
 ]

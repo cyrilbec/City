@@ -244,21 +244,6 @@
   "maitre": "M_Vitrine",
   "slot": "M_verre_bleu"
  },
- "M_vitrail_1": {
-  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_1.MI_Int_M_vitrail_1",
-  "maitre": "M_Vitrail",
-  "slot": "M_vitrail_1"
- },
- "M_vitrail_2": {
-  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_2.MI_Int_M_vitrail_2",
-  "maitre": "M_Vitrail",
-  "slot": "M_vitrail_2"
- },
- "M_vitrail_3": {
-  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_3.MI_Int_M_vitrail_3",
-  "maitre": "M_Vitrail",
-  "slot": "M_vitrail_3"
- },
  "M_vitrail_bleu_1": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_1.MI_Int_M_vitrail_bleu_1",
   "maitre": "M_Vitrail",
@@ -273,6 +258,66 @@
   "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_3.MI_Int_M_vitrail_bleu_3",
   "maitre": "M_Vitrail",
   "slot": "M_vitrail_bleu_3"
+ },
+ "M_vitrail_galerie_1": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_galerie_1.MI_Int_M_vitrail_galerie_1",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_galerie_1"
+ },
+ "M_vitrail_galerie_2": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_galerie_2.MI_Int_M_vitrail_galerie_2",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_galerie_2"
+ },
+ "M_vitrail_p1_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p1_lat.MI_Int_M_vitrail_p1_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p1_lat"
+ },
+ "M_vitrail_p1m_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p1m_lat.MI_Int_M_vitrail_p1m_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p1m_lat"
+ },
+ "M_vitrail_p2_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p2_lat.MI_Int_M_vitrail_p2_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p2_lat"
+ },
+ "M_vitrail_p2m_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p2m_lat.MI_Int_M_vitrail_p2m_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p2m_lat"
+ },
+ "M_vitrail_p3_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p3_lat.MI_Int_M_vitrail_p3_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p3_lat"
+ },
+ "M_vitrail_p3m_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p3m_lat.MI_Int_M_vitrail_p3m_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p3m_lat"
+ },
+ "M_vitrail_p4_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p4_lat.MI_Int_M_vitrail_p4_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p4_lat"
+ },
+ "M_vitrail_p4m_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p4m_lat.MI_Int_M_vitrail_p4m_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p4m_lat"
+ },
+ "M_vitrail_p5_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p5_lat.MI_Int_M_vitrail_p5_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p5_lat"
+ },
+ "M_vitrail_p5m_lat": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_p5m_lat.MI_Int_M_vitrail_p5m_lat",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_p5m_lat"
  },
  "M_vitre_claire": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_vitre_claire.MI_Int_M_vitre_claire",

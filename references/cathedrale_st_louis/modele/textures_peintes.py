@@ -742,6 +742,40 @@ def _vitrail_brut(largeur, hauteur, graine, px_m):
     return img
 
 
+def vitrail_galerie(largeur, hauteur, graine, px_m=300, ss=2):
+    """Fenetre de galerie (1er etage) : verre clair jaune pale, bordure bleue et or, losanges de plomb avec quelques verres rubis et bleu pale."""
+    return _reduire(_vitrail_galerie_brut(largeur, hauteur, graine, px_m * ss), ss)
+
+
+def _vitrail_galerie_brut(largeur, hauteur, graine, px_m):
+    rng = np.random.default_rng(graine)
+    W, H, X, Z = _grille_xz(largeur, hauteur, px_m)
+    img = np.ones((H, W, 4), np.float32)
+    e_ = px_m / 110.0
+    n1 = fbm(H, W, 14 * e_, rng, 3)
+    r = largeur / 2
+    zc = hauteur - r
+    peindre(img, np.ones((H, W), bool), palette(n1, [(0.93, 0.88, 0.62), (0.97, 0.93, 0.74), (0.99, 0.98, 0.88)]))
+    u, v = (X + Z) / 0.26, (X - Z) / 0.26                                       # losanges
+    cell = (np.floor(u).astype(np.int32) * 7 + np.floor(v).astype(np.int32) * 13) % 11
+    peindre(img, cell == 0, (0.82, 0.12, 0.10))
+    peindre(img, cell == 5, (0.50, 0.68, 0.95))
+    peindre(img, cell == 8, (0.95, 0.70, 0.25))
+    b = 0.15
+    dist = np.where(Z > zc, r - np.sqrt(X ** 2 + (Z - zc) ** 2), np.minimum(r - np.abs(X), Z))
+    bordure = dist < b
+    damier = (np.floor(np.arctan2(Z - zc, X) / 0.28) + np.floor(Z / 0.2) * (Z <= zc)) % 2 == 0
+    damier = np.where(Z > zc, damier, (np.floor(Z / 0.22) % 2) == 0)
+    peindre(img, bordure & damier, (0.12, 0.25, 0.75))
+    peindre(img, bordure & ~damier, (0.92, 0.66, 0.20))
+    plomb = (np.abs(np.mod(u, 1) - 0.5) > 0.47) | (np.abs(np.mod(v, 1) - 0.5) > 0.47)
+    plomb = np.where(bordure, (np.abs(dist - b) < 0.012) | (dist < 0.012) | (np.abs(np.mod(np.where(Z > zc, np.arctan2(Z - zc, X) / 0.28, Z / 0.22), 1) - 0.5) > 0.47), plomb)
+    plomb |= np.abs(np.mod(Z, 0.85) - 0.425) > 0.41                              # barlotieres horizontales
+    img[plomb, :3] = 0.03
+    img[..., 3] = np.where(plomb, 0.0, 1.0)
+    return img
+
+
 def vitrail_bleu(largeur, hauteur, graine, px_m=400, ss=2):
     """Petit vitrail du sanctuaire (400 px/m, sur-echantillonne x2)."""
     return _reduire(_vitrail_bleu_brut(largeur, hauteur, graine, px_m * ss), ss)

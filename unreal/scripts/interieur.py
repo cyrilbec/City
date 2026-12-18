@@ -3,7 +3,9 @@
 Étape `interieur` de importer.py (jouée après `foule` et `oiseaux`, rejouable) ; seule :
     VC_ETAPES=interieur  ou  UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/interieur.py -nullrhi -unattended
 Entrée : out/vieux_carre/unreal_interieur/ (blender/export_unreal.py ... --interieur-seul : quatre FBX réunis, lampes, vues, matériaux).
-Sous-étapes VC_INT=materiaux,meshes,placer (défaut : les trois ; VC_FORCE=1 réimporte les maillages et refait les textures).
+Sous-étapes VC_INT=materiaux,meshes,placer,vitraux (défaut : les quatre ; VC_FORCE=1 réimporte les maillages et refait les textures) ;
+`vitraux` seul (matériaux de fonction de lumière + projecteurs du soleil à travers les vitraux, voir vitraux.py) recrée les lumières sans refaire le reste.
+VC_INT_FORCE=interieur_structure,... réimporte seulement ces maillages.
 Réglages : VC_INTERIEUR (dossier d'export), VC_LUM_INT (intensité des lampes, 6), VC_EXPO_INT (exposition de la nef, 9,0), VC_VITRAUX (éclat des vitraux, 2,2).
 
 Ce que ça fait :
@@ -30,8 +32,9 @@ ENV = os.environ
 PROJET = Path(unreal.Paths.project_dir())
 RACINE = PROJET.parent.parent
 EXPORT = Path(ENV.get("VC_INTERIEUR") or RACINE / "out" / "vieux_carre" / "unreal_interieur")
-SOUS = [e for e in (ENV.get("VC_INT") or "materiaux,meshes,placer").split(",") if e]
+SOUS = [e for e in (ENV.get("VC_INT") or "materiaux,meshes,placer,vitraux").split(",") if e]
 FORCE = ENV.get("VC_FORCE") == "1"
+MESHES_FORCE = {m for m in (ENV.get("VC_INT_FORCE") or "").split(",") if m}      # réimporte seulement ces maillages (ex. interieur_structure), sans refaire les statues (2 M de triangles)
 JEU = "/Game/Ville"
 DOSSIER = f"{JEU}/Interieur"
 MAT = f"{JEU}/Materiaux"
@@ -135,7 +138,8 @@ def table_interieur():
     T["M_fresque_orgue"] = ("photo", dict(C="fresque_orgue.png", Rugosite=0.8))
     T["M_drapeaux"] = ("photo", dict(C="drapeaux_atlas.png", Rugosite=0.85))
     T["M_tableau_bvm"] = ("photo", dict(C="tableau_bvm.png", Rugosite=0.6))
-    for k in ("vitrail_1", "vitrail_2", "vitrail_3", "vitrail_bleu_1", "vitrail_bleu_2", "vitrail_bleu_3"):
+    # vitraux : 5 photos de l'utilisateur redressées (modele/vitraux_photos.py), normales ou en miroir, pour les bas-côtés (`lat`), + verre pâle des galeries et 3 petits vitraux bleus
+    for k in ["vitrail_bleu_1", "vitrail_bleu_2", "vitrail_bleu_3"] + ["vitrail_galerie_1", "vitrail_galerie_2"] + [f"vitrail_p{n}{m}_lat" for n in range(1, 6) for m in ("", "m")]:
         T["M_" + k] = ("vitrail", dict(C=k + ".png"))
     return T
 
@@ -200,6 +204,13 @@ def etape_materiaux(man):
     (PROJET / "Data").mkdir(exist_ok=True)
     (PROJET / "Data" / "correspondance_interieur.json").write_text(json.dumps(corr, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     log("matériaux de l'intérieur :", nb, "instances")
+    try:                                                    # fonctions de lumière des projecteurs de vitraux (vitraux.py)
+        import importlib
+        import vitraux
+        importlib.reload(vitraux)
+        vitraux.etape_materiaux(mu, gm)
+    except Exception as e:
+        log("ATTENTION : fonctions de lumière des vitraux :", str(e)[:120])
 
 
 # ------------------------------------------------------------------ maillages
@@ -248,7 +259,9 @@ def etape_meshes(man):
     ui = options_fbx()
     for nom, info in man["meshes"].items():
         chemin = f"{DOSSIER}/Meshes/SM_{info['safe']}"
-        if FORCE or not EAL.does_asset_exist(chemin):
+        if FORCE or nom in MESHES_FORCE or not EAL.does_asset_exist(chemin):
+            if nom in MESHES_FORCE and EAL.does_asset_exist(chemin):       # repartir d'un maillage neuf : sinon les anciens emplacements de matériaux restent
+                log("  suppression de l'ancien", nom, EAL.delete_asset(chemin))
             t = unreal.AssetImportTask()
             t.filename = str(EXPORT / info["fbx"])
             t.destination_path = f"{DOSSIER}/Meshes"
@@ -379,8 +392,40 @@ def etape_placer(man):
         except Exception as e:
             log("hlod_layer non réglé :", str(e)[:60])
     log("lampes :", lampes(man))
+    try:
+        import importlib
+        import vitraux
+        importlib.reload(vitraux)
+        log("projecteurs de vitraux :", vitraux.lumieres(spawn))
+    except Exception as e:
+        log("ATTENTION : projecteurs de vitraux :", str(e)[:120])
     pp, c, t = volume_post(man)
     log("volume de post-traitement : centre", c, "taille (cm)", t, "; exposition", EXPO_INT)
+    les.save_current_level()
+    log("niveau enregistré")
+
+
+def etape_vitraux(man):
+    """Soleil à travers les vitraux : `M_LF_Vitrail` et ses instances, puis un projecteur par vitrail exposé (dossier Interieur/Vitraux ; voir vitraux.py)."""
+    gm, mu = _outils()
+    import importlib
+    import vitraux
+    importlib.reload(vitraux)
+    vitraux.etape_materiaux(mu, gm)
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    if not les.load_level(f"{JEU}/L_VieuxCarre"):
+        raise RuntimeError("niveau introuvable : lancer d'abord l'étape niveau de importer.py")
+    lb = unreal.WorldPartitionBlueprintLibrary
+    cibles = [d.guid for d in lb.get_actor_descs() if str(d.folder_path).startswith("Interieur/Vitraux")]
+    if cibles:
+        lb.load_actors(cibles)
+    n = 0
+    for a in EAS.get_all_level_actors():
+        if str(a.get_folder_path()).startswith("Interieur/Vitraux"):
+            EAS.destroy_actor(a)
+            n += 1
+    log("projecteurs de vitraux retirés :", n)
+    log("projecteurs de vitraux :", vitraux.lumieres(spawn))
     les.save_current_level()
     log("niveau enregistré")
 
@@ -397,6 +442,8 @@ def main():
         etape_meshes(man)
     if "placer" in SOUS:
         etape_placer(man)
+    elif "vitraux" in SOUS:
+        etape_vitraux(man)
     log("terminé")
 
 

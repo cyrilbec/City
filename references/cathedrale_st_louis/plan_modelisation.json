@@ -1021,6 +1021,103 @@
       "forme": "rectangle surmonte d'un demi-cercle (rayon = demi-largeur)"
     },
     {
+      "id": "vitraux_galeries",
+      "nom": "Fenetres des galeries (1er etage, mur exterieur)",
+      "instances": [
+        {
+          "x": -12.2,
+          "y": 8.875,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 14.625,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 20.375,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 26.125,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 31.875,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 37.625,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 43.375,
+          "z": 7.4
+        },
+        {
+          "x": -12.2,
+          "y": 49.125,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 8.875,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 14.625,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 20.375,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 26.125,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 31.875,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 37.625,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 43.375,
+          "z": 7.4
+        },
+        {
+          "x": 12.2,
+          "y": 49.125,
+          "z": 7.4
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.3,
+        "profondeur": 1.7,
+        "hauteur": 3.35
+      },
+      "rotation_deg": 0,
+      "materiau": "vitrail clair a bordure coloree, plombs en losanges",
+      "confiance": "estimé",
+      "notes": "D'apres photo de l'utilisateur (St._Louis_Cathedral,_New_Orleans_Nave.jpg) : hautes baies en plein cintre dans le mur exterieur des galeries, de chaque cote, au-dessus des vitraux des bas-cotes, une par travee (y = 8,875 + 5,75 k, k = 0 a 7, les memes axes que les vitraux lateraux ; a gauche aussi au-dessus de la chapelle BVM). Alignees sur celles de l'exterieur (blender/cathedral.py, nave(), top = (c, 1,7, 7,9, 10,4) dans le repere de la nef, origine y = z = 0,5 : base 7,4 m, naissance de l'arc 9,9 m, sommet 10,75 m). 1,7 m de large x 3,35 m, plein cintre ; verre clair jaune pale, bordure bleue et or, plombs en losanges (hypothese de decor).",
+      "base_z": 7.4,
+      "forme": "rectangle surmonte d'un demi-cercle (rayon = demi-largeur)"
+    },
+    {
       "id": "vitraux_bleus_sanctuaire",
       "nom": "Deux petits vitraux bleus en haut du mur du sanctuaire",
       "instances": [

@@ -338,6 +338,24 @@ def mat_image(nom, img, rugosite=0.7, metal=0.0):
     return mat
 
 
+def nom_vitrail_photo(v, taille):
+    """Fichier (sans extension) de la vue v (0 a 9) : photo v % 5 + 1, en miroir si v >= 5 ; taille : lat (bas-cotes) ou gal (galeries). Voir vitraux_photos.py."""
+    return f"vitrail_p{v % 5 + 1}{'m' if v >= 5 else ''}_{taille}"
+
+
+def image_photo(nom):
+    """Image d'un vitrail tire d'une photo (modele/textures/<nom>.png, ecrite par vitraux_photos.py), empaquetee."""
+    img = bpy.data.images.get(nom)
+    if img is None:
+        chemin = os.path.join(DOSSIER_TEX, nom + ".png")
+        if not os.path.exists(chemin):
+            raise FileNotFoundError(f"{chemin} : lancer modele/vitraux_photos.py")
+        img = bpy.data.images.load(chemin)
+        img.name = nom
+        img.pack()
+    return img
+
+
 def mat_vitrail(nom, img):
     """Vitrail : verre colore transparent (couleur de l'image), plombs opaques (alpha = 0)."""
     mat = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
@@ -1341,14 +1359,18 @@ def vitraux(col, el, M, T):
     vl = el["vitraux_lateraux"]
     w, h = vl["dimensions"]["profondeur"], vl["dimensions"]["hauteur"]
     z0 = vl.get("base_z", vl["instances"][0]["z"])
-    variantes = []
-    for k in range(3):
-        img = image_np(f"T_vitrail_{k + 1}", T.vitrail(w, h, 7 + k), f"vitrail_{k + 1}")
-        mat = mat_vitrail(f"M_vitrail_{k + 1}", img)
-        G = Geo((0, 0, 0))
-        G.prisme([(u, z - z0) for u, z in contour_arc(w, h, z0, 24)], -0.01, 0.01, "X")
-        variantes.append(objet_geo(col, f"COQ_vitrail_modele_{k + 1}", G, [mat], meta_de(vl),
-                                   loc=(0, 0, 0), uv=lambda x, y, z: ((y + w / 2) / w, z / h)))
+    variantes = {}
+
+    def variante_lat(v):
+        """Modele de vitrail d'une des 10 vues (5 photos de l'utilisateur, normales ou en miroir) ; créé à la demande, les autres baies en sont des copies liées."""
+        if v not in variantes:
+            nom = nom_vitrail_photo(v, "lat")
+            mat = mat_vitrail("M_" + nom, image_photo(nom))
+            G = Geo((0, 0, 0))
+            G.prisme([(u, z - z0) for u, z in contour_arc(w, h, z0, 24)], -0.01, 0.01, "X")
+            variantes[v] = objet_geo(col, f"COQ_vitrail_modele_{nom}", G, [mat], meta_de(vl, note="d'apres photos de l'utilisateur (vitraux/)"),
+                                     loc=(0, 0, 0), uv=lambda x, y, z: ((y + w / 2) / w, z / h))
+        return variantes[v]
     murs = {s: bpy.data.objects[f"COQ_mur_exterieur_{nom}"] for s, nom in ((-1, "gauche"), (1, "droit"))}
     trous = {-1: [], 1: []}
     cadre = Geo((0, 0, 0))
@@ -1362,16 +1384,17 @@ def vitraux(col, el, M, T):
         tmp.prisme([(p["y"] + u, z) for u, z in contour_arc(w, h, z0, 24)], s * (xm - 0.1), s * (xm + ep + 0.1), "X")
         trous[s].append(objet_geo(col, "TMP_baie", tmp, [M["mur"]]))
         # verre au milieu du mur ; le premier objet de chaque variante sert de modele, les autres sont des copies liees
-        src = variantes[i % 3]
+        v = (3 * i) % 10                                    # voisines toujours differentes (5 photos x miroir)
+        src = variante_lat(v)
         loc = (s * (xm + H["retrait_verre"]), p["y"], z0)
         nom = f"COQ_vitrail_{'G' if s < 0 else 'D'}_{p['y']:05.2f}"
-        if i % 3 in places:
+        if v in places:
             copie_liee(col, nom, src, loc)
         else:
             src.location = loc
             src.name = nom
-            src.data.name = f"ME_vitrail_{i % 3 + 1}"
-            places.add(i % 3)
+            src.data.name = f"ME_vitrail_{nom_vitrail_photo(v, 'lat')}"
+            places.add(v)
         # chambranle sur la face interieure : deux montants et l'arc
         r = w / 2
         zc = z0 + h - r
@@ -1389,6 +1412,61 @@ def vitraux(col, el, M, T):
         appliquer_booleen(ob, trous[s], "DIFFERENCE")
         ob["note_baies"] = "baies des vitraux lateraux percees (booleen)"
     objet_geo(col, "COQ_vitraux_chambranles", cadre, [M["balustre"]], meta_de(vl, note="chambranles : largeur hypothese"))
+
+    # fenetres des galeries (1er etage) : d'apres photo de l'utilisateur, hautes baies en plein cintre dans le mur exterieur au-dessus des
+    # vitraux des bas-cotes, une par travee et par cote (JSON `vitraux_galeries`), memes axes que l'exterieur de la ville (cathedral.nave)
+    vg = el.get("vitraux_galeries")
+    if vg:
+        wg, hg = vg["dimensions"]["profondeur"], vg["dimensions"]["hauteur"]
+        zg = vg["base_z"]
+        modeles = {}
+
+        def variante_gal(v):
+            """Verre des galeries : clair et pale, quelques losanges de couleur (photo de l'utilisateur, premier etage) ; 2 modeles en alternance."""
+            if v not in modeles:
+                k = v % 2 + 1
+                img = image_np(f"T_vitrail_galerie_{k}", T.vitrail_galerie(wg, hg, 21 + k), f"vitrail_galerie_{k}")
+                G = Geo((0, 0, 0))
+                G.prisme([(u, z - zg) for u, z in contour_arc(wg, hg, zg, 24)], -0.01, 0.01, "X")
+                modeles[v] = objet_geo(col, f"COQ_vitrail_galerie_modele_{k}", G, [mat_vitrail(f"M_vitrail_galerie_{k}", img)],
+                                       meta_de(vg), loc=(0, 0, 0), uv=lambda x, y, z: ((y + wg / 2) / wg, z / hg))
+            return modeles[v]
+        trous = {-1: [], 1: []}
+        cadre = Geo((0, 0, 0))
+        places = set()
+        r = wg / 2
+        zc = zg + hg - r
+        for i, p in enumerate(sorted(vg["instances"], key=lambda q: (q["x"], q["y"]))):
+            s = -1 if p["x"] < 0 else 1
+            xm = abs(p["x"])
+            tmp = Geo((0, 0, 0))
+            tmp.prisme([(p["y"] + u, z) for u, z in contour_arc(wg, hg, zg, 24)], s * (xm - 0.1), s * (xm + ep + 0.1), "X")
+            trous[s].append(objet_geo(col, "TMP_baie", tmp, [M["mur"]]))
+            v = i % 2                                       # deux modeles de verre pale en alternance
+            src = variante_gal(v)
+            loc = (s * (xm + H["retrait_verre"]), p["y"], zg)
+            nom = f"COQ_vitrail_galerie_{'G' if s < 0 else 'D'}_{p['y']:05.2f}"
+            if v in places:
+                copie_liee(col, nom, src, loc)
+            else:
+                src.location = loc
+                src.name = nom
+                src.data.name = f"ME_vitrail_galerie_{v + 1}"
+                places.add(v)
+            xa, xb = s * xm, s * (xm - 0.05)
+            for u in (-1, 1):
+                cadre.boite(xa, xb, p["y"] + u * r, p["y"] + u * (r + larg), zg - 0.08, zc)
+            cadre.boite(xa, xb, p["y"] - r - larg, p["y"] + r + larg, zg - 0.12, zg)
+            n = 16
+            for k in range(n):
+                a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
+                q = [(p["y"] + r * math.cos(a0), zc + r * math.sin(a0)), (p["y"] + (r + larg) * math.cos(a0), zc + (r + larg) * math.sin(a0)),
+                     (p["y"] + (r + larg) * math.cos(a1), zc + (r + larg) * math.sin(a1)), (p["y"] + r * math.cos(a1), zc + r * math.sin(a1))]
+                cadre.prisme(q, xa, xb, "X")
+        for s, ob in murs.items():
+            appliquer_booleen(ob, trous[s], "DIFFERENCE")
+            ob["note_baies_galeries"] = "baies des fenetres de galerie percees (booleen), d'apres photo de l'utilisateur"
+        objet_geo(col, "COQ_vitraux_galeries_chambranles", cadre, [M["balustre"]], meta_de(vg, note="chambranles : largeur hypothese (cadre_vitrail)"))
 
     # vitraux bleus du sanctuaire : baies dans le mur du fond, au-dessus du retable
     vb = el["vitraux_bleus_sanctuaire"]
