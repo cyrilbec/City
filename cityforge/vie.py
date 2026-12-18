@@ -192,20 +192,45 @@ def place_jackson(city, net):
         cx, cy = ox - s * D / 2, oy + c * D / 2         # centre du jardin : repère S, d = D/2
         P = lambda x, y: (cx + c * x - s * y, cy + s * x + c * y)
         z = Z0 + .05
+        # Obstacles du jardin (blender/square.py) : la fontaine (bassin de 2,7 m de rayon à l'extérieur de la margelle) sur l'axe de la cathédrale, 31,5 m
+        # devant le centre, et les bancs de l'anneau intérieur (rayon 12,6 m, profondeur 0,6 m). Les trajets restent à plus de 0,6 m de la margelle
+        # (cercle de 4,5 m de rayon d'axe, largeur 2 m : décalage latéral d'un passant de 1 m au plus) et loin des bancs (anneau intérieur à 10,8 m, largeur 1,8 m ; anneau extérieur à 29,4 m : les petits arbres sont à 27,2 m).
+        FY, R_FONT = 31.5, 4.5
         rings = []
-        for r in (11.5, 28.75):
+        for r, larg in ((10.8, 1.8), (29.4, 2.4)):
             m = 24
-            ids = [net.node(*P(r * math.cos(2 * math.pi * k / m), r * math.sin(2 * math.pi * k / m)), z) for k in range(m)]
+            ids = [net.node(*P(r * math.cos(2 * math.pi * k / m), r * math.sin(2 * math.pi * k / m)), z) for k in range(m) if not (r > 20 and k == 6)] 
+            ids.insert(6, None) if r > 20 else None
             for k in range(m):
-                net.edge(ids[k], ids[(k + 1) % m], "allee", "Jackson Square", 3.8)
+                if ids[k] is None or ids[(k + 1) % m] is None:      # nœud de l'anneau extérieur sur l'axe de la cathédrale (à 2,75 m de la margelle) : supprimé
+                    continue
+                a_, b_ = ids[k], ids[(k + 1) % m]
+                if r > 20 and k in (5, 6):                         # arcs de l'anneau extérieur qui passent sur le bassin : remplacés par le contournement
+                    continue
+                net.edge(a_, b_, "allee", "Jackson Square", larg)
             rings.append(ids)
+        circ = [net.node(*P(R_FONT * math.cos(math.radians(th)), FY + R_FONT * math.sin(math.radians(th))), z) for th in range(0, 360, 20)]
+        for k in range(len(circ)):                                  # tour du bassin
+            net.edge(circ[k], circ[(k + 1) % len(circ)], "allee", "Jackson Square", 2.0)
+        net.edge(rings[1][5], circ[17], "allee", "Jackson Square", 2.0)      # anneau extérieur -> bassin, côté sud-est (angle 75 degrés de l'anneau, 340 du bassin)
+        net.edge(rings[1][7], circ[10], "allee", "Jackson Square", 2.0)      # côté sud-ouest (105 degrés ; 200 du bassin)
         for k in range(8):                              # rayons : larges sur les axes, étroits sur les diagonales
             i = 3 * k
+            if k == 2:                                  # rayon de l'axe de la cathédrale : s'arrête avant le bassin et rejoint l'anneau extérieur de part et d'autre
+                h = net.node(*P(0, 25.5), z)
+                net.edge(rings[0][i], h, "allee", "Jackson Square", 5.2)
+                net.edge(h, rings[1][5], "allee", "Jackson Square", 2.4)
+                net.edge(h, rings[1][7], "allee", "Jackson Square", 2.4)
+                continue
             net.edge(rings[0][i], rings[1][i], "allee", "Jackson Square", 5.2 if k % 2 == 0 else 3.2)
         for k in range(0, 8, 2):                        # axes jusqu'aux grilles
             a = math.pi / 2 * k / 2
             g = net.node(*P(q * math.cos(a), q * math.sin(a)), z)
-            net.edge(rings[1][3 * k], g, "allee", "Jackson Square", 5.2)
+            if k == 2:                                  # axe de la cathédrale : la fontaine est dessus, on contourne le bassin par le nord
+                net.edge(g, circ[3], "allee", "Jackson Square", 2.0)           # angles 60 et 120 degrés du bassin
+                net.edge(g, circ[6], "allee", "Jackson Square", 2.0)
+            else:
+                net.edge(rings[1][3 * k], g, "allee", "Jackson Square", 5.2)
             x, y = net.nodes[g][:2]
             out.append(g)
             m = net.attach(x + (x - cx) / q * 14, y + (y - cy) / q * 14, Z0, "grille", 40., "Jackson Square", 4., ("trottoir", "passage"))      # trottoir voisin
