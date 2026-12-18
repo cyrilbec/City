@@ -21,7 +21,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 | 4 | Eau de la fontaine du square Jackson | fait (`d7458a4`, captures `p3_v4`, `eau_v4`, `p10_v4` regardées) ; reste : eau un peu laiteuse, stries brunes sur le bronze sous les nappes, pas de Single Layer Water (nœud de sortie refusé depuis Python) ni de Niagara (gouttes en instances), caustiques trop fortes vues de dessus ; ses lignes d'`importer.py` ne sont pas commitées | nouveau `fontaine.py` | |
 | 5 | Collisions avec les objets et les humains | en cours | nouveau `collisions.py`, `AVEC_COLLISION` d'`importer.py` | |
 | 6 | Héros MetaHuman original à la place du mannequin (connexion Epic et téléchargements acceptés par l'utilisateur ; c'est lui qui se connecte) | à faire | `BP_Promeneur`, `/Game/MetaHumans` | 1 |
-| 2b | Mule : silhouette (tête, oreilles, articulations, sabots), oreilles qui bougent, harnais qui suit l'encolure, sabots enfoncés, saut de phase à chaque tour | en cours | `blender/vehicles.py`, `mule.py` | |
+| 2b | Mule : silhouette, oreilles, harnais, sabots, saut de phase | fait (`bc7c3ac`, captures `mule4_*.png` regardées) ; reste : tête encore tubulaire (museau en trompe), harnais et bride en tiges droites, saut de phase au bouclage non testé en jeu, mules figées de la ville non relevées de 5 cm | `blender/vehicles.py`, `mule.py` | |
 | 7 | Mesure de la fluidité, optimisation si nécessaire | à faire | réglages, `graphisme.py` | tout le reste |
 
 ## Améliorations visuelles (demandées le 18/12, « tout »)
@@ -44,3 +44,4 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 - 18/12 : fenêtres faites (atlas de pièces cuit, reflets de Fresnel, nuit réussie, jour plus sombre et crédible) ; teintes à mi-chemin. Le commit `1fd69cc` a passé `materiaux_ue.py` en fins de ligne LF et emporté des lignes de la mule, de `docs/UNREAL.md` et de `tools/etat_unreal.py`.
 - 18/12 vers 18 h 15 : redémarrage du PC, huit agents interrompus ; verrous périmés retirés, agents relancés là où ils en étaient. Le retour sur les captures v1 de la fontaine avait été envoyé par erreur à l'agent des collisions : redirigé.
 - 18/12 : fontaine faite (eau translucide à rides concentriques, nappes fines, jet, gouttes). Les passants voisins apparaissent en gris uni dans ses captures (matériau des passants en cours ?) : à vérifier au rapport de l'agent des passants.
+- 18/12 : silhouette de la mule faite (corps, pattes articulées, sabots posés, oreilles animées) ; tête et harnais encore sommaires.
