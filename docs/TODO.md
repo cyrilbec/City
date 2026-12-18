@@ -15,11 +15,12 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 |---|---|---|---|---|
 | 0 | Dépôt git, `.gitignore` des fichiers générés | fait (`1e09e19`) | `.gitignore` | |
 | 1 | **Déplacement façon Red Dead Redemption 2** (priorité) : inertie, pas/trot/course/sprint, virages en arc, départs et arrêts, pieds sur les marches et les pentes, caméra à l'épaule, balancement de la marche | en cours | `BP_Promeneur`, étape `balade`/`graphisme`, nouveau `deplacement.py` | |
-| 2 | Mule : texture de poil, pattes qui marchent | en cours | `foule.py`, `blender/vehicles.py`, matériau de la mule | |
+| 2 | Mule : texture de poil, pattes qui marchent | fait (`f13dcdb`, captures `mule_*.png` regardées) | `foule.py`, `blender/vehicles.py`, matériau de la mule | |
 | 3 | Soleil à travers les vitraux | en cours | `interieur.py`, `jeu_interieur.py` | |
 | 4 | Eau de la fontaine du square Jackson | en cours | nouveau `fontaine.py` | |
 | 5 | Collisions avec les objets et les humains | en cours | nouveau `collisions.py`, `AVEC_COLLISION` d'`importer.py` | |
-| 6 | Héros MetaHuman original à la place du mannequin (connexion Epic et téléchargements acceptés par l'utilisateur ; c'est lui qui se connecte) | à faire | `BP_Promeneur`, `/Game/MetaHumans` | 1, 2 |
+| 6 | Héros MetaHuman original à la place du mannequin (connexion Epic et téléchargements acceptés par l'utilisateur ; c'est lui qui se connecte) | à faire | `BP_Promeneur`, `/Game/MetaHumans` | 1 |
+| 2b | Mule : silhouette (tête, oreilles, articulations, sabots), oreilles qui bougent, harnais qui suit l'encolure, sabots enfoncés, saut de phase à chaque tour | à faire | `blender/vehicles.py`, `mule.py` | |
 | 7 | Mesure de la fluidité, optimisation si nécessaire | à faire | réglages, `graphisme.py` | tout le reste |
 
 ## Améliorations visuelles (demandées le 18/12, « tout »)
@@ -30,10 +31,11 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 | V2 | Exposition selon le lieu (place, rue, nef) ; lampes de nuit dans tout le quartier ; ciel étoilé ; optique de `optique.py` (profondeur de champ légère, halos, grain fin) | en cours | `ciel.py`, `graphisme.py` (réglages), nouveau `optique_ue.py` | |
 | V3 | Vent dans la végétation ; relief réel (déplacement Nanite : pavés, briques, enduit) ; sol humide, flaques, caniveaux | à faire | `materiaux_ue.py`, `graphe_mat.py` | V1 |
 | V4 | Intérieur de la cathédrale : bois, marbre, enduit cuits en textures ; cierges qui scintillent | à faire | `interieur.py` | 3 |
-| V5 | Passants : peau et tissus ; musiciens, peintres, sacs de courses | à faire | `foule.py` | 2 |
-| V6 | Tissus en mouvement (drapeaux, linge, stores) | à faire | nouveau `tissus.py` | |
+| V5 | Passants : peau et tissus ; musiciens, peintres, sacs de courses | en cours | `foule.py` | 2 |
+| V6 | Tissus en mouvement (drapeaux, linge, stores) | en cours | nouveau `tissus.py` | |
 | V7 | Reconstruire les HLOD (anciens mannequins et pigeons figés visibles de loin) | à faire | `--hlod` | tout ce qui touche au niveau |
 | V8 | Textures scannées Megascans | bloqué : téléchargement à faire accepter fichier par fichier | | |
 
 ## Journal
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
+- 18/12 : mule faite (poil procédural `M_Mule`, pattes animées par la distance parcourue) ; silhouette encore sommaire -> 2b.
