@@ -27,3 +27,4 @@ __pycache__/
 /unreal/VieuxCarre/Data/etat_import.json
 *.sln
 .vs/
+/references/**/*.webp
