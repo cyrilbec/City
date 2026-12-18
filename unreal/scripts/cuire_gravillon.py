@@ -32,7 +32,7 @@ for dy in (-1, 0, 1):
         m = d < best
         best = np.where(m, d, best)
         bval = np.where(m, val[gy % CELL, gx % CELL], bval)
-c0, c1 = np.array([.23, .12, .05]), np.array([.56, .34, .165])
+c0, c1 = np.array([.22, .12, .07]), np.array([.54, .34, .22])      # bleu relevé, rouge baissé (écart avec Cycles : trop jaune, trop saturé)
 col = c0 + (c1 - c0) * bval[..., None]
 col *= (0.85 + 0.3 * np.random.default_rng(3).random((CELL, CELL))[cy % CELL, cx % CELL])[..., None]      # nuance par cellule (la variation à grande échelle est dans le matériau)
 demi = int(round(0.01 / COTE * N))                      # 1 cm de chaque côté : joint de 2 cm

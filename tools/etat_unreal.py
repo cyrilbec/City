@@ -5,7 +5,7 @@ Fichier d'état : unreal/VieuxCarre/Data/etat_import.json = ce qui est réelleme
     cases      {"<module sûr>|<i>|<j>": empreinte des copies de cette case de 128 m}   (les acteurs M_<module>__<i>_<j> du niveau)
     uniques    [noms sûrs des acteurs U_<maillage> du niveau]
     materiaux  empreinte des matériaux (description Blender + materiaux_ue.py + textures cuites)
-    etapes     {lumiere, lampes, graphisme, foule, oiseaux, interieur : empreinte de leurs entrées}
+    etapes     {lumiere, lampes, graphisme, deplacement, foule, oiseaux, tissus, collisions, fontaine, interieur : empreinte de leurs entrées}
     hlod_a_refaire   vrai tant que les HLOD ne sont pas reconstruites depuis le dernier changement du niveau
 
 Commandes (python tools/etat_unreal.py ...) :
@@ -14,7 +14,7 @@ Commandes (python tools/etat_unreal.py ...) :
     etat                                      résumé de l'état
     verifier [--ecrire F]                     écrit un plan de vérification : lancer l'importeur avec VC_PLAN=F, il écrit verification_niveau.json
     hlod-fait                                 les HLOD viennent d'être reconstruites
-    marquer ETAPE                             une étape (interieur, foule, oiseaux, lumiere, lampes, graphisme) vient d'être refaite à la main : l'enregistre comme à jour
+    marquer ETAPE                             une étape (interieur, foule, oiseaux, tissus, collisions, fontaine, lumiere, lampes, graphisme, deplacement) vient d'être refaite à la main : l'enregistre comme à jour
 """
 import argparse
 import hashlib
@@ -38,7 +38,7 @@ PIGEON_SOL = re.compile(r"^pigeon\d+$")                      # pigeons au sol : 
 OISEAU = re.compile(r"^(pigeon\d+|vol\d+|mouette\d+)$")      # modules dont dépend l'étape oiseaux
 LAMPES = ("street_lantern", "gas_lamp")                      # modules qui donnent des lampes de nuit (ciel.cree_lampes)
 RAYON_LAMPES = 99999.0                                         # toute la ville (ciel.lampes_niveau, VC_RAYON_LAMPES)
-ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "lumiere", "lampes", "foule", "oiseaux", "interieur"]
+ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur"]
 
 
 # ------------------------------------------------------------------ outils
@@ -157,9 +157,13 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
                 lamp.append((ref, mod, h_octets(a[k].tobytes())))
     res["lumiere"] = h_octets(h_fichiers(SCRIPTS / "ciel.py", export / "cameras.json"))        # ciel, soleil, post-traitement, ombres (étape lourde)
     res["lampes"] = h_octets(h_fichiers(export / "cameras.json"), lamp)                          # lampes de nuit seules (lanternes et gaz à moins de 180 m des vues)
+    res["deplacement"] = h_octets(h_fichiers(SCRIPTS / "deplacement.py"))                          # allures, inertie, caméra et animation du promeneur (Blueprints écrits par script)
     res["graphisme"] = h_octets(h_fichiers(SCRIPTS / "graphisme.py"))                              # touches, lampes et volume de nuit (Blueprints écrits par script)
     res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", ville / "vie.json", ville / "passants" / "passants.json"))
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
+    res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
+    res["collisions"] = h_octets(h_fichiers(SCRIPTS / "collisions.py"), res["foule"])          # collisions des modules solides et des Blueprints de la foule (refaites quand la foule l'est)
+    res["fontaine"] = h_octets(h_fichiers(SCRIPTS / "fontaine.py", SCRIPTS / "fontaine_blender.py"))      # eau de la fontaine du square Jackson (matériaux, chutes, gouttes)
     inte = ville / "unreal_interieur"
     fbx = [(p.name, p.stat().st_size) for p in sorted((inte / "meshes").glob("*.fbx"))] if (inte / "meshes").exists() else []
     res["interieur"] = h_octets(h_fichiers(SCRIPTS / "interieur.py", inte / "manifest.json"), fbx)
@@ -237,7 +241,7 @@ def plan(export=None, forcer=False, complet=False):
     # --- étapes qui dépendent d'autres entrées
     cibles = empreintes_etapes(export, man, inst, oiseaux, cams)
     p["cibles"]["etapes"] = cibles
-    for e in ("lumiere", "lampes", "graphisme", "foule", "oiseaux", "interieur"):
+    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur"):
         if e == "lampes" and "lumiere" in p["etapes"]:
             continue                                       # l'étape lumiere recrée aussi les lampes
         if p["complet"]:
@@ -450,7 +454,10 @@ def main():
     elif a.commande == "marquer":
         p = plan(a.export)
         e = charge_etat()
-        e["etapes"][a.arg] = p["cibles"]["etapes"][a.arg]
+        if a.arg == "materiaux":                           # l'empreinte des matériaux n'est pas dans cibles.etapes
+            e["materiaux"] = p["cibles"]["materiaux"]
+        else:
+            e["etapes"][a.arg] = p["cibles"]["etapes"][a.arg]
         ecrit_json(ETAT, e, indent=0)
 
 

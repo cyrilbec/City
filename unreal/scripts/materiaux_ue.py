@@ -27,7 +27,7 @@ from pathlib import Path
 
 import unreal
 
-from graphe_mat import ECHECS, Graphe, X
+from graphe_mat import ECHECS, SAMPLEURS, Graphe, X
 
 JEU = "/Game/Ville"
 MAT = f"{JEU}/Materiaux"
@@ -46,6 +46,7 @@ SIZE = {"painted_plaster_wall": 2, "peeling_painted_wall": 1.8, "rough_plaster_b
         "concrete_floor_worn_001": 3, "roof_slates_03": 3, "white_planks_clean": 1.8, "weathered_planks": 2,
         "jolcham_oak_bark_01": 1, "palm_tree_bark": 1.3, "leafy_grass": 2}
 
+CHAUD_FACADE = (0.96, 1.0, 1.17)   # facteur sur la couleur des enduits et des corniches : désature le jaune (mesuré sur la vue angle contre Cycles, ecarts.py)
 EM_UNITE = 2.25          # émission de Blender -> Unreal : une surface blanche au soleil (10 lux sous 45 degrés) vaut 2,25 (voir ciel.py)
 
 
@@ -96,6 +97,7 @@ def importe(fichier, dossier, nom, force=False, **reglages):
 TC = unreal.TextureCompressionSettings
 REGL_COULEUR = dict(srgb=True, compression_settings=TC.TC_DEFAULT)
 REGL_MASQUE = dict(srgb=False, compression_settings=TC.TC_MASKS)
+REGL_MASQUE_PIECES = dict(srgb=False, compression_settings=TC.TC_MASKS, mip_gen_settings=unreal.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP, filter=unreal.TextureFilter.TF_DEFAULT)
 REGL_NORMALE = dict(srgb=False, compression_settings=TC.TC_NORMALMAP, flip_green_channel=True)       # Poly Haven : normales OpenGL
 
 
@@ -123,9 +125,12 @@ def textures_de_ville():
                     "N": importe(d / "nor.jpg", TEXD, f"T_{nom}_N", **REGL_NORMALE)}
     cuit = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "aggregate"       # unreal/scripts/cuire_gravillon.py : béton lavé de Jackson Square
     if (cuit / "diff.png").exists():
-        res["gravillon"] = {"C": importe(cuit / "diff.png", TEXD, "T_gravillon_C", **REGL_COULEUR),
+        res["gravillon"] = {"C": importe(cuit / "diff.png", TEXD, "T_gravillon_C", force=True, **REGL_COULEUR),
                             "R": importe(cuit / "rough.png", TEXD, "T_gravillon_R", **REGL_MASQUE),
                             "N": importe(cuit / "nor.png", TEXD, "T_gravillon_N", **REGL_NORMALE)}
+    pieces = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "pieces" / "atlas.png"        # unreal/scripts/cuire_pieces.py : murs, sols et plafonds des pièces derrière les vitres
+    if pieces.exists():
+        res["pieces"] = {"C": importe(pieces, TEXD, "T_pieces", force=True, **REGL_MASQUE_PIECES)}
     atlas = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "toiles" / "diff.png"        # unreal/scripts/cuire_toiles.py : 4 x 4 tableaux des peintres
     if atlas.exists():
         res["toiles"] = {"C": importe(atlas, TEXD, "T_toiles_C", **REGL_COULEUR)}
@@ -256,6 +261,7 @@ def maitre_surface(tb, tm, tn):
     c = alb * couleur_de_base(g)
     c = c * (1.0 + var * (g.bruit(p * (var_ech / 100.0), 1.0, 4) * 2.0 - 1.0))
     c = patine(g, c, p, pat)
+    c = c * g.vp("Chaud", (1.0, 1.0, 1.0), "Couleur")             # correction de teinte des façades (ocres un peu verts dans Unreal : le ciel bleu éclaire l'ombre)
     chip = g.ss(seuil_eclats - 0.005, seuil_eclats + 0.005, g.bruit(p, 0.37 / 100, 6)) * eclats
     c = g.lerp(c, tc2, chip)
     wf = mouille(g, p)
@@ -487,9 +493,10 @@ BOIS = ["#4a2c1a", "#6b4426", "#2e1c12", "#8a5a34", "#3b2a1c"]
 TISSUS = ["#8c2f39", "#2f4a6a", "#5a6f4a", "#b08a4a", "#6a3a5a", "#9a9a8f", "#c9b79a", "#3b3b44"]
 LIVRES = ["#7a1f24", "#1f3a5a", "#2f5a35", "#b98a3a", "#e6dfcf", "#4a2a5a", "#c96a3a", "#23332c", "#8c8c84", "#a83a4a"]
 TABLEAUX = ["#3a5a7a", "#7a4a2a", "#6a7a4a", "#a85a3a", "#2a3a4a", "#c9b47a"]
+ACCENTS = ["#3b5a42", "#6b2a30", "#2e3f5f", "#5a3a22", "#b08a3a", "#b57a80", "#8a9a78", "#d8c58a"]
 RIDEAUX = ["#e0d6c0", "#7a2a30", "#2a3f63", "#4d6b48", "#b9944a", "#d8d4c8", "#8a4a2a", "#5a4a66"]
 STORES = ["#e6dec8", "#d9cfb4", "#c9cdbf", "#e8e4da"]
-CLES = [1, 2, 3, 4, 10, 11, 12, 13, 14, 20, 21, 24, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45, 48, 49, 50, 51, 52]
+CLES = [53, 54, 55, 56, 57, 58, 59, 1, 2, 3, 4, 10, 11, 12, 13, 14, 20, 21, 24, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45, 48, 49, 50, 51, 52]
 
 
 def _h(k):
@@ -519,14 +526,15 @@ float cov_o = max(max((t_open + t_combo) * sides, t_closed), t_cafe * (V < 0.42 
 float lvl = 0.25 + h12 * 0.72;
 float slat = lerp(t_ven, 1.0, frac(V * Hh * 24.0) > 0.2 ? 1.0 : 0.0);
 float cov_b = (t_roll + t_ven) * (V > 1.0 - lvl ? 1.0 : 0.0) * slat;
-float fold = (sin(U * W * 11.0 + h13 * 6.0) * 0.5 + 0.5) * 0.8 + 0.1;
+float fold = (sin(U * W * 24.0 + h13 * 6.0 + sin(V * 5.0 + h14 * 9.0) * 0.6) * 0.5 + 0.5) * (0.78 + 0.22 * sin(U * W * 57.0 + V * 3.0)) * 0.75 + 0.2;
 float cov_s = (t_sheer * 0.72 + t_combo * 0.62) * (0.8 + fold * 0.2);
 float A1 = max(cov_o, cov_b);
 float A = A1 + (1.0 - A1) * cov_s;
 float3 cc = RID[min(7, (int)(h13 * 8.0))];
+cc = lerp(cc, dot(cc, float3(0.3, 0.59, 0.11)).xxx, 0.3);
 float3 bc = STO[min(3, (int)(h14 * 4.0))];
 float3 colO = cov_b > 0.5 ? bc : (cov_o > 0.5 ? cc : bc);
-colO = cov_o > 0.5 ? cc * (0.75 + fold * 0.5) : colO;
+colO = cov_o > 0.5 ? cc * (0.42 + fold * 0.95) * (1.12 - V * 0.3) : colO;
 float3 sc = float3(0.82, 0.8, 0.74);
 float ws = (1.0 - A1) * cov_s / max(A, 0.001);
 float3 Cl = lerp(colO, sc, ws);
@@ -534,7 +542,7 @@ float3 Cl = lerp(colO, sc, ws);
 
 CODE_RIDEAUX = PRELUDE + BLOC_RIDEAUX + "return float4(Cl * A, A);\n"
 
-BLOC_PIECE = (_arr("MUR", MURS) + _arr("BOI", BOIS) + _arr("TIS", TISSUS) + _arr("LIV", LIVRES) + _arr("TAB", TABLEAUX) + """
+BLOC_PIECE = (_arr("ACC", ACCENTS) + _arr("MUR", MURS) + _arr("BOI", BOIS) + _arr("TIS", TISSUS) + _arr("LIV", LIVRES) + _arr("TAB", TABLEAUX) + """
 const float3 LAM[5] = {float3(1.0, 0.62, 0.27), float3(1.0, 0.5, 0.18), float3(1.0, 0.72, 0.42), float3(1.0, 0.82, 0.58), float3(1.0, 0.44, 0.14)};
 const float3 ECR[5] = {float3(0.8, 0.6, 0.9), float3(1.0, 0.75, 0.55), float3(0.75, 0.55, 1.0), float3(1.0, 0.88, 0.7), float3(0.85, 0.85, 0.7)};     // écrans : tons chauds et violets (le bleu-cyan éclairait les murs voisins par Lumen)
 const float3 LAMB[4] = {float3(0.78, 0.76, 0.69), float3(0.07, 0.025, 0.01), float3(0.028, 0.07, 0.04), float3(0.04, 0.05, 0.09)};
@@ -584,9 +592,24 @@ float tH = hit ? tN : t;
 float Fx = Px + dx * tH, Fy = dy * tH, Fz = Pz + dz * tH;
 float3 wallc = MUR[min(9, (int)(h30 * 10.0))];
 wallc = isX > 0.5 ? wallc * 0.8 : wallc;
-bool lam = h32 > 0.45 && b < 0.9;
-wallc = lam ? LAMB[min(3, (int)(h31 * 4.0))] : wallc;
-wallc = b > RH - 0.22 ? wallc * 1.18 : wallc;
+float wst = shop ? (h53 < 0.34 ? 0.0 : (h53 < 0.67 ? 5.0 : 4.0)) : min(7.0, floor(h53 * 8.0));
+float fst = shop ? 2.0 : min(3.0, floor(h54 * 4.0));
+float cst = shop ? 2.0 : min(3.0, floor(h55 * 4.0));
+bool surfP = (flo > 0.5 || cei > 0.5);
+float cellv = flo > 0.5 ? 8.0 + fst : (cei > 0.5 ? 12.0 + cst : wst);
+float2 cu = surfP ? float2(Hx, Hy) * 0.5 : float2(a0 * 0.25, 1.0 - b / max(RH, 0.5));
+float2 cf = surfP ? frac(cu) : float2(frac(cu.x), saturate(cu.y));
+cf = clamp(cf, 0.004, 0.996);
+float2 auv = (float2(fmod(cellv, 4.0), floor(cellv * 0.25)) + cf) * 0.25;
+float lodv = clamp(log2(max(1.0, (Dpx * 0.01 + t) * 0.0018 * (surfP ? 256.0 : 128.0))), 0.0, 3.5);
+float3 ts = Atl.SampleLevel(AtlSampler, auv, lodv).rgb;
+float3 acw = ACC[min(7, (int)(h57 * 8.0))];
+float3 accc = wst > 3.5 && wst < 4.5 ? float3(0.34, 0.11, 0.065) : (wst > 5.5 && wst < 6.5 ? float3(0.3, 0.12, 0.07) : ((wst > 1.5 && wst < 3.5) ? lerp(wallc, acw, 0.5) : acw));
+float3 wt = lerp(wallc, accc, ts.g);
+wt = lerp(wt, float3(0.74, 0.72, 0.66), ts.b);
+wallc = wt * ts.r * 1.18;
+bool lam = wst < 0.5 && h32 > 0.45 && b < 0.9;
+wallc = lam ? LAMB[min(3, (int)(h31 * 4.0))] * ts.r : wallc;
 float pc = wlen * (0.25 + h33 * 0.5);
 float d5 = floor(h34 * 6.0);
 float inA = abs(a0 - pc);
@@ -610,13 +633,13 @@ if (isX > 0.5 && !shop) {
   else if (sd > 0.5 && sd < 1.5 && abs(a0 - ps) < 0.4 && b > 1.3 && b < 1.9) wallc = paint;
 }
 if (shop) wallc = lerp(wallc, wood, b < 0.3 ? 0.7 : 0.0);
-float rowp = floor(Hx / 0.14);
-float3 plank = (frac(rowp * 0.618) > 0.5 ? wood * 1.5 : wood * 0.8) * (frac(Hx / 0.14) < 0.07 ? 0.3 : 1.0);
-if (shop) plank = (fmod(floor(Hx / 0.45) + floor(Hy / 0.45), 2.0) < 0.5) ? float3(0.6, 0.58, 0.5) : float3(0.12, 0.12, 0.12);
+float3 plank = wood * ts.r * 1.7;
+if (fst > 1.5 && fst < 2.5) plank = lerp(float3(0.62, 0.6, 0.52), float3(0.07, 0.07, 0.08), ts.g) * ts.r;
+if (fst > 2.5) plank = float3(0.3, 0.11, 0.06) * ts.r * 1.1;
 bool rug = !shop && h48 > 0.45 && Hx > xmin + wl * 0.2 && Hx < xmax - wl * 0.2 && Hy > Dp * 0.25 && Hy < Dp * 0.7;
 float3 floorc = rug ? lerp(fabric, fabric * 1.4, smoothstep(0.85, 1.0, frac(Hx * 3.0))) : plank;
 bool beams = h50 > 0.5 && frac(Hy / 0.6) < 0.2;
-float3 ceilc = beams ? wood * 0.8 : float3(0.72, 0.7, 0.64);
+float3 ceilc = beams ? wood * 0.8 : lerp(float3(0.72, 0.7, 0.64), float3(0.74, 0.72, 0.66), ts.b) * ts.r * 1.15;
 if (shop) ceilc = (abs(Hx - (xmin + wl * 0.5)) < 0.22 && abs(frac(Hy / 1.5) - 0.5) < 0.12) ? float3(3.0, 2.9, 2.6) : float3(0.78, 0.77, 0.72);
 float3 roomc = flo > 0.5 ? floorc : (cei > 0.5 ? ceilc : wallc);
 float3 body = (ft > 0.5 && ft < 2.5) ? wood : fabric;
@@ -625,7 +648,16 @@ float3 albedo = hit ? furn : roomc;
 float ex = min(Fx - xmin, xmax - Fx), ey = min(Fy, Dp - Fy), ez = min(Fz - zf, zc - Fz);
 float ao = lerp(0.5, 1.0, smoothstep(0.0, 0.8, max(min(ex, ey), min(max(ex, ey), ez))));
 float gainj = ao * lerp(1.0, 0.3, saturate(Fy / Dp)) * 0.6 * (shop ? 0.5 : 1.0);
-float3 jour = albedo * gainj;
+float sunp = 0.0;
+if (!shop && h56 > 0.55 && flo > 0.5 && !hit) {
+  float sl = (h58 - 0.5) * 1.4;
+  float xs = Hx - sl * Hy;
+  float ry = smoothstep(0.3, 0.55, Hy) * (1.0 - smoothstep(Hh * 0.8 + 0.3, Hh * 0.8 + 0.7, Hy));
+  float rx = smoothstep(W * 0.08, W * 0.14, xs) * (1.0 - smoothstep(W * 0.86, W * 0.92, xs));
+  float mull = 1.0 - (smoothstep(0.44, 0.48, frac(xs / max(W * 0.5, 0.4))) * (1.0 - smoothstep(0.52, 0.56, frac(xs / max(W * 0.5, 0.4))))) * 0.8;
+  sunp = ry * rx * mull * saturate(0.5 + h59);
+}
+float3 jour = albedo * gainj * 0.12 * (1.0 + sunp * 3.2 * float3(1.0, 0.86, 0.62));
 float litm = (frac(S * 37.7) > 0.42 || Seed < 0.000001) ? 1.0 : 0.0;
 float u20 = h20;
 float mtv = (u20 > 0.7 && u20 < 0.84) ? 1.0 : 0.0;
@@ -646,7 +678,7 @@ float3 nuitc = albedo * lerp(float3(0.012, 0.016, 0.03), litc * (0.45 + ao * 0.5
 float3 radiance = lerp(jour, nuitc, Nuit);
 float thin = max(cov_b, ws);
 float3 glownuit = litm > 0.5 ? Cl * lcol * kk * (1.1 + thin * 1.4) * 3.2 * 0.38 : Cl * 0.02;
-float3 glow = lerp(Cl * 0.16, glownuit, Nuit);
+float3 glow = lerp(Cl * (0.05 + ws * 0.06), glownuit, Nuit);
 return float4(lerp(radiance, glow, A), A);
 """)
 CODE_PIECE = PRELUDE + BLOC_RIDEAUX + BLOC_PIECE
@@ -673,12 +705,21 @@ def maitre_verre():
     ent2 = dict(ent)
     ent2["D"] = d
     ent2["Nuit"] = nuit
+    ent2["Dpx"] = g.n(unreal.MaterialExpressionPixelDepth)                     # cm : niveau de mip de l'atlas
+    ent2["Dpx"] = X(g, ent2["Dpx"])
+    atl = g.n("TextureObjectParameter", parameter_name="Pieces", texture=unreal.load_asset(f"{TEXD}/T_Masque"), sampler_type=SAMPLEURS["masks"], group="Pieces")
+    ent2["Atl"] = X(g, atl)
     piece = g.custom(CODE_PIECE, ent2, 4, "piece")
-    g.sortie("emis", piece.rgb * EM_UNITE)
-    g.sortie("base", rid.rgb * g.lerp(0.55, 0.3, nuit))
+    # reflets (Fresnel) : le ciel et la rue se reflètent par-dessus la pièce, surtout en rasant et de loin ; Lumen fait le reflet, le métal (F0 = base) le renforce
+    nov = g.sat(g.dot(X(g, g.n("PixelNormalWS")), X(g, cam)))
+    prof = g.ss(1500.0, 9000.0, ent2["Dpx"])
+    fres = g.sat(g.pw(1.0 - nov, 4.0) * 0.8 + 0.06 + prof * 0.22)
+    refl = fres * g.sp("Reflets", 1.0, "Piece") * g.lerp(1.0, 0.45, nuit) * (1.0 - piece.a * 0.85)
+    g.sortie("emis", piece.rgb * EM_UNITE * (1.0 - refl * 0.8))
+    g.sortie("base", g.lerp((0.2, 0.22, 0.25), rid.rgb * g.lerp(0.55, 0.3, nuit), piece.a))     # peu de diffus : une vitre claire n'est pas un mur blanc
     g.sortie("rug", piece.a * 0.77 + 0.03)
-    g.sortie("metal", 0.0)
-    g.sortie("specular", 0.8)
+    g.sortie("metal", refl * 0.6)
+    g.sortie("specular", 1.0)
     fin(m)
     return m
 
@@ -695,9 +736,9 @@ def table():
     """Nom du matériau Blender -> (maître, paramètres). Les valeurs viennent de blender/photo.py (apply_materials) et materials.py (make_all)."""
     S, C, T = {}, {}, {}
     # photo teintée par Col (TintMode 1) ou par une couleur constante
-    S["stucco"] = tex_de("painted_plaster_wall", UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2="red_brick_03", Echelle2=1.0, SeuilEclats=0.72, Rugosite=0.88)
-    S["stucco_clean"] = tex_de("painted_plaster_wall", 1.3, UseCol=1, Patine=0.22, Variation=0.05)
-    S["trimc"] = tex_de("painted_plaster_wall", UseCol=1, Patine=0.7)
+    S["stucco"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2="red_brick_03", Echelle2=1.0, SeuilEclats=0.72, Rugosite=0.88)
+    S["stucco_clean"] = tex_de("painted_plaster_wall", 1.3, Chaud=CHAUD_FACADE, UseCol=1, Patine=0.22, Variation=0.05)
+    S["trimc"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.7)
     S["brick"] = tex_de("red_brick_03", 1.12, UseCol=1, TintMode=0.55, Patine=0.75, Variation=0.3)
     S["roof"] = tex_de("roof_slates_03", UseCol=1, Variation=0.3)
     S["slate"] = tex_de("roof_slates_03", UseCol=1)
@@ -732,7 +773,7 @@ def table():
     S["aggregate"] = dict(tex="gravillon", Echelle=1.0 / 4.2, UseTex=1.0, TintMode=0.0, Couleur=(1, 1, 1), WorldUV=1.0, Relief=0.8, Rugosite=0.8, Variation=0.2, EchelleVariation=2.0)
     S["roof_flat"] = dict(Couleur=(0.23, 0.22, 0.21), Rugosite=0.9, Variation=0.3, EchelleVariation=0.4, Patine=0.3)
     S["roofi"] = dict(UseTint2=1, Rugosite=0.6)
-    S["trim"] = dict(UseTint2=1, Rugosite=0.5, Variation=0.2, EchelleVariation=5.0, Patine=0.3)
+    S["trim"] = dict(Chaud=CHAUD_FACADE, UseTint2=1, Rugosite=0.5, Variation=0.2, EchelleVariation=5.0, Patine=0.3)
     S["iron"] = dict(Couleur=(0.05, 0.03, 0.02), Rugosite=0.42, Metal=0.3, Variation=0.6, EchelleVariation=9)
     S["ironp"] = dict(UseTint=1, Rugosite=0.48, Variation=0.25, EchelleVariation=1.3)
     S["alloy"] = dict(Couleur=(0.5, 0.51, 0.52), Rugosite=0.32, Metal=1.0)
@@ -890,6 +931,8 @@ def etape_materiaux(man, corr_path, force=False):
         textures = {}
         if nom in ("pane", "boutique"):
             maitre, params = "M_Verre", {"Boutique": 1.0 if nom == "boutique" else 0.0, "DecodeCol": 0.0}
+            if "pieces" in tex:
+                textures["Pieces"] = tex["pieces"]["C"]
         elif nom == "paint":
             maitre, params = "M_BoisPeint", {}
         elif nom == "mulecoat" and "M_Mule" in maitres:
