@@ -1,0 +1,33 @@
+{
+  "avertissement": "Aucune mesure fiable de l'intérieur actuel n'a été trouvée en ligne. Les valeurs 'estimation' sont des fourchettes tirées de l'aspect des photos (proportions, personnes, hauteur des colonnes). À valider avec un plan (Pouilly 1847-1851, HNOC) ou un relevé sur place. Unité : mètres sauf mention.",
+  "conversion": "1 pied = 0,3048 m",
+  "valeurs": [
+    {"element": "Longueur totale (entrée à sanctuaire)", "valeur": "55 à 70 m", "type": "estimation", "base": "Plan général de l'édifice ; à confirmer avec un plan. Aucune source en ligne."},
+    {"element": "Largeur de la nef centrale (entre axes des colonnes)", "valeur": "12 à 15 m", "type": "candidat_non_confirme", "base": "Une source sans nom d'édifice donne 42 pieds (12,8 m) pour la nef, 75 pieds (22,9 m) de haut, bas-côtés de 19 pieds (5,8 m). Non vérifiée pour cette cathédrale."},
+    {"element": "Largeur des bas-côtés (chacun)", "valeur": "4 à 6 m", "type": "candidat_non_confirme", "base": "Source ci-dessus : 19 pieds (5,8 m)."},
+    {"element": "Largeur totale du vaisseau (bas-côtés compris)", "valeur": "22 à 28 m", "type": "estimation", "base": "Somme nef + deux bas-côtés."},
+    {"element": "Hauteur des colonnes (sol au chapiteau)", "valeur": "8 à 9 m", "type": "estimation", "base": "Proportions colonnes / galeries / personnes sur les photos de nef."},
+    {"element": "Hauteur de la galerie au-dessus des bas-côtés (sol de galerie)", "valeur": "Environ 6 à 7 m", "type": "estimation", "base": "Les balustres de galerie sont à hauteur d'adulte au-dessus de la galerie."},
+    {"element": "Hauteur sous voûte (clé du berceau)", "valeur": "18 à 24 m", "type": "estimation", "base": "Proportion colonnes / voûte sur les photos axiales."},
+    {"element": "Diamètre des colonnes", "valeur": "0,8 à 1,0 m", "type": "estimation", "base": "Proportion avec les personnes au pied des colonnes."},
+    {"element": "Hauteur du retable (sol du sanctuaire au sommet)", "valeur": "12 à 15 m", "type": "estimation", "base": "Le retable va jusqu'à la base de la fresque d'arc ; statues au sommet."},
+    {"element": "Estrade du sanctuaire (deux marches)", "valeur": "Hauteur 0,3 m, profondeur 6 à 8 m", "type": "estimation", "base": "Marches visibles sur les photos du sanctuaire."},
+    {"element": "Hauteur des plus grands tuyaux de l'orgue (au-dessus du plancher de la tribune)", "valeur": "9,8 m", "type": "source", "base": "Source : utilisateur, 9,8 m (plus grands tuyaux). Remplace « environ 16 m (54 pieds) », donné par une source de présentation de l'orgue et jugé peu fiable (incompatible avec les photos) ; le corps du buffet (~7 m d'après la photo November_2025_-_15) reste une estimation."},
+    {"element": "Vitraux à scènes (largeur x hauteur)", "valeur": "2 m x 4 à 5 m", "type": "estimation", "base": "Déjà indiqué dans description_interieur.md."},
+    {"element": "Carreaux du damier (côté d'une case)", "valeur": "0,3 à 0,4 m", "type": "estimation", "base": "Taille habituelle des dalles de marbre ; proportion avec les personnes."},
+    {"element": "Chaire en coquille (hauteur totale)", "valeur": "3,5 à 4 m", "type": "estimation", "base": "Coquille environ 1,8 m de haut, cuve sur colonnettes en dessous, sur pilier."},
+    {"element": "Font baptismal (hauteur)", "valeur": "1,1 à 1,3 m", "type": "estimation", "base": "Vase sur fût, à hauteur de taille."},
+    {"element": "Statue d'ange-bénitier (hauteur)", "valeur": "1,2 à 1,5 m", "type": "estimation", "base": "Enfant ailé grandeur nature, sur un socle."},
+    {"element": "Statue de Jeanne d'Arc (hauteur sur console)", "valeur": "2,0 à 2,5 m", "type": "estimation", "base": "Fixée à mi-hauteur sur un pilier de la nef."},
+    {"element": "Sièges épiscopaux (hauteur du dossier)", "valeur": "2,0 à 2,3 m", "type": "estimation", "base": "Dossiers hauts, plus hauts que les personnes."},
+    {"element": "Bancs (longueur d'une rangée, assise)", "valeur": "2 à 3 m par banc ; assise 0,5 m de profondeur", "type": "estimation", "base": "Bancs standard d'église."},
+    {"element": "Autel de la chapelle BVM (hauteur de la table)", "valeur": "0,9 m", "type": "estimation", "base": "Table d'autel standard, sur un gradin de marbre."},
+    {"element": "Hauteur de la façade ouest (tour centrale, croix comprise)", "valeur": "40 m", "type": "source", "base": "Les flèches sont données à 130 pieds (40 m) dans une source ; une autre donne 217 pieds (66 m), jugée peu fiable."},
+    {"element": "Plan de 1724 (de Pauger) : longueur x largeur", "valeur": "112 x 32 pieds (34 x 10 m)", "type": "source_faible", "base": "Cité pour l'église d'origine, pas pour l'édifice actuel. Non vérifié sur le dessin."}
+  ],
+  "sources": [
+    "https://sah-archipedia.org/buildings/LA-02-OR2 (non consultée en détail : extrait sans dimensions)",
+    "Résultat de recherche, source exacte non identifiée (hauteur des flèches, 130 pieds ; à vérifier)",
+    "https://www.stlouiscathedral.org/our-history (dates et plan d'origine, sans dimensions)"
+  ]
+}

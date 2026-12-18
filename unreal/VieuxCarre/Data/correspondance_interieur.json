@@ -1,0 +1,287 @@
+{
+ "M_acajou": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_acajou.MI_Int_M_acajou",
+  "maitre": "M_Surface",
+  "slot": "M_acajou"
+ },
+ "M_ampoule_flamme": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_ampoule_flamme.MI_Int_M_ampoule_flamme",
+  "maitre": "M_Emissif",
+  "slot": "M_ampoule_flamme"
+ },
+ "M_armure_argent": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_armure_argent.MI_Int_M_armure_argent",
+  "maitre": "M_Surface",
+  "slot": "M_armure_argent"
+ },
+ "M_balustre_blanc": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_balustre_blanc.MI_Int_M_balustre_blanc",
+  "maitre": "M_Surface",
+  "slot": "M_balustre_blanc"
+ },
+ "M_bois_banc": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_bois_banc.MI_Int_M_bois_banc",
+  "maitre": "M_Surface",
+  "slot": "M_bois_banc"
+ },
+ "M_bois_peint": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_bois_peint.MI_Int_M_bois_peint",
+  "maitre": "M_Surface",
+  "slot": "M_bois_peint"
+ },
+ "M_bougie": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_bougie.MI_Int_M_bougie",
+  "maitre": "M_Surface",
+  "slot": "M_bougie"
+ },
+ "M_carnation": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_carnation.MI_Int_M_carnation",
+  "maitre": "M_Surface",
+  "slot": "M_carnation"
+ },
+ "M_cristal": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_cristal.MI_Int_M_cristal",
+  "maitre": "M_Vitrine",
+  "slot": "M_cristal"
+ },
+ "M_defaut_interieur": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_defaut_interieur.MI_Int_M_defaut_interieur",
+  "maitre": "M_Surface",
+  "slot": "M_defaut_interieur"
+ },
+ "M_drapeaux": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_drapeaux.MI_Int_M_drapeaux",
+  "maitre": "M_Surface",
+  "slot": "M_drapeaux"
+ },
+ "M_entablement": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_entablement.MI_Int_M_entablement",
+  "maitre": "M_Surface",
+  "slot": "M_entablement"
+ },
+ "M_flamme_cierge": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_flamme_cierge.MI_Int_M_flamme_cierge",
+  "maitre": "M_Emissif",
+  "slot": "M_flamme_cierge"
+ },
+ "M_fond_bleu_niche": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_fond_bleu_niche.MI_Int_M_fond_bleu_niche",
+  "maitre": "M_Surface",
+  "slot": "M_fond_bleu_niche"
+ },
+ "M_fresque_arc": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_fresque_arc.MI_Int_M_fresque_arc",
+  "maitre": "M_Surface",
+  "slot": "M_fresque_arc"
+ },
+ "M_fresque_orgue": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_fresque_orgue.MI_Int_M_fresque_orgue",
+  "maitre": "M_Surface",
+  "slot": "M_fresque_orgue"
+ },
+ "M_laiton": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_laiton.MI_Int_M_laiton",
+  "maitre": "M_Surface",
+  "slot": "M_laiton"
+ },
+ "M_laiton_patine": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_laiton_patine.MI_Int_M_laiton_patine",
+  "maitre": "M_Surface",
+  "slot": "M_laiton_patine"
+ },
+ "M_lambris_gris": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_lambris_gris.MI_Int_M_lambris_gris",
+  "maitre": "M_Surface",
+  "slot": "M_lambris_gris"
+ },
+ "M_marbre_autel": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_marbre_autel.MI_Int_M_marbre_autel",
+  "maitre": "M_Surface",
+  "slot": "M_marbre_autel"
+ },
+ "M_marbre_blanc": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_marbre_blanc.MI_Int_M_marbre_blanc",
+  "maitre": "M_Surface",
+  "slot": "M_marbre_blanc"
+ },
+ "M_marbre_gris": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_marbre_gris.MI_Int_M_marbre_gris",
+  "maitre": "M_Surface",
+  "slot": "M_marbre_gris"
+ },
+ "M_marbre_statue": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_marbre_statue.MI_Int_M_marbre_statue",
+  "maitre": "M_Surface",
+  "slot": "M_marbre_statue"
+ },
+ "M_metal_sombre": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_metal_sombre.MI_Int_M_metal_sombre",
+  "maitre": "M_Surface",
+  "slot": "M_metal_sombre"
+ },
+ "M_moquette_bleue": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_moquette_bleue.MI_Int_M_moquette_bleue",
+  "maitre": "M_Surface",
+  "slot": "M_moquette_bleue"
+ },
+ "M_moquette_bordeaux": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_moquette_bordeaux.MI_Int_M_moquette_bordeaux",
+  "maitre": "M_Surface",
+  "slot": "M_moquette_bordeaux"
+ },
+ "M_moulure_ocre": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_moulure_ocre.MI_Int_M_moulure_ocre",
+  "maitre": "M_Surface",
+  "slot": "M_moulure_ocre"
+ },
+ "M_mur_creme": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_mur_creme.MI_Int_M_mur_creme",
+  "maitre": "M_Surface",
+  "slot": "M_mur_creme"
+ },
+ "M_mur_jaune": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_mur_jaune.MI_Int_M_mur_jaune",
+  "maitre": "M_Surface",
+  "slot": "M_mur_jaune"
+ },
+ "M_nappe_blanche": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_nappe_blanche.MI_Int_M_nappe_blanche",
+  "maitre": "M_Surface",
+  "slot": "M_nappe_blanche"
+ },
+ "M_nuee_gris_bleu": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_nuee_gris_bleu.MI_Int_M_nuee_gris_bleu",
+  "maitre": "M_Surface",
+  "slot": "M_nuee_gris_bleu"
+ },
+ "M_or_statue": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_or_statue.MI_Int_M_or_statue",
+  "maitre": "M_Surface",
+  "slot": "M_or_statue"
+ },
+ "M_orgue_facade": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_orgue_facade.MI_Int_M_orgue_facade",
+  "maitre": "M_Surface",
+  "slot": "M_orgue_facade"
+ },
+ "M_peint_blanc": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_blanc.MI_Int_M_peint_blanc",
+  "maitre": "M_Surface",
+  "slot": "M_peint_blanc"
+ },
+ "M_peint_bleu": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_bleu.MI_Int_M_peint_bleu",
+  "maitre": "M_Surface",
+  "slot": "M_peint_bleu"
+ },
+ "M_peint_brun": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_brun.MI_Int_M_peint_brun",
+  "maitre": "M_Surface",
+  "slot": "M_peint_brun"
+ },
+ "M_peint_rose": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_rose.MI_Int_M_peint_rose",
+  "maitre": "M_Surface",
+  "slot": "M_peint_rose"
+ },
+ "M_peint_rouge": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_rouge.MI_Int_M_peint_rouge",
+  "maitre": "M_Surface",
+  "slot": "M_peint_rouge"
+ },
+ "M_peint_vert": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_peint_vert.MI_Int_M_peint_vert",
+  "maitre": "M_Surface",
+  "slot": "M_peint_vert"
+ },
+ "M_plafond_galerie": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_plafond_galerie.MI_Int_M_plafond_galerie",
+  "maitre": "M_Surface",
+  "slot": "M_plafond_galerie"
+ },
+ "M_retable_creme": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_retable_creme.MI_Int_M_retable_creme",
+  "maitre": "M_Surface",
+  "slot": "M_retable_creme"
+ },
+ "M_sol_damier": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_sol_damier.MI_Int_M_sol_damier",
+  "maitre": "M_Surface",
+  "slot": "M_sol_damier"
+ },
+ "M_stuc_dore": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_stuc_dore.MI_Int_M_stuc_dore",
+  "maitre": "M_Surface",
+  "slot": "M_stuc_dore"
+ },
+ "M_stuc_voute": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_stuc_voute.MI_Int_M_stuc_voute",
+  "maitre": "M_Surface",
+  "slot": "M_stuc_voute"
+ },
+ "M_tableau_bvm": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_tableau_bvm.MI_Int_M_tableau_bvm",
+  "maitre": "M_Surface",
+  "slot": "M_tableau_bvm"
+ },
+ "M_tapis_rouge": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_tapis_rouge.MI_Int_M_tapis_rouge",
+  "maitre": "M_Surface",
+  "slot": "M_tapis_rouge"
+ },
+ "M_tuyaux_etain": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_tuyaux_etain.MI_Int_M_tuyaux_etain",
+  "maitre": "M_Surface",
+  "slot": "M_tuyaux_etain"
+ },
+ "M_velours_creme": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_velours_creme.MI_Int_M_velours_creme",
+  "maitre": "M_Surface",
+  "slot": "M_velours_creme"
+ },
+ "M_verre_bleu": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_verre_bleu.MI_Int_M_verre_bleu",
+  "maitre": "M_Vitrine",
+  "slot": "M_verre_bleu"
+ },
+ "M_vitrail_1": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_1.MI_Int_M_vitrail_1",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_1"
+ },
+ "M_vitrail_2": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_2.MI_Int_M_vitrail_2",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_2"
+ },
+ "M_vitrail_3": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_3.MI_Int_M_vitrail_3",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_3"
+ },
+ "M_vitrail_bleu_1": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_1.MI_Int_M_vitrail_bleu_1",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_bleu_1"
+ },
+ "M_vitrail_bleu_2": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_2.MI_Int_M_vitrail_bleu_2",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_bleu_2"
+ },
+ "M_vitrail_bleu_3": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_3.MI_Int_M_vitrail_bleu_3",
+  "maitre": "M_Vitrail",
+  "slot": "M_vitrail_bleu_3"
+ },
+ "M_vitre_claire": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_vitre_claire.MI_Int_M_vitre_claire",
+  "maitre": "M_Emissif",
+  "slot": "M_vitre_claire"
+ },
+ "M_voute_peinte": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_voute_peinte.MI_Int_M_voute_peinte",
+  "maitre": "M_Surface",
+  "slot": "M_voute_peinte"
+ }
+}

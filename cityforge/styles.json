@@ -1,0 +1,78 @@
+{
+  "creole_townhouse": {
+    "floors": [2, 3], "ground_h": [3.9, 4.5], "floor_h": [3.5, 4.0], "depth": [12, 17], "bay": [2.1, 2.6],
+    "window": {"type": "french", "w": 1.15, "h": 2.75}, "ground": "doors", "shutters": 1.0,
+    "gallery": {"gallery": 0.5, "balcony": 0.38},
+    "roof": {"gable": 0.75, "flat": 0.25}, "pitch": 34, "dormers": 0.55, "chimneys": 0.8, "cornice": 0.4,
+    "wall": {"stucco": 0.62, "brick": 0.38},
+    "wall_colors": ["#d8b98a", "#c98f6b", "#e0cfa6", "#b9c2a9", "#d9a08a", "#cfc8b8", "#a9b7bd", "#c9a15a", "#b8705a", "#e6dcc6"],
+    "brick_colors": ["#8c4a38", "#7a4031", "#99604a", "#a5705a"],
+    "trim_colors": ["#ece6d8", "#dcd5c4", "#cfd4cf"],
+    "shutter_colors": ["#1d4a36", "#22503a", "#1a4330", "#255640",
+                       "#13241b", "#101f18", "#172a20",
+                       "#6d8a74", "#7c957f",
+                       "#3d5568", "#2f4558",
+                       "#5c1f1b", "#6a2420",
+                       "#4a2f20", "#5a3a26",
+                       "#6b6e6d", "#8a8c88",
+                       "#17181a", "#1e1f21",
+                       "#b08a35", "#8fb1c6"],
+    "roof_colors": ["#4a4d52", "#55565a", "#5f5750", "#43474c"], "rear_wing": 0.75
+  },
+  "creole_cottage": {
+    "extends": "creole_townhouse",
+    "floors": [1, 1], "ground_h": [3.7, 4.2], "depth": [11, 14], "bay": [2.2, 2.8],
+    "window": {"type": "french", "w": 1.1, "h": 2.5}, "gallery": {"gallery": 0, "balcony": 0},
+    "roof": {"gable": 0.7, "hip": 0.3}, "pitch": 40, "dormers": 0.6, "wall": {"stucco": 0.6, "wood": 0.4},
+    "wall_colors": ["#e3c98f", "#9fb8b0", "#d79a7c", "#8fa6b8", "#e8dfc9", "#b4c39a", "#c97f66", "#d9c3cf"],
+    "shutter_colors": ["#c19a3e", "#b98f2f", "#8fb1c6", "#7aa3bd", "#a3c0cf", "#6d8a74", "#7c957f", "#1d4a36", "#22503a", "#255640",
+                       "#5c1f1b", "#4a2f20", "#6b6e6d", "#17181a", "#3d5568"]
+  },
+  "shotgun_house": {
+    "extends": "creole_cottage",
+    "depth": [16, 22], "bay": [1.9, 2.3], "wall": {"wood": 1}, "roof": {"hip": 1}, "pitch": 32,
+    "dormers": 0, "rear_wing": 0, "side_gap": 0.7, "cornice": 0.55
+  },
+  "commercial_brick": {
+    "extends": "creole_townhouse",
+    "floors": [3, 4], "depth": [18, 24], "window": {"type": "sash", "w": 1.15, "h": 2.2}, "shutters": 0.4,
+    "gallery": {"gallery": 0.55, "balcony": 0.15}, "roof": {"flat": 1}, "dormers": 0, "wall": {"brick": 0.8, "stucco": 0.2},
+    "rear_wing": 0.2, "cornice": 0.6
+  },
+  "pontalba": {
+    "extends": "creole_townhouse",
+    "floors": [4, 4], "ground_h": 4.6, "floor_h": 3.9, "depth": [16, 16], "bay": [2.75, 2.75],
+    "window": {"type": "sash", "w": 1.25, "h": 2.5}, "shutters": 1, "gallery": {"gallery": 1}, "roof": {"gable": 1}, "pitch": 24,
+    "dormers": 0, "chimneys": 1, "wall": {"brick": 1}, "brick_colors": ["#8e4534"], "trim_colors": ["#cfc5b4"],
+    "shutter_colors": ["#22382e"], "rear_wing": 0
+  },
+  "haussmann": {
+    "floors": [6, 6], "ground_h": [4.2, 4.6], "floor_h": [3.1, 3.3], "depth": [13, 15], "bay": [2.3, 2.7],
+    "window": {"type": "casement", "w": 1.2, "h": 2.2}, "ground": "doors", "gallery": {"balcony": 1},
+    "balcony_floors": "french", "roof": {"mansard": 1}, "pitch": 70, "dormers": 1, "chimneys": 1, "cornice": 0.6,
+    "wall": {"stone": 1}, "wall_colors": ["#d8cbb0", "#d2c5aa", "#ddd2ba", "#cbbd9f"], "roof_colors": ["#6f7c88", "#66727d"]
+  },
+  "medieval_timber": {
+    "floors": [2, 4], "ground_h": [2.6, 3.0], "floor_h": [2.4, 2.7], "depth": [8, 12], "bay": [1.7, 2.2],
+    "window": {"type": "casement", "w": 0.8, "h": 1.2}, "shutters": 0.5, "roof": {"gable": 1}, "pitch": 52,
+    "dormers": 0.35, "chimneys": 0.9, "cornice": 0.3, "wall": {"timber": 0.65, "stone": 0.35},
+    "wall_colors": ["#e4d8bd", "#d9c39a", "#cf9f7a", "#c8b9a0"], "shutter_colors": ["#5a3524", "#3d4a38", "#6b3a30"],
+    "roof_colors": ["#7d4434", "#6e3f32", "#85503c"]
+  },
+  "glass_tower": {
+    "floors": [18, 48], "ground_h": [6, 8], "floor_h": [3.7, 4.0], "depth": [30, 38], "bay": [1.6, 2.4],
+    "window": {"type": "curtain", "w": 1.4, "h": 3.2}, "roof": {"flat": 1}, "chimneys": 0, "cornice": 0.1,
+    "wall": {"glass": 0.6, "stone": 0.4}, "wall_colors": ["#8fa3ad", "#a9b4b8", "#75858c", "#b8b2a5"],
+    "tiers": [[0.2, 0], [0.5, 4], [0.3, 3]]
+  },
+  "brownstone": {
+    "floors": [3, 5], "ground_h": [3.6, 4.0], "floor_h": [3.2, 3.5], "depth": [15, 19], "bay": [2.2, 2.6],
+    "window": {"type": "sash", "w": 1.1, "h": 2.0}, "roof": {"flat": 1}, "chimneys": 0.6, "cornice": 0.7,
+    "wall": {"brick": 0.6, "stone": 0.4}, "wall_colors": ["#6f4636", "#7d5443", "#8c6a55"], "brick_colors": ["#7a3b2e", "#8f5140", "#6b3a30"]
+  },
+  "suburban_house": {
+    "floors": [1, 2], "ground_h": [2.8, 3.0], "floor_h": [2.7, 2.9], "setback": [5, 8], "side_gap": 2.2, "depth": [9, 13],
+    "bay": [2.6, 3.4], "roof": {"gable": 0.6, "hip": 0.4}, "pitch": 32, "wall": {"wood": 0.6, "brick": 0.4},
+    "wall_colors": ["#e6e2d6", "#b9c4c9", "#cfc3a8", "#98a596"]
+  }
+}

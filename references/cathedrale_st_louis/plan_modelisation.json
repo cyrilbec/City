@@ -1,0 +1,1722 @@
+{
+  "titre": "Plan dimensionne de l'interieur de la cathedrale Saint-Louis (Nouvelle-Orleans) - v2 (elevation a deux ordres)",
+  "repere": {
+    "origine": "Centre du seuil de la porte d'entree, sol de la nef (x=0, y=0, z=0)",
+    "axe_X": "largeur, positif a droite quand on regarde le sanctuaire depuis la nef",
+    "axe_Y": "longueur, de l'entree (y=0) vers le sanctuaire (y=62)",
+    "axe_Z": "hauteur, sol = 0",
+    "unite": "metres",
+    "convention_position": "position = centre de l'emprise au sol (x, y) ; z = base de l'element (naissance pour la voute). dimensions : largeur selon X, profondeur selon Y, hauteur selon Z. Pour les listes 'instances', meme convention par instance.",
+    "confiance": "sourcé = source explicite ; candidat = source non verifiee ; estimé = valeur de proportion ou ajoutee sans source. Repris de dimensions.json."
+  },
+  "travees": {
+    "zone_entree_tribune": {
+      "de": 0.0,
+      "a": 6.0,
+      "longueur": 6.0,
+      "confiance": "estimé"
+    },
+    "colonnade": {
+      "de": 6.0,
+      "a": 52.0,
+      "nombre_travees": 8,
+      "travee": 5.75,
+      "longueur": 46.0,
+      "confiance": "estimé"
+    },
+    "estrade_sanctuaire": {
+      "de": 52.0,
+      "a": 60.0,
+      "longueur": 8.0,
+      "confiance": "estimé"
+    },
+    "retable_fond": {
+      "de": 60.0,
+      "a": 62.0,
+      "longueur": 2.0,
+      "confiance": "estimé"
+    },
+    "total": 62.0,
+    "controle": "6 + 8 x 5,75 + 8 + 2 = 62 m"
+  },
+  "parametres_globaux": {
+    "longueur_totale_m": 62.0,
+    "largeur_nef_m": 12.8,
+    "largeur_bas_cote_m": 5.8,
+    "largeur_totale_m": 24.4,
+    "axe_colonnes_x": 6.4,
+    "mur_exterieur_x": 12.2,
+    "sommet_colonne_basse_m": 4.5,
+    "sol_galerie_m": 6.0,
+    "sommet_balustrade_galerie_m": 7.0,
+    "base_colonne_haute_m": 7.0,
+    "sommet_colonne_haute_m": 12.3,
+    "plafond_galerie_m": 12.3,
+    "naissance_voute_m": 13.5,
+    "cle_voute_m": 22.0
+  },
+  "colonnes_y": [
+    6.0,
+    11.75,
+    17.5,
+    23.25,
+    29.0,
+    34.75,
+    40.5,
+    46.25,
+    52.0
+  ],
+  "elements": [
+    {
+      "id": "sol_damier",
+      "nom": "Sol en damier",
+      "position": {
+        "x": 0,
+        "y": 31.0,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 24.4,
+        "profondeur": 62.0,
+        "hauteur": 0.05
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre noir et blanc, carreau 0,35 m (estimé)",
+      "confiance": "estimé",
+      "notes": "Emprise nef + bas-cotes. Largeur nef candidat, carreau estime. Damier en texture, pas en geometrie."
+    },
+    {
+      "id": "nef",
+      "nom": "Nef centrale",
+      "position": {
+        "x": 0,
+        "y": 26.0,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 52.0,
+        "hauteur": 22.0
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre clair, sol en damier",
+      "confiance": "candidat",
+      "notes": "Largeur 12,8 m = 42 pieds, source non verifiee pour cette cathedrale. Emprise de 0 a 52 m (entree + colonnade)."
+    },
+    {
+      "id": "bas_cote_gauche",
+      "nom": "Bas-cote gauche",
+      "position": {
+        "x": -9.3,
+        "y": 31.0,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 5.8,
+        "profondeur": 62.0,
+        "hauteur": 12.3
+      },
+      "rotation_deg": 0,
+      "materiau": "lambris gris, murs creme",
+      "confiance": "candidat",
+      "notes": "Largeur 5,8 m = 19 pieds (candidat). Negatif X = gauche en regardant le sanctuaire. Hauteur v2 : 12,3 m = sous-face du plafond des galeries (v1 : 9,5 m). Rez-de-chaussee sous la galerie : 5,6 m sous plancher."
+    },
+    {
+      "id": "bas_cote_droit",
+      "nom": "Bas-cote droit",
+      "position": {
+        "x": 9.3,
+        "y": 31.0,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 5.8,
+        "profondeur": 62.0,
+        "hauteur": 12.3
+      },
+      "rotation_deg": 0,
+      "materiau": "lambris gris, murs creme",
+      "confiance": "candidat",
+      "notes": "Symetrique du bas-cote gauche. Hauteur v2 : 12,3 m = sous-face du plafond des galeries (v1 : 9,5 m). Rez-de-chaussee sous la galerie : 5,6 m sous plancher."
+    },
+    {
+      "id": "colonnes_basses",
+      "nom": "Colonnes basses, ordre toscan (2 files, 9 par file)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 6.0,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 11.75,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 17.5,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 23.25,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 29.0,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 34.75,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 40.5,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 46.25,
+          "z": 0
+        },
+        {
+          "x": -6.4,
+          "y": 52.0,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 6.0,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 11.75,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 17.5,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 23.25,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 29.0,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 34.75,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 40.5,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 46.25,
+          "z": 0
+        },
+        {
+          "x": 6.4,
+          "y": 52.0,
+          "z": 0
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.9,
+        "profondeur": 0.9,
+        "hauteur": 4.5
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre / stuc blanc creme, chapiteaux toscans dores",
+      "confiance": "estimé",
+      "notes": "Du sol au chapiteau (base et chapiteau inclus), portent l'entablement bas et la galerie. Diametre 0,9 m (plage 0,8-1,0 m, estime). Hauteur 4,5 m : rapport hauteur / diametre ~5 mesure sur les photos de la nef (estime). Remplace l'element v1 'colonnes' (8,5 m, un seul ordre : faux). Espacement 5,75 m inchange (estime)."
+    },
+    {
+      "id": "entablement_bas",
+      "nom": "Entablement bas (sous la galerie)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 33.775,
+          "z": 4.5
+        },
+        {
+          "x": 6.4,
+          "y": 33.775,
+          "z": 4.5
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.9,
+        "profondeur": 56.45,
+        "hauteur": 1.5
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc creme, corniche a denticules",
+      "confiance": "estimé",
+      "notes": "De z = 4,5 a 6,0 m, au droit des colonnes basses. Court de la face de la premiere colonne (y = 5.55) au mur du sanctuaire (y = 62.0). Hauteur 1,5 m mesuree en proportion sur les photos (estime)."
+    },
+    {
+      "id": "galeries_plancher",
+      "nom": "Galeries (plancher au-dessus des bas-cotes)",
+      "instances": [
+        {
+          "x": -9.3,
+          "y": 29.0,
+          "z": 5.6
+        },
+        {
+          "x": 9.3,
+          "y": 29.0,
+          "z": 5.6
+        }
+      ],
+      "dimensions": {
+        "largeur": 5.8,
+        "profondeur": 46.0,
+        "hauteur": 0.4
+      },
+      "rotation_deg": 0,
+      "materiau": "bois peint / marbre",
+      "confiance": "estimé",
+      "notes": "Dessus du plancher a 6,0 m (= sol_galerie_m), epaisseur 0,4 m (base 5,6 m). Plafond des bas-cotes du rez-de-chaussee = sous-face du plancher. Galerie de y = 6 a 52 m. v1 : base a 6,0 m (dessus 6,4)."
+    },
+    {
+      "id": "galeries_balustrade",
+      "nom": "Balustrade pleine (parapet) de galerie, cote nef",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 29.0,
+          "z": 6.0
+        },
+        {
+          "x": 6.4,
+          "y": 29.0,
+          "z": 6.0
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.7,
+        "profondeur": 46.0,
+        "hauteur": 1.0
+      },
+      "rotation_deg": 0,
+      "materiau": "parapet plein en stuc creme, corniche moulurée",
+      "confiance": "estimé",
+      "notes": "Parapet plein de 1,0 m (6,0 a 7,0 m) : les photos ne montrent pas de balustres, ni de mur au-dessus ; la galerie est ouverte sur la nef. Epaisseur 0,7 m = diametre des colonnes hautes qui y sont posees (estime). v1 : 0,15 m pose a 6,4 m."
+    },
+    {
+      "id": "colonnes_hautes",
+      "nom": "Colonnes hautes, ordre ionique (2 files, 9 par file)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 6.0,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 11.75,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 17.5,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 23.25,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 29.0,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 34.75,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 40.5,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 46.25,
+          "z": 7.0
+        },
+        {
+          "x": -6.4,
+          "y": 52.0,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 6.0,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 11.75,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 17.5,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 23.25,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 29.0,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 34.75,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 40.5,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 46.25,
+          "z": 7.0
+        },
+        {
+          "x": 6.4,
+          "y": 52.0,
+          "z": 7.0
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.7,
+        "profondeur": 0.7,
+        "hauteur": 5.3
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc blanc creme, chapiteaux ioniques a volutes dorees",
+      "confiance": "estimé",
+      "notes": "Posees sur le parapet de la galerie (base 7,0 m), a l'aplomb des colonnes basses, jusqu'a l'entablement haut (12,3 m). Diametre 0,7 m (rapport ~2/3 des colonnes basses, mesure sur photo) et hauteur 5,3 m : estimes. Elles portent l'entablement haut d'ou part la voute."
+    },
+    {
+      "id": "entablement_haut",
+      "nom": "Entablement haut (naissance de la voute)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 33.775,
+          "z": 12.3
+        },
+        {
+          "x": 6.4,
+          "y": 33.775,
+          "z": 12.3
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.9,
+        "profondeur": 56.45,
+        "hauteur": 1.2
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc creme et dore, corniche a denticules",
+      "confiance": "estimé",
+      "notes": "De z = 12,3 a 13,5 m (naissance de la voute, valeur reprise de v1). Hauteur 1,2 m : estime. Le plafond plat des galeries s'accroche sous cet entablement."
+    },
+    {
+      "id": "galeries_plafond",
+      "nom": "Plafond plat des galeries (au-dessus des bas-cotes)",
+      "instances": [
+        {
+          "x": -9.3,
+          "y": 31.0,
+          "z": 12.3
+        },
+        {
+          "x": 9.3,
+          "y": 31.0,
+          "z": 12.3
+        }
+      ],
+      "dimensions": {
+        "largeur": 5.8,
+        "profondeur": 62.0,
+        "hauteur": 0.3
+      },
+      "rotation_deg": 0,
+      "materiau": "platre blanc, poutres moulurees, medaillons peints",
+      "confiance": "estimé",
+      "notes": "Sous-face a 12,3 m, au niveau bas de l'entablement haut (photos : plafond plat a poutres, medaillons peints). Remplace le plafond de bas-cote a 9,5 m de v1."
+    },
+    {
+      "id": "sanctuaire_estrade",
+      "nom": "Estrade du sanctuaire (2 marches, tapis rouge)",
+      "position": {
+        "x": 0,
+        "y": 56.0,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 8.0,
+        "hauteur": 0.3
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre / bois sombre, tapis rouge",
+      "confiance": "estimé",
+      "notes": "Hauteur 0,3 m, profondeur 6 a 8 m (estime, retenu 8 m). Cordon et panneau 'Please do not enter the sanctuary' non modelises."
+    },
+    {
+      "id": "galeries_sanctuaire",
+      "nom": "Cotes du sanctuaire : pilier carre, travee ouverte, galeries a balustres",
+      "position": {
+        "x": 0,
+        "y": 58.1,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 24.4,
+        "profondeur": 5.0,
+        "hauteur": 7.0
+      },
+      "baie_y": [
+        55.6,
+        60.6
+      ],
+      "colonnes_y": [
+        58.1
+      ],
+      "y_fin": 62.0,
+      "balustrade": {
+        "z": [
+          6.0,
+          7.0
+        ],
+        "pas_balustres": 0.22
+      },
+      "rotation_deg": 0,
+      "materiau": "colonnes et balustres stuc creme, chapiteaux dores",
+      "confiance": "estimé",
+      "notes": "AJOUTE (v4). Remplace l'hypothese v3 'sanctuaire ferme lateralement' : sur November_2025_-_14 et Sanctuary_and_Galleries, les galeries se prolongent de part et d'autre du sanctuaire avec des balustrades a balustres (et non le parapet plein de la nef), au-dessus de colonnes basses ; sur November_2025_-_13, la chaire est adossee a un pilier carre et l'on voit, a gauche, la colonnade et la balustrade du sanctuaire. Pilier carre de y = 52,45 a 55,6 (assez long pour l'escalier de la chaire), travee ouverte de 55,6 a 60,6 avec une colonne basse et une haute a y = 58,1, mur de 60,6 au fond (derriere le retable). Positions et longueurs estimees."
+    },
+    {
+      "id": "retable",
+      "nom": "Retable (fronton, colonnes cannelees, niche a rayons)",
+      "position": {
+        "x": 0,
+        "y": 61.0,
+        "z": 0.3
+      },
+      "dimensions": {
+        "largeur": 10.0,
+        "profondeur": 2.0,
+        "hauteur": 10.6
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc dore, marbre",
+      "confiance": "estimé",
+      "notes": "Largeur 10 m AJOUTEE (non dans dimensions.json, estimee). v3 : hauteur 10,6 m (sommet des statues de l'attique a 10,9 m), mesuree en proportion sur la photo November_2025_-_14 avec la largeur de 10 m pour echelle ; controle : le dessus de la balustrade des galeries du sanctuaire tombe a 6,7 m sur cette photo (galerie a 6,0-7,0 m dans ce plan). v2 : 13,2 m (plage 12 a 15 m, estime). Statues saint Pierre (cles, droite) et saint Paul (livre, gauche) sur les socles ; trois statues sur l'attique. Detail ci-dessous (cotes depuis le sol de la nef, x depuis l'axe).",
+      "detail": {
+        "source": "proportions mesurees sur Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_14.jpg et StLouisCath9Jul07SanctAltar.jpg, echelle = largeur 10 m (estime)",
+        "confiance": "estimé",
+        "socle_haut_z": 3.0,
+        "socle_interieur_x": 1.85,
+        "colonnes_exterieures_x": [
+          3.85,
+          4.45
+        ],
+        "colonne_interieure_x": 2.15,
+        "diametre_colonne": 0.5,
+        "cannelures": 20,
+        "sommet_colonnes_exterieures_z": 7.2,
+        "sommet_colonnes_interieures_z": 6.7,
+        "entablement_exterieur_z": [
+          7.2,
+          8.2
+        ],
+        "frise_centrale_z": [
+          6.7,
+          7.65
+        ],
+        "inscription_frise": "ECCE PANIS ANGELORUM",
+        "fronton_z": [
+          7.65,
+          8.8
+        ],
+        "fronton_demi_largeur": 2.75,
+        "niche_demi_largeur": 1.6,
+        "niche_bas_z": 1.65,
+        "niche_naissance_z": 4.8,
+        "niche_profondeur": 0.9,
+        "autel": {
+          "demi_largeur": 2.3,
+          "y": [
+            58.9,
+            59.8
+          ],
+          "hauteur": 1.0
+        },
+        "apotres": {
+          "x": 3.15,
+          "hauteur": 2.0,
+          "notes": "saint Paul a gauche (livre, manteau vert), saint Pierre a droite (cles, manteau rouge)"
+        },
+        "attique_z": [
+          8.2,
+          8.7
+        ],
+        "socles_statues_hautes": {
+          "x": [
+            -3.95,
+            0.0,
+            3.95
+          ],
+          "dessus_z": [
+            9.1,
+            9.5,
+            9.1
+          ]
+        },
+        "statues_hautes_hauteur": [
+          1.75,
+          1.9,
+          1.75
+        ],
+        "chandeliers": {
+          "x": [
+            0.85,
+            1.2,
+            1.55
+          ],
+          "hauteur": 1.0,
+          "cierge": 0.4
+        }
+      }
+    },
+    {
+      "id": "fresque_arc",
+      "nom": "Fresque d'arc (St Louis annonce la 7e croisade)",
+      "position": {
+        "x": 0,
+        "y": 61.98,
+        "z": 13.5
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 0.02,
+        "hauteur": 7.5
+      },
+      "rotation_deg": 0,
+      "materiau": "peinture murale",
+      "confiance": "estimé",
+      "notes": "Base a 13,5 m, hauteur 7,5 m (estime, ajoute). v3 : deplacee de y = 52 au mur du fond du sanctuaire (y = 61,98, peinte sur le mur) : sur les photos New_Orleans_St_Louis_Cathedral_central_view et StLouisCath9Jul07SanctAltar, la fresque remplit la lunette du mur du fond, au-dessus du retable et de l'inscription EGO SUM VIA ; l'arc SANCTUS est en avant (y ~ 52). Le panneau suit le profil de la voute ; la peinture occupe 12,0 x 7,5 m, le reste est un cadre d'ornements.",
+      "inscription": "S. LOUIS, ROI DE FRANCE, ANNONCE LA 7e CROISADE"
+    },
+    {
+      "id": "fresque_orgue",
+      "nom": "Fresque au-dessus de l'orgue (anges musiciens et roi David, TE DEUM LAUDAMUS)",
+      "position": {
+        "x": 0,
+        "y": 0.02,
+        "z": 13.5
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 0.02,
+        "hauteur": 8.5
+      },
+      "rotation_deg": 0,
+      "materiau": "peinture murale sur fond creme, rinceaux bruns",
+      "confiance": "estimé",
+      "notes": "AJOUTEE (v3). Peinte sur le revers du mur d'entree, dans le profil de la voute (naissance 13,5 m, cle 22 m), derriere et au-dessus du buffet d'orgue. Photos New_Orleans_St_Louis_Cathedral_organ et November_2025_-_15. Dans la ville, le plafond de tribune descendu par interieur.py en cache le haut.",
+      "inscription": "TE DEUM LAUDAMUS + TE DOMINUM CONFITEMUR"
+    },
+    {
+      "id": "inscription_sanctuaire",
+      "nom": "Bandeau EGO SUM VIA ET VERITAS ET VITA (mur du fond du sanctuaire)",
+      "position": {
+        "x": 0,
+        "y": 61.92,
+        "z": 12.6
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 0.08,
+        "hauteur": 0.75
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc creme, lettres dorees",
+      "confiance": "estimé",
+      "notes": "v5 (decision de l'utilisateur : on deplace l'inscription, pas les statues) : bandeau remonte a 12,6-13,35 m, au-dessus des statues de l'attique (sommet de la croix de la Foi a 11,6 m), pour rester entierement lisible depuis la nef et depuis le sanctuaire (vues 01 et 06) ; corniche a denticules au-dessus jusqu'a la fresque (13,5 m), cordon au-dessous. v4 : 10,5 m (cache par les statues). v3 : 12,3 m. VALIDE PAR L'UTILISATEUR (passe de finition) : bande au-dessus des statues de l'attique.",
+      "inscription": "EGO + SUM + VIA + ET + VERITAS + ET + VITA"
+    },
+    {
+      "id": "voute_berceau",
+      "nom": "Voute en berceau (profil elliptique)",
+      "position": {
+        "x": 0,
+        "y": 34.0,
+        "z": 13.5
+      },
+      "dimensions": {
+        "largeur": 12.8,
+        "profondeur": 56.0,
+        "hauteur": 8.5
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc peint et dore",
+      "confiance": "estimé",
+      "notes": "Naissance 13,5 m = dessus de l'entablement haut (v2 : deux ordres de colonnes, voir 'elevation'), cle 22 m (plage 18-24 m). Profil demi-ellipse a=6,4 m, b=8,5 m : hypothese, a verifier (l'arc de tete cote orgue parait en plein cintre sur la photo November_2025_-_15, ce qui donnerait une cle vers 20 m). Percee de lunettes (element 'lunettes'). La voute commence apres la tribune de l'orgue (y = 6 m), elle ne la recouvre pas. VALIDE PAR L'UTILISATEUR (passe de finition) : orientation de la Pentecote (haut vers l'autel)."
+    },
+    {
+      "id": "medaillon_central",
+      "nom": "Medaillon central de la voute (Pentecote / Trinite)",
+      "position": {
+        "x": 0,
+        "y": 31.0,
+        "z": 21.8
+      },
+      "dimensions": {
+        "largeur": 4.0,
+        "profondeur": 4.0,
+        "hauteur": 0.2
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc peint",
+      "confiance": "estimé",
+      "notes": "Diametre 4 m, position Y au milieu de la nef (estime)."
+    },
+    {
+      "id": "lunettes",
+      "nom": "Lunettes de la voute (une par travee et par cote)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 8.875,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 14.625,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 20.375,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 26.125,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 31.875,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 37.625,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 43.375,
+          "z": 13.5
+        },
+        {
+          "x": -6.4,
+          "y": 49.125,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 8.875,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 14.625,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 20.375,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 26.125,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 31.875,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 37.625,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 43.375,
+          "z": 13.5
+        },
+        {
+          "x": 6.4,
+          "y": 49.125,
+          "z": 13.5
+        }
+      ],
+      "dimensions": {
+        "largeur": 2.4,
+        "profondeur": 4.0,
+        "hauteur": 5.0
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc peint, encadrements dores",
+      "confiance": "estimé",
+      "notes": "EXCEPTION a la convention : x = plan du tympan (face du mur haut, x = +/-6,4), la lunette penetre vers l'axe de la nef ; l'emprise en X (2,4 m) n'est qu'indicative, elle resulte de l'intersection avec la voute. Profil : demi-ellipse d'axe horizontal selon X, ouverture 4,0 m a la naissance (selon Y), montee 5,0 m (sommet 18,5 m). Valeurs estimees d'apres les photos (lunettes profondes, en entonnoir, triangles a medaillons entre elles).",
+      "profil": {
+        "type": "demi-ellipse",
+        "axe": "X",
+        "demi_ouverture_m": 2.0,
+        "montee_m": 5.0
+      }
+    },
+    {
+      "id": "mur_haut_nef",
+      "nom": "Mur haut de la nef (tympans des lunettes)",
+      "instances": [
+        {
+          "x": -6.7,
+          "y": 34.0,
+          "z": 12.3
+        },
+        {
+          "x": 6.7,
+          "y": 34.0,
+          "z": 12.3
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.6,
+        "profondeur": 56.0,
+        "hauteur": 6.7
+      },
+      "rotation_deg": 0,
+      "materiau": "stuc creme",
+      "confiance": "estimé",
+      "notes": "Mur au-dessus de l'entablement haut, face interieure a x = +/-6,4, epaisseur 0,6 m. Visible seulement dans les lunettes (tympans), perce des fenetres hautes. De z = 12,3 a 19,0 m (sommet des lunettes + marge) : hypothese de construction."
+    },
+    {
+      "id": "fenetres_hautes",
+      "nom": "Fenetres hautes (dans les tympans des lunettes)",
+      "instances": [
+        {
+          "x": -6.4,
+          "y": 8.875,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 14.625,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 20.375,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 26.125,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 31.875,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 37.625,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 43.375,
+          "z": 14.3
+        },
+        {
+          "x": -6.4,
+          "y": 49.125,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 8.875,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 14.625,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 20.375,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 26.125,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 31.875,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 37.625,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 43.375,
+          "z": 14.3
+        },
+        {
+          "x": 6.4,
+          "y": 49.125,
+          "z": 14.3
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.3,
+        "profondeur": 1.8,
+        "hauteur": 2.4
+      },
+      "rotation_deg": 0,
+      "materiau": "verre clair, petits bois (4 x 3 carreaux)",
+      "confiance": "estimé",
+      "notes": "Une par travee et par cote, dans le tympan de la lunette, AU-DESSUS de l'entablement haut. Rectangulaires (pas en arc) sur les photos. Base 14,3 m, largeur 1,8 m (selon Y), hauteur 2,4 m : estimes. v1 : base 9,5 m, 2,0 x 4,0 m dans un mur plein (faux)."
+    },
+    {
+      "id": "vitraux_lateraux",
+      "nom": "Vitraux lateraux en arc (bas-cotes)",
+      "instances": [
+        {
+          "x": -12.2,
+          "y": 20.375,
+          "z": 1.0
+        },
+        {
+          "x": -12.2,
+          "y": 26.125,
+          "z": 1.0
+        },
+        {
+          "x": -12.2,
+          "y": 31.875,
+          "z": 1.0
+        },
+        {
+          "x": -12.2,
+          "y": 37.625,
+          "z": 1.0
+        },
+        {
+          "x": -12.2,
+          "y": 43.375,
+          "z": 1.0
+        },
+        {
+          "x": -12.2,
+          "y": 49.125,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 8.875,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 14.625,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 20.375,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 26.125,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 31.875,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 37.625,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 43.375,
+          "z": 1.0
+        },
+        {
+          "x": 12.2,
+          "y": 49.125,
+          "z": 1.0
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.3,
+        "profondeur": 1.5,
+        "hauteur": 3.8
+      },
+      "rotation_deg": 0,
+      "materiau": "vitrail figure (scenes de saint Louis) ou imposte coquille",
+      "confiance": "estimé",
+      "notes": "v3 : 1,5 m de large x 3,8 m, base 1,3 m (au-dessus du lambris), arc en plein cintre : proportions mesurees sur November_2025_-_15 et StLouisCath9Jul07AngelShellBowl (largeur ~1,3 a 1,7 fois le diametre d'une colonne basse, sommet sous le plancher de galerie). v2 : 2,0 x 4,5 m, base 1,0 (estime). Le champ z des instances (1,0) est remplace par base_z. Gauche : travees 3 a 8 (la chapelle BVM occupe les 2 premieres). Droite : 8 travees. Scenes exactes par fenetre non identifiees (trois motifs alternes).",
+      "base_z": 1.3,
+      "forme": "rectangle surmonte d'un demi-cercle (rayon = demi-largeur)"
+    },
+    {
+      "id": "vitraux_bleus_sanctuaire",
+      "nom": "Deux petits vitraux bleus en haut du mur du sanctuaire",
+      "instances": [
+        {
+          "x": -2.4,
+          "y": 62.1,
+          "z": 9.0
+        },
+        {
+          "x": 0.0,
+          "y": 62.1,
+          "z": 9.0
+        },
+        {
+          "x": 2.4,
+          "y": 62.1,
+          "z": 9.0
+        }
+      ],
+      "dimensions": {
+        "largeur": 1.1,
+        "profondeur": 0.3,
+        "hauteur": 0.9
+      },
+      "rotation_deg": 0,
+      "materiau": "vitrail bleu",
+      "confiance": "estimé",
+      "notes": "v3 : TROIS petits vitraux rectangulaires au-dessus de l'attique du retable, entre les statues (photos November_2025_-_14, StLouisCath9Jul07SanctAltar, New_Orleans_St_Louis_Cathedral_central_view) : x = -2,4 / 0 / 2,4, base 9,0 m (8,55 mesure, remonte de 0,45 m pour depasser l'attique a 8,7 m), 1,1 x 0,9 m, mesures en proportion avec le retable de 10 m (estime). y = 62,1 : verre a 0,1 m dans le mur du fond (reste dans l'enveloppe interieure de la ville, y < 62,19). v2 : deux vitraux a x = +/-8, base 14 m (position non verifiee, fausse)."
+    },
+    {
+      "id": "lustres",
+      "nom": "Lustres en laiton dore",
+      "instances": [
+        {
+          "x": -4.6,
+          "y": 8.875,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 14.625,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 20.375,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 26.125,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 31.875,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 37.625,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 43.375,
+          "z": 7.2
+        },
+        {
+          "x": -4.6,
+          "y": 49.125,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 8.875,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 14.625,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 20.375,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 26.125,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 31.875,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 37.625,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 43.375,
+          "z": 7.2
+        },
+        {
+          "x": 4.6,
+          "y": 49.125,
+          "z": 7.2
+        }
+      ],
+      "dimensions": {
+        "largeur": 1.8,
+        "profondeur": 1.8,
+        "hauteur": 1.5
+      },
+      "rotation_deg": 0,
+      "materiau": "laiton dore",
+      "confiance": "estimé",
+      "notes": "v3 : un lustre par travee et par cote (16), devant les galeries, a x = +/-4,6 (1,8 m de la face des colonnes), bas du lustre a 7,2 m (hauteur du dessus du parapet de galerie), d'apres St._Louis_Cathedral,_New_Orleans_Sanctuary_and_Galleries, central_view et November_2025_-_13 (deux etages de bras, 12 + 8 bougies, boules de laiton). Tige jusqu'a la voute. v2 : 3 lustres sur l'axe a 16 m (non vus sur les photos). ATTENTION : blender/interieur.py ajoute une lampe de PUISSANCE_LUSTRE par instance (16 au lieu de 3) : a reprendre a l'integration.",
+      "etages": [
+        {
+          "bras": 12,
+          "rayon_m": 0.85,
+          "z_bougie": 0.6
+        },
+        {
+          "bras": 8,
+          "rayon_m": 0.55,
+          "z_bougie": 1.12
+        }
+      ]
+    },
+    {
+      "id": "lustre_cristal",
+      "nom": "Lustre de cristal du sanctuaire",
+      "position": {
+        "x": 0,
+        "y": 56.0,
+        "z": 10.4
+      },
+      "dimensions": {
+        "largeur": 1.0,
+        "profondeur": 1.0,
+        "hauteur": 1.7
+      },
+      "rotation_deg": 0,
+      "materiau": "pampilles de cristal, couronne doree",
+      "confiance": "estimé",
+      "notes": "AJOUTE (v3). Sur l'axe, au-dessus du sanctuaire, devant la fresque (photos StLouisCath9Jul07SanctAltar, central_view). Position et taille estimees."
+    },
+    {
+      "id": "drapeaux",
+      "nom": "Drapeaux et bannieres suspendus le long de la nef, sur des hampes partant des parapets des galeries",
+      "position": {
+        "x": 0,
+        "y": 29.0,
+        "z": 7.0
+      },
+      "dimensions": {
+        "largeur": 12.0,
+        "profondeur": 40.25,
+        "hauteur": 2.4
+      },
+      "hampe": {
+        "x_pied": 6.0,
+        "z_pied": 7.0,
+        "inclinaison_deg": 35,
+        "longueur": 2.6,
+        "rayon": 0.018
+      },
+      "toile": {
+        "guindant": 1.2,
+        "battant": 1.6,
+        "debut_sur_hampe": 1.25
+      },
+      "y": [
+        6.0,
+        11.75,
+        17.5,
+        23.25,
+        29.0,
+        34.75,
+        40.5,
+        46.25
+      ],
+      "gauche": [
+        "diocese",
+        "pontifical",
+        "diocese",
+        "pontifical",
+        "diocese",
+        "pontifical",
+        "diocese",
+        "pontifical"
+      ],
+      "droite": [
+        "louisiane_1861",
+        "bordeaux_embleme",
+        "violet_etoile",
+        "etats_unis",
+        "france",
+        "royaume_uni",
+        "espagne",
+        "bourgogne"
+      ],
+      "rotation_deg": 0,
+      "materiau": "toile peinte (atlas calcule, textures_peintes.atlas_drapeaux), hampes en laiton",
+      "confiance": "estimé",
+      "notes": "AJOUTE (v5). New_Orleans_St_Louis_Cathedral_central_view, November_2025_-_15, Sanctuary_and_Galleries : une hampe par colonne haute, partant du haut du parapet de la galerie et montant vers la nef (environ 35 degres) ; la toile pend sous la hampe, le guindant le long de celle-ci. Cote gauche (x < 0) : drapeaux pontificaux jaune et blanc et bannieres jaunes a ecu (diocese) en alternance. Cote droit (x > 0), de l'entree vers le sanctuaire, d'apres central_view : Louisiane 1861 (rayures et etoile sur canton rouge), drapeau bordeaux a embleme, violet a etoile blanche, Etats-Unis, France, Royaume-Uni, Espagne, croix de Bourgogne. L'ordre change d'une photo a l'autre (November_2025_-_15 montre Royaume-Uni, Espagne, France, Etats-Unis cote tribune) : ordre, dessins des emblemes et tailles estimes. Positions y : colonnes hautes de 6 a 46,25 m ; les lustres pendent entre les colonnes (pas de collision). VALIDE PAR L'UTILISATEUR (passe de finition) : ordre et choix des drapeaux."
+    },
+    {
+      "id": "tribune_orgue",
+      "nom": "Tribune de l'orgue (plancher)",
+      "position": {
+        "x": 0,
+        "y": 3.0,
+        "z": 5.6
+      },
+      "dimensions": {
+        "largeur": 24.4,
+        "profondeur": 6.0,
+        "hauteur": 0.4
+      },
+      "rotation_deg": 0,
+      "materiau": "bois peint",
+      "confiance": "estimé",
+      "notes": "Dessus du plancher a 6,0 m (base 5,6 m), au niveau des galeries ; l'orgue est pose a 6,0 m. v1 : base a 6,0 m (le plancher recouvrait le pied de l'orgue). Balustrade a losanges. Sur la photo November_2025_-_15, le garde-corps de la tribune est un grand caisson galbe (~2 m) : a detailler en phase 2."
+    },
+    {
+      "id": "orgue_facade",
+      "nom": "Facade d'orgue (trois tourelles, horloge S. Fournier)",
+      "position": {
+        "x": 0,
+        "y": 1.25,
+        "z": 6.0
+      },
+      "dimensions": {
+        "largeur": 9.0,
+        "profondeur": 2.5,
+        "hauteur": 10.4
+      },
+      "rotation_deg": 0,
+      "materiau": "etain / bois peint, facade blanche avec pilastres",
+      "confiance": "sourcé (utilisateur) pour le plus grand tuyau ; reste estimé",
+      "notes": "v3 : les plus grands tuyaux font 9,8 m (source : utilisateur, 9,8 m ; ~32 pieds). Pieds poses au plancher de la tribune (z = 6,0) : sommet du plus grand tuyau a 15,8 m, couronnement de la tourelle centrale (0,6 m, estime) jusqu'a 16,4 m ; hauteur 10,4 = 9,8 + 0,6. Remplace la hauteur de 16 m (54 pieds, source de presentation peu fiable : peut-etre le buffet au sol de la nef) et l'estimation photo de 7 m (retenue pour le corps bas du buffet). Largeur 10 m, profondeur 2,5 m, disposition des tourelles, nombre et hauteur des autres tuyaux, hauteur du corps du buffet : ESTIMES. Fresque d'anges et David au-dessus. v4 : buffet resserre de 10 a 9 m (tourelles laterales a x = +/-3,55, 1,9 m ; plates-faces a +/-2,05, 1,1 m) pour degager les frises GLORIA / HONOR (photos November_2025_-_15 et St._Louis_Cathedral_Organ : buffet nettement plus etroit que la nef, frises visibles de part et d'autre) ; hauteur et plus grand tuyau (9,8 m) inchanges (decision de l'utilisateur). VALIDE PAR L'UTILISATEUR (passe de finition) : largeur 9 m et plus grand tuyau 9,8 m.",
+      "tuyaux": {
+        "plus_grand_m": 9.8,
+        "source_plus_grand": "utilisateur, 9,8 m",
+        "pied_z": 6.0,
+        "rayon_max_m": 0.17,
+        "retrait_front_m": 0.5,
+        "couronnement_m": 0.6,
+        "hauteur_corps_m": 7.0,
+        "confiance": "estimé (sauf plus_grand_m)",
+        "tourelles": [
+          {
+            "nom": "grand corps (centre)",
+            "x": 0.0,
+            "largeur": 3.0,
+            "nombre": 9,
+            "plus_grand_m": 9.8,
+            "decroissance_m": 0.35
+          },
+          {
+            "nom": "tourelle gauche",
+            "x": -3.55,
+            "largeur": 1.9,
+            "nombre": 7,
+            "plus_grand_m": 7.6,
+            "decroissance_m": 0.3
+          },
+          {
+            "nom": "tourelle droite",
+            "x": 3.55,
+            "largeur": 1.9,
+            "nombre": 7,
+            "plus_grand_m": 7.6,
+            "decroissance_m": 0.3
+          }
+        ],
+        "plates_faces": [
+          {
+            "nom": "plate-face gauche",
+            "x": -2.05,
+            "largeur": 1.1,
+            "nombre": 4,
+            "plus_grand_m": 5.4,
+            "decroissance_m": 0.25
+          },
+          {
+            "nom": "plate-face droite",
+            "x": 2.05,
+            "largeur": 1.1,
+            "nombre": 4,
+            "plus_grand_m": 5.4,
+            "decroissance_m": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "porte_centrale",
+      "nom": "Porte d'entree centrale",
+      "position": {
+        "x": 0,
+        "y": 0.2,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 3.2,
+        "profondeur": 0.4,
+        "hauteur": 5.55
+      },
+      "rotation_deg": 0,
+      "materiau": "bois, imposte a motifs",
+      "confiance": "relevé sur photo",
+      "notes": "Largeur 3,2 m et 5,55 m sous la clé, relevées sur la façade (choix de l'utilisateur : 3,2 × 5,55 m)."
+    },
+    {
+      "id": "chaire_coquille",
+      "nom": "Chaire en coquille (estrade du sanctuaire, contre le pilier droit)",
+      "position": {
+        "x": 5.7,
+        "y": 53.2,
+        "z": 0.3
+      },
+      "dimensions": {
+        "largeur": 1.32,
+        "profondeur": 1.32,
+        "hauteur": 4.1
+      },
+      "rotation_deg": 0,
+      "materiau": "bois sombre sculpte, coquille Saint-Jacques",
+      "confiance": "estimé (position relevée sur photos)",
+      "notes": "v4 : deplacee de y = 46,25 (travee 8, au sol de la nef) a y = 53,2, sur l'estrade du sanctuaire (z = 0,3), adossee a la face du mur lateral du sanctuaire (appui_x = 6,4) juste apres la derniere colonne (y = 52). Sources : New_Orleans_St_Louis_Cathedral_central_view (chaire au bout de la colonnade droite, au niveau des palmiers du sanctuaire, au-dela du dernier banc), November_2025_-_13 (chaire posee sur l'estrade a moquette bleue, marches de l'estrade devant, stalles du choeur a gauche = cote sanctuaire, escalier a balustres arrivant de ce cote, saint Joseph sur le mur du bas-cote derriere a droite). Cuve : appui a 1,88 m au-dessus de l'estrade, coquille de 1,7 m jusqu'a 4,1 m (4,4 m au-dessus de la nef, sous l'entablement bas a 4,5 m) (proportions mesurees sur November_2025_-_13, echelle = garde-corps de 1 m environ ; estime). v3 : x = 5,3, y = 46,25, hauteur 3,75 (estime). VALIDE PAR L'UTILISATEUR (passe de finition) : chaire a y = 53,2 sur l'estrade.",
+      "appui_x": 6.4
+    },
+    {
+      "id": "font_baptismal",
+      "nom": "Font baptismal (marbre blanc, couvercle laiton)",
+      "position": {
+        "x": 9.3,
+        "y": 49.5,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 1.2,
+        "profondeur": 1.2,
+        "hauteur": 1.2
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre blanc, laiton dore",
+      "confiance": "estimé",
+      "notes": "Hauteur 1,1 a 1,3 m (estime). Sur tapis bleu, cote droit pres du sanctuaire."
+    },
+    {
+      "id": "ange_benitier",
+      "nom": "Statues d'anges-benitier (marbre, coquille)",
+      "instances": [
+        {
+          "x": -1.55,
+          "y": 6.7,
+          "z": 0
+        },
+        {
+          "x": 1.55,
+          "y": 6.7,
+          "z": 0
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.6,
+        "profondeur": 0.6,
+        "hauteur": 1.35
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre clair sur socle gris",
+      "confiance": "estimé",
+      "notes": "Hauteur de la statue 1,2 a 1,5 m (estime), sur un socle-colonne gris de 0,95 m (hypothese, mesure par rapport aux bancs sur StLouisCath9Jul07AngelShellBowl). v3 : de part et d'autre de l'allee centrale, devant le dernier banc (cote entree), d'apres New_Orleans_St_Louis_Cathedral_central_view ; v2 : x = +/-9, y = 17,5 (bas-cotes, estime)."
+    },
+    {
+      "id": "jeanne_arc",
+      "nom": "Statue de Jeanne d'Arc (1920, sur console)",
+      "position": {
+        "x": -5.9,
+        "y": 29.0,
+        "z": 4.0
+      },
+      "dimensions": {
+        "largeur": 0.6,
+        "profondeur": 0.6,
+        "hauteur": 2.25
+      },
+      "rotation_deg": 0,
+      "materiau": "pierre peinte, armure argentee et doree",
+      "confiance": "estimé",
+      "notes": "Console en bois fixee au pilier, mi-hauteur (base 4,0 m, estime). Hauteur 2,0 a 2,5 m (estime). Cote gauche, sur le pilier de la file gauche (x = -5,9, face de la colonne d'axe x = -6,4), a y = 29 (choix de l'utilisateur : pilier gauche). v2 : la base de 4,0 m avait ete choisie a mi-hauteur d'une colonne de 8,5 m (ordre unique, faux). Sur la photo November_2025_-_15, une statue en armure est sur console au mur du fond, a gauche de la porte : position a revoir."
+    },
+    {
+      "id": "saint_joseph",
+      "nom": "Statue de saint Joseph avec l'Enfant (mur droit)",
+      "position": {
+        "x": 11.8,
+        "y": 48.5,
+        "z": 1.5
+      },
+      "dimensions": {
+        "largeur": 0.7,
+        "profondeur": 0.7,
+        "hauteur": 1.6
+      },
+      "rotation_deg": 0,
+      "materiau": "plâtre peint / bois",
+      "confiance": "estimé",
+      "notes": "Hauteur 1,6 m ajoutee (non sourcee). Sur console au mur, pres de la chaire."
+    },
+    {
+      "id": "chapelle_bvm",
+      "nom": "Chapelle BVM (alcove, fond de nef, cote gauche)",
+      "position": {
+        "x": -10.5,
+        "y": 9.25,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 3.4,
+        "profondeur": 5.5,
+        "hauteur": 4.5
+      },
+      "rotation_deg": 0,
+      "materiau": "lambris gris, moquette bleue",
+      "confiance": "estimé",
+      "notes": "Alcove de 3,4 m de profondeur dans le bas-cote gauche, travee 1 a 2 (position estimee). Hauteur 4,5 m (estime)."
+    },
+    {
+      "id": "autel_bvm",
+      "nom": "Autel BVM (marbre clair, monogramme BVM)",
+      "position": {
+        "x": -11.5,
+        "y": 9.25,
+        "z": 0
+      },
+      "dimensions": {
+        "largeur": 0.7,
+        "profondeur": 1.5,
+        "hauteur": 0.9
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre clair",
+      "confiance": "estimé",
+      "notes": "Hauteur de table 0,9 m (estime, standard). Sur gradin de marbre."
+    },
+    {
+      "id": "statue_bvm",
+      "nom": "Statue doree de la Vierge couronnee",
+      "position": {
+        "x": -9.6,
+        "y": 11.0,
+        "z": 1.2
+      },
+      "dimensions": {
+        "largeur": 0.8,
+        "profondeur": 0.8,
+        "hauteur": 1.8
+      },
+      "rotation_deg": 0,
+      "materiau": "bois dore",
+      "confiance": "estimé",
+      "notes": "Hauteur 1,8 m (estime). Sur piedestal, base 1,2 m."
+    },
+    {
+      "id": "niche_therese",
+      "nom": "Niche de Sainte-Therese (arc, fond bleu clair)",
+      "position": {
+        "x": 11.8,
+        "y": 11.75,
+        "z": 1.0
+      },
+      "dimensions": {
+        "largeur": 0.8,
+        "profondeur": 2.2,
+        "hauteur": 3.5
+      },
+      "rotation_deg": 0,
+      "materiau": "marbre gris (colonnes), fond bleu",
+      "confiance": "estimé",
+      "notes": "Enfoncement dans le mur du bas-cote droit, pres de l'entree. Base 1,0 m, hauteur 3,5 m (estime). Plaques Bienville 1718 et Jaricot 1932 sur le mur.",
+      "notes_integration": "Deplacee pour l'integration dans la ville : a y = 3,0 elle tombait dans la tour d'angle droite de la ville (octogone plein, face vers la nef a y ~ 4,45). La travee entre la tour et le premier vitrail (y 4,45 a 8,1) est trop courte pour la niche et ses deux plaques (4,3 m) ; elle passe a la travee suivante, entre les vitraux de y 8,875 et 14,625 (plaques ramenees a +/- 1,5 m : HYPOTHESES niche_plaques_ecart). Sur la photo Shrine_to_Our_Lady, la niche est dans un renfoncement pres de l'entree et les plaques sur le mur voisin."
+    },
+    {
+      "id": "sieges_episcopaux",
+      "nom": "Sieges episcopaux (dossier haut, velours creme)",
+      "instances": [
+        {
+          "x": 4.4,
+          "y": 55.0,
+          "z": 0.3
+        },
+        {
+          "x": 4.4,
+          "y": 57.0,
+          "z": 0.3
+        }
+      ],
+      "dimensions": {
+        "largeur": 0.8,
+        "profondeur": 0.7,
+        "hauteur": 2.15
+      },
+      "rotation_deg": 0,
+      "materiau": "bois sculpte, velours creme, estrade bordeaux",
+      "confiance": "estimé",
+      "notes": "Hauteur du dossier 2,0 a 2,3 m (estime, retenu 2,15). Deux sieges. Position a droite du sanctuaire : estimee."
+    },
+    {
+      "id": "bancs",
+      "nom": "Bancs en bois (nef de part et d'autre de l'allee centrale, et bas-cotes)",
+      "instances": [
+        {
+          "x": -3.3,
+          "y": 26.3,
+          "z": 0
+        },
+        {
+          "x": 3.3,
+          "y": 26.3,
+          "z": 0
+        },
+        {
+          "x": -9.3,
+          "y": 29.15,
+          "z": 0
+        },
+        {
+          "x": 9.3,
+          "y": 26.3,
+          "z": 0
+        }
+      ],
+      "dimensions": {
+        "largeur": 4.2,
+        "profondeur": 37.1,
+        "hauteur": 0.95
+      },
+      "rotation_deg": 0,
+      "materiau": "bois brun moyen, joues a croix sculptees",
+      "confiance": "estimé",
+      "notes": "v3 : un banc de 4,2 m par rangee et par bloc (les photos montrent des bancs continus de l'allee aux colonnes), dossier 0,95 m, assise 0,45 m. Quatre blocs : nef (x 1,2 a 5,4 de chaque cote, allee centrale 2,4 m) et bas-cotes (x 7,2 a 11,4 : passage de 0,8 m le long du mur), vus sur central_view, November_2025_-_15 et StLouisCath9Jul07AngelShellBowl. Rangees de y = 7,8 a 44,85 (pas 0,95 m, 40 rangees) : l'espace devant le sanctuaire (y 45 a 52) reste libre pour la chaire et le font baptismal ; bas-cote gauche a partir de y = 13,5 (chapelle BVM devant). instances = centres des blocs ; profondeur = etendue en y du bloc de la nef. v2 : 36 rangees, pas 1,0, y 8 a 44, deux blocs.",
+      "rangees": {
+        "y_premiere": 7.8,
+        "pas": 0.95,
+        "nombre": 40,
+        "y_premiere_bas_cote_gauche": 13.5,
+        "x_nef": [
+          1.2,
+          5.4
+        ],
+        "x_bas_cotes": [
+          7.2,
+          11.4
+        ],
+        "confiance": "estimé",
+        "y_libre_bas_cote_droit": [
+          10.3,
+          13.3
+        ],
+        "notes_integration": "y_libre_bas_cote_droit : pas de bancs dans le bas-cote droit entre y 10,3 et 13,3, devant la niche de sainte Therese et son rack de cierges deplaces a y = 11,75 pour l'integration (sur Shrine_to_Our_Lady, l'espace devant la niche est libre)."
+      },
+      "banc": {
+        "profondeur": 0.66,
+        "hauteur_dossier": 0.95,
+        "hauteur_assise": 0.45,
+        "epaisseur_joue": 0.06,
+        "confiance": "estimé",
+        "notes": "dimensions courantes de banc d'eglise, proportions verifiees sur StLouisCath9Jul07AngelShellBowl"
+      }
+    },
+    {
+      "id": "cierges_votifs",
+      "nom": "Rack de cierges votifs (verre bleu)",
+      "instances": [
+        {
+          "x": -9.3,
+          "y": 4.0,
+          "z": 1.0
+        },
+        {
+          "x": 11.3,
+          "y": 11.75,
+          "z": 1.0
+        }
+      ],
+      "notes_v3": "v3 : deuxieme rack sous la niche de sainte Therese (photo Shrine_to_Our_Lady : rangees de cierges sous la niche). z = dessus du pietement (gradins de godets de 1,0 a 1,35 m), pietement metallique depuis le sol (hypothese).",
+      "dimensions": {
+        "largeur": 1.0,
+        "profondeur": 0.4,
+        "hauteur": 1.0
+      },
+      "rotation_deg": 0,
+      "materiau": "verre bleu, metal dore",
+      "confiance": "estimé",
+      "notes": "Position non precisee sur les photos ; emplacement a choisir (non trace en plan).",
+      "notes_integration": "Deplaces pour l'integration dans la ville : a y = 3,0 les deux racks tombaient dans les tours d'angle. Rack gauche avance a y = 4,0 (premier point hors de l'octogone de la tour gauche a x = -9,3) ; rack droit sous la niche de sainte Therese, deplacee a y = 11,75."
+    }
+  ],
+  "elevation": {
+    "description": "Deux ordres superposes de chaque cote de la nef (axe x = +/-6,4 m), verifies sur les photos St._Louis_Cathedral,_New_Orleans_Sanctuary_and_Galleries.jpg et Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_15.jpg.",
+    "niveaux": [
+      {
+        "de": 0.0,
+        "a": 4.5,
+        "element": "colonnes_basses",
+        "confiance": "estimé",
+        "notes": "Ordre toscan, chapiteaux dores. Rapport hauteur / diametre ~5 mesure sur les photos."
+      },
+      {
+        "de": 4.5,
+        "a": 6.0,
+        "element": "entablement_bas",
+        "confiance": "estimé",
+        "notes": "Architrave, frise et corniche a denticules sous la galerie."
+      },
+      {
+        "de": 5.6,
+        "a": 6.0,
+        "element": "galeries_plancher",
+        "confiance": "estimé",
+        "notes": "Dessus du plancher de galerie a 6,0 m (valeur de la tache, dans la plage 6-7 m de dimensions.json)."
+      },
+      {
+        "de": 6.0,
+        "a": 7.0,
+        "element": "galeries_balustrade",
+        "confiance": "estimé",
+        "notes": "Balustrade PLEINE (parapet mouluré) cote nef, pas de balustres ; galerie ouverte sur la nef."
+      },
+      {
+        "de": 7.0,
+        "a": 12.3,
+        "element": "colonnes_hautes",
+        "confiance": "estimé",
+        "notes": "Ordre ionique, volutes dorees ; colonnes posees sur le parapet de la galerie."
+      },
+      {
+        "de": 12.3,
+        "a": 13.5,
+        "element": "entablement_haut",
+        "confiance": "estimé",
+        "notes": "Entablement a denticules ; le plafond plat des galeries est a son niveau bas (12,3 m)."
+      },
+      {
+        "de": 13.5,
+        "a": 18.5,
+        "element": "lunettes",
+        "confiance": "estimé",
+        "notes": "Une lunette par travee et par cote ; fenetre haute dans le tympan."
+      },
+      {
+        "de": 13.5,
+        "a": 22.0,
+        "element": "voute_berceau",
+        "confiance": "estimé",
+        "notes": "Naissance 13,5 m = dessus de l'entablement haut."
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "version": "v2",
+      "objet": "Elevation laterale de la nef",
+      "avant": "Un seul ordre de colonnes de 8,5 m (element 'colonnes'), entablement 8,5-9,5 m, mur plein de 9,5 a 13,5 m avec fenetres hautes a 9,5 m, bas-cotes de 9,5 m de haut, balustrade de 0,15 m posee a 6,4 m.",
+      "apres": "Deux ordres : colonnes_basses 0-4,5 m, entablement_bas 4,5-6,0 m, galerie (dessus 6,0 m) ouverte sur la nef avec balustrade pleine 6,0-7,0 m, colonnes_hautes 7,0-12,3 m, entablement_haut 12,3-13,5 m, lunettes de voute 13,5-18,5 m avec fenetres hautes 14,3-16,7 m. Plafond des galeries a 12,3 m. Plancher de tribune aligne sur la galerie (dessus 6,0 m).",
+      "source": "Photos St._Louis_Cathedral,_New_Orleans_Sanctuary_and_Galleries.jpg et Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_15.jpg (vues de la nef). Hauteurs de detail mesurees en proportions sur ces photos : estimees."
+    }
+  ],
+  "raccord_ville": {
+    "source": "blender/cathedral.py, fonctions nave() (HW = 12,8 ; D = depth) et cathedral() (appel nave(b, F, 54.)). Ville non modifiee.",
+    "repere_ville": "Repere F de la facade : F = F0.at(0, 4,0, 0,16) puis .at(0, 0, 0,15) ; y = 0 au plan de la facade, y vers le chevet.",
+    "demi_largeur_ville_m": 12.8,
+    "demi_largeur_json_m": 12.8,
+    "demi_largeur_statut": "coherent : les murs lateraux de la ville sont des plans a x = +/-12,8 (embrasures de 0,35 m vers l'interieur) ; la face exterieure des murs du JSON (12,2 + 0,6 d'epaisseur) tombe a 12,8.",
+    "profondeur_ville_m": 54.0,
+    "profondeur_ville_note": "nave(b, F, 54.) : mur de chevet a y = 54 dans le repere F, facade a y = 0 (embrasure de 0,5 m). Longueur interieure disponible ~53 a 54 m.",
+    "profondeur_json_m": 62.0,
+    "profondeur_json_note": "6 (tribune) + 8 x 5,75 (colonnade) + 8 (estrade) + 2 (retable), murs de fond en plus (0,6 m chacun).",
+    "ecart_profondeur_m": 8.0,
+    "decision": "RETENU par l'utilisateur : longueur interieure 62 m (la ville doit passer de nave(b, F, 54.) a 62 m) ; hauteur de voute 22 m (la ville doit etre adaptee : faitage actuel 19,3 m). Ville non modifiee par cette tache.",
+    "hauteurs_ville": {
+      "corniche_nef_m": 13.2,
+      "faitage_nef_m": 19.3,
+      "note": "nave() : zn = 13,2 (corniche), toit a deux pentes de hr = 6,1 m (faitage 19,3 m dans le repere F). La cle de voute interieure (22 m + 0,3) et le haut des lunettes (18,5 m a x = 6,4, sous un toit a ~16 m a cet endroit) depassent le toit de la ville : a traiter a l'integration."
+    },
+    "origine_interieur_dans_ville": "y_json = 0 (seuil) <-> y_F ~ 0,5 (face interieure de la facade) ; z_json = 0 <-> haut du socle de nef de la ville (z_F = 0,5) : a verifier a l'integration."
+  }
+}

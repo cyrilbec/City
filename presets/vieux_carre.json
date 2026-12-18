@@ -1,0 +1,36 @@
+{
+  "name": "La Nouvelle-Orléans — Vieux Carré",
+  "seed": 1718,
+  "north_deg": -40,
+  "layout": "grid",
+  "widths": {"main": 13.5, "minor": 12.3},
+  "sidewalk": {"main": 2.8, "minor": 2.5},
+  "grid": {
+    "x_streets": ["Canal St", "Iberville St", "Bienville St", "Conti St", "St. Louis St", "Toulouse St", "St. Peter St",
+                  "St. Ann St", "Dumaine St", "St. Philip St", "Ursulines Ave", "Governor Nicholls St", "Barracks St", "Esplanade Ave"],
+    "y_streets": ["Decatur St", "Chartres St", "Royal St", "Bourbon St", "Dauphine St", "Burgundy St", "N Rampart St"],
+    "block_w": [93, 97], "block_h": [94, 97], "jitter": 0.4,
+    "main": ["Canal St", "Esplanade Ave", "N Rampart St", "Decatur St"],
+    "street_widths": {"Canal St": 50, "Esplanade Ave": 30, "N Rampart St": 28, "Decatur St": 18},
+    "partial_streets": [{"name": "Orleans St", "between": ["St. Peter St", "St. Ann St"], "from": "Royal St", "to": "N Rampart St", "width": 13.5}]
+  },
+  "water": {"side": "south", "distance": 85, "width": 600},
+  "districts": [
+    {"name": "Canal Street", "zone": {"type": "along", "streets": ["Canal St"]}, "frontage": [10, 18], "depth": 34,
+     "styles": {"commercial_brick": 1}, "shops": 1},
+    {"name": "Bourbon et Royal", "zone": {"type": "along", "streets": ["Bourbon St", "Royal St", "Decatur St", "Chartres St"]},
+     "frontage": [6.5, 13], "depth": 36, "styles": {"creole_townhouse": 0.82, "commercial_brick": 0.14, "creole_cottage": 0.04}, "shops": 0.6},
+    {"name": "Lac résidentiel", "zone": {"type": "band", "axis": "y", "min": 0.18}, "frontage": [7, 12], "depth": 34,
+     "styles": {"creole_cottage": 0.5, "shotgun_house": 0.2, "creole_townhouse": 0.3}, "shops": 0.08},
+    {"name": "Cœur créole", "zone": {"type": "all"}, "frontage": [6.5, 12], "depth": 36,
+     "styles": {"creole_townhouse": 0.8, "creole_cottage": 0.16, "commercial_brick": 0.04}, "shops": 0.25}
+  ],
+  "landmarks": [
+    {"type": "st_louis_cathedral", "streets": ["St. Peter St", "St. Ann St", "Chartres St", "Royal St"], "facing": "Chartres St"},
+    {"type": "jackson_square", "streets": ["St. Peter St", "St. Ann St", "Decatur St", "Chartres St"], "facing": "Decatur St"},
+    {"type": "row", "style": "pontalba", "depth": 17, "streets": ["Toulouse St", "St. Peter St", "Decatur St", "Chartres St"], "facing": "St. Peter St"},
+    {"type": "row", "style": "pontalba", "depth": 17, "streets": ["St. Ann St", "Dumaine St", "Decatur St", "Chartres St"], "facing": "St. Ann St"}
+  ],
+  "props": {"lamp_spacing": 30, "tree_spacing": 0, "lamp": "lantern", "signs": "us", "skyline": "west", "outskirts": "houses", "crowd": 1.0},
+  "courtyard_trees": 0.35
+}

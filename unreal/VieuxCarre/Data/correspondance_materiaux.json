@@ -1,0 +1,2707 @@
+{
+ "aggregate": {
+  "asset": "/Game/Ville/Materiaux/MI_aggregate.MI_aggregate",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "aggregate",
+  "source": "ue_v2"
+ },
+ "alloy": {
+  "asset": "/Game/Ville/Materiaux/MI_alloy.MI_alloy",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "alloy",
+  "source": "ue_v2"
+ },
+ "anthurium_botany_01": {
+  "asset": "/Game/Ville/Materiaux/MI_anthurium_botany_01.MI_anthurium_botany_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "anthurium_botany_01",
+  "source": "ue_v2"
+ },
+ "asphalt": {
+  "asset": "/Game/Ville/Materiaux/MI_asphalt.MI_asphalt",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "asphalt",
+  "source": "ue_v2"
+ },
+ "banana": {
+  "asset": "/Game/Ville/Materiaux/MI_banana.MI_banana",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "banana",
+  "source": "ue_v2"
+ },
+ "bark": {
+  "asset": "/Game/Ville/Materiaux/MI_bark.MI_bark",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "bark",
+  "source": "ue_v2"
+ },
+ "beam": {
+  "asset": "/Game/Ville/Materiaux/MI_beam.MI_beam",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "beam",
+  "source": "ue_v2"
+ },
+ "blade": {
+  "asset": "/Game/Ville/Materiaux/MI_blade.MI_blade",
+  "indices": [
+   "geometrie_random_per_island"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "blade",
+  "source": "ue_v2"
+ },
+ "boutique": {
+  "asset": "/Game/Ville/Materiaux/MI_boutique.MI_boutique",
+  "indices": [
+   "coord_uv",
+   "geometrie_incoming",
+   "objet_location"
+  ],
+  "lit": [
+   "Col",
+   "rnd"
+  ],
+  "maitre": "M_Verre",
+  "slot": "boutique",
+  "source": "ue_v2"
+ },
+ "brick": {
+  "asset": "/Game/Ville/Materiaux/MI_brick.MI_brick",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "brick",
+  "source": "ue_v2"
+ },
+ "brickpave": {
+  "asset": "/Game/Ville/Materiaux/MI_brickpave.MI_brickpave",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "brickpave",
+  "source": "ue_v2"
+ },
+ "briquet": {
+  "asset": "/Game/Ville/Materiaux/MI_briquet.MI_briquet",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "briquet",
+  "source": "ue_v2"
+ },
+ "bronze": {
+  "asset": "/Game/Ville/Materiaux/MI_bronze.MI_bronze",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "bronze",
+  "source": "ue_v2"
+ },
+ "bronze_statue": {
+  "asset": "/Game/Ville/Materiaux/MI_bronze_statue.MI_bronze_statue",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "bronze_statue",
+  "source": "ue_v2"
+ },
+ "bulb": {
+  "asset": "/Game/Ville/Materiaux/MI_bulb.MI_bulb",
+  "indices": [],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Emissif",
+  "slot": "bulb",
+  "source": "ue_v2"
+ },
+ "calathea_orbifolia_01": {
+  "asset": "/Game/Ville/Materiaux/MI_calathea_orbifolia_01.MI_calathea_orbifolia_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "calathea_orbifolia_01",
+  "source": "ue_v2"
+ },
+ "canvas": {
+  "asset": "/Game/Ville/Materiaux/MI_canvas.MI_canvas",
+  "indices": [
+   "geometrie_position",
+   "translucide"
+  ],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "canvas",
+  "source": "ue_v2"
+ },
+ "carbody": {
+  "asset": "/Game/Ville/Materiaux/MI_carbody.MI_carbody",
+  "indices": [
+   "geometrie_backfacing",
+   "geometrie_position"
+  ],
+  "lit": [
+   "rnd",
+   "tint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "carbody",
+  "source": "ue_v2"
+ },
+ "cardboard_box_01": {
+  "asset": "/Game/Ville/Materiaux/MI_cardboard_box_01.MI_cardboard_box_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "cardboard_box_01",
+  "source": "ue_v2"
+ },
+ "carglass": {
+  "asset": "/Game/Ville/Materiaux/MI_carglass.MI_carglass",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "carglass",
+  "source": "ue_v2"
+ },
+ "carglass.001": {
+  "asset": "/Game/Ville/Materiaux/MI_carglass_001.MI_carglass_001",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "carglass_001",
+  "source": "ue_v2"
+ },
+ "carpaint": {
+  "asset": "/Game/Ville/Materiaux/MI_carpaint.MI_carpaint",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "carpaint",
+  "source": "ue_v2"
+ },
+ "cast": {
+  "asset": "/Game/Ville/Materiaux/MI_cast.MI_cast",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "cast",
+  "source": "ue_v2"
+ },
+ "clock": {
+  "asset": "/Game/Ville/Materiaux/MI_clock.MI_clock",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "clock",
+  "source": "ue_v2"
+ },
+ "cloth": {
+  "asset": "/Game/Ville/Materiaux/MI_cloth.MI_cloth",
+  "indices": [],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "cloth",
+  "source": "ue_v2"
+ },
+ "clothc": {
+  "asset": "/Game/Ville/Materiaux/MI_clothc.MI_clothc",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "clothc",
+  "source": "ue_v2"
+ },
+ "clothc.001": {
+  "asset": "/Game/Ville/Materiaux/MI_clothc_001.MI_clothc_001",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "clothc_001",
+  "source": "ue_v2"
+ },
+ "covered_car": {
+  "asset": "/Game/Ville/Materiaux/MI_covered_car.MI_covered_car",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "covered_car",
+  "source": "ue_v2"
+ },
+ "covered_car.001": {
+  "asset": "/Game/Ville/Materiaux/MI_covered_car_001.MI_covered_car_001",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "covered_car_001",
+  "source": "ue_v2"
+ },
+ "crown": {
+  "asset": "/Game/Ville/Materiaux/MI_crown.MI_crown",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "crown",
+  "source": "ue_v2"
+ },
+ "curb": {
+  "asset": "/Game/Ville/Materiaux/MI_curb.MI_curb",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "curb",
+  "source": "ue_v2"
+ },
+ "display": {
+  "asset": "/Game/Ville/Materiaux/MI_display.MI_display",
+  "indices": [],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Emissif",
+  "slot": "display",
+  "source": "ue_v2"
+ },
+ "exterior_aircon_unit_rusted_01": {
+  "asset": "/Game/Ville/Materiaux/MI_exterior_aircon_unit_rusted_01.MI_exterior_aircon_unit_rusted_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "exterior_aircon_unit_rusted_01",
+  "source": "ue_v2"
+ },
+ "exterior_aircon_unit_rusted_02": {
+  "asset": "/Game/Ville/Materiaux/MI_exterior_aircon_unit_rusted_02.MI_exterior_aircon_unit_rusted_02",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "exterior_aircon_unit_rusted_02",
+  "source": "ue_v2"
+ },
+ "f001_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f001_body.MI_f001_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f001_body",
+  "source": "ue_v2"
+ },
+ "f001_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f001_head.MI_f001_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f001_head",
+  "source": "ue_v2"
+ },
+ "f001_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f001_opacity.MI_f001_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f001_opacity",
+  "source": "ue_v2"
+ },
+ "f002_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f002_body.MI_f002_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f002_body",
+  "source": "ue_v2"
+ },
+ "f002_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f002_head.MI_f002_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f002_head",
+  "source": "ue_v2"
+ },
+ "f002_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f002_opacity.MI_f002_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f002_opacity",
+  "source": "ue_v2"
+ },
+ "f003_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f003_body.MI_f003_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f003_body",
+  "source": "ue_v2"
+ },
+ "f003_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f003_head.MI_f003_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f003_head",
+  "source": "ue_v2"
+ },
+ "f003_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f003_opacity.MI_f003_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f003_opacity",
+  "source": "ue_v2"
+ },
+ "f004_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f004_body.MI_f004_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f004_body",
+  "source": "ue_v2"
+ },
+ "f004_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f004_head.MI_f004_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f004_head",
+  "source": "ue_v2"
+ },
+ "f004_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f004_opacity.MI_f004_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f004_opacity",
+  "source": "ue_v2"
+ },
+ "f005_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f005_body.MI_f005_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f005_body",
+  "source": "ue_v2"
+ },
+ "f005_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f005_head.MI_f005_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f005_head",
+  "source": "ue_v2"
+ },
+ "f005_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f005_opacity.MI_f005_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f005_opacity",
+  "source": "ue_v2"
+ },
+ "f006_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f006_body.MI_f006_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f006_body",
+  "source": "ue_v2"
+ },
+ "f006_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f006_head.MI_f006_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f006_head",
+  "source": "ue_v2"
+ },
+ "f006_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f006_opacity.MI_f006_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f006_opacity",
+  "source": "ue_v2"
+ },
+ "f007_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f007_body.MI_f007_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f007_body",
+  "source": "ue_v2"
+ },
+ "f007_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f007_head.MI_f007_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f007_head",
+  "source": "ue_v2"
+ },
+ "f007_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f007_opacity.MI_f007_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f007_opacity",
+  "source": "ue_v2"
+ },
+ "f008_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f008_body.MI_f008_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f008_body",
+  "source": "ue_v2"
+ },
+ "f008_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f008_head.MI_f008_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f008_head",
+  "source": "ue_v2"
+ },
+ "f008_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f008_opacity.MI_f008_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f008_opacity",
+  "source": "ue_v2"
+ },
+ "f009_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f009_body.MI_f009_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f009_body",
+  "source": "ue_v2"
+ },
+ "f009_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f009_head.MI_f009_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f009_head",
+  "source": "ue_v2"
+ },
+ "f009_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f009_opacity.MI_f009_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f009_opacity",
+  "source": "ue_v2"
+ },
+ "f010_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f010_body.MI_f010_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f010_body",
+  "source": "ue_v2"
+ },
+ "f010_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f010_head.MI_f010_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f010_head",
+  "source": "ue_v2"
+ },
+ "f010_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f010_opacity.MI_f010_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f010_opacity",
+  "source": "ue_v2"
+ },
+ "f011_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f011_body.MI_f011_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f011_body",
+  "source": "ue_v2"
+ },
+ "f011_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f011_head.MI_f011_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f011_head",
+  "source": "ue_v2"
+ },
+ "f011_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f011_opacity.MI_f011_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f011_opacity",
+  "source": "ue_v2"
+ },
+ "f012_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f012_body.MI_f012_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f012_body",
+  "source": "ue_v2"
+ },
+ "f012_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f012_head.MI_f012_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f012_head",
+  "source": "ue_v2"
+ },
+ "f012_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f012_opacity.MI_f012_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f012_opacity",
+  "source": "ue_v2"
+ },
+ "f014_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f014_body.MI_f014_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f014_body",
+  "source": "ue_v2"
+ },
+ "f014_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f014_head.MI_f014_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f014_head",
+  "source": "ue_v2"
+ },
+ "f014_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f014_opacity.MI_f014_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f014_opacity",
+  "source": "ue_v2"
+ },
+ "f017_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f017_body.MI_f017_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f017_body",
+  "source": "ue_v2"
+ },
+ "f017_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f017_head.MI_f017_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f017_head",
+  "source": "ue_v2"
+ },
+ "f017_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f017_opacity.MI_f017_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f017_opacity",
+  "source": "ue_v2"
+ },
+ "f018_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f018_body.MI_f018_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f018_body",
+  "source": "ue_v2"
+ },
+ "f018_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f018_head.MI_f018_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f018_head",
+  "source": "ue_v2"
+ },
+ "f018_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f018_opacity.MI_f018_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f018_opacity",
+  "source": "ue_v2"
+ },
+ "f019_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f019_body.MI_f019_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f019_body",
+  "source": "ue_v2"
+ },
+ "f019_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f019_head.MI_f019_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f019_head",
+  "source": "ue_v2"
+ },
+ "f019_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f019_opacity.MI_f019_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f019_opacity",
+  "source": "ue_v2"
+ },
+ "f021_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f021_body.MI_f021_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f021_body",
+  "source": "ue_v2"
+ },
+ "f021_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f021_head.MI_f021_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f021_head",
+  "source": "ue_v2"
+ },
+ "f022_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f022_body.MI_f022_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f022_body",
+  "source": "ue_v2"
+ },
+ "f022_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f022_head.MI_f022_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f022_head",
+  "source": "ue_v2"
+ },
+ "f022_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f022_opacity.MI_f022_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f022_opacity",
+  "source": "ue_v2"
+ },
+ "f202_body": {
+  "asset": "/Game/Ville/Materiaux/MI_f202_body.MI_f202_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f202_body",
+  "source": "ue_v2"
+ },
+ "f202_head": {
+  "asset": "/Game/Ville/Materiaux/MI_f202_head.MI_f202_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "f202_head",
+  "source": "ue_v2"
+ },
+ "f202_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_f202_opacity.MI_f202_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "f202_opacity",
+  "source": "ue_v2"
+ },
+ "fairy": {
+  "asset": "/Game/Ville/Materiaux/MI_fairy.MI_fairy",
+  "indices": [],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Emissif",
+  "slot": "fairy",
+  "source": "ue_v2"
+ },
+ "fern": {
+  "asset": "/Game/Ville/Materiaux/MI_fern.MI_fern",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "fern",
+  "source": "ue_v2"
+ },
+ "fern_02": {
+  "asset": "/Game/Ville/Materiaux/MI_fern_02.MI_fern_02",
+  "indices": [
+   "translucide",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "fern_02",
+  "source": "ue_v2"
+ },
+ "feu_arriere": {
+  "asset": "/Game/Ville/Materiaux/MI_feu_arriere.MI_feu_arriere",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Emissif",
+  "slot": "feu_arriere",
+  "source": "ue_v2"
+ },
+ "figuier": {
+  "asset": "/Game/Ville/Materiaux/MI_figuier.MI_figuier",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "figuier",
+  "source": "ue_v2"
+ },
+ "fire_hydrant_aged": {
+  "asset": "/Game/Ville/Materiaux/MI_fire_hydrant_aged.MI_fire_hydrant_aged",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "fire_hydrant_aged",
+  "source": "ue_v2"
+ },
+ "flagstone": {
+  "asset": "/Game/Ville/Materiaux/MI_flagstone.MI_flagstone",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "flagstone",
+  "source": "ue_v2"
+ },
+ "flame": {
+  "asset": "/Game/Ville/Materiaux/MI_flame.MI_flame",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Emissif",
+  "slot": "flame",
+  "source": "ue_v2"
+ },
+ "flower_heliophila": {
+  "asset": "/Game/Ville/Materiaux/MI_flower_heliophila.MI_flower_heliophila",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "flower_heliophila",
+  "source": "ue_v2"
+ },
+ "glossc": {
+  "asset": "/Game/Ville/Materiaux/MI_glossc.MI_glossc",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "glossc",
+  "source": "ue_v2"
+ },
+ "gold": {
+  "asset": "/Game/Ville/Materiaux/MI_gold.MI_gold",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "gold",
+  "source": "ue_v2"
+ },
+ "granit": {
+  "asset": "/Game/Ville/Materiaux/MI_granit.MI_granit",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "granit",
+  "source": "ue_v2"
+ },
+ "grass": {
+  "asset": "/Game/Ville/Materiaux/MI_grass.MI_grass",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "grass",
+  "source": "ue_v2"
+ },
+ "hand_truck": {
+  "asset": "/Game/Ville/Materiaux/MI_hand_truck.MI_hand_truck",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "hand_truck",
+  "source": "ue_v2"
+ },
+ "husk": {
+  "asset": "/Game/Ville/Materiaux/MI_husk.MI_husk",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "husk",
+  "source": "ue_v2"
+ },
+ "iron": {
+  "asset": "/Game/Ville/Materiaux/MI_iron.MI_iron",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "iron",
+  "source": "ue_v2"
+ },
+ "ironp": {
+  "asset": "/Game/Ville/Materiaux/MI_ironp.MI_ironp",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "tint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "ironp",
+  "source": "ue_v2"
+ },
+ "jacaranda_tree_branches": {
+  "asset": "/Game/Ville/Materiaux/MI_jacaranda_tree_branches.MI_jacaranda_tree_branches",
+  "indices": [],
+  "lit": [
+   "Color"
+  ],
+  "maitre": "M_Surface",
+  "slot": "jacaranda_tree_branches",
+  "source": "ue_v2"
+ },
+ "jacaranda_tree_leaves": {
+  "asset": "/Game/Ville/Materiaux/MI_jacaranda_tree_leaves.MI_jacaranda_tree_leaves",
+  "indices": [
+   "translucide",
+   "transparent"
+  ],
+  "lit": [
+   "Color"
+  ],
+  "maitre": "M_Vegetal",
+  "slot": "jacaranda_tree_leaves",
+  "source": "ue_v2"
+ },
+ "jacaranda_tree_trunk": {
+  "asset": "/Game/Ville/Materiaux/MI_jacaranda_tree_trunk.MI_jacaranda_tree_trunk",
+  "indices": [],
+  "lit": [
+   "Color"
+  ],
+  "maitre": "M_Surface",
+  "slot": "jacaranda_tree_trunk",
+  "source": "ue_v2"
+ },
+ "lampglass": {
+  "asset": "/Game/Ville/Materiaux/MI_lampglass.MI_lampglass",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Emissif",
+  "slot": "lampglass",
+  "source": "ue_v2"
+ },
+ "leaded": {
+  "asset": "/Game/Ville/Materiaux/MI_leaded.MI_leaded",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "leaded",
+  "source": "ue_v2"
+ },
+ "leaf": {
+  "asset": "/Game/Ville/Materiaux/MI_leaf.MI_leaf",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "leaf",
+  "source": "ue_v2"
+ },
+ "lierre": {
+  "asset": "/Game/Ville/Materiaux/MI_lierre.MI_lierre",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "lierre",
+  "source": "ue_v2"
+ },
+ "m001_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m001_body.MI_m001_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m001_body",
+  "source": "ue_v2"
+ },
+ "m001_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m001_head.MI_m001_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m001_head",
+  "source": "ue_v2"
+ },
+ "m002_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m002_body.MI_m002_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m002_body",
+  "source": "ue_v2"
+ },
+ "m002_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m002_head.MI_m002_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m002_head",
+  "source": "ue_v2"
+ },
+ "m002_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m002_opacity.MI_m002_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m002_opacity",
+  "source": "ue_v2"
+ },
+ "m003_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m003_body.MI_m003_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m003_body",
+  "source": "ue_v2"
+ },
+ "m003_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m003_head.MI_m003_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m003_head",
+  "source": "ue_v2"
+ },
+ "m003_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m003_opacity.MI_m003_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m003_opacity",
+  "source": "ue_v2"
+ },
+ "m004_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m004_body.MI_m004_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m004_body",
+  "source": "ue_v2"
+ },
+ "m004_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m004_head.MI_m004_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m004_head",
+  "source": "ue_v2"
+ },
+ "m004_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m004_opacity.MI_m004_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m004_opacity",
+  "source": "ue_v2"
+ },
+ "m005_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m005_body.MI_m005_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m005_body",
+  "source": "ue_v2"
+ },
+ "m005_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m005_head.MI_m005_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m005_head",
+  "source": "ue_v2"
+ },
+ "m005_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m005_opacity.MI_m005_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m005_opacity",
+  "source": "ue_v2"
+ },
+ "m006_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m006_body.MI_m006_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m006_body",
+  "source": "ue_v2"
+ },
+ "m006_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m006_head.MI_m006_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m006_head",
+  "source": "ue_v2"
+ },
+ "m006_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m006_opacity.MI_m006_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m006_opacity",
+  "source": "ue_v2"
+ },
+ "m007_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m007_body.MI_m007_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m007_body",
+  "source": "ue_v2"
+ },
+ "m007_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m007_head.MI_m007_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m007_head",
+  "source": "ue_v2"
+ },
+ "m008_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m008_body.MI_m008_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m008_body",
+  "source": "ue_v2"
+ },
+ "m008_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m008_head.MI_m008_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m008_head",
+  "source": "ue_v2"
+ },
+ "m008_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m008_opacity.MI_m008_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m008_opacity",
+  "source": "ue_v2"
+ },
+ "m009_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m009_body.MI_m009_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m009_body",
+  "source": "ue_v2"
+ },
+ "m009_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m009_head.MI_m009_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m009_head",
+  "source": "ue_v2"
+ },
+ "m009_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m009_opacity.MI_m009_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m009_opacity",
+  "source": "ue_v2"
+ },
+ "m010_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m010_body.MI_m010_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m010_body",
+  "source": "ue_v2"
+ },
+ "m010_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m010_head.MI_m010_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m010_head",
+  "source": "ue_v2"
+ },
+ "m011_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m011_body.MI_m011_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m011_body",
+  "source": "ue_v2"
+ },
+ "m011_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m011_head.MI_m011_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m011_head",
+  "source": "ue_v2"
+ },
+ "m011_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m011_opacity.MI_m011_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m011_opacity",
+  "source": "ue_v2"
+ },
+ "m012_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m012_body.MI_m012_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m012_body",
+  "source": "ue_v2"
+ },
+ "m012_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m012_head.MI_m012_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m012_head",
+  "source": "ue_v2"
+ },
+ "m013_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m013_body.MI_m013_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m013_body",
+  "source": "ue_v2"
+ },
+ "m013_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m013_head.MI_m013_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m013_head",
+  "source": "ue_v2"
+ },
+ "m013_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m013_opacity.MI_m013_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m013_opacity",
+  "source": "ue_v2"
+ },
+ "m014_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m014_body.MI_m014_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m014_body",
+  "source": "ue_v2"
+ },
+ "m014_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m014_head.MI_m014_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m014_head",
+  "source": "ue_v2"
+ },
+ "m014_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m014_opacity.MI_m014_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m014_opacity",
+  "source": "ue_v2"
+ },
+ "m017_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m017_body.MI_m017_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m017_body",
+  "source": "ue_v2"
+ },
+ "m017_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m017_head.MI_m017_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m017_head",
+  "source": "ue_v2"
+ },
+ "m017_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m017_opacity.MI_m017_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m017_opacity",
+  "source": "ue_v2"
+ },
+ "m019_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m019_body.MI_m019_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m019_body",
+  "source": "ue_v2"
+ },
+ "m019_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m019_head.MI_m019_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m019_head",
+  "source": "ue_v2"
+ },
+ "m021_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m021_body.MI_m021_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m021_body",
+  "source": "ue_v2"
+ },
+ "m021_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m021_head.MI_m021_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m021_head",
+  "source": "ue_v2"
+ },
+ "m022_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m022_body.MI_m022_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m022_body",
+  "source": "ue_v2"
+ },
+ "m022_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m022_head.MI_m022_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m022_head",
+  "source": "ue_v2"
+ },
+ "m023_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m023_body.MI_m023_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m023_body",
+  "source": "ue_v2"
+ },
+ "m023_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m023_head.MI_m023_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m023_head",
+  "source": "ue_v2"
+ },
+ "m024_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m024_body.MI_m024_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m024_body",
+  "source": "ue_v2"
+ },
+ "m024_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m024_head.MI_m024_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m024_head",
+  "source": "ue_v2"
+ },
+ "m024_opacity": {
+  "asset": "/Game/Ville/Materiaux/MI_m024_opacity.MI_m024_opacity",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "m024_opacity",
+  "source": "ue_v2"
+ },
+ "m027_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m027_body.MI_m027_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m027_body",
+  "source": "ue_v2"
+ },
+ "m027_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m027_head.MI_m027_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m027_head",
+  "source": "ue_v2"
+ },
+ "m112_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m112_body.MI_m112_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m112_body",
+  "source": "ue_v2"
+ },
+ "m112_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m112_head.MI_m112_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m112_head",
+  "source": "ue_v2"
+ },
+ "m204_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m204_body.MI_m204_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m204_body",
+  "source": "ue_v2"
+ },
+ "m204_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m204_head.MI_m204_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m204_head",
+  "source": "ue_v2"
+ },
+ "m220_body": {
+  "asset": "/Game/Ville/Materiaux/MI_m220_body.MI_m220_body",
+  "indices": [],
+  "lit": [
+   "teint",
+   "tint",
+   "tint2",
+   "zone"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m220_body",
+  "source": "ue_v2"
+ },
+ "m220_equipment": {
+  "asset": "/Game/Ville/Materiaux/MI_m220_equipment.MI_m220_equipment",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m220_equipment",
+  "source": "ue_v2"
+ },
+ "m220_head": {
+  "asset": "/Game/Ville/Materiaux/MI_m220_head.MI_m220_head",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m220_head",
+  "source": "ue_v2"
+ },
+ "m220_pistol": {
+  "asset": "/Game/Ville/Materiaux/MI_m220_pistol.MI_m220_pistol",
+  "indices": [],
+  "lit": [
+   "teint"
+  ],
+  "maitre": "M_Surface",
+  "slot": "m220_pistol",
+  "source": "ue_v2"
+ },
+ "metal_trash_can": {
+  "asset": "/Game/Ville/Materiaux/MI_metal_trash_can.MI_metal_trash_can",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "metal_trash_can",
+  "source": "ue_v2"
+ },
+ "moss": {
+  "asset": "/Game/Ville/Materiaux/MI_moss.MI_moss",
+  "indices": [
+   "geometrie_position",
+   "geometrie_random_per_island"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "moss",
+  "source": "ue_v2"
+ },
+ "mulecoat": {
+  "asset": "/Game/Ville/Materiaux/MI_mulecoat.MI_mulecoat",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "mulecoat",
+  "source": "ue_v2"
+ },
+ "neon": {
+  "asset": "/Game/Ville/Materiaux/MI_neon.MI_neon",
+  "indices": [],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Emissif",
+  "slot": "neon",
+  "source": "ue_v2"
+ },
+ "paint": {
+  "asset": "/Game/Ville/Materiaux/MI_paint.MI_paint",
+  "indices": [
+   "coord_object",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "rnd",
+   "tint"
+  ],
+  "maitre": "M_BoisPeint",
+  "slot": "paint",
+  "source": "ue_v2"
+ },
+ "paintline": {
+  "asset": "/Game/Ville/Materiaux/MI_paintline.MI_paintline",
+  "indices": [
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Plaque",
+  "slot": "paintline",
+  "source": "ue_v2"
+ },
+ "palmbark": {
+  "asset": "/Game/Ville/Materiaux/MI_palmbark.MI_palmbark",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "palmbark",
+  "source": "ue_v2"
+ },
+ "palmleaf": {
+  "asset": "/Game/Ville/Materiaux/MI_palmleaf.MI_palmleaf",
+  "indices": [
+   "geometrie_random_per_island",
+   "translucide"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "palmleaf",
+  "source": "ue_v2"
+ },
+ "pane": {
+  "asset": "/Game/Ville/Materiaux/MI_pane.MI_pane",
+  "indices": [
+   "coord_uv",
+   "geometrie_incoming",
+   "geometrie_position",
+   "objet_location"
+  ],
+  "lit": [
+   "Col",
+   "rnd"
+  ],
+  "maitre": "M_Verre",
+  "slot": "pane",
+  "source": "ue_v2"
+ },
+ "plain": {
+  "asset": "/Game/Ville/Materiaux/MI_plain.MI_plain",
+  "indices": [
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "plain",
+  "source": "ue_v2"
+ },
+ "planks": {
+  "asset": "/Game/Ville/Materiaux/MI_planks.MI_planks",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "planks",
+  "source": "ue_v2"
+ },
+ "planter_box_01": {
+  "asset": "/Game/Ville/Materiaux/MI_planter_box_01.MI_planter_box_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "planter_box_01",
+  "source": "ue_v2"
+ },
+ "planter_pot_clay": {
+  "asset": "/Game/Ville/Materiaux/MI_planter_pot_clay.MI_planter_pot_clay",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "planter_pot_clay",
+  "source": "ue_v2"
+ },
+ "plastic_crate_01": {
+  "asset": "/Game/Ville/Materiaux/MI_plastic_crate_01.MI_plastic_crate_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "plastic_crate_01",
+  "source": "ue_v2"
+ },
+ "plumage": {
+  "asset": "/Game/Ville/Materiaux/MI_plumage.MI_plumage",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "plumage",
+  "source": "ue_v2"
+ },
+ "pool": {
+  "asset": "/Game/Ville/Materiaux/MI_pool.MI_pool",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "pool",
+  "source": "ue_v2"
+ },
+ "potted_plant_01_leaves": {
+  "asset": "/Game/Ville/Materiaux/MI_potted_plant_01_leaves.MI_potted_plant_01_leaves",
+  "indices": [
+   "translucide",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "potted_plant_01_leaves",
+  "source": "ue_v2"
+ },
+ "potted_plant_01_pot": {
+  "asset": "/Game/Ville/Materiaux/MI_potted_plant_01_pot.MI_potted_plant_01_pot",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "potted_plant_01_pot",
+  "source": "ue_v2"
+ },
+ "potted_plant_02_leaves": {
+  "asset": "/Game/Ville/Materiaux/MI_potted_plant_02_leaves.MI_potted_plant_02_leaves",
+  "indices": [
+   "translucide",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "potted_plant_02_leaves",
+  "source": "ue_v2"
+ },
+ "potted_plant_02_pot": {
+  "asset": "/Game/Ville/Materiaux/MI_potted_plant_02_pot.MI_potted_plant_02_pot",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "potted_plant_02_pot",
+  "source": "ue_v2"
+ },
+ "reflecteur": {
+  "asset": "/Game/Ville/Materiaux/MI_reflecteur.MI_reflecteur",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "reflecteur",
+  "source": "ue_v2"
+ },
+ "rock": {
+  "asset": "/Game/Ville/Materiaux/MI_rock.MI_rock",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "rock",
+  "source": "ue_v2"
+ },
+ "roof": {
+  "asset": "/Game/Ville/Materiaux/MI_roof.MI_roof",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "roof",
+  "source": "ue_v2"
+ },
+ "roof_flat": {
+  "asset": "/Game/Ville/Materiaux/MI_roof_flat.MI_roof_flat",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "roof_flat",
+  "source": "ue_v2"
+ },
+ "roofi": {
+  "asset": "/Game/Ville/Materiaux/MI_roofi.MI_roofi",
+  "indices": [],
+  "lit": [
+   "tint2"
+  ],
+  "maitre": "M_Surface",
+  "slot": "roofi",
+  "source": "ue_v2"
+ },
+ "rubber": {
+  "asset": "/Game/Ville/Materiaux/MI_rubber.MI_rubber",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "rubber",
+  "source": "ue_v2"
+ },
+ "rubber.001": {
+  "asset": "/Game/Ville/Materiaux/MI_rubber_001.MI_rubber_001",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "rubber_001",
+  "source": "ue_v2"
+ },
+ "sal_coul": {
+  "asset": "/Game/Ville/Materiaux/MI_sal_coul.MI_sal_coul",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "sal_coul",
+  "source": "ue_v2"
+ },
+ "sal_pied": {
+  "asset": "/Game/Ville/Materiaux/MI_sal_pied.MI_sal_pied",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "sal_pied",
+  "source": "ue_v2"
+ },
+ "sal_rouille": {
+  "asset": "/Game/Ville/Materiaux/MI_sal_rouille.MI_sal_rouille",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "sal_rouille",
+  "source": "ue_v2"
+ },
+ "sal_sel": {
+  "asset": "/Game/Ville/Materiaux/MI_sal_sel.MI_sal_sel",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "sal_sel",
+  "source": "ue_v2"
+ },
+ "shopglass": {
+  "asset": "/Game/Ville/Materiaux/MI_shopglass.MI_shopglass",
+  "indices": [
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vitrine",
+  "slot": "shopglass",
+  "source": "ue_v2"
+ },
+ "shrub_04": {
+  "asset": "/Game/Ville/Materiaux/MI_shrub_04.MI_shrub_04",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "shrub_04",
+  "source": "ue_v2"
+ },
+ "sidewalk": {
+  "asset": "/Game/Ville/Materiaux/MI_sidewalk.MI_sidewalk",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "sidewalk",
+  "source": "ue_v2"
+ },
+ "slate": {
+  "asset": "/Game/Ville/Materiaux/MI_slate.MI_slate",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "slate",
+  "source": "ue_v2"
+ },
+ "soil": {
+  "asset": "/Game/Ville/Materiaux/MI_soil.MI_soil",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "soil",
+  "source": "ue_v2"
+ },
+ "spray": {
+  "asset": "/Game/Ville/Materiaux/MI_spray.MI_spray",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "spray",
+  "source": "ue_v2"
+ },
+ "stained": {
+  "asset": "/Game/Ville/Materiaux/MI_stained.MI_stained",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "stained",
+  "source": "ue_v2"
+ },
+ "standing_chalkboard_01_board": {
+  "asset": "/Game/Ville/Materiaux/MI_standing_chalkboard_01_board.MI_standing_chalkboard_01_board",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "standing_chalkboard_01_board",
+  "source": "ue_v2"
+ },
+ "standing_chalkboard_01_frame": {
+  "asset": "/Game/Ville/Materiaux/MI_standing_chalkboard_01_frame.MI_standing_chalkboard_01_frame",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "standing_chalkboard_01_frame",
+  "source": "ue_v2"
+ },
+ "stone_smooth": {
+  "asset": "/Game/Ville/Materiaux/MI_stone_smooth.MI_stone_smooth",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "stone_smooth",
+  "source": "ue_v2"
+ },
+ "stucco": {
+  "asset": "/Game/Ville/Materiaux/MI_stucco.MI_stucco",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "stucco",
+  "source": "ue_v2"
+ },
+ "stucco_clean": {
+  "asset": "/Game/Ville/Materiaux/MI_stucco_clean.MI_stucco_clean",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "stucco_clean",
+  "source": "ue_v2"
+ },
+ "terracotta": {
+  "asset": "/Game/Ville/Materiaux/MI_terracotta.MI_terracotta",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "terracotta",
+  "source": "ue_v2"
+ },
+ "toile": {
+  "asset": "/Game/Ville/Materiaux/MI_toile.MI_toile",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [
+   "Col",
+   "rnd"
+  ],
+  "maitre": "M_Toile",
+  "slot": "toile",
+  "source": "ue_v2"
+ },
+ "toilev": {
+  "asset": "/Game/Ville/Materiaux/MI_toilev.MI_toilev",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [
+   "Col",
+   "rnd"
+  ],
+  "maitre": "M_Toile",
+  "slot": "toilev",
+  "source": "ue_v2"
+ },
+ "tower": {
+  "asset": "/Game/Ville/Materiaux/MI_tower.MI_tower",
+  "indices": [
+   "coord_uv"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "tower",
+  "source": "ue_v2"
+ },
+ "trashbag": {
+  "asset": "/Game/Ville/Materiaux/MI_trashbag.MI_trashbag",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "trashbag",
+  "source": "ue_v2"
+ },
+ "tree_small_02_branches": {
+  "asset": "/Game/Ville/Materiaux/MI_tree_small_02_branches.MI_tree_small_02_branches",
+  "indices": [
+   "uvmap"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "tree_small_02_branches",
+  "source": "ue_v2"
+ },
+ "tree_small_02_leaves": {
+  "asset": "/Game/Ville/Materiaux/MI_tree_small_02_leaves.MI_tree_small_02_leaves",
+  "indices": [
+   "translucide",
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "tree_small_02_leaves",
+  "source": "ue_v2"
+ },
+ "tree_small_02_trunk": {
+  "asset": "/Game/Ville/Materiaux/MI_tree_small_02_trunk.MI_tree_small_02_trunk",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "tree_small_02_trunk",
+  "source": "ue_v2"
+ },
+ "trim": {
+  "asset": "/Game/Ville/Materiaux/MI_trim.MI_trim",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [
+   "tint2"
+  ],
+  "maitre": "M_Surface",
+  "slot": "trim",
+  "source": "ue_v2"
+ },
+ "trimc": {
+  "asset": "/Game/Ville/Materiaux/MI_trimc.MI_trimc",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "trimc",
+  "source": "ue_v2"
+ },
+ "utility_box_01": {
+  "asset": "/Game/Ville/Materiaux/MI_utility_box_01.MI_utility_box_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "utility_box_01",
+  "source": "ue_v2"
+ },
+ "veg_toit": {
+  "asset": "/Game/Ville/Materiaux/MI_veg_toit.MI_veg_toit",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "veg_toit",
+  "source": "ue_v2"
+ },
+ "veg_toit_c": {
+  "asset": "/Game/Ville/Materiaux/MI_veg_toit_c.MI_veg_toit_c",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "veg_toit_c",
+  "source": "ue_v2"
+ },
+ "verre_feu": {
+  "asset": "/Game/Ville/Materiaux/MI_verre_feu.MI_verre_feu",
+  "indices": [
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vitrine",
+  "slot": "verre_feu",
+  "source": "ue_v2"
+ },
+ "verre_phare": {
+  "asset": "/Game/Ville/Materiaux/MI_verre_phare.MI_verre_phare",
+  "indices": [
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vitrine",
+  "slot": "verre_phare",
+  "source": "ue_v2"
+ },
+ "vitre": {
+  "asset": "/Game/Ville/Materiaux/MI_vitre.MI_vitre",
+  "indices": [
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vitrine",
+  "slot": "vitre",
+  "source": "ue_v2"
+ },
+ "vitrefume": {
+  "asset": "/Game/Ville/Materiaux/MI_vitrefume.MI_vitrefume",
+  "indices": [
+   "transparent"
+  ],
+  "lit": [],
+  "maitre": "M_Vitrine",
+  "slot": "vitrefume",
+  "source": "ue_v2"
+ },
+ "w_crack": {
+  "asset": "/Game/Ville/Materiaux/MI_w_crack.MI_w_crack",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "w_crack",
+  "source": "ue_v2"
+ },
+ "w_foot": {
+  "asset": "/Game/Ville/Materiaux/MI_w_foot.MI_w_foot",
+  "indices": [
+   "coord_uv",
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "w_foot",
+  "source": "ue_v2"
+ },
+ "w_gut": {
+  "asset": "/Game/Ville/Materiaux/MI_w_gut.MI_w_gut",
+  "indices": [
+   "coord_uv",
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "w_gut",
+  "source": "ue_v2"
+ },
+ "w_hole": {
+  "asset": "/Game/Ville/Materiaux/MI_w_hole.MI_w_hole",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "w_hole",
+  "source": "ue_v2"
+ },
+ "w_joint": {
+  "asset": "/Game/Ville/Materiaux/MI_w_joint.MI_w_joint",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "w_joint",
+  "source": "ue_v2"
+ },
+ "w_oil": {
+  "asset": "/Game/Ville/Materiaux/MI_w_oil.MI_w_oil",
+  "indices": [
+   "coord_uv",
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "w_oil",
+  "source": "ue_v2"
+ },
+ "w_patch": {
+  "asset": "/Game/Ville/Materiaux/MI_w_patch.MI_w_patch",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_patch",
+  "source": "ue_v2"
+ },
+ "w_sw_brick": {
+  "asset": "/Game/Ville/Materiaux/MI_w_sw_brick.MI_w_sw_brick",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_sw_brick",
+  "source": "ue_v2"
+ },
+ "w_sw_conc": {
+  "asset": "/Game/Ville/Materiaux/MI_w_sw_conc.MI_w_sw_conc",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_sw_conc",
+  "source": "ue_v2"
+ },
+ "w_sw_crack": {
+  "asset": "/Game/Ville/Materiaux/MI_w_sw_crack.MI_w_sw_crack",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_sw_crack",
+  "source": "ue_v2"
+ },
+ "w_sw_flag": {
+  "asset": "/Game/Ville/Materiaux/MI_w_sw_flag.MI_w_sw_flag",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_sw_flag",
+  "source": "ue_v2"
+ },
+ "w_sw_new": {
+  "asset": "/Game/Ville/Materiaux/MI_w_sw_new.MI_w_sw_new",
+  "indices": [
+   "coord_uv",
+   "geometrie_normal",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "w_sw_new",
+  "source": "ue_v2"
+ },
+ "w_track": {
+  "asset": "/Game/Ville/Materiaux/MI_w_track.MI_w_track",
+  "indices": [
+   "coord_uv",
+   "geometrie_position",
+   "transparent"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Plaque",
+  "slot": "w_track",
+  "source": "ue_v2"
+ },
+ "water": {
+  "asset": "/Game/Ville/Materiaux/MI_water.MI_water",
+  "indices": [
+   "geometrie_position"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "water",
+  "source": "ue_v2"
+ },
+ "water_manhole_cover": {
+  "asset": "/Game/Ville/Materiaux/MI_water_manhole_cover.MI_water_manhole_cover",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "water_manhole_cover",
+  "source": "ue_v2"
+ },
+ "weed_plant_02": {
+  "asset": "/Game/Ville/Materiaux/MI_weed_plant_02.MI_weed_plant_02",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "weed_plant_02",
+  "source": "ue_v2"
+ },
+ "weed_plant_02.002": {
+  "asset": "/Game/Ville/Materiaux/MI_weed_plant_02_002.MI_weed_plant_02_002",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Vegetal",
+  "slot": "weed_plant_02_002",
+  "source": "ue_v2"
+ },
+ "wine_barrel_01": {
+  "asset": "/Game/Ville/Materiaux/MI_wine_barrel_01.MI_wine_barrel_01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "wine_barrel_01",
+  "source": "ue_v2"
+ },
+ "wood": {
+  "asset": "/Game/Ville/Materiaux/MI_wood.MI_wood",
+  "indices": [
+   "coord_uv",
+   "geometrie_position"
+  ],
+  "lit": [
+   "Col"
+  ],
+  "maitre": "M_Surface",
+  "slot": "wood",
+  "source": "ue_v2"
+ }
+}

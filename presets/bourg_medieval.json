@@ -1,0 +1,10 @@
+{
+  "name": "Bourg médiéval", "seed": 1204, "layout": "organic",
+  "widths": {"main": 9, "minor": 5.5}, "sidewalk": {"main": 1, "minor": 0.6},
+  "organic": {"radius": 210, "block_size": 48, "irregularity": 0.8, "relax": 1, "nuclei": 4}, "parks": {"share": 0.05},
+  "districts": [
+    {"name": "Centre", "zone": {"type": "radius", "max": 0.55}, "frontage": [5, 8], "depth": 13, "styles": {"medieval_timber": 1}, "shops": 0.4},
+    {"name": "Faubourg", "zone": {"type": "all"}, "frontage": [6, 11], "depth": 16, "styles": {"medieval_timber": 1}, "empty": 0.15, "shops": 0.1}
+  ],
+  "props": {"lamp_spacing": 25, "tree_spacing": 0, "lamp": "lantern"}
+}

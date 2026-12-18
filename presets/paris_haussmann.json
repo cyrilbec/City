@@ -1,0 +1,8 @@
+{
+  "name": "Quartier haussmannien", "seed": 1853, "layout": "radial",
+  "widths": {"main": 30, "minor": 14}, "sidewalk": {"main": 6, "minor": 2.6},
+  "radial": {"plaza_radius": 75, "ring_step": 140, "rings": 3, "spokes": 10, "block_size": 85},
+  "parks": {"share": 0.03},
+  "districts": [{"name": "Immeubles", "zone": {"type": "all"}, "frontage": [14, 24], "depth": 20, "styles": {"haussmann": 1}, "shops": 0.6}],
+  "props": {"lamp_spacing": 30, "tree_spacing": 9, "lamp": "lantern", "outskirts": "blocks"}
+}

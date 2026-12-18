@@ -1,0 +1,11 @@
+{
+  "name": "Métropole américaine", "seed": 1811, "layout": "grid",
+  "widths": {"main": 30, "minor": 18}, "sidewalk": {"main": 5, "minor": 3.5},
+  "grid": {"columns": 6, "rows": 12, "block_w": [180, 250], "block_h": 62, "main": [], "main_every": 4, "x_prefix": "Avenue ", "y_prefix": "Rue "},
+  "water": {"side": "west", "distance": 60, "width": 700}, "parks": {"share": 0.04},
+  "districts": [
+    {"name": "Affaires", "zone": {"type": "radius", "max": 0.5}, "frontage": [28, 48], "depth": 31, "styles": {"glass_tower": 0.8, "brownstone": 0.2}, "shops": 0.9},
+    {"name": "Résidentiel", "zone": {"type": "all"}, "frontage": [7, 14], "depth": 30, "styles": {"brownstone": 0.96, "glass_tower": 0.04}, "shops": 0.3}
+  ],
+  "props": {"lamp_spacing": 35, "tree_spacing": 12, "lamp": "modern", "signs": "us", "outskirts": "blocks", "crowd": 1.0}
+}

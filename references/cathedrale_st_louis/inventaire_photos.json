@@ -1,0 +1,611 @@
+{
+  "objet": "Cathédrale Saint-Louis de la Nouvelle-Orléans (Cathedral Basilica of St. Louis, King of France), intérieur",
+  "usage": "Référence visuelle pour reconstruction 3D d'un intérieur de jeu d'aventure",
+  "convention_axes": "Axe longitudinal : entrée (ouest, côté Jackson Square) vers le sanctuaire (est, fond de la nef). Gauche et droite se définissent en regardant le sanctuaire depuis la nef.",
+  "photos": [
+    {
+      "file": "Cathedral_in_New_Orleans_-_Interior_2011.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef centrale, près de l'entrée, vers le sanctuaire ; vue en contre-plongée.",
+      "contenu": "Vaisseau central avec voûte en berceau peinte, bas-côtés à galeries, colonnes blanches à chapiteaux dorés, bannières suspendues, chaînes et lustres, bancs en bois, sol en damier noir et blanc. Au fond, grande fresque en arc (Saint Louis, roi de France, annonce la 7e croisade) et autel à pignon.",
+      "elements_cles": [
+        "voûte peinte",
+        "galeries",
+        "damier",
+        "bannières",
+        "lustres"
+      ]
+    },
+    {
+      "file": "Cathédrale_Saint-Louis_de_la_Nouvelle-Orléans.JPG",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis le bas-côté gauche, côté nef, vers le sanctuaire ; photo prise au niveau du sol, légèrement en diagonale.",
+      "contenu": "Colonnes massives en premier plan, galeries à gauche et à droite, bancs en bois, autel doré au fond avec la chaire en forme de coquille sur le côté droit.",
+      "elements_cles": [
+        "colonnes massives",
+        "galeries",
+        "chaire en coquille"
+      ]
+    },
+    {
+      "file": "Candles_Saint_Louis_Cathedral.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Gros plan sur un rang de cierges, pas de vue d'ensemble.",
+      "contenu": "Rangées de bougies en verre sur des étagères métalliques, dans une pénombre chaude. Détail d'ambiance, pas utile pour la géométrie.",
+      "elements_cles": [
+        "cierges en verre"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_altar_high_res.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Face à l'autel principal, vue frontale, très rapprochée.",
+      "contenu": "Retable à pignon (fronton triangulaire avec inscription « ECCE PANIS ANGELORUM »), deux colonnes cannelées dorées de chaque côté, niche en arc avec rayons dorés et nuée blanche, tabernacle au centre, anges adorateurs de chaque côté, statues de saint Pierre (à droite, avec clés) et d'un autre apôtre (à gauche, avec livre), grands chandeliers dorés, nappe d'autel blanche brodée.",
+      "elements_cles": [
+        "retable",
+        "fronton",
+        "niche à rayons",
+        "statues apôtres",
+        "chandeliers"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_central_view.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis le centre de la nef, vers le sanctuaire, à hauteur d'homme.",
+      "contenu": "Vue axiale complète : voûte peinte, fresque en arc au-dessus du sanctuaire, drapeaux suspendus, deux statues d'anges sur piédestal au premier plan (côté nef), rangées de bancs, sol en damier, chaire en coquille à droite.",
+      "elements_cles": [
+        "vue axiale",
+        "statues d'anges",
+        "chaire en coquille",
+        "damier"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_pulpit.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Rapproché, depuis le côté de la chaire.",
+      "contenu": "Chaire en bois sombre à piliers gothiques, dais en forme de coquille Saint-Jacques (valve en bois placage avec volute sculptée), cierge pascal doré à gauche, statue de saint Joseph à droite contre le mur jaune.",
+      "elements_cles": [
+        "chaire",
+        "coquille en bois",
+        "cierge pascal"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_altar.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Frontal, rapproché, légèrement au-dessus.",
+      "contenu": "Autel-retable avec anges en stuc, colonnes et niche dorée. Deux statues en pied de saint Pierre et d'un autre apôtre, flanquant l'autel.",
+      "elements_cles": [
+        "retable",
+        "anges en stuc"
+      ]
+    },
+    {
+      "file": "New_Orleans_Cathedral_Altar_at_Christmas.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef, vers le sanctuaire surélevé, à l'extérieur de la rambarde.",
+      "contenu": "Estrade rouge à deux marches, cordon de séparation, panneau « Please do not enter the sanctuary », deux sapins illuminés et décorés de rubans rouges, poinsettias, autel à nappe blanche.",
+      "elements_cles": [
+        "sanctuaire surélevé",
+        "tapis rouge",
+        "sapins de Noël (saisonnier)"
+      ]
+    },
+    {
+      "file": "NewOrleans200212_2110.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef, vers le sanctuaire, à hauteur d'homme.",
+      "contenu": "Vue axiale avec bancs au premier plan, bannières à gauche et à droite, fresque au-dessus de l'entrée du sanctuaire, autel au fond.",
+      "elements_cles": [
+        "vue axiale",
+        "bannières",
+        "bancs"
+      ]
+    },
+    {
+      "file": "NewOrleans200212_2111.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Plafond, vers le haut.",
+      "contenu": "Détail de la voûte : médaillon central, cadres en stuc peints, médaillons plus petits sur les lunettes, frise de décor en feuilles.",
+      "elements_cles": [
+        "voûte",
+        "médaillon",
+        "décor en stuc"
+      ]
+    },
+    {
+      "file": "NewOrleans200212_2112.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Vers le haut, depuis le bas de la nef, sur le plafond et la fresque du sanctuaire.",
+      "contenu": "Voûte à lunettes, inscriptions « SANCTUS SANCTUS SANCTUS DOMINUS DEUS SABAOTH » sur l'arc, colombe au sommet, fresque en arc au-dessus de l'autel, fenêtres hautes.",
+      "elements_cles": [
+        "voûte",
+        "inscriptions",
+        "fenêtres hautes"
+      ]
+    },
+    {
+      "file": "Me_inside_St._Louis_Cathedral,_New_Orleans_2011.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef, vers le sanctuaire, avec une personne au premier plan à droite.",
+      "contenu": "Vue axiale : bancs alignés, colonnes et galeries des deux côtés, statue d'ange en pierre à droite au premier plan, vitraux latéraux visibles dans le bas-côté droit, fresque au-dessus de l'autel. La personne est un visiteur, pas un élément architectural.",
+      "elements_cles": [
+        "vue axiale",
+        "statue d'ange",
+        "vitraux latéraux"
+      ]
+    },
+    {
+      "file": "Angel_atatue-Saint_Louis_Cathedral,_New_Orleans.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Rapproché, statue seule.",
+      "contenu": "Statue d'ange en marbre ou pierre claire, ailes repliées, tenant une grande coquille (bénitier), debout sur un socle. Placée sur un pilier de la nef.",
+      "elements_cles": [
+        "statue d'ange",
+        "bénitier en coquille"
+      ]
+    },
+    {
+      "file": "Churchy_-_Low_view_in_Saint_Louis_Cathedral,_New_Orleans.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Au ras du sol, dans l'allée centrale, vers le sanctuaire.",
+      "contenu": "Allée centrale en sol poli, bancs de chaque côté en perspective, fresque au-dessus du sanctuaire, drapeaux et lustres. Vue très basse qui donne l'échelle du sol.",
+      "elements_cles": [
+        "allée centrale",
+        "bancs",
+        "sol poli"
+      ]
+    },
+    {
+      "file": "Dove_and_stained_glass_window_-_New_Orleans.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Vers une grille en fer forgé, à travers laquelle on voit un vitrail.",
+      "contenu": "Grille en fer forgé noir avec motif de colombe, étoiles et lanterne, vue sur un vitrail à personnages en robes bleues et sur un autre vitrail à motifs floraux. Pas dans la nef : c'est probablement un escalier ou une porte intérieure.",
+      "elements_cles": [
+        "grille en fer forgé",
+        "vitrail figuratif",
+        "colombe"
+      ]
+    },
+    {
+      "file": "Jackson_Square_St._Louis_Cathedral_New_Orleans_-_interior_Sept_2018_-_1.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef centrale, vers le sanctuaire.",
+      "contenu": "Vue axiale de la nef avec drapeaux, lustres, colonnes et bancs, fresque en arc au-dessus de l'autel, autel doré au fond.",
+      "elements_cles": [
+        "vue axiale",
+        "drapeaux",
+        "lustres"
+      ]
+    },
+    {
+      "file": "Jackson_Square_St._Louis_Cathedral_New_Orleans_-_interior_Sept_2018_-_2.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Depuis la nef, vers le sanctuaire, un peu plus bas que la photo 1.",
+      "contenu": "Vue axiale avec bancs et drapeaux, fenêtres latérales, lustres de chaque côté, et fresque au-dessus de l'autel.",
+      "elements_cles": [
+        "vue axiale",
+        "fenêtres latérales"
+      ]
+    },
+    {
+      "file": "Jackson_Square_St._Louis_Cathedral_New_Orleans_-_interior_Sept_2018_-_3.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Plafond, vue vers le haut.",
+      "contenu": "Voûte à décor peint : médaillons, cadres dorés, guirlandes, fenêtres hautes, et plafond au-dessus de l'entrée du sanctuaire.",
+      "elements_cles": [
+        "voûte",
+        "médaillons"
+      ]
+    },
+    {
+      "file": "Jackson_Square_St._Louis_Cathedral_New_Orleans_-_interior_Sept_2018_-_4.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Vue sur les fresques de la voûte, depuis la nef.",
+      "contenu": "Ensemble de la voûte peinte : médaillon central (Trinité / Pentecôte), fresque sous l'arc, inscriptions sur les arcs, médaillons latéraux.",
+      "elements_cles": [
+        "voûte peinte",
+        "médaillon central"
+      ]
+    },
+    {
+      "file": "Jackson_Square_St._Louis_Cathedral_New_Orleans_-_interior_Sept_2018_-_5.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Vue plongeante, depuis la nef, vers le sanctuaire.",
+      "contenu": "Nef avec bancs et fidèles, damier, fresque au-dessus de l'entrée du sanctuaire, drapeaux suspendus, autel au fond.",
+      "elements_cles": [
+        "damier",
+        "bancs",
+        "fresque"
+      ]
+    },
+    {
+      "file": "Stained_glass_window_-Louis_IX-New_Orleans_St_Louis_Cathedral.jpg",
+      "statut": "verifiee",
+      "type": "vitrail en arc, bas-côté (nef latérale)",
+      "contenu": "Saint Louis, couronné et en manteau bleu à fleurs de lis, tient un plan. À sa gauche, une femme voilée ; à sa droite, un homme en rouge tend un rouleau. Au premier plan, un ouvrier agenouillé pousse une grosse poutre de bois. Arrière-plan : maçonnerie, arbre, tours.",
+      "elements_cles": [
+        "roi couronné",
+        "bannière fleur de lis",
+        "ouvrier avec poutre",
+        "plans",
+        "cadre architectural blanc"
+      ]
+    },
+    {
+      "file": "Stained_glass_window-Marriage_of_Louis_IX_to_Margaret_of_Provence-New_Orleans_St_Louis_Cathedral.jpg",
+      "statut": "verifiee",
+      "type": "vitrail en arc, bas-côté",
+      "contenu": "Mariage de Louis IX et Marguerite de Provence : deux personnages couronnés se donnent la main devant un évêque en mitre. Cortège de témoins en vert et bleu à gauche et à droite. Cadre architectural blanc et doré.",
+      "elements_cles": [
+        "mariage",
+        "évêque en mitre",
+        "deux couronnes",
+        "cadre blanc"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_window_2.jpg",
+      "statut": "verifiee",
+      "type": "imposte ornementale (partie haute d'une fenêtre)",
+      "contenu": "Bande horizontale sans personnage : motif central en coquille stylisée, volutes et rinceaux en stuc, flanqués de médaillons rouges et de pièces ambrées. Probablement le bandeau sous un vitrail figuratif.",
+      "elements_cles": [
+        "imposte",
+        "motif coquille",
+        "rinceaux"
+      ]
+    },
+    {
+      "file": "Window_at_Cathedral_NOLA.jpg",
+      "statut": "verifiee",
+      "type": "vitrail en arc, bas-côté",
+      "contenu": "Scène religieuse : un évêque en chape dorée et mitre tend la main vers un autel à flammes. Derrière lui, un roi couronné en manteau bleu et un personnage en rouge (figure voilée). Cierges et drapeau bleu portant une image.",
+      "elements_cles": [
+        "évêque",
+        "autel à flammes",
+        "roi",
+        "bannière bleue"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_18.jpg",
+      "statut": "verifiee",
+      "type": "vitrail en arc, bas-côté (même scène que Louis IX ci-dessus)",
+      "contenu": "Même vitrail que « Stained_glass_window_-Louis_IX » : roi couronné avec plan, ouvrier agenouillé avec poutre, bâtiment en arrière-plan. Prise en novembre 2025, avec plante en pot au pied de la fenêtre.",
+      "elements_cles": [
+        "roi couronné",
+        "ouvrier avec poutre"
+      ]
+    },
+    {
+      "file": "New_Orleans_St_Louis_Cathedral_organ.jpg",
+      "statut": "verifiee",
+      "type": "orgue, tribune du fond de la nef",
+      "contenu": "Façade d'orgue à trois corps de tuyaux en étain (trois tourelles arquées), horloge « S. FOURNIER, N.ORLÉANS » au-dessus, fronton blanc à pilastres. Fresques en arc au-dessus : anges musiciens (harpe, lyre), roi David avec harpe, inscription « TE DEUM LAUDAMUS » et « TE DOMINUM CONFITEMUR ». Balustrade en bois peint à losanges sous la tribune.",
+      "elements_cles": [
+        "orgue",
+        "horloge",
+        "tuyaux étain",
+        "fresque anges musiciens",
+        "balustrade losanges"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral_Organ.jpg",
+      "statut": "verifiee",
+      "type": "orgue, tribune du fond de la nef (vue en contre-plongée)",
+      "contenu": "Même orgue, vu de la nef. Inscriptions « GLORIA » et « HONOR » sur les piliers latéraux, arches à tuyaux, horloge au centre, fresque à anges et David harpiste.",
+      "elements_cles": [
+        "orgue",
+        "GLORIA / HONOR",
+        "horloge"
+      ]
+    },
+    {
+      "file": "St_Louis_Cathedral_New_Orleans_(250825731).jpeg",
+      "statut": "verifiee",
+      "type": "orgue, vue lointaine depuis la nef",
+      "contenu": "Orgue vu de loin, en contrebas de la voûte peinte : drapeaux suspendus à gauche et à droite, lustres, inscriptions « GLORIA » et « HONOR » sur la frise, tuyaux au centre. Orgue placé sur la tribune au fond de la nef.",
+      "elements_cles": [
+        "orgue au fond",
+        "frise GLORIA HONOR",
+        "drapeaux"
+      ]
+    },
+    {
+      "file": "Cathédrale_Saint-Louis_de_la_Nouvelle-Orléans_orgue.JPG",
+      "statut": "verifiee",
+      "type": "orgue, vue rapprochée en contre-plongée",
+      "contenu": "Façade d'orgue jaune pâle à trois tourelles, horloge centrale, fresque à anges musiciens en arc, inscription « TE DEUM LAUDAMUS » et « TE DOMINUM CONFITEMUR ».",
+      "elements_cles": [
+        "orgue",
+        "fresque anges",
+        "horloge"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_10.jpg",
+      "statut": "non_utile",
+      "point_de_vue": "Entrée, près de la porte, de face",
+      "contenu": "Panneau d'accueil en métal : histoire de la cathédrale (achevée en 1851 sur les fondations d'une église coloniale de 1727). Aucune information géométrique.",
+      "elements_cles": []
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_11.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Nef, depuis le milieu, regard vers le sanctuaire (est)",
+      "contenu": "Plafond en berceau décoré : médaillon central (Pentecôte), médaillons sur les lunettes, sanctuaire et arc 'SANCTUS SANCTUS SANCTUS DOMINUS DEUS SABAOTH', fresque en arc 'St. Louis, roi de France, annonce la 7e croisade', retable 'ECCE PANIS ANGELORUM'. Drapeaux suspendus, lustres, galeries à balustres.",
+      "elements_cles": [
+        "voûte en berceau",
+        "fresque d'arc",
+        "retable",
+        "drapeaux suspendus"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_12.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Bas-côté ou nef, premier plan : statue d'ange",
+      "contenu": "Statue d'ange en marbre clair tenant une coquille (bénitier), sur un socle en marbre gris. Derrière, la nef vers le sanctuaire, les bancs en bois et le damier noir et blanc.",
+      "elements_cles": [
+        "ange-bénitier",
+        "damier au sol",
+        "bancs en bois"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_13.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Près du sanctuaire, côté droit, de face",
+      "contenu": "Chaire en bois sombre : cuve en forme de coquille Saint-Jacques dans un pilier de la nef, avec un ornement sculpté ; corps en colonnettes et panneaux, à côté d'une statue de saint Joseph avec l'Enfant sur un mur gris-vert en lambris, et d'un cierge pascal sur un chandelier en laiton. Lustre en laiton.",
+      "elements_cles": [
+        "chaire coquille",
+        "saint Joseph",
+        "cierge pascal",
+        "lambris gris-vert"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_14.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Sanctuaire, de face, de près",
+      "contenu": "Retable détaillé : fronton triangulaire avec un cœur rayonnant, inscription 'ECCE PANIS ANGELORUM', colonnes cannelées dorées, niche en arc à ailes blanches et rayons dorés, statues de saint Pierre (clés, à droite) et d'un autre apôtre (livre, à gauche), statues au sommet dont une Vierge à l'Enfant. Autel à nappe blanche bordée de dentelle, tabernacle central. Plinthe marbre et estrade à deux marches.",
+      "elements_cles": [
+        "retable",
+        "ailes et rayons dorés",
+        "statues sur piédestaux",
+        "autel à nappe"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_15.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Nef, depuis l'arrière, en plongée légère, regard vers le sanctuaire",
+      "contenu": "Vue complète de la nef : orgue en tribune au fond avec tuyaux en trois tourelles et horloge 'S. FOURNIER', inscriptions 'GLORIA' et 'HONOR' sur les piliers, 'TE DEUM LAUDAMUS' et 'TE DOMINUM CONFITEMUR' sur l'arc. Galerie à balustres au-dessus des bas-côtés. Fenêtres latérales en arc dans les bas-côtés.",
+      "elements_cles": [
+        "orgue",
+        "horloge",
+        "galeries",
+        "fenêtres d'arc latérales"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_16.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Côté droit de la nef, près du sanctuaire, de biais",
+      "contenu": "Font baptismal en marbre blanc à couvercle en laiton doré, sur un fût cylindrique, sur un tapis bleu. Au mur : tableau dans une niche en arc (un moine agenouillé en prière devant une apparition), statue de saint Joseph avec l'Enfant sur une console, plaques funéraires, crucifix en bois peint sur une colonne dorée, et une vitrine en lambris gris contenant des vases d'argent.",
+      "elements_cles": [
+        "font baptismal",
+        "crucifix",
+        "tableau en arc",
+        "vitrine d'argenterie"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_November_2025_-_17.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Chapelle latérale au fond de la nef, de face",
+      "contenu": "Chapelle BVM : tableau en arc 'MATER CHRISTI ORA PRO NOBIS' (Vierge à l'Enfant sur nuées et anges), statue dorée de la Vierge couronnée sur un piédestal de console, autel de marbre clair avec monogramme 'BVM' sur un médaillon de marbre vert, six chandeliers dorés, nappe blanche à dentelle bleue, lambris gris, moquette bleue, estrade de marbre.",
+      "elements_cles": [
+        "chapelle BVM",
+        "tableau en arc",
+        "statue dorée",
+        "autel marbre"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral,_New_Orleans_Votive_Candles.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Gros plan, de dessus",
+      "contenu": "Rack de cierges votifs : godets en verre bleu foncé dans un support métallique doré en rangées, un seul cierge allumé.",
+      "elements_cles": [
+        "cierges votifs",
+        "verre bleu"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral,_New_Orleans,_LA_Votive_Candles.jpg",
+      "statut": "doublon_partiel",
+      "point_de_vue": "Gros plan, en biais",
+      "contenu": "Même rack de cierges votifs que la photo précédente, vu en biais. Doublon de contenu.",
+      "elements_cles": [
+        "cierges votifs"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral,_New_Orleans_Sanctuary_and_Galleries.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Nef, depuis le fond, regard vers le sanctuaire, légèrement en plongée",
+      "contenu": "Vue axiale : plafond à médaillons et 'SANCTUS' sur l'arc, fresque d'arc, retable au fond, bannières, galeries à balustres, bancs en bois, damier au sol. Le tableau en arc du sanctuaire et le pavillon central sont visibles.",
+      "elements_cles": [
+        "vue axiale",
+        "galeries",
+        "bannières"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07SanctAltar.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Sanctuaire, de face, de près, avec cordon et panneau 'PLEASE DO NOT ENTER THE SANCTUARY'",
+      "contenu": "Retable complet : fronton, inscription 'ECCE PANIS ANGELORUM', colonnes dorées, niche centrale avec ailes et rayons dorés, statues de saint Pierre (clés) et d'un autre apôtre (livre). Estrade en bois sombre, cordon rouge, panneau d'interdiction. Tableau de la fresque d'arc visible.",
+      "elements_cles": [
+        "retable",
+        "cordon de sanctuaire",
+        "panneau interdiction"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07CentralNave.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Nef, depuis le milieu, vers l'arrière-plan du sanctuaire",
+      "contenu": "Nef vue en contre-plongée, plafond et bannières, drapeaux en rangées, galeries, lustres, damier au sol, bancs en bois. Au fond, le retable est visible au centre.",
+      "elements_cles": [
+        "nef axiale",
+        "damier",
+        "bancs"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07BishopChair.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Côté du sanctuaire, de biais",
+      "contenu": "Deux sièges épiscopaux en bois sculpté (dossier haut à armoiries ecclésiastiques, assise en velours crème), sur une estrade recouverte d'une moquette bordeaux à motifs. Colonnes crème contre le mur, plaque commémorative sur le mur.",
+      "elements_cles": [
+        "sièges épiscopaux",
+        "moquette bordeaux",
+        "colonnes crème"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07AngelShellBowl.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Bas-côté, de face, premier plan",
+      "contenu": "Statue d'ange en marbre tenant une coquille (bénitier), sur un socle de marbre gris foncé. Derrière, bancs en bois, vitraux latéraux en arc (scènes figurées) et colonne crème.",
+      "elements_cles": [
+        "ange-bénitier",
+        "vitraux latéraux",
+        "socle marbre gris"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral_(5569575248).jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Nef, depuis le fond, regard vers le sanctuaire, en plongée",
+      "contenu": "Vue complète de la nef : plafond, arc 'SANCTUS...', fresque d'arc, retable 'ECCE PANIS ANGELORUM' avec statues, damier, bancs, bannières, lustres et colonnes. Le fond de la nef est visible en pleine largeur.",
+      "elements_cles": [
+        "nef axiale",
+        "fond de nef",
+        "retable"
+      ]
+    },
+    {
+      "file": "64parishes_3006.jpg",
+      "statut": "verifiee",
+      "point_de_vue": "Extérieur, face ouest, depuis Jackson Square, de face",
+      "contenu": "Façade ouest : trois corps. Au centre, une tour-clocher à flèche sombre avec croix, horloge ronde au-dessus du portail, fronton triangulaire et trois portes en arc. Deux tours latérales à flèches sombres, avec croix et girouettes, un étage d'arcatures. Statue équestre d'Andrew Jackson au premier plan. Enduit blanc, lanternes de rue.",
+      "elements_cles": [
+        "façade ouest",
+        "tour centrale à flèche",
+        "horloge",
+        "tours latérales",
+        "statue Jackson"
+      ]
+    },
+    {
+      "file": "64parishes_1657.jpg",
+      "statut": "non_utile_interieur",
+      "point_de_vue": "Tableau en pied, de face",
+      "contenu": "Portrait peint en pied d'un religieux en bure brune à capuche, cheveux blancs, à côté d'un livre ouvert sur une table couverte d'un tissu vert, rideau rouge à gauche et fauteuil rouge à droite, arcades en arrière-plan. Inscription sur le tissu, en partie illisible (nom et dates, à vérifier). Pas de information sur l'architecture de l'intérieur.",
+      "elements_cles": [
+        "portrait",
+        "bure brune",
+        "arcades"
+      ]
+    }
+  ],
+  "bas_cotes_et_chapelles": [
+    {
+      "file": "Shrine_to_Our_Lady,_New_Orleans.jpg",
+      "statut": "verifiee",
+      "type": "niche de dévotion en angle, côté nef",
+      "contenu": "Petit enfoncement en arc dans le mur, fond bleu clair, colonnes en marbre gris, statue de sainte Thérèse en robe brune et manteau blanc, roses rouges. Sous la niche, rangées de cierges votifs en verre. Deux plaques de marbre au mur : « Lemoyne de Bienville, fondateur de la Nouvelle-Orléans, première église catholique, 1718 » et « Pauline Jaricot, 1932 ».",
+      "elements_cles": [
+        "niche en arc",
+        "fond bleu",
+        "colonnes en marbre",
+        "cierges votifs",
+        "plaques commémoratives"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral_Tabernacle.jpg",
+      "statut": "verifiee",
+      "type": "autel principal, vue latérale",
+      "contenu": "Même retable que l'autel principal : fronton, niche à rayons dorés, deux statues d'apôtres en pied, nappe d'autel avec dentelle, chandeliers. Vue en léger angle depuis le côté gauche de la nef.",
+      "elements_cles": [
+        "autel principal",
+        "statues d'apôtres"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07JoanA.jpg",
+      "statut": "verifiee",
+      "type": "statue murale, pilier de la nef",
+      "contenu": "Statue de Jeanne d'Arc en armure argentée et dorée, manteau rouge, bannière blanche avec « JESUS MARIA », bouclier vert à fleurs de lis. Posée sur une console en bois sombre fixée au pilier, à mi-hauteur de la nef. Plaque : « Donnée par la Sodalité de Ste Jeanne d'Arc, 1920 ».",
+      "elements_cles": [
+        "statue Jeanne d'Arc",
+        "console en bois",
+        "bannière JESUS MARIA"
+      ]
+    },
+    {
+      "file": "StLouisCath9Jul07JoanB.jpg",
+      "statut": "verifiee",
+      "type": "statue murale, même pilier (vue rapprochée)",
+      "contenu": "Même statue de Jeanne d'Arc, vue de plus près. Le bouclier et le dessin de la console en bois sont nets.",
+      "elements_cles": [
+        "statue Jeanne d'Arc"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_interior,_February_2007.jpg",
+      "statut": "verifiee",
+      "type": "vue axiale, bas-côté visible",
+      "contenu": "Vue de la nef vers le sanctuaire, avec bas-côtés à gauche et à droite : colonnes blanches, galeries, bancs en bois sombres, vitraux latéraux au fond, lustres.",
+      "elements_cles": [
+        "bas-côtés",
+        "colonnes blanches",
+        "galeries"
+      ]
+    },
+    {
+      "file": "Saint_Louis_Cathedral,_New_Orleans,_USA2.jpg",
+      "statut": "verifiee",
+      "type": "vue axiale depuis le fond de la nef",
+      "contenu": "Vue depuis l'entrée vers le sanctuaire. Bas-côté droit avec colonnes et bancs, vitraux latéraux, fresque en arc. Dans le bas-côté gauche, des statues sur des consoles.",
+      "elements_cles": [
+        "bas-côtés",
+        "statues sur consoles",
+        "vitraux latéraux"
+      ]
+    },
+    {
+      "file": "St._Louis_Cathedral_(New_Orleans)_10.jpg",
+      "statut": "verifiee",
+      "type": "chapelle latérale à autel marbre (côté fond de la nef)",
+      "contenu": "Autel en marbre clair surélevé sur deux marches, nappe blanche à bordure violette, monogramme « BVM » sur la façade. Au-dessus, grande peinture en arc de la Vierge à l'Enfant sur des nuées avec anges. Devant, statue dorée de la Vierge couronnée, sur un socle. Mur en lambris gris à panneaux, deux portes grises. Plaques commémoratives (John Patrick Cody, archevêque) et icône de la Divine Miséricorde sur le mur de gauche.",
+      "elements_cles": [
+        "autel latéral",
+        "BVM",
+        "peinture en arc Vierge",
+        "statue dorée",
+        "lambris gris",
+        "moquette bleue"
+      ]
+    }
+  ],
+  "fichiers_non_verifies": [],
+  "notes_nettoyage": "Doublons de contenu : LA_Votive = Votive_Candles ; Nov 2025 n°12 et StLouisCath9Jul07AngelShellBowl montrent le même ange ; 'Cathedral in New Orleans - Interior 2011' = 'Cathedral_in_New_Orleans_-_Interior_2011' ; 'Angel atatue' avec espaces = 'Angel_atatue' avec tirets bas. Aucun doublon identique au bit près."
+}

@@ -1,0 +1,29 @@
+# Produits régénérés par la chaîne (generate.py, build_city.py, export_unreal.py)
+/out/
+__pycache__/
+*.pyc
+*.blend1
+*.blend@
+
+# Ressources téléchargées (voir assets/CREDITS.md) : trop lourdes, hors dépôt
+/assets/*
+!/assets/CREDITS.md
+
+# Photos et modèles de référence téléchargés ou calculés (sources.json les liste)
+/references/**/*.jpg
+/references/**/*.JPG
+/references/**/*.jpeg
+/references/**/*.png
+/references/**/*.blend
+/references/**/*.glb
+
+# Projet Unreal : tout ce que le moteur ou importer.py régénère
+/unreal/VieuxCarre/Binaries/
+/unreal/VieuxCarre/Build/
+/unreal/VieuxCarre/Content/
+/unreal/VieuxCarre/DerivedDataCache/
+/unreal/VieuxCarre/Intermediate/
+/unreal/VieuxCarre/Saved/
+/unreal/VieuxCarre/Data/etat_import.json
+*.sln
+.vs/

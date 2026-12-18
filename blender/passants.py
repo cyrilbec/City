@@ -1,0 +1,381 @@
+"""Passants animés : squelette propre (mètres, repère monde), clips Rocketbox recalés, variantes exportables.
+
+Sert à `tools/export_passants.py` (FBX pour Unreal) et à l'aperçu animé de `blender/vie.py`.
+Les personnages d'un même sexe partagent exactement le même squelette (mêmes os, mêmes positions de repos) :
+un clip recalé sur un personnage convient donc à tous ceux du même sexe.
+
+Repères : mètres, z vers le haut, le personnage regarde vers -y (comme les modules de la ville).
+"""
+import math
+import random
+import re
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+import people
+from people import SRC, Body, drop, dress, jpeg, load, skin, zones
+
+FPS = 30
+# clip -> (mouvement Rocketbox sans préfixe, mouvement cyclique ?, translation du bassin retirée ?)
+# noms sans accent : ils deviennent des noms d'assets Unreal
+CLIPS = {
+    "marche": ("walk_neutral_01", True, True),
+    "flanerie": ("walk_stroll_01", True, True),
+    "marche_lente": ("walk_slow_01", True, True),
+    "attente": ("idle_look_around_01", False, False),
+    "discussion": ("gestic_talk_neutral_01", False, False),
+    "discussion_detendue": ("gestic_talk_relaxed_01", False, False),
+    "telephone": ("cell_phone_textmessage", False, False),
+    "assis": ("sit_chair_idle_relaxed_01", False, False),
+}
+LABEL = {"marche": "marche", "flanerie": "flânerie", "marche_lente": "marche lente", "attente": "attente", "discussion": "discussion",
+         "discussion_detendue": "discussion détendue", "telephone": "téléphone", "assis": "assis"}
+PELVIS = "Bip01 Pelvis"
+REF = {}                                               # sexe -> hauteur du bassin dans le mouvement de référence
+
+
+def gender(who):
+    return people.sex(who)                             # F ou M, d'après le squelette
+
+
+def all_clips(g):
+    """nom du clip -> mouvement Rocketbox, pour tous les mouvements présents pour ce sexe (les huit de CLIPS gardent leur nom français)."""
+    alias = {v[0]: k for k, v in CLIPS.items()}
+    out = {}
+    for f in sorted((SRC / "moves").glob(f"{g.lower()}_*.fbx")):
+        stem = f.stem[2:]
+        name = alias.get(stem, stem)
+        if name not in CLIPS:                          # inconnu : cyclique si l'image finale reprend la première (détecté), sur place si c'est une marche
+            CLIPS[name] = (stem, True, stem.startswith("walk_") and stem not in ("walk_start", "walk_stop"))
+            LABEL[name] = stem.replace("_", " ")
+        out[name] = stem
+    return out
+
+
+def move_path(g, clip):
+    if clip not in CLIPS:
+        all_clips(g)
+    return SRC / "moves" / f"{g.lower()}_{CLIPS[clip][0]}.fbx"
+
+
+def available(g):
+    return list(all_clips(g))
+
+
+def import_char(who):
+    """Importe un personnage au repos. Renvoie (dossier, objets importés, armature, maillages fins)."""
+    folder = SRC / who
+    obs = load(next(folder.glob("*.fbx")))
+    arm = next(o for o in obs if o.type == "ARMATURE")
+    skins = [o for o in obs if o.type == "MESH"]
+    fine = [o for o in skins if "hipoly" in o.name.lower()] or [max(skins, key=lambda o: len(o.data.polygons))]
+    arm.animation_data_clear()
+    for pb in arm.pose.bones:
+        pb.matrix_basis = Matrix()
+    bpy.context.view_layer.update()
+    return folder, obs, arm, fine
+
+
+# ------------------------------------------------------------------ squelette propre
+def clean_rig(arm, name):
+    """Copie de l'armature sans transformation d'objet : os en mètres, positions du monde, plus un os `root` à l'origine.
+
+    Les fichiers Rocketbox sont en centimètres : l'armature importée porte une échelle de 0,01 et une rotation,
+    ce qui donnerait un personnage décalé et mal mis à l'échelle dans Unreal."""
+    W = arm.matrix_world
+    ad = bpy.data.armatures.new(name)
+    ob = bpy.data.objects.new(name, ad)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = ad.edit_bones
+    root = eb.new("root")
+    root.head, root.tail = (0, 0, 0), (0, 0, .15)
+    for b in arm.data.bones:                           # parents d'abord
+        loc, rot, sc = (W @ b.matrix_local).decompose()
+        e = eb.new(b.name)
+        e.head, e.tail = (0, 0, 0), (0, .1, 0)           # une longueur non nulle est nécessaire pour que `matrix` donne le roulis
+        e.matrix = Matrix.LocRotScale(loc, rot, None)
+        e.length = max(b.length * sc.y, .012)
+        e.parent = eb[b.parent.name] if b.parent else root
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return ob
+
+
+def attach(rig, o, name):
+    """Copie le maillage `o` (repère monde) et le lie au squelette propre."""
+    me = o.data.copy()
+    me.transform(o.matrix_world)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = rig
+    m = ob.modifiers.new("Armature", "ARMATURE")
+    m.object = rig
+    return ob
+
+
+# ------------------------------------------------------------------ recalage d'un clip
+def pelvis_ref(g):
+    """Hauteur du bassin du mouvement de référence (marche, 1re image), pour mettre les clips à l'échelle."""
+    if g not in REF:
+        obs = load(move_path(g, "marche"))
+        src = next(o for o in obs if o.type == "ARMATURE")
+        bpy.context.scene.frame_set(int(src.animation_data.action.frame_range[0]))
+        bpy.context.view_layer.update()
+        REF[g] = (src.matrix_world @ src.pose.bones[PELVIS].matrix).translation.z
+        drop(obs)
+    return REF[g]
+
+
+def bake(rig, g, clip, name=None, window=None):
+    """Crée sur `rig` l'action `clip` d'après le mouvement Rocketbox, recalé os par os.
+
+    Les squelettes de personnage et de mouvement n'ont pas la même pose de repos : on recopie l'orientation
+    absolue de chaque os et on garde les longueurs du personnage (voir people.take). Le bassin suit le mouvement ;
+    pour les marches, la dérive horizontale est retirée (clip sur place : la vitesse est donnée par `info`).
+    window = (début, fin) : sous-intervalle d'images du mouvement (les assis durent 37 s).
+    Renvoie un dictionnaire : images, durée, cycle, vitesse, décalage du bassin."""
+    name = name or clip
+    _, loop, inplace = CLIPS[clip]
+    sc = bpy.context.scene
+    sc.render.fps = FPS
+    ref = pelvis_ref(g)
+    obs = load(move_path(g, clip))
+    src = next(o for o in obs if o.type == "ARMATURE")
+    f0, f1 = (int(x) for x in src.animation_data.action.frame_range)
+    if window:
+        f0, f1 = max(f0, window[0]), min(f1, window[1])
+    rest = {pb.name: (pb.bone.matrix_local.copy(), pb.parent.name if pb.parent else None) for pb in rig.pose.bones}
+    z_rest = rig.data.bones[PELVIS].head_local.z
+    ratio = z_rest / ref
+    rig.animation_data_create()
+    act = bpy.data.actions.new(name)
+    rig.animation_data.action = act
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    frames = list(range(f0, f1 + 1))
+    # 1re passe : orientations absolues et trajet du bassin dans le mouvement
+    rots, pel = [], []
+    for f in frames:
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        W = src.matrix_world
+        rots.append({q.name: (W @ q.matrix).to_quaternion() for q in src.pose.bones if q.name in rest})
+        pel.append((W @ src.pose.bones[PELVIS].matrix).translation.copy())
+    pel = np.array([tuple(p) for p in pel])
+    drift = pel[-1, :2] - pel[0, :2]
+    span = max(1, f1 - f0)
+    # cycle : la dernière image reprend la première (marche) ; on la retire pour boucler sans à-coup
+    cyc = loop
+    if loop:
+        d = max(math.degrees(rots[0][k].rotation_difference(rots[-1][k]).angle) for k in rots[0])
+        cyc = d < 3.
+    keep = frames[:-1] if cyc else frames
+    prev, out = {}, []
+    for i, f in enumerate(frames):
+        if f not in keep:
+            continue
+        new = {}
+        T = Vector(pel[i] * 1.)
+        T.z *= ratio
+        if inplace:
+            T.x -= drift[0] * (f - f0) / span
+            T.y -= drift[1] * (f - f0) / span
+        for pb in rig.pose.bones:                      # parents d'abord
+            Mrest, par = rest[pb.name]
+            pp = rest[par][0] if par else None
+            M = new[par] @ pp.inverted() @ Mrest if par else Mrest.copy()
+            q = rots[i].get(pb.name)
+            if q is not None:
+                loc = T if pb.name == PELVIS else M.to_translation()
+                M = q.to_matrix().to_4x4()
+                M.translation = loc
+            new[pb.name] = M
+            kw = {"parent_matrix": new[par], "parent_matrix_local": pp} if par else {}
+            pb.matrix_basis = pb.bone.convert_local_to_pose(M, Mrest, invert=True, **kw)
+            r = pb.rotation_quaternion
+            if pb.name in prev and r.dot(prev[pb.name]) < 0:
+                r.negate()
+                pb.rotation_quaternion = r
+            prev[pb.name] = r.copy()
+            pb.keyframe_insert("rotation_quaternion", frame=f - f0 + 1, group=pb.name)
+            if pb.name == PELVIS:
+                pb.keyframe_insert("location", frame=f - f0 + 1, group=pb.name)
+        out.append(T.copy())
+    drop(obs)
+    n = len(keep)
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix()
+    act.frame_range = (1, n)
+    act.use_frame_range = True
+    out = np.array([tuple(p) for p in out])
+    info = {"images": n, "fps": FPS, "duree_s": round(n / FPS, 3), "cycle": bool(cyc),
+            "vitesse_ms": round(float(np.hypot(*drift)) / ((n if cyc else span) / FPS), 3) if inplace and cyc else 0.0,
+            "bassin_xy_m": [round(float(out[:, 0].mean()), 3), round(float(out[:, 1].mean()), 3)],
+            "bassin_z_m": [round(float(out[:, 2].min()), 3), round(float(out[:, 2].max()), 3)]}
+    return act, info
+
+
+# ------------------------------------------------------------------ variantes (silhouette, visage, teint, accessoires)
+def _copy(src, dst):
+    import shutil
+    if not dst.exists():
+        shutil.copyfile(src, dst)
+
+
+def plain_materials(ob, folder, outdir, who):
+    """Remplace les matériaux calculés par des Principled simples (couleur, relief, découpe des cheveux) lisibles par l'exportateur FBX."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    for i, m in enumerate(ob.data.materials):
+        part = people.part_of(m, folder)
+        nm = f"M_{who}_{'hair' if part == 'opacity' else part}"
+        new = bpy.data.materials.get(nm)
+        if new is None:
+            new = bpy.data.materials.new(nm)
+            new.use_nodes = True
+            nt = new.node_tree
+            b = nt.nodes["Principled BSDF"]
+            b.inputs["Roughness"].default_value = .72 if part == "body" else .55
+            tex = {p.stem.lower(): p for p in folder.glob("*.tga")}
+            col = next((p for k, p in tex.items() if k.endswith(part + "_color")), None)
+            nor = next((p for k, p in tex.items() if k.endswith(part + "_normal")), None)
+            if col:
+                if part == "opacity":                    # PNG : garde la transparence
+                    dst = outdir / (col.stem + ".png")
+                    if not dst.exists():
+                        im = bpy.data.images.load(str(col))
+                        if max(im.size) > 1024:
+                            im.scale(1024, 1024)
+                        im.file_format = "PNG"
+                        im.save(filepath=str(dst))
+                        bpy.data.images.remove(im)
+                else:
+                    jpeg(col, True)
+                    dst = outdir / (col.stem + ".jpg")
+                    _copy(people.JPG / (col.stem + ".jpg"), dst)
+                t = nt.nodes.new("ShaderNodeTexImage")
+                t.image = bpy.data.images.load(str(dst), check_existing=True)
+                nt.links.new(t.outputs[0], b.inputs["Base Color"])
+                if part == "opacity":
+                    nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+                    if hasattr(new, "surface_render_method"):
+                        new.surface_render_method = "DITHERED"
+            if nor and part != "opacity":
+                jpeg(nor, False)
+                dst = outdir / (nor.stem + ".jpg")
+                _copy(people.JPG / (nor.stem + ".jpg"), dst)
+                t, nmn = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeNormalMap")
+                t.image = bpy.data.images.load(str(dst), check_existing=True)
+                t.image.colorspace_settings.name = "Non-Color"
+                nt.links.new(t.outputs[0], nmn.inputs["Color"])
+                nt.links.new(nmn.outputs[0], b.inputs["Normal"])
+        ob.data.materials[i] = new
+
+
+def zone_colors(me):
+    """Attribut de face `zone` -> couleur de coin `zone` (R haut, G bas, B luminosité du tissu), lisible dans Unreal (couleur de sommet)."""
+    z = np.empty(len(me.polygons) * 3, np.float32)
+    me.attributes["zone"].data.foreach_get("vector", z)
+    lt = np.empty(len(me.polygons), np.int32)
+    me.polygons.foreach_get("loop_total", lt)
+    per = np.repeat(z.reshape(-1, 3), lt, axis=0)
+    c = np.ones((len(per), 4), np.float32)
+    c[:, :3] = per
+    for k in list(me.color_attributes.keys()):
+        me.color_attributes.remove(me.color_attributes[k])
+    a = me.color_attributes.new("zone", "FLOAT_COLOR", "CORNER")
+    a.data.foreach_set("color", c.ravel())
+    me.color_attributes.active_color = a
+    me.attributes.remove(me.attributes["zone"])
+
+
+ACC_BONE = {"casquette": "Bip01 Head", "paille": "Bip01 Head", "feutre": "Bip01 Head", "lunettes": "Bip01 Head", "dos": "Bip01 Spine2"}
+
+
+def accessory_materials(ob):
+    """Une matière simple par couleur de face (la couleur vient de `Col`) : accessoires exportables."""
+    me = ob.data
+    nf = len(me.polygons)
+    col = np.empty(len(me.loops) * 4, np.float32)
+    me.color_attributes["Col"].data.foreach_get("color", col)
+    col = col.reshape(-1, 4)
+    start = np.empty(nf, np.int32)
+    me.polygons.foreach_get("loop_start", start)
+    mi = np.empty(nf, np.int32)
+    me.polygons.foreach_get("material_index", mi)
+    old = [m.name if m else "" for m in me.materials]
+    me.materials.clear()
+    keys, idx = {}, np.zeros(nf, np.int32)
+    for p in range(nf):
+        c = tuple(round(float(x), 3) for x in col[start[p]][:3])
+        k = (old[mi[p]], c)
+        if k not in keys:
+            keys[k] = len(keys)
+            hexa = "%02x%02x%02x" % tuple(int(255 * (x ** (1 / 2.2))) for x in c)
+            nm = f"M_acc_{old[mi[p]] or 'x'}_{hexa}"
+            m = bpy.data.materials.get(nm)
+            if m is None:
+                m = bpy.data.materials.new(nm)
+                m.use_nodes = True
+                b = m.node_tree.nodes["Principled BSDF"]
+                b.inputs["Base Color"].default_value = (*c, 1)
+                b.inputs["Roughness"].default_value = .15 if "glass" in old[mi[p]] else .6
+            me.materials.append(m)
+        idx[p] = keys[k]
+    me.polygons.foreach_set("material_index", idx)
+    me.color_attributes.remove(me.color_attributes["Col"])
+
+
+def variant_keys(who, count=3):
+    """Clés des poses « marche » (q = 0, 1, 2...) : leur silhouette, leur visage, leur teint et leurs accessoires définissent les variantes."""
+    al = people.everything()
+    ks = [k for k in al if al[k][0] == who and k.startswith("marche_") and not k.endswith("n") and int(k.split("_")[2]) < count]
+    return ks or [k for k in al if al[k][0] == who and k.endswith("_1")][:1] or [f"export_{who}"]
+
+
+def build_variant(who, key, mode="export", outdir=None):
+    """Personne de la pose `key` (people.everything) : silhouette, visage, teint, accessoires, sur un squelette propre.
+
+    mode « export » : matériaux simples (textures jointes), couleurs de sommet `zone` ; « apercu » : matériaux de people.py (tenue et teint réglables
+    par les propriétés d'objet `tint`, `tint2`). Les coiffes, lunettes et sacs à dos sont des parties du maillage liées à la tête ou à la colonne.
+    Renvoie un dictionnaire : rig, mesh, echelle (à appliquer à l'objet), teint, accessoires."""
+    _, _mv, _t, acc, _up, _look = people.everything().get(key) or (who, "", 0, (), None, (0, 0))
+    base = key[:-1] if key.endswith("n") else key
+    folder, obs, arm, fine = import_char(who)
+    if mode == "apercu":
+        for m in {m for o in fine for m in o.data.materials if m}:
+            skin(m, folder)
+    for o in fine:
+        zones(o, folder)
+    body = Body(arm, fine)
+    rng = random.Random(base + who)
+    size = body.shape(rng, people.sex(who) == "F")
+    tone = rng.choice(people.tones_for(who))
+    rig = clean_rig(arm, f"Armature_{who}")
+    mesh = attach(rig, fine[0], f"{who}_{base}")
+    accs = dress(base, tuple(a for a in acc if a != "sac"), arm, fine, Vector((0, 0, 0)), [Vector((0, 0, .8))] * 2)
+    drop(obs)
+    if mode == "export":
+        plain_materials(mesh, folder, outdir / "textures", who)
+        zone_colors(mesh.data)
+    else:
+        mesh.data.attributes.new("teint", "FLOAT_VECTOR", "FACE").data.foreach_set("vector", np.tile(np.array(tone, np.float32), len(mesh.data.polygons)))
+    for ob in accs:
+        kind = re.sub(r"\.\d+$", "", ob.name)
+        if mode == "export":
+            accessory_materials(ob)
+        else:
+            ob.data.attributes.new("teint", "FLOAT_VECTOR", "FACE").data.foreach_set("vector", np.tile(np.array((1, 1, 1), np.float32), len(ob.data.polygons)))
+        g = ob.vertex_groups.new(name=ACC_BONE[kind])
+        g.add(list(range(len(ob.data.vertices))), 1.0, "REPLACE")
+    if accs:                                          # un seul maillage : le corps, puis les accessoires
+        bpy.ops.object.select_all(action="DESELECT")
+        for ob in accs + [mesh]:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = mesh
+        bpy.ops.object.join()
+    me = mesh.data
+    me.shade_smooth()
+    return {"rig": rig, "mesh": mesh, "echelle": size, "teint": tone, "accessoires": [a for a in acc if a != "sac"], "triangles": sum(len(p.vertices) - 2 for p in me.polygons)}
