@@ -28,7 +28,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 
 | # | Chantier | État | Fichiers principaux | Dépend de |
 |---|---|---|---|---|
-| V1 | Fenêtres et vitrines avec un faux intérieur (pièce en perspective, rideaux, lumière la nuit) ; façades moins vertes, gravillon moins jaune | en cours | `materiaux_ue.py`, `graphe_mat.py` | |
+| V1 | Fenêtres et vitrines avec un faux intérieur (pièce en perspective, rideaux, lumière la nuit) ; façades moins vertes, gravillon moins jaune | fait (`1fd69cc`, captures `vitres/avant_apres_*.png` regardées) ; reste : `CHAUD_FACADE` à pousser vers (0,94 ; 1 ; 1,3), lucarnes et vitrages de la cathédrale sans parallaxe, quelques fenêtres de nuit surexposées | `materiaux_ue.py`, `graphe_mat.py` | |
 | V2 | Exposition selon le lieu (place, rue, nef) ; lampes de nuit dans tout le quartier ; ciel étoilé ; optique de `optique.py` (profondeur de champ légère, halos, grain fin) | en cours | `ciel.py`, `graphisme.py` (réglages), nouveau `optique_ue.py` | |
 | V3 | Vent dans la végétation ; relief réel (déplacement Nanite : pavés, briques, enduit) ; sol humide, flaques, caniveaux | à faire | `materiaux_ue.py`, `graphe_mat.py` | V1 |
 | V4 | Intérieur de la cathédrale : bois, marbre, enduit cuits en textures ; cierges qui scintillent | à faire | `interieur.py` | 3 |
@@ -41,3 +41,4 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 ## Journal
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
 - 18/12 : mule faite (poil procédural `M_Mule`, pattes animées par la distance parcourue) ; silhouette encore sommaire -> 2b.
+- 18/12 : fenêtres faites (atlas de pièces cuit, reflets de Fresnel, nuit réussie, jour plus sombre et crédible) ; teintes à mi-chemin. Le commit `1fd69cc` a passé `materiaux_ue.py` en fins de ligne LF et emporté des lignes de la mule, de `docs/UNREAL.md` et de `tools/etat_unreal.py`.
