@@ -684,9 +684,7 @@ def mule(coll, hat=True):
     L((0, -1.16, 1.8, .13), (0, -1.36, 1.66, .105), (0, -1.55, 1.48, .078), (0, -1.64, 1.4, .075))
     L((0, -1.24, 1.68, .105), (0, -1.4, 1.54, .07))
     L((0, .9, 1.3, .05), (0, 1.0, 1.1, .05), (0, 1.02, .8, .06), (0, 1.0, .58, .015))
-    for k in range(9):
-        t = k / 8
-        L((0, -.62 - .5 * t, 1.56 + .34 * t, .035), (.03, -.6 - .5 * t, 1.66 + .34 * t, .012))
+    L((0, -.6, 1.6, .042), (0, -.82, 1.73, .04), (0, -1.02, 1.865, .036), (0, -1.16, 1.945, .03))                # crinière tondue de mule : crête basse et continue (la robe la fonce)
     me = bpy.data.meshes.new("mule_brut")
     me.from_pydata(np.concatenate(V).tolist(), [], np.concatenate(T).tolist())
     ob = bpy.data.objects.new("mule", me)

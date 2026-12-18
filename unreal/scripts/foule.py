@@ -36,6 +36,7 @@ PASS = Path(ENV.get("VC_PASSANTS") or RACINE / "out" / "vieux_carre" / "passants
 VIE = Path(ENV.get("VC_VIE") or RACINE / "out" / "vieux_carre" / "vie.json")
 SOUS = [e for e in (ENV.get("VC_FOULE") or "assets,agents,placer").split(",") if e]
 FORCE = ENV.get("VC_FORCE") == "1"
+AGENTS = [e for e in (ENV.get("VC_AGENTS") or "").split(",") if e]     # n'agir que sur ces Blueprints de la sous-étape agents (ex. BP_Voiture) ; vide : tous
 FORCE_ANIM = FORCE or ENV.get("VC_FORCE_ANIM") == "1"          # ne refait que les animations
 LIMITE = int(ENV.get("VC_LIMITE") or 0)
 DENSITE = float(ENV.get("VC_DENSITE") or 0.3)
@@ -507,6 +508,8 @@ def variable(bp, nom, genre="double", editable=True, defaut=None):
 
 
 def nouveau_bp(nom, parent=unreal.Actor):
+    if AGENTS and nom not in AGENTS:
+        return None
     chemin = f"{F}/{nom}"
     if EAL.does_asset_exist(chemin):
         if not FORCE:
@@ -636,6 +639,43 @@ def graphe_suiveur(bp, voiture, portee, rayon):
     G.lie(ri, "ReturnValue", pose, "NewRotation")
     G.val(pose, "bTeleport", "true")
     G.exec(dernier, pose)
+    if voiture:                                       # pattes de la mule (calèches) : phase et amplitude envoyées au matériau
+        marche_mule(G, tick, fac, pose)
+
+
+FOULEE_MULE = 150.0       # cm de chemin parcouru par cycle de patte de la mule (un cycle = une foulée complète de chaque patte ; voir mule.py)
+
+
+def marche_mule(G, tick, fac, pose, foulee=FOULEE_MULE):
+    """Fin du graphe de Tick de BP_Voiture (variable `Marche` créée avant) : `Marche` rejoint 1 quand la voiture avance (`fac`) et 0 quand elle s'arrête (lissé, 3 / s),
+    puis la phase de la foulée (Dist / foulée, en cycles) et `Marche` sont envoyées au composant « Mule » par ses données primitives personnalisées 0 et 1, que lit
+    M_Mule (mule.py). Chaînée après le noeud `pose` (placement du corps)."""
+    mar0 = G.n("self.Marche", 2700)
+    interp = G.n("KismetMathLibrary.FInterpTo", 2700)
+    G.lie(mar0, "Marche", interp, "Current")
+    G.lie(fac, "ReturnValue", interp, "Target")
+    G.lie(tick, "DeltaSeconds", interp, "DeltaTime")
+    G.val(interp, "InterpSpeed", 3.0)
+    set_m = G.n("set self.Marche", 2900)
+    G.lie(interp, "ReturnValue", set_m, "Marche")
+    G.exec(pose, set_m)
+    dd = G.n("self.Dist", 2900)
+    ph = G.n("KismetMathLibrary.Divide_DoubleDouble", 2900)
+    G.lie(dd, "Dist", ph, "A")
+    G.val(ph, "B", foulee)
+    mu = G.n("self.Mule", 3100)
+    c0 = G.n("PrimitiveComponent.SetCustomPrimitiveDataFloat", 3100)
+    G.lie(mu, "Mule", c0, "self")
+    G.val(c0, "DataIndex", 0)
+    G.lie(ph, "ReturnValue", c0, "Value")
+    G.exec(set_m, c0)
+    mar1 = G.n("self.Marche", 3300)
+    mu2 = G.n("self.Mule", 3300)
+    c1 = G.n("PrimitiveComponent.SetCustomPrimitiveDataFloat", 3300)
+    G.lie(mu2, "Mule", c1, "self")
+    G.val(c1, "DataIndex", 1)
+    G.lie(mar1, "Marche", c1, "Value")
+    G.exec(c0, c1)
 
 
 def pose_mule(a, copie=None):
@@ -716,7 +756,7 @@ def etape_agents():
                 ("Volume", unreal.BoxComponent, "Corps", {"mobility": MOV, "relative_location": unreal.Vector(0, 0, 80),
                                                           "box_extent": unreal.Vector(230, 105, 80), "hidden_in_game": True, "_profil": "BlockAllDynamic"})]
         ajoute_composants(bp, defs)
-        for v in ("Dist", "Vitesse", "Attente", "TempsArret"):
+        for v in ("Dist", "Vitesse", "Attente", "TempsArret", "Marche"):
             variable(bp, v)
         graphe_suiveur(bp, True, 480.0, 420.0)
         L.compile_blueprint(bp)

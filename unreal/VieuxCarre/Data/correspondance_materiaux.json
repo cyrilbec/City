@@ -1864,7 +1864,7 @@
    "geometrie_position"
   ],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_Mule",
   "slot": "mulecoat",
   "source": "ue_v2"
  },

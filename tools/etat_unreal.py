@@ -158,7 +158,7 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     res["lumiere"] = h_octets(h_fichiers(SCRIPTS / "ciel.py", export / "cameras.json"))        # ciel, soleil, post-traitement, ombres (étape lourde)
     res["lampes"] = h_octets(h_fichiers(export / "cameras.json"), lamp)                          # lampes de nuit seules (lanternes et gaz à moins de 180 m des vues)
     res["graphisme"] = h_octets(h_fichiers(SCRIPTS / "graphisme.py"))                              # touches, lampes et volume de nuit (Blueprints écrits par script)
-    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", ville / "vie.json", ville / "passants" / "passants.json"))
+    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", ville / "vie.json", ville / "passants" / "passants.json"))
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
     inte = ville / "unreal_interieur"
     fbx = [(p.name, p.stat().st_size) for p in sorted((inte / "meshes").glob("*.fbx"))] if (inte / "meshes").exists() else []

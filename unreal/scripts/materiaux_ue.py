@@ -21,6 +21,7 @@ import math
 import os
 import re
 import struct
+import sys
 import zlib
 from pathlib import Path
 
@@ -866,6 +867,12 @@ def etape_materiaux(man, corr_path, force=False):
     collection()
     maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_BoisPeint": maitre_bois_peint(), "M_Plaque": maitre_plaque(),
                "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
+    try:                                                         # poil et marche de la mule (mule.py) : MI_mulecoat reste une instance de M_Mule
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import mule
+        maitres["M_Mule"] = mule.maitre_mule()
+    except Exception as e:
+        ECHECS.append(f"M_Mule : {e}")
     for e in ECHECS:
         log("ATTENTION :", e)
     S, P, E, V = table()
@@ -885,6 +892,8 @@ def etape_materiaux(man, corr_path, force=False):
             maitre, params = "M_Verre", {"Boutique": 1.0 if nom == "boutique" else 0.0, "DecodeCol": 0.0}
         elif nom == "paint":
             maitre, params = "M_BoisPeint", {}
+        elif nom == "mulecoat" and "M_Mule" in maitres:
+            maitre, params = "M_Mule", {}
         elif nom in ("toile", "toilev") and "toiles" in tex:
             maitre, params = "M_Toile", {"Rugosite": 0.5, "EmJour": 0.0 if nom == "toile" else 0.08, "EmNuit": 0.0 if nom == "toile" else 1.6}
             textures["Atlas"] = tex["toiles"]["C"]
