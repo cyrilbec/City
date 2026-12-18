@@ -42,3 +42,4 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
 - 18/12 : mule faite (poil procédural `M_Mule`, pattes animées par la distance parcourue) ; silhouette encore sommaire -> 2b.
 - 18/12 : fenêtres faites (atlas de pièces cuit, reflets de Fresnel, nuit réussie, jour plus sombre et crédible) ; teintes à mi-chemin. Le commit `1fd69cc` a passé `materiaux_ue.py` en fins de ligne LF et emporté des lignes de la mule, de `docs/UNREAL.md` et de `tools/etat_unreal.py`.
+- 18/12 vers 18 h 15 : redémarrage du PC, huit agents interrompus ; verrous périmés retirés, agents relancés là où ils en étaient. Le retour sur les captures v1 de la fontaine avait été envoyé par erreur à l'agent des collisions : redirigé.
