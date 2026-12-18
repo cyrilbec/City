@@ -66,6 +66,10 @@
 		{
 			"Name": "StreamlineDLSSG",
 			"Enabled": true
+		},
+		{
+			"Name": "AnimationWarping",
+			"Enabled": true
 		}
 	]
 }
