@@ -32,15 +32,20 @@ for v in (ENV.get("VC_VARIANTES") or "").split(";"):
     if v.strip():
         nom, _, reg = v.partition(":")
         VARIANTES.append((nom.strip(), {k: float(x) for k, x in (kv.split("=") for kv in reg.split(",") if kv)}))
-# une variante de nuit (n = 1) ne capture que la vue « nuit » ; les autres variantes ne capturent pas « nuit » (si des variantes sont demandées)
+# une variante de nuit (n = 1) ne capture que la vue « nuit » (ou celles de VC_VUES_NUIT) ; les autres variantes ne capturent pas « nuit » (si des variantes sont demandées)
 TRAVAUX = [(vue, var) for var in (VARIANTES or [(None, {})])
-           for vue in ((["nuit"] if var[1].get("n", 0) > 0.5 else [v for v in VUES if v != "nuit"]) if VARIANTES else VUES)]
+           for vue in (((ENV.get("VC_VUES_NUIT") or "nuit").split(",") if var[1].get("n", 0) > 0.5 else [v for v in VUES if v != "nuit"]) if VARIANTES else VUES)]
 ATTENTE = float(ENV.get("VC_ATTENTE") or 15)
 PREMIER = float(ENV.get("VC_PREMIER") or 60)
 CAMS = json.loads((EXPORT / "cameras.json").read_text(encoding="utf-8"))
 if ENV.get("VC_CAM"):                  # vue d'essai « libre » : VC_CAM="x,y,z,pitch,yaw,fov" (cm Unreal, degrés), à demander par VC_VUES=libre
     cx, cy, cz, cp, cyw, cf = (float(v) for v in ENV["VC_CAM"].split(","))
     CAMS["libre"] = {"unreal": {"lieu_cm": [cx, cy, cz], "rotation_deg": {"pitch": cp, "yaw": cyw}}, "fov_horizontal_deg": cf, "resolution": [1280, 720]}
+for v in (ENV.get("VC_LIBRES") or "").split(";"):        # plusieurs vues libres : VC_LIBRES="nom:x,y,z,pitch,yaw,fov;nom2:..." (cm Unreal, degrés) ; à demander dans VC_VUES
+    if v.strip():
+        nom, _, reg = v.partition(":")
+        t = [float(x) for x in reg.split(",")]
+        CAMS[nom.strip()] = {"unreal": {"lieu_cm": t[:3], "rotation_deg": {"pitch": t[3], "yaw": t[4]}}, "fov_horizontal_deg": t[5], "resolution": [1280, 720]}
 SORTIE.mkdir(parents=True, exist_ok=True)
 UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -196,6 +201,16 @@ def applique(var):
     for cle, mi_nom in (("kb", "bulb"), ("kf", "fairy"), ("kn", "neon"), ("kd", "display"), ("kl", "lampglass")):     # essais : EmNuit des instances MI_<nom> (non enregistré)
         if cle in var:
             unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(unreal.load_asset(f"/Game/Ville/Materiaux/MI_{mi_nom}"), "EmNuit", var[cle])
+    if any(k.startswith("o_") for k in var):       # optique_ue.py : exposition par lieu, exposition locale, grain, halos, brume d'horizon, étoiles (clés o_*)
+        import sys
+        sys.path.insert(0, "E:/Cities/CityGame/unreal/scripts")
+        import importlib
+        import optique_ue
+        importlib.reload(optique_ue)
+        try:
+            optique_ue.essai(var)
+        except Exception as e:                      # un essai raté ne doit pas arrêter la série de captures
+            log("essai o_* en erreur :", str(e)[:200])
     if "dbg" in var:                    # liste des lumières du niveau autres que les lampes de rue
         for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors():
             if isinstance(a, unreal.Light) and not a.get_actor_label().startswith("Lampe_"):

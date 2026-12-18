@@ -337,9 +337,7 @@ def volume_nuit(bp_pp, ciel):
             log("is_spatially_loaded non réglé :", str(e)[:60])
     c = a.get_component_by_class(unreal.PostProcessComponent)
     ciel.regle(c, unbound=True, priority=0.5, enabled=False)
-    s = jour.get_editor_property("settings")                     # copie des réglages du jour, puis ceux de la nuit
-    ciel.pp_regle(s, auto_exposure_bias=ciel.EXPOSITION_NUIT, color_gain_shadows=unreal.Vector4(*ciel.GAIN_OMBRES_NUIT, 1.0),
-                  color_correction_shadows_max=ciel.MAX_OMBRES_NUIT, color_saturation=unreal.Vector4(*([ciel.SATURATION_NUIT] * 3), 1.0))
+    s = ciel.reglages_nuit(jour.get_editor_property("settings"))   # copie des réglages du jour, puis ceux de la nuit (exposition, ombres, saturation, halos, grain : voir ciel.py)
     c.set_editor_property("settings", s)
     log("volume PP_Nuit prêt")
 
