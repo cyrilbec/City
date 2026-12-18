@@ -9,13 +9,13 @@ Sous-étapes (VC_MULE, séparées par des virgules, défaut : materiau,bp,placer
     materiau   /Game/Ville/Materiaux/M_Mule (maître) et MI_mulecoat (l'instance qu'utilise déjà SM_mule : les mules figées de la ville et le composant
                « Mule » de BP_Voiture) : poil, masques de la robe, relief fin du poil, et animation de la marche par décalage des sommets ;
     bp         BP_Voiture refait seul (VC_AGENTS=BP_Voiture) : variable `Marche` et fin du graphe de Tick (voir `foule.marche_mule`) qui envoie la phase de la
-               foulée (Dist / foule.FOULEE_MULE cm) et l'amplitude (Marche : 1 en marche, 0 à l'arrêt, lissée) au matériau par les données primitives
+               foulée (Dist x N / L, N entier : sans saut au bouclage de la spline) et l'amplitude (Marche : 1 en marche, 0 à l'arrêt, lissée) au matériau par les données primitives
                personnalisées 0 et 1 ;
     placer     foule.etape_placer : la foule est recréée avec la nouvelle classe (voitures, calèches, mules ; environ 20 s).
 VC_FORCE=1 refait le maître (le matériau) ; sinon rien n'est refait s'il existe.
 
 Aucun UV ni couleur de sommet sur le maillage (module `mule` de Blender, remaillé en voxels) : tous les masques viennent de la position dans le
-repère du maillage (cm ; X latéral, Y vers l'avant, Z vers le haut ; pattes avant vers Y = +56 à +72, arrière vers Y = -62 à -84).
+repère du maillage (cm ; X latéral, Y vers l'avant, Z vers le haut ; pattes avant vers Y = +52 à +62, arrière vers Y = -55 à -83 ; tête vers Y = +110 à +155, z 140 à 200 ; oreilles à z > 184).
 """
 import os
 import sys
@@ -40,26 +40,54 @@ MACROS = """
 #define STRAND(P,OUT) { float lg_=smoothstep(104.0,80.0,P.z); float3 qa_=float3(P.x*1.5, lerp(P.y*0.4,P.y*1.5,lg_), lerp(P.z*1.5,P.z*0.45,lg_)); float na_; float nb_; VN(qa_,na_); float3 qb_=qa_*2.9+17.3; VN(qb_,nb_); OUT = na_*0.6+nb_*0.4; }
 """
 
-# Marche. Entrées : PL (position locale au repos), Ph (phase en cycles), Mr (amplitude 0..1). Sortie : position locale déplacée.
-# Pas de marche à quatre temps (arrière gauche, avant gauche, arrière droit, avant droit : décalages 0, 1/4, 1/2, 3/4) ; appui 62 % du cycle (le pied recule
-# à vitesse constante), puis oscillation avec flexion du genou (devant) ou du jarret (derrière) ; hochement de la tête et de l'encolure à chaque foulée ;
-# balancement de la queue.
+# Marche. Entrées : PL (position locale au repos), Ph (phase en cycles), Mr (amplitude 0..1), Tm (temps du jeu, s), Rd (hasard de la copie). Sortie : position locale déplacée.
+# Repère du maillage : cm, Y vers l'avant (voir « Repères » dans le module de Blender, blender/vehicles.py : mule).
+# - oreilles : elles pivotent autour de leur base, de temps en temps (une secousse toutes les 4 à 5 s par oreille, une fois sur deux ou trois, au hasard de la copie) et se balancent
+#   lentement, même à l'arrêt ; masque : au-dessus de la nuque (z > 184 cm) et à plus de 3 cm de l'axe (la crête de la crinière n'en fait pas partie) ;
+# - queue : léger balancement permanent, plus ample en marche ;
+# - pas à quatre temps (arrière gauche, avant gauche, arrière droit, avant droit : décalages 0, 1/4, 1/2, 3/4), appui sur 62 % du cycle (le pied recule à vitesse
+#   constante), puis oscillation avec flexion du genou (devant) ou du jarret (derrière). Une patte = cylindre autour de son axe (x, Y selon la hauteur) fondu en
+#   hauteur sous l'épaule ou la hanche, pour que le ventre ne suive pas. L'arc que décrit le pied autour de la hanche est compensé en hauteur : le sabot reste
+#   posé pendant l'appui, et ne se lève que par la flexion ;
+# - hochement de la tête et de l'encolure à chaque foulée autour de la base de l'encolure (réduit : la bride et les rênes de la calèche ne bougent pas) ;
+# - le corps monte et descend un peu à chaque pas.
 HLSL_MARCHE = """
-float3 p = PL;
-if (Mr < 0.002) return p;
 float TAU = 6.2831853;
-float3 q = p;
-float bsin = sin(TAU * 2.0 * Ph + 0.4);
+float3 q = PL;
+float sgn = PL.x >= 0.0 ? 1.0 : -1.0;
+// ---- oreilles
+{
+    float e = sgn > 0.0 ? 0.0 : 1.0;
+    float wE = smoothstep(184.0, 192.0, PL.z) * smoothstep(2.5, 4.0, abs(PL.x));
+    float tt = Tm + Rd * 53.0 + e * 2.3;
+    float per = 4.0 + 1.3 * e;
+    float kk = floor(tt / per);
+    float uu = tt - kk * per;
+    float st = frac(sin(kk * 12.9898 + e * 7.1 + Rd * 91.7) * 43758.5453);
+    float flick = step(0.35, st) * exp(-uu * 3.5) * sin(uu * 22.0) * (0.5 + st);
+    float a1 = (0.20 * flick + 0.07 * sin(tt * 0.55 + e * 2.0)) * wE;
+    float a2 = sgn * (0.14 * flick + 0.06 * sin(tt * 0.37 + e * 4.0)) * wE;
+    float2 pe = float2(118.0, 179.5);
+    float2 r2 = q.yz - pe;
+    float c1 = cos(a1); float s1 = sin(a1);
+    q.yz = pe + float2(r2.x * c1 - r2.y * s1, r2.x * s1 + r2.y * c1);
+    float2 pe2 = float2(sgn * 4.5, 179.5);
+    float2 r3 = q.xz - pe2;
+    float c2 = cos(a2); float s2 = sin(a2);
+    q.xz = pe2 + float2(r3.x * c2 - r3.y * s2, r3.x * s2 + r3.y * c2);
+}
+// ---- queue : tronçon nu puis touffe de crins
+float wt = (1.0 - smoothstep(6.0, 11.0, abs(PL.x))) * smoothstep(-86.0, -91.0, PL.y) * saturate((136.0 - PL.z) / 80.0) * step(52.0, PL.z);
+q.x += wt * (2.5 * sin(Tm * 1.3 + Rd * 20.0) + 8.0 * Mr * sin(TAU * Ph + 1.0));
+if (Mr < 0.002) return q;
 // ---- pattes : g = 0 avant, g = 1 arrière
+float bsin = sin(TAU * 2.0 * Ph + 0.4);
 for (int g = 0; g < 2; g++)
 {
-    float front = g == 0 ? smoothstep(30.0, 46.0, PL.y) : smoothstep(-34.0, -50.0, PL.y);
-    float side = smoothstep(2.0, 8.0, abs(PL.x));
-    float sgn = PL.x >= 0.0 ? 1.0 : -1.0;
     float off = g == 0 ? (sgn > 0.0 ? 0.75 : 0.25) : (sgn > 0.0 ? 0.5 : 0.0);
     float u = frac(Ph + off);
     float D = 0.62;
-    float amp = (g == 0 ? 0.40 : 0.34) * Mr;
+    float amp = (g == 0 ? 0.44 : 0.40) * Mr;
     float th; float sw = 0.0;
     if (u < D)
     {
@@ -72,29 +100,34 @@ for (int g = 0; g < 2; g++)
         th = -amp + 2.0 * amp * (v * v * (3.0 - 2.0 * v));
         sw = sin(3.14159 * v);
     }
-    float2 pivH = g == 0 ? float2(56.0, 106.0) : float2(-62.0, 106.0);
-    float2 pivK = g == 0 ? float2(58.0, 58.0) : float2(-84.0, 56.0);
-    float phi = g == 0 ? -0.95 * sw * Mr : 0.6 * sw * Mr;
-    float wk = smoothstep(68.0, 50.0, PL.z) * front * side;
-    float wh = smoothstep(106.0, 72.0, PL.z) * front * side;
+    float zz = PL.z;
+    float yc = g == 0 ? lerp(52.0, 56.0, saturate((105.0 - zz) / 70.0)) + 5.0 * saturate((35.0 - zz) / 30.0)
+                      : (zz > 80.0 ? lerp(-55.0, -66.0, saturate((105.0 - zz) / 25.0)) : (zz > 53.0 ? lerp(-66.0, -83.0, (80.0 - zz) / 27.0) : lerp(-83.0, -64.0, saturate((53.0 - zz) / 45.0))));
+    float xa = g == 0 ? 11.5 : 14.0;
+    float dist = length(float2(abs(PL.x) - xa, PL.y - yc));
+    float R = 9.0 + 10.0 * saturate((zz - 60.0) / 45.0);
+    float cyl = (1.0 - smoothstep(R, R + 6.0, dist)) * smoothstep(2.0, 8.0, abs(PL.x));
+    float2 pivH = g == 0 ? float2(52.0, 105.0) : float2(-55.0, 105.0);
+    float2 pivK = g == 0 ? float2(55.5, 55.0) : float2(-83.0, 53.0);
+    float phi = g == 0 ? -0.72 * sw * Mr : 0.55 * sw * Mr;
+    float wk = (g == 0 ? smoothstep(62.0, 48.0, zz) : smoothstep(60.0, 46.0, zz)) * cyl;
+    float wh = smoothstep(106.0, 72.0, zz) * cyl;
     float2 r = q.yz - pivK;
     float cp = cos(phi); float sp = sin(phi);
     float2 f2 = pivK + float2(r.x * cp - r.y * sp, r.x * sp + r.y * cp);
     q.yz = lerp(q.yz, f2, wk);
     r = q.yz - pivH;
-    float ct = cos(th); float st = sin(th);
-    float2 h2 = pivH + float2(r.x * ct - r.y * st, r.x * st + r.y * ct);
+    float ct = cos(th); float st2 = sin(th);
+    float2 h2 = pivH + float2(r.x * ct - r.y * st2, r.x * st2 + r.y * ct);
     q.yz = lerp(q.yz, h2, wh);
+    q.z -= wh * 105.0 * (1.0 - ct);
 }
-// ---- encolure et tête : hochement à chaque foulée autour du garrot
-float wn = smoothstep(70.0, 100.0, PL.y) * smoothstep(100.0, 122.0, PL.z);
-float nod = 0.05 * Mr * sin(TAU * Ph + 0.3);
-float2 rn = q.yz - float2(62.0, 134.0);
+// ---- encolure et tête : hochement à chaque foulée autour de la base de l'encolure
+float wn = smoothstep(55.0, 95.0, PL.y) * smoothstep(118.0, 140.0, PL.z);
+float nod = 0.03 * Mr * sin(TAU * Ph + 0.3);
+float2 rn = q.yz - float2(48.0, 128.0);
 float cn = cos(nod); float sn = sin(nod);
-q.yz = lerp(q.yz, float2(62.0, 134.0) + float2(rn.x * cn - rn.y * sn, rn.x * sn + rn.y * cn), wn);
-// ---- queue
-float wt = (1.0 - smoothstep(5.0, 10.0, abs(PL.x))) * smoothstep(-82.0, -88.0, PL.y) * saturate((130.0 - PL.z) / 75.0) * step(52.0, PL.z);
-q.x += wt * 5.5 * Mr * sin(TAU * Ph + 1.0);
+q.yz = lerp(q.yz, float2(48.0, 128.0) + float2(rn.x * cn - rn.y * sn, rn.x * sn + rn.y * cn), wn);
 // ---- le corps monte et descend un peu à chaque pas
 q.z += 0.9 * Mr * bsin * smoothstep(60.0, 120.0, PL.z);
 return q;
@@ -117,24 +150,22 @@ float3 cD = float3(0.017, 0.012, 0.010);          // crinière, queue, oreilles,
 float3 c = cB * float3(1.0 + 0.16 * (m2 - 0.5), 1.0, 1.0 - 0.25 * (m2 - 0.5));
 float belly = smoothstep(0.05, -0.55, NW.z) * smoothstep(118.0, 90.0, z);
 float jaw = smoothstep(0.1, -0.5, NW.z) * smoothstep(108.0, 128.0, y) * 0.8;
-float muzzle = smoothstep(134.0, 152.0, y);
+float muzzle = smoothstep(138.0, 152.0, y);
 c = lerp(c, cL, saturate(belly + jaw + muzzle * 0.95));
 // bas des pattes sombre, sabots noirs
 float lowleg = smoothstep(70.0, 28.0, z) * smoothstep(-6.0, 6.0, abs(y) - 40.0);
 c = lerp(c, cD * 1.7, lowleg * 0.8);
-float hoof = smoothstep(11.0, 6.0, z);
+float hoof = smoothstep(10.0, 7.0, z);
 c = lerp(c, cD * 0.7, hoof);
 // crinière : arête du dessus de l'encolure ; oreilles : bouts sombres ; queue
-float za = 132.0 + (y - 58.0) * 0.81;
-float rn = 25.0 - (y - 58.0) * 0.3;
-float mane = smoothstep(-3.0, 3.0, z - za - 0.8 * rn) * (1.0 - smoothstep(5.0, 9.0, abs(x))) * smoothstep(55.0, 64.0, y) * smoothstep(125.0, 112.0, y);
-float ear = smoothstep(182.0, 196.0, z) * smoothstep(100.0, 112.0, y) * smoothstep(145.0, 130.0, y);
-float tail = (1.0 - smoothstep(5.0, 10.0, abs(x))) * smoothstep(-82.0, -88.0, y) * smoothstep(122.0, 100.0, z) * step(52.0, z);
+float mane = smoothstep(-2.5, 1.0, z - (136.25 + 0.4415 * y)) * (1.0 - smoothstep(3.5, 6.0, abs(x))) * smoothstep(20.0, 30.0, y) * smoothstep(100.0, 90.0, y);
+float ear = smoothstep(190.0, 204.0, z) * smoothstep(2.5, 4.0, abs(x));
+float tail = (1.0 - smoothstep(6.0, 11.0, abs(x))) * smoothstep(-86.0, -90.0, y) * smoothstep(128.0, 108.0, z) * step(52.0, z);
 float dark = saturate(mane + ear * 0.85 + tail);
 c = lerp(c, cD, dark);
 c *= lerp(1.0, tone, 1.0 - 0.4 * hoof);
 // oeil : petite tache noire luisante de chaque côté de la tête
-float3 pe = float3(abs(x) - 11.0, y - 131.0, z - 171.0);
+float3 pe = float3(abs(x) - 7.8, y - 123.6, z - 165.1);
 float eye = smoothstep(2.9, 1.8, length(pe));
 c = lerp(c, float3(0.004, 0.003, 0.003), eye);
 // lisière claire du poil à contre-jour
@@ -217,8 +248,10 @@ def maitre_mule(force=False):
     # données primitives personnalisées : 0 phase de la foulée (cycles), 1 amplitude
     ph = n(unreal.MaterialExpressionScalarParameter, -1300, -200, parameter_name="Phase", default_value=0.0, use_custom_primitive_data=True, primitive_data_index=0)
     mr = n(unreal.MaterialExpressionScalarParameter, -1300, -100, parameter_name="Marche", default_value=0.0, use_custom_primitive_data=True, primitive_data_index=1)
-    mar = custom("Marche", HLSL_MARCHE, ("PL", "Ph", "Mr"), -1000, -100)
-    for src, nom in ((pl, "PL"), (ph, "Ph"), (mr, "Mr")):
+    tm = n(unreal.MaterialExpressionTime, -1300, -350)
+    rd = n(unreal.MaterialExpressionPerInstanceRandom, -1300, -450)
+    mar = custom("Marche", HLSL_MARCHE, ("PL", "Ph", "Mr", "Tm", "Rd"), -1000, -100)
+    for src, nom in ((pl, "PL"), (ph, "Ph"), (mr, "Mr"), (tm, "Tm"), (rd, "Rd")):
         lie(src, "", mar, nom)
     nw = n(unreal.MaterialExpressionTransformPosition, -750, -100, transform_source_type=P.TRANSFORMPOSSOURCE_INSTANCE, transform_type=P.TRANSFORMPOSSOURCE_WORLD)
     lie(mar, "", nw, "")

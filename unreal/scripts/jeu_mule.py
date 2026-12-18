@@ -46,11 +46,20 @@ PRISES = {
     "pres_poil": ("figee", 0.30, (420, 230, 170), (400, 0, 120), 34),
     "pres_tete": ("figee", 0.30, (500, 150, 200), (470, 0, 160), 36),
     "pres_pattes": ("figee", 0.55, (400, 300, 160), (400, 0, 40), 36),
+    "pres_face": ("figee", 0.30, (720, 60, 190), (480, 0, 170), 34),
+    "pres_pattes_av": ("figee", 0.10, (520, 150, 60), (415, 0, 35), 40),
+    "pres_pattes_ar": ("figee", 0.10, (230, 180, 70), (285, 0, 40), 40),
     "nuit_cote": ("figee", 0.25, (385, 380, 250), (385, 0, 95), 42),
     "marche_a": ("reelle", 0.0, (385, 380, 250), (385, 0, 95), 42),
     "marche_b": ("reelle", 0.0, (385, 380, 250), (385, 0, 95), 42),
 }
-ORDRE = [p for p in (ENV.get("VC_PRISES") or "cote_0,cote_25,cote_50,cote_75,pres_trois_quarts,pres_poil,pres_tete,pres_pattes,marche_a,marche_b,nuit_cote").split(",") if p]
+for _k in range(10):                                     # série de gros plans de la tête, une image toutes les 0,5 s : les oreilles bougent
+    PRISES[f"oreilles_{_k}"] = ("figee", 0.30, (560, 140, 215), (480, 0, 180), 30)
+DZ = {"pattes_dz0": 0.0, "pattes_dz3": 3.0, "pattes_dz5": 5.0, "pattes_dz7": 7.0}       # hauteur ajoutée à la mule (cm) : cherche à quelle hauteur les sabots sont posés
+for _n in DZ:
+    PRISES[_n] = ("figee", 0.10, (520, 150, 40), (415, 0, 15), 40)
+ATTENTES = {f"oreilles_{_k}": 0.5 for _k in range(10)}
+ORDRE = [p for p in (ENV.get("VC_PRISES") or "cote_0,cote_25,cote_50,cote_75,pres_trois_quarts,pres_poil,pres_tete,pres_face,pres_pattes,pres_pattes_av,pres_pattes_ar,oreilles_0,oreilles_1,oreilles_2,oreilles_3,oreilles_4,oreilles_5,oreilles_6,oreilles_7,marche_a,marche_b,nuit_cote").split(",") if p]
 etat = {"phase": "debut", "t": time.time(), "i": 0, "n": 0, "mesures": {}}
 
 
@@ -84,6 +93,45 @@ def repere(c):
     f, r = c.get_forward_vector(), c.get_right_vector()
     nf, nr = math.hypot(f.x, f.y) or 1.0, math.hypot(r.x, r.y) or 1.0
     return c.get_world_location(), unreal.Vector(f.x / nf, f.y / nf, 0), unreal.Vector(r.x / nr, r.y / nr, 0)
+
+
+def sabots(a):
+    """Hauteur du sol sous chacun des quatre sabots de la mule, par un rayon vers le bas, et hauteur du bas du maillage (z du corps de la calèche = 0)."""
+    mu = next(c for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent) if c.get_name() == "Mule")
+    t = mu.get_instance_transform(0, True)
+    z0 = corps(a).get_world_location().z
+    c0 = corps(a).get_world_location()
+    r0 = unreal.SystemLibrary.line_trace_single(monde(), unreal.Vector(c0.x, c0.y, c0.z + 80.0), unreal.Vector(c0.x, c0.y, c0.z - 80.0), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, True, [a],
+                                                unreal.DrawDebugTrace.NONE, True)
+    try:
+        h0 = r0[1] if isinstance(r0, tuple) else r0
+        z0 = (z0, h0.to_tuple()[5].z)
+    except Exception as ex:
+        log("rayon corps :", str(ex)[:100])
+    res = {"z_corps_puis_sol": z0}
+    for nom, (x, y) in {"av_g": (-11.5, 60.5), "av_d": (11.5, 60.5), "ar_g": (-14.0, -64.5), "ar_d": (14.0, -64.5)}.items():
+        p = t.transform_location(unreal.Vector(x, y, 0.0))
+        r = unreal.SystemLibrary.line_trace_single(monde(), unreal.Vector(p.x, p.y, p.z + 80.0), unreal.Vector(p.x, p.y, p.z - 80.0), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1,
+                                                   True, [a], unreal.DrawDebugTrace.NONE, True)
+        sol = None
+        try:
+            touche, h = (r[0], r[1]) if isinstance(r, tuple) else (True, r)
+            if touche:
+                sol = h.to_tuple()[5].z
+        except Exception as ex:
+            log("rayon :", str(ex)[:100])
+        res[nom] = {"sabot_z": round(p.z, 2), "sol_z": None if sol is None else round(sol, 2), "ecart": None if sol is None else round(sol - p.z, 2)}
+    return res
+
+
+def donnees(a):
+    """Données primitives personnalisées 0 et 1 (phase, Marche) du composant Mule, si le moteur les rend à Python."""
+    mu = next(c for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent) if c.get_name() == "Mule")
+    try:
+        d = mu.get_editor_property("custom_primitive_data")
+        return [round(x, 4) for x in list(d.get_editor_property("data"))[:2]]
+    except Exception as ex:
+        return "illisible : " + str(ex)[:80]
 
 
 def suit():
@@ -176,6 +224,13 @@ def tick_interne():
             e["vitesse"] = cs[0].get_editor_property("Vitesse")
             e["dist0"] = cs[0].get_editor_property("Dist")
             log("calèche suivie :", cs[0].get_actor_label(), "; vitesse", round(e["vitesse"]), "cm/s ; Dist", round(e["dist0"]), "; Marche", round(cs[0].get_editor_property("Marche"), 2))
+            e["mesures"]["sabots"] = sabots(cs[0])
+            e["mesures"]["donnees"] = donnees(cs[0])
+            try:
+                e["mesures"]["bp_voiture"] = str(unreal.load_asset("/Game/Foule/BP_Voiture").get_editor_property("status"))
+            except Exception as ex:
+                e["mesures"]["bp_voiture"] = "?" + str(ex)[:60]
+            log("sabots (z du sol - z du corps de la calèche, cm) :", e["mesures"]["sabots"])
             e["prise"] = ORDRE[0]
             suite("prise")
         elif now - e["t"] > 120:
@@ -193,12 +248,15 @@ def tick_interne():
             e["nuit"] = True
             suite("prise")
             return
+        if nom in DZ:
+            mu = next(c for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent) if c.get_name() == "Mule")
+            mu.update_instance_transform(0, unreal.Transform(unreal.Vector(0.0, 355.0, DZ[nom])), False, True, True)
         if mode == "figee":
             a.set_editor_property("Vitesse", 0.0)
             a.set_editor_property("Dist", (e["dist0"] + phase * FOULEE) % 1e6)
         else:
             a.set_editor_property("Vitesse", e["vitesse"])
-        if now - e["t"] > ATTENTE + (2 if e["i"] == 0 else 0):
+        if now - e["t"] > ATTENTES.get(nom, ATTENTE) + (2 if e["i"] == 0 else 0):
             e["fichier"] = capture(f"{PREFIXE}_{nom}.png")
             e["mesures"][nom] = {"Dist": round(a.get_editor_property("Dist"), 1), "Marche": round(a.get_editor_property("Marche"), 3), "t_jeu": round(unreal.GameplayStatics.get_time_seconds(monde()), 3)}
             if mode == "reelle":

@@ -643,6 +643,7 @@ def graphe_suiveur(bp, voiture, portee, rayon):
         marche_mule(G, tick, fac, pose)
 
 
+HAUTEUR_SABOTS = 5.0      # cm : la chaussée est à 5 cm au-dessus du z de la voie (mesuré avec jeu_mule.py, prises pattes_dz*) ; la mule est posée dessus
 FOULEE_MULE = 150.0       # cm de chemin parcouru par cycle de patte de la mule (un cycle = une foulée complète de chaque patte ; voir mule.py)
 
 
@@ -659,10 +660,28 @@ def marche_mule(G, tick, fac, pose, foulee=FOULEE_MULE):
     set_m = G.n("set self.Marche", 2900)
     G.lie(interp, "ReturnValue", set_m, "Marche")
     G.exec(pose, set_m)
+    # phase continue au bouclage de la spline : la foulée effective est L / N, avec N = nombre entier de foulées de `foulee` cm qui tiennent dans la longueur L
+    # du circuit (phase = Dist x N / L) ; Dist repasse de L à 0 sans saut de phase (N cycles entiers)
     dd = G.n("self.Dist", 2900)
+    ch2 = G.n("self.Chemin", 2700)
+    lg2 = G.n("SplineComponent.GetSplineLength", 2800)
+    G.lie(ch2, "Chemin", lg2, "self")
+    nb = G.n("KismetMathLibrary.Divide_DoubleDouble", 2800)
+    G.lie(lg2, "ReturnValue", nb, "A")
+    G.val(nb, "B", foulee)
+    nr = G.n("KismetMathLibrary.Round", 2800)
+    G.lie(nb, "ReturnValue", nr, "A")
+    nd = G.n("KismetMathLibrary.Conv_IntToDouble", 2800)
+    G.lie(nr, "ReturnValue", nd, "InInt")
+    nm = G.n("KismetMathLibrary.FMax", 2800)
+    G.lie(nd, "ReturnValue", nm, "A")
+    G.val(nm, "B", 1.0)
+    pr = G.n("KismetMathLibrary.Multiply_DoubleDouble", 2900)
+    G.lie(dd, "Dist", pr, "A")
+    G.lie(nm, "ReturnValue", pr, "B")
     ph = G.n("KismetMathLibrary.Divide_DoubleDouble", 2900)
-    G.lie(dd, "Dist", ph, "A")
-    G.val(ph, "B", foulee)
+    G.lie(pr, "ReturnValue", ph, "A")
+    G.lie(lg2, "ReturnValue", ph, "B")
     mu = G.n("self.Mule", 3100)
     c0 = G.n("PrimitiveComponent.SetCustomPrimitiveDataFloat", 3100)
     G.lie(mu, "Mule", c0, "self")
@@ -686,7 +705,9 @@ def pose_mule(a, copie=None):
     c.set_static_mesh(charge(f"{JEU}/Modules/SM_mule"))
     c.set_num_custom_data_floats(7)
     if c.get_instance_count() == 0:
-        c.add_instance(unreal.Transform(unreal.Vector(0.0, 355.0, 0.0)))
+        c.add_instance(unreal.Transform(unreal.Vector(0.0, 355.0, HAUTEUR_SABOTS)))
+    else:
+        c.update_instance_transform(0, unreal.Transform(unreal.Vector(0.0, 355.0, HAUTEUR_SABOTS)), False, True, True)
     for j in range(7):
         c.set_custom_data_value(0, j, copie[9 + j] if copie else 0.0)
     return True

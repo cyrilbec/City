@@ -640,8 +640,8 @@ def car(kind, lite=False):
     return car_lite(kind, True) if lite else car_fine(kind)
 
 
-def limb(V, T, pts, sides=16):
-    """Volume arrondi le long d'une suite (x, y, z, rayon)."""
+def limb(V, T, pts, sides=16, sx=1.):
+    """Volume arrondi le long d'une suite (x, y, z, rayon) ; sx aplatit la section dans le sens de x (tête et encolure étroites)."""
     P = np.array(pts, float)
     Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
     C = []
@@ -664,39 +664,152 @@ def limb(V, T, pts, sides=16):
     for e, f in ((.4, .92), (.8, .6), (.98, .05)):
         rows.append((C[-1, :3] + d[-1] * e * C[-1, 3], u[-1], w[-1], C[-1, 3] * f))
     n0 = sum(map(len, V))
-    V.append(np.concatenate([o + r * (np.cos(a)[:, None] * x + np.sin(a)[:, None] * y) for o, x, y, r in rows]))
+    V.append(np.concatenate([o + r * (np.cos(a)[:, None] * x + np.sin(a)[:, None] * y) * [sx, 1., 1.] for o, x, y, r in rows]))
     i, j = np.meshgrid(np.arange(len(rows) - 1), np.arange(sides), indexing="ij")
     p, q = i * sides + j, i * sides + (j + 1) % sides
     T.append(np.stack([p, q, q + sides, p + sides], -1).reshape(-1, 4) + n0)
 
 
+# Repères de la mule (m ; module : l'avant vers -y, origine au sol sous le milieu du corps), partagés avec le harnais de la calèche et, en centimètres
+# (y vers l'avant), avec le matériau M_Mule (unreal/scripts/mule.py).
+COU = ((-.40, 1.25, .28), (-.58, 1.37, .23), (-.78, 1.50, .195), (-.97, 1.62, .163), (-1.08, 1.69, .14))     # axe de l'encolure : y, z, rayon (section aplatie : MULE_SX_COU)
+MULE_SX_COU = .6
+TETE_P, TETE_M = (-1.12, 1.78), (-1.55, 1.40)                                                              # nuque et bout du museau (y, z)
+TETE_PROFIL = ((0., .07, .115), (.2, .082, .132), (.5, .058, .105), (.8, .042, .08), (.93, .036, .073), (1., .032, .07))   # fraction de l'axe, décalage vers la gorge, rayon
+DOS = ((-.50, 1.47), (-.1, 1.43), (.35, 1.45), (.7, 1.5))                                                    # ligne du dos (y, z), pour le harnais
+
+
+def _axe_tete():
+    """(origine, axe unitaire, longueur, vers la gorge) de la tête dans le plan yz."""
+    p, m = np.array(TETE_P), np.array(TETE_M)
+    ln = float(np.linalg.norm(m - p))
+    a = (m - p) / ln
+    return p, a, ln, np.array([-a[1], a[0]])
+
+
+def tete_pt(t, d=0.):
+    """Point (y, z) de la tête : fraction t de l'axe nuque-museau, décalé de d vers la gorge."""
+    p, a, ln, u = _axe_tete()
+    q = p + a * ln * t + u * d
+    return float(q[0]), float(q[1])
+
+
+def _profil(t):
+    f = np.array(TETE_PROFIL, float)
+    return float(np.interp(t, f[:, 0], f[:, 1])), float(np.interp(t, f[:, 0], f[:, 2]))
+
+
+def tete_anneau(t, a, grow=0.):
+    """Point (x, y, z) de la section de la tête à la fraction t de l'axe : a = 0 sur le côté, pi / 2 au-dessus ; grow : écart à la surface (harnais)."""
+    d, r = _profil(t)
+    y, z = tete_pt(t, d)
+    u = _axe_tete()[3]
+    k = (r + grow) * math.sin(a)
+    return ((r * (.68 if t < .8 else .95) + grow) * math.cos(a), y - u[0] * k, z - u[1] * k)
+
+
+def oreille(s, base, haut, n=11, m=7):
+    """Oreille de mule : coque mince creusée vers l'avant, n sections de m points sur chaque face. base : (x, y, z) ; haut : direction. Rend (sommets, faces)."""
+    d = np.array(haut, float)
+    d /= np.linalg.norm(d)
+    lat = np.cross(d, [0., -1., 0.])
+    lat /= np.linalg.norm(lat)
+    av0 = np.cross(lat, d)
+    k = s * .6                                                                                                    # la coque est tournée vers l'avant et l'extérieur
+    lat, av = math.cos(k) * lat + math.sin(k) * av0, math.cos(k) * av0 - math.sin(k) * lat                                                                                       # normale côté ouverture (vers l'avant)
+    L, ep = .28, .0035
+    P = []
+    for k, e in enumerate((-ep, ep)):
+        for i in range(n):
+            t = -.2 + 1.2 * i / (n - 1)                                                                            # démarre dans la tête
+            c = np.array(base, float) + d * L * t + lat * (s * .03 * max(t, 0.) ** 2)                                    # pointe un peu écartée
+            tp = max(t, 0.)
+            hw = .046 * (.62 + .38 * math.sin(math.pi * min(tp * .85, 1.))) * math.sqrt(max(1e-4, 1 - tp ** 5))
+            for j in range(m):
+                u = 2 * j / (m - 1) - 1
+                P.append(c + lat * hw * u - av * (.5 * hw * (1 - u * u)) + av * e)
+    idx = lambda k, i, j: k * n * m + i * m + j
+    F = []
+    for k in (0, 1):
+        for i in range(n - 1):
+            for j in range(m - 1):
+                q = [idx(k, i, j), idx(k, i, j + 1), idx(k, i + 1, j + 1), idx(k, i + 1, j)]
+                F.append(q if k == 1 else q[::-1])
+    for i in range(n - 1):
+        for j in (0, m - 1):
+            q = [idx(0, i, j), idx(0, i + 1, j), idx(1, i + 1, j), idx(1, i, j)]
+            F.append(q if j else q[::-1])
+    return np.array(P), F
+
+
 def mule(coll, hat=True):
-    """Mule attelée, au repos : volumes fondus par remaillage. Renvoie un objet (avant vers -y)."""
+    """Mule attelée, au repos : volumes fondus par remaillage (corps, encolure, tête, pattes articulées, queue à crins), plus les oreilles, coques minces
+    ajoutées sans remaillage. Renvoie un maillage (avant vers -y, sabots à z = 0)."""
+    import bmesh
     V, T = [], []
-    L = lambda *p: limb(V, T, p)
-    L((0, .62, 1.22, .3), (0, .3, 1.17, .33), (0, -.15, 1.16, .32), (0, -.55, 1.24, .29))
+    L = lambda *p, sx=1., sd=16: limb(V, T, p, sd, sx)
+    # tronc : poitrine, ventre, reins, croupe ronde ; garrot (les extrémités d'une suite sont des calottes de la taille du rayon)
+    L((0, -.40, 1.12, .35), (0, -.02, 1.10, .35), (0, .32, 1.16, .315), (0, .55, 1.2, .31), sx=.74)
+    L((0, .5, 1.22, .28), (0, .6, 1.15, .24), sx=.86)                                                               # croupe
+    L((0, -.40, 1.44, .06), (0, -.5, 1.46, .06), sx=.7)                                                            # garrot
+    # pattes
     for s in (-1, 1):
-        L((s * .12, .62, 1.22, .24), (s * .15, .72, 1.02, .2), (s * .16, .74, .78, .12), (s * .16, .84, .56, .062), (s * .16, .8, .3, .045), (s * .16, .78, .14, .052), (s * .16, .74, .05, .068))
-        y = -.12 if s > 0 else 0.
-        L((s * .13, -.56, 1.12, .19), (s * .15, -.6, .86, .12), (s * .15, -.58 + y * .4, .6, .07), (s * .15, -.58 + y * .7, .33, .045), (s * .15, -.6 + y, .14, .05), (s * .15, -.63 + y, .05, .066))
-        L((s * .06, -1.2, 1.86, .04), (s * .09, -1.2, 2.02, .045), (s * .1, -1.22, 2.16, .012))
-    L((0, -.58, 1.32, .25), (0, -.82, 1.5, .19), (0, -1.02, 1.68, .145), (0, -1.16, 1.79, .125))
-    L((0, -1.16, 1.8, .13), (0, -1.36, 1.66, .105), (0, -1.55, 1.48, .078), (0, -1.64, 1.4, .075))
-    L((0, -1.24, 1.68, .105), (0, -1.4, 1.54, .07))
-    L((0, .9, 1.3, .05), (0, 1.0, 1.1, .05), (0, 1.02, .8, .06), (0, 1.0, .58, .015))
-    L((0, -.6, 1.6, .042), (0, -.82, 1.73, .04), (0, -1.02, 1.865, .036), (0, -1.16, 1.945, .03))                # crinière tondue de mule : crête basse et continue (la robe la fonce)
+        xf, xr = s * .115, s * .14
+        L((xf, -.45, 1.18, .16), (xf, -.5, .98, .13), sx=.9)                                                          # épaule et bras
+        L((xf, -.52, .92, .105), (xf, -.545, .72, .075), (xf, -.555, .55, .06), (xf, -.56, .47, .043), (xf, -.565, .3, .04), (xf, -.565, .19, .05),   # avant-bras, genou, canon, boulet
+          (xf, -.585, .13, .043), (xf, -.598, .09, .054), (xf, -.605, .06, .062), (xf, -.608, .02, .064))                                       # paturon, sabot
+        L((xr, .5, 1.2, .24), (xr, .57, .98, .19), (xr, .66, .8, .13), (xr, .73, .63, .08), (xr, .78, .53, .062),   # cuisse, jambe, jarret
+          (xr, .73, .43, .045), (xr, .7, .29, .04), (xr, .68, .18, .05), (xr, .665, .125, .042), (xr, .652, .09, .054), (xr, .645, .06, .062), (xr, .642, .02, .064))   # canon, boulet, paturon, sabot
+    # encolure
+    L(*[(0, y, z, r) for y, z, r in COU], sx=MULE_SX_COU)
+    # tête : crâne et joues, museau, mâchoire, yeux
+    pr = [(tete_pt(t, d), r) for t, d, r in TETE_PROFIL]
+    L(*[(0, p[0], p[1], r) for p, r in pr[:4]], sx=.68)
+    L(*[(0, p[0], p[1], r) for p, r in pr[3:]], sx=.95)
+    for s in (-1, 1):
+        y, z = tete_pt(.3, .02)
+        L((s * .062, y, z, .022), (s * .066, y - .01, z - .005, .02))
+    for sg in (-1, 1):                                                                                          # joues : mâchoire large sous les oreilles
+        y, z = tete_pt(.2, .13)
+        L((sg * .03, y, z, .06), (sg * .034, y - .06, z - .02, .055), sd=14)
+    y, z = tete_pt(.98, .1)
+    L((0, y, z, .036), (0, y - .01, z - .004, .034), sx=1.)                                                      # lèvre inférieure
+    # queue : tronçon nu puis touffe de crins
+    L((0, .8, 1.38, .04), (0, .9, 1.28, .045), (0, .93, 1.1, .04), (0, .93, .9, .06), (0, .91, .7, .05), (0, .9, .54, .014))
+    # crinière tondue de mule : crête basse sur le haut de l'encolure, qui s'arrête derrière les oreilles
+    cr = []
+    for k in range(len(COU) - 1):
+        (y0, z0, r0), (y1, z1, r1) = COU[k], COU[k + 1]
+        dy, dz = y1 - y0, z1 - z0
+        h = math.hypot(dy, dz)
+        cr.append((0, y0 + dz / h * r0 * .96, z0 - dy / h * r0 * .96 + .004, .034))
+    L(*cr[:-1], (0, cr[-1][1], cr[-1][2], .03))
     me = bpy.data.meshes.new("mule_brut")
     me.from_pydata(np.concatenate(V).tolist(), [], np.concatenate(T).tolist())
     ob = bpy.data.objects.new("mule", me)
     coll.objects.link(ob)
     r = ob.modifiers.new("r", "REMESH")
-    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", .016, True
+    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", .014, True
     s = ob.modifiers.new("s", "SMOOTH")
-    s.factor, s.iterations = .5, 9
+    s.factor, s.iterations = .5, 8
     dg = bpy.context.evaluated_depsgraph_get()
     dg.update()
     out = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     bpy.data.objects.remove(ob)
+    bm = bmesh.new()
+    bm.from_mesh(out)
+    for v in bm.verts:
+        if v.co.z < .003:                                                                                         # sabots à plat, posés sur le sol
+            v.co.z = .003
+    # oreilles : sur la nuque, de part et d'autre, un peu écartées
+    yo, zo = tete_pt(.06, -.05)
+    for sg in (-1, 1):
+        P, F = oreille(sg, (sg * .045, yo, zo), (sg * .2, -.06, 1.))
+        vv = [bm.verts.new(p) for p in P]
+        for f in F:
+            bm.faces.new([vv[i] for i in f])
+    bm.to_mesh(out)
+    bm.free()
     out.materials.clear()
     out.materials.append(bpy.data.materials["mulecoat"])
     out.shade_smooth()
@@ -725,7 +838,7 @@ def carriage(col="#2f7a4a", trim="#f0eee6"):
         spoked(b, s * .82, -1.25, .46, 12, trim)
         spoked(b, s * .86, 1.35, .6, 14, trim)
         b.box(ID, *sorted((s * .66, s * .7)), -1.75, 2.05, .78, 1.02, "glossc", trim)
-        b.tube([(s * .55, -1.8, .8), (s * .42, -2.6, .95), (s * .38, -4.5, 1.05)], .028, "glossc", trim, n=8)       # brancards
+        b.tube([(s * .55, -1.8, .8), (s * .42, -2.6, .95), (s * .34, -3.4, 1.03), (s * .31, -4.05, 1.07)], .028, "glossc", trim, n=8)       # brancards
         for y in (-1.6, -.4, .8, 2.):
             b.tube([(s * .7, y, .9), (s * .7, y, 2.32)], .016, "alloy", n=6)
     for y in (-1.25, 1.35):
@@ -756,15 +869,47 @@ def carriage(col="#2f7a4a", trim="#f0eee6"):
             x = -.86 + 1.72 * k / 18
             z = 2.5 - .16 * (x / .86) ** 2
             b.wall(ID, x, x + .085, z - .14 + .02 * (k % 2), z, "clothc", col, y)
-    # harnais et rênes
+    # harnais et rênes : tout est calé sur le modèle de la mule (repères COU, TETE_*, DOS, voir plus haut)
     H = -3.55                                                                                                    # milieu de la mule
-    b.tube([(.34 * math.cos(TAU * k / 20), H - .55 + .06 * math.sin(TAU * k / 20), 1.3 + .42 * math.sin(TAU * k / 20)) for k in range(21)], .045, "rubber", n=8, smooth=True)
-    b.tube([(.345 * math.cos(TAU * k / 20), H + .1, 1.17 + .345 * math.sin(TAU * k / 20)) for k in range(21)], .02, "rubber", n=6)
+    cy_, cz_, cr_ = ((a + b) / 2 for a, b in zip(COU[0], COU[1]))                                                # collier : bas de l'encolure, plan perpendiculaire à son axe
+    dy_, dz_ = COU[2][0] - COU[0][0], COU[2][1] - COU[0][1]
+    hh_ = math.hypot(dy_, dz_)
+    ny_, nz_ = dz_ / hh_, -dy_ / hh_                                                                             # vers le dessus de l'encolure (en arrière)
+    rx_, ry_ = cr_ * MULE_SX_COU + .045, cr_ + .045
+
+    def collier(a):
+        return (rx_ * math.cos(a), H + cy_ + ry_ * math.sin(a) * ny_, cz_ + ry_ * math.sin(a) * nz_)
+    b.tube([collier(TAU * k / 28) for k in range(29)], .046, "rubber", n=10, smooth=True)                       # collier rembourré
+    b.tube([collier(TAU * k / 28 + .0) for k in range(29)], .016, "iron", n=6, r1=.016)                           # attelles de métal sur le collier
+    for s in (-1, 1):                                                                                            # attelles : tiges le long des côtés du collier, anneau de trait
+        b.tube([collier(math.pi / 2 - s * (math.pi / 2 - .35)), collier(math.pi / 2 - s * (math.pi / 2 - .05))], .02, "alloy", n=6)
+    b.tube([(.1 * math.cos(TAU * k / 14), H + cy_ + ry_ * .98 * ny_ + .02, cz_ + ry_ * .98 * nz_ + .04 + .1 * math.sin(TAU * k / 14)) for k in range(15)], .011, "alloy", n=6)    # anneau des rênes sur les attelles
+    zt_ = lambda y: float(np.interp(y, [p[0] for p in DOS], [p[1] for p in DOS])) + .028                          # dessus du dos
+    gy = -.02
+    b.tube([((.26 + .04) * math.cos(TAU * k / 24), H + gy + .03 * math.sin(TAU * k / 24), 1.10 + (.35 + .03) * math.sin(TAU * k / 24)) for k in range(25)], .028, "rubber", n=8, smooth=True)   # sangle
+    b.tube([(0, H + y_, zt_(y_)) for y_ in (-.4, -.2, 0., .2, .4, .55)] + [(0, H + .8, 1.5), (0, H + .87, 1.42)], .016, "rubber", n=6, smooth=True)      # porte-brancards : sangle du dos et croupière
+    b.box(ID, -.17, .17, H + gy - .16, H + gy + .12, zt_(gy) - .02, zt_(gy) + .025, "rubber")                    # sellette
+    b.tube([(.09 * math.cos(TAU * k / 14), H + gy, zt_(gy) + .035 + .09 * math.sin(TAU * k / 14)) for k in range(15)], .011, "alloy", n=6)       # anneau de rênes de la sellette
     for s in (-1, 1):
-        b.tube([(s * .1, H - 1.45, 1.5), (s * .27, H - .6, 1.55), (s * .25, H + .6, 1.6), (s * .14, -1.75, 1.45)], .008, "rubber")
-        b.tube([(s * .33, H - .5, 1.2), (s * .35, H + .3, 1.12), (s * .42, -2.6, .95)], .018, "rubber")
-        b.tube([(s * .1, H - 1.2, 1.86), (s * .12, H - 1.34, 1.66), (s * .085, H - 1.52, 1.5)], .011, "rubber")
-    b.tube([(.092 * math.cos(TAU * k / 12), H - 1.5 + .06 * math.sin(TAU * k / 12), 1.5 + .08 * math.sin(TAU * k / 12)) for k in range(13)], .011, "rubber")
+        # traits : du collier aux brancards, le long du flanc
+        a0 = math.pi / 2 - s * (math.pi / 2 - .2)
+        p0 = collier(a0)
+        b.tube([p0, (s * .27, H + cy_ + .1, p0[2] - .1), (s * .31, H + .2, 1.12), (s * .31, H + .4, 1.07)], .016, "rubber", n=6, smooth=True)
+        b.tube([(s * .31, H + .4, 1.07), (s * .34, -2.8, 1.02)], .012, "rubber", n=6)
+        b.tube([(s * .27, H + gy, 1.28), (s * .32, H + gy, 1.06)], .013, "rubber", n=6)                          # support de brancard sur la sangle
+        # bride : joues, mors, anneau
+        pts = []
+        for t in (.1, .3, .55, .8, .93):
+            x_, y_, z_ = tete_anneau(t, 0., .013)
+            pts.append((s * x_, H + y_, z_))
+        b.tube(pts, .0085, "rubber", n=6, smooth=True)
+        x_, y_, z_ = tete_anneau(.94, 0., -.01)
+        b.tube([(s * x_, H + y_, z_), (s * (x_ + .03), H + y_ - .01, z_ - .01)], .012, "alloy", n=6)
+        bit = (s * (x_ + .035), H + y_ - .01, z_ - .01)
+        b.tube([bit, (s * .2, H - 1.02, 1.56), (s * .16, H - .5, 1.64), (s * .09, H + gy, zt_(gy) + .12), (s * .14, -1.75, 1.45)], .008, "rubber", n=6, smooth=True)   # rênes
+    for t, k0, k1, g, r_ in ((.18, 0, 16, .013, .009), (.78, 0, 20, .012, .011)):                               # frontal (demi-tour) et muserolle (tour complet)
+        P = [tete_anneau(t, (math.pi if k1 == 16 else TAU) * k / k1 - (0 if k1 == 16 else 0), g) for k in range(k0, k1 + 1)]
+        b.tube([(x_, H + y_, z_) for x_, y_, z_ in P], r_, "rubber", n=6, smooth=True)
     return b
 
 
