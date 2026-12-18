@@ -8,7 +8,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 - `generate.py --unreal` : seulement avec `verrou_ue` gardé pendant toute la commande, et après `--a-blanc`.
 - Chaque agent a ses fichiers (colonne « Fichiers ») ; pour les fichiers partagés (`importer.py`, `docs/UNREAL.md`, `tools/etat_unreal.py`, `ciel.py`, `materiaux_ue.py`), faire des modifications courtes et relire le fichier juste avant.
 - Commit : `git commit -m "..." -- <ses fichiers>`.
-- **Plus aucun nouveau chantier en parallèle** (consigne du 18/12) : les chantiers `à faire` partent un par un, chacun quand le précédent est terminé et que tous les agents lancés avant cette consigne ont fini.
+- **Les agents terminent un par un** (consigne du 18/12, 21 h 50) : ordre déplacement (1) → collisions (5) → passants (V5) → lumière (V2) ; les autres sont en pause, sans aucun script en attente de verrou, et sont relancés par message à leur tour. **Plus aucun nouveau chantier en parallèle** (consigne du 18/12) : les chantiers `à faire` partent un par un, chacun quand le précédent est terminé et que tous les agents lancés avant cette consigne ont fini.
 
 ## Demandés le 18/12
 
