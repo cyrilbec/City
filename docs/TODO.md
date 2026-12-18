@@ -20,7 +20,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 | 4 | Eau de la fontaine du square Jackson | en cours | nouveau `fontaine.py` | |
 | 5 | Collisions avec les objets et les humains | en cours | nouveau `collisions.py`, `AVEC_COLLISION` d'`importer.py` | |
 | 6 | Héros MetaHuman original à la place du mannequin (connexion Epic et téléchargements acceptés par l'utilisateur ; c'est lui qui se connecte) | à faire | `BP_Promeneur`, `/Game/MetaHumans` | 1 |
-| 2b | Mule : silhouette (tête, oreilles, articulations, sabots), oreilles qui bougent, harnais qui suit l'encolure, sabots enfoncés, saut de phase à chaque tour | à faire | `blender/vehicles.py`, `mule.py` | |
+| 2b | Mule : silhouette (tête, oreilles, articulations, sabots), oreilles qui bougent, harnais qui suit l'encolure, sabots enfoncés, saut de phase à chaque tour | en cours | `blender/vehicles.py`, `mule.py` | |
 | 7 | Mesure de la fluidité, optimisation si nécessaire | à faire | réglages, `graphisme.py` | tout le reste |
 
 ## Améliorations visuelles (demandées le 18/12, « tout »)
