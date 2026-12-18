@@ -36,6 +36,7 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 | V6 | Tissus en mouvement (drapeaux, linge, stores) | en cours | nouveau `tissus.py` | |
 | V7 | Reconstruire les HLOD (anciens mannequins et pigeons figés visibles de loin) | à faire | `--hlod` | tout ce qui touche au niveau |
 | V8 | Textures scannées Megascans | bloqué : téléchargement à faire accepter fichier par fichier | | |
+| V9 | Voitures garées : deux voitures imbriquées (jaune et bleue, premier plan de `ue_b_enfilade_v4.png`, rue Bourbon), modèles très anguleux de près | à faire | `blender/vehicles.py`, placement dans `blender/street.py` | 2b (même fichier) |
 
 ## Journal
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
