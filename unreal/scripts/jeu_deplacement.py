@@ -44,7 +44,11 @@ SEGMENTS = [
     ("course", 5.5, AVANT, {}, [(4.8, "course", "arriere"), (5.2, "course_cote", "cote")], None),
     ("virage", 4.0, DROITE, {}, [(0.9, "virage1", "arriere"), (1.5, "virage2", "arriere"), (2.2, "virage3", "arriere")], None),
     ("arret", 5.0, None, {"bCourse": False, "bSprint": False}, [(0.4, "arret1", "cote"), (1.2, "arret2", "cote"), (4.5, "arret3", "arriere")], None),
-    ("marche2", 4.0, AVANT, {}, [], None),
+    ("marche2", 4.0, AVANT, {"@FauxPas": 0.0}, [(3.0, "marche2", "cote")], None),
+    ("marcheB", 4.0, AVANT, {"@FauxPas": 1.0}, [(3.0, "marcheB", "cote")], None),
+    ("lent", 4.0, AVANT, {"@FauxPas": 0.0, "bLent": True}, [(3.4, "lent", "cote")], None),
+    ("pad", 5.0, AVANT, {"bLent": False}, [(4.2, "pad", "cote")], None),
+    ("arret0", 2.5, None, {"bLent": False}, [], None),
     ("demitour", 4.0, ARRIERE, {}, [(0.5, "demitour1", "cote"), (1.0, "demitour2", "cote"), (1.8, "demitour3", "cote")], None),
     ("arret2", 3.0, None, {}, [], None),
     ("marches", 22.0, AVANT, {}, [(8.0, "marches1", "arriere"), (12.0, "marches2", "cote"), (14.0, "marches3", "cote"), (16.0, "marches4", "arriere"), (18.0, "marches5", "cote")], (MARCHES, -90.0)),
@@ -110,7 +114,7 @@ def tick(dt):
         import traceback
         etat["n"] += 1
         log("ERREUR", traceback.format_exc().replace("\n", " | "))
-        if etat["n"] >= 3:
+        if etat["n"] >= 2:
             etat["phase"] = "fin"
 
 
@@ -151,6 +155,16 @@ def enregistre(t_seg, nom_seg):
              "vmax": round(cmc.get_editor_property("max_walk_speed"), 1) if cmc else None,
              "mdz": round(prop(p, "mesh_dz", "MeshDZ", defaut=0.0), 2), "fp": round(prop(p, "fact_pente", "FactPente", defaut=1.0), 3)}
     if mesh:
+        ai = mesh.get_anim_instance()
+        if ai:
+            for n in ("AnimSpeed", "AnimY", "AnimRate", "StrideScale", "Roulis", "Tangage", "YawRate", "Direction", "GroundSpeed", "ShouldMove"):
+                try:
+                    v_ = ai.get_editor_property(n)
+                    ligne["a_" + n] = round(v_, 3) if isinstance(v_, float) else v_
+                except Exception as e:
+                    if not etat.get("err_abp"):
+                        etat["err_abp"] = 1
+                        log("variable d'animation illisible :", n, str(e)[:120])
         for nom, os_ in (("fl", "foot_l"), ("fr", "foot_r"), ("pel", "pelvis")):
             q = mesh.get_socket_location(os_)
             ligne[nom] = [round(q.x, 2), round(q.y, 2), round(q.z, 2)]
@@ -161,6 +175,19 @@ def tick_interne(dt):
     e, now = etat, time.time()
     ph = e["phase"]
     if ph == "debut":
+        try:
+            txt = []
+            for ts, sc in (("AnimBlueprintToolset.AnimBlueprintDslToolset", "AnimGraph"), ("AnimBlueprintToolset.AnimBlueprintDslToolset", "Locomotion"),
+                           ("BlueprintToolsets.BlueprintDslToolset", "")):
+                r = unreal.ToolsetRegistry.execute_tool(ts, "Read", json.dumps({"AssetPath": "/Game/Promeneur/ABP_Promeneur.ABP_Promeneur", "Scope": sc, "bIncludePositions": False}), None)
+                for _ in range(3000):
+                    if r.is_complete:
+                        break
+                    time.sleep(0.01)
+                txt.append("### " + sc + "\n" + (str(r.error or "") or json.loads(r.value)["returnValue"]["dsl"]))
+            (SORTIE / f"deplacement_abp{ETIQ}.txt").write_text("\n".join(txt), encoding="utf-8")
+        except Exception as ex:
+            log("lecture du Blueprint d'animation impossible :", str(ex)[:200])
         cam = EAS.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(*DEPART), unreal.Rotator(0, 0, 0))
         cam.tags = ["VC_dep"]
         cam.get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", 50.0)
@@ -197,7 +224,13 @@ def tick_interne(dt):
                 pc = unreal.GameplayStatics.get_player_controller(monde(), 0)
                 pc.set_control_rotation(unreal.Rotator(0, -8, tp[1]))
             for k, val in drapeaux.items():
-                regle(p, k, val)
+                if k.startswith("@"):
+                    try:
+                        prop(p, "mesh").get_anim_instance().set_editor_property(k[1:], val)
+                    except Exception as ex:
+                        log("variable d'animation non réglée :", k, str(ex)[:150])
+                else:
+                    regle(p, k, val)
             log("segment", nom)
         tj = unreal.GameplayStatics.get_time_seconds(monde())
         if e.get("tj_prec") == tj:
@@ -207,7 +240,7 @@ def tick_interne(dt):
             e["t_seg"] = tj
         t = tj - e["t_seg"]
         if direction:
-            p.add_movement_input(unreal.Vector(*direction), 1.0, False)
+            p.add_movement_input(unreal.Vector(*direction), 0.5 if nom == "pad" else 1.0, False)
         enregistre(t, nom)
         for (ti, cn, mode) in caps:
             if t >= ti and cn not in e["demandees"]:
@@ -235,7 +268,10 @@ def tick_interne(dt):
                 shutil.copyfile(f, SORTIE / n)
             else:
                 log("capture absente", n)
-        mes = analyse(e["trace"])
+        try:
+            mes = analyse(e["trace"])
+        except Exception as ex:
+            mes = {"erreur_analyse": str(ex)[:200]}
         (SORTIE / f"deplacement_trace{ETIQ}.json").write_text(json.dumps(e["trace"]), encoding="utf-8")
         (SORTIE / f"deplacement_mesures{ETIQ}.json").write_text(json.dumps(mes, indent=1), encoding="utf-8")
         log("mesures :", json.dumps(mes))
@@ -314,6 +350,7 @@ def analyse(tr):
                 break
         res["demitour"] = {"t_cap_180_s": t_demi, "vitesse_min_cm_s": round(min(vit(l) for l in dm), 1)}
     m = seg("marches")
+    m = [l for l in m if l["t"] - m[0]["t"] > 2.0] if m else m      # on ignore la chute après la téléportation
     if m:
         zs = [l["z"] for l in m]
         res["marches"] = {"z_min": min(zs), "z_max": max(zs), "montee_cm": round(max(zs) - min(zs), 1), "mdz_min_cm": min(l["mdz"] for l in m),
@@ -326,12 +363,17 @@ def analyse(tr):
             res["marches"]["saut_max_pelvis_par_image_cm"] = round(max(abs(pel[i + 1] - pel[i]) for i in range(len(pel) - 1)), 1)
     # glissement des pieds : par segment de marche à vitesse stable, vitesse horizontale d'un pied tant qu'il est posé (z proche du minimum) ; comparée à la vitesse du sol
     glis = {}
-    for n in ("depart", "trot", "course", "marche2"):
+    for n in ("depart", "trot", "course", "marche2", "marcheB", "lent", "pad"):
         s = [l for l in seg(n) if "fl" in l]
-        s = s[len(s) // 2:] if n != "marche2" else s
+        s = s[3:] if n not in ("trot", "course") else s[len(s) // 2:]
         if len(s) < 10:
             continue
         stats = {}
+        for pied in ("fl", "fr"):
+            vs_ = sorted(math.hypot(s[i][pied][0] - s[i - 1][pied][0], s[i][pied][1] - s[i - 1][pied][1]) / (s[i]["t"] - s[i - 1]["t"])
+                         for i in range(1, len(s)) if 0 < s[i]["t"] - s[i - 1]["t"] < 0.4)
+            if len(vs_) > 5:
+                stats[pied + "_quantiles_5_25_50_75"] = [round(vs_[int(len(vs_) * q)]) for q in (0.05, 0.25, 0.5, 0.75)]
         for pied in ("fl", "fr"):
             zmin = min(l[pied][2] for l in s)
             vs = []

@@ -6,7 +6,7 @@ Lancé sans interface (voir docs/UNREAL.md) :
 
 Réglages par variables d'environnement (aucun argument n'est transmis à -script) :
     VC_EXPORT   dossier de l'export Blender          (défaut : out/vieux_carre/unreal)
-    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, tissus, interieur (défaut : materiaux,meshes,niveau,balade,foule,oiseaux,tissus,interieur)
+    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, tissus, collisions, fontaine, interieur (défaut : materiaux,meshes,niveau,balade,foule,oiseaux,tissus,collisions,fontaine,interieur)
     VC_FORCE    1 : réimporter même ce qui existe déjà (défaut : on saute les maillages déjà importés)
     VC_LOT      taille des lots d'import FBX (défaut 40)
     VC_LIMITE   n'importer que les N premiers modules (essais)
@@ -45,7 +45,7 @@ ENV = os.environ
 PROJET = Path(unreal.Paths.project_dir())                     # .../unreal/VieuxCarre/
 RACINE = PROJET.parent.parent                                 # E:/Cities/CityGame
 EXPORT = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal")
-ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,foule,oiseaux,tissus,interieur").split(",") if e]
+ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,foule,oiseaux,tissus,collisions,fontaine,interieur").split(",") if e]
 FORCE = ENV.get("VC_FORCE") == "1"
 LOT = int(ENV.get("VC_LOT") or 40)
 LIMITE = int(ENV.get("VC_LIMITE") or 0)
@@ -54,6 +54,9 @@ CORRESP = PROJET / "Data" / "correspondance_materiaux.json"
 JEU = "/Game/Ville"
 # modules à collision (poteaux de galerie, colonnes, bornes, arbres, mobilier) ; les autres copies n'en ont pas (280 000 corps seraient trop lourds)
 AVEC_COLLISION = re.compile(r"^(post|column|gate_post|bollard|hydrant|street_lantern|gas_lamp|tree|oak|bench|fence|low_fence|rail)")
+# autres modules solides (tables, chaises, voitures, bacs, palmiers... : forme simple écrite sur le maillage) : voir collisions.py ; AVEC_COLLISION garde sa collision complexe
+sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+import collisions
 # figurants figés de l'export (modules marche_<n>_<q>, debout_..., assis_...) : l'étape foule les remplace par des personnages animés ; VC_GARDER_FIGES=1 les garde
 FIGE = re.compile(r"^(marche|debout|assis)_\d+_\d+$")
 # World Partition : cases de la grille de streaming (cm) et distance de chargement ; HLOD (vue lointaine) : cases et distance
@@ -250,6 +253,8 @@ def etape_meshes(man, corr):
                 continue
             mesh = objs[0]
             reglages_maillage(mesh, coll, 6 if dossier == "Meshes" else None)
+            if dossier == "Modules":
+                collisions.applique_maillage(mesh, nom)           # forme simple des modules solides (tables, voitures...) : sans effet pour les autres
             m = affecte_materiaux(mesh, corr, par_slot)
             if m:
                 manquants[nom] = m
@@ -398,8 +403,7 @@ def graphe_promeneur(bp, marche=140.0, course=350.0, bras=280.0, bras_min=100.0,
         pin(setv, "MaxWalkSpeed").set_pin_value(str(valeur))
         cree.extend([ev, mv, cast, setv])
 
-    vitesse("LeftShift", "Pressed", course, 0)
-    vitesse("LeftShift", "Released", marche, 500)
+    # Maj, Ctrl, Alt : allures gérées par deplacement.py (Tick de BP_Promeneur), plus de vitesse fixe ici
 
     def zoom(touche, signe, y):
         ev = noeud("entry Key|" + touche, y, True)
@@ -649,6 +653,8 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
         c.set_static_mesh(mesh)
         if AVEC_COLLISION.match(nom):                # poteaux, colonnes, arbres... : le personnage et la caméra butent dessus
             c.set_collision_profile_name("BlockAll")
+        elif collisions.solide(nom):                 # tables, chaises, voitures, bacs, palmiers... : forme simple du maillage (collisions.py)
+            collisions.regle_composant(c)
         else:
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         # (pas de mobilité « statique » : le régler vide le composant ; les copies restent « mobiles », sans conséquence ici)
@@ -906,6 +912,11 @@ def main():
         import graphisme
         graphisme.main()
         sauve_etape("graphisme")
+    if "deplacement" in etapes:                            # allures, inertie, caméra, animation du promeneur : voir deplacement.py et docs/UNREAL.md « Déplacement »
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import deplacement
+        deplacement.main()
+        sauve_etape("deplacement")
     if PLAN and PLAN["meshes"]["supprimer"]:
         nettoyage_maillages(man)
     if "verifier" in etapes:
@@ -932,6 +943,17 @@ def main():
         import tissus
         tissus.main()
         sauve_etape("tissus")
+    if "collisions" in etapes:                             # le promeneur ne traverse plus tables, voitures, passants... : voir collisions.py et docs/UNREAL.md
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import importlib
+        importlib.reload(collisions)
+        collisions.main()
+        sauve_etape("collisions")
+    if "fontaine" in etapes:                               # eau de la fontaine du square Jackson (blender d'abord pour les FBX) : voir fontaine.py et docs/UNREAL.md
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import fontaine
+        fontaine.main()
+        sauve_etape("fontaine")
     if "interieur" in etapes:                              # intérieur de la cathédrale (export --interieur-seul) : voir interieur.py et docs/UNREAL.md
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import interieur

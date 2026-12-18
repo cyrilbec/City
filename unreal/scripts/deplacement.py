@@ -32,7 +32,7 @@ BPT = "BlueprintToolsets.BlueprintDslToolset"
 ABT = "AnimBlueprintToolset.AnimBlueprintDslToolset"
 L = unreal.BlueprintEditorLibrary
 EAL = unreal.EditorAssetLibrary
-VERSION = "2"
+VERSION = "4"
 
 # ------------------------------------------------------------------ réglages (cm, cm/s)
 V_LENT = float(ENV.get("VC_V_LENT") or 90)
@@ -43,7 +43,7 @@ ACCEL = float(ENV.get("VC_ACCEL") or 250)             # cm/s2 : 1,4 m/s en 0,6 s
 ACCEL_COURSE = float(ENV.get("VC_ACCEL_COURSE") or 210)
 FROTT_LENT, FROTT_VITE = 3.4, 1.5                     # frottement au sol (marche, course) : rayon de virage ~ vitesse / frottement
 ROT_LENT, ROT_VITE = 250.0, 120.0                     # degrés par seconde du corps (à l'arrêt, en course)
-STRIDE_MIN = 0.36                                     # échelle du pas à 0,9 m/s (la marche du mannequin fait des pas de 2,2 m à 3 m/s)
+STRIDE_MIN = 0.5                                     # échelle du pas à 0,9 m/s (la marche du mannequin fait des pas de 2,2 m à 3 m/s)
 RACE_ANIM = 300.0                                     # vitesse naturelle des animations de marche du mannequin (cm/s) ; la course est à 600
 
 
@@ -190,6 +190,7 @@ def dsl_allure():
     {setS('TInput', add(S('TInput'), 'Dt'))}
     (else {setS('TInput', '0.0')}))
   (if (and (> tilt 0.08) (< tilt 0.96)) {setS('bPad', 'true')})
+  (if (and (< tilt 0.05) (< vit 15.0)) {setS('bPad', 'false')})
   (if {S('bCourse')} {setS('TShift', add(S('TShift'), 'Dt'))})
   (if (and {S('bCourse')} (> {S('TShift')} 1.6) (> vit 200.0)) {setS('bSprint', 'true')})
   (if (and (not {S('bCourse')}) (< vit 20.0) (< tilt 0.05)) {setS('bSprint', 'false')})
@@ -224,7 +225,7 @@ def dsl_sol():
     {setS('bInit', 'true')})
   (bind dz {sub('z', S('ZPrec'))})
   (bind marche (`CharacterMovementComponent.IsMovingOnGround` cmc))
-  (bind marche_pas (and marche (> {absf('dz')} {add('4.0', mul('0.4', 'vit', 'Dt'))}) (< {absf('dz')} 60.0)))
+  (bind marche_pas (and marche (> {absf('dz')} {add('4.0', mul('0.4', 'vit', fmin('Dt', '0.033')))}) (< {absf('dz')} 60.0)))
   (if marche_pas
     {setS('MeshDZ', sub(S('MeshDZ'), 'dz'))}
     (if (> dz 0.0) {setS('EscHaut', '1.0')} (else {setS('EscBas', '1.0')}))
@@ -361,7 +362,7 @@ def etape_bp():
 
 
 # ------------------------------------------------------------------ Blueprint d'animation
-VARS_ABP = {"double": ["AnimSpeed", "AnimY", "AnimRate", "StrideScale", "YawPrec", "YawRate", "HdgPrec", "LatAcc", "VitPrec", "LongAcc", "Roulis", "Tangage"],
+VARS_ABP = {"double": ["AnimSpeed", "AnimY", "AnimRate", "StrideScale", "YawPrec", "YawRate", "HdgPrec", "LatAcc", "VitPrec", "LongAcc", "Roulis", "Tangage", "FauxPas"],
             "bool": ["bStride"]}
 
 
@@ -386,12 +387,18 @@ def dsl_abp_update():
       {setS('AnimSpeed', fmax('vit', fclamp(div(absf(S('YawRate')), '3.0'), '0.0', '100.0')))}
       (else {setS('AnimSpeed', 'vit')}))
     {setS('ShouldMove', '(and (> ' + S('AnimSpeed') + ' 12.0) (or (> accn 1.0) (> vit 20.0)))')}
+    ; StrideScale = poids de la marche dans le mélange Repos/Marche : à vitesse lente, des pas plus courts (mélange avec le repos), cadence calée sur la vitesse réelle
     (if (<= {S('AnimSpeed')} {RACE_ANIM})
       {setS('StrideScale', lerp(STRIDE_MIN, '1.0', fclamp(div(sub(S('AnimSpeed'), '90.0'), '210.0'), '0.0', '1.0')))}
       {setS('AnimRate', fclamp(div(S('AnimSpeed'), mul(RACE_ANIM, S('StrideScale'))), '0.6', '1.0'))}
-      {setS('AnimY', RACE_ANIM)}
       {setS('StrideScale', fclamp(div(S('AnimSpeed'), mul(RACE_ANIM, S('AnimRate'))), '0.12', '1.0'))}
-      (else {setS('AnimRate', '1.0')} {setS('AnimY', S('AnimSpeed'))} {setS('StrideScale', '1.0')}))
+      (else {setS('AnimRate', '1.0')} {setS('StrideScale', '1.0')}))
+    (if (> {S('FauxPas')} 0.5)
+      {setS('StrideScale', '1.0')}
+      {setS('AnimRate', fclamp(div(S('AnimSpeed'), RACE_ANIM), '0.3', '1.0'))})
+    (if (<= {S('AnimSpeed')} {RACE_ANIM})
+      {setS('AnimY', mul(RACE_ANIM, S('StrideScale')))}
+      (else {setS('AnimY', S('AnimSpeed'))}))
     (bind hdg (`KismetMathLibrary.DegAtan2` (.y {S('Velocity')}) (.x {S('Velocity')})))
     (if (> vit 40.0)
       {setS('LatAcc', finterp(S('LatAcc'), mul('vit', div(normax(sub('hdg', S('HdgPrec'))), 'dt'), '0.0174533'), 'dt', '8.0'))}
@@ -410,6 +417,10 @@ def dsl_abp_update():
 
 
 PIEDS = (("l", "ik_foot_l", "foot_l", "thigh_l"), ("r", "ik_foot_r", "foot_r", "thigh_r"))
+
+
+def legik_dsl():
+    return " ".join(f"(struct :`IKFootBone` (struct :`BoneName` {ik}) :`FKFootBone` (struct :`BoneName` {fk}) :`NumBonesInLimb` 2 :`bEnableRotationLimit` true)" for _, ik, fk, th in PIEDS)
 
 
 def pieds_dsl(variante):
@@ -435,7 +446,9 @@ def dsl_abp_graphe(pose_lean=True, stride=None):
     :`StrideDirection` (`KismetMathLibrary.MakeVector` (`KismetMathLibrary.DegCos` {S('Direction')}) (`KismetMathLibrary.DegSin` {S('Direction')}) 0.0)
     :`StrideScale` {S('StrideScale')} :`PelvisBone` (struct :`BoneName` pelvis) :`IKFootRootBone` (struct :`BoneName` ik_foot_root)
     :`FootDefinitions` {pieds_dsl(stride)}))"""
-            amont = "Stride"
+            pas += f"""
+  (bind LegIK_0 (`LegIK` :`ComponentPose` Stride :`LegsDefinition` [{legik_dsl()}]))"""
+            amont = "LegIK_0"
         lean = f"""
   (bind ToComp (`LocalToComponentSpace` :`LocalPose` Slot_0)){pas}
   (bind Lean1 (`ModifyBone` :`ComponentPose` {amont} :`BoneToModify` (struct :`BoneName` spine_01) :`RotationMode` BMM_Additive :`RotationSpace` BCS_ComponentSpace
@@ -486,17 +499,11 @@ def etape_abp():
     L.compile_blueprint(abp)
     ok = ecrit(BPT, ref, dsl_abp_update(), "ABP.update")
     ok = ecrit(ABT, ref, dsl_abp_locomotion(), "ABP.Locomotion", scope="Locomotion") and ok
-    fait = False
-    for v in (0, 1, 2):                                            # StrideWarping : essais de syntaxe du tableau des pieds
-        if ecrit(ABT, ref, dsl_abp_graphe(True, v), f"ABP.AnimGraph (pas raccourcis, variante {v})", scope="AnimGraph"):
-            fait = True
-            break
-    if not fait:
-        log("StrideWarping non écrit : les pas ne sont pas raccourcis (les pieds glissent)")
-        if not ecrit(ABT, ref, dsl_abp_graphe(True), "ABP.AnimGraph (colonne inclinée)", scope="AnimGraph"):
-            ok = ecrit(ABT, ref, dsl_abp_graphe(False), "ABP.AnimGraph (sans inclinaison)", scope="AnimGraph") and ok
+    # StrideWarping + LegIK (dsl_abp_graphe(True, v)) ont été essayés : écrits sans erreur mais sans effet mesuré sur le glissement des pieds ;
+    # les pas courts viennent du mélange Repos/Marche de l'espace de mélange (voir dsl_abp_update)
+    if not ecrit(ABT, ref, dsl_abp_graphe(True), "ABP.AnimGraph (colonne inclinée)", scope="AnimGraph"):
+        ok = ecrit(ABT, ref, dsl_abp_graphe(False), "ABP.AnimGraph (sans inclinaison)", scope="AnimGraph") and ok
     t = lit(ABT, ref, "AnimGraph") or ""
-    log("noeud StrideWarping relu :", t[t.find("StrideWarping") - 20:t.find("StrideWarping") + 900].replace("\n", " ") if "StrideWarping" in t else "absent")
     L.compile_blueprint(abp)
     if ok:
         EAL.set_metadata_tag(abp, "VC_deplacement", VERSION)
