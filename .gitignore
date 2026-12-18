@@ -28,3 +28,4 @@ __pycache__/
 *.sln
 .vs/
 /references/**/*.webp
+/references/mule/*.png
