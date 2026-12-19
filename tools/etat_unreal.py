@@ -158,6 +158,9 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     res["lumiere"] = h_octets(h_fichiers(SCRIPTS / "ciel.py", export / "cameras.json"))        # ciel, soleil, post-traitement, ombres (étape lourde)
     res["lampes"] = h_octets(h_fichiers(export / "cameras.json"), lamp)                          # lampes de nuit seules (lanternes et gaz à moins de 180 m des vues)
     res["deplacement"] = h_octets(h_fichiers(SCRIPTS / "deplacement.py"))                          # allures, inertie, caméra et animation du promeneur (Blueprints écrits par script)
+    # étapes hors plan incrémental (session avec fenêtre ou connexion Epic, lancées à la main puis `marquer`) : motion matching du promeneur, héros MetaHuman
+    res["mouvement"] = h_octets(h_fichiers(SCRIPTS / "mouvement.py"))
+    res["heros"] = h_octets(h_fichiers(SCRIPTS / "heros.py"))
     res["graphisme"] = h_octets(h_fichiers(SCRIPTS / "graphisme.py"))                              # touches, lampes et volume de nuit (Blueprints écrits par script)
     res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", ville / "vie.json", ville / "passants" / "passants.json"))
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))

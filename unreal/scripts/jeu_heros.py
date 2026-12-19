@@ -1,0 +1,309 @@
+"""Vérification EN JEU de Camille (héroïne MetaHuman de heros.py) : captures de face, de profil, de trois-quarts dos, en marche, en course, à l'arrêt, au demi-tour,
+sur les marches du portail, et mesures de ses pieds (glissement, écart au sol par rapport au mannequin masqué qui joue ABP_Promeneur).
+ÉCRIT SANS UNREAL (phase 1), JAMAIS LANCÉ : à corriger lors de la phase 2. Même principe que jeu_deplacement.py (jeu dans l'éditeur ; deux verrous, voir docs/UNREAL.md) :
+
+    UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
+        -nosplash -NoLoadingScreen "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_heros.py"
+
+Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures) : `heros_<nom><ETIQ>.png`, `heros_mesures<ETIQ>.json` (composants trouvés, glissement, écarts), `heros_trace<ETIQ>.json`.
+Variables : VC_PREMIER (s d'attente des shaders, 60), VC_ETIQ, VC_NUIT=1 (touche N après le chargement : tout le parcours de nuit), VC_SEGMENTS (liste), VC_SORTIE.
+Les paires « a » / « b » d'un même nom sont prises à 0,15 s d'écart pour voir bouger cheveux et tissu (arrêt brusque, demi-tour, course).
+"""
+import ctypes
+import json
+import math
+import os
+import shutil
+import time
+from pathlib import Path
+
+import unreal
+
+ENV = os.environ
+PROJET = Path(unreal.Paths.project_dir())
+RACINE = PROJET.parent.parent
+SORTIE = Path(ENV.get("VC_SORTIE") or RACINE / "out" / "vieux_carre" / "unreal" / "captures")
+PREMIER = float(ENV.get("VC_PREMIER") or 60)
+ETIQ = ENV.get("VC_ETIQ") or ""
+NUIT = ENV.get("VC_NUIT") == "1"
+SHOTS = PROJET / "Saved" / "Screenshots" / "WindowsEditor"
+UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+EAS = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+SORTIE.mkdir(parents=True, exist_ok=True)
+user32 = ctypes.windll.user32
+
+DEPART = (1000.0, 29800.0, 220.0)       # square Jackson, ligne droite vers la cathédrale (-Y), comme jeu_deplacement.py
+MARCHES = (535.0, 22300.0, 220.0)
+AVANT, DROITE, ARRIERE = (0, -1, 0), (1, 0, 0), (0, 1, 0)
+
+# (nom, durée s, direction, drapeaux, [(instant, capture, mode)], téléportation) ; modes : face, profil, trois_quarts (dos), arriere (caméra de jeu), cote
+SEGMENTS = [
+    ("repos", 7.0, None, {"bCourse": False, "bLent": False, "bSprint": False},
+     [(2.0, "face", "face"), (3.0, "profil", "profil"), (4.0, "trois_quarts_repos", "trois_quarts"), (6.0, "repos_arriere", "arriere")], (DEPART, -90.0)),
+    ("marche", 6.0, AVANT, {}, [(2.5, "marche_dos", "trois_quarts"), (3.5, "marche_cote", "cote"), (5.0, "marche_arriere", "arriere")], None),
+    ("course", 9.0, AVANT, {"bSprint": True}, [(6.0, "course_a", "cote"), (6.15, "course_b", "cote"), (8.0, "course_dos", "trois_quarts")], None),
+    ("arret", 4.0, None, {"bCourse": False, "bSprint": False}, [(0.15, "arret_a", "cote"), (0.3, "arret_b", "cote"), (1.2, "arret_c", "cote")], None),
+    ("demitour", 4.0, ARRIERE, {}, [(0.5, "demitour_a", "arriere"), (0.65, "demitour_b", "arriere"), (1.2, "demitour_c", "cote")], None),
+    ("arret2", 2.0, None, {}, [], None),
+    ("marches", 22.0, AVANT, {}, [(8.0, "marches_a", "arriere"), (12.0, "marches_b", "cote"), (16.0, "marches_c", "trois_quarts")], (MARCHES, -90.0)),
+]
+if ENV.get("VC_SEGMENTS"):
+    veut = ENV["VC_SEGMENTS"].split(",")
+    SEGMENTS = [s for s in SEGMENTS if s[0] in veut or s[0] == "repos"]
+
+etat = {"phase": "debut", "t": time.time(), "n": 0, "trace": [], "seg": 0, "t_seg": None, "caps": [], "demandees": set(), "cam": None, "info": {}}
+
+
+def log(*a):
+    unreal.log_warning("[jeu_heros] " + " ".join(str(x) for x in a))
+
+
+def monde():
+    return UES.get_game_world()
+
+
+def pion():
+    w = monde()
+    p = unreal.GameplayStatics.get_player_pawn(w, 0) if w else None
+    return p
+
+
+def regle(p, nom, v):
+    snake = "".join("_" + c.lower() if c.isupper() else c for c in nom).lstrip("_")
+    for n in (nom, snake):
+        try:
+            p.set_editor_property(n, v)
+            return True
+        except Exception:
+            pass
+    log("variable non réglée :", nom)
+    return False
+
+
+def touche(vk):
+    user32.keybd_event(vk, 0, 0, 0)
+    time.sleep(0.15)
+    user32.keybd_event(vk, 0, 2, 0)
+
+
+def camille(p):
+    """(acteur enfant, composant Body, composant Face) ou None."""
+    if "cac" not in etat["info"]:
+        cac = None
+        for c in p.get_components_by_class(unreal.ChildActorComponent):
+            cac = c
+        etat["info"]["cac"] = cac
+    cac = etat["info"]["cac"]
+    if cac is None:
+        return None
+    a = cac.get_child_actor()
+    if a is None:
+        return None
+    if "body" not in etat["info"]:
+        smc = {str(c.get_name()): c for c in a.get_components_by_class(unreal.SkeletalMeshComponent)}
+        etat["info"]["body"] = smc.get("Body")
+        etat["info"]["face"] = smc.get("Face")
+        etat["info"]["composants"] = {
+            "skeletal": sorted(smc),
+            "cloth": [str(c.get_name()) for c in a.get_components_by_class(unreal.ChaosClothComponent)] if hasattr(unreal, "ChaosClothComponent") else None,
+            "groom": [str(c.get_name()) for c in a.get_components_by_class(unreal.GroomComponent)] if hasattr(unreal, "GroomComponent") else None,
+            "anim_class_corps": str(smc["Body"].get_editor_property("anim_class")) if "Body" in smc else None,
+        }
+        log("Camille :", json.dumps(etat["info"]["composants"]))
+    return a, etat["info"]["body"], etat["info"]["face"]
+
+
+def tete(p):
+    c = camille(p)
+    if c and c[1] is not None:
+        return c[1].get_socket_location("head")
+    return p.get_actor_location() + unreal.Vector(0, 0, 60)
+
+
+def capture(nom, mode):
+    p = pion()
+    w, h = 1600, 900
+    n = f"heros_{nom}{ETIQ}.png"
+    f = SHOTS / n
+    if f.exists():
+        f.unlink()
+    pc = unreal.GameplayStatics.get_player_controller(monde(), 0)
+    if mode != "arriere":
+        loc, rot = p.get_actor_location(), p.get_actor_rotation()
+        av, dr = rot.get_forward_vector(), rot.get_right_vector()
+        t = tete(p)
+        if mode == "face":
+            pos, cible, fov = t + av * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
+        elif mode == "profil":
+            pos, cible, fov = t + dr * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
+        elif mode == "trois_quarts":
+            pos, cible, fov = loc + av * -260.0 + dr * 130.0 + unreal.Vector(0, 0, 70), loc + unreal.Vector(0, 0, 10), 45.0
+        else:                                              # cote
+            pos, cible, fov = loc + dr * 330.0 + unreal.Vector(0, 0, 10), loc + unreal.Vector(0, 0, -20), 50.0
+        if etat["cam"] is None:
+            for a in unreal.GameplayStatics.get_all_actors_of_class(monde(), unreal.CameraActor):
+                if a.actor_has_tag("VC_heros"):
+                    etat["cam"] = a
+        etat["cam"].get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", fov)
+        etat["cam"].set_actor_location_and_rotation(pos, unreal.MathLibrary.find_look_at_rotation(pos, cible), False, True)
+        pc.set_view_target_with_blend(etat["cam"], 0.0)
+        etat["retour_cam"] = time.time() + 0.5
+    unreal.AutomationLibrary.take_high_res_screenshot(w, h, n)
+    etat["caps"].append(n)
+
+
+def pt(v):
+    return [round(v.x, 2), round(v.y, 2), round(v.z, 2)]
+
+
+def enregistre(nom_seg):
+    p = pion()
+    v = p.get_velocity()
+    loc = p.get_actor_location()
+    ligne = {"t": round(unreal.GameplayStatics.get_time_seconds(monde()), 3), "seg": nom_seg, "x": round(loc.x, 2), "y": round(loc.y, 2), "z": round(loc.z, 2),
+             "vx": round(v.x, 2), "vy": round(v.y, 2)}
+    mesh = p.get_editor_property("mesh")
+    for nom, os_ in (("m_fl", "foot_l"), ("m_fr", "foot_r"), ("m_pel", "pelvis")):
+        ligne[nom] = pt(mesh.get_socket_location(os_))            # mannequin masqué (anime ABP_Promeneur)
+    c = camille(p)
+    if c and c[1] is not None:
+        for nom, os_ in (("c_fl", "foot_l"), ("c_fr", "foot_r"), ("c_pel", "pelvis"), ("c_tete", "head")):
+            ligne[nom] = pt(c[1].get_socket_location(os_))
+    etat["trace"].append(ligne)
+
+
+def tick(dt):
+    try:
+        tick_interne(dt)
+    except Exception:
+        import traceback
+        etat["n"] += 1
+        log("ERREUR", traceback.format_exc().replace("\n", " | "))
+        if etat["n"] >= 2:
+            etat["phase"] = "fin"
+
+
+def suite(phase):
+    etat.update(phase=phase, t=time.time())
+
+
+def tick_interne(dt):
+    e, now = etat, time.time()
+    ph = e["phase"]
+    if ph == "debut":
+        cam = EAS.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(*DEPART), unreal.Rotator(0, 0, 0))
+        cam.tags = ["VC_heros"]
+        LES.editor_set_game_view(True)
+        suite("shaders")
+    elif ph == "shaders":
+        if now - e["t"] > PREMIER:
+            LES.editor_request_begin_play()
+            suite("jeu")
+    elif ph == "jeu":
+        if monde() is not None and pion() is not None and now - e["t"] > 20:
+            p = pion()
+            p.set_actor_location_and_rotation(unreal.Vector(*DEPART), unreal.Rotator(0, 0, -90.0), False, True)
+            unreal.GameplayStatics.get_player_controller(monde(), 0).set_control_rotation(unreal.Rotator(0, -8, -90.0))
+            camille(p)
+            suite("chargement")
+    elif ph == "chargement":
+        if now - e["t"] > 40:
+            if NUIT:
+                user32.SetForegroundWindow(user32.GetForegroundWindow())
+                touche(0x4E)                                   # N : nuit
+                log("nuit demandée")
+                suite("nuit")
+            else:
+                e.update(phase="segment", debut_seg=True, t_seg=None)
+    elif ph == "nuit":
+        if now - e["t"] > 8:
+            e.update(phase="segment", debut_seg=True, t_seg=None)
+    elif ph == "segment":
+        p = pion()
+        nom, duree, direction, drapeaux, caps, tp = SEGMENTS[e["seg"]]
+        if e.get("debut_seg"):
+            e["debut_seg"] = False
+            if tp:
+                p.set_actor_location_and_rotation(unreal.Vector(*tp[0]), unreal.Rotator(0, 0, tp[1]), False, True)
+                unreal.GameplayStatics.get_player_controller(monde(), 0).set_control_rotation(unreal.Rotator(0, -8, tp[1]))
+            for k, val in drapeaux.items():
+                regle(p, k, val)
+            log("segment", nom)
+        tj = unreal.GameplayStatics.get_time_seconds(monde())
+        if e.get("tj_prec") == tj:
+            return
+        e["tj_prec"] = tj
+        if e["t_seg"] is None:
+            e["t_seg"] = tj
+        t = tj - e["t_seg"]
+        if direction:
+            p.add_movement_input(unreal.Vector(*direction), 1.0, False)
+        enregistre(nom)
+        for (ti, cn, mode) in caps:
+            if t >= ti and cn not in e["demandees"]:
+                e["demandees"].add(cn)
+                capture(cn, mode)
+        if e.get("retour_cam") and now > e["retour_cam"]:
+            e["retour_cam"] = None
+            unreal.GameplayStatics.get_player_controller(monde(), 0).set_view_target_with_blend(p, 0.0)
+        if t >= duree:
+            e["seg"] += 1
+            if e["seg"] >= len(SEGMENTS):
+                suite("ecriture")
+            else:
+                e.update(t_seg=None, demandees=set(), debut_seg=True)
+    elif ph == "ecriture":
+        if now - e["t"] > 6:
+            suite("fin")
+    elif ph == "fin":
+        for n in e["caps"]:
+            f = SHOTS / n
+            if f.exists():
+                shutil.copyfile(f, SORTIE / n)
+            else:
+                log("capture absente", n)
+        try:
+            mes = analyse(e["trace"])
+        except Exception as ex:
+            mes = {"erreur_analyse": str(ex)[:200]}
+        mes["composants"] = e["info"].get("composants")
+        (SORTIE / f"heros_trace{ETIQ}.json").write_text(json.dumps(e["trace"]), encoding="utf-8")
+        (SORTIE / f"heros_mesures{ETIQ}.json").write_text(json.dumps(mes, indent=1), encoding="utf-8")
+        log("mesures :", json.dumps(mes))
+        unreal.unregister_slate_post_tick_callback(handle)
+        LES.editor_request_end_play()
+        unreal.SystemLibrary.execute_console_command(UES.get_editor_world(), "QUIT_EDITOR")
+
+
+# ------------------------------------------------------------------ analyse
+def glissement(tr, cle):
+    """Vitesse horizontale (cm/s) d'un pied tant qu'il est posé (à moins de 3 cm de sa hauteur minimale du segment)."""
+    zmin = min(l[cle][2] for l in tr)
+    v = []
+    for a, b in zip(tr, tr[1:]):
+        dtt = b["t"] - a["t"]
+        if dtt > 0 and b[cle][2] < zmin + 3.0 and a[cle][2] < zmin + 3.0:
+            v.append(math.hypot(b[cle][0] - a[cle][0], b[cle][1] - a[cle][1]) / dtt)
+    if not v:
+        return None
+    v.sort()
+    return {"images_posees": len(v), "mediane_cm_s": round(v[len(v) // 2], 1), "p90_cm_s": round(v[int(0.9 * (len(v) - 1))], 1)}
+
+
+def analyse(tr):
+    res = {}
+    for seg in ("marche", "course", "marches"):
+        s = [l for l in tr if l["seg"] == seg and "c_fl" in l]
+        if len(s) < 8:
+            continue
+        r = {"glissement_camille_pied_gauche": glissement(s, "c_fl"), "glissement_mannequin_pied_gauche": glissement(s, "m_fl")}
+        r["ecart_hauteur_pieds_cm"] = {"moyen": round(sum((l["c_fl"][2] + l["c_fr"][2] - l["m_fl"][2] - l["m_fr"][2]) / 2 for l in s) / len(s), 2),
+                                       "max_abs": round(max(abs((l["c_fl"][2] + l["c_fr"][2] - l["m_fl"][2] - l["m_fr"][2]) / 2) for l in s), 2)}
+        r["saut_max_bassin_camille_cm"] = round(max(abs(b["c_pel"][2] - a["c_pel"][2]) for a, b in zip(s, s[1:])), 2)
+        r["ecart_bassin_cm"] = round(max(math.dist(l["c_pel"], l["m_pel"]) for l in s), 1)
+        res[seg] = r
+    return res
+
+
+handle = unreal.register_slate_post_tick_callback(tick)
