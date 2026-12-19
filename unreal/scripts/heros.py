@@ -205,10 +205,11 @@ def visage(sub, c):
     if not co:
         log("pas de coefficients : visage laissé à la moyenne (à sculpter avec les repères du visage)")
         return
+    log("premiers coefficients :", [round(x, 2) for x in co[:40]])
     nouveau = []
     for i, v in enumerate(co):
-        sigma = AMPLITUDE / (1.0 + 0.12 * i)
-        nouveau.append(max(-1.5, min(1.5, v + rnd.gauss(0.0, sigma))) if i < 40 else v)
+        sigma = AMPLITUDE / (1.0 + 0.06 * (i - 10))
+        nouveau.append(v + max(-2.5 * sigma, min(2.5 * sigma, rnd.gauss(0.0, sigma))) if 10 <= i < 70 else v)     # les 10 premiers coefficients sont des réglages du modèle (22, 1, 154,98...), les suivants ~0 : écarts additifs
     sub.set_face_model_coefficients(c, nouveau)
     sub.commit_face_state(c)
 
@@ -254,7 +255,7 @@ def ajoute_item(col, slot, a):
 def habille(sub, c):
     """Coiffure attachée ou courte (restauratrice), sourcils, cils, duvet ; chemise de lin crème, pantalon de toile, chaussures de marche."""
     col = sub.get_preview_collection(c)
-    choix = [("Hair", "Grooms/Bindings/Hair", [ENV.get("VC_HEROS_CHEVEUX"), r"bun|updo|chignon|pony|tied|braid", r"short|bob"]),
+    choix = [("Hair", "Grooms/Bindings/Hair", [ENV.get("VC_HEROS_CHEVEUX"), r"LowPonytail", r"pony|bun|updo", r"bob"]),
              ("Eyebrows", "Grooms/Bindings/Eyebrows", [r"medium|natural"]),
              ("Eyelashes", "Grooms/Bindings/Eyelashes", [r"medium|natural"]),
              ("Peachfuzz", "Grooms/Bindings/Peachfuzz", [None]),
@@ -270,7 +271,7 @@ def habille(sub, c):
         cles[slot] = ajoute_item(col, slot, a)
     sub.on_edit_preview_collection(c)
     sub.assemble_for_preview(character=c)               # rend les paramètres d'instance disponibles
-    couleurs = [(r"shirt|top|blouse", lin(222, 212, 188)), (r"trouser|pant|bottom|skirt", lin(122, 112, 92)), (r"shoe|boot|foot|sole", lin(86, 62, 44)),
+    couleurs = [(r"shirt|top|blouse", lin(222, 212, 188)), (r"trouser|pant|bottom|skirt|short", lin(122, 112, 92)), (r"shoe|boot|foot|sole", lin(86, 62, 44)),
                 (r"belt|strap|accent|secondary", lin(70, 52, 38))]
     if cles.get("Outfits") is not None:
         chemin = unreal.MetaHumanPaletteItemPath(item_key=cles["Outfits"])
