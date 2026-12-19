@@ -8,7 +8,7 @@
 | Statue d'Andrew Jackson (`statue/`) : numérisation NPG.85.8, d'après Clark Mills | [Smithsonian, National Portrait Gallery](https://3d.si.edu) | CC0 |
 
 Les visages des passants viennent de personnages de synthèse Rocketbox, aux traits modifiés par le générateur.
-Les enseignes, néons et marchandises sont inventés. Les photos consultées n'ont servi que de référence : aucune n'est intégrée, sauf les photos des vitraux de la cathédrale fournies par l'utilisateur (`references/cathedrale_st_louis/vitraux/`, source non précisée), redressées pour servir de textures aux vitraux. La planche d'ânes de `references/mule/` (banque d'images, en filigrane) ne sert qu'à la forme et aux couleurs.
+Les enseignes, néons et marchandises sont inventés. Les photos consultées n'ont servi que de référence : aucune n'est intégrée, sauf les photos des vitraux de la cathédrale fournies par l'utilisateur (`references/cathedrale_st_louis/vitraux/`, source non précisée), redressées pour servir de textures aux vitraux. La planche d'ânes de `references/mule/` (banque d'images, en filigrane) ne sert qu'à la forme et aux couleurs. Les photos de la Napoleon House (`references/napoleon_house/`, Wikimedia Commons, 19/12/2026) servent de référence pour l'intérieur du Napoléon : National Park Service (domaine public), Carnaval.com Studios et Roller Coaster Philosophy (CC BY 2.0) ; détail dans `references/napoleon_house/inventaire.md`.
 
 Outils téléchargés hors du dépôt : installateur du lanceur Epic Games (`E:\Cities\installateurs\epic\EpicGamesLauncherSetup.exe`, 217 Mo, version 0.139.0, signé Epic Games Inc., téléchargé le 18/12/2026 depuis epicgames.com) pour récupérer le « Game Animation Sample » d'Epic sur Fab (licence standard de Fab).
 
