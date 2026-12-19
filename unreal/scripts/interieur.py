@@ -233,9 +233,12 @@ def norm(s):
     return "".join(ch for ch in str(s).lower() if ch.isalnum())
 
 
-def reglages(mesh, collision, pct):
+SANS_NANITE = ("lustres",)   # bras en laiton de 2,4 cm : Nanite les efface à distance (19/12 : bougies flottant sans bras)
+
+
+def reglages(mesh, collision, pct, nom=""):
     ns = mesh.get_editor_property("nanite_settings")
-    ns.set_editor_property("enabled", True)
+    ns.set_editor_property("enabled", not any(k in nom for k in SANS_NANITE))
     ns.set_editor_property("position_precision", 6)           # parois de 1 à 5 cm, vitraux et plaques : voir « Pièges » de docs/UNREAL.md
     if collision != "aucune":
         try:
@@ -276,7 +279,7 @@ def etape_meshes(man):
         if not isinstance(mesh, unreal.StaticMesh):
             log("ÉCHEC d'import :", nom)
             continue
-        reglages(mesh, info["collision"], info["repli_nanite"])
+        reglages(mesh, info["collision"], info["repli_nanite"], nom)
         manque = []
         for i, st in enumerate(mesh.get_editor_property("static_materials")):
             slot = str(st.material_slot_name)
