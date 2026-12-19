@@ -47,6 +47,7 @@ PERSO = f"{DOSSIER}/MHC_{NOM}"
 RETARGETER = f"{DOSSIER}/RTG_Manny_{NOM}"
 ABP = f"{DOSSIER}/ABP_{NOM}"
 MANNY = "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple"
+UEFN = "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"          # avec le motion matching (`mouvement.py brancher`), le maillage `Mesh` du promeneur est ce mannequin
 BP_PROMENEUR = "/Game/Ville/BP_Promeneur"
 VERSION = "1"
 OPTIONNEL = "/MetaHumanCharacter/Optional"
@@ -365,7 +366,7 @@ def cree(nom, classe, factory):
 
 def retarget(corps_mh):
     """IK Rig du mannequin et du corps MetaHuman, retargeter généré par le moteur (chaînes de même nom, pose de retarget alignée sur la source, IK éteint)."""
-    src = unreal.load_asset(MANNY)
+    src = unreal.load_asset(UEFN if EAL.does_asset_exist(UEFN) and EAL.does_asset_exist("/Game/Promeneur/ABP_Moteur") else MANNY)
     if EAL.does_asset_exist(RETARGETER) and EAL.get_metadata_tag(unreal.load_asset(RETARGETER), "VC_heros") == VERSION and ENV.get("VC_FORCE") != "1":
         log("retargeter déjà fait")
         return unreal.load_asset(RETARGETER)
@@ -427,7 +428,7 @@ def anime_corps_de_bp_camille(bp_camille, abp):
             continue
         o = comp[nom][1]
         try:
-            o.set_editor_property("collision_enabled", unreal.CollisionEnabled.NO_COLLISION)
+            o.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
             o.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
         except Exception as e:
             log("réglage de", nom, ":", str(e)[:150])

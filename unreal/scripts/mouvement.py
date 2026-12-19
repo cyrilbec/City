@@ -164,7 +164,221 @@ def abp_essai():
     EAL.save_loaded_asset(abp)
 
 
-ETAPES = {"explorer": explorer, "explorer2": explorer2, "explorer3": explorer3, "abp_essai": abp_essai}
+# ------------------------------------------------------------------ allures (cm/s), comme `deplacement.py`
+V_MARCHE_MAX = 220.0      # en dessous : bases de marche ; au-dessus : course ; au-dessus de V_COURSE_MAX : sprint
+V_COURSE_MAX = 420.0
+
+# variables d'objet du Blueprint d'animation : nom -> base migrée (`PSD_Relaxed_<fin>`)
+BASES_VAR = {
+    "DbRepos": "Stand_Idles", "DbMarche": "Stand_Walk_Loops", "DbMarcheDepart": "Stand_Walk_Starts", "DbMarcheArret": "Stand_Walk_Stops",
+    "DbCourse": "Stand_Run_Loops", "DbCourseDepart": "Stand_Run_Starts", "DbCourseArret": "Stand_Run_Stops",
+    "DbSprint": "Stand_Sprint_Loops", "DbSprintDepart": "Stand_Sprint_Starts", "DbSprintArret": "Stand_Sprint_Stops",
+    "DbActive": "Stand_Walk_Loops",
+}
+
+
+def S(n):
+    return f"(`self.{n}`)"
+
+
+def setS(n, e):
+    return f"(set `self.{n}` {e})"
+
+
+def type_objet(classe):
+    """Type d'une variable qui référence un objet (essais : les noms de la bibliothèque varient selon la version)."""
+    for nom in ("get_object_reference_type", "get_class_reference_type", "get_object_type", "get_basic_type_by_name"):
+        f = getattr(L, nom, None)
+        if f is None:
+            continue
+        for arg in (classe, classe.__name__ if hasattr(classe, "__name__") else str(classe)):
+            try:
+                t = f(arg)
+                if t is not None:
+                    return t
+            except Exception:
+                continue
+    return None
+
+
+def explorer4():
+    log("BlueprintEditorLibrary :", [x for x in dir(L) if "type" in x.lower() or "variable" in x.lower()])
+    t = type_objet(unreal.PoseSearchDatabase)
+    log("type objet PoseSearchDatabase :", t)
+
+
+def dsl_moteur_update():
+    """Choix de la base de motion matching selon l'allure visée (vitesse maximale du mouvement du personnage) et la vitesse réelle."""
+    return f"""(event `self.BlueprintUpdateAnimation`
+  (params (DeltaTimeX :type "Float (single-precision)"))
+  (bind c (cast `Character` (`self.GetOwningActor`)))
+  (if (`KismetSystemLibrary.IsValid` c)
+    (bind mc (`Character.CharacterMovement` c))
+    (bind vit (`KismetMathLibrary.VSizeXY` (`MovementComponent.Velocity` mc)))
+    (bind acc (`KismetMathLibrary.VSizeXY` (`CharacterMovementComponent.GetCurrentAcceleration` mc)))
+    (bind cible (`CharacterMovementComponent.MaxWalkSpeed` mc))
+    (if (and (< vit 8.0) (< acc 1.0))
+      {setS('DbActive', S('DbRepos'))}
+      (elif (and (> acc 1.0) (< vit (`KismetMathLibrary.FMin` 150.0 (* cible 0.55))))
+        (if (< cible {V_MARCHE_MAX}) {setS('DbActive', S('DbMarcheDepart'))}
+          (elif (< cible {V_COURSE_MAX}) {setS('DbActive', S('DbCourseDepart'))}
+            (else {setS('DbActive', S('DbSprintDepart'))})))
+        (elif (and (< acc 1.0) (> vit 8.0))
+          (if (< vit {V_MARCHE_MAX}) {setS('DbActive', S('DbMarcheArret'))}
+            (elif (< vit {V_COURSE_MAX}) {setS('DbActive', S('DbCourseArret'))}
+              (else {setS('DbActive', S('DbSprintArret'))})))
+          (else
+            (if (< vit {V_MARCHE_MAX}) {setS('DbActive', S('DbMarche'))}
+              (elif (< vit {V_COURSE_MAX}) {setS('DbActive', S('DbCourse'))}
+                (else {setS('DbActive', S('DbSprint'))})))))))))
+"""
+
+
+def dsl_moteur_graphe():
+    return f"""(animgraph `AnimGraph`
+  (bind MM (`MotionMatching` :`Database` {S('DbActive')} :`BlendTime` 0.25 :`bUseInertialBlend` true :`PlayRate` (struct :`Min` 0.85 :`Max` 1.15)))
+  (bind Hist (`PoseSearchHistoryCollector` :`Source` MM :`PoseCount` 40 :`SamplingInterval` 0.04 :`bGenerateTrajectory` true :`TrajectoryHistoryCount` 10 :`TrajectoryPredictionCount` 8 :`PredictionSamplingInterval` 0.2
+    :`CollectedBones` [(struct :`BoneName` pelvis) (struct :`BoneName` spine_01) (struct :`BoneName` spine_02) (struct :`BoneName` spine_03) (struct :`BoneName` spine_04) (struct :`BoneName` spine_05) (struct :`BoneName` neck_01) (struct :`BoneName` head) (struct :`BoneName` thigh_l) (struct :`BoneName` calf_l) (struct :`BoneName` foot_l) (struct :`BoneName` ball_l) (struct :`BoneName` thigh_r) (struct :`BoneName` calf_r) (struct :`BoneName` foot_r) (struct :`BoneName` ball_r) (struct :`BoneName` clavicle_l) (struct :`BoneName` upperarm_l) (struct :`BoneName` lowerarm_l) (struct :`BoneName` hand_l) (struct :`BoneName` clavicle_r) (struct :`BoneName` upperarm_r) (struct :`BoneName` lowerarm_r) (struct :`BoneName` hand_r)] :`CollectedCurves` [Phase]))
+  (bind Root_0 (`Root` :`Result` Hist)))
+"""
+
+
+def etape_abp():
+    """`ABP_Moteur` : variables de bases (valeurs par défaut posées sur l'objet par défaut de la classe), mise à jour, graphe motion matching."""
+    nom = "ABP_Moteur"
+    cible = f"{ANIM}/{nom}"
+    if not EAL.does_asset_exist(cible):
+        abp_essai()
+    abp = unreal.load_asset(cible)
+    ref = f"{cible}.{nom}"
+    t = type_objet(unreal.PoseSearchDatabase)
+    if t is None:
+        log("ECHEC : type d'objet introuvable (voir explorer4)")
+        return None
+    deja = {str(n) for n in L.list_member_variable_names(abp)}
+    for v in BASES_VAR:
+        if v not in deja:
+            if not L.add_member_variable(abp, v, t):
+                log("variable non créée :", v)
+    L.compile_blueprint(abp)
+    cdo = unreal.get_default_object(abp.generated_class())
+    for v, fin in BASES_VAR.items():
+        d = unreal.load_asset(f"{BASES}/PSD_Relaxed_{fin}")
+        try:
+            cdo.set_editor_property(v, d)
+        except Exception as e:
+            log("valeur par défaut non posée :", v, str(e)[:120])
+    ok = dsl(BPT, "Write", AssetPath=ref, Dsl=dsl_moteur_update(), Scope="")
+    log("update :", ok[0], str(ok[1])[:900])
+    ok2 = dsl(ABT, "Write", AssetPath=ref, Dsl=dsl_moteur_graphe(), Scope="AnimGraph")
+    log("graphe :", ok2[0], str(ok2[1])[:900])
+    L.compile_blueprint(abp)
+    EAL.save_loaded_asset(abp)
+    return abp
+
+
+def cree(nom, classe, factory):
+    p = f"{ANIM}/{nom}"
+    if EAL.does_asset_exist(p):
+        return unreal.load_asset(p)
+    return unreal.AssetToolsHelpers.get_asset_tools().create_asset(nom, ANIM, classe, factory)
+
+
+def etape_retarget():
+    """IK Rigs (UEFN, mannequin du projet) et retargeter générés par le moteur."""
+    src = unreal.load_asset(SKM_UEFN)
+    dst = unreal.load_asset(MANNY)
+    a = cree("IK_UEFN_Auto", unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    b = cree("IK_Manny_Auto", unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    r = cree("RTG_UEFN_Manny", unreal.IKRetargeter, unreal.IKRetargetFactory())
+    res = unreal.IKRetargetEvaluationToolset.auto_generate_retarget_assets(src, dst, a, b, r)
+    log("retargeter UEFN -> mannequin :", res)
+    for x in (a, b, r):
+        EAL.save_loaded_asset(x)
+
+
+def dsl_corps_graphe():
+    return f"""(animgraph `AnimGraph`
+  (bind Retarget (`RetargetPoseFromMesh` :`RetargetFrom` ParentSkeletalMeshComponent :`IKRetargeterAsset` {ANIM}/RTG_UEFN_Manny.RTG_UEFN_Manny))
+  (bind ControlRig_0 (`ControlRig` :`Source` Retarget :`ControlRigAssetReference` (struct :`BlueprintRigClass` /Game/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.CR_Mannequin_FootIK_C) :`AlphaBoolBlend` (struct :`BlendOption` Linear)))
+  (bind Root_0 (`Root` :`Result` ControlRig_0)))
+"""
+
+
+def etape_corps():
+    """`ABP_Corps_MM` (squelette du mannequin du projet) : recopie la pose du maillage parent par le retargeter, pieds recalés par le Control Rig du gabarit."""
+    nom = "ABP_Corps_MM"
+    cible = f"{ANIM}/{nom}"
+    if not EAL.does_asset_exist(cible):
+        f = unreal.AnimBlueprintFactory()
+        f.set_editor_property("target_skeleton", unreal.load_asset(MANNY).get_editor_property("skeleton"))
+        f.set_editor_property("parent_class", unreal.AnimInstance)
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset(nom, ANIM, unreal.AnimBlueprint, f)
+    abp = unreal.load_asset(cible)
+    ok = dsl(ABT, "Write", AssetPath=f"{cible}.{nom}", Dsl=dsl_corps_graphe(), Scope="AnimGraph")
+    log("graphe du corps :", ok[0], str(ok[1])[:900])
+    L.compile_blueprint(abp)
+    EAL.save_loaded_asset(abp)
+
+
+def composants(bp):
+    ss = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    res = {}
+    for h in ss.k2_gather_subobject_data_for_blueprint(bp):
+        d = lib.get_data(h)
+        res[str(lib.get_variable_name(d))] = (h, lib.get_object_for_blueprint(d, bp))
+    return res, ss, lib
+
+
+def etape_brancher():
+    bp = unreal.load_asset(f"/Game/Ville/BP_Promeneur")
+    comp, ss, lib = composants(bp)
+    mesh = comp["Mesh"][1]
+    if ENV.get("VC_MM_RETIRER") == "1":
+        if "Corps" in comp:
+            ss.delete_subobject(comp["Mesh"][0], comp["Corps"][0], bp) if hasattr(ss, "delete_subobject") else log("suppression de Corps à faire à la main")
+        mesh.set_editor_property("skeletal_mesh_asset", unreal.load_asset(MANNY))
+        mesh.set_editor_property("anim_class", unreal.load_asset("/Game/Promeneur/ABP_Promeneur").generated_class())
+        mesh.set_editor_property("hidden_in_game", False)
+        mesh.set_editor_property("cast_shadow", True)
+        L.compile_blueprint(bp)
+        EAL.save_loaded_asset(bp)
+        log("ancien mannequin rétabli")
+        return
+    if "Corps" not in comp:
+        mats = list(mesh.get_materials())
+        params = unreal.AddNewSubobjectParams(parent_handle=comp["Mesh"][0], new_class=unreal.SkeletalMeshComponent, blueprint_context=bp)
+        h, raison = ss.add_new_subobject(params)
+        ss.rename_subobject(h, "Corps")
+        comp, ss, lib = composants(bp)
+        corps = comp["Corps"][1]
+        corps.set_editor_property("skeletal_mesh_asset", mesh.get_editor_property("skeletal_mesh_asset"))
+        for i, m in enumerate(mats):
+            corps.set_material(i, m)
+    else:
+        corps = comp["Corps"][1]
+    corps.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
+    corps.set_editor_property("anim_class", unreal.load_asset(f"{ANIM}/ABP_Corps_MM").generated_class())
+    corps.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+    corps.set_editor_property("relative_rotation", unreal.Rotator(0, 0, 0))
+    try:
+        corps.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    except Exception as e:
+        log("collision du corps non réglée :", str(e)[:100])
+    corps.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+    mesh.set_editor_property("skeletal_mesh_asset", unreal.load_asset(SKM_UEFN))
+    mesh.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
+    mesh.set_editor_property("anim_class", unreal.load_asset(f"{ANIM}/ABP_Moteur").generated_class())
+    mesh.set_editor_property("hidden_in_game", True)
+    mesh.set_editor_property("cast_shadow", False)
+    mesh.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
+    L.compile_blueprint(bp)
+    EAL.save_loaded_asset(bp)
+    log("BP_Promeneur : Mesh = mannequin UEFN masqué (motion matching), Corps = mannequin visible (retarget)")
+
+
+ETAPES = {"explorer": explorer, "explorer2": explorer2, "explorer3": explorer3, "explorer4": explorer4, "abp_essai": abp_essai, "abp": etape_abp, "retarget": etape_retarget, "corps": etape_corps, "brancher": etape_brancher}
 
 
 def main():

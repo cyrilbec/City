@@ -316,6 +316,8 @@ def regle_composants(bp):
     cm.set_editor_property("min_analog_walk_speed", 30.0)
     ss = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    # motion matching branché (`mouvement.py`) : le maillage `Mesh` porte alors le mannequin UEFN masqué et le composant `Corps` le mannequin visible, leur animation n'est pas à refaire ici
+    mm = any(str(lib.get_variable_name(lib.get_data(h))) == "Corps" for h in ss.k2_gather_subobject_data_for_blueprint(bp))
     for h in ss.k2_gather_subobject_data_for_blueprint(bp):
         d = lib.get_data(h)
         nom = lib.get_variable_name(d)
@@ -327,7 +329,7 @@ def regle_composants(bp):
             arm.set_editor_property("enable_camera_rotation_lag", True)
             arm.set_editor_property("camera_rotation_lag_speed", 14.0)
             arm.set_editor_property("camera_lag_max_time_step", 0.05)
-        elif nom == "Mesh":
+        elif nom == "Mesh" and not mm:
             mesh = lib.get_object_for_blueprint(d, bp)
             abp = unreal.load_asset(f"{ANIM}/ABP_Promeneur")
             if abp:
