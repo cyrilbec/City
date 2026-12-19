@@ -62,6 +62,11 @@ for nom, (pos, cible, fv) in {
         "tribune2": ((4.8, -203.2, 8.5), (4.8, -160.0, 6.3), 70.0),
         "tribune3": ((4.8, -203.2, 8.5), (4.8, -160.0, 5.6), 80.0),
         "gal_g": ((10.5, -200.0, 5.5), (-7.5, -186.0, 9.0), 80.0),
+        "gal_haut": ((-1.5, -190.0, 8.7), (-7.5, -183.0, 9.3), 75.0),
+        "gal_d": ((4.8, -176.0, 2.0), (17.0, -181.0, 7.4), 75.0),
+        "trib_a": ((4.8, -203.0, 9.4), (4.8, -160.0, 6.5), 75.0),
+        "trib_b": ((4.8, -202.0, 10.2), (4.8, -160.0, 5.5), 80.0),
+        "sol_g": ((2.0, -185.0, 5.5), (-3.5, -179.0, 0.8), 70.0),
         "rais": ((-5.5, -196.0, 2.2), (0.0, -176.0, 3.5), 80.0)}.items():
     l, p, y = vers(pos, cible)
     VUES[nom] = (l, p, y, fv)
@@ -140,6 +145,8 @@ def regle_variante(reg):
             if a.get_actor_label() == "PP_Interieur":
                 st = a.get_editor_property("settings")
                 st.set_editor_property("auto_exposure_bias", reg["expo"])
+                if "temp" in reg:
+                    st.set_editor_property("white_temp", reg["temp"])
                 a.set_editor_property("settings", st)
                 log("exposition de la nef :", reg["expo"])
     unreal.MaterialLibrary.set_scalar_parameter_value(w, unreal.load_asset("/Game/Ville/Materiaux/MPC_Ville"), "Nuit", reg.get("nuit", 0.0))

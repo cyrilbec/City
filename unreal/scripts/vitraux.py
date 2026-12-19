@@ -7,7 +7,7 @@ posée 5 cm à l'intérieur de la baie, visant dans la direction du soleil (cell
 avec les ombres du moteur (Lumen, ombres virtuelles). La fonction lit `MPC_Ville.Nuit` : éteinte la nuit, sans Blueprint, donc aussi dans le .exe.
 
 Utilisation : `interieur.py` (sous-étape `vitraux`, ou `placer` qui les recrée avec le reste) appelle `lumieres(spawn)` ; `jeu_vitraux.py` l'essaie en jeu.
-Réglages (variables d'environnement) : VC_VIT_CD (intensité en candelas, 420), VC_VIT_PROJ (taille de l'image à 4,5 m, en fenêtres : 1,0),
+Réglages (variables d'environnement) : VC_VIT_CD (intensité en candelas, 1400), VC_VIT_PROJ (taille de l'image à 4,5 m, en fenêtres : 1,0),
 VC_VIT_BRUME (diffusion dans l'air, 6), VC_VIT_ECLAT (émission de la fonction, 1,0), VC_SOLEIL = "élévation,azimut" (Blender, degrés ; défaut : la vue `square`).
 Fenêtres : table FENETRES (mesurée dans out/vieux_carre/ville.blend : objets `COQ_vitrail_*`, repère Blender en mètres).
 """
@@ -28,7 +28,7 @@ DOSSIER = "Interieur/Vitraux"
 ETIQUETTE = "VitrailSoleil"
 LF_MAITRE = "M_LF_Vitrail"
 
-CD = float(ENV.get("VC_VIT_CD") or 420.0)
+CD = float(ENV.get("VC_VIT_CD") or 1400.0)
 PROJ = float(ENV.get("VC_VIT_PROJ") or 1.0)
 BRUME = float(ENV.get("VC_VIT_BRUME") or 6.0)
 ECLAT = float(ENV.get("VC_VIT_ECLAT") or 1.0)
@@ -90,7 +90,7 @@ def vers_soleil(elev=None, azim=None):
 # ------------------------------------------------------------------ matériau : fonction de lumière
 def maitre_lf(mu, gm, tb):
     """Fonction de lumière : image du vitrail (couleur x alpha ; alpha 0 = plomb) projetée par le cône, éteinte la nuit (MPC_Ville.Nuit)."""
-    m = mu.nouveau(LF_MAITRE, deux_faces=False, material_domain=unreal.MaterialDomain.MD_LIGHT_FUNCTION)
+    m = mu.nouveau(LF_MAITRE, deux_faces=False, material_domain=unreal.MaterialDomain.MD_LIGHT_FUNCTION, force_compatible_with_light_function_atlas=True)   # sans cet indicateur, le décalage des UV rend la fonction « incompatible » : repli sur l'ancien chemin, en niveaux de gris
     g = gm.Graphe(m)
     uv = g.uv()
     rempl = g.sp("Remplissage", REMPLISSAGE)

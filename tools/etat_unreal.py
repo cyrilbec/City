@@ -169,7 +169,7 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     res["fontaine"] = h_octets(h_fichiers(SCRIPTS / "fontaine.py", SCRIPTS / "fontaine_blender.py"))      # eau de la fontaine du square Jackson (matériaux, chutes, gouttes)
     inte = ville / "unreal_interieur"
     fbx = [(p.name, p.stat().st_size) for p in sorted((inte / "meshes").glob("*.fbx"))] if (inte / "meshes").exists() else []
-    res["interieur"] = h_octets(h_fichiers(SCRIPTS / "interieur.py", inte / "manifest.json"), fbx)
+    res["interieur"] = h_octets(h_fichiers(SCRIPTS / "interieur.py", SCRIPTS / "vitraux.py", inte / "manifest.json"), fbx)
     return res
 
 

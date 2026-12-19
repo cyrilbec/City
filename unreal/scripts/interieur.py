@@ -6,7 +6,7 @@ Entrée : out/vieux_carre/unreal_interieur/ (blender/export_unreal.py ... --inte
 Sous-étapes VC_INT=materiaux,meshes,placer,vitraux (défaut : les quatre ; VC_FORCE=1 réimporte les maillages et refait les textures) ;
 `vitraux` seul (matériaux de fonction de lumière + projecteurs du soleil à travers les vitraux, voir vitraux.py) recrée les lumières sans refaire le reste.
 VC_INT_FORCE=interieur_structure,... réimporte seulement ces maillages.
-Réglages : VC_INTERIEUR (dossier d'export), VC_LUM_INT (intensité des lampes, 6), VC_EXPO_INT (exposition de la nef, 9,0), VC_VITRAUX (éclat des vitraux, 2,2).
+Réglages : VC_INTERIEUR (dossier d'export), VC_LUM_INT (intensité des lampes, 6), VC_EXPO_INT (exposition de la nef, 12,5), VC_TEMP_INT (5000 K), VC_VITRAUX (éclat des vitraux, 2,2).
 
 Ce que ça fait :
   - matériaux `MI_Int_<matériau>` (dossier /Game/Ville/Materiaux) : réutilise M_Surface, M_Emissif et M_Vitrine ; `M_Vitrail` (nouveau maître : vitrail
@@ -41,8 +41,8 @@ MAT = f"{JEU}/Materiaux"
 TEXD = f"{DOSSIER}/Textures"
 TEXTURES = RACINE / "references" / "cathedrale_st_louis" / "modele" / "textures"
 LUM_INT = float(ENV.get("VC_LUM_INT") or 10.0)         # candelas par watt de Blender, multiplié par 1/(4 pi^2) : voir lampes()
-EXPO_INT = float(ENV.get("VC_EXPO_INT") or 10.0)       # exposition manuelle de la nef (dehors : 10,6 ; ici plus haut = plus clair)
-TEMP_INT = float(ENV.get("VC_TEMP_INT") or 5600)         # balance des blancs de la nef (dehors 7000 K) : lumière de lustres, plus chaude
+EXPO_INT = float(ENV.get("VC_EXPO_INT") or 12.5)       # exposition manuelle de la nef (dehors : 10,6 ; ici plus haut = plus clair ; 10 donnait une nef sombre et orangée, 12,5 : blancs et ors lumineux comme les photos)
+TEMP_INT = float(ENV.get("VC_TEMP_INT") or 5000)         # balance des blancs de la nef (dehors 7000 K) ; plus bas = plus bleu (5600 laissait la nef trop orangée)
 VITRAUX = float(ENV.get("VC_VITRAUX") or 2.2)
 ETIQUETTE = "LumiereInterieur"
 
@@ -394,6 +394,8 @@ def etape_placer(man):
     log("lampes :", lampes(man))
     try:
         import importlib
+        if str(RACINE / "unreal" / "scripts") not in sys.path:
+            sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import vitraux
         importlib.reload(vitraux)
         log("projecteurs de vitraux :", vitraux.lumieres(spawn))
