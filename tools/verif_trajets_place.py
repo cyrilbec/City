@@ -42,6 +42,7 @@ for sx in (-1, 1):
 net = foule.Pietons(vie)
 dedans = [k for k, e in enumerate(net.E) if e["type"] in ("allee", "grille")]
 pires, viol, points = {}, {}, 0
+chaleur = {}                                         # passages par case de 0,25 m (image de contrôle)
 for _ in range(N):
     k = rng.choice(dedans)
     t = rng.random()
@@ -58,6 +59,8 @@ for _ in range(N):
         dense += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
     for x, y in dense:
         points += 1
+        cle = (int(x // 0.25), int(y // 0.25))
+        chaleur[cle] = chaleur.get(cle, 0) + 1
         for nom, lst in OBST.items():
             for o in lst:
                 ox_, oy_, r = o[:3]
@@ -72,9 +75,41 @@ for _ in range(N):
                     pires[nom] = (round(m, 2), (round(x, 1), round(y, 1)))
                 if m < 0 and nom != "lampadaire":            # un lampadaire est un poteau mince : seul le demi-tour d'un passant (traversée de toute la largeur) peut le frôler
                     viol[nom] = viol.get(nom, 0) + 1
+def image(chemin, demi=30.0):
+    """Carte de la place : passages des trajets (clair = fréquenté), disques des obstacles ; centre de l'image = bassin de la fontaine."""
+    from PIL import Image, ImageDraw
+    fx, fy, fr = OBST["fontaine"][0]
+    ech = 14                                         # pixels par mètre
+    n = int(2 * demi * ech)
+    im = Image.new("RGB", (n, n), (24, 28, 24))
+    px = im.load()
+    mx = max(1, max(v for k, v in chaleur.items() if abs((k[0] + .5) * .25 - fx) < demi and abs((k[1] + .5) * .25 - fy) < demi))
+    for (i, j), v in chaleur.items():
+        x, y = (i + .5) * .25 - fx, (j + .5) * .25 - fy
+        if abs(x) < demi and abs(y) < demi:
+            a, b = int((x + demi) * ech), int((demi - y) * ech)
+            g = int(60 + 195 * min(1.0, (v / mx) ** 0.5))
+            for da in range(3):
+                for db in range(3):
+                    if 0 <= a + da < n and 0 <= b + db < n:
+                        px[a + da, b + db] = (g, g, int(g * .6))
+    d = ImageDraw.Draw(im)
+    for nom, lst in OBST.items():
+        for o in lst:
+            x, y = o[0] - fx, o[1] - fy
+            if abs(x) > demi or abs(y) > demi:
+                continue
+            r = o[2] if len(o) < 6 else 0.5
+            col = {"fontaine": (60, 160, 255), "statue et massif": (255, 90, 60)}.get(nom, (230, 230, 230))
+            a, b = (x + demi) * ech, (demi - y) * ech
+            d.ellipse([a - r * ech, b - r * ech, a + r * ech, b + r * ech], outline=col, width=2)
+    d.text((8, 6), "Trajets des passants sur la place Jackson (clair = passages ; bleu = bassin + marge 0,6 m ; rouge = statue et massif)", fill=(255, 255, 255))
+    im.save(chemin)
+
 res = {"trajets": N, "points_relevés": points, "marge_la_plus_faible_m (négatif = dans l'obstacle)": pires, "points_dans_un_obstacle": viol}
 print(json.dumps(res, ensure_ascii=False, indent=1))
 sortie = RACINE / "out" / "vieux_carre" / "unreal" / "captures"
 sortie.mkdir(parents=True, exist_ok=True)
 (sortie / "trajets_place.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+image(sortie / "trajets_place.png")
 sys.exit(1 if viol else 0)

@@ -1,7 +1,7 @@
 """Exporte les passants Rocketbox en FBX pour Unreal : personnages sur squelette commun, clips nommés, variantes.
 
 blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> [--perso Female_Adult_01,Male_Adult_02] [--variantes 3]
-        [--clips marche,assis] [--verifier]
+        [--clips marche,assis] [--verifier] [--coiffes]
 
 Écrit dans <dossier> :
   Personnages/<personnage>/SK_<personnage>_v<q>.fbx   maillage animable + squelette (v0, v1... : silhouette, visage, teint, accessoires)
@@ -9,6 +9,8 @@ blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> 
   Animations/<F ou M>/<clip>.fbx                      un clip par fichier, squelette seul : les 8 clips nommés (marche, flanerie, marche_lente, attente, discussion,
                                                       discussion_detendue, telephone, assis) puis tous les autres mouvements Rocketbox sous leur nom d'origine
   passants.json                                       squelettes, clips (durée, vitesse de marche...), personnages, variations de tenue et de teint
+  --coiffes : ne réécrit que les FBX des personnages dont la variante porte une coiffe (casquette, paille, feutre), sans toucher aux clips ni à
+              passants.json (après un changement de `people.HAT_DROP` ou de `people.hat`)
   verification.json                                   avec --verifier : réimport de chaque fichier dans Blender (os, clips, points)
 
 Les personnages d'un même sexe ont exactement le même squelette (80 os Biped + un os `root` à l'origine) : un squelette Unreal par sexe, et
@@ -31,7 +33,7 @@ import people  # noqa: E402
 
 def options():
     a = sys.argv[sys.argv.index("--") + 1:]
-    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False}
+    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False}
     i = 1
     while i < len(a):
         t = a[i]
@@ -44,6 +46,8 @@ def options():
         elif t == "--clips":
             o["clips"] = a[i + 1].split(",")
             i += 1
+        elif t == "--coiffes":
+            o["coiffes"] = True
         elif t == "--verifier":
             o["verifier"] = True
         i += 1
@@ -97,12 +101,14 @@ def export_anims(g, who, out, clips, tous, log):
     return info, nb
 
 
-def export_people(who, out, count, log):
+def export_people(who, out, count, log, seulement=None):
     import materials
     if not bpy.data.materials.get("clothc"):           # matières calculées nécessaires aux accessoires avant leur remplacement
         materials.make_all(False)
     res = []
     for key in P.variant_keys(who, count):
+        if seulement and not seulement(people.everything()[key][3] if key in people.everything() else ()):
+            continue
         q = int(key.split("_")[2]) if key.count("_") == 2 and key.split("_")[2].isdigit() else 0
         q = q if key.startswith("marche_") else 0
         v = P.build_variant(who, key, "export", out / "Personnages" / who)
@@ -148,6 +154,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     log = lambda *a: print("[passants]", *a, flush=True)
     who_all = o["perso"] or people.names(tous=True)
+    if o["coiffes"]:
+        coiffe = lambda acc: any(a in ("casquette", "paille", "feutre") for a in acc)
+        n = sum(len(export_people(who, out, o["variantes"], log, coiffe)) for who in who_all)
+        log(f"{n} fichiers de personnages à coiffe réécrits -> {out}")
+        return
     manifest = {"format": "passants/1", "unites": "FBX en centimètres (Blender en mètres, échelle FBX_SCALE_ALL), 30 images par seconde",
                 "orientation": "personnage face à -y dans Blender : même convention que Y inversé de la ville ; dans Unreal, tourner la maille de -90 degrés en lacet comme le mannequin du modèle Third Person",
                 "squelettes": {}, "clips": {}, "personnages": [], "variations": {}}

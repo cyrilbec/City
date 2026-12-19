@@ -39,6 +39,7 @@ FORCE = ENV.get("VC_FORCE") == "1"
 AGENTS = [e for e in (ENV.get("VC_AGENTS") or "").split(",") if e]     # n'agir que sur ces Blueprints de la sous-étape agents (ex. BP_Voiture) ; vide : tous
 FORCE_ANIM = FORCE or ENV.get("VC_FORCE_ANIM") == "1"          # ne refait que les animations
 LIMITE = int(ENV.get("VC_LIMITE") or 0)
+COIFFES = ENV.get("VC_COIFFES") in ("1", "F", "M")        # sous-étape assets : ne réimporter que les personnages à coiffe (F ou M : un seul sexe) ; chaque maillage est supprimé puis importé à neuf
 DENSITE = float(ENV.get("VC_DENSITE") or 0.3)
 VOITURES = float(ENV.get("VC_VOITURES") or 0.5)
 FIGURANTS = float(ENV.get("VC_FIGURANTS") or 1.0)
@@ -137,9 +138,12 @@ def importe_personnage(inv, p, premier):
     sexe, who, q = p["sexe"], p["personnage"], p["variante"]
     chemin = f"{P}/Personnages/{who}"
     nom = f"SKM_{who}_v{q}"
-    if EAL.does_asset_exist(f"{chemin}/{nom}") and not FORCE:
+    if EAL.does_asset_exist(f"{chemin}/{nom}") and not FORCE and not COIFFES:
         return unreal.load_asset(f"{chemin}/{nom}")
     sk = squelette(sexe)
+    if COIFFES and EAL.does_asset_exist(f"{chemin}/{nom}"):
+        # un réimport par-dessus l'ancien maillage donne des tailles fausses (x100 ou x0,01 selon la session) : suppression, puis import neuf
+        EAL.delete_asset(f"{chemin}/{nom}")
     ui = options_personnage(sk)
     t = tache(PASS / p["fichier"], chemin, nom, ui, unreal.FbxFactory())
     AT.import_asset_tasks([t])
@@ -241,7 +245,7 @@ def maitre_passant(nom, masque=False, uni=False):
     existe = EAL.does_asset_exist(f"{chemin}/{nom}")
     if existe:
         m = unreal.load_asset(f"{chemin}/{nom}")
-        if "V4" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
+        if "V5" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
             return m
         MEL.delete_all_material_expressions(m)
     else:
@@ -292,7 +296,7 @@ def maitre_passant(nom, masque=False, uni=False):
         lie(trois[2], "", abc, "B")
         return abc
     FL3, FL4, FL1 = unreal.CustomMaterialOutputType.CMOT_FLOAT3, unreal.CustomMaterialOutputType.CMOT_FLOAT4, unreal.CustomMaterialOutputType.CMOT_FLOAT1
-    sp("V4", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
+    sp("V5", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
     if uni:
         coul = vp("Couleur", (.5, .5, .5, 1), 0)
         L.connect_material_property(coul, "", unreal.MaterialProperty.MP_BASE_COLOR)
@@ -348,10 +352,10 @@ def maitre_passant(nom, masque=False, uni=False):
         sous = n(unreal.MaterialExpressionMultiply, -300, 100)
         lie(rgb, "", sous, "A")
         sous.set_editor_property("const_b", 1.0)
-        rouge = n(unreal.MaterialExpressionConstant3Vector, -450, 150, constant=unreal.LinearColor(1.0, 0.42, 0.30, 1.0))
+        rouge = n(unreal.MaterialExpressionConstant3Vector, -450, 150, constant=unreal.LinearColor(1.0, 0.55, 0.42, 1.0))
         lie(rouge, "", sous, "B")
         L.connect_material_property(sous, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
-        opa = n(unreal.MaterialExpressionMultiply, -300, 250, const_b=0.2)
+        opa = n(unreal.MaterialExpressionMultiply, -300, 250, const_b=0.12)
         lie(masque_comp(tenue, False, False, False, True, -450, 250), "", opa, "A")
         L.connect_material_property(opa, "", unreal.MaterialProperty.MP_OPACITY)
         L.connect_material_property(masque_comp(prop, True, False, False, False, -450, 400), "", unreal.MaterialProperty.MP_ROUGHNESS)
@@ -393,7 +397,10 @@ col = lerp(col, Bas * pli, saturate(fb));
 // peau : seule la peau orangée du corps ; tout le visage (sauf les yeux, sourcils et cils sombres)
 float m = (1.0 - smoothstep(0.095, 0.125, rouge)) * smoothstep(0.14, 0.3, sat) * smoothstep(-0.06, -0.03, rouge);
 float peau = saturate(max(m, Tete * smoothstep(0.02, 0.08, lum)));
-col = lerp(col, col * Teint, peau);
+float3 pe = col * Teint;
+float lp = dot(pe, float3(0.2126, 0.7152, 0.0722));
+pe = lerp(pe, float3(lp, lp, lp), 0.22);                               // peau moins orangée : la texture d'origine tire sur le rouge
+col = lerp(col, pe, peau);
 return float4(col, peau);
 """
 HLSL_VOILE = """
@@ -407,10 +414,10 @@ float lum = dot(Col.rgb, float3(0.2126, 0.7152, 0.0722));
 float tissu = 1.0 - peau;
 float h = WP.z - OP.z;                                                  // hauteur au-dessus de la plante des pieds, en cm
 float chaus = (1.0 - smoothstep(5.0, 9.0, h)) * tissu;
-float rp = 0.58 - 0.12 * saturate((lum - 0.4) * 2.5);                   // peau : un peu plus lustrée là où elle est claire (front, nez)
+float rp = 0.64 - 0.12 * saturate((lum - 0.4) * 2.5);                   // peau : un peu plus lustrée là où elle est claire (front, nez)
 float rug = lerp(0.9, rp, peau);
 rug = lerp(rug, 0.4, chaus);
-float spec = lerp(0.3, 0.38, peau);
+float spec = lerp(0.3, 0.33, peau);
 spec = lerp(spec, 0.5, chaus);
 return float4(rug, spec, chaus, 0.0);
 """
@@ -493,6 +500,9 @@ def etape_assets():
             m.set_editor_property("used_with_skeletal_mesh", True)
             EAL.save_loaded_asset(m)
     liste = inv["personnages"][:LIMITE] if LIMITE else inv["personnages"]
+    if COIFFES:                                            # seules les variantes à coiffe sont réimportées (après people.HAT_DROP ; export_passants.py --coiffes)
+        liste = [p for p in liste if any(a in ("casquette", "paille", "feutre") for a in p["accessoires"]) and ENV.get("VC_COIFFES") in ("1", p["sexe"])]
+        log("coiffes : réimport de", len(liste), "personnages")
     for sexe in ("F", "M"):                                # d'abord un personnage de chaque sexe : il crée le squelette
         ref = inv["squelettes"][sexe]["reference"]
         p0 = next(p for p in inv["personnages"] if p["personnage"] == ref and p["variante"] == 0)
@@ -524,22 +534,22 @@ def etape_assets():
 # `fabrique_anim` duplique un clip (la marche, un repos...), y recopie à l'identique la pose d'un bras prise dans un autre clip à un instant donné
 # (`copies`), puis ajoute des rotations (`mods`) exprimées dans le repère du personnage (composant) : x vers sa gauche, y vers l'avant, z vers le haut ;
 # angle = deg + amp x sin(2 pi (t / per + ph)). Chaque rotation tourne l'os et tout ce qu'il porte autour de l'origine de l'os.
-PARENT = {"Bip01 Pelvis": "root", "Bip01 Spine": "Bip01 Pelvis", "Bip01 Spine1": "Bip01 Spine", "Bip01 Spine2": "Bip01 Spine1", "Bip01 Neck": "Bip01 Spine2",
-          "Bip01 Head": "Bip01 Neck"}
+PARENT = {"Bip01-Pelvis": "root", "Bip01-Spine": "Bip01-Pelvis", "Bip01-Spine1": "Bip01-Spine", "Bip01-Spine2": "Bip01-Spine1", "Bip01-Neck": "Bip01-Spine2",
+          "Bip01-Head": "Bip01-Neck"}
 for _c in "RL":
-    PARENT.update({f"Bip01 {_c} Clavicle": "Bip01 Neck", f"Bip01 {_c} UpperArm": f"Bip01 {_c} Clavicle", f"Bip01 {_c} Forearm": f"Bip01 {_c} UpperArm",
-                   f"Bip01 {_c} Hand": f"Bip01 {_c} Forearm"})
+    PARENT.update({f"Bip01-{_c}-Clavicle": "Bip01-Neck", f"Bip01-{_c}-UpperArm": f"Bip01-{_c}-Clavicle", f"Bip01-{_c}-Forearm": f"Bip01-{_c}-UpperArm",
+                   f"Bip01-{_c}-Hand": f"Bip01-{_c}-Forearm"})
     for _k in range(5):
-        PARENT[f"Bip01 {_c} Finger{_k}"] = f"Bip01 {_c} Hand"
-        PARENT[f"Bip01 {_c} Finger{_k}1"] = f"Bip01 {_c} Finger{_k}"
-        PARENT[f"Bip01 {_c} Finger{_k}2"] = f"Bip01 {_c} Finger{_k}1"
+        PARENT[f"Bip01-{_c}-Finger{_k}"] = f"Bip01-{_c}-Hand"
+        PARENT[f"Bip01-{_c}-Finger{_k}1"] = f"Bip01-{_c}-Finger{_k}"
+        PARENT[f"Bip01-{_c}-Finger{_k}2"] = f"Bip01-{_c}-Finger{_k}1"
 
 
 def bras(cote, doigts=True):
     """Os du bras d'un côté (R ou L), de l'épaule aux doigts."""
-    os_ = [f"Bip01 {cote} {x}" for x in ("Clavicle", "UpperArm", "Forearm", "Hand")]
+    os_ = [f"Bip01-{cote}-{x}" for x in ("Clavicle", "UpperArm", "Forearm", "Hand")]
     if doigts:
-        os_ += [f"Bip01 {cote} Finger{k}{j}" for k in range(5) for j in ("", "1", "2")]
+        os_ += [f"Bip01-{cote}-Finger{k}{j}" for k in range(5) for j in ("", "1", "2")]
     return os_
 
 
@@ -561,7 +571,7 @@ def qaxe(axe, deg):
 
 
 # Clips masculins dont le bras actif est le gauche (les pistes du bras droit n'existent pas) : on y copie le bras gauche.
-COTE_SOURCE = {("M", "cell_phone_talk_01"): "L", ("M", "drink_drinking"): "L"}
+COTE_SOURCE = {}
 
 
 def main_de(sexe, clip):
@@ -600,7 +610,7 @@ def fabrique_anim(sexe, nom, base, copies=(), mods=(), nom_complet=None):
             continue
         t_src = min(t_src, sa.get_editor_property("sequence_length"))
         if main_de(sexe, clip) == "L":                          # bras gauche actif dans ce clip : on copie l'os homologue gauche
-            liste = [o.replace("Bip01 R ", "Bip01 L ") for o in liste]
+            liste = [o.replace("Bip01-R-", "Bip01-L-") for o in liste]
         for os_ in liste:
             t = AL.get_bone_pose_for_time(sa, os_, t_src, False)
             loc[os_] = [(t.translation, (t.rotation.x, t.rotation.y, t.rotation.z, t.rotation.w), t.scale3d)] * n
@@ -639,11 +649,19 @@ MARCHES = ("marche", "flanerie", "marche_lente", "walk_neutral_02", "walk_cool_0
 POSE_TEL = ("cell_phone_talk_01", 6.0, "R")
 POSE_SAC = ("hold_bag_idle_01", 6.0, "R")
 # instruments et peintre : bras et rotations tirés à l'essai (voir foule_poses.py) ; chaque entrée : base, copies, mods
+def _bras_flechis(fa, ua, **k):
+    """Les deux avant-bras fléchis de `fa` degrés vers l'avant, les bras de `ua` (axe x du personnage : sa gauche), avec une oscillation `amp` / `per` s'il y en a."""
+    amp, per = k.get("amp", 0.0), k.get("per", 1.0)
+    return [{"os": f"Bip01-{c}-Forearm", "axe": (1, 0, 0), "deg": fa, "amp": amp, "per": per, "ph": ph} for c, ph in (("R", 0.0), ("L", 0.5))] + \
+           [{"os": f"Bip01-{c}-UpperArm", "axe": (1, 0, 0), "deg": ua} for c in "RL"]
+
+
 POSES_JEU = {
-    "peint": ("idle_neutral_01", [], []),
+    "peint": ("idle_neutral_01", [], [{"os": "Bip01-L-Forearm", "axe": (1, 0, 0), "deg": 80.0}, {"os": "Bip01-L-UpperArm", "axe": (1, 0, 0), "deg": 10.0},
+                                       {"os": "Bip01-R-Forearm", "axe": (1, 0, 0), "deg": 75.0, "amp": 10.0, "per": 1.6}, {"os": "Bip01-R-UpperArm", "axe": (1, 0, 0), "deg": 35.0}]),
     "joue_cuivre": ("idle_neutral_01", [("drink_drinking", 4.0, bras("R"))], []),
-    "joue_tambour": ("idle_neutral_01", [], []),
-    "joue_guitare": ("idle_neutral_01", [], []),
+    "joue_tambour": ("idle_neutral_01", [], _bras_flechis(60.0, 30.0, amp=14.0, per=0.5)),
+    "joue_guitare": ("idle_neutral_01", [], _bras_flechis(60.0, 15.0, amp=8.0, per=0.7)),
     "chante": ("gestic_talk_relaxed_02", [("drink_drinking", 4.0, bras("R"))], []),
 }
 
@@ -672,9 +690,18 @@ FORCE_ACC = FORCE or ENV.get("VC_FORCE_ACC") == "1"
 # Où chaque accessoire est attaché : os, décalage (cm, dans le repère de l'os), rotation (tangage, lacet, roulis en degrés), échelle.
 # L'os `root` porte l'échelle 100 : `attache` remet l'échelle du monde à 1 (l'échelle relative vaut donc 0,01).
 ACC = {
-    "sac_kraft": ("Bip01 R Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0),
-    "trompette": ("Bip01 R Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0),
+    # tirés à l'essai dans le banc de poses (foule_poses.py) : (os, décalage cm, (tangage, lacet, roulis) en degrés, échelle)
+    "sac_kraft": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (90.0, 0.0, 0.0), 1.0),            # le sac pend de la main, anses en haut
+    "trompette": ("Bip01-R-Hand", (0.0, 0.0, -12.0), (0.0, 0.0, -90.0), 1.0),         # bec près de la bouche, pavillon vers l'avant
+    "saxophone": ("Bip01-Spine1", (10.0, -22.0, 0.0), (-90.0, 0.0, 0.0), 1.0),        # en bandoulière : le bec monte à la bouche, le pavillon pend devant le ventre
+    "tambour": ("Bip01-Spine1", (-8.0, -28.0, 0.0), (90.0, 0.0, 0.0), 1.0),           # caisse claire portée à plat devant le ventre
+    "guitare": ("Bip01-Spine1", (8.0, -18.0, 10.0), (0.0, -90.0, 90.0), 1.0),         # caisse à droite du corps, manche vers la gauche, table vers l'avant
+    "micro": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0), 1.0),
+    "palette": ("Bip01-L-Hand", (0.0, 0.0, 0.0), (0.0, 90.0, 0.0), 1.0),
+    "pinceau": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 90.0), 1.0),
 }
+for _s in ("sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile"):
+    ACC[_s] = ACC["sac_kraft"]
 
 
 def maitre_accessoire():
@@ -756,7 +783,7 @@ def etape_accessoires():
 
 def attache(a, nom, os_=None, loc=None, rot=None, ech=None, etiquette=None, dossier="Foule/Accessoires", comp=None):
     """Un accessoire (acteur de maillage statique) attaché à un os du composant Mesh de l'acteur `a` (ou du composant `comp`). Valeurs par défaut : table ACC."""
-    d_os, d_loc, d_rot, d_ech = ACC.get(nom, ("Bip01 R Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0))
+    d_os, d_loc, d_rot, d_ech = ACC.get(nom, ("Bip01-R-Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0))
     os_, loc, rot, ech = os_ or d_os, loc or d_loc, rot or d_rot, ech or d_ech
     m = comp or composant(a, "Mesh")
     sm = charge(f"{P}/Accessoires/SM_{nom}")
@@ -1104,6 +1131,45 @@ def etat(bp):
         return "?"
 
 
+def graphe_teinte(bp):
+    """BeginPlay : écrit dans les données primitives du maillage (indices 0 à 8 : haut, bas, teint) les neuf valeurs enregistrées dans les variables de l'acteur
+    (HautR... TeintB, posées par `habille`). Un acteur chargé depuis le niveau reçoit un rendu aux données vides (peau, haut et bas tout noirs) et seule une
+    écriture à l'exécution les lui donne ; elle doit porter sur chaque indice lu (écrire l'indice 9 ne change rien : essayé) et changer la valeur du composant,
+    qui reste donc vide dans le niveau (la propriété `custom_primitive_data` n'est plus écrite)."""
+    G = Graphe(bp)
+    ev = G.n("entry self.ReceiveBeginPlay")
+    m = G.n("self.Mesh", 300)
+    dernier = ev
+    for i, nom in enumerate(CPD):
+        v = G.n(f"self.{nom}", 300 + 120 * i)
+        st = G.n("PrimitiveComponent.SetCustomPrimitiveDataFloat", 300)
+        G.lie(m, "Mesh", st, "self")
+        G.val(st, "DataIndex", i)
+        G.lie(v, nom, st, "Value")
+        G.exec(dernier, st)
+        dernier = st
+    # animation : `AnimationData` du composant ne s'enregistre pas avec l'acteur (relu à None au chargement), les variables Anim et AnimPos, si
+    an, ps = G.n("self.Anim", 300 + 120 * len(CPD)), G.n("self.AnimPos", 300 + 120 * len(CPD))
+    ov = G.n("SkeletalMeshComponent.PlayAnimation", 300)
+    G.lie(m, "Mesh", ov, "self")
+    G.lie(an, "Anim", ov, "NewAnimToPlay")
+    G.val(ov, "bLooping", "true")
+    G.exec(dernier, ov)
+    sp = G.n("SkeletalMeshComponent.SetPosition", 300)
+    G.lie(m, "Mesh", sp, "self")
+    G.lie(ps, "AnimPos", sp, "InPos")
+    G.exec(ov, sp)
+
+
+def variable_anim(bp):
+    """Variable `Anim` (référence à une animation) : l'animation de l'acteur, lue par le BeginPlay."""
+    t = L.get_object_reference_type(unreal.AnimationAsset)
+    if not L.add_member_variable(bp, "Anim", t):
+        log("variable non créée : Anim")
+    L.set_blueprint_variable_instance_editable(bp, "Anim", True)
+    variable(bp, "AnimPos")
+
+
 def etape_agents():
     """BP_Passant (mannequin animé qui suit un chemin), BP_Voiture (idem, s'arrête aux carrefours), BP_Figurant (immobile)."""
     MOV = unreal.ComponentMobility.MOVABLE
@@ -1122,6 +1188,10 @@ def etape_agents():
         for v in ("Dist", "Vitesse"):
             variable(bp, v)
         graphe_suiveur(bp, False, 90.0, 90.0)
+        for v in CPD:
+            variable(bp, v)
+        variable_anim(bp)
+        graphe_teinte(bp)
         L.compile_blueprint(bp)
         EAL.save_loaded_asset(bp)
         log("BP_Passant :", etat(bp))
@@ -1151,6 +1221,10 @@ def etape_agents():
                 ("Capsule", unreal.CapsuleComponent, None, {"relative_location": unreal.Vector(0, 0, 90), "capsule_half_height": 90.0,
                                                             "capsule_radius": 28.0, "hidden_in_game": True, "_profil": "Pawn"})]
         ajoute_composants(bp, defs)
+        for v in CPD:
+            variable(bp, v)
+        variable_anim(bp)
+        graphe_teinte(bp)
         L.compile_blueprint(bp)
         EAL.save_loaded_asset(bp)
         log("BP_Figurant :", etat(bp))
@@ -1497,6 +1571,7 @@ def composant(a, nom):
 
 
 PALETTE = {}
+NOIR_MIN = 0.03                                  # plancher linéaire des couleurs de tenue (sRGB environ 0,19)
 RNG_T = random.Random(GRAINE + 11)              # tirage des couleurs de tenue : à part, pour ne pas modifier le placement des personnes
 
 
@@ -1514,6 +1589,7 @@ def couleurs_tenue(p):
         haut = bas = (1.0, 1.0, 1.0)
     else:
         haut, bas = lin_hex(RNG_T.choice(PALETTE["haut"])), lin_hex(RNG_T.choice(PALETTE["bas"]))
+        haut, bas = tuple(max(c, NOIR_MIN) for c in haut), tuple(max(c, NOIR_MIN) for c in bas)       # un noir franc se voit comme un trou : charbon
     return haut + bas + tuple(p["teint"])
 
 
@@ -1525,9 +1601,17 @@ def habille(a, p, clip, rng, sexe, vitesse=None):
     m.set_skeletal_mesh_asset(mesh)
     e = p["echelle"]
     m.set_relative_scale3d(unreal.Vector(e, e, e))
-    for i, v in enumerate(couleurs_tenue(p)):
-        m.set_custom_primitive_data_float(i, float(v))
-    m.override_animation_data(anim, True, True, rng.uniform(0.0, anim.get_editor_property("sequence_length")), 1.0)
+    # Couleurs de la tenue et du teint : variables de l'acteur (HautR... TeintB), recopiées dans les données primitives par le BeginPlay du Blueprint (graphe_teinte).
+    # (Ni `set_custom_primitive_data_float` ni la propriété `custom_primitive_data` du composant ne suffisent : le rendu d'un acteur chargé depuis le niveau part
+    # avec des données vides, et une valeur identique à celle du composant n'est pas retransmise.)
+    for nom_c, v in zip(CPD, couleurs_tenue(p)):
+        a.set_editor_property(nom_c, float(v))
+    # L'animation : `override_animation_data` (état de la session) et la structure `animation_data` écrite par la propriété ne s'enregistrent pas avec l'acteur ;
+    # les variables Anim et AnimPos, si : le BeginPlay du Blueprint les applique (graphe_teinte).
+    pos = rng.uniform(0.0, anim.get_editor_property("sequence_length"))
+    m.override_animation_data(anim, True, True, pos, 1.0)
+    a.set_editor_property("Anim", anim)
+    a.set_editor_property("AnimPos", float(pos))
 
 
 def supprime_ancien():
@@ -1730,7 +1814,7 @@ def etape_placer():
             anim = "idle_neutral_01"
         a = fige(mu["x"], mu["y"], mu["z"], mu["cap"], p_, sx, anim, nom=f"Musicien_{style}")
         if sacs_ok and a is not None:
-            attache(a, rng_a.choice(objets), os_=f"Bip01 {main_de(sx, 'drink_drinking') if anim in ('joue_cuivre', 'chante') else 'R'} Hand", etiquette=f"Instrument_{k}")
+            attache(a, rng_a.choice(objets), etiquette=f"Instrument_{k}")
         compte["musiciens"] += 1
         if a is not None and sum(1 for t_ in temoins if t_["cas"] == "musicien" and t_["style"] == style) < 1:
             temoins.append({"cas": "musicien", "style": style, "x": mu["x"], "y": mu["y"], "z": mu["z"], "cap": mu["cap"], "nom": a.get_actor_label(), "sexe": sx})
@@ -1746,8 +1830,8 @@ def etape_placer():
         anim = "peint" if EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_peint") else "idle_neutral_01"
         a = fige(px, py, v["z"], v["cap"] + 12.0, p_, sx, anim, nom="Peintre")
         if sacs_ok and a is not None:
-            attache(a, "palette", os_="Bip01 L Hand", etiquette=f"Palette_{k}")
-            attache(a, "pinceau", os_="Bip01 R Hand", etiquette=f"Pinceau_{k}")
+            attache(a, "palette", etiquette=f"Palette_{k}")
+            attache(a, "pinceau", etiquette=f"Pinceau_{k}")
         compte["peintres"] += 1
         if a is not None and sum(1 for t_ in temoins if t_["cas"] == "peintre") < 2:
             temoins.append({"cas": "peintre", "x": px, "y": py, "z": v["z"], "cap": v["cap"] + 12.0, "nom": a.get_actor_label(), "sexe": sx})

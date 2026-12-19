@@ -458,6 +458,11 @@ def bag(rng):
     return b
 
 
+# Hauteur de la base de la calotte sous le sommet de la tête (m). Une casquette repose sur le front : bord juste au-dessus des sourcils
+# (les yeux sont à environ 0,12 m sous le sommet), visière comprise ; un feutre ou une paille, au bord plus large, s'enfonce un peu plus.
+HAT_DROP = {"casquette": .074, "paille": .088, "feutre": .088}
+
+
 def dress(key, acc, arm, fine, shift, hands):
     """Crée les accessoires d'une pose, placés d'après les os de la tête, du dos et de la main."""
     rng, W, out = random.Random(key), arm.matrix_world, []
@@ -480,7 +485,7 @@ def dress(key, acc, arm, fine, shift, hands):
         out.append(ob)
     for k in acc:
         if k in ("casquette", "paille", "feutre"):
-            c = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, top - .128))
+            c = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, top - HAT_DROP[k]))
             add(hat(k, rng, (hi[0] - lo[0]) / 2 + .008, (hi[1] - lo[1]) / 2 + .008), follow(bone("Head")) @ Matrix.Translation(c) @ Matrix.Rotation(math.radians(-6), 4, "X"), k)
         elif k == "lunettes" and all(eyes):
             e = [W @ q.bone.matrix_local.translation for q in eyes]

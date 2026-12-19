@@ -75,6 +75,13 @@ def monte():
             if s:
                 CREES.append(s)
                 log(it.get("perso"), ac["nom"], "échelle monde", s.static_mesh_component.get_world_scale(), "relative", s.static_mesh_component.relative_scale3d, "pos", s.static_mesh_component.get_world_location(), "main", c.get_socket_location(ac.get("os") or "Bip01 R Hand"))
+    if SPEC.get("diag"):
+        c0 = CREES[0].skeletal_mesh_component
+        noms = [str(c0.get_bone_name(i)) for i in range(c0.get_num_bones())]
+        log("DIAG os :", len(noms), noms[:6], [n for n in noms if "Hand" in n])
+        log("DIAG sockets :", [str(x) for x in c0.get_all_socket_names()][:10])
+        for nm in ("Bip01 R Hand", "Bip01_R_Hand", "Bip01 R Forearm"):
+            log("DIAG", nm, "existe :", c0.does_socket_exist(nm), "os index :", c0.get_bone_index(nm), "pos :", c0.get_socket_location(nm), "origine :", c0.get_world_location())
     log("monté :", len(items), "personnages")
     return x0, ecart
 
