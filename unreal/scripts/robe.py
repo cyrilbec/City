@@ -1,8 +1,8 @@
-"""Robe de Camille (chantier 6) : robe classique modélisée par script (`blender/robe_camille.py`), simulée en Chaos Cloth (jupe), qui suit le corps du MetaHuman.
+"""Tenue de Camille (chantier 6) : ensemble deux pièces (bustier et boléro de dentelle turquoise, longue jupe de mousseline, sandales) modélisé par script (`blender/robe_camille.py`), jupe simulée en Chaos Cloth, qui suit le corps du MetaHuman.
 
 Le Core Data n'a pas de robe : on la fabrique. Chaîne :
   1. `exporter`  : exporte le corps de Camille (maillage squelettique du MetaHuman assemblé) en FBX dans `out/camille/` (mesure pour Blender) ;
-  2. Blender (hors Unreal) : `blender.exe -b -P blender/robe_camille.py` ajuste la robe sur ce corps -> `out/camille/robe.fbx` (corsage et manches suivent le corps, jupe libre) ;
+  2. Blender (hors Unreal) : `blender.exe -b -P blender/robe_camille.py` ajuste la robe sur ce corps -> `out/camille/dentelle.fbx` (bustier + boléro), `jupe.fbx` (mousseline + doublure), `sandales.fbx` ;
   3. `importer`  : importe la robe et les chaussures, crée l'asset de tissu Chaos (`/Game/Camille/CA_Robe`) : graphe Dataflow, poids de distance maximale de la jupe, collisions ;
   4. `brancher`  : composant `Robe` (ChaosClothComponent) sur le promeneur, qui suit le corps de Camille (pose maître) ; `VC_ROBE_RETIRER=1` l'enlève.
 
@@ -118,9 +118,10 @@ def importe_fbx(fichier, dossier, nom):
 
 def fabrique():
     EAL.make_directory(f"{DOSSIER}/Robe")
-    robe = importe_fbx(SORTIE / "robe.fbx", f"{DOSSIER}/Robe", "SM_Robe")
-    chaus = importe_fbx(SORTIE / "chaussures.fbx", f"{DOSSIER}/Robe", "SM_Chaussures")
-    for o in (robe, chaus):
+    pieces = []
+    for fbx, nom in (("jupe.fbx", "SM_Robe"), ("dentelle.fbx", "SM_Dentelle"), ("sandale_g.fbx", "SM_SandaleG"), ("sandale_d.fbx", "SM_SandaleD")):
+        pieces.append(importe_fbx(SORTIE / fbx, f"{DOSSIER}/Robe", nom))
+    for o in pieces:
         if o is not None:
             b = o.get_bounds()
             log("limites", o.get_name(), "centre", b.origin, "demi-taille", b.box_extent, "sections", o.get_num_sections(0) if hasattr(o, "get_num_sections") else "?")
@@ -225,9 +226,12 @@ def sonde_maillage():
 
 
 SM_ROBE = f"{DOSSIER}/Robe/SM_Robe.SM_Robe"
-SM_CHAUSS = f"{DOSSIER}/Robe/SM_Chaussures.SM_Chaussures"
+SM_CHAUSS = f"{DOSSIER}/Robe/SM_SandaleG.SM_SandaleG"
+SM_CHAUSS_D = f"{DOSSIER}/Robe/SM_SandaleD.SM_SandaleD"
+SM_DENTELLE = f"{DOSSIER}/Robe/SM_Dentelle.SM_Dentelle"
 CORPS_REF = CORPS + ".SKM_MHC_Camille_BodyMesh"
-PHYS = ENV.get("VC_ROBE_PHYS") or "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.PA_UEFN_Mannequin"
+PHYS_CAMILLE = f"{DOSSIER}/PA_Camille.PA_Camille"
+PHYS = ENV.get("VC_ROBE_PHYS") or (PHYS_CAMILLE if EAL.does_asset_exist(f"{DOSSIER}/PA_Camille") else "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.PA_UEFN_Mannequin")
 
 
 def cree_graphe_vide(nom, modele="/ChaosClothAsset/DF_StaticMeshClothTemplate.DF_StaticMeshClothTemplate"):
@@ -256,34 +260,71 @@ def delie(base, de, pin_de, vers, pin_vers):
     log("délie", de, pin_de, "->", vers, pin_vers, ok, str(v)[:150] if not ok else "")
 
 
-def construit_robe(nom="CA_Robe", sm_chemin=None, tout_fixe=False):
+def construit_robe(nom="CA_Robe", sm_chemin=None, tout_fixe=False, mousseline=False):
     sm_chemin = sm_chemin or SM_ROBE
     ca = cree_graphe_vide(nom)
     g = graphe(ca)
     base = g.get_path_name()
     sm = unreal.load_asset(sm_chemin)
     pts = positions_maillage(sm)
-    zt = float(ENV.get("VC_ROBE_TAILLE") or 108.0)
+    try:
+        zt = float(json.loads((SORTIE / "robe_infos.json").read_text(encoding="utf-8"))["taille_z_cm"])
+    except Exception:
+        zt = float(ENV.get("VC_ROBE_TAILLE") or 108.0)
     fixes = [i for i, p in enumerate(pts) if tout_fixe or p.z >= zt - 0.6]
-    log("sommets cinématiques (corsage, manches, anneau de taille) :", len(fixes), "sur", len(pts))
+    doublure = []
+    if mousseline and sm.get_static_mesh_description(0).get_polygon_group_count() > 1:   # sommets de la doublure (section 1), hors anneau de taille
+        d = sm.get_static_mesh_description(0)
+        fix = set(fixes)
+        vs = set()
+        for pg in d.get_polygon_group_polygons(unreal.PolygonGroupID(1)) if hasattr(unreal, "PolygonGroupID") else []:
+            for v in d.get_polygon_vertices(pg):
+                vs.add(int(v.id_value) if hasattr(v, "id_value") else int(v))
+        doublure = sorted(vs - fix)
+        log("sommets de la doublure :", len(doublure))
+    log("sommets cinématiques (corsage, manches, anneau de taille) :", len(fixes), "sur", len(pts), "; physique :", PHYS)
     maj(base, "StaticMesh_SIM", {"StaticMesh": sm_chemin})
     maj(base, "StaticMesh_Render", {"StaticMesh": sm_chemin})
     maj(base, "TransferSkinWeights", {"SkeletalMesh": CORPS_REF})
     maj(base, "SetPhysicsAsset", {"PhysicsAsset": PHYS})
+    if mousseline:                                          # tissu très léger : peu rigide, peu lourd, prend l'air
+        maj(base, "SimulationBendingConfig", {"BendingStiffness": {"Low": 0.04, "High": 0.04}, "BucklingStiffness": {"Low": 0.3, "High": 0.3}})
+        maj(base, "SimulationMassConfig", {"DensityWeighted": {"Low": 0.07, "High": 0.07}})
+        maj(base, "SimulationAerodynamicsConfig", {"Drag": {"Low": float(ENV.get("VC_ROBE_TRAINEE") or 0.35)}, "Lift": {"Low": float(ENV.get("VC_ROBE_PORTANCE") or 0.15)}})
+        maj(base, "SimulationDampingConfig", {"DampingCoefficientWeighted": {"Low": 0.03, "High": 0.03}})
+        maj(base, "SimulationCollisionConfig", {"CollisionThicknessImported": {"ImportedValue": float(ENV.get("VC_ROBE_EPAISSEUR") or 3.0)}, "bUseCCD": True})
+        maj(base, "SimulationSolverConfig LOD0", {"NumIterations": int(ENV.get("VC_ROBE_ITER") or 3), "NumSubstepsImported": {"ImportedValue": int(ENV.get("VC_ROBE_SOUSPAS") or 2)}})
     ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Cinematique", JsonParams=json.dumps({"OutputName": {"StringValue": "Cinematique"}, "Group": {"Name": "SimVertices3D"}, "Indices": fixes}), X=700, Y=700)
     log("AddNode Cinematique :", ok, str(v)[:200])
-    ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionToWeightMapNode", NodeName="CarteDistance", JsonParams=json.dumps({"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.0}), X=1000, Y=700)
+    carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.0}
+    derniere = "Cinematique"
+    if mousseline and doublure:                             # la doublure ne s'écarte que de 12 cm du corps ; la taille est cinématique (InKinematic) ; le voile est libre
+        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Doublure", JsonParams=json.dumps({"OutputName": {"StringValue": "Doublure"}, "Group": {"Name": "SimVertices3D"}, "Indices": doublure}), X=850, Y=700)
+        log("AddNode Doublure :", ok, str(v)[:200])
+        carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.12}
+        derniere = "Doublure"
+    ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionToWeightMapNode", NodeName="CarteDistance", JsonParams=json.dumps(carte), X=1000, Y=700)
     log("AddNode CarteDistance :", ok, str(v)[:200])
     delie(base, "TransferSkinWeights", "Collection", "WeightMap_MaxDistance", "Collection")
     delie(base, "WeightMap_MaxDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
     delie(base, "WeightMap_MaxDistance", "OutputName.StringValue", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
     relie(base, "TransferSkinWeights", "Collection", "Cinematique", "Collection")
-    relie(base, "Cinematique", "Collection", "CarteDistance", "Collection")
-    relie(base, "Cinematique", "OutputName.StringValue", "CarteDistance", "SelectionName")
+    if mousseline and doublure:
+        relie(base, "Cinematique", "Collection", "Doublure", "Collection")
+    if mousseline:
+        relie(base, "Cinematique", "OutputName.StringValue", "SimulationMaxDistanceConfig", "InKinematic.StringValue")
+    relie(base, derniere, "Collection", "CarteDistance", "Collection")
+    relie(base, derniere, "OutputName.StringValue", "CarteDistance", "SelectionName")
     relie(base, "CarteDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
     relie(base, "CarteDistance", "WeightMapName", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
     EAL.save_asset(f"{DOSSIER}/{nom}")
     ca = unreal.load_asset(f"{DOSSIER}/{nom}")
+    try:
+        r = unreal.DataflowBlueprintLibrary.regenerate_asset_from_dataflow(ca)
+        log("regenerate_asset_from_dataflow", nom, "->", r)
+    except Exception as e:
+        log("regenerate_asset_from_dataflow a échoué :", str(e)[:300])
+    EAL.save_asset(f"{DOSSIER}/{nom}")
     log("méthodes utiles de l'asset :", [k for k in dir(ca) if re.search("build|bake|dataflow|material|lod|mesh|skeleton|physics", k, re.I)])
     ok, v = dsl(DF, "GetGraphStructure", Graph=base)
     (SORTIE / f"graphe_{nom}_apres.json").write_text(v if isinstance(v, str) else json.dumps(v), encoding="utf-8")
@@ -313,6 +354,7 @@ def cree_materiau(nom, couleur, rugosite, tissu=False):
             mel.connect_material_property(cl, "", unreal.MaterialProperty.MP_CUSTOM_DATA0)
         except Exception as e:
             log("modèle de nuance tissu non réglé :", str(e)[:120])
+    usages(m)
     mel.recompile_material(m)
     EAL.save_loaded_asset(m)
     return m
@@ -325,19 +367,151 @@ def lin(r, g, b):
     return (c(r), c(g), c(b))
 
 
+def noeud(m, cls, x, y, **props):
+    n = unreal.MaterialEditingLibrary.create_material_expression(m, cls, x, y)
+    for k, v in props.items():
+        n.set_editor_property(k, v)
+    return n
+
+
+def lie(a, sortie, b, entree):
+    unreal.MaterialEditingLibrary.connect_material_expressions(a, sortie, b, entree)
+
+
+def motif_dentelle(m, K=14.0):
+    """Masque de dentelle guipure : fleurs à pétales reliées par un filet en croix, petites fleurs aux coins des mailles. UV en mètres : une maille fait 1/K m (7 cm).
+    Bords doux (gain 24) pour limiter le scintillement ; la maquette du motif est calculée hors Unreal (blender/robe_camille.py ne s'en sert pas)."""
+    E = unreal
+    X = {"x": 0}
+
+    def N(cls, *ins, noms=("A", "B"), **props):
+        X["x"] += 1
+        n = noeud(m, cls, -1800 + 120 * (X["x"] % 14), -600 + 90 * (X["x"] // 14), **props)
+        for i, e in enumerate(ins):
+            lie(e, "", n, noms[i] if len(ins) > 1 or noms[0] != "A" else "")
+        return n
+
+    def un(cls, e, **p):            # nœud à une seule entrée (entrée sans nom)
+        n = noeud(m, cls, -1800 + 120 * (X["x"] % 14), -600 + 90 * (X["x"] // 14), **p)
+        X["x"] += 1
+        lie(e, "", n, "")
+        return n
+
+    def bi(cls, a_, b_, **p):       # deux entrées A et B
+        n = noeud(m, cls, -1800 + 120 * (X["x"] % 14), -600 + 90 * (X["x"] // 14), **p)
+        X["x"] += 1
+        lie(a_, "", n, "A"); lie(b_, "", n, "B")
+        return n
+
+    def mul(a_, c):
+        n = noeud(m, E.MaterialExpressionMultiply, -1800 + 120 * (X["x"] % 14), -600 + 90 * (X["x"] // 14), const_b=c)
+        X["x"] += 1
+        lie(a_, "", n, "A")
+        return n
+
+    def add(a_, c):
+        n = noeud(m, E.MaterialExpressionAdd, -1800 + 120 * (X["x"] % 14), -600 + 90 * (X["x"] // 14), const_b=c)
+        X["x"] += 1
+        lie(a_, "", n, "A")
+        return n
+
+    def sat(a_):
+        return un(E.MaterialExpressionSaturate, a_)
+
+    def flocon(x, y, R, A, n_p, trou):
+        """Fleur à n_p pétales, rayon moyen R, centre ajouré."""
+        r = un(E.MaterialExpressionSquareRoot, bi(E.MaterialExpressionAdd, bi(E.MaterialExpressionMultiply, x, x), bi(E.MaterialExpressionMultiply, y, y)))
+        th = noeud(m, E.MaterialExpressionArctangent2, -1000, -700 + 90 * X["x"] % 600)
+        X["x"] += 1
+        lie(y, "", th, "Y"); lie(x, "", th, "X")
+        pet = add(mul(un(E.MaterialExpressionCosine, mul(th, float(n_p)), period=6.283185), A), R)                # R + A cos(n theta)
+        plein = sat(mul(bi(E.MaterialExpressionSubtract, pet, r), 24.0))
+        centre = sat(mul(add(mul(r, -1.0), trou), 24.0))                                                     # 1 dans le trou central
+        return bi(E.MaterialExpressionMultiply, plein, un(E.MaterialExpressionOneMinus, centre))
+
+    tc = noeud(m, E.MaterialExpressionTextureCoordinate, -2000, 0)
+    u = noeud(m, E.MaterialExpressionComponentMask, -1900, -100, r=True, g=False, b=False, a=False); lie(tc, "", u, "")
+    v = noeud(m, E.MaterialExpressionComponentMask, -1900, 100, r=False, g=True, b=False, a=False); lie(tc, "", v, "")
+    a_, b_ = mul(u, K), mul(v, K)
+    x = add(un(E.MaterialExpressionFrac, a_), -0.5)
+    y = add(un(E.MaterialExpressionFrac, b_), -0.5)
+    x2 = add(un(E.MaterialExpressionFrac, add(a_, 0.5)), -0.5)
+    y2 = add(un(E.MaterialExpressionFrac, add(b_, 0.5)), -0.5)
+    grande = flocon(x, y, 0.27, 0.14, 7, 0.07)
+    petite = flocon(x2, y2, 0.20, 0.05, 8, 0.04)
+    d1 = un(E.MaterialExpressionAbs, bi(E.MaterialExpressionSubtract, x, y))
+    d2 = un(E.MaterialExpressionAbs, bi(E.MaterialExpressionAdd, x, y))
+    dm = bi(E.MaterialExpressionMin, d1, d2)
+    filet = sat(mul(add(mul(dm, -1.0), 0.085), 24.0))
+    return bi(E.MaterialExpressionMax, bi(E.MaterialExpressionMax, grande, petite), filet)
+
+
+def materiau_vide(nom):
+    chemin = f"{DOSSIER}/Robe/{nom}"
+    if EAL.does_asset_exist(chemin):
+        EAL.delete_asset(chemin)
+    return AT.create_asset(nom, f"{DOSSIER}/Robe", unreal.Material, unreal.MaterialFactoryNew())
+
+
+def usages(m):
+    """Un matériau d'objet animé doit déclarer ces usages, sinon le jeu le remplace par le matériau par défaut (gris)."""
+    for k in ("used_with_skeletal_mesh", "used_with_clothing", "used_with_morph_targets", "used_with_nanite"):
+        try:
+            m.set_editor_property(k, True if k != "used_with_nanite" else False)
+        except Exception as e:
+            log("usage", k, "non réglé :", str(e)[:80])
+
+
+def termine(m):
+    usages(m)
+    unreal.MaterialEditingLibrary.recompile_material(m)
+    EAL.save_loaded_asset(m)
+
+
+def materiau_dentelle(nom, couleur, masque):
+    """Dentelle guipure : boléro = masque d'opacité ajouré (peau visible à travers) ; bustier = opaque, fils plus clairs que le fond."""
+    m = materiau_vide(nom)
+    mel = unreal.MaterialEditingLibrary
+    op = motif_dentelle(m)
+    c = noeud(m, unreal.MaterialExpressionConstant3Vector, 100, -300, constant=unreal.LinearColor(*couleur, 1.0))
+    if masque:
+        m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+        m.set_editor_property("opacity_mask_clip_value", 0.5)
+        mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.connect_material_property(op, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    else:
+        k = noeud(m, unreal.MaterialExpressionMultiply, 350, 100, const_b=0.35); lie(op, "", k, "A")
+        k2 = noeud(m, unreal.MaterialExpressionAdd, 500, 100, const_b=0.65); lie(k, "", k2, "A")
+        cc = noeud(m, unreal.MaterialExpressionMultiply, 650, -100); lie(c, "", cc, "A"); lie(k2, "", cc, "B")
+        mel.connect_material_property(cc, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = noeud(m, unreal.MaterialExpressionConstant, 100, -150, r=0.52)
+    mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    m.set_editor_property("two_sided", True)
+    termine(m)
+    return m
+
+
 def materiaux():
     EAL.make_directory(f"{DOSSIER}/Robe")
-    m1 = cree_materiau("M_Robe", lin(28, 44, 86), 0.82, tissu=True)          # bleu marine
-    m2 = cree_materiau("M_Chaussures", lin(205, 178, 142), 0.45)              # cuir beige
-    for chemin, m in ((SM_ROBE, m1), (SM_CHAUSS, m2)):
+    turquoise = lin(79, 184, 204)                      # #4FB8CC, tissu du modèle donné
+    m_mous = cree_materiau("M_Robe", turquoise, 0.55)                                 # mousseline
+    m_doub = cree_materiau("M_Doublure", tuple(c * 0.85 for c in turquoise), 0.72)
+    m_sand = cree_materiau("M_Chaussures", lin(226, 200, 170), 0.40)                  # cuir crème / nude
+    m_corsage = materiau_dentelle("M_DentelleCorsage", turquoise, False)
+    m_bolero = materiau_dentelle("M_DentelleBolero", turquoise, True)
+    for chemin, ms in ((SM_ROBE, (m_mous, m_doub)), (SM_DENTELLE, (m_corsage, m_bolero)), (SM_CHAUSS, (m_sand,)), (SM_CHAUSS_D, (m_sand,))):
         sm = unreal.load_asset(chemin)
-        sm.set_material(0, m)
+        for i, m in enumerate(ms):
+            if i < len(sm.static_materials):
+                sm.set_material(i, m)
         EAL.save_loaded_asset(sm)
     log("matériaux posés")
 
 
 BP_CAMILLE = "/Game/MetaHumans/MHC_Camille/BP_MHC_Camille"
-PARTS = (("Robe", "CA_Robe"), ("Chaussures", "CA_Chaussures"))
+PARTS = (("Robe", "CA_Robe"), ("Dentelle", "CA_Dentelle"))
+MATS = {"Robe": ("M_Robe", "M_Doublure"), "Dentelle": ("M_DentelleCorsage", "M_DentelleBolero")}
+SANDALES = (("SandaleG", SM_CHAUSS, "foot_l"), ("SandaleD", SM_CHAUSS_D, "foot_r"))
 
 
 def composants(bp):
@@ -372,16 +546,97 @@ def branche():
         except Exception as e:
             log("bind_to_leader_component :", str(e)[:100])
         c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-        log("composant", nom, ":", c.get_editor_property("asset"))
+        for i, nm in enumerate(MATS[nom]):
+            mat = unreal.load_asset(f"{DOSSIER}/Robe/{nm}")
+            if mat is not None and i < c.get_num_materials():
+                c.set_material(i, mat)                      # le matériau n'est pas repris du maillage statique : on le force sur le composant
+        log("composant", nom, ":", c.get_editor_property("asset"), [str(x) for x in c.get_materials()])
+    # sandales : maillages statiques rigides collés aux os des pieds (le tissu cinématique ne suivait pas les pieds) ; transformation relative = inverse de la pose de repos de l'os
+    if "Chaussures" in comp:
+        try:
+            ok = ss.delete_subobject(comp["Body"][0], comp["Chaussures"][0], bp)
+            log("ancien composant Chaussures supprimé :", ok)
+        except Exception as e:
+            log("suppression de Chaussures impossible :", str(e)[:120])
+        comp, ss, lib = composants(bp)
+    corps_sk = unreal.load_asset(CORPS)
+    acteur = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, 0))
+    mesh_c = acteur.get_editor_property("skeletal_mesh_component")
+    mesh_c.set_skinned_asset_and_update(corps_sk)
+    repos = {}
+    for _n, _sm, os_ in SANDALES:
+        repos[os_] = mesh_c.get_socket_transform(os_, unreal.RelativeTransformSpace.RTS_COMPONENT)
+        log("pose de repos", os_, repos[os_].translation, repos[os_].rotation.rotator())
+    acteur.destroy_actor()
+    for nom, smc, os_ in SANDALES:
+        if nom not in comp:
+            params = unreal.AddNewSubobjectParams(parent_handle=comp["Body"][0], new_class=unreal.StaticMeshComponent, blueprint_context=bp)
+            h, raison = ss.add_new_subobject(params)
+            log("ajout", nom, ":", raison)
+            ss.rename_subobject(h, nom)
+            comp, ss, lib = composants(bp)
+        c = comp[nom][1]
+        c.set_editor_property("static_mesh", unreal.load_asset(smc))
+        c.set_material(0, unreal.load_asset(f"{DOSSIER}/Robe/M_Chaussures"))
+        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        c.set_cast_shadow(True)
+        inv = repos[os_].inverse()
+        c.set_editor_property("relative_location", inv.translation)
+        c.set_editor_property("relative_rotation", inv.rotation.rotator())
+        c.set_editor_property("relative_scale3d", inv.scale3d)
+        log("sandale", nom, "-> os", os_, "relatif", inv.translation, inv.rotation.rotator())
+    if hasattr(unreal, "WindDirectionalSourceComponent"):          # souffle léger permanent autour de Camille (le tissu Chaos lit le vent du monde)
+        comp, ss, lib = composants(bp)
+        if "Vent" not in comp:
+            params = unreal.AddNewSubobjectParams(parent_handle=comp["Root"][0], new_class=unreal.WindDirectionalSourceComponent, blueprint_context=bp)
+            h, raison = ss.add_new_subobject(params)
+            log("ajout Vent :", raison)
+            ss.rename_subobject(h, "Vent")
+            comp, ss, lib = composants(bp)
+        w = comp["Vent"][1]
+        for k, v in (("strength", float(ENV.get("VC_VENT_FORCE") or 0.5)), ("speed", float(ENV.get("VC_VENT_VITESSE") or 0.6)), ("min_gust_amount", 0.1), ("max_gust_amount", 0.6)):
+            try:
+                w.set_editor_property(k, v)
+            except Exception as e:
+                log("vent", k, "non réglé :", str(e)[:80])
+        w.set_editor_property("point_wind", False)
+        try:
+            w.set_editor_property("relative_rotation", unreal.Rotator(0, 0, 35.0))
+        except Exception as e:
+            log("rotation du vent non réglée :", str(e)[:80])
+        log("vent :", w.get_editor_property("strength"), w.get_editor_property("speed"))
     L.compile_blueprint(bp)
-    dsl_bp = """(event `self.ReceiveBeginPlay`
-  (`SkinnedMeshComponent.SetLeaderPoseComponent` (`self.Robe`) :`InLeaderPoseComponent` (`self.Body`) :`bForceUpdate` false)
-  (`SkinnedMeshComponent.SetLeaderPoseComponent` (`self.Chaussures`) :`InLeaderPoseComponent` (`self.Body`) :`bForceUpdate` false))
+    base_bp = """(event `self.ReceiveBeginPlay`
+  (`SkinnedMeshComponent.SetLeaderPoseComponent` :`self` (`self.Robe`) :`NewLeaderBoneComponent` (`self.Body`) :`bForceUpdate` false)
+  (`SkinnedMeshComponent.SetLeaderPoseComponent` :`self` (`self.Dentelle`) :`NewLeaderBoneComponent` (`self.Body`) :`bForceUpdate` false)
+%s)
 """
-    ok, v = dsl("BlueprintToolsets.BlueprintDslToolset", "Write", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Dsl=dsl_bp, Scope="")
-    log("BeginPlay écrit :", ok, str(v)[:1200].replace("\n", " "))
     L.compile_blueprint(bp)
     EAL.save_loaded_asset(bp)
+    ok = False
+    for regle in ('"KeepRelative"',):
+        attaches = "".join('  (`SceneComponent.K2_AttachToComponent` :`self` (`self.%s`) :`Parent` (`self.Body`) :`SocketName` "%s" :`LocationRule` %s :`RotationRule` %s :`ScaleRule` %s :`bWeldSimulatedBodies` false)\n' % (n, os_, regle, regle, regle) for n, _sm, os_ in SANDALES)
+        ok, v = dsl("BlueprintToolsets.BlueprintDslToolset", "Write", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Dsl=base_bp % attaches, Scope="")
+        log("BeginPlay (règle", regle, ") :", ok, str(v)[:300].replace("\n", " "))
+        if ok:
+            break
+    L.compile_blueprint(bp)
+    EAL.save_loaded_asset(bp)
+
+
+def physique():
+    """Physics Asset du corps de Camille (capsules sur tous les os) : le tissu de la jupe collisionne dessus (le projet n'avait que celui du mannequin)."""
+    corps = unreal.load_asset(CORPS)
+    chemin = f"{DOSSIER}/PA_Camille"
+    if EAL.does_asset_exist(chemin):
+        EAL.delete_asset(chemin)
+    sub = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    r = sub.create_physics_asset_at_path(corps, chemin, False)
+    log("PA_Camille :", r)
+    pa = unreal.load_asset(chemin)
+    if pa is None:
+        raise RuntimeError("PA_Camille non créé")
+    EAL.save_loaded_asset(pa)
 
 
 def main():
@@ -392,13 +647,15 @@ def main():
         exporter()
     if "fabriquer" in ETAPES:
         fabrique()
+    if "physique" in ETAPES:
+        physique()
     if "materiaux" in ETAPES:
         materiaux()
     if "brancher" in ETAPES:
         branche()
     if "construire" in ETAPES:
-        construit_robe()
-        construit_robe("CA_Chaussures", SM_CHAUSS, tout_fixe=True)
+        construit_robe("CA_Robe", SM_ROBE, mousseline=True)
+        construit_robe("CA_Dentelle", SM_DENTELLE, tout_fixe=True)
     if "maillage" in ETAPES:
         sonde_maillage()
     if "noeuds" in ETAPES:

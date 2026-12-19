@@ -39,8 +39,9 @@ AVANT, DROITE, ARRIERE = (0, -1, 0), (1, 0, 0), (0, 1, 0)
 
 # (nom, durée s, direction, drapeaux, [(instant, capture, mode)], téléportation) ; modes : face, profil, trois_quarts (dos), arriere (caméra de jeu), cote
 SEGMENTS = [
-    ("repos", 7.0, None, {"bCourse": False, "bLent": False, "bSprint": False},
-     [(2.0, "face", "face"), (3.0, "profil", "profil"), (4.0, "trois_quarts_repos", "trois_quarts"), (6.0, "repos_arriere", "arriere")], (DEPART, -90.0)),
+    ("repos", 8.0, None, {"bCourse": False, "bLent": False, "bSprint": False},
+     [(1.2, "entier_face", "entier_face"), (1.8, "entier_profil", "entier_profil"), (2.6, "face", "face"), (3.2, "visage34", "visage34"), (3.8, "profil", "profil"),
+      (4.2, "pieds", "pieds"), (4.9, "trois_quarts_repos", "trois_quarts"), (6.2, "repos_arriere", "arriere")], (DEPART, -90.0)),
     ("marche", 6.0, AVANT, {}, [(2.5, "marche_dos", "trois_quarts"), (3.5, "marche_cote", "cote"), (5.0, "marche_arriere", "arriere")], None),
     ("course", 9.0, AVANT, {"bSprint": True}, [(6.0, "course_a", "cote"), (6.15, "course_b", "cote"), (8.0, "course_dos", "trois_quarts")], None),
     ("arret", 4.0, None, {"bCourse": False, "bSprint": False}, [(0.15, "arret_a", "cote"), (0.3, "arret_b", "cote"), (1.2, "arret_c", "cote")], None),
@@ -48,7 +49,27 @@ SEGMENTS = [
     ("arret2", 2.0, None, {}, [], None),
     ("marches", 22.0, AVANT, {}, [(8.0, "marches_a", "arriere"), (12.0, "marches_b", "cote"), (16.0, "marches_c", "trois_quarts")], (MARCHES, -90.0)),
 ]
-if ENV.get("VC_SEGMENTS"):
+LIBRE = ((1470.0, 27300.0, 220.0), -90.0)       # allée dégagée (2 000 cm sans obstacle vers -Y)
+
+
+def seq(nom, t0, dt, n, mode):
+    return [(t0 + dt * i, f"{nom}_{i}", mode) for i in range(n)]
+
+
+if ENV.get("VC_PLANCHE"):                       # séquences de contrôle : 8 images par mouvement, vues de derrière (caméra de jeu) puis de trois-quarts face
+    SEGMENTS = SEGMENTS[:1] + [
+        ("vent_p", 4.0, None, {"bCourse": False, "bSprint": False}, seq("sE_vent", 0.2, 0.45, 8, "tq_avant"), LIBRE),
+        ("marche_p", 6.5, AVANT, {}, seq("sA_marche", 2.0, 0.5, 8, "arriere"), LIBRE),
+        ("arret_p", 3.2, None, {"bCourse": False, "bSprint": False}, seq("sB_arret", 0.05, 0.4, 8, "arriere"), None),
+        ("demitour_p", 4.2, ARRIERE, {}, seq("sC_demitour", 0.15, 0.5, 8, "arriere"), None),
+        ("course_p", 7.0, AVANT, {"bSprint": True}, seq("sD_course", 3.0, 0.5, 8, "arriere"), LIBRE),
+        ("arret_q", 2.5, None, {"bCourse": False, "bSprint": False}, [], None),
+        ("marche_q", 6.5, AVANT, {}, seq("tA_marche", 2.0, 0.5, 8, "tq_avant"), LIBRE),
+        ("course_q", 6.5, AVANT, {"bSprint": True}, seq("tB_course", 3.0, 0.5, 8, "tq_avant"), LIBRE),
+    ]
+    if ENV.get("VC_SEGMENTS"):
+        SEGMENTS = [s for s in SEGMENTS if s[0] in ENV["VC_SEGMENTS"].split(",") or s[0] == "repos"]
+elif ENV.get("VC_SEGMENTS"):
     veut = ENV["VC_SEGMENTS"].split(",")
     SEGMENTS = [s for s in SEGMENTS if s[0] in veut or s[0] == "repos"]
 
@@ -107,6 +128,7 @@ def camille(p):
         etat["info"]["composants"] = {
             "skeletal": sorted(smc),
             "cloth": [str(c.get_name()) for c in a.get_components_by_class(unreal.ChaosClothComponent)] if hasattr(unreal, "ChaosClothComponent") else None,
+            "chaos_cloth": [str(c.get_name()) for c in a.get_components_by_class(unreal.ChaosClothComponent)] if hasattr(unreal, "ChaosClothComponent") else None,
             "groom": [str(c.get_name()) for c in a.get_components_by_class(unreal.GroomComponent)] if hasattr(unreal, "GroomComponent") else None,
             "anim_class_corps": str(smc["Body"].get_editor_property("anim_class")) if "Body" in smc else None,
         }
@@ -137,6 +159,16 @@ def capture(nom, mode):
             pos, cible, fov = t + av * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
         elif mode == "profil":
             pos, cible, fov = t + dr * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
+        elif mode == "entier_face":
+            pos, cible, fov = loc + av * 190.0 - dr * 190.0 + unreal.Vector(0, 0, 25), loc + unreal.Vector(0, 0, -5), 62.0
+        elif mode == "entier_profil":
+            pos, cible, fov = loc + dr * 380.0 + unreal.Vector(0, 0, 20), loc + unreal.Vector(0, 0, -5), 62.0
+        elif mode == "pieds":
+            pos, cible, fov = loc + av * 110.0 + dr * 80.0 + unreal.Vector(0, 0, -55), loc + unreal.Vector(0, 0, -85), 40.0
+        elif mode == "tq_avant":
+            pos, cible, fov = loc + av * 380.0 + dr * 250.0 + unreal.Vector(0, 0, 90), loc + unreal.Vector(0, 0, -5), 46.0
+        elif mode == "visage34":
+            pos, cible, fov = t + (av * 0.8 + dr * 0.6) * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
         elif mode == "trois_quarts":
             pos, cible, fov = loc + av * -260.0 + dr * 130.0 + unreal.Vector(0, 0, 70), loc + unreal.Vector(0, 0, 10), 45.0
         else:                                              # cote
@@ -293,7 +325,7 @@ def glissement(tr, cle):
 
 def analyse(tr):
     res = {}
-    for seg in ("marche", "course", "marches"):
+    for seg in ("marche", "course", "marches", "marche_p", "course_p"):
         s = [l for l in tr if l["seg"] == seg and "c_fl" in l]
         if len(s) < 8:
             continue
