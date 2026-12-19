@@ -755,7 +755,9 @@ def etape_accessoires():
     d.set_editor_property("combine_meshes", True)
     d.set_editor_property("convert_scene", True)
     d.set_editor_property("convert_scene_unit", True)
-    d.set_editor_property("import_uniform_scale", 1.0)
+    # V10 : l'os `root` du squelette porte l'échelle 100 (en jeu comme dans l'éditeur) et l'échelle relative d'un accessoire attaché à un os ne survit pas à
+    # l'enregistrement du niveau (relue à 1) : sacs et instruments sortaient x100 (grands plans colorés). L'échelle 0,01 est donc dans le maillage même.
+    d.set_editor_property("import_uniform_scale", 0.01)
     n = 0
     for nom in ACCESSOIRES:
         f = dossier / f"{nom}.fbx"
@@ -763,7 +765,9 @@ def etape_accessoires():
         if not f.exists():
             log("accessoire absent :", f)
             continue
-        if not EAL.does_asset_exist(chemin) or FORCE_ACC:
+        if EAL.does_asset_exist(chemin) and FORCE_ACC:
+            EAL.delete_asset(chemin)                              # un réimport par-dessus donne des échelles x100 ou x0,01 selon la session
+        if not EAL.does_asset_exist(chemin):
             t = tache(f, f"{P}/Accessoires", f"SM_{nom}", ui, unreal.FbxFactory())
             AT.import_asset_tasks([t])
         mesh = unreal.load_asset(chemin)
@@ -796,7 +800,7 @@ def attache(a, nom, os_=None, loc=None, rot=None, ech=None, etiquette=None, doss
     c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     c.set_cast_shadow(True)
     c.attach_to_component(m, os_, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_WORLD, False)
-    c.set_world_scale3d(unreal.Vector(ech, ech, ech))
+    c.set_relative_scale3d(unreal.Vector(ech, ech, ech))            # échelle relative (le x0,01 de l'os `root` est dans le maillage : voir `accessoires`)
     c.set_relative_location_and_rotation(unreal.Vector(*[v / 100.0 for v in loc]), unreal.Rotator(roll=rot[2], pitch=rot[0], yaw=rot[1]), False, False)
     if etiquette:
         s.set_actor_label(etiquette)

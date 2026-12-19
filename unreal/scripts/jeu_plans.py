@@ -76,6 +76,8 @@ def lieu(nom):
 def place(nom):
     x, y, z, yaw, pitch = lieu(nom)
     p = pion()
+    if p is None:
+        return
     p.set_actor_location_and_rotation(unreal.Vector(x, y, z), unreal.Rotator(0, 0, yaw), False, True)
     unreal.GameplayStatics.get_player_controller(monde(), 0).set_control_rotation(unreal.Rotator(0, pitch, yaw))
 
@@ -135,6 +137,14 @@ def releve(nom):
                 m = meshes.setdefault(n, [0, 0])
                 m[0] += 1
                 m[1] += info.get("copies", 1)
+    n_acc = 0
+    for a in acteurs:                                           # accessoires tenus en main : échelle relative et échelle du monde
+        et = a.get_actor_label()
+        if et.startswith(("Sac_", "Instrument_", "Palette_", "Pinceau_")) and n_acc < 12:
+            c = a.static_mesh_component
+            log("  accessoire", et, "relative", c.get_editor_property("relative_scale3d"), "monde", c.get_world_scale(), "parent", c.get_attach_parent().get_name() if c.get_attach_parent() else None,
+                "socket", c.get_attach_socket_name())
+            n_acc += 1
     statiques = []
     for a in acteurs:
         if a.get_class().get_name() == "StaticMeshActor":

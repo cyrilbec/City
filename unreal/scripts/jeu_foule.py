@@ -39,9 +39,14 @@ LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 LIBRES = {"fontaine": (1450.0, 24950.0, 120.0, -148.0, -4.0), "fontaine_dessus": (471.0, 25400.0, 1100.0, -90.0, -52.0),
           "fontaine_cote": (-900.0, 23700.0, 120.0, 12.0, -4.0), "fontaine_nord": (471.0, 22700.0, 120.0, 90.0, -4.0),
           "fontaine_s": (-100.0, 24400.0, 120.0, -30.0, -3.0), "fontaine_e": (1150.0, 24070.0, 120.0, 180.0, -3.0)}
+# vue de côté et d'en haut (V10) : le bassin et les marcheurs qui le contournent, vus de 4 m de haut
+for _n in ("fontaine_haut", "fontaine_haut_b", "fontaine_haut_c"):
+    LIBRES[_n] = (-450.0, 24600.0, 420.0, -28.0, -14.0)
 for _n in ("fontaine_marche", "fontaine_marche_b", "fontaine_marche_c"):          # même vue ; la première prépare les marcheurs (prepare_marche)
     LIBRES[_n] = (-450.0, 24600.0, 120.0, -28.0, -3.0)
 FONTAINE = (471.0, 24070.0)
+RAYON_MARCHE = float(ENV.get("VC_RAYON_MARCHE") or 650.0)          # cm : chemins qui passent à moins de cette distance du centre de la fontaine
+NB_MARCHE = int(ENV.get("VC_NB_MARCHE") or 6)
 
 
 def lieu(nom):
@@ -108,12 +113,12 @@ def prepare_marche():
             if r < best[0]:
                 best = (r, d)
             d += 50.0
-        if best[0] < 650.0:
+        if best[0] < RAYON_MARCHE:
             choisis.append((best[0], best[1], a, sp, L))
     choisis.sort(key=lambda t: t[0])
     log("marcheurs dont le chemin passe près de la fontaine :", len(choisis), [round(c[0]) for c in choisis[:8]])
     etat["marcheurs"] = []
-    for r, d, a, sp, L in choisis[:6]:
+    for r, d, a, sp, L in choisis[:NB_MARCHE]:
         a.set_editor_property("Dist", (d - 1400.0) % L)
         etat["marcheurs"].append((a, sp, L))
         mini = 1e9
@@ -273,7 +278,7 @@ def tick_interne(dt):
                     log("commande :", c.strip())
     elif e["phase"] == "place":
         teleporte(LIEUX[e["i"]])
-        if LIEUX[e["i"]] == "fontaine_marche" and not e.get("marche"):
+        if LIEUX[e["i"]] in ("fontaine_marche", "fontaine_haut") and not e.get("marche"):
             e["marche"] = True
             prepare_marche()
             e["t"] = now
