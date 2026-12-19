@@ -97,7 +97,7 @@ def camille(p):
     cac = etat["info"]["cac"]
     if cac is None:
         return None
-    a = cac.get_child_actor()
+    a = cac.get_editor_property("child_actor")
     if a is None:
         return None
     if "body" not in etat["info"]:

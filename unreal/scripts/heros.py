@@ -16,8 +16,8 @@ Sous-étapes (variable VC_HEROS, séparées par des virgules ; défaut : toutes,
     abp         /Game/Camille/ABP_Camille : copie la pose du mannequin invisible (noeud RetargetPoseFromMesh), animation du corps de BP_Camille
     bp          BP_Promeneur : composant « Camille » (acteur enfant), mannequin masqué mais animé
 Autres variables : VC_HEROS_QUITTER (1 : quitte l'éditeur à la fin, défaut 1), VC_HEROS_BLOQUANT (0 : demandes non bloquantes, défaut ; 1 : bloquantes),
-VC_HEROS_ATTENTE (minutes max d'attente des services et de l'assemblage, 40), VC_HEROS_GRAINE (visage), VC_HEROS_VISAGE (amplitude du tirage, 0,6),
-VC_HEROS_RIG (JOINTS_AND_BLENDSHAPES par défaut ; JOINTS_ONLY), VC_HEROS_PIPELINE (OPTIMIZED par défaut ; CINEMATIC), VC_HEROS_QUALITE (HIGH), VC_HEROS_LACET (décalage
+VC_HEROS_ATTENTE (minutes max d'attente des services et de l'assemblage, 40), VC_HEROS_GRAINE (visage), VC_HEROS_VISAGE (variation aléatoire ajoutée au mélange de préréglages, 0), VC_HEROS_PRESETS (préréglages mélangés, Celeste:0.5,Vivian:0.5),
+VC_HEROS_RIG (JOINTS_AND_BLEND_SHAPES par défaut ; JOINTS_ONLY), VC_HEROS_PIPELINE (OPTIMIZED par défaut ; CINEMATIC), VC_HEROS_QUALITE (HIGH), VC_HEROS_LACET (décalage
 de cap de l'acteur enfant, degrés, 0), VC_HEROS_CHEVEUX / VC_HEROS_VETEMENT (expressions régulières de choix dans le Core Data), VC_HEROS_RETIRER=1 (rend le mannequin).
 Le mannequin reste le repli : sans BP_Camille, rien n'est modifié dans BP_Promeneur.
 """
@@ -54,10 +54,10 @@ OPTIONNEL = "/MetaHumanCharacter/Optional"
 
 ETAPES = [e for e in (ENV.get("VC_HEROS") or "creer,habiller,rig,assembler,retarget,abp,bp").split(",") if e]
 GRAINE = ENV.get("VC_HEROS_GRAINE") or "camille-arceneaux"
-AMPLITUDE = float(ENV.get("VC_HEROS_VISAGE") or 0.6)
+AMPLITUDE = float(ENV.get("VC_HEROS_VISAGE") or 0.0)
 BLOQUANT = ENV.get("VC_HEROS_BLOQUANT") == "1"
 ATTENTE_S = 60.0 * float(ENV.get("VC_HEROS_ATTENTE") or 40)
-RIG = (ENV.get("VC_HEROS_RIG") or "JOINTS_AND_BLENDSHAPES").upper()
+RIG = (ENV.get("VC_HEROS_RIG") or "JOINTS_AND_BLEND_SHAPES").upper()
 PIPELINE = (ENV.get("VC_HEROS_PIPELINE") or "OPTIMIZED").upper()
 QUALITE = (ENV.get("VC_HEROS_QUALITE") or "HIGH").upper()
 LACET = float(ENV.get("VC_HEROS_LACET") or 0)
@@ -198,20 +198,60 @@ def corps(sub, c):
 
 
 def visage(sub, c):
-    """Visage ordinaire et inventé : coefficients du modèle de visage tirés autour de la moyenne avec une graine fixe (aucune photo, aucune personne)."""
-    rnd = random.Random(GRAINE)
-    co = list(sub.get_face_model_coefficients(c))
-    log("coefficients du visage :", len(co), "min", round(min(co), 3) if co else None, "max", round(max(co), 3) if co else None)
-    if not co:
-        log("pas de coefficients : visage laissé à la moyenne (à sculpter avec les repères du visage)")
+    """Visage joli et classique, original : mélange (moyenne pondérée, donc dans le domaine du modèle) de visages préréglés féminins du Core Data
+    (VC_HEROS_PRESETS, « Celeste:0.5,Vivian:0.5 » par défaut), le résultat ne ressemble à aucun des deux ni à une personne réelle.
+    VC_HEROS_VISAGE > 0 ajoute en plus une légère variation aléatoire (graine fixe) ; 0 : mélange seul."""
+    spec = ENV.get("VC_HEROS_PRESETS") or "Celeste:0.5,Vivian:0.5"
+    poids = []
+    for part in spec.split(","):
+        if part.strip():
+            n, _, w = part.partition(":")
+            poids.append((n.strip(), float(w or 1.0)))
+    total = sum(w for _, w in poids)
+    melange = None
+    prem = None
+    for n, w in poids:
+        pre = unreal.load_asset(f"{OPTIONNEL}/Presets/{n}")
+        if pre is None:
+            log("préréglage introuvable :", n)
+            continue
+        if not sub.try_add_object_to_edit(pre):
+            log("préréglage non ouvrable :", n)
+            continue
+        try:
+            co = list(sub.get_face_model_coefficients(pre))
+            if prem is None:
+                prem = pre
+        finally:
+            if pre is not prem:
+                sub.remove_object_to_edit(pre)
+        log("préréglage", n, ":", len(co), "coefficients, poids", w / total)
+        if melange is None:
+            melange = [0.0] * len(co)
+        for k, v in enumerate(co):
+            melange[k] += v * w / total
+    if prem is not None:
+        try:
+            ss = prem.skin_settings                          # peau du premier préréglage (teint clair naturel) ; reprise avant de refermer
+            etat_peau = ss
+        except Exception as e:
+            etat_peau = None
+            log("peau du préréglage illisible :", str(e)[:100])
+        sub.remove_object_to_edit(prem)
+        PRESET_PEAU["s"] = etat_peau
+    if not melange:
+        log("aucun préréglage : visage laissé tel que le modèle le donne")
         return
-    log("premiers coefficients :", [round(x, 2) for x in co[:40]])
-    nouveau = []
-    for i, v in enumerate(co):
-        sigma = AMPLITUDE / (1.0 + 0.06 * (i - 10))
-        nouveau.append(v + max(-2.5 * sigma, min(2.5 * sigma, rnd.gauss(0.0, sigma))) if 10 <= i < 70 else v)     # les 10 premiers coefficients sont des réglages du modèle (22, 1, 154,98...), les suivants ~0 : écarts additifs
-    sub.set_face_model_coefficients(c, nouveau)
+    if AMPLITUDE > 0:
+        rnd = random.Random(GRAINE)
+        for i in range(10, 70):
+            sigma = AMPLITUDE / (1.0 + 0.06 * (i - 10))
+            melange[i] += max(-2.5 * sigma, min(2.5 * sigma, rnd.gauss(0.0, sigma)))
+    sub.set_face_model_coefficients(c, melange)
     sub.commit_face_state(c)
+
+
+PRESET_PEAU = {"s": None}
 
 
 def peau_et_yeux(sub, c):
@@ -223,6 +263,14 @@ def peau_et_yeux(sub, c):
     s.skin.roughness = 1.06
     s.skin.face_texture_index = 1
     s.skin.body_texture_index = 3
+    ref = PRESET_PEAU["s"]
+    if ref is not None:                                   # teint et textures sources du premier préréglage (peau claire naturelle), freckles réduits ensuite
+        for champ in ("u", "v", "roughness", "face_texture_index", "body_texture_index"):
+            try:
+                setattr(s.skin, champ, getattr(ref.skin, champ))
+            except Exception as e:
+                log("champ de peau non repris :", champ, str(e)[:80])
+        log("peau reprise du préréglage : u", s.skin.u, "v", s.skin.v, "visage", s.skin.face_texture_index, "corps", s.skin.body_texture_index)
     try:
         s.freckles.density = 0.25
         s.freckles.strength = 0.12
@@ -239,6 +287,21 @@ def peau_et_yeux(sub, c):
         oeil.iris.primary_color_u = oeil.iris.secondary_color_u = 0.62
         oeil.iris.primary_color_v = oeil.iris.secondary_color_v = 0.42
     sub.commit_eyes_settings(c, e)
+    try:                                                   # maquillage discret : lèvres naturelles, un peu de fard, regard sobre
+        m = c.makeup_settings
+        log("maquillage : champs", [k for k in dir(m) if not k.startswith("_") and not callable(getattr(m, k))])
+        for sous, cles in (("foundation", {"apply_foundation": False}), ("blush", {"intensity": 0.1}),
+                           ("lips", {"intensity": 0.35}), ("eyes", {"type": None})):
+            o = getattr(m, sous, None)
+            if o is None:
+                continue
+            log("maquillage", sous, [k for k in dir(o) if not k.startswith("_") and not callable(getattr(o, k))])
+            for k, v in cles.items():
+                if v is not None and hasattr(o, k):
+                    setattr(o, k, v)
+        sub.commit_makeup_settings(c, m)
+    except Exception as e:
+        log("maquillage non réglé :", str(e)[:150])
 
 
 # ------------------------------------------------------------------ vêtements, coiffure
@@ -262,6 +325,9 @@ def habille(sub, c):
              ("Outfits", "Clothing", [ENV.get("VC_HEROS_VETEMENT"), r"DefaultGarment"])]
     cles = {}
     for slot, sd, motifs in choix:
+        if slot == "Outfits" and (ENV.get("VC_HEROS_VETEMENT") or "").lower() == "aucun":
+            log("aucun vêtement du Core Data (robe fabriquée : voir robe.py) : le corps reste entier")
+            continue
         liste = items(sd)
         a = choisit(liste, motifs)
         log(slot, "disponibles :", [str(x.asset_name) for x in liste])
@@ -289,13 +355,22 @@ def habille(sub, c):
             nom = str(p.name)
             log("paramètre de coiffure :", nom, p.type)
             if nom == "Melanin":
-                p.set_float(value=0.42)                    # châtain
+                p.set_float(value=0.74)                    # châtain foncé
             elif nom == "Redness":
-                p.set_float(value=0.25)
+                p.set_float(value=0.04)
     sub.on_edit_preview_collection(c)
 
 
 # ------------------------------------------------------------------ services en ligne et assemblage
+def enum_val(typ, nom):
+    """Valeur d'énumération par nom, sans tenir compte des soulignés ni de la casse (JOINTS_AND_BLENDSHAPES = JOINTS_AND_BLEND_SHAPES)."""
+    cle = nom.replace("_", "").upper()
+    for k in dir(typ):
+        if not k.startswith("_") and k.replace("_", "").upper() == cle:
+            return getattr(typ, k)
+    raise AttributeError("%s : pas de valeur %s (valeurs : %s)" % (typ.__name__, nom, [k for k in dir(typ) if k.isupper()]))
+
+
 def demande_services(sub, c):
     """Rig du visage (service d'Epic) puis textures sources 2k : demandes non bloquantes (sauf VC_HEROS_BLOQUANT=1). La connexion Epic s'ouvre dans le navigateur
     à la première demande : c'est l'utilisateur qui se connecte."""
@@ -303,7 +378,7 @@ def demande_services(sub, c):
     r = unreal.MetaHumanCharacterAutoRiggingRequestParams()
     r.blocking = BLOQUANT
     r.report_progress = not BLOQUANT
-    r.rig_type = getattr(unreal.MetaHumanRigType, RIG)
+    r.rig_type = enum_val(unreal.MetaHumanRigType, RIG)
     sub.request_auto_rigging(c, r)
     t = unreal.MetaHumanCharacterTextureRequestParams()
     t.blocking = BLOQUANT
@@ -313,12 +388,16 @@ def demande_services(sub, c):
 
 def construit(sub, c):
     p = unreal.MetaHumanCharacterEditorBuildParameters()
-    p.pipeline_type = getattr(unreal.MetaHumanDefaultPipelineType, PIPELINE)
-    p.pipeline_quality = getattr(unreal.MetaHumanQualityLevel, QUALITE)
+    p.pipeline_type = enum_val(unreal.MetaHumanDefaultPipelineType, PIPELINE)
+    p.pipeline_quality = enum_val(unreal.MetaHumanQualityLevel, QUALITE)
     p.absolute_build_path = CIBLE_BUILD
     p.common_folder_path = f"{CIBLE_BUILD}/Common"
     p.enable_wardrobe_item_validation = False
-    sub.build_meta_human(character=c, params=p)
+    try:
+        sub.build_meta_human(character=c, params=p)
+    except RuntimeError as e:             # 5.9 : « Cannot break link ... Face_ControlBoard_CtrlRig » levé à la fin ; l'assemblage a réussi (journal), on enregistre ce qui existe
+        log("erreur en fin d'assemblage (ignorée, assets enregistrés ensuite) :", str(e)[:300])
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
 
 
 def actifs_du_build():
@@ -384,13 +463,22 @@ def retarget(corps_mh):
 
 # ------------------------------------------------------------------ Blueprint d'animation de Camille
 def dsl_abp():
-    """Pose = celle du mannequin masqué (composant `Mesh` du personnage qui porte l'acteur enfant), recopiée par le retargeter. Aucune variable : le composant source
-    est cherché à chaque mise à jour par l'expression de la broche (acteur parent de l'acteur de Camille -> personnage -> maillage)."""
+    """Pose = celle du mannequin masqué (composant `Mesh` du personnage qui porte l'acteur enfant), recopiée par le retargeter ; le composant source est rangé dans la
+    variable `SourceMesh` à chaque mise à jour (une expression avec conversion dans la broche empêchait l'enregistrement)."""
     return f"""(animgraph `AnimGraph`
   (bind Retarget (`RetargetPoseFromMesh` :`RetargetFrom` CustomSkeletalMeshComponent
-    :`SourceMeshComponent` (`Character.GetMesh` (cast `Character` (`Actor.GetAttachParentActor` (`self.GetOwningActor`))))
+    :`SourceMeshComponent` (`self.SourceMesh`)
     :`IKRetargeterAsset` {RETARGETER}.RTG_Manny_{NOM}))
   (bind Root_0 (`Root` :`Result` Retarget)))
+"""
+
+
+def dsl_abp_update():
+    return """(event `self.BlueprintUpdateAnimation`
+  (params (DeltaTimeX :type "Float (single-precision)"))
+  (bind p (cast `Character` (`Actor.GetAttachParentActor` (`self.GetOwningActor`))))
+  (if (`KismetSystemLibrary.IsValid` p)
+    (set `self.SourceMesh` (`Character.Mesh` p))))
 """
 
 
@@ -402,9 +490,15 @@ def fait_abp(corps_mh):
         abp = AT.create_asset(f"ABP_{NOM}", DOSSIER, unreal.AnimBlueprint, f)
     else:
         abp = unreal.load_asset(ABP)
-    ok = ecrit(ABT, f"{ABP}.ABP_{NOM}", dsl_abp(), "ABP_Camille.AnimGraph", scope="AnimGraph")
+    if "SourceMesh" not in {str(n) for n in L.list_member_variable_names(abp)}:
+        L.add_member_variable(abp, "SourceMesh", L.get_object_reference_type(unreal.SkeletalMeshComponent))
+        L.compile_blueprint(abp)
+    ok = ecrit(BPT, f"{ABP}.ABP_{NOM}", dsl_abp_update(), "ABP_Camille.update")
+    ok = ok and ecrit(ABT, f"{ABP}.ABP_{NOM}", dsl_abp(), "ABP_Camille.AnimGraph", scope="AnimGraph")
+    abp = unreal.load_asset(ABP)                                  # l'écriture du graphe remplace l'objet : le recharger avant de compiler
     L.compile_blueprint(abp)
-    EAL.save_loaded_asset(abp)
+    EAL.save_asset(ABP)
+    abp = unreal.load_asset(ABP)
     if not ok:
         log("ABP_Camille : graphe non écrit (lire le Schema du noeud RetargetPoseFromMesh avec l'outil Schema, voir docs/UNREAL.md)")
     return abp
@@ -458,6 +552,9 @@ def branche_promeneur(bp_camille):
     cac.set_editor_property("relative_rotation", unreal.Rotator(0, 0, LACET))         # même repère que le mannequin (qui regarde +Y dans son composant) : à ajuster sur les captures
     mesh.set_editor_property("hidden_in_game", True)
     mesh.set_editor_property("cast_shadow", False)
+    if "Corps" in comp:                                    # motion matching branché (mouvement.py) : le mannequin visible est le composant « Corps »
+        comp["Corps"][1].set_editor_property("hidden_in_game", True)
+        comp["Corps"][1].set_editor_property("cast_shadow", False)
     mesh.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
     L.compile_blueprint(bp)
     EAL.save_loaded_asset(bp)
@@ -470,8 +567,9 @@ def retire_camille():
     comp, _, _ = composants(bp)
     if NOM in comp:
         comp[NOM][1].set_editor_property("child_actor_class", None)
-    comp["Mesh"][1].set_editor_property("hidden_in_game", False)
-    comp["Mesh"][1].set_editor_property("cast_shadow", True)
+    visible = comp["Corps"][1] if "Corps" in comp else comp["Mesh"][1]
+    visible.set_editor_property("hidden_in_game", False)
+    visible.set_editor_property("cast_shadow", True)
     L.compile_blueprint(bp)
     EAL.save_loaded_asset(bp)
     log("mannequin rendu")
