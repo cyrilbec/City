@@ -61,7 +61,7 @@
  },
  "M_flamme_cierge": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_flamme_cierge.MI_Int_M_flamme_cierge",
-  "maitre": "M_Emissif",
+  "maitre": "M_Cierge",
   "slot": "M_flamme_cierge"
  },
  "M_fond_bleu_niche": {
