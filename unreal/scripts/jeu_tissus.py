@@ -49,8 +49,10 @@ PRISES = {
     "parasol": ("parasol", (-42.6, -236.4), (380, 380, 230), (0, 0, 190), 50),
     "nappe": ("table_nappe", (-43.1, -235.8), (120, 130, 90), (0, 0, 45), 45),
     "portant": ("portant", (-364.9, 49.2), (90, 240, 120), (0, 0, 80), 40),
+    "enseigne": ("enseigne:5", (-129.2, -224.6), (150, 300, 20), (0, 72, 5), 42),         # enseignes qui se balancent (vent_vegetal.HLSL_PENDULE)
+    "pendu": ("pendu:7:8", (63.0, -230.8), (220, 130, -60), (0, 0, -60), 42),
 }
-ORDRE = [p for p in (ENV.get("VC_PRISES") or "drapeau_face,drapeau_trois_quarts,drapeau_rue,drapeau_fdl,store_dessous,store_cote,fanion,parasol,nappe,portant").split(",") if p]
+ORDRE = [p for p in (ENV.get("VC_PRISES") or "drapeau_face,drapeau_trois_quarts,drapeau_rue,drapeau_fdl,store_dessous,store_cote,fanion,parasol,nappe,portant,enseigne,pendu").split(",") if p]
 etat = {"phase": "debut", "t": time.time(), "i": 0, "n": 0}
 
 

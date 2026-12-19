@@ -138,7 +138,7 @@ def empreinte_materiaux(man):
     for p in sorted((EXPORT / "textures").rglob("*")) if (EXPORT / "textures").exists() else []:
         if p.is_file():
             tex.append((p.relative_to(EXPORT).as_posix(), p.stat().st_size))
-    return h_octets(base, h_fichiers(SCRIPTS / "materiaux_ue.py", SCRIPTS / "graphe_mat.py"), tex)
+    return h_octets(base, h_fichiers(SCRIPTS / "materiaux_ue.py", SCRIPTS / "graphe_mat.py", SCRIPTS / "vent_vegetal.py"), tex)
 
 
 def empreintes_etapes(export, man, inst, oiseaux, cams):
@@ -164,7 +164,7 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     res["graphisme"] = h_octets(h_fichiers(SCRIPTS / "graphisme.py"))                              # touches, lampes et volume de nuit (Blueprints écrits par script)
     res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", ville / "vie.json", ville / "passants" / "passants.json"))
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
-    res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
+    res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py", export / "textures" / "abri" / "abri_vent.png"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
     res["collisions"] = h_octets(h_fichiers(SCRIPTS / "collisions.py"), res["foule"])          # collisions des modules solides et des Blueprints de la foule (refaites quand la foule l'est)
     res["fontaine"] = h_octets(h_fichiers(SCRIPTS / "fontaine.py", SCRIPTS / "fontaine_blender.py"))      # eau de la fontaine du square Jackson (matériaux, chutes, gouttes)
     inte = ville / "unreal_interieur"

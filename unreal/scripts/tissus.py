@@ -35,8 +35,7 @@ from pathlib import Path
 import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import graphe_mat
-from graphe_mat import Graphe, X
+import graphe_mat      # (importer.py recharge graphe_mat : Graphe et X sont lus à l'appel, jamais gardés en référence ; voir maitre_tissu)
 
 ENV = os.environ
 T0 = time.time()
@@ -62,6 +61,19 @@ EMPLOIS = {
 TISSUS = {f"flag_{k}": {"clothc": "drapeau"} for k in ("fdl", "fr", "la", "mg", "rainbow", "saints", "us", "vat")}
 TISSUS.update({"pennant": {"cloth": "fanion"}, "store": {"clothc": "store_toile", "canvas": "store_canvas"}, "parasol": {"canvas": "parasol"},
                "table_nappe": {"canvas": "nappe"}, "portant": {"clothc": "portant"}})
+
+
+# modules d'enseignes (blender/signs.py, quotidien.py) : « enseigne_<k> » (potence, panneau en drapeau) et « pendu_<k>_<chaîne> » (panneau pendu à une barre) se balancent d'un bloc.
+# Leurs emplacements `iron` et `glossc` reçoivent une instance de M_SurfaceVent (créée par materiaux_ue.py d'après MI_iron et MI_glossc, VentType 1 ou 2) ; le décalage est calculé par
+# vent_vegetal.HLSL_PENDULE (la potence et la barre, au-dessus de la charnière, ne bougent pas).
+PENDULES = {"enseigne": {"iron": "MI_iron_enseigne", "glossc": "MI_glossc_enseigne"}, "pendu": {"iron": "MI_iron_pendu", "glossc": "MI_glossc_pendu"}}
+TYPE_PENDULE = {"enseigne": 1.0, "pendu": 2.0}
+
+
+def genre_pendule(nom):
+    """« enseigne » ou « pendu » d'après le nom sûr du module, sinon None."""
+    g = nom.split("_")[0]
+    return g if g in PENDULES and "_" in nom else None
 
 
 def log(*a):
@@ -103,6 +115,7 @@ d_.x += G * 1.2 * t_ * t_ * sin(TAU * (h_ / 30.0 + (1.0 - vv_) * 2.3 - 3.3 * Tm 
 """
 
 CORPS["fanion"] = """
+d_.y = (5.5 - p_.y) * 0.85;
 float h_ = clamp(-p_.z, 0.0, 70.0);
 float t_ = saturate(h_ / 66.0);
 float tho_ = clamp(0.55 * Wl.y * G + 0.14 * G * sin(TAU * (0.43 * Tm + Ph * 3.7)), 0.0, 0.6);
@@ -110,7 +123,7 @@ float thx_ = 0.45 * Wl.x * G + 0.12 * G * sin(TAU * (0.37 * Tm + Ph * 2.3 + 1.0)
 d_.y = h_ * sin(tho_);
 d_.x = h_ * sin(thx_);
 d_.z = h_ * (2.0 - cos(tho_) - cos(thx_));
-d_.y += t_ * (0.4 + 1.4 * G) * (0.5 + 0.5 * sin(TAU * (h_ / 19.0 + p_.x / 28.0 - 1.9 * Tm + Ph * 7.0)));
+d_.y += t_ * (0.2 + 0.7 * G) * (0.5 + 0.5 * sin(TAU * (h_ / 19.0 + p_.x / 28.0 - 1.9 * Tm + Ph * 7.0)));
 """
 
 CORPS["store"] = """
@@ -119,12 +132,12 @@ float xs_ = p_.x * 0.01;
 float mx_ = 0.35 + 0.65 * sin(3.14159 * saturate(xs_));
 float m1_ = pow(tt_, 1.4) * mx_;
 float fa_ = TAU * (xs_ * 2.2 + tt_ * 0.7 - 0.55 * Tm + Ph * 9.0);
-float aw_ = (0.35 + 2.8 * G) * m1_;
+float aw_ = (0.9 + 6.5 * G) * m1_;
 float3 nl_ = float3(0.0, 0.508, 0.861);
-d_ += nl_ * (aw_ * (sin(fa_) + 0.4 * sin(2.1 * fa_ + 1.0)) + 1.6 * G * G * m1_ * saturate(dot(Wl, nl_) * 0.5 + 0.5));
+d_ += nl_ * (aw_ * (sin(fa_) + 0.4 * sin(2.1 * fa_ + 1.0)) + 4.0 * G * G * m1_ * saturate(dot(Wl, nl_) * 0.5 + 0.5));
 float vf_ = saturate((-62.0 - p_.z) / 18.0);
 float vm_ = vf_ * smoothstep(92.0, 100.0, p_.y);
-d_.y += vm_ * ((1.2 + 5.0 * G) * sin(TAU * (xs_ * 3.1 - 0.8 * Tm + Ph * 5.0)) + 7.0 * G * Wl.y);
+d_.y += vm_ * ((2.5 + 10.0 * G) * sin(TAU * (xs_ * 3.1 - 0.8 * Tm + Ph * 5.0)) + 14.0 * G * Wl.y);
 """
 
 CORPS["parasol"] = """
@@ -177,6 +190,7 @@ def macro_disp():
 
 
 # Vent du monde, commun à toute la ville. Entrées : Ow (origine de la copie, cm), Tm (s), Dr (direction, degrés), Fo (force 0..1).
+# Ab : ouverture du lieu (0,2 à 1 ; carte d'abri cuite par cuire_abri_vent.py : les rues étroites coupent le vent, les places le laissent passer).
 # Sortie : (direction x, direction y, rafale 0..1, phase de la copie).
 HLSL_VENT = """
 #undef H3
@@ -191,7 +205,7 @@ float n1; float3 q1 = float3(adv, Tm * 0.045); VN(q1, n1);
 float n2; float3 q2 = float3(adv * 2.3 + 7.7, Tm * 0.11); VN(q2, n2);
 float gr = n1 * 0.65 + n2 * 0.35;
 float g = saturate((gr - 0.3) * 2.2);
-g = saturate(Fo * (0.12 + 0.88 * g));
+g = saturate(Fo * (0.12 + 0.88 * g)) * (0.3 + 0.7 * Ab);
 float ph = frac(sin(dot(floor(Ow.xy * 0.1), float2(12.9898, 78.233))) * 43758.5453);
 return float4(dir, g, ph);
 """
@@ -244,8 +258,28 @@ def collection_vent():
     return c
 
 
+ABRI = "/Game/Ville/Textures/T_AbriVent"
+
+
+def noeud_vent_monde(g, ow=None, tm=None):
+    """Nœud « vent du monde » (HLSL_VENT) : (direction x, direction y, rafale, phase). Lit MPC_Vent et la carte d'abri T_AbriVent (1 s'il n'y en a pas). Sert aux tissus et à la végétation."""
+    X = graphe_mat.X
+    tm = tm if tm is not None else X(g, g.n("Time"))
+    ow = ow if ow is not None else X(g, g.n("ObjectPositionWS"))
+    collection_vent()
+    force = g.mpc(f"{MAT}/MPC_Vent", "Force")
+    direction = g.mpc(f"{MAT}/MPC_Vent", "Direction")
+    if EAL.does_asset_exist(ABRI):
+        uv = g.app((ow.x / 100.0 + 800.0) / 1600.0, (400.0 + ow.y / 100.0) / 800.0)          # emprise de cuire_abri_vent.py ; y du monde d'Unreal = -y de Blender
+        ab = g.tex("TexAbri", ABRI, "masks", uv=uv, mip=0, groupe="Vent").r
+    else:
+        ab = g.k_(1.0)
+    return g.custom(HLSL_VENT, {"Ow": ow, "Tm": tm, "Dr": direction, "Fo": force, "Ab": ab}, 4, "Vent")
+
+
 def maitre_tissu(force=False):
     """/Game/Ville/Materiaux/M_Tissu : recréé s'il manque (ou si force), le même asset sinon."""
+    Graphe, X = graphe_mat.Graphe, graphe_mat.X
     chemin = f"{MAT}/M_Tissu"
     if EAL.does_asset_exist(chemin):
         if not (force or FORCE):
@@ -262,9 +296,7 @@ def maitre_tissu(force=False):
     # vent, temps, phase
     tm = X(g, g.n("Time"))
     ow = X(g, g.n("ObjectPositionWS"))
-    force = g.mpc(f"{MAT}/MPC_Vent", "Force")
-    direction = g.mpc(f"{MAT}/MPC_Vent", "Direction")
-    vent = g.custom(HLSL_VENT, {"Ow": ow, "Tm": tm, "Dr": direction, "Fo": force}, 4, "Vent")
+    vent = noeud_vent_monde(g, ow, tm)
     ty = g.sp("Type", 0.0, "Tissu")
     am = g.sp("Amplitude", 1.0, "Tissu")
     # axes locaux de la copie, dans le monde (vecteurs : le lacet ; la mise à l'échelle est supprimée par normalize)
@@ -338,15 +370,21 @@ def applique(mesh, nom_module=None):
     d'emplacements changés. Appelée aussi par importer.affecte_materiaux."""
     nom = nom_module or str(mesh.get_name()).replace("SM_", "", 1)
     table = TISSUS.get(nom)
-    if not table:
+    genre = genre_pendule(nom)
+    if not table and not genre:
         return 0
     n = 0
     sm = mesh.get_editor_property("static_materials")
     for i, st in enumerate(sm):
-        emploi = table.get(str(st.material_slot_name).split(".")[0])
-        if not emploi:
+        slot = str(st.material_slot_name).split(".")[0]
+        if table:
+            emploi = table.get(slot)
+            mi_nom = EMPLOIS[emploi]["mi"] if emploi else None
+        else:
+            mi_nom = PENDULES[genre].get(slot)
+        if not mi_nom:
             continue
-        chemin = f"{MAT}/{EMPLOIS[emploi]['mi']}"
+        chemin = f"{MAT}/{mi_nom}"
         if not EAL.does_asset_exist(chemin):
             continue
         mi = unreal.load_asset(chemin)
@@ -359,7 +397,9 @@ def applique(mesh, nom_module=None):
 def affecter():
     """Rattache les tissus à tous les maillages concernés (sans réimport)."""
     total = 0
-    for nom in TISSUS:
+    noms = list(TISSUS) + sorted(str(a).rsplit("/", 1)[-1].split(".")[0][3:] for a in EAL.list_assets(MODULES, recursive=False, include_folder=False)
+                                 if genre_pendule(str(a).rsplit("/", 1)[-1].split(".")[0][3:]))
+    for nom in noms:
         mesh = unreal.load_asset(f"{MODULES}/SM_{nom}")
         if mesh is None:
             log("maillage absent :", nom)
@@ -377,7 +417,7 @@ def main():
     log("étapes :", SOUS)
     try:
         if "maitre" in SOUS:
-            m = maitre_tissu()
+            m = maitre_tissu(force=True)           # l'étape ne se rejoue que si tissus.py (ou ce qu'il lit) a changé : on refait le graphe
             instances(m)
         if "affecter" in SOUS:
             affecter()

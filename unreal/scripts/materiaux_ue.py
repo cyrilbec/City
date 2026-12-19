@@ -8,7 +8,9 @@ Maîtres (dossier /Game/Ville/Materiaux) :
                 patine (taches, coulures, pied de mur), éclats d'enduit laissant voir la brique (comme blender/photo.py et materials.py)
     M_BoisPeint volets et portes : teinte de chaque copie (`tint`, `rnd`), peinture farinée et écaillée (materials.painted_wood)
     M_Plaque    salissures de façade et usure de la chaussée : plaques à masque tramé (sans ombre portée, voir ciel.py)
-    M_Vegetal   feuillages, herbes (masque par la luminance de la photo, deux faces)
+    M_Vegetal   feuillages, herbes (masque par la luminance de la photo, deux faces) ; bouge au vent (vent_vegetal.py)
+    M_SurfaceVent  M_Surface des troncs, branches et souches (écorces) : même graphe, plus le balancement au vent de vent_vegetal.py
+    M_SurfaceRelief  M_Surface des briques et des pavés : même graphe, plus déplacement Nanite (tessellation) d'après la hauteur cuite par cuire_hauteurs.py
     M_Verre     vitrage `pane` et `boutique` : pièce simulée derrière la vitre + rideaux (materials.room/vitrage)
     M_Vitrine   vitres transparentes (reflets de Fresnel)
     M_Emissif   lampes, flammes, néons, vitrines éclairées : émission de jour ou de nuit (collection MPC_Ville, paramètre Nuit)
@@ -28,6 +30,7 @@ from pathlib import Path
 import unreal
 
 from graphe_mat import ECHECS, SAMPLEURS, Graphe, X
+import vent_vegetal
 
 JEU = "/Game/Ville"
 MAT = f"{JEU}/Materiaux"
@@ -105,7 +108,7 @@ def textures_defaut():
     """T_Blanc (couleur), T_Masque (rugosité) et T_NormalePlate : valeurs des paramètres de texture quand il n'y a pas de photo."""
     tmp = PROJET / "Intermediate" / "VC_tex"
     for nom, rgb, regl in (("T_Blanc", (255, 255, 255), REGL_COULEUR), ("T_Masque", (255, 255, 255), REGL_MASQUE),
-                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE)):
+                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE), ("T_Gris", (128, 128, 128), REGL_MASQUE)):
         f = tmp / (nom + ".png")
         if not f.exists():
             _png_uni(f, rgb)
@@ -123,11 +126,17 @@ def textures_de_ville():
         res[nom] = {"C": importe(d / "diff.jpg", TEXD, f"T_{nom}_C", **REGL_COULEUR),
                     "R": importe(d / "rough.jpg", TEXD, f"T_{nom}_R", **REGL_MASQUE),
                     "N": importe(d / "nor.jpg", TEXD, f"T_{nom}_N", **REGL_NORMALE)}
+        h = RACINE / "out" / "vieux_carre" / "unreal" / "textures" / "hauteur" / f"{nom}.png"                 # cuire_hauteurs.py : hauteur intégrée depuis la normale
+        if h.exists():
+            res[nom]["H"] = importe(h, TEXD, f"T_{nom}_H", **REGL_MASQUE)
     cuit = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "aggregate"       # unreal/scripts/cuire_gravillon.py : béton lavé de Jackson Square
     if (cuit / "diff.png").exists():
         res["gravillon"] = {"C": importe(cuit / "diff.png", TEXD, "T_gravillon_C", force=True, **REGL_COULEUR),
                             "R": importe(cuit / "rough.png", TEXD, "T_gravillon_R", **REGL_MASQUE),
                             "N": importe(cuit / "nor.png", TEXD, "T_gravillon_N", **REGL_NORMALE)}
+    abri = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "abri" / "abri_vent.png"       # unreal/scripts/cuire_abri_vent.py : où les bâtiments coupent le vent
+    if abri.exists():
+        res["abri"] = {"M": importe(abri, TEXD, "T_AbriVent", force=True, **REGL_MASQUE, address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP)}
     pieces = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "pieces" / "atlas.png"        # unreal/scripts/cuire_pieces.py : murs, sols et plafonds des pièces derrière les vitres
     if pieces.exists():
         res["pieces"] = {"C": importe(pieces, TEXD, "T_pieces", force=True, **REGL_MASQUE_PIECES)}
@@ -171,15 +180,20 @@ def fin(m):
 def collection():
     """MPC_Ville : paramètres globaux (Nuit : 0 de jour, 1 de nuit)."""
     chemin = f"{MAT}/MPC_Ville"
-    if EAL.does_asset_exist(chemin):
-        return unreal.load_asset(chemin)
-    c = AT.create_asset("MPC_Ville", MAT, unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
-    try:
-        p = unreal.CollectionScalarParameter()
-        p.set_editor_property("parameter_name", "Nuit")
-        p.set_editor_property("default_value", 0.0)
-        c.set_editor_property("scalar_parameters", [p])
-        EAL.save_loaded_asset(c)
+    existe = EAL.does_asset_exist(chemin)
+    c = unreal.load_asset(chemin) if existe else AT.create_asset("MPC_Ville", MAT, unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
+    try:                                                         # Nuit (0 de jour, 1 de nuit) ; Humide (0 sec, 1 sol détrempé : flaques, de jour comme de nuit)
+        ps = list(c.get_editor_property("scalar_parameters"))
+        noms = [str(q.get_editor_property("parameter_name")) for q in ps]
+        for nom in ("Nuit", "Humide"):
+            if nom not in noms:
+                p = unreal.CollectionScalarParameter()
+                p.set_editor_property("parameter_name", nom)
+                p.set_editor_property("default_value", 0.0)
+                ps.append(p)
+        if len(ps) != len(noms):
+            c.set_editor_property("scalar_parameters", ps)
+            EAL.save_loaded_asset(c)
     except Exception as e:
         log("MPC_Ville : paramètres non écrits :", e)
     return c
@@ -216,17 +230,55 @@ def patine(g, c, p, force):
 
 
 
-def mouille(g, p):
-    """Humidité de la nuit (MPC_Ville.Nuit x paramètre Mouille de l'instance) : facteur 0..1, plus fort dans des flaques de bruit. Chaussée et trottoirs
-    s'assombrissent et deviennent brillants (Lumen les fait refléter lampes et néons)."""
+def mouille(g, p, nz=None):
+    """Humidité du sol (paramètre Mouille de l'instance x max(MPC_Ville.Nuit, MPC_Ville.Humide)) : (wf, fq).
+    wf, 0..1 : chaussée et trottoirs s'assombrissent et deviennent brillants (Lumen les fait refléter lampes et néons), plus fort par endroits.
+    fq, 0..1 : flaques (plaques nettes de 1 à 3 m sur les surfaces horizontales, miroir sombre, creux de la photo aplani) ; leur étendue croît avec l'humidité
+    (de nuit 0,6 comme avant l'ajout de Humide : MPC_Ville.Humide = 1 les agrandit et les fait apparaître de jour)."""
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
+    hum = g.mpc(f"{MAT}/MPC_Ville", "Humide")
+    moui = g.sp("Mouille", 0.0, "Aspect")
     fl = g.ramp(g.bruit(p, 0.45 / 100, 4), 0.3, 0.62)
-    return nuit * g.sp("Mouille", 0.0, "Aspect") * (0.7 + 0.3 * fl)
+    wf = moui * g.mx(nuit, hum) * (0.7 + 0.3 * fl)
+    if nz is None:
+        return wf, 0.0
+    quant = moui * g.mx(hum, nuit * 0.6)
+    pm = g.bruit(p, 0.3 / 100, 3) * 0.7 + g.bruit(p * (1.7, 1.7, 1.7), 0.6 / 100, 2) * 0.3
+    plat = g.ramp(nz, 0.9, 0.98)
+    return wf, g.ss(0.65 - 0.13 * quant, 0.69 - 0.13 * quant, pm) * plat * g.ss(0.02, 0.1, quant)
 
 
 # ------------------------------------------------------------------ M_Surface
-def maitre_surface(tb, tm, tn):
-    m = nouveau("M_Surface")
+MAG_RELIEF = 3.0                  # cm : déplacement Nanite maximal déclaré aux matériaux de relief (la profondeur de chaque instance est un paramètre, en cm)
+
+
+def regle_tessellation(m, magnitude):
+    """Tessellation et déplacement Nanite : les noms des propriétés varient selon la version d'Unreal, on essaie ce qui existe et on journalise."""
+    noms = [a for a in dir(m) if any(k in a.lower() for k in ("tessel", "displac"))]
+    log("propriétés de déplacement de", m.get_name(), ":", noms)
+    for k in ("enable_tessellation", "b_enable_tessellation"):
+        if k in noms:
+            try:
+                m.set_editor_property(k, True)
+            except Exception as e:
+                log("  ", k, "refusée :", str(e)[:80])
+    if "displacement_scaling" in noms:
+        try:
+            ds = m.get_editor_property("displacement_scaling")
+            ds.set_editor_property("magnitude", float(magnitude))
+            ds.set_editor_property("center", 0.5)
+            m.set_editor_property("displacement_scaling", ds)
+        except Exception as e:
+            log("   displacement_scaling refusée :", str(e)[:80])
+
+
+def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
+    if vent:
+        m = nouveau(nom, max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0)
+    else:
+        m = nouveau(nom)
+    if relief:
+        regle_tessellation(m, MAG_RELIEF)
     g = Graphe(m)
     echelle = g.sp("Echelle", 0.5, "Photo")
     rot = g.sp("Rot90", 0.0, "Photo")
@@ -264,13 +316,19 @@ def maitre_surface(tb, tm, tn):
     c = c * g.vp("Chaud", (1.0, 1.0, 1.0), "Couleur")             # correction de teinte des façades (ocres un peu verts dans Unreal : le ciel bleu éclaire l'ombre)
     chip = g.ss(seuil_eclats - 0.005, seuil_eclats + 0.005, g.bruit(p, 0.37 / 100, 6)) * eclats
     c = g.lerp(c, tc2, chip)
-    wf = mouille(g, p)
-    g.sortie("base", c * g.lerp(1.0, 0.45, wf))
-    g.sortie("rug", g.lerp(g.sat(g.lerp(rug, tr.g_, use_tex)), 0.07, wf))
+    nz = X(g, g.n("VertexNormalWS")).z
+    wf, fq = mouille(g, p, nz)
+    g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.55, fq))
+    g.sortie("rug", g.lerp(g.lerp(g.sat(g.lerp(rug, tr.g_, use_tex)), 0.07, wf), 0.025, fq))
     g.sortie("metal", metal)
     g.sortie("emis", emis)
-    nrm = g.norm(g.lerp((0, 0, 1), tn_, relief * use_tex))
+    nrm = g.norm(g.lerp(g.lerp((0, 0, 1), tn_, relief * use_tex), (0, 0, 1), fq * 0.92))
     g.sortie("normal", nrm)
+    if vent:
+        g.sortie("wpo", vent_vegetal.noeud_vent(g, 16, 0, 100, pendule=True))
+    if relief:
+        th = g.tex("TexH", f"{TEXD}/T_Gris", "masks", uv=uvr)
+        g.sortie("disp", 0.5 + (th.r - 0.5) * (g.sp("Profondeur", 1.5, "Relief") / MAG_RELIEF))        # niveau moyen 0,5 : la profondeur est en cm de part et d'autre
     fin(m)
     return m
 
@@ -376,7 +434,7 @@ def maitre_plaque():
     dots = g.ramp(b((38, 38, 38), 1.0, 2), 0.62, 0.7)
     orange = g.lerp(lich, (0.42, 0.25, 0.05), dots * g.ramp(b((2.2, 2.2, 2.2), 1.0, 2), 0.5, 0.65))
     col_m = g.lerp(orange, moss * (0.7, 0.85, 0.6), g.ramp(patch, 0.45, 0.6))
-    wf = mouille(g, p)
+    wf, _fq = mouille(g, p)
     g.sortie("base", g.lerp(base, col_m * g.lerp((1, 1, 1), decode_col(g), g.sp("UseCol", 0.0, "Couleur")), mousse) * g.lerp(1.0, 0.5, wf))
     g.sortie("rug", g.lerp(g.sp("Rugosite", 0.92, "Aspect"), 0.1, wf))
     g.sortie("metal", 0.0)
@@ -386,7 +444,7 @@ def maitre_plaque():
 
 # ------------------------------------------------------------------ M_Vegetal
 def maitre_vegetal(tb, tm):
-    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED)
+    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED, max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0)
     g = Graphe(m)
     p = g.poswm()
     c1, c2 = g.vp("Couleur", (0.04, 0.09, 0.02), "Couleur"), g.vp("Couleur2", (0.1, 0.15, 0.04), "Couleur")
@@ -412,6 +470,7 @@ def maitre_vegetal(tb, tm):
     # transmission de la lumière par les feuilles (Blender : mélange translucide) : émission propre, coupée la nuit
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
     g.sortie("emis", base * g.sp("Translucence", 0.3, "Aspect") * (1.0 - nuit * 0.9))
+    g.sortie("wpo", vent_vegetal.noeud_vent(g, 16, 1.6, 120))             # vent : balancement et frémissement, voir vent_vegetal.py
     fin(m)
     return m
 
@@ -848,6 +907,7 @@ def table():
 
 
 # feuillages : (couleur a, couleur b) de blender/materials.py
+RELIEF = {"brick": 1.6, "flagstone": 2.0, "brickpave": 1.6}         # matériau Blender -> profondeur du relief (cm) de M_SurfaceRelief
 FEUILLES = {"leaf": ((.02, .045, .012), (.062, .1, .028)), "fern": ((.032, .075, .014), (.1, .165, .035)), "palmleaf": ((.025, .06, .012), (.08, .12, .025)),
             "banana": ((.04, .09, .016), (.125, .2, .042)), "blade": ((.035, .068, .016), (.125, .15, .05)), "lierre": ((.03, .07, .02), (.09, .16, .05)),
             "figuier": ((.07, .14, .02), (.12, .2, .04)), "moss": ((.07, .11, .03), (.14, .2, .06)), "veg_toit": ((.13, .1, .03), (.2, .17, .06)),
@@ -906,7 +966,9 @@ def etape_materiaux(man, corr_path, force=False):
     tex = textures_de_ville()
     log("textures :", len(tex), "dossiers de assets/textures")
     collection()
-    maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_BoisPeint": maitre_bois_peint(), "M_Plaque": maitre_plaque(),
+    vent_vegetal.tissus.collection_vent()                       # MPC_Vent doit exister avant les matériaux qui la lisent
+    maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_SurfaceVent": maitre_surface(tb, tm, tn, "M_SurfaceVent", True),
+               "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(), "M_Plaque": maitre_plaque(),
                "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
     try:                                                         # poil et marche de la mule (mule.py) : MI_mulecoat reste une instance de M_Mule
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -948,17 +1010,23 @@ def etape_materiaux(man, corr_path, force=False):
             maitre, params = "M_Vitrine", {**DEFAUT_VITRINE, **(V.get(nom) or V[base])}
         elif base in FEUILLES:
             a, b = FEUILLES[base]
-            maitre, params = "M_Vegetal", {**DEFAUT_VEGETAL, "Couleur": a, "Couleur2": b}
+            maitre, params = "M_Vegetal", {**DEFAUT_VEGETAL, "Couleur": a, "Couleur2": b, **vent_vegetal.params(vent_vegetal.VENT_FEUILLES, base)}
         elif nom in S or base in S:
             spec = dict(S.get(nom) or S[base])
-            maitre = "M_Surface"
+            maitre = "M_SurfaceVent" if base in vent_vegetal.VENT_ECORCES else "M_Surface"
             t = spec.pop("tex", None)
             t2 = spec.pop("tex2", None)
             params = {**DEFAUT_SURFACE, **spec}
+            if maitre == "M_SurfaceVent":
+                params.update(vent_vegetal.params(vent_vegetal.VENT_ECORCES, base))
             if (spec.get("UseCol") or spec.get("UseTint") or spec.get("UseTint2")) and "Couleur" not in spec:
                 params["Couleur"] = (1.0, 1.0, 1.0)           # la couleur vient alors des sommets ou de la copie : pas de facteur
             if t and t in tex:
                 textures.update(TexC=tex[t]["C"], TexR=tex[t]["R"], TexN=tex[t]["N"])
+                if base in RELIEF and "H" in tex[t] and tex[t]["H"]:             # briques et pavés : déplacement Nanite
+                    maitre = "M_SurfaceRelief"
+                    textures["TexH"] = tex[t]["H"]
+                    params["Profondeur"] = RELIEF[base]
             elif t:
                 params["UseTex"] = 0.0
             if t2 and t2 in tex:
@@ -993,9 +1061,19 @@ def etape_materiaux(man, corr_path, force=False):
                     if d.get("approx_alpha", 1) < 0.95 or "transparent" in d.get("indices", ()) or "Alpha" in imgs:
                         maitre = "M_Vegetal"
                         params = {**DEFAUT_VEGETAL, "UseTex": 1.0, "UseMasque": 1.0, "Teinte": (1, 1, 1)}
+        if maitre == "M_Surface" and base in vent_vegetal.VENT_ECORCES:        # troncs et branches Poly Haven
+            maitre = "M_SurfaceVent"
+            params.update(vent_vegetal.params(vent_vegetal.VENT_ECORCES, base))
         chemin = instance(nom_mi, maitres[maitre], params, textures)
         corr[nom] = {"asset": chemin + "." + nom_mi, "source": "ue_v2", "maitre": maitre, "slot": d["slot"], "lit": sorted(lit), "indices": d.get("indices", [])}
         nb += 1
+    for genre, slots in vent_vegetal.tissus.PENDULES.items():                  # enseignes qui se balancent (tissus.py) : fer et panneau peint, comme MI_iron et MI_glossc
+        for slot, nom_mi in slots.items():
+            spec = dict(S[slot])
+            params = {**DEFAUT_SURFACE, **spec, **vent_vegetal.params({"x": (0, 0, 100, 1)}, "x"), "VentType": vent_vegetal.tissus.TYPE_PENDULE[genre]}
+            if (spec.get("UseCol") or spec.get("UseTint") or spec.get("UseTint2")) and "Couleur" not in spec:
+                params["Couleur"] = (1.0, 1.0, 1.0)
+            instance(nom_mi, maitres["M_SurfaceVent"], params, {})
     Path(corr_path).parent.mkdir(parents=True, exist_ok=True)
     Path(corr_path).write_text(json.dumps(corr, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     log("matériaux :", nb, "instances ;", len(corr), "entrées dans", Path(corr_path).name)

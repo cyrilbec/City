@@ -254,7 +254,11 @@ class Graphe:
              "emis": unreal.MaterialProperty.MP_EMISSIVE_COLOR, "normal": unreal.MaterialProperty.MP_NORMAL,
              "opacite": unreal.MaterialProperty.MP_OPACITY, "masque": unreal.MaterialProperty.MP_OPACITY_MASK,
              "specular": unreal.MaterialProperty.MP_SPECULAR, "sss": unreal.MaterialProperty.MP_SUBSURFACE_COLOR,
-             "ao": unreal.MaterialProperty.MP_AMBIENT_OCCLUSION, "wpo": unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET}[prop]
+             "ao": unreal.MaterialProperty.MP_AMBIENT_OCCLUSION, "wpo": unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET,
+             "disp": getattr(unreal.MaterialProperty, "MP_DISPLACEMENT", None)}[prop]
+        if p is None:
+            ECHECS.append("sortie de déplacement absente de cette version d'Unreal")
+            return
         x = self.k_(x)
         if not MEL.connect_material_property(x.e, x.o, p):
             ECHECS.append("sortie impossible : " + prop)
