@@ -6,7 +6,7 @@ Entrée : out/vieux_carre/unreal_interieur/ (blender/export_unreal.py ... --inte
 Sous-étapes VC_INT=materiaux,meshes,placer,vitraux (défaut : les quatre ; VC_FORCE=1 réimporte les maillages et refait les textures) ;
 `vitraux` seul (matériaux de fonction de lumière + projecteurs du soleil à travers les vitraux, voir vitraux.py) recrée les lumières sans refaire le reste.
 VC_INT_FORCE=interieur_structure,... réimporte seulement ces maillages.
-Réglages : VC_INTERIEUR (dossier d'export), VC_LUM_INT (intensité des lampes, 6), VC_EXPO_INT (exposition de la nef, 12,5), VC_TEMP_INT (5000 K), VC_VITRAUX (éclat des vitraux, 2,2).
+Réglages : VC_INTERIEUR (dossier d'export), VC_LUM_INT (intensité des lampes, 6), VC_EXPO_INT (exposition de la nef, 12,5), VC_TEMP_INT (4100 K), VC_VITRAUX (éclat des vitraux, 2,2).
 
 Ce que ça fait :
   - matériaux `MI_Int_<matériau>` (dossier /Game/Ville/Materiaux) : réutilise M_Surface, M_Emissif et M_Vitrine ; `M_Vitrail` (nouveau maître : vitrail
@@ -42,7 +42,7 @@ TEXD = f"{DOSSIER}/Textures"
 TEXTURES = RACINE / "references" / "cathedrale_st_louis" / "modele" / "textures"
 LUM_INT = float(ENV.get("VC_LUM_INT") or 10.0)         # candelas par watt de Blender, multiplié par 1/(4 pi^2) : voir lampes()
 EXPO_INT = float(ENV.get("VC_EXPO_INT") or 12.5)       # exposition manuelle de la nef (dehors : 10,6 ; ici plus haut = plus clair ; 10 donnait une nef sombre et orangée, 12,5 : blancs et ors lumineux comme les photos)
-TEMP_INT = float(ENV.get("VC_TEMP_INT") or 5000)         # balance des blancs de la nef (dehors 7000 K) ; plus bas = plus bleu (5600 laissait la nef trop orangée)
+TEMP_INT = float(ENV.get("VC_TEMP_INT") or 4100)         # balance des blancs de la nef (dehors 7000 K) ; plus bas = plus bleu (5600 laissait la nef trop orangée ; 5000 : colonne B/R 0,48 contre 0,57 sur la photo ; 4100 : 0,57)
 VITRAUX = float(ENV.get("VC_VITRAUX") or 2.2)
 ETIQUETTE = "LumiereInterieur"
 
@@ -84,23 +84,23 @@ def S(rgb_, rug, metal=0.0, var=0.0, ech=1.5, **kw):
 
 def table_interieur():
     T = {}
-    T["M_mur_creme"] = S((0.82, 0.74, 0.56), 0.85, var=0.06, ech=1.2)
-    T["M_mur_jaune"] = S((0.84, 0.67, 0.36), 0.85, var=0.06, ech=1.2)
-    T["M_marbre_blanc"] = S((0.80, 0.77, 0.68), 0.35, var=0.08, ech=2.0)
+    T["M_mur_creme"] = S((0.70, 0.64, 0.52), 0.85, var=0.10, ech=1.2)       # V4 : mur du chœur et des fonds (les murs des bas-côtés ET des galeries sont `M_mur_jaune`) ; à séparer en deux matériaux dans build_coque.py : murs de galerie 1,2 fois la colonne et trop jaunes en jeu, 0,8 à 1,0 et B/R 0,60 à 0,66 sur la photo
+    T["M_mur_jaune"] = S((0.92, 0.66, 0.24), 0.85, var=0.10, ech=1.2)       # V4 : bas-côtés plus ocre par rapport aux colonnes (photo : mur/colonne 0,94/0,85/0,61)
+    T["M_marbre_blanc"] = S((0.80, 0.77, 0.68), 0.35, var=0.14, ech=2.0)
     T["M_stuc_voute"] = S((0.86, 0.80, 0.66), 0.7)
-    T["M_bois_peint"] = S((0.85, 0.81, 0.70), 0.6)
-    T["M_balustre_blanc"] = S((0.90, 0.88, 0.82), 0.5)
+    T["M_bois_peint"] = S((0.72, 0.63, 0.49), 0.6)       # V4 : planchers et bandeaux des galeries, plus sombres que les colonnes comme sur la photo (0,85 brûlait)
+    T["M_balustre_blanc"] = S((0.85, 0.80, 0.68), 0.5, var=0.05, ech=2.0)       # V4 : liserés, parapets et chambranles : au ton des colonnes (0,90/0,88/0,82 brûlait)
     T["M_tapis_rouge"] = S((0.38, 0.03, 0.04), 0.95, var=0.1, ech=8.0)
     T["M_stuc_dore"] = S((0.95, 0.72, 0.36), 0.28, 1.0, var=0.1, ech=4.0)
     T["M_orgue_facade"] = S((0.88, 0.83, 0.66), 0.6)
     T["M_tuyaux_etain"] = S((0.80, 0.79, 0.76), 0.22, 1.0)
     T["M_plafond_galerie"] = S((0.88, 0.87, 0.84), 0.8)
-    T["M_entablement"] = S((0.86, 0.81, 0.68), 0.6)
+    T["M_entablement"] = S((0.74, 0.60, 0.44), 0.6, var=0.05, ech=2.0)    # V4 : bandeau des galeries (la grande bande vue de la porte, repérée en peignant les matériaux de couleurs vives) : 1,18/1,30/1,46 de la colonne en jeu, 1,04 à 1,2 sur la photo
     T["M_retable_creme"] = S((0.86, 0.80, 0.64), 0.45)
     T["M_laiton"] = S((0.92, 0.72, 0.42), 0.22, 1.0)
     T["M_laiton_patine"] = S((0.20, 0.15, 0.08), 0.55, 1.0)
     T["M_bougie"] = S((0.93, 0.91, 0.85), 0.4)
-    T["M_bois_banc"] = S((0.24, 0.13, 0.055), 0.32, var=0.25, ech=25.0)
+    T["M_bois_banc"] = S((0.072, 0.027, 0.008), 0.30, var=0.30, ech=25.0)   # V4 : brun-rouge sombre et verni (0,24/0,13/0,055 donnait des bancs orange, 3 à 4 fois trop clairs)
     T["M_acajou"] = S((0.15, 0.05, 0.03), 0.25, var=0.25, ech=6.0)
     T["M_lambris_gris"] = S((0.55, 0.58, 0.53), 0.6)
     T["M_marbre_gris"] = S((0.32, 0.33, 0.33), 0.25, var=0.15, ech=3.0)
@@ -126,7 +126,7 @@ def table_interieur():
     T["M_defaut_interieur"] = S((0.6, 0.58, 0.52), 0.7)
     # lumières : toujours allumées (jour comme nuit) ; la fenêtre haute (ciel couvert) s'éteint la nuit
     T["M_ampoule_flamme"] = ("emissif", dict(Couleur=(1.0, 0.78, 0.5), EmCouleur=(1.0, 0.7, 0.4), EmJour=6.0, EmNuit=6.0, Rugosite=0.3))
-    T["M_flamme_cierge"] = ("emissif", dict(Couleur=(1.0, 0.62, 0.25), EmCouleur=(1.0, 0.5, 0.15), EmJour=8.0, EmNuit=8.0, Rugosite=0.3))
+    T["M_flamme_cierge"] = ("cierge", dict(Couleur=(1.0, 0.62, 0.25), EmCouleur=(1.0, 0.5, 0.15), EmJour=8.0, EmNuit=8.0, Rugosite=0.3))
     T["M_vitre_claire"] = ("emissif", dict(Couleur=(0.05, 0.05, 0.05), EmCouleur=(0.74, 0.80, 0.90), EmJour=1.4, EmNuit=0.15, Rugosite=0.2))
     # verres
     T["M_cristal"] = ("vitrine", dict(Couleur=(0.95, 0.95, 0.95), Opacite=1.0, OpaciteMin=0.3, Rugosite=0.02))
@@ -160,6 +160,24 @@ def maitre_vitrail(mu, gm, tb):
     return m
 
 
+def maitre_cierge(mu, gm):
+    """Flamme de cierge qui scintille : comme M_Emissif (jour/nuit par MPC_Ville.Nuit) mais l'émission est modulée dans le temps
+    par trois sinus de fréquences différentes, déphasés d'après la position (chaque flamme a son rythme). Moyenne 1 : l'éclat moyen ne change pas."""
+    m = mu.nouveau("M_Cierge")
+    g = gm.Graphe(m)
+    nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
+    force = g.lerp(g.sp("EmJour", 0.0, "Emission"), g.sp("EmNuit", 0.0, "Emission"), nuit) * mu.EM_UNITE
+    t = gm.X(g, g.n("Time"))
+    ph = g.dot(g.poswm(), (0.45, 0.31, 0.2))
+    vac = 1.0 + 0.16 * g.sin(t * 9.1 + ph) + 0.11 * g.sin(t * 15.7 + ph * 2.3) + 0.07 * g.sin(t * 3.3 + ph * 0.7)
+    g.sortie("emis", g.vp("EmCouleur", (1, 1, 1), "Emission") * force * vac)
+    g.sortie("base", (0.02, 0.02, 0.02))
+    g.sortie("rug", g.sp("Rugosite", 0.3, "Aspect"))
+    g.sortie("metal", 0.0)
+    mu.fin(m)
+    return m
+
+
 def etape_materiaux(man):
     gm, mu = _outils()
     EAL.make_directory(MAT)
@@ -170,6 +188,7 @@ def etape_materiaux(man):
     if not all(maitres.values()):
         raise RuntimeError("maîtres de matériaux absents : lancer d'abord l'étape `materiaux` de importer.py")
     maitres["M_Vitrail"] = maitre_vitrail(mu, gm, tb)
+    maitres["M_Cierge"] = maitre_cierge(mu, gm)
     for e in gm.ECHECS:
         log("ATTENTION :", e)
     T = table_interieur()
@@ -184,6 +203,8 @@ def etape_materiaux(man):
             maitre, params = "M_Surface", {**mu.DEFAUT_SURFACE, **p}
         elif genre == "emissif":
             maitre, params = "M_Emissif", {**mu.DEFAUT_EMISSIF, **p}
+        elif genre == "cierge":
+            maitre, params = "M_Cierge", {**mu.DEFAUT_EMISSIF, **p}
         elif genre == "vitrine":
             maitre, params = "M_Vitrine", {**mu.DEFAUT_VITRINE, **p}
         elif genre == "photo":
