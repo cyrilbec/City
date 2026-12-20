@@ -66,14 +66,20 @@ TISSUS.update({"pennant": {"cloth": "fanion"}, "store": {"clothc": "store_toile"
 # modules d'enseignes (blender/signs.py, quotidien.py) : « enseigne_<k> » (potence, panneau en drapeau) et « pendu_<k>_<chaîne> » (panneau pendu à une barre) se balancent d'un bloc.
 # Leurs emplacements `iron` et `glossc` reçoivent une instance de M_SurfaceVent (créée par materiaux_ue.py d'après MI_iron et MI_glossc, VentType 1 ou 2) ; le décalage est calculé par
 # vent_vegetal.HLSL_PENDULE (la potence et la barre, au-dessus de la charnière, ne bougent pas).
-PENDULES = {"enseigne": {"iron": "MI_iron_enseigne", "glossc": "MI_glossc_enseigne"}, "pendu": {"iron": "MI_iron_pendu", "glossc": "MI_glossc_pendu"}}
-TYPE_PENDULE = {"enseigne": 1.0, "pendu": 2.0}
+# « lanterne » (V3b) : le module `gas_lamp` (lanterne à gaz de façade, pendue par une chaîne au crochet d'un bras) : `iron` (M_SurfaceVent) et `flame` (M_EmissifVent, copie de M_Emissif
+# avec le même décalage), VentType 3 ; platine, bras et crochet ne bougent pas (le calcul ne déplace que ce qui est à moins de 22 cm de l'axe de la lanterne et sous le crochet).
+PENDULES = {"enseigne": {"iron": "MI_iron_enseigne", "glossc": "MI_glossc_enseigne"}, "pendu": {"iron": "MI_iron_pendu", "glossc": "MI_glossc_pendu"},
+            "lanterne": {"iron": "MI_iron_lanterne", "flame": "MI_flame_lanterne"}}
+TYPE_PENDULE = {"enseigne": 1.0, "pendu": 2.0, "lanterne": 3.0}
+MODULES_LANTERNE = ("gas_lamp",)
 
 
 def genre_pendule(nom):
-    """« enseigne » ou « pendu » d'après le nom sûr du module, sinon None."""
+    """« enseigne », « pendu » ou « lanterne » d'après le nom sûr du module, sinon None."""
+    if nom in MODULES_LANTERNE:
+        return "lanterne"
     g = nom.split("_")[0]
-    return g if g in PENDULES and "_" in nom else None
+    return g if g in PENDULES and g != "lanterne" and "_" in nom else None
 
 
 def log(*a):

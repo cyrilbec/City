@@ -44,7 +44,9 @@ return o * (min(L, Plafond) / max(L, 0.0001));
 
 # Enseignes qui se balancent (rigides, autour de leur charnière), dans le repère local de la copie (cm ; y = -y de Blender, comme les tissus) :
 # Ty 1 : « enseigne » (potence horizontale le long de y à z = 50 cm, panneau pendu en dessous : bascule dans x) ;
-# Ty 2 : « pendu » (barre horizontale le long de x à z = 0, panneau pendu par deux chaînes : bascule dans y, la barre elle-même ne bouge pas).
+# Ty 2 : « pendu » (barre horizontale le long de x à z = 0, panneau pendu par deux chaînes : bascule dans y, la barre elle-même ne bouge pas) ;
+# Ty 3 : « lanterne » (gas_lamp : lanterne pendue par une chaîne au crochet d'un bras scellé au mur, crochet en (0 ; 30 ; 58) cm ; elle se balance dans les deux sens autour du
+#        crochet, avec deux périodes proches (le mouvement tourne, il ne va pas et vient sur une ligne) ; ce qui est à plus de 22 cm de l'axe de la lanterne (platine, bras) ne bouge pas).
 # PL : position locale au repos ; V : vent ; AX, AY : axes locaux dans le monde. Rend la position locale décalée.
 HLSL_PENDULE = """
 float G = V.z; float Ph = V.w;
@@ -57,11 +59,21 @@ if (Ty < 1.5) {
     float th = clamp(0.3 * wx * G + (0.05 + 0.2 * G) * sin(6.2831853 * (0.62 * Tm + Ph)) * (0.7 + 0.3 * sin(6.2831853 * (0.17 * Tm + Ph * 3.0))), -0.45, 0.45);
     d.x = a * sin(th);
     d.z = a * (1.0 - cos(th));
-} else {
+} else if (Ty < 2.5) {
     float a = max(-PL.z - 1.6, 0.0);
     float th = clamp(0.3 * wy * G + (0.05 + 0.2 * G) * sin(6.2831853 * (0.47 * Tm + Ph)) * (0.7 + 0.3 * sin(6.2831853 * (0.13 * Tm + Ph * 3.0))), -0.45, 0.45);
     d.y = a * sin(th);
     d.z = a * (1.0 - cos(th));
+} else {
+    float2 q = PL.xy - float2(0.0, 30.0);
+    float a = max(58.0 - PL.z, 0.0) * step(dot(q, q), 484.0);
+    float amp = 0.035 + 0.13 * G;
+    float env = 0.65 + 0.35 * sin(6.2831853 * (0.11 * Tm + Ph * 3.0));
+    float tx = clamp(0.3 * wx * G + amp * env * sin(6.2831853 * (0.86 * Tm + Ph)), -0.32, 0.32);
+    float ty = clamp(0.3 * wy * G + amp * env * sin(6.2831853 * (0.74 * Tm + Ph * 1.7 + 0.25)), -0.32, 0.32);
+    d.x = a * sin(tx);
+    d.y = a * sin(ty);
+    d.z = a * (1.0 - cos(sqrt(tx * tx + ty * ty)));
 }
 return PL + d * Am;
 """
@@ -69,7 +81,7 @@ return PL + d * Am;
 
 def noeud_vent(g, sway, flutter, hauteur, amplitude=None, pendule=False):
     """Décalage des sommets (monde, cm) : à brancher sur la sortie « wpo ». Les quatre réels sont des paramètres de l'instance (valeurs par défaut données ici).
-    `pendule` : ajoute le balancement rigide des enseignes (paramètre VentType : 0 végétation, 1 enseigne, 2 pendu)."""
+    `pendule` : ajoute le balancement rigide des enseignes (paramètre VentType : 0 végétation, 1 enseigne, 2 pendu, 3 lanterne)."""
     X = graphe_mat.X                                  # la classe du module rechargé, celle que Graphe (materiaux_ue) reconnaît
     tm = X(g, g.n("Time"))
     ow = X(g, g.n("ObjectPositionWS"))

@@ -230,22 +230,28 @@ def patine(g, c, p, force):
 
 
 
+NUIT_FLAQUES = 0.85              # part de l'humidité du sol la nuit (MPC_Ville.Nuit) : flaques et caniveau mouillés (Humide = 1 : tout)
+
+
 def mouille(g, p, nz=None):
     """Humidité du sol (paramètre Mouille de l'instance x max(MPC_Ville.Nuit, MPC_Ville.Humide)) : (wf, fq).
     wf, 0..1 : chaussée et trottoirs s'assombrissent et deviennent brillants (Lumen les fait refléter lampes et néons), plus fort par endroits.
     fq, 0..1 : flaques (plaques nettes de 1 à 3 m sur les surfaces horizontales, miroir sombre, creux de la photo aplani) ; leur étendue croît avec l'humidité
-    (de nuit 0,6 comme avant l'ajout de Humide : MPC_Ville.Humide = 1 les agrandit et les fait apparaître de jour)."""
+    (de nuit NUIT_FLAQUES, 0,85 depuis V3b, 0,6 avant : MPC_Ville.Humide = 1 les agrandit encore et les fait apparaître de jour)."""
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
     hum = g.mpc(f"{MAT}/MPC_Ville", "Humide")
     moui = g.sp("Mouille", 0.0, "Aspect")
     fl = g.ramp(g.bruit(p, 0.45 / 100, 4), 0.3, 0.62)
     wf = moui * g.mx(nuit, hum) * (0.7 + 0.3 * fl)
+    quant = moui * g.mx(hum, nuit * NUIT_FLAQUES)
+    g.quant = quant                                       # lu par M_Plaque (ruban d'eau du caniveau)
     if nz is None:
         return wf, 0.0
-    quant = moui * g.mx(hum, nuit * 0.6)
     pm = g.bruit(p, 0.3 / 100, 3) * 0.7 + g.bruit(p * (1.7, 1.7, 1.7), 0.6 / 100, 2) * 0.3
     plat = g.ramp(nz, 0.9, 0.98)
-    return wf, g.ss(0.65 - 0.13 * quant, 0.69 - 0.13 * quant, pm) * plat * g.ss(0.02, 0.1, quant)
+    fq = g.ss(0.66 - 0.16 * quant, 0.70 - 0.16 * quant, pm) * plat * g.ss(0.02, 0.1, quant)
+    creux = g.sp("Creux", 0.0, "Aspect")                  # 1 : creux de la chaussée (nid-de-poule) : l'eau s'y rassemble toujours, avant les flaques de bruit
+    return wf, g.mx(fq, creux * plat * g.ss(0.02, 0.1, quant))
 
 
 # ------------------------------------------------------------------ M_Surface
@@ -318,7 +324,7 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     c = g.lerp(c, tc2, chip)
     nz = X(g, g.n("VertexNormalWS")).z
     wf, fq = mouille(g, p, nz)
-    g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.55, fq))
+    g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.42, fq))
     g.sortie("rug", g.lerp(g.lerp(g.sat(g.lerp(rug, tr.g_, use_tex)), 0.07, wf), 0.025, fq))
     g.sortie("metal", metal)
     g.sortie("emis", emis)
@@ -418,9 +424,15 @@ def maitre_plaque():
     a_toit = g.ramp(x_t, 0.26, 0.5) * 0.9
     x_c = (1.0 - rr_c(g, u, v)) + ((b((1.4, 1.4, 1.4), 1.0, 5) - 0.5) * 0.7 + (fine - 0.5) * 0.2)
     a_toitc = g.ramp(x_c, 0.3, 0.62) * 0.9
+    # caniveau mouillé (w_gut) : un ruban d'eau le long de la bordure (v = 1 à la bordure, 0 à 35 cm), de 8 à 33 cm de large d'après un bruit lent, qui s'élargit avec l'humidité
+    wf, _fq = mouille(g, p)
+    q = g.quant * W["Gout"]
+    larg = 0.22 + 0.72 * g.ss(0.3, 0.7, g.bruit(p, 1.1 / 100, 3))
+    prof = (1.0 - v) + (g.bruit(p, 0.12 / 100, 3) - 0.5) * 0.3                 # distance à la bordure (0 à 1), bord irrégulier
+    ruban = g.ss(0.0, 0.1, larg * g.ss(0.02, 0.35, q) - prof) * g.ss(0.02, 0.1, q)
     a = (W["Toit"] * a_toit + W["ToitC"] * a_toitc + W["Coul"] * a_coul + W["Pied"] * a_pied + W["Sel"] * a_sel + W["Gout"] * a_gout + W["Trace"] * a_trace
          + W["Huile"] * a_huile + W["Base"] * a_base + W["Trait"] * a_trait)
-    a = g.sat(a)
+    a = g.mx(g.sat(a), ruban)
     dur = g.sp("Dur", 0.0, "Masque")                     # 1 : bord franc (peinture au sol), sinon tramage des taches
     masque = g.custom("return H > 0.5 ? (A > 0.5 ? 1.0 : 0.0) : (A > InterleavedGradientNoise(Parameters.SvPosition.xy, ResolvedView.StateFrameIndexMod8) ? 1.0 : 0.0);",
                       {"A": a, "H": dur}, 1, "tramage")
@@ -434,9 +446,8 @@ def maitre_plaque():
     dots = g.ramp(b((38, 38, 38), 1.0, 2), 0.62, 0.7)
     orange = g.lerp(lich, (0.42, 0.25, 0.05), dots * g.ramp(b((2.2, 2.2, 2.2), 1.0, 2), 0.5, 0.65))
     col_m = g.lerp(orange, moss * (0.7, 0.85, 0.6), g.ramp(patch, 0.45, 0.6))
-    wf, _fq = mouille(g, p)
-    g.sortie("base", g.lerp(base, col_m * g.lerp((1, 1, 1), decode_col(g), g.sp("UseCol", 0.0, "Couleur")), mousse) * g.lerp(1.0, 0.5, wf))
-    g.sortie("rug", g.lerp(g.sp("Rugosite", 0.92, "Aspect"), 0.1, wf))
+    g.sortie("base", g.lerp(base, col_m * g.lerp((1, 1, 1), decode_col(g), g.sp("UseCol", 0.0, "Couleur")), mousse) * g.lerp(1.0, 0.5, wf) * g.lerp(1.0, 0.6, ruban))
+    g.sortie("rug", g.lerp(g.lerp(g.sp("Rugosite", 0.92, "Aspect"), 0.1, wf), 0.025, ruban))
     g.sortie("metal", 0.0)
     fin(m)
     return m
@@ -476,8 +487,9 @@ def maitre_vegetal(tb, tm):
 
 
 # ------------------------------------------------------------------ M_Emissif
-def maitre_emissif():
-    m = nouveau("M_Emissif")
+def maitre_emissif(nom="M_Emissif", vent=False):
+    """`vent` : M_EmissifVent, copie qui porte le décalage des sommets des enseignes et lanternes pendues (vent_vegetal.noeud_vent, VentType)."""
+    m = nouveau(nom, max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0) if vent else nouveau(nom)
     g = Graphe(m)
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
     ej, en = g.sp("EmJour", 0.0, "Emission"), g.sp("EmNuit", 0.0, "Emission")
@@ -490,6 +502,8 @@ def maitre_emissif():
     g.sortie("base", couleur_de_base(g, (0.5, 0.5, 0.5)))
     g.sortie("rug", g.sp("Rugosite", 0.3, "Aspect"))
     g.sortie("metal", g.sp("Metal", 0.0, "Aspect"))
+    if vent:
+        g.sortie("wpo", vent_vegetal.noeud_vent(g, 0, 0, 100, pendule=True))
     fin(m)
     return m
 
@@ -900,6 +914,8 @@ def table():
     for k in S:
         if k.startswith("w_"):                                      # plaques de chaussée et de trottoir (w_sw_*, w_crack...)
             S[k]["Mouille"] = 1.0
+    if "w_hole" in S:
+        S["w_hole"]["Creux"] = 1.0                                  # nid-de-poule : l'eau s'y rassemble toujours (V3b)
     for k in P:
         if k.startswith("w_") or k == "paintline":
             P[k]["Mouille"] = 1.0
@@ -969,7 +985,7 @@ def etape_materiaux(man, corr_path, force=False):
     vent_vegetal.tissus.collection_vent()                       # MPC_Vent doit exister avant les matériaux qui la lisent
     maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_SurfaceVent": maitre_surface(tb, tm, tn, "M_SurfaceVent", True),
                "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(), "M_Plaque": maitre_plaque(),
-               "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
+               "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_EmissifVent": maitre_emissif("M_EmissifVent", True), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
     try:                                                         # poil et marche de la mule (mule.py) : MI_mulecoat reste une instance de M_Mule
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import mule
@@ -1069,8 +1085,12 @@ def etape_materiaux(man, corr_path, force=False):
         nb += 1
     for genre, slots in vent_vegetal.tissus.PENDULES.items():                  # enseignes qui se balancent (tissus.py) : fer et panneau peint, comme MI_iron et MI_glossc
         for slot, nom_mi in slots.items():
+            vent = {**vent_vegetal.params({"x": (0, 0, 100, 1)}, "x"), "VentType": vent_vegetal.tissus.TYPE_PENDULE[genre]}
+            if slot in E:                                                       # flamme de la lanterne pendue : émissif
+                instance(nom_mi, maitres["M_EmissifVent"], {**DEFAUT_EMISSIF, **E[slot], **vent}, {})
+                continue
             spec = dict(S[slot])
-            params = {**DEFAUT_SURFACE, **spec, **vent_vegetal.params({"x": (0, 0, 100, 1)}, "x"), "VentType": vent_vegetal.tissus.TYPE_PENDULE[genre]}
+            params = {**DEFAUT_SURFACE, **spec, **vent}
             if (spec.get("UseCol") or spec.get("UseTint") or spec.get("UseTint2")) and "Couleur" not in spec:
                 params["Couleur"] = (1.0, 1.0, 1.0)
             instance(nom_mi, maitres["M_SurfaceVent"], params, {})

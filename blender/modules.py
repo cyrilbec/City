@@ -359,11 +359,16 @@ def modern_lamp():
 
 
 def gas_lamp():
-    """Lanterne à gaz murale, flamme visible."""
+    """Lanterne à gaz de façade : la lanterne PEND, par une courte chaîne, au crochet d'un bras en volute scellé au mur (elle se balance au vent dans Unreal : genre
+    « lanterne » de tissus.py, pivot au crochet z = 0,58 m, axe de la lanterne en y = -0,3 m). Platine, bras et volute sont fixes ; seul ce qui pend, autour de l'axe, bouge."""
     b = MeshBuf()
-    b.box(ID, -.06, .06, -.03, 0, -.35, .1, "iron")
-    b.tube([(0, 0, -.28), (0, -.18, -.3), (0, -.3, -.18), (0, -.3, -.06)], .013, "iron")
+    zb = .6                                                     # niveau du bras
+    b.box(ID, -.06, .06, -.035, 0, zb - .2, zb + .22, "iron")   # platine au mur
+    b.tube([(0, -.02, zb), (0, -.12, zb + .035), (0, -.23, zb + .03), (0, -.3, zb - .01)], .014, "iron")        # bras horizontal, retombant en crochet
+    b.tube([(0, -.04, zb + .19), (0, -.1, zb + .12), (0, -.2, zb + .08), (0, -.24, zb + .05)], .009, "iron")    # volute au-dessus
     F = Frame((0, -.3, 0))
+    for k in range(3):                                          # chaîne : trois maillons entre le crochet et le sommet de la lanterne
+        b.box(F, -.006, .006, -.004, .004, .5 + k * .03, .52 + k * .03, "iron")
     lantern_head(b, F, 0, .17, None)
     b.frustum(F, 0, 0, .016, .03, .05, .11, 6, "flame")
     b.frustum(F, 0, 0, .03, .0, .11, .21, 6, "flame")
