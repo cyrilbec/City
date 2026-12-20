@@ -117,6 +117,12 @@ def premier_export(exp):
     return sum(1 for v in tous if v.get("empreinte")) < len(tous) / 2          # presque rien d'enregistré : export complet, en parallèle
 
 
+def vie_perimee(out):
+    """vie.json existe mais date d'avant ville.blend (les sièges et figurants de la scène ont pu bouger)."""
+    v, b = out / "vie.json", out / "ville.blend"
+    return v.exists() and b.exists() and v.stat().st_mtime < b.stat().st_mtime
+
+
 def vers_unreal(a, out, preset=None, seed=None):
     """Option --unreal : plan -> Blender (seulement si les sources ont changé) -> export incrémental -> import Unreal incrémental -> HLOD si des cases ont changé.
     Ne refait que ce qui a changé (docs/UNREAL.md, « Règle : ne refaire que ce qui a changé »). --a-blanc : montre ce qui serait refait, sans rien lancer.
@@ -149,6 +155,8 @@ def vers_unreal(a, out, preset=None, seed=None):
     if a.a_blanc:
         print("À BLANC : rien n'est lancé.")
         print(f"  Blender : {'ville.blend à jour (sources inchangées) : pas de reconstruction' if ok_blend and not a.scene else 'ville.blend sera reconstruite (sources changées ou --3d)'}")
+        if vie_perimee(out):
+            print("  vie.json : plus ancien que ville.blend : il sera recalculé (puis l'étape foule refaite)")
         print("  export  : incrémental ; il ne réécrit que les FBX dont l'empreinte change (le plan ci-dessous date du dernier export)")
         if (exp / "manifest.json").exists() and not premier_export(exp):
             p = etat_unreal.plan(exp, forcer, complet)
@@ -167,6 +175,13 @@ def vers_unreal(a, out, preset=None, seed=None):
         note_build(out, hs)
     else:
         saute.append("Blender (ville.blend à jour)")
+    # 1b. vie.json : ses chaises, bancs et figurants viennent de ville.blend ; s'il est plus ancien qu'elle, les passants assis de foule.py
+    #     tombent à côté des sièges (20/12 : 139 assis dans le vide). On le recalcule comme --vie, ce qui fait rejouer l'étape foule.
+    if vie_perimee(out):
+        code = lance_blender("blender/vie.py", ["enrichir", str(out)])
+        if code:
+            return code
+        refait.append("vie.json (plus ancien que ville.blend)")
     # 2. export incrémental
     n = PROCESSUS_EXPORT if premier_export(exp) else 1
     code = lance_export(out, exp, a.zone, False, n)
