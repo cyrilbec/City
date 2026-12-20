@@ -85,66 +85,113 @@ def _vieillir(rng, img, force=1.0):
 
 
 # --------------------------------------------------------------------- portraits
-PEAUX = [(0.88, 0.68, 0.55), (0.80, 0.60, 0.46), (0.70, 0.50, 0.38), (0.92, 0.76, 0.64), (0.52, 0.36, 0.27)]
+PEAUX = [(0.82, 0.56, 0.40), (0.76, 0.50, 0.34), (0.66, 0.42, 0.28), (0.86, 0.62, 0.46), (0.50, 0.32, 0.22)]
 FONDS = [(0.12, 0.10, 0.05), (0.07, 0.07, 0.06), (0.17, 0.12, 0.07), (0.06, 0.09, 0.10), (0.20, 0.17, 0.12), (0.22, 0.15, 0.09)]
-HABITS = [(0.05, 0.05, 0.06), (0.10, 0.09, 0.14), (0.16, 0.10, 0.07), (0.12, 0.17, 0.14), (0.04, 0.04, 0.04)]
-CHEVEUX = [(0.05, 0.04, 0.03), (0.28, 0.20, 0.10), (0.50, 0.48, 0.44), (0.14, 0.10, 0.07), (0.62, 0.60, 0.56)]
+HABITS = [(0.035, 0.032, 0.035), (0.045, 0.045, 0.07), (0.07, 0.04, 0.03), (0.04, 0.06, 0.05), (0.025, 0.025, 0.025)]
+CHEVEUX = [(0.05, 0.04, 0.03), (0.22, 0.15, 0.08), (0.36, 0.34, 0.31), (0.12, 0.08, 0.05), (0.42, 0.40, 0.37)]
 
 
-def portrait(seed, w=192, h=240):
-    """Buste a l'huile : visage clair sur fond sombre, veston, col blanc, noeud papillon ou jabot ; invente."""
+def portrait(seed, w=224, h=280):
+    """Buste a l'huile : fond sombre brun, veston et col tres sombres, chemise claire etroite, tete ovale modelee par une
+    lumiere venant de la gauche (orbites, nez, bouche, oreilles, cheveux a meches), teint chaud. Invente, aucun modele reel."""
     rng = np.random.default_rng(1000 + seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     X, Y = xx / w, yy / h
     fond = np.array(FONDS[rng.integers(len(FONDS))])
-    img = fond[None, None, :] * (0.6 + 0.9 * (1 - Y)[..., None] * (0.6 + 0.7 * X[..., None]))
+    img = fond[None, None, :] * (0.55 + 0.9 * (1 - Y)[..., None] * (0.5 + 0.8 * (1 - X[..., None]))) * (0.85 + 0.3 * _fbm(rng, h, w, 14)[..., None])
     peau = np.array(PEAUX[rng.integers(len(PEAUX))])
     habit = np.array(HABITS[rng.integers(len(HABITS))])
     cheveu = np.array(CHEVEUX[rng.integers(len(CHEVEUX))])
-    femme = rng.random() < 0.3
-    cx = 0.5 + rng.uniform(-0.05, 0.05)
-    cy = 0.36 + rng.uniform(-0.03, 0.03)
-    ep = (_ellipse(X, Y, cx, 1.12, 0.5, 0.52) < 1) & (Y > 0.6)
-    img[ep] = habit * (0.8 + 0.7 * (1 - X[ep])[:, None])
-    # chemise : triangle clair sous le cou, revers du veston plus sombres
-    cv = (np.abs(X - cx) < (Y - 0.56) * 0.22) & (Y > 0.56) & (Y < 1.0) & ep
-    img[cv] = (np.array([0.80, 0.76, 0.66]) if not femme else peau * 0.95) * (0.8 + 0.3 * Y[cv][:, None])
-    if not femme and rng.random() < 0.8:
-        nd = _ellipse(X, Y, cx, 0.62, 0.07, 0.022) < 1
-        img[nd] = habit * 0.5
-    cou = (np.abs(X - cx) < 0.075) & (Y > cy + 0.12) & (Y < 0.6)
-    img[cou] = peau * 0.75
-    if femme or rng.random() < 0.7:
-        ch = _ellipse(X, Y, cx, cy - 0.03, 0.2, 0.25) < 1
+    femme = rng.random() < 0.28
+    cx = 0.5 + rng.uniform(-0.04, 0.04)
+    cy = 0.37 + rng.uniform(-0.02, 0.02)
+    tourne = rng.uniform(-0.035, 0.035)           # trois quarts : decalage du nez et des traits
+    # buste : epaules larges, tissu sombre a plis
+    ep = (_ellipse(X, Y, cx, 1.2, 0.46, 0.56) < 1) & (Y > 0.58)
+    plis = 0.8 + 0.35 * _fbm(rng, h, w, 9)[..., None] + 0.2 * np.sin((X * 14 + Y * 5)[..., None])
+    lum_tissu = (0.7 + 0.8 * (1 - X)[..., None])
+    img[ep] = (habit[None, None, :] * plis * lum_tissu)[ep]
+    # chemise : triangle clair etroit, plastron ; col blanc
+    cv = (np.abs(X - cx) < (Y - 0.56) * 0.17) & (Y > 0.56) & (Y < 0.98) & ep
+    if femme:
+        img[cv] = peau * 0.85 * (0.8 + 0.3 * Y[cv][:, None])
+    else:
+        img[cv] = np.array([0.62, 0.58, 0.48]) * (0.75 + 0.3 * (1 - np.abs(X[cv] - cx) * 5)[:, None])
+        col = (np.abs(np.abs(X - cx) - 0.075 - (Y - 0.56) * 0.3) < 0.016) & (Y > 0.54) & (Y < 0.68)
+        img[col] = np.array([0.68, 0.64, 0.54])
+        if rng.random() < 0.8:
+            nd = _ellipse(X, Y, cx, 0.64, 0.06, 0.02) < 1
+            img[nd] = habit * 0.6
+    # cou (ombre sous le menton)
+    cou = (np.abs(X - cx) < 0.068) & (Y > cy + 0.14) & (Y < 0.6)
+    ombre = np.clip(1.15 - (Y - cy - 0.14) * 0, 0, 1) * (0.55 + 0.35 * np.clip((Y - cy - 0.2) * 6, 0, 1))
+    img[cou] = (peau[None, :] * ombre[cou][:, None])
+    # cheveux derriere la tete
+    if femme or rng.random() < 0.8:
+        ch = _ellipse(X, Y, cx, cy - 0.025, 0.205, 0.255) < 1
         if femme:
-            ch |= _ellipse(X, Y, cx, cy + 0.12, 0.24, 0.27) < 1
-        img[ch] = cheveu * (0.7 + 0.5 * Y[ch][:, None])
-    tete = _ellipse(X, Y, cx, cy, 0.158, 0.2)
+            ch |= _ellipse(X, Y, cx, cy + 0.12, 0.235, 0.28) < 1
+        meches = 0.75 + 0.45 * _fbm(rng, h, w, 40)[..., None] 
+        img[ch] = (cheveu[None, None, :] * meches * (0.6 + 0.6 * (1 - X)[..., None]))[ch]
+    # tete en oeuf : plus large au front qu'au menton
+    dy = (Y - cy) / 0.205
+    larg = 0.150 * (1 - 0.30 * np.clip(dy, -1, 1) ** 2 * (dy > 0) - 0.10 * (dy < 0) * dy ** 2)
+    tete = ((X - cx - tourne * 0.4) / np.maximum(larg, 1e-3)) ** 2 + dy ** 2
     m = tete < 1
-    lum = 0.62 + 0.45 * (1 - np.clip(tete, 0, 1)) + 0.35 * (0.5 - X)
-    img[m] = peau[None, :] * lum[m][:, None]
-    front = _ellipse(X, Y, cx, cy - 0.12, 0.16, 0.085) < 1
-    if rng.random() < 0.7:
-        img[front & m] = cheveu * 0.9
+    rond = np.sqrt(np.clip(1 - tete, 0, 1))        # normale approchee : 0 au bord, 1 au centre
+    lum = 0.30 + 0.55 * rond + 0.55 * (0.45 - X) * (0.4 + rond) - 0.1 * (dy > 0.55)
+    chaud = peau * np.array([1.0, 0.95, 0.9])
+    base = chaud[None, None, :] * np.clip(lum, 0.15, 1.15)[..., None]
+    # joues plus rouges, front plus clair
+    joues = np.zeros((h, w), np.float32)
     for s in (-1, 1):
-        ye = _ellipse(X, Y, cx + s * 0.062, cy - 0.015, 0.026, 0.013) < 1
-        img[ye] = img[ye] * 0.22
-        sour = _ellipse(X, Y, cx + s * 0.062, cy - 0.045, 0.034, 0.008) < 1
-        img[sour & m] = img[sour & m] * 0.55
-    nez = _ellipse(X, Y, cx, cy + 0.04, 0.014, 0.034) < 1
-    img[nez & m] = img[nez & m] * 0.8
-    mo = _ellipse(X, Y, cx, cy + 0.105, 0.05, 0.008) < 1
-    img[mo] = peau * 0.4
-    if rng.random() < 0.45:
-        mou = _ellipse(X, Y, cx, cy + 0.082, 0.075, 0.016) < 1
-        img[mou & m] = cheveu * 0.9
-    img = flou(img.astype(np.float32), 2, 2)
-    img = _vieillir(rng, img, 0.8)
-    if rng.random() < 0.35:       # passe-partout creme
-        bd = int(0.1 * w)
+        joues += np.exp(-((X - cx - s * 0.085) ** 2 / 0.0016 + (Y - cy - 0.05) ** 2 / 0.0030))
+    base = base * (1 + 0.18 * joues[..., None] * np.array([0.6, -0.15, -0.3])[None, None, :] + 0.0)
+    img[m] = base[m]
+    # orbites : fortes ombres douces + sourcils
+    for s in (-1, 1):
+        ex = cx + s * 0.064 + tourne * 0.6
+        orb = np.exp(-((X - ex) ** 2 / 0.0020 + (Y - cy + 0.012) ** 2 / 0.0007))
+        img[m] = img[m] * (1 - 0.55 * orb[m][:, None])
+        oeil = _ellipse(X, Y, ex, cy - 0.012, 0.024, 0.0095) < 1
+        img[oeil & m] = np.array([0.80, 0.72, 0.62]) * 0.75
+        iris = _ellipse(X, Y, ex + s * 0.0, cy - 0.012, 0.0105, 0.0095) < 1
+        img[iris & m] = np.array([0.05, 0.035, 0.03])
+        sour = _ellipse(X, Y, ex, cy - 0.045, 0.034, 0.0075) < 1
+        img[sour & m] = cheveu * 0.7
+    # nez : arete claire d'un cote, ombre de l'autre, narines
+    nez = np.exp(-((X - cx - tourne + 0.008) ** 2 / 0.00006 + (Y - cy - 0.02) ** 2 / 0.0014))
+    img[m] = img[m] * (1 + 0.16 * nez[m][:, None])
+    ombre_nez = np.exp(-((X - cx - tourne - 0.032) ** 2 / 0.00022 + (Y - cy - 0.045) ** 2 / 0.0011))
+    img[m] = img[m] * (1 - 0.42 * ombre_nez[m][:, None])
+    narine = _ellipse(X, Y, cx + tourne, cy + 0.072, 0.03, 0.007) < 1
+    img[narine & m] = img[narine & m] * 0.5
+    # bouche : levre inferieure rosee, ligne sombre
+    bouche = _ellipse(X, Y, cx + tourne * 0.6, cy + 0.115, 0.043, 0.012) < 1
+    img[bouche & m] = img[bouche & m] * np.array([1.0, 0.62, 0.58]) * 0.8
+    ligne = _ellipse(X, Y, cx + tourne * 0.6, cy + 0.108, 0.043, 0.0035) < 1
+    img[ligne & m] = peau * 0.25
+    menton = np.exp(-((X - cx) ** 2 / 0.003 + (Y - cy - 0.178) ** 2 / 0.0012))
+    img[m] = img[m] * (1 - 0.18 * menton[m][:, None])
+    if rng.random() < 0.4:                       # moustache ou favoris
+        mou = _ellipse(X, Y, cx + tourne * 0.6, cy + 0.093, 0.062, 0.014) < 1
+        img[mou & m] = cheveu * 0.85
+    if (not femme) and rng.random() < 0.3:       # barbe
+        ba = (tete > 0.5) & m & (Y > cy + 0.08)
+        img[ba] = cheveu * 0.8
+    if rng.random() < 0.7:                       # cheveux au front
+        front = (_ellipse(X, Y, cx, cy - 0.115, 0.158, 0.075) < 1) & m
+        img[front] = (cheveu[None, :] * (0.7 + 0.5 * rng.random((front.sum(), 1))))
+    oreilles = [(_ellipse(X, Y, cx + s * 0.157, cy + 0.02, 0.014, 0.03) < 1) & ~m for s in (-1, 1)]
+    for o in oreilles:
+        img[o] = peau * 0.55
+    img = flou(img.astype(np.float32), 1, 1)
+    img = _vieillir(rng, img, 0.7)
+    if rng.random() < 0.3:        # passe-partout creme
+        bd = int(0.09 * w)
         mask = np.ones((h, w), bool)
         mask[bd:-bd, bd:-bd] = False
-        img[mask] = np.array([0.72, 0.66, 0.50]) * (0.8 + 0.2 * rng.random())
+        img[mask] = np.array([0.62, 0.55, 0.40]) * (0.8 + 0.2 * rng.random())
     return _rgba(np.clip(img, 0, 1))
 
 
@@ -237,19 +284,25 @@ def affiche(seed, w=180, h=250):
 
 
 # ------------------------------------------------------------------ griffonnages
-def _trait(img, pts, ep):
-    """Trace une polyligne (pixels) avec un pinceau carre d'epaisseur ep (1 = un pixel)."""
+def _trait(img, pts, ep, lab=None, cid=0):
+    """Trace une polyligne (pixels) avec un pinceau rond d'epaisseur ep ; lab memorise la couleur de feutre (indice)."""
     h, w = img.shape[:2]
-    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
-        xs = np.linspace(x0, x1, n).astype(int)
-        ys = np.linspace(y0, y1, n).astype(int)
-        for dx in range(-ep, ep + 1):
-            for dy in range(-ep, ep + 1):
-                if dx * dx + dy * dy <= ep * ep + 1:
-                    px, py = xs + dx, ys + dy
-                    ok = (px >= 0) & (px < w) & (py >= 0) & (py < h)
-                    img[py[ok], px[ok]] = 1.0
+    P = [np.asarray(p, np.float32) for p in pts]
+    seg = []
+    for p, q in zip(P[:-1], P[1:]):
+        n = int(max(abs(q[0] - p[0]), abs(q[1] - p[1]))) + 1
+        seg.append(np.linspace(p, q, n))
+    if not seg:
+        return
+    xy = np.concatenate(seg).astype(int)
+    for dx in range(-ep, ep + 1):
+        for dy in range(-ep, ep + 1):
+            if dx * dx + dy * dy <= ep * ep + 1:
+                px, py = xy[:, 0] + dx, xy[:, 1] + dy
+                ok = (px >= 0) & (px < w) & (py >= 0) & (py < h)
+                img[py[ok], px[ok]] = 1.0
+                if lab is not None:
+                    lab[py[ok], px[ok]] = cid
 
 
 def _lisser(pts, sub=5):
@@ -271,55 +324,82 @@ def _coeur(cx, cy, s):
     return [(cx + s * a / 17, cy + s * b / 17) for a, b in zip(x, y)]
 
 
-def griffonnages(seed, w=1024, h=1024, nb_mots=170):
-    """Masque (0..1) de traits de feutre : 'mots' de boucles et de jambages, coeurs, etoiles, soulignes. Illisible."""
+def griffonnages(seed, w=1024, h=1024, nb_mots=170, nb_couleurs=1, poids_couleurs=None):
+    """Traits de feutre : 'mots' de boucles et de jambages, signatures a grands paraphes, coeurs, etoiles, spirales,
+    soulignes, dates en chiffres illisibles. Rend (masque 0..1, indices de couleur). Aucun mot ne se lit."""
     rng = np.random.default_rng(5000 + seed)
     m = np.zeros((h, w), np.float32)
+    lab = np.zeros((h, w), np.uint8)
+    echelle = h / 1024.0
     for _ in range(nb_mots):
-        x, y = rng.uniform(0.02, 0.85) * w, rng.uniform(0.03, 0.97) * h
-        taille = rng.uniform(0.025, 0.05) * h
-        ang = rng.uniform(-0.5, 0.5) + (math.pi / 2 if rng.random() < 0.12 else 0)
-        ep = int(rng.choice([1, 2, 2]))
+        x, y = rng.uniform(0.0, 0.95) * w, rng.uniform(0.0, 1.0) * h
+        taille = rng.uniform(0.014, 0.05) * h
+        ang = rng.uniform(-0.6, 0.6) + (math.pi / 2 if rng.random() < 0.15 else 0) + (math.pi if rng.random() < 0.1 else 0)
+        ep = max(1, int(round(rng.choice([1, 1.5, 2, 2, 3]) * echelle)))
+        cid = int(rng.choice(nb_couleurs, p=poids_couleurs)) if nb_couleurs > 1 else 0
         kind = rng.random()
-        if kind < 0.72:            # un mot de n lettres
-            n = int(rng.integers(3, 9))
-            pen = rng.uniform(0.15, 0.45)
+        if kind < 0.55:            # un mot de n lettres
+            n = int(rng.integers(3, 10))
+            pen = rng.uniform(0.1, 0.4)
+            x0, y0 = x, y
             for _l in range(n):
                 nb = int(rng.integers(3, 7))
                 loc = [(rng.uniform(0, 0.6) * taille, rng.uniform(-0.8, 0.8) * taille) for _ in range(nb)]
-                pts = [(x + (lx + 0.0) * math.cos(ang) - ly * math.sin(ang), y + lx * math.sin(ang) + ly * math.cos(ang)) for lx, ly in loc]
-                _trait(m, _lisser(pts), ep)
-                x += taille * 0.65 * math.cos(ang)
-                y += taille * 0.65 * math.sin(ang) + rng.uniform(-pen, pen) * 2
-            if rng.random() < 0.4:   # souligne
-                _trait(m, [(x - n * taille * 0.65 * math.cos(ang), y + taille * 0.9), (x, y + taille * 0.9 + rng.uniform(-3, 3))], ep)
-        elif kind < 0.84:
-            _trait(m, _coeur(x, y, taille * 1.2), ep)
-        elif kind < 0.92:
-            pts = [(x + taille * math.cos(a), y + taille * math.sin(a)) for a in np.arange(0, 2 * math.pi * 2.5, 2 * math.pi * 2 / 5)]
-            _trait(m, pts, ep)
-        else:
-            cx, cy = x, y
-            pts = [(cx + (taille * (0.4 + 0.1 * k)) * math.cos(0.8 * k), cy + (taille * (0.4 + 0.1 * k)) * math.sin(0.8 * k)) for k in range(18)]
-            _trait(m, _lisser(pts), ep)
-    return flou(m, 1, 1)
+                pts = [(x + lx * math.cos(ang) - ly * math.sin(ang), y + lx * math.sin(ang) + ly * math.cos(ang)) for lx, ly in loc]
+                _trait(m, _lisser(pts), ep, lab, cid)
+                x += taille * 0.62 * math.cos(ang)
+                y += taille * 0.62 * math.sin(ang) + rng.uniform(-pen, pen) * 2
+            if rng.random() < 0.45:
+                _trait(m, [(x0, y0 + taille * 0.95), (x, y + taille * 0.95 + rng.uniform(-4, 4))], ep, lab, cid)
+        elif kind < 0.72:          # signature : grand paraphe fluide
+            n = int(rng.integers(7, 14))
+            pts = []
+            for k in range(n):
+                pts.append((x + k * taille * 0.7 * math.cos(ang) + rng.uniform(-0.2, 0.2) * taille * 2,
+                            y + k * taille * 0.7 * math.sin(ang) + math.sin(k * 1.7 + rng.uniform(0, 3)) * taille * 1.4))
+            _trait(m, _lisser(pts, 6), ep, lab, cid)
+            _trait(m, [(pts[0][0], pts[0][1] + taille * 2), (pts[-1][0], pts[-1][1] + taille * 2.2)], ep, lab, cid)
+        elif kind < 0.82:
+            _trait(m, _coeur(x, y, taille * rng.uniform(1.0, 2.2)), ep, lab, cid)
+            if rng.random() < 0.5:
+                _trait(m, _coeur(x + taille * 0.3, y - taille * 0.2, taille * 0.8), ep, lab, cid)
+        elif kind < 0.9:
+            ar = taille * rng.uniform(0.8, 1.6)
+            pts = [(x + ar * math.cos(a), y + ar * math.sin(a)) for a in np.arange(0, 2 * math.pi * 2.5, 2 * math.pi * 2 / 5)]
+            _trait(m, pts, ep, lab, cid)
+        elif kind < 0.95:          # spirale
+            pts = [(x + (taille * (0.2 + 0.09 * k)) * math.cos(0.8 * k), y + (taille * (0.2 + 0.09 * k)) * math.sin(0.8 * k)) for k in range(22)]
+            _trait(m, _lisser(pts), ep, lab, cid)
+        else:                      # date : quelques chiffres illisibles separes par des barres
+            for k in range(int(rng.integers(4, 8))):
+                loc = [(rng.uniform(0, 0.4) * taille, rng.uniform(-0.8, 0.8) * taille) for _ in range(4)]
+                pts = [(x + k * taille * 0.45 + lx, y + ly) for lx, ly in loc]
+                _trait(m, _lisser(pts), ep, lab, cid)
+    return flou(m, 1, 1), lab
 
 
-def griffonnages_creme(seed=1, w=1024, h=1024):
-    """Encre noire sur enduit creme jauni : rgba."""
+ENCRES_CREME = [(0.05, 0.045, 0.045), (0.55, 0.06, 0.05), (0.07, 0.12, 0.45), (0.05, 0.30, 0.12)]
+ENCRES_BOIS = [(0.80, 0.77, 0.68), (0.85, 0.80, 0.55), (0.70, 0.12, 0.08), (0.40, 0.55, 0.80)]
+
+
+def _composer(base, m, lab, encres, opacite):
+    pal = np.array(encres, np.float32)
+    ink = pal[np.clip(lab, 0, len(pal) - 1)]
+    a = (opacite * m)[..., None]
+    return base * (1 - a) + ink * a
+
+
+def griffonnages_creme(seed=1, w=2048, h=2048):
+    """Feutre (noir surtout, un peu de rouge, bleu, vert) tres dense sur enduit creme jauni : rgba."""
     rng = np.random.default_rng(5500 + seed)
-    m = griffonnages(seed, w, h, 190)
-    base = np.array([0.88, 0.78, 0.52])[None, None, :] * (0.85 + 0.3 * _fbm(rng, h, w, 80)[..., None])
-    encre = np.array([0.06, 0.05, 0.05])
-    img = base * (1 - 0.92 * m[..., None]) + encre * (0.92 * m[..., None])
-    return _rgba(np.clip(img, 0, 1))
+    m, lab = griffonnages(seed, w, h, 380, 4, [0.72, 0.12, 0.10, 0.06])
+    base = np.array([0.90, 0.78, 0.52])[None, None, :] * (0.82 + 0.3 * _fbm(rng, h, w, 160)[..., None])
+    return _rgba(np.clip(_composer(base, m, lab, ENCRES_CREME, 0.93), 0, 1))
 
 
-def griffonnages_bois(seed=2, w=1024, h=1024):
-    """Feutre blanc et argent sur bois sombre : rgba."""
+def griffonnages_bois(seed=2, w=2048, h=2048):
+    """Feutre blanc, argent, rouge, bleu sur bois sombre : rgba."""
     rng = np.random.default_rng(5600 + seed)
-    m = griffonnages(seed, w, h, 120)
-    bois = np.array([0.20, 0.09, 0.045])[None, None, :] * (0.7 + 0.7 * _fbm(rng, h, w, 40)[..., None])
-    encre = np.array([0.75, 0.70, 0.60])
-    img = bois * (1 - 0.8 * m[..., None]) + encre * (0.8 * m[..., None])
-    return _rgba(np.clip(img, 0, 1))
+    m, lab = griffonnages(seed, w, h, 260, 4, [0.55, 0.2, 0.15, 0.10])
+    bois = np.array([0.20, 0.09, 0.045])[None, None, :] * (0.7 + 0.7 * _fbm(rng, h, w, 80)[..., None])
+    return _rgba(np.clip(_composer(bois, m, lab, ENCRES_BOIS, 0.85), 0, 1))

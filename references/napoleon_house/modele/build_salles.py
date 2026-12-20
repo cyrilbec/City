@@ -47,8 +47,8 @@ EVITER = []                      # positions (x, y) de camera a degager des figu
 HYPOTHESES = {
     "arcs_segments": 20,
     "epaisseur_cadre": 0.042,
-    "lanterne_w": 170.0, "lanterne_rgb": (1.0, 0.60, 0.28),
-    "applique_w": 40.0, "applique_rgb": (1.0, 0.58, 0.26),
+    "lanterne_w": 300.0, "lanterne_rgb": (1.0, 0.60, 0.27),
+    "applique_w": 80.0, "applique_rgb": (1.0, 0.54, 0.22),
     "ciel_rgb": (0.62, 0.74, 1.0), "ciel_force": 1.35,
     "soleil_force": 5.0, "soleil_rgb": (1.0, 0.80, 0.55), "soleil_elevation_deg": 36.0,
     "bouteilles_prob_ledge": 0.7,
@@ -526,6 +526,14 @@ def arriere_bar(sc):
         box(mb, xp, xp + 0.022, y0 + i * pas + 0.06, y0 + (i + 1) * pas - 0.06, 0.1, zs - 0.12, 1)
         box(mb, xp, xp + 0.035, y0 + i * pas + 0.04, y0 + (i + 1) * pas - 0.04, 0.07, 0.1, 0)
         box(mb, xp, xp + 0.035, y0 + i * pas + 0.04, y0 + (i + 1) * pas - 0.04, zs - 0.12, zs - 0.09, 0)
+    for i in range(n):                          # tiroirs : une bande de deux tiroirs a poignees de laiton sur chaque panneau
+        ya_, yb_ = y0 + i * pas + 0.09, y0 + (i + 1) * pas - 0.09
+        ym = 0.5 * (ya_ + yb_)
+        for zt0, zt1 in ((zs - 0.34, zs - 0.2), (zs - 0.18, zs - 0.06)):
+            box(mb, xp + 0.02, xp + 0.05, ya_, yb_, zt0, zt1, 0)
+            box(mb, xp + 0.05, xp + 0.056, ya_ + 0.025, yb_ - 0.025, zt0 + 0.02, zt1 - 0.02, 1)
+            tube(mb, [(xp + 0.056, ym - 0.04, 0.5 * (zt0 + zt1)), (xp + 0.075, ym - 0.04, 0.5 * (zt0 + zt1)), (xp + 0.075, ym + 0.04, 0.5 * (zt0 + zt1)),
+                      (xp + 0.056, ym + 0.04, 0.5 * (zt0 + zt1))], 0.006, 5, 2)
     box(mb, 0.0, xp + 0.12, y0 - 0.05, y1 + 0.05, zs, zs + 0.06, 0)                                     # plan de travail
     box(mb, 0.0, xp + 0.04, y0 - 0.03, y1 + 0.03, 0.0, 0.1, 1)                                         # plinthe
     # arcade
@@ -556,6 +564,15 @@ def arriere_bar(sc):
                 demi = a * math.sqrt(max(0.0, 1 - (dz / ra) ** 2)) if ra > dz else 0.0
                 if demi > 0.2:
                     box(mb, 0.04, xp - 0.04, cx - demi, cx + demi, zt, zt + 0.025, 0)
+    # demi-colonnes tournees a chapiteau de chaque cote des arcs, en saillie sur la face avant
+    prof_d = [(0, 0), (0.095, 0), (0.095, 0.04), (0.07, 0.07), (0.058, 0.12), (0.062, 0.4), (0.052, 0.85), (0.05, 1.3), (0.056, 1.75), (0.064, 2.0),
+              (0.072, 2.06), (0.10, 2.1), (0.115, 2.15), (0.115, 2.22), (0, 2.22)]
+    for t_ in ab["arcade"]["travees"]:
+        if t_["genre"] != "arc":
+            continue
+        cxa, aa = 0.5 * (t_["y"][0] + t_["y"][1]), 0.5 * (t_["y"][1] - t_["y"][0])
+        for s_ in (-1, 1):
+            lathe(mb, prof_d, xp + 0.065, cxa + s_ * (aa + 0.06), z_arc0, 14, 0)
     # colonnes tournees (fut, base, chapiteau)
     prof = [(0, 0), (0.115, 0), (0.115, 0.03), (0.085, 0.05), (0.075, 0.1), (0.078, 0.35), (0.07, 0.9), (0.065, 1.4), (0.07, 1.9), (0.078, 2.05), (0.08, 2.1),
             (0.11, 2.14), (0.125, 2.18), (0.125, 2.24), (0, 2.24)]
@@ -576,6 +593,25 @@ def arriere_bar(sc):
     # repose-pieds etc. : comptoir de service pres de la porte (pas de modele plus fin)
     sc.unique("arriere_bar", mb)
     # bouteilles : etageres de chaque arc, plan de travail
+    # objets d'etagere : cloches de verre, bocaux, seaux a glace, pyramides de verres, cruches
+    md = MB(["verre_bouteille", "laiton", "acajou_sombre", "bouchon"], lisse=True)
+    lathe(md, [(0, 0), (0.09, 0), (0.09, 0.015), (0.08, 0.02), (0.075, 0.2), (0.05, 0.27), (0.01, 0.3), (0, 0.31)], 0, 0, 0, 14, 0)
+    sc.maillage("deco_cloche", md)
+    md = MB(["verre_bouteille", "laiton", "acajou_sombre", "bouchon"], lisse=True)
+    lathe(md, [(0, 0), (0.07, 0), (0.075, 0.01), (0.075, 0.2), (0.06, 0.22), (0.06, 0.235), (0.0, 0.235)], 0, 0, 0, 14, 0)
+    lathe(md, [(0, 0.235), (0.065, 0.235), (0.065, 0.25), (0.02, 0.26), (0.015, 0.285), (0.0, 0.29)], 0, 0, 0, 12, 1)
+    sc.maillage("deco_bocal", md)
+    md = MB(["laiton", "acajou_sombre"], lisse=True)
+    lathe(md, [(0, 0), (0.08, 0), (0.1, 0.22), (0.11, 0.24), (0.095, 0.24), (0.0, 0.2)], 0, 0, 0, 14, 0)
+    sc.maillage("deco_seau", md)
+    md = MB(["verre_bouteille"], lisse=True)
+    for k, (zz, rr) in enumerate(((0.0, 0.04), (0.1, 0.04), (0.2, 0.04))):
+        lathe(md, [(0, zz), (0.025, zz), (rr - 0.005, zz + 0.002), (rr, zz + 0.1), (rr - 0.003, zz + 0.1), (rr - 0.008, zz + 0.012), (0, zz + 0.008)], 0, 0, 0, 12, 0)
+    sc.maillage("deco_verres", md)
+    md = MB(["acajou_sombre", "laiton"], lisse=True)
+    lathe(md, [(0, 0), (0.07, 0), (0.1, 0.1), (0.07, 0.22), (0.05, 0.26), (0.06, 0.3), (0.0, 0.3)], 0, 0, 0, 14, 0)
+    sc.maillage("deco_cruche", md)
+    DECOS = ["deco_cloche", "deco_bocal", "deco_seau", "deco_verres", "deco_cruche"]
     rnd = random.Random(21)
     bt = ab["bouteilles"]
     noms = list(BOUTEILLES)
@@ -596,12 +632,17 @@ def arriere_bar(sc):
                     continue
                 y = cx - demi + rnd.uniform(0, 0.03) + 0.02 * rang
                 while y < cx + demi:
+                    if rnd.random() < 0.13:
+                        sc.objet("deco", sc.meshes[rnd.choice(DECOS)], (xb + 0.02, y + 0.06, zb), (0, 0, rnd.uniform(0, 6.28)), rnd.uniform(0.9, 1.15),
+                                 rnd.choice(TEINTES))
+                        y += 0.17
+                        continue
                     nom = rnd.choice(noms)
                     me = sc.meshes["bt_" + nom]
                     sc.objet("bouteille", me, (xb + rnd.uniform(-0.02, 0.02), y, zb), (0, 0, rnd.uniform(0, 6.28)),
                              rnd.uniform(0.92, 1.1), rnd.choice(TEINTES))
                     placees += 1
-                    y += bt["pas"] * rnd.uniform(0.95, 1.5) + (0.02 if nom == "carafe" else 0)
+                    y += bt["pas"] * rnd.uniform(0.9, 1.25) + (0.02 if nom == "carafe" else 0)
     # plan de travail
     y = y0 + 0.1
     while y < y1 - 0.1:
@@ -952,6 +993,68 @@ def conduits(sc):
     sc.unique("conduits", mb)
 
 
+def conduits_supplementaires(sc):
+    """Plafond charge comme sur les photos : chemins de cables, gaine ronde, tuyaux de cuivre et d'acier, cables noirs
+    qui pendent entre les colliers, boitiers, gaines electriques blanches. Positions tirees avec une graine fixe."""
+    rnd = random.Random(61)
+    mb = MB(["acier", "metal_sombre", "appareil", "laiton", "platre"])
+    zs = H_SOLIVE
+    # chemins de cables (U en tole avec barreaux) le long de Y
+    for (x, y0, y1, z) in ((3.15, 0.5, 6.9, zs - 0.07), (5.55, 8.2, 14.9, zs - 0.08), (2.45, 15.9, 20.6, zs - 0.07)):
+        box(mb, x - 0.11, x + 0.11, y0, y1, z - 0.045, z - 0.035, 0)
+        box(mb, x - 0.11, x - 0.10, y0, y1, z - 0.045, z + 0.0, 0)
+        box(mb, x + 0.10, x + 0.11, y0, y1, z - 0.045, z + 0.0, 0)
+        n = int((y1 - y0) / 0.28)
+        for i in range(n):
+            yy = y0 + 0.14 + i * 0.28
+            box(mb, x - 0.105, x + 0.105, yy - 0.006, yy + 0.006, z - 0.037, z - 0.030, 0)
+        for yy in [y0 + 0.5 + 1.4 * k for k in range(int((y1 - y0) / 1.4))]:
+            tube(mb, [(x, yy, z), (x, yy, zs)], 0.004, 4, 0)
+        for k in range(5):                     # cables poses dedans
+            xo = x - 0.08 + 0.04 * k
+            tube(mb, [(xo, y0, z - 0.03 + 0.012 * (k % 2)), (xo, y1, z - 0.03 + 0.012 * (k % 2))], 0.007 + 0.002 * (k % 3), 6, 1)
+    # gaine ronde a joints (acier galvanise) dans la salle d'entree, avec coude
+    tube(mb, [(1.7, 0.4, zs - 0.22), (1.7, 5.4, zs - 0.22)], 0.13, 12, 0)
+    for k in range(10):
+        yy = 0.7 + k * 0.5
+        tube(mb, [(1.7, yy - 0.012, zs - 0.22), (1.7, yy + 0.012, zs - 0.22)], 0.14, 12, 0)
+    tube(mb, [(1.7, 5.4, zs - 0.22), (1.7, 5.9, zs - 0.12), (1.9, 6.3, zs - 0.0)], 0.13, 12, 0)
+    # tuyaux de cuivre parallèles (paire) avec isolant noir, sur la salle du fond
+    for dx, mat in ((-0.0, 3), (0.06, 1)):
+        tube(mb, [(5.2 + dx, 15.9, zs - 0.045), (5.2 + dx, 20.6, zs - 0.045)], 0.014 if mat == 3 else 0.022, 8, mat)
+    # grosse conduite d'eau en travers du bar, en X, avec un coude vers le haut
+    tube(mb, [(0.15, 11.6, zs - 0.09), (6.5, 11.6, zs - 0.09)], 0.04, 10, 0)
+    for xx in (1.0, 2.6, 4.2, 5.8):
+        tube(mb, [(xx, 11.6, zs - 0.09), (xx, 11.6, zs)], 0.005, 4, 1)
+        tube(mb, [(xx, 11.585, zs - 0.09), (xx, 11.615, zs - 0.09)], 0.05, 10, 1)
+    # gaines electriques blanches avec boitiers de jonction
+    for (x0, y0, x1, y1) in ((0.35, 1.0, 0.35, 6.8), (6.45, 8.2, 6.45, 14.8), (0.3, 16.0, 0.3, 20.5)):
+        tube(mb, [(x0, y0, zs - 0.02), (x1, y1, zs - 0.02)], 0.011, 6, 4)
+        for k in range(4):
+            f = (k + 0.5) / 4
+            box_m = (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)
+            box(mb, box_m[0] - 0.045, box_m[0] + 0.045, box_m[1] - 0.045, box_m[1] + 0.045, zs - 0.06, zs - 0.01, 2)
+    # cables noirs qui pendent en festons entre deux solives
+    for _ in range(26):
+        x = rnd.uniform(0.6, 6.2)
+        y = rnd.uniform(0.8, 20.2)
+        ln = rnd.uniform(0.8, 2.4)
+        sag = rnd.uniform(0.05, 0.22)
+        ang = rnd.choice((0, math.pi / 2))
+        pts = []
+        for k in range(9):
+            f = k / 8
+            d = (f - 0.5) * ln
+            pts.append((x + d * math.cos(ang), y + d * math.sin(ang), zs - 0.02 - sag * (1 - (2 * f - 1) ** 2)))
+        tube(mb, pts, rnd.uniform(0.004, 0.008), 5, 1)
+    # boitiers, transformateurs, petits projecteurs noirs
+    for _ in range(9):
+        x, y = rnd.uniform(0.6, 6.2), rnd.uniform(1.0, 20.0)
+        w = rnd.uniform(0.08, 0.2)
+        box(mb, x - w, x + w, y - w * 0.7, y + w * 0.7, zs - rnd.uniform(0.06, 0.14), zs - 0.01, rnd.choice((1, 2)))
+    sc.unique("conduits2", mb)
+
+
 # ------------------------------------------------------------------------ cadres
 def cadres(sc):
     cf = PLAN["cadres"]
@@ -1068,6 +1171,13 @@ def monde_et_lumiere(sc):
     sc.lampe("arriere_salle", "POINT", (3.4, 17.6, 3.2), 120.0, (1.0, 0.68, 0.38), 0.1)
     sc.lampe("arriere_salle3", "POINT", (1.8, 19.4, 2.6), 60.0, (1.0, 0.68, 0.38), 0.1)
     sc.lampe("arriere_salle2", "POINT", (3.5, 20.3, 2.2), 40.0, (0.9, 0.9, 0.7), 0.1)
+    # lampes de remplissage cachees (rebonds que la caméra ne voit pas) : sous plafond, orangees, grande taille pour adoucir les ombres
+    for (x, y, w) in ((3.4, 3.0, 45.0), (3.4, 5.6, 35.0), (3.4, 10.0, 55.0), (3.4, 13.0, 55.0), (3.4, 17.8, 45.0), (3.4, 19.8, 30.0),
+                      (1.0, 11.4, 30.0), (5.8, 11.4, 30.0)):
+        sc.lampe("remplissage", "POINT", (x, y, 3.95), w, (1.0, 0.58, 0.24), 0.35)
+    # applique au-dessus de l'arc de la cloison d'entree : eclaire le dessus de la voute et le plafond
+    sc.lampe("au_dessus_arc", "POINT", (3.1, 7.2, 4.0), 110.0, (1.0, 0.52, 0.18), 0.12)
+    sc.lampe("au_dessus_arc_b", "POINT", (3.1, 8.8, 4.0), 60.0, (1.0, 0.52, 0.18), 0.12)
 
 
 def construire(avec_figurants=False):
@@ -1085,6 +1195,7 @@ def construire(avec_figurants=False):
     luminaire_modeles(sc)
     luminaires(sc)
     conduits(sc)
+    conduits_supplementaires(sc)
     n_cad = cadres(sc)
     monde_et_lumiere(sc)
     if avec_figurants:

@@ -176,7 +176,7 @@ def enduit():
     ecaille = m.math("MAXIMUM", plaques, points)
     brique = m.math("MULTIPLY", plaques, m.carte(lg2, 0.55, 0.60, 0.0, 1.0), True)
     var = m.bruit(echelle=18.0, detail=3)
-    creme = m.mix(var, (0.56, 0.49, 0.36), (0.80, 0.73, 0.57))
+    creme = m.mix(var, (0.46, 0.38, 0.26), (0.70, 0.60, 0.43))
     fond = m.mix(m.bruit(echelle=11.0, detail=5), (0.14, 0.09, 0.06), (0.40, 0.29, 0.19))
     nx = m.sep(m.noeud("ShaderNodeNewGeometry").outputs["Normal"])[0]
     bx = m.math("GREATER_THAN", m.math("ABSOLUTE", nx), 0.5)
@@ -225,7 +225,7 @@ def _bois(nom, couleur, couleur2, echelle_veine, rug, vernis=0.0, bump=0.15):
 
 
 def acajou():
-    return _bois("M_acajou", (0.17, 0.030, 0.010), (0.46, 0.105, 0.035), (14, 14, 2.2), 0.38, 0.55)
+    return _bois("M_acajou", (0.12, 0.022, 0.009), (0.34, 0.080, 0.030), (14, 14, 2.2), 0.38, 0.55)
 
 
 def acajou_sombre():
@@ -270,10 +270,10 @@ def planches():
     m.lien(num, alea.inputs["W"])
     ton = alea.outputs["Value"]
     veine = m.bruit(m.mapping(scale=(18, 0.7, 4)), echelle=1.0, detail=6, rugosite=0.6)
-    col = m.mix(veine, (0.14, 0.06, 0.024), (0.42, 0.20, 0.08))
+    col = m.mix(veine, (0.12, 0.05, 0.02), (0.34, 0.16, 0.065))
     col = m.mix(m.carte(ton, 0.0, 1.0, 0.0, 0.45), col, (0.06, 0.03, 0.012), "MULTIPLY")
-    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=1.8, detail=6), 0.52, 0.58, 0.0, 0.9)
-    col = m.mix(peinture, col, (0.62, 0.54, 0.38))
+    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=1.8, detail=6), 0.55, 0.62, 0.0, 0.5)
+    col = m.mix(peinture, col, (0.42, 0.33, 0.22))
     col = m.mix(joint, col, (0.02, 0.01, 0.006))
     nor = m.bosse(m.math("SUBTRACT", veine, m.math("MULTIPLY", joint, 0.8)), 0.4, 0.004)
     b = m.principled(col, 0.62, Normal=nor)
@@ -298,18 +298,33 @@ def solive():
 
 
 def carreaux():
-    """Petits carreaux (12 cm) pose diagonale, palette melangee (creme, sable, brun, gris), joints sombres, usure et saleté."""
+    """Carreaux de marbre/gres (13 cm) pose diagonale irreguliere : tons melanges beige rose / brun fonce, veines, fissures,
+    joints ondules sombres, saleté plus forte aux pieds des murs et sous les tables, usure polie en passage."""
     m = NT("M_carreaux")
-    vec = m.mapping(rot=(0, 0, math.pi / 4), scale=(1, 1, 1))
-    x, y, _z = m.sep(vec)
-    taille = 0.12
+    vec0 = m.mapping(scale=(1, 1, 1))
+    # coordonnees gauchies par un bruit de grande echelle : les rangees ne sont jamais parfaitement droites
+    gauche = m.bruit(m.mapping(scale=(1, 1, 1), loc=(3, 7, 0)), echelle=0.9, detail=2)
+    gauche2 = m.bruit(m.mapping(scale=(1, 1, 1), loc=(11, 2, 0)), echelle=0.9, detail=2)
+    xg0, yg0, _zg = m.sep(vec0)
+    xw = m.math("ADD", xg0, m.math("MULTIPLY", m.math("SUBTRACT", gauche, 0.5), 0.10))
+    yw = m.math("ADD", yg0, m.math("MULTIPLY", m.math("SUBTRACT", gauche2, 0.5), 0.10))
+    cang, sang = math.cos(math.pi / 4 + 0.05), math.sin(math.pi / 4 + 0.05)
+    x = m.math("ADD", m.math("MULTIPLY", xw, cang), m.math("MULTIPLY", yw, sang))
+    y = m.math("SUBTRACT", m.math("MULTIPLY", yw, cang), m.math("MULTIPLY", xw, sang))
+    taille = 0.13
     cx = m.math("FLOOR", m.math("DIVIDE", x, taille))
     cy = m.math("FLOOR", m.math("DIVIDE", y, taille))
     alea = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="2D")
     m.lien(m.comb(cx, cy, 0), alea.inputs["Vector"])
     ton = alea.outputs["Value"]
-    col = m.rampe(ton, [(0.0, (0.15, 0.10, 0.065)), (0.18, (0.27, 0.20, 0.14)), (0.40, (0.38, 0.31, 0.22)), (0.62, (0.30, 0.27, 0.23)),
-                        (0.82, (0.44, 0.37, 0.27))], "CONSTANT")
+    alea2 = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="2D")
+    m.lien(m.comb(cx, cy, 5.0), alea2.inputs["Vector"])
+    fin = alea2.outputs["Value"]
+    col = m.rampe(ton, [(0.0, (0.060, 0.038, 0.026)), (0.15, (0.115, 0.075, 0.052)), (0.38, (0.20, 0.145, 0.10)),
+                        (0.60, (0.26, 0.20, 0.15)), (0.80, (0.32, 0.25, 0.19))], "CONSTANT")
+    # variation douce a l'interieur de chaque carreau (veines de marbre), decalee d'un carreau a l'autre
+    ven = m.carte(m.bruit(m.comb(m.math("MULTIPLY", x, 7.0), m.math("MULTIPLY", y, 7.0), m.math("MULTIPLY", cx, 3.1)), echelle=2.0, detail=5), 0.40, 0.60, 0.0, 1.0)
+    col = m.mix(m.math("MULTIPLY", ven, m.math("MULTIPLY", fin, 0.9)), col, (0.26, 0.19, 0.14), "MULTIPLY")
     fx = m.noeud("ShaderNodeMath", operation="WRAP")
     m.lien(m.math("DIVIDE", x, taille), fx.inputs[0])
     fx.inputs[1].default_value, fx.inputs[2].default_value = 0.0, 1.0
@@ -318,14 +333,19 @@ def carreaux():
     fy.inputs[1].default_value, fy.inputs[2].default_value = 0.0, 1.0
     dx = m.math("MINIMUM", fx.outputs[0], m.math("SUBTRACT", 1.0, fx.outputs[0]))
     dy = m.math("MINIMUM", fy.outputs[0], m.math("SUBTRACT", 1.0, fy.outputs[0]))
-    joint = m.carte(m.math("MINIMUM", dx, dy), 0.03, 0.09, 1.0, 0.0)
-    sale = m.carte(m.bruit(m.mapping(scale=(1, 1, 1)), echelle=3.0, detail=6), 0.35, 0.7, 0.0, 0.6)
-    col = m.mix(sale, col, (0.10, 0.075, 0.05), "MULTIPLY")
-    passage = m.carte(m.bruit(m.mapping(scale=(1, 1, 1), loc=(9, 4, 0)), echelle=1.2, detail=4), 0.55, 0.7, 0.0, 0.35)
-    col = m.mix(passage, col, (0.50, 0.42, 0.31))                      # usure : carreaux polis, plus clairs, la ou l'on passe
-    col = m.mix(joint, col, (0.04, 0.032, 0.025))
-    rug = m.carte(m.bruit(echelle=8.0), 0.3, 0.7, 0.45, 0.85)
-    nor = m.bosse(m.math("SUBTRACT", 0.0, joint), 0.5, 0.003)
+    joint = m.carte(m.math("MINIMUM", dx, dy), 0.025, 0.10, 1.0, 0.0)
+    sale = m.carte(m.bruit(m.mapping(scale=(1, 1, 1)), echelle=2.5, detail=6), 0.30, 0.7, 0.0, 0.7)
+    col = m.mix(sale, col, (0.07, 0.05, 0.035), "MULTIPLY")
+    # fissures fines : lignes ou un bruit passe par 0,5
+    fis = m.noeud("ShaderNodeMath", operation="ABSOLUTE")
+    m.lien(m.math("SUBTRACT", m.bruit(m.mapping(scale=(1, 1, 1), loc=(5, 1, 0)), echelle=14.0, detail=2), 0.5), fis.inputs[0])
+    fiss = m.carte(fis.outputs[0], 0.004, 0.02, 1.0, 0.0)
+    col = m.mix(m.math("MULTIPLY", fiss, 0.55), col, (0.03, 0.022, 0.016))
+    passage = m.carte(m.bruit(m.mapping(scale=(1, 1, 1), loc=(9, 4, 0)), echelle=1.2, detail=4), 0.55, 0.7, 0.0, 0.30)
+    col = m.mix(passage, col, (0.34, 0.27, 0.19))
+    col = m.mix(joint, col, (0.035, 0.026, 0.02))
+    rug = m.carte(m.bruit(echelle=8.0), 0.3, 0.7, 0.4, 0.8)
+    nor = m.bosse(m.math("SUBTRACT", 0.0, joint), 0.5, 0.004)
     b = m.principled(col, rug, Normal=nor)
     return m.sortie(b.outputs["BSDF"])
 
