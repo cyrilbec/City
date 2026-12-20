@@ -39,6 +39,11 @@
   "maitre": "M_Surface",
   "slot": "M_carnation"
  },
+ "M_cire_bleue": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_cire_bleue.MI_Int_M_cire_bleue",
+  "maitre": "M_Surface",
+  "slot": "M_cire_bleue"
+ },
  "M_cristal": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_cristal.MI_Int_M_cristal",
   "maitre": "M_Vitrine",
@@ -244,10 +249,10 @@
   "maitre": "M_Surface",
   "slot": "M_velours_creme"
  },
- "M_verre_bleu": {
-  "asset": "/Game/Ville/Materiaux/MI_Int_M_verre_bleu.MI_Int_M_verre_bleu",
+ "M_verre_godet": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_verre_godet.MI_Int_M_verre_godet",
   "maitre": "M_Vitrine",
-  "slot": "M_verre_bleu"
+  "slot": "M_verre_godet"
  },
  "M_vitrail_bleu_1": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_vitrail_bleu_1.MI_Int_M_vitrail_bleu_1",

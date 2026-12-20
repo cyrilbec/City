@@ -1040,7 +1040,19 @@ def construire():
     niche_therese(col, el, M)
     sieges(col, el, M)
     cierges(col, el, M)
+    moulures_interieur(col, plan, el, M)
     return col
+
+
+def moulures_interieur(col, plan, el, M):
+    """Moulures (entablements, corniches a denticules, parapets, voute, plafonds des galeries, murs) : modele/moulures.py, qui prend
+    les fonctions de ce module (module charge sans etre inscrit dans sys.modules par blender/interieur.py : on lui passe un espace de noms)."""
+    import types
+    ici = os.path.dirname(os.path.abspath(__file__))
+    if ici not in sys.path:
+        sys.path.insert(0, ici)
+    import moulures
+    moulures.construire(types.SimpleNamespace(**globals()), col, plan, el, M)
 
 
 def mat_damier(img, img_rug=None, img_nrm=None):
@@ -1153,7 +1165,9 @@ def materiaux_phase2():
         "rose": mat_peint("M_peint_rose", (0.58, 0.38, 0.34), 0.75),
         "blanc": mat_peint("M_peint_blanc", (0.84, 0.82, 0.76), 0.75, rgb_creux=(0.5, 0.47, 0.42)),
         "peau": mat_peint("M_carnation", (0.68, 0.54, 0.44), 0.65, variation=0.05, rgb_creux=(0.42, 0.3, 0.24)),
-        "verre_bleu": mat_verre("M_verre_bleu", (0.05, 0.12, 0.55), 0.05),               # Votive_Candles
+        "verre_bleu": mat_verre("M_verre_bleu", (0.05, 0.12, 0.55), 0.05),               # Votive_Candles (n'est plus utilise : le godet est incolore)
+        "verre_godet": mat_verre("M_verre_godet", (0.97, 0.98, 1.0), 0.03, 1.5),         # godets des cierges votifs : verre incolore (correction de l'utilisateur)
+        "cire_bleue": mat_proc("M_cire_bleue", (0.01, 0.055, 0.40), 0.32),               # cierge votif bleu cobalt dans le godet (Votive_Candles)
         "cristal": mat_verre("M_cristal", (0.95, 0.95, 0.95), 0.0, 1.5),
         "metal_noir": materiau("M_metal_sombre", (0.05, 0.05, 0.05), 0.4, 1.0),
     }
@@ -1166,22 +1180,29 @@ def ornements_colonnes(col, el, M, suffixe=""):
         cc = el[cle]
         r, h = cc["dimensions"]["largeur"] / 2, cc["dimensions"]["hauteur"]
         G = Geo((0, 0, 0))
+        GVs = {-1: Geo((0, 0, 0)), 1: Geo((0, 0, 0))}
         for p in cc["instances"]:
             x, y, z = p["x"], p["y"], p["z"]
+            GV = GVs[-1 if x < 0 else 1]
             # base : plinthe carree, tore
             G.m = 0
             G.boite(x - 1.25 * r, x + 1.25 * r, y - 1.25 * r, y + 1.25 * r, z, z + 0.25 * r)
-            G.tour(x, y, [(0.0, z + 0.25 * r), (1.15 * r, z + 0.25 * r), (1.2 * r, z + 0.36 * r), (1.12 * r, z + 0.47 * r),
-                          (1.03 * r, z + 0.5 * r), (0.0, z + 0.5 * r)], seg=32)
+            G.tour(x, y, [(0.0, z + 0.25 * r), (1.12 * r, z + 0.25 * r), (1.19 * r, z + 0.30 * r), (1.2 * r, z + 0.36 * r), (1.13 * r, z + 0.42 * r),   # base attique : tore,
+                          (1.03 * r, z + 0.44 * r), (0.97 * r, z + 0.47 * r), (0.98 * r, z + 0.52 * r), (1.03 * r, z + 0.55 * r),                      # scotie entre filets,
+                          (1.09 * r, z + 0.59 * r), (1.12 * r, z + 0.65 * r), (1.08 * r, z + 0.71 * r), (1.0 * r, z + 0.74 * r), (0.0, z + 0.74 * r)], seg=32)   # tore
             zc = z + h
             if nom == "toscan":
                 G.m = 1
-                G.tour(x, y, [(0.0, zc - 0.95 * r), (1.04 * r, zc - 0.95 * r), (1.06 * r, zc - 0.85 * r), (1.02 * r, zc - 0.8 * r),
-                              (1.02 * r, zc - 0.62 * r), (1.12 * r, zc - 0.55 * r), (1.3 * r, zc - 0.35 * r), (0.0, zc - 0.35 * r)], seg=32)
+                G.tour(x, y, [(0.0, zc - 1.0 * r), (1.04 * r, zc - 1.0 * r), (1.08 * r, zc - 0.95 * r), (1.08 * r, zc - 0.89 * r), (1.03 * r, zc - 0.86 * r),   # astragale du colletin
+                              (1.0 * r, zc - 0.82 * r), (1.0 * r, zc - 0.64 * r), (1.04 * r, zc - 0.61 * r), (1.04 * r, zc - 0.57 * r),                          # colletin, filet
+                              (1.1 * r, zc - 0.55 * r), (1.19 * r, zc - 0.49 * r), (1.27 * r, zc - 0.42 * r), (1.31 * r, zc - 0.36 * r), (0.0, zc - 0.36 * r)], seg=32)   # echine
                 G.m = 0
-                G.boite(x - 1.35 * r, x + 1.35 * r, y - 1.35 * r, y + 1.35 * r, zc - 0.35 * r, zc)
+                G.boite(x - 1.35 * r, x + 1.35 * r, y - 1.35 * r, y + 1.35 * r, zc - 0.35 * r, zc - 0.07 * r)
                 G.m = 1
-                G.boite(x - 1.37 * r, x + 1.37 * r, y - 1.37 * r, y + 1.37 * r, zc - 0.36 * r, zc - 0.3 * r)
+                G.boite(x - 1.4 * r, x + 1.4 * r, y - 1.4 * r, y + 1.4 * r, zc - 0.36 * r, zc - 0.32 * r)                # filet doré sous le tailloir
+                G.boite(x - 1.38 * r, x + 1.38 * r, y - 1.38 * r, y + 1.38 * r, zc - 0.07 * r, zc - 0.02 * r)            # doucine dorée
+                G.m = 0
+                G.boite(x - 1.41 * r, x + 1.41 * r, y - 1.41 * r, y + 1.41 * r, zc - 0.02 * r, zc)
             else:
                 G.m = 1
                 G.tour(x, y, [(0.0, zc - 0.7 * r), (1.04 * r, zc - 0.7 * r), (1.1 * r, zc - 0.55 * r), (1.15 * r, zc - 0.4 * r),
@@ -1191,11 +1212,33 @@ def ornements_colonnes(col, el, M, suffixe=""):
                     G.m = 0
                     G.segment((x - 1.12 * r, y + s * 1.05 * r, zc - 0.5 * r), (x + 1.12 * r, y + s * 1.05 * r, zc - 0.5 * r), 0.16 * r, 12)
                     G.m = 1
-                G.boite(x - 1.25 * r, x + 1.25 * r, y - 1.5 * r, y + 1.5 * r, zc - 0.22 * r, zc - 0.05 * r)
+                G.boite(x - 1.25 * r, x + 1.25 * r, y - 1.5 * r, y + 1.5 * r, zc - 0.22 * r, zc - 0.10 * r)          # canal des volutes
                 G.m = 0
-                G.boite(x - 1.3 * r, x + 1.3 * r, y - 1.4 * r, y + 1.4 * r, zc - 0.05 * r, zc)
+                G.boite(x - 1.3 * r, x + 1.3 * r, y - 1.52 * r, y + 1.52 * r, zc - 0.10 * r, zc - 0.03 * r)          # doucine
+                G.boite(x - 1.34 * r, x + 1.34 * r, y - 1.56 * r, y + 1.56 * r, zc - 0.03 * r, zc)                  # tailloir
+                # volutes en relief (spirale sur chaque face, deux tours), oves sous l'echine : objet a part (limite de 20000 faces par objet)
+                for sg in (-1, 1):
+                    for fx in (-1, 1):
+                        xs = x + fx * 1.1 * r
+                        sp = [(xs, y + sg * 1.05 * r + 0.40 * r * (1 - 0.82 * k / 24) * math.cos(4 * math.pi * k / 24 * fx * sg),
+                               zc - 0.5 * r + 0.40 * r * (1 - 0.82 * k / 24) * math.sin(4 * math.pi * k / 24 * fx * sg)) for k in range(25)]
+                        GV.m = 1
+                        GV.tube(sp, 0.035 * r, 4)
+                        GV.m = 0
+                        GV.sphere((xs + fx * 0.02 * r, y + sg * 1.05 * r, zc - 0.5 * r), 0.07 * r, 6)                   # oeil
+                for k in range(14):
+                    f = 2 * math.pi * k / 14
+                    GV.m = 1
+                    GV.sphere((x + 1.13 * r * math.cos(f), y + 1.13 * r * math.sin(f), zc - 0.55 * r), 0.075 * r, 6, (1, 1, 1.5))
         objet_geo(col, f"COQ_ornements_colonnes_{nom}{suffixe}", G, [M["marbre"], M["dore"]],
                   meta_de(cc, note="bases et chapiteaux : proportions classiques (hypothese), dorures d'apres photos"))
+        if nom == "ionique":
+            for sg, cote in ((-1, "G"), (1, "D")):
+                if GVs[sg].bm.verts:
+                    objet_geo(col, f"COQ_ornements_colonnes_volutes{suffixe}_{cote}", GVs[sg], [M["marbre"], M["dore"]],
+                              meta_de(cc, note="volutes en spirale et oves des chapiteaux ioniques (photo de l'utilisateur, galeries)"))
+                else:
+                    GVs[sg].bm.free()
 
 
 def sanctuaire_galeries(col, el, M):
@@ -3283,8 +3326,8 @@ def sieges(col, el, M):
 
 
 def cierges(col, el, M):
-    """Racks de cierges votifs : pietement metallique dore, trois gradins de godets en verre bleu, quelques
-    cierges allumes (Votive_Candles)."""
+    """Racks de cierges votifs : pietement metallique dore, trois gradins de godets en verre incolore contenant un cierge bleu cobalt,
+    quelques cierges allumes (Votive_Candles)."""
     cv = el["cierges_votifs"]
     dm = cv["dimensions"]
     w, d = dm["largeur"], dm["profondeur"]
@@ -3297,8 +3340,9 @@ def cierges(col, el, M):
                 G.cyl(u * (w / 2 - 0.03), v_ * (d / 2 - 0.03), 0, zb, 0.015, seg=8)
         n_col, rangs = 10, 3
         allumes = (k * 7 + 3) % 17
-        # godet votif (photos St._Louis_Cathedral_Votive_Candles) : cloche de verre bleu a parois minces de 3 mm, evasee en collerette claire ;
-        # bougie chauffe-plat blanche au fond, flamme en goutte allongee
+        # godet votif (photos *Votive_Candles*) : cloche de VERRE INCOLORE a parois minces de 3 mm, evasee en collerette ; le cierge (cire bleu cobalt)
+        # remplit le bas du godet ; flamme en goutte allongee sur les cierges allumes
+        cierge = [(0, 0.007), (0.0205, 0.007), (0.0245, 0.012), (0.0255, 0.028), (0.0235, 0.033), (0.006, 0.0325), (0.0015, 0.034), (0, 0.037)]
         godet = [(0, 0), (0.024, 0), (0.029, 0.006), (0.032, 0.020), (0.033, 0.040), (0.032, 0.052), (0.037, 0.058), (0.044, 0.064),
                  (0.047, 0.068), (0.0475, 0.0705), (0.046, 0.072),
                  (0.0445, 0.0715), (0.0435, 0.067), (0.037, 0.0615), (0.030, 0.0555), (0.0295, 0.045), (0.0285, 0.030), (0.025, 0.012),
@@ -3312,18 +3356,14 @@ def cierges(col, el, M):
             for i in range(n_col):
                 xx = -w / 2 + w * (i + 0.5) / n_col
                 G.m = 1
-                fs = G.tour(xx, yy, [(r, zz + z) for r, z in godet], seg=16)
-                for f in fs:                                          # collerette (haut du godet) : verre clair
-                    if min(v.co.z for v in f.verts) >= zz + 0.0525 - G.o.z:
-                        f.material_index = 4
+                G.tour(xx, yy, [(r, zz + z) for r, z in godet], seg=16)                  # godet : verre incolore, collerette comprise
+                G.m = 2
+                G.tour(xx, yy, [(r, zz + z) for r, z in cierge], seg=14)                 # cierge bleu cobalt au fond du godet
                 allume = (i * 3 + j * 5) % 17 < allumes // 3 + 2
-                if allume or (i + 2 * j + k) % 4 == 0:                   # chauffe-plats : tous ceux qui brulent et quelques-uns eteints
-                    G.m = 2
-                    G.cyl(xx, yy, zz + 0.007, zz + 0.022, 0.019, 0.0185, seg=14)
                 if allume:
                     G.m = 3
-                    G.tour(xx, yy, [(r, zz + 0.022 + z) for r, z in goutte], seg=8)
-        objet_geo(col, f"COQ_cierges_votifs_{k + 1}", G, [M["dore"], M["verre_bleu"], M["bougie"], M["flamme"], M["cristal"]],
+                    G.tour(xx, yy, [(r, zz + 0.034 + z) for r, z in goutte], seg=8)
+        objet_geo(col, f"COQ_cierges_votifs_{k + 1}", G, [M["dore"], M["verre_godet"], M["cire_bleue"], M["flamme"]],
                   meta_de(cv, note=cv.get("notes_v3", "")), loc=(p["x"], p["y"], 0.0))
 
 

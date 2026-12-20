@@ -108,6 +108,7 @@ def table_interieur():
     T["M_laiton"] = S((0.92, 0.72, 0.42), 0.22, 1.0)
     T["M_laiton_patine"] = S((0.20, 0.15, 0.08), 0.55, 1.0)
     T["M_bougie"] = S((0.93, 0.91, 0.85), 0.4)
+    T["M_cire_bleue"] = S((0.01, 0.055, 0.40), 0.32, var=0.05, ech=30.0)     # cierge votif bleu cobalt au fond du godet transparent (photos *Votive_Candles*)
     T["M_bois_banc"] = S((0.029, 0.0115, 0.0033), 0.30, var=0.30, ech=25.0)  # V4b : brun-rouge sombre et verni ; 0,072/0,027/0,008 donnait encore flanc 124,50,21 et dos 110,40,15 en jeu contre 68,35,13 et 49,12,5 sur la photo
     T["M_acajou"] = S((0.15, 0.05, 0.03), 0.25, var=0.25, ech=6.0)
     T["M_lambris_gris"] = S((0.55, 0.58, 0.53), 0.6)
@@ -138,6 +139,7 @@ def table_interieur():
     T["M_vitre_claire"] = ("emissif", dict(Couleur=(0.05, 0.05, 0.05), EmCouleur=(0.74, 0.80, 0.90), EmJour=1.4, EmNuit=0.04, Rugosite=0.2))
     # verres
     T["M_cristal"] = ("vitrine", dict(Couleur=(0.95, 0.95, 0.95), Opacite=1.0, OpaciteMin=0.3, Rugosite=0.02))
+    T["M_verre_godet"] = ("vitrine", dict(Couleur=(0.05, 0.055, 0.06), Opacite=1.0, OpaciteMin=0.05, Rugosite=0.03))     # moulures (21/12) : godets des cierges votifs incolores (correction de l'utilisateur : « les godets sont transparents »), léger reflet de Fresnel, aucune teinte
     T["M_verre_bleu"] = ("vitrine", dict(Couleur=(0.04, 0.14, 0.62), Opacite=1.0, OpaciteMin=0.28, Rugosite=0.05))     # V4b : godets de cierges à parois minces, bleu translucide (OpaciteMin 0,7 faisait des blocs opaques)
     # peintures et vitraux : images de references/.../textures (UV du maillage, une répétition = l'image)
     T["M_sol_damier"] = ("photo", dict(C="damier_couleur.png", R="damier_rugosite.png", N="damier_normale.png"))
