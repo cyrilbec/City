@@ -143,7 +143,7 @@ def table_interieur():
     T["M_bois_banc"] = phot("dark_wood", "diff.jpg", "rough.jpg", "nor.jpg", 1.0, T["M_bois_banc"], Couleur=(0.032, 0.0105, 0.003), Rugosite=0.30, Variation=0.15, EchelleVariation=25.0)
     T["M_acajou"] = phot("lacquered_cherry_wood", "diff.jpg", "rough.jpg", "nor.jpg", 1.0, T["M_acajou"], Couleur=(0.15, 0.05, 0.03), Rugosite=0.25, Variation=0.15, EchelleVariation=6.0)
     T["M_marbre_blanc"] = phot(ZIARAT, "Ziarat_White_Marble_tgzkdehv_8K_BaseColor.jpg", "Ziarat_White_Marble_tgzkdehv_8K_Roughness.jpg", "Ziarat_White_Marble_tgzkdehv_8K_Normal.jpg", 2.0,
-                               T["M_marbre_blanc"], Couleur=(0.64, 0.616, 0.58), Rugosite=0.35, Variation=0.06, EchelleVariation=2.0, Relief=0.2)
+                               T["M_marbre_blanc"], Couleur=(0.634, 0.617, 0.593), Rugosite=0.30, Variation=0.04, EchelleVariation=2.0, Relief=0.27, UseTex=0.3)    # 21/12 : crème presque uni : UseTex 0,3 = 30 % du contraste de la photo (alb = 1 + UseTex x (photo/moyenne - 1)) et de sa normale (0,27 x 0,3 = 0,08), même luminance, B/R 0,935 contre 0,906
     T["M_marbre_autel"] = phot(MARBRE, "White_Marble_qkrl1kp0_4K_BaseColor.jpg", "White_Marble_qkrl1kp0_4K_Roughness.jpg", "White_Marble_qkrl1kp0_4K_Normal.jpg", 0.5,
                                T["M_marbre_autel"], Couleur=(0.84, 0.80, 0.74), Rugosite=0.15, Variation=0.04, EchelleVariation=3.0)
     # lumières : toujours allumées (jour comme nuit) ; la fenêtre haute (ciel couvert) s'éteint la nuit
@@ -240,7 +240,7 @@ def etape_materiaux(man):
             genre, p = p["repli"]
         if genre == "tex":
             maitre = "M_Surface"
-            params = {**mu.DEFAUT_SURFACE, "UseTex": 1.0, "TintMode": 1.0, "Echelle": 1.0 / p["taille"], **{k: v for k, v in p.items() if k in ("Couleur", "Rugosite", "Variation", "EchelleVariation", "Metal", "Relief")}}
+            params = {**mu.DEFAUT_SURFACE, "UseTex": 1.0, "TintMode": 1.0, "Echelle": 1.0 / p["taille"], **{k: v for k, v in p.items() if k in ("Couleur", "Rugosite", "Variation", "EchelleVariation", "Metal", "Relief", "UseTex")}}
             src = ASSETS_TEX / p["dossier"]
             pref = "T_Int_" + p["dossier"]
             tex["TexC"] = mu.importe(src / p["C"], TEXD, pref + "_C", FORCE, **mu.REGL_COULEUR)
