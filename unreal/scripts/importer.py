@@ -57,6 +57,12 @@ AVEC_COLLISION = re.compile(r"^(post|column|gate_post|bollard|hydrant|street_lan
 # autres modules solides (tables, chaises, voitures, bacs, palmiers... : forme simple écrite sur le maillage) : voir collisions.py ; AVEC_COLLISION garde sa collision complexe
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
 import collisions
+# décor lointain (faubourgs, `blender/alentours.py`) : ses copies sont posées en mobilité « statique », sinon les HLOD l'ignorent (UStaticMeshComponent::IsHLODRelevant
+# refuse les composants mobiles) ; tools/etat_unreal.py (SALE_POSE) ajoute une version de pose à l'empreinte de leurs cases
+STATIQUE_HLOD = re.compile(r"^loin_")
+# coin sud-est des faubourgs (x >= 1536 m, y <= -1024 m, repère Blender : la case de 512 m X3_Y2 de la couche HLOD « Merged ») : 15 maisons et le sol, trop peu pour
+# l'approximation de maillage, qui plante (« DestImage.IsImageInfoValid() » dans MeshMergeUtilities, 20/12) ; ces maisons restent hors HLOD (enable_auto_lod_generation faux)
+HLOD_SANS_LOIN = lambda ci, cj: ci >= 12 and cj <= -9
 # figurants figés de l'export (modules marche_<n>_<q>, debout_..., assis_...) : l'étape foule les remplace par des personnages animés ; VC_GARDER_FIGES=1 les garde
 FIGE = re.compile(r"^(marche|debout|assis)_\d+_\d+$")
 # World Partition : cases de la grille de streaming (cm) et distance de chargement ; HLOD (vue lointaine) : cases et distance
@@ -676,7 +682,10 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
         cy = sum(a16[16 * k + 1] for k in ks) / len(ks)
         centre = ue_vec(cx, cy, 0.0)
         acteur = spawn(cls, centre, label=f"M_{info['safe']}__{ci}_{cj}", dossier="Modules")
-        c = acteur.get_component_by_class(unreal.InstancedStaticMeshComponent)
+        if STATIQUE_HLOD.match(nom):                 # copies « statiques » : un composant mobile n'entre jamais dans les HLOD (V11 : horizon sans maisons)
+            acteur.root_component.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+            acteur.get_component_by_class(unreal.InstancedStaticMeshComponent).set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+        c = acteur.get_component_by_class(unreal.InstancedStaticMeshComponent)       # (changer la mobilité recrée le composant : relire la référence ensuite)
         c.set_static_mesh(mesh)
         if AVEC_COLLISION.match(nom):                # poteaux, colonnes, arbres... : le personnage et la caméra butent dessus
             c.set_collision_profile_name("BlockAll")
@@ -684,7 +693,7 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
             collisions.regle_composant(c)
         else:
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-        # (pas de mobilité « statique » : le régler vide le composant ; les copies restent « mobiles », sans conséquence ici)
+        # (autres modules : copies « mobiles », sans conséquence ici ; les régler en statique après coup vide le composant, avant la pose c'est possible : voir STATIQUE_HLOD)
         c.set_num_custom_data_floats(7)
         tr, cd = [], array("f")
         for k in ks:
@@ -699,6 +708,8 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
                 c.set_custom_data_value(k, j, cd[7 * k + j])
         if hlod:
             acteur.set_editor_property("hlod_layer", hlod)
+        if STATIQUE_HLOD.match(nom) and HLOD_SANS_LOIN(ci, cj):
+            acteur.set_editor_property("enable_auto_lod_generation", False)       # (hlod_layer à None ne suffit pas : l'acteur prend alors la couche HLOD par défaut du monde)
         na += 1
     return na, n
 

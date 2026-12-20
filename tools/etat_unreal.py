@@ -100,6 +100,11 @@ def lit_instances(chemin):
     return res
 
 
+# version de pose des copies du décor lointain (`loin_*`, voir STATIQUE_HLOD de importer.py) : ajoutée à l'empreinte de leurs cases, donc changer la valeur
+# fait recréer ces cases-là seulement (v1, 20/12 : copies en mobilité statique pour entrer dans les HLOD ; v2 et v3 : sans HLOD dans le coin sud-est, voir HLOD_SANS_LOIN)
+SALE_POSE = b"|pose:statique-hlod-v3"
+
+
 def hash_cases(man, inst):
     """-> ({clé "<sûr>|i|j": empreinte}, {clé: nombre de copies}, {clé: nom Blender}) pour les modules posés dans le niveau,
     et {clé: empreinte} pour les modules de l'étape oiseaux. La case est celle de l'importeur : floor(x / cellule_m), floor(y / cellule_m)."""
@@ -116,7 +121,7 @@ def hash_cases(man, inst):
         coupures = np.nonzero((np.diff(si) != 0) | (np.diff(sj) != 0))[0] + 1
         for g in np.split(ordre, coupures):
             cle = f"{info['safe']}|{int(ci[g[0]])}|{int(cj[g[0]])}"
-            e = h_octets(a[g].tobytes())
+            e = h_octets(a[g].tobytes() + (SALE_POSE if nom.startswith("loin_") else b""))
             if FIGE.match(nom):
                 continue
             if PIGEON_SOL.match(nom):
