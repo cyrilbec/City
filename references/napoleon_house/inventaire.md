@@ -10,3 +10,7 @@ Téléchargées de Wikimedia Commons le 19/12/2026 avec l'accord de l'utilisateu
 | `New_Orleans_early_June_2023_-_The_Napoleon_House.jpg` | salle en enfilade : portes-fenêtres sur la rue, arcs vers l'arrière-salle, ventilateurs de plafond, portraits, enduit écaillé jusqu'au plafond | Roller Coaster Philosophy | CC BY 2.0 |
 
 Pages : https://commons.wikimedia.org/wiki/File:<nom du fichier>. Une cinquième photo (« Napoleon House New Orleans January 2019 ») montrait une autre maison, avenue Napoleon : supprimée.
+
+## Photo fournie par l'utilisateur (20/12/2026)
+
+`facade_recente_utilisateur.webp` (1280 × 853) : façade récente vue de l'angle, en plein jour. Source non précisée : **référence seulement, ne pas distribuer, jamais en texture.** C'est la référence principale de la façade (la photo de 1978 montre l'état délavé d'alors).
