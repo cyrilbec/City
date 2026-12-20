@@ -48,6 +48,28 @@ f_sit_chair_idle_neutral_01 m_sit_chair_idle_neutral_01 f_claphands_01 m_claphan
 f_turn_right_60_to_walk m_turn_right_60_to_walk""".split()
 
 
+# gestes de conversation (écoute, approbation, refus, rires, haussements, saluts...), demandés le 20/12 : version sur place (« static »)
+GESTES = """f_gestic_laugh_extreme f_gestic_laugh_loud f_gestic_laugh_low f_gestic_listen_accept_01 f_gestic_listen_accept_02 f_gestic_listen_accept_03
+f_gestic_listen_accept_04 f_gestic_listen_accept_05 f_gestic_listen_angry_01 f_gestic_listen_deny_01 f_gestic_listen_deny_02 f_gestic_listen_deny_03
+f_gestic_listen_deny_04 f_gestic_listen_deny_05 f_gestic_listen_excited_01 f_gestic_listen_left_01 f_gestic_listen_nervous_01
+f_gestic_listen_neutral_01 f_gestic_listen_neutral_02 f_gestic_listen_neutral_03 f_gestic_listen_relaxed_01 f_gestic_listen_right_01
+f_gestic_listen_sad_01 f_gestic_listen_self-assured_01 f_gestic_presentation_left_01 f_gestic_presentation_right_01 f_gestic_shrug_01
+f_gestic_shrug_02 f_gestic_talk_angry_01 f_gestic_talk_cool f_gestic_talk_excited_01 f_gestic_talk_excited_02 f_gestic_talk_femalestressed_01
+f_gestic_talk_left_01 f_gestic_talk_nervous_01 f_gestic_talk_nervous_02 f_gestic_talk_neutral_03 f_gestic_talk_right_01 f_gestic_talk_sad_01
+f_gestic_talk_self-assured_01 f_gestic_talk_self-assured_02 f_gestic_thoughtful_01 f_idle_cough_01 f_idle_cough_02 f_idle_scratch_head_01
+f_sit_chair_gestic_shrug_01 f_sit_chair_gestic_shrug_02 f_sit_chair_gestic_thoughtful f_sit_chair_idle_cough f_sit_chair_idle_scratch_head
+f_sit_table_gestic_shrug_01 f_sit_table_gestic_shrug_02 f_sit_table_gestic_thoughtful f_sit_table_idle_cough f_sit_table_idle_scratch_head f_wave_01
+f_wave_02 m_gestic_laugh_extreme m_gestic_laugh_loud m_gestic_laugh_low m_gestic_listen_accept_01 m_gestic_listen_accept_02 m_gestic_listen_accept_03
+m_gestic_listen_accept_04 m_gestic_listen_accept_05 m_gestic_listen_angry_01 m_gestic_listen_deny_01 m_gestic_listen_deny_02 m_gestic_listen_deny_03
+m_gestic_listen_deny_04 m_gestic_listen_deny_05 m_gestic_listen_deny_06 m_gestic_listen_excited_01 m_gestic_listen_left_01 m_gestic_listen_nervous_01
+m_gestic_listen_neutral_01 m_gestic_listen_neutral_02 m_gestic_listen_neutral_03 m_gestic_listen_relaxed_01 m_gestic_listen_right_01
+m_gestic_listen_sad_01 m_gestic_presentation_left_01 m_gestic_presentation_right_01 m_gestic_shrug_01 m_gestic_shrug_02 m_gestic_talk_cool
+m_gestic_talk_excited_01 m_gestic_talk_left_01 m_gestic_talk_nervous_01 m_gestic_talk_neutral_03 m_gestic_talk_right_01 m_gestic_talk_sad_01
+m_gestic_thoughtful_01 m_idle_cough_01 m_idle_cough_02 m_idle_scratch_head_01 m_idle_scratch_head_02 m_sit_chair_gestic_shrug_01
+m_sit_chair_gestic_shrug_02 m_sit_chair_gestic_thoughtful m_sit_chair_idle_cough m_sit_chair_idle_scratch_head m_sit_table_gestic_shrug_01
+m_sit_table_gestic_shrug_02 m_sit_table_gestic_thoughtful m_sit_table_idle_cough m_sit_table_idle_scratch_head m_wave_01 m_wave_02""".split()
+
+
 def github():
     """Fichiers de la bibliothèque de personnages Rocketbox, avec leur empreinte Git."""
     r = urllib.request.Request("https://api.github.com/repos/microsoft/Microsoft-Rocketbox/git/trees/master?recursive=1", headers={"User-Agent": "cityforge-tool"})
@@ -57,6 +79,8 @@ def github():
         if len(p) > 4 and p[1] == "Avatars" and p[3] in PEOPLE and p[0] == "Assets" and p[-1].lower().endswith(
                 ("_color.tga", "_normal.tga", p[3].lower() + ".fbx")):
             yield "people", p[3], f"people/{p[3]}/{p[-1]}", f
+        elif p[:3] == ["Assets", "Animations", "all_animations_max_motextr_static"] and p[-1].split(".")[0] in GESTES and p[-1].endswith(".fbx"):
+            yield "people", "gestes", f"people/gestes/{p[-1].split('.')[0]}.fbx", f
         elif p[:2] == ["Assets", "Animations"] and p[-1].split(".")[0] in MOVES and p[-1].endswith(".fbx"):
             yield "people", "mouvements", f"people/moves/{p[-1].split('.')[0]}.fbx", f
 

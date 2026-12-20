@@ -83,6 +83,7 @@ Consigne : « je veux que le quartier semble vivant et que Camille puisse évolu
 | M5 | Enjambements : bordures de trottoir, marches, petits obstacles (traversées du Game Animation Sample) ; pentes mesurées | à faire | plan d'animation, `deplacement.py` | M2 |
 | M6 | Interactions : s'asseoir sur un banc ou une chaise de terrasse, s'accouder, ouvrir une porte | à faire | `BP_Promeneur` | M2 |
 | M7 | Quartier vivant : passants qui saluent ou s'écartent devant Camille, serveurs qui servent, livreurs, balayeur, conversations entre passants avec gestes, arrêts devant les vitrines vus de près (reste de D9) | à faire | `foule.py`, `vie.py` | M3, M4 |
+| M8 | Vrais gestes de conversation : 109 clips Rocketbox téléchargés le 20/12 (`assets/people/gestes/`, MIT, 351 Mo : écoute d'accord ou non, rires, haussements d'épaules, saluts, présentation, réflexion, toux, se gratter la tête, versions assis) ; à importer dans Unreal, transférer sur le squelette de Camille (retargeters existants) et sur les passants, puis jouer à la place des poses calculées de D4 selon le `geste` et l'émotion renvoyés ; garder les poses calculées sans `assets/` | à faire | `VCDialogue` (`VCMelangeAnim`), `foule.py`, `heros.py` | D4 |
 
 ## Journal
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
