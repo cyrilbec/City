@@ -70,6 +70,20 @@ Seul l'agent principal modifie ce fichier ; les agents rendent compte dans leur 
 |---|---|---|---|---|
 | S1 | **Sons d'ambiance** : fonds sonores par zone, sources placées (cloches, fontaine, calèche, fanfare, climatiseurs, pigeons), pas de Camille selon le sol, météo, acoustique de la nef ; inventaire et sources candidates dans `docs/SONS.md` (19/12) ; pas CC0 de TinyWorlds téléchargés (8 sons, trop peu de variantes) ; **`sons.json` fait le 19/12** (`tools/sons.py`, `generate.py --sons`, quatre fiches essayées, `vie.json` inchangé) : catalogue de 56 sons avec fichiers présents et état, 168 fonds (place jour/nuit, rues étroites, berge, nef, insectes des villes créoles, Bourbon le vendredi soir), cloches au clocher, fontaine, fanfare de Wendell, musiciens, fleuve, circulation, 253 grappes de pigeons, 30 mules, groupes (1 900 climatiseurs, néons, drapeaux), sols des pas, acoustique ; reste : accord pour les téléchargements, étape `sons` de l'import (essayer d'abord si l'API Python d'Unreal sait faire des sons à variantes), musique de la fanfare (droits) | à faire (inventaire fait) | `docs/SONS.md` | — |
 
+## Quartier vivant et Camille réaliste (demandé le 20/12 au soir)
+
+Consigne : « je veux que le quartier semble vivant et que Camille puisse évoluer de façon réaliste ». À faire un par un, après l'intégration de Gemma dans le jeu (D1) et la mesure des images par seconde ; captures de face et de profil à chaque étape.
+
+| # | Chantier | État | Fichiers | Dépend de |
+|---|---|---|---|---|
+| M1 | Posture de Camille : pieds trop écartés au repos (animations du mannequin masculin) ; pieds rapprochés, genoux un peu rentrés, bassin plus mobile, dans son plan d'animation, pieds calés au sol | à faire | `BP_Promeneur`, plan d'animation de Camille | 6 |
+| M2 | Départs, arrêts, virages sur place, demi-tours du Game Animation Sample (déjà téléchargé) | à faire | migration depuis `E:\Cities\GameAnimationSample` | A1 |
+| M3 | Regard : Camille tourne la tête vers les passants proches, les vitrines, les musiciens ; les passants la regardent parfois en la croisant | à faire | plan d'animation, `foule.py` | M1 |
+| M4 | Évitement : Camille et les passants s'écartent l'un de l'autre au lieu de se traverser ou de se bloquer ; **retour du 20/12 : des passants traversent des objets (chaises, tables, bornes, étals, voitures garées…) au lieu de les contourner : plus aucun passant ne doit traverser un objet** ; **décidé le 20/12 au soir** : (a) au placement de la foule, chaque trajet est vérifié contre tous les objets solides (largeur du corps + marge) et l'étape `foule` échoue sans rien enregistrer si un seul trajet en touche un ; (b) évitement local à chaque image : le passant sonde devant lui (Camille, autres passants, calèches), ralentit, s'écarte de sa ligne ou attend, puis la rejoint ; foule entièrement physique (navigation + évitement d'Unreal) écartée pour l'instant, à reprendre si le résultat ne suffit pas ; captures avant/après | à faire | `foule.py`, `deplacement.py`, `collisions.py` | — |
+| M5 | Enjambements : bordures de trottoir, marches, petits obstacles (traversées du Game Animation Sample) ; pentes mesurées | à faire | plan d'animation, `deplacement.py` | M2 |
+| M6 | Interactions : s'asseoir sur un banc ou une chaise de terrasse, s'accouder, ouvrir une porte | à faire | `BP_Promeneur` | M2 |
+| M7 | Quartier vivant : passants qui saluent ou s'écartent devant Camille, serveurs qui servent, livreurs, balayeur, conversations entre passants avec gestes, arrêts devant les vitrines vus de près (reste de D9) | à faire | `foule.py`, `vie.py` | M3, M4 |
+
 ## Journal
 - 18/12 : dépôt créé ; étude MetaHuman : l'assemblage final exige une connexion Epic et le téléchargement du rig et des textures (accord donné).
 - 18/12 : mule faite (poil procédural `M_Mule`, pattes animées par la distance parcourue) ; silhouette encore sommaire -> 2b.
