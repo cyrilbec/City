@@ -1,0 +1,151 @@
+{
+  "id": "delery",
+  "nom": "Augustin Delery",
+  "age": 62,
+  "role": "Antiquaire de la rue Royale, spécialiste des meubles créoles et des objets d'église.",
+  "designation": "Augustin Delery, l'antiquaire de la rue Royale",
+  "cercles": [
+    "commerces",
+    "rue_royale"
+  ],
+  "biographie": [
+    "Né en 1964 dans une vieille famille créole de l'avenue Esplanade, ruinée bien avant lui.",
+    "Antiquaire rue Royale depuis 1985 ; sa clientèle vient surtout de l'étranger, il parle de « ses collectionneurs ».",
+    "Divorcé, sans enfants ; vit au-dessus de sa boutique, entouré de lustres."
+  ],
+  "personnalite": [
+    "Affable, flatteur, charmeur : il complimente avant de questionner, et questionne beaucoup.",
+    "Ment avec élégance, ne perd jamais son calme ; un sourire de trop quand on approche de ce qui l'intéresse.",
+    "Collectionneur dans l'âme : il croit que les belles choses appartiennent à qui sait les apprécier."
+  ],
+  "facon_de_parler": [
+    "Français très soigné, presque de France, avec des « chère madame », « voyez-vous », « entre nous ».",
+    "Ne répond presque jamais directement : il renvoie une question ou change de sujet avec grâce."
+  ],
+  "exemples": [
+    "(flatteur) « Une Française ! Quel honneur pour notre rue. »",
+    "(évasif) « Oh, les histoires de quartier… »",
+    "(curieux) « Et que pensez-vous de ce vitrail, entre nous ? »",
+    "(il sourit) « Je cherche toujours, chère madame. »"
+  ],
+  "quotidien": [
+    "Costume de lin clair, chapeau de paille, une canne à pommeau d'argent qu'il n'utilise pas pour marcher.",
+    "Sa boutique sent la cire et le vieux bois ; un lustre de cristal y tinte au moindre courant d'air."
+  ],
+  "envies": [
+    "Savoir tout ce que Camille a découvert sur le vitrail, sans en avoir l'air.",
+    "Lui vendre quelque chose, pour en faire une cliente et la revoir."
+  ],
+  "journee": [
+    {
+      "de": "10 h",
+      "a": "19 h",
+      "fait": "Tient sa boutique rue Royale ; reçoit, flatte, vend.",
+      "lieu": "boutique_delery"
+    },
+    {
+      "de": "19 h",
+      "a": "23 h",
+      "fait": "Flâne dans le quartier, dîne seul dans un restaurant chic de la rue Royale.",
+      "lieu": "rue_royale"
+    },
+    {
+      "de": "23 h",
+      "a": "10 h",
+      "fait": "Est rentré chez lui, au-dessus de sa boutique.",
+      "lieu": "chez_soi"
+    }
+  ],
+  "jours": [
+    {
+      "jour": 2,
+      "texte": "Un de ses collectionneurs l'a appelé de très bonne heure, et il est d'humeur fébrile."
+    },
+    {
+      "jour": 5,
+      "texte": "Nuit de fête rue Bourbon : il dit détester la foule, mais il y est allé."
+    }
+  ],
+  "ne_sait_pas": [
+    "Où est le vitrail original : c'est justement ce qu'il cherche.",
+    "Ce que le soleil dessine dans la nef à 16 h."
+  ],
+  "connaissances": [
+    {
+      "qui": "hippolyte",
+      "nom": "Hippolyte Faure, le sacristain",
+      "avis": "un brave homme, très attaché à ses clés ; il ne l'aime pas, et c'est réciproque."
+    },
+    {
+      "qui": "odile",
+      "nom": "Odile Marchand, la libraire de l'allée des Pirates",
+      "avis": "charmante, mais elle ne vend jamais ce qu'on lui demande."
+    },
+    {
+      "qui": "lucien",
+      "nom": "Lucien Boudreaux, le vieux cocher",
+      "avis": "il n'a jamais voulu lui vendre sa lanterne de calèche, une pièce pourtant charmante."
+    }
+  ],
+  "reactions": {
+    "confiance_monte": [
+      "Elle se laisse flatter, admire sa boutique, parle de la France ou d'antiquités.",
+      "Elle partage ce qu'elle a trouvé sur le vitrail."
+    ],
+    "confiance_baisse": [
+      "Elle le soupçonne ouvertement ou parle de la police.",
+      "Elle refuse de répondre à ses questions."
+    ]
+  },
+  "confiance_initiale": 1,
+  "faits": [
+    {
+      "id": "boutique",
+      "texte": "Il tient une boutique d'antiquités rue Royale depuis 1985 : meubles créoles, lustres, objets d'église."
+    },
+    {
+      "id": "reconnait_motif",
+      "texte": "Devant le motif relevé par Camille, il dit trop vite qu'il ressemble au « travail d'un atelier français des années 1990 », avant de se reprendre et de parler d'autre chose.",
+      "conditions": [
+        {
+          "indices": [
+            "motif_releve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collectionneur",
+      "texte": "Il cherche pour un client, un collectionneur de Genève, un vitrail ancien de la vie de saint Louis ; il refuse de donner son nom.",
+      "conditions": [
+        {
+          "indices": [
+            "reconnait_motif",
+            "photographe_galerie"
+          ],
+          "confiance_min": 1
+        },
+        {
+          "indices": [
+            "reconnait_motif"
+          ],
+          "confiance_min": 3
+        }
+      ],
+      "quand_cache": "Si on lui demande s'il cherche quelque chose en particulier, il sourit : « Je cherche toujours, chère madame, c'est mon métier. »"
+    },
+    {
+      "id": "galerie_aveu",
+      "texte": "C'est lui qui photographiait le vitrail depuis la galerie de la cathédrale, un soir : il voulait le comparer avec de vieilles photographies.",
+      "conditions": [
+        {
+          "indices": [
+            "photographe_galerie",
+            "photographe_rue_royale"
+          ]
+        }
+      ],
+      "quand_cache": "Si on lui parle de la galerie de la cathédrale, il dit qu'il n'y est jamais monté : le vertige, voyez-vous."
+    }
+  ]
+}

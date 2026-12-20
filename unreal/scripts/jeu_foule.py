@@ -10,7 +10,9 @@ VC_LIEUX (liste « nom,nom », défaut bourbon,bourbon_est,jackson,jackson_nord)
 VC_MESURE (s de mesure des images par seconde, défaut 10), VC_PREMIER (s avant de lancer le jeu, shaders, défaut 45), VC_RES (défaut 1600x900).
 Écrit <sortie>/foule_<lieu>.png et <sortie>/foule_mesures.json, puis quitte l'éditeur.
 Contrôle du comportement : au premier lieu, relève les positions de quelques passants et voitures à deux instants, puis place le promeneur
-devant un passant et vérifie qu'il s'arrête (écrit dans le journal, lignes « [jeu_foule] »).
+devant un passant et vérifie qu'il s'arrête (écrit dans le journal, lignes « [jeu_foule] ») ; groupes (D9) : écart entre membres d'un même
+`vc_groupe` et nombre de passants à l'arrêt devant une vitrine ou au hasard (leur clip d'attente avance, ils comptent donc parmi « avancent ») ;
+voitures (V9) : caisses qui se chevauchent et voitures arrêtées derrière une autre.
 """
 import json
 import math
@@ -193,11 +195,65 @@ def controle_debut():
     log("agents chargés autour du promeneur : passants", len(agents("BP_Passant")), "voitures", len(agents("BP_Voiture")), "figurants", len(agents("BP_Figurant")))
 
 
+def bilan_groupes(pl, rayon=6000.0):
+    """D9 : membres d'un même groupe (étiquette vc_groupe) restés ensemble, et part des passants à l'arrêt (EnMarche faux)."""
+    def corps(a):
+        return next(c for c in a.get_components_by_class(unreal.SceneComponent) if c.get_name() == "Corps")
+    groupes, arret, n = {}, 0, 0
+    for a in agents("BP_Passant"):
+        if a.get_actor_location().distance(pl) > rayon:
+            continue
+        n += 1
+        try:
+            arret += not a.get_editor_property("EnMarche")
+        except Exception:
+            pass
+        g = next((str(t)[10:] for t in a.get_editor_property("tags") if str(t).startswith("vc_groupe=")), None)
+        if g:
+            groupes.setdefault(g, []).append(corps(a).get_world_location())
+    ecarts = sorted(max(p.distance(q) for p in P for q in P) for P in groupes.values() if len(P) > 1)
+    if ecarts:
+        log("groupes à moins de", round(rayon / 100), "m :", len(ecarts), "; écart maximal entre membres (cm) : médiane", round(ecarts[len(ecarts) // 2]),
+            ", pire", round(ecarts[-1]), "; groupes de plus de 3 m :", sum(e > 300 for e in ecarts))
+    else:
+        log("aucun groupe à moins de", round(rayon / 100), "m (BP_Passant sans étiquette vc_groupe : étape foule pas encore rejouée ?)")
+    log("passants à l'arrêt :", arret, "sur", n)
+
+
+def bilan_voitures(pl, rayon=15000.0):
+    """V9 : voitures chargées dont les caisses se chevauchent (centres à moins de 4 m, même cap à 30° près, ou moins de 2,2 m quel que soit le cap),
+    voitures arrêtées derrière une autre (Bouchon > 0), pire attente."""
+    vs = []
+    for a in agents("BP_Voiture"):
+        if a.get_actor_location().distance(pl) > rayon:
+            continue
+        c = next(c for c in a.get_components_by_class(unreal.SceneComponent) if c.get_name() == "Corps")
+        try:
+            bo = a.get_editor_property("Bouchon")
+        except Exception:
+            bo = None
+        vs.append((a, c.get_world_location(), c.get_world_rotation().yaw, bo))
+    chev = []
+    for i in range(len(vs)):
+        for j in range(i + 1, len(vs)):
+            (a, p, y, _), (b, q, z, _) = vs[i], vs[j]
+            d = math.hypot(p.x - q.x, p.y - q.y)
+            dc = abs((y - z + 180) % 360 - 180)
+            if d < 220 or (d < 400 and dc < 30):
+                chev.append((round(d), round(dc), a.get_actor_label() or a.get_name()[-10:], b.get_actor_label() or b.get_name()[-10:]))
+    bos = [v[3] for v in vs if v[3] is not None]
+    log("voitures à moins de", round(rayon / 100), "m :", len(vs), "; chevauchements :", len(chev), chev[:8],
+        "; arrêtées derrière une autre :", sum(b > 0 for b in bos), "; pire attente (s) :", round(max(bos), 1) if bos else "-",
+        "" if bos else "(pas de variable Bouchon : BP_Voiture antérieur à V9)")
+
+
 def controle_fin():
+    bilan_groupes(pion().get_actor_location())
+    bilan_voitures(pion().get_actor_location())
     log("temps de jeu écoulé :", round(unreal.GameplayStatics.get_time_seconds(monde()) - etat["tjeu0"], 2), "s pour 3 s réelles ; dilatation", unreal.GameplayStatics.get_global_time_dilation(monde()))
     for a, c, l0, d0 in etat["ctl"]:
         l1 = c.get_world_location()
-        log("mouvement 3 s de", a.get_name()[:14], ":", round(l0.distance(l1)), "cm ; distance sur le chemin", round(d0), "->", round(a.get_editor_property("Dist")), "; vitesse", round(a.get_editor_property("Vitesse")), "; longueur spline", round(a.get_component_by_class(unreal.SplineComponent).get_spline_length()), "; distance au promeneur", round(pion().get_actor_location().distance(l1)))
+        log("mouvement 3 s de", a.get_name()[:14], ":", round(l0.distance(l1)), "cm ; distance sur le chemin", round(d0), "->", round(a.get_editor_property("Dist")), "; vitesse", round(a.get_editor_property("Vitesse")), "; en marche", a.get_editor_property("EnMarche") if "Passant" in a.get_class().get_name() else "-", "; longueur spline", round(a.get_component_by_class(unreal.SplineComponent).get_spline_length()), "; distance au promeneur", round(pion().get_actor_location().distance(l1)))
     bilan = {"vus_avancent": 0, "vus_fixes": 0, "caches_avancent": 0, "caches_fixes": 0}
     for a, p0 in etat["anim0"]:                         # l'animation avance-t-elle ? (position de lecture ; vu = affiché depuis moins d'une demi-seconde)
         m = next(c for c in a.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_name() == "Mesh")

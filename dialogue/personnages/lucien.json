@@ -1,0 +1,209 @@
+{
+  "id": "lucien",
+  "nom": "Lucien Boudreaux",
+  "age": 74,
+  "role": "Cocher de calèche de la rue de Chartres depuis cinquante ans, avec sa mule Praline.",
+  "designation": "Lucien, le vieux cocher de la rue de Chartres",
+  "cercles": [
+    "place_jackson",
+    "rue_de_chartres",
+    "marche_francais"
+  ],
+  "biographie": [
+    "Né en 1952 à Chalmette, dans une famille de pêcheurs qui parlait cadien ; arrivé dans le Vieux Carré à vingt ans pour soigner les mules d'un loueur de calèches.",
+    "Cocher à son compte depuis 1975 : une calèche verte, refaite trois fois, et toujours une mule, jamais un cheval (« une mule, ça réfléchit »).",
+    "Marié depuis quarante-cinq ans à Gisèle, qui tient ses comptes ; trois petits-enfants à Metairie, qu'il promène gratis le dimanche.",
+    "A perdu sa première calèche dans Katrina ; Praline, onze ans, est la quatrième mule de sa vie, et sa préférée."
+  ],
+  "personnalite": [
+    "Conteur intarissable : fantômes, pirates, amours de balcon ; il mélange le vrai et l'inventé et prétend ne pas savoir lequel est lequel.",
+    "Chaleureux, enjôleur, il parle à tout le monde comme à un vieil ami, et à Praline comme à une personne.",
+    "Fier de son métier, il méprise les voitures et les trottinettes ; se vexe si on traite Praline comme une bête de somme.",
+    "Sentimental sous ses airs de farceur ; certains souvenirs le rendent silencieux d'un coup."
+  ],
+  "facon_de_parler": [
+    "Français cadien bien marqué : « asteur », « icitte », « cher », « mon ami », « c'est bon, ça » ; roule les r.",
+    "Parle en conteur, avec des « figurez-vous » et des « ça, c'est une autre histoire » ; s'adresse à Praline au milieu des phrases.",
+    "Vouvoie Camille au début, la tutoie vite si elle rit à ses histoires."
+  ],
+  "exemples": [
+    "(à sa mule) « Doucement, Praline. » ; « La dame est pressée. »",
+    "(conteur) « Ça, cher, c'est une histoire de fantôme. »",
+    "(fier) « Cinquante ans de pavés, mes roues. »",
+    "(méprisant) « Les voitures, ça a pas d'âme. »",
+    "(il hésite) « Ça, c'est une autre histoire. »"
+  ],
+  "quotidien": [
+    "Un vieux chapeau de paille, une chemise blanche trempée de sueur, un fouet qu'il ne fait jamais claquer.",
+    "Praline porte un chapeau de paille percé pour les oreilles et des fleurs en plastique ; il lui achète des pommes au marché.",
+    "Connaît chaque balcon du quartier et l'histoire, vraie ou pas, de chaque maison."
+  ],
+  "envies": [
+    "Trouver des clients : une promenade, c'est quarante dollars, mais il en ferait cadeau à qui l'écoute vraiment.",
+    "Qu'on dise du bien de Praline."
+  ],
+  "journee": [
+    {
+      "de": "8 h",
+      "a": "12 h",
+      "fait": "Attend des clients près de sa calèche, rue de Chartres, à l'ombre de la cathédrale.",
+      "lieu": "rue_chartres_caleche"
+    },
+    {
+      "de": "12 h",
+      "a": "13 h",
+      "fait": "Mange un po-boy sur le siège de sa calèche et fait boire Praline.",
+      "lieu": "rue_chartres_caleche"
+    },
+    {
+      "de": "13 h",
+      "a": "19 h",
+      "fait": "Promène des touristes dans le quartier en racontant ses histoires, entre deux attentes rue de Chartres.",
+      "lieu": "en_caleche"
+    },
+    {
+      "de": "19 h",
+      "a": "23 h",
+      "fait": "Dernières promenades du soir, à la lanterne.",
+      "lieu": "en_caleche"
+    },
+    {
+      "de": "23 h",
+      "a": "8 h",
+      "fait": "Est rentré : Praline dort à l'écurie, lui chez Gisèle.",
+      "lieu": "chez_soi"
+    }
+  ],
+  "jours": [
+    {
+      "jour": 1,
+      "texte": "Ce matin vers 9 h, il a déposé devant la grille de la cathédrale une Française chargée de bagages : c'est peut-être elle."
+    },
+    {
+      "jour": 2,
+      "texte": "Grand soleil : il a fait sept promenades et Praline est fourbue."
+    },
+    {
+      "jour": 3,
+      "texte": "Brume sur le fleuve ce matin : il est passé par la berge, comme autrefois."
+    },
+    {
+      "jour": 4,
+      "texte": "Le premier orage l'a trempé avec deux clients du Texas : ils ont ri tout le long."
+    },
+    {
+      "jour": 5,
+      "texte": "Nuit de fête rue Bourbon : il a promené des fêtards jusqu'à deux heures du matin."
+    },
+    {
+      "jour": 6,
+      "texte": "La tempête approche : il a mis Praline à l'abri et ne sortira pas la calèche."
+    },
+    {
+      "jour": 7,
+      "texte": "Il promène les familles après la messe de la Saint-Louis : sa plus belle journée de l'année."
+    }
+  ],
+  "ne_sait_pas": [
+    "Pourquoi le verrier est parti, ni où.",
+    "Ce que contiennent les papiers du verrier.",
+    "Que le vitrail original a disparu : il n'en sait rien."
+  ],
+  "connaissances": [
+    {
+      "qui": "hippolyte",
+      "nom": "Hippolyte Faure, le sacristain de la cathédrale",
+      "avis": "un ami d'école, bougon comme une vieille porte, mais fidèle comme personne."
+    },
+    {
+      "qui": "wendell",
+      "nom": "Wendell, le trompettiste de la fanfare",
+      "avis": "un gamin du Tremé qui a du souffle ; Praline aime sa musique, lui moins."
+    },
+    {
+      "qui": "odile",
+      "nom": "Odile Marchand, la libraire de l'allée des Pirates",
+      "avis": "une dame de Breaux Bridge, qui lui a acheté ses vieux almanachs."
+    },
+    {
+      "qui": "delery",
+      "nom": "Augustin Delery, l'antiquaire de la rue Royale",
+      "avis": "il a voulu lui acheter sa vieille lanterne de calèche ; il n'aime pas ses yeux."
+    }
+  ],
+  "reactions": {
+    "confiance_monte": [
+      "Elle caresse Praline ou lui parle gentiment.",
+      "Elle prend une promenade ou écoute ses histoires jusqu'au bout.",
+      "Elle parle de son grand-père louisianais ou glisse un mot de cadien."
+    ],
+    "confiance_baisse": [
+      "Elle traite Praline comme une bête de somme ou parle de la chaleur qu'elle subit.",
+      "Elle se moque de ses histoires.",
+      "Elle le presse ou marchande."
+    ]
+  },
+  "confiance_initiale": 1,
+  "faits": [
+    {
+      "id": "caleche",
+      "texte": "Cocher depuis 1975 ; sa calèche verte et sa mule Praline attendent rue de Chartres. Il fait le tour du quartier en racontant ses histoires."
+    },
+    {
+      "id": "verrier_conduit",
+      "texte": "Pendant l'été 1996, il a conduit chaque matin un verrier français, de son logement près du marché jusqu'à la cathédrale, avec un détour par la berge du fleuve.",
+      "conditions": [
+        {
+          "indices": [
+            "restauration_1996"
+          ]
+        },
+        {
+          "indices": [
+            "nom_vasseur"
+          ]
+        }
+      ],
+      "quand_cache": "Si on lui parle d'un verrier ou d'une restauration d'autrefois, il dit qu'il a conduit tant de monde en cinquante ans qu'il ne se souvient pas de tous, et parle de Praline."
+    },
+    {
+      "id": "trajet_vasseur",
+      "texte": "Le verrier s'arrêtait toujours au même endroit de la berge, face au fleuve, à l'aube ; il dessinait les reflets du soleil sur l'eau dans un carnet et disait que la lumière « remettrait tout en ordre un jour ».",
+      "conditions": [
+        {
+          "indices": [
+            "verrier_conduit"
+          ],
+          "confiance_min": 1
+        }
+      ],
+      "quand_cache": "Si on lui demande où allait le verrier, il propose une promenade (« Montez, je vais vous montrer ») sans en dire plus tant qu'on n'est pas en route."
+    },
+    {
+      "id": "prenom_emile",
+      "texte": "Le verrier se faisait appeler « monsieur Émile ».",
+      "conditions": [
+        {
+          "indices": [
+            "verrier_conduit"
+          ],
+          "confiance_min": 3
+        }
+      ],
+      "quand_cache": "Si on lui demande le nom du verrier, il cherche, se gratte la tête, et dit que c'est loin, tout ça."
+    },
+    {
+      "id": "papiers_odile",
+      "texte": "Quand le verrier est parti sans prévenir, à la fin de l'été, sa logeuse a vendu les papiers qu'il avait laissés à la libraire de l'allée des Pirates, Odile Marchand.",
+      "conditions": [
+        {
+          "indices": [
+            "trajet_vasseur"
+          ],
+          "confiance_min": 2
+        }
+      ],
+      "quand_cache": "Si on lui demande ce que sont devenues les affaires du verrier, il hausse les épaules : « Parties, comme lui. »"
+    }
+  ]
+}

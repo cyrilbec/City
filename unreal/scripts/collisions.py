@@ -301,6 +301,10 @@ def etape_foule():
             vol.set_editor_property("box_extent", unreal.Vector(376.0, 100.0, 125.0))
             vol.set_relative_location(unreal.Vector(150.0, 0.0, 125.0), False, False)
             marque(vol)
+            sonde = next((c for c in a.get_components_by_class(unreal.BoxComponent) if c.get_name() == "Sonde"), None)
+            if sonde is not None:                          # sonde des autres voitures (foule.py, V9) : devant la mule, de 536 à 976 cm
+                sonde.set_relative_location(unreal.Vector(756.0, 0.0, 80.0), False, False)
+                marque(sonde)
             marque(a)
             nca += 1
     les.save_current_level()

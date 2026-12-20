@@ -8,6 +8,7 @@ python generate.py presets/vieux_carre.json --vues rue --meteo pluie    soleil (
 python generate.py presets/vieux_carre.json --ouvrir    ouvre la scène déjà construite (avec --nuit : celle de nuit)
 python generate.py presets/vieux_carre.json --vie       + vie.json : graphe piéton, voies, places, activités, densités (pour Unreal)
 python generate.py presets/vieux_carre.json --passants  + export des personnages et mouvements pour Unreal (dossier passants/, long)
+python generate.py presets/vieux_carre.json --sons      + sons.json : fonds par zone, sources placées, cloches, sols des pas (docs/SONS.md)
 python generate.py presets/vieux_carre.json --apercu-vie  + rendu de la vue « rue » à trois instants avec des passants animés
 python generate.py presets/vieux_carre.json --unreal    (--hlod : puis construit les HLOD) plan -> Blender (si les sources ont changé) -> export -> import Unreal, INCRÉMENTAL : ne refait que ce qui a changé
                                                             --a-blanc : montre ce qui serait refait ; --init-etat : enregistre l'état actuel sans rien réimporter ; --complet, --forcer-maillages : tout refaire
@@ -215,6 +216,16 @@ def vers_unreal(a, out, preset=None, seed=None):
     return 0
 
 
+def sons(out):
+    """Option --sons : sons.json d'après le plan, puis d'après ville.blend si elle existe (tools/sons.py, docs/SONS.md)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import sons as sons_ville
+    code = sons_ville.main(out)
+    if not code and (out / "ville.blend").exists():
+        code = lance_blender("tools/sons.py", [str(out.resolve())])
+    return code
+
+
 def vie_et_passants(a, out, d):
     """Options --vie, --passants, --apercu-vie : voir blender/vie.py, tools/export_passants.py, docs/UNREAL.md."""
     if a.vie:
@@ -257,6 +268,7 @@ def main():
     ap.add_argument("--ouvrir", action="store_true")
     ap.add_argument("--vie", action="store_true", help="écrit vie.json (graphe piéton, voies, stationnement, activités, densités) ; l'enrichit d'après ville.blend si elle existe")
     ap.add_argument("--passants", action="store_true", help="exporte personnages et mouvements pour Unreal (dossier passants/ de la ville)")
+    ap.add_argument("--sons", action="store_true", help="écrit sons.json (fonds, sources, cloches, sols des pas : tools/sons.py) ; avec les points de ville.blend si elle existe")
     ap.add_argument("--apercu-vie", dest="apercu", action="store_true", help="rend la vue « rue » à trois instants avec des passants animés (n'enregistre rien d'autre)")
     ap.add_argument("--unreal", action="store_true", help="exporte la ville vers Unreal (out/<ville>/unreal/) puis l'importe dans unreal/VieuxCarre (voir docs/UNREAL.md)")
     ap.add_argument("--hlod", action="store_true", help="avec --unreal : construit aussi les HLOD du niveau (carte graphique : prendre le verrou)")
@@ -296,6 +308,10 @@ def main():
         return 1
     if a.vie or a.passants or a.apercu:
         code = vie_et_passants(a, out, d)
+        if code or not (a.scene or a.vues or a.sons):
+            return code
+    if a.sons:
+        code = sons(out)
         if code or not (a.scene or a.vues):
             return code
     if not (a.scene or a.vues):

@@ -14,7 +14,7 @@ Vues de jour du Vieux Carré : `cathedrale`, `photo`, `statue`, `facade`, `squar
 Vues du soir : `nuit` (Bourbon Street, heure bleue), `nuit_cathedrale` (ciel violet, projecteurs), `nuit_place` (après la pluie),
 `couchant`. `--vues all` les calcule toutes.
 
-`--vie` écrit `vie.json` (cheminements, voies, activités, densités, pour Unreal) ; `--apercu-vie` rend 3 instants de passants animés ; `--passants` exporte les personnages animés (FBX, environ 35 min).
+`--vie` écrit `vie.json` (cheminements, voies, activités, densités, pour Unreal) ; `--sons` écrit `sons.json` (fonds sonores par zone, sources placées, cloches, sols des pas : `docs/SONS.md`) ; `--apercu-vie` rend 3 instants de passants animés ; `--passants` exporte les personnages animés (FBX, environ 35 min).
 
 `--meteo soleil|couvert|pluie|brume` (défaut `soleil`) change l'ambiance de jour : ciel gris et ombres douces, pluie (sol mouillé, flaques, rayures, parapluies), matin brumeux côté fleuve ; fichiers `rendu_<vue>_<météo>.png`. Sans effet sur les vues de nuit, sauf `pluie` (rayures).
 

@@ -1,0 +1,127 @@
+{
+  "format": "lieux/1",
+  "note": "Lieux des créneaux de `journee` (champ `lieu`). `ancre` : repère d'un monument de city.json (s le long de sa façade, d vers l'intérieur, en mètres, comme blender/meshbuf.py Frame), ou une rue (`rue`, près d'un monument si `pres_de`). `present` faux : le personnage n'est pas dans le quartier ou pas accessible (le jeu ne le place pas). `mobile` : il suit un véhicule. tools/lieux.py calcule les coordonnées pour une ville.",
+  "lieux": {
+    "nef": {
+      "nom": "la nef de la cathédrale",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": 0,
+        "d": 34
+      },
+      "interieur": true,
+      "present": true
+    },
+    "sacristie": {
+      "nom": "la sacristie, derrière le chœur",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": 9,
+        "d": 64
+      },
+      "interieur": true,
+      "present": true,
+      "note": "porte fermée de 16 h à 16 h 30 : Camille doit frapper"
+    },
+    "portail_cathedrale": {
+      "nom": "le portail de la cathédrale",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": 0,
+        "d": 3
+      },
+      "interieur": false,
+      "present": true
+    },
+    "place_jackson": {
+      "nom": "la place Jackson",
+      "ancre": {
+        "monument": "jackson_square",
+        "s": 0,
+        "d": 47,
+        "rayon": 30
+      },
+      "interieur": false,
+      "present": true
+    },
+    "grille_place": {
+      "nom": "devant la grille de la place, côté cathédrale",
+      "ancre": {
+        "monument": "jackson_square",
+        "s": 0,
+        "d": 98
+      },
+      "interieur": false,
+      "present": true
+    },
+    "rue_chartres_caleche": {
+      "nom": "sa calèche, rue de Chartres, à l'ombre de la cathédrale",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": -30,
+        "d": -6
+      },
+      "interieur": false,
+      "present": true,
+      "note": "la calèche et Praline à l'arrêt"
+    },
+    "en_caleche": {
+      "nom": "en promenade dans le quartier",
+      "ancre": {
+        "rue": "Chartres St",
+        "pres_de": "st_louis_cathedral"
+      },
+      "interieur": false,
+      "present": true,
+      "mobile": "caleche_lucien",
+      "note": "passe de temps en temps rue de Chartres entre deux promenades"
+    },
+    "librairie_odile": {
+      "nom": "la librairie de l'allée des Pirates",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": -16,
+        "d": 40
+      },
+      "interieur": true,
+      "present": true
+    },
+    "cour_librairie": {
+      "nom": "la petite cour derrière la librairie",
+      "ancre": {
+        "monument": "st_louis_cathedral",
+        "s": -17,
+        "d": 48
+      },
+      "interieur": false,
+      "present": true
+    },
+    "boutique_delery": {
+      "nom": "la boutique d'antiquités, rue Royale",
+      "ancre": {
+        "rue": "Royal St",
+        "pres_de": "st_louis_cathedral"
+      },
+      "interieur": true,
+      "present": true,
+      "note": "numéro et façade à choisir avec le prototype du mardi"
+    },
+    "rue_royale": {
+      "nom": "la rue Royale",
+      "ancre": {
+        "rue": "Royal St",
+        "pres_de": "st_louis_cathedral"
+      },
+      "interieur": false,
+      "present": true
+    },
+    "chez_soi": {
+      "nom": "chez lui",
+      "present": false
+    },
+    "absent": {
+      "nom": "hors du quartier",
+      "present": false
+    }
+  }
+}

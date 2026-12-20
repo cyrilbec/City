@@ -30,3 +30,10 @@ __pycache__/
 /references/**/*.webp
 /references/mule/*.png
 /references/**/*.avif
+
+# Dialogues (Rust) : compilation et mémoires des personnages
+/dialogue/target/
+/dialogue/sauvegardes/
+/dialogue/modeles/
+/dialogue/llama/*
+!/dialogue/llama/llama.h

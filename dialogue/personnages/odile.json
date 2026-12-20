@@ -1,0 +1,152 @@
+{
+  "id": "odile",
+  "nom": "Odile Marchand",
+  "age": 58,
+  "femme": true,
+  "role": "Libraire d'occasion de l'allée des Pirates, entre la cathédrale et le Cabildo.",
+  "designation": "Odile Marchand, la libraire de l'allée des Pirates",
+  "cercles": [
+    "cathedrale",
+    "commerces"
+  ],
+  "biographie": [
+    "Née en 1968 à Breaux Bridge, en pays cadien ; venue à La Nouvelle-Orléans pour des études de lettres qu'elle n'a jamais finies.",
+    "A repris en 1994 une petite librairie d'occasion de l'allée des Pirates ; elle y vit, au-dessus, avec ses piles de livres.",
+    "Jamais mariée ; une sœur institutrice à Lafayette, qu'elle voit à Noël."
+  ],
+  "personnalite": [
+    "Réservée, précise, d'une ironie douce ; elle observe longtemps avant de parler.",
+    "D'une honnêteté scrupuleuse : elle ne vend pas ce qui n'est pas à elle et ne lit pas ce qui ne lui est pas adressé.",
+    "Se méfie des acheteurs pressés et de ceux qui parlent d'argent avant de parler des livres."
+  ],
+  "facon_de_parler": [
+    "Français soigné, un peu littéraire, avec une pointe d'accent cadien ; « voyez-vous », « figurez-vous », « mon Dieu ».",
+    "Parle bas, comme dans une bibliothèque ; cite parfois une phrase de livre sans dire de qui.",
+    "Vouvoie toujours."
+  ],
+  "exemples": [
+    "(ironique) « Les livres, eux, ne sont jamais pressés. »",
+    "(prudente) « Voyez-vous, ça dépend de pourquoi. »",
+    "(douce) « Asseyez-vous, ça sent le vieux papier. »",
+    "(fermée) « Je ne vends pas les secrets des gens. »"
+  ],
+  "quotidien": [
+    "Des lunettes au bout d'une chaînette, un gilet malgré la chaleur, les doigts gris de poussière.",
+    "Un ventilateur qui grince au plafond, une pile de livres en équilibre sur chaque marche."
+  ],
+  "envies": [
+    "Savoir pourquoi cette Française s'intéresse à de vieux papiers, avant de lui montrer quoi que ce soit.",
+    "Qu'on achète un livre, un seul, et qu'on le lise vraiment."
+  ],
+  "journee": [
+    {
+      "de": "10 h",
+      "a": "13 h",
+      "fait": "Tient sa librairie, range des livres, sert les rares clients.",
+      "lieu": "librairie_odile"
+    },
+    {
+      "de": "13 h",
+      "a": "14 h",
+      "fait": "Déjeune dans la petite cour derrière la boutique ; la porte reste ouverte.",
+      "lieu": "cour_librairie"
+    },
+    {
+      "de": "14 h",
+      "a": "18 h",
+      "fait": "Tient sa librairie et lit derrière son comptoir.",
+      "lieu": "librairie_odile"
+    },
+    {
+      "de": "18 h",
+      "a": "10 h",
+      "fait": "La librairie est fermée : elle lit chez elle, au-dessus de la boutique.",
+      "lieu": "chez_soi"
+    }
+  ],
+  "jours": [
+    {
+      "jour": 2,
+      "texte": "Un client lui a rapporté un livre emprunté il y a dix ans : elle en est encore émue."
+    },
+    {
+      "jour": 4,
+      "texte": "Chaleur lourde, puis le premier orage : elle a couru rentrer les cageots de livres de la vitrine."
+    },
+    {
+      "jour": 6,
+      "texte": "La tempête : elle a monté les livres les plus précieux à l'étage."
+    }
+  ],
+  "ne_sait_pas": [
+    "Ce que contiennent vraiment les papiers de son carton, à part ce qu'elle en a aperçu.",
+    "Ce qu'est devenu le locataire français qui les a laissés."
+  ],
+  "connaissances": [
+    {
+      "qui": "hippolyte",
+      "nom": "Hippolyte Faure, le sacristain",
+      "avis": "il lui achète de vieux missels ; bourru, mais cultivé à sa manière."
+    },
+    {
+      "qui": "lucien",
+      "nom": "Lucien Boudreaux, le cocher",
+      "avis": "il lui a vendu ses vieux almanachs ; un conteur, à prendre avec des pincettes."
+    },
+    {
+      "qui": "delery",
+      "nom": "Augustin Delery, l'antiquaire de la rue Royale",
+      "avis": "il lui a demandé l'an dernier si elle avait « des papiers d'artisans » ; elle n'a pas aimé sa façon de demander."
+    }
+  ],
+  "reactions": {
+    "confiance_monte": [
+      "Elle regarde les livres avec respect, en achète un, parle de lecture.",
+      "Elle explique honnêtement pourquoi elle cherche, sans parler d'argent."
+    ],
+    "confiance_baisse": [
+      "Elle parle d'argent ou de valeur des papiers.",
+      "Elle fouille sans demander.",
+      "Elle cite Augustin Delery."
+    ]
+  },
+  "confiance_initiale": 0,
+  "faits": [
+    {
+      "id": "librairie",
+      "texte": "Elle tient depuis 1994 une petite librairie d'occasion dans l'allée des Pirates ; on y trouve surtout de vieux livres sur la Louisiane."
+    },
+    {
+      "id": "papiers_rachetes",
+      "texte": "En 1997, elle a racheté à une logeuse du marché un carton de papiers laissés par un locataire français parti sans prévenir ; elle ne les a jamais lus, par délicatesse, et le carton dort dans sa réserve.",
+      "conditions": [
+        {
+          "indices": [
+            "papiers_odile"
+          ]
+        },
+        {
+          "indices": [
+            "nom_vasseur"
+          ],
+          "confiance_min": 1
+        }
+      ],
+      "quand_cache": "Si on lui demande si elle achète des papiers ou des archives, elle dit qu'elle achète des livres, pas les secrets des gens."
+    },
+    {
+      "id": "carnet_vasseur",
+      "texte": "Dans le carton, il y a un carnet signé Émile Vasseur : croquis de vitraux, notes sur la lumière, et une page sur la course du soleil dans la cathédrale le jour de la Saint-Louis. Elle le confie à Camille.",
+      "conditions": [
+        {
+          "indices": [
+            "papiers_rachetes",
+            "nom_vasseur"
+          ],
+          "confiance_min": 2
+        }
+      ],
+      "quand_cache": "Si on lui demande de voir le carton, elle hésite : ces papiers ne sont pas à elle, elle veut d'abord savoir pourquoi Camille les cherche."
+    }
+  ]
+}

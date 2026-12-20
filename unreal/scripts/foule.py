@@ -17,6 +17,7 @@ Réglages par variables d'environnement :
     VC_FORCE       1 : réimporter ce qui existe                                           VC_GRAINE   graine du tirage (défaut 7)
 Tout est rejouable : les acteurs de la foule (dossier « Foule » du niveau) sont supprimés puis recréés.
 """
+import hashlib
 import json
 import math
 import os
@@ -915,6 +916,10 @@ def nouveau_bp(nom, parent=unreal.Actor):
     return AT.create_asset(nom, F, unreal.Blueprint, f)
 
 
+PATIENCE, PASSE = 15.0, 3.0          # voitures (V9) : attente maximale derrière une autre voiture, puis temps où l'on passe quand même
+SONDE_VOITURE = (unreal.Vector(460, 0, 80), unreal.Vector(220, 60, 60))      # boîte « Sonde » : de 240 à 680 cm devant le centre, 1,2 m de large
+
+
 def graphe_suiveur(bp, voiture, portee, rayon):
     """Tick : avance de `Vitesse` cm/s le long du chemin `Chemin` (spline fermée) sauf si le promeneur est dans la zone sondée devant l'agent
     (disque de `rayon` cm centré à `portee` cm devant) ; pour une voiture, s'arrête aussi `TempsArret` s dans les zones d'arrêt du chemin
@@ -975,6 +980,48 @@ def graphe_suiveur(bp, voiture, portee, rayon):
         G.lie(libre, "ReturnValue", et, "A")
         G.lie(ok, "ReturnValue", et, "B")
         libre = et
+        # (V9) une autre voiture dans la boîte « Sonde » (devant le capot, étroite : pas la voie d'en face) : on attend derrière elle ;
+        # au bout de `PATIENCE` s d'attente on passe `PASSE` s (pas d'interblocage à quatre à un carrefour), puis on regarde de nouveau
+        so = G.n("self.Sonde", 1400)
+        ov = G.n("PrimitiveComponent.GetOverlappingActors", 1400)
+        G.lie(so, "Sonde", ov, "self")
+        G.val(ov, "ClassFilter", f"{F}/BP_Voiture.BP_Voiture_C")
+        if any(str(p.get_pin_name()) == "execute" for p in L.list_all_pins(ov)):
+            G.exec(dernier, ov)
+            dernier = ov
+        nb = G.n("KismetArrayLibrary.Array_Length", 1400)
+        G.lie(ov, "OverlappingActors", nb, "TargetArray")
+        vu = G.n("KismetMathLibrary.Greater_IntInt", 1400)
+        G.lie(nb, "ReturnValue", vu, "A")
+        G.val(vu, "B", 0)
+        bo = G.n("self.Bouchon", 1450)
+        bop = G.n("KismetMathLibrary.Add_DoubleDouble", 1450)
+        G.lie(bo, "Bouchon", bop, "A")
+        G.lie(tick, "DeltaSeconds", bop, "B")
+        bom = G.n("KismetMathLibrary.FMod", 1450)
+        G.lie(bop, "ReturnValue", bom, "Dividend")
+        G.val(bom, "Divisor", PATIENCE + PASSE)
+        bos = G.n("KismetMathLibrary.SelectFloat", 1450)
+        G.lie(bom, "Remainder", bos, "A")
+        G.val(bos, "B", 0.0)
+        G.lie(vu, "ReturnValue", bos, "bPickA")
+        set_bo = G.n("set self.Bouchon", 0)
+        G.lie(bos, "ReturnValue", set_bo, "Bouchon")
+        G.exec(dernier, set_bo)
+        dernier = set_bo
+        bo2 = G.n("self.Bouchon", 1500)
+        patient = G.n("KismetMathLibrary.Less_DoubleDouble", 1500)
+        G.lie(bo2, "Bouchon", patient, "A")
+        G.val(patient, "B", PATIENCE)
+        gene = G.n("KismetMathLibrary.BooleanAND", 1500)
+        G.lie(vu, "ReturnValue", gene, "A")
+        G.lie(patient, "ReturnValue", gene, "B")
+        passe = G.n("KismetMathLibrary.Not_PreBool", 1500)
+        G.lie(gene, "ReturnValue", passe, "A")
+        et2 = G.n("KismetMathLibrary.BooleanAND", 1500)
+        G.lie(libre, "ReturnValue", et2, "A")
+        G.lie(passe, "ReturnValue", et2, "B")
+        libre = et2
     fac = G.n("KismetMathLibrary.Conv_BoolToDouble", 1500)
     G.lie(libre, "ReturnValue", fac, "InBool")
     vit, d0 = G.n("self.Vitesse", 1600), G.n("self.Dist", 1700)
@@ -1031,6 +1078,175 @@ def graphe_suiveur(bp, voiture, portee, rayon):
     G.exec(dernier, pose)
     if voiture:                                       # pattes de la mule (calèches) : phase et amplitude envoyées au matériau
         marche_mule(G, tick, fac, pose)
+
+
+def graphe_marcheur(bp):
+    """Tick du passant qui marche (BP_Passant). Un groupe partage un chemin (spline fermée : l'axe du groupe), une distance `Dist` et une vitesse ;
+    chaque membre est posé `Avance` cm devant et `Cote` cm à droite de ce point. Les membres font exactement les mêmes calculs : ils restent
+    ensemble. Le groupe s'arrête (1) si le promeneur est à moins de `RayonSonde` cm du point du chemin situé `Tete` cm devant lui, (2) `TempsArret` s
+    dans chaque zone d'arrêt du chemin (échelle X de la spline > 0,5 : vitrine, coup d'œil). À l'arrêt, chacun joue `AnimArret` (attente,
+    discussion, téléphone) au lieu de figer sa marche, et reprend `Anim` au départ. La marche est jouée à `Cadence` (vitesse du groupe / vitesse
+    propre de son clip) : les pieds ne glissent pas quand on marche au pas d'un autre."""
+    G = Graphe(bp)
+    tick = G.n("entry self.ReceiveTick")
+    ch, co = G.n("self.Chemin", 300), G.n("self.Corps", 300)
+    lg = G.n("SplineComponent.GetSplineLength", 300)
+    G.lie(ch, "Chemin", lg, "self")
+
+    def modulo(a, pa, b, pb, y):                      # (a + b) mod longueur du chemin : broche Remainder
+        s_ = G.n("KismetMathLibrary.Add_DoubleDouble", y)
+        G.lie(a, pa, s_, "A")
+        G.lie(b, pb, s_, "B")
+        fm_ = G.n("KismetMathLibrary.FMod", y)
+        G.lie(s_, "ReturnValue", fm_, "Dividend")
+        G.lie(lg, "ReturnValue", fm_, "Divisor")
+        return fm_
+
+    def du_chemin(ref, d, pd, y):                     # point ou direction du chemin (monde) à une distance
+        nd = G.n(ref, y)
+        G.lie(ch, "Chemin", nd, "self")
+        G.lie(d, pd, nd, "Distance")
+        G.val(nd, "CoordinateSpace", "World")
+        return nd
+
+    def suite(a, pa, b):                              # exécution : broche de sortie `pa` (then, else...) de a vers l'entrée de b
+        (G.broche(a, pa, True) if isinstance(pa, str) else pa).try_create_connection(L.find_execute_pin(b))
+
+    # (1) promeneur devant le groupe
+    d0, tete = G.n("self.Dist", 500), G.n("self.Tete", 500)
+    sonde = du_chemin("SplineComponent.GetLocationAtDistanceAlongSpline", modulo(d0, "Dist", tete, "Tete", 500), "Remainder", 500)
+    pawn, jpos, dist = G.n("GameplayStatics.GetPlayerPawn", 700), G.n("self.K2_GetActorLocation", 700), G.n("KismetMathLibrary.Vector_Distance2D", 700)
+    G.lie(pawn, "ReturnValue", jpos, "self")
+    G.lie(sonde, "ReturnValue", dist, "V1")
+    G.lie(jpos, "ReturnValue", dist, "V2")
+    rs = G.n("self.RayonSonde", 700)
+    bloque = G.n("KismetMathLibrary.Less_DoubleDouble", 700)
+    G.lie(dist, "ReturnValue", bloque, "A")
+    G.lie(rs, "RayonSonde", bloque, "B")
+    libre = G.n("KismetMathLibrary.Not_PreBool", 700)
+    G.lie(bloque, "ReturnValue", libre, "A")
+    # (2) zones d'arrêt (comme les voitures aux carrefours)
+    dd, att, tmp = G.n("self.Dist", 1000), G.n("self.Attente", 1100), G.n("self.TempsArret", 1200)
+    ech = G.n("SplineComponent.GetScaleAtDistanceAlongSpline", 1000)            # (pas de repère pour l'échelle)
+    G.lie(ch, "Chemin", ech, "self")
+    G.lie(dd, "Dist", ech, "Distance")
+    bx = G.n("KismetMathLibrary.BreakVector", 1000)
+    G.lie(ech, "ReturnValue", bx, "InVec")
+    enzone = G.n("KismetMathLibrary.Greater_DoubleDouble", 1000)
+    G.lie(bx, "X", enzone, "A")
+    G.val(enzone, "B", 0.5)
+    attp = G.n("KismetMathLibrary.Add_DoubleDouble", 1100)
+    G.lie(att, "Attente", attp, "A")
+    G.lie(tick, "DeltaSeconds", attp, "B")
+    attn = G.n("KismetMathLibrary.SelectFloat", 1100)
+    G.lie(attp, "ReturnValue", attn, "A")
+    G.val(attn, "B", 0.0)
+    G.lie(enzone, "ReturnValue", attn, "bPickA")
+    set_att = G.n("set self.Attente", 0)
+    G.lie(attn, "ReturnValue", set_att, "Attente")
+    G.exec(tick, set_att)
+    att2 = G.n("self.Attente", 1300)
+    attendu = G.n("KismetMathLibrary.Greater_DoubleDouble", 1300)
+    G.lie(att2, "Attente", attendu, "A")
+    G.lie(tmp, "TempsArret", attendu, "B")
+    hors = G.n("KismetMathLibrary.Not_PreBool", 1300)
+    G.lie(enzone, "ReturnValue", hors, "A")
+    ok = G.n("KismetMathLibrary.BooleanOR", 1300)
+    G.lie(hors, "ReturnValue", ok, "A")
+    G.lie(attendu, "ReturnValue", ok, "B")
+    et = G.n("KismetMathLibrary.BooleanAND", 1300)
+    G.lie(libre, "ReturnValue", et, "A")
+    G.lie(ok, "ReturnValue", et, "B")
+    libre = et
+    # avance du groupe
+    fac = G.n("KismetMathLibrary.Conv_BoolToDouble", 1500)
+    G.lie(libre, "ReturnValue", fac, "InBool")
+    vit, d1 = G.n("self.Vitesse", 1600), G.n("self.Dist", 1700)
+    pas = G.n("KismetMathLibrary.Multiply_DoubleDouble", 1600)
+    G.lie(vit, "Vitesse", pas, "A")
+    G.lie(tick, "DeltaSeconds", pas, "B")
+    pas2 = G.n("KismetMathLibrary.Multiply_DoubleDouble", 1600)
+    G.lie(pas, "ReturnValue", pas2, "A")
+    G.lie(fac, "ReturnValue", pas2, "B")
+    fm = modulo(d1, "Dist", pas2, "ReturnValue", 1700)
+    set_d = G.n("set self.Dist", 0)
+    G.lie(fm, "Remainder", set_d, "Dist")
+    G.exec(set_att, set_d)
+    # changement d'allure : marche <-> arrêt, une seule fois à chaque changement
+    mesh = G.n("self.Mesh", 1900)
+    en = G.n("self.EnMarche", 1900)
+    diff = G.n("KismetMathLibrary.NotEqual_BoolBool", 1900)
+    G.lie(libre, "ReturnValue", diff, "A")
+    G.lie(en, "EnMarche", diff, "B")
+    br1 = G.n("|IfThenElse", 1900)
+    G.broche(diff, "ReturnValue", True).try_create_connection(L.find_condition_pin(br1))
+    suite(set_d, "then", br1)
+    br2 = G.n("|IfThenElse", 2000)
+    G.broche(libre, "ReturnValue", True).try_create_connection(L.find_condition_pin(br2))
+    suite(br1, L.find_then_pin(br1), br2)
+    an, ar, ps = G.n("self.Anim", 2100), G.n("self.AnimArret", 2200), G.n("self.AnimPos", 2100)
+    pm = G.n("SkeletalMeshComponent.PlayAnimation", 2100)
+    G.lie(mesh, "Mesh", pm, "self")
+    G.lie(an, "Anim", pm, "NewAnimToPlay")
+    G.val(pm, "bLooping", "true")
+    suite(br2, L.find_then_pin(br2), pm)
+    sp = G.n("SkeletalMeshComponent.SetPosition", 2100)
+    G.lie(mesh, "Mesh", sp, "self")
+    G.lie(ps, "AnimPos", sp, "InPos")
+    G.exec(pm, sp)
+    pa = G.n("SkeletalMeshComponent.PlayAnimation", 2200)
+    G.lie(mesh, "Mesh", pa, "self")
+    G.lie(ar, "AnimArret", pa, "NewAnimToPlay")
+    G.val(pa, "bLooping", "true")
+    suite(br2, L.find_else_pin(br2), pa)
+    set_en = G.n("set self.EnMarche", 2000)
+    G.lie(libre, "ReturnValue", set_en, "EnMarche")
+    G.exec(sp, set_en)
+    suite(pa, "then", set_en)
+    cad = G.n("self.Cadence", 2300)
+    sel = G.n("KismetMathLibrary.SelectFloat", 2300)
+    G.lie(cad, "Cadence", sel, "A")
+    G.val(sel, "B", 1.0)
+    G.lie(libre, "ReturnValue", sel, "bPickA")
+    rate = G.n("SkeletalMeshComponent.SetPlayRate", 2300)
+    G.lie(mesh, "Mesh", rate, "self")
+    G.lie(sel, "ReturnValue", rate, "Rate")
+    G.exec(set_en, rate)
+    suite(br1, L.find_else_pin(br1), rate)
+    # place du membre : `Avance` cm devant le point du groupe, `Cote` cm à sa droite
+    d2, av = G.n("self.Dist", 2500), G.n("self.Avance", 2500)
+    dm = modulo(d2, "Dist", av, "Avance", 2500)
+    loc = du_chemin("SplineComponent.GetLocationAtDistanceAlongSpline", dm, "Remainder", 2500)
+    dr = du_chemin("SplineComponent.GetDirectionAtDistanceAlongSpline", dm, "Remainder", 2700)
+    bv = G.n("KismetMathLibrary.BreakVector", 2700)
+    G.lie(dr, "ReturnValue", bv, "InVec")
+    mv = G.n("KismetMathLibrary.MakeVector", 2700)
+    G.lie(bv, "X", mv, "X")
+    G.lie(bv, "Y", mv, "Y")
+    rot = G.n("KismetMathLibrary.MakeRotFromX", 2700)
+    G.lie(mv, "ReturnValue", rot, "X")
+    droite = G.n("KismetMathLibrary.GetRightVector", 2900)
+    G.lie(rot, "ReturnValue", droite, "InRot")
+    cote = G.n("self.Cote", 2900)
+    dec = G.n("KismetMathLibrary.Multiply_VectorFloat", 2900)
+    G.lie(droite, "ReturnValue", dec, "A")
+    G.lie(cote, "Cote", dec, "B")
+    place = G.n("KismetMathLibrary.Add_VectorVector", 2900)
+    G.lie(loc, "ReturnValue", place, "A")
+    G.lie(dec, "ReturnValue", place, "B")
+    cur = G.n("SceneComponent.K2_GetComponentRotation", 3100)
+    G.lie(co, "Corps", cur, "self")
+    ri = G.n("KismetMathLibrary.RInterpTo", 3100)
+    G.lie(cur, "ReturnValue", ri, "Current")
+    G.lie(rot, "ReturnValue", ri, "Target")
+    G.lie(tick, "DeltaSeconds", ri, "DeltaTime")
+    G.val(ri, "InterpSpeed", 8.0)
+    pose = G.n("SceneComponent.K2_SetWorldLocationAndRotation", 0)
+    G.lie(co, "Corps", pose, "self")
+    G.lie(place, "ReturnValue", pose, "NewLocation")
+    G.lie(ri, "ReturnValue", pose, "NewRotation")
+    G.val(pose, "bTeleport", "true")
+    G.exec(rate, pose)
 
 
 HAUTEUR_SABOTS = 5.0      # cm : la chaussée est à 5 cm au-dessus du z de la voie (mesuré avec jeu_mule.py, prises pattes_dz*) ; la mule est posée dessus
@@ -1189,14 +1405,22 @@ def etape_agents():
                 ("Capsule", unreal.CapsuleComponent, "Corps", {"mobility": MOV, "relative_location": unreal.Vector(0, 0, 90),
                                                                "capsule_half_height": 90.0, "capsule_radius": 28.0, "hidden_in_game": True, "_profil": "Pawn"})]
         ajoute_composants(bp, defs)
-        for v in ("Dist", "Vitesse"):
+        for v in ("Dist", "Vitesse", "Cote", "Avance", "Tete", "RayonSonde", "Cadence", "Attente", "TempsArret"):
             variable(bp, v)
-        graphe_suiveur(bp, False, 90.0, 90.0)
+        variable(bp, "EnMarche", "bool")
+        t = L.get_object_reference_type(unreal.AnimationAsset)
+        if not L.add_member_variable(bp, "AnimArret", t):
+            log("variable non créée : AnimArret")
+        L.set_blueprint_variable_instance_editable(bp, "AnimArret", True)
         for v in CPD:
             variable(bp, v)
         variable_anim(bp)
+        graphe_marcheur(bp)
         graphe_teinte(bp)
         L.compile_blueprint(bp)
+        cdo = unreal.get_default_object(bp.generated_class())          # valeurs d'un marcheur seul, sans arrêt
+        for v, d in (("Cadence", 1.0), ("Tete", 90.0), ("RayonSonde", 90.0), ("TempsArret", 4.0), ("EnMarche", True)):
+            cdo.set_editor_property(v, d)
         EAL.save_loaded_asset(bp)
         log("BP_Passant :", etat(bp))
     bp = nouveau_bp("BP_Voiture")
@@ -1208,9 +1432,12 @@ def etape_agents():
                 ("Mule", unreal.InstancedStaticMeshComponent, "Corps", {"mobility": MOV, "relative_rotation": cmd,
                                                                   "_collision": unreal.CollisionEnabled.NO_COLLISION}),
                 ("Volume", unreal.BoxComponent, "Corps", {"mobility": MOV, "relative_location": unreal.Vector(0, 0, 80),
-                                                          "box_extent": unreal.Vector(230, 105, 80), "hidden_in_game": True, "_profil": "BlockAllDynamic"})]
+                                                          "box_extent": unreal.Vector(230, 105, 80), "hidden_in_game": True, "_profil": "BlockAllDynamic",
+                                                          "generate_overlap_events": True}),
+                ("Sonde", unreal.BoxComponent, "Corps", {"mobility": MOV, "relative_location": SONDE_VOITURE[0], "box_extent": SONDE_VOITURE[1],
+                                                         "hidden_in_game": True, "_profil": "OverlapAllDynamic", "generate_overlap_events": True})]
         ajoute_composants(bp, defs)
-        for v in ("Dist", "Vitesse", "Attente", "TempsArret", "Marche"):
+        for v in ("Dist", "Vitesse", "Attente", "TempsArret", "Marche", "Bouchon"):
             variable(bp, v)
         graphe_suiveur(bp, True, 480.0, 420.0)
         L.compile_blueprint(bp)
@@ -1406,6 +1633,73 @@ def adoucit(pts, rayon=0.8):
         out.append((p[0] + u1[0] * r1, p[1] + u1[1] * r1, p[2] + (a[2] - p[2]) * r1 / (l1 or 1)))
         out.append((p[0] + u2[0] * r2, p[1] + u2[1] * r2, p[2] + (b[2] - p[2]) * r2 / (l2 or 1)))
     return out
+
+
+# ------------------------------------------------------------------ groupes et arrêts des marcheurs
+ECART_COTE = 0.65                           # m entre deux voisins qui marchent côte à côte
+ECART_FILE = 1.1                            # m entre deux personnes qui marchent l'une derrière l'autre (voie trop étroite)
+FENETRE_PAUSE = ((-0.2, 0.0), (0.0, 1.0), (0.4, 1.0), (0.6, 0.0))   # points insérés autour d'un arrêt (m le long du chemin, échelle X) : zone d'environ 0,6 m
+GROUPES_TOURISTES = (0.50, 0.35, 0.15)      # part des unités de 1, 2 ou 3 personnes : place Jackson et ses abords, Bourbon, berge
+GROUPES_AILLEURS = (0.70, 0.25, 0.05)
+CLIPS_ARRET = [("idle_neutral_01", 3), ("idle_neutral_02", 2), ("idle_waiting_01", 2), ("idle_look_around_02", 2.5), ("attente", 1.5)]
+
+
+def disposition(n, larg, rng):
+    """Places des n membres d'un groupe autour de l'axe de leur chemin, [(côté, avance)] en mètres (côté : à droite du sens de marche ;
+    avance : devant le point du groupe), le meneur d'abord ; côte à côte si la voie le permet (`larg` : sa partie la plus étroite), sinon
+    en file. Rend aussi la demi-largeur du groupe (0 en file ou seul)."""
+    if n == 1:
+        return [(0.0, 0.0)], 0.0
+    demi = (n - 1) * ECART_COTE / 2
+    if min(larg, 3.0) >= 4 * demi + 0.4:
+        places = [((i - (n - 1) / 2) * ECART_COTE, rng.uniform(0.0, 0.25)) for i in range(n)]
+        rng.shuffle(places)
+        return places, demi
+    return [(0.0, (n - 1 - i) * ECART_FILE) for i in range(n)], 0.0
+
+
+def insere_pauses(route, lieux, rng, p_lieu=0.35, p_hasard=0.5, ecart=15.0):
+    """Arrêts d'un marcheur sur son chemin fermé `route` : devant une vitrine ou un étal à moins de 3 m (`lieux`, avec la chance `p_lieu`),
+    plus un arrêt au hasard (chance `p_hasard`) ; au moins `ecart` m entre deux. Chaque arrêt est une fenêtre de points d'échelle 1
+    (FENETRE_PAUSE), insérés sur un segment assez long sans changer le tracé ; tous les autres points ont l'échelle 0.
+    Rend (points, {indice: échelle} pour tous les points, nombre d'arrêts)."""
+    n = len(route)
+    segs, total = [], 0.0
+    for i in range(n):
+        lg = math.dist(route[i][:2], route[(i + 1) % n][:2])
+        segs.append((total, lg))
+        total += lg
+    voulus = []
+    for x, y in lieux:
+        best = None
+        for i in range(n):
+            t, d = seg_proche(x, y, route[i], route[(i + 1) % n])
+            if d < 3.0 and (best is None or d < best[0]):
+                best = (d, segs[i][0] + t * segs[i][1])
+        if best and rng.random() < p_lieu:
+            voulus.append(best[1])
+    if total > 0 and rng.random() < p_hasard:
+        voulus.append(rng.uniform(0.0, total))
+    retenus = []
+    for v in sorted(voulus):
+        if all(min(abs(v - r), total - abs(v - r)) >= ecart for r in retenus):
+            retenus.append(v)
+    pts, echelles, faits = [], {}, 0
+    for i in range(n):
+        a, b = route[i], route[(i + 1) % n]
+        debut, lg = segs[i]
+        echelles[len(pts)] = 0.0
+        pts.append(a)
+        for v in retenus:
+            u = v - debut
+            if 0.0 <= u < lg and lg >= 1.2:
+                u = min(max(u, 0.3), lg - 0.7)
+                for dec, ech in FENETRE_PAUSE:
+                    t = (u + dec) / lg
+                    echelles[len(pts)] = ech
+                    pts.append(tuple(a[j] + (b[j] - a[j]) * t for j in range(3)))
+                faits += 1
+    return pts, echelles, faits
 
 
 def pose_spline(actor, pts_ue, ferme=True, scales=None):
@@ -1618,6 +1912,53 @@ def habille(a, p, clip, rng, sexe, vitesse=None):
     a.set_editor_property("AnimPos", float(pos))
 
 
+# ------------------------------------------------------------------ étiquettes pour le dialogue
+APPARENCES = RACINE / "dialogue" / "personnages" / "apparences.json"
+AGES = {}
+
+
+def age_vu(who):
+    """Âge apparent (min, max) du personnage `who`, d'après dialogue/personnages/apparences.json ; None si inconnu."""
+    if not AGES:
+        AGES.update(lit_json(APPARENCES)["ages"] if APPARENCES.exists() else {"": [0, 0]})
+    return AGES.get(who)
+
+
+CASE_IDENT = 2.0                                         # m : un passant reste le même s'il revient à moins d'une case de sa place
+
+
+def ident_passant(p, activite, x, y, pris):
+    """Identifiant stable du passant pour le dialogue (graine de sa fiche, nom de sa sauvegarde) : empreinte du corps
+    (personnage, variante), de l'activité et de la place (case de CASE_IDENT m). Replacer la foule ne le change pas tant que
+    le même corps revient au même endroit ; sinon c'est une autre personne, qui ne se souvient de rien. Deux passants
+    identiques sur la même case : le second prend l'empreinte suivante. `pris` : identifiants déjà donnés."""
+    cle = f"{p['personnage']}|{p['variante']}|{activite}|{round(x / CASE_IDENT)}|{round(y / CASE_IDENT)}"
+    n = 0
+    while True:
+        g = int(hashlib.sha1(f"{cle}|{n}".encode()).hexdigest()[:15], 16)   # 60 bits : tient dans le u64 du dialogue
+        if g not in pris:
+            pris.add(g)
+            return g
+        n += 1
+
+
+def etiquette_dialogue(a, p, graine, activite, profil=None):
+    """Étiquettes (Tags) que le jeu lit sur le passant abordé pour ouvrir sa conversation (dialogue.dll, vc_dialogue_ouvrir_passant) :
+    la fiche tirée de `graine` ressemble alors au corps (sexe, âge apparent, tenue, objets visibles). Voir dialogue/LISEZMOI.md."""
+    t = ["VC_Dialogue", f"vc_graine={graine}", f"vc_personnage={p['personnage']}", f"vc_sexe={p['sexe']}", f"vc_activite={activite}"]
+    if profil:
+        t.append(f"vc_profil={profil}")
+    t += [f"vc_objet={o}" for o in p.get("accessoires", [])]
+    a.set_editor_property("tags", [unreal.Name(x) for x in t])
+
+
+def ajoute_objet(a, nom):
+    """Objet attaché après coup (sac, téléphone, instrument, palette) : ajouté aux étiquettes du dialogue."""
+    t = list(a.get_editor_property("tags"))
+    t.append(unreal.Name(f"vc_objet={nom}"))
+    a.set_editor_property("tags", t)
+
+
 def supprime_ancien():
     """Retire du niveau les mannequins figés de l'export (modules marche_/debout_/assis_) et les acteurs d'une précédente foule."""
     lb = unreal.WorldPartitionBlueprintLibrary
@@ -1656,8 +1997,17 @@ def etape_placer():
     net = Pietons(vie)
     routes = []                                          # routes (m) des marcheurs : relevé des zones interdites en fin d'étape
     temoins = []                                         # un exemple de chaque cas (position en m, cap) : out/<ville>/unreal/foule_temoins.json, pour les vues d'essai
-    compte = {"marcheurs": 0, "debout": 0, "assis": 0, "voitures": 0, "caleches": 0, "roles": 0, "sacs": 0, "tel": 0, "musiciens": 0, "peintres": 0, "public": 0}
+    groupes = {"seuls": 0, "deux": 0, "trois": 0, "en_file": 0, "arrets": 0}
+    compte = {"marcheurs": 0, "debout": 0, "assis": 0, "voitures": 0, "caleches": 0, "roles": 0, "sacs": 0, "tel": 0, "musiciens": 0, "peintres": 0, "public": 0, "dialogue": 0}
+
+    idents = set()
+
+    def graine(p, activite, x, y):
+        """Identifiant stable du passant pour le dialogue (voir ident_passant)."""
+        compte["dialogue"] += 1
+        return ident_passant(p, activite, x, y, idents)
     rng_a = random.Random(GRAINE + 29)                    # tirages des accessoires et du spectacle de rue, à part
+    rng_vieux = random.Random(GRAINE + 41)                # corps âgés des peintres, à part
     avec_sup = {(sx, c) for sx in "FM" for c in MARCHES if EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_{c}_sac") and EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_{c}_tel")}
     sacs_ok = EAL.does_asset_exist(f"{P}/Accessoires/SM_sac_kraft")
 
@@ -1669,52 +2019,139 @@ def etape_placer():
         sexe = sexe or rng.choice("FFMM")
         return rng.choice(pool[sexe]), sexe
 
+    rng_g = random.Random(GRAINE + 53)                    # groupes et arrêts des marcheurs, à part : le reste du placement ne bouge pas
+    vitrines = [(v["x"], v["y"]) for v in vie["activites"] if v["type"] == "regarder" and v.get("objet") != "chevalet"]
+    cases_v = {}
+    for vx, vy in vitrines:
+        cases_v.setdefault((int(vx // 20), int(vy // 20)), []).append((vx, vy))
+
+    def vitrines_pres(route):
+        xs, ys = [q[0] for q in route], [q[1] for q in route]
+        return [v for cx in range(int((min(xs) - 3) // 20), int((max(xs) + 3) // 20) + 1)
+                for cy in range(int((min(ys) - 3) // 20), int((max(ys) + 3) // 20) + 1) for v in cases_v.get((cx, cy), ())]
+
+    def taille_groupe(k, x, y):
+        e = net.E[k]
+        touriste = e.get("rue") == "Bourbon St" or e["type"] in ("berge", "allee", "grille") or math.hypot(x - 4.65, y + 272.2) < 120.0
+        return rng_g.choices((1, 2, 3), GROUPES_TOURISTES if touriste else GROUPES_AILLEURS)[0]
+
+    def compagnons(p0, sexe0, n):
+        """n - 1 personnes de plus (corps différents) ; un couple mixte une fois sur deux."""
+        res, pris_ = [], {p0["personnage"]}
+        for _ in range(n - 1):
+            sx = ("M" if sexe0 == "F" else "F") if n == 2 and rng_g.random() < 0.5 else rng_g.choice("FFMM")
+            choix = [q for q in pool[sx] if q["personnage"] not in pris_] or pool[sx]
+            q = rng_g.choice(choix)
+            pris_.add(q["personnage"])
+            res.append((q, sx))
+        return res
+
     def marcheur(x, y, cap, nom=None, clip=None, longueur=None, k_t=None):
-        """Un passant qui marche ; une part porte un sac de courses (main droite) ou téléphone en marchant (animations `<clip>_sac`, `<clip>_tel`)."""
+        """Un passant qui marche, ou un groupe de deux ou trois (couple, amis) qui avance ensemble, côte à côte ou en file ; une part porte un
+        sac de courses (main droite) ou téléphone en marchant (animations `<clip>_sac`, `<clip>_tel`). Les passants ordinaires s'arrêtent
+        parfois devant une vitrine ou un étal, ou au hasard (insere_pauses), et jouent alors une attente ou une discussion (graphe_marcheur) ;
+        les personnages de métier (`nom` donné) vont seuls et sans s'arrêter. Rend le nombre de personnes posées (0 : aucun chemin)."""
         pr = k_t or net.proche(x, y, 5.0)
         if not pr:
-            return False
+            return 0
         k, t, _ = pr
         p, sexe = une_personne(nom=nom)
         clip = clip or tire(rng, CLIPS_MARCHE, sexe, clips)
         pts = net.marche(rng, k, t, cap, longueur or rng.uniform(40, 110))
-        w = rng.uniform(0.25, 0.5) * min(net.largeur(k), net.larg_min, 3.0)       # décalage à droite borné par l'arête la plus étroite du trajet (contournement du bassin : 1,2 m)
+        larg = min(net.largeur(k), net.larg_min, 3.0)
+        w = rng.uniform(0.25, 0.5) * larg       # décalage à droite borné par l'arête la plus étroite du trajet (contournement du bassin : 1,2 m)
+        n = 1 if nom else taille_groupe(k, x, y)
+        membres = [(p, sexe)] + (compagnons(p, sexe, n) if n > 1 else [])
+        places, demi = disposition(n, larg, rng_g)
+        if demi > 0:
+            w = min(max(w, demi + 0.1), 0.5 * larg - demi - 0.1)
         route = route_aller_retour(pts, w)
         if not route or sum(math.dist(a[:2], b[:2]) for a, b in zip(route, route[1:])) < 30.0:
-            return False                                    # chemin trop court (impasse) : pas de passant
+            return 0                                        # chemin trop court (impasse) : pas de passant
         route = adoucit(route)
         if route_interdite(route):
-            return False
-        pts_ue = [ue_vec(*q) for q in route]
-        a0 = pts_ue[0]
-        a = spawn_bp(cls_p, a0, unreal.Rotator(0, 0, 0), f"Passant_{compte['marcheurs']}", "Foule/Marcheurs")
-        pose_spline(a, pts_ue, True)
-        routes.append(route)
-        sup = None
-        if not p["metier"] and (sexe, clip) in avec_sup:
-            tir = rng_a.random()
-            sup = "sac" if tir < PART_SAC else ("tel" if tir < PART_SAC + PART_TEL else None)
-        habille(a, p, f"{clip}_{sup}" if sup else clip, rng, sexe)
-        if sup == "sac":
-            if sacs_ok:
-                attache(a, rng_a.choice(SACS), etiquette=f"Sac_{compte['sacs']}")
-                compte["sacs"] += 1
-        elif sup == "tel":
-            compte["tel"] += 1
-        cas_t = sup or ("passant" if not p["metier"] else None)
-        if cas_t and sum(1 for t_ in temoins if t_["cas"] == cas_t) < (3 if sup else 2):
-            temoins.append({"cas": cas_t, "x": route[0][0], "y": route[0][1], "z": route[0][2] if len(route[0]) > 2 else 0.0, "nom": a.get_actor_label(), "sexe": sexe})
-        L = a.get_component_by_class(unreal.SplineComponent).get_spline_length()
-        a.set_editor_property("Dist", rng.uniform(0.0, L))
-        a.set_editor_property("Vitesse", clips[sexe][clip]["vitesse_ms"] * 100.0 * p["echelle"])
-        compte["marcheurs"] += 1
-        return True
+            return 0
+        if demi > 0 and any(c and route_interdite(decale(route, c)) for c, _ in places):
+            places, demi = disposition(n, 0.0, rng_g)          # trop près de la fontaine côte à côte : en file
+        if nom:
+            pts_p, echelles, nb_arrets = route, {i: 0.0 for i in range(len(route))}, 0
+        else:
+            pts_p, echelles, nb_arrets = insere_pauses(route, vitrines_pres(route), rng_g)
+        pts_ue = [ue_vec(*q) for q in pts_p]
+        # vitesse du groupe : celle du plus lent ; chacun garde son pas (Cadence), avec un léger écart personnel quand il est seul
+        def naturelle(q, sx, c):
+            return clips[sx][c]["vitesse_ms"] * 100.0 * q["echelle"]
+        clips_m = [clip] + [clip if clip in clips[sx] else "marche" for _, sx in membres[1:]]
+        vitesse = min(naturelle(q, sx, c) for (q, sx), c in zip(membres, clips_m))
+        if n == 1 and not nom:
+            vitesse *= rng_g.uniform(0.94, 1.05)
+        arret = rng_g.uniform(2.5, 7.0)
+        tete = max(av for _, av in places) * 100.0 + 90.0
+        gid = None
+        L0 = None
+        for m, ((q, sx), c, (cote, avance)) in enumerate(zip(membres, clips_m, places)):
+            a = spawn_bp(cls_p, pts_ue[0], unreal.Rotator(0, 0, 0), f"Passant_{compte['marcheurs']}", "Foule/Marcheurs")
+            pose_spline(a, pts_ue, True, echelles)
+            rg = rng if m == 0 else rng_g                  # le meneur garde les tirages d'avant les groupes (même corps, même place)
+            sup = None
+            if not q["metier"] and (sx, c) in avec_sup:
+                tir = rng_a.random() if m == 0 else rng_g.random()
+                part_tel = PART_TEL if n == 1 else 0.0
+                sup = "sac" if tir < PART_SAC else ("tel" if tir < PART_SAC + part_tel else None)
+            habille(a, q, f"{c}_{sup}" if sup else c, rg, sx)
+            ident = graine(q, "marche", x, y)
+            etiquette_dialogue(a, q, ident, "marche")
+            if n > 1:
+                gid = gid or ident
+                tg = list(a.get_editor_property("tags"))
+                tg += [unreal.Name(f"vc_groupe={gid}"), unreal.Name(f"vc_avec={n - 1}")]
+                a.set_editor_property("tags", tg)
+            if sup == "sac":
+                if sacs_ok:
+                    sac = (rng_a if m == 0 else rng_g).choice(SACS)
+                    attache(a, sac, etiquette=f"Sac_{compte['sacs']}")
+                    ajoute_objet(a, sac)
+                    compte["sacs"] += 1
+            elif sup == "tel":
+                ajoute_objet(a, "telephone")
+                compte["tel"] += 1
+            if sup == "sac":
+                c_arret = tire(rng_g, [("hold_bag_idle_01", 1.0), ("attente", 0.01)], sx, clips)
+            elif sup == "tel":
+                c_arret = tire(rng_g, [("telephone", 1.0), ("cell_phone_talk_01", 1.0)], sx, clips)
+            else:
+                c_arret = tire(rng_g, CLIPS_PARLE if n > 1 else CLIPS_ARRET, sx, clips)
+            a.set_editor_property("AnimArret", charge(f"{P}/Animations/{sx}/A_{sx}_{c_arret}"))
+            cas_t = sup or ("groupe" if n > 1 else ("passant" if not q["metier"] else None))
+            if m == 0 and cas_t and sum(1 for t_ in temoins if t_["cas"] == cas_t) < (3 if sup else 2):
+                temoins.append({"cas": cas_t, "x": route[0][0], "y": route[0][1], "z": route[0][2] if len(route[0]) > 2 else 0.0, "nom": a.get_actor_label(), "sexe": sx})
+            if L0 is None:
+                L0 = a.get_component_by_class(unreal.SplineComponent).get_spline_length()
+                d_depart = rng.uniform(0.0, L0)
+            a.set_editor_property("Dist", d_depart)
+            a.set_editor_property("Vitesse", vitesse)
+            a.set_editor_property("Cadence", max(0.8, min(1.2, vitesse / naturelle(q, sx, c))))
+            a.set_editor_property("Cote", cote * 100.0)
+            a.set_editor_property("Avance", avance * 100.0)
+            a.set_editor_property("Tete", tete)
+            a.set_editor_property("RayonSonde", 90.0 + demi * 100.0)
+            a.set_editor_property("TempsArret", arret)
+            a.set_editor_property("EnMarche", True)
+            routes.append(decale(route, cote) if cote else route)
+            compte["marcheurs"] += 1
+        groupes[{1: "seuls", 2: "deux", 3: "trois"}[n]] += 1
+        groupes["en_file"] += int(n > 1 and demi == 0)
+        groupes["arrets"] += nb_arrets
+        return n
 
-    def fige(x, y, z, cap, p, sexe, clip, assis=False, nom="Fige"):
+    def fige(x, y, z, cap, p, sexe, clip, assis=False, nom="Fige", activite="attente", profil=None, ancre=None):
+        """`ancre` : la place qui fait l'identité du passant (le spectacle pour son public), à défaut sa position."""
         if interdit(x, y):
             return None
         a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{compte['debout'] + compte['assis']}", "Foule/Figes")
         habille(a, p, clip, rng, sexe)
+        ax, ay = ancre or (x, y)
+        etiquette_dialogue(a, p, graine(p, activite, ax, ay), activite, profil)
         if assis:
             composant(a, "Capsule").set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         return a
@@ -1728,7 +2165,11 @@ def etape_placer():
         if compte["marcheurs"] >= voulus:
             break
         marcheur(f["x"], f["y"], f["cap"])
-    log("passants qui marchent :", compte["marcheurs"], "sur", len(marche), "figurants de marche")
+    log("passants qui marchent :", compte["marcheurs"], "sur", len(marche), "figurants de marche ; unités :", groupes)
+    compte["groupes"] = dict(groupes)
+    # Tirages suivants (figurants, spectacle, métiers, voitures) indépendants du nombre de marcheurs posés : changer les marcheurs
+    # (groupes, densité) ne change plus le reste de la foule. (Introduit avec les groupes le 19/12 : le reste a changé une fois.)
+    rng.seed(GRAINE + 1)
     # ---- figurants debout : groupes qui discutent (moins de 1,4 m) ou personnes seules
     deb = [f for f in fig if f["etat"] == "debout"]
     rng.shuffle(deb)
@@ -1753,7 +2194,7 @@ def etape_placer():
                 clip = tire(rng, CLIPS_PARLE, sexe, clips)
             else:
                 cap, clip = q["cap"], tire(rng, CLIPS_SEUL, sexe, clips)
-            fige(q["x"], q["y"], q["z"], cap, p, sexe, clip)
+            fige(q["x"], q["y"], q["z"], cap, p, sexe, clip, activite="discussion" if parle else "attente")
             compte["debout"] += 1
     # ---- assis : à table si une table est proche
     chaises = [a for a in vie["activites"] if a["type"] == "chaise"]
@@ -1762,7 +2203,7 @@ def etape_placer():
     for f in ass[:int(len(ass) * FIGURANTS)]:
         table = any(math.hypot(c["x"] - f["x"], c["y"] - f["y"]) < 0.6 and c.get("table") for c in chaises)
         p, sexe = une_personne()
-        fige(f["x"], f["y"], f["z"], f["cap"], p, sexe, tire(rng, CLIPS_TABLE if table else CLIPS_CHAISE, sexe, clips), assis=True)
+        fige(f["x"], f["y"], f["z"], f["cap"], p, sexe, tire(rng, CLIPS_TABLE if table else CLIPS_CHAISE, sexe, clips), assis=True, activite="table" if table else "chaise")
         compte["assis"] += 1
     log("figurants debout :", compte["debout"], "; assis :", compte["assis"])
     # ---- personnages de métier (vie.json, densites.roles)
@@ -1805,7 +2246,7 @@ def etape_placer():
             p_, sx = une_personne()
             clip = tire(rng_a, CLIPS_PUBLIC, sx, clips)
             vers = math.degrees(math.atan2((face_a[1] if face_a else y) - py, (face_a[0] if face_a else x) - px)) + rng_a.uniform(-15, 15)
-            fige(px, py, z, vers, p_, sx, clip, nom="Public")
+            fige(px, py, z, vers, p_, sx, clip, nom="Public", activite="regarder", ancre=(x, y))
             poses += 1
             compte["public"] += 1
         return poses
@@ -1816,9 +2257,11 @@ def etape_placer():
         p_, sx = une_personne(sexe=rng_a.choice("MMMF"))
         if not EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_{anim}"):
             anim = "idle_neutral_01"
-        a = fige(mu["x"], mu["y"], mu["z"], mu["cap"], p_, sx, anim, nom=f"Musicien_{style}")
+        a = fige(mu["x"], mu["y"], mu["z"], mu["cap"], p_, sx, anim, nom=f"Musicien_{style}", activite="musicien", profil="musicien")
         if sacs_ok and a is not None:
-            attache(a, rng_a.choice(objets), etiquette=f"Instrument_{k}")
+            instrument = rng_a.choice(objets)
+            attache(a, instrument, etiquette=f"Instrument_{k}")
+            ajoute_objet(a, instrument)
         compte["musiciens"] += 1
         if a is not None and sum(1 for t_ in temoins if t_["cas"] == "musicien" and t_["style"] == style) < 1:
             temoins.append({"cas": "musicien", "style": style, "x": mu["x"], "y": mu["y"], "z": mu["z"], "cap": mu["cap"], "nom": a.get_actor_label(), "sexe": sx})
@@ -1831,11 +2274,18 @@ def etape_placer():
         ex, ey = v["x"] + 1.5 * dx, v["y"] + 1.5 * dy                      # le chevalet
         px, py = ex - 0.8 * dx - 0.3 * dy, ey - 0.8 * dy + 0.3 * dx        # le peintre : devant la toile, un peu de côté
         p_, sx = une_personne()
+        # Un peintre de la place a vécu l'été 1996 (rumeur du verrier) : corps d'au moins 50 ans d'apparence, tiré à part pour ne pas décaler les autres tirages.
+        if (age_vu(p_["personnage"]) or [0])[0] < 50:
+            vieux = [q for s_ in "FM" for q in pool[s_] if (age_vu(q["personnage"]) or [0])[0] >= 50]
+            if vieux:
+                p_ = rng_vieux.choice(vieux)
+                sx = p_["sexe"]
         anim = "peint" if EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_peint") else "idle_neutral_01"
-        a = fige(px, py, v["z"], v["cap"] + 12.0, p_, sx, anim, nom="Peintre")
+        a = fige(px, py, v["z"], v["cap"] + 12.0, p_, sx, anim, nom="Peintre", activite="regarder", profil="peintre")
         if sacs_ok and a is not None:
             attache(a, "palette", etiquette=f"Palette_{k}")
             attache(a, "pinceau", etiquette=f"Pinceau_{k}")
+            ajoute_objet(a, "palette")
         compte["peintres"] += 1
         if a is not None and sum(1 for t_ in temoins if t_["cas"] == "peintre") < 2:
             temoins.append({"cas": "peintre", "x": px, "y": py, "z": v["z"], "cap": v["cap"] + 12.0, "nom": a.get_actor_label(), "sexe": sx})
