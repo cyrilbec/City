@@ -693,6 +693,9 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
             collisions.regle_composant(c)
         else:
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        # régler can_character_step_up_on (collisions.regle_composant) recrée aussi le composant : sans cette relecture,
+        # les copies partaient dans l'ancien composant et les acteurs des modules solides restaient vides (constaté le 20/12)
+        c = acteur.get_component_by_class(unreal.InstancedStaticMeshComponent)
         # (autres modules : copies « mobiles », sans conséquence ici ; les régler en statique après coup vide le composant, avant la pose c'est possible : voir STATIQUE_HLOD)
         c.set_num_custom_data_floats(7)
         tr, cd = [], array("f")
@@ -706,6 +709,9 @@ def pose_module(nom, info, a16, cls, mesh, hlod, case_m, seulement=None):
         for k in range(len(ks)):                     # (écrire le tableau d'un coup avec set_editor_property efface les copies)
             for j in range(7):
                 c.set_custom_data_value(k, j, cd[7 * k + j])
+        relu = acteur.get_component_by_class(unreal.InstancedStaticMeshComponent).get_instance_count()
+        if relu != len(ks):
+            raise RuntimeError(f"pose_module : {acteur.get_actor_label()} porte {relu} copies au lieu de {len(ks)}")
         if hlod:
             acteur.set_editor_property("hlod_layer", hlod)
         if STATIQUE_HLOD.match(nom) and HLOD_SANS_LOIN(ci, cj):

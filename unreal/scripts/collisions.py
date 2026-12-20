@@ -207,14 +207,23 @@ def etape_acteurs(man):
         c = a.get_component_by_class(unreal.InstancedStaticMeshComponent)
         if c is None:
             continue
-        if c.get_instance_count() == 0:                # (ne jamais enregistrer un composant vide : ce serait perdre ses copies)
+        avant = c.get_instance_count()
+        if avant == 0:                                 # (ne jamais enregistrer un composant vide : ce serait perdre ses copies)
             vides.append(a.get_actor_label())
             continue
+        if c.get_collision_profile_name() == "BlockAll":
+            continue                                   # déjà réglé à la pose (importer.pose_module) : ne pas y retoucher
         regle_composant(c)
-        marque(c)
+        # (20/12 : régler après coup le composant d'un acteur BP_Modules peut relancer sa construction et vider ses copies ;
+        #  on relit le composant et on n'enregistre rien si des copies ont disparu)
+        c2 = a.get_component_by_class(unreal.InstancedStaticMeshComponent)
+        apres = c2.get_instance_count() if c2 else 0
+        if apres != avant:
+            raise RuntimeError(f"collisions : {a.get_actor_label()} est passé de {avant} à {apres} copies ; rien n'est enregistré")
+        marque(c2)
         marque(a)
         n += 1
-        nc += c.get_instance_count()
+        nc += apres
     les.save_current_level()
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     log(f"acteurs de modules rendus solides : {n} ({nc} copies) sur {len(acs)} acteurs trouvés ; sans copie (laissés tels quels) : {len(vides)}", vides[:5])
