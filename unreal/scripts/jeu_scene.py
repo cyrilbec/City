@@ -251,6 +251,14 @@ def scenario():
         if s.get_etat_texte() in ("libre", "adieu"):
             break
         if SCENARIO == "reel":
+            # le modèle se charge à la première conversation (une minute) : pendant ce temps la saisie est refusée, Camille attend en place
+            tc = time.time()
+            while s.get_etat_texte() in ("chargement", "ouverture") and time.time() - tc < 240:
+                yield 1.0
+            J["evenements"].append({"attente_modele_s": round(time.time() - tc, 1)})
+            capture(f"modele_pret_{k + 1}")
+            yield 1.0
+        if SCENARIO == "reel":
             s.simuler_frappe(r)
             yield 1.2
             capture(f"saisie_{k + 1}")
