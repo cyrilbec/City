@@ -336,7 +336,7 @@ def pose(city, inst, coll, sub):
     for P in city["parcels"]:
         pts, labs = P["poly"]["pts"], P["poly"]["edges"]
         for i, lab in enumerate(labs):
-            if lab in streets and P["id"] not in detached and not (P["use"] == "built" and lab == P["front"]):
+            if lab in streets and P["id"] not in detached and not (P["use"] == "built" and lab == P["front"]) and P["use"] != "landmark":
                 p, q = pts[i], pts[(i + 1) % len(pts)]
                 ux, uy, L = unit(p, q)
                 if L < 2:

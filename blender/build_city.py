@@ -22,6 +22,7 @@ import commerce  # noqa: E402
 import cours  # noqa: E402
 import interieur  # noqa: E402
 import landmarks  # noqa: E402
+import napoleon  # noqa: E402
 import leger  # noqa: E402
 import materials  # noqa: E402
 import meteo  # noqa: E402
@@ -111,14 +112,14 @@ def ground(city, coll, inst):
             prism(b, B["land"]["pts"], Z0, Z0 + .03, "curb", "grass")
     rng, rv = random.Random(5), random.Random(6)
     for P in city["parcels"]:
-        m = "grass" if P["use"] != "built" else rng.choice(("brickpave", "brickpave", "flagstone"))
+        m = "grass" if P["use"] not in ("built", "landmark") else rng.choice(("brickpave", "brickpave", "flagstone"))
         b.face([(*p, Z0 + .012) for p in P["poly"]["pts"]], m)
     # murs de clôture : aucune cour ne reste ouverte sur la rue
     detached = {B["parcel"] for B in city["buildings"] if B["style"] in ("suburban_house", "shotgun_house")}
     for P in city["parcels"]:
         pts, labs = P["poly"]["pts"], P["poly"]["edges"]
         for i, lab in enumerate(labs):
-            if lab in streets and P["id"] not in detached and not (P["use"] == "built" and lab == P["front"]):
+            if lab in streets and P["id"] not in detached and not (P["use"] == "built" and lab == P["front"]) and P["use"] != "landmark":
                 p, q = pts[i], pts[(i + 1) % len(pts)]
                 L = math.dist(p, q)
                 F = Frame((*p, Z0), ((q[0] - p[0]) / L, (q[1] - p[1]) / L))
@@ -215,8 +216,8 @@ def world(elev, azim, night, city):
 
 
 HDR = 3.7                                        # écart d'exposition entre le ciel calculé et le ciel photographié
-SIZE = {"photo": (1080, 1486), "statue": (1500, 1000)}      # cadrages des photos de référence
-SHIFT = {"photo": .23}                              # décentrement : verticales droites, comme sur la photo
+SIZE = {"photo": (1080, 1486), "statue": (1500, 1000), "napoleon": (1620, 1080)}      # cadrages des photos de référence
+SHIFT = {"photo": .23, "napoleon": .0}                              # décentrement : verticales droites, comme sur la photo
 INTERIEUR = {"entree", "orgue"}                     # vues dans la cathédrale : rien à dégager dans la rue
 HAZE = {False: (6.6, 7.4, 8.4, 1), True: (.12, .12, .2, 1)}
 CLOUD = {False: (9., 9.2, 9.6, 1), True: (.35, .3, .38, 1)}
@@ -266,6 +267,10 @@ def shots(city):
         c = city["centerlines"][len(city["centerlines"]) // 2]["pts"]
         u = Vector((c[1][0] - c[0][0], c[1][1] - c[0][1], 0)).normalized()
         out["rue"] = ((c[0][0] + u.x * 4, c[0][1] + u.y * 4, 1.7), (c[1][0] + u.x * 20, c[1][1] + u.y * 20, 6), 24, 45, -70, False, -2.8)
+    if "napoleon_house" in lm:                   # du carrefour, l'angle de la rue St. Louis et de Chartres : cadrage des photos de l'angle
+        n = lm["napoleon_house"]
+        N, w = Frame(n["origin"], (math.cos(n["angle"]), math.sin(n["angle"]))), n["width"] / 2
+        out["napoleon"] = (N.p(-w - 10.9, -11.3, 2.3), N.p(-w + .9, 1.5, 7.4), 24, 44, -72, False, -2.9)
     return out
 
 
@@ -323,7 +328,10 @@ def main():
     log("végétation des murs et toits :", vegetal_mur.pose(city, inst, cb, city["subtropical"]))
     for l, F in lm_f:
         b = MeshBuf()
-        landmarks.BUILD[l["type"]](b, F, l, inst, cl)
+        if l["type"] == "napoleon_house":
+            napoleon.build(b, F, l, inst, cl, bd)
+        else:
+            landmarks.BUILD[l["type"]](b, F, l, inst, cl)
         b.build(l["type"], cl)
     log("monuments")
     folk = people.catalogue() if real and people.ready(log) else {}

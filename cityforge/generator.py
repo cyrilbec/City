@@ -6,6 +6,9 @@ from .geom import Poly, contains, overlap_depth, rect, unit
 from .layouts import LAYOUTS
 
 
+CORNER_TYPES = ("napoleon_house",)               # repères posés sur une parcelle d'angle d'un îlot bâti (le reste de l'îlot est parcellé normalement)
+
+
 def pick(rng, weights):
     items = [(k, w) for k, w in weights.items() if w > 0]
     r = rng.random() * sum(w for _, w in items)
@@ -37,6 +40,7 @@ class City:
         self.rng = random.Random(cfg["seed"])
         self.blocks, self.parcels, self.buildings = [], [], []
         self.landmarks, self.props, self.streets = [], [], {}
+        self._corners = {}                           # îlot -> repères d'angle (napoleon_house), taillés dans le parcellaire de l'îlot
 
     # ---------------------------------------------------------------- îlots
     def generate(self):
@@ -99,6 +103,9 @@ class City:
             if lm["type"] == "row":
                 rows.setdefault(b["id"], []).append(lm)
                 continue
+            if lm["type"] in CORNER_TYPES:
+                self._corners.setdefault(b["id"], []).append(lm)
+                continue
             b["kind"] = "landmark"
             # Repère local : origine au milieu de la façade, x le long de la rue, y vers l'îlot.
             for _, p, q, lab in b["land"].edges():
@@ -133,14 +140,67 @@ class City:
         return self.cfg["districts"][-1]
 
     def _parcel_block(self, b, rows):
-        rest = b["land"]
+        corners = self._corners.get(b["id"])
+        if not corners:
+            return self._parcel_poly(b, b["land"], rows)
+        # Îlot à repère d'angle : on parcelle d'abord l'îlot entier comme avant, pour consommer les mêmes tirages (les îlots suivants
+        # ne bougent pas), puis on jette ce résultat et on recommence autour du repère avec un générateur à part.
+        n = (len(self.parcels), len(self.buildings), len(self.props))
+        self._parcel_poly(b, b["land"], rows)
+        del self.parcels[n[0]:], self.buildings[n[1]:], self.props[n[2]:]
+        keep, self.rng = self.rng, random.Random(f"{self.cfg['seed']}|coin|{b['id']}")
+        try:
+            pieces = self._corner_parcel(b, corners[0])
+            for k, piece in enumerate(pieces):
+                self._parcel_poly(b, piece, rows if k == 0 else [])
+        finally:
+            self.rng = keep
+
+    def _corner_parcel(self, b, lm):
+        """Réserve la parcelle d'angle d'un repère (façade principale sur `facing`, retour sur `corner`) et rend les deux
+        morceaux convexes restants de l'îlot : tout ce qui est plus profond que la parcelle, puis la bande le long de `facing`."""
+        land = b["land"]
+        edges = lambda lab: sorted(((math.dist(p, q), p, q) for _, p, q, l in land.edges() if l == lab), reverse=True)
+        fe, ce = edges(lm["facing"]), edges(lm["corner"])
+        if not fe or not ce:
+            raise ValueError(f"Repère {lm['type']} : « {lm['facing']} » et « {lm['corner']} » doivent border l'îlot.")
+        _, p0, p1 = fe[0]
+        _, c0, c1 = ce[0]
+        if math.dist(c1, p0) > .5:
+            raise ValueError(f"Repère {lm['type']} : « {lm['corner']} » doit se terminer à l'angle de départ de « {lm['facing']} » "
+                             f"(angle à gauche de la façade, vue de la rue).")
+        ux, uy, _l = unit(p0, p1)
+        nx, ny = -uy, ux
+        wx, wy, _l = unit(c0, c1)
+        mx, my = -wy, wx
+        wid, dep = lm.get("width", 12.6), lm.get("depth", 30.0)
+        base, side = nx * p0[0] + ny * p0[1], mx * c1[0] + my * c1[1]
+        res = land.clip(nx, ny, base + dep).clip(mx, my, side + wid)
+        if len(res) < 3:
+            raise ValueError(f"Repère {lm['type']} : la parcelle d'angle ne tient pas dans l'îlot.")
+        far = land.clip(-nx, -ny, -(base + dep))
+        strip = land.clip(nx, ny, base + dep).clip(-mx, -my, -(side + wid))
+        pid = len(self.parcels)
+        self.parcels.append({"id": pid, "block": b["id"], "poly": res, "front": lm["facing"], "use": "landmark", "district": lm["type"]})
+        a, c = next((p, q) for _, p, q, l in res.edges() if l == lm["facing"])
+        ln = math.dist(a, c)
+        self.landmarks.append({
+            "type": lm["type"], "block": b["id"], "parcel": pid, "facing": lm["facing"], "corner": lm["corner"], "etat": lm.get("etat", "patine"),
+            "origin": ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), "angle": math.atan2(c[1] - a[1], c[0] - a[0]),
+            "width": ln, "depth": dep, "batie": lm.get("batie", 22.0)})
+        yard = res.clip(-nx, -ny, -(base + lm.get("batie", 22.0) + 1.0))
+        if len(yard) >= 3:
+            self._scatter(yard, "courtyard_tree", self.cfg["courtyard_trees"] * yard.area / 40)
+        return [p for p in (far, strip) if len(p) >= 3]
+
+    def _parcel_poly(self, b, rest, rows):
         order = []
         for lm in rows:
             for _, p, q, lab in rest.edges():
                 if lab == lm["facing"]:
                     order.append((p, q, lab, lm))
         done = {o[2] for o in order}
-        edges = [(p, q, lab) for _, p, q, lab in b["land"].edges() if lab not in done]
+        edges = [(p, q, lab) for _, p, q, lab in rest.edges() if lab not in done and lab in self.streets]
         # Les rues principales et les longs côtés reçoivent les façades en premier.
         edges.sort(key=lambda e: (-self.streets[e[2]]["width"], -math.dist(e[0], e[1])))
         order += [(p, q, lab, None) for p, q, lab in edges]

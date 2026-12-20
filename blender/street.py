@@ -17,6 +17,7 @@ PANTS = ((1, 1, 1),) * 5 + ("#1c1d21", "#1c1d21", "#2a3347", "#3f4b5e", "#8a7a5e
 CLOTH = ("#5b2180", "#8c1f2c", "#1f3f7a", "#1f5f4a", "#20202a", "#c9962b")
 # rues où des poteaux de bois portent des fils ; pas sur Royal, Bourbon, Chartres, Decatur, Saint-Pierre, Orléans... qui entourent les vues phares
 WIRED = ("Burgundy St", "Dauphine St", "N Rampart St", "Esplanade Ave", "Ursulines Ave", "Governor Nicholls St", "Barracks St", "Dumaine St", "St. Philip St")
+COIN = ("napoleon_house",)                # repères d'angle : pas de zone « abords de monument » ni de vols de pigeons
 TREES = {"oak": 10., "tree0": 5., "tree1": 5., "tree2": 5., "tree_small": 3.}
 BUSY = {"Bourbon St": 1., "Royal St": 1., "Chartres St": .85, "Decatur St": .9, "Orleans St": .7, "St. Peter St": .7, "St. Ann St": .7, "Canal St": .6}
 
@@ -73,6 +74,8 @@ class Life:
                 self.tree_grid.setdefault((int(p[0] // 20), int(p[1] // 20)), []).append((p[0], p[1], reach))
         self.calm = []                                      # abords des monuments : garnis à part
         for l in city["landmarks"]:
+            if l["type"] in COIN:
+                continue
             c, s, h = math.cos(l["angle"]), math.sin(l["angle"]), l["depth"] / 2
             self.calm.append((l["origin"][0] - s * h, l["origin"][1] + c * h, max(l["width"], l["depth"]) / 2 + (13.5 if l["type"] == "jackson_square" else -1.)))
         self.clear = [tuple(c) for c in clear]
@@ -333,7 +336,7 @@ class Life:
     def sky(self):
         """Vols de pigeons au-dessus de la place, mouettes côté fleuve."""
         rng, city = self.rng, self.city
-        spots = [(l["origin"][0] - math.sin(l["angle"]) * l["depth"] / 2, l["origin"][1] + math.cos(l["angle"]) * l["depth"] / 2) for l in city["landmarks"]] or [(0, 0)]
+        spots = [(l["origin"][0] - math.sin(l["angle"]) * l["depth"] / 2, l["origin"][1] + math.cos(l["angle"]) * l["depth"] / 2) for l in city["landmarks"] if l["type"] not in COIN] or [(0, 0)]
         for cx, cy in spots:
             for _ in range(3):
                 x, y, z, t = cx + rng.uniform(-38, 38), cy + rng.uniform(-38, 30), rng.uniform(9, 24), rng.uniform(0, 6.28)

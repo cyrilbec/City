@@ -9,6 +9,7 @@
 - **Passants** : personnages dans `PEOPLE` et mouvements dans `MOVES` (`tools/assets.py`) ; poses, accessoires, morphologie et teints dans `people.py` ; effacer `assets/passants.blend` pour le refaire (quelques minutes).
 - **Vue** : `shots` dans `build_city.py`, et son nom dans `JOUR` ou `NUIT` de `generate.py`.
 - **Monument** : fonction ajoutée à `BUILD` dans `landmarks.py`, type cité dans `landmarks` de la fiche.
+- **Bâtiment repère sur un angle d'îlot** : `napoleon_house` (`blender/napoleon.py`, parcelle réservée par `cityforge/generator.py`, clés dans LISEZMOI). Vue : `--shots napoleon` ; façades de l'état patiné (photo fournie par l'utilisateur, hors dépôt), `etat: recent` en variante.
 
 Les clés de la fiche et leurs valeurs par défaut sont commentées en tête de `cityforge/config.py`.
 

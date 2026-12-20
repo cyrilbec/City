@@ -25,6 +25,7 @@ Les `.blend` de `out/` sont régénérés : ne jamais les corriger à la main, m
 | `materials.py`, `photo.py` | matériaux calculés ; versions à base de photos, objets Poly Haven, ciel |
 | `buildings.py`, `modules.py`, `details.py` | bâtiments ; fenêtres, ferronneries, végétation ; ordres classiques |
 | `landmarks.py`, `cathedral.py`, `square.py`, `statue.py` | monuments |
+| `napoleon.py` | Napoleon House (angle Chartres / St. Louis, `landmarks.napoleon_house`) : façades, marquise, balcons, croupe, belvédère, cour ; appelé par `build_city.py` avec le `Builder` |
 | `street.py` | placement de toute la vie de rue (`Life`) |
 | `streetlife.py`, `commerce.py`, `nature.py`, `signs.py`, `vehicles.py`, `people.py` | objets placés par `street.py` et `buildings.py` |
 | `night.py` | ciels du soir, projecteurs, néons, guirlandes, halos |

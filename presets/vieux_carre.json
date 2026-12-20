@@ -29,7 +29,8 @@
     {"type": "st_louis_cathedral", "streets": ["St. Peter St", "St. Ann St", "Chartres St", "Royal St"], "facing": "Chartres St"},
     {"type": "jackson_square", "streets": ["St. Peter St", "St. Ann St", "Decatur St", "Chartres St"], "facing": "Decatur St"},
     {"type": "row", "style": "pontalba", "depth": 17, "streets": ["Toulouse St", "St. Peter St", "Decatur St", "Chartres St"], "facing": "St. Peter St"},
-    {"type": "row", "style": "pontalba", "depth": 17, "streets": ["St. Ann St", "Dumaine St", "Decatur St", "Chartres St"], "facing": "St. Ann St"}
+    {"type": "row", "style": "pontalba", "depth": 17, "streets": ["St. Ann St", "Dumaine St", "Decatur St", "Chartres St"], "facing": "St. Ann St"},
+    {"type": "napoleon_house", "streets": ["St. Louis St", "Toulouse St", "Chartres St", "Royal St"], "facing": "Chartres St", "corner": "St. Louis St", "width": 12.6, "depth": 30, "batie": 22, "etat": "patine"}
   ],
   "props": {"lamp_spacing": 30, "tree_spacing": 0, "lamp": "lantern", "signs": "us", "skyline": "west", "outskirts": "houses", "crowd": 1.0},
   "courtyard_trees": 0.35

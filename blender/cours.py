@@ -16,6 +16,8 @@ import random
 
 import numpy as np
 
+import napoleon
+
 STEP = 1.                     # côté d'une case (m)
 WALL = .8                     # distance minimale d'une case libre aux murs
 CAM = 8.                      # rien près d'un objectif
@@ -117,18 +119,19 @@ def courts(city, seed=0):
         inside = _inside(X, Y, land)
         de = _edge_dist(X, Y, land)
         db = np.full(X.shape, 1e9)
-        for B in by_block.get(blk["id"], ()):
-            for v in B["volumes"]:
-                pts = [tuple(p) for p in v["poly"]["pts"]]
-                px, py = [p[0] for p in pts], [p[1] for p in pts]
-                M = 14.
-                i0, i1 = max(0, int((min(px) - M - gx0) / STEP)), min(nx, int((max(px) + M - gx0) / STEP) + 1)
-                j0, j1 = max(0, int((min(py) - M - gy0) / STEP)), min(ny, int((max(py) + M - gy0) / STEP) + 1)
-                if i0 >= i1 or j0 >= j1:
-                    continue
-                x, y = X[i0:i1, j0:j1], Y[i0:i1, j0:j1]
-                d = np.where(_inside(x, y, pts), 0., _edge_dist(x, y, pts))
-                db[i0:i1, j0:j1] = np.minimum(db[i0:i1, j0:j1], d)
+        polys = [v["poly"]["pts"] for B in by_block.get(blk["id"], ()) for v in B["volumes"]]
+        polys += [napoleon.footprint(l) for l in city["landmarks"] if l["type"] == "napoleon_house" and l["block"] == blk["id"]]
+        for pts in polys:
+            pts = [tuple(p) for p in pts]
+            px, py = [p[0] for p in pts], [p[1] for p in pts]
+            M = 14.
+            i0, i1 = max(0, int((min(px) - M - gx0) / STEP)), min(nx, int((max(px) + M - gx0) / STEP) + 1)
+            j0, j1 = max(0, int((min(py) - M - gy0) / STEP)), min(ny, int((max(py) + M - gy0) / STEP) + 1)
+            if i0 >= i1 or j0 >= j1:
+                continue
+            x, y = X[i0:i1, j0:j1], Y[i0:i1, j0:j1]
+            d = np.where(_inside(x, y, pts), 0., _edge_dist(x, y, pts))
+            db[i0:i1, j0:j1] = np.minimum(db[i0:i1, j0:j1], d)
         free = inside & (db >= WALL) & (de >= WALL + .2)
         lab, n = _label(free)
         for k in range(1, n + 1):

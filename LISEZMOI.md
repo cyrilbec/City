@@ -38,7 +38,7 @@ Se promener dans Blender : menu **View > Navigation > Walk Navigation**, puis fl
 | `water`, `parks` | Fleuve (côté, distance, largeur) et part d'îlots en parcs |
 | `districts` | Quartiers : zone, largeur et profondeur des parcelles, mélange de styles, part de commerces |
 | `styles` | Nouveaux types de bâtiments, ou variantes par `extends` (bibliothèque : `cityforge/styles.json`) |
-| `landmarks` | Monuments placés par les rues qui bordent leur îlot |
+| `landmarks` | Monuments placés par les rues qui bordent leur îlot. `napoleon_house` (Napoleon House) occupe l'angle d'un îlot bâti : `streets`, `facing` (rue de la façade courte), `corner` (rue de la façade longue, à gauche de la précédente vue de la rue), `width` (12,6), `depth` (30, cour comprise), `batie` (22), `etat` : `patine` (défaut) ou `recent` |
 | `props` | Lampadaires et arbres d'alignement |
 | `props.signs` | Panneaux et plaques de rue : `none` ou `us` |
 | `props.crowd` | Affluence : 0 (rues vides) à 1 et plus |
