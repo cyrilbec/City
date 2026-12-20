@@ -1,0 +1,457 @@
+{
+ "NAP_M_acajou": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_acajou.MI_Nap_M_acajou",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_acajou"
+ },
+ "NAP_M_acier": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_acier.MI_Nap_M_acier",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_acier"
+ },
+ "NAP_M_ampoule": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_ampoule.MI_Nap_M_ampoule",
+  "maitre": "M_Emissif",
+  "slot": "NAP_M_ampoule"
+ },
+ "NAP_M_appareil": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_appareil.MI_Nap_M_appareil",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_appareil"
+ },
+ "NAP_M_bois_cintre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_bois_cintre.MI_Nap_M_bois_cintre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_bois_cintre"
+ },
+ "NAP_M_bois_sombre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_bois_sombre.MI_Nap_M_bois_sombre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_bois_sombre"
+ },
+ "NAP_M_bois_table": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_bois_table.MI_Nap_M_bois_table",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_bois_table"
+ },
+ "NAP_M_bouchon": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_bouchon.MI_Nap_M_bouchon",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_bouchon"
+ },
+ "NAP_M_bougie": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_bougie.MI_Nap_M_bougie",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_bougie"
+ },
+ "NAP_M_cadre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_cadre.MI_Nap_M_cadre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_cadre"
+ },
+ "NAP_M_cadre_dore": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_cadre_dore.MI_Nap_M_cadre_dore",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_cadre_dore"
+ },
+ "NAP_M_carreaux": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_carreaux.MI_Nap_M_carreaux",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_carreaux"
+ },
+ "NAP_M_comptoir_sombre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_comptoir_sombre.MI_Nap_M_comptoir_sombre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_comptoir_sombre"
+ },
+ "NAP_M_cour": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_cour.MI_Nap_M_cour",
+  "maitre": "M_Emissif",
+  "slot": "NAP_M_cour"
+ },
+ "NAP_M_enduit": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_enduit.MI_Nap_M_enduit",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_enduit"
+ },
+ "NAP_M_etiquette": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_etiquette.MI_Nap_M_etiquette",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_etiquette"
+ },
+ "NAP_M_flamme": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_flamme.MI_Nap_M_flamme",
+  "maitre": "M_Cierge",
+  "slot": "NAP_M_flamme"
+ },
+ "NAP_M_fonte": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_fonte.MI_Nap_M_fonte",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_fonte"
+ },
+ "NAP_M_graf_bois": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_graf_bois.MI_Nap_M_graf_bois",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_graf_bois"
+ },
+ "NAP_M_graf_creme": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_graf_creme.MI_Nap_M_graf_creme",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_graf_creme"
+ },
+ "NAP_M_grille": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_grille.MI_Nap_M_grille",
+  "maitre": "M_Vitrine",
+  "slot": "NAP_M_grille"
+ },
+ "NAP_M_img_affiche0": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche0.MI_Nap_M_img_affiche0",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche0"
+ },
+ "NAP_M_img_affiche1": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche1.MI_Nap_M_img_affiche1",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche1"
+ },
+ "NAP_M_img_affiche2": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche2.MI_Nap_M_img_affiche2",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche2"
+ },
+ "NAP_M_img_affiche3": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche3.MI_Nap_M_img_affiche3",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche3"
+ },
+ "NAP_M_img_affiche4": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche4.MI_Nap_M_img_affiche4",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche4"
+ },
+ "NAP_M_img_affiche5": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche5.MI_Nap_M_img_affiche5",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche5"
+ },
+ "NAP_M_img_affiche6": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche6.MI_Nap_M_img_affiche6",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche6"
+ },
+ "NAP_M_img_affiche7": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche7.MI_Nap_M_img_affiche7",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_affiche7"
+ },
+ "NAP_M_img_gravure0": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure0.MI_Nap_M_img_gravure0",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure0"
+ },
+ "NAP_M_img_gravure1": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure1.MI_Nap_M_img_gravure1",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure1"
+ },
+ "NAP_M_img_gravure10": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure10.MI_Nap_M_img_gravure10",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure10"
+ },
+ "NAP_M_img_gravure11": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure11.MI_Nap_M_img_gravure11",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure11"
+ },
+ "NAP_M_img_gravure12": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure12.MI_Nap_M_img_gravure12",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure12"
+ },
+ "NAP_M_img_gravure13": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure13.MI_Nap_M_img_gravure13",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure13"
+ },
+ "NAP_M_img_gravure2": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure2.MI_Nap_M_img_gravure2",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure2"
+ },
+ "NAP_M_img_gravure3": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure3.MI_Nap_M_img_gravure3",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure3"
+ },
+ "NAP_M_img_gravure4": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure4.MI_Nap_M_img_gravure4",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure4"
+ },
+ "NAP_M_img_gravure5": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure5.MI_Nap_M_img_gravure5",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure5"
+ },
+ "NAP_M_img_gravure6": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure6.MI_Nap_M_img_gravure6",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure6"
+ },
+ "NAP_M_img_gravure7": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure7.MI_Nap_M_img_gravure7",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure7"
+ },
+ "NAP_M_img_gravure8": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_gravure8.MI_Nap_M_img_gravure8",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_gravure8"
+ },
+ "NAP_M_img_groupe0": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_groupe0.MI_Nap_M_img_groupe0",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_groupe0"
+ },
+ "NAP_M_img_groupe1": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_groupe1.MI_Nap_M_img_groupe1",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_groupe1"
+ },
+ "NAP_M_img_groupe2": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_groupe2.MI_Nap_M_img_groupe2",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_groupe2"
+ },
+ "NAP_M_img_groupe3": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_groupe3.MI_Nap_M_img_groupe3",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_groupe3"
+ },
+ "NAP_M_img_photo0": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo0.MI_Nap_M_img_photo0",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo0"
+ },
+ "NAP_M_img_photo1": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo1.MI_Nap_M_img_photo1",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo1"
+ },
+ "NAP_M_img_photo2": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo2.MI_Nap_M_img_photo2",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo2"
+ },
+ "NAP_M_img_photo3": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo3.MI_Nap_M_img_photo3",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo3"
+ },
+ "NAP_M_img_photo6": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo6.MI_Nap_M_img_photo6",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo6"
+ },
+ "NAP_M_img_photo7": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_photo7.MI_Nap_M_img_photo7",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_photo7"
+ },
+ "NAP_M_img_portrait0": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait0.MI_Nap_M_img_portrait0",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait0"
+ },
+ "NAP_M_img_portrait1": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait1.MI_Nap_M_img_portrait1",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait1"
+ },
+ "NAP_M_img_portrait10": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait10.MI_Nap_M_img_portrait10",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait10"
+ },
+ "NAP_M_img_portrait11": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait11.MI_Nap_M_img_portrait11",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait11"
+ },
+ "NAP_M_img_portrait12": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait12.MI_Nap_M_img_portrait12",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait12"
+ },
+ "NAP_M_img_portrait13": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait13.MI_Nap_M_img_portrait13",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait13"
+ },
+ "NAP_M_img_portrait14": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait14.MI_Nap_M_img_portrait14",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait14"
+ },
+ "NAP_M_img_portrait15": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait15.MI_Nap_M_img_portrait15",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait15"
+ },
+ "NAP_M_img_portrait16": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait16.MI_Nap_M_img_portrait16",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait16"
+ },
+ "NAP_M_img_portrait17": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait17.MI_Nap_M_img_portrait17",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait17"
+ },
+ "NAP_M_img_portrait18": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait18.MI_Nap_M_img_portrait18",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait18"
+ },
+ "NAP_M_img_portrait19": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait19.MI_Nap_M_img_portrait19",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait19"
+ },
+ "NAP_M_img_portrait2": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait2.MI_Nap_M_img_portrait2",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait2"
+ },
+ "NAP_M_img_portrait20": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait20.MI_Nap_M_img_portrait20",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait20"
+ },
+ "NAP_M_img_portrait21": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait21.MI_Nap_M_img_portrait21",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait21"
+ },
+ "NAP_M_img_portrait22": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait22.MI_Nap_M_img_portrait22",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait22"
+ },
+ "NAP_M_img_portrait23": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait23.MI_Nap_M_img_portrait23",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait23"
+ },
+ "NAP_M_img_portrait24": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait24.MI_Nap_M_img_portrait24",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait24"
+ },
+ "NAP_M_img_portrait25": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait25.MI_Nap_M_img_portrait25",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait25"
+ },
+ "NAP_M_img_portrait3": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait3.MI_Nap_M_img_portrait3",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait3"
+ },
+ "NAP_M_img_portrait4": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait4.MI_Nap_M_img_portrait4",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait4"
+ },
+ "NAP_M_img_portrait5": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait5.MI_Nap_M_img_portrait5",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait5"
+ },
+ "NAP_M_img_portrait6": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait6.MI_Nap_M_img_portrait6",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait6"
+ },
+ "NAP_M_img_portrait8": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait8.MI_Nap_M_img_portrait8",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait8"
+ },
+ "NAP_M_img_portrait9": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_portrait9.MI_Nap_M_img_portrait9",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_img_portrait9"
+ },
+ "NAP_M_laiton": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_laiton.MI_Nap_M_laiton",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_laiton"
+ },
+ "NAP_M_metal_sombre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_metal_sombre.MI_Nap_M_metal_sombre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_metal_sombre"
+ },
+ "NAP_M_plan_noir": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_plan_noir.MI_Nap_M_plan_noir",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_plan_noir"
+ },
+ "NAP_M_planches": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_planches.MI_Nap_M_planches",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_planches"
+ },
+ "NAP_M_plante": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_plante.MI_Nap_M_plante",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_plante"
+ },
+ "NAP_M_plaque_percee": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_plaque_percee.MI_Nap_M_plaque_percee",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_plaque_percee"
+ },
+ "NAP_M_platre_blanc": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_platre_blanc.MI_Nap_M_platre_blanc",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_platre_blanc"
+ },
+ "NAP_M_solive": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_solive.MI_Nap_M_solive",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_solive"
+ },
+ "NAP_M_terre": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_terre.MI_Nap_M_terre",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_terre"
+ },
+ "NAP_M_thermostat": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_thermostat.MI_Nap_M_thermostat",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_thermostat"
+ },
+ "NAP_M_verre_bouteille": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_verre_bouteille.MI_Nap_M_verre_bouteille",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_verre_bouteille"
+ },
+ "NAP_M_verre_lanterne": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_verre_lanterne.MI_Nap_M_verre_lanterne",
+  "maitre": "M_Vitrine",
+  "slot": "NAP_M_verre_lanterne"
+ },
+ "NAP_M_verre_vitrage": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_verre_vitrage.MI_Nap_M_verre_vitrage",
+  "maitre": "M_Vitrine",
+  "slot": "NAP_M_verre_vitrage"
+ },
+ "NAP_M_volet": {
+  "asset": "/Game/Ville/Materiaux/MI_Nap_M_volet.MI_Nap_M_volet",
+  "maitre": "M_Surface",
+  "slot": "NAP_M_volet"
+ }
+}

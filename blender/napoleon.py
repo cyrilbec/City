@@ -280,7 +280,10 @@ class Napoleon:
                 b.box(F, -.02 if not at_end else 0, L + (.02 if at_end else 0), -.1, 0, z, z + .34, "trimc", p["trim"])
             self.cornice(F, L, at_end)
             self.bd.dirt.cornice(b, F, L, self.H, "stucco", p["wall"])
-            for s in ((.16,) if at_end else (L - .16,)) + ((L * .46,) if at_end else ()):    # descentes d'eaux pluviales
+            milieu = L * .46
+            if at_end and self.ouvert:
+                milieu = L - 1.15 - (L - 1.15 - .75) / n * 4     # trumeau entre deux travées : la descente ne doit pas barrer une baie ouverte
+            for s in ((.16,) if at_end else (L - .16,)) + ((milieu,) if at_end else ()):    # descentes d'eaux pluviales
                 self.downpipe(F, s)
             self.balconies(F, L, cs, at_end, name)
         # retrait d'angle : murs du fond, plafond, porte et poteau
@@ -352,6 +355,18 @@ class Napoleon:
         inst.add("ampoule", C.p(N / 2, N - .7, LV[1] - .4), 0, 1., "#ffc27a")
 
     # ------------------------------------------------------------------ marquise
+    def hors_baies(self, s):
+        """Abscisse (repère G) d'un poteau de marquise le long de St. Louis : si l'intérieur est modélisé, un poteau qui tomberait devant une baie ouverte
+        (ouverture de 1,3 m + 0,25 m de chaque côté) est ramené au trumeau le plus proche : le promeneur doit pouvoir entrer."""
+        if not self.ouvert:
+            return s
+        Db = self.Db
+        pitch = (Db - 1.15 - .75) / 7
+        for i, c, _ in centres(Db, 7, True):
+            if abs(s - c) < .9:
+                return c + (pitch / 2 if s >= c else -pitch / 2)
+        return s
+
     def marquise(self):
         """Auvent continu sur poteaux de fonte, le long des deux rues ; un pan de coin en croupe."""
         b, p, inst = self.b, self.pal, self.inst
@@ -375,7 +390,7 @@ class Napoleon:
         n = max(2, round((W + Ds) / 2.9))
         pts = [C.p(-Ds + .12 + (W + Ds - .12) * k / n, -Dc + .12, 0) for k in range(n + 1)]
         m = max(2, round((Db + Dc) / 2.9))
-        pts += [G.p(Db + Dc - .12 - (Db + Dc - .12) * k / m, -Ds + .12, 0) for k in range(m)]
+        pts += [G.p(self.hors_baies(Db + Dc - .12 - (Db + Dc - .12) * k / m), -Ds + .12, 0) for k in range(m)]
         for q in pts:
             inst.add("column", q, 0., (1.45, 1.45, ze - .22), p["iron"])
         # ampoules sous la marquise

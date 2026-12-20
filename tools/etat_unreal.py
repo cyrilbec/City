@@ -5,7 +5,7 @@ Fichier d'état : unreal/VieuxCarre/Data/etat_import.json = ce qui est réelleme
     cases      {"<module sûr>|<i>|<j>": empreinte des copies de cette case de 128 m}   (les acteurs M_<module>__<i>_<j> du niveau)
     uniques    [noms sûrs des acteurs U_<maillage> du niveau]
     materiaux  empreinte des matériaux (description Blender + materiaux_ue.py + textures cuites)
-    etapes     {lumiere, lampes, graphisme, deplacement, foule, oiseaux, tissus, collisions, fontaine, interieur : empreinte de leurs entrées}
+    etapes     {lumiere, lampes, graphisme, deplacement, foule, oiseaux, tissus, collisions, fontaine, interieur, interieur_nap : empreinte de leurs entrées}
     hlod_a_refaire   vrai tant que les HLOD ne sont pas reconstruites depuis le dernier changement du niveau
 
 Commandes (python tools/etat_unreal.py ...) :
@@ -14,7 +14,7 @@ Commandes (python tools/etat_unreal.py ...) :
     etat                                      résumé de l'état
     verifier [--ecrire F]                     écrit un plan de vérification : lancer l'importeur avec VC_PLAN=F, il écrit verification_niveau.json
     hlod-fait                                 les HLOD viennent d'être reconstruites
-    marquer ETAPE                             une étape (interieur, foule, oiseaux, tissus, collisions, fontaine, lumiere, lampes, graphisme, deplacement) vient d'être refaite à la main : l'enregistre comme à jour
+    marquer ETAPE                             une étape (interieur, interieur_nap, foule, oiseaux, tissus, collisions, fontaine, lumiere, lampes, graphisme, deplacement) vient d'être refaite à la main : l'enregistre comme à jour
 """
 import argparse
 import hashlib
@@ -38,7 +38,7 @@ PIGEON_SOL = re.compile(r"^pigeon\d+$")                      # pigeons au sol : 
 OISEAU = re.compile(r"^(pigeon\d+|vol\d+|mouette\d+)$")      # modules dont dépend l'étape oiseaux
 LAMPES = ("street_lantern", "gas_lamp")                      # modules qui donnent des lampes de nuit (ciel.cree_lampes)
 RAYON_LAMPES = 99999.0                                         # toute la ville (ciel.lampes_niveau, VC_RAYON_LAMPES)
-ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur"]
+ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap"]
 
 
 # ------------------------------------------------------------------ outils
@@ -175,6 +175,10 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     inte = ville / "unreal_interieur"
     fbx = [(p.name, p.stat().st_size) for p in sorted((inte / "meshes").glob("*.fbx"))] if (inte / "meshes").exists() else []
     res["interieur"] = h_octets(h_fichiers(SCRIPTS / "interieur.py", SCRIPTS / "vitraux.py", inte / "manifest.json"), fbx)
+    nap = ville / "unreal_interieur_napoleon"                                                      # intérieur du Napoléon (export --interieur-napoleon-seul)
+    fbx_nap = [(p.name, p.stat().st_size) for p in sorted((nap / "meshes").glob("*.fbx"))] if (nap / "meshes").exists() else []
+    png_nap = [(p.name, p.stat().st_size) for p in sorted((nap / "textures").glob("*.png"))] if (nap / "textures").exists() else []
+    res["interieur_nap"] = h_octets(h_fichiers(SCRIPTS / "interieur_nap.py", nap / "manifest.json"), fbx_nap, png_nap)
     return res
 
 
@@ -249,7 +253,7 @@ def plan(export=None, forcer=False, complet=False):
     # --- étapes qui dépendent d'autres entrées
     cibles = empreintes_etapes(export, man, inst, oiseaux, cams)
     p["cibles"]["etapes"] = cibles
-    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur"):
+    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap"):
         if e == "lampes" and "lumiere" in p["etapes"]:
             continue                                       # l'étape lumiere recrée aussi les lampes
         if p["complet"]:
