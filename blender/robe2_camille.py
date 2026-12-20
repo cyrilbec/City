@@ -57,6 +57,8 @@ AISANCE_HAUT = 0.006          # corsage : jeu entre la peau et la couche intéri
 AISANCE_TAILLE = 0.008        # taille et hanches
 AISANCE_COL = 0.010           # col montant : jeu autour du cou (approché, le cou n'est pas dans le maillage du corps)
 AISANCE_MIN = 0.004           # dernière passe : rien plus près de la peau
+AISANCE_COUDE = 0.014         # manches près du coude : le pli du bras en marche fait ressortir la peau au travers (tache au coude)
+RAYON_COUDE = 0.11            # rayon autour de l'articulation du coude où cette aisance s'applique (fondu jusqu'à 1,5 fois)
 EPAULE_SUR_OS = 0.045         # haut de l'épaule (surface) au-dessus de l'articulation upperarm
 CELLULE = 0.025               # grille du champ de déplacement
 SIGMA = 0.035                 # lissage du champ (écart type)
@@ -382,11 +384,19 @@ def main():
         return termine(noms, bornes, tout, X, pieces, corps, zcw, cyc)
 
     # 5. rien sous la peau (corps au repos), couche par couche
-    for it in range(6):
+    est_manche = np.isin(np.array(noms)[piece_de], MANCHES)
+    besoin = np.full(len(tout), AISANCE_MIN)
+    profond = np.full(len(tout), -0.025)
+    for c in ("l", "r"):
+        dc = np.linalg.norm(tout - os_[f"lowerarm_{c}"][0], axis=1)
+        f = np.clip((1.5 * RAYON_COUDE - dc) / (0.5 * RAYON_COUDE), 0, 1) * est_manche
+        besoin = np.maximum(besoin, AISANCE_MIN + f * (AISANCE_COUDE - AISANCE_MIN))
+        profond = np.where(f > 0, -0.045, profond)               # au coude, un sommet de manche entré de 2,5 à 4,5 cm est bien sous la peau (bras fin)
+    for it in range(8):
         Q, N, d = plus_proche(bvh_repos, tout)
         inter = interieurs(tout, d)
-        manque = np.where((d > -0.025) & ((not col_libre) | (tout[:, 2] < zcs - 0.015)), np.maximum(0.0, AISANCE_MIN - d), 0.0)
-        sel = inter & (d > -0.025) & ((not col_libre) | (tout[:, 2] < zcs - 0.015))   # au-delà, la distance signée n'est pas fiable (trou du cou, creux de l'aisselle)
+        manque = np.where((d > profond) & ((not col_libre) | (tout[:, 2] < zcs - 0.015)), np.maximum(0.0, besoin - d), 0.0)
+        sel = inter & (d > profond) & ((not col_libre) | (tout[:, 2] < zcs - 0.015))   # au-delà, la distance signée n'est pas fiable (trou du cou, creux de l'aisselle)
         if not (manque[sel] > 1e-4).any():
             break
         g3 = Grille(tout)
