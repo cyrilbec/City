@@ -3,12 +3,13 @@
 //! Rien n'est gardé : les dernières scènes, qui essaient la mémoire et les ragots,
 //! écrivent dans un dossier temporaire effacé à la fin.
 //!
-//!   cargo run --release --bin essai -- [--modele fichier.gguf] [--gpu 999] [--depuis N] [--scenes 2,10]
+//!   cargo run --release --bin essai -- [--modele fichier.gguf] [--gpu 999] [--fils 4] [--depuis N] [--scenes 2,10] [--sans-preparer]
 //!
 //! `--depuis 7` : à partir de la 7e scène (les trois scènes de mémoire) ; `--scenes 2,10` : celles-là seulement.
 
 use dialogue::{CerveauLocal, Conversation, Fiche, Geste, Situation, fiche_passant};
 use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 const RACINE: &str = env!("CARGO_MANIFEST_DIR");
@@ -34,16 +35,20 @@ fn main() {
 
 fn lancer() -> Result<(), String> {
     let racine = PathBuf::from(RACINE);
-    let mut modele = racine.join("modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf");
-    let mut gpu = 999;
+    let mut modele = racine.join(dialogue::local::MODELE_DEFAUT);
+    let mut gpu = 0;
+    let mut fils = 0;
     let mut depuis: usize = 1;
     let mut choisies: Vec<usize> = Vec::new();
+    let mut preparer = true;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         let mut valeur = || args.next().ok_or(format!("valeur manquante après {a}"));
         match a.as_str() {
             "--modele" => modele = PathBuf::from(valeur()?),
             "--gpu" => gpu = valeur()?.parse().map_err(|_| "nombre de couches invalide")?,
+            "--fils" => fils = valeur()?.parse().map_err(|_| "nombre de fils invalide")?,
+            "--sans-preparer" => preparer = false,
             "--depuis" => depuis = valeur()?.parse().map_err(|_| "numéro de scène invalide")?,
             "--scenes" => {
                 choisies = valeur()?
@@ -237,8 +242,35 @@ fn lancer() -> Result<(), String> {
 
     println!("Chargement du modèle {}…", modele.display());
     let t = Instant::now();
-    let mut cerveau = CerveauLocal::charger(&modele, gpu)?;
-    println!("Modèle chargé en {:.1} s.", t.elapsed().as_secs_f32());
+    let mut cerveau = CerveauLocal::charger_avec(&dialogue::local::dossier_llama(), &modele, gpu, fils)?;
+    println!(
+        "Modèle chargé en {:.1} s ({}, {} fils).",
+        t.elapsed().as_secs_f32(),
+        if gpu == 0 { "processeur seul".to_string() } else { format!("{gpu} couches sur la carte") },
+        cerveau.fils
+    );
+    // Texte au fil de l'écriture : quand le premier mot de la réplique devient lisible.
+    let partiel = cerveau.partiel();
+    let debut_tour: Arc<Mutex<Option<Instant>>> = Arc::new(Mutex::new(None));
+    let premier_mot: Arc<Mutex<Option<f32>>> = Arc::new(Mutex::new(None));
+    {
+        let (debut_tour, premier_mot) = (debut_tour.clone(), premier_mot.clone());
+        std::thread::spawn(move || {
+            loop {
+                std::thread::sleep(std::time::Duration::from_millis(10));
+                let lisible = partiel.lock().map(|p| p.actif && p.sorte == "replique" && !p.texte.is_empty()).unwrap_or(false);
+                if lisible
+                    && let Some(t) = *debut_tour.lock().unwrap()
+                {
+                    let mut pm = premier_mot.lock().unwrap();
+                    if pm.is_none() {
+                        *pm = Some(t.elapsed().as_secs_f32());
+                    }
+                }
+            }
+        });
+    }
+    let (mut duree_max, mut premiers) = (0.0f32, Vec::new());
 
     let dossier = std::env::temp_dir().join(format!("vc_essai_{}", std::process::id()));
     let (mut tours, mut erreurs, mut duree) = (0, 0, 0.0);
@@ -252,20 +284,41 @@ fn lancer() -> Result<(), String> {
         }
         let sauvegarde = s.suite.then(|| dossier.join(format!("{}.json", f.id)));
         let mut conv = Conversation::ouvrir(s.fiche, sauvegarde);
+        if preparer {
+            // Comme dans le jeu : la fiche est calculée pendant que Camille s'approche et écrit.
+            let t = Instant::now();
+            match conv.preparer(&mut cerveau, &s.situation) {
+                Ok(n) => println!("    (préparée : {n} jetons en {:.1} s)", t.elapsed().as_secs_f32()),
+                Err(e) => println!("    (préparation impossible : {e})"),
+            }
+        }
         for r in s.repliques {
             println!("\nCamille : « {r} »");
             let t = Instant::now();
-            match conv.dire(&mut cerveau, &s.situation, r) {
+            *debut_tour.lock().unwrap() = Some(t);
+            *premier_mot.lock().unwrap() = None;
+            let resultat = conv.dire(&mut cerveau, &s.situation, r);
+            *debut_tour.lock().unwrap() = None;
+            match resultat {
                 Ok(tour) => {
                     let sec = t.elapsed().as_secs_f32();
                     tours += 1;
                     duree += sec;
+                    duree_max = duree_max.max(sec);
+                    let premier = *premier_mot.lock().unwrap();
+                    premiers.extend(premier);
                     let mut att = tour.emotion.libelle().to_string();
                     if tour.geste != Geste::Aucun {
                         att = format!("{att} ; {}", tour.geste.libelle());
                     }
                     println!("{prenom} ({att}) : « {} »", tour.texte);
-                    let mut notes = vec![format!("{sec:.1} s"), format!("Camille : {}", tour.camille.libelle())];
+                    let mut notes = vec![
+                        match premier {
+                            Some(p) => format!("{sec:.1} s, premier mot à {p:.1} s"),
+                            None => format!("{sec:.1} s"),
+                        },
+                        format!("Camille : {}", tour.camille.libelle()),
+                    ];
                     if !tour.nouveaux_faits.is_empty() {
                         notes.push(format!("révèle {}", tour.nouveaux_faits.join(", ")));
                     }
@@ -303,8 +356,29 @@ fn lancer() -> Result<(), String> {
     }
     let _ = std::fs::remove_dir_all(&dossier);
     println!(
-        "\nBilan : {tours} réponses, {erreurs} erreurs, {:.1} s en moyenne.",
+        "\nBilan : {tours} réponses, {erreurs} erreurs, {:.1} s en moyenne, {duree_max:.1} s au plus.",
         if tours > 0 { duree / tours as f32 } else { 0.0 }
+    );
+    if !premiers.is_empty() {
+        println!("Premier mot lisible à {:.1} s en moyenne.", premiers.iter().sum::<f32>() / premiers.len() as f32);
+    }
+    let m = cerveau.mesures();
+    if m.prechargements > 0 {
+        println!("Préparations : {} en {:.1} s en moyenne.", m.prechargements, m.s_prechargement / m.prechargements as f64);
+    }
+    let (travail, privee) = dialogue::local::memoire_processus();
+    println!(
+        "Modèle : {} générations ; invite {:.0} jetons en moyenne, dont {:.0} % repris du cache ; lecture de l'invite {:.2} s en moyenne, {:.2} s au plus ; \
+         {:.1} jetons/s produits ; mémoire du processus : {:.2} Go (dont privée {:.2} Go) ; fils de calcul en priorité basse : {}.",
+        m.generations,
+        m.jetons_invite as f64 / m.generations.max(1) as f64,
+        100.0 * m.jetons_repris as f64 / m.jetons_invite.max(1) as f64,
+        m.s_invite / m.generations.max(1) as f64,
+        m.s_invite_max,
+        m.jetons_produits as f64 / m.s_production.max(1e-9),
+        travail as f64 / 1e9,
+        privee as f64 / 1e9,
+        m.fils_baisses
     );
     Ok(())
 }

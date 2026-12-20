@@ -42,6 +42,7 @@ pub(crate) const NOMS_PERMIS: &[&str] = &["Française", "France", "Dieu", "Lord"
 /// un passant peut parler de ses clés ou de la messe sans rien inventer de l'enquête).
 const SUJETS_ENQUETE: &[&str] = &[
     "vitrail", "vitraux", "verrier", "verrière", "registre", "registres", "archives", "restauration", "restaurateur",
+    "carnet",
 ];
 /// Noms propres qu'une réplique peut employer sans qu'ils soient dans sa fiche : le quartier, la ville,
 /// les jurons ; n'importe quel autre (une personne, une date de plus de deux chiffres) fait refaire la réplique.
@@ -67,8 +68,40 @@ pub struct Message {
     pub texte: String,
 }
 
+/// Ce que le cerveau est en train d'écrire (pour le texte au fil de l'écriture).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tache {
+    Replique,
+    Souvenir,
+    Portrait,
+}
+
+impl Tache {
+    pub fn nom(self) -> &'static str {
+        match self {
+            Tache::Replique => "replique",
+            Tache::Souvenir => "souvenir",
+            Tache::Portrait => "portrait",
+        }
+    }
+}
+
+/// Ce qu'on peut montrer d'une réplique pas encore contrôlée : reçoit le texte écrit jusqu'ici
+/// (mots entiers) et en rend le début sûr (ni secret, ni nom inventé, ni mot interdit).
+pub type FiltrePartiel = Box<dyn Fn(&str) -> String + Send>;
+
 /// Ce qui produit le texte : un modèle local (voir `local.rs`).
 pub trait Cerveau {
+    /// Début d'une réplique (ou d'un souvenir…) : les `generer` qui suivent, jusqu'à `finir`, en sont
+    /// des essais successifs ; à partir du deuxième, la réplique est « recommencée ».
+    fn commencer(&mut self, _tache: Tache, _filtre: Option<FiltrePartiel>) {}
+    fn finir(&mut self) {}
+    /// Calcule d'avance le début de la prochaine invite (consignes, fiche, échanges), sans rien
+    /// produire : la réponse suivante ne lira que ce qui a changé. Renvoie les jetons calculés.
+    fn precharger(&mut self, _systeme: &str, _echanges: &[Message]) -> Result<usize, String> {
+        Ok(0)
+    }
+
     /// `systeme` : consignes ; `echanges` : alternés, le premier et le dernier de Camille ;
     /// `grammaire` : forme imposée de la réponse (GBNF de llama.cpp), ou aucune.
     fn generer(
@@ -176,7 +209,6 @@ pub struct Conversation {
     sauvegarde: Option<PathBuf>,
     consignes: String,
     /// Les mêmes sans les exemples de répliques, quand le modèle en recopie un.
-    consignes_sans_exemples: String,
     /// Réponses du personnage gardées en JSON brut : le modèle voit la forme attendue.
     echanges: Vec<Message>,
     /// « Camille : … » / « Hippolyte : … », pour le souvenir de fin.
@@ -213,7 +245,6 @@ impl Conversation {
             .and_then(Memoire::lire)
             .filter(|m| m.personnage == fiche.id)
             .unwrap_or_else(|| Memoire::neuve(&fiche.id, fiche.confiance_initiale));
-        let consignes_sans_exemples = consignes(&Fiche { exemples: Vec::new(), ..fiche.clone() });
         let consignes = consignes(&fiche);
         let quartier = sauvegarde.as_deref().and_then(|c| c.parent()).map(|d| d.join("quartier.json"));
         Conversation {
@@ -221,7 +252,6 @@ impl Conversation {
             memoire,
             sauvegarde,
             consignes,
-            consignes_sans_exemples,
             echanges: Vec::new(),
             journal: Vec::new(),
             jour: String::new(),
@@ -259,8 +289,37 @@ impl Conversation {
         self.fiche.partager(&connus, self.memoire.confiance)
     }
 
+    /// À l'ouverture de la conversation (ou pendant que Camille écrit) : calcule d'avance les consignes,
+    /// la fiche et ce qui s'est dit, pour que la première réponse ne lise que la réplique. Ne change
+    /// rien à la mémoire. Renvoie le nombre de jetons calculés.
+    pub fn preparer(&mut self, cerveau: &mut dyn Cerveau, situation: &Situation) -> Result<usize, String> {
+        let memoire = self.memoire.clone();
+        let (jour, numero) = (self.jour.clone(), self.numero);
+        self.jour = situation.jour.clone();
+        self.numero = situation.jour_de_jeu;
+        let quartier = self.quartier.as_deref().map(Quartier::lire).unwrap_or_default();
+        let ragots = self.ecouter(&quartier);
+        let vues = self.apercus(&quartier, situation.jour_de_jeu);
+        let (dicibles, caches) = self.faits(situation);
+        let contexte = self.contexte(situation, &dicibles, &caches, &ragots, &vues);
+        let systeme = format!("{}{contexte}", self.consignes);
+        self.memoire = memoire;
+        self.jour = jour;
+        self.numero = numero;
+        let mut echanges = self.recents();
+        // Une réplique vide à la place de la prochaine : tout ce qui la précède est calculé.
+        echanges.push(Message { role: Role::Camille, texte: "Camille : « ".to_string() });
+        cerveau.precharger(&systeme, &echanges)
+    }
+
     /// Camille dit `replique` ; le personnage répond.
     pub fn dire(&mut self, cerveau: &mut dyn Cerveau, situation: &Situation, replique: &str) -> Result<Tour, String> {
+        let r = self.repondre(cerveau, situation, replique);
+        cerveau.finir();
+        r
+    }
+
+    fn repondre(&mut self, cerveau: &mut dyn Cerveau, situation: &Situation, replique: &str) -> Result<Tour, String> {
         let replique = replique.trim();
         self.jour = situation.jour.clone();
         self.numero = situation.jour_de_jeu;
@@ -289,13 +348,43 @@ impl Conversation {
         let lire = |brut: &str| -> Result<ReponseModele, String> {
             serde_json::from_str(brut).map_err(|e| format!("réponse illisible ({e}) : {brut}"))
         };
+        let connu = format!(
+            "{}\n{contexte}\n{}",
+            fiche_seule(&self.consignes),
+            echanges.iter().map(|e| e.texte.as_str()).collect::<Vec<_>>().join("\n")
+        );
+        let permis: Vec<String> = self.noms_permis_replique().into_iter().map(str::to_string).collect();
+        // Les noms propres des faits encore cachés, refusés partout, même en tête de phrase.
+        let secrets: Vec<String> = caches
+            .iter()
+            .flat_map(|f| noms_propres(&f.texte))
+            .filter(|n| !mots_simples(&connu).chain(permis.iter().flat_map(|p| mots_simples(p))).any(|k| k == *n))
+            .collect();
+        let controle = std::sync::Arc::new(Controle { connu, permis, secrets, jamais: jamais.clone() });
+        // Au fil de l'écriture, on ne montre que le début sûr de la réplique.
+        let pour_partiel = controle.clone();
+        cerveau.commencer(Tache::Replique, Some(Box::new(move |t: &str| pour_partiel.debut_sur(t))));
         let mut brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
         let mut r = lire(&brut)?;
-        // Les exemples donnent le ton ; une phrase recopiée, on refait la réponse sans eux.
-        if recopie(&r.texte, &self.fiche.exemples).is_some() {
-            let systeme = format!("{}{contexte}", self.consignes_sans_exemples);
-            brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
-            r = lire(&brut)?;
+        // Les exemples donnent le ton ; une phrase recopiée est ôtée s'il en reste une autre. Sinon on refait la
+        // réponse avec un rappel (les consignes restent les mêmes : le modèle n'en relit que la fin), et l'on ôte
+        // encore ce qui serait recopié. (Refaire sans les exemples changeait le début des consignes : tout était à relire.)
+        let sans_copie = |t: &str| -> String {
+            phrases(t).into_iter().filter(|p| recopie(p, &self.fiche.exemples).is_none()).collect::<Vec<_>>().join(" ")
+        };
+        if let Some(extrait) = recopie(&r.texte, &self.fiche.exemples) {
+            if sans_copie(&r.texte).is_empty() {
+                reprise("tournure recopiée");
+                let rappel = format!(
+                    "{systeme}\n- Rappel : « {extrait} » vient de tes tournures typiques : ne le recopie pas, dis-le avec tes propres mots.\n"
+                );
+                brut = tracer(cerveau.generer(&rappel, &echanges, Some(&grammaire), JETONS_REPONSE)?);
+                r = lire(&brut)?;
+            }
+            let reste = sans_copie(&r.texte);
+            if !reste.is_empty() {
+                r.texte = reste;
+            }
         }
         // Camille le met devant une preuve et il se dérobe encore : on refait, l'aveu imposé.
         let touchees: Vec<&&Fait> = dicibles
@@ -305,6 +394,7 @@ impl Conversation {
         let mut aveu: Option<&Fait> = None;
         if !touchees.is_empty() && !touchees.iter().any(|f| r.revele.contains(&f.id)) {
             let f = *touchees[0];
+            reprise("aveu imposé devant une preuve");
             aveu = Some(f);
             // Gardé pour toutes les reprises qui suivent : un rappel ne doit pas lui rendre son silence.
             systeme.push_str(&consigne_aveu(f));
@@ -312,22 +402,9 @@ impl Conversation {
             r = lire(&brut)?;
         }
         // Une date, un nom ou un mot de l'enquête que rien ne lui a appris : on refait ; au besoin on ôte la phrase.
-        let connu = format!(
-            "{}\n{contexte}\n{}",
-            fiche_seule(&self.consignes),
-            echanges.iter().map(|e| e.texte.as_str()).collect::<Vec<_>>().join("\n")
-        );
-        let permis = self.noms_permis_replique();
-        // Les noms propres des faits encore cachés, refusés partout, même en tête de phrase.
-        let secrets: Vec<String> = caches
-            .iter()
-            .flat_map(|f| noms_propres(&f.texte))
-            .filter(|n| !mots_simples(&connu).chain(permis.iter().flat_map(|p| mots_simples(p))).any(|k| k == *n))
-            .collect();
-        let fautif = |t: &str| {
-            invente_replique(t, &connu, &permis).or_else(|| mots_simples(t).find(|w| secrets.contains(w)).map(|w| capitaliser(&w)))
-        };
+        let fautif = |t: &str| controle.fautif(t);
         if let Some(mot) = fautif(&r.texte) {
+            reprise(&format!("mot inventé ou secret : {mot}"));
             let systeme = format!("{systeme}\n- Rappel : tu ne sais rien de « {mot} » ; n'en parle pas, et n'invente ni date, ni nom, ni lieu.\n");
             brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
             r = lire(&brut)?;
@@ -348,29 +425,40 @@ impl Conversation {
             })
             .copied();
         if let Some(f) = aveu.filter(|f| !avoue(&r.texte, f, replique)).or(vague) {
+            reprise(&format!("secret {} coché sans être dit", f.id));
             let systeme = if aveu.is_some() { systeme.clone() } else { format!("{systeme}{}", consigne_aveu(f)) };
-            brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
-            let r2 = lire(&brut)?;
+            let brut2 = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
+            let r2 = lire(&brut2)?;
             if fautif(&r2.texte).is_none() && avoue(&r2.texte, f, replique) {
                 r = r2;
+                brut = brut2;
             } else {
                 r.revele.retain(|id| *id != f.id);
             }
         }
         // Un fait révélé récité tel qu'il est écrit dans la fiche (« Hippolyte lui ouvrait… ») : on le fait redire.
-        if let Some(f) = dicibles.iter().find(|f| r.revele.contains(&f.id) && recite(&r.texte, f)) {
+        // (Même sans être coché : un fait toujours dicible récité tel quel sonne faux aussi.)
+        if let Some(f) = dicibles.iter().find(|f| recite(&r.texte, f)) {
+            reprise(&format!("fiche récitée ({})", f.id));
             let systeme = format!(
                 "{systeme}\n- Rappel : ne récite pas ta fiche. Dis ce que tu sais avec tes propres mots, à la première personne \
                  (« je », jamais ton prénom ni « il » pour parler de toi), en gardant les détails.\n"
             );
-            brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
-            let r2 = lire(&brut)?;
-            if fautif(&r2.texte).is_none() && r2.revele.contains(&f.id) && avoue(&r2.texte, f, replique) {
+            let brut2 = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
+            let r2 = lire(&brut2)?;
+            let garde = if r.revele.contains(&f.id) {
+                r2.revele.contains(&f.id) && avoue(&r2.texte, f, replique)
+            } else {
+                !recite(&r2.texte, f)
+            };
+            if fautif(&r2.texte).is_none() && garde {
                 r = r2;
+                brut = brut2;
             }
         }
         // Un mot que le personnage ne dit jamais : on refait, avec un rappel ; au besoin on l'ôte.
         if let Some(mot) = interdit(&r.texte, &jamais) {
+            reprise(&format!("mot jamais dit : {mot}"));
             let systeme = format!("{systeme}\n- Rappel : tu ne dis jamais « {mot} ».\n");
             brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
             r = lire(&brut)?;
@@ -393,6 +481,19 @@ impl Conversation {
         // Une réplique polie, sans un mot dur, ne blesse pas : le modèle confond parfois gêne et offense.
         if r.camille == Comportement::Blessant && polie(replique) {
             r.camille = Comportement::Ordinaire;
+        }
+        // Un mot dur sans excuse est blessant, même si le modèle l'a pris pour une remarque banale.
+        if matches!(r.camille, Comportement::Ordinaire | Comportement::Aimable) && dure(replique) {
+            r.camille = Comportement::Blessant;
+        }
+        // Des excuses sincères pour une blessure d'un autre jour (pas encore pardonnée) touchent juste :
+        // les consignes le disent, mais un petit modèle les prend pour une simple politesse.
+        if matches!(r.camille, Comportement::Ordinaire | Comportement::Aimable)
+            && !self.blessee
+            && excuses(replique)
+            && self.memoire.blessure_a_pardonner()
+        {
+            r.camille = Comportement::ToucheJuste;
         }
         self.refus_precedent = r.refus;
         // Pressé : à la deuxième réplique il s'en va, sauf si elle a su le retenir.
@@ -445,11 +546,15 @@ impl Conversation {
         if self.journal.is_empty() {
             return self.memoire;
         }
+        cerveau.commencer(Tache::Souvenir, None);
         let souvenir = self.resumer(cerveau);
+        cerveau.finir();
         self.memoire.souvenirs.push(souvenir);
         while self.memoire.souvenirs.len() > Memoire::SOUVENIRS_GARDES {
             let vieux = self.memoire.souvenirs.remove(0);
+            cerveau.commencer(Tache::Portrait, None);
             self.memoire.portrait = self.fondre(cerveau, &vieux);
+            cerveau.finir();
         }
         self.repandre();
         self.memoire.rencontres += 1;
@@ -649,15 +754,6 @@ impl Conversation {
         }
         m += &self.vie_du_moment(s);
         m += &self.souvenirs(s.jour_de_jeu, vues);
-        let c = self.memoire.confiance;
-        let humeur = match c {
-            ..=-3 => "tu te méfies d'elle et voudrais abréger",
-            -2..=-1 => "tu restes sur la réserve",
-            0 => "c'est une inconnue, ni plus ni moins",
-            1..=2 => "tu la trouves plutôt sympathique",
-            _ => "tu lui fais confiance",
-        };
-        let _ = writeln!(m, "- Ta confiance envers elle : {c} (de -5 à 5) : {humeur}.");
 
         m += "\n## Ce que tu peux dire si la conversation y mène\n";
         for f in dicibles {
@@ -692,6 +788,16 @@ impl Conversation {
                 let _ = writeln!(m, "- {a}");
             }
         }
+        // En dernier : ce qui change le plus souvent d'une réplique à l'autre (le modèle garde tout ce qui précède).
+        let c = self.memoire.confiance;
+        let humeur = match c {
+            ..=-3 => "tu te méfies d'elle et voudrais abréger",
+            -2..=-1 => "tu restes sur la réserve",
+            0 => "c'est une inconnue, ni plus ni moins",
+            1..=2 => "tu la trouves plutôt sympathique",
+            _ => "tu lui fais confiance",
+        };
+        let _ = writeln!(m, "\n## Ta confiance envers elle\n{c} (de -5 à 5) : {humeur}.");
         m
     }
 }
@@ -1001,6 +1107,13 @@ fn touche(replique: &str, f: &Fait) -> bool {
     utiles(replique).iter().any(|w| sujet.iter().any(|s| meme_racine(s, w)))
 }
 
+/// `VC_TRACE=1` ou `VC_MESURES=1` : pourquoi une réplique est refaite.
+fn reprise(raison: &str) {
+    if std::env::var_os("VC_TRACE").is_some() || std::env::var_os("VC_MESURES").is_some() {
+        eprintln!("    [reprise] {raison}");
+    }
+}
+
 /// `VC_TRACE=1` : chaque génération brute sur la sortie d'erreur, pour comprendre une reprise.
 fn tracer(brut: String) -> String {
     if std::env::var_os("VC_TRACE").is_some() {
@@ -1132,17 +1245,67 @@ fn mots(texte: &str) -> Vec<String> {
         .collect()
 }
 
+/// Mots durs : grossiers, méprisants ou accusateurs.
+const DURS: [&str; 17] = [
+    "idiot", "imbécile", "crétin", "nul", "nulle", "servez à rien", "menteur", "menteuse", "taisez", "foutez", "dégagez",
+    "stupide", "bête", "vieux fou", "ridicule", "minable", "rien de mieux à faire",
+];
+
+/// La réplique contient un mot dur (« pas bête », « plus ridicule » ne comptent pas).
+fn dure(replique: &str) -> bool {
+    let t = format!(" {} ", mots(&replique.to_lowercase()).join(" "));
+    DURS.iter().any(|d| {
+        let m = format!(" {d} ");
+        t.match_indices(&m).any(|(i, _)| !(t[..i].ends_with(" pas") || t[..i].ends_with(" plus") || t[..i].ends_with(" si")))
+    })
+}
+
+/// Camille s'excuse de quelque chose (pas un simple « pardon de vous déranger »).
+fn excuses(replique: &str) -> bool {
+    const EXCUSES: [&str; 8] = [
+        "m'excuser", "je m'excuse", "désolée pour", "désolé pour", "je regrette", "pardonnez-moi", "pardon pour", "excusez-moi pour",
+    ];
+    let bas = replique.to_lowercase().replace('’', "'");
+    EXCUSES.iter().any(|e| bas.contains(e))
+}
+
 /// Une formule de politesse et aucun mot dur.
 fn polie(replique: &str) -> bool {
     const POLIS: [&str; 9] =
         ["pardon", "merci", "excusez", "s'il vous plaît", "s'il vous plait", "je vous en prie", "bonjour", "bonsoir", "désolée"];
-    const DURS: [&str; 16] = [
-        "idiot", "imbécile", "crétin", "nul", "nulle", "servez à rien", "menteur", "menteuse", "taisez", "foutez", "dégagez",
-        "stupide", "bête", "vieux fou", "ridicule", "minable",
-    ];
     let bas = replique.to_lowercase();
-    let t = format!(" {} ", mots(&bas).join(" "));
-    POLIS.iter().any(|p| bas.contains(p)) && !DURS.iter().any(|d| t.contains(&format!(" {d} ")))
+    POLIS.iter().any(|p| bas.contains(p)) && !dure(replique)
+}
+
+/// Ce qu'une réplique ne peut pas dire d'elle-même : noms, dates et mots de l'enquête que rien ne
+/// lui a appris (`connu`), noms propres des faits cachés, mots que le personnage ne dit jamais.
+struct Controle {
+    connu: String,
+    permis: Vec<String>,
+    secrets: Vec<String>,
+    jamais: Vec<String>,
+}
+
+impl Controle {
+    /// Le mot fautif de `t`, s'il y en a un (fait refaire la réplique).
+    fn fautif(&self, t: &str) -> Option<String> {
+        let permis: Vec<&str> = self.permis.iter().map(String::as_str).collect();
+        invente_replique(t, &self.connu, &permis)
+            .or_else(|| mots_simples(t).find(|w| self.secrets.contains(w)).map(|w| capitaliser(&w)))
+    }
+
+    /// Le début de `t` qu'on peut montrer avant les contrôles : les phrases d'avant la première fautive
+    /// (ou qui contient un mot jamais dit), trois au plus, comme la réplique finale.
+    fn debut_sur(&self, t: &str) -> String {
+        let mut garde: Vec<&str> = Vec::new();
+        for p in phrases(t).into_iter().take(3) {
+            if self.fautif(p).is_some() || interdit(p, &self.jamais).is_some() {
+                break;
+            }
+            garde.push(p);
+        }
+        garde.join(" ")
+    }
 }
 
 /// Le texte du fait recopié dans la réplique : huit mots de suite.
@@ -1450,6 +1613,50 @@ mod tests {
         assert!(polie("Pardon de vous déranger. Regardez cette photo."));
         assert!(!polie("Pardon, mais vous êtes un idiot."));
         assert!(!polie("Laissez tomber, vous ne servez à rien."));
+        assert!(dure("Laissez tomber, vous ne servez à rien."));
+        assert!(!dure("Ce n'est pas bête, votre idée."));
+        assert!(!dure("Bonjour, il fait chaud."));
+    }
+
+    /// Un mot dur pris pour une remarque banale devient blessant.
+    #[test]
+    fn un_mot_dur_blesse() {
+        let f = Fiche::depuis_json(crate::fiche::tests::FICHES[0].1).unwrap();
+        let mut c = Conversation::ouvrir(f, None);
+        let mut faux = Faux::new(&[&reponse("ordinaire", "Ah bon.")]);
+        let t = c.dire(&mut faux, &Situation::default(), "Laissez tomber, vous ne servez à rien.").unwrap();
+        assert_eq!(t.camille, Comportement::Blessant);
+    }
+
+    /// Des excuses pour une blessure d'un autre jour touchent juste, une seule fois.
+    #[test]
+    fn des_excuses_touchent_juste() {
+        let f = Fiche::depuis_json(crate::fiche::tests::FICHES[0].1).unwrap();
+        let mut c = Conversation::ouvrir(f, None);
+        c.memoire.constater(Constat::Blessante, 1, "lundi");
+        let mut faux = Faux::new(&[&reponse("aimable", "Ah."), &reponse("aimable", "Bon.")]);
+        let jour3 = Situation { jour: "mercredi".into(), jour_de_jeu: 3, ..Default::default() };
+        let t = c.dire(&mut faux, &jour3, "Je voulais m'excuser pour l'autre jour.").unwrap();
+        assert_eq!(t.camille, Comportement::ToucheJuste);
+        let t = c.dire(&mut faux, &jour3, "Je m'excuse encore.").unwrap();
+        assert_eq!(t.camille, Comportement::Aimable);
+        assert!(!excuses("Pardon de vous déranger."));
+    }
+
+    /// Au fil de l'écriture, on ne montre que les phrases d'avant la première qui invente ou trahit un secret.
+    #[test]
+    fn debut_sur_du_partiel() {
+        let c = Controle {
+            connu: "Tu incarnes Hippolyte. Le vitrail de saint Louis.".into(),
+            permis: vec!["Hippolyte".into()],
+            secrets: vec!["vasseur".into()],
+            jamais: vec!["Camille".into()],
+        };
+        assert_eq!(c.debut_sur("Bonjour, cher. Le vitrail est beau."), "Bonjour, cher. Le vitrail est beau.");
+        assert_eq!(c.debut_sur("Bonjour, cher. C'est monsieur Vasseur qui"), "Bonjour, cher.");
+        assert_eq!(c.debut_sur("Bonjour. En 1996, un homme est venu."), "Bonjour.");
+        assert_eq!(c.debut_sur("Ah, Camille ! Entrez."), "");
+        assert_eq!(c.debut_sur("Un. Deux. Trois. Quatre."), "Un. Deux. Trois.");
     }
 
     #[test]

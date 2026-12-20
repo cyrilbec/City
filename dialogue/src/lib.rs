@@ -21,6 +21,6 @@ pub use etat::{Memoire, Situation, Souvenir};
 pub use ragots::Quartier;
 pub use fiche::Fiche;
 pub use lieux::{Lieux, Presence, presences};
-pub use local::CerveauLocal;
-pub use moteur::{Cerveau, Comportement, Conversation, Emotion, Geste, Message, Role, Tour};
+pub use local::{CerveauLocal, Mesures, Partiel};
+pub use moteur::{Cerveau, Comportement, Conversation, Emotion, FiltrePartiel, Geste, Message, Role, Tache, Tour};
 pub use passant::{Apparence, fiche_passant, fiche_passant_vu};

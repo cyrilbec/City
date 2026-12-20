@@ -2,7 +2,7 @@
 //!
 //!   cargo run --release --bin console -- [--fiche F|lucien | --passant GRAINE [--activite A] [--profil P] [--apparence JSON]]
 //!       [--jour lundi] [--jour-de-jeu 1] [--heure "17 h"] [--lieu sacristie] [--meteo "..."] [--indices a,b]
-//!       [--camille "trempée par l'orage"] [--modele fichier.gguf] [--gpu 999] [--neuf] [--fiche-seule]
+//!       [--camille "trempée par l'orage"] [--modele fichier.gguf] [--gpu 999] [--fils 4] [--neuf] [--fiche-seule]
 //!
 //! `--apparence '{"sexe": "F", "age_min": 60, "personnage": "Business_Female_01"}'` : la fiche
 //! ressemble au personnage de la foule. `--fiche-seule` affiche la fiche sans charger le modèle.
@@ -16,7 +16,7 @@ use std::io::{self, BufRead, Write};
 use std::path::PathBuf;
 
 const RACINE: &str = env!("CARGO_MANIFEST_DIR");
-const MODELE: &str = "modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf";
+const MODELE: &str = dialogue::local::MODELE_DEFAUT;
 
 fn main() {
     if let Err(e) = lancer() {
@@ -32,7 +32,8 @@ fn lancer() -> Result<(), String> {
     let mut activite = String::from("regarder");
     let mut profil = None;
     let mut modele = racine.join(MODELE);
-    let mut gpu = 999;
+    let mut gpu = 0;
+    let mut fils = 0;
     let mut situation = Situation {
         jour: "lundi".into(),
         jour_de_jeu: 1,
@@ -61,6 +62,7 @@ fn lancer() -> Result<(), String> {
             "--fiche-seule" => fiche_seule = true,
             "--modele" => modele = PathBuf::from(valeur()?),
             "--gpu" => gpu = valeur()?.parse().map_err(|_| "nombre de couches invalide")?,
+            "--fils" => fils = valeur()?.parse().map_err(|_| "nombre de fils invalide")?,
             "--jour" => situation.jour = valeur()?,
             "--jour-de-jeu" => situation.jour_de_jeu = valeur()?.parse().map_err(|_| "jour de jeu invalide")?,
             "--heure" => situation.heure = valeur()?,
@@ -89,7 +91,7 @@ fn lancer() -> Result<(), String> {
 
     println!("Chargement du modèle {}…", modele.display());
     let debut = std::time::Instant::now();
-    let mut cerveau = CerveauLocal::charger(&modele, gpu)?;
+    let mut cerveau = CerveauLocal::charger_avec(&dialogue::local::dossier_llama(), &modele, gpu, fils)?;
     println!("Modèle chargé en {:.1} s.\n", debut.elapsed().as_secs_f32());
 
     println!("Conversation avec {}, {} ans. {}", conv.fiche().nom, conv.fiche().age, conv.fiche().role);

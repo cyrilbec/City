@@ -8,11 +8,16 @@
 //!
 //! Réponses JSON : `{"ok": true, ...}` ou `{"ok": false, "erreur": "..."}`.
 
-use crate::{Apparence, CerveauLocal, Conversation, Fiche, Quartier, Situation, fiche_passant_vu};
+use crate::{Apparence, CerveauLocal, Conversation, Fiche, Partiel, Quartier, Situation, fiche_passant_vu};
 use serde_json::{Value, json};
 use std::ffi::{CStr, CString, c_char};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
+
+/// Réplique en cours de chaque cerveau chargé, par adresse : `vc_dialogue_partiel` la lit depuis
+/// un autre fil sans toucher au cerveau, qui calcule.
+static PARTIELS: Mutex<Vec<(usize, Arc<Mutex<Partiel>>)>> = Mutex::new(Vec::new());
 
 unsafe fn lire(p: *const c_char) -> Option<String> {
     if p.is_null() {
@@ -39,7 +44,8 @@ fn ecrire_erreur(sortie: *mut *mut c_char, e: String) {
     }
 }
 
-/// Charge le modèle GGUF. `couches_gpu` : 0 pour le processeur seul, 999 pour tout sur la carte.
+/// Charge le modèle GGUF. `couches_gpu` : 0 pour le processeur seul (rien sur la carte graphique,
+/// le défaut conseillé), 999 pour tout sur la carte. Fils de calcul : `VC_DIALOGUE_FILS`, sinon 4.
 /// Renvoie nul en cas d'échec (message dans `*erreur_sortie` si ce pointeur n'est pas nul).
 ///
 /// # Safety
@@ -50,13 +56,35 @@ pub unsafe extern "C" fn vc_cerveau_charger(
     couches_gpu: u32,
     erreur_sortie: *mut *mut c_char,
 ) -> *mut CerveauLocal {
+    unsafe { vc_cerveau_charger_avec(chemin_modele, couches_gpu, 0, erreur_sortie) }
+}
+
+/// Comme `vc_cerveau_charger`, avec le nombre de fils de calcul sur processeur (0 : `VC_DIALOGUE_FILS`, sinon 4).
+///
+/// # Safety
+/// Pointeurs nuls ou chaînes C valides.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vc_cerveau_charger_avec(
+    chemin_modele: *const c_char,
+    couches_gpu: u32,
+    fils: u32,
+    erreur_sortie: *mut *mut c_char,
+) -> *mut CerveauLocal {
     let chemin = unsafe { lire(chemin_modele) };
     let r = catch_unwind(AssertUnwindSafe(|| {
-        CerveauLocal::charger(&PathBuf::from(chemin.ok_or("chemin du modèle absent")?), couches_gpu)
+        let chemin = PathBuf::from(chemin.ok_or("chemin du modèle absent")?);
+        CerveauLocal::charger_avec(&crate::local::dossier_llama(), &chemin, couches_gpu, fils)
     }))
     .unwrap_or_else(|_| Err("panique dans dialogue.dll".into()));
     match r {
-        Ok(c) => Box::into_raw(Box::new(c)),
+        Ok(c) => {
+            let partiel = c.partiel();
+            let p = Box::into_raw(Box::new(c));
+            if let Ok(mut v) = PARTIELS.lock() {
+                v.push((p as usize, partiel));
+            }
+            p
+        }
         Err(e) => {
             ecrire_erreur(erreur_sortie, e);
             std::ptr::null_mut()
@@ -69,8 +97,36 @@ pub unsafe extern "C" fn vc_cerveau_charger(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vc_cerveau_liberer(c: *mut CerveauLocal) {
     if !c.is_null() {
+        if let Ok(mut v) = PARTIELS.lock() {
+            v.retain(|(a, _)| *a != c as usize);
+        }
         drop(unsafe { Box::from_raw(c) });
     }
+}
+
+/// La réplique en train de s'écrire, à interroger depuis **n'importe quel fil** pendant que
+/// `vc_dialogue_dire` calcule sur un autre (le cerveau n'est pas touché) :
+/// `{"ok": true, "actif", "sorte", "generation", "recommence", "texte", "complet", "jetons", "version"}`.
+/// `texte` : mots entiers déjà contrôlés (ni secret, ni nom inventé, trois phrases au plus) ;
+/// quand `generation` change (`recommence` vrai), la réplique est refaite et le texte repart de zéro.
+/// Seule `sorte` = « replique » s'affiche (pas « souvenir » ni « portrait »). La réponse de
+/// `vc_dialogue_dire` reste la seule qui compte : elle peut encore être raccourcie ou corrigée.
+///
+/// # Safety
+/// `cerveau` vient de `vc_cerveau_charger*` (il peut être en train de calculer), ou est nul.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vc_dialogue_partiel(cerveau: *const CerveauLocal) -> *mut c_char {
+    proteger(|| {
+        let partiel = PARTIELS
+            .lock()
+            .ok()
+            .and_then(|v| v.iter().find(|(a, _)| *a == cerveau as usize).map(|(_, p)| p.clone()));
+        let Some(p) = partiel else { return erreur("cerveau inconnu") };
+        let p = p.lock().map(|p| p.clone()).unwrap_or_default();
+        let mut v = serde_json::to_value(&p).unwrap_or_default();
+        v["ok"] = json!(true);
+        v
+    })
 }
 
 /// Ouvre une conversation avec une fiche écrite (`personnages/<id>.json`).
@@ -160,6 +216,35 @@ pub unsafe extern "C" fn vc_dialogue_dire(
         let Some(replique) = replique else { return erreur("réplique absente") };
         match c.dire(cerveau, &situation, &replique) {
             Ok(tour) => json!({ "ok": true, "tour": tour }),
+            Err(e) => erreur(e),
+        }
+    })
+}
+
+/// À l'ouverture d'une conversation (ou dès que Camille commence à écrire) : calcule d'avance la fiche,
+/// les consignes et ce qui s'est dit, pour que la réponse à `vc_dialogue_dire` ne lise que la réplique
+/// (sur processeur, une fiche entière demande plusieurs dizaines de secondes). Ne change pas la mémoire.
+/// Même règle que `vc_dialogue_dire` : hors du fil du jeu, un appel à la fois par cerveau.
+/// → `{"ok": true, "jetons": n}` (jetons calculés, 0 s'ils l'étaient déjà).
+///
+/// # Safety
+/// `cerveau` et `c` valides et non fermés ; chaîne C valide ou nulle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn vc_dialogue_preparer(
+    cerveau: *mut CerveauLocal,
+    c: *mut Conversation,
+    situation_json: *const c_char,
+) -> *mut c_char {
+    let Some(cerveau) = (unsafe { cerveau.as_mut() }) else { return chaine(erreur("cerveau nul")) };
+    let Some(c) = (unsafe { c.as_mut() }) else { return chaine(erreur("conversation nulle")) };
+    let situation = unsafe { lire(situation_json) };
+    proteger(|| {
+        let situation: Situation = match serde_json::from_str(situation.as_deref().unwrap_or("{}")) {
+            Ok(s) => s,
+            Err(e) => return erreur(format!("situation invalide : {e}")),
+        };
+        match c.preparer(cerveau, &situation) {
+            Ok(n) => json!({ "ok": true, "jetons": n }),
             Err(e) => erreur(e),
         }
     })

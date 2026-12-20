@@ -126,6 +126,16 @@ impl Memoire {
     }
 
     /// Note un constat ; s'il existe déjà, il est daté de nouveau et compté une fois de plus.
+    /// Elle l'a blessé et ne s'est pas encore fait pardonner (pas su le toucher depuis).
+    pub fn blessure_a_pardonner(&self) -> bool {
+        let jour = |c: Constat| self.faits_surs.iter().find(|f| f.constat == c).map(|f| f.jour);
+        match (jour(Constat::Blessante), jour(Constat::ToucheJuste)) {
+            (Some(_), None) => true,
+            (Some(b), Some(t)) => b > t,
+            _ => false,
+        }
+    }
+
     pub fn constater(&mut self, constat: Constat, jour: u32, libelle: &str) {
         match self.faits_surs.iter_mut().find(|f| f.constat == constat) {
             Some(f) => {
