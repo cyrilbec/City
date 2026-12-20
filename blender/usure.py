@@ -3,7 +3,7 @@ import math
 import random
 
 from materials import N
-from photo import Tex, flat_when_wet, vary, wet_ground
+from photo import Tex, choisir, flat_when_wet, have, vary, wet_ground
 
 Z0 = .16                                               # dessus du trottoir (dalle de base à 0.156)
 # z des couches (en m, au-dessus de la chaussée) : un niveau par type pour éviter les conflits
@@ -86,9 +86,10 @@ def materials_for(night, real):
     n = N("w_sw_flag")                                  # dalles anciennes, Col = teinte
     c = n.attr("Col")
     if real:
-        a = Tex(n, "stone_pavers", zoom=1.2)
-        col, r, pool = wet_ground(n, vary(n, a.tinted(c), .3), a.rough, night, 1. if night else .45)
-        n.out(col, r, a.normal(1.1))
+        a = Tex(n, choisir("large_grey_tiles", "stone_pavers"), zoom=1.5 if have("large_grey_tiles") else 1.2)
+        base = a.tinted(c) if not have("large_grey_tiles") else n.mix(.4, a.tinted(c), c)      # dalles de schiste : 60 % du contraste de la photo
+        col, r, pool = wet_ground(n, vary(n, base, .3), a.rough, night, 1. if night else .45)
+        n.out(col, r, a.normal(1.1 if not have("large_grey_tiles") else .6))
         flat_when_wet(n, pool)
     else:
         bc, bf = n.brick(n.uv(), c, n.mul(c, (.72, .72, .72)), (.05, .05, .045), .95, .62, .014, .5)

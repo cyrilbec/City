@@ -3,12 +3,13 @@
 Sans le dossier assets/, la ville se construit quand même, avec les matériaux calculés.
 """
 import math
+import os
 from pathlib import Path
 
 import bpy
 import numpy as np
 
-from materials import N, weather
+from materials import N, painted_wood, weather
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 # côté réel de chaque texture, en mètres (valeurs publiées par Poly Haven)
@@ -16,10 +17,25 @@ SIZE = {"painted_plaster_wall": 2, "peeling_painted_wall": 1.8, "rough_plaster_b
         "asphalt_02": 3, "aerial_asphalt_01": 30, "concrete_pavement": 1.8, "stone_pavers": 2, "herringbone_brick": 1.8,
         "concrete_floor_worn_001": 3, "roof_slates_03": 3, "white_planks_clean": 1.8, "weathered_planks": 2,
         "jolcham_oak_bark_01": 1, "palm_tree_bark": 1.3, "leafy_grass": 2}
+CORE = tuple(SIZE)                      # ce qui rend la ville « photographique » : sans l'une d'elles, matériaux calculés partout
+# V8 (20/12) : textures Poly Haven de plus ; chacune est facultative (repli : `choisir`), côté réel en mètres d'après la hauteur des assises de brique (7,5 cm) ou des dalles
+SIZE.update({"brick_wall_02": 1.5, "brick_wall_09": 2.2, "large_red_bricks": .9, "worn_plaster_wall": 2.5, "damaged_plaster": 2., "white_stucco": 2.,
+             "grey_roof_tiles_02": 2.2, "large_grey_tiles": 1.5, "floor_tiles_02": 1.5, "cobblestone_floor_08": 1.2, "distressed_painted_planks": 1.4,
+             "wood_peeling_paint_weathered": .8, "green_metal_rust": 1., "metal_plate_02": 2., "dark_wood": 1., "lacquered_cherry_wood": 1.})
 
 
 def available():
-    return all((ASSETS / "textures" / t / "diff.jpg").exists() for t in SIZE)
+    return all((ASSETS / "textures" / t / "diff.jpg").exists() for t in CORE)
+
+
+def have(name):
+    """Texture V8 sur le disque (VC_SANS_V8=1 les ignore : rendu « avant » à code égal, et essai du repli)."""
+    return name in SIZE and not os.environ.get("VC_SANS_V8") and (ASSETS / "textures" / name / "diff.jpg").exists()
+
+
+def choisir(name, fallback):
+    """La texture V8 si elle est sur le disque, sinon celle d'avant (la ville ne dépend jamais des nouvelles)."""
+    return name if have(name) else fallback
 
 
 class Tex:
@@ -78,6 +94,18 @@ class Tex:
         n.set(g.inputs[7], a)
         t = n.mul(g.outputs[2], col)
         return t if amount >= 1 else n.mix(amount, self.color, t)
+
+
+def stain(n, col, name, zoom=1., amount=.5):
+    """Grandes taches d'une photo (de moyenne 1, multipliées) : casse la répétition du motif à l'échelle d'une façade."""
+    if not have(name):
+        return col
+    t = Tex(n, name, zoom=zoom)
+    g = n.new("ShaderNodeMix", data_type="RGBA", blend_type="DIVIDE")
+    g.inputs[0].default_value = 1
+    n.set(g.inputs[6], t.color)
+    n.set(g.inputs[7], t.average())
+    return n.mul(col, n.mix(amount, (1, 1, 1), g.outputs[2]))
 
 
 def vary(n, col, scale=.25, lo=.78, hi=1.12):
@@ -164,9 +192,9 @@ def apply_materials(night):
     # façades enduites : deux enduits photographiés, éclats laissant voir la brique
     n = N("stucco")
     c = n.attr("Col")
-    a, e, br = Tex(n, "painted_plaster_wall"), Tex(n, "peeling_painted_wall", zoom=1.6), Tex(n, "red_brick_03")
+    a, e, br = Tex(n, "painted_plaster_wall"), Tex(n, "peeling_painted_wall", zoom=1.6), Tex(n, choisir("brick_wall_02", "red_brick_03"))
     pick = n.ramp(n.noise(n.pos(), .09, 2), .49, .53)
-    col = n.mix(pick, a.tinted(c), e.tinted(c))
+    col = stain(n, n.mix(pick, a.tinted(c), e.tinted(c)), "worn_plaster_wall", 1.4, .55)
     chip = n.ramp(n.noise(n.pos(), .37, 9, .68, .4), .685, .695)
     col = n.mix(chip, repaint(n, weather(n, vary(n, col, .3, .85, 1.08), .95)), br.color)
     col = grime(n, col, .6)
@@ -186,21 +214,24 @@ def apply_materials(night):
     # briques
     n = N("brick")
     c = n.attr("Col")
-    a, e = Tex(n, "red_brick_03", zoom=1.12), Tex(n, "factory_brick", zoom=1.1)
+    a, e = Tex(n, choisir("brick_wall_02", "red_brick_03"), zoom=1. if have("brick_wall_02") else 1.12), Tex(n, choisir("brick_wall_09", "factory_brick"), zoom=1. if have("brick_wall_09") else 1.1)
     pick = n.ramp(n.noise(n.pos(), .05, 1), .495, .505)
     nm = n.new("ShaderNodeMix", data_type="VECTOR")
     n.set(nm.inputs[0], pick); n.set(nm.inputs[4], a.normal(1.2)); n.set(nm.inputs[5], e.normal(1.2))
     n.out(grime(n, weather(n, vary(n, n.mix(pick, a.tinted(c, .55), e.tinted(c, .7)), .35, .7, 1.15), .75), .6), n.mix(pick, a.rough, e.rough), nm.outputs[1])
     # toitures
     n = N("roof")
-    a = Tex(n, "roof_slates_03")
+    a = Tex(n, choisir("grey_roof_tiles_02", "roof_slates_03"))
     col = vary(n, a.tinted(n.attr("Col")), .4, .7, 1.2)
     col = n.mix(n.ramp(n.noise(n.pos(), .5, 7, .7), .6, .78, 0, .4), col, (.1, .1, .06))
     n.out(col, a.rough, a.normal(1.3))
     diamond_slates(N("slate"))
     # bois
+    if have("wood_peeling_paint_weathered"):                 # volets et portes : plaques écaillées d'une vraie peinture
+        n = N("paint")
+        painted_wood(n, Tex(n, "wood_peeling_paint_weathered"))
     n = N("wood")
-    a = Tex(n, "white_planks_clean", rot=math.pi / 2)
+    a = Tex(n, choisir("distressed_painted_planks", "white_planks_clean"), rot=math.pi / 2)
     n.out(weather(n, a.tinted(n.attr("Col")), .8), a.rough, a.normal(1.3))
     for name, zoom in (("planks", 1.), ("beam", .7)):
         n = N(name)
@@ -213,19 +244,22 @@ def apply_materials(night):
     col, r, pool = wet_ground(n, col, a.rough, night, 1., (.4, .58))
     n.out(col, r, a.normal())
     flat_when_wet(n, pool)
-    for name, tex, zoom, tint in (("sidewalk", "concrete_pavement", 1.35, (.27, .255, .23)), ("flagstone", "stone_pavers", 1.2, (.21, .205, .195)),
+    for name, tex, zoom, tint in (("sidewalk", "concrete_pavement", 1.35, (.27, .255, .23)), ("flagstone", choisir("large_grey_tiles", "stone_pavers"), 1.5 if have("large_grey_tiles") else 1.2, (.21, .205, .195)),
                                   ("brickpave", "herringbone_brick", 1., None)):
         n = N(name)
         a = Tex(n, tex, zoom=zoom)
-        col, r, pool = wet_ground(n, vary(n, a.tinted(tint) if tint else a.color, .3), a.rough, night, 1. if night else .45)
-        n.out(col, r, a.normal(1.1))
+        base = a.tinted(tint) if tint else a.color
+        if name == "flagstone" and have("large_grey_tiles"):          # dalles de schiste : joints adoucis (60 % du contraste de la photo), sinon le quadrillage se voit de l'avion
+            base = n.mix(.4, base, tint)
+        col, r, pool = wet_ground(n, vary(n, base, .3), a.rough, night, 1. if night else .45)
+        n.out(col, r, a.normal(1.1 if name != "flagstone" or not have("large_grey_tiles") else .6))
         flat_when_wet(n, pool)
     n = N("curb")
     a = Tex(n, "concrete_floor_worn_001")
     n.out(weather(n, vary(n, a.tinted((.26, .25, .235)), 1.1, .6, 1.2), .5), a.rough, a.normal())
     for name, k in (("stone_smooth", .5), ("rock", 1.2)):
         n = N(name)
-        a = Tex(n, "concrete_floor_worn_001" if name == "stone_smooth" else "rough_plaster_brick_04", zoom=.8)
+        a = Tex(n, choisir("floor_tiles_02", "concrete_floor_worn_001") if name == "stone_smooth" else "rough_plaster_brick_04", zoom=.8)
         n.out(weather(n, vary(n, a.tinted(n.attr("Col")), 1.3, .75, 1.15), k), a.rough, a.normal(k))
     n = N("aggregate")                       # béton lavé ocre de Jackson Square
     p = n.pos()
@@ -242,6 +276,10 @@ def apply_materials(night):
         n = N(name)
         a = Tex(n, tex)
         n.out(a.color, a.rough, a.normal(1.5))
+    if have("green_metal_rust"):                       # fonte des bornes, des avaloirs et de la fontaine : grain et rouille d'une vraie tôle peinte
+        n = N("cast")
+        a = Tex(n, "green_metal_rust", zoom=.8)
+        n.out(vary(n, a.tinted((.075, .055, .03)), 7., .7, 1.2), a.rough, a.normal(.8), Metallic=.4)
 
 
 def flat_when_wet(n, pool):

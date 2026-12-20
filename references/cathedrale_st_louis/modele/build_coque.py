@@ -484,11 +484,27 @@ def appliquer_booleen(cible, outils, operation):
         bpy.data.meshes.remove(m_)
 
 
+def uv_cylindre(bm, r, h):
+    """UV en metres pour un fut : u = longueur d'arc, v = hauteur (V8 : la photo de marbre garde ses proportions ; les UV de create_cone,
+    normalises de 0 a 1, etiraient la texture de 1 a 50)."""
+    uv = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        cote = abs(f.normal.z) < 0.5
+        a = [math.atan2(lp.vert.co.y, lp.vert.co.x) for lp in f.loops]
+        if cote and max(a) - min(a) > math.pi:
+            a = [t + 2 * math.pi if t < 0 else t for t in a]
+        for lp, t in zip(f.loops, a):
+            c = lp.vert.co
+            lp[uv].uv = (t * r, c.z) if cote else (c.x, c.y)
+
+
 def cylindre(col, nom, x, y, z, r, h, mat, meta, seg):
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg,
                           radius1=r, radius2=r, depth=h)
     bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, h / 2))
+    bm.normal_update()
+    uv_cylindre(bm, r, h)
     return objet(col, nom, bm, (x, y, z), mat, meta, lisse=True)
 
 

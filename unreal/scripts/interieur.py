@@ -40,6 +40,9 @@ DOSSIER = f"{JEU}/Interieur"
 MAT = f"{JEU}/Materiaux"
 TEXD = f"{DOSSIER}/Textures"
 TEXTURES = RACINE / "references" / "cathedrale_st_louis" / "modele" / "textures"
+ASSETS_TEX = RACINE / "assets" / "textures"             # V8 : photos Poly Haven et marbres Megascans (licence Fab : importés dans le projet Unreal seulement, jamais copiés ailleurs)
+ZIARAT = "megascans_ziarat_white_marble"
+MARBRE = "megascans_white_marble"
 LUM_INT = float(ENV.get("VC_LUM_INT") or 10.0)         # candelas par watt de Blender, multiplié par 1/(4 pi^2) : voir lampes()
 EXPO_INT = float(ENV.get("VC_EXPO_INT") or 12.5)       # exposition manuelle de la nef (dehors : 10,6 ; ici plus haut = plus clair ; 10 donnait une nef sombre et orangée, 12,5 : blancs et ors lumineux comme les photos)
 TEMP_INT = float(ENV.get("VC_TEMP_INT") or 4100)         # balance des blancs de la nef (dehors 7000 K) ; plus bas = plus bleu (5600 laissait la nef trop orangée ; 5000 : colonne B/R 0,48 contre 0,57 sur la photo ; 4100 : 0,57)
@@ -133,6 +136,16 @@ def table_interieur():
     T["M_carnation"] = S((0.68, 0.54, 0.44), 0.65)
     T["M_metal_sombre"] = S((0.05, 0.05, 0.05), 0.4, 1.0)
     T["M_defaut_interieur"] = S((0.6, 0.58, 0.52), 0.7)
+    # V8 (20/12) : matières à photo ; chacune garde l'entrée calculée ci-dessus comme repli si le dossier de assets/textures manque. La photo ne fait que moduler la couleur
+    # calibrée (TintMode 1 : photo / sa moyenne x Couleur) : l'étalonnage sur les photos de la nef ne bouge pas, on y gagne grain, veines et rugosité.
+    def phot(dossier, C, R, N, taille, repli, **p):
+        return ("tex", dict(dossier=dossier, C=C, R=R, N=N, taille=taille, repli=repli, **p))
+    T["M_bois_banc"] = phot("dark_wood", "diff.jpg", "rough.jpg", "nor.jpg", 1.0, T["M_bois_banc"], Couleur=(0.032, 0.0105, 0.003), Rugosite=0.30, Variation=0.15, EchelleVariation=25.0)
+    T["M_acajou"] = phot("lacquered_cherry_wood", "diff.jpg", "rough.jpg", "nor.jpg", 1.0, T["M_acajou"], Couleur=(0.15, 0.05, 0.03), Rugosite=0.25, Variation=0.15, EchelleVariation=6.0)
+    T["M_marbre_blanc"] = phot(ZIARAT, "Ziarat_White_Marble_tgzkdehv_8K_BaseColor.jpg", "Ziarat_White_Marble_tgzkdehv_8K_Roughness.jpg", "Ziarat_White_Marble_tgzkdehv_8K_Normal.jpg", 2.0,
+                               T["M_marbre_blanc"], Couleur=(0.64, 0.616, 0.58), Rugosite=0.35, Variation=0.06, EchelleVariation=2.0, Relief=0.2)
+    T["M_marbre_autel"] = phot(MARBRE, "White_Marble_qkrl1kp0_4K_BaseColor.jpg", "White_Marble_qkrl1kp0_4K_Roughness.jpg", "White_Marble_qkrl1kp0_4K_Normal.jpg", 0.5,
+                               T["M_marbre_autel"], Couleur=(0.84, 0.80, 0.74), Rugosite=0.15, Variation=0.04, EchelleVariation=3.0)
     # lumières : toujours allumées (jour comme nuit) ; la fenêtre haute (ciel couvert) s'éteint la nuit
     T["M_ampoule_flamme"] = ("emissif", dict(Couleur=(1.0, 0.78, 0.5), EmCouleur=(1.0, 0.7, 0.4), EmJour=6.0, EmNuit=6.0, Rugosite=0.3))
     T["M_flamme_cierge"] = ("cierge", dict(Couleur=(1.0, 0.62, 0.25), EmCouleur=(1.0, 0.5, 0.15), EmJour=8.0, EmNuit=8.0, Rugosite=0.3))
@@ -223,7 +236,17 @@ def etape_materiaux(man):
         genre, p = T.get(nom) or T["M_defaut_interieur"]
         tex = {}
         nom_mi = "MI_Int_" + d["slot"]
-        if genre == "surface":
+        if genre == "tex" and not (ASSETS_TEX / p["dossier"] / p["C"]).exists():
+            genre, p = p["repli"]
+        if genre == "tex":
+            maitre = "M_Surface"
+            params = {**mu.DEFAUT_SURFACE, "UseTex": 1.0, "TintMode": 1.0, "Echelle": 1.0 / p["taille"], **{k: v for k, v in p.items() if k in ("Couleur", "Rugosite", "Variation", "EchelleVariation", "Metal", "Relief")}}
+            src = ASSETS_TEX / p["dossier"]
+            pref = "T_Int_" + p["dossier"]
+            tex["TexC"] = mu.importe(src / p["C"], TEXD, pref + "_C", FORCE, **mu.REGL_COULEUR)
+            tex["TexR"] = mu.importe(src / p["R"], TEXD, pref + "_R", FORCE, **mu.REGL_MASQUE)
+            tex["TexN"] = mu.importe(src / p["N"], TEXD, pref + "_N", FORCE, **mu.REGL_NORMALE)
+        elif genre == "surface":
             maitre, params = "M_Surface", {**mu.DEFAUT_SURFACE, **p}
         elif genre == "emissif":
             maitre, params = "M_Emissif", {**mu.DEFAUT_EMISSIF, **p}

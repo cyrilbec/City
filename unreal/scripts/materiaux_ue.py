@@ -48,6 +48,21 @@ SIZE = {"painted_plaster_wall": 2, "peeling_painted_wall": 1.8, "rough_plaster_b
         "asphalt_02": 3, "aerial_asphalt_01": 30, "concrete_pavement": 1.8, "stone_pavers": 2, "herringbone_brick": 1.8,
         "concrete_floor_worn_001": 3, "roof_slates_03": 3, "white_planks_clean": 1.8, "weathered_planks": 2,
         "jolcham_oak_bark_01": 1, "palm_tree_bark": 1.3, "leafy_grass": 2}
+# V8 (20/12) : textures Poly Haven de plus (photo.py : SIZE) ; seules celles que `table()` ou `maitre_bois_peint` utilisent sont importées, et chacune garde un repli sur l'ancienne
+SIZE.update({"brick_wall_02": 1.5, "brick_wall_09": 2.2, "large_red_bricks": .9, "worn_plaster_wall": 2.5, "damaged_plaster": 2., "white_stucco": 2.,
+             "grey_roof_tiles_02": 2.2, "large_grey_tiles": 1.5, "floor_tiles_02": 1.5, "cobblestone_floor_08": 1.2, "distressed_painted_planks": 1.4,
+             "wood_peeling_paint_weathered": .8, "green_metal_rust": 1., "metal_plate_02": 2., "dark_wood": 1., "lacquered_cherry_wood": 1.})
+NOUVELLES_UTILES = ("brick_wall_02", "worn_plaster_wall", "grey_roof_tiles_02", "large_grey_tiles", "floor_tiles_02", "distressed_painted_planks",
+                    "wood_peeling_paint_weathered", "green_metal_rust")
+CORE = tuple(k for k in SIZE if k not in ("brick_wall_02", "brick_wall_09", "large_red_bricks", "worn_plaster_wall", "damaged_plaster", "white_stucco", "grey_roof_tiles_02",
+                                          "large_grey_tiles", "floor_tiles_02", "cobblestone_floor_08", "distressed_painted_planks", "wood_peeling_paint_weathered",
+                                          "green_metal_rust", "metal_plate_02", "dark_wood", "lacquered_cherry_wood"))
+
+
+def ph(nom, repli):
+    """La texture V8 si elle est dans assets/textures, sinon l'ancienne (la ville ne dépend jamais des nouvelles)."""
+    return nom if (ASSETS / "textures" / nom / "diff.jpg").exists() else repli
+
 
 CHAUD_FACADE = (0.96, 1.0, 1.17)   # facteur sur la couleur des enduits et des corniches : désature le jaune (mesuré sur la vue angle contre Cycles, ecarts.py)
 EM_UNITE = 2.25          # émission de Blender -> Unreal : une surface blanche au soleil (10 lux sous 45 degrés) vaut 2,25 (voir ciel.py)
@@ -120,6 +135,8 @@ def textures_de_ville():
     """Les dossiers de assets/textures (photo.SIZE) : T_<nom>_C, _R, _N."""
     res = {}
     for nom in SIZE:
+        if nom not in CORE and nom not in NOUVELLES_UTILES:
+            continue
         d = ASSETS / "textures" / nom
         if not (d / "diff.jpg").exists():
             continue
@@ -293,6 +310,8 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     ech2 = g.sp("Echelle2", 1.0, "Photo2")
     eclats = g.sp("Eclats", 0.0, "Photo2")
     macro = g.sp("Macro", 0.0, "Photo2")
+    ech3 = g.sp("Echelle3", 0.2, "Photo3")
+    macro3 = g.sp("Macro3", 0.0, "Photo3")
     seuil_eclats = g.sp("SeuilEclats", 0.69, "Photo2")
     relief = g.sp("Relief", 1.0, "Photo")
     pat = g.sp("Patine", 0.0, "Aspect")
@@ -315,6 +334,9 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     alb = g.lerp(tc, tc / g.mx(tcm, 0.02), tint_mode)
     alb = g.lerp((1, 1, 1), alb, use_tex)
     alb = alb * g.lerp((1, 1, 1), tc2 / g.mx(tc2m, 0.02), macro)
+    tc3 = g.tex("TexC3", tb, "color", uv=uv0 * ech3, groupe="Photo3")            # V8 : grandes taches d'une photo (de moyenne 1) à l'échelle de la façade, contre la répétition du motif
+    tc3m = g.tex("TexC3", tb, "color", uv=(0.5, 0.5), mip=11, groupe="Photo3")
+    alb = alb * g.lerp((1, 1, 1), tc3 / g.mx(tc3m, 0.02), macro3)
     p = g.poswm()
     c = alb * couleur_de_base(g)
     c = c * (1.0 + var * (g.bruit(p * (var_ech / 100.0), 1.0, 4) * 2.0 - 1.0))
@@ -340,10 +362,15 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
 
 
 # ------------------------------------------------------------------ M_BoisPeint
-def maitre_bois_peint():
+def maitre_bois_peint(tb, tm, tn):
     m = nouveau("M_BoisPeint")
     g = Graphe(m)
     p = g.poswm()
+    use_tex = g.sp("UseTex", 0.0, "Photo")                       # V8 : peinture écaillée photographiée (wood_peeling_paint_weathered), UV planaires en mètres comme blender/photo.py
+    uvp = g.uv() * g.sp("Echelle", 1.25, "Photo")
+    tcp = g.tex("TexC", tb, "color", uv=uvp)
+    trp = g.tex("TexR", tm, "masks", uv=uvp)
+    tnp = g.tex("TexN", tn, "normal", uv=uvp)
     rnd = g.inst1(6, 0.5)
     base = g.inst3(0, (0.3, 0.45, 0.35))
     r2 = g.frac(rnd * 41.77)
@@ -357,9 +384,15 @@ def maitre_bois_peint():
     besoin = pied * 0.35 + g.bruit(p * (1, 1, 0.8), 3.1 / 100, 5) * 0.4
     peel = g.ramp(besoin + g.bruit(p, 38 / 100, 4) * 0.4, 0.55, 0.72) * age
     bois = g.lerp((0.15, 0.13, 0.105), (0.3, 0.27, 0.225), g.ramp(g.bruit(p * (45, 45, 3), 7 / 100, 4), 0.3, 0.7))
+    nu = tcp.r - tcp.b                                           # plaques mises à nu de la photo : orange sur peinture sombre
+    nu = g.ramp(nu, 0.04, 0.16)
+    peel = g.lerp(peel, nu * age * age, use_tex)                 # avec la photo, seules ses plaques nues écaillent (le calcul par bruit ne sert plus : il ternissait toute la persienne)
+    bois = g.lerp(bois, g.lerp(bois, tcp * 0.9, 0.7), use_tex)
     g.sortie("base", g.lerp(peint, bois, peel))
-    g.sortie("rug", (1.0 - peel) * (chalk * 0.2 + 0.48) + peel * 0.88)
+    rug0 = (1.0 - peel) * (chalk * 0.2 + 0.48) + peel * 0.88
+    g.sortie("rug", g.lerp(rug0, g.lerp(rug0, trp.g_, 0.3), use_tex))
     g.sortie("metal", 0.0)
+    # pas de sortie « normal » : les UV des persiennes n'ont pas de repère de tangentes fiable (la photo les éclaircissait comme une toile) ; le relief reste un effet de rugosité
     fin(m)
     return m
 
@@ -809,21 +842,28 @@ def table():
     """Nom du matériau Blender -> (maître, paramètres). Les valeurs viennent de blender/photo.py (apply_materials) et materials.py (make_all)."""
     S, C, T = {}, {}, {}
     # photo teintée par Col (TintMode 1) ou par une couleur constante
-    S["stucco"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2="red_brick_03", Echelle2=1.0, SeuilEclats=0.72, Rugosite=0.88)
+    eclats = ph("brick_wall_02", "red_brick_03")                       # V8 : brique ancienne à joints de chaux sous l'enduit tombé
+    S["stucco"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2=eclats, Echelle2=1.0 / SIZE[eclats], SeuilEclats=0.72, Rugosite=0.88)
+    if ph("worn_plaster_wall", None):                                  # V8 : taches de grande échelle (3,5 m), casse la répétition de l'enduit tous les 2 m
+        S["stucco"].update(tex3="worn_plaster_wall", Echelle3=1.0 / (SIZE["worn_plaster_wall"] * 1.4), Macro3=0.55)
     S["stucco_clean"] = tex_de("painted_plaster_wall", 1.3, Chaud=CHAUD_FACADE, UseCol=1, Patine=0.22, Variation=0.05)
     S["trimc"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.7)
-    S["brick"] = tex_de("red_brick_03", 1.12, UseCol=1, TintMode=0.55, Patine=0.75, Variation=0.3)
-    S["roof"] = tex_de("roof_slates_03", UseCol=1, Variation=0.3)
+    brique = ph("brick_wall_02", "red_brick_03")                       # V8 : brique ancienne, rouille et brûlée, joints de chaux
+    S["brick"] = tex_de(brique, 1.0 if brique != "red_brick_03" else 1.12, UseCol=1, TintMode=0.55, Patine=0.75, Variation=0.3)
+    S["roof"] = tex_de(ph("grey_roof_tiles_02", "roof_slates_03"), UseCol=1, Variation=0.3)
     S["slate"] = tex_de("roof_slates_03", UseCol=1)
-    S["wood"] = tex_de("white_planks_clean", UseCol=1, Patine=0.8, Rot90=1)
+    S["wood"] = tex_de(ph("distressed_painted_planks", "white_planks_clean"), UseCol=1, Patine=0.8, Rot90=1)
     S["planks"] = tex_de("weathered_planks", TintMode=0.0, Couleur=(1, 1, 1), Variation=0.15)
     S["beam"] = tex_de("weathered_planks", 0.7, TintMode=0.0, Couleur=(0.55, 0.42, 0.34))
     S["asphalt"] = tex_de("asphalt_02", 0.75, Couleur=(0.05, 0.049, 0.048), tex2="aerial_asphalt_01", Echelle2=1.0 / (30 * 0.8), Macro=1.0, Variation=0.15)
     S["sidewalk"] = tex_de("concrete_pavement", 1.35, Couleur=(0.27, 0.255, 0.23), Variation=0.2)
-    S["flagstone"] = tex_de("stone_pavers", 1.2, Couleur=(0.21, 0.205, 0.195), Variation=0.2)
+    dalle = ph("large_grey_tiles", "stone_pavers")                     # V8 : dalles de schiste (banquettes du Vieux Carré)
+    S["flagstone"] = tex_de(dalle, 1.5 if dalle != "stone_pavers" else 1.2, Couleur=(0.21, 0.205, 0.195), Variation=0.2)
+    if dalle != "stone_pavers":
+        S["flagstone"]["UseTex"] = 0.6                                 # 60 % du contraste, du relief et de la rugosité de la photo : sinon le quadrillage des dalles se voit de l'avion
     S["brickpave"] = tex_de("herringbone_brick", TintMode=0.0, Couleur=(1, 1, 1), Variation=0.2)
     S["curb"] = tex_de("concrete_floor_worn_001", Couleur=(0.26, 0.25, 0.235), Variation=0.3, EchelleVariation=1.1, Patine=0.5)
-    S["stone_smooth"] = tex_de("concrete_floor_worn_001", 0.8, UseCol=1, Patine=0.5, Variation=0.2, EchelleVariation=1.3)
+    S["stone_smooth"] = tex_de(ph("floor_tiles_02", "concrete_floor_worn_001"), 0.8, UseCol=1, Patine=0.5, Variation=0.2, EchelleVariation=1.3)
     S["bronze_statue"] = dict(Couleur=(0.1, 0.099, 0.078), Rugosite=0.55, Metal=0.35, Variation=0.35, EchelleVariation=3.0)
     S["M_or_statue"] = dict(Couleur=(0.7, 0.48, 0.14), Rugosite=0.35, Metal=1.0)
     S["M_marbre_statue"] = dict(Couleur=(0.78, 0.75, 0.68), Rugosite=0.4, Variation=0.15, EchelleVariation=2.0)
@@ -836,7 +876,9 @@ def table():
     S["w_sw_new"] = tex_de("concrete_pavement", 1.35, UseCol=1, Variation=0.08)
     S["w_sw_crack"] = tex_de("concrete_pavement", 1.35, UseCol=1, Variation=0.15)
     S["w_sw_brick"] = tex_de("herringbone_brick", TintMode=0.0, UseCol=1, Variation=0.15)
-    S["w_sw_flag"] = tex_de("stone_pavers", 1.2, UseCol=1, Variation=0.15)
+    S["w_sw_flag"] = tex_de(dalle, 1.5 if dalle != "stone_pavers" else 1.2, UseCol=1, Variation=0.15)
+    if dalle != "stone_pavers":
+        S["w_sw_flag"]["UseTex"] = 0.6
     # sans photo : couleur de Blender, nuances calculées
     S["granit"] = dict(UseCol=1, Rugosite=0.6, Variation=0.2, EchelleVariation=2.6)
     S["briquet"] = dict(UseCol=1, Rugosite=0.85, Variation=0.25, EchelleVariation=40)
@@ -853,6 +895,8 @@ def table():
     S["bronze"] = dict(Couleur=(0.075, 0.062, 0.046), Rugosite=0.42, Metal=0.7, Variation=0.4, EchelleVariation=2.5)
     S["gold"] = dict(Couleur=(0.75, 0.5, 0.14), Rugosite=0.3, Metal=1.0)
     S["cast"] = dict(Couleur=(0.09, 0.06, 0.03), Rugosite=0.4, Metal=0.4, Variation=0.5, EchelleVariation=7)
+    if ph("green_metal_rust", None):                                   # V8 : grain et rouille d'une tôle peinte (bornes, avaloirs, fontaine)
+        S["cast"] = tex_de("green_metal_rust", 0.8, Couleur=(0.075, 0.055, 0.03), Metal=0.4, Variation=0.4, EchelleVariation=7)
     S["terracotta"] = dict(Couleur=(0.36, 0.16, 0.09), Rugosite=0.85, Variation=0.2, EchelleVariation=4)
     S["soil"] = dict(Couleur=(0.09, 0.07, 0.05), Rugosite=1.0, Variation=0.4, EchelleVariation=1.5)
     S["husk"] = dict(Couleur=(0.26, 0.2, 0.06), Rugosite=0.8, Variation=0.5, EchelleVariation=22)
@@ -929,7 +973,7 @@ FEUILLES = {"leaf": ((.02, .045, .012), (.062, .1, .028)), "fern": ((.032, .075,
             "figuier": ((.07, .14, .02), (.12, .2, .04)), "moss": ((.07, .11, .03), (.14, .2, .06)), "veg_toit": ((.13, .1, .03), (.2, .17, .06)),
             "veg_toit_c": ((.13, .1, .03), (.2, .17, .06))}
 
-DEFAUT_SURFACE = dict(Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, SeuilEclats=0.69, Relief=1.0, Patine=0.0,
+DEFAUT_SURFACE = dict(Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, Echelle3=0.2, Macro3=0.0, SeuilEclats=0.69, Relief=1.0, Patine=0.0,
                       Variation=0.0, EchelleVariation=0.3, Rugosite=0.6, Metal=0.0, UseCol=0.0, UseTint=0.0, UseTint2=0.0, DecodeCol=0.0,
                       Couleur=(0.5, 0.5, 0.5), Emission=(0, 0, 0), Mouille=0.0, WorldUV=0.0)
 DEFAUT_PLAQUE = dict(Dur=0.0, WCoul=0.0, WPied=0.0, WSel=0.0, WGout=0.0, WTrace=0.0, WHuile=0.0, WBase=0.0, WTrait=0.0, WToit=0.0, WToitC=0.0, Mousse=0.0, Amax=1.0, Chute=0.6, UseCol=0.0,
@@ -984,7 +1028,7 @@ def etape_materiaux(man, corr_path, force=False):
     collection()
     vent_vegetal.tissus.collection_vent()                       # MPC_Vent doit exister avant les matériaux qui la lisent
     maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_SurfaceVent": maitre_surface(tb, tm, tn, "M_SurfaceVent", True),
-               "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(), "M_Plaque": maitre_plaque(),
+               "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(tb, tm, tn), "M_Plaque": maitre_plaque(),
                "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_EmissifVent": maitre_emissif("M_EmissifVent", True), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
     try:                                                         # poil et marche de la mule (mule.py) : MI_mulecoat reste une instance de M_Mule
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1013,6 +1057,10 @@ def etape_materiaux(man, corr_path, force=False):
                 textures["Pieces"] = tex["pieces"]["C"]
         elif nom == "paint":
             maitre, params = "M_BoisPeint", {}
+            if "wood_peeling_paint_weathered" in tex:
+                t = tex["wood_peeling_paint_weathered"]
+                textures.update(TexC=t["C"], TexR=t["R"], TexN=t["N"])
+                params.update(UseTex=1.0, Echelle=1.0 / SIZE["wood_peeling_paint_weathered"])
         elif nom == "mulecoat" and "M_Mule" in maitres:
             maitre, params = "M_Mule", {}
         elif nom in ("toile", "toilev") and "toiles" in tex:
@@ -1032,6 +1080,7 @@ def etape_materiaux(man, corr_path, force=False):
             maitre = "M_SurfaceVent" if base in vent_vegetal.VENT_ECORCES else "M_Surface"
             t = spec.pop("tex", None)
             t2 = spec.pop("tex2", None)
+            t3 = spec.pop("tex3", None)
             params = {**DEFAUT_SURFACE, **spec}
             if maitre == "M_SurfaceVent":
                 params.update(vent_vegetal.params(vent_vegetal.VENT_ECORCES, base))
@@ -1047,6 +1096,8 @@ def etape_materiaux(man, corr_path, force=False):
                 params["UseTex"] = 0.0
             if t2 and t2 in tex:
                 textures["TexC2"] = tex[t2]["C"]
+            if t3 and t3 in tex:
+                textures["TexC3"] = tex[t3]["C"]
         elif MOTIF_PERSONNAGE.match(nom):
             maitre, params = "M_Surface", {**DEFAUT_SURFACE, "Couleur": tuple(d.get("approx_color", (.5, .5, .5))), "Rugosite": d.get("approx_roughness", .6)}
         else:

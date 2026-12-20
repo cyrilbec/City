@@ -110,6 +110,9 @@ def etape_materiaux(man):
                 tex["TexR"] = mu.importe(TEXTURES / fich["R"], TEXD, f"T_Nap_{k}_R", FORCE, **mu.REGL_MASQUE)
             if "N" in fich:
                 tex["TexN"] = mu.importe(TEXTURES / fich["N"], TEXD, f"T_Nap_{k}_N", FORCE, **mu.REGL_NORMALE)
+            if k == "M_enduit" and (INT.ASSETS_TEX / "damaged_plaster" / "diff.jpg").exists():       # V8 : l'enduit cuit se répète tous les UV_NAP ; de grandes plaques d'enduit abîmé (3,4 m, autre période) cassent le motif
+                tex["TexC3"] = mu.importe(INT.ASSETS_TEX / "damaged_plaster" / "diff.jpg", TEXD, "T_Nap_damaged_plaster_C", FORCE, **mu.REGL_COULEUR)
+                params.update(Echelle3=1.0 / 3.4, Macro3=0.6)
         elif k in BAIS:
             genre, p = BAIS[k]
             maitre = {"surface": "M_Surface", "emissif": "M_Emissif", "cierge": "M_Cierge", "vitrine": "M_Vitrine"}[genre]

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 RACINE = Path(__file__).resolve().parents[2]
-NOMS = ("red_brick_03", "stone_pavers", "herringbone_brick", "concrete_pavement", "concrete_floor_worn_001", "painted_plaster_wall", "rough_plaster_brick_04")
+NOMS = ("red_brick_03", "stone_pavers", "herringbone_brick", "concrete_pavement", "concrete_floor_worn_001", "painted_plaster_wall", "rough_plaster_brick_04", "brick_wall_02", "large_grey_tiles")
 sortie = Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE / "out" / "vieux_carre" / "unreal" / "textures" / "hauteur"
 sortie.mkdir(parents=True, exist_ok=True)
 

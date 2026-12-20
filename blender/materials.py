@@ -118,8 +118,9 @@ def weather(n, col, strength=1.0):
     return n.mix(n.math("MULTIPLY", foot, .8 * strength), col, (.075, .07, .055))
 
 
-def painted_wood(n):
-    """Volets, portes, grilles : la teinte vient de chaque copie (`tint`) ; la peinture vieillit, le bois gris reparaît."""
+def painted_wood(n, tex=None):
+    """Volets, portes, grilles : la teinte vient de chaque copie (`tint`) ; la peinture vieillit, le bois gris reparaît.
+    `tex` (photo.Tex d'une peinture écaillée) : ses plaques mises à nu s'ajoutent aux plaques calculées, son bois et son relief remplacent ceux du calcul."""
     p = n.pos()
     obj = n.new("ShaderNodeTexCoord").outputs["Object"]
     rnd = n.sep(n.inst("rnd"), 0)
@@ -151,9 +152,21 @@ def painted_wood(n):
     need = n.math("ADD", n.math("ADD", n.math("MULTIPLY", edge, .5), n.math("MULTIPLY", foot, .35)), n.math("MULTIPLY", blot, .4))
     peel = n.math("MULTIPLY", n.ramp(n.math("ADD", need, n.math("MULTIPLY", fine, .4)), .55, .72), age)
     wood = n.mix(n.ramp(n.noise(n.scale(obj, (45, 45, 3)), 7, 4, .6), .3, .7), (.15, .13, .105), (.3, .27, .225))
+    nor = None
+    if tex is not None:
+        col = tex.color
+        bare = n.ramp(n.math("SUBTRACT", n.sep(col, 0), n.sep(col, 2)), .04, .16)          # plaques mises à nu de la photo : orange sur peinture sombre
+        peel = n.math("MULTIPLY", bare, n.math("MULTIPLY", age, age))      # seules les plaques nues de la photo écaillent (même règle dans Unreal)
+        wood = n.mix(.7, wood, n.mul(col, (.9, .9, .9)))
+        nor = tex.normal(.7)
     h = n.math("MULTIPLY", peel, -1.)
-    n.out(n.mix(peel, paint, wood), n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", 1., peel), n.math("ADD", .48, n.math("MULTIPLY", chalk, .2))), n.math("MULTIPLY", peel, .88)),
-          n.bump(n.math("ADD", h, n.math("MULTIPLY", n.noise(p, 22, 4), .08)), .5, .005))
+    bp = n.new("ShaderNodeBump")
+    n.set(bp.inputs["Height"], n.math("ADD", h, n.math("MULTIPLY", n.noise(p, 22, 4), .08)))
+    bp.inputs["Strength"].default_value = .5
+    bp.inputs["Distance"].default_value = .005
+    if nor is not None:
+        n.set(bp.inputs["Normal"], nor)
+    n.out(n.mix(peel, paint, wood), n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", 1., peel), n.math("ADD", .48, n.math("MULTIPLY", chalk, .2))), n.math("MULTIPLY", peel, .88)), bp.outputs[0])
 
 
 def toile(n, glow=0.):

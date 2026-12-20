@@ -237,6 +237,7 @@
  "cast": {
   "asset": "/Game/Ville/Materiaux/MI_cast.MI_cast",
   "indices": [
+   "coord_uv",
    "geometrie_position"
   ],
   "lit": [],
@@ -1882,6 +1883,7 @@
   "asset": "/Game/Ville/Materiaux/MI_paint.MI_paint",
   "indices": [
    "coord_object",
+   "coord_uv",
    "geometrie_normal",
    "geometrie_position"
   ],
