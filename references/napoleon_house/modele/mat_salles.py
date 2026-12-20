@@ -176,8 +176,8 @@ def enduit():
     ecaille = m.math("MAXIMUM", plaques, points)
     brique = m.math("MULTIPLY", plaques, m.carte(lg2, 0.55, 0.60, 0.0, 1.0), True)
     var = m.bruit(echelle=18.0, detail=3)
-    creme = m.mix(var, (0.46, 0.38, 0.26), (0.70, 0.60, 0.43))
-    fond = m.mix(m.bruit(echelle=11.0, detail=5), (0.14, 0.09, 0.06), (0.40, 0.29, 0.19))
+    creme = m.mix(var, (0.36, 0.32, 0.25), (0.58, 0.53, 0.43))
+    fond = m.mix(m.bruit(echelle=11.0, detail=5), (0.10, 0.07, 0.05), (0.30, 0.23, 0.16))
     nx = m.sep(m.noeud("ShaderNodeNewGeometry").outputs["Normal"])[0]
     bx = m.math("GREATER_THAN", m.math("ABSOLUTE", nx), 0.5)
     x, y, z = m.sep(m.coord())
@@ -197,9 +197,9 @@ def enduit():
     col = m.mix(ecaille, creme, fond)
     col = m.mix(brique, col, br.outputs["Color"])
     # salissures : taches larges et assombrissement vers le haut
-    tache = m.carte(m.bruit(echelle=0.9, detail=3), 0.4, 0.7, 0.0, 0.35)
+    tache = m.carte(m.bruit(echelle=0.9, detail=3), 0.35, 0.65, 0.0, 0.5)
     haut = m.carte(z, 3.0, 4.4, 0.0, 0.5)
-    col = m.mix(m.math("MAXIMUM", tache, haut), col, m.mix(0.7, col, (0.30, 0.20, 0.10), "MULTIPLY"))
+    col = m.mix(m.math("MAXIMUM", tache, haut), col, m.mix(0.7, col, (0.34, 0.27, 0.19), "MULTIPLY"))
     # marches irregulieres du sommet : seuil en z qui change tous les 0,45 m le long du mur
     marche = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
     m.lien(m.math("FLOOR", m.math("DIVIDE", m.math("ADD", x, y), 0.45)), marche.inputs["W"])
@@ -220,12 +220,12 @@ def _bois(nom, couleur, couleur2, echelle_veine, rug, vernis=0.0, bump=0.15):
     v2 = m.bruit(m.mapping(scale=(1, 1, 1)), echelle=7.0, detail=3)
     col = m.mix(m.math("ADD", m.math("MULTIPLY", v1, 0.8), m.math("MULTIPLY", v2, 0.2)), couleur, couleur2)
     nor = m.bosse(v1, bump, 0.004)
-    b = m.principled(col, rug, Normal=nor, Coat_Weight=vernis, Coat_Roughness=0.12)
+    b = m.principled(col, rug, Normal=nor, Coat_Weight=vernis, Coat_Roughness=0.06)
     return m.sortie(b.outputs["BSDF"])
 
 
 def acajou():
-    return _bois("M_acajou", (0.12, 0.022, 0.009), (0.34, 0.080, 0.030), (14, 14, 2.2), 0.38, 0.55)
+    return _bois("M_acajou", (0.060, 0.012, 0.008), (0.20, 0.042, 0.026), (14, 14, 2.2), 0.30, 1.0)
 
 
 def acajou_sombre():
@@ -270,10 +270,10 @@ def planches():
     m.lien(num, alea.inputs["W"])
     ton = alea.outputs["Value"]
     veine = m.bruit(m.mapping(scale=(18, 0.7, 4)), echelle=1.0, detail=6, rugosite=0.6)
-    col = m.mix(veine, (0.12, 0.05, 0.02), (0.34, 0.16, 0.065))
+    col = m.mix(veine, (0.07, 0.03, 0.013), (0.20, 0.095, 0.04))
     col = m.mix(m.carte(ton, 0.0, 1.0, 0.0, 0.45), col, (0.06, 0.03, 0.012), "MULTIPLY")
-    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=1.8, detail=6), 0.55, 0.62, 0.0, 0.5)
-    col = m.mix(peinture, col, (0.42, 0.33, 0.22))
+    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=1.8, detail=6), 0.57, 0.64, 0.0, 0.3)
+    col = m.mix(peinture, col, (0.22, 0.17, 0.11))
     col = m.mix(joint, col, (0.02, 0.01, 0.006))
     nor = m.bosse(m.math("SUBTRACT", veine, m.math("MULTIPLY", joint, 0.8)), 0.4, 0.004)
     b = m.principled(col, 0.62, Normal=nor)
@@ -289,9 +289,9 @@ def solive():
     alea = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
     m.lien(m.math("FLOOR", m.math("DIVIDE", y, 0.3)), alea.inputs["W"])
     ton = alea.outputs["Value"]
-    col = m.mix(m.math("ADD", m.math("MULTIPLY", v1, 0.7), m.math("MULTIPLY", ton, 0.4)), (0.016, 0.009, 0.006), (0.15, 0.075, 0.04))
-    usure = m.carte(m.bruit(m.mapping(scale=(0.6, 3, 3)), echelle=1.5, detail=5), 0.6, 0.66, 0.0, 0.6)
-    col = m.mix(usure, col, (0.40, 0.33, 0.22))
+    col = m.mix(m.math("ADD", m.math("MULTIPLY", v1, 0.7), m.math("MULTIPLY", ton, 0.4)), (0.010, 0.006, 0.004), (0.085, 0.042, 0.024))
+    usure = m.carte(m.bruit(m.mapping(scale=(0.6, 3, 3)), echelle=1.5, detail=5), 0.62, 0.68, 0.0, 0.3)
+    col = m.mix(usure, col, (0.22, 0.17, 0.11))
     nor = m.bosse(v1, 0.35, 0.004)
     b = m.principled(col, 0.7, Normal=nor)
     return m.sortie(b.outputs["BSDF"])

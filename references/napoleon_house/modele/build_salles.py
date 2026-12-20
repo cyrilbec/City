@@ -47,8 +47,8 @@ EVITER = []                      # positions (x, y) de camera a degager des figu
 HYPOTHESES = {
     "arcs_segments": 20,
     "epaisseur_cadre": 0.042,
-    "lanterne_w": 300.0, "lanterne_rgb": (1.0, 0.60, 0.27),
-    "applique_w": 80.0, "applique_rgb": (1.0, 0.54, 0.22),
+    "lanterne_w": 300.0, "lanterne_rgb": (1.0, 0.72, 0.46),
+    "applique_w": 80.0, "applique_rgb": (1.0, 0.62, 0.32),
     "ciel_rgb": (0.62, 0.74, 1.0), "ciel_force": 1.35,
     "soleil_force": 5.0, "soleil_rgb": (1.0, 0.80, 0.55), "soleil_elevation_deg": 36.0,
     "bouteilles_prob_ledge": 0.7,
@@ -1174,10 +1174,14 @@ def monde_et_lumiere(sc):
     # lampes de remplissage cachees (rebonds que la caméra ne voit pas) : sous plafond, orangees, grande taille pour adoucir les ombres
     for (x, y, w) in ((3.4, 3.0, 45.0), (3.4, 5.6, 35.0), (3.4, 10.0, 55.0), (3.4, 13.0, 55.0), (3.4, 17.8, 45.0), (3.4, 19.8, 30.0),
                       (1.0, 11.4, 30.0), (5.8, 11.4, 30.0)):
-        sc.lampe("remplissage", "POINT", (x, y, 3.95), w, (1.0, 0.58, 0.24), 0.35)
+        sc.lampe("remplissage", "POINT", (x, y, 3.95), w, (1.0, 0.90, 0.78), 0.35)
     # applique au-dessus de l'arc de la cloison d'entree : eclaire le dessus de la voute et le plafond
-    sc.lampe("au_dessus_arc", "POINT", (3.1, 7.2, 4.0), 110.0, (1.0, 0.52, 0.18), 0.12)
-    sc.lampe("au_dessus_arc_b", "POINT", (3.1, 8.8, 4.0), 60.0, (1.0, 0.52, 0.18), 0.12)
+    sc.lampe("au_dessus_arc", "POINT", (3.1, 7.2, 4.0), 30.0, (1.0, 0.55, 0.20), 0.12)
+    # applique jaune vif a l'angle haut de l'arc : sa lumiere frise l'intrados (griffonnages crème) et le jaunit
+    sc.objet("applique_arc", sc.meshes["applique"], (4.98, 6.99, 3.35), (0, 0, 0.0), 1.15)
+    sc.lampe("applique_arc", "POINT", (4.82, 6.80, 3.45), 220.0, (1.0, 0.70, 0.15), 0.05)
+    sc.lampe("intrados", "POINT", (4.4, 7.5, 3.55), 200.0, (1.0, 0.72, 0.16), 0.10)
+    sc.lampe("au_dessus_arc_b", "POINT", (3.1, 8.8, 4.0), 30.0, (1.0, 0.52, 0.18), 0.12)
 
 
 def construire(avec_figurants=False):

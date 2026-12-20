@@ -39,12 +39,12 @@ VUES = [
     dict(nom="x6_pilier", oeil=(4.0, 5.2, 1.5), cible=(5.8, 7.0, 1.6), focale=22.0, res=(1050, 1400), photo=None),
 ]
 
-REGLAGES = {"exposition": 0.9, "look": "None"}
+REGLAGES = {"exposition": 0.9, "look": "AgX - Medium High Contrast"}
 
 
 def lire_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False, "figurants": False}
+    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False, "figurants": False, "look": None}
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -56,6 +56,9 @@ def lire_args():
             i += 1
         elif k == "--expo":
             a["expo"] = float(argv[i + 1])
+            i += 1
+        elif k == "--look":
+            a["look"] = argv[i + 1]
             i += 1
         elif k == "--figurants":
             a["figurants"] = True
@@ -108,7 +111,7 @@ def regler_cycles(sc, args):
             continue
     sc.view_settings.exposure = args["expo"] if args["expo"] is not None else REGLAGES["exposition"]
     try:
-        sc.view_settings.look = REGLAGES["look"]
+        sc.view_settings.look = args["look"] or REGLAGES["look"]
     except TypeError:
         pass
 

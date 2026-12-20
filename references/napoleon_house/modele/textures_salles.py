@@ -185,7 +185,9 @@ def portrait(seed, w=224, h=280):
     oreilles = [(_ellipse(X, Y, cx + s * 0.157, cy + 0.02, 0.014, 0.03) < 1) & ~m for s in (-1, 1)]
     for o in oreilles:
         img[o] = peau * 0.55
-    img = flou(img.astype(np.float32), 1, 1)
+    img = flou(img.astype(np.float32), 1, 2)
+    touche = _fbm(rng, h, w, 48)[..., None]                       # coups de pinceau : modulation douce du ton
+    img = img * (0.88 + 0.24 * touche) * np.array([1.03, 0.99, 0.94])[None, None, :]
     img = _vieillir(rng, img, 0.7)
     if rng.random() < 0.3:        # passe-partout creme
         bd = int(0.09 * w)
