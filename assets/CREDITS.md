@@ -5,6 +5,7 @@
 | Textures, ciels, objets et plantes (`textures/`, `skies/`, `models/` ; le 20/12/2026, 20 textures de plus et les cartes de hauteur `disp.jpg` de toutes, 97 fichiers, 162 Mo, liste dans `tools/assets.py`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Passants et animations (`people/` : 40 adultes, 15 personnages en tenue de métier, 65 mouvements ; liste dans `tools/assets.py`) | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | MIT, mention du copyright Microsoft à conserver |
 | Cheval avec squelette (`models/cheval_ogarigged/riggedHorse.blend`, 20,2 Mo, téléchargé le 18/12/2026 ; base de la mule) : modèle de Lyndon Daniels, squelette ajouté par ChadM | [OpenGameArt, « Rigged Horse »](https://opengameart.org/content/rigged-horse) | CC0 |
+| Marbres scannés « White Marble » (`textures/megascans_white_marble/`, `white_marble_qkrl1kp0_4k.zip`, 13,6 Mo) et « Ziarat White Marble » (`textures/megascans_ziarat_white_marble/`, `ziarat_white_marble_tgzkdehv_8k.zip`, 39,3 Mo), téléchargés le 20/12/2026 par l'utilisateur avec son compte ; à ne pas redistribuer hors d'un projet Unreal | [Quixel Megascans sur Fab](https://www.fab.com/sellers/Quixel%20Megascans) | Fab, licence standard (gratuite) |
 | Statue d'Andrew Jackson (`statue/`) : numérisation NPG.85.8, d'après Clark Mills | [Smithsonian, National Portrait Gallery](https://3d.si.edu) | CC0 |
 
 Les visages des passants viennent de personnages de synthèse Rocketbox, aux traits modifiés par le générateur.
