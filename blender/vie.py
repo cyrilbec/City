@@ -92,7 +92,7 @@ def enrichir(vie, pts, ville):
             fx, fy = face(r)
             add("regarder", x + fx * t[1], y + fy * t[1], z if z < .5 else Z_TROTTOIR, r + math.pi, objet=t[0], module=k)
     # entrées : portes du rez-de-chaussée, le piéton sort ou entre à 0,7 m devant
-    for k in ("door", "arch_door"):
+    for k in [k for k in pts if k in ("door", "arch_door") or k.startswith("nap_porte")]:       # nap_porte : portes vitrées du Napoléon
         for x, y, z, r in pts.get(k, ()):
             if z < .6:
                 fx, fy = face(r)

@@ -29,7 +29,7 @@ class Occupied:
 
     def __init__(self, inst):
         self.grid = {}
-        for name, r in self.SOLID.items():
+        for name, r in [*self.SOLID.items(), *((k, 1.) for k in inst.pts if k.startswith("nap_porte"))]:      # nap_porte : portes vitrées du Napoléon
             for p in inst.pts.get(name, ()):
                 if p[2] < .6:
                     self.add(p[0], p[1], r)

@@ -15,9 +15,10 @@ Repères : `C` = façade sur la rue `facing`, s depuis l'angle ; `G` = façade s
 import math
 import random
 
+import modules
 import salissures
 from details import octagon
-from meshbuf import Frame, shade
+from meshbuf import ID, Frame, MeshBuf, shade
 from quotidien import Imp, wbox
 
 Z0 = .16
@@ -26,13 +27,18 @@ NOTCH = 2.2                                 # retrait de l'entrée d'angle
 AJAR = ("open", "open1", "open2", "open3", "open4", "open5", "open6", "open7", "open8", "open9")
 
 PAL = {
-    "patine": {"wall": "#dcc99f", "wall_g": "#c8ab74", "trim": "#e3d6b4", "frame": "#dccaa3", "frame_g": "#25332d", "shutter": "#1f7f77", "iron": "#27604f", "awning": "#324a3d",
-               "roof": "#4a4947", "cap": "#aab5aa", "cupola": "#d7c493", "cheek": "#c8b68f", "arch": "#8fa592", "yard": "#b9a98a",
-               "dose": 2.3, "closed": (.62, .82)},
-    "recent": {"wall": "#bdb4a3", "wall_g": "#a99f8a", "trim": "#cbc3b2", "frame": "#e9e6dc", "frame_g": "#2a2f2d", "shutter": "#6a837b", "iron": "#2a3030", "awning": "#4a4f4a",
+    # patine : crème et ocre de la photo (enduit jauni, par plaques plus claires), volets teal profond et passé, fonte vert bouteille
+    "patine": {"wall": "#ecdcbc", "wall1": "#e6d4b0", "wall_g": "#e2d2b0", "trim": "#eee0be", "frame": "#e3d0a6", "frame_g": "#1c2924", "shutter": "#1f4a47", "iron": "#1b4337",
+               "awning": "#2c4638", "door": "#1d3128",
+               "roof": "#4a4947", "cap": "#aab5aa", "cupola": "#dccb9a", "cheek": "#d3bf93", "arch": "#8fa592", "yard": "#b9a98a",
+               "dose": 1.7, "closed": (.62, .82)},
+    "recent": {"wall": "#bdb4a3", "wall1": "#bdb4a3", "wall_g": "#a99f8a", "trim": "#cbc3b2", "frame": "#e9e6dc", "frame_g": "#2a2f2d", "shutter": "#6a837b", "iron": "#2a3030", "awning": "#4a4f4a",
+               "door": "#2a3030",
                "roof": "#4a4947", "cap": "#c9cbc2", "cupola": "#cdac70", "cheek": "#b8a89a", "arch": "#8e9591", "yard": "#b9ad9a",
                "dose": .8, "closed": (.4, .65)},
 }
+OCRE = (.82, .68, .5)                       # assombrissement relatif (r, v, b) d'une tache d'enduit jauni
+CHAUD = {4: "#b08a5a", 1: "#c9b48c"}        # murs de la pièce derrière les vitrines : bois et enduit chauds
 
 
 def footprint(lm):
@@ -69,6 +75,51 @@ def punch(b, F, L, z0, z1, ops, mat, col, reveal=.14):
                [(0, 0), (1, 0), (1, 1), (0, 1)])
         x = e
     b.wall(F, x, L, z0, z1, mat, col)
+
+
+def vitrine(w, h, z0, kind, wall, porte=False):
+    """Baie vitrée du rez-de-chaussée : cadre sombre, petit bois, vitre de magasin et pièce éclairée derrière (bar : rayonnages de bouteilles,
+    plafonniers chauds). Sans enseigne ni texte. porte : deux vantaux, soubassement plein jusqu'à z0 (matériau `paint`, teinte de la copie)."""
+    R = modules.R
+    b = MeshBuf()
+    x0, x1, t = -w / 2, w / 2, .06
+    modules.surround(b, w, h, False)
+    modules.frame(b, x0, x1, 0, h, R - .12, R + .02, t, "trim")
+    for s in range(1000):                               # un tirage dont le mur de fond est de la couleur voulue (`interior` tire sa couleur en premier)
+        rng = random.Random(kind * 1000 + s)
+        if random.Random(kind * 1000 + s).choice(("#b08a5a", "#c9b48c", "#8c5a44", "#6f7f78", "#d8ccb4")) == wall:
+            break
+    if z0 > .3:
+        b.box(ID, x0 + t, x1 - t, R - .08, R - .03, 0, z0, "paint")
+        for a, c in ((x0 + t + .1, -.04), (.04, x1 - t - .1)):
+            modules.frame(b, a, c, .14, z0 - .1, R - .1, R - .08, .04, "paint")
+    b.wall(ID, x0 + t, x1 - t, z0, h - t, "shopglass", (1, 1, 1), R - .01)
+    modules.interior(b, x0 + t, x1 - t, h, 1.3, z0, rng, kind)
+    y1 = R + 1.3 - .012                                                          # lueur chaude du fond de la pièce, derrière les rayonnages (jour comme nuit)
+    for (za, zb), ca in (((z0, z0 + .55), (.2, .11, .04)), ((z0 + .55, h * .62), (.42, .25, .09)), ((h * .62, h + .1), (.3, .17, .06))):
+        b.face([(x0 - .3, y1, za), (x1 + .3, y1, za), (x1 + .3, y1, zb), (x0 - .3, y1, zb)], "neon", ca)
+    bar = lambda a, c, lo, hi: b.box(ID, a, c, R - .1, R - .03, lo, hi, "trim")
+    tr = h * .8
+    bar(x0 + t, x1 - t, tr - .03, tr + .03)                                     # traverse de l'imposte
+    cols = 2 if porte else 3
+    for k in range(1, cols):
+        x = x0 + w * k / cols
+        bar(x - .02, x + .02, z0, h - t)
+    rows = 3 if porte else 5
+    for k in range(1, rows):
+        z = z0 + (tr - z0) * k / rows
+        bar(x0 + t, x1 - t, z - .011, z + .011)
+    if porte:
+        b.frustum(Frame((.12, R - .12, z0 + .1)), 0, 0, .03, .03, 0, .06, 8, "gold")
+        b.box(ID, x0 - .1, x1 + .1, -.28, R, -.06, .03, "curb")
+    return b
+
+
+def lucarne():
+    """Lucarne cintrée du Napoléon : celle du Cabildo, mais vitrée en verre sombre (les combles ne sont pas des pièces éclairées)."""
+    b = modules.dormer_arch()
+    b.mats["leaded"] = b.mats.pop("pane")
+    return b
 
 
 class Napoleon:
@@ -108,6 +159,17 @@ class Napoleon:
                 ops.append((c, 1.15, .7, 2.8, key, 1., p["shutter"]))
         return ops
 
+    def module(self, key, make):
+        """Module propre au Napoléon, rangé avec les fenêtres du Builder (construit seulement s'il est posé)."""
+        if key not in self.bd.windows:
+            self.bd.windows[key] = make()
+            self.bd.windows_light[key] = make()
+        return key
+
+    def vitrine_key(self, w, h, z0, kind, porte=False):
+        wall = CHAUD[kind]
+        return self.module(f"{'nap_porte' if porte else 'win_nap_vitrine'}_{w:.2f}_{h:.2f}_{kind}", lambda: vitrine(w, h, z0, kind, wall, porte))
+
     def ground_ops(self, Lg, n, corner_at_end, door):
         p, r = self.pal, self.rng
         pitch = Lg / n
@@ -115,17 +177,16 @@ class Napoleon:
         for i in range(n):
             c = (i + .5) * pitch
             if i == door:
-                ops.append((c, 1.2, 0., 2.85, "door", (1., 1., 1.), p["shutter"]))
+                ops.append((c, 1.2, 0., 2.85, self.vitrine_key(1.2, 2.85, .95, 4, True), (1., 1., 1.), p["door"]))
             else:
-                key = self.bd.window_key("french", 1.3, 3.1, "none")
-                ops.append((c, 1.3, .06, 3.16, key, 1., p["shutter"]))
+                ops.append((c, 1.3, .06, 3.16, self.vitrine_key(1.3, 3.1, .12, (4, 4, 1)[i % 3]), 1., p["frame_g"]))
         return ops
 
     def stage(self, F, L, f, ops, upper):
         b, bd, p = self.b, self.bd, self.pal
         z0, z1 = LV[f], LV[f + 1]
-        wall = p["wall"] if upper else p["wall_g"]
-        bd.pierced(b, F, L, z0, z1, ops, "stucco", wall, p["frame"] if upper else p["frame_g"])
+        wall = (p["wall1"] if f == 1 else p["wall"]) if upper else p["wall_g"]
+        bd.pierced(b, F, L, z0, z1, ops, "stucco_clean" if upper else "stucco", wall, p["frame"] if upper else p["frame_g"])   # étages : enduit sans patine propre (la patine est dans les plaques)
         bd.dirt.facade(b, F, L, z0, z1, f, ops, "stucco", wall, "front", upper)
         if upper and bd.dirt.cur is not None and bd.dirt.cur[0] is F:
             c = bd.dirt.cur
@@ -133,21 +194,42 @@ class Napoleon:
         if upper:
             bd.q.windows(b, F, L, z0, f, ops, set(), self.look, self.imp, bd.dirt, True, True)
 
-    def marbrures(self, F, L, ops, z0, z1, f, wall):
-        """Grandes plaques sombres dans les trumeaux : marbrures de l'enduit."""
+    def patine(self, F, L, ops, z0, z1, f, wall):
+        """Patine de l'enduit : coulures fines sous le bandeau ou la corniche, taches ocre jaunies et voiles gris,
+        toutes lavées dans le sens vertical et à bords déchirés (matériau sal_coul), d'un contraste faible pour qu'on lise des nuances et non des plaques."""
         sb = salissures.buf(self.b)
-        r = random.Random(f"napo|marb|{F.o[0]:.1f}|{F.o[1]:.1f}|{f}")
-        xs = [0.] + [x for c, w, *_ in sorted(ops) for x in (c - w / 2 - .15, c + w / 2 + .15)] + [L]
+        r = random.Random(f"napo|patine|{F.o[0]:.1f}|{F.o[1]:.1f}|{f}")
+        xs = [0.] + [x for c, w, *_ in sorted(ops) for x in (c - w / 2 - .12, c + w / 2 + .12)] + [L]
+        H = z1 - z0
+        ground = f == 0
         for a, e in zip(xs[::2], xs[1::2]):
-            if e - a < .35:
+            span = e - a
+            if span < .3:
                 continue
-            for _ in range(r.choice((3, 4, 5))):
-                w = r.uniform(.6, min(2.3, e - a))
+            for _ in range(r.randint(5, 8) + int(span > 1.2)):                   # coulures fines : de la corniche, du bandeau ou d'un appui
+                w = r.uniform(.07, .42)
+                if span < w + .06:
+                    continue
+                s = r.uniform(a + w / 2 + .03, e - w / 2 - .03)
+                ln = r.uniform(.7, min(3.4, H - .3))
+                tint = r.choice((salissures.GRIS, salissures.GRIS, salissures.SUIE, salissures.SUIE, OCRE))
+                salissures.strip(sb, F, s, w, z1 - r.uniform(.02, .4), ln, "sal_coul", salissures.tone(wall, r.uniform(.4, .75), tint), r.uniform(.3, .8), r.uniform(-.2, .2),
+                                 off=.0038 + .0009 * r.random())
+            for _ in range(0 if ground else r.randint(4, 6)):                    # taches ocre larges et douces
+                w = r.uniform(.35, min(1.2, span))
                 s = r.uniform(a + w / 2, max(a + w / 2, e - w / 2))
-                ln = r.uniform(1., min(3.4, z1 - z0 - .5))
-                top = r.uniform(z0 + ln, z1 - .3)
-                tint = r.choice((salissures.GRIS, salissures.GRIS, salissures.SUIE))
-                salissures.strip(sb, F, s, w, top, ln, "sal_coul", salissures.tone(wall, r.uniform(.4, .7), tint), r.uniform(.3, .7), r.uniform(-.25, .25), off=.0042 + .0004 * r.random())
+                ln = r.uniform(1.1, min(3.2, H - .3))
+                top = r.uniform(z0 + ln, z1 - .15)
+                salissures.strip(sb, F, s, w, top, ln, "sal_coul", salissures.tone(wall, r.uniform(.3, .5), OCRE), r.uniform(.2, .55), r.uniform(-.3, .3),
+                                 off=.0038 + .0009 * r.random())
+            if not ground:
+                for _ in range(r.randint(1, 2)):                                 # larges voiles gris : poussière et humidité
+                    w = r.uniform(.6, min(1.3, span))
+                    s = r.uniform(a + w / 2, max(a + w / 2, e - w / 2))
+                    ln = r.uniform(1.4, min(3.4, H - .3))
+                    top = r.uniform(z0 + ln, z1 - .1)
+                    salissures.strip(sb, F, s, w, top, ln, "sal_coul", salissures.tone(wall, r.uniform(.28, .4), salissures.GRIS), r.uniform(.2, .45), r.uniform(-.25, .25),
+                                     off=.0038 + .0009 * r.random())
 
     def facades(self):
         """Les deux façades sur rue : rez-de-chaussée en retrait à l'angle, deux étages, bandeaux, corniche."""
@@ -168,9 +250,9 @@ class Napoleon:
                 off = NOTCH if not at_end else 0.
                 self.bd.dirt.cur[1][0] = [(c + off, w, LV[0] + lo, LV[0] + hi, key) for c, w, lo, hi, key, *_ in gops]
             self.stage(F, L, 2, ops2, True)
-            self.marbrures(F, L, ops1, LV[1], LV[2], 1, p["wall"])
-            self.marbrures(F, L, ops2, LV[2], LV[3], 2, p["wall"])
-            self.marbrures(Fg, Lg, gops, LV[0] + .5, LV[1] - .2, 0, p["wall_g"])
+            self.patine(F, L, ops1, LV[1], LV[2], 1, p["wall1"])
+            self.patine(F, L, ops2, LV[2], LV[3], 2, p["wall"])
+            self.patine(Fg, Lg, gops, LV[0] + .5, LV[1] - .2, 0, p["wall_g"])
             # bandeaux d'étage, corniche
             for z in (LV[1] - .22, LV[2] - .18):
                 b.box(F, -.02 if not at_end else 0, L + (.02 if at_end else 0), -.1, 0, z, z + .34, "trimc", p["trim"])
@@ -236,7 +318,7 @@ class Napoleon:
         C, N = self.C, NOTCH
         G = self.G
         # murs du retrait : en d = N (face à -d) et en s = N (face à -s), chacun percé d'une porte vitrée à deux vantaux
-        door = [(N / 2, 1.4, 0., 2.85, "door", (1.17, 1., 1.), p["shutter"])]
+        door = [(N / 2, 1.4, 0., 2.85, self.vitrine_key(1.2, 2.85, .95, 4, True), (1.17, 1., 1.), p["door"])]
         self.bd.pierced(b, C.at(0, N, 0), N, 0., LV[1], door, "stucco", p["wall"], p["frame"])
         self.bd.pierced(b, Frame(C.p(N, N, 0), G.u), N, 0., LV[1], door, "stucco", p["wall"], p["frame"])
         b.face([C.p(0, 0, LV[1] - .02), C.p(0, N, LV[1] - .02), C.p(N, N, LV[1] - .02), C.p(N, 0, LV[1] - .02)], "trimc", shade(p["trim"], .8))
@@ -332,10 +414,10 @@ class Napoleon:
         for i in (1, 2, 4, 5):
             c = centres(Db, 7, True)[6 - i][1]
             d = 1.1
-            inst.add("dormer_arch", G.p(c, d, z + (d + ov) * tan), G.angle, (1.12, 1.12, 1.12), p["cheek"], p["arch"])
+            inst.add(self.module("nap_lucarne", lucarne), G.p(c, d, z + (d + ov) * tan), G.angle, (1.12, 1.12, 1.12), p["cheek"], p["arch"])
         c = centres(W, 4, False)[3][1]
         d = 1.1
-        inst.add("dormer_arch", C.p(c, d, z + (d + ov) * tan), C.angle, (1.12, 1.12, 1.12), p["cheek"], p["arch"])
+        inst.add(self.module("nap_lucarne", lucarne), C.p(c, d, z + (d + ov) * tan), C.angle, (1.12, 1.12, 1.12), p["cheek"], p["arch"])
         self.cupola(z + rise, r0 + 1.1)
 
     def cupola(self, zb, d):
