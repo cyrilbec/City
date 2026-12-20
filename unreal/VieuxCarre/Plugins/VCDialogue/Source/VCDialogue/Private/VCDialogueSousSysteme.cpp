@@ -32,6 +32,7 @@
 #include "VCDialogueFil.h"
 #include "VCDialogueReglages.h"
 #include "VCDialogueTouches.h"
+#include "VCScene.h"
 #include "Widgets/SViewport.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCDialogue, Log, All);
@@ -188,6 +189,7 @@ void UVCDialogueSousSysteme::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	Dll = MakeShared<FVCDialogueDll>();
+	Scene = MakeShared<FVCScene>(this);
 	Ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UVCDialogueSousSysteme::Tick), 0.f);
 }
 
@@ -196,6 +198,7 @@ void UVCDialogueSousSysteme::Deinitialize()
 	FTSTicker::GetCoreTicker().RemoveTicker(Ticker);
 	LimiterImages(false);
 	bArretEnCours = true;
+	Scene.Reset();
 	if (Etat != EVCDialogueEtat::Libre)
 	{
 		Fermer();
@@ -301,6 +304,15 @@ bool UVCDialogueSousSysteme::Tick(float Dt)
 	Installer();
 	LimiterImages(EstOccupe());
 	const double T = Maintenant();
+	if (Scene.IsValid())
+	{
+		Scene->Tick(Dt);
+		// la scène a fini de ramener les passants : seulement alors leur chemin reprend
+		if (Etat == EVCDialogueEtat::Libre && !Scene->EstActive() && EtatsArret.Num() > 0)
+		{
+			RelacherInterlocuteur();
+		}
+	}
 	if (Etat == EVCDialogueEtat::Libre && T - TempsProche > 0.2)
 	{
 		TempsProche = T;
@@ -400,7 +412,7 @@ AActor* UVCDialogueSousSysteme::PersonneProche()
 
 bool UVCDialogueSousSysteme::Parler()
 {
-	if (Etat != EVCDialogueEtat::Libre)
+	if (Etat != EVCDialogueEtat::Libre || bClavierBloque)
 	{
 		return false;
 	}
@@ -435,10 +447,11 @@ FString UVCDialogueSousSysteme::DossierPartie() const
 
 bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& IdPersonnage)
 {
-	if (Etat != EVCDialogueEtat::Libre)
+	if (Etat != EVCDialogueEtat::Libre || (Scene.IsValid() && Scene->EstActive()))
 	{
 		return false;
 	}
+	bEssai = false;
 	const UVCDialogueReglages* R = GetDefault<UVCDialogueReglages>();
 	const FString Dossier = DossierPartie();
 	IFileManager::Get().MakeDirectory(*Dossier, true);
@@ -621,9 +634,17 @@ bool UVCDialogueSousSysteme::Saisie(const FString& Texte)
 {
 	const FString R = Texte.TrimStartAndEnd();
 	const bool bFin = R.Equals(TEXT("fin"), ESearchCase::IgnoreCase) || R.Equals(TEXT("/fin"), ESearchCase::IgnoreCase);
+	if (bClavierBloque)
+	{
+		return false;
+	}
 	if (!bFin && Etat != EVCDialogueEtat::Attente)
 	{
 		return false;
+	}
+	if (!bFin && Scene.IsValid() && Scene->EstActive() && !Scene->EstPrete())
+	{
+		return false;   // Camille n'est pas encore arrivée devant lui : la ligne reste dans le champ
 	}
 	Dire(R);
 	return true;
@@ -646,7 +667,38 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 		return;
 	}
 	DerniereReplique = R;
+	TextePartiel.Reset();
 	Etat = EVCDialogueEtat::Calcul;
+	if (Scene.IsValid())
+	{
+		Scene->SurRepliqueCamille(R);
+	}
+	if (bEssai)
+	{
+		FVCDialogueTour Tour;
+		if (ToursEssai.Num() > 0)
+		{
+			Tour = ToursEssai[0];
+			ToursEssai.RemoveAt(0);
+		}
+		else
+		{
+			Tour.Texte = TEXT("Hm. Si vous le dites.");
+			Tour.Emotion = TEXT("neutre");
+		}
+		Tour.Duree = DelaiEssai;
+		const int32 GenE = Generation;
+		TWeakObjectPtr<UVCDialogueSousSysteme> MoiE(this);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([MoiE, GenE, Tour](float)
+		{
+			if (UVCDialogueSousSysteme* S = MoiE.Get(); S && S->Generation == GenE && S->Etat == EVCDialogueEtat::Calcul)
+			{
+				S->AppliquerTour(Tour);
+			}
+			return false;
+		}), FMath::Max(DelaiEssai, 0.01f));
+		return;
+	}
 	const FString Sit = SituationJson();
 	const int32 Gen = Generation;
 	UE_LOG(LogVCDialogue, Log, TEXT("Camille : %s | situation %s"), *R, *Sit);
@@ -682,23 +734,86 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 			(*T)->TryGetNumberField(TEXT("confiance_apres"), Tour.ConfianceApres);
 			(*T)->TryGetBoolField(TEXT("fin"), Tour.bFin);
 			Tour.Duree = Dt;
-			S->DernierTour = Tour;
-			++S->NombreDeTours;
 			UE_LOG(LogVCDialogue, Log, TEXT("réponse en %.1f s (%s, %s, %s, confiance %d -> %d%s) : %s"), Dt, *Tour.Jugement, *Tour.Emotion, *Tour.Geste,
 				Tour.ConfianceAvant, Tour.ConfianceApres, Tour.bFin ? TEXT(", fin") : TEXT(""), *Tour.Texte);
-			if (Tour.bFin)
-			{
-				S->Etat = EVCDialogueEtat::Adieu;
-				S->TempsAdieu = Maintenant() + 6.0;
-			}
-			else
-			{
-				S->Etat = EVCDialogueEtat::Attente;
-			}
-			S->SurTour.Broadcast(Tour);
+			S->AppliquerTour(Tour);
 		});
 	});
 }
+
+void UVCDialogueSousSysteme::AppliquerTour(const FVCDialogueTour& Tour)
+{
+	TextePartiel.Reset();
+	DernierTour = Tour;
+	++NombreDeTours;
+	if (Tour.bFin)
+	{
+		Etat = EVCDialogueEtat::Adieu;
+		TempsAdieu = Maintenant() + 6.0;
+	}
+	else
+	{
+		Etat = EVCDialogueEtat::Attente;
+	}
+	if (Scene.IsValid())
+	{
+		Scene->SurTour(Tour);
+	}
+	SurTour.Broadcast(Tour);
+}
+
+void UVCDialogueSousSysteme::ReplicPartielle(const FString& Texte)
+{
+	if (Etat != EVCDialogueEtat::Calcul)
+	{
+		return;
+	}
+	TextePartiel = Texte;
+	if (Scene.IsValid())
+	{
+		Scene->SurTextePartiel(Texte);
+	}
+}
+
+// ------------------------------------------------------------------ essais sans moteur
+
+bool UVCDialogueSousSysteme::OuvrirEssai(AActor* Acteur)
+{
+	if (Etat != EVCDialogueEtat::Libre || !Acteur || (Scene.IsValid() && Scene->EstActive()))
+	{
+		return false;
+	}
+	bEssai = true;
+	++Generation;
+	Etat = EVCDialogueEtat::Attente;
+	NomAffiche = TEXT("Essai de mise en scène");
+	FicheJson.Reset();
+	DerniereReplique.Reset();
+	DernierTour = FVCDialogueTour();
+	NombreDeTours = 0;
+	DerniereErreur.Reset();
+	IdConversation = TEXT("essai");
+	Sauvegarde.Reset();
+	ArreterInterlocuteur(Acteur, Etiquette(Acteur, TEXT("vc_activite")));
+	ModeSaisie(true);
+	return true;
+}
+
+void UVCDialogueSousSysteme::ProgrammerTour(const FString& Texte, const FString& Emotion, const FString& Geste, bool bFin)
+{
+	FVCDialogueTour T;
+	T.Texte = Texte;
+	T.Emotion = Emotion;
+	T.Geste = Geste;
+	T.bFin = bFin;
+	ToursEssai.Add(T);
+}
+
+void UVCDialogueSousSysteme::ScenePlan(int32 Plan) { if (Scene.IsValid()) { Scene->ForcerPlan(Plan); } }
+void UVCDialogueSousSysteme::SceneGeste(const FString& Id) { if (Scene.IsValid()) { Scene->RejouerGeste(Id); } }
+void UVCDialogueSousSysteme::SceneExpression(const FString& Emotion, const FString& Geste) { if (Scene.IsValid()) { Scene->ForcerExpression(Emotion, Geste); } }
+FString UVCDialogueSousSysteme::SceneResume() const { return Scene.IsValid() ? Scene->Resume() : FString(); }
+bool UVCDialogueSousSysteme::SceneEstPrete() const { return Scene.IsValid() && Scene->EstPrete(); }
 
 // ------------------------------------------------------------------ fermeture
 
@@ -710,7 +825,14 @@ void UVCDialogueSousSysteme::Fermer()
 	}
 	Etat = EVCDialogueEtat::Libre;
 	++Generation;
-	RelacherInterlocuteur();
+	if (Scene.IsValid() && Scene->EstActive() && !bArretEnCours)
+	{
+		Scene->Fermer(true);   // les passants sont relâchés quand la scène a fini (Tick)
+	}
+	else
+	{
+		RelacherInterlocuteur();
+	}
 	ModeSaisie(false);
 	Message.Reset();
 	TWeakObjectPtr<UVCDialogueSousSysteme> Moi(this);
@@ -769,7 +891,6 @@ void UVCDialogueSousSysteme::ArreterInterlocuteur(AActor* A, const FString& Acti
 			}
 		}
 	}
-	const APawn* P = Promeneur();
 	for (AActor* B : Groupe)
 	{
 		FArret St;
@@ -800,35 +921,19 @@ void UVCDialogueSousSysteme::ArreterInterlocuteur(AActor* A, const FString& Acti
 				En->SetPropertyValue_InContainer(B, false);
 			}
 		}
-		// se tourner vers Camille : debout seulement (pas assis, ni le musicien qui joue)
-		const bool bDebout = Activite.IsEmpty() || Activite == TEXT("marche") || Activite == TEXT("attente") || Activite == TEXT("discussion") || Activite == TEXT("regarder");
-		if (B == A && P && bDebout)
+		// le pivot n'est plus instantané : la scène (VCScene) tourne la tête, puis le corps par petits pas ;
+		// un acteur sans chemin retrouve son cap d'origine au relâchement
+		if (!bMarcheur)
 		{
-			const FVector Q = PositionDe(B);
-			const FVector Dv = P->GetActorLocation() - Q;
-			const float Lacet = FMath::RadiansToDegrees(FMath::Atan2(Dv.Y, Dv.X));
-			if (bMarcheur)
-			{
-				if (USceneComponent* Corps = Composant(B, TEXT("Corps")))
-				{
-					Corps->SetWorldRotation(FRotator(0.f, Lacet, 0.f));   // le maillage regarde +X du Corps ; le Tick le replacera au départ
-					St.bTourne = true;
-				}
-			}
-			else
-			{
-				St.Rotation = B->GetActorRotation();
-				B->SetActorRotation(FRotator(0.f, Lacet, 0.f));
-				St.bActeurTourne = true;
-			}
+			St.Rotation = B->GetActorRotation();
+			St.bActeurTourne = true;
 		}
 		EtatsArret.Add(St);
 	}
-	// Camille se tourne vers lui
-	if (APawn* Pm = Promeneur())
+	// Camille s'approche et se tourne vers lui, les passants se tournent vers elle : mise en scène (VCScene)
+	if (Scene.IsValid())
 	{
-		const FVector Dv = PositionDe(A) - Pm->GetActorLocation();
-		Pm->SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Dv.Y, Dv.X)), 0.f));
+		Scene->Ouvrir(A, Groupe, Activite);
 	}
 }
 
@@ -1071,7 +1176,7 @@ FString UVCDialogueSousSysteme::TexteAffiche() const
 	{
 	case EVCDialogueEtat::Chargement: return Points;
 	case EVCDialogueEtat::Ouverture: return Points;
-	case EVCDialogueEtat::Calcul: return Points;
+	case EVCDialogueEtat::Calcul: return TextePartiel.IsEmpty() ? Points : TextePartiel + TEXT(" ▌");
 	default: break;
 	}
 	if (NombreDeTours == 0)

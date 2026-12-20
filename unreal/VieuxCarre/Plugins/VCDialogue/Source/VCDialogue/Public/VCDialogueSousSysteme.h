@@ -14,6 +14,7 @@ class FVCDialogueDll;
 class FVCDialogueFil;
 class SVCDialogueFenetre;
 class AVCDialogueTouches;
+class FVCScene;
 
 /** Une réponse du personnage (champ `tour` de vc_dialogue_dire). */
 USTRUCT(BlueprintType)
@@ -130,6 +131,35 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
 	void SimulerFrappe(const FString& Texte);
 
+	/** Réplique partielle (texte du personnage au fil de l'écriture) : à appeler depuis le fil du jeu pendant le calcul, quand le moteur
+	 *  Rust exposera une fonction de réplique partielle (voir Dire : le rappel du fil de travail renvoie ici par AsyncTask). Facultatif :
+	 *  sans appel, « … » reste affiché jusqu'à la réponse complète. Le personnage cesse alors de « réfléchir » et se met à parler. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void ReplicPartielle(const FString& Texte);
+
+	/** Essais automatiques : ignore E et la ligne de saisie du clavier réel (une frappe égarée ne doit pas ouvrir une vraie conversation pendant un essai scripté). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void BloquerClavier(bool bBloquer) { bClavierBloque = bBloquer; }
+
+	/** Essais : ouvre une conversation SANS moteur (ni modèle) avec cet acteur ; les réponses sont celles de ProgrammerTour, après DelaiEssai secondes. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	bool OuvrirEssai(AActor* Acteur);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void ProgrammerTour(const FString& Texte, const FString& Emotion, const FString& Geste, bool bFin);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void ReglerDelaiEssai(float Secondes) { DelaiEssai = Secondes; }
+	/** Essais : plan imposé de la caméra (0 champ, 1 contrechamp, -1 automatique). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void ScenePlan(int32 Plan);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void SceneGeste(const FString& Id);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void SceneExpression(const FString& Emotion, const FString& Geste);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	FString SceneResume() const;
+	UFUNCTION(BlueprintPure, Category = "Dialogue|Essais")
+	bool SceneEstPrete() const;
+
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurOuverture SurOuverture;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurTour SurTour;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurFermeture SurFermeture;
@@ -149,6 +179,8 @@ private:
 	bool OuvrirConversation(AActor* Acteur, const FString& IdPersonnage);
 	void Erreur(const FString& Message);
 	void ArreterInterlocuteur(AActor* Acteur, const FString& Activite);
+	/** Traite une réponse (moteur ou essai) : état, scène, diffusion. */
+	void AppliquerTour(const FVCDialogueTour& Tour);
 	void RelacherInterlocuteur();
 	void ModeSaisie(bool bActif);
 	APawn* Promeneur() const;
@@ -183,6 +215,7 @@ private:
 	float DureeChargement = 0.f;
 	FString NomAffiche, FicheJson, DerniereReplique, DerniereErreur, Sauvegarde, IdConversation, MemoireFermeture;
 	FVCDialogueTour DernierTour;
+	FString TextePartiel;
 	int32 NombreDeTours = 0;
 	int32 NombreDeFermetures = 0;
 	int32 Generation = 0;
@@ -193,6 +226,11 @@ private:
 	int32 JourDeJeuForce = 0;
 	TArray<FString> Indices_;
 
+	TSharedPtr<FVCScene> Scene;
+	bool bClavierBloque = false;
+	bool bEssai = false;
+	float DelaiEssai = 4.f;
+	TArray<FVCDialogueTour> ToursEssai;
 	TWeakObjectPtr<AActor> Interlocuteur;
 	struct FArret { TWeakObjectPtr<AActor> Acteur; bool bTick = true; bool bTourne = false; bool bActeurTourne = false; FRotator Rotation; };
 	TArray<FArret> EtatsArret;
