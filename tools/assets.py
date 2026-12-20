@@ -18,7 +18,10 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 HOSTS = ("https://dl.polyhaven.org/", "https://3d-api.si.edu/content/document/", "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/")
 TEXTURES = """painted_plaster_wall peeling_painted_wall rough_plaster_brick_04 red_brick_03 factory_brick asphalt_02
 aerial_asphalt_01 concrete_pavement stone_pavers herringbone_brick concrete_floor_worn_001 roof_slates_03
-white_planks_clean weathered_planks jolcham_oak_bark_01 palm_tree_bark leafy_grass""".split()
+white_planks_clean weathered_planks jolcham_oak_bark_01 palm_tree_bark leafy_grass
+dark_wood lacquered_cherry_wood checkered_pavement_tiles floor_tiles_02 beige_wall_001 damaged_plaster worn_plaster_wall
+concrete_wall_003 white_stucco brick_wall_09 brick_wall_02 large_red_bricks cobblestone_floor_08 large_grey_tiles
+patterned_slate_tiles distressed_painted_planks wood_peeling_paint_weathered green_metal_rust metal_plate_02 grey_roof_tiles_02""".split()
 MODELS = """jacaranda_tree tree_small_02 fern_02 potted_plant_01 potted_plant_02 metal_trash_can trashbag fire_hydrant
 water_manhole_cover outdoor_table_chair_set_01 standing_chalkboard_01 utility_box_01 covered_car grass_medium_01 island_tree_01 shrub_01 shrub_04 periwinkle_plant weed_plant_02 flower_heliophila anthurium_botany_01
 calathea_orbifolia_01 utility_box_02 security_camera_01 modular_metal_gutter exterior_aircon_unit planter_box_01 planter_pot_clay
@@ -78,7 +81,7 @@ def wanted():
         infos = list(ex.map(lambda k: api(k[1]), names))
     for (cat, n), d in zip(names, infos):
         if cat == "textures":
-            for key, short in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough")):
+            for key, short in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp")):
                 yield cat, n, f"{cat}/{n}/{short}.jpg", d[key]["2k"]["jpg"]
         elif cat == "models":
             g = d["gltf"]["1k"]["gltf"]
