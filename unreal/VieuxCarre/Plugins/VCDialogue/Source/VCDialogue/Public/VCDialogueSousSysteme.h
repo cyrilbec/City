@@ -42,6 +42,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurOuverture, const FStri
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurTour, const FVCDialogueTour&, Tour);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurFermeture, const FString&, MemoireJson);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurErreur, const FString&, Message);
+/** Gain (0..1) que le son d'ambiance doit prendre pendant la conversation (1 : normal). Aucun système sonore n'existe encore (chantier S1) : à lier à son SoundMix. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurAmbiance, float, Gain);
 
 UENUM(BlueprintType)
 enum class EVCDialogueEtat : uint8
@@ -156,6 +158,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
 	void SceneExpression(const FString& Emotion, const FString& Geste);
 	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void SceneEssaiOs(int32 Role, float Lacet, float Tangage, float Roulis);
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
 	FString SceneResume() const;
 	UFUNCTION(BlueprintPure, Category = "Dialogue|Essais")
 	bool SceneEstPrete() const;
@@ -164,6 +168,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurTour SurTour;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurFermeture SurFermeture;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurErreur SurErreur;
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurAmbiance SurAmbiance;
+	/** Pour la scène : baisse (ou rend) l'ambiance. */
+	void DiffuserAmbiance(float Gain) { SurAmbiance.Broadcast(Gain); }
 
 	/** Pour l'interface. */
 	bool AfficherInvite() const;

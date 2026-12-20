@@ -812,6 +812,7 @@ void UVCDialogueSousSysteme::ProgrammerTour(const FString& Texte, const FString&
 void UVCDialogueSousSysteme::ScenePlan(int32 Plan) { if (Scene.IsValid()) { Scene->ForcerPlan(Plan); } }
 void UVCDialogueSousSysteme::SceneGeste(const FString& Id) { if (Scene.IsValid()) { Scene->RejouerGeste(Id); } }
 void UVCDialogueSousSysteme::SceneExpression(const FString& Emotion, const FString& Geste) { if (Scene.IsValid()) { Scene->ForcerExpression(Emotion, Geste); } }
+void UVCDialogueSousSysteme::SceneEssaiOs(int32 Role, float Lacet, float Tangage, float Roulis) { if (Scene.IsValid()) { Scene->EssaiOs(Role, Lacet, Tangage, Roulis); } }
 FString UVCDialogueSousSysteme::SceneResume() const { return Scene.IsValid() ? Scene->Resume() : FString(); }
 bool UVCDialogueSousSysteme::SceneEstPrete() const { return Scene.IsValid() && Scene->EstPrete(); }
 

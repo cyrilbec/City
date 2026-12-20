@@ -44,6 +44,8 @@ public:
 	/** Essais : impose un plan (0 = champ sur l'interlocuteur, 1 = contrechamp sur Camille, 2 = plan large). */
 	void ForcerPlan(int32 Plan);
 	void RejouerGeste(const FString& Id);
+	/** Essais : rotation constante d'un rôle de l'interlocuteur (axes du squelette). */
+	void EssaiOs(int32 Role, float Lacet, float Tangage, float Roulis);
 	void ForcerExpression(const FString& Emotion, const FString& Geste);
 
 private:
@@ -151,7 +153,9 @@ private:
 	bool bCameraInit = false;
 	float DerivePhase = 0.f;
 	float DureePlan = 0.f;
-	bool bPlanForce = false, bPlanLarge = false;
+	bool bPlanForce = false;
+	int32 PlanLarge = 0;   // 2 ou 3 : plan large imposé (essais)
+	int32 AltChoix = 0;    // 0 : plan direct ; 1, 2, 3 : variante choisie contre un obstacle (collant)
 	int32 SensOrbite = 0;
 	TMap<FString, TStrongObjectPtr<UAnimSequence>> CacheClips;
 	TMap<FString, TMap<FName, float>> Expressions;   // happy, sad, anger, fear, surprise

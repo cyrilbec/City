@@ -293,11 +293,11 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 		for (int32 s = 0; s < 2; ++s)
 		{
 			const bool bD = s == 1;
-			const float Sg = bD ? 1.f : -1.f;   // + : adduction pour le bras droit, - pour le gauche
-			Ajoute(bD ? EVCRole::BrasD : EVCRole::BrasG, 0.f, 30.f, Sg * 14.f, W);
-			Ajoute(bD ? EVCRole::AvBrasD : EVCRole::AvBrasG, Sg * 46.f, 112.f, 0.f, W);
-			Ajoute(bD ? EVCRole::MainD : EVCRole::MainG, Sg * 10.f, 0.f, 0.f, W);
-			Ajoute(bD ? EVCRole::EpauleD : EVCRole::EpauleG, 0.f, 0.f, Sg * -3.f, W);
+			// le personnage regarde +Y, sa droite est -X : roulis + écarte le bras droit (rapproche le gauche du corps), lacet + tourne vers sa droite
+			const float Sg = bD ? 1.f : -1.f;
+			Ajoute(bD ? EVCRole::BrasD : EVCRole::BrasG, 0.f, 14.f, -Sg * 14.f, W);
+			Ajoute(bD ? EVCRole::AvBrasD : EVCRole::AvBrasG, -Sg * 56.f, 86.f, 0.f, W);
+			Ajoute(bD ? EVCRole::MainD : EVCRole::MainG, -Sg * 8.f, 0.f, 0.f, W);
 		}
 		Ajoute(EVCRole::Torse3, 0.f, 2.f, 0.f, W);
 		break;
@@ -305,7 +305,7 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 	case EVCGeste::MontreDuDoigt:
 	{
 		const float W = Env(T, D, 0.45f, 0.5f) * I;
-		Ajoute(EVCRole::BrasD, 6.f, 78.f, -8.f, W);
+		Ajoute(EVCRole::BrasD, 0.f, 78.f, 4.f, W);
 		Ajoute(EVCRole::AvBrasD, 0.f, 8.f, 0.f, W);
 		Ajoute(EVCRole::MainD, 0.f, 0.f, 0.f, W);
 		Ajoute(EVCRole::Torse3, 5.f, 0.f, 0.f, W);
@@ -319,13 +319,13 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 		const float Exp = FMath::SmoothStep(0.28f, 0.45f, U) * (1.f - FMath::SmoothStep(0.65f, 1.f, U));
 		Ajoute(EVCRole::Torse2, 0.f, 3.5f, 0.f, Insp * I);
 		Ajoute(EVCRole::Torse3, 0.f, 3.f, 0.f, Insp * I);
-		Ajoute(EVCRole::EpauleG, 0.f, 0.f, 5.f, Insp * I);
-		Ajoute(EVCRole::EpauleD, 0.f, 0.f, -5.f, Insp * I);
+		Ajoute(EVCRole::EpauleG, 0.f, 0.f, -5.f, Insp * I);
+		Ajoute(EVCRole::EpauleD, 0.f, 0.f, 5.f, Insp * I);
 		Ajoute(EVCRole::Tete, 0.f, 4.f, 0.f, Insp * I);
 		Ajoute(EVCRole::Torse2, 0.f, -4.5f, 0.f, Exp * I);
 		Ajoute(EVCRole::Torse3, 0.f, -3.5f, 0.f, Exp * I);
-		Ajoute(EVCRole::EpauleG, 0.f, 0.f, -4.f, Exp * I);
-		Ajoute(EVCRole::EpauleD, 0.f, 0.f, 4.f, Exp * I);
+		Ajoute(EVCRole::EpauleG, 0.f, 0.f, 4.f, Exp * I);
+		Ajoute(EVCRole::EpauleD, 0.f, 0.f, -4.f, Exp * I);
 		Ajoute(EVCRole::Tete, 0.f, -11.f, 0.f, Exp * I);
 		Ajoute(EVCRole::Cou, 0.f, -4.f, 0.f, Exp * I);
 		break;
@@ -343,15 +343,15 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 		Ajoute(EVCRole::Tete, 0.f, 5.f + P * 2.5f, -4.f, E);
 		Ajoute(EVCRole::Torse2, 0.f, P * 1.8f, 0.f, E);
 		Ajoute(EVCRole::Torse3, 0.f, P * 2.2f - 2.f, 0.f, E);
-		Ajoute(EVCRole::EpauleG, 0.f, 0.f, P * 2.f + 2.f, E);
-		Ajoute(EVCRole::EpauleD, 0.f, 0.f, -P * 2.f - 2.f, E);
+		Ajoute(EVCRole::EpauleG, 0.f, 0.f, -P * 2.f - 2.f, E);
+		Ajoute(EVCRole::EpauleD, 0.f, 0.f, P * 2.f + 2.f, E);
 		break;
 	}
 	case EVCGeste::AgiteLesClefs:
 	{
 		const float W = Env(T, D, 0.4f, 0.45f) * I;
 		const float P = FMath::Sin(Tw * T * 5.5f);
-		Ajoute(EVCRole::BrasD, 0.f, 24.f, -6.f, W);
+		Ajoute(EVCRole::BrasD, 0.f, 24.f, 6.f, W);
 		Ajoute(EVCRole::AvBrasD, 0.f, 88.f, 0.f, W);
 		Ajoute(EVCRole::MainD, 0.f, P * 9.f, P * 16.f, W);
 		break;
@@ -359,14 +359,14 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 	case EVCGeste::HausseLesEpaules:
 	{
 		const float W = Env(T, D, 0.3f, 0.55f) * I;
-		Ajoute(EVCRole::EpauleG, 0.f, 0.f, 15.f, W);
-		Ajoute(EVCRole::EpauleD, 0.f, 0.f, -15.f, W);
-		Ajoute(EVCRole::BrasG, 0.f, 6.f, 12.f, W);
-		Ajoute(EVCRole::BrasD, 0.f, 6.f, -12.f, W);
-		Ajoute(EVCRole::AvBrasG, 0.f, 52.f, 0.f, W);
-		Ajoute(EVCRole::AvBrasD, 0.f, 52.f, 0.f, W);
-		Ajoute(EVCRole::MainG, 0.f, 0.f, 24.f, W);
-		Ajoute(EVCRole::MainD, 0.f, 0.f, -24.f, W);
+		Ajoute(EVCRole::EpauleG, 0.f, 0.f, -6.f, W);
+		Ajoute(EVCRole::EpauleD, 0.f, 0.f, 6.f, W);
+		Ajoute(EVCRole::BrasG, 0.f, 8.f, -3.f, W);
+		Ajoute(EVCRole::BrasD, 0.f, 8.f, 3.f, W);
+		Ajoute(EVCRole::AvBrasG, 0.f, 78.f, 0.f, W);
+		Ajoute(EVCRole::AvBrasD, 0.f, 78.f, 0.f, W);
+		Ajoute(EVCRole::MainG, 0.f, 0.f, -24.f, W);
+		Ajoute(EVCRole::MainD, 0.f, 0.f, 24.f, W);
 		Ajoute(EVCRole::Tete, 0.f, -3.f, 6.f, W);
 		Ajoute(EVCRole::Cou, 0.f, 0.f, 3.f, W);
 		break;
@@ -377,10 +377,10 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 		struct FCle { float U; float BrasP, BrasR, BrasL, AvP, AvL, MainP; };
 		static const FCle Cles[] = {
 			{0.00f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f},
-			{0.15f, 80.f, -4.f, 6.f, 112.f, 4.f, 0.f},     // front
-			{0.38f, 38.f, 4.f, 2.f, 104.f, 14.f, 0.f},     // poitrine
-			{0.58f, 52.f, 6.f, 18.f, 98.f, 40.f, 0.f},     // épaule gauche
-			{0.78f, 50.f, -16.f, 0.f, 98.f, 8.f, 0.f},     // épaule droite
+			{0.15f, 80.f, 4.f, -6.f, 112.f, -4.f, 0.f},     // front
+			{0.38f, 38.f, -4.f, -2.f, 104.f, -14.f, 0.f},   // poitrine
+			{0.58f, 52.f, -6.f, -18.f, 98.f, -40.f, 0.f},   // épaule gauche
+			{0.78f, 50.f, 16.f, 0.f, 98.f, -8.f, 0.f},      // épaule droite
 			{1.00f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f},
 		};
 		const float U = FMath::Clamp(T / D, 0.f, 1.f);
@@ -409,8 +409,9 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 	{
 		const float W = Env(T, D, 0.4f, 0.5f) * I;
 		const float P = FMath::Sin(Tw * T * 2.8f);
-		Ajoute(EVCRole::BrasD, 0.f, 8.f, -62.f, W);
-		Ajoute(EVCRole::AvBrasD, 0.f, 62.f, 0.f, W);
+		// main levée à hauteur d'épaule, coude légèrement écarté (le bras tendu de côté traversait Camille)
+		Ajoute(EVCRole::BrasD, 0.f, 20.f, 24.f, W);
+		Ajoute(EVCRole::AvBrasD, 0.f, 100.f, 0.f, W);
 		Ajoute(EVCRole::MainD, 0.f, 0.f, P * 22.f, W);
 		Ajoute(EVCRole::Tete, 0.f, 3.f, -2.f, W);
 		break;
@@ -433,8 +434,8 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 		// un battement de la main droite : l'avant-bras monte un peu et la main balaie
 		const float W = Env(T, D, 0.3f, 0.45f) * I;
 		const float P = FMath::Sin(Tw * T / 0.9f);
-		Ajoute(EVCRole::BrasD, 4.f, 9.f + P * 3.f, -8.f, W);
-		Ajoute(EVCRole::AvBrasD, 6.f + P * 7.f, 32.f + P * 8.f, 0.f, W);
+		Ajoute(EVCRole::BrasD, 0.f, 9.f + P * 3.f, 8.f, W);
+		Ajoute(EVCRole::AvBrasD, -(6.f + P * 7.f), 32.f + P * 8.f, 0.f, W);
 		Ajoute(EVCRole::MainD, 0.f, P * 6.f, P * 10.f, W);
 		Ajoute(EVCRole::Tete, 0.f, -FMath::Max(-P, 0.f) * 3.f, 0.f, W);
 		break;
@@ -460,6 +461,10 @@ void FVCSuperposition::Calculer(float Dt)
 	SourireCible = 0.f;
 	SourcilBasCible = 0.f;
 
+	for (int32 i = 0; i < NR; ++i)
+	{
+		Cible[i] += Essai[i];
+	}
 	// respiration
 	const float Resp = FMath::Sin(Temps * 2.f * PI * 0.27f);
 	Ajoute(EVCRole::Torse2, 0.f, Resp * 0.45f, 0.f);
@@ -696,8 +701,8 @@ void FVCSuperposition::SurOsFinalises()
 			}
 		};
 		const float S = Sourire;
-		Dep(OsCoinBoucheG, FVector(-0.55f, -0.15f, 0.5f) * S);
-		Dep(OsCoinBoucheD, FVector(0.55f, -0.15f, 0.5f) * S);
+		Dep(OsCoinBoucheG, FVector(0.55f, -0.15f, 0.5f) * S);
+		Dep(OsCoinBoucheD, FVector(-0.55f, -0.15f, 0.5f) * S);
 		const float B = SourcilBas;
 		Dep(OsSourcilIntG, FVector(0.f, 0.f, -0.45f) * B);
 		Dep(OsSourcilIntD, FVector(0.f, 0.f, -0.45f) * B);
@@ -771,10 +776,11 @@ void FVCSuperposition::SurCorpsFinalise()
 	const float Lp = FMath::Clamp(OeilTangage, -Emax, Emax) / Emax;
 	if (Pw > 0.01f)
 	{
-		Max(TEXT("CTRL_expressions_eyeLookLeftL"), FMath::Max(Ly, 0.f));
-		Max(TEXT("CTRL_expressions_eyeLookLeftR"), FMath::Max(Ly, 0.f));
-		Max(TEXT("CTRL_expressions_eyeLookRightL"), FMath::Max(-Ly, 0.f));
-		Max(TEXT("CTRL_expressions_eyeLookRightR"), FMath::Max(-Ly, 0.f));
+		// lacet + : vers la droite du personnage (-X)
+		Max(TEXT("CTRL_expressions_eyeLookRightL"), FMath::Max(Ly, 0.f));
+		Max(TEXT("CTRL_expressions_eyeLookRightR"), FMath::Max(Ly, 0.f));
+		Max(TEXT("CTRL_expressions_eyeLookLeftL"), FMath::Max(-Ly, 0.f));
+		Max(TEXT("CTRL_expressions_eyeLookLeftR"), FMath::Max(-Ly, 0.f));
 		Max(TEXT("CTRL_expressions_eyeLookUpL"), FMath::Max(Lp, 0.f));
 		Max(TEXT("CTRL_expressions_eyeLookUpR"), FMath::Max(Lp, 0.f));
 		Max(TEXT("CTRL_expressions_eyeLookDownL"), FMath::Max(-Lp, 0.f));

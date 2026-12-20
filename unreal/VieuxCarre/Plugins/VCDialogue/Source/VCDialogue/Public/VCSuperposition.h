@@ -1,6 +1,6 @@
 // Surcouche d'animation « corps vivant » (voir docs/UNREAL.md, « Mise en scène des conversations »).
 // Elle ne remplace aucune animation : après chaque évaluation de squelette (OnBoneTransformsFinalized), elle ajoute des rotations
-// aux os de la pose finale, dans le repère du composant (le personnage regarde +Y, sa droite est +X, le haut +Z) :
+// aux os de la pose finale, dans le repère du composant (le personnage regarde +Y, sa droite est -X, le haut +Z ; lacet + : vers sa droite ; tangage + : vers le haut ou l'avant ; roulis + : le bras droit s'écarte, la tête penche à gauche) :
 //  - regard : les yeux, puis la tête, le cou et le buste suivent un point du monde, avec de petits décrochages et des clignements ;
 //  - gestes : hochement, haussement d'épaules, bras croisés, salut... joués en procédural sur des os nommés par rôle (squelette
 //    UE5/MetaHuman ou Rocketbox des passants) ; pas de clip nécessaire ;
@@ -59,6 +59,8 @@ public:
 	void FixerParle(bool b) { bParle = b; }
 	void FixerEcoute(bool b) { bEcoute = b; }
 	void FixerGain(float G) { Gain = G; }
+	/** Essais : rotation constante (lacet, tangage, roulis en degrés) ajoutée à un rôle, pour vérifier les axes d'un squelette. */
+	void FixerEssai(EVCRole R, const FVector& Degres) { Essai[int32(R)] = Degres; }
 	/** Lance un geste (plusieurs peuvent se superposer). Duree <= 0 : durée par défaut. */
 	void Geste(EVCGeste G, float Intensite = 1.f, float Duree = 0.f);
 	void ArreterGestes();
@@ -127,6 +129,7 @@ private:
 	// canaux
 	FVector Cible[int32(EVCRole::Nombre)];
 	FVector Actuel[int32(EVCRole::Nombre)];
+	FVector Essai[int32(EVCRole::Nombre)] = {};
 	float Gain = 1.f;
 	bool bParle = false, bEcoute = false;
 	float ProchainTemps = 1.f;

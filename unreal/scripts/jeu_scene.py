@@ -205,12 +205,38 @@ def scenario():
     yield 1.5
     capture("en_place")
     J["evenements"].append({"approche_s": round(time.time() - t0, 1), "prete": bool(s.scene_est_prete())})
+    if ENV.get("VC_AXES") == "1":
+        # calibrage des axes du squelette de l'interlocuteur : un os à la fois, de face (plan large) ; rôles : 8 bras D, 10 avant-bras D, 4 tête
+        s.scene_plan(2)
+        yield 3.0
+        poses = {
+            "A_clefs_statique": [(8, 0, 24, 6), (10, 0, 88, 0)],
+            "B_haussement_statique": [(6, 0, 0, 15), (5, 0, 0, -15), (8, 0, 6, 12), (7, 0, 6, -12), (10, 0, 52, 0), (9, 0, 52, 0), (12, 0, 0, 24), (11, 0, 0, -24)],
+            "C_croise_statique": [(8, 0, 8, -14), (7, 0, 8, 14), (10, -50, 78, 0), (9, 50, 78, 0)],
+            "D_bras_croises_serres": [(8, 0, 18, -22), (7, 0, 18, 22), (10, -70, 95, 0), (9, 70, 95, 0)],
+        }
+        for nom, lst in poses.items():
+            for role, y, p_, r in lst:
+                s.scene_essai_os(role, y, p_, r)
+            yield 1.8
+            capture("pose_" + nom)
+            for role, y, p_, r in lst:
+                s.scene_essai_os(role, 0, 0, 0)
+            yield 1.0
+        s.fermer()
+        yield 3.0
+        etat["fin"] = True
+        return
     if SCENARIO_GESTES:
         s.scene_plan(2)
         yield 3.0
         capture("plan_large")
         for g in ("hoche_la_tete", "secoue_la_tete", "detourne_le_regard", "croise_les_bras", "montre_du_doigt", "soupire", "sourit", "rit",
                   "signe_de_croix", "agite_les_clefs", "hausse_les_epaules", "salut", "c:hoche_la_tete", "c:salut", "c:hausse_les_epaules"):
+            if g.startswith("c:") and not etat.get("plan3"):
+                etat["plan3"] = True
+                s.scene_plan(3)
+                yield 3.0
             s.scene_geste(g)
             yield 1.0
             capture("geste_" + g.replace(":", "_") + "_a")
@@ -252,7 +278,9 @@ def scenario():
         capture(f"replique_{k + 1}_reponse_b")
         yield 2.0
         capture(f"replique_{k + 1}_reponse_c")
-        yield 2.5
+        yield 2.2
+        capture(f"replique_{k + 1}_reaction")   # plan de réaction sur Camille, fin de la réponse
+        yield 1.8
     if s.get_etat_texte() not in ("libre",):
         if s.get_etat_texte() == "adieu":
             yield 2.0

@@ -29,6 +29,13 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCScene, Log, All);
 
 namespace
 {
+	/** Gestes qui plient les bras : ils se superposent mal à une animation qui bouge déjà les bras (mains aux hanches, geste de parole) : on repasse alors sur une attente bras le long du corps. */
+	bool GesteBras(EVCGeste G)
+	{
+		return G == EVCGeste::CroiseLesBras || G == EVCGeste::MontreDuDoigt || G == EVCGeste::SigneDeCroix || G == EVCGeste::AgiteLesClefs
+			|| G == EVCGeste::HausseLesEpaules || G == EVCGeste::Salut;
+	}
+
 	FString Etiq(const AActor* A, const TCHAR* Cle)
 	{
 		const FString P = FString(Cle) + TEXT("=");
@@ -490,6 +497,10 @@ void FVCScene::Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FS
 		Phase = EPhase::Aucune;
 		return;
 	}
+	if (Sous)
+	{
+		Sous->DiffuserAmbiance(0.55f);
+	}
 	UE_LOG(LogVCScene, Log, TEXT("scène ouverte : %d personnes, assis %d"), Personnes.Num(), bAssis ? 1 : 0);
 }
 
@@ -517,7 +528,7 @@ void FVCScene::DefinirClip(FPersonne& P, EClip C, const FString& Emotion)
 		}
 		break;
 	case EClip::Ecoute:
-		M->Jouer(ChargerClip(P.bFemme, Hasard.FRand() < 0.5f ? TEXT("idle_neutral_01") : TEXT("idle_breathe_01")), 0.6f);
+		M->Jouer(ChargerClip(P.bFemme, TEXT("idle_neutral_01")), 0.6f);
 		break;
 	case EClip::Parle:
 		M->Jouer(ChargerClip(P.bFemme, EmotionFroide(Emotion) ? TEXT("gestic_talk_neutral_02") : TEXT("gestic_talk_relaxed_02")), 0.5f);
@@ -649,8 +660,12 @@ void FVCScene::SurTour(const FVCDialogueTour& T)
 		{
 			P.Sup->FixerParle(true);
 			P.Sup->FixerEcoute(false);
-			DefinirClip(P, EClip::Parle, T.Emotion);
-			const EVCGeste G = VCGesteDepuisId(T.Geste);
+			EVCGeste G = VCGesteDepuisId(T.Geste);
+			if ((P.bAssis || P.bFige) && GesteBras(G))
+			{
+				G = EVCGeste::Aucun;   // assis ou occupé (musicien, peintre) : ses bras sont à son affaire
+			}
+			DefinirClip(P, GesteBras(G) ? EClip::Ecoute : EClip::Parle, T.Emotion);
 			if (G != EVCGeste::Aucun)
 			{
 				P.Sup->Geste(G, 1.f);
@@ -769,6 +784,10 @@ void FVCScene::Tick(float Dt)
 				SupCamille.Reset();
 			}
 			Phase = EPhase::Aucune;
+			if (Sous)
+			{
+				Sous->DiffuserAmbiance(1.f);
+			}
 		}
 		if (TempsSortie > 1.8f)
 		{
@@ -1050,21 +1069,28 @@ FVCScene::FPlan FVCScene::CalculerPlan(int32 Plan) const
 		U = FVector(1, 0, 0);
 	}
 	const FVector Dr = FVector::CrossProduct(FVector::UpVector, U);
-	const float Foc = Plan == 2 ? 24.f : 34.f;
+	const float Foc = Plan >= 2 ? 24.f : 34.f;
 	R.Focale = Foc;
-	R.Ouverture = Plan == 2 ? 5.6f : 2.8f;
+	R.Ouverture = Plan >= 2 ? 5.6f : 2.8f;
 	const float LargeurCapteur = 24.89f, HauteurCapteur = 13.99f;
 	const float Hfov = 2.f * FMath::Atan(LargeurCapteur / (2.f * Foc));
 	const float Vfov = 2.f * FMath::Atan(HauteurCapteur / (2.f * Foc));
 	FVector Pos, Vise;
 	float NdcX = 0.28f;
-	const float Recul = Plan == 2 ? 230.f : 135.f;
-	const float Cote = Plan == 2 ? 120.f : 44.f;
+	const float Recul = Plan >= 2 ? 230.f : 135.f;
+	const float Cote = Plan >= 2 ? 120.f : 44.f;
 	if (Plan == 1)
 	{
 		Pos = IH + U * Recul + Dr * Cote + FVector(0, 0, 8.f);
 		Vise = CH;
 		NdcX = -0.28f;
+	}
+	else if (Plan == 3)
+	{
+		// large, du côté de l'interlocuteur : on voit Camille de face
+		Pos = IH + U * Recul - Dr * Cote + FVector(0, 0, 40.f);
+		Vise = (CH + IH) * 0.5f - FVector(0, 0, 25.f);
+		NdcX = 0.f;
 	}
 	else
 	{
@@ -1235,12 +1261,12 @@ void FVCScene::TickCamera(float Dt)
 		PosVoulue = FVector(Mid.X + Rho * FMath::Cos(Ph), Mid.Y + Rho * FMath::Sin(Ph), FMath::Lerp(P0.Position.Z, P1.Position.Z, E));
 	}
 	// visée : milieu pondéré, composition au tiers qui s'inverse avec le plan
-	const FPlan P2 = CalculerPlan(2);
-	const FVector Vise = bPlanLarge ? P2.Position + (((CH + IH) * 0.5f - FVector(0, 0, 25.f)) - P2.Position) : FMath::Lerp(IH, CH, E);
-	const float Foc = bPlanLarge ? P2.Focale : FMath::Lerp(P0.Focale, P1.Focale, E);
+	const FPlan P2 = CalculerPlan(PlanLarge ? PlanLarge : 2);
+	const FVector Vise = PlanLarge ? (CH + IH) * 0.5f - FVector(0, 0, 25.f) : FMath::Lerp(IH, CH, E);
+	const float Foc = PlanLarge ? P2.Focale : FMath::Lerp(P0.Focale, P1.Focale, E);
 	const float Hfov = 2.f * FMath::Atan(24.89f / (2.f * Foc));
 	const float Vfov = 2.f * FMath::Atan(13.99f / (2.f * Foc));
-	const float NdcX = bPlanLarge ? 0.f : 0.28f * (1.f - 2.f * E);
+	const float NdcX = PlanLarge ? 0.f : 0.28f * (1.f - 2.f * E);
 	// dérive très lente, comme une caméra tenue à l'épaule, et approche lente pendant l'attente
 	DerivePhase += Dt;
 	const FVector Derive(FMath::Sin(DerivePhase * 0.37f) * 1.6f, FMath::Sin(DerivePhase * 0.29f + 1.f) * 1.6f, FMath::Sin(DerivePhase * 0.43f + 2.f) * 1.1f);
@@ -1251,7 +1277,7 @@ void FVCScene::TickCamera(float Dt)
 	}
 	Approche = Aller(DureePlan, Approche, Dt, 1.5f);
 	DureePlan = Approche;
-	if (bPlanLarge)
+	if (PlanLarge)
 	{
 		PosVoulue = P2.Position;
 	}
@@ -1261,21 +1287,40 @@ void FVCScene::TickCamera(float Dt)
 	// obstacles : on part de la tête au premier plan
 	const FVector Pivot = FMath::Lerp(CH, IH, E);
 	FVector Libre = EviterObstacles(Pivot, Voulue);
-	// si le plan est étouffé (mur, poteau derrière Camille), on essaie l'autre côté puis plus haut
+	// si le plan est étouffé (mur, poteau derrière Camille), on essaie l'autre côté puis plus haut ; le choix est collant (pas de papillonnement)
 	if (FVector::Dist(Libre, Voulue) > 25.f)
 	{
-		const FVector Autre = Pivot + (Voulue - Pivot).RotateAngleAxis(60.f * (Hasard.FRand() < 0.5f ? 1.f : -1.f), FVector::UpVector);
-		const FVector Haut = Pivot + (Voulue - Pivot) * 0.75f + FVector(0, 0, 55.f);
-		const FVector L2 = EviterObstacles(Pivot, Autre), L3 = EviterObstacles(Pivot, Haut);
-		const float D1 = FVector::Dist(Pivot, Libre), D2 = FVector::Dist(Pivot, L2), D3 = FVector::Dist(Pivot, L3);
-		if (D2 > D1 + 20.f && D2 >= D3)
+		const FVector Alt[3] = {
+			Pivot + (Voulue - Pivot).RotateAngleAxis(60.f, FVector::UpVector),
+			Pivot + (Voulue - Pivot).RotateAngleAxis(-60.f, FVector::UpVector),
+			Pivot + (Voulue - Pivot) * 0.75f + FVector(0, 0, 55.f)};
+		FVector L[3];
+		float D[3];
+		int32 Mieux = 0;
+		for (int32 k = 0; k < 3; ++k)
 		{
-			Libre = L2;
+			L[k] = EviterObstacles(Pivot, Alt[k]);
+			D[k] = FVector::Dist(Pivot, L[k]);
+			if (D[k] > D[Mieux])
+			{
+				Mieux = k;
+			}
 		}
-		else if (D3 > D1 + 20.f)
+		const float D0 = FVector::Dist(Pivot, Libre);
+		int32 Choix = AltChoix > 0 ? AltChoix - 1 : -1;
+		if (Choix < 0 || D[Choix] < D[Mieux] - 40.f)
 		{
-			Libre = L3;
+			Choix = Mieux;
 		}
+		if (D[Choix] > D0 + 20.f)
+		{
+			AltChoix = Choix + 1;
+			Libre = L[Choix];
+		}
+	}
+	else
+	{
+		AltChoix = 0;
 	}
 	FRotator RotVoulue = (Vise - Libre).Rotation();
 	RotVoulue.Yaw -= FMath::RadiansToDegrees(FMath::Atan(NdcX * FMath::Tan(Hfov * 0.5f)));
@@ -1288,7 +1333,7 @@ void FVCScene::TickCamera(float Dt)
 	PosCamera = FMath::VInterpTo(PosCamera, Libre, Dt, Vit);
 	RotCamera = FMath::RInterpTo(RotCamera, RotVoulue, Dt, Vit);
 	FocaleCamera = Aller(FocaleCamera, Foc, Dt, 1.6f);
-	const float Ouv = bPlanLarge ? P2.Ouverture : FMath::Lerp(P0.Ouverture, P1.Ouverture, E);
+	const float Ouv = PlanLarge ? P2.Ouverture : FMath::Lerp(P0.Ouverture, P1.Ouverture, E);
 	OuvertureCamera = Aller(OuvertureCamera, Ouv, Dt, 1.4f);
 	DistanceNettete = Aller(DistanceNettete, Dist, Dt, 5.f);
 	C->SetActorLocationAndRotation(PosCamera, RotCamera);
@@ -1301,7 +1346,7 @@ void FVCScene::TickCamera(float Dt)
 void FVCScene::ForcerPlan(int32 Plan)
 {
 	bPlanForce = Plan >= 0;
-	bPlanLarge = Plan == 2;
+	PlanLarge = (Plan == 2 || Plan == 3) ? Plan : 0;
 	if (Plan >= 0)
 	{
 		PlanMelangeCible = Plan == 1 ? 1.f : 0.f;
@@ -1330,7 +1375,26 @@ void FVCScene::RejouerGeste(const FString& Id0)
 	{
 		if (P.bPrincipal && P.Sup.IsValid())
 		{
+			if (GesteBras(G))
+			{
+				DefinirClip(P, EClip::Ecoute);
+			}
 			P.Sup->Geste(G, 1.f);
+		}
+	}
+}
+
+void FVCScene::EssaiOs(int32 Role, float Lacet, float Tangage, float Roulis)
+{
+	for (FPersonne& P : Personnes)
+	{
+		if (P.bPrincipal && P.Sup.IsValid() && Role >= 0 && Role < int32(EVCRole::Nombre))
+		{
+			if (GesteBras(EVCGeste::Salut))
+			{
+				DefinirClip(P, EClip::Ecoute);
+			}
+			P.Sup->FixerEssai(EVCRole(Role), FVector(Lacet, Tangage, Roulis));
 		}
 	}
 }
