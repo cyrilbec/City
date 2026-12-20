@@ -25,6 +25,9 @@ __pycache__/
 /unreal/VieuxCarre/Intermediate/
 /unreal/VieuxCarre/Saved/
 /unreal/VieuxCarre/Data/etat_import.json
+# Greffons du projet Unreal (VCDialogue) : binaires compilés par Build.bat, voir docs/UNREAL.md « Dialogue en jeu »
+/unreal/VieuxCarre/Plugins/*/Binaries/
+/unreal/VieuxCarre/Plugins/*/Intermediate/
 *.sln
 .vs/
 /references/**/*.webp

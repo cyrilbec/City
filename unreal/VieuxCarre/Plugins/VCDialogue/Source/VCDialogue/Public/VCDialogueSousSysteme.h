@@ -1,0 +1,211 @@
+// Conversations en jeu (voir docs/UNREAL.md, « Dialogue en jeu ») :
+//  - dialogue.dll est ouverte et le modèle chargé à la PREMIÈRE conversation (rien au démarrage : ~8,3 Go de mémoire graphique) ;
+//  - tout appel à la bibliothèque passe par un fil de travail unique (un appel à la fois, jamais sur le fil du jeu) ;
+//  - touche E près d'un acteur étiqueté VC_Dialogue (foule.py, etiquette_dialogue) : conversation, saisie au clavier, sous-titres.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Containers/Ticker.h"
+#include <atomic>
+#include "Subsystems/GameInstanceSubsystem.h"
+#include "VCDialogueSousSysteme.generated.h"
+
+class FVCDialogueDll;
+class FVCDialogueFil;
+class SVCDialogueFenetre;
+class AVCDialogueTouches;
+
+/** Une réponse du personnage (champ `tour` de vc_dialogue_dire). */
+USTRUCT(BlueprintType)
+struct VCDIALOGUE_API FVCDialogueTour
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Texte;
+	/** Identifiants du moteur : neutre, amuse, mefiant… */
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Emotion;
+	/** hoche_la_tete, sourit… (aucun : pas de geste) */
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Geste;
+	/** Comment il a pris la réplique de Camille : touche_juste, aimable, ordinaire, insistant, blessant. */
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Jugement;
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") TArray<FString> NouveauxFaits;
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") int32 ConfianceAvant = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") int32 ConfianceApres = 0;
+	/** Le personnage met fin à la conversation. */
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") bool bFin = false;
+	/** Secondes de calcul (fil de travail). */
+	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") float Duree = 0.f;
+};
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurOuverture, const FString&, FicheJson);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurTour, const FVCDialogueTour&, Tour);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurFermeture, const FString&, MemoireJson);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FVCDialogueSurErreur, const FString&, Message);
+
+UENUM(BlueprintType)
+enum class EVCDialogueEtat : uint8
+{
+	Libre,        // pas de conversation
+	Chargement,   // ouverture de dialogue.dll et chargement du modèle (première conversation)
+	Ouverture,    // fiche et mémoire du personnage
+	Attente,      // à Camille de parler
+	Calcul,       // le personnage réfléchit (« … »)
+	Adieu,        // il a pris congé : dernière réplique affichée, fermeture dans quelques secondes
+};
+
+UCLASS()
+class VCDIALOGUE_API UVCDialogueSousSysteme : public UGameInstanceSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+
+	/** Le sous-système du jeu de ce monde (aussi pour Python : unreal.VCDialogueSousSysteme.obtenir(monde)). */
+	UFUNCTION(BlueprintPure, Category = "Dialogue", meta = (WorldContext = "Contexte"))
+	static UVCDialogueSousSysteme* Obtenir(const UObject* Contexte);
+
+	/** Touche E : aborde la personne étiquetée la plus proche devant Camille. Faux si personne ou conversation déjà ouverte. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	bool Parler();
+
+	/** Aborde cet acteur (étiquettes vc_graine, vc_activite, vc_profil, vc_personnage, vc_sexe, vc_objet). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	bool ParlerA(AActor* Acteur);
+
+	/** Personnage écrit (dialogue/personnages/<Id>.json : hippolyte, lucien, wendell, odile, delery). Acteur facultatif (il s'arrête et se tourne). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	bool ParlerPersonnage(const FString& Id, AActor* Acteur = nullptr);
+
+	/** Réplique de Camille (ignorée pendant un calcul ; « fin » ferme). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void Dire(const FString& Replique);
+
+	/** Termine la conversation : souvenir et mémoire écrits par le fil de travail (Saved/Dialogue/<id>.json). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void Fermer();
+
+	/** Remplace le jour et l'heure (en attendant l'horloge du jeu) ; Heure vide : heure de jour ou de nuit des réglages. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void ReglerMoment(const FString& Jour, int32 JourDeJeu, const FString& Heure);
+
+	/** Indices du carnet envoyés dans la situation. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue")
+	void ReglerIndices(const TArray<FString>& Indices) { Indices_ = Indices; }
+
+	UFUNCTION(BlueprintPure, Category = "Dialogue") EVCDialogueEtat GetEtat() const { return Etat; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetEtatTexte() const;
+	UFUNCTION(BlueprintPure, Category = "Dialogue") bool EstOuverte() const { return Etat != EVCDialogueEtat::Libre; }
+	/** Vrai tant que le fil de travail a quelque chose à faire (y compris une fermeture en cours). */
+	UFUNCTION(BlueprintPure, Category = "Dialogue") bool EstOccupe() const;
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetNomAffiche() const { return NomAffiche; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetFicheJson() const { return FicheJson; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetDerniereReplique() const { return DerniereReplique; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FVCDialogueTour GetDernierTour() const { return DernierTour; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") int32 GetNombreDeTours() const { return NombreDeTours; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetDerniereErreur() const { return DerniereErreur; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetSauvegarde() const { return Sauvegarde; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetMemoireFermeture() const { return MemoireFermeture; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") int32 GetNombreDeFermetures() const { return NombreDeFermetures; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") float GetDureeChargement() const { return DureeChargement; }
+	UFUNCTION(BlueprintPure, Category = "Dialogue") bool EstModeleCharge() const { return bModeleCharge; }
+	/** Situation envoyée avec la prochaine réplique (jour, heure, lieu, météo). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue") FString SituationJson();
+	/** Rue ou place la plus proche de Camille (city.json, lieux.json). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue") FString LieuActuel();
+	/** Personne étiquetée à portée devant Camille (nul si aucune). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue") AActor* PersonneProche();
+	UFUNCTION(BlueprintPure, Category = "Dialogue") AActor* GetInterlocuteur() const { return Interlocuteur.Get(); }
+
+	/** Essais : capture de la vue du jeu AVEC l'interface (sous-titres, saisie) dans un PNG. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	bool CaptureEcran(const FString& Fichier);
+
+	/** Essais : envoie à Slate un appui de touche (« E », « Enter », « Escape ») comme le clavier ; hors conversation, le focus passe d'abord à la vue du jeu (comme un clic dans la fenêtre). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void SimulerTouche(const FString& Touche);
+
+	/** Essais : envoie ces caractères à Slate comme une frappe au clavier (vont au champ de saisie s'il a le focus). */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
+	void SimulerFrappe(const FString& Texte);
+
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurOuverture SurOuverture;
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurTour SurTour;
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurFermeture SurFermeture;
+	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurErreur SurErreur;
+
+	/** Pour l'interface. */
+	bool AfficherInvite() const;
+	FString TexteAffiche() const;
+	FString GesteAffiche() const;
+	FString StatutAffiche() const;
+	/** Ligne validée par Entrée : vrai si elle est prise (sinon elle reste dans le champ, p. ex. pendant un calcul). */
+	bool Saisie(const FString& Texte);
+
+private:
+	bool Tick(float Dt);
+	void Installer();
+	bool OuvrirConversation(AActor* Acteur, const FString& IdPersonnage);
+	void Erreur(const FString& Message);
+	void ArreterInterlocuteur(AActor* Acteur, const FString& Activite);
+	void RelacherInterlocuteur();
+	void ModeSaisie(bool bActif);
+	APawn* Promeneur() const;
+	FString DossierPartie() const;
+	float Nuit() const;
+	void ChargerVille();
+	/** Limite les images par seconde du jeu pendant les calculs (réglage ImagesParSecondeCalcul). */
+	void LimiterImages(bool bLimiter);
+
+	/** Exécuté par le fil de travail, dans l'ordre (rien d'autre ne touche à la bibliothèque, au cerveau ni aux conversations). */
+	void Envoyer(TUniqueFunction<void()> Travail);
+	/** Prépare la bibliothèque et le modèle (dans le fil) ; faux et message si impossible. */
+	bool PreparerDansFil(FString& Message);
+
+	TSharedPtr<FVCDialogueDll> Dll;
+	TSharedPtr<FVCDialogueFil> Fil;
+	TSharedPtr<SVCDialogueFenetre> Fenetre;
+	TWeakObjectPtr<AVCDialogueTouches> Touches;
+	FTSTicker::FDelegateHandle Ticker;
+
+	// Seulement dans le fil de travail.
+	void* Cerveau = nullptr;
+	void* Conv = nullptr;
+
+	// Fil du jeu.
+	EVCDialogueEtat Etat = EVCDialogueEtat::Libre;
+	bool bArretEnCours = false;
+	bool bImagesLimitees = false;
+	float MaxFpsAvant = 0.f;
+	std::atomic<int32> TravauxEnCours{0};
+	bool bModeleCharge = false;
+	float DureeChargement = 0.f;
+	FString NomAffiche, FicheJson, DerniereReplique, DerniereErreur, Sauvegarde, IdConversation, MemoireFermeture;
+	FVCDialogueTour DernierTour;
+	int32 NombreDeTours = 0;
+	int32 NombreDeFermetures = 0;
+	int32 Generation = 0;
+	double TempsAdieu = 0.0;
+	double TempsMessage = 0.0;
+	FString Message;
+	FString JourForce, HeureForcee;
+	int32 JourDeJeuForce = 0;
+	TArray<FString> Indices_;
+
+	TWeakObjectPtr<AActor> Interlocuteur;
+	struct FArret { TWeakObjectPtr<AActor> Acteur; bool bTick = true; bool bTourne = false; bool bActeurTourne = false; FRotator Rotation; };
+	TArray<FArret> EtatsArret;
+
+	TArray<TWeakObjectPtr<AActor>> Etiquetes;
+	double TempsEtiquetes = -100.0;
+	TWeakObjectPtr<UWorld> MondeEtiquetes;
+	TWeakObjectPtr<AActor> Proche;
+	double TempsProche = 0.0;
+
+	bool bVilleChargee = false;
+	struct FRue { FString Nom; TArray<FVector2D> Points; };
+	TArray<FRue> Rues;
+	struct FLieu { FString Nom; FVector2D Pos; float Rayon; };
+	TArray<FLieu> Lieux;
+};
