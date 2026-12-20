@@ -161,19 +161,23 @@ def mat(nom):
 
 # ------------------------------------------------------------------- materiaux
 def enduit():
-    """Enduit ecaille : couche creme-ocre qui part par plaques sur un fond brun orange, brique apparente, taches brunes."""
+    """Enduit creme clair qui s'ecaille en petites plaques irregulieres (fond brun-orange dessous), brique par endroits,
+    sommet des murs en marches irregulieres (le haut des murs est plus sombre et brun)."""
     m = NT("M_enduit")
-    lg = m.bruit(echelle=1.6, detail=7, rugosite=0.58)
-    fin = m.bruit(echelle=7.0, detail=9, rugosite=0.62)
+    lg = m.bruit(echelle=1.3, detail=7, rugosite=0.6)
+    mid = m.bruit(echelle=4.5, detail=6, rugosite=0.6)
+    fin = m.bruit(echelle=14.0, detail=8, rugosite=0.65)
+    mic = m.bruit(echelle=55.0, detail=3, rugosite=0.5)
     lg2 = m.bruit(m.mapping(scale=(1, 1, 1), loc=(17.0, 3.0, 5.0)), echelle=0.9, detail=5, rugosite=0.5)
-    mid = m.bruit(echelle=3.6, detail=6, rugosite=0.6)
-    forme = m.math("ADD", m.math("ADD", lg, m.math("MULTIPLY", m.math("SUBTRACT", mid, 0.5), 0.45)), m.math("MULTIPLY", m.math("SUBTRACT", fin, 0.5), 0.7))
-    ecaille = m.carte(forme, 0.46, 0.485, 0.0, 1.0)             # 0 = couche claire en place, 1 = partie
-    brique = m.math("MULTIPLY", ecaille, m.carte(lg2, 0.57, 0.62, 0.0, 1.0), True)
-    var = m.bruit(echelle=16.0, detail=3)
-    creme = m.mix(var, (0.62, 0.54, 0.38), (0.84, 0.77, 0.60))
-    fond = m.mix(m.bruit(echelle=11.0, detail=5), (0.11, 0.075, 0.05), (0.30, 0.21, 0.14))
-    # brique : coordonnees (y, z) sur les murs de normale X, (x, z) sur les murs de normale Y
+    # eclats : bruit moyen + fin, seuil haut (peu de surface decouverte), plus quelques points tres fins
+    forme = m.math("ADD", m.math("ADD", m.math("MULTIPLY", lg, 0.5), m.math("MULTIPLY", mid, 0.35)), m.math("MULTIPLY", fin, 0.25))
+    plaques = m.carte(forme, 0.545, 0.565, 0.0, 1.0)
+    points = m.carte(mic, 0.62, 0.66, 0.0, 0.85)
+    ecaille = m.math("MAXIMUM", plaques, points)
+    brique = m.math("MULTIPLY", plaques, m.carte(lg2, 0.55, 0.60, 0.0, 1.0), True)
+    var = m.bruit(echelle=18.0, detail=3)
+    creme = m.mix(var, (0.56, 0.49, 0.36), (0.80, 0.73, 0.57))
+    fond = m.mix(m.bruit(echelle=11.0, detail=5), (0.14, 0.09, 0.06), (0.40, 0.29, 0.19))
     nx = m.sep(m.noeud("ShaderNodeNewGeometry").outputs["Normal"])[0]
     bx = m.math("GREATER_THAN", m.math("ABSOLUTE", nx), 0.5)
     x, y, z = m.sep(m.coord())
@@ -192,11 +196,19 @@ def enduit():
     m.lien(mv.outputs[1], br.inputs["Vector"])
     col = m.mix(ecaille, creme, fond)
     col = m.mix(brique, col, br.outputs["Color"])
-    tache = m.carte(m.bruit(echelle=0.9, detail=3), 0.4, 0.7, 0.0, 0.5)
-    haut = m.carte(z, 2.8, 4.5, 0.0, 0.55)
-    col = m.mix(m.math("MAXIMUM", tache, haut), col, m.mix(0.7, col, (0.22, 0.12, 0.05), "MULTIPLY"))
-    relief = m.math("ADD", m.math("MULTIPLY", ecaille, -1.0), m.math("MULTIPLY", fin, 0.3))
-    nor = m.bosse(relief, 1.0, 0.012)
+    # salissures : taches larges et assombrissement vers le haut
+    tache = m.carte(m.bruit(echelle=0.9, detail=3), 0.4, 0.7, 0.0, 0.35)
+    haut = m.carte(z, 3.0, 4.4, 0.0, 0.5)
+    col = m.mix(m.math("MAXIMUM", tache, haut), col, m.mix(0.7, col, (0.30, 0.20, 0.10), "MULTIPLY"))
+    # marches irregulieres du sommet : seuil en z qui change tous les 0,45 m le long du mur
+    marche = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
+    m.lien(m.math("FLOOR", m.math("DIVIDE", m.math("ADD", x, y), 0.45)), marche.inputs["W"])
+    seuil = m.math("ADD", 3.65, m.math("MULTIPLY", marche.outputs["Value"], 0.55))
+    seuil = m.math("ADD", seuil, m.math("MULTIPLY", m.math("SUBTRACT", fin, 0.5), 0.35))
+    haut_sombre = m.carte(m.math("SUBTRACT", z, seuil), -0.01, 0.01, 0.0, 1.0)
+    col = m.mix(haut_sombre, col, (0.07, 0.045, 0.03))
+    relief = m.math("ADD", m.math("MULTIPLY", ecaille, -1.0), m.math("MULTIPLY", fin, 0.25))
+    nor = m.bosse(relief, 1.0, 0.01)
     b = m.principled(col, 0.93, Normal=nor, Specular_IOR_Level=0.2)
     return m.sortie(b.outputs["BSDF"])
 
@@ -258,10 +270,10 @@ def planches():
     m.lien(num, alea.inputs["W"])
     ton = alea.outputs["Value"]
     veine = m.bruit(m.mapping(scale=(18, 0.7, 4)), echelle=1.0, detail=6, rugosite=0.6)
-    col = m.mix(veine, (0.09, 0.038, 0.015), (0.26, 0.115, 0.045))
+    col = m.mix(veine, (0.14, 0.06, 0.024), (0.42, 0.20, 0.08))
     col = m.mix(m.carte(ton, 0.0, 1.0, 0.0, 0.45), col, (0.06, 0.03, 0.012), "MULTIPLY")
-    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=2.2, detail=5), 0.58, 0.64, 0.0, 0.8)
-    col = m.mix(peinture, col, (0.50, 0.42, 0.28))
+    peinture = m.carte(m.bruit(m.mapping(scale=(1, 0.7, 1)), echelle=1.8, detail=6), 0.52, 0.58, 0.0, 0.9)
+    col = m.mix(peinture, col, (0.62, 0.54, 0.38))
     col = m.mix(joint, col, (0.02, 0.01, 0.006))
     nor = m.bosse(m.math("SUBTRACT", veine, m.math("MULTIPLY", joint, 0.8)), 0.4, 0.004)
     b = m.principled(col, 0.62, Normal=nor)
@@ -269,25 +281,35 @@ def planches():
 
 
 def solive():
-    return _bois("M_solive", (0.024, 0.013, 0.008), (0.085, 0.045, 0.024), (1.5, 22, 22), 0.7, 0.0, 0.35)
+    """Solives de teinte irreguliere : certaines noircies, d'autres plus claires ou blanchies par endroits (une valeur par solive)."""
+    m = NT("M_solive")
+    vec = m.mapping(scale=(1.5, 22, 22))
+    v1 = m.bruit(vec, echelle=1.0, detail=5, rugosite=0.55)
+    _x, y, z = m.sep(m.coord())
+    alea = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
+    m.lien(m.math("FLOOR", m.math("DIVIDE", y, 0.3)), alea.inputs["W"])
+    ton = alea.outputs["Value"]
+    col = m.mix(m.math("ADD", m.math("MULTIPLY", v1, 0.7), m.math("MULTIPLY", ton, 0.4)), (0.016, 0.009, 0.006), (0.15, 0.075, 0.04))
+    usure = m.carte(m.bruit(m.mapping(scale=(0.6, 3, 3)), echelle=1.5, detail=5), 0.6, 0.66, 0.0, 0.6)
+    col = m.mix(usure, col, (0.40, 0.33, 0.22))
+    nor = m.bosse(v1, 0.35, 0.004)
+    b = m.principled(col, 0.7, Normal=nor)
+    return m.sortie(b.outputs["BSDF"])
 
 
 def carreaux():
-    """Petits carreaux pose diagonale, deux tons, joints sombres, usure et saleté."""
+    """Petits carreaux (12 cm) pose diagonale, palette melangee (creme, sable, brun, gris), joints sombres, usure et saleté."""
     m = NT("M_carreaux")
     vec = m.mapping(rot=(0, 0, math.pi / 4), scale=(1, 1, 1))
     x, y, _z = m.sep(vec)
-    taille = 0.16
+    taille = 0.12
     cx = m.math("FLOOR", m.math("DIVIDE", x, taille))
     cy = m.math("FLOOR", m.math("DIVIDE", y, taille))
-    echiquier = m.math("MODULO", m.math("ADD", cx, cy), 2.0)
     alea = m.noeud("ShaderNodeTexWhiteNoise", noise_dimensions="2D")
     m.lien(m.comb(cx, cy, 0), alea.inputs["Vector"])
     ton = alea.outputs["Value"]
-    clair = m.mix(ton, (0.50, 0.44, 0.34), (0.66, 0.59, 0.46))
-    sombre = m.mix(ton, (0.34, 0.28, 0.20), (0.48, 0.40, 0.29))
-    col = m.mix(echiquier, clair, sombre)
-    # joints
+    col = m.rampe(ton, [(0.0, (0.15, 0.10, 0.065)), (0.18, (0.27, 0.20, 0.14)), (0.40, (0.38, 0.31, 0.22)), (0.62, (0.30, 0.27, 0.23)),
+                        (0.82, (0.44, 0.37, 0.27))], "CONSTANT")
     fx = m.noeud("ShaderNodeMath", operation="WRAP")
     m.lien(m.math("DIVIDE", x, taille), fx.inputs[0])
     fx.inputs[1].default_value, fx.inputs[2].default_value = 0.0, 1.0
@@ -296,11 +318,13 @@ def carreaux():
     fy.inputs[1].default_value, fy.inputs[2].default_value = 0.0, 1.0
     dx = m.math("MINIMUM", fx.outputs[0], m.math("SUBTRACT", 1.0, fx.outputs[0]))
     dy = m.math("MINIMUM", fy.outputs[0], m.math("SUBTRACT", 1.0, fy.outputs[0]))
-    joint = m.carte(m.math("MINIMUM", dx, dy), 0.02, 0.07, 1.0, 0.0)
-    sale = m.carte(m.bruit(m.mapping(scale=(1, 1, 1)), echelle=3.0, detail=5), 0.35, 0.7, 0.0, 0.55)
-    col = m.mix(sale, col, (0.12, 0.09, 0.06), "MULTIPLY")
-    col = m.mix(joint, col, (0.05, 0.04, 0.03))
-    rug = m.carte(m.bruit(echelle=8.0), 0.3, 0.7, 0.45, 0.8)
+    joint = m.carte(m.math("MINIMUM", dx, dy), 0.03, 0.09, 1.0, 0.0)
+    sale = m.carte(m.bruit(m.mapping(scale=(1, 1, 1)), echelle=3.0, detail=6), 0.35, 0.7, 0.0, 0.6)
+    col = m.mix(sale, col, (0.10, 0.075, 0.05), "MULTIPLY")
+    passage = m.carte(m.bruit(m.mapping(scale=(1, 1, 1), loc=(9, 4, 0)), echelle=1.2, detail=4), 0.55, 0.7, 0.0, 0.35)
+    col = m.mix(passage, col, (0.50, 0.42, 0.31))                      # usure : carreaux polis, plus clairs, la ou l'on passe
+    col = m.mix(joint, col, (0.04, 0.032, 0.025))
+    rug = m.carte(m.bruit(echelle=8.0), 0.3, 0.7, 0.45, 0.85)
     nor = m.bosse(m.math("SUBTRACT", 0.0, joint), 0.5, 0.003)
     b = m.principled(col, rug, Normal=nor)
     return m.sortie(b.outputs["BSDF"])
@@ -361,16 +385,32 @@ def verre_vitrage():
 
 
 def verre_lanterne():
+    """Glace gravee : fond clair a peine ambre, etoile a huit branches et filet mats (depolis, translucides)."""
     m = NT("M_verre_lanterne")
+    uv = m.noeud("ShaderNodeTexCoord").outputs["UV"]
+    u, v, _w = m.sep(uv)
+    du, dv = m.math("SUBTRACT", u, 0.5), m.math("SUBTRACT", v, 0.5)
+    r = m.math("SQRT", m.math("ADD", m.math("MULTIPLY", du, du), m.math("MULTIPLY", dv, dv)))
+    ang = m.math("ARCTAN2", dv, du)
+    etoile = m.math("SUBTRACT", m.math("ADD", 0.2, m.math("MULTIPLY", m.math("ABSOLUTE", m.math("COSINE", m.math("MULTIPLY", ang, 4.0))), 0.2)), r)
+    masque = m.carte(etoile, 0.0, 0.015, 0.0, 1.0)
+    filet = m.carte(m.math("ABSOLUTE", m.math("SUBTRACT", r, 0.42)), 0.0, 0.02, 1.0, 0.0)
+    gravure = m.math("MAXIMUM", masque, filet)
     tr = m.noeud("ShaderNodeBsdfTransparent")
-    tr.inputs["Color"].default_value = (0.96, 0.86, 0.62, 1)
+    tr.inputs["Color"].default_value = (0.96, 0.88, 0.66, 1)
+    dep = m.noeud("ShaderNodeBsdfTranslucent")
+    dep.inputs["Color"].default_value = (0.95, 0.80, 0.50, 1)
     gl = m.noeud("ShaderNodeBsdfGlossy")
-    gl.inputs["Roughness"].default_value = 0.25
-    mx = m.noeud("ShaderNodeMixShader")
-    mx.inputs[0].default_value = 0.12
-    m.lien(tr.outputs[0], mx.inputs[1])
-    m.lien(gl.outputs[0], mx.inputs[2])
-    return m.sortie(mx.outputs[0])
+    gl.inputs["Roughness"].default_value = 0.3
+    m1 = m.noeud("ShaderNodeMixShader")
+    m.lien(gravure, m1.inputs[0])
+    m.lien(tr.outputs[0], m1.inputs[1])
+    m.lien(dep.outputs[0], m1.inputs[2])
+    m2 = m.noeud("ShaderNodeMixShader")
+    m2.inputs[0].default_value = 0.1
+    m.lien(m1.outputs[0], m2.inputs[1])
+    m.lien(gl.outputs[0], m2.inputs[2])
+    return m.sortie(m2.outputs[0])
 
 
 def grille():
@@ -406,25 +446,32 @@ def verre_bouteille():
 
 
 def etiquette():
+    """Etiquette : couleur au hasard parmi huit, bande sombre ou filet clair selon un second tirage."""
     m = NT("M_etiquette")
     oi = m.noeud("ShaderNodeObjectInfo")
-    col = m.rampe(oi.outputs["Random"], [(0.0, (0.85, 0.80, 0.65)), (0.3, (0.55, 0.07, 0.05)), (0.55, (0.08, 0.08, 0.10)), (0.8, (0.78, 0.62, 0.22))],
-                  "CONSTANT")
+    base = m.rampe(oi.outputs["Random"], [(0.0, (0.88, 0.82, 0.66)), (0.12, (0.58, 0.07, 0.05)), (0.25, (0.07, 0.07, 0.09)), (0.38, (0.80, 0.64, 0.22)),
+                                         (0.50, (0.10, 0.25, 0.14)), (0.63, (0.20, 0.30, 0.55)), (0.76, (0.72, 0.38, 0.12)), (0.88, (0.78, 0.76, 0.72))],
+                   "CONSTANT")
+    x, y, z = m.sep(m.coord())
+    bande = m.carte(m.math("SINE", m.math("MULTIPLY", z, 220.0)), 0.55, 0.65, 0.0, 0.7)
+    col = m.mix(m.math("MULTIPLY", bande, m.carte(oi.outputs["Random"], 0.4, 0.6, 0.0, 1.0)), base, (0.05, 0.04, 0.03))
     b = m.principled(col, 0.5)
     return m.sortie(b.outputs["BSDF"])
 
 
 def bouchon():
     m = NT("M_bouchon")
-    b = m.principled((0.04, 0.03, 0.025), 0.5)
+    oi = m.noeud("ShaderNodeObjectInfo")
+    col = m.rampe(oi.outputs["Random"], [(0.0, (0.03, 0.025, 0.02)), (0.35, (0.65, 0.48, 0.15)), (0.6, (0.45, 0.05, 0.04)), (0.85, (0.55, 0.55, 0.52))], "CONSTANT")
+    b = m.principled(col, 0.35, 0.4)
     return m.sortie(b.outputs["BSDF"])
 
 
 def flamme():
     m = NT("M_flamme")
     e = m.noeud("ShaderNodeEmission")
-    e.inputs["Color"].default_value = (1.0, 0.52, 0.17, 1)
-    e.inputs["Strength"].default_value = 28.0
+    e.inputs["Color"].default_value = (1.0, 0.50, 0.15, 1)
+    e.inputs["Strength"].default_value = 11.0
     return m.sortie(e.outputs[0])
 
 
@@ -437,8 +484,8 @@ def bougie():
 def ampoule():
     m = NT("M_ampoule")
     e = m.noeud("ShaderNodeEmission")
-    e.inputs["Color"].default_value = (1.0, 0.62, 0.25, 1)
-    e.inputs["Strength"].default_value = 14.0
+    e.inputs["Color"].default_value = (1.0, 0.60, 0.22, 1)
+    e.inputs["Strength"].default_value = 6.0
     return m.sortie(e.outputs[0])
 
 
@@ -479,7 +526,7 @@ def griffonnage_uv(nom, img):
 def facade_exterieure():
     m = NT("M_facade_ext")
     v = m.bruit(echelle=2.0, detail=5)
-    col = m.mix(v, (0.58, 0.55, 0.50), (0.78, 0.76, 0.72))
+    col = m.mix(v, (0.50, 0.46, 0.40), (0.66, 0.62, 0.55))
     b = m.principled(col, 0.9)
     return m.sortie(b.outputs["BSDF"])
 
@@ -524,7 +571,47 @@ def thermostat():
     return m.sortie(b.outputs["BSDF"])
 
 
+def volet():
+    m = NT("M_volet")
+    v = m.bruit(m.mapping(scale=(8, 8, 1.5)), echelle=1.0, detail=4)
+    col = m.mix(v, (0.03, 0.07, 0.045), (0.07, 0.14, 0.09))
+    b = m.principled(col, 0.55)
+    return m.sortie(b.outputs["BSDF"])
+
+
+def plaque_percee():
+    """Plaque noire a trous (grille de disques, coordonnees x ou y selon la face) : aucun texte."""
+    m = NT("M_plaque_percee")
+    x, y, z = m.sep(m.coord())
+    ws = []
+    for c in (x, z):
+        w = m.noeud("ShaderNodeMath", operation="WRAP")
+        m.lien(m.math("DIVIDE", c, 0.1), w.inputs[0])
+        w.inputs[1].default_value, w.inputs[2].default_value = 0.0, 1.0
+        ws.append(m.math("ABSOLUTE", m.math("SUBTRACT", w.outputs[0], 0.5)))
+    d = m.math("MAXIMUM", ws[0], ws[1])
+    trou = m.carte(d, 0.26, 0.32, 1.0, 0.0)
+    col = m.mix(trou, (0.035, 0.035, 0.038), (0.16, 0.08, 0.04))
+    b = m.principled(col, 0.4, 0.5)
+    return m.sortie(b.outputs["BSDF"])
+
+
+def mannequin():
+    """Figurant neutre : couleur de vetement par la couleur de l'objet, matiere mate, pas de visage."""
+    m = NT("M_mannequin")
+    oi = m.noeud("ShaderNodeObjectInfo")
+    b = m.principled(oi.outputs["Color"], 0.8)
+    return m.sortie(b.outputs["BSDF"])
+
+
+def terre():
+    m = NT("M_terre")
+    b = m.principled((0.12, 0.05, 0.03), 0.9)
+    return m.sortie(b.outputs["BSDF"])
+
+
 FABRIQUES = {
+    "volet": volet, "plaque_percee": plaque_percee, "mannequin": mannequin, "terre": terre,
     "enduit": enduit, "acajou": acajou, "acajou_sombre": acajou_sombre, "bois_sombre": bois_sombre, "bois_cintre": bois_cintre,
     "bois_table": bois_table, "cadre": cadre_bois, "planches": planches, "solive": solive, "carreaux": carreaux,
     "laiton": laiton, "acier": acier, "metal_sombre": metal_sombre, "fonte": fonte, "platre": platre_blanc,

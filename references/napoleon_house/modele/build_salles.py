@@ -43,12 +43,13 @@ E_GAUCHE = S["epaisseur_mur_gauche"]
 Y_FIN = S["arriere_salle"]["a"]
 
 # ------------------------------------------------------------- hypotheses ajoutees
+EVITER = []                      # positions (x, y) de camera a degager des figurants (renseigne par rendu_salles.py)
 HYPOTHESES = {
     "arcs_segments": 20,
     "epaisseur_cadre": 0.042,
     "lanterne_w": 170.0, "lanterne_rgb": (1.0, 0.60, 0.28),
     "applique_w": 40.0, "applique_rgb": (1.0, 0.58, 0.26),
-    "ciel_rgb": (0.62, 0.74, 1.0), "ciel_force": 1.6,
+    "ciel_rgb": (0.62, 0.74, 1.0), "ciel_force": 1.35,
     "soleil_force": 5.0, "soleil_rgb": (1.0, 0.80, 0.55), "soleil_elevation_deg": 36.0,
     "bouteilles_prob_ledge": 0.7,
     "ventilateur_pitch_deg": 11.0,
@@ -360,17 +361,19 @@ def coque(sc):
     sc.unique("solives", mb)
 
     # pilier de bois couvert de griffonnages (pied-droit de la grande arche)
-    mb = MB(["graf_bois", "thermostat", "metal_sombre"])
+    mb = MB(["graf_bois", "thermostat", "metal_sombre", "plaque_percee"])
     p = ca["pilier_droit"]
     x0 = p["x"][0]
     box(mb, x0 - 0.03, p["x"][1] - 0.01, ca["y"][0] - 0.035, ca["y"][1] + 0.035, 0.0, 2.75, 0)
     box(mb, x0 - 0.03, p["x"][1] - 0.01, ca["y"][0] - 0.035, ca["y"][1] + 0.035, 2.75, 2.8, 2)       # bandeau
-    box(mb, x0 + 0.5, x0 + 0.62, ca["y"][0] - 0.05, ca["y"][0] - 0.035, 1.5, 1.66, 1)               # thermostat
+    box(mb, x0 + 0.65, x0 + 0.85, ca["y"][0] - 0.05, ca["y"][0] - 0.035, 1.95, 2.12, 1)             # thermostat
+    pp = PLAN["griffonnages_pilier"]["plaque_perforee"]
+    box(mb, pp["x"][0], pp["x"][1], ca["y"][0] - 0.07, ca["y"][0] - 0.035, pp["z"][0], pp["z"][1], 3)   # plaque noire a trous
     sc.unique("pilier_griffonne", mb)
 
 
 # ------------------------------------------------------- portes-fenetres, fenetres
-def vitrerie(mb, P, u0, u1, v0, v1, w, cols, rangs, epb=0.022, prof=0.05, mat=0):
+def vitrerie(mb, P, u0, u1, v0, v1, w, cols, rangs, epb=0.032, prof=0.07, mat=0):
     """Petits bois d'un vantail : cols x rangs carreaux."""
     for i in range(1, cols):
         u = u0 + (u1 - u0) * i / cols
@@ -390,22 +393,22 @@ def fenetres(sc):
     gri = MB(["grille"], ferme=False)
     for c in pfr["centres_y"]:
         u0, u1 = c - larg / 2, c + larg / 2
-        ch = 0.085
+        ch = pfr["chambranle"]
         v1 = pfr["hauteur_ouverture"]
         # dormant
-        box(mb, u0, u0 + ch, 0.0, v1, xw - 0.04, xw + 0.04, 0, PX)
-        box(mb, u1 - ch, u1, 0.0, v1, xw - 0.04, xw + 0.04, 0, PX)
-        box(mb, u0, u1, v1 - ch, v1, xw - 0.04, xw + 0.04, 0, PX)
+        box(mb, u0, u0 + ch, 0.0, v1, xw - 0.065, xw + 0.065, 0, PX)
+        box(mb, u1 - ch, u1, 0.0, v1, xw - 0.065, xw + 0.065, 0, PX)
+        box(mb, u0, u1, v1 - ch, v1, xw - 0.065, xw + 0.065, 0, PX)
         # traverse entre vantaux et imposte, traverse haute du panneau
-        box(mb, u0, u1, pfr["vitrage"][1], pfr["imposte"][0], xw - 0.045, xw + 0.045, 0, PX)
-        box(mb, u0, u1, pfr["panneau_bas"] - 0.05, pfr["panneau_bas"] + 0.03, xw - 0.05, xw + 0.05, 0, PX)
+        box(mb, u0, u1, pfr["vitrage"][1], pfr["imposte"][0], xw - 0.075, xw + 0.075, 0, PX)
+        box(mb, u0, u1, pfr["panneau_bas"] - 0.05, pfr["panneau_bas"] + 0.03, xw - 0.08, xw + 0.08, 0, PX)
         # panneau plein du bas, avec deux cadres en relief
         box(mb, u0 + ch, u1 - ch, 0.0, pfr["panneau_bas"] - 0.05, xw - 0.025, xw + 0.025, 0, PX)
         for s in (-1, 1):
             cu = c + s * 0.33
             box(mb, cu - 0.24, cu + 0.24, 0.12, 0.82, xw - 0.04, xw - 0.025, 0, PX)
         # montant central et vantaux
-        box(mb, c - 0.03, c + 0.03, pfr["panneau_bas"], pfr["vitrage"][1], xw - 0.04, xw + 0.04, 0, PX)
+        box(mb, c - 0.03, c + 0.03, pfr["panneau_bas"], pfr["vitrage"][1], xw - 0.065, xw + 0.065, 0, PX)
         for s0, s1 in ((u0 + ch, c - 0.03), (c + 0.03, u1 - ch)):
             vitrerie(mb, PX, s0, s1, pfr["panneau_bas"], pfr["vitrage"][1], xw, pb["vantail_colonnes"], pb["vantail_rangees"])
         vitrerie(mb, PX, u0 + ch, u1 - ch, pfr["imposte"][0], v1 - ch, xw, pb["imposte_colonnes"], pb["imposte_rangees"])
@@ -433,6 +436,26 @@ def fenetres(sc):
         vitrerie(mb, PX, u0 + ch, u1 - ch, v0 + ch, v1 - ch, xg, max(2, round(w / 0.45)), 4)
         q = [vit.add(PX(u, v, xg)) for u, v in ((u0 + ch, v0 + ch), (u1 - ch, v0 + ch), (u1 - ch, v1 - ch), (u0 + ch, v1 - ch))]
         vit.face(q, 0)
+    # volets a persiennes ouverts contre la facade (cote rue) : un vantail de chaque cote de chaque porte-fenetre
+    vo = MB(["volet"])
+    for c in pfr["centres_y"]:
+        for s_ in (-1, 1):
+            ub = c + s_ * (larg / 2 + 0.05)
+            xo = LARGEUR + E_RUE
+            box(vo, ub - 0.02, ub + 0.02, 0.0, pfr["hauteur_ouverture"] - 0.05, xo + 0.02, xo + 0.72, 0, PX)
+            zz = 0.1
+            while zz < pfr["hauteur_ouverture"] - 0.2:
+                box(vo, ub - 0.032, ub + 0.032, zz, zz + 0.03, xo + 0.04, xo + 0.70, 0, PX)
+                zz += 0.075
+    sc.unique("volets", vo)
+    # persiennes a lames inclinees sur le bas des fenetres derriere l'arriere-bar
+    pe = MB(["volet"])
+    for c, w in zip(fg["centres_y"], fg["largeurs"]):
+        zz = fg["allege"] + 0.1
+        while zz < fg["allege"] + 0.1 + 0.5 * (fg["linteau"] - fg["allege"]):
+            box_m(pe, (-0.30, c, zz), (0.07, w - 0.12, 0.014), Matrix.Rotation(math.radians(38), 3, "Y"), 0)
+            zz += 0.075
+    sc.unique("persiennes", pe)
     sc.unique("fenetres_bois", mb)
     sc.unique("fenetres_verre", vit)
     sc.unique("grilles", gri)
@@ -441,18 +464,15 @@ def fenetres(sc):
 def exterieur(sc):
     """Fond vu par les fenetres : facade d'en face, ciel, cour lumineuse derriere l'arriere-salle."""
     mb = MB(["facade_ext"])
-    box(mb, 12.5, 13.2, -8.0, 30.0, -0.5, 10.0)                      # facade en face de la rue de Chartres
-    box(mb, -7.5, -6.8, -8.0, 30.0, -0.5, 10.0)                      # facade en face de la rue Saint-Louis
+    box(mb, 12.5, 13.2, -8.0, 30.0, -0.5, 4.2)                      # facade en face de la rue de Chartres
+    box(mb, -7.5, -6.8, -8.0, 30.0, -0.5, 2.4)                      # facade en face de la rue Saint-Louis
     box(mb, -7.5, 13.2, -0.5, 0.0, -0.8, -0.3)                       # chaussee (presque cachee)
     sc.unique("exterieur", mb)
     mb = MB(["cour"], ferme=False)
     q = [mb.add((x, Y_FIN + 2.6, z)) for x, z in ((0.5, -0.2), (6.3, -0.2), (6.3, 5.5), (0.5, 5.5))]
     mb.face(q, 0)
     sc.unique("cour_lumineuse", mb)
-    mb = MB(["plante"], lisse=True)
-    for (x, y, z, r) in ((3.0, Y_FIN + 1.4, 0.7, 0.55), (4.1, Y_FIN + 1.9, 0.9, 0.6), (3.5, Y_FIN + 1.2, 1.7, 0.45)):
-        lathe(mb, [(0, -r), (r * 0.7, -r * 0.7), (r, 0), (r * 0.7, r * 0.7), (0, r)], x, y, z, 8, 0)
-    sc.unique("plantes_cour", mb)
+    # la cour : plantes en pots (placees avec le mobilier)
 
 
 # ----------------------------------------------------------------------- bouteilles
@@ -585,12 +605,22 @@ def arriere_bar(sc):
     # plan de travail
     y = y0 + 0.1
     while y < y1 - 0.1:
-        if rnd.random() < HYPOTHESES["bouteilles_prob_ledge"]:
+        if rnd.random() < HYPOTHESES["bouteilles_prob_ledge"] and abs(y - ab["caisse"]["y"]) > 0.32:
             nom = rnd.choice(noms)
             sc.objet("bouteille", sc.meshes["bt_" + nom], (rnd.choice((0.3, 0.52)), y, zs + 0.06), (0, 0, rnd.uniform(0, 6.28)), rnd.uniform(0.92, 1.1),
                      rnd.choice(TEINTES))
             placees += 1
         y += rnd.uniform(0.11, 0.26)
+    # caisse enregistreuse sur le plan de travail (ecran inclinee, tiroir, clavier)
+    cq = ab["caisse"]
+    mc = MB(["appareil", "metal_sombre", "cour"])
+    yc = cq["y"]
+    box(mc, 0.12, 0.12 + cq["profondeur"], yc - cq["largeur"] / 2, yc + cq["largeur"] / 2, zs + 0.06, zs + 0.2, 1)
+    box_m(mc, (0.30, yc, zs + 0.27), (0.2, cq["largeur"] - 0.02, 0.03), Matrix.Rotation(math.radians(-20), 3, "Y"), 1)
+    box_m(mc, (0.19, yc, zs + 0.45), (0.025, 0.3, 0.2), Matrix.Rotation(math.radians(-12), 3, "Y"), 1)
+    box_m(mc, (0.178, yc, zs + 0.45), (0.01, 0.27, 0.17), Matrix.Rotation(math.radians(-12), 3, "Y"), 2)
+    box(mc, 0.17, 0.21, yc - 0.03, yc + 0.03, zs + 0.2, zs + 0.34, 0)
+    sc.unique("caisse", mc)
     for bu in ab["bustes"]:
         sc.objet("buste", sc.meshes["buste"], (0.28, bu["y"], bu["z"]), (0, 0, -math.pi / 2 + rnd.uniform(-0.2, 0.2)), 1.3)
     return placees
@@ -634,17 +664,39 @@ def mobilier_modeles(sc):
     mb = MB(["verre_bouteille"], lisse=True)
     lathe(mb, [(0, 0.004), (0.028, 0.004), (0.033, 0.12), (0.03, 0.12), (0.026, 0.01), (0, 0.01)], 0, 0, 0, 10, 0)
     sc.maillage("verre", mb)
+    mb = MB(["terre", "plante"], lisse=True)
+    lathe(mb, [(0, 0), (0.15, 0), (0.2, 0.3), (0.21, 0.32), (0.18, 0.32), (0, 0.30)], 0, 0, 0, 12, 0)
+    rp = random.Random(5)
+    for k in range(14):                       # palmes : arcs qui s'elevent puis retombent
+        a = 2 * math.pi * k / 14 + rp.uniform(-0.2, 0.2)
+        L = rp.uniform(0.7, 1.15)
+        pts = [(0.03 * math.cos(a), 0.03 * math.sin(a), 0.3)]
+        for i in range(1, 7):
+            t = i / 6
+            rad = L * 0.75 * t
+            z = 0.32 + L * (1.05 * t - 0.95 * t * t) + 0.25
+            pts.append((rad * math.cos(a), rad * math.sin(a), z))
+        tube(mb, pts, [0.012 - 0.0015 * i for i in range(7)], 5, 1)
+        for i in range(2, 7):                 # folioles : petites lames le long de la palme
+            p = Vector(pts[i])
+            for sg in (-1, 1):
+                q = p + Vector((-math.sin(a) * sg, math.cos(a) * sg, -0.35)).normalized() * 0.16
+                tube(mb, [p, q], [0.006, 0.002], 4, 1)
+    sc.maillage("plante_pot", mb)
 
 
 def disposer_tables(sc):
     tc = PLAN["tables_chaises"]
     rnd = random.Random(tc["graine"])
-    positions = [(4.5, 1.6), (5.8, 3.0), (4.5, 4.4), (5.8, 5.7), (3.7, 6.3)]
-    for x in (2.55, 4.25, 5.95):
-        for y in (9.3, 11.0, 12.7, 14.2):
+    positions = []
+    for y in (1.3, 3.0, 4.7, 6.2):                    # salle avant
+        for x in (2.4, 4.1, 5.8):
             positions.append((x, y))
-    positions = [p for p in positions if not (p == (2.55, 9.3))]
+    for y in (9.4, 11.0, 12.6, 14.0):                 # salle du bar, cote rue
+        for x in (4.4, 5.9):
+            positions.append((x, y))
     positions = positions[: tc["nombre_tables"]]
+    sc.sieges = []
     for (x, y) in positions:
         sc.objet("table", sc.meshes["table"], (x, y, 0.0), (0, 0, rnd.uniform(0, 6.28)), 1.0)
         n = rnd.choice((2, 3, 3, 4))
@@ -653,23 +705,81 @@ def disposer_tables(sc):
             a = a0 + k * 2 * math.pi / n + rnd.uniform(-0.25, 0.25)
             d = 0.52 + rnd.uniform(0.0, 0.08)
             cx_, cy_ = x + d * math.cos(a), y + d * math.sin(a)
-            if cx_ > LARGEUR - 0.25 or cx_ < 0.9 or cy_ > 14.6 or cy_ < 0.9:
+            if cx_ > LARGEUR - 0.25 or cx_ < 0.8 or cy_ > 14.6 or cy_ < 0.5 or 6.9 < cy_ < 8.1 or (cy_ > 8.1 and cx_ < 2.4):
                 continue
-            sc.objet("chaise", sc.meshes["chaise"], (cx_, cy_, 0.0), (0, 0, a + math.pi + rnd.uniform(-0.12, 0.12)), 1.0)
+            rz = a + math.pi + rnd.uniform(-0.12, 0.12)
+            sc.objet("chaise", sc.meshes["chaise"], (cx_, cy_, 0.0), (0, 0, rz), 1.0)
+            sc.sieges.append(("chaise", cx_, cy_, rz))
         if rnd.random() < 0.7:
             sc.objet("verre", sc.meshes["verre"], (x + rnd.uniform(-0.2, 0.2), y + rnd.uniform(-0.2, 0.2), 0.752), (0, 0, 0), 1.0, (0.8, 0.85, 0.8, 1))
-    # tabourets du comptoir
+    # tabourets du comptoir (face au comptoir, a x = 2,58)
+    cy0 = PLAN["comptoir"]["y"][0]
     for i in range(8):
-        sc.objet("tabouret", sc.meshes["tabouret"], (2.58, 1.0 + 0.66 * i, 0.0), (0, 0, rnd.uniform(0, 6.28)), 1.0)
-    for i in range(4):
-        sc.objet("tabouret", sc.meshes["tabouret"], (1.15, 8.9 + 0.8 * i, 0.0), (0, 0, rnd.uniform(0, 6.28)), 1.0)
+        y = cy0 + 0.5 + 0.62 * i
+        sc.objet("tabouret", sc.meshes["tabouret"], (2.58, y, 0.0), (0, 0, math.pi + rnd.uniform(-0.3, 0.3)), 1.0)
+        sc.sieges.append(("tabouret", 2.58, y, math.pi))
     # arriere-salle
-    for (x, y) in ((2.2, 18.0), (4.8, 18.7)):
-        sc.objet("table", sc.meshes["table"], (x, y, 0.0), (0, 0, 0), 1.0)
-        for k in range(3):
-            a = 0.8 + k * 2.2
-            sc.objet("chaise", sc.meshes["chaise"], (x + 0.5 * math.cos(a), y + 0.5 * math.sin(a), 0.0), (0, 0, a + math.pi), 1.0)
+    ar = PLAN["arriere_salle"]
+    for (x, y) in ar["tables"]:
+        sc.objet("table", sc.meshes["table"], (x, y, 0.0), (0, 0, rnd.uniform(0, 6.28)), 1.0)
+        n = rnd.choice((3, 4))
+        a0 = rnd.uniform(0, 6.28)
+        for k in range(n):
+            a = a0 + k * 2 * math.pi / n
+            cx_, cy_ = x + 0.55 * math.cos(a), y + 0.55 * math.sin(a)
+            if not (0.5 < cx_ < 6.4 and 16.2 < cy_ < 20.4):
+                continue
+            sc.objet("chaise", sc.meshes["chaise"], (cx_, cy_, 0.0), (0, 0, a + math.pi), 1.0)
+            sc.sieges.append(("chaise", cx_, cy_, a + math.pi))
+        sc.objet("verre", sc.meshes["verre"], (x + 0.1, y, 0.752), (0, 0, 0), 1.0, (0.8, 0.85, 0.8, 1))
+    # plantes en pots
+    for (x, y, k) in ((0.55, 16.5, 1.0), (6.25, 16.3, 0.9), (0.55, 20.3, 1.1), (6.25, 20.2, 1.0), (3.0, 20.3, 0.8), (2.7, Y_FIN + 1.7, 1.8), (4.3, Y_FIN + 1.4, 1.6)):
+        sc.objet("plante_pot", sc.meshes["plante_pot"], (x, y, 0.0), (0, 0, rnd.uniform(0, 6.28)), k)
 
+
+def mannequins_modeles(sc):
+    """Figurants neutres (variante de rendu seulement) : volumes simples, sans visage, couleur de vetement par la couleur d'objet."""
+    mb = MB(["mannequin", "platre"], lisse=True)
+    for sy in (-1, 1):
+        box_m(mb, (0.15, sy * 0.1, 0.56), (0.56, 0.17, 0.13), Matrix.Identity(3), 0)                       # cuisse
+        tube(mb, [(0.4, sy * 0.1, 0.5), (0.42, sy * 0.1, 0.06)], 0.052, 8, 0)                              # jambe
+        box_m(mb, (0.5, sy * 0.1, 0.03), (0.22, 0.1, 0.06), Matrix.Identity(3), 0)                         # pied
+        tube(mb, [(-0.04, sy * 0.2, 1.05), (0.12, sy * 0.23, 0.8), (0.38, sy * 0.17, 0.78)], 0.04, 8, 0)    # bras
+        lathe(mb, [(0, 0), (0.04, 0), (0.04, 0.09), (0, 0.09)], 0.4, sy * 0.17, 0.74, 8, 1)               # main
+    lathe(mb, [(0, 0.55), (0.12, 0.55), (0.15, 0.65), (0.165, 0.85), (0.17, 1.0), (0.14, 1.1), (0.06, 1.14), (0, 1.14)], -0.05, 0.0, 0.0, 14, 0, sx=0.8, sy=1.5)
+    tube(mb, [(-0.04, 0, 1.1), (-0.03, 0, 1.2)], 0.04, 8, 1)
+    lathe(mb, [(0, 1.1), (0.075, 1.12), (0.095, 1.2), (0.085, 1.29), (0.04, 1.34), (0, 1.35)], -0.02, 0.0, 0.0, 12, 1, sx=0.95, sy=0.9)
+    sc.maillage("assis", mb)
+    mb = MB(["mannequin", "platre"], lisse=True)
+    for sy in (-1, 1):
+        tube(mb, [(0, sy * 0.1, 0.92), (0, sy * 0.1, 0.05)], 0.065, 8, 0)
+        box_m(mb, (0.08, sy * 0.1, 0.03), (0.26, 0.11, 0.06), Matrix.Identity(3), 0)
+        tube(mb, [(0, sy * 0.22, 1.42), (0.02, sy * 0.24, 1.15), (0.2, sy * 0.2, 1.0)], 0.04, 8, 0)
+        lathe(mb, [(0, 0), (0.04, 0), (0.04, 0.09), (0, 0.09)], 0.2, sy * 0.2, 0.95, 8, 1)
+    lathe(mb, [(0, 0.85), (0.14, 0.85), (0.17, 1.0), (0.18, 1.25), (0.15, 1.45), (0.06, 1.5), (0, 1.5)], 0, 0, 0, 14, 0, sx=0.8, sy=1.5)
+    tube(mb, [(0, 0, 1.45), (0, 0, 1.56)], 0.04, 8, 1)
+    lathe(mb, [(0, 1.5), (0.075, 1.52), (0.095, 1.6), (0.085, 1.69), (0.04, 1.74), (0, 1.75)], 0, 0, 0, 12, 1, sx=0.95, sy=0.9)
+    sc.maillage("debout", mb)
+
+
+def figurants(sc):
+    rnd = random.Random(77)
+    palette = [(0.02, 0.02, 0.025, 1), (0.75, 0.72, 0.68, 1), (0.55, 0.08, 0.06, 1), (0.10, 0.18, 0.40, 1), (0.85, 0.80, 0.70, 1), (0.25, 0.28, 0.20, 1),
+               (0.60, 0.30, 0.10, 1), (0.8, 0.5, 0.55, 1), (0.30, 0.30, 0.34, 1)]
+    n = 0
+    for kind, x, y, rz in sc.sieges:
+        if rnd.random() > (0.55 if kind == "chaise" else 0.6):
+            continue
+        if any(math.hypot(x - ex, y - ey) < 1.4 for ex, ey in EVITER):          # pas de figurant dans l'objectif
+            continue
+        z0 = 0.0 if kind == "chaise" else 0.32
+        sc.objet("figurant", sc.meshes["assis"], (x - 0.02 * math.cos(rz), y - 0.02 * math.sin(rz), z0), (0, 0, rz), rnd.uniform(0.94, 1.06), rnd.choice(palette))
+        n += 1
+    cy0, cy1 = PLAN["comptoir"]["y"]
+    for y in (cy0 + 1.3, cy0 + 3.6):
+        sc.objet("barman", sc.meshes["debout"], (0.95, y, 0.0), (0, 0, 0.0), 1.0, (0.88, 0.86, 0.82, 1))
+        n += 1
+    return n
 
 def comptoirs(sc):
     c = PLAN["comptoir"]
@@ -696,20 +806,7 @@ def comptoirs(sc):
         tube(mb, [(x1, yy, c["repose_pieds_z"]), (xr, yy, c["repose_pieds_z"])], 0.013, 6, 2)
         yy += 1.2
     sc.unique("comptoir", mb)
-    # contre-bar lateral de la grande salle + tireuse
-    cb = PLAN["contre_bar_salle"]
-    mb = MB(["acajou_sombre", "acajou", "laiton", "plan_noir"])
-    box(mb, cb["x"][0], cb["x"][1], cb["y"][0], cb["y"][1], 0.0, cb["hauteur"] - 0.05, 1)
-    box(mb, cb["x"][0], cb["x"][1] + 0.1, cb["y"][0] - 0.05, cb["y"][1] + 0.05, cb["hauteur"] - 0.05, cb["hauteur"], 0)
-    for i in range(5):
-        a = cb["y"][0] + 0.1 + i * 0.62
-        box(mb, cb["x"][1], cb["x"][1] + 0.03, a, a + 0.52, 0.12, 0.85, 3)
-    # tireuse : colonne de laiton avec poignee
-    ytap = 0.5 * (cb["y"][0] + cb["y"][1])
-    lathe(mb, [(0, 0), (0.06, 0), (0.06, 0.03), (0.03, 0.05), (0.028, 0.3), (0.035, 0.32), (0, 0.33)], 0.4, ytap, cb["hauteur"], 12, 2)
-    tube(mb, [(0.4, ytap, cb["hauteur"] + 0.28), (0.5, ytap, cb["hauteur"] + 0.2), (0.5, ytap, cb["hauteur"] + 0.12)], 0.012, 6, 2)
-    tube(mb, [(0.4, ytap, cb["hauteur"] + 0.3), (0.4, ytap, cb["hauteur"] + 0.42)], 0.011, 6, 2)
-    sc.unique("contre_bar", mb)
+
 
 
 # ---------------------------------------------------------------- luminaires
@@ -727,13 +824,31 @@ def luminaire_modeles(sc):
     for k in range(6):
         a0, a1 = 2 * math.pi * k / 6, 2 * math.pi * (k + 1) / 6
         p = [mb.add((r * math.cos(a) * 0.985, r * math.sin(a) * 0.985, z)) for a, z in ((a0, zb + 0.09), (a1, zb + 0.09), (a1, -0.115), (a0, -0.115))]
-        mb.face(p, 1)
-        mb.face(p[::-1], 1)
+        uvq = [(0, 0), (1, 0), (1, 1), (0, 1)]
+        mb.face(p, 1, uvq)
+        mb.face(p[::-1], 1, uvq[::-1])
     tube(mb, cercle((0, 0, zb + 0.2), r + 0.002, "xy", 18), 0.006, 4, 0, True)
+    tube(mb, cercle((0, 0, -0.125), r + 0.012, "xy", 18), 0.007, 5, 0, True)
+    tube(mb, cercle((0, 0, zb + 0.1), r + 0.012, "xy", 18), 0.007, 5, 0, True)
+    # volutes de laiton aux six montants (spirale dans le plan radial), fleuron, pendeloque
+    for k in range(6):
+        a = 2 * math.pi * k / 6
+        ca, sa = math.cos(a), math.sin(a)
+        for sgn in (1, -1):
+            pts = []
+            for i in range(10):
+                t = i / 9.0
+                rad = r + 0.012 + 0.04 * math.sin(t * math.pi * 1.2)
+                z = -0.2 + sgn * (0.02 + 0.06 * t) if sgn > 0 else zb + 0.2 - (0.02 + 0.06 * t)
+                tang = (a + sgn * 0.17 * math.sin(t * 3.0))
+                pts.append((rad * math.cos(tang), rad * math.sin(tang), z))
+            tube(mb, pts, 0.0045, 4, 0, False, False)
+    lathe(mb, [(0, 0.055), (0.012, 0.04), (0.02, 0.03), (0.012, 0.015), (0.0, 0.0)], 0, 0, 0.0, 8, 0)
+    lathe(mb, [(0, zb - 0.04), (0.012, zb - 0.045), (0.02, zb - 0.07), (0.012, zb - 0.095), (0, zb - 0.105)], 0, 0, 0, 8, 0)
     for k in range(lan["bougies"]):
         a = 2 * math.pi * k / lan["bougies"] + 0.5
         bx, by = 0.06 * math.cos(a), 0.06 * math.sin(a)
-        lathe(mb, [(0, zb + 0.09), (0.013, zb + 0.09), (0.013, zb + 0.27), (0, zb + 0.27)], bx, by, 0, 8, 2)
+        lathe(mb, [(0, zb + 0.09), (0.03, zb + 0.09), (0.03, zb + 0.105), (0.016, zb + 0.115), (0.013, zb + 0.13), (0.013, zb + 0.27), (0, zb + 0.27)], bx, by, 0, 8, 2)
         lathe(mb, [(0, zb + 0.27), (0.007, zb + 0.275), (0.0075, zb + 0.30), (0.003, zb + 0.322), (0, zb + 0.33)], bx, by, 0, 8, 3)
     sc.maillage("lanterne", mb)
     # chaine
@@ -798,7 +913,7 @@ def luminaires(sc):
             loc, rz, ln = (p["x"], p["y"], p["z"]), 0.0, (p["x"], p["y"] - 0.18, p["z"] + 0.1)
         else:           # cloison (face avant ou arriere)
             front = p["y"] <= 7.5
-            loc = (p["x"], p["y"] - (0.0 if front else 0.0), p["z"])
+            loc = (p["x"], p["y"], p["z"])
             rz = 0.0 if front else math.pi
             ln = (p["x"], p["y"] + (-0.18 if front else 0.18), p["z"] + 0.1)
         sc.objet("applique", sc.meshes["applique"], loc, (0, 0, rz), 1.0)
@@ -841,7 +956,6 @@ def conduits(sc):
 def cadres(sc):
     cf = PLAN["cadres"]
     rnd = random.Random(cf["graine"])
-    # images
     imgs = {"portrait": [], "paysage": []}
 
     def mk(nom, arr):
@@ -852,91 +966,84 @@ def cadres(sc):
         im.colorspace_settings.name = "sRGB"
         return MS.toile_peinte(im, nom)
 
-    for i in range(16):
+    for i in range(26):
         imgs["portrait"].append(mk(f"portrait{i}", TX.portrait(i)))
-    for i in range(3):
+    for i in range(8):
         imgs["portrait"].append(mk(f"affiche{i}", TX.affiche(i)))
-    for i in range(9):
-        imgs["paysage"].append(mk(f"gravure{i}", TX.gravure(i)))
     for i in range(4):
+        imgs["portrait"].append(mk(f"groupe{i}", TX.photo_nb(10 + i, 150, 190)))
+    for i in range(14):
+        imgs["paysage"].append(mk(f"gravure{i}", TX.gravure(i)))
+    for i in range(8):
         imgs["paysage"].append(mk(f"photo{i}", TX.photo_nb(i)))
-    for i in range(3):
-        imgs["portrait"].append(mk(f"portraitb{i}", TX.photo_nb(10 + i, 150, 190)))
     tailles = [("portrait", s) for s in cf["tailles_portrait"]] + [("paysage", s) for s in cf["tailles_paysage"]]
     b0, b1 = cf["bordure"]
     d = HYPOTHESES["epaisseur_cadre"]
 
-    def maillage_cadre(w, h, bord, p):
+    def maillage_cadre(w, h, bord):
         mb = MB(["bouchon"], ferme=True)
         W, Hh = w / 2 + bord, h / 2 + bord
-        # cotes du cadre : trapeze plein, boite fine
         box(mb, -W, W, -d, 0.0, -Hh, -h / 2, 0)
         box(mb, -W, W, -d, 0.0, h / 2, Hh, 0)
         box(mb, -W, -w / 2, -d, 0.0, -h / 2, h / 2, 0)
         box(mb, w / 2, W, -d, 0.0, -h / 2, h / 2, 0)
-        box(mb, -w / 2 - 0.006, w / 2 + 0.006, -d * 0.55, -d * 0.35, -h / 2 - 0.006, -h / 2, 0)     # feuillure
+        box(mb, -w / 2 - 0.006, w / 2 + 0.006, -d * 0.55, -d * 0.35, -h / 2 - 0.006, -h / 2, 0)
         return mb
 
-    cm = {}
-    pm = {}
+    cm, pm = {}, {}
     for tnom, (w, h) in tailles:
         key = f"{tnom}_{w}_{h}"
-        bord = rnd.choice((b0, b1))
-        cm[key] = sc.maillage("cadre_" + key, maillage_cadre(w, h, bord, key))
+        bord = b0 if w < 0.4 else b1
+        cm[key] = sc.maillage("cadre_" + key, maillage_cadre(w, h, bord))
         cm[key].materials.clear()
         cm[key].materials.append(MS.mat("cadre"))
         mp = MB(["bouchon"], ferme=False)
         q = [mp.add(p) for p in ((-w / 2, -0.014, -h / 2), (w / 2, -0.014, -h / 2), (w / 2, -0.014, h / 2), (-w / 2, -0.014, h / 2))]
         mp.face(q, 0, [(0, 0), (1, 0), (1, 1), (0, 1)])
         pm[key] = sc.maillage("image_" + key, mp)
-    # surfaces : (nom, normale, origine(u) -> position, u0, u1, z0, z1, trous, quota)
     arc_g, arc_d = PLAN["mur_fond"]["arcs"]
-    ca = PLAN["cloison_arc"]
-    L = PLAN["luminaires"]
     surfaces = [
-        dict(nom="gauche", n=(1, 0), pos=lambda u: (0.0, u), u=(8.3, 14.8), z=(1.25, 3.55),
-             trous=[(8.4, 11.6, 0, 1.6), (9.0, 9.5, 2.3, 2.8), (12.6, 13.1, 2.2, 2.7)], q=34),
-        dict(nom="fond", n=(0, -1), pos=lambda u: (u, 15.0), u=(0.2, 6.6), z=(1.1, 3.6),
-             trous=[(arc_g["x"] - 0.95, arc_g["x"] + 0.95, 0, 3.15), (arc_d["x"] - 0.95, arc_d["x"] + 0.95, 0, 3.15), (3.4, 3.8, 2.5, 3.1), (0.6, 1.2, 3.7, 4.0)], q=30),
-        dict(nom="cloison_arriere", n=(0, 1), pos=lambda u: (u, 8.0), u=(0.12, 1.1), z=(1.2, 3.5), trous=[(0.3, 0.7, 2.6, 3.0)], q=6),
-        dict(nom="cloison_arriere_d", n=(0, 1), pos=lambda u: (u, 8.0), u=(5.15, 6.6), z=(2.95, 3.6), trous=[], q=3),
-        dict(nom="cloison_avant", n=(0, -1), pos=lambda u: (u, 7.0), u=(0.12, 1.1), z=(1.2, 3.6), trous=[], q=5),
-        dict(nom="cloison_avant_d", n=(0, -1), pos=lambda u: (u, 7.0), u=(5.15, 6.6), z=(2.95, 3.6), trous=[(5.2, 5.6, 2.9, 3.2)], q=3),
-        dict(nom="bout", n=(0, 1), pos=lambda u: (u, 0.0), u=(0.9, 6.5), z=(1.3, 3.7), trous=[], q=20),
-        dict(nom="rue", n=(-1, 0), pos=lambda u: (LARGEUR, u), u=(0.0, 15.0), z=(1.3, 3.4),
-             trous=[(c - 0.78, c + 0.78, 0, 4.5) for c in PLAN["portes_fenetres_rue"]["centres_y"]], q=10),
-        dict(nom="arriere_salle_g", n=(1, 0), pos=lambda u: (0.0, u), u=(16.2, 20.4), z=(1.3, 3.2), trous=[], q=6),
+        dict(nom="gauche_avant", n=(1, 0), pos=lambda u: (0.0, u), u=(0.25, 6.85), z=(1.1, 3.95),
+             trous=[(2.05, 2.35, 2.3, 2.7), (5.05, 5.35, 2.2, 2.6), (1.1, 1.9, 3.7, 4.1)], q=42),
+        dict(nom="fond", n=(0, -1), pos=lambda u: (u, 15.0), u=(0.15, 6.65), z=(1.1, 3.95),
+             trous=[(arc_g["x"] - 0.95, arc_g["x"] + 0.95, 0, 3.15), (arc_d["x"] - 0.95, arc_d["x"] + 0.95, 0, 3.15), (3.4, 3.8, 2.5, 3.1), (0.6, 1.2, 3.7, 4.1)], q=40),
+        dict(nom="cloison_arriere", n=(0, 1), pos=lambda u: (u, 8.0), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
+        dict(nom="cloison_arriere_d", n=(0, 1), pos=lambda u: (u, 8.0), u=(5.1, 6.7), z=(2.9, 3.9), trous=[], q=6),
+        dict(nom="cloison_avant", n=(0, -1), pos=lambda u: (u, 7.0), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
+        dict(nom="cloison_avant_d", n=(0, -1), pos=lambda u: (u, 7.0), u=(5.1, 6.7), z=(2.9, 3.9), trous=[(5.7, 6.1, 2.9, 3.4)], q=6),
+        dict(nom="bout", n=(0, 1), pos=lambda u: (u, 0.0), u=(0.15, 6.7), z=(1.1, 3.95), trous=[], q=36),
+        dict(nom="rue", n=(-1, 0), pos=lambda u: (LARGEUR, u), u=(0.0, 20.6), z=(1.1, 3.95),
+             trous=[(c - 0.8, c + 0.8, 0, 4.5) for c in PLAN["portes_fenetres_rue"]["centres_y"]], q=44),
+        dict(nom="arriere_salle_g", n=(1, 0), pos=lambda u: (0.0, u), u=(16.1, 20.7), z=(1.1, 3.9), trous=[], q=18),
+        dict(nom="arriere_salle_fond", n=(0, -1), pos=lambda u: (u, Y_FIN), u=(0.15, 6.65), z=(1.1, 3.9),
+             trous=[(PLAN["arriere_salle"]["porte_cour"]["x"] - 0.8, PLAN["arriere_salle"]["porte_cour"]["x"] + 0.8, 0, 2.6)], q=14),
     ]
     nb = 0
-    couleurs = [((0.12, 0.055, 0.025, 0.0), 4), ((0.012, 0.010, 0.009, 0.0), 3), ((0.72, 0.48, 0.14, 0.9), 2), ((0.2, 0.06, 0.035, 0.0), 2), ((0.55, 0.52, 0.45, 0.0), 1)]
+    couleurs = [((0.12, 0.055, 0.025, 0.0), 4), ((0.012, 0.010, 0.009, 0.0), 3), ((0.72, 0.48, 0.14, 0.9), 3), ((0.2, 0.06, 0.035, 0.0), 2), ((0.55, 0.52, 0.45, 0.0), 1)]
     poids = [c for c, w in couleurs for _ in range(w)]
     for sf in surfaces:
         rects = list(sf["trous"])
-        nbs = 0
-        tries = 0
+        nbs, tries = 0, 0
         n = sf["n"]
-        rz = math.atan2(n[0], -n[1])
-        # local -Y -> n : rz tel que (sin rz, -cos rz) = n
-        rz = math.atan2(n[0], -n[1])
-        while nbs < sf["q"] and tries < 500:
+        rz = math.atan2(n[0], -n[1])      # local -Y -> n
+        while nbs < sf["q"] and tries < 1800:
             tries += 1
-            tnom, (w, h) = rnd.choice(tailles)
-            # la largeur doit tenir dans la surface
-            if w + 0.1 > sf["u"][1] - sf["u"][0]:
+            # gros cadres d'abord, puis on comble avec les petits
+            tnom, (w, h) = rnd.choice(tailles if tries < 700 else [t for t in tailles if t[1][1] < 0.6])
+            if w + 0.1 > sf["u"][1] - sf["u"][0] or h + 0.1 > sf["z"][1] - sf["z"][0]:
                 continue
-            bord = 0.05
+            bord = 0.04
             uc = rnd.uniform(sf["u"][0] + w / 2 + bord, sf["u"][1] - w / 2 - bord)
             zc = rnd.uniform(sf["z"][0] + h / 2 + bord, sf["z"][1] - h / 2 - bord)
-            r = (uc - w / 2 - bord - 0.03, uc + w / 2 + bord + 0.03, zc - h / 2 - bord - 0.03, zc + h / 2 + bord + 0.03)
+            r = (uc - w / 2 - bord - 0.02, uc + w / 2 + bord + 0.02, zc - h / 2 - bord - 0.02, zc + h / 2 + bord + 0.02)
             if any(not (r[1] < a or r[0] > b or r[3] < c or r[2] > dd) for (a, b, c, dd) in rects):
                 continue
             rects.append(r)
             key = f"{tnom}_{w}_{h}"
             x, y = sf["pos"](uc)
-            tilt = rnd.uniform(-0.03, 0.03)
-            ob = sc.objet("cadre", cm[key], (x, y, zc), (0, tilt, rz), 1.0, rnd.choice(poids))
-            mimg = rnd.choice(imgs[tnom])
-            ob2 = sc.objet("image", pm[key], (x, y, zc), (0, tilt, rz), 1.0, None, mimg)
+            tilt = rnd.uniform(-0.025, 0.025)
+            sc.objet("cadre", cm[key], (x, y, zc), (0, tilt, rz), 1.0, rnd.choice(poids))
+            sc.objet("image", pm[key], (x, y, zc), (0, tilt, rz), 1.0, None, rnd.choice(imgs[tnom]))
             nbs += 1
             nb += 1
     return nb
@@ -956,14 +1063,14 @@ def monde_et_lumiere(sc):
     so = sc.lampe("soleil", "SUN", (10, 5, 20), H["soleil_force"], H["soleil_rgb"], rot=d.to_track_quat("-Z", "Y").to_euler())
     so.data.angle = math.radians(1.0)
     # reflets chauds sous l'arcade de l'arriere-bar, eclairage de l'arriere-salle
-    for yc in (2.35, 4.6, 5.85):
+    for yc in PLAN["fenetres_gauche_bar"]["centres_y"]:
         sc.lampe("fond_arriere_bar", "POINT", (0.3, yc, 1.9), 25.0, (1.0, 0.7, 0.4), 0.08)
-    sc.lampe("arriere_salle", "POINT", (3.4, 17.6, 3.1), 260.0, (1.0, 0.68, 0.38), 0.1)
-    sc.lampe("arriere_salle3", "POINT", (1.8, 19.2, 2.4), 90.0, (1.0, 0.68, 0.38), 0.1)
-    sc.lampe("arriere_salle2", "POINT", (3.4, 20.0, 2.2), 30.0, (0.9, 0.9, 0.7), 0.1)
+    sc.lampe("arriere_salle", "POINT", (3.4, 17.6, 3.2), 120.0, (1.0, 0.68, 0.38), 0.1)
+    sc.lampe("arriere_salle3", "POINT", (1.8, 19.4, 2.6), 60.0, (1.0, 0.68, 0.38), 0.1)
+    sc.lampe("arriere_salle2", "POINT", (3.5, 20.3, 2.2), 40.0, (0.9, 0.9, 0.7), 0.1)
 
 
-def construire():
+def construire(avec_figurants=False):
     _griffonnages()
     sc = Scene()
     coque(sc)
@@ -980,6 +1087,9 @@ def construire():
     conduits(sc)
     n_cad = cadres(sc)
     monde_et_lumiere(sc)
+    if avec_figurants:
+        mannequins_modeles(sc)
+        print("[napoleon] figurants :", figurants(sc))
     print(f"[napoleon] objets : {sc.nb} ; bouteilles : {n_bout} ; cadres : {n_cad} ; maillages distincts : {len(sc.meshes)}")
     return sc
 

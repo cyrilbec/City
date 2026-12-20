@@ -1,7 +1,7 @@
 """Rendus Cycles de l'interieur du Napoleon, depuis des points de vue proches des trois photos d'interieur.
 
 Usage (depuis la racine du projet) :
-  blender -b --factory-startup -P references/napoleon_house/modele/rendu_salles.py -- [--vues 01,02] [--samples 128] [--scale 100] [--cpu] [--sans-halo]
+  blender -b --factory-startup -P references/napoleon_house/modele/rendu_salles.py -- [--vues 01,02] [--samples 128] [--scale 100] [--cpu] [--sans-halo] [--figurants]
 Images dans modele/rendus/<vue>.png. Le modele est construit en memoire par build_salles.construire() (rien n'est sauvegarde).
 """
 import bpy
@@ -22,25 +22,29 @@ SORTIE = os.path.join(ICI, "rendus")
 
 # oeil, cible, focale (mm, capteur 36), resolution, photo imitee. Les rendus sont relatifs a l'unite de la photo (3:4 ou 4:3).
 VUES = [
-    dict(nom="01_bar", oeil=(4.35, 1.25, 1.25), cible=(0.3, 4.4, 2.15), focale=15.5, res=(1400, 1050),
+    dict(nom="01_bar", oeil=(4.5, 9.0, 1.25), cible=(1.0, 13.4, 2.1), focale=15.0, res=(1400, 1050),
          photo="Napoleon_House_Bar,_New_Orleans,_April_2022.jpg"),
-    dict(nom="02_arc", oeil=(4.45, 8.75, 1.30), cible=(3.9, 4.6, 2.2), focale=16.0, res=(1050, 1400),
+    dict(nom="02_arc", oeil=(4.35, 5.4, 1.30), cible=(3.2, 11.5, 2.3), focale=17.0, res=(1050, 1400),
          photo="New_Orleans_early_June_2023_-_Inside_Napoleon_House.jpg"),
-    dict(nom="03_salle", oeil=(1.9, 8.35, 1.35), cible=(3.5, 15.0, 2.0), focale=15.5, res=(1400, 1050),
+    dict(nom="03_salle", oeil=(2.6, 8.7, 1.30), cible=(3.5, 15.0, 1.95), focale=15.5, res=(1400, 1050),
          photo="New_Orleans_early_June_2023_-_The_Napoleon_House.jpg"),
-    # vues d'ensemble pour verifier la geometrie
+    # vues de controle de la geometrie
     dict(nom="x1_enfilade", oeil=(3.4, 0.3, 1.6), cible=(3.4, 15.0, 1.8), focale=16.0, res=(1400, 1050), photo=None),
-    dict(nom="x2_arriere_bar", oeil=(3.2, 3.6, 1.6), cible=(0.3, 3.6, 2.2), focale=22.0, res=(1400, 1050), photo=None),
-    dict(nom="x3_rue", oeil=(0.6, 12.0, 1.5), cible=(6.8, 11.0, 1.8), focale=18.0, res=(1400, 1050), photo=None),
-    dict(nom="x4_fond", oeil=(3.4, 9.0, 1.5), cible=(3.4, 16.5, 1.8), focale=22.0, res=(1400, 1050), photo=None),
+    dict(nom="x2_arriere_bar", oeil=(3.2, 11.6, 1.6), cible=(0.3, 11.6, 2.2), focale=22.0, res=(1400, 1050), photo=None),
+    dict(nom="x3_rue", oeil=(0.6, 3.0, 1.5), cible=(6.8, 4.0, 1.8), focale=18.0, res=(1400, 1050), photo=None),
+    dict(nom="x4_fond", oeil=(3.4, 9.0, 1.5), cible=(3.4, 16.5, 1.8), focale=20.0, res=(1400, 1050), photo=None),
+    dict(nom="x5_arriere_salle", oeil=(3.4, 16.2, 1.5), cible=(3.4, 20.8, 1.8), focale=16.0, res=(1400, 1050), photo=None),
+    dict(nom="x7_lanterne", oeil=(2.5, 1.2, 2.45), cible=(3.4, 2.4, 2.85), focale=45.0, res=(1050, 1400), photo=None),
+    dict(nom="x8_volets", oeil=(10.5, 4.6, 1.9), cible=(7.35, 3.7, 1.9), focale=22.0, res=(1400, 1050), photo=None),
+    dict(nom="x6_pilier", oeil=(4.0, 5.2, 1.5), cible=(5.8, 7.0, 1.6), focale=22.0, res=(1050, 1400), photo=None),
 ]
 
-REGLAGES = {"exposition": 0.1, "look": "None"}
+REGLAGES = {"exposition": 0.9, "look": "None"}
 
 
 def lire_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False}
+    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False, "figurants": False}
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -53,6 +57,8 @@ def lire_args():
         elif k == "--expo":
             a["expo"] = float(argv[i + 1])
             i += 1
+        elif k == "--figurants":
+            a["figurants"] = True
         elif k == "--sans-halo":
             a["sans_halo"] = True
         elif k == "--cpu":
@@ -107,7 +113,7 @@ def regler_cycles(sc, args):
         pass
 
 
-def halo(chemin, seuil=0.78, force=0.55, rayon=14):
+def halo(chemin, seuil=0.86, force=0.4, rayon=14):
     """Halo doux autour des sources (lanternes, vitrages) : eblouissement de l'objectif des photos. Compose dans l'espace de
     l'image (comme blender/optique.py du projet) ; ne change rien a la scene."""
     import numpy as np
@@ -145,7 +151,7 @@ def rendre(sc, v, args):
     sc.camera = cam
     sc.render.resolution_x, sc.render.resolution_y = v["res"]
     sc.render.resolution_percentage = args["scale"]
-    sc.render.filepath = os.path.join(SORTIE, v["nom"] + ".png")
+    sc.render.filepath = os.path.join(SORTIE, v["nom"] + ("_figurants" if args["figurants"] else "") + ".png")
     t = time.time()
     bpy.ops.render.render(write_still=True)
     if not args["sans_halo"]:
@@ -157,7 +163,8 @@ def main():
     args = lire_args()
     os.makedirs(SORTIE, exist_ok=True)
     sc = bpy.context.scene
-    BS.construire()
+    BS.EVITER = [v["oeil"][:2] for v in VUES]
+    BS.construire(args["figurants"])
     regler_cycles(sc, args)
     for v in VUES:
         if args["vues"] is None or any(v["nom"].startswith(n) for n in args["vues"]):

@@ -92,56 +92,59 @@ CHEVEUX = [(0.05, 0.04, 0.03), (0.28, 0.20, 0.10), (0.50, 0.48, 0.44), (0.14, 0.
 
 
 def portrait(seed, w=192, h=240):
+    """Buste a l'huile : visage clair sur fond sombre, veston, col blanc, noeud papillon ou jabot ; invente."""
     rng = np.random.default_rng(1000 + seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     X, Y = xx / w, yy / h
     fond = np.array(FONDS[rng.integers(len(FONDS))])
-    img = fond[None, None, :] * (0.7 + 0.5 * (1 - Y)[..., None] * (0.7 + 0.6 * X[..., None]))
-    peau = np.array(PEAUX[rng.integers(len(PEAUX))]) * 0.8
+    img = fond[None, None, :] * (0.6 + 0.9 * (1 - Y)[..., None] * (0.6 + 0.7 * X[..., None]))
+    peau = np.array(PEAUX[rng.integers(len(PEAUX))])
     habit = np.array(HABITS[rng.integers(len(HABITS))])
     cheveu = np.array(CHEVEUX[rng.integers(len(CHEVEUX))])
     femme = rng.random() < 0.3
     cx = 0.5 + rng.uniform(-0.05, 0.05)
-    cy = 0.37 + rng.uniform(-0.03, 0.03)
-    # epaules
-    ep = (_ellipse(X, Y, cx, 1.08, 0.46, 0.46) < 1) & (Y > 0.62)
-    img[ep] = habit * (0.7 + 0.6 * X[ep][:, None])
-    # col / chemise
-    cv = (np.abs(X - cx) < (Y - 0.58) * 0.17) & (Y > 0.58) & (Y < 0.98) & ep
-    img[cv] = np.array([0.55, 0.50, 0.40]) if not femme else peau * 0.9
-    # noeud papillon ou collier
-    if not femme and rng.random() < 0.7:
-        nd = _ellipse(X, Y, cx, 0.62, 0.065, 0.025) < 1
-        img[nd] = habit * 0.7
-    # cou
-    cou = (np.abs(X - cx) < 0.07) & (Y > cy + 0.1) & (Y < 0.62)
-    img[cou] = peau * 0.7
-    # cheveux derriere la tete
-    if femme or rng.random() < 0.8:
-        ch = _ellipse(X, Y, cx, cy - 0.02, 0.19, 0.24) < 1
+    cy = 0.36 + rng.uniform(-0.03, 0.03)
+    ep = (_ellipse(X, Y, cx, 1.12, 0.5, 0.52) < 1) & (Y > 0.6)
+    img[ep] = habit * (0.8 + 0.7 * (1 - X[ep])[:, None])
+    # chemise : triangle clair sous le cou, revers du veston plus sombres
+    cv = (np.abs(X - cx) < (Y - 0.56) * 0.22) & (Y > 0.56) & (Y < 1.0) & ep
+    img[cv] = (np.array([0.80, 0.76, 0.66]) if not femme else peau * 0.95) * (0.8 + 0.3 * Y[cv][:, None])
+    if not femme and rng.random() < 0.8:
+        nd = _ellipse(X, Y, cx, 0.62, 0.07, 0.022) < 1
+        img[nd] = habit * 0.5
+    cou = (np.abs(X - cx) < 0.075) & (Y > cy + 0.12) & (Y < 0.6)
+    img[cou] = peau * 0.75
+    if femme or rng.random() < 0.7:
+        ch = _ellipse(X, Y, cx, cy - 0.03, 0.2, 0.25) < 1
         if femme:
-            ch |= _ellipse(X, Y, cx, cy + 0.12, 0.23, 0.25) < 1
+            ch |= _ellipse(X, Y, cx, cy + 0.12, 0.24, 0.27) < 1
         img[ch] = cheveu * (0.7 + 0.5 * Y[ch][:, None])
-    # tete
-    tete = _ellipse(X, Y, cx, cy, 0.145, 0.185)
+    tete = _ellipse(X, Y, cx, cy, 0.158, 0.2)
     m = tete < 1
-    lum = 0.30 + 0.50 * (1 - np.clip(tete, 0, 1)) + 0.22 * (0.5 - X)
-    img[m] = (peau[None, :] * lum[m][:, None])
-    # front chauve ou cheveux
-    front = _ellipse(X, Y, cx, cy - 0.10, 0.15, 0.09) < 1
-    if rng.random() < 0.75:
+    lum = 0.62 + 0.45 * (1 - np.clip(tete, 0, 1)) + 0.35 * (0.5 - X)
+    img[m] = peau[None, :] * lum[m][:, None]
+    front = _ellipse(X, Y, cx, cy - 0.12, 0.16, 0.085) < 1
+    if rng.random() < 0.7:
         img[front & m] = cheveu * 0.9
-    # yeux, bouche
     for s in (-1, 1):
-        ye = _ellipse(X, Y, cx + s * 0.06, cy - 0.015, 0.022, 0.011) < 1
-        img[ye] = img[ye] * 0.25
-    mo = _ellipse(X, Y, cx, cy + 0.095, 0.045, 0.008) < 1
-    img[mo] = peau * 0.45
-    if rng.random() < 0.4:
-        mou = _ellipse(X, Y, cx, cy + 0.075, 0.07, 0.014) < 1
+        ye = _ellipse(X, Y, cx + s * 0.062, cy - 0.015, 0.026, 0.013) < 1
+        img[ye] = img[ye] * 0.22
+        sour = _ellipse(X, Y, cx + s * 0.062, cy - 0.045, 0.034, 0.008) < 1
+        img[sour & m] = img[sour & m] * 0.55
+    nez = _ellipse(X, Y, cx, cy + 0.04, 0.014, 0.034) < 1
+    img[nez & m] = img[nez & m] * 0.8
+    mo = _ellipse(X, Y, cx, cy + 0.105, 0.05, 0.008) < 1
+    img[mo] = peau * 0.4
+    if rng.random() < 0.45:
+        mou = _ellipse(X, Y, cx, cy + 0.082, 0.075, 0.016) < 1
         img[mou & m] = cheveu * 0.9
-    img = flou(img.astype(np.float32), 3, 2)
-    img = _vieillir(rng, img)
+    img = flou(img.astype(np.float32), 2, 2)
+    img = _vieillir(rng, img, 0.8)
+    if rng.random() < 0.35:       # passe-partout creme
+        bd = int(0.1 * w)
+        mask = np.ones((h, w), bool)
+        mask[bd:-bd, bd:-bd] = False
+        img[mask] = np.array([0.72, 0.66, 0.50]) * (0.8 + 0.2 * rng.random())
     return _rgba(np.clip(img, 0, 1))
 
 
@@ -195,7 +198,7 @@ def photo_nb(seed, w=200, h=150):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     X, Y = xx / w, yy / h
     g = 0.55 + 0.25 * _fbm(rng, h, w, 40) + 0.2 * (0.5 - Y)
-    for _ in range(rng.integers(4, 9)):       # silhouettes de groupe
+    for _ in range(rng.integers(6, 14)):       # silhouettes de groupe
         px, py = rng.uniform(0.1, 0.9), rng.uniform(0.45, 0.8)
         g[_ellipse(X, Y, px, py - 0.1, 0.035, 0.05) < 1] = rng.uniform(0.5, 0.7)
         g[(_ellipse(X, Y, px, py + 0.12, 0.06, 0.14) < 1)] = rng.uniform(0.08, 0.3)
@@ -206,16 +209,28 @@ def photo_nb(seed, w=200, h=150):
 
 
 def affiche(seed, w=180, h=250):
-    """Affiche sans lettres : aplats et grandes formes."""
+    """Affiches sans lettres : aplats, grandes formes, bandes ; plusieurs partis pris graphiques."""
     rng = np.random.default_rng(4000 + seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     X, Y = xx / w, yy / h
-    fond = np.array([(0.15, 0.2, 0.32), (0.55, 0.12, 0.1), (0.1, 0.1, 0.12), (0.7, 0.6, 0.4)][seed % 4])
+    paletes = [((0.10, 0.14, 0.26), (0.85, 0.72, 0.45)), ((0.50, 0.10, 0.08), (0.90, 0.82, 0.62)), ((0.08, 0.09, 0.10), (0.75, 0.30, 0.15)),
+               ((0.72, 0.62, 0.42), (0.20, 0.12, 0.08)), ((0.12, 0.28, 0.25), (0.88, 0.80, 0.60)), ((0.20, 0.16, 0.30), (0.90, 0.60, 0.30))]
+    fond, clair = (np.array(c) for c in paletes[seed % len(paletes)])
     img = fond[None, None, :] * (0.7 + 0.5 * (1 - Y)[..., None])
-    forme = _ellipse(X, Y, 0.5, 0.45, 0.28, 0.2) < 1
-    img[forme] = np.array([0.85, 0.75, 0.55]) * (0.6 + 0.5 * Y[forme][:, None])
-    img[(Y > 0.8) & (Y < 0.85) & (X > 0.15) & (X < 0.85)] = 0.9
-    img[(Y > 0.88) & (Y < 0.92) & (X > 0.25) & (X < 0.75)] = 0.8
+    style = (seed // len(paletes) + seed) % 3
+    if style == 0:
+        forme = _ellipse(X, Y, 0.5, 0.42, 0.3, 0.2) < 1
+        img[forme] = clair * (0.6 + 0.5 * Y[forme][:, None])
+        img[(_ellipse(X, Y, 0.5, 0.42, 0.12, 0.2) < 1) & ~(_ellipse(X, Y, 0.5, 0.42, 0.05, 0.2) < 1)] *= 0.5
+    elif style == 1:
+        for k in range(6):
+            img[(Y > 0.1 + k * 0.13) & (Y < 0.16 + k * 0.13) & (np.abs(X - 0.5) < 0.38 - 0.03 * k)] = clair * (0.55 + 0.08 * k)
+    else:
+        tri = (Y > 0.15) & (Y < 0.7) & (np.abs(X - 0.5) < (Y - 0.15) * 0.6)
+        img[tri] = clair * 0.9
+        img[_ellipse(X, Y, 0.5, 0.5, 0.05, 0.05) < 1] = fond * 0.6
+    img[(Y > 0.82) & (Y < 0.86) & (X > 0.12) & (X < 0.88)] = clair * 0.85
+    img[(Y > 0.9) & (Y < 0.93) & (X > 0.3) & (X < 0.7)] = clair * 0.7
     img = flou(img.astype(np.float32), 1, 1)
     img = _vieillir(rng, img, 0.3)
     return _rgba(np.clip(img, 0, 1))
@@ -304,7 +319,7 @@ def griffonnages_bois(seed=2, w=1024, h=1024):
     """Feutre blanc et argent sur bois sombre : rgba."""
     rng = np.random.default_rng(5600 + seed)
     m = griffonnages(seed, w, h, 120)
-    bois = np.array([0.13, 0.06, 0.03])[None, None, :] * (0.7 + 0.7 * _fbm(rng, h, w, 40)[..., None])
+    bois = np.array([0.20, 0.09, 0.045])[None, None, :] * (0.7 + 0.7 * _fbm(rng, h, w, 40)[..., None])
     encre = np.array([0.75, 0.70, 0.60])
     img = bois * (1 - 0.8 * m[..., None]) + encre * (0.8 * m[..., None])
     return _rgba(np.clip(img, 0, 1))

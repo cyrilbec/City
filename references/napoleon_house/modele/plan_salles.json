@@ -1,5 +1,5 @@
 {
-  "titre": "Plan dimensionne de l'interieur du Napoleon (bar historique, 500 rue de Chartres) - v1, phase 1 : salles seules, hors de la ville",
+  "titre": "Plan dimensionne de l'interieur du Napoleon (bar historique, 500 rue de Chartres) - v2 : salle d'entree, cloison a grand arc, salle du bar le long du mur gauche, arriere-salle",
   "repere": {
     "origine": "Coin interieur gauche de la salle du bar, au sol (x=0, y=0, z=0)",
     "axe_X": "largeur, de 0 (mur gauche, arriere-bar) a 6,8 (mur de la rue de Chartres, a droite quand on regarde vers le fond)",
@@ -16,55 +16,124 @@
   },
   "salle": {
     "largeur": 6.8,
-    "longueur_bar": 7.0,
-    "cloison": {"de": 7.0, "a": 8.0},
-    "longueur_salle": {"de": 8.0, "a": 15.0},
-    "mur_fond": {"de": 15.0, "a": 15.8},
-    "arriere_salle": {"de": 15.8, "a": 20.8},
+    "cloison": {
+      "de": 7.0,
+      "a": 8.0
+    },
+    "mur_fond": {
+      "de": 15.0,
+      "a": 15.8
+    },
+    "arriere_salle": {
+      "de": 15.8,
+      "a": 20.8
+    },
     "dessous_solives": 4.3,
     "plafond_planches": 4.58,
     "epaisseur_mur_rue": 0.55,
     "epaisseur_mur_gauche": 0.5,
     "confiance": "estimé",
-    "notes": "Hauteur sous solives 4,3 m : rez-de-chaussee creole de 1814 ; sur la photo 'salle', les portes-fenetres (~3,6 m avec imposte) montent aux deux tiers de la hauteur du mur et les solives sont a une demi-hauteur de porte au-dessus du linteau. Largeur 6,8 m : la rangee de 3 portes-fenetres + trumeaux de 0,8 m de la photo 'salle' tient dans environ 7 m, la salle est 'en enfilade' (longue, etroite). Les chaises (assise 0,46 m) donnent l'echelle : une table ronde de 0,8 m tient entre le mur et la file suivante avec un passage d'environ 0,8 m."
+    "notes": "Hauteur sous solives 4,3 m : rez-de-chaussee creole de 1814 ; sur la photo 'salle', les portes-fenetres (~3,6 m avec imposte) montent aux deux tiers de la hauteur du mur et les solives sont a une demi-hauteur de porte au-dessus du linteau. Largeur 6,8 m : la rangee de 3 portes-fenetres + trumeaux de 0,8 m de la photo 'salle' tient dans environ 7 m, la salle est 'en enfilade' (longue, etroite). Les chaises (assise 0,46 m) donnent l'echelle : une table ronde de 0,8 m tient entre le mur et la file suivante avec un passage d'environ 0,8 m. v2 : ordre des pieces corrige d'apres les photos 'arc' et 'bar' : on entre par la salle avant, on passe sous la grande arche epaisse (pilier de bois ecrit a droite), puis on longe l'arriere-bar (mur gauche) vers le mur d'arcs du fond.",
+    "salle_avant": {
+      "de": 0.0,
+      "a": 7.0
+    },
+    "salle_bar": {
+      "de": 8.0,
+      "a": 15.0
+    }
   },
   "solives": {
     "pas": 0.9,
-    "section": {"largeur": 0.17, "hauteur": 0.3},
+    "section": {
+      "largeur": 0.17,
+      "hauteur": 0.3
+    },
     "sens": "selon X (de mur a mur), planches du plafond selon Y",
     "largeur_planche": 0.2,
-    "poutres_maitresses": {"y": [3.5, 10.9, 14.4], "section": {"largeur": 0.24, "hauteur": 0.34}},
+    "poutres_maitresses": {
+      "y": [
+        3.5,
+        10.9,
+        14.4
+      ],
+      "section": {
+        "largeur": 0.24,
+        "hauteur": 0.34
+      }
+    },
     "confiance": "estimé",
     "notes": "Photos 'bar' et 'salle' : solives sombres a pas serre (environ un cinquieme de la largeur de la salle), planches transversales brun roux. Pas de 0,9 m = une portee d'environ 2 chaises de large entre deux solives sur la photo 'salle'."
   },
   "portes_fenetres_rue": {
     "mur": "x = 6,8 (face interieure)",
-    "centres_y": [1.5, 3.7, 5.9, 9.0, 11.2, 13.4],
+    "centres_y": [
+      1.5,
+      3.7,
+      5.9,
+      9.0,
+      11.2,
+      13.4,
+      17.4,
+      19.6
+    ],
     "largeur": 1.4,
     "hauteur_ouverture": 3.6,
     "panneau_bas": 0.95,
-    "vitrage": [0.95, 2.85],
-    "imposte": [2.9, 3.6],
-    "petits_bois": {"vantail_colonnes": 2, "vantail_rangees": 5, "imposte_colonnes": 4, "imposte_rangees": 2},
-    "grille": {"maille": 0.045, "vitrage_seulement": true},
+    "vitrage": [
+      0.95,
+      2.85
+    ],
+    "imposte": [
+      2.9,
+      3.6
+    ],
+    "petits_bois": {
+      "vantail_colonnes": 2,
+      "vantail_rangees": 5,
+      "imposte_colonnes": 4,
+      "imposte_rangees": 2
+    },
+    "grille": {
+      "maille": 0.045,
+      "vitrage_seulement": true
+    },
     "confiance": "estimé",
-    "notes": "Photo 'salle' (cote droit) : cadres bruns epais, panneau plein en bas, vitrage a petits bois puis imposte vitree a barreaux, grillage a mailles losange devant le vitrage. Largeur 1,4 m : porte double de deux vantaux d'environ 0,65 m. Hauteur 3,6 m : environ deux fois celle d'un homme + imposte. Trumeaux de 0,8 m entre les portes."
+    "notes": "Photo 'salle' (cote droit) : cadres bruns epais, panneau plein en bas, vitrage a petits bois puis imposte vitree a barreaux, grillage a mailles losange devant le vitrage. Largeur 1,4 m : porte double de deux vantaux d'environ 0,65 m. Hauteur 3,6 m : environ deux fois celle d'un homme + imposte. Trumeaux de 0,8 m entre les portes. v2 : cadres plus massifs (14 cm), volets a persiennes ouverts, imposte ouvrant sur le ciel (facade d'en face basse).",
+    "chambranle": 0.14
   },
   "fenetres_gauche_bar": {
     "mur": "x = 0",
-    "centres_y": [2.35, 4.6, 5.85],
-    "largeurs": [2.3, 0.8, 0.8],
+    "centres_y": [
+      10.35,
+      12.6,
+      13.85
+    ],
+    "largeurs": [
+      2.3,
+      0.8,
+      0.8
+    ],
     "allege": 1.3,
     "linteau": 3.0,
     "confiance": "estimé",
     "notes": "Photo 'bar' : derriere les etageres de l'arriere-bar, des fenetres basses a petits bois donnent sur la rue Saint-Louis ; on voit le jour et le dessous des persiennes. Allege estimee a hauteur de la tablette du haut."
   },
   "comptoir": {
-    "x": [1.35, 2.05],
-    "y": [0.6, 6.2],
+    "x": [
+      1.35,
+      2.05
+    ],
+    "y": [
+      8.6,
+      14.2
+    ],
     "hauteur": 1.08,
     "epaisseur_plateau": 0.06,
-    "panneaux": {"pas": 0.55, "hauteur": 0.78},
+    "panneaux": {
+      "pas": 0.55,
+      "hauteur": 0.78
+    },
     "repose_pieds_z": 0.2,
     "confiance": "estimé",
     "notes": "Photo 'bar' : plateau d'acajou verni, facade a panneaux, hauteur de coude (~1,05 m par rapport a l'homme qui sert). Largeur 0,7 m pour un plateau avec avancee. Allee du serveur 0,8 m entre le comptoir et l'arriere-bar."
@@ -72,96 +141,383 @@
   "arriere_bar": {
     "mur": "x = 0",
     "x_profondeur": 0.6,
-    "y": [0.6, 6.6],
-    "socle": {"hauteur": 1.0, "panneaux": 11, "tiroirs": 4},
+    "y": [
+      8.6,
+      14.6
+    ],
+    "socle": {
+      "hauteur": 1.0,
+      "panneaux": 11,
+      "tiroirs": 4
+    },
     "plan_de_travail_z": 1.0,
     "arcade": {
       "ressaut": 0.3,
       "travees": [
-        {"id": "pilastre_0", "genre": "pilastre", "y": [0.6, 0.85]},
-        {"id": "arc_centre", "genre": "arc", "y": [0.85, 3.85], "naissance": 2.1, "fleche": 1.1},
-        {"id": "colonne_1", "genre": "colonne", "y": [3.85, 4.1]},
-        {"id": "arc_2", "genre": "arc", "y": [4.1, 5.1], "naissance": 2.1, "fleche": 0.7},
-        {"id": "colonne_2", "genre": "colonne", "y": [5.1, 5.35]},
-        {"id": "arc_3", "genre": "arc", "y": [5.35, 6.35], "naissance": 2.1, "fleche": 0.7},
-        {"id": "pilastre_1", "genre": "pilastre", "y": [6.35, 6.6]}
+        {
+          "id": "pilastre_0",
+          "genre": "pilastre",
+          "y": [
+            8.6,
+            8.85
+          ]
+        },
+        {
+          "id": "arc_centre",
+          "genre": "arc",
+          "y": [
+            8.85,
+            11.85
+          ],
+          "naissance": 2.1,
+          "fleche": 1.1
+        },
+        {
+          "id": "colonne_1",
+          "genre": "colonne",
+          "y": [
+            11.85,
+            12.1
+          ]
+        },
+        {
+          "id": "arc_2",
+          "genre": "arc",
+          "y": [
+            12.1,
+            13.1
+          ],
+          "naissance": 2.1,
+          "fleche": 0.7
+        },
+        {
+          "id": "colonne_2",
+          "genre": "colonne",
+          "y": [
+            13.1,
+            13.35
+          ]
+        },
+        {
+          "id": "arc_3",
+          "genre": "arc",
+          "y": [
+            13.35,
+            14.35
+          ],
+          "naissance": 2.1,
+          "fleche": 0.7
+        },
+        {
+          "id": "pilastre_1",
+          "genre": "pilastre",
+          "y": [
+            14.35,
+            14.6
+          ]
+        }
       ],
-      "entablement": {"z": [3.3, 3.95], "saillie_corniche": 0.25, "denticules": {"pas": 0.07, "taille": 0.04}}
+      "entablement": {
+        "z": [
+          3.3,
+          3.95
+        ],
+        "saillie_corniche": 0.25,
+        "denticules": {
+          "pas": 0.07,
+          "taille": 0.04
+        }
+      }
     },
-    "etageres_z": [1.55, 2.0, 2.45],
-    "bouteilles": {"pas": 0.095, "rangs": 2, "types": 5},
-    "bustes": [{"y": 1.45, "z": 1.57}, {"y": 2.0, "z": 1.57}],
+    "etageres_z": [
+      1.55,
+      2.0,
+      2.45
+    ],
+    "bouteilles": {
+      "pas": 0.095,
+      "rangs": 2,
+      "types": 5
+    },
+    "bustes": [
+      {
+        "y": 9.45,
+        "z": 1.57
+      },
+      {
+        "y": 10.0,
+        "z": 1.57
+      }
+    ],
     "confiance": "estimé",
-    "notes": "Photo 'bar' : grand arc central surbaisse a gauche, deux petits arcs a droite separes par des colonnettes tournees a chapiteau ; corniche a denticules tout en haut, quasi au niveau des solives. Acajou rouge. Etageres pleines de bouteilles ; deux bustes blancs (generiques ici : un seul modele de buste) sur une tablette de l'arc central. Les arcs sont plus larges que hauts ; fleche choisie pour que le haut de l'arcade (3,95 m) reste sous les solives (4,3 m)."
+    "notes": "Photo 'bar' : grand arc central surbaisse a gauche, deux petits arcs a droite separes par des colonnettes tournees a chapiteau ; corniche a denticules tout en haut, quasi au niveau des solives. Acajou rouge. Etageres pleines de bouteilles ; deux bustes blancs (generiques ici : un seul modele de buste) sur une tablette de l'arc central. Les arcs sont plus larges que hauts ; fleche choisie pour que le haut de l'arcade (3,95 m) reste sous les solives (4,3 m).",
+    "caisse": {
+      "y": 11.5,
+      "x": 0.32,
+      "largeur": 0.42,
+      "profondeur": 0.38,
+      "confiance": "estimé",
+      "notes": "Photo 'bar' : caisse enregistreuse avec ecran sur le plan de travail, a gauche de l'arcade centrale."
+    },
+    "fenetres_derriere": "persiennes a lames inclinees sur le bas des fenetres, ciel au-dessus (facade basse d'en face)"
   },
   "cloison_arc": {
-    "y": [7.0, 8.0],
-    "ouverture": {"x": [1.2, 5.0], "naissance": 2.4, "rayon": 1.9},
-    "pilier_droit": {"x": [5.0, 6.8], "revetement": "bois sombre couvert de griffonnages jusqu'a 2,7 m"},
+    "y": [
+      7.0,
+      8.0
+    ],
+    "ouverture": {
+      "x": [
+        1.2,
+        5.0
+      ],
+      "naissance": 2.4,
+      "rayon": 1.9
+    },
+    "pilier_droit": {
+      "x": [
+        5.0,
+        6.8
+      ],
+      "revetement": "bois sombre couvert de griffonnages jusqu'a 2,7 m"
+    },
     "confiance": "estimé",
     "notes": "Photo 'arc' : une grosse arche epaisse, intrados couvert de griffonnages au feutre sur enduit creme, pied-droit en bois sombre egalement ecrit, plus bas un thermostat. Epaisseur ~1 m. Le rayon de 1,9 m place la cle de l'arc a la hauteur des solives (4,3 m)."
   },
   "mur_fond": {
-    "y": [15.0, 15.8],
+    "y": [
+      15.0,
+      15.8
+    ],
     "arcs": [
-      {"id": "arc_fond_gauche", "x": 2.3, "largeur": 1.7, "naissance": 2.1, "griffonnages": false},
-      {"id": "arc_fond_droit", "x": 4.9, "largeur": 1.7, "naissance": 2.1, "griffonnages": true}
+      {
+        "id": "arc_fond_gauche",
+        "x": 2.3,
+        "largeur": 1.7,
+        "naissance": 2.1,
+        "griffonnages": false
+      },
+      {
+        "id": "arc_fond_droit",
+        "x": 4.9,
+        "largeur": 1.7,
+        "naissance": 2.1,
+        "griffonnages": true
+      }
     ],
     "confiance": "estimé",
     "notes": "Photo 'salle' : deux arcs en plein cintre dans le mur du fond, l'un pres du milieu, l'autre sur la droite ; l'intrados de celui de droite est ecrit. Largeur de 1,7 m : un serveur y passe avec un plateau. Cle a 2,95 m."
   },
-  "contre_bar_salle": {
-    "x": [0.0, 0.7],
-    "y": [8.4, 11.6],
-    "hauteur": 1.05,
-    "confiance": "estimé",
-    "notes": "Photo 'salle', bas a gauche : comptoir lateral de bois sombre avec une tireuse en laiton, le long du mur gauche."
-  },
   "tables_chaises": {
-    "table": {"diametre": 0.8, "hauteur": 0.75, "pied": "colonne centrale, pied evase en fonte", "confiance": "photo"},
-    "chaise": {"assise_rayon": 0.2, "assise_hauteur": 0.46, "dossier_hauteur": 0.9, "genre": "bois cintre, dossier annulaire", "confiance": "photo"},
+    "table": {
+      "diametre": 0.8,
+      "hauteur": 0.75,
+      "pied": "colonne centrale, pied evase en fonte",
+      "confiance": "photo"
+    },
+    "chaise": {
+      "assise_rayon": 0.2,
+      "assise_hauteur": 0.46,
+      "dossier_hauteur": 0.9,
+      "genre": "bois cintre, dossier annulaire",
+      "confiance": "photo"
+    },
     "tabouret_hauteur": 0.78,
-    "nombre_tables": 15,
+    "nombre_tables": 18,
     "graine": 11,
     "notes": "Photo 'arc' : le dessus d'une table ronde arrive a hauteur de la taille d'une personne assise ; photo 'salle' : tables serrees le long du mur de la rue, a 0,9 m les unes des autres."
   },
   "cadres": {
-    "nombre_cible": 80,
-    "tailles_portrait": [[0.26, 0.34], [0.36, 0.46], [0.46, 0.6], [0.58, 0.74]],
-    "tailles_paysage": [[0.4, 0.3], [0.56, 0.4], [0.7, 0.48], [0.95, 0.6]],
-    "bordure": [0.035, 0.05],
-    "zone_z": [1.15, 3.45],
+    "nombre_cible": 200,
+    "tailles_portrait": [
+      [
+        0.26,
+        0.34
+      ],
+      [
+        0.36,
+        0.46
+      ],
+      [
+        0.46,
+        0.6
+      ],
+      [
+        0.58,
+        0.74
+      ],
+      [
+        0.68,
+        0.86
+      ],
+      [
+        0.78,
+        1.0
+      ]
+    ],
+    "tailles_paysage": [
+      [
+        0.4,
+        0.3
+      ],
+      [
+        0.56,
+        0.4
+      ],
+      [
+        0.7,
+        0.48
+      ],
+      [
+        0.95,
+        0.6
+      ],
+      [
+        1.15,
+        0.75
+      ]
+    ],
+    "bordure": [
+      0.035,
+      0.05
+    ],
+    "zone_z": [
+      1.1,
+      3.95
+    ],
     "graine": 7,
     "confiance": "estimé",
     "notes": "Photos 'bar' et 'salle' : cadres de bois sombre ou dore de toutes tailles, serres, accroches jusqu'a pres des solives ; portraits d'hommes en noeud papillon, gravures sepia, photos noir et blanc, affiches. Tous les sujets sont inventes et generes (visages flous, aucune oeuvre reelle ni aucun texte)."
   },
   "luminaires": {
     "lanternes": [
-      {"x": 4.0, "y": 3.5, "z_haut": 4.3, "chaine": 1.15},
-      {"x": 3.3, "y": 11.0, "z_haut": 4.3, "chaine": 1.0},
-      {"x": 3.4, "y": 14.0, "z_haut": 4.3, "chaine": 1.4},
-      {"x": 2.5, "y": 6.0, "z_haut": 4.3, "chaine": 1.5},
-      {"x": 3.0, "y": 9.0, "z_haut": 4.3, "chaine": 1.55}
+      {
+        "x": 3.4,
+        "y": 2.4,
+        "z_haut": 4.3,
+        "chaine": 1.15
+      },
+      {
+        "x": 3.5,
+        "y": 5.4,
+        "z_haut": 4.3,
+        "chaine": 1.3
+      },
+      {
+        "x": 3.7,
+        "y": 10.2,
+        "z_haut": 4.3,
+        "chaine": 1.1
+      },
+      {
+        "x": 3.0,
+        "y": 13.0,
+        "z_haut": 4.3,
+        "chaine": 1.5
+      },
+      {
+        "x": 2.4,
+        "y": 17.8,
+        "z_haut": 4.3,
+        "chaine": 1.6
+      },
+      {
+        "x": 4.8,
+        "y": 18.9,
+        "z_haut": 4.3,
+        "chaine": 1.4
+      }
     ],
-    "lanterne": {"hauteur": 0.55, "diametre": 0.3, "bougies": 3},
+    "lanterne": {
+      "hauteur": 0.55,
+      "diametre": 0.3,
+      "bougies": 3
+    },
     "appliques": [
-      {"mur": "gauche", "y": 9.2, "z": 2.5},
-      {"mur": "gauche", "y": 12.8, "z": 2.4},
-      {"mur": "fond", "x": 3.6, "y": 14.95, "z": 2.7},
-      {"mur": "cloison", "x": 5.4, "y": 7.0, "z": 3.0},
-      {"mur": "cloison", "x": 0.5, "y": 8.0, "z": 2.7}
+      {
+        "mur": "gauche",
+        "y": 2.2,
+        "z": 2.5
+      },
+      {
+        "mur": "gauche",
+        "y": 5.2,
+        "z": 2.4
+      },
+      {
+        "mur": "fond",
+        "x": 3.6,
+        "y": 14.95,
+        "z": 2.7
+      },
+      {
+        "mur": "cloison",
+        "x": 2.6,
+        "y": 7.0,
+        "z": 3.2
+      },
+      {
+        "mur": "cloison",
+        "x": 0.6,
+        "y": 8.0,
+        "z": 2.7
+      }
     ],
-    "ventilateurs": [{"x": 3.4, "y": 9.8}, {"x": 3.4, "y": 13.2}, {"x": 3.4, "y": 5.0}],
-    "ventilateur": {"tige": 0.55, "pales": 4, "envergure": 1.3},
+    "ventilateurs": [
+      {
+        "x": 3.4,
+        "y": 3.6
+      },
+      {
+        "x": 3.4,
+        "y": 10.8
+      },
+      {
+        "x": 3.4,
+        "y": 13.6
+      }
+    ],
+    "ventilateur": {
+      "tige": 0.55,
+      "pales": 4,
+      "envergure": 1.3
+    },
     "confiance": "estimé",
     "notes": "Photo 'bar' : lanterne de laiton a six glaces gravees et trois bougies, pendue a une chaine courte a une solive ; photo 'arc' : applique a plaque ronde avec ampoule-bougie, lanterne en cage a grille laiton. Ventilateurs a quatre pales sur tige longue (photo 'salle'), peints en gris sombre."
   },
   "conduits": {
     "tuyaux": [
-      {"axe": "y", "x": 4.6, "z": 4.1, "y_de": 0.4, "y_a": 14.8, "diametre": 0.05},
-      {"axe": "x", "y": 8.8, "z": 4.15, "x_de": 0.1, "x_a": 6.7, "diametre": 0.04}
+      {
+        "axe": "y",
+        "x": 4.6,
+        "z": 4.1,
+        "y_de": 0.4,
+        "y_a": 14.8,
+        "diametre": 0.05
+      },
+      {
+        "axe": "x",
+        "y": 4.2,
+        "z": 4.15,
+        "x_de": 0.1,
+        "x_a": 6.7,
+        "diametre": 0.04
+      }
     ],
-    "gaine": {"x": [1.0, 1.5], "y": [8.6, 11.6], "z": [3.85, 4.2]},
+    "gaine": {
+      "x": [
+        1.0,
+        1.5
+      ],
+      "y": [
+        2.0,
+        5.0
+      ],
+      "z": [
+        3.85,
+        4.2
+      ]
+    },
     "confiance": "estimé",
     "notes": "Photos 'bar' et 'salle' : tuyau gris (aspersion ou gaz) le long du plafond, quelques colliers ; gaine rectangulaire pres du mur gauche."
   },
@@ -172,15 +528,61 @@
     "notes": "Photo 'arc' : petits carreaux clairs et sombres, joints sombres, usure et saleté ; carreau de 16 cm compare au pied d'une chaise."
   },
   "enduit": {
-    "couches": ["ocre jaune", "gris creme", "brique apparente", "taches brunes (humidite, nicotine)"],
+    "couches": [
+      "ocre jaune",
+      "gris creme",
+      "brique apparente",
+      "taches brunes (humidite, nicotine)"
+    ],
     "confiance": "estimé",
     "notes": "Photos 'bar' et 'salle' : enduit ocre epais qui s'ecaille par grandes plaques sur un fond gris, brique apparente par endroits, plus brun pres du plafond."
   },
   "arriere_salle": {
-    "x": [0.0, 6.8],
-    "y": [15.8, 20.8],
-    "porte_cour": {"x": 3.5, "largeur": 1.3, "hauteur": 2.4},
+    "x": [
+      0.0,
+      6.8
+    ],
+    "y": [
+      15.8,
+      20.8
+    ],
+    "porte_cour": {
+      "x": 3.5,
+      "largeur": 1.3,
+      "hauteur": 2.4
+    },
     "confiance": "estimé",
-    "notes": "Non visible en entier sur les photos : seulement entrevue par les deux arcs (tables, lumiere chaude, mur de fond d'un jaune plus clair). Pièce de fermeture, simple."
+    "notes": "v2 : meublee (4 tables, chaises, 2 lanternes, plantes en pots, cadres) et eclairee ; deux portes-fenetres sur la rue ; porte vers la cour lumineuse au fond.",
+    "tables": [
+      [
+        2.0,
+        17.4
+      ],
+      [
+        4.6,
+        17.0
+      ],
+      [
+        2.6,
+        19.6
+      ],
+      [
+        5.0,
+        19.4
+      ]
+    ]
+  },
+  "griffonnages_pilier": {
+    "plaque_perforee": {
+      "x": [
+        5.55,
+        6.15
+      ],
+      "z": [
+        0.35,
+        1.65
+      ],
+      "notes": "Photo 'arc' : plaque noire a trous sur la face du pilier tournee vers la salle avant ; sans aucun texte ici."
+    }
   }
 }
