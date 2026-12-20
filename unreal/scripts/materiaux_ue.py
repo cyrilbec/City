@@ -116,6 +116,7 @@ TC = unreal.TextureCompressionSettings
 REGL_COULEUR = dict(srgb=True, compression_settings=TC.TC_DEFAULT)
 REGL_MASQUE = dict(srgb=False, compression_settings=TC.TC_MASKS)
 REGL_MASQUE_PIECES = dict(srgb=False, compression_settings=TC.TC_MASKS, mip_gen_settings=unreal.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP, filter=unreal.TextureFilter.TF_DEFAULT)
+REGL_RELIEF = dict(srgb=False, compression_settings=TC.TC_GRAYSCALE)                # cartes de déplacement : 8 bits non compressés (pas de blocs BC1 qui feraient des marches)
 REGL_NORMALE = dict(srgb=False, compression_settings=TC.TC_NORMALMAP, flip_green_channel=True)       # Poly Haven : normales OpenGL
 
 
@@ -123,7 +124,7 @@ def textures_defaut():
     """T_Blanc (couleur), T_Masque (rugosité) et T_NormalePlate : valeurs des paramètres de texture quand il n'y a pas de photo."""
     tmp = PROJET / "Intermediate" / "VC_tex"
     for nom, rgb, regl in (("T_Blanc", (255, 255, 255), REGL_COULEUR), ("T_Masque", (255, 255, 255), REGL_MASQUE),
-                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE), ("T_Gris", (128, 128, 128), REGL_MASQUE)):
+                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE), ("T_Gris", (128, 128, 128), REGL_RELIEF)):
         f = tmp / (nom + ".png")
         if not f.exists():
             _png_uni(f, rgb)
@@ -143,9 +144,9 @@ def textures_de_ville():
         res[nom] = {"C": importe(d / "diff.jpg", TEXD, f"T_{nom}_C", **REGL_COULEUR),
                     "R": importe(d / "rough.jpg", TEXD, f"T_{nom}_R", **REGL_MASQUE),
                     "N": importe(d / "nor.jpg", TEXD, f"T_{nom}_N", **REGL_NORMALE)}
-        h = RACINE / "out" / "vieux_carre" / "unreal" / "textures" / "hauteur" / f"{nom}.png"                 # cuire_hauteurs.py : hauteur intégrée depuis la normale
-        if h.exists():
-            res[nom]["H"] = importe(h, TEXD, f"T_{nom}_H", **REGL_MASQUE)
+        d_ = d / "disp.jpg"                                   # V13 : vraie carte de déplacement de Poly Haven (blanc = haut), pour M_SurfaceRelief
+        if nom in RELIEF_TEX and d_.exists():
+            res[nom]["H"] = importe(d_, TEXD, f"T_{nom}_D", **REGL_RELIEF)
     cuit = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "aggregate"       # unreal/scripts/cuire_gravillon.py : béton lavé de Jackson Square
     if (cuit / "diff.png").exists():
         res["gravillon"] = {"C": importe(cuit / "diff.png", TEXD, "T_gravillon_C", force=True, **REGL_COULEUR),
@@ -272,27 +273,32 @@ def mouille(g, p, nz=None):
 
 
 # ------------------------------------------------------------------ M_Surface
+FONDU_DEBUT, FONDU_FIN = 4.0, 1.0   # pixels : amplitude maximale du déplacement à l'écran au début et à la fin du fondu
 MAG_RELIEF = 3.0                  # cm : déplacement Nanite maximal déclaré aux matériaux de relief (la profondeur de chaque instance est un paramètre, en cm)
 
 
 def regle_tessellation(m, magnitude):
-    """Tessellation et déplacement Nanite : les noms des propriétés varient selon la version d'Unreal, on essaie ce qui existe et on journalise."""
-    noms = [a for a in dir(m) if any(k in a.lower() for k in ("tessel", "displac"))]
-    log("propriétés de déplacement de", m.get_name(), ":", noms)
-    for k in ("enable_tessellation", "b_enable_tessellation"):
-        if k in noms:
-            try:
-                m.set_editor_property(k, True)
-            except Exception as e:
-                log("  ", k, "refusée :", str(e)[:80])
-    if "displacement_scaling" in noms:
+    """Déplacement Nanite (V13) : `enable_tessellation` n'est pas dans dir() (propriété sans BlueprintReadWrite) mais set_editor_property la trouve ;
+    sans elle la broche Displacement est ignorée (c'était la cause du « pas d'effet visible » de V3). Centre 1 : le dessus des briques, dalles et tuiles reste
+    à la surface du maillage (le déplacement ne va que vers l'intérieur : rien ne crève les objets posés, collisions inchangées). Fondu : le déplacement
+    s'éteint quand son amplitude maximale passe de FONDU_DEBUT à FONDU_FIN pixels à l'écran (de loin, la façade ne change pas)."""
+    for k, v in (("enable_tessellation", True), ("enable_displacement_fade", True)):
         try:
-            ds = m.get_editor_property("displacement_scaling")
-            ds.set_editor_property("magnitude", float(magnitude))
-            ds.set_editor_property("center", 0.5)
-            m.set_editor_property("displacement_scaling", ds)
+            m.set_editor_property(k, v)
         except Exception as e:
-            log("   displacement_scaling refusée :", str(e)[:80])
+            log("  ", k, "refusée :", str(e)[:80])
+    try:
+        ds = m.get_editor_property("displacement_scaling")
+        ds.set_editor_property("magnitude", float(magnitude))
+        ds.set_editor_property("center", 1.0)
+        m.set_editor_property("displacement_scaling", ds)
+        fr = m.get_editor_property("displacement_fade_range")
+        fr.set_editor_property("start_size_pixels", FONDU_DEBUT)
+        fr.set_editor_property("end_size_pixels", FONDU_FIN)
+        m.set_editor_property("displacement_fade_range", fr)
+    except Exception as e:
+        log("   displacement_scaling refusée :", str(e)[:80])
+    log("relief", m.get_name(), ": tessellation", m.get_editor_property("enable_tessellation"), "centre", m.get_editor_property("displacement_scaling").get_editor_property("center"))
 
 
 def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
@@ -355,8 +361,10 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     if vent:
         g.sortie("wpo", vent_vegetal.noeud_vent(g, 16, 0, 100, pendule=True))
     if relief:
-        th = g.tex("TexH", f"{TEXD}/T_Gris", "masks", uv=uvr)
-        g.sortie("disp", 0.5 + (th.r - 0.5) * (g.sp("Profondeur", 1.5, "Relief") / MAG_RELIEF))        # niveau moyen 0,5 : la profondeur est en cm de part et d'autre
+        th = g.tex("TexH", f"{TEXD}/T_Gris", "gris", uv=uvr)               # vraie carte de déplacement (disp.jpg de Poly Haven, V13)
+        haut, bas = g.sp("DispHaut", 0.9, "Relief"), g.sp("DispBas", 0.5, "Relief")
+        creux = g.sat((haut - th.r) / g.mx(haut - bas, 0.05))              # 0 : dessus de la brique, de la dalle ou de la tuile ; 1 : le fond du joint
+        g.sortie("disp", 1.0 - creux * (g.sp("Profondeur", 1.5, "Relief") / MAG_RELIEF))      # centre 1 : jamais au-dessus de la surface du maillage ; Profondeur en cm
     fin(m)
     return m
 
@@ -967,7 +975,9 @@ def table():
 
 
 # feuillages : (couleur a, couleur b) de blender/materials.py
-RELIEF = {"brick": 1.6, "flagstone": 2.0, "brickpave": 1.6}         # matériau Blender -> profondeur du relief (cm) de M_SurfaceRelief
+# matériau Blender -> profondeur du relief (cm) entre le dessus et le fond des joints (V13), pour M_SurfaceRelief ; DispHaut et DispBas : niveaux de disp.jpg pour 0,5 % et 99 % de ses pixels
+RELIEF = {"brick": 1.5, "flagstone": 0.5, "w_sw_flag": 0.3, "brickpave": 0.5, "w_sw_brick": 0.3, "roof": 2.0}      # trottoirs : la face est à 4 mm au-dessus de la dalle de base (0,156), un joint plus profond la laisse voir
+RELIEF_TEX = {"brick_wall_02": (0.84, 0.54), "large_grey_tiles": (0.96, 0.40), "grey_roof_tiles_02": (0.87, 0.27), "herringbone_brick": (0.67, 0.38)}
 FEUILLES = {"leaf": ((.02, .045, .012), (.062, .1, .028)), "fern": ((.032, .075, .014), (.1, .165, .035)), "palmleaf": ((.025, .06, .012), (.08, .12, .025)),
             "banana": ((.04, .09, .016), (.125, .2, .042)), "blade": ((.035, .068, .016), (.125, .15, .05)), "lierre": ((.03, .07, .02), (.09, .16, .05)),
             "figuier": ((.07, .14, .02), (.12, .2, .04)), "moss": ((.07, .11, .03), (.14, .2, .06)), "veg_toit": ((.13, .1, .03), (.2, .17, .06)),
@@ -1092,6 +1102,7 @@ def etape_materiaux(man, corr_path, force=False):
                     maitre = "M_SurfaceRelief"
                     textures["TexH"] = tex[t]["H"]
                     params["Profondeur"] = RELIEF[base]
+                    params["DispHaut"], params["DispBas"] = RELIEF_TEX.get(t, (0.9, 0.5))
             elif t:
                 params["UseTex"] = 0.0
             if t2 and t2 in tex:

@@ -1,4 +1,4 @@
-"""Cuit les cartes de hauteur (déplacement Nanite) des photos de assets/textures : il n'y en a pas (diff, rough, nor seulement), on les retrouve en intégrant la carte de normales.
+"""[Remplacé en V13 : materiaux_ue.py emploie désormais les vraies cartes disp.jpg, ce script n'est plus appelé] Cuit les cartes de hauteur (déplacement Nanite) des photos de assets/textures : il n'y en a pas (diff, rough, nor seulement), on les retrouve en intégrant la carte de normales.
 Hors Unreal et hors Blender (numpy + Pillow) : intégration de Frankot-Chellappa (FFT) des pentes dh/dx = -nx/nz, dh/dy = -ny/nz ; les photos se raccordent, la périodicité de la FFT convient.
 Normales Poly Haven (OpenGL, vert vers le haut de l'image). Hauteur ramenée à 0..1 (percentiles 0,5 et 99,5 % : une rayure isolée ne tasse pas la plage), 8 bits, 0,5 = niveau moyen.
     python unreal/scripts/cuire_hauteurs.py [dossier de sortie]      (défaut : out/vieux_carre/unreal/textures/hauteur : <nom>.png)

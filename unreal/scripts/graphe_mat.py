@@ -22,7 +22,8 @@ C = {n: getattr(unreal, "MaterialExpression" + n, None) for n in (
     "TextureObjectParameter", "TextureSample", "Clamp", "Sign", "ReflectionVectorWS", "TwoSidedSign")}
 
 SAMPLEURS = {"color": unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, "masks": unreal.MaterialSamplerType.SAMPLERTYPE_MASKS,
-             "normal": unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, "lin": unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR}
+             "normal": unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, "lin": unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR,
+             "gris": unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE}
 ECHECS = []
 CONTRASTE = 0.5                                        # étalement du bruit (1 = plage entière) ; réglé d'après les rendus : les seuils de Blender sont faits pour un bruit resserré
 
