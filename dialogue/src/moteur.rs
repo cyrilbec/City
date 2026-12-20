@@ -151,6 +151,9 @@ liste!(Geste {
     AgiteLesClefs = "agite_les_clefs" / "fait tinter ses clés",
     HausseLesEpaules = "hausse_les_epaules" / "hausse les épaules",
     SeRetourne = "se_retourne" / "se retourne",
+    Tousse = "tousse" / "tousse",
+    SeGratteLaTete = "se_gratte_la_tete" / "se gratte la tête",
+    Salut = "salut" / "fait un signe de la main",
 });
 
 liste!(Comportement {

@@ -40,23 +40,36 @@ def gender(who):
     return people.sex(who)                             # F ou M, d'après le squelette
 
 
+DOSSIERS = ("moves", "gestes")                         # gestes : 109 gestes de conversation (M8), version sur place, mêmes squelettes
+GESTES = set()                                         # noms des clips venus de `gestes/`
+
+
 def all_clips(g):
     """nom du clip -> mouvement Rocketbox, pour tous les mouvements présents pour ce sexe (les huit de CLIPS gardent leur nom français)."""
     alias = {v[0]: k for k, v in CLIPS.items()}
     out = {}
-    for f in sorted((SRC / "moves").glob(f"{g.lower()}_*.fbx")):
-        stem = f.stem[2:]
-        name = alias.get(stem, stem)
-        if name not in CLIPS:                          # inconnu : cyclique si l'image finale reprend la première (détecté), sur place si c'est une marche
-            CLIPS[name] = (stem, True, stem.startswith("walk_") and stem not in ("walk_start", "walk_stop"))
-            LABEL[name] = stem.replace("_", " ")
-        out[name] = stem
+    for dossier in DOSSIERS:
+        for f in sorted((SRC / dossier).glob(f"{g.lower()}_*.fbx")):
+            stem = f.stem[2:]
+            name = alias.get(stem, stem)
+            if name in out:                            # même mouvement dans les deux dossiers : celui de `moves` reste
+                continue
+            if name not in CLIPS:                      # inconnu : cyclique si l'image finale reprend la première (détecté), sur place si c'est une marche
+                CLIPS[name] = (stem, True, stem.startswith("walk_") and stem not in ("walk_start", "walk_stop"))
+                LABEL[name] = stem.replace("_", " ")
+            if dossier == "gestes":
+                GESTES.add(name)
+            out[name] = stem
     return out
 
 
 def move_path(g, clip):
     if clip not in CLIPS:
         all_clips(g)
+    for dossier in DOSSIERS:
+        f = SRC / dossier / f"{g.lower()}_{CLIPS[clip][0]}.fbx"
+        if f.exists():
+            return f
     return SRC / "moves" / f"{g.lower()}_{CLIPS[clip][0]}.fbx"
 
 

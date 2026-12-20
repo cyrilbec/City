@@ -1,0 +1,51 @@
+{
+ "format": "gestes/1",
+ "note": "Chantier M8 : clips Rocketbox joués selon le `geste` et l'`emotion` renvoyés par dialogue.dll. Noms sans sexe : le passant joue /Game/Passants/Animations/<F|M>/A_<F|M>_<clip> (un clip absent pour son sexe est sauté), Camille /Game/Camille/Gestes/A_C_<clip> (clips F transférés sur le mannequin UEFN par unreal/scripts/gestes.py). Une liste : un clip tiré au hasard (graine : identifiant du passant et numéro du tour). Posture : debout, chaise (assis sans table), table (assis à une table). Un geste sans clip pour la posture, ou marqué \"os\", garde les rotations d'os de VCSuperposition (comme sans le dossier assets/). Vérifié par tools/verifie_gestes.py.",
+ "fondu_s": {"entree": 0.25, "sortie": 0.4},
+ "gestes": {
+  "hoche_la_tete": {"debout": ["gestic_listen_accept_01", "gestic_listen_accept_02", "gestic_listen_accept_03", "gestic_listen_accept_04", "gestic_listen_accept_05"]},
+  "secoue_la_tete": {"debout": ["gestic_listen_deny_01", "gestic_listen_deny_02", "gestic_listen_deny_03", "gestic_listen_deny_04", "gestic_listen_deny_05", "gestic_listen_deny_06"]},
+  "hausse_les_epaules": {"debout": ["gestic_shrug_01", "gestic_shrug_02"], "chaise": ["sit_chair_gestic_shrug_01", "sit_chair_gestic_shrug_02"], "table": ["sit_table_gestic_shrug_01", "sit_table_gestic_shrug_02"]},
+  "rit": {"debout": ["gestic_laugh_low", "gestic_laugh_loud", "gestic_laugh_extreme"], "intensite": "dans l'ordre de la liste : low si l'émotion n'est pas amuse, loud si amuse, extreme seulement si amuse deux tours de suite"},
+  "salut": {"debout": ["wave_01", "wave_02"]},
+  "montre_du_doigt": {"gauche": ["gestic_presentation_left_01"], "droite": ["gestic_presentation_right_01"], "note": "côté de la chose montrée, vue du personnage ; inconnu : du côté de Camille"},
+  "tousse": {"debout": ["idle_cough_01", "idle_cough_02"], "chaise": ["sit_chair_idle_cough"], "table": ["sit_table_idle_cough"]},
+  "se_gratte_la_tete": {"debout": ["idle_scratch_head_01", "idle_scratch_head_02"], "chaise": ["sit_chair_idle_scratch_head"], "table": ["sit_table_idle_scratch_head"]},
+  "sourit": "os",
+  "detourne_le_regard": "os",
+  "croise_les_bras": "os",
+  "soupire": "os",
+  "signe_de_croix": "os",
+  "agite_les_clefs": "os",
+  "se_retourne": "os"
+ },
+ "reflexion": {"debout": ["gestic_thoughtful_01"], "chaise": ["sit_chair_gestic_thoughtful"], "table": ["sit_table_gestic_thoughtful"], "note": "pendant le calcul de la réponse, à la place du regard de côté seul ; une fois, puis retour à l'écoute"},
+ "parole": {
+  "note": "remplace gestic_talk_neutral_02 / gestic_talk_relaxed_02 de FVCScene::DefinirClip(EClip::Parle) ; debout seulement (assis : le clip assis actuel reste)",
+  "neutre": ["discussion", "gestic_talk_neutral_02", "gestic_talk_neutral_03"],
+  "bougon": ["gestic_talk_angry_01", "gestic_talk_cool"],
+  "amuse": ["gestic_talk_excited_01", "gestic_talk_excited_02", "discussion_detendue"],
+  "mefiant": ["gestic_talk_cool", "gestic_talk_self-assured_01", "gestic_talk_self-assured_02"],
+  "trouble": ["gestic_talk_nervous_01", "gestic_talk_nervous_02", "gestic_talk_femalestressed_01"],
+  "emu": ["gestic_talk_sad_01"],
+  "agace": ["gestic_talk_angry_01", "gestic_talk_excited_01"],
+  "chaleureux": ["discussion_detendue", "gestic_talk_relaxed_02", "gestic_talk_excited_01"],
+  "triste": ["gestic_talk_sad_01"],
+  "presse": ["gestic_talk_nervous_01", "gestic_talk_excited_02"],
+  "cote": {"gauche": ["gestic_talk_left_01"], "droite": ["gestic_talk_right_01"], "note": "une fois sur trois en groupe, quand celui à qui il parle est nettement sur le côté (plus de 35 degrés)"}
+ },
+ "ecoute": {
+  "note": "remplace idle_neutral_01 de EClip::Ecoute ; debout seulement",
+  "neutre": ["gestic_listen_neutral_01", "gestic_listen_neutral_02", "gestic_listen_neutral_03"],
+  "bougon": ["gestic_listen_angry_01"],
+  "amuse": ["gestic_listen_excited_01", "gestic_listen_relaxed_01"],
+  "mefiant": ["gestic_listen_self-assured_01", "gestic_listen_neutral_02"],
+  "trouble": ["gestic_listen_nervous_01"],
+  "emu": ["gestic_listen_sad_01"],
+  "agace": ["gestic_listen_angry_01"],
+  "chaleureux": ["gestic_listen_relaxed_01"],
+  "triste": ["gestic_listen_sad_01"],
+  "presse": ["gestic_listen_nervous_01"],
+  "cote": {"gauche": ["gestic_listen_left_01"], "droite": ["gestic_listen_right_01"]}
+ }
+}

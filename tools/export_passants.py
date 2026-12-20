@@ -1,7 +1,7 @@
 """Exporte les passants Rocketbox en FBX pour Unreal : personnages sur squelette commun, clips nommés, variantes.
 
 blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> [--perso Female_Adult_01,Male_Adult_02] [--variantes 3]
-        [--clips marche,assis] [--verifier] [--coiffes]
+        [--clips marche,assis] [--verifier] [--coiffes] [--ajouter]
 
 Écrit dans <dossier> :
   Personnages/<personnage>/SK_<personnage>_v<q>.fbx   maillage animable + squelette (v0, v1... : silhouette, visage, teint, accessoires)
@@ -11,6 +11,8 @@ blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> 
   passants.json                                       squelettes, clips (durée, vitesse de marche...), personnages, variations de tenue et de teint
   --coiffes : ne réécrit que les FBX des personnages dont la variante porte une coiffe (casquette, paille, feutre), sans toucher aux clips ni à
               passants.json (après un changement de `people.HAT_DROP` ou de `people.hat`)
+  --ajouter : n'exporte que les clips absents de passants.json (ou ceux de --clips), sans toucher aux personnages, et les ajoute
+              au manifeste existant (gestes de conversation de `people/gestes/`, chantier M8) ; foule.py n'importera que ceux-là
   verification.json                                   avec --verifier : réimport de chaque fichier dans Blender (os, clips, points)
 
 Les personnages d'un même sexe ont exactement le même squelette (80 os Biped + un os `root` à l'origine) : un squelette Unreal par sexe, et
@@ -33,7 +35,7 @@ import people  # noqa: E402
 
 def options():
     a = sys.argv[sys.argv.index("--") + 1:]
-    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False}
+    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False, "ajouter": False}
     i = 1
     while i < len(a):
         t = a[i]
@@ -48,6 +50,8 @@ def options():
             i += 1
         elif t == "--coiffes":
             o["coiffes"] = True
+        elif t == "--ajouter":
+            o["ajouter"] = True
         elif t == "--verifier":
             o["verifier"] = True
         i += 1
@@ -93,6 +97,8 @@ def export_anims(g, who, out, clips, tous, log):
         f = out / "Animations" / g / f"{c}.fbx"
         fbx(f, [rig], anim=True)
         i.update({"fichier": str(f.relative_to(out)).replace("\\", "/"), "libelle": P.LABEL[c], "mouvement_source": P.CLIPS[c][0]})
+        if c in P.GESTES:
+            i["geste"] = True
         info[c] = i
         rig.animation_data.action = None
         log(f"clip {g}/{c} : {i['images']} images, {i['duree_s']} s, vitesse {i['vitesse_ms']} m/s")
@@ -148,12 +154,35 @@ def verifier(out, manifest, log):
     return rep
 
 
+def ajouter(o, out, who_all, log):
+    """Ajoute à passants.json les clips qui y manquent (ou ceux de --clips), recalés sur le même personnage de référence."""
+    f = out / "passants.json"
+    manifest = json.loads(f.read_text(encoding="utf-8"))
+    n = 0
+    for g in "FM":
+        ref = manifest["squelettes"][g]["reference"]
+        deja = manifest["clips"].setdefault(g, {})
+        todo = [c for c in P.available(g) if (c in o["clips"] if o["clips"] else c not in deja)]
+        if not todo:
+            continue
+        info, nb = export_anims(g, ref, out, todo, o["tous"], log)
+        if nb != manifest["squelettes"][g]["os"]:
+            raise SystemExit(f"squelette {g} : {nb} os au lieu de {manifest['squelettes'][g]['os']}, rien n'est écrit")
+        deja.update(info)
+        n += len(info)
+        f.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")   # après chaque sexe : un arrêt ne perd pas tout
+    log(f"{n} clips ajoutés -> {f}")
+
+
 def main():
     o = options()
     out = o["dir"]
     out.mkdir(parents=True, exist_ok=True)
     log = lambda *a: print("[passants]", *a, flush=True)
     who_all = o["perso"] or people.names(tous=True)
+    if o["ajouter"]:
+        ajouter(o, out, who_all, log)
+        return
     if o["coiffes"]:
         coiffe = lambda acc: any(a in ("casquette", "paille", "feutre") for a in acc)
         n = sum(len(export_people(who, out, o["variantes"], log, coiffe)) for who in who_all)
