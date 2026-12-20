@@ -63,6 +63,7 @@ def args():
     ap.add_argument("--complet", action="store_true", help="réécrit tous les FBX, même si l'empreinte n'a pas changé")
     ap.add_argument("--partie", default="", help="k/n : ne réécrit que la part k sur n des FBX (n processus en parallèle) ; la partie 0 écrit manifest.json.part, instances.bin, cameras.json")
     ap.add_argument("--a-blanc", action="store_true", help="n'écrit rien : dit seulement combien de FBX seraient réécrits")
+    ap.add_argument("--interieur-napoleon-seul", action="store_true", help="n'exporte que la collection Interieur_napoleon (blender/napoleon_int.py : cinq FBX réunis, lampes, images), dans <dir>/unreal_interieur_napoleon par défaut")
     ap.add_argument("--interieur-seul", action="store_true", help="n'exporte que la collection Interieur_cathedrale (quatre FBX réunis, lampes, vues), dans <dir>/unreal_interieur par défaut")
     return ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -773,6 +774,225 @@ def export_interieur(a, d, out, blend):
     log("manifest.json écrit :", len(lumieres), "lampes,", len(mats), "matériaux, sol à z =", man["sol_z_m"], "m")
 
 
+# ---------------------------------------------------------------- intérieur du Napoléon
+
+GROUPES_NAPOLEON = {    # nom du FBX réuni -> (collision, % de triangles gardés pour la collision complexe de Nanite)
+    "napoleon_structure": ("complexe", 1.0),      # murs, sol, plafond, solives, fenêtres, arrière-bar, comptoir : le promeneur y bute
+    "napoleon_tables": ("complexe", 1.0),
+    "napoleon_chaises": ("aucune", 0.0),          # chaises et tabourets (pieds de 2,5 cm) : sans collision, le promeneur les traverse plutôt que d'être bloqué
+    "napoleon_decor": ("aucune", 0.0),            # bouteilles, cadres et tableaux, buste, verres, plantes
+    "napoleon_lustres": ("aucune", 0.0),          # lanternes, chaînes, appliques, ventilateurs (Nanite coupé : bras de laiton de 8 mm)
+}
+STRUCTURE_NAP = {"murs", "sol", "plafond", "solives", "pilier_griffonne", "fenetres_bois", "fenetres_verre", "grilles", "persiennes", "arriere_bar",
+                 "comptoir", "caisse", "conduits", "conduits2", "courette"}
+UV_NAP = {                                      # mètres par répétition de la texture, pour les faces sans UV (projection « boîte » dans le repère du plan)
+    "NAP_M_enduit": 2.4, "NAP_M_carreaux": 1.28, "NAP_M_planches": 1.0, "NAP_M_solive": 1.0, "NAP_M_graf_bois": 1.6,
+}
+
+
+ETIQUETTES_NAP = [(0.0, (0.88, 0.82, 0.66)), (0.12, (0.58, 0.07, 0.05)), (0.25, (0.07, 0.07, 0.09)), (0.38, (0.80, 0.64, 0.22)),
+                  (0.50, (0.10, 0.25, 0.14)), (0.63, (0.20, 0.30, 0.55)), (0.76, (0.72, 0.38, 0.12)), (0.88, (0.78, 0.76, 0.72))]
+BOUCHONS_NAP = [(0.0, (0.03, 0.025, 0.02)), (0.35, (0.65, 0.48, 0.15)), (0.6, (0.45, 0.05, 0.04)), (0.85, (0.55, 0.55, 0.52))]
+
+
+def couleur_nap(ob, mat):
+    """Couleur de sommet qui remplace ce que les matériaux de Blender lisent sur l'objet (`Color`, `Random`) : après la fusion en cinq maillages,
+    l'objet n'existe plus. Cadres et verre des bouteilles : la couleur de l'objet ; étiquettes et bouchons : la rampe du matériau au « hasard » de l'objet
+    (graine : nom de l'objet, mêmes rampes que mat_salles.py, sans la bande sombre de l'étiquette). Rend None si le matériau n'en lit pas."""
+    if mat in ("NAP_M_cadre", "NAP_M_verre_bouteille"):
+        return tuple(ob.color[:3])
+    rampe = ETIQUETTES_NAP if mat == "NAP_M_etiquette" else BOUCHONS_NAP if mat == "NAP_M_bouchon" else None
+    if rampe is None:
+        return None
+    r = (zlib.crc32(ob.name.encode("utf-8")) % 100000) / 100000.0
+    return [c for t, c in rampe if t <= r][-1]
+
+
+def prepare_objet_nap(ob, o2, dore):
+    """Emplacements de matériau portés par l'objet (images des cadres) mis dans le maillage ; couleur de sommet `Col` ; cadres dorés = autre matériau."""
+    me = o2.data
+    for i, sl in enumerate(ob.material_slots):
+        if sl.material and i < len(me.materials):
+            me.materials[i] = sl.material
+    n = len(me.polygons)
+    nl = len(me.loops)
+    if "Col" in me.color_attributes:
+        me.color_attributes.remove(me.color_attributes["Col"])
+    ca = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
+    col = np.ones((nl, 4), np.float32)
+    mi, tot = np.empty(n, np.int32), np.empty(n, np.int32)
+    me.polygons.foreach_get("material_index", mi)
+    me.polygons.foreach_get("loop_total", tot)
+    mi_l = np.repeat(mi, tot)
+    for i, m in enumerate(me.materials):
+        nom = m.name if m else ""
+        c = couleur_nap(ob, nom)
+        if c is not None:
+            col[mi_l == i, :3] = c
+        if nom == "NAP_M_cadre" and ob.color[3] > 0.5:
+            me.materials[i] = dore
+    ca.data.foreach_set("color", col.ravel())
+
+
+def groupe_napoleon(ob):
+    n = ob.name[4:] if ob.name.startswith("NAP_") else ob.name
+    n = n.split(".")[0]
+    if n in STRUCTURE_NAP:
+        return "napoleon_structure"
+    if n == "table":
+        return "napoleon_tables"
+    if n in ("chaise", "tabouret"):
+        return "napoleon_chaises"
+    if n in ("lanterne", "chaine", "applique", "applique_arc", "ventilateur", "detecteur", "enceinte"):
+        return "napoleon_lustres"
+    return "napoleon_decor"
+
+
+def uv_boite_napoleon(o2, inv):
+    """Faces sans UV (tous les coins à (0, 0) : le plan du Napoléon n'en donne pas, ses matériaux lisent les coordonnées d'objet) : projection
+    « boîte » sur l'axe dominant de la normale, en mètres dans le repère du plan (`inv` : monde -> plan) divisés par l'échelle du matériau."""
+    me = o2.data
+    n = len(me.polygons)
+    if not n:
+        return 0
+    uvl = me.uv_layers[0] if me.uv_layers else me.uv_layers.new(name="UVMap")
+    nl = len(me.loops)
+    uv = np.empty(nl * 2, np.float32)
+    uvl.uv.foreach_get("vector", uv)
+    uv = uv.reshape(-1, 2)
+    deb, tot = np.empty(n, np.int32), np.empty(n, np.int32)
+    me.polygons.foreach_get("loop_start", deb)
+    me.polygons.foreach_get("loop_total", tot)
+    poly = np.repeat(np.arange(n), tot)
+    ordre = np.concatenate([np.arange(s, s + t) for s, t in zip(deb, tot)])
+    sans = np.ones(n, bool)
+    np.logical_and.at(sans, poly, (np.abs(uv[ordre]).max(axis=1) < 1e-9))
+    if not sans.any():
+        return 0
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3).astype(np.float64)
+    vi = np.empty(nl, np.int32)
+    me.loops.foreach_get("vertex_index", vi)
+    R = np.array([list(r)[:3] for r in inv.to_3x3()])
+    t = np.array(inv.translation)
+    P = (co[vi] @ R.T) + t
+    nm = np.empty(n * 3, np.float32)
+    me.polygons.foreach_get("normal", nm)
+    nm = np.abs(nm.reshape(-1, 3) @ R.T)
+    ax = nm.argmax(axis=1)
+    mi = np.empty(n, np.int32)
+    me.polygons.foreach_get("material_index", mi)
+    ech = np.array([UV_NAP.get(me.materials[i].name if i < len(me.materials) and me.materials[i] else "", 1.0) for i in range(max(1, len(me.materials)))])
+    e = ech[np.minimum(mi, len(ech) - 1)]
+    a = ax[poly]
+    u = np.where(a == 0, P[:, 1], P[:, 0])
+    v = np.where(a == 2, P[:, 1], P[:, 2])
+    nouveau = np.stack([u, v], axis=1) / e[poly][:, None]
+    cas = sans[poly]
+    uv[ordre[cas[ordre]]] = nouveau[ordre[cas[ordre]]]
+    uvl.uv.foreach_set("vector", uv.astype(np.float32).ravel())
+    return int(sans.sum())
+
+
+def export_napoleon(a, d, out, blend):
+    """Collection Interieur_napoleon (blender/napoleon_int.py) : un FBX par groupe en coordonnées de la ville (plan en miroir : faces retournées),
+    UV « boîte » aux faces sans UV, images générées (cadres, griffonnages) écrites en PNG, lampes, manifeste des matériaux. Dans `out`
+    (défaut <dir>/unreal_interieur_napoleon)."""
+    import bmesh
+    C = bpy.data.collections
+    if "Interieur_napoleon" not in C:
+        sys.exit("pas de collection Interieur_napoleon dans " + str(blend) + " (references/napoleon_house absent à la construction ?)")
+    ci = C["Interieur_napoleon"]
+    rep = bpy.data.objects["NAP_repere"]
+    M, inv = rep.matrix_world.copy(), rep.matrix_world.inverted()
+    miroir = rep.matrix_world.determinant() < 0
+    sc = Scene()
+    noms_mat = Noms()
+    defaut = bpy.data.materials.new("M_defaut_interieur")
+    dore = bpy.data.materials.new("NAP_M_cadre_dore")
+    groupes = {k: [] for k in GROUPES_NAPOLEON}
+    vides, sans_uv = [], 0
+    for ob in sorted(ci.all_objects, key=lambda o: o.name):
+        if ob.type != "MESH" or not len(ob.data.polygons):
+            continue
+        o2 = sc.copie(ob, ob.name, monde=True)
+        if miroir:                                    # matrice négative : Mesh.transform ne retourne pas les faces
+            bm = bmesh.new()
+            bm.from_mesh(o2.data)
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+            bm.to_mesh(o2.data)
+            bm.free()
+        prepare_objet_nap(ob, o2, dore)
+        for i, m in enumerate(o2.data.materials):
+            if m is None:
+                o2.data.materials[i] = defaut
+                vides.append(ob.name)
+        if not o2.data.materials:
+            o2.data.materials.append(defaut)
+            vides.append(ob.name)
+        uvs = o2.data.uv_layers
+        if uvs:
+            uvs[0].name = "UVMap"
+        else:
+            uvs.new(name="UVMap")
+        sans_uv += uv_boite_napoleon(o2, inv)
+        groupes[groupe_napoleon(ob)].append(o2)
+    log("objets par groupe :", {k: len(v) for k, v in groupes.items()}, "; faces sans UV (projection boîte) :", sans_uv, "; emplacements sans matériau :", sorted(set(vides))[:12])
+    info, utilises = {}, set()
+    for nom, objs in groupes.items():
+        if not objs:
+            continue
+        r = fusionne(sc, objs, nom)
+        im = infos_maillage(r.data, {})
+        sc.fbx(r, out / "meshes" / f"{nom}.fbx")
+        collision, pct = GROUPES_NAPOLEON[nom]
+        im.update(safe=nom, fbx=f"meshes/{nom}.fbx", collision=collision, repli_nanite=pct, objets=len(objs))
+        info[nom] = im
+        utilises.update(m.name for m in r.data.materials if m)
+        log("  ", nom, im["triangles"], "triangles,", len(objs), "objets,", len(im["materiaux"]), "matériaux")
+    (out / "textures").mkdir(exist_ok=True)
+    for m in bpy.data.materials:                      # images générées en mémoire (cadres, griffonnages) : écrites en PNG pour Unreal
+        if m.name not in utilises or not m.node_tree:
+            continue
+        for n in m.node_tree.nodes:
+            if n.bl_idname == "ShaderNodeTexImage" and n.image and (n.image.packed_file or not n.image.filepath):
+                img = n.image
+                img.filepath_raw = str(out / "textures" / (re.sub(r"[^A-Za-z0-9_]", "_", img.name) + ".png"))
+                img.file_format = "PNG"
+                img.save()
+    cache = {}
+    mats = decrit_materiaux([m for m in bpy.data.materials if m.name in utilises], noms_mat, cache)
+    for m, v in mats.items():
+        v["utilise_par"] = sum(1 for g in info.values() if m in g["materiaux"])
+    lumieres = []
+    for o in sorted(ci.all_objects, key=lambda o: o.name):
+        if o.type != "LIGHT":
+            continue
+        ld = o.data
+        w = o.matrix_world
+        av = -(w.to_3x3() @ Vector((0, 0, 1)))
+        av = av.normalized()
+        L = {"nom": o.name, "type": ld.type, "watts": round(ld.energy, 3), "couleur": [round(c, 4) for c in ld.color],
+             "lieu_cm": [round(100 * w.translation.x, 2), round(-100 * w.translation.y, 2), round(100 * w.translation.z, 2)],
+             "visee_deg": {"pitch": round(math.degrees(math.asin(max(-1, min(1, av.z)))), 3), "yaw": round(math.degrees(math.atan2(-av.y, av.x)), 3)},
+             "rayon_cm": round(100 * getattr(ld, "shadow_soft_size", 0.0), 2)}
+        if ld.type == "SPOT":
+            L.update(angle_deg=round(math.degrees(ld.spot_size), 2), fondu=round(ld.spot_blend, 3))
+        lumieres.append(L)
+    mn = [min(i["boite"][0][k] for i in info.values()) for k in range(3)]
+    mx = [max(i["boite"][1][k] for i in info.values()) for k in range(3)]
+    plan = json.loads((HERE.parent / "references" / "napoleon_house" / "modele" / "plan_salles.json").read_text(encoding="utf-8"))
+    man = {"format": "cityforge-unreal-interieur-napoleon/1", "source": str(blend),
+           "unites": "FBX en mètres, repère Blender (comme meshes/ de la ville) ; lumières en cm Unreal ; `repere_monde` : plan (x, y, z) -> ville (mètres, repère Blender)",
+           "meshes": info, "materiaux": mats, "lumieres": lumieres, "boite_m": [mn, mx], "miroir": miroir,
+           "repere_monde": [list(r) for r in M], "ville": plan["ville"], "salle": plan["salle"],
+           "portes_ouvertes": plan["portes_fenetres_rue"]["portes_ouvertes"], "baies_rue": plan["portes_fenetres_rue"]["centres_y"]}
+    (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    log("manifest.json écrit :", len(lumieres), "lampes,", len(mats), "matériaux,", len(info), "FBX")
+
+
+
 # ---------------------------------------------------------------- empreintes (export incrémental)
 
 def code_fbx():
@@ -842,7 +1062,7 @@ def ancien_manifeste(out):
 def main():
     a = args()
     d = Path(a.dir).resolve()
-    out = Path(a.out).resolve() if a.out else d / ("unreal_interieur" if a.interieur_seul else "unreal")
+    out = Path(a.out).resolve() if a.out else d / ("unreal_interieur" if a.interieur_seul else "unreal_interieur_napoleon" if a.interieur_napoleon_seul else "unreal")
     blend = Path(a.blend) if Path(a.blend).is_absolute() else d / a.blend
     zone = [float(x) for x in a.zone.split(",")] if a.zone else None
     if zone and (len(zone) != 4 or zone[0] >= zone[2] or zone[1] >= zone[3]):
@@ -864,9 +1084,14 @@ def main():
     if a.interieur_seul:
         export_interieur(a, d, out, blend)
         return
+    if a.interieur_napoleon_seul:
+        export_napoleon(a, d, out, blend)
+        return
     noms_mod, noms_mesh, noms_mat = Noms(), Noms(), Noms()
     C = bpy.data.collections
     interieur = {o.name for o in C["Interieur_cathedrale"].all_objects} if "Interieur_cathedrale" in C and not a.interieur else set()
+    if "Interieur_napoleon" in C:                      # l'intérieur du Napoléon a son propre export (--interieur-napoleon-seul), jamais avec la ville
+        interieur |= {o.name for o in C["Interieur_napoleon"].all_objects}
 
     # modules fins
     mods = {o.name: o for o in C["Modules"].objects if not o.name.endswith("_leger") and o.type == "MESH"}

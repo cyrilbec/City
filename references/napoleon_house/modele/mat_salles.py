@@ -11,12 +11,13 @@ import bpy
 import textures_salles as T
 
 CACHE = {}
+PREFIXE = ""                  # v3 : dans la ville, les noms de materiaux (M_acajou...) sont deja pris par la cathedrale ; blender/napoleon_int.py pose "NAP_"
 
 
 # ---------------------------------------------------------------- aides aux noeuds
 class NT:
     def __init__(self, nom):
-        self.mat = bpy.data.materials.new(nom)
+        self.mat = bpy.data.materials.new(PREFIXE + nom)
         self.mat.use_nodes = True
         self.nt = self.mat.node_tree
         self.nt.nodes.clear()

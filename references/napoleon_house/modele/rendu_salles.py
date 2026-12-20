@@ -1,8 +1,8 @@
 """Rendus Cycles de l'interieur du Napoleon, depuis des points de vue proches des trois photos d'interieur.
 
 Usage (depuis la racine du projet) :
-  blender -b --factory-startup -P references/napoleon_house/modele/rendu_salles.py -- [--vues 01,02] [--samples 128] [--scale 100] [--cpu] [--sans-halo] [--figurants]
-Images dans modele/rendus/<vue>.png. Le modele est construit en memoire par build_salles.construire() (rien n'est sauvegarde).
+  blender -b --factory-startup -P references/napoleon_house/modele/rendu_salles.py -- [--vues 01,02] [--samples 128] [--scale 100] [--cpu] [--sans-halo] [--figurants] [--ville]
+Images dans modele/rendus/<vue>.png (--ville : modele raccorde a la facade de la ville, v3, images <vue>_ville.png ; les vues `v*` sont celles de ce modele). Le modele est construit en memoire par build_salles.construire() (rien n'est sauvegarde).
 """
 import bpy
 import math
@@ -39,12 +39,24 @@ VUES = [
     dict(nom="x6_pilier", oeil=(4.0, 5.2, 1.5), cible=(5.8, 7.0, 1.6), focale=22.0, res=(1050, 1400), photo=None),
 ]
 
+# v3 (--ville) : vues du modele raccorde a la facade ; z du modele ecrase (kz 0,89), le plafond est a 4,1 m
+VUES_VILLE = [
+    dict(nom="v1_bar", oeil=(4.5, 9.4, 1.2), cible=(1.0, 13.4, 1.9), focale=15.0, res=(1400, 1050), photo="Napoleon_House_Bar,_New_Orleans,_April_2022.jpg"),
+    dict(nom="v2_arc", oeil=(4.35, 5.7, 1.2), cible=(3.2, 11.5, 2.1), focale=17.0, res=(1050, 1400), photo="New_Orleans_early_June_2023_-_Inside_Napoleon_House.jpg"),
+    dict(nom="v3_salle", oeil=(2.6, 9.0, 1.2), cible=(3.5, 15.0, 1.8), focale=15.5, res=(1400, 1050), photo="New_Orleans_early_June_2023_-_The_Napoleon_House.jpg"),
+    dict(nom="v4_enfilade", oeil=(6.1, 0.3, 1.55), cible=(3.4, 15.0, 1.6), focale=16.0, res=(1400, 1050), photo=None),
+    dict(nom="v5_entree", oeil=(6.15, -2.0, 1.6), cible=(5.0, 4.0, 1.6), focale=20.0, res=(1400, 1050), photo=None),
+    dict(nom="v6_arriere", oeil=(3.4, 14.8, 1.5), cible=(1.2, 18.6, 1.6), focale=18.0, res=(1400, 1050), photo=None),
+    dict(nom="v7_rue", oeil=(0.6, 5.0, 1.45), cible=(6.9, 6.4, 1.7), focale=17.0, res=(1400, 1050), photo=None),
+    dict(nom="v8_dehors", oeil=(8.8, 3.0, 1.55), cible=(6.6, 3.6, 1.6), focale=16.0, res=(1400, 1050), photo=None),
+]
+
 REGLAGES = {"exposition": 0.9, "look": "AgX - Medium High Contrast"}
 
 
 def lire_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False, "figurants": False, "look": None}
+    a = {"vues": None, "samples": 128, "scale": 100, "cpu": False, "expo": None, "sans_halo": False, "figurants": False, "look": None, "ville": False}
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -62,6 +74,8 @@ def lire_args():
             i += 1
         elif k == "--figurants":
             a["figurants"] = True
+        elif k == "--ville":
+            a["ville"] = True
         elif k == "--sans-halo":
             a["sans_halo"] = True
         elif k == "--cpu":
@@ -154,7 +168,7 @@ def rendre(sc, v, args):
     sc.camera = cam
     sc.render.resolution_x, sc.render.resolution_y = v["res"]
     sc.render.resolution_percentage = args["scale"]
-    sc.render.filepath = os.path.join(SORTIE, v["nom"] + ("_figurants" if args["figurants"] else "") + ".png")
+    sc.render.filepath = os.path.join(SORTIE, v["nom"] + ("_ville" if args["ville"] else "") + ("_figurants" if args["figurants"] else "") + ".png")
     t = time.time()
     bpy.ops.render.render(write_still=True)
     if not args["sans_halo"]:
@@ -167,9 +181,9 @@ def main():
     os.makedirs(SORTIE, exist_ok=True)
     sc = bpy.context.scene
     BS.EVITER = [v["oeil"][:2] for v in VUES]
-    BS.construire(args["figurants"])
+    BS.construire(args["figurants"], args["ville"])
     regler_cycles(sc, args)
-    for v in VUES:
+    for v in (VUES_VILLE if args["ville"] else VUES):
         if args["vues"] is None or any(v["nom"].startswith(n) for n in args["vues"]):
             rendre(sc, v, args)
 

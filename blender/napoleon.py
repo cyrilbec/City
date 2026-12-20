@@ -16,6 +16,7 @@ import math
 import random
 
 import modules
+import napoleon_int
 import salissures
 from details import octagon
 from meshbuf import ID, Frame, MeshBuf, shade
@@ -115,6 +116,16 @@ def vitrine(w, h, z0, kind, wall, porte=False):
     return b
 
 
+def baie_ouverte(w, h, seuil=True):
+    """Baie du rez-de-chaussée dont l'intérieur est modélisé (napoleon_int) : seulement l'encadrement extérieur et le seuil de pierre ;
+    les vantaux, les vitres et la salle sont ceux de l'intérieur, derrière."""
+    b = MeshBuf()
+    modules.surround(b, w, h, False)
+    if seuil:
+        b.box(ID, -w / 2 - .1, w / 2 + .1, -.28, modules.R, -.06, .03, "curb")
+    return b
+
+
 def lucarne():
     """Lucarne cintrée du Napoléon : celle du Cabildo, mais vitrée en verre sombre (les combles ne sont pas des pièces éclairées)."""
     b = modules.dormer_arch()
@@ -142,6 +153,7 @@ class Napoleon:
         self.Rr = Frame(C.p(self.W, self.Db, 0), (-C.u[0], -C.u[1]))
         self.imp = Imp({"seed": int(abs(lm["origin"][0] * 100)) % 100003, "style": "napoleon_house", "street": lm["facing"]}, True, False)
         self.look = {"wall_color": self.pal["wall"], "trim": self.pal["trim"]}
+        self.ouvert = napoleon_int.disponible(lm)            # intérieur modélisé : les baies de St. Louis et la porte d'angle sont de vraies ouvertures
 
     # ------------------------------------------------------------------ façades
     def window_ops(self, f, cs, balcony):
@@ -170,13 +182,18 @@ class Napoleon:
         wall = CHAUD[kind]
         return self.module(f"{'nap_porte' if porte else 'win_nap_vitrine'}_{w:.2f}_{h:.2f}_{kind}", lambda: vitrine(w, h, z0, kind, wall, porte))
 
-    def ground_ops(self, Lg, n, corner_at_end, door):
+    def baie_key(self, w, h):
+        return self.module(f"nap_baie_{w:.2f}_{h:.2f}", lambda: baie_ouverte(w, h))
+
+    def ground_ops(self, Lg, n, corner_at_end, door, ouvert=False):
         p, r = self.pal, self.rng
         pitch = Lg / n
         ops = []
         for i in range(n):
             c = (i + .5) * pitch
-            if i == door:
+            if ouvert:                                                       # toutes les baies : portes-fenêtres de 1,30 m, du seuil (6 cm) à 3,16 m
+                ops.append((c, 1.3, .06, 3.16, self.baie_key(1.3, 3.1), 1., p["frame_g"]))
+            elif i == door:
                 ops.append((c, 1.2, 0., 2.85, self.vitrine_key(1.2, 2.85, .95, 4, True), (1., 1., 1.), p["door"]))
             else:
                 ops.append((c, 1.3, .06, 3.16, self.vitrine_key(1.3, 3.1, .12, (4, 4, 1)[i % 3]), 1., p["frame_g"]))
@@ -241,9 +258,14 @@ class Napoleon:
             Lg = L - NOTCH
             Fg = F.at(NOTCH, 0, 0) if not at_end else F
             gdoor = 2 if name == "C" else 3
-            gops = self.ground_ops(Lg, n, at_end, gdoor if not at_end else n - 1 - gdoor)
+            gops = self.ground_ops(Lg, n, at_end, gdoor if not at_end else n - 1 - gdoor, self.ouvert and at_end)
             self.stage(Fg, Lg, 0, gops, False)
-            b.box(Fg, 0, Lg, -.05, 0, 0, .45, "trimc", shade(p["wall_g"], .55))
+            trous = [(c - w / 2, c + w / 2) for c, w, *_ in sorted(gops)] if self.ouvert and at_end else []     # soubassement interrompu devant les baies ouvertes (on y passe)
+            x = 0.
+            for a, e in trous + [(Lg, Lg)]:
+                if a > x + 1e-6:
+                    b.box(Fg, x, a, -.05, 0, 0, .45, "trimc", shade(p["wall_g"], .55))
+                x = e
             ops1, ops2 = self.window_ops(1, cs, True), self.window_ops(2, cs, False)
             self.stage(F, L, 1, ops1, True)
             if self.bd.dirt.cur is not None and self.bd.dirt.cur[0] is F:   # le rez-de-chaussée, vu des étages : pour les coulures sous les balcons
@@ -319,7 +341,8 @@ class Napoleon:
         G = self.G
         # murs du retrait : en d = N (face à -d) et en s = N (face à -s), chacun percé d'une porte vitrée à deux vantaux
         door = [(N / 2, 1.4, 0., 2.85, self.vitrine_key(1.2, 2.85, .95, 4, True), (1.17, 1., 1.), p["door"])]
-        self.bd.pierced(b, C.at(0, N, 0), N, 0., LV[1], door, "stucco", p["wall"], p["frame"])
+        porte = [(1.2, 1.3, 0., 2.85, self.baie_key(1.3, 2.85), 1., p["door"])] if self.ouvert else door         # entrée du bar : porte vraie, de 0,55 à 1,85 m de St. Louis
+        self.bd.pierced(b, C.at(0, N, 0), N, 0., LV[1], porte, "stucco", p["wall"], p["frame"])
         self.bd.pierced(b, Frame(C.p(N, N, 0), G.u), N, 0., LV[1], door, "stucco", p["wall"], p["frame"])
         b.face([C.p(0, 0, LV[1] - .02), C.p(0, N, LV[1] - .02), C.p(N, N, LV[1] - .02), C.p(N, 0, LV[1] - .02)], "trimc", shade(p["trim"], .8))
         # poteau d'angle (fonte) ; enseigne : planche sans texte au-dessus de la porte
@@ -456,13 +479,15 @@ class Napoleon:
         b.wall(Frame(C.p(W, dep, 0), G.u), 0, L, 0, h, "stucco", wall)          # côté Toulouse, vu de la cour
         b.wall(Frame(C.p(0, dep, 0), C.u), 0, W, 0, h, "stucco", wall)          # fond, vu de la cour
 
-    def build(self):
+    def build(self, coll=None):
         self.facades()
         self.walls()
         self.roof()
         self.marquise()
         self.yard()
+        if self.ouvert and coll is not None:
+            napoleon_int.build(self.C, self.lm, coll)
 
 
 def build(b, F, lm, inst, coll, bd):
-    Napoleon(b, F, lm, inst, bd).build()
+    Napoleon(b, F, lm, inst, bd).build(coll)

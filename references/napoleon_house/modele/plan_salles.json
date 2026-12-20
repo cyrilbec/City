@@ -1,9 +1,9 @@
 {
-  "titre": "Plan dimensionne de l'interieur du Napoleon (bar historique, 500 rue de Chartres) - v2 : salle d'entree, cloison a grand arc, salle du bar le long du mur gauche, arriere-salle",
+  "titre": "Plan dimensionne de l'interieur du Napoleon (bar historique, 500 rue de Chartres) - v3 : raccorde a la facade de la ville (rue Saint-Louis, 7 baies) : salle d'entree, cloison a grand arc, salle du bar le long du mur gauche, arriere-salle",
   "repere": {
     "origine": "Coin interieur gauche de la salle du bar, au sol (x=0, y=0, z=0)",
-    "axe_X": "largeur, de 0 (mur gauche, arriere-bar) a 6,8 (mur de la rue de Chartres, a droite quand on regarde vers le fond)",
-    "axe_Y": "longueur, de 0 (mur du bout, cote bar) vers 15 (mur d'arcs de l'arriere-salle), puis l'arriere-salle jusqu'a 20,8",
+    "axe_X": "largeur, de 0 (mur gauche, arriere-bar) a 6,8 (mur de la rue Saint-Louis, a droite quand on regarde vers le fond ; v3 : c'etait nomme « rue de Chartres », mais la facade de 22 m aux 7 travees est celle de Saint-Louis)",
+    "axe_Y": "longueur, de 0 (mur du bout, derriere l'entree d'angle) vers 15,85 (mur d'arcs), puis l'arriere-salle jusqu'a 18,56 (v3 : 20,8 avant)",
     "axe_Z": "hauteur, sol = 0",
     "unite": "metres",
     "convention_position": "position = centre de l'emprise au sol (x, y) ; z = base de l'element. dimensions : largeur selon X, profondeur selon Y, hauteur selon Z (sauf mention).",
@@ -17,31 +17,33 @@
   "salle": {
     "largeur": 6.8,
     "cloison": {
-      "de": 7.0,
-      "a": 8.0
+      "de": 7.35,
+      "a": 8.35
     },
     "mur_fond": {
-      "de": 15.0,
-      "a": 15.8
+      "de": 15.85,
+      "a": 16.65
     },
     "arriere_salle": {
-      "de": 15.8,
-      "a": 20.8
+      "de": 16.65,
+      "a": 18.56
     },
     "dessous_solives": 4.3,
     "plafond_planches": 4.58,
-    "epaisseur_mur_rue": 0.55,
+    "epaisseur_mur_rue": 0.38,
     "epaisseur_mur_gauche": 0.5,
     "confiance": "estimé",
-    "notes": "Hauteur sous solives 4,3 m : rez-de-chaussee creole de 1814 ; sur la photo 'salle', les portes-fenetres (~3,6 m avec imposte) montent aux deux tiers de la hauteur du mur et les solives sont a une demi-hauteur de porte au-dessus du linteau. Largeur 6,8 m : la rangee de 3 portes-fenetres + trumeaux de 0,8 m de la photo 'salle' tient dans environ 7 m, la salle est 'en enfilade' (longue, etroite). Les chaises (assise 0,46 m) donnent l'echelle : une table ronde de 0,8 m tient entre le mur et la file suivante avec un passage d'environ 0,8 m. v2 : ordre des pieces corrige d'apres les photos 'arc' et 'bar' : on entre par la salle avant, on passe sous la grande arche epaisse (pilier de bois ecrit a droite), puis on longe l'arriere-bar (mur gauche) vers le mur d'arcs du fond.",
+    "notes": "Hauteur sous solives 4,3 m : rez-de-chaussee creole de 1814 ; sur la photo 'salle', les portes-fenetres (~3,6 m avec imposte) montent aux deux tiers de la hauteur du mur et les solives sont a une demi-hauteur de porte au-dessus du linteau. Largeur 6,8 m : la rangee de 3 portes-fenetres + trumeaux de 0,8 m de la photo 'salle' tient dans environ 7 m, la salle est 'en enfilade' (longue, etroite). Les chaises (assise 0,46 m) donnent l'echelle : une table ronde de 0,8 m tient entre le mur et la file suivante avec un passage d'environ 0,8 m. v2 : ordre des pieces corrige d'apres les photos 'arc' et 'bar' : on entre par la salle avant, on passe sous la grande arche epaisse (pilier de bois ecrit a droite), puis on longe l'arriere-bar (mur gauche) vers le mur d'arcs du fond. v3 (raccord a la ville) : le mur de 20,8 m a 8 portes-fenetres est la facade de la rue Saint-Louis (7 travees de 2,83 m, 22 m de facade) ; la salle est ramenee a 18,56 m (entree d'angle en retrait de 2,2 m + murs de 0,5 m), les murs du bout, de la cloison et du fond sont places dans les trumeaux de la facade ; le sol est a 6 cm au-dessus du trottoir et la hauteur est ramenee a 4,17 m par le facteur kz (voir `ville`).",
     "salle_avant": {
       "de": 0.0,
-      "a": 7.0
+      "a": 7.35
     },
     "salle_bar": {
-      "de": 8.0,
-      "a": 15.0
-    }
+      "de": 8.35,
+      "a": 15.85
+    },
+    "epaisseur_mur_fond": 0.4,
+    "epaisseur_mur_bout": 0.5
   },
   "solives": {
     "pas": 0.9,
@@ -66,19 +68,18 @@
     "notes": "Photos 'bar' et 'salle' : solives sombres a pas serre (environ un cinquieme de la largeur de la salle), planches transversales brun roux. Pas de 0,9 m = une portee d'environ 2 chaises de large entre deux solives sur la photo 'salle'."
   },
   "portes_fenetres_rue": {
-    "mur": "x = 6,8 (face interieure)",
+    "mur": "x = 6,8 (face interieure) ; v3 : facade de la rue Saint-Louis",
     "centres_y": [
-      1.5,
-      3.7,
-      5.9,
-      9.0,
-      11.2,
-      13.4,
-      17.4,
-      19.6
+      0.744,
+      3.573,
+      6.401,
+      9.23,
+      12.059,
+      14.887,
+      17.716
     ],
-    "largeur": 1.4,
-    "hauteur_ouverture": 3.6,
+    "largeur": 1.3,
+    "hauteur_ouverture": 3.48,
     "panneau_bas": 0.95,
     "vitrage": [
       0.95,
@@ -99,8 +100,13 @@
       "vitrage_seulement": true
     },
     "confiance": "estimé",
-    "notes": "Photo 'salle' (cote droit) : cadres bruns epais, panneau plein en bas, vitrage a petits bois puis imposte vitree a barreaux, grillage a mailles losange devant le vitrage. Largeur 1,4 m : porte double de deux vantaux d'environ 0,65 m. Hauteur 3,6 m : environ deux fois celle d'un homme + imposte. Trumeaux de 0,8 m entre les portes. v2 : cadres plus massifs (14 cm), volets a persiennes ouverts, imposte ouvrant sur le ciel (facade d'en face basse).",
-    "chambranle": 0.14
+    "notes": "Photo 'salle' (cote droit) : cadres bruns epais, panneau plein en bas, vitrage a petits bois puis imposte vitree a barreaux, grillage a mailles losange devant le vitrage. Largeur 1,4 m : porte double de deux vantaux d'environ 0,65 m. Hauteur 3,6 m : environ deux fois celle d'un homme + imposte. Trumeaux de 0,8 m entre les portes. v2 : cadres plus massifs (14 cm), volets a persiennes ouverts, imposte ouvrant sur le ciel (facade d'en face basse). v3 : 7 baies de 1,30 m aux memes entraxes (2,83 m) que la facade de la ville (blender/napoleon.py, ground_ops : centres a 22 - (i+0,5) x 19,8/7 depuis la rue de Chartres, y = distance - 2,87) ; ouvertes (vantaux sans vitrage, impostes fixes) en y = 3,57 / 9,23 / 14,89, les autres restent fermees et vitrees ; hauteur 3,48 x kz 0,89 + 6 cm = 3,16 m comme la facade.",
+    "chambranle": 0.14,
+    "portes_ouvertes": [
+      3.573,
+      9.23,
+      14.887
+    ]
   },
   "fenetres_gauche_bar": {
     "mur": "x = 0",
@@ -263,8 +269,8 @@
   },
   "cloison_arc": {
     "y": [
-      7.0,
-      8.0
+      7.35,
+      8.35
     ],
     "ouverture": {
       "x": [
@@ -286,8 +292,8 @@
   },
   "mur_fond": {
     "y": [
-      15.0,
-      15.8
+      15.85,
+      16.65
     ],
     "arcs": [
       {
@@ -416,16 +422,10 @@
         "chaine": 1.5
       },
       {
-        "x": 2.4,
-        "y": 17.8,
+        "x": 3.4,
+        "y": 17.5,
         "z_haut": 4.3,
-        "chaine": 1.6
-      },
-      {
-        "x": 4.8,
-        "y": 18.9,
-        "z_haut": 4.3,
-        "chaine": 1.4
+        "chaine": 1.5
       }
     ],
     "lanterne": {
@@ -447,19 +447,19 @@
       {
         "mur": "fond",
         "x": 3.6,
-        "y": 14.95,
+        "y": 15.8,
         "z": 2.7
       },
       {
         "mur": "cloison",
         "x": 2.6,
-        "y": 7.0,
+        "y": 7.35,
         "z": 3.2
       },
       {
         "mur": "cloison",
         "x": 0.6,
-        "y": 8.0,
+        "y": 8.35,
         "z": 2.7
       }
     ],
@@ -543,32 +543,24 @@
       6.8
     ],
     "y": [
-      15.8,
-      20.8
+      16.65,
+      18.56
     ],
     "porte_cour": {
-      "x": 3.5,
+      "x": 1.05,
       "largeur": 1.3,
-      "hauteur": 2.4
+      "hauteur": 3.48
     },
     "confiance": "estimé",
-    "notes": "v2 : meublee (4 tables, chaises, 2 lanternes, plantes en pots, cadres) et eclairee ; deux portes-fenetres sur la rue ; porte vers la cour lumineuse au fond.",
+    "notes": "v3 : arriere-salle ramenee a 2 m (16,65 a 18,56) ; la porte de la cour est celle du mur arriere de la facade (ouverture du milieu, s = 6,3 -> x = 1,05) ; 2 tables ; une portes-fenetre vitree sur la rue Saint-Louis a y = 17,72.",
     "tables": [
       [
-        2.0,
-        17.4
+        3.0,
+        17.5
       ],
       [
-        4.6,
-        17.0
-      ],
-      [
-        2.6,
-        19.6
-      ],
-      [
-        5.0,
-        19.4
+        5.2,
+        17.45
       ]
     ]
   },
@@ -583,6 +575,26 @@
         1.65
       ],
       "notes": "Photo 'arc' : plaque noire a trous sur la face du pilier tournee vers la salle avant ; sans aucun texte ici."
+    }
+  },
+  "ville": {
+    "notes": "Raccord a la facade de blender/napoleon.py (repere C : s le long de Chartres depuis l'angle, d vers St. Louis depuis Chartres ; la facade de St. Louis est le plan s = 0).",
+    "y0_d": 2.87,
+    "x_s": 7.35,
+    "kz": 0.89,
+    "sol_z": 0.06,
+    "correspondance": "d = y0_d + y ; s = x_s - x ; z_ville = sol_z + kz x z ; x = 6,8 <-> s = 0,55 (face interieure du mur de rue), x = 7,18 <-> s = 0,17 (face exterieure, au fond des tableaux de 17 cm de la facade)",
+    "porte_angle": {
+      "x": [
+        5.5,
+        6.8
+      ],
+      "hauteur": 3.13,
+      "notes": "entree d'angle : porte du retrait de la facade (mur d = 2,2, s de 0,55 a 1,85), dans le mur du bout"
+    },
+    "courette": {
+      "x": -1.8,
+      "notes": "derriere les fenetres basses du mur gauche : un mur eclaire a 1,8 m (puits de lumiere) au lieu de la facade d'en face de la rue Saint-Louis du modele seul"
     }
   }
 }

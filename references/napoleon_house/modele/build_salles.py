@@ -41,6 +41,12 @@ H_MUR = H_PLAFOND + 0.04
 E_RUE = S["epaisseur_mur_rue"]
 E_GAUCHE = S["epaisseur_mur_gauche"]
 Y_FIN = S["arriere_salle"]["a"]
+E_FOND = S.get("epaisseur_mur_fond", 0.5)                # v3 : murs du bout et du fond d'epaisseur propre (le mur du fond est contre la facade arriere de la ville)
+E_BOUT = S.get("epaisseur_mur_bout", 0.5)
+VILLE = PLAN.get("ville")                                # v3 : raccord a la facade de la ville (ville=True de construire) ; None : modele seul comme avant
+Y_CL = PLAN["cloison_arc"]["y"]
+Y_MF = PLAN["mur_fond"]["y"]
+PORTES_OUVERTES = PLAN["portes_fenetres_rue"].get("portes_ouvertes", [])
 
 # ------------------------------------------------------------- hypotheses ajoutees
 EVITER = []                      # positions (x, y) de camera a degager des figurants (renseigne par rendu_salles.py)
@@ -316,14 +322,18 @@ def coque(sc):
     mb = MB(["enduit", "enduit"], ferme=True)
     pfr = PLAN["portes_fenetres_rue"]
     ops = [dict(u0=a, u1=b, bas=0.0, haut=pfr["hauteur_ouverture"]) for a, b in cx_rue]
-    mur(mb, PX, -0.5, Y_FIN + 0.5, 0.0, H_MUR, LARGEUR, LARGEUR + E_RUE, ops)
+    mur(mb, PX, -E_BOUT, Y_FIN + E_FOND, 0.0, H_MUR, LARGEUR, LARGEUR + E_RUE, ops)
     fg = PLAN["fenetres_gauche_bar"]
     opg = [dict(u0=c - w / 2, u1=c + w / 2, bas=fg["allege"], haut=fg["linteau"]) for c, w in zip(fg["centres_y"], fg["largeurs"])]
-    mur(mb, PX, -0.5, Y_FIN + 0.5, 0.0, H_MUR, -E_GAUCHE, 0.0, opg)
+    mur(mb, PX, -E_BOUT, Y_FIN + E_FOND, 0.0, H_MUR, -E_GAUCHE, 0.0, opg)
     # mur du bout (y = 0) et mur de fond de l'arriere-salle
-    box(mb, -E_GAUCHE, LARGEUR + E_RUE, -0.5, 0.0, 0.0, H_MUR)
+    pa = PLAN.get("ville", {}).get("porte_angle")
+    if pa:       # v3 : entree d'angle (porte du retrait de la facade) dans le mur du bout
+        mur(mb, PY, -E_GAUCHE, LARGEUR + E_RUE, 0.0, H_MUR, -E_BOUT, 0.0, [dict(u0=pa["x"][0], u1=pa["x"][1], bas=0.0, haut=pa["hauteur"])])
+    else:
+        box(mb, -E_GAUCHE, LARGEUR + E_RUE, -E_BOUT, 0.0, 0.0, H_MUR)
     af = PLAN["arriere_salle"]["porte_cour"]
-    mur(mb, PY, -E_GAUCHE, LARGEUR + E_RUE, 0.0, H_MUR, Y_FIN, Y_FIN + 0.5,
+    mur(mb, PY, -E_GAUCHE, LARGEUR + E_RUE, 0.0, H_MUR, Y_FIN, Y_FIN + E_FOND,
         [dict(u0=af["x"] - af["largeur"] / 2, u1=af["x"] + af["largeur"] / 2, bas=0.0, haut=af["hauteur"])])
     # cloison a grand arc epais (griffonnages)
     ca = PLAN["cloison_arc"]
@@ -343,10 +353,10 @@ def coque(sc):
 
     # sol, plafond, solives
     mb = MB(["carreaux"])
-    box(mb, -E_GAUCHE, LARGEUR + E_RUE, -0.5, Y_FIN + 0.5, -0.3, 0.0)
+    box(mb, -E_GAUCHE, LARGEUR + E_RUE, -E_BOUT, Y_FIN + E_FOND, -0.3, 0.0)
     sc.unique("sol", mb)
     mb = MB(["planches"])
-    box(mb, -E_GAUCHE, LARGEUR + E_RUE, -0.5, Y_FIN + 0.5, H_PLAFOND, H_MUR)
+    box(mb, -E_GAUCHE, LARGEUR + E_RUE, -E_BOUT, Y_FIN + E_FOND, H_PLAFOND, H_MUR)
     sc.unique("plafond", mb)
     mb = MB(["solive"])
     sv = PLAN["solives"]
@@ -383,11 +393,28 @@ def vitrerie(mb, P, u0, u1, v0, v1, w, cols, rangs, epb=0.032, prof=0.07, mat=0)
         box(mb, u0, u1, v - epb / 2, v + epb / 2, w - prof / 2, w + prof / 2, mat, P)
 
 
-def fenetres(sc):
+def vantaux_ouverts(mb, vit, c, ua, ub, xw, pfr, pb):
+    """Porte-fenetre ouverte (v3) : deux vantaux de 0,49 m ouverts a 90 degres vers la salle, charnieres aux montants du dormant ;
+    cadre, panneau plein du bas, petits bois et vitre comme les vantaux fermes."""
+    wl = (ub - ua) / 2 - 0.02
+    zb, zh = pfr["panneau_bas"], pfr["vitrage"][1]
+    for sens, u_ch in ((1, ua), (-1, ub)):
+        P = lambda a, v, w, sens=sens, u_ch=u_ch: (xw - 0.07 - a, u_ch + sens * (0.012 + w), v)
+        for a0, a1 in ((0.0, 0.07), (wl - 0.07, wl)):
+            box(mb, a0, a1, 0.0, zh, 0.0, 0.05, 0, P)
+        box(mb, 0.07, wl - 0.07, zh - 0.07, zh, 0.0, 0.05, 0, P)
+        box(mb, 0.07, wl - 0.07, zb - 0.04, zb + 0.03, 0.0, 0.05, 0, P)
+        box(mb, 0.07, wl - 0.07, 0.0, zb - 0.04, 0.01, 0.04, 0, P)
+        vitrerie(mb, P, 0.07, wl - 0.07, zb + 0.03, zh - 0.07, 0.025, 2, 5, epb=0.026)
+        q = [vit.add(P(a, v, 0.025)) for a, v in ((0.07, zb + 0.03), (wl - 0.07, zb + 0.03), (wl - 0.07, zh - 0.07), (0.07, zh - 0.07))]
+        vit.face(q, 0)
+
+
+def fenetres(sc, ville=False):
     pfr = PLAN["portes_fenetres_rue"]
     pb = pfr["petits_bois"]
     larg = pfr["largeur"]
-    xw = LARGEUR + 0.22                 # plan du vitrage dans l'epaisseur du mur
+    xw = LARGEUR + E_RUE / 2            # plan du vitrage dans l'epaisseur du mur
     mb = MB(["bois_sombre"])
     vit = MB(["vitrage"], ferme=False)
     gri = MB(["grille"], ferme=False)
@@ -401,28 +428,33 @@ def fenetres(sc):
         box(mb, u0, u1, v1 - ch, v1, xw - 0.065, xw + 0.065, 0, PX)
         # traverse entre vantaux et imposte, traverse haute du panneau
         box(mb, u0, u1, pfr["vitrage"][1], pfr["imposte"][0], xw - 0.075, xw + 0.075, 0, PX)
-        box(mb, u0, u1, pfr["panneau_bas"] - 0.05, pfr["panneau_bas"] + 0.03, xw - 0.08, xw + 0.08, 0, PX)
-        # panneau plein du bas, avec deux cadres en relief
-        box(mb, u0 + ch, u1 - ch, 0.0, pfr["panneau_bas"] - 0.05, xw - 0.025, xw + 0.025, 0, PX)
-        for s in (-1, 1):
-            cu = c + s * 0.33
-            box(mb, cu - 0.24, cu + 0.24, 0.12, 0.82, xw - 0.04, xw - 0.025, 0, PX)
-        # montant central et vantaux
-        box(mb, c - 0.03, c + 0.03, pfr["panneau_bas"], pfr["vitrage"][1], xw - 0.065, xw + 0.065, 0, PX)
-        for s0, s1 in ((u0 + ch, c - 0.03), (c + 0.03, u1 - ch)):
-            vitrerie(mb, PX, s0, s1, pfr["panneau_bas"], pfr["vitrage"][1], xw, pb["vantail_colonnes"], pb["vantail_rangees"])
+        ouverte = any(abs(c - o) < 0.01 for o in PORTES_OUVERTES)
+        if not ouverte:
+            box(mb, u0, u1, pfr["panneau_bas"] - 0.05, pfr["panneau_bas"] + 0.03, xw - 0.08, xw + 0.08, 0, PX)
+            # panneau plein du bas, avec deux cadres en relief
+            box(mb, u0 + ch, u1 - ch, 0.0, pfr["panneau_bas"] - 0.05, xw - 0.025, xw + 0.025, 0, PX)
+            for s in (-1, 1):
+                cu = c + s * 0.33
+                box(mb, cu - 0.24, cu + 0.24, 0.12, 0.82, xw - 0.04, xw - 0.025, 0, PX)
+            # montant central et vantaux
+            box(mb, c - 0.03, c + 0.03, pfr["panneau_bas"], pfr["vitrage"][1], xw - 0.065, xw + 0.065, 0, PX)
+            for s0, s1 in ((u0 + ch, c - 0.03), (c + 0.03, u1 - ch)):
+                vitrerie(mb, PX, s0, s1, pfr["panneau_bas"], pfr["vitrage"][1], xw, pb["vantail_colonnes"], pb["vantail_rangees"])
+        else:
+            vantaux_ouverts(mb, vit, c, u0 + ch, u1 - ch, xw, pfr, pb)
         vitrerie(mb, PX, u0 + ch, u1 - ch, pfr["imposte"][0], v1 - ch, xw, pb["imposte_colonnes"], pb["imposte_rangees"])
         # vitres (un plan)
-        for (a, b) in ((pfr["panneau_bas"], pfr["vitrage"][1]), (pfr["imposte"][0], v1 - ch)):
+        for (a, b) in (((pfr["panneau_bas"], pfr["vitrage"][1]),) if not ouverte else ()) + ((pfr["imposte"][0], v1 - ch),):
             q = [vit.add(PX(u, v, xw)) for u, v in ((u0 + ch, a), (u1 - ch, a), (u1 - ch, b), (u0 + ch, b))]
             vit.face(q, 0)
         # grillage a mailles losange devant le vitrage
-        q = [gri.add(PX(u, v, xw + 0.16)) for u, v in ((u0 + ch, pfr["panneau_bas"]), (u1 - ch, pfr["panneau_bas"]), (u1 - ch, pfr["vitrage"][1]),
-                                                       (u0 + ch, pfr["vitrage"][1]))]
-        gri.face(q, 0)
-        # cadre du grillage
-        box(mb, u0 + ch, u1 - ch, pfr["panneau_bas"] - 0.02, pfr["panneau_bas"] + 0.02, xw + 0.15, xw + 0.17, 0, PX)
-        box(mb, u0 + ch, u1 - ch, pfr["vitrage"][1] - 0.02, pfr["vitrage"][1] + 0.02, xw + 0.15, xw + 0.17, 0, PX)
+        if not ouverte:
+            q = [gri.add(PX(u, v, xw + 0.16)) for u, v in ((u0 + ch, pfr["panneau_bas"]), (u1 - ch, pfr["panneau_bas"]), (u1 - ch, pfr["vitrage"][1]),
+                                                           (u0 + ch, pfr["vitrage"][1]))]
+            gri.face(q, 0)
+            # cadre du grillage
+            box(mb, u0 + ch, u1 - ch, pfr["panneau_bas"] - 0.02, pfr["panneau_bas"] + 0.02, xw + 0.15, xw + 0.17, 0, PX)
+            box(mb, u0 + ch, u1 - ch, pfr["vitrage"][1] - 0.02, pfr["vitrage"][1] + 0.02, xw + 0.15, xw + 0.17, 0, PX)
     # fenetres basses derriere l'arriere-bar (mur gauche, plan du vitrage a x = -0.22)
     fg = PLAN["fenetres_gauche_bar"]
     for c, w in zip(fg["centres_y"], fg["largeurs"]):
@@ -447,7 +479,8 @@ def fenetres(sc):
             while zz < pfr["hauteur_ouverture"] - 0.2:
                 box(vo, ub - 0.032, ub + 0.032, zz, zz + 0.03, xo + 0.04, xo + 0.70, 0, PX)
                 zz += 0.075
-    sc.unique("volets", vo)
+    if not ville:
+        sc.unique("volets", vo)
     # persiennes a lames inclinees sur le bas des fenetres derriere l'arriere-bar
     pe = MB(["volet"])
     for c, w in zip(fg["centres_y"], fg["largeurs"]):
@@ -461,8 +494,15 @@ def fenetres(sc):
     sc.unique("grilles", gri)
 
 
-def exterieur(sc):
-    """Fond vu par les fenetres : facade d'en face, ciel, cour lumineuse derriere l'arriere-salle."""
+def exterieur(sc, ville=False):
+    """Fond vu par les fenetres : facade d'en face, ciel, cour lumineuse derriere l'arriere-salle. v3 (ville) : seulement le puits de lumiere derriere les fenetres du mur gauche."""
+    if ville:
+        xc = VILLE["courette"]["x"]
+        mb = MB(["cour"], ferme=False)
+        q = [mb.add((xc, y, z)) for y, z in ((Y_CL[1] + 0.2, -0.3), (Y_MF[0] - 0.2, -0.3), (Y_MF[0] - 0.2, 5.2), (Y_CL[1] + 0.2, 5.2))]
+        mb.face(q, 0)
+        sc.unique("courette", mb)
+        return
     mb = MB(["facade_ext"])
     box(mb, 12.5, 13.2, -8.0, 30.0, -0.5, 4.2)                      # facade en face de la rue de Chartres
     box(mb, -7.5, -6.8, -8.0, 30.0, -0.5, 2.4)                      # facade en face de la rue Saint-Louis
@@ -732,8 +772,10 @@ def disposer_tables(sc):
     positions = []
     for y in (1.3, 3.0, 4.7, 6.2):                    # salle avant
         for x in (2.4, 4.1, 5.8):
+            if y == 1.3 and x > 5.0:                      # v3 : le passage de l'entree d'angle (x de 5,5 a 6,8, mur du bout)
+                continue
             positions.append((x, y))
-    for y in (9.4, 11.0, 12.6, 14.0):                 # salle du bar, cote rue
+    for y in (9.6, 11.1, 12.6, 14.0):                 # salle du bar, cote rue
         for x in (4.4, 5.9):
             positions.append((x, y))
     positions = positions[: tc["nombre_tables"]]
@@ -746,7 +788,11 @@ def disposer_tables(sc):
             a = a0 + k * 2 * math.pi / n + rnd.uniform(-0.25, 0.25)
             d = 0.52 + rnd.uniform(0.0, 0.08)
             cx_, cy_ = x + d * math.cos(a), y + d * math.sin(a)
-            if cx_ > LARGEUR - 0.25 or cx_ < 0.8 or cy_ > 14.6 or cy_ < 0.5 or 6.9 < cy_ < 8.1 or (cy_ > 8.1 and cx_ < 2.4):
+            if cx_ > LARGEUR - 0.25 or cx_ < 0.8 or cy_ > Y_MF[0] - 0.9 or cy_ < 0.5 or Y_CL[0] - 0.1 < cy_ < Y_CL[1] + 0.1 or (cy_ > Y_CL[1] and cx_ < 2.4):
+                continue
+            if cx_ > LARGEUR - 0.95 and any(abs(cy_ - o) < 0.95 for o in PORTES_OUVERTES):      # v3 : vantaux ouverts des portes-fenetres de la rue
+                continue
+            if cy_ < 1.4 and cx_ > 5.2:
                 continue
             rz = a + math.pi + rnd.uniform(-0.12, 0.12)
             sc.objet("chaise", sc.meshes["chaise"], (cx_, cy_, 0.0), (0, 0, rz), 1.0)
@@ -768,13 +814,14 @@ def disposer_tables(sc):
         for k in range(n):
             a = a0 + k * 2 * math.pi / n
             cx_, cy_ = x + 0.55 * math.cos(a), y + 0.55 * math.sin(a)
-            if not (0.5 < cx_ < 6.4 and 16.2 < cy_ < 20.4):
+            if not (0.5 < cx_ < 6.4 and Y_MF[1] + 0.15 < cy_ < Y_FIN - 0.2) or (cx_ < 1.9 and cy_ > Y_FIN - 1.1):
                 continue
             sc.objet("chaise", sc.meshes["chaise"], (cx_, cy_, 0.0), (0, 0, a + math.pi), 1.0)
             sc.sieges.append(("chaise", cx_, cy_, a + math.pi))
         sc.objet("verre", sc.meshes["verre"], (x + 0.1, y, 0.752), (0, 0, 0), 1.0, (0.8, 0.85, 0.8, 1))
     # plantes en pots
-    for (x, y, k) in ((0.55, 16.5, 1.0), (6.25, 16.3, 0.9), (0.55, 20.3, 1.1), (6.25, 20.2, 1.0), (3.0, 20.3, 0.8), (2.7, Y_FIN + 1.7, 1.8), (4.3, Y_FIN + 1.4, 1.6)):
+    plantes = ((0.55, 17.1, 1.0), (6.25, 16.95, 0.9)) if VILLE else ((0.55, 16.5, 1.0), (6.25, 16.3, 0.9), (0.55, 20.3, 1.1), (6.25, 20.2, 1.0), (3.0, 20.3, 0.8), (2.7, Y_FIN + 1.7, 1.8), (4.3, Y_FIN + 1.4, 1.6))
+    for (x, y, k) in plantes:
         sc.objet("plante_pot", sc.meshes["plante_pot"], (x, y, 0.0), (0, 0, rnd.uniform(0, 6.28)), k)
 
 
@@ -953,7 +1000,7 @@ def luminaires(sc):
         elif p["mur"] == "fond":
             loc, rz, ln = (p["x"], p["y"], p["z"]), 0.0, (p["x"], p["y"] - 0.18, p["z"] + 0.1)
         else:           # cloison (face avant ou arriere)
-            front = p["y"] <= 7.5
+            front = p["y"] <= 0.5 * (Y_CL[0] + Y_CL[1])
             loc = (p["x"], p["y"], p["z"])
             rz = 0.0 if front else math.pi
             ln = (p["x"], p["y"] + (-0.18 if front else 0.18), p["z"] + 0.1)
@@ -1000,7 +1047,7 @@ def conduits_supplementaires(sc):
     mb = MB(["acier", "metal_sombre", "appareil", "laiton", "platre"])
     zs = H_SOLIVE
     # chemins de cables (U en tole avec barreaux) le long de Y
-    for (x, y0, y1, z) in ((3.15, 0.5, 6.9, zs - 0.07), (5.55, 8.2, 14.9, zs - 0.08), (2.45, 15.9, 20.6, zs - 0.07)):
+    for (x, y0, y1, z) in ((3.15, 0.5, Y_CL[0] - 0.1, zs - 0.07), (5.55, Y_CL[1] + 0.2, Y_MF[0] - 0.1, zs - 0.08), (2.45, Y_MF[1] + 0.2, Y_FIN - 0.15, zs - 0.07)):
         box(mb, x - 0.11, x + 0.11, y0, y1, z - 0.045, z - 0.035, 0)
         box(mb, x - 0.11, x - 0.10, y0, y1, z - 0.045, z + 0.0, 0)
         box(mb, x + 0.10, x + 0.11, y0, y1, z - 0.045, z + 0.0, 0)
@@ -1021,14 +1068,14 @@ def conduits_supplementaires(sc):
     tube(mb, [(1.7, 5.4, zs - 0.22), (1.7, 5.9, zs - 0.12), (1.9, 6.3, zs - 0.0)], 0.13, 12, 0)
     # tuyaux de cuivre parallèles (paire) avec isolant noir, sur la salle du fond
     for dx, mat in ((-0.0, 3), (0.06, 1)):
-        tube(mb, [(5.2 + dx, 15.9, zs - 0.045), (5.2 + dx, 20.6, zs - 0.045)], 0.014 if mat == 3 else 0.022, 8, mat)
+        tube(mb, [(5.2 + dx, Y_MF[1] + 0.25, zs - 0.045), (5.2 + dx, Y_FIN - 0.15, zs - 0.045)], 0.014 if mat == 3 else 0.022, 8, mat)
     # grosse conduite d'eau en travers du bar, en X, avec un coude vers le haut
     tube(mb, [(0.15, 11.6, zs - 0.09), (6.5, 11.6, zs - 0.09)], 0.04, 10, 0)
     for xx in (1.0, 2.6, 4.2, 5.8):
         tube(mb, [(xx, 11.6, zs - 0.09), (xx, 11.6, zs)], 0.005, 4, 1)
         tube(mb, [(xx, 11.585, zs - 0.09), (xx, 11.615, zs - 0.09)], 0.05, 10, 1)
     # gaines electriques blanches avec boitiers de jonction
-    for (x0, y0, x1, y1) in ((0.35, 1.0, 0.35, 6.8), (6.45, 8.2, 6.45, 14.8), (0.3, 16.0, 0.3, 20.5)):
+    for (x0, y0, x1, y1) in ((0.35, 1.0, 0.35, Y_CL[0] - 0.2), (6.45, Y_CL[1] + 0.2, 6.45, Y_MF[0] - 0.1), (0.3, Y_MF[1] + 0.2, 0.3, Y_FIN - 0.15)):
         tube(mb, [(x0, y0, zs - 0.02), (x1, y1, zs - 0.02)], 0.011, 6, 4)
         for k in range(4):
             f = (k + 0.5) / 4
@@ -1037,7 +1084,7 @@ def conduits_supplementaires(sc):
     # cables noirs qui pendent en festons entre deux solives
     for _ in range(26):
         x = rnd.uniform(0.6, 6.2)
-        y = rnd.uniform(0.8, 20.2)
+        y = rnd.uniform(0.8, Y_FIN - 0.4)
         ln = rnd.uniform(0.8, 2.4)
         sag = rnd.uniform(0.05, 0.22)
         ang = rnd.choice((0, math.pi / 2))
@@ -1049,7 +1096,7 @@ def conduits_supplementaires(sc):
         tube(mb, pts, rnd.uniform(0.004, 0.008), 5, 1)
     # boitiers, transformateurs, petits projecteurs noirs
     for _ in range(9):
-        x, y = rnd.uniform(0.6, 6.2), rnd.uniform(1.0, 20.0)
+        x, y = rnd.uniform(0.6, 6.2), rnd.uniform(1.0, Y_FIN - 0.6)
         w = rnd.uniform(0.08, 0.2)
         box(mb, x - w, x + w, y - w * 0.7, y + w * 0.7, zs - rnd.uniform(0.06, 0.14), zs - 0.01, rnd.choice((1, 2)))
     sc.unique("conduits2", mb)
@@ -1108,16 +1155,16 @@ def cadres(sc):
     surfaces = [
         dict(nom="gauche_avant", n=(1, 0), pos=lambda u: (0.0, u), u=(0.25, 6.85), z=(1.1, 3.95),
              trous=[(2.05, 2.35, 2.3, 2.7), (5.05, 5.35, 2.2, 2.6), (1.1, 1.9, 3.7, 4.1)], q=42),
-        dict(nom="fond", n=(0, -1), pos=lambda u: (u, 15.0), u=(0.15, 6.65), z=(1.1, 3.95),
+        dict(nom="fond", n=(0, -1), pos=lambda u: (u, Y_MF[0]), u=(0.15, 6.65), z=(1.1, 3.95),
              trous=[(arc_g["x"] - 0.95, arc_g["x"] + 0.95, 0, 3.15), (arc_d["x"] - 0.95, arc_d["x"] + 0.95, 0, 3.15), (3.4, 3.8, 2.5, 3.1), (0.6, 1.2, 3.7, 4.1)], q=40),
-        dict(nom="cloison_arriere", n=(0, 1), pos=lambda u: (u, 8.0), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
-        dict(nom="cloison_arriere_d", n=(0, 1), pos=lambda u: (u, 8.0), u=(5.1, 6.7), z=(2.9, 3.9), trous=[], q=6),
-        dict(nom="cloison_avant", n=(0, -1), pos=lambda u: (u, 7.0), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
-        dict(nom="cloison_avant_d", n=(0, -1), pos=lambda u: (u, 7.0), u=(5.1, 6.7), z=(2.9, 3.9), trous=[(5.7, 6.1, 2.9, 3.4)], q=6),
-        dict(nom="bout", n=(0, 1), pos=lambda u: (u, 0.0), u=(0.15, 6.7), z=(1.1, 3.95), trous=[], q=36),
-        dict(nom="rue", n=(-1, 0), pos=lambda u: (LARGEUR, u), u=(0.0, 20.6), z=(1.1, 3.95),
+        dict(nom="cloison_arriere", n=(0, 1), pos=lambda u: (u, Y_CL[1]), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
+        dict(nom="cloison_arriere_d", n=(0, 1), pos=lambda u: (u, Y_CL[1]), u=(5.1, 6.7), z=(2.9, 3.9), trous=[], q=6),
+        dict(nom="cloison_avant", n=(0, -1), pos=lambda u: (u, Y_CL[0]), u=(0.1, 1.15), z=(1.1, 3.9), trous=[(0.4, 0.8, 2.5, 2.9)], q=12),
+        dict(nom="cloison_avant_d", n=(0, -1), pos=lambda u: (u, Y_CL[0]), u=(5.1, 6.7), z=(2.9, 3.9), trous=[(5.7, 6.1, 2.9, 3.4)], q=6),
+        dict(nom="bout", n=(0, 1), pos=lambda u: (u, 0.0), u=(0.15, 6.7), z=(1.1, 3.95), trous=[(5.4, 6.9, 0, 3.4)] if VILLE else [], q=30),
+        dict(nom="rue", n=(-1, 0), pos=lambda u: (LARGEUR, u), u=(0.0, Y_FIN - 0.1), z=(1.1, 3.95),
              trous=[(c - 0.8, c + 0.8, 0, 4.5) for c in PLAN["portes_fenetres_rue"]["centres_y"]], q=44),
-        dict(nom="arriere_salle_g", n=(1, 0), pos=lambda u: (0.0, u), u=(16.1, 20.7), z=(1.1, 3.9), trous=[], q=18),
+        dict(nom="arriere_salle_g", n=(1, 0), pos=lambda u: (0.0, u), u=(Y_MF[1] + 0.1, Y_FIN - 0.05), z=(1.1, 3.9), trous=[], q=8),
         dict(nom="arriere_salle_fond", n=(0, -1), pos=lambda u: (u, Y_FIN), u=(0.15, 6.65), z=(1.1, 3.9),
              trous=[(PLAN["arriere_salle"]["porte_cour"]["x"] - 0.8, PLAN["arriere_salle"]["porte_cour"]["x"] + 0.8, 0, 2.6)], q=14),
     ]
@@ -1153,43 +1200,66 @@ def cadres(sc):
 
 
 # ------------------------------------------------------------------------ monde, lumiere
-def monde_et_lumiere(sc):
+def monde_et_lumiere(sc, ville=False):
     H = HYPOTHESES
-    w = bpy.data.worlds.get("NAP_ciel") or bpy.data.worlds.new("NAP_ciel")
-    w.use_nodes = True
-    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
-    bg.inputs[0].default_value = (*H["ciel_rgb"], 1.0)
-    bg.inputs[1].default_value = H["ciel_force"]
-    bpy.context.scene.world = w
-    el = math.radians(H["soleil_elevation_deg"])
-    d = Vector((-math.cos(el), -0.35 * math.cos(el), -math.sin(el)))
-    so = sc.lampe("soleil", "SUN", (10, 5, 20), H["soleil_force"], H["soleil_rgb"], rot=d.to_track_quat("-Z", "Y").to_euler())
-    so.data.angle = math.radians(1.0)
+    if not ville:        # en ville, le ciel et le soleil sont ceux de la ville
+        w = bpy.data.worlds.get("NAP_ciel") or bpy.data.worlds.new("NAP_ciel")
+        w.use_nodes = True
+        bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+        bg.inputs[0].default_value = (*H["ciel_rgb"], 1.0)
+        bg.inputs[1].default_value = H["ciel_force"]
+        bpy.context.scene.world = w
+        el = math.radians(H["soleil_elevation_deg"])
+        d = Vector((-math.cos(el), -0.35 * math.cos(el), -math.sin(el)))
+        so = sc.lampe("soleil", "SUN", (10, 5, 20), H["soleil_force"], H["soleil_rgb"], rot=d.to_track_quat("-Z", "Y").to_euler())
+        so.data.angle = math.radians(1.0)
+    dc = Y_CL[0] - 7.0                                   # v3 : tout ce qui est accroche a la cloison suit la cloison
+    ici = lambda y: y < Y_FIN - 0.3                      # v3 : rien derriere le mur arriere
     # reflets chauds sous l'arcade de l'arriere-bar, eclairage de l'arriere-salle
     for yc in PLAN["fenetres_gauche_bar"]["centres_y"]:
         sc.lampe("fond_arriere_bar", "POINT", (0.3, yc, 1.9), 25.0, (1.0, 0.7, 0.4), 0.08)
-    sc.lampe("arriere_salle", "POINT", (3.4, 17.6, 3.2), 120.0, (1.0, 0.68, 0.38), 0.1)
-    sc.lampe("arriere_salle3", "POINT", (1.8, 19.4, 2.6), 60.0, (1.0, 0.68, 0.38), 0.1)
-    sc.lampe("arriere_salle2", "POINT", (3.5, 20.3, 2.2), 40.0, (0.9, 0.9, 0.7), 0.1)
+    sc.lampe("arriere_salle", "POINT", (3.4, 17.5, 3.2), 120.0, (1.0, 0.68, 0.38), 0.1)
+    if not ville:
+        sc.lampe("arriere_salle3", "POINT", (1.8, 19.4, 2.6), 60.0, (1.0, 0.68, 0.38), 0.1)
+        sc.lampe("arriere_salle2", "POINT", (3.5, 20.3, 2.2), 40.0, (0.9, 0.9, 0.7), 0.1)
     # lampes de remplissage cachees (rebonds que la caméra ne voit pas) : sous plafond, orangees, grande taille pour adoucir les ombres
-    for (x, y, w) in ((3.4, 3.0, 45.0), (3.4, 5.6, 35.0), (3.4, 10.0, 55.0), (3.4, 13.0, 55.0), (3.4, 17.8, 45.0), (3.4, 19.8, 30.0),
+    for (x, y, w) in ((3.4, 3.0, 45.0), (3.4, 5.6, 35.0), (3.4, 10.0, 55.0), (3.4, 13.0, 55.0), (3.4, 17.5, 45.0), (3.4, 19.8, 30.0),
                       (1.0, 11.4, 30.0), (5.8, 11.4, 30.0)):
-        sc.lampe("remplissage", "POINT", (x, y, 3.95), w, (1.0, 0.90, 0.78), 0.35)
+        if ici(y):
+            sc.lampe("remplissage", "POINT", (x, y, 3.95), w, (1.0, 0.90, 0.78), 0.35)
     # applique au-dessus de l'arc de la cloison d'entree : eclaire le dessus de la voute et le plafond
-    sc.lampe("au_dessus_arc", "POINT", (3.1, 7.2, 4.0), 30.0, (1.0, 0.55, 0.20), 0.12)
+    sc.lampe("au_dessus_arc", "POINT", (3.1, 7.2 + dc, 4.0), 30.0, (1.0, 0.55, 0.20), 0.12)
     # applique jaune vif a l'angle haut de l'arc : sa lumiere frise l'intrados (griffonnages crème) et le jaunit
-    sc.objet("applique_arc", sc.meshes["applique"], (4.98, 6.99, 3.35), (0, 0, 0.0), 1.15)
-    sc.lampe("applique_arc", "POINT", (4.82, 6.80, 3.45), 220.0, (1.0, 0.70, 0.15), 0.05)
-    sc.lampe("intrados", "POINT", (4.4, 7.5, 3.55), 200.0, (1.0, 0.72, 0.16), 0.10)
-    sc.lampe("au_dessus_arc_b", "POINT", (3.1, 8.8, 4.0), 30.0, (1.0, 0.52, 0.18), 0.12)
+    sc.objet("applique_arc", sc.meshes["applique"], (4.98, 6.99 + dc, 3.35), (0, 0, 0.0), 1.15)
+    sc.lampe("applique_arc", "POINT", (4.82, 6.80 + dc, 3.45), 220.0, (1.0, 0.70, 0.15), 0.05)
+    sc.lampe("intrados", "POINT", (4.4, 7.5 + dc, 3.55), 200.0, (1.0, 0.72, 0.16), 0.10)
+    sc.lampe("au_dessus_arc_b", "POINT", (3.1, 8.8 + dc, 4.0), 30.0, (1.0, 0.52, 0.18), 0.12)
 
 
-def construire(avec_figurants=False):
+def adapter_ville(sc):
+    """v3 : met le modele a l'echelle de la ville. Le facteur kz (plan `ville`) ramene les 4,62 m de hauteur du modele a 4,11 m (le plancher du 1er
+    etage de la facade est a 4,2 m) : les objets uniques (murs, plafond, solives, arriere-bar, comptoir...) sont ecrases, les objets repetes (chaises,
+    tables, bouteilles, cadres, lanternes...) gardent leur taille et sont seulement deplaces ; les lampes suivent. Le decalage de sol, la rotation et la
+    translation vers la facade sont ceux du parent (blender/napoleon_int.py)."""
+    kz = VILLE["kz"]
+    partages = {m.name for m in sc.meshes.values()}
+    for ob in list(sc.col.objects) + list(sc.lum.objects):
+        if ob.data is not None and ob.data.name in partages:
+            ob.location.z *= kz
+        elif ob.type == "LIGHT":
+            ob.location.z *= kz
+        else:
+            ob.scale.z = kz
+            ob.location.z *= kz
+
+
+def construire(avec_figurants=False, ville=False):
+    """ville=True (v3) : modele raccorde a la facade de la ville : pas de volets, de facade d'en face ni de ciel propre, hauteur ramenee par `kz`."""
     _griffonnages()
     sc = Scene()
     coque(sc)
-    fenetres(sc)
-    exterieur(sc)
+    fenetres(sc, ville)
+    exterieur(sc, ville)
     bouteilles(sc)
     buste(sc)
     n_bout = arriere_bar(sc)
@@ -1201,10 +1271,12 @@ def construire(avec_figurants=False):
     conduits(sc)
     conduits_supplementaires(sc)
     n_cad = cadres(sc)
-    monde_et_lumiere(sc)
+    monde_et_lumiere(sc, ville)
     if avec_figurants:
         mannequins_modeles(sc)
         print("[napoleon] figurants :", figurants(sc))
+    if ville:
+        adapter_ville(sc)
     print(f"[napoleon] objets : {sc.nb} ; bouteilles : {n_bout} ; cadres : {n_cad} ; maillages distincts : {len(sc.meshes)}")
     return sc
 
