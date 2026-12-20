@@ -241,13 +241,35 @@ def options_fbx():
                  ("import_animations", False), ("automated_import_should_detect_type", False)):
         ui.set_editor_property(k, v)
     ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
-    sm = ui.static_mesh_import_data
+    regle_import_statique(ui.static_mesh_import_data)
+    return ui
+
+
+def regle_import_statique(sm):
+    """Mêmes réglages que `importer.regle_import_statique` (copie : importer.py lance main() à l'import, on ne peut pas l'importer)."""
     for k, v in (("build_nanite", True), ("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE), ("generate_lightmap_u_vs", False),
                  ("auto_generate_collision", False), ("combine_meshes", True), ("convert_scene", True), ("convert_scene_unit", True),
                  ("force_front_x_axis", False), ("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS),
                  ("remove_degenerates", True), ("build_reversed_index_buffer", False), ("import_uniform_scale", 1.0)):
         sm.set_editor_property(k, v)
-    return ui
+
+
+def import_fbx_propre(chemin):
+    """Avant de réimporter un maillage en place (V12, copie de `importer.import_fbx_propre`) : lui remet des options d'import FBX
+    « couleurs de sommet : Replace ». Sur un asset existant, Unreal 5.9 ne lit pas `AssetImportTask.options` mais les options mémorisées dans
+    l'asset (`asset_import_data`), qui passent à « couleurs : Ignore » au 2e réimport. Rend vrai si l'asset a été corrigé."""
+    mesh = unreal.load_asset(chemin)
+    if mesh is None:
+        return False
+    ai = mesh.get_editor_property("asset_import_data")
+    if isinstance(ai, unreal.FbxStaticMeshImportData) and ai.get_editor_property("vertex_color_import_option") == unreal.VertexColorImportOption.REPLACE:
+        return False
+    neuf = unreal.new_object(unreal.FbxStaticMeshImportData, outer=mesh)
+    regle_import_statique(neuf)
+    for i, fichier in enumerate(ai.extract_filenames() if ai else []):   # le fichier source : sans lui le réimport attend qu'on lui désigne un fichier
+        neuf.scripted_add_filename(fichier, i, "")
+    mesh.set_editor_property("asset_import_data", neuf)
+    return True
 
 
 def norm(s):
@@ -280,19 +302,20 @@ def etape_meshes(man):
         par_slot[f["slot"]] = f["asset"]
         par_slot[norm(f["slot"])] = f["asset"]
     EAL.make_directory(f"{DOSSIER}/Meshes")
-    ui = options_fbx()
     for nom, info in man["meshes"].items():
         chemin = f"{DOSSIER}/Meshes/SM_{info['safe']}"
         if FORCE or nom in MESHES_FORCE or not EAL.does_asset_exist(chemin):
             if nom in MESHES_FORCE and EAL.does_asset_exist(chemin):       # repartir d'un maillage neuf : sinon les anciens emplacements de matériaux restent
                 log("  suppression de l'ancien", nom, EAL.delete_asset(chemin))
+            if EAL.does_asset_exist(chemin) and import_fbx_propre(chemin):       # réimport en place : options mémorisées remises à FBX / Replace (V12)
+                log("  options d'import remises à FBX/Replace :", nom)
             t = unreal.AssetImportTask()
             t.filename = str(EXPORT / info["fbx"])
             t.destination_path = f"{DOSSIER}/Meshes"
             t.destination_name = "SM_" + info["safe"]
             t.automated, t.save, t.replace_existing, t.replace_existing_settings = True, False, True, True
             t.factory = unreal.FbxFactory()
-            t.options = ui
+            t.options = options_fbx()                                          # une instance par tâche : celle d'un asset existant remplace sinon celle du lot
             t0 = time.time()
             AT.import_asset_tasks([t])
             log("  import", nom, f"{time.time() - t0:.0f} s")
