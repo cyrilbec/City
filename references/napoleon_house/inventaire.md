@@ -14,3 +14,5 @@ Pages : https://commons.wikimedia.org/wiki/File:<nom du fichier>. Une cinquième
 ## Photo fournie par l'utilisateur (20/12/2026)
 
 `facade_recente_utilisateur.webp` (1280 × 853) : façade récente vue de l'angle, en plein jour. Source non précisée : **référence seulement, ne pas distribuer, jamais en texture.** C'est la référence principale de la façade (la photo de 1978 montre l'état délavé d'alors).
+
+`facade_patinee_utilisateur.webp` (679 × 452) : même angle, état plus ancien ou retouché (HDR) : enduit très taché et patiné, volets vert-turquoise vif, poteaux et rive de la marquise peints en vert. Même règles : référence seulement.
