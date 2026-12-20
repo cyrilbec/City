@@ -803,6 +803,8 @@ def construire():
         "mur": mat_proc("M_mur_creme", (0.82, 0.74, 0.56), 0.85, genre="enduit", rgb2=(0.78, 0.70, 0.52), relief=0.08),
         # murs des bas-cotes : jaune plus soutenu que la nef (November_2025_-_13, central_view, AngelShellBowl)
         "mur_bas_cote": mat_proc("M_mur_jaune", (0.84, 0.67, 0.36), 0.85, genre="enduit", rgb2=(0.79, 0.62, 0.33), relief=0.08),
+        # murs des galeries (au-dessus du sol des galeries) : creme clair, B/R 0,60 a 0,66 sur les photos (le jaune soutenu est celui des bas-cotes)
+        "mur_galerie": mat_proc("M_mur_galerie", (0.80, 0.73, 0.55), 0.85, genre="enduit", rgb2=(0.76, 0.69, 0.52), relief=0.08),
         "marbre": mat_proc("M_marbre_blanc", (0.80, 0.77, 0.68), 0.35, genre="enduit", rgb2=(0.76, 0.73, 0.64), rug2=0.5),
         "stuc": materiau("M_stuc_voute", (0.86, 0.80, 0.66), 0.7),
         "bois_peint": mat_proc("M_bois_peint", (0.85, 0.81, 0.70), 0.6),
@@ -1467,6 +1469,26 @@ def vitraux(col, el, M, T):
             appliquer_booleen(ob, trous[s], "DIFFERENCE")
             ob["note_baies_galeries"] = "baies des fenetres de galerie percees (booleen), d'apres photo de l'utilisateur"
         objet_geo(col, "COQ_vitraux_galeries_chambranles", cadre, [M["balustre"]], meta_de(vg, note="chambranles : largeur hypothese (cadre_vitrail)"))
+
+    # murs des bas-cotes et des galeries : un seul objet par mur, mais deux matieres (jaune soutenu en bas, creme au niveau des galeries) ;
+    # le mur est coupe au sol des galeries apres les percements, les faces du dessus passent a M_mur_galerie
+    z_gal = el["galeries_plancher"]["instances"][0]["z"]          # dessous du plancher des galeries (5,6 m)
+    for nom_mur in [f"COQ_mur_exterieur_{n}" for n in ("gauche", "droit")] + [f"COQ_mur_fond_{n}_{c}" for n in ("entree", "sanctuaire") for c in ("gauche", "droit")]:
+        ob = bpy.data.objects.get(nom_mur)
+        if ob is None:
+            continue
+        zl = z_gal - ob.location.z
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, zl), plane_no=(0, 0, 1))
+        ob.data.materials.append(M["mur_galerie"])
+        idx = len(ob.data.materials) - 1
+        for f in bm.faces:
+            if f.calc_center_median().z > zl:
+                f.material_index = idx
+        bm.to_mesh(ob.data)
+        bm.free()
+        ob["note_matieres"] = "faces au-dessus du sol des galeries : M_mur_galerie"
 
     # vitraux bleus du sanctuaire : baies dans le mur du fond, au-dessus du retable
     vb = el["vitraux_bleus_sanctuaire"]
@@ -3275,6 +3297,13 @@ def cierges(col, el, M):
                 G.cyl(u * (w / 2 - 0.03), v_ * (d / 2 - 0.03), 0, zb, 0.015, seg=8)
         n_col, rangs = 10, 3
         allumes = (k * 7 + 3) % 17
+        # godet votif (photos St._Louis_Cathedral_Votive_Candles) : cloche de verre bleu a parois minces de 3 mm, evasee en collerette claire ;
+        # bougie chauffe-plat blanche au fond, flamme en goutte allongee
+        godet = [(0, 0), (0.024, 0), (0.029, 0.006), (0.032, 0.020), (0.033, 0.040), (0.032, 0.052), (0.037, 0.058), (0.044, 0.064),
+                 (0.047, 0.068), (0.0475, 0.0705), (0.046, 0.072),
+                 (0.0445, 0.0715), (0.0435, 0.067), (0.037, 0.0615), (0.030, 0.0555), (0.0295, 0.045), (0.0285, 0.030), (0.025, 0.012),
+                 (0.020, 0.006), (0, 0.006)]
+        goutte = [(0, 0), (0.0035, 0.003), (0.0052, 0.009), (0.0045, 0.015), (0.0028, 0.021), (0.0010, 0.026), (0, 0.030)]
         for j in range(rangs):
             yy = -d / 2 + d * (j + 0.5) / rangs
             zz = zb + 0.11 * j
@@ -3283,13 +3312,18 @@ def cierges(col, el, M):
             for i in range(n_col):
                 xx = -w / 2 + w * (i + 0.5) / n_col
                 G.m = 1
-                G.cyl(xx, yy, zz, zz + 0.09, 0.035, 0.04, seg=12)
-                G.m = 2
-                G.cyl(xx, yy, zz + 0.005, zz + 0.05, 0.03, seg=10)
-                if (i * 3 + j * 5) % 17 < allumes // 3 + 2:
+                fs = G.tour(xx, yy, [(r, zz + z) for r, z in godet], seg=16)
+                for f in fs:                                          # collerette (haut du godet) : verre clair
+                    if min(v.co.z for v in f.verts) >= zz + 0.0525 - G.o.z:
+                        f.material_index = 4
+                allume = (i * 3 + j * 5) % 17 < allumes // 3 + 2
+                if allume or (i + 2 * j + k) % 4 == 0:                   # chauffe-plats : tous ceux qui brulent et quelques-uns eteints
+                    G.m = 2
+                    G.cyl(xx, yy, zz + 0.007, zz + 0.022, 0.019, 0.0185, seg=14)
+                if allume:
                     G.m = 3
-                    G.sphere((xx, yy, zz + 0.075), 0.01, 6, (1.0, 1.0, 2.0))
-        objet_geo(col, f"COQ_cierges_votifs_{k + 1}", G, [M["dore"], M["verre_bleu"], M["bougie"], M["flamme"]],
+                    G.tour(xx, yy, [(r, zz + 0.022 + z) for r, z in goutte], seg=8)
+        objet_geo(col, f"COQ_cierges_votifs_{k + 1}", G, [M["dore"], M["verre_bleu"], M["bougie"], M["flamme"], M["cristal"]],
                   meta_de(cv, note=cv.get("notes_v3", "")), loc=(p["x"], p["y"], 0.0))
 
 

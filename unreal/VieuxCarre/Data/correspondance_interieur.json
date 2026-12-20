@@ -139,6 +139,11 @@
   "maitre": "M_Surface",
   "slot": "M_mur_creme"
  },
+ "M_mur_galerie": {
+  "asset": "/Game/Ville/Materiaux/MI_Int_M_mur_galerie.MI_Int_M_mur_galerie",
+  "maitre": "M_Surface",
+  "slot": "M_mur_galerie"
+ },
  "M_mur_jaune": {
   "asset": "/Game/Ville/Materiaux/MI_Int_M_mur_jaune.MI_Int_M_mur_jaune",
   "maitre": "M_Surface",

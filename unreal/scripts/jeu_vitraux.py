@@ -3,7 +3,7 @@ Prendre les verrous (voir docs/UNREAL.md), puis :
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_vitraux.py"
 Variables : VC_SORTIE (défaut out/vieux_carre/unreal/captures), VC_PREMIER (s avant le jeu, 60), VC_ATTENTE (s avant chaque capture, 25), VC_ETIQ (préfixe de fichier, « vit »),
-VC_VUES (noms, défaut : entree,g_large,patch_a,patch_b,patch_h,rais), VC_VUE_LIBRE="nom=px,py,pz,tx,ty,tz,fov" (repère Blender en mètres : position, cible),
+VC_VUES (noms, défaut : entree,g_large,patch_a,patch_b,patch_h,rais), VC_VUE_LIBRE="nom=px,py,pz,tx,ty,tz,fov[;autre=...]" (repère Blender en mètres : position, cible ; plusieurs séparées par des points-virgules),
 VC_SPAWN=1 (crée les projecteurs dans l'éditeur avant le jeu : essai sans refaire le niveau ; sinon on prend ceux du niveau),
 VC_VARIANTES="nom:cd=1.0,brume=6,cone=1,nuit=0,sans=0;..." (réglages rejoués dans le jeu entre deux séries de captures : cd = facteur d'intensité, brume = diffusion dans l'air,
 cone = facteur d'angle, nuit = 1 (MPC_Ville.Nuit), sans = 1 (projecteurs éteints)). Écrit <sortie>/<etiq>_<variante>_<vue>.png puis quitte l'éditeur.
@@ -70,11 +70,12 @@ for nom, (pos, cible, fv) in {
         "rais": ((-5.5, -196.0, 2.2), (0.0, -176.0, 3.5), 80.0)}.items():
     l, p, y = vers(pos, cible)
     VUES[nom] = (l, p, y, fv)
-if ENV.get("VC_VUE_LIBRE"):
-    nom, _, v = ENV["VC_VUE_LIBRE"].partition("=")
-    a = [float(x) for x in v.split(",")]
-    l, p, y = vers(a[0:3], a[3:6])
-    VUES[nom] = (l, p, y, a[6])
+for libre in (ENV.get("VC_VUE_LIBRE") or "").split(";"):          # plusieurs vues libres séparées par des points-virgules
+    if libre.strip():
+        nom, _, v = libre.strip().partition("=")
+        a = [float(x) for x in v.split(",")]
+        l, p, y = vers(a[0:3], a[3:6])
+        VUES[nom] = (l, p, y, a[6])
 ORDRE = [v for v in (ENV.get("VC_VUES") or "entree,g_large,patch_a,patch_b,patch_h,rais").split(",") if v]
 VARIANTES = []
 for v in (ENV.get("VC_VARIANTES") or "jour:cd=1").split(";"):
