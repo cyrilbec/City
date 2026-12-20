@@ -67,6 +67,19 @@ if ENV.get("VC_PLANCHE"):                       # séquences de contrôle : 8 im
         ("marche_q", 6.5, AVANT, {}, seq("tA_marche", 2.0, 0.5, 8, "tq_avant"), LIBRE),
         ("course_q", 6.5, AVANT, {"bSprint": True}, seq("tB_course", 3.0, 0.5, 8, "tq_avant"), LIBRE),
     ]
+    if ENV.get("VC_PLANCHE") == "2":           # robe portefeuille (20/12) : chaque mouvement vu de face, de profil et de dos (6 images à 0,3 s), plus le haut de près
+        SEGMENTS = SEGMENTS[:1] + [("buste", 3.0, None, {"bCourse": False, "bSprint": False},
+                                    [(0.5, "r2_buste_face", "buste"), (1.2, "r2_buste_tq", "buste_tq"), (1.9, "r2_buste_dos", "buste_dos"), (2.5, "r2_entier_face", "entier_face"),
+                                     (2.9, "r2_entier_profil", "entier_profil")], LIBRE)]
+        for vue, mode in (("f", "avant"), ("p", "cote"), ("d", "dos")):
+            SEGMENTS += [
+                (f"marche_{vue}", 5.0, AVANT, {"bCourse": False, "bSprint": False}, seq(f"r2_marche_{vue}", 2.6, 0.3, 6, mode), LIBRE),
+                (f"arret_{vue}", 2.4, None, {}, seq(f"r2_arret_{vue}", 0.05, 0.3, 6, mode), None),
+                (f"demitour_{vue}", 3.0, ARRIERE, {}, seq(f"r2_demitour_{vue}", 0.1, 0.3, 6, mode), None),
+                (f"pause_{vue}", 1.5, None, {}, [], None),
+                (f"course_{vue}", 5.0, AVANT, {"bSprint": True}, seq(f"r2_course_{vue}", 3.0, 0.3, 6, mode), LIBRE),
+                (f"stop_{vue}", 2.0, None, {"bSprint": False}, [], None),
+            ]
     if ENV.get("VC_SEGMENTS"):
         SEGMENTS = [s for s in SEGMENTS if s[0] in ENV["VC_SEGMENTS"].split(",") or s[0] == "repos"]
 elif ENV.get("VC_SEGMENTS"):
@@ -155,7 +168,9 @@ def capture(nom, mode):
         loc, rot = p.get_actor_location(), p.get_actor_rotation()
         av, dr = rot.get_forward_vector(), rot.get_right_vector()
         t = tete(p)
-        if mode == "face":
+        if mode == "cote" and ENV.get("VC_PLANCHE") == "2":
+            pos, cible, fov = loc + dr * 400.0 + unreal.Vector(0, 0, 25), loc + unreal.Vector(0, 0, -10), 40.0
+        elif mode == "face":
             pos, cible, fov = t + av * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
         elif mode == "profil":
             pos, cible, fov = t + dr * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
@@ -167,6 +182,13 @@ def capture(nom, mode):
             pos, cible, fov = loc + av * 110.0 + dr * 80.0 + unreal.Vector(0, 0, -55), loc + unreal.Vector(0, 0, -85), 40.0
         elif mode == "tq_avant":
             pos, cible, fov = loc + av * 380.0 + dr * 250.0 + unreal.Vector(0, 0, 90), loc + unreal.Vector(0, 0, -5), 46.0
+        elif mode == "avant":                                # de face, en suivant le mouvement
+            pos, cible, fov = loc + av * 400.0 + unreal.Vector(0, 0, 25), loc + unreal.Vector(0, 0, -10), 40.0
+        elif mode == "dos":
+            pos, cible, fov = loc - av * 400.0 + unreal.Vector(0, 0, 25), loc + unreal.Vector(0, 0, -10), 40.0
+        elif mode in ("buste", "buste_tq", "buste_dos"):
+            k = {"buste": av, "buste_tq": av * 0.75 + dr * 0.66, "buste_dos": av * -1.0}[mode]
+            pos, cible, fov = t + k * 150.0 + unreal.Vector(0, 0, -25), t + unreal.Vector(0, 0, -38), 30.0
         elif mode == "visage34":
             pos, cible, fov = t + (av * 0.8 + dr * 0.6) * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
         elif mode == "trois_quarts":

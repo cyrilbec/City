@@ -10,6 +10,8 @@ Sous-étapes (variable VC_HEROS, séparées par des virgules ; défaut : toutes,
     lister      journal seul : contenu facultatif installé (Core Data), vêtements, coiffures, plugins ; ne modifie rien (à lancer en premier)
     creer       crée /Game/Camille/MHC_Camille : corps, visage (tirage à graine fixe), peau, yeux
     habiller    coiffure, sourcils, cils, duvet, vêtements (couleurs) du Core Data
+    silhouette  (20/12) taille plus fine : tour de taille actuel x VC_HEROS_TAILLE_FINE (0,93), poitrine, hanches, hauteur et épaules gardées ; visage inchangé
+    brune       (20/12) cheveux, sourcils et cils brun foncé (VC_HEROS_MELANINE 0,9, VC_HEROS_ROUGEUR 0,06) ; coiffure inchangée
     rig         demande les services en ligne (rig du visage, textures 2k) : CONNEXION EPIC par l'utilisateur ; attend la fin
     assembler   construit le MetaHuman (Blueprint BP_Camille dans /Game/MetaHumans) ; attend la fin
     retarget    IK Rig du mannequin et du MetaHuman, retargeter /Game/Camille/RTG_Manny_Camille
@@ -355,9 +357,65 @@ def habille(sub, c):
             nom = str(p.name)
             log("paramètre de coiffure :", nom, p.type)
             if nom == "Melanin":
-                p.set_float(value=0.74)                    # châtain foncé
+                p.set_float(value=MELANINE)                # brune (20/12 ; 0,74 avant : châtain foncé)
             elif nom == "Redness":
-                p.set_float(value=0.04)
+                p.set_float(value=ROUGEUR)
+    sub.on_edit_preview_collection(c)
+
+
+MELANINE = float(ENV.get("VC_HEROS_MELANINE") or 0.9)
+ROUGEUR = float(ENV.get("VC_HEROS_ROUGEUR") or 0.06)
+
+
+def silhouette(sub, c):
+    """Taille plus fine (demande du 20/12) : seule la contrainte « Waist » change (mesure actuelle x VC_HEROS_TAILLE_FINE) ; les autres mesures du tronc et la hauteur
+    sont figées à leur valeur actuelle pour que le reste du corps ne bouge pas ; le cou est ensuite recalé sur le corps (le visage n'est pas touché)."""
+    f = float(ENV.get("VC_HEROS_TAILLE_FINE") or 0.93)
+    cons = list(sub.get_body_constraints(c, False))
+    log("contraintes du corps (avant) :", {str(k.name): (round(k.target_measurement, 1), bool(k.is_active), round(k.min_measurement, 1), round(k.max_measurement, 1)) for k in cons})
+    for k in cons:
+        n = str(k.name)
+        if n.lower() == "waist":
+            avant = k.target_measurement
+            k.is_active = True
+            k.target_measurement = max(k.min_measurement, avant * f)
+            log("tour de taille :", round(avant, 1), "->", round(k.target_measurement, 1), "cm")
+        elif re.search(r"chest|bust|hip|height|shoulder|thigh|neck to waist|underbust", n, re.I) and not k.is_active:
+            k.is_active = True                              # figée à la mesure actuelle
+    sub.set_body_constraints(c, cons)
+    sub.commit_body_state(c)
+    w = getattr(unreal, "MetaHumanGeneratorSubsystemWrapper", None)
+    if w is not None:
+        try:
+            w.reset_neck_to_body(c)
+        except Exception as e:
+            log("cou non recalé :", str(e)[:120])
+    apres = list(sub.get_body_constraints(c, False))
+    log("contraintes du corps (après) :", {str(k.name): round(k.target_measurement, 1) for k in apres})
+
+
+def brune(sub, c):
+    """Cheveux, sourcils et cils brun foncé naturel : paramètres Melanin et Redness des grooms déjà choisis (coiffure et visage inchangés)."""
+    col = sub.get_preview_collection(c)
+    sub.assemble_for_preview(character=c)               # rend les paramètres d'instance disponibles
+    inst = col.default_instance
+    sels = list(inst.get_slot_selections())
+    log("sélections :", [str(x.slot_name) for x in sels])
+    for sel in sels:
+        slot = str(sel.slot_name)
+        if slot not in ("Hair", "Eyebrows", "Eyelashes", "Peachfuzz"):
+            continue
+        chemin = unreal.MetaHumanPaletteItemPath(item_key=sel.selected_item)
+        params = list(inst.get_instance_parameters(item_path=chemin))
+        log("paramètres de", slot, ":", [str(p.name) for p in params])
+        for p in params:
+            nom = str(p.name)
+            if nom == "Melanin":
+                p.set_float(value=MELANINE if slot != "Peachfuzz" else min(MELANINE, 0.6))
+                log("mélanine", slot, "->", MELANINE)
+            elif nom == "Redness":
+                p.set_float(value=ROUGEUR)
+                log("rougeur", slot, "->", ROUGEUR)
     sub.on_edit_preview_collection(c)
 
 
@@ -380,6 +438,9 @@ def demande_services(sub, c):
     r.report_progress = not BLOQUANT
     r.rig_type = enum_val(unreal.MetaHumanRigType, RIG)
     sub.request_auto_rigging(c, r)
+    if ENV.get("VC_HEROS_TEXTURES") == "0":   # rig seul (corps modifié) : les textures déjà reçues restent valables
+        log("textures sources déjà présentes : pas de nouvelle demande")
+        return
     t = unreal.MetaHumanCharacterTextureRequestParams()
     t.blocking = BLOQUANT
     t.report_progress = not BLOQUANT
@@ -583,10 +644,10 @@ def flux():
     if "lister" in ETAPES:
         lister()
         return
-    if not contenu_facultatif() and any(e in ETAPES for e in ("creer", "habiller", "rig", "assembler")):
+    if not contenu_facultatif() and any(e in ETAPES for e in ("creer", "habiller", "silhouette", "brune", "rig", "assembler")):
         raise RuntimeError("contenu facultatif « MetaHuman Creator Core Data » absent (lanceur Epic > bibliothèque > UE 5.9 > options) : voir docs/UNREAL.md « Héros MetaHuman »")
     sub = sous_systeme()
-    c = cree_perso() if "creer" in ETAPES or any(e in ETAPES for e in ("habiller", "rig", "assembler")) else None
+    c = cree_perso() if "creer" in ETAPES or any(e in ETAPES for e in ("habiller", "silhouette", "brune", "rig", "assembler")) else None
     ouvert = False
     try:
         if c is not None:
@@ -601,6 +662,14 @@ def flux():
         if "habiller" in ETAPES:
             habille(sub, c)
             EAL.save_loaded_asset(c)
+        if "silhouette" in ETAPES:
+            silhouette(sub, c)
+            EAL.save_loaded_asset(c)
+        if "brune" in ETAPES:
+            brune(sub, c)
+            EAL.save_loaded_asset(c)
+        if any(e in ETAPES for e in ("silhouette", "brune")):
+            log("assemblage possible :", sub.can_build_meta_human(c))
         if "rig" in ETAPES:
             demande_services(sub, c)
             t0 = time.time()
