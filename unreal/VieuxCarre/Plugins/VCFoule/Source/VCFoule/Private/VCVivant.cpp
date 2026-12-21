@@ -29,6 +29,9 @@ extern TAutoConsoleVariable<int32> CVarVivant;
 static TAutoConsoleVariable<float> CVarVivantRayon(TEXT("vc.vivant.rayon"), 30.f, TEXT("M7 : rayon (m) autour de Camille où les arrêts et les conversations sont animés."));
 static TAutoConsoleVariable<int32> CVarVivantConv(TEXT("vc.vivant.conversations"), 1, TEXT("M7 : conversations des figurants (tour de parole, gestes, têtes) ; 0 coupé."));
 static TAutoConsoleVariable<int32> CVarVivantArrets(TEXT("vc.vivant.arrets"), 1, TEXT("M7 : arrêts des marcheurs tournés vers la vitrine ou face à face ; 0 coupé."));
+// Lot 3 (docs/UNREAL.md, « Quartier vivant, lot 3 ») : saluts plus fréquents (regard croisé de près), hochement plus ample avec le buste,
+// groupes de trois ou quatre en cercle ouvert, figurants en discussion tournés vers leur groupe, livreur dont la pile reste sur le diable.
+TAutoConsoleVariable<int32> CVarLot3(TEXT("vc.vivant.lot3"), 1, TEXT("Quartier vivant, lot 3 : saluts, hochement, cercle ouvert des groupes, figurants tournés vers leur groupe, cartons sur le diable ; 0 : comportement de M7 (mesures)."));
 
 namespace
 {
@@ -260,6 +263,7 @@ void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
 					FMembre& M = G.Membres[k];
 					if (AActor* A = M.Acteur.Get()) JoueClip(M.Mesh, EstFemme(A), k == G.Orateur, GetTypeHash(A->GetName()), k == G.Orateur);
 				}
+				if (G.Membres.Num() >= 3 && CVarLot3.GetValueOnGameThread() != 0) FormeRond(G, D, L);
 			}
 			else
 			{
@@ -276,7 +280,7 @@ void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
 		else if (!bArret && G.bArretM7)
 		{
 			G.bArretM7 = false;                     // les corps reviennent dans l'axe du chemin (plus bas), le Blueprint rejoue la marche
-			for (FMembre& M : G.Membres) DemarreFondu(M.Mesh, 0.4f);
+			for (FMembre& M : G.Membres) { DemarreFondu(M.Mesh, 0.4f); M.RondCible = FVector2D::ZeroVector; }
 		}
 		if (G.bArretM7) G.TArret += Dt;
 		FVector2D Centre = FVector2D::ZeroVector;
@@ -290,6 +294,13 @@ void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
 			if (G.bArretM7 && G.ModeArret == 1)
 			{
 				Cible = LacetDe(V2(G.Vitrine) - M.Pos);
+			}
+			else if (G.bArretM7 && G.ModeArret == 2 && G.bRond)
+			{
+				// (lot 3) à trois ou quatre : en cercle ouvert, chacun tourné vers le foyer (avant : vers le milieu des positions, que celui du
+				// milieu d'une rangée occupait lui-même : il gardait son cap et pouvait tourner le dos aux autres)
+				const FVector2D Ici = V2(M.Corps->GetComponentLocation());
+				Cible = (G.Foyer - Ici).SizeSquared() > 100.0 ? LacetDe(G.Foyer - Ici) : M.Lacet;
 			}
 			else if (G.bArretM7 && G.ModeArret == 2)
 			{
@@ -331,7 +342,136 @@ void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
 				if (G.Membres.IsValidIndex(Qui) && Qui != k) VeutTete(M.Mesh, PosTete(G.Membres[Qui].Mesh), 65.f);
 			}
 		}
+		if (G.bRond)
+		{
+			// (lot 3) chacun glisse vers sa place du cercle (45 cm/s au plus), puis revient sur sa ligne à la reprise ; le corps est reposé à sa
+			// place sur la ligne (comme l'évitement : Dist + Avance, Cote + écart) plus ce décalage
+			bool bReste = G.bArretM7;
+			for (FMembre& M : G.Membres)
+			{
+				if (!M.Corps) continue;
+				const FVector2D Dv = M.RondCible - M.Rond;
+				const double Pas = 45.0 * Dt;
+				M.Rond = Dv.Size() <= Pas ? M.RondCible : M.Rond + Dv.GetSafeNormal() * Pas;
+				bReste |= M.Rond.SizeSquared() > 0.25;
+				const float S = (float)FMath::Fmod(D + M.Avance, L);
+				const FVector P = G.Chemin->GetLocationAtDistanceAlongSpline(S, ESplineCoordinateSpace::World);
+				const FVector2D F2 = V2(G.Chemin->GetDirectionAtDistanceAlongSpline(S, ESplineCoordinateSpace::World)).GetSafeNormal();
+				const FVector2D B = V2(P) + FVector2D(-F2.Y, F2.X) * (M.Cote + G.Ecart) + M.Rond;
+				M.Corps->SetWorldLocation(FVector(B.X, B.Y, P.Z), false, nullptr, ETeleportType::TeleportPhysics);
+			}
+			if (!bReste) G.bRond = false;
+		}
 	}
+}
+
+void UVCFouleSousSysteme::FormeRond(FGroupe& G, double D, double L)
+{
+	// (lot 3) Places d'un cercle ouvert (comme les groupes qui causent debout) : les membres, rangés le long de l'axe principal de leurs places sur
+	// la ligne, vont sur un arc de 140 degrés (150 à quatre) autour d'un foyer, ouvert d'un côté ; le groupe garde son centre ; un décalage ne
+	// sort pas de la place libre inscrite dans la spline (M4) sur le côté, reste sur la ligne vérifiée sinon, et ne dépasse pas 60 cm.
+	const int32 N = G.Membres.Num();
+	if (N < 3 || !G.Chemin) return;
+	TArray<FVector2D, TInlineAllocator<4>> B, Dr, Place;
+	B.SetNum(N);
+	Dr.SetNum(N);
+	Place.SetNum(N);
+	FVector2D C = FVector2D::ZeroVector;
+	for (int32 k = 0; k < N; ++k)
+	{
+		const FMembre& M = G.Membres[k];
+		const float S = (float)FMath::Fmod(D + M.Avance, L);
+		const FVector P = G.Chemin->GetLocationAtDistanceAlongSpline(S, ESplineCoordinateSpace::World);
+		const FVector2D F2 = V2(G.Chemin->GetDirectionAtDistanceAlongSpline(S, ESplineCoordinateSpace::World)).GetSafeNormal();
+		Dr[k] = FVector2D(-F2.Y, F2.X);
+		B[k] = V2(P) + Dr[k] * (M.Cote + G.Ecart);
+		const FVector Sc = G.Chemin->GetScaleAtDistanceAlongSpline(S);
+		Place[k] = G.bM4 ? FVector2D(FMath::Max(0.0, Sc.Y * 100.0), FMath::Max(0.0, Sc.Z * 100.0)) : FVector2D::ZeroVector;     // (gauche, droite)
+		C += B[k];
+	}
+	C /= N;
+	double Sxx = 0, Sxy = 0, Syy = 0;
+	for (const FVector2D& P : B) { const FVector2D d = P - C; Sxx += d.X * d.X; Sxy += d.X * d.Y; Syy += d.Y * d.Y; }
+	const FVector2D F0 = V2(G.Chemin->GetDirectionAtDistanceAlongSpline((float)FMath::Fmod(D, L), ESplineCoordinateSpace::World)).GetSafeNormal();
+	const FVector2D Dr0(-F0.Y, F0.X);
+	const double An = 0.5 * FMath::Atan2(2.0 * Sxy, Sxx - Syy);
+	const FVector2D A = (Sxx + Syy) > 100.0 ? FVector2D(FMath::Cos(An), FMath::Sin(An)) : Dr0;
+	FVector2D Nn(-A.Y, A.X);
+	// le milieu de l'arc recule vers -n : de ce côté il faut de la place (place libre à droite ou à gauche ; sinon vers l'arrière du chemin)
+	auto Score = [&](const FVector2D& n) { return FVector2D::DotProduct(-n, Dr0) * (Place[0].Y - Place[0].X) - 40.0 * FVector2D::DotProduct(-n, F0); };
+	if (Score(-Nn) > Score(Nn)) Nn = -Nn;
+	TArray<int32, TInlineAllocator<4>> Ordre;
+	for (int32 k = 0; k < N; ++k) Ordre.Add(k);
+	Ordre.Sort([&](int32 a, int32 b) { return FVector2D::DotProduct(B[a] - C, A) < FVector2D::DotProduct(B[b] - C, A); });
+	// angles de -90-Demi (rang 0, côté -A) à -90+Demi (dernier rang, côté +A) ; 68 cm au moins entre deux voisins
+	const double Demi = N >= 4 ? 75.0 : 70.0;
+	const double PasA = 2.0 * Demi / (N - 1);
+	const double R = FMath::Max(55.0, 34.0 / FMath::Sin(FMath::DegreesToRadians(PasA * 0.5)));
+	double MoySin = 0.0;
+	for (int32 r = 0; r < N; ++r) MoySin += FMath::Sin(FMath::DegreesToRadians(-90.0 - Demi + PasA * r));
+	MoySin /= N;
+	G.Foyer = C - Nn * (R * MoySin);
+	for (int32 r = 0; r < N; ++r)
+	{
+		const int32 k = Ordre[r];
+		const double Phi = FMath::DegreesToRadians(-90.0 - Demi + PasA * r);
+		const FVector2D T = G.Foyer + A * (R * FMath::Cos(Phi)) + Nn * (R * FMath::Sin(Phi));
+		const FVector2D Off = T - B[k];
+		const double La = FVector2D::DotProduct(Off, Dr[k]);
+		const double LaB = FMath::Clamp(La, -Place[k].X - G.Ecart, Place[k].Y - G.Ecart);
+		FVector2D O = Off - Dr[k] * La + Dr[k] * LaB;
+		if (O.Size() > 60.0) O = O.GetSafeNormal() * 60.0;
+		G.Membres[k].RondCible = O;
+	}
+	G.bRond = true;
+}
+
+FString UVCFouleSousSysteme::AnglesGroupes() const
+{
+	// (lot 3) pour chaque arrêt en conversation et chaque groupe de figurants suivi : écart (degrés) entre l'avant du corps et la direction du
+	// milieu des autres membres ; un membre qui tourne le dos au groupe dépasse 120
+	FString R;
+	for (const FGroupe& G : Groupes)
+	{
+		if (!G.bArretM7 || G.ModeArret != 2 || G.Membres.Num() < 2) continue;
+		FString A;
+		for (int32 k = 0; k < G.Membres.Num(); ++k)
+		{
+			const FMembre& M = G.Membres[k];
+			if (!M.Corps) continue;
+			FVector2D Autres = FVector2D::ZeroVector;
+			for (int32 j = 0; j < G.Membres.Num(); ++j) if (j != k && G.Membres[j].Corps) Autres += V2(G.Membres[j].Corps->GetComponentLocation());
+			Autres /= G.Membres.Num() - 1;
+			const FVector2D Ici = V2(M.Corps->GetComponentLocation());
+			const FVector2D Av = V2(M.Corps->GetForwardVector()).GetSafeNormal();
+			const double Ang = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector2D::DotProduct(Av, (Autres - Ici).GetSafeNormal()), -1.0, 1.0)));
+			A += FString::Printf(TEXT("%s%.0f"), A.IsEmpty() ? TEXT("") : TEXT(", "), Ang);
+		}
+		R += FString::Printf(TEXT("%s{\"genre\": \"arret\", \"meneur\": \"%s\", \"rond\": %d, \"foyer\": [%.0f, %.0f], \"angles\": [%s]}"), R.IsEmpty() ? TEXT("") : TEXT(", "),
+			G.Membres[0].Acteur.IsValid() ? *G.Membres[0].Acteur->GetName() : TEXT("?"), (int32)G.bRond, G.Foyer.X, G.Foyer.Y, *A);
+	}
+	for (const auto& Kv : Convs)
+	{
+		const FConv& C = Kv.Value;
+		FString A, Lc;
+		for (int32 k = 0; k < C.Membres.Num(); ++k)
+		{
+			const AActor* X = C.Membres[k].Acteur.Get();
+			if (X) Lc += FString::Printf(TEXT("%s[%.0f, %.0f, %.0f, %d, %.0f]"), Lc.IsEmpty() ? TEXT("") : TEXT(", "), X->GetActorRotation().Yaw, C.Membres[k].LacetOrig, C.Membres[k].LacetCible, (int32)C.Membres[k].bCorrige, C.Membres[k].DbgEcart);
+			if (!X) continue;
+			FVector2D Autres = FVector2D::ZeroVector;
+			int32 n = 0;
+			for (int32 j = 0; j < C.Membres.Num(); ++j) if (j != k && C.Membres[j].Acteur.IsValid()) { Autres += V2(C.Membres[j].Acteur->GetActorLocation()); ++n; }
+			if (!n) continue;
+			Autres /= n;
+			const FVector2D Av = V2(X->GetActorForwardVector()).GetSafeNormal();
+			const double Ang = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector2D::DotProduct(Av, (Autres - V2(X->GetActorLocation())).GetSafeNormal()), -1.0, 1.0)));
+			A += FString::Printf(TEXT("%s%.0f"), A.IsEmpty() ? TEXT("") : TEXT(", "), Ang);
+		}
+		R += FString::Printf(TEXT("%s{\"genre\": \"figurants\", \"meneur\": \"%s\", \"centre\": [%.0f, %.0f], \"etat\": %d, \"lacets\": [%s], \"corriges\": %d, \"angles\": [%s]}"), R.IsEmpty() ? TEXT("") : TEXT(", "), *Kv.Key,
+			C.Centre.X, C.Centre.Y, C.Etat, *Lc, [&C]() { int32 n = 0; for (const FConvMembre& M : C.Membres) n += M.bCorrige ? 1 : 0; return n; }(), *A);
+	}
+	return R;
 }
 
 // ------------------------------------------------------------------ conversations des figurants
@@ -385,6 +525,7 @@ void UVCFouleSousSysteme::RecenseConversations(const FVector& Camille)
 				M.bFemme = EstFemme(Pres[i]);
 				M.PosPrec = M.Mesh ? M.Mesh->GetPosition() : 0.f;
 				M.ViseQui = 0;
+				M.LacetOrig = M.Lacet = M.LacetCible = (float)Pres[i]->GetActorRotation().Yaw;
 				N.Membres.Add(M);
 				N.Centre += Pres[i]->GetActorLocation();
 			}
@@ -406,9 +547,11 @@ void UVCFouleSousSysteme::TickConversations(float Dt, const FVector& Camille)
 	for (auto& Kv : Convs)
 	{
 		FConv& C = Kv.Value;
+		C.Etat = 1;
 		if (FVector::DistSquared2D(C.Centre, Camille) > R * R) continue;
 		bool bOk = true;
 		for (const FConvMembre& M : C.Membres) bOk &= M.Acteur.IsValid() && M.Mesh != nullptr && !M.Acteur->IsHidden();      // (BP_Figurant n'a pas de Tick)
+		C.Etat = bOk ? 3 : 2;
 		if (!bOk) continue;
 		++NbConvActives;
 		NbMembresConv += C.Membres.Num();
@@ -459,6 +602,35 @@ void UVCFouleSousSysteme::TickConversations(float Dt, const FVector& Camille)
 				Qui = M.ViseQui >= k ? M.ViseQui + 1 : M.ViseQui;
 			}
 			if (C.Membres.IsValidIndex(Qui) && Qui != k) VeutTete(M.Mesh, PosTete(C.Membres[Qui].Mesh), 60.f);
+			// (lot 3) un figurant posé de dos ou de côté (plus de 60 degrés) se tourne vers le milieu des autres ; lot 3 coupé : il revient à son cap
+			{
+				AActor* X = M.Acteur.Get();
+				FVector2D Autres = FVector2D::ZeroVector;
+				for (int32 j = 0; j < C.Membres.Num(); ++j) if (j != k) Autres += V2(C.Membres[j].Acteur->GetActorLocation());
+				Autres /= FMath::Max(1, C.Membres.Num() - 1);
+				const FVector2D Vers = Autres - V2(X->GetActorLocation());
+				if (CVarLot3.GetValueOnGameThread() != 0)
+				{
+					const float Voulu = (float)LacetDe(Vers);
+					M.DbgEcart = FMath::Abs(FMath::FindDeltaAngleDegrees(M.LacetOrig, Voulu)) + (Vers.SizeSquared() > 400.0 ? 0.f : 1000.f);
+					if (!M.bCorrige && Vers.SizeSquared() > 400.0 && FMath::Abs(FMath::FindDeltaAngleDegrees(M.LacetOrig, Voulu)) > 60.f)
+					{
+						M.bCorrige = true;
+						++NbFigurantsTournes;
+					}
+					if (M.bCorrige) M.LacetCible = Voulu;
+				}
+				else
+				{
+					M.LacetCible = M.LacetOrig;
+				}
+				if (M.bCorrige)
+				{
+					VCOs::Ressort(M.Lacet, M.LacetV, M.Lacet + FMath::FindDeltaAngleDegrees(M.Lacet, M.LacetCible), 3.f, Dt);
+					X->SetActorRotation(FRotator(0.f, M.Lacet, 0.f), ETeleportType::TeleportPhysics);
+					if (CVarLot3.GetValueOnGameThread() == 0 && FMath::Abs(FMath::FindDeltaAngleDegrees(M.Lacet, M.LacetOrig)) < 0.5f) M.bCorrige = false;
+				}
+			}
 		}
 	}
 }
@@ -556,11 +728,13 @@ FString UVCFouleSousSysteme::EtatVivant(const UObject* Contexte)
 	}
 	return FString::Printf(TEXT("{\"actif\": %d, \"ecartes_camille\": %d, \"exemples_ecartes\": [%s], \"arretes_camille\": %d, \"faufiles_camille\": %lld, \"dist_min_camille\": %.1f, \"dist_min_qui\": \"%s\", \"dist_min_detail\": %s, "
 		"\"arrets_vitrine\": %d, \"arrets_conversation\": %d, \"arrets_en_cours\": [%s], \"conversations_suivies\": %d, \"conversations_actives\": %d, \"membres_conv\": %d, "
-		"\"tours_de_parole\": %lld, \"clips_conv\": %lld, \"tetes\": %d, \"clips\": [%d, %d, %d, %d], \"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"conversations\": [%s]}"),
+		"\"tours_de_parole\": %lld, \"clips_conv\": %lld, \"tetes\": %d, \"clips\": [%d, %d, %d, %d], \"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"conversations\": [%s], "
+		"\"lot3\": %d, \"figurants_tournes\": %lld, \"groupes_angles\": [%s]}"),
 		CVarVivant.GetValueOnGameThread(), S->EcartesCamille.Num(), *Noms(S->EcartesCamille), S->ArretesCamille.Num(), S->NbFaufileCamille, S->DistMinCamille < 1e8 ? S->DistMinCamille : -1.0, *S->DistMinQui, S->DistMinCamilleDetail.IsEmpty() ? TEXT("{}") : *S->DistMinCamilleDetail,
 		S->ArretsVitrine.Num(), S->ArretsConversation.Num(), *Arrets, S->Convs.Num(), S->NbConvActives, S->NbMembresConv,
 		S->NbToursParole, S->NbClipsConv, S->NbTetes, S->ParleF.Num(), S->ParleM.Num(), S->EcouteF.Num(), S->EcouteM.Num(), S->NbTicksVivant,
-		S->NbTicksVivant ? 1000.0 * S->TempsVivant / S->NbTicksVivant : 0.0, 1000.0 * S->TempsVivantMax, *Conv);
+		S->NbTicksVivant ? 1000.0 * S->TempsVivant / S->NbTicksVivant : 0.0, 1000.0 * S->TempsVivantMax, *Conv,
+		CVarLot3.GetValueOnGameThread(), S->NbFigurantsTournes, *S->AnglesGroupes());
 }
 
 void UVCFouleSousSysteme::RemiseAZeroVivant(const UObject* Contexte)
@@ -575,7 +749,7 @@ void UVCFouleSousSysteme::RemiseAZeroVivant(const UObject* Contexte)
 		S->DistMinCamille = 1e9;
 		S->DistMinQui.Reset();
 		S->DistMinCamilleDetail.Reset();
-		S->NbFaufileCamille = S->NbToursParole = S->NbClipsConv = 0;
+		S->NbFaufileCamille = S->NbToursParole = S->NbClipsConv = S->NbFigurantsTournes = 0;
 		S->TempsVivant = S->TempsVivantMax = 0.0;
 		S->NbTicksVivant = 0;
 		if (S->Regard.IsValid()) S->Regard->RemiseAZero();

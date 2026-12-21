@@ -472,11 +472,63 @@ def balayeurs(pl, vie, nb=2, pres=(-64.0, -5.2)):
     return res
 
 
+def balayeurs_trottoir(pl, vie, nb=1, pres=(20.0, -223.4), exclus=("Bourbon St",), long_=10.0):
+    """(Lot 3) Balayeur d'un trottoir d'une autre rue que Bourbon : boucle étroite sur le trottoir (deux lignes à 0,45 m de part et d'autre de
+    son axe, demi-tours aux bouts), longue de `long_` m, à 5 m au moins des carrefours. Les fenêtres les plus proches de `pres` d'abord (par
+    défaut : rue de Chartres, côté du square Jackson) ; il faut que toute la boucle soit libre (corps, chariot, brosse ; voie piétonne ;
+    aucun figurant debout à moins de 1,2 m). Même balayage composé que celui de Bourbon (VCMetiers.cpp), aucun clip."""
+    net = pl.net
+    fen = []
+    for e in net.E:
+        if e["type"] != "trottoir" or e.get("rue") in exclus or e.get("largeur", 0) < 2.4:
+            continue
+        a, b = net.N[e["a"]], net.N[e["b"]]
+        L = math.dist(a[:2], b[:2])
+        if L < long_ + 10.0:
+            continue
+        ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        s = 5.0
+        while s + long_ <= L - 5.0 + 1e-6:
+            cx, cy = a[0] + ux * (s + long_ / 2), a[1] + uy * (s + long_ / 2)
+            fen.append((math.hypot(cx - pres[0], cy - pres[1]), e.get("rue"), (a[0] + ux * s, a[1] + uy * s), (ux, uy), min(0.45, e["largeur"] / 2 - 0.8)))
+            s += 2.0
+    fen.sort(key=lambda f: f[0])
+    res = []
+    for _d, rue, (x0, y0), (ux, uy), e in fen[:400]:
+        if len(res) >= nb:
+            break
+        nx, ny = -uy, ux
+        x1, y1 = x0 + ux * long_, y0 + uy * long_
+        # boucle fermée : ligne de droite (-n) vers l'avant, demi-cercle, ligne de gauche (+n) vers l'arrière, demi-cercle
+        a0 = math.atan2(-ny, -nx)
+        boucle = [(x0 - nx * e, y0 - ny * e), (x1 - nx * e, y1 - ny * e)]
+        boucle += [(x1 + e * math.cos(a0 + math.pi * t / 12), y1 + e * math.sin(a0 + math.pi * t / 12)) for t in range(1, 12)]
+        boucle += [(x1 + nx * e, y1 + ny * e), (x0 + nx * e, y0 + ny * e)]
+        boucle += [(x0 + e * math.cos(a0 + math.pi + math.pi * t / 12), y0 + e * math.sin(a0 + math.pi + math.pi * t / 12)) for t in range(1, 12)]
+        # sens : le demi-cercle doit aller de la ligne -n à la ligne +n en passant par l'avant (sinon il croiserait la boucle)
+        if math.dist(boucle[2], (x1 + ux * e, y1 + uy * e)) > math.dist(boucle[2], (x1 - ux * e, y1 - uy * e)):
+            continue
+        boucle = dense(boucle + [boucle[0]], 0.25)[:-1]
+        if not all(pl.libre(x, y, DEG) for x, y in boucle[::2]) or any(pl.pres_fige(x, y, 1.2) for x, y in boucle[::4]):
+            continue
+        b3 = pl.en3d(boucle)
+        m = {"genre": "balayeur", "_boucle": b3, "acteur": "?"}
+        if not controle(pl.obs, m):
+            res.append({"genre": "balayeur", "_boucle": b3, "rue": rue})
+    return res
+
+
 def planifie(vie, net, obs, permis, figes, tables_occupees, interdit, rng):
-    """Tous les métiers : liste de dictionnaires (mètres, repère de city.json ; les clés `_...` sont les trajets) et un bilan."""
+    """Tous les métiers : liste de dictionnaires (mètres, repère de city.json ; les clés `_...` sont les trajets) et un bilan.
+    Balayeurs : un dans le caniveau de Bourbon, et (lot 3) un sur un trottoir d'une autre rue (VC_BALAYEUR2=0 : Bourbon seul, comme M7)."""
+    import os
     pl = Plan(obs, net, permis, figes, interdit)
     compte = {"terrasses": 0, "terrasses_occupees": 0}
-    ms = serveurs(pl, vie, tables_occupees, rng, compte) + livreurs(pl, vie, rng) + balayeurs(pl, vie)
+    if os.environ.get("VC_BALAYEUR2") == "0":
+        bal = balayeurs(pl, vie)
+    else:
+        bal = balayeurs(pl, vie, nb=1) + balayeurs_trottoir(pl, vie)
+    ms = serveurs(pl, vie, tables_occupees, rng, compte) + livreurs(pl, vie, rng) + bal
     return ms, compte
 
 

@@ -132,6 +132,8 @@ private:
 		// M7 : corps tourné pendant un arrêt (vitrine, conversation)
 		bool bTourne = false;
 		float Lacet = 0.f, LacetV = 0.f;          // degrés, monde
+		// lot 3 : décalage (cm, monde) vers sa place dans le cercle ouvert d'un groupe arrêté de trois ou quatre
+		FVector2D Rond = FVector2D::ZeroVector, RondCible = FVector2D::ZeroVector;
 	};
 	/** (Lot 2) ce qu'une sonde a vu devant elle : de quoi refaire les intervalles d'écart interdits (croisement de profil). */
 	struct FVu
@@ -175,6 +177,9 @@ private:
 		FVector2D VitrineN = FVector2D::ZeroVector;
 		int32 Orateur = 0;
 		double ProchainOrateur = 0.0;
+		// lot 3 : groupe arrêté de trois ou quatre en cercle ouvert, tourné vers ce foyer (monde, cm)
+		FVector2D Foyer = FVector2D::ZeroVector;
+		bool bRond = false;
 		// lot 2
 		FVector2D Axe = FVector2D::ZeroVector, Dir = FVector2D::ZeroVector;    // point et sens de la ligne à Dist (à chaque image)
 		double EcartV = 0.0;          // cm/s latéraux
@@ -244,6 +249,10 @@ private:
 		int32 Clips = 0;
 		double ProchainVise = 0.0;
 		int32 ViseQui = 0;
+		// lot 3 : figurant tourné vers le milieu du groupe s'il lui tournait le dos (lacets en degrés, monde)
+		float LacetOrig = 0.f, Lacet = 0.f, LacetV = 0.f, LacetCible = 0.f;
+		bool bCorrige = false;
+		float DbgEcart = -1.f;        // (essais) dernier écart calculé (degrés)
 	};
 	struct FConv
 	{
@@ -252,6 +261,7 @@ private:
 		int32 Orateur = 0;
 		int32 Tours = 0;
 		bool bVu = false;
+		int32 Etat = 0;                // (essais) 1 : loin de Camille, 2 : un membre caché ou sans maillage, 3 : animée
 		double FinTour = 0.0;         // le tour de parole passe à cet instant (les clips de parole durent ~30 s)
 	};
 	TMap<FString, FConv> Convs;       // clé : nom du premier membre
@@ -260,6 +270,8 @@ private:
 	void RecenseConversations(const FVector& Camille);
 	void TickConversations(float Dt, const FVector& Camille);
 	void TickArrets(float Dt, const FVector& Camille);
+	void FormeRond(FGroupe& G, double D, double L);       // lot 3 : places du cercle ouvert d'un groupe arrêté de trois ou quatre
+	FString AnglesGroupes() const;                         // lot 3 : écart (degrés) entre le corps et le milieu du groupe, pour les essais
 	void JoueClip(class USkeletalMeshComponent* M, bool bFemme, bool bParle, uint32 Graine, bool bDebutHasard = false);
 	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> ParleF;
 	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> ParleM;
@@ -273,6 +285,7 @@ private:
 	double DistMinCamille = 1e9;
 	FString DistMinQui;
 	int64 NbFaufileCamille = 0, NbToursParole = 0, NbClipsConv = 0;
+	int64 NbFigurantsTournes = 0;     // (lot 3) figurants en discussion tournés vers leur groupe
 	double TempsVivant = 0.0, TempsVivantMax = 0.0;
 	int64 NbTicksVivant = 0;
 	int32 NbConvActives = 0, NbMembresConv = 0, NbTetes = 0;

@@ -76,6 +76,9 @@ public:
 	const AActor* CibleActeur() const;
 	/** (M7) Saluts depuis la dernière remise à zéro : hochements de tête, signes de la main, regards rendus par Camille. */
 	int64 NbHochements = 0, NbSignes = 0, NbRegardsMutuels = 0;
+	/** (lot 3) Marcheurs qui croisent Camille de près, face à elle (même filtre que les coups d'oeil, sans tirer qui regarde), une fois par rencontre ;
+	 *  regards croisés comptés parce qu'elle lui faisait face (sans l'avoir choisi pour cible). */
+	int64 NbCroisements = 0, NbMutuelsFace = 0;
 	TArray<FString> Saluts;              // derniers saluts (essais)
 
 private:
@@ -98,7 +101,7 @@ private:
 		TWeakObjectPtr<AActor> Acteur;
 		FDelegateHandle H;
 		int32 Id = 0;
-		int32 Os[5] = { INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE };    // cou, tête, oeil g, oeil d, (réserve)
+		int32 Os[7] = { INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE };    // cou, tête, oeil g, oeil d, (réserve), (lot 3) Spine1, Spine2
 		float T = 0.f, Duree = 1.f, Poids = 0.f, PoidsV = 0.f;
 		float Lacet = 0.f, LacetV = 0.f, Tangage = 0.f, TangageV = 0.f;
 		FVector Vise = FVector::ZeroVector;
@@ -106,6 +109,7 @@ private:
 		// (M7) salut quand Camille le regarde aussi : 0 aucun, 1 hochement de tête, 2 signe de la main (clip wave_0x, bras seul)
 		uint8 Salut = 0;
 		bool bSalutFait = false;
+		bool bMutuelFace = false;                 // (lot 3) le regard croisé vient de ce qu'elle lui fait face
 		float Mutuel = 0.f;                       // s passées à se regarder l'un l'autre
 		float TSalut = -1.f, DureeSalut = 0.f, PoidsBras = 0.f, PoidsBrasV = 0.f, VitesseClip = 1.f;
 		int32 Clip = -1;                          // indice dans ClipsSalut
@@ -181,6 +185,7 @@ private:
 	// coups d'oeil des passants
 	TArray<FCoup> Coups;
 	TMap<TWeakObjectPtr<AActor>, double> DejaVus;
+	TMap<TWeakObjectPtr<AActor>, double> DejaCroises;      // (lot 3) mesure des croisements
 	double ProchainPassants = 0.0;
 	int32 ProchainId = 1;
 

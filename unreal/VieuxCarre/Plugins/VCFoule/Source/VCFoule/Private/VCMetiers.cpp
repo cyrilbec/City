@@ -28,6 +28,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCMetiers, Log, All);
 static TAutoConsoleVariable<int32> CVarMetiers(TEXT("vc.metiers"), 1, TEXT("M7 : serveurs, livreurs, balayeurs (VCMetiers) ; 0 : figés."));
 static TAutoConsoleVariable<float> CVarMetiersCamille(TEXT("vc.metiers.camille"), 110.f, TEXT("M7 : distance (cm) gardée entre l'axe d'un métier qui marche et Camille (corps compris)."));
 extern TAutoConsoleVariable<int32> CVarLot2;           // VCFouleSousSysteme.cpp : évitement, lot 2
+extern TAutoConsoleVariable<int32> CVarLot3;           // VCVivant.cpp : quartier vivant, lot 3
 static TAutoConsoleVariable<int32> CVarMetiersIK(TEXT("vc.metiers.ik"), 1, TEXT("M7 : bras des métiers amenés sur les objets tenus (IK) ; 0 : clip seul."));
 
 namespace
@@ -52,6 +53,10 @@ namespace
 	const FVector POIGNEE_DIABLE(17.f, 0.f, 112.f);         // ± x
 	const float DIABLE_POUSSE = 126.f, INCL_POUSSE = 45.f;   // essieu devant le corps ; inclinaison
 	const float MAIN_DOS = 30.f, DIABLE_TIRE = 93.f, MAIN_TIRE_Z = 80.f;
+	// (lot 3) l'essieu s'arrête 32 cm plus tôt devant la porte (à 45 cm d'elle au lieu de 13) : la bavette (24 cm devant l'essieu) et la pile
+	// (36 cm) restent dehors, à 9 cm de la porte au plus près ; la pile reste sur le diable tout le cycle (elle ne sort plus du véhicule et
+	// n'entre plus par la porte fermée)
+	const float RETRAIT_PORTE = 32.f;
 	const FVector POIGNEE_CHARIOT(22.f, -45.f, 98.f);
 	const float CHARIOT_AVANT = 85.f;
 	const FVector BALAI_BAS(0.f, 0.f, 11.f), BALAI_HAUT(0.f, -102.5f, 113.5f);
@@ -627,7 +632,9 @@ void FVCMetiers::TickLivreur(FOuvrier& O, float Dt)
 	const float T = (float)O.T;
 	O.Penche = 0.f;
 	const FTrajet& Tr = O.Chemin;
-	const double L = Tr.Long();
+	const bool bLot3 = CVarLot3.GetValueOnGameThread() != 0;
+	const double L = FMath::Max(DIABLE_POUSSE + 50.0, Tr.Long() - (bLot3 ? RETRAIT_PORTE : 0.0));    // bout du trajet de l'essieu
+	if (bLot3) O.Pile = 0.f;
 	auto Recul = [](float Incl) { return 47.f + POIGNEE_DIABLE.Z * FMath::Sin(FMath::DegreesToRadians(Incl)); };
 	auto PoseDiable = [&](const FVector& Essieu, const FVector& H, float Incl)
 	{
@@ -681,7 +688,7 @@ void FVCMetiers::TickLivreur(FOuvrier& O, float Dt)
 		PoseDiable(E + FVector(0, 0, 12), H, 0.f);
 		O.Lacet = LacetDe(V2(H));
 		O.PoidsG = O.PoidsD = Rampe(T, 2.4f, 3.0f);
-		O.Pile = -(1.f - Rampe(T, 0.4f, 2.2f));
+		O.Pile = bLot3 ? 0.f : -(1.f - Rampe(T, 0.4f, 2.2f));
 		if (O.T >= O.Duree) { O.Pile = 0.f; Debut(O, E_Bascule, 1.4); }
 		return;
 	}
@@ -709,7 +716,7 @@ void FVCMetiers::TickLivreur(FOuvrier& O, float Dt)
 		Joue(O, O.AParle);
 		PoseDiable(Tr.Au(L) + FVector(0, 0, 12), O.Cap, 0.f);
 		O.PoidsG = O.PoidsD = 1.f - Rampe(T, 0.3f, 0.8f) * (1.f - Rampe(T, 5.0f, 5.8f));
-		O.Pile = Rampe(T, 1.0f, 3.2f);
+		O.Pile = bLot3 ? 0.f : Rampe(T, 1.0f, 3.2f);
 		if (O.T >= O.Duree) Debut(O, E_DemiTour, 1.3);
 		return;
 	}
@@ -939,7 +946,8 @@ void FVCMetiers::Objets(FOuvrier& O)
 			Pp = FMath::Lerp(O.Essieu, FVector(Dedans.X, Dedans.Y, O.Essieu.Z), O.Pile);
 			bVis = O.Pile < 0.8f;
 		}
-		Place(1, FTransform(Q, Pp), bVis && O.Etape != E_Tire && O.Etape != E_DemiTour && O.Etape != E_DemiTour2 && O.Etape != E_Redresse2);
+		const bool bToujours = CVarLot3.GetValueOnGameThread() != 0;     // (lot 3) la pile reste sur le diable, aller et retour
+		Place(1, FTransform(Q, Pp), bToujours || (bVis && O.Etape != E_Tire && O.Etape != E_DemiTour && O.Etape != E_DemiTour2 && O.Etape != E_Redresse2));
 		const FVector Pg = O.Essieu + Q.RotateVector(FVector(POIGNEE_DIABLE.X, 0, POIGNEE_DIABLE.Z)), Pd = O.Essieu + Q.RotateVector(FVector(-POIGNEE_DIABLE.X, 0, POIGNEE_DIABLE.Z));
 		// la poignée côté gauche du personnage : celle de +X local quand le diable regarde comme lui
 		const bool bGaucheX = FVector::DotProduct(Q.RotateVector(FVector(1, 0, 0)), -Dr) > 0.f;

@@ -35,6 +35,8 @@ static TAutoConsoleVariable<int32> CVarSalut(TEXT("vc.salut"), 1, TEXT("Saluts (
 static TAutoConsoleVariable<float> CVarSalutHoche(TEXT("vc.salut.hoche"), 0.6f, TEXT("Saluts (M7) : part des passants qui regardent Camille et hochent la tête quand elle les regarde (empreinte du nom)."));
 static TAutoConsoleVariable<float> CVarSalutSigne(TEXT("vc.salut.signe"), 0.25f, TEXT("Saluts (M7) : part qui fait un signe de la main (main libre ; sinon hochement)."));
 static TAutoConsoleVariable<float> CVarSalutMutuel(TEXT("vc.salut.mutuel"), 1.5f, TEXT("Saluts (M7) : bonus de score d'un passant qui regarde Camille (elle lui rend son regard)."));
+static TAutoConsoleVariable<float> CVarSalutFace(TEXT("vc.salut.face"), 22.f, TEXT("Saluts (lot 3) : un passant qui la regarde croise son regard si elle le regarde OU si son regard (corps, tête, yeux) passe à moins de N degrés de lui, à moins de 4,5 m."));
+extern TAutoConsoleVariable<int32> CVarLot3;           // VCVivant.cpp : quartier vivant, lot 3
 
 namespace
 {
@@ -633,7 +635,8 @@ void FVCRegard::Ecrire(float W)
 		}
 	}
 	// (M7) hochement de tête rendu à un passant qui la salue : 0,65 s, 9 degrés vers le bas, tête seule
-	const float Hoche = HocheCamilleT >= 0.f && HocheCamilleT < 0.65f ? -9.f * FMath::Sin(PI * HocheCamilleT / 0.65f) : 0.f;
+	const float AmpC = CVarLot3.GetValueOnGameThread() != 0 ? 14.f : 9.f;          // (lot 3) un peu plus ample
+	const float Hoche = HocheCamilleT >= 0.f && HocheCamilleT < 0.65f ? -AmpC * FMath::Sin(PI * HocheCamilleT / 0.65f) : 0.f;
 	const float Yt = Ty * W, Yn = Hy * W * 0.35f, Yh = Hy * W * 0.65f, Pn = Hp * W * 0.4f, Ph = Hp * W * 0.6f + Hoche * W;
 	SortieBuste = Rz(Yt * 0.5f).Rotator();                           // spine_04 et spine_05, chacun la moitié
 	SortieCou = Delta(Yt + Yn, Pn, Yt, 0.f).Rotator();
@@ -703,7 +706,24 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 		Ressort(C.Lacet, C.LacetV, FMath::Clamp(An.X, -60.f, 60.f), 8.f, Dt);
 		Ressort(C.Tangage, C.TangageV, FMath::Clamp(An.Y, -15.f, 15.f), 8.f, Dt);
 		// (M7) elle le regarde aussi : il la salue (hochement de tête ou signe de la main), une fois
-		const bool bMutuel = bPermis && Poids > 0.5f && Actuelle.Genre == EGenre::Passant && Actuelle.Acteur.Get() == A;
+		bool bMutuel = bPermis && Poids > 0.5f && Actuelle.Genre == EGenre::Passant && Actuelle.Acteur.Get() == A;
+		if (!bMutuel && bPermis && CVarLot3.GetValueOnGameThread() != 0 && !C.bSalutFait)
+		{
+			// (lot 3) ou bien elle lui fait face : son regard (corps, buste, tête, yeux) passe près de sa tête, de près. Avant, il fallait qu'elle
+			// l'ait choisi pour cible, ce qui n'arrivait presque jamais pendant le court coup d'oeil d'un passant qui la croise.
+			const TArray<FTransform>& CSc = B->GetComponentSpaceTransforms();
+			const int32 OT = B->GetBoneIndex(FName(TEXT("head")));
+			const FVector TeteCSc = (OT != INDEX_NONE && OT < CSc.Num()) ? CSc[OT].GetLocation() : FVector(0, 0, 160);
+			const FVector TeteLui = (C.Os[1] != INDEX_NONE && C.Os[1] < CS.Num()) ? M->GetComponentTransform().TransformPosition(CS[C.Os[1]].GetLocation()) : M->GetComponentLocation() + FVector(0, 0, 160);
+			const FVector2D AnC = Angles(B->GetComponentTransform(), TeteCSc, TeteLui);
+			const float Regard = (Ty + Hy + Ey) * Poids;              // où vont ses yeux, par rapport à l'avant de son corps
+			const bool bFace = FVector::Dist2D(TeteLui, TeteCamille) < 450.0 && FMath::Abs(FMath::FindDeltaAngleDegrees(Regard, AnC.X)) < CVarSalutFace.GetValueOnGameThread();
+			if (bFace && C.Poids > 0.5f)
+			{
+				bMutuel = true;
+				if (!C.bMutuelFace) { C.bMutuelFace = true; ++NbMutuelsFace; }
+			}
+		}
 		Saluer(C, Dt, bMutuel);
 		if (C.T > C.Duree && C.Poids < 0.02f && C.PoidsBras < 0.02f && C.TSalut < 0.f)
 		{
@@ -711,8 +731,29 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 			Coups.RemoveAt(k);
 		}
 	}
-	if (!bPermis || Horloge < ProchainPassants || Coups.Num() >= 3 || !B) return;
+	if (!bPermis || Horloge < ProchainPassants || !B) return;
 	ProchainPassants = Horloge + 0.25;
+	{
+		// (lot 3) mesure : marcheurs qui la croisent de près, face à elle (le filtre ci-dessous, sans tirer qui regarde), une fois par rencontre
+		const APawn* Pc = Cast<APawn>(Pion.Get());
+		const FVector2D Vc = Pc ? FVector2D(Pc->GetVelocity().X, Pc->GetVelocity().Y) : FVector2D::ZeroVector;
+		for (auto It = DejaCroises.CreateIterator(); It; ++It) if (It.Value() < Horloge || !It.Key().IsValid()) It.RemoveCurrent();
+		for (const FVCRegardPersonne& M : Marcheurs)
+		{
+			if (!M.Acteur || !M.Corps) continue;
+			const FVector L = M.Corps->GetComponentLocation();
+			const FVector2D Rel = FVector2D(TeteCamille.X, TeteCamille.Y) - FVector2D(L.X, L.Y);
+			const float D = Rel.Size();
+			const float V = M.Vit.Size();
+			if (D < 120.f || D > 450.f || V < 30.f) continue;
+			const FVector2D U = Rel / D;
+			if (FVector2D::DotProduct(M.Vit / V, U) < 0.42f || FVector2D::DotProduct(M.Vit - Vc, U) < 10.f) continue;
+			if (DejaCroises.Contains(M.Acteur)) continue;
+			DejaCroises.Add(M.Acteur, Horloge + 25.0);
+			++NbCroisements;
+		}
+	}
+	if (Coups.Num() >= 3) return;
 	const APawn* P = Cast<APawn>(Pion.Get());
 	const FVector2D VCam = P ? FVector2D(P->GetVelocity().X, P->GetVelocity().Y) : FVector2D::ZeroVector;
 	const FVector2D C2(TeteCamille.X, TeteCamille.Y);
@@ -748,6 +789,8 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 	C.Os[1] = OsRB(Meilleur->Mesh, TEXT("Bip01 Head"));
 	C.Os[2] = OsRB(Meilleur->Mesh, TEXT("Bip01 LEye"));
 	C.Os[3] = OsRB(Meilleur->Mesh, TEXT("Bip01 REye"));
+	C.Os[5] = OsRB(Meilleur->Mesh, TEXT("Bip01 Spine1"));
+	C.Os[6] = OsRB(Meilleur->Mesh, TEXT("Bip01 Spine2"));
 	if (C.Os[1] == INDEX_NONE) return;
 	C.Duree = 0.8f + 0.8f * Hasard.FRand();
 	// (M7) celui qui la saluera si elle le regarde la regarde un peu plus longtemps (le temps qu'elle tourne la tête)
@@ -771,18 +814,42 @@ void FVCRegard::SurPassantFinalise(int32 Id)
 	FCoup* C = Coups.FindByPredicate([Id](const FCoup& X) { return X.Id == Id; });
 	if (!C) return;
 	USkeletalMeshComponent* M = C->Mesh.Get();
-	if (!M || !M->GetSkeletalMeshAsset() || (C->Poids < 0.005f && C->PoidsBras < 0.005f)) return;
-	const float W = C->Poids;
+	if (!M || !M->GetSkeletalMeshAsset()) return;
+	const bool bLot3 = CVarLot3.GetValueOnGameThread() != 0;
 	// (M7) hochement de tête du salut : 0,75 s, 14 degrés vers le bas (6 avec un signe de la main)
-	float Hoche = 0.f;
+	// (lot 3) 0,9 s, 24 degrés (10 avec un signe) : descente en 0,32 s, tenue 0,1 s, remontée en 0,48 s ; le haut du buste s'incline avec la
+	// tête (un quart de l'angle : les épaules avancent et descendent un peu) ; le hochement ne dépend plus du poids du regard (avant, un regard
+	// qui finissait l'effaçait à moitié)
+	float Hoche = 0.f, Buste = 0.f;
 	if (C->Salut != 0 && C->TSalut >= 0.f)
 	{
-		const float Amp = C->Salut == 1 ? 14.f : 6.f, Tt = C->Salut == 1 ? C->TSalut : C->TSalut - 0.25f;
-		if (Tt >= 0.f && Tt < 0.75f) Hoche = -Amp * FMath::Sin(PI * Tt / 0.75f);
+		if (bLot3)
+		{
+			const float Amp = C->Salut == 1 ? 24.f : 10.f, Tt = C->Salut == 1 ? C->TSalut : C->TSalut - 0.25f;
+			if (Tt >= 0.f && Tt < 0.9f)
+			{
+				const float F = Tt < 0.32f ? FMath::SmoothStep(0.f, 0.32f, Tt) : (Tt < 0.42f ? 1.f : 1.f - FMath::SmoothStep(0.42f, 0.9f, Tt));
+				Hoche = -Amp * F;
+				Buste = -0.4f * Amp * F;                    // buste et épaules : 10 degrés au plus bas (hochement)
+			}
+		}
+		else
+		{
+			const float Amp = C->Salut == 1 ? 14.f : 6.f, Tt = C->Salut == 1 ? C->TSalut : C->TSalut - 0.25f;
+			if (Tt >= 0.f && Tt < 0.75f) Hoche = -Amp * FMath::Sin(PI * Tt / 0.75f);
+		}
 	}
-	const float L = C->Lacet * W, T = (C->Tangage + Hoche) * W;
+	if (C->Poids < 0.005f && C->PoidsBras < 0.005f && Hoche == 0.f) return;
+	const float W = C->Poids;
+	const float L = C->Lacet * W, T = bLot3 ? C->Tangage * W + Hoche : (C->Tangage + Hoche) * W;
 	// cou 30 %, tête 55 %, yeux 15 % de plus (tangage : cou 40 %, tête 60 %)
 	TArray<TPair<int32, FQuat>, TInlineAllocator<8>> E;
+	// (lot 3) buste : Spine1 40 %, Spine2 60 % (rotation autour de l'axe gauche-droite du composant, + vers le haut comme Delta)
+	if (Buste != 0.f)
+	{
+		if (C->Os[5] != INDEX_NONE) E.Add({ C->Os[5], Rx(Buste * 0.4f) });
+		if (C->Os[6] != INDEX_NONE) E.Add({ C->Os[6], Rx(Buste * 0.6f) });
+	}
 	if (C->Os[0] != INDEX_NONE) E.Add({ C->Os[0], Delta(L * 0.3f, T * 0.4f, 0.f, 0.f) });
 	const float Lt = C->Os[0] != INDEX_NONE ? L * 0.3f : 0.f, Pt = C->Os[0] != INDEX_NONE ? T * 0.4f : 0.f;
 	E.Add({ C->Os[1], Delta(L * 0.85f, T, Lt, Pt) });
@@ -790,7 +857,7 @@ void FVCRegard::SurPassantFinalise(int32 Id)
 	{
 		if (C->Os[j] != INDEX_NONE) E.Add({ C->Os[j], Rz(L * 0.15f) });
 	}
-	if (W >= 0.005f) VCOs::Tourne(M, E);
+	if (W >= 0.005f || Hoche != 0.f) VCOs::Tourne(M, E);
 	// (M7) signe de la main : rotations locales du bras (clavicule et descendants) prises dans le clip wave_0x, mélangées à la marche
 	if (C->Salut == 2 && C->PoidsBras > 0.005f && ClipsSalut.IsValidIndex(C->Clip))
 	{
@@ -942,7 +1009,7 @@ void FVCRegard::Saluer(FCoup& C, float Dt, bool bMutuel)
 				}
 				else
 				{
-					C.DureeSalut = 0.8f;
+					C.DureeSalut = CVarLot3.GetValueOnGameThread() != 0 ? 1.0f : 0.8f;
 					++NbHochements;
 				}
 				C.Duree = FMath::Max(C.Duree, C.T + C.DureeSalut + 0.4f);
@@ -1005,6 +1072,8 @@ void FVCRegard::RemiseAZero()
 	TempsTotal = TempsMax = 0.0;
 	NbTicks = NbTraces = NbChoix = NbCoups = 0;
 	NbHochements = NbSignes = NbRegardsMutuels = 0;
+	NbCroisements = NbMutuelsFace = 0;
+	DejaCroises.Reset();
 	Saluts.Reset();
 }
 
@@ -1024,10 +1093,12 @@ FString FVCRegard::Etat() const
 	return FString::Printf(TEXT("{\"actif\": %d, \"camille\": %d, \"conversation\": %d, \"poids\": %.3f, \"cible\": {\"genre\": \"%s\", \"nom\": \"%s\", \"t\": %.2f, \"reste\": %.2f, \"x\": %.0f, \"y\": %.0f, \"z\": %.0f}, "
 		"\"voulu\": [%.1f, %.1f], \"buste\": %.1f, \"tete\": [%.1f, %.1f], \"yeux\": [%.1f, %.1f], \"sortie_tete\": [%.1f, %.1f, %.1f], \"variables_abp\": %d, "
 		"\"derniere_fin\": \"%s\", \"cibles_fixes\": %d, \"pigeons\": %d, \"nuit\": %.2f, \"passants\": [%s], "
-		"\"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"traces\": %lld, \"choix\": %lld, \"coups_d_oeil\": %lld, \"regards_mutuels\": %lld, \"hochements\": %lld, \"signes\": %lld, \"saluts\": [%s], \"historique\": [%s]}"),
+		"\"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"traces\": %lld, \"choix\": %lld, \"coups_d_oeil\": %lld, \"regards_mutuels\": %lld, \"hochements\": %lld, \"signes\": %lld, \"saluts\": [%s], \"historique\": [%s], "
+		"\"lot3\": %d, \"croisements\": %lld, \"mutuels_face\": %lld}"),
 		CVarRegard.GetValueOnGameThread(), Corps.IsValid() ? 1 : 0, bConversation ? 1 : 0, Poids, NomGenre((uint8)Actuelle.Genre), *NomCible.ReplaceCharWithEscapedChar(),
 		Actuelle.Genre != EGenre::Aucun ? Horloge - Debut : 0.0, Actuelle.Genre != EGenre::Aucun ? Fin - Horloge : 0.0, Actuelle.Pos.X, Actuelle.Pos.Y, Actuelle.Pos.Z,
 		Gy, Gp, Ty * Poids, Hy * Poids, Hp * Poids, OeilLacet, OeilTangage, SortieTete.Pitch, SortieTete.Yaw, SortieTete.Roll, (PBuste && PCou && PTete) ? 1 : 0,
 		*DerniereFin, Points.Num(), Pigeons.Num(), Nuit, *Pass,
-		NbTicks, NbTicks ? 1000.0 * TempsTotal / NbTicks : 0.0, 1000.0 * TempsMax, NbTraces, NbChoix, NbCoups, NbRegardsMutuels, NbHochements, NbSignes, *Sal, *Hist);
+		NbTicks, NbTicks ? 1000.0 * TempsTotal / NbTicks : 0.0, 1000.0 * TempsMax, NbTraces, NbChoix, NbCoups, NbRegardsMutuels, NbHochements, NbSignes, *Sal, *Hist,
+		CVarLot3.GetValueOnGameThread(), NbCroisements, NbMutuelsFace);
 }
