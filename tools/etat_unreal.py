@@ -5,7 +5,7 @@ Fichier d'état : unreal/VieuxCarre/Data/etat_import.json = ce qui est réelleme
     cases      {"<module sûr>|<i>|<j>": empreinte des copies de cette case de 128 m}   (les acteurs M_<module>__<i>_<j> du niveau)
     uniques    [noms sûrs des acteurs U_<maillage> du niveau]
     materiaux  empreinte des matériaux (description Blender + materiaux_ue.py + textures cuites)
-    etapes     {lumiere, lampes, graphisme, deplacement, foule, oiseaux, tissus, collisions, fontaine, interieur, interieur_nap : empreinte de leurs entrées}
+    etapes     {lumiere, lampes, graphisme, deplacement, foule, oiseaux, tissus, collisions, fontaine, interieur, interieur_nap, portes : empreinte de leurs entrées}
     hlod_a_refaire   vrai tant que les HLOD ne sont pas reconstruites depuis le dernier changement du niveau
 
 Commandes (python tools/etat_unreal.py ...) :
@@ -14,7 +14,7 @@ Commandes (python tools/etat_unreal.py ...) :
     etat                                      résumé de l'état
     verifier [--ecrire F]                     écrit un plan de vérification : lancer l'importeur avec VC_PLAN=F, il écrit verification_niveau.json
     hlod-fait                                 les HLOD viennent d'être reconstruites
-    marquer ETAPE                             une étape (interieur, interieur_nap, foule, oiseaux, tissus, collisions, fontaine, lumiere, lampes, graphisme, deplacement) vient d'être refaite à la main : l'enregistre comme à jour
+    marquer ETAPE                             une étape (interieur, interieur_nap, portes, foule, oiseaux, tissus, collisions, fontaine, lumiere, lampes, graphisme, deplacement) vient d'être refaite à la main : l'enregistre comme à jour
 """
 import argparse
 import hashlib
@@ -38,7 +38,7 @@ PIGEON_SOL = re.compile(r"^pigeon\d+$")                      # pigeons au sol : 
 OISEAU = re.compile(r"^(pigeon\d+|vol\d+|mouette\d+)$")      # modules dont dépend l'étape oiseaux
 LAMPES = ("street_lantern", "gas_lamp")                      # modules qui donnent des lampes de nuit (ciel.cree_lampes)
 RAYON_LAMPES = 99999.0                                         # toute la ville (ciel.lampes_niveau, VC_RAYON_LAMPES)
-ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap"]
+ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap", "portes"]
 
 
 # ------------------------------------------------------------------ outils
@@ -185,6 +185,8 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     fbx_nap = [(p.name, p.stat().st_size) for p in sorted((nap / "meshes").glob("*.fbx"))] if (nap / "meshes").exists() else []
     png_nap = [(p.name, p.stat().st_size) for p in sorted((nap / "textures").glob("*.png"))] if (nap / "textures").exists() else []
     res["interieur_nap"] = h_octets(h_fichiers(SCRIPTS / "interieur_nap.py", nap / "manifest.json"), fbx_nap, png_nap)
+    # vantaux ouvrables (blender/portes.py, exportés avec la ville dans portes/) : maillages par empreinte, acteurs mobiles, Data/portes.json
+    res["portes"] = h_octets(h_fichiers(SCRIPTS / "portes.py", export / "portes" / "manifest.json"))
     return res
 
 
@@ -259,7 +261,7 @@ def plan(export=None, forcer=False, complet=False):
     # --- étapes qui dépendent d'autres entrées
     cibles = empreintes_etapes(export, man, inst, oiseaux, cams)
     p["cibles"]["etapes"] = cibles
-    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap"):
+    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap", "portes"):
         if e == "lampes" and "lumiere" in p["etapes"]:
             continue                                       # l'étape lumiere recrée aussi les lampes
         if p["complet"]:

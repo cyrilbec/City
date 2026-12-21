@@ -66,9 +66,12 @@ def arched_window(b, F, c, w, zb, zs, d, glass="pane", trim=True, bars="trimc"):
         arch_trim(b, F, c, w, zb, zs, d)
 
 
-def portal(b, F, c, w, zs, d, ouvert=False):
-    """Portail : vantaux de bois et tympan vitré en éventail. ouvert : vantaux rabattus vers l'intérieur, contre l'embrasure."""
-    if ouvert:
+def portal(b, F, c, w, zs, d, ouvert=False, vantaux=True):
+    """Portail : vantaux de bois et tympan vitré en éventail. ouvert : vantaux rabattus vers l'intérieur, contre l'embrasure.
+    vantaux=False (avec ouvert) : baie vide sous l'imposte, les vantaux ouvrables sont des objets à part (blender/portes.py)."""
+    if ouvert and not vantaux:
+        pass
+    elif ouvert:
         for k in (-1, 1):                                  # chaque vantail tourne autour de son gond, côté embrasure
             G = F.at(c + k * w / 2, d + .3, 0, math.pi / 2)    # G : s vers l'intérieur, d vers −s de F
             e = k                                              # signe de d qui ramène le vantail dans la baie

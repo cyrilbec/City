@@ -47,6 +47,9 @@ VILLE = PLAN.get("ville")                                # v3 : raccord a la fac
 Y_CL = PLAN["cloison_arc"]["y"]
 Y_MF = PLAN["mur_fond"]["y"]
 PORTES_OUVERTES = PLAN["portes_fenetres_rue"].get("portes_ouvertes", [])
+# Vantaux des portes-fenetres de la rue faits a part (blender/portes.py, mis a vrai par blender/napoleon_int.py dans la ville) : ici seulement le
+# dormant, la traverse et l'imposte de chaque baie ; les vantaux ouvrables (ouverts ou fermes) sont des objets de la collection Portes.
+VANTAUX_A_PART = False
 
 # ------------------------------------------------------------- hypotheses ajoutees
 EVITER = []                      # positions (x, y) de camera a degager des figurants (renseigne par rendu_salles.py)
@@ -428,7 +431,7 @@ def fenetres(sc, ville=False):
         box(mb, u0, u1, v1 - ch, v1, xw - 0.065, xw + 0.065, 0, PX)
         # traverse entre vantaux et imposte, traverse haute du panneau
         box(mb, u0, u1, pfr["vitrage"][1], pfr["imposte"][0], xw - 0.075, xw + 0.075, 0, PX)
-        ouverte = any(abs(c - o) < 0.01 for o in PORTES_OUVERTES)
+        ouverte = VANTAUX_A_PART or any(abs(c - o) < 0.01 for o in PORTES_OUVERTES)
         if not ouverte:
             box(mb, u0, u1, pfr["panneau_bas"] - 0.05, pfr["panneau_bas"] + 0.03, xw - 0.08, xw + 0.08, 0, PX)
             # panneau plein du bas, avec deux cadres en relief
@@ -440,7 +443,7 @@ def fenetres(sc, ville=False):
             box(mb, c - 0.03, c + 0.03, pfr["panneau_bas"], pfr["vitrage"][1], xw - 0.065, xw + 0.065, 0, PX)
             for s0, s1 in ((u0 + ch, c - 0.03), (c + 0.03, u1 - ch)):
                 vitrerie(mb, PX, s0, s1, pfr["panneau_bas"], pfr["vitrage"][1], xw, pb["vantail_colonnes"], pb["vantail_rangees"])
-        else:
+        elif not VANTAUX_A_PART:
             vantaux_ouverts(mb, vit, c, u0 + ch, u1 - ch, xw, pfr, pb)
         vitrerie(mb, PX, u0 + ch, u1 - ch, pfr["imposte"][0], v1 - ch, xw, pb["imposte_colonnes"], pb["imposte_rangees"])
         # vitres (un plan)
@@ -792,6 +795,8 @@ def disposer_tables(sc):
                 continue
             if cx_ > LARGEUR - 0.95 and any(abs(cy_ - o) < 0.95 for o in PORTES_OUVERTES):      # v3 : vantaux ouverts des portes-fenetres de la rue
                 continue
+            if VANTAUX_A_PART and cx_ > LARGEUR - 0.6 and any(abs(cy_ - o) < 0.75 for o in PLAN["portes_fenetres_rue"]["centres_y"]):
+                continue                                  # vantaux ouvrables : place pour les ouvrir (0,5 m dans la salle)
             if cy_ < 1.4 and cx_ > 5.2:
                 continue
             rz = a + math.pi + rnd.uniform(-0.12, 0.12)

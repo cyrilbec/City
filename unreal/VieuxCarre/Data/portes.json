@@ -1,0 +1,474 @@
+{
+ "source": "E:\\Cities\\CityGame\\out\\vieux_carre\\unreal\\portes\\manifest.json",
+ "unites": "cm, degrés ; poignées dans le repère local de l'acteur",
+ "vantaux": [
+  {
+   "nom": "porte_cathedrale_d",
+   "acteur": "Porte_porte_cathedrale_d",
+   "batiment": "cathedrale",
+   "charniere": [
+    644.96,
+    20785.95,
+    81.5
+   ],
+   "lacet_ferme": -180.046,
+   "lacet_ouvert": -85.046,
+   "ouverte": true,
+   "largeur": 159.4,
+   "hauteur": 335.5,
+   "epaisseur": 9.0,
+   "poignee": [
+    144.4,
+    -17.5,
+    105.0
+   ],
+   "poignee_int": [
+    144.4,
+    8.5,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_cathedrale_g",
+   "acteur": "Porte_porte_cathedrale_g",
+   "batiment": "cathedrale",
+   "charniere": [
+    324.96,
+    20786.21,
+    81.5
+   ],
+   "lacet_ferme": -0.046,
+   "lacet_ouvert": -95.046,
+   "ouverte": true,
+   "largeur": 159.4,
+   "hauteur": 335.5,
+   "epaisseur": 9.0,
+   "poignee": [
+    144.4,
+    17.5,
+    105.0
+   ],
+   "poignee_int": [
+    144.4,
+    -8.5,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_0_74_a",
+   "acteur": "Porte_porte_napoleon_0_74_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25627.12,
+    20918.5,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_0_74_b",
+   "acteur": "Porte_porte_napoleon_0_74_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25627.07,
+    20816.5,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_12_06_a",
+   "acteur": "Porte_porte_napoleon_12_06_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.65,
+    19787.0,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_12_06_b",
+   "acteur": "Porte_porte_napoleon_12_06_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.61,
+    19685.0,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_14_89_a",
+   "acteur": "Porte_porte_napoleon_14_89_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.53,
+    19504.2,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_14_89_b",
+   "acteur": "Porte_porte_napoleon_14_89_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.49,
+    19402.2,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_17_72_a",
+   "acteur": "Porte_porte_napoleon_17_72_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.41,
+    19221.3,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_17_72_b",
+   "acteur": "Porte_porte_napoleon_17_72_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.37,
+    19119.3,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_3_57_a",
+   "acteur": "Porte_porte_napoleon_3_57_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25627.0,
+    20635.6,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_3_57_b",
+   "acteur": "Porte_porte_napoleon_3_57_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.96,
+    20533.6,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_6_40_a",
+   "acteur": "Porte_porte_napoleon_6_40_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.88,
+    20352.8,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_6_40_b",
+   "acteur": "Porte_porte_napoleon_6_40_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.84,
+    20250.8,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": false,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_9_23_a",
+   "acteur": "Porte_porte_napoleon_9_23_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.77,
+    20069.9,
+    22.5
+   ],
+   "lacet_ferme": -89.976,
+   "lacet_ouvert": 0.024,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_9_23_b",
+   "acteur": "Porte_porte_napoleon_9_23_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25626.72,
+    19967.9,
+    22.5
+   ],
+   "lacet_ferme": -269.976,
+   "lacet_ouvert": -359.976,
+   "ouverte": true,
+   "largeur": 50.7,
+   "hauteur": 253.2,
+   "epaisseur": 5.0,
+   "poignee": [
+    47.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    47.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_angle_a",
+   "acteur": "Porte_porte_napoleon_angle_a",
+   "batiment": "napoleon",
+   "charniere": [
+    -25610.65,
+    20991.9,
+    22.5
+   ],
+   "lacet_ferme": 0.024,
+   "lacet_ouvert": -89.976,
+   "ouverte": true,
+   "largeur": 64.7,
+   "hauteur": 278.5,
+   "epaisseur": 5.0,
+   "poignee": [
+    61.2,
+    9.75,
+    105.0
+   ],
+   "poignee_int": [
+    61.2,
+    -4.75,
+    105.0
+   ]
+  },
+  {
+   "nom": "porte_napoleon_angle_b",
+   "acteur": "Porte_porte_napoleon_angle_b",
+   "batiment": "napoleon",
+   "charniere": [
+    -25480.65,
+    20991.96,
+    22.5
+   ],
+   "lacet_ferme": -179.976,
+   "lacet_ouvert": -89.976,
+   "ouverte": true,
+   "largeur": 64.7,
+   "hauteur": 278.5,
+   "epaisseur": 5.0,
+   "poignee": [
+    61.2,
+    -9.75,
+    105.0
+   ],
+   "poignee_int": [
+    61.2,
+    4.75,
+    105.0
+   ]
+  }
+ ]
+}

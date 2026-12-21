@@ -44,6 +44,7 @@ def build(C, lm, parent, log=print):
         log("intérieur du Napoléon : references/napoleon_house absent ou bâtiment de profondeur différente de 22 m, façade à vitrines")
         return None
     BS = _charger()
+    BS.VANTAUX_A_PART = True                                               # vantaux ouvrables : blender/portes.py (posés par napoleon.py)
     BS.construire(False, True)
     sc = bpy.context.scene
     col = bpy.data.collections.new(NOM)
@@ -67,3 +68,9 @@ def build(C, lm, parent, log=print):
             ob.parent = rep
     log(f"intérieur du Napoléon : {len(col.objects) - 1} objets, repère en ({loc.x:.1f}, {loc.y:.1f}), angle {C.angle:.3f}")
     return col
+
+
+def plan():
+    """plan_salles.json du modèle (portes-fenêtres de la rue, raccord à la ville) : lu par blender/portes.py."""
+    import json
+    return json.loads((DOSSIER / "plan_salles.json").read_text(encoding="utf-8"))

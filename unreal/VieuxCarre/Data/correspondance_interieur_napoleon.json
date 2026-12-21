@@ -99,11 +99,6 @@
   "maitre": "M_Surface",
   "slot": "NAP_M_graf_creme"
  },
- "NAP_M_grille": {
-  "asset": "/Game/Ville/Materiaux/MI_Nap_M_grille.MI_Nap_M_grille",
-  "maitre": "M_Vitrine",
-  "slot": "NAP_M_grille"
- },
  "NAP_M_img_affiche0": {
   "asset": "/Game/Ville/Materiaux/MI_Nap_M_img_affiche0.MI_Nap_M_img_affiche0",
   "maitre": "M_Surface",

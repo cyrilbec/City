@@ -1057,6 +1057,58 @@ def ancien_manifeste(out):
     return {}
 
 
+# ---------------------------------------------------------------- vantaux ouvrables
+# (hors de la partie « FBX » : la modifier changerait l'empreinte de tous les FBX, voir code_fbx)
+NOM_PORTES = "Portes"     # collection des vantaux ouvrables (blender/portes.py) : exportés à part (export_portes), jamais avec les maillages uniques
+
+def export_portes(sc, out, mat, a_blanc=False):
+    """Collection `Portes` (blender/portes.py) : un FBX par vantail dans son repère local (origine sur l'axe de la charnière, au bas du vantail),
+    `portes/manifest.json` : position fermée (m, repère de Blender, et cm / degrés d'Unreal), sens et angle d'ouverture, état par défaut,
+    poignées (repère local), empreinte. Un FBX n'est réécrit que si son empreinte change. Rien si la collection n'existe pas (pas d'intérieur)."""
+    C = bpy.data.collections
+    dos = out / "portes"
+    vieux = ancien_manifeste(dos).get("vantaux", {})
+    obs = sorted((o for o in C[NOM_PORTES].all_objects if o.type == "MESH"), key=lambda o: o.name) if NOM_PORTES in C else []
+    if not obs:
+        if (dos / "manifest.json").exists() and not a_blanc:
+            (dos / "manifest.json").write_text(json.dumps({"format": "cityforge-portes/1", "vantaux": {}}, indent=1), encoding="utf-8")
+        log("portes : aucun vantail ouvrable")
+        return
+    noms = Noms()
+    man, n_ecrits = {}, 0
+    for ob in obs:
+        safe = noms.sur(ob.name)
+        p = {k[len("vc_porte_"):]: (list(v) if hasattr(v, "__len__") and not isinstance(v, str) else v) for k, v in ob.items() if k.startswith("vc_porte_")}
+        x, y, z = p["charniere"]
+        info = infos_maillage(ob.data, mat)
+        fp = empreinte_mesh(ob.data)
+        sens, angle = int(p["sens"]), float(p["angle"])
+        lacet = math.degrees(p["lacet"])
+        info.update(safe=safe, fbx=f"portes/{safe}.fbx", empreinte=fp, batiment=p["batiment"], sens=sens, angle=angle, ouverte=bool(p["ouverte"]),
+                    largeur=p["largeur"], hauteur=p["hauteur"], epaisseur=p["epaisseur"], charniere_m=[round(x, 4), round(y, 4), round(z, 4)],
+                    lacet_deg=round(lacet, 4), poignee_m=[round(v, 4) for v in p["poignee"]], poignee_int_m=[round(v, 4) for v in p["poignee_int"]],
+                    unreal={"lieu_cm": [round(100 * x, 2), round(-100 * y, 2), round(100 * z, 2)], "lacet_ferme": round(-lacet, 3),
+                            "lacet_ouvert": round(-(lacet + sens * angle), 3)})
+        if vieux.get(ob.name, {}).get("empreinte") == fp and (out / info["fbx"]).exists():
+            pass
+        elif not a_blanc:
+            o2 = sc.copie(ob, safe, monde=False)
+            if o2 is None:                                    # (déjà en triangles) : copie à l'origine
+                o2 = bpy.data.objects.new(safe, ob.data.copy())
+                sc.tmp.objects.link(o2)
+            sc.fbx(o2, out / info["fbx"])
+            sc.jette(o2)
+            n_ecrits += 1
+        man[ob.name] = info
+    if not a_blanc:
+        dos.mkdir(parents=True, exist_ok=True)
+        (dos / "manifest.json").write_text(json.dumps({"format": "cityforge-portes/1", "unites": "m (Blender) ; unreal : cm, lacet en degrés (lacet_ue = -lacet)",
+                                                       "repere_vantail": "X : de la charnière vers le battant (fermé) ; Y : X tourné de +90 degrés ; Z haut ; "
+                                                                         "ouverture : rotation de sens x angle autour de Z (Blender)", "vantaux": man},
+                                                      ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"portes : {len(man)} vantaux, {n_ecrits} FBX écrits")
+
+
 # ---------------------------------------------------------------- principal
 
 def main():
@@ -1200,6 +1252,8 @@ def main():
             sc.jette(p2)
     log(nu, "FBX de maillages uniques écrits par ce processus ;", stat["meshes_ecrits"], "à écrire en tout,", stat["meshes_inchanges"], "inchangés")
     log("export :", stat)
+    if ecrit_tout and not a.manifeste_seul and not zone:
+        export_portes(sc, out, mat, a.a_blanc)
     if a.a_blanc:
         return
     if not ecrit_tout:                                    # partie k > 0 : les FBX seuls

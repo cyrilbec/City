@@ -180,9 +180,14 @@ def vitraux_lumineux(col):
             nt.links.new(em.outputs[0], out.inputs["Surface"])
 
 
+def disponible():
+    """Vrai si le modèle de l'intérieur est là (la nef sera meublée : le portail reçoit des vantaux ouvrables, blender/portes.py)."""
+    return SCRIPT.exists() and (DOSSIER / "plan_modelisation.json").exists()
+
+
 def build(F, parent, log=print):
     """F : repère de la nef (cathedral.cathedral) ; parent : collection où ranger l'intérieur."""
-    if not SCRIPT.exists() or not (DOSSIER / "plan_modelisation.json").exists():
+    if not disponible():
         log("intérieur de la cathédrale : references/cathedrale_st_louis absent, nef vide")
         return None
     bc = _charger()

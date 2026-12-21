@@ -42,6 +42,9 @@ static TAutoConsoleVariable<float> CVarDepart(TEXT("vc.interaction.depart"), 2.0
 static TAutoConsoleVariable<float> CVarRambarde(TEXT("vc.interaction.rambarde"), 46.f, TEXT("Accoudoir : distance du centre de la capsule à la lisse, cm."));
 static TAutoConsoleVariable<int32> CVarRobe(TEXT("vc.interaction.robe"), 1, TEXT("Assise : la robe (Chaos Cloth) touche l'environnement et l'assise (1) ou non (0)."));
 static TAutoConsoleVariable<float> CVarRayon(TEXT("vc.interaction.rayon"), 250.f, TEXT("Distance (cm) à laquelle un banc, une chaise ou une rambarde est proposé."));
+static TAutoConsoleVariable<float> CVarPorteRayon(TEXT("vc.porte.rayon"), 200.f, TEXT("Portes : distance (cm) du milieu de la baie à laquelle « F  Ouvrir la porte » est proposé."));
+static TAutoConsoleVariable<float> CVarPorteDuree(TEXT("vc.porte.duree"), 1.6f, TEXT("Portes : durée (s) de l'ouverture ou de la fermeture d'un vantail."));
+static TAutoConsoleVariable<int32> CVarPorteMain(TEXT("vc.porte.main"), 1, TEXT("Portes : Camille porte la main à la poignée (1) ou non (0)."));
 
 namespace
 {
@@ -616,6 +619,12 @@ void UVCInteractionSousSysteme::Action()
 	case EEtat::Libre:
 	{
 		if (EnConversation()) return;
+		ChargerPortes();
+		if (Baies.IsValidIndex(BaieProposee) && !Pts.IsValidIndex(Proposee))
+		{
+			Basculer(BaieProposee, true);
+			break;
+		}
 		FPlan P;
 		const int32 I = Proche(&P);
 		if (I != INDEX_NONE) Lancer(I, P);
@@ -649,6 +658,10 @@ FString UVCInteractionSousSysteme::TexteInvite() const
 	switch (Etat_)
 	{
 	case EEtat::Libre:
+		if (Baies.IsValidIndex(BaieProposee) && !Pts.IsValidIndex(Proposee))
+		{
+			return Baies[BaieProposee].Vise > 0.5f ? TEXT("F  Fermer la porte") : TEXT("F  Ouvrir la porte");
+		}
 		if (Pts.IsValidIndex(Proposee))
 		{
 			switch (Pts[Proposee].Genre)
@@ -684,13 +697,26 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 	UCharacterMovementComponent* Cm = C->GetCharacterMovement();
 	const bool bConv = EnConversation();
 
+	ChargerPortes();
+	if (Horloge >= ProchaineRecherche) TrouverVantaux();
+	TickPortes(Dt);
+	TickMain(Dt);
+
 	switch (Etat_)
 	{
 	case EEtat::Libre:
 		if (Horloge >= ProchainChoix)
 		{
 			ProchainChoix = Horloge + 0.25;
-			Proposee = (CVarInter.GetValueOnGameThread() != 0 && !bConv) ? Proche(&PlanPropose) : INDEX_NONE;
+			const bool bActif = CVarInter.GetValueOnGameThread() != 0 && !bConv;
+			Proposee = bActif ? Proche(&PlanPropose) : INDEX_NONE;
+			DistPoint = Pts.IsValidIndex(Proposee) ? FVector::Dist2D(Pts[Proposee].Pos, C->GetActorLocation()) : 0.f;
+			BaieProposee = bActif ? BaieProche(&DistBaie) : INDEX_NONE;
+			if (Baies.IsValidIndex(BaieProposee) && Pts.IsValidIndex(Proposee))
+			{
+				if (DistBaie <= DistPoint) Proposee = INDEX_NONE;          // la plus proche des deux
+				else BaieProposee = INDEX_NONE;
+			}
 		}
 		break;
 	case EEtat::Approche:
@@ -991,7 +1017,7 @@ void UVCInteractionSousSysteme::EcrireAbp()
 		PSource->SetObjectPropertyValue_InContainer(A, MeshInter.Get());
 	}
 	PAlpha->SetPropertyValue_InContainer(A, Lisse01(Alpha));
-	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, Lisse01(AccAlpha));
+	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, FMath::Max(Lisse01(AccAlpha), Lisse01(MainAlpha)));
 	auto V = [&](const TCHAR* N, const FVector& X)
 	{
 		if (FStructProperty* P = FindFProperty<FStructProperty>(K, N); P && P->Struct == TBaseStructure<FVector>::Get()) *P->ContainerPtrToValuePtr<FVector>(A) = X;
@@ -1056,6 +1082,13 @@ FString UVCInteractionSousSysteme::EtatJson() const
 		O->SetArrayField(TEXT("pos_cible"), Vec(Pts[Cible].Pos));
 	}
 	O->SetNumberField(TEXT("assis_recenses"), Assis.Num());
+	O->SetNumberField(TEXT("baie_proposee"), BaieProposee);
+	O->SetStringField(TEXT("baie_nom"), Baies.IsValidIndex(BaieProposee) ? Baies[BaieProposee].Nom : FString());
+	O->SetNumberField(TEXT("main_alpha"), Lisse01(MainAlpha));
+	O->SetNumberField(TEXT("main_t"), MainT);
+	O->SetNumberField(TEXT("main_ecart"), MainEcart);
+	O->SetBoolField(TEXT("main_droite"), bMainDroite);
+	O->SetArrayField(TEXT("main_cible"), Vec(MainCible));
 	TArray<TSharedPtr<FJsonValue>> H;
 	for (int32 I = FMath::Max(0, Historique.Num() - 12); I < Historique.Num(); ++I) H.Add(MakeShared<FJsonValueString>(Historique[I]));
 	O->SetArrayField(TEXT("historique"), H);
@@ -1115,4 +1148,332 @@ bool UVCInteractionSousSysteme::Viser(const UObject* Contexte, int32 Indice)
 	S->ChargerPoints();
 	const FPlan P = S->Planifier(Indice);
 	return S->Lancer(Indice, P);
+}
+
+// ------------------------------------------------------------------ portes
+
+void UVCInteractionSousSysteme::ChargerPortes()
+{
+	if (bPortesLues) return;
+	bPortesLues = true;
+	const FString F = FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("portes.json"));
+	FString Texte;
+	if (!FFileHelper::LoadFileToString(Texte, *F))
+	{
+		UE_LOG(LogVCInteraction, Log, TEXT("pas de %s : aucune porte ouvrable (unreal/scripts/portes.py)"), *F);
+		return;
+	}
+	TSharedPtr<FJsonObject> O;
+	const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
+	if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Texte), O) || !O.IsValid() || !O->TryGetArrayField(TEXT("vantaux"), L)) return;
+	auto V3 = [](const TSharedPtr<FJsonObject>& P, const TCHAR* N)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* A = nullptr;
+		return (P->TryGetArrayField(N, A) && A->Num() >= 3) ? FVector((*A)[0]->AsNumber(), (*A)[1]->AsNumber(), (*A)[2]->AsNumber()) : FVector::ZeroVector;
+	};
+	for (const TSharedPtr<FJsonValue>& J : *L)
+	{
+		const TSharedPtr<FJsonObject>& P = J->AsObject();
+		if (!P.IsValid()) continue;
+		FVantail V;
+		V.Nom = P->GetStringField(TEXT("nom"));
+		V.Acteur = P->GetStringField(TEXT("acteur"));
+		V.Charniere = V3(P, TEXT("charniere"));
+		V.LacetFerme = (float)P->GetNumberField(TEXT("lacet_ferme"));
+		V.LacetOuvert = (float)P->GetNumberField(TEXT("lacet_ouvert"));
+		V.Largeur = (float)P->GetNumberField(TEXT("largeur"));
+		V.Epaisseur = (float)P->GetNumberField(TEXT("epaisseur"));
+		V.Poignee = V3(P, TEXT("poignee"));
+		V.PoigneeInt = V3(P, TEXT("poignee_int"));
+		// côté extérieur en Y local de l'acteur : celui de la poignée extérieure
+		V.Sens = (V.Poignee.Y - V.PoigneeInt.Y) >= 0.f ? 1 : -1;
+		V.P = P->GetBoolField(TEXT("ouverte")) ? 1.f : 0.f;
+		int32 Sep = INDEX_NONE;
+		const FString Baie = V.Nom.FindLastChar(TEXT('_'), Sep) ? V.Nom.Left(Sep) : V.Nom;
+		int32 B = Baies.IndexOfByPredicate([&](const FBaie& X) { return X.Nom == Baie; });
+		if (B == INDEX_NONE)
+		{
+			B = Baies.AddDefaulted();
+			Baies[B].Nom = Baie;
+			Baies[B].Vise = V.P;
+		}
+		Baies[B].V.Add(Vantaux.Add(V));
+	}
+	for (FBaie& B : Baies)
+	{
+		FVector S = FVector::ZeroVector;
+		for (int32 I : B.V)
+		{
+			const FVantail& V = Vantaux[I];
+			S += V.Charniere + FRotator(0.f, V.LacetFerme, 0.f).Vector() * (V.Largeur * 0.5f);
+		}
+		B.Centre = S / FMath::Max(1, B.V.Num());
+	}
+	UE_LOG(LogVCInteraction, Log, TEXT("%d vantaux ouvrables lus, %d baies"), Vantaux.Num(), Baies.Num());
+}
+
+void UVCInteractionSousSysteme::TrouverVantaux()
+{
+	ProchaineRecherche = Horloge + 1.0;
+	bool bManque = false;
+	for (const FVantail& V : Vantaux) bManque |= !V.A.IsValid();
+	if (!bManque) return;
+	static const FName TAG(TEXT("VC_porte"));
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	{
+		AActor* A = *It;
+		if (!A->ActorHasTag(TAG)) continue;
+		for (const FName& T : A->Tags)
+		{
+			FString S = T.ToString();
+			if (!S.RemoveFromStart(TEXT("vc_porte="))) continue;
+			for (FVantail& V : Vantaux)
+			{
+				if (V.Nom != S || V.A.Get() == A) continue;
+				V.A = A;
+				if (USceneComponent* R = A->GetRootComponent(); R && R->Mobility != EComponentMobility::Movable) R->SetMobility(EComponentMobility::Movable);
+				const FTransform X = TransformVantail(V, V.P);
+				A->SetActorLocationAndRotation(X.GetLocation(), X.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+			}
+		}
+	}
+}
+
+FTransform UVCInteractionSousSysteme::TransformVantail(const FVantail& V, float P) const
+{
+	const float L = FMath::Lerp(V.LacetFerme, V.LacetOuvert, Lisse01(P));
+	return FTransform(FRotator(0.f, L, 0.f), V.Charniere);
+}
+
+bool UVCInteractionSousSysteme::HeurteCamille(const FVantail& V, float P) const
+{
+	if (!Perso.IsValid()) return false;
+	const FVector C = Perso->GetActorLocation();
+	if (C.Z < V.Charniere.Z - 50.f || C.Z > V.Charniere.Z + 300.f) return false;
+	const FTransform X = TransformVantail(V, P);
+	// le vantail : segment de la charnière au battant, décalé du côté de son épaisseur (vers l'extérieur fermé, +Sens en Y local)
+	const FVector Dx = X.GetUnitAxis(EAxis::X), Dy = X.GetUnitAxis(EAxis::Y) * (float)V.Sens;
+	const FVector A = V.Charniere + Dy * (V.Epaisseur * 0.5f);
+	const FVector B = A + Dx * V.Largeur;
+	const FVector Q = FMath::ClosestPointOnSegment(FVector(C.X, C.Y, A.Z), A, B);
+	const float R = Perso->GetCapsuleComponent() ? Perso->GetCapsuleComponent()->GetScaledCapsuleRadius() : 34.f;
+	return FVector::Dist2D(Q, C) < R + V.Epaisseur * 0.5f + 7.f;
+}
+
+int32 UVCInteractionSousSysteme::BaieProche(float* Dist) const
+{
+	if (!Perso.IsValid()) return INDEX_NONE;
+	const FVector C = Perso->GetActorLocation();
+	const FVector Av = Perso->GetActorForwardVector();
+	const float Rayon = CVarPorteRayon.GetValueOnGameThread();
+	int32 Meilleur = INDEX_NONE;
+	float MeilleurD = TNumericLimits<float>::Max();
+	for (int32 I = 0; I < Baies.Num(); ++I)
+	{
+		const FBaie& B = Baies[I];
+		bool bVu = false;
+		for (int32 J : B.V) bVu |= Vantaux[J].A.IsValid();
+		if (!bVu) continue;
+		const float D = FVector::Dist2D(B.Centre, C);
+		if (D > Rayon || FMath::Abs(B.Centre.Z - (C.Z - 90.f)) > 150.f) continue;
+		const float Cos = FVector::DotProduct((B.Centre - C).GetSafeNormal2D(), Av);
+		if (D > 90.f && Cos < -0.3f) continue;                                // derrière elle
+		const float Note = D * (2.f - Cos);                                    // de deux baies voisines, celle qu'elle regarde
+		if (Note >= MeilleurD) continue;
+		Meilleur = I;
+		MeilleurD = Note;
+	}
+	if (Dist) *Dist = Meilleur == INDEX_NONE ? 0.f : FVector::Dist2D(Baies[Meilleur].Centre, C);
+	return Meilleur;
+}
+
+void UVCInteractionSousSysteme::Basculer(int32 Ib, bool bAvecCamille)
+{
+	if (!Baies.IsValidIndex(Ib)) return;
+	FBaie& B = Baies[Ib];
+	B.Vise = B.Vise > 0.5f ? 0.f : 1.f;
+	B.Delai = 0.0;
+	DernierMot = FString::Printf(TEXT("porte %s : %s"), *B.Nom, B.Vise > 0.5f ? TEXT("ouverture") : TEXT("fermeture"));
+	Historique.Add(DernierMot);
+	UE_LOG(LogVCInteraction, Log, TEXT("%s"), *DernierMot);
+	if (!bAvecCamille || !Perso.IsValid() || !Corps.IsValid() || CVarPorteMain.GetValueOnGameThread() == 0) return;
+	// main vers la poignée la plus proche, de son côté de la porte
+	const FVector C = Perso->GetActorLocation();
+	float Meilleur = 125.f;
+	MainVantail = INDEX_NONE;
+	for (int32 J : B.V)
+	{
+		const FVantail& V = Vantaux[J];
+		const FTransform X = TransformVantail(V, V.P);
+		const bool bExt = X.InverseTransformPosition(C).Y * (float)V.Sens > 0.f;
+		const FVector H = X.TransformPosition(bExt ? V.Poignee : V.PoigneeInt);
+		const float D = FVector::Dist2D(H, C);
+		if (D < Meilleur)
+		{
+			Meilleur = D;
+			MainVantail = J;
+			bMainExt = bExt;
+			bMainDroite = FVector::DotProduct(H - C, Perso->GetActorRightVector()) >= 0.f;
+		}
+	}
+	if (MainVantail != INDEX_NONE)
+	{
+		MainT = 0.f;
+		MainEcart = 1e4f;
+		B.Delai = 0.35;          // la porte bouge une fois la main sur la poignée
+	}
+}
+
+void UVCInteractionSousSysteme::TickPortes(float Dt)
+{
+	const float Vit = 1.f / FMath::Max(0.2f, CVarPorteDuree.GetValueOnGameThread());
+	for (FBaie& B : Baies)
+	{
+		if (B.Delai > 0.0) { B.Delai -= Dt; continue; }
+		for (int32 J : B.V)
+		{
+			FVantail& V = Vantaux[J];
+			if (FMath::IsNearlyEqual(V.P, B.Vise)) { V.bBloque = false; continue; }
+			const float N = FMath::FInterpConstantTo(V.P, B.Vise, Dt, Vit);
+			V.bBloque = HeurteCamille(V, N) && !HeurteCamille(V, V.P);
+			if (V.bBloque) continue;                  // attend qu'elle se pousse
+			V.P = N;
+			if (AActor* A = V.A.Get())
+			{
+				const FTransform X = TransformVantail(V, V.P);
+				A->SetActorLocationAndRotation(X.GetLocation(), X.GetRotation(), false, nullptr, ETeleportType::None);
+			}
+		}
+	}
+}
+
+void UVCInteractionSousSysteme::TickMain(float Dt)
+{
+	USkeletalMeshComponent* B = Corps.Get();
+	const bool bLibre = Etat_ == EEtat::Libre || (Etat_ == EEtat::Retour && AccAlpha <= 0.f);
+	if (MainT >= 0.f && (!bLibre || !Vantaux.IsValidIndex(MainVantail) || !B)) MainT = -1.f;
+	float Vise = 0.f;
+	if (MainT >= 0.f)
+	{
+		MainT += Dt;
+		Vise = MainT < 0.85f ? 0.9f : 0.f;     // monte en ~0,3 s, tenue, puis redescend
+		if (MainT > 1.6f) MainT = -1.f;
+	}
+	MainAlpha = FMath::FInterpConstantTo(MainAlpha, Vise, Dt, 1.f / 0.32f);
+	if (MainAlpha <= 0.f || !B || !bLibre || !Vantaux.IsValidIndex(MainVantail)) return;
+	const FVantail& V = Vantaux[MainVantail];
+	MainCible = TransformVantail(V, V.P).TransformPosition(bMainExt ? V.Poignee : V.PoigneeInt);
+	auto Local = [&](const TCHAR* Os)
+	{
+		const int32 I = B->GetBoneIndex(Os);
+		if (I == INDEX_NONE || !B->GetSkinnedAsset()) return FRotator::ZeroRotator;
+		const int32 Ip = B->GetSkinnedAsset()->GetRefSkeleton().GetParentIndex(I);
+		if (Ip == INDEX_NONE) return FRotator::ZeroRotator;
+		return (B->GetBoneTransform(I).GetRelativeTransform(B->GetBoneTransform(Ip))).Rotator();
+	};
+	const FVector Z(0, 0, 1);
+	const FVector Dr = Perso.IsValid() ? Perso->GetActorRightVector() : FVector(0, 1, 0);
+	// bras qui va vers la poignée : main sur la cible, coude vers le bas et vers l'extérieur ; l'autre : laissé où l'animation le met
+	const FVector MainG = B->GetBoneLocation(TEXT("hand_l")), MainD = B->GetBoneLocation(TEXT("hand_r"));
+	const FVector CoudeG = B->GetBoneLocation(TEXT("lowerarm_l")), CoudeD = B->GetBoneLocation(TEXT("lowerarm_r"));
+	if (bMainDroite)
+	{
+		AccMainD = MainCible;
+		AccCoudeD = B->GetBoneLocation(TEXT("upperarm_r")) - Z * 30.f + Dr * 25.f;
+		AccMainG = MainG;
+		AccCoudeG = CoudeG;
+		MainEcart = FMath::Min(MainEcart, FVector::Dist(MainD, MainCible));
+	}
+	else
+	{
+		AccMainG = MainCible;
+		AccCoudeG = B->GetBoneLocation(TEXT("upperarm_l")) - Z * 30.f - Dr * 25.f;
+		AccMainD = MainD;
+		AccCoudeD = CoudeD;
+		MainEcart = FMath::Min(MainEcart, FVector::Dist(MainG, MainCible));
+	}
+	PoignetG = Local(TEXT("hand_l"));
+	PoignetD = Local(TEXT("hand_r"));
+	AccBuste1 = FQuat::Identity;
+	AccBuste2 = FQuat::Identity;
+}
+
+FString UVCInteractionSousSysteme::Portes(const UObject* Contexte)
+{
+	UVCInteractionSousSysteme* S = SousSysteme(Contexte);
+	if (!S) return TEXT("[]");
+	S->ChargerPortes();
+	S->TrouverVantaux();
+	TArray<TSharedPtr<FJsonValue>> L;
+	for (int32 Ib = 0; Ib < S->Baies.Num(); ++Ib)
+	{
+		const FBaie& B = S->Baies[Ib];
+		TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
+		O->SetNumberField(TEXT("i"), Ib);
+		O->SetStringField(TEXT("baie"), B.Nom);
+		O->SetNumberField(TEXT("vise"), B.Vise);
+		O->SetArrayField(TEXT("centre"), Vec(B.Centre));
+		TArray<TSharedPtr<FJsonValue>> Vs;
+		for (int32 J : B.V)
+		{
+			const FVantail& V = S->Vantaux[J];
+			TSharedRef<FJsonObject> X = MakeShared<FJsonObject>();
+			X->SetStringField(TEXT("nom"), V.Nom);
+			X->SetBoolField(TEXT("trouve"), V.A.IsValid());
+			X->SetNumberField(TEXT("p"), V.P);
+			X->SetBoolField(TEXT("bloque"), V.bBloque);
+			X->SetNumberField(TEXT("lacet_ferme"), V.LacetFerme);
+			X->SetNumberField(TEXT("lacet_ouvert"), V.LacetOuvert);
+			X->SetArrayField(TEXT("charniere"), Vec(V.Charniere));
+			X->SetNumberField(TEXT("largeur"), V.Largeur);
+			if (const AActor* A = V.A.Get())
+			{
+				X->SetNumberField(TEXT("lacet"), A->GetActorRotation().Yaw);
+				X->SetArrayField(TEXT("lieu"), Vec(A->GetActorLocation()));
+				const FTransform T = A->GetActorTransform();
+				X->SetArrayField(TEXT("battant"), Vec(T.TransformPosition(FVector(V.Largeur, 0, 100))));
+				X->SetArrayField(TEXT("poignee_ext"), Vec(T.TransformPosition(V.Poignee)));
+				X->SetArrayField(TEXT("poignee_int"), Vec(T.TransformPosition(V.PoigneeInt)));
+			}
+			Vs.Add(MakeShared<FJsonValueObject>(X));
+		}
+		O->SetArrayField(TEXT("vantaux"), Vs);
+		L.Add(MakeShared<FJsonValueObject>(O));
+	}
+	FString Sortie;
+	TSharedRef<TJsonWriter<>> Wr = TJsonWriterFactory<>::Create(&Sortie);
+	FJsonSerializer::Serialize(L, Wr);
+	return Sortie;
+}
+
+bool UVCInteractionSousSysteme::Porte(const UObject* Contexte, const FString& Nom, bool bOuvrir, bool bImmediat)
+{
+	UVCInteractionSousSysteme* S = SousSysteme(Contexte);
+	if (!S) return false;
+	S->ChargerPortes();
+	S->TrouverVantaux();
+	for (int32 Ib = 0; Ib < S->Baies.Num(); ++Ib)
+	{
+		FBaie& B = S->Baies[Ib];
+		bool bMoi = B.Nom == Nom;
+		for (int32 J : B.V) bMoi |= S->Vantaux[J].Nom == Nom;
+		if (!bMoi) continue;
+		B.Vise = bOuvrir ? 1.f : 0.f;
+		B.Delai = 0.0;
+		if (bImmediat)
+		{
+			for (int32 J : B.V)
+			{
+				FVantail& V = S->Vantaux[J];
+				V.P = B.Vise;
+				if (AActor* A = V.A.Get())
+				{
+					const FTransform X = S->TransformVantail(V, V.P);
+					A->SetActorLocationAndRotation(X.GetLocation(), X.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+				}
+			}
+		}
+		return true;
+	}
+	return false;
 }

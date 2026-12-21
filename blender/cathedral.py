@@ -5,6 +5,7 @@ perspective, puis calées sur la hauteur publiée de la flèche (40 m, hors croi
 """
 import math
 
+import portes
 from details import (SLATE, TAU, TRIM, WALL, arch_trim, arched_window, band, column, disc, entablature, octagon, portal)
 
 M = "stucco_clean"
@@ -141,13 +142,16 @@ def spire(b, F, s, d, r, z0, z1, n=8, edge=True, marks=()):
             b.tube([F.p(s + (r1 + .02) * math.cos(a), d + (r1 + .02) * math.sin(a), zk), F.p(s + r2 * math.cos(a), d + r2 * math.sin(a), z1)], .035, "slate", "#4a3d40")
 
 
-def centre(b, F):
-    """Avant-corps : trois ordres superposés, horloge et fronton."""
+def centre(b, F, mobiles=None):
+    """Avant-corps : trois ordres superposés, horloge et fronton. mobiles : collection parente des vantaux ouvrables du portail (intérieur
+    modélisé, blender/portes.py) ; None : vantaux rabattus fixes."""
     H = 6.7
     L1, L2, L3, TOP = 7.6, 14.5, 19.7, 20.9
     # -- murs percés
     b.arch_wall(F, -3.7, 3.7, 0, L1, [(0, 3.2, 0, 3.95)], M, WALL, .5)
-    portal(b, F, 0, 3.2, 3.95, .2, ouvert=True)          # porte principale ouverte : on entre dans la nef
+    portal(b, F, 0, 3.2, 3.95, .2, ouvert=True, vantaux=mobiles is None)          # porte principale ouverte : on entre dans la nef
+    if mobiles is not None:
+        portes.cathedrale(F, mobiles)
     b.arch_wall(F, -3.7, 3.7, L1, L2, [(0, 3.1, 8.45, 11.3)], M, WALL, .3)
     b.arch_fill(F, 0, 3.1, 8.45, 11.3, .3, M, WALL)
     arch_trim(b, F, 0, 3.1, 8.45, 11.3, 0)
@@ -495,7 +499,7 @@ def entree(b, F):
     b.arch_wall(G, -AVANT + .01, AVANT - .01, .5, L3_PLAT - .05, [(0, 3.2, .5, 3.95)], M, WALL, 0.)
 
 
-def cathedral(b, F0, depth, inst):
+def cathedral(b, F0, depth, inst, mobiles=None):
     F = F0.at(0, 4.0, .16)
     b.box(F, -10.6, 10.6, -3.1, 1, 0, .15, "flagstone")
     for s in (-1, 1):
@@ -512,7 +516,7 @@ def cathedral(b, F0, depth, inst):
     inst.add("flag_us", F.p(-1.75, -.1, 4.5), F.angle)
     inst.add("flag_vat", F.p(1.75, -.1, 4.5), F.angle)
     F = F.at(0, 0, .15)
-    centre(b, F)
+    centre(b, F, mobiles)
     for s in (-1, 1):
         side_bay(b, F, s)
         corner_tower(b, F, s)

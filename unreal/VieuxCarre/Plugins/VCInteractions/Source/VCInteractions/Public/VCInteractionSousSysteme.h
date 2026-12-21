@@ -11,6 +11,11 @@
 //  - rambarde : Camille se place face à la lisse, se penche, pose les coudes dessus (TwoBoneIK des bras dans ABP_Camille, cibles écrites
 //    ici à chaque image, buste penché jusqu'à ce que le haut du bras atteigne le coude).
 // F de nouveau, ou une touche de marche, la relève (ou la redresse). Pendant une conversation (greffon VCDialogue) elle se relève.
+//  - porte (bâtiments qui ont un intérieur : portail de la cathédrale, porte d'angle et portes-fenêtres du Napoléon ; `Data/portes.json`,
+//    écrit par unreal/scripts/portes.py) : près d'une baie, « F  Ouvrir la porte » ou « F  Fermer la porte » ; les deux vantaux tournent
+//    sur leur charnière (acteurs mobiles, collision en boîte qui suit), vers l'intérieur, en douceur ; Camille porte la main à la poignée
+//    de son côté (TwoBoneIK des bras d'ABP_Camille, ceux de l'accoudoir, l'autre bras gardé à sa place). Un vantail s'arrête s'il allait
+//    heurter Camille.
 // La touche E reste au dialogue : F ne parle jamais, E ne fait jamais asseoir.
 #pragma once
 
@@ -78,6 +83,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
 	static bool Viser(const UObject* Contexte, int32 Indice);
 
+	/** Portes (JSON) : baies, vantaux, ouverture (0 fermé, 1 ouvert), visée, acteur trouvé, lacet actuel, blocage par Camille. */
+	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
+	static FString Portes(const UObject* Contexte);
+
+	/** Ouvre (vrai) ou ferme une baie (nom de baie ou de vantail) sans Camille ; Immediat : sans animation. Faux si elle est inconnue. */
+	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
+	static bool Porte(const UObject* Contexte, const FString& Nom, bool bOuvrir, bool bImmediat);
+
 private:
 	enum class EEtat : uint8 { Libre, Approche, Entree, Assise, Sortie, Retour, AccApproche, AccTourne, AccEntree, Accoudee, AccSortie };
 	enum class EGenre : uint8 { Banc, Chaise, Rambarde };
@@ -119,6 +132,49 @@ private:
 	void RobeEnvironnement(bool bOui);
 	FString TexteInvite() const;
 	FString EtatJson() const;
+
+	// portes
+	struct FVantail
+	{
+		FString Nom, Acteur;
+		FVector Charniere = FVector::ZeroVector;   // cm
+		float LacetFerme = 0.f, LacetOuvert = 0.f;  // degrés
+		float Largeur = 0.f, Epaisseur = 0.f;
+		int32 Sens = 1;                             // côté extérieur : +Sens en Y local de l'acteur
+		FVector Poignee = FVector::ZeroVector, PoigneeInt = FVector::ZeroVector;   // repère local de l'acteur, cm
+		TWeakObjectPtr<AActor> A;
+		float P = 0.f;                              // ouverture 0..1
+		bool bBloque = false;
+	};
+	struct FBaie
+	{
+		FString Nom;
+		TArray<int32> V;
+		float Vise = 0.f;                           // ouverture visée
+		FVector Centre = FVector::ZeroVector;       // milieu de la baie fermée, au sol
+		double Delai = 0.0;                         // attente avant de bouger (main vers la poignée)
+	};
+	void ChargerPortes();
+	void TrouverVantaux();
+	int32 BaieProche(float* Dist) const;
+	void Basculer(int32 B, bool bAvecCamille);
+	void TickPortes(float Dt);
+	FTransform TransformVantail(const FVantail& V, float P) const;
+	bool HeurteCamille(const FVantail& V, float P) const;
+	void TickMain(float Dt);
+	TArray<FVantail> Vantaux;
+	TArray<FBaie> Baies;
+	bool bPortesLues = false;
+	double ProchaineRecherche = 0.0;
+	int32 BaieProposee = INDEX_NONE;
+	float DistBaie = 0.f, DistPoint = 0.f;
+	// main vers la poignée
+	int32 MainVantail = INDEX_NONE;
+	bool bMainExt = true, bMainDroite = true;
+	float MainT = -1.f;                         // < 0 : pas de geste
+	float MainAlpha = 0.f;
+	FVector MainCible = FVector::ZeroVector;
+	float MainEcart = 0.f;                      // distance main - poignée au plus près (cm), mesure
 
 	TArray<FPoint> Pts;
 	bool bPtsLus = false;

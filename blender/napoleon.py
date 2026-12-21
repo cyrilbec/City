@@ -17,6 +17,7 @@ import random
 
 import modules
 import napoleon_int
+import portes
 import salissures
 from details import octagon
 from meshbuf import ID, Frame, MeshBuf, shade
@@ -501,7 +502,8 @@ class Napoleon:
         self.marquise()
         self.yard()
         if self.ouvert and coll is not None:
-            napoleon_int.build(self.C, self.lm, coll)
+            if napoleon_int.build(self.C, self.lm, coll) is not None:
+                portes.napoleon(self.C, NOTCH, napoleon_int.plan(), coll)        # vantaux ouvrables (touche F dans Unreal)
 
 
 def build(b, F, lm, inst, coll, bd):

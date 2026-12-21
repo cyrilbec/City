@@ -4,7 +4,8 @@
     VC_ETAPES=interieur_nap  ou  UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/interieur_nap.py -nullrhi -unattended
 Entrée : out/vieux_carre/unreal_interieur_napoleon/ (blender/export_unreal.py ... --interieur-napoleon-seul : cinq FBX réunis, lampes, images, matériaux).
 Sous-étapes VC_NAP=materiaux,meshes,placer (défaut : les trois) ; VC_FORCE=1 réimporte les maillages et refait les textures ; VC_NAP_FORCE=napoleon_decor,...
-réimporte seulement ces maillages.
+réimporte seulement ces maillages. Un maillage dont le FBX a changé (empreinte du fichier, étiquette `vc_empreinte` de l'asset) est réimporté seul ; avant le
+21/12, seuls les maillages absents l'étaient (les vantaux et le grillage retirés de la structure restaient dans Unreal).
 Réglages : VC_NAPOLEON (dossier d'export), VC_LUM_NAP (candelas par watt de Blender, divisés par 4 pi^2), VC_EXPO_NAP (exposition du bar), VC_TEMP_NAP (balance des blancs).
 
 Ce que ça fait (calqué sur interieur.py, l'intérieur de la cathédrale, dont il reprend les fonctions d'import) :
@@ -16,6 +17,7 @@ Ce que ça fait (calqué sur interieur.py, l'intérieur de la cathédrale, dont 
     les lampes du plan (dossier `NapInterieur/Lumieres`), un volume de post-traitement `PP_InterieurNap` borné sur le bar (exposition manuelle plus haute que dehors,
     balance des blancs plus chaude ; son nom commence par `PP_Interieur` : ciel.bascule n'y touche pas).
 """
+import hashlib
 import json
 import math
 import os
@@ -151,7 +153,11 @@ def etape_meshes(man):
     EAL.make_directory(f"{DOSSIER}/Meshes")
     for nom, info in man["meshes"].items():
         chemin = f"{DOSSIER}/Meshes/SM_{info['safe']}"
-        if FORCE or nom in MESHES_FORCE or not EAL.does_asset_exist(chemin):
+        fp = hashlib.blake2b((EXPORT / info["fbx"]).read_bytes(), digest_size=12).hexdigest()
+        change = EAL.does_asset_exist(chemin) and EAL.get_metadata_tag(unreal.load_asset(chemin), "vc_empreinte") != fp
+        if change:
+            log("  FBX changé :", nom)
+        if FORCE or change or nom in MESHES_FORCE or not EAL.does_asset_exist(chemin):
             if nom in MESHES_FORCE and EAL.does_asset_exist(chemin):
                 log("  suppression de l'ancien", nom, EAL.delete_asset(chemin))
             if EAL.does_asset_exist(chemin) and INT.import_fbx_propre(chemin):          # réimport en place : options mémorisées remises à FBX / Replace (V12)
@@ -180,6 +186,7 @@ def etape_meshes(man):
                 mesh.set_material(i, mi)
             else:
                 manque.append(slot)
+        EAL.set_metadata_tag(mesh, "vc_empreinte", fp)
         EAL.save_loaded_asset(mesh)
         log(nom, ":", len(mesh.get_editor_property("static_materials")), "emplacements ; sans matériau connu :", manque)
         unreal.SystemLibrary.collect_garbage()

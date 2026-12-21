@@ -90,7 +90,7 @@ def cabildo(b, F0, s0, s1, depth, inst, col):
 def cathedral_group(b, F, lm, inst, coll):
     w = lm["width"] / 2
     b.flat(F, -w, w, 0, lm["depth"], .175, "flagstone")
-    interieur.build(cathedral(b, F, lm["depth"], inst), coll)      # intérieur d'après references/cathedrale_st_louis
+    interieur.build(cathedral(b, F, lm["depth"], inst, coll if interieur.disponible() else None), coll)      # intérieur d'après references/cathedrale_st_louis ; vantaux ouvrables s'il existe
     cabildo(b, F, -w + 1, -19.2, 26, inst, "#cdb78f")      # Cabildo, côté St. Peter
     cabildo(b, F, 19.2, w - 1, 26, inst, "#d3bf98")        # Presbytère, côté St. Ann
     for s in (-1, 1):
