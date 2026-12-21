@@ -29,6 +29,9 @@ from pathlib import Path
 
 import unreal
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import obstacles                                     # objets solides vus d'en haut : vérification et correction des trajets (M4), Python pur
+
 ENV = os.environ
 T0 = time.time()
 PROJET = Path(unreal.Paths.project_dir())
@@ -46,6 +49,8 @@ VOITURES = float(ENV.get("VC_VOITURES") or 0.5)
 FIGURANTS = float(ENV.get("VC_FIGURANTS") or 1.0)
 GRAINE = int(ENV.get("VC_GRAINE") or 7)
 EXPORT_INST = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal") / "instances.bin"
+M4 = ENV.get("VC_M4") != "0"                   # trajets vérifiés et corrigés contre les objets solides (obstacles.py) ; 0 : ancien placement (mesure « avant »)
+M4_GARDE = M4 and ENV.get("VC_M4_GARDE") != "0"  # un seul trajet ou figurant qui touche un objet après correction : l'étape échoue, rien n'est enregistré
 P = "/Game/Passants"            # personnages, animations, textures, matériaux
 F = "/Game/Foule"               # Blueprints des agents
 JEU = "/Game/Ville"
@@ -1708,8 +1713,9 @@ def pose_spline(actor, pts_ue, ferme=True, scales=None):
     sp.set_spline_points(pts_ue, unreal.SplineCoordinateSpace.WORLD, False)
     for i in range(len(pts_ue)):
         sp.set_spline_point_type(i, unreal.SplinePointType.LINEAR, False)
-    for i, sc in (scales or {}).items():
-        sp.set_scale_at_spline_point(i, unreal.Vector(sc, 1.0, 1.0), False)
+    for i, sc in (scales or {}).items():                 # X : zone d'arrêt (1) ; Y, Z : place libre à gauche et à droite, en m (évitement du jeu, M4)
+        sx, sy, sz = sc if isinstance(sc, tuple) else (sc, 1.0, 1.0)
+        sp.set_scale_at_spline_point(i, unreal.Vector(sx, sy, sz), False)
     sp.set_closed_loop(ferme, False)
     sp.update_spline()
     # sans ce drapeau, la spline héritée du Blueprint revient à ses deux points par défaut (200 cm) à la reconstruction de l'acteur
@@ -1979,6 +1985,16 @@ def supprime_ancien():
     return n
 
 
+class TrajetsFautifs(RuntimeError):
+    """Garde de l'étape placer (M4) : un trajet ou un figurant touche encore un objet solide après correction ; rien n'est enregistré."""
+
+
+PAS_SPLINE = 3.0                                 # m : longueur maximale d'un segment de la spline d'un marcheur (place libre latérale, M4)
+ASSIS_SUR = re.compile(r"^(chaise|bench)$")      # sièges : un figurant assis est dedans par définition
+TABLES = re.compile(r"^(gueridon|table_nappe)$")  # tables : un figurant assis à table a les genoux dessous
+LIGNE_LIBRE = 0.75                                     # m entre un figurant debout et la ligne d'un marcheur
+
+
 def etape_placer():
     rng = random.Random(GRAINE)
     vie = lit_json(VIE)
@@ -1995,6 +2011,50 @@ def etape_placer():
     cls_f = charge(f"{F}/BP_Figurant").generated_class()
     cls_v = charge(f"{F}/BP_Voiture").generated_class()
     net = Pietons(vie)
+    t_obs = time.time()
+    obs = obstacles.Obstacles(EXPORT_INST.parent, VIE.parent / "city.json")
+    log("objets solides (M4) :", len(obs.liste), "en", round(time.time() - t_obs, 1), "s")
+    m4 = {"trajets_verifies": 0, "trajets_fautifs_avant": 0, "corriges": 0, "en_file": 0, "raccourcis": 0, "retires": 0,
+          "figurants_verifies": 0, "figurants_fautifs_avant": 0, "figurants_deplaces": 0, "figurants_retires": 0, "figurants_sur_trajets": 0, "figurants_decales_trajets": 0, "figurants_retires_trajets": 0, "objets_touches_avant": {}}
+    m4_exemples = []                                     # trajets fautifs avant correction (pour le journal) : position, objet, ce qu'on en a fait
+    m4_routes = []                                       # (étiquette, ligne du membre, décalage) de chaque marcheur posé : garde finale
+    m4_figes = []                                        # (étiquette, x, y, z, dégagement, filtre) de chaque figurant posé
+
+    def permis(x, y):
+        """Le point est sur une voie du graphe piéton (trottoir, allée, passage...), corps compris (débord de 15 cm au plus)."""
+        pr = net.proche(x, y, 4.0)
+        return bool(pr) and pr[2] <= max(net.largeur(pr[0]) / 2 - 0.15, 0.5)
+
+    def verifie_trajet(route, places, demi, n, premier=True):
+        """Trajet d'une unité de marcheurs : vérifié contre les objets solides (chaque membre sur sa ligne), corrigé s'il en touche un
+        (écarts latéraux, au besoin en file). Rend (route, places, demi) ou None si la correction échoue."""
+        lignes = sorted({c for c, _ in places})
+        f0 = [f for c in lignes for f in obstacles.fautes(obs, route, cote=c)]
+        if premier:
+            m4["trajets_verifies"] += 1
+        if not f0:
+            return route, places, demi
+        if premier:
+            m4["trajets_fautifs_avant"] += 1
+            for f in f0:
+                m4["objets_touches_avant"][f[3].nom] = m4["objets_touches_avant"].get(f[3].nom, 0) + 1
+            m4_exemples.append({"x": round(f0[0][0], 2), "y": round(f0[0][1], 2), "objets": [f[3].decrit() for f in f0[:6]], "personnes": n})
+        if not M4:
+            return route, places, demi
+        for p_ in (permis, None):                        # d'abord en restant sur la voie, sinon contre les seuls objets
+            r2 = obstacles.corrige_sur(obs, route, obstacles.DEGAGEMENT, p_, lignes=lignes)
+            if r2 is not None and not route_interdite(r2):
+                return r2, places, demi
+            if demi > 0:                                 # côte à côte impossible : en file (sans tirage)
+                r2 = obstacles.corrige_sur(obs, route, obstacles.DEGAGEMENT, p_, lignes=[0.0])
+                if r2 is not None and not route_interdite(r2):
+                    m4["en_file"] += 1
+                    return r2, [(0.0, (n - 1 - i) * ECART_FILE) for i in range(n)], 0.0
+        if premier and obstacles.ECHEC:
+            mot, pt = obstacles.ECHEC
+            d_, ob_ = obs.plus_proche(pt[0], pt[1], pt[2])
+            m4_exemples[-1]["echec"] = {"motif": mot, "x": round(pt[0], 2), "y": round(pt[1], 2), "objet": ob_.nom if ob_ else None}
+        return None
     routes = []                                          # routes (m) des marcheurs : relevé des zones interdites en fin d'étape
     temoins = []                                         # un exemple de chaque cas (position en m, cap) : out/<ville>/unreal/foule_temoins.json, pour les vues d'essai
     groupes = {"seuls": 0, "deux": 0, "trois": 0, "en_file": 0, "arrets": 0}
@@ -2065,6 +2125,8 @@ def etape_placer():
         places, demi = disposition(n, larg, rng_g)
         if demi > 0:
             w = min(max(w, demi + 0.1), 0.5 * larg - demi - 0.1)
+        if M4:                                  # (M4) pas plus près du bord de la voie (façade, bordure) que le dégagement du corps (même tirage)
+            w = min(w, max(0.5 * larg - obstacles.DEGAGEMENT - 0.05 - demi, 0.1))
         route = route_aller_retour(pts, w)
         if not route or sum(math.dist(a[:2], b[:2]) for a, b in zip(route, route[1:])) < 30.0:
             return 0                                        # chemin trop court (impasse) : pas de passant
@@ -2073,10 +2135,37 @@ def etape_placer():
             return 0
         if demi > 0 and any(c and route_interdite(decale(route, c)) for c, _ in places):
             places, demi = disposition(n, 0.0, rng_g)          # trop près de la fontaine côte à côte : en file
+        # (M4) trajet vérifié contre les objets solides, corrigé, sinon raccourci (chemin du graphe coupé avant l'obstacle), sinon retiré
+        res = verifie_trajet(route, places, demi, n)
+        if res is not None and res[0] is not route:
+            m4["corriges"] += 1
+            m4_exemples[-1]["devenu"] = "corrigé" + (" (en file)" if res[2] == 0 and demi > 0 else "")
+        if res is None:
+            for k_ in range(len(pts) - 1, 1, -1):
+                r_ = route_aller_retour(pts[:k_], w)
+                if not r_ or sum(math.dist(a[:2], b[:2]) for a, b in zip(r_, r_[1:])) < 30.0:
+                    break
+                r_ = adoucit(r_)
+                if not route_interdite(r_):
+                    res = verifie_trajet(r_, places, demi, n, premier=False)
+                    if res is not None:
+                        m4["raccourcis"] += 1
+                        m4_exemples[-1]["devenu"] = f"raccourci ({len(pts) - k_} arêtes du graphe en moins)"
+                        break
+            if res is None:
+                m4["retires"] += 1
+                m4_exemples[-1]["devenu"] = "retiré"
+                return 0
+        route, places, demi = res
+        if M4:
+            route = obstacles.densifie(route, PAS_SPLINE)    # segments de 3 m au plus : la place libre latérale (échelle Y, Z de la spline) reste fine
         if nom:
             pts_p, echelles, nb_arrets = route, {i: 0.0 for i in range(len(route))}, 0
         else:
             pts_p, echelles, nb_arrets = insere_pauses(route, vitrines_pres(route), rng_g)
+        if M4:                                             # place libre à gauche (Y) et à droite (Z) de l'axe, en m, pour l'évitement du jeu (VCFoule)
+            mg = obstacles.marges(obs, pts_p, obstacles.DEGAGEMENT, permis, emax=1.2, lignes=sorted({c for c, _ in places}))
+            echelles = {i: (echelles.get(i, 0.0), round(g, 2), round(d, 2)) for i, (g, d) in enumerate(mg)}
         pts_ue = [ue_vec(*q) for q in pts_p]
         # vitesse du groupe : celle du plus lent ; chacun garde son pas (Cadence), avec un léger écart personnel quand il est seul
         def naturelle(q, sx, c):
@@ -2101,6 +2190,8 @@ def etape_placer():
             habille(a, q, f"{c}_{sup}" if sup else c, rg, sx)
             ident = graine(q, "marche", x, y)
             etiquette_dialogue(a, q, ident, "marche")
+            if M4:                                         # spline avec la place libre latérale (échelles Y, Z) : le greffon VCFoule peut écarter ce marcheur
+                a.set_editor_property("tags", list(a.get_editor_property("tags")) + [unreal.Name("vc_m4")])
             if n > 1:
                 gid = gid or ident
                 tg = list(a.get_editor_property("tags"))
@@ -2134,21 +2225,87 @@ def etape_placer():
             a.set_editor_property("Cote", cote * 100.0)
             a.set_editor_property("Avance", avance * 100.0)
             a.set_editor_property("Tete", tete)
-            a.set_editor_property("RayonSonde", 90.0 + demi * 100.0)
+            # (M4) le greffon VCFoule s'occupe du promeneur (il s'écarte, sinon ralentit et s'arrête) : l'arrêt du Blueprint, jugé sur la ligne et non sur le
+            # corps écarté, l'arrêterait à côté de lui ; rayon 0 = jamais
+            a.set_editor_property("RayonSonde", 0.0 if M4 else 90.0 + demi * 100.0)
             a.set_editor_property("TempsArret", arret)
             a.set_editor_property("EnMarche", True)
             routes.append(decale(route, cote) if cote else route)
+            m4_routes.append((a.get_actor_label(), route, cote))
             compte["marcheurs"] += 1
         groupes[{1: "seuls", 2: "deux", 3: "trois"}[n]] += 1
         groupes["en_file"] += int(n > 1 and demi == 0)
         groupes["arrets"] += nb_arrets
         return n
 
+    lignes_m4 = {}                                       # case de 2 m -> points des lignes des marcheurs déjà posés (M4)
+
+    def pres_ligne(x, y, rayon):
+        """Un point d'une ligne de marcheur (membre de groupe compris) à moins de `rayon` m : un figurant debout là le bloquerait."""
+        if not lignes_m4 and m4_routes:
+            for _lab, route_, cote_ in m4_routes:
+                for q in obstacles.echantillons(route_, 0.25, True, cote_):
+                    lignes_m4.setdefault((int(q[0] // 2.0), int(q[1] // 2.0)), []).append((q[0], q[1]))
+            lignes_m4[None] = []
+        cx, cy = int(x // 2.0), int(y // 2.0)
+        r2 = rayon * rayon
+        for i in (cx - 1, cx, cx + 1):
+            for j in (cy - 1, cy, cy + 1):
+                for qx, qy in lignes_m4.get((i, j), ()):
+                    if (qx - x) ** 2 + (qy - y) ** 2 < r2:
+                        return True
+        return False
+
     def fige(x, y, z, cap, p, sexe, clip, assis=False, nom="Fige", activite="attente", profil=None, ancre=None):
         """`ancre` : la place qui fait l'identité du passant (le spectacle pour son public), à défaut sa position."""
         if interdit(x, y):
             return None
+        # (M4) pas dans un objet : un assis n'est jugé ni sur son siège ni (à table) sur la table ; sinon on le décale (moins d'1 m), sinon on ne le pose pas
+        deg = 0.15 if assis else 0.30
+        filtre = (lambda ob: bool(ASSIS_SUR.match(ob.nom) or (activite == "table" and TABLES.match(ob.nom)))) if assis else None
+        m4["figurants_verifies"] += 1
+        d0, ob0 = obs.plus_proche(x, y, z, filtre)
+        if d0 < deg:
+            m4["figurants_fautifs_avant"] += 1
+            m4["objets_touches_avant"][ob0.nom] = m4["objets_touches_avant"].get(ob0.nom, 0) + 1
+            if M4:
+                place = None
+                for r_ in [0.1 * k for k in range(1, 11)]:
+                    for k in range(16):
+                        an = math.radians(cap + 22.5 * k)
+                        qx, qy = x + r_ * math.cos(an), y + r_ * math.sin(an)
+                        if obs.libre(qx, qy, z, deg + 0.03, filtre) and not interdit(qx, qy):
+                            place = (qx, qy)
+                            break
+                    if place:
+                        break
+                if place is None:
+                    m4["figurants_retires"] += 1
+                    m4_exemples.append({"figurant": nom, "x": round(x, 2), "y": round(y, 2), "objets": [ob0.decrit()], "devenu": "retiré"})
+                    return None
+                m4["figurants_deplaces"] += 1
+                m4_exemples.append({"figurant": nom, "x": round(x, 2), "y": round(y, 2), "objets": [ob0.decrit()], "devenu": f"décalé de {math.dist(place, (x, y)):.1f} m"})
+                x, y = place
+        # (M4) debout, pas sur la ligne d'un marcheur (corps + corps + jeu = 0,72 m, comme le greffon VCFoule) : il l'arrêterait pour de bon
+        if M4 and not assis and m4_routes and pres_ligne(x, y, LIGNE_LIBRE):
+            m4["figurants_sur_trajets"] += 1
+            place = None
+            for r_ in [0.1 * k for k in range(1, 26)]:            # jusqu'à 2,5 m
+                for k in range(16):
+                    an = math.radians(cap + 22.5 * k)
+                    qx, qy = x + r_ * math.cos(an), y + r_ * math.sin(an)
+                    if not pres_ligne(qx, qy, LIGNE_LIBRE) and obs.libre(qx, qy, z, deg + 0.03) and not interdit(qx, qy):
+                        place = (qx, qy)
+                        break
+                if place:
+                    break
+            if place is None:
+                m4["figurants_retires_trajets"] += 1
+                return None
+            m4["figurants_decales_trajets"] += 1
+            x, y = place
         a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{compte['debout'] + compte['assis']}", "Foule/Figes")
+        m4_figes.append((a.get_actor_label(), x, y, z, deg, filtre))
         habille(a, p, clip, rng, sexe)
         ax, ay = ancre or (x, y)
         etiquette_dialogue(a, p, graine(p, activite, ax, ay), activite, profil)
@@ -2343,6 +2500,32 @@ def etape_placer():
         if voiture(l0, rng.choice(CALECHES), 2.2, rng.uniform(1.0, 2.5), f"Caleche_{compte['caleches']}"):
             compte["caleches"] += 1
     log("voitures :", compte["voitures"], "; calèches :", compte["caleches"])
+    # (M4) garde finale : chaque marcheur posé (sur sa ligne) et chaque figurant, contre tous les objets solides
+    restants = []
+    for lab, route_, cote_ in m4_routes:
+        for x_, y_, d_, ob_ in obstacles.fautes(obs, route_, cote=cote_):
+            restants.append({"acteur": lab, "x": round(x_, 2), "y": round(y_, 2), "distance_m": round(d_, 2), **{k: v for k, v in ob_.decrit().items() if k not in ("x", "y")}})
+    for lab, x_, y_, z_, deg_, filtre_ in m4_figes:
+        d_, ob_ = obs.plus_proche(x_, y_, z_, filtre_)
+        if d_ < deg_:
+            restants.append({"acteur": lab, "x": round(x_, 2), "y": round(y_, 2), "distance_m": round(d_, 2), **{k: v for k, v in ob_.decrit().items() if k not in ("x", "y")}})
+    m4["restants"] = len(restants)
+    globals()["_M4_DERNIER"] = (obs, m4_routes, restants)        # (pour l'examen hors Unreal)
+    m4["marcheurs_poses"] = len(m4_routes)
+    m4["figurants_poses"] = len(m4_figes)
+    compte["m4"] = m4
+    (EXPORT_INST.parent / "captures").mkdir(exist_ok=True)
+    (EXPORT_INST.parent / "captures" / ("foule_obstacles.json" if M4 else "foule_obstacles_avant.json")).write_text(
+        json.dumps({"bilan": m4, "degagement_m": obstacles.DEGAGEMENT, "objets_solides": len(obs.liste), "restants": restants, "fautifs_avant": m4_exemples},
+                   ensure_ascii=False, indent=1), encoding="utf-8")
+    log("M4 : trajets et figurants contre les objets solides :", {k: v for k, v in m4.items() if k != "objets_touches_avant"})
+    log("M4 : objets touchés avant correction :", m4["objets_touches_avant"])
+    if restants and M4_GARDE:
+        for r_ in restants[:40]:
+            log("  FAUTIF", r_)
+        raise TrajetsFautifs(f"{len(restants)} passants touchent encore un objet solide après correction (voir captures/foule_obstacles.json) : niveau non enregistré")
+    if os.environ.get("VC_HORS_UNREAL") == "1":       # rejeu hors Unreal (tools/verif_trajets_obstacles.py) : rien à enregistrer
+        return compte
     les.save_current_level()
     releve = {"zones_interdites": INTERDITS, "marcheurs": len(routes), "points_releves": 0, "marge_min_m": {}, "points_dans_une_zone": 0}
     for i, (zx, zy, zr) in enumerate(INTERDITS):

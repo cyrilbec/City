@@ -167,7 +167,13 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     res["mouvement"] = h_octets(h_fichiers(SCRIPTS / "mouvement.py"))
     res["heros"] = h_octets(h_fichiers(SCRIPTS / "heros.py"))
     res["graphisme"] = h_octets(h_fichiers(SCRIPTS / "graphisme.py"))                              # touches, lampes et volume de nuit (Blueprints écrits par script)
-    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", ville / "vie.json", ville / "passants" / "passants.json"))
+    # (M4) foule.py vérifie et corrige les trajets contre les objets solides (obstacles.py) : copies des modules solides et bâtiments de city.json
+    sys.path.insert(0, str(SCRIPTS))
+    import obstacles
+    famille, avec = obstacles._famille_collisions()
+    solides = sorted(n for n in inst if famille(n) or avec.match(n))
+    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
+                            [(n, h_octets(np.ascontiguousarray(inst[n][:, :9]).tobytes())) for n in solides])
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
     res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py", export / "textures" / "abri" / "abri_vent.png"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
     res["collisions"] = h_octets(h_fichiers(SCRIPTS / "collisions.py"), res["foule"])          # collisions des modules solides et des Blueprints de la foule (refaites quand la foule l'est)
