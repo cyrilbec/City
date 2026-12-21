@@ -32,7 +32,7 @@ BPT = "BlueprintToolsets.BlueprintDslToolset"
 ABT = "AnimBlueprintToolset.AnimBlueprintDslToolset"
 L = unreal.BlueprintEditorLibrary
 EAL = unreal.EditorAssetLibrary
-VERSION = "4"
+VERSION = "6"
 
 # ------------------------------------------------------------------ réglages (cm, cm/s)
 V_LENT = float(ENV.get("VC_V_LENT") or 90)
@@ -43,6 +43,9 @@ ACCEL = float(ENV.get("VC_ACCEL") or 250)             # cm/s2 : 1,4 m/s en 0,6 s
 ACCEL_COURSE = float(ENV.get("VC_ACCEL_COURSE") or 210)
 FROTT_LENT, FROTT_VITE = 3.4, 1.5                     # frottement au sol (marche, course) : rayon de virage ~ vitesse / frottement
 ROT_LENT, ROT_VITE = 250.0, 120.0                     # degrés par seconde du corps (à l'arrêt, en course)
+ROT_SURPLACE = float(ENV.get("VC_ROT_SURPLACE") or 180)   # virage sur place (chantier M2) : degrés par seconde, capsule tenue immobile
+SURPLACE_COS, SURPLACE_FIN = 0.5, 0.8                # au départ de l'arrêt, plus de 60 degrés entre le corps et l'entrée : tourner sur place jusqu'à 37 degrés
+SURPLACE_COS_MIN = -0.5                              # au-delà de 120 degrés, pas de virage sur place : le départ avec reprise d'axe à 180 degrés du motion matching s'en charge
 STRIDE_MIN = 0.5                                     # échelle du pas à 0,9 m/s (la marche du mannequin fait des pas de 2,2 m à 3 m/s)
 RACE_ANIM = 300.0                                     # vitesse naturelle des animations de marche du mannequin (cm/s) ; la course est à 600
 
@@ -138,8 +141,8 @@ def normax(a):
 # ------------------------------------------------------------------ BP_Promeneur : variables, fonctions, événements
 VARS_BP = {
     "double": ["VCons", "VCible", "TInput", "AccMax", "ZPrec", "MeshDZ", "MeshZ0", "Climb", "EscHaut", "EscBas", "Phase", "TLook", "CtrlYawPrec",
-               "CtrlPitchPrec", "TShift", "DernierShift", "FactPente"],
-    "bool": ["bLent", "bCourse", "bSprint", "bPad", "bInit"],
+               "CtrlPitchPrec", "TShift", "DernierShift", "FactPente", "TSurPlace"],
+    "bool": ["bLent", "bCourse", "bSprint", "bPad", "bInit", "bSurPlace"],
 }
 FONCTIONS_BP = {"MajAllure": "Dt", "MajSol": "Dt", "MajCamera": "Dt"}
 
@@ -208,7 +211,20 @@ def dsl_allure():
   (bind fv {fclamp(div('vit', V_COURSE), '0.0', '1.0')})
   (set `CharacterMovementComponent.BrakingDecelerationWalking` cmc {add('260.0', mul('0.5', 'vit'))})
   (set `CharacterMovementComponent.GroundFriction` cmc {lerp(FROTT_LENT, FROTT_VITE, 'fv')})
-  (set `CharacterMovementComponent.RotationRate` cmc (`KismetMathLibrary.MakeRotator` 0.0 0.0 {lerp(ROT_LENT, ROT_VITE, 'fv')})))
+  (set `CharacterMovementComponent.RotationRate` cmc (`KismetMathLibrary.MakeRotator` 0.0 0.0 {lerp(ROT_LENT, ROT_VITE, 'fv')}))
+  ; virage sur place (M2) : au premier instant d'une entrée, à l'arrêt, si elle fait de 60 à 120 degrés avec le corps, la capsule tourne sans avancer
+  ; (animations de virage sur place du motion matching), puis part quand l'écart tombe sous 37 degrés (départ avec reprise d'axe)
+  (bind fwd (`self.GetActorForwardVector`))
+  (bind accv (`CharacterMovementComponent.GetCurrentAcceleration` cmc))
+  (bind cosang (/ (+ (* (.x fwd) (.x accv)) (* (.y fwd) (.y accv))) {fmax('acc', '1.0')}))
+  (if (and (not {S('bSurPlace')}) (> tilt 0.08) (<= {S('TInput')} (* Dt 1.5)) (< vit 15.0) (< cosang {SURPLACE_COS}) (> cosang {SURPLACE_COS_MIN}))
+    {setS('bSurPlace', 'true')}
+    {setS('TSurPlace', '0.0')})
+  (if {S('bSurPlace')}
+    {setS('TSurPlace', add(S('TSurPlace'), 'Dt'))}
+    (set `CharacterMovementComponent.MaxWalkSpeed` cmc 0.0)
+    (set `CharacterMovementComponent.RotationRate` cmc (`KismetMathLibrary.MakeRotator` 0.0 0.0 {ROT_SURPLACE}))
+    (if (or (> cosang {SURPLACE_FIN}) (> {S('TSurPlace')} 1.4) (< tilt 0.05)) {setS('bSurPlace', 'false')})))
 """
 
 
