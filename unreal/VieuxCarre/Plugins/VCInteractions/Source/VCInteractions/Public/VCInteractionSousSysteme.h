@@ -15,7 +15,8 @@
 //    écrit par unreal/scripts/portes.py) : près d'une baie, « F  Ouvrir la porte » ou « F  Fermer la porte » ; les deux vantaux tournent
 //    sur leur charnière (acteurs mobiles, collision en boîte qui suit), vers l'intérieur, en douceur ; Camille porte la main à la poignée
 //    de son côté (TwoBoneIK des bras d'ABP_Camille, ceux de l'accoudoir, l'autre bras gardé à sa place). Un vantail s'arrête s'il allait
-//    heurter Camille.
+//    heurter Camille. Une porte fermée par défaut qu'on a ouverte (Napoléon) se referme seule au bout de 20 à 30 s (`vc.porte.refermer`),
+//    quand Camille n'est ni dans l'embrasure ni sur la trajectoire d'un vantail ; la cathédrale et les portes ouvertes par défaut ne bougent pas.
 // La touche E reste au dialogue : F ne parle jamais, E ne fait jamais asseoir.
 #pragma once
 
@@ -153,6 +154,12 @@ private:
 		float Vise = 0.f;                           // ouverture visée
 		FVector Centre = FVector::ZeroVector;       // milieu de la baie fermée, au sol
 		double Delai = 0.0;                         // attente avant de bouger (main vers la poignée)
+		float Defaut = 0.f;                         // état par défaut (portes.json)
+		FString Batiment;
+		float Largeur = 0.f;                        // somme des vantaux (cm)
+		FVector Axe = FVector(1, 0, 0);             // le long de la baie fermée
+		double Refermer = -1.0;                     // temps restant avant de se refermer seule (s, temps de jeu) ; < 0 : rien de prévu
+		int32 Ouvertures = 0;                       // tirage du délai (graine fixe)
 	};
 	void ChargerPortes();
 	void TrouverVantaux();
@@ -161,6 +168,8 @@ private:
 	void TickPortes(float Dt);
 	FTransform TransformVantail(const FVantail& V, float P) const;
 	bool HeurteCamille(const FVantail& V, float P) const;
+	bool GeneRefermer(const FBaie& B) const;      // Camille dans l'embrasure ou sur la trajectoire d'un vantail
+	void ArmerRefermer(FBaie& B);
 	void TickMain(float Dt);
 	TArray<FVantail> Vantaux;
 	TArray<FBaie> Baies;

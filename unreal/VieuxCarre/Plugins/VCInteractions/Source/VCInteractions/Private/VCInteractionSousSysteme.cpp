@@ -45,6 +45,8 @@ static TAutoConsoleVariable<float> CVarRayon(TEXT("vc.interaction.rayon"), 250.f
 static TAutoConsoleVariable<float> CVarPorteRayon(TEXT("vc.porte.rayon"), 200.f, TEXT("Portes : distance (cm) du milieu de la baie à laquelle « F  Ouvrir la porte » est proposé."));
 static TAutoConsoleVariable<float> CVarPorteDuree(TEXT("vc.porte.duree"), 1.6f, TEXT("Portes : durée (s) de l'ouverture ou de la fermeture d'un vantail."));
 static TAutoConsoleVariable<int32> CVarPorteMain(TEXT("vc.porte.main"), 1, TEXT("Portes : Camille porte la main à la poignée (1) ou non (0)."));
+static TAutoConsoleVariable<float> CVarPorteRefermer(TEXT("vc.porte.refermer"), 20.f, TEXT("Portes : une porte fermée par défaut (Napoléon) qu'on a ouverte se referme seule au bout de ce délai (s, temps de jeu ; 0 : jamais), plus un tirage de 0 à vc.porte.refermer.alea ; la cathédrale et les portes ouvertes par défaut restent comme elles sont."));
+static TAutoConsoleVariable<float> CVarPorteRefermerAlea(TEXT("vc.porte.refermer.alea"), 10.f, TEXT("Portes : part tirée (graine fixe) ajoutée au délai de vc.porte.refermer, s."));
 
 namespace
 {
@@ -1196,6 +1198,8 @@ void UVCInteractionSousSysteme::ChargerPortes()
 			B = Baies.AddDefaulted();
 			Baies[B].Nom = Baie;
 			Baies[B].Vise = V.P;
+			Baies[B].Defaut = V.P;
+			Baies[B].Batiment = P->GetStringField(TEXT("batiment"));
 		}
 		Baies[B].V.Add(Vantaux.Add(V));
 	}
@@ -1206,8 +1210,10 @@ void UVCInteractionSousSysteme::ChargerPortes()
 		{
 			const FVantail& V = Vantaux[I];
 			S += V.Charniere + FRotator(0.f, V.LacetFerme, 0.f).Vector() * (V.Largeur * 0.5f);
+			B.Largeur += V.Largeur;
 		}
 		B.Centre = S / FMath::Max(1, B.V.Num());
+		if (B.V.Num()) B.Axe = FRotator(0.f, Vantaux[B.V[0]].LacetFerme, 0.f).Vector();
 	}
 	UE_LOG(LogVCInteraction, Log, TEXT("%d vantaux ouvrables lus, %d baies"), Vantaux.Num(), Baies.Num());
 }
@@ -1260,6 +1266,40 @@ bool UVCInteractionSousSysteme::HeurteCamille(const FVantail& V, float P) const
 	return FVector::Dist2D(Q, C) < R + V.Epaisseur * 0.5f + 7.f;
 }
 
+bool UVCInteractionSousSysteme::GeneRefermer(const FBaie& B) const
+{
+	if (!Perso.IsValid()) return false;
+	const FVector C = Perso->GetActorLocation();
+	const float R = Perso->GetCapsuleComponent() ? Perso->GetCapsuleComponent()->GetScaledCapsuleRadius() : 34.f;
+	// embrasure : la largeur de la baie (plus la capsule) sur l'épaisseur du mur, 60 cm de part et d'autre du plan des vantaux fermés
+	const FVector D = C - B.Centre;
+	const FVector N(-B.Axe.Y, B.Axe.X, 0.f);
+	if (FMath::Abs(FVector::DotProduct(D, B.Axe)) < B.Largeur * 0.5f + R && FMath::Abs(FVector::DotProduct(D, N)) < 60.f + R
+		&& D.Z > -50.f && D.Z < 300.f)
+		return true;
+	// trajectoire : chaque vantail, de sa position du moment à fermé, par pas de 5 %
+	for (int32 J : B.V)
+	{
+		const FVantail& V = Vantaux[J];
+		for (float P = V.P; P > 0.f; P -= 0.05f)
+			if (HeurteCamille(V, P)) return true;
+		if (HeurteCamille(V, 0.f)) return true;
+	}
+	return false;
+}
+
+void UVCInteractionSousSysteme::ArmerRefermer(FBaie& B)
+{
+	B.Refermer = -1.0;
+	const float Base = CVarPorteRefermer.GetValueOnGameThread();
+	// seules les portes fermées par défaut qu'on a ouvertes ; jamais la cathédrale (ouverte de jour)
+	if (Base <= 0.f || B.Vise < 0.5f || B.Defaut > 0.5f || B.Batiment == TEXT("cathedrale")) return;
+	FRandomStream Tirage(int32(GetTypeHash(B.Nom)) ^ (B.Ouvertures * 7919));
+	++B.Ouvertures;
+	B.Refermer = Base + Tirage.FRandRange(0.f, FMath::Max(0.f, CVarPorteRefermerAlea.GetValueOnGameThread()));
+	UE_LOG(LogVCInteraction, Log, TEXT("porte %s : se refermera seule dans %.1f s"), *B.Nom, B.Refermer);
+}
+
 int32 UVCInteractionSousSysteme::BaieProche(float* Dist) const
 {
 	if (!Perso.IsValid()) return INDEX_NONE;
@@ -1293,6 +1333,7 @@ void UVCInteractionSousSysteme::Basculer(int32 Ib, bool bAvecCamille)
 	FBaie& B = Baies[Ib];
 	B.Vise = B.Vise > 0.5f ? 0.f : 1.f;
 	B.Delai = 0.0;
+	ArmerRefermer(B);
 	DernierMot = FString::Printf(TEXT("porte %s : %s"), *B.Nom, B.Vise > 0.5f ? TEXT("ouverture") : TEXT("fermeture"));
 	Historique.Add(DernierMot);
 	UE_LOG(LogVCInteraction, Log, TEXT("%s"), *DernierMot);
@@ -1329,6 +1370,22 @@ void UVCInteractionSousSysteme::TickPortes(float Dt)
 	const float Vit = 1.f / FMath::Max(0.2f, CVarPorteDuree.GetValueOnGameThread());
 	for (FBaie& B : Baies)
 	{
+		if (B.Refermer >= 0.0 && B.Vise > 0.5f)
+		{
+			// le délai court une fois les vantaux ouverts ; à l'échéance, on attend que Camille ne soit plus dans le passage
+			bool bOuverte = true;
+			for (int32 J : B.V) bOuverte &= Vantaux[J].P >= 0.999f;
+			if (bOuverte) B.Refermer = FMath::Max(0.0, B.Refermer - Dt);
+			if (B.Refermer <= 0.0 && !GeneRefermer(B))
+			{
+				B.Vise = 0.f;
+				B.Refermer = -1.0;
+				DernierMot = FString::Printf(TEXT("porte %s : se referme seule"), *B.Nom);
+				Historique.Add(DernierMot);
+				UE_LOG(LogVCInteraction, Log, TEXT("%s"), *DernierMot);
+			}
+		}
+		else if (B.Vise < 0.5f) B.Refermer = -1.0;
 		if (B.Delai > 0.0) { B.Delai -= Dt; continue; }
 		for (int32 J : B.V)
 		{
@@ -1412,6 +1469,9 @@ FString UVCInteractionSousSysteme::Portes(const UObject* Contexte)
 		O->SetNumberField(TEXT("i"), Ib);
 		O->SetStringField(TEXT("baie"), B.Nom);
 		O->SetNumberField(TEXT("vise"), B.Vise);
+		O->SetNumberField(TEXT("defaut"), B.Defaut);
+		O->SetNumberField(TEXT("refermer"), B.Refermer);
+		O->SetBoolField(TEXT("gene"), S->GeneRefermer(B));
 		O->SetArrayField(TEXT("centre"), Vec(B.Centre));
 		TArray<TSharedPtr<FJsonValue>> Vs;
 		for (int32 J : B.V)
@@ -1460,6 +1520,7 @@ bool UVCInteractionSousSysteme::Porte(const UObject* Contexte, const FString& No
 		if (!bMoi) continue;
 		B.Vise = bOuvrir ? 1.f : 0.f;
 		B.Delai = 0.0;
+		S->ArmerRefermer(B);
 		if (bImmediat)
 		{
 			for (int32 J : B.V)
