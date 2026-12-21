@@ -473,18 +473,26 @@ void UVCFouleSousSysteme::TickVivant(float DtIn)
 	APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0);
 	if (!Pw) return;
 	const FVector Camille = Pw->GetActorLocation();
-	// distance minimale entre Camille et un marcheur (corps), à toute image
+	// distance minimale entre Camille et un marcheur, à toute image : corps affiché (avant le lot 2, M.Pos était la place sur la ligne, sans
+	// l'écart : la mesure de 33 cm de la promenade M7 portait sur elle) ; on garde la géométrie du moment (Camille devant, de côté ou derrière)
+	const FVector2D Vc = V2(Pw->GetVelocity());
 	for (const FGroupe& G : Groupes)
 	{
 		if (!G.Membres.Num() || !G.Membres[0].Acteur.IsValid() || !G.Membres[0].Acteur->IsActorTickEnabled()) continue;
 		for (const FMembre& M : G.Membres)
 		{
-			if (!M.bPosConnue) continue;
-			const double D = FVector2D::Distance(M.Pos, V2(Camille));
+			if (!M.bPosConnue || !M.Corps) continue;
+			const FVector2D P = V2(M.Corps->GetComponentLocation());
+			const double D = FVector2D::Distance(P, V2(Camille));
 			if (D < DistMinCamille)
 			{
 				DistMinCamille = D;
 				DistMinQui = M.Acteur.IsValid() ? M.Acteur->GetName() : FString();
+				const FVector2D Rel = V2(Camille) - P;
+				const double Le = FVector2D::DotProduct(Rel, G.Dir), La = FVector2D::DotProduct(Rel, FVector2D(-G.Dir.Y, G.Dir.X));
+				DistMinCamilleDetail = FString::Printf(TEXT("{\"devant_cm\": %.0f, \"a_droite_cm\": %.0f, \"angle_deg\": %.0f, \"v_camille\": %.0f, \"v_marcheur\": %.0f, \"rapprochement\": %.0f, \"ecart\": %.0f, \"retenue\": %.2f, \"cause\": %d, \"arret_m7\": %d, \"en_marche\": %d}"),
+					Le, La, FMath::RadiansToDegrees(FMath::Atan2(La, Le)), Vc.Size(), M.Vit.Size(), -FVector2D::DotProduct(Vc - M.Vit, Rel.GetSafeNormal()), G.Ecart, G.Retenue, (int32)G.Cause,
+					(int32)G.bArretM7, PEnMarche && M.Acteur.IsValid() ? (int32)PEnMarche->GetPropertyValue_InContainer(M.Acteur.Get()) : -1);
 			}
 		}
 	}
@@ -546,10 +554,10 @@ FString UVCFouleSousSysteme::EtatVivant(const UObject* Contexte)
 		}
 		Conv += FString::Printf(TEXT("%s{\"centre\": [%.0f, %.0f, %.0f], \"tours\": %d, \"membres\": [%s]}"), Conv.IsEmpty() ? TEXT("") : TEXT(", "), C.Centre.X, C.Centre.Y, C.Centre.Z, C.Tours, *Roles);
 	}
-	return FString::Printf(TEXT("{\"actif\": %d, \"ecartes_camille\": %d, \"exemples_ecartes\": [%s], \"arretes_camille\": %d, \"faufiles_camille\": %lld, \"dist_min_camille\": %.1f, \"dist_min_qui\": \"%s\", "
+	return FString::Printf(TEXT("{\"actif\": %d, \"ecartes_camille\": %d, \"exemples_ecartes\": [%s], \"arretes_camille\": %d, \"faufiles_camille\": %lld, \"dist_min_camille\": %.1f, \"dist_min_qui\": \"%s\", \"dist_min_detail\": %s, "
 		"\"arrets_vitrine\": %d, \"arrets_conversation\": %d, \"arrets_en_cours\": [%s], \"conversations_suivies\": %d, \"conversations_actives\": %d, \"membres_conv\": %d, "
 		"\"tours_de_parole\": %lld, \"clips_conv\": %lld, \"tetes\": %d, \"clips\": [%d, %d, %d, %d], \"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"conversations\": [%s]}"),
-		CVarVivant.GetValueOnGameThread(), S->EcartesCamille.Num(), *Noms(S->EcartesCamille), S->ArretesCamille.Num(), S->NbFaufileCamille, S->DistMinCamille < 1e8 ? S->DistMinCamille : -1.0, *S->DistMinQui,
+		CVarVivant.GetValueOnGameThread(), S->EcartesCamille.Num(), *Noms(S->EcartesCamille), S->ArretesCamille.Num(), S->NbFaufileCamille, S->DistMinCamille < 1e8 ? S->DistMinCamille : -1.0, *S->DistMinQui, S->DistMinCamilleDetail.IsEmpty() ? TEXT("{}") : *S->DistMinCamilleDetail,
 		S->ArretsVitrine.Num(), S->ArretsConversation.Num(), *Arrets, S->Convs.Num(), S->NbConvActives, S->NbMembresConv,
 		S->NbToursParole, S->NbClipsConv, S->NbTetes, S->ParleF.Num(), S->ParleM.Num(), S->EcouteF.Num(), S->EcouteM.Num(), S->NbTicksVivant,
 		S->NbTicksVivant ? 1000.0 * S->TempsVivant / S->NbTicksVivant : 0.0, 1000.0 * S->TempsVivantMax, *Conv);
@@ -566,6 +574,7 @@ void UVCFouleSousSysteme::RemiseAZeroVivant(const UObject* Contexte)
 		S->ArretsConversation.Reset();
 		S->DistMinCamille = 1e9;
 		S->DistMinQui.Reset();
+		S->DistMinCamilleDetail.Reset();
 		S->NbFaufileCamille = S->NbToursParole = S->NbClipsConv = 0;
 		S->TempsVivant = S->TempsVivantMax = 0.0;
 		S->NbTicksVivant = 0;

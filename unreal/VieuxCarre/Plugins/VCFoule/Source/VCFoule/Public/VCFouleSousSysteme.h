@@ -14,9 +14,24 @@
 //    retenue de l'avance que le Blueprint vient de faire est retirée de `Dist` ; la cadence du pas suit (au moins 35 %) ; arrêté, le
 //    marcheur joue son `AnimArret`, puis reprend `Anim`.
 // L'écart revient à 0 en douceur quand la voie est libre. Les membres d'un groupe (étiquette vc_groupe=) reçoivent les mêmes valeurs.
-// Sortie de blocage : un groupe arrêté plus de 2,5 s par d'autres passants ou un figurant (trottoir trop étroit pour se croiser) ignore
-// les passants pendant 3 s et passe (au travers d'eux : défaut connu) ; devant Camille ou une voiture, il attend sans limite.
-// Variables console : vc.foule.evitement (1/0), vc.foule.pas (sonde toutes les N images, 4), vc.foule.journal (1 : bilan toutes les 5 s).
+// Sortie de blocage (avant le lot 2, vc.foule.lot2 0) : un groupe arrêté plus de 2,5 s par d'autres passants ignorait les passants 3 s et
+// passait au travers d'eux.
+// Lot 2 (vc.foule.lot2 1, défaut ; docs/UNREAL.md, « Évitement, lot 2 ») :
+//  - anticipation : une personne est vue dès que la rencontre est à moins de 3,2 s (vitesse relative), jusqu'à 9 m ; l'écart se fait à la
+//    vitesse latérale qui le finit 1 s avant la rencontre (15 à 70 cm/s, accélération bornée : pas de zigzag) ;
+//  - croisement : deux marcheurs face à face se décalent chacun vers sa droite (ou chacun vers sa gauche s'ils sont déjà décalés ainsi :
+//    les deux font le même choix) ; chacun compte sur la moitié de l'écart de l'autre ; sans assez de place, ils se croisent de profil
+//    (épaules effacées : 48 cm entre les axes) ; sinon l'un (empreinte du nom) s'efface sur le côté et recule d'un pas ou plus jusqu'à une
+//    place assez large, l'autre passe ; jamais l'un au travers de l'autre (garde à chaque image : aucun pas qui rapproche deux corps à moins
+//    de 46 cm, ou un corps de Camille à moins de 62 cm) ;
+//  - les positions données à la sonde sont celles des corps écartés (avant le lot 2 : celles de la ligne, sans l'écart) ;
+//  - voitures et calèches : elles ralentissent puis s'arrêtent devant un piéton ou Camille sur leur trajectoire (couloir de la caisse,
+//    position prédite à 1,2 s), et repartent ; un piéton n'avance pas devant une voiture proche en mouvement, mais celui pour qui une
+//    voiture s'arrête continue (il est sur la chaussée) ;
+//  - devant Camille : distance personnelle jamais réduite sous le contact (70 cm entre les axes) ; Camille qui arrive de côté ou de dos est
+//    vue à moins de 2 m (le marcheur s'écarte, il ne s'arrête pas pour elle).
+// Variables console : vc.foule.evitement (1/0), vc.foule.pas (sonde toutes les N images, 4), vc.foule.journal (1 : bilan toutes les 5 s),
+// vc.foule.lot2 (1/0), vc.foule.voitures (1 : les voitures voient les piétons).
 //
 // Quartier vivant (chantier M7, VCVivant.cpp, docs/UNREAL.md « Quartier vivant ») :
 //  - devant Camille, les marcheurs gardent une distance personnelle (vc.vivant.camille.rayon) et s'écartent plus tôt (vc.vivant.camille.portee) ;
@@ -92,6 +107,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static bool CommandeMetier(const UObject* Contexte, int32 Id, const FString& Commande);
 
+	/** (Lot 2) Croisements face à face en cours (meneurs, distance, place, qui cède) et voitures arrêtées pour un piéton, en JSON. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString Croisements(const UObject* Contexte);
+
+	/** (Lot 2) État d'une voiture ou calèche (BP_Voiture) : retenue, cause, distance au piéton, vitesse ; "{}" si elle n'est pas suivie. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatVoiture(const UObject* Contexte, const AActor* Acteur);
+
 	virtual void Deinitialize() override;
 
 private:
@@ -109,6 +132,18 @@ private:
 		// M7 : corps tourné pendant un arrêt (vitrine, conversation)
 		bool bTourne = false;
 		float Lacet = 0.f, LacetV = 0.f;          // degrés, monde
+	};
+	/** (Lot 2) ce qu'une sonde a vu devant elle : de quoi refaire les intervalles d'écart interdits (croisement de profil). */
+	struct FVu
+	{
+		double Le = 0.0, La = 0.0;    // cm devant, à droite (repère de la ligne du groupe), position prédite
+		double Rayon = 0.0;           // somme des rayons + jeu
+		double Rapproche = 0.0;       // cm/s de rapprochement le long de la ligne
+		bool bArriere = false;        // Camille de côté ou de dos : on s'écarte, on ne s'arrête pas pour elle
+		int32 Groupe = -1;
+		bool bFace = false;           // marcheur qui vient en face
+		bool bCede = false;           // il s'efface pour nous
+		uint8 Genre = 0;
 	};
 	struct FGroupe
 	{
@@ -140,6 +175,29 @@ private:
 		FVector2D VitrineN = FVector2D::ZeroVector;
 		int32 Orateur = 0;
 		double ProchainOrateur = 0.0;
+		// lot 2
+		FVector2D Axe = FVector2D::ZeroVector, Dir = FVector2D::ZeroVector;    // point et sens de la ligne à Dist (à chaque image)
+		double EcartV = 0.0;          // cm/s latéraux
+		double VLat = 70.0;           // vitesse latérale visée (dernière sonde)
+		int32 Cote = 1;               // côté de croisement : +1 droite, -1 gauche
+		double CoteGarde = 0.0;       // s pendant lesquelles ce côté est gardé
+		TWeakObjectPtr<AActor> CauseQui;    // meneur du groupe qui nous arrête (cause 1)
+		bool bCede = false;           // s'efface pour laisser passer CedeQui
+		TWeakObjectPtr<AActor> CedeQui;
+		double CedeT = 0.0;           // s depuis le début
+		double Recul = 0.0;           // cm reculés pendant ce croisement
+		bool bRecule = false;         // recule à cette image
+		bool bProfil = false;         // dernière sonde : croisement de profil
+		bool bPrioVoiture = false;    // une voiture s'arrête pour lui : il ne l'attend pas
+		double PrioVoitureT = 0.0;
+		bool bEcartFace = false;      // l'écart en cours est dû à un marcheur qui vient en face (mesure de la distance de début)
+		double Impasse = 0.0;         // s bloqué par des gens sans solution
+		uint32 Prio = 0;
+		TWeakObjectPtr<AActor> FaceQui;    // dernière sonde : marcheur le plus proche qui vient en face
+		double FaceDist = 0.0;
+		double FaceLa = 0.0;          // décalage latéral (cm, à droite) de celui qui vient en face, sans notre écart
+		double EcartPrec = 0.0;
+		bool bEcartPrec = false;
 	};
 	struct FEntite
 	{
@@ -148,6 +206,7 @@ private:
 		float Rayon;
 		int32 Groupe;                 // -1 : pas un marcheur
 		uint8 Genre;                  // 0 personne, 1 voiture, 2 Camille
+		int32 Voiture = -1;           // (genre 1) indice dans Voitures
 	};
 
 	void Recense();
@@ -226,8 +285,49 @@ private:
 
 	TArray<FGroupe> Groupes;
 	TArray<FEntite> Fixes;            // figurants (immobiles), recensés avec les groupes
-	struct FVoiture { TWeakObjectPtr<AActor> Acteur; USceneComponent* Corps = nullptr; float DemiLong = 230.f; float Avant = 0.f; FVector2D PosPrec = FVector2D::ZeroVector; bool bPos = false; };
+	struct FVoiture
+	{
+		TWeakObjectPtr<AActor> Acteur; USceneComponent* Corps = nullptr; float DemiLong = 230.f; float Avant = 0.f; FVector2D PosPrec = FVector2D::ZeroVector; bool bPos = false;
+		// lot 2 : piétons sur la trajectoire
+		USplineComponent* Chemin = nullptr;
+		class UPrimitiveComponent* Mule = nullptr;
+		class UPrimitiveComponent* Sonde = nullptr;  // boîte devant le capot (Blueprint : attendre la voiture de devant)
+		bool bReprend = false;        // le Blueprint l'arrête pour Camille (disque de 4,2 m) : c'est ce greffon qui la conduit
+		FVector2D Vit = FVector2D::ZeroVector;
+		double Retenue = 0.0, RetenueCible = 0.0;
+		double DPrec = 0.0; bool bDPrec = false;
+		bool bPietons = false;        // freine ou arrêtée pour un piéton (ou Camille)
+		double Gap = 1e9;             // cm entre l'avant et le piéton
+		int32 Qui = -1;               // groupe du piéton (-1 : autre, -2 : Camille)
+		int32 Phase = 0;
+	};
 	TArray<FVoiture> Voitures;
+	FDoubleProperty* PDistV = nullptr;
+	FDoubleProperty* PVitesseV = nullptr;
+	FDoubleProperty* PMarcheV = nullptr;
+	FDoubleProperty* PAttenteV = nullptr;
+	FDoubleProperty* PTempsArretV = nullptr;
+	FDoubleProperty* PRayonSonde = nullptr;
+	void SondeVoiture(int32 Vi, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
+	void Heurts(int32 Vi, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
+	void AppliqueVoiture(FVoiture& V, double Dt);
+	void Intervalles(const FGroupe& G, const TArray<FVu>& Vus, bool bProfil, TArray<FVector2D, TInlineAllocator<16>>& Out) const;
+	bool GardeContact(const FGroupe& G, int32 Gi, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille, double Dn, double EcartN) const;
+	void Mesure(const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
+	FGroupe* GroupeDe(const AActor* Membre);
+	TMap<const AActor*, int32> ParActeur;     // membre -> indice du groupe (recensement)
+	void RegleRayonSonde(bool bActif);         // arrêt du Blueprint devant Camille : rendu aux marcheurs M4 quand l'évitement est coupé
+	// mesures du lot 2
+	TSet<uint64> PairesProches;       // paires de marcheurs à moins de 40 cm (entrée comptée une fois)
+	int64 NbTraversees = 0, NbFrolements = 0, NbGardes = 0, NbCedes = 0, NbReculs = 0, NbProfils = 0, NbImpasses = 0;
+	TSet<uint64> PairesFrolees;
+	TSet<uint64> PairesHeurts;          // (voiture, marcheur) déjà comptés : une fois par rencontre et par relevé
+	int64 NbHeurts = 0, NbHeurtsCamille = 0;
+	double DistMinPaire = 1e9;
+	TArray<double> DebutsEcartFace;   // cm devant au début d'un écart pour un marcheur qui vient en face
+	int64 NbVoituresArretees = 0, NbVoituresFreinent = 0;
+	double GapMinVoiture = 1e9;
+	FString DistMinCamilleDetail;
 	UClass* ClassePassant = nullptr;
 	UClass* ClasseFigurant = nullptr;
 	UClass* ClasseVoiture = nullptr;
@@ -239,7 +339,7 @@ private:
 	class FBoolProperty* PEnMarche = nullptr;
 	class FObjectProperty* PAnim = nullptr;
 	class FObjectProperty* PAnimArret = nullptr;
-	void Applique(FGroupe& G, double Dt);
+	void Applique(FGroupe& G, int32 Gi, double Dt, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	void RepriseMarche(FGroupe& G);
 	double ProchainRecensement = 0.0;
 	uint64 Image = 0;

@@ -27,6 +27,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCMetiers, Log, All);
 
 static TAutoConsoleVariable<int32> CVarMetiers(TEXT("vc.metiers"), 1, TEXT("M7 : serveurs, livreurs, balayeurs (VCMetiers) ; 0 : figés."));
 static TAutoConsoleVariable<float> CVarMetiersCamille(TEXT("vc.metiers.camille"), 110.f, TEXT("M7 : distance (cm) gardée entre l'axe d'un métier qui marche et Camille (corps compris)."));
+extern TAutoConsoleVariable<int32> CVarLot2;           // VCFouleSousSysteme.cpp : évitement, lot 2
 static TAutoConsoleVariable<int32> CVarMetiersIK(TEXT("vc.metiers.ik"), 1, TEXT("M7 : bras des métiers amenés sur les objets tenus (IK) ; 0 : clip seul."));
 
 namespace
@@ -309,7 +310,7 @@ void FVCMetiers::Joue(FOuvrier& O, UAnimSequenceBase* A, float Vitesse)
 		M->PlayAnimation(A, true);
 		O.AActuel = A;
 	}
-	M->SetPlayRate(FMath::Clamp(Vitesse, 0.f, 2.f));
+	M->SetPlayRate(FMath::Clamp(Vitesse, -1.f, 2.f));        // négative : marche à l'envers (recul du serveur)
 }
 
 void FVCMetiers::Debut(FOuvrier& O, FName E, double Duree)
@@ -318,22 +319,30 @@ void FVCMetiers::Debut(FOuvrier& O, FName E, double Duree)
 	O.T = 0.0;
 	O.Duree = Duree;
 	O.LacetDepart = O.Lacet;
+	O.Cede = 0;
+	O.bRecule = false;
 }
 
 // ------------------------------------------------------------------ marche sur un trajet (évitement de Camille et des passants)
 
 bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool bEcart, bool)
 {
+	const bool bLot2 = CVarLot2.GetValueOnGameThread() != 0;
 	const double Sens = O.SCible >= O.S ? 1.0 : -1.0;
 	FVector2D Dir, Mg;
 	const FVector P0 = Tr.Au(O.S, &Dir, &Mg);
 	const FVector2D Va = Dir * Sens;
 	const FVector2D Dr(-Va.Y, Va.X);             // droite du sens de marche (Unreal : Y à droite de X)
+	const double Gm = Sens > 0 ? Mg.X : Mg.Y, Dm = Sens > 0 ? Mg.Y : Mg.X;     // place libre ici, à gauche et à droite du sens de marche
 	// menace : Camille près de la ligne devant (2,5 m), ou contre le corps ; un passant juste devant
 	const double R = CVarMetiersCamille.GetValueOnGameThread();
+	constexpr double RMIN = 80.0;                // (lot 2) entre les axes : corps 30 + Camille 35 + jeu
 	double Cible = 0.0;
 	bool bArret = false;
 	uint8 Cause = 0;
+	double Recul = 0.0;                          // (lot 2) cm/s en arrière
+	double Lent = 0.0;                           // (lot 2) retenue partielle : il passe au large mais doucement
+	const bool bCede = bLot2 && bEcart && O.Cede > 0;
 	if (bCamille)
 	{
 		const FVector2D C = V2(Camille);
@@ -348,18 +357,107 @@ bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool
 		}
 		const double Corps = FVector2D::Distance(V2(O.Pos), C);
 		const bool bDevant = FVector2D::DotProduct(C - V2(O.Pos), Va) > -20.0;
-		if (Corps < 75.0) { bArret = true; Cause = 1; }
-		else if (Pire < R && bDevant)
+		const bool bApproche = Corps < O.DistCamPrec - 0.2;
+		O.DistCamPrec = Corps;
+		if (Corps > 160.0) O.ReculPas = 0.0;
+		if (bCede)
 		{
-			// place libre : marges de metiers.py (gauche, droite du sens du trajet)
-			const double G = Sens > 0 ? Mg.X : Mg.Y, D = Sens > 0 ? Mg.Y : Mg.X;
-			const double E1 = Lat - R, E2 = Lat + R;          // passer à gauche de Camille, ou à droite
-			const bool b1 = bEcart && E1 >= -G, b2 = bEcart && E2 <= D;
-			if (b1 || b2) Cible = (b1 && (!b2 || FMath::Abs(E1) <= FMath::Abs(E2))) ? E1 : E2;
-			else { bArret = true; Cause = 1; }
+			// il s'efface : recule jusqu'à la place choisie, puis attend sur le côté qu'elle soit passée
+			O.CedeT += Dt;
+			const bool bPasse = FVector2D::DotProduct(C - V2(O.Pos), Va) < -40.0 || Corps > 420.0;
+			if (bPasse || O.CedeT > 12.0)
+			{
+				O.Cede = 0;
+			}
+			else
+			{
+				Cible = O.CedeCote > 0 ? Dm : -Gm;
+				if (O.Cede == 1 && (O.S - O.SCede) * Sens > 1.0) Recul = 45.0;
+				else O.Cede = 2;
+				bArret = Recul == 0.0;
+				Cause = 1;
+			}
+		}
+		if (!(bLot2 && bEcart && O.Cede > 0))
+		{
+			if (Corps < 75.0)
+			{
+				bArret = true;
+				Cause = 1;
+				// (lot 2) elle avance encore sur lui : un pas en arrière (60 cm au plus), s'il reste du trajet derrière lui
+				if (bLot2 && bEcart && bApproche && O.ReculPas < 60.0 && (Sens > 0 ? O.S > 5.0 : O.S < Tr.Long() - 5.0)) Recul = 40.0;
+			}
+			else if (Pire < R && bDevant)
+			{
+				// place libre : marges de metiers.py (gauche, droite du sens du trajet)
+				const double E1 = Lat - R, E2 = Lat + R;          // passer à gauche de Camille, ou à droite
+				const bool b1 = bEcart && E1 >= -Gm, b2 = bEcart && E2 <= Dm;
+				if (b1 || b2) Cible = (b1 && (!b2 || FMath::Abs(E1) <= FMath::Abs(E2))) ? E1 : E2;
+				else if (bLot2 && bEcart)
+				{
+					// (lot 2) pas la place de 110 cm : tout ce qu'il y a d'un côté, si cela laisse RMIN entre les axes ; sinon reculer jusqu'à une place
+					// assez large, à 2,2 m au plus derrière lui ; sinon s'arrêter
+					const double Cl1 = Lat + Gm, Cl2 = Dm - Lat;
+					if (FMath::Max(Cl1, Cl2) >= RMIN)
+					{
+						Cible = Cl2 > Cl1 ? Dm : -Gm;
+						Lent = 0.5;
+					}
+					else
+					{
+						double Trouve = -1.0;
+						int32 CoteT = 0;
+						for (double a = 30.0; a <= 220.0; a += 15.0)
+						{
+							const double Sq = O.S - Sens * a;
+							if (Sq < 0.0 || Sq > Tr.Long()) break;
+							FVector2D Dq, Mq;
+							const FVector Q = Tr.Au(Sq, &Dq, &Mq);
+							const FVector2D Rq(-Dq.Y * Sens, Dq.X * Sens);
+							const double Lq = FVector2D::DotProduct(C - V2(Q), Rq);
+							const double Gq = Sens > 0 ? Mq.X : Mq.Y, Dq2 = Sens > 0 ? Mq.Y : Mq.X;
+							const double A1 = Lq + Gq, A2 = Dq2 - Lq;
+							if (FMath::Max(A1, A2) >= RMIN) { Trouve = Sq; CoteT = A2 > A1 ? 1 : -1; break; }
+						}
+						if (Trouve >= 0.0)
+						{
+							O.Cede = 1;
+							O.SCede = Trouve;
+							O.CedeCote = CoteT;
+							O.CedeT = 0.0;
+							++O.Reculs;
+							Recul = 45.0;
+							Cause = 1;
+						}
+						else
+						{
+							bArret = true;
+							Cause = 1;
+						}
+					}
+				}
+				else
+				{
+					bArret = true;
+					Cause = 1;
+				}
+			}
 		}
 	}
-	if (!bArret)
+	// (lot 2) le plateau (34 cm devant, 23 cm à gauche) dépasse du corps du côté gauche : la place libre du trajet est comptée pour le corps
+	// seul ; contre un mur à gauche, il s'en écarte de ce qui manque (20 cm de place à gauche), s'il y a de la place à droite (pas dans le dernier mètre : il arrive sur sa ligne)
+	if (bLot2 && bEcart && O.Genre == EGenre::Serveur && Cible == 0.0 && !bArret && Gm < 20.0 && FMath::Abs(O.SCible - O.S) > 120.0) Cible = FMath::Min(20.0 - Gm, FMath::Max(0.0, Dm));
+	if (Recul > 0.0)
+	{
+		// personne juste derrière lui (sinon il reste où il est)
+		for (const FVCMetierEntite& G : Gens)
+		{
+			const FVector2D Rel = G.Pos - V2(O.Pos);
+			const double Av = FVector2D::DotProduct(Rel, Va), La = FMath::Abs(FVector2D::DotProduct(Rel, Dr));
+			if (Av < 0.0 && Av > -90.0 && La < 60.0) { Recul = 0.0; bArret = true; break; }
+		}
+	}
+	if (!bArret && Recul == 0.0)
 	{
 		for (const FVCMetierEntite& G : Gens)
 		{
@@ -369,8 +467,16 @@ bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool
 		}
 	}
 	O.Bloque = (bArret && Cause == 2) ? O.Bloque + Dt : (O.Bloque > 3.0 ? FMath::Max(0.0, O.Bloque - 2.0 * Dt) + (O.Bloque < 5.0 ? 0.0 : -O.Bloque) : 0.0);
-	O.Cause = bArret ? Cause : 0;
-	O.Retenue = FMath::Clamp(O.Retenue + (bArret ? 3.0 : -1.5) * Dt, 0.0, 1.0);
+	O.Cause = (bArret || Recul > 0.0) ? Cause : 0;
+	if (bLot2)
+	{
+		const double RetC = (bArret || Recul > 0.0) ? 1.0 : Lent;
+		O.Retenue = FMath::Clamp(O.Retenue + FMath::Clamp(RetC - O.Retenue, -1.5 * Dt, 3.0 * Dt), 0.0, 1.0);
+	}
+	else
+	{
+		O.Retenue = FMath::Clamp(O.Retenue + (bArret ? 3.0 : -1.5) * Dt, 0.0, 1.0);
+	}
 	O.Ecart += FMath::Clamp(Cible - O.Ecart, -70.0 * Dt, 70.0 * Dt);
 	if (Cible == 0.0 && FMath::Abs(O.Ecart) < 1.0) O.Ecart = 0.0;
 	const bool bEc = FMath::Abs(Cible) > 5.0, bAr = bArret && Cause == 1;
@@ -378,15 +484,32 @@ bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool
 	if (bAr && !O.bArretPrec) ++O.Arrets;
 	O.bEcartPrec = bEc;
 	O.bArretPrec = bAr;
-	const double Pas = V * (1.0 - O.Retenue) * Dt;
-	O.S = Sens > 0 ? FMath::Min(O.S + Pas, O.SCible) : FMath::Max(O.S - Pas, O.SCible);
+	if (Recul > 0.0)
+	{
+		const double Pas = Recul * Dt;
+		const double Bout = O.Cede == 1 ? O.SCede : (Sens > 0 ? 0.0 : Tr.Long());
+		O.S = Sens > 0 ? FMath::Max(O.S - Pas, Bout) : FMath::Min(O.S + Pas, Bout);
+		O.ReculPas += Pas;
+	}
+	else
+	{
+		const double Pas = V * (1.0 - O.Retenue) * Dt;
+		O.S = Sens > 0 ? FMath::Min(O.S + Pas, O.SCible) : FMath::Max(O.S - Pas, O.SCible);
+	}
+	O.bRecule = Recul > 0.0;
 	FVector2D D2, M2;
 	const FVector P = Tr.Au(O.S, &D2, &M2);
+	if (bLot2 && bEcart && Tr.Marges.Num())
+	{
+		// jamais hors de la place libre d'ici (l'écart visé a pu être choisi ailleurs sur le trajet)
+		const double G2 = Sens > 0 ? M2.X : M2.Y, Dd2 = Sens > 0 ? M2.Y : M2.X;
+		O.Ecart = FMath::Clamp(O.Ecart, -FMath::Max(0.0, G2), FMath::Max(0.0, Dd2));
+	}
 	const FVector2D Dr2(-D2.Y * Sens, D2.X * Sens);
 	O.Pos = P + FVector(Dr2.X, Dr2.Y, 0.0) * O.Ecart;
 	O.LacetCible = LacetDe(D2 * Sens);
 	O.Lacet += FMath::Clamp(FMath::FindDeltaAngleDegrees(O.Lacet, O.LacetCible), -260.f * Dt, 260.f * Dt);
-	O.bEnMarche = O.Retenue < 0.7;
+	O.bEnMarche = O.Retenue < 0.7 || O.bRecule;
 	return FMath::Abs(O.S - O.SCible) < 0.5 && FMath::Abs(O.Ecart) < 3.0;
 }
 
@@ -421,7 +544,11 @@ void FVCMetiers::TickServeur(FOuvrier& O, float Dt)
 	if (O.Etape == E_Porte)
 	{
 		O.bEnMarche = false;
-		O.Lacet += FMath::Clamp(FMath::FindDeltaAngleDegrees(O.Lacet, O.LacetPorte + 180.f), -200.f * Dt, 200.f * Dt);
+		// demi-tour devant la porte (face à la façade) : (lot 2) par la gauche, côté du plateau, qui recule alors au lieu d'avancer vers le mur
+		// (par la droite, le bord du plateau passait à 17 cm de la façade : 34 cm devant, 23 à gauche, il monte à 41 cm devant au premier tiers)
+		float Dl = FMath::FindDeltaAngleDegrees(O.Lacet, O.LacetPorte + 180.f);
+		if (CVarLot2.GetValueOnGameThread() != 0 && Dl > 120.f) Dl -= 360.f;
+		O.Lacet += FMath::Clamp(Dl, -200.f * Dt, 200.f * Dt);
 		Joue(O, O.ARepos);
 		if (O.T >= O.Duree && O.Tables.Num())
 		{
@@ -448,7 +575,8 @@ void FVCMetiers::TickServeur(FOuvrier& O, float Dt)
 	if (O.Etape == E_Aller || O.Etape == E_Retour)
 	{
 		const bool bFini = Avance(O, Tb.Chemin, O.VMarche * 0.95, Dt, true);
-		Joue(O, O.bEnMarche ? O.AMarche : O.ARepos, O.bEnMarche ? (float)((1.0 - O.Retenue) * 0.95) : 1.f);
+		if (O.bRecule) Joue(O, O.AMarche, -0.5f);
+		else Joue(O, O.bEnMarche ? O.AMarche : O.ARepos, O.bEnMarche ? (float)((1.0 - O.Retenue) * 0.95) : 1.f);
 		if (bFini)
 		{
 			if (O.Etape == E_Aller) Debut(O, E_TourneTable, 0.7);
@@ -1074,10 +1202,10 @@ FString FVCMetiers::Etat() const
 		}
 		L += FString::Printf(TEXT("%s{\"id\": %d, \"acteur\": \"%s\", \"genre\": %d, \"etape\": \"%s\", \"t\": %.2f, \"pos\": [%.0f, %.0f, %.0f], \"lacet\": %.1f, \"ecart\": %.1f, \"retenue\": %.2f, "
 			"\"cause\": %d, \"penche\": %.1f, \"mains\": [%.2f, %.2f], \"cible_g\": [%.0f, %.0f, %.0f], \"cible_d\": [%.0f, %.0f, %.0f], \"table\": %d, \"verres\": %d, \"faits\": %d, "
-			"\"essieu\": [%.0f, %.0f, %.0f], \"inclinaison\": %.1f, \"mode\": %d, \"coup\": %.2f, \"passes\": %d, \"dist_min_camille\": %.0f, \"ecartes\": %d, \"arrets\": %d, \"objets\": [%s]}"),
+			"\"essieu\": [%.0f, %.0f, %.0f], \"inclinaison\": %.1f, \"mode\": %d, \"coup\": %.2f, \"passes\": %d, \"dist_min_camille\": %.0f, \"ecartes\": %d, \"arrets\": %d, \"reculs\": %d, \"cede\": %d, \"recule\": %d, \"objets\": [%s]}"),
 			L.IsEmpty() ? TEXT("") : TEXT(", "), O.Id, *O.Nom, (int32)O.Genre, *O.Etape.ToString(), O.T, O.Pos.X, O.Pos.Y, O.Pos.Z, O.Lacet, O.Ecart, O.Retenue, O.Cause, O.Penche,
 			O.PoidsG, O.PoidsD, O.CibleG.X, O.CibleG.Y, O.CibleG.Z, O.CibleD.X, O.CibleD.Y, O.CibleD.Z, O.Table, O.Verres, O.Faits, O.Essieu.X, O.Essieu.Y, O.Essieu.Z, O.Inclinaison, O.Mode, O.Coup,
-			O.Passes, O.DistMinCamille < 1e8 ? O.DistMinCamille : -1.0, O.Ecartes, O.Arrets, *Obj);
+			O.Passes, O.DistMinCamille < 1e8 ? O.DistMinCamille : -1.0, O.Ecartes, O.Arrets, O.Reculs, O.Cede, (int32)O.bRecule, *Obj);
 	}
 	return FString::Printf(TEXT("{\"actif\": %d, \"serveurs\": %d, \"livreurs\": %d, \"balayeurs\": %d, \"charges\": [%d, %d, %d], \"dist_min_camille\": %.0f, \"dist_min_qui\": \"%s\", "
 		"\"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"metiers\": [%s]}"), CVarMetiers.GetValueOnGameThread(), Nb[0], Nb[1], Nb[2], Actifs[0], Actifs[1], Actifs[2],
@@ -1090,7 +1218,7 @@ void FVCMetiers::RemiseAZero()
 	NbTicks = 0;
 	DistMin = 1e9;
 	DistMinQui.Reset();
-	for (FOuvrier& O : Ouvriers) { O.DistMinCamille = 1e9; O.Ecartes = O.Arrets = 0; }
+	for (FOuvrier& O : Ouvriers) { O.DistMinCamille = 1e9; O.Ecartes = O.Arrets = O.Reculs = 0; }
 }
 
 bool FVCMetiers::Commande(int32 Id, const FString& C)

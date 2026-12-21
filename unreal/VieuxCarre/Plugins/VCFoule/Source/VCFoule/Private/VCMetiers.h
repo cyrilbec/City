@@ -13,8 +13,10 @@
 //    bascule le diable, se retourne sous la poignée, le ramène en le tirant (il suit la main comme une remorque), se retourne, recharge ;
 //  - balayeur : pousse son chariot le long du caniveau, prend le balai, revient en arrière, balaie vers le chariot par poussées (brosse au sol en
 //    avant, relevée au retour) en avançant, range le balai, repousse le chariot.
-// Devant Camille : le serveur s'écarte dans la place libre de son trajet (marges de metiers.py) ; s'il n'y en a pas, et pour le livreur et le
-// balayeur, il s'arrête et attend qu'elle passe. Les autres marcheurs voient les métiers (corps, diable, chariot) dans la sonde de M4.
+// Devant Camille : le serveur s'écarte dans la place libre de son trajet (marges de metiers.py) ; (lot 2) s'il n'y en a pas assez pour
+// 110 cm, il prend tout ce qu'il y a si cela laisse 80 cm entre les axes, sinon il recule (marche à l'envers) jusqu'à une place assez large à
+// moins de 2,2 m derrière lui et y attend sur le côté ; sinon il s'arrête, et recule d'un pas (60 cm au plus) si elle avance encore sur lui.
+// Le livreur et le balayeur s'arrêtent et attendent qu'elle passe. Les autres marcheurs voient les métiers (corps, diable, chariot) dans la sonde de M4.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -95,6 +97,10 @@ private:
 		int32 Table = 0, Sens = 1;
 		double S = 0.0, SCible = 0.0, Vitesse = 0.0;
 		double Ecart = 0.0, Retenue = 0.0, Bloque = 0.0;
+		// (lot 2) serveur devant Camille : 1 recule jusqu'à une place assez large (SCede), 2 y attend sur le côté (CedeCote : +1 droite, -1 gauche)
+		int32 Cede = 0, CedeCote = 0, Reculs = 0;
+		double SCede = 0.0, CedeT = 0.0, ReculPas = 0.0, DistCamPrec = 1e9;
+		bool bRecule = false;
 		uint8 Cause = 0;                            // 1 Camille, 2 passant
 		FVector Pos = FVector::ZeroVector;
 		float Lacet = 0.f, LacetDepart = 0.f, LacetCible = 0.f;
