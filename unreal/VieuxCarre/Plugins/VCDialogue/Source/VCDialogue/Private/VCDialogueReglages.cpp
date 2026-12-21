@@ -35,7 +35,7 @@ FString UVCDialogueReglages::Dll() const
 
 FString UVCDialogueReglages::Modele() const
 {
-	return Choisir(CheminModele, TEXT("VC_DIALOGUE_MODELE"), Depot() / TEXT("dialogue/modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf"));
+	return Choisir(CheminModele, TEXT("VC_DIALOGUE_MODELE"), Depot() / TEXT("dialogue/modeles/gemma4/gemma-4-E4B-it-Q3_K_S.gguf"));
 }
 
 FString UVCDialogueReglages::Llama() const
@@ -66,8 +66,8 @@ int32 UVCDialogueReglages::Couches() const
 	return V.IsEmpty() ? CouchesGpu : FCString::Atoi(*V);
 }
 
-float UVCDialogueReglages::IpsCalcul() const
+int32 UVCDialogueReglages::NombreDeFils() const
 {
-	const FString V = FPlatformMisc::GetEnvironmentVariable(TEXT("VC_DIALOGUE_IPS"));
-	return V.IsEmpty() ? ImagesParSecondeCalcul : FCString::Atof(*V);
+	const FString V = FPlatformMisc::GetEnvironmentVariable(TEXT("VC_DIALOGUE_FILS"));
+	return FMath::Max(1, V.IsEmpty() ? Fils : FCString::Atoi(*V));
 }

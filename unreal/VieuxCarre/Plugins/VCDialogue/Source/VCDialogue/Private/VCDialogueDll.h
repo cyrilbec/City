@@ -15,13 +15,17 @@ public:
 	bool EstOuverte() const { return Handle != nullptr; }
 
 	/** Cerveau (modèle chargé) : nul en cas d'échec, message JSON de la bibliothèque dans Erreur. */
-	void* CerveauCharger(const FString& CheminModele, uint32 CouchesGpu, FString& Erreur);
+	void* CerveauCharger(const FString& CheminModele, uint32 CouchesGpu, uint32 Fils, FString& Erreur);
 	void CerveauLiberer(void* Cerveau);
 
 	void* OuvrirPersonnage(const FString& FicheJson, const FString& Sauvegarde, FString& Erreur);
 	void* OuvrirPassant(uint64 Graine, const FString& Activite, const FString& Profil, const FString& ApparenceJson, const FString& Sauvegarde);
 	FString Fiche(void* Conv);
 	FString Dire(void* Cerveau, void* Conv, const FString& SituationJson, const FString& Replique);
+	/** Calcule d'avance fiche, consignes et échanges (dans le fil de travail, comme Dire). */
+	FString Preparer(void* Cerveau, void* Conv, const FString& SituationJson);
+	/** Réplique en train de s'écrire : sûr depuis n'importe quel fil, même pendant Dire ou Preparer. */
+	FString Partiel(void* Cerveau);
 	FString Memoire(void* Conv);
 	/** Ferme et libère la conversation (Conv n'est plus utilisable ensuite). */
 	FString Fermer(void* Cerveau, void* Conv);
@@ -30,11 +34,12 @@ public:
 
 private:
 	using FChaine = char*;
-	using FCerveauCharger = void* (*)(const char*, uint32, char**);
+	using FCerveauCharger = void* (*)(const char*, uint32, uint32, char**);
 	using FCerveauLiberer = void (*)(void*);
 	using FOuvrir = void* (*)(const char*, const char*, char**);
 	using FOuvrirPassant = void* (*)(uint64, const char*, const char*, const char*, const char*);
 	using FFiche = char* (*)(const void*);
+	using FPreparer = char* (*)(void*, void*, const char*);
 	using FDire = char* (*)(void*, void*, const char*, const char*);
 	using FFermer = char* (*)(void*, void*);
 	using FApercevoir = char* (*)(const char*, const char*, const char*, const char*);
@@ -51,6 +56,8 @@ private:
 	FOuvrirPassant pOuvrirPassant = nullptr;
 	FFiche pFiche = nullptr;
 	FDire pDire = nullptr;
+	FPreparer pPreparer = nullptr;
+	FFiche pPartiel = nullptr;
 	FFiche pMemoire = nullptr;
 	FFermer pFermer = nullptr;
 	FApercevoir pApercevoir = nullptr;

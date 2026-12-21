@@ -196,7 +196,6 @@ void UVCDialogueSousSysteme::Initialize(FSubsystemCollectionBase& Collection)
 void UVCDialogueSousSysteme::Deinitialize()
 {
 	FTSTicker::GetCoreTicker().RemoveTicker(Ticker);
-	LimiterImages(false);
 	bArretEnCours = true;
 	Scene.Reset();
 	if (Etat != EVCDialogueEtat::Libre)
@@ -279,31 +278,72 @@ void UVCDialogueSousSysteme::Installer()
 	}
 }
 
-void UVCDialogueSousSysteme::LimiterImages(bool bLimiter)
+void UVCDialogueSousSysteme::LirePartiel()
 {
-	const float Ips = GetDefault<UVCDialogueReglages>()->IpsCalcul();
-	IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("t.MaxFPS"));
-	if (!V || bLimiter == bImagesLimitees || (bLimiter && Ips <= 0.f))
+	if (!bModeleCharge || !Dll.IsValid() || !Dll->EstOuverte())
 	{
 		return;
 	}
-	if (bLimiter)
+	// Cerveau n'est écrit que par le fil de travail, avant bModeleCharge ; il ne change plus jusqu'à Deinitialize.
+	const FString Res = Dll->Partiel(Cerveau);
+	TSharedPtr<FJsonObject> O = LireJson(Res);
+	bool bOk = false, bActif = false;
+	if (!O.IsValid() || !O->TryGetBoolField(TEXT("ok"), bOk) || !bOk || !O->TryGetBoolField(TEXT("actif"), bActif) || !bActif)
 	{
-		MaxFpsAvant = V->GetFloat();
-		V->Set(Ips, ECVF_SetByCode);
+		return;   // pas de calcul en cours : le texte affiché (ou « … ») reste
 	}
-	else
+	FString Sorte;
+	O->TryGetStringField(TEXT("sorte"), Sorte);
+	if (Sorte != TEXT("replique"))
 	{
-		V->Set(MaxFpsAvant, ECVF_SetByCode);
+		return;
 	}
-	bImagesLimitees = bLimiter;
+	double Version = 0.0;
+	O->TryGetNumberField(TEXT("version"), Version);
+	if (uint64(Version) == VersionPartiel)
+	{
+		return;   // rien de nouveau
+	}
+	VersionPartiel = uint64(Version);
+	bool bRecommence = false;
+	O->TryGetBoolField(TEXT("recommence"), bRecommence);
+	double Gen = 0.0;
+	O->TryGetNumberField(TEXT("generation"), Gen);
+	FString Texte;
+	O->TryGetStringField(TEXT("texte"), Texte);
+	if (bRecommence || int32(Gen) != GenerationPartielle)
+	{
+		GenerationPartielle = int32(Gen);
+		if (bRecommence)
+		{
+			TextePartiel.Reset();   // la réplique est refaite : le début affiché est effacé
+		}
+	}
+	if (Texte.IsEmpty() && !TextePartiel.IsEmpty() && !bRecommence)
+	{
+		return;
+	}
+	if (!Texte.IsEmpty() && TempsPremierMot < 0.0)
+	{
+		TempsPremierMot = Maintenant();
+		DelaiPremierMotMesure = TempsPremierMot - TempsDire;
+		UE_LOG(LogVCDialogue, Log, TEXT("premier mot affiché %.1f s après la réplique"), DelaiPremierMotMesure);
+	}
+	if (Texte != TextePartiel)
+	{
+		ReplicPartielle(Texte);
+	}
 }
 
 bool UVCDialogueSousSysteme::Tick(float Dt)
 {
 	Installer();
-	LimiterImages(EstOccupe());
 	const double T = Maintenant();
+	if (Etat == EVCDialogueEtat::Calcul && T - TempsPartiel > 1.0 / 12.0)
+	{
+		TempsPartiel = T;
+		LirePartiel();
+	}
 	if (Scene.IsValid())
 	{
 		Scene->Tick(Dt);
@@ -462,13 +502,16 @@ bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& I
 		bool bPassant = true;
 		uint64 Graine = 0;
 		FString Activite, Profil, Apparence, Fiche, Sauvegarde, CheminDll, CheminModele, Llama;
-		uint32 Couches = 999;
+		uint32 Couches = 0;
+		uint32 Fils = 4;
+		FString Situation;
 	};
 	FDemande D;
 	D.CheminDll = R->Dll();
 	D.CheminModele = R->Modele();
 	D.Llama = R->Llama();
 	D.Couches = uint32(FMath::Max(0, R->Couches()));
+	D.Fils = uint32(R->NombreDeFils());
 	FString Activite;
 	if (IdPersonnage.IsEmpty())
 	{
@@ -516,6 +559,7 @@ bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& I
 		Activite = Acteur ? Etiquette(Acteur, TEXT("vc_activite")) : FString();
 	}
 	D.Sauvegarde = Sauvegarde = Dossier / (IdConversation + TEXT(".json"));
+	D.Situation = SituationJson();   // pour la préparation (calculée dans le fil du jeu, lue par le fil de travail)
 
 	++Generation;
 	const int32 Gen = Generation;
@@ -548,7 +592,7 @@ bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& I
 			}
 			if (Dll->Ouvrir(D.CheminDll, Err))
 			{
-				Cerveau = Dll->CerveauCharger(D.CheminModele, D.Couches, Err);
+				Cerveau = Dll->CerveauCharger(D.CheminModele, D.Couches, D.Fils, Err);
 				if (!Cerveau)
 				{
 					Err = ErreurJson(Err);
@@ -624,6 +668,14 @@ bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& I
 			UE_LOG(LogVCDialogue, Log, TEXT("fiche : %s"), *Fiche);
 			S->SurOuverture.Broadcast(Fiche);
 		});
+		// Préparation (fiche, consignes et échanges calculés d'avance) pendant que Camille s'approche et tape : le fil de travail
+		// est unique, donc une réplique envoyée avant la fin attend son tour et n'est pas perdue.
+		if (C && Gen == Generation.load())
+		{
+			const double TP = Maintenant();
+			const FString Prep = Dll->Preparer(Cerveau, C, D.Situation);
+			UE_LOG(LogVCDialogue, Log, TEXT("préparation en %.1f s : %s"), float(Maintenant() - TP), *Prep);
+		}
 	});
 	return true;
 }
@@ -668,6 +720,11 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 	}
 	DerniereReplique = R;
 	TextePartiel.Reset();
+	TempsDire = Maintenant();
+	TempsPremierMot = -1.0;
+	DelaiPremierMotMesure = -1.0;
+	TempsPartiel = TempsDire;
+	GenerationPartielle = 0;
 	Etat = EVCDialogueEtat::Calcul;
 	if (Scene.IsValid())
 	{

@@ -49,12 +49,14 @@ bool FVCDialogueDll::Ouvrir(const FString& CheminDll, FString& Erreur)
 			Erreur += FString::Printf(TEXT("export absent : %s ; "), Nom);
 		}
 	};
-	Lire(pCerveauCharger, TEXT("vc_cerveau_charger"));
+	Lire(pCerveauCharger, TEXT("vc_cerveau_charger_avec"));
 	Lire(pCerveauLiberer, TEXT("vc_cerveau_liberer"));
 	Lire(pOuvrir, TEXT("vc_dialogue_ouvrir"));
 	Lire(pOuvrirPassant, TEXT("vc_dialogue_ouvrir_passant"));
 	Lire(pFiche, TEXT("vc_dialogue_fiche"));
 	Lire(pDire, TEXT("vc_dialogue_dire"));
+	Lire(pPreparer, TEXT("vc_dialogue_preparer"));
+	Lire(pPartiel, TEXT("vc_dialogue_partiel"));
 	Lire(pMemoire, TEXT("vc_dialogue_memoire"));
 	Lire(pFermer, TEXT("vc_dialogue_fermer"));
 	Lire(pApercevoir, TEXT("vc_dialogue_apercevoir"));
@@ -80,10 +82,10 @@ FString FVCDialogueDll::Prendre(char* Chaine)
 	return S;
 }
 
-void* FVCDialogueDll::CerveauCharger(const FString& CheminModele, uint32 CouchesGpu, FString& Erreur)
+void* FVCDialogueDll::CerveauCharger(const FString& CheminModele, uint32 CouchesGpu, uint32 Fils, FString& Erreur)
 {
 	char* Err = nullptr;
-	void* C = pCerveauCharger(*FUtf8(CheminModele), CouchesGpu, &Err);
+	void* C = pCerveauCharger(*FUtf8(CheminModele), CouchesGpu, Fils, &Err);
 	if (Err)
 	{
 		Erreur = Prendre(Err);
@@ -123,6 +125,16 @@ FString FVCDialogueDll::Fiche(void* Conv)
 FString FVCDialogueDll::Dire(void* Cerveau, void* Conv, const FString& SituationJson, const FString& Replique)
 {
 	return Prendre(pDire(Cerveau, Conv, *FUtf8(SituationJson), *FUtf8(Replique)));
+}
+
+FString FVCDialogueDll::Preparer(void* Cerveau, void* Conv, const FString& SituationJson)
+{
+	return Prendre(pPreparer(Cerveau, Conv, *FUtf8(SituationJson)));
+}
+
+FString FVCDialogueDll::Partiel(void* Cerveau)
+{
+	return Prendre(pPartiel(Cerveau));
 }
 
 FString FVCDialogueDll::Memoire(void* Conv)

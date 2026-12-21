@@ -113,6 +113,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue") int32 GetNombreDeFermetures() const { return NombreDeFermetures; }
 	UFUNCTION(BlueprintPure, Category = "Dialogue") float GetDureeChargement() const { return DureeChargement; }
 	UFUNCTION(BlueprintPure, Category = "Dialogue") bool EstModeleCharge() const { return bModeleCharge; }
+	/** Secondes entre l'envoi de la réplique de Camille et le premier mot affiché (-1 : aucun mot affiché pour la dernière réplique). */
+	UFUNCTION(BlueprintPure, Category = "Dialogue") float GetDelaiPremierMot() const { return float(DelaiPremierMotMesure); }
+	/** Texte partiel actuellement affiché (vide hors calcul). */
+	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetTextePartiel() const { return TextePartiel; }
 	/** Situation envoyée avec la prochaine réplique (jour, heure, lieu, météo). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue") FString SituationJson();
 	/** Rue ou place la plus proche de Camille (city.json, lieux.json). */
@@ -133,9 +137,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dialogue|Essais")
 	void SimulerFrappe(const FString& Texte);
 
-	/** Réplique partielle (texte du personnage au fil de l'écriture) : à appeler depuis le fil du jeu pendant le calcul, quand le moteur
-	 *  Rust exposera une fonction de réplique partielle (voir Dire : le rappel du fil de travail renvoie ici par AsyncTask). Facultatif :
-	 *  sans appel, « … » reste affiché jusqu'à la réponse complète. Le personnage cesse alors de « réfléchir » et se met à parler. */
+	/** Réplique partielle (texte du personnage au fil de l'écriture) : appelée par Tick (12 fois par seconde pendant un calcul, d'après
+	 *  vc_dialogue_partiel du moteur) ; sans appel, « … » reste affiché jusqu'à la réponse complète. Le personnage cesse alors de
+	 *  « réfléchir » et se met à parler. */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	void ReplicPartielle(const FString& Texte);
 
@@ -194,8 +198,8 @@ private:
 	FString DossierPartie() const;
 	float Nuit() const;
 	void ChargerVille();
-	/** Limite les images par seconde du jeu pendant les calculs (réglage ImagesParSecondeCalcul). */
-	void LimiterImages(bool bLimiter);
+	/** Lit le texte partiel du moteur (fil du jeu, 12 fois par seconde pendant un calcul) et l'affiche. */
+	void LirePartiel();
 
 	/** Exécuté par le fil de travail, dans l'ordre (rien d'autre ne touche à la bibliothèque, au cerveau ni aux conversations). */
 	void Envoyer(TUniqueFunction<void()> Travail);
@@ -215,8 +219,12 @@ private:
 	// Fil du jeu.
 	EVCDialogueEtat Etat = EVCDialogueEtat::Libre;
 	bool bArretEnCours = false;
-	bool bImagesLimitees = false;
-	float MaxFpsAvant = 0.f;
+	double TempsPartiel = 0.0;
+	double TempsDire = 0.0;
+	double TempsPremierMot = -1.0;
+	double DelaiPremierMotMesure = -1.0;
+	uint64 VersionPartiel = 0;
+	int32 GenerationPartielle = 0;
 	std::atomic<int32> TravauxEnCours{0};
 	bool bModeleCharge = false;
 	float DureeChargement = 0.f;
@@ -225,7 +233,7 @@ private:
 	FString TextePartiel;
 	int32 NombreDeTours = 0;
 	int32 NombreDeFermetures = 0;
-	int32 Generation = 0;
+	std::atomic<int32> Generation{0};
 	double TempsAdieu = 0.0;
 	double TempsMessage = 0.0;
 	FString Message;

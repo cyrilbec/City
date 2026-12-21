@@ -18,7 +18,7 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Chemins")
 	FString CheminDll;
 
-	/** Modèle GGUF (VC_DIALOGUE_MODELE ; défaut <dépôt>/dialogue/modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf). */
+	/** Modèle GGUF (VC_DIALOGUE_MODELE ; défaut <dépôt>/dialogue/modeles/gemma4/gemma-4-E4B-it-Q3_K_S.gguf). */
 	UPROPERTY(config, EditAnywhere, Category = "Chemins")
 	FString CheminModele;
 
@@ -38,16 +38,14 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Partie")
 	FString Partie;
 
-	/** Couches du modèle (40 en tout) sur la carte graphique (999 : toutes, ~8,3 Go ; 0 : processeur seul ; VC_COUCHES_GPU).
-	 *  24 par défaut : à côté du jeu (~12 Go), le modèle entier déborde de la mémoire graphique (« Video memory has been exhausted »,
-	 *  réponses de 60 à 70 s) ; avec 24 couches le jeu reste dans son budget (mesures dans docs/UNREAL.md, « Dialogue en jeu »). */
+	/** Couches du modèle sur la carte graphique : 0 = processeur seul, rien en mémoire graphique (défaut, VC_COUCHES_GPU).
+	 *  Gemma 4 E4B tourne sur le processeur seul pour ne pas toucher aux performances graphiques du jeu. */
 	UPROPERTY(config, EditAnywhere, Category = "Modèle")
-	int32 CouchesGpu = 24;
+	int32 CouchesGpu = 0;
 
-	/** Images par seconde du jeu tant que le modèle calcule (t.MaxFPS ; 0 : pas de limite ; VC_DIALOGUE_IPS) : la carte graphique
-	 *  sert alors surtout au modèle. Le réglage précédent de t.MaxFPS est rendu dès que le calcul est fini. */
+	/** Fils de calcul du modèle sur le processeur (VC_DIALOGUE_FILS ; défaut 4). Plus de fils, réponses plus rapides, mais moins de processeur pour le jeu. */
 	UPROPERTY(config, EditAnywhere, Category = "Modèle")
-	float ImagesParSecondeCalcul = 0.f;
+	int32 Fils = 4;
 
 	/** Distance maximale (cm) entre Camille et la personne abordée. */
 	UPROPERTY(config, EditAnywhere, Category = "Jeu")
@@ -77,6 +75,6 @@ public:
 	FString Ville() const;
 	FString DossierPartie() const;
 	int32 Couches() const;
-	float IpsCalcul() const;
+	int32 NombreDeFils() const;
 	static FString Depot();
 };
