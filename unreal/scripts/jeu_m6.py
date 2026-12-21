@@ -28,7 +28,7 @@ RACINE = PROJET.parent.parent
 SORTIE = Path(ENV.get("VC_SORTIE") or RACINE / "out" / "vieux_carre" / "unreal" / "captures" / "m6_interactions")
 PREMIER = float(ENV.get("VC_PREMIER") or 60)
 PAS = float(ENV.get("VC_PAS") or 0.5)
-PLANCHER = ENV.get("VC_PLANCHER", "1") == "1"         # plancher d'essai sous la promenade de la berge (voir tick_interne, phase debut)
+PLANCHER = ENV.get("VC_PLANCHER", "0") == "1"         # plancher d'essai sous la promenade (inutile depuis le 21/12 : faces de la berge retournées, voir alentours.riverfront)
 PRISES = [x for x in (ENV.get("VC_PRISES") or "banc_face,banc_profil,rambarde_face,rambarde_profil").split(",") if x]
 SHOTS = PROJET / "Saved" / "Screenshots" / "WindowsEditor"
 UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

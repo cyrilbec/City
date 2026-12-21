@@ -381,17 +381,26 @@ def riverfront(city, b, inst, ys, gx0, gx1):
     zone = (xc - 330, xc + 330) if jack else (x0, x1)
     z0 = .16
 
+    # Sens des faces : le dessus d'une bande regarde vers le haut, un mur vers son côté bas (vers = +1 : vers la ville, -1 : vers le fleuve).
+    # Unreal (Chaos) ignore les faces vues de dos : une bande tournée vers le bas s'affiche (matériau double face) mais ne porte personne
+    # (promenade de la berge traversée en jeu jusqu'au 21/12).
     def band(d0, d1, za, zb, mat, xa=gx0, xb=gx1, col=(1, 1, 1)):
-        b.face([(xa, Y(d0), za), (xb, Y(d0), za), (xb, Y(d1), zb), (xa, Y(d1), zb)], mat, col,
-               [(xa, d0), (xb, d0), (xb, d1), (xa, d1)] if abs(za - zb) < 1e-6 else None)
+        pts = [(xa, Y(d0), za), (xb, Y(d0), za), (xb, Y(d1), zb), (xa, Y(d1), zb)]
+        uv = [(xa, d0), (xb, d0), (xb, d1), (xa, d1)] if abs(za - zb) < 1e-6 else None
+        if (xb - xa) * (Y(d1) - Y(d0)) < 0:                            # sens horaire vu de dessus : normale vers le bas
+            pts, uv = pts[::-1], (uv[::-1] if uv else None)
+        b.face(pts, mat, col, uv)
 
-    def wall(d, za, zb, mat, xa=gx0, xb=gx1, col=(1, 1, 1)):
-        b.face([(xa, Y(d), za), (xb, Y(d), za), (xb, Y(d), zb), (xa, Y(d), zb)], mat, col)
+    def wall(d, za, zb, mat, xa=gx0, xb=gx1, col=(1, 1, 1), vers=1):
+        pts = [(xa, Y(d), za), (xb, Y(d), za), (xb, Y(d), zb), (xa, Y(d), zb)]
+        if -(xb - xa) * (zb - za) * vers < 0:                          # normale (0, -(xb-xa)(zb-za), 0) : du côté voulu
+            pts = pts[::-1]
+        b.face(pts, mat, col)
 
     # trottoir côté fleuve, bordure
-    wall(0, 0, z0, "curb", gx0, gx1)
+    wall(0, 0, z0, "curb", gx0, gx1, vers=1)                            # bordure vue de la chaussée
     band(0, D["side"], z0, z0, "sidewalk")
-    wall(D["side"], z0 - .02, z0, "curb")
+    wall(D["side"], z0 - .02, z0, "curb", vers=-1)
     # terre-plein : pelouse, dallage devant le parc
     band(D["side"], D["apron"], z0 - .03, z0 - .03, "grass", gx0, xc - W)
     band(D["side"], D["apron"], z0 - .03, z0 - .03, "grass", xc + W, gx1)
@@ -400,7 +409,7 @@ def riverfront(city, b, inst, ys, gx0, gx1):
         band(D["side"], D["apron"], z0 - .005, z0 - .005, "brickpave", xc - 5, xc + 5)
     # voie ferrée : ballast, traverses, rails
     band(D["apron"], D["rail"], z0 + .02, z0 + .12, "aggregate")
-    wall(D["apron"], z0 - .03, z0 + .02, "curb")
+    wall(D["apron"], z0 - .03, z0 + .02, "curb", vers=1)
     r0, r1 = D["apron"] + (D["rail"] - D["apron"]) * .3, D["apron"] + (D["rail"] - D["apron"]) * .3 + 1.435
     for yy in (Y(r0), Y(r1)):
         b.box(ID, gx0, gx1, yy - .035, yy + .035, z0 + .12, z0 + .27, "iron", "#5a5048")
@@ -426,7 +435,7 @@ def riverfront(city, b, inst, ys, gx0, gx1):
             b.box(ID, xa, xb, Y(d0 + run * (i + 1)), Y(d0 + run * i), z0 - .02, zb + .35, "stone_smooth", "#c3beb2")
     # crête : promenade, garde-corps
     band(D["gradins"], D["crest"], zc, zc, "sidewalk")
-    wall(D["crest"], zc, zc - .25, "curb")
+    wall(D["crest"], zc, zc - .25, "curb", vers=-1)
     # côté fleuve : talus herbeux, quai, mur
     band(D["crest"], D["slope"], zc, WHARF_Z, "grass")
     band(D["slope"], D["wharf"], WHARF_Z, WHARF_Z, "brickpave")
