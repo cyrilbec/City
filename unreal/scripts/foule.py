@@ -31,6 +31,7 @@ import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import obstacles                                     # objets solides vus d'en haut : vérification et correction des trajets (M4), Python pur
+import metiers                                       # serveurs, livreurs, balayeurs (M7) : lieux et trajets, Python pur
 
 ENV = os.environ
 T0 = time.time()
@@ -51,6 +52,7 @@ GRAINE = int(ENV.get("VC_GRAINE") or 7)
 EXPORT_INST = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal") / "instances.bin"
 M4 = ENV.get("VC_M4") != "0"                   # trajets vérifiés et corrigés contre les objets solides (obstacles.py) ; 0 : ancien placement (mesure « avant »)
 M4_GARDE = M4 and ENV.get("VC_M4_GARDE") != "0"  # un seul trajet ou figurant qui touche un objet après correction : l'étape échoue, rien n'est enregistré
+METIERS = ENV.get("VC_METIERS") != "0"          # (M7) serveurs, livreurs et balayeurs (metiers.py, joués par VCMetiers.cpp) ; 0 : aucun
 P = "/Game/Passants"            # personnages, animations, textures, matériaux
 F = "/Game/Foule"               # Blueprints des agents
 JEU = "/Game/Ville"
@@ -1990,6 +1992,12 @@ class TrajetsFautifs(RuntimeError):
 
 
 PAS_SPLINE = 3.0                                 # m : longueur maximale d'un segment de la spline d'un marcheur (place libre latérale, M4)
+# (M7) corps des métiers (passants.json) ; serveurs : variante à tablier si elle est importée (vivant.py, étape metiers)
+METIERS_CORPS = {"serveur": ("Male_Adult_14", "Female_Adult_01", "Male_Adult_16", "Female_Adult_15"),
+                 "livreur": ("Delivery_Male_01", "Male_Adult_03", "Delivery_Male_01", "Male_Adult_13", "Delivery_Male_01", "Male_Adult_07"),
+                 "balayeur": ("Construction_Male_01", "Construction_Male_02")}
+# tenues (linéaires : haut, bas) par (genre, uniforme d'origine) : serveurs en chemise blanche et pantalon noir ; livreurs en civil, tons de travail
+METIERS_TENUES = {("serveur", False): (0.80, 0.80, 0.76, 0.035, 0.035, 0.04), ("livreur", False): (0.12, 0.10, 0.08, 0.06, 0.07, 0.09)}
 ASSIS_SUR = re.compile(r"^(chaise|bench)$")      # sièges : un figurant assis est dedans par définition
 TABLES = re.compile(r"^(gueridon|table_nappe)$")  # tables : un figurant assis à table a les genoux dessous
 LIGNE_LIBRE = 0.75                                     # m entre un figurant debout et la ligne d'un marcheur
@@ -2239,6 +2247,7 @@ def etape_placer():
         return n
 
     lignes_m4 = {}                                       # case de 2 m -> points des lignes des marcheurs déjà posés (M4)
+    assis_table = []                                     # (M7) clients assis à une table : terrasses occupées, servies par les serveurs
 
     def pres_ligne(x, y, rayon):
         """Un point d'une ligne de marcheur (membre de groupe compris) à moins de `rayon` m : un figurant debout là le bloquerait."""
@@ -2306,6 +2315,8 @@ def etape_placer():
             x, y = place
         a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{compte['debout'] + compte['assis']}", "Foule/Figes")
         m4_figes.append((a.get_actor_label(), x, y, z, deg, filtre))
+        if activite == "table":
+            assis_table.append((x, y))
         habille(a, p, clip, rng, sexe)
         ax, ay = ancre or (x, y)
         etiquette_dialogue(a, p, graine(p, activite, ax, ay), activite, profil)
@@ -2500,6 +2511,54 @@ def etape_placer():
         if voiture(l0, rng.choice(CALECHES), 2.2, rng.uniform(1.0, 2.5), f"Caleche_{compte['caleches']}"):
             compte["caleches"] += 1
     log("voitures :", compte["voitures"], "; calèches :", compte["caleches"])
+    # ---- (M7) métiers de la rue : serveurs des terrasses occupées, livreurs au diable, balayeurs du caniveau de Bourbon (metiers.py ; tirages
+    # à part : le reste de la foule ne change pas). Les trajets sont contrôlés contre les objets et la garde finale les reprend.
+    poses_metiers = []
+    if METIERS:
+        rng_m = random.Random(GRAINE + 61)
+        debout = [(x_, y_) for _l, x_, y_, _z, deg_, _f in m4_figes if deg_ >= 0.3]
+        ms, bilan_m = metiers.planifie(vie, net, obs, permis, debout, assis_table, interdit, rng_m)
+        metiers.marges_serveurs(obs, permis, ms)
+        par_genre = {"serveur": [], "livreur": [], "balayeur": []}
+        for m in ms:
+            par_genre[m["genre"]].append(m)
+        donnees = []
+        for genre, liste in par_genre.items():
+            for i, m in enumerate(liste):
+                who = METIERS_CORPS[genre][i % len(METIERS_CORPS[genre])]
+                p = next(q for q in inv["personnages"] if q["personnage"] == who and q["variante"] == 0)
+                if genre == "serveur" and EAL.does_asset_exist(f"{P}/Personnages/{who}/SKM_{who}_vtablier"):
+                    p = dict(p, variante="tablier")
+                if genre == "serveur":
+                    d0 = m["_tables"][0]["chemin"]
+                    depart, vers = m["porte"], (d0[1][0] - d0[0][0], d0[1][1] - d0[0][1])
+                elif genre == "livreur":
+                    depart, vers = m["_chemin"][0], (m["_chemin"][1][0] - m["_chemin"][0][0], m["_chemin"][1][1] - m["_chemin"][0][1])
+                else:
+                    depart, vers = m["_boucle"][0], (m["_boucle"][1][0] - m["_boucle"][0][0], m["_boucle"][1][1] - m["_boucle"][0][1])
+                label = f"Metier_{genre}_{i}"
+                m["acteur"] = label
+                cap = math.degrees(math.atan2(vers[1], vers[0]))
+                a = spawn_bp(cls_f, ue_vec(*depart), unreal.Rotator(0, 0, ue_cap(cap)), label, "Foule/Metiers")
+                habille(a, p, "idle_neutral_01", rng_m, p["sexe"])
+                tenue = METIERS_TENUES.get((genre, bool(p["metier"])), ())
+                for nom_c, v in zip(CPD, tenue):
+                    a.set_editor_property(nom_c, float(v))
+                act, prof = {"serveur": ("porte", "serveur"), "livreur": ("porte", "livreur"), "balayeur": ("attente", None)}[genre]
+                etiquette_dialogue(a, p, graine(p, act, depart[0], depart[1]), act, prof)
+                a.set_editor_property("tags", list(a.get_editor_property("tags")) + [unreal.Name(f"vc_metier={genre}"), unreal.Name(f"vc_metier_id={len(donnees)}")])
+                d = metiers.vers_ue(m)
+                d.update({"id": len(donnees), "acteur": label, "personnage": who, "sexe": p["sexe"], "echelle": p["echelle"],
+                          "v_marche": round(100 * p["echelle"] * clips[p["sexe"]]["marche"]["vitesse_ms"], 1),
+                          "v_lente": round(100 * p["echelle"] * clips[p["sexe"]]["marche_lente"]["vitesse_ms"], 1)})
+                donnees.append(d)
+                poses_metiers.append(m)
+                compte["metiers"] = compte.get("metiers", 0) + 1
+        compte["metiers_detail"] = {g: len(v) for g, v in par_genre.items()}
+        compte["metiers_bilan"] = bilan_m
+        log("métiers (M7) :", compte["metiers_detail"], bilan_m)
+        if os.environ.get("VC_HORS_UNREAL") != "1":
+            (PROJET / "Data" / "metiers.json").write_text(json.dumps({"format": "metiers/1", "graine": GRAINE + 61, "metiers": donnees}, ensure_ascii=False, indent=1), encoding="utf-8")
     # (M4) garde finale : chaque marcheur posé (sur sa ligne) et chaque figurant, contre tous les objets solides
     restants = []
     for lab, route_, cote_ in m4_routes:
@@ -2509,6 +2568,9 @@ def etape_placer():
         d_, ob_ = obs.plus_proche(x_, y_, z_, filtre_)
         if d_ < deg_:
             restants.append({"acteur": lab, "x": round(x_, 2), "y": round(y_, 2), "distance_m": round(d_, 2), **{k: v for k, v in ob_.decrit().items() if k not in ("x", "y")}})
+    for m in poses_metiers:                              # (M7) métiers : corps, plateau, diable, chariot, balai le long de leurs trajets
+        restants += metiers.controle(obs, m)
+    m4["metiers_controles"] = len(poses_metiers)
     m4["restants"] = len(restants)
     globals()["_M4_DERNIER"] = (obs, m4_routes, restants)        # (pour l'examen hors Unreal)
     m4["marcheurs_poses"] = len(m4_routes)
