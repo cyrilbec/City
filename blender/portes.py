@@ -16,7 +16,8 @@ Proportions :
   vantaux de 1,59 x 3,36 m, 9 cm d'épaisseur, trois panneaux à plate-bande par vantail (proportions de l'ancien portail de details.portal),
   pentures et gonds de fer, poignée à béquille et rosace de bronze des deux côtés ; bois sombre (`beam`, comme l'ancien portail).
 - Napoléon : portes-fenêtres de 1,30 m (dormant de 14 cm, plan_salles.json de references/napoleon_house/modele) : deux vantaux de 0,505 m,
-  panneau plein en bas (0,95 m du plan x kz), vitrage à petits bois 2 x 5, bouton de bronze, fiches de fer ; porte d'angle de 1,30 x 2,85 m :
+  panneau plein en bas (0,95 m du plan x kz), vitrage à petits bois 2 x 5, grillage losange de fer côté rue (celui que le modèle de la salle
+  posait devant les portes-fenêtres fermées ; il tourne avec le vantail), bouton de bronze, fiches de fer ; porte d'angle de 1,30 x 2,85 m :
   deux vantaux de 0,645 m du même dessin. Bois peint sombre (`trimc`, couleur du dormant de l'intérieur), verre `shopglass`.
 """
 import math
@@ -108,9 +109,10 @@ def vantail_panneaux(L, H, e, sens, bois="beam", fer="iron"):
 
 
 # ------------------------------------------------------------------ vantail de porte-fenêtre (Napoléon)
-def vantail_croisee(L, H, e, sens, zp, cols=2, rangs=5, bois="trimc", teinte="#2e2219", verre="shopglass"):
+def vantail_croisee(L, H, e, sens, zp, cols=2, rangs=5, bois="trimc", teinte="#2e2219", verre="shopglass", grillage=False):
     """Vantail de porte-fenêtre : montants et traverses de 7 cm, panneau plein du bas (jusqu'à zp) à cadre mouluré des deux côtés, vitrage à
-    petits bois (cols x rangs), boutons de bronze et fiches. Rend (MeshBuf, poignée extérieure, poignée intérieure)."""
+    petits bois (cols x rangs), boutons de bronze et fiches ; grillage : treillis losange de fer devant le vitrage, côté rue (voir grillage).
+    Rend (MeshBuf, poignée extérieure, poignée intérieure)."""
     b = MeshBuf()
     x0, m = .004, .07
     yy = _y(sens, 0., e)
@@ -134,6 +136,8 @@ def vantail_croisee(L, H, e, sens, zp, cols=2, rangs=5, bois="trimc", teinte="#2
         v = h0 + (h1 - h0) * j / rangs
         b.box(ID, g0, g1, *yg, v - .013, v + .013, bois, teinte)
     _vitre(b, sens, e, g0, g1, h0, h1, verre)
+    if grillage:
+        _grillage(b, sens, e, g0, g1, h0 - .04, h1)
     for z in (.25, H - .25):                                          # fiches
         b.frustum(ID, 0., 0., .009, .009, z - .06, z + .06, 6, "iron")
     pts = {}
@@ -144,6 +148,35 @@ def vantail_croisee(L, H, e, sens, zp, cols=2, rangs=5, bois="trimc", teinte="#2
         b.box(ID, xb - .018, xb + .018, *_y(sens, w1, w2), zb - .018, zb + .018, "bronze", BRONZE)
         pts[cote] = (xb, -sens * (w1 + w2) / 2, zb)
     return b, pts["ext"], pts["int"]
+
+
+def _grillage(b, sens, e, x0, x1, z0, z1, maille=.05, fil=.0018, fer="iron", teinte="#262626"):
+    """Grillage à mailles losange devant le vitrage, côté extérieur, solidaire du vantail (il tourne avec lui) : celui du modèle de la salle
+    (references/napoleon_house/modele, build_salles.py, `grille` de mat_salles.py : maille de 5 cm tournée de 45 degrés, fil noir de 3 à 4 mm,
+    cadre de 4 cm), autrefois posé fixe devant les portes-fenêtres fermées. Ici en fils véritables (tubes de fer), pas en texture transparente :
+    aucun matériau nouveau dans Unreal. Cadre plat de 2,5 x 1,5 cm sur la face extérieure, fils à 1 cm de la face."""
+    t, hc = .025, .015
+    yc = _cote(sens, e, "ext", 0., hc)
+    b.box(ID, x0, x1, *yc, z0, z0 + t, fer, teinte)                  # cadre
+    b.box(ID, x0, x1, *yc, z1 - t, z1, fer, teinte)
+    b.box(ID, x0, x0 + t, *yc, z0 + t, z1 - t, fer, teinte)
+    b.box(ID, x1 - t, x1, *yc, z0 + t, z1 - t, fer, teinte)
+    y = -sens * (e + .01)
+    a0, a1, c0, c1 = x0 + t * .5, x1 - t * .5, z0 + t * .5, z1 - t * .5   # fils arrêtés au milieu du cadre
+    pas = maille * math.sqrt(2.)                                       # fils à 5 cm l'un de l'autre, à 45 degrés : 7,1 cm le long de x
+    for k in (1, -1):                                                  # z = k * x + q : deux familles de diagonales
+        qs = (c0 - k * a1, c1 - k * a0) if k > 0 else (c0 + a0, c1 + a1)
+        q = qs[0] + (pas / 2 - (qs[0] % pas))
+        while q < qs[1]:
+            pts = []
+            for xa, za in ((a0, k * a0 + q), (a1, k * a1 + q), ((c0 - q) / k, c0), ((c1 - q) / k, c1)):
+                if a0 - 1e-6 <= xa <= a1 + 1e-6 and c0 - 1e-6 <= za <= c1 + 1e-6:
+                    pts.append((xa, za))
+            pts = sorted(set((round(xa, 6), round(za, 6)) for xa, za in pts))
+            if len(pts) >= 2 and math.dist(pts[0], pts[-1]) > .01:
+                (xa, za), (xb, zb) = pts[0], pts[-1]
+                b.tube([(xa, y, za), (xb, y, zb)], fil, fer, teinte, n=4)
+            q += pas
 
 
 # ------------------------------------------------------------------ bâtiments
@@ -185,7 +218,7 @@ def napoleon(C, notch, plan, parent, R=.17):
             a = math.atan2(C.v[1], C.v[0]) + (0. if k < 0 else math.pi)
             # intérieur = +s de C ; Y local = X tourné de +90 degrés : pour X = +v, Y = -u (vers -s) : sens -1 ; pour X = -v, Y = +u : sens +1
             sens = -1 if k < 0 else 1
-            mb, p_ext, p_int = vantail_croisee(L, H, e, sens, zp)
+            mb, p_ext, p_int = vantail_croisee(L, H, e, sens, zp, grillage=True)
             obs.append(pose(parent, f"porte_napoleon_{c:.2f}_{'a' if k < 0 else 'b'}".replace(".", "_"), mb, C.p(s_ax, d_h, sol + .005), a, sens,
                             batiment="napoleon", largeur=L, hauteur=H, angle=90., ouverte=ouverte, poignee=p_ext, poignee_int=p_int,
                             epaisseur=e))
