@@ -54,7 +54,7 @@
    "coord_uv"
   ],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "bark",
   "source": "ue_v2"
  },
@@ -1073,7 +1073,7 @@
    "geometrie_position"
   ],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "husk",
   "source": "ue_v2"
  },
@@ -1105,7 +1105,7 @@
   "lit": [
    "Color"
   ],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "jacaranda_tree_branches",
   "source": "ue_v2"
  },
@@ -1128,7 +1128,7 @@
   "lit": [
    "Color"
   ],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "jacaranda_tree_trunk",
   "source": "ue_v2"
  },
@@ -1912,7 +1912,7 @@
    "coord_uv"
   ],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "palmbark",
   "source": "ue_v2"
  },
@@ -2361,7 +2361,7 @@
    "uvmap"
   ],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "tree_small_02_branches",
   "source": "ue_v2"
  },
@@ -2380,7 +2380,7 @@
   "asset": "/Game/Ville/Materiaux/MI_tree_small_02_trunk.MI_tree_small_02_trunk",
   "indices": [],
   "lit": [],
-  "maitre": "M_Surface",
+  "maitre": "M_SurfaceVent",
   "slot": "tree_small_02_trunk",
   "source": "ue_v2"
  },
