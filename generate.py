@@ -52,35 +52,87 @@ UPROJET = ROOT / "unreal" / "VieuxCarre" / "VieuxCarre.uproject"
 PROCESSUS_EXPORT = 3          # processus Blender en parallèle pour un export complet (chacun ouvre ville.blend : environ 6 Go de mémoire)
 
 
-def sources_hash(preset, seed):
-    """Empreinte de tout ce qui fabrique ville.blend : plan (cityforge), scripts Blender (sauf l'export vers Unreal), fiche, graine, assets, références."""
+# Empreinte des sources de ville.blend. Les fichiers que la construction écrit elle-même dans assets/ ou references/ (textures peintes de
+# build_coque.py, pyc des modules importés) n'en sont pas : sinon chaque reconstruction rend la suivante périmée (constaté le 21/12).
+#  - __pycache__ et .pyc sont ignorés ; les sources texte (.py, .json...) sont lues en entier, les autres fichiers comptent par leur taille ;
+#  - une image écrite pendant la construction est notée « dérivée » dans etat_build.json et ignorée ensuite : elle est refaite par un script
+#    dont le texte, lui, est compté. Les autres fichiers sont pris tels qu'ils étaient avant la construction : un fichier modifié pendant
+#    qu'elle tournait reste vu comme changé.
+TEXTES = {".py", ".json", ".txt", ".csv", ".md", ".glsl", ".osl"}
+IMAGES = {".png", ".jpg", ".jpeg", ".exr", ".tif", ".tiff", ".tga", ".hdr", ".webp"}
+
+
+def fichiers_sources(preset):
+    """{chemin relatif : empreinte} de tout ce qui fabrique ville.blend : plan (cityforge), scripts Blender (sauf l'export vers Unreal), fiche, assets, références."""
     import hashlib
-    h = hashlib.blake2b(digest_size=12)
-    fichiers = sorted(ROOT.glob("cityforge/**/*.py")) + sorted(p for p in (ROOT / "blender").glob("*.py") if p.name != "export_unreal.py") + [Path(preset)]
-    for f in fichiers:
-        h.update(f.relative_to(ROOT).as_posix().encode() if f.is_relative_to(ROOT) else f.name.encode())
-        h.update(f.read_bytes())
+    res = {}
+    for f in sorted(ROOT.glob("cityforge/**/*.py")) + sorted(p for p in (ROOT / "blender").glob("*.py") if p.name != "export_unreal.py") + [Path(preset)]:
+        f = Path(f).resolve()
+        cle = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name
+        res[cle] = hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest()
     for d in ("assets", "references"):
         for f in sorted((ROOT / d).rglob("*")):
-            if f.is_file():
-                h.update(f"{f.relative_to(ROOT).as_posix()}:{f.stat().st_size}".encode())
+            if "__pycache__" in f.parts or f.suffix.lower() == ".pyc" or not f.is_file():
+                continue
+            cle = f.relative_to(ROOT).as_posix()
+            res[cle] = (hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest() if f.suffix.lower() in TEXTES else f"t{f.stat().st_size}")
+    return res
+
+
+def combine_sources(fichiers, seed, derives=()):
+    import hashlib
+    h = hashlib.blake2b(digest_size=12)
+    ignores = set(derives)
+    for cle in sorted(fichiers):
+        if cle not in ignores:
+            h.update(f"{cle}:{fichiers[cle]}\n".encode())
     h.update(str(seed).encode())
     return h.hexdigest()
 
 
-def etat_blender(out, preset, seed):
-    """(à jour ?, empreinte, état enregistré) : ville.blend est à jour si les sources n'ont pas changé depuis sa construction."""
-    scene = out / "ville.blend"
-    h = sources_hash(preset, seed)
+def derives_ecrits(depuis_ns):
+    """Images de assets/ et references/ écrites depuis depuis_ns (pendant la construction) : chemins relatifs."""
+    res = []
+    for d in ("assets", "references"):
+        for f in (ROOT / d).rglob("*"):
+            if f.suffix.lower() in IMAGES and "__pycache__" not in f.parts and f.is_file() and f.stat().st_mtime_ns >= depuis_ns:
+                res.append(f.relative_to(ROOT).as_posix())
+    return sorted(res)
+
+
+def lit_etat_build(out):
     f = out / "etat_build.json"
-    e = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    ok = scene.exists() and e.get("sources") == h and e.get("taille") == scene.stat().st_size and e.get("mtime_ns") == scene.stat().st_mtime_ns
-    return ok, h
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
-def note_build(out, h):
+def sources_hash(preset, seed, derives=None):
+    """Empreinte de tout ce qui fabrique ville.blend (voir fichiers_sources), sans les fichiers dérivés."""
+    return combine_sources(fichiers_sources(preset), seed, derives or ())
+
+
+def etat_blender(out, preset, seed):
+    """(à jour ?, empreinte, fichiers) : ville.blend est à jour si les sources n'ont pas changé depuis sa construction.
+    fichiers : empreintes par fichier prises maintenant (avant une éventuelle construction), à passer à note_build."""
     scene = out / "ville.blend"
-    (out / "etat_build.json").write_text(json.dumps({"sources": h, "taille": scene.stat().st_size, "mtime_ns": scene.stat().st_mtime_ns}), encoding="utf-8")
+    e = lit_etat_build(out)
+    fichiers = fichiers_sources(preset)
+    h = combine_sources(fichiers, seed, e.get("derives", ()))
+    ok = scene.exists() and e.get("sources") == h and e.get("taille") == scene.stat().st_size and e.get("mtime_ns") == scene.stat().st_mtime_ns
+    return ok, (h, fichiers, seed)
+
+
+def note_build(out, hs, depuis_ns=None):
+    """Enregistre ville.blend comme construite d'après les sources hs (de etat_blender, prises avant la construction).
+    depuis_ns : début de la construction ; les images écrites depuis sont notées dérivées et sorties de l'empreinte."""
+    _h, fichiers, seed = hs
+    scene = out / "ville.blend"
+    derives = set(lit_etat_build(out).get("derives", ()))
+    if depuis_ns is not None:
+        derives |= set(derives_ecrits(depuis_ns))
+    derives = sorted(d for d in derives if (ROOT / d).exists())
+    h = combine_sources(fichiers, seed, derives)
+    (out / "etat_build.json").write_text(json.dumps({"sources": h, "derives": derives, "taille": scene.stat().st_size,
+                                                     "mtime_ns": scene.stat().st_mtime_ns}, ensure_ascii=False, indent=0), encoding="utf-8")
 
 
 def lance_export(out, exp, zone, complet, partie_n):
@@ -168,11 +220,15 @@ def vers_unreal(a, out, preset=None, seed=None):
     if not (out / "ville.blend").exists() or not ok_blend:
         if not a.scene:
             print("Blender : sources changées ou ville.blend absente : reconstruction (sans rendus).")
+            debut_ns = time.time_ns()
             code = lance_blender("blender/build_city.py", [str(out), "--shots", ""])
             if code:
                 return code
             refait.append("Blender (scène)")
-        note_build(out, hs)
+            note_build(out, hs, debut_ns)
+        else:                                  # --3d : construite plus haut ; sources prises avant cette construction
+            avant = getattr(a, "sources_avant", None)
+            note_build(out, avant[1] if avant else hs, avant[0] if avant else None)
     else:
         saute.append("Blender (ville.blend à jour)")
     # 1b. vie.json : ses chaises, bancs et figurants viennent de ville.blend ; s'il est plus ancien qu'elle, les passants assis de foule.py
@@ -341,6 +397,8 @@ def main():
     noir = [v for v in vues if v in NUIT]
     jobs += [["--no-save", "--shots", ",".join(jour)]] if jour else []
     jobs += [["--no-save", "--samples", "320", "--shots", ",".join(noir)]] if noir else []
+    if a.unreal and a.scene:
+        a.sources_avant = (time.time_ns(), etat_blender(out, a.preset, cfg.get("seed"))[1])
     for j in jobs:
         j += ["--meteo", a.meteo] if a.meteo != "soleil" else []
         r = subprocess.run([blender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P",
