@@ -12,7 +12,8 @@ Ce que l'on obtient (réglages en tête de fichier) :
   - inertie : accélération progressive après un petit temps de réaction, freinage proportionnel à la vitesse, frottement au sol faible (le virage se fait en arc
     d'autant plus large que l'on va vite), rotation du corps plus lente à grande vitesse ; ralentissement dans les escaliers et les montées ;
   - corps : inclinaison dans les virages (roulis) et en avant à l'accélération (tangage) par les os de la colonne, marche sur place quand on pivote à l'arrêt ;
-  - marches : le maillage est lissé sur les marches (la capsule monte d'un coup, le corps la rattrape en 0,1 s) ;
+  - marches : le maillage est lissé sur les marches (la capsule monte d'un coup, le corps la rattrape en 0,1 s) ; la caméra aussi, plus lentement
+    (chantier M5, `CAM_LISSE` : environ 0,2 s ; les pieds de Camille sont posés sur la marche par `pieds.py`) ;
   - caméra : à l'épaule, retard en position et en rotation, recentrage lent derrière le personnage, balancement accordé aux pas, champ plus large en course.
 """
 import json
@@ -32,7 +33,7 @@ BPT = "BlueprintToolsets.BlueprintDslToolset"
 ABT = "AnimBlueprintToolset.AnimBlueprintDslToolset"
 L = unreal.BlueprintEditorLibrary
 EAL = unreal.EditorAssetLibrary
-VERSION = "6"
+VERSION = "7"
 
 # ------------------------------------------------------------------ réglages (cm, cm/s)
 V_LENT = float(ENV.get("VC_V_LENT") or 90)
@@ -46,6 +47,7 @@ ROT_LENT, ROT_VITE = 250.0, 120.0                     # degrés par seconde du c
 ROT_SURPLACE = float(ENV.get("VC_ROT_SURPLACE") or 180)   # virage sur place (chantier M2) : degrés par seconde, capsule tenue immobile
 SURPLACE_COS, SURPLACE_FIN = 0.5, 0.8                # au départ de l'arrêt, plus de 60 degrés entre le corps et l'entrée : tourner sur place jusqu'à 37 degrés
 SURPLACE_COS_MIN = -0.5                              # au-delà de 120 degrés, pas de virage sur place : le départ avec reprise d'axe à 180 degrés du motion matching s'en charge
+CAM_LISSE = float(ENV.get("VC_CAM_MARCHE") or 4.5)    # chantier M5 : la caméra rattrape une marche ou une bordure en ~1/4,5 s (1/s, FInterpTo)
 STRIDE_MIN = 0.5                                     # échelle du pas à 0,9 m/s (la marche du mannequin fait des pas de 2,2 m à 3 m/s)
 RACE_ANIM = 300.0                                     # vitesse naturelle des animations de marche du mannequin (cm/s) ; la course est à 600
 
@@ -141,8 +143,8 @@ def normax(a):
 # ------------------------------------------------------------------ BP_Promeneur : variables, fonctions, événements
 VARS_BP = {
     "double": ["VCons", "VCible", "TInput", "AccMax", "ZPrec", "MeshDZ", "MeshZ0", "Climb", "EscHaut", "EscBas", "Phase", "TLook", "CtrlYawPrec",
-               "CtrlPitchPrec", "TShift", "DernierShift", "FactPente", "TSurPlace"],
-    "bool": ["bLent", "bCourse", "bSprint", "bPad", "bInit", "bSurPlace"],
+               "CtrlPitchPrec", "TShift", "DernierShift", "FactPente", "TSurPlace", "CamDZ", "BoomZ0"],
+    "bool": ["bLent", "bCourse", "bSprint", "bPad", "bInit", "bSurPlace", "bM5Coupe"],
 }
 FONCTIONS_BP = {"MajAllure": "Dt", "MajSol": "Dt", "MajCamera": "Dt"}
 
@@ -233,10 +235,12 @@ def dsl_sol():
   (params (Dt :type "Float (double-precision)"))
   (bind cmc (`self.CharacterMovement`))
   (bind mesh (`self.Mesh`))
+  (bind boom (`self.CameraBoom`))
   (bind vit (`KismetMathLibrary.VSizeXY` (`self.GetVelocity`)))
   (bind z (.z (`self.K2_GetActorLocation`)))
   (if (not {S('bInit')})
     {setS('MeshZ0', '(.z (`SceneComponent.RelativeLocation` mesh))')}
+    {setS('BoomZ0', '(.z (`SceneComponent.RelativeLocation` boom))')}
     {setS('ZPrec', 'z')}
     {setS('bInit', 'true')})
   (bind dz {sub('z', S('ZPrec'))})
@@ -244,11 +248,16 @@ def dsl_sol():
   (bind marche_pas (and marche (> {absf('dz')} {add('4.0', mul('0.4', 'vit', fmin('Dt', '0.033')))}) (< {absf('dz')} 60.0)))
   (if marche_pas
     {setS('MeshDZ', sub(S('MeshDZ'), 'dz'))}
+    (if (not {S('bM5Coupe')}) {setS('CamDZ', fclamp(sub(S('CamDZ'), 'dz'), '-60.0', '60.0'))})
     (if (> dz 0.0) {setS('EscHaut', '1.0')} (else {setS('EscBas', '1.0')}))
     (else {setS('Climb', finterp(S('Climb'), div('dz', fmax('Dt', '0.001')), 'Dt', '4.0'))}))
   {setS('EscHaut', finterp(S('EscHaut'), '0.0', 'Dt', '1.2'))}
   {setS('EscBas', finterp(S('EscBas'), '0.0', 'Dt', '1.2'))}
   {setS('MeshDZ', finterp(S('MeshDZ'), '0.0', 'Dt', '10.0'))}
+  ; M5 : le bras de la caméra est abaissé (ou levé) de la marche franchie par la capsule, puis revient plus lentement que le maillage
+  {setS('CamDZ', finterp(S('CamDZ'), '0.0', 'Dt', str(CAM_LISSE)))}
+  (bind rb (`SceneComponent.RelativeLocation` boom))
+  (`SceneComponent.K2_SetRelativeLocation` boom (`KismetMathLibrary.MakeVector` (.x rb) (.y rb) {add(S('BoomZ0'), S('CamDZ'))}) false false)
   {setS('FactPente', mul(fclamp(sub('1.0', div(fmax(S('Climb'), '0.0'), '250.0')), '0.6', '1.0'), sub('1.0', mul('0.38', S('EscHaut'))), sub('1.0', mul('0.18', S('EscBas'))), fclamp(add('1.0', div(fmin(S('Climb'), '0.0'), '900.0')), '0.85', '1.0')))}
   {setS('ZPrec', 'z')}
   (`SceneComponent.K2_SetRelativeLocation` mesh (`KismetMathLibrary.MakeVector` 0.0 0.0 {add(S('MeshZ0'), S('MeshDZ'))}) false false))
