@@ -535,11 +535,16 @@ def dsl_abp():
 
 
 def dsl_abp_update():
+    """Range le maillage source et, une fois, fait passer le tick du corps après celui du mannequin (chantier M1) : sans cela le corps copiait
+    tantôt la pose de l'image courante, tantôt celle de l'image précédente (pieds décalés de vitesse x durée d'image, 15 à 30 cm aux captures)."""
     return """(event `self.BlueprintUpdateAnimation`
   (params (DeltaTimeX :type "Float (single-precision)"))
   (bind p (cast `Character` (`Actor.GetAttachParentActor` (`self.GetOwningActor`))))
   (if (`KismetSystemLibrary.IsValid` p)
-    (set `self.SourceMesh` (`Character.Mesh` p))))
+    (set `self.SourceMesh` (`Character.Mesh` p))
+    (if (not (`self.bTickApresSource`))
+      (`ActorComponent.AddTickPrerequisiteComponent` (`self.GetOwningComponent`) (`Character.Mesh` p))
+      (set `self.bTickApresSource` true))))
 """
 
 
@@ -553,6 +558,9 @@ def fait_abp(corps_mh):
         abp = unreal.load_asset(ABP)
     if "SourceMesh" not in {str(n) for n in L.list_member_variable_names(abp)}:
         L.add_member_variable(abp, "SourceMesh", L.get_object_reference_type(unreal.SkeletalMeshComponent))
+        L.compile_blueprint(abp)
+    if "bTickApresSource" not in {str(n) for n in L.list_member_variable_names(abp)}:
+        L.add_member_variable(abp, "bTickApresSource", L.get_basic_type_by_name("bool"))
         L.compile_blueprint(abp)
     ok = ecrit(BPT, f"{ABP}.ABP_{NOM}", dsl_abp_update(), "ABP_Camille.update")
     ok = ok and ecrit(ABT, f"{ABP}.ABP_{NOM}", dsl_abp(), "ABP_Camille.AnimGraph", scope="AnimGraph")

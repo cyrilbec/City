@@ -1,0 +1,5 @@
+{
+ "run_ik_actif": false,
+ "fbik_root_behavior": "<PBIKRootBehavior.FREE: 2>",
+ "bassin_scale_horizontal": 1.0
+}

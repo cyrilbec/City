@@ -56,7 +56,16 @@ def seq(nom, t0, dt, n, mode):
     return [(t0 + dt * i, f"{nom}_{i}", mode) for i in range(n)]
 
 
-if ENV.get("VC_PLANCHE"):                       # séquences de contrôle : 8 images par mouvement, vues de derrière (caméra de jeu) puis de trois-quarts face
+if ENV.get("VC_PLANCHE") == "m1":              # posture (chantier M1, posture.py) : repos et marche de face et de profil, même cadrage avant et après
+    SEGMENTS = [
+        ("repos_m1", 6.0, None, {"bCourse": False, "bLent": False, "bSprint": False},
+         [(3.0, "m1_repos_face", "m1_face"), (3.6, "m1_repos_profil", "m1_profil"), (4.2, "m1_repos_pieds", "m1_pieds"), (4.8, "m1_repos_dos", "m1_dos")], LIBRE),
+        ("marche_m1f", 5.5, AVANT, {}, seq("m1_marche_face", 2.6, 0.25, 6, "m1_face"), LIBRE),
+        ("arret_m1", 3.0, None, {}, [], None),
+        ("marche_m1p", 5.5, AVANT, {}, seq("m1_marche_profil", 2.6, 0.25, 6, "m1_profil"), LIBRE),
+        ("arret_m1b", 4.0, None, {}, [(3.2, "m1_arret_face", "m1_face"), (3.6, "m1_arret_pieds", "m1_pieds")], None),
+    ]
+elif ENV.get("VC_PLANCHE"):                     # séquences de contrôle : 8 images par mouvement, vues de derrière (caméra de jeu) puis de trois-quarts face
     SEGMENTS = SEGMENTS[:1] + [
         ("vent_p", 4.0, None, {"bCourse": False, "bSprint": False}, seq("sE_vent", 0.2, 0.45, 8, "tq_avant"), LIBRE),
         ("marche_p", 6.5, AVANT, {}, seq("sA_marche", 2.0, 0.5, 8, "arriere"), LIBRE),
@@ -168,7 +177,12 @@ def capture(nom, mode):
         loc, rot = p.get_actor_location(), p.get_actor_rotation()
         av, dr = rot.get_forward_vector(), rot.get_right_vector()
         t = tete(p)
-        if mode == "cote" and ENV.get("VC_PLANCHE") == "2":
+        if mode in ("m1_face", "m1_profil", "m1_dos"):        # M1 : plein pied, objectif long, à hauteur des hanches
+            k = {"m1_face": av, "m1_profil": dr, "m1_dos": av * -1.0}[mode]
+            pos, cible, fov = loc + k * 600.0 + unreal.Vector(0, 0, -8), loc + unreal.Vector(0, 0, -8), 38.0
+        elif mode == "m1_pieds":                               # M1 : jambes de face, de près
+            pos, cible, fov = loc + av * 280.0 + unreal.Vector(0, 0, -55), loc + unreal.Vector(0, 0, -62), 34.0
+        elif mode == "cote" and ENV.get("VC_PLANCHE") == "2":
             pos, cible, fov = loc + dr * 400.0 + unreal.Vector(0, 0, 25), loc + unreal.Vector(0, 0, -10), 40.0
         elif mode == "face":
             pos, cible, fov = t + av * 110.0 + unreal.Vector(0, 0, 5), t, 28.0
@@ -222,8 +236,13 @@ def enregistre(nom_seg):
         ligne[nom] = pt(mesh.get_socket_location(os_))            # mannequin masqué (anime ABP_Promeneur)
     c = camille(p)
     if c and c[1] is not None:
-        for nom, os_ in (("c_fl", "foot_l"), ("c_fr", "foot_r"), ("c_pel", "pelvis"), ("c_tete", "head")):
+        for nom, os_ in (("c_fl", "foot_l"), ("c_fr", "foot_r"), ("c_pel", "pelvis"), ("c_tete", "head"), ("c_bl", "ball_l"), ("c_br", "ball_r"),
+                         ("c_gl", "calf_l"), ("c_gr", "calf_r")):
             ligne[nom] = pt(c[1].get_socket_location(os_))
+    rot = p.get_actor_rotation()
+    ligne["av"], ligne["dr"] = pt(rot.get_forward_vector()), pt(rot.get_right_vector())
+    cap = p.get_component_by_class(unreal.CapsuleComponent)
+    ligne["sol"] = round(loc.z - cap.get_scaled_capsule_half_height(), 2) if cap else None
     etat["trace"].append(ligne)
 
 
@@ -345,7 +364,57 @@ def glissement(tr, cle):
     return {"images_posees": len(v), "mediane_cm_s": round(v[len(v) // 2], 1), "p90_cm_s": round(v[int(0.9 * (len(v) - 1))], 1)}
 
 
+def _lat(l, cle):
+    """Coordonnée latérale (cm, vers la droite du personnage) d'un os par rapport au centre de la capsule."""
+    return (l[cle][0] - l["x"]) * l["dr"][0] + (l[cle][1] - l["y"]) * l["dr"][1]
+
+
+def _pointe(l, pied, bout, signe):
+    """Ouverture de la pointe (degrés, > 0 vers l'extérieur) : direction cheville -> ball comparée à l'avant du personnage."""
+    dx, dy = l[bout][0] - l[pied][0], l[bout][1] - l[pied][1]
+    f = dx * l["av"][0] + dy * l["av"][1]
+    d = dx * l["dr"][0] + dy * l["dr"][1]
+    return math.degrees(math.atan2(d * signe, f))
+
+
+def _moy(v):
+    return round(sum(v) / len(v), 1) if v else None
+
+
+def analyse_m1(tr):
+    """Chantier M1 : écart des chevilles (os foot_l et foot_r, perpendiculairement à la marche), largeur du pas, ouverture des pointes, pieds sous le sol."""
+    res = {}
+    for seg in sorted({l["seg"] for l in tr}):
+        s = [l for l in tr if l["seg"] == seg and "c_fl" in l and "dr" in l]
+        if len(s) < 8:
+            continue
+        t0 = s[0]["t"]
+        st = [l for l in s if l["t"] - t0 >= 1.5] or s                     # régime établi
+        ecart = [abs(_lat(l, "c_fr") - _lat(l, "c_fl")) for l in st]
+        r = {"images": len(st), "ecart_chevilles_cm": {"moyen": _moy(ecart), "min": round(min(ecart), 1), "max": round(max(ecart), 1)},
+             "ecart_chevilles_mannequin_cm": _moy([abs(_lat(l, "m_fr") - _lat(l, "m_fl")) for l in st]),
+             "ecart_genoux_cm": _moy([abs(_lat(l, "c_gr") - _lat(l, "c_gl")) for l in st]),
+             "pointes_deg": {"gauche": _moy([_pointe(l, "c_fl", "c_bl", -1) for l in st]), "droite": _moy([_pointe(l, "c_fr", "c_br", 1) for l in st])}}
+        if st[0].get("sol") is not None:
+            r["cheville_min_au_dessus_du_sol_cm"] = round(min(min(l["c_fl"][2], l["c_fr"][2]) - l["sol"] for l in st), 1)
+            r["ball_min_au_dessus_du_sol_cm"] = round(min(min(l["c_bl"][2], l["c_br"][2]) - l["sol"] for l in st), 1)
+        if seg.startswith("marche"):
+            pas = {}
+            for cle, cote in (("c_fl", "g"), ("c_fr", "d")):                # pied posé : à moins de 3 cm de son point le plus bas
+                zmin = min(l[cle][2] for l in st)
+                pas[cote] = [_lat(l, cle) for l in st if l[cle][2] < zmin + 3.0]
+            if pas["g"] and pas["d"]:
+                r["largeur_du_pas_cm"] = round(abs(sum(pas["d"]) / len(pas["d"]) - sum(pas["g"]) / len(pas["g"])), 1)
+            r["glissement_pied_gauche"] = glissement(st, "c_fl")
+            r["glissement_pied_droit"] = glissement(st, "c_fr")
+            r["bassin_lateral_amplitude_cm"] = round(max(_lat(l, "c_pel") for l in st) - min(_lat(l, "c_pel") for l in st), 1)
+        res[seg] = r
+    return res
+
+
 def analyse(tr):
+    if ENV.get("VC_PLANCHE") == "m1":
+        return analyse_m1(tr)
     res = {}
     for seg in ("marche", "course", "marches", "marche_p", "course_p"):
         s = [l for l in tr if l["seg"] == seg and "c_fl" in l]
