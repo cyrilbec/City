@@ -51,6 +51,7 @@ FIGURANTS = float(ENV.get("VC_FIGURANTS") or 1.0)
 GRAINE = int(ENV.get("VC_GRAINE") or 7)
 EXPORT_INST = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal") / "instances.bin"
 M4 = ENV.get("VC_M4") != "0"                   # trajets vérifiés et corrigés contre les objets solides (obstacles.py) ; 0 : ancien placement (mesure « avant »)
+REMPLACE = ENV.get("VC_REMPLACE") != "0"            # (lot 2) trajets retirés remplacés sur place, figurants décalés jusqu'à 3,5 m ; 0 : comme M4
 M4_GARDE = M4 and ENV.get("VC_M4_GARDE") != "0"  # un seul trajet ou figurant qui touche un objet après correction : l'étape échoue, rien n'est enregistré
 METIERS = ENV.get("VC_METIERS") != "0"          # (M7) serveurs, livreurs et balayeurs (metiers.py, joués par VCMetiers.cpp) ; 0 : aucun
 P = "/Game/Passants"            # personnages, animations, textures, matériaux
@@ -2022,7 +2023,7 @@ def etape_placer():
     t_obs = time.time()
     obs = obstacles.Obstacles(EXPORT_INST.parent, VIE.parent / "city.json")
     log("objets solides (M4) :", len(obs.liste), "en", round(time.time() - t_obs, 1), "s")
-    m4 = {"trajets_verifies": 0, "trajets_fautifs_avant": 0, "corriges": 0, "en_file": 0, "raccourcis": 0, "retires": 0,
+    m4 = {"trajets_verifies": 0, "trajets_fautifs_avant": 0, "corriges": 0, "en_file": 0, "raccourcis": 0, "retires": 0, "remplaces_sur_place": 0,
           "figurants_verifies": 0, "figurants_fautifs_avant": 0, "figurants_deplaces": 0, "figurants_retires": 0, "figurants_sur_trajets": 0, "figurants_decales_trajets": 0, "figurants_retires_trajets": 0, "objets_touches_avant": {}}
     m4_exemples = []                                     # trajets fautifs avant correction (pour le journal) : position, objet, ce qu'on en a fait
     m4_routes = []                                       # (étiquette, ligne du membre, décalage) de chaque marcheur posé : garde finale
@@ -2299,7 +2300,7 @@ def etape_placer():
         if M4 and not assis and m4_routes and pres_ligne(x, y, LIGNE_LIBRE):
             m4["figurants_sur_trajets"] += 1
             place = None
-            for r_ in [0.1 * k for k in range(1, 26)]:            # jusqu'à 2,5 m
+            for r_ in [0.1 * k for k in range(1, 26 if not REMPLACE else 36)]:      # jusqu'à 2,5 m ; (lot 2) 3,5 m plutôt que de le retirer
                 for k in range(16):
                     an = math.radians(cap + 22.5 * k)
                     qx, qy = x + r_ * math.cos(an), y + r_ * math.sin(an)
@@ -2332,7 +2333,27 @@ def etape_placer():
     for f in marche:
         if compte["marcheurs"] >= voulus:
             break
-        marcheur(f["x"], f["y"], f["cap"])
+        retires = m4["retires"]
+        if marcheur(f["x"], f["y"], f["cap"]) or not (M4 and REMPLACE) or m4["retires"] == retires:
+            continue
+        # (lot 2) trajet retiré (il touchait un objet sans correction possible) : d'autres trajets partis du même endroit, tirés à part (graine
+        # fixe d'après la place), pour que les rues encombrées (Bourbon) gardent leur monde au lieu de le céder aux rues dégagées ; les tirages
+        # ordinaires sont rendus ensuite tels quels (les autres marcheurs ne changent pas)
+        etats = (rng.getstate(), rng_g.getstate(), rng_a.getstate())
+        fait = 0
+        for essai in range(1, 7):
+            g_ = GRAINE * 1000003 + int(round(f["x"] * 10)) * 7919 + int(round(f["y"] * 10)) * 104729 + essai
+            rng.seed(g_)
+            rng_g.seed(g_ + 53)
+            rng_a.seed(g_ + 29)
+            fait = marcheur(f["x"], f["y"], f["cap"] + (180.0 if essai % 2 == 0 else 0.0))
+            if fait:
+                break
+        rng.setstate(etats[0])
+        rng_g.setstate(etats[1])
+        rng_a.setstate(etats[2])
+        m4["retires"] = retires + (0 if fait else 1)
+        m4["remplaces_sur_place"] += 1 if fait else 0
     log("passants qui marchent :", compte["marcheurs"], "sur", len(marche), "figurants de marche ; unités :", groupes)
     compte["groupes"] = dict(groupes)
     # Tirages suivants (figurants, spectacle, métiers, voitures) indépendants du nombre de marcheurs posés : changer les marcheurs
