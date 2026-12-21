@@ -10,6 +10,7 @@
 //  - mesures : marcheurs qui s'écartent devant Camille ou s'arrêtent pour elle, distance minimale, temps.
 #include "VCFouleSousSysteme.h"
 #include "VCRegard.h"
+#include "VCMetiers.h"
 
 #include "Animation/AnimSequenceBase.h"
 #include "Animation/AnimSingleNodeInstance.h"
@@ -211,6 +212,7 @@ void UVCFouleSousSysteme::LacherTetes()
 void UVCFouleSousSysteme::Deinitialize()
 {
 	LacherTetes();
+	Metiers.Reset();
 	Super::Deinitialize();
 }
 

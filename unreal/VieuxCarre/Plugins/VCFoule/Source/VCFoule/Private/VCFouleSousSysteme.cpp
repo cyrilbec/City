@@ -1,6 +1,7 @@
 // Évitement local des passants : voir VCFouleSousSysteme.h et docs/UNREAL.md, « Évitement des passants ».
 #include "VCFouleSousSysteme.h"
 #include "VCRegard.h"
+#include "VCMetiers.h"
 
 #include "Animation/AnimationAsset.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -150,11 +151,14 @@ void UVCFouleSousSysteme::Recense()
 	Fixes.Reset();
 	Musiciens.Reset();
 	Discutants.Reset();
+	TArray<AActor*> DeMetier;
+	if (!Metiers.IsValid()) Metiers = MakeShared<FVCMetiers>();
 	if (ClasseFigurant)
 	{
 		for (TActorIterator<AActor> It(W, ClasseFigurant); It; ++It)
 		{
 			if (!IsValid(*It)) continue;
+			if (Metiers->EstMetier(*It)) { DeMetier.Add(*It); continue; }      // (M7) ils bougent : VCMetiers les ajoute aux entités sondées
 			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=musicien"))) || (*It)->Tags.Contains(FName(TEXT("vc_profil=musicien")))) Musiciens.Add(*It);
 			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=discussion")))) Discutants.Add(*It);
 			// assis (capsule sans collision, foule.py) : sur un siège que les trajets contournent déjà (obstacles.py) ; on ne le compte pas
@@ -171,6 +175,7 @@ void UVCFouleSousSysteme::Recense()
 			if (!bAssis) Fixes.Add({ V2((*It)->GetActorLocation()), FVector2D::ZeroVector, (float)RAYON_CORPS, -1, 0 });
 		}
 	}
+	Metiers->Recense(W, DeMetier);
 	TMap<const AActor*, FVoiture> AnciennesV;
 	for (const FVoiture& V : Voitures) if (V.Acteur.IsValid()) AnciennesV.Add(V.Acteur.Get(), V);
 	Voitures.Reset();
@@ -506,6 +511,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			}
 		}
 		bActifPrec = false;
+		TickMetiers(DeltaTime, nullptr);
 		TickRegard(DeltaTime);
 		TickVivant(DeltaTime);
 		return;
@@ -541,6 +547,14 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		{
 			Ent.Add({ P + Fw * S, Vv, (float)RAYON_VOITURE, -1, 1 });
 		}
+	}
+	// (M7) métiers : ils voient les figurants et les marcheurs (pas eux-mêmes ni leurs objets) ; les marcheurs les voient, eux et leurs objets
+	TickMetiers(DeltaTime, &Ent);
+	if (Metiers.IsValid())
+	{
+		TArray<FVCMetierEntite> Me;
+		Metiers->Entites(Me);
+		for (const FVCMetierEntite& E : Me) Ent.Add({ E.Pos, E.Vit, E.Rayon, -1, 0 });
 	}
 	if (APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0))
 	{
@@ -649,6 +663,38 @@ void UVCFouleSousSysteme::TickRegard(float Dt)
 		}
 	}
 	Regard->Tick(W, Dt, Ma, Mu, Ca, T0);
+}
+
+void UVCFouleSousSysteme::TickMetiers(float Dt, const TArray<FEntite>* Ent)
+{
+	if (!Metiers.IsValid()) return;
+	TArray<FVCMetierEntite> Gens;
+	if (Ent)
+	{
+		Gens.Reserve(Ent->Num());
+		for (const FEntite& E : *Ent) if (E.Genre == 0) Gens.Add({ E.Pos, E.Vit, E.Rayon });
+	}
+	Metiers->Tick(GetWorld(), FMath::Clamp(Dt, 0.f, 0.1f), Gens);
+}
+
+FString UVCFouleSousSysteme::EtatMetiers(const UObject* Contexte)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return (S && S->Metiers.IsValid()) ? S->Metiers->Etat() : TEXT("{}");
+}
+
+void UVCFouleSousSysteme::RemiseAZeroMetiers(const UObject* Contexte)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	if (UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr) { if (S->Metiers.IsValid()) S->Metiers->RemiseAZero(); }
+}
+
+bool UVCFouleSousSysteme::CommandeMetier(const UObject* Contexte, int32 Id, const FString& Commande)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return S && S->Metiers.IsValid() && S->Metiers->Commande(Id, Commande);
 }
 
 FString UVCFouleSousSysteme::EtatRegard(const UObject* Contexte)

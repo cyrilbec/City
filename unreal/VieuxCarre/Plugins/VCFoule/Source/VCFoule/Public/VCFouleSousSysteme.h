@@ -37,6 +37,7 @@ class USplineComponent;
 class USceneComponent;
 class FDoubleProperty;
 class FVCRegard;
+class FVCMetiers;
 class UAnimSequenceBase;
 class USkeletalMeshComponent;
 
@@ -78,6 +79,18 @@ public:
 	/** Remet à zéro les compteurs du quartier vivant (M7). */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZeroVivant(const UObject* Contexte);
+
+	/** (M7) Serveurs, livreurs, balayeurs (VCMetiers) : nombres, étapes, distances à Camille, coût en millisecondes, en JSON. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatMetiers(const UObject* Contexte);
+
+	/** (M7) Remet à zéro les mesures des métiers. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static void RemiseAZeroMetiers(const UObject* Contexte);
+
+	/** (M7) Commande d'essai pour un métier (vc_metier_id) : "etape=aller", "etape=pousse", "etape=coups", "table=<k>", "pause=<s>". */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static bool CommandeMetier(const UObject* Contexte, int32 Id, const FString& Commande);
 
 	virtual void Deinitialize() override;
 
@@ -205,6 +218,8 @@ private:
 	int64 NbTicksVivant = 0;
 	int32 NbConvActives = 0, NbMembresConv = 0, NbTetes = 0;
 	TSharedPtr<FVCRegard> Regard;
+	TSharedPtr<FVCMetiers> Metiers;             // (M7) serveurs, livreurs, balayeurs
+	void TickMetiers(float Dt, const TArray<FEntite>* Ent);
 	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard de Camille)
 	void Sonde(int32 G, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	static FIntPoint Case(const FVector2D& P) { return FIntPoint(FMath::FloorToInt(P.X / 400.0), FMath::FloorToInt(P.Y / 400.0)); }
