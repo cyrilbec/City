@@ -119,7 +119,7 @@ def main():
     for p in paires:
         print(p)
     if paires:
-        print("écart moyen :", round(st.mean(p["ecart_pct"] for p in paires), 1), "%")
+        print("écart moyen :", round(st.mean(p["ecart_pct"] for p in paires), 1), "% ; médian :", round(st.median(p["ecart_pct"] for p in paires), 1), "%")
 
 
 main()

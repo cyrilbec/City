@@ -43,9 +43,11 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Modèle")
 	int32 CouchesGpu = 0;
 
-	/** Fils de calcul du modèle sur le processeur (VC_DIALOGUE_FILS ; défaut 4). Plus de fils, réponses plus rapides, mais moins de processeur pour le jeu. */
+	/** Fils de calcul du modèle sur le processeur (VC_DIALOGUE_FILS ; défaut 2). Mesuré en jeu (docs/UNREAL.md, « Dialogue en jeu ») : le temps d'image
+	 *  du jeu s'allonge pendant un calcul d'environ 8 % avec 1 ou 2 fils, 11 à 14 % avec 3, 20 % avec 4 (mémoire vive partagée avec le jeu) ; une réplique
+	 *  demande 10 s avec 2 fils, 7 s avec 4, 23 s avec 1. */
 	UPROPERTY(config, EditAnywhere, Category = "Modèle")
-	int32 Fils = 4;
+	int32 Fils = 2;
 
 	/** Distance maximale (cm) entre Camille et la personne abordée. */
 	UPROPERTY(config, EditAnywhere, Category = "Jeu")

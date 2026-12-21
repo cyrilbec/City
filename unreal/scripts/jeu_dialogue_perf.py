@@ -37,11 +37,13 @@ ETIQUETTE = ENV.get("VC_ETIQUETTE") or "gemma"
 SORTIE = Path(ENV.get("VC_SORTIE") or RACINE / "out" / "vieux_carre" / "unreal" / "captures" / "dialogue_gemma")
 PREMIER = float(ENV.get("VC_PREMIER") or 45)
 BASE = float(ENV.get("VC_BASE") or 30)
-REPOS = float(ENV.get("VC_REPOS") or 12)
+REPOS = float(ENV.get("VC_REPOS") or 10)
 ENVOI_TOT = ENV.get("VC_ENVOI_TOT") == "1"
 TEMOIN = ENV.get("VC_TEMOIN") == "1"   # témoin : mise en scène complète (caméra, interface) mais mode d'essai du sous-système, sans modèle ni calcul
 REPLIQUES = [r for r in (ENV.get("VC_REPLIQUES") or "Bonjour, vous êtes du quartier ?|Et la cathédrale Saint-Louis, vous y entrez parfois ? Je la trouve magnifique.|"
-                                                  "Vous patrouillez ici toute la journée ? Ça doit être fatigant avec cette chaleur.|Savez-vous où je pourrais trouver un bon café, pas trop loin ?").split("|") if r.strip()]
+                                                  "Vous patrouillez ici toute la journée ? Ça doit être fatigant avec cette chaleur.|Savez-vous où je pourrais trouver un bon café, pas trop loin ?|"
+                                                  "Il y a toujours autant de monde dans cette rue ?|Et la musique, elle ne s'arrête jamais ?|"
+                                                  "Vous habitez près d'ici ?|Merci, c'est gentil de m'avoir renseignée.").split("|") if r.strip()]
 PARTIE = "essai_perf_" + ETIQUETTE
 BOURBON = (-6400.0, 515.95, 190.0)
 UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -396,7 +398,9 @@ def scenario():
             fermer_fenetre()
         s.simuler_frappe(r)
         yield 1.2
-        capture(f"saisie_{k + 1}")
+        capter = k < 2 or k == len(REPLIQUES) - 1   # les autres répliques ne sont que des mesures : ni capture ni relevé de mémoire graphique
+        if capter:
+            capture(f"saisie_{k + 1}")
         n0 = s.get_nombre_de_tours()
         occupe_avant = bool(s.est_occupe())
         t_env = time.time()
@@ -417,13 +421,13 @@ def scenario():
             if tp != dernier:
                 dernier = tp
                 journal.append([round(time.time() - t_env, 2), tp])
-                if tp and not caps["debut"]:
+                if tp and not caps["debut"] and capter:
                     caps["debut"] = True
                     capture(f"partiel_debut_{k + 1}")
-                elif len(tp) > 70 and not caps["milieu"]:
+                elif len(tp) > 70 and not caps["milieu"] and capter:
                     caps["milieu"] = True
                     capture(f"partiel_milieu_{k + 1}")
-            if not gpu_pris and time.time() - t_env > 4:
+            if not gpu_pris and capter and time.time() - t_env > 4:
                 gpu_pris = True
                 gpu(f"pendant_calcul_{k + 1}")
             yield 0.1
@@ -434,7 +438,8 @@ def scenario():
                                "fin": bool(t.fin), "partiel": journal})
         log("réponse", k + 1, "attente", J["repliques"][-1]["attente_totale_s"], "s ; premier mot", J["repliques"][-1]["premier_mot_s"], "s :", t.texte)
         yield 1.0
-        capture(f"reponse_{k + 1}")
+        if capter:
+            capture(f"reponse_{k + 1}")
         if ENVOI_TOT and k == 0:
             J["preparation_s"] = round(time.time() - t_prep, 1)
         yield 1.5
