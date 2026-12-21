@@ -7,6 +7,8 @@ et un à trois emplacements de matériau : `clothc` (papier et toile des sacs) o
 `acc_cuir`. Dans Unreal ils sont attachés à un os de la main (`foule.py`, étape `accessoires`) : l'origine de chaque objet est l'endroit où on le tient,
 l'objet est construit debout (z vers le haut, la longueur selon y) ; `foule.py` règle la position et l'orientation relatives par objet (table `ACC`).
 Les sacs reprennent `people.bag` (papier à poignées) avec cinq couleurs fixes.
+Objets des métiers de la rue (chantier M7) : plateau et verre des serveurs, diable et pile de cartons des livreurs, balai-brosse et chariot du balayeur ;
+importés à part (`vivant.py`, `VC_M7=metiers`, `/Game/Passants/Metiers`, échelle 1) et posés dans le monde par le greffon VCFoule (`VCMetiers.cpp`).
 """
 import math
 import sys
@@ -151,9 +153,107 @@ def pinceau():
     return b
 
 
+# ------------------------------------------------------------------ métiers de la rue (chantier M7) : serveurs, livreurs, balayeurs
+# Ces objets ne sont pas attachés à un os : le greffon VCFoule (VCMetiers.cpp) les pose lui-même dans le monde à chaque image, dans le repère
+# du personnage qui s'en sert (avant du personnage = -y dans Blender, +Y dans Unreal). Importés à l'échelle 1 (vivant.py, étape metiers).
+
+def plateau():
+    """Plateau de service rond (inox brossé, bord relevé) : origine au centre du dessous, à plat."""
+    b = MeshBuf()
+    b.frustum(F0, 0, 0, .175, .18, 0, .006, 28, "acc_laiton", "#9a9a98", smooth=True)
+    b.frustum(F0, 0, 0, .18, .182, .006, .022, 28, "acc_laiton", "#a8a8a5", smooth=True, cap=False)
+    b.frustum(F0, 0, 0, .172, .172, .006, .02, 28, "acc_laiton", "#8f8f8c", smooth=True, cap=False)
+    b.frustum(F0, 0, 0, .17, .17, .0062, .0066, 28, "acc_mat", "#2a2623", smooth=True)        # liège antidérapant
+    return b
+
+
+def verre(boisson="#c98a2a", mousse="#efe6d2"):
+    """Verre à bière (gobelet droit) plein : origine au centre du fond."""
+    b = MeshBuf()
+    b.frustum(F0, 0, 0, .029, .036, 0, .135, 14, "acc_mat", "#d9dfe0", smooth=True)           # paroi (opaque, claire)
+    b.frustum(F0, 0, 0, .031, .037, .006, .112, 14, "acc_mat", boisson, smooth=True)          # boisson, un peu en avant de la paroi
+    b.frustum(F0, 0, 0, .037, .0375, .112, .128, 14, "acc_mat", mousse, smooth=True)
+    return b
+
+
+def _carton(b, x0, x1, y0, y1, z0, z1, col, scotch="#c9b48a"):
+    b.box(F0, x0, x1, y0, y1, z0, z1, "clothc", col)
+    xm = (x0 + x1) / 2
+    b.box(F0, xm - .025, xm + .025, y0 - .002, y1 + .002, z1, z1 + .002, "clothc", scotch)
+
+
+def diable():
+    """Diable (chariot de livraison) : origine sur l'essieu, montants selon +z, bavette du côté -y (devant), roues derrière (+y).
+    Posé debout, la bavette touche le sol (essieu à 12 cm du sol). Poignées en haut des montants, à 1,12 m de l'essieu."""
+    b = MeshBuf()
+    acier, rouge, noir = "#3c3f42", "#a3261f", "#151515"
+    for x in (-.2, .2):
+        b.tube([(x, .0, -.1), (x, .0, 1.06)], .013, "acc_laiton", rouge, n=8, smooth=True)                   # montants
+    b.tube([(-.2, 0, 1.06), (-.19, 0, 1.12), (-.12, 0, 1.15), (.12, 0, 1.15), (.19, 0, 1.12), (.2, 0, 1.06)], .013, "acc_laiton", rouge, n=8, smooth=True)
+    for x in (-.17, .17):
+        b.tube([(x, 0, 1.08), (x, 0, 1.15)], .018, "acc_cuir", noir, n=8, smooth=True)                       # poignées gainées
+    for z in (.18, .5, .82):
+        b.tube([(-.2, .0, z), (.2, .0, z)], .009, "acc_laiton", rouge, n=6)                                  # traverses
+    b.box(F0, -.21, .21, -.24, .0, -.12, -.105, "acc_laiton", acier)                                            # bavette
+    for x in (-.2, .2):
+        b.tube([(x, 0, -.02), (x * 1.3, .03, 0), (x * 1.32, .05, 0)], .01, "acc_laiton", rouge, n=6)        # pattes d'essieu
+    b.tube([(-.3, .05, 0), (.3, .05, 0)], .009, "acc_laiton", acier, n=6)                                     # essieu
+    for x in (-.29, .29):                                                                                      # roues (r 12 cm)
+        F = Frame((x, .05, 0), (0, 1))
+        b.tube([(x - .03, .05, 0), (x + .03, .05, 0)], .12, "acc_cuir", noir, n=18, smooth=True)
+        b.tube([(x - .031, .05, 0), (x + .031, .05, 0)], .07, "acc_laiton", "#8c8f92", n=12, smooth=True)
+    return b
+
+
+def cartons():
+    """Pile de trois cartons posée sur la bavette du diable (même origine que `diable`)."""
+    b = MeshBuf()
+    _carton(b, -.2, .2, -.36, -.02, -.105, .2, "#a9824f")
+    _carton(b, -.19, .19, -.34, -.03, .2, .5, "#b48c5a")
+    _carton(b, -.17, .17, -.31, -.04, .5, .74, "#9f7a49", "#e6e1d6")
+    return b
+
+
+def balai():
+    """Balai de voirie (balai poussoir de 60 cm) : origine au bas des poils, au milieu de la brosse ; le manche part vers +y (vers celui
+    qui pousse, derrière la brosse) à 45 degrés : son bout est à (0 ; 1,025 ; 1,135)."""
+    b = MeshBuf()
+    b.box(F0, -.3, .3, -.035, .035, .075, .115, "acc_mat", "#6b4a2b")                         # sabot de bois
+    b.box(F0, -.295, .295, -.03, .03, 0, .078, "acc_mat", "#2b2724")                          # poils noirs
+    b.tube([(0, .0, .11), (0, 1.025, 1.135)], .014, "acc_mat", "#c9a640", n=8, smooth=True)    # manche
+    b.tube([(-.12, .0, .113), (0, .1, .21)], .006, "acc_laiton", "#6d7073", n=6)               # haubans
+    b.tube([(.12, .0, .113), (0, .1, .21)], .006, "acc_laiton", "#6d7073", n=6)
+    return b
+
+
+def chariot():
+    """Chariot de balayeur : grande poubelle ronde verte sur un châssis à deux roues, poignée en arrière (+y, vers celui qui pousse) ;
+    origine au sol au centre de la poubelle ; poignée à (±0,22 ; 0,45 ; 0,98), étui du balai sur le flanc gauche (x > 0)."""
+    b = MeshBuf()
+    vert, acier, noir = "#2f5d3a", "#6e7377", "#141414"
+    b.frustum(F0, 0, 0, .25, .29, .1, .88, 22, "acc_mat", vert, smooth=True)                 # cuve
+    b.frustum(F0, 0, 0, .3, .3, .88, .91, 22, "acc_mat", "#27502f", smooth=True)            # rebord
+    b.frustum(F0, 0, 0, .255, .255, .1, .105, 22, "acc_mat", "#1d3b25")                     # fond
+    for x in (-.31, .31):                                                                   # montants du châssis
+        b.tube([(x, .1, .2), (x, .1, .7), (x * .75, .45, .98)], .014, "acc_laiton", acier, n=8, smooth=True)
+        b.tube([(x, .1, .2), (x * .9, -.2, .06)], .012, "acc_laiton", acier, n=6)
+    b.tube([(-.24, .45, .98), (.24, .45, .98)], .016, "acc_cuir", noir, n=8, smooth=True)     # poignée
+    b.tube([(-.31, .1, .7), (.31, .1, .7)], .01, "acc_laiton", acier, n=6)
+    b.tube([(-.36, .1, .2), (.36, .1, .2)], .01, "acc_laiton", acier, n=6)                   # essieu
+    for x in (-.35, .35):                                                                   # roues (r 20 cm)
+        b.tube([(x - .025, .1, .2), (x + .025, .1, .2)], .2, "acc_cuir", noir, n=20, smooth=True)
+        b.tube([(x - .026, .1, .2), (x + .026, .1, .2)], .11, "acc_laiton", "#9a9ea1", n=12, smooth=True)
+    b.tube([(-.24, -.22, .02), (.24, -.22, .02)], .02, "acc_cuir", noir, n=6)                # béquille avant
+    b.tube([(.335, .02, .05), (.335, .02, .45)], .028, "acc_laiton", acier, n=10)            # étui du balai
+    return b
+
+
+OBJETS_METIERS = {"plateau": plateau, "verre": verre, "diable": diable, "cartons": cartons, "balai": balai, "chariot": chariot}
+
 OBJETS = {"sac_kraft": lambda: sac("#b89468"), "sac_blanc": lambda: sac("#e9e5dc", "#8c1f2c"), "sac_noir": lambda: sac("#1e1d20", "#c8352a"),
           "sac_violet": lambda: sac("#5b2180", "#e6d9b8"), "sac_vert": lambda: sac("#3c6b5a"), "cabas_toile": lambda: sac_toile("#c9b99a"),
-          "trompette": trompette, "saxophone": saxophone, "tambour": tambour, "guitare": guitare, "micro": micro, "palette": palette, "pinceau": pinceau}
+          "trompette": trompette, "saxophone": saxophone, "tambour": tambour, "guitare": guitare, "micro": micro, "palette": palette, "pinceau": pinceau,
+          **OBJETS_METIERS}
 
 
 def exporte(dossier):
