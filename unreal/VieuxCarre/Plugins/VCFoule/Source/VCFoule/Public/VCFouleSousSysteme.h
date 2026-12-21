@@ -26,6 +26,7 @@
 class USplineComponent;
 class USceneComponent;
 class FDoubleProperty;
+class FVCRegard;
 
 UCLASS()
 class VCFOULE_API UVCFouleSousSysteme : public UTickableWorldSubsystem
@@ -46,9 +47,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatGroupe(const UObject* Contexte, const AActor* Acteur);
 
-	/** Remet à zéro les compteurs de temps du bilan. */
+	/** Remet à zéro les compteurs de temps du bilan (et ceux du regard). */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZero(const UObject* Contexte);
+
+	/** Regard de Camille et coups d'oeil des passants (chantier M3, VCRegard.h) en JSON : cible, angles, passants qui la regardent, temps (ms). */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatRegard(const UObject* Contexte);
+
+	/** Vrai si ce marcheur fait partie de la part qui regarde Camille en la croisant (vc.regard.part, empreinte du nom). */
+	UFUNCTION(BlueprintCallable, Category = "Foule")
+	static bool EstRegardeur(const AActor* Acteur);
 
 private:
 	struct FMembre
@@ -94,6 +103,9 @@ private:
 	};
 
 	void Recense();
+	void TickRegard(float Dt);
+	TSharedPtr<FVCRegard> Regard;
+	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard de Camille)
 	void Sonde(int32 G, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	static FIntPoint Case(const FVector2D& P) { return FIntPoint(FMath::FloorToInt(P.X / 400.0), FMath::FloorToInt(P.Y / 400.0)); }
 

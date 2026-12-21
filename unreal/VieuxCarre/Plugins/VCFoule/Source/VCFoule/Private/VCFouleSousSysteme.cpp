@@ -1,5 +1,6 @@
 // Évitement local des passants : voir VCFouleSousSysteme.h et docs/UNREAL.md, « Évitement des passants ».
 #include "VCFouleSousSysteme.h"
+#include "VCRegard.h"
 
 #include "Animation/AnimationAsset.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -144,11 +145,13 @@ void UVCFouleSousSysteme::Recense()
 		}
 	}
 	Fixes.Reset();
+	Musiciens.Reset();
 	if (ClasseFigurant)
 	{
 		for (TActorIterator<AActor> It(W, ClasseFigurant); It; ++It)
 		{
 			if (!IsValid(*It)) continue;
+			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=musicien"))) || (*It)->Tags.Contains(FName(TEXT("vc_profil=musicien")))) Musiciens.Add(*It);
 			// assis (capsule sans collision, foule.py) : sur un siège que les trajets contournent déjà (obstacles.py) ; on ne le compte pas
 			bool bAssis = false;
 			for (UActorComponent* C : (*It)->GetComponents())
@@ -440,6 +443,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			}
 		}
 		bActifPrec = false;
+		TickRegard(DeltaTime);
 		return;
 	}
 	bActifPrec = true;
@@ -529,11 +533,61 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 	TempsTotal += Duree;
 	TempsMax = FMath::Max(TempsMax, Duree);
 	++NbTicks;
+	TickRegard(DeltaTime);                          // (mesuré à part : EtatRegard)
 	if (CVarJournal.GetValueOnGameThread() && Maintenant >= ProchainJournal)
 	{
 		ProchainJournal = Maintenant + 5.0;
 		UE_LOG(LogVCFoule, Log, TEXT("%s"), *Bilan(this));
 	}
+}
+
+void UVCFouleSousSysteme::TickRegard(float Dt)
+{
+	const double T0 = FPlatformTime::Seconds();
+	UWorld* W = GetWorld();
+	if (!Regard.IsValid()) Regard = MakeShared<FVCRegard>();
+	if (!Regard->AFaire()) return;                                     // vc.regard 0 et tout est revenu au repos : rien
+	TArray<FVCRegardPersonne> Ma;
+	TArray<FVCRegardObjet> Mu, Ca;
+	if (APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0))
+	{
+		const FVector P = Pw->GetActorLocation();
+		for (FGroupe& G : Groupes)
+		{
+			if (!G.Membres.Num()) continue;
+			const AActor* A0 = G.Membres[0].Acteur.Get();
+			if (!A0 || !A0->IsActorTickEnabled()) continue;          // arrêté par le dialogue, ou déchargé
+			for (FMembre& M : G.Membres)
+			{
+				if (!M.Corps || !M.Acteur.IsValid() || FVector::DistSquared2D(M.Corps->GetComponentLocation(), P) > 1000.0 * 1000.0) continue;
+				Ma.Add({ M.Acteur.Get(), M.Corps, M.Mesh, M.Vit });
+			}
+		}
+		for (const TWeakObjectPtr<AActor>& A : Musiciens)
+		{
+			if (A.IsValid() && FVector::DistSquared2D(A->GetActorLocation(), P) < 1600.0 * 1600.0) Mu.Add({ A.Get(), nullptr, FVector2D::ZeroVector });
+		}
+		for (const FVoiture& V : Voitures)
+		{
+			if (V.Avant > 0.f && V.Corps && V.Acteur.IsValid() && FVector::DistSquared2D(V.Corps->GetComponentLocation(), P) < 2000.0 * 2000.0)
+			{
+				Ca.Add({ V.Acteur.Get(), V.Corps, FVector2D::ZeroVector });
+			}
+		}
+	}
+	Regard->Tick(W, Dt, Ma, Mu, Ca, T0);
+}
+
+FString UVCFouleSousSysteme::EtatRegard(const UObject* Contexte)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return (S && S->Regard.IsValid()) ? S->Regard->Etat() : TEXT("{}");
+}
+
+bool UVCFouleSousSysteme::EstRegardeur(const AActor* Acteur)
+{
+	return FVCRegard::EstRegardeur(Acteur);
 }
 
 FString UVCFouleSousSysteme::Bilan(const UObject* Contexte)
@@ -594,5 +648,6 @@ void UVCFouleSousSysteme::RemiseAZero(const UObject* Contexte)
 	{
 		S->TempsTotal = S->TempsMax = 0.0;
 		S->NbTicks = S->NbSondes = 0;
+		if (S->Regard.IsValid()) S->Regard->RemiseAZero();
 	}
 }
