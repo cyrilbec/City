@@ -74,21 +74,34 @@ def _heros():
     return heros
 
 
-def dsl_graphe(h, pieds=None):
+def dsl_graphe(h, pieds=None, m6=None):
     """Graphe de heros.py (copie de pose) suivi des rotations du regard. Si la pose des pieds M5 est posée (`pieds.py`, étiquette `VC_pieds` ;
-    pieds=None : lue sur l'asset), ses noeuds vont entre la copie de pose (en espace composant) et le buste : le regard part de la pose aux pieds calés."""
-    if pieds is None:
+    pieds=None : lue sur l'asset), ses noeuds vont entre la copie de pose (en espace composant) et le buste : le regard part de la pose aux pieds calés.
+    Si les interactions M6 sont posées (`interactions.py abp`, étiquette `VC_m6` ; m6=None : lue sur l'asset) : la copie de pose est mélangée à
+    celle du mannequin des interactions avant l'espace composant, et l'accoudoir passe après les pieds, avant le regard."""
+    def etiquette(nom):
         try:
             import unreal
-            pieds = bool(h.EAL.get_metadata_tag(unreal.load_asset(h.ABP), "VC_pieds"))
+            return bool(h.EAL.get_metadata_tag(unreal.load_asset(h.ABP), nom))
         except Exception:
-            pieds = False
+            return False
+    if pieds is None:
+        pieds = etiquette("VC_pieds")
+    if m6 is None:
+        m6 = etiquette("VC_m6")
     avant, depart = "", "M3Comp"
     if pieds:
         sys.path.insert(0, str(ICI))
         os.environ["VC_PIEDS_IMPORT"] = "1"            # pieds.py ne joue rien quand on l'importe
         import pieds as m5
         avant, depart = m5.chaine("M3Comp")
+    pre, local, acc = "", "Retarget", ""
+    if m6:
+        sys.path.insert(0, str(ICI))
+        os.environ["VC_INTER_IMPORT"] = "1"            # interactions.py ne joue rien quand on l'importe
+        import interactions as m6m
+        pre, local = m6m.melange("Retarget", f"{h.RETARGETER}.RTG_Manny_{h.NOM}")
+        acc, depart = m6m.accoude(depart)
     base = h.dsl_abp()
     fin = "  (bind Root_0 (`Root` :`Result` Retarget)))"
     if fin not in base:
@@ -97,8 +110,10 @@ def dsl_graphe(h, pieds=None):
     def mb(nom, src, os_, var):
         return (f"  (bind {nom} (`ModifyBone` :`ComponentPose` {src} :`BoneToModify` (struct :`BoneName` {os_}) :`RotationMode` BMM_Additive "
                 f":`RotationSpace` BCS_ComponentSpace :`TranslationMode` BMM_Ignore :`ScaleMode` BMM_Ignore :`Rotation` (`self.{var}`)))\n")
-    chaine = ("  (bind M3Comp (`LocalToComponentSpace` :`LocalPose` Retarget))\n"
+    chaine = (pre
+              + f"  (bind M3Comp (`LocalToComponentSpace` :`LocalPose` {local}))\n"
               + avant
+              + acc
               + mb("M3Buste1", depart, OS_BUSTE[0], "RegardBuste")
               + mb("M3Buste2", "M3Buste1", OS_BUSTE[1], "RegardBuste")
               + mb("M3Cou", "M3Buste2", "neck_01", "RegardCou")
