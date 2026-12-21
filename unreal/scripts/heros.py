@@ -534,9 +534,19 @@ def dsl_abp():
 """
 
 
-def dsl_abp_update():
+def a_pieds():
+    """Vrai si ABP_Camille a la fonction `MajPieds` (pose des pieds sur le sol, chantier M5, `pieds.py`)."""
+    a = unreal.load_asset(ABP) if EAL.does_asset_exist(ABP) else None
+    return bool(a) and "MajPieds" in {str(n) for n in L.list_graph_names(a)}
+
+
+def dsl_abp_update(pieds=None):
     """Range le maillage source et, une fois, fait passer le tick du corps après celui du mannequin (chantier M1) : sans cela le corps copiait
-    tantôt la pose de l'image courante, tantôt celle de l'image précédente (pieds décalés de vitesse x durée d'image, 15 à 30 cm aux captures)."""
+    tantôt la pose de l'image courante, tantôt celle de l'image précédente (pieds décalés de vitesse x durée d'image, 15 à 30 cm aux captures).
+    Si la pose des pieds M5 existe (`pieds.py`), l'appelle ensuite (pieds=None : regarde si la fonction est dans ABP_Camille)."""
+    if pieds is None:
+        pieds = a_pieds()
+    appel = "\n  (`self.MajPieds`)" if pieds else ""
     return """(event `self.BlueprintUpdateAnimation`
   (params (DeltaTimeX :type "Float (single-precision)"))
   (bind p (cast `Character` (`Actor.GetAttachParentActor` (`self.GetOwningActor`))))
@@ -544,7 +554,7 @@ def dsl_abp_update():
     (set `self.SourceMesh` (`Character.Mesh` p))
     (if (not (`self.bTickApresSource`))
       (`ActorComponent.AddTickPrerequisiteComponent` (`self.GetOwningComponent`) (`Character.Mesh` p))
-      (set `self.bTickApresSource` true))))
+      (set `self.bTickApresSource` true)))""" + appel + """)
 """
 
 
