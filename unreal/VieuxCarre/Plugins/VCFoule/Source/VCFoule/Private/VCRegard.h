@@ -16,11 +16,31 @@
 
 #include "CoreMinimal.h"
 #include "Math/RandomStream.h"
+#include "UObject/StrongObjectPtr.h"
 
 class AActor;
 class UWorld;
 class USceneComponent;
 class USkeletalMeshComponent;
+class UAnimSequence;
+class USkeleton;
+
+// Outils partagés avec le quartier vivant (M7, VCVivant.cpp).
+namespace VCOs
+{
+	/** Rotation à ajouter (repère du composant) à un os dont le parent a déjà reçu (Yp, Pp) pour que l'os porte en tout (Y, P). */
+	FQuat Delta(float Y, float P, float Yp, float Pp);
+	/** Ressort critique (solution exacte, stable pour tout pas de temps). */
+	void Ressort(float& X, float& V, float Cible, float Omega, float Dt);
+	/** Lacet (+ vers la droite) et tangage (+ vers le haut), en degrés, d'un point vu depuis OrigineCS, personnage regardant +Y du composant. */
+	FVector2D Angles(const FTransform& Comp, const FVector& OrigineCS, const FVector& PointMonde);
+	/** Os d'un squelette Rocketbox (« Bip01 Head », écrit aussi avec des tirets ou des soulignés). */
+	int32 Os(const USkeletalMeshComponent* M, const TCHAR* Nom);
+	/** Ajoute des rotations (repère du composant) à des os de la pose finale et les propage à leurs descendants. */
+	void Tourne(USkeletalMeshComponent* M, TArray<TPair<int32, FQuat>, TInlineAllocator<8>>& E);
+	/** Rotations, pour les os listés (croissants, un sous-arbre), mélangées vers celles d'un clip à l'instant T (poids W) ; pose finale recalculée. */
+	void CopieClip(USkeletalMeshComponent* M, const UAnimSequence* Seq, const TArray<int32>& OsMaillage, const TArray<int32>& OsSquelette, double T, float W);
+}
 
 struct FVCRegardPersonne
 {
@@ -49,6 +69,14 @@ public:
 	static bool EstRegardeur(const AActor* A);
 	/** Vrai si vc.regard vaut 1, ou s'il reste quelque chose à ramener au repos (tête de Camille, coups d'œil des passants). */
 	bool AFaire() const;
+	/** (M7) Vitrine ou étal (Data/regard_cibles.json, genre 0 ou 1) le plus proche de P à moins de Rayon cm, P étant devant elle ; faux sinon. */
+	bool VitrineProche(const FVector2D& P, double Rayon, FVector& OutPos, FVector2D& OutN);
+	static int32 OsRBPublic(const USkeletalMeshComponent* M, const TCHAR* Nom) { return OsRB(M, Nom); }
+	/** (M7) Acteur que Camille regarde en ce moment (nul si ce n'est pas une personne). */
+	const AActor* CibleActeur() const;
+	/** (M7) Saluts depuis la dernière remise à zéro : hochements de tête, signes de la main, regards rendus par Camille. */
+	int64 NbHochements = 0, NbSignes = 0, NbRegardsMutuels = 0;
+	TArray<FString> Saluts;              // derniers saluts (essais)
 
 private:
 	enum class EGenre : uint8 { Aucun, Passant, Musicien, Vitrine, Caleche, Oiseau };
@@ -61,6 +89,7 @@ private:
 		FVector Pos = FVector::ZeroVector;
 		float Score = 0.f;
 		FString Nom;
+		bool bMutuel = false;          // (M7) passant qui la regarde : peut interrompre le regard d'un autre passant
 	};
 	struct FPoint { FVector Pos; FVector2D N; uint8 Genre; };
 	struct FCoup
@@ -74,7 +103,26 @@ private:
 		float Lacet = 0.f, LacetV = 0.f, Tangage = 0.f, TangageV = 0.f;
 		FVector Vise = FVector::ZeroVector;
 		FTransform Inv = FTransform::Identity;   // inverse du repère du composant (fil du jeu, au moment du calcul)
+		// (M7) salut quand Camille le regarde aussi : 0 aucun, 1 hochement de tête, 2 signe de la main (clip wave_0x, bras seul)
+		uint8 Salut = 0;
+		bool bSalutFait = false;
+		float Mutuel = 0.f;                       // s passées à se regarder l'un l'autre
+		float TSalut = -1.f, DureeSalut = 0.f, PoidsBras = 0.f, PoidsBrasV = 0.f, VitesseClip = 1.f;
+		int32 Clip = -1;                          // indice dans ClipsSalut
+		TArray<int32> Bras, BrasSq;               // os du bras qui salue (maillage, squelette), clavicule et descendants
 	};
+	struct FClipSalut
+	{
+		TStrongObjectPtr<UAnimSequence> Seq;
+		USkeleton* Squelette = nullptr;
+		bool bDroite = true;
+		float T0 = 0.f, T1 = 1.f;                 // fenêtre jouée du clip (main levée, plus la montée et la descente)
+	};
+	TArray<FClipSalut> ClipsSalut;
+	bool bClipsSalutLus = false;
+	void ChargerClipsSalut();
+	void Saluer(FCoup& C, float Dt, bool bMutuel);
+	float HocheCamilleT = -100.f;             // s depuis le début du hochement que Camille rend (négatif : à venir ; -100 : aucun)
 
 	bool TrouverCamille(UWorld* W);
 	void ChargerPoints();

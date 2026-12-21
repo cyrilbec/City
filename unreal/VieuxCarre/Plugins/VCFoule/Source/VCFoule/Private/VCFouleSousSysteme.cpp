@@ -19,6 +19,9 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCFoule, Log, All);
 static TAutoConsoleVariable<int32> CVarEvitement(TEXT("vc.foule.evitement"), 1, TEXT("Évitement local des passants (VCFoule) : 1 actif, 0 coupé (écarts et retenues remis à zéro)."));
 static TAutoConsoleVariable<int32> CVarPas(TEXT("vc.foule.pas"), 4, TEXT("VCFoule : chaque groupe de marcheurs sonde devant lui une image sur N (en décalé)."));
 static TAutoConsoleVariable<int32> CVarJournal(TEXT("vc.foule.journal"), 0, TEXT("VCFoule : 1 = bilan dans le journal toutes les 5 s."));
+TAutoConsoleVariable<int32> CVarVivant(TEXT("vc.vivant"), 1, TEXT("Quartier vivant (M7) : distance personnelle devant Camille, arrêts tournés vers les vitrines, conversations ; 0 coupé (comportement de M4)."));
+static TAutoConsoleVariable<float> CVarCamilleRayon(TEXT("vc.vivant.camille.rayon"), 60.f, TEXT("M7 : distance personnelle gardée par les marcheurs autour de Camille (cm, rayon ajouté au corps ; M4 : 35)."));
+static TAutoConsoleVariable<float> CVarCamillePortee(TEXT("vc.vivant.camille.portee"), 600.f, TEXT("M7 : portée de la sonde des marcheurs pour Camille (cm devant eux, au moins la portée ordinaire)."));
 
 namespace
 {
@@ -146,12 +149,14 @@ void UVCFouleSousSysteme::Recense()
 	}
 	Fixes.Reset();
 	Musiciens.Reset();
+	Discutants.Reset();
 	if (ClasseFigurant)
 	{
 		for (TActorIterator<AActor> It(W, ClasseFigurant); It; ++It)
 		{
 			if (!IsValid(*It)) continue;
 			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=musicien"))) || (*It)->Tags.Contains(FName(TEXT("vc_profil=musicien")))) Musiciens.Add(*It);
+			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=discussion")))) Discutants.Add(*It);
 			// assis (capsule sans collision, foule.py) : sur un siège que les trajets contournent déjà (obstacles.py) ; on ne le compte pas
 			bool bAssis = false;
 			for (UActorComponent* C : (*It)->GetComponents())
@@ -237,6 +242,8 @@ void UVCFouleSousSysteme::Sonde(int32 Gi, const TArray<FEntite>& Ent, const TMap
 	double Voiture = 1e9;
 	const double Avance = V * (1.0 - G.Retenue);
 	const FVector2D Centre = P0 + F * (Portee * 0.5);
+	const bool bM7 = CVarVivant.GetValueOnGameThread() != 0;
+	G.bEcarteCamille = false;
 	const FIntPoint C0 = Case(Centre - FVector2D(Portee * 0.5 + 200.0, Portee * 0.5 + 200.0));
 	const FIntPoint C1 = Case(Centre + FVector2D(Portee * 0.5 + 200.0, Portee * 0.5 + 200.0));
 	for (int32 cx = C0.X; cx <= C1.X; ++cx)
@@ -249,6 +256,7 @@ void UVCFouleSousSysteme::Sonde(int32 Gi, const TArray<FEntite>& Ent, const TMap
 			{
 				const FEntite& E = Ent[k];
 				if (E.Groupe == Gi) continue;
+				if (bM7 && E.Genre == 2) continue;                       // (M7) Camille : plus bas, de plus loin et avec sa distance personnelle
 				const FVector2D Rel = E.Pos - P0;
 				const double Le = FVector2D::DotProduct(Rel, F);
 				const double Rayon = RAYON_CORPS + E.Rayon + JEU;
@@ -279,6 +287,35 @@ void UVCFouleSousSysteme::Sonde(int32 Gi, const TArray<FEntite>& Ent, const TMap
 			}
 		}
 	}
+	// (M7) Camille : vue de plus loin (vc.vivant.camille.portee), distance personnelle (vc.vivant.camille.rayon) qui se réduit si elle bloque
+	// le passage plus d'une seconde (il se faufile à 20 cm au lieu d'attendre sans fin)
+	const int32 NbAvantCamille = Interdits.Num();
+	FVector2D ICamP = FVector2D::ZeroVector;       // intervalle de Camille avec le rayon de M4 (repli si la distance personnelle ne laisse aucun écart)
+	double LeCam = 0.0, RayonCam = 0.0, RayonCamP = RAYON_CORPS + RAYON_CAMILLE + JEU;
+	bool bCam = false;
+	if (bM7 && Ent.Num() && Ent.Last().Genre == 2)
+	{
+		const FEntite& E = Ent.Last();
+		const FVector2D Rel = E.Pos - P0;
+		const double Le = FVector2D::DotProduct(Rel, F);
+		const double Perso = FMath::Lerp((double)CVarCamilleRayon.GetValueOnGameThread(), 20.0, FMath::Clamp((G.BloqueCamille - 1.0) / 2.0, 0.0, 1.0));
+		const double Rayon = RAYON_CORPS + Perso;
+		const double PorteeC = FMath::Max(Portee, (double)CVarCamillePortee.GetValueOnGameThread());
+		if (Le >= -Rayon * 0.5 && Le <= PorteeC + G.AvanceMax)
+		{
+			double La = FVector2D::DotProduct(Rel, R);
+			const double Rapproche = Avance - FVector2D::DotProduct(E.Vit, F);
+			const double T = Le > 0.0 ? FMath::Clamp(Le / FMath::Max(Rapproche, 30.0), 0.0, 2.5) : 0.0;
+			La += FVector2D::DotProduct(E.Vit, R) * T;
+			const FVector2D I(La - Rayon - G.CoteMax, La + Rayon - G.CoteMin);
+			Interdits.Add(I);
+			RayonCamP = FMath::Min(RayonCamP, Rayon);
+			ICamP = FVector2D(La - RayonCamP - G.CoteMax, La + RayonCamP - G.CoteMin);
+			LeCam = Le;
+			RayonCam = Rayon;
+			bCam = true;
+		}
+	}
 	G.bMenace = Interdits.Num() > 0;
 	auto Libre = [&](double E)
 	{
@@ -292,14 +329,34 @@ void UVCFouleSousSysteme::Sonde(int32 Gi, const TArray<FEntite>& Ent, const TMap
 	{
 		G.Garde = GARDE;
 		// candidats : 0, l'écart actuel, les bords des intervalles (bornés à la place libre) ; préférence à la droite (on se croise par la droite)
-		TArray<double, TInlineAllocator<40>> Cand = { 0.0, G.Ecart, Mini, Maxi };
-		for (const FVector2D& I : Interdits) { Cand.Add(I.X - 1.0); Cand.Add(I.Y + 1.0); }
-		double Meilleur = 1e18;
-		for (double E : Cand)
+		auto Cherche = [&]()
 		{
-			if (E < Mini - 0.01 || E > Maxi + 0.01 || !Libre(E)) continue;
-			const double Cout = FMath::Abs(E) + 0.6 * FMath::Abs(E - G.Ecart) + (E < 0.0 ? 10.0 : 0.0);
-			if (Cout < Meilleur) { Meilleur = Cout; Cible = E; bTrouve = true; }
+			TArray<double, TInlineAllocator<40>> Cand = { 0.0, G.Ecart, Mini, Maxi };
+			for (const FVector2D& I : Interdits) { Cand.Add(I.X - 1.0); Cand.Add(I.Y + 1.0); }
+			double Meilleur = 1e18;
+			for (double E : Cand)
+			{
+				if (E < Mini - 0.01 || E > Maxi + 0.01 || !Libre(E)) continue;
+				const double Cout = FMath::Abs(E) + 0.6 * FMath::Abs(E - G.Ecart) + (E < 0.0 ? 10.0 : 0.0);
+				if (Cout < Meilleur) { Meilleur = Cout; Cible = E; bTrouve = true; }
+			}
+		};
+		Cherche();
+		if (!bTrouve && bCam)
+		{
+			// (M7) pas de place pour la distance personnelle : on la réduit à celle de M4 plutôt que de s'arrêter
+			Interdits.Last() = ICamP;
+			RayonCam = RayonCamP;
+			Cherche();
+		}
+	}
+	if (bCam)
+	{
+		const FVector2D& I = Interdits.Last();
+		if (G.Ecart > I.X && G.Ecart < I.Y && FMath::Max(0.0, LeCam - RayonCam) < ProcheBloque)
+		{
+			ProcheBloque = FMath::Max(0.0, LeCam - RayonCam);
+			bCamille = true;
 		}
 	}
 	else if (G.Garde <= 0.0)
@@ -313,6 +370,12 @@ void UVCFouleSousSysteme::Sonde(int32 Gi, const TArray<FEntite>& Ent, const TMap
 	}
 	Cible = FMath::Clamp(Cible, Mini, Maxi);
 	G.EcartCible = Cible;
+	if (Interdits.Num() > NbAvantCamille)
+	{
+		// (M7) s'écarte à cause d'elle : l'écart choisi sort de l'intervalle qu'elle occupe et n'est pas nul
+		const FVector2D& I = Interdits.Last();
+		G.bEcarteCamille = FMath::Abs(Cible) > 10.0 && !(Cible > I.X && Cible < I.Y) && (0.0 > I.X && 0.0 < I.Y);
+	}
 	// retenue : rien qui barre ; le temps de s'écarter ; aucun écart possible (on attend) ; voiture devant
 	double Ret = 0.0;
 	if (ProcheBloque < 1e8)
@@ -444,6 +507,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		}
 		bActifPrec = false;
 		TickRegard(DeltaTime);
+		TickVivant(DeltaTime);
 		return;
 	}
 	bActifPrec = true;
@@ -498,6 +562,14 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		G.Faufile = FMath::Max(0.0, G.Faufile - Dt);
 		if ((int64)((Image + (uint64)G.Phase) % (uint64)N) == 0) Sonde(Gi, Ent, Grille);
 		G.Bloque = (G.bBloqueParGens && G.Retenue > 0.9) ? G.Bloque + Dt : 0.0;
+		const double BloqueCamillePrec = G.BloqueCamille;
+		G.BloqueCamille = (G.Cause == 2 && G.Retenue > 0.5) ? G.BloqueCamille + Dt : FMath::Max(0.0, G.BloqueCamille - 2.0 * Dt);
+		if (BloqueCamillePrec <= 1.0 && G.BloqueCamille > 1.0) ++NbFaufileCamille;
+		if (G.bEcarteCamille || G.Cause == 2)
+		{
+			const FString Cle = A0->GetName();
+			(G.bEcarteCamille ? EcartesCamille : ArretesCamille).Add(Cle);
+		}
 		if (G.Bloque > 2.5)
 		{
 			G.Faufile = 3.0;
@@ -534,6 +606,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 	TempsMax = FMath::Max(TempsMax, Duree);
 	++NbTicks;
 	TickRegard(DeltaTime);                          // (mesuré à part : EtatRegard)
+	TickVivant(DeltaTime);                          // (mesuré à part : EtatVivant)
 	if (CVarJournal.GetValueOnGameThread() && Maintenant >= ProchainJournal)
 	{
 		ProchainJournal = Maintenant + 5.0;
@@ -634,8 +707,9 @@ FString UVCFouleSousSysteme::EtatGroupe(const UObject* Contexte, const AActor* A
 		for (const FMembre& M : G.Membres)
 		{
 			if (M.Acteur.Get() != Acteur) continue;
-			return FString::Printf(TEXT("{\"m4\": %d, \"membres\": %d, \"ecart\": %.1f, \"ecart_cible\": %.1f, \"retenue\": %.2f, \"retenue_cible\": %.2f, \"place_g\": %.0f, \"place_d\": %.0f, \"menace\": %d, \"cause\": %d, \"cause_dist\": %.0f, \"faufile\": %.1f}"),
-				(int32)G.bM4, G.Membres.Num(), G.Ecart, G.EcartCible, G.Retenue, G.RetenueCible, G.PlaceG, G.PlaceD, (int32)G.bMenace, (int32)G.Cause, G.CauseDist, G.Faufile);
+			return FString::Printf(TEXT("{\"m4\": %d, \"membres\": %d, \"ecart\": %.1f, \"ecart_cible\": %.1f, \"retenue\": %.2f, \"retenue_cible\": %.2f, \"place_g\": %.0f, \"place_d\": %.0f, \"menace\": %d, \"cause\": %d, \"cause_dist\": %.0f, \"faufile\": %.1f, \"ecarte_camille\": %d, \"bloque_camille\": %.2f, \"arret_m7\": %d, \"mode_arret\": %d, \"t_arret\": %.1f, \"orateur\": %d}"),
+				(int32)G.bM4, G.Membres.Num(), G.Ecart, G.EcartCible, G.Retenue, G.RetenueCible, G.PlaceG, G.PlaceD, (int32)G.bMenace, (int32)G.Cause, G.CauseDist, G.Faufile,
+				(int32)G.bEcarteCamille, G.BloqueCamille, (int32)G.bArretM7, (int32)G.ModeArret, G.TArret, G.Orateur);
 		}
 	}
 	return TEXT("{}");

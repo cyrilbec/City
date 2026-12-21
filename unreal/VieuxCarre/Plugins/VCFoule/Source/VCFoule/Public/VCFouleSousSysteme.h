@@ -17,9 +17,19 @@
 // Sortie de blocage : un groupe arrêté plus de 2,5 s par d'autres passants ou un figurant (trottoir trop étroit pour se croiser) ignore
 // les passants pendant 3 s et passe (au travers d'eux : défaut connu) ; devant Camille ou une voiture, il attend sans limite.
 // Variables console : vc.foule.evitement (1/0), vc.foule.pas (sonde toutes les N images, 4), vc.foule.journal (1 : bilan toutes les 5 s).
+//
+// Quartier vivant (chantier M7, VCVivant.cpp, docs/UNREAL.md « Quartier vivant ») :
+//  - devant Camille, les marcheurs gardent une distance personnelle (vc.vivant.camille.rayon) et s'écartent plus tôt (vc.vivant.camille.portee) ;
+//    s'ils restent bloqués par elle, la distance se réduit peu à peu (ils se faufilent au lieu d'attendre sans fin) ;
+//  - arrêts des marcheurs (zones d'arrêt de la spline) : devant une vitrine, le corps se tourne vers elle et la tête la parcourt ; un groupe
+//    arrêté ailleurs se met face à face, un seul parle (gestes de discussion), les autres écoutent et le regardent ;
+//  - figurants debout en discussion (vc_activite=discussion) : groupes de 2 à 4 près de Camille, tour de parole, clips de parole et d'écoute
+//    changés à la fin de chaque boucle, têtes vers celui qui parle.
+// Variables : vc.vivant (1/0), vc.vivant.rayon (m autour de Camille, 30).
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Math/RandomStream.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCFouleSousSysteme.generated.h"
 
@@ -27,6 +37,8 @@ class USplineComponent;
 class USceneComponent;
 class FDoubleProperty;
 class FVCRegard;
+class UAnimSequenceBase;
+class USkeletalMeshComponent;
 
 UCLASS()
 class VCFOULE_API UVCFouleSousSysteme : public UTickableWorldSubsystem
@@ -59,6 +71,16 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule")
 	static bool EstRegardeur(const AActor* Acteur);
 
+	/** Quartier vivant (M7) en JSON : marcheurs qui s'écartent devant Camille, distance minimale, arrêts devant les vitrines, conversations, temps (ms). */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatVivant(const UObject* Contexte);
+
+	/** Remet à zéro les compteurs du quartier vivant (M7). */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static void RemiseAZeroVivant(const UObject* Contexte);
+
+	virtual void Deinitialize() override;
+
 private:
 	struct FMembre
 	{
@@ -71,6 +93,9 @@ private:
 		FVector2D PosPrec = FVector2D::ZeroVector;
 		FVector2D Vit = FVector2D::ZeroVector;
 		bool bPosConnue = false;
+		// M7 : corps tourné pendant un arrêt (vitrine, conversation)
+		bool bTourne = false;
+		float Lacet = 0.f, LacetV = 0.f;          // degrés, monde
 	};
 	struct FGroupe
 	{
@@ -92,6 +117,16 @@ private:
 		bool bArretM4 = false;        // joue son AnimArret à cause de la retenue
 		uint8 Cause = 0;              // dernière sonde, retenue > 0,9 : 1 passant ou figurant, 2 Camille, 3 voiture
 		double CauseDist = 0.0;       // cm devant
+		// M7
+		double BloqueCamille = 0.0;   // s arrêté par Camille
+		bool bEcarteCamille = false;  // dernière sonde : s'écarte à cause d'elle
+		uint8 ModeArret = 0;          // 0 rien, 1 vitrine, 2 conversation, 3 seul (arrêt au hasard)
+		bool bArretM7 = false;
+		double TArret = 0.0;
+		FVector Vitrine = FVector::ZeroVector;
+		FVector2D VitrineN = FVector2D::ZeroVector;
+		int32 Orateur = 0;
+		double ProchainOrateur = 0.0;
 	};
 	struct FEntite
 	{
@@ -104,6 +139,71 @@ private:
 
 	void Recense();
 	void TickRegard(float Dt);
+	// ---- quartier vivant (M7, VCVivant.cpp)
+	void TickVivant(float Dt);
+	struct FTete                      // tête (cou, tête, yeux Rocketbox) tournée vers un point, ajoutée à la pose finale
+	{
+		TWeakObjectPtr<class USkeletalMeshComponent> Mesh;
+		FDelegateHandle H;
+		int32 Os[4] = { INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE };
+		FVector Vise = FVector::ZeroVector;
+		bool bVoulu = false;
+		float Poids = 0.f, PoidsV = 0.f, Lacet = 0.f, LacetV = 0.f, Tangage = 0.f, TangageV = 0.f;
+		float MaxLacet = 60.f;
+		// fondu entre deux clips (le composant d'un seul clip ne mélange pas) : pose brute de l'image précédente, figée au changement, puis
+		// mélangée vers la nouvelle pendant FonduDuree (repère du composant)
+		TArray<FTransform> Brut, Depart;
+		float Fondu = 0.f, FonduDuree = 0.35f;
+	};
+	TMap<TWeakObjectPtr<class USkeletalMeshComponent>, FTete> Tetes;
+	void VeutTete(class USkeletalMeshComponent* M, const FVector& Vise, float MaxLacet = 60.f);
+	FTete* TeteDe(class USkeletalMeshComponent* M);
+	void DemarreFondu(class USkeletalMeshComponent* M, float Duree = 0.35f);
+	void TickTetes(float Dt);
+	void SurTeteFinalise(TWeakObjectPtr<class USkeletalMeshComponent> Cle);
+	void LacherTetes();
+	struct FConvMembre
+	{
+		TWeakObjectPtr<AActor> Acteur;
+		class USkeletalMeshComponent* Mesh = nullptr;
+		bool bFemme = true;
+		bool bParle = false;          // joue un clip de parole
+		float PosPrec = 0.f;
+		int32 Clips = 0;
+		double ProchainVise = 0.0;
+		int32 ViseQui = 0;
+	};
+	struct FConv
+	{
+		TArray<FConvMembre> Membres;
+		FVector Centre = FVector::ZeroVector;
+		int32 Orateur = 0;
+		int32 Tours = 0;
+		bool bVu = false;
+		double FinTour = 0.0;         // le tour de parole passe à cet instant (les clips de parole durent ~30 s)
+	};
+	TMap<FString, FConv> Convs;       // clé : nom du premier membre
+	double ProchainConv = 0.0;
+	TArray<TWeakObjectPtr<AActor>> Discutants;   // figurants vc_activite=discussion (recensement)
+	void RecenseConversations(const FVector& Camille);
+	void TickConversations(float Dt, const FVector& Camille);
+	void TickArrets(float Dt, const FVector& Camille);
+	void JoueClip(class USkeletalMeshComponent* M, bool bFemme, bool bParle, uint32 Graine, bool bDebutHasard = false);
+	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> ParleF;
+	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> ParleM;
+	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> EcouteF;
+	UPROPERTY() TArray<TObjectPtr<class UAnimSequenceBase>> EcouteM;
+	bool bClipsLus = false;
+	void ChargeClips();
+	FRandomStream HasardM7{ 4242 };
+	// mesures M7
+	TSet<FString> EcartesCamille, ArretesCamille, ArretsVitrine, ArretsConversation;
+	double DistMinCamille = 1e9;
+	FString DistMinQui;
+	int64 NbFaufileCamille = 0, NbToursParole = 0, NbClipsConv = 0;
+	double TempsVivant = 0.0, TempsVivantMax = 0.0;
+	int64 NbTicksVivant = 0;
+	int32 NbConvActives = 0, NbMembresConv = 0, NbTetes = 0;
 	TSharedPtr<FVCRegard> Regard;
 	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard de Camille)
 	void Sonde(int32 G, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
