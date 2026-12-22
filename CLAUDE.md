@@ -3,7 +3,7 @@
 Générateur de villes 3D réglable par une fiche JSON ; premier cas : le Vieux Carré de La Nouvelle-Orléans et la cathédrale Saint-Louis.
 But final : s'y promener dans **Unreal**, avec le rendu le plus réaliste possible. L'utilisateur juge en comparant aux photos qu'il envoie. Lui répondre en français.
 
-- **Pour le moment, on n'optimise pas les performances.** Ne pas mesurer ni améliorer la fluidité de la vue Blender : la balade se fera dans Unreal, et la question sera reprise à ce moment-là.
+- **Performances : seulement dans Unreal** (demandé le 22/12), avec `unreal/scripts/perf.py` ; voir « Performances » dans `docs/UNREAL.md`. Ne pas mesurer ni améliorer la fluidité de la vue Blender.
 - Demander l'accord de l'utilisateur (fichiers, source, taille) avant tout nouveau téléchargement, et tenir `assets/CREDITS.md` à jour.
 - Garder les quatre préréglages fonctionnels, y compris sans le dossier `assets/`.
 

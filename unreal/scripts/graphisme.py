@@ -50,13 +50,13 @@ DLSS = ["r.NGX.DLSS.Enable 1", "r.NGX.DLSS.Preset 11"]                 # préré
 FG = ["r.Streamline.DLSSG.FramesToGenerate 1", "r.Streamline.DLSSG.Enable 1"] if ENV.get("VC_FG") == "1" else []
 PRESETS = {
     # F1 : fluide. DLSS Performance (50 %), Lumen en lancer de rayons mais éclairage des impacts par le cache de surface, ombres des lampes à 2 échantillons
-    "Balade": sg(2) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 0", "r.MegaLights.NumSamplesPerPixel 2"]
+    "Balade": sg(2) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 0", "r.MegaLights.NumSamplesPerPixel 2", "r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5", "r.Nanite.Tessellation 0"]
               + DLSS + ["r.ScreenPercentage 50"] + FG,
     # F2 : qualité (défaut). DLSS Qualité (67 %), Lumen en lancer de rayons, réglages « Épique »
-    "Qualite": sg(3) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 0", "r.MegaLights.NumSamplesPerPixel 4"]
+    "Qualite": sg(3) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 0", "r.MegaLights.NumSamplesPerPixel 4", "r.Shadow.Virtual.ResolutionLodBiasDirectional -0.5", "r.Nanite.Tessellation 0"]
                + DLSS + ["r.ScreenPercentage 67"] + FG,
     # F3 : photo. DLAA (100 %), scalabilité cinématique, éclairage des impacts de Lumen par les matériaux réels
-    "Photo": sg(4) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 2", "r.MegaLights.NumSamplesPerPixel 8"]
+    "Photo": sg(4) + ["r.Lumen.HardwareRayTracing 1", "r.Lumen.HardwareRayTracing.LightingMode 2", "r.MegaLights.NumSamplesPerPixel 8", "r.Shadow.Virtual.ResolutionLodBiasDirectional -1.5", "r.Nanite.Tessellation 1"]
              + DLSS + ["r.ScreenPercentage 100"],
 }
 NOM_PRESET_DEMARRAGE = "Qualite"

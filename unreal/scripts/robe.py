@@ -341,11 +341,13 @@ def construit_robe(nom="CA_Robe", sm_chemin=None, tout_fixe=False, mousseline=Fa
                 vs.add(int(v.id_value) if hasattr(v, "id_value") else int(v))
         doublure = sorted(vs - fix)
         log("sommets de la doublure :", len(doublure))
-    log("sommets cinématiques (corsage, manches, anneau de taille) :", len(fixes), "sur", len(pts), "; physique :", PHYS)
+    log("sommets cinématiques (corsage, manches, anneau de taille) :", len(fixes), "sur", len(pts))
     maj(base, "StaticMesh_SIM", {"StaticMesh": sm_chemin})
     maj(base, "StaticMesh_Render", {"StaticMesh": sm_rendu})
     maj(base, "TransferSkinWeights", {"SkeletalMesh": CORPS_REF})
-    maj(base, "SetPhysicsAsset", {"PhysicsAsset": PHYS})
+    phys = f"{DOSSIER}/PA_Robe.PA_Robe" if portefeuille and not ENV.get("VC_ROBE_PHYS") and EAL.does_asset_exist(f"{DOSSIER}/PA_Robe") else PHYS
+    maj(base, "SetPhysicsAsset", {"PhysicsAsset": phys})
+    log("collisions :", phys)
     if mousseline:                                          # tissu très léger : peu rigide, peu lourd, prend l'air
         maj(base, "SimulationBendingConfig", {"BendingStiffness": {"Low": 0.04, "High": 0.04}, "BucklingStiffness": {"Low": 0.3, "High": 0.3}})
         maj(base, "SimulationMassConfig", {"DensityWeighted": {"Low": 0.07, "High": 0.07}})
@@ -665,6 +667,8 @@ def branche():
             c.set_editor_property("bind_to_leader_component", True)
         except Exception as e:
             log("bind_to_leader_component :", str(e)[:100])
+        if nom != "Robe":                                       # corsage et manches entièrement attachés aux os : les simuler doublait le coût du tissu pour rien (P2)
+            c.set_editor_property("enable_simulation", False)
         c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         for i, nm in enumerate(MATS[nom]):
             mat = unreal.load_asset(f"{DOSSIER}/{nm}")
@@ -759,6 +763,26 @@ def physique():
     EAL.save_loaded_asset(pa)
 
 
+OS_JUPE = ("pelvis", "thigh_l", "thigh_r", "thigh_correctiveRoot_l", "thigh_correctiveRoot_r", "calf_l", "calf_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r")
+
+
+def physique_jupe():
+    """`PA_Robe` : copie de `PA_Camille` réduite aux os que la jupe peut toucher (bassin, jambes, avant-bras, mains). Doigts, pieds et buste ne la touchent jamais et coûtaient autant que les jambes à chaque itération."""
+    chemin = f"{DOSSIER}/PA_Robe"
+    if EAL.does_asset_exist(chemin):
+        EAL.delete_asset(chemin)
+    pa = EAL.duplicate_asset(f"{DOSSIER}/PA_Camille", chemin)
+    gardes = []
+    for b in unreal.ObjectIterator(unreal.BodySetup):
+        if b.get_outer() == pa:
+            if str(b.get_editor_property("bone_name")) in OS_JUPE:
+                gardes.append(str(b.get_editor_property("bone_name")))
+            else:
+                b.set_editor_property("agg_geom", unreal.KAggregateGeom())
+    log("PA_Robe : capsules gardées", len(gardes), gardes)
+    EAL.save_asset(chemin, only_if_is_dirty=False)
+
+
 def main():
     if ENV.get("VC_ROBE_SONDE") == "1":
         sonde()
@@ -771,8 +795,13 @@ def main():
         fabrique2()
     if "materiaux2" in ETAPES:
         materiau_robe2()
-    if "construire2" in ETAPES:
+    if "physique2" in ETAPES:
+        physique_jupe()
+    if "jupe2" in ETAPES:                                       # seulement le tube simulé (après un changement de TUBE_N, TUBE_K)
+        importe_fbx(SORTIE2 / "jupe_sim.fbx", ROBE2, SM2["jupe_sim.fbx"])
+    if "construire2" in ETAPES or "construire2jupe" in ETAPES:
         construit_robe("CA_Robe2", sm2("jupe_sim.fbx"), sm_rendu=sm2("jupe_rendu.fbx"), portefeuille=True)
+    if "construire2" in ETAPES:
         construit_robe("CA_Robe2Haut", sm2("haut_sim.fbx"), sm_rendu=sm2("haut_rendu.fbx"), tout_fixe=True)
     if "brancher2" in ETAPES:
         branche()

@@ -86,7 +86,7 @@ Machine : Ryzen 7 5700X, RTX 5060 Ti 16 Go. Étapes enchaînées (Blender, puis 
 Fluidité mesurée dans l'éditeur (jeu dans l'éditeur, 1280x720, Nanite et Lumen actifs, HLOD construites), personnage à la troisième personne :
 place Jackson 58 i/s (médiane 15,5 ms), rue Bourbon 37 i/s (médiane 17 ms, p95 33 ms), devant la cathédrale 29 i/s (médiane 22 ms, p95 53 ms).
 Sans `bThrottleCPUWhenNotForeground=False` (réglé dans `Config/DefaultEditorSettings.ini`), un éditeur qui n'est pas au premier plan tombe à 3 images/s : ne pas s'y fier pour mesurer.
-Aucune optimisation n'a été faite (consigne) : aucune distance d'affichage par module. Ces mesures datent des matériaux provisoires ; voir plus bas pour celles avec les matériaux maîtres.
+(Mesures d'avant le chantier du 22/12 : voir « Performances ».) Aucune optimisation n'avait été faite (consigne) : aucune distance d'affichage par module. Ces mesures datent des matériaux provisoires ; voir plus bas pour celles avec les matériaux maîtres.
 
 Comparaison avec Cycles : `out/vieux_carre/unreal/captures/planche.png` (colonne gauche Cycles, colonne droite Unreal ; vues rue, angle, square, aerien), images `ue_<vue>.png` dans le même dossier.
 Le repère (gauche/droite, échelle, position du soleil) concorde ; les matériaux maîtres sont en place (voir « Matériaux et lumière »).
@@ -564,7 +564,7 @@ Touche **O** en jeu (et Échap dans le `.exe`) : menu Slate à gauche de l'écra
 
 **Compiler** (comme `VCDialogue`, binaires hors dépôt) :
 ```
-"C:/Users/Cyril/Epic Games/UE_5.9/Engine/Build/BatchFiles/Build.bat" UnrealEditor Win64 Development -Project="E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject" -Plugin="E:/Cities/CityGame/unreal/VieuxCarre/Plugins/VCReglages/VCReglages.uplugin" -NoEngineChanges -NoHotReloadFromIDE -WaitMutex
+"C:/Users/Cyril/Epic Games/UE_5.9/Engine/Build/BatchFiles/Build.bat" UnrealEditor Win64 Development -Project="E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject" -Plugin="E:/Cities/CityGame/unreal/VieuxCarre/Plugins/VCReglages/VCReglages.uplugin" -NoEngineChanges -NoHotReloadFromIDE -WaitMutex -Module=VCReglages -NoUBTMakefiles
 ```
 Pour un essai sans le greffon : `-DisablePlugins=VCReglages` sur la ligne de commande de l'éditeur. Pour les scripts : `unreal.VCReglagesSousSysteme.obtenir(monde)`, puis `preset(n)`, `regler(id, valeur)`, `etat_json()`, `bilan()`, `ouvrir(oui)`, `gpu_ms()`, `capture_ecran(fichier)` (avec le menu), `simuler_touche("O")`.
 
@@ -664,7 +664,7 @@ Le promeneur a le poids et la composition d'un personnage de jeu d'aventure : ac
 **Robe portefeuille turquoise (20/12, `blender/robe2_camille.py`, étapes `*2` de `robe.py`) : remplace dentelle et mousseline.** Modèle : `assets/dress/dress.glb` (« Dress », Andrew Lebedev, CC BY 4.0). Teinte d'après `references/camille/robe_modele.webp` (couleur seulement).
 - Blender (`blender.exe -b --factory-startup -P blender/robe2_camille.py`, lit `out/camille/corps.fbx` et `visage.fbx`, le cou étant dans le visage) : échelle uniforme (taille de la robe sur la taille de Camille, haut des manches sur l'épaule ; la taille du corps est cherchée sur des tranches de ±6 mm lissées, sinon elle saute), jupe raccourcie sous les hanches (ourlet z = 0,36 m, sous le genou), bras de Camille tournés vers l'angle des manches, champ de déplacement lissé (grille de 2,5 cm, trois passes) vers une aisance de 6 à 10 mm, retour des bras en pose A, poussées contre la peau. Sorties dans `out/camille/robe2/` : `jupe_rendu.fbx` (trois panneaux et ceinture nouée), `jupe_sim.fbx` (tube radial 96 x 44 sur l'enveloppe de la jupe), `haut_rendu.fbx`, `haut_sim.fbx`, `T_Robe2_N.png` (normales d'origine), `robe2_infos.json`, vues `robe2_*.png`. `--arret 2|3|4` s'arrête après une étape et rend les vues.
 - Unreal : `VC_ROBE=visage` (sans fenêtre) écrit `visage.fbx` ; `fabriquer2` importe les quatre maillages ; `materiaux2` crée `M_Robe2` (modèle Cloth, teinte `VC_ROBE2_TEINTE`, défaut 36,138,152 sRGB, rugosité 0,78, reflet doux, normales du modèle à 80 %), à lancer avec `-AllowCommandletRendering` à la place de `-nullrhi` ; `construire2` crée `CA_Robe2` (jupe, pans et ceinture simulés ; bande cinématique de 5 cm sous la taille) et `CA_Robe2Haut` (corsage et manches entièrement cinématiques, suivent les os par transfert des poids du corps) ; `brancher2` (fenêtre) les met dans les composants Robe et Dentelle de `BP_MHC_Camille`. `VC_ROBE_MODELE=1` rebranche l'ancienne robe.
-- Réglages de la jupe (`VC_ROBE2_*`) : densité 0,14 kg/m² (`DENSITE`), flexion 0,03 (`FLEXION`), flambage 0,25 (`FLAMBAGE`), traînée 0,2, portance 0,08, amortissement 0,05, épaisseur de collision 1,5 cm avec CCD (`EPAISSEUR`), frottement 0,25, 4 itérations, 2 sous-pas, attaches 1,03 ; collisions par `PA_Camille`.
+- Réglages de la jupe (`VC_ROBE2_*`) : densité 0,14 kg/m² (`DENSITE`), flexion 0,03 (`FLEXION`), flambage 0,25 (`FLAMBAGE`), traînée 0,2, portance 0,08, amortissement 0,05, épaisseur de collision 1,5 cm avec CCD (`EPAISSEUR`), frottement 0,25, 4 itérations, 2 sous-pas, attaches 1,03 ; collisions par `PA_Robe`. Depuis le 22/12 : tube simulé de 64 x 30 points (`VC_ROBE=physique2,jupe2,construire2jupe`, sans fenêtre, en supprimant d'abord `Content/Camille/CA_Robe2.uasset`), corsage non simulé ; voir « Performances ».
 - **Après toute modification du corps** (silhouette, nouvel autorig) : `VC_HEROS=assembler,abp,bp` puis `VC_ROBE=exporter,visage`, refaire le script Blender, `fabriquer2,construire2`, puis `brancher2` (l'assemblage efface les composants ajoutés au Blueprint).
 - Contrôle : `jeu_heros.py` avec `VC_PLANCHE=2` (marche, arrêt, demi-tour, course de face, de profil et de dos, 6 images à 0,3 s, plus le buste de près) ; captures et planches dans `out/vieux_carre/unreal/captures/camille_robe2/`.
 
@@ -979,3 +979,52 @@ Corrections des défauts relevés sur M7 et les métiers. Code : `VCVivant.cpp`,
 - second balayeur : Chartres St, trottoir de la place Jackson, 104 points de boucle ; vu en train de balayer et de pousser son chariot.
 
 Restes : le taux de saluts en promenade n'est pas établi (trop peu de croisements par essai) ; le hochement de M7 n'a été obtenu qu'une fois sur 12 essais (Camille doit choisir le passant), d'où une seule mesure avant ; deux conversations de figurants ont des membres presque superposés (moins de 20 cm), sans doute par le décalage hors des lignes de marche (lot 2) : non corrigé, non vu sur image ; le livreur repart avec sa pile (pas de dépôt devant la porte) ; une image du second balayeur retirée de la planche (un pilier de la galerie cache la brosse) ; le cercle ouvert n'est essayé que sur un groupe de trois (pas à quatre).
+
+## Performances (P1 à P3, 22/12)
+
+**Résultat** (préréglage Qualité, 3440x1440, jour, `UnrealEditor -game`) : rue Bourbon 8,4 -> 40 images/s, place Jackson 9,7 -> 40. De nuit : 38 et 35. Course rue Bourbon : 40, avec un à-coup d'environ 0,2 s au chargement d'une case.
+
+### Mesurer : `unreal/scripts/perf.py` (Python ordinaire)
+```
+python unreal/scripts/perf.py <nom> --lieux bourbon,jackson,course --duree 4 --pose 4 [--preset 0|1|2] [--res 2560x1440] [--capture] [--csv] [--trace] [--variantes f.json] [--cvar "r.X 1"] [--regle id=val] [--exe]
+python unreal/scripts/perf.py rapport <nom1> <nom2> ; perf.py colonnes <nom> <étape> --n 40 ; perf.py profil <nom> <étape> --fils GameThread
+```
+- Prend et rend les deux verrous, lance le jeu **hors écran** (`-RenderOffScreen` : valable écran verrouillé, alors qu'une fenêtre y est bridée à 8 images/s) et suit un plan (`-VCPerf=<plan.json>`, `VCPerfSousSysteme` du greffon VCReglages). Les réglages du joueur (`Saved/VCReglages.json`) ne sont ni lus ni écrits. Sorties : `out/vieux_carre/unreal/perf/<nom>/`.
+- **Lire la ligne « fils de processeur pris par d'autres programmes »** : le 22/12 un calcul d'un autre projet prenait 14 fils sur 16 et doublait les temps du jeu. Le temps de la carte graphique reste valable dans ce cas.
+- La première étape d'un lieu se mesure pendant que ses cases finissent de se charger : mettre une variante « chauffe » en tête avant de comparer.
+- `--csv` coûte quelques ms ; temps par passe : `--csv --cvar "r.GPUCsvStatsEnabled 1"`, colonnes `GPU/`. `profil` donne des moyennes : regarder aussi la médiane du CSV exporté, un chargement d'une seule image y pèse lourd.
+
+### Ce qui a été changé
+| Poste | Avant | Après | Où |
+|---|---|---|---|
+| Ticks Blueprint de 555 passants, 232 voitures, 1431 pigeons, 1428 lampes | 64 à 75 ms (jeu) | environ 3 ms | `VCNatif.cpp` (VCFoule) |
+| Robe de Camille (attente du fil du jeu) | 10 ms | 1,4 ms | `robe.py`, `robe2_camille.py` |
+| Ombres du soleil, place Jackson | 16,5 ms (carte) | 6,3 ms | `r.Shadow.Virtual.ResolutionLodBiasDirectional` : -0,5 en Qualité, 0,5 en Balade, -1,5 en Photo |
+| Relief des briques et pavés (V13), place Jackson | 8 ms (carte) | 0 | `r.Nanite.Tessellation 0` en Balade et Qualité, gardé en Photo |
+
+- **Foule native** : `vc.natif` 1 (défaut) retire le Tick des acteurs et les conduit en C++ ; 0 le leur rend, pour comparer. `vc.natif.cadence` 1 : loin ou hors champ, un agent n'est avancé qu'une image sur 2 à 6, avec le temps accumulé (vitesse inchangée). Collisions seulement près de Camille. Le recensement ne se fait plus chaque seconde mais quand une case change, au plus une fois par seconde, sinon toutes les 30 s.
+- **Attention** : les graphes de Tick restent écrits par `foule.py`, `oiseaux.py` et `graphisme.py`, mais ne tournent plus. **Tout changement de comportement dans ces graphes doit aussi être fait dans `VCNatif.cpp`.** Un nouvel appel à `Bilan` ou `RemiseAZero` active les relevés de contacts (coûteux), coupés en jeu normal.
+- **Robe** : le corsage, entièrement attaché aux os, était simulé pour rien (`enable_simulation` coupé) ; tube de la jupe 96 x 44 -> 64 x 30 ; `PA_Robe` ne garde que 11 capsules sur 24 (bassin, jambes, avant-bras, mains). Aspect identique, debout et en course.
+- `robe_camille.py` et `robe2_camille.py` ne comptent plus dans l'empreinte de `ville.blend` (`HORS_VILLE` de `generate.py`).
+
+### Essayé sans gain (ne pas refaire)
+Arrêt du vent des feuillages au-delà de 30 ou 60 m (0 ms) ; plantes à 30 m ; `r.Nanite.MaxPixelsPerEdge` 1,5 (moins de 1 ms) ; résolution de l'ombre des nuages ; `r.SkinCache.Mode 0` (0,8 ms) ; `p.Chaos.MaxNumWorkers 4` (deux fois pire) ; `r.Streaming.FramesForFullUpdate 20`.
+
+### Vérifié avec la foule native
+`jeu_foule.py`, `jeu_lot2.py`, `jeu_oiseaux.py`, `jeu_dialogue.py`, joués sans fenêtre (`-RenderOffScreen -unattended`, `-DisablePlugins=VCReglages`) : chaque agent avance de sa vitesse, les 18 passants visibles à moins de 40 m sont animés, le passant s'arrête devant Camille ; 0 contact avec un objet, 1 traversée entre passants par relevé (37 et 11 avec l'ancien évitement) ; voiture arrêtée à 1,97 m d'un piéton et à 2,35 m de Camille (5,5 m/s²) ; envol et retour des pigeons ; lampes allumées la nuit. Le dialogue a été essayé avec un figurant, **pas avec un marcheur**. `jeu_lot2.py` corrigé : une vitesse de 0 y était lue comme « inconnue », et la voiture d'essai pouvait être coincée derrière une autre.
+
+### Jeu empaqueté (22/12, `out/vieux_carre/jeu_p2`, 9 min, 3,8 Go ; l'ancien paquet du 18/12 reste dans `jeu`)
+Images/s, `perf.py --exe` avec `VC_EXE=<chemin du .exe>` (sinon `jeu/`), un autre programme prenant 2 à 3 fils en médiane :
+
+| Lieu | Qualité 3440x1440 | Balade 3440x1440 | Balade 2560x1440 |
+|---|---|---|---|
+| Rue Bourbon | 30 (première étape, encore en chargement ; carte 21,5 ms) | 53 | 48 |
+| Place Jackson | 40 | 59 | 64 |
+| Place Jackson, nuit | 35 | 59 | 55 |
+| Rue Bourbon, nuit | 37 | | |
+| Course rue Bourbon | 42 (max 110 ms) | 43 (max 81 ms) | 48 (max 733 ms) |
+
+Le fil du jeu y prend 9 à 13 ms (16 à la première étape), contre 15 à 22 avec `UnrealEditor -game`. Le fil de rendu limite alors en Balade, la carte graphique en Qualité. Images de jour et de nuit regardées, correctes. Dialogue, portes et menu **non essayés** dans ce paquet.
+
+### Reste
+Fil du jeu en Balade : 15 à 20 ms, dont `VCFoule` 5 ms, mises à jour de fin d'image 5 ms, animation 2,4 ms. À-coups de chargement (P5). Mémoire vidéo au plus 15,9 Go sur 16.

@@ -5,7 +5,7 @@ Remplace la première robe faite par script (`robe_camille.py`, jugée raide). C
 Entrées : `out/camille/corps.fbx` (corps de Camille, rest pose, exporté par `VC_ROBE=exporter`), `assets/dress/dress.glb` (9 pièces sans squelette, mannequin plus grand).
 Sorties (dans `out/camille/robe2/`) :
   `jupe_rendu.fbx`  trois pans de jupe (dos, dessous et dessus du portefeuille) + ceinture et ses pans noués : maillage affiché (détaillé) ;
-  `jupe_sim.fbx`    tube régulier (96 x 44 sommets) tendu sur la surface extérieure de la jupe : maillage simulé, le maillage affiché le suit (déformeur de proxy) ;
+  `jupe_sim.fbx`    tube régulier (64 x 30 sommets) tendu sur la surface extérieure de la jupe : maillage simulé, le maillage affiché le suit (déformeur de proxy) ;
   `haut_rendu.fbx`  corsage (dos, deux pans croisés) et manches ; `haut_sim.fbx` le même, allégé (cinématique dans Unreal : suit les os) ;
   `T_Robe2_N.png`   carte de normales d'origine (tissage) ; l'émission cuite et la carte d'occlusion de Sketchfab ne sont pas reprises ;
   `robe2_infos.json` (taille, ourlet, bande cinématique en cm), `robe2_face.png`, `_cote.png`, `_dos.png` (vues de contrôle avec le corps).
@@ -64,7 +64,7 @@ CELLULE = 0.025               # grille du champ de déplacement
 SIGMA = 0.035                 # lissage du champ (écart type)
 BAS_HANCHES = 0.17            # sous la taille, à partir de cette distance la jupe ne fait que suivre les hanches
 OURLET = 0.36                 # hauteur visée de l'ourlet (le genou de Camille est à 0,47) : la jupe est raccourcie sous les hanches
-TUBE_N, TUBE_K = 96, 44       # tube de simulation : sommets par anneau, anneaux
+TUBE_N, TUBE_K = 64, 30       # tube de simulation : sommets par anneau, anneaux (96 x 44 coûtait 10 ms par image au fil du jeu ; voir docs/UNREAL.md, Performances)
 BANDE_CINE = 0.05             # bande cinématique de la jupe : jusqu'à 5 cm sous la taille
 DECIM_HAUT_SIM = 0.10         # maillage de simulation du haut : 10 % des faces
 DECIM_CEINTURE = 0.5          # ceinture affichée : moitié des faces (pièce fermée très dense)

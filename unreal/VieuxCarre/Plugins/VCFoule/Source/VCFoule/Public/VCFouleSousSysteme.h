@@ -115,6 +115,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatVoiture(const UObject* Contexte, const AActor* Acteur);
 
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 
 private:
@@ -134,6 +135,10 @@ private:
 		float Lacet = 0.f, LacetV = 0.f;          // degrés, monde
 		// lot 3 : décalage (cm, monde) vers sa place dans le cercle ouvert d'un groupe arrêté de trois ou quatre
 		FVector2D Rond = FVector2D::ZeroVector, RondCible = FVector2D::ZeroVector;
+		// P2 (VCNatif.cpp)
+		TWeakObjectPtr<class UPrimitiveComponent> Capsule;
+		bool bPris = false, bCollision = true;
+		uint8 Collision = 0;
 	};
 	/** (Lot 2) ce qu'une sonde a vu devant elle : de quoi refaire les intervalles d'écart interdits (croisement de profil). */
 	struct FVu
@@ -203,6 +208,9 @@ private:
 		double FaceLa = 0.0;          // décalage latéral (cm, à droite) de celui qui vient en face, sans notre écart
 		double EcartPrec = 0.0;
 		bool bEcartPrec = false;
+		// P2 : temps cumulé depuis le dernier passage, passage à cette image
+		double DtAcc = 0.0;
+		bool bTraite = true;
 	};
 	struct FEntite
 	{
@@ -313,6 +321,12 @@ private:
 		double Gap = 1e9;             // cm entre l'avant et le piéton
 		int32 Qui = -1;               // groupe du piéton (-1 : autre, -2 : Camille)
 		int32 Phase = 0;
+		// P2 (VCNatif.cpp)
+		TWeakObjectPtr<class UPrimitiveComponent> Volume;
+		bool bPris = false, bCollision = true;
+		uint8 Collision = 0, CollisionSonde = 0;
+		bool bFile = false;           // une autre voiture devant le capot
+		double DtAcc = 0.0;
 	};
 	TArray<FVoiture> Voitures;
 	FDoubleProperty* PDistV = nullptr;
@@ -354,6 +368,54 @@ private:
 	class FObjectProperty* PAnimArret = nullptr;
 	void Applique(FGroupe& G, int32 Gi, double Dt, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	void RepriseMarche(FGroupe& G);
+	// ---- conduite native (P2, VCNatif.cpp)
+	static bool Natif();
+	void MajVue();
+	bool DansLeChamp(const FVector2D& P, double& Dist) const;
+	int32 PasMarcheur(const FVector2D& P) const;
+	int32 PasVoiture(const FVector2D& P) const;
+	float PasAnimation(const FVector2D& P) const;
+	void RegleCollision(class UPrimitiveComponent* C, bool& bPres, const FVector2D& P, uint8 Origine) const;
+	void PrendLaMain(bool bNatif);
+	void AvanceGroupe(FGroupe& G, double Dt);
+	FVector2D PoseMembre(const FGroupe& G, FMembre& M, double D, double L, double Ecart, double Dt) const;
+	void AvanceVoiture(int32 Vi, double Dt);
+	void PoseVoiture(FVoiture& V, double D, double Dt);
+	void RecensePigeons(bool bNatif);
+	void TickPigeons();
+	void TickLampes();
+	void TickFigurants();
+	FVector Oeil = FVector::ZeroVector, Regarde = FVector::ForwardVector, Pion = FVector::ZeroVector;
+	double CosChamp = 0.0;
+	bool bPion = false;
+	bool bNatifPrec = false;
+	struct FPigeon
+	{
+		TWeakObjectPtr<AActor> Acteur;
+		USceneComponent* Sol = nullptr;
+		USceneComponent* Vol = nullptr;
+		double Etat = 0.0, T0 = 0.0, Cap = 0.0, Phase = 0.0, Periode = 6.0, Yaw = 1e9;
+		FVector Home = FVector::ZeroVector, Autre = FVector::ZeroVector, Dep = FVector::ZeroVector, Loc = FVector(1e12);
+		int32 Montre = -1;
+	};
+	TArray<FPigeon> Pigeons;
+	struct FLampe { TWeakObjectPtr<class ULightComponent> Lumiere; int32 Allumee = -1; };
+	TArray<FLampe> Lampes;
+	bool bNuit = false, bNuitLue = false;
+	TArray<TWeakObjectPtr<class USkeletalMeshComponent>> MeshFigurants;
+	UPROPERTY() TObjectPtr<UClass> ClassePigeon;
+	UPROPERTY() TObjectPtr<UClass> ClasseLampe;
+	UPROPERTY() TObjectPtr<class UMaterialParameterCollection> Parametres;
+	FDoubleProperty* PEtatPigeon = nullptr;
+	FDoubleProperty* PAttente = nullptr;
+	FDoubleProperty* PTempsArret = nullptr;
+	FDoubleProperty* PTete = nullptr;
+	FDoubleProperty* PAnimPos = nullptr;
+	FDoubleProperty* PBouchonV = nullptr;
+	// recensement seulement quand une case arrive ou part (et de temps en temps par sécurité) ; mesures de traversée seulement si un essai lit le bilan
+	FDelegateHandle CaseAjoutee, CaseRetiree;
+	bool bCasesChangees = true;
+	mutable bool bMesures = false;
 	double ProchainRecensement = 0.0;
 	uint64 Image = 0;
 	bool bActifPrec = true;

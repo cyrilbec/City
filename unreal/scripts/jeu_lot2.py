@@ -438,7 +438,7 @@ def seq_voiture():
             capture(f"lot2_voiture_1_{kk}", {"gap_cm": e.get("gap"), "vitesse": e.get("vitesse"), "retenue": e.get("retenue")})
             kk += 1
         yield 0.0
-    arr = [t for t in tr_ if (t[2] or 999) < 20]
+    arr = [t for t in tr_ if t[2] is not None and t[2] < 20 and any(u[2] and u[2] > 100 for u in tr_ if u[0] < t[0])]   # arrêtée après avoir roulé (0 est une vitesse)
     mes["sequences"][etat["seq"]].update({"arret": bool(arr), "gap_a_l_arret_cm": arr[0][1] if arr else None, "trace": tr_})
     log("voiture", {k_: v_ for k_, v_ in mes["sequences"][etat["seq"]].items() if k_ not in ("trace", "captures")})
     etat["seq"] = None
@@ -457,6 +457,9 @@ def seq_camille_voiture():
         Lv = spv.get_spline_length()
         for dv in [Lv * j / 12.0 for j in range(12)]:
             dirs = [spv.get_direction_at_distance_along_spline((dv + 100 * k) % Lv, unreal.SplineCoordinateSpace.WORLD) for k in range(0, 34, 3)]
+            pm = au(spv, dv + 1200, Lv)                      # pas d'autre voiture sur les lieux : elle s'arrêterait derrière et non pour Camille
+            if any(o is not v and dist(xy(corps(o).get_world_location()), pm[:2]) < 4500.0 for o in vs):
+                continue
             if all(abs(x.x * dirs[0].x + x.y * dirs[0].y) > 0.97 for x in dirs):
                 choix = (v, spv, Lv, dv)
                 break
@@ -469,7 +472,7 @@ def seq_camille_voiture():
     v, spv, Lv, dv = choix
     ev = js(unreal.VCFouleSousSysteme.etat_voiture, v)
     demi = ev.get("demi_long", 230.0) or 230.0
-    for passe in (0, 1):
+    for passe in (1, 0):                                     # le nouveau comportement d'abord : à la seconde passe, la file formée derrière la voiture peut la gêner
         lot2(passe)
         q = au(spv, dv + 2800, Lv)
         f = spv.get_direction_at_distance_along_spline((dv + 2800) % Lv, unreal.SplineCoordinateSpace.WORLD)
@@ -482,18 +485,18 @@ def seq_camille_voiture():
         etat["seq"] = f"camille_voiture_{passe}"
         mes["sequences"][etat["seq"]] = {"voiture": v.get_actor_label(), "captures": []}
         t0, tr_, kk = time.time(), [], 0
-        while time.time() - t0 < 10.0:
+        while time.time() - t0 < 24.0:
             pv = xy(corps(v).get_world_location())
             fv_ = corps(v).get_forward_vector()
             pc = xy(pion().get_actor_location())
             av = (pc[0] - pv[0]) * fv_.x + (pc[1] - pv[1]) * fv_.y - demi
             e = js(unreal.VCFouleSousSysteme.etat_voiture, v)
             tr_.append([round(time.time() - t0, 2), round(av), e.get("vitesse"), e.get("retenue"), e.get("reprend")])
-            if kk < 3 and time.time() - t0 > [2.0, 3.6, 6.5][kk]:
+            if kk < 3 and time.time() - t0 > [4.0, 8.0, 20.0][kk]:
                 capture(f"lot2_camille_voiture_{passe}_{kk}", {"avant_cm": round(av), "vitesse": e.get("vitesse")})
                 kk += 1
             yield 0.0
-        arr = [t for t in tr_ if (t[2] or 999) < 20]
+        arr = [t for t in tr_ if t[2] is not None and t[2] < 20 and any(u[2] and u[2] > 100 for u in tr_ if u[0] < t[0])]   # arrêtée après avoir roulé (0 est une vitesse)
         # décélération : plus forte baisse de vitesse sur 0,3 s
         dec = 0.0
         for i in range(len(tr_)):

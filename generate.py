@@ -59,6 +59,8 @@ PROCESSUS_EXPORT = 3          # processus Blender en parallèle pour un export c
 #    dont le texte, lui, est compté. Les autres fichiers sont pris tels qu'ils étaient avant la construction : un fichier modifié pendant
 #    qu'elle tournait reste vu comme changé.
 TEXTES = {".py", ".json", ".txt", ".csv", ".md", ".glsl", ".osl"}
+# scripts de blender/ qui ne fabriquent pas la ville : les changer ne reconstruit pas ville.blend
+HORS_VILLE = {"export_unreal.py", "robe_camille.py", "robe2_camille.py"}
 IMAGES = {".png", ".jpg", ".jpeg", ".exr", ".tif", ".tiff", ".tga", ".hdr", ".webp"}
 
 
@@ -66,7 +68,7 @@ def fichiers_sources(preset):
     """{chemin relatif : empreinte} de tout ce qui fabrique ville.blend : plan (cityforge), scripts Blender (sauf l'export vers Unreal), fiche, assets, références."""
     import hashlib
     res = {}
-    for f in sorted(ROOT.glob("cityforge/**/*.py")) + sorted(p for p in (ROOT / "blender").glob("*.py") if p.name != "export_unreal.py") + [Path(preset)]:
+    for f in sorted(ROOT.glob("cityforge/**/*.py")) + sorted(p for p in (ROOT / "blender").glob("*.py") if p.name not in HORS_VILLE) + [Path(preset)]:
         f = Path(f).resolve()
         cle = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name
         res[cle] = hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest()
@@ -194,7 +196,7 @@ def vers_unreal(a, out, preset=None, seed=None):
             return 0
         scene = out / "ville.blend"
         if scene.exists() and not ok_blend:                 # ville.blend plus récente que tous ses sources : on enregistre qu'elle est à jour
-            fichiers = list(ROOT.glob("cityforge/**/*.py")) + [p for p in (ROOT / "blender").glob("*.py") if p.name != "export_unreal.py"] + [Path(preset)]
+            fichiers = list(ROOT.glob("cityforge/**/*.py")) + [p for p in (ROOT / "blender").glob("*.py") if p.name not in HORS_VILLE] + [Path(preset)]
             plus_recent = max(f.stat().st_mtime for f in fichiers)
             if scene.stat().st_mtime > plus_recent:
                 note_build(out, hs)

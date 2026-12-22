@@ -27,6 +27,7 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#include "VCPerfSousSysteme.h"
 #include "VCReglagesTouches.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCReglages, Log, All);
@@ -229,7 +230,7 @@ void UVCReglagesSousSysteme::Construire()
 	   TEXT("Non : reflets d'écran seulement (plus rapides, disparaissent au bord de l'image)."));
 	Cv(TEXT("sg_ombres"), TEXT("Ombres"), TEXT("sg.ShadowQuality"), Niveaux, 2, 3, 4, TEXT("Qualité générale des ombres (ombres virtuelles)."));
 	Cv(TEXT("vsm_soleil"), TEXT("Finesse des ombres du soleil"), TEXT("r.Shadow.Virtual.ResolutionLodBiasDirectional"),
-	   { {TEXT("très fine"), -1.5f}, {TEXT("fine"), -0.5f}, {TEXT("normale"), 0.5f}, {TEXT("grossière"), 1.5f} }, X, X, X,
+	   { {TEXT("très fine"), -1.5f}, {TEXT("fine"), -0.5f}, {TEXT("normale"), 0.5f}, {TEXT("grossière"), 1.5f} }, 0.5f, -0.5f, -1.5f,
 	   TEXT("Résolution des ombres du soleil. Plus grossière : moins de pages d'ombre à calculer."));
 	Cv(TEXT("megalights"), TEXT("Échantillons des lampes (MegaLights)"), TEXT("r.MegaLights.NumSamplesPerPixel"), { {TEXT("1"), 1}, {TEXT("2"), 2}, {TEXT("4"), 4} }, 2, 4, X,
 	   TEXT("Rayons d'ombre par pixel pour les lampes (surtout la nuit). Moins : plus de bruit dans les ombres des lampes."));
@@ -240,8 +241,8 @@ void UVCReglagesSousSysteme::Construire()
 	Cv(TEXT("sg_feuillage"), TEXT("Feuillage"), TEXT("sg.FoliageQuality"), Niveaux, 2, 3, 4, TEXT("Densité et distance du feuillage du moteur."));
 	Cv(TEXT("nanite_px"), TEXT("Finesse de Nanite"), TEXT("r.Nanite.MaxPixelsPerEdge"), { {TEXT("fine (1 px)"), 1}, {TEXT("1,5 px"), 1.5f}, {TEXT("2 px"), 2}, {TEXT("grossière (4 px)"), 4} }, 2, 1, 1,
 	   TEXT("Taille visée des triangles à l'écran. 2 px : environ quatre fois moins de triangles, à peine visible."));
-	Cv(TEXT("relief"), TEXT("Relief des pavés et briques"), TEXT("r.Nanite.Tessellation"), OuiNon, 0, 1, 1,
-	   TEXT("Déplacement Nanite (V13) : relief réel de 0,3 à 2 cm, presque invisible à hauteur d'homme."));
+	Cv(TEXT("relief"), TEXT("Relief des pavés et briques"), TEXT("r.Nanite.Tessellation"), OuiNon, 0, 0, 1,
+	   TEXT("Déplacement Nanite (V13) : relief réel de 0,3 à 2 cm, presque invisible à hauteur d'homme ; environ 8 ms par image place Jackson."));
 	In(TEXT("portee"), TEXT("Portée de chargement des cases"),
 	   { {TEXT("192 m"), 19200}, {TEXT("256 m"), 25600}, {TEXT("320 m"), 32000}, {TEXT("384 m (niveau)"), -1}, {TEXT("512 m"), 51200} }, 25600, -1, -1,
 	   TEXT("Au-delà, la ville est montrée par ses HLOD (versions simplifiées). Moins de cases : moins de mémoire et de processeur."));
@@ -806,7 +807,7 @@ void UVCReglagesSousSysteme::AppliquerPortee()
 void UVCReglagesSousSysteme::Charger()
 {
 	FString Texte;
-	if (!FFileHelper::LoadFileToString(Texte, *Fichier()))
+	if (UVCPerfSousSysteme::EnMesure() || !FFileHelper::LoadFileToString(Texte, *Fichier()))
 	{
 		return;
 	}
@@ -834,6 +835,10 @@ void UVCReglagesSousSysteme::Charger()
 
 void UVCReglagesSousSysteme::Enregistrer() const
 {
+	if (UVCPerfSousSysteme::EnMesure())
+	{
+		return;   // les réglages du joueur ne bougent pas
+	}
 	TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
 	for (int32 i = 0; i < Reglages.Num(); ++i)
 	{
