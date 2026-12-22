@@ -1,42 +1,69 @@
-"""Vent dans la végétation : décalage des sommets (World Position Offset) lu par M_Vegetal (feuilles) et M_SurfaceVent (troncs, branches), voir docs/UNREAL.md, « Vent dans la végétation ».
+"""Vent dans la végétation : décalage des sommets (World Position Offset) lu par M_Vegetal (feuillages, herbes) et M_SurfaceVent (écorces des arbres), voir docs/UNREAL.md, « Vent dans la végétation ».
 
-Le vent est celui des tissus : `MPC_Vent` (Force, Direction) et `HLSL_VENT` de `tissus.py` (rafales qui avancent dans l'espace du monde ; deux arbres voisins se balancent ensemble,
-deux arbres éloignés non). Tout est calculé en espace du monde, sans repère de module : les copies ne tournent que d'un lacet et le vent est le même pour toutes.
+Le vent est celui des tissus : `MPC_Vent` (Force, Direction) et `HLSL_VENT` de `tissus.py` (rafales qui avancent dans l'espace du monde).
 
-Deux mouvements, tous deux plus forts vers les extrémités (d = distance du sommet à l'origine de la copie, au sol) :
-- balancement du tronc et de la ramure : déplacement dans la direction du vent, Sway x (d / 10 m)^2 x souffle (la flexion d'une poutre encastrée), avec une oscillation propre
-  (0,4 Hz environ, phase propre à la copie), un peu de travers, et un abaissement qui garde la longueur (le houppier ne grandit pas) ;
-- frémissement des feuilles : petit déplacement à haute fréquence (2 à 3 Hz), phase d'après la position du sommet, nul au pied et plein à partir de la hauteur Hf (cm),
-  plus une inclinaison dans le sens du vent (herbes, fougères).
-Les troncs et les feuilles d'un même arbre ont le même Sway : les feuilles ne se détachent pas des branches.
+Aucune plante ne se penche d'un bloc. Arbres : le tronc et le départ des charpentières sont immobiles ; les branches fléchissent d'autant plus qu'elles sont loin de l'axe
+(`HLSL_BRANCHE`, la même fonction pour l'écorce, en M_SurfaceVent, et pour le feuillage, qui suit donc sa branche), avec une phase différente d'un côté à l'autre.
+Stipes, faux troncs et autres tiges sont en M_Surface, sans décalage.
+Le feuillage ajoute un mouvement local : une onde en espace du monde (longueur `VentMaille`), qui fait aller et venir chaque touffe ou palme avec sa propre phase, traversée
+par une houle de rafale, plus le frémissement des feuilles (2 à 3 Hz).
+Ce qui doit être tenu l'est par deux poids :
+- attache radiale (`VentAttache0` à `VentAttache1`, cm, distance horizontale à l'axe de la copie) : palmes, bananiers et fougères sont immobiles au coeur et souples à la pointe ;
+- pied (`VentHauteur`, cm, hauteur au-dessus de l'origine) : herbes, haies, lierre tenus au sol. 0 : pas de poids de hauteur (ce qui pend sous l'origine bouge aussi).
 
-Paramètres de l'instance (tous `Vent*`, groupe « Vent ») : VentSway (cm à 10 m de l'origine, force 1), VentFlutter (cm), VentHauteur (cm), VentAmplitude (0 coupe le vent : mousse, toits).
+Paramètres de l'instance (tous `Vent*`, groupe « Vent ») : VentSway (cm, mouvement lent d'une touffe ou d'une palme par rafale pleine), VentFlutter (cm, frémissement),
+VentBranche (cm), VentMaille (cm), VentVertical (part verticale du mouvement lent), VentAttache0, VentAttache1, VentHauteur, VentAmplitude (0 coupe le vent : mousse, toits).
 """
 import unreal
 import graphe_mat                               # (importer.py recharge graphe_mat : ne pas garder X en référence, voir noeud_vent)
 import tissus                                   # MPC_Vent, HLSL_VENT
 
-SOUS_PLAFOND_CM = 90.0                          # déplacement maximal déclaré aux matériaux (Nanite en a besoin pour la boîte englobante)
+SOUS_PLAFOND_CM = 90.0                          # déplacement maximal déclaré aux matériaux des objets pendus (Nanite en a besoin pour la boîte englobante)
+FEUILLE_PLAFOND_CM = 45.0                       # de même pour M_Vegetal (flexion de la branche et mouvement local)
+BRANCHE_CM = 10.0                               # flexion au bout des rameaux, rafale pleine, force 1 (x 1,75 à force 2,5)
+
+# Flexion des branches : la MÊME fonction de la position (autour du pivot de la copie) pour l'écorce (M_SurfaceVent) et le feuillage (M_Vegetal) d'un arbre : la feuille suit
+# sa branche. Nulle au tronc et au départ des charpentières, elle grandit avec l'éloignement de l'axe (les branches y sont plus fines) ; la phase change d'un côté à l'autre du
+# houppier. Entrées : rel (cm, depuis le pivot), dir, G (rafale), Fo (force de MPC_Vent), Ph, Tm, Sb (cm au bout des rameaux, rafale pleine). Sortie : br.
+HLSL_BRANCHE = """
+float3 br = float3(0.0, 0.0, 0.0);
+{
+    float r = length(rel.xy);
+    float e = r + 0.35 * max(rel.z - 500.0, 0.0) * smoothstep(25.0, 100.0, r);
+    float w = pow(saturate((e - 50.0) / 450.0), 1.5) * smoothstep(150.0, 350.0, rel.z) * (1.0 - smoothstep(1100.0, 1400.0, r));
+    float amp = Sb * w * (0.15 + 0.85 * G) * clamp(0.5 + 0.5 * Fo, 0.0, 1.75);
+    float phi = 2.4 * sin(dot(rel, float3(0.0071, 0.0043, 0.0029)) + Ph * 6.0) + 2.0 * sin(dot(rel, float3(-0.0037, 0.0079, 0.0047)));
+    float2 tr = float2(-dir.y, dir.x);
+    br = float3(dir * (amp * (0.35 + 0.65 * sin(6.2831853 * 0.42 * Tm + phi))) + tr * (amp * 0.45 * sin(6.2831853 * 0.31 * Tm + phi * 1.3 + 1.0)),
+                amp * 0.35 * sin(6.2831853 * 0.55 * Tm + phi * 0.7));
+}
+"""
 
 HLSL_VEGETAL = """
 float3 rel = WP - Ow;
-float d = length(rel);
-float h = max(rel.z, 0.0);
 float2 dir = V.xy;
+float2 trav = float2(-dir.y, dir.x);
 float G = V.z;
 float Ph = V.w;
-float k = d * 0.001;
-float souffle = (0.22 + 0.78 * G) * (1.0 + 0.28 * sin(6.2831853 * (Tm * 0.42 + Ph)) + 0.12 * sin(6.2831853 * (Tm * 1.1 + Ph * 3.0)));
-float sw = Sw * k * k * souffle;
-float2 s2 = dir * sw + float2(-dir.y, dir.x) * (Sw * k * k * 0.25 * G * sin(6.2831853 * (Tm * 0.33 + Ph * 2.0)));
-float3 o = float3(s2, -dot(s2, s2) / (2.0 * max(d, 60.0)));
-float wf = saturate(h / max(Hf, 1.0));
+""" + HLSL_BRANCHE + """
+float wa = Attache1 > Attache0 ? smoothstep(Attache0, Attache1, length(rel.xy)) : 1.0;
+float wh = Hf > 0.0 ? saturate(rel.z / Hf) : 1.0;
+// phases : en espace du monde, continues d'un sommet à l'autre (rien ne se déchire), différentes d'une touffe à la suivante
+float3 q = WP * (6.2831853 / max(Ma, 1.0));
+float a1 = sin(dot(q, float3(0.62, 0.37, 0.51)) - 6.2831853 * 0.55 * Tm + 2.0 * sin(dot(q, float3(-0.23, 0.31, 0.19))));
+float a2 = sin(dot(q, float3(-0.33, 0.69, 0.46)) - 6.2831853 * 0.83 * Tm + 2.1);
+float a3 = sin(dot(q, float3(0.48, -0.41, 0.66)) - 6.2831853 * 0.71 * Tm + 4.4);
+float houle = 0.7 + 0.3 * sin(dot(WP.xy, dir) * 0.011 - 6.2831853 * 0.4 * Tm + Ph * 2.0);
+float amp = Sw * wa * wh * (0.12 + 0.88 * G) * houle;
+float3 o = float3(dir * (amp * (0.25 + 0.75 * a1)) + trav * (amp * 0.5 * a2), amp * Ve * a3);
+// frémissement des feuilles, et inclinaison sous le vent (pointes des herbes)
 float pp = dot(rel, float3(0.043, 0.057, 0.051)) + Ph * 6.0;
+float wf = wh * (0.25 + 0.75 * wa);
 float fq = 0.25 + 0.75 * G;
 float3 fr = float3(sin(6.2831853 * (2.3 * Tm + pp)), sin(6.2831853 * (2.9 * Tm + pp * 1.7 + 0.3)), 0.5 * sin(6.2831853 * (3.4 * Tm + pp * 1.3 + 0.6)));
 o += Fl * wf * fq * fr;
-o.xy += dir * (Fl * wf * wf * (0.3 + 1.4 * G) * (0.65 + 0.35 * sin(6.2831853 * (Tm * 0.7 + pp * 0.5))));
-o *= Am;
+o.xy += dir * (Fl * wf * wh * (0.3 + 1.4 * G) * (0.65 + 0.35 * sin(6.2831853 * (Tm * 0.7 + pp * 0.5))));
+o = (o + br) * Am;
 float L = length(o);
 return o * (min(L, Plafond) / max(L, 0.0001));
 """
@@ -79,20 +106,52 @@ return PL + d * Am;
 """
 
 
-def noeud_vent(g, sway, flutter, hauteur, amplitude=None, pendule=False):
-    """Décalage des sommets (monde, cm) : à brancher sur la sortie « wpo ». Les quatre réels sont des paramètres de l'instance (valeurs par défaut données ici).
-    `pendule` : ajoute le balancement rigide des enseignes (paramètre VentType : 0 végétation, 1 enseigne, 2 pendu, 3 lanterne)."""
+HLSL_BOIS = """
+float3 rel = WP - Ow;
+float2 dir = V.xy;
+float G = V.z;
+float Ph = V.w;
+""" + HLSL_BRANCHE + """
+float3 o = br * Am;
+float L = length(o);
+return o * (min(L, Plafond) / max(L, 0.0001));
+"""
+
+
+def pivot(g):
+    """Origine de la copie dans le monde (cm). Ne pas prendre ObjectPositionWS : sur les copies instanciées il ne rend pas le pied de la plante (tout se déplaçait d'un bloc)."""
+    X = graphe_mat.X
+    t = X(g, g.n(unreal.MaterialExpressionTransformPosition, transform_source_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_INSTANCE,
+                 transform_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD))
+    g.lie(g.k_((0.0, 0.0, 0.0)), t.e, "")
+    return t
+
+
+def _force(g):
+    return g.mpc(f"{tissus.MAT}/MPC_Vent", "Force")
+
+
+def noeud_vegetal(g, base="leaf"):
+    """Décalage des sommets du feuillage (monde, cm) : à brancher sur la sortie « wpo ». Les réels sont des paramètres de l'instance (défauts : ceux de `base`)."""
     X = graphe_mat.X                                  # la classe du module rechargé, celle que Graphe (materiaux_ue) reconnaît
     tm = X(g, g.n("Time"))
-    ow = X(g, g.n("ObjectPositionWS"))
-    vent = tissus.noeud_vent_monde(g, ow, tm)
+    ow = pivot(g)
+    entrees = {"WP": g.poswm(), "Ow": ow, "V": tissus.noeud_vent_monde(g, ow, tm), "Tm": tm, "Fo": _force(g)}
+    defauts = params(VENT_FEUILLES, base)
+    for entree, nom in (("Sw", "VentSway"), ("Fl", "VentFlutter"), ("Ma", "VentMaille"), ("Ve", "VentVertical"), ("Attache0", "VentAttache0"), ("Attache1", "VentAttache1"),
+                        ("Hf", "VentHauteur"), ("Am", "VentAmplitude"), ("Sb", "VentBranche")):
+        entrees[entree] = g.sp(nom, defauts[nom], "Vent")
+    return g.custom(HLSL_VEGETAL.replace("Plafond", f"{FEUILLE_PLAFOND_CM:.1f}"), entrees, 3, "VentVegetal")
+
+
+def noeud_pendule(g):
+    """M_SurfaceVent et M_EmissifVent (monde, cm). Paramètre VentType : 0 écorce d'un arbre (flexion des branches, VentBranche ; immobile à 0), 1 enseigne, 2 pendu,
+    3 lanterne (balancement rigide des objets pendus)."""
+    X = graphe_mat.X
+    tm = X(g, g.n("Time"))
+    vent = tissus.noeud_vent_monde(g, X(g, g.n("ObjectPositionWS")), tm)
     wp = g.poswm()
-    am = g.sp("VentAmplitude", 1.0 if amplitude is None else amplitude, "Vent")
-    code = HLSL_VEGETAL.replace("Plafond", f"{SOUS_PLAFOND_CM:.1f}")
-    veg = g.custom(code, {"WP": wp, "Ow": ow, "V": vent, "Tm": tm, "Sw": g.sp("VentSway", sway, "Vent"), "Fl": g.sp("VentFlutter", flutter, "Vent"),
-                          "Hf": g.sp("VentHauteur", hauteur, "Vent"), "Am": am}, 3, "VentVegetal")
-    if not pendule:
-        return veg
+    am = g.sp("VentAmplitude", 1.0, "Vent")
     P = unreal.MaterialPositionTransformSource
     axes = {}
     for nom, v in (("AX", (1, 0, 0)), ("AY", (0, 1, 0))):
@@ -106,19 +165,28 @@ def noeud_vent(g, sway, flutter, hauteur, amplitude=None, pendule=False):
     pos = g.custom(HLSL_PENDULE, {"PL": pl, "V": vent, "Tm": tm, "Ty": vt, "Am": am, "AX": axes["AX"], "AY": axes["AY"]}, 3, "Pendule")
     mw = X(g, g.n(unreal.MaterialExpressionTransformPosition, transform_source_type=P.TRANSFORMPOSSOURCE_INSTANCE, transform_type=P.TRANSFORMPOSSOURCE_WORLD))
     g.lie(pos, mw.e, "")
-    return g.lerp(veg, mw - wp, g.step(0.5, vt))
+    ow = pivot(g)
+    br = g.custom(HLSL_BOIS.replace("Plafond", f"{FEUILLE_PLAFOND_CM:.1f}"),
+                  {"WP": wp, "Ow": ow, "V": tissus.noeud_vent_monde(g, ow, tm), "Tm": tm, "Fo": _force(g), "Sb": g.sp("VentBranche", 0.0, "Vent"), "Am": am}, 3, "VentBranches")
+    return g.lerp(br, mw - wp, g.step(0.5, vt))
 
 
-# base du matériau Blender -> (Sway cm à 10 m, frémissement cm, hauteur de plein frémissement cm, amplitude)
-VENT_FEUILLES = {"leaf": (16, 1.6, 120, 1), "fern": (6, 1.6, 30, 1), "palmleaf": (20, 3.5, 300, 1), "banana": (14, 5.0, 100, 1), "blade": (0, 2.2, 14, 1),
-                 "lierre": (0, 1.3, 60, 1), "figuier": (0, 1.0, 60, 1), "moss": (0, 0, 100, 0), "veg_toit": (0, 0, 100, 0), "veg_toit_c": (0, 0, 100, 0)}
-# troncs, branches et souches (même Sway que les feuilles du même arbre)
-VENT_ECORCES = {"bark": (16, 0, 100, 1), "palmbark": (20, 0, 100, 1), "husk": (14, 0, 100, 1),
-                "jacaranda_tree_trunk": (16, 0, 100, 1), "jacaranda_tree_branches": (16, 0, 100, 1),
-                "tree_small_02_trunk": (16, 0, 100, 1), "tree_small_02_branches": (16, 0, 100, 1)}
+# base du matériau Blender -> (Sway cm, frémissement cm, maille cm, part verticale, attache radiale de/à cm, hauteur du pied tenu cm, amplitude, flexion des branches cm)
+VENT_FEUILLES = {"leaf": (3.5, 1.6, 90, 0.45, 0, 0, 40, 1, BRANCHE_CM),   # houppiers, arbustes, haies, pots (aussi les feuillages Poly Haven : défauts de M_Vegetal)
+                 "fern": (4, 1.4, 60, 0.6, 4, 45, 0, 1, 0),           # fougères et plantes retombantes : coeur tenu, pointes souples
+                 "palmleaf": (11, 2.5, 230, 1.0, 40, 230, 0, 1, 0),   # palmes : le stipe et le coeur sont fixes
+                 "banana": (11, 3.0, 180, 1.0, 20, 170, 0, 1, 0),
+                 "blade": (0, 2.2, 30, 0.3, 0, 0, 14, 1, 0),          # herbe : pied fixe, pointe mobile
+                 "lierre": (0, 1.3, 60, 0.45, 0, 0, 60, 1, 0), "figuier": (0, 1.0, 60, 0.45, 0, 0, 60, 1, 0),
+                 "moss": (0, 0, 100, 0, 0, 0, 100, 0, 0), "veg_toit": (0, 0, 100, 0, 0, 0, 100, 0, 0), "veg_toit_c": (0, 0, 100, 0, 0, 0, 100, 0, 0)}
+# écorces des arbres (M_SurfaceVent) : elles ne font que la flexion des branches. Les stipes (palmbark) et faux troncs ou gaines (husk) restent en M_Surface, fixes
+ECORCES_ARBRES = ("bark", "jacaranda_tree_trunk", "jacaranda_tree_branches", "tree_small_02_trunk", "tree_small_02_branches")
 
 
 def params(table, base):
-    s, f, h, a = table[base]
-    return dict(VentSway=float(s), VentFlutter=float(f), VentHauteur=float(h), VentAmplitude=float(a))
+    noms = ("VentSway", "VentFlutter", "VentMaille", "VentVertical", "VentAttache0", "VentAttache1", "VentHauteur", "VentAmplitude", "VentBranche")
+    return {n: float(v) for n, v in zip(noms, table[base])}
 
+
+def params_ecorce():
+    return {"VentType": 0.0, "VentBranche": BRANCHE_CM, "VentAmplitude": 1.0}

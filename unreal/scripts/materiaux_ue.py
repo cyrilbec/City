@@ -8,8 +8,8 @@ Maîtres (dossier /Game/Ville/Materiaux) :
                 patine (taches, coulures, pied de mur), éclats d'enduit laissant voir la brique (comme blender/photo.py et materials.py)
     M_BoisPeint volets et portes : teinte de chaque copie (`tint`, `rnd`), peinture farinée et écaillée (materials.painted_wood)
     M_Plaque    salissures de façade et usure de la chaussée : plaques à masque tramé (sans ombre portée, voir ciel.py)
-    M_Vegetal   feuillages, herbes (masque par la luminance de la photo, deux faces) ; bouge au vent (vent_vegetal.py)
-    M_SurfaceVent  M_Surface des troncs, branches et souches (écorces) : même graphe, plus le balancement au vent de vent_vegetal.py
+    M_Vegetal   feuillages, herbes (masque par la luminance de la photo, deux faces) ; le feuillage seul bouge au vent (vent_vegetal.py)
+    M_SurfaceVent  M_Surface des écorces d'arbres (flexion des branches, tronc fixe) et des objets pendus (enseignes, lanternes) : même graphe, plus vent_vegetal.py
     M_SurfaceRelief  M_Surface des briques et des pavés : même graphe, plus déplacement Nanite (tessellation) d'après la hauteur cuite par cuire_hauteurs.py
     M_Verre     vitrage `pane` et `boutique` : pièce simulée derrière la vitre + rideaux (materials.room/vitrage)
     M_Vitrine   vitres transparentes (reflets de Fresnel)
@@ -359,7 +359,7 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     nrm = g.norm(g.lerp(g.lerp((0, 0, 1), tn_, relief * use_tex), (0, 0, 1), fq * 0.92))
     g.sortie("normal", nrm)
     if vent:
-        g.sortie("wpo", vent_vegetal.noeud_vent(g, 16, 0, 100, pendule=True))
+        g.sortie("wpo", vent_vegetal.noeud_pendule(g))
     if relief:
         th = g.tex("TexH", f"{TEXD}/T_Gris", "gris", uv=uvr)               # vraie carte de déplacement (disp.jpg de Poly Haven, V13)
         haut, bas = g.sp("DispHaut", 0.9, "Relief"), g.sp("DispBas", 0.5, "Relief")
@@ -496,7 +496,7 @@ def maitre_plaque():
 
 # ------------------------------------------------------------------ M_Vegetal
 def maitre_vegetal(tb, tm):
-    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED, max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0)
+    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED, max_world_position_offset_displacement=vent_vegetal.FEUILLE_PLAFOND_CM + 5.0)
     g = Graphe(m)
     p = g.poswm()
     c1, c2 = g.vp("Couleur", (0.04, 0.09, 0.02), "Couleur"), g.vp("Couleur2", (0.1, 0.15, 0.04), "Couleur")
@@ -522,7 +522,7 @@ def maitre_vegetal(tb, tm):
     # transmission de la lumière par les feuilles (Blender : mélange translucide) : émission propre, coupée la nuit
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
     g.sortie("emis", base * g.sp("Translucence", 0.3, "Aspect") * (1.0 - nuit * 0.9))
-    g.sortie("wpo", vent_vegetal.noeud_vent(g, 16, 1.6, 120))             # vent : balancement et frémissement, voir vent_vegetal.py
+    g.sortie("wpo", vent_vegetal.noeud_vegetal(g))                        # vent : feuillage seul (mouvement local et frémissement), voir vent_vegetal.py
     fin(m)
     return m
 
@@ -544,7 +544,7 @@ def maitre_emissif(nom="M_Emissif", vent=False):
     g.sortie("rug", g.sp("Rugosite", 0.3, "Aspect"))
     g.sortie("metal", g.sp("Metal", 0.0, "Aspect"))
     if vent:
-        g.sortie("wpo", vent_vegetal.noeud_vent(g, 0, 0, 100, pendule=True))
+        g.sortie("wpo", vent_vegetal.noeud_pendule(g))
     fin(m)
     return m
 
@@ -1087,13 +1087,13 @@ def etape_materiaux(man, corr_path, force=False):
             maitre, params = "M_Vegetal", {**DEFAUT_VEGETAL, "Couleur": a, "Couleur2": b, **vent_vegetal.params(vent_vegetal.VENT_FEUILLES, base)}
         elif nom in S or base in S:
             spec = dict(S.get(nom) or S[base])
-            maitre = "M_SurfaceVent" if base in vent_vegetal.VENT_ECORCES else "M_Surface"
+            maitre = "M_SurfaceVent" if base in vent_vegetal.ECORCES_ARBRES else "M_Surface"      # stipes et faux troncs : M_Surface, fixes
             t = spec.pop("tex", None)
             t2 = spec.pop("tex2", None)
             t3 = spec.pop("tex3", None)
             params = {**DEFAUT_SURFACE, **spec}
             if maitre == "M_SurfaceVent":
-                params.update(vent_vegetal.params(vent_vegetal.VENT_ECORCES, base))
+                params.update(vent_vegetal.params_ecorce())
             if (spec.get("UseCol") or spec.get("UseTint") or spec.get("UseTint2")) and "Couleur" not in spec:
                 params["Couleur"] = (1.0, 1.0, 1.0)           # la couleur vient alors des sommets ou de la copie : pas de facteur
             if t and t in tex:
@@ -1139,15 +1139,15 @@ def etape_materiaux(man, corr_path, force=False):
                     if d.get("approx_alpha", 1) < 0.95 or "transparent" in d.get("indices", ()) or "Alpha" in imgs:
                         maitre = "M_Vegetal"
                         params = {**DEFAUT_VEGETAL, "UseTex": 1.0, "UseMasque": 1.0, "Teinte": (1, 1, 1)}
-        if maitre == "M_Surface" and base in vent_vegetal.VENT_ECORCES:        # troncs et branches Poly Haven
+        if maitre == "M_Surface" and base in vent_vegetal.ECORCES_ARBRES:        # troncs et branches Poly Haven
             maitre = "M_SurfaceVent"
-            params.update(vent_vegetal.params(vent_vegetal.VENT_ECORCES, base))
+            params.update(vent_vegetal.params_ecorce())
         chemin = instance(nom_mi, maitres[maitre], params, textures)
         corr[nom] = {"asset": chemin + "." + nom_mi, "source": "ue_v2", "maitre": maitre, "slot": d["slot"], "lit": sorted(lit), "indices": d.get("indices", [])}
         nb += 1
     for genre, slots in vent_vegetal.tissus.PENDULES.items():                  # enseignes qui se balancent (tissus.py) : fer et panneau peint, comme MI_iron et MI_glossc
         for slot, nom_mi in slots.items():
-            vent = {**vent_vegetal.params({"x": (0, 0, 100, 1)}, "x"), "VentType": vent_vegetal.tissus.TYPE_PENDULE[genre]}
+            vent = {"VentAmplitude": 1.0, "VentType": vent_vegetal.tissus.TYPE_PENDULE[genre]}
             if slot in E:                                                       # flamme de la lanterne pendue : émissif
                 instance(nom_mi, maitres["M_EmissifVent"], {**DEFAUT_EMISSIF, **E[slot], **vent}, {})
                 continue
