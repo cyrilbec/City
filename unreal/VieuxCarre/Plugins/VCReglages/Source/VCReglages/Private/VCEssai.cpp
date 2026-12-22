@@ -1,9 +1,12 @@
 // Essais de lumière en direct (hors version « Shipping ») : vc.essai <acteur> <propriété> <valeur>, puis vc.essai.retour pour tout remettre.
+// vc.champ <degrés> : champ de vision imposé (gros plans de perf.py) ; 0 : celui du jeu.
 //   <acteur> : étiquette exacte (éditeur) ou morceau du nom de classe ou d'objet ; <propriété> : champ de l'acteur ou d'un de ses composants, « Settings.X » pour un volume de
 //   post-traitement (la case bOverride_X est cochée) ; <valeur> : texte d'Unreal sans espace, par ex. 7000 ou (X=1,Y=1,Z=1,W=1). Rien n'est enregistré dans le niveau.
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
+#include "Camera/PlayerCameraManager.h"
 #include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "UObject/UnrealType.h"
 
@@ -112,6 +115,16 @@ namespace
 	}
 
 	FAutoConsoleCommandWithWorldAndArgs GEssai(TEXT("vc.essai"), TEXT("vc.essai <acteur> <propriété> <valeur>"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Essai));
+	void Champ(const TArray<FString>& Args, UWorld* W)
+	{
+		APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
+		if (PC && PC->PlayerCameraManager && Args.Num())
+		{
+			PC->PlayerCameraManager->SetFOV(FCString::Atof(*Args[0]));      // 0 : rend la main à la caméra du jeu
+		}
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs GChamp(TEXT("vc.champ"), TEXT("vc.champ <degrés>, 0 pour rendre la main"), FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Champ));
 	FAutoConsoleCommand GRetour(TEXT("vc.essai.retour"), TEXT("annule tous les vc.essai"), FConsoleCommandDelegate::CreateStatic(&Retour));
 }
 #endif

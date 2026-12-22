@@ -1,7 +1,32 @@
 # Sons d'ambiance : inventaire et sources candidates
 
-État au 19/12/2026 : seuls les pas de TinyWorlds sont téléchargés (`assets/sons/pas_tinyworlds/`) ; aucun son n'est encore dans Unreal. Ce document liste ce qu'il faut et où le trouver ; chaque téléchargement attend l'accord de l'utilisateur (fichiers, source, taille), puis une ligne dans `assets/CREDITS.md`.
-Les fichiers iront dans `assets/sons/` (hors dépôt, comme le reste de `assets/`), convertis en WAV 48 kHz 16 bits avant l'import dans Unreal.
+État au 22/12/2026 : les sons sont **fabriqués par synthèse** (aucun téléchargement) et joués par le greffon `VCSons` ; l'import dans Unreal et l'écoute en jeu restent à faire. La liste des sources candidates plus bas reste valable si l'on veut un jour remplacer un son par un enregistrement (avec accord).
+
+## En place (synthèse)
+
+### Chaîne
+
+1. `python tools/synthese_sons.py` : 158 WAV (48 kHz 16 bits, environ 230 Mo, 4 min) dans `assets/sons/synthese/` et `index.json`. Graine fixe. Un mot en argument ne refait que les sons dont le nom le contient. Ne pas interrompre : un fichier à moitié écrit est signalé par le contrôle.
+2. `python generate.py presets/vieux_carre.json --sons` (ou `python tools/sons.py out/vieux_carre`) : `sons.json`. Sans Blender, les points tirés de la scène (climatiseurs, pigeons, mules...) du `sons.json` précédent sont gardés.
+3. `unreal/scripts/sons.py` : WAV en `/Game/Sons` (seuls les fichiers changés), copie de `sons.json` en `Data/`. Ne touche pas au niveau.
+4. Greffon `VCSons` : tout naît au lancement du jeu.
+
+Contrôle sans oreille : `python tools/synthese_sons.py --controle <dossier> --demo` (niveaux, crêtes, raccords des boucles, spectrogrammes PNG, mélange de 40 s). **L'écoute reste à faire.**
+
+### Ce que joue `VCSons`
+
+- Fonds en fondu selon le lieu et l'heure : place Jackson (jour, nuit), feuillage, cigales, grillons, rues, rue Bourbon le soir, berge, nef (le dehors y est filtré à 700 Hz).
+- Sources de `sons.json`, les plus proches seulement : cloches (carillon aux quarts, coups d'heure, angélus), fontaine, climatiseurs et gouttes, néons, drapeaux, pigeons (envol quand Camille passe), mules, mouettes, cornes, *Natchez*, circulation, ventilateur du Napoléon.
+- Sur les acteurs de la foule : sabots et roues des calèches, moteur et roulement des voitures, terrasses (verres et voix), groupes qui causent, musiciens (une piste par instrument, 123,4 à la noire comme leurs clips ; l'animation est recalée sur la musique), applaudissements.
+- Pas de Camille d'après le matériau sous ses pieds ; réverbération de la nef, des rues étroites, de la place.
+
+Atténuations : créées par le greffon d'après la `portee` de `sons.json` (aucun asset à régler). Volumes : `VOLUMES` de `tools/sons.py`.
+
+Console : `vc.sons 0` (coupe tout), `vc.sons.volume` (0,8), `vc.sons.heure` (-1 : horloge propre, 11 h 58 le jour, 20 h 59 la nuit), `vc.sons.horloge` (60 : une heure par minute), `vc.sons.cloches`, `vc.sons.voix` (36), `vc.sons.pluie` (0 à 1), `vc.sons.pas`, `vc.sons.synchro`, `vc.sons.journal`, `vc.sons.bilan`.
+
+### Laissés absents (aucun son plutôt qu'un son laid)
+
+Chanteurs, voix ponctuelles (rires, appels), braiement, chien, porte en bois, grincements de l'échafaudage, orgue de la cathédrale, pluie sur galerie.
 
 ## Principe
 

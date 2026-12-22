@@ -1,0 +1,26 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Animaux",
+	"Description": "Animaux du Vieux Carré : chiens en laisse, chats, pigeons proches et mouettes à squelette, créés en jeu près de la caméra d'après Data/animaux.json. vc.animaux 0 coupe tout. Voir unreal/scripts/animaux.py.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VCAnimaux",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "CableComponent",
+			"Enabled": true
+		}
+	]
+}

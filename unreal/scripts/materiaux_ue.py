@@ -451,6 +451,7 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     alb = g.lerp(tc, tc / g.mx(tcm, 0.02), tint_mode)
     cavite = g.lerp(1.0, tr.r, g.sp("Cavite", 0.0, "Photo") * use_tex)
     alb = alb * cavite
+    alb = g.lerp((1, 1, 1), alb, g.sp("Contraste", 1.0, "Photo"))             # brique : joints et briques brûlées moins tranchés
     alb = g.lerp((1, 1, 1), alb, use_tex)
     alb = alb * g.lerp((1, 1, 1), tc2 / g.mx(tc2m, 0.02), macro)
     tc3 = g.tex("TexC3", tb, "color", uv=uv0 * ech3, groupe="Photo3")            # V8 : grandes taches d'une photo (de moyenne 1) à l'échelle de la façade, contre la répétition du motif
@@ -509,7 +510,7 @@ def maitre_bois_peint(tb, tm, tn):
     peel = g.ramp(besoin + g.bruit(p, 38 / 100, 4) * 0.4, 0.55, 0.72) * age
     bois = g.lerp((0.15, 0.13, 0.105), (0.3, 0.27, 0.225), g.ramp(g.bruit(p * (45, 45, 3), 7 / 100, 4), 0.3, 0.7))
     nu = tcp.r - tcp.b                                           # plaques mises à nu de la photo : orange sur peinture sombre
-    nu = g.ramp(nu, 0.04, 0.16)
+    nu = g.ramp(nu, 0.04, 0.16) * g.ramp(g.bruit(p, 1.6 / 100, 4) + pied * 0.35, 0.5, 0.68)      # écaillée par endroits (surtout en bas), pas sur toute la porte
     peel = g.lerp(peel, nu * age * age, use_tex)                 # avec la photo, seules ses plaques nues écaillent (le calcul par bruit ne sert plus : il ternissait toute la persienne)
     bois = g.lerp(bois, g.lerp(bois, tcp * 0.9, 0.7), use_tex)
     g.sortie("base", g.lerp(peint, bois, peel))
@@ -591,7 +592,7 @@ def maitre_plaque():
          + W["Huile"] * a_huile + W["Base"] * a_base + W["Trait"] * a_trait)
     a = g.mx(g.sat(a), ruban)
     dur = g.sp("Dur", 0.0, "Masque")                     # 1 : bord franc (peinture au sol), sinon tramage des taches
-    masque = g.custom("return H > 0.5 ? (A > 0.5 ? 1.0 : 0.0) : (A > InterleavedGradientNoise(Parameters.SvPosition.xy, ResolvedView.StateFrameIndexMod8) ? 1.0 : 0.0);",
+    masque = g.custom("return H > 0.5 ? (A > 0.5 ? 1.0 : 0.0) : (A > frac(sin(dot(floor(Parameters.SvPosition.xy) + 7.31 * ResolvedView.StateFrameIndexMod8, float2(12.9898, 78.233))) * 43758.5453) ? 1.0 : 0.0);",
                       {"A": a, "H": dur}, 1, "tramage")
     g.sortie("masque", masque)
     base = couleur_de_base(g, (1, 1, 1))
@@ -681,6 +682,29 @@ def maitre_vitrine():
     return m
 
 
+
+
+# ------------------------------------------------------------------ M_Carrosserie : peinture de voiture sous vernis
+# Teinte de la copie, sous une couche de vernis lisse qui reflète la rue ; poussière au bas de caisse et sur les surfaces couchées, plus ou moins selon la voiture (rnd).
+# Hauteur prise dans le monde : toutes les voitures sont posées à z = 0.
+CODE_CARROSSERIE = ("float sale = 0.25 + 0.75 * frac(R * 7.31);\n"
+                    "float bas = saturate(1.0 - P.z / 75.0);\n"
+                    "return saturate(sale * (0.75 * bas * bas + 0.10 * saturate(Nz) * saturate(Nz)));\n")
+
+
+def maitre_carrosserie():
+    m = nouveau("M_Carrosserie", shading_model=unreal.MaterialShadingModel.MSM_CLEAR_COAT)
+    g = Graphe(m)
+    nz = X(g, g.n("VertexNormalWS")).z
+    s = g.custom(CODE_CARROSSERIE, {"P": g.poswm(), "Nz": nz, "R": g.inst1(6, 0.5)}, 1, "poussiere") * g.sp("Poussiere", 1.0, "Aspect")
+    g.sortie("base", g.lerp(couleur_de_base(g), (0.15, 0.13, 0.105), s))
+    g.sortie("rug", g.lerp(g.sp("Rugosite", 0.42, "Aspect"), 0.9, s))
+    g.sortie("metal", g.sp("Metal", 0.25, "Aspect") * (1.0 - s))
+    g.sortie("specular", 0.5)
+    g.sortie("vernis", 1.0 - s * 0.9)
+    g.sortie("vernis_rug", g.lerp(g.sp("RugositeVernis", 0.04, "Aspect"), 0.5, s))
+    fin(m)
+    return m
 
 
 # ------------------------------------------------------------------ M_Toile : tableaux des peintres
@@ -890,6 +914,11 @@ if (!shop && h56 > 0.55 && flo > 0.5 && !hit) {
 }
 float3 jour = albedo * gainj * 0.07 * (1.0 + sunp * 3.2 * float3(1.0, 0.86, 0.62));
 float litm = (frac(S * 37.7) > 0.42 || Seed < 0.000001) ? 1.0 : 0.0;
+// (22/12) le soir, une fenêtre sur six s'allume ou s'éteint toutes les 35 à 165 s
+float per = 35.0 + 130.0 * frac(S * 91.3);
+float tcl = Tm / per + frac(S * 53.1);
+float hz = frac(sin((floor(tcl) + S * 977.0) * 12.9898) * 43758.5453);
+if (Actif > 0.5 && Nuit > 0.5 && !shop && frac(S * 17.9) < 0.18) litm = hz < 0.5 ? 0.0 : 1.0;
 float u20 = h20;
 float mtv = (u20 > 0.7 && u20 < 0.84) ? 1.0 : 0.0;
 float mdim = (u20 >= 0.84 && u20 < 0.93) ? 1.0 : 0.0;
@@ -909,6 +938,15 @@ float3 nuitc = albedo * lerp(float3(0.012, 0.016, 0.03), litc * (0.45 + ao * 0.5
 float3 radiance = lerp(jour, nuitc, Nuit);
 float thin = max(cov_b, ws);
 float3 glownuit = litm > 0.5 ? Cl * lcol * kk * (1.1 + thin * 1.4) * 3.2 * 0.38 : Cl * 0.02;
+// (22/12) quelqu'un passe parfois derrière la vitre éclairée
+float xsil = frac(Tm / (23.0 + 20.0 * frac(S * 7.3)) + S);
+if (litm > 0.5 && !shop && Actif > 0.5 && frac(S * 61.7) < 0.07 && xsil < 0.35) {
+  float dus = (U - lerp(-0.2, 1.2, xsil / 0.35)) * W;
+  float hfs = V * Hh + F;
+  float tetes = length(float2(dus, hfs - 1.6)) - 0.12;
+  float buste = max(abs(dus) - 0.22, hfs - 1.45);
+  glownuit *= 1.0 - 0.6 * smoothstep(0.03, -0.03, min(tetes, buste));
+}
 float3 glow = lerp(Cl * (0.05 + ws * 0.06), glownuit, Nuit);
 return float4(lerp(radiance, glow, A), A);
 """)
@@ -936,6 +974,10 @@ def maitre_verre():
     ent2 = dict(ent)
     ent2["D"] = d
     ent2["Nuit"] = nuit
+    import ambiance                                    # MPC_Ambiance : `vc.ambiance 0` fige aussi les fenêtres
+    ambiance.mpc_ambiance()
+    ent2["Tm"] = X(g, g.n("Time"))
+    ent2["Actif"] = g.mpc(f"{MAT}/MPC_Ambiance", "Actif")
     ent2["Dpx"] = g.n(unreal.MaterialExpressionPixelDepth)                     # cm : niveau de mip de l'atlas
     ent2["Dpx"] = X(g, ent2["Dpx"])
     atl = g.n("TextureObjectParameter", parameter_name="Pieces", texture=unreal.load_asset(f"{TEXD}/T_Masque"), sampler_type=SAMPLEURS["masks"], group="Pieces")
@@ -974,7 +1016,9 @@ def table():
     S["stucco_clean"] = tex_de("painted_plaster_wall", 1.3, Chaud=CHAUD_FACADE, UseCol=1, Patine=0.22, Variation=0.05)
     S["trimc"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.7)
     brique = ph("brick_wall_02", "red_brick_03")                       # V8 : brique ancienne, rouille et brûlée, joints de chaux
-    S["brick"] = tex_de(brique, 1.0 if brique != "red_brick_03" else 1.12, UseCol=1, TintMode=0.55, Patine=0.75, Variation=0.3)
+    S["brick"] = tex_de(brique, 1.0 if brique != "red_brick_03" else 1.12, UseCol=1, TintMode=0.55, Patine=0.75, Variation=0.45, Contraste=0.72, Chaud=(1.0, 1.16, 1.2))
+    if ph("worn_plaster_wall", None):                                  # taches de façade : le motif de 1,5 m ne se voit plus revenir
+        S["brick"].update(tex3="worn_plaster_wall", Echelle3=1.0 / (SIZE["worn_plaster_wall"] * 1.7), Macro3=0.5)
     S["roof"] = tex_de(ph("grey_roof_tiles_02", "roof_slates_03"), UseCol=1, Variation=0.3)
     S["slate"] = tex_de("roof_slates_03", UseCol=1)
     S["wood"] = tex_de(ph("distressed_painted_planks", "white_planks_clean"), UseCol=1, Patine=0.8, Rot90=1)
@@ -1032,6 +1076,7 @@ def table():
     S["sign"] = dict(UseTint=1, Rugosite=0.5)
     S["canvas"] = dict(UseTint=1, Rugosite=0.85)
     S["carpaint"] = dict(UseTint=1, Rugosite=0.3, Metal=0.25)
+    S["reflecteur"] = dict(Couleur=(0.62, 0.63, 0.65), Rugosite=0.16, Metal=1.0)
     S["rubber"] = dict(Couleur=(0.016, 0.016, 0.017), Rugosite=0.72)
     S["rubber.001"] = dict(Couleur=(0.016, 0.016, 0.017), Rugosite=0.72)
     S["mulecoat"] = dict(Couleur=(0.13, 0.07, 0.03), Rugosite=0.62, Variation=0.3, EchelleVariation=1.4)
@@ -1097,7 +1142,7 @@ def table():
 # feuillages : (couleur a, couleur b) de blender/materials.py
 # matériau Blender -> profondeur du relief (cm) entre le dessus et le fond des joints (V13), pour M_SurfaceRelief ; DispHaut et DispBas : niveaux de disp.jpg pour 0,5 % et 99 % de ses pixels
 RELIEF = {"brick": 1.5, "flagstone": 0.5, "w_sw_flag": 0.3, "brickpave": 0.5, "w_sw_brick": 0.3, "roof": 2.0}      # trottoirs : la face est à 4 mm au-dessus de la dalle de base (0,156), un joint plus profond la laisse voir
-CAVITE = {"painted_plaster_wall": 0.4, "concrete_pavement": 0.6, "stone_pavers": 0.7}      # ailleurs 0,85 ; l'enduit à 0,85 se couvrait de points noirs
+CAVITE = {"painted_plaster_wall": 0.4, "brick_wall_02": 0.55, "concrete_pavement": 0.6, "stone_pavers": 0.7}      # ailleurs 0,85 ; l'enduit à 0,85 se couvrait de points noirs
 PARALLAXE = {"brick": 1.3, "flagstone": 0.9, "w_sw_flag": 0.9, "brickpave": 0.8, "w_sw_brick": 0.8, "roof": 2.2, "slate": 1.0, "sidewalk": 0.4, "w_sw_conc": 0.4, "asphalt": 0.5,
              "planks": 0.5, "stone_smooth": 0.4}                      # cm, du dessus au fond du joint (lot 2) : sans géométrie, donc sans limite de profondeur ni fissure
 SOLS = {"asphalt": 0.9, "sidewalk": 1.0, "flagstone": 0.8, "brickpave": 0.7, "curb": 0.6, "w_patch": 0.8, "w_sw_conc": 1.0, "w_sw_new": 0.6, "w_sw_crack": 1.0, "w_sw_brick": 0.7,
@@ -1108,7 +1153,7 @@ FEUILLES = {"leaf": ((.02, .045, .012), (.062, .1, .028)), "fern": ((.032, .075,
             "figuier": ((.07, .14, .02), (.12, .2, .04)), "moss": ((.07, .11, .03), (.14, .2, .06)), "veg_toit": ((.13, .1, .03), (.2, .17, .06)),
             "veg_toit_c": ((.13, .1, .03), (.2, .17, .06))}
 
-DEFAUT_SURFACE = dict(Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, Echelle3=0.2, Macro3=0.0, SeuilEclats=0.825, Cavite=0.0, Parallaxe=0.0, Sol=0.0, Relief=1.0, Patine=0.0,
+DEFAUT_SURFACE = dict(Contraste=1.0, Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, Echelle3=0.2, Macro3=0.0, SeuilEclats=0.825, Cavite=0.0, Parallaxe=0.0, Sol=0.0, Relief=1.0, Patine=0.0,
                       Variation=0.0, EchelleVariation=0.3, Rugosite=0.6, Metal=0.0, UseCol=0.0, UseTint=0.0, UseTint2=0.0, DecodeCol=0.0,
                       Couleur=(0.5, 0.5, 0.5), Emission=(0, 0, 0), Mouille=0.0, WorldUV=0.0)
 DEFAUT_PLAQUE = dict(Dur=0.0, WCoul=0.0, WPied=0.0, WSel=0.0, WGout=0.0, WTrace=0.0, WHuile=0.0, WBase=0.0, WTrait=0.0, WToit=0.0, WToitC=0.0, Mousse=0.0, Amax=1.0, Chute=0.6, UseCol=0.0,
@@ -1164,7 +1209,7 @@ def etape_materiaux(man, corr_path, force=False):
     vent_vegetal.tissus.collection_vent()                       # MPC_Vent doit exister avant les matériaux qui la lisent
     maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_SurfaceVent": maitre_surface(tb, tm, tn, "M_SurfaceVent", True),
                "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(tb, tm, tn), "M_Plaque": maitre_plaque(),
-               "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_EmissifVent": maitre_emissif("M_EmissifVent", True), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Toile": maitre_toile(tb)}
+               "M_Vegetal": maitre_vegetal(tb, tm), "M_Emissif": maitre_emissif(), "M_EmissifVent": maitre_emissif("M_EmissifVent", True), "M_Vitrine": maitre_vitrine(), "M_Verre": maitre_verre(), "M_Carrosserie": maitre_carrosserie(), "M_Toile": maitre_toile(tb)}
     try:                                                         # poil et marche de la mule (mule.py) : MI_mulecoat reste une instance de M_Mule
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import mule
@@ -1196,6 +1241,8 @@ def etape_materiaux(man, corr_path, force=False):
                 t = tex["wood_peeling_paint_weathered"]
                 textures.update(TexC=t["C"], TexR=t["R"], TexN=t["N"])
                 params.update(UseTex=1.0, Echelle=1.0 / SIZE["wood_peeling_paint_weathered"])
+        elif nom == "carbody":
+            maitre, params = "M_Carrosserie", {"UseTint": 1.0, "Couleur": (1.0, 1.0, 1.0)}
         elif nom == "mulecoat" and "M_Mule" in maitres:
             maitre, params = "M_Mule", {}
         elif nom in ("toile", "toilev") and "toiles" in tex:

@@ -1111,6 +1111,36 @@ def export_portes(sc, out, mat, a_blanc=False):
 
 # ---------------------------------------------------------------- principal
 
+# ---------------------------------------------------------------- vitres à part
+# Nanite n'affiche pas les matériaux translucides : un module qui en contient un seul est dessiné tout entier avec son maillage de repli, très grossier (roues à huit
+# côtés, montants troués des voitures ; constaté le 22/12). Ses vitres deviennent donc un second module `<nom>__verre`, aux mêmes places ; le reste garde Nanite.
+TRANSLUCIDES = {"vitre", "vitrefume", "verre_feu", "verre_phare", "shopglass"}
+VERRE = "__verre"
+SEUIL_VERRE = 1000            # triangles : en dessous, le repli n'enlève presque rien
+
+
+def separe_vitres(mods, copies):
+    for nom in sorted(copies):
+        me = mods[nom].data
+        idx = _lit(me.polygons, "material_index", np.int32)
+        clairs = [i for i, m in enumerate(me.materials) if m and m.name in TRANSLUCIDES]
+        verre = np.isin(idx, clairs)
+        if not verre.any() or verre.all() or int((_lit(me.polygons, "loop_total", np.int32) - 2).sum()) < SEUIL_VERRE:
+            continue
+        import bmesh
+        for suffixe, otes in (("", verre), (VERRE, ~verre)):
+            m2 = me.copy()
+            bm = bmesh.new()
+            bm.from_mesh(m2)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(otes)[0]], context="FACES")
+            bm.to_mesh(m2)
+            bm.free()
+            mods[nom + suffixe] = bpy.data.objects.new(nom + suffixe, m2)
+            bpy.data.collections["Modules"].objects.link(mods[nom + suffixe])
+        copies[nom + VERRE] = copies[nom]
+
+
 def main():
     a = args()
     d = Path(a.dir).resolve()
@@ -1165,6 +1195,7 @@ def main():
             copies[m] = rec
             rot_xy = max(rot_xy, float(np.abs(rec[:, 3:5]).max()))
     log(len(copies), "modules avec copies,", sum(len(v) for v in copies.values()), "copies" + (f" dans la zone {zone}" if zone else ""))
+    separe_vitres(mods, copies)
     if rot_xy > 1e-5:
         log("ATTENTION : rotation en x ou y non nulle (%.4f rad) : l'importeur ne gère que le lacet" % rot_xy)
 

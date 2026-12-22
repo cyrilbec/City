@@ -1,0 +1,23 @@
+{
+ "marche_gobelet": {"sexes": ["F", "M"], "boucle": true, "posture": "marche", "objet": "gobelet", "main": "R", "decalage": [7.86, -4.84, 2.23], "rotation": [11.4, -6.45, -0.12], "duree": 4.8, "base": "marche", "decalage_F": [7.79, -4.54, 2.58], "decalage_M": [7.93, -5.14, 1.87], "vitesse_ms": {"F": 1.214, "M": 1.012}},
+ "boit_debout": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "gobelet", "main": "R", "decalage": [7.86, -4.84, 2.23], "rotation": [11.4, -6.45, -0.12], "duree": 13.0, "decalage_F": [7.79, -4.54, 2.58], "decalage_M": [7.93, -5.14, 1.87]},
+ "selfie": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "telephone", "main": "R", "decalage": [8.79, -2.42, 3.66], "rotation": [18.75, -15.04, -12.53], "duree": 9.0, "decalage_F": [8.67, -2.29, 3.36], "decalage_M": [8.91, -2.56, 3.95]},
+ "photo_telephone": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "telephone", "main": "R", "decalage": [8.79, -2.42, 3.66], "rotation": [18.75, -15.04, -12.53], "duree": 9.0, "decalage_F": [8.67, -2.29, 3.36], "decalage_M": [8.91, -2.56, 3.95]},
+ "regarde_telephone": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "telephone", "main": "R", "decalage": [8.14, -1.83, 2.37], "rotation": [17.34, -30.26, -6.09], "duree": 15.0, "decalage_F": [8.01, -1.66, 2.13], "decalage_M": [8.28, -2.0, 2.61]},
+ "eventail": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "eventail", "main": "R", "decalage": [7.97, -1.88, 2.98], "rotation": [8.05, -25.26, -4.67], "duree": 11.0, "decalage_F": [7.85, -1.73, 2.72], "decalage_M": [8.09, -2.02, 3.23]},
+ "danse_1": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 11.633, "temps": 24},
+ "danse_2": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 11.633, "temps": 24},
+ "danse_3": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 11.633, "temps": 24},
+ "tape_du_pied": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 11.633, "temps": 24},
+ "applaudit_debout": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 7.0},
+ "accoude_balcon_1": {"sexes": ["F", "M"], "boucle": true, "posture": "accoude", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 14.0, "appui": [34, 100]},
+ "accoude_balcon_2": {"sexes": ["F", "M"], "boucle": true, "posture": "accoude", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 14.0, "appui": [34, 100]},
+ "salue_balcon": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 8.0},
+ "mange_beignet": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "beignet", "main": "R", "decalage": [11.5, -3.15, 1.95], "rotation": [20.6, -52.2, -15.24], "duree": 13.0, "decalage_F": [11.31, -2.92, 1.64], "decalage_M": [11.7, -3.38, 2.26]},
+ "montre_du_doigt": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 8.0},
+ "guide_parle": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "parapluie_guide", "main": "R", "decalage": [7.93, -2.83, 0.37], "rotation": [13.01, -16.74, -2.5], "duree": 14.0, "decalage_F": [7.79, -2.59, 0.15], "decalage_M": [8.07, -3.07, 0.59]},
+ "essuie_front": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 8.0},
+ "promene_chien": {"sexes": ["F", "M"], "boucle": true, "posture": "marche", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 4.8, "base": "marche", "vitesse_ms": {"F": 1.214, "M": 1.012}},
+ "adosse_mur": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 14.0, "mur": 24.0},
+ "photo_appareil": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "appareil_photo", "main": "R", "decalage": [6.57, -2.95, 0.81], "rotation": [11.8, 13.05, -91.53], "duree": 10.0, "decalage_F": [6.47, -2.74, 0.6], "decalage_M": [6.68, -3.15, 1.03]}
+}

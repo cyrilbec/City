@@ -36,7 +36,7 @@ def parasol():
 
 
 def round_table():
-    """Guéridon de bistrot en fonte."""
+    """Guéridon de bistrot en fonte, plateau nu : ce qui est dessus vient de `objets_vie.couvert`."""
     b = MeshBuf()
     b.frustum(ID, 0, 0, .36, .36, .71, .735, 32, "ironp")
     b.frustum(ID, 0, 0, .03, .03, .1, .71, 10, "ironp", smooth=True)
@@ -44,8 +44,6 @@ def round_table():
         a = TAU * k / 3
         c, s = math.cos(a), math.sin(a)
         b.tube([(0, 0, .16), (.15 * c, .15 * s, .12), (.27 * c, .27 * s, .015)], .016, "ironp", n=6)
-    for x, y, h in ((.12, .1, .1), (-.14, .05, .12), (.02, -.17, .09)):      # verres
-        b.frustum(ID, x, y, .03, .036, .735, .735 + h, 12, "carglass")
     return b
 
 
@@ -194,7 +192,7 @@ def wood_pole(trans=0):
 
 
 BUILD = {"poteau_bois": wood_pole, "poteau_tr1": lambda: wood_pole(1), "poteau_tr2": lambda: wood_pole(2), "parasol": parasol, "gueridon": round_table, "table_nappe": cloth_table, "chaise": chair, "zebra": zebra, "avaloir": gully,
-         **{f"toiles{k}": (lambda k=k: canvases(k)) for k in range(4)}, **{f"chevalet{k}": (lambda k=k: easel(k)) for k in range(3)}}
+         **{f"toiles{k}": (lambda k=k: canvases(k)) for k in range(8)}, **{f"chevalet{k}": (lambda k=k: easel(k)) for k in range(3)}}
 
 
 def modules_for(used):

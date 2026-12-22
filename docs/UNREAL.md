@@ -247,6 +247,19 @@ Mètres, repère de `city.json` : x vers l'est du plan, y vers le haut du plan, 
 4. Densité : lire `densites` et `profils_horaires` ; réapparition hors champ de la caméra (rayon 60 à 80 m), la nuit Bourbon d'abord.
 5. Voitures et calèches : suivre `voies` à `vitesse_ms`, s'arrêter aux `passage` si un piéton traverse, se garer sur les places `occupe: null` ; calèches aux `arret_caleche`.
 
+### Têtes réelles des passants (22/12)
+
+Demande : « je veux des personnes réelles ». Le passant garde son corps habillé, son squelette et ses animations ; sa tête devient celle d'un MetaHuman (personnages inventés d'Epic, « MetaHuman Creator Core Data », déjà sur le disque). Chaîne, à rejouer dans cet ordre :
+
+1. `unreal/scripts/mh_foule.py` (éditeur **avec fenêtre**, deux verrous, compte Epic connecté : les textures de peau sont demandées en ligne, 1 min environ par personne) : écrit `out/vieux_carre/mh/<nom>/` (tête, corps, peau, relief) et `out/vieux_carre/mh/coiffures/` (cartes de cheveux, niveaux 1 à 3). `VC_MH_NOMS=Ada,Bo` : quelques personnes ; rien n'est refait si `fiche.json` existe.
+2. `blender -b --factory-startup -P tools/export_passants.py -- out/vieux_carre/passants --tetes [--perso A,B]` : `blender/tetes_mh.py` pose la tête d'après les yeux, coud le cou à l'ancienne couture, peint sourcils et racines des cheveux dans la peau, fait les yeux et les cils, ajoute la coiffure (coupée sous un chapeau) ; `passants.json` reçoit la clé `mh` et le nouveau `teint` (la peau des mains est ramenée à celle du visage). Un cou couvert (voile, foulard) garde sa tête d'origine. Deux visages peuvent être mêlés (`melange`) : une personne de plus sans texture de plus.
+3. `VC_FOULE=assets VC_TETES=1 foule.py` (`VC_PERSOS=A,B` pour quelques-uns) : réimport, matières `M_MH_Peau`, `M_MH_Cheveux`, `M_MH_Oeil`, quatre niveaux de détail ; puis `VC_FOULE=placer` pour les teints.
+
+Sans `out/vieux_carre/mh`, la foule garde ses têtes d'origine.
+
+- **Piège d'échelle (22/12)** : l'import FBX peut changer d'échelle en cours de session ; un seul corps de 184 m, au même endroit que les autres, plonge toute la rue dans l'ombre (lumière ambiante disparue, lampes et vitrines trop vives). `importe_personnage` contrôle maintenant la hauteur (1,2 à 2,6 m) et réimporte avec l'échelle corrigée.
+- **Peau ou tissu** : la part de tissu de chaque face (`passants.tissu_faces`, d'après la couleur des mains) est écrite dans l'alpha de la couleur de sommet `zone` ; le matériau ne tranche au pixel que sur les faces à cheval. Un corps exporté avant le 22/12 a un alpha de 1 : bras et jambes y comptent comme du tissu jusqu'au réexport.
+
 ### Réalisation dans Unreal (`unreal/scripts/foule.py`)
 
 Étape `foule` de `importer.py` (jouée par défaut après `niveau` ; seule : `VC_ETAPES=foule`) ; sous-étapes `VC_FOULE=assets,agents,placer` (défaut : les trois), rejouables (`VC_FORCE=1` refait les Blueprints). Variables : `VC_DENSITE` (part des 2610 marcheurs de `vie.json`, 0,3), `VC_FIGURANTS` (debout et assis, 1,0), `VC_VOITURES` (0,5), `VC_GRAINE`. Étape lancée seule, sans toucher aux matériaux ni à l'éclairage :
@@ -391,6 +404,22 @@ Poil et marche de la mule attelée aux calèches animées (`BP_Voiture`, composa
 - **Vérifié** (en jeu, mêmes vues, de jour) : `captures/plans/avant_jackson.png` / `plans_jackson_apres.png` ; `captures/foule_fontaine_dessus.png` / `plans/plans_fontaine_dessus_apres.png` ; `captures/foule_fontaine_marche_c.png` / `plans/plans_fontaine_marche_c_apres.png` ; rue Bourbon `plans/plans_bourbon_apres.png` (sacs de taille normale, rien de disparu). Vues de la fontaine sans plans : `plans/foule_fontaine_haut*.png`.
 - **Piège restant** : une échelle relative écrite sur un composant attaché à un os n'est pas fiable à l'enregistrement ; pour tout nouvel accessoire, mettre l'échelle dans le maillage. Les HLOD (V7) n'étaient pas en cause (reste à les reconstruire pour les anciens mannequins).
 
+### Visages vivants des passants (22/12)
+
+La tête MetaHuman des passants est pesée sur les os de visage Rocketbox (`blender/visage_mh.py`) : paupières, mâchoire, lèvres, joues, sourcils ; les cils et le liseré
+humide suivent la paupière, les dents du bas la mâchoire (dents et langue : niveau 3, posées sur les coins inutiles de la texture de l'œil, donc sans matière de plus).
+Le greffon `VCVisage` pose ces os après l'animation, à moins de 12 m et à l'écran, 24 personnes au plus : clignements (2 à 7 s, doubles parfois), saccades,
+paupières qui suivent le regard, sourire quand Camille et le passant se regardent, souffle à moins de 5 m. Les paroles et les rires viennent des clips Rocketbox :
+`tools/export_visage.py` en relève lèvres, mâchoire, joues et sourcils dans `Data/visage_clips.json`, lus au temps du clip en cours (les clips importés n'ont que
+des rotations). L'interlocuteur de Camille ne bouge les lèvres que le temps de sa réplique (15 signes par seconde).
+Console : `vc.visage` (1/0), `vc.visage.distance` (12), `vc.visage.max` (24), `vc.visage.essai` (0 à 6, pose imposée). Bilan : `unreal.VCVisageSousSysteme.etat(monde)`.
+
+Les visages sont répartis par `tools/repartition_visages.py` (`blender/tetes_repartition.json`) : 25 visages pour 84 passants, six emplois au plus chacun, jamais deux fois le même pour un même corps. À relancer avant `export_passants.py --tetes` si les corps ou les visages changent.
+
+### Gestes de la vie du quartier (22/12, étape `gestes`, avant `foule`)
+
+21 clips par sexe fabriqués par `tools/pose_vie.py` (bas du corps d'un clip existant, haut posé par cinématique inverse), objets tenus par `tools/objets_tenus.py`, importés par `unreal/scripts/gestes_vie.py`. Table `Data/clips_vie.json` : posture, objet, décalage (cm) et rotation (roulis, tangage, lacet) dans l'os de la main droite. Sur un projet neuf, passer d'abord `foule` une fois (les squelettes doivent exister). Pas encore vu en jeu. Défauts connus : `photo_appareil` à garder de loin, pouces qui ne touchent pas toujours l'objet.
+
 ## Fontaine du square Jackson (`unreal/scripts/fontaine.py`, étape `fontaine`)
 
 L'ancienne eau (disque vert opaque et filaments blancs fixes, emplacements `pool` et `spray` de `U_jackson_square`) est masquée (matériau invisible) et remplacée par des pièces posées au centre de la fontaine (471, 24 070, 16 cm ; dossier d'acteurs `Fontaine`, toujours chargées, sans collision ni ombre). `blender/square.py` n'est pas touché (pas de reconstruction de la ville).
@@ -399,6 +428,16 @@ L'ancienne eau (disque vert opaque et filaments blancs fixes, emplacements `pool
 - **Chutes** : trois nappes paraboliques fines (`M_FontaineNappe`, filets qui coulent, festons au bord des lèvres, trouées vers le bas), colonne et arcs du jet (`M_FontaineJet`), couronne d'écume au pied des chutes. **Gouttes et embruns** : quatre émetteurs de gouttes en instances (`BP_Modules`, 70 à 320 copies) dont `M_FontaineGouttes` calcule le vol balistique et l'orientation face à la caméra par décalage des sommets (pas de simulation).
 - **Vérification** : `unreal/scripts/jeu_fontaine.py` (deux verrous ; en-tête pour `VC_VUES`, `VC_ETIQ`, `VC_BUILD=1` qui refait l'étape avant le jeu, `VC_VARIANTES="nom:Eau.Param=val,...;..."` pour comparer des réglages dans la même session). Images `out/vieux_carre/unreal/captures/{p3,p3b,p10,square,dessus,eau,jet,nuit}_<étiquette>.png` ; `p3` et `p3b` sont à 0,3 s de jeu d'écart (ralenti), journal `fontaine_journal.txt`.
 - **Reste** : (1) pas de système Niagara : l'API Python ne permet pas d'écrire un émetteur (seulement des propriétés), les gouttes sont donc des instances animées par matériau ; (2) le modèle Single Layer Water de l'eau ne compile pas (« requires the use of SingleLayerWaterMaterial output node » puis « No inputs to Single Layer Water Material », même matériau minimal, connexions acceptées : le nœud de sortie n'est pas reconnu depuis Python dans 5.9), d'où le repli translucide ; reflets du ciel sans Lumen, donc sans les arbres ni la façade ; le plugin Water n'est pas activé ; (3) l'eau n'éclabousse pas le promeneur ni les passants qui entrent dans le bassin ; (4) le jet et les nappes sont réglés à l'œil sur des photos de mémoire (hauteur du jet, débit), pas sur une référence mesurée ; (5) aucune ressource externe téléchargée (une texture de caustiques photographique ou un son d'eau amélioreraient le rendu, à demander) ; (6) un passant de la foule marche parfois dans le bassin (étape `foule`, hors de ce chantier).
+
+## Scènes de rue et décor habité (22/12, chantier M14)
+
+Scènes de rue (`scenes.py`, `VCScenes.cpp`) : `foule.py` place les gens des galeries, le public des musiciens, la visite guidée, les files et les occupations, et écrit `Data/scenes_vie.json` ; le greffon les joue à moins de 60 m. Présence selon l'heure (`vc.vivant2.heure`, `ReglerHeureFoule`). `vc.vivant2 0` : foule d'avant ; `VC_SCENES=0` : aucune scène à l'import. État et coût : `EtatScenes`. Contrôle sans Unreal : `VC_SCENES_CACHE=<fichier>` pendant `tools/verif_trajets_obstacles.py`, puis `python tools/verif_scenes.py <fichier> --cartes <dossier>`.
+
+Décor habité : `blender/habiter.py` place les modules de `objets_vie.py` et `ouvertures.py` (galeries meublées, portes ouvertes, tables servies, livraisons, affiches, place Jackson). `VC_SANS_DECOR=1` à la construction de la ville les enlève, pour comparer. Écrit le 22/12, pas encore vu en jeu.
+
+## Animaux (greffon `VCAnimaux`, étape `animaux`, chantier M10)
+
+Chiens, chats, pigeons proches et mouettes à squelette. `tools/export_animaux.py` prépare les modèles de `assets/animaux` (squelette réduit, clips, robes) dans `out/<ville>/animaux` ; l'étape `animaux` (`unreal/scripts/animaux.py`) les importe dans `/Game/Animaux`, écrit `Data/animaux.json` (places à graine fixe) et pose un acteur `Animaux` qui porte les références. Le greffon crée les animaux en jeu à moins de 60 m de la caméra. Chiens : à côté des marcheurs `vc_chien=<race>`, laisse = câble du moteur. Chats : 20 au plus, regardent Camille si elle va doucement, filent vers un refuge si elle court. Pigeons : les 22 plus proches (26 m) remplacent leur BP_Pigeon, masqué. Mouettes : 9 au plus, posées ou en vol sur la berge. Consoles : `vc.animaux 0|1`, `vc.animaux.journal 1` ; bilan JSON : `VCAnimauxSousSysteme.Etat`. Sans `assets/` : aucun animal, les oiseaux d'`oiseaux.py` restent. Places sans Unreal : `python unreal/scripts/animaux.py --donnees --carte carte.png`. Écrit le 22/12, pas encore vu en jeu.
 
 ## Tissus (`unreal/scripts/tissus.py`, étape `tissus`)
 
@@ -420,6 +459,16 @@ Drapeaux, fanions, stores, parasols, nappes et portants bougent au vent, par dé
 - Reste : pas de Chaos Cloth ; **lanternes à gaz pendues** (V3b, 20/12, voir plus bas). **Abri du vent** (V3) : `HLSL_VENT` reçoit `Ab` d'après la carte `/Game/Ville/Textures/T_AbriVent` (ouverture de 0,2 à 1 autour de chaque point, cuite à partir des empreintes de `city.json` par `unreal/scripts/cuire_abri_vent.py` dans `out/<ville>/unreal/textures/abri/abri_vent.png`, 1,56 m par pixel ; la rafale est multipliée par `0,3 + 0,7 Ab`), donc un drapeau dans l'ombre d'un bâtiment bouge moins. **Enseignes pendues** (V3) : les modules `enseigne_*` (rotation rigide autour de la charnière, en repère de la copie) et `pendu_*` (panneau suspendu à ses chaînes) utilisent `M_SurfaceVent` avec `VentType` 1 ou 2 (instances `MI_*_enseigne`, `MI_*_pendu`) ; amplitude plafonnée à 0,45 rad. **Retouches V6** : fanions aplatis (plus de coussin), stores plus vivants (toile, lambrequin, inclinaison).
 - Rien de plus pour : le linge étendu (aucun module n'en a), les rideaux extérieurs, les guirlandes de tissu (les guirlandes de carnaval sont du feuillage et des perles), les toiles des peintres (`toiles0..3` : le tableau est un autre matériau).
 - Vérification en jeu : `unreal/scripts/jeu_tissus.py` (deux verrous ; paires d'images à 0,3 s d'écart) : captures dans `out/vieux_carre/unreal/captures/tissus/`. Vérifié (rue Royale et place Jackson) : drapeaux, fanions, stores, parasol, nappe et portant changent d'une image à l'autre, rien ne se détache de son attache ni ne traverse un mur ; la première version des drapeaux tordait la toile par vent fort (ondes de 15 cm ramenées à 9 cm).
+
+## Ambiance (greffon `VCAmbiance`, `ambiance.py`, étape `ambiance`)
+
+Feuilles, confettis et papiers au ras des trottoirs, poussière et pollen dans le soleil, insectes aux lampes la nuit, libellules à la fontaine, vapeur d'égout et fumée des cuisines (forte soleil bas et la nuit), gouttes des climatiseurs et taches ridées, bulles de savon, ventilateurs de galerie, girouettes, néons qui grésillent, flamme et lumière des lanternes à gaz qui vacillent. Positions dans `Data/ambiance.json` (`python unreal/scripts/ambiance.py --donnees --carte c.png`), graine de la ville. Le greffon ne pose que les copies proches (9 à 60 m, fumée 150 m), réexaminées toutes les 0,3 s ; tout le mouvement est dans les matériaux de `/Game/Ambiance` (décalage des sommets, vent de `MPC_Vent`) ; `MPC_Ambiance` (Actif, Vapeur). Sans ombres portées, hors Nanite, seules la vapeur et la fumée sont translucides. `vc.ambiance 0` coupe tout ; `vc.ambiance.journal 1`.
+
+Le soir, une fenêtre sur six environ s'allume ou s'éteint, et une silhouette passe parfois derrière une vitre éclairée (`BLOC_PIECE` de `materiaux_ue.py`, figé par `vc.ambiance 0`). Écrit le 22/12, pas encore vu en jeu.
+
+## Sons (greffon `VCSons`, `unreal/scripts/sons.py`, étape `sons`, chantier S1)
+
+Greffon `Plugins/VCSons` (sous-système du monde de jeu) : lit `Data/sons.json`, joue les WAV de `/Game/Sons` (synthèse, `tools/synthese_sons.py`), ne pose rien dans le niveau. Étape `sons`, sans carte graphique. Atténuations créées à l'exécution. Boucles choisies selon la distance (36 au plus), 14 sons brefs au plus, mise à jour 4 fois par seconde, balayage des acteurs de la foule toutes les 2 s (calèches, voitures, musiciens, terrasses, groupes). Console : `vc.sons`, `.volume`, `.heure`, `.horloge`, `.cloches`, `.voix`, `.pluie`, `.pas`, `.synchro`, `.journal`, `.bilan`. Détail : `docs/SONS.md`.
 
 ## Vent dans la végétation, relief et sol mouillé (V3, `vent_vegetal.py`, étape `materiaux`)
 
@@ -1052,6 +1101,8 @@ Le fil du jeu y prend 9 à 13 ms (16 à la première étape), contre 15 à 22 av
 
 ### Reste
 Fil du jeu en Balade : 15 à 20 ms, dont `VCFoule` 5 ms, mises à jour de fin d'image 5 ms, animation 2,4 ms. À-coups de chargement (P5). Mémoire vidéo au plus 15,9 Go sur 16.
+
+**Données oubliées dans le `.exe`** (trouvé le 22/12) : `jeu_p2` n'embarque aucun fichier de `Data/`, donc ni métiers, ni portes, ni interactions, ni cibles de regard (`LogVCMetiers: pas de …/metiers.json`). `DefaultGame.ini` copie maintenant ce dossier (`DirectoriesToAlwaysStageAsUFS`, `../Data`) et cuit toujours les dossiers chargés par leur nom depuis le C++ (sons, ambiance, clips et objets des passants, assise sur les bancs) ; à vérifier dans le journal du prochain paquet. Ses mesures de fluidité ont donc été prises sans les métiers.
 
 ## Génération d'images (greffon `Plugins/VCStreamline`, 22/12)
 

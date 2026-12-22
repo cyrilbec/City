@@ -5,6 +5,7 @@ import random
 import bpy
 import numpy as np
 
+import autos
 from materials import N
 from meshbuf import ID, Frame, MeshBuf, shade
 
@@ -831,44 +832,112 @@ def spoked(b, x, y, r, n, col):
     b.tube([(x - .09, y, r), (x + .09, y, r)], .07, "glossc", col, n=12)
 
 
-def carriage(col="#2f7a4a", trim="#f0eee6"):
-    """Calèche de promenade : quatre banquettes, dais à franges, roues blanches. L'avant (attelage) vers -y."""
+def dais(b, col, toit, trim):
+    """Dais de toile : bombé en travers, creusé entre les arceaux, lambrequin festonné qui ondule, galon et franges fines."""
+    rng, nx, ny, y0, y1, w = random.Random(12), 14, 28, -1.9, 2.25, .86
+    arceaux = (-1.6, -.4, .8, 2.)
+
+    def h(t, y):
+        """Hauteur de la toile à t (-1 à 1 en travers), y."""
+        creux = 0.
+        for a, e in zip(arceaux, arceaux[1:]):
+            if a < y < e:
+                creux = math.sin(math.pi * (y - a) / (e - a)) ** 2
+        libre = max(0., (arceaux[0] - y) / .3, (y - arceaux[-1]) / .25)                       # porte-à-faux : la toile retombe
+        return 2.51 - .17 * t * t - .032 * creux * (1 - .4 * t * t) - .03 * min(1., libre) ** 2
+    P = lambda i, j, dz=0.: (w * (-1 + 2 * i / nx), y0 + (y1 - y0) * j / ny, h(-1 + 2 * i / nx, y0 + (y1 - y0) * j / ny) + dz)
+    for i in range(nx):
+        for j in range(ny):
+            c = shade(toit, .94 + .06 * ((i // 2) % 2))
+            b.face([P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], "clothc", c, smooth=True)
+            b.face([P(i, j + 1, -.012), P(i + 1, j + 1, -.012), P(i + 1, j, -.012), P(i, j, -.012)], "clothc", shade(toit, .7), smooth=True)
+    for y in arceaux:                                                                          # arceaux de bois
+        b.tube([(w * t * .97, y, h(t, y) - .035) for t in (-1, -.66, -.33, 0, .33, .66, 1)], .016, "clothc", "#6b4a2e", n=6, smooth=True)
+    for s in (-1, 1):
+        b.tube([(s * w * .98, y, h(1, y) - .03) for y in (y0 + (y1 - y0) * k / ny for k in range(ny + 1))], .014, "clothc", "#6b4a2e", n=6, smooth=True)
+    bords = [(lambda t, s=s: (s * w, y0 + (y1 - y0) * t, h(1, y0 + (y1 - y0) * t)), (s, 0), 17) for s in (-1, 1)]
+    bords += [(lambda t, y=y: (w * (-1 + 2 * t), y, h(-1 + 2 * t, y)), (0, d), 7) for y, d in ((y0, -1), (y1, 1))]
+    for f, (ox, oy), m in bords:                                                               # m festons par bord, 8 pas par feston
+        n, ph = m * 8, rng.uniform(0, 6)
+
+        def bas(k):
+            x, y, z = f(k / n)
+            o = .008 + .014 * math.sin(k * .55 + ph) + .008 * math.sin(k * 1.7)                 # la toile flotte un peu
+            return x + ox * (.004 + o), y + oy * (.004 + o), z - .085 - .05 * math.sin(math.pi * (k % 8) / 8 if k % 8 else 0) ** .7
+        for k in range(n):
+            x0, a0, z0 = f(k / n)
+            x1, a1, z1 = f((k + 1) / n)
+            A, B = bas(k), bas(k + 1)
+            q = [A, B, (x1 + ox * .004, a1 + oy * .004, z1 + .004), (x0 + ox * .004, a0 + oy * .004, z0 + .004)]
+            for face in (q, [(p[0] - ox * .003, p[1] - oy * .003, p[2]) for p in q[::-1]]):
+                b.face(face, "clothc", col, smooth=True)
+            G = [(p[0] + ox * .003, p[1] + oy * .003, p[2] + dz) for p, dz in ((A, 0), (B, 0), (B, .013), (A, .013))]
+            b.face(G, "clothc", trim if trim != toit else shade(trim, .92))                    # galon
+            for e in range(3):                                                                 # franges : brins d'un demi-centimètre
+                t = (e + .5) / 3
+                p, g = [A[i] + (B[i] - A[i]) * t for i in range(3)], .055 * rng.uniform(.85, 1.1)
+                dx, dy = (B[0] - A[0]) * .11, (B[1] - A[1]) * .11
+                j = rng.gauss(0, .004)
+                b.face([(p[0] - dx + j, p[1] - dy + j, p[2] - g), (p[0] + dx + j, p[1] + dy + j, p[2] - g), (p[0] + dx, p[1] + dy, p[2]), (p[0] - dx, p[1] - dy, p[2])], "clothc", trim if e % 3 else shade(col, 1.15))
+
+
+def carriage(col="#2f7a4a", trim="#f0eee6", caisse=None, toit=None, roue=None):
+    """Calèche de promenade : quatre banquettes, dais à lambrequin festonné et franges. L'avant (attelage) vers -y.
+    Livrée : col banquettes et lambrequin, trim filets et lisses, caisse, toit et roue (trim si absents)."""
+    caisse, toit, roue = caisse or trim, toit or trim, roue or trim
     b = MeshBuf()
     for s in (-1, 1):
-        spoked(b, s * .82, -1.25, .46, 12, trim)
-        spoked(b, s * .86, 1.35, .6, 14, trim)
-        b.box(ID, *sorted((s * .66, s * .7)), -1.75, 2.05, .78, 1.02, "glossc", trim)
-        b.tube([(s * .55, -1.8, .8), (s * .42, -2.6, .95), (s * .34, -3.4, 1.03), (s * .31, -4.05, 1.07)], .028, "glossc", trim, n=8)       # brancards
+        spoked(b, s * .82, -1.25, .46, 12, roue)
+        spoked(b, s * .86, 1.35, .6, 14, roue)
+        b.box(ID, *sorted((s * .66, s * .7)), -1.75, 2.05, .78, 1.02, "glossc", caisse)
+        for z in (.8, .985):                                                                                      # filets peints sur la caisse
+            b.box(ID, *sorted((s * .7, s * .704)), -1.7, 2., z, z + .014, "glossc", trim)
+        b.tube([(s * .55, -1.8, .8), (s * .42, -2.6, .95), (s * .34, -3.4, 1.03), (s * .31, -4.05, 1.07)], .028, "glossc", roue, n=8)       # brancards
         for y in (-1.6, -.4, .8, 2.):
             b.tube([(s * .7, y, .9), (s * .7, y, 2.32)], .016, "alloy", n=6)
     for y in (-1.25, 1.35):
         b.tube([(-.84, y, .46 if y < 0 else .6), (.84, y, .46 if y < 0 else .6)], .03, "iron", n=6)
-    b.box(ID, -.7, .7, -1.8, 2.1, .74, .8, "glossc", trim)
+    b.box(ID, -.7, .7, -1.8, 2.1, .74, .8, "glossc", caisse)
     for k, y in enumerate((-1.45, -.5, .45, 1.4)):                                                              # banquettes
         b.box(ID, -.64, .64, y, y + .42, 1.08, 1.2, "glossc", col)
-        b.box(ID, -.64, .64, y + .02, y + .4, .8, 1.08, "glossc", trim)
+        b.box(ID, -.64, .64, y + .02, y + .4, .8, 1.08, "glossc", caisse)
         n = 10
         for q in range(n):                                                                                      # dossiers en volute
             a, e = -.1 + 1.5 * q / n, -.1 + 1.5 * (q + 1) / n
             f = lambda t: (y + .42 + .16 * math.sin(t) ** 2, 1.18 + .5 * t / 1.4)
             (ya, za), (ye, ze) = f(a), f(e)
             b.face([(-.64, ya, za), (.64, ya, za), (.64, ye, ze), (-.64, ye, ze)], "glossc", col)
-            b.face([(-.66, ye + .03, ze), (.66, ye + .03, ze), (.66, ya + .03, za), (-.66, ya + .03, za)], "glossc", trim)
-    n = 12
-    for k in range(n):                                                                                          # dais bombé et franges
-        a, e = -1 + 2 * k / n, -1 + 2 * (k + 1) / n
-        h = lambda t: 2.5 - .16 * t * t
-        b.face([(a * .86, -1.9, h(a)), (e * .86, -1.9, h(e)), (e * .86, 2.25, h(e)), (a * .86, 2.25, h(a))], "clothc", trim, smooth=True)
-        b.face([(e * .86, -1.9, h(e) - .02), (a * .86, -1.9, h(a) - .02), (a * .86, 2.25, h(a) - .02), (e * .86, 2.25, h(e) - .02)], "clothc", shade(col, 1.2), smooth=True)
+            b.face([(-.66, ye + .03, ze), (.66, ye + .03, ze), (.66, ya + .03, za), (-.66, ya + .03, za)], "glossc", caisse)
+        for q in range(9):                                                                                      # capitonnage : bourrelets de l'assise et du dossier
+            x = -.62 + 1.24 * (q + .5) / 9
+            b.tube([(x, y + .02, 1.195), (x, y + .2, 1.215), (x, y + .4, 1.2), (x, y + .45, 1.3), (x, y + .54, 1.5), (x, y + .57, 1.64)], .062, "glossc", shade(col, .92 + .05 * (q % 2)), n=6, smooth=True)
+        b.tube([(-.67, y + .585, 1.69), (.67, y + .585, 1.69)], .026, "glossc", trim, n=8, smooth=True)          # lisse du dossier
+    # arrière : panneaux moulurés, caisse galbée, feux, triangle des véhicules lents, plaque, marchepieds et garde-boue
+    for x0, x1, z0, z1 in ((-.66, .66, 1.14, 1.2), (-.66, .66, 1.58, 1.64), (-.66, -.6, 1.2, 1.58), (.6, .66, 1.2, 1.58), (-.03, .03, 1.2, 1.58)):
+        b.box(ID, x0, x1, 2.0, 2.045, z0, z1, "glossc", trim)
+    b.box(ID, -.6, .6, 1.98, 2.02, 1.2, 1.58, "glossc", col)
+    b.box(ID, -.66, .66, 1.84, 2.04, .8, 1.14, "glossc", caisse)
+    for z in (.86, 1.06):
+        b.box(ID, -.62, .62, 2.04, 2.055, z, z + .018, "glossc", trim)
+    b.face([(.17, 2.06, .885), (-.17, 2.06, .885), (0, 2.06, 1.13)], "glossc", "#b3201c")
+    b.face([(.115, 2.064, .908), (-.115, 2.064, .908), (0, 2.064, 1.075)], "glossc", "#ff6a1a")
+    b.box(ID, .26, .52, 2.05, 2.06, .9, 1.03, "glossc", "#e8e4d6")
     for s in (-1, 1):
-        for k in range(42):
-            y = -1.9 + 4.15 * k / 42
-            b.wall(Frame((s * .86, y, 0), (0, 1)), 0, .085, 2.21 + .02 * (k % 2), 2.35, "clothc", col)
-    for y in (-1.9, 2.25):
-        for k in range(18):
-            x = -.86 + 1.72 * k / 18
-            z = 2.5 - .16 * (x / .86) ** 2
-            b.wall(ID, x, x + .085, z - .14 + .02 * (k % 2), z, "clothc", col, y)
+        b.box(ID, s * .56 - .05, s * .56 + .05, 2.04, 2.13, 1.3, 1.47, "iron")                                  # lanternes de caisse
+        b.box(ID, s * .56 - .038, s * .56 + .038, 2.12, 2.137, 1.32, 1.45, "glossc", "#c4231d")
+        b.frustum(Frame((s * .56, 2.085, 1.47)), 0, 0, .06, .015, 0, .07, 8, "iron")
+        for yc, r in ((-1.25, .52), (1.35, .66)):                                                               # garde-boue cintrés
+            zc = .46 if yc < 0 else .6
+            P = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (math.radians(25 + 130 * k / 12) for k in range(13))]
+            for (y0, z0), (y1, z1) in zip(P, P[1:]):
+                x0, x1 = sorted((s * .72, s * .92))
+                b.face([(x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1)], "glossc", col, smooth=True)
+                b.face([(x0, y1, z1 - .012), (x1, y1, z1 - .012), (x1, y0, z0 - .012), (x0, y0, z0 - .012)], "glossc", shade(col, .6), smooth=True)
+        for y in (-.05, .72):
+            b.box(ID, *sorted((s * .7, s * .92)), y - .13, y + .13, .47, .49, "iron")                           # marchepieds
+            for e in (-.11, .11):
+                b.tube([(s * .71, y + e, .8), (s * .8, y + e, .48)], .01, "iron", n=5)
+    dais(b, col, toit, trim)
     # harnais et rênes : tout est calé sur le modèle de la mule (repères COU, TETE_*, DOS, voir plus haut)
     H = -3.55                                                                                                    # milieu de la mule
     cy_, cz_, cr_ = ((a + b) / 2 for a, b in zip(COU[0], COU[1]))                                                # collier : bas de l'encolure, plan perpendiculaire à son axe
@@ -963,7 +1032,10 @@ def bike_rack():
     return b
 
 
-KINDS = {"bike": bicycle, "bike_rack": bike_rack, "caleche_verte": carriage, "caleche_rouge": lambda: carriage("#9c2226"), "caleche_bleue": lambda: carriage("#27508c")}
+KINDS = {"bike": bicycle, "bike_rack": bike_rack, "caleche_verte": lambda: carriage("#2f6a45", "#e9dfc2", "#1c4030", "#e6dcc2", "#c9a24a"),                 # une livrée par cocher
+         "caleche_rouge": lambda: carriage("#8c2226", "#d8b45a", "#17171a", "#e4d9c0", "#8c2226"),
+         "caleche_bleue": lambda: carriage("#27508c", "#f0eee6"),
+         "caleche_noire": lambda: carriage("#5a3a26", "#c9a24a", "#141416", "#1d1f22", "#141416")}
 
 
 def modules_for(used, coll):
@@ -971,8 +1043,12 @@ def modules_for(used, coll):
     fine, low = {}, {}
     materiaux()
     for k in CARS:
-        if k in used:
-            fine[k], low[k] = car(k).build(k, coll), car(k, True).build(k + "_leger", coll)
+        if k in used:                                  # vraie voiture (autos.py) si ses fichiers sont là, sinon voiture calculée
+            fine[k], low[k] = autos.modele(k, coll) or car(k).build(k, coll), car(k, True).build(k + "_leger", coll)
+    for k, suite in autos.VARIANTES.items():
+        for v, _ in suite:
+            if v in used:
+                fine[v], low[v] = autos.modele(v, coll), car(k, True).build(v + "_leger", coll)
     for k, f in KINDS.items():
         if k in used:
             fine[k] = f().build(k, coll)

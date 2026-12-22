@@ -53,6 +53,7 @@ class USceneComponent;
 class FDoubleProperty;
 class FVCRegard;
 class FVCMetiers;
+class FVCScenes;
 class UAnimSequenceBase;
 class USkeletalMeshComponent;
 
@@ -106,6 +107,22 @@ public:
 	/** (M7) Commande d'essai pour un métier (vc_metier_id) : "etape=aller", "etape=pousse", "etape=coups", "table=<k>", "pause=<s>". */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static bool CommandeMetier(const UObject* Contexte, int32 Id, const FString& Commande);
+
+	/** Scènes de rue et heures de présence (VCScenes) : présents par genre, scènes mobiles et leur horloge, clips remplacés, coût en millisecondes, en JSON. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatScenes(const UObject* Contexte);
+
+	/** Remet à zéro les mesures des scènes. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static void RemiseAZeroScenes(const UObject* Contexte);
+
+	/** Heure (0 à 24) qui règle le monde dans les rues ; négative : 15 h de jour, 21 h 30 de nuit. Pour une future horloge de jeu. */
+	UFUNCTION(BlueprintCallable, Category = "Foule")
+	static void ReglerHeureFoule(float Heure);
+
+	/** Applaudissements en ce moment pour le musicien le plus proche de Lieu : 0 à 1, -1 s'il n'y a pas de musicien à moins de 30 m. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static float Applaudissements(const UObject* Contexte, FVector Lieu);
 
 	/** (Lot 2) Croisements face à face en cours (meneurs, distance, place, qui cède) et voitures arrêtées pour un piéton, en JSON. */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
@@ -211,6 +228,10 @@ private:
 		// P2 : temps cumulé depuis le dernier passage, passage à cette image
 		double DtAcc = 0.0;
 		bool bTraite = true;
+		// heures de présence et allure (VCScenes)
+		float Seuil = -1.f;
+		FName Profil;
+		double AllureK = 1.0;
 	};
 	struct FEntite
 	{
@@ -239,6 +260,7 @@ private:
 		// mélangée vers la nouvelle pendant FonduDuree (repère du composant)
 		TArray<FTransform> Brut, Depart;
 		float Fondu = 0.f, FonduDuree = 0.35f;
+		bool bGarde = false;          // (scènes) pose relevée même sans regard, pour les fondus
 	};
 	TMap<TWeakObjectPtr<class USkeletalMeshComponent>, FTete> Tetes;
 	void VeutTete(class USkeletalMeshComponent* M, const FVector& Vise, float MaxLacet = 60.f);
@@ -300,6 +322,12 @@ private:
 	TSharedPtr<FVCRegard> Regard;
 	TSharedPtr<FVCMetiers> Metiers;             // (M7) serveurs, livreurs, balayeurs
 	void TickMetiers(float Dt, const TArray<FEntite>* Ent);
+	TSharedPtr<FVCScenes> Scenes;               // galeries, public, scènes de rue, heures (VCScenes)
+	struct FHeure { TWeakObjectPtr<AActor> Acteur; float Seuil = -1.f; FName Profil; FVector2D Pos = FVector2D::ZeroVector; };
+	TArray<FHeure> Heures;                      // figurants hors scène qui suivent l'heure (conversations)
+	void TickScenes(float Dt, const TArray<FEntite>* Ent);
+	void TickHeures();
+	double Allure(FGroupe& G);                  // variation lente de l'allure et brèves hésitations d'un marcheur
 	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard de Camille)
 	void Sonde(int32 G, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	static FIntPoint Case(const FVector2D& P) { return FIntPoint(FMath::FloorToInt(P.X / 400.0), FMath::FloorToInt(P.Y / 400.0)); }

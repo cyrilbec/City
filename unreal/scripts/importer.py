@@ -6,7 +6,7 @@ Lancé sans interface (voir docs/UNREAL.md) :
 
 Réglages par variables d'environnement (aucun argument n'est transmis à -script) :
     VC_EXPORT   dossier de l'export Blender          (défaut : out/vieux_carre/unreal)
-    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, tissus, collisions, fontaine, interieur, interieur_nap, portes (défaut : materiaux,meshes,niveau,balade,foule,oiseaux,tissus,collisions,fontaine,interieur,interieur_nap,portes)
+    VC_ETAPES   étapes à jouer, séparées par des virgules : materiaux, meshes, reaffecter, niveau, lumiere, balade, foule, oiseaux, tissus, collisions, fontaine, interieur, interieur_nap, portes (défaut : materiaux,meshes,niveau,balade,gestes,foule,oiseaux,animaux,tissus,collisions,fontaine,interieur,interieur_nap,portes)
     VC_FORCE    1 : réimporter même ce qui existe déjà (défaut : on saute les maillages déjà importés)
     VC_LOT      taille des lots d'import FBX (défaut 40)
     VC_LIMITE   n'importer que les N premiers modules (essais)
@@ -28,6 +28,7 @@ Tout est rejouable : les assets sont remplacés, le niveau est recréé. Les nom
 La correspondance nom Blender -> instance de matériau est écrite dans unreal/VieuxCarre/Data/correspondance_materiaux.json :
 c'est le fichier à reprendre pour brancher les vrais matériaux (étape `materiaux` puis `meshes` ou `reaffecter`).
 """
+import importlib
 import json
 import math
 import os
@@ -45,7 +46,7 @@ ENV = os.environ
 PROJET = Path(unreal.Paths.project_dir())                     # .../unreal/VieuxCarre/
 RACINE = PROJET.parent.parent                                 # E:/Cities/CityGame
 EXPORT = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unreal")
-ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,foule,oiseaux,tissus,collisions,fontaine,interieur,interieur_nap,portes").split(",") if e]
+ETAPES = [e for e in (ENV.get("VC_ETAPES") or "materiaux,meshes,niveau,balade,gestes,foule,oiseaux,animaux,tissus,ambiance,collisions,fontaine,interieur,interieur_nap,portes,sons").split(",") if e]
 FORCE = ENV.get("VC_FORCE") == "1"
 LOT = int(ENV.get("VC_LOT") or 40)
 LIMITE = int(ENV.get("VC_LIMITE") or 0)
@@ -192,6 +193,19 @@ def norm(s):
     return "".join(ch for ch in str(s).lower() if ch.isalnum())
 
 
+def libere_emplacements(mesh):
+    """Un réimport garde les anciens emplacements de matériau, même sans triangle : une vitre translucide oubliée là suffit à priver tout le maillage de Nanite
+    (devantures, 22/12). L'emplacement inutile reçoit la matière du premier emplacement utile."""
+    S = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem) or unreal.get_default_object(unreal.StaticMeshEditorSubsystem)      # None en ligne de commande
+    utiles = {S.get_lod_material_slot(mesh, 0, k) for k in range(mesh.get_num_sections(0))}
+    morts = [i for i in range(len(mesh.get_editor_property("static_materials"))) if i not in utiles]
+    if utiles and morts:
+        mi = mesh.get_material(min(utiles))
+        for i in morts:
+            mesh.set_material(i, mi)
+    return morts
+
+
 def affecte_materiaux(mesh, corr, par_slot):
     """Remplace les matériaux par défaut par les instances de la correspondance, d'après le nom de l'emplacement."""
     sm = mesh.get_editor_property("static_materials")
@@ -208,6 +222,7 @@ def affecte_materiaux(mesh, corr, par_slot):
             mesh.set_material(i, mi)
         else:
             manque.append(slot)
+    libere_emplacements(mesh)
     try:                                                      # drapeaux, stores, parasols... : instances de M_Tissu (mouvement au vent), voir tissus.py
         import tissus
         tissus.applique(mesh)
@@ -216,11 +231,15 @@ def affecte_materiaux(mesh, corr, par_slot):
     return manque
 
 
-def reglages_maillage(mesh, collision, precision=None):
+# grands arbres : le repli de Nanite (lancer de rayons, reflets) gardait leurs millions de feuilles, 350 Mo de mémoire graphique à deux (22/12)
+REPLI_ARBRES = {"SM_oak": .2, "SM_tree_small": .2}
+
+
+def reglages_maillage(mesh, collision, precision=None, nanite=True):
     """Nanite pour tous. Maillages à collision (sol, îlots, monuments) : le maillage de repli de Nanite sert de collision complexe,
     on le garde donc à 100 % des triangles (sinon le sol de 19 000 triangles tombe à 250)."""
     ns = mesh.get_editor_property("nanite_settings")
-    ns.set_editor_property("enabled", True)
+    ns.set_editor_property("enabled", nanite)                 # vitres à part (`__verre`, export_unreal.py) : translucides, donc sans Nanite et avec tous leurs triangles
     if precision is not None:                                 # maillages uniques : sinon Nanite écrase les plaques de sol de 1 à 4 mm (precision_nanite.py)
         ns.set_editor_property("position_precision", precision)
     if collision:
@@ -229,6 +248,9 @@ def reglages_maillage(mesh, collision, precision=None):
             ns.set_editor_property("fallback_percent_triangles", 1.0)
         except Exception as e:
             log("repli Nanite non réglé :", e)
+    elif mesh.get_name() in REPLI_ARBRES:
+        ns.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)
+        ns.set_editor_property("fallback_percent_triangles", REPLI_ARBRES[mesh.get_name()])
     mesh.set_editor_property("nanite_settings", ns)
     bs = mesh.get_editor_property("body_setup")
     if bs:
@@ -283,7 +305,7 @@ def etape_meshes(man, corr):
                 echecs.append(nom)
                 continue
             mesh = objs[0]
-            reglages_maillage(mesh, coll, 6 if dossier == "Meshes" else None)
+            reglages_maillage(mesh, coll, 6 if dossier == "Meshes" else None, not nom.endswith("__verre"))
             if dossier == "Modules":
                 collisions.applique_maillage(mesh, nom)           # forme simple des modules solides (tables, voitures...) : sans effet pour les autres
             m = affecte_materiaux(mesh, corr, par_slot)
@@ -972,6 +994,11 @@ def main():
     elif "lampes" in etapes:
         etape_lampes()
         sauve_etape("lampes")
+    if "gestes" in etapes:                                 # clips et objets tenus de la vie du quartier : avant « foule », qui s'en sert au placement ; voir gestes_vie.py
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import gestes_vie
+        gestes_vie.main()
+        sauve_etape("gestes")
     if "foule" in etapes:                                  # passants, voitures, figurants : voir foule.py et docs/UNREAL.md
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import foule
@@ -982,11 +1009,23 @@ def main():
         import oiseaux
         oiseaux.main()
         sauve_etape("oiseaux")
+    if "animaux" in etapes:                                # chiens en laisse, chats, pigeons proches, mouettes : greffon VCAnimaux, voir animaux.py
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import animaux
+        animaux = importlib.reload(animaux)
+        animaux.main()
+        sauve_etape("animaux")
     if "tissus" in etapes:                                 # drapeaux, fanions, stores, parasols, nappes, portants : mouvement au vent (matériau M_Tissu), voir tissus.py
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import tissus
         tissus.main()
         sauve_etape("tissus")
+    if "ambiance" in etapes:                               # feuilles, poussière, insectes, vapeur, gouttes, ventilateurs, néons : greffon VCAmbiance, voir ambiance.py
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+        import ambiance
+        ambiance = importlib.reload(ambiance)
+        ambiance.main()
+        sauve_etape("ambiance")
     if "collisions" in etapes:                             # le promeneur ne traverse plus tables, voitures, passants... : voir collisions.py et docs/UNREAL.md
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
         import importlib
@@ -1013,6 +1052,11 @@ def main():
         import portes
         portes.main()
         sauve_etape("portes")
+    if "sons" in etapes:                                   # WAV en /Game/Sons et Data/sons.json, joués par le greffon VCSons : voir sons.py et docs/SONS.md
+        sys.path.insert(0, str(RACINE / "unreal" / "scripts"))     # tools/sons.py porte le même nom : ce dossier passe devant
+        import sons
+        sons.main()
+        sauve_etape("sons")
     log("terminé")
 
 

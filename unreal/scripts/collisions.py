@@ -49,13 +49,13 @@ SEULEMENT = ENV.get("VC_COLL_SEULEMENT") or ""
 #   ("capsule", cx, cy, rayon, hauteur)   capsule verticale posée au sol, en mètres, repère Blender (comme la boîte du manifeste), cx et cy relatifs à l'origine du module
 #   "complexe"   le maillage lui-même (poteaux fins : 12 à 1000 triangles)
 FAMILLES = [
-    ("terrasses",  r"^(chaise|gueridon|table_nappe|cartes|menu|chalkboard|chevalet\d|etal_(fleurs|fruits)|portant)$", "boite"),
-    ("bacs",       r"^(bac_\w+|planter_box|seaux_fleurs|tonneau|pot_a|pot_b|urn|cageot|carton|diable)$", "boite"),
+    ("terrasses",  r"^(chaise|gueridon|table_nappe|cartes|menu|chalkboard|chevalet\d|etal_(fleurs|fruits)|portant|menu_ardoise\d|journaux\d|livraison\d|chevalet_mouille|seau_essoreur|peintre[012])$", "boite"),
+    ("bacs",       r"^(bac_\w+|planter_box|seaux_fleurs|tonneau|pot_a|pot_b|urn|cageot|carton|diable|pot_porte\d)$", "boite"),
     ("proprete",   r"^(trash_can|trash_bag|corbeille|utility_box|borne_fonte)$", "boite"),
-    ("velos",      r"^(bike|bike_rack)$", "boite"),
-    ("vehicules",  r"^(car(_[a-z]+)?|caleche_\w+|mule)$", "boite"),
+    ("velos",      r"^(bike\d?|bike_rack)$", "boite"),
+    ("vehicules",  r"^(car(_[a-z]+)*|caleche_\w+|mule)$", "boite"),
     ("metiers",    r"^pro_\w+$", "boite"),
-    ("haies",      r"^(hedge|rosebush|flowerbed)$", "boite"),
+    ("haies",      r"^(hedge[12]?|rosebush|flowerbed)$", "boite"),
     ("parasols",   r"^parasol$", ("capsule", 0.0, 0.0, 0.12, 2.2)),
     ("palmiers",   r"^palm[01]$", ("capsule", 0.0, 0.0, 0.24, 2.2)),
     ("bananiers",  r"^banana0$", ("capsule", 0.25, -0.13, 0.5, 2.0)),

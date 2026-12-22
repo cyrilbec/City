@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Ambiance",
+	"Description": "Ambiance du Vieux Carré : feuilles et papiers au vent, poussière, insectes, libellules, vapeur, gouttes, bulles, ventilateurs, girouettes, flamme des lanternes. Ne pose que les points proches de la caméra ; le mouvement est dans les matériaux. vc.ambiance 0 coupe tout. Voir unreal/scripts/ambiance.py.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VCAmbiance",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	]
+}

@@ -284,9 +284,9 @@ def round_bed(b, G, inst, rng):
         m = max(6, round(TAU * r / step))
         for k in range(m):
             a = TAU * (k + .5) / m
-            inst.add(mod, G.p(r * math.cos(a), r * math.sin(a), z), G.angle + a + math.pi / 2, (TAU * r / m / step * 1.04 * step, width, scale))
+            inst.add(mod if isinstance(mod, str) else mod[k * 7 % 5 % len(mod)], G.p(r * math.cos(a), r * math.sin(a), z), G.angle + a + math.pi / 2, (TAU * r / m / step * 1.04 * step, width, scale))
     for r, sc in ((4.1, 1.75), (4.75, 1.7), (5.35, 1.6)):                # buis en coussin
-        ring_of("hedge", r, 1., scale=sc, width=1.3)
+        ring_of(("hedge", "hedge1", "hedge2"), r, 1., scale=sc, width=1.3)
     m = 34
     for k in range(m):
         a = TAU * k / m
@@ -366,7 +366,7 @@ def jackson_square(b, F, lm, inst, coll):
             a = TAU * k / m
             x, y = r * math.cos(a), r * math.sin(a)
             if min(abs(x), abs(y)) > 3.2 and abs(abs(x) - abs(y)) > 2.8 and not in_court(x, y):
-                inst.add("hedge", G.p(x, y, .03), G.angle + a + math.pi / 2, (TAU * r / m * 1.02, 1, 1))
+                inst.add(("hedge", "hedge1", "hedge2")[k * 7 % 5 % 3], G.p(x, y, .03), G.angle + a + math.pi / 2 + math.pi * (k % 2), (TAU * r / m * 1.02, 1, 1))
     for sx in (-1, 1):
         for sy in (-1, 1):
             for x, y, t, sc in ((20, 33, "oak", .62), (34, 19, "oak", .55), (34.5, 35, "oak", .5),

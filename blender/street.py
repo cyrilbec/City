@@ -2,6 +2,8 @@
 import math
 import random
 
+import autos
+import habiter
 from buildings import Z0
 from meshbuf import Frame, MeshBuf
 from nature import LITTER
@@ -25,6 +27,7 @@ BUSY = {"Bourbon St": 1., "Royal St": 1., "Chartres St": .85, "Decatur St": .9, 
 class Occupied:
     """Ce qui est déjà posé au sol, pour ne rien planter dans un poteau ou devant une porte."""
     SOLID = {"column": .2, "post": .2, "street_lantern": .35, "modern_lamp": .4, "door": 1., "arch_door": 1., "carriageway": 1.8,
+             "door_persiennes": 1., "door_panneaux": 1., "door_vitree": 1., "door_ouverte": 1., "arch_door_ouverte": 1., "pot_porte0": .24, "pot_porte1": .24, "pot_porte2": .24, "pot_porte3": .24,
              "gate_post": .8, "bench": 1.}
 
     def __init__(self, inst):
@@ -88,7 +91,7 @@ class Life:
         if not self.occ.free(x, y, r) or not (anywhere or all(max(abs(x - a), abs(y - e)) > h for a, e, h in self.calm)):
             return False
         self.occ.add(x, y, r)
-        self.inst.add(name, (x, y, z), rot, scale, tint, tint2)
+        self.inst.add(autos.variante(name, x, y), (x, y, z), rot, scale, tint, tint2)
         return True
 
     # ------------------------------------------------------------ passants
@@ -134,7 +137,7 @@ class Life:
         for p in spots:
             self.occ.add(*p, 1.2)
         rng = self.rng
-        self.inst.add(rng.choice(("caleche_verte", "caleche_verte", "caleche_rouge", "caleche_bleue")), (x, y, .0), rot)
+        self.inst.add(rng.choice(("caleche_verte", "caleche_noire", "caleche_rouge", "caleche_bleue")), (x, y, .0), rot)
         self.inst.add("mule", (*f(0, 3.55), 0.), rot)
         seats = [(-.28, 1.35)] + [(s * .32, -y_) for y_ in (-.5, .45, 1.4) for s in (-1, 1) if rng.random() < riders]
         for s, d in seats:
@@ -549,7 +552,7 @@ class Life:
                 if abs(s - q) > 6.5:
                     kind = rng.random()
                     if kind < .62:
-                        inst.add(f"toiles{rng.randrange(4)}", H.p(s, -.09, z), H.angle)
+                        inst.add(f"toiles{rng.randrange(4) + 4 * (int(s * 10) % 2)}", H.p(s, -.09, z), H.angle)
                         if rng.random() < .75:
                             put("parasol", s + rng.uniform(-.6, .6), -1.75, rng.uniform(0, 1), .3, tint=rng.choice(SHADE))
                         if put("chaise", s + rng.uniform(.5, 1.1), -1.45, .4, .35, tint="#20242a"):
@@ -653,6 +656,8 @@ class Life:
                         px, py = x0 + (x1 - x0) * t - (y1 - y0) / n * o, y0 + (y1 - y0) * t + (x1 - x0) / n * o
                         self.inst.add("manhole", (px, py, -.026), rng.uniform(0, 6), 1.1)
                         self.manhole_ring(px, py)
+        habiter.rue(self)                                    # traces de la vie quotidienne : en dernier, tirages à part
+        habiter.place(self)
 
 
 # modèles photographiés : absents si assets/ n'a pas été téléchargé

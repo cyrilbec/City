@@ -11,6 +11,7 @@
 #include "VCFouleSousSysteme.h"
 #include "VCRegard.h"
 #include "VCMetiers.h"
+#include "VCScenes.h"
 
 #include "Animation/AnimSequenceBase.h"
 #include "Animation/AnimSingleNodeInstance.h"
@@ -157,7 +158,9 @@ void UVCFouleSousSysteme::TickTetes(float Dt)
 		VCOs::Ressort(T.Tangage, T.TangageV, FMath::Clamp(An.Y, -22.f, 15.f), 5.5f, Dt);
 		T.bVoulu = false;                                            // à redemander à chaque image
 		T.Fondu = FMath::Max(0.f, T.Fondu - Dt);
-		if (!bVoulu && T.Poids < 0.01f && T.Fondu <= 0.f)
+		const bool bGarde = T.bGarde;
+		T.bGarde = false;
+		if (!bVoulu && !bGarde && T.Poids < 0.01f && T.Fondu <= 0.f)
 		{
 			if (T.H.IsValid()) M->UnregisterOnBoneTransformsFinalizedDelegate(T.H);
 			It.RemoveCurrent();
@@ -216,6 +219,7 @@ void UVCFouleSousSysteme::Deinitialize()
 {
 	LacherTetes();
 	Metiers.Reset();
+	Scenes.Reset();
 	Super::Deinitialize();
 }
 

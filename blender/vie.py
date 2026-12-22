@@ -25,7 +25,7 @@ from cityforge import vie as plan  # noqa: E402
 REGARDER = {"shop_": ("vitrine", 1.1), "arch_shop": ("vitrine", 1.1), "etal_fruits": ("etal", 1.2), "etal_fleurs": ("etal", 1.2), "portant": ("etal", 1.0),
             "bac_livres": ("etal", 1.0), "bac_disques": ("etal", 1.0), "chalkboard": ("menu", 1.0), "menu": ("menu", .9), "cartes": ("etal", .9),
             "toiles": ("toile", 1.5), "chevalet": ("chevalet", 1.5)}
-VOITURES = ("car_sedan", "car_suv", "car_pickup", "car_van", "car")
+VOITURES = ("car_sedan", "car_suv", "car_pickup", "car_van", "car", "car_compact", "car_taxi", "car_sedan_b", "car_sedan_c", "car_suv_b")
 LAMPES = ("street_lantern", "gas_lamp", "modern_lamp")
 
 
@@ -92,7 +92,7 @@ def enrichir(vie, pts, ville):
             fx, fy = face(r)
             add("regarder", x + fx * t[1], y + fy * t[1], z if z < .5 else Z_TROTTOIR, r + math.pi, objet=t[0], module=k)
     # entrées : portes du rez-de-chaussée, le piéton sort ou entre à 0,7 m devant
-    for k in [k for k in pts if k in ("door", "arch_door") or k.startswith("nap_porte")]:       # nap_porte : portes vitrées du Napoléon
+    for k in [k for k in pts if k.startswith(("door", "arch_door", "nap_porte"))]:       # nap_porte : portes vitrées du Napoléon
         for x, y, z, r in pts.get(k, ()):
             if z < .6:
                 fx, fy = face(r)
@@ -110,7 +110,7 @@ def enrichir(vie, pts, ville):
             d = np.hypot(C[:, 0] - sp["x"], C[:, 1] - sp["y"])
             i = int(d.argmin())
             sp["occupe"] = bool(d[i] < 2.4)
-            sp["vehicule"] = cars[i][2] if sp["occupe"] else None
+            sp["vehicule"] = cars[i][2].removesuffix("_b").removesuffix("_c") if sp["occupe"] else None      # variantes d'autos.py : même genre
             occ += sp["occupe"]
     # passants de la scène : figurants de départ, et groupes de discussion
     fig, talk = [], []

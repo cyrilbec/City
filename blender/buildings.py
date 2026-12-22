@@ -2,7 +2,9 @@
 import math
 import random
 
+import habiter
 import modules
+import ouvertures
 import quotidien
 import toits
 from quotidien import Imp, Sag, wbox
@@ -57,6 +59,7 @@ class Builder:
     def facade(self, b, F, L, levels, look, rng, role, upper=False, street_front=True):
         """Mur d'une façade avec ses baies. role : front | back | wing"""
         floors, gh = len(levels) - 1, levels[1]
+        self._look = look
         mat, col = look["wall"], look["wall_color"]
         W = look["window"]
         if mat == "glass":
@@ -160,7 +163,7 @@ class Builder:
         h = int(abs(F.o[0] * 7.3 + F.o[1] * 3.1))
         self.inst.add(f"numero:{400 + (h * 37) % 60 * 9}", F.p(c, -.0, hi + .13), F.angle)
         if h % 4 == 0:
-            self.inst.add("boite_lettres", F.p(c + w / 2 + .42, 0, lo + 1.05), F.angle)
+            self.inst.add(("boite_lettres", "boite_lettres1", "boite_lettres", "boite_lettres2")[h // 4 % 4], F.p(c + w / 2 + .42, 0, lo + 1.05), F.angle)
 
     def pierced(self, b, F, L, z0, z1, ops, mat, col, trim):
         x = 0.0
@@ -178,7 +181,7 @@ class Builder:
                     b.face([F.p(xb, 0, zb), F.p(xa, 0, za), F.p(xa, R, za), F.p(xb, R, zb)], "trimc", trim)
                 for q in ((F.p(a, 0, lo), F.p(a, R, lo), F.p(a, R, zs), F.p(a, 0, zs)), (F.p(e, R, lo), F.p(e, 0, lo), F.p(e, 0, zs), F.p(e, R, zs))):
                     b.face(list(q), "trimc", trim)
-                self.inst.add(key, F.p(c, 0, lo), F.angle, scl, tint, trim)
+                self.inst.add(ouvertures.variante(self, key, F.p(c, 0, lo), self._look), F.p(c, 0, lo), F.angle, scl, tint, trim)
                 if key == "arch_door":
                     self.entrance(F, c, w, lo, hi + .14)
                 x = e
@@ -192,7 +195,7 @@ class Builder:
                           ([P(e, 0, hi), P(a, 0, hi), P(a, R, hi), P(e, R, hi)], [(e, 0), (a, 0), (a, R), (e, R)]),
                           ([P(a, 0, lo), P(e, 0, lo), P(e, R, lo), P(a, R, lo)], [(a, 0), (e, 0), (e, R), (a, R)])):
                 b.face(q, mat, col, uv)
-            self.inst.add(key, P(c, 0, lo), F.angle, scl, tint, trim)
+            self.inst.add(ouvertures.variante(self, key, P(c, 0, lo), self._look), P(c, 0, lo), F.angle, scl, tint, trim)      # porte ouverte, autre modèle...
             x = e
         b.wall(F, x, L, z0, z1, mat, col)
 
@@ -255,6 +258,7 @@ class Builder:
                 arc.append((Frame(A, ((B_[0] - A[0]) / l, (B_[1] - A[1]) / l)), l, k))
             feet.append(F.at(L, 0, 0, turn / 2).at(0, -(D + D2) / 2 + .03))
             fan = [edge(k / 12, -.0) for k in range(13)]
+        bac, pendu = habiter.plantation(look, F)              # jardinières et suspensions propres à la maison
         for f in decks:
             z = levels[f]
             zf = lambda s_, d_, f=f: sag(s_, f) * min(1., max(0., -d_ / D))     # le bord extérieur s'affaisse, le côté mur reste en place
@@ -293,11 +297,17 @@ class Builder:
                 above = f + 1 in decks or (f == floors - 1 and roofed)
                 if above and look["_green"] and rng.random() < look["_green"]:
                     zc = levels[f + 1] - (.22 if f + 1 in decks else .5)
-                    I.add(rng.choice(("basket0", "basket1")), G.p(span / 2, .22, zc), rng.uniform(0, 6), rng.uniform(.8, 1.12))
+                    nom = rng.choice(("basket0", "basket1"))
+                    I.add(nom if pendu is None else f"suspension{pendu}", G.p(span / 2, .22, zc), rng.uniform(0, 6), rng.uniform(.8, 1.12))
                 if look["_green"] and rng.random() < look["_green"] * .6:
                     pn = rng.choice(("railpot0", "railpot1"))
                     u = span * rng.uniform(.1, .9)
-                    I.add(pn, G.p(u, -.16, z + .78 + dzs(gi, u, f)), rng.uniform(0, 6), rng.uniform(.9, 1.25))
+                    ra, ech = rng.uniform(0, 6), rng.uniform(.9, 1.25)
+                    if bac is None or span < 1.:
+                        I.add(pn, G.p(u, -.16, z + .78 + dzs(gi, u, f)), ra, ech)
+                    else:                                    # bac parallèle au garde-corps, centré pour ne pas dépasser la travée
+                        u = min(max(u, .5), span - .5)
+                        I.add(f"jardin_rail{bac}", G.p(u, 0, z + .975 + dzs(gi, u, f)), G.angle, (min(ech, 1.1), 1, 1))
                 if look["_green"] and rng.random() < look["_green"] * .2:
                     u = span * rng.uniform(.2, .8)
                     I.add("plant", G.p(u, .4, z + dzs(gi, u, f, max(0., 1 - .4 / D))), rng.uniform(0, 6), rng.uniform(.8, 1.2))
@@ -366,6 +376,7 @@ class Builder:
                 fl = rng.choice(FLAGS)
                 sf = L * rng.uniform(.1, .9)
                 I.add(fl, F.p(sf, -D, levels[1] + .55 + sag(sf, 1)), rot, rng.uniform(.95, 1.15))
+        habiter.galerie(self, F, L, D, levels, look, decks, line + arc, dzs, sag, roofed, posts, look["_street"])
 
     # ------------------------------------------------------------- toitures
     def roof(self, b, poly, slopes, pitch, z, look, wallmat, wallcol, mansard=False):
@@ -420,6 +431,7 @@ class Builder:
         look["_lace"] = creole and rng.random() < .72
         look["_frieze"] = creole and rng.random() < .4
         look["_roofed"] = rng.random() < .6
+        look["_street"] = B["street"]
         look["_green"] = rng.choice((0, .3, .6, .9, 1.)) if creole else 0
         look["_sign"], look["_box"] = rng.randrange(len(SHOPS)), rng.randrange(4)
         busy = B["street"] in ("Bourbon St", "Royal St")
@@ -546,6 +558,7 @@ class Builder:
         """Détails du quotidien d'une façade sur rue : câbles et coffrets, parabole, enseigne en drapeau au-dessus d'une porte."""
         levels = self.levels(V, B["style"])
         r = quotidien.rnd("day", B["seed"], i)
+        habiter.facade(self, B, F, L, look, i, lamp_s, vine_s)
         if look["wall"] != "glass":
             self.q.cables(b, F, L, V["height"], levels, look, imp, self._fops, look["gallery"], lamp_s, vine_s, meter)
         if len(levels) > 2 and look["gallery"] == "none" and r.random() < imp.dish_p:

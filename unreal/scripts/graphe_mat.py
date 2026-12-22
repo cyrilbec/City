@@ -256,6 +256,7 @@ class Graphe:
              "opacite": unreal.MaterialProperty.MP_OPACITY, "masque": unreal.MaterialProperty.MP_OPACITY_MASK,
              "specular": unreal.MaterialProperty.MP_SPECULAR, "sss": unreal.MaterialProperty.MP_SUBSURFACE_COLOR,
              "ao": unreal.MaterialProperty.MP_AMBIENT_OCCLUSION, "wpo": unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET,
+             "vernis": unreal.MaterialProperty.MP_CUSTOM_DATA0, "vernis_rug": unreal.MaterialProperty.MP_CUSTOM_DATA1,
              "disp": getattr(unreal.MaterialProperty, "MP_DISPLACEMENT", None)}[prop]
         if p is None:
             ECHECS.append("sortie de déplacement absente de cette version d'Unreal")

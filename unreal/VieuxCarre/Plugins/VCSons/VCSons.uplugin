@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Sons",
+	"Description": "Sons du Vieux Carré (chantier S1) : fonds par zone, sources placées, calèches, voitures, musiciens, cloches, pas de Camille. Lit Data/sons.json. vc.sons 0 coupe tout. Voir docs/SONS.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VCSons",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	]
+}

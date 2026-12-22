@@ -415,6 +415,132 @@ def activites(city, jb):
     return out
 
 
+# ------------------------------------------------------------------ places aux galeries et aux balcons
+RAILS = ("rail", "rail_plain")                         # modules de garde-corps (blender/modules.py) : origine sur le plancher, 1 m le long de +x, la rue vers -y
+ACCOUDOIR = {"rail": 1.04, "rail_plain": .97}          # dessus de la main courante (m au-dessus du plancher)
+GENE_GALERIE = ("joist", "frieze", "garland", "pennant", "console", "bracket", "carreaux", "numero", "plaque", "neon", "guirlande", "salissure")   # rien où se tenir : sous le plancher ou au-dessus des têtes
+
+
+def galeries(copies, boites, batiments, axes, zmin=2.4, zmax=5.6, longueur=2.2, pas=.5):
+    """Places debout le long des garde-corps de galerie ou de balcon côté rue, d'après les objets de la scène.
+
+    copies : {module: [(x, y, z, rot, ex, ey, ez), ...]} (repère de la ville, `rot` en radians) ; boites : {module: ((x0, y0, z0), (x1, y1, z1))} ;
+    batiments : polygones au sol [[(x, y), ...], ...] ; axes : [(rue, (x, y), (x, y)), ...]. Les travées de garde-corps qui se suivent forment un bord ; un bord est
+    gardé s'il a un mur parallèle derrière lui (à 0,6 à 3,2 m) et rien devant (les retours d'extrémité et les cours sont écartés). Une place est à 0,1 m au moins du
+    premier objet (jardinière, plante, vantail de volet, poteau). Rend une activité `galerie` par bord : planches réelles (z du garde-corps), cap vers la rue, places
+    [x, y, z] sur la ligne du garde-corps (`fond` : 1 si le plancher est libre derrière sur 1,2 m), profondeur du plancher.
+    """
+    seg = {}
+    for m in RAILS:
+        for x, y, z, r, ex, *_ in copies.get(m, ()):
+            seg.setdefault((round(math.degrees(r) % 360), round(z * 2)), []).append((x, y, z, r, ex, m))
+    grille = {}
+    for m, pts in copies.items():                        # objets à hauteur de corps au-dessus des planchers
+        if m in RAILS or m.startswith(GENE_GALERIE) or m not in boites:
+            continue
+        (x0, y0, z0), (x1, y1, z1) = boites[m]
+        for x, y, z, r, ex, ey, ez in pts:
+            if z + z1 * ez < zmin or z + z0 * ez > zmax + 2 or max(abs(x1 - x0) * ex, abs(y1 - y0) * ey) > 9:
+                continue
+            c, s = math.cos(r), math.sin(r)
+            mx, my, hx, hy = (x0 + x1) / 2 * ex, (y0 + y1) / 2 * ey, abs(x1 - x0) / 2 * ex, abs(y1 - y0) / 2 * ey
+            o = (x + c * mx - s * my, y + s * mx + c * my, c, s, hx, hy, z + z0 * ez, z + z1 * ez)
+            R = math.hypot(hx, hy) + .6
+            for i in range(int((o[0] - R) // 2), int((o[0] + R) // 2) + 1):
+                for j in range(int((o[1] - R) // 2), int((o[1] + R) // 2) + 1):
+                    grille.setdefault((i, j), []).append(o)
+    murs = {}
+    for P in batiments:
+        for a, b in zip(P, P[1:] + P[:1]):
+            n = max(1, int(math.dist(a, b) / 2))
+            for k in range(n + 1):
+                murs.setdefault((int((a[0] + (b[0] - a[0]) * k / n) // 4), int((a[1] + (b[1] - a[1]) * k / n) // 4)), set()).add((tuple(a), tuple(b)))
+
+    def rayon(x, y, dx, dy, portee, parallele):
+        """Distance au premier mur dans la direction (dx, dy), ou None."""
+        best = None
+        for i in range(int(x // 4) - 1, int(x // 4) + 2):
+            for j in range(int(y // 4) - 1, int(y // 4) + 2):
+                for a, b in murs.get((i, j), ()):
+                    ux, uy = b[0] - a[0], b[1] - a[1]
+                    det = dx * uy - dy * ux
+                    if abs(det) < 1e-9:
+                        continue
+                    t = ((a[0] - x) * uy - (a[1] - y) * ux) / det
+                    q = ((a[0] - x) * dy - (a[1] - y) * dx) / det
+                    if 0 <= q <= 1 and 0 < t < portee and (not parallele or abs(det) / math.hypot(ux, uy) > .97) and (best is None or t < best):
+                        best = t
+        return best
+
+    def gene(x, y, z, rayon_=.27):
+        for cx, cy, c, s, hx, hy, z0, z1 in grille.get((int(x // 2), int(y // 2)), ()):
+            if z0 > z + 1.8 or z1 < z + .12:
+                continue
+            dx, dy = x - cx, y - cy
+            ex, ey = abs(dx * c + dy * s) - hx, abs(-dx * s + dy * c) - hy
+            if math.hypot(max(ex, 0.), max(ey, 0.)) < rayon_:
+                return True
+        return False
+    out = []
+    for L in seg.values():                               # bords : travées bout à bout, même direction
+        L.sort()
+        debut = {}
+        for i, (x, y, *_ ) in enumerate(L):
+            debut.setdefault((round(x * 4), round(y * 4)), []).append(i)
+
+        def suite(i):
+            x, y, z, r, e, _ = L[i]
+            fx, fy = x + math.cos(r) * e, y + math.sin(r) * e
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    for j in debut.get((round(fx * 4) + a, round(fy * 4) + b), ()):
+                        if j != i and math.hypot(L[j][0] - fx, L[j][1] - fy) < .12 and abs(L[j][2] - z) < .2:
+                            return j
+            return None
+        suiv = {i: suite(i) for i in range(len(L))}
+        tetes = set(range(len(L))) - {j for j in suiv.values() if j is not None}
+        for i in sorted(tetes):
+            ch, vus = [], set()
+            while i is not None and i not in vus:
+                vus.add(i)
+                ch.append(L[i])
+                i = suiv[i]
+            total = sum(q[4] for q in ch)
+            x, y, z, r, e, mod = ch[len(ch) // 2]
+            if total < longueur or not zmin <= z <= zmax:
+                continue
+            nx, ny = -math.sin(r), math.cos(r)            # vers le mur
+            mx, my = x + math.cos(r) * e / 2, y + math.sin(r) * e / 2
+            prof = rayon(mx, my, nx, ny, 3.4, True)
+            if prof is None or prof < .6 or rayon(mx, my, -nx, -ny, 3., False) is not None:
+                continue
+            rue, dr = None, 1e9
+            for lab, a, b in axes:
+                vx, vy = b[0] - a[0], b[1] - a[1]
+                t = max(0., min(1., ((mx - a[0]) * vx + (my - a[1]) * vy) / (vx * vx + vy * vy or 1e-9)))
+                qx, qy = a[0] + vx * t - mx, a[1] + vy * t - my
+                d = math.hypot(qx, qy)
+                if d < dr and (qx * -nx + qy * -ny) > .8 * d:
+                    rue, dr = lab, d
+            if rue is None or dr > 14:
+                continue
+            places, fond, s0 = [], [], .45
+            for x, y, z, r, e, _m in ch:
+                while s0 <= e:
+                    px, py = x + math.cos(r) * s0, y + math.sin(r) * s0
+                    if not any(gene(px + nx * d, py + ny * d, z) for d in (.32, .5)):
+                        places.append([round(px, 2), round(py, 2), round(z, 3)])
+                        fond.append(int(prof >= 1.7 and not any(gene(px + nx * d, py + ny * d, z) for d in (.75, 1., 1.2))))
+                    s0 += pas
+                s0 -= e
+            if places:
+                out.append({"type": "galerie", "x": round(mx, 2), "y": round(my, 2), "z": round(ch[len(ch) // 2][2], 3), "cap": cap(-nx, -ny), "rue": rue, "longueur": round(total, 2),
+                            "profondeur": round(prof, 2), "appui": ACCOUDOIR[mod], "places": places, "fond": fond})
+    out.sort(key=lambda a: (a["x"], a["y"], a["z"]))
+    return out
+
+
+
 # ------------------------------------------------------------------ densités
 def densites(city):
     S = city["streets"]

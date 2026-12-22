@@ -12,6 +12,7 @@ import argparse
 import csv
 import ctypes
 import json
+import math
 import os
 import re
 import subprocess
@@ -31,21 +32,42 @@ LIEUX = {
     "bourbon_nuit": dict(lieu=(-6400, 515.95, 190, 180), nuit=1), "jackson_nuit": dict(lieu=(518, 30000, 190, -90), nuit=1),
     # vues des photos de référence (comparaison d'image, chantier graphique)
     "angle": dict(lieu=(5280, 11532, 190, -37.5), tangage=6), "rue": dict(lieu=(-35700, 11352, 190, -1.5), tangage=0), "aerien": dict(lieu=(-5762, 41474, 6200, -70.8), tangage=-15, vitesse=1, cap=-70.8, tour=0), "angle_nuit": dict(lieu=(5280, 11532, 190, -37.5), tangage=6, nuit=1),
+    # gros plans (champ étroit, Camille cachée) : détail de près, chantier graphique
+    "gp_fanfare": dict(lieu=(-900, 32500, 190, -90), champ=26, tangage=0, tour=0), "gp_mur": dict(lieu=(-6400, 515.95, 190, 215), champ=38, tangage=4, tour=0),
+    "gp_brique": dict(lieu=(-6400, 515.95, 190, 128), champ=45, tangage=12, tour=0), "gp_angle": dict(lieu=(5280, 11532, 190, -37.5), champ=22, tangage=0, tour=0),
+    "gp_palmier": dict(lieu=(518, 30000, 190, -62), champ=26, tangage=2, tour=0), "gp_passants": dict(lieu=(-6400, 515.95, 190, 180), champ=16, tangage=-2, tour=0),
+    "gp_sol": dict(lieu=(-6400, 515.95, 190, 160), champ=45, tangage=-30, tour=0), "gp_voitures": dict(lieu=(5280, 11532, 190, -20), champ=24, tangage=-3, tour=0),
     "course": dict(lieu=(-30000, 515.95, 190, 0), vitesse=520, cap=0, duree=40, tour=0),
 }
+
+
+def champ(d):
+    """Gros plan : champ de la caméra réduit et promeneuse cachée (VCEssai.cpp), remis à chaque étape."""
+    return ["vc.essai.retour", f"vc.champ {d.get('champ', 0)}"] + (["vc.essai BP_Promeneur bHiddenInGame True"] if "champ" in d or "camera" in d else [])
 
 
 def plan(nom, a):
     variantes = json.loads(Path(a.variantes).read_text(encoding="utf-8")) if a.variantes else [{"nom": ""}]
     et = []
+    if a.lieu:                                                # points de vue libres : nom:x:y:z:cap:champ:tangage
+        for t in a.lieu:
+            n, *v = t.split(":")
+            x, y, z, cap, ch, ta = map(float, v)
+            c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap))       # la promeneuse, cachée, attend 3 m derrière la caméra libre
+            LIEUX[n] = dict(lieu=(x - 300 * c, y - 300 * s, 190, cap), camera=[x, y, z, cap, ta, ch], tangage=ta, tour=0)
+        a.lieux = ",".join(([a.lieux] if a.lieux else []) + [t.split(":")[0] for t in a.lieu])
     lieux = a.lieux.split(",") if a.lieux else [k for k, v in LIEUX.items() if "tangage" not in v]
     for li in lieux:
         d = LIEUX[li]
         for k, v in enumerate(variantes):
             duree = d.get("duree", a.duree)
             et.append({"nom": li + ("_" + v["nom"] if v["nom"] else ""), "lieu": d["lieu"], "nuit": d.get("nuit", 0), "preset": v.get("preset", a.preset),
-                       "reglages": {**{r.split("=")[0]: float(r.split("=")[1]) for r in a.regle}, **v.get("reglages", {})}, "commandes": a.cvar + v.get("commandes", []),
+                       "reglages": {**{r.split("=")[0]: float(r.split("=")[1]) for r in a.regle}, **v.get("reglages", {})}, "commandes": champ(d) + a.cvar + v.get("commandes", []),
                        "pose": a.pose, "duree": duree, "tour": d.get("tour", 360 / duree), "vitesse": d.get("vitesse", 0), "cap": d.get("cap", 0), "tangage": d.get("tangage", -6), "capture": int(a.capture), "csv": int(a.csv)})
+            if d.get("camera"):
+                et[-1]["camera"] = d["camera"]
+            if v.get("fin") or a.fin:
+                et[-1]["fin"] = a.fin + v.get("fin", [])
             if a.trace:                                          # profil par fonction (perf.py profil <nom> <étape>)
                 f = (PERF / nom / (et[-1]["nom"] + ".utrace")).as_posix()
                 et[-1].update(debut=[f"Trace.File {f} cpu,frame"], fin=["Trace.Stop"])
@@ -176,10 +198,12 @@ if __name__ == "__main__":
     ap.add_argument("nom")
     ap.add_argument("suite", nargs="*")
     ap.add_argument("--lieux")
+    ap.add_argument("--lieu", action="append", default=[], help="point de vue libre : nom:x:y:z:cap:champ:tangage (cm, degres)")
     ap.add_argument("--preset", type=int, default=1)
     ap.add_argument("--cvar", action="append", default=[])
     ap.add_argument("--regle", action="append", default=[])
     ap.add_argument("--arg", action="append", default=[])
+    ap.add_argument("--fin", action="append", default=[], help="commande de console en fin de mesure (ex. rhi.DumpResourceMemory summary)")
     ap.add_argument("--variantes")
     ap.add_argument("--res", default="3440x1440")
     ap.add_argument("--duree", type=float, default=12)

@@ -96,7 +96,8 @@ def etape_meshes(man):
             log("ÉCHEC d'import :", nom)
             continue
         ns = mesh.get_editor_property("nanite_settings")
-        ns.set_editor_property("enabled", True)
+        vitre = any("glass" in str(st.material_slot_name) or "verre" in str(st.material_slot_name) for st in mesh.get_editor_property("static_materials"))
+        ns.set_editor_property("enabled", not vitre)               # Nanite n'affiche pas une vitre translucide : le vantail entier serait en version grossière
         ns.set_editor_property("position_precision", 6)            # moulures de 4 mm, petits bois de 2,6 cm
         mesh.set_editor_property("nanite_settings", ns)
         boite(mesh)

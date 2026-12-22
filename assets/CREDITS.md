@@ -26,6 +26,8 @@
 | Voiture : Voitures génériques (`voitures/generiques/`) | « Generic passenger car pack », comrade1280, [Sketchfab](https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |
 
 Les visages des passants viennent de personnages de synthèse Rocketbox, aux traits modifiés par le générateur.
+
+Depuis le 22/12/2026, la plupart des passants portent une tête MetaHuman d'Epic Games : 27 des 29 préréglages de « MetaHuman Creator Core Data » (personnages inventés par Epic ; sans Celeste ni Vivian), visage, peau, yeux et cheveux en cartes. Textures de peau demandées au service MetaHuman d'Epic avec le compte de l'utilisateur et son accord (22/12/2026), écrites dans `out/vieux_carre/mh/` (hors dépôt). Licence d'Epic Games pour les MetaHumans : à relire avant toute diffusion, fichiers sources à ne pas redistribuer.
 Les enseignes, néons et marchandises sont inventés. Les photos consultées n'ont servi que de référence : aucune n'est intégrée, sauf les photos des vitraux de la cathédrale fournies par l'utilisateur (`references/cathedrale_st_louis/vitraux/`, source non précisée), redressées pour servir de textures aux vitraux. La planche d'ânes de `references/mule/` (banque d'images, en filigrane) ne sert qu'à la forme et aux couleurs. Les photos de la Napoleon House (`references/napoleon_house/`, Wikimedia Commons, 19/12/2026) servent de référence pour l'intérieur du Napoléon : National Park Service (domaine public), Carnaval.com Studios et Roller Coaster Philosophy (CC BY 2.0) ; détail dans `references/napoleon_house/inventaire.md`.
 
 Outils téléchargés hors du dépôt : installateur du lanceur Epic Games (`E:\Cities\installateurs\epic\EpicGamesLauncherSetup.exe`, 217 Mo, version 0.139.0, signé Epic Games Inc., téléchargé le 18/12/2026 depuis epicgames.com) pour récupérer le « Game Animation Sample » d'Epic sur Fab (licence standard de Fab).
@@ -50,3 +52,9 @@ Dialogues hors ligne (`dialogue/`, téléchargés le 19/12/2026 avec l'accord de
 
 Outils de modélisation (hors dépôt) :
 - Node.js v26.15.1 LTS pour Windows x64 (OpenJS Foundation, licence MIT), `node-v26.15.1-win-x64.zip` (41,4 Mo), https://nodejs.org/dist/v26.15.1/, empreinte SHA-256 vérifiée contre `SHASUMS256.txt` ; téléchargé le 22/12/2026 avec l'accord de l'utilisateur, ouvert dans `C:\Users\Cyril\.cache\cad-node\` : sert à construire les modèles 3D Builds (soubassophone des musiciens).
+
+`assets/sons/synthese/` : sons et airs originaux fabriqués pour le jeu par `tools/synthese_sons.py` (aucun enregistrement, aucune mélodie existante, aucune licence tierce).
+
+Clips de `tools/pose_vie.py` : dérivés des animations Rocketbox déjà créditées ; objets tenus modelés pour le projet. Aucun téléchargement.
+
+Animaux, modifications : « An Animated Cat » (Evil_Katz), « Animated Dog, Shiba Inu » (quander), « Labrador Dog » et « Pigeon » (kenchoo), « Seagull » (Dayvable), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat.

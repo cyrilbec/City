@@ -51,8 +51,8 @@ MEL = unreal.MaterialEditingLibrary
 EMPLOIS = {
     "drapeau": dict(mi="MI_TissuDrapeau", type=0, col=1.0, tint=0.0, rug=0.85, translu=0.55, amp=1.0),
     "fanion": dict(mi="MI_TissuFanion", type=1, col=0.0, tint=1.0, rug=0.9, translu=0.4, amp=1.0),
-    "store_toile": dict(mi="MI_TissuStoreToile", type=2, col=1.0, tint=0.0, rug=0.85, translu=0.45, amp=1.0),
-    "store_canvas": dict(mi="MI_TissuStoreCanvas", type=2, col=0.0, tint=1.0, rug=0.85, translu=0.45, amp=1.0),
+    "store_toile": dict(mi="MI_TissuStoreToile", type=2, col=1.0, tint=0.0, rug=0.85, translu=0.45, amp=1.25),
+    "store_canvas": dict(mi="MI_TissuStoreCanvas", type=2, col=0.0, tint=1.0, rug=0.85, translu=0.45, amp=1.25),
     "parasol": dict(mi="MI_TissuParasol", type=3, col=0.0, tint=1.0, rug=0.85, translu=0.6, amp=1.0),
     "nappe": dict(mi="MI_TissuNappe", type=4, col=0.0, tint=1.0, rug=0.9, translu=0.1, amp=1.0),
     "portant": dict(mi="MI_TissuPortant", type=5, col=1.0, tint=0.0, rug=0.85, translu=0.3, amp=1.0),
@@ -377,7 +377,8 @@ def applique(mesh, nom_module=None):
     nom = nom_module or str(mesh.get_name()).replace("SM_", "", 1)
     table = TISSUS.get(nom)
     genre = genre_pendule(nom)
-    if not table and not genre:
+    neon = nom.startswith("neon_")                      # grésillement : MI_AmbNeon, créée par ambiance.py (sinon MI_neon reste)
+    if not table and not genre and not neon:
         return 0
     n = 0
     sm = mesh.get_editor_property("static_materials")
@@ -386,8 +387,12 @@ def applique(mesh, nom_module=None):
         if table:
             emploi = table.get(slot)
             mi_nom = EMPLOIS[emploi]["mi"] if emploi else None
-        else:
+        elif genre:
             mi_nom = PENDULES[genre].get(slot)
+        else:
+            mi_nom = "MI_AmbNeon" if slot == "neon" else None
+        if mi_nom == "MI_flame_lanterne" and EAL.does_asset_exist(f"{MAT}/MI_AmbFlamme"):
+            mi_nom = "MI_AmbFlamme"                     # flamme vacillante (ambiance.py)
         if not mi_nom:
             continue
         chemin = f"{MAT}/{mi_nom}"

@@ -32,6 +32,7 @@ import unreal
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import obstacles                                     # objets solides vus d'en haut : vérification et correction des trajets (M4), Python pur
 import metiers                                       # serveurs, livreurs, balayeurs (M7) : lieux et trajets, Python pur
+import scenes                                        # scènes de rue, galeries, public, heures de présence : lieux et trajets, Python pur
 
 ENV = os.environ
 T0 = time.time()
@@ -53,6 +54,7 @@ EXPORT_INST = Path(ENV.get("VC_EXPORT") or RACINE / "out" / "vieux_carre" / "unr
 M4 = ENV.get("VC_M4") != "0"                   # trajets vérifiés et corrigés contre les objets solides (obstacles.py) ; 0 : ancien placement (mesure « avant »)
 REMPLACE = ENV.get("VC_REMPLACE") != "0"            # (lot 2) trajets retirés remplacés sur place, figurants décalés jusqu'à 3,5 m ; 0 : comme M4
 M4_GARDE = M4 and ENV.get("VC_M4_GARDE") != "0"  # un seul trajet ou figurant qui touche un objet après correction : l'étape échoue, rien n'est enregistré
+SCENES = ENV.get("VC_SCENES") != "0"            # scènes de rue, galeries, public, heures (scenes.py, jouées par VCScenes.cpp) ; 0 : aucune
 METIERS = ENV.get("VC_METIERS") != "0"          # (M7) serveurs, livreurs et balayeurs (metiers.py, joués par VCMetiers.cpp) ; 0 : aucun
 P = "/Game/Passants"            # personnages, animations, textures, matériaux
 F = "/Game/Foule"               # Blueprints des agents
@@ -147,18 +149,31 @@ def importe_personnage(inv, p, premier):
     sexe, who, q = p["sexe"], p["personnage"], p["variante"]
     chemin = f"{P}/Personnages/{who}"
     nom = f"SKM_{who}_v{q}"
-    if EAL.does_asset_exist(f"{chemin}/{nom}") and not FORCE and not COIFFES:
+    if EAL.does_asset_exist(f"{chemin}/{nom}") and not FORCE and not COIFFES and not (TETES and p.get("mh")):
         return unreal.load_asset(f"{chemin}/{nom}")
     sk = squelette(sexe)
-    if COIFFES and EAL.does_asset_exist(f"{chemin}/{nom}"):
+    if (COIFFES or TETES) and EAL.does_asset_exist(f"{chemin}/{nom}"):
         # un réimport par-dessus l'ancien maillage donne des tailles fausses (x100 ou x0,01 selon la session) : suppression, puis import neuf
         EAL.delete_asset(f"{chemin}/{nom}")
     ui = options_personnage(sk)
     t = tache(PASS / p["fichier"], chemin, nom, ui, unreal.FbxFactory())
     AT.import_asset_tasks([t])
     mesh = next((o for o in t.get_objects() if isinstance(o, unreal.SkeletalMesh)), None)
-    if mesh is None:
-        log("ÉCHEC import", p["fichier"])
+    for _ in range(2):                                   # taille contrôlée : l'import FBX change parfois d'échelle en cours de session (un corps de 184 m, 22/12)
+        demi = mesh.get_bounds().box_extent.z if mesh else 90.0
+        if 60.0 < demi < 130.0:
+            break
+        ech = 0.01 if demi > 1000.0 else 100.0 if demi < 5.0 else 90.0 / demi
+        log("taille fausse", nom, round(demi, 2), "cm : réimport, échelle", ech)
+        del mesh
+        EAL.delete_asset(f"{chemin}/{nom}")
+        ui = options_personnage(sk)
+        ui.skeletal_mesh_import_data.set_editor_property("import_uniform_scale", ech)
+        t = tache(PASS / p["fichier"], chemin, nom, ui, unreal.FbxFactory())
+        AT.import_asset_tasks([t])
+        mesh = next((o for o in t.get_objects() if isinstance(o, unreal.SkeletalMesh)), None)
+    if mesh is None or not 60.0 < mesh.get_bounds().box_extent.z < 130.0:
+        log("ÉCHEC import", p["fichier"], mesh and mesh.get_bounds().box_extent.z)
         return None
     if sk is None:                                       # premier personnage de ce sexe : son squelette devient celui de tous
         s = mesh.get_editor_property("skeleton")
@@ -254,7 +269,7 @@ def maitre_passant(nom, masque=False, uni=False):
     existe = EAL.does_asset_exist(f"{chemin}/{nom}")
     if existe:
         m = unreal.load_asset(f"{chemin}/{nom}")
-        if "V5" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
+        if "V8" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
             return m
         MEL.delete_all_material_expressions(m)
     else:
@@ -305,7 +320,7 @@ def maitre_passant(nom, masque=False, uni=False):
         lie(trois[2], "", abc, "B")
         return abc
     FL3, FL4, FL1 = unreal.CustomMaterialOutputType.CMOT_FLOAT3, unreal.CustomMaterialOutputType.CMOT_FLOAT4, unreal.CustomMaterialOutputType.CMOT_FLOAT1
-    sp("V5", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
+    sp("V8", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
     if uni:
         coul = vp("Couleur", (.5, .5, .5, 1), 0)
         L.connect_material_property(coul, "", unreal.MaterialProperty.MP_BASE_COLOR)
@@ -333,6 +348,9 @@ def maitre_passant(nom, masque=False, uni=False):
     else:
         tex = tp("Couleur", "/Engine/EngineResources/WhiteSquareTexture", 0)
         rel = tp("Relief", "/Engine/EngineMaterials/DefaultNormal", 300, normal=True)
+        flou = tp("Couleur", "/Engine/EngineResources/WhiteSquareTexture", -300)
+        flou.set_editor_property("mip_value_mode", unreal.TextureMipValueMode.TMVM_MIP_BIAS)
+        flou.set_editor_property("const_mip_value", 4)
         vc = n(unreal.MaterialExpressionVertexColor, -1300, 600)
         uv = n(unreal.MaterialExpressionTextureCoordinate, -1300, 700)
         wp = n(unreal.MaterialExpressionWorldPosition, -1300, 800)
@@ -343,8 +361,8 @@ def maitre_passant(nom, masque=False, uni=False):
         tete = sp("Tete", 0.0, 1300)
         cpd = [sp(nom_, 1.0, 1400 + 100 * i, use_custom_primitive_data=True, primitive_data_index=i) for i, nom_ in enumerate(CPD)]
         haut, bas, teint = vec3(cpd[0:3], -1100, 1400), vec3(cpd[3:6], -1100, 1700), vec3(cpd[6:9], -1100, 2000)
-        tenue = custom("Tenue et teint", HLSL_TENUE, ("Base", "Zone", "Haut", "Bas", "Teint", "Tete"), -700, 0, FL4)
-        for src, so, ent in ((tex, "RGB", "Base"), (vc, "RGB", "Zone"), (haut, "", "Haut"), (bas, "", "Bas"), (teint, "", "Teint"), (tete, "", "Tete")):
+        tenue = custom("Tenue et teint", HLSL_TENUE, ("Base", "Zone", "Haut", "Bas", "Teint", "Tete", "Flou", "Part"), -700, 0, FL4)
+        for src, so, ent in ((tex, "RGB", "Base"), (vc, "RGB", "Zone"), (haut, "", "Haut"), (bas, "", "Bas"), (teint, "", "Teint"), (tete, "", "Tete"), (flou, "RGB", "Flou"), (vc, "A", "Part")):
             lie(src, so, tenue, ent)
         # voile de bord du tissu : calculé à part (la normale de pixel ne peut pas entrer dans la chaîne qui produit la normale)
         voile = custom("Voile du tissu", HLSL_VOILE, ("Col", "N", "CV"), -700, -300, FL3)
@@ -359,13 +377,15 @@ def maitre_passant(nom, masque=False, uni=False):
         rgb = voile
         L.connect_material_property(rgb, "", unreal.MaterialProperty.MP_BASE_COLOR)
         sous = n(unreal.MaterialExpressionMultiply, -300, 100)
-        lie(rgb, "", sous, "A")
+        peau_seule = n(unreal.MaterialExpressionMultiply, -420, 60)      # la lumière ne traverse que la peau : sur le tissu, elle dessinait un liseré blanc au soleil
+        lie(rgb, "", peau_seule, "A")
+        lie(masque_comp(tenue, False, False, False, True, -560, 60), "", peau_seule, "B")
+        lie(peau_seule, "", sous, "A")
         sous.set_editor_property("const_b", 1.0)
         rouge = n(unreal.MaterialExpressionConstant3Vector, -450, 150, constant=unreal.LinearColor(1.0, 0.55, 0.42, 1.0))
         lie(rouge, "", sous, "B")
         L.connect_material_property(sous, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
-        opa = n(unreal.MaterialExpressionMultiply, -300, 250, const_b=0.12)
-        lie(masque_comp(tenue, False, False, False, True, -450, 250), "", opa, "A")
+        opa = n(unreal.MaterialExpressionConstant, -300, 250, r=0.8)
         L.connect_material_property(opa, "", unreal.MaterialProperty.MP_OPACITY)
         L.connect_material_property(masque_comp(prop, True, False, False, False, -450, 400), "", unreal.MaterialProperty.MP_ROUGHNESS)
         L.connect_material_property(masque_comp(prop, False, True, False, False, -450, 500), "", unreal.MaterialProperty.MP_SPECULAR)
@@ -380,7 +400,7 @@ def maitre_passant(nom, masque=False, uni=False):
 
 
 HLSL_TENUE = """
-float3 c = Base;
+float3 c = Flou;                                                       // peau ou tissu : jugé sur la texture floue (mip + 4), sinon les tissus bruns ressortent en damiers
 float mx = max(c.r, max(c.g, c.b));
 float mn = min(c.r, min(c.g, c.b));
 float d = mx - mn;
@@ -394,10 +414,12 @@ if (d > 0.0001)
     h /= 6.0;
 }
 float rouge = h > 0.5 ? h - 1.0 : h;                                   // teinte centrée sur le rouge
-float peau0 = ((h < 0.095) || (h > 0.985) ? 1.0 : 0.0) * (sat > 0.3 ? 1.0 : 0.0);
+float peau0 = (1.0 - smoothstep(0.085, 0.105, rouge)) * smoothstep(0.24, 0.36, sat) * smoothstep(-0.025, -0.01, rouge);
+peau0 = lerp(peau0, Part < 0.5 ? 1.0 : 0.0, smoothstep(0.12, 0.3, abs(Part - 0.5)));                 // Part : face de peau (0) ou de tissu (1), décidée dans Blender (tissu_faces)
 float tissu = 1.0 - peau0;
+c = Base;
 float lum = dot(c, float3(0.2126, 0.7152, 0.0722));
-float pli = clamp(lum / max(Zone.b, 0.02), 0.0, 2.2);
+float pli = pow(clamp(lum / max(Zone.b, 0.02), 0.03, 2.2), 0.55);       // plis adoucis : les motifs de la tenue d'origine ressortaient en mouchetures
 float3 col = c;
 float fh = Zone.r * tissu * (Haut.r > 0.995 && Haut.g > 0.995 && Haut.b > 0.995 ? 0.0 : 1.0);
 col = lerp(col, Haut * pli, saturate(fh));
@@ -405,17 +427,21 @@ float fb = Zone.g * tissu * (Bas.r > 0.995 && Bas.g > 0.995 && Bas.b > 0.995 ? 0
 col = lerp(col, Bas * pli, saturate(fb));
 // peau : seule la peau orangée du corps ; tout le visage (sauf les yeux, sourcils et cils sombres)
 float m = (1.0 - smoothstep(0.095, 0.125, rouge)) * smoothstep(0.14, 0.3, sat) * smoothstep(-0.06, -0.03, rouge);
+m *= lerp(1.0, Part < 0.5 ? 1.0 : 0.0, smoothstep(0.12, 0.3, abs(Part - 0.5)));
 float peau = saturate(max(m, Tete * smoothstep(0.02, 0.08, lum)));
 float3 pe = col * Teint;
 float lp = dot(pe, float3(0.2126, 0.7152, 0.0722));
 pe = lerp(pe, float3(lp, lp, lp), 0.22);                               // peau moins orangée : la texture d'origine tire sur le rouge
 col = lerp(col, pe, peau);
+// un tissu blanc renvoie au plus 80 % de la lumière : au-dessus, la tenue semblait éclairée de l'intérieur (22/12)
+float hautc = max(col.r, max(col.g, col.b));
+col *= hautc > 0.6 ? (0.6 + 0.2 * (1.0 - exp(-(hautc - 0.6) * 2.0))) / hautc : 1.0;
 return float4(col, peau);
 """
 HLSL_VOILE = """
 // voile du tissu : bords légèrement éclaircis (sheen), jamais sur la peau
 float nv = saturate(dot(normalize(N), normalize(CV)));
-return Col.rgb + Col.rgb * pow(1.0 - nv, 3.0) * (1.0 - Col.a) * 0.45;
+return Col.rgb + Col.rgb * pow(1.0 - nv, 3.0) * (1.0 - Col.a) * 0.2;
 """
 HLSL_PROPS = """
 float peau = Col.a;
@@ -506,6 +532,137 @@ def lunettes_sombres():
             log("accessoire fondu, teinte :", nom)
 
 
+# ------------------------------------------------------------------ têtes MetaHuman (blender/tetes_mh.py) : peau, œil, cils, cheveux en cartes
+MH_DOSSIER = PASS.parent / "mh"
+TETES = ENV.get("VC_TETES") in ("1", "F", "M")                 # réimporte les personnages à tête MetaHuman (après export_passants.py --tetes)
+
+
+def maitre_mh(genre):
+    """Matériaux maîtres des têtes. Peau : profil de diffusion d'Epic (celui de Camille), relief des pores, rugosité tirée du relief et de la couleur ;
+    cheveux et cils : modèle « Hair », couverture adoucie par un tramage temporel ; œil : cornée lisse."""
+    nom, chemin = {"peau": "M_MH_Peau", "poils": "M_MH_Cheveux", "cils": "M_MH_Cheveux", "oeil": "M_MH_Oeil"}[genre], f"{P}/Materiaux"
+    if EAL.does_asset_exist(f"{chemin}/{nom}"):
+        m = unreal.load_asset(f"{chemin}/{nom}")
+        if "V2" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
+            return m
+        MEL.delete_all_material_expressions(m)
+    else:
+        m = AT.create_asset(nom, chemin, unreal.Material, unreal.MaterialFactoryNew())
+    L, MP = MEL, unreal.MaterialProperty
+
+    def n(cls, x, y, **par):
+        e = L.create_material_expression(m, cls, x, y)
+        regle(e, **par)
+        return e
+
+    def sp(nom_, val, y):
+        return n(unreal.MaterialExpressionScalarParameter, -900, y, parameter_name=nom_, default_value=val)
+
+    def code(texte, entrees, y, sortie=unreal.CustomMaterialOutputType.CMOT_FLOAT1):
+        c = n(unreal.MaterialExpressionCustom, -400, y, output_type=sortie, code=texte)
+        L_ = []
+        for k in entrees:
+            ci = unreal.CustomInput()
+            ci.set_editor_property("input_name", k)
+            L_.append(ci)
+        c.set_editor_property("inputs", L_)
+        for k, (e, so) in entrees.items():
+            L.connect_material_expressions(e, so, c, k)
+        return c
+    FL3 = unreal.CustomMaterialOutputType.CMOT_FLOAT3
+    sp("V2", 0., -900)
+    tex = n(unreal.MaterialExpressionTextureSampleParameter2D, -900, 0, parameter_name="Couleur", texture=unreal.load_asset("/Engine/EngineResources/WhiteSquareTexture"))
+    if genre == "peau":
+        rel = n(unreal.MaterialExpressionTextureSampleParameter2D, -900, 300, parameter_name="Relief", texture=unreal.load_asset("/Engine/EngineMaterials/DefaultNormal"),
+                sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+        L.connect_material_property(tex, "RGB", MP.MP_BASE_COLOR)
+        L.connect_material_property(rel, "RGB", MP.MP_NORMAL)
+        # lèvres et zones rouges plus lustrées ; creux des pores plus mats
+        rug = code("float rouge = saturate((C.r - C.g) * 5.0 - 0.35); return clamp(Rug + (1.0 - N.z) * 0.5 - rouge * 0.1, 0.25, 0.8);",
+                   {"C": (tex, "RGB"), "N": (rel, "RGB"), "Rug": (sp("Rugosite", .54, 600), "")}, 500)
+        L.connect_material_property(rug, "", MP.MP_ROUGHNESS)
+        L.connect_material_property(sp("Specular", .32, 700), "", MP.MP_SPECULAR)
+        L.connect_material_property(sp("Diffusion", .9, 800), "", MP.MP_OPACITY)
+        regle(m, shading_model=unreal.MaterialShadingModel.MSM_SUBSURFACE_PROFILE,
+              subsurface_profile=unreal.load_asset("/MetaHumanCharacter/Lookdev_UHM/Skin/Materials/SSP_skin_unified"))
+    elif genre == "oeil":
+        L.connect_material_property(tex, "RGB", MP.MP_BASE_COLOR)
+        L.connect_material_property(sp("Rugosite", .07, 600), "", MP.MP_ROUGHNESS)
+        L.connect_material_property(sp("Specular", .5, 700), "", MP.MP_SPECULAR)
+    else:
+        teinte = n(unreal.MaterialExpressionVectorParameter, -900, 300, parameter_name="Teinte", default_value=unreal.LinearColor(.05, .03, .02, 1))
+        coul = code("return clamp(T * (0.35 + 1.1 * C), 0.0, 0.6);", {"C": (tex, "RGB"), "T": (teinte, "")}, 0, FL3)
+        L.connect_material_property(coul, "", MP.MP_BASE_COLOR)
+        tr = n(unreal.MaterialExpressionCustom, -400, 300, output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+               code="float b = InterleavedGradientNoise(Parameters.SvPosition.xy, ResolvedView.StateFrameIndexMod8); return A * 1.35 - 0.1 + (b - 0.5) * 0.45;")
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", "A")
+        tr.set_editor_property("inputs", [ci])
+        L.connect_material_expressions(tex, "A", tr, "A")
+        L.connect_material_property(tr, "", MP.MP_OPACITY_MASK)
+        L.connect_material_property(sp("Rugosite", .42, 600), "", MP.MP_ROUGHNESS)
+        L.connect_material_property(sp("Specular", .25, 700), "", MP.MP_SPECULAR)
+        L.connect_material_property(sp("Diffusion", .12, 800), "", MP.MP_METALLIC)                   # « Scatter » du modèle Hair
+        L.connect_material_property(n(unreal.MaterialExpressionConstant3Vector, -900, 900, constant=unreal.LinearColor(0, 1, 0, 1)), "", MP.MP_NORMAL)     # sens de la mèche
+        regle(m, blend_mode=unreal.BlendMode.BLEND_MASKED, two_sided=True, shading_model=unreal.MaterialShadingModel.MSM_HAIR, opacity_mask_clip_value=.33)
+    m.set_editor_property("used_with_skeletal_mesh", True)
+    try:
+        L.recompile_material(m)
+    except RuntimeError as e:
+        log("matériau non compilé (", str(e)[:60], ")")
+    EAL.save_loaded_asset(m)
+    return m
+
+
+def textures_mh(noms):
+    """Importe les images de out/vieux_carre/mh citées ; rend {chemin relatif: asset}."""
+    dest, res, taches = f"{P}/Textures/MH", {}, []
+    for rel in sorted(noms):
+        f = MH_DOSSIER / rel
+        nom = f.stem if f.stem.startswith("T_MH_") else f"T_MH_{f.parent.name}_{f.stem}".replace("-", "_")
+        nom = nom.replace("-", "_")
+        res[rel] = f"{dest}/{nom}"
+        if not EAL.does_asset_exist(res[rel]) or FORCE:
+            t = tache(f, dest, nom, None, unreal.TextureFactory())
+            t.options = None
+            taches.append((t, "Normal" in f.stem))
+    if taches:
+        AT.import_asset_tasks([t for t, _ in taches])
+        for t, normale in taches:
+            for o in t.get_objects():
+                if isinstance(o, unreal.Texture2D):
+                    if normale:
+                        o.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+                        o.set_editor_property("srgb", False)
+                    EAL.save_loaded_asset(o)
+        log("textures de têtes importées :", len(taches))
+    return res
+
+
+def materiaux_mh(p):
+    """Instances des emplacements M_MH_* d'un personnage."""
+    fiche = p["mh"]["matieres"]
+    tx = textures_mh({d[k] for d in fiche.values() for k in ("couleur", "relief") if k in d})
+    res = {}
+    for slot, d in fiche.items():
+        par = {"Teinte": tuple(d["teinte"])} if d["genre"] in ("poils", "cils") else {}
+        if d["genre"] == "cils":                            # cils : jamais brillants (ils paraissaient blancs au soleil)
+            par.update(Teinte=tuple(min(.02, float(v)) for v in d["teinte"][:3]), Specular=.0, Diffusion=.0, Rugosite=.9)
+        t = {"Couleur": tx[d["couleur"]]}
+        if d["genre"] == "peau" and "relief" in d:
+            t["Relief"] = tx[d["relief"]]
+        res[slot] = instance("MI_" + slot.replace("-", "_"), maitre_mh(d["genre"]), par, t)
+    return res
+
+
+def niveaux(mesh):
+    """Niveaux de détail d'un personnage : une tête réelle a trois fois plus de triangles, ils ne servent qu'à quelques mètres."""
+    sub = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    if sub.get_lod_count(mesh) < 4:
+        ok = sub.regenerate_lod(mesh, 4, False, False)
+        log("niveaux de détail", mesh.get_name(), ok, [sub.get_num_verts(mesh, i) for i in range(sub.get_lod_count(mesh))])
+
+
 def affecte(mesh, par_slot, maitres):
     """Matériaux des emplacements : textures du personnage ; accessoires fondus dans le maillage : M_acc_<ancien>_<hex> (couleur sRGB 8 bits dans le nom)."""
     sm = list(mesh.get_editor_property("materials"))
@@ -536,6 +693,10 @@ def etape_assets():
     if COIFFES:                                            # seules les variantes à coiffe sont réimportées (après people.HAT_DROP ; export_passants.py --coiffes)
         liste = [p for p in liste if any(a in ("casquette", "paille", "feutre") for a in p["accessoires"]) and ENV.get("VC_COIFFES") in ("1", p["sexe"])]
         log("coiffes : réimport de", len(liste), "personnages")
+    if TETES:                                              # têtes MetaHuman réimportées, seules (VC_TETES=F ou M : un sexe ; VC_PERSOS : quelques noms)
+        qui = [x for x in (ENV.get("VC_PERSOS") or "").split(",") if x]
+        liste = [p for p in liste if p.get("mh") and ENV.get("VC_TETES") in ("1", p["sexe"]) and (not qui or p["personnage"] in qui)]
+        log("têtes MetaHuman : réimport de", len(liste), "personnages")
     for sexe in ("F", "M"):                                # d'abord un personnage de chaque sexe : il crée le squelette
         ref = inv["squelettes"][sexe]["reference"]
         p0 = next(p for p in inv["personnages"] if p["personnage"] == ref and p["variante"] == 0)
@@ -552,7 +713,9 @@ def etape_assets():
         mesh = importe_personnage(inv, p, False)
         if mesh is None:
             continue
-        affecte(mesh, textures_faites[who], maitres)
+        affecte(mesh, {**textures_faites[who], **(materiaux_mh(p) if p.get("mh") else {})}, maitres)
+        if p.get("mh"):
+            niveaux(mesh)
         EAL.save_loaded_asset(mesh)
         n += 1
         if n % 10 == 0:
@@ -1989,14 +2152,14 @@ class Circulation:
 
 
 # ------------------------------------------------------------------ placement dans le niveau
-CLIPS_MARCHE = [("marche", .40), ("flanerie", .18), ("marche_lente", .10), ("walk_neutral_02", .12), ("walk_cool_01", .12), ("walk_fast_01", .08)]
+CLIPS_MARCHE = [("marche", .40), ("flanerie", .18), ("marche_lente", .10), ("walk_neutral_02", .12), ("walk_cool_01", .12), ("walk_fast_01", .08), ("walk_slow_02", .07), ("walk_stroll_02", .04)]
 CLIPS_SEUL = [("idle_neutral_01", 3), ("idle_neutral_02", 2), ("idle_waiting_01", 3), ("telephone", 2.5), ("idle_look_around_02", 1.5),
               ("attente", 1.5), ("cell_phone_talk_01", 1.2), ("hold_bag_idle_01", 1.0), ("drink_idle", 1.0)]
 CLIPS_PARLE = [("discussion", 2), ("discussion_detendue", 2), ("gestic_talk_neutral_02", 1.5), ("gestic_talk_relaxed_02", 1.5)]
 CLIPS_CHAISE = [("assis", 2), ("sit_chair_idle_neutral_01", 2)]
 CLIPS_TABLE = [("sit_table_idle_neutral_01", 2), ("sit_table_idle_relaxed_01", 2)]
-VOITURES_MODELES = [("car_sedan", 261), ("car_suv", 411), ("car_pickup", 218), ("car_van", 108), ("car_compact", 96), ("car_taxi", 34), ("car", 27)]
-CALECHES = ("caleche_bleue", "caleche_rouge", "caleche_verte")
+VOITURES_MODELES = [("car_sedan", 165), ("car_sedan_b", 90), ("car_sedan_c", 10), ("car_suv", 247), ("car_suv_b", 164), ("car_pickup", 218), ("car_van", 108), ("car_compact", 96), ("car_taxi", 34), ("car", 27)]
+CALECHES = ("caleche_bleue", "caleche_rouge", "caleche_verte", "caleche_noire")
 CLIPS_PUBLIC = [("attente", 2), ("idle_neutral_01", 2), ("idle_waiting_01", 1), ("claphands_01", 1.6), ("drink_idle", .8), ("idle_look_around_02", 1), ("discussion_detendue", .8)]
 SACS = ["sac_kraft", "sac_kraft", "sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile"]
 PART_SAC, PART_TEL = 0.14, 0.06                           # part des marcheurs avec un sac de courses ; qui téléphonent
@@ -2083,8 +2246,16 @@ def couleurs_tenue(p):
         haut = bas = (1.0, 1.0, 1.0)
     else:
         haut, bas = lin_hex(RNG_T.choice(PALETTE["haut"])), lin_hex(RNG_T.choice(PALETTE["bas"]))
-        haut, bas = tuple(max(c, NOIR_MIN) for c in haut), tuple(max(c, NOIR_MIN) for c in bas)       # un noir franc se voit comme un trou : charbon
+        # les vêtements photographiés (carreaux, coutures, imprimés) sont plus vrais que les couleurs unies : trois personnes sur cinq gardent toute leur tenue,
+        # les autres n'ont qu'une pièce reteinte, dans un ton un peu passé
+        sort = RNG_T.random()
+        passe = lambda c: tuple(max(.75 * x + .25 * sum(c) / 3, NOIR_MIN) for x in c)       # un noir franc se voit comme un trou : charbon
+        haut = passe(haut) if .6 <= sort < .82 else (1.0, 1.0, 1.0)
+        bas = passe(bas) if sort >= .82 else (1.0, 1.0, 1.0)
     return haut + bas + tuple(p["teint"])
+
+
+TETES_POSEES = []
 
 
 def habille(a, p, clip, rng, sexe, vitesse=None, pos=None):
@@ -2187,7 +2358,7 @@ METIERS_CORPS = {"serveur": ("Male_Adult_14", "Female_Adult_01", "Male_Adult_16"
                  "balayeur": ("Construction_Male_01", "Construction_Male_02")}
 # tenues (linéaires : haut, bas) par (genre, uniforme d'origine) : serveurs en chemise blanche et pantalon noir ; livreurs en civil, tons de travail
 METIERS_TENUES = {("serveur", False): (0.80, 0.80, 0.76, 0.035, 0.035, 0.04), ("livreur", False): (0.12, 0.10, 0.08, 0.06, 0.07, 0.09)}
-ASSIS_SUR = re.compile(r"^(chaise|bench)$")      # sièges : un figurant assis est dedans par définition
+ASSIS_SUR = re.compile(r"^(chaise|bench|caleche_\w+|mule)$")      # sièges : un figurant assis est dedans par définition
 TABLES = re.compile(r"^(gueridon|table_nappe)$")  # tables : un figurant assis à table a les genoux dessous
 LIGNE_LIBRE = 0.75                                     # m entre un figurant debout et la ligne d'un marcheur
 
@@ -2242,6 +2413,8 @@ def etape_placer():
     n = supprime_ancien()
     log("acteurs retirés du niveau (mannequins figés, ancienne foule) :", n)
     pool = {s: [p for p in inv["personnages"] if p["sexe"] == s and not p["metier"] and EAL.does_asset_exist(f"{P}/Personnages/{p['personnage']}/SKM_{p['personnage']}_v{p['variante']}")] for s in "FM"}
+    if 2 * sum(1 for p in inv["personnages"] if p.get("mh")) >= len(inv["personnages"]):      # vraies têtes livrées : les quelques corps qui n'en ont pas ne sont plus tirés
+        pool = {s: [p for p in L if p.get("mh")] or L for s, L in pool.items()}
     clips = {s: inv["clips"][s] for s in "FM"}
     par_nom = {(p["personnage"], p["variante"]): p for p in inv["personnages"]}
     cls_p = charge(f"{F}/BP_Passant").generated_class()
@@ -2344,6 +2517,22 @@ def etape_placer():
             res.append((q, sx))
         return res
 
+    # (scènes) allures, chiens et gobelets : tirages à part, les autres ne bougent pas
+    rng_v = random.Random(GRAINE + 71)
+    posees = []                                           # figurants posés : fiche pour scenes.py
+    marcheurs_v = []                                      # marcheurs posés : (étiquette, groupe, x, y) pour les heures de présence
+    acteurs_v = {}                                        # étiquette -> acteur
+    chiens = []
+
+    def anim_vie(sx, nom_, repli):
+        """Clip de la vie de quartier (clips_vie.json) s'il est importé, sinon son repli."""
+        return nom_ if EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_{nom_}") else repli
+
+    def allure_proche(sx, q, vise, defaut):
+        """Une autre démarche de même allure à 15 % près, pour que deux voisins ne marchent pas du même pas."""
+        ok = [c_ for c_, _w in CLIPS_MARCHE if c_ in clips[sx] and .87 < vise / max(clips[sx][c_]["vitesse_ms"] * 100.0 * q["echelle"], 1.0) < 1.13]
+        return rng_v.choice(ok) if ok else defaut
+
     def marcheur(x, y, cap, nom=None, clip=None, longueur=None, k_t=None):
         """Un passant qui marche, ou un groupe de deux ou trois (couple, amis) qui avance ensemble, côte à côte ou en file ; une part porte un
         sac de courses (main droite) ou téléphone en marchant (animations `<clip>_sac`, `<clip>_tel`). Les passants ordinaires s'arrêtent
@@ -2411,7 +2600,19 @@ def etape_placer():
         clips_m = [clip] + [clip if clip in clips[sx] else "marche" for _, sx in membres[1:]]
         vitesse = min(naturelle(q, sx, c) for (q, sx), c in zip(membres, clips_m))
         if n == 1 and not nom:
-            vitesse *= rng_g.uniform(0.94, 1.05)
+            e_ = rng_g.uniform(0.94, 1.05)
+            vitesse *= 1.0 + 1.8 * (e_ - 1.0) if SCENES else e_
+        chien = None
+        if SCENES and not nom:
+            clips_m = clips_m[:1] + [allure_proche(sx, q, vitesse, c) for (q, sx), c in list(zip(membres, clips_m))[1:]]
+            t_c = rng_v.random()
+            if n == 1 and t_c < 0.10 and len(chiens) < 12 and all(math.hypot(x - cx_, y - cy_) > 60.0 for cx_, cy_ in chiens) \
+                    and not obstacles.fautes(obs, route, 0.30, cote=0.55):      # le chien trotte à droite : sa ligne est libre aussi
+                chien = rng_v.choice(("shiba", "labrador"))
+                chiens.append((x, y))
+                clips_m = ["marche"]
+                vitesse = min(vitesse, 0.98 * naturelle(p, sexe, "marche"))
+                vitesse = max(vitesse, 0.85 * naturelle(p, sexe, "marche"))
         arret = rng_g.uniform(2.5, 7.0)
         tete = max(av for _, av in places) * 100.0 + 90.0
         gid = None
@@ -2425,11 +2626,21 @@ def etape_placer():
                 tir = rng_a.random() if m == 0 else rng_g.random()
                 part_tel = PART_TEL if n == 1 else 0.0
                 sup = "sac" if tir < PART_SAC else ("tel" if tir < PART_SAC + part_tel else None)
-            habille(a, q, f"{c}_{sup}" if sup else c, rg, sx)
+            gobelet = False
+            if SCENES and not nom:
+                t_g = rng_v.random()
+                if chien:
+                    sup = None
+                elif sup is None and t_g < (0.32 if net.E[k].get("rue") == "Bourbon St" else 0.05) and 0.8 < vitesse / naturelle(q, sx, "marche") < 1.2:
+                    gobelet, c = True, "marche"
+            habille(a, q, f"{c}_{sup}" if sup else anim_vie(sx, "promene_chien", c) if chien else anim_vie(sx, "marche_gobelet", c) if gobelet else c, rg, sx)
             ident = graine(q, "marche", x, y)
             etiquette_dialogue(a, q, ident, "marche")
             if M4:                                         # spline avec la place libre latérale (échelles Y, Z) : le greffon VCFoule peut écarter ce marcheur
                 a.set_editor_property("tags", list(a.get_editor_property("tags")) + [unreal.Name("vc_m4")])
+            if chien or gobelet:
+                a.set_editor_property("tags", list(a.get_editor_property("tags")) + [unreal.Name(f"vc_chien={chien}" if chien else "vc_tient=gobelet")])
+                compte["chiens" if chien else "gobelets"] = compte.get("chiens" if chien else "gobelets", 0) + 1
             if n > 1:
                 gid = gid or ident
                 tg = list(a.get_editor_property("tags"))
@@ -2450,6 +2661,8 @@ def etape_placer():
                 c_arret = tire(rng_g, [("telephone", 1.0), ("cell_phone_talk_01", 1.0)], sx, clips)
             else:
                 c_arret = tire(rng_g, CLIPS_PARLE if n > 1 else CLIPS_ARRET, sx, clips)
+            if gobelet:
+                c_arret = anim_vie(sx, "boit_debout", c_arret)
             a.set_editor_property("AnimArret", charge(f"{P}/Animations/{sx}/A_{sx}_{c_arret}"))
             cas_t = sup or ("groupe" if n > 1 else ("passant" if not q["metier"] else None))
             if m == 0 and cas_t and sum(1 for t_ in temoins if t_["cas"] == cas_t) < (3 if sup else 2):
@@ -2470,6 +2683,8 @@ def etape_placer():
             a.set_editor_property("EnMarche", True)
             routes.append(decale(route, cote) if cote else route)
             m4_routes.append((a.get_actor_label(), route, cote))
+            marcheurs_v.append((a.get_actor_label(), str(gid or ident), x, y))
+            acteurs_v[a.get_actor_label()] = a
             compte["marcheurs"] += 1
         groupes[{1: "seuls", 2: "deux", 3: "trois"}[n]] += 1
         groupes["en_file"] += int(n > 1 and demi == 0)
@@ -2545,11 +2760,17 @@ def etape_placer():
                 return None
             m4["figurants_decales_trajets"] += 1
             x, y = place
-        a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{compte['debout'] + compte['assis']}", "Foule/Figes")
+        a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{len(m4_figes)}", "Foule/Figes")
         m4_figes.append((a.get_actor_label(), x, y, z, deg, filtre))
+        posees.append({"acteur": a.get_actor_label(), "x": x, "y": y, "z": z, "cap": cap, "sexe": sexe, "clip": clip, "activite": activite, "profil": profil, "assis": assis,
+                       "nom": nom, "ancre": ancre, "echelle": p["echelle"], "metier": bool(p["metier"])})
+        acteurs_v[a.get_actor_label()] = a
         if activite == "table":
             assis_table.append((x, y))
         habille(a, p, clip, rng, sexe, pos=pos)
+        if p.get("mh") and os.environ.get("VC_HORS_UNREAL") != "1":   # où regarder une tête réelle de près (perf.py --lieu)
+            q_, r_ = a.get_actor_location(), a.get_actor_rotation()
+            TETES_POSEES.append({"qui": p["personnage"], "v": p["variante"], "mh": p["mh"]["nom"], "clip": clip, "lieu": [round(q_.x), round(q_.y), round(q_.z)], "cap": round(r_.yaw)})
         ax, ay = ancre or (x, y)
         etiquette_dialogue(a, p, graine(p, activite, ax, ay), activite, profil)
         if assis:
@@ -2747,6 +2968,12 @@ def etape_placer():
         c.add_instance(unreal.Transform())
         if module in CALECHES:
             pose_mule(a)
+        verre = f"{JEU}/Modules/SM_{module}__verre"         # vitres à part (export_unreal.py, separe_vitres) : dans le composant « Mule », libre pour une voiture
+        if EAL.does_asset_exist(verre):
+            v = composant(a, "Mule")
+            v.set_static_mesh(charge(verre))
+            v.set_num_custom_data_floats(7)
+            v.add_instance(unreal.Transform())
         cp = rng.choice(copies[module])
         for j in range(7):                                  # tint, tint2, rnd : mêmes réglages que les voitures garées
             c.set_custom_data_value(0, j, cp[9 + j])
@@ -2761,7 +2988,7 @@ def etape_placer():
     while compte["voitures"] < visees and essais < visees * 6:
         essais += 1
         l0 = rng.choices(lanes, poids)[0]
-        mod = rng.choices([m for m, _ in VOITURES_MODELES], [w for _, w in VOITURES_MODELES])[0]
+        mod = rng.choices([m for m, _ in VOITURES_MODELES], [w if m in copies else 0 for m, w in VOITURES_MODELES])[0]      # variantes absentes sans assets/voitures
         if voiture(l0, mod, l0["vitesse_ms"] * rng.uniform(0.85, 1.0), rng.uniform(1.5, 3.5), f"Voiture_{compte['voitures']}"):
             compte["voitures"] += 1
     poids_c = [circ.long(l) * dens[l["rue"]]["caleches_par_100m"]["jour"] for l in lanes]
@@ -2821,6 +3048,32 @@ def etape_placer():
         log("métiers (M7) :", compte["metiers_detail"], bilan_m)
         if os.environ.get("VC_HORS_UNREAL") != "1":
             (PROJET / "Data" / "metiers.json").write_text(json.dumps({"format": "metiers/1", "graine": GRAINE + 61, "metiers": donnees}, ensure_ascii=False, indent=1), encoding="utf-8")
+    # ---- scènes de rue, galeries, public des musiciens, heures de présence (scenes.py ; tirages à part, GRAINE + 83)
+    scenes_posees = []
+    if SCENES:
+        ctx = {"vie": vie, "net": net, "obs": obs, "permis": permis, "interdit": interdit, "routes": m4_routes, "marcheurs": marcheurs_v, "posees": posees, "musique": musique,
+               "metiers": poses_metiers, "export": EXPORT_INST.parent, "city": VIE.parent / "city.json", "graine": GRAINE + 83, "clips": clips,
+               "corps": {s: [{"personnage": q["personnage"], "variante": q["variante"], "echelle": q["echelle"]} for q in pool[s]] for s in "FM"}}
+        if ENV.get("VC_SCENES_CACHE"):                    # essais rapides de scenes.py sans rejouer tout le placement (tools/verif_scenes.py)
+            import pickle
+            with open(ENV["VC_SCENES_CACHE"], "wb") as f_:
+                pickle.dump({"routes": m4_routes, "marcheurs": marcheurs_v, "posees": posees, "musique": musique, "corps": ctx["corps"], "metiers": poses_metiers}, f_)
+        plan_s = scenes.planifie(ctx)
+        for m in plan_s["nouveaux"]:
+            q = dict(par_nom[(m["personnage"], m["variante"])])
+            a = spawn_bp(cls_f, ue_vec(m["x"], m["y"], m["z"]), unreal.Rotator(0, 0, ue_cap(m["cap"])), m["acteur"], "Foule/Scenes")
+            habille(a, q, anim_vie(m["sexe"], m["clip"], scenes.repli(m["clip"], m["sexe"], clips)), rng_v, m["sexe"])
+            etiquette_dialogue(a, q, graine(q, m["activite"], m["x"], m["y"]), m["activite"])
+            acteurs_v[m["acteur"]] = a
+        for lab, tags in plan_s["etiquettes"].items():
+            a = acteurs_v.get(lab)
+            if a is not None:
+                a.set_editor_property("tags", list(a.get_editor_property("tags")) + [unreal.Name(t_) for t_ in tags])
+        scenes_posees = plan_s["scenes"]
+        compte["scenes"] = plan_s["bilan"]
+        log("scènes :", plan_s["bilan"])
+        if os.environ.get("VC_HORS_UNREAL") != "1":
+            scenes.ecrit(plan_s, PROJET / "Data" / "scenes_vie.json")
     # (M4) garde finale : chaque marcheur posé (sur sa ligne) et chaque figurant, contre tous les objets solides
     restants = []
     for lab, route_, cote_ in m4_routes:
@@ -2832,6 +3085,8 @@ def etape_placer():
             restants.append({"acteur": lab, "x": round(x_, 2), "y": round(y_, 2), "distance_m": round(d_, 2), **{k: v for k, v in ob_.decrit().items() if k not in ("x", "y")}})
     for m in poses_metiers:                              # (M7) métiers : corps, plateau, diable, chariot, balai le long de leurs trajets
         restants += metiers.controle(obs, m)
+    if scenes_posees:
+        restants += scenes.controle(ctx, plan_s)
     m4["metiers_controles"] = len(poses_metiers)
     m4["restants"] = len(restants)
     globals()["_M4_DERNIER"] = (obs, m4_routes, restants)        # (pour l'examen hors Unreal)
@@ -2869,6 +3124,7 @@ def etape_placer():
     (EXPORT_INST.parent / "captures" / "foule_releve_zones.json").write_text(json.dumps(releve, ensure_ascii=False, indent=1), encoding="utf-8")
     log("relevé des zones interdites :", releve)
     (EXPORT_INST.parent / "foule_temoins.json").write_text(json.dumps(temoins, ensure_ascii=False, indent=1), encoding="utf-8")
+    (EXPORT_INST.parent / "foule_tetes.json").write_text(json.dumps(TETES_POSEES, ensure_ascii=False), encoding="utf-8")
     log("niveau enregistré ;", compte, "; témoins :", len(temoins))
     return compte
 

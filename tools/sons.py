@@ -54,7 +54,29 @@ CATALOGUE = {
     "pas_bitume": ("pas", "P2", 8, False), "pas_mouille": ("pas", "P2", 8, False), "carnet": ("source", "P2", 4, False),
     "pluie_legere": ("meteo", "P2", 1, True), "pluie_forte": ("meteo", "P2", 1, True), "pluie_galerie": ("meteo", "P2", 3, True),
     "tonnerre": ("meteo", "P2", 6, False), "vent": ("meteo", "P3", 2, True), "rafale": ("meteo", "P3", 4, False),
+    "fond_feuillage": ("fond", "P2", 1, True), "mouette": ("source", "P2", 3, False), "voiture_moteur": ("source", "P1", 1, True),
+    "voiture_roulement": ("source", "P1", 1, True), "terrasse": ("source", "P1", 2, True), "discussion_groupe": ("source", "P1", 4, True),
+    "applaudissements": ("source", "P2", 2, False), "ventilateur": ("source", "P3", 1, True),
+    "fanfare_trompette": ("source", "P1", 2, True), "fanfare_trombone": ("source", "P1", 2, True), "fanfare_saxophone": ("source", "P1", 2, True),
+    "fanfare_souba": ("source", "P1", 2, True), "fanfare_caisse": ("source", "P1", 2, True), "fanfare_grosse_caisse": ("source", "P1", 2, True),
+    "solo_trompette": ("source", "P1", 2, True), "solo_saxophone": ("source", "P1", 2, True), "solo_guitare": ("source", "P1", 2, True),
 }
+# volume en jeu de chaque son (les WAV ont déjà des niveaux cohérents, tools/synthese_sons.py) ; absent : 1
+VOLUMES = {"fond_place_jour": .8, "fond_place_nuit": .8, "fond_insectes_jour": .65, "fond_insectes_nuit": .7, "fond_feuillage": .6, "fond_nef": 1., "fond_rues": .6,
+           "fond_berge": .75, "fond_bourbon_nuit": .85, "cloches_quart": .8, "cloches_heure": 1., "cloches_angelus": .85, "fontaine": .85,
+           "pigeons_roucoulement": .6, "pigeons_envol": .8, "mouette": .55, "caleche_pas": 1., "caleche_roues": .8, "voiture_moteur": .7, "voiture_roulement": .7,
+           "circulation_lointaine": .5, "sirene_lointaine": .35, "climatiseur": .5, "climatiseur_goutte": .5, "neon": .4, "drapeau_vent": .5, "terrasse": .65,
+           "discussion_groupe": .55, "applaudissements": .6, "ventilateur": .5, "natchez_orgue": .7, "corne_bateau": .8, "carnet": .7,
+           "pas_brique": .8, "pas_dalle": .8, "pas_marbre": .85, "pas_gravillon": .8, "pas_bois": .8, "pas_herbe": .8, "pas_bitume": .75, "pas_mouille": .8}
+# sons portés par les acteurs de la foule, trouvés en jeu par le greffon VCSons (musiciens : d'après le clip joué, « A_M_joue_trompette » -> joue_trompette) ;
+# les chanteurs restent muets : une voix de synthèse sonnait faux
+ACTEURS = {"musiciens": {"joue_trompette": {"solo": "solo_trompette", "fanfare": "fanfare_trompette"}, "joue_cuivre": {"solo": "solo_trompette", "fanfare": "fanfare_trompette"},
+                         "joue_saxophone": {"solo": "solo_saxophone", "fanfare": "fanfare_saxophone"}, "joue_guitare": {"solo": "solo_guitare", "fanfare": "solo_guitare"},
+                         "joue_trombone": {"fanfare": "fanfare_trombone"}, "joue_souba": {"fanfare": "fanfare_souba"}, "joue_tambour": {"fanfare": "fanfare_caisse"},
+                         "joue_grosse_caisse": {"fanfare": "fanfare_grosse_caisse"}},
+           "tempo_noire_s": 11.6666667 / 24, "boucle_temps": 96,
+           "vehicules": ["caleche_pas", "caleche_roues", "voiture_moteur", "voiture_roulement"],
+           "figurants": {"vc_activite=table": "terrasse", "vc_activite=discussion": "discussion_groupe"}}
 # fichiers déjà téléchargés : id -> motifs sous assets/sons/ (docs/SONS.md, assets/CREDITS.md)
 FICHIERS = {"pas_bois": ["pas_tinyworlds/wood*.ogg"], "pas_dalle": ["pas_tinyworlds/stone*.ogg"], "pas_gravillon": ["pas_tinyworlds/gravel*.ogg"],
             "pas_herbe": ["pas_tinyworlds/leaves*.ogg"], "pas_mouille": ["pas_tinyworlds/mud*.ogg"]}
@@ -96,6 +118,8 @@ def depuis_plan(city, vie):
         for son, h in (("fond_place_jour", [8.5, 19.5]), ("fond_place_nuit", [19.5, 1.5])):
             fonds.append({"id": son, "son": son, "forme": "cercle", "centre": z["centre"], "rayon": z["rayon"], "fondu": 18., "heures": h,
                           "volume": 1., "profil": "standard"})
+        fonds.append({"id": "feuillage_place", "son": "fond_feuillage", "forme": "cercle", "centre": z["centre"], "rayon": z["rayon"], "fondu": 25., "heures": [0., 24.],
+                      "volume": .8, "note": "chênes et palmiers du square"})
         acoustique.append({"id": "place_jackson", "type": "place", "forme": "cercle", "centre": z["centre"], "rayon": z["rayon"]})
     xs, ys = city["bounds"][0::2], city["bounds"][1::2]
     tout = {"forme": "partout", "exterieur": True}
@@ -114,7 +138,7 @@ def depuis_plan(city, vie):
         acoustique.append({"id": rid, "type": "rue_etroite", "forme": "bande", "points": [[r2(x), r2(y)] for x, y in cl["pts"]], "demi_largeur": r2(st["width"] / 2), "rue": cl["street"]})
         if cl["street"] == "Bourbon St":
             fonds.append({"id": "bourbon_" + rid, "son": "fond_bourbon_nuit", "forme": "bande", "points": [[r2(x), r2(y)] for x, y in cl["pts"]],
-                          "demi_largeur": r2(st["width"] / 2 + 2), "fondu": 10., "heures": [20., 2.], "volume": 1., "profil": "nocturne", "jours": ["vendredi"]})
+                          "demi_largeur": r2(st["width"] / 2 + 2), "fondu": 10., "heures": [18.5, 2.5], "volume": 1., "profil": "nocturne"})
     jb = vie.get("berge")
     if jb:
         x0, x1 = jb["zone"]
@@ -125,6 +149,9 @@ def depuis_plan(city, vie):
         yf = jb["ys"] - jb["D"]["wharf"] - 60.             # le chenal, au-delà du quai
         sources.append({"id": "natchez", "son": "natchez_orgue", "x": r2(jb["xc"] - 150), "y": r2(yf), "z": 6., "portee": 900., "heures": [11., 11.5],
                         "declenchement": {"type": "horaire", "a": [11.0, 14.5]}, "note": "orgue à vapeur, une fois vers 11 h, une fois l'après-midi"})
+        for k in range(6):
+            sources.append({"id": f"mouette_{k}", "son": "mouette", "x": r2(x0 + (x1 - x0) * (k + .5) / 6), "y": r2(jb["ys"] - jb["D"]["wharf"] * rng.uniform(.3, 1.1)),
+                            "z": r2(rng.uniform(5, 14)), "portee": 120., "heures": [6.5, 19.5], "declenchement": {"type": "hasard", "intervalle_s": [8, 45]}})
         for k in range(3):
             sources.append({"id": f"bateau_{k}", "son": "corne_bateau", "x": r2(jb["xc"] + rng.uniform(-500, 500)), "y": r2(yf - rng.uniform(0, 200)), "z": 5.,
                             "portee": 1500., "declenchement": {"type": "hasard", "intervalle_s": [240, 900]}})
@@ -144,6 +171,12 @@ def depuis_plan(city, vie):
         attaches.append({"son": "porte_bois", "objet": "portail de la cathédrale", "x": r2(ex), "y": r2(ey), "z": 1.5, "portee": 30.})
         attaches.append({"son": "orgue_cathedrale", "objet": "tribune de l'orgue (nef, au-dessus du portail)", "x": r2(ex), "y": r2(ey + 4), "z": 8.,
                          "portee": 120., "jours": ["dimanche"], "heures": [9.5, 11.], "note": "droits de la musique jouée à régler (docs/SONS.md)"})
+    nap = lm.get("napoleon_house")
+    if nap:
+        F = Frame(nap["origin"], nap["angle"])
+        vx, vy = F.p(0, nap["depth"] / 2)
+        sources.append({"id": "ventilateur_napoleon", "son": "ventilateur", "x": r2(vx), "y": r2(vy), "z": 3.6, "portee": 9., "heures": [0., 24.],
+                        "note": "ventilateurs de plafond de la salle"})
     sq = lm.get("jackson_square")
     if sq:
         F = Frame(sq["origin"], sq["angle"])
@@ -237,6 +270,13 @@ def fichiers_presents():
         f = sorted(p.relative_to(base).as_posix() for m in motifs for p in base.glob(m)) if base.is_dir() else []
         if f:
             out[son] = f
+    # sons fabriqués (tools/synthese_sons.py) : ils passent devant les fichiers téléchargés, seuls importés dans Unreal
+    idx = base / "synthese" / "index.json"
+    if idx.exists():
+        for son, f in json.loads(idx.read_text(encoding="utf-8")).items():
+            ok = [x for x in f if (base / x).exists()]
+            if ok:
+                out[son] = ok + out.get(son, [])
     return out
 
 
@@ -249,11 +289,11 @@ def build(city, vie, pts=None):
     for son, (genre, prio, nvar, boucle) in CATALOGUE.items():
         f = pres.get(son, [])
         cat[son] = {"genre": genre, "priorite": prio, "variantes_voulues": nvar, "boucle": boucle, "fichiers": f,
-                    "etat": "absent" if not f else "complet" if len(f) >= nvar else f"partiel ({len(f)}/{nvar})"}
+                    "volume": VOLUMES.get(son, 1.), "etat": "absent" if not f else "complet" if len(f) >= nvar else f"partiel ({len(f)}/{nvar})"}
     return {"format": FORMAT, "ville": city["name"], "graine": city["seed"], "scene": bool(pts),
             "unites": {"longueur": "m", "axes": "repère de city.json (x est du plan, y haut du plan, z haut)", "unreal": "X = 100 x, Y = -100 y, Z = 100 z",
                        "heures": "[début, fin] en heures décimales ; la fin peut passer minuit", "portee": "distance où le son s'éteint (m)"},
-            "catalogue": cat, "fonds": fonds, "sources": sources, "groupes": groupes, "attaches": attaches,
+            "catalogue": cat, "acteurs": ACTEURS, "fonds": fonds, "sources": sources, "groupes": groupes, "attaches": attaches,
             "sols": {"materiaux": SOLS, "par_defaut": "pas_brique", "pluie": "pas_mouille",
                      "note": "matériau sous les pieds de Camille (nom Blender, ou préfixe d'un matériau de l'intérieur) -> jeu de pas"},
             "acoustique": {"types": ACOUSTIQUE, "zones": acoustique},
@@ -314,6 +354,13 @@ def main(d, blend=None):
         import vie as vie_blender                      # blender/vie.py : ne charge que les nuages de points
         pts = {k: a.tolist() for k, a in vie_blender.lire_points(blend.resolve()).items()}
     s = build(city, vie, pts)
+    ancien = d / "sons.json"
+    if pts is None and ancien.exists():                       # plan seul : on garde ce que la scène avait apporté (climatiseurs, pigeons, mules...)
+        a = json.loads(ancien.read_text(encoding="utf-8"))
+        if a.get("scene") and a.get("graine") == city["seed"] and a.get("ville") == city["name"]:
+            s["groupes"] = a["groupes"]
+            s["sources"] += [e for e in a["sources"] if e["son"] in ("pigeons_roucoulement", "mule_ebrouement")]
+            s["scene"] = True
     errs = check(s, city)
     (d / "sons.json").write_text(json.dumps(s, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[sons] {resume(s)} ; {(d / 'sons.json').stat().st_size // 1024} Ko ; {'aucun défaut' if not errs else str(len(errs)) + ' défauts'}")

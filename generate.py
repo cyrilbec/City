@@ -60,7 +60,7 @@ PROCESSUS_EXPORT = 3          # processus Blender en parallèle pour un export c
 #    qu'elle tournait reste vu comme changé.
 TEXTES = {".py", ".json", ".txt", ".csv", ".md", ".glsl", ".osl"}
 # scripts de blender/ qui ne fabriquent pas la ville : les changer ne reconstruit pas ville.blend
-HORS_VILLE = {"export_unreal.py", "robe_camille.py", "robe2_camille.py"}
+HORS_VILLE = {"export_unreal.py", "robe_camille.py", "robe2_camille.py", "passants.py", "tetes_mh.py", "visage_mh.py", "animaux.py", "animaux_robes.py"}
 IMAGES = {".png", ".jpg", ".jpeg", ".exr", ".tif", ".tiff", ".tga", ".hdr", ".webp"}
 
 

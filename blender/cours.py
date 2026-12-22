@@ -16,6 +16,7 @@ import random
 
 import numpy as np
 
+import autos
 import napoleon
 
 STEP = 1.                     # côté d'une case (m)
@@ -319,7 +320,7 @@ def plant(inst, z, plants, cars=()):
     for name, x, y, rot, s in plants:
         inst.add(name, (x, y, z), rot, s)
     for name, x, y, rot, col in cars:
-        inst.add(name, (x, y, 0.), rot, 1., col)
+        inst.add(autos.variante(name, x, y), (x, y, 0.), rot, 1., col)
 
 
 def modules_for(used):

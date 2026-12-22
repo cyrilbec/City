@@ -418,6 +418,10 @@ BUILD = {"etal_fleurs": flower_stand, "seaux_fleurs": flower_buckets, "etal_frui
 def modules_for(used):
     out = {k: f() for k, f in BUILD.items() if k in used}
     from modules import shop_window
+    import objets_vie
+    import ouvertures
+    out.update(objets_vie.modules_for(used))
+    out.update(ouvertures.modules_for(used))
     for k in used:
         if k.startswith(("arch_shop", "shop_")):
             out[k] = shop_window(k)

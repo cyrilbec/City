@@ -214,7 +214,8 @@ void UVCFouleSousSysteme::AvanceGroupe(FGroupe& G, double Dt)
 	const bool bZone = Ch->GetScaleAtDistanceAlongSpline((float)D).X > 0.5;
 	const double Att = bZone ? Lit(PAttente, A0, 0.0) + Dt : 0.0;
 	const bool bLibre = !bBloque && (!bZone || Att > Lit(PTempsArret, A0, 4.0));
-	if (bLibre) D = FMath::Fmod(D + Lit(PVitesse, A0, 0.0) * Dt, L);
+	G.AllureK = bLibre ? Allure(G) : 1.0;
+	if (bLibre) D = FMath::Fmod(D + Lit(PVitesse, A0, 0.0) * G.AllureK * Dt, L);
 	const float Anime = PasAnimation(G.Axe);
 	for (FMembre& M : G.Membres)
 	{
@@ -232,7 +233,7 @@ void UVCFouleSousSysteme::AvanceGroupe(FGroupe& G, double Dt)
 			}
 			PEnMarche->SetPropertyValue_InContainer(A, bLibre);
 		}
-		if (M.Mesh) M.Mesh->SetPlayRate(bLibre ? (float)Lit(PCadence, A, 1.0) : 1.f);
+		if (M.Mesh) M.Mesh->SetPlayRate(bLibre ? (float)(Lit(PCadence, A, 1.0) * G.AllureK) : 1.f);
 		Intervalle(M.Mesh, Anime);
 		RegleCollision(M.Capsule.Get(), M.bCollision, M.Pos, M.Collision);
 	}

@@ -37,6 +37,104 @@
   "slot": "asphalt",
   "source": "ue_v2"
  },
+ "auto_crownvic_Material": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_crownvic_Material.MI_auto_crownvic_Material",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_crownvic_Material",
+  "source": "ue_v2"
+ },
+ "auto_mustang65_surfaceShader10SG": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_mustang65_surfaceShader10SG.MI_auto_mustang65_surfaceShader10SG",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_mustang65_surfaceShader10SG",
+  "source": "ue_v2"
+ },
+ "auto_mustang65_surfaceShader9SG": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_mustang65_surfaceShader9SG.MI_auto_mustang65_surfaceShader9SG",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_mustang65_surfaceShader9SG",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_2___Default": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_2___Default.MI_auto_ram3500_2___Default",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_2___Default",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_6___Default": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_6___Default.MI_auto_ram3500_6___Default",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_6___Default",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_7490932d_dds01": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_7490932d_dds01.MI_auto_ram3500_7490932d_dds01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_7490932d_dds01",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_9___Default": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_9___Default.MI_auto_ram3500_9___Default",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_9___Default",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_e3964ed5_dds01": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_e3964ed5_dds01.MI_auto_ram3500_e3964ed5_dds01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_e3964ed5_dds01",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_tire01": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_tire01.MI_auto_ram3500_tire01",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_tire01",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_tire010": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_tire010.MI_auto_ram3500_tire010",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_tire010",
+  "source": "ue_v2"
+ },
+ "auto_ram3500_tire011": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_ram3500_tire011.MI_auto_ram3500_tire011",
+  "indices": [],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_ram3500_tire011",
+  "source": "ue_v2"
+ },
+ "auto_xt6_Index_0_1": {
+  "asset": "/Game/Ville/Materiaux/MI_auto_xt6_Index_0_1.MI_auto_xt6_Index_0_1",
+  "indices": [
+   "uvmap"
+  ],
+  "lit": [],
+  "maitre": "M_Surface",
+  "slot": "auto_xt6_Index_0_1",
+  "source": "ue_v2"
+ },
  "banana": {
   "asset": "/Game/Ville/Materiaux/MI_banana.MI_banana",
   "indices": [
@@ -194,7 +292,7 @@
    "rnd",
    "tint"
   ],
-  "maitre": "M_Surface",
+  "maitre": "M_Carrosserie",
   "slot": "carbody",
   "source": "ue_v2"
  },

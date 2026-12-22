@@ -154,11 +154,17 @@ def door(w, h):
 
 def shop_window(key):
     """Module de vitrine demandé par son nom : arch_shop5, shop_6..."""
-    k = int(key.replace("arch_shop", "").replace("shop_", ""))
-    return arch_shop(k) if key.startswith("arch") else shop(2., 2.95, k)
+    arche, nom = key.startswith("arch"), key.replace("arch_shop", "").replace("shop_", "")
+    v = "abc".index(nom[-1]) if nom[-1] in "abc" else 0             # shop_5b, shop_5c : même genre, autre étalage, vitre lettrée
+    k = int(nom.rstrip("abc"))
+    b = arch_shop(k, v=v) if arche else shop(2., 2.95, k, v)
+    if v:
+        import ouvertures
+        ouvertures.vitre_lettree(b, 2.1 if arche else 2., .72 if arche else .55, 2.2 if arche else 2.3, k, v)
+    return b
 
 
-def shop(w, h, kind=4):
+def shop(w, h, kind=4, v=0):
     """Devanture droite : soubassement à panneaux, montants, étalage derrière la vitre."""
     b = MeshBuf()
     x0, x1, z0 = -w / 2, w / 2, .55
@@ -166,7 +172,7 @@ def shop(w, h, kind=4):
     b.box(ID, x0 - .18, x1 + .18, -.17, 0, h + .42, h + .52, "trim")
     frame(b, x0, x1, 0, h, R - .12, R + .02, .08, "paint")
     b.wall(ID, x0, x1, z0, h, "shopglass", (1, 1, 1), R - .01)
-    interior(b, x0, x1, h, 1.3, z0, random.Random(50 + kind), kind)
+    interior(b, x0, x1, h, 1.3, z0, random.Random(50 + kind + 100 * v), kind)
     b.box(ID, x0, x1, R - .08, R, .02, z0, "paint")
     for k in range(3):
         a = x0 + .12 + (w - .24) * k / 3
@@ -510,21 +516,29 @@ def grass(seed):
     return b
 
 
-def hedge(seed, leaves=4200, size=1.):
+def hedge(seed, leaves=9000, size=1.):
+    """Buis taillé, 1 m de long : rameaux sombres au cœur, trois épaisseurs de feuilles, arêtes arrondies par la repousse, jeunes pousses qui dépassent."""
     rng, b = random.Random(seed), MeshBuf()
-    b.box(ID, -.5, .5, -.24, .24, 0, .58, "leaf")
-    for _ in range(leaves):
-        x, y, z = rng.uniform(-.5, .5), rng.uniform(-.28, .28), rng.uniform(0, .64)
-        side = rng.random()
-        if side < .12:
-            x = rng.choice((-.52, .52)) + rng.gauss(0, .02)
-        elif side < .52:
-            y = rng.choice((-.27, .27)) + rng.gauss(0, .02)
-        else:
-            z = .61 + rng.gauss(0, .025)
-        a, s, t = rng.uniform(0, TAU), size * rng.uniform(.018, .032), rng.uniform(-.8, .8)
-        c, n = s * math.cos(a), s * math.sin(a)
-        b.face([(x - c, y - n, z - s * t), (x + n * .5, y - c * .5, z), (x + c, y + n, z + s * t), (x - n * .5, y + c * .5, z)], "leaf")
+    b.box(ID, -.44, .44, -.09, .09, .04, .44, "bark", shade("#4a3524", .3))
+    ph = [rng.uniform(0, TAU) for _ in range(4)]
+    for i in range(leaves):
+        e = 1 - abs(rng.gauss(0, .13)) if i % 3 else rng.uniform(.72, .9)          # profondeur : 1 = surface de taille
+        x, a = rng.uniform(-.5, .5), rng.uniform(-.12, math.pi + .12)
+        # section en rectangle arrondi (superellipse), un peu bombée et irrégulière
+        ca, sa = math.cos(a), math.sin(a)
+        r = (abs(ca) ** 5 + abs(sa) ** 5) ** -.2
+        bosse = 1 + .035 * math.sin(TAU * x + ph[0]) + .03 * math.sin(TAU * 2 * x + 3 * a + ph[1]) + .025 * math.sin(5 * a + ph[2])
+        y, z = .27 * r * ca * e * bosse, .1 + .5 * r * sa * e * bosse
+        if ca * ca > .5 and rng.random() < .5:
+            z = rng.uniform(.01, .5)                                               # flancs garnis jusqu'au sol
+        if i % 11 == 0:                                                            # bouts : la haie s'arrête parfois sur une allée
+            x, y, z = rng.choice((-1, 1)) * rng.uniform(.44, .52), rng.uniform(-.25, .25), rng.uniform(.02, .58)
+        if i % 60 == 0:
+            z += rng.uniform(.02, .07) * (sa > .7)                                 # pousses de l'année
+        z = max(z, .012)
+        g, s, t = rng.uniform(0, TAU), size * rng.uniform(.013, .026), rng.uniform(-.9, .9)
+        c, n, p = s * math.cos(g), s * math.sin(g), s * rng.uniform(-.25, .25)
+        b.face([(x - c, y - n, z - s * t), (x + n * .5, y - c * .5, z + p), (x + c, y + n, z + s * t), (x - n * .5, y + c * .5, z - p)], "leaf")
     return b
 
 
@@ -652,7 +666,13 @@ def fan_leaf(b, q, rng, r, n, mat):
 def palm_clump(seed, lod=False):
     """Palmiers nains en bouquet : plusieurs stipes courbes et hirsutes partant d'une même souche."""
     rng, b = random.Random(seed), MeshBuf()
-    b.frustum(ID, 0, 0, .75, .35, -.05, .38, 14, "husk", smooth=True)
+    rs = random.Random(seed + 70)                                 # souche basse et brune, gaines sèches couchées autour
+    b.frustum(ID, 0, 0, .62, .3, -.05, .2, 14, "bark", shade("#4a3524", .5), smooth=True)
+    for _ in range(0 if lod else 700):
+        g, r, l = rs.uniform(0, TAU), .75 * math.sqrt(rs.random()), rs.uniform(.08, .26)
+        c, d, z, e = math.cos(g), math.sin(g), .02 + .2 * max(0, 1 - r / .62), rs.uniform(-.7, .7)
+        b.face([(r * c - .016 * d, r * d + .016 * c, z), (r * c + .016 * d, r * d - .016 * c, z),
+                ((r + l) * c - e * l * d, (r + l) * d + e * l * c, max(.015, z + rs.uniform(-.06, .1)))], "husk")
     n = 8
     for i in range(n):
         a = TAU * i / n + rng.uniform(-.25, .25)
@@ -922,7 +942,7 @@ def painting(b, F, w, h, rng, mat="clothc"):
            (rng.random(), iw / ih, 0.), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
-def arch_shop(kind, w=2.1, h=3.25):
+def arch_shop(kind, w=2.1, h=3.25, v=0):
     """Vitrine cintrée crème sur soubassement à panneaux."""
     b = MeshBuf()
     zs = arched(b, w, h, "trim")
@@ -938,7 +958,7 @@ def arch_shop(kind, w=2.1, h=3.25):
     for z in (zb + (zs - zb) * .5,):
         b.box(ID, -w / 2, w / 2, R - .05, R - .02, z - .014, z + .014, "trim")
     b.wall(ID, -w / 2, w / 2, zb, zs, "shopglass", (1, 1, 1), R - .02)
-    interior(b, -w / 2, w / 2, h, 1.3, zb, random.Random(20 + kind), kind)
+    interior(b, -w / 2, w / 2, h, 1.3, zb, random.Random(20 + kind + 100 * v), kind)
     return b
 
 
@@ -1168,7 +1188,7 @@ def light():
             "grass0": MeshBuf(), "grass1": MeshBuf(),
             "palm0": palm(1, 4.2, True), "palm1": palm(2, 6.5, True),
             "palmclump0": palm_clump(5, True), "palmclump1": palm_clump(9, True), "banana0": banana(1, True), "banana1": banana(2, True), "banana2": banana(3, True),
-            "hedge": hedge(1, 420, 2.4), "basket0": basket(1, 22, 6, 1.9), "basket1": basket(2, 22, 6, 1.9), "railpot0": fern(5, True, 6), "railpot1": fern(6, True, 6), "garland": garland_l, "fern0": fern(1, False, 13), "fern1": fern(2, False, 13), "plant": fern(3, True, 13)}
+            **{q: hedge(k, 420, 3.2) for k, q in enumerate(("hedge", "hedge1", "hedge2"), 1)}, "basket0": basket(1, 22, 6, 1.9), "basket1": basket(2, 22, 6, 1.9), "railpot0": fern(5, True, 6), "railpot1": fern(6, True, 6), "garland": garland_l, "fern0": fern(1, False, 13), "fern1": fern(2, False, 13), "plant": fern(3, True, 13)}
 
 
 def simple():
@@ -1179,7 +1199,7 @@ def simple():
         "gas_lamp": gas_lamp(), "sign": sign(), "flag": flag(),
         "fern0": fern(1, False), "fern1": fern(2, False), "plant": fern(3, True),
         "tree0": tree(11, 10, 1.25, 120000), "tree1": tree(12, 9, 1.4, 110000), "tree2": tree(15, 11.5, 1.15, 135000),
-        "palm0": palm(1, 4.2), "palm1": palm(2, 6.5), "grass0": grass(1), "grass1": grass(2), "hedge": hedge(1),
+        "palm0": palm(1, 4.2), "palm1": palm(2, 6.5), "grass0": grass(1), "grass1": grass(2), "hedge": hedge(1), "hedge1": hedge(2), "hedge2": hedge(3),
         "gate_post": gate_post(), "gate_leaf": gate_leaf(), "banana0": banana(1), "banana1": banana(2), "banana2": banana(3),
         **{k: printed_flag(p, i) for i, (k, p) in enumerate(FLAGS.items())}, "arch_door": arch_door(), "basket0": basket(1), "basket1": basket(2),
         "railpot0": railpot(1), "railpot1": railpot(2), "pennant": pennant(), "garland": garland(), "joist": joist(),

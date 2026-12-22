@@ -11,6 +11,8 @@ blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> 
   passants.json                                       squelettes, clips (durée, vitesse de marche...), personnages, variations de tenue et de teint
   --coiffes : ne réécrit que les FBX des personnages dont la variante porte une coiffe (casquette, paille, feutre), sans toucher aux clips ni à
               passants.json (après un changement de `people.HAT_DROP` ou de `people.hat`)
+  --tetes : ne réécrit que les FBX des personnages (tous, ou ceux de --perso) et leur ligne de passants.json : à faire quand les têtes
+              MetaHuman (`blender/tetes_mh.py`) changent ; plusieurs processus peuvent se partager les personnages par --perso
   --ajouter : n'exporte que les clips absents de passants.json (ou ceux de --clips), sans toucher aux personnages, et les ajoute
               au manifeste existant (gestes de conversation de `people/gestes/`, chantier M8) ; foule.py n'importera que ceux-là
   verification.json                                   avec --verifier : réimport de chaque fichier dans Blender (os, clips, points)
@@ -35,7 +37,7 @@ import people  # noqa: E402
 
 def options():
     a = sys.argv[sys.argv.index("--") + 1:]
-    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False, "ajouter": False}
+    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False, "ajouter": False, "tetes": False}
     i = 1
     while i < len(a):
         t = a[i]
@@ -52,6 +54,8 @@ def options():
             o["coiffes"] = True
         elif t == "--ajouter":
             o["ajouter"] = True
+        elif t == "--tetes":
+            o["tetes"] = True
         elif t == "--verifier":
             o["verifier"] = True
         i += 1
@@ -123,7 +127,7 @@ def export_people(who, out, count, log, seulement=None):
         v["rig"].name = "Armature"
         fbx(f, [v["rig"], v["mesh"]])
         res.append({"fichier": str(f.relative_to(out)).replace("\\", "/"), "variante": q, "sexe": people.sex(who), "personnage": who, "metier": not (who in people.names()), "echelle": round(v["echelle"], 4),
-                    "teint": [round(x, 3) for x in v["teint"]], "accessoires": v["accessoires"], "triangles": v["triangles"], "source": key})
+                    "teint": [round(x, 3) for x in v["teint"]], "accessoires": v["accessoires"], "triangles": v["triangles"], "source": key, **({"mh": v["mh"]} if v["mh"] else {})})
         log(f"{f.name} : {v['triangles']} triangles, échelle {v['echelle']:.3f}, accessoires {v['accessoires']}")
         clear()
     return res
@@ -182,6 +186,30 @@ def main():
     who_all = o["perso"] or people.names(tous=True)
     if o["ajouter"]:
         ajouter(o, out, who_all, log)
+        return
+    if o["tetes"]:                                    # personnages seuls (têtes MetaHuman), part par part : passants.json n'est touché que pour eux
+        import os
+        import time
+        neufs = []
+        for who in who_all:
+            neufs += export_people(who, out, o["variantes"], log)
+        verrou = out / "passants.verrou"
+        while True:                                   # plusieurs processus se partagent les personnages
+            try:
+                os.close(os.open(verrou, os.O_CREAT | os.O_EXCL))
+                break
+            except FileExistsError:
+                time.sleep(.2)
+        try:
+            f = out / "passants.json"
+            m = json.loads(f.read_text(encoding="utf-8"))
+            cle = lambda p: (p["personnage"], p["variante"])
+            d = {cle(p): p for p in neufs}
+            m["personnages"] = [d.pop(cle(p), p) for p in m["personnages"]] + list(d.values())
+            f.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+        finally:
+            verrou.unlink()
+        log(f"{len(neufs)} personnages réécrits")
         return
     if o["coiffes"]:
         coiffe = lambda acc: any(a in ("casquette", "paille", "feutre") for a in acc)

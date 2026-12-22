@@ -1,6 +1,8 @@
 #include "VCPerfSousSysteme.h"
 
 #include "Dom/JsonObject.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
 #include "DynamicRHI.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -113,6 +115,32 @@ void UVCPerfSousSysteme::Aller()
 		C->GetCharacterMovement()->StopMovementImmediately();
 		C->TeleportTo(Position, FRotator(0.f, Lacet, 0.f), false, true);
 		PC->SetControlRotation(FRotator(float(Nombre(E, TEXT("tangage"), -6.0)), Lacet, 0.f));
+		// portrait : caméra libre exactement à la place demandée (x, y, z, cap, tangage, champ), promeneuse cachée
+		const TArray<TSharedPtr<FJsonValue>>* K = nullptr;
+		if (E->TryGetArrayField(TEXT("camera"), K) && K->Num() >= 6)
+		{
+			const FVector O((*K)[0]->AsNumber(), (*K)[1]->AsNumber(), (*K)[2]->AsNumber());
+			const FRotator T(float((*K)[4]->AsNumber()), float((*K)[3]->AsNumber()), 0.f);
+			ACameraActor* Libre = W->SpawnActor<ACameraActor>(O, T);
+			if (Libre)
+			{
+				Libre->GetCameraComponent()->SetFieldOfView(float((*K)[5]->AsNumber()));
+				Libre->GetCameraComponent()->SetConstraintAspectRatio(false);
+				PC->SetViewTarget(Libre);
+			}
+			C->SetActorHiddenInGame(true);
+			TArray<AActor*> Portes;
+			C->GetAttachedActors(Portes, true, true);
+			for (AActor* X : Portes) { X->SetActorHiddenInGame(true); }
+		}
+		else if (PC->GetViewTarget() != C)
+		{
+			PC->SetViewTarget(C);
+			C->SetActorHiddenInGame(false);
+			TArray<AActor*> Portes;
+			C->GetAttachedActors(Portes, true, true);
+			for (AActor* X : Portes) { X->SetActorHiddenInGame(false); }
+		}
 	}
 	const bool bVoulue = Nombre(E, TEXT("nuit"), 0.0) > 0.5;
 	if (R)

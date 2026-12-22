@@ -15,6 +15,7 @@ import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 import people
+import tetes_mh
 from people import SRC, Body, drop, dress, jpeg, load, skin, zones
 
 FPS = 30
@@ -287,7 +288,71 @@ def plain_materials(ob, folder, outdir, who):
         ob.data.materials[i] = new
 
 
-def zone_colors(me):
+def tissu_faces(mesh, folder):
+    """Part de tissu de chaque face du corps (0 = peau nue, 1 = tissu, 0,5 = à cheval : le matériau tranche au pixel), d'après la ressemblance de la texture avec
+    la peau des mains. Décidé par face et lissé avec les voisines : un tissu brun ou un noir bruité ne passe plus pour de la peau (mouchetures, 22/12)."""
+    me, nf = mesh.data, len(mesh.data.polygons)
+    res = np.full(nf, .5, np.float32)
+    corps = np.array(["body" == people.part_of(m, folder) if m else False for m in me.materials] or [False])
+    mat, start, tot = (np.empty(nf, np.int32) for _ in range(3))
+    for k, t in (("material_index", mat), ("loop_start", start), ("loop_total", tot)):
+        me.polygons.foreach_get(k, t)
+    sel = np.nonzero(corps[mat])[0]
+    if not len(sel):
+        return res
+    uv = np.empty(len(me.loops) * 2, np.float32)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    vi = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", vi)
+    im = people.jpeg(next(folder.glob("*_body_color.tga")), True)
+    w, h = im.size
+    px = np.empty(w * h * 4, np.float32)
+    im.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)[..., :3] ** 2.2
+    os_ = {g.index: g.name for g in mesh.vertex_groups}
+    chef = {}
+    for v in me.vertices:
+        chef[v.index] = os_.get(max(v.groups, key=lambda g: g.weight).group, "") if len(v.groups) else ""
+    rng = np.random.default_rng(3)
+    P = np.empty((len(sel), 14, 3), np.float32)                            # quatorze points par face
+    for i, f in enumerate(sel):
+        q = uv[start[f]:start[f] + tot[f]]
+        b = rng.dirichlet(np.ones(len(q)), 14)
+        p = (b @ q) % 1
+        P[i] = px[np.minimum((p[:, 1] * h).astype(int), h - 1), np.minimum((p[:, 0] * w).astype(int), w - 1)]
+    noms = [chef[int(vi[start[f]])] for f in sel]
+    main = np.array(["Hand" in n or "Finger" in n for n in noms])
+    c = np.maximum(P, .002)
+    ch = np.stack([np.log(c[..., 0] / c[..., 1]), np.log(c[..., 1] / c[..., 2])], -1)
+    lum = c @ np.array((.2126, .7152, .0722), np.float32)
+    ref, rl = np.array((.62, .5)), .2
+    if main.any():
+        m, l = np.median(ch[main].reshape(-1, 2), 0), float(np.median(lum[main]))
+        if m[0] > .2 and m[1] > .08:                                       # mains nues (pas de gants)
+            ref, rl = m, l
+    peau = (np.abs(ch[..., 0] - ref[0]) < .3) & (np.abs(ch[..., 1] - ref[1]) < .34) & (lum > rl * .3) & (lum < rl * 2.6)
+    part = peau.mean(1)
+    tronc = np.array([any(k in n for k in ("Spine", "Pelvis")) for n in noms])
+    part = np.where(tronc, np.clip(part * 1.4 - .4, 0, 1), part)           # le tronc est habillé, sauf décolleté franc
+    ar = {}                                                                # faces voisines : arêtes communes (sommets)
+    for i, f in enumerate(sel):
+        q = vi[start[f]:start[f] + tot[f]]
+        for a, b in zip(q, np.roll(q, -1)):
+            ar.setdefault((min(a, b), max(a, b)), []).append(i)
+    A = np.array([v[:2] for v in ar.values() if len(v) > 1])
+    for _ in range(3):
+        s, n = part * 2., np.full(len(sel), 2.)
+        proche = np.abs(part[A[:, 0]] - part[A[:, 1]]) < .6                # une couture franche (bord de manche) reste franche
+        for x, y in ((0, 1), (1, 0)):
+            np.add.at(s, A[proche, x], part[A[proche, y]])
+            np.add.at(n, A[proche, x], 1.)
+        part = s / n
+    res[sel] = 1 - part
+    return res
+
+
+def zone_colors(me, tissu=None):
     """Attribut de face `zone` -> couleur de coin `zone` (R haut, G bas, B luminosité du tissu), lisible dans Unreal (couleur de sommet)."""
     z = np.empty(len(me.polygons) * 3, np.float32)
     me.attributes["zone"].data.foreach_get("vector", z)
@@ -296,12 +361,14 @@ def zone_colors(me):
     per = np.repeat(z.reshape(-1, 3), lt, axis=0)
     c = np.ones((len(per), 4), np.float32)
     c[:, :3] = per
+    if tissu is not None:
+        c[:, 3] = np.repeat(tissu, lt)
     for k in list(me.color_attributes.keys()):
         me.color_attributes.remove(me.color_attributes[k])
+    me.attributes.remove(me.attributes["zone"])
     a = me.color_attributes.new("zone", "FLOAT_COLOR", "CORNER")
     a.data.foreach_set("color", c.ravel())
     me.color_attributes.active_color = a
-    me.attributes.remove(me.attributes["zone"])
 
 
 ACC_BONE = {"casquette": "Bip01 Head", "paille": "Bip01 Head", "feutre": "Bip01 Head", "lunettes": "Bip01 Head", "dos": "Bip01 Spine2"}
@@ -348,6 +415,31 @@ def variant_keys(who, count=3):
     return ks or [k for k in al if al[k][0] == who and k.endswith("_1")][:1] or [f"export_{who}"]
 
 
+def peau_corps(folder):
+    """Pixels linéaires de la texture du corps d'origine (la peau y est la zone orangée, voir people.skin_level)."""
+    im = people.jpeg(next(folder.glob("*_body_color.tga")), True)
+    w, h = im.size
+    px = np.empty(w * h * 4, np.float32)
+    im.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)[::4, ::4, :3] ** 2.2
+    r, g, b = px[..., 0], px[..., 1], px[..., 2]
+    m = (r > g * 1.25) & (g > b * 1.1) & (r > .04) & (r < g * 3.2)
+    return px[m][:, None] if m.sum() > 200 else np.full((4, 1, 3), people.skin_level(folder.name), np.float32) * np.array((1.5, .9, .65), np.float32)
+
+
+def tete_mh(who, mesh, folder):
+    """Vrai si ce personnage peut recevoir une tête MetaHuman : export présent, et cou dégagé (un voile ou un foulard garde la tête d'origine)."""
+    if not tetes_mh.disponible():
+        return False
+    noms = [people.part_of(m, folder) for m in mesh.data.materials]
+    L = tetes_mh.bords(mesh.data, {i for i, n in enumerate(noms) if n in ("head", "opacity")})
+    z = [mesh.data.vertices[i].co.z for i in L]
+    return bool(z) and max(z) - min(z) < .2
+
+
+COUVERTS = ("Female_Adult_10", "Male_Adult_18", "Male_Adult_21")          # voile, foulard ou chapeau déjà dans le modèle
+
+
 def build_variant(who, key, mode="export", outdir=None):
     """Personne de la pose `key` (people.everything) : silhouette, visage, teint, accessoires, sur un squelette propre.
 
@@ -355,6 +447,8 @@ def build_variant(who, key, mode="export", outdir=None):
     par les propriétés d'objet `tint`, `tint2`). Les coiffes, lunettes et sacs à dos sont des parties du maillage liées à la tête ou à la colonne.
     Renvoie un dictionnaire : rig, mesh, echelle (à appliquer à l'objet), teint, accessoires."""
     _, _mv, _t, acc, _up, _look = people.everything().get(key) or (who, "", 0, (), None, (0, 0))
+    if who in COUVERTS:
+        acc = tuple(a for a in acc if a not in people.HAT_DROP)              # pas de casquette par-dessus un voile
     base = key[:-1] if key.endswith("n") else key
     folder, obs, arm, fine = import_char(who)
     if mode == "apercu":
@@ -368,11 +462,37 @@ def build_variant(who, key, mode="export", outdir=None):
     tone = rng.choice(people.tones_for(who))
     rig = clean_rig(arm, f"Armature_{who}")
     mesh = attach(rig, fine[0], f"{who}_{base}")
-    accs = dress(base, tuple(a for a in acc if a != "sac"), arm, fine, Vector((0, 0, 0)), [Vector((0, 0, .8))] * 2)
+    fiche = None
+    if mode == "export" and tete_mh(who, mesh, folder):                    # vraie tête MetaHuman à la place de la tête d'origine
+        fem = people.sex(who) == "F"
+        r2 = random.Random("mh" + key + who)
+        peau = tetes_mh.clarte(peau_corps(folder))
+        fiche = tetes_mh.choix(who, key, fem, peau, r2)
+        chapeau = next((a for a in acc if a in people.HAT_DROP), None)
+        casque = {people.part_of(m, folder) for m in mesh.data.materials} & {"helmet"}
+        neufs, _pose = tetes_mh.greffe(mesh, rig, folder, fiche["nom"], people.part_of, fiche["autre"], fiche["melange"], None if casque else fiche["cheveux"], fiche["teinte"],
+                                       fiche["iris"], fiche["graine"], fiche["epais"], chapeau and people.HAT_DROP[chapeau] - .012, fem)
+        dos = dress(base, tuple(a for a in acc if a == "dos"), arm, fine, Vector((0, 0, 0)), [Vector((0, 0, .8))] * 2)        # le sac se règle sur le dos
+        acc_tete = tuple(a for a in acc if a not in ("sac", "dos"))
+        for o in fine:                                                     # les accessoires se règlent sur la nouvelle tête
+            o.data = neufs[0].data.copy()          # les groupes de sommets viennent avec le maillage
+            o.matrix_world = Matrix()
+            tete = next((g for g in o.vertex_groups if g.name.endswith("Head")), None)
+            cou = {g.index for g in o.vertex_groups if any(k in g.name for k in ("Neck", "Spine", "Clavicle", "UpperArm"))}
+            if tete:                                                       # lunettes et chapeaux se règlent sur les sommets de la tête : le visage pesé sur ses os en fait partie
+                tete.add([v.index for v in o.data.vertices if sum(g.weight for g in v.groups if g.group in cou) < .1], 1., "REPLACE")
+        bpy.context.view_layer.update()
+        fiche["matieres"] = {m.name: tetes_mh.fiche_matiere(m) for o in neufs for m in o.data.materials}
+        vise = np.array(tetes_mh.peau_mh(fiche["nom"]))
+        vise = vise + (vise - vise @ (.2126, .7152, .0722)) * (.22 / .78)              # M_Passant désature la peau de 22 % : compensé d'avance
+        tone = tuple(round(float(np.clip(a / max(b, .01), .1, 2.5)), 3) for a, b in zip(vise, peau))
+    accs = dress(base, acc_tete if fiche else tuple(a for a in acc if a != "sac"), arm, fine, Vector((0, 0, 0)), [Vector((0, 0, .8))] * 2)
+    if fiche:
+        accs += dos
     drop(obs)
     if mode == "export":
         plain_materials(mesh, folder, outdir / "textures", who)
-        zone_colors(mesh.data)
+        zone_colors(mesh.data, tissu_faces(mesh, folder))
     else:
         mesh.data.attributes.new("teint", "FLOAT_VECTOR", "FACE").data.foreach_set("vector", np.tile(np.array(tone, np.float32), len(mesh.data.polygons)))
     for ob in accs:
@@ -383,6 +503,8 @@ def build_variant(who, key, mode="export", outdir=None):
             ob.data.attributes.new("teint", "FLOAT_VECTOR", "FACE").data.foreach_set("vector", np.tile(np.array((1, 1, 1), np.float32), len(ob.data.polygons)))
         g = ob.vertex_groups.new(name=ACC_BONE[kind])
         g.add(list(range(len(ob.data.vertices))), 1.0, "REPLACE")
+    if fiche:
+        accs += neufs
     if accs:                                          # un seul maillage : le corps, puis les accessoires
         bpy.ops.object.select_all(action="DESELECT")
         for ob in accs + [mesh]:
@@ -391,4 +513,4 @@ def build_variant(who, key, mode="export", outdir=None):
         bpy.ops.object.join()
     me = mesh.data
     me.shade_smooth()
-    return {"rig": rig, "mesh": mesh, "echelle": size, "teint": tone, "accessoires": [a for a in acc if a != "sac"], "triangles": sum(len(p.vertices) - 2 for p in me.polygons)}
+    return {"rig": rig, "mesh": mesh, "echelle": size, "teint": tone, "accessoires": [a for a in acc if a != "sac"], "triangles": sum(len(p.vertices) - 2 for p in me.polygons), "mh": fiche}

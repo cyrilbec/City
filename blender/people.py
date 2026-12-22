@@ -404,27 +404,52 @@ def hat(kind, rng, rx, ry):
                 q = [P(1, a, dz), P(1, a, wav(a) + dz, w), P(1, e, wav(e) + dz, w), P(1, e, dz)]
                 b.face(q if rev else q[::-1], "clothc", col, smooth=True)
             b.face([P(1.03, a, .004), P(1.03, e, .004), P(1.02, e, .034), P(1.02, a, .034)], "clothc", "#1d1a18" if kind == "paille" else "#14110f", smooth=True)
-    else:                                                  # visière
-        m = 12
-        for k in range(m):
-            a, e = -math.pi / 2 - 1. + 2. * k / m, -math.pi / 2 - 1. + 2. * (k + 1) / m
-            l = lambda t: .088 * max(0., math.cos((t + math.pi / 2) * 1.5)) ** .55
-            for dz, rev in ((.004, False), (0., True)):
-                q = [P(.98, a, -.012 + dz), P(.98, a, -.034 + dz, l(a)), P(.98, e, -.034 + dz, l(e)), P(.98, e, -.012 + dz)]
-                b.face(q if rev else q[::-1], "clothc", col, smooth=True)
+    else:                                                  # visière cintrée, à tranche, qui meurt sur le bandeau ; bouton et coutures des six pans
+        m = 18
+        ang = [-1.06 + 2.12 * k / m for k in range(m + 1)]
+        l = lambda t: .076 * max(0., math.cos(t * math.pi / 2.12)) ** .5
+        V = lambda t, u, dz: P(.985, t - math.pi / 2, -.012 - u * min(1., l(t) / .03) * (.007 + .02 * t * t) + dz, l(t) * u)
+        for t, e in zip(ang, ang[1:]):
+            for u, w in ((0., .5), (.5, 1.)):
+                b.face([V(t, u, .0015), V(t, w, .0015), V(e, w, .0015), V(e, u, .0015)][::-1], "clothc", col, smooth=True)
+                b.face([V(t, u, -.0015), V(t, w, -.0015), V(e, w, -.0015), V(e, u, -.0015)], "clothc", col, smooth=True)
+            b.face([V(t, 1., -.0015), V(e, 1., -.0015), V(e, 1., .0015), V(t, 1., .0015)], "clothc", col)
+        for k in range(6):
+            a = TAU * k / 6 + math.pi / 6
+            b.tube([P(f * 1.004, a, z + .0004) for f, z in prof[:-1]], .0009, "clothc", col, n=4)
+        b.tube([(0, 0, .111), (0, 0, .1165)], .0075, "clothc", col, n=10, r1=.004)
     return b
 
 
 def glasses(rng, d):
-    """Lunettes de soleil ; origine entre les deux yeux, d = demi-écart des yeux."""
-    b, n = MeshBuf(), 14
+    """Lunettes de soleil ; origine entre les deux yeux, d = demi-écart des yeux. Monture carrée adoucie ou goutte, verres bombés, galbe du visage."""
+    b, n = MeshBuf(), 28
+    goutte = rng.random() < .4
+    a, h, r = (.0255, .0215, .0011) if goutte else (.0245, .0185, .0021)
+    gal = lambda x: 2.9 * max(0., abs(x) - .012) ** 2                                       # recul vers les tempes
+    pw = lambda v, e: math.copysign(abs(v) ** e, v)
+
+    def pt(s, t, k=1., y=0.):
+        c, z = math.cos(t), math.sin(t)
+        x, z = (a * c * (1. - (.16 * max(0., -z) if goutte else -.05 * z)), h * z) if goutte else (a * pw(c, .62) * (1 + .06 * z), h * pw(z, .7))
+        x = s * (d + .001 + x * k)
+        return (x, gal(x) - .002 + y, -.005 + z * k)
     for s in (-1, 1):
-        q = [(s * d + .027 * math.cos(TAU * k / n), -.012, -.004 + .021 * math.sin(TAU * k / n)) for k in range(n)]
-        b.face(q, "carglass")
-        b.face([(x, y + .002, z) for x, y, z in q[::-1]], "rubber")
-        b.tube(q + [q[0]], .0022, "rubber", n=4)
-        b.tube([(s * (d + .026), -.012, .004), (s * (d + .042), .01, .006), (s * (d + .044), .085, .002)], .002, "rubber", n=4)
-    b.tube([(-d + .025, -.012, .002), (0, -.015, .006), (d - .025, -.012, .002)], .002, "rubber", n=4)
+        an = [s * TAU * q / n for q in range(n)]
+        R = [[pt(s, t, k, y) for t in an] for k, y in ((1., 0.), (.62, -.0016), (.25, -.0026))]
+        for u, v in zip(R, R[1:]):
+            for q in range(n):
+                b.face([u[q - 1], u[q], v[q], v[q - 1]], "carglass", smooth=True)
+        b.face(R[2], "carglass", smooth=True)
+        b.face([(x, y + .0012, z) for x, y, z in R[0][::-1]], "rubber")
+        b.tube(R[0] + [R[0][0]], r, "rubber", n=6)
+        x = s * (d + a)
+        b.tube([(x, gal(x) - .001, .006), (s * (d + a + .009), gal(x) + .008, .006), (s * (d + a + .013), .045, .005), (s * (d + a + .013), .09, .001), (s * (d + a + .011), .105, -.012)],
+               r * .9, "rubber", n=6)
+    x = d - a + .003
+    b.tube([(-x, gal(x) - .002, .003), (0, -.0045, .006), (x, gal(x) - .002, .003)], r, "rubber", n=6)
+    if goutte:
+        b.tube([(-x, gal(x) - .002, .012), (0, -.004, .013), (x, gal(x) - .002, .012)], r, "rubber", n=6)
     return b
 
 

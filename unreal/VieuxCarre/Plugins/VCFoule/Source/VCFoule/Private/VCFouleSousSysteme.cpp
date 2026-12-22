@@ -2,6 +2,9 @@
 #include "VCFouleSousSysteme.h"
 #include "VCRegard.h"
 #include "VCMetiers.h"
+#include "VCScenes.h"
+#include "Engine/GameInstance.h"
+#include "Subsystems/GameInstanceSubsystem.h"
 
 #include "Animation/AnimationAsset.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -181,6 +184,7 @@ void UVCFouleSousSysteme::Recense()
 			NG.bM4 = bM4;
 			NG.Phase = Groupes.Num();
 			NG.Prio = GetTypeHash(Cle);
+			{ bool bN; FVCScenes::Lit(A, NG.Seuil, NG.Profil, bN); }
 			Gi = &ParCle.Add(Cle, Groupes.Add(MoveTemp(NG)));
 		}
 		Groupes[*Gi].Membres.Add(M);
@@ -201,7 +205,9 @@ void UVCFouleSousSysteme::Recense()
 	Musiciens.Reset();
 	Discutants.Reset();
 	MeshFigurants.Reset();
-	TArray<AActor*> DeMetier;
+	Heures.Reset();
+	TArray<AActor*> DeMetier, DeScene;
+	if (!Scenes.IsValid()) Scenes = MakeShared<FVCScenes>();
 	if (!Metiers.IsValid()) Metiers = MakeShared<FVCMetiers>();
 	if (ClasseFigurant)
 	{
@@ -211,6 +217,17 @@ void UVCFouleSousSysteme::Recense()
 			if (USkeletalMeshComponent* Mf = It->FindComponentByClass<USkeletalMeshComponent>()) MeshFigurants.Add(Mf);
 			if (Metiers->EstMetier(*It)) { DeMetier.Add(*It); continue; }      // (M7) ils bougent : VCMetiers les ajoute aux entités sondées
 			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=musicien"))) || (*It)->Tags.Contains(FName(TEXT("vc_profil=musicien")))) Musiciens.Add(*It);
+			if (FVCScenes::Etiquette(*It, TEXT("vc_musique=")) >= 0) DeScene.Add(*It);
+			if (Scenes->EstScene(*It)) { DeScene.Add(*It); continue; }       // VCScenes les ajoute aux entités sondées
+			{
+				FHeure He;
+				bool bN;
+				FVCScenes::Lit(*It, He.Seuil, He.Profil, bN);
+				He.Acteur = *It;
+				He.Pos = V2((*It)->GetActorLocation());
+				if (He.Seuil >= 0.f) Heures.Add(He);
+				if ((*It)->IsHidden()) continue;                                   // absent à cette heure
+			}
 			if ((*It)->Tags.Contains(FName(TEXT("vc_activite=discussion")))) Discutants.Add(*It);
 			// assis (capsule sans collision, foule.py) : sur un siège que les trajets contournent déjà (obstacles.py) ; on ne le compte pas
 			bool bAssis = false;
@@ -227,6 +244,8 @@ void UVCFouleSousSysteme::Recense()
 		}
 	}
 	Metiers->Recense(W, DeMetier);
+	Scenes->Recense(W, DeScene);
+	for (FGroupe& G : Groupes) for (FMembre& M : G.Membres) Scenes->Tient(M.Acteur.Get(), M.Mesh);
 	TMap<const AActor*, FVoiture> AnciennesV;
 	for (const FVoiture& V : Voitures) if (V.Acteur.IsValid()) AnciennesV.Add(V.Acteur.Get(), V);
 	Voitures.Reset();
@@ -256,7 +275,7 @@ void UVCFouleSousSysteme::Recense()
 				}
 				if (C->GetFName() == TEXT("Mule"))
 				{
-					if (UInstancedStaticMeshComponent* I = Cast<UInstancedStaticMeshComponent>(C); I && I->GetInstanceCount() > 0) { V.Avant = 450.f; V.Mule = I; }
+					if (UInstancedStaticMeshComponent* I = Cast<UInstancedStaticMeshComponent>(C); I && I->GetInstanceCount() > 0 && I->GetStaticMesh() && !I->GetStaticMesh()->GetName().EndsWith(TEXT("__verre"))) { V.Avant = 450.f; V.Mule = I; }
 				}
 			}
 			Voitures.Add(V);
@@ -942,7 +961,7 @@ void UVCFouleSousSysteme::Applique(FGroupe& G, int32 Gi, double Dt, const TArray
 		if (bMarche && M.Mesh)
 		{
 			const double Cad = PCadence ? PCadence->GetPropertyValue_InContainer(A) : 1.0;
-			M.Mesh->SetPlayRate(bRecule ? (float)(-0.55 * Cad) : (G.bArretM4 ? 1.f : (float)(Cad * FMath::Max(1.0 - G.Retenue, 0.35))));
+			M.Mesh->SetPlayRate(bRecule ? (float)(-0.55 * Cad) : (G.bArretM4 ? 1.f : (float)(Cad * G.AllureK * FMath::Max(1.0 - G.Retenue, 0.35))));
 		}
 		if (!M.Corps) continue;
 		FVector2D Pf;
@@ -1085,6 +1104,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			}
 		}
 		TickMetiers(DeltaTime, nullptr);
+		TickScenes(DeltaTime, nullptr);
 		TickRegard(DeltaTime);
 		TickVivant(DeltaTime);
 		return;
@@ -1110,7 +1130,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		}
 		for (FMembre& M : G.Membres)
 		{
-			if (!M.Corps || !M.Acteur.IsValid()) continue;
+			if (!M.Corps || !M.Acteur.IsValid() || M.Acteur->IsHidden()) continue;
 			if (!bLot2)
 			{
 				// (avant le lot 2) position du corps lue après le Tick du Blueprint : celle de la ligne, sans l'écart
@@ -1159,6 +1179,13 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		TArray<FVCMetierEntite> Me;
 		Metiers->Entites(Me);
 		for (const FVCMetierEntite& E : Me) Ent.Add({ E.Pos, E.Vit, E.Rayon, -1, 0 });
+	}
+	TickScenes(DeltaTime, &Ent);
+	if (Scenes.IsValid())
+	{
+		TArray<FVCMetierEntite> Se;
+		Scenes->Entites(Se);
+		for (const FVCMetierEntite& E : Se) Ent.Add({ E.Pos, E.Vit, E.Rayon, -1, 0 });
 	}
 	if (APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0))
 	{
@@ -1443,6 +1470,114 @@ void UVCFouleSousSysteme::TickMetiers(float Dt, const TArray<FEntite>* Ent)
 		for (const FEntite& E : *Ent) if (E.Genre == 0) Gens.Add({ E.Pos, E.Vit, E.Rayon });
 	}
 	Metiers->Tick(GetWorld(), FMath::Clamp(Dt, 0.f, 0.1f), Gens);
+}
+
+void UVCFouleSousSysteme::TickScenes(float Dt, const TArray<FEntite>* Ent)
+{
+	if (!Scenes.IsValid()) return;
+	TickHeures();
+	FVCScenesVue Vue;
+	Vue.Oeil = Oeil;
+	Vue.Pion = Pion;
+	Vue.bPion = bPion;
+	Vue.bNuit = bNuit;
+	if (UGameInstance* GI = GetWorld()->GetGameInstance())
+	{
+		// (VCDialogue par réflexion, comme VCMetiers)
+		static UClass* CDial = FindFirstObject<UClass>(TEXT("VCDialogueSousSysteme"), EFindFirstObjectOptions::NativeFirst);
+		UGameInstanceSubsystem* D = CDial && CDial->IsChildOf(UGameInstanceSubsystem::StaticClass()) ? GI->GetSubsystemBase(CDial) : nullptr;
+		if (UFunction* F = D ? D->FindFunction(TEXT("GetInterlocuteur")) : nullptr)
+		{
+			struct { AActor* R = nullptr; } Par;
+			D->ProcessEvent(F, &Par);
+			Vue.Parle = Par.R;
+		}
+	}
+	Vue.DansLeChamp = [this](const FVector2D& P, double& D) { return DansLeChamp(P, D); };
+	Vue.Fondu = [this](USkeletalMeshComponent* M, float D) { DemarreFondu(M, D); };
+	Vue.Garde = [this](USkeletalMeshComponent* M) { if (FTete* T = TeteDe(M)) T->bGarde = true; };
+	Vue.Tete = [this](USkeletalMeshComponent* M, const FVector& V, float L) { VeutTete(M, V, L); };
+	TArray<FVCMetierEntite> Gens;
+	if (Ent)
+	{
+		// (rien que les gens proches : au-delà, les scènes mobiles ne regardent pas devant elles)
+		const FVector2D O2 = V2(Oeil);
+		for (const FEntite& E : *Ent) if (E.Genre != 2 && FVector2D::DistSquared(E.Pos, O2) < 7000.0 * 7000.0) Gens.Add({ E.Pos, E.Vit, E.Rayon });
+	}
+	Scenes->Tick(GetWorld(), FMath::Clamp(Dt, 0.f, 0.1f), Vue, Gens);
+}
+
+void UVCFouleSousSysteme::TickHeures()
+{
+	// présent si profil(heure) > seuil ; on n'entre et ne sort que hors de l'image ou à plus de 90 m ; un groupe d'un coup. Un quarantième des gens à chaque image.
+	const bool bOn = FVCScenes::Actif();
+	const bool bTot = GetWorld()->GetTimeSeconds() < 6.0;
+	auto Cache = [&](const FVector2D& P) { double D; return bTot || !DansLeChamp(P, D) || D > 9000.0; };
+	for (int32 i = (int32)(Image % 40); i < Groupes.Num(); i += 40)
+	{
+		FGroupe& G = Groupes[i];
+		AActor* A0 = G.Membres.Num() ? G.Membres[0].Acteur.Get() : nullptr;
+		if (!A0 || G.Seuil < 0.f) continue;
+		const bool bVoulu = !bOn || Scenes->Present(G.Seuil, G.Profil, bNuit);
+		if (A0->IsHidden() == !bVoulu || !Cache(G.Membres[0].Corps ? V2(G.Membres[0].Corps->GetComponentLocation()) : G.Axe)) continue;
+		for (FMembre& M : G.Membres) FVCScenes::Montre(M.Acteur.Get(), bVoulu);
+		G.bDPrec = false;
+		++Scenes->NbBascules;
+	}
+	for (int32 i = (int32)(Image % 40); i < Heures.Num(); i += 40)
+	{
+		AActor* A = Heures[i].Acteur.Get();
+		if (!A) continue;
+		const bool bVoulu = !bOn || Scenes->Present(Heures[i].Seuil, Heures[i].Profil, bNuit);
+		if (A->IsHidden() == !bVoulu || !Cache(Heures[i].Pos)) continue;
+		FVCScenes::Montre(A, bVoulu);
+		bCasesChangees = true;                             // (les corps immobiles sondés sont relevés au recensement)
+		++Scenes->NbBascules;
+	}
+}
+
+double UVCFouleSousSysteme::Allure(FGroupe& G)
+{
+	// chacun a son rythme : l'allure varie lentement de 7 %, et de temps en temps (40 à 110 s) il ralentit une seconde ou deux en regardant à côté. La cadence du pas suit
+	// (même facteur) : pas de pied qui glisse.
+	if (!FVCScenes::Actif()) return 1.0;
+	const double T = GetWorld()->GetTimeSeconds();
+	const double A = double(G.Prio % 1009u) / 1009.0, B = double((G.Prio / 1009u) % 997u) / 997.0;
+	double K = 1.0 + 0.045 * FMath::Sin(2.0 * PI * (T / (9.0 + 8.0 * A) + B)) + 0.025 * FMath::Sin(2.0 * PI * (T / (3.7 + 2.0 * B) + A));
+	const double Per = 40.0 + 70.0 * B, Ph = FMath::Fmod(T + A * Per, Per), Du = 1.6 + 1.4 * A;
+	if (Ph < Du)
+	{
+		K *= 1.0 - 0.42 * FMath::Sin(PI * Ph / Du);
+		if (FVector2D::DistSquared(G.Axe, V2(Oeil)) < 2500.0 * 2500.0 && G.Membres.Num() && G.Membres[0].Corps && G.Retenue < 0.3)
+		{
+			const FVector P = G.Membres[0].Corps->GetComponentLocation(), F = G.Membres[0].Corps->GetForwardVector(), R(-F.Y, F.X, 0.0);
+			const double Tour = FMath::FloorToDouble((T + A * Per) / Per);
+			VeutTete(G.Membres[0].Mesh, P + F * 350.0 + R * (((int64)Tour + (int64)G.Prio) % 2 ? 420.0 : -420.0) + FVector(0, 0, 165), 52.f);
+		}
+	}
+	return K;
+}
+
+FString UVCFouleSousSysteme::EtatScenes(const UObject* Contexte)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return (S && S->Scenes.IsValid()) ? S->Scenes->Etat(S->bNuit) : TEXT("{}");
+}
+
+void UVCFouleSousSysteme::RemiseAZeroScenes(const UObject* Contexte)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	if (UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr) { if (S->Scenes.IsValid()) S->Scenes->RemiseAZero(); }
+}
+
+void UVCFouleSousSysteme::ReglerHeureFoule(float Heure) { FVCScenes::HeureVoulue = Heure; }
+
+float UVCFouleSousSysteme::Applaudissements(const UObject* Contexte, FVector Lieu)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return (S && S->Scenes.IsValid()) ? S->Scenes->Applaudissements(Lieu) : -1.f;
 }
 
 FString UVCFouleSousSysteme::EtatMetiers(const UObject* Contexte)

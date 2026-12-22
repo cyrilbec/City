@@ -38,7 +38,7 @@ PIGEON_SOL = re.compile(r"^pigeon\d+$")                      # pigeons au sol : 
 OISEAU = re.compile(r"^(pigeon\d+|vol\d+|mouette\d+)$")      # modules dont dépend l'étape oiseaux
 LAMPES = ("street_lantern", "gas_lamp")                      # modules qui donnent des lampes de nuit (ciel.cree_lampes)
 RAYON_LAMPES = 99999.0                                         # toute la ville (ciel.lampes_niveau, VC_RAYON_LAMPES)
-ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap", "portes"]
+ETAPES_ORDRE = ["materiaux", "meshes", "balade", "niveau", "graphisme", "deplacement", "lumiere", "lampes", "gestes", "foule", "oiseaux", "animaux", "tissus", "ambiance", "collisions", "fontaine", "interieur", "interieur_nap", "portes", "sons"]
 
 
 # ------------------------------------------------------------------ outils
@@ -173,10 +173,15 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     import obstacles
     famille, avec = obstacles._famille_collisions()
     solides = sorted(n for n in inst if famille(n) or avec.match(n))
-    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", SCRIPTS.parent / "VieuxCarre" / "Data" / "musiciens.json", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
+    pas = ville / "passants"
+    res["gestes"] = h_octets(h_fichiers(SCRIPTS / "gestes_vie.py", pas / "clips_vie.json", *sorted((pas / "Accessoires" / "Vie").glob("*.fbx"))))      # clips et objets tenus (tools/pose_vie.py, objets_tenus.py)
+    res["foule"] = h_octets(res["gestes"], h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", SCRIPTS / "scenes.py", SCRIPTS.parent / "VieuxCarre" / "Data" / "clips_vie.json", SCRIPTS.parent / "VieuxCarre" / "Data" / "musiciens.json", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
                             [(n, h_octets(np.ascontiguousarray(inst[n][:, :9]).tobytes())) for n in solides])
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
+    res["animaux"] = h_octets(h_fichiers(SCRIPTS / "animaux.py", SCRIPTS / "obstacles.py", ville / "animaux" / "animaux.json", ville / "vie.json", ville / "city.json", export / "instances.bin"))      # chiens, chats, pigeons proches, mouettes (VCAnimaux)
     res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py", export / "textures" / "abri" / "abri_vent.png"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
+    res["ambiance"] = h_octets(h_fichiers(SCRIPTS / "ambiance.py", SCRIPTS / "ambiance_blender.py", export / "instances.bin", export.parent / "city.json"))      # petites choses animées (VCAmbiance)
+    res["sons"] = h_octets(h_fichiers(SCRIPTS / "sons.py", ville / "sons.json", SCRIPTS.parent.parent / "tools" / "synthese_sons.py"))
     res["collisions"] = h_octets(h_fichiers(SCRIPTS / "collisions.py"), res["foule"])          # collisions des modules solides et des Blueprints de la foule (refaites quand la foule l'est)
     res["fontaine"] = h_octets(h_fichiers(SCRIPTS / "fontaine.py", SCRIPTS / "fontaine_blender.py"))      # eau de la fontaine du square Jackson (matériaux, chutes, gouttes)
     inte = ville / "unreal_interieur"
@@ -262,7 +267,7 @@ def plan(export=None, forcer=False, complet=False):
     # --- étapes qui dépendent d'autres entrées
     cibles = empreintes_etapes(export, man, inst, oiseaux, cams)
     p["cibles"]["etapes"] = cibles
-    for e in ("lumiere", "lampes", "graphisme", "deplacement", "foule", "oiseaux", "tissus", "collisions", "fontaine", "interieur", "interieur_nap", "portes"):
+    for e in ("lumiere", "lampes", "graphisme", "deplacement", "gestes", "foule", "oiseaux", "animaux", "tissus", "ambiance", "collisions", "fontaine", "interieur", "interieur_nap", "portes", "sons"):
         if e == "lampes" and "lumiere" in p["etapes"]:
             continue                                       # l'étape lumiere recrée aussi les lampes
         if p["complet"]:
