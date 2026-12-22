@@ -3,7 +3,8 @@
 Verrous (voir docs/UNREAL.md), puis :
     UnrealEditor.exe .../VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900 -nosplash -NoLoadingScreen "-ExecCmds=py .../foule_pres.py"
 Lit out/<ville>/unreal/foule_temoins.json (écrit par l'étape `placer` de foule.py : un exemple de chaque cas), charge les acteurs de la foule à moins de VC_RAYON cm
-(3500) de chacun, photographie : out/<ville>/unreal/captures/pres_<jour|nuit>_<cas>_<n>.png ; journal pres_journal.txt. VC_MOMENTS=jour,nuit ; VC_CAS=sac,tel,musicien,peintre,passant.
+(3500) de chacun, photographie : out/<ville>/unreal/captures/pres_<jour|nuit>_<cas>_<n>.png ; journal pres_journal.txt. VC_MOMENTS=jour,nuit ; VC_CAS=sac,tel,musicien,peintre,passant ;
+VC_STYLE=soubassophone,trompette : seulement ces musiciens.
 """
 import json
 import math
@@ -22,8 +23,9 @@ RAYON = float(ENV.get("VC_RAYON") or 3500)
 PREMIER = float(ENV.get("VC_PREMIER") or 45)
 MOMENTS = [m for m in (ENV.get("VC_MOMENTS") or "jour,nuit").split(",") if m]
 CAS = [c for c in (ENV.get("VC_CAS") or "sac,tel,musicien,peintre,passant").split(",") if c]
+STYLES = [s for s in (ENV.get("VC_STYLE") or "").split(",") if s]
 CAMS = json.loads((EXPORT / "cameras.json").read_text(encoding="utf-8"))
-TEMOINS = json.loads((EXPORT / "foule_temoins.json").read_text(encoding="utf-8"))
+TEMOINS = [t for t in json.loads((EXPORT / "foule_temoins.json").read_text(encoding="utf-8")) if not STYLES or t.get("style") in STYLES]
 UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 DIAG = ENV.get("VC_DIAG") == "1"              # une vue du premier passant répétée sous des réglages différents (cherche pourquoi les personnages sont sombres)
@@ -94,7 +96,8 @@ def monte_vues():
                 cam, da = libre(base, dz, cap, ang, d, h)
                 vues.append((f"{cas}_{n}_{suf}", cam, base.z + dz, base))
         elif t["cas"] == "musicien":
-            for suf, d, h, dz, ang in (("public", 420, 160, 90, 25), ("proche", 230, 150, 120, -25)):
+            grand = (("entier", 480, 170, 125, -20),) if t.get("style") == "soubassophone" else ()      # le pavillon monte à 2,5 m
+            for suf, d, h, dz, ang in (("public", 420, 160, 90, 25), ("proche", 230, 150, 120, -25), *grand):
                 cam, da = libre(base, dz, cap, ang, d, h)
                 vues.append((f"{cas}_{n}_{suf}", cam, base.z + dz, base))
         elif t["cas"] == "peintre":

@@ -173,7 +173,7 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     import obstacles
     famille, avec = obstacles._famille_collisions()
     solides = sorted(n for n in inst if famille(n) or avec.match(n))
-    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
+    res["foule"] = h_octets(h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", SCRIPTS.parent / "VieuxCarre" / "Data" / "musiciens.json", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
                             [(n, h_octets(np.ascontiguousarray(inst[n][:, :9]).tobytes())) for n in solides])
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
     res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py", export / "textures" / "abri" / "abri_vent.png"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)

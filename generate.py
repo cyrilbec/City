@@ -54,7 +54,7 @@ PROCESSUS_EXPORT = 3          # processus Blender en parallèle pour un export c
 
 # Empreinte des sources de ville.blend. Les fichiers que la construction écrit elle-même dans assets/ ou references/ (textures peintes de
 # build_coque.py, pyc des modules importés) n'en sont pas : sinon chaque reconstruction rend la suivante périmée (constaté le 21/12).
-#  - __pycache__ et .pyc sont ignorés ; les sources texte (.py, .json...) sont lues en entier, les autres fichiers comptent par leur taille ;
+#  - __pycache__, .pyc et assets/CREDITS.md (la liste des sources, que la construction ne lit pas) sont ignorés ; les sources texte (.py, .json...) sont lues en entier, les autres fichiers comptent par leur taille ;
 #  - une image écrite pendant la construction est notée « dérivée » dans etat_build.json et ignorée ensuite : elle est refaite par un script
 #    dont le texte, lui, est compté. Les autres fichiers sont pris tels qu'ils étaient avant la construction : un fichier modifié pendant
 #    qu'elle tournait reste vu comme changé.
@@ -72,7 +72,7 @@ def fichiers_sources(preset):
         res[cle] = hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest()
     for d in ("assets", "references"):
         for f in sorted((ROOT / d).rglob("*")):
-            if "__pycache__" in f.parts or f.suffix.lower() == ".pyc" or not f.is_file():
+            if "__pycache__" in f.parts or f.suffix.lower() == ".pyc" or f.name == "CREDITS.md" or not f.is_file():
                 continue
             cle = f.relative_to(ROOT).as_posix()
             res[cle] = (hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest() if f.suffix.lower() in TEXTES else f"t{f.stat().st_size}")

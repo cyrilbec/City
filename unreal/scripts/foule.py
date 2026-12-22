@@ -480,6 +480,32 @@ def materiaux_personnage(who, textures, maitres):
     return res
 
 
+# Accessoires dont la teinte est celle du matériau Blender (materials.py), pas celle des faces : l'export les nomme « ffffff » (lunettes de soleil blanches sinon).
+ACC_FIXES = {"carglass": ((.012, .014, .016), .06), "rubber": ((.016, .016, .017), .5)}
+
+
+def params_acc(nom):
+    """Couleur et rugosité d'un accessoire fondu dans le maillage, d'après son emplacement M_acc_<ancien>_<hex> ; None si ce n'en est pas un."""
+    m = re.match(r"M_acc_(.*)_([0-9a-f]{6})$", nom)
+    if not m:
+        return None
+    if m.group(1) in ACC_FIXES:
+        c, rug = ACC_FIXES[m.group(1)]
+    else:
+        c, rug = tuple((int(m.group(2)[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4)), .6
+    return {"Couleur": c, "Rugosite": rug}
+
+
+def lunettes_sombres():
+    """Remet la teinte des accessoires fixes dans les instances déjà importées (sans réimporter les personnages)."""
+    uni = unreal.load_asset(f"{P}/Materiaux/M_Passant_Uni")
+    for ancien in ACC_FIXES:
+        nom = f"M_acc_{ancien}_ffffff"
+        if uni and EAL.does_asset_exist(f"{P}/Materiaux/MI_{nom}"):
+            instance("MI_" + nom, uni, params_acc(nom))
+            log("accessoire fondu, teinte :", nom)
+
+
 def affecte(mesh, par_slot, maitres):
     """Matériaux des emplacements : textures du personnage ; accessoires fondus dans le maillage : M_acc_<ancien>_<hex> (couleur sRGB 8 bits dans le nom)."""
     sm = list(mesh.get_editor_property("materials"))
@@ -487,11 +513,9 @@ def affecte(mesh, par_slot, maitres):
         nom = str(st.get_editor_property("material_slot_name"))
         mi = par_slot.get(nom)
         if mi is None:
-            m = re.match(r"M_acc_.*_([0-9a-f]{6})$", nom)
-            if m:                                           # accessoire : couleur unie
-                h = m.group(1)
-                c = [(int(h[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4)]
-                mi = instance("MI_" + nom, maitres["uni"], {"Couleur": tuple(c), "Rugosite": .15 if "glass" in nom else .6})
+            par = params_acc(nom)
+            if par:                                         # accessoire : couleur unie
+                mi = instance("MI_" + nom, maitres["uni"], par)
         if mi is not None:
             st.set_editor_property("material_interface", mi)
         else:
@@ -590,7 +614,8 @@ def main_de(sexe, clip):
 
 def fabrique_anim(sexe, nom, base, copies=(), mods=(), nom_complet=None):
     """Crée `A_<sexe>_<nom>` (si absent) : clip `base`, avec les os de `copies` = [(clip source, instant en s, [os])] figés dans la pose de la source,
-    puis les rotations `mods` = [{"os", "axe": (x, y, z), "deg", "amp", "per", "ph"}] appliquées dans l'ordre. Rend l'animation."""
+    puis les rotations `mods` = [{"os", "axe": (x, y, z), "deg", "amp", "per", "ph"}] appliquées dans l'ordre (`cycles` au lieu de `per` :
+    nombre entier d'oscillations dans le clip, qui boucle alors sans saut). Rend l'animation."""
     AL = unreal.AnimationLibrary
     dest = nom_complet or f"{P}/Animations/{sexe}/A_{sexe}_{nom}"
     if EAL.does_asset_exist(dest):
@@ -639,7 +664,8 @@ def fabrique_anim(sexe, nom, base, copies=(), mods=(), nom_complet=None):
             cp = (0.0, 0.0, 0.0, 1.0)
             for o in chaine:
                 cp = qmul(cp, loc[o][i][1])
-            ang = m.get("deg", 0.0) + m.get("amp", 0.0) * math.sin(2 * math.pi * (ti / m.get("per", 1.0) + m.get("ph", 0.0)))
+            per = T / m["cycles"] if "cycles" in m else m.get("per", 1.0)
+            ang = m.get("deg", 0.0) + m.get("amp", 0.0) * math.sin(2 * math.pi * (ti / per + m.get("ph", 0.0)))
             nq = qmul(qinv(cp), qmul(qaxe(m["axe"], ang), qmul(cp, loc[os_][i][1])))
             p0, _, s0 = loc[os_][i]
             loc[os_][i] = (p0, nq, s0)
@@ -657,22 +683,98 @@ MARCHES = ("marche", "flanerie", "marche_lente", "walk_neutral_02", "walk_cool_0
 # (clip source, instant en s) de la pose du bras qui tient le téléphone à l'oreille, et du bras qui tient un sac ; main qui porte (R ou L)
 POSE_TEL = ("cell_phone_talk_01", 6.0, "R")
 POSE_SAC = ("hold_bag_idle_01", 6.0, "R")
-# instruments et peintre : bras et rotations tirés à l'essai (voir foule_poses.py) ; chaque entrée : base, copies, mods
-def _bras_flechis(fa, ua, **k):
-    """Les deux avant-bras fléchis de `fa` degrés vers l'avant, les bras de `ua` (axe x du personnage : sa gauche), avec une oscillation `amp` / `per` s'il y en a."""
-    amp, per = k.get("amp", 0.0), k.get("per", 1.0)
-    return [{"os": f"Bip01-{c}-Forearm", "axe": (1, 0, 0), "deg": fa, "amp": amp, "per": per, "ph": ph} for c, ph in (("R", 0.0), ("L", 0.5))] + \
-           [{"os": f"Bip01-{c}-UpperArm", "axe": (1, 0, 0), "deg": ua} for c in "RL"]
-
-
+# peintre : bras et rotations tirés à l'essai (voir foule_poses.py) ; chaque entrée : base, copies, mods. Les musiciens : `fabrique_jeu`.
+BUSTE = [f"Bip01-{x}" for x in ("Spine", "Spine1", "Spine2", "Neck", "Head")]
 POSES_JEU = {
     "peint": ("idle_neutral_01", [], [{"os": "Bip01-L-Forearm", "axe": (1, 0, 0), "deg": 80.0}, {"os": "Bip01-L-UpperArm", "axe": (1, 0, 0), "deg": 10.0},
                                        {"os": "Bip01-R-Forearm", "axe": (1, 0, 0), "deg": 75.0, "amp": 10.0, "per": 1.6}, {"os": "Bip01-R-UpperArm", "axe": (1, 0, 0), "deg": 35.0}]),
-    "joue_cuivre": ("idle_neutral_01", [("drink_drinking", 4.0, bras("R"))], []),
-    "joue_tambour": ("idle_neutral_01", [], _bras_flechis(60.0, 30.0, amp=14.0, per=0.5)),
-    "joue_guitare": ("idle_neutral_01", [], _bras_flechis(60.0, 15.0, amp=8.0, per=0.7)),
-    "chante": ("gestic_talk_relaxed_02", [("drink_drinking", 4.0, bras("R"))], []),
 }
+
+
+# Musiciens : poses, objets portés et distribution, écrits par tools/pose_musiciens.py (cinématique inverse dans Blender) ; vide : la ville garde ses passants, sans musiciens.
+MUSICIENS = lit_json(PROJET / "Data" / "musiciens.json") if (PROJET / "Data" / "musiciens.json").exists() else {}
+# balancement du buste (l'instrument et les mains suivent) : rotations de Bip01-Spine, en cycles entiers sur le clip ; 6 cycles : un balancement pour quatre temps
+BALANCE = [{"axe": (0, 1, 0), "amp": 2.2, "cycles": 6}, {"axe": (1, 0, 0), "amp": 0.9, "cycles": 12}]
+VERSION_JEU = 1
+
+
+def qmix(a, b, u):
+    """Du quaternion a au quaternion b (chemin court), u de 0 à 1."""
+    d = sum(x * y for x, y in zip(a, b))
+    if d < 0:
+        b, d = tuple(-x for x in b), -d
+    if d > 0.9995:
+        q = tuple(x + (y - x) * u for x, y in zip(a, b))
+    else:
+        t = math.acos(d)
+        q = tuple((math.sin((1 - u) * t) * x + math.sin(u * t) * y) / math.sin(t) for x, y in zip(a, b))
+    n = math.sqrt(sum(x * x for x in q))
+    return tuple(x / n for x in q)
+
+
+def fabrique_jeu(nom, d):
+    """`A_<sexe>_<nom>` d'un musicien : buste, tête et bras figés à t = 0 du clip de base (l'instrument est rigide : bouche et mains ne glissent pas dessus), jambes et
+    bassin vivants ; les mains passent d'une position à l'autre (`cles`, dans l'ordre `suite`, `cycles` fois par clip ; `transition` : part du temps passée à bouger).
+    À t = 0 : première position, celle où les objets sont modelés. Refait quand les réglages changent (étiquette VC_jeu)."""
+    AL, sexe = unreal.AnimationLibrary, d["sexe"]
+    dest, base = f"{P}/Animations/{sexe}/A_{sexe}_{nom}", f"{P}/Animations/{sexe}/A_{sexe}_{d['base']}"
+    marque = hashlib.sha1(json.dumps([VERSION_JEU, BALANCE, {k: d[k] for k in ("base", "cles", "suite", "cycles", "transition")}], sort_keys=True).encode()).hexdigest()[:16]
+    if EAL.does_asset_exist(dest):
+        if not FORCE_POSES and EAL.get_metadata_tag(unreal.load_asset(dest), "VC_jeu") == marque:
+            return False
+        EAL.delete_asset(dest)
+    EAL.duplicate_asset(base, dest)
+    a = unreal.load_asset(dest)
+    n, T = AL.get_num_keys(a), a.get_editor_property("sequence_length")
+    temps = [T * i / max(n - 1, 1) for i in range(n)]
+    quat = lambda t: (t.rotation.x, t.rotation.y, t.rotation.z, t.rotation.w)
+    figes = BUSTE + bras("R") + bras("L")
+    T0 = {o: AL.get_bone_pose_for_time(a, o, 0.0, False) for o in {"root", "Bip01-Pelvis", *figes}}
+    rot0 = {o: quat(t) for o, t in T0.items()}
+
+    def parent_comp(o, rot):
+        q, ch = (0.0, 0.0, 0.0, 1.0), []
+        o = PARENT.get(o)
+        while o:
+            ch.append(o)
+            o = PARENT.get(o)
+        for x in reversed(ch):
+            q = qmul(q, rot[x])
+        return q
+
+    def tourne(rot, o, axe, deg):
+        cp = parent_comp(o, rot)
+        rot[o] = qmul(qinv(cp), qmul(qaxe(axe, deg), qmul(cp, rot[o])))
+    poses = []
+    for mods in d["cles"]:
+        rot = dict(rot0)
+        for m in mods:
+            tourne(rot, m["os"], m["axe"], m["deg"])
+        poses.append(rot)
+    suite_, tr = d["suite"], d["transition"]
+    pistes = {o: [] for o in figes}
+    bassin = [(quat(AL.get_bone_pose_for_time(a, "root", t, False)), quat(AL.get_bone_pose_for_time(a, "Bip01-Pelvis", t, False))) for t in temps]
+    for i, t in enumerate(temps):
+        u = (i / max(n - 1, 1) * d["cycles"] * len(suite_)) % len(suite_)
+        k, f = int(u), u % 1.0
+        x = max(0.0, (f - (1 - tr)) / tr)
+        x = x * x * (3 - 2 * x)
+        A, B = poses[suite_[k]], poses[suite_[(k + 1) % len(suite_)]]
+        rot = {o: qmix(A[o], B[o], x) if x > 0 else A[o] for o in figes}
+        rot["root"], rot["Bip01-Pelvis"] = bassin[i]
+        for m in BALANCE:
+            tourne(rot, "Bip01-Spine", m["axe"], m["amp"] * math.sin(2 * math.pi * m["cycles"] * t / T))
+        for o in figes:
+            q = rot[o]
+            if pistes[o] and sum(x_ * y_ for x_, y_ in zip(q, pistes[o][-1])) < 0:
+                q = tuple(-x_ for x_ in q)
+            pistes[o].append(q)
+    for o in figes:
+        p, e = T0[o].translation, T0[o].scale3d
+        a.controller.set_bone_track_keys(o, [unreal.Vector(p.x, p.y, p.z)] * n, [unreal.Quat(*q) for q in pistes[o]], [unreal.Vector(e.x, e.y, e.z)] * n, False)
+    EAL.set_metadata_tag(a, "VC_jeu", marque)
+    EAL.save_loaded_asset(a)
+    return True
 
 
 def etape_poses():
@@ -689,28 +791,84 @@ def etape_poses():
             if EAL.does_asset_exist(f"{P}/Animations/{sexe}/A_{sexe}_{base}"):
                 fabrique_anim(sexe, nom, base, copies, mods)
                 n += 1
+    faites = [nom for nom, d in MUSICIENS.items() if fabrique_jeu(nom, d)]
     EAL.save_directory(f"{P}/Animations", only_if_is_dirty=True, recursive=True)
-    log("animations ajoutées (téléphone, sac, instruments) :", n)
+    log("animations ajoutées (téléphone, sac, peintre) :", n, "; musiciens :", len(MUSICIENS), "dont refaites :", faites)
 
 
 # ------------------------------------------------------------------ accessoires tenus en main (tools/export_accessoires.py)
-ACCESSOIRES = ("sac_kraft", "sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile", "trompette", "saxophone", "tambour", "guitare", "micro", "palette", "pinceau")
+ACCESSOIRES = ("sac_kraft", "sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile", "palette", "pinceau", "etui")
 FORCE_ACC = FORCE or ENV.get("VC_FORCE_ACC") == "1"
 # Où chaque accessoire est attaché : os, décalage (cm, dans le repère de l'os), rotation (tangage, lacet, roulis en degrés), échelle.
 # L'os `root` porte l'échelle 100 : `attache` remet l'échelle du monde à 1 (l'échelle relative vaut donc 0,01).
 ACC = {
     # tirés à l'essai dans le banc de poses (foule_poses.py) : (os, décalage cm, (tangage, lacet, roulis) en degrés, échelle)
     "sac_kraft": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (90.0, 0.0, 0.0), 1.0),            # le sac pend de la main, anses en haut
-    "trompette": ("Bip01-R-Hand", (0.0, 0.0, -12.0), (0.0, 0.0, -90.0), 1.0),         # bec près de la bouche, pavillon vers l'avant
-    "saxophone": ("Bip01-Spine1", (10.0, -22.0, 0.0), (-90.0, 0.0, 0.0), 1.0),        # en bandoulière : le bec monte à la bouche, le pavillon pend devant le ventre
-    "tambour": ("Bip01-Spine1", (-8.0, -28.0, 0.0), (90.0, 0.0, 0.0), 1.0),           # caisse claire portée à plat devant le ventre
-    "guitare": ("Bip01-Spine1", (8.0, -18.0, 10.0), (0.0, -90.0, 90.0), 1.0),         # caisse à droite du corps, manche vers la gauche, table vers l'avant
-    "micro": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0), 1.0),
     "palette": ("Bip01-L-Hand", (0.0, 0.0, 0.0), (0.0, 90.0, 0.0), 1.0),
     "pinceau": ("Bip01-R-Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 90.0), 1.0),
+    "etui": ("root", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 100.0),                        # posé au sol, pas porté : taille réelle
 }
 for _s in ("sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile"):
     ACC[_s] = ACC["sac_kraft"]
+
+
+# Instruments, modelés autour du corps (origine entre les pieds, comme le personnage) : objet -> réglages de musiciens.json (os qui le porte, FBX, décalage) et pose
+# dont l'instant 0 sert de référence. La position relative à l'os est calculée (`repere_porte`), pas réglée à la main. La sangle suit les épaules : une version par corps.
+PORTES = {o: {**v, "sexe": d["sexe"], "pose": nom} for nom, d in MUSICIENS.items() for objs in d["corps"].values() for o, v in objs.items()}
+
+
+def repere_porte(nom):
+    """(os, décalage en cm, rotation (tangage, lacet, roulis)) qui superposent l'origine de l'accessoire porté `nom` à celle du personnage dans la pose de référence."""
+    v = PORTES[nom]
+    os_ = v["os"]
+    a = unreal.load_asset(f"{P}/Animations/{v['sexe']}/A_{v['sexe']}_{v['pose']}")
+    chaine, o = [os_], PARENT.get(os_)
+    while o:
+        chaine.append(o)
+        o = PARENT.get(o)
+    q, p, e = (0.0, 0.0, 0.0, 1.0), (0.0, 0.0, 0.0), 1.0
+    tourne = lambda q_, v_: qmul(qmul(q_, (*v_, 0.0)), qinv(q_))[:3]
+    for o in reversed(chaine):
+        x = unreal.AnimationLibrary.get_bone_pose_for_time(a, o, 0.0, False)
+        d = tourne(q, (x.translation.x * e, x.translation.y * e, x.translation.z * e))
+        p = tuple(p[i] + d[i] for i in range(3))
+        q = qmul(q, (x.rotation.x, x.rotation.y, x.rotation.z, x.rotation.w))
+        e *= x.scale3d.x                                          # l'os `root` porte l'échelle 100
+    r = unreal.Quat(*qinv(q)).rotator()
+    dx, dy, dz = v["decale"]                                      # mètres, repère de Blender (y retourné dans Unreal)
+    d = tourne(qinv(q), (100 * dx - p[0], -100 * dy - p[1], 100 * dz - p[2]))
+    log("accessoire porté", nom, ":", os_, "à", [round(x, 2) for x in p], "cm ; décalage", [round(x, 2) for x in d], "rotation", [round(x, 2) for x in (r.pitch, r.yaw, r.roll)])
+    return os_, d, (r.pitch, r.yaw, r.roll), 1.0
+
+
+def reglage_acc(nom):
+    """(os, décalage cm, rotation, échelle) d'un accessoire ; calculé une fois pour les accessoires portés."""
+    if nom in PORTES and nom not in ACC:
+        ACC[nom] = repere_porte(nom)
+    return ACC.get(nom, ("Bip01-R-Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0))
+
+
+def tr_acc(loc, rot, ech):
+    """Réglage de la table -> transformation dans le repère de l'os (l'os `root` porte l'échelle 100, d'où le / 100)."""
+    return unreal.Transform(location=unreal.Vector(*[v / 100.0 for v in loc]), rotation=unreal.Rotator(roll=rot[2], pitch=rot[0], yaw=rot[1]), scale=unreal.Vector(ech, ech, ech))
+
+
+def controle_repere(sm, nom, avant):
+    """Le décalage est-il bien dans le maillage ? `avant` : sommets du même FBX importé sans décalage. Écart maximal en cm, exception au-delà de 0,1 mm."""
+    tr = tr_acc(*reglage_acc(nom)[1:])
+    apres = sommets(sm)
+    if len(apres) != len(avant):
+        raise RuntimeError(f"accessoire {nom} : {len(avant)} sommets sans décalage, {len(apres)} avec")
+    pas = max(1, len(apres) // 400)
+    e = max((unreal.MathLibrary.transform_location(tr, a) - b).length() for a, b in zip(avant[::pas], apres[::pas])) * 100.0
+    log("décalage dans le maillage :", nom, len(apres), "sommets, écart maximal", round(e, 4), "cm")
+    if e > 0.01:
+        raise RuntimeError(f"accessoire {nom} : décalage mal appliqué ({e:.3f} cm)")
+
+
+def sommets(sm):
+    d = sm.get_static_mesh_description(0)
+    return [d.get_vertex_position(unreal.VertexID(i)) for i in range(d.get_vertex_count())]
 
 
 def maitre_accessoire():
@@ -741,6 +899,7 @@ def etape_accessoires():
     if not dossier.exists():
         log("pas d'accessoires :", dossier, "(blender -b -P tools/export_accessoires.py)")
         return
+    lunettes_sombres()
     maitre = maitre_accessoire()
     mats = {"clothc": instance("MI_Acc_Tissu", maitre, {"Rugosite": .85, "Metal": 0.0}),
             "acc_mat": instance("MI_Acc_Mat", maitre, {"Rugosite": .6, "Metal": 0.0}),
@@ -759,6 +918,7 @@ def etape_accessoires():
     d = ui.static_mesh_import_data
     d.set_editor_property("build_nanite", False)
     d.set_editor_property("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)
+    d.set_editor_property("remove_degenerates", False)            # à l'échelle 0,01, les petits triangles (tuyaux fins, boutons, clés) passaient pour dégénérés
     d.set_editor_property("generate_lightmap_u_vs", False)
     d.set_editor_property("auto_generate_collision", False)
     d.set_editor_property("combine_meshes", True)
@@ -767,18 +927,32 @@ def etape_accessoires():
     # V10 : l'os `root` du squelette porte l'échelle 100 (en jeu comme dans l'éditeur) et l'échelle relative d'un accessoire attaché à un os ne survit pas à
     # l'enregistrement du niveau (relue à 1) : sacs et instruments sortaient x100 (grands plans colorés). L'échelle 0,01 est donc dans le maillage même.
     d.set_editor_property("import_uniform_scale", 0.01)
+    # Le décalage et la rotation ne survivent pas non plus au rechargement (voir `attache`) : ils sont mis dans le maillage à l'import. L'étiquette VC_decalage
+    # garde le réglage : un accessoire dont le réglage de la table ACC a changé (ou importé avant le 22/12, sans décalage) est réimporté tout seul.
+    # Elle garde aussi l'empreinte du FBX : un objet remodelé est réimporté.
     n = 0
-    for nom in ACCESSOIRES:
-        f = dossier / f"{nom}.fbx"
+    for nom in (*ACCESSOIRES, *PORTES):
+        f = dossier / f"{PORTES[nom]['fbx'] if nom in PORTES else nom}.fbx"
         chemin = f"{P}/Accessoires/SM_{nom}"
         if not f.exists():
             log("accessoire absent :", f)
             continue
-        if EAL.does_asset_exist(chemin) and FORCE_ACC:
+        os_, loc, rot, ech = reglage_acc(nom)
+        marque = json.dumps([os_, [round(v, 3) for v in loc], [round(v, 3) for v in rot], ech, hashlib.sha1(f.read_bytes()).hexdigest()[:12]])
+        if EAL.does_asset_exist(chemin) and (FORCE_ACC or EAL.get_metadata_tag(unreal.load_asset(chemin), "VC_decalage") != marque):
             EAL.delete_asset(chemin)                              # un réimport par-dessus donne des échelles x100 ou x0,01 selon la session
         if not EAL.does_asset_exist(chemin):
-            t = tache(f, f"{P}/Accessoires", f"SM_{nom}", ui, unreal.FbxFactory())
-            AT.import_asset_tasks([t])
+            d.set_editor_property("import_uniform_scale", 0.01)
+            d.set_editor_property("import_translation", unreal.Vector(0, 0, 0))
+            d.set_editor_property("import_rotation", unreal.Rotator(0, 0, 0))
+            AT.import_asset_tasks([tache(f, "/Game/Tmp/Accessoires", f"SM_{nom}", ui, unreal.FbxFactory())])
+            brut = sommets(unreal.load_asset(f"/Game/Tmp/Accessoires/SM_{nom}"))
+            d.set_editor_property("import_uniform_scale", 0.01 * ech)
+            d.set_editor_property("import_translation", unreal.Vector(*[v / 100.0 for v in loc]))
+            d.set_editor_property("import_rotation", unreal.Rotator(roll=rot[2], pitch=rot[0], yaw=rot[1]))
+            AT.import_asset_tasks([tache(f, f"{P}/Accessoires", f"SM_{nom}", ui, unreal.FbxFactory())])
+            controle_repere(unreal.load_asset(chemin), nom, brut)
+            EAL.set_metadata_tag(unreal.load_asset(chemin), "VC_decalage", marque)
         mesh = unreal.load_asset(chemin)
         if not isinstance(mesh, unreal.StaticMesh):
             log("ÉCHEC import accessoire", nom)
@@ -791,13 +965,20 @@ def etape_accessoires():
                 log("emplacement sans matériau :", nom, st.material_slot_name)
         EAL.save_loaded_asset(mesh)
         n += 1
+    if EAL.does_directory_exist("/Game/Tmp/Accessoires"):
+        EAL.delete_directory("/Game/Tmp/Accessoires")
     log("accessoires importés :", n)
 
 
 def attache(a, nom, os_=None, loc=None, rot=None, ech=None, etiquette=None, dossier="Foule/Accessoires", comp=None):
-    """Un accessoire (acteur de maillage statique) attaché à un os du composant Mesh de l'acteur `a` (ou du composant `comp`). Valeurs par défaut : table ACC."""
-    d_os, d_loc, d_rot, d_ech = ACC.get(nom, ("Bip01-R-Hand", (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0))
-    os_, loc, rot, ech = os_ or d_os, loc or d_loc, rot or d_rot, ech or d_ech
+    """Un accessoire (acteur de maillage statique) attaché à un os du composant Mesh de l'acteur `a` (ou du composant `comp`). Valeurs par défaut : table ACC.
+    Le décalage de la table est DANS le maillage (étape `accessoires`) : l'objet est posé à zéro sur l'os. Un décalage relatif ne survit pas au rechargement du niveau
+    (Unreal relance la construction du Blueprint du passant et recolle ses objets par SnapToTargetIncludingScale, ActorConstruction.cpp). `loc`, `rot`, `ech` : essais au banc."""
+    d_os, d_loc, d_rot, d_ech = reglage_acc(nom)
+    os_ = os_ or d_os
+    rel = unreal.Transform()
+    if loc is not None or rot is not None or ech is not None:
+        rel = unreal.MathLibrary.compose_transforms(unreal.MathLibrary.invert_transform(tr_acc(d_loc, d_rot, d_ech)), tr_acc(loc or d_loc, rot or d_rot, ech or d_ech))
     m = comp or composant(a, "Mesh")
     sm = charge(f"{P}/Accessoires/SM_{nom}")
     if sm is None:
@@ -809,8 +990,7 @@ def attache(a, nom, os_=None, loc=None, rot=None, ech=None, etiquette=None, doss
     c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     c.set_cast_shadow(True)
     c.attach_to_component(m, os_, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.KEEP_WORLD, False)
-    c.set_relative_scale3d(unreal.Vector(ech, ech, ech))            # échelle relative (le x0,01 de l'os `root` est dans le maillage : voir `accessoires`)
-    c.set_relative_location_and_rotation(unreal.Vector(*[v / 100.0 for v in loc]), unreal.Rotator(roll=rot[2], pitch=rot[0], yaw=rot[1]), False, False)
+    c.set_relative_transform(rel, False, False)                    # échelle 1 : le x0,01 de l'os `root` est dans le maillage (voir `accessoires`)
     if etiquette:
         s.set_actor_label(etiquette)
     if dossier:
@@ -1820,9 +2000,16 @@ CALECHES = ("caleche_bleue", "caleche_rouge", "caleche_verte")
 CLIPS_PUBLIC = [("attente", 2), ("idle_neutral_01", 2), ("idle_waiting_01", 1), ("claphands_01", 1.6), ("drink_idle", .8), ("idle_look_around_02", 1), ("discussion_detendue", .8)]
 SACS = ["sac_kraft", "sac_kraft", "sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile"]
 PART_SAC, PART_TEL = 0.14, 0.06                           # part des marcheurs avec un sac de courses ; qui téléphonent
-# style de musicien de vie.json -> (animation, accessoires) ; une fanfare tire au hasard parmi ses deux cuivres
-STYLES = {"trompette": ("joue_cuivre", ("trompette",)), "saxophone": ("joue_cuivre", ("saxophone",)), "fanfare": ("joue_cuivre", ("trompette", "saxophone")),
-          "chanteur": ("chante", ("micro",)), "tambour": ("joue_tambour", ("tambour",)), "guitare": ("joue_guitare", ("guitare",))}
+# Spectacle de rue : une fanfare et sept solistes, assez loin les uns des autres (90 m au moins) pour qu'on n'en entende qu'un à la fois.
+# Les autres points `musicien` de vie.json restent vides. (point de vie.json, pose, rang du corps dans musiciens.json, avancée en m)
+SOLISTES = [(6, "joue_trompette", 1, 0.3), (20, "joue_saxophone", 1, 0.0), (11, "joue_saxophone", 2, 0.6), (8, "joue_guitare", 0, 0.0), (13, "joue_guitare", 1, 0.0),
+            (4, "chante", 0, 0.0), (18, "chante_f", 0, 0.3)]
+# Fanfare : devant la grille de la place Jackson, côté Decatur, la cathédrale dans l'axe derrière elle ; tournée vers le trottoir.
+FANFARE = {"x": -9.0, "y": -317.3, "z": 0.16, "cap": -90.0, "rayon": 2.2, "spectateurs": 10}
+# (pose, rang du corps, avant, gauche en m, angle vers la droite en degrés) : les vents devant, le soubassophone entre les deux tambours derrière
+PUPITRES = [("joue_trompette", 0, 0.75, 1.35, 14.0), ("joue_trombone", 0, 0.75, -1.35, -14.0), ("joue_saxophone", 0, 0.95, 0.0, 0.0), ("joue_souba", 0, -0.95, 0.0, 0.0),
+            ("joue_tambour", 0, -0.75, 1.3, 10.0), ("joue_grosse_caisse", 0, -0.75, -1.35, -8.0)]
+OBJET_MUSICIEN = "musicien"                  # nom des disques réservés aux musiciens dans les obstacles : les marcheurs les contournent
 CACHE = {}
 
 
@@ -1900,7 +2087,7 @@ def couleurs_tenue(p):
     return haut + bas + tuple(p["teint"])
 
 
-def habille(a, p, clip, rng, sexe, vitesse=None):
+def habille(a, p, clip, rng, sexe, vitesse=None, pos=None):
     """Donne le personnage `p` (entrée de passants.json), sa tenue, son échelle et son mouvement au composant Mesh de l'acteur."""
     m = composant(a, "Mesh")
     mesh = charge(f"{P}/Personnages/{p['personnage']}/SKM_{p['personnage']}_v{p['variante']}")
@@ -1915,7 +2102,8 @@ def habille(a, p, clip, rng, sexe, vitesse=None):
         a.set_editor_property(nom_c, float(v))
     # L'animation : `override_animation_data` (état de la session) et la structure `animation_data` écrite par la propriété ne s'enregistrent pas avec l'acteur ;
     # les variables Anim et AnimPos, si : le BeginPlay du Blueprint les applique (graphe_teinte).
-    pos = rng.uniform(0.0, anim.get_editor_property("sequence_length"))
+    if pos is None:
+        pos = rng.uniform(0.0, anim.get_editor_property("sequence_length"))
     m.override_animation_data(anim, True, True, pos, 1.0)
     a.set_editor_property("Anim", anim)
     a.set_editor_property("AnimPos", float(pos))
@@ -2004,6 +2192,46 @@ TABLES = re.compile(r"^(gueridon|table_nappe)$")  # tables : un figurant assis �
 LIGNE_LIBRE = 0.75                                     # m entre un figurant debout et la ligne d'un marcheur
 
 
+def reserve_musiciens(vie, obs, par_nom):
+    """Places de la fanfare et des solistes, étui ouvert compris : décalées ensemble (3 m au plus) si l'une touche un objet, puis réservées dans les obstacles.
+    Rend [{nom, x, y, z, cap, membres: [(pose, rang, x, y, cap)], etui, spectateurs, r_public, r_min, arc}]."""
+    if not MUSICIENS or not EAL.does_asset_exist(f"{P}/Accessoires/SM_etui"):
+        log("pas de musiciens : Data/musiciens.json ou les instruments manquent")
+        return []
+    spect = [a for a in vie["activites"] if a["type"] == "musicien"]
+    voulus = [dict(FANFARE, nom="fanfare", pupitres=PUPITRES, etui=(1.95, 0.0), r_public=5.6, r_min=2.7, arc=55.0)]
+    for i, pose, rang, av in SOLISTES:
+        if i < len(spect):
+            m, c = spect[i], math.radians(spect[i]["cap"])
+            voulus.append({"nom": f"solo{i}", "x": m["x"] + av * math.cos(c), "y": m["y"] + av * math.sin(c), "z": m["z"], "cap": m["cap"], "rayon": 0.45, "pupitres": [(pose, rang, 0.0, 0.0, 0.0)],
+                           "etui": (1.15, 0.25), "spectateurs": max(int(m.get("spectateurs", 3)), 3), "r_public": max(float(m.get("rayon_public", 3.5)), 3.2), "r_min": 1.6, "arc": 88.0})
+    res = []
+    for g in voulus:
+        manque = [q for pose, rang, *_ in g["pupitres"] for q in [tuple(list(MUSICIENS[pose]["corps"])[rang].split(":"))] if (q[0], int(q[1])) not in par_nom]
+        if manque:
+            log("musiciens sans corps :", g["nom"], manque)
+            continue
+        c = math.radians(g["cap"])
+        monde = lambda x0, y0, av, ga: (x0 + av * math.cos(c) - ga * math.sin(c), y0 + av * math.sin(c) + ga * math.cos(c))
+        essais = [(0.0, 0.0)] + [(0.2 * k * math.cos(math.radians(22.5 * j)), 0.2 * k * math.sin(math.radians(22.5 * j))) for k in range(1, 16) for j in range(16)]
+        for ex, ey in essais:
+            x0, y0 = g["x"] + ex, g["y"] + ey
+            pts = [monde(x0, y0, av, ga) for _, _, av, ga, _ in g["pupitres"]]
+            if all(obs.libre(x, y, g["z"], 0.55) and not interdit(x, y) for x, y in pts) and obs.libre(*monde(x0, y0, *g["etui"]), g["z"], 0.4):
+                break
+        else:
+            log("musiciens sans place libre :", g["nom"], round(g["x"], 1), round(g["y"], 1))
+            continue
+        g.update(x=x0, y=y0, etui=monde(x0, y0, *g["etui"]), membres=[(pose, rang, *q, g["cap"] - tourne) for (pose, rang, _, _, tourne), q in zip(g["pupitres"], pts)])
+        res.append(g)
+        if ex or ey:
+            log("musiciens décalés :", g["nom"], "de", round(math.hypot(ex, ey), 1), "m")
+    for g in res:                                        # après toutes les recherches : un groupe ne gêne pas la recherche du suivant
+        for k, (x, y, r_) in enumerate([(g["x"], g["y"], g["rayon"]), (*g["etui"], 0.4)]):
+            obs._range(obstacles.Obstacle("disque", OBJET_MUSICIEN, (x, y, r_), 0.0, 2.2, None, f"{g['nom']}#{k}"))
+    return res
+
+
 def etape_placer():
     rng = random.Random(GRAINE)
     vie = lit_json(VIE)
@@ -2023,6 +2251,7 @@ def etape_placer():
     t_obs = time.time()
     obs = obstacles.Obstacles(EXPORT_INST.parent, VIE.parent / "city.json")
     log("objets solides (M4) :", len(obs.liste), "en", round(time.time() - t_obs, 1), "s")
+    musique = reserve_musiciens(vie, obs, par_nom)       # avant les marcheurs, qui contournent les musiciens
     m4 = {"trajets_verifies": 0, "trajets_fautifs_avant": 0, "corriges": 0, "en_file": 0, "raccourcis": 0, "retires": 0, "remplaces_sur_place": 0,
           "figurants_verifies": 0, "figurants_fautifs_avant": 0, "figurants_deplaces": 0, "figurants_retires": 0, "figurants_sur_trajets": 0, "figurants_decales_trajets": 0, "figurants_retires_trajets": 0, "objets_touches_avant": {}}
     m4_exemples = []                                     # trajets fautifs avant correction (pour le journal) : position, objet, ce qu'on en a fait
@@ -2266,13 +2495,15 @@ def etape_placer():
                         return True
         return False
 
-    def fige(x, y, z, cap, p, sexe, clip, assis=False, nom="Fige", activite="attente", profil=None, ancre=None):
-        """`ancre` : la place qui fait l'identité du passant (le spectacle pour son public), à défaut sa position."""
+    def fige(x, y, z, cap, p, sexe, clip, assis=False, nom="Fige", activite="attente", profil=None, ancre=None, pos=None):
+        """`ancre` : la place qui fait l'identité du passant (le spectacle pour son public), à défaut sa position. `pos` : instant de départ du clip ; donné pour un musicien,
+        dont la place a été réservée avant les marcheurs (`reserve_musiciens`) et ne bouge plus."""
         if interdit(x, y):
             return None
+        reserve = activite == "musicien"
         # (M4) pas dans un objet : un assis n'est jugé ni sur son siège ni (à table) sur la table ; sinon on le décale (moins d'1 m), sinon on ne le pose pas
         deg = 0.15 if assis else 0.30
-        filtre = (lambda ob: bool(ASSIS_SUR.match(ob.nom) or (activite == "table" and TABLES.match(ob.nom)))) if assis else None
+        filtre = (lambda ob: bool(ASSIS_SUR.match(ob.nom) or (activite == "table" and TABLES.match(ob.nom)))) if assis else (lambda ob: ob.nom == OBJET_MUSICIEN) if reserve else None
         m4["figurants_verifies"] += 1
         d0, ob0 = obs.plus_proche(x, y, z, filtre)
         if d0 < deg:
@@ -2297,7 +2528,7 @@ def etape_placer():
                 m4_exemples.append({"figurant": nom, "x": round(x, 2), "y": round(y, 2), "objets": [ob0.decrit()], "devenu": f"décalé de {math.dist(place, (x, y)):.1f} m"})
                 x, y = place
         # (M4) debout, pas sur la ligne d'un marcheur (corps + corps + jeu = 0,72 m, comme le greffon VCFoule) : il l'arrêterait pour de bon
-        if M4 and not assis and m4_routes and pres_ligne(x, y, LIGNE_LIBRE):
+        if M4 and not assis and not reserve and m4_routes and pres_ligne(x, y, LIGNE_LIBRE):
             m4["figurants_sur_trajets"] += 1
             place = None
             for r_ in [0.1 * k for k in range(1, 26 if not REMPLACE else 36)]:      # jusqu'à 2,5 m ; (lot 2) 3,5 m plutôt que de le retirer
@@ -2318,7 +2549,7 @@ def etape_placer():
         m4_figes.append((a.get_actor_label(), x, y, z, deg, filtre))
         if activite == "table":
             assis_table.append((x, y))
-        habille(a, p, clip, rng, sexe)
+        habille(a, p, clip, rng, sexe, pos=pos)
         ax, ay = ancre or (x, y)
         etiquette_dialogue(a, p, graine(p, activite, ax, ay), activite, profil)
         if assis:
@@ -2439,22 +2670,32 @@ def etape_placer():
             poses += 1
             compte["public"] += 1
         return poses
-    spect = [a for a in vie["activites"] if a["type"] == "musicien"]
-    for k, mu in enumerate(spect):
-        style = mu.get("style", "trompette")
-        anim, objets = STYLES.get(style, STYLES["trompette"])
-        p_, sx = une_personne(sexe=rng_a.choice("MMMF"))
-        if not EAL.does_asset_exist(f"{P}/Animations/{sx}/A_{sx}_{anim}"):
-            anim = "idle_neutral_01"
-        a = fige(mu["x"], mu["y"], mu["z"], mu["cap"], p_, sx, anim, nom=f"Musicien_{style}", activite="musicien", profil="musicien")
-        if sacs_ok and a is not None:
-            instrument = rng_a.choice(objets)
-            attache(a, instrument, etiquette=f"Instrument_{k}")
-            ajoute_objet(a, instrument)
-        compte["musiciens"] += 1
-        if a is not None and sum(1 for t_ in temoins if t_["cas"] == "musicien" and t_["style"] == style) < 1:
-            temoins.append({"cas": "musicien", "style": style, "x": mu["x"], "y": mu["y"], "z": mu["z"], "cap": mu["cap"], "nom": a.get_actor_label(), "sexe": sx})
-        public(mu["x"], mu["y"], mu["z"], mu["cap"], int(mu.get("spectateurs", 3)), float(mu.get("rayon_public", 3.5)))
+    ordre_pub = lambda g: (g["x"], g["y"], g["z"], g["cap"])
+    for k, g in enumerate(musique):
+        for pose, rang, x, y, cap in g["membres"]:
+            d = MUSICIENS[pose]
+            corps = list(d["corps"])[rang]
+            objets = list(d["corps"][corps])
+            who, var = corps.split(":")
+            nom_i = "micro" if pose.startswith("chante") else re.sub(r"_\d+$", "", objets[0])            # nom de l'instrument pour le dialogue
+            a = fige(x, y, g["z"], cap, par_nom[(who, int(var))], d["sexe"], pose, nom=f"Musicien_{nom_i}", activite="musicien", profil="musicien", pos=0.0)
+            if a is None:
+                raise RuntimeError(f"musicien sans place : {pose} à {x:.1f}, {y:.1f}")
+            for o in objets:
+                if attache(a, o, etiquette=f"Instrument_{k}_{o}") is None:
+                    raise RuntimeError(f"instrument absent : {o} (sous-étape accessoires)")
+            ajoute_objet(a, nom_i)
+            compte["musiciens"] += 1
+            temoins.append({"cas": "musicien", "style": f"{g['nom']}_{nom_i}", "objet": objets[0], "x": round(x, 2), "y": round(y, 2), "z": g["z"], "cap": round(cap, 1),
+                            "nom": a.get_actor_label(), "sexe": d["sexe"]})
+        ex, ey = g["etui"]
+        s_ = acteurs().spawn_actor_from_class(unreal.StaticMeshActor, ue_vec(ex, ey, g["z"]), unreal.Rotator(0, 0, ue_cap(g["cap"]) - 90.0))     # ouvert vers le public
+        s_.static_mesh_component.set_static_mesh(charge(f"{P}/Accessoires/SM_etui"))
+        s_.set_actor_label(f"Etui_{k}")
+        s_.set_folder_path("Foule/Accessoires")
+        n_pub = public(*ordre_pub(g), g["spectateurs"], g["r_public"], arc=g["arc"], rmin=g["r_min"])
+        log("musique :", g["nom"], len(g["membres"]), "musicien(s) à", round(g["x"], 1), round(g["y"], 1), "; public :", n_pub)
+    temoins += [{"cas": "groupe", "style": g["nom"], "x": g["x"], "y": g["y"], "z": g["z"], "cap": g["cap"]} for g in musique if len(g["membres"]) > 1]
     for k, v in enumerate([a for a in vie["activites"] if a["type"] == "regarder" and a.get("objet") == "chevalet"]):
         if rng_a.random() > 0.7:
             continue

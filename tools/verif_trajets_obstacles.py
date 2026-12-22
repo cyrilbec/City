@@ -68,6 +68,7 @@ def main():
     sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
     import foule
     foule.composant = lambda a, nom: Faux(f"composant {nom}")     # (les faux acteurs n'ont pas de composants)
+    foule.attache = lambda a, nom, **k: Faux(nom)                  # (le décalage d'un objet porté se calcule sur l'os d'une vraie animation)
     try:
         compte = foule.etape_placer()
     except foule.TrajetsFautifs as e:

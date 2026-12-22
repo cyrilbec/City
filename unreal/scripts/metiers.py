@@ -434,7 +434,8 @@ def livreurs(pl, vie, rng, nb=6):
 # ------------------------------------------------------------------ balayeurs
 def balayeurs(pl, vie, nb=2, pres=(-64.0, -5.2)):
     """Boucle du caniveau d'un pâté de la rue Bourbon (fermée aux voitures) : le long d'un bord de la chaussée, traversée au bout du pâté, retour
-    le long de l'autre bord. Les pâtés les plus proches de `pres` dont toute la boucle est libre."""
+    le long de l'autre bord. Les pâtés les plus proches de `pres` dont toute la boucle est libre ; à défaut (un seul figurant suffit à barrer
+    un pâté entier), la plus longue partie libre d'un pâté, de 24 m au moins."""
     net = pl.net
     ar = [e for e in net.E if e.get("rue") == "Bourbon St" and e["type"] == "rue_pietonne"]
     if not ar:
@@ -452,23 +453,38 @@ def balayeurs(pl, vie, nb=2, pres=(-64.0, -5.2)):
     pates = [(a, b) for a, b in zip(bouts, bouts[1:]) if b - a > 40.0]
     pates.sort(key=lambda ab: abs((ab[0] + ab[1]) / 2 - pres[0]))
     res = []
-    for a, b in pates:
+    e = larg / 2 - 0.45
+
+    def essaie(x0, x1):
+        """Boucle fermée (sens trigonométrique) entre x0 et x1 : bord sud vers l'est, demi-cercle de rayon e en travers de la chaussée, bord nord
+        vers l'ouest, demi-cercle de retour. None si elle n'est pas libre."""
+        y0 = yax((x0 + x1) / 2)
+        boucle = [(x0, y0 - e), (x1, y0 - e)] + [(x1 + e * math.cos(-math.pi / 2 + math.pi * t / 12), y0 + e * math.sin(-math.pi / 2 + math.pi * t / 12)) for t in range(1, 12)] + \
+                 [(x1, y0 + e), (x0, y0 + e)] + [(x0 + e * math.cos(math.pi / 2 + math.pi * t / 12), y0 + e * math.sin(math.pi / 2 + math.pi * t / 12)) for t in range(1, 12)]
+        boucle = dense(boucle + [boucle[0]], 0.25)[:-1]
+        if any(pl.pres_fige(x, y, 1.2) for x, y in boucle[::4]):
+            return None
+        b3 = [(x, y, 0.0) for x, y in boucle]
+        return None if controle(pl.obs, {"genre": "balayeur", "_boucle": b3, "acteur": "?"}) else b3
+
+    for a, b in pates:                                            # pâtés entiers
         if len(res) >= nb:
-            break
+            return res
         for retrait in (9.0, 12.0, 15.0, 18.0):
-            x0, x1 = a + retrait, b - retrait
-            y0 = yax((x0 + x1) / 2)
-            e = larg / 2 - 0.45
-            # boucle fermée (sens trigonométrique) : bord sud vers l'est, demi-cercle de rayon e en travers de la chaussée, bord nord vers l'ouest,
-            # demi-cercle de retour
-            boucle = [(x0, y0 - e), (x1, y0 - e)] + [(x1 + e * math.cos(-math.pi / 2 + math.pi * t / 12), y0 + e * math.sin(-math.pi / 2 + math.pi * t / 12)) for t in range(1, 12)] + \
-                     [(x1, y0 + e), (x0, y0 + e)] + [(x0 + e * math.cos(math.pi / 2 + math.pi * t / 12), y0 + e * math.sin(math.pi / 2 + math.pi * t / 12)) for t in range(1, 12)]
-            boucle = dense(boucle + [boucle[0]], 0.25)[:-1]
-            b3 = [(x, y, 0.0) for x, y in boucle]
-            m = {"genre": "balayeur", "_boucle": b3, "acteur": "?"}
-            if not controle(pl.obs, m) and all(not pl.pres_fige(x, y, 1.2) for x, y in boucle[::4]):
+            b3 = essaie(a + retrait, b - retrait)
+            if b3:
                 res.append({"genre": "balayeur", "_boucle": b3, "pate": (a, b)})
                 break
+    pris = {m["pate"] for m in res}
+    for a, b in pates:                                            # à défaut : une partie de pâté, la plus longue d'abord
+        if len(res) >= nb:
+            break
+        if (a, b) in pris:
+            continue
+        fen = [(x0, x0 + long_) for long_ in range(int(b - a - 18.0), 23, -4) for x0 in [a + 9.0 + 2.0 * i for i in range(int((b - a - 18.0 - long_) / 2.0) + 1)]]
+        b3 = next((q for q in (essaie(*f) for f in fen) if q), None)
+        if b3:
+            res.append({"genre": "balayeur", "_boucle": b3, "pate": (a, b)})
     return res
 
 
