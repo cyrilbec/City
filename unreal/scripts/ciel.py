@@ -6,6 +6,7 @@ niveau ouvert, créés s'ils manquent : on peut donc rejouer sans reconstruire l
 Échelle des unités : le soleil vaut 10 lux (comme dans les premiers essais) ; l'exposition manuelle (`EXPOSITION_JOUR`) la ramène à l'image. Les
 émissions des matériaux (materiaux_ue.EM_UNITE) sont rapportées à cette échelle : une surface blanche au soleil à 45 degrés vaut 10 x cos(45) / pi = 2,25.
 """
+import importlib
 import json
 import math
 import os
@@ -24,8 +25,8 @@ def rgb(r, g, b):
 
 
 # réglages (variables d'environnement pour les essais)
-EXPOSITION_JOUR = float(ENV.get("VC_EXPOSITION") or 10.7)       # auto_exposure_bias (exposition manuelle) de jour : rues étroites (la plus grande part du quartier) ; place et altitude : volumes PP_Zone_* (optique_ue.py)
-EXPOSITION_NUIT = float(ENV.get("VC_EXPOSITION_NUIT") or 10.4)
+EXPOSITION_JOUR = float(ENV.get("VC_EXPOSITION") or 11.05)       # auto_exposure_bias (exposition manuelle) de jour : rues étroites (la plus grande part du quartier) ; place et altitude : volumes PP_Zone_* (optique_ue.py)
+EXPOSITION_NUIT = float(ENV.get("VC_EXPOSITION_NUIT") or 10.15)
 SOLEIL_LUX = float(ENV.get("VC_SOLEIL") or 10.0)
 SOLEIL_NUIT = float(ENV.get("VC_SOLEIL_NUIT") or 1.2)
 CIEL_JOUR = float(ENV.get("VC_CIEL") or 0.9)
@@ -37,30 +38,33 @@ COULEUR_SOLEIL_JOUR = rgb(255, 254, 252)         # presque neutre : un soleil fr
 LAMPE_MULT = float(ENV.get("VC_LAMPES") or 2.0)               # facteur sur l'intensité des lampes (créées et rejouées par bascule) : une lampe par lanterne, depuis que les doublons (2 x 2187) sont supprimés, 2 = l'éclairage du jeu d'avant
 # lampes de nuit : module -> (candelas, couleur, rayon d'atténuation cm). ~2300 K pour les lanternes, ~2200 K pour le gaz.
 LAMPES = {"street_lantern": (350.0, (1.0, 0.7, 0.4), 1200.0), "gas_lamp": (140.0, (1.0, 0.62, 0.32), 800.0)}
+# Étalonnage du 22/12 calé sur les photos de references/french_quarter (UNREAL.md, « Étalonnage sur les photos ») : noirs plus profonds, blancs plus clairs, dominante orange retirée.
 # étalonnage de jour (tonemapper « filmic » réglé pour approcher AgX Medium High Contrast de Cycles : sommets moins brûlés, ombres relevées, couleurs moins saturées)
-FILM = dict(film_slope=float(ENV.get("VC_FS") or 0.8), film_toe=float(ENV.get("VC_FT") or 0.55), film_shoulder=float(ENV.get("VC_FH") or 0.26),
+FILM = dict(film_slope=float(ENV.get("VC_FS") or 0.88), film_toe=float(ENV.get("VC_FT") or 0.55), film_shoulder=float(ENV.get("VC_FH") or 0.26),
             film_black_clip=0.0, film_white_clip=0.04)
-SATURATION = float(ENV.get("VC_SAT") or 1.0)
+SATURATION = float(ENV.get("VC_SAT") or 0.97)
+CONTRASTE = float(ENV.get("VC_CON") or 1.08)
+TEMPERATURE = float(ENV.get("VC_TEMP") or 6300)      # plus haut = image plus chaude
 # Ombres : la lumière du ciel d'Unreal (capture temps réel) ignore la teinte de SkyLight.light_color et reste très bleue, là où Cycles a des ombres neutres-chaudes
 # (rebonds multiples). On réchauffe donc le ciel capturé (facteur de luminance de l'atmosphère) et les ombres de l'image (gain des ombres du post-traitement).
 LUMINANCE_JOUR = (1.0, 0.98, 0.96)
-GAIN_OMBRES_JOUR, MAX_OMBRES_JOUR = tuple(float(v) for v in (ENV.get("VC_GAIN_OMBRES") or "1.4,1.3,1.2").split(",")), float(ENV.get("VC_MAX_OMBRES") or 0.3)    # ombres relevées : Lumen laisse les rues à l'ombre bien plus noires que Cycles
+GAIN_OMBRES_JOUR, MAX_OMBRES_JOUR = tuple(float(v) for v in (ENV.get("VC_GAIN_OMBRES") or "1.3,1.27,1.22").split(",")), float(ENV.get("VC_MAX_OMBRES") or 0.3)    # ombres relevées : Lumen laisse les rues à l'ombre bien plus noires que Cycles
 GAIN_OMBRES_NUIT, MAX_OMBRES_NUIT = (1.0, 1.0, 1.0), 0.45
-SATURATION_NUIT = 1.0
+SATURATION_NUIT = 0.92
 LUMINANCE_NUIT = tuple(float(v) for v in (ENV.get("VC_LUMINANCE_NUIT") or "20,130,520").split(","))
 BRUME_JOUR = float(ENV.get("VC_BRUME") or 0.003)
 # Optique et exposition locale (comme blender/optique.py : voile sur les hautes lumières le jour, halos de nuit, vignettage léger, grain très fin, brume qui noie l'horizon).
 # Réglages d'essai : variables VC_* ou variantes `o_*` de capture.py (voir optique_ue.essai) ; l'exposition selon le lieu est dans optique_ue.py (volumes PP_Zone_*).
-GRAIN = float(ENV.get("VC_GRAIN") or 0.05)
-OPTIQUE_JOUR = dict(bloom_intensity=0.3, vignette_intensity=0.3, film_grain_intensity=GRAIN)
-OPTIQUE_NUIT = dict(bloom_intensity=float(ENV.get("VC_BLOOM_NUIT") or 0.6), vignette_intensity=0.35, film_grain_intensity=GRAIN * 1.4)
+GRAIN = float(ENV.get("VC_GRAIN") or 0.08)
+OPTIQUE_JOUR = dict(bloom_intensity=0.45, vignette_intensity=0.38, film_grain_intensity=GRAIN, scene_fringe_intensity=0.2, sharpen=0.3)     # objectif : léger liseré de couleur aux bords, netteté
+OPTIQUE_NUIT = dict(bloom_intensity=float(ENV.get("VC_BLOOM_NUIT") or 0.6), vignette_intensity=0.4, film_grain_intensity=GRAIN * 1.4)
 if hasattr(unreal, "BloomMethod"):                       # halos par convolution (FFT) la nuit : étoiles et halos des lampes, plus proches des halos de Cycles que le bloom standard
     OPTIQUE_NUIT["bloom_method"] = unreal.BloomMethod.BM_FFT
     OPTIQUE_JOUR["bloom_method"] = unreal.BloomMethod.BM_SOG
 # exposition locale du moteur : tasse les hautes lumières (ciel, murs au soleil) et relève les ombres (galeries, rues étroites) sans toucher aux tons moyens
-EXPO_LOCALE_JOUR = dict(local_exposure_highlight_contrast_scale=float(ENV.get("VC_LXH") or 0.85), local_exposure_shadow_contrast_scale=float(ENV.get("VC_LXS") or 0.4),
+EXPO_LOCALE_JOUR = dict(local_exposure_highlight_contrast_scale=float(ENV.get("VC_LXH") or 0.95), local_exposure_shadow_contrast_scale=float(ENV.get("VC_LXS") or 0.48),
                         local_exposure_detail_strength=1.0)
-EXPO_LOCALE_NUIT = dict(local_exposure_highlight_contrast_scale=0.8, local_exposure_shadow_contrast_scale=0.85, local_exposure_detail_strength=1.0)
+EXPO_LOCALE_NUIT = dict(local_exposure_highlight_contrast_scale=0.82, local_exposure_shadow_contrast_scale=0.82, local_exposure_detail_strength=1.0)
 # brume d'horizon : la perspective aérienne de l'atmosphère est étirée (le fleuve et les faubourgs lointains prennent la couleur du ciel, comme la brume de Cycles : 1 200 à 4 000 m)
 PERSPECTIVE_ECHELLE = float(ENV.get("VC_PERSPECTIVE") or 4.0)
 NOM_PERSPECTIVE = next((p for p in dir(unreal.SkyAtmosphereComponent) if "aerial" in p and "view_distance_scale" in p), "aerial_pespective_view_distance_scale")   # (le moteur écrit « Pespective »)
@@ -144,9 +148,9 @@ def applique_jour(cams, ref="square"):
     regle(pp, unbound=True)
     s = pp.get_editor_property("settings")
     pp_regle(s, auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=EXPOSITION_JOUR,
-             white_temp=float(ENV.get("VC_TEMP") or 7000), **OPTIQUE_JOUR, **EXPO_LOCALE_JOUR, **FILM)
+             white_temp=TEMPERATURE, **OPTIQUE_JOUR, **EXPO_LOCALE_JOUR, **FILM)
     pp_regle(s, color_gain_shadows=unreal.Vector4(*GAIN_OMBRES_JOUR, 1.0), color_correction_shadows_max=MAX_OMBRES_JOUR)
-    pp_regle(s, color_saturation=unreal.Vector4(SATURATION, SATURATION, SATURATION, 1.0), reflection_method=getattr(unreal.ReflectionMethod, "LUMEN", None))
+    pp_regle(s, color_contrast=unreal.Vector4(1.0, 1.0, 1.0, CONTRASTE), color_saturation=unreal.Vector4(SATURATION, SATURATION, SATURATION, 1.0), reflection_method=getattr(unreal.ReflectionMethod, "LUMEN", None))
     pp_regle(s, lumen_scene_lighting_quality=2.0, lumen_final_gather_quality=2.0, lumen_reflection_quality=2.0,
              lumen_scene_detail=2.0, lumen_scene_view_distance=20000.0)
     pp.set_editor_property("settings", s)
@@ -271,6 +275,8 @@ def lampes_niveau(export, cams, rayon_m=None):
     """(Re)crée les lampes éteintes (toutes celles de la ville par défaut ; `VC_RAYON_LAMPES` limite à un rayon autour des vues `nuit` et `square`) : enregistrées avec le niveau."""
     rayon = rayon_m or float(ENV.get("VC_RAYON_LAMPES") or 0)               # 0 : toute la ville (MegaLights : les lampes ne coûtent que celles qui sont chargées)
     log("lampes déjà dans le niveau avant le rejeu :", efface_lampes())
+    import projecteurs                                       # à part : un réglage de projecteur ne refait que l'étape `lampes`
+    projecteurs = importlib.reload(projecteurs)
     n = 0
     if rayon <= 0:
         n = cree_lampes(export, None, 0)                                      # une seule passe : un point de lumière par lanterne et par réverbère de instances.bin
@@ -279,7 +285,7 @@ def lampes_niveau(export, cams, rayon_m=None):
             lm = (cams.get(ref) or {}).get("lieu_m")
             if lm:
                 n += cree_lampes(export, lm, rayon)
-    log("lampes éteintes créées :", n)
+    log("lampes éteintes créées :", n, "; projecteurs des monuments :", projecteurs.cree(export))
     return n
 
 

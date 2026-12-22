@@ -103,7 +103,7 @@
   "lit": [
    "Col"
   ],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "brick",
   "source": "ue_v2"
  },
@@ -115,7 +115,7 @@
    "geometrie_position"
   ],
   "lit": [],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "brickpave",
   "source": "ue_v2"
  },
@@ -996,7 +996,7 @@
    "geometrie_position"
   ],
   "lit": [],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "flagstone",
   "source": "ue_v2"
  },
@@ -2081,7 +2081,7 @@
   "lit": [
    "Col"
   ],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "roof",
   "source": "ue_v2"
  },
@@ -2577,7 +2577,7 @@
   "lit": [
    "Col"
   ],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "w_sw_brick",
   "source": "ue_v2"
  },
@@ -2619,7 +2619,7 @@
   "lit": [
    "Col"
   ],
-  "maitre": "M_SurfaceRelief",
+  "maitre": "M_Surface",
   "slot": "w_sw_flag",
   "source": "ue_v2"
  },

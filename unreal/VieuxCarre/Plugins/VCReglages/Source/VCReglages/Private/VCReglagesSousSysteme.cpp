@@ -211,6 +211,8 @@ void UVCReglagesSousSysteme::Construire()
 	   50, 67, 100, TEXT("Part des pixels réellement calculés ; DLSS reconstruit le reste. Le levier le plus fort sur la carte graphique."));
 	Cv(TEXT("dlss"), TEXT("Reconstruction"), TEXT("r.NGX.DLSS.Enable"), { {TEXT("TSR (moteur)"), 0}, {TEXT("DLSS 4"), 1} }, 1, 1, 1,
 	   TEXT("DLSS (cœurs tensoriels de la carte) est plus net et moins coûteux que TSR à échelle égale."));
+	Cv(TEXT("fg"), TEXT("Génération d'images (DLSS)"), TEXT("vc.fg"), { {TEXT("non"), 0}, {TEXT("x2"), 2}, {TEXT("x3"), 3}, {TEXT("x4"), 4} }, X, X, X,
+	   TEXT("La carte invente 1, 2 ou 3 images entre deux images calculées : mouvement bien plus fluide, mais commandes pas plus vives. À couper si l'image bave autour de Camille."));
 	Cv(TEXT("maxfps"), TEXT("Images/s maximum"), TEXT("t.MaxFPS"), { {TEXT("sans limite"), 0}, {TEXT("30"), 30}, {TEXT("60"), 60}, {TEXT("90"), 90}, {TEXT("120"), 120} }, X, X, X,
 	   TEXT("Plafond d'images par seconde : une cadence régulière paraît plus fluide qu'une cadence haute qui varie."));
 	Cv(TEXT("vsync"), TEXT("Synchronisation verticale"), TEXT("r.VSync"), OuiNon, X, X, X, TEXT("Supprime les déchirures de l'image ; ajoute un peu de latence."));
@@ -379,11 +381,41 @@ bool UVCReglagesSousSysteme::Tick(float Dt)
 	}
 	DtLisse = FMath::Lerp(DtLisse, FMath::Max(float(FApp::GetDeltaTime()), 0.0001f), 0.05f);
 	GpuLisse = FMath::Lerp(GpuLisse, float(FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles())), 0.05f);
+	static double ProchainReleve = 0.0;
+	if (Maintenant >= ProchainReleve)          // une ligne au journal toutes les 20 s : cadence réelle chez le joueur, génération d'images comprise
+	{
+		ProchainReleve = Maintenant + 20.0;
+		UE_LOG(LogVCReglages, Display, TEXT("cadence : %s"), *TextePerf());
+	}
 	return true;
+}
+
+/** Images/s réellement affichées avec la génération d'images (0 si elle est coupée), demandées au greffon de NVIDIA par son nom : aucune dépendance à la compilation. */
+float UVCReglagesSousSysteme::ImagesAffichees()
+{
+	const IConsoleVariable* Fg = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streamline.DLSSG.Enable"));
+	UClass* C = Fg && Fg->GetInt() != 0 ? FindObject<UClass>(nullptr, TEXT("/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG")) : nullptr;
+	UFunction* F = C ? C->FindFunctionByName(TEXT("GetDLSSGFrameTiming")) : nullptr;
+	if (!F)
+	{
+		return 0.f;
+	}
+	struct { float Hertz = 0.f; int32 Images = 0; } P;
+	if (F->ParmsSize != sizeof(P))
+	{
+		return 0.f;
+	}
+	C->GetDefaultObject()->ProcessEvent(F, &P);
+	return P.Images > 1 ? P.Hertz : 0.f;
 }
 
 FString UVCReglagesSousSysteme::TextePerf() const
 {
+	if (const float Affichees = ImagesAffichees(); Affichees > 0.f)
+	{
+		return FString::Printf(TEXT("%.0f images/s affichées, %.0f calculées   image %.1f ms   carte graphique %.1f ms   rendu (processeur) %.1f ms"),
+			Affichees, 1.f / DtLisse, DtLisse * 1000.f, GpuLisse, FPlatformTime::ToMilliseconds(GRenderThreadTime));
+	}
 	return FString::Printf(TEXT("%.0f images/s   image %.1f ms   carte graphique %.1f ms   rendu (processeur) %.1f ms"),
 		1.f / DtLisse, DtLisse * 1000.f, GpuLisse, FPlatformTime::ToMilliseconds(GRenderThreadTime));
 }

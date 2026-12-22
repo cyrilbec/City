@@ -29,6 +29,8 @@ LIEUX = {
     "bourbon": dict(lieu=(-6400, 515.95, 190, 180)), "jackson": dict(lieu=(518, 30000, 190, -90)), "portail": dict(lieu=(535, 21600, 190, -90)),
     "fanfare": dict(lieu=(-900, 32500, 190, -90)), "nef": dict(lieu=(485, 19300, 260, -90)), "berge": dict(lieu=(465, 38146, 540, -90)),
     "bourbon_nuit": dict(lieu=(-6400, 515.95, 190, 180), nuit=1), "jackson_nuit": dict(lieu=(518, 30000, 190, -90), nuit=1),
+    # vues des photos de référence (comparaison d'image, chantier graphique)
+    "angle": dict(lieu=(5280, 11532, 190, -37.5), tangage=6), "rue": dict(lieu=(-35700, 11352, 190, -1.5), tangage=0), "aerien": dict(lieu=(-5762, 41474, 6200, -70.8), tangage=-15, vitesse=1, cap=-70.8, tour=0), "angle_nuit": dict(lieu=(5280, 11532, 190, -37.5), tangage=6, nuit=1),
     "course": dict(lieu=(-30000, 515.95, 190, 0), vitesse=520, cap=0, duree=40, tour=0),
 }
 
@@ -36,14 +38,14 @@ LIEUX = {
 def plan(nom, a):
     variantes = json.loads(Path(a.variantes).read_text(encoding="utf-8")) if a.variantes else [{"nom": ""}]
     et = []
-    lieux = a.lieux.split(",") if a.lieux else list(LIEUX)
+    lieux = a.lieux.split(",") if a.lieux else [k for k, v in LIEUX.items() if "tangage" not in v]
     for li in lieux:
         d = LIEUX[li]
         for k, v in enumerate(variantes):
             duree = d.get("duree", a.duree)
             et.append({"nom": li + ("_" + v["nom"] if v["nom"] else ""), "lieu": d["lieu"], "nuit": d.get("nuit", 0), "preset": v.get("preset", a.preset),
                        "reglages": {**{r.split("=")[0]: float(r.split("=")[1]) for r in a.regle}, **v.get("reglages", {})}, "commandes": a.cvar + v.get("commandes", []),
-                       "pose": a.pose, "duree": duree, "tour": d.get("tour", 360 / duree), "vitesse": d.get("vitesse", 0), "cap": d.get("cap", 0), "capture": int(a.capture), "csv": int(a.csv)})
+                       "pose": a.pose, "duree": duree, "tour": d.get("tour", 360 / duree), "vitesse": d.get("vitesse", 0), "cap": d.get("cap", 0), "tangage": d.get("tangage", -6), "capture": int(a.capture), "csv": int(a.csv)})
             if a.trace:                                          # profil par fonction (perf.py profil <nom> <étape>)
                 f = (PERF / nom / (et[-1]["nom"] + ".utrace")).as_posix()
                 et[-1].update(debut=[f"Trace.File {f} cpu,frame"], fin=["Trace.Stop"])
@@ -89,7 +91,7 @@ def lance(nom, a):
     (d / "mesures.json").unlink(missing_ok=True)
     w, h = a.res.split("x")
     cmd = ([str(EXE)] if a.exe else [str(EDITEUR), str(PROJET), "/Game/Ville/L_VieuxCarre", "-game"]) + [
-        f"-VCPerf={(d / 'plan.json').as_posix()}", "-RenderOffScreen", "-windowed", f"-ResX={w}", f"-ResY={h}", "-ForceRes", "-nosplash", "-unattended", "-NoSound", "-NoVSync",
+        f"-VCPerf={(d / 'plan.json').as_posix()}", *(["-VCFocus"] if a.fenetre else ["-RenderOffScreen"]), "-windowed", f"-ResX={w}", f"-ResY={h}", "-ForceRes", "-nosplash", "-unattended", "-NoSound", "-NoVSync",
         f"-abslog={(d / 'jeu.log').as_posix()}"] + a.arg
     with Verrous():
         t = time.time()
@@ -126,7 +128,7 @@ def rapport(noms):
         print(f"{'étape':34}{'i/s':>7}{'méd':>7}{'p95':>7}{'p99':>7}{'max':>7}{'>33':>5}{'jeu':>7}{'rendu':>7}{'rhi':>6}{'gpu':>7}  charge")
         for m in lit(nom).values():
             print(f"{m['nom']:34}{m['ips']:7.1f}{m['mediane_ms']:7.1f}{m['p95_ms']:7.1f}{m['p99_ms']:7.1f}{m['max_ms']:7.0f}{m['sup_33ms']:5.0f}{m['jeu_ms']:7.1f}{m['rendu_ms']:7.1f}{m['rhi_ms']:6.1f}"
-                  f"{m['gpu_ms']:7.1f}  {m['chargement_s']:.0f} s  {m['taille']}")
+                  f"{m['gpu_ms']:7.1f}  {m['chargement_s']:.0f} s  {m['taille']}" + (f"  affichées {m['affichees']:.0f}" if m.get("affichees") else ""))
 
 
 def colonnes(nom, etape, n=30):
@@ -185,7 +187,7 @@ if __name__ == "__main__":
     ap.add_argument("--limite", type=float, default=1800)
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--fils", default="GameThread")
-    for o in ("csv", "capture", "exe", "trace"):
+    for o in ("csv", "capture", "exe", "trace", "fenetre"):
         ap.add_argument("--" + o, action="store_true")
     a = ap.parse_args()
     if a.nom == "rapport":

@@ -43,10 +43,7 @@ def sg(n):
 
 
 DLSS = ["r.NGX.DLSS.Enable 1", "r.NGX.DLSS.Preset 11"]                 # préréglage K : modèle « transformer » de DLSS 4
-# Génération d'images (Streamline DLSS-G) : DÉSACTIVÉE. Dans ce moteur (UE 5.9, plugins Streamline 8.9.1, pilote NVIDIA 621.47), le .exe plante dès que Streamline est
-# initialisé : à la création de la fenêtre (le fournisseur de chaîne d'échange de DLSS-G, FD3D12Viewport::Init) ou, sans lui, dans UEngine::SetPresentLatencyMarkerStart (Reflex).
-# `r.Streamline.InitializePlugin=0` (DefaultEngine.ini, [SystemSettings]) le garde inactif ; DLSS Super Resolution (NGX) marche. Pour réessayer : retirer cette ligne et mettre
-# VC_FG=1 (les lignes ci-dessous s'ajoutent alors aux réglages F1 et F2).
+# Génération d'images (Streamline DLSS-G) : réglée par le greffon VCStreamline (variable vc.fg, menu de réglages), pas par les préréglages ; VC_FG=1 ne sert plus qu'à un essai.
 FG = ["r.Streamline.DLSSG.FramesToGenerate 1", "r.Streamline.DLSSG.Enable 1"] if ENV.get("VC_FG") == "1" else []
 PRESETS = {
     # F1 : fluide. DLSS Performance (50 %), Lumen en lancer de rayons mais éclairage des impacts par le cache de surface, ombres des lampes à 2 échantillons

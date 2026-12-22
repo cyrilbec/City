@@ -112,7 +112,7 @@ void UVCPerfSousSysteme::Aller()
 		C->GetCharacterMovement()->SetMovementMode(MOVE_Flying);     // le temps que le sol soit chargé
 		C->GetCharacterMovement()->StopMovementImmediately();
 		C->TeleportTo(Position, FRotator(0.f, Lacet, 0.f), false, true);
-		PC->SetControlRotation(FRotator(-6.f, Lacet, 0.f));
+		PC->SetControlRotation(FRotator(float(Nombre(E, TEXT("tangage"), -6.0)), Lacet, 0.f));
 	}
 	const bool bVoulue = Nombre(E, TEXT("nuit"), 0.0) > 0.5;
 	if (R)
@@ -211,7 +211,7 @@ bool UVCPerfSousSysteme::Tick(float Dt)
 		Lacet += float(Nombre(E, TEXT("tour"), 0.0)) * Image / 1000.f;
 		if (PC)
 		{
-			PC->SetControlRotation(FRotator(-6.f, Lacet, 0.f));
+			PC->SetControlRotation(FRotator(float(Nombre(E, TEXT("tangage"), -6.0)), Lacet, 0.f));
 		}
 		const double Vitesse = Nombre(E, TEXT("vitesse"), 0.0);
 		if (Vitesse > 0.0 && C)
@@ -227,7 +227,7 @@ bool UVCPerfSousSysteme::Tick(float Dt)
 				const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
 				if (PC && E->TryGetArrayField(TEXT("lieu"), L) && L->Num() >= 4)
 				{
-					PC->SetControlRotation(FRotator(-6.f, float((*L)[3]->AsNumber()), 0.f));     // toujours le même cadre
+					PC->SetControlRotation(FRotator(float(Nombre(E, TEXT("tangage"), -6.0)), float((*L)[3]->AsNumber()), 0.f));     // toujours le même cadre
 				}
 				Suite(EPhase::Capture);
 			}
@@ -298,6 +298,7 @@ void UVCPerfSousSysteme::FinMesure()
 	}
 	R->SetNumberField(TEXT("images"), Images.Num());
 	R->SetNumberField(TEXT("ips"), M > 0.0 ? 1000.0 / M : 0.0);
+	R->SetNumberField(TEXT("affichees"), UVCReglagesSousSysteme::ImagesAffichees());      // génération d'images : images/s à l'écran en fin d'étape (0 : coupée)
 	R->SetNumberField(TEXT("mediane_ms"), Centile(Images, .5));
 	R->SetNumberField(TEXT("p95_ms"), Centile(Images, .95));
 	R->SetNumberField(TEXT("p99_ms"), Centile(Images, .99));

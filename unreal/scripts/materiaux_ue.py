@@ -120,11 +120,16 @@ REGL_RELIEF = dict(srgb=False, compression_settings=TC.TC_GRAYSCALE)            
 REGL_NORMALE = dict(srgb=False, compression_settings=TC.TC_NORMALMAP, flip_green_channel=True)       # Poly Haven : normales OpenGL
 
 
+CUITES = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures"
+RELIEF_NANITE = ENV.get("VC_RELIEF_NANITE") == "1"        # déplacement Nanite (V13) : remplacé par la parallaxe du lot 2, qui se voit et ne coûte pas 8 ms
+
+
 def textures_defaut():
     """T_Blanc (couleur), T_Masque (rugosité) et T_NormalePlate : valeurs des paramètres de texture quand il n'y a pas de photo."""
     tmp = PROJET / "Intermediate" / "VC_tex"
     for nom, rgb, regl in (("T_Blanc", (255, 255, 255), REGL_COULEUR), ("T_Masque", (255, 255, 255), REGL_MASQUE),
-                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE), ("T_Gris", (128, 128, 128), REGL_RELIEF)):
+                           ("T_NormalePlate", (128, 128, 255), REGL_NORMALE), ("T_Gris", (128, 128, 128), REGL_RELIEF),
+                           ("T_Usure", (128, 128, 128), dict(srgb=False, compression_settings=TC.TC_BC7))):      # remplacée par textures/usure/usure.png si elle est cuite
         f = tmp / (nom + ".png")
         if not f.exists():
             _png_uni(f, rgb)
@@ -144,14 +149,20 @@ def textures_de_ville():
         res[nom] = {"C": importe(d / "diff.jpg", TEXD, f"T_{nom}_C", **REGL_COULEUR),
                     "R": importe(d / "rough.jpg", TEXD, f"T_{nom}_R", **REGL_MASQUE),
                     "N": importe(d / "nor.jpg", TEXD, f"T_{nom}_N", **REGL_NORMALE)}
+        paquet = CUITES / "paquet" / f"{nom}.png"             # lot 2 (22/12) : creux, rugosité et hauteur en une image (cuire_usure.py), même mémoire que la rugosité seule
+        if paquet.exists():
+            res[nom]["R"] = importe(paquet, TEXD, f"T_{nom}_P", **REGL_MASQUE)
+            res[nom]["P"] = True
         d_ = d / "disp.jpg"                                   # V13 : vraie carte de déplacement de Poly Haven (blanc = haut), pour M_SurfaceRelief
-        if nom in RELIEF_TEX and d_.exists():
+        if RELIEF_NANITE and nom in RELIEF_TEX and d_.exists():
             res[nom]["H"] = importe(d_, TEXD, f"T_{nom}_D", **REGL_RELIEF)
     cuit = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "aggregate"       # unreal/scripts/cuire_gravillon.py : béton lavé de Jackson Square
     if (cuit / "diff.png").exists():
         res["gravillon"] = {"C": importe(cuit / "diff.png", TEXD, "T_gravillon_C", force=True, **REGL_COULEUR),
                             "R": importe(cuit / "rough.png", TEXD, "T_gravillon_R", **REGL_MASQUE),
                             "N": importe(cuit / "nor.png", TEXD, "T_gravillon_N", **REGL_NORMALE)}
+    if (CUITES / "usure" / "usure.png").exists():
+        importe(CUITES / "usure" / "usure.png", TEXD, "T_Usure", force=True, srgb=False, compression_settings=TC.TC_BC7)
     abri = PROJET.parent.parent / "out" / "vieux_carre" / "unreal" / "textures" / "abri" / "abri_vent.png"       # unreal/scripts/cuire_abri_vent.py : où les bâtiments coupent le vent
     if abri.exists():
         res["abri"] = {"M": importe(abri, TEXD, "T_AbriVent", force=True, **REGL_MASQUE, address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP)}
@@ -272,6 +283,95 @@ def mouille(g, p, nz=None):
     return wf, g.mx(fq, creux * plat * g.ss(0.02, 0.1, quant))
 
 
+# ------------------------------------------------------------------ parallaxe et usure (lot graphique 2, 22/12)
+# Parallaxe : à moins de 9 m, la photo est décalée selon l'oeil d'après la hauteur (canal B de T_<nom>_P), en 8 pas : les joints se creusent sans géométrie. V : direction vers l'oeil dans le
+# repère de la face ; Prof : profondeur en unités d'UV ; niveau de mip calculé d'après la distance (pas de dérivée dans la boucle).
+CODE_PARALLAXE = """
+float fondu = saturate((900.0 - Dist) / 400.0);
+float prof = Prof * fondu;
+if (prof < 0.00002) return UV;
+float3 v = normalize(V);
+float2 pas = -v.xy / max(abs(v.z), 0.28) * prof / 8.0;
+float lod = clamp(log2(max(Dist * Ech * 0.018, 1.0)), 0.0, 6.0);
+float2 u = UV;
+float niv = 1.0, h = 1.0, hp = 1.0;
+[loop] for (int i = 0; i < 9; i++)
+{
+  float2 q = Rot > 0.5 ? u.yx : u;
+  hp = h;
+  h = Tex.SampleLevel(TexSampler, q, lod).b;
+  if (h >= niv) break;
+  u += pas; niv -= 0.125;
+}
+float ecart = h - niv, avant = (niv + 0.125) - hp;
+return u - pas * saturate(ecart / max(ecart + avant, 0.0001)) * (niv < 0.999 ? 1.0 : 0.0);
+"""
+
+# Usure en couches, d'après trois lectures de T_Usure (S1 : 9 m, S2 : 2,3 m, S3 : 41 m). Murs (F) : teinte qui varie d'un bâtiment à l'autre, taches, reprises d'enduit, coulures, pied de mur
+# humide et sa ligne de sel, enduit tombé (liseré de chaux, puis brique B2, ombre du bord). Sols (Sol) : grandes nuances, poussière, points noirs. La brillance suit chaque couche.
+CODE_USURE = """
+float ver = 1.0 - smoothstep(0.5, 0.8, abs(Nz));
+float hz = P.z * 0.01;
+float3 c = C; float r = Rg;
+if (F > 0.001)
+{
+  float3 teinte = lerp(float3(0.94, 0.98, 1.05), float3(1.06, 1.0, 0.91), smoothstep(0.15, 0.85, S3.r));
+  c *= lerp(1.0, teinte * lerp(0.88, 1.08, S3.g), F * 0.8);
+  c *= lerp(1.0, float3(0.66, 0.61, 0.54), smoothstep(0.55, 0.95, S1.r * 0.6 + S2.g * 0.4) * 0.6 * F);
+  float reprise = smoothstep(0.86, 0.872, S1.a + (S2.g - 0.5) * 0.02) * ver;
+  c = lerp(c, c * 1.14 + 0.01, reprise * 0.7 * F); r = lerp(r, 0.8, reprise * 0.5 * F);
+  float coule = smoothstep(0.64, 0.92, S2.b * 0.45 + S1.b * 0.55) * ver;
+  c *= lerp(1.0, float3(0.5, 0.46, 0.4), coule * (0.12 + 0.5 * smoothstep(0.35, 0.8, S1.r * 0.5 + S3.g * 0.5)) * F);
+  float hh = hz - 0.16 + (S1.g - 0.5) * 1.1 + (S2.g - 0.5) * 0.35;
+  float pied = (1.0 - smoothstep(0.05, 1.15, hh)) * ver;
+  c = lerp(c, c * float3(0.36, 0.36, 0.27) + float3(0.008, 0.01, 0.004), pied * (0.25 + 0.45 * smoothstep(0.3, 0.75, S3.g)) * F);
+  float sel = exp(-pow((hh - 1.2) / 0.1, 2.0)) * smoothstep(0.4, 0.8, S2.r) * ver;
+  c = lerp(c, 0.55, sel * 0.2 * F);
+  r = saturate(lerp(r, 0.6, pied * 0.5 * F) + (S2.g - 0.5) * 0.2 * F);
+}
+if (Ecl > 0.001)
+{
+  float n = S1.a * 0.42 + S1.g * 0.25 + S2.r * 0.2 + S2.g * 0.13 + (1.0 - saturate(hz / 5.0)) * 0.05 + (S3.r - 0.55) * 0.22;
+  float chute = smoothstep(Seuil, Seuil + 0.005, n) * Ecl;
+  float chaux = smoothstep(Seuil - 0.02, Seuil - 0.014, n) * Ecl * (1.0 - chute);
+  c = lerp(c, float3(0.52, 0.49, 0.43) * (0.8 + 0.4 * S2.g), chaux * 0.8);
+  c = lerp(c, B2 * (1.0 - 0.6 * (1.0 - smoothstep(Seuil + 0.004, Seuil + 0.022, n))), chute);
+  r = lerp(r, 0.92, max(chute, chaux));
+}
+if (Sol > 0.001)
+{
+  c *= lerp(1.0, lerp(0.7, 1.2, S1.r) * lerp(0.86, 1.1, S3.r), Sol);
+  c = lerp(c, float3(0.2, 0.18, 0.15), smoothstep(0.62, 0.95, S2.r * 0.5 + S1.g * 0.5) * 0.3 * Sol);
+  c *= lerp(1.0, 0.55, smoothstep(0.975, 0.985, S2.g) * Sol * 0.7);
+  r = saturate(r + (S1.g - 0.55) * 0.3 * Sol);
+}
+return float4(c, r);
+"""
+
+
+def lit_usure(g, uv):
+    """Les quatre canaux de T_Usure (0 à 1, répartis uniformément)."""
+    e = g.tex("TexUsure", f"{TEXD}/T_Usure", "lin", uv=uv, groupe="Usure")
+    return X(g, e.e, "RGBA")
+
+
+def uv_monde(g, p, nz):
+    """Mètres du monde à plat sur la face : (x + y, -z) sur un mur, (x, y) sur un sol (les rues du quartier suivent les axes)."""
+    return g.custom("float3 m = P * 0.01; return abs(Nz) > 0.7 ? m.xy : float2(m.x + m.y, -m.z);", {"P": p, "Nz": nz}, 2, "uv_monde")
+
+
+def mouille_cuite(g, s1, s3, nz):
+    """Comme `mouille`, d'après T_Usure : le jour (`Humide` seul) les flaques restent mais la chaussée sèche presque ; la nuit tout luit."""
+    nuit, hum = g.mpc(f"{MAT}/MPC_Ville", "Nuit"), g.mpc(f"{MAT}/MPC_Ville", "Humide")
+    moui, creux = g.sp("Mouille", 0.0, "Aspect"), g.sp("Creux", 0.0, "Aspect")
+    return g.custom("float q = M * max(Hum, Nuit * %.3f); float plat = smoothstep(0.9, 0.98, Nz);\n"
+                    "float wf = M * max(Nuit, Hum * Hum) * (0.7 + 0.3 * smoothstep(0.2, 0.8, S1.g));\n"
+                    "float n = S1.r * 0.7 + S3.r * 0.3, bas = 0.93 - 0.16 * q;\n"
+                    "float fq = max(smoothstep(bas, bas + 0.035, n), Creux) * plat * smoothstep(0.02, 0.1, q);\n"
+                    "float bord = smoothstep(bas - 0.12, bas, n) * plat * smoothstep(0.02, 0.1, q);\n"
+                    "return float3(max(wf, bord * 0.75), fq, q);" % NUIT_FLAQUES, {"Nuit": nuit, "Hum": hum, "M": moui, "Creux": creux, "S1": s1, "S3": s3, "Nz": nz}, 3, "mouille")
+
+
 # ------------------------------------------------------------------ M_Surface
 FONDU_DEBUT, FONDU_FIN = 4.0, 1.0   # pixels : amplitude maximale du déplacement à l'écran au début et à la fin du fondu
 MAG_RELIEF = 3.0                  # cm : déplacement Nanite maximal déclaré aux matériaux de relief (la profondeur de chaque instance est un paramètre, en cm)
@@ -306,8 +406,12 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
         m = nouveau(nom, max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0)
     else:
         m = nouveau(nom)
+    relief = relief and RELIEF_NANITE
     if relief:
         regle_tessellation(m, MAG_RELIEF)
+    elif nom == "M_SurfaceRelief":
+        m.set_editor_property("enable_tessellation", False)
+    relief_nanite = relief
     g = Graphe(m)
     echelle = g.sp("Echelle", 0.5, "Photo")
     rot = g.sp("Rot90", 0.0, "Photo")
@@ -329,6 +433,13 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     pw = g.poswm()                                       # WorldUV = 1 : la photo est posée sur le monde (x, y en mètres) : sols plats dont les UV ne sont pas en mètres (allées de Jackson Square)
     uv0 = g.lerp(g.uv(), g.app(pw.r, pw.g_) / 100.0, g.sp("WorldUV", 0.0, "Photo"))
     uvs = uv0 * echelle
+    p = g.poswm()
+    nz = X(g, g.n("VertexNormalWS")).z
+    tv = g.n("Transform", transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD, transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
+    g.lie(X(g, g.n("CameraVectorWS")), tv, "")
+    carte = X(g, g.n("TextureObjectParameter", parameter_name="TexR", texture=unreal.load_asset(tm), sampler_type=SAMPLEURS["masks"], group="Textures"))
+    uvs = g.custom(CODE_PARALLAXE, {"UV": uvs, "V": X(g, tv), "Dist": X(g, g.n(unreal.MaterialExpressionPixelDepth)), "Ech": echelle, "Rot": rot,
+                                    "Prof": g.sp("Parallaxe", 0.0, "Photo") * 0.01 * echelle, "Tex": carte}, 2, "parallaxe")
     uvr = g.lerp(uvs, g.app(uvs.g_, uvs.r), rot)
     tc = g.tex("TexC", tb, "color", uv=uvr)
     tcm = g.tex("TexC", tb, "color", uv=(0.5, 0.5), mip=11)
@@ -338,29 +449,34 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     tc2 = g.tex("TexC2", tb, "color", uv=uv2, groupe="Photo2")
     tc2m = g.tex("TexC2", tb, "color", uv=(0.5, 0.5), mip=11, groupe="Photo2")
     alb = g.lerp(tc, tc / g.mx(tcm, 0.02), tint_mode)
+    cavite = g.lerp(1.0, tr.r, g.sp("Cavite", 0.0, "Photo") * use_tex)
+    alb = alb * cavite
     alb = g.lerp((1, 1, 1), alb, use_tex)
     alb = alb * g.lerp((1, 1, 1), tc2 / g.mx(tc2m, 0.02), macro)
     tc3 = g.tex("TexC3", tb, "color", uv=uv0 * ech3, groupe="Photo3")            # V8 : grandes taches d'une photo (de moyenne 1) à l'échelle de la façade, contre la répétition du motif
     tc3m = g.tex("TexC3", tb, "color", uv=(0.5, 0.5), mip=11, groupe="Photo3")
     alb = alb * g.lerp((1, 1, 1), tc3 / g.mx(tc3m, 0.02), macro3)
-    p = g.poswm()
     c = alb * couleur_de_base(g)
-    c = c * (1.0 + var * (g.bruit(p * (var_ech / 100.0), 1.0, 4) * 2.0 - 1.0))
-    c = patine(g, c, p, pat)
-    c = c * g.vp("Chaud", (1.0, 1.0, 1.0), "Couleur")             # correction de teinte des façades (ocres un peu verts dans Unreal : le ciel bleu éclaire l'ombre)
-    chip = g.ss(seuil_eclats - 0.005, seuil_eclats + 0.005, g.bruit(p, 0.37 / 100, 6)) * eclats
-    c = g.lerp(c, tc2, chip)
-    nz = X(g, g.n("VertexNormalWS")).z
-    wf, fq = mouille(g, p, nz)
+    um = uv_monde(g, p, nz)
+    s1, s2, s3 = lit_usure(g, um / 9.0), lit_usure(g, um / 2.3 + (0.37, 0.61)), lit_usure(g, um / 41.0)
+    sv = g.tex("TexUsure", f"{TEXD}/T_Usure", "lin", uv=um * var_ech * 0.25, groupe="Usure")
+    c = c * (1.0 + var * (sv.r - 0.5))
+    rug0 = g.lerp(rug, tr.g_, use_tex)
+    us = g.custom(CODE_USURE, {"C": c, "Rg": rug0, "P": p, "Nz": nz, "F": pat, "Ecl": eclats, "Seuil": seuil_eclats, "Sol": g.sp("Sol", 0.0, "Aspect"), "B2": tc2,
+                               "S1": s1, "S2": s2, "S3": s3}, 4, "usure")
+    c = us.rgb * g.vp("Chaud", (1.0, 1.0, 1.0), "Couleur")             # correction de teinte des façades (ocres un peu verts dans Unreal : le ciel bleu éclaire l'ombre)
+    eau = mouille_cuite(g, s1, s3, nz)
+    wf, fq = eau.r, eau.g_
     g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.42, fq))
-    g.sortie("rug", g.lerp(g.lerp(g.sat(g.lerp(rug, tr.g_, use_tex)), 0.07, wf), 0.025, fq))
+    g.sortie("rug", g.lerp(g.lerp(g.sat(us.a), 0.07, wf), 0.025, fq))
+    g.sortie("specular", 0.5 * cavite)
     g.sortie("metal", metal)
     g.sortie("emis", emis)
     nrm = g.norm(g.lerp(g.lerp((0, 0, 1), tn_, relief * use_tex), (0, 0, 1), fq * 0.92))
     g.sortie("normal", nrm)
     if vent:
         g.sortie("wpo", vent_vegetal.noeud_pendule(g))
-    if relief:
+    if relief_nanite:
         th = g.tex("TexH", f"{TEXD}/T_Gris", "gris", uv=uvr)               # vraie carte de déplacement (disp.jpg de Poly Haven, V13)
         haut, bas = g.sp("DispHaut", 0.9, "Relief"), g.sp("DispBas", 0.5, "Relief")
         creux = g.sat((haut - th.r) / g.mx(haut - bas, 0.05))              # 0 : dessus de la brique, de la dalle ou de la tuile ; 1 : le fond du joint
@@ -496,7 +612,8 @@ def maitre_plaque():
 
 # ------------------------------------------------------------------ M_Vegetal
 def maitre_vegetal(tb, tm):
-    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED, max_world_position_offset_displacement=vent_vegetal.FEUILLE_PLAFOND_CM + 5.0)
+    m = nouveau("M_Vegetal", blend=unreal.BlendMode.BLEND_MASKED, max_world_position_offset_displacement=vent_vegetal.FEUILLE_PLAFOND_CM + 5.0,
+                shading_model=unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
     g = Graphe(m)
     p = g.poswm()
     c1, c2 = g.vp("Couleur", (0.04, 0.09, 0.02), "Couleur"), g.vp("Couleur2", (0.1, 0.15, 0.04), "Couleur")
@@ -519,9 +636,9 @@ def maitre_vegetal(tb, tm):
     g.sortie("base", base)
     g.sortie("rug", g.sp("Rugosite", 0.45, "Aspect"))
     g.sortie("metal", 0.0)
-    # transmission de la lumière par les feuilles (Blender : mélange translucide) : émission propre, coupée la nuit
-    nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
-    g.sortie("emis", base * g.sp("Translucence", 0.3, "Aspect") * (1.0 - nuit * 0.9))
+    # transmission de la lumière par les feuilles (Blender : mélange translucide) : modèle « Two Sided Foliage », éclairé par le soleil et les lampes. L'ancienne version ajoutait une
+    # émission fixe, qui faisait luire d'un vert acide les plantes à l'ombre des galeries (22/12).
+    g.sortie("sss", base * g.sp("Translucence", 0.3, "Aspect") * (3.2, 2.9, 1.3))
     g.sortie("wpo", vent_vegetal.noeud_vegetal(g))                        # vent : feuillage seul (mouvement local et frémissement), voir vent_vegetal.py
     fin(m)
     return m
@@ -771,7 +888,7 @@ if (!shop && h56 > 0.55 && flo > 0.5 && !hit) {
   float mull = 1.0 - (smoothstep(0.44, 0.48, frac(xs / max(W * 0.5, 0.4))) * (1.0 - smoothstep(0.52, 0.56, frac(xs / max(W * 0.5, 0.4))))) * 0.8;
   sunp = ry * rx * mull * saturate(0.5 + h59);
 }
-float3 jour = albedo * gainj * 0.12 * (1.0 + sunp * 3.2 * float3(1.0, 0.86, 0.62));
+float3 jour = albedo * gainj * 0.07 * (1.0 + sunp * 3.2 * float3(1.0, 0.86, 0.62));
 float litm = (frac(S * 37.7) > 0.42 || Seed < 0.000001) ? 1.0 : 0.0;
 float u20 = h20;
 float mtv = (u20 > 0.7 && u20 < 0.84) ? 1.0 : 0.0;
@@ -851,7 +968,7 @@ def table():
     S, C, T = {}, {}, {}
     # photo teintée par Col (TintMode 1) ou par une couleur constante
     eclats = ph("brick_wall_02", "red_brick_03")                       # V8 : brique ancienne à joints de chaux sous l'enduit tombé
-    S["stucco"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2=eclats, Echelle2=1.0 / SIZE[eclats], SeuilEclats=0.72, Rugosite=0.88)
+    S["stucco"] = tex_de("painted_plaster_wall", Chaud=CHAUD_FACADE, UseCol=1, Patine=0.95, Variation=0.28, Eclats=1.0, tex2=eclats, Echelle2=1.0 / SIZE[eclats], SeuilEclats=0.825, Rugosite=0.88)
     if ph("worn_plaster_wall", None):                                  # V8 : taches de grande échelle (3,5 m), casse la répétition de l'enduit tous les 2 m
         S["stucco"].update(tex3="worn_plaster_wall", Echelle3=1.0 / (SIZE["worn_plaster_wall"] * 1.4), Macro3=0.55)
     S["stucco_clean"] = tex_de("painted_plaster_wall", 1.3, Chaud=CHAUD_FACADE, UseCol=1, Patine=0.22, Variation=0.05)
@@ -968,6 +1085,9 @@ def table():
             S[k]["Mouille"] = 1.0
     if "w_hole" in S:
         S["w_hole"]["Creux"] = 1.0                                  # nid-de-poule : l'eau s'y rassemble toujours (V3b)
+    for k, v in SOLS.items():
+        if k in S:
+            S[k]["Sol"] = v
     for k in P:
         if k.startswith("w_") or k == "paintline":
             P[k]["Mouille"] = 1.0
@@ -977,13 +1097,18 @@ def table():
 # feuillages : (couleur a, couleur b) de blender/materials.py
 # matériau Blender -> profondeur du relief (cm) entre le dessus et le fond des joints (V13), pour M_SurfaceRelief ; DispHaut et DispBas : niveaux de disp.jpg pour 0,5 % et 99 % de ses pixels
 RELIEF = {"brick": 1.5, "flagstone": 0.5, "w_sw_flag": 0.3, "brickpave": 0.5, "w_sw_brick": 0.3, "roof": 2.0}      # trottoirs : la face est à 4 mm au-dessus de la dalle de base (0,156), un joint plus profond la laisse voir
+CAVITE = {"painted_plaster_wall": 0.4, "concrete_pavement": 0.6, "stone_pavers": 0.7}      # ailleurs 0,85 ; l'enduit à 0,85 se couvrait de points noirs
+PARALLAXE = {"brick": 1.3, "flagstone": 0.9, "w_sw_flag": 0.9, "brickpave": 0.8, "w_sw_brick": 0.8, "roof": 2.2, "slate": 1.0, "sidewalk": 0.4, "w_sw_conc": 0.4, "asphalt": 0.5,
+             "planks": 0.5, "stone_smooth": 0.4}                      # cm, du dessus au fond du joint (lot 2) : sans géométrie, donc sans limite de profondeur ni fissure
+SOLS = {"asphalt": 0.9, "sidewalk": 1.0, "flagstone": 0.8, "brickpave": 0.7, "curb": 0.6, "w_patch": 0.8, "w_sw_conc": 1.0, "w_sw_new": 0.6, "w_sw_crack": 1.0, "w_sw_brick": 0.7,
+        "w_sw_flag": 0.8, "aggregate": 0.45}                          # force des nuances, de la poussière et des points noirs au sol
 RELIEF_TEX = {"brick_wall_02": (0.84, 0.54), "large_grey_tiles": (0.96, 0.40), "grey_roof_tiles_02": (0.87, 0.27), "herringbone_brick": (0.67, 0.38)}
 FEUILLES = {"leaf": ((.02, .045, .012), (.062, .1, .028)), "fern": ((.032, .075, .014), (.1, .165, .035)), "palmleaf": ((.025, .06, .012), (.08, .12, .025)),
             "banana": ((.04, .09, .016), (.125, .2, .042)), "blade": ((.035, .068, .016), (.125, .15, .05)), "lierre": ((.03, .07, .02), (.09, .16, .05)),
             "figuier": ((.07, .14, .02), (.12, .2, .04)), "moss": ((.07, .11, .03), (.14, .2, .06)), "veg_toit": ((.13, .1, .03), (.2, .17, .06)),
             "veg_toit_c": ((.13, .1, .03), (.2, .17, .06))}
 
-DEFAUT_SURFACE = dict(Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, Echelle3=0.2, Macro3=0.0, SeuilEclats=0.69, Relief=1.0, Patine=0.0,
+DEFAUT_SURFACE = dict(Echelle=0.5, Rot90=0.0, UseTex=0.0, TintMode=1.0, Echelle2=1.0, Eclats=0.0, Macro=0.0, Echelle3=0.2, Macro3=0.0, SeuilEclats=0.825, Cavite=0.0, Parallaxe=0.0, Sol=0.0, Relief=1.0, Patine=0.0,
                       Variation=0.0, EchelleVariation=0.3, Rugosite=0.6, Metal=0.0, UseCol=0.0, UseTint=0.0, UseTint2=0.0, DecodeCol=0.0,
                       Couleur=(0.5, 0.5, 0.5), Emission=(0, 0, 0), Mouille=0.0, WorldUV=0.0)
 DEFAUT_PLAQUE = dict(Dur=0.0, WCoul=0.0, WPied=0.0, WSel=0.0, WGout=0.0, WTrace=0.0, WHuile=0.0, WBase=0.0, WTrait=0.0, WToit=0.0, WToitC=0.0, Mousse=0.0, Amax=1.0, Chute=0.6, UseCol=0.0,
@@ -1098,6 +1223,9 @@ def etape_materiaux(man, corr_path, force=False):
                 params["Couleur"] = (1.0, 1.0, 1.0)           # la couleur vient alors des sommets ou de la copie : pas de facteur
             if t and t in tex:
                 textures.update(TexC=tex[t]["C"], TexR=tex[t]["R"], TexN=tex[t]["N"])
+                if tex[t].get("P"):                                                # creux et hauteur cuits : joints ombrés, parallaxe de près
+                    params["Cavite"] = CAVITE.get(t, 0.85)
+                    params["Parallaxe"] = PARALLAXE.get(base, 0.0)
                 if base in RELIEF and "H" in tex[t] and tex[t]["H"]:             # briques et pavés : déplacement Nanite
                     maitre = "M_SurfaceRelief"
                     textures["TexH"] = tex[t]["H"]

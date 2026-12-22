@@ -84,6 +84,7 @@ public:
 	/** Préréglage 0 Balade, 1 Qualité, 2 Photo. */
 	void AppliquerPreset(int32 p);
 	FString TextePerf() const;
+	static float ImagesAffichees();
 
 	// ---- pour les scripts (jeu_reglages.py) et les Blueprints
 	UFUNCTION(BlueprintPure, Category = "Reglages", meta = (WorldContext = "Contexte"))

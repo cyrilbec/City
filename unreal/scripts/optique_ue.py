@@ -40,7 +40,7 @@ EAS = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 
 # ------------------------------------------------------------------ zones d'exposition (cm Unreal : x comme Blender, y = -y de Blender)
 # (nom, boîte x0 y0 z0 x1 y1 z1, décalage d'exposition par rapport à ciel.EXPOSITION_JOUR (+ = plus clair), fondu cm)
-DELTA_PLACE = float(ENV.get("VC_DELTA_PLACE") or -1.0)
+DELTA_PLACE = float(ENV.get("VC_DELTA_PLACE") or -0.85)
 DELTA_ALTITUDE = float(ENV.get("VC_DELTA_ALT") or -0.8)
 ALTITUDE_LX = dict(local_exposure_highlight_contrast_scale=float(ENV.get("VC_ALT_LXH") or 0.7))      # vue aérienne : le ciel et les toits au soleil sont tassés davantage
 ZONES = [
@@ -252,9 +252,11 @@ def materiau_etoiles(chemin_densite):
 
 # ------------------------------------------------------------------ acteur : sphère du ciel
 # ------------------------------------------------------------------ brume d'horizon (vue aérienne : la bande d'eau du fleuve se noie dans la brume, comme dans Cycles avec optique.py)
-# Brume exponentielle existante (acteur « Brume », créé par ciel.py) : on ne touche qu'à la partie lointaine (début à 1,2 km, décroissance lente en hauteur) ; les rues restent nettes.
-BRUME_LOINTAINE = dict(fog_density=float(ENV.get("VC_BRUME_LOIN") or 0.012), start_distance=float(ENV.get("VC_BRUME_DEBUT") or 120000.0),
-                       fog_height_falloff=float(ENV.get("VC_BRUME_CHUTE") or 0.15))
+# Brume exponentielle existante (acteur « Brume », créé par ciel.py) : voile humide dès 100 m, qui détache les plans d'une rue comme sur les photos (0,035 essayé : trop épais, surtout la nuit).
+BRUME_LOINTAINE = dict(fog_density=float(ENV.get("VC_BRUME_LOIN") or 0.015), start_distance=float(ENV.get("VC_BRUME_DEBUT") or 10000.0),
+                       fog_height_falloff=float(ENV.get("VC_BRUME_CHUTE") or 0.15),
+                       # la brume prend la couleur de l'atmosphère, trop bleue et sombre : bande bleue à l'horizon vue d'en haut. Blanchie jusqu'à la clarté du ciel bas (22/12)
+                       sky_atmosphere_ambient_contribution_color_scale=unreal.LinearColor(*(float(v) for v in (ENV.get("VC_BRUME_TEINTE") or "3.8,2.5,1.55").split(",")), 1.0))
 
 
 def pose_brume():

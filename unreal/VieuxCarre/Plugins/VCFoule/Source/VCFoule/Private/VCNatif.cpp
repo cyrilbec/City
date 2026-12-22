@@ -15,6 +15,7 @@
 #include "Components/PrimitiveComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SplineComponent.h"
+#include "Engine/SpotLight.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
@@ -317,7 +318,7 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 	{
 		ClassePigeon = LoadClass<AActor>(nullptr, TEXT("/Game/Oiseaux/BP_Pigeon.BP_Pigeon_C"));
 		ClasseLampe = LoadClass<AActor>(nullptr, TEXT("/Game/Ville/BP_LampeNuit.BP_LampeNuit_C"));
-		Parametres = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Ville/MPC_Ville.MPC_Ville"));
+		Parametres = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
 	}
 	Pigeons.RemoveAllSwap([](const FPigeon& P) { return !P.Acteur.IsValid(); });
 	Lampes.RemoveAllSwap([](const FLampe& P) { return !P.Lumiere.IsValid(); });
@@ -363,6 +364,16 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 			Retire(*It);
 			UPointLightComponent* Lu = It->FindComponentByClass<UPointLightComponent>();
 			if (Lu && !Connues.Contains(Lu)) Lampes.Add({ Lu, -1 });
+		}
+		// projecteurs des monuments (ciel.py, cree_projecteurs) : des SpotLight ordinaires portant la même étiquette
+		if (bNatif)
+		{
+			for (TActorIterator<ASpotLight> It(W); It; ++It)
+			{
+				if (!IsValid(*It) || !It->ActorHasTag(TEXT("LampeNuit"))) continue;
+				ULightComponent* Lu = It->GetLightComponent();
+				if (Lu && !Connues.Contains(Lu)) Lampes.Add({ Lu, -1 });
+			}
 		}
 		if (!bNatif) Lampes.Reset();
 	}
