@@ -1,0 +1,4526 @@
+{
+ "titre": "Les bêtes de Monsieur Arceneaux",
+ "resume": "Un prêteur du bayou vous paie pour lui amener ses débiteurs en barque, de nuit. Vous ne demandez pas ce qu'ils deviennent. Puis le nom sur la liste est celui de l'homme qui vous a appris à pêcher.",
+ "niveau": "bayou",
+ "duree": "10 à 12 minutes",
+ "genres": [
+  "barque",
+  "dilemme",
+  "horreur"
+ ],
+ "ordre": 6,
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   45800,
+   -14200,
+   120
+  ],
+  "cap": -40
+ },
+ "decouverte": {
+  "a": [
+   46060,
+   -14560,
+   60
+  ],
+  "rayon": 450,
+  "invite": "F  Un homme en costume attend près des barques",
+  "presents": {
+   "arceneaux": {
+    "a": [
+     46060,
+     -14560,
+     60
+    ],
+    "cap": 150,
+    "anim": "idle_neutral_02"
+   }
+  }
+ },
+ "masquer_rencontres": [
+  "peche",
+  "lucioles"
+ ],
+ "noms": {
+  "arceneaux": "Monsieur Arceneaux",
+  "alcide": "Alcide",
+  "naquin": "Rosaire Naquin",
+  "celestine": "Célestine Hébert"
+ },
+ "acteurs": {
+  "arceneaux": {
+   "genre": "personne",
+   "corps": "Male_Adult_05",
+   "sexe": "M",
+   "nom": "Monsieur Arceneaux",
+   "voix": "Prêteur : voix basse, veloutée, d'une politesse ancienne ; sourit en menaçant.",
+   "voix_en": "A sixty year old Louisiana money lender speaking French with a refined, old-fashioned Creole accent. Low, soft, velvety male voice, low pitched, very polite and unhurried, smiling while he threatens, never raising his voice.",
+   "graine": 405
+  },
+  "alcide": {
+   "genre": "personne",
+   "corps": "Gardener_Male_01",
+   "sexe": "M",
+   "nom": "Alcide Broussard",
+   "voix": "Vieux pêcheur cadien : très grave, râpeuse, lente ; dit « mo cher ».",
+   "voix_en": "A sixty-five year old Cajun fisherman from the Louisiana bayou, speaking French with a thick Cajun accent. Very deep, gravelly, weathered male voice, low pitched chest register, slow drawl, long pauses.",
+   "graine": 61
+  },
+  "naquin": {
+   "genre": "personne",
+   "corps": "Male_Adult_07",
+   "sexe": "M",
+   "nom": "Rosaire Naquin",
+   "voix": "Crevettier endetté : débit rapide, bonne humeur forcée.",
+   "voix_en": "A forty year old Louisiana shrimp fisherman speaking French with a Cajun accent. Male voice, medium-low pitch, nervous, talks fast, tries to sound cheerful.",
+   "graine": 408
+  },
+  "celestine": {
+   "genre": "personne",
+   "corps": "Female_Adult_09",
+   "sexe": "F",
+   "nom": "Célestine Hébert",
+   "voix": "Femme lasse et digne : voix calme, posée.",
+   "voix_en": "A forty-five year old woman from the Louisiana bayou speaking French with a Cajun accent. Tired, dignified, medium female voice, quiet and steady.",
+   "graine": 409
+  },
+  "suivant": {
+   "genre": "personne",
+   "corps": "Male_Adult_11",
+   "sexe": "M",
+   "nom": "Un homme"
+  },
+  "gator1": {
+   "genre": "decor",
+   "balance": 3,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_alligator",
+     "echelle": 1.0
+    }
+   ]
+  },
+  "gator2": {
+   "genre": "decor",
+   "balance": 3,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_alligator",
+     "echelle": 0.8
+    }
+   ]
+  },
+  "gator3": {
+   "genre": "decor",
+   "balance": 3,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_alligator",
+     "echelle": 1.15
+    }
+   ]
+  },
+  "gueule": {
+   "genre": "decor",
+   "balance": 3,
+   "pieces": [
+    {
+     "mesh": "/Game/Histoires/SM_alligator_gueule",
+     "echelle": 1.15
+    }
+   ]
+  },
+  "yeux": {
+   "genre": "decor",
+   "balance": 1,
+   "pieces": [
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      -9,
+      0
+     ],
+     "echelle": 0.4
+    },
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      9,
+      0
+     ],
+     "echelle": 0.4
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      8,
+      0,
+      4
+     ],
+     "candelas": 0.5,
+     "rayon": 90,
+     "couleur": [
+      1.0,
+      0.35,
+      0.05
+     ]
+    }
+   ]
+  },
+  "yeux2": {
+   "genre": "decor",
+   "balance": 1,
+   "pieces": [
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      -8,
+      0
+     ],
+     "echelle": 0.35
+    },
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      8,
+      0
+     ],
+     "echelle": 0.35
+    }
+   ]
+  },
+  "ponton": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      520,
+      240,
+      10
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.055,
+      0.032,
+      0.018
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      516,
+      4,
+      2
+     ],
+     "p": [
+      0,
+      -60,
+      6
+     ],
+     "couleur": [
+      0.02,
+      0.012,
+      0.007
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      516,
+      4,
+      2
+     ],
+     "p": [
+      0,
+      60,
+      6
+     ],
+     "couleur": [
+      0.02,
+      0.012,
+      0.007
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      200
+     ],
+     "p": [
+      -250,
+      -110,
+      -60
+     ],
+     "couleur": [
+      0.04,
+      0.025,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      200
+     ],
+     "p": [
+      250,
+      -110,
+      -60
+     ],
+     "couleur": [
+      0.04,
+      0.025,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      200
+     ],
+     "p": [
+      -250,
+      110,
+      -60
+     ],
+     "couleur": [
+      0.04,
+      0.025,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      200
+     ],
+     "p": [
+      250,
+      110,
+      -60
+     ],
+     "couleur": [
+      0.04,
+      0.025,
+      0.015
+     ]
+    },
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_lampe_tempete",
+     "p": [
+      -230,
+      90,
+      8
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      -230,
+      90,
+      60
+     ],
+     "candelas": 16,
+     "rayon": 900,
+     "couleur": [
+      1.0,
+      0.55,
+      0.22
+     ]
+    }
+   ]
+  },
+  "barque2": {
+   "genre": "decor",
+   "balance": 1.5,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_barque"
+    },
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_lampe_tempete",
+     "p": [
+      150,
+      0,
+      38
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      150,
+      0,
+      75
+     ],
+     "candelas": 14,
+     "rayon": 800,
+     "couleur": [
+      1.0,
+      0.6,
+      0.26
+     ]
+    }
+   ]
+  },
+  "registre": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      24,
+      4,
+      32
+     ],
+     "p": [
+      6,
+      0,
+      0
+     ],
+     "couleur": [
+      0.05,
+      0.008,
+      0.006
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      22,
+      3,
+      29
+     ],
+     "p": [
+      7,
+      0.8,
+      0
+     ],
+     "couleur": [
+      0.55,
+      0.48,
+      0.33
+     ]
+    }
+   ]
+  },
+  "chapeau": {
+   "genre": "decor",
+   "balance": 2.5,
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      36,
+      36,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      2
+     ],
+     "couleur": [
+      0.19,
+      0.14,
+      0.07
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      11
+     ],
+     "p": [
+      0,
+      0,
+      8
+     ],
+     "couleur": [
+      0.19,
+      0.14,
+      0.07
+     ]
+    }
+   ]
+  },
+  "bouchon": {
+   "genre": "decor",
+   "balance": 3,
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      7,
+      7,
+      6
+     ],
+     "p": [
+      0,
+      0,
+      3
+     ],
+     "couleur": [
+      0.45,
+      0.02,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      7,
+      7,
+      5
+     ],
+     "p": [
+      0,
+      0,
+      8
+     ],
+     "couleur": [
+      0.8,
+      0.78,
+      0.7
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      1.6,
+      1.6,
+      12
+     ],
+     "p": [
+      0,
+      0,
+      16
+     ],
+     "couleur": [
+      0.05,
+      0.05,
+      0.05
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      20,
+      15,
+      45
+     ],
+     "candelas": 0.6,
+     "rayon": 130,
+     "couleur": [
+      1.0,
+      0.65,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ "voix_off": {
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, calm, intimate male voice, close to the microphone, unhurried.",
+  "graine": 7,
+  "voix": "Conteur : grave, lent, près du micro."
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "titre": "Les bêtes de Monsieur Arceneaux",
+   "sous_titre": "Une histoire du bayou",
+   "duree_titre": 5.5,
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "joueur": [
+    45800,
+    -14300,
+    120
+   ],
+   "cap": -60,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      44900,
+      -12600,
+      800
+     ],
+     "vers": [
+      45500,
+      -13800,
+      380
+     ],
+     "regarde": [
+      46200,
+      -16500,
+      150
+     ],
+     "regarde_fin": [
+      46100,
+      -19000,
+      40
+     ],
+     "champ": 55,
+     "champ_fin": 44,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/bayou_chouette_0",
+       "a": "arceneaux",
+       "volume": 0.8,
+       "portee": 8000
+      },
+      {
+       "t": 2.0,
+       "dit": "Au bayou, les banques ne prêtent pas aux pêcheurs. Monsieur Arceneaux, si.",
+       "duree": 5.5,
+       "jeu": "voix basse, veillée",
+       "qui": "narrateur",
+       "jeu_tts": "Low storyteller voice, a campfire tale with a chill in it, slow."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      45900,
+      -33400,
+      190
+     ],
+     "vers": [
+      46300,
+      -33900,
+      90
+     ],
+     "regarde": [
+      47200,
+      -34700,
+      20
+     ],
+     "champ": 46,
+     "champ_fin": 36,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "gator1",
+       "va": [
+        [
+         46800,
+         -34250,
+         -6
+        ],
+        [
+         46550,
+         -34450,
+         -6
+        ]
+       ],
+       "vitesse": 40
+      },
+      {
+       "t": 0.5,
+       "qui": "gator2",
+       "va": [
+        [
+         46800,
+         -34700,
+         -8
+        ]
+       ],
+       "vitesse": 25
+      },
+      {
+       "t": 1.2,
+       "dit": "Il ne compte pas les intérêts. Il compte les jours. Et là-haut, derrière les cyprès, il élève des alligators.",
+       "duree": 6.5,
+       "jeu": "ironie noire",
+       "qui": "narrateur",
+       "jeu_tts": "Dry black irony, unhurried, then lower on the last word."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "arceneaux",
+      210,
+      -80,
+      165
+     ],
+     "vers": [
+      "arceneaux",
+      150,
+      -50,
+      160
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "lumiere": 7,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "arceneaux",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "dit": "Le vieux Broussard vous a bien appris à ramer, {nom}. Quarante dollars le passager. Et votre mère garde sa maison.",
+       "duree": 7.0,
+       "jeu": "affable, glacial dessous",
+       "qui": "arceneaux",
+       "jeu_tts": "Affable, velvety, with ice underneath."
+      }
+     ]
+    }
+   ],
+   "suite": "marche"
+  },
+  "marche": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Monsieur Arceneaux, sur le ponton du village",
+   "qui": "arceneaux",
+   "dialogue": "marche",
+   "lumiere": 7,
+   "presents": {
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "voyage1"
+  },
+  "voyage1": {
+   "type": "barque",
+   "objectif": "Conduisez M. Naquin chez Monsieur Arceneaux",
+   "placer": [
+    45600,
+    -15000,
+    0,
+    -90
+   ],
+   "ou": [
+    46900,
+    -34000,
+    0
+   ],
+   "rayon": 650,
+   "chemin": [
+    [
+     45600,
+     -17000,
+     0
+    ],
+    [
+     45900,
+     -19100,
+     0
+    ],
+    [
+     45600,
+     -21100,
+     0
+    ],
+    [
+     45000,
+     -23000,
+     0
+    ],
+    [
+     44600,
+     -24900,
+     0
+    ],
+    [
+     44600,
+     -26900,
+     0
+    ],
+    [
+     44900,
+     -28900,
+     0
+    ],
+    [
+     45500,
+     -30800,
+     0
+    ],
+    [
+     46600,
+     -32600,
+     0
+    ]
+   ],
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "naquin": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "arceneaux": {
+     "a": [
+      47260,
+      -34820,
+      36
+     ],
+     "cap": -150,
+     "anim": "idle_neutral_01",
+     "flot": true
+    }
+   },
+   "entree": [
+    {
+     "t": 1.0,
+     "dit": "Il a dit qu'on allongeait la dette. Six mois de plus. Il a été correct, hein ?",
+     "duree": 5.0,
+     "jeu": "bonne humeur forcée",
+     "qui": "naquin",
+     "jeu_tts": "Forced cheerfulness, a little too fast."
+    },
+    {
+     "t": 14.0,
+     "dit": "Ma femme me croit à Lafayette. Si elle demande, tu m'as pas vu.",
+     "duree": 4.5,
+     "jeu": "complice, gêné",
+     "qui": "naquin",
+     "jeu_tts": "Lowered confiding voice, embarrassed."
+    },
+    {
+     "t": 28.0,
+     "dit": "Tu parles pas beaucoup, toi. T'es nouv{elle|eau} ?",
+     "duree": 3.5,
+     "jeu": "essaie de plaisanter",
+     "qui": "naquin",
+     "jeu_tts": "Trying to joke, nervous."
+    },
+    {
+     "t": 44.0,
+     "dit": "C'est quoi, là, dans l'eau ? ... Des souches. C'est des souches.",
+     "duree": 4.5,
+     "jeu": "la voix se serre",
+     "qui": "naquin",
+     "jeu_tts": "His voice tightens, he reassures himself."
+    }
+   ],
+   "suite": "depot1",
+   "moment": "nuit"
+  },
+  "depot1": {
+   "type": "cinema",
+   "nom": "depot1",
+   "cacher_joueur": true,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "naquin": {
+     "a": [
+      47180,
+      -34740,
+      36
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02",
+     "flot": true
+    },
+    "arceneaux": {
+     "a": [
+      47380,
+      -34820,
+      36
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01",
+     "flot": true
+    },
+    "barque2": {
+     "a": [
+      46700,
+      -34500,
+      0
+     ],
+     "cap": -20
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      46650,
+      -34150,
+      150
+     ],
+     "vers": [
+      46750,
+      -34230,
+      140
+     ],
+     "regarde": [
+      47300,
+      -34800,
+      130
+     ],
+     "champ": 44,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "naquin",
+       "va": [
+        [
+         47300,
+         -34790,
+         36
+        ]
+       ],
+       "vitesse": 55
+      },
+      {
+       "t": 1.5,
+       "dit": "Rosaire ! Venez, venez. Attention à la troisième planche.",
+       "duree": 4.5,
+       "jeu": "hôte attentionné",
+       "qui": "arceneaux",
+       "jeu_tts": "Warm attentive host, gentle."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      46450,
+      -33950,
+      220
+     ],
+     "vers": [
+      45900,
+      -33200,
+      330
+     ],
+     "regarde": [
+      47300,
+      -34800,
+      80
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.6,
+       "dit": "Il monte sur les planches. Vous faites demi-tour. On ne vous a pas demandé de regarder.",
+       "duree": 5.5,
+       "jeu": "posé, sans pitié",
+       "qui": "narrateur",
+       "jeu_tts": "Calm, merciless, slow."
+      },
+      {
+       "t": 6.8,
+       "qui": "naquin",
+       "montre": false
+      },
+      {
+       "t": 7.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 1.4,
+       "portee": 5000
+      },
+      {
+       "t": 7.0,
+       "qui": "gator1",
+       "va": [
+        [
+         47300,
+         -34700,
+         -20
+        ]
+       ],
+       "vitesse": 500
+      },
+      {
+       "t": 7.2,
+       "qui": "gator3",
+       "va": [
+        [
+         47400,
+         -34600,
+         -20
+        ]
+       ],
+       "vitesse": 450
+      },
+      {
+       "t": 8.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator3",
+       "volume": 1.1,
+       "portee": 5000
+      }
+     ]
+    }
+   ],
+   "suite": "paye1"
+  },
+  "paye1": {
+   "type": "parler",
+   "objectif": "Prenez votre argent",
+   "qui": "arceneaux",
+   "dialogue": "paye1",
+   "auto": true,
+   "distance": 2600,
+   "lumiere": 7,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "naquin": {
+     "a": [
+      47400,
+      -34800,
+      -400
+     ],
+     "cache": true,
+     "flot": true
+    },
+    "arceneaux": {
+     "a": [
+      47240,
+      -34780,
+      36
+     ],
+     "cap": -150,
+     "anim": "idle_neutral_01",
+     "flot": true
+    }
+   },
+   "suite": "nuit2"
+  },
+  "nuit2": {
+   "type": "cinema",
+   "nom": "nuit2",
+   "cacher_joueur": true,
+   "joueur": [
+    45860,
+    -14440,
+    120
+   ],
+   "cap": 30,
+   "presents": {
+    "celestine": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02"
+    },
+    "arceneaux": {
+     "a": [
+      47400,
+      -34800,
+      -400
+     ],
+     "cache": true,
+     "flot": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 12,
+     "de": [
+      45200,
+      -13400,
+      420
+     ],
+     "vers": [
+      45500,
+      -13900,
+      300
+     ],
+     "regarde": [
+      46100,
+      -16000,
+      60
+     ],
+     "champ": 48,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Deux nuits plus tard. La femme de Rosaire laisse une lampe à sa fenêtre. Au bayou, on ne demande pas après les hommes qui doivent.",
+       "duree": 7.0,
+       "jeu": "grave, fataliste",
+       "qui": "narrateur",
+       "jeu_tts": "Grave and fatalistic, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "celestine"
+  },
+  "celestine": {
+   "type": "parler",
+   "base": "nuit2",
+   "objectif": "Parlez à Célestine Hébert",
+   "qui": "celestine",
+   "dialogue": "celestine",
+   "lumiere": 7,
+   "presents": {
+    "celestine": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "voyage2"
+  },
+  "voyage2": {
+   "type": "barque",
+   "objectif": "Conduisez Mme Hébert chez Monsieur Arceneaux",
+   "placer": [
+    45600,
+    -15000,
+    0,
+    -90
+   ],
+   "ou": [
+    46900,
+    -34000,
+    0
+   ],
+   "rayon": 650,
+   "chemin": [
+    [
+     45600,
+     -17000,
+     0
+    ],
+    [
+     45900,
+     -19100,
+     0
+    ],
+    [
+     45600,
+     -21100,
+     0
+    ],
+    [
+     45000,
+     -23000,
+     0
+    ],
+    [
+     44600,
+     -24900,
+     0
+    ],
+    [
+     44600,
+     -26900,
+     0
+    ],
+    [
+     44900,
+     -28900,
+     0
+    ],
+    [
+     45500,
+     -30800,
+     0
+    ],
+    [
+     46600,
+     -32600,
+     0
+    ]
+   ],
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "celestine": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "arceneaux": {
+     "a": [
+      47260,
+      -34820,
+      36
+     ],
+     "cap": -150,
+     "anim": "idle_neutral_01",
+     "flot": true
+    }
+   },
+   "entree": [
+    {
+     "t": 2.0,
+     "dit": "Vous savez ce qu'on dit de lui, au village ?",
+     "duree": 3.2,
+     "jeu": "à voix basse, sans peur",
+     "qui": "celestine",
+     "jeu_tts": "Quiet, steady, testing you."
+    },
+    {
+     "t": 10.0,
+     "dit": "Moi aussi, j'ai fait semblant de ne pas savoir. C'est plus facile pour ramer.",
+     "duree": 4.5,
+     "jeu": "douce, accusatrice",
+     "qui": "celestine",
+     "jeu_tts": "Gentle but it is an accusation."
+    },
+    {
+     "t": 36.0,
+     "dit": "Sainte Marie, mère de Dieu, priez pour nous, pauvres pécheurs...",
+     "duree": 5.0,
+     "jeu": "prie tout bas",
+     "qui": "celestine",
+     "jeu_tts": "Praying under her breath, very low and even."
+    }
+   ],
+   "suite": "depot2"
+  },
+  "depot2": {
+   "type": "cinema",
+   "nom": "depot2",
+   "cacher_joueur": true,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "celestine": {
+     "a": [
+      47180,
+      -34740,
+      36
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02",
+     "flot": true
+    },
+    "arceneaux": {
+     "a": [
+      47380,
+      -34820,
+      36
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01",
+     "flot": true
+    },
+    "barque2": {
+     "a": [
+      46700,
+      -34500,
+      0
+     ],
+     "cap": -20
+    },
+    "chapeau": {
+     "a": [
+      46960,
+      -34360,
+      0
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 7,
+     "de": [
+      "celestine",
+      110,
+      170,
+      168
+     ],
+     "vers": [
+      "celestine",
+      85,
+      130,
+      165
+     ],
+     "regarde": [
+      "celestine",
+      0,
+      0,
+      148
+     ],
+     "champ": 32,
+     "flou": 2.0,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "celestine",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.5,
+       "dit": "Regardez-moi. Qu'il y ait au moins quelqu'un.",
+       "duree": 4.0,
+       "jeu": "la voix tient à peine",
+       "qui": "celestine",
+       "jeu_tts": "Voice barely holding, very quiet, looking at you."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      46840,
+      -34160,
+      130
+     ],
+     "vers": [
+      46900,
+      -34260,
+      45
+     ],
+     "regarde": [
+      46970,
+      -34370,
+      4
+     ],
+     "champ": 42,
+     "fondu": true,
+     "lumiere": 2,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "celestine",
+       "montre": false
+      },
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator3",
+       "volume": 1.3,
+       "portee": 5000
+      },
+      {
+       "t": 2.0,
+       "dit": "Sur l'eau, un chapeau de paille tourne lentement. Celui de Rosaire.",
+       "duree": 5.0,
+       "jeu": "constat, froid",
+       "qui": "narrateur",
+       "jeu_tts": "Flat cold statement, slow."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      46200,
+      -34000,
+      60
+     ],
+     "regarde": [
+      "yeux",
+      0,
+      0,
+      0
+     ],
+     "champ": 22,
+     "actions": [
+      {
+       "t": 0.8,
+       "dit": "Cette fois, vous avez regardé. Pas longtemps. Assez.",
+       "duree": 4.0,
+       "jeu": "bas, lourd",
+       "qui": "narrateur",
+       "jeu_tts": "Low and heavy, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "aube"
+  },
+  "aube": {
+   "type": "cinema",
+   "nom": "aube",
+   "moment": "aube",
+   "cacher_joueur": true,
+   "joueur": [
+    45860,
+    -14440,
+    120
+   ],
+   "cap": 30,
+   "presents": {
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02"
+    },
+    "registre": {
+     "main": "arceneaux"
+    }
+   },
+   "plans": [
+    {
+     "duree": 14,
+     "de": [
+      50100,
+      -39200,
+      140
+     ],
+     "vers": [
+      50200,
+      -40200,
+      320
+     ],
+     "regarde": [
+      50300,
+      -42500,
+      300
+     ],
+     "regarde_fin": [
+      50300,
+      -42800,
+      900
+     ],
+     "champ": 62,
+     "champ_fin": 55,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/bayou_tourterelle_0",
+       "a": "arceneaux",
+       "volume": 1.0,
+       "portee": 20000
+      },
+      {
+       "t": 1.0,
+       "dit": "Au petit jour, le bayou est beau à faire mal. La brume, les aigrettes, les cyprès vieux comme le monde. Rien ne s'est passé. Vous savez que si.",
+       "duree": 8.0,
+       "jeu": "grave et ample",
+       "qui": "narrateur",
+       "jeu_tts": "Grave, with wonder and then dread, very slow."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "arceneaux",
+      250,
+      -120,
+      175
+     ],
+     "vers": [
+      "arceneaux",
+      180,
+      -80,
+      165
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      135
+     ],
+     "champ": 34,
+     "flou": 1.6,
+     "lumiere": 3,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "arceneaux",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.5,
+       "dit": "Vous n'avez pas dormi. Moi, très bien. Venez, j'ai quelque chose à vous montrer.",
+       "duree": 5.5,
+       "jeu": "frais, aimable",
+       "qui": "arceneaux",
+       "jeu_tts": "Fresh and pleasant, a good morning voice."
+      }
+     ]
+    }
+   ],
+   "suite": "registre"
+  },
+  "registre": {
+   "type": "examiner",
+   "base": "aube",
+   "objectif": "Lisez le registre que Monsieur Arceneaux vous tend",
+   "presents": {
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    },
+    "registre": {
+     "main": "arceneaux"
+    }
+   },
+   "objets": [
+    {
+     "a": [
+      "arceneaux",
+      60,
+      0,
+      90
+     ],
+     "invite": "F  Lire le registre",
+     "image": "registre.png",
+     "titre": "Le registre de Monsieur Arceneaux",
+     "texte": "Des noms, des sommes, des jours. Les noms barrés, vous en avez conduit deux. La ligne suivante, encore nette : Alcide Broussard. Dessous, au crayon, sans nom : « la rame ».",
+     "distance": 260
+    }
+   ],
+   "suite": "liste"
+  },
+  "liste": {
+   "type": "parler",
+   "base": "registre",
+   "objectif": "Parlez à Arceneaux",
+   "qui": "arceneaux",
+   "dialogue": "liste",
+   "auto": true,
+   "distance": 900,
+   "lumiere": 3,
+   "suite": "retour_alcide"
+  },
+  "retour_alcide": {
+   "type": "cinema",
+   "nom": "retour_alcide",
+   "moment": "soir",
+   "cacher_joueur": true,
+   "joueur": [
+    45860,
+    -14440,
+    120
+   ],
+   "cap": 30,
+   "presents": {
+    "alcide": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 20,
+     "anim": "idle_neutral_01"
+    },
+    "arceneaux": {
+     "a": [
+      47400,
+      -34800,
+      -400
+     ],
+     "cache": true,
+     "flot": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 11,
+     "de": [
+      "alcide",
+      260,
+      190,
+      170
+     ],
+     "vers": [
+      "alcide",
+      200,
+      140,
+      165
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      140
+     ],
+     "champ": 34,
+     "flou": 1.8,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Alcide Broussard vous a appris à tenir une rame, à lire l'eau, et à ne jamais pêcher plus que la faim. Vous aviez vingt ans, et des ampoules plein les mains.",
+       "duree": 9.0,
+       "jeu": "tendre et grave",
+       "qui": "narrateur",
+       "jeu_tts": "Tender and grave, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "alcide"
+  },
+  "alcide": {
+   "type": "parler",
+   "base": "retour_alcide",
+   "objectif": "Allez voir Alcide",
+   "qui": "alcide",
+   "dialogue": "alcide",
+   "lumiere": 6,
+   "presents": {
+    "alcide": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_01",
+     "regarde": "joueur"
+    }
+   },
+   "suite": [
+    {
+     "si": [
+      "betes_arceneaux.prevenu"
+     ],
+     "vers": "depart_alcide"
+    },
+    {
+     "vers": "voyage3"
+    }
+   ]
+  },
+  "depart_alcide": {
+   "type": "cinema",
+   "nom": "depart_alcide",
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "presents": {
+    "barque2": {
+     "a": [
+      45600,
+      -15400,
+      0
+     ],
+     "cap": -95
+    },
+    "alcide": {
+     "a": [
+      45600,
+      -15340,
+      16
+     ],
+     "cap": -95,
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 12,
+     "de": [
+      46050,
+      -14650,
+      170
+     ],
+     "vers": [
+      45900,
+      -14750,
+      185
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      60
+     ],
+     "champ": 38,
+     "champ_fin": 30,
+     "lumiere": 2,
+     "actions": [
+      {
+       "t": 1.5,
+       "qui": "barque2",
+       "va": [
+        [
+         45500,
+         -16600,
+         0
+        ],
+        [
+         45800,
+         -19000,
+         0
+        ]
+       ],
+       "vitesse": 170
+      },
+      {
+       "t": 1.5,
+       "qui": "alcide",
+       "va": [
+        [
+         45490,
+         -16540,
+         16
+        ],
+        [
+         45790,
+         -18940,
+         16
+        ]
+       ],
+       "vitesse": 170,
+       "flot": true
+      },
+      {
+       "t": 1.0,
+       "dit": "Il n'emporte presque rien : sa casquette, sa canne, sa boîte à mouches. Il ne se retourne qu'une fois.",
+       "duree": 7.0,
+       "jeu": "doux, serré",
+       "qui": "narrateur",
+       "jeu_tts": "Soft, holding something back, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "arceneaux_soir"
+  },
+  "arceneaux_soir": {
+   "type": "parler",
+   "objectif": "Arceneaux vous attend sur le ponton",
+   "qui": "arceneaux",
+   "dialogue": "soir",
+   "lumiere": 7,
+   "presents": {
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "voyage_seul"
+  },
+  "voyage_seul": {
+   "type": "barque",
+   "objectif": "Conduisez Arceneaux chez lui",
+   "placer": [
+    45600,
+    -15000,
+    0,
+    -90
+   ],
+   "ou": [
+    46900,
+    -34000,
+    0
+   ],
+   "rayon": 650,
+   "chemin": [
+    [
+     45600,
+     -17000,
+     0
+    ],
+    [
+     45900,
+     -19100,
+     0
+    ],
+    [
+     45600,
+     -21100,
+     0
+    ],
+    [
+     45000,
+     -23000,
+     0
+    ],
+    [
+     44600,
+     -24900,
+     0
+    ],
+    [
+     44600,
+     -26900,
+     0
+    ],
+    [
+     44900,
+     -28900,
+     0
+    ],
+    [
+     45500,
+     -30800,
+     0
+    ],
+    [
+     46600,
+     -32600,
+     0
+    ]
+   ],
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "arceneaux": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    }
+   },
+   "entree": [
+    {
+     "t": 3.0,
+     "dit": "Vous savez ce que j'aime, dans le bayou ? Rien n'y remonte jamais tout à fait.",
+     "duree": 5.0,
+     "jeu": "rêveur, aimable",
+     "qui": "arceneaux",
+     "jeu_tts": "Dreamy and pleasant, as if discussing poetry."
+    },
+    {
+     "t": 20.0,
+     "dit": "Votre mère est une femme charmante. Elle garde sa maison. J'ai déchiré le papier ce matin : un marché est un marché.",
+     "duree": 6.5,
+     "jeu": "sincère, atroce",
+     "qui": "arceneaux",
+     "jeu_tts": "Sincere and kind, which makes it horrible."
+    },
+    {
+     "t": 40.0,
+     "dit": "Plus loin que d'habitude, ce soir. Vers les grands cyprès.",
+     "duree": 3.5,
+     "jeu": "à peine plus bas",
+     "qui": "arceneaux",
+     "jeu_tts": "Barely lower, calm."
+    }
+   ],
+   "suite": "mort_prevenu"
+  },
+  "voyage3": {
+   "type": "barque",
+   "objectif": "Conduisez Alcide chez Monsieur Arceneaux",
+   "placer": [
+    45600,
+    -15000,
+    0,
+    -90
+   ],
+   "ou": [
+    46900,
+    -34000,
+    0
+   ],
+   "rayon": 650,
+   "chemin": [
+    [
+     45600,
+     -17000,
+     0
+    ],
+    [
+     45900,
+     -19100,
+     0
+    ],
+    [
+     45600,
+     -21100,
+     0
+    ],
+    [
+     45000,
+     -23000,
+     0
+    ],
+    [
+     44600,
+     -24900,
+     0
+    ],
+    [
+     44600,
+     -26900,
+     0
+    ],
+    [
+     44900,
+     -28900,
+     0
+    ],
+    [
+     45500,
+     -30800,
+     0
+    ],
+    [
+     46600,
+     -32600,
+     0
+    ]
+   ],
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "alcide": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "arceneaux": {
+     "a": [
+      47260,
+      -34820,
+      36
+     ],
+     "cap": -150,
+     "anim": "idle_neutral_01",
+     "flot": true
+    }
+   },
+   "entree": [
+    {
+     "t": 2.0,
+     "dit": "Plus à gauche. Tu vois les bulles ? Là, c'est les poissons-chats qui dorment.",
+     "duree": 5.0,
+     "jeu": "comme autrefois, calme",
+     "qui": "alcide",
+     "jeu_tts": "Teaching calmly like in the old days, slow drawl."
+    },
+    {
+     "t": 18.0,
+     "dit": "Tu sais pourquoi je t'ai appris à pêcher ? Pour que t'aies jamais besoin d'un homme comme lui.",
+     "duree": 6.0,
+     "jeu": "sans reproche, c'est pire",
+     "qui": "alcide",
+     "jeu_tts": "No reproach at all, which is worse, very quiet."
+    },
+    {
+     "t": 38.0,
+     "dit": "Ton bouchon, garde-le. Moi, là où je vais, ça mord pas.",
+     "duree": 5.0,
+     "jeu": "la voix qui faiblit un instant",
+     "qui": "alcide",
+     "jeu_tts": "His voice falters for one instant, then holds."
+    }
+   ],
+   "suite": "depot3",
+   "moment": "nuit"
+  },
+  "depot3": {
+   "type": "cinema",
+   "nom": "depot3",
+   "cacher_joueur": true,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "alcide": {
+     "a": [
+      47180,
+      -34740,
+      36
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01",
+     "flot": true
+    },
+    "arceneaux": {
+     "a": [
+      47380,
+      -34820,
+      36
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01",
+     "flot": true
+    },
+    "barque2": {
+     "a": [
+      46700,
+      -34500,
+      0
+     ],
+     "cap": -20
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      "alcide",
+      110,
+      170,
+      168
+     ],
+     "vers": [
+      "alcide",
+      85,
+      130,
+      165
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "alcide",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.5,
+       "dit": "C'est rien, mo cher. C'est rien. Rentre chez toi, asteur.",
+       "duree": 5.0,
+       "jeu": "il pardonne, la voix ferme",
+       "qui": "alcide",
+       "jeu_tts": "Forgiving you, firm and gentle, very slow."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      46450,
+      -33950,
+      220
+     ],
+     "vers": [
+      46100,
+      -33500,
+      300
+     ],
+     "regarde": [
+      47300,
+      -34800,
+      80
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.8,
+       "qui": "alcide",
+       "montre": false
+      },
+      {
+       "t": 2.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 1.5,
+       "portee": 5000
+      },
+      {
+       "t": 1.8,
+       "qui": "gator1",
+       "va": [
+        [
+         47300,
+         -34700,
+         -20
+        ]
+       ],
+       "vitesse": 520
+      },
+      {
+       "t": 2.0,
+       "qui": "gator2",
+       "va": [
+        [
+         47300,
+         -34800,
+         -20
+        ]
+       ],
+       "vitesse": 480
+      },
+      {
+       "t": 4.0,
+       "dit": "Vous n'êtes pas rentré{e|}. Vous êtes resté{e|} là, la rame dans les mains.",
+       "duree": 4.0,
+       "jeu": "brisé, posé",
+       "qui": "narrateur",
+       "jeu_tts": "Broken but quiet, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "temoin"
+  },
+  "temoin": {
+   "type": "parler",
+   "objectif": "Arceneaux vous appelle",
+   "qui": "arceneaux",
+   "dialogue": "temoin",
+   "auto": true,
+   "distance": 2600,
+   "lumiere": 7,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "gator1": {
+     "a": [
+      47050,
+      -34500,
+      -6
+     ],
+     "cap": 30
+    },
+    "gator2": {
+     "a": [
+      46650,
+      -34950,
+      -8
+     ],
+     "cap": -70
+    },
+    "gator3": {
+     "a": [
+      47750,
+      -34250,
+      -10
+     ],
+     "cap": 120
+    },
+    "yeux": {
+     "a": [
+      46500,
+      -34400,
+      3
+     ],
+     "cap": -20
+    },
+    "yeux2": {
+     "a": [
+      47200,
+      -33950,
+      3
+     ],
+     "cap": 70
+    },
+    "alcide": {
+     "a": [
+      47400,
+      -34800,
+      -400
+     ],
+     "cache": true,
+     "flot": true
+    },
+    "arceneaux": {
+     "a": [
+      47240,
+      -34780,
+      36
+     ],
+     "cap": -150,
+     "anim": "idle_neutral_01",
+     "flot": true
+    }
+   },
+   "suite": "mort_livre"
+  },
+  "mort_prevenu": {
+   "type": "cinema",
+   "nom": "mort_prevenu",
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "barque2": {
+     "a": [
+      49900,
+      -39700,
+      0
+     ],
+     "cap": 0
+    },
+    "arceneaux": {
+     "a": [
+      49790,
+      -39700,
+      14
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02",
+     "flot": true
+    },
+    "gator1": {
+     "a": [
+      50380,
+      -39220,
+      -8
+     ],
+     "cap": 140
+    },
+    "gator2": {
+     "a": [
+      50450,
+      -40100,
+      -10
+     ],
+     "cap": 210
+    },
+    "gator3": {
+     "a": [
+      49500,
+      -39300,
+      -30
+     ],
+     "cap": 40
+    },
+    "yeux": {
+     "a": [
+      50400,
+      -39500,
+      3
+     ],
+     "cap": 180
+    },
+    "yeux2": {
+     "a": [
+      50200,
+      -40000,
+      3
+     ],
+     "cap": 210
+    },
+    "gueule": {
+     "a": [
+      49900,
+      -39700,
+      -600
+     ],
+     "cache": true
+    },
+    "bouchon": {
+     "a": [
+      49900,
+      -39700,
+      -600
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      49300,
+      -39000,
+      230
+     ],
+     "vers": [
+      49450,
+      -39200,
+      160
+     ],
+     "regarde": [
+      49900,
+      -39700,
+      90
+     ],
+     "champ": 48,
+     "lumiere": 2,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/bayou_ouaouaron_0",
+       "a": "yeux",
+       "volume": 0.9,
+       "portee": 6000
+      },
+      {
+       "t": 2.0,
+       "dit": "Arrêtez-vous là. Là où l'eau est calme.",
+       "duree": 3.6,
+       "jeu": "doux, courtois",
+       "qui": "arceneaux",
+       "jeu_tts": "Soft and courteous, almost tender."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      49990,
+      -39675,
+      100
+     ],
+     "vers": [
+      49960,
+      -39685,
+      105
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      140
+     ],
+     "champ": 46,
+     "flou": 1.6,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.8,
+       "dit": "Broussard devait six cents dollars. Il faut bien que quelqu'un descende à sa place. Ne m'en veuillez pas : c'est de l'arithmétique.",
+       "duree": 8.0,
+       "jeu": "navré, poli, implacable",
+       "qui": "arceneaux",
+       "jeu_tts": "Sincerely sorry, polite, implacable, slow."
+      },
+      {
+       "t": 8.9,
+       "dit": "Sa main se pose entre vos épaules. Presque tendrement.",
+       "duree": 3.0,
+       "jeu": "retenu, très bas",
+       "qui": "narrateur",
+       "jeu_tts": "Very low, holding the breath."
+      }
+     ]
+    },
+    {
+     "duree": 2.2,
+     "de": [
+      49990,
+      -39675,
+      100
+     ],
+     "vers": [
+      50060,
+      -39550,
+      14
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      160
+     ],
+     "champ": 56,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "arceneaux",
+       "penche": 30
+      },
+      {
+       "t": 1.6,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      50060,
+      -39550,
+      16
+     ],
+     "vers": [
+      50070,
+      -39540,
+      12
+     ],
+     "regarde": [
+      50700,
+      -39400,
+      10
+     ],
+     "champ": 50,
+     "lumiere": 1.5,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "arceneaux",
+       "penche": 0
+      },
+      {
+       "t": 0.0,
+       "qui": "yeux",
+       "place": [
+        50550,
+        -39440,
+        3
+       ],
+       "cap": 170
+      },
+      {
+       "t": 1.0,
+       "qui": "yeux",
+       "va": [
+        [
+         50260,
+         -39500,
+         3
+        ]
+       ],
+       "vitesse": 40
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "place": [
+        50720,
+        -39380,
+        -12
+       ],
+       "cap": 170
+      },
+      {
+       "t": 1.0,
+       "qui": "gator1",
+       "va": [
+        [
+         50430,
+         -39460,
+         -10
+        ]
+       ],
+       "vitesse": 40
+      },
+      {
+       "t": 0.6,
+       "dit": "L'eau est tiède. C'est ça, le pire : elle est tiède.",
+       "duree": 4.5,
+       "jeu": "murmure intérieur",
+       "qui": "narrateur",
+       "jeu_tts": "Inner voice, whispering, very slow, disbelief."
+      },
+      {
+       "t": 5.6,
+       "dit": "Alcide est loin, asteur. Quelque part où le jour se lève.",
+       "duree": 4.0,
+       "jeu": "le dernier souvenir",
+       "qui": "narrateur",
+       "jeu_tts": "The last memory, barely a whisper, peaceful and broken."
+      }
+     ]
+    },
+    {
+     "duree": 2.6,
+     "de": [
+      50060,
+      -39550,
+      30
+     ],
+     "regarde": [
+      50220,
+      -39510,
+      22
+     ],
+     "champ": 52,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "yeux",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "place": [
+        50330,
+        -39485,
+        -8
+       ],
+       "cap": 170
+      },
+      {
+       "t": 0.2,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gueule",
+       "volume": 2.0,
+       "portee": 5000
+      },
+      {
+       "t": 0.3,
+       "qui": "gueule",
+       "va": [
+        [
+         50205,
+         -39515,
+         4
+        ]
+       ],
+       "vitesse": 130
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "noir": true,
+     "de": [
+      49300,
+      -39000,
+      210
+     ],
+     "regarde": [
+      49900,
+      -39700,
+      0
+     ],
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "son": "/Game/Sons/porte_bois_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 8000
+      },
+      {
+       "t": 0.15,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 5000
+      },
+      {
+       "t": 1.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 1.6,
+       "portee": 5000
+      },
+      {
+       "t": 2.1,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 1.2,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      50060,
+      -39000,
+      420
+     ],
+     "vers": [
+      50060,
+      -39080,
+      380
+     ],
+     "regarde": [
+      50080,
+      -39520,
+      0
+     ],
+     "champ": 40,
+     "fondu": true,
+     "lumiere": 1,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "place": [
+        50160,
+        -39540,
+        -10
+       ],
+       "cap": 40
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "va": [
+        [
+         50020,
+         -39460,
+         -6
+        ],
+        [
+         50120,
+         -39440,
+         -30
+        ],
+        [
+         50080,
+         -39560,
+         -8
+        ],
+        [
+         50030,
+         -39510,
+         -90
+        ]
+       ],
+       "vitesse": 300
+      },
+      {
+       "t": 0.0,
+       "qui": "gator3",
+       "place": [
+        49960,
+        -39580,
+        -30
+       ],
+       "cap": -60
+      },
+      {
+       "t": 0.2,
+       "qui": "gator3",
+       "va": [
+        [
+         50140,
+         -39500,
+         -8
+        ],
+        [
+         50060,
+         -39480,
+         -120
+        ]
+       ],
+       "vitesse": 240
+      },
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 1.4,
+       "portee": 5000
+      },
+      {
+       "t": 1.6,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator3",
+       "volume": 1.0,
+       "portee": 5000
+      },
+      {
+       "t": 3.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 0.6,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 14,
+     "de": [
+      50160,
+      -39360,
+      75
+     ],
+     "vers": [
+      50140,
+      -39380,
+      90
+     ],
+     "regarde": [
+      50080,
+      -39520,
+      8
+     ],
+     "regarde_fin": [
+      49000,
+      -40150,
+      60
+     ],
+     "champ": 42,
+     "lumiere": 0.6,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "gator3",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "bouchon",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "bouchon",
+       "place": [
+        50080,
+        -39520,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "qui": "barque2",
+       "va": [
+        [
+         49400,
+         -39900,
+         0
+        ],
+        [
+         48300,
+         -40600,
+         0
+        ]
+       ],
+       "vitesse": 110
+      },
+      {
+       "t": 1.5,
+       "qui": "arceneaux",
+       "va": [
+        [
+         49290,
+         -39900,
+         14
+        ],
+        [
+         48190,
+         -40600,
+         14
+        ]
+       ],
+       "vitesse": 110,
+       "flot": true
+      },
+      {
+       "t": 3.0,
+       "son": "/Game/Sons/bayou_chouette_1",
+       "a": "yeux2",
+       "volume": 0.8,
+       "portee": 6000
+      },
+      {
+       "t": 4.0,
+       "dit": "La lanterne s'éloigne. Sur l'eau qui se referme, il reste un bouchon de pêche, rouge et blanc.",
+       "duree": 6.5,
+       "jeu": "très lent, très doux",
+       "qui": "narrateur",
+       "jeu_tts": "Very slow and soft, the end of a dark tale."
+      }
+     ]
+    }
+   ],
+   "suite": "epilogue_prevenu"
+  },
+  "mort_livre": {
+   "type": "cinema",
+   "nom": "mort_livre",
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "presents": {
+    "ponton": {
+     "a": [
+      47400,
+      -34800,
+      30
+     ],
+     "cap": 20
+    },
+    "barque2": {
+     "a": [
+      49900,
+      -39700,
+      0
+     ],
+     "cap": 0
+    },
+    "arceneaux": {
+     "a": [
+      49790,
+      -39700,
+      14
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02",
+     "flot": true
+    },
+    "gator1": {
+     "a": [
+      50380,
+      -39220,
+      -8
+     ],
+     "cap": 140
+    },
+    "gator2": {
+     "a": [
+      50450,
+      -40100,
+      -10
+     ],
+     "cap": 210
+    },
+    "gator3": {
+     "a": [
+      49500,
+      -39300,
+      -30
+     ],
+     "cap": 40
+    },
+    "yeux": {
+     "a": [
+      50400,
+      -39500,
+      3
+     ],
+     "cap": 180
+    },
+    "yeux2": {
+     "a": [
+      50200,
+      -40000,
+      3
+     ],
+     "cap": 210
+    },
+    "gueule": {
+     "a": [
+      49900,
+      -39700,
+      -600
+     ],
+     "cache": true
+    },
+    "bouchon": {
+     "a": [
+      49900,
+      -39700,
+      -600
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      49300,
+      -39000,
+      230
+     ],
+     "vers": [
+      49450,
+      -39200,
+      160
+     ],
+     "regarde": [
+      49900,
+      -39700,
+      90
+     ],
+     "champ": 48,
+     "lumiere": 2,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/bayou_ouaouaron_0",
+       "a": "yeux",
+       "volume": 0.9,
+       "portee": 6000
+      },
+      {
+       "t": 2.0,
+       "dit": "Arrêtez-vous là. Là où l'eau est calme.",
+       "duree": 3.6,
+       "jeu": "doux, courtois",
+       "qui": "arceneaux",
+       "jeu_tts": "Soft and courteous, almost tender."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      49990,
+      -39675,
+      100
+     ],
+     "vers": [
+      49960,
+      -39685,
+      105
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      140
+     ],
+     "champ": 46,
+     "flou": 1.6,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.8,
+       "dit": "Un témoin, voyez-vous, c'est une dette qu'on ne me rembourse jamais. Ne m'en veuillez pas : c'est de l'arithmétique.",
+       "duree": 8.0,
+       "jeu": "navré, poli, implacable",
+       "qui": "arceneaux",
+       "jeu_tts": "Sincerely sorry, polite, implacable, slow."
+      },
+      {
+       "t": 8.9,
+       "dit": "Sa main se pose entre vos épaules. Presque tendrement.",
+       "duree": 3.0,
+       "jeu": "retenu, très bas",
+       "qui": "narrateur",
+       "jeu_tts": "Very low, holding the breath."
+      }
+     ]
+    },
+    {
+     "duree": 2.2,
+     "de": [
+      49990,
+      -39675,
+      100
+     ],
+     "vers": [
+      50060,
+      -39550,
+      14
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      160
+     ],
+     "champ": 56,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "arceneaux",
+       "penche": 30
+      },
+      {
+       "t": 1.6,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      50060,
+      -39550,
+      16
+     ],
+     "vers": [
+      50070,
+      -39540,
+      12
+     ],
+     "regarde": [
+      50700,
+      -39400,
+      10
+     ],
+     "champ": 50,
+     "lumiere": 1.5,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "arceneaux",
+       "penche": 0
+      },
+      {
+       "t": 0.0,
+       "qui": "yeux",
+       "place": [
+        50550,
+        -39440,
+        3
+       ],
+       "cap": 170
+      },
+      {
+       "t": 1.0,
+       "qui": "yeux",
+       "va": [
+        [
+         50260,
+         -39500,
+         3
+        ]
+       ],
+       "vitesse": 40
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "place": [
+        50720,
+        -39380,
+        -12
+       ],
+       "cap": 170
+      },
+      {
+       "t": 1.0,
+       "qui": "gator1",
+       "va": [
+        [
+         50430,
+         -39460,
+         -10
+        ]
+       ],
+       "vitesse": 40
+      },
+      {
+       "t": 0.6,
+       "dit": "L'eau est tiède. C'est ça, le pire : elle est tiède.",
+       "duree": 4.5,
+       "jeu": "murmure intérieur",
+       "qui": "narrateur",
+       "jeu_tts": "Inner voice, whispering, very slow, disbelief."
+      },
+      {
+       "t": 5.6,
+       "dit": "Les mains d'Alcide sur les vôtres, autour de la rame.",
+       "duree": 4.0,
+       "jeu": "le dernier souvenir",
+       "qui": "narrateur",
+       "jeu_tts": "The last memory, barely a whisper, peaceful and broken."
+      }
+     ]
+    },
+    {
+     "duree": 2.6,
+     "de": [
+      50060,
+      -39550,
+      30
+     ],
+     "regarde": [
+      50220,
+      -39510,
+      22
+     ],
+     "champ": 52,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "yeux",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "place": [
+        50330,
+        -39485,
+        -8
+       ],
+       "cap": 170
+      },
+      {
+       "t": 0.2,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gueule",
+       "volume": 2.0,
+       "portee": 5000
+      },
+      {
+       "t": 0.3,
+       "qui": "gueule",
+       "va": [
+        [
+         50205,
+         -39515,
+         4
+        ]
+       ],
+       "vitesse": 130
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "noir": true,
+     "de": [
+      49300,
+      -39000,
+      210
+     ],
+     "regarde": [
+      49900,
+      -39700,
+      0
+     ],
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gueule",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "son": "/Game/Sons/porte_bois_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 8000
+      },
+      {
+       "t": 0.15,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 2.0,
+       "portee": 5000
+      },
+      {
+       "t": 1.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 1.6,
+       "portee": 5000
+      },
+      {
+       "t": 2.1,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "barque2",
+       "volume": 1.2,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      50060,
+      -39000,
+      420
+     ],
+     "vers": [
+      50060,
+      -39080,
+      380
+     ],
+     "regarde": [
+      50080,
+      -39520,
+      0
+     ],
+     "champ": 40,
+     "fondu": true,
+     "lumiere": 1,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "place": [
+        50160,
+        -39540,
+        -10
+       ],
+       "cap": 40
+      },
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "va": [
+        [
+         50020,
+         -39460,
+         -6
+        ],
+        [
+         50120,
+         -39440,
+         -30
+        ],
+        [
+         50080,
+         -39560,
+         -8
+        ],
+        [
+         50030,
+         -39510,
+         -90
+        ]
+       ],
+       "vitesse": 300
+      },
+      {
+       "t": 0.0,
+       "qui": "gator3",
+       "place": [
+        49960,
+        -39580,
+        -30
+       ],
+       "cap": -60
+      },
+      {
+       "t": 0.2,
+       "qui": "gator3",
+       "va": [
+        [
+         50140,
+         -39500,
+         -8
+        ],
+        [
+         50060,
+         -39480,
+         -120
+        ]
+       ],
+       "vitesse": 240
+      },
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 1.4,
+       "portee": 5000
+      },
+      {
+       "t": 1.6,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator3",
+       "volume": 1.0,
+       "portee": 5000
+      },
+      {
+       "t": 3.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "gator1",
+       "volume": 0.6,
+       "portee": 5000
+      }
+     ]
+    },
+    {
+     "duree": 14,
+     "de": [
+      50160,
+      -39360,
+      75
+     ],
+     "vers": [
+      50140,
+      -39380,
+      90
+     ],
+     "regarde": [
+      50080,
+      -39520,
+      8
+     ],
+     "regarde_fin": [
+      49000,
+      -40150,
+      60
+     ],
+     "champ": 42,
+     "lumiere": 0.6,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "gator1",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "gator3",
+       "montre": false
+      },
+      {
+       "t": 0.0,
+       "qui": "bouchon",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "bouchon",
+       "place": [
+        50080,
+        -39520,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "qui": "barque2",
+       "va": [
+        [
+         49400,
+         -39900,
+         0
+        ],
+        [
+         48300,
+         -40600,
+         0
+        ]
+       ],
+       "vitesse": 110
+      },
+      {
+       "t": 1.5,
+       "qui": "arceneaux",
+       "va": [
+        [
+         49290,
+         -39900,
+         14
+        ],
+        [
+         48190,
+         -40600,
+         14
+        ]
+       ],
+       "vitesse": 110,
+       "flot": true
+      },
+      {
+       "t": 3.0,
+       "son": "/Game/Sons/bayou_chouette_1",
+       "a": "yeux2",
+       "volume": 0.8,
+       "portee": 6000
+      },
+      {
+       "t": 4.0,
+       "dit": "La lanterne s'éloigne. Sur l'eau qui se referme, il reste un bouchon de pêche, rouge et blanc.",
+       "duree": 6.5,
+       "jeu": "très lent, très doux",
+       "qui": "narrateur",
+       "jeu_tts": "Very slow and soft, the end of a dark tale."
+      }
+     ]
+    }
+   ],
+   "suite": "epilogue_livre"
+  },
+  "epilogue_prevenu": {
+   "type": "cinema",
+   "nom": "epilogue_prevenu",
+   "moment": "aube",
+   "cacher_joueur": true,
+   "joueur": [
+    45860,
+    -14440,
+    120
+   ],
+   "cap": 30,
+   "presents": {
+    "barque2": {
+     "a": [
+      45000,
+      -23200,
+      0
+     ],
+     "cap": -110
+    },
+    "alcide": {
+     "a": [
+      45000,
+      -23140,
+      16
+     ],
+     "cap": -110,
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 12,
+     "de": [
+      45600,
+      -22200,
+      260
+     ],
+     "vers": [
+      45400,
+      -22600,
+      120
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      60
+     ],
+     "champ": 46,
+     "champ_fin": 32,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/bayou_tourterelle_1",
+       "a": "alcide",
+       "volume": 1.0,
+       "portee": 8000
+      },
+      {
+       "t": 1.5,
+       "dit": "Loin de là, au petit jour, un vieil homme pêche. Il garde une place à côté de lui, dans la barque. Il l'attendra longtemps.",
+       "duree": 8.0,
+       "jeu": "doux, ample",
+       "qui": "narrateur",
+       "jeu_tts": "Gentle and wide, the sadness kept inside, very slow."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      45300,
+      -13900,
+      170
+     ],
+     "vers": [
+      45450,
+      -14100,
+      150
+     ],
+     "regarde": [
+      46100,
+      -16000,
+      40
+     ],
+     "champ": 44,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Au village, votre mère garde sa maison. Et sa lampe allumée, sur la galerie.",
+       "duree": 5.5,
+       "jeu": "très doux",
+       "qui": "narrateur",
+       "jeu_tts": "Very soft, tender and heavy."
+      }
+     ]
+    }
+   ],
+   "suite": [
+    {
+     "si": [
+      "betes_arceneaux.lettre"
+     ],
+     "vers": "fin_prevenu_lettre"
+    },
+    {
+     "vers": "fin_prevenu"
+    }
+   ]
+  },
+  "epilogue_livre": {
+   "type": "cinema",
+   "nom": "epilogue_livre",
+   "moment": "aube",
+   "cacher_joueur": true,
+   "joueur": [
+    45860,
+    -14440,
+    120
+   ],
+   "cap": 30,
+   "presents": {
+    "arceneaux": {
+     "a": [
+      46060,
+      -14560,
+      60
+     ],
+     "cap": 60,
+     "anim": "idle_neutral_02"
+    },
+    "suivant": {
+     "a": [
+      45940,
+      -14520,
+      60
+     ],
+     "cap": 45,
+     "anim": "idle_neutral_02"
+    },
+    "barque2": {
+     "a": [
+      45600,
+      -15100,
+      0
+     ],
+     "cap": -90
+    }
+   },
+   "plans": [
+    {
+     "duree": 11,
+     "de": [
+      45500,
+      -15800,
+      230
+     ],
+     "vers": [
+      45700,
+      -15300,
+      180
+     ],
+     "regarde": [
+      "arceneaux",
+      0,
+      0,
+      110
+     ],
+     "champ": 40,
+     "champ_fin": 30,
+     "lumiere": 2,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "suivant",
+       "regarde": "arceneaux"
+      },
+      {
+       "t": 0.2,
+       "qui": "arceneaux",
+       "regarde": "suivant"
+      },
+      {
+       "t": 1.0,
+       "dit": "Avant la fin de la semaine, Monsieur Arceneaux avait trouvé quelqu'un d'autre pour ramer.",
+       "duree": 5.5,
+       "jeu": "sec, sans pitié",
+       "qui": "narrateur",
+       "jeu_tts": "Dry, flat, merciless, slow."
+      },
+      {
+       "t": 7.0,
+       "dit": "Vous ramez bien. Quarante dollars le passager.",
+       "duree": 3.5,
+       "jeu": "affable, comme la première fois",
+       "qui": "arceneaux",
+       "jeu_tts": "Affable, velvety, exactly like the first time."
+      }
+     ]
+    }
+   ],
+   "suite": [
+    {
+     "si": [
+      "betes_arceneaux.lettre"
+     ],
+     "vers": "fin_livre_lettre"
+    },
+    {
+     "vers": "fin_livre"
+    }
+   ]
+  },
+  "fin_prevenu": {
+   "type": "fin",
+   "titre": "La place du mort",
+   "texte": "Alcide Broussard a vécu. Il ne saura jamais qui a payé sa nuit.",
+   "fin": "prevenu",
+   "menu": true
+  },
+  "fin_prevenu_lettre": {
+   "type": "fin",
+   "titre": "La place du mort",
+   "texte": "Alcide Broussard a vécu. Il ne saura jamais qui a payé sa nuit. La lettre de Célestine était dans votre poche. Sa sœur, à Houma, ne la lira jamais.",
+   "fin": "prevenu",
+   "menu": true
+  },
+  "fin_livre": {
+   "type": "fin",
+   "titre": "Rien ne remonte",
+   "texte": "Au bayou, personne n'a demandé après vous. On ne demande pas après ceux qui savent.",
+   "fin": "livre",
+   "menu": true
+  },
+  "fin_livre_lettre": {
+   "type": "fin",
+   "titre": "Rien ne remonte",
+   "texte": "Au bayou, personne n'a demandé après vous. On ne demande pas après ceux qui savent. La lettre de Célestine était dans votre poche. Sa sœur, à Houma, ne la lira jamais.",
+   "fin": "livre",
+   "menu": true
+  }
+ },
+ "dialogues": {
+  "marche": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Trois mille deux cents dollars. C'est ce que votre mère me doit, depuis l'hôpital. Les médecins coûtent cher, n'est-ce pas ?",
+       "emotion": "chaleureux",
+       "jeu": "compatissant, c'est un piège",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Compassionate and soft, it is a trap."
+      },
+      {
+       "qui": "arceneaux",
+       "texte": "Je ne vous demande pas d'argent. Je vous demande des bras.",
+       "emotion": "neutre",
+       "jeu": "aimable",
+       "jeu_tts": "Pleasant and light."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Des bras pour quoi faire ?",
+       "vers": "quoi"
+      },
+      {
+       "texte": "D'accord. Qui est-ce que je conduis ?",
+       "vers": "qui"
+      }
+     ]
+    },
+    "quoi": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Pour ramer. Mes débiteurs viennent signer chez moi, la nuit, loin des curieux. Vous les amenez. C'est tout ce que vous aurez à savoir.",
+       "emotion": "neutre",
+       "jeu": "patient, chaque mot pesé",
+       "jeu_tts": "Patient, weighing each word, a faint warning."
+      }
+     ],
+     "vers": "qui"
+    },
+    "qui": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Rosaire Naquin. Il vous attend dans la barque. Il a l'air d'un homme qui va arranger ses affaires.",
+       "emotion": "amuse",
+       "jeu": "gourmand",
+       "geste": "sourit",
+       "jeu_tts": "Savouring it, amused and soft."
+      }
+     ]
+    }
+   }
+  },
+  "paye1": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Quarante dollars. Je n'aime pas qu'on dise que je triche.",
+       "emotion": "chaleureux",
+       "jeu": "satisfait",
+       "jeu_tts": "Satisfied, courteous."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Prendre les billets sans un mot.",
+       "vers": "silence"
+      },
+      {
+       "texte": "Les recompter, un par un.",
+       "vers": "compte"
+      }
+     ]
+    },
+    "silence": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Voilà. Les gens bien élevés ne posent pas de questions. Votre mère vous a réussi{e|}.",
+       "emotion": "chaleureux",
+       "jeu": "paternel",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Fatherly approval, soft."
+      }
+     ]
+    },
+    "compte": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Il y en a un de mouillé. Ne faites pas attention. Il séchera. Ils sèchent tous.",
+       "emotion": "neutre",
+       "jeu": "le sourire reste, les yeux non",
+       "jeu_tts": "Light tone that turns cold on the last sentence."
+      }
+     ]
+    }
+   }
+  },
+  "celestine": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "celestine",
+       "texte": "C'est vous, la barque ? J'ai mis ma robe du dimanche. On ne sait jamais comment s'habiller pour signer.",
+       "emotion": "triste",
+       "jeu": "essaie de sourire",
+       "jeu_tts": "Trying to smile, tired."
+      },
+      {
+       "qui": "celestine",
+       "texte": "Si je tarde... cette lettre est pour ma sœur, à Houma. Vous la porterez ?",
+       "emotion": "emu",
+       "jeu": "bas, pressant",
+       "jeu_tts": "Low and urgent, a request she cannot repeat."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Donnez-la. Je la porterai.",
+       "vers": "oui"
+      },
+      {
+       "texte": "Vous rentrerez, madame.",
+       "vers": "non"
+      }
+     ]
+    },
+    "oui": {
+     "lignes": [
+      {
+       "qui": "celestine",
+       "texte": "Merci. Ne la lisez pas. Il y a des choses sur moi que seule une sœur peut pardonner.",
+       "emotion": "emu",
+       "jeu": "soulagée et honteuse",
+       "jeu_tts": "Relieved and ashamed."
+      }
+     ],
+     "retenir": [
+      "betes_arceneaux.lettre"
+     ]
+    },
+    "non": {
+     "lignes": [
+      {
+       "qui": "celestine",
+       "texte": "Vous n'y croyez pas non plus. Ça s'entend.",
+       "emotion": "triste",
+       "jeu": "sans colère",
+       "geste": "secoue_la_tete",
+       "jeu_tts": "No anger, just knowing."
+      }
+     ]
+    }
+   }
+  },
+  "liste": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Vous avez lu jusqu'en bas ? Bien. Un seul passager, ce soir, et votre mère ne me devra plus rien.",
+       "emotion": "chaleureux",
+       "jeu": "encourageant",
+       "jeu_tts": "Encouraging, like a kind employer."
+      },
+      {
+       "qui": "arceneaux",
+       "texte": "Un vieux qui me doit sa barque. Alcide Broussard. Vous le connaissez, je crois.",
+       "emotion": "neutre",
+       "jeu": "il sait ce qu'il fait",
+       "jeu_tts": "He says the name slowly, knowing exactly what it does."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Pas lui.",
+       "vers": "pas"
+      },
+      {
+       "texte": "Ne rien dire.",
+       "vers": "tait"
+      }
+     ]
+    },
+    "pas": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Alors ce sera votre mère. Elle monte bien dans une barque, je suppose ? Vous avez jusqu'à ce soir.",
+       "emotion": "mefiant",
+       "jeu": "très doux, menace nue",
+       "jeu_tts": "Very soft naked threat."
+      }
+     ]
+    },
+    "tait": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Voilà. Vous grandissez.",
+       "emotion": "chaleureux",
+       "jeu": "ravi",
+       "geste": "sourit",
+       "jeu_tts": "Delighted, quiet."
+      }
+     ]
+    }
+   }
+  },
+  "alcide": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "T'as les yeux de quelqu'un qu'a pas dormi, mo cher. Trois nuits que tu rames vers là-haut.",
+       "emotion": "mefiant",
+       "jeu": "il sait",
+       "geste": "croise_les_bras",
+       "jeu_tts": "He knows, slow and heavy."
+      },
+      {
+       "qui": "alcide",
+       "texte": "Tiens. Ton bouchon. Celui de ton premier été, quand tu tenais la canne comme un parapluie.",
+       "emotion": "emu",
+       "jeu": "pudique",
+       "jeu_tts": "Shy tenderness, gruff."
+      },
+      {
+       "qui": "alcide",
+       "texte": "Il t'envoie me chercher, hein ? Six cents dollars. Je croyais qu'il me les laissait.",
+       "emotion": "triste",
+       "jeu": "las, sans étonnement",
+       "geste": "soupire",
+       "jeu_tts": "Weary, no surprise."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Sauve-toi. Cette nuit.",
+       "vers": "sauve"
+      },
+      {
+       "texte": "Il veut seulement parler. Monte.",
+       "vers": "monte"
+      }
+     ]
+    },
+    "sauve": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Et toi ? Il lui faudra quelqu'un à ma place.",
+       "emotion": "trouble",
+       "jeu": "comprend le prix",
+       "jeu_tts": "Understanding the price, very low."
+      },
+      {
+       "qui": "alcide",
+       "texte": "Viens avec moi. Non ? À cause de ta mère... Alors que le bon Dieu te garde, parce que moi je peux plus.",
+       "emotion": "emu",
+       "jeu": "la voix cassée",
+       "jeu_tts": "Voice breaking, a farewell."
+      }
+     ],
+     "retenir": [
+      "betes_arceneaux.prevenu"
+     ]
+    },
+    "monte": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Mens pas à un homme qui t'a appris à lire l'eau... Bon. Je monte. Toi tu rames, moi je regarde.",
+       "emotion": "triste",
+       "jeu": "résigné, sans colère",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Resigned, no anger, slow drawl."
+      }
+     ]
+    }
+   }
+  },
+  "soir": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Bonsoir. Je suis passé chez Broussard : la porte battait. Vous n'auriez pas une idée ?",
+       "emotion": "mefiant",
+       "jeu": "poli, il a compris",
+       "jeu_tts": "Polite and he already knows."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Il est tombé à l'eau. Il est mort.",
+       "vers": "mort"
+      },
+      {
+       "texte": "Il est parti. C'est moi qui lui ai dit.",
+       "vers": "parti"
+      }
+     ]
+    },
+    "mort": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Mort sans moi ? Comme c'est contrariant. Vous mentez mal, mais avec cœur.",
+       "emotion": "amuse",
+       "jeu": "amusé, dangereux",
+       "jeu_tts": "Amused and dangerous."
+      }
+     ],
+     "vers": "compte"
+    },
+    "parti": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "La franchise. C'est si rare. Elle ne change rien, mais je l'apprécie.",
+       "emotion": "chaleureux",
+       "jeu": "presque touché",
+       "jeu_tts": "Almost moved, soft."
+      }
+     ],
+     "vers": "compte"
+    },
+    "compte": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Une dette ne meurt pas, {nom}. Elle change de nom. Prenez la rame : ce soir, c'est vous qui signez.",
+       "emotion": "neutre",
+       "jeu": "sans appel",
+       "geste": "montre_du_doigt",
+       "jeu_tts": "Final, calm, no appeal."
+      }
+     ]
+    }
+   }
+  },
+  "temoin": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Vous avez tout vu, cette fois. Jusqu'au bout.",
+       "emotion": "neutre",
+       "jeu": "songeur",
+       "jeu_tts": "Thoughtful, quiet."
+      },
+      {
+       "qui": "arceneaux",
+       "texte": "Restez dans la barque, je monte. Nous allons faire un tour.",
+       "emotion": "chaleureux",
+       "jeu": "très aimable",
+       "jeu_tts": "Very kind, which is terrifying."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "La dette est payée. Vous l'avez dit.",
+       "vers": "dette"
+      },
+      {
+       "texte": "Laissez-moi rentrer.",
+       "vers": "rentrer"
+      }
+     ]
+    },
+    "dette": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "La dette, oui. Elle est payée. Ceci est autre chose.",
+       "emotion": "neutre",
+       "jeu": "doux et définitif",
+       "jeu_tts": "Gentle and final."
+      }
+     ]
+    },
+    "rentrer": {
+     "lignes": [
+      {
+       "qui": "arceneaux",
+       "texte": "Bien sûr. Par le plus court.",
+       "emotion": "amuse",
+       "jeu": "le sourire dans la voix",
+       "geste": "sourit",
+       "jeu_tts": "A smile in the voice."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

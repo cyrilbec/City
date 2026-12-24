@@ -1,0 +1,668 @@
+{
+ "d_5c37beeda7": {
+  "sha": "752fc80212a3",
+  "qui": "narrateur",
+  "similarite": 0.981,
+  "hz": 73,
+  "duree": 5.52,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1f57c841a7": {
+  "sha": "a69c3477f9b9",
+  "qui": "narrateur",
+  "similarite": 0.992,
+  "hz": 90,
+  "duree": 8.4,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_0b9099d665": {
+  "sha": "e64c831f9846",
+  "qui": "arceneaux",
+  "similarite": 0.993,
+  "hz": 86,
+  "duree": 7.92,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_0b9099d665_h": {
+  "sha": "c8b5b03fde12",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 85,
+  "duree": 8.56,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_fd84d68b88": {
+  "sha": "553cf7cc7e0f",
+  "qui": "naquin",
+  "similarite": 0.98,
+  "hz": 111,
+  "duree": 4.24,
+  "conforme": true,
+  "graine": 2408
+ },
+ "d_6c7076c12a": {
+  "sha": "c15da686c977",
+  "qui": "naquin",
+  "similarite": 1.0,
+  "hz": 123,
+  "duree": 4.4,
+  "conforme": true,
+  "graine": 408
+ },
+ "d_5d3561a968": {
+  "sha": "17987b0dd28d",
+  "qui": "naquin",
+  "similarite": 0.969,
+  "hz": 102,
+  "duree": 3.44,
+  "conforme": true,
+  "graine": 3408
+ },
+ "d_5d3561a968_h": {
+  "sha": "53d442c9e0a9",
+  "qui": "naquin",
+  "similarite": 0.976,
+  "hz": 126,
+  "duree": 3.76,
+  "conforme": true,
+  "graine": 1408
+ },
+ "d_c7bcf43ae7": {
+  "sha": "586909dcf8b4",
+  "qui": "naquin",
+  "similarite": 0.979,
+  "hz": 138,
+  "duree": 6.48,
+  "conforme": true,
+  "graine": 1408
+ },
+ "d_ec85d857ae": {
+  "sha": "5ab029619645",
+  "qui": "arceneaux",
+  "similarite": 0.983,
+  "hz": 112,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_d5f1925e2b": {
+  "sha": "0b190ae1b1d9",
+  "qui": "narrateur",
+  "similarite": 0.983,
+  "hz": 83,
+  "duree": 4.96,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_b8e445efe0": {
+  "sha": "54bfee8aa3f9",
+  "qui": "narrateur",
+  "similarite": 0.985,
+  "hz": 75,
+  "duree": 9.76,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_597982dcba": {
+  "sha": "612ff601e02e",
+  "qui": "celestine",
+  "similarite": 0.981,
+  "hz": 213,
+  "duree": 2.4,
+  "conforme": true,
+  "graine": 409
+ },
+ "d_f7cb9741ff": {
+  "sha": "3e3655ddaa20",
+  "qui": "celestine",
+  "similarite": 0.992,
+  "hz": 207,
+  "duree": 4.4,
+  "conforme": true,
+  "graine": 409
+ },
+ "d_1f713a4bda": {
+  "sha": "d410fa38df5a",
+  "qui": "celestine",
+  "similarite": 0.935,
+  "hz": 176,
+  "duree": 6.56,
+  "conforme": true,
+  "graine": 409
+ },
+ "d_81d31b9f0a": {
+  "sha": "42597d0820c4",
+  "qui": "celestine",
+  "similarite": 0.975,
+  "hz": 195,
+  "duree": 2.8,
+  "conforme": true,
+  "graine": 409
+ },
+ "d_d69d2aff79": {
+  "sha": "bcb8363ff4c9",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 78,
+  "duree": 6.96,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_7e86425414": {
+  "sha": "cbf88ae62353",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 81,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_4ffef35f82": {
+  "sha": "db4a838a5761",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 94,
+  "duree": 11.92,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_7ef8b671e5": {
+  "sha": "72e08586ac43",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 81,
+  "duree": 6.0,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_d7a77940af": {
+  "sha": "f63188c7e998",
+  "qui": "narrateur",
+  "similarite": 0.982,
+  "hz": 92,
+  "duree": 9.92,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_840f7a0702": {
+  "sha": "37a4965bc319",
+  "qui": "narrateur",
+  "similarite": 0.985,
+  "hz": 98,
+  "duree": 7.84,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_c149a4d5c3": {
+  "sha": "ec81f20eae0e",
+  "qui": "arceneaux",
+  "similarite": 0.984,
+  "hz": 76,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_43bd1f07af": {
+  "sha": "0fcbd2027ced",
+  "qui": "arceneaux",
+  "similarite": 0.986,
+  "hz": 86,
+  "duree": 8.96,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_7bec970069": {
+  "sha": "bbea8d22bf2b",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 89,
+  "duree": 3.68,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_564d3e8820": {
+  "sha": "e33adcc4852f",
+  "qui": "alcide",
+  "similarite": 0.992,
+  "hz": 78,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 61
+ },
+ "d_71af0bbebf": {
+  "sha": "0555b17ab35a",
+  "qui": "alcide",
+  "similarite": 0.99,
+  "hz": 90,
+  "duree": 5.44,
+  "conforme": true,
+  "graine": 61
+ },
+ "d_f9746e62e3": {
+  "sha": "c371b957344d",
+  "qui": "alcide",
+  "similarite": 0.977,
+  "hz": 113,
+  "duree": 5.04,
+  "conforme": true,
+  "graine": 61
+ },
+ "d_13076970ab": {
+  "sha": "cc067ec82250",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 84,
+  "duree": 7.76,
+  "conforme": true,
+  "graine": 61
+ },
+ "d_a555cf2190": {
+  "sha": "1d5d8c0cbd23",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 86,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_a555cf2190_h": {
+  "sha": "e262308aaee6",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 87,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_68bfcb8557": {
+  "sha": "4c70fbdc65e0",
+  "qui": "arceneaux",
+  "similarite": 0.981,
+  "hz": 103,
+  "duree": 3.04,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_dff8ead19c": {
+  "sha": "91374786e31c",
+  "qui": "arceneaux",
+  "similarite": 0.988,
+  "hz": 92,
+  "duree": 7.76,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_df0e7ea632": {
+  "sha": "cb6be49b6cb4",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 92,
+  "duree": 5.76,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_81d116f5ff": {
+  "sha": "71340726d757",
+  "qui": "narrateur",
+  "similarite": 0.982,
+  "hz": 88,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_5d2a56fc80": {
+  "sha": "52e5f2754e58",
+  "qui": "narrateur",
+  "similarite": 0.983,
+  "hz": 89,
+  "duree": 4.72,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_0766b1146e": {
+  "sha": "38043c61d347",
+  "qui": "narrateur",
+  "similarite": 0.987,
+  "hz": 85,
+  "duree": 6.96,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_dc07326c88": {
+  "sha": "cb6d7aceb47e",
+  "qui": "arceneaux",
+  "similarite": 0.994,
+  "hz": 80,
+  "duree": 6.96,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_beef0b50a5": {
+  "sha": "4690df4e7f1f",
+  "qui": "narrateur",
+  "similarite": 0.988,
+  "hz": 81,
+  "duree": 3.2,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_8671cadd0a": {
+  "sha": "79835e407345",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 95,
+  "duree": 8.96,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1d24e1ce99": {
+  "sha": "84b69ffb7e2b",
+  "qui": "narrateur",
+  "similarite": 0.986,
+  "hz": 82,
+  "duree": 6.08,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_b94462d460": {
+  "sha": "801f9d70e712",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 75,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_4827a165f0": {
+  "sha": "e6263751c456",
+  "qui": "arceneaux",
+  "similarite": 0.992,
+  "hz": 74,
+  "duree": 3.2,
+  "conforme": true,
+  "graine": 405
+ },
+ "marche_a_1": {
+  "sha": "dfa11aedd22d",
+  "qui": "arceneaux",
+  "similarite": 0.98,
+  "hz": 97,
+  "duree": 7.44,
+  "conforme": true,
+  "graine": 405
+ },
+ "marche_a_2": {
+  "sha": "b4e48a434331",
+  "qui": "arceneaux",
+  "similarite": 0.985,
+  "hz": 83,
+  "duree": 4.32,
+  "conforme": true,
+  "graine": 405
+ },
+ "marche_quoi_1": {
+  "sha": "16bb88bbc501",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 84,
+  "duree": 10.16,
+  "conforme": true,
+  "graine": 405
+ },
+ "marche_qui_1": {
+  "sha": "ab7c2994110d",
+  "qui": "arceneaux",
+  "similarite": 0.985,
+  "hz": 96,
+  "duree": 6.72,
+  "conforme": true,
+  "graine": 405
+ },
+ "paye1_a_1": {
+  "sha": "9794c22fb970",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 85,
+  "duree": 3.84,
+  "conforme": true,
+  "graine": 405
+ },
+ "paye1_silence_1": {
+  "sha": "48e0009ece24",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 77,
+  "duree": 6.72,
+  "conforme": true,
+  "graine": 405
+ },
+ "paye1_silence_1_h": {
+  "sha": "11842e4831dc",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 87,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 405
+ },
+ "paye1_compte_1": {
+  "sha": "53f1edd3232e",
+  "qui": "arceneaux",
+  "similarite": 0.989,
+  "hz": 104,
+  "duree": 6.48,
+  "conforme": true,
+  "graine": 405
+ },
+ "celestine_a_1": {
+  "sha": "db8e840c5a61",
+  "qui": "celestine",
+  "similarite": 0.993,
+  "hz": 232,
+  "duree": 6.4,
+  "conforme": true,
+  "graine": 409
+ },
+ "celestine_a_2": {
+  "sha": "c326f3d0c46f",
+  "qui": "celestine",
+  "similarite": 0.981,
+  "hz": 169,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 409
+ },
+ "celestine_oui_1": {
+  "sha": "ab859b2c0934",
+  "qui": "celestine",
+  "similarite": 0.993,
+  "hz": 186,
+  "duree": 7.12,
+  "conforme": true,
+  "graine": 409
+ },
+ "celestine_non_1": {
+  "sha": "0e67dfe74d2c",
+  "qui": "celestine",
+  "similarite": 0.992,
+  "hz": 211,
+  "duree": 3.6,
+  "conforme": true,
+  "graine": 409
+ },
+ "liste_a_1": {
+  "sha": "03b3edee7503",
+  "qui": "arceneaux",
+  "similarite": 0.992,
+  "hz": 76,
+  "duree": 7.68,
+  "conforme": true,
+  "graine": 405
+ },
+ "liste_a_2": {
+  "sha": "ee122a8da1f2",
+  "qui": "arceneaux",
+  "similarite": 0.994,
+  "hz": 76,
+  "duree": 6.56,
+  "conforme": true,
+  "graine": 405
+ },
+ "liste_pas_1": {
+  "sha": "063d1d510e43",
+  "qui": "arceneaux",
+  "similarite": 0.983,
+  "hz": 107,
+  "duree": 6.64,
+  "conforme": true,
+  "graine": 405
+ },
+ "liste_tait_1": {
+  "sha": "7f282280e412",
+  "qui": "arceneaux",
+  "similarite": 0.976,
+  "hz": 76,
+  "duree": 2.08,
+  "conforme": true,
+  "graine": 405
+ },
+ "alcide_a_1": {
+  "sha": "35058704d0f9",
+  "qui": "alcide",
+  "similarite": 0.98,
+  "hz": 100,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_a_2": {
+  "sha": "45404da17758",
+  "qui": "alcide",
+  "similarite": 0.99,
+  "hz": 95,
+  "duree": 6.24,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_a_3": {
+  "sha": "2b0b54e11004",
+  "qui": "alcide",
+  "similarite": 0.983,
+  "hz": 98,
+  "duree": 9.76,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_1": {
+  "sha": "99a256cdd8d2",
+  "qui": "alcide",
+  "similarite": 0.97,
+  "hz": 88,
+  "duree": 3.44,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_2": {
+  "sha": "ad928e00b884",
+  "qui": "alcide",
+  "similarite": 0.994,
+  "hz": 79,
+  "duree": 9.04,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_monte_1": {
+  "sha": "bc7af88d04b7",
+  "qui": "alcide",
+  "similarite": 0.985,
+  "hz": 95,
+  "duree": 8.96,
+  "conforme": true,
+  "graine": 61
+ },
+ "soir_a_1": {
+  "sha": "c12f6422c2ae",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 85,
+  "duree": 6.48,
+  "conforme": true,
+  "graine": 405
+ },
+ "soir_mort_1": {
+  "sha": "84697e7d5601",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 81,
+  "duree": 6.4,
+  "conforme": true,
+  "graine": 405
+ },
+ "soir_parti_1": {
+  "sha": "44f946e4557a",
+  "qui": "arceneaux",
+  "similarite": 0.989,
+  "hz": 94,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 405
+ },
+ "soir_compte_1": {
+  "sha": "25e7dc091e74",
+  "qui": "arceneaux",
+  "similarite": 0.983,
+  "hz": 87,
+  "duree": 7.92,
+  "conforme": true,
+  "graine": 405
+ },
+ "soir_compte_1_h": {
+  "sha": "f1b813673a94",
+  "qui": "arceneaux",
+  "similarite": 0.982,
+  "hz": 102,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 405
+ },
+ "temoin_a_1": {
+  "sha": "c095016d2422",
+  "qui": "arceneaux",
+  "similarite": 0.984,
+  "hz": 79,
+  "duree": 3.12,
+  "conforme": true,
+  "graine": 405
+ },
+ "temoin_a_2": {
+  "sha": "299e9b3b2a18",
+  "qui": "arceneaux",
+  "similarite": 0.987,
+  "hz": 90,
+  "duree": 4.0,
+  "conforme": true,
+  "graine": 405
+ },
+ "temoin_dette_1": {
+  "sha": "a8f0424724a0",
+  "qui": "arceneaux",
+  "similarite": 0.987,
+  "hz": 77,
+  "duree": 4.72,
+  "conforme": true,
+  "graine": 405
+ },
+ "temoin_rentrer_1": {
+  "sha": "276eb8cc921b",
+  "qui": "arceneaux",
+  "similarite": 0.982,
+  "hz": 102,
+  "duree": 2.24,
+  "conforme": true,
+  "graine": 405
+ }
+}
