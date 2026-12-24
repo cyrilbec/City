@@ -407,6 +407,26 @@ void FVCScene::CalculerPlacement()
 
 // ------------------------------------------------------------------ ouverture
 
+void FVCScene::DonnerParole(AActor* A)
+{
+	for (int32 i = 1; i < Personnes.Num(); ++i)
+	{
+		if (Personnes[i].Acteur.Get() == A)
+		{
+			Swap(Personnes[0], Personnes[i]);
+			Personnes[0].bPrincipal = true;
+			Personnes[0].Facteur = 1.f;
+			Personnes[i].bPrincipal = false;
+			Personnes[i].Facteur = 0.55f;
+			// coupe franche sur celui qui parle
+			bCouperCamera = true;
+			SensOrbite = AltChoix = 0;
+			PlanMelange = PlanMelangeCible = 0.f;
+			return;
+		}
+	}
+}
+
 void FVCScene::Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FString& Act)
 {
 	if (!Sous || Phase != EPhase::Aucune)
@@ -1344,8 +1364,9 @@ void FVCScene::TickCamera(float Dt)
 	const float Ouv = PlanLarge ? P2.Ouverture : FMath::Lerp(P0.Ouverture, P1.Ouverture, E);
 	OuvertureCamera = Aller(OuvertureCamera, Ouv, Dt, 1.4f);
 	DistanceNettete = Aller(DistanceNettete, Dist, Dt, 5.f);
-	if (bCoupe)
+	if (bCoupe || bCouperCamera)
 	{
+		bCouperCamera = false;
 		PosCamera = Libre;
 		RotCamera = RotVoulue;
 		FocaleCamera = Foc;

@@ -230,6 +230,22 @@ void UVCBayouSousSysteme::Semer()
 	const FString D = FPaths::ProjectDir() / TEXT("Data/bayou/semis");
 	IFileManager::Get().FindFiles(F, *(D / TEXT("*.bin")), true, false);
 	F.Sort();
+	// branches basses des chênes : disques de tools/bayou_branches.py (x, y, rayon, bas, haut dans le repère du modèle), gardés entre les genoux et le front
+	const TSharedPtr<FJsonObject> Branches = Json(FPaths::ProjectDir() / TEXT("Data/bayou/branches.json"));
+	const auto BranchesBasses = [&](const FString& Modele, float X, float Y, float Z, float Cap, float E)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Disques = nullptr;
+		if (!Modele.StartsWith(TEXT("chene")) || !Branches.IsValid() || !Branches->TryGetArrayField(Modele, Disques)) return;
+		for (const TSharedPtr<FJsonValue>& V : *Disques)
+		{
+			const TArray<TSharedPtr<FJsonValue>>& D = V->AsArray();
+			if (D.Num() < 5) continue;
+			const float Co = FMath::Cos(Cap) * E, Si = FMath::Sin(Cap) * E, Mx = D[0]->AsNumber(), My = D[1]->AsNumber();
+			const float U = X + Mx * Co - My * Si, Vv = Y + Mx * Si + My * Co, S = Sol(U, Vv);
+			if (S < -0.3f || Z + D[4]->AsNumber() * E - S < 0.35f || Z + D[3]->AsNumber() * E - S > 1.75f) continue;
+			Pieds.Add(int32(Vv / 10.f) * 1000 + int32(U / 10.f), { FVector2f(U, Vv), float(D[2]->AsNumber()) * E });
+		}
+	};
 	int32 N = 0;
 	for (const FString& Fichier : F)
 	{
@@ -257,6 +273,7 @@ void UVCBayouSousSysteme::Semer()
 				for (int32 a = -2; a <= 2; ++a) for (int32 b = -2; b <= 2; ++b)
 					if (const int64 Ob = int64(FMath::RoundToInt(L[1] / Pas) + a) * NX + FMath::RoundToInt(L[0] / Pas) + b; a * a + b * b < 6 && Obst.IsValidIndex(Ob)) Obst[Ob] = 1;
 			PoserPieds(Nom, L[0], L[1], L[3], L[4]);
+			BranchesBasses(Nom, L[0], L[1], L[2], L[3], L[4]);
 		}
 		C->AddInstances(Ts, false, true);
 		N += K;
@@ -317,6 +334,7 @@ bool UVCBayouSousSysteme::LirePlan()
 		C->WorldPositionOffsetDisableDistance = 0;
 		C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Auto;
 		B.Ind = C->AddInstance(FTransform(FQuat(FVector::UpVector, -B.Cap), Ue(B.P), FVector(B.Taille)), true);
+		if (B.Conduite == Vol || B.Conduite == Plane) C->SetHasPerInstancePrevTransforms(true);          // elles volent : vecteurs de vitesse justes
 	}
 	for (const auto& K : A->GetObjectField(TEXT("copies"))->Values)
 	{
@@ -327,7 +345,7 @@ bool UVCBayouSousSysteme::LirePlan()
 			const auto& L = V->AsArray();
 			C->AddInstance(FTransform(FQuat(FVector::UpVector, -L[3]->AsNumber()), Ue(V3(L)), FVector(L[4]->AsNumber())), true);
 			const FString Ajout(K.Key);
-			if (!Ajout.StartsWith(TEXT("fe1"))) PoserPieds(Ajout, L[0]->AsNumber(), L[1]->AsNumber(), L[3]->AsNumber(), L[4]->AsNumber());          // les arbres ajoutés sont solides eux aussi
+			if (!Ajout.StartsWith(TEXT("fe1"))) { PoserPieds(Ajout, L[0]->AsNumber(), L[1]->AsNumber(), L[3]->AsNumber(), L[4]->AsNumber()); }          // les arbres ajoutés sont solides eux aussi
 		}
 	}
 	const TArray<TSharedPtr<FJsonValue>>* Fum = nullptr;
@@ -440,7 +458,7 @@ void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
 	Fanal->IntensityUnits = ELightUnits::Candelas; Fanal->Intensity = 0.f; Fanal->bUseTemperature = true; Fanal->Temperature = 2300.f; Fanal->AttenuationRadius = 2200.f; Fanal->SourceRadius = 4.f; Fanal->VolumetricScatteringIntensity = 1.8f;
 	Fanal->bAllowMegaLights = true;
 	Fanal->RegisterComponent();
-	for (int32 i = 0; i < 40; ++i)
+	for (int32 i = 0; i < 64; ++i)
 	{
 		UCapsuleComponent* C = NewObject<UCapsuleComponent>(Porteur, NAME_None, RF_Transient);
 		C->SetMobility(EComponentMobility::Movable);
@@ -625,7 +643,7 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 	}
 	const float Eclat = Courbe({ { 5.9f, 1.f }, { 6.9f, 0.f }, { 17.6f, 0.f }, { 18.6f, 1.f } }, Heure);
 	for (int32 i = 0; i < Lampes.Num(); ++i) Lampes[i]->SetIntensity(Eclat * LampesW[i] * 6.f * (0.94f + 0.06f * FMath::Sin(Horloge * 7.f + i * 2.1f) * FMath::Sin(Horloge * 3.1f + i)));
-	if (Fanal) Fanal->SetIntensity(Eclat * 60.f);
+	if (Fanal) Fanal->SetIntensity(Eclat * 60.f * FanalK);
 	if (Etalon)
 	{
 		FPostProcessSettings& S = Etalon->Settings;
@@ -663,6 +681,27 @@ bool UVCBayouSousSysteme::Libre(double X, double Y, float Lacet) const
 		if (U < 4 || V < 4 || U > (NX - 1) * Pas - 4 || V > (NY - 1) * Pas - 4 || Sol(U, V) > -0.28f || Tronc(U, V)) return false;
 	}
 	return true;
+}
+
+void UVCBayouSousSysteme::MonterBarque()
+{
+	if (Barque && PC.IsValid() && !bABord) { Embarquer(); }
+}
+
+bool UVCBayouSousSysteme::BarqueOu(FVector& P, float& Lacet) const
+{
+	if (!Barque) { return false; }
+	P = Barque->GetActorLocation();
+	Lacet = Barque->GetActorRotation().Yaw;
+	return true;
+}
+
+void UVCBayouSousSysteme::PlacerBarque(const FVector& P, float Lacet)
+{
+	const FVector Q = Plan(P);
+	BP = FVector2D(Q.X, Q.Y);
+	BLacet = -FMath::DegreesToRadians(Lacet);
+	BV = BW = 0.f;
 }
 
 void UVCBayouSousSysteme::Embarquer()
@@ -730,6 +769,7 @@ void UVCBayouSousSysteme::TickBarque(float Dt)
 		if (FMath::Abs(GX) > 0.15f) Barre = -GX;
 		if (PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder)) Gaz *= 1.7f;
 	}
+	if (PiloteReste > 0.f) { PiloteReste -= Dt; Gaz = PiloteGaz; Barre = PiloteBarre; }
 	if (Vues.IsValidIndex(IVue) && Vues[IVue].Action == TEXT("barque")) { Gaz = 1.f; Barre = 0.25f * FMath::Sin(TVue * 0.9f); }
 	// coque : poussée de l'hélice, traînée, dérapage dans les virages ; elle glisse longtemps quand on coupe
 	BV += (Gaz * 1.5f - BV * 0.36f - 0.02f * BV * FMath::Abs(BV)) * Dt;
@@ -851,7 +891,7 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 		UInstancedStaticMeshComponent* C = Ism.FindRef(Especes[B.Esp]);
 		if (!C) continue;
 		const double DC = FVector::Dist2D(B.P, Cam), DJ = FVector::Dist2D(B.P, J);
-		if (DC > 170.0 && B.Conduite != Plane && B.Etat == 0) continue;
+		if (DC > 170.0 && B.Conduite != Plane && B.Conduite != Vol && B.Etat == 0) continue;
 		B.T += Dt;
 		const FVector Loin = (B.P - J).GetSafeNormal2D();
 		float Ech = B.Taille;
@@ -956,7 +996,13 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 		}
 		B.P.Z = Z;
 		const FTransform X(FRotator(B.Tangage, -FMath::RadiansToDegrees(B.Cap), B.Roulis), Ue(B.P), FVector(Ech));
-		C->UpdateInstanceTransform(B.Ind, X, true, false, false);
+		if (B.Conduite == Vol || B.Conduite == Plane)
+		{
+			FTransform Avant;
+			C->GetInstanceTransform(B.Ind, Avant, true);
+			C->BatchUpdateInstancesTransforms(B.Ind, TArray<FTransform>{ X }, TArray<FTransform>{ Avant }, true, false, false);
+		}
+		else C->UpdateInstanceTransform(B.Ind, X, true, false, false);
 		Touches.Add(C);
 		// l'échassier qui part est relayé par un oiseau en vol : la première bête volante la plus éloignée de la vue sert de doublure
 		if (B.Conduite == Guet && B.Etat == 2 && B.T < 0.2f)
@@ -1009,8 +1055,9 @@ void UVCBayouSousSysteme::TickInsectes(float Dt)
 		if (bLuc)
 		{
 			const float F = FMath::Frac((Horloge + I.Phase) / (2.6f + 1.8f * Tire(i * 53)));          // éclair d'une demi-seconde, puis le noir
+			const float Onde = FMath::Frac((Horloge - float(I.P.X + I.P.Y) * 0.05f + 0.22f * Tire(i * 59)) / 3.4f);          // dans la clairière elles s'accordent : des vagues de lumière
 			if (!bClairiere && i % 5) E = 0.001f;
-			E = E > 0.5f ? FMath::Max(0.001f, 4.5f * Lisse(0.f, 0.06f, F) * (1.f - Lisse(0.16f, 0.34f, F))) : E;
+			E = E > 0.5f ? FMath::Max(0.001f, 4.5f * Lisse(0.f, 0.06f, bClairiere ? Onde : F) * (1.f - Lisse(0.16f, 0.34f, bClairiere ? Onde : F))) : E;
 			if (E > 0.001f) E *= FMath::Clamp(float(FVector::Dist2D(I.P, Cam)) / 7.f, 0.2f, 1.f);          // tout près de l'œil, l'éclat grossissait en boule verte
 		}
 		const float Yaw = I.V.SizeSquared2D() > 0.01 ? -FMath::RadiansToDegrees(FMath::Atan2(I.V.Y, I.V.X)) : I.Phase * 6.f;

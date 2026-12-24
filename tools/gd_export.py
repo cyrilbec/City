@@ -181,9 +181,47 @@ FAITS = {}
 (SORTIE / "fbx").mkdir(parents=True, exist_ok=True)
 
 
+GAZONS = {}                                                  # maillage -> touffes d'herbe (x, y, z, lacet, échelle), repère du maillage
+
+
+def touffes(nom, B, par_m2=4.5):
+    """Points tirés sur la pelouse (matière gd_pelouse), là où rien ne la recouvre : allées, margelles, rails, massifs."""
+    V = np.concatenate(B.v)
+    T = [(V[f[0]], V[f[k]], V[f[k + 1]], m) for f, m in zip(B.f, B.m) for k in range(1, len(f) - 1)]
+    P = np.array([t[:3] for t in T], float)
+    herbe = np.array([t[3] == HERBE for t in T])
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    A = .5 * np.linalg.norm(n, axis=1)
+    plat = np.abs(n[:, 2]) > 1.6 * A                          # à peu près horizontale
+    zm = P[:, :, 2].mean(1)
+    autres = np.where(plat & ~herbe & (zm > -.05) & (zm < .9))[0]
+    O = P[autres]
+    bas, haut = O[:, :, :2].min(1), O[:, :, :2].max(1)
+    r, sortie = np.random.default_rng(len(T)), []
+    for i in np.where(herbe & plat & (n[:, 2] > 0) & (zm > -.3))[0]:
+        a, b, c = P[i]
+        k = int(A[i] * par_m2 + r.random())
+        if not k:
+            continue
+        u, v = r.random(k), r.random(k)
+        u, v = np.where(u + v > 1, 1 - u, u), np.where(u + v > 1, 1 - v, v)
+        Q = a + u[:, None] * (b - a) + v[:, None] * (c - a)
+        for q in Q:
+            s = np.where(((bas - .06) <= q[:2]).all(1) & ((haut + .06) >= q[:2]).all(1) & (O[:, :, 2].mean(1) > q[2] + .002))[0]
+            couvert = False
+            for t in O[s]:
+                d = [(t[(j + 1) % 3][0] - t[j][0]) * (q[1] - t[j][1]) - (t[(j + 1) % 3][1] - t[j][1]) * (q[0] - t[j][0]) for j in range(3)]
+                couvert |= min(d) >= -1e-6 or max(d) <= 1e-6
+            if not couvert:
+                sortie.append([round(float(q[0]), 2), round(float(q[1]), 2), round(float(q[2]), 3), round(float(r.uniform(0, 6.28)), 2), round(float(r.uniform(.45, .8)), 2)])
+    return sortie
+
+
 def ecrit(nom, B, lisse=False):
     if not B.f:
         return
+    if nom.startswith(("gd_jardin", "gd_rue")):
+        GAZONS[nom] = touffes(nom, B, 4.5 if nom != "gd_rue" else 2.5)
     me = bpy.data.meshes.new(nom)
     me.from_pydata(np.concatenate(B.v).tolist(), [], B.f)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.asarray(B.uv, np.float32).ravel())
@@ -742,6 +780,8 @@ def main():
         MATIERES.get(k, {})["crasse"] = .55               # patine : coulures et taches des façades et des sols
     json.dump(dict(matieres=MATIERES, modules=FAITS), open(SORTIE / "matieres_garden.json", "w"), indent=0)
     json.dump(Q, open(SORTIE / "ajouts_garden.json", "w"))
+    json.dump(GAZONS, open(SORTIE / "gazon_garden.json", "w"), separators=(",", ":"))
+    print("[gd] herbe :", {k: len(v) for k, v in GAZONS.items()}, flush=True)
     print("[gd] fini", sum(FAITS.values()), "faces,", len(Q["boites"]), "boîtes", flush=True)
 
 

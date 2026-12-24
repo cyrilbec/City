@@ -18,6 +18,7 @@ namespace
 		{ TEXT("E"), TEXT("parler à quelqu'un") },
 		{ TEXT("N"), TEXT("jour ou soir ; T, au bayou : plus tard") },
 		{ TEXT("M"), TEXT("la carte, et le repère de la boussole") },
+		{ TEXT("J"), TEXT("le carnet des histoires (manette : croix vers le haut)") },
 		{ TEXT("O"), TEXT("réglages de l'image") },
 		{ TEXT("Échap"), TEXT("ce menu") },
 	};

@@ -1,0 +1,1561 @@
+{
+ "titre": "La lumière de Zélie",
+ "ordre": 3,
+ "resume": "Trois nuits qu'une lumière passe devant chez Alcide. Il veut aller voir, et surtout pas seul. Il a une raison.",
+ "niveau": "bayou",
+ "duree": "9 à 11 minutes",
+ "genres": [
+  "roman noir",
+  "barque de nuit",
+  "frisson"
+ ],
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   45600,
+   -14150,
+   120
+  ],
+  "cap": -20
+ },
+ "decouverte": {
+  "a": [
+   45950,
+   -14520,
+   60
+  ],
+  "rayon": 650,
+  "invite": "F  Un vieux pêcheur fixe le noir",
+  "presents": {
+   "alcide": {
+    "a": [
+     45950,
+     -14520,
+     60
+    ],
+    "cap": -60,
+    "anim": "idle_neutral_02"
+   }
+  }
+ },
+ "masquer_rencontres": [
+  "peche",
+  "lucioles"
+ ],
+ "noms": {
+  "alcide": "Alcide",
+  "zelie": "Zélie",
+  "narrateur": ""
+ },
+ "voix_off": {
+  "voix": "Narrateur : voix basse, posée.",
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, calm, intimate voice, close to the microphone, unhurried.",
+  "graine": 7
+ },
+ "acteurs": {
+  "alcide": {
+   "genre": "personne",
+   "corps": "Gardener_Male_01",
+   "sexe": "M",
+   "nom": "Alcide Broussard",
+   "voix": "Vieux pêcheur cadien : très grave, râpeuse, lente ; dit « mo cher », « mais non », « asteur ».",
+   "voix_en": "A sixty-five year old Cajun fisherman from the Louisiana bayou, speaking French with a thick Cajun accent. Very deep, gravelly, weathered male voice, low pitched chest register, slow drawl, long pauses.",
+   "graine": 61
+  },
+  "zelie": {
+   "genre": "personne",
+   "corps": "Female_Adult_11",
+   "sexe": "F",
+   "nom": "Zélie Fontenot",
+   "voix": "Très vieille femme : mince, chevrotante, douce, absente.",
+   "voix_en": "A very old Creole woman of eighty-five from the Louisiana bayou, speaking French with a soft Cajun accent. Thin, trembling, breathy, high and frail female voice, slow and gentle, sometimes lost.",
+   "graine": 77
+  },
+  "lueur": {
+   "genre": "decor",
+   "balance": 7,
+   "pieces": [
+    {
+     "mesh": "/Game/Magie/SM_lanterne_eau",
+     "echelle": 1.1
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      0,
+      30
+     ],
+     "candelas": 26,
+     "rayon": 1100,
+     "couleur": [
+      0.55,
+      0.95,
+      0.72
+     ]
+    }
+   ]
+  },
+  "pirogue": {
+   "genre": "decor",
+   "balance": 1.5,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_barque"
+    }
+   ]
+  },
+  "lanterne": {
+   "genre": "decor",
+   "balance": 1.5,
+   "pieces": [
+    {
+     "mesh": "/Game/Bayou/Maillages/SM_lampe_tempete"
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      0,
+      25
+     ],
+     "candelas": 14,
+     "rayon": 700,
+     "couleur": [
+      1.0,
+      0.62,
+      0.28
+     ]
+    }
+   ]
+  },
+  "yeux": {
+   "genre": "decor",
+   "balance": 1,
+   "pieces": [
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      -9,
+      0
+     ],
+     "echelle": 0.45
+    },
+    {
+     "mesh": "/Game/Magie/SM_ampoule",
+     "p": [
+      0,
+      9,
+      0
+     ],
+     "echelle": 0.45
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      8,
+      0,
+      4
+     ],
+     "candelas": 0.5,
+     "rayon": 90,
+     "couleur": [
+      1.0,
+      0.25,
+      0.05
+     ]
+    }
+   ]
+  }
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "titre": "La lumière de Zélie",
+   "sous_titre": "Une histoire du bayou",
+   "duree_titre": 5.5,
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "joueur": [
+    45800,
+    -14300,
+    120
+   ],
+   "cap": -30,
+   "presents": {
+    "alcide": {
+     "a": [
+      45950,
+      -14520,
+      60
+     ],
+     "cap": -60,
+     "anim": "idle_neutral_02"
+    },
+    "lueur": {
+     "a": [
+      46100,
+      -18400,
+      80
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      44900,
+      -12600,
+      900
+     ],
+     "vers": [
+      45500,
+      -13800,
+      420
+     ],
+     "regarde": [
+      46200,
+      -16500,
+      200
+     ],
+     "regarde_fin": [
+      46100,
+      -19000,
+      60
+     ],
+     "champ": 55,
+     "champ_fin": 44,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Au village, quand une lumière marche seule sur l'eau, on ferme les volets. On sait qu'elle cherche quelqu'un à accuser.",
+       "duree": 6.0,
+       "jeu": "voix basse, veillée",
+       "qui": "narrateur",
+       "jeu_tts": "Low storyteller voice, a campfire tale, slow, a chill in it."
+      },
+      {
+       "t": 0.5,
+       "qui": "lueur",
+       "va": [
+        [
+         45600,
+         -18800,
+         80
+        ],
+        [
+         46300,
+         -19600,
+         80
+        ],
+        [
+         45900,
+         -19100,
+         80
+        ]
+       ],
+       "vitesse": 55
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "alcide",
+      -190,
+      70,
+      185
+     ],
+     "vers": [
+      "alcide",
+      -140,
+      55,
+      178
+     ],
+     "regarde": [
+      "lueur",
+      0,
+      0,
+      0
+     ],
+     "champ": 30,
+     "lumiere": 3,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "alcide",
+       "tourne": "lueur"
+      },
+      {
+       "t": 1.2,
+       "dit": "Trois nuits. Trois nuits qu'elle passe devant chez moi.",
+       "duree": 4.6,
+       "jeu": "à lui-même, inquiet",
+       "qui": "alcide",
+       "jeu_tts": "Muttering to himself, worried, very low and slow."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "alcide",
+      170,
+      -55,
+      165
+     ],
+     "vers": [
+      "alcide",
+      130,
+      -40,
+      164
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      155
+     ],
+     "champ": 28,
+     "flou": 2.2,
+     "lumiere": 9,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "alcide",
+       "tourne": "joueur"
+      },
+      {
+       "t": 0.2,
+       "qui": "alcide",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "dit": "Hé, {nom}. Viens là. Parle pas fort.",
+       "duree": 3.6,
+       "jeu": "chuchoté, pressant",
+       "qui": "alcide",
+       "jeu_tts": "Urgent hoarse whisper to a friend."
+      }
+     ]
+    }
+   ],
+   "suite": "alcide"
+  },
+  "alcide": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Alcide, sur le ponton",
+   "qui": "alcide",
+   "dialogue": "alcide",
+   "lumiere": 7,
+   "suite": "embarque"
+  },
+  "embarque": {
+   "type": "barque",
+   "objectif": "Montez dans la barque avec Alcide",
+   "moment": "nuit",
+   "presents": {
+    "alcide": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lueur": {
+     "a": [
+      45900,
+      -19100,
+      80
+     ]
+    }
+   },
+   "entree": [
+    {
+     "t": 0.6,
+     "dit": "Toi tu rames. Moi je regarde. Mes yeux sont vieux, mais ils voient la nuit.",
+     "duree": 5.0,
+     "jeu": "bourru, pour se rassurer",
+     "qui": "alcide",
+     "jeu_tts": "Gruff, reassuring himself, slow drawl."
+    }
+   ],
+   "suite": "suivre"
+  },
+  "suivre": {
+   "type": "suivre",
+   "objectif": "Suivez la lumière",
+   "qui": "lueur",
+   "chemin": [
+    [
+     45900,
+     -19100,
+     75
+    ],
+    [
+     45600,
+     -21100,
+     75
+    ],
+    [
+     45000,
+     -23000,
+     75
+    ],
+    [
+     44600,
+     -24900,
+     75
+    ],
+    [
+     44600,
+     -26900,
+     75
+    ],
+    [
+     44900,
+     -28900,
+     75
+    ],
+    [
+     45500,
+     -30800,
+     75
+    ]
+   ],
+   "vitesse": 170,
+   "attendre": 2800,
+   "perdu": 9500,
+   "arrivee": 1500,
+   "echec_texte": "La lumière s'est fondue dans la brume.",
+   "echec": "suivre",
+   "presents": {
+    "alcide": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lueur": {
+     "a": [
+      45900,
+      -19100,
+      80
+     ],
+     "garder": true
+    },
+    "yeux": {
+     "a": [
+      44150,
+      -25500,
+      -60
+     ]
+    }
+   },
+   "pauses": [
+    {
+     "i": 1,
+     "duree": 4.5,
+     "actions": [
+      {
+       "t": 0.0,
+       "son": "/Game/Sons/bayou_plouf_1",
+       "a": "lueur",
+       "volume": 1.0,
+       "portee": 5000
+      },
+      {
+       "t": 0.6,
+       "dit": "Chut. Écoute... Les grenouilles se sont tues.",
+       "duree": 3.8,
+       "jeu": "chuchoté, peur contenue",
+       "qui": "alcide",
+       "jeu_tts": "Frightened whisper, very slow, listening."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "duree": 5.0,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "yeux",
+       "place": [
+        44150,
+        -25500,
+        4
+       ]
+      },
+      {
+       "t": 0.2,
+       "son": "/Game/Sons/bayou_ouaouaron_0",
+       "a": "yeux",
+       "volume": 0.9,
+       "portee": 4000
+      },
+      {
+       "t": 0.8,
+       "dit": "Mets pas ta main dans l'eau. Ces deux braises-là, c'est pas des lucioles.",
+       "duree": 4.2,
+       "jeu": "grave, ferme",
+       "qui": "alcide",
+       "jeu_tts": "Grave firm warning in a low growl."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "duree": 5.0,
+     "actions": [
+      {
+       "t": 0.2,
+       "son": "/Game/Sons/bayou_chouette_1",
+       "a": "lueur",
+       "volume": 0.8,
+       "portee": 5000
+      },
+      {
+       "t": 0.8,
+       "dit": "Thé... o...",
+       "duree": 2.6,
+       "jeu": "appel lointain, fragile",
+       "voix": "appel_theo",
+       "qui": "zelie",
+       "jeu_tts": "Calling her son's name from far away, long drawn out, thin and frail."
+      },
+      {
+       "t": 3.0,
+       "dit": "T'as entendu ? Non... Non, ça se peut pas.",
+       "duree": 3.4,
+       "jeu": "bouleversé, il reconnaît la voix",
+       "qui": "alcide",
+       "jeu_tts": "Shaken, he recognizes the voice, breathless whisper."
+      }
+     ]
+    }
+   ],
+   "suite": "approche"
+  },
+  "approche": {
+   "type": "barque",
+   "objectif": "Approchez sans bruit, à petits coups de rame",
+   "ou": [
+    46650,
+    -33200,
+    0
+   ],
+   "rayon": 480,
+   "discret": 2600,
+   "fanal": 0.12,
+   "chemin": [
+    [
+     45900,
+     -31600,
+     0
+    ]
+   ],
+   "echec": "approche",
+   "echec_texte": "La rame a claqué. La lumière s'est éteinte, puis rallumée plus loin.",
+   "presents": {
+    "alcide": {
+     "bord": [
+      35,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lueur": {
+     "a": [
+      45500,
+      -30800,
+      80
+     ],
+     "garder": true
+    }
+   },
+   "entree": [
+    {
+     "t": 0.3,
+     "dit": "Baisse le fanal. Doucement... doucement.",
+     "duree": 3.6,
+     "jeu": "à voix très basse",
+     "qui": "alcide",
+     "jeu_tts": "Barely audible whisper."
+    },
+    {
+     "t": 0.5,
+     "qui": "lueur",
+     "va": [
+      [
+       46400,
+       -32600,
+       70
+      ],
+      [
+       47340,
+       -34540,
+       55
+      ]
+     ],
+     "vitesse": 130
+    }
+   ],
+   "suite": "revelation"
+  },
+  "revelation": {
+   "type": "cinema",
+   "nom": "revelation",
+   "cacher_joueur": true,
+   "presents": {
+    "pirogue": {
+     "a": [
+      47300,
+      -34500,
+      0
+     ],
+     "cap": 25
+    },
+    "zelie": {
+     "a": [
+      47300,
+      -34500,
+      -22
+     ],
+     "cap": 115,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lanterne": {
+     "a": [
+      47360,
+      -34570,
+      42
+     ],
+     "cap": 0
+    },
+    "lueur": {
+     "a": [
+      47360,
+      -34570,
+      55
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "zelie",
+      620,
+      -260,
+      190
+     ],
+     "vers": [
+      "zelie",
+      420,
+      -170,
+      150
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      80
+     ],
+     "champ": 34,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "lueur",
+       "montre": false
+      },
+      {
+       "t": 2.0,
+       "dit": "Théo ? C'est toi ? Tu rentres tard, avec tes affaires de nuit.",
+       "duree": 5.0,
+       "jeu": "tendre, absente",
+       "qui": "zelie",
+       "jeu_tts": "Tender and lost, speaking to her grown son, very frail and slow."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "zelie",
+      210,
+      80,
+      130
+     ],
+     "vers": [
+      "zelie",
+      160,
+      60,
+      125
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 28,
+     "flou": 2.0,
+     "lumiere": 8,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "zelie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "dit": "... Mam Zélie.",
+       "duree": 2.4,
+       "jeu": "la voix cassée",
+       "qui": "alcide",
+       "jeu_tts": "Voice breaking, two words, barely said."
+      },
+      {
+       "t": 3.6,
+       "dit": "Ce n'était pas un feu follet. C'était une mère qui cherchait, et il le savait depuis le premier soir.",
+       "duree": 3.4,
+       "jeu": "ému, posé",
+       "qui": "narrateur",
+       "jeu_tts": "Moved, quiet, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "zelie"
+  },
+  "zelie": {
+   "type": "parler",
+   "objectif": "Répondez-lui",
+   "qui": "zelie",
+   "dialogue": "zelie",
+   "auto": true,
+   "distance": 1200,
+   "lumiere": 8,
+   "presents": {
+    "pirogue": {
+     "a": [
+      47300,
+      -34500,
+      0
+     ],
+     "cap": 25
+    },
+    "zelie": {
+     "a": [
+      47300,
+      -34500,
+      -22
+     ],
+     "cap": 115,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lanterne": {
+     "a": [
+      47360,
+      -34570,
+      42
+     ],
+     "cap": 0
+    },
+    "lueur": {
+     "a": [
+      47360,
+      -34570,
+      55
+     ],
+     "cache": true
+    }
+   },
+   "suite": [
+    {
+     "si": [
+      "lumiere_de_zelie.adieu"
+     ],
+     "vers": "fin_adieu"
+    },
+    {
+     "vers": "retour"
+    }
+   ]
+  },
+  "retour": {
+   "type": "barque",
+   "objectif": "Ramenez Zélie au village",
+   "ou": [
+    45850,
+    -15400,
+    0
+   ],
+   "rayon": 750,
+   "chemin": [
+    [
+     46600,
+     -32600,
+     0
+    ],
+    [
+     45500,
+     -30800,
+     0
+    ],
+    [
+     44900,
+     -28900,
+     0
+    ],
+    [
+     44600,
+     -26000,
+     0
+    ],
+    [
+     44700,
+     -24000,
+     0
+    ],
+    [
+     45200,
+     -22200,
+     0
+    ],
+    [
+     45700,
+     -20000,
+     0
+    ],
+    [
+     46100,
+     -17100,
+     0
+    ]
+   ],
+   "presents": {
+    "alcide": {
+     "bord": [
+      30,
+      -18,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "zelie": {
+     "bord": [
+      130,
+      0,
+      -24
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01"
+    }
+   },
+   "entree": [
+    {
+     "t": 2.0,
+     "dit": "Ma lanterne... tu la tiens droite, hein ? Sinon il ne me verra pas.",
+     "duree": 5.0,
+     "jeu": "inquiète, douce",
+     "qui": "zelie",
+     "jeu_tts": "Anxious gentle fretting, frail."
+    },
+    {
+     "t": 16.0,
+     "dit": "Elle a la même lanterne depuis l'ouragan. La même.",
+     "duree": 4.5,
+     "jeu": "à voix basse, pour vous",
+     "qui": "alcide",
+     "jeu_tts": "Low confiding voice, heavy."
+    },
+    {
+     "t": 34.0,
+     "dit": "Dodo, l'enfant do... La lune est dans l'eau...",
+     "duree": 6.0,
+     "jeu": "chantonne, très faible",
+     "voix": "berceuse",
+     "qui": "zelie",
+     "jeu_tts": "Humming and half singing a lullaby, very weak and trembling."
+    }
+   ],
+   "suite": [
+    {
+     "si": [
+      "lumiere_de_zelie.theo"
+     ],
+     "vers": "fin_theo"
+    },
+    {
+     "vers": "fin_verite"
+    }
+   ]
+  },
+  "fin_verite": {
+   "type": "cinema",
+   "nom": "fin_verite",
+   "cacher_joueur": true,
+   "moment": "aube",
+   "presents": {
+    "alcide": {
+     "a": [
+      45920,
+      -14500,
+      60
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_01"
+    },
+    "zelie": {
+     "a": [
+      46060,
+      -14540,
+      60
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "lanterne": {
+     "a": [
+      46130,
+      -14600,
+      60
+     ]
+    },
+    "pirogue": {
+     "a": [
+      46800,
+      -16500,
+      -200
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      47000,
+      -16000,
+      260
+     ],
+     "vers": [
+      46600,
+      -15600,
+      200
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 34,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Tu viendras dimanche, Alcide. Tous les dimanches. Tu me diras où il est, et tu iras le chercher.",
+       "duree": 6.0,
+       "jeu": "lucide, apaisée",
+       "qui": "zelie",
+       "jeu_tts": "Clear-headed, quiet, hard, giving a sentence."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "zelie",
+      190,
+      -90,
+      160
+     ],
+     "vers": [
+      "zelie",
+      150,
+      -70,
+      158
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      20,
+      145
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Oui, Mam. Dimanche. Et tous les autres.",
+       "duree": 4.0,
+       "jeu": "retient ses larmes",
+       "qui": "alcide",
+       "jeu_tts": "Holding back tears, low and slow."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      45200,
+      -13600,
+      500
+     ],
+     "vers": [
+      44000,
+      -12500,
+      1100
+     ],
+     "regarde": [
+      46200,
+      -15600,
+      100
+     ],
+     "regarde_fin": [
+      47000,
+      -23000,
+      100
+     ],
+     "champ": 50,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Au matin, il était encore sur sa galerie, comme un chien qu'on n'a pas fait entrer.",
+       "duree": 5.5,
+       "jeu": "apaisé",
+       "qui": "narrateur",
+       "jeu_tts": "Quiet, grave, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_verite"
+  },
+  "fin_theo": {
+   "type": "cinema",
+   "nom": "fin_theo",
+   "cacher_joueur": true,
+   "moment": "aube",
+   "presents": {
+    "alcide": {
+     "a": [
+      45920,
+      -14500,
+      60
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_01"
+    },
+    "zelie": {
+     "a": [
+      46060,
+      -14540,
+      60
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "lanterne": {
+     "a": [
+      46130,
+      -14600,
+      60
+     ]
+    },
+    "pirogue": {
+     "a": [
+      46800,
+      -16500,
+      -200
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      47000,
+      -16000,
+      260
+     ],
+     "vers": [
+      46600,
+      -15600,
+      200
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 34,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Tu dormiras, mon Théo ? Demain je te ferai des beignets.",
+       "duree": 5.0,
+       "jeu": "heureuse",
+       "qui": "zelie",
+       "jeu_tts": "Radiant and happy, frail voice."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "zelie",
+      190,
+      -90,
+      160
+     ],
+     "vers": [
+      "zelie",
+      150,
+      -70,
+      158
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      20,
+      145
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Va, va. Je la garde. Je lui dirai que tu dors.",
+       "duree": 4.5,
+       "jeu": "doux, lourd de ce qu'il tait",
+       "qui": "alcide",
+       "jeu_tts": "Gentle and heavy with what he does not say."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      45200,
+      -13600,
+      500
+     ],
+     "vers": [
+      44000,
+      -12500,
+      1100
+     ],
+     "regarde": [
+      46200,
+      -15600,
+      100
+     ],
+     "regarde_fin": [
+      47000,
+      -23000,
+      100
+     ],
+     "champ": 50,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Elle dormit jusqu'à midi. Alcide resta sur la galerie, avec le sac qu'il n'a jamais su jeter.",
+       "duree": 6.0,
+       "jeu": "doux-amer",
+       "qui": "narrateur",
+       "jeu_tts": "Bittersweet, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_theo"
+  },
+  "fin_adieu": {
+   "type": "cinema",
+   "nom": "fin_adieu",
+   "cacher_joueur": true,
+   "presents": {
+    "pirogue": {
+     "a": [
+      47300,
+      -34500,
+      0
+     ],
+     "cap": 25
+    },
+    "zelie": {
+     "a": [
+      47300,
+      -34500,
+      -22
+     ],
+     "cap": 115,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "lanterne": {
+     "a": [
+      47360,
+      -34570,
+      42
+     ],
+     "cap": 0
+    },
+    "lueur": {
+     "a": [
+      47360,
+      -34570,
+      55
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "zelie",
+      230,
+      -100,
+      140
+     ],
+     "vers": [
+      "zelie",
+      170,
+      -75,
+      130
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "lumiere": 8,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Alors bonne nuit, mon petit. Couvre-toi, il fait frais sur l'eau.",
+       "duree": 6.0,
+       "jeu": "adieu paisible",
+       "qui": "zelie",
+       "jeu_tts": "Saying goodbye forever, peaceful, very tender and frail."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      "zelie",
+      500,
+      200,
+      220
+     ],
+     "vers": [
+      "zelie",
+      800,
+      330,
+      420
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      70
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 2.0,
+       "qui": "lanterne",
+       "montre": false
+      },
+      {
+       "t": 3.0,
+       "dit": "Elle souffla la lanterne. Alcide ne dit rien. Il ramera avec ça jusqu'à la fin.",
+       "duree": 6.5,
+       "jeu": "lent, très doux",
+       "qui": "narrateur",
+       "jeu_tts": "Very slow and soft, the end of a tale."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_adieu"
+  },
+  "fini_verite": {
+   "type": "fin",
+   "titre": "Dimanche",
+   "texte": "Zélie sait comment son fils est mort, et par qui. Elle a décidé qu'Alcide vivrait avec, tout près d'elle.",
+   "fin": "verite"
+  },
+  "fini_theo": {
+   "type": "fin",
+   "titre": "Des beignets pour Théo",
+   "texte": "Zélie a retrouvé son fils pour une nuit. Alcide a gardé son secret, encore.",
+   "fin": "theo"
+  },
+  "fini_adieu": {
+   "type": "fin",
+   "titre": "La lanterne soufflée",
+   "texte": "Zélie a dit au revoir à son fils. Alcide, lui, n'a rien dit du tout.",
+   "fin": "adieu"
+  }
+ },
+ "dialogues": {
+  "alcide": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Tu la vois, là-bas ? Elle marche sur l'eau, mais elle a pas de pieds.",
+       "emotion": "mefiant",
+       "jeu": "chuchoté, grave",
+       "geste": "montre_du_doigt",
+       "jeu_tts": "Grave whisper, slow, uneasy."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "C'est quoi, cette lumière ?",
+       "vers": "fifollet"
+      },
+      {
+       "texte": "Un pêcheur, sûrement.",
+       "vers": "pecheur"
+      }
+     ]
+    },
+    "pecheur": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Un pêcheur, il pêche. Il promène pas sa lampe en rond jusqu'au matin, mais non.",
+       "emotion": "bougon",
+       "jeu": "agacé",
+       "geste": "secoue_la_tete",
+       "jeu_tts": "Grumpy and scornful, gravelly drawl."
+      }
+     ],
+     "vers": "viens"
+    },
+    "fifollet": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Les vieux disent fifollet. Une âme qui trouve pas sa porte. Elle t'appelle, tu suis, et l'eau te prend.",
+       "emotion": "trouble",
+       "jeu": "conte de veillée",
+       "jeu_tts": "Telling an old legend, very low, slow, ominous."
+      }
+     ],
+     "vers": "viens"
+    },
+    "viens": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Moi j'y vais. Mais pas tout seul. Tu viens ?",
+       "emotion": "emu",
+       "jeu": "il demande, et ça lui coûte",
+       "jeu_tts": "Asking for help, which costs him; quiet."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Allons-y.",
+       "vers": "monte"
+      },
+      {
+       "texte": "Pourquoi pas tout seul ?",
+       "vers": "pourquoi"
+      }
+     ]
+    },
+    "pourquoi": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Parce que la dernière fois que je suis sorti la nuit sur ce bayou, on était deux, et je suis rentré avec le sac.",
+       "emotion": "triste",
+       "jeu": "il regarde l'eau",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "Heavy with an old guilt, very slow, voice low and rough."
+      }
+     ],
+     "vers": "monte"
+    },
+    "monte": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Alors prends la rame. Et quoi qu'elle te dise, cette lumière, tu lui réponds pas.",
+       "emotion": "presse",
+       "jeu": "ferme",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Firm, urgent, gravelly."
+      }
+     ]
+    }
+   }
+  },
+  "zelie": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Te voilà enfin. Approche, que je te voie... C'est toi qui rames, Théo ?",
+       "emotion": "emu",
+       "jeu": "espoir fragile",
+       "jeu_tts": "Fragile rising hope, trembling and breathy."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Oui, maman. C'est moi.",
+       "vers": "theo"
+      },
+      {
+       "texte": "Non, madame. Je ne suis pas Théo.",
+       "vers": "non"
+      },
+      {
+       "texte": "Alcide... dites-lui.",
+       "vers": "alcide"
+      }
+     ]
+    },
+    "non": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Pas Théo ? Alors où il est, mon garçon ? Il est tard.",
+       "emotion": "trouble",
+       "jeu": "la peur monte",
+       "jeu_tts": "Rising confusion and fear, frail."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Alcide le sait, je crois.",
+       "vers": "alcide"
+      },
+      {
+       "texte": "Il dort déjà, à la maison. Rentrez.",
+       "vers": "theo"
+      }
+     ]
+    },
+    "alcide": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "Mam Zélie... c'est pas la tempête qui l'a pris. On passait de la poudre pour les gens de La Place. La pirogue a tourné.",
+       "emotion": "emu",
+       "jeu": "aveu arraché",
+       "jeu_tts": "Forcing out a confession, hoarse, broken, very slow."
+      },
+      {
+       "qui": "alcide",
+       "texte": "Il s'accrochait au bord. Y avait de la place pour lui ou pour les sacs. J'ai choisi les sacs.",
+       "emotion": "triste",
+       "jeu": "en larmes",
+       "jeu_tts": "Crying, voice cracking, barely audible."
+      },
+      {
+       "qui": "zelie",
+       "texte": "... Trente ans que tu m'apportes du poisson le vendredi. C'était donc ça. Assieds-toi, Alcide. Rame. Je réfléchis à toi.",
+       "emotion": "mefiant",
+       "jeu": "lucide tout à coup, glaciale",
+       "jeu_tts": "Suddenly completely lucid and cold, very slow, frail but implacable."
+      }
+     ],
+     "retenir": [
+      "lumiere_de_zelie.verite"
+     ]
+    },
+    "theo": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Je savais que tu reviendrais. Tu rentres avec moi, ce soir ?",
+       "emotion": "chaleureux",
+       "jeu": "bonheur",
+       "jeu_tts": "Overwhelming quiet joy, trembling."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je rentre avec toi.",
+       "vers": "rentre"
+      },
+      {
+       "texte": "Je ne peux pas rester, maman. Mais je vais bien. Tu peux dormir.",
+       "vers": "adieu"
+      }
+     ]
+    },
+    "rentre": {
+     "lignes": [
+      {
+       "qui": "alcide",
+       "texte": "... Mens-lui. Mens-lui bien. Moi, ça fait trente ans que j'essaie.",
+       "emotion": "trouble",
+       "jeu": "à votre oreille",
+       "jeu_tts": "Whispering in your ear, troubled."
+      }
+     ],
+     "retenir": [
+      "lumiere_de_zelie.theo"
+     ]
+    },
+    "adieu": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Tu vas bien... C'est tout ce que je voulais savoir. Tout.",
+       "emotion": "emu",
+       "jeu": "soulagement, larmes douces",
+       "jeu_tts": "Huge relief, soft tears, almost a whisper."
+      }
+     ],
+     "retenir": [
+      "lumiere_de_zelie.adieu"
+     ]
+    }
+   }
+  }
+ }
+}

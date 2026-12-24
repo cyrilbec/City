@@ -1,6 +1,7 @@
 // Les funérailles sur l'eau : voir VCFunerailles.h et docs/BAYOU.md.
 #include "VCFunerailles.h"
 #include "VCBayou.h"
+#include "VCMagie.h"
 
 #include "Animation/AnimSequence.h"
 #include "Components/AudioComponent.h"
@@ -87,6 +88,7 @@ void UVCFuneraillesSousSysteme::OnWorldBeginPlay(UWorld& W)
 		C->SetMobility(EComponentMobility::Movable);
 		C->SetSkeletalMeshAsset(M);
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		VCMagie::SansLunettes(C);
 		C->SetupAttachment(A->GetRootComponent());
 		C->SetRelativeLocationAndRotation(Pos, FRotator(0, Cap - 90.f, 0));          // le maillage regarde +y
 		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;

@@ -39,7 +39,7 @@ def fbx(f):
         if o.type=='MESH':
             n=len(P); P+=[o.matrix_world@v.co for v in o.data.vertices]; F+=[[n+i for i in p.vertices] for p in o.data.polygons]
     return P,F
-P,F=fbx(S+'/haut_rendu.fbx'); P2,F2=fbx(S+'/jupe_rendu.fbx')
+P,F=fbx(S+'/haut_peau.fbx' if Path(S+'/haut_peau.fbx').exists() else S+'/haut_rendu.fbx'); P2,F2=fbx(S+'/jupe_rendu.fbx')
 n=len(P); B=BVHTree.FromPolygons(P+P2,F+[[n+i for i in f] for f in F2])
 N=np.zeros_like(V); fn=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])
 for k in range(3): np.add.at(N,T[:,k],fn)

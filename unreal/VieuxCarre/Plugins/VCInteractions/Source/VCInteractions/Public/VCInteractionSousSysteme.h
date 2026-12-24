@@ -70,6 +70,10 @@ public:
 	/** Touche F. */
 	void Action();
 
+	/** Qui passe avant les rencontres, les bancs et les portes (histoires) : vrai s'il a pris la touche ; Retient : l'invite ordinaire se tait. */
+	static TFunction<bool(UWorld*)>& PriseExterne();
+	static TFunction<bool(UWorld*)>& RetientExterne();
+
 	/** Siège qui bouge (barque du bayou) : à rappeler à chaque image ; assied Camille au premier appel. Assise et Plancher : hauteurs du monde (cm). */
 	bool SiegeMobile(const FVector& Assise, float Lacet, float Plancher);
 	void QuitterSiege();
@@ -82,6 +86,20 @@ public:
 	/** Mains occupées à écarter : poids du geste et positions (monde). */
 	float Mains(FVector& G, FVector& D) const;
 	bool bMarcheEssai = false;               // essais automatiques : comme une touche de marche tenue
+
+	// Rencontres (VCRencontres.h) : elles empruntent le mannequin masqué et les bras d'ABP_Camille le temps d'une scène.
+	/** Met le mannequin sous la classe d'animation donnée et l'affiche sur Camille ; nul si elle est occupée. */
+	USkeletalMeshComponent* GesteDebut(UClass* ClasseAnim);
+	void GesteFin();
+	bool Occupee() const { return Etat_ != EEtat::Libre && Etat_ != EEtat::Retour; }
+	bool Marche() const { return bMarcheEssai || ToucheMarche(); }
+	ACharacter* Camille() { return TrouverCamille() ? Perso.Get() : nullptr; }
+	USkeletalMeshComponent* CorpsCamille() const { return Corps.Get(); }
+	/** Bras de Camille vers des points du monde : poids, mains et coudes visés, poignets (rotation locale) ; poids 0 : rien. */
+	void Bras(float Poids, const FVector& G, const FVector& D, const FVector& CoudeG, const FVector& CoudeD, const FRotator& Pg, const FRotator& Pd)
+	{
+		BrasPoids = Poids; BrasG = G; BrasD = D; BrasCoudeG = CoudeG; BrasCoudeD = CoudeD; BrasPg = Pg; BrasPd = Pd;
+	}
 
 	/** État en JSON (pour Python : unreal.VCInteractionSousSysteme.etat(monde)). */
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
@@ -109,7 +127,7 @@ public:
 	static bool Porte(const UObject* Contexte, const FString& Nom, bool bOuvrir, bool bImmediat);
 
 private:
-	enum class EEtat : uint8 { Libre, Approche, Entree, Assise, Sortie, Retour, AccApproche, AccTourne, AccEntree, Accoudee, AccSortie, Vol };
+	enum class EEtat : uint8 { Libre, Approche, Entree, Assise, Sortie, Retour, AccApproche, AccTourne, AccEntree, Accoudee, AccSortie, Vol, Geste };
 	enum class EGenre : uint8 { Banc, Chaise, Rambarde, Lampe };
 	struct FPoint
 	{
@@ -261,6 +279,9 @@ private:
 	double TEtat = 0.0;
 	float Alpha = 0.f, AlphaVise = 0.f;
 	float AccAlpha = 0.f, AccVise = 0.f;
+	float BrasPoids = 0.f;                   // rencontres
+	FVector BrasG = FVector::ZeroVector, BrasD = FVector::ZeroVector, BrasCoudeG = FVector::ZeroVector, BrasCoudeD = FVector::ZeroVector;
+	FRotator BrasPg = FRotator::ZeroRotator, BrasPd = FRotator::ZeroRotator;
 	float Penche = 0.f;                      // degrés
 	int32 SignePenche = 0;                   // 0 inconnu (déterminé à la première image), 1 ou -1
 	FVector2D Ecart = FVector2D::ZeroVector; // recalage au départ de l'animation (cm)

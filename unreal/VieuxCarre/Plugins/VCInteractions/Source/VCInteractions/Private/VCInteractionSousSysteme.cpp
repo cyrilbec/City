@@ -1,5 +1,6 @@
 // Interactions de Camille (chantier M6) : voir VCInteractionSousSysteme.h et docs/UNREAL.md, « Interactions de Camille ».
 #include "VCInteractionSousSysteme.h"
+#include "VCRencontres.h"
 
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimSequence.h"
@@ -728,9 +729,15 @@ void UVCInteractionSousSysteme::Finir(const TCHAR* Pourquoi)
 	UE_LOG(LogVCInteraction, Log, TEXT("fin : %s"), Pourquoi);
 }
 
+TFunction<bool(UWorld*)>& UVCInteractionSousSysteme::PriseExterne() { static TFunction<bool(UWorld*)> F; return F; }
+TFunction<bool(UWorld*)>& UVCInteractionSousSysteme::RetientExterne() { static TFunction<bool(UWorld*)> F; return F; }
+
 void UVCInteractionSousSysteme::Action()
 {
+	if (PriseExterne() && PriseExterne()(GetWorld())) return;
 	if (CVarInter.GetValueOnGameThread() == 0 || !TrouverCamille()) return;
+	// une rencontre proposée ou en cours a la priorité sur les bancs et les portes
+	if (UVCRencontres* R = GetWorld()->GetSubsystem<UVCRencontres>(); R && R->Touche()) return;
 	ChargerPoints();
 	switch (Etat_)
 	{
@@ -775,6 +782,8 @@ void UVCInteractionSousSysteme::Action()
 
 FString UVCInteractionSousSysteme::TexteInvite() const
 {
+	if (RetientExterne() && RetientExterne()(GetWorld())) return FString();
+	if (const UVCRencontres* R = GetWorld() ? GetWorld()->GetSubsystem<UVCRencontres>() : nullptr; R && R->Retient()) return FString();
 	switch (Etat_)
 	{
 	case EEtat::Libre:
@@ -937,6 +946,8 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 	case EEtat::Vol:
 		TickVol(Dt);
 		break;
+	case EEtat::Geste:
+		break;                              // conduit par VCRencontres
 	case EEtat::Retour:
 		if (Alpha <= 0.f && AccAlpha <= 0.f)
 		{
@@ -1144,7 +1155,12 @@ void UVCInteractionSousSysteme::EcrireAbp()
 		PSource->SetObjectPropertyValue_InContainer(A, MeshInter.Get());
 	}
 	PAlpha->SetPropertyValue_InContainer(A, Lisse01(Alpha));
-	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, FMath::Max3(Lisse01(AccAlpha), Lisse01(MainAlpha), BrAlpha));
+	if (BrasPoids > 0.001f)
+	{
+		AccMainG = BrasG; AccMainD = BrasD; AccCoudeG = BrasCoudeG; AccCoudeD = BrasCoudeD; PoignetG = BrasPg; PoignetD = BrasPd;
+		AccBuste1 = AccBuste2 = FQuat::Identity;
+	}
+	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, FMath::Max(FMath::Max3(Lisse01(AccAlpha), Lisse01(MainAlpha), BrAlpha), BrasPoids));
 	auto V = [&](const TCHAR* N, const FVector& X)
 	{
 		if (FStructProperty* P = FindFProperty<FStructProperty>(K, N); P && P->Struct == TBaseStructure<FVector>::Get()) *P->ContainerPtrToValuePtr<FVector>(A) = X;
@@ -1168,7 +1184,7 @@ void UVCInteractionSousSysteme::EcrireAbp()
 FString UVCInteractionSousSysteme::EtatJson() const
 {
 	static const TCHAR* NOMS[] = { TEXT("libre"), TEXT("approche"), TEXT("entree"), TEXT("assise"), TEXT("sortie"), TEXT("retour"), TEXT("acc_approche"),
-		TEXT("acc_tourne"), TEXT("acc_entree"), TEXT("accoudee"), TEXT("acc_sortie") };
+		TEXT("acc_tourne"), TEXT("acc_entree"), TEXT("accoudee"), TEXT("acc_sortie"), TEXT("vol"), TEXT("rencontre") };
 	TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
 	O->SetStringField(TEXT("etat"), NOMS[(int32)Etat_]);
 	O->SetNumberField(TEXT("cible"), Cible);
@@ -1672,4 +1688,32 @@ bool UVCInteractionSousSysteme::Porte(const UObject* Contexte, const FString& No
 		return true;
 	}
 	return false;
+}
+
+// ------------------------------------------------------------------ rencontres
+
+USkeletalMeshComponent* UVCInteractionSousSysteme::GesteDebut(UClass* ClasseAnim)
+{
+	if (CVarInter.GetValueOnGameThread() == 0 || Occupee() || !TrouverCamille() || !PrepareMeshInter()) return nullptr;
+	USkeletalMeshComponent* M = MeshInter.Get();
+	M->SetAnimInstanceClass(ClasseAnim);
+	Cible = Proposee = BaieProposee = INDEX_NONE;
+	Etat_ = EEtat::Geste;
+	TEtat = 0.0;
+	AlphaVise = 1.f;
+	Fondu = 0.6f;
+	DernierMot = TEXT("rencontre");
+	Historique.Add(DernierMot);
+	return M;
+}
+
+void UVCInteractionSousSysteme::GesteFin()
+{
+	BrasPoids = 0.f;
+	if (Etat_ != EEtat::Geste) return;
+	Fondu = 0.6f;
+	AlphaVise = 0.f;
+	Etat_ = EEtat::Retour;
+	DernierMot = TEXT("fin de rencontre");
+	Historique.Add(DernierMot);
 }

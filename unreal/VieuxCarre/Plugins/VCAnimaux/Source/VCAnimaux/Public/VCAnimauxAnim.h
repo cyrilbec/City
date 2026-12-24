@@ -25,6 +25,8 @@ public:
 	float Cadence = 1.f;
 	/** Regard voulu, en degrés dans le repère de l'animal (lacet > 0 vers sa droite, tangage > 0 vers le haut). */
 	float Lacet = 0.f, Tangage = 0.f;
+	/** Additifs (0 par défaut) : queue qui frétille (degrés, battements par seconde), tête penchée de côté, gueule ouverte (degrés). */
+	float Fretille = 0.f, Battements = 3.f, Penche = 0.f, Gueule = 0.f;
 
 private:
 	UPROPERTY(Transient) TArray<TObjectPtr<UAnimSequenceBase>> Tenus;          // les clips en cours de fondu restent en mémoire

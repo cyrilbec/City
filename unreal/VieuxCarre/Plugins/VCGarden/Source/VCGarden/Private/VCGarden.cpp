@@ -297,6 +297,7 @@ void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
 			// les intérieurs et les meubles ne sont dessinés que de près
 			if (bMeuble) C->SetCullDistances(3800, 4500);
 			else if (bDedans) C->SetCullDistances(6000, 7000);
+			if (Nom.StartsWith(TEXT("gazon"))) { C->SetCullDistances(2200, 3200); C->bCastDynamicShadow = C->CastShadow = false; C->bAffectDistanceFieldLighting = false; C->bVisibleInRayTracing = false; }
 			C->SetupAttachment(Porteur->GetRootComponent());
 			C->RegisterComponent();
 			TArray<FTransform> T;
@@ -448,6 +449,24 @@ void UVCGardenSousSysteme::TickTram(float Dt)
 		if (T.Roule) { T.Roule->SetVolumeMultiplier(FMath::Clamp(T.V / 6.f, 0.001f, 1.f) * 0.9f); T.Roule->SetPitchMultiplier(0.8f + 0.05f * T.V); }
 	}
 	if (ABord >= 0 && Camera && Assis >= 0) { /* la caméra est attachée à la voiture */ }
+}
+
+void UVCGardenSousSysteme::Ceder(bool bCaleche, bool bBal)
+{
+	if (bCaleche != bFeteCaleche && Vehicules.Num() && Vehicules[0].Acteur)
+	{
+		Vehicules[0].Acteur->SetActorHiddenInGame(bCaleche);
+		if (Vehicules[0].Son) { if (bCaleche) Vehicules[0].Son->Stop(); else Vehicules[0].Son->Play(); }
+		bFeteCaleche = bCaleche;
+	}
+	if (!bBal && !bFeteBal) return;
+	bFeteBal = bBal;
+	for (const FVCGardenMarcheur& M : Marcheurs)          // ceux qui passeraient au travers des danseurs s'effacent le temps de la traversée
+	{
+		const bool bDans = bBal && FMath::Abs(M.P.X) < 11.0 && M.P.Y > -7.0 && M.P.Y < 0.0;
+		for (USceneComponent* Q : { static_cast<USceneComponent*>(M.Corps.Get()), static_cast<USceneComponent*>(M.Chien.Get()), static_cast<USceneComponent*>(M.Laisse.Get()) })
+			if (Q) Q->SetVisibility(!bDans);
+	}
 }
 
 FString UVCGardenSousSysteme::Invite() const { return IVue >= 0 ? FString() : InviteF; }
@@ -776,7 +795,7 @@ void UVCGardenSousSysteme::PoserVie(const FJsonObject& O)
 		for (const auto& P : E->AsObject()->GetArrayField(TEXT("pts"))) B.Pts.Add(V3(P->AsArray()));
 		if (B.Pts.Num() < 2) continue;
 		B.P = B.Pts[0];
-		B.Statique = Piece(TEXT("gd_ecureuil"), R, FTransform(Ue(B.P.X, B.P.Y, B.P.Z)));
+		B.Statique = Piece(TEXT("ecureuil"), R, FTransform(Ue(B.P.X, B.P.Y, B.P.Z)));
 		if (!B.Statique) continue;
 		B.Statique->LDMaxDrawDistance = 3500.f; B.Statique->MarkRenderStateDirty();
 		B.Attente = Hasard.FRandRange(1.f, 4.f);

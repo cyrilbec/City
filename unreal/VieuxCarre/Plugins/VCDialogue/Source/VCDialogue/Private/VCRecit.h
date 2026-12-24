@@ -23,7 +23,11 @@ public:
 
 	/** Conversation à jouer avec cette personne : étiquette vc_recit=<id>, sinon les règles de la rue (vide : rien à dire). */
 	FString Pour(const AActor* A);
-	bool Existe(const FString& Id) { return Lire() && Conversations.Contains(Id); }
+	bool Existe(const FString& Id) { Lire(); return Conversations.Contains(Id); }
+	/** Conversations d'une histoire (clé « dialogues » de son histoire.json), sous les noms « <Prefixe><conversation> » ; voix : <dossier>/voix/<réplique>.wav. */
+	void Charger(const FString& Fichier_, const FString& Prefixe);
+	/** {féminin|masculin} selon le héros choisi, {nom} : son prénom. */
+	static FString Accorder(const FString& T);
 	void Commencer(const FString& Id, const AActor* A);
 	void Arreter();
 	void Tick(float Dt);
@@ -42,20 +46,33 @@ public:
 	/** Une rencontre de rue se quitte à tout moment ; une scène de l'histoire va à son terme. */
 	bool PeutQuitter() const { return bActif && IdConv.StartsWith(TEXT("rue_")); }
 	FString Etat() const;
-	bool Souvenir(const FString& X) const { return Souvenirs.Contains(X); }
+	bool Souvenir(const FString& X) { Lire(); return Souvenirs.Contains(X); }
+	/** Fichier des souvenirs (vide : celui de la balade) : relu aussitôt. Une histoire a le sien. */
+	void FichierSouvenirs(const FString& F);
+	void Oublier();
+	void Retenir(const FString& X);
+	/** Conversations menées jusqu'au bout depuis le début, et la dernière. */
+	int32 Termines() const { return NbTermines; }
+	const FString& DernierTermine() const { return Termine; }
 
 private:
 	bool Lire();
 	void Aller(const FString& Noeud);
 	void Jouer(int32 k);
 	void FinDuNoeud();
-	void Retenir(const FString& X);
+	void LireSouvenirs();
+	void LireFichier(const FString& F, const FString& Prefixe = FString());
+	float JouerWav(const FString& Fichier_);
+	FString Fichier() const;
 	void Taire();
 
 	UVCDialogueSousSysteme* S = nullptr;
 	bool bLu = false, bActif = false, bChoix = false, bPret = false;
+	int32 NbTermines = 0;
+	FString Termine, FichierChoisi;
 	TMap<FString, FVCConversation> Conversations;
 	TMap<FString, FString> Noms;
+	TMap<FString, FString> DossiersVoix;
 	struct FRegle { FString Personnage; TArray<FString> Objets, Conv, Revu; };
 	TArray<FRegle> Rue;
 	TSet<FString> Souvenirs;
@@ -68,4 +85,5 @@ private:
 	TSet<FString> Uses;
 	TArray<const FVCChoix*> Offerts;
 	TWeakObjectPtr<UAudioComponent> Voix;
+	TArray<float> Levres;   // volume de la prise en cours, pour les lèvres
 };

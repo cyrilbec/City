@@ -1,0 +1,1596 @@
+{
+ "titre": "Signez ici",
+ "ordre": 5,
+ "resume": "Un monsieur très poli réclame à une vieille dame les dettes de son frère noyé. Elle signe à huit heures. Voyez d'abord ce que contient sa sacoche.",
+ "niveau": "ville",
+ "duree": "10 à 12 minutes",
+ "genres": [
+  "roman noir",
+  "filature",
+  "infiltration",
+  "fuite"
+ ],
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   1600,
+   21600,
+   20
+  ],
+  "cap": 110
+ },
+ "decouverte": {
+  "a": [
+   2400,
+   22420,
+   20
+  ],
+  "rayon": 650,
+  "invite": "F  Une vieille dame relit un papier sans le comprendre",
+  "presents": {
+   "azema": {
+    "a": [
+     2400,
+     22420,
+     20
+    ],
+    "cap": -90,
+    "anim": "idle_neutral_02"
+   }
+  }
+ },
+ "masquer_rencontres": [
+  "chien",
+  "danse"
+ ],
+ "noms": {
+  "azema": "Mme Trahan",
+  "theriot": "Maître Thériot",
+  "guetteur": "Bouki",
+  "narrateur": ""
+ },
+ "voix_off": {
+  "voix": "Narrateur : voix basse, tendue.",
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, tense, intimate male voice, close to the microphone, unhurried.",
+  "graine": 7
+ },
+ "acteurs": {
+  "azema": {
+   "genre": "personne",
+   "corps": "Female_Adult_02",
+   "sexe": "F",
+   "nom": "Mme Azéma Trahan",
+   "voix": "Veuve créole âgée : digne, précise, un tremblement.",
+   "voix_en": "A seventy-five year old Creole widow from New Orleans, speaking French with a soft Creole accent. Elderly, dignified, slightly trembling female voice, precise diction.",
+   "graine": 64
+  },
+  "theriot": {
+   "genre": "personne",
+   "corps": "Business_Male_02",
+   "sexe": "M",
+   "nom": "Maître Thériot",
+   "voix": "Escroc : voix de velours, lente, grave, qui devient sèche.",
+   "voix_en": "A forty-five year old swindler from New Orleans, speaking French with a smooth polished Southern accent. Mellow, velvety, slow male voice, low pitched, falsely kind, turning cold and hard when cornered. Film villain acting.",
+   "graine": 71
+  },
+  "guetteur": {
+   "genre": "personne",
+   "corps": "Male_Adult_10",
+   "sexe": "M",
+   "nom": "Bouki",
+   "voix": "Homme de main : traînante, nasale, ennuyée, très cadienne.",
+   "voix_en": "A thirty year old dock hand from Louisiana, speaking French with a heavy Cajun accent. Flat, nasal, bored male voice, low pitched, talks out of the side of his mouth.",
+   "graine": 88
+  },
+  "table": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      80,
+      80,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      74
+     ],
+     "couleur": [
+      0.07,
+      0.04,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      8,
+      8,
+      72
+     ],
+     "p": [
+      0,
+      0,
+      36
+     ],
+     "couleur": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      46,
+      46,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      2
+     ],
+     "couleur": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      7,
+      7,
+      14
+     ],
+     "p": [
+      20,
+      -22,
+      83
+     ],
+     "couleur": [
+      0.45,
+      0.28,
+      0.1
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      0,
+      130
+     ],
+     "candelas": 4,
+     "rayon": 300
+    }
+   ]
+  },
+  "sacoche": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      12,
+      38,
+      26
+     ],
+     "p": [
+      0,
+      0,
+      13
+     ],
+     "couleur": [
+      0.09,
+      0.028,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      13,
+      39,
+      6
+     ],
+     "p": [
+      0,
+      0,
+      26
+     ],
+     "couleur": [
+      0.05,
+      0.015,
+      0.006
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2,
+      6,
+      5
+     ],
+     "p": [
+      7,
+      0,
+      22
+     ],
+     "couleur": [
+      0.5,
+      0.36,
+      0.08
+     ]
+    }
+   ]
+  },
+  "caisses": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      60,
+      70,
+      55
+     ],
+     "p": [
+      0,
+      0,
+      28
+     ],
+     "couleur": [
+      0.13,
+      0.07,
+      0.025
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      55,
+      62,
+      50
+     ],
+     "p": [
+      2,
+      6,
+      82
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ],
+     "couleur": [
+      0.1,
+      0.055,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      50,
+      60,
+      45
+     ],
+     "p": [
+      0,
+      -72,
+      23
+     ],
+     "rot": [
+      0,
+      -8,
+      0
+     ],
+     "couleur": [
+      0.12,
+      0.065,
+      0.025
+     ]
+    }
+   ]
+  }
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "titre": "Signez ici",
+   "sous_titre": "Une histoire à suspense du Vieux Carré",
+   "duree_titre": 5.5,
+   "moment": "soir",
+   "joueur": [
+    2000,
+    21700,
+    20
+   ],
+   "cap": 110,
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "theriot": {
+     "a": [
+      2430,
+      22310,
+      20
+     ],
+     "cap": 100,
+     "anim": "gestic_talk_relaxed_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      3800,
+      20500,
+      700
+     ],
+     "vers": [
+      3100,
+      21500,
+      320
+     ],
+     "regarde": [
+      2000,
+      22600,
+      500
+     ],
+     "regarde_fin": [
+      "azema",
+      0,
+      0,
+      120
+     ],
+     "champ": 55,
+     "champ_fin": 40,
+     "actions": [
+      {
+       "t": 1.5,
+       "dit": "Mme Azéma Trahan a reçu un monsieur très poli, avec des papiers. Il avait déjà rendu visite à son frère.",
+       "duree": 6.0,
+       "jeu": "voix basse, tendue",
+       "qui": "narrateur",
+       "jeu_tts": "Low tense storytelling, a thriller opening."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "azema",
+      190,
+      150,
+      165
+     ],
+     "vers": [
+      "azema",
+      140,
+      110,
+      160
+     ],
+     "regarde": [
+      "azema",
+      30,
+      -20,
+      145
+     ],
+     "champ": 34,
+     "fondu": true,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "theriot",
+       "tourne": "azema"
+      },
+      {
+       "t": 0.0,
+       "qui": "azema",
+       "tourne": "theriot"
+      },
+      {
+       "t": 0.6,
+       "dit": "Huit heures, chère madame. Une petite signature, et les dettes de votre frère s'endorment avec lui.",
+       "duree": 6.2,
+       "jeu": "velours",
+       "qui": "theriot",
+       "jeu_tts": "Velvety, falsely kind, slow."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "azema",
+      220,
+      -70,
+      170
+     ],
+     "vers": [
+      "azema",
+      170,
+      -55,
+      166
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      148
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "theriot",
+       "va": [
+        [
+         2400,
+         21900,
+         20
+        ],
+        [
+         3200,
+         21890,
+         20
+        ]
+       ],
+       "vitesse": 75
+      },
+      {
+       "t": 1.2,
+       "qui": "azema",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.2,
+       "qui": "azema",
+       "tourne": "joueur"
+      },
+      {
+       "t": 2.0,
+       "dit": "Vous... vous retrouvez les choses, n'est-ce pas ? Retrouvez-moi la vérité, avant huit heures.",
+       "duree": 4.8,
+       "jeu": "digne, qui tremble",
+       "qui": "azema",
+       "jeu_tts": "Dignified, holding herself together, trembling."
+      }
+     ]
+    }
+   ],
+   "suite": "azema"
+  },
+  "azema": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Mme Trahan",
+   "qui": "azema",
+   "dialogue": "azema",
+   "lumiere": 6,
+   "presents": {
+    "theriot": {
+     "a": [
+      3400,
+      21890,
+      20
+     ],
+     "cap": 0,
+     "anim": "regarde_telephone"
+    }
+   },
+   "suite": "filature"
+  },
+  "filature": {
+   "type": "filer",
+   "base": "azema",
+   "objectif": "Suivez Maître Thériot sans vous faire voir",
+   "qui": "theriot",
+   "chemin": [
+    [
+     3200,
+     21890,
+     20
+    ],
+    [
+     4000,
+     21880,
+     20
+    ],
+    [
+     5200,
+     21880,
+     20
+    ],
+    [
+     5700,
+     21400,
+     20
+    ],
+    [
+     5730,
+     20000,
+     20
+    ],
+    [
+     5730,
+     16000,
+     20
+    ],
+    [
+     5730,
+     12100,
+     20
+    ],
+    [
+     5200,
+     11200,
+     20
+    ],
+    [
+     4200,
+     11200,
+     20
+    ],
+    [
+     3200,
+     11250,
+     20
+    ]
+   ],
+   "vitesse": 105,
+   "trop_pres": 420,
+   "trop_loin": 2900,
+   "portee": 1400,
+   "essai_ecart": 1100,
+   "vu_texte": "Il s'est retourné sur vous. « On se connaît ? » Recommencez.",
+   "echec_texte": "Maître Thériot s'est évanoui dans la foule.",
+   "echec": "filature",
+   "reprise": [
+    2400,
+    21900,
+    20,
+    0
+   ],
+   "presents": {
+    "theriot": {
+     "a": [
+      3200,
+      21890,
+      20
+     ],
+     "cap": 0
+    }
+   },
+   "pauses": [
+    {
+     "i": 2,
+     "duree": 3.4,
+     "regard": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "dit": "Il s'arrête. Il n'est pas tranquille, ce monsieur.",
+       "duree": 2.8,
+       "jeu": "chuchoté",
+       "qui": "narrateur",
+       "jeu_tts": "Tense whisper."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "duree": 3.4,
+     "regard": true
+    },
+    {
+     "i": 7,
+     "duree": 3.2,
+     "regard": true
+    }
+   ],
+   "suite": "complot"
+  },
+  "complot": {
+   "type": "cinema",
+   "nom": "complot",
+   "cacher_joueur": true,
+   "joueur": [
+    900,
+    11200,
+    20
+   ],
+   "cap": 0,
+   "presents": {
+    "theriot": {
+     "a": [
+      3120,
+      11260,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    },
+    "guetteur": {
+     "a": [
+      3260,
+      11260,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    },
+    "table": {
+     "a": [
+      2600,
+      11560,
+      20
+     ],
+     "cap": 0
+    },
+    "sacoche": {
+     "a": [
+      2582,
+      11560,
+      98
+     ],
+     "cap": 0
+    },
+    "caisses": {
+     "a": [
+      1300,
+      11620,
+      20
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "theriot",
+      -40,
+      330,
+      165
+     ],
+     "vers": [
+      "theriot",
+      0,
+      260,
+      160
+     ],
+     "regarde": [
+      "theriot",
+      70,
+      0,
+      125
+     ],
+     "champ": 34,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.6,
+       "dit": "La vieille signe à huit heures. Son frère devait signer en avril. Il a préféré discuter, au bord du quai.",
+       "duree": 6.0,
+       "jeu": "à voix basse, froid",
+       "qui": "theriot",
+       "jeu_tts": "Cold low voice, the mask is off."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "guetteur",
+      180,
+      90,
+      162
+     ],
+     "vers": [
+      "guetteur",
+      140,
+      70,
+      160
+     ],
+     "regarde": [
+      "guetteur",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.4,
+       "dit": "Discuter... Il est resté dans l'eau, patron. Et le sceau, je l'ai fait avec un fond de bouteille.",
+       "duree": 6.0,
+       "jeu": "ennuyé, nasillard",
+       "qui": "guetteur",
+       "jeu_tts": "Bored nasal drawl."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "sacoche",
+      -230,
+      170,
+      90
+     ],
+     "vers": [
+      "sacoche",
+      -150,
+      110,
+      70
+     ],
+     "regarde": [
+      "sacoche",
+      0,
+      0,
+      10
+     ],
+     "champ": 34,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "theriot",
+       "place": [
+        2695,
+        11560,
+        20
+       ],
+       "cap": 0
+      },
+      {
+       "t": 0.0,
+       "qui": "theriot",
+       "anim": "sit_chair_idle_neutral_01"
+      },
+      {
+       "t": 0.0,
+       "qui": "guetteur",
+       "place": [
+        3300,
+        11260,
+        20
+       ],
+       "cap": 180
+      },
+      {
+       "t": 0.8,
+       "dit": "La sacoche. Tout est dans la sacoche.",
+       "duree": 3.2,
+       "jeu": "suspendu",
+       "qui": "narrateur",
+       "jeu_tts": "Quiet and suspended."
+      }
+     ]
+    }
+   ],
+   "suite": "bureau"
+  },
+  "bureau": {
+   "type": "infiltrer",
+   "base": "complot",
+   "objectif": "Approchez la sacoche sans être vu",
+   "but": [
+    2460,
+    11560,
+    20
+   ],
+   "rayon": 130,
+   "presents": {
+    "table": {
+     "a": [
+      2600,
+      11560,
+      20
+     ],
+     "cap": 0
+    },
+    "theriot": {
+     "a": [
+      2695,
+      11560,
+      20
+     ],
+     "cap": 0,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "sacoche": {
+     "a": [
+      2582,
+      11560,
+      98
+     ],
+     "cap": 0
+    },
+    "caisses": {
+     "a": [
+      1300,
+      11620,
+      20
+     ],
+     "cap": 0
+    },
+    "guetteur": {
+     "a": [
+      3300,
+      11260,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    }
+   },
+   "consigne": "C ou Ctrl (manette : B) : s'accroupir. Marchez : courir s'entend. Restez dans son dos.",
+   "gardes": [
+    {
+     "qui": "guetteur",
+     "ronde": [
+      [
+       3300,
+       11260,
+       20
+      ],
+      [
+       1900,
+       11240,
+       20
+      ]
+     ],
+     "vitesse": 60,
+     "champ": 85,
+     "portee": 700,
+     "ouie": 0.7,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 7,
+       "cap": 0,
+       "anim": "idle_look_around_02"
+      },
+      {
+       "i": 1,
+       "duree": 4,
+       "cap": 180,
+       "anim": "idle_waiting_01",
+       "dit": "Huit heures, huit heures... j'ai faim, moi.",
+       "jeu_tts": "Bored grumbling."
+      }
+     ],
+     "doute": "Hé ?",
+     "doute_jeu_tts": "Sharp grunt.",
+     "pris": "Patron ! Y a une fouine !",
+     "pris_jeu_tts": "Loud nasal shout."
+    },
+    {
+     "qui": "theriot",
+     "ronde": [
+      [
+       2695,
+       11560,
+       20
+      ]
+     ],
+     "vitesse": 0,
+     "champ": 100,
+     "portee": 450,
+     "ouie": 0.45,
+     "doute": "Qui est là ?",
+     "doute_jeu_tts": "Sharp, suspicious.",
+     "pris": "Tiens, tiens. La curiosité, ça se paie.",
+     "pris_jeu_tts": "Silky menace."
+    }
+   ],
+   "cachettes": [
+    {
+     "a": [
+      1420,
+      11620,
+      20
+     ],
+     "rayon": 90
+    },
+    {
+     "a": [
+      2000,
+      11190,
+      20
+     ],
+     "rayon": 100
+    }
+   ],
+   "diversions": [
+    {
+     "a": [
+      1240,
+      11520,
+      20
+     ],
+     "invite": "F  Faire tomber une caisse",
+     "garde": "guetteur",
+     "va": [
+      [
+       1400,
+       11350,
+       20
+      ]
+     ],
+     "duree": 7,
+     "dit": "Encore ces chats...",
+     "jeu_tts": "Annoyed mutter.",
+     "son": "/Game/Sons/porte_bois_0"
+    }
+   ],
+   "essai": [
+    {
+     "a": [
+      1000,
+      11500,
+      20
+     ],
+     "debout": true
+    },
+    {
+     "a": [
+      1420,
+      11620,
+      20
+     ]
+    },
+    {
+     "a": [
+      2020,
+      11700,
+      20
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      2300,
+      11660,
+      20
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      2480,
+      11580,
+      20
+     ],
+     "guette": true
+    }
+   ],
+   "echec": "bureau",
+   "reprise": [
+    900,
+    11200,
+    20,
+    0
+   ],
+   "echec_texte": "« Circulez ! » Vous faites le tour du pâté de maisons. Recommencez.",
+   "suite": "papiers"
+  },
+  "papiers": {
+   "type": "examiner",
+   "base": "bureau",
+   "objectif": "Ouvrez la sacoche",
+   "objets": [
+    {
+     "a": "sacoche",
+     "invite": "F  Ouvrir la sacoche",
+     "distance": 200,
+     "image": "acte.png",
+     "titre": "Des actes très officiels",
+     "texte": "Trois « reconnaissances de dette », trois noms de veuves, le même sceau baveux. Un billet pour Mobile. Et une montre d'homme arrêtée à onze heures dix.",
+     "retenir": "signez_ici.preuves"
+    }
+   ],
+   "suite": "surpris"
+  },
+  "surpris": {
+   "base": "papiers",
+   "type": "cinema",
+   "nom": "surpris",
+   "cacher_joueur": true,
+   "presents": {},
+   "plans": [
+    {
+     "duree": 5.5,
+     "de": [
+      "theriot",
+      190,
+      -80,
+      130
+     ],
+     "vers": [
+      "theriot",
+      150,
+      -60,
+      135
+     ],
+     "regarde": [
+      "theriot",
+      0,
+      0,
+      115
+     ],
+     "champ": 34,
+     "flou": 2.0,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "theriot",
+       "tourne": "joueur"
+      },
+      {
+       "t": 0.3,
+       "qui": "theriot",
+       "regarde": "joueur"
+      },
+      {
+       "t": 0.6,
+       "qui": "theriot",
+       "anim": "idle_neutral_01"
+      },
+      {
+       "t": 1.0,
+       "dit": "Hé ! Posez ça. POSEZ ÇA ! Bouki !",
+       "duree": 4.0,
+       "jeu": "le velours se déchire",
+       "qui": "theriot",
+       "jeu_tts": "Sudden furious shout, the velvet voice tears."
+      }
+     ]
+    }
+   ],
+   "suite": "fuite"
+  },
+  "fuite": {
+   "type": "fuir",
+   "base": "surpris",
+   "objectif": "Courez prévenir Mme Trahan !",
+   "qui": "theriot",
+   "vers": [
+    2400,
+    22200,
+    20
+   ],
+   "rayon": 420,
+   "vitesse": 330,
+   "avance": 2.2,
+   "echec_texte": "Il vous arrache la sacoche. Recommencez.",
+   "echec": "fuite",
+   "reprise": [
+    2350,
+    11500,
+    20,
+    180
+   ],
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_waiting_01"
+    },
+    "guetteur": {
+     "a": [
+      3300,
+      11260,
+      20
+     ],
+     "cap": 180
+    }
+   },
+   "suite": "face"
+  },
+  "face": {
+   "type": "parler",
+   "objectif": "Montrez les actes. Faites-lui face.",
+   "qui": "theriot",
+   "dialogue": "face",
+   "lumiere": 7,
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_waiting_01"
+    },
+    "theriot": {
+     "a": [
+      2420,
+      22040,
+      20
+     ],
+     "cap": 90,
+     "anim": "essuie_front"
+    }
+   },
+   "suite": [
+    {
+     "si": [
+      "signez_ici.public"
+     ],
+     "vers": "fin_public"
+    },
+    {
+     "vers": "fin_discret"
+    }
+   ]
+  },
+  "fin_public": {
+   "type": "cinema",
+   "nom": "fin_public",
+   "cacher_joueur": true,
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "theriot": {
+     "a": [
+      2420,
+      22200,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "azema",
+      330,
+      190,
+      170
+     ],
+     "vers": [
+      "azema",
+      260,
+      140,
+      165
+     ],
+     "regarde": [
+      "azema",
+      60,
+      0,
+      130
+     ],
+     "champ": 36,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "azema",
+       "anim": "montre_du_doigt",
+       "duree": 3.5
+      },
+      {
+       "t": 0.8,
+       "dit": "Regardez-le bien ! Il a noyé mon frère, et il venait me prendre sa maison !",
+       "duree": 6.0,
+       "jeu": "la voix enfin forte",
+       "qui": "azema",
+       "jeu_tts": "Her voice finally strong and ringing, indignant."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "theriot",
+      200,
+      -90,
+      168
+     ],
+     "vers": [
+      "theriot",
+      160,
+      -70,
+      164
+     ],
+     "regarde": [
+      "theriot",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "theriot",
+       "anim": "essuie_front",
+       "duree": 4
+      },
+      {
+       "t": 1.0,
+       "dit": "Messieurs... un malentendu... Ne me touchez pas. Ne me touchez pas !",
+       "duree": 4.5,
+       "jeu": "s'effondre",
+       "qui": "theriot",
+       "jeu_tts": "Crumbling, stammering, the polish gone."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      3100,
+      21300,
+      320
+     ],
+     "vers": [
+      3700,
+      20700,
+      520
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      90
+     ],
+     "champ": 44,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "La place se referma sur lui. Il fallut l'en arracher. Il ne parla plus jamais aussi bien.",
+       "duree": 5.5,
+       "jeu": "posé, satisfait",
+       "qui": "narrateur",
+       "jeu_tts": "Satisfied, calm."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_public"
+  },
+  "fin_discret": {
+   "type": "cinema",
+   "nom": "fin_discret",
+   "cacher_joueur": true,
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "theriot": {
+     "a": [
+      2420,
+      22200,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "theriot",
+      210,
+      90,
+      168
+     ],
+     "vers": [
+      "theriot",
+      170,
+      70,
+      164
+     ],
+     "regarde": [
+      "theriot",
+      0,
+      0,
+      148
+     ],
+     "champ": 32,
+     "flou": 2.0,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "C'est écrit. L'eau, le quai, l'heure. Tout. Vous aviez dit une heure.",
+       "duree": 6.0,
+       "jeu": "bas, honteux",
+       "qui": "theriot",
+       "jeu_tts": "Low, ashamed, tired, honest for once."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "azema",
+      190,
+      -90,
+      162
+     ],
+     "vers": [
+      "azema",
+      160,
+      -75,
+      158
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      148
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "theriot",
+       "va": [
+        [
+         3200,
+         21920,
+         20
+        ],
+        [
+         4600,
+         21880,
+         20
+        ]
+       ],
+       "vitesse": 75
+      },
+      {
+       "t": 1.5,
+       "dit": "Une heure, monsieur. Après, je donne ce papier. Si je ne l'oublie pas dans mon sac.",
+       "duree": 4.5,
+       "jeu": "sévère et douce",
+       "qui": "azema",
+       "jeu_tts": "Stern and gentle at once."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      2000,
+      21400,
+      260
+     ],
+     "vers": [
+      1600,
+      21000,
+      420
+     ],
+     "regarde": [
+      "theriot",
+      0,
+      0,
+      110
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "À neuf heures, elle n'avait toujours pas porté la lettre.",
+       "duree": 4.5,
+       "jeu": "apaisé",
+       "qui": "narrateur",
+       "jeu_tts": "Peaceful, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_discret"
+  },
+  "fini_public": {
+   "type": "fin",
+   "titre": "Devant tout le monde",
+   "texte": "La maison est sauvée. Un homme est à l'hôpital. Mme Trahan n'a pas dormi cette nuit-là.",
+   "fin": "public"
+  },
+  "fini_discret": {
+   "type": "fin",
+   "titre": "Une heure d'avance",
+   "texte": "Les aveux sont dans le sac de Mme Trahan. Elle vous a demandé de ne pas lui demander s'ils en sortiront.",
+   "fin": "discret"
+  }
+ },
+ "dialogues": {
+  "azema": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "azema",
+       "texte": "On a repêché mon frère en avril. La police dit qu'il avait bu. Mon frère ne buvait pas. Il ne devait rien.",
+       "emotion": "trouble",
+       "jeu": "précise, blessée",
+       "geste": "croise_les_bras",
+       "jeu_tts": "Precise and hurt, dignified."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Vous avez vu les papiers ?",
+       "vers": "papiers"
+      },
+      {
+       "texte": "Ne signez pas, tout simplement.",
+       "vers": "non"
+      }
+     ]
+    },
+    "non": {
+     "lignes": [
+      {
+       "qui": "azema",
+       "texte": "Et s'ils disent vrai ? Ma mère m'a appris à payer ce que les miens doivent.",
+       "emotion": "emu",
+       "jeu": "le doute",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "Torn and anxious."
+      }
+     ],
+     "vers": "suivre"
+    },
+    "papiers": {
+     "lignes": [
+      {
+       "qui": "azema",
+       "texte": "Un sceau, des rubans... Mes yeux ne sont plus bons. Il les garde dans sa sacoche et ne la lâche jamais.",
+       "emotion": "neutre",
+       "jeu": "méthodique",
+       "jeu_tts": "Methodical, slightly trembling."
+      }
+     ],
+     "vers": "suivre"
+    },
+    "suivre": {
+     "lignes": [
+      {
+       "qui": "azema",
+       "texte": "Il est parti par la rue de Chartres. Faites vite : à huit heures, je signe.",
+       "emotion": "presse",
+       "jeu": "pressante, sans se plaindre",
+       "geste": "montre_du_doigt",
+       "jeu_tts": "Urgent but composed."
+      }
+     ]
+    }
+   }
+  },
+  "face": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "Rendez-moi cette sacoche. Vous n'avez aucune idée de ce que vous tenez.",
+       "emotion": "agace",
+       "jeu": "menace polie, essoufflé",
+       "jeu_tts": "Out of breath, polite menace."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je tiens aussi la montre de son frère.",
+       "vers": "cerne"
+      },
+      {
+       "texte": "Onze heures dix. Vous y étiez ?",
+       "vers": "cerne"
+      }
+     ]
+    },
+    "cerne": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "... Il voulait appeler la police. Je lui ai tenu la tête trop longtemps. L'eau a fait le reste.",
+       "emotion": "trouble",
+       "jeu": "le masque tombe",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "The mask drops, quiet and weary."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "La place entière va le savoir.",
+       "vers": "public"
+      },
+      {
+       "texte": "Écrivez tout, signez, et elle vous laisse une heure.",
+       "vers": "discret"
+      }
+     ]
+    },
+    "public": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "Pas devant eux... Madame ! Madame, attendez !",
+       "emotion": "presse",
+       "jeu": "panique",
+       "jeu_tts": "Panic rising."
+      }
+     ],
+     "retenir": [
+      "signez_ici.public"
+     ]
+    },
+    "discret": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "... Une heure. D'accord. Donnez-moi la plume.",
+       "emotion": "triste",
+       "jeu": "défait",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Defeated, barely audible."
+      }
+     ],
+     "retenir": [
+      "signez_ici.discret"
+     ]
+    }
+   }
+  }
+ }
+}

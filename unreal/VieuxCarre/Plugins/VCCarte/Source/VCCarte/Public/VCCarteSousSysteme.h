@@ -43,6 +43,13 @@ public:
 	void PoserRepere(int32 n, const FVector2D& P);
 	void OterRepere(int32 n);
 	bool Homme() const;
+	/** Objectif de l'histoire (greffon VCHistoire) : montré sur la boussole et sur la carte du niveau Carte ; non enregistré. */
+	void Objectif(int32 Carte_, const FVector2D& P, const FString& Nom_) { CarteObjectif = Carte_; PObjectif = P; NomObjectif = Nom_; }
+	void SansObjectif() { CarteObjectif = -1; }
+	/** Histoires qui attendent d'être découvertes : petits losanges sur la carte de leur niveau. */
+	void Marqueurs(const TArray<FVector2D>& P, int32 Carte_) { PMarqueurs = P; CarteMarqueurs = Carte_; }
+	const TArray<FVector2D>& MarqueursDe(int32 n) const { static const TArray<FVector2D> Vide; return n == CarteMarqueurs ? PMarqueurs : Vide; }
+	bool ObjectifSur(int32 n, FVector2D& P, FString& Nom_) const { P = PObjectif; Nom_ = NomObjectif; return CarteObjectif == n; }
 	/** 0 à 1 : affichage de la boussole et du nom du lieu. */
 	float AlphaBoussole() const { return ABoussole; }
 	float AlphaNom() const;
@@ -68,6 +75,11 @@ private:
 	TSet<FString> Decouverts;
 	TMap<int32, FVector2D> Reperes;
 	int32 Courante = -1;
+	int32 CarteObjectif = -1;
+	FVector2D PObjectif = FVector2D::ZeroVector;
+	FString NomObjectif;
+	TArray<FVector2D> PMarqueurs;
+	int32 CarteMarqueurs = -1;
 	bool bOuverte = false;
 	bool bPause = false;
 	float ABoussole = 0.f;

@@ -6,6 +6,7 @@ la simulation ne fait qu'ajouter du mouvement autour de cette base, dans la limi
 OS = ("pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r")
 # bassin -> cuisse entre z_haut et z_bas ; gauche / droite fondues sur +-large ; mollet sous le genou (derrière surtout)
 REGLAGES = {"z_haut": 97.0, "z_bas": 82.0, "large": 8.5, "mollet": 0.5, "mollet_haut": 72.0, "mollet_bas": 36.0, "devant": 0.0, "arriere_a": -12.5, "arriere_b": 1.5}   # trouvés par tools/robe_base.py
+TAILLE_BAS, TAILLE_HAUT = 98.0, 105.0   # entre les deux, la jupe passe aux poids du corps (buste) ; au-dessus, comme le corsage
 TENU, OURLET = 98.0, 37.0           # au-dessus de TENU la jupe suit les os sans simulation ; l'écart permis à l'ourlet est VC_ROBE2_ECART dans robe.py
 
 

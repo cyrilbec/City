@@ -15,7 +15,9 @@ Robe portefeuille (« Dress », Andrew Lebedev, CC BY 4.0, 20/12), qui remplace 
   `corps2`      : `SKM_Camille_Habillee`, le corps sans la peau cachée par la robe (liste de `blender/robe2_masque.py`) ;
   `jupe3`       : `physique2,jupe2,poids2,construire2jupe` d'un coup (capsules, maillages, poids et cartes, tissu) ; sans fenêtre ;
   `simuler`     : met `CA_Robe3` et ce corps dans BP_MHC_Camille ; `VC_ROBE_ANCIENNE=1` revient à `CA_Robe2` et au corps entier ;
-  `brancher2`   : met ces deux tissus sur les composants `Robe` et `Dentelle` de BP_MHC_Camille (avec fenêtre) ; `VC_ROBE_MODELE=1` avec `brancher` rend l'ancienne robe.
+  `brancher2`   : met la jupe sur le composant `Robe` et le haut sur `Haut` de BP_MHC_Camille (avec fenêtre) ; `VC_ROBE_MODELE=1` avec `brancher` rend l'ancienne robe.
+  `haut4`       : après `blender/robe2_haut.py`, corsage et manches en maillage de peau `SKM_Camille_Haut` (sans fenêtre) ; `haut4bp` le met dans BP_MHC_Camille
+                  à la place du tissu `Dentelle`.
 Sous-étapes : `VC_ROBE=exporter,importer,brancher`. Même mode de lancement que `heros.py` (éditeur, verrous du dossier de travail des agents).
 Autres : `VC_ROBE_SONDE=1` écrit dans le journal les types de nœuds Dataflow et les modèles de tissu disponibles (ne modifie rien).
 """
@@ -660,8 +662,8 @@ def materiau_robe2():
 BP_CAMILLE = "/Game/MetaHumans/MHC_Camille/BP_MHC_Camille"
 PARTS1 = (("Robe", "CA_Robe"), ("Dentelle", "CA_Dentelle"))
 MATS1 = {"Robe": ("Robe/M_Robe", "Robe/M_Doublure"), "Dentelle": ("Robe/M_DentelleCorsage", "Robe/M_DentelleBolero")}
-PARTS2 = (("Robe", "CA_Robe3"), ("Dentelle", "CA_Robe2Haut"))       # le composant « Dentelle » porte maintenant le corsage et les manches de la robe portefeuille
-MATS2 = {"Robe": ("Robe2/M_Robe2",), "Dentelle": ("Robe2/M_Robe2",)}
+PARTS2 = (("Robe", "CA_Robe3"),)       # le corsage et les manches sont un maillage de peau (composant « Haut », étape haut4), plus un tissu
+MATS2 = {"Robe": ("Robe2/M_Robe2",)}
 PARTS, MATS = (PARTS1, MATS1) if ENV.get("VC_ROBE_MODELE") == "1" else (PARTS2, MATS2)
 SANDALES = (("SandaleG", SM_CHAUSS, "foot_l"), ("SandaleD", SM_CHAUSS_D, "foot_r"))
 
@@ -780,7 +782,7 @@ def branche():
     L.compile_blueprint(bp)
     base_bp = """(event `self.ReceiveBeginPlay`
   (`SkinnedMeshComponent.SetLeaderPoseComponent` :`self` (`self.Robe`) :`NewLeaderBoneComponent` (`self.Body`) :`bForceUpdate` false)
-  (`SkinnedMeshComponent.SetLeaderPoseComponent` :`self` (`self.Dentelle`) :`NewLeaderBoneComponent` (`self.Body`) :`bForceUpdate` false)
+  (`SkinnedMeshComponent.SetLeaderPoseComponent` :`self` (`self.%s`) :`NewLeaderBoneComponent` (`self.Body`) :`bForceUpdate` false)
 %s)
 """
     L.compile_blueprint(bp)
@@ -788,7 +790,7 @@ def branche():
     ok = False
     for regle in ('"KeepRelative"',):
         attaches = "".join('  (`SceneComponent.K2_AttachToComponent` :`self` (`self.%s`) :`Parent` (`self.Body`) :`SocketName` "%s" :`LocationRule` %s :`RotationRule` %s :`ScaleRule` %s :`bWeldSimulatedBodies` false)\n' % (n, os_, regle, regle, regle) for n, _sm, os_ in SANDALES)
-        ok, v = dsl("BlueprintToolsets.BlueprintDslToolset", "Write", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Dsl=base_bp % attaches, Scope="")
+        ok, v = dsl("BlueprintToolsets.BlueprintDslToolset", "Write", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Dsl=base_bp % ("Dentelle" if PARTS is PARTS1 else "Haut", attaches), Scope="")
         log("BeginPlay (règle", regle, ") :", ok, str(v)[:300].replace("\n", " "))
         if ok:
             break
@@ -904,12 +906,133 @@ def poids2():
     for o in robe_poids.OS:
         v = B.get_bone_index(dm, o)
         os_[o] = [x for x in (v if isinstance(v, tuple) else (v,)) if isinstance(x, int) and not isinstance(x, bool)][0]
+    corps_pts = gs_lit(unreal.load_asset(CORPS), True)[1]
+    cherche = proches([(q.x, q.y, q.z) for q in corps_pts], 3.0)
+    ceinture = 0
     for i, p in enumerate(pts):
-        l = [unreal.GeometryScriptBoneWeight(bone_index=os_[o], weight=w) for o, w in zip(robe_poids.OS, robe_poids.poids(p.x, p.y, p.z)) if w > 0.001]
-        B.set_vertex_bone_weights(dm, i, l)
+        base = {os_[o]: w for o, w in zip(robe_poids.OS, robe_poids.poids(p.x, p.y, p.z))}
+        t = robe_poids.lisse(robe_poids.TAILLE_BAS, robe_poids.TAILLE_HAUT, p.z)
+        if t > 0:                                   # à la ceinture, la jupe plie avec le buste comme le corsage (jour à la taille quand elle se penchait)
+            v = B.get_vertex_bone_weights(corps, cherche(p.x, p.y, p.z))
+            v = next(x for x in v if isinstance(x, unreal.Array)) if isinstance(v, tuple) else v
+            base = {k: (1 - t) * w for k, w in base.items()}
+            for q in v:
+                base[q.bone_index] = base.get(q.bone_index, 0.0) + t * q.weight
+            ceinture += 1
+        l = sorted(((w, k) for k, w in base.items() if w > 0.001), reverse=True)[:8]
+        s = sum(w for w, _k in l)
+        B.set_vertex_bone_weights(dm, i, [unreal.GeometryScriptBoneWeight(bone_index=k, weight=w / s) for w, k in l])
+    log("ceinture : poids du corps sur", ceinture, "sommets")
     unreal.GeometryScript_AssetUtils.copy_mesh_to_skeletal_mesh(dm, sk, ecrit, unreal.GeometryScriptMeshWriteLOD())
     EAL.save_loaded_asset(sk)
     log("source des poids :", chemin, os_, "sommets", len(gs_lit(sk, True)[1]))
+
+
+def proches(points, pas=2.0):
+    """Recherche du point le plus proche (grille) : rend une fonction (x, y, z) -> indice."""
+    grille = {}
+    cl = lambda x, y, z: (int(x // pas), int(y // pas), int(z // pas))
+    for i, (x, y, z) in enumerate(points):
+        grille.setdefault(cl(x, y, z), []).append((x, y, z, i))
+
+    def cherche(x, y, z):
+        k = cl(x, y, z)
+        for r in (1, 2, 4, 8):
+            v = range(-r, r + 1)
+            l = [q for a in v for b in v for c in v for q in grille.get((k[0] + a, k[1] + b, k[2] + c), ())]
+            if l:
+                return min(l, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2 + (q[2] - z) ** 2)[3]
+        raise RuntimeError(f"aucun point près de {x:.1f} {y:.1f} {z:.1f}")
+    return cherche
+
+
+def indice_os(dm, nom):
+    v = unreal.GeometryScript_BoneWeights.get_bone_index(dm, nom)
+    return [x for x in (v if isinstance(v, tuple) else (v,)) if isinstance(x, int) and not isinstance(x, bool)][0]
+
+
+HAUT4 = f"{ROBE2}/SKM_Camille_Haut"
+
+
+def haut4():
+    """Étape `haut4`, après `blender/robe2_haut.py` : corsage et manches en maillage de peau `SKM_Camille_Haut` (poids du corps lissés, coutures fermées), à la place du
+    tissu `CA_Robe2Haut` dont le maillage simulé, troué, déchirait l'affichage à l'épaule, aux coudes et au dos."""
+    d = json.loads((SORTIE2 / "haut_poids.json").read_text(encoding="utf-8"))
+    sm = importe_fbx(SORTIE2 / "haut_peau.fbx", ROBE2, "SM_Robe4_Haut")
+    mat = unreal.load_asset(f"{ROBE2}/M_Robe2")
+    for i in range(len(sm.static_materials)):
+        sm.set_material(i, mat)
+    EAL.save_loaded_asset(sm)
+    dm, pts = gs_lit(sm)
+    origine = unreal.load_asset(CORPS)
+    corps, _ = gs_lit(origine, True)
+    B = unreal.GeometryScript_BoneWeights
+    B.copy_bones_from_mesh(corps, dm)
+    B.mesh_create_bone_weights(dm, True)
+    os_ = {}
+    cherche = proches([tuple(v[:3]) for v in d["sommets"]])
+    loin = 0.0
+    for i, p in enumerate(pts):
+        v = d["sommets"][cherche(p.x, p.y, p.z)]
+        loin = max(loin, abs(v[0] - p.x) + abs(v[1] - p.y) + abs(v[2] - p.z))
+        l = []
+        for k in range(3, len(v), 2):
+            j = int(v[k])
+            if j not in os_:
+                os_[j] = indice_os(dm, d["os"][j])
+            l.append(unreal.GeometryScriptBoneWeight(bone_index=os_[j], weight=v[k + 1]))
+        B.set_vertex_bone_weights(dm, i, l)
+    log("poids du haut :", len(pts), "sommets,", len(os_), "os ; écart de position max", round(loin, 3), "cm")
+    if loin > 0.2:
+        raise RuntimeError("haut_peau.fbx et haut_poids.json ne se correspondent pas")
+    if EAL.does_asset_exist(HAUT4):
+        sk = unreal.load_asset(HAUT4)
+        unreal.GeometryScript_AssetUtils.copy_mesh_to_skeletal_mesh(dm, sk, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())
+    else:
+        o = unreal.GeometryScriptCreateNewSkeletalMeshAssetOptions()
+        unreal.GeometryScript_NewAssetUtils.create_new_skeletal_mesh_asset_from_mesh(dm, origine.get_editor_property("skeleton"), HAUT4, o)
+        sk = unreal.load_asset(HAUT4)
+    mats = list(sk.get_editor_property("materials"))
+    for m in mats:
+        m.set_editor_property("material_interface", mat)
+    sk.set_editor_property("materials", mats)
+    EAL.save_loaded_asset(sk)
+    log("haut :", HAUT4, "sommets", len(gs_lit(sk, True)[1]), "matériaux", len(mats))
+
+
+def haut_bp():
+    """Composant `Haut` (maillage de peau qui suit le corps) dans BP_MHC_Camille, à la place du tissu `Dentelle`. Le BeginPlay est relu et seul le nom change."""
+    bp = unreal.load_asset(BP_CAMILLE)
+    comp, ss, lib = composants(bp)
+    if "Haut" not in comp:
+        params = unreal.AddNewSubobjectParams(parent_handle=comp["Body"][0], new_class=unreal.SkeletalMeshComponent, blueprint_context=bp)
+        h, raison = ss.add_new_subobject(params)
+        log("ajout Haut :", raison)
+        ss.rename_subobject(h, "Haut")
+        comp, ss, lib = composants(bp)
+    c = comp["Haut"][1]
+    c.set_editor_property("skeletal_mesh_asset", unreal.load_asset(HAUT4))
+    c.set_material(0, unreal.load_asset(f"{DOSSIER}/{MATS2['Robe'][0]}"))
+    c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    c.set_editor_property("use_attach_parent_bound", True)
+    L.compile_blueprint(bp)
+    ok, texte = dsl("BlueprintToolsets.BlueprintDslToolset", "Read", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Scope="")
+    if isinstance(texte, dict):
+        texte = texte.get("dsl", "")
+    log("BeginPlay actuel :", ok, str(texte).replace("\n", " / "))
+    if "self.Dentelle" in str(texte):
+        ok, v = dsl("BlueprintToolsets.BlueprintDslToolset", "Write", AssetPath=f"{BP_CAMILLE}.BP_MHC_Camille", Dsl=str(texte).replace("self.Dentelle", "self.Haut"), Scope="")
+        log("BeginPlay avec Haut :", ok, str(v)[:300].replace("\n", " "))
+        if not ok:
+            raise RuntimeError("BeginPlay non réécrit : composant Dentelle gardé")
+        L.compile_blueprint(bp)
+        comp, ss, lib = composants(bp)
+    if "Dentelle" in comp:
+        log("composant Dentelle retiré :", ss.delete_subobject(comp["Body"][0], comp["Dentelle"][0], bp))
+    L.compile_blueprint(bp)
+    EAL.save_loaded_asset(bp)
+    comp, _ss, _lib = composants(bp)
+    log("composants :", sorted(comp))
 
 
 def corps2():
@@ -977,7 +1100,12 @@ def main():
         construit_robe((ENV.get("VC_ROBE2_NOM") or "CA_Robe3") + SUFF, sm2("jupe_sim.fbx"), sm_rendu=sm2("jupe_rendu.fbx"), portefeuille=True)
     if "construire2" in ETAPES:
         construit_robe("CA_Robe2Haut", sm2("haut_sim.fbx"), sm_rendu=sm2("haut_rendu.fbx"), tout_fixe=True)
+    if "haut4" in ETAPES:
+        haut4()
+    if "haut4bp" in ETAPES:
+        haut_bp()
     if "brancher2" in ETAPES:
+        haut_bp()                  # le composant Haut doit exister avant le BeginPlay
         branche()
     if "simuler" in ETAPES:
         simule()

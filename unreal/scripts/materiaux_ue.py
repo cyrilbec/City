@@ -1141,6 +1141,7 @@ def table():
     V = {k: dict(Couleur=(0.02, 0.025, 0.03), Opacite=1.0) for k in ("shopglass", "vitre", "verre_feu", "verre_phare", "vitrefume", "M_vitre_claire")}
     V["vitrefume"]["Couleur"] = (0.005, 0.006, 0.007)
     V["vitrefume"]["OpaciteMin"] = 0.5
+    V["vitre"]["OpaciteMin"] = 0.62     # vitres des voitures : presque transparentes et sans reflet (translucide éclairé par volume), les pare-brise se voyaient comme des trous (24/12)
     V["verre_feu"]["Couleur"] = (0.2, 0.01, 0.01)
     V["verre_feu"]["OpaciteMin"] = 0.35
     for k in ("asphalt", "sidewalk", "flagstone", "brickpave", "curb", "w_patch", "granit", "briquet", "aggregate"):     # chaussée et trottoirs : humides la nuit

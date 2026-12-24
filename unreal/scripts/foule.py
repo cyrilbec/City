@@ -8,6 +8,7 @@ Trois sous-étapes (variable VC_FOULE, séparées par des virgules, défaut : to
     assets   importe dans /Game/Passants les squelettes, personnages (SKM_<nom>_v<q>), animations (A_<F|M>_<clip>), textures et matériaux ;
     agents   crée les Blueprints /Game/Foule/BP_Passant et BP_Voiture (suivent un chemin, s'arrêtent devant le promeneur) ;
     mules    ajoute à BP_Voiture un composant « Mule » (s'il manque) et pose la mule devant chaque calèche déjà placée (sans rien reconstruire) ;
+    bachees  remplace, sans rien reconstruire, les voitures qui roulent sous leur bâche (module « car ») par de vraies voitures ;
     placer   retire du niveau les mannequins figés de l'export, y place les passants, les figurants et les voitures d'après vie.json
              (acteurs ordinaires du monde partitionné : ils sont chargés avec la case où ils se trouvent, rien d'autre à faire).
 Réglages par variables d'environnement :
@@ -2082,6 +2083,59 @@ def pose_spline(actor, pts_ue, ferme=True, scales=None):
     return sp
 
 
+def etape_bachees():
+    """Les voitures en circulation qui portent le module « car » (voiture bâchée) reçoivent un autre modèle qui passe entre les véhicules garés de
+    leur circuit ; seuls ces acteurs sont modifiés et enregistrés."""
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(f"{JEU}/L_VieuxCarre")
+    lb = unreal.WorldPartitionBlueprintLibrary
+    lb.load_actors([d.guid for d in lb.get_actor_descs() if re.match(r"^Voiture_\d+$", str(d.label))])
+    voitures = [a for a in acteurs().get_all_level_actors() if re.match(r"^Voiture_\d+$", a.get_actor_label())]
+    immobiles = trafic.garees(EXPORT_INST.parent)
+    copies = lit_copies(EXPORT_INST, {m for m, _ in VOITURES_MODELES})
+    paquets = []
+    for a in sorted(voitures, key=lambda x: int(x.get_actor_label().split("_")[1])):
+        c = composant(a, "Caisse")
+        if c is None or c.static_mesh is None or c.static_mesh.get_name() != "SM_car":
+            continue
+        sp = a.get_component_by_class(unreal.SplineComponent)
+        pts = [sp.get_location_at_spline_point(i, unreal.SplineCoordinateSpace.WORLD) for i in range(sp.get_number_of_spline_points())]
+        chemin = trafic.Chemin([(p.x, -p.y) for p in pts], [])
+        pres = [g for g in immobiles if any(math.hypot(g[2][0] - x, g[2][1] - y) < 2000.0 for x, y in chemin.pts)]
+
+        def touches(module):
+            v = trafic.Vehicule(0, chemin, trafic.GABARITS[module], 1.0, 0.0, 0.0)
+            n = 0
+            for k in range(v.ch.n):
+                for x, y, ux, uy, hl, hw in v.emprise(k * v.ch.pas, False):
+                    n += any(trafic.touche((x, y, ux, uy, hl, hw), q) for _n, bs, c0 in pres if abs(c0[0] - x) < 1000.0 and abs(c0[1] - y) < 1000.0 for q in bs)
+            return n
+
+        t = {m: touches(m) for m, _ in VOITURES_MODELES if m in copies}
+        permis_ = [(m, w) for m, w in VOITURES_MODELES if m in t and t[m] <= touches("car")] or [(min(t, key=t.get), 1)]
+        rng = random.Random(a.get_actor_label())
+        module = rng.choices([m for m, _ in permis_], [w for _, w in permis_])[0]
+        a.modify()
+        c.modify()
+        c.set_static_mesh(charge(f"{JEU}/Modules/SM_{module}"))
+        cp = rng.choice(copies[module])
+        for j in range(7):
+            c.set_custom_data_value(0, j, cp[9 + j])
+        verre = f"{JEU}/Modules/SM_{module}__verre"
+        if EAL.does_asset_exist(verre):
+            v = composant(a, "Mule")
+            v.modify()
+            v.set_static_mesh(charge(verre))
+            v.set_num_custom_data_floats(7)
+            if v.get_instance_count() == 0:
+                v.add_instance(unreal.Transform())
+            for j in range(7):
+                v.set_custom_data_value(0, j, cp[9 + j])
+        paquets.append(a.get_package() if hasattr(a, "get_package") else a.get_outermost())
+        log("voiture bâchée remplacée :", a.get_actor_label(), "->", module, "; frôlements des garées", t[module])
+    ok = unreal.EditorLoadingAndSavingUtils.save_packages(paquets, False) if paquets else True
+    log("voitures bâchées remplacées :", len(paquets), "; enregistrées :", ok)
+
+
 # ------------------------------------------------------------------ voitures : circuits sur les voies
 class Circulation:
     def __init__(self, vie, reglages=None, immobiles=()):
@@ -2223,7 +2277,8 @@ CLIPS_SEUL = [("idle_neutral_01", 3), ("idle_neutral_02", 2), ("idle_waiting_01"
 CLIPS_PARLE = [("discussion", 2), ("discussion_detendue", 2), ("gestic_talk_neutral_02", 1.5), ("gestic_talk_relaxed_02", 1.5)]
 CLIPS_CHAISE = [("assis", 2), ("sit_chair_idle_neutral_01", 2)]
 CLIPS_TABLE = [("sit_table_idle_neutral_01", 2), ("sit_table_idle_relaxed_01", 2)]
-VOITURES_MODELES = [("car_sedan", 165), ("car_sedan_b", 90), ("car_sedan_c", 10), ("car_suv", 247), ("car_suv_b", 164), ("car_pickup", 218), ("car_van", 108), ("car_compact", 96), ("car_taxi", 34), ("car", 27)]
+VOITURES_MODELES = [("car_sedan", 165), ("car_sedan_b", 90), ("car_sedan_c", 10), ("car_suv", 247), ("car_suv_b", 164), ("car_pickup", 218), ("car_van", 108), ("car_compact", 96), ("car_taxi", 34)]
+# « car » (covered_car de Poly Haven : une voiture sous une bâche sombre) reste garée dans la ville mais ne roule pas (« une voiture avec un drap noir », 24/12)
 CHARGE_VOIE = float(ENV.get("VC_CHARGE_VOIE") or 3.0)          # véhicules par 100 m de voie, au plus (Circulation.reserve ; essais : tools/banc_trafic.cpp)
 CALECHES = ("caleche_bleue", "caleche_rouge", "caleche_verte", "caleche_noire")
 CLIPS_PUBLIC = [("attente", 2), ("idle_neutral_01", 2), ("idle_waiting_01", 1), ("claphands_01", 1.6), ("drink_idle", .8), ("idle_look_around_02", 1), ("discussion_detendue", .8)]
@@ -3241,6 +3296,8 @@ def main():
         etape_agents()
     if "mules" in SOUS:
         etape_mules()
+    if "bachees" in SOUS:
+        etape_bachees()
     if "placer" in SOUS:
         etape_placer()
     log("terminé")

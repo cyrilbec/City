@@ -1,4 +1,5 @@
 #include "VCDialogueSousSysteme.h"
+#include "VCLevres.h"
 
 #include "Async/Async.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -439,7 +440,7 @@ AActor* UVCDialogueSousSysteme::PersonneProche()
 	for (const TWeakObjectPtr<AActor>& WA : Etiquetes)
 	{
 		AActor* A = WA.Get();
-		if (!A || A->IsHidden())
+		if (!A || A->IsHidden() || (A->ActorHasTag(TEXT("vc_histoire")) && Etiquette(A, TEXT("vc_recit")).IsEmpty()))
 		{
 			continue;
 		}
@@ -555,6 +556,48 @@ void UVCDialogueSousSysteme::SurChoix(bool bOuvert)
 	{
 		PC->SetShowMouseCursor(bOuvert);
 	}
+}
+
+void UVCDialogueSousSysteme::RecitFichierSouvenirs(const FString& F) { if (Recit.IsValid()) { Recit->FichierSouvenirs(F); } }
+void UVCDialogueSousSysteme::RecitCharger(const FString& F, const FString& Prefixe) { if (Recit.IsValid()) { Recit->Charger(F, Prefixe); } }
+FString UVCDialogueSousSysteme::RecitAccorder(const FString& T) { return FVCRecit::Accorder(T); }
+void UVCDialogueSousSysteme::RecitOublier() { if (Recit.IsValid()) { Recit->Oublier(); } }
+bool UVCDialogueSousSysteme::RecitSouvenir(const FString& X) const { return Recit.IsValid() && Recit->Souvenir(X); }
+void UVCDialogueSousSysteme::RecitRetenir(const FString& X) { if (Recit.IsValid()) { Recit->Retenir(X); } }
+int32 UVCDialogueSousSysteme::RecitTermines() const { return Recit.IsValid() ? Recit->Termines() : 0; }
+FString UVCDialogueSousSysteme::RecitDernier() const { return Recit.IsValid() ? Recit->DernierTermine() : FString(); }
+bool UVCDialogueSousSysteme::RecitEnChoix(int32& Nombre, int32& Sel) const
+{
+	Nombre = Recit.IsValid() ? Recit->Choix().Num() : 0;
+	Sel = Recit.IsValid() ? Recit->Selection() : 0;
+	return Recit.IsValid() && Recit->EnChoix();
+}
+
+void UVCDialogueSousSysteme::DonnerParole(const FString& Qui)
+{
+	if (!Scene.IsValid() || !Scene->EstActive() || Qui.IsEmpty())
+	{
+		return;
+	}
+	const FName T(*(TEXT("vc_qui=") + Qui));
+	for (const FArret& St : EtatsArret)
+	{
+		if (AActor* A = St.Acteur.Get(); A && A->ActorHasTag(T))
+		{
+			Scene->DonnerParole(A);
+			return;
+		}
+	}
+}
+
+void UVCDialogueSousSysteme::DonnerLevres(const FString& Qui, const TArray<float>& Env)
+{
+	const FName T(*(TEXT("vc_qui=") + Qui));
+	for (const FArret& St : EtatsArret)
+	{
+		if (AActor* A = St.Acteur.Get(); A && A->ActorHasTag(T)) { FVCLevres::Parler(A, Env); return; }
+	}
+	if (Scene.IsValid() && Scene->EstActive()) { FVCLevres::Parler(Scene->Principal(), Env); }
 }
 
 void UVCDialogueSousSysteme::RecitPasser() { if (Recit.IsValid()) { Recit->Passer(); } }

@@ -105,6 +105,12 @@ public:
 
 	void ReglerHeure(float A) { Heure = FMath::Fmod(A + 24.f, 24.f); }
 	FString Invite() const;
+	float LireHeure() const { return Heure; }
+	/** Aucun essai en cours, aucun titre à l'écran. */
+	bool Libre() const { return IVue < 0 && TTitre > 6.5f; }
+	void Annoncer(const FString& T, const FString& S) { Titre = T; SousTitre = S; TTitre = 0.f; }
+	/** Scènes animées : la calèche attend pendant une fête ; le bal occupe la chaussée et le trottoir devant les maisons. */
+	void Ceder(bool bCaleche, bool bBal);
 	FString Titre, SousTitre;
 	float TitreAlpha() const;
 
@@ -183,6 +189,7 @@ private:
 	FString Dossier, Mesures;
 	int32 IVue = INDEX_NONE, NbPris = 0, NbDt = 0;
 	float TVue = 0.f, SommeDt = 0.f, SommeGpu = 0.f, SommeJeu = 0.f, SommeRendu = 0.f;
+	bool bFeteCaleche = false, bFeteBal = false;
 	float TPose = 0.f;                 // temps depuis le début de la vue (TVue repart à chaque image)
 	int32 NbF = 0;                     // essai « tramF » : appuis déjà donnés sur la touche F
 	bool bPris = false;

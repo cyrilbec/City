@@ -1,0 +1,15 @@
+{
+ "L_VieuxCarre": [
+  {"id": "chien", "type": "bete", "nom": "Gumbo", "espece": "labrador", "robe": "chocolat", "p": [500, 29300, 100], "cap": -90, "heure": 16.5},
+  {"id": "danse", "type": "danse", "nom": "Zéphyrin", "perso": "Male_Adult_08", "p": [-1100, 29700, 100], "cap": -90, "heure": 17.5}
+ ],
+ "L_GardenDistrict": [
+  {"id": "chat", "type": "bete", "nom": "Mimosa", "espece": "chat", "robe": "roux", "p": [-2000, -20, 100], "cap": -90, "heure": 10},
+  {"id": "cafe", "type": "cafe", "nom": "Odette Vasseur", "perso": "Female_Adult_15", "chaise_lacet": -90, "p": [5650, -40, 100], "cap": 0, "heure": 9.5},
+  {"id": "papillon", "type": "main", "genre": "papillon", "p": [2200, -30, 100], "cap": -90, "heure": 11}
+ ],
+ "L_Bayou": [
+  {"id": "peche", "type": "peche", "nom": "Alcide Broussard", "perso": "Gardener_Male_01", "p": [46000, -14350, 100], "cap": -90, "eau": 0, "heure": 17.6},
+  {"id": "lucioles", "type": "main", "genre": "lucioles", "p": [42800, -13600, 100], "cap": -90, "heure": 21.3}
+ ]
+}

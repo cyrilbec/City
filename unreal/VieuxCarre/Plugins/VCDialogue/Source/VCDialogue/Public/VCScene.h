@@ -36,6 +36,9 @@ public:
 	/** Premier texte partiel de la réponse : l'interlocuteur cesse de réfléchir et se met à parler (facultatif). */
 	void SurTextePartiel(const FString& Texte);
 	void Tick(float Dt);
+	/** Dialogue à plusieurs : cette personne du groupe devient l'interlocuteur (caméra, regard de Camille, gestes). */
+	void DonnerParole(AActor* A);
+	AActor* Principal() const { return Personnes.Num() ? Personnes[0].Acteur.Get() : nullptr; }
 
 	bool EstActive() const { return Phase != EPhase::Aucune; }
 	/** Camille en place et regardant l'interlocuteur. */
@@ -151,6 +154,7 @@ private:
 	FRotator RotCamera = FRotator::ZeroRotator;
 	float FocaleCamera = 12.5f, OuvertureCamera = 16.f, DistanceNettete = 300.f;
 	bool bCameraInit = false;
+	bool bCouperCamera = false;
 	float DerivePhase = 0.f;
 	float DureePlan = 0.f;
 	bool bPlanForce = false;

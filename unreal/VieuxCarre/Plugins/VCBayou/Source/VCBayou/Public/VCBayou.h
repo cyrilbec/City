@@ -52,6 +52,21 @@ public:
 
 	void ReglerHeure(float A) { Heure = HeureVisee = FMath::Fmod(A + 24.f, 24.f); }
 	float LireHeure() const { return Heure; }
+	// ---- pour les histoires (VCHistoires)
+	bool ABord() const { return bABord; }
+	void MonterBarque();
+	/** Position (cm Unreal) et lacet (degrés Unreal) de la barque. */
+	bool BarqueOu(FVector& P, float& Lacet) const;
+	/** Amène la barque en P, cm Unreal (avec ceux qui sont dedans). */
+	void PlacerBarque(const FVector& P, float Lacet);
+	/** Commandes imposées pour l'image en cours (essai scripté). */
+	void Piloter(float Gaz, float Barre) { PiloteGaz = Gaz; PiloteBarre = Barre; PiloteReste = 0.25f; }
+	/** 1 : fanal normal ; 0 : éteint. */
+	void Fanal_Regler(float K) { FanalK = K; }
+	/** Le plan et la grille sont lus : les scènes peuvent se poser. */
+	bool Pret() const { return NX > 0; }
+	/** Personne ne regarde un essai et aucun titre n'est à l'écran. */
+	bool Libre() const { return IVue < 0 && TTitre > 6.5f; }
 	/** Texte au bas de l'écran (F, commandes de la barque). */
 	FString Invite() const;
 	FString Titre, SousTitre;
@@ -84,6 +99,7 @@ private:
 	bool Libre(double X, double Y, float Lacet) const;
 	void Dire(const FString& T, const FString& S = FString());
 	friend class UVCFuneraillesSousSysteme;          // son titre à l'écran
+	friend class UVCScenesBayouSousSysteme;          // le sol, les troncs, les titres
 
 	TArray<int16> Haut;
 	TArray<uint8> Obst;
@@ -131,6 +147,7 @@ private:
 	FVector2D BP = FVector2D::ZeroVector;
 	float BLacet = 0.f, BV = 0.f, BW = 0.f, BRoulis = 0.f, BTang = 0.f, BLateral = 0.f;
 	bool bABord = false, bPresBarque = false;
+	float PiloteGaz = 0.f, PiloteBarre = 0.f, PiloteReste = 0.f, FanalK = 1.f;
 	float Refus = 0.f, TBord = 0.f;
 
 	// marche

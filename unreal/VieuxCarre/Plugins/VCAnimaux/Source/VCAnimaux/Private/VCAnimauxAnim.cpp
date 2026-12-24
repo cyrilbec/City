@@ -45,6 +45,10 @@ public:
 		Cadence = A->Cadence;
 		VLacet = A->Lacet;
 		VTangage = A->Tangage;
+		VFretille = A->Fretille;
+		Battements = A->Battements;
+		VPenche = A->Penche;
+		VGueule = A->Gueule;
 		const UVCAnimauxAnim::FDemande& D = A->Demande;
 		if (D.Numero == Vu) return;
 		Vu = D.Numero;
@@ -59,6 +63,10 @@ public:
 	virtual void Update(float Dt) override
 	{
 		Cur.Avance(Dt * Cadence);
+		Fretille = FMath::FInterpTo(Fretille, VFretille, Dt, 4.f);
+		Penche = FMath::FInterpTo(Penche, VPenche, Dt, 2.5f);
+		Gueule = FMath::FInterpTo(Gueule, VGueule, Dt, 6.f);
+		Phase = FMath::Fmod(Phase + Dt * Battements * TWO_PI, TWO_PI * 100.f);
 		if (Prec.Seq)
 		{
 			Prec.Avance(Dt);
@@ -94,10 +102,32 @@ public:
 			FAnimationRuntime::BlendTwoPosesTogether(DA, DB, 1.f - FMath::SmoothStep(0.f, 1.f, Fondu), DS);
 		}
 		if (FMath::Abs(Lacet) > .3f || FMath::Abs(Tangage) > .3f) Regarde(Sortie.Pose);
+		if (Fretille > .3f) for (int32 k = 0; k < 5; ++k)
+		{
+			static const FName QUEUE[5] = { TEXT("queue1"), TEXT("queue2"), TEXT("queue3"), TEXT("queue4"), TEXT("queue5") };
+			Tourne(Sortie.Pose, QUEUE[k], FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(Fretille * (.35f + .12f * k) * FMath::Sin(Phase - .55f * k))));
+		}
+		if (FMath::Abs(Penche) > .3f) Tourne(Sortie.Pose, OS_REGARD[2], FQuat(FVector::YAxisVector, FMath::DegreesToRadians(Penche)));
+		if (Gueule > .3f) Tourne(Sortie.Pose, TEXT("machoire"), FQuat(FVector::XAxisVector, FMath::DegreesToRadians(-Gueule)));
 		return true;
 	}
 
 private:
+	/** Tourne un os dans le repère du composant. */
+	static void Tourne(FCompactPose& Pose, FName Nom, const FQuat& D)
+	{
+		const FBoneContainer& Os = Pose.GetBoneContainer();
+		const int32 M = Os.GetPoseBoneIndexForBoneName(Nom);
+		if (M == INDEX_NONE) return;
+		const FCompactPoseBoneIndex I = Os.MakeCompactPoseIndex(FMeshPoseBoneIndex(M));
+		if (I == INDEX_NONE || !Pose.IsValidIndex(I)) return;
+		FQuat Parent = FQuat::Identity;
+		for (FCompactPoseBoneIndex P = Os.GetParentBoneIndex(I); P != INDEX_NONE; P = Os.GetParentBoneIndex(P)) Parent = Pose[P].GetRotation() * Parent;
+		FQuat Q = Parent.Inverse() * D * Parent * Pose[I].GetRotation();
+		Q.Normalize();
+		Pose[I].SetRotation(Q);
+	}
+
 	/** Tourne cou et tête dans le repère du composant (l'animal regarde +Y, Z en haut). */
 	void Regarde(FCompactPose& Pose) const
 	{
@@ -121,6 +151,7 @@ private:
 	float Fondu = 1.f, DureeFondu = .2f, Cadence = 1.f;
 	float Lacet = 0.f, Tangage = 0.f, VLacet = 0.f, VTangage = 0.f;
 	int32 Vu = 0;
+	float Fretille = 0.f, VFretille = 0.f, Battements = 3.f, Penche = 0.f, VPenche = 0.f, Gueule = 0.f, VGueule = 0.f, Phase = 0.f;
 };
 
 FAnimInstanceProxy* UVCAnimauxAnim::CreateAnimInstanceProxy()

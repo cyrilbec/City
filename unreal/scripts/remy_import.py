@@ -13,7 +13,7 @@ from remy import AR, ASSEMBLE, AT, EAL, ENV, MEL, MH, MODELE, OPT, SORTIE, log
 
 MELANINE = float(ENV.get("VC_REMY_MELANINE") or 0.72)          # brun foncé, comme Camille
 ROUGEUR = float(ENV.get("VC_REMY_ROUGEUR") or 0.22)
-MECHES = {"Cheveux": ("Hair", ENV.get("VC_REMY_COIFFURE") or "Hair_S_SideSweptFringe"), "Sourcils": ("Eyebrows", "Eyebrows_M_Natural"),
+MECHES = {"Cheveux": ("Hair", ENV.get("VC_REMY_COIFFURE") or "Hair_S_SideSweptFringe"), "Sourcils": ("Eyebrows", ENV.get("VC_REMY_SOURCILS") or "Eyebrows_M_Thick"),
           "Cils": ("Eyelashes", "Eyelashes_S_Thin"), "Barbe": ("Beards", ENV.get("VC_REMY_BARBE") or "Beard_M_Stubble")}
 
 
@@ -172,6 +172,11 @@ def meches(tete):
                     MEL.set_material_instance_scalar_parameter_value(mi, p, min(1.0, MELANINE + plus))
                 elif str(p).lower() == "hairredness":
                     MEL.set_material_instance_scalar_parameter_value(mi, p, 0.05 if slot == "Eyebrows" else ROUGEUR)      # sourcils : roux et clairs au soleil sinon
+            if slot == "Eyebrows":                                   # sourcils mats : les reflets du poil les rendaient gris (24/12)
+                for p, v in (("Intensity", 0.0), ("RIntensity", 0.03), ("TRTIntensity", 0.0), ("Spec0", 0.05), ("Spec1", 0.05), ("SpecEdge", 0.05),
+                             ("SpecFront", 0.05), ("LightAmount", 0.0), ("RoughnessOverall", 0.9), ("Roughness", 0.9)):
+                    if p in [str(q) for q in MEL.get_scalar_parameter_names(mi)]:
+                        MEL.set_material_instance_scalar_parameter_value(mi, p, v)
             MEL.update_material_instance(mi)
             EAL.save_loaded_asset(mi)
             mats.append((str(gm.get_editor_property("slot_name")), mi))

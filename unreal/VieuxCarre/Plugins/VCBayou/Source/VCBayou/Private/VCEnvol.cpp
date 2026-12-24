@@ -94,6 +94,7 @@ void UVCEnvolSousSysteme::OnWorldBeginPlay(UWorld& W)
 	IVol = Copies(TEXT("aigrette_envol"), L.Num(), 1);
 	Plumes.SetNum(60);
 	IPlumes = Copies(TEXT("plume"), Plumes.Num(), 0);
+	if (IVol) IVol->SetHasPerInstancePrevTransforms(true);
 	if (IPlumes) { IPlumes->SetCastShadow(false); IPlumes->bVisibleInRayTracing = false; }
 	Portee = NewObject<USoundAttenuation>(Porteur);
 	FSoundAttenuationSettings& R = Portee->Attenuation;
@@ -216,7 +217,11 @@ void UVCEnvolSousSysteme::Montrer(int32 i)
 	{
 		const FRotator R(O.Tangage, -FMath::RadiansToDegrees(O.Cap), O.Roulis);
 		// le corps monte un peu à chaque abattée : même horloge que les ailes, dans le matériau
-		IVol->UpdateInstanceTransform(i, FTransform(R, Ue(O.P + FVector(0, 0, 0.55)), FVector(O.Taille)), true, false, false);
+		const FTransform Ici(R, Ue(O.P + FVector(0, 0, 0.55)), FVector(O.Taille));
+		FTransform Avant;
+		IVol->GetInstanceTransform(i, Avant, true);
+		if (FVector::DistSquared(Avant.GetLocation(), Ici.GetLocation()) > 90000.0) Avant = Ici;          // apparition : pas de traînée
+		IVol->BatchUpdateInstancesTransforms(i, TArray<FTransform>{ Ici }, TArray<FTransform>{ Avant }, true, false, false);
 		IVol->SetCustomDataValue(i, 0, O.Ampli, false);
 	}
 	if (!O.bSale) return;

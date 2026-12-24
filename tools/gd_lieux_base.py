@@ -23,15 +23,15 @@ def matiere(nom, dossier, c, zoom=.5, rug=-1., crasse=0.):
 
 
 # ------------------------------------------------------------------ matières propres
-CHAUX = matiere("gd_chaux", "peeling_painted_wall", (.60, .58, .52), .5, crasse=.75)
+CHAUX = matiere("gd_chaux", "peeling_painted_wall", (.47, .45, .40), .5, crasse=.85)
 CHAUX_GRISE = matiere("gd_chaux_grise", "damaged_plaster", (.40, .39, .35), .45, crasse=.85)
 CHAUX_OCRE = matiere("gd_chaux_ocre", "worn_plaster_wall", (.50, .36, .21), .45, crasse=.8)
 CHAUX_ROSEE = matiere("gd_chaux_rosee", "damaged_plaster", (.48, .32, .27), .45, crasse=.8)
 VIEILLE_BRIQUE = matiere("gd_vieille_brique", "large_red_bricks", (.30, .14, .095), .8, crasse=.8)
-MARBRE = matiere("gd_marbre", "megascans_white_marble", (.66, .64, .59), .7, .35, .45)
+MARBRE = matiere("gd_marbre", "megascans_white_marble", (.48, .465, .43), .7, .35, .6)
 MARBRE_GRIS = matiere("gd_marbre_gris", "megascans_white_marble", (.34, .35, .36), .9, .25)
 PIERRE = matiere("gd_pierre_taillee", "stone_pavers", (.44, .41, .35), .45, crasse=.5)
-GRAVIER = matiere("gd_gravier", "aerial_asphalt_01", (.28, .26, .21), 1.3)
+GRAVIER = matiere("gd_gravier", "aerial_asphalt_01", (.19, .175, .14), 1.3)
 DAMIER = matiere("gd_damier", "checkered_pavement_tiles", (.55, .52, .46), .55, .3)
 CARREAU = matiere("gd_carreau", "floor_tiles_02", (.48, .28, .18), .5, .35)
 DALLE = matiere("gd_dalle", "large_grey_tiles", (.52, .47, .39), .45, .4)

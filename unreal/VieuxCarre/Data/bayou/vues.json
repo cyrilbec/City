@@ -396,12 +396,12 @@
   {
    "nom": "27_rite_tambours",
    "p": [
-    560.0,
-    541.2,
-    1.9
+    561.9,
+    540.0,
+    2.15
    ],
    "cap": 147,
-   "tangage": -3,
+   "tangage": -6,
    "heure": 22.0,
    "champ": 65,
    "duree": 7
@@ -699,6 +699,13 @@
    "cap": 78,
    "heure": 22.0,
    "duree": 4
-  }
+  },
+  {"nom": "80_fete_eau", "p": [464, 166, 2.0], "cap": -96.1, "tangage": 0.4, "heure": 21.3, "champ": 72, "duree": 5},
+  {"nom": "81_bal", "p": [447.5, 139.5, 2.6], "cap": -31.8, "tangage": -4.2, "heure": 19.0, "champ": 78, "duree": 5},
+  {"nom": "82_bal_nuit", "p": [450.5, 129.0, 2.4], "cap": 36.9, "tangage": -4.6, "heure": 21.0, "champ": 80, "duree": 4},
+  {"nom": "83_lanternes", "p": [446, 141, 2.4], "cap": 14.0, "tangage": 7.2, "heure": 21.6, "champ": 85, "duree": 4},
+  {"nom": "84_lanternes_eau", "p": [484, 156, 1.2], "cap": -161.6, "tangage": 4.1, "heure": 22.0, "champ": 75, "duree": 4},
+  {"nom": "85_pecheurs", "p": [466, 170, 1.9], "cap": -57.3, "tangage": -4.1, "heure": 6.6, "champ": 60, "duree": 5},
+  {"nom": "86_pecheurs_large", "p": [455, 150, 2.4], "cap": 25.6, "tangage": -3.3, "heure": 7.0, "champ": 70, "duree": 4}
  ]
-}
+}

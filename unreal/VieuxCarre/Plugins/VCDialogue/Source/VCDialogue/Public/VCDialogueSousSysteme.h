@@ -180,6 +180,23 @@ public:
 	void RecitChoisir(int32 i);
 	UFUNCTION(BlueprintPure, Category = "Dialogue|Récit")
 	FString RecitEtat() const;
+	/** Pour le greffon VCHistoire : souvenirs d'une partie (fichier vide : ceux de la balade) et conversations menées jusqu'au bout. */
+	void RecitFichierSouvenirs(const FString& Fichier);
+	/** Conversations d'une histoire, nommées « <Prefixe><conversation> ». */
+	void RecitCharger(const FString& Fichier, const FString& Prefixe);
+	/** {féminin|masculin} et {nom}. */
+	static FString RecitAccorder(const FString& T);
+	void RecitOublier();
+	bool RecitSouvenir(const FString& X) const;
+	void RecitRetenir(const FString& X);
+	int32 RecitTermines() const;
+	FString RecitDernier() const;
+	/** Essais : la réplique ou le choix en cours. */
+	bool RecitEnChoix(int32& Nombre, int32& Selection) const;
+	/** La caméra et les gestes passent au personnage du groupe qui parle (étiquette vc_qui). */
+	void DonnerParole(const FString& Qui);
+	/** La bouche de celui qui parle suit le son (volume 30 fois par seconde). */
+	void DonnerLevres(const FString& Qui, const TArray<float>& Env);
 	/** Pour VCRecit et sa fenêtre. */
 	FVCRecit* GetRecit() const { return Recit.Get(); }
 	void JouerReplique(bool bCamille, const FString& Texte, const FString& Emotion, const FString& Geste);

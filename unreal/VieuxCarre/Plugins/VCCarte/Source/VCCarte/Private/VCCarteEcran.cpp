@@ -291,6 +291,24 @@ int32 SVCCarte::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&
 		P.Image(K + 5, VCImages::Picto(TEXT("i_repere")), Ecran(*C, Rp), 40, 40);
 		if (bJ) { P.Ecrire(K + 6, Metres(FVector2D::Distance(Jp, Rp)), Ecran(*C, Rp) + FVector2D(0, 30), 16.f, ROUGE, PAPIER); }
 	}
+	// histoires à découvrir
+	for (const FVector2D& Mq : X->MarqueursDe(N))
+	{
+		const FVector2D F = Ecran(*C, Mq);
+		P.Trait(K + 6, { F + FVector2D(0, -9), F + FVector2D(9, 0), F + FVector2D(0, 9), F + FVector2D(-9, 0), F + FVector2D(0, -9) }, ROUGE, 4.f);
+	}
+	// objectif de l'histoire : losange doré et son nom
+	FVector2D Ob;
+	FString NomOb;
+	if (X->ObjectifSur(N, Ob, NomOb))
+	{
+		const FVector2D F = Ecran(*C, Ob);
+		for (const float D : { 17.f, 11.f, 5.f })
+		{
+			P.Trait(K + 6, { F + FVector2D(0, -D), F + FVector2D(D, 0), F + FVector2D(0, D), F + FVector2D(-D, 0), F + FVector2D(0, -D) }, D > 14.f ? ENCRE : FLinearColor(0.75f, 0.36f, 0.02f), D > 14.f ? 3.f : 6.f);
+		}
+		P.Ecrire(K + 9, NomOb, F + FVector2D(0, 34), 19.f, ROUGE, PAPIER, true);
+	}
 	// le joueur : cône du regard et flèche du corps
 	if (bJ)
 	{
@@ -540,6 +558,15 @@ int32 SVCBoussole::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRe
 			const float a = FMath::Clamp(Angle(R), -Champ * 0.92f, Champ * 0.92f), x = Mx + a / Champ * Demi;
 			P.Image(Couche + 6, VCImages::Picto(TEXT("i_repere")), FVector2D(x, Y - 30), 26, 26, AB);
 			P.Ecrire(Couche + 7, Metres(FVector2D::Distance(J, R)), FVector2D(x + 42, Y - 30), 16.f, FLinearColor(1.f, 0.62f, 0.4f, AB), Ombre.CopyWithNewOpacity(AB * 0.8f));
+		}
+		FVector2D Ob;
+		FString NomOb;
+		if (X->ObjectifSur(X->CarteCourante(), Ob, NomOb))
+		{
+			const float a = FMath::Clamp(Angle(Ob), -Champ * 0.92f, Champ * 0.92f), x = Mx + a / Champ * Demi, D = 10.f;
+			const FLinearColor Dore(1.f, 0.72f, 0.18f, AB);
+			const FVector2D F(x, Y - 4);
+			P.Trait(Couche + 8, { F + FVector2D(0, -D), F + FVector2D(D, 0), F + FVector2D(0, D), F + FVector2D(-D, 0), F + FVector2D(0, -D) }, Dore, 3.5f);
 		}
 	}
 	if (AN > 0.01f)

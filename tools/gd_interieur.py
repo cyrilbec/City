@@ -453,6 +453,16 @@ def _grande(C):
     T.monde(B, (min(xo, xg), ty0, Z1 - .02), (max(xo, xg), y1, Z1 + .004), T.PARQUET)
     T.monde(B, (xs0, sy1, Z1 - .02), (xs1, y1, Z1 + .004), T.PARQUET)
     T.mur(B, 0, y1 - .04, .04, ha + .08, hb - .08, Z1, zc2, T.MUR_HALL, m["arriere"])
+    # au fond du hall, un voile tiré devant la fenêtre, à chaque étage : vue de l'intérieur, la vitre nue faisait un trou noir
+    for x, w, zb, zt in m["arriere"]:
+        if ha < x < hb:
+            voile = T.uni("gd_int_voile", (.72, .69, .60), .9) if "gd_int_voile" not in T.NOMS else T.NOMS.index("gd_int_voile")
+            n = 14
+            for i in range(n):
+                u0, u1 = x - w / 2 - .04 + (w + .08) * i / n, x - w / 2 - .04 + (w + .08) * (i + 1) / n
+                d0, d1 = (y1 - .075 - .025 * (i % 2)), (y1 - .075 - .025 * ((i + 1) % 2))
+                B.faces([(u0, d0, zb - .02), (u1, d1, zb - .02), (u1, d1, zt + .02), (u0, d0, zt + .02)], [(0, 1, 2, 3)], [((0, 0), (.1, 0), (.1, 2), (0, 2))], voile)
+            B.poutre((x - w / 2 - .12, y1 - .09, zt + .07), (x + w / 2 + .12, y1 - .09, zt + .07), .025, .025, T.LAITON if hasattr(T, "LAITON") else voile)
     C.piece(grand[0], grand[1], y0, ym - .08, Z1, zc2, T.MUR_CHAMBRE)
     C.piece(grand[0], grand[1], ym + .08, y1, Z1, zc2, T.MUR_SALON)
     C.piece(mince[0], mince[1], y0, y1, Z1, zc2, T.MUR_BUREAU)

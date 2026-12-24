@@ -195,3 +195,18 @@ Nouveaux : fonds `bayou_aube_0` et `bayou_eau_0`, pas sur herbe et sur bois, cou
 - `tools/bayou_degage.py` (appelé par `bayou_plan.py` et l'étape `donnees`) retire troncs et plantes pris dans les constructions et en sort les bêtes, d'après `tools/bayou_emprises.npz` (à refaire après un changement de construction : `verif_collisions_bayou.py -- --emprises`).
 - Contrôle : `blender -b --factory-startup --python-exit-code 1 -P tools/verif_collisions_bayou.py` (code 1 s'il reste un cas).
 - Troncs et arbres à terre : capsules du greffon (`UVCBayouSousSysteme::PoserPieds`). Meubles (`village_decor0..2`) : collision complexe, sauf les matières de `SANS_COLLISION` (`unreal/scripts/bayou.py`).
+- Branches basses des chênes : disques lus dans `Data/bayou/branches.json` (refaire avec `blender -b --factory-startup -P tools/bayou_branches.py` si les maillages `chene*` changent) ; seules celles entre genoux et front reçoivent une capsule. Les arbres d'`ajouts.json` n'en ont pas.
+
+## Scènes animées (24/12)
+
+`VCScenesBayou.cpp` (sous-système à part) ; outils communs : `VCReglages/.../VCMagie.h`. Rien ne tourne quand une scène est cachée ; aucune ne se joue sous la pluie.
+
+| Scène | Heures | Où (plan) |
+|---|---|---|
+| Fais-do-do : piste de planches, guirlandes, quatre musiciens, six couples, badauds, two-step cadien | 18 h 24 à 0 h 30 | village, (468, 133) |
+| Nuit des lanternes : 90 lanternes célestes (cycle de 75 s), 110 lotus flottants, dix personnes sur la rive | 19 h 36 à 0 h 30 | rive du village, x 450 à 486 |
+| Pêcheurs : trois pirogues, quatre pêcheurs assis, cannes, lampes | 5 h 12 à 9 h | (447, 160), (474, 157), (489, 163) |
+
+Aussi : dans la clairière, les lucioles clignotent par vagues ; les oiseaux en vol ont des vecteurs de vitesse par copie (plus de traits pâles) ; les lunettes de soleil cuites dans certaines variantes sont ôtées à la cérémonie, à l'enterrement et dans les scènes.
+
+Objets : `tools/magie_mesh.py` (Blender) puis `unreal/scripts/magie.py` (matières `M_Lueur`, `M_Peint`, maillages et son dans `/Game/Magie`) ; son : `tools/magie_sons.py`. Essais : vues `80_*` à `86_*` de `Data/bayou/vues.json`.

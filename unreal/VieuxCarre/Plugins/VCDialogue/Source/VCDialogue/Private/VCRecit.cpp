@@ -1,7 +1,9 @@
 #include "VCRecit.h"
+#include "VCLevres.h"
 
 #include "Components/AudioComponent.h"
 #include "Dom/JsonObject.h"
+#include "HAL/FileManager.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
@@ -14,6 +16,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "Sound/SoundBase.h"
+#include "Sound/SoundWaveProcedural.h"
 #include "VCDialogueSousSysteme.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCRecit, Log, All);
@@ -41,7 +44,6 @@ namespace
 		O->TryGetStringArrayField(Cle, L);
 		return L;
 	}
-	FString Fichier() { return FPaths::ProjectSavedDir() / TEXT("Recit/souvenirs.json"); }
 	/** Héros masculin choisi dans les réglages (greffon VCReglages). */
 	bool HerosHomme()
 	{
@@ -56,18 +58,77 @@ bool FVCRecit::Lire()
 {
 	if (bLu) { return Conversations.Num() > 0; }
 	bLu = true;
+	const FString Dossier = FPaths::ProjectDir() / TEXT("Data/recit");
+	TArray<FString> Fichiers;
+	IFileManager::Get().FindFiles(Fichiers, *(Dossier / TEXT("*.json")), true, false);
+	Fichiers.Sort();
+	for (const FString& Nom_ : Fichiers) { LireFichier(Dossier / Nom_); }
+	LireSouvenirs();
+	UE_LOG(LogVCRecit, Log, TEXT("%d conversations écrites, %d souvenirs"), Conversations.Num(), Souvenirs.Num());
+	return Conversations.Num() > 0;
+}
+
+void FVCRecit::Charger(const FString& Fichier_, const FString& Prefixe)
+{
+	Lire();
+	DossiersVoix.Add(Prefixe, FPaths::GetPath(Fichier_) / TEXT("voix"));
+	LireFichier(Fichier_, Prefixe);
+}
+
+FString FVCRecit::Accorder(const FString& T)
+{
+	const bool bHomme = HerosHomme();
+	FString R = T.Replace(TEXT("{nom}"), bHomme ? TEXT("Rémy") : TEXT("Camille"));
+	int32 Debut = 0;
+	while ((Debut = R.Find(TEXT("{"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Debut)) != INDEX_NONE)
+	{
+		const int32 Fin = R.Find(TEXT("}"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Debut);
+		if (Fin == INDEX_NONE) { break; }
+		FString Dedans = R.Mid(Debut + 1, Fin - Debut - 1), F, H;
+		if (!Dedans.Split(TEXT("|"), &F, &H)) { ++Debut; continue; }
+		R = R.Left(Debut) + (bHomme ? H : F) + R.Mid(Fin + 1);
+	}
+	return R;
+}
+
+float FVCRecit::JouerWav(const FString& Fichier_)
+{
+	TArray<uint8> B;
+	if (!FPaths::FileExists(Fichier_) || !FFileHelper::LoadFileToArray(B, *Fichier_) || B.Num() < 44) { return 0.f; }
+	int32 I = 12, Frequence = 0, Canaux = 1, DebutPcm = 0, Long = 0;
+	while (I + 8 <= B.Num())
+	{
+		const uint32 Id = *reinterpret_cast<const uint32*>(&B[I]), N_ = *reinterpret_cast<const uint32*>(&B[I + 4]);
+		if (Id == 0x20746d66u) { Canaux = *reinterpret_cast<const uint16*>(&B[I + 10]); Frequence = *reinterpret_cast<const int32*>(&B[I + 12]); }
+		if (Id == 0x61746164u) { DebutPcm = I + 8; Long = FMath::Min<int32>(N_, B.Num() - I - 8); break; }
+		I += 8 + N_ + (N_ & 1);
+	}
+	UGameInstance* GI = S->GetGameInstance();
+	if (!Frequence || !Long || !GI) { return 0.f; }
+	USoundWaveProcedural* O = NewObject<USoundWaveProcedural>(GI, NAME_None, RF_Transient);
+	O->SetSampleRate(Frequence);
+	O->NumChannels = Canaux;
+	const float Duree = float(Long) / (2 * Canaux * Frequence);
+	O->Duration = Duree;
+	O->QueueAudio(B.GetData() + DebutPcm, Long);
+	Levres = FVCLevres::Enveloppe(B.GetData() + DebutPcm, Long, Frequence, Canaux);
+	if (UAudioComponent* A = UGameplayStatics::SpawnSound2D(GI->GetWorld(), O)) { Voix = A; A->StopDelayed(Duree + 0.2f); }
+	return Duree;
+}
+
+void FVCRecit::LireFichier(const FString& F, const FString& Prefixe)
+{
 	FString Txt;
 	TSharedPtr<FJsonObject> O;
-	const FString F = FPaths::ProjectDir() / TEXT("Data/recit/chapitre1.json");
 	if (!FFileHelper::LoadFileToString(Txt, *F) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Txt), O) || !O.IsValid())
 	{
 		UE_LOG(LogVCRecit, Error, TEXT("dialogues illisibles : %s"), *F);
-		return false;
+		return;
 	}
 	const TSharedPtr<FJsonObject>* P;
 	if (O->TryGetObjectField(TEXT("noms"), P))
 	{
-		for (const auto& K : (*P)->Values) { Noms.Add(FString(K.Key), K.Value->AsString()); }
+		for (const auto& K : (*P)->Values) { Noms.Add(Prefixe + FString(K.Key), K.Value->AsString()); }
 	}
 	FString NomH;
 	if (O->TryGetStringField(TEXT("nom_h"), NomH)) { Noms.Add(TEXT("heros_h"), NomH); }
@@ -84,12 +145,12 @@ bool FVCRecit::Lire()
 			G.Revu = Liste(R, TEXT("revu"));
 		}
 	}
-	if (O->TryGetObjectField(TEXT("conversations"), P))
+	if (O->TryGetObjectField(Prefixe.IsEmpty() ? TEXT("conversations") : TEXT("dialogues"), P))
 	{
 		for (const auto& K : (*P)->Values)
 		{
 			const TSharedPtr<FJsonObject> C = K.Value->AsObject();
-			FVCConversation& X = Conversations.Add(FString(K.Key));
+			FVCConversation& X = Conversations.Add(Prefixe + FString(K.Key));
 			C->TryGetStringField(TEXT("debut"), X.Debut);
 			for (const auto& Kn : C->GetObjectField(TEXT("noeuds"))->Values)
 			{
@@ -110,6 +171,7 @@ bool FVCRecit::Lire()
 						R->TryGetStringField(TEXT("texte_h"), L.TexteH);
 						R->TryGetStringField(TEXT("emotion"), L.Emotion);
 						R->TryGetStringField(TEXT("geste"), L.Geste);
+						if (L.Id.IsEmpty()) { L.Id = FString::Printf(TEXT("%s_%s_%d"), *FString(K.Key), *FString(Kn.Key), Y.Lignes.Num()); }
 					}
 				}
 				if (D->TryGetArrayField(TEXT("choix"), A))
@@ -131,13 +193,36 @@ bool FVCRecit::Lire()
 			}
 		}
 	}
+}
+
+FString FVCRecit::Fichier() const
+{
+	return FichierChoisi.IsEmpty() ? FPaths::ProjectSavedDir() / TEXT("Recit/souvenirs.json") : FichierChoisi;
+}
+
+void FVCRecit::LireSouvenirs()
+{
+	Souvenirs.Reset();
+	FString Txt;
 	TArray<TSharedPtr<FJsonValue>> M;
 	if (FFileHelper::LoadFileToString(Txt, *Fichier()) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Txt), M))
 	{
 		for (const auto& V : M) { Souvenirs.Add(V->AsString()); }
 	}
-	UE_LOG(LogVCRecit, Log, TEXT("%d conversations écrites, %d souvenirs"), Conversations.Num(), Souvenirs.Num());
-	return Conversations.Num() > 0;
+}
+
+void FVCRecit::FichierSouvenirs(const FString& F)
+{
+	Lire();
+	FichierChoisi = F;
+	LireSouvenirs();
+}
+
+void FVCRecit::Oublier()
+{
+	Lire();
+	Souvenirs.Reset();
+	IFileManager::Get().Delete(*Fichier(), false, false, true);
 }
 
 void FVCRecit::Retenir(const FString& X)
@@ -157,6 +242,7 @@ FString FVCRecit::Pour(const AActor* A)
 	if (!A || !Lire()) { return FString(); }
 	const FString Ecrite = Etiq(A, TEXT("vc_recit"));
 	if (Conversations.Contains(Ecrite)) { return Ecrite; }
+	if (A->ActorHasTag(TEXT("vc_histoire"))) { return FString(); }      // personnage d'histoire : il n'a que sa conversation
 	const FString Perso = Etiq(A, TEXT("vc_personnage")), Graine = Etiq(A, TEXT("vc_graine"));
 	const bool bRevu = Souvenirs.Contains(TEXT("vu:") + Graine);
 	for (const FRegle& R : Rue)
@@ -180,8 +266,8 @@ void FVCRecit::Commencer(const FString& Id, const AActor* A)
 	Noms.Add(TEXT("camille"), bHomme && !NomHomme.IsEmpty() ? NomHomme : FString(TEXT("Camille")));
 	for (auto& K : Conversations.FindChecked(Id).Noeuds)
 	{
-		for (FVCReplique& L : K.Value.Lignes) { L.Texte = bHomme && !L.TexteH.IsEmpty() ? L.TexteH : L.TexteF; }
-		for (FVCChoix& Q : K.Value.Choix) { Q.Texte = bHomme && !Q.TexteH.IsEmpty() ? Q.TexteH : Q.TexteF; }
+		for (FVCReplique& L : K.Value.Lignes) { L.Texte = Accorder(bHomme && !L.TexteH.IsEmpty() ? L.TexteH : L.TexteF); }
+		for (FVCChoix& Q : K.Value.Choix) { Q.Texte = Accorder(bHomme && !Q.TexteH.IsEmpty() ? Q.TexteH : Q.TexteF); }
 	}
 	IdConv = Id;
 	NomPassant = Etiq(A, TEXT("vc_sexe")) == TEXT("F") ? TEXT("Une passante") : TEXT("Un passant");
@@ -233,7 +319,11 @@ void FVCRecit::Jouer(int32 k)
 	Taire();
 	iLigne = k;
 	const FVCReplique& R = N->Lignes[k];
-	const FString* Nm = Noms.Find(R.Qui);
+	const bool bJoueur = R.Qui == TEXT("camille") || R.Qui == TEXT("joueur");
+	int32 Deux = INDEX_NONE;
+	const FString Prefixe = IdConv.FindChar(TEXT(':'), Deux) ? IdConv.Left(Deux + 1) : FString();
+	const FString* Nm = bJoueur ? Noms.Find(TEXT("camille")) : Noms.Find(Prefixe + R.Qui);
+	if (!Nm) { Nm = Noms.Find(R.Qui); }
 	NomQui = Nm && !Nm->IsEmpty() ? *Nm : NomPassant;
 	TexteLigne = R.Texte;
 	Ligne = R.Id;
@@ -241,7 +331,16 @@ void FVCRecit::Jouer(int32 k)
 	Fin = FMath::Clamp(0.9f + R.Texte.Len() / 14.f, 1.4f, 14.f);       // sans voix : le temps de lire
 	if (R.Texte == TEXT("…")) { Fin = 3.2f; }                           // un silence joué
 	const FString Asset = TEXT("/Game/Recit/Voix/") + R.Id;
-	if (FPackageName::DoesPackageExist(Asset))
+	const FString* DossierVoix = DossiersVoix.Find(Prefixe);
+	float DureeVoix = 0.f;
+	Levres.Reset();
+	if (DossierVoix)
+	{
+		if (HerosHomme()) { DureeVoix = JouerWav(*DossierVoix / (R.Id + TEXT("_h.wav"))); }   // prise au masculin, si elle existe
+		if (DureeVoix <= 0.f) { DureeVoix = JouerWav(*DossierVoix / (R.Id + TEXT(".wav"))); }
+	}
+	if (DureeVoix > 0.f) { Fin = FMath::Max(DureeVoix, 0.8f); }
+	else if (Prefixe.IsEmpty() && FPackageName::DoesPackageExist(Asset))
 	{
 		if (USoundBase* Son = LoadObject<USoundBase>(nullptr, *(Asset + TEXT(".") + R.Id)))
 		{
@@ -250,7 +349,9 @@ void FVCRecit::Jouer(int32 k)
 			Fin = FMath::Max(Son->GetDuration(), 0.8f);
 		}
 	}
-	S->JouerReplique(R.Qui == TEXT("camille"), R.Texte, R.Emotion, R.Geste);
+	S->DonnerParole(R.Qui);
+	if (!bJoueur && Levres.Num()) { S->DonnerLevres(R.Qui, Levres); }
+	S->JouerReplique(bJoueur, R.Texte, R.Emotion, R.Geste);
 }
 
 void FVCRecit::FinDuNoeud()
@@ -279,6 +380,8 @@ void FVCRecit::FinDuNoeud()
 	}
 	else
 	{
+		++NbTermines;
+		Termine = IdConv;
 		S->Fermer();
 	}
 }

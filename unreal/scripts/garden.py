@@ -5,6 +5,7 @@
 
 Les matières et maillages gd_* passent par bayou.py (VC_BAYOU=materiaux,maillages VC_BAYOU_MAILLES=gd_...), voir docs/GARDEN.md."""
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -45,6 +46,19 @@ def donnees():
         Q["boites"] += K["boites"]
     for l in Q["lieux"]:
         l.pop("cap_rad", None)
+    # herbe en touffes sur les pelouses (points relevés par gd_export.py, recopiés avec chaque copie du jardin)
+    f = UE / "gazon_garden.json"
+    if f.exists():
+        herbe = [[], [], []]
+        for nom, pts in json.load(open(f, encoding="utf-8")).items():
+            if nom == "gd_rue":                            # le terre-plein seulement, entre les deux chaussées
+                pts = [q for q in pts if -19.5 < q[1] < -6.2 and abs(q[0]) < 62]
+            for x, y, z, a, *reste in Q["copies"].get(nom, [[0, 0, 0, 0]] if nom == "gd_rue" else []):
+                c, s = math.cos(a), math.sin(a)
+                for k, (px, py, pz, pa, e) in enumerate(pts):
+                    herbe[k % 3].append([round(x + c * px - s * py, 2), round(y + s * px + c * py, 2), round(z + pz - .01, 3), round(a + pa, 2), e])
+        for k in range(3):
+            Q["copies"][f"gazon{k}"] = herbe[k]
     DATA.mkdir(parents=True, exist_ok=True)
     json.dump(Q, open(DATA / "garden.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("[garden] données :", sum(map(len, Q["copies"].values())), "copies,", len(Q["boites"]), "boîtes,", len(Q["lampes"]), "lampes")

@@ -1,0 +1,26 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Histoires",
+	"Description": "Petites histoires à étapes décrites par des données (Data/histoires/<id>/histoire.json) : objectifs enfichables, cinéma, carnet, sauvegarde. Voir docs/HISTOIRES.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "VCHistoires", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	],
+	"Plugins": [
+		{ "Name": "VCReglages", "Enabled": true },
+		{ "Name": "VCDialogue", "Enabled": true },
+		{ "Name": "VCInteractions", "Enabled": true },
+		{ "Name": "VCAnimaux", "Enabled": true },
+		{ "Name": "VCCarte", "Enabled": true },
+		{ "Name": "VCBayou", "Enabled": true },
+		{ "Name": "VCGarden", "Enabled": true },
+		{ "Name": "VCMenu", "Enabled": true },
+		{ "Name": "VCMeteo", "Enabled": true }
+	]
+}

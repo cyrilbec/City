@@ -510,6 +510,7 @@ def bayou():
         lieu(L, ident, q["nom"], q["texte"], q["x"], q["y"], ic, **k)
     lieu(L, "tombes", "Le cimetière de la chapelle", "Quelques tombes à plaque d'ardoise, que l'eau approche.", 270, 341, "cimetiere", r=9, zmin=1.3)
     lieu(L, "ponton", "Le ponton à la barque", "La barque attend ici.", 470, 150, "barque", zmin=1.3)
+    lieu(L, "faisdodo", "Le fais-do-do", "Le soir, on danse sur les planches au son du two-step.", 457, 134, "musique", zmin=1.3)
     zones = [dict(nom=l["nom"], x=l["x"], y=l["y"], r=l["r"], **(dict(secret=l["id"]) if l.get("secret") else {})) for l in L if l.get("r")]
     zones.sort(key=lambda z: z["r"])
     zones += [dict(nom="Le village et le bayou Saint-Jean", rect=[0, 0, 1000, 200], large=True), dict(nom="Le marais des cyprès", rect=[0, 200, 1000, 800], large=True)]
@@ -654,6 +655,7 @@ def garden():
     for i, x in enumerate(G["tram"]["arrets"]):
         lieu(L, f"tram{i}", "Arrêt du tramway", "F pour monter quand il est à l'arrêt.", x, -8.1, "tramway", petit=True, repere=i in (1, 2))
         zones.append(dict(nom="Arrêt du tramway", x=x, y=-6.0, r=4.5))
+    lieu(L, "bal", "Le bal sous les chênes", "Lampions et orchestre, de 18 h 18 à 23 h 30.", 0, -3.2, "musique", zmin=1.3)
     zones += [dict(nom="Avenue des Chênes", rect=[-120, -24.7, 120, 0], large=True), dict(nom="Rue des Tourterelles", rect=[-112, 30, 112, 42], large=True),
               dict(nom="Rue Prytanée", rect=[-112, -64, 112, -52], large=True), dict(nom="Rue du Magnolia", rect=[-58, -64, -46, 42], large=True),
               dict(nom="Rue des Camélias", rect=[46, -64, 58, 42], large=True)]

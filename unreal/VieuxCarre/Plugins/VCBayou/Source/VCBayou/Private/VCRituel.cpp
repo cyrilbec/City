@@ -2,6 +2,7 @@
 #include "VCRituel.h"
 #include "GameFramework/Actor.h"
 #include "VCBayou.h"
+#include "VCMagie.h"
 
 #include "Animation/AnimSequence.h"
 #include "Animation/Skeleton.h"
@@ -340,6 +341,7 @@ void UVCRituelSousSysteme::Personnes()
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->SetupAttachment(Porteur->GetRootComponent());
 		C->SetRelativeScale3D(FVector(O->GetNumberField(TEXT("echelle"))));
+		VCMagie::SansLunettes(C);
 		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
 		C->RegisterComponent();
 		C->SetAnimationMode(EAnimationMode::AnimationSingleNode);

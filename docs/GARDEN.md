@@ -60,3 +60,16 @@ Autres essais : `-VCGardenRemy` (Rémy le temps de l'essai) ; sur la ville, `-VC
 Une vue peut suivre ce qui bouge : `action` = `suitV<n>` (véhicule n : 0 calèche, 1 vélo) ou `suitC` (premier promeneur de chien), `p` = place de la caméra dans le repère suivi.
 
 Les os des squelettes Rocketbox s'écrivent « Bip01 Pelvis », « Bip01-Pelvis » ou « Bip01_Pelvis » selon l'import : passer par `OsDe` (sinon le cycliste reste debout sur la selle et la laisse tombe aux pieds).
+
+## Scènes animées (24/12)
+
+`VCScenesGarden.cpp` ; outils : `VCReglages/.../VCMagie.h` ; objets : `tools/magie_mesh.py` et `unreal/scripts/magie.py` (voir docs/BAYOU.md). Aucune ne se joue sous la pluie. Essais : vues `80_*` à `86_*`.
+
+| Scène | Heures | Détail |
+|---|---|---|
+| Second line | 14 h 30 à 18 h 18 | meneur, fanfare de sept sur `fanfare_*`, ombrelles et danseurs ; aller et retour sur la chaussée nord (y = -4,85, x de -48 à 48). Jambes : clip de marche ; buste : clip de jeu ou de danse (pose finale) |
+| Bal sous les chênes | 18 h 18 à 23 h 30 | lampions tendus des grilles aux troncs, x de -9 à 9, orchestre à l'est, sept couples ; les promeneurs qui traverseraient sont cachés |
+
+La calèche se retire pendant les deux.
+
+Pelouses : `gd_export.py` relève des points sur `gd_pelouse` (`gazon_garden.json`), `garden.py` en fait des touffes (`gazon0..2`, sans ombre, visibles jusqu'à 32 m). Écureuils : le modèle sculpté du bayou (`SM_ecureuil`). Fenêtre du fond des halls : voile tiré. Cimetière : chaux, marbre et gravier moins clairs.

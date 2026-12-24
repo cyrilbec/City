@@ -428,6 +428,13 @@
    "champ": 45,
    "action": "suitO0",
    "duree": 5
-  }
+  },
+  {"nom": "80_secondline", "p": [9, -3.0, 1.75], "cap": -172.6, "tangage": -1.5, "heure": 16.5, "champ": 70, "duree": 5},
+  {"nom": "81_secondline_face", "p": [2, -4.6, 1.7], "cap": -178.6, "tangage": -1.4, "heure": 17.0, "champ": 65, "duree": 3},
+  {"nom": "82_secondline_haut", "p": [4, -0.6, 5.0], "cap": -159.7, "tangage": -16.9, "heure": 15.5, "champ": 75, "duree": 3},
+  {"nom": "83_bal", "p": [-12.5, -2.2, 2.3], "cap": -5.5, "tangage": -2.8, "heure": 19.6, "champ": 75, "duree": 5},
+  {"nom": "84_bal_pres", "p": [-5.5, -0.9, 1.7], "cap": -33.9, "tangage": -4.3, "heure": 21.0, "champ": 75, "duree": 4},
+  {"nom": "85_bal_orchestre", "p": [2.5, -4.0, 1.8], "cap": 13.8, "tangage": -3.9, "heure": 21.5, "champ": 70, "duree": 4},
+  {"nom": "86_bal_haut", "p": [-13, -1.2, 4.3], "cap": -9.9, "tangage": -10.8, "heure": 22.0, "champ": 70, "duree": 4}
  ]
-}
+}

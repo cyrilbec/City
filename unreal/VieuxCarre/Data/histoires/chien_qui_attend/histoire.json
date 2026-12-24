@@ -1,0 +1,2755 @@
+{
+ "titre": "Le chien qui attend",
+ "ordre": 1,
+ "resume": "Une chienne attend place Jackson un trompettiste disparu depuis trois soirs. La veille, on a repêché un usurier dans le fleuve.",
+ "niveau": "ville",
+ "duree": "10 à 12 minutes",
+ "genres": [
+  "roman noir",
+  "poursuite",
+  "filature"
+ ],
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   -350,
+   21300,
+   20
+  ],
+  "cap": 115
+ },
+ "decouverte": {
+  "a": [
+   -800,
+   22620,
+   20
+  ],
+  "rayon": 650,
+  "invite": "F  Une chienne attend là, toute seule",
+  "presents": {
+   "pistache": {
+    "a": [
+     -800,
+     22620,
+     20
+    ],
+    "cap": -75,
+    "anim": "assis"
+   },
+   "zephyrin": {
+    "a": [
+     -1060,
+     22560,
+     20
+    ],
+    "cap": -55,
+    "anim": "idle_neutral_02"
+   }
+  }
+ },
+ "compagnon": {
+  "genre": "bete",
+  "espece": "labrador",
+  "robe": "chocolat",
+  "nom": "Gumbo"
+ },
+ "masquer_rencontres": [
+  "chien",
+  "danse"
+ ],
+ "noms": {
+  "zephyrin": "Zéphyrin",
+  "trosclair": "M. Gaston Trosclair",
+  "gaston": "Dédé",
+  "anatole": "Anatole",
+  "marie_louise": "Marie-Louise",
+  "narrateur": ""
+ },
+ "acteurs": {
+  "pistache": {
+   "genre": "bete",
+   "espece": "shiba",
+   "robe": "roux",
+   "nom": "Pistache"
+  },
+  "zephyrin": {
+   "genre": "personne",
+   "corps": "Male_Adult_08",
+   "sexe": "M",
+   "nom": "Zéphyrin",
+   "voix": "Vieux musicien créole : grave, chaude, un peu râpeuse ; traîne sur la fin des phrases, rit dans sa gorge. Dit « {ma petite|mon petit} » et « écoute-moi ça ».",
+   "voix_en": "A seventy year old Creole street musician from New Orleans, speaking French with a warm Louisiana Creole lilt. Deep, warm, slightly raspy voice, drawls the ends of sentences, male voice, low pitched. Strong character acting, never a caricature.",
+   "graine": 101
+  },
+  "trosclair": {
+   "genre": "personne",
+   "corps": "Male_Adult_14",
+   "sexe": "M",
+   "nom": "M. Trosclair",
+   "voix": "Prêteur sur gages âgé : lente, nasale, très articulée, légèrement chevrotante ; appuie sur les chiffres. Dit « voyez-vous ».",
+   "voix_en": "An old Cajun man of sixty, male voice, LOW pitched, deep chest register, masculine. Pawnbroker speaking French with a thick Louisiana bayou accent. Rough gravelly smoker's voice, sly, slow drawl. Strong character acting.",
+   "graine": 45
+  },
+  "gaston": {
+   "genre": "personne",
+   "corps": "Delivery_Male_01",
+   "sexe": "M",
+   "nom": "Dédé Guidry",
+   "taille": 0.95,
+   "voix": "Garçon de courses cadien : claire, rapide, qui grimpe dans l'aigu quand il se défend ; « sur la tête de ma tante », « mais là ».",
+   "voix_en": "A nineteen year old errand boy from the Louisiana bayou country, speaking French with a quick Cajun accent. Young male voice, low pitched chest voice, hurried and nervous, never shrill. Lively film acting.",
+   "graine": 103
+  },
+  "anatole": {
+   "genre": "personne",
+   "corps": "Male_Adult_17",
+   "sexe": "M",
+   "nom": "Anatole Rousselle",
+   "voix": "Trompettiste créole : douce, voilée, basse ; phrases courtes, longs silences, ne monte jamais. « Asteur » pour « maintenant ».",
+   "voix_en": "A sixty-six year old man from New Orleans, speaking French with a light Louisiana accent. Deep, gentle, tired voice.",
+   "graine": 23
+  },
+  "marie_louise": {
+   "genre": "personne",
+   "corps": "Female_Adult_08",
+   "sexe": "F",
+   "nom": "Marie-Louise",
+   "voix": "Jeune femme vive, directe, voix claire ; se raidit puis se brise.",
+   "voix_en": "A twenty-eight year old woman from New Orleans, speaking French with a slight Louisiana accent. Clear, direct, lively voice that hardens and then breaks. Film acting.",
+   "graine": 105
+  },
+  "trompette_vitrine": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      50,
+      140,
+      86
+     ],
+     "p": [
+      0,
+      0,
+      43
+     ],
+     "couleur": [
+      0.055,
+      0.028,
+      0.012
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      56,
+      148,
+      6
+     ],
+     "p": [
+      0,
+      0,
+      89
+     ],
+     "couleur": [
+      0.09,
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      46,
+      132,
+      2
+     ],
+     "p": [
+      0,
+      0,
+      93
+     ],
+     "couleur": [
+      0.012,
+      0.075,
+      0.045
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      4,
+      148,
+      96
+     ],
+     "p": [
+      -27,
+      0,
+      140
+     ],
+     "couleur": [
+      0.055,
+      0.028,
+      0.012
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2,
+      136,
+      84
+     ],
+     "p": [
+      -24,
+      0,
+      140
+     ],
+     "couleur": [
+      0.012,
+      0.06,
+      0.04
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      100
+     ],
+     "p": [
+      24,
+      -72,
+      140
+     ],
+     "couleur": [
+      0.3,
+      0.2,
+      0.06
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      100
+     ],
+     "p": [
+      24,
+      72,
+      140
+     ],
+     "couleur": [
+      0.3,
+      0.2,
+      0.06
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      58,
+      152,
+      6
+     ],
+     "p": [
+      0,
+      0,
+      193
+     ],
+     "couleur": [
+      0.09,
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "mesh": "/Game/Passants/Accessoires/SM_trompette",
+     "pose": "a_plat",
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "p": [
+      6,
+      0,
+      101
+     ],
+     "echelle": 1.15
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      1,
+      16,
+      9
+     ],
+     "p": [
+      22,
+      48,
+      99
+     ],
+     "couleur": [
+      0.6,
+      0.55,
+      0.4
+     ]
+    },
+    {
+     "texte": "n° 47",
+     "corps_lettres": 6,
+     "p": [
+      23,
+      48,
+      99
+     ],
+     "couleur": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      8,
+      0,
+      172
+     ],
+     "candelas": 5,
+     "rayon": 260
+    }
+   ]
+  },
+  "enseigne": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      6,
+      240,
+      62
+     ],
+     "p": [
+      -44,
+      0,
+      265
+     ],
+     "couleur": [
+      0.01,
+      0.025,
+      0.018
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      7,
+      248,
+      4
+     ],
+     "p": [
+      -44,
+      0,
+      298
+     ],
+     "couleur": [
+      0.3,
+      0.2,
+      0.06
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      7,
+      248,
+      4
+     ],
+     "p": [
+      -44,
+      0,
+      232
+     ],
+     "couleur": [
+      0.3,
+      0.2,
+      0.06
+     ]
+    },
+    {
+     "texte": "TROSCLAIR",
+     "corps_lettres": 30,
+     "p": [
+      -40,
+      0,
+      275
+     ],
+     "couleur": [
+      1.0,
+      0.72,
+      0.3
+     ]
+    },
+    {
+     "texte": "PRÊTS SUR GAGES",
+     "corps_lettres": 14,
+     "p": [
+      -40,
+      0,
+      247
+     ],
+     "couleur": [
+      0.85,
+      0.8,
+      0.65
+     ]
+    }
+   ]
+  },
+  "trompette_main": {
+   "genre": "decor",
+   "mesh": "/Game/Passants/Accessoires/SM_trompette"
+  }
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "titre": "Le chien qui attend",
+   "sous_titre": "Une histoire du Vieux Carré",
+   "duree_titre": 5.5,
+   "joueur": [
+    -600,
+    21450,
+    20
+   ],
+   "cap": 110,
+   "presents": {
+    "pistache": {
+     "a": [
+      -800,
+      22620,
+      20
+     ],
+     "cap": -75,
+     "anim": "assis"
+    },
+    "zephyrin": {
+     "a": [
+      -1060,
+      22560,
+      20
+     ],
+     "cap": -55,
+     "anim": "idle_neutral_02"
+    },
+    "trompette_vitrine": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    },
+    "enseigne": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      900,
+      25600,
+      1500
+     ],
+     "vers": [
+      350,
+      24400,
+      820
+     ],
+     "regarde": [
+      350,
+      20900,
+      1500
+     ],
+     "regarde_fin": [
+      -500,
+      22200,
+      260
+     ],
+     "champ": 55,
+     "champ_fin": 46,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "La Nouvelle-Orléans. Ici, le fleuve rend presque tout ce qu'on lui donne. Il prend son temps.",
+       "duree": 6.0,
+       "jeu": "voix basse de conteur, posée",
+       "qui": "narrateur",
+       "jeu_tts": "Quiet storyteller opening a tale: slow, low, inviting, small pauses."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "pistache",
+      520,
+      -240,
+      120
+     ],
+     "vers": [
+      "pistache",
+      280,
+      -110,
+      70
+     ],
+     "regarde": [
+      "pistache",
+      0,
+      0,
+      42
+     ],
+     "champ": 36,
+     "champ_fin": 32,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.8,
+       "dit": "Depuis trois soirs, une chienne attend devant la grille. Depuis deux jours, la police repêche un homme.",
+       "duree": 5.5,
+       "jeu": "tendresse retenue",
+       "qui": "narrateur",
+       "jeu_tts": "Held-back tenderness, soft and slow."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "pistache",
+      150,
+      70,
+      55
+     ],
+     "vers": [
+      "pistache",
+      115,
+      40,
+      55
+     ],
+     "regarde": [
+      "pistache",
+      0,
+      0,
+      48
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "pistache",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.4,
+       "dit": "Elle attend quelqu'un qui se cache. Ou pire.",
+       "duree": 3.8,
+       "jeu": "peine retenue",
+       "qui": "narrateur",
+       "jeu_tts": "Quiet sorrow held back, the voice barely wavering, long pause before the end."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "zephyrin",
+      360,
+      -90,
+      165
+     ],
+     "vers": [
+      "zephyrin",
+      270,
+      -55,
+      160
+     ],
+     "regarde": [
+      "zephyrin",
+      0,
+      0,
+      135
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "zephyrin",
+       "anim": "wave_01",
+       "duree": 2.6
+      },
+      {
+       "t": 0.5,
+       "qui": "zephyrin",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "dit": "Hé, {nom} ! Toi qui retrouves les choses perdues... viens donc voir ça.",
+       "duree": 5.0,
+       "jeu": "appel chaleureux, traînant",
+       "qui": "zephyrin",
+       "jeu_tts": "Calling out to a friend across the square: firm, warm, drawling, deep chest voice."
+      }
+     ]
+    }
+   ],
+   "suite": "zeph"
+  },
+  "zeph": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Zéphyrin",
+   "qui": "zephyrin",
+   "dialogue": "zeph",
+   "suite": "medaille",
+   "presents": {
+    "pistache": {
+     "a": [
+      -800,
+      22620,
+      20
+     ],
+     "cap": -75,
+     "anim": "assis",
+     "regarde": "joueur"
+    },
+    "zephyrin": {
+     "a": [
+      -1060,
+      22560,
+      20
+     ],
+     "cap": -55,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   }
+  },
+  "medaille": {
+   "type": "examiner",
+   "base": "zeph",
+   "objectif": "Regardez la médaille de la chienne",
+   "objets": [
+    {
+     "a": "pistache",
+     "invite": "F  Regarder la médaille",
+     "distance": 210,
+     "image": "medaille.png",
+     "titre": "Une médaille de laiton",
+     "texte": "« PISTACHE. Si je suis seule, c'est qu'il ne va pas bien. » Au dos, gravé à la pointe : A. Rousselle.",
+     "retenir": "chien_qui_attend.medaille"
+    }
+   ],
+   "suite": "depart"
+  },
+  "depart": {
+   "type": "cinema",
+   "nom": "depart",
+   "base": "medaille",
+   "plans": [
+    {
+     "duree": 7,
+     "de": [
+      "pistache",
+      210,
+      120,
+      45
+     ],
+     "vers": [
+      "pistache",
+      260,
+      150,
+      75
+     ],
+     "regarde": [
+      "pistache",
+      0,
+      0,
+      45
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "pistache",
+       "anim": "assis_debout",
+       "duree": 1.3
+      },
+      {
+       "t": 1.5,
+       "qui": "pistache",
+       "anim": "debout"
+      },
+      {
+       "t": 1.8,
+       "qui": "pistache",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.2,
+       "dit": "Anatole Rousselle. La trompette du coin de la rue Royale.",
+       "duree": 4.5,
+       "jeu": "souvenir qui revient",
+       "qui": "narrateur",
+       "jeu_tts": "A name coming back to memory: hesitant at first, then sure."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -700,
+      22450,
+      210
+     ],
+     "vers": [
+      -1100,
+      22250,
+      240
+     ],
+     "regarde": [
+      "pistache",
+      0,
+      0,
+      40
+     ],
+     "champ": 42,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "pistache",
+       "va": [
+        [
+         -950,
+         22300,
+         20
+        ],
+        [
+         -1100,
+         22050,
+         20
+        ]
+       ],
+       "vitesse": 105
+      },
+      {
+       "t": 1.0,
+       "dit": "Pistache se lève. Elle, au moins, sait par où chercher.",
+       "duree": 4.5,
+       "jeu": "élan, curiosité",
+       "qui": "narrateur",
+       "jeu_tts": "Rising energy and curiosity."
+      }
+     ]
+    }
+   ],
+   "suite": "suivre"
+  },
+  "suivre": {
+   "type": "suivre",
+   "base": "medaille",
+   "objectif": "Suivez Pistache",
+   "qui": "pistache",
+   "chemin": [
+    [
+     -1100,
+     22050,
+     20
+    ],
+    [
+     -2000,
+     21900,
+     20
+    ],
+    [
+     -3400,
+     21850,
+     20
+    ],
+    [
+     -4300,
+     21500,
+     20
+    ],
+    [
+     -4680,
+     20800,
+     20
+    ],
+    [
+     -4700,
+     17000,
+     20
+    ],
+    [
+     -4700,
+     13000,
+     20
+    ],
+    [
+     -4650,
+     11600,
+     20
+    ],
+    [
+     -4300,
+     11100,
+     20
+    ],
+    [
+     -4000,
+     10900,
+     20
+    ],
+    [
+     -3660,
+     10790,
+     20
+    ]
+   ],
+   "vitesse": 128,
+   "attendre": 900,
+   "perdu": 3800,
+   "presents": {
+    "pistache": {
+     "a": [
+      -1100,
+      22050,
+      20
+     ],
+     "garder": true,
+     "anim": "debout"
+    },
+    "zephyrin": {
+     "a": [
+      -1060,
+      22560,
+      20
+     ],
+     "cap": -55,
+     "anim": "idle_neutral_02",
+     "regarde": "pistache"
+    }
+   },
+   "appel": {
+    "dit": "Pistache aboie et attend.",
+    "duree": 2.5,
+    "qui": "narrateur",
+    "jeu": "léger",
+    "jeu_tts": "Light and playful."
+   },
+   "pauses": [
+    {
+     "i": 4,
+     "duree": 3.0,
+     "anim": "flaire",
+     "actions": [
+      {
+       "t": 0,
+       "dit": "Ici, il s'est arrêté longtemps. Elle le sent encore.",
+       "duree": 3.2,
+       "jeu": "douceur, intrigué",
+       "qui": "narrateur",
+       "jeu_tts": "Soft, intrigued, lowered voice."
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "duree": 2.4,
+     "tourne": "joueur",
+     "actions": [
+      {
+       "t": 0,
+       "dit": "Elle se retourne : vous venez, oui ou non ?",
+       "duree": 2.8,
+       "jeu": "complice, amusé",
+       "qui": "narrateur",
+       "jeu_tts": "Playful and complicit, smiling."
+      }
+     ]
+    }
+   ],
+   "suite": "boutique"
+  },
+  "boutique": {
+   "type": "examiner",
+   "objectif": "Regardez la vitrine",
+   "moment": "jour",
+   "presents": {
+    "trompette_vitrine": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    },
+    "enseigne": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    },
+    "trosclair": {
+     "a": [
+      -3340,
+      10695,
+      20
+     ],
+     "cap": 100,
+     "anim": "idle_waiting_01"
+    },
+    "pistache": {
+     "a": [
+      -3660,
+      10790,
+      20
+     ],
+     "garder": true,
+     "anim": "assis",
+     "regarde": "joueur"
+    }
+   },
+   "entree": [
+    {
+     "t": 0.4,
+     "qui": "pistache",
+     "tourne": "trompette_vitrine"
+    },
+    {
+     "t": 0.3,
+     "dit": "La chienne s'assoit devant une vitrine et gémit.",
+     "duree": 3.5,
+     "jeu": "inquiétude sourde",
+     "qui": "narrateur",
+     "jeu_tts": "Muted worry, slow."
+    }
+   ],
+   "objets": [
+    {
+     "a": "trompette_vitrine",
+     "invite": "F  Regarder la trompette",
+     "distance": 240,
+     "image": "gage.png",
+     "titre": "La trompette de la vitrine",
+     "texte": "Une bosse sur le pavillon, un ruban passé autour d'un piston. Sous l'instrument, un reçu : déposé ce matin, 45 dollars.",
+     "retenir": "chien_qui_attend.trompette"
+    }
+   ],
+   "suite": "trosclair"
+  },
+  "trosclair": {
+   "type": "parler",
+   "base": "boutique",
+   "objectif": "Interrogez M. Trosclair",
+   "qui": "trosclair",
+   "dialogue": "trosclair",
+   "entree": [],
+   "suite": "fuite"
+  },
+  "fuite": {
+   "type": "cinema",
+   "nom": "fuite",
+   "base": "boutique",
+   "joueur": [
+    -3560,
+    10860,
+    20
+   ],
+   "cap": 10,
+   "presents": {
+    "gaston": {
+     "a": [
+      -2750,
+      11060,
+      20
+     ],
+     "cap": 170,
+     "anim": "idle_waiting_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 5,
+     "de": [
+      "gaston",
+      260,
+      90,
+      165
+     ],
+     "vers": [
+      "gaston",
+      190,
+      70,
+      165
+     ],
+     "regarde": [
+      "gaston",
+      0,
+      0,
+      155
+     ],
+     "champ": 30,
+     "flou": 2.5,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "gaston",
+       "va": [
+        [
+         -2900,
+         11000,
+         20
+        ]
+       ],
+       "vitesse": 130
+      },
+      {
+       "t": 0.4,
+       "dit": "Monsieur Trosclair ? Je viens pour le reçu du...",
+       "duree": 3.0,
+       "jeu": "essoufflé, pressé",
+       "qui": "gaston",
+       "jeu_tts": "Out of breath, in a hurry, a bit timid."
+      },
+      {
+       "t": 2.6,
+       "qui": "gaston",
+       "regarde": "joueur"
+      },
+      {
+       "t": 3.2,
+       "qui": "gaston",
+       "anim": "idle_look_around_02"
+      }
+     ]
+    },
+    {
+     "duree": 4.5,
+     "de": [
+      "gaston",
+      -300,
+      -140,
+      190
+     ],
+     "vers": [
+      "gaston",
+      -420,
+      -170,
+      200
+     ],
+     "regarde": [
+      "gaston",
+      0,
+      0,
+      120
+     ],
+     "champ": 48,
+     "actions": [
+      {
+       "t": 0.0,
+       "dit": "...rien du tout ! Je viens pour rien du tout !",
+       "duree": 2.6,
+       "jeu": "panique, voix qui grimpe",
+       "qui": "gaston",
+       "jeu_tts": "Sudden panic, hurried and tense, backing away, the voice stays in chest register."
+      },
+      {
+       "t": 0.8,
+       "qui": "gaston",
+       "va": [
+        [
+         -2400,
+         11100,
+         20
+        ],
+        [
+         -1000,
+         11130,
+         20
+        ],
+        [
+         0,
+         11150,
+         20
+        ],
+        [
+         3000,
+         11150,
+         20
+        ]
+       ],
+       "vitesse": 430
+      }
+     ]
+    }
+   ],
+   "suite": "course"
+  },
+  "course": {
+   "type": "poursuivre",
+   "objectif": "Rattrapez le coursier !",
+   "qui": "gaston",
+   "chemin": [
+    [
+     -2400,
+     11100,
+     20
+    ],
+    [
+     -1000,
+     11130,
+     20
+    ],
+    [
+     0,
+     11150,
+     20
+    ],
+    [
+     3000,
+     11150,
+     20
+    ],
+    [
+     5200,
+     11200,
+     20
+    ],
+    [
+     5730,
+     12100,
+     20
+    ],
+    [
+     5730,
+     16000,
+     20
+    ],
+    [
+     5730,
+     20000,
+     20
+    ],
+    [
+     5700,
+     21400,
+     20
+    ],
+    [
+     5300,
+     21950,
+     20
+    ],
+    [
+     4600,
+     22300,
+     20
+    ]
+   ],
+   "vitesse": 445,
+   "rattraper": 230,
+   "perdu": 4200,
+   "au_moins": 11000,
+   "echec_texte": "Il a filé entre les voitures.",
+   "echec": "course",
+   "presents": {
+    "trompette_vitrine": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    },
+    "enseigne": {
+     "a": [
+      -3500,
+      10685,
+      20
+     ],
+     "cap": 90
+    },
+    "trosclair": {
+     "a": [
+      -3340,
+      10695,
+      20
+     ],
+     "cap": 100,
+     "anim": "idle_waiting_01"
+    },
+    "gaston": {
+     "a": [
+      -2400,
+      11100,
+      20
+     ],
+     "garder": true
+    },
+    "pistache": {
+     "a": [
+      -3660,
+      10790,
+      20
+     ],
+     "garder": true,
+     "anim": "debout"
+    }
+   },
+   "entree": [
+    {
+     "t": 4,
+     "dit": "Laissez-moi ! J'ai rien volé, moi !",
+     "duree": 3,
+     "jeu": "cri en courant",
+     "qui": "gaston",
+     "jeu_tts": "Calling back while running, frightened, breathless, deep chest voice."
+    },
+    {
+     "t": 14,
+     "dit": "Mais là... vous allez pas me lâcher ?",
+     "duree": 3,
+     "jeu": "à bout de souffle",
+     "qui": "gaston",
+     "jeu_tts": "Completely winded, gasping between words, pleading."
+    }
+   ],
+   "suite": "gaston"
+  },
+  "gaston": {
+   "type": "parler",
+   "objectif": "Faites parler Dédé",
+   "qui": "gaston",
+   "dialogue": "gaston",
+   "presents": {
+    "gaston": {
+     "a": [
+      4600,
+      22300,
+      20
+     ],
+     "garder": true,
+     "anim": "essuie_front",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "rendezvous"
+  },
+  "rendezvous": {
+   "type": "cinema",
+   "nom": "rendezvous",
+   "cacher_joueur": true,
+   "joueur": [
+    4800,
+    22200,
+    20
+   ],
+   "cap": 0,
+   "presents": {
+    "anatole": {
+     "a": [
+      6000,
+      21920,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "gaston": {
+     "a": [
+      5740,
+      21960,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 7,
+     "de": [
+      "anatole",
+      330,
+      260,
+      175
+     ],
+     "vers": [
+      "anatole",
+      260,
+      190,
+      170
+     ],
+     "regarde": [
+      "anatole",
+      60,
+      0,
+      135
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.6,
+       "qui": "gaston",
+       "va": [
+        [
+         5890,
+         21930,
+         20
+        ]
+       ],
+       "vitesse": 80
+      },
+      {
+       "t": 1.0,
+       "qui": "anatole",
+       "regarde": "gaston"
+      },
+      {
+       "t": 1.2,
+       "dit": "Les quarante-cinq dollars, monsieur Anatole. Comme vous avez dit.",
+       "duree": 4.0,
+       "jeu": "gêné, à voix basse",
+       "qui": "gaston",
+       "jeu_tts": "Embarrassed, almost whispering."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "anatole",
+      150,
+      -55,
+      168
+     ],
+     "vers": [
+      "anatole",
+      120,
+      -40,
+      166
+     ],
+     "regarde": [
+      "anatole",
+      0,
+      0,
+      158
+     ],
+     "champ": 28,
+     "flou": 2.0,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "anatole",
+       "anim": "idle_neutral_01"
+      },
+      {
+       "t": 0.8,
+       "dit": "Merci, Dédé. Tu n'as vu personne. Surtout pas les hommes de Broussard.",
+       "duree": 3.4,
+       "jeu": "lassitude, honte",
+       "qui": "anatole",
+       "jeu_tts": "Heavy weariness and shame, very slow, sighing."
+      },
+      {
+       "t": 5.6,
+       "dit": "Suivez-le. Sans vous montrer.",
+       "duree": 3.0,
+       "jeu": "à voix basse",
+       "qui": "narrateur",
+       "jeu_tts": "Whispering to oneself, tense."
+      }
+     ]
+    }
+   ],
+   "suite": "filature"
+  },
+  "filature": {
+   "type": "filer",
+   "objectif": "Suivez Anatole sans vous faire voir",
+   "qui": "anatole",
+   "chemin": [
+    [
+     6000,
+     21920,
+     20
+    ],
+    [
+     6600,
+     21900,
+     20
+    ],
+    [
+     7200,
+     21860,
+     20
+    ],
+    [
+     7700,
+     21800,
+     20
+    ],
+    [
+     8000,
+     21750,
+     20
+    ],
+    [
+     8160,
+     21530,
+     20
+    ],
+    [
+     8160,
+     21390,
+     20
+    ]
+   ],
+   "vitesse": 92,
+   "trop_pres": 420,
+   "trop_loin": 2800,
+   "portee": 1400,
+   "essai_ecart": 1150,
+   "vu_texte": "Il a croisé votre regard. Recommencez.",
+   "echec": "filature",
+   "reprise": [
+    4800,
+    22200,
+    20,
+    0
+   ],
+   "presents": {
+    "anatole": {
+     "a": [
+      6000,
+      21920,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "pauses": [
+    {
+     "i": 1,
+     "duree": 3.2,
+     "regard": true,
+     "actions": [
+      {
+       "t": 0,
+       "dit": "Il s'arrête. Il va se retourner.",
+       "duree": 2.6,
+       "jeu": "tension, chuchoté",
+       "qui": "narrateur",
+       "jeu_tts": "Tense whisper."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "duree": 3.2,
+     "regard": true
+    }
+   ],
+   "suite": "enveloppe"
+  },
+  "enveloppe": {
+   "type": "cinema",
+   "nom": "enveloppe",
+   "cacher_joueur": true,
+   "presents": {
+    "anatole": {
+     "a": [
+      8160,
+      21390,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 7,
+     "de": [
+      "anatole",
+      -40,
+      250,
+      150
+     ],
+     "vers": [
+      "anatole",
+      -10,
+      190,
+      130
+     ],
+     "regarde": [
+      "anatole",
+      20,
+      0,
+      110
+     ],
+     "champ": 36,
+     "actions": [
+      {
+       "t": 0.8,
+       "qui": "anatole",
+       "penche": 42,
+       "descente": 38
+      },
+      {
+       "t": 4.6,
+       "qui": "anatole",
+       "penche": 0,
+       "descente": 0
+      },
+      {
+       "t": 2.0,
+       "dit": "De l'argent liquide, sous une porte. Il ne frappe pas.",
+       "duree": 4.2,
+       "jeu": "lent, ému",
+       "qui": "narrateur",
+       "jeu_tts": "Slow and moved, soft."
+      }
+     ]
+    },
+    {
+     "duree": 7.5,
+     "de": [
+      "anatole",
+      40,
+      -150,
+      165
+     ],
+     "vers": [
+      "anatole",
+      90,
+      -190,
+      170
+     ],
+     "regarde": [
+      "anatole",
+      0,
+      0,
+      155
+     ],
+     "champ": 32,
+     "flou": 2.4,
+     "actions": [
+      {
+       "t": 0.6,
+       "dit": "Pars ce soir, ma grande. Et ne me cherche pas.",
+       "duree": 4.0,
+       "jeu": "murmure, voix qui casse",
+       "qui": "anatole",
+       "jeu_tts": "Murmuring through a closed door to his daughter, the voice cracking, close to tears."
+      },
+      {
+       "t": 4.8,
+       "qui": "anatole",
+       "va": [
+        [
+         7950,
+         21650,
+         20
+        ],
+        [
+         7400,
+         21900,
+         20
+        ]
+       ],
+       "vitesse": 85
+      }
+     ]
+    }
+   ],
+   "suite": "fleuve"
+  },
+  "fleuve": {
+   "type": "aller",
+   "objectif": "Il est parti vers le fleuve. Retrouvez-le sur la berge.",
+   "ou": [
+    -444,
+    38196,
+    440
+   ],
+   "rayon": 420,
+   "essai_chemin": [
+    [
+     8100,
+     21650,
+     20
+    ],
+    [
+     6600,
+     21950,
+     20
+    ],
+    [
+     5800,
+     22400,
+     20
+    ],
+    [
+     5800,
+     30000,
+     20
+    ],
+    [
+     5200,
+     33000,
+     20
+    ],
+    [
+     1200,
+     33750,
+     20
+    ],
+    [
+     400,
+     34500,
+     20
+    ],
+    [
+     400,
+     37200,
+     440
+    ],
+    [
+     -200,
+     37900,
+     440
+    ]
+   ],
+   "presents": {
+    "anatole": {
+     "a": [
+      -444,
+      38196,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    },
+    "pistache": {
+     "a": [
+      -330,
+      38230,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    }
+   },
+   "suite": "soir"
+  },
+  "soir": {
+   "type": "cinema",
+   "nom": "soir",
+   "base": "fleuve",
+   "moment": "soir",
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      900,
+      37300,
+      620
+     ],
+     "vers": [
+      300,
+      37500,
+      600
+     ],
+     "regarde": [
+      -444,
+      38300,
+      500
+     ],
+     "champ": 46,
+     "actions": [
+      {
+       "t": 1.5,
+       "dit": "Le soir tombe sur le Mississippi. Il regarde l'eau comme on regarde quelqu'un qu'on y a laissé.",
+       "duree": 6.0,
+       "jeu": "ample, grave",
+       "qui": "narrateur",
+       "jeu_tts": "Broad, grave evening narration, slow."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "anatole",
+      170,
+      90,
+      120
+     ],
+     "vers": [
+      "anatole",
+      130,
+      60,
+      118
+     ],
+     "regarde": [
+      "anatole",
+      0,
+      0,
+      110
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "anatole",
+       "regarde": "pistache"
+      },
+      {
+       "t": 2.0,
+       "dit": "Toi... tu m'as vendu, hein ?",
+       "duree": 3.0,
+       "jeu": "tendresse amusée, très bas",
+       "qui": "anatole",
+       "jeu_tts": "Very low, amused tenderness toward his dog."
+      }
+     ]
+    }
+   ],
+   "suite": "anatole"
+  },
+  "anatole": {
+   "type": "parler",
+   "base": "fleuve",
+   "objectif": "Parlez à Anatole",
+   "qui": "anatole",
+   "dialogue": "anatole",
+   "lumiere": 7,
+   "suite": [
+    {
+     "si": [
+      "chien_qui_attend.dire"
+     ],
+     "vers": "porte"
+    },
+    {
+     "vers": "secret"
+    }
+   ]
+  },
+  "porte": {
+   "type": "aller",
+   "objectif": "Allez chez Marie-Louise, rue de Chartres",
+   "ou": [
+    8160,
+    21500,
+    20
+   ],
+   "rayon": 260,
+   "essai_chemin": [
+    [
+     400,
+     37200,
+     440
+    ],
+    [
+     400,
+     34500,
+     20
+    ],
+    [
+     1200,
+     33750,
+     20
+    ],
+    [
+     5200,
+     33000,
+     20
+    ],
+    [
+     5800,
+     30000,
+     20
+    ],
+    [
+     5800,
+     22400,
+     20
+    ],
+    [
+     6600,
+     21950,
+     20
+    ]
+   ],
+   "presents": {
+    "anatole": {
+     "a": [
+      -444,
+      38196,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    },
+    "pistache": {
+     "a": [
+      -330,
+      38230,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    },
+    "marie_louise": {
+     "a": [
+      8160,
+      21400,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "suite": "fille"
+  },
+  "fille": {
+   "type": "parler",
+   "base": "porte",
+   "objectif": "Parlez à Marie-Louise",
+   "qui": "marie_louise",
+   "dialogue": "fille",
+   "suite": "fin_a"
+  },
+  "fin_a": {
+   "type": "cinema",
+   "nom": "fin_a",
+   "cacher_joueur": true,
+   "moment": "soir",
+   "presents": {
+    "anatole": {
+     "a": [
+      -444,
+      38196,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    },
+    "pistache": {
+     "a": [
+      -330,
+      38230,
+      440
+     ],
+     "cap": 90,
+     "anim": "assis"
+    },
+    "marie_louise": {
+     "a": [
+      60,
+      37850,
+      440
+     ],
+     "cap": 150,
+     "anim": "idle_neutral_01"
+    },
+    "trompette_main": {
+     "main": "anatole",
+     "os": "Bip01-Spine2",
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      -1100,
+      37600,
+      590
+     ],
+     "vers": [
+      -850,
+      37750,
+      570
+     ],
+     "regarde": [
+      -250,
+      38200,
+      520
+     ],
+     "champ": 40,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "marie_louise",
+       "va": [
+        [
+         -60,
+         38050,
+         440
+        ],
+        [
+         -300,
+         38140,
+         440
+        ]
+       ],
+       "vitesse": 85
+      },
+      {
+       "t": 2.5,
+       "dit": "Papa.",
+       "duree": 2.0,
+       "jeu": "un seul mot, la gorge serrée",
+       "qui": "marie_louise",
+       "jeu_tts": "A single word, throat tight, almost a child's voice."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "anatole",
+      230,
+      -130,
+      135
+     ],
+     "vers": [
+      "anatole",
+      190,
+      -90,
+      130
+     ],
+     "regarde": [
+      "anatole",
+      0,
+      -40,
+      105
+     ],
+     "champ": 36,
+     "flou": 2.4,
+     "fondu": true,
+     "lumiere": 8,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "marie_louise",
+       "place": [
+        -362,
+        38196,
+        440
+       ],
+       "cap": 90
+      },
+      {
+       "t": 0.0,
+       "qui": "marie_louise",
+       "anim": "assis"
+      },
+      {
+       "t": 0.2,
+       "qui": "anatole",
+       "regarde": "marie_louise"
+      },
+      {
+       "t": 0.2,
+       "qui": "marie_louise",
+       "regarde": "anatole"
+      },
+      {
+       "t": 0.8,
+       "dit": "Je ne pars pas. J'ai repris ta trompette avec ton argent, gros bêta.",
+       "duree": 4.0,
+       "jeu": "rire mêlé de larmes",
+       "qui": "marie_louise",
+       "jeu_tts": "Laughing through tears, affectionate scolding."
+      },
+      {
+       "t": 5.0,
+       "dit": "...Malheureuse. Ils vont venir.",
+       "duree": 2.6,
+       "jeu": "désarmé",
+       "qui": "anatole",
+       "jeu_tts": "Disarmed, stunned, low shaky voice."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      -900,
+      37900,
+      560
+     ],
+     "vers": [
+      -1250,
+      37450,
+      760
+     ],
+     "regarde": [
+      -380,
+      38220,
+      530
+     ],
+     "regarde_fin": [
+      -330,
+      38600,
+      540
+     ],
+     "champ": 42,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "anatole",
+       "place": [
+        -475,
+        38262,
+        440
+       ],
+       "cap": 50
+      },
+      {
+       "t": 0.0,
+       "qui": "anatole",
+       "anim": "joue_trompette"
+      },
+      {
+       "t": 0.3,
+       "qui": "marie_louise",
+       "regarde": "anatole"
+      },
+      {
+       "t": 0.4,
+       "qui": "trompette_main",
+       "montre": true
+      },
+      {
+       "t": 0.8,
+       "qui": "anatole",
+       "son": "/Game/Sons/fanfare_trompette_0",
+       "a": "anatole",
+       "volume": 0.8,
+       "portee": 4000
+      },
+      {
+       "t": 3.0,
+       "dit": "« Qu'ils viennent. » Il joua quand même. Deux hommes s'étaient arrêtés, là-haut, sur la digue.",
+       "duree": 6.0,
+       "jeu": "apaisé, un sourire dans la voix",
+       "qui": "narrateur",
+       "jeu_tts": "Peaceful, a smile in the voice, slow ending."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_a"
+  },
+  "fini_a": {
+   "type": "fin",
+   "titre": "Deux sur le banc",
+   "texte": "Marie-Louise sait ce que son père a fait pour elle. Ils sont deux, maintenant, à attendre les amis de Broussard.",
+   "fin": "retrouvailles"
+  },
+  "secret": {
+   "type": "cinema",
+   "nom": "secret",
+   "cacher_joueur": true,
+   "moment": "soir",
+   "presents": {
+    "anatole": {
+     "a": [
+      -800,
+      22620,
+      20
+     ],
+     "cap": -75,
+     "anim": "idle_neutral_01"
+    },
+    "pistache": {
+     "a": [
+      -690,
+      22600,
+      20
+     ],
+     "cap": -75,
+     "anim": "assis"
+    },
+    "zephyrin": {
+     "a": [
+      -1240,
+      22600,
+      20
+     ],
+     "cap": -40,
+     "anim": "tape_du_pied",
+     "regarde": "anatole"
+    },
+    "trompette_main": {
+     "main": "anatole",
+     "os": "Bip01-Spine2"
+    },
+    "marie_louise": {
+     "a": [
+      150,
+      21900,
+      20
+     ],
+     "cap": 170,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "anatole",
+      560,
+      180,
+      210
+     ],
+     "vers": [
+      "anatole",
+      340,
+      90,
+      170
+     ],
+     "regarde": [
+      "anatole",
+      0,
+      0,
+      130
+     ],
+     "champ": 40,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "anatole",
+       "anim": "joue_trompette"
+      },
+      {
+       "t": 0.3,
+       "qui": "anatole",
+       "son": "/Game/Sons/fanfare_trompette_0",
+       "a": "anatole",
+       "volume": 0.9,
+       "portee": 4000
+      },
+      {
+       "t": 2.5,
+       "dit": "Zéphyrin a laissé sa montre chez Trosclair, pour que la trompette sorte un dernier soir.",
+       "duree": 6.0,
+       "jeu": "complice",
+       "qui": "narrateur",
+       "jeu_tts": "Conspiratorial and warm, as if sharing a secret."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "marie_louise",
+      200,
+      -110,
+      170
+     ],
+     "vers": [
+      "marie_louise",
+      160,
+      -80,
+      166
+     ],
+     "regarde": [
+      "marie_louise",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "marie_louise",
+       "va": [
+        [
+         -160,
+         22160,
+         20
+        ]
+       ],
+       "vitesse": 75
+      },
+      {
+       "t": 3.2,
+       "qui": "marie_louise",
+       "regarde": "anatole"
+      },
+      {
+       "t": 3.2,
+       "qui": "marie_louise",
+       "tourne": "anatole"
+      },
+      {
+       "t": 4.0,
+       "dit": "Le car part à neuf heures. Il joue bien, ce monsieur. Il me rappelle quelqu'un.",
+       "duree": 3.6,
+       "jeu": "rêveuse, sans savoir",
+       "qui": "marie_louise",
+       "jeu_tts": "Dreamy, unaware, soft."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "anatole",
+      -260,
+      300,
+      300
+     ],
+     "vers": [
+      "anatole",
+      -420,
+      520,
+      640
+     ],
+     "regarde": [
+      "anatole",
+      150,
+      0,
+      120
+     ],
+     "champ": 46,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.5,
+       "dit": "Elle est montée dans le car sans savoir. Il a joué les yeux fermés, jusqu'à ce que deux hommes s'arrêtent à côté de lui.",
+       "duree": 6.5,
+       "jeu": "douceur amère",
+       "qui": "narrateur",
+       "jeu_tts": "Bittersweet, gentle, very slow ending."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_b"
+  },
+  "fini_b": {
+   "type": "fin",
+   "titre": "La dernière note",
+   "texte": "Marie-Louise est loin, et croit que son père l'a chassée. Place Jackson, la trompette n'a plus joué qu'un soir.",
+   "fin": "secret"
+  }
+ },
+ "dialogues": {
+  "zeph": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "zephyrin",
+       "texte": "Écoute-moi ça : trois soirs que cette petite bête fait le pied de grue. Elle a refusé mon boudin. Mon boudin !",
+       "emotion": "amuse",
+       "jeu": "indignation comique",
+       "geste": "sourit",
+       "jeu_tts": "Comic outrage, offended and amused at once, punching the last words, keeping the voice low."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Elle attend qui ?",
+       "vers": "qui"
+      },
+      {
+       "texte": "Et toi, tu sais à qui elle est ?",
+       "vers": "qui"
+      },
+      {
+       "texte": "Pauvre petite...",
+       "vers": "pauvre"
+      }
+     ]
+    },
+    "pauvre": {
+     "lignes": [
+      {
+       "qui": "zephyrin",
+       "texte": "Pauvre, pauvre... {Ma petite|Mon petit}, ici les chiens sont mieux nourris que les trompettistes.",
+       "emotion": "chaleureux",
+       "jeu": "tendresse bourrue",
+       "geste": "rit",
+       "jeu_tts": "Gruff affection, teasing, low and warm."
+      }
+     ],
+     "vers": "qui"
+    },
+    "qui": {
+     "lignes": [
+      {
+       "qui": "zephyrin",
+       "texte": "À Anatole Rousselle. Une trompette douce comme du sirop de canne. Trois jours qu'on ne l'entend plus.",
+       "emotion": "trouble",
+       "jeu": "la plaisanterie retombe, inquiet",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "The joke dies: suddenly worried, slower, lower."
+      },
+      {
+       "qui": "zephyrin",
+       "texte": "Lundi soir, il suivait Nestor Broussard vers la digue. La police ne le sait pas. Elle n'a pas à le savoir.",
+       "emotion": "mefiant",
+       "jeu": "grave, lent",
+       "geste": "secoue_la_tete",
+       "jeu_tts": "Grave and slow, certain, each word weighed."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Vous vous êtes disputés ?",
+       "vers": "dispute"
+      },
+      {
+       "texte": "Elle porte une médaille. Je regarde.",
+       "vers": "medaille"
+      }
+     ]
+    },
+    "dispute": {
+     "lignes": [
+      {
+       "qui": "zephyrin",
+       "texte": "Avec Anatole ? On ne se dispute pas avec quelqu'un qui baisse les yeux quand on hausse la voix.",
+       "emotion": "chaleureux",
+       "jeu": "souvenir affectueux",
+       "jeu_tts": "Fond memory, smiling voice, softer."
+      }
+     ],
+     "vers": "medaille"
+    },
+    "medaille": {
+     "lignes": [
+      {
+       "qui": "zephyrin",
+       "texte": "Regarde donc à son cou. Moi, mes genoux ne descendent plus si bas.",
+       "emotion": "amuse",
+       "jeu": "autodérision",
+       "geste": "hausse_les_epaules",
+       "jeu_tts": "Self-mocking, amused groan of an old man."
+      }
+     ]
+    }
+   }
+  },
+  "trosclair": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "trosclair",
+       "texte": "Vous admirez l'article quarante-sept. Quarante-cinq dollars au dépôt, soixante au rachat, voyez-vous.",
+       "emotion": "neutre",
+       "jeu": "débit de comptable satisfait",
+       "jeu_tts": "Smug bookkeeper: relishing every figure, slow and low."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Qui vous l'a apportée ?",
+       "vers": "qui"
+      },
+      {
+       "texte": "C'est la trompette d'Anatole Rousselle.",
+       "vers": "nom"
+      }
+     ]
+    },
+    "nom": {
+     "lignes": [
+      {
+       "qui": "trosclair",
+       "texte": "Je ne prête pas sur les noms. Surtout pas sur ceux que les hommes de Nestor Broussard sont venus me demander.",
+       "emotion": "bougon",
+       "jeu": "sec",
+       "geste": "croise_les_bras",
+       "jeu_tts": "Dry and curt, sharp, closing the discussion."
+      }
+     ],
+     "vers": "qui"
+    },
+    "qui": {
+     "lignes": [
+      {
+       "qui": "trosclair",
+       "texte": "Un coursier, ce matin. Il tremblait comme une feuille et il n'a même pas discuté le prix. Personne ne discute jamais assez.",
+       "emotion": "mefiant",
+       "jeu": "méfiance, presque déçu",
+       "jeu_tts": "Suspicious and almost disappointed, grumbling, drawn out."
+      },
+      {
+       "qui": "trosclair",
+       "texte": "Nestor Broussard, vous savez ? Qu'on a repêché mardi, le crâne ouvert. ... Tiens, voilà mon garçon qui revient pour son reçu.",
+       "emotion": "neutre",
+       "jeu": "petit coup de théâtre, lent",
+       "geste": "montre_du_doigt",
+       "jeu_tts": "Sly little theatrical reveal: slow, lowered voice, savouring it."
+      }
+     ]
+    }
+   }
+  },
+  "gaston": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "gaston",
+       "texte": "Sur la tête de ma tante, je l'ai pas volée ! Mes jambes... attendez... mes jambes parlent plus.",
+       "emotion": "trouble",
+       "jeu": "hors d'haleine, sincère",
+       "geste": "soupire",
+       "jeu_tts": "Panting heavily, sincere, desperate to be believed."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Personne ne dit que tu l'as volée. Raconte.",
+       "vers": "doux"
+      },
+      {
+       "texte": "Alors pourquoi courir ?",
+       "vers": "dur"
+      }
+     ]
+    },
+    "dur": {
+     "lignes": [
+      {
+       "qui": "gaston",
+       "texte": "Parce que j'ai promis ! Quand on promet à quelqu'un comme lui, mais là, on court.",
+       "emotion": "agace",
+       "jeu": "vexé, défensif",
+       "jeu_tts": "Offended and defensive, stubborn."
+      }
+     ],
+     "vers": "raconte"
+    },
+    "doux": {
+     "lignes": [
+      {
+       "qui": "gaston",
+       "texte": "... D'accord. Mais vous l'avez pas su par moi.",
+       "emotion": "emu",
+       "jeu": "la voix redescend",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Calming down, lower, giving in."
+      }
+     ],
+     "vers": "raconte"
+    },
+    "raconte": {
+     "lignes": [
+      {
+       "qui": "gaston",
+       "texte": "C'est monsieur Anatole. Vingt dollars pour vider sa chambre chez Trosclair, et pour me taire.",
+       "emotion": "neutre",
+       "jeu": "confidence, vite",
+       "jeu_tts": "Confiding quickly in a low voice."
+      },
+      {
+       "qui": "gaston",
+       "texte": "Sa montre est partie lundi. Ses disques mardi. La trompette, c'était la dernière chose.",
+       "emotion": "trouble",
+       "jeu": "il comprend en le disant",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "Understanding it while saying it: slows down, voice catches."
+      },
+      {
+       "qui": "gaston",
+       "texte": "Il m'attend au coin, là-bas. Lundi soir, il avait la manche déchirée et du sang dessus. Moi, j'ai rien vu.",
+       "emotion": "emu",
+       "jeu": "suppliant",
+       "jeu_tts": "Begging softly, sincere."
+      }
+     ],
+     "retenir": [
+      "chien_qui_attend.gaston"
+     ]
+    }
+   }
+  },
+  "anatole": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Elle vous a {menée|mené} jusqu'ici. Je l'avais laissée près de Zéphyrin. Il lui aurait donné du boudin.",
+       "emotion": "chaleureux",
+       "jeu": "petit sourire fatigué",
+       "geste": "sourit",
+       "jeu_tts": "A tired little smile in the voice, gentle."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "J'ai vu l'enveloppe, rue de Chartres.",
+       "vers": "env"
+      },
+      {
+       "texte": "Zéphyrin s'inquiète pour vous.",
+       "vers": "zeph"
+      }
+     ]
+    },
+    "zeph": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Dites à Zéphyrin qu'il ne m'a pas vu. Pour son bien.",
+       "emotion": "neutre",
+       "jeu": "il élude",
+       "jeu_tts": "Evasive, too casual, looking away."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Vous avez tout vendu. J'ai vu l'enveloppe.",
+       "vers": "env"
+      }
+     ]
+    },
+    "env": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "…",
+       "emotion": "trouble",
+       "jeu": "long silence",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "A long heavy sigh, a single hesitant sound."
+      },
+      {
+       "qui": "anatole",
+       "texte": "Ma fille devait à Broussard. Ses cachets, depuis l'hiver. Lundi il est venu réclamer. Pas l'argent. Elle.",
+       "emotion": "emu",
+       "jeu": "aveu, voix basse",
+       "jeu_tts": "A painful confession, low, broken, long pauses."
+      },
+      {
+       "qui": "anatole",
+       "texte": "On s'est empoignés sur la digue. Sa tête a sonné sur la pierre. J'aurais pu appeler. J'ai attendu qu'il ne bouge plus.",
+       "emotion": "triste",
+       "jeu": "peine retenue",
+       "jeu_tts": "Quiet sorrow held back, the voice barely wavering, long pause before the end."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Elle a le droit de savoir.",
+       "vers": "savoir"
+      },
+      {
+       "texte": "Et vous, sans votre trompette ?",
+       "vers": "sans"
+      }
+     ]
+    },
+    "sans": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Moi ? Asteur, je suis un homme avec une chienne. Il y a pire métier.",
+       "emotion": "triste",
+       "jeu": "plaisanterie qui ne prend pas",
+       "geste": "hausse_les_epaules",
+       "jeu_tts": "Trying to joke and failing: hollow, sad."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Elle a le droit de savoir.",
+       "vers": "savoir"
+      },
+      {
+       "texte": "Très bien. Je ne dirai rien.",
+       "vers": "secret"
+      }
+     ]
+    },
+    "savoir": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Et vous lui diriez quoi ? Que son père a regardé un homme mourir ? Pour elle ?",
+       "emotion": "trouble",
+       "jeu": "blessé, puis fléchit",
+       "jeu_tts": "Hurt and defensive at first, then giving way, quieter."
+      },
+      {
+       "qui": "anatole",
+       "texte": "... Je ne vous en empêcherai pas. Je n'en ai pas le courage, c'est tout.",
+       "emotion": "emu",
+       "jeu": "abandon",
+       "jeu_tts": "Surrender, barely audible."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je vais la voir.",
+       "vers": "dire"
+      },
+      {
+       "texte": "Non. C'est à vous de choisir. Je me tairai.",
+       "vers": "secret"
+      }
+     ]
+    },
+    "dire": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Alors dites-le-lui doucement. Elle a le caractère de sa mère.",
+       "emotion": "emu",
+       "jeu": "gratitude craintive",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Grateful and afraid, trembling slightly, a faint smile."
+      }
+     ],
+     "retenir": [
+      "chien_qui_attend.dire"
+     ]
+    },
+    "secret": {
+     "lignes": [
+      {
+       "qui": "anatole",
+       "texte": "Merci. Qu'elle parte fâchée. Fâchée, on ne revient pas.",
+       "emotion": "emu",
+       "jeu": "soulagement mêlé de tristesse",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Relief mixed with deep sadness, soft."
+      }
+     ],
+     "retenir": [
+      "chien_qui_attend.secret"
+     ]
+    }
+   }
+  },
+  "fille": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "marie_louise",
+       "texte": "Six cents dollars sous ma porte, sans un mot. Si c'est Broussard qui recommence...",
+       "emotion": "mefiant",
+       "jeu": "méfiante, directe",
+       "geste": "croise_les_bras",
+       "jeu_tts": "Wary and direct, firm, fast."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Broussard est mort. C'est votre père.",
+       "vers": "pere"
+      },
+      {
+       "texte": "Regardez l'écriture, sur l'enveloppe.",
+       "vers": "pere"
+      }
+     ]
+    },
+    "pere": {
+     "lignes": [
+      {
+       "qui": "marie_louise",
+       "texte": "Mort... Lundi soir ? Papa est passé chez moi à minuit. Il s'est lavé les mains pendant un quart d'heure.",
+       "emotion": "trouble",
+       "jeu": "la colère monte",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "Anger rising, voice tightening."
+      },
+      {
+       "qui": "marie_louise",
+       "texte": "Qu'est-ce qu'il a fait ? Non. D'abord : dites-moi qu'il n'a pas vendu sa trompette.",
+       "emotion": "emu",
+       "jeu": "angoisse",
+       "jeu_tts": "Anguished, urgent, pleading not to hear the answer."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Sa montre, ses disques, et sa trompette ce matin.",
+       "vers": "tout"
+      }
+     ]
+    },
+    "tout": {
+     "lignes": [
+      {
+       "qui": "marie_louise",
+       "texte": "C'était à moi de payer. Le vieil idiot. Le vieil idiot magnifique.",
+       "emotion": "emu",
+       "jeu": "colère qui fond en larmes",
+       "geste": "soupire",
+       "jeu_tts": "Anger melting into tears, laughing and crying at once."
+      },
+      {
+       "qui": "marie_louise",
+       "texte": "Où est-il ? ... Au bord de l'eau. Il y retourne, évidemment. Donnez-moi le reçu.",
+       "emotion": "presse",
+       "jeu": "décidée, pressée",
+       "jeu_tts": "Determined and in a hurry, holding back tears."
+      }
+     ]
+    }
+   }
+  }
+ },
+ "voix_off": {
+  "voix": "Narrateur : voix basse, posée, intime, un léger accent de La Nouvelle-Orléans.",
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, calm, intimate voice, close to the microphone, unhurried, a hint of melancholy. Film voice-over, never like an announcer.",
+  "graine": 110
+ }
+}

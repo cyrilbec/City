@@ -1,0 +1,1861 @@
+{
+ "titre": "Les cartes de Philomène",
+ "ordre": 4,
+ "resume": "Mme Philomène a vendu à un gardien de nuit une prophétie : un homme tombera avant la nuit. Il a l'intention de l'aider.",
+ "niveau": "ville",
+ "duree": "9 à 11 minutes",
+ "genres": [
+  "comédie noire",
+  "filature",
+  "course au chat"
+ ],
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   1200,
+   21600,
+   20
+  ],
+  "cap": 120
+ },
+ "decouverte": {
+  "a": [
+   600,
+   22430,
+   20
+  ],
+  "rayon": 650,
+  "invite": "F  Une cartomancienne agite les bras",
+  "presents": {
+   "table": {
+    "a": [
+     600,
+     22430,
+     20
+    ],
+    "cap": -90
+   },
+   "philomene": {
+    "a": [
+     600,
+     22515,
+     20
+    ],
+    "cap": -90,
+    "anim": "discussion"
+   }
+  }
+ },
+ "masquer_rencontres": [
+  "chien",
+  "danse"
+ ],
+ "noms": {
+  "philomene": "Mme Philomène",
+  "teeboy": "Tee-Boy",
+  "marguerite": "Mlle Marguerite",
+  "narrateur": ""
+ },
+ "voix_off": {
+  "voix": "Narrateur : posé, amusé.",
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Calm, amused, intimate male voice, low pitched, close to the microphone.",
+  "graine": 7
+ },
+ "acteurs": {
+  "philomene": {
+   "genre": "personne",
+   "corps": "Female_Party_02",
+   "sexe": "F",
+   "nom": "Mme Philomène",
+   "voix": "Très vieille cartomancienne : voix fêlée, chantante, qui chuchote puis clame.",
+   "voix_en": "A very old woman, fortune teller from New Orleans, speaking French with a Creole lilt. Cracked, thin, theatrical female voice, sing-song, whispering then suddenly loud. Strong character acting, mysterious and comic.",
+   "graine": 32
+  },
+  "teeboy": {
+   "genre": "personne",
+   "corps": "Male_Adult_13",
+   "sexe": "M",
+   "nom": "Tee-Boy",
+   "voix": "Gardien énorme et timide : basse très grave, lente, cadienne ; marmonne.",
+   "voix_en": "A huge middle-aged night guard speaking French with a heavy slow Cajun drawl. Extremely deep gravelly bass male voice, low pitched, gruff but simple and friendly, mumbling to himself. Strong character acting, comic.",
+   "graine": 33,
+   "taille": 1.08
+  },
+  "marguerite": {
+   "genre": "personne",
+   "corps": "Female_Adult_01",
+   "sexe": "F",
+   "nom": "Mlle Marguerite",
+   "voix": "Marchande de pralines : chaude, ronde, rieuse.",
+   "voix_en": "A forty year old praline seller from New Orleans, speaking French with a soft Creole accent. Warm, round, lively female voice with a smile in it.",
+   "graine": 52
+  },
+  "minuit": {
+   "genre": "bete",
+   "espece": "chat",
+   "robe": "noir",
+   "nom": "Minuit"
+  },
+  "table": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      92,
+      92,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      76
+     ],
+     "couleur": [
+      0.05,
+      0.008,
+      0.09
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      84,
+      84,
+      74
+     ],
+     "p": [
+      0,
+      0,
+      38
+     ],
+     "couleur": [
+      0.035,
+      0.004,
+      0.07
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      17,
+      11,
+      1
+     ],
+     "p": [
+      18,
+      -16,
+      78
+     ],
+     "rot": [
+      0,
+      12,
+      0
+     ],
+     "couleur": [
+      0.75,
+      0.68,
+      0.5
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      17,
+      11,
+      1
+     ],
+     "p": [
+      22,
+      2,
+      78
+     ],
+     "rot": [
+      0,
+      -4,
+      0
+     ],
+     "couleur": [
+      0.75,
+      0.68,
+      0.5
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      17,
+      11,
+      1
+     ],
+     "p": [
+      17,
+      20,
+      78
+     ],
+     "rot": [
+      0,
+      -17,
+      0
+     ],
+     "couleur": [
+      0.55,
+      0.08,
+      0.06
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      17,
+      17,
+      17
+     ],
+     "p": [
+      -14,
+      0,
+      87
+     ],
+     "couleur": [
+      0.25,
+      0.45,
+      0.75
+     ]
+    },
+    {
+     "mesh": "/Game/Magie/SM_ombrelle1",
+     "p": [
+      -62,
+      38,
+      0
+     ]
+    },
+    {
+     "texte": "L'AVENIR 20 $",
+     "corps_lettres": 11,
+     "p": [
+      47,
+      0,
+      58
+     ],
+     "couleur": [
+      1.0,
+      0.75,
+      0.3
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      -10,
+      0,
+      108
+     ],
+     "candelas": 2.5,
+     "rayon": 220,
+     "couleur": [
+      0.75,
+      0.55,
+      1.0
+     ]
+    }
+   ]
+  },
+  "etal": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      66,
+      150,
+      82
+     ],
+     "p": [
+      0,
+      0,
+      41
+     ],
+     "couleur": [
+      0.12,
+      0.05,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      74,
+      160,
+      4
+     ],
+     "p": [
+      0,
+      0,
+      84
+     ],
+     "couleur": [
+      0.6,
+      0.25,
+      0.3
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      4
+     ],
+     "p": [
+      10,
+      -45,
+      88
+     ],
+     "couleur": [
+      0.25,
+      0.11,
+      0.035
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      4
+     ],
+     "p": [
+      10,
+      -12,
+      88
+     ],
+     "couleur": [
+      0.3,
+      0.13,
+      0.04
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      4
+     ],
+     "p": [
+      10,
+      21,
+      88
+     ],
+     "couleur": [
+      0.22,
+      0.09,
+      0.03
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      4
+     ],
+     "p": [
+      10,
+      52,
+      88
+     ],
+     "couleur": [
+      0.28,
+      0.12,
+      0.04
+     ]
+    },
+    {
+     "texte": "PRALINES",
+     "corps_lettres": 20,
+     "p": [
+      35,
+      0,
+      55
+     ],
+     "couleur": [
+      1.0,
+      0.85,
+      0.55
+     ]
+    }
+   ]
+  },
+  "bouquet": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      3,
+      3,
+      26
+     ],
+     "p": [
+      0,
+      0,
+      6
+     ],
+     "couleur": [
+      0.02,
+      0.1,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      9,
+      9,
+      9
+     ],
+     "p": [
+      0,
+      0,
+      22
+     ],
+     "couleur": [
+      0.7,
+      0.03,
+      0.08
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      8,
+      8,
+      8
+     ],
+     "p": [
+      6,
+      4,
+      19
+     ],
+     "couleur": [
+      0.85,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      8,
+      8,
+      8
+     ],
+     "p": [
+      -5,
+      5,
+      19
+     ],
+     "couleur": [
+      0.8,
+      0.75,
+      0.7
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      8,
+      8,
+      8
+     ],
+     "p": [
+      -3,
+      -6,
+      20
+     ],
+     "couleur": [
+      0.6,
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      7,
+      7,
+      7
+     ],
+     "p": [
+      5,
+      -5,
+      18
+     ],
+     "couleur": [
+      0.9,
+      0.3,
+      0.1
+     ]
+    }
+   ]
+  }
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "titre": "Les cartes de Philomène",
+   "sous_titre": "Une comédie de la place Jackson",
+   "duree_titre": 5.5,
+   "moment": "jour",
+   "joueur": [
+    1000,
+    21750,
+    20
+   ],
+   "cap": 130,
+   "presents": {
+    "table": {
+     "a": [
+      600,
+      22430,
+      20
+     ],
+     "cap": -90
+    },
+    "philomene": {
+     "a": [
+      600,
+      22515,
+      20
+     ],
+     "cap": -90,
+     "anim": "discussion"
+    },
+    "etal": {
+     "a": [
+      -2100,
+      22490,
+      20
+     ],
+     "cap": -90
+    },
+    "marguerite": {
+     "a": [
+      -2100,
+      22415,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "teeboy": {
+     "a": [
+      1200,
+      22150,
+      20
+     ],
+     "cap": 170,
+     "anim": "idle_neutral_01"
+    },
+    "minuit": {
+     "a": [
+      490,
+      22460,
+      20
+     ],
+     "cap": -90,
+     "anim": "assis"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      2400,
+      20000,
+      800
+     ],
+     "vers": [
+      1600,
+      21200,
+      330
+     ],
+     "regarde": [
+      200,
+      22800,
+      600
+     ],
+     "regarde_fin": [
+      "table",
+      0,
+      0,
+      100
+     ],
+     "champ": 55,
+     "champ_fin": 40,
+     "actions": [
+      {
+       "t": 1.5,
+       "dit": "À La Nouvelle-Orléans, on achète l'avenir pour vingt dollars. Il arrive qu'on tienne à se le faire livrer.",
+       "duree": 6.0,
+       "jeu": "amusé, sec",
+       "qui": "narrateur",
+       "jeu_tts": "Dry, darkly amused storyteller."
+      },
+      {
+       "t": 3.0,
+       "qui": "teeboy",
+       "va": [
+        [
+         740,
+         22300,
+         20
+        ]
+       ],
+       "vitesse": 70
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "philomene",
+      230,
+      -130,
+      165
+     ],
+     "vers": [
+      "philomene",
+      180,
+      -100,
+      155
+     ],
+     "regarde": [
+      "philomene",
+      0,
+      0,
+      122
+     ],
+     "champ": 34,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "tourne": "philomene"
+      },
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "regarde": "philomene"
+      },
+      {
+       "t": 0.0,
+       "qui": "philomene",
+       "regarde": "teeboy"
+      },
+      {
+       "t": 0.8,
+       "dit": "Je vois... je vois... Avant la nuit, un HOMME tombera, et celle que vous aimez sera libre !",
+       "duree": 5.4,
+       "jeu": "théâtrale, chuchote puis clame",
+       "geste": "montre_du_doigt",
+       "qui": "philomene",
+       "jeu_tts": "Theatrical prophecy: whispering, then suddenly shouting the word man."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "teeboy",
+      210,
+      70,
+      175
+     ],
+     "vers": [
+      "teeboy",
+      165,
+      55,
+      173
+     ],
+     "regarde": [
+      "teeboy",
+      0,
+      0,
+      165
+     ],
+     "champ": 28,
+     "flou": 2.2,
+     "actions": [
+      {
+       "t": 0.6,
+       "dit": "Tombera... comment ? ... C'est à moi de le pousser, c'est ça ?",
+       "duree": 4.8,
+       "jeu": "lent, terriblement sérieux",
+       "qui": "teeboy",
+       "jeu_tts": "Very slow, deadly serious mumbling, asking for instructions."
+      }
+     ]
+    }
+   ],
+   "suite": "philomene"
+  },
+  "philomene": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Mme Philomène",
+   "qui": "philomene",
+   "dialogue": "philomene",
+   "presents": {
+    "teeboy": {
+     "a": [
+      740,
+      22300,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    }
+   },
+   "suite": "ronde"
+  },
+  "ronde": {
+   "base": "philomene",
+   "type": "filer",
+   "objectif": "Suivez Tee-Boy sans qu'il s'en doute",
+   "qui": "teeboy",
+   "chemin": [
+    [
+     740,
+     22300,
+     20
+    ],
+    [
+     500,
+     21960,
+     20
+    ],
+    [
+     0,
+     21900,
+     20
+    ],
+    [
+     -800,
+     21900,
+     20
+    ],
+    [
+     -1500,
+     21930,
+     20
+    ],
+    [
+     -1500,
+     22360,
+     20
+    ],
+    [
+     -1980,
+     22380,
+     20
+    ]
+   ],
+   "vitesse": 78,
+   "trop_pres": 330,
+   "trop_loin": 2600,
+   "portee": 1100,
+   "essai_ecart": 800,
+   "vu_texte": "« Hé là, on me suit ? » Recommencez.",
+   "echec": "ronde",
+   "reprise": [
+    1000,
+    22100,
+    20,
+    180
+   ],
+   "presents": {
+    "teeboy": {
+     "a": [
+      740,
+      22300,
+      20
+     ],
+     "cap": 180
+    }
+   },
+   "pauses": [
+    {
+     "i": 2,
+     "duree": 3.4,
+     "anim": "idle_look_around_02",
+     "regard": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "dit": "Personne ? ... Personne.",
+       "duree": 2.6,
+       "jeu": "à lui-même",
+       "qui": "teeboy",
+       "jeu_tts": "Muttering to himself, very low."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "duree": 4.0,
+     "anim": "essuie_front",
+     "actions": [
+      {
+       "t": 0.2,
+       "dit": "Il rentre à sept heures. Le quai est glissant. C'est pas pousser, ça. C'est aider.",
+       "duree": 3.6,
+       "jeu": "répète, terrorisé",
+       "qui": "teeboy",
+       "jeu_tts": "Rehearsing an excuse under his breath, terrified, mumbling."
+      }
+     ]
+    }
+   ],
+   "suite": "pralines"
+  },
+  "pralines": {
+   "base": "ronde",
+   "type": "cinema",
+   "nom": "pralines",
+   "cacher_joueur": true,
+   "presents": {
+    "teeboy": {
+     "a": [
+      -1980,
+      22360,
+      20
+     ],
+     "vers": "marguerite"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      330,
+      190,
+      165
+     ],
+     "vers": [
+      "marguerite",
+      260,
+      140,
+      160
+     ],
+     "regarde": [
+      "marguerite",
+      40,
+      0,
+      120
+     ],
+     "champ": 36,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "tourne": "marguerite"
+      },
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "regarde": "marguerite"
+      },
+      {
+       "t": 0.2,
+       "qui": "marguerite",
+       "regarde": "teeboy"
+      },
+      {
+       "t": 0.8,
+       "dit": "Trois, comme d'habitude, Tee-Boy ?",
+       "duree": 3.0,
+       "jeu": "souriante",
+       "qui": "marguerite",
+       "jeu_tts": "Bright, warm, teasing."
+      },
+      {
+       "t": 4.2,
+       "dit": "Votre mari... il rentre à quelle heure, ce soir ?",
+       "duree": 3.0,
+       "jeu": "bafouille",
+       "qui": "teeboy",
+       "jeu_tts": "Stammering, too casual to be innocent, very low."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "marguerite",
+      200,
+      -90,
+      162
+     ],
+     "vers": [
+      "marguerite",
+      170,
+      -75,
+      160
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      152
+     ],
+     "champ": 28,
+     "flou": 2.0,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "va": [
+        [
+         -1400,
+         22050,
+         20
+        ],
+        [
+         -900,
+         21950,
+         20
+        ]
+       ],
+       "vitesse": 130
+      },
+      {
+       "t": 2.0,
+       "qui": "marguerite",
+       "regarde": "teeboy"
+      },
+      {
+       "t": 2.2,
+       "dit": "Elle avait beaucoup de fond de teint sur la joue gauche. Il a vu. Vous aussi.",
+       "duree": 3.8,
+       "jeu": "sombre, posé",
+       "qui": "narrateur",
+       "jeu_tts": "Low and grave."
+      }
+     ]
+    }
+   ],
+   "suite": "marguerite"
+  },
+  "marguerite": {
+   "base": "pralines",
+   "type": "parler",
+   "objectif": "Faites parler Mlle Marguerite",
+   "qui": "marguerite",
+   "dialogue": "marguerite",
+   "suite": "bouquet"
+  },
+  "bouquet": {
+   "base": "marguerite",
+   "type": "prendre",
+   "objectif": "Prenez les fleurs sur la table de Philomène",
+   "objet": "bouquet",
+   "invite": "F  Prendre les fleurs",
+   "distance": 230,
+   "presents": {
+    "bouquet": {
+     "a": [
+      625,
+      22400,
+      100
+     ]
+    },
+    "teeboy": {
+     "a": [
+      -3700,
+      21800,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_waiting_01"
+    },
+    "minuit": {
+     "a": [
+      460,
+      22340,
+      20
+     ],
+     "cap": 180,
+     "anim": "debout"
+    }
+   },
+   "suite": "chat"
+  },
+  "chat": {
+   "base": "bouquet",
+   "type": "cinema",
+   "nom": "chat",
+   "cacher_joueur": true,
+   "presents": {
+    "minuit": {
+     "a": [
+      460,
+      22340,
+      20
+     ],
+     "cap": 180,
+     "anim": "debout"
+    }
+   },
+   "plans": [
+    {
+     "duree": 6,
+     "de": [
+      "minuit",
+      190,
+      -110,
+      70
+     ],
+     "vers": [
+      "minuit",
+      160,
+      -90,
+      62
+     ],
+     "regarde": [
+      "minuit",
+      0,
+      0,
+      30
+     ],
+     "champ": 36,
+     "actions": [
+      {
+       "t": 0.5,
+       "dit": "Ma carte ! La Mort ! Ce chat de malheur emporte la Mort ! S'il la lui montre, c'est fini !",
+       "duree": 4.6,
+       "jeu": "hurle, outrée",
+       "qui": "philomene",
+       "jeu_tts": "Outraged screaming, comic."
+      },
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/chat_miaule_0",
+       "a": "minuit",
+       "volume": 1.0
+      }
+     ]
+    },
+    {
+     "duree": 4.5,
+     "de": [
+      "minuit",
+      260,
+      140,
+      120
+     ],
+     "vers": [
+      "minuit",
+      260,
+      140,
+      110
+     ],
+     "regarde": [
+      "minuit",
+      0,
+      0,
+      25
+     ],
+     "champ": 42,
+     "actions": [
+      {
+       "t": 0.6,
+       "qui": "minuit",
+       "va": [
+        [
+         0,
+         22000,
+         20
+        ],
+        [
+         -1200,
+         21880,
+         20
+        ]
+       ],
+       "vitesse": 330
+      }
+     ]
+    }
+   ],
+   "suite": "course"
+  },
+  "course": {
+   "base": "chat",
+   "type": "poursuivre",
+   "objectif": "Rattrapez Minuit !",
+   "qui": "minuit",
+   "chemin": [
+    [
+     460,
+     22340,
+     20
+    ],
+    [
+     0,
+     22000,
+     20
+    ],
+    [
+     -1200,
+     21880,
+     20
+    ],
+    [
+     -2400,
+     21860,
+     20
+    ],
+    [
+     -3400,
+     21850,
+     20
+    ],
+    [
+     -4300,
+     21500,
+     20
+    ],
+    [
+     -4680,
+     20800,
+     20
+    ],
+    [
+     -4700,
+     19000,
+     20
+    ],
+    [
+     -4700,
+     17600,
+     20
+    ]
+   ],
+   "vitesse": 400,
+   "rattraper": 190,
+   "perdu": 4200,
+   "au_moins": 4200,
+   "echec_texte": "Minuit s'est volatilisé. Comme tout bon chat noir.",
+   "echec": "course",
+   "reprise": [
+    600,
+    22100,
+    20,
+    180
+   ],
+   "presents": {
+    "minuit": {
+     "a": [
+      460,
+      22340,
+      20
+     ],
+     "cap": 180
+    }
+   },
+   "suite": "teeboy"
+  },
+  "teeboy": {
+   "base": "course",
+   "type": "parler",
+   "objectif": "La carte est là, devant Tee-Boy. Parlez-lui.",
+   "qui": "teeboy",
+   "dialogue": "teeboy",
+   "presents": {
+    "teeboy": {
+     "a": [
+      -4000,
+      21740,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "minuit": {
+     "garder": true,
+     "a": [
+      -4300,
+      21500,
+      20
+     ],
+     "anim": "assis"
+    }
+   },
+   "suite": [
+    {
+     "si": [
+      "les_cartes.verite"
+     ],
+     "vers": "fin_verite"
+    },
+    {
+     "vers": "fin_ruse"
+    }
+   ]
+  },
+  "fin_verite": {
+   "type": "cinema",
+   "nom": "fin_verite",
+   "cacher_joueur": true,
+   "moment": "soir",
+   "presents": {
+    "table": {
+     "a": [
+      600,
+      22430,
+      20
+     ],
+     "cap": -90
+    },
+    "philomene": {
+     "a": [
+      600,
+      22515,
+      20
+     ],
+     "cap": -90,
+     "anim": "discussion"
+    },
+    "etal": {
+     "a": [
+      -2100,
+      22490,
+      20
+     ],
+     "cap": -90
+    },
+    "marguerite": {
+     "a": [
+      -2100,
+      22415,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "teeboy": {
+     "a": [
+      -1950,
+      22330,
+      20
+     ],
+     "vers": "marguerite",
+     "anim": "idle_neutral_01"
+    },
+    "minuit": {
+     "a": [
+      -2190,
+      22300,
+      20
+     ],
+     "cap": -90,
+     "anim": "assis"
+    },
+    "bouquet": {
+     "main": "teeboy"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "marguerite",
+      340,
+      200,
+      165
+     ],
+     "vers": [
+      "marguerite",
+      250,
+      140,
+      158
+     ],
+     "regarde": [
+      "marguerite",
+      40,
+      10,
+      125
+     ],
+     "champ": 36,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "tourne": "marguerite"
+      },
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "regarde": "marguerite"
+      },
+      {
+       "t": 0.0,
+       "qui": "marguerite",
+       "regarde": "teeboy"
+      },
+      {
+       "t": 1.0,
+       "dit": "Mademoiselle. J'ai failli faire une chose grave. À la place j'apporte des fleurs. Venez au commissariat. Après, où vous voulez.",
+       "duree": 6.0,
+       "jeu": "d'une traite, les yeux fermés",
+       "qui": "teeboy",
+       "jeu_tts": "All in one breath, terribly shy, very deep and slow at first then rushing."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      190,
+      -95,
+      162
+     ],
+     "vers": [
+      "marguerite",
+      160,
+      -80,
+      158
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      150
+     ],
+     "champ": 28,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.5,
+       "qui": "marguerite",
+       "anim": "gestic_laugh_low",
+       "duree": 2.5
+      },
+      {
+       "t": 1.0,
+       "dit": "Il m'emmène chez les flics avec des fleurs. ... Oui. Donnez-moi votre bras.",
+       "duree": 5.5,
+       "jeu": "éclate de rire, attendrie",
+       "qui": "marguerite",
+       "jeu_tts": "Bursting into warm laughter, touched."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -1400,
+      21400,
+      300
+     ],
+     "vers": [
+      -900,
+      20800,
+      480
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      90
+     ],
+     "champ": 42,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Un homme tomba, en effet : trois ans ferme. Philomène augmenta ses tarifs.",
+       "duree": 5.5,
+       "jeu": "amusé, tendre",
+       "qui": "narrateur",
+       "jeu_tts": "Amused and tender."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_verite"
+  },
+  "fin_ruse": {
+   "type": "cinema",
+   "nom": "fin_ruse",
+   "cacher_joueur": true,
+   "moment": "soir",
+   "presents": {
+    "table": {
+     "a": [
+      600,
+      22430,
+      20
+     ],
+     "cap": -90
+    },
+    "philomene": {
+     "a": [
+      600,
+      22515,
+      20
+     ],
+     "cap": -90,
+     "anim": "discussion"
+    },
+    "etal": {
+     "a": [
+      -2100,
+      22490,
+      20
+     ],
+     "cap": -90
+    },
+    "marguerite": {
+     "a": [
+      -2100,
+      22415,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "teeboy": {
+     "a": [
+      -1950,
+      22330,
+      20
+     ],
+     "vers": "marguerite",
+     "anim": "idle_neutral_01"
+    },
+    "minuit": {
+     "a": [
+      -2190,
+      22300,
+      20
+     ],
+     "cap": -90,
+     "anim": "assis"
+    },
+    "bouquet": {
+     "main": "teeboy"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      340,
+      200,
+      165
+     ],
+     "vers": [
+      "marguerite",
+      260,
+      150,
+      158
+     ],
+     "regarde": [
+      "marguerite",
+      40,
+      10,
+      120
+     ],
+     "champ": 36,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "tourne": "marguerite"
+      },
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "regarde": "marguerite"
+      },
+      {
+       "t": 0.0,
+       "qui": "marguerite",
+       "regarde": "teeboy"
+      },
+      {
+       "t": 0.8,
+       "dit": "Les cartes disent... départ. Car de neuf heures. Mobile.",
+       "duree": 4.2,
+       "jeu": "récite, se trompe",
+       "qui": "teeboy",
+       "jeu_tts": "Reciting a lesson badly, hesitant, deep."
+      },
+      {
+       "t": 4.6,
+       "qui": "teeboy",
+       "va": [
+        [
+         -2060,
+         22390,
+         20
+        ]
+       ],
+       "vitesse": 160
+      },
+      {
+       "t": 5.0,
+       "son": "/Game/Sons/chat_miaule_1",
+       "a": "minuit",
+       "volume": 1.0
+      },
+      {
+       "t": 5.6,
+       "qui": "teeboy",
+       "penche": 46,
+       "descente": 34
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      170,
+      -90,
+      160
+     ],
+     "vers": [
+      "marguerite",
+      150,
+      -75,
+      156
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      140
+     ],
+     "champ": 32,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "place": [
+        -2070,
+        22375,
+        20
+       ],
+       "cap": 170
+      },
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "penche": 30,
+       "descente": 40
+      },
+      {
+       "t": 0.0,
+       "qui": "marguerite",
+       "tourne": "teeboy"
+      },
+      {
+       "t": 0.6,
+       "dit": "Vous tombez à genoux, au milieu de la place ? ... C'est une demande, ça ?",
+       "duree": 5.2,
+       "jeu": "rit aux larmes",
+       "qui": "marguerite",
+       "jeu_tts": "Laughing and crying at the same time."
+      },
+      {
+       "t": 6.0,
+       "dit": "...Si on veut.",
+       "duree": 1.8,
+       "jeu": "petit, ravi",
+       "qui": "teeboy",
+       "jeu_tts": "Tiny voice, delighted, very deep."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -1400,
+      21400,
+      300
+     ],
+     "vers": [
+      -900,
+      20800,
+      480
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      90
+     ],
+     "champ": 42,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Octave les chercha sur le quai, ivre. Le quai était glissant. Personne ne l'a poussé. Presque personne.",
+       "duree": 5.5,
+       "jeu": "pince-sans-rire",
+       "qui": "narrateur",
+       "jeu_tts": "Deadpan and delighted."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_ruse"
+  },
+  "fini_verite": {
+   "type": "fin",
+   "titre": "Trois ans ferme",
+   "texte": "Tee-Boy n'a tué personne. Marguerite a porté plainte, et un homme est bien tombé.",
+   "fin": "verite"
+  },
+  "fini_ruse": {
+   "type": "fin",
+   "titre": "Le car de neuf heures",
+   "texte": "Marguerite et Tee-Boy sont à Mobile. Octave a été repêché à l'aube. Les cartes ne disent pas comment.",
+   "fin": "ruse"
+  }
+ },
+ "dialogues": {
+  "philomene": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "philomene",
+       "texte": "Toi qui retrouves les choses perdues ! Ce gros a perdu la tête.",
+       "emotion": "trouble",
+       "jeu": "théâtrale, puis terre à terre",
+       "jeu_tts": "Theatrical then suddenly practical."
+      },
+      {
+       "qui": "philomene",
+       "texte": "Je lui ai dit qu'un homme tomberait. Je le dis à tout le monde ! Lui, il est allé mesurer la profondeur du fleuve.",
+       "emotion": "agace",
+       "jeu": "vexée, rapide",
+       "geste": "montre_du_doigt",
+       "jeu_tts": "Fast, annoyed, sing-song."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Dites-lui que c'est faux.",
+       "vers": "rendre"
+      },
+      {
+       "texte": "Quel homme ?",
+       "vers": "qui"
+      }
+     ]
+    },
+    "rendre": {
+     "lignes": [
+      {
+       "qui": "philomene",
+       "texte": "Que Philomène s'est trompée ? Jamais. Et il ne me croirait pas : il a payé.",
+       "emotion": "agace",
+       "jeu": "indignée",
+       "geste": "secoue_la_tete",
+       "jeu_tts": "Scandalized, high and cracked."
+      }
+     ],
+     "vers": "qui"
+    },
+    "qui": {
+     "lignes": [
+      {
+       "qui": "philomene",
+       "texte": "La marchande de pralines a un mari. Un mari à gifles. S'il arrive un malheur, la police viendra à ma table. Suis-le.",
+       "emotion": "mefiant",
+       "jeu": "conspiratrice",
+       "jeu_tts": "Conspiratorial whisper, comic."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je vais l'empêcher.",
+       "vers": "ok"
+      },
+      {
+       "texte": "Et j'y gagne quoi ?",
+       "vers": "gagne"
+      }
+     ]
+    },
+    "gagne": {
+     "lignes": [
+      {
+       "qui": "philomene",
+       "texte": "Ton avenir ! Et l'heure de ta mort, à moitié prix.",
+       "emotion": "amuse",
+       "jeu": "maligne",
+       "geste": "hausse_les_epaules",
+       "jeu_tts": "Sly and sing-song."
+      }
+     ],
+     "vers": "ok"
+    },
+    "ok": {
+     "lignes": [
+      {
+       "qui": "philomene",
+       "texte": "File ! Le soleil ne fait pas crédit, et la police non plus.",
+       "emotion": "presse",
+       "jeu": "pressante",
+       "jeu_tts": "Urgent and sing-song."
+      }
+     ]
+    }
+   }
+  },
+  "marguerite": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "marguerite",
+       "texte": "Tee-Boy ? Trois pralines par jour depuis le printemps. Aujourd'hui, il m'a demandé l'heure de mon mari.",
+       "emotion": "chaleureux",
+       "jeu": "amusée, un peu rêveuse",
+       "geste": "sourit",
+       "jeu_tts": "Warm, amused, a little dreamy."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Votre joue...",
+       "vers": "reste"
+      },
+      {
+       "texte": "Il vous fait peur ?",
+       "vers": "collegue"
+      }
+     ]
+    },
+    "collegue": {
+     "lignes": [
+      {
+       "qui": "marguerite",
+       "texte": "Tee-Boy ? Il demande pardon aux pigeons. Celui qui me fait peur rentre à sept heures.",
+       "emotion": "amuse",
+       "jeu": "rit jaune",
+       "geste": "rit",
+       "jeu_tts": "A dry, uneasy laugh."
+      }
+     ],
+     "vers": "reste"
+    },
+    "reste": {
+     "lignes": [
+      {
+       "qui": "marguerite",
+       "texte": "Une porte. Mon mari dit que je me cogne beaucoup aux portes.",
+       "emotion": "emu",
+       "jeu": "se confie, plus bas",
+       "geste": "detourne_le_regard",
+       "jeu_tts": "Confiding, softer."
+      },
+      {
+       "qui": "marguerite",
+       "texte": "Si un homme m'apportait les fleurs de Philomène, je crois que je partirais avec lui ce soir. C'est idiot, hein ?",
+       "emotion": "chaleureux",
+       "jeu": "malicieuse",
+       "jeu_tts": "Playful hint."
+      }
+     ]
+    }
+   }
+  },
+  "teeboy": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "teeboy",
+       "texte": "Ce chat m'a mis la Mort sur le soulier. ... C'est un signe, ça, non ? C'est pour ce soir.",
+       "emotion": "trouble",
+       "jeu": "bouleversé, très lent",
+       "jeu_tts": "Shaken, very slow deep mumbling."
+      },
+      {
+       "qui": "teeboy",
+       "texte": "Et vous, vous faites quoi avec ces fleurs ?",
+       "emotion": "mefiant",
+       "jeu": "soupçonneux",
+       "geste": "croise_les_bras",
+       "jeu_tts": "Gruff and suspicious."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Elle partirait avec un homme qui apporte des fleurs. Pas avec un meurtrier.",
+       "vers": "verite"
+      },
+      {
+       "texte": "La Mort, dans les cartes, c'est un départ. Emmenez-la à Mobile.",
+       "vers": "ruse"
+      }
+     ]
+    },
+    "verite": {
+     "lignes": [
+      {
+       "qui": "teeboy",
+       "texte": "Pas avec un... Je regardais l'eau depuis midi, vous savez. ... Donnez les fleurs.",
+       "emotion": "emu",
+       "jeu": "la voix tremble",
+       "jeu_tts": "Deep voice trembling with hope."
+      }
+     ],
+     "retenir": [
+      "les_cartes.verite"
+     ]
+    },
+    "ruse": {
+     "lignes": [
+      {
+       "qui": "teeboy",
+       "texte": "Un départ... C'est moins fatigant qu'un meurtre. D'accord. Mobile.",
+       "emotion": "presse",
+       "jeu": "résigné, comique",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Resigned, comic, slow."
+      }
+     ],
+     "retenir": [
+      "les_cartes.ruse"
+     ]
+    }
+   }
+  }
+ }
+}
