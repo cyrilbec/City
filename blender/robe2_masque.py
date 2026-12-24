@@ -67,7 +67,7 @@ for _ in range(3):   # recule de trois rangs de sommets : bord du masque loin de
     x=c.copy(); x[E[:,0]]&=c[E[:,1]]; x[E[:,1]]&=c[E[:,0]]; c=x
 h=c[inv]
 h|=(V[:,2]>0.66)&(V[:,2]<1.05)&(jambe>0.6)&(abs(V[:,0])<0.27)     # sous la jupe : caché en entier, 19 cm au-dessus du genou
-h&=~((V[:,2]>1.24)&(abs(V[:,0])<0.09))                            # encolure : rien d'ôté
+h&=~((V[:,2]>1.24)&(abs(V[:,0])<0.09)&(V[:,1]<V[:,1].mean()))   # encolure (devant seulement, le dos est couvert) : rien d'ôté
 h&=V[:,2]>0.66
 print('masque',len(V),h.sum(),brut,c.sum(),'z',V[h,2].min(),V[h,2].max(),'x',V[h,0].min(),V[h,0].max())
 cur=[(0.58,.7),(.7,.8),(.8,.9),(.9,1.),(1.,1.1),(1.1,1.2),(1.2,1.3),(1.3,1.4)]

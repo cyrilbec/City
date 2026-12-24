@@ -1208,11 +1208,18 @@ Réglage « Génération d'images (DLSS) » du menu (touche O) : non, x2, x3, x4
 
 ## Jupe et cheveux de Camille (23/12/2026)
 
-**Jupe de Camille, version du 23/12 (`CA_Robe3`, construite, pas encore dans le jeu).** La jupe du 20/12 ne bougeait pas : `bind_to_leader_component` remplaçait sa simulation par celle du corps, qui n'en a pas. Ne jamais remettre ce réglage à `True`.
+**Jupe de Camille, version du 23/12 (`CA_Robe3`, dans le jeu).** La jupe du 20/12 ne bougeait pas : `bind_to_leader_component` remplaçait sa simulation par celle du corps, qui n'en a pas. Ne jamais remettre ce réglage à `True`.
 
 La nouvelle est portée par le bassin et les jambes (`robe_poids.py`), et simulée autour de cette base dans la limite de `VC_ROBE2_ECART` (17 cm à l'ourlet) avec une butée `VC_ROBE2_BUTEE` (4 cm).
 
-Chaîne : `robe2_camille.py`, `robe2_masque.py`, puis `VC_ROBE=corps2,jupe3` et `VC_ROBE=simuler` (`VC_ROBE_ANCIENNE=1` pour revenir). Essai : `python unreal/scripts/essai_robe.py <nom> --variantes a=CA_Robe3 [--vues]` avec `VC_LIE=0 VC_CORPS=SKM_Camille_Habillee`.
+Chaîne : voir « Haut de la robe et réparation » ci-dessous (`VC_ROBE=simuler` avec `VC_ROBE_ANCIENNE=1` pour revenir à l'ancienne jupe). Essai : `python unreal/scripts/essai_robe.py <nom> --variantes a=CA_Robe3 [--vues]` avec `VC_LIE=0 VC_CORPS=SKM_Camille_Habillee`.
+
+**Haut de la robe et réparation (24/12).** Le corsage et les manches ne sont plus un tissu (`CA_Robe2Haut`, maillage de simulation troué : accrocs à l'épaule, aux coudes et dans le dos) mais un maillage de peau, `Robe2/SKM_Camille_Haut` (composant `Haut` du BP). `blender/robe2_haut.py` part de `haut_rendu.fbx` : manches coupées au-dessus du coude et finies par un revers, fentes d'emmanchure fermées, poids du corps lissés. Puis `robe2_masque.py`, puis `VC_ROBE=corps2,poids2,construire2jupe,haut4,haut4bp python unreal/scripts/robe.py` (en commandlet : `-run=pythonscript`). La ceinture de la jupe suit les poids du corps de 98 à 105 cm (plus de jour à la taille en se pliant).
+
+- `SKM_Camille_Haut` doit prendre les os de son maillage (`use_mesh_bone_proportions`), sinon le haut se détache d'elle. Pour les refaire : retirer le `.uasset`, Unreal fermé, puis `haut4`.
+- `MaxDistance` et la butée ne se changent pas en jeu (propriétés non animables du tissu) : l'interacteur les accepte sans effet.
+- Gros plans de contrôle : `-VCRobePlans=<dossier> -VCRobeParcours="x,y,z,cap" [-VCRobeSegments=...]` (marche, course, demi-tour, sauts, roulade) ; poses de rencontres avec `-VCRencontreEssai=<dossier>`.
+- Reste : à genoux, la base de la jupe (mélange des deux cuisses) fait un pan tendu devant le genou levé, avec de petits passages du genou ; assise, le tissu déborde en ailes derrière la chaise ; bras levé, l'encolure s'ouvre en ovale à l'épaule et laisse voir la peau et le sous-vêtement (c'est le bord du vêtement, pas une déchirure ; une doublure posée sur le corps n'y a rien changé) ; à la réception d'un saut, un petit passage de peau en haut de l'épaule.
 
 Pièges : le moteur renumérote les sommets du tube à l'import (porter les cartes de poids dans le maillage, jamais des listes de numéros) ; un tissu encore référencé n'est pas supprimé et le nouveau prend un autre nom (retirer le fichier Unreal fermé avant de reconstruire).
 
@@ -1320,3 +1327,13 @@ Petites scènes jouées avec un personnage inventé ou un animal : approche, inv
 - Console : `vc.rencontres` (0 = aucune), `vc.rencontres.camera` (0 = caméra du jeu), `vc.rencontres.flou`.
 - Essai scripté : `-game -VCRencontreEssai=<dossier> [-VCRencontres=id,id]` (captures et `mesures.txt`, puis quitte).
 - Version empaquetée non essayée (les formes de `/Engine/BasicShapes` et `EmissiveMeshMaterial` sont à vérifier à la cuisson).
+
+## Conduite et course (greffon `Plugins/VCCourse`, 24/12/2026)
+
+Étape d'histoire `course`, inscrite par `VC_OBJECTIF` sans toucher à VCHistoires. Première histoire : « Course de corbillards ».
+
+- **Conduite arcade écrite en C++** (`VCVehicule.cpp`), pas ChaosVehicles : les voitures de la ville sont des maillages fixes sans squelette ni roues simulables, et les modèles de `TP_VehicleAdv` sont des voitures modernes. Modèle « bicyclette », frein à main, quatre lancers pour l'assiette, sphères balayées contre le décor, disques contre passants et circulation (jamais traversés).
+- Commandes : Z Q S D ou flèches, Espace (frein à main), H (klaxon), C (regarder derrière), R (remettre sur le parcours) ; manette : gâchettes, stick gauche, RB, Y. Le personnage, caché, suit la voiture.
+- `VCObstacles.cpp` : relève passants et voitures de `VCFoule` ; retire la circulation de la rue du parcours. `VCFoule` voit en retour la voiture (`UVCFouleSousSysteme::SignalerVehicule`) : la circulation s'arrête, les passants n'entrent pas dedans.
+- Clés : `depart` `[x, y, z, cap]`, `route` `[[x, y, z]…]` (points de passage), obligatoires ; `pilote` (trajet suivi par l'essai et la remise en route), `vehicule` `{mesh, teinte, phares, lacet}`, `rayon`, `rival` `{depart, chemin, vitesse, retard, vehicule}`, `passages` `[{i, actions}]`, `choc`, `pieton`, `devant`, `derriere` (listes d'actions, une par occurrence), `temps` + `echec_texte`, `degats_max` + `casse_texte`, `abime` (% de dégâts) + `actions`, `corridor`, `attente`, `echec`, `reprise`. Issues pour `suite` : `gagne`, `perdu`.
+- Essai : `-VCHistoire=course_corbillards -VCHistoireEtape=course`. `-VCCourseVise=pieton` ou `auto` : le pilote fonce sur le passant ou le véhicule le plus proche ; le journal (`LogVCCourse`) donne le plus petit écart mesuré.

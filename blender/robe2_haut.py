@@ -3,6 +3,7 @@
 Le corsage était un tissu entièrement attaché aux os, dont le maillage simulé, réduit à 10 %, était troué : à l'épaule, aux coudes et dans le dos, le maillage affiché qui le suivait
 se déchirait. Ici : les manches, chiffonnées et percées au coude, sont coupées net au-dessus du coude et finies par un revers ; les petits trous sont bouchés ; chaque sommet reçoit les
 poids du corps, lissés sur la surface. Deux sommets à la même place ont les mêmes poids : aucune couture ne peut s'ouvrir.
+Les fentes d'emmanchure restantes sont fermées en éventail.
 
     blender.exe -b --factory-startup -P blender/robe2_haut.py -- [dossier de robe2]
 
@@ -174,6 +175,41 @@ for b in boucles(bm):
     bmesh.ops.triangulate(bm, faces=faces)
     bouchees += 1
     ajoutees += len(faces)
+# 1 bis. les fentes d'emmanchure restantes (contours ramifiés, que holes_fill laisse) s'ouvraient en trou à l'épaule quand le bras se lève : fermées en éventail depuis leur centre
+eventails = 0
+for b in boucles(bm):
+    bouts = {v for e in b for v in e.verts}
+    c = sum((M @ v.co for v in bouts), Vector()) / len(bouts)
+    long = sum((M @ e.verts[0].co - M @ e.verts[1].co).length for e in b)
+    if not (0.02 < long < MANCHE and 0.11 < abs(c.x) < 0.2 and c.z > 1.18):
+        continue
+    centre = bm.verts.new(M.inverted() @ (c - Vector((0.006 if c.x > 0 else -0.006, 0, 0))))      # un peu rentré
+    solde, uvs, faces = {}, {}, []
+    for e in b:
+        l = e.link_loops[0]
+        v1, v2 = l.vert, l.link_loop_next.vert
+        if uv:
+            uvs[v1], uvs[v2] = l[uv].uv.copy(), l.link_loop_next[uv].uv.copy()
+        solde[v1] = solde.get(v1, 0) + 1
+        solde[v2] = solde.get(v2, 0) - 1
+        faces.append((v2, v1, centre))
+    plus = [v for v, k in solde.items() for _ in range(max(k, 0))]           # bouts d'un contour qui ne se referme pas : reliés deux à deux, au plus près
+    moins = [v for v, k in solde.items() for _ in range(max(-k, 0))]
+    for v in plus:
+        if moins:
+            w = min(moins, key=lambda o: (o.co - v.co).length)
+            moins.remove(w)
+            faces.append((v, w, centre))
+    for t in faces:
+        if len(set(t)) < 3 or bm.faces.get(t):
+            continue
+        f = bm.faces.new(t)
+        f.smooth = True
+        if uv:
+            for m in f.loops:
+                m[uv].uv = uvs.get(m.vert, next(iter(uvs.values())))
+    eventails += 1
+print(f"[haut] fentes d'emmanchure fermées en éventail : {eventails}")
 bm.normal_update()
 print(f"[haut] fentes bouchées : {bouchees} ({ajoutees} faces)")
 

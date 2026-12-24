@@ -713,7 +713,6 @@ struct FVCSceneCafe : public FVCRencontre
 	float Plateau = 74.f, Assise = 46.f;
 	int32 Dit = 0;
 	bool bCroque = false, bTinte = false, bSiege = false;
-	FVector Visee = FVector::ZeroVector;      // correction de la main pour que la tasse arrive aux lèvres
 
 	FVector Chaise(float Sens) const { return Lieu + Dir(Cap) * Sens * float(Nombre(Cfg, TEXT("ecart"), 58.0)); }
 	virtual void Monter() override
@@ -780,7 +779,6 @@ struct FVCSceneCafe : public FVCRencontre
 	virtual void Debut() override
 	{
 		Dit = 0; bCroque = bTinte = false;
-		Visee = FVector::ZeroVector;
 		bSiege = true;
 		In->SiegeMobile(FVector(Chaise(-1.f).X, Chaise(-1.f).Y, Lieu.Z + Assise), Cap, Lieu.Z);
 		Dire(Nom, TEXT("Assieds-toi donc, ils sortent de la friture."), 3.5f);
@@ -807,7 +805,6 @@ struct FVCSceneCafe : public FVCRencontre
 		const float Pr = bCafe ? Prend2 : Prend;
 		FVector Md = FMath::Lerp(Reposee + Dr * 17.f, Objet, double(Pr));
 		Md = FMath::Lerp(Md, Levre - Av * 4.f, double(Mo)) + HAUT * (9.f * FMath::Sin(PI * Mo));
-		Md += Visee * Mo;
 		Cam.Main[1] = Md;
 		Cam.PoidsMain[1] = Lisse(0.8f, 2.2f, TPhase);
 		Cam.Doigts[1] = FMath::Lerp((Av - Dr * 0.3f - HAUT * 0.15f), (-Dr * 0.7f + HAUT * 0.55f - Av * 0.2f), double(Mo)).GetSafeNormal();
@@ -824,12 +821,7 @@ struct FVCSceneCafe : public FVCRencontre
 		const FVector Prise = FMath::Lerp(Vraie, Doigt, 0.7);
 		const bool bTientB = !bCafe && C > 0.95f && C < 4.9f, bTientT = bCafe && C > 6.7f && C < 10.9f;
 		if (Beignet.C.IsValid()) Beignet.C->SetWorldLocation(bTientB ? Prise : PosB);
-		// la tasse quitte peu à peu les doigts pour les lèvres ; la main, corrigée d'après l'écart, la rejoint (la tasse passait à côté de la bouche)
-		const FVector AuxLevres = Tete + Av * 13.f + HAUT * 0.5f;
-		const FVector DansMain = Prise - Dr * 4.f;
-		if (bTientT && Monte2 > 0.2f) Visee = (Visee + (AuxLevres - DansMain) * FMath::Min(1.f, Dt * 3.f) * Monte2).GetClampedToMaxSize(16.f);
-		const float Colle = bTientT ? Lisse(0.55f, 0.95f, Monte2) : 0.f;
-		if (Tasse[1].C.IsValid()) Tasse[1].C->SetWorldLocationAndRotation(bTientT ? FMath::Lerp(DansMain, AuxLevres, double(Colle)) : PosT, FRotator(bTientT ? 28.f * Monte2 : 0.f, Cap, 0));
+		if (Tasse[1].C.IsValid()) Tasse[1].C->SetWorldLocationAndRotation(bTientT ? Prise - Dr * 4.f : PosT, FRotator(bTientT ? 28.f * Monte2 : 0.f, Cap, 0));
 		if (!bCafe && Monte > 0.95f && !bCroque) { bCroque = true; Son(TEXT("croque"), Levre, 0.6f); if (Beignet.C.IsValid()) Beignet.C->SetWorldScale3D(FVector(0.043f, 0.05f, 0.032f)); }
 		if (bCafe && C > 10.9f && !bTinte) { bTinte = true; Son(TEXT("tasse"), PosT, 0.5f); }
 		if (C < 0.3f) { bCroque = bTinte = false; if (Beignet.C.IsValid()) Beignet.C->SetWorldScale3D(FVector(0.065f, 0.065f, 0.036f)); }

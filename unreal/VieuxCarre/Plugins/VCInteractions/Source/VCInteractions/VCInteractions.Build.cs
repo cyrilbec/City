@@ -7,6 +7,6 @@ public class VCInteractions : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "Slate", "SlateCore", "RHI", "RenderCore", "VCAnimaux", "VCChargement", "ChaosClothAssetEngine" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "Slate", "SlateCore", "RHI", "RenderCore", "VCAnimaux", "VCChargement" });
 	}
 }

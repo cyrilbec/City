@@ -985,11 +985,12 @@ def haut4():
     log("poids du haut :", len(pts), "sommets,", len(os_), "os ; écart de position max", round(loin, 3), "cm")
     if loin > 0.2:
         raise RuntimeError("haut_peau.fbx et haut_poids.json ne se correspondent pas")
-    if EAL.does_asset_exist(HAUT4):
+    if EAL.does_asset_exist(HAUT4):        # garde les os de l'asset en place ; pour les refaire, retirer le fichier Unreal fermé
         sk = unreal.load_asset(HAUT4)
         unreal.GeometryScript_AssetUtils.copy_mesh_to_skeletal_mesh(dm, sk, unreal.GeometryScriptCopyMeshToAssetOptions(), unreal.GeometryScriptMeshWriteLOD())
     else:
         o = unreal.GeometryScriptCreateNewSkeletalMeshAssetOptions()
+        o.set_editor_property("use_mesh_bone_proportions", True)      # os du corps de Camille, pas ceux du squelette commun : sinon le haut se détache d'elle
         unreal.GeometryScript_NewAssetUtils.create_new_skeletal_mesh_asset_from_mesh(dm, origine.get_editor_property("skeleton"), HAUT4, o)
         sk = unreal.load_asset(HAUT4)
     mats = list(sk.get_editor_property("materials"))
