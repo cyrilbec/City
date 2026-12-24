@@ -54,7 +54,7 @@ def plan(nom, a):
             n, *v = t.split(":")
             x, y, z, cap, ch, ta = map(float, v)
             c, s = math.cos(math.radians(cap)), math.sin(math.radians(cap))       # la promeneuse, cachée, attend 3 m derrière la caméra libre
-            LIEUX[n] = dict(lieu=(x - 300 * c, y - 300 * s, 190, cap), camera=[x, y, z, cap, ta, ch], tangage=ta, tour=0)
+            LIEUX[n] = dict(lieu=(x - 300 * c, y - 300 * s, 190, cap), camera=[x, y, z, cap, ta, ch], tangage=ta, tour=0, nuit=int(n.endswith("_nuit")))
         a.lieux = ",".join(([a.lieux] if a.lieux else []) + [t.split(":")[0] for t in a.lieu])
     lieux = a.lieux.split(",") if a.lieux else [k for k, v in LIEUX.items() if "tangage" not in v]
     for li in lieux:
@@ -198,7 +198,7 @@ if __name__ == "__main__":
     ap.add_argument("nom")
     ap.add_argument("suite", nargs="*")
     ap.add_argument("--lieux")
-    ap.add_argument("--lieu", action="append", default=[], help="point de vue libre : nom:x:y:z:cap:champ:tangage (cm, degres)")
+    ap.add_argument("--lieu", action="append", default=[], help="point de vue libre : nom:x:y:z:cap:champ:tangage (cm, degres) ; nom en _nuit : le soir")
     ap.add_argument("--preset", type=int, default=1)
     ap.add_argument("--cvar", action="append", default=[])
     ap.add_argument("--regle", action="append", default=[])

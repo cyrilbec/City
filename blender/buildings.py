@@ -501,7 +501,16 @@ class Builder:
                         wbox(b, F, -e0 * dep, L + e1 * dep, -c * dep, 0, H + dz0, H + dz1, "trimc", look["trim"],
                              (lambda s_, d_: max(imp.cor(s_, L), -.028)) if k == 2 else (lambda s_, d_: imp.cor(s_, L)), 1e9)
                     if not upper and look["wall"] not in ("wood", "glass", "timber"):
-                        b.box(F, 0, L, -.04, 0, 0, .42, "trimc", shade(look["trim"], .55))
+                        # soubassement : interrompu aux portes, portes-fenêtres et porches (il barrait le seuil jusqu'au 23/12)
+                        s0 = 0.
+                        for c_, w_, lo_, _h, key, *_ in sorted(self._g_ops if street else (), key=lambda o: o[0]):
+                            if lo_ > .1 or "shop" in key:
+                                continue
+                            if c_ - w_ / 2 - .1 > s0 + .02:
+                                b.box(F, s0, c_ - w_ / 2 - .1, -.04, 0, 0, .42, "trimc", shade(look["trim"], .55))
+                            s0 = c_ + w_ / 2 + .1
+                        if L > s0 + .02:
+                            b.box(F, s0, L, -.04, 0, 0, .42, "trimc", shade(look["trim"], .55))
                     self.dirt.cornice(b, F, L, H, look["wall"], look["wall_color"])
                 if street and not upper and V["role"] == "main" and look["gallery"] != "none" and L > 2.4:
                     sw = streets[lab]["sidewalk"]

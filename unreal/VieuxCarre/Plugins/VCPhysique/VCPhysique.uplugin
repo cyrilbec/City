@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Physique",
+	"Description": "Ragdoll actif : corps physique mele aux animations de Camille (leger, chocs, desequilibre, chute et releve) et chocs legers des passants proches. Voir docs/UNREAL.md, Ragdoll actif.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VCPhysique",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	]
+}

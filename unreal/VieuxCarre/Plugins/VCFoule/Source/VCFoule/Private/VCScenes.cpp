@@ -314,6 +314,7 @@ void FVCScenes::Recense(UWorld* W, const TArray<AActor*>& Acteurs)
 
 UStaticMeshComponent* FVCScenes::Attache(AActor* A, USkeletalMeshComponent* M, const FObjetClip& Ob, bool bFemme, float Echelle)
 {
+	if (!IsValid(A) || !A->GetWorld() || A->IsActorBeingDestroyed() || !IsValid(M) || !M->IsRegistered()) return nullptr;      // case de la ville déchargée entre deux images (téléportation)
 	TStrongObjectPtr<UStaticMesh>* Pm = Maillages.Find(Ob.Objet);
 	if (!Pm)
 	{

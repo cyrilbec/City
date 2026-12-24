@@ -1,0 +1,433 @@
+{
+ "vues": [
+  {
+   "nom": "01_avenue",
+   "p": [
+    -30,
+    -2.5,
+    1.75
+   ],
+   "cap": 10,
+   "tangage": 3,
+   "heure": 10.0,
+   "champ": 70,
+   "duree": 8
+  },
+  {
+   "nom": "02_fonte",
+   "p": [
+    -4,
+    -3,
+    1.7
+   ],
+   "cap": 128,
+   "tangage": 8,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "03_colonnes",
+   "p": [
+    21,
+    -2.5,
+    1.7
+   ],
+   "cap": 118,
+   "tangage": 8,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "04_tram",
+   "p": [
+    -10,
+    -4.5,
+    1.7
+   ],
+   "cap": -118,
+   "tangage": 0,
+   "heure": 10.0,
+   "champ": 70,
+   "tram": -18,
+   "action": "tramfige"
+  },
+  {
+   "nom": "05_tram_face",
+   "p": [
+    -6,
+    -10.6,
+    1.9
+   ],
+   "cap": 180,
+   "tangage": 0,
+   "heure": 10.0,
+   "champ": 60,
+   "tram": -24,
+   "action": "tramfige"
+  },
+  {
+   "nom": "06_tram_voie",
+   "p": [
+    40,
+    -10.6,
+    2.3
+   ],
+   "cap": 180,
+   "tangage": 1,
+   "heure": 10.0,
+   "champ": 75,
+   "tram": -30,
+   "action": "tramfige"
+  },
+  {
+   "nom": "07_tram_dedans",
+   "p": [
+    -23.2,
+    -10.6,
+    2.55
+   ],
+   "cap": 180,
+   "tangage": -6,
+   "heure": 10.0,
+   "champ": 90,
+   "tram": -20,
+   "action": "tramfige"
+  },
+  {
+   "nom": "08_tram_assis",
+   "p": [
+    0,
+    0,
+    0
+   ],
+   "cap": 0,
+   "tangage": -4,
+   "heure": 10.0,
+   "champ": 70,
+   "tram": -60,
+   "action": "tramassis",
+   "duree": 7,
+   "images": 2,
+   "pas": 6
+  },
+  {
+   "nom": "09_porte",
+   "p": [
+    -13.6,
+    6.5,
+    0.02
+   ],
+   "cap": 90,
+   "tangage": 0,
+   "heure": 10.0,
+   "champ": 70,
+   "action": "marche",
+   "duree": 4.5
+  },
+  {
+   "nom": "10_hall",
+   "p": [
+    -13.6,
+    11.0,
+    2.75
+   ],
+   "cap": 90,
+   "tangage": 2,
+   "heure": 10.0,
+   "champ": 85
+  },
+  {
+   "nom": "11_salon",
+   "p": [
+    -12.6,
+    11.0,
+    2.9
+   ],
+   "cap": 40,
+   "tangage": -8,
+   "heure": 10.0,
+   "champ": 95
+  },
+  {
+   "nom": "12_manger",
+   "p": [
+    -10.8,
+    16.9,
+    2.9
+   ],
+   "cap": 20,
+   "tangage": -12,
+   "heure": 10.0,
+   "champ": 90
+  },
+  {
+   "nom": "13_chambre",
+   "p": [
+    -11.2,
+    11.7,
+    6.9
+   ],
+   "cap": 35,
+   "tangage": -10,
+   "heure": 10.0,
+   "champ": 90
+  },
+  {
+   "nom": "14_cimetiere",
+   "p": [
+    -23,
+    40,
+    2.6
+   ],
+   "cap": 90,
+   "tangage": -4,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "15_cafe",
+   "p": [
+    56,
+    -2.5,
+    1.8
+   ],
+   "cap": 40,
+   "tangage": 3,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "16_hotel",
+   "p": [
+    -82,
+    -5,
+    2.5
+   ],
+   "cap": 90,
+   "tangage": 6,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "17_jardin",
+   "p": [
+    13,
+    1,
+    2.0
+   ],
+   "cap": 60,
+   "tangage": -6,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "18_galerie",
+   "p": [
+    -40,
+    4,
+    2.2
+   ],
+   "cap": 25,
+   "tangage": 2,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "19_vue_haute",
+   "p": [
+    -60,
+    -40,
+    28
+   ],
+   "cap": 38,
+   "tangage": -24,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "20_soir",
+   "p": [
+    -30,
+    -2.5,
+    1.75
+   ],
+   "cap": 10,
+   "tangage": 4,
+   "heure": 18.7,
+   "champ": 70
+  },
+  {
+   "nom": "21_nuit",
+   "p": [
+    -4,
+    -3,
+    1.7
+   ],
+   "cap": 128,
+   "tangage": 8,
+   "heure": 21.5,
+   "champ": 70
+  },
+  {
+   "nom": "22_est",
+   "p": [
+    44,
+    -2.6,
+    1.8
+   ],
+   "cap": 180,
+   "tangage": 2,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "23_cafe_pres",
+   "p": [
+    62,
+    1.5,
+    1.7
+   ],
+   "cap": 50,
+   "tangage": -4,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "24_salon_cottage",
+   "p": [
+    34,
+    8.3,
+    2.4
+   ],
+   "cap": 90,
+   "tangage": -10,
+   "heure": 10.0,
+   "champ": 95
+  },
+  {
+   "nom": "25_velo",
+   "p": [
+    3.2,
+    1.8,
+    1.6
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 55,
+   "action": "suitV1",
+   "duree": 5,
+   "images": 2,
+   "pas": 1.2
+  },
+  {
+   "nom": "26_caleche",
+   "p": [
+    5.5,
+    5.0,
+    2.4
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 65,
+   "action": "suitV0",
+   "duree": 5
+  },
+  {
+   "nom": "27_chien",
+   "p": [
+    1.8,
+    2.8,
+    1.6
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 55,
+   "action": "suitC",
+   "duree": 5
+  },
+  {
+   "nom": "28_touche_F",
+   "p": [
+    0,
+    0,
+    0
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 80,
+   "action": "tramF",
+   "tram": -20,
+   "duree": 6,
+   "images": 3,
+   "pas": 2.6
+  },
+  {
+   "nom": "29_escalier",
+   "p": [
+    -14.65,
+    11.0,
+    1.17
+   ],
+   "cap": 90,
+   "tangage": -4,
+   "heure": 10,
+   "champ": 80,
+   "action": "marche",
+   "duree": 1.0,
+   "images": 5,
+   "pas": 1.8
+  },
+  {
+   "nom": "30_facteur",
+   "p": [
+    2.6,
+    1.6,
+    1.7
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 55,
+   "action": "suitMDelivery",
+   "duree": 5
+  },
+  {
+   "nom": "31_jardinier",
+   "p": [
+    -26.3,
+    -1.9,
+    1.75
+   ],
+   "cap": 122,
+   "tangage": -12,
+   "heure": 10,
+   "champ": 55,
+   "duree": 5
+  },
+  {
+   "nom": "32_ecureuil",
+   "p": [
+    0.3,
+    1.1,
+    0.45
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 45,
+   "action": "suitE1",
+   "duree": 5
+  },
+  {
+   "nom": "33_oiseau",
+   "p": [
+    -0.2,
+    1.3,
+    0.25
+   ],
+   "cap": 0,
+   "heure": 10,
+   "champ": 45,
+   "action": "suitO0",
+   "duree": 5
+  }
+ ]
+}

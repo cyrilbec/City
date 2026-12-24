@@ -11,7 +11,9 @@ Sous-étapes (variable VC_HEROS, séparées par des virgules ; défaut : toutes,
     creer       crée /Game/Camille/MHC_Camille : corps, visage (tirage à graine fixe), peau, yeux
     habiller    coiffure, sourcils, cils, duvet, vêtements (couleurs) du Core Data
     silhouette  (20/12) taille plus fine : tour de taille actuel x VC_HEROS_TAILLE_FINE (0,93), poitrine, hanches, hauteur et épaules gardées ; visage inchangé
-    brune       (20/12) cheveux, sourcils et cils brun foncé (VC_HEROS_MELANINE 0,9, VC_HEROS_ROUGEUR 0,06) ; coiffure inchangée
+    brune       (20/12) cheveux, sourcils et cils bruns (VC_HEROS_MELANINE, VC_HEROS_ROUGEUR) dans le personnage source ; coiffure inchangée ; visible après `assembler`
+    cheveux     (23/12) la même teinte écrite dans les matériaux déjà assemblés : ni assemblage, ni connexion, ni fenêtre
+                (UnrealEditor-Cmd ... -run=pythonscript -script=unreal/scripts/heros.py -nullrhi, VC_HEROS=cheveux VC_HEROS_MAIN=1). À relancer après tout `assembler`.
     rig         demande les services en ligne (rig du visage, textures 2k) : CONNEXION EPIC par l'utilisateur ; attend la fin
     assembler   construit le MetaHuman (Blueprint BP_Camille dans /Game/MetaHumans) ; attend la fin
     retarget    IK Rig du mannequin et du MetaHuman, retargeter /Game/Camille/RTG_Manny_Camille
@@ -44,7 +46,7 @@ ABT = "AnimBlueprintToolset.AnimBlueprintDslToolset"
 
 DOSSIER = "/Game/Camille"                          # nos assets (personnage source, IK Rigs, retargeter, ABP_Camille)
 CIBLE_BUILD = "/Game/MetaHumans"                   # dossier de sortie de l'assemblage (fabriqué par le plugin)
-NOM = "Camille"
+NOM = ENV.get("VC_HEROS_NOM") or "Camille"         # « Remy » : retarget et abp du héros masculin (BP_MHC_Remy, fait par remy.py)
 PERSO = f"{DOSSIER}/MHC_{NOM}"
 RETARGETER = f"{DOSSIER}/RTG_Manny_{NOM}"
 ABP = f"{DOSSIER}/ABP_{NOM}"
@@ -357,14 +359,15 @@ def habille(sub, c):
             nom = str(p.name)
             log("paramètre de coiffure :", nom, p.type)
             if nom == "Melanin":
-                p.set_float(value=MELANINE)                # brune (20/12 ; 0,74 avant : châtain foncé)
+                p.set_float(value=MELANINE)                # brune
             elif nom == "Redness":
                 p.set_float(value=ROUGEUR)
     sub.on_edit_preview_collection(c)
 
 
-MELANINE = float(ENV.get("VC_HEROS_MELANINE") or 0.9)
-ROUGEUR = float(ENV.get("VC_HEROS_ROUGEUR") or 0.06)
+MELANINE = float(ENV.get("VC_HEROS_MELANINE") or 0.70)        # 0,9 et 0,06 le 20/12 : noir ; 0,62 et 0,26 : châtain-roux en plein soleil (voir `cheveux`)
+ROUGEUR = float(ENV.get("VC_HEROS_ROUGEUR") or 0.20)
+POILS = {"Hair": (MELANINE, ROUGEUR), "Eyebrows": (min(1.0, MELANINE + 0.15), ROUGEUR * 0.8), "Eyelashes": (min(1.0, MELANINE + 0.30), ROUGEUR * 0.6)}     # sourcils et cils : même brun, un ton puis deux plus foncé
 
 
 def silhouette(sub, c):
@@ -411,12 +414,37 @@ def brune(sub, c):
         for p in params:
             nom = str(p.name)
             if nom == "Melanin":
-                p.set_float(value=MELANINE if slot != "Peachfuzz" else min(MELANINE, 0.6))
-                log("mélanine", slot, "->", MELANINE)
+                p.set_float(value=POILS.get(slot, POILS["Hair"])[0])
+                log("mélanine", slot, "->", POILS.get(slot, POILS["Hair"])[0])
             elif nom == "Redness":
-                p.set_float(value=ROUGEUR)
-                log("rougeur", slot, "->", ROUGEUR)
+                p.set_float(value=POILS.get(slot, POILS["Hair"])[1])
+                log("rougeur", slot, "->", POILS.get(slot, POILS["Hair"])[1])
     sub.on_edit_preview_collection(c)
+
+
+def cheveux():
+    """Brun naturel dans les matériaux assemblés (cheveux en mèches, en cartes et en coque ; sourcils ; cils, y compris ceux en maillage du visage).
+    La couleur d'un cheveu d'Unreal est exponentielle en mélanine : planche du 23/12 au soleil : 0,9 noir, 0,6 brun profond à reflets chauds, 0,5 roux, 0,4 et moins blond."""
+    mel = unreal.MaterialEditingLibrary
+    base = f"{CIBLE_BUILD}/MHC_{NOM}"
+    for chemin in EAL.list_assets(base, True):
+        nom = chemin.split("/")[-1].split(".")[0]
+        if not nom.startswith("MI_"):
+            continue
+        slot = "Eyebrows" if "Eyebrows" in nom else "Eyelashes" if "Eyelashes" in nom else "Hair" if "_Hair_S_" in nom or nom.startswith("MI_WI_Hair") else None
+        if slot is None:
+            continue
+        m = unreal.load_asset(chemin)
+        noms = {str(k) for k in mel.get_scalar_parameter_names(m)}
+        fait = []
+        for cles, v in ((("hairMelanin", "HairMelanin"), POILS[slot][0]), (("hairRedness", "HairRedness"), POILS[slot][1])):
+            for k in cles:
+                if k in noms:
+                    mel.set_material_instance_scalar_parameter_value(m, k, v)
+                    fait.append((k, round(mel.get_material_instance_scalar_parameter_value(m, k), 3)))
+        mel.update_material_instance(m)
+        EAL.save_loaded_asset(m, False)
+        log("cheveux :", nom, fait)
 
 
 # ------------------------------------------------------------------ services en ligne et assemblage
@@ -511,7 +539,7 @@ def retarget(corps_mh):
     if EAL.does_asset_exist(RETARGETER) and EAL.get_metadata_tag(unreal.load_asset(RETARGETER), "VC_heros") == VERSION and ENV.get("VC_FORCE") != "1":
         log("retargeter déjà fait")
         return unreal.load_asset(RETARGETER)
-    a = cree("IK_Manny", unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
+    a = cree("IK_Manny" if NOM == "Camille" else f"IK_Manny_{NOM}", unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
     b = cree(f"IK_{NOM}", unreal.IKRigDefinition, unreal.IKRigDefinitionFactory())
     r = cree(f"RTG_Manny_{NOM}", unreal.IKRetargeter, unreal.IKRetargetFactory())
     res = unreal.IKRetargetEvaluationToolset.auto_generate_retarget_assets(src, corps_mh, a, b, r)
@@ -755,5 +783,7 @@ def main():
     etat["h"] = unreal.register_slate_post_tick_callback(tick)
 
 
-if __name__ == "__main__" or ENV.get("VC_HEROS_MAIN") == "1":
+if ETAPES == ["cheveux"]:
+    cheveux()
+elif __name__ == "__main__" or ENV.get("VC_HEROS_MAIN") == "1":
     main()

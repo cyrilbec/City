@@ -11,6 +11,10 @@ Robe portefeuille (« Dress », Andrew Lebedev, CC BY 4.0, 20/12), qui remplace 
   `fabriquer2`  : importe jupe (affichée + tube simulé), haut (affiché + allégé) et la carte de normales ; sans fenêtre ;
   `materiaux2`  : matériau `M_Robe2` (tissu turquoise, reflet velouté, normales d'origine, sans émission) ; avec fenêtre ;
   `construire2` : `CA_Robe2` (jupe, ceinture et pans noués : tube simulé, bande de taille cinématique) et `CA_Robe2Haut` (corsage et manches : cinématiques) ; sans fenêtre ;
+  Jupe du 23/12 (`CA_Robe3`), portée par le bassin et les jambes, simulée seulement autour de cette base ; l'ancienne (`CA_Robe2`) reste intacte :
+  `corps2`      : `SKM_Camille_Habillee`, le corps sans la peau cachée par la robe (liste de `blender/robe2_masque.py`) ;
+  `jupe3`       : `physique2,jupe2,poids2,construire2jupe` d'un coup (capsules, maillages, poids et cartes, tissu) ; sans fenêtre ;
+  `simuler`     : met `CA_Robe3` et ce corps dans BP_MHC_Camille ; `VC_ROBE_ANCIENNE=1` revient à `CA_Robe2` et au corps entier ;
   `brancher2`   : met ces deux tissus sur les composants `Robe` et `Dentelle` de BP_MHC_Camille (avec fenêtre) ; `VC_ROBE_MODELE=1` avec `brancher` rend l'ancienne robe.
 Sous-étapes : `VC_ROBE=exporter,importer,brancher`. Même mode de lancement que `heros.py` (éditeur, verrous du dossier de travail des agents).
 Autres : `VC_ROBE_SONDE=1` écrit dans le journal les types de nœuds Dataflow et les modèles de tissu disponibles (ne modifie rien).
@@ -258,13 +262,14 @@ def sonde_maillage():
         log([k for k in dir(sm) if "descr" in k.lower() or "vert" in k.lower()])
 
 
-SORTIE2 = SORTIE / "robe2"
+SORTIE2 = Path(ENV.get("VC_ROBE2_DOSSIER") or SORTIE / "robe2")
+SUFF = ENV.get("VC_ROBE2_SUFFIXE") or ""        # essai : écrit CA_Robe3<suffixe>, PA_Robe3<suffixe>, SM_Robe3_Jupe<suffixe>… sans toucher à la robe du jeu (voir essai_robe.py)
 ROBE2 = f"{DOSSIER}/Robe2"
-SM2 = {"jupe_rendu.fbx": "SM_Robe2_Jupe", "jupe_sim.fbx": "SM_Robe2_JupeSim", "haut_rendu.fbx": "SM_Robe2_Haut", "haut_sim.fbx": "SM_Robe2_HautSim"}
+SM2 = {"jupe_rendu.fbx": "SM_Robe3_Jupe", "jupe_sim.fbx": "SM_Robe3_JupeSim", "haut_rendu.fbx": "SM_Robe2_Haut", "haut_sim.fbx": "SM_Robe2_HautSim"}
 
 
 def sm2(fbx):
-    n = SM2[fbx]
+    n = SM2[fbx] + (SUFF if fbx.startswith("jupe") else "")
     return f"{ROBE2}/{n}.{n}"
 
 
@@ -293,6 +298,8 @@ def cree_graphe_vide(nom, modele="/ChaosClothAsset/DF_StaticMeshClothTemplate.DF
         EAL.delete_asset(chemin)
     ok, v = dsl(DF, "CreateDataflowCompatibleAssetFromTemplate", ClassName="ChaosClothAsset", Name=nom, Path=DOSSIER, TemplateId=modele)
     log("création", nom, ":", ok, v)
+    if f"{chemin}." not in str(v):                           # l'ancien n'a pas pu être supprimé (encore référencé) : le moteur crée un autre nom et les réglages s'empileraient sur l'ancien graphe
+        raise RuntimeError(f"{chemin} existe encore ; créé à la place : {v}. Fermer Unreal et retirer le fichier, ou choisir un autre nom (VC_ROBE2_NOM)")
     EAL.save_asset(chemin)
     return unreal.load_asset(chemin)
 
@@ -344,8 +351,9 @@ def construit_robe(nom="CA_Robe", sm_chemin=None, tout_fixe=False, mousseline=Fa
     log("sommets cinématiques (corsage, manches, anneau de taille) :", len(fixes), "sur", len(pts))
     maj(base, "StaticMesh_SIM", {"StaticMesh": sm_chemin})
     maj(base, "StaticMesh_Render", {"StaticMesh": sm_rendu})
-    maj(base, "TransferSkinWeights", {"SkeletalMesh": CORPS_REF})
-    phys = f"{DOSSIER}/PA_Robe.PA_Robe" if portefeuille and not ENV.get("VC_ROBE_PHYS") and EAL.does_asset_exist(f"{DOSSIER}/PA_Robe") else PHYS
+    maj(base, "TransferSkinWeights", {"SkeletalMesh": f"{ROBE2}/SK_Robe3_Poids{SUFF}.SK_Robe3_Poids{SUFF}", "TransferMethod": "ClosestPointOnSurface"} if portefeuille else {"SkeletalMesh": CORPS_REF})
+    pa_robe = "PA_Robe3" + (SUFF if EAL.does_asset_exist(f"{DOSSIER}/PA_Robe3{SUFF}") else "")
+    phys = f"{DOSSIER}/{pa_robe}.{pa_robe}" if portefeuille and not ENV.get("VC_ROBE_PHYS") and EAL.does_asset_exist(f"{DOSSIER}/{pa_robe}") else PHYS
     maj(base, "SetPhysicsAsset", {"PhysicsAsset": phys})
     log("collisions :", phys)
     if mousseline:                                          # tissu très léger : peu rigide, peu lourd, prend l'air
@@ -362,33 +370,55 @@ def construit_robe(nom="CA_Robe", sm_chemin=None, tout_fixe=False, mousseline=Fa
                                               "BucklingStiffness": {"Low": f("VC_ROBE2_FLAMBAGE", 0.25), "High": f("VC_ROBE2_FLAMBAGE", 0.25)}})
         maj(base, "SimulationAerodynamicsConfig", {"Drag": {"Low": f("VC_ROBE2_TRAINEE", 0.2)}, "Lift": {"Low": f("VC_ROBE2_PORTANCE", 0.08)}})
         maj(base, "SimulationDampingConfig", {"DampingCoefficientWeighted": {"Low": f("VC_ROBE2_AMORTI", 0.05), "High": f("VC_ROBE2_AMORTI", 0.05)}})
-        maj(base, "SimulationCollisionConfig", {"CollisionThicknessImported": {"ImportedValue": f("VC_ROBE2_EPAISSEUR", 1.5)}, "bUseCCD": True,
-                                                "FrictionCoefficientWeighted": {"Low": f("VC_ROBE2_FROTTEMENT", 0.25), "High": f("VC_ROBE2_FROTTEMENT", 0.25)}})
-        maj(base, "SimulationSolverConfig LOD0", {"NumIterations": int(f("VC_ROBE2_ITER", 4)), "NumSubstepsImported": {"ImportedValue": int(f("VC_ROBE2_SOUSPAS", 2))}})
+        # bUseCCD : arrête seulement un sommet qui FRANCHIT une surface ; déjà dedans (deux capsules qui se chevauchent, départ trop près), il n'est plus jamais repoussé : les cuisses sortaient
+        maj(base, "SimulationCollisionConfig", {"CollisionThicknessImported": {"ImportedValue": f("VC_ROBE2_EPAISSEUR", 1.0)}, "bUseCCD": ENV.get("VC_ROBE2_CCD") == "1",
+                                                "FrictionCoefficientWeighted": {"Low": f("VC_ROBE2_FROTTEMENT", 0.1), "High": f("VC_ROBE2_FROTTEMENT", 0.1)}})
+        maj(base, "SimulationSolverConfig LOD0", {"NumIterations": int(f("VC_ROBE2_ITER", 4)), "NumSubstepsImported": {"ImportedValue": int(f("VC_ROBE2_SOUSPAS", 3))}})
         maj(base, "SimulationLongRangeAttachmentConfig", {"TetherScale": {"Low": f("VC_ROBE2_TETHER", 1.03)}})
-    ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Cinematique", JsonParams=json.dumps({"OutputName": {"StringValue": "Cinematique"}, "Group": {"Name": "SimVertices3D"}, "Indices": fixes}), X=700, Y=700)
-    log("AddNode Cinematique :", ok, str(v)[:200])
-    carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.0}
-    derniere = "Cinematique"
-    if mousseline and doublure:                             # la doublure ne s'écarte que de 12 cm du corps ; la taille est cinématique (InKinematic) ; le voile est libre
-        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Doublure", JsonParams=json.dumps({"OutputName": {"StringValue": "Doublure"}, "Group": {"Name": "SimVertices3D"}, "Indices": doublure}), X=850, Y=700)
-        log("AddNode Doublure :", ok, str(v)[:200])
-        carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.12}
-        derniere = "Doublure"
-    ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionToWeightMapNode", NodeName="CarteDistance", JsonParams=json.dumps(carte), X=1000, Y=700)
-    log("AddNode CarteDistance :", ok, str(v)[:200])
-    delie(base, "TransferSkinWeights", "Collection", "WeightMap_MaxDistance", "Collection")
-    delie(base, "WeightMap_MaxDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
-    delie(base, "WeightMap_MaxDistance", "OutputName.StringValue", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
-    relie(base, "TransferSkinWeights", "Collection", "Cinematique", "Collection")
-    if mousseline and doublure:
-        relie(base, "Cinematique", "Collection", "Doublure", "Collection")
-    if mousseline or portefeuille:
-        relie(base, "Cinematique", "OutputName.StringValue", "SimulationMaxDistanceConfig", "InKinematic.StringValue")
-    relie(base, derniere, "Collection", "CarteDistance", "Collection")
-    relie(base, derniere, "OutputName.StringValue", "CarteDistance", "SelectionName")
-    relie(base, "CarteDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
-    relie(base, "CarteDistance", "WeightMapName", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
+        # inertie : part du déplacement et de la rotation du corps ressentie par le tissu (retard de la jupe dans les virages)
+        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSimulationVelocityScaleConfigNode", NodeName="Inertie", X=3170, Y=700, JsonParams=json.dumps({
+            "LinearVelocityScale": dict.fromkeys("XYZ", f("VC_ROBE2_INERTIE", 0.7)), "AngularVelocityScale": f("VC_ROBE2_ROTATION", 1.0),
+            "bEnableLinearAccelerationClamping": True, "MaxLinearAcceleration": dict.fromkeys("XYZ", f("VC_ROBE2_ACCEL", 6000.0))}))
+        log("AddNode Inertie :", ok, str(v)[:200])
+        delie(base, "SimulationDampingConfig", "Collection", "SimulationSelfCollisionSpheresConfig", "Collection")
+        relie(base, "SimulationDampingConfig", "Collection", "Inertie", "Collection")
+        relie(base, "Inertie", "Collection", "SimulationSelfCollisionSpheresConfig", "Collection")
+    if portefeuille:                                        # distance permise : carte `MaxDistance` portée par le tube (étape poids2) ; 0 = sommet tenu par les os
+        delie(base, "TransferSkinWeights", "Collection", "WeightMap_MaxDistance", "Collection")
+        delie(base, "WeightMap_MaxDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
+        delie(base, "WeightMap_MaxDistance", "OutputName.StringValue", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
+        # butée : un sommet ne rentre pas de plus de VC_ROBE2_BUTEE cm vers le corps par rapport à la base portée par les os, qui contient les jambes
+        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSimulationBackstopConfigNode", NodeName="Butee", X=1000, Y=700, JsonParams=json.dumps({
+            "BackstopDistance": {"Low": f("VC_ROBE2_BUTEE", 4.0), "High": f("VC_ROBE2_BUTEE", 4.0)}, "BackstopRadius": {"Low": 20.0, "High": 20.0}}))
+        log("AddNode Butee :", ok, str(v)[:200])
+        relie(base, "TransferSkinWeights", "Collection", "Butee", "Collection")
+        relie(base, "Butee", "Collection", "SimulationMaxDistanceConfig", "Collection")
+        ecart = f("VC_ROBE2_ECART", 17.0)
+        maj(base, "SimulationMaxDistanceConfig", {"MaxDistance": {"Low": 0.0, "High": ecart, "WeightMap": "MaxDistance"}})
+    else:
+        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Cinematique", JsonParams=json.dumps({"OutputName": {"StringValue": "Cinematique"}, "Group": {"Name": "SimVertices3D"}, "Indices": fixes}), X=700, Y=700)
+        log("AddNode Cinematique :", ok, str(v)[:200])
+        carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.0}
+        derniere = "Cinematique"
+        if mousseline and doublure:                             # la doublure ne s'écarte que de 12 cm du corps ; la taille est cinématique (InKinematic) ; le voile est libre
+            ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionNode_v2", NodeName="Doublure", JsonParams=json.dumps({"OutputName": {"StringValue": "Doublure"}, "Group": {"Name": "SimVertices3D"}, "Indices": doublure}), X=850, Y=700)
+            log("AddNode Doublure :", ok, str(v)[:200])
+            carte = {"WeightMapName": "MaxDistance", "UnselectedValue": 1.0, "SelectedValue": 0.12}
+            derniere = "Doublure"
+        ok, v = dsl(DF, "AddNode", Graph=base, TypeName="FChaosClothAssetSelectionToWeightMapNode", NodeName="CarteDistance", JsonParams=json.dumps(carte), X=1000, Y=700)
+        log("AddNode CarteDistance :", ok, str(v)[:200])
+        delie(base, "TransferSkinWeights", "Collection", "WeightMap_MaxDistance", "Collection")
+        delie(base, "WeightMap_MaxDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
+        delie(base, "WeightMap_MaxDistance", "OutputName.StringValue", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
+        relie(base, "TransferSkinWeights", "Collection", "Cinematique", "Collection")
+        if mousseline and doublure:
+            relie(base, "Cinematique", "Collection", "Doublure", "Collection")
+        if mousseline or portefeuille:
+            relie(base, "Cinematique", "OutputName.StringValue", "SimulationMaxDistanceConfig", "InKinematic.StringValue")
+        relie(base, derniere, "Collection", "CarteDistance", "Collection")
+        relie(base, derniere, "OutputName.StringValue", "CarteDistance", "SelectionName")
+        relie(base, "CarteDistance", "Collection", "SimulationMaxDistanceConfig", "Collection")
+        relie(base, "CarteDistance", "WeightMapName", "SimulationMaxDistanceConfig", "MaxDistance.WeightMap")
     EAL.save_asset(f"{DOSSIER}/{nom}")
     ca = unreal.load_asset(f"{DOSSIER}/{nom}")
     try:
@@ -630,7 +660,7 @@ def materiau_robe2():
 BP_CAMILLE = "/Game/MetaHumans/MHC_Camille/BP_MHC_Camille"
 PARTS1 = (("Robe", "CA_Robe"), ("Dentelle", "CA_Dentelle"))
 MATS1 = {"Robe": ("Robe/M_Robe", "Robe/M_Doublure"), "Dentelle": ("Robe/M_DentelleCorsage", "Robe/M_DentelleBolero")}
-PARTS2 = (("Robe", "CA_Robe2"), ("Dentelle", "CA_Robe2Haut"))       # le composant « Dentelle » porte maintenant le corsage et les manches de la robe portefeuille
+PARTS2 = (("Robe", "CA_Robe3"), ("Dentelle", "CA_Robe2Haut"))       # le composant « Dentelle » porte maintenant le corsage et les manches de la robe portefeuille
 MATS2 = {"Robe": ("Robe2/M_Robe2",), "Dentelle": ("Robe2/M_Robe2",)}
 PARTS, MATS = (PARTS1, MATS1) if ENV.get("VC_ROBE_MODELE") == "1" else (PARTS2, MATS2)
 SANDALES = (("SandaleG", SM_CHAUSS, "foot_l"), ("SandaleD", SM_CHAUSS_D, "foot_r"))
@@ -644,6 +674,26 @@ def composants(bp):
         d = lib.get_data(h)
         res[str(lib.get_variable_name(d))] = (h, lib.get_object_for_blueprint(d, bp))
     return res, ss, lib
+
+
+def simule():
+    """Étape `simuler` : met la jupe `CA_Robe3` et le corps sans peau cachée dans BP_MHC_Camille et rend sa simulation à la jupe (voir `branche`), sans rien rebrancher d'autre.
+    `VC_ROBE_ANCIENNE=1` remet la jupe du 20/12 (`CA_Robe2`, portée par les os) et le corps entier."""
+    ancienne = ENV.get("VC_ROBE_ANCIENNE") == "1"
+    bp = unreal.load_asset(BP_CAMILLE)
+    comp, _ss, _lib = composants(bp)
+    c = comp["Robe"][1]
+    c.set_editor_property("asset", unreal.load_asset(f"{DOSSIER}/{'CA_Robe2' if ancienne else 'CA_Robe3'}"))
+    c.set_editor_property("bind_to_leader_component", ancienne)
+    c.set_material(0, unreal.load_asset(f"{DOSSIER}/{MATS2['Robe'][0]}"))
+    corps = comp["Body"][1]
+    corps.set_editor_property("skeletal_mesh_asset", unreal.load_asset(CORPS if ancienne else f"{ROBE2}/SKM_Camille_Habillee"))
+    L.compile_blueprint(bp)
+    EAL.save_loaded_asset(bp)
+    comp, _ss, _lib = composants(bp)
+    c = comp["Robe"][1]
+    log("Robe :", c.get_editor_property("asset").get_name(), "; liée au meneur", c.get_editor_property("bind_to_leader_component"), "; simulation", c.get_editor_property("enable_simulation"),
+        "; téléportation au-delà de", c.get_editor_property("teleport_distance_threshold"), "cm ; corps", comp["Body"][1].get_editor_property("skeletal_mesh_asset").get_name())
 
 
 def branche():
@@ -663,10 +713,8 @@ def branche():
         c = comp[nom][1]
         ca = unreal.load_asset(f"{DOSSIER}/{asset}")
         c.set_editor_property("asset", ca)
-        try:
-            c.set_editor_property("bind_to_leader_component", True)
-        except Exception as e:
-            log("bind_to_leader_component :", str(e)[:100])
+        # Surtout pas True : ce réglage remplace la simulation par celle du composant meneur ; le corps n'étant pas un tissu, la jupe était calculée puis jetée (19 au 23/12)
+        c.set_editor_property("bind_to_leader_component", False)
         if nom != "Robe":                                       # corsage et manches entièrement attachés aux os : les simuler doublait le coût du tissu pour rien (P2)
             c.set_editor_property("enable_simulation", False)
         c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
@@ -763,30 +811,148 @@ def physique():
     EAL.save_loaded_asset(pa)
 
 
-OS_JUPE = ("pelvis", "thigh_l", "thigh_r", "thigh_correctiveRoot_l", "thigh_correctiveRoot_r", "calf_l", "calf_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r")
+MAINS = {"hand_l": 4.5, "hand_r": 4.5}
+
+
+def copie_de(source, chemin):
+    """Copie d'un asset, ou la copie déjà faite : la supprimer échoue sans bruit tant qu'un tissu s'en sert, et la copie suivante aussi."""
+    o = unreal.load_asset(chemin) if EAL.does_asset_exist(chemin) else EAL.duplicate_asset(source, chemin)
+    if o is None:
+        raise RuntimeError(f"copie impossible : {source} -> {chemin}")
+    return o
 
 
 def physique_jupe():
-    """`PA_Robe` : copie de `PA_Camille` réduite aux os que la jupe peut toucher (bassin, jambes, avant-bras, mains). Doigts, pieds et buste ne la touchent jamais et coûtaient autant que les jambes à chaque itération."""
-    chemin = f"{DOSSIER}/PA_Robe"
-    if EAL.does_asset_exist(chemin):
-        EAL.delete_asset(chemin)
-    pa = EAL.duplicate_asset(f"{DOSSIER}/PA_Camille", chemin)
+    """`PA_Robe3` : ce que la jupe touche, et rien d'autre : bassin, deux capsules coniques par cuisse, deux du genou à la cheville (ajustées à la peau par `blender/robe2_camille.py`,
+    `robe2_infos.json`), une par main. Copie de `PA_Camille` dont les formes sont remplacées ; les autres os restent sans forme."""
+    chemin = f"{DOSSIER}/PA_Robe3{SUFF}"
+    pa = copie_de(f"{DOSSIER}/PA_Camille", chemin)
+    acteur = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, 0))
+    comp = acteur.get_editor_property("skeletal_mesh_component")
+    comp.set_skinned_asset_and_update(unreal.load_asset(CORPS))
+    formes = {}
+    for c in json.loads((SORTIE2 / "robe2_infos.json").read_text(encoding="utf-8"))["capsules"]:
+        t = comp.get_socket_transform(c["os"], unreal.RelativeTransformSpace.RTS_COMPONENT)       # pose de repos
+        a, b = (unreal.MathLibrary.inverse_transform_location(t, unreal.Vector(*c[k])) for k in ("p0", "p1"))
+        axe = a - b
+        rot = unreal.MathLibrary.make_rot_from_z(axe)
+        m = (a + b) * 0.5
+        formes.setdefault(c["os"], []).append(
+            f"(Center=(X={m.x:.3f},Y={m.y:.3f},Z={m.z:.3f}),Rotation=(Pitch={rot.pitch:.3f},Yaw={rot.yaw:.3f},Roll={rot.roll:.3f}),Radius0={c['r0']},Radius1={c['r1']},Length={axe.length():.3f})")
+    acteur.destroy_actor()
     gardes = []
     for b in unreal.ObjectIterator(unreal.BodySetup):
-        if b.get_outer() == pa:
-            if str(b.get_editor_property("bone_name")) in OS_JUPE:
-                gardes.append(str(b.get_editor_property("bone_name")))
-            else:
-                b.set_editor_property("agg_geom", unreal.KAggregateGeom())
-    log("PA_Robe : capsules gardées", len(gardes), gardes)
+        if b.get_outer() != pa:
+            continue
+        os_ = str(b.get_editor_property("bone_name"))
+        g = unreal.KAggregateGeom()
+        if os_ in formes:
+            g.import_text("(TaperedCapsuleElems=(%s))" % ",".join(formes.pop(os_)))
+        elif os_ in MAINS:
+            sp = b.get_editor_property("agg_geom").export_text().split("SphylElems=(")[1].split("),ConvexElems")[0]
+            g.import_text("(SphylElems=(%s))" % re.sub(r"Radius=[0-9.]+", f"Radius={MAINS[os_]}", sp))
+        b.set_editor_property("agg_geom", g)
+        if os_ in MAINS or "Radius0" in g.export_text():
+            gardes.append((os_, g.export_text().count("Radius")))
+    log("PA_Robe3" + SUFF, ": formes", gardes, "; os sans corps :", list(formes))
     EAL.save_asset(chemin, only_if_is_dirty=False)
+
+
+def gs_lit(maillage, squelettique=False, lod=0):
+    """Copie d'un maillage dans un DynamicMesh de Geometry Script ; rend le maillage et la position de ses sommets."""
+    dm = unreal.DynamicMesh()
+    f = unreal.GeometryScript_AssetUtils
+    o = unreal.GeometryScriptCopyMeshFromAssetOptions()
+    q = unreal.GeometryScriptMeshReadLOD(lod_index=lod) if squelettique or lod else unreal.GeometryScriptMeshReadLOD()
+    (f.copy_mesh_from_skeletal_mesh if squelettique else f.copy_mesh_from_static_mesh_v2)(maillage, dm, o, q)
+    l = unreal.GeometryScript_MeshQueries.get_all_vertex_positions(dm, False)
+    l = l[1] if isinstance(l[0], unreal.DynamicMesh) else l[0]
+    return dm, list(unreal.GeometryScript_List.convert_vector_list_to_array(l))
+
+
+def gs_carte(dm, nom, valeurs):
+    f = unreal.GeometryScript_WeightMaps
+    h = f.find_or_add_mesh_weight_map(dm, nom)
+    h = h[1] if isinstance(h, tuple) else h
+    f.set_mesh_weight_map_values(dm, unreal.GeometryScript_List.convert_array_to_scalar_list(valeurs), h, False)
+
+
+def poids2():
+    """Étape `poids2`, après `jupe2` : cartes de poids écrites DANS le tube simulé, et `SK_Robe3_Poids`, le même tube pondéré sur le bassin et les jambes (source des poids de la jupe).
+    À l'import le moteur renumérote les sommets du tube (parcours des triangles) : une sélection par numéros, comme celle qui tenait la taille jusqu'au 23/12, prenait des sommets au hasard ;
+    un attribut porté par le maillage, lui, suit chaque sommet."""
+    import importlib
+    import sys
+    if str(PROJET.parent / "scripts") not in sys.path:
+        sys.path.insert(0, str(PROJET.parent / "scripts"))
+    import robe_poids
+    importlib.reload(robe_poids)
+    sm = unreal.load_asset(sm2("jupe_sim.fbx"))
+    dm, pts = gs_lit(sm)
+    gs_carte(dm, "MaxDistance", [robe_poids.distance(p.z) for p in pts])
+    ecrit = unreal.GeometryScriptCopyMeshToAssetOptions()
+    unreal.GeometryScript_AssetUtils.copy_mesh_to_static_mesh(dm, sm, ecrit, unreal.GeometryScriptMeshWriteLOD())
+    EAL.save_loaded_asset(sm)
+    log("carte MaxDistance :", len(pts), "sommets, dont tenus", sum(robe_poids.distance(p.z) <= 0 for p in pts))
+    chemin = f"{ROBE2}/SK_Robe3_Poids{SUFF}"
+    sk = copie_de(CORPS, chemin)
+    B = unreal.GeometryScript_BoneWeights
+    corps, _ = gs_lit(unreal.load_asset(CORPS), True)
+    B.copy_bones_from_mesh(corps, dm)
+    B.mesh_create_bone_weights(dm, True)
+    os_ = {}
+    for o in robe_poids.OS:
+        v = B.get_bone_index(dm, o)
+        os_[o] = [x for x in (v if isinstance(v, tuple) else (v,)) if isinstance(x, int) and not isinstance(x, bool)][0]
+    for i, p in enumerate(pts):
+        l = [unreal.GeometryScriptBoneWeight(bone_index=os_[o], weight=w) for o, w in zip(robe_poids.OS, robe_poids.poids(p.x, p.y, p.z)) if w > 0.001]
+        B.set_vertex_bone_weights(dm, i, l)
+    unreal.GeometryScript_AssetUtils.copy_mesh_to_skeletal_mesh(dm, sk, ecrit, unreal.GeometryScriptMeshWriteLOD())
+    EAL.save_loaded_asset(sk)
+    log("source des poids :", chemin, os_, "sommets", len(gs_lit(sk, True)[1]))
+
+
+def corps2():
+    """Étape `corps2` : `SKM_Camille_Habillee`, copie du corps du MetaHuman sans la peau que la robe cache (`corps_masque.json`, écrit par `blender/robe2_masque.py`) : rien ne peut plus traverser à la taille, aux hanches ni sous le corsage.
+    Le corps d'origine n'est pas modifié ; squelette, matériaux et niveaux de détail sont gardés."""
+    caches = json.loads((SORTIE2 / "corps_masque.json").read_text(encoding="utf-8"))["caches"]
+    pas, grille = 3.0, {}
+    chemin = f"{ROBE2}/SKM_Camille_Habillee"
+    sk, origine = copie_de(CORPS, chemin), unreal.load_asset(CORPS)
+    sub = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    cl = lambda p: (int(p[0] // pas), int(p[1] // pas), int(p[2] // pas))
+    vus = {(round(x, 1), round(y, 1), round(z, 1)) for x, y, z in caches}
+    proche = lambda p: any((round(p.x + a, 1), round(p.y + b, 1), round(p.z + c, 1)) in vus for a in (-0.04, 0.04) for b in (-0.04, 0.04) for c in (-0.04, 0.04))
+    _dm, ref = gs_lit(origine, True, 0)
+    etat0 = [proche(p) for p in ref]
+    for p, h in zip(ref, etat0):
+        grille.setdefault(cl((p.x, p.y, p.z)), []).append((p.x, p.y, p.z, h))
+
+    def masque(p):                                          # niveaux simplifiés : état du sommet le plus proche du niveau 0
+        k = cl((p.x, p.y, p.z))
+        l = [q for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) for q in grille.get((k[0] + a, k[1] + b, k[2] + c), ())]
+        return min(l, key=lambda q: (q[0] - p.x) ** 2 + (q[1] - p.y) ** 2 + (q[2] - p.z) ** 2)[3] if l else False
+    Q, LI = unreal.GeometryScript_MeshQueries, unreal.GeometryScript_List
+    for lod in range(sub.get_lod_count(origine)):
+        dm, pts = gs_lit(origine, True, lod)
+        h = etat0 if lod == 0 else [masque(p) for p in pts]
+        tris = Q.get_all_triangle_indices(dm, False)
+        tris = LI.convert_triangle_list_to_array(next(x for x in tris if isinstance(x, unreal.GeometryScriptTriangleList)))
+        ote = [i for i, t in enumerate(tris) if min(t.x, t.y, t.z) >= 0 and h[t.x] and h[t.y] and h[t.z]]
+        unreal.GeometryScript_MeshEdits.delete_triangles_from_mesh(dm, LI.convert_array_to_index_list(ote, unreal.GeometryScriptIndexType.TRIANGLE))
+        w = unreal.GeometryScriptMeshWriteLOD()
+        w.set_editor_property("lod_index", lod)
+        unreal.GeometryScript_AssetUtils.copy_mesh_to_skeletal_mesh(dm, sk, unreal.GeometryScriptCopyMeshToAssetOptions(), w)
+        log("corps habillé, niveau", lod, ": sommets", len(pts), "cachés", sum(h), "; triangles ôtés", len(ote), "sur", len(tris))
+    EAL.save_loaded_asset(sk)
 
 
 def main():
     if ENV.get("VC_ROBE_SONDE") == "1":
         sonde()
         return
+    if "jupe3" in ETAPES:
+        ETAPES.extend(("physique2", "jupe2", "poids2", "construire2jupe"))
     if "exporter" in ETAPES:
         exporter()
     if "visage" in ETAPES:
@@ -797,14 +963,24 @@ def main():
         materiau_robe2()
     if "physique2" in ETAPES:
         physique_jupe()
-    if "jupe2" in ETAPES:                                       # seulement le tube simulé (après un changement de TUBE_N, TUBE_K)
-        importe_fbx(SORTIE2 / "jupe_sim.fbx", ROBE2, SM2["jupe_sim.fbx"])
+    if "jupe2" in ETAPES:                                       # seulement la jupe, affichée et simulée (après un changement de tube, d'ampleur ou de capsules)
+        for fbx in ("jupe_sim.fbx", "jupe_rendu.fbx"):
+            sm = importe_fbx(SORTIE2 / fbx, ROBE2, SM2[fbx] + SUFF)
+            for i in range(len(sm.static_materials)):
+                sm.set_material(i, unreal.load_asset(f"{ROBE2}/M_Robe2"))
+            EAL.save_loaded_asset(sm)
+    if "corps2" in ETAPES:
+        corps2()
+    if "poids2" in ETAPES:
+        poids2()
     if "construire2" in ETAPES or "construire2jupe" in ETAPES:
-        construit_robe("CA_Robe2", sm2("jupe_sim.fbx"), sm_rendu=sm2("jupe_rendu.fbx"), portefeuille=True)
+        construit_robe((ENV.get("VC_ROBE2_NOM") or "CA_Robe3") + SUFF, sm2("jupe_sim.fbx"), sm_rendu=sm2("jupe_rendu.fbx"), portefeuille=True)
     if "construire2" in ETAPES:
         construit_robe("CA_Robe2Haut", sm2("haut_sim.fbx"), sm_rendu=sm2("haut_rendu.fbx"), tout_fixe=True)
     if "brancher2" in ETAPES:
         branche()
+    if "simuler" in ETAPES:
+        simule()
     if "fabriquer" in ETAPES:
         fabrique()
     if "physique" in ETAPES:

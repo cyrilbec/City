@@ -10,7 +10,7 @@ public class VCDialogue : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "DeveloperSettings" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "Slate", "SlateCore", "Json", "ApplicationCore", "ImageCore", "CinematicCamera" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "Slate", "SlateCore", "Json", "ApplicationCore", "ImageCore", "CinematicCamera", "VCChargement" });
 
 		// Racine du dépôt (Plugins/VCDialogue -> Plugins -> VieuxCarre -> unreal -> dépôt) : chemins par défaut
 		// de dialogue.dll, du modèle, de llama.cpp et de city.json. Réglables dans les réglages du projet ou par variables d'environnement.

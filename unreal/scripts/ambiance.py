@@ -898,7 +898,7 @@ def maitre_flamme():
     m = nouveau("M_AmbFlamme", max_world_position_offset_displacement=vent_vegetal.SOUS_PLAFOND_CM + 10.0)
     g = Graphe(m)
     nuit = g.mpc(f"{MAT}/MPC_Ville", "Nuit")
-    actif = g.mpc(f"{MAT}/MPC_Ambiance", "Actif")
+    actif = g.k_(1.0)        # pas MPC_Ambiance : avec MPC_Ville (nuit) et MPC_Vent, ce serait une troisième collection, et Unreal n'en admet que deux (flamme grise sinon)
     vie = g.custom(HLSL["flamme_vie"], {"Ow": vent_vegetal.pivot(g), "Tm": X(g, g.n("Time")), "Actif": actif}, 1, "flamme_vie")
     g.sortie("emis", g.k_((1.0, 0.42, 0.1)) * (g.lerp(25.0, 160.0, nuit) * EM_UNITE) * vie)
     g.sortie("base", g.k_((1.0, 0.6, 0.2)))

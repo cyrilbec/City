@@ -3,6 +3,7 @@
 #include "VCRegard.h"
 #include "VCMetiers.h"
 #include "VCScenes.h"
+#include "VCTrafic.h"
 #include "Engine/GameInstance.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 
@@ -62,7 +63,7 @@ namespace
 
 bool UVCFouleSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
-	return Super::ShouldCreateSubsystem(Outer);
+	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict"));
 }
 
 bool UVCFouleSousSysteme::DoesSupportWorldType(const EWorldType::Type WorldType) const
@@ -282,6 +283,7 @@ void UVCFouleSousSysteme::Recense()
 		}
 	}
 	PrendLaMain(Natif());
+	RecenseTrafic();
 }
 
 UVCFouleSousSysteme::FGroupe* UVCFouleSousSysteme::GroupeDe(const AActor* Membre)
@@ -1063,6 +1065,8 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 	const double Dt = FMath::Clamp((double)DeltaTime, 0.0, 0.25);
 	++Image;
 	MajVue();
+	TickTrafic(Dt);
+	const bool bTrafic = TraficActif();
 	if (bNatif)
 	{
 		TickPigeons();
@@ -1099,10 +1103,12 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			{
 				FVoiture& V = Voitures[Vi];
 				if (!V.Acteur.IsValid() || !V.Corps || !V.Chemin || !V.Acteur->IsActorTickEnabled()) continue;
+				if (bTrafic) { V.Gap = 1e9; AvanceTrafic(Vi, Dt); continue; }
 				AvanceVoiture(Vi, Dt);
 				PoseVoiture(V, PDistV->GetPropertyValue_InContainer(V.Acteur.Get()), Dt);
 			}
 		}
+		if (bNatif) TickOiseaux(Dt, nullptr);
 		TickMetiers(DeltaTime, nullptr);
 		TickScenes(DeltaTime, nullptr);
 		TickRegard(DeltaTime);
@@ -1152,7 +1158,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 	for (int32 Vi = 0; Vi < Voitures.Num(); ++Vi)
 	{
 		FVoiture& Vo = Voitures[Vi];
-		if (!Vo.Corps || !Vo.Acteur.IsValid()) continue;
+		if (!Vo.Corps || !Vo.Acteur.IsValid() || Vo.Acteur->IsHidden()) continue;
 		if (bNatif && Vo.bPos)
 		{
 			// position et vitesse de sa dernière pose (PoseVoiture) : elle n'est pas forcément conduite à chaque image
@@ -1191,6 +1197,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 	{
 		Ent.Add({ V2(Pw->GetActorLocation()), V2(Pw->GetVelocity()), (float)RAYON_CAMILLE, -1, 2 });
 	}
+	if (bNatif) TickOiseaux(Dt, &Ent);
 	TMap<FIntPoint, TArray<int32>> Grille;
 	Grille.Reserve(Ent.Num() / 2 + 16);
 	for (int32 k = 0; k < Ent.Num(); ++k) Grille.FindOrAdd(Case(Ent[k].Pos)).Add(k);
@@ -1211,7 +1218,7 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			if ((Image + (uint64)Vo.Phase) % (uint64)PasV != 0) continue;
 			DtV = FMath::Min(Vo.DtAcc, 0.5);
 			Vo.DtAcc = 0.0;
-			AvanceVoiture(Vi, DtV);
+			if (!bTrafic) AvanceVoiture(Vi, DtV);
 		}
 		if (bVP)
 		{
@@ -1223,7 +1230,8 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 			Vo.bPietons = false;
 			Vo.Gap = 1e9;
 		}
-		AppliqueVoiture(Vo, DtV);
+		if (bTrafic) AvanceTrafic(Vi, DtV);
+		else AppliqueVoiture(Vo, DtV);
 		// mesure, quel que soit le réglage : un marcheur ou Camille dans l'empreinte d'une voiture qui roule (une image sur quatre)
 		if (bMesures && (Image + (uint64)Vo.Phase) % 4 == 0 && Vo.Corps && Vo.Vit.SizeSquared() > 40.0 * 40.0) Heurts(Vi, Ent, Grille);
 		NbVoituresFreinent += Vo.Retenue > 0.05 && Vo.bPietons;

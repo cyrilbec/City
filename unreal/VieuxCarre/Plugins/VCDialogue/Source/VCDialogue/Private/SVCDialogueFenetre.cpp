@@ -79,7 +79,7 @@ void SVCDialogueFenetre::Construct(const FArguments& InArgs)
 						[
 							SNew(STextBlock).Font(Police("Italic", 15)).ColorAndOpacity(FLinearColor(0.72f, 0.76f, 0.82f)).AutoWrapText(true)
 							.Visibility(this, &SVCDialogueFenetre::VisReplique)
-							.Text(Txt([](UVCDialogueSousSysteme* X) { return FString::Printf(TEXT("Camille : « %s »"), *X->GetDerniereReplique()); }))
+							.Text(Txt([](UVCDialogueSousSysteme* X) { const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage")); return FString::Printf(TEXT("%s : « %s »"), V && V->GetInt() == 1 ? TEXT("Rémy") : TEXT("Camille"), *X->GetDerniereReplique()); }))
 						]
 						+ SVerticalBox::Slot().AutoHeight()
 						[
@@ -180,13 +180,12 @@ FReply SVCDialogueFenetre::OnKeyDown(const FGeometry& Geo, const FKeyEvent& Evt)
 EVisibility SVCDialogueFenetre::VisPanneau() const
 {
 	const UVCDialogueSousSysteme* X = S.Get();
-	return X && X->EstOuverte() ? EVisibility::Visible : EVisibility::Collapsed;
+	return X && X->EstOuverte() && X->RecitEtat().IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed;      // dialogue écrit : SVCRecitFenetre
 }
 
 EVisibility SVCDialogueFenetre::VisInvite() const
 {
-	const UVCDialogueSousSysteme* X = S.Get();
-	return X && X->AfficherInvite() ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+	return EVisibility::Collapsed;                 // dessinée par SVCRecitFenetre
 }
 
 EVisibility SVCDialogueFenetre::VisSaisie() const

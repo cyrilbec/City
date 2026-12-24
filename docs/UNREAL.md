@@ -58,6 +58,51 @@ $env:VC_EXPORT = "E:/Cities/CityGame/out/vieux_carre/unreal"
 
 **Réimport en place et couleurs de sommet `Col` (V12, 20/12)** : sur un maillage qui existe déjà, Unreal 5.9 ne lit pas les options de l'`AssetImportTask` mais celles que l'asset a mémorisées (`asset_import_data`). Le premier réimport passe par Interchange (options converties, `Col` lues, l'asset garde alors un `InterchangeAssetImportData`) ; le deuxième, ne trouvant plus d'options FBX, en recrée par défaut (couleurs de sommet : *Ignore*) : les `Col` du fichier ne sont plus lues, les anciennes restent (blanc ailleurs), et ainsi de suite un coup sur deux ; l'instance d'options partagée par le lot est en plus remplacée par celle de l'asset, ce qui blanchit aussi les maillages neufs importés après lui dans le lot. Démontré avec un cube et avec la façade du Napoléon (orig, puis rouge/vert/bleu, puis orig : étape 3 fausse). Correction dans `importer.py` : `import_fbx_propre` remet, avant chaque réimport, des options FBX *Replace* (fichier source conservé) et chaque tâche a ses propres options. L'intérieur de la cathédrale (`interieur.py`) a la même protection depuis le 20/12 (copie de `regle_import_statique` et `import_fbx_propre`, car `importer.py` lance `main()` à l'import ; options d'import neuves par tâche ; les autres réglages, dont `SANS_NANITE`, inchangés) ; la foule (`foule.py`) réimporte aussi en place, sans cette protection (autre session). Inventaire du 20/12 (état du projet) : 1402 maillages de `Ville/Modules` et `Ville/Meshes` en options FBX *Replace*, 507 réimportés une fois (Interchange, *Replace* : couleurs justes), 1 en *Ignore* (`SM_mule`, sans `Col`) : aucun à reprendre.
 
+## Météo (23/12/2026)
+
+Menu principal et menu de pause, ligne « Temps » : dégagé, couvert, brume, brouillard, pluie, orage, changeant (un autre temps toutes les 4 à 8 minutes, fondu de 45 s). Choix gardé dans `Saved/VCMeteo.txt`. La ligne « Moment » et la touche N restent maîtresses du jour et du soir : la météo multiplie le soleil et la lumière du ciel, elle ne les remplace pas. Console : `vc.meteo <nom ou numéro> [immediat]`.
+
+- **Réglages** : `unreal/VieuxCarre/Data/meteo.json`, une ligne par temps, chaque grandeur étant une valeur ou `[jour, nuit]` ; aucune compilation ni import pour les changer.
+- **Greffon `VCMeteo`** (dont dépend `VCMenu`) : brume et brouillard (acteur `Brume`, brouillard volumétrique), halos des lampes (`VolumetricScatteringIntensity`), soleil, ciel, étoiles, ton de l'image, éclairs, son de la pluie (`vc.sons.pluie`). Temps dégagé depuis le départ : rien n'est touché, coût nul. Pas de brouillard dans la nef ni dans la Napoleon House (`interieurs`). Inactif au départ pendant une mesure (`-VCPerf=`).
+- **Lune** : croissant à gauche de la cathédrale vu de la place (`lune` de `meteo.json` : cap, hauteur, phase, rayon), par tous les temps, plus ou moins voilé (`lune` de chaque temps). **Soir** : `expo` décale l'exposition du volume global (11,05). `vc.meteo.regle <grandeur> <valeur> ...` essaie un dosage en direct. L'étalonnage de la météo est un volume de priorité 0,8, à insérer après avoir posé sa priorité : la liste du moteur n'est triée qu'à l'insertion.
+- **Coût** (`meteo7`, 3440 x 1440, temps « gpu » en ms, dégagé / brume / brouillard / pluie) : place Jackson le soir 27,5 / 27,3 / 27,3 / 28,0 ; carrefour Royal le soir 23,4 / 23,2 / 23,2 / 23,6 ; calèches de jour 22,4 / 22,4 / 22,5 / 23,9. Pire cas : pluie de jour, + 1,5 ms.
+- **Abri** : une prise de vue de dessus (`RT_Abri`, 1024 px pour 120 m) donne la hauteur du premier toit ; elle est refaite quand la caméra s'éloigne de 15 m, et toutes les 20 s. Pluie, éclaboussures, flaques et murs mouillés la lisent : tout reste sec sous les galeries.
+- **Shaders** (`unreal/scripts/meteo.py`, branchés dans `M_Surface` et `M_SurfaceRelief` par `materiaux_ue.py`) : murs assombris par des coulures et des embruns au pied, filets d'eau qui glissent sous la pluie, toits et marches mouillés, ronds de pluie sur les flaques. `MPC_Meteo` : `Pluie`, `Murs`, `Abri`. `M_SurfaceVent` n'y a pas droit : Unreal limite un matériau à deux collections de paramètres.
+- **Pluie** : `M_Pluie` (9 000 traits) et `M_Eclat` (2 600 éclaboussures), placés autour de la caméra par la carte graphique.
+- **Limites** : passants sans parapluie et terrasses toujours pleines sous la pluie ; bois peint, voitures, plantes et vêtements ne se mouillent pas ; au-delà de 60 m les sols sont tous mouillés, abrités ou non.
+- **Vérifier** : `perf.py <nom> --variantes <json>` avec `{"nom": "pluie", "commandes": ["vc.meteo pluie immediat"]}`.
+
+## Commerces et appartements (23/12/2026)
+
+Tous les commerces et tous les logements du rez-de-chaussée s'ouvrent : 2 001 bâtiments sur 2 014 (13 sans porte utilisable ou trop étroits). Une salle n'existe que près de Camille ; de loin, les fausses salles des modules restent.
+
+- **`tools/commerces_blender.py`** (hors de l'empreinte de `ville.blend`) lit `city.json` et `instances.bin`, puis écrit `out/<ville>/unreal/commerces/` : une coque par salle (nommée `salle_<id>`), des vantaux partagés entre maisons semblables (`vantail_*`), des meubles partagés (`com_*`, `app_*`), `manifest_k.json`. Le genre vient de la devanture (0 curiosités, 1 bar, 2 galerie, 3 chapelier, 5 fleuriste, 6 librairie, 7 pâtisserie, 8 disquaire, 9 antiquaire), sinon appartement. Palettes, papier peint et plan varient avec la graine du bâtiment.
+  Toute la ville : quatre processus en même temps, `--part=0/4` à `3/4` (deux minutes et demie). Quelques salles en images : `--ids=742,739 --apercu`. **`--controle`** : ne rien écrire, vérifier que rien ne dépasse ni ne se chevauche, que l'on marche de l'entrée au comptoir (chambre et salle de bains pour un logement) et que les pièces essentielles sont là (`epure`, `inaccessibles`).
+- Bâtiments d'angle : la salle recule de 1,45 m le long d'une vitrine de l'autre rue, qui garde son étalage. Si la porte est trop près du coin pour cela (31 maisons, dont le disquaire 82), l'étalage de l'autre rue est remplacé par la même vitrine sans faux fond (`vitrines_de_cote`). Façades longues (Pontalba) : une seule salle, 15 m au plus.
+- **`unreal/scripts/commerces.py`** importe dans `/Game/Ville/Commerces` les seuls maillages changés, meubles d'abord puis Bourbon, Royal, Chartres, Decatur. `VC_BUDGET=600` : s'arrête après ce nombre de secondes, à relancer jusqu'à « 0 maillages remis ». Écrit `Data/commerces.json` (greffon) et `Data/commerces_portes.json` (portes pour VCInteractions, volumes pour VCMeteo). Il ne touche pas au niveau. Lumière : `AMBIANCE`.
+- **Devanture de la ville** : `Masquer` réduit à néant les copies `shop*`, `arch_*`, `door*`, `win_*` placées sur les baies de la salle. La case de la ville peut arriver après la salle (téléportation, retour) : tant qu'il manque une baie, il recommence chaque seconde (journal « devanture masquée après coup »). Une vitrine doublée ou une porte murée vient de là.
+- **Meubles et matières** (23/12) : `tools/assets.py --interieurs` (73 modèles 1k et 7 matières 2k de Poly Haven, 209 Mo, `assets/interieurs/`, hors de l'empreinte de la ville). `tools/commerces_meubles.py` les allège et les ramène à l'emprise du meuble qu'ils remplacent ; `tools/commerces_atlas.py` dessine livres, pochettes, affiches, tapis, papiers peints et marbre. Sans `assets/`, les meubles dessinés par le code servent partout et le contrôle passe aussi.
+- **Matériaux d'intérieur** : `unreal/scripts/interieur_mat.py`, tables `MATIERES` (teinte, contraste, rugosité, usure, poussière) et `LAMPES` (abat-jour, ampoules) ; refaits par `commerces.py` quand ce fichier change, sans réimporter de maillage. Un sol trop orange se corrige par `Couleur` (multiplie la photo), pas par la balance des blancs.
+- **Répartition de la lumière** : quatre profils IES fabriqués dans `commerces.py` (`PROFILS` : abat-jour, lustre, plafonnier, lampe à pied) ; c'est eux qui évitent les plafonds brûlés et les croix d'ombre des lustres.
+- **Traces de vie** : usure et poussière dans la matière, vitres à traces de doigts (`M_InterieurVitre`), objets posés en désordre (`traces`) tirés avec la graine du bâtiment.
+- **Gens** : `vie()` (Blender) choisit les places (debout devant un meuble, assis sur une vraie chaise, venus à deux) et les compte comme obstacles dans `--controle` ; la classe `Gens` de `commerces.py` choisit la personne, le geste et l'objet tenu. Gestes de travail : `essuie_comptoir`, `range_comptoir` (`tools/pose_vie.py`). Aucun habitant dans les appartements.
+- **Import des 2 001 salles** : lancer `commerces.py` avec `"-ini:Engine:[/Script/Engine.RendererSettings]:r.GenerateMeshDistanceFields=False,[/Script/Engine.RendererSettings]:r.MeshCardRepresentation=0"` : 380 salles par minute au lieu de 4 à 40 (sinon champ de distance et cartes de Lumen sont recalculés à chaque réglage). L'éditeur les calcule alors à la première visite de chaque salle, avec un arrêt de plusieurs secondes : `VC_PRECHAUFFE=1` (même script, sans cette option `-ini`) le fait d'avance ; `VC_PREMIERS=ids` d'abord, `VC_BUDGET`, `VC_DEBUT` pour reprendre. Le paquet n'est pas concerné (calcul à la cuisson).
+- Piège : l'os de la main s'appelle `Bip01-R-Hand` sur certains squelettes ; attaché à un nom absent, l'objet reste aux pieds sans message.
+- **Touche F** : s'asseoir (fauteuils, bancs, banquettes) et allumer ou éteindre lampadaires et lampes de chevet : étiquettes `vc_siege=` et `vc_lampe=` posées par `VCCommerces`, relues par `VCInteractions` toutes les 4 s (`RecenserSalles`). Camille ne tend pas la main vers la lampe. Essai en jeu : `jeu_berge_portes.py` avec `VC_SALLES=739,555`.
+- **Lumière trop orange** : la balance des blancs (troisième nombre d'`AMBIANCE`) compense des lampes à 2 500-2 900 K ; plus bas = plus neutre.
+- **Greffon `VCCommerces`** : à 15 m, chargement asynchrone, pose étalée (trois maillages par image), puis tout apparaît d'un coup et les copies de la fausse devanture sont réduites à rien. À 22 m, ou si deux salles plus proches sont voulues, tout est détruit et rendu à la mémoire, la devanture revient. Lampes, exposition bornée et vendeur n'existent qu'avec la salle.
+- **Portes** : `VCInteractions` lit aussi les vantaux de `commerces_portes.json` (touche F). **Météo** : pas de brouillard dans ces salles.
+- Console : `vc.commerces.max` (0 : aucun), `vc.commerces.rayon`, `vc.commerces.etat`, `vc.commerces.essai` (une capsule passe-t-elle les portes ?).
+- **Soubassement** (`buildings.py`) : il passait devant toutes les portes de la ville et barrait le seuil ; il s'arrête maintenant aux portes, portes-fenêtres et porches.
+- **Le soir**, les lampes des salles montent et leur exposition se ferme d'autant (`Eclairer`, deuxième valeur d'`AMBIANCE`), sinon la salle paraît éteinte derrière la façade éclairée.
+- **Mesures** (23/12, 2 006 salles, 3440 x 1440, depuis le trottoir, `vc.commerces.max` 0 puis 2 ; machine occupée par un autre programme : seul le temps de la carte graphique vaut) : librairie 14,3 puis 16,5 ms ; bar 16,5 puis 17,2 ; curiosités 14,8 puis 16,8 ; bar le soir 18,4 puis 19,1. Images par seconde presque inchangées (50 à 58, écart de 2,5 au plus), au plus une image de plus de 33 ms par série. Mémoire vidéo au plus 15,9 Go sur 16 : à surveiller avant d'ajouter des textures.
+- **Mesures après les vrais meubles** (23/12 au soir, `perf/com9` contre `perf/com8`, temps de carte graphique avec salles, avant puis après) : librairie 16,5 puis 17,8 ms ; bar 17,2 puis 18,5 ; curiosités 16,8 puis 17,6 ; bar le soir 19,1 puis 19,7 : **l'objectif de +1 ms est dépassé de 0,3 ms à la librairie et au bar** (deuxième mesure, `perf/verif82` : 17,2 et 18,5). Coût des salles seules (avec moins sans), avant puis après : 2,2 puis 2,5 ; 0,7 puis 2,0 ; 2,0 puis 2,3 ; 0,8 puis 1,6. À l'intérieur (`perf/avant_int` contre `perf/final`, 14 vues) : de -5,7 à +1,8 ms, le bar étant le plus alourdi (17,2 puis 19,0). Mémoire vidéo au plus 15,9 Go, inchangée. **Les images par seconde de ces séries ne valent rien** (12 à 14 fils pris par d'autres programmes) : à refaire machine calme.
+- **Plantage du 23/12** (`Index >= 0`, UObjectArray.h, en fin d'image) : précédé d'un « ensure » dans `FVCScenes::Attache` (`VCScenes.cpp`). Garde ajoutée (acteur sans monde ou en destruction) ; 45 étapes de banc sont passées ensuite, dont les 26 d'affilée, sans ensure ni plantage. Lien de cause non prouvé.
+- **Défauts connus** : (1) disquaire 82, rue St. Louis : un muret de briques à chaperon passe juste derrière les vitrines latérales et les bouche ; il est là aussi sans aucune salle (`vc.commerces.max 0`, vues `perf/verif82b`), il vient donc de la ville ; autres maisons d'angle non regardées. (2) On ne s'assoit pas sur les canapés (table basse trop près : Camille n'arrivait pas à la place) ; leurs places sont retirées. (3) Une vitrine d'angle dont l'étalage dépasse le mur du fond laissait un panneau blanc dans la salle (82) : corrigé pour les 25 salles touchées, seul le 82 a été regardé.
+- **Vues `int` du banc** : le poteau à traverse du premier plan est un battant de la porte ouverte, à 48 cm de la caméra, pas un objet de rue. `vc.commerces.essai` avance tout droit : « bloqué à 268 cm » (902, chaise de voyance) et « 272 cm » (555, table de livres) sont des meubles que l'on contourne (`--controle` vérifie le passage).
+- Essai des portes en jeu : `jeu_berge_portes.py` avec `VC_BERGE=0 VC_BAIES=porte_com739,porte_com742`.
+- Piège : `Build.bat -Module=` n'écrit pas `Binaries/Win64/UnrealEditor.modules` d'un greffon neuf ; sans ce fichier le module est « introuvable ».
+
 ## HLOD (vues lointaines)
 
 Le niveau déclare une couche HLOD instanciée (cases de 512 m, visible jusqu'à 6 km) : tant que les HLOD ne sont pas construites, une case non chargée est simplement absente (un trou de la distance de chargement à l'horizon). `generate.py --unreal --hlod` les reconstruit seulement quand le niveau a changé (`hlod_a_refaire` de l'état ; le constructeur ne refait que les cases dont le contenu a changé : 4 minutes après un changement d'un maillage). À la main, hors de l'éditeur, **avec carte graphique** (prendre le verrou), après chaque régénération complète du niveau :
@@ -258,6 +303,7 @@ Demande : « je veux des personnes réelles ». Le passant garde son corps habil
 Sans `out/vieux_carre/mh`, la foule garde ses têtes d'origine.
 
 - **Piège d'échelle (22/12)** : l'import FBX peut changer d'échelle en cours de session ; un seul corps de 184 m, au même endroit que les autres, plonge toute la rue dans l'ombre (lumière ambiante disparue, lampes et vitrines trop vives). `importe_personnage` contrôle maintenant la hauteur (1,2 à 2,6 m) et réimporte avec l'échelle corrigée.
+- **Teint du corps** (23/12) : mesuré sur les faces des mains (`passants.peau_mains`), plus sur toute la texture, où une robe brune comptait comme de la peau (mains et jambes jusqu'à trois fois trop claires, orange au soleil). `blender -b --factory-startup -P tools/export_passants.py -- out/vieux_carre/passants --teints` ne refait que ces valeurs (1 min, sans FBX), puis `VC_FOULE=placer`. La diffusion sous la peau de `M_Passant` est réduite (0,18), et les genoux ne passent plus pour du tissu (`passants.ilots_peau`).
 - **Peau ou tissu** : la part de tissu de chaque face (`passants.tissu_faces`, d'après la couleur des mains) est écrite dans l'alpha de la couleur de sommet `zone` ; le matériau ne tranche au pixel que sur les faces à cheval. Un corps exporté avant le 22/12 a un alpha de 1 : bras et jambes y comptent comme du tissu jusqu'au réexport.
 
 ### Réalisation dans Unreal (`unreal/scripts/foule.py`)
@@ -385,7 +431,30 @@ Poil et marche de la mule attelée aux calèches animées (`BP_Voiture`, composa
 | voiture en mouvement, arrêtée devant lui, qu'il pousse en marchant dessus | non mesuré | arrêt à 265 cm du centre (boîte 230 cm + capsule), voiture immobile, promeneur non déplacé |
 | images/s rue Bourbon (même état) | 12,0 (81,5 ms) | 12,2 (81,0 ms) ; un premier relevé à 3,1 était un éditeur gêné au démarrage |
 
+
+### Circulation sans recouvrement (`VCTrafic.cpp`, `trafic.py`)
+
+Chaque voiture ou calèche réserve, par stations de 50 cm sur son circuit, la place qu'elle occupe et sa distance d'arrêt ; une station n'est accordée que si ses boîtes ne touchent aucune réservation, et le véhicule ne dépasse jamais la dernière accordée. La pose ne dépend que de `Dist` (essieu arrière et point avant sur le chemin). Un carrefour est accordé en entier, sortie comprise, après l'arrêt à la ligne ; après 5 s d'attente, les plus récents cèdent. Aucun arrêt sur un passage piéton (`Data/trafic.json`, écrit par `foule.py`).
+- **La règle existe deux fois** : `VCTraficNoyau.h` (jeu) et `unreal/scripts/trafic.py` (placement, simulateur). Changer les deux, puis rejouer `tools/simule_trafic.py` et `tools/banc_trafic.cpp` (commandes en tête des fichiers).
+- `foule.py` décale les voies entre les véhicules garés, écarte des circuits les voies barrées par une calèche de la scène, choisit des modèles assez étroits et espace les départs. Garder 11 points par voie dans `Circulation.circuit` : le greffon les compte.
+- Console : `vc.trafic` (1 ; 0 : ancienne règle), `vc.trafic.mesure` (0), `vc.trafic.bilan [0]`. Python : `unreal.VCFouleSousSysteme.etat_trafic(monde)`.
+- Hors jeu, 10 min : 858 recouvrements entre véhicules avant, 0 après ; 1 h avec le code C++ : 0, attente la plus longue 117 s. À mesurer en jeu.
+- Limites : pas de dépassement ; mule non articulée ; attentes de 1 à 2 min possibles aux carrefours chargés.
+
+**Déblocage (23/12)** : la fermeture des rues de la place a concentré les circuits et formé des blocages en boucle (48 véhicules arrêtés dans le jeu). Deux remèdes : `foule.CHARGE_VOIE` (3 véhicules par 100 m de voie au plus ; calèches placées d'abord) et `FTrafic::Degage` : un véhicule arrêté plus de 40 s est replacé plus loin sur son circuit, si ni son départ ni son arrivée ne se voient (30 m hors champ, 250 m dans le champ). Banc : `banc.exe C.txt 1200 20 4 0.002 1` ; sans déblocage 35 véhicules bloqués à la fin, avec : aucun arrêt de plus de 60 s sur huit tirages.
+
+### Vraie mule
+
+**Vraie mule (`tools/mule_vraie.py`, `unreal/scripts/mule_vraie.py`)** : remplace `SM_mule` et les `SM_caleche_*` en place (harnais passé dans la mule). Cheval CC0 déformé en mule, corps de 40 000 triangles, crins et harnais. Squelette de 33 os joué par `M_MuleVraie` depuis `T_mule_os` (quaternions duaux ; 65 lignes de pas, 289 d'arrêt à 12 images/s) ; places d'os dans les UV 1 à 3, en pleine précision. Données primitives 0 (phase) et 1 (Marche) inchangées. Rejouer après tout réimport de ces modules par `meshes`. `VC_MULEVRAIE=retour` remet l'ancienne.
+`HAUTEUR_SABOTS` vaut 0 depuis cette mule. `generate.py --unreal` rejoue `mule_vraie.py` si `meshes` a réimporté une de ces pièces.
+
 ## Oiseaux (`unreal/scripts/oiseaux.py`)
+
+### Refonte du 23/12 (remplace ce qui suit sur le saut, le vol et les cercles)
+
+**Trajets vérifiés (23/12)** : `python unreal/scripts/vols_oiseaux.py` place les pigeons, trace leurs vols, les boucles des groupes et les départs des mouettes, les rejoue contre l'export de la ville et écrit `Data/oiseaux.json` (`--controle` : 14 s, code 1 si un trajet traverse ; `--refaire` après un nouvel export, environ 8 min). `VCOiseaux.cpp` (VCFoule) les joue avec vitesse, freinage et virage bornés, évite Camille, passants et voitures ; VCAnimaux suit le même pigeon. Formules communes dans `VCVolOiseau.h` : les changer aussi dans le script. Matériaux : augmenter `VERSION` dans `oiseaux.py`, puis `VC_ETAPES=oiseaux VC_OISEAUX=assets`, sans `VC_FORCE`. Console : `vc.oiseaux` (1/0), `vc.oiseaux.controle`, `vc.oiseaux.journal`, `vc.oiseaux.bilan`. Hors jeu : 1 673 vols sur 2 128 traversaient, 0 sur 10 882 ensuite ; vitesse max 12,3 puis 6,8 m/s. Pas encore vu en jeu.
+
+Seuls les pigeons à moins de 110 m et en vue (45 m sinon) sont conduits ; les autres sont revus par seizièmes et ne bougent pas. Deux recherches d'envol par image au plus, délai croissant après un refus. Si la place d'arrivée est prise, le pigeon menacé monte à mi-chemin, puis s'y pose si elle se libère ou rentre. Bilan : `dont_places_prises`, `dont_gens_autour`, `dont_a_l_envol`, `dont_a_l_arret`, `poses_sous_quelqu_un`, `ms_groupes`, `images_sur_0_5_ms`.
 
 Étape `oiseaux` de `importer.py` (après `foule` ; seule : `VC_ETAPES=oiseaux`, ou `UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/oiseaux.py -nullrhi -unattended`, environ 1 minute ; sous-étapes `VC_OISEAUX=assets,placer`, `VC_FORCE=1` refait matériaux et Blueprint). Rejouable : le niveau est modifié en place, sans reconstruction. Aucun squelette : les maillages exportés (`pigeon0..2`, `vol0/1`, `mouette0/1`) sont réutilisés, l'animation est un décalage des sommets (World Position Offset) calculé dans le matériau, en espace de l'instance.
 
@@ -624,6 +693,14 @@ Engine\Build\BatchFiles\RunUAT.bat BuildCookRun -project=<...>\VieuxCarre.uproje
 **Vérifié** : jour au Vieux Carré et place Jackson (captures `exe_jour.png`), préréglages et plugins chargés au journal. **Non vérifié** (le 18/12) : l'aspect de la nuit et de la nef dans le .exe (`exe_nuit.png` et `exe_nef.png` datent d'avant la correction de l'orientation du soleil et paraissent plats), les images/s par préréglage et par lieu, la marche jusque dans la nef ; à refaire avec `essai_exe.ps1` sur une machine au repos.
 
 
+## Menu principal et chargement (greffon `VCMenu`, 23/12)
+
+- **Écran de chargement** (`VCChargement`, chargé à la phase PreLoadingScreen) : dessiné par le fil de Slate du MoviePlayer pendant que le jeu charge, puis par un voile identique sur les premières images, jusqu'à ce que les cases, les éléments à compiler et les rendus précalculés soient prêts (150 s au plus). La barre suit quatre étapes réelles (moteur, ouverture de la carte, premières images, façades), pesées par leur durée au dernier lancement (`Saved/VCChargement.txt`) ; elle ne recule jamais et n'atteint 100 % que lorsque tout est prêt.
+- **Menu** (`UVCMenuSousSysteme`, Slate) : Commencer, Point de départ (six lieux de `perf.py`), Moment (jour ou soir, par la touche N du promeneur), Réglages (ceux de la touche O), Commandes, Quitter. Derrière, plans lents sur la place Jackson. En jeu, **Échap** ouvre le même menu en pause (Reprendre, Aller ailleurs) ; la ville continue de vivre. `UVCReglagesSousSysteme::SurEchap` fait le lien ; sans VCMenu, Échap ouvre les réglages comme avant.
+- **Habillage** : `python tools/habillage_menu.py [--fond capture.png]` dessine frise, fleur de lys, filet, titre et halo dans `Data/menu` (emballé avec le jeu). Textes en Palatino, lue dans le dossier des polices de Windows et jamais copiée ; à défaut Georgia, puis la police du moteur.
+- **Inactif** avec `-VCPerf=`, `-VCSansMenu`, `-ExecutePythonScript` et dans l'éditeur. Essai automatique : `-VCMenuEssai=<dossier>` joue le menu, enregistre les captures et ferme le jeu.
+- **Habillage partagé** : le module `VCChargement` est rangé dans le greffon `VCReglages` ; la fenêtre des réglages (touche O) est dessinée avec les mêmes outils (`VCHabillage.h` : `FVCToile`), et VCMenu en dépend. Compiler les trois ensemble : `-Plugin=…/VCMenu.uplugin -Module=VCChargement -Module=VCReglages -Module=VCMenu` (UBT refuse `VCReglages` seul, « should not reference module »).
+
 ## Menu de réglages (greffon `Plugins/VCReglages`, chantier 7)
 
 Touche **O** en jeu (et Échap dans le `.exe`) : menu Slate à gauche de l'écran, avec en tête les images/s, le temps d'image, celui de la carte graphique et celui du fil de rendu. Haut/bas choisit, gauche/droite change (ou les flèches `<` `>` à la souris), F1/F2/F3 appliquent les préréglages, O, Échap ou Tab ferme. Le jeu continue derrière (on voit l'effet en direct). À la fermeture, tout est écrit dans `Saved/VCReglages.json`, relu au lancement suivant et réappliqué deux secondes après le démarrage, par-dessus le préréglage Qualité de `BP_Promeneur`. Aucun asset, Blueprint ni niveau n'est modifié : tout est appliqué en mémoire au moment du jeu.
@@ -784,6 +861,20 @@ Défauts restants : le bassin ne bouge pas plus (le balancement suit celui du ma
 | demi-tour en marche | 49 / 52 cm | 17 à 40 / 26 à 66 cm |
 
 Pied posé : cheville à moins de 3 cm et pointe (`ball`) à moins de 1,5 cm de leur point bas sur la phase ; les fourchettes « après » viennent de deux essais du même réglage : **à 9 images/s l'écart d'un essai à l'autre est aussi grand que l'écart avant / après**, le glissement n'est donc pas amélioré de façon mesurable (somme des dix phases : 290 cm avant, 287 et 312 cm après). Visible sur les planches : départ, arrêt, reprise d'axe et demi-tour joués par de vraies animations de pas ; Camille ne repart plus de travers après un virage. Défauts restants : virage de 180 degrés encore glissant (le pas de reprise d'axe tourne plus vite que la capsule), passants qui traversent parfois le cadre, première image d'une séquence parfois prise avant le chargement de la vue ; non vérifié : course et sprint filmés, `TurnInPlace` pur (rotation à l'arrêt sans entrée, comme quand la mise en scène D4 tourne Camille vers un passant : base présente dans le jeu d'arrêt, jamais choisie dans les essais), manette, marches, `.exe` ; mesures à refaire à cadence plus haute (rien d'optimisé).
+
+## Dialogues écrits à choix (« Ceux qui restent », 23/12/2026)
+
+Remplacent le dialogue libre décrit plus bas (décision de l'utilisateur ; l'ancien reste sous `vc.dialogue.libre 1` jusqu'à son accord pour le supprimer). Textes : `tools/ecrit_recit.py` (contrôle : pas d'impasse, deux choix au moins, longueurs) → `Data/recit/chapitre1.json`, lu une fois par `VCRecit.cpp`, sans modèle ni mémoire graphique.
+
+- **Qui parle** : une étiquette d'acteur `vc_recit=<conversation>` pour l'histoire ; sinon les règles `rue` (police, musiciens, passants, « déjà vu »). E ouvre ; `vc.Recit <conversation>` l'essaie avec la personne la plus proche.
+- **Déroulé** : répliques sous-titrées une à une (voix `/Game/Recit/Voix/<identifiant>` si elle existe, sinon durée de lecture), puis choix : 1 à 5, flèches, souris, manette ; Espace passe une réplique ; Échap ne quitte que les rencontres de rue. Caméras, gestes et regards : `VCScene`.
+- **Souvenirs** : `Saved/Recit/souvenirs.json` ; les choix les lisent par `si` et `sauf`. Effacer le fichier remet l'histoire à zéro.
+- **Affichage** : `SVCRecitFenetre.cpp`, dessin du menu (`FVCToile`) ; `vc.soustitres.taille`, `vc.soustitres.fond`.
+- **Essai** : `jeu_scene.py` avec `VC_RECIT=<conversation>` et `VC_CHOIX=2,1` (choix tapés au clavier, captures avec l'interface).
+
+## Rues dallées autour de la place Jackson (23/12/2026)
+
+`cityforge/vie.py`, `fermee()` : les rues piétonnes du plan et les tronçons (hors axes principaux) longeant la place n'ont plus de voie ni de stationnement ; St. Peter et St. Ann changent de sens pour que les voitures ne butent pas dessus. Dans `foule.py`, ces nœuds sont de type `rue_dallee` : les pieds y sont à 0,16 m, hauteur du dallage, et non au niveau de la chaussée.
 
 ## Dialogue en jeu (greffon `Plugins/VCDialogue`, chantier D1)
 
@@ -1114,3 +1205,109 @@ Réglage « Génération d'images (DLSS) » du menu (touche O) : non, x2, x3, x4
 - Premier greffon compilé avec `-Module=` : UBT n'écrit pas `Binaries/Win64/UnrealEditor.modules` et l'éditeur refuse le greffon ; copier celui d'un autre greffon en changeant le nom (l'empaquetage l'écrit).
 - Essai : `perf.py --fenetre` avec des variantes `vc.fg 0` / `vc.fg 4` (colonne « affichées »). **Session Windows ouverte obligatoire** : DLSS-G se coupe lui-même sans le focus (`DLSS-G disabled: window not focused`), même avec `-VCFocus`.
 - **Vérifié le 22/12**, session verrouillée, dans l'éditeur (`-game`) et dans le `.exe` (`jeu_p2`) : démarrage sans plantage, générateur chargé et initialisé, sans surcoût visible quand il est en pause (37,5 images/s calculées place Jackson). **Non vérifié** : images réellement générées, netteté autour de Camille, latence, mémoire vidéo (15,8 Go sur 16 avant génération).
+
+## Jupe et cheveux de Camille (23/12/2026)
+
+**Jupe de Camille, version du 23/12 (`CA_Robe3`, construite, pas encore dans le jeu).** La jupe du 20/12 ne bougeait pas : `bind_to_leader_component` remplaçait sa simulation par celle du corps, qui n'en a pas. Ne jamais remettre ce réglage à `True`.
+
+La nouvelle est portée par le bassin et les jambes (`robe_poids.py`), et simulée autour de cette base dans la limite de `VC_ROBE2_ECART` (17 cm à l'ourlet) avec une butée `VC_ROBE2_BUTEE` (4 cm).
+
+Chaîne : `robe2_camille.py`, `robe2_masque.py`, puis `VC_ROBE=corps2,jupe3` et `VC_ROBE=simuler` (`VC_ROBE_ANCIENNE=1` pour revenir). Essai : `python unreal/scripts/essai_robe.py <nom> --variantes a=CA_Robe3 [--vues]` avec `VC_LIE=0 VC_CORPS=SKM_Camille_Habillee`.
+
+Pièges : le moteur renumérote les sommets du tube à l'import (porter les cartes de poids dans le maillage, jamais des listes de numéros) ; un tissu encore référencé n'est pas supprimé et le nouveau prend un autre nom (retirer le fichier Unreal fermé avant de reconstruire).
+
+**Cheveux** : `VC_HEROS=cheveux VC_HEROS_MAIN=1` écrit la teinte dans les matériaux assemblés, sans assemblage ; à relancer après tout `assembler`.
+
+Vidéo : `essai_robe.py film_x --film --variantes a=CA_Robe3`, puis `essai_robe.py <nom> --montage film_a film_b`.
+
+## Mémoire vidéo (23/12/2026)
+
+Mesuré avec `perf.py` (Qualité, 3440x1440, colonne `GPUMem/LocalUsedMB` du csv, moyenne) : rue Bourbon 12 005 Mo ; textures limitées à 2000 : 11 030 ; réserve Nanite 1024 : 10 092 ; pages d'ombre réduites : 10 461 ; atlas Lumen 4096 : 9 957 ; tout ensemble : 9 169 (22,7 -> 21,8 ms). Place Jackson : 9 053 -> 9 006, aucun gain.
+
+Retenu : `r.Nanite.Streaming.StreamingPoolSize=1024` (DefaultEngine.ini), textures 2000 et pages d'ombre 3072 / 4096 (DefaultScalability.ini). Atlas Lumen laissé à 6144 (réflexions). Ces réglages posés dans les fichiers n'ont pas encore été remesurés en ville.
+
+Une texture dont les côtés ne sont pas des puissances de deux ne se charge jamais par morceaux : `materiaux_ue.puissance_de_deux` l'étire à l'import.
+
+## Saut, chutes et végétation écartée (23/12/2026)
+
+`Plugins/VCInteractions/Source/VCInteractions/Private/VCChute.cpp`, coupé par `vc.saut 0` et `vc.broussaille 0`. Espace : saute, ou enjambe un garde-corps de 50 à 135 cm s'il est devant elle.
+
+- Animations du Game Animation Sample (copie locale, mêmes chemins), réglées par `unreal/scripts/chutes.py`. Le mannequin masqué des bancs les joue avec `UVCPoseAnim`, qui fond deux animations ; `ABP_Camille` ne change pas.
+- Réception selon la hauteur : moins de 1,8 m légère ; moins de 2,9 m lourde ; moins de 6,2 m roulade si elle a de l'élan, sinon accroupie ; au-delà elle reste à terre, se relève, puis marche lentement un moment.
+- Mains : `VCBayou::Fourre` donne la densité des plantes devant elle, les bras passent par les mêmes `TwoBoneIK` que l'accoudoir. Les feuilles s'écartent autour du corps, de sa trace, des mains et de la barque (`ecarte` dans `bayou.py`, paramètres de `MPC_Bayou`).
+- Essais : vues 30 à 41 de `Data/bayou/vues.json` (`action`, `cote`, `elan`, `images`, `pas`).
+
+## Ragdoll actif (greffon `Plugins/VCPhysique`, chantier M29, 23/12)
+
+Le corps visible garde ses animations ; des corps physiques les suivent par des moteurs d'articulation, et la physique prend plus ou moins la main.
+
+**Voie retenue** : physique sur le composant `Body` de `BP_Camille` (moteurs des articulations du PhysicsAsset, pose animée donnée par le moteur : `bUpdateJointsFromAnimation`), avec `/Game/Physique/PA_CamillePhysique` (copie du `PA_UEFN_Mannequin` du Game Animation Sample, `unreal/scripts/physique.py`). Comparaison (sources du moteur 5.9) :
+
+| Voie | Pour | Contre |
+|---|---|---|
+| **Moteurs sur `Body`** (retenue) | suit la pose finale (marche, pieds M5, bancs, sauts, IK) sans toucher à `ABP_Camille` ; vraie collision avec toute la scène pour la chute ; un seul mécanisme pour les cinq cas | les maillages qui suivent le corps doivent passer après la physique |
+| Nœud `RigidBody` / `RigidBodyWithControl` dans `ABP_Camille` | simulation isolée, pas d'effet sur la scène | graphe à réécrire (la session principale le modifie aussi) ; sol et murs mal pris en compte pour une chute ; `PhysicsControl` encore en évolution |
+| Mannequin masqué (`Mesh`) simulé puis recopié | robe et visage intacts | la recopie lit la pose avant la physique (ordre des ticks) ; sans effet quand la pose vient de `SourceInter` (sauts, bancs) ; le motion matching partage ce composant ; le bassin est mis à l'échelle par le retargeter |
+
+**Deux défauts vus au bayou le 23/12, corrigés et revérifiés** (`essai.sh`, vues 30 à 34, 40 et 41 avec `vc.physique 1` : aucune erreur au journal) :
+- accroupie figée après une grande chute, et plantage « 2 from an array of size 0 » : moteurs trop raides à terre, puis `UPhysicalAnimationComponent` (ne pas y revenir : il lit les transformations locales pendant l'évaluation parallèle de l'animation) ;
+- corps à 0 os après une chute (relevé placé à l'origine du monde, erreurs « Bone Index out of bounds (0 Bones) ») : le mélange physique parallèle. `VCPhysique` met `a.ParallelBlendPhysics 0` tant que le ragdoll est prêt, le rend ensuite, et ne lit plus un corps sans pose.
+
+**Reste coupé par défaut** (`vc.physique 0`) tant que la réaction des passants n'a pas été vue en image et que le coût de la physique n'a pas été mesuré avec `perf.py`. Coût propre du greffon : environ 0,01 ms par image (sans la simulation Chaos).
+
+**Passants** : squelettes Biped, donc `/Game/Physique/PA_Passant_F` et `_M` (créés par `physique.py`, étape `passants`).
+
+**Cas** : léger (haut du corps à partir de `spine_02`, poids 0,55, accélération de la capsule ajoutée à la poitrine, à la tête et aux avant-bras ; poids nul quand les mains sont placées par une IK, assise ou accoudée) ; choc (contact de la capsule avec un mur, un meuble, un véhicule, ou passant frôlé : impulsion au point touché, moteurs assouplis, retour en 0,4 s) ; déséquilibre (impact de plus de 330 cm/s : moteurs presque lâchés, bras jetés de côté, vitesse réduite, reprise en 1,3 s) ; à terre (chute de plus de 5,9 m, ou de plus de 1,7 m sur des marches ou une pente : tout le corps simulé, capsule qui suit le bassin, puis relevé face ou dos) ; passants bousculés (à moins de 8 m : haut du corps, 0,55 s, puis tout est rendu).
+
+**Accord avec `VCInteractions`** (non modifié) : à la mise à terre le mouvement du personnage est coupé, `VCChute` abandonne alors sa réception. Pendant le relevé, `VCPhysique` écrit `SourceInter` et `InterAlpha` juste avant le tick des acteurs (donc après les autres greffons) avec son mannequin masqué `VC_MeshReleve`.
+
+**Console** : `vc.physique` (0 : coupe totale), `vc.physique.leger`, `.leger.poids`, `.inertie`, `.chocs`, `.choc.duree`, `.desequilibre`, `.chute`, `.escalier`, `.passants`, `.passants.distance`, `.journal`. Python : `unreal.VCPhysiqueSousSysteme.choc(monde, point, vitesse)`, `tomber(monde, vitesse)`, `etat(monde)`.
+
+**Commandes** :
+```
+UnrealEditor-Cmd ... -run=pythonscript -script=unreal/scripts/physique.py -nullrhi     # PA_CamillePhysique, relevés (VC_PHYSIQUE=explorer)
+UnrealEditor.exe ... -RenderOffScreen -unattended "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_physique.py"   # essai en jeu, deux verrous
+```
+Une compilation avec `-Module=` n'écrit pas `UnrealEditor.modules` pour un nouveau greffon : compiler le projet en entier.
+
+## Personnage masculin « Rémy » (chantier M39, 24/12/2026)
+
+Choix dans Réglages (O) > Jeu > Personnage : Camille / Rémy (CVar `vc.personnage`, mémorisé dans `Saved/VCReglages.json`, qui l'emporte sur la console au lancement).
+`VCPersonnage.cpp` (greffon VCReglages) change la classe de l'acteur enfant « Camille » de `BP_Promeneur` (`BP_MHC_Camille` ou `BP_MHC_Remy`) : les autres greffons retrouvent le corps par le nom des composants `Body` et `Face`. Vaut pour la ville et le bayou.
+Textes du récit au masculin : champs `texte_h` et `nom_h` de `chapitre1.json` (`tools/ecrit_recit.py`, table `ACCORDS`).
+
+Fabrication, sans rien télécharger (seul service en ligne : le rig du visage, accord de l'utilisateur du 24/12) :
+
+1. `unreal/scripts/remy.py` (éditeur avec rendu) : visage inventé (mélange de préréglages du Core Data sur la copie de `MHC_Victor`, dont les textures sont là), corps de 181 cm, export FBX et textures dans `out/vieux_carre/remy/`.
+   Puis `VC_REMY=rig` : le visage part au service MetaHuman d'Epic (rig « joints and blend shapes », aucune demande de textures, jeton Epic déjà conservé ; environ 1 min ; une page de connexion ou des conditions seraient à traiter par l'utilisateur).
+   Puis `VC_REMY=assembler` : assemblage dans `/Game/Remy/Assemble` avec son propre dossier commun (rien de Camille n'est touché). `remy_import.py` n'en prend que la tête (avec son DNA) et `ABP_Face` ; le reste du dossier (environ 550 Mo, corps et textures 8k) ne sert pas.
+   Une fois le visage riggé, `modele` refuse de le remélanger (`VC_REMY_REFAIRE=1` pour forcer, et il faudra un nouveau rig).
+2. `blender -b --factory-startup -P blender/remy_habits.py` : chemise de lin, pantalon, ceinture et chaussures de Rocketbox `Male_Adult_14` ajustés au corps, encolure ronde, peau cachée retirée. L'encolure est une coque tirée de la peau du corps et de celle de la tête soudées (les deux maillages sont complémentaires), bord replié jusqu'à la peau (on ne voit plus dans la chemise), pourtour glissé sous la chemise.
+3. `VC_REMY=importer` avec `remy.py` : corps, matériaux, cheveux, barbe, sourcils, cils, `BP_MHC_Remy`, retargeter et `ABP_Remy`.
+4. L'étape 3 remet le graphe nu : rejouer ensuite, avec `VC_HEROS_NOM=Remy VC_POSTURE_RAPPROCHE=1.0 VC_PIEDS_AVANT=0 VC_PIEDS_Z=0`, `regard.py` (`VC_REGARD=abp`), `pieds.py` (`VC_PIEDS=abp`), `interactions.py` (`VC_INTER=abp`).
+
+Captures : `jeu_heros.py` et `jeu_m6.py` avec `VC_PERSO=1` (mettre `"personnage": 1` dans `VCReglages.json` s'il y figure déjà) ; `VC_REPOS_LIBRE=1`, `VC_SEGMENTS=saut`. Bayou : en mode `-game`, `-VCBayouEssai`.
+
+Visage en jeu : comme Camille (`ABP_Face` recopie la pose et les courbes du corps) ; regard par `VCRegard`, expressions et clignements par `VCDialogue` pendant les conversations. `VCPersonnage.cpp` ne fait suivre la pose du corps à la tête que si elle n'a pas d'animation propre. Hors conversation, ni Camille ni Rémy ne clignent.
+
+Limites : sourcils très clairs ; petits points clairs à la tempe sur certains gros plans au soleil ; les gestes de conversation restent ceux joués par le mannequin.
+
+## Carte et boussole (greffon `Plugins/VCCarte`, chantier M41)
+
+**En jeu** : M (manette : « Vue ») ouvre la carte, jeu en pause ; M ou Échap la referme. Molette ou + et - : approcher ; glisser ou ZQSD : déplacer ; clic droit ou R : poser ou ôter le repère ; Espace : revenir sur soi ; Tab : voir un autre quartier. En haut de l'écran, la boussole (points cardinaux, lieux proches, repère et distance) ; en bas à gauche, le nom du lieu en y entrant. Réglages > Jeu : « Boussole » et « Noms des lieux » (`vc.carte.boussole`, `vc.carte.noms`).
+
+**Données** : `python tools/carte.py` (10 s à 3 min, Python ordinaire) dessine `Data/carte/` à partir de `city.json`, du relief et du semis du bayou et de `garden.json` : images (dont une version à demi-taille), lieux, noms, zones, pictogrammes, fond. À relancer quand un plan change ; rien à réimporter dans Unreal. Les noms et les icônes sont dessinés par le jeu, les images ne portent que le plan. Le nord du Vieux Carré vient de `north_deg` (-40) : le fleuve reste en bas, la rose et la boussole sont tournées en conséquence ; au bayou et au Garden District le nord est en haut.
+
+**Lieux cachés** : `secret` et `decouvre` (m) dans le JSON ; découvertes et repères dans `Saved/VCCarte.json`.
+
+**Compiler** : `Build.bat VieuxCarreEditor Win64 Development -Project=... -Module=VCCarte -NoEngineChanges -NoHotReloadFromIDE -WaitMutex` (greffon neuf : `Binaries/Win64/UnrealEditor.modules` écrit à la main, voir plus haut).
+
+**Essai** : `UnrealEditor.exe ... <carte> -game -VCSansMenu -VCCarteEssai=<dossier>` lit `<dossier>/scenario.txt` (une commande par ligne : `attendre s`, `tp x y z cap` en mètres du plan et z en cm, `marche`, `touche K...`, `console ...`, `photo nom`), écrit les captures et `journal.txt` (position, caps, lieu), puis quitte ; la partie n'est pas modifiée. Le greffon se tait avec `-VCPerf`, `-VCSansCarte`, les scripts `jeu_*` et les essais `-VCBayouEssai` / `-VCGardenEssai`, pour ne pas changer leurs images.
+
+**Coût** : la boussole tient en une cinquantaine d'éléments Slate par image, la recherche du lieu se fait quatre fois par seconde ; les images de la carte ne sont lues qu'à la première ouverture (un court arrêt, jeu en pause).
+
+**Limites** : avec la génération d'images (DLSS x4), la boussole peut se dédoubler quand la caméra tourne (vu sur une capture ; non corrigé, le réglage concerne toute l'interface, greffon `VCStreamline`). Non essayés : manette, jeu empaqueté (à refaire pour y voir la carte), mesure par `perf.py`.
+
+## Garden District
+
+Niveau à part `/Game/Garden/L_GardenDistrict`, greffon `VCGarden` : chaîne, gabarit du tramway et essais dans `docs/GARDEN.md`.

@@ -39,7 +39,7 @@ void AVCReglagesTouches::Brancher(APlayerController* PC)
 	Lier(EKeys::O, &AVCReglagesTouches::SurMenu);
 	if (!GIsEditor)
 	{
-		Lier(EKeys::Escape, &AVCReglagesTouches::SurMenu);   // dans l'éditeur, Échap arrête le jeu
+		Lier(EKeys::Escape, &AVCReglagesTouches::SurEchap);   // dans l'éditeur, Échap arrête le jeu
 	}
 	Lier(EKeys::F1, &AVCReglagesTouches::SurF1);
 	Lier(EKeys::F2, &AVCReglagesTouches::SurF2);
@@ -54,6 +54,11 @@ UVCReglagesSousSysteme* AVCReglagesTouches::Sys() const
 }
 
 void AVCReglagesTouches::SurMenu() { if (UVCReglagesSousSysteme* S = Sys()) { S->Basculer(); } }
+void AVCReglagesTouches::SurEchap()
+{
+	if (UVCReglagesSousSysteme::SurEchap().IsBound()) { UVCReglagesSousSysteme::SurEchap().Execute(); }
+	else { SurMenu(); }
+}
 void AVCReglagesTouches::SurF1() { if (UVCReglagesSousSysteme* S = Sys()) { S->AppliquerPreset(0); } }
 void AVCReglagesTouches::SurF2() { if (UVCReglagesSousSysteme* S = Sys()) { S->AppliquerPreset(1); } }
 void AVCReglagesTouches::SurF3() { if (UVCReglagesSousSysteme* S = Sys()) { S->AppliquerPreset(2); } }

@@ -18,6 +18,7 @@ public:
 private:
 	class UVCReglagesSousSysteme* Sys() const;
 	void SurMenu();
+	void SurEchap();
 	void SurF1();
 	void SurF2();
 	void SurF3();

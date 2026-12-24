@@ -27,15 +27,19 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "SVCDialogueFenetre.h"
+#include "SVCRecitFenetre.h"
 #include "UObject/UnrealType.h"
 #include "VCDialogueDll.h"
 #include "VCDialogueFil.h"
 #include "VCDialogueReglages.h"
 #include "VCDialogueTouches.h"
+#include "VCRecit.h"
 #include "VCScene.h"
 #include "Widgets/SViewport.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCDialogue, Log, All);
+
+static TAutoConsoleVariable<int32> CVarLibre(TEXT("vc.dialogue.libre"), 0, TEXT("0 : dialogues écrits à choix (défaut) ; 1 : ancien dialogue libre au clavier, avec le modèle de langage."));
 
 namespace
 {
@@ -173,6 +177,8 @@ namespace
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Dire(FString::Join(A, TEXT(" "))); } }));
 	FAutoConsoleCommandWithWorldAndArgs CmdFin(TEXT("vc.FinDialogue"), TEXT("Termine la conversation (souvenir enregistré)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Fermer(); } }));
+	FAutoConsoleCommandWithWorldAndArgs CmdRecit(TEXT("vc.Recit"), TEXT("vc.Recit [conversation] : dialogue écrit avec la personne la plus proche (chapitre1.json)."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->OuvrirRecit(S->PersonneProche(), A.Num() ? A[0] : FString()); } }));
 	FAutoConsoleCommandWithWorldAndArgs CmdPerso(TEXT("vc.ParlerA"), TEXT("vc.ParlerA <id> : personnage écrit (hippolyte, lucien, wendell, odile, delery)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { if (A.Num()) { S->ParlerPersonnage(A[0]); } } }));
 }
@@ -190,6 +196,7 @@ void UVCDialogueSousSysteme::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	Dll = MakeShared<FVCDialogueDll>();
 	Scene = MakeShared<FVCScene>(this);
+	Recit = MakeShared<FVCRecit>(this);
 	Ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(this, &UVCDialogueSousSysteme::Tick), 0.f);
 }
 
@@ -223,6 +230,15 @@ void UVCDialogueSousSysteme::Deinitialize()
 		}
 		Fenetre.Reset();
 	}
+	if (RecitFenetre.IsValid())
+	{
+		if (UGameViewportClient* V = GetGameInstance() ? GetGameInstance()->GetGameViewportClient() : nullptr)
+		{
+			V->RemoveViewportWidgetContent(RecitFenetre.ToSharedRef());
+		}
+		RecitFenetre.Reset();
+	}
+	Recit.Reset();
 	Super::Deinitialize();
 }
 
@@ -259,6 +275,9 @@ void UVCDialogueSousSysteme::Installer()
 		Fenetre = SNew(SVCDialogueFenetre).SousSysteme(this);
 		Fenetre->SetVisibility(EVisibility::SelfHitTestInvisible);
 		V->AddViewportWidgetContent(Fenetre.ToSharedRef(), 40);
+		SAssignNew(RecitFenetre, SVCRecitFenetre, this);
+		RecitFenetre->SetVisibility(EVisibility::HitTestInvisible);
+		V->AddViewportWidgetContent(RecitFenetre.ToSharedRef(), 41);
 	}
 	APlayerController* PC = GI->GetFirstLocalPlayerController(W);
 	if (!PC)
@@ -343,6 +362,10 @@ bool UVCDialogueSousSysteme::Tick(float Dt)
 	{
 		TempsPartiel = T;
 		LirePartiel();
+	}
+	if (bRecit && Recit.IsValid())
+	{
+		Recit->Tick(Dt);
 	}
 	if (Scene.IsValid())
 	{
@@ -472,8 +495,71 @@ bool UVCDialogueSousSysteme::ParlerA(AActor* Acteur)
 	{
 		return false;
 	}
-	return OuvrirConversation(Acteur, FString());
+	return CVarLibre.GetValueOnGameThread() ? OuvrirConversation(Acteur, FString()) : OuvrirRecit(Acteur, FString());
 }
+
+// ------------------------------------------------------------------ dialogues écrits
+
+bool UVCDialogueSousSysteme::OuvrirRecit(AActor* Acteur, const FString& Id)
+{
+	if (Etat != EVCDialogueEtat::Libre || !Acteur || !Recit.IsValid() || (Scene.IsValid() && Scene->EstActive()))
+	{
+		return false;
+	}
+	const FString C = Id.IsEmpty() ? Recit->Pour(Acteur) : Id;
+	if (!Recit->Existe(C))
+	{
+		UE_LOG(LogVCDialogue, Warning, TEXT("aucun dialogue écrit « %s »"), *C);
+		return false;
+	}
+	bEssai = false;
+	bRecit = true;
+	++Generation;
+	Etat = EVCDialogueEtat::Attente;
+	NomAffiche.Reset();
+	FicheJson.Reset();
+	DerniereReplique.Reset();
+	DernierTour = FVCDialogueTour();
+	NombreDeTours = 0;
+	DerniereErreur.Reset();
+	IdConversation = C;
+	Sauvegarde.Reset();
+	Recit->Commencer(C, Acteur);
+	ArreterInterlocuteur(Acteur, Etiquette(Acteur, TEXT("vc_activite")));
+	ModeSaisie(true);
+	return true;
+}
+
+void UVCDialogueSousSysteme::JouerReplique(bool bCamille, const FString& Texte, const FString& Emotion, const FString& Geste)
+{
+	if (bCamille)
+	{
+		DerniereReplique = Texte;
+		if (Scene.IsValid())
+		{
+			Scene->SurRepliqueCamille(Texte);
+		}
+		return;
+	}
+	FVCDialogueTour T;
+	T.Texte = Texte;
+	T.Emotion = Emotion;
+	T.Geste = Geste.IsEmpty() ? FString(TEXT("aucun")) : Geste;
+	AppliquerTour(T);
+}
+
+void UVCDialogueSousSysteme::SurChoix(bool bOuvert)
+{
+	UGameInstance* GI = GetGameInstance();
+	if (APlayerController* PC = GI && GI->GetWorld() ? GI->GetFirstLocalPlayerController(GI->GetWorld()) : nullptr)
+	{
+		PC->SetShowMouseCursor(bOuvert);
+	}
+}
+
+void UVCDialogueSousSysteme::RecitPasser() { if (Recit.IsValid()) { Recit->Passer(); } }
+void UVCDialogueSousSysteme::RecitChoisir(int32 i) { if (Recit.IsValid()) { Recit->Valider(i); } }
+FString UVCDialogueSousSysteme::RecitEtat() const { return Recit.IsValid() && Recit->EstActif() ? Recit->Etat() : FString(); }
 
 bool UVCDialogueSousSysteme::ParlerPersonnage(const FString& Id, AActor* Acteur)
 {
@@ -893,6 +979,16 @@ void UVCDialogueSousSysteme::Fermer()
 	}
 	ModeSaisie(false);
 	Message.Reset();
+	if (bRecit)
+	{
+		bRecit = false;
+		if (Recit.IsValid())
+		{
+			Recit->Arreter();
+		}
+		SurFermeture.Broadcast(FString());
+		return;
+	}
 	TWeakObjectPtr<UVCDialogueSousSysteme> Moi(this);
 	const FString Fichier = Sauvegarde;
 	Envoyer([this, Moi, Fichier]()
@@ -1030,7 +1126,19 @@ void UVCDialogueSousSysteme::ModeSaisie(bool bActif)
 	{
 		return;
 	}
-	if (bActif && Fenetre.IsValid())
+	if (RecitFenetre.IsValid())
+	{
+		RecitFenetre->SetVisibility(bActif && bRecit ? EVisibility::Visible : EVisibility::HitTestInvisible);
+	}
+	if (bActif && bRecit && RecitFenetre.IsValid())
+	{
+		FInputModeUIOnly M;
+		M.SetWidgetToFocus(RecitFenetre);
+		M.SetLockMouseToViewportBehavior(EMouseLockMode::LockOnCapture);
+		PC->SetInputMode(M);
+		PC->SetShowMouseCursor(false);
+	}
+	else if (bActif && Fenetre.IsValid())
 	{
 		// tout le clavier va à l'interface : ZQSD s'écrivent dans la réplique au lieu de faire marcher Camille
 		FInputModeUIOnly M;

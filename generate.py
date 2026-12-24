@@ -49,6 +49,7 @@ def lance_blender(script, args, fond=True):
 
 UNREAL = Path("C:/Users/Cyril/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe")
 UPROJET = ROOT / "unreal" / "VieuxCarre" / "VieuxCarre.uproject"
+ETAPES_RENDU = {"animaux", "ambiance"}      # étapes d'importer.py qui ont besoin de la carte graphique
 PROCESSUS_EXPORT = 3          # processus Blender en parallèle pour un export complet (chacun ouvre ville.blend : environ 6 Go de mémoire)
 
 
@@ -62,6 +63,19 @@ TEXTES = {".py", ".json", ".txt", ".csv", ".md", ".glsl", ".osl"}
 # scripts de blender/ qui ne fabriquent pas la ville : les changer ne reconstruit pas ville.blend
 HORS_VILLE = {"export_unreal.py", "robe_camille.py", "robe2_camille.py", "passants.py", "tetes_mh.py", "visage_mh.py", "animaux.py", "animaux_robes.py"}
 IMAGES = {".png", ".jpg", ".jpeg", ".exr", ".tif", ".tiff", ".tga", ".hdr", ".webp"}
+# dossiers de assets/ que la construction ne lit pas (sons et leur générateur, meubles des intérieurs) : les remplir ne reconstruit pas ville.blend
+HORS_VILLE_ASSETS = {"assets/sons", "assets/generateur_sons", "assets/voix", "assets/generateur_voix", "assets/interieurs", "assets/bayou"}
+
+
+def fichiers_ressources():
+    """Fichiers de assets/ et references/ qui peuvent servir à la ville, sans entrer dans HORS_VILLE_ASSETS."""
+    import os
+    for d in ("assets", "references"):
+        for base, dossiers, noms in os.walk(ROOT / d):
+            rel = Path(base).relative_to(ROOT).as_posix()
+            dossiers[:] = sorted(x for x in dossiers if x != "__pycache__" and f"{rel}/{x}" not in HORS_VILLE_ASSETS)
+            for n in sorted(noms):
+                yield Path(base) / n
 
 
 def fichiers_sources(preset):
@@ -72,12 +86,11 @@ def fichiers_sources(preset):
         f = Path(f).resolve()
         cle = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name
         res[cle] = hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest()
-    for d in ("assets", "references"):
-        for f in sorted((ROOT / d).rglob("*")):
-            if "__pycache__" in f.parts or f.suffix.lower() == ".pyc" or f.name == "CREDITS.md" or not f.is_file():
-                continue
-            cle = f.relative_to(ROOT).as_posix()
-            res[cle] = (hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest() if f.suffix.lower() in TEXTES else f"t{f.stat().st_size}")
+    for f in fichiers_ressources():
+        if f.suffix.lower() == ".pyc" or f.name == "CREDITS.md":
+            continue
+        cle = f.relative_to(ROOT).as_posix()
+        res[cle] = (hashlib.blake2b(f.read_bytes(), digest_size=12).hexdigest() if f.suffix.lower() in TEXTES else f"t{f.stat().st_size}")
     return res
 
 
@@ -94,12 +107,7 @@ def combine_sources(fichiers, seed, derives=()):
 
 def derives_ecrits(depuis_ns):
     """Images de assets/ et references/ écrites depuis depuis_ns (pendant la construction) : chemins relatifs."""
-    res = []
-    for d in ("assets", "references"):
-        for f in (ROOT / d).rglob("*"):
-            if f.suffix.lower() in IMAGES and "__pycache__" not in f.parts and f.is_file() and f.stat().st_mtime_ns >= depuis_ns:
-                res.append(f.relative_to(ROOT).as_posix())
-    return sorted(res)
+    return sorted(f.relative_to(ROOT).as_posix() for f in fichiers_ressources() if f.suffix.lower() in IMAGES and f.stat().st_mtime_ns >= depuis_ns)
 
 
 def lit_etat_build(out):
@@ -261,7 +269,9 @@ def vers_unreal(a, out, preset=None, seed=None):
         fich = exp / "plan_import.json"
         etat_unreal.ecrit_json(fich, p)
         env = dict(os.environ, VC_EXPORT=str(exp), VC_PLAN=str(fich))
-        r = subprocess.run([str(UNREAL), str(UPROJET), "-run=pythonscript", f"-script={ROOT / 'unreal' / 'scripts' / 'importer.py'}", "-nullrhi",
+        # ces étapes compilent des matériaux : impossible sans carte graphique (prendre aussi le verrou de la carte, voir docs/UNREAL.md)
+        rendu = "-AllowCommandletRendering" if ETAPES_RENDU & set(p["etapes"]) else "-nullrhi"
+        r = subprocess.run([str(UNREAL), str(UPROJET), "-run=pythonscript", f"-script={ROOT / 'unreal' / 'scripts' / 'importer.py'}", rendu,
                             "-unattended", "-nosplash", "-stdout", "-FullStdOutLogOutput"], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         (exp / "dernier_import.log").write_text(r.stdout, encoding="utf-8")
         print("\n".join(x[x.index("[importer"):] for x in r.stdout.splitlines() if "[importer" in x and "LogPython" not in x))
@@ -269,6 +279,14 @@ def vers_unreal(a, out, preset=None, seed=None):
             print("Unreal a échoué (code", r.returncode, ") :\n" + "\n".join(x for x in r.stdout.splitlines() if "Error" in x)[-2000:])
             return r.returncode
         refait.append("import Unreal : " + ", ".join(p["etapes"] or ["suppressions"]))
+        # la mule et les calèches du plan sont remplacées en place par tools/mule_vraie.py : à remettre après tout réimport de ces modules
+        if (out / "mule" / "mule.fbx").exists() and any(str(x[1]) == "mule" or str(x[1]).startswith("caleche") for x in p["meshes"]["importer"]):
+            r = subprocess.run([str(UNREAL), str(UPROJET), "-run=pythonscript", f"-script={ROOT / 'unreal' / 'scripts' / 'mule_vraie.py'}", "-AllowCommandletRendering",
+                                "-unattended", "-nosplash", "-SCCProvider=None", "-stdout"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if r.returncode:
+                print("vraie mule : échec (code", r.returncode, ") ; rejouer unreal/scripts/mule_vraie.py")
+                return r.returncode
+            refait.append("vraie mule")
     else:
         saute.append("import Unreal (rien n'a changé)")
     if p["hlod"] and a.hlod:                         # vues lointaines : carte graphique (prendre le verrou, voir docs/UNREAL.md)

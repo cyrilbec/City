@@ -159,6 +159,15 @@ def prises(sq):
         "parapluie_guide": _prise(sq, "R", "parapluie_guide", (.28, .96, .0), (0, 0, 1), (.080, .000, p + .0145), ouvert, (.082, .026, p + .036)),
         "appareil_photo": _prise(sq, "R", "appareil_photo", (.20, .98, 0), (-1, .15, -.05), (.066, .004, p + .016), ouvert, (.050, .034, p + .036), maxi=(70, 90, 60)),
     }
+    # torchon à plat sous la paume, main ouverte dessus
+    B = sq.base_main["R"]
+    m = np.eye(4)
+    m[:3, :3], m[:3, 3] = np.stack([A(0, 1, 0), A(1, 0, 0), A(0, 0, -1)], -1), A(.085, .004, p + .004)
+    os_ = np.eye(4)
+    os_[:3, :3], os_[:3, 3] = B @ m[:3, :3], B @ m[:3, 3]
+    if np.linalg.det(os_[:3, :3]) < 0:                             # axes de la main droite indirects : le torchon est symétrique, on retourne x
+        m[:3, 0], os_[:3, 0] = -m[:3, 0], -os_[:3, 0]
+    d["chiffon"] = {"M": m, "os": os_, "doigts": None, "nom": "chiffon"}
     return d
 
 
@@ -865,6 +874,58 @@ def photo_appareil(sq):
     return an
 
 
+COMPTOIR = (.35, 1.08)                                            # bord du comptoir devant les pieds, dessus (tools/commerces_blender.py, vendeur)
+
+
+def essuie_comptoir(sq):
+    """Vendeur ou barman : essuie le comptoir en grands ronds de la main droite, l'autre main posée au bord ; s'arrête, lève les yeux vers la salle, reprend."""
+    n = 420
+    an, ap = debout(sq, n, graine=171, poids=[(0, .6), (4.5, .5), (7, -.5), (11, -.3)])
+    T, t = n / FPS, np.arange(n + 1) / FPS
+    u = courbe([(0, 1), (6.2, 1), (7.4, 0), (11.4, 0), (12.6, 1)], n, T, 3)            # 1 : il essuie ; 0 : il regarde la salle
+    an.buste(6 + 7 * u, 0, courbe([(0, 6), (3, -6), (6, 7), (9, 0), (12, 4)], n, T, 5), (.2, .4, .4))
+    an.jambes(ap)
+    ph = TAU * 7 * t / T * 1.0
+    cx = courbe([(0, -.24), (3.0, -.02), (6.0, -.30), (9, -.26)], n, T, 5)
+    P = np.stack([cx + .085 * np.cos(ph) * (.25 + .75 * u), -(COMPTOIR[0] + (.175 if sq.g == "M" else .115)) + .055 * np.sin(ph) * (.25 + .75 * u), np.full(n + 1, COMPTOIR[1] + .034)], -1)
+    loin = an.h("Head") + np.stack([courbe([(0, 0), (7.4, -1.2), (8.6, -1.4), (10.2, 1.5), (11.2, 1.2), (12.6, 0)], n, T, 4), np.full(n + 1, -4.), np.full(n + 1, -.25)], -1)
+    for _ in range(2):
+        an.regarde(P * u[:, None] + loin * (1 - u[:, None]), .8, maxi=42, reste=8.)
+    main_libre(an, "R", P + A(0, .085, .024), unit(A(.18, -.97, -.16)), np.broadcast_to(A(.05, .05, -1), (n + 1, 3)), (-.85, .25, -.6), torsion=.5, epaule=.5)
+    an.doigts("R", MAINS["R"]["plate"])
+    an.objet = ("R", PRISES["chiffon"])
+    G = point(an, "monde", (.27, -(COMPTOIR[0] + (.045 if sq.g == "M" else .0)), COMPTOIR[1] + .050)) + bruit(n, .003, 172, 1, 4, 3)
+    main_libre(an, "L", G, unit(A(-.12, -.97, -.12)), A(0, .05, -1), (.75, .45, -.6), torsion=.5, epaule=.5)
+    an.doigts("L", MAINS["L"]["plate"])
+    an.respire(4)
+    return an
+
+
+def range_comptoir(sq):
+    """Vendeuse ou vendeur : trie et aligne ce qui est posé devant lui, des deux mains, puis relève la tête."""
+    n = 390
+    an, ap = debout(sq, n, graine=181, poids=[(0, -.6), (4, -.5), (6.5, .6), (10.5, .5)])
+    T = n / FPS
+    an.buste(courbe([(0, 9), (4.8, 11), (7.4, 4), (9.6, 4), (11, 9)], n, T, 4), 0, courbe([(0, -4), (3, 8), (6, -6), (10, 3)], n, T, 5), (.2, .4, .4))
+    an.jambes(ap)
+    y, z = -(COMPTOIR[0] + (.15 if sq.g == "M" else .09)), COMPTOIR[1] + .075
+    R_ = trajet(an, [(0, "monde", (-.17, y, z)), (1.0, "monde", (-.05, y - .06, z + .045)), (1.7, "monde", (.03, y - .05, z)), (2.7, "monde", (-.22, y + .02, z + .05)), (3.4, "monde", (-.26, y - .03, z)), (4.6, "monde", (-.10, y - .02, z + .02)),
+                    (5.6, "monde", (-.11, y, z)), (6.8, "monde", (-.13, y + .04, z)), (9.8, "monde", (-.13, y + .04, z)), (11.4, "monde", (-.24, y - .04, z + .03))], 2.6)
+    L_ = trajet(an, [(0, "monde", (.16, y, z)), (1.4, "monde", (.14, y - .02, z)), (2.4, "monde", (.05, y - .06, z + .04)), (3.6, "monde", (-.03, y - .03, z)), (4.6, "monde", (.11, y - .02, z + .02)), (5.6, "monde", (.10, y, z)), (6.8, "monde", (.14, y + .04, z)),
+                    (9.8, "monde", (.14, y + .04, z)), (11.0, "monde", (.22, y - .05, z + .04))], 2.6)
+    u = courbe([(0, 1), (5.8, 1), (7.0, 0), (9.6, 0), (10.8, 1)], n, T, 3)[:, None]
+    loin = an.h("Head") + np.stack([courbe([(0, 0), (7.0, 1.4), (8.0, 1.6), (9.2, -1.), (10.8, 0)], n, T, 4), np.full(n + 1, -4.), np.full(n + 1, -.2)], -1)
+    for _ in range(2):
+        an.regarde((R_ + L_) / 2 * u + loin * (1 - u), .8, maxi=42, reste=8.)
+    for c, W, s in (("R", R_, -1), ("L", L_, 1)):
+        W[:, 2] = np.maximum(W[:, 2], COMPTOIR[1] + .07)
+        main_libre(an, c, W + A(0, .08, .02), unit(A(-s * .28, -.93, -.26)), unit(A(-s * .45, .05, -.9)), (s * .8, .3, -.7), torsion=.5, epaule=.5)
+        an.doigts(c, MAINS[c]["souple"])
+        an.doigts(c, MAINS[c]["demi"], courbe([(0, .1), (1.6, .7), (2.8, .2), (4.0, .7), (5.4, .5), (7, .1), (10, .1), (11.6, .7)], n, T, 2.5))
+    an.respire(4)
+    return an
+
+
 # nom -> (fonction, posture, objet, main, clés ajoutées)
 CLIPS = {
     "marche_gobelet": (marche_gobelet, "marche", "gobelet", "R", {"base": "marche"}), "boit_debout": (boit_debout, "debout", "gobelet", "R", {}),
@@ -876,6 +937,7 @@ CLIPS = {
     "salue_balcon": (salue_balcon, "debout", None, "R", {}), "mange_beignet": (mange_beignet, "debout", "beignet", "R", {}), "montre_du_doigt": (montre_du_doigt, "debout", None, "R", {}),
     "guide_parle": (guide_parle, "debout", "parapluie_guide", "R", {}), "essuie_front": (essuie_front, "debout", None, "R", {}), "promene_chien": (promene_chien, "marche", None, "R", {"base": "marche"}),
     "adosse_mur": (adosse_mur, "debout", None, "R", {"mur": round(100 * MUR, 1)}), "photo_appareil": (photo_appareil, "debout", "appareil_photo", "R", {}),
+    "essuie_comptoir": (essuie_comptoir, "debout", "chiffon", "R", {"comptoir": [round(100 * COMPTOIR[0]), round(100 * COMPTOIR[1])]}), "range_comptoir": (range_comptoir, "debout", None, "R", {"comptoir": [round(100 * COMPTOIR[0]), round(100 * COMPTOIR[1])]}),
 }
 
 
@@ -962,6 +1024,7 @@ def planches(res, dossier, verifie):
         bpy.context.scene.collection.objects.link(o)
         return o
     decor["accoude"] = [boite("lisse", -1.2, 1.2, RAMPE[0] - .035, RAMPE[0] + .035, .93, .975, (.03, .05, .04))] + [boite(f"b{i}", x - .008, x + .008, RAMPE[0] - .008, RAMPE[0] + .008, .08, .95, (.03, .05, .04)) for i, x in enumerate(np.arange(-1.1, 1.15, .12))]
+    decor["comptoir"] = [boite("comptoir", -.9, .9, -COMPTOIR[0] - .66, -COMPTOIR[0], .0, COMPTOIR[1], (.12, .05, .02))]
     decor["mur"] = [boite("mur", -1.5, 1.5, MUR, MUR + .1, 0, 2.6, (.55, .33, .24))]
     rapports = {}
     for nom in dict.fromkeys(n for _, n in res):
@@ -969,7 +1032,7 @@ def planches(res, dossier, verifie):
         rangs = []
         for d, l in decor.items():
             for o in l:
-                o.hide_render = not (d == fiche[1] or (d == "mur" and nom == "adosse_mur"))
+                o.hide_render = not (d == fiche[1] or (d == "mur" and nom == "adosse_mur") or (d == "comptoir" and nom.endswith("_comptoir")))
         for g in "MF":
             if (g, nom) not in res:
                 continue

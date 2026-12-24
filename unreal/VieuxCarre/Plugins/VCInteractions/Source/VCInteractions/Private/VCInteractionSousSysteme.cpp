@@ -13,6 +13,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
+#include "Engine/StaticMeshActor.h"
 #include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -128,7 +129,18 @@ void AVCInteractionTouches::Brancher(APlayerController* PC)
 			B.bConsumeInput = false;
 			B.bExecuteWhenPaused = false;
 		}
+		for (const FKey& K : { EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom })
+		{
+			FInputKeyBinding& B = InputComponent->BindKey(K, IE_Pressed, this, &AVCInteractionTouches::SurSaut);
+			B.bConsumeInput = false;
+			B.bExecuteWhenPaused = false;
+		}
 	}
+}
+
+void AVCInteractionTouches::SurSaut()
+{
+	if (UVCInteractionSousSysteme* S = GetWorld() ? GetWorld()->GetSubsystem<UVCInteractionSousSysteme>() : nullptr) S->Sauter();
 }
 
 void AVCInteractionTouches::SurAction()
@@ -301,6 +313,7 @@ void UVCInteractionSousSysteme::ChargerPoints()
 {
 	if (bPtsLus) return;
 	bPtsLus = true;
+	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict"))) return;          // les points du fichier sont ceux de la ville
 	const FString F = FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("interactions.json"));
 	FString Texte;
 	if (!FFileHelper::LoadFileToString(Texte, *F))
@@ -328,13 +341,60 @@ void UVCInteractionSousSysteme::ChargerPoints()
 		P->TryGetBoolField(TEXT("table"), X.bTable);
 		Pts.Add(X);
 	}
+	PtsFixes = Pts.Num();
 	UE_LOG(LogVCInteraction, Log, TEXT("%d points d'interaction lus"), Pts.Num());
+}
+
+void UVCInteractionSousSysteme::RecenserSalles(const TArray<FString>& Marques)
+{
+	if (Etat_ != EEtat::Libre) return;                 // les indices servent pendant une interaction
+	TArray<FPoint> Neufs;
+	for (const FString& M : Marques)
+	{
+		FString Nom, Reste;
+		TArray<FString> V;
+		if (!M.Split(TEXT("="), &Nom, &Reste) || Reste.ParseIntoArray(V, TEXT(",")) < 4) continue;
+		FPoint& P = Neufs.AddDefaulted_GetRef();
+		P.Pos = FVector(FCString::Atod(*V[0]), FCString::Atod(*V[1]), FCString::Atod(*V[2]));
+		P.bSalle = true;
+		if (Nom == TEXT("vc_siege") && V.Num() > 4)
+		{
+			P.Genre = EGenre::Chaise;
+			P.Lacet = FCString::Atof(*V[3]);
+			P.Siege = FCString::Atof(*V[4]);
+		}
+		else
+		{
+			P.Genre = EGenre::Lampe;
+			P.Cle = FCString::Atoi(*V[3]);
+			for (int32 I = PtsFixes; I < Pts.Num(); ++I) if (Pts[I].Genre == EGenre::Lampe && Pts[I].Cle == P.Cle) P.bEteinte = Pts[I].bEteinte;
+		}
+	}
+	Pts.SetNum(PtsFixes);
+	Pts.Append(Neufs);
+	if (Proposee >= PtsFixes) { Proposee = INDEX_NONE; ProchainChoix = 0.0; }
+}
+
+/** VCCommerces éteint l'abat-jour et la lumière ; appel par réflexion, les deux greffons restent indépendants. */
+void UVCInteractionSousSysteme::BasculerLampe(int32 I)
+{
+	static UClass* Classe = FindObject<UClass>(nullptr, TEXT("/Script/VCCommerces.VCCommercesSousSysteme"));
+	UWorldSubsystem* S = Classe && GetWorld() ? GetWorld()->GetSubsystemBase(Classe) : nullptr;
+	UFunction* Fn = S ? S->FindFunction(TEXT("BasculerLampe")) : nullptr;
+	if (!Fn) return;
+	struct { int32 Cle; bool R; } Parms = { Pts[I].Cle, false };
+	S->ProcessEvent(Fn, &Parms);
+	if (!Parms.R) return;
+	Pts[I].bEteinte = !Pts[I].bEteinte;
+	DernierMot = Pts[I].bEteinte ? TEXT("lampe éteinte") : TEXT("lampe allumée");
+	Historique.Add(DernierMot);
 }
 
 void UVCInteractionSousSysteme::RecenserAssis()
 {
 	ProchainRecensement = Horloge + 4.0;
 	Assis.Reset();
+	TArray<FString> Marques;
 	const FVector C = Perso.IsValid() ? Perso->GetActorLocation() : FVector::ZeroVector;
 	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
 	{
@@ -343,6 +403,7 @@ void UVCInteractionSousSysteme::RecenserAssis()
 		for (const FName& T : A->Tags)
 		{
 			const FString S = T.ToString();
+			if (S.StartsWith(TEXT("vc_siege=")) || S.StartsWith(TEXT("vc_lampe="))) { Marques.Add(S); continue; }
 			if (S.StartsWith(TEXT("vc_activite=")) && (S.EndsWith(TEXT("chaise")) || S.EndsWith(TEXT("table")) || S.EndsWith(TEXT("banc")) || S.EndsWith(TEXT("assis"))))
 			{
 				const FVector L = A->GetActorLocation();
@@ -351,6 +412,7 @@ void UVCInteractionSousSysteme::RecenserAssis()
 			}
 		}
 	}
+	RecenserSalles(Marques);
 }
 
 UVCInteractionSousSysteme::FPlan UVCInteractionSousSysteme::Planifier(int32 I)
@@ -372,6 +434,21 @@ UVCInteractionSousSysteme::FPlan UVCInteractionSousSysteme::Planifier(int32 I)
 	O.AddObjectTypesToQuery(ECC_WorldStatic);
 	O.AddObjectTypesToQuery(ECC_WorldDynamic);
 	FHitResult H;
+	if (P.bSalle)
+	{
+		const FVector C = Perso->GetActorLocation();
+		if (W->LineTraceSingleByObjectType(H, C + FVector(0, 0, 55), P.Pos + FVector(0, 0, 145), O, Q))      // au-dessus des meubles : seuls les murs arrêtent
+		{
+			R.Raison = TEXT("derrière un mur");
+			return R;
+		}
+	}
+	if (P.Genre == EGenre::Lampe)
+	{
+		R.bOk = FVector::Dist2D(P.Pos, Perso->GetActorLocation()) < 130.0;
+		if (!R.bOk) R.Raison = TEXT("trop loin");
+		return R;
+	}
 	if (P.Genre == EGenre::Rambarde)
 	{
 		bool bTrouve = false;
@@ -424,11 +501,12 @@ UVCInteractionSousSysteme::FPlan UVCInteractionSousSysteme::Planifier(int32 I)
 	{
 		if (H.ImpactPoint.Z > P.Pos.Z + 25.0 && H.ImpactPoint.Z < P.Pos.Z + 65.0) Dessus = H.ImpactPoint.Z;
 	}
+	const float Avant = P.bSalle ? 62.f : 32.f;               // dans les salles, le meuble a une collision en boîte et un canapé est profond : on part de son bord avant
 	for (float Hh : { 35.f, 95.f })
 	{
-		if (W->LineTraceSingleByObjectType(H, B + F * 32.0 + FVector(0, 0, Hh), B + F * 130.0 + FVector(0, 0, Hh), O, Q))
+		if (W->LineTraceSingleByObjectType(H, B + F * Avant + FVector(0, 0, Hh), B + F * 130.0 + FVector(0, 0, Hh), O, Q))
 		{
-			R.Raison = FString::Printf(TEXT("encombre (%s à %.0f cm)"), H.GetActor() ? *H.GetActor()->GetName() : TEXT("?"), H.Distance + 32.0);
+			R.Raison = FString::Printf(TEXT("encombre (%s à %.0f cm)"), H.GetActor() ? *H.GetActor()->GetName() : TEXT("?"), H.Distance + Avant);
 			return R;
 		}
 	}
@@ -449,7 +527,7 @@ UVCInteractionSousSysteme::FPlan UVCInteractionSousSysteme::Planifier(int32 I)
 	R.Depart.Z = P.Pos.Z;
 	R.LacetDepart = FRotator::NormalizeAxis(C0.Rotator().Yaw - Rel.Yaw);
 	// la place de départ doit être libre aussi (pas de mur ni d'objet entre elle et le siège)
-	if (W->LineTraceSingleByObjectType(H, R.Depart + FVector(0, 0, 60), B + F * 32.0 + FVector(0, 0, 60), O, Q))
+	if (W->LineTraceSingleByObjectType(H, R.Depart + FVector(0, 0, 60), B + F * Avant + FVector(0, 0, 60), O, Q))
 	{
 		R.Raison = TEXT("encombre (approche)");
 		return R;
@@ -560,8 +638,46 @@ void UVCInteractionSousSysteme::Poser(const FTransform& CompMonde)
 	if (!C || !MeshMM.IsValid()) return;
 	const FTransform A = MeshMM->GetRelativeTransform().Inverse() * CompMonde;
 	FVector L = A.GetLocation();
-	L.Z = C->GetActorLocation().Z;
+	L.Z = bMobile ? MobileZ : C->GetActorLocation().Z;
 	C->SetActorLocationAndRotation(L, FRotator(0.f, A.Rotator().Yaw, 0.f), false, nullptr, ETeleportType::None);
+}
+
+bool UVCInteractionSousSysteme::SiegeMobile(const FVector& Assise, float Lacet, float Plancher)
+{
+	if (!TrouverCamille() || !PrepareMeshInter()) return false;
+	ACharacter* C = Perso.Get();
+	const FRotator Rel = MeshMM->GetRelativeRotation();
+	const FQuat Qf(FRotator(0.f, Lacet + Rel.Yaw, 0.f));
+	FVector Fin = Assise - Qf.RotateVector(FVector(BASSIN_ASSIS.X, BASSIN_ASSIS.Y, 0.0));
+	Fin.Z = Plancher;
+	Plan.W = Racine(AnimEntree, AnimEntree->GetPlayLength()).Inverse() * FTransform(Qf, Fin);
+	Plan.Bassin = Assise;
+	MobileZ = Plancher - MeshMM->GetRelativeLocation().Z;
+	if (!bMobile)
+	{
+		bMobile = true;
+		Cible = Proposee = BaieProposee = INDEX_NONE;
+		bArreterSortie = false;
+		if (UCharacterMovementComponent* Cm = C->GetCharacterMovement()) { Cm->StopMovementImmediately(); Cm->DisableMovement(); }
+		MeshInter->PlayAnimation(AnimBoucle, true);
+		if (UAnimInstance* AI = MeshInter->GetAnimInstance()) AI->SetRootMotionMode(ERootMotionMode::IgnoreRootMotion);
+		OffZAssis = Assise.Z + CVarBassin.GetValueOnGameThread() - (Plancher + BASSIN_ASSIS.Z * RapportJambes);
+		bOffZMesure = false;
+		Alpha = AlphaVise = 1.f;
+		Etat_ = EEtat::Assise;
+		TEtat = 0.0;
+		DernierMot = TEXT("assise dans la barque");
+		Historique.Add(DernierMot);
+	}
+	Poser(Ideal(AnimBoucle, MeshInter->GetPosition()));
+	return true;
+}
+
+void UVCInteractionSousSysteme::QuitterSiege()
+{
+	if (!bMobile) return;
+	bMobile = false;
+	Finir(TEXT("quitte la barque"));
 }
 
 void UVCInteractionSousSysteme::RobeEnvironnement(bool bOui)
@@ -629,7 +745,8 @@ void UVCInteractionSousSysteme::Action()
 		}
 		FPlan P;
 		const int32 I = Proche(&P);
-		if (I != INDEX_NONE) Lancer(I, P);
+		if (I != INDEX_NONE && Pts[I].Genre == EGenre::Lampe) BasculerLampe(I);
+		else if (I != INDEX_NONE) Lancer(I, P);
 		break;
 	}
 	case EEtat::Approche:
@@ -641,6 +758,7 @@ void UVCInteractionSousSysteme::Action()
 		bArreterSortie = true;       // se relève dès qu'elle est assise
 		break;
 	case EEtat::Assise:
+		if (bMobile) break;          // la barque décide elle-même (VCBayou)
 		Etat_ = EEtat::Sortie;
 		TEtat = 0.0;
 		break;
@@ -670,11 +788,12 @@ FString UVCInteractionSousSysteme::TexteInvite() const
 			{
 			case EGenre::Banc: return TEXT("F  S'asseoir sur le banc");
 			case EGenre::Chaise: return TEXT("F  S'asseoir");
+			case EGenre::Lampe: return Pts[Proposee].bEteinte ? TEXT("F  Allumer la lampe") : TEXT("F  Éteindre la lampe");
 			default: return TEXT("F  S'accouder à la rambarde");
 			}
 		}
 		return FString();
-	case EEtat::Assise: return TEXT("F  Se lever");
+	case EEtat::Assise: return bMobile ? FString() : FString(TEXT("F  Se lever"));
 	case EEtat::Accoudee: return TEXT("F  Se redresser");
 	default: return FString();
 	}
@@ -703,6 +822,8 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 	if (Horloge >= ProchaineRecherche) TrouverVantaux();
 	TickPortes(Dt);
 	TickMain(Dt);
+	GuetterChute(Dt);
+	TickBroussaille(Dt);
 
 	switch (Etat_)
 	{
@@ -813,6 +934,9 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 		if (bConv && Etat_ != EEtat::AccSortie) { Etat_ = EEtat::AccSortie; AccVise = 0.f; TEtat = 0.0; }
 		TickAccoude(Dt);
 		break;
+	case EEtat::Vol:
+		TickVol(Dt);
+		break;
 	case EEtat::Retour:
 		if (Alpha <= 0.f && AccAlpha <= 0.f)
 		{
@@ -823,7 +947,8 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 		break;
 	}
 	// mélanges
-	Alpha = FMath::FInterpConstantTo(Alpha, AlphaVise, Dt, 1.f / FONDU);
+	Alpha = FMath::FInterpConstantTo(Alpha, AlphaVise, Dt, 1.f / Fondu);
+	if (Alpha <= 0.f && AlphaVise <= 0.f) Fondu = FONDU;
 	AccAlpha = FMath::FInterpConstantTo(AccAlpha, AccVise, Dt, 1.f / 0.8f);
 	if (Etat_ == EEtat::Libre || Etat_ == EEtat::Retour)
 	{
@@ -881,7 +1006,7 @@ void UVCInteractionSousSysteme::TickAssise(float Dt)
 		OffZAssis = bOffZMesure ? FMath::FInterpTo(OffZAssis, Voulu, Dt, 1.5f) : Voulu;
 		bOffZMesure = true;
 		OffZ = OffZAssis;
-		if ((TEtat > 0.6 && ToucheMarche()) || bArreterSortie)
+		if (!bMobile && ((TEtat > 0.6 && ToucheMarche()) || bArreterSortie))
 		{
 			Etat_ = EEtat::Sortie;
 			TEtat = 0.0;
@@ -1019,7 +1144,7 @@ void UVCInteractionSousSysteme::EcrireAbp()
 		PSource->SetObjectPropertyValue_InContainer(A, MeshInter.Get());
 	}
 	PAlpha->SetPropertyValue_InContainer(A, Lisse01(Alpha));
-	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, FMath::Max(Lisse01(AccAlpha), Lisse01(MainAlpha)));
+	if (FDoubleProperty* P = FindFProperty<FDoubleProperty>(K, TEXT("AccAlpha"))) P->SetPropertyValue_InContainer(A, FMath::Max3(Lisse01(AccAlpha), Lisse01(MainAlpha), BrAlpha));
 	auto V = [&](const TCHAR* N, const FVector& X)
 	{
 		if (FStructProperty* P = FindFProperty<FStructProperty>(K, N); P && P->Struct == TBaseStructure<FVector>::Get()) *P->ContainerPtrToValuePtr<FVector>(A) = X;
@@ -1118,7 +1243,7 @@ FString UVCInteractionSousSysteme::Points(const UObject* Contexte, const FString
 	for (int32 I = 0; I < S->Pts.Num(); ++I)
 	{
 		const FPoint& P = S->Pts[I];
-		const TCHAR* G = P.Genre == EGenre::Banc ? TEXT("banc") : (P.Genre == EGenre::Chaise ? TEXT("chaise") : TEXT("rambarde"));
+		const TCHAR* G = P.Genre == EGenre::Banc ? TEXT("banc") : (P.Genre == EGenre::Chaise ? TEXT("chaise") : P.Genre == EGenre::Lampe ? TEXT("lampe") : TEXT("rambarde"));
 		if (!Genre.IsEmpty() && Genre != G) continue;
 		const float D = FVector::Dist2D(P.Pos, Pres);
 		if (D > Rayon) continue;
@@ -1149,6 +1274,7 @@ bool UVCInteractionSousSysteme::Viser(const UObject* Contexte, int32 Indice)
 	if (!S || !S->TrouverCamille() || S->Etat_ != EEtat::Libre) return false;
 	S->ChargerPoints();
 	const FPlan P = S->Planifier(Indice);
+	if (P.bOk && S->Pts[Indice].Genre == EGenre::Lampe) { S->BasculerLampe(Indice); return true; }
 	return S->Lancer(Indice, P);
 }
 
@@ -1158,6 +1284,7 @@ void UVCInteractionSousSysteme::ChargerPortes()
 {
 	if (bPortesLues) return;
 	bPortesLues = true;
+	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict"))) return;
 	const FString F = FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("portes.json"));
 	FString Texte;
 	if (!FFileHelper::LoadFileToString(Texte, *F))
@@ -1168,12 +1295,19 @@ void UVCInteractionSousSysteme::ChargerPortes()
 	TSharedPtr<FJsonObject> O;
 	const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
 	if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Texte), O) || !O.IsValid() || !O->TryGetArrayField(TEXT("vantaux"), L)) return;
+	TArray<TSharedPtr<FJsonValue>> Tous = *L;
+	// portes des commerces et des appartements : leurs vantaux n'existent que quand VCCommerces a posé la salle
+	TSharedPtr<FJsonObject> Oc;
+	FString TexteC;
+	const TArray<TSharedPtr<FJsonValue>>* Lc = nullptr;
+	if (FFileHelper::LoadFileToString(TexteC, *FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("commerces_portes.json")))
+		&& FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(TexteC), Oc) && Oc.IsValid() && Oc->TryGetArrayField(TEXT("vantaux"), Lc)) Tous.Append(*Lc);
 	auto V3 = [](const TSharedPtr<FJsonObject>& P, const TCHAR* N)
 	{
 		const TArray<TSharedPtr<FJsonValue>>* A = nullptr;
 		return (P->TryGetArrayField(N, A) && A->Num() >= 3) ? FVector((*A)[0]->AsNumber(), (*A)[1]->AsNumber(), (*A)[2]->AsNumber()) : FVector::ZeroVector;
 	};
-	for (const TSharedPtr<FJsonValue>& J : *L)
+	for (const TSharedPtr<FJsonValue>& J : Tous)
 	{
 		const TSharedPtr<FJsonObject>& P = J->AsObject();
 		if (!P.IsValid()) continue;
@@ -1192,7 +1326,7 @@ void UVCInteractionSousSysteme::ChargerPortes()
 		V.P = P->GetBoolField(TEXT("ouverte")) ? 1.f : 0.f;
 		int32 Sep = INDEX_NONE;
 		const FString Baie = V.Nom.FindLastChar(TEXT('_'), Sep) ? V.Nom.Left(Sep) : V.Nom;
-		int32 B = Baies.IndexOfByPredicate([&](const FBaie& X) { return X.Nom == Baie; });
+		int32 B = Baies.FindLastByPredicate([&](const FBaie& X) { return X.Nom == Baie; });
 		if (B == INDEX_NONE)
 		{
 			B = Baies.AddDefaulted();
@@ -1220,12 +1354,13 @@ void UVCInteractionSousSysteme::ChargerPortes()
 
 void UVCInteractionSousSysteme::TrouverVantaux()
 {
-	ProchaineRecherche = Horloge + 1.0;
-	bool bManque = false;
-	for (const FVantail& V : Vantaux) bManque |= !V.A.IsValid();
+	ProchaineRecherche = Horloge + 0.5;
+	bool bManque = false;                 // seulement près d'une porte sans vantail : ceux des commerces manquent presque toujours
+	const FVector Ici = Perso.IsValid() ? Perso->GetActorLocation() : FVector::ZeroVector;
+	for (const FVantail& V : Vantaux) bManque |= !V.A.IsValid() && (!Perso.IsValid() || FVector::DistSquared2D(V.Charniere, Ici) < FMath::Square(1500.0));
 	if (!bManque) return;
 	static const FName TAG(TEXT("VC_porte"));
-	for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+	for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
 	{
 		AActor* A = *It;
 		if (!A->ActorHasTag(TAG)) continue;

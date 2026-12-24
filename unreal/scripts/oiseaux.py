@@ -10,6 +10,9 @@ Sous-étapes (variable VC_OISEAUX, séparées par des virgules, défaut : toutes
              les maillages de vol (vol0, vol1, mouette0, mouette1) passent hors Nanite (390 triangles : le décalage des sommets y est sûr) ;
     placer   dans le niveau : retire les pigeons figés (acteurs M_pigeon<n>__<i>_<j>) et pose à leur place un BP_Pigeon par pigeon ;
              les groupes en vol (M_vol*, M_mouette*) restent en place, mais reçoivent le matériau qui les fait tourner et battre des ailes.
+Matériaux et trajets : VCOiseaux.cpp (greffon VCFoule) conduit pigeons et groupes en vol d'après Data/oiseaux.json (vols_oiseaux.py) et donne aux matériaux
+la phase et l'ampleur des ailes, les pas et le picorage ; sans lui (vc.oiseaux 0, éditeur), les matériaux gardent leur mouvement d'après l'heure.
+Un changement de VERSION refait les matériaux en place, sans VC_FORCE et sans toucher au niveau (VC_OISEAUX=assets suffit).
 Réglages : VC_EXPORT (dossier de l'export Blender), VC_FORCE (1 : refaire matériaux et Blueprint), VC_GRAINE (défaut 11).
 Tout est rejouable : les acteurs du dossier « Oiseaux » du niveau sont supprimés puis recréés.
 """
@@ -44,6 +47,7 @@ V2 = unreal.Vector2D
 FIGES = re.compile(r"^M_pigeon\d__")
 VOLS = re.compile(r"^M_(vol0|vol1|mouette0|mouette1)__")
 MESH_VOL = ("vol0", "vol1", "mouette0", "mouette1")
+VERSION = "2"                                                       # à augmenter quand un graphe de matériau change
 AMP_PIGEON = {"pigeon0": 1.0, "pigeon1": 0.35, "pigeon2": 1.0}      # amplitude du picorage (pigeon1 a déjà la tête basse)
 ROUGH = {"plumage": 0.6, "clothc": 0.85, "glossc": 0.32}            # rugosité des trois emplacements des maillages d'oiseaux
 
@@ -70,10 +74,13 @@ def ue_vec(x, y, z):
 
 # ------------------------------------------------------------------ matériaux
 HLSL_SOL = """
+float guide = step(0.99, C0);                                                             // conduit par VCOiseaux : C0 1 + picorage, C1 marche, C2 pas faits, C3 propre à l'oiseau
 float2 g = floor(O.xy / 6.0);
-float Ph = frac(sin(dot(g, float2(12.9898, 78.233))) * 43758.5453);
+float Ph = guide > 0.5 ? C3 : frac(sin(dot(g, float2(12.9898, 78.233))) * 43758.5453);    // (la position change quand il marche : pas de hachage dans ce cas)
 float c1 = T * (0.28 + 0.12 * frac(Ph * 3.7)) + Ph;
 float env = smoothstep(0.25, 0.55, sin(6.2832 * c1) * 0.5 + 0.5);                       // picore par séries, puis relève la tête
+float walk = guide * C1;
+if (guide > 0.5) env = max(0.0, C0 - 1.0) * smoothstep(0.15, 0.45, sin(6.2832 * c1) * 0.5 + 0.5);
 float pk = pow(saturate(sin(6.2832 * (T * (2.3 + 0.9 * frac(Ph * 5.1)) + Ph * 9.0)) * 0.5 + 0.5), 2.0);
 float th = env * pk * Amp * 0.62;                                                         // angle du cou (rad)
 float2 piv = float2(1.0, 13.0);                                                           // épaule : y vers l'avant, z en cm
@@ -83,7 +90,10 @@ float2 r = float2(d.x * cth + d.y * sth, d.y * cth - d.x * sth);
 float w = smoothstep(1.0, 11.0, d.x);                                                     // seule l'avant du corps (cou, tête) bascule
 float3 p = PL;
 p.yz = lerp(PL.yz, piv + r, w);
-p.y += w * (1.0 - env) * sin(6.2832 * (T * 1.15 + Ph * 3.0)) * 1.2;                       // hochement de la tête
+float pas = frac(C2);                                                                     // tête immobile les deux tiers du pas, puis bond en avant
+float av = pas < 0.66 ? lerp(1.9, -1.9, pas / 0.66) : lerp(-1.9, 1.9, smoothstep(0.66, 1.0, pas));
+float repos = guide > 0.5 ? 0.0 : (1.0 - env) * sin(6.2832 * (T * 1.15 + Ph * 3.0)) * 1.2;
+p.y += w * lerp(repos, av, walk);
 return p;
 """
 
@@ -98,9 +108,13 @@ float d = (a + s * 1.5708 - h0) * Orb;                                          
 float cd = cos(d), sd = sin(d);
 float3 p = float3(PL.x * cd - PL.y * sd, PL.x * sd + PL.y * cd, PL.z);
 float fq = 2.4 + 0.7 * frac(r * 2.9);
-float ph = 6.2832 * (fq * T + frac(r * 17.3));
-p.z += sin(ph) * abs(PL.x) * 0.55;                                                        // battement : plus ample au bout des ailes
-p.z += (0.5 + 0.5 * sin(ph)) * abs(PL.x) * 0.12 - 0.04 * PL.y * sin(ph + 1.2);
+float2 K = I0 > 0.5 ? float2(I0, I1) : float2(C0, C1);                                     // VCOiseaux : 1 + ampleur, phase (copies : I ; pigeon seul : C)
+float amp = K.x > 0.5 ? K.x - 1.0 : 1.0;
+float ph = 6.2832 * (K.x > 0.5 ? K.y : fq * T + frac(r * 17.3));
+float bout = saturate(abs(PL.x) / 45.0);
+p.z += amp * sin(ph - 0.7 * bout) * abs(PL.x) * 0.55;                                     // battement : plus ample au bout des ailes, qui suit avec un peu de retard
+p.z += amp * ((0.5 + 0.5 * sin(ph)) * abs(PL.x) * 0.12 - 0.04 * PL.y * sin(ph + 1.2));
+p.z += (1.0 - amp) * abs(PL.x) * 0.10;                                                    // plané : ailes un peu relevées
 return p;
 """
 
@@ -120,11 +134,15 @@ def regle(e, **props):
 
 
 def nouveau_materiau(nom):
+    """Matériau vide à remplir, ou None s'il est à jour. Un ancien est vidé et refait en place : ses instances et le niveau gardent leurs références."""
     chemin = f"{O}/{nom}"
     if EAL.does_asset_exist(chemin):
-        if not FORCE:
+        m = unreal.load_asset(chemin)
+        if not FORCE and str(EAL.get_metadata_tag(m, "vc_version")) == VERSION:
             return None
-        EAL.delete_asset(chemin)
+        MEL.delete_all_material_expressions(m)
+        log("matériau refait en place :", nom)
+        return m
     EAL.make_directory(O)
     return AT.create_asset(nom, O, unreal.Material, unreal.MaterialFactoryNew())
 
@@ -162,6 +180,9 @@ def maitre(nom, vol):
     MEL.connect_material_property(vc, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
     ru = n(unreal.MaterialExpressionScalarParameter, -900, -100, parameter_name="Rugosite", default_value=0.6)
     MEL.connect_material_property(ru, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    def donnee(k):
+        """Valeur k posée sur le composant par VCOiseaux (0 si elle ne l'est pas)."""
+        return n(unreal.MaterialExpressionScalarParameter, -1300, 200 + 90 * k, parameter_name=f"Oiseau{k}", default_value=0.0, use_custom_primitive_data=True, primitive_data_index=k)
     t = n(unreal.MaterialExpressionTime, -1100, 200)
     wp = n(unreal.MaterialExpressionWorldPosition, -1100, 350)
     pl = n(unreal.MaterialExpressionTransformPosition, -900, 350, transform_source_type=P.TRANSFORMPOSSOURCE_WORLD, transform_type=P.TRANSFORMPOSSOURCE_INSTANCE)
@@ -173,8 +194,9 @@ def maitre(nom, vol):
         tf = n(unreal.MaterialExpressionTransform, -900, 700, transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_INSTANCE,
                transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
         lie(v0, "", tf, "")
-        a = custom("Vol", HLSL_VOL, ("T", "PL", "F0", "Rn", "Orb"), -600, 300)
-        for src, nom_ in ((t, "T"), (pl, "PL"), (tf, "F0"), (rn, "Rn"), (orb, "Orb")):
+        i0, i1 = (n(unreal.MaterialExpressionPerInstanceCustomData, -1300, 500 + 90 * k, data_index=k, const_default_value=0.0) for k in (0, 1))
+        a = custom("Vol", HLSL_VOL, ("T", "PL", "F0", "Rn", "Orb", "I0", "I1", "C0", "C1"), -600, 300)
+        for src, nom_ in ((t, "T"), (pl, "PL"), (tf, "F0"), (rn, "Rn"), (orb, "Orb"), (i0, "I0"), (i1, "I1"), (donnee(0), "C0"), (donnee(1), "C1")):
             lie(src, "", a, nom_)
         b = custom("Orbite", HLSL_ORBITE, ("T", "Rn", "Orb"), -600, 650)
         for src, nom_ in ((t, "T"), (rn, "Rn"), (orb, "Orb")):
@@ -190,8 +212,8 @@ def maitre(nom, vol):
     else:
         ob = n(unreal.MaterialExpressionObjectPositionWS, -1100, 500)
         amp = n(unreal.MaterialExpressionScalarParameter, -1100, 600, parameter_name="Amp", default_value=1.0)
-        a = custom("Picorage", HLSL_SOL, ("T", "PL", "O", "Amp"), -600, 300)
-        for src, nom_ in ((t, "T"), (pl, "PL"), (ob, "O"), (amp, "Amp")):
+        a = custom("Picorage", HLSL_SOL, ("T", "PL", "O", "Amp", "C0", "C1", "C2", "C3"), -600, 300)
+        for src, nom_ in ((t, "T"), (pl, "PL"), (ob, "O"), (amp, "Amp"), *((donnee(k), f"C{k}") for k in range(4))):
             lie(src, "", a, nom_)
         nw = n(unreal.MaterialExpressionTransformPosition, -350, 300, transform_source_type=P.TRANSFORMPOSSOURCE_INSTANCE, transform_type=P.TRANSFORMPOSSOURCE_WORLD)
         lie(a, "", nw, "")
@@ -203,6 +225,7 @@ def maitre(nom, vol):
         MEL.recompile_material(m)
     except RuntimeError as e:
         log("matériau non compilé (", str(e)[:60], ")")
+    EAL.set_metadata_tag(m, "vc_version", VERSION)
     EAL.save_loaded_asset(m)
     return m
 
@@ -221,12 +244,25 @@ def instance(nom, parent, params):
     return mi
 
 
+def borne_wpo(mis, cm=60.0):
+    """Pigeon animé : sans orbite, ses sommets ne bougent que du battement d'ailes. Sans cette borne propre, il hérite des 35 m du maître
+    (groupes en orbite) : ses bornes couvrent des centaines de pages d'ombres virtuelles et la file de marquage non Nanite déborde."""
+    for mi in mis:
+        o = mi.get_editor_property("base_property_overrides")
+        o.set_editor_property("override_max_world_position_offset_displacement", True)
+        o.set_editor_property("max_world_position_offset_displacement", cm)
+        mi.set_editor_property("base_property_overrides", o)
+        MEL.update_material_instance(mi)
+        EAL.save_loaded_asset(mi)
+
+
 def materiaux():
     """-> {"sol": {emplacement: MI}, "solbas": idem (picorage réduit), "vol": {...} (orbite), "volpl": {...} (battement seul)}"""
     ms, mv = maitre("M_OiseauSol", False), maitre("M_OiseauVol", True)
     res = {}
     for jeu, par, params in (("sol", ms, {"Amp": 1.0}), ("solbas", ms, {"Amp": AMP_PIGEON["pigeon1"]}), ("vol", mv, {"Orbite": 1.0}), ("volpl", mv, {"Orbite": 0.0})):
         res[jeu] = {s: instance(f"MI_Oiseau_{jeu}_{s}", par, dict(params, Rugosite=ROUGH[s])) for s in ROUGH}
+    borne_wpo(res["volpl"].values())
     return res
 
 
@@ -345,7 +381,7 @@ def variable(bp, nom, genre):
 
 
 def graphe_pigeon(bp):
-    """Tick, sans branchement (tout est sélection) : le pigeon reste à `Home`, fait un petit saut à chaque période (aller, puis retour en se
+    """Ancienne conduite (vc.natif 0, ou vc.oiseaux 0 : même calcul dans VCNatif.cpp) ; en jeu, VCOiseaux.cpp la remplace. Tick, sans branchement (tout est sélection) : le pigeon reste à `Home`, fait un petit saut à chaque période (aller, puis retour en se
     retournant) ; si le promeneur passe à moins de RAYON_FUITE, il vole pendant DUREE_VOL s vers `Autre` (arc, maillage ailes ouvertes), s'y pose
     et son ancien point devient son prochain `Autre`. Le picorage et le battement d'ailes sont dans les matériaux."""
     G = Graphe(bp)
@@ -552,6 +588,9 @@ def etape_placer():
 
 def main():
     log("étapes :", SOUS)
+    trajets = PROJET / "Data" / "oiseaux.json"
+    if not trajets.is_file() or trajets.stat().st_mtime < (EXPORT / "instances.bin").stat().st_mtime:
+        log("Data/oiseaux.json absent ou plus ancien que l'export : lancer python unreal/scripts/vols_oiseaux.py (sinon trajets faux là où la ville a changé)")
     if "assets" in SOUS:
         etape_assets()
     if "placer" in SOUS:

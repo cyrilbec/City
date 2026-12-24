@@ -1,0 +1,88 @@
+// Menu principal au démarrage, menu de pause (Échap), voile de fin de chargement et changements de lieu. Voir docs/UNREAL.md, « Menu principal et chargement ».
+// Inactif en mesure (-VCPerf=), avec -VCSansMenu, dans l'éditeur et pour les scripts (-ExecutePythonScript).
+// Essai automatique : -VCMenuEssai=<dossier> joue le menu, enregistre des captures et ferme le jeu.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Containers/Ticker.h"
+#include "Subsystems/GameInstanceSubsystem.h"
+#include "VCMenuSousSysteme.generated.h"
+
+class ACameraActor;
+class ACharacter;
+class APlayerController;
+class SVCChargement;
+class SVCMenu;
+
+UCLASS()
+class VCMENU_API UVCMenuSousSysteme : public UGameInstanceSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	enum class EEtat : uint8 { Attente, Voile, Menu, Depart, Trajet, Jeu, Pause, Ouverture };
+	enum EEntree : int32 { Commencer, Lieu, Moment, Temps, Reglages, Commandes, Quitter, NombreEntrees };
+
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+
+	// ---- lus par le dessin
+	bool EnPause() const { return Etat == EEtat::Pause; }
+	int32 GetChoix() const { return Choix; }
+	bool PageCommandes() const { return bCommandes; }
+	FString Titre(int32 Entree) const;
+	FString Valeur(int32 Entree) const;
+	FString Aide(int32 Entree) const;
+	/** Noir du fondu entre deux plans, de 0 à 1. */
+	float GetNoir() const { return Noir; }
+	float GetOpacite() const { return Opacite; }
+
+	// ---- gestes
+	void Choisir(int32 Entree);
+	void Changer(int32 Delta);
+	void Valider();
+	void Retour();
+	void Echap();
+
+private:
+	bool Tick(float Dt);
+	void SurCarte(UWorld* W);
+	bool Pret(UWorld* W, float Dt);
+	void OuvrirMenu(bool bPause);
+	void FermerMenu();
+	void Partir();
+	void MontrerVoile();
+	void OterVoile();
+	void Camera(float Dt);
+	void Montrer(ACharacter* C, bool bOui) const;
+	bool EstNuit() const;
+	void BasculerNuit();
+	class UVCMeteoSousSysteme* Meteo() const;
+	void Essai();
+	APlayerController* Controleur() const;
+
+	EEtat Etat = EEtat::Attente;
+	int32 Choix = 0;
+	int32 IndexLieu = 0;
+	bool bCommandes = false;
+	bool bQuitter = false;
+	bool bReglagesOuverts = false;
+	float Noir = 0.f;
+	bool bAutreCarte = false;          // entre la ville et le bayou
+	float Opacite = 0.f;
+	double Depuis = 0.0;
+	double PretDepuis = 0.0;
+	double SaccadeA = 0.0;
+	double Relacher = 0.0;
+	int32 Plan = 0;
+	double DebutPlan = 0.0;
+	int32 EtapeEssai = 0;
+	double ProchainEssai = 0.0;
+	FString DossierEssai;
+	FTSTicker::FDelegateHandle Ticker;
+	FDelegateHandle Carte;
+	TWeakObjectPtr<ACameraActor> Vue;
+	TSharedPtr<SVCMenu> Menu;
+	TSharedPtr<SVCChargement> Voile;
+};

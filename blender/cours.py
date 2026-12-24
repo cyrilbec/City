@@ -320,7 +320,7 @@ def plant(inst, z, plants, cars=()):
     for name, x, y, rot, s in plants:
         inst.add(name, (x, y, z), rot, s)
     for name, x, y, rot, col in cars:
-        inst.add(autos.variante(name, x, y), (x, y, 0.), rot, 1., col)
+        inst.add(autos.variante(name, x, y), (x, y, z), rot, 1., col)          # posées sur le dallage des cours, comme les plantes
 
 
 def modules_for(used):

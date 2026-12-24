@@ -24,6 +24,7 @@
 #include "UObject/UnrealType.h"
 #include "VCDialogueSousSysteme.h"
 #include "VCMelangeAnim.h"
+#include "VCRecit.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCScene, Log, All);
 
@@ -1195,6 +1196,13 @@ void FVCScene::TickCamera(float Dt)
 		return;
 	}
 	TempsEntree += Dt;
+	// dialogue écrit : coupe franche entre champ et contrechamp (ses répliques sont courtes : un glissement les passerait sur du vide)
+	const bool bCoupe = PlanMelange != PlanMelangeCible && TempsEntree > 1.9f && Sous->GetRecit() && Sous->GetRecit()->EstActif();
+	if (bCoupe)
+	{
+		PlanMelange = PlanMelangeCible;
+		SensOrbite = AltChoix = 0;
+	}
 	// fondu entre champ et contrechamp
 	if (PlanMelange != PlanMelangeCible)
 	{
@@ -1336,6 +1344,18 @@ void FVCScene::TickCamera(float Dt)
 	const float Ouv = PlanLarge ? P2.Ouverture : FMath::Lerp(P0.Ouverture, P1.Ouverture, E);
 	OuvertureCamera = Aller(OuvertureCamera, Ouv, Dt, 1.4f);
 	DistanceNettete = Aller(DistanceNettete, Dist, Dt, 5.f);
+	if (bCoupe)
+	{
+		PosCamera = Libre;
+		RotCamera = RotVoulue;
+		FocaleCamera = Foc;
+		OuvertureCamera = Ouv;
+		DistanceNettete = Dist;
+		if (PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->SetGameCameraCutThisFrame();      // pas de traînée de l'image précédente
+		}
+	}
 	C->SetActorLocationAndRotation(PosCamera, RotCamera);
 	UCineCameraComponent* Cc = C->GetCineCameraComponent();
 	Cc->SetCurrentFocalLength(FocaleCamera);

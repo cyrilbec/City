@@ -232,7 +232,31 @@ def appareil_photo():
     return b
 
 
-OBJETS = {"gobelet": gobelet, "telephone": telephone, "eventail": eventail, "beignet": beignet, "parapluie_guide": parapluie_guide, "appareil_photo": appareil_photo}
+def chiffon(c="#d9d3c4", raie="#8f2f2f"):
+    """Torchon de comptoir plié en deux et froissé, 23 x 17 cm, à liteaux rouges ; origine sous la paume, z vers la main."""
+    b, nx, ny = MeshBuf(), 21, 15
+    def p(i, j, s):
+        u, v = i / nx * 2 - 1, j / ny * 2 - 1
+        pli = .0035 * math.sin(5.1 * u + 2.3 * v) + .0028 * math.sin(9.0 * v - 3.0 * u + 1.) + .002 * math.sin(13. * u * v + 2.)
+        bord = 1 - max(abs(u), abs(v)) ** 6
+        return (.115 * u + .006 * math.sin(4 * v + 1), .085 * v + .007 * math.sin(3.3 * u), (-.012 if s < 0 else -.012 + (.0085 + pli) * (.35 + .65 * bord)))
+    for i in range(nx):
+        for j in range(ny):
+            k = raie if i in (2, 3, 5, 18, 16, 19) and i not in (5, 16) or i in (5, 16) else c
+            b.face([p(i, j, 1), p(i + 1, j, 1), p(i + 1, j + 1, 1), p(i, j + 1, 1)], T, k, smooth=True)
+            b.face([p(i, j + 1, -1), p(i + 1, j + 1, -1), p(i + 1, j, -1), p(i, j, -1)], T, c)
+    for i in range(nx):
+        for j, s in ((0, 1), (ny, -1)):
+            q = [p(i, j, -1), p(i + 1, j, -1), p(i + 1, j, 1), p(i, j, 1)]
+            b.face(q if s > 0 else q[::-1], T, c)
+    for j in range(ny):
+        for i, s in ((nx, 1), (0, -1)):
+            q = [p(i, j, -1), p(i, j + 1, -1), p(i, j + 1, 1), p(i, j, 1)]
+            b.face(q if s > 0 else q[::-1], T, c)
+    return b
+
+
+OBJETS = {"chiffon": chiffon, "gobelet": gobelet, "telephone": telephone, "eventail": eventail, "beignet": beignet, "parapluie_guide": parapluie_guide, "appareil_photo": appareil_photo}
 MATS = ("clothc", "acc_mat", "acc_laiton", "acc_cuir", "vie_ecran")
 
 

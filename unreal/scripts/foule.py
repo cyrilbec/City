@@ -32,6 +32,7 @@ import unreal
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import obstacles                                     # objets solides vus d'en haut : vérification et correction des trajets (M4), Python pur
 import metiers                                       # serveurs, livreurs, balayeurs (M7) : lieux et trajets, Python pur
+import trafic                                        # voitures et calèches : gabarits, voies libres, départs espacés (même règle que VCTrafic.cpp), Python pur
 import scenes                                        # scènes de rue, galeries, public, heures de présence : lieux et trajets, Python pur
 
 ENV = os.environ
@@ -159,11 +160,12 @@ def importe_personnage(inv, p, premier):
     t = tache(PASS / p["fichier"], chemin, nom, ui, unreal.FbxFactory())
     AT.import_asset_tasks([t])
     mesh = next((o for o in t.get_objects() if isinstance(o, unreal.SkeletalMesh)), None)
-    for _ in range(2):                                   # taille contrôlée : l'import FBX change parfois d'échelle en cours de session (un corps de 184 m, 22/12)
+    for essai in range(3):                               # taille contrôlée : l'import FBX change parfois d'échelle en cours de session (un corps de 184 m, 22/12)
         demi = mesh.get_bounds().box_extent.z if mesh else 90.0
         if 60.0 < demi < 130.0:
             break
-        ech = 0.01 if demi > 1000.0 else 100.0 if demi < 5.0 else 90.0 / demi
+        # premier réessai tel quel : l'écart ne touche souvent qu'un import, et le corriger fausse le suivant (23/12)
+        ech = 1.0 if essai == 0 else 0.01 if demi > 1000.0 else 100.0 if demi < 5.0 else 90.0 / demi
         log("taille fausse", nom, round(demi, 2), "cm : réimport, échelle", ech)
         del mesh
         EAL.delete_asset(f"{chemin}/{nom}")
@@ -269,7 +271,7 @@ def maitre_passant(nom, masque=False, uni=False):
     existe = EAL.does_asset_exist(f"{chemin}/{nom}")
     if existe:
         m = unreal.load_asset(f"{chemin}/{nom}")
-        if "V8" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
+        if "V10" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
             return m
         MEL.delete_all_material_expressions(m)
     else:
@@ -320,7 +322,7 @@ def maitre_passant(nom, masque=False, uni=False):
         lie(trois[2], "", abc, "B")
         return abc
     FL3, FL4, FL1 = unreal.CustomMaterialOutputType.CMOT_FLOAT3, unreal.CustomMaterialOutputType.CMOT_FLOAT4, unreal.CustomMaterialOutputType.CMOT_FLOAT1
-    sp("V8", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
+    sp("V10", 0.0, -1500)                                           # repère de version : sans lui, le matériau est reconstruit
     if uni:
         coul = vp("Couleur", (.5, .5, .5, 1), 0)
         L.connect_material_property(coul, "", unreal.MaterialProperty.MP_BASE_COLOR)
@@ -354,22 +356,26 @@ def maitre_passant(nom, masque=False, uni=False):
         vc = n(unreal.MaterialExpressionVertexColor, -1300, 600)
         uv = n(unreal.MaterialExpressionTextureCoordinate, -1300, 700)
         wp = n(unreal.MaterialExpressionWorldPosition, -1300, 800)
-        op = n(unreal.MaterialExpressionObjectPositionWS, -1300, 900)
+        # hauteur dans le maillage, au repos : ObjectPositionWS est le CENTRE des limites, pas les pieds (tout le bas du corps prenait la rugosité du cuir)
+        ps = n(unreal.MaterialExpressionPreSkinnedPosition, -1300, 900)
+        op = n(unreal.MaterialExpressionVertexInterpolator, -1100, 900)
+        lie(ps, "", op, "")
         pd = n(unreal.MaterialExpressionPixelDepth, -1300, 1000)
         nw = n(unreal.MaterialExpressionPixelNormalWS, -1300, 1100)
         cv = n(unreal.MaterialExpressionCameraVectorWS, -1300, 1200)
         tete = sp("Tete", 0.0, 1300)
         cpd = [sp(nom_, 1.0, 1400 + 100 * i, use_custom_primitive_data=True, primitive_data_index=i) for i, nom_ in enumerate(CPD)]
         haut, bas, teint = vec3(cpd[0:3], -1100, 1400), vec3(cpd[3:6], -1100, 1700), vec3(cpd[6:9], -1100, 2000)
-        tenue = custom("Tenue et teint", HLSL_TENUE, ("Base", "Zone", "Haut", "Bas", "Teint", "Tete", "Flou", "Part"), -700, 0, FL4)
-        for src, so, ent in ((tex, "RGB", "Base"), (vc, "RGB", "Zone"), (haut, "", "Haut"), (bas, "", "Bas"), (teint, "", "Teint"), (tete, "", "Tete"), (flou, "RGB", "Flou"), (vc, "A", "Part")):
+        force = sp("Force", 0.0, 2300, use_custom_primitive_data=True, primitive_data_index=9)          # 1 : tout le tissu prend la couleur du haut (rite)
+        tenue = custom("Tenue et teint", HLSL_TENUE, ("Base", "Zone", "Haut", "Bas", "Teint", "Tete", "Flou", "Part", "Force"), -700, 0, FL4)
+        for src, so, ent in ((tex, "RGB", "Base"), (vc, "RGB", "Zone"), (haut, "", "Haut"), (bas, "", "Bas"), (teint, "", "Teint"), (tete, "", "Tete"), (flou, "RGB", "Flou"), (vc, "A", "Part"), (force, "", "Force")):
             lie(src, so, tenue, ent)
         # voile de bord du tissu : calculé à part (la normale de pixel ne peut pas entrer dans la chaîne qui produit la normale)
         voile = custom("Voile du tissu", HLSL_VOILE, ("Col", "N", "CV"), -700, -300, FL3)
         for src, so, ent in ((tenue, "", "Col"), (nw, "", "N"), (cv, "", "CV")):
             lie(src, so, voile, ent)
-        prop = custom("Rugosité et lustre", HLSL_PROPS, ("Col", "WP", "OP"), -700, 400, FL4)
-        for src, ent in ((tenue, "Col"), (wp, "WP"), (op, "OP")):
+        prop = custom("Rugosité et lustre", HLSL_PROPS, ("Col", "H"), -700, 400, FL4)
+        for src, ent in ((tenue, "Col"), (op, "H")):
             lie(src, "", prop, ent)
         nor = custom("Trame du tissu", HLSL_TRAME, ("Rel", "UV", "D", "Col", "Prop"), -700, 800, FL3)
         for src, so, ent in ((rel, "RGB", "Rel"), (uv, "", "UV"), (pd, "", "D"), (tenue, "", "Col"), (prop, "", "Prop")):
@@ -382,7 +388,8 @@ def maitre_passant(nom, masque=False, uni=False):
         lie(masque_comp(tenue, False, False, False, True, -560, 60), "", peau_seule, "B")
         lie(peau_seule, "", sous, "A")
         sous.set_editor_property("const_b", 1.0)
-        rouge = n(unreal.MaterialExpressionConstant3Vector, -450, 150, constant=unreal.LinearColor(1.0, 0.55, 0.42, 1.0))
+        # Cette couleur s'ajoute à la lumière diffuse : à pleine force (1 ; 0,55 ; 0,42), mains et jambes étaient 1,5 fois plus claires que le visage et orange au soleil (23/12)
+        rouge = n(unreal.MaterialExpressionConstant3Vector, -450, 150, constant=unreal.LinearColor(0.12, 0.09, 0.075, 1.0))
         lie(rouge, "", sous, "B")
         L.connect_material_property(sous, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
         opa = n(unreal.MaterialExpressionConstant, -300, 250, r=0.8)
@@ -425,13 +432,14 @@ float fh = Zone.r * tissu * (Haut.r > 0.995 && Haut.g > 0.995 && Haut.b > 0.995 
 col = lerp(col, Haut * pli, saturate(fh));
 float fb = Zone.g * tissu * (Bas.r > 0.995 && Bas.g > 0.995 && Bas.b > 0.995 ? 0.0 : 1.0);
 col = lerp(col, Bas * pli, saturate(fb));
+col = lerp(col, Haut * pli, saturate(Force * tissu * (1.0 - Tete) * (1.0 - fh - fb)));
 // peau : seule la peau orangée du corps ; tout le visage (sauf les yeux, sourcils et cils sombres)
 float m = (1.0 - smoothstep(0.095, 0.125, rouge)) * smoothstep(0.14, 0.3, sat) * smoothstep(-0.06, -0.03, rouge);
 m *= lerp(1.0, Part < 0.5 ? 1.0 : 0.0, smoothstep(0.12, 0.3, abs(Part - 0.5)));
 float peau = saturate(max(m, Tete * smoothstep(0.02, 0.08, lum)));
 float3 pe = col * Teint;
 float lp = dot(pe, float3(0.2126, 0.7152, 0.0722));
-pe = lerp(pe, float3(lp, lp, lp), 0.22);                               // peau moins orangée : la texture d'origine tire sur le rouge
+pe = lerp(pe, float3(lp, lp, lp), 0.36);                               // 0,22 est déjà compensé dans le teint (passants.teint_mh) : reste 18 %, comme les visages (M_MH_Peau)
 col = lerp(col, pe, peau);
 // un tissu blanc renvoie au plus 80 % de la lumière : au-dessus, la tenue semblait éclairée de l'intérieur (22/12)
 float hautc = max(col.r, max(col.g, col.b));
@@ -447,7 +455,7 @@ HLSL_PROPS = """
 float peau = Col.a;
 float lum = dot(Col.rgb, float3(0.2126, 0.7152, 0.0722));
 float tissu = 1.0 - peau;
-float h = WP.z - OP.z;                                                  // hauteur au-dessus de la plante des pieds, en cm
+float h = H.z;                                                          // hauteur au-dessus de la plante des pieds, en cm, au repos
 float chaus = (1.0 - smoothstep(5.0, 9.0, h)) * tissu;
 float rp = 0.64 - 0.12 * saturate((lum - 0.4) * 2.5);                   // peau : un peu plus lustrée là où elle est claire (front, nez)
 float rug = lerp(0.9, rp, peau);
@@ -543,7 +551,7 @@ def maitre_mh(genre):
     nom, chemin = {"peau": "M_MH_Peau", "poils": "M_MH_Cheveux", "cils": "M_MH_Cheveux", "oeil": "M_MH_Oeil"}[genre], f"{P}/Materiaux"
     if EAL.does_asset_exist(f"{chemin}/{nom}"):
         m = unreal.load_asset(f"{chemin}/{nom}")
-        if "V2" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
+        if "V3" in [str(x) for x in MEL.get_scalar_parameter_names(m)] and not FORCE_MAT:
             return m
         MEL.delete_all_material_expressions(m)
     else:
@@ -570,12 +578,14 @@ def maitre_mh(genre):
             L.connect_material_expressions(e, so, c, k)
         return c
     FL3 = unreal.CustomMaterialOutputType.CMOT_FLOAT3
-    sp("V2", 0., -900)
+    sp("V3", 0., -900)
     tex = n(unreal.MaterialExpressionTextureSampleParameter2D, -900, 0, parameter_name="Couleur", texture=unreal.load_asset("/Engine/EngineResources/WhiteSquareTexture"))
     if genre == "peau":
         rel = n(unreal.MaterialExpressionTextureSampleParameter2D, -900, 300, parameter_name="Relief", texture=unreal.load_asset("/Engine/EngineMaterials/DefaultNormal"),
                 sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-        L.connect_material_property(tex, "RGB", MP.MP_BASE_COLOR)
+        # visages et corps trop orange au soleil (mesuré le 23/12 : rouge/vert 5,4 et 5,7 à l'image) : même désaturation de 18 % des deux côtés
+        doux = code("return lerp(C, dot(C, float3(0.2126, 0.7152, 0.0722)).xxx, 0.18);", {"C": (tex, "RGB")}, -100, FL3)
+        L.connect_material_property(doux, "", MP.MP_BASE_COLOR)
         L.connect_material_property(rel, "RGB", MP.MP_NORMAL)
         # lèvres et zones rouges plus lustrées ; creux des pores plus mats
         rug = code("float rouge = saturate((C.r - C.g) * 5.0 - 0.35); return clamp(Rug + (1.0 - N.z) * 0.5 - rouge * 0.1, 0.25, 0.8);",
@@ -1600,7 +1610,7 @@ def graphe_marcheur(bp):
     G.exec(rate, pose)
 
 
-HAUTEUR_SABOTS = 5.0      # cm : la chaussée est à 5 cm au-dessus du z de la voie (mesuré avec jeu_mule.py, prises pattes_dz*) ; la mule est posée dessus
+HAUTEUR_SABOTS = 0.0      # cm : la vraie mule (23/12) a ses semelles à l'origine et le sol mesuré est à 0 (l'ancienne était posée à 5)
 FOULEE_MULE = 150.0       # cm de chemin parcouru par cycle de patte de la mule (un cycle = une foulée complète de chaque patte ; voir mule.py)
 
 
@@ -1667,6 +1677,7 @@ def pose_mule(a, copie=None):
         c.update_instance_transform(0, unreal.Transform(unreal.Vector(0.0, 355.0, HAUTEUR_SABOTS)), False, True, True)
     for j in range(7):
         c.set_custom_data_value(0, j, copie[9 + j] if copie else 0.0)
+    c.set_editor_property("instancing_random_seed", 1 + sum(ord(x) * (i + 7) for i, x in enumerate(str(a.get_actor_label()))) % 9973)      # sa robe (M_MuleVraie)
     return True
 
 
@@ -1841,12 +1852,14 @@ class Pietons:
         for k, e in enumerate(self.E):
             self.adj[e["a"]].append((k, e["b"]))
             self.adj[e["b"]].append((k, e["a"]))
-            types[e["a"]].add(e["type"])
-            types[e["b"]].add(e["type"])
+            # les trois rues fermées qui bordent la place Jackson sont dallées à hauteur de trottoir (blender/square.py : 0,155 m), Bourbon est au niveau de la chaussée
+            t = "rue_dallee" if e["type"] == "rue_pietonne" and e.get("rue") != "Bourbon St" and math.hypot((self.N[e["a"]][0] + self.N[e["b"]][0]) / 2 - 4.65, (self.N[e["a"]][1] + self.N[e["b"]][1]) / 2 + 272.2) < 90.0 else e["type"]
+            types[e["a"]].add(t)
+            types[e["b"]].add(t)
         self.z = {}
         for i, (x, y, z) in enumerate(self.N):
             t = types[i]
-            self.z[i] = 0.0 if "rue_pietonne" in t and not (t & {"trottoir", "passage", "allee", "grille", "berge", "escalier", "rampe"}) else z
+            self.z[i] = 0.0 if "rue_pietonne" in t and not (t & {"trottoir", "passage", "allee", "grille", "berge", "escalier", "rampe", "rue_dallee"}) else z
         self.cases = {}
         for k, e in enumerate(self.E):
             a, b = self.N[e["a"]], self.N[e["b"]]
@@ -2071,11 +2084,23 @@ def pose_spline(actor, pts_ue, ferme=True, scales=None):
 
 # ------------------------------------------------------------------ voitures : circuits sur les voies
 class Circulation:
-    def __init__(self, vie):
+    def __init__(self, vie, reglages=None, immobiles=()):
+        """`reglages` (trafic.regle_voies) : chaque voie est décalée pour passer entre les véhicules garés ; une voie barrée par un attelage à l'arrêt
+        n'est dans aucun circuit. `immobiles` (trafic.garees) : les arrondis des carrefours les évitent."""
         V = vie["voies"]
-        self.voies = {l["id"]: l for l in V["voies"]}
+        self.voies = {l["id"]: dict(l) for l in V["voies"]}
         self.noeuds = {n["id"]: n for n in V["noeuds"]}
-        self.cache = {}
+        self.cache, self.barrees, self.large = {}, set(), {}
+        self.immobiles, self.arrondis, self.charge = immobiles, {}, {}
+        for i, (dec, large, barree) in (reglages or {}).items():
+            l = self.voies[i]
+            a, b = l["pts"][0], l["pts"][-1]
+            L = math.dist(a, b) or 1.0
+            nx, ny = -(b[1] - a[1]) / L * dec, (b[0] - a[0]) / L * dec
+            l["pts"] = [[p[0] + nx, p[1] + ny] for p in l["pts"]]
+            self.large[i] = large
+            if barree:
+                self.barrees.add(i)
 
     def long(self, l):
         return math.dist(*l["pts"])
@@ -2085,6 +2110,8 @@ class Circulation:
         import heapq
         if l0["id"] in self.cache:
             return self.cache[l0["id"]]
+        if l0["id"] in self.barrees:
+            return None
         goal, pq, vus, pere = l0["noeud_debut"], [(0.0, 0, l0["noeud_fin"], l0["id"])], {}, {}
         cnt, res = 1, None
         while pq:
@@ -2102,6 +2129,8 @@ class Circulation:
             P = self.voies[prev]
             for sid in self.noeuds[n]["sorties"]:
                 S = self.voies[sid]
+                if sid in self.barrees:
+                    continue
                 if S["noeud_fin"] == P["noeud_debut"] and S["noeud_debut"] == P["noeud_fin"]:
                     continue
                 if sid not in pere and sid != l0["id"]:
@@ -2111,6 +2140,56 @@ class Circulation:
         if res is not None:
             res = [l0["id"]] + res[1:] if res[0] != l0["id"] else res
         self.cache[l0["id"]] = res
+        return res
+
+    def reserve(self, ids, maxi):
+        """Vrai si le circuit `ids` peut recevoir un véhicule de plus sans dépasser `maxi` véhicules par 100 m (part de temps passée sur chaque voie) ;
+        sa charge est alors comptée. Une voie saturée bloque les carrefours, puis tout le tour."""
+        L = sum(self.long(self.voies[i]) for i in ids) or 1.0
+        if any(self.charge.get(i, 0.0) + 100.0 / L > maxi for i in ids):
+            return False
+        for i in ids:
+            self.charge[i] = self.charge.get(i, 0.0) + 100.0 / L
+        return True
+
+    def arrondi(self, i, j, r):
+        """Longueurs (avant, après) de l'arrondi entre les voies i et j : (r, r), ou les plus proches qui ne frôlent aucun véhicule garé."""
+        if (i, j) not in self.arrondis:
+            A, B = self.voies[i], self.voies[j]
+            large = min(self.large.get(i, 1e9), self.large.get(j, 1e9)) - 2.0
+            gabs = [(((-269, 269, min(124.0, large)),), (-156, 156)), trafic.CALECHE]
+            (nx, ny), res = B["pts"][0], None
+            pres = [g for g in self.immobiles if math.hypot(g[2][0] - 100.0 * nx, g[2][1] - 100.0 * ny) < 3500.0]
+            for ra, rb in [(r, r), (r, r + 2), (r - 2, r), (r, r - 2), (r - 2, r - 2), (r + 2, r), (r + 2, r + 2), (r - 3, r + 2), (r + 2, r - 3), (r - 3, r - 3), (r, r + 5), (r + 5, r), (r + 5, r + 5), (r - 3, r + 5), (r + 2, r + 5),
+                           (r + 5, r + 9), (r, r + 9), (r + 9, r + 5), (r + 9, r + 9), (r + 9, r)]:
+                rc = trafic.arrondi_libre(A["pts"], B["pts"], self.courbe(A, B, ra, rb), gabs, pres)
+                if res is None or rc < res[0]:
+                    res = (rc, ra, rb)
+                if rc == 0:
+                    break
+            self.arrondis[(i, j)] = res
+        return self.arrondis[(i, j)][1:]
+
+    @staticmethod
+    def courbe(A, B, ra, rb):
+        """Sept points de l'arrondi (courbe quadratique) de la fin de la voie A au début de la voie B."""
+        a, b, c, d = A["pts"][0], A["pts"][-1], B["pts"][0], B["pts"][-1]
+        L, L2 = math.dist(a, b) or 1.0, math.dist(c, d) or 1.0
+        u, u2 = ((b[0] - a[0]) / L, (b[1] - a[1]) / L), ((d[0] - c[0]) / L2, (d[1] - c[1]) / L2)
+        r1, r2 = min(ra, 0.3 * L), min(rb, 0.3 * L2)
+        p0 = (b[0] - u[0] * r1, b[1] - u[1] * r1)
+        p2 = (c[0] + u2[0] * r2, c[1] + u2[1] * r2)
+        # contrôle : intersection des deux droites, ou milieu si elles sont presque parallèles (l'intersection serait très loin)
+        den = u[0] * u2[1] - u[1] * u2[0]
+        if abs(den) > 0.2:
+            tt = ((c[0] - b[0]) * u2[1] - (c[1] - b[1]) * u2[0]) / den
+            ctl = (b[0] + u[0] * tt, b[1] + u[1] * tt)
+        else:
+            ctl = ((p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2)
+        res = []
+        for j in range(0, 7):
+            t = j / 6.0
+            res.append(((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * ctl[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * ctl[1] + t * t * p2[1], 0.0))
         return res
 
     def circuit(self, ids, r=7.0, arret=3.0):
@@ -2123,31 +2202,17 @@ class Circulation:
             a, b = l["pts"][0], l["pts"][-1]
             L = math.dist(a, b) or 1.0
             u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
-            nx = self.voies[ids[(k + 1) % n]]
-            c, d = nx["pts"][0], nx["pts"][-1]
-            L2 = math.dist(c, d) or 1.0
-            u2 = ((d[0] - c[0]) / L2, (d[1] - c[1]) / L2)
-            r1, r2 = min(r, 0.3 * L), min(r, 0.3 * L2)
+            suiv = ids[(k + 1) % n]
+            ra, rb = self.arrondi(i, suiv, r)
+            r1 = min(ra, 0.3 * L)
             # zone d'arrêt : ligne d'arrêt juste avant l'arrondi
             s0 = L - r1 - arret - 0.6
             for dist_, flag in ((s0, 0.0), (s0 + 0.3, 1.0), (s0 + 0.3 + 1.6, 1.0), (s0 + 0.3 + 1.6 + 0.3, 0.0)):
                 pts.append((a[0] + u[0] * dist_, a[1] + u[1] * dist_, 0.0))
                 if flag:
                     zone[len(pts) - 1] = flag
-            # arrondi entre la fin de la voie i et le début de la suivante (courbe quadratique)
-            p0 = (b[0] - u[0] * r1, b[1] - u[1] * r1)
-            p2 = (c[0] + u2[0] * r2, c[1] + u2[1] * r2)
-            # contrôle : intersection des deux droites (ou milieu si parallèles)
-            den = u[0] * u2[1] - u[1] * u2[0]
-            if abs(den) > 1e-3:
-                tt = ((c[0] - b[0]) * u2[1] - (c[1] - b[1]) * u2[0]) / den
-                ctl = (b[0] + u[0] * tt, b[1] + u[1] * tt)
-            else:
-                ctl = ((p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2)
-            for j in range(0, 7):
-                t = j / 6.0
-                pts.append(((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * ctl[0] + t * t * p2[0],
-                            (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * ctl[1] + t * t * p2[1], 0.0))
+            # arrondi entre la fin de la voie i et le début de la suivante (toujours 7 points : trafic.Chemin et VCTrafic.cpp les comptent)
+            pts += self.courbe(l, self.voies[suiv], ra, rb)
         return pts, zone
 
 
@@ -2159,6 +2224,7 @@ CLIPS_PARLE = [("discussion", 2), ("discussion_detendue", 2), ("gestic_talk_neut
 CLIPS_CHAISE = [("assis", 2), ("sit_chair_idle_neutral_01", 2)]
 CLIPS_TABLE = [("sit_table_idle_neutral_01", 2), ("sit_table_idle_relaxed_01", 2)]
 VOITURES_MODELES = [("car_sedan", 165), ("car_sedan_b", 90), ("car_sedan_c", 10), ("car_suv", 247), ("car_suv_b", 164), ("car_pickup", 218), ("car_van", 108), ("car_compact", 96), ("car_taxi", 34), ("car", 27)]
+CHARGE_VOIE = float(ENV.get("VC_CHARGE_VOIE") or 3.0)          # véhicules par 100 m de voie, au plus (Circulation.reserve ; essais : tools/banc_trafic.cpp)
 CALECHES = ("caleche_bleue", "caleche_rouge", "caleche_verte", "caleche_noire")
 CLIPS_PUBLIC = [("attente", 2), ("idle_neutral_01", 2), ("idle_waiting_01", 1), ("claphands_01", 1.6), ("drink_idle", .8), ("idle_look_around_02", 1), ("discussion_detendue", .8)]
 SACS = ["sac_kraft", "sac_kraft", "sac_blanc", "sac_noir", "sac_violet", "sac_vert", "cabas_toile"]
@@ -2360,6 +2426,7 @@ METIERS_CORPS = {"serveur": ("Male_Adult_14", "Female_Adult_01", "Male_Adult_16"
 METIERS_TENUES = {("serveur", False): (0.80, 0.80, 0.76, 0.035, 0.035, 0.04), ("livreur", False): (0.12, 0.10, 0.08, 0.06, 0.07, 0.09)}
 ASSIS_SUR = re.compile(r"^(chaise|bench|caleche_\w+|mule)$")      # sièges : un figurant assis est dedans par définition
 TABLES = re.compile(r"^(gueridon|table_nappe)$")  # tables : un figurant assis à table a les genoux dessous
+ECART_GENS = 0.45                                    # m entre les axes de deux figurants debout (largeur d'épaules)
 LIGNE_LIBRE = 0.75                                     # m entre un figurant debout et la ligne d'un marcheur
 
 
@@ -2693,6 +2760,12 @@ def etape_placer():
 
     lignes_m4 = {}                                       # case de 2 m -> points des lignes des marcheurs déjà posés (M4)
     assis_table = []                                     # (M7) clients assis à une table : terrasses occupées, servies par les serveurs
+    debout_poses = {}                                    # case de 1 m -> figurants debout déjà posés : deux corps ne se traversent pas
+
+    def pres_gens(x, y, z):
+        cx, cy = int(x // 1.0), int(y // 1.0)
+        return any(abs(z - qz) < 1.0 and (qx - x) ** 2 + (qy - y) ** 2 < ECART_GENS ** 2
+                   for i in (cx - 1, cx, cx + 1) for j in (cy - 1, cy, cy + 1) for qx, qy, qz in debout_poses.get((i, j), ()))
 
     def pres_ligne(x, y, rayon):
         """Un point d'une ligne de marcheur (membre de groupe compris) à moins de `rayon` m : un figurant debout là le bloquerait."""
@@ -2760,6 +2833,17 @@ def etape_placer():
                 return None
             m4["figurants_decales_trajets"] += 1
             x, y = place
+        # deux figurants debout à la même place (la scène en met parfois l'un sur l'autre) : le second se range à côté
+        if not assis and not reserve:
+            if pres_gens(x, y, z):
+                place = next(((qx, qy) for r_ in (0.1 * k for k in range(3, 16)) for k in range(16)
+                              for qx, qy in [(x + r_ * math.cos(math.radians(cap + 22.5 * k)), y + r_ * math.sin(math.radians(cap + 22.5 * k)))]
+                              if not pres_gens(qx, qy, z) and obs.libre(qx, qy, z, deg + 0.03) and not interdit(qx, qy) and not (M4 and m4_routes and pres_ligne(qx, qy, LIGNE_LIBRE))), None)
+                if place is None:
+                    return None
+                x, y = place
+        if not assis:
+            debout_poses.setdefault((int(x // 1.0), int(y // 1.0)), []).append((x, y, z))
         a = spawn_bp(cls_f, ue_vec(x, y, z), unreal.Rotator(0, 0, ue_cap(cap)), f"{nom}_{len(m4_figes)}", "Foule/Figes")
         m4_figes.append((a.get_actor_label(), x, y, z, deg, filtre))
         posees.append({"acteur": a.get_actor_label(), "x": x, "y": y, "z": z, "cap": cap, "sexe": sexe, "clip": clip, "activite": activite, "profil": profil, "assis": assis,
@@ -2942,11 +3026,15 @@ def etape_placer():
             temoins.append({"cas": "peintre", "x": px, "y": py, "z": v["z"], "cap": v["cap"] + 12.0, "nom": a.get_actor_label(), "sexe": sx})
         public(ex, ey, v["z"], v["cap"] + 180.0, rng_a.randint(0, 2), 3.0, arc=70.0, rmin=1.5)
     # ---- voitures et calèches sur les voies
-    circ = Circulation(vie)
+    immobiles = trafic.garees(EXPORT_INST.parent)
+    circ = Circulation(vie, trafic.regle_voies(vie["voies"]["voies"], immobiles), immobiles)
+    trafic.ecrit_passages(vie, PROJET / "Data" / "trafic.json")
+    circulation = trafic.Trafic()            # départs : aucun véhicule n'apparaît dans un autre, ni dans un carrefour
+    circulation.passages = trafic.passages(vie)
     modules = [m for m, _ in VOITURES_MODELES] + list(CALECHES)
     copies = lit_copies(EXPORT_INST, set(modules))
     dens = vie["densites"]["rues"]
-    lanes = [l for l in vie["voies"]["voies"]]
+    lanes = [l for l in circ.voies.values() if l["id"] not in circ.barrees]
 
     def nb_voulus(cle, facteur):
         return int(sum(dens[r]["longueur"] / 100 * dens[r][cle]["jour"] for r in dens) * facteur)
@@ -2958,6 +3046,17 @@ def etape_placer():
         pts, zone = circ.circuit(ids)
         L = sum(math.dist(pts[i][:2], pts[(i + 1) % len(pts)][:2]) for i in range(len(pts)))
         if L > 1500:
+            return False
+        # le modèle passe-t-il entre les véhicules garés des rues de son circuit ? Sinon un modèle moins large, tiré avec les mêmes poids
+        large = min(circ.large[i] for i in ids) - 2.0
+        if module not in CALECHES and trafic.GABARITS[module][0][0][2] > large:
+            etroits = [(m, w) for m, w in VOITURES_MODELES if m in copies and trafic.GABARITS[m][0][0][2] <= large]
+            if not etroits:
+                return False
+            module = rng.choices([m for m, _ in etroits], [w for _, w in etroits])[0]
+        chemin = trafic.Chemin([(100.0 * p[0], 100.0 * p[1]) for p in pts], sorted(zone))
+        depart = trafic.Vehicule(len(circulation.v), chemin, trafic.GABARITS[module], vitesse * 100.0, arret, rng.uniform(0.0, chemin.L))
+        if not circ.reserve(ids, CHARGE_VOIE) or not circulation.ajoute(depart):
             return False
         pts_ue = [ue_vec(*q) for q in pts]
         a = spawn_bp(cls_v, pts_ue[0], unreal.Rotator(0, 0, 0), label, "Foule/Voitures")
@@ -2977,20 +3076,12 @@ def etape_placer():
         cp = rng.choice(copies[module])
         for j in range(7):                                  # tint, tint2, rnd : mêmes réglages que les voitures garées
             c.set_custom_data_value(0, j, cp[9 + j])
-        a.set_editor_property("Dist", rng.uniform(0.0, a.get_component_by_class(unreal.SplineComponent).get_spline_length()))
+        a.set_editor_property("Dist", depart.D)
         a.set_editor_property("Vitesse", vitesse * 100.0)
         a.set_editor_property("TempsArret", arret)
         return True
 
-    poids = [circ.long(l) * dens[l["rue"]]["voitures_par_100m"]["jour"] for l in lanes]
-    visees = nb_voulus("voitures_par_100m", VOITURES)
-    essais = 0
-    while compte["voitures"] < visees and essais < visees * 6:
-        essais += 1
-        l0 = rng.choices(lanes, poids)[0]
-        mod = rng.choices([m for m, _ in VOITURES_MODELES], [w if m in copies else 0 for m, w in VOITURES_MODELES])[0]      # variantes absentes sans assets/voitures
-        if voiture(l0, mod, l0["vitesse_ms"] * rng.uniform(0.85, 1.0), rng.uniform(1.5, 3.5), f"Voiture_{compte['voitures']}"):
-            compte["voitures"] += 1
+    # les calèches d'abord : les voitures remplissent ensuite les voies jusqu'à CHARGE_VOIE
     poids_c = [circ.long(l) * dens[l["rue"]]["caleches_par_100m"]["jour"] for l in lanes]
     visees_c = max(0, int(nb_voulus("caleches_par_100m", VOITURES) * 0.3))
     essais = 0
@@ -2999,7 +3090,16 @@ def etape_placer():
         l0 = rng.choices(lanes, poids_c)[0]
         if voiture(l0, rng.choice(CALECHES), 2.2, rng.uniform(1.0, 2.5), f"Caleche_{compte['caleches']}"):
             compte["caleches"] += 1
-    log("voitures :", compte["voitures"], "; calèches :", compte["caleches"])
+    poids = [circ.long(l) * dens[l["rue"]]["voitures_par_100m"]["jour"] for l in lanes]
+    visees = nb_voulus("voitures_par_100m", VOITURES)
+    essais = 0
+    while compte["voitures"] < visees and essais < visees * 12:
+        essais += 1
+        l0 = rng.choices(lanes, poids)[0]
+        mod = rng.choices([m for m, _ in VOITURES_MODELES], [w if m in copies else 0 for m, w in VOITURES_MODELES])[0]      # variantes absentes sans assets/voitures
+        if voiture(l0, mod, l0["vitesse_ms"] * rng.uniform(0.85, 1.0), rng.uniform(1.5, 3.5), f"Voiture_{compte['voitures']}"):
+            compte["voitures"] += 1
+    log("voitures :", compte["voitures"], "; calèches :", compte["caleches"], "; voies barrées par un attelage arrêté :", len(circ.barrees))
     # ---- (M7) métiers de la rue : serveurs des terrasses occupées, livreurs au diable, balayeurs du caniveau de Bourbon (metiers.py ; tirages
     # à part : le reste de la foule ne change pas). Les trajets sont contrôlés contre les objets et la garde finale les reprend.
     poses_metiers = []

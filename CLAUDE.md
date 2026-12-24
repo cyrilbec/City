@@ -8,7 +8,7 @@ But final : s'y promener dans **Unreal**, avec le rendu le plus réaliste possib
 - Garder les quatre préréglages fonctionnels, y compris sans le dossier `assets/`.
 
 Chantiers en cours et répartition entre agents : `docs/TODO.md` (le tenir à jour, s'en servir pour avancer).
-Histoire du jeu d'aventure prévu dans ce décor : `docs/HISTOIRE.md` (personnages et commerces inventés).
+Histoire du jeu : « Ceux qui restent » (`docs/SCENARIO_CEUX_QUI_RESTENT.md`, `docs/SCENARIO_CHAPITRE1.md` ; dialogues à choix écrits dans `tools/ecrit_recit.py`). `docs/HISTOIRE.md` et `docs/ancien_recit/` : versions abandonnées le 23/12/2026.
 
 À lire selon la tâche : `LISEZMOI.md` (usage, clés de la fiche), `docs/REALISME.md` (ajouter des détails), `docs/UNREAL.md` (export vers Unreal : `blender/export_unreal.py`, projet `unreal/VieuxCarre`, `unreal/scripts/importer.py` et ses étapes ; matériaux, lumière jour/nuit, foule, oiseaux, intérieur de la cathédrale).
 - **Unreal : ne refaire que ce qui a changé.** Passer par la commande unique incrémentale décrite en tête de `docs/UNREAL.md` (essayer d'abord l'option à blanc). Ne jamais forcer un réimport complet des maillages (environ 55 min) ni reconstruire tout le niveau sans raison écrite dans cette section. Une seule session Unreal à la fois sur le projet.

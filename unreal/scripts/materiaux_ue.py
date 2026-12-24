@@ -30,6 +30,7 @@ from pathlib import Path
 import unreal
 
 from graphe_mat import ECHECS, SAMPLEURS, Graphe, X
+import meteo
 import vent_vegetal
 
 JEU = "/Game/Ville"
@@ -87,6 +88,15 @@ def _png_uni(chemin, rgb, taille=4):
     Path(chemin).write_bytes(png)
 
 
+def puissance_de_deux(tex):
+    """Une image dont les côtés ne sont pas des puissances de deux n'a ni niveaux réduits ni chargement progressif : elle reste entière en mémoire vidéo. On l'étire."""
+    x, y = tex.blueprint_get_size_x(), tex.blueprint_get_size_y()
+    if x & (x - 1) or y & (y - 1):
+        tex.set_editor_property("power_of_two_mode", unreal.TexturePowerOfTwoSetting.STRETCH_TO_POWER_OF_TWO)
+        tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP)
+        tex.set_editor_property("never_stream", False)
+
+
 def importe(fichier, dossier, nom, force=False, **reglages):
     """Importe une image (si absente ou `force`) et règle la texture. Rend le chemin d'asset."""
     chemin = f"{dossier}/{nom}"
@@ -108,6 +118,7 @@ def importe(fichier, dossier, nom, force=False, **reglages):
             tex.set_editor_property(k, v)
         except Exception as e:
             log("réglage de texture ignoré :", nom, k, str(e)[:60])
+    puissance_de_deux(tex)
     EAL.save_loaded_asset(tex)
     return chemin
 
@@ -468,12 +479,22 @@ def maitre_surface(tb, tm, tn, nom="M_Surface", vent=False, relief=False):
     c = us.rgb * g.vp("Chaud", (1.0, 1.0, 1.0), "Couleur")             # correction de teinte des façades (ocres un peu verts dans Unreal : le ciel bleu éclaire l'ombre)
     eau = mouille_cuite(g, s1, s3, nz)
     wf, fq = eau.r, eau.g_
-    g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.42, fq))
-    g.sortie("rug", g.lerp(g.lerp(g.sat(us.a), 0.07, wf), 0.025, fq))
+    wm = film = 0.0
+    rides = None
+    if not vent:                                                       # météo (meteo.py) : M_SurfaceVent lit déjà deux collections de paramètres, le maximum
+        dist = X(g, g.n(unreal.MaterialExpressionPixelDepth))
+        me = meteo.mouille(g, p, X(g, g.n("VertexNormalWS")), f"{TEXD}/T_Usure", dist)
+        wm, film = me.r, me.g_
+        wf, fq = g.mx(wf * me.b, me.a * 0.85), fq * me.b               # sec sous les galeries, toits et marches mouillés
+        rides = meteo.ronds(g, p, nz, g.mx(fq, wf * 0.35), dist)
+    g.sortie("base", c * g.lerp(1.0, 0.45, wf) * g.lerp(1.0, 0.42, fq) * g.lerp(1.0, 0.48, wm))
+    g.sortie("rug", g.lerp(g.lerp(g.lerp(g.lerp(g.sat(us.a), 0.07, wf), 0.025, fq), 0.3, g.k_(wm) * 0.75), 0.06, film))
     g.sortie("specular", 0.5 * cavite)
     g.sortie("metal", metal)
     g.sortie("emis", emis)
     nrm = g.norm(g.lerp(g.lerp((0, 0, 1), tn_, relief * use_tex), (0, 0, 1), fq * 0.92))
+    if rides is not None:
+        nrm = g.norm(nrm + g.app(rides, 0.0))
     g.sortie("normal", nrm)
     if vent:
         g.sortie("wpo", vent_vegetal.noeud_pendule(g))
@@ -1206,6 +1227,7 @@ def etape_materiaux(man, corr_path, force=False):
     tex = textures_de_ville()
     log("textures :", len(tex), "dossiers de assets/textures")
     collection()
+    meteo.assets()                                              # MPC_Meteo et RT_Abri, lus par M_Surface
     vent_vegetal.tissus.collection_vent()                       # MPC_Vent doit exister avant les matériaux qui la lisent
     maitres = {"M_Surface": maitre_surface(tb, tm, tn), "M_SurfaceVent": maitre_surface(tb, tm, tn, "M_SurfaceVent", True),
                "M_SurfaceRelief": maitre_surface(tb, tm, tn, "M_SurfaceRelief", relief=True), "M_BoisPeint": maitre_bois_peint(tb, tm, tn), "M_Plaque": maitre_plaque(),
@@ -1218,6 +1240,7 @@ def etape_materiaux(man, corr_path, force=False):
         ECHECS.append(f"M_Mule : {e}")
     for e in ECHECS:
         log("ATTENTION :", e)
+    meteo.matieres()
     S, P, E, V = table()
     corr = json.loads(Path(corr_path).read_text(encoding="utf-8")) if Path(corr_path).exists() else {}
     nb = 0

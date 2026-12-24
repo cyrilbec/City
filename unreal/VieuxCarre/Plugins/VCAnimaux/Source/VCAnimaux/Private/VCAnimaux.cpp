@@ -23,6 +23,7 @@
 #include "Serialization/JsonWriter.h"
 #include "UObject/UnrealType.h"
 #include "VCAnimauxAnim.h"
+#include "VCVolOiseau.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCAnimaux, Log, All);
 
@@ -57,6 +58,11 @@ AVCAnimauxActeur::AVCAnimauxActeur()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
 }
 
+bool UVCAnimauxSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
+{
+	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict"));          // le bayou a sa propre vie (VCBayou)
+}
+
 bool UVCAnimauxSousSysteme::DoesSupportWorldType(const EWorldType::Type WorldType) const
 {
 	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE;
@@ -69,7 +75,7 @@ TStatId UVCAnimauxSousSysteme::GetStatId() const
 
 void UVCAnimauxSousSysteme::Deinitialize()
 {
-	Chiens.Reset(); Chats.Reset(); Pigeons.Reset(); Mouettes.Reset();
+	Chiens.Reset(); Chats.Reset(); Pigeons.Reset(); Mouettes.Reset(); Boucles.Reset();
 	Super::Deinitialize();
 }
 
@@ -237,12 +243,12 @@ double UVCAnimauxSousSysteme::DureeClip(FName Espece, FName Clip) const
 	return S && *S ? (*S)->GetPlayLength() : 0.0;
 }
 
-void UVCAnimauxSousSysteme::Place(FVCBete& B, const FVector& P, double Yaw, double Roulis)
+void UVCAnimauxSousSysteme::Place(FVCBete& B, const FVector& P, double Yaw, double Roulis, double Tangage)
 {
-	// maillage tourné vers +Y : l'avant de l'animal est à Yaw ; le roulis se fait autour de l'axe du corps (Y du maillage)
+	// maillage tourné vers +Y : l'avant de l'animal est à Yaw ; le roulis se fait autour de l'axe du corps (Y du maillage), positif : aile droite levée
 	if (USkeletalMeshComponent* C = B.C.Get())
 	{
-		const FQuat Q = FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(Yaw - 90.0)) * FQuat(FVector::YAxisVector, FMath::DegreesToRadians(Roulis));
+		const FQuat Q = FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(Yaw - 90.0)) * FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Tangage)) * FQuat(FVector::YAxisVector, FMath::DegreesToRadians(Roulis));
 		C->SetWorldLocationAndRotation(P, Q, false, nullptr, ETeleportType::TeleportPhysics);
 	}
 }
@@ -716,10 +722,45 @@ void UVCAnimauxSousSysteme::RecensePigeons()
 	}
 }
 
+/** vc.oiseaux 1 : VCFoule conduit le BP_Pigeon masqué (place, inclinaison, code du mouvement dans Etat) ; la copie animée est exactement au même endroit. */
+void UVCAnimauxSousSysteme::SuitPigeon(FVCPigeon& D, const AActor* A, float Dt)
+{
+	const double E = PEtat ? PEtat->GetPropertyValue_InContainer(A) : 0.0;
+	const FVector P = A->GetActorLocation();
+	const FRotator R = A->GetActorRotation();
+	if (Dt > 1e-4f) D.Allure = FMath::FInterpTo(D.Allure, FMath::Min(1500.0, FVector::Dist(P, D.P) / Dt), Dt, 14.0);
+	D.P = P;
+	D.Yaw = R.Yaw;
+	D.Depart = 0.0;
+	D.bParti = E > .5;
+	if (E > .5)
+	{
+		// les clips contiennent l'assiette du corps (42 degrés à l'envol, 48 à la pose) ; cadences : 8,5, 6,2 et 7,5 battements par seconde
+		D.Etat = 2;
+		if (E < 1.5) Joue(D.B, TEXT("envol"), .08f, .85f);
+		else if (E < 2.5) Joue(D.B, TEXT("vol"), .2f, .93f);
+		else if (E < 3.5) Joue(D.B, TEXT("plane"), .2f);
+		else Joue(D.B, TEXT("pose"), .2f, .86f);
+		Place(D.B, D.P, D.Yaw, -R.Roll);
+		return;
+	}
+	const bool bMarche = E > .15;
+	D.Etat = bMarche ? 1 : 0;
+	if (bMarche && D.Allure > 3.0)
+	{
+		const double Vc = FMath::Max(10.0, Vitesses.FindRef(TEXT("pigeon/marche"))) * D.B.C->GetComponentScale().X;
+		Joue(D.B, TEXT("marche"), .15f, (float)FMath::Clamp(D.Allure / Vc, .3, 2.6));      // les pas suivent la vitesse réelle : les pattes ne glissent pas
+	}
+	else if (E > .05 && !bMarche) Joue(D.B, TEXT("picore"), .2f);
+	else Joue(D.B, TEXT("debout"), .16f);
+	Place(D.B, D.P, D.Yaw);
+}
+
 void UVCAnimauxSousSysteme::TickPigeon(FVCPigeon& D, float Dt)
 {
 	AActor* A = D.A.Get();
 	if (!A || !D.B.Valide()) return;
+	if (A->ActorHasTag(TEXT("vc_oiseau_guide"))) { SuitPigeon(D, A, Dt); return; }
 	const bool bEtat = PEtat && PEtat->GetPropertyValue_InContainer(A) > .5;
 	const double Dp = bPion ? Dist2D(D.P, Pion) : 1e9;
 	const auto Decolle = [&](int32 Etat)
@@ -827,10 +868,192 @@ void UVCAnimauxSousSysteme::TickPigeon(FVCPigeon& D, float Dt)
 }
 
 // ------------------------------------------------------------------ mouettes
+bool UVCAnimauxSousSysteme::ChargeVols()
+{
+	const TSharedPtr<FJsonObject> O = VCVol::LitDonnees();
+	const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
+	if (!O.IsValid() || !O->TryGetArrayField(TEXT("boucles"), L)) return false;
+	const FVCReglesVol Rp = VCVol::Regles(O, TEXT("pigeon"));
+	ReglesMouette = MakeShared<FVCReglesVol>(VCVol::Regles(O, TEXT("mouette")));
+	for (const TSharedPtr<FJsonValue>& V : *L)
+	{
+		const TSharedPtr<FVCBoucle> B = MakeShared<FVCBoucle>();
+		B->Lit(V->AsObject(), Rp, *ReglesMouette);
+		Boucles.Add(B);                                           // (même indice que dans le fichier)
+	}
+	if (!O->TryGetArrayField(TEXT("perchoirs"), L)) return false;
+	for (const TSharedPtr<FJsonValue>& V : *L)
+	{
+		const TSharedPtr<FJsonObject> Q = V->AsObject();
+		const TArray<TSharedPtr<FJsonValue>>* D = nullptr;
+		const TArray<TSharedPtr<FJsonValue>>* R = nullptr;
+		FPerchoirVol X;
+		X.Boucle = (int32)Q->GetNumberField(TEXT("boucle"));
+		if (!Boucles.IsValidIndex(X.Boucle) || !Q->TryGetArrayField(TEXT("depart"), D) || !Q->TryGetArrayField(TEXT("arrivee"), R) || D->Num() < 3 || R->Num() < 3) continue;
+		X.P = Vec(Q->GetArrayField(TEXT("pos")));
+		X.Lacet = Q->GetNumberField(TEXT("lacet"));
+		X.UDepart = (*D)[0]->AsNumber(); X.D1 = Vec((*D)[1]->AsArray()); X.D2 = Vec((*D)[2]->AsArray());
+		X.URetour = (*R)[0]->AsNumber(); X.R1 = Vec((*R)[1]->AsArray()); X.R2 = Vec((*R)[2]->AsArray());
+		PerchoirsVol.Add(X);
+	}
+	return true;
+}
+
+/** vc.oiseaux 1 : perchoir, courbe de départ, boucle large, courbe de retour ; toutes vérifiées contre la ville par vols_oiseaux.py. */
+void UVCAnimauxSousSysteme::TickMouettesGuidees(float Dt)
+{
+	const TArray<FName>* Rs = Robes.Find(TEXT("mouette"));
+	if (!Rs) return;
+	const FVCReglesVol& Rg = *ReglesMouette;
+	if (T >= ProchainesMouettes)
+	{
+		ProchainesMouettes = T + .7;
+		for (int32 i = Mouettes.Num() - 1; i >= 0; --i)
+		{
+			if (Dist2D(Mouettes[i].P, Cam) < PORTEE + (Mouettes[i].Etat ? 5500.0 : 600.0)) continue;
+			Detruit(Mouettes[i].B);
+			Mouettes.RemoveAtSwap(i);
+		}
+		const auto Robe = [&](uint32 G) { return (*Rs)[(G / 2 + G) % Rs->Num()]; };
+		int32 Volent = 0;
+		for (const FVCMouette& D : Mouettes) Volent += D.Perchoir == INDEX_NONE;
+		for (int32 k = 0; k < Boucles.Num() && Volent < 4 && Mouettes.Num() < MAX_MOUETTES; ++k)
+		{
+			const FVCBoucle& B = *Boucles[k];
+			if (B.bPigeon || B.Tr.L <= 1.0 || Dist2D(B.C, Cam) > PORTEE + 3000.0 || Mouettes.ContainsByPredicate([k](const FVCMouette& D) { return D.Boucle == k && D.Perchoir == INDEX_NONE; })) continue;
+			FVCMouette D;
+			D.S = Hasard.FRandRange(0.0, B.Tr.L);
+			D.P = B.Tr.Point(D.S);
+			if (Dist2D(D.P, Cam) < 3000.0) continue;              // n'apparaît pas sous le nez de Camille
+			if (!Cree(D.B, TEXT("mouette"), Robe(k * 5 + 2), .94 + .02 * (k % 6))) return;
+			D.Boucle = k;
+			D.Etat = 1;
+			D.Vit = B.V;
+			D.Yaw = B.Tr.Tangente(D.S).Rotation().Yaw;
+			D.Bat = T + Hasard.FRandRange(1.0, 6.0);
+			Joue(D.B, TEXT("plane"));
+			Mouettes.Add(MoveTemp(D));
+			++Volent;
+		}
+		for (int32 k = 0; k < PerchoirsVol.Num() && Mouettes.Num() < MAX_MOUETTES; ++k)
+		{
+			const FPerchoirVol& X = PerchoirsVol[k];
+			const double Dc = Dist2D(X.P, Cam);
+			if (Dc > PORTEE || Dc < 900.0 || Mouettes.ContainsByPredicate([k](const FVCMouette& D) { return D.Perchoir == k; })) continue;
+			FVCMouette D;
+			if (!Cree(D.B, TEXT("mouette"), Robe(k * 7 + 1), .94 + .02 * (k % 6))) return;
+			D.Perchoir = k;
+			D.Boucle = X.Boucle;
+			D.P = X.P;
+			D.Yaw = X.Lacet;
+			D.Fin = T + Hasard.FRandRange(6.0, 25.0);
+			Joue(D.B, TEXT("posee"));
+			Mouettes.Add(MoveTemp(D));
+		}
+	}
+	for (FVCMouette& D : Mouettes)
+	{
+		if (!D.B.Valide() || !Boucles.IsValidIndex(D.Boucle)) continue;
+		const FVCBoucle& B = *Boucles[D.Boucle];
+		const FPerchoirVol* X = PerchoirsVol.IsValidIndex(D.Perchoir) ? &PerchoirsVol[D.Perchoir] : nullptr;
+		if (D.Etat == 0 && X)
+		{
+			const double Dp = bPion ? Dist2D(D.P, Pion) : 1e9;
+			if (Dp < 330.0 || (Dp < 650.0 && VPion.Size2D() > 260.0))
+			{
+				D.Tr = MakeShared<FVCTrajet>();
+				D.Tr->Construit(VCVol::Bezier(X->P, X->D1, X->D2, B.Point(X->UDepart)), Rg, B.V, 96, false);
+				D.S = D.Vit = 0.0;
+				D.Etat = 1;
+				D.Fin = T + Hasard.FRandRange(18.0, 45.0);
+				D.Bat = T + 4.0;
+				Joue(D.B, TEXT("battement"), .15f, 3.8f);
+				continue;
+			}
+			if (T >= D.Fin)
+			{
+				const bool bCrie = D.B.Clip != TEXT("posee_crie") && Hasard.FRand() < .35;
+				Joue(D.B, bCrie ? TEXT("posee_crie") : TEXT("posee"), .3f, 1.f, true, 0.f);
+				D.Fin = T + (bCrie ? 4.9 : Hasard.FRandRange(9.0, 30.0));
+			}
+			Regard(D.B, D.P, D.Yaw, 30.0, Dp < 900.0 && D.B.Clip == TEXT("posee") ? .7 : 0.0);
+			Place(D.B, D.P, D.Yaw);
+			continue;
+		}
+		const FVCTrajet* Tr = D.Tr.Get();
+		if (Tr)
+		{
+			// quelqu'un sur le perchoir : elle freine sur sa courbe et attend un peu
+			const bool bGene = D.Etat == 2 && bPion && Dist2D(X->P, Pion) < 260.0 && FMath::Abs(X->P.Z - Pion.Z) < 300.0;
+			Tr->Avance(D.S, D.Vit, Dt, Rg, bGene ? Tr->L - 420.0 : 1e12);
+			if (D.S >= Tr->L - .5)
+			{
+				if (D.Etat == 2)
+				{
+					D.Etat = 0;
+					D.P = X->P;
+					D.Roulis = D.Tangage = D.Vit = 0.0;
+					D.Tr.Reset();
+					D.Fin = T + Hasard.FRandRange(6.0, 20.0);
+					Joue(D.B, TEXT("posee"), .3f);
+					Place(D.B, D.P, D.Yaw);
+					continue;
+				}
+				D.S = B.Abscisse(X->UDepart);
+				D.Tr.Reset();
+				Tr = nullptr;
+			}
+		}
+		if (!Tr)
+		{
+			const double Avant = D.S;
+			D.Vit = FMath::FInterpConstantTo(D.Vit, B.V, Dt, 250.0);
+			D.S = FMath::Fmod(D.S + D.Vit * Dt, B.Tr.L);
+			Tr = &B.Tr;
+			if (X && T > D.Fin && (!bPion || Dist2D(X->P, Pion) > 1300.0))
+			{
+				const double Sr = B.Abscisse(X->URetour), Ecart = FMath::Fmod(Sr - Avant + B.Tr.L, B.Tr.L);
+				if (Ecart <= D.Vit * Dt + 1.0)                    // au bon endroit de sa boucle : elle prend la courbe du retour
+				{
+					D.Tr = MakeShared<FVCTrajet>();
+					D.Tr->Construit(VCVol::Bezier(B.Point(X->URetour), X->R1, X->R2, X->P), Rg, Rg.VFin, 96, false);
+					D.S = FMath::Max(0.0, D.Vit * Dt - Ecart);
+					D.Etat = 2;
+					Tr = D.Tr.Get();
+				}
+			}
+		}
+		D.P = Tr->Point(D.S);
+		const FVector Ta = Tr->Tangente(D.S);
+		const double Pente = Ta.Z / FMath::Max(.2, Ta.Size2D());
+		D.Yaw = Tourne(D.Yaw, FMath::RadiansToDegrees(FMath::Atan2(Ta.Y, Ta.X)), 260.0 * Dt);
+		D.Roulis = FMath::FInterpTo(D.Roulis, VCVol::Inclinaison(D.Vit, Tr->Virage(D.S), 45.0), Dt, 2.5f);
+		if (T > D.Bat + 5.0 + 4.0 * FMath::Frac(D.Perchoir * .37 + D.Boucle * .61)) D.Bat = T + Hasard.FRandRange(.9, 2.4);      // plane longtemps, bat des ailes par courtes séries
+		const bool bLent = D.Vit < 480.0, bBat = Pente > .14 || T < D.Bat || bLent;
+		D.Tangage = FMath::FInterpTo(D.Tangage, FMath::RadiansToDegrees(FMath::Atan(Pente)) * .7 + (bLent ? 22.0 : 3.0), Dt, 3.0);
+		// un battement par boucle du clip (1,27 s) : 2,5 à 3 battements par seconde
+		Joue(D.B, bBat ? TEXT("battement") : TEXT("plane"), .4f, bBat ? (bLent ? 3.8f : 3.2f) : 1.f);
+		Regard(D.B, D.P, D.Yaw, 0.0, 0.0);
+		Place(D.B, D.P, D.Yaw, -D.Roulis, D.Tangage);
+	}
+}
+
 void UVCAnimauxSousSysteme::TickMouettes(float Dt)
 {
 	const TArray<FName>* Rs = Robes.Find(TEXT("mouette"));
 	if (!Rs) return;
+	static const IConsoleVariable* Neuf = nullptr;                // défini par VCFoule
+	if (!Neuf) Neuf = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.oiseaux"));
+	bool bGuide = Neuf && Neuf->GetInt() != 0;
+	if (bGuide && !bVolsLus) { bVolsLus = true; if (!ChargeVols()) { PerchoirsVol.Reset(); Boucles.Reset(); } }
+	bGuide = bGuide && PerchoirsVol.Num() > 0;
+	if (bGuide != bGuidees)
+	{
+		bGuidees = bGuide;
+		for (FVCMouette& D : Mouettes) Detruit(D.B);
+		Mouettes.Reset();
+	}
+	if (bGuide) { TickMouettesGuidees(Dt); return; }
 	if (T >= ProchainesMouettes)
 	{
 		ProchainesMouettes = T + .7;

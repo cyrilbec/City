@@ -143,7 +143,7 @@ def empreinte_materiaux(man):
     for p in sorted((EXPORT / "textures").rglob("*")) if (EXPORT / "textures").exists() else []:
         if p.is_file():
             tex.append((p.relative_to(EXPORT).as_posix(), p.stat().st_size))
-    return h_octets(base, h_fichiers(SCRIPTS / "materiaux_ue.py", SCRIPTS / "graphe_mat.py", SCRIPTS / "vent_vegetal.py"), tex)
+    return h_octets(base, h_fichiers(SCRIPTS / "materiaux_ue.py", SCRIPTS / "graphe_mat.py", SCRIPTS / "vent_vegetal.py", SCRIPTS / "meteo.py"), tex)
 
 
 def empreintes_etapes(export, man, inst, oiseaux, cams):
@@ -175,13 +175,13 @@ def empreintes_etapes(export, man, inst, oiseaux, cams):
     solides = sorted(n for n in inst if famille(n) or avec.match(n))
     pas = ville / "passants"
     res["gestes"] = h_octets(h_fichiers(SCRIPTS / "gestes_vie.py", pas / "clips_vie.json", *sorted((pas / "Accessoires" / "Vie").glob("*.fbx"))))      # clips et objets tenus (tools/pose_vie.py, objets_tenus.py)
-    res["foule"] = h_octets(res["gestes"], h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", SCRIPTS / "scenes.py", SCRIPTS.parent / "VieuxCarre" / "Data" / "clips_vie.json", SCRIPTS.parent / "VieuxCarre" / "Data" / "musiciens.json", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
+    res["foule"] = h_octets(res["gestes"], h_fichiers(SCRIPTS / "foule.py", SCRIPTS / "mule.py", SCRIPTS / "obstacles.py", SCRIPTS / "metiers.py", SCRIPTS / "scenes.py", SCRIPTS / "trafic.py", SCRIPTS.parent / "VieuxCarre" / "Data" / "clips_vie.json", SCRIPTS.parent / "VieuxCarre" / "Data" / "musiciens.json", ville / "vie.json", ville / "passants" / "passants.json", ville / "city.json"),
                             [(n, h_octets(np.ascontiguousarray(inst[n][:, :9]).tobytes())) for n in solides])
     res["oiseaux"] = h_octets(h_fichiers(SCRIPTS / "oiseaux.py"), sorted(oiseaux.items()))
     res["animaux"] = h_octets(h_fichiers(SCRIPTS / "animaux.py", SCRIPTS / "obstacles.py", ville / "animaux" / "animaux.json", ville / "vie.json", ville / "city.json", export / "instances.bin"))      # chiens, chats, pigeons proches, mouettes (VCAnimaux)
     res["tissus"] = h_octets(h_fichiers(SCRIPTS / "tissus.py", export / "textures" / "abri" / "abri_vent.png"))                                  # drapeaux, stores, parasols... au vent (matériau M_Tissu, rattachement aux maillages)
     res["ambiance"] = h_octets(h_fichiers(SCRIPTS / "ambiance.py", SCRIPTS / "ambiance_blender.py", export / "instances.bin", export.parent / "city.json"))      # petites choses animées (VCAmbiance)
-    res["sons"] = h_octets(h_fichiers(SCRIPTS / "sons.py", ville / "sons.json", SCRIPTS.parent.parent / "tools" / "synthese_sons.py"))
+    res["sons"] = h_octets(h_fichiers(SCRIPTS / "sons.py", ville / "sons.json", *(SCRIPTS.parent.parent / "tools" / f"{x}.py" for x in ("synthese_sons", "son_modeles", "son_objets", "son_musique"))))
     res["collisions"] = h_octets(h_fichiers(SCRIPTS / "collisions.py"), res["foule"])          # collisions des modules solides et des Blueprints de la foule (refaites quand la foule l'est)
     res["fontaine"] = h_octets(h_fichiers(SCRIPTS / "fontaine.py", SCRIPTS / "fontaine_blender.py"))      # eau de la fontaine du square Jackson (matériaux, chutes, gouttes)
     inte = ville / "unreal_interieur"

@@ -1,4 +1,5 @@
 #include "VCReglagesSousSysteme.h"
+#include "VCPersonnage.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -205,6 +206,14 @@ void UVCReglagesSousSysteme::Construire()
 		Reglages.Add(R);
 	}
 
+	Titre(TEXT("Jeu"));
+	Cv(TEXT("personnage"), TEXT("Personnage"), TEXT("vc.personnage"), { {TEXT("Camille"), 0}, {TEXT("Rémy"), 1} }, X, X, X,
+	   TEXT("Qui se promène et vit l'histoire : Camille Arceneaux ou son équivalent masculin, Rémy. Changement immédiat."));
+	Cv(TEXT("boussole"), TEXT("Boussole"), TEXT("vc.carte.boussole"), { {TEXT("masquée"), 0}, {TEXT("affichée"), 1} }, X, X, X,
+	   TEXT("En haut de l'écran : points cardinaux, lieux proches et repère posé sur la carte (touche M)."));
+	Cv(TEXT("noms"), TEXT("Noms des lieux"), TEXT("vc.carte.noms"), { {TEXT("masqués"), 0}, {TEXT("affichés"), 1} }, X, X, X,
+	   TEXT("Le nom du quartier ou du lieu, en bas à gauche, quand on y entre."));
+
 	Titre(TEXT("Image"));
 	Cv(TEXT("echelle"), TEXT("Échelle de rendu"), TEXT("r.ScreenPercentage"),
 	   { {TEXT("33 % (ultra performance)"), 33}, {TEXT("50 % (performance)"), 50}, {TEXT("58 % (équilibré)"), 58}, {TEXT("67 % (qualité)"), 67}, {TEXT("77 %"), 77}, {TEXT("100 % (DLAA)"), 100} },
@@ -212,7 +221,7 @@ void UVCReglagesSousSysteme::Construire()
 	Cv(TEXT("dlss"), TEXT("Reconstruction"), TEXT("r.NGX.DLSS.Enable"), { {TEXT("TSR (moteur)"), 0}, {TEXT("DLSS 4"), 1} }, 1, 1, 1,
 	   TEXT("DLSS (cœurs tensoriels de la carte) est plus net et moins coûteux que TSR à échelle égale."));
 	Cv(TEXT("fg"), TEXT("Génération d'images (DLSS)"), TEXT("vc.fg"), { {TEXT("non"), 0}, {TEXT("x2"), 2}, {TEXT("x3"), 3}, {TEXT("x4"), 4} }, X, X, X,
-	   TEXT("La carte invente 1, 2 ou 3 images entre deux images calculées : mouvement bien plus fluide, mais commandes pas plus vives. À couper si l'image bave autour de Camille."));
+	   TEXT("La carte invente 1, 2 ou 3 images entre deux images calculées : mouvement bien plus fluide, mais commandes pas plus vives. À couper si l'image bave autour du personnage."));
 	Cv(TEXT("maxfps"), TEXT("Images/s maximum"), TEXT("t.MaxFPS"), { {TEXT("sans limite"), 0}, {TEXT("30"), 30}, {TEXT("60"), 60}, {TEXT("90"), 90}, {TEXT("120"), 120} }, X, X, X,
 	   TEXT("Plafond d'images par seconde : une cadence régulière paraît plus fluide qu'une cadence haute qui varie."));
 	Cv(TEXT("vsync"), TEXT("Synchronisation verticale"), TEXT("r.VSync"), OuiNon, X, X, X, TEXT("Supprime les déchirures de l'image ; ajoute un peu de latence."));
@@ -368,6 +377,7 @@ bool UVCReglagesSousSysteme::Tick(float Dt)
 	{
 		Installer();
 	}
+	VCPersonnage::Suivre(W);
 	const double Maintenant = FPlatformTime::Seconds();
 	if (ReappliquerA > 0.0 && Maintenant >= ReappliquerA)
 	{
@@ -421,6 +431,12 @@ FString UVCReglagesSousSysteme::TextePerf() const
 }
 
 // ------------------------------------------------------------------ menu
+
+FSimpleDelegate& UVCReglagesSousSysteme::SurEchap()
+{
+	static FSimpleDelegate D;
+	return D;
+}
 
 void UVCReglagesSousSysteme::Basculer()
 {

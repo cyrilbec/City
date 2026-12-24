@@ -1,176 +1,200 @@
 #include "SVCReglagesMenu.h"
 
-#include "Brushes/SlateColorBrush.h"
+#include "HAL/PlatformTime.h"
 #include "InputCoreTypes.h"
-#include "Styling/CoreStyle.h"
+#include "VCHabillage.h"
 #include "VCReglagesSousSysteme.h"
-#include "Widgets/Input/SButton.h"
-#include "Widgets/Layout/SBorder.h"
-#include "Widgets/Layout/SBox.h"
-#include "Widgets/Layout/SScrollBox.h"
-#include "Widgets/SBoxPanel.h"
-#include "Widgets/Text/STextBlock.h"
 
 namespace
 {
-	const FSlateBrush* Blanc()
-	{
-		static FSlateColorBrush B(FLinearColor::White);
-		return &B;
-	}
-	FSlateFontInfo Police(const char* Style, int32 Taille)
-	{
-		return FCoreStyle::GetDefaultFontStyle(Style, Taille);
-	}
-	const FLinearColor Texte(0.92f, 0.90f, 0.86f);
-	const FLinearColor Discret(0.65f, 0.63f, 0.60f);
-	const FLinearColor Or(0.95f, 0.78f, 0.42f);
+	// même marge, mêmes couleurs et même ferronnerie que SVCMenu
+	const float GAUCHE = 150.f, LISTE_Y = 326.f, LISTE_H = 590.f, LIGNE = 35.f, SECTION = 58.f;
+	const float FLECHE_G = GAUCHE + 420.f, FLECHE_D = GAUCHE + 700.f, FIN = GAUCHE + 740.f;
+	const FLinearColor Dore(1.f, 0.80f, 0.42f);
 }
 
 void SVCReglagesMenu::Construct(const FArguments& InArgs)
 {
 	S = InArgs._SousSysteme;
-	UVCReglagesSousSysteme* Sys = S.Get();
-	const int32 N = Sys ? Sys->GetReglages().Num() : 0;
-	TWeakObjectPtr<UVCReglagesSousSysteme> W = S;
-
-	TSharedRef<SVerticalBox> Liste = SNew(SVerticalBox);
-	Lignes.SetNum(N);
-	for (int32 i = 0; i < N; ++i)
+	SetCanTick(false);
+	ForceVolatile(true);
+	Debut = FPlatformTime::Seconds();
+	if (const UVCReglagesSousSysteme* X = S.Get())
 	{
-		const FVCReglage& R = Sys->GetReglages()[i];
-		if (R.Type == EVCTypeReglage::Titre)
+		for (const FVCReglage& R : X->GetReglages())
 		{
-			TSharedRef<SWidget> T = SNew(SBox).Padding(FMargin(4.f, 14.f, 4.f, 4.f))
-			[
-				SNew(STextBlock).Font(Police("Bold", 15)).ColorAndOpacity(Or).Text(FText::FromString(R.Nom))
-			];
-			Lignes[i] = T;
-			Liste->AddSlot().AutoHeight()[T];
+			Hauts.Add(Total);
+			Total += R.Type == EVCTypeReglage::Titre ? SECTION : LIGNE;
+		}
+		Lueur.Init(0.f, Hauts.Num());
+	}
+}
+
+float SVCReglagesMenu::Defilement(float D) const
+{
+	return FMath::Clamp(D, 0.f, FMath::Max(0.f, Total - LISTE_H));
+}
+
+int32 SVCReglagesMenu::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Liste, int32 Couche, const FWidgetStyle&, bool) const
+{
+	const UVCReglagesSousSysteme* X = S.Get();
+	if (!X)
+	{
+		return Couche;
+	}
+	const double T = FPlatformTime::Seconds();
+	const float Dt = float(FMath::Min(T - Dernier, 0.1)), t = float(T - Debut);
+	Dernier = T;
+	Vu = FMath::FInterpTo(Vu, Cible, Dt, 14.f);
+
+	FVCToile C(G, Liste, Couche);
+	const float W = C.Largeur();
+	C.Image(TEXT("voile"), 0, 0, FMath::Min(W * 0.78f, 1750.f), 1080);
+	C.Image(TEXT("voile"), 0, 0, FMath::Min(W * 0.62f, 1350.f), 1080, FLinearColor(1, 1, 1, 0.6f));
+	FLinearColor A = VCCouleur::Nuit, B = VCCouleur::Nuit;
+	A.A = 0.f;
+	B.A = 0.8f;
+	C.Suivante();
+	C.Degrade(0, 860, W, 220, A, B);
+	C.Degrade(0, 0, W, 240, B, A);
+	C.Suivante();
+	C.Frise(0, 132);
+	C.Suivante();
+	C.Texte(TEXT("Réglages"), GAUCHE, 166, 40, Dore);
+	C.Texte(X->TextePerf(), GAUCHE + 2, 244, 12.5f, VCCouleur::Creme.CopyWithNewOpacity(0.75f), 0.f, true);
+	C.Image(TEXT("filet"), GAUCHE, 272, 620, 38.6f);
+	C.Suivante();
+	C.Suivante();
+
+	const float Flamme = 0.72f + 0.12f * FMath::Sin(t * 7.3f) * FMath::Sin(t * 3.1f) + 0.08f * FMath::Sin(t * 13.7f);
+	const TArray<FVCReglage>& R = X->GetReglages();
+	C.Decouper(0, LISTE_Y, FIN + 60.f, LISTE_H);
+	for (int32 i = 0; i < R.Num(); ++i)
+	{
+		const float Y = LISTE_Y + Hauts[i] - Vu;
+		if (Y < LISTE_Y - SECTION || Y > LISTE_Y + LISTE_H)
+		{
+			Lueur[i] = 0.f;
 			continue;
 		}
-		TSharedRef<SWidget> L = SNew(SBorder)
-			.BorderImage(Blanc())
-			.Padding(FMargin(8.f, 3.f))
-			.BorderBackgroundColor(TAttribute<FSlateColor>::CreateLambda([this, i]() { return FSlateColor(i == Sel ? FLinearColor(1.f, 0.85f, 0.5f, 0.18f) : FLinearColor(0.f, 0.f, 0.f, 0.f)); }))
-			.OnMouseButtonDown_Lambda([this, i](const FGeometry&, const FPointerEvent&) { Sel = i; return FReply::Handled(); })
-			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
-				[
-					SNew(STextBlock).Font(Police("Regular", 13)).ColorAndOpacity(Texte).Text(FText::FromString(R.Nom))
-				]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(SButton).IsFocusable(false).ContentPadding(FMargin(8.f, 0.f))
-					.OnClicked_Lambda([this, i]() { Sel = i; return Changer(i, -1); })
-					[ SNew(STextBlock).Font(Police("Bold", 13)).Text(FText::FromString(TEXT("<"))) ]
-				]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(SBox).WidthOverride(240.f).HAlign(HAlign_Center)
-					[
-						SNew(STextBlock).Font(Police("Bold", 13)).ColorAndOpacity(Texte)
-						.Text(TAttribute<FText>::CreateLambda([W, i]() { UVCReglagesSousSysteme* X = W.Get(); return X ? FText::FromString(X->LibelleCourant(i)) : FText::GetEmpty(); }))
-					]
-				]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(SButton).IsFocusable(false).ContentPadding(FMargin(8.f, 0.f))
-					.OnClicked_Lambda([this, i]() { Sel = i; return Changer(i, +1); })
-					[ SNew(STextBlock).Font(Police("Bold", 13)).Text(FText::FromString(TEXT(">"))) ]
-				]
-			];
-		Lignes[i] = L;
-		Liste->AddSlot().AutoHeight()[L];
+		// les lignes s'estompent aux deux bords de la liste au lieu d'être coupées net
+		const float Haut = R[i].Type == EVCTypeReglage::Titre ? SECTION : LIGNE;
+		const float Bord = FMath::Square(FMath::Clamp(FMath::Min(1.f + (Y - LISTE_Y) / Haut, 1.f - (Y + Haut - LISTE_Y - LISTE_H) / Haut), 0.f, 1.f));
+		if (R[i].Type == EVCTypeReglage::Titre)
+		{
+			const float L = C.Texte(R[i].Nom, GAUCHE, Y + 17, 19, Dore.CopyWithNewOpacity(Bord), 0.f, true);
+			C.Aplat(GAUCHE + L + 18, Y + 36, FMath::Max(0.f, FIN - GAUCHE - L - 18), 1, VCCouleur::Laiton.CopyWithNewOpacity(0.4f * Bord));
+			continue;
+		}
+		Lueur[i] = FMath::FInterpTo(Lueur[i], i == Sel ? 1.f : 0.f, Dt, 14.f);
+		const float g = Lueur[i];
+		if (g > 0.01f)
+		{
+			C.Image(TEXT("halo"), GAUCHE - 77, Y - 41, 110, 110, FLinearColor(1, 1, 1, Flamme * g * 0.75f));
+			C.Image(TEXT("fleur"), GAUCHE - 34, Y + 2, 24, 24, FLinearColor(1, 1, 1, g));
+		}
+		FLinearColor Coul = FMath::Lerp(VCCouleur::Creme.CopyWithNewOpacity(0.85f), Dore, g);
+		Coul.A *= Bord;
+		C.Texte(R[i].Nom, GAUCHE + 10 * g, Y, 16, Coul);
+		C.Texte(X->LibelleCourant(i), (FLECHE_G + FLECHE_D) * 0.5f, Y, 16, Coul, 0.5f, true);
+		C.Texte(TEXT("‹"), FLECHE_G, Y - 1, 18, Coul.CopyWithNewOpacity((0.4f + 0.6f * g) * Bord), 0.5f);
+		C.Texte(TEXT("›"), FLECHE_D, Y - 1, 18, Coul.CopyWithNewOpacity((0.4f + 0.6f * g) * Bord), 0.5f);
 	}
+	C.FinDecoupe();
+	if (Total > LISTE_H)
+	{
+		const float H = LISTE_H * LISTE_H / Total;
+		C.Aplat(FIN + 24, LISTE_Y, 2, LISTE_H, VCCouleur::Creme.CopyWithNewOpacity(0.14f));
+		C.Aplat(FIN + 23, LISTE_Y + (LISTE_H - H) * Vu / (Total - LISTE_H), 4, H, VCCouleur::Laiton.CopyWithNewOpacity(0.9f));
+	}
+	if (R.IsValidIndex(Sel))
+	{
+		C.Paragraphe(R[Sel].Aide, GAUCHE, 938, FIN - GAUCHE, 13.5f, VCCouleur::Creme.CopyWithNewOpacity(0.85f));
+	}
+	C.Texte(TEXT("Flèches : choisir, changer     F1 Balade   F2 Qualité   F3 Photo     Échap : fermer et enregistrer"), W - 110, 1016, 13, VCCouleur::Creme.CopyWithNewOpacity(0.6f), 1.f);
+	return C.GetCouche() + 3;
+}
 
-	ChildSlot
-	.HAlign(HAlign_Left)
-	.VAlign(VAlign_Fill)
-	.Padding(FMargin(40.f, 40.f, 0.f, 40.f))
-	[
-		SNew(SBox).WidthOverride(760.f)
-		[
-			SNew(SBorder).BorderImage(Blanc()).BorderBackgroundColor(FLinearColor(0.02f, 0.02f, 0.025f, 0.86f)).Padding(FMargin(18.f, 14.f))
-			[
-				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					SNew(STextBlock).Font(Police("Bold", 20)).ColorAndOpacity(Texte).Text(FText::FromString(TEXT("Réglages")))
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 6.f)
-				[
-					SNew(STextBlock).Font(Police("Regular", 12)).ColorAndOpacity(Or)
-					.Text(TAttribute<FText>::CreateLambda([W]() { UVCReglagesSousSysteme* X = W.Get(); return X ? FText::FromString(X->TextePerf()) : FText::GetEmpty(); }))
-				]
-				+ SVerticalBox::Slot().FillHeight(1.f)
-				[
-					SAssignNew(Defilement, SScrollBox)
-					+ SScrollBox::Slot()[Liste]
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
-				[
-					SNew(SBox).MinDesiredHeight(44.f)
-					[
-						SNew(STextBlock).Font(Police("Italic", 12)).ColorAndOpacity(Discret).AutoWrapText(true)
-						.Text(TAttribute<FText>::CreateLambda([this, W]()
-						{
-							UVCReglagesSousSysteme* X = W.Get();
-							return X && X->GetReglages().IsValidIndex(Sel) ? FText::FromString(X->GetReglages()[Sel].Aide) : FText::GetEmpty();
-						}))
-					]
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)
-				[
-					SNew(STextBlock).Font(Police("Regular", 11)).ColorAndOpacity(Discret)
-					.Text(FText::FromString(TEXT("Haut/bas : choisir   Gauche/droite : changer   F1 Balade  F2 Qualité  F3 Photo   O ou Échap : fermer (enregistré)")))
-				]
-			]
-		]
-	];
+void SVCReglagesMenu::Montrer(int32 i)
+{
+	const UVCReglagesSousSysteme* X = S.Get();
+	if (!X || !Hauts.IsValidIndex(i))
+	{
+		return;
+	}
+	// le titre de la section reste visible en remontant
+	const float Haut = (i > 0 && X->GetReglages()[i - 1].Type == EVCTypeReglage::Titre) ? Hauts[i - 1] : Hauts[i];
+	const float Bas = Hauts[i] + LIGNE;
+	if (Haut < Cible) { Cible = Defilement(Haut); }
+	else if (Bas > Cible + LISTE_H) { Cible = Defilement(Bas - LISTE_H); }
 }
 
 void SVCReglagesMenu::Deplacer(int32 Delta)
 {
-	UVCReglagesSousSysteme* X = S.Get();
+	const UVCReglagesSousSysteme* X = S.Get();
 	if (!X)
 	{
 		return;
 	}
 	const TArray<FVCReglage>& R = X->GetReglages();
-	int32 k = Sel;
-	for (int32 n = 0; n < R.Num(); ++n)
+	int32 k = Sel + Delta;
+	while (R.IsValidIndex(k) && R[k].Type == EVCTypeReglage::Titre) { k += Delta; }
+	if (R.IsValidIndex(k))
 	{
-		k += Delta;
-		if (!R.IsValidIndex(k))
-		{
-			return;   // bout de la liste
-		}
-		if (R[k].Type != EVCTypeReglage::Titre)
-		{
-			break;
-		}
-	}
-	if (!R.IsValidIndex(k) || R[k].Type == EVCTypeReglage::Titre)
-	{
-		return;
-	}
-	Sel = k;
-	if (Defilement.IsValid() && Lignes.IsValidIndex(k) && Lignes[k].IsValid())
-	{
-		// le titre de la section reste visible en remontant
-		const int32 Vue = (k > 0 && R[k - 1].Type == EVCTypeReglage::Titre) ? k - 1 : k;
-		Defilement->ScrollDescendantIntoView(Lignes[Vue], true, EDescendantScrollDestination::IntoView);
+		Sel = k;
+		Montrer(k);
 	}
 }
 
-FReply SVCReglagesMenu::Changer(int32 i, int32 Delta)
+int32 SVCReglagesMenu::Sous(const FGeometry& G, const FPointerEvent& E, FVector2D& P) const
 {
-	if (UVCReglagesSousSysteme* X = S.Get())
+	const UVCReglagesSousSysteme* X = S.Get();
+	P = FVector2D(G.AbsoluteToLocal(E.GetScreenSpacePosition())) / FMath::Max(double(G.GetLocalSize().Y) / 1080.0, 0.05);
+	if (!X || P.X < GAUCHE - 60 || P.X > FIN + 15 || P.Y < LISTE_Y || P.Y >= LISTE_Y + LISTE_H)
 	{
-		X->Changer(i, Delta);
+		return INDEX_NONE;
 	}
+	const float Y = float(P.Y) - LISTE_Y + Vu;
+	for (int32 i = 0; i < Hauts.Num(); ++i)
+	{
+		if (X->GetReglages()[i].Type != EVCTypeReglage::Titre && Y >= Hauts[i] && Y < Hauts[i] + LIGNE)
+		{
+			return i;
+		}
+	}
+	return INDEX_NONE;
+}
+
+FReply SVCReglagesMenu::OnMouseMove(const FGeometry& G, const FPointerEvent& E)
+{
+	FVector2D P;
+	const int32 i = Sous(G, E, P);
+	if (i != INDEX_NONE && !E.GetCursorDelta().IsNearlyZero())
+	{
+		Sel = i;
+	}
+	return FReply::Handled();
+}
+
+FReply SVCReglagesMenu::OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E)
+{
+	FVector2D P;
+	const int32 i = Sous(G, E, P);
+	UVCReglagesSousSysteme* X = S.Get();
+	if (X && i != INDEX_NONE)
+	{
+		Sel = i;
+		if (P.X > FLECHE_G - 30.f)
+		{
+			X->Changer(i, P.X < (FLECHE_G + FLECHE_D) * 0.5f ? -1 : +1);
+		}
+	}
+	return FReply::Handled().SetUserFocus(AsShared());
+}
+
+FReply SVCReglagesMenu::OnMouseWheel(const FGeometry&, const FPointerEvent& E)
+{
+	Cible = Defilement(Cible - E.GetWheelDelta() * LIGNE * 3.f);
 	return FReply::Handled();
 }
 

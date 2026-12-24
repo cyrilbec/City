@@ -27,8 +27,8 @@ import foule  # noqa: E402  (ses étapes ne se lancent pas à l'import)
 EAL, MEL = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 SOUS = [e for e in (os.environ.get("VC_GESTES_VIE") or "clips,objets").split(",") if e]
 FORCE = os.environ.get("VC_FORCE_GESTES") == "1"
-OBJETS = ("gobelet", "telephone", "eventail", "beignet", "parapluie_guide", "appareil_photo")
-CM = {"gobelet": 12.4, "telephone": 14.8, "eventail": 24.3, "beignet": 10.8, "parapluie_guide": 83.0, "appareil_photo": 19.1}      # hauteurs attendues
+OBJETS = ("gobelet", "telephone", "eventail", "beignet", "parapluie_guide", "appareil_photo", "chiffon")
+CM = {"gobelet": 12.4, "telephone": 14.8, "eventail": 24.3, "beignet": 10.8, "parapluie_guide": 83.0, "appareil_photo": 19.1, "chiffon": 1.4}      # hauteurs attendues
 
 
 def log(*a):

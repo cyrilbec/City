@@ -15,6 +15,8 @@ class FVCDialogueFil;
 class SVCDialogueFenetre;
 class AVCDialogueTouches;
 class FVCScene;
+class FVCRecit;
+class SVCRecitFenetre;
 
 /** Une réponse du personnage (champ `tour` de vc_dialogue_dire). */
 USTRUCT(BlueprintType)
@@ -168,6 +170,21 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue|Essais")
 	bool SceneEstPrete() const;
 
+	/** Dialogue écrit à choix (Data/recit, tools/ecrit_recit.py) avec cet acteur ; Id vide : la conversation qui lui revient. Aucun modèle de langage. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Récit")
+	bool OuvrirRecit(AActor* Acteur, const FString& Id);
+	/** Essais : passe la réplique ou valide un choix (0, 1, 2…) ; état lisible. */
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Récit")
+	void RecitPasser();
+	UFUNCTION(BlueprintCallable, Category = "Dialogue|Récit")
+	void RecitChoisir(int32 i);
+	UFUNCTION(BlueprintPure, Category = "Dialogue|Récit")
+	FString RecitEtat() const;
+	/** Pour VCRecit et sa fenêtre. */
+	FVCRecit* GetRecit() const { return Recit.Get(); }
+	void JouerReplique(bool bCamille, const FString& Texte, const FString& Emotion, const FString& Geste);
+	void SurChoix(bool bOuvert);
+
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurOuverture SurOuverture;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurTour SurTour;
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurFermeture SurFermeture;
@@ -242,6 +259,9 @@ private:
 	TArray<FString> Indices_;
 
 	TSharedPtr<FVCScene> Scene;
+	TSharedPtr<FVCRecit> Recit;
+	TSharedPtr<SVCRecitFenetre> RecitFenetre;
+	bool bRecit = false;
 	bool bClavierBloque = false;
 	bool bEssai = false;
 	float DelaiEssai = 4.f;

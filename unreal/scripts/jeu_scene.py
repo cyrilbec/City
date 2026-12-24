@@ -156,6 +156,51 @@ def attendre(s):
     return float(s)
 
 
+def recit(s, a):
+    """Dialogue écrit à choix (VC_RECIT=<conversation>, VC_CHOIX=1,2,1… : rangs tapés au clavier, le premier quand la liste est finie)."""
+    choix = [int(x) for x in (ENV.get("VC_CHOIX") or "").split(",") if x.strip()]
+    touches = ["One", "Two", "Three", "Four", "Five"]
+    ok = s.ouvrir_recit(a, ENV["VC_RECIT"])
+    J["evenements"].append({"ouvert": bool(ok)})
+    souv = PROJET / "Saved" / "Recit" / "souvenirs.json"             # les choix de l'essai ne restent pas dans la partie du joueur
+    garde = souv.read_bytes() if souv.exists() else None
+    vu, t0, n = "", time.time(), 0
+    while time.time() - t0 < float(ENV.get("VC_DUREE") or 150):
+        yield 0.2
+        e = str(s.recit_etat())
+        if not e:
+            if time.time() - t0 > 4:
+                break
+            continue
+        if e == vu:
+            continue
+        vu = e
+        J["evenements"].append({"t": round(time.time() - t0, 1), "etat": e})
+        yield 1.0
+        n += 1
+        capture(f"recit_{n:02d}")
+        if "choix 1" in e:
+            yield 1.0
+            k = choix.pop(0) if choix else 1
+            for _ in range(k - 1 if n % 2 else 0):          # une fois sur deux aux flèches, sinon au chiffre
+                s.simuler_touche("Down")
+                yield 0.3
+            capture(f"recit_{n:02d}_choix")
+            s.simuler_touche("Enter" if n % 2 else touches[k - 1])
+            yield 0.3
+            J["evenements"].append({"touche": k, "apres": str(s.recit_etat())[:80]})
+    J["souvenirs"] = souv.read_text(encoding="utf-8") if souv.exists() else ""
+    if garde is not None:
+        souv.write_bytes(garde)
+    elif souv.exists():
+        souv.unlink()
+    J["evenements"].append({"fini": s.get_etat_texte(), "duree": round(time.time() - t0, 1)})
+    yield 2.5
+    capture("apres")
+    yield 1.0
+    etat["fin"] = True
+
+
 def scenario():
     yield 1.0
     LES.editor_set_game_view(True)
@@ -182,6 +227,9 @@ def scenario():
     capture("depart")
     s = ss()
     s.bloquer_clavier(SCENARIO != "reel")   # une frappe égarée ne doit pas ouvrir une vraie conversation pendant l'essai
+    if ENV.get("VC_RECIT"):
+        yield from recit(s, a)
+        return
     if SCENARIO == "reel":
         s.simuler_touche("E")
         yield 2.0

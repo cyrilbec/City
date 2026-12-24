@@ -54,6 +54,9 @@ class FDoubleProperty;
 class FVCRegard;
 class FVCMetiers;
 class FVCScenes;
+class FVCTrafic;
+struct FVCTraficVehicule;
+class FVCOiseaux;
 class UAnimSequenceBase;
 class USkeletalMeshComponent;
 
@@ -116,6 +119,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZeroScenes(const UObject* Contexte);
 
+	/** Oiseaux (VCOiseaux.cpp, vc.oiseaux) en JSON : posés, en vol, vitesse et accélération maximales, passages cédés, demi-tours, trajets contrôlés, coût (ms). */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatOiseaux(const UObject* Contexte);
+
 	/** Heure (0 à 24) qui règle le monde dans les rues ; négative : 15 h de jour, 21 h 30 de nuit. Pour une future horloge de jeu. */
 	UFUNCTION(BlueprintCallable, Category = "Foule")
 	static void ReglerHeureFoule(float Heure);
@@ -131,6 +138,14 @@ public:
 	/** (Lot 2) État d'une voiture ou calèche (BP_Voiture) : retenue, cause, distance au piéton, vitesse ; "{}" si elle n'est pas suivie. */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatVoiture(const UObject* Contexte, const AActor* Acteur);
+
+	/** Circulation (VCTrafic.cpp, vc.trafic) en JSON : recouvrements entre véhicules, arrêtés plus de 60 s, vitesse moyenne, temps (ms) ; relevé si vc.trafic.mesure 1. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static FString EtatTrafic(const UObject* Contexte);
+
+	/** Remet à zéro les mesures de la circulation. */
+	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
+	static void RemiseAZeroTrafic(const UObject* Contexte);
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
@@ -355,8 +370,20 @@ private:
 		uint8 Collision = 0, CollisionSonde = 0;
 		bool bFile = false;           // une autre voiture devant le capot
 		double DtAcc = 0.0;
+		// circulation (VCTrafic.cpp)
+		FVCTraficVehicule* Suivi = nullptr;   // remis à jour à chaque recensement (RecenseTrafic)
+		double TArret = 0.0;                  // s à l'arrêt (relevé)
 	};
 	TArray<FVoiture> Voitures;
+	// ---- circulation sans recouvrement (VCTrafic.cpp)
+	TSharedPtr<FVCTrafic> Trafic;
+	bool TraficActif() const;
+	void RecenseTrafic();
+	void EntreTrafic(FVoiture& V);
+	void TickTrafic(double Dt);
+	void AvanceTrafic(int32 Vi, double Dt);
+	void PoseTrafic(FVoiture& V, double Dt);
+	void MesureTrafic(double Ecoule);
 	FDoubleProperty* PDistV = nullptr;
 	FDoubleProperty* PVitesseV = nullptr;
 	FDoubleProperty* PMarcheV = nullptr;
@@ -411,6 +438,10 @@ private:
 	void PoseVoiture(FVoiture& V, double D, double Dt);
 	void RecensePigeons(bool bNatif);
 	void TickPigeons();
+	void TickOiseaux(double Dt, const TArray<FEntite>* Ent);      // vc.oiseaux 1 : trajets vérifiés (VCOiseaux.cpp) ; sinon TickPigeons
+	TSharedPtr<FVCOiseaux> Oiseaux;
+	bool bOiseauxPrec = false;
+	double ProchainJournalOiseaux = 0.0;
 	void TickLampes();
 	void TickFigurants();
 	FVector Oeil = FVector::ZeroVector, Regarde = FVector::ForwardVector, Pion = FVector::ZeroVector;

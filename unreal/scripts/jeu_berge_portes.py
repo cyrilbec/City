@@ -14,7 +14,8 @@ Sans plancher d'essai (celui de jeu_m6.py, VC_PLANCHER, n'est plus posé). Déro
             horizontal à 1 m au milieu de la baie (bloqué fermée, libre ouverte), écart main-poignée, passage de Camille (sa capsule a-t-elle
             franchi le plan de la baie), passants à moins de 60 cm d'un vantail fermé.
 Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures/berge_portes) : captures PNG (converties en JPEG par planche_berge_portes.py),
-berge_portes_trace.json, berge_portes_mesures.json. VC_PREMIER : attente des shaders (60 s).
+berge_portes_trace.json, berge_portes_mesures.json. VC_PREMIER : attente des shaders (60 s). VC_BERGE=0 : portes seules (par exemple VC_BAIES=porte_com739).
+VC_SALLES=739,555 : à la place, dans ces salles de commerces.json, Camille essaie (F) chaque lampe et jusqu'à trois sièges ; un état et une image par essai.
 """
 import json
 import math
@@ -135,7 +136,9 @@ def capture(nom):
 def vue(cle, pos, cible, fov=60.0):
     cam = E["cam"]
     cam.set_actor_location_and_rotation(pos, unreal.MathLibrary.find_look_at_rotation(pos, cible), False, True)
-    cam.get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", fov)
+    c = cam.get_component_by_class(unreal.CameraComponent)
+    if c:                                                    # déjà vu absent en cours de jeu : l'essai continue avec l'angle précédent
+        c.set_editor_property("field_of_view", fov)
     unreal.GameplayStatics.get_player_controller(monde(), 0).set_view_target_with_blend(cam, 0.0)
 
 
@@ -282,7 +285,74 @@ def scenario():
         yield 0.3
         capture("berge_passants")
 
-    # ---------------- portes
+    yield from scenario_portes(mes)
+
+
+def scenario_salles(mes):
+    salles = {s["id"]: s for s in json.loads((PROJET / "Data" / "commerces.json").read_text(encoding="utf-8"))["salles"]}
+    for i in map(int, ENV["VC_SALLES"].split(",")):
+        s, r_ = salles[i], []
+        a = math.radians(s["lacet"])
+        def ici(x, y, z=0.0):
+            return unreal.Vector(s["origine"][0] + x * math.cos(a) - y * math.sin(a), s["origine"][1] + x * math.sin(a) + y * math.cos(a), s["origine"][2] + z)
+        q = vec(s["porte"]) if len(s["porte"]) > 2 else unreal.Vector(s["porte"][0], s["porte"][1], s["origine"][2])
+        q = q + (ici(0, -100) - ici(0, 0))
+        place(q + unreal.Vector(0, 0, 100), s["lacet"] - 90)
+        unreal.GameplayStatics.get_player_controller(monde(), 0).set_view_target_with_blend(pion(), 0.0)
+        t1 = time.time()
+        while time.time() - t1 < 150 and not any(p["genre"] in ("lampe", "chaise") and abs(p["pos"][2] - s["origine"][2]) < 250
+                                                 for p in json.loads(appel("points", "", ici(s["taille"][0] / 2, -s["taille"][1] / 2), 600.0))):
+            yield 2.0                                                               # salle chargée, points relus
+            if pion().get_actor_location().z < s["origine"][2] - 100:
+                place(q + unreal.Vector(0, 0, 100), s["lacet"] - 90)
+        yield 6.0
+        place(q + unreal.Vector(0, 0, 100), s["lacet"] - 90)
+        yield 5.0
+        for genre in (ENV.get("VC_GENRES") or "lampe,banc,chaise").split(","):
+            pts = [p for p in json.loads(appel("points", genre, ici(s["taille"][0] / 2, -s["taille"][1] / 2), 800.0))
+                   if s["origine"][2] - 50 < p["pos"][2] < s["origine"][2] + 300]
+            r_.append({"genre": genre, "points": len(pts), "raisons": sorted({p["raison"] for p in pts if not p["ok"]})})
+            for n, p in enumerate(pts[:3]):
+                pos = vec(p["pos"])
+                la = math.radians(p["lacet"])
+                essais = [pos + unreal.Vector(math.cos(la + b) * d, math.sin(la + b) * d, 0) for d in (95.0, 130.0) for b in (0, .8, -.8, 1.6, -1.6, 3.1)]
+                p2 = None
+                for e in essais:
+                    e.z = s["origine"][2] + 100
+                    cap = math.degrees(math.atan2(pos.y - e.y, pos.x - e.x))
+                    place(e, cap)
+                    yield 1.0
+                    c = pion().get_actor_location()
+                    if math.hypot(c.x - e.x, c.y - e.y) > 40 or min(pieds() or [0]) > s["origine"][2] + 25:      # repoussée, ou perchée sur un meuble
+                        continue
+                    p2 = next((k for k in json.loads(appel("points", genre, pos, 5.0)) if k["ok"]), None)
+                    if p2:
+                        break
+                if not p2:
+                    r_.append({"genre": genre, "i": p["i"], "refus": [k["raison"] for k in json.loads(appel("points", genre, pos, 5.0))][:1]})
+                    continue
+                vue("salle", ici(s["taille"][0] / 2, -s["taille"][1] / 2, 190) if n % 2 else e + (e - pos) * 1.2 + unreal.Vector(0, 0, 70), pos + unreal.Vector(0, 0, 20), 75.0)
+                yield 2.0
+                invite = lit_etat().get("invite")
+                capture(f"{i}_{genre}{n}_avant")
+                yield 1.0
+                appel("viser", p2["i"])
+                t0 = tj()
+                while genre != "lampe" and tj() - t0 < 14.0 and lit_etat().get("etat") != "assise":
+                    yield 0.2
+                yield 2.5
+                l = lit_etat()
+                r_.append({"genre": genre, "i": p2["i"], "invite": invite, "etat": l.get("etat"), "invite_apres": l.get("invite"), "pieds": pieds(), "sol": s["origine"][2]})
+                capture(f"{i}_{genre}{n}_apres")
+                yield 1.0
+                appel("viser", p2["i"]) if genre == "lampe" else appel("agir")
+                yield 5.0
+                r_[-1]["etat_fin"] = lit_etat().get("etat")
+        mes.setdefault("salles", {})[i] = r_
+        log("salle", i, json.dumps(r_, ensure_ascii=False)[:1500])
+
+
+def scenario_portes(mes):
     for nom in BAIES:
         b = baie(nom)
         if not b:
@@ -297,6 +367,15 @@ def scenario():
         place(c + unreal.Vector(0, 0, 400), 0.0)
         yield from attendre_sol(c + unreal.Vector(0, 0, 20))
         yield 4.0
+        unreal.GameplayStatics.get_player_controller(monde(), 0).set_view_target_with_blend(pion(), 0.0)      # les salles se chargent autour de la caméra
+        if nom.startswith("porte_com"):                        # commerces et appartements : la salle se charge à l'approche
+            t1 = time.time()
+            while time.time() - t1 < 120 and "poignee_ext" not in baie(nom)["vantaux"][0]:
+                yield 1.0
+            log(nom, "salle présente après", round(time.time() - t1), "s ; Camille en", pion().get_actor_location().to_tuple())
+            yield 1.0
+            appel("porte", nom, False, True)
+            yield 1.0
         b = baie(nom)
         v0 = b["vantaux"][0]
         pe, pi = vec(v0["poignee_ext"]), vec(v0["poignee_int"])
@@ -417,7 +496,7 @@ def tick_interne():
             for a in unreal.GameplayStatics.get_all_actors_of_class(monde(), unreal.CameraActor):
                 if a.actor_has_tag("VC_bp"):
                     E["cam"] = a
-            E.update(phase="scenario", t=now, gen=scenario(), attente=0.0)
+            E.update(phase="scenario", t=now, gen=scenario_salles(E["mes"]) if ENV.get("VC_SALLES") else scenario() if ENV.get("VC_BERGE") != "0" else scenario_portes(E["mes"]), attente=0.0)
     elif ph == "scenario":
         if now < E["attente"]:
             return

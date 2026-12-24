@@ -348,8 +348,25 @@ def tissu_faces(mesh, folder):
             np.add.at(s, A[proche, x], part[A[proche, y]])
             np.add.at(n, A[proche, x], 1.)
         part = s / n
-    res[sel] = 1 - part
+    res[sel] = 1 - ilots_peau(part, A, np.median(ch, 1), np.median(lum, 1),
+                              np.array([any(k in n for k in ("Thigh", "Calf", "Foot", "Hand", "Finger")) for n in noms]))
     return res
+
+
+def ilots_peau(part, A, ch, lum, membre):
+    """Les jambes n'ont pas toujours la couleur des mains : des faces de genou ou de bras passaient pour du tissu et gardaient la peau d'origine, en plaques (23/12).
+    Une face voisine d'une peau sûre, de couleur presque égale à la sienne, est de la peau aussi ; de proche en proche. `A` : couples de faces voisines."""
+    part = part.copy()
+    G = np.concatenate([A, A[:, ::-1]])
+    ecart = np.abs(ch[G[:, 0]] - ch[G[:, 1]]).max(1) + .35 * np.abs(np.log(np.maximum(lum[G[:, 0]], .01) / np.maximum(lum[G[:, 1]], .01)))
+    teinte = (ch[:, 0] > .28) & (ch[:, 0] < 1.25) & (ch[:, 1] > .12) & (ch[:, 1] < 1.3) & (lum > .09) & membre      # une peau, même brune : ni jean, ni cuir, ni noir ; pas le tronc ni les épaules, où une veste rose ou beige y ressemble
+    ok = G[(ecart < .2) & teinte[G[:, 1]]]
+    for _ in range(60):
+        v = ok[(part[ok[:, 0]] > .7) & (part[ok[:, 1]] <= .7), 1]
+        if not len(v):
+            break
+        part[v] = 1.
+    return part
 
 
 def zone_colors(me, tissu=None):
@@ -427,6 +444,38 @@ def peau_corps(folder):
     return px[m][:, None] if m.sum() > 200 else np.full((4, 1, 3), people.skin_level(folder.name), np.float32) * np.array((1.5, .9, .65), np.float32)
 
 
+def peau_mains(mesh, folder):
+    """Couleur linéaire de la peau du corps, lue sur les faces des mains et des avant-bras ; None si elles sont couvertes (gants).
+    Mesurée sur toute la texture (peau_corps), une robe ou une veste brune comptait comme de la peau : mains et jambes 2 à 2,6 fois trop claires (23/12)."""
+    me = mesh.data
+    corps = {i for i, m in enumerate(me.materials) if m and people.part_of(m, folder) == "body"}
+    os_ = {g.index for g in mesh.vertex_groups if "Hand" in g.name or "Finger" in g.name}
+    main = {v.index for v in me.vertices if sum(g.weight for g in v.groups if g.group in os_) > .6}
+    im = people.jpeg(next(folder.glob("*_body_color.tga")), True)
+    w, h = im.size
+    px = np.empty(w * h * 4, np.float32)
+    im.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)[..., :3] ** 2.2
+    uv, c = me.uv_layers.active.data, []
+    for f in me.polygons:
+        if f.material_index in corps and all(i in main for i in f.vertices):
+            q = np.array([uv[k].uv for k in f.loop_indices])
+            for b in (np.eye(len(q)) * .7 + .3 / len(q)):                  # un point par coin, rentré vers le centre
+                u = (b @ q) % 1
+                c.append(px[min(int(u[1] * h), h - 1), min(int(u[0] * w), w - 1)])
+    if len(c) < 60:
+        return None
+    c = np.median(np.array(c), 0)
+    return c if c[0] > c[1] * 1.2 and c[1] > c[2] * 1.05 and c[0] > .05 else None
+
+
+def teint_mh(nom, peau):
+    """Multiplicateur de M_Passant qui ramène la peau du corps `peau` à celle du visage MetaHuman `nom` (le matériau désature de 22 % : compensé d'avance)."""
+    vise = np.array(tetes_mh.peau_mh(nom))
+    vise = vise + (vise - vise @ (.2126, .7152, .0722)) * (.22 / .78)
+    return tuple(round(float(np.clip(a / max(b, .01), .03, 2.5)), 3) for a, b in zip(vise, peau))
+
+
 def tete_mh(who, mesh, folder):
     """Vrai si ce personnage peut recevoir une tête MetaHuman : export présent, et cou dégagé (un voile ou un foulard garde la tête d'origine)."""
     if not tetes_mh.disponible():
@@ -483,9 +532,8 @@ def build_variant(who, key, mode="export", outdir=None):
                 tete.add([v.index for v in o.data.vertices if sum(g.weight for g in v.groups if g.group in cou) < .1], 1., "REPLACE")
         bpy.context.view_layer.update()
         fiche["matieres"] = {m.name: tetes_mh.fiche_matiere(m) for o in neufs for m in o.data.materials}
-        vise = np.array(tetes_mh.peau_mh(fiche["nom"]))
-        vise = vise + (vise - vise @ (.2126, .7152, .0722)) * (.22 / .78)              # M_Passant désature la peau de 22 % : compensé d'avance
-        tone = tuple(round(float(np.clip(a / max(b, .01), .1, 2.5)), 3) for a, b in zip(vise, peau))
+        nue = peau_mains(mesh, folder)                                     # le choix du visage garde l'ancienne mesure (même fiche, mêmes gens)
+        tone = teint_mh(fiche["nom"], peau if nue is None else nue)
     accs = dress(base, acc_tete if fiche else tuple(a for a in acc if a != "sac"), arm, fine, Vector((0, 0, 0)), [Vector((0, 0, .8))] * 2)
     if fiche:
         accs += dos

@@ -6,11 +6,14 @@
 //  - cadence selon la distance et le champ de la caméra ; le temps écoulé est cumulé, donc positions, arrêts et vitesses sont les mêmes à la fin ;
 //  - capsules, caisses et boîtes n'ont de collision que près de Camille ; « voiture devant » : test de rectangles au lieu des recouvrements physiques ;
 //  - maillages animés : pas de Tick plus espacé au loin.
+// Pigeons : TickPigeons est l'ancienne conduite (vc.oiseaux 0) ; la nouvelle, avec les groupes en vol, est dans VCOiseaux.cpp.
 // vc.natif 0 rend la main aux Blueprints (comparaison). Si un graphe de Tick change dans foule.py ou oiseaux.py, changer aussi ce fichier.
 #include "VCFouleSousSysteme.h"
+#include "VCOiseaux.h"
 
 #include "Animation/AnimationAsset.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -21,12 +24,23 @@
 #include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
 #include "UObject/UnrealType.h"
 
 static TAutoConsoleVariable<int32> CVarNatif(TEXT("vc.natif"), 1, TEXT("P2 : 1 passants, voitures, pigeons et lampes conduits en C++ ; 0 par le Tick de leurs Blueprints (comparaison)."));
 static TAutoConsoleVariable<int32> CVarCadence(TEXT("vc.natif.cadence"), 1, TEXT("P2 : 1 cadence réduite au loin et hors champ ; 0 tout à chaque image."));
+
+static TAutoConsoleVariable<int32> CVarOiseauxJournal(TEXT("vc.oiseaux.journal"), 0, TEXT("Oiseaux : 1 = bilan dans le journal toutes les 5 s."));
+static FAutoConsoleCommandWithWorld CmdOiseauxBilan(TEXT("vc.oiseaux.bilan"), TEXT("Oiseaux : écrit le bilan dans Saved/oiseaux_bilan.json et dans le journal."),
+	FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* W)
+	{
+		const FString B = UVCFouleSousSysteme::EtatOiseaux(W);
+		FFileHelper::SaveStringToFile(B, *FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("oiseaux_bilan.json")));
+		UE_LOG(LogTemp, Display, TEXT("oiseaux : %s"), *B);
+	}));
 
 namespace
 {
@@ -246,7 +260,17 @@ FVector2D UVCFouleSousSysteme::PoseMembre(const FGroupe& G, FMembre& M, double D
 	const FVector P = G.Chemin->GetLocationAtDistanceAlongSpline(S, ESplineCoordinateSpace::World);
 	const FVector Dir = G.Chemin->GetDirectionAtDistanceAlongSpline(S, ESplineCoordinateSpace::World);
 	const FVector2D F2 = P2(Dir).GetSafeNormal();
-	const FVector Pw = P + FVector(-F2.Y, F2.X, 0.0) * (M.Cote + Ecart);
+	FVector Pw = P + FVector(-F2.Y, F2.X, 0.0) * (M.Cote + Ecart);
+	// les trajets donnent la hauteur du trottoir partout : près de Camille, le corps descend sur la chaussée là où il la traverse
+	if (bPion && FVector::DistSquared2D(Pw, Pion) < FMath::Square(3000.0))
+	{
+		double Z = Pw.Z;
+		FHitResult H;
+		FCollisionQueryParams Q(TEXT("VCSol"), false, M.Acteur.Get());
+		if (GetWorld()->LineTraceSingleByObjectType(H, Pw + FVector(0, 0, 40), Pw - FVector(0, 0, 40), FCollisionObjectQueryParams(ECC_WorldStatic), Q) && H.ImpactNormal.Z > 0.7
+			&& FMath::Abs(H.ImpactPoint.Z - Pw.Z) < 19.0) Z = H.ImpactPoint.Z;
+		Pw.Z = FMath::FInterpConstantTo(M.Corps->GetComponentLocation().Z, Z, Dt, 120.0);
+	}
 	const FRotator Ici = M.Corps->GetComponentRotation();
 	const FRotator R = M.bTourne ? Ici : FMath::RInterpTo(Ici, FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(F2.Y, F2.X)), 0.0), (float)Dt, 8.f);
 	if (!M.Corps->GetComponentLocation().Equals(Pw, 0.02) || !Ici.Equals(R, 0.02)) M.Corps->SetWorldLocationAndRotation(Pw, R, false, nullptr, ETeleportType::TeleportPhysics);
@@ -323,6 +347,11 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 	}
 	Pigeons.RemoveAllSwap([](const FPigeon& P) { return !P.Acteur.IsValid(); });
 	Lampes.RemoveAllSwap([](const FLampe& P) { return !P.Lumiere.IsValid(); });
+	if (!Oiseaux.IsValid()) Oiseaux = MakeShared<FVCOiseaux>();
+	const bool bGuide = bNatif && ClassePigeon && Oiseaux->Actif();
+	if (bOiseauxPrec && !bGuide) Oiseaux->Rend(W);
+	bOiseauxPrec = bGuide;
+	if (bGuide) { Pigeons.Reset(); Oiseaux->Recense(W); }
 	if (ClassePigeon)
 	{
 		TSet<const AActor*> Connus;
@@ -340,7 +369,7 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 			if (!IsValid(A)) continue;
 			if (!bNatif) { Rend(A); continue; }
 			Retire(A);
-			if (Connus.Contains(A)) continue;
+			if (Connus.Contains(A) || (bGuide && Oiseaux->Connait(A))) continue;
 			FPigeon P;
 			P.Acteur = A;
 			P.Etat = Reel(TEXT("Etat"), A); P.T0 = Reel(TEXT("T0"), A); P.Cap = Reel(TEXT("Cap"), A); P.Phase = Reel(TEXT("Phase"), A); P.Periode = FMath::Max(0.1, Reel(TEXT("Periode"), A));
@@ -350,7 +379,8 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 				if (C && C->GetFName() == TEXT("Sol")) P.Sol = Cast<USceneComponent>(C);
 				if (C && C->GetFName() == TEXT("Vol")) P.Vol = Cast<USceneComponent>(C);
 			}
-			Pigeons.Add(P);
+			if (bGuide) Oiseaux->Adopte(A, P.Sol, P.Vol, P.Home);
+			else Pigeons.Add(P);
 		}
 		if (!bNatif) Pigeons.Reset();
 	}
@@ -380,8 +410,40 @@ void UVCFouleSousSysteme::RecensePigeons(bool bNatif)
 	}
 }
 
+FString UVCFouleSousSysteme::EtatOiseaux(const UObject* Contexte)
+{
+	const UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	const UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr;
+	return S && S->Oiseaux.IsValid() ? S->Oiseaux->Bilan() : FString(TEXT("{}"));
+}
+
+void UVCFouleSousSysteme::TickOiseaux(double Dt, const TArray<FEntite>* Ent)
+{
+	if (!Oiseaux.IsValid() || !ClassePigeon) return;
+	if (Oiseaux->Actif() != bOiseauxPrec) RecensePigeons(true);       // vc.oiseaux vient de changer
+	if (!bOiseauxPrec) return;
+	TArray<FVCOiseauxAgent> Gens;
+	if (Ent)
+	{
+		const FVector2D O = P2(Oeil);
+		for (const FEntite& E : *Ent)
+		{
+			if (FMath::Abs(E.Pos.X - O.X) > 5600.0 || FMath::Abs(E.Pos.Y - O.Y) > 5600.0) continue;
+			Gens.Add({ E.Pos, E.Vit, E.Rayon, E.Genre == 1 ? 250.0 : 185.0, E.Genre == 2, E.Genre == 1 });
+		}
+	}
+	if (bPion && !Gens.ContainsByPredicate([](const FVCOiseauxAgent& G) { return G.bCamille; })) Gens.Add({ P2(Pion), FVector2D::ZeroVector, 35.0, 185.0, true, false });
+	Oiseaux->Tick(GetWorld(), Dt, Oeil, Regarde, CosChamp, Gens, PEtatPigeon);
+	if (CVarOiseauxJournal.GetValueOnGameThread() && GetWorld()->GetTimeSeconds() >= ProchainJournalOiseaux)
+	{
+		ProchainJournalOiseaux = GetWorld()->GetTimeSeconds() + 5.0;
+		UE_LOG(LogTemp, Display, TEXT("oiseaux : %s"), *Oiseaux->Bilan());
+	}
+}
+
 void UVCFouleSousSysteme::TickPigeons()
 {
+	if (bOiseauxPrec) return;
 	const double T = GetWorld()->GetTimeSeconds();
 	for (int32 i = 0; i < Pigeons.Num(); ++i)
 	{
@@ -455,6 +517,18 @@ void UVCFouleSousSysteme::TickFigurants()
 	const int32 N = 6;
 	for (int32 i = (int32)(Image % N); i < MeshFigurants.Num(); i += N)
 	{
-		if (USkeletalMeshComponent* M = MeshFigurants[i].Get()) Intervalle(M, PasAnimation(P2(M->GetComponentLocation())));
+		USkeletalMeshComponent* M = MeshFigurants[i].Get();
+		if (!M) continue;
+		Intervalle(M, PasAnimation(P2(M->GetComponentLocation())));
+		// figurant debout posé à hauteur de trottoir sur la chaussée (rue fermée) : on le descend, une fois le sol chargé près de Camille
+		AActor* A = M->GetOwner();
+		const UCapsuleComponent* C = A ? A->FindComponentByClass<UCapsuleComponent>() : nullptr;
+		if (!bPion || !A || (C && C->GetCollisionEnabled() == ECollisionEnabled::NoCollision)) continue;          // assis : sur leur siège
+		const FVector P = A->GetActorLocation();
+		if (FVector::DistSquared2D(P, Pion) > FMath::Square(3000.0)) continue;
+		FHitResult H;
+		FCollisionQueryParams Q(TEXT("VCSol"), false, A);
+		if (GetWorld()->LineTraceSingleByObjectType(H, P + FVector(0, 0, 40), P - FVector(0, 0, 40), FCollisionObjectQueryParams(ECC_WorldStatic), Q) && H.ImpactNormal.Z > 0.7
+			&& P.Z - H.ImpactPoint.Z > 9.0 && P.Z - H.ImpactPoint.Z < 19.0) A->SetActorLocation(FVector(P.X, P.Y, H.ImpactPoint.Z), false, nullptr, ETeleportType::TeleportPhysics);
 	}
 }

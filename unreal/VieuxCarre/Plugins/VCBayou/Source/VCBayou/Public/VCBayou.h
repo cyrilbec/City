@@ -1,0 +1,172 @@
+// Vie du niveau L_Bayou (docs/BAYOU.md) : pose les plantes, les bêtes et les lampes d'après Data/bayou, fait avancer l'heure, conduit la barque.
+// Repère du plan : mètres, x vers l'est, y vers le nord, eau à z = 0. Unreal : cm, y retourné, lacet opposé.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "VCBayou.generated.h"
+
+class ACharacter;
+class APlayerController;
+class APostProcessVolume;
+class UAudioComponent;
+class UCapsuleComponent;
+class UDirectionalLightComponent;
+class UExponentialHeightFogComponent;
+class UInstancedStaticMeshComponent;
+class ULocalFogVolumeComponent;
+class UMaterialParameterCollection;
+class UPointLightComponent;
+class USkyAtmosphereComponent;
+class USkyLightComponent;
+class UStaticMeshComponent;
+
+UCLASS(NotPlaceable, Transient)
+class VCBAYOU_API AVCBayouPorteur : public AActor
+{
+	GENERATED_BODY()
+public:
+	AVCBayouPorteur();
+};
+
+struct FVCBete
+{
+	int32 Esp = 0, Ind = 0, Groupe = 0;
+	uint8 Conduite = 0;
+	uint8 Etat = 0;              // 0 tranquille, 1 fuit, 2 absent
+	FVector P0, P;               // plan, mètres
+	float Cap0 = 0.f, Cap = 0.f, Taille = 1.f, Phase = 0.f, T = 0.f, Vz = 0.f, Tangage = 0.f, Roulis = 0.f;
+};
+
+UCLASS()
+class VCBAYOU_API UVCBayouSousSysteme : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+	virtual void OnWorldBeginPlay(UWorld& W) override;
+	virtual void Deinitialize() override;
+	virtual void Tick(float Dt) override;
+	virtual TStatId GetStatId() const override;
+
+	void ReglerHeure(float A) { Heure = HeureVisee = FMath::Fmod(A + 24.f, 24.f); }
+	float LireHeure() const { return Heure; }
+	/** Texte au bas de l'écran (F, commandes de la barque). */
+	FString Invite() const;
+	FString Titre, SousTitre;
+	float TitreAlpha() const;
+
+private:
+	// données
+	bool LireGrille();
+	bool LirePlan();
+	void Semer();
+	float Sol(double X, double Y) const;         // hauteur du sol, m
+	bool Tronc(double X, double Y) const;
+	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
+	static FVector Plan(const FVector& U) { return FVector(U.X / 100.0, -U.Y / 100.0, U.Z / 100.0); }
+	UStaticMeshComponent* Piece(const TCHAR* Nom, USceneComponent* Parent);
+	UInstancedStaticMeshComponent* Copies(const FString& Nom, float Loin, bool bOmbre, bool bRayons);
+
+	void TickHeure(float Dt);
+	void TickBarque(float Dt);
+	void TickMarche(float Dt);
+	void TickBetes(float Dt);
+	void TickInsectes(float Dt);
+	void TickHerbe();
+	void TickVieChoses(float Dt);      // fumée des cheminées, cloche de la chapelle
+	void TickLieux(float Dt);
+	void TickSons(float Dt);
+	void TickEssai(float Dt);
+	void Embarquer();
+	bool Debarquer();
+	bool Libre(double X, double Y, float Lacet) const;
+	void Dire(const FString& T, const FString& S = FString());
+	friend class UVCFuneraillesSousSysteme;          // son titre à l'écran
+
+	TArray<int16> Haut;
+	TArray<uint8> Obst;
+	int32 NX = 0, NY = 0;
+	float Pas = 0.5f;
+
+	UPROPERTY(Transient) TObjectPtr<AVCBayouPorteur> Porteur;
+	UPROPERTY(Transient) TMap<FString, TObjectPtr<UInstancedStaticMeshComponent>> Ism;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> MpcBayou;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> MpcVille;
+	UPROPERTY(Transient) TObjectPtr<APostProcessVolume> Etalon;
+	UPROPERTY(Transient) TArray<TObjectPtr<UCapsuleComponent>> Troncs;
+	UPROPERTY(Transient) TMap<FString, TObjectPtr<UAudioComponent>> Boucles;
+	UPROPERTY(Transient) TObjectPtr<AVCBayouPorteur> Barque;
+	UPROPERTY(Transient) TObjectPtr<UPointLightComponent> Fanal;
+	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lampes;
+	UPROPERTY(Transient) TArray<TObjectPtr<ULocalFogVolumeComponent>> Nappes;
+	TArray<float> LampesW;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Fumee;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Cloche;
+	TArray<FVector> Cheminees;
+	FVector PivotCloche = FVector::ZeroVector;
+	float BattantAvant = 0.f, Branle = 0.f;
+	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> PorteeCloche;
+	TWeakObjectPtr<UDirectionalLightComponent> Soleil;
+	TWeakObjectPtr<USkyLightComponent> Ciel;
+	TWeakObjectPtr<USkyAtmosphereComponent> Voute;
+	TWeakObjectPtr<UExponentialHeightFogComponent> Brume;
+	TWeakObjectPtr<UStaticMeshComponent> Etoiles;
+
+	struct FPied { FVector2f P; float R; };
+	TMap<int32, TArray<FPied>> Touffes;       // plantes à hauteur de buste, par case de 2 m
+	float Fourre(const FVector& P, const FVector& Avant) const;
+	TArray<FVector3f> Cimes;                   // grands chênes et bosquets : x, y, rayon (m)
+	float Couvert = 0.f;                       // ombre des arbres au-dessus de la caméra, 0..1, lissée
+	TMultiMap<int32, FPied> Pieds;               // troncs par case de 10 m
+	void PoserPieds(const FString& Nom, float X, float Y, float Cap, float Echelle);
+	float ProchainPied = 0.f;
+
+	// heure
+	float Heure = 7.4f, HeureVisee = 7.4f, NuitEcrite = -1.f;
+	bool bHeureLibre = true;
+
+	// barque
+	FVector2D BP = FVector2D::ZeroVector;
+	float BLacet = 0.f, BV = 0.f, BW = 0.f, BRoulis = 0.f, BTang = 0.f, BLateral = 0.f;
+	bool bABord = false, bPresBarque = false;
+	float Refus = 0.f, TBord = 0.f;
+
+	// marche
+	FVector DernierBon = FVector::ZeroVector;
+	float Remous = 0.f;
+
+	TArray<FString> Especes;
+	TArray<FVCBete> Betes;
+	struct FInsecte { FVector P, V, Cible; float Phase, T; int32 Genre, Ind; };
+	TArray<FInsecte> Insectes;
+	FVector2D HerbeA = FVector2D(-1e6, -1e6);
+
+	struct FLieuB { FString Nom, Texte; FVector2D P; float Cap; bool bVu = false; };
+	TArray<FLieuB> Lieux;
+	int32 Dernier = INDEX_NONE, Trouves = 0;
+	float TTitre = 1e3f;
+	TSharedPtr<class SWidget> Ecran;
+	TWeakObjectPtr<APlayerController> PC;
+	TWeakObjectPtr<ACharacter> Perso;
+	float ProchainCri = 4.f, ProchaineRame = 2.f, Foulee = 0.f;
+	FVector DernierPas = FVector::ZeroVector;
+	void TickPas(float Dt);             // pas sur l'herbe ou sur le bois, rame quand la barque glisse
+	double Horloge = 0.0;
+	FVector Trace = FVector(0, 0, -1e5);
+	FVector SommeMs = FVector::ZeroVector;
+
+	// essai automatique (-VCBayouEssai=<dossier>)
+	struct FVue { float Cote = 0.f, Elan = 0.f, Pas = 0.2f; int32 Images = 1; FString Nom, Action; FVector P; float Cap = 0.f, Tangage = 0.f, Heure = 9.f, Champ = 80.f, Duree = 3.f; };
+	TArray<FVue> Vues;
+	bool bSauteVue = false;
+	int32 NbPris = 0;
+	FString Dossier;
+	int32 IVue = -1;
+	float TVue = 0.f, SommeDt = 0.f, SommeGpu = 0.f;
+	int32 NbDt = 0;
+	bool bPris = false;
+	FString Mesures;
+	TWeakObjectPtr<AActor> Camera;
+};

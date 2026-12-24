@@ -6,7 +6,7 @@ sur les marches du portail, et mesures de ses pieds (glissement, écart au sol p
         -nosplash -NoLoadingScreen "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_heros.py"
 
 Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures) : `heros_<nom><ETIQ>.png`, `heros_mesures<ETIQ>.json` (composants trouvés, glissement, écarts), `heros_trace<ETIQ>.json`.
-Variables : VC_PREMIER (s d'attente des shaders, 60), VC_ETIQ, VC_NUIT=1 (touche N après le chargement : tout le parcours de nuit), VC_SEGMENTS (liste), VC_SORTIE.
+Variables : VC_PERSO (0 Camille, 1 Rémy), VC_PREMIER (s d'attente des shaders, 60), VC_ETIQ, VC_NUIT=1 (touche N après le chargement : tout le parcours de nuit), VC_SEGMENTS (liste), VC_SORTIE.
 Les paires « a » / « b » d'un même nom sont prises à 0,15 s d'écart pour voir bouger cheveux et tissu (arrêt brusque, demi-tour, course).
 """
 import ctypes
@@ -95,6 +95,14 @@ elif ENV.get("VC_SEGMENTS"):
     veut = ENV["VC_SEGMENTS"].split(",")
     SEGMENTS = [s for s in SEGMENTS if s[0] in veut or s[0] == "repos"]
 
+SEGMENTS_SAUT = ("saut", 3.5, AVANT, {}, [(1.15, "saut_a", "cote"), (1.35, "saut_b", "cote"), (1.6, "saut_c", "cote"), (2.0, "saut_d", "cote")], LIBRE)
+if "saut" in (ENV.get("VC_SEGMENTS") or ""):
+    SEGMENTS = SEGMENTS + [SEGMENTS_SAUT]
+if ENV.get("VC_REPOS_LIBRE"):                  # repos sur l'allée dégagée (sol plat sans haie)
+    SEGMENTS = [s[:5] + (LIBRE,) if s[0] == "repos" else s for s in SEGMENTS]
+if ENV.get("VC_SANS_TP"):                     # autre carte (bayou) : on reste au départ du niveau
+    SEGMENTS = [s[:5] + (None,) for s in SEGMENTS]
+
 etat = {"phase": "debut", "t": time.time(), "n": 0, "trace": [], "seg": 0, "t_seg": None, "caps": [], "demandees": set(), "cam": None, "info": {}}
 
 
@@ -143,6 +151,9 @@ def camille(p):
     a = cac.get_editor_property("child_actor")
     if a is None:
         return None
+    if etat["info"].get("acteur") != a.get_name():                 # le personnage a changé (vc.personnage)
+        etat["info"].pop("body", None)
+        etat["info"]["acteur"] = a.get_name()
     if "body" not in etat["info"]:
         smc = {str(c.get_name()): c for c in a.get_components_by_class(unreal.SkeletalMeshComponent)}
         etat["info"]["body"] = smc.get("Body")
@@ -247,6 +258,9 @@ def enregistre(nom_seg):
 
 
 def tick(dt):
+    if monde() and not etat["info"].get("perso_regle"):          # VC_PERSO=1 : le héros masculin (réglage « Personnage »)
+        etat["info"]["perso_regle"] = True
+        unreal.SystemLibrary.execute_console_command(monde(), "vc.personnage " + (ENV.get("VC_PERSO") or "0"))
     try:
         tick_interne(dt)
     except Exception:
@@ -310,6 +324,9 @@ def tick_interne(dt):
         if e["t_seg"] is None:
             e["t_seg"] = tj
         t = tj - e["t_seg"]
+        if nom == "saut" and t >= 1.0 and not e.get("a_saute"):
+            e["a_saute"] = True
+            p.jump()
         if direction:
             p.add_movement_input(unreal.Vector(*direction), 1.0, False)
         enregistre(nom)

@@ -36,6 +36,11 @@ AVCAmbianceActeur::AVCAmbianceActeur()
 	RootComponent = Racine;
 }
 
+bool UVCAmbianceSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
+{
+	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict"));          // le bayou a sa propre vie (VCBayou)
+}
+
 bool UVCAmbianceSousSysteme::DoesSupportWorldType(const EWorldType::Type WorldType) const
 {
 	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE;

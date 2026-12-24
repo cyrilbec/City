@@ -1,0 +1,3021 @@
+{
+ "_note": "Écrit par tools/ecrit_recit.py : ne pas corriger à la main.",
+ "noms": {
+  "camille": "Camille",
+  "lucien": "Lucien",
+  "celestine": "Célestine",
+  "honore": "Honoré",
+  "wendell": "Wendell",
+  "odile": "Odile",
+  "jo": "Jo",
+  "elias": "Elias",
+  "nora": "Nora",
+  "passant": "",
+  "musicien": "Le musicien",
+  "police": "La police"
+ },
+ "nom_h": "Rémy",
+ "rue": [
+  {
+   "personnage": "Police",
+   "conv": [
+    "rue_police"
+   ]
+  },
+  {
+   "objet": [
+    "saxophone",
+    "trompette",
+    "trombone",
+    "soubassophone",
+    "grosse_caisse",
+    "caisse_claire",
+    "banjo",
+    "guitare",
+    "violon",
+    "accordeon",
+    "clarinette",
+    "washboard",
+    "contrebasse"
+   ],
+   "conv": [
+    "rue_musicien"
+   ]
+  },
+  {
+   "conv": [
+    "rue_1",
+    "rue_2",
+    "rue_3"
+   ],
+   "revu": [
+    "rue_revu"
+   ]
+  }
+ ],
+ "conversations": {
+  "lucien": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "lucien_debut_1",
+       "qui": "lucien",
+       "texte": "Praline t'a reconnue avant moi. Huit ans, et elle remue encore l'oreille gauche.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "ému, le cache sous la blague"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Elle a grossi.",
+       "vers": "grossi"
+      },
+      {
+       "texte": "Tu savais que je venais ?",
+       "vers": "savais"
+      },
+      {
+       "texte": "Ne dis pas que je suis là.",
+       "vers": "secret"
+      }
+     ]
+    },
+    "grossi": {
+     "lignes": [
+      {
+       "id": "lucien_grossi_1",
+       "qui": "camille",
+       "texte": "Elle a grossi.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "tendre"
+      },
+      {
+       "id": "lucien_grossi_2",
+       "qui": "lucien",
+       "texte": "Elle n'a pas grossi. Elle a pris de l'importance.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": "rire de gorge"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Et toi, Lucien ?",
+       "vers": "toi"
+      },
+      {
+       "texte": "Comment va-t-il ?",
+       "vers": "honore"
+      }
+     ]
+    },
+    "toi": {
+     "lignes": [
+      {
+       "id": "lucien_toi_1",
+       "qui": "camille",
+       "texte": "Et toi, Lucien ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "douce"
+      },
+      {
+       "id": "lucien_toi_2",
+       "qui": "lucien",
+       "texte": "Moi, je conduis. Tant qu'il reste des rues où j'ai le droit de tourner.",
+       "emotion": "neutre",
+       "geste": "hausse_les_epaules",
+       "jeu": "léger, puis moins"
+      }
+     ],
+     "vers": "honore"
+    },
+    "savais": {
+     "lignes": [
+      {
+       "id": "lucien_savais_1",
+       "qui": "camille",
+       "texte": "Tu savais que je venais ?",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": "aux aguets"
+      },
+      {
+       "id": "lucien_savais_2",
+       "qui": "lucien",
+       "texte": "Célestine a acheté de quoi nourrir douze personnes. On est six.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "malin"
+      }
+     ],
+     "vers": "honore"
+    },
+    "secret": {
+     "lignes": [
+      {
+       "id": "lucien_secret_1",
+       "qui": "camille",
+       "texte": "Ne dis pas que je suis là. Pas encore.",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "à voix basse"
+      },
+      {
+       "id": "lucien_secret_2",
+       "qui": "lucien",
+       "texte": "À qui je le dirais ? Je ne parle qu'à Praline. Et Praline, on la paie pour se taire.",
+       "emotion": "amuse",
+       "geste": "detourne_le_regard",
+       "jeu": "trop vite"
+      }
+     ],
+     "vers": "honore",
+     "retenir": [
+      "lucien_louche"
+     ]
+    },
+    "honore": {
+     "lignes": [
+      {
+       "id": "lucien_honore_1",
+       "qui": "camille",
+       "texte": "Comment va-t-il ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "la vraie question"
+      },
+      {
+       "id": "lucien_honore_2",
+       "qui": "lucien",
+       "texte": "Hier, il m'a demandé des nouvelles de mon frère. Mon frère est mort en 94. Je lui ai dit qu'il allait bien.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "simple"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Tu as bien fait.",
+       "vers": "bien"
+      },
+      {
+       "texte": "Il faut lui dire la vérité.",
+       "vers": "verite"
+      },
+      {
+       "texte": "(Se taire)",
+       "vers": "elias"
+      }
+     ]
+    },
+    "bien": {
+     "lignes": [
+      {
+       "id": "lucien_bien_1",
+       "qui": "camille",
+       "texte": "Tu as bien fait.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "doucement"
+      },
+      {
+       "id": "lucien_bien_2",
+       "qui": "lucien",
+       "texte": "J'ai fait le plus facile. Des fois, c'est la même chose.",
+       "emotion": "neutre",
+       "geste": "hoche_la_tete",
+       "jeu": "pas dupe"
+      }
+     ],
+     "vers": "elias",
+     "retenir": [
+      "mensonge_doux"
+     ]
+    },
+    "verite": {
+     "lignes": [
+      {
+       "id": "lucien_verite_1",
+       "qui": "camille",
+       "texte": "Il faut lui dire la vérité.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "ferme"
+      },
+      {
+       "id": "lucien_verite_2",
+       "qui": "lucien",
+       "texte": "Tous les matins ? Il l'enterrerait tous les matins.",
+       "emotion": "triste",
+       "geste": "secoue_la_tete",
+       "jeu": "sans reproche"
+      }
+     ],
+     "vers": "elias",
+     "retenir": [
+      "verite_dure"
+     ]
+    },
+    "elias": {
+     "lignes": [
+      {
+       "id": "lucien_elias_1",
+       "qui": "lucien",
+       "texte": "Et puis… Elias est rentré. En mars. Il a maigri. Il répare le toit.",
+       "emotion": "inquiet",
+       "geste": "detourne_le_regard",
+       "jeu": "avec prudence, il l'observe"
+      },
+      {
+       "id": "lucien_elias_2",
+       "qui": "camille",
+       "texte": "Il a demandé après moi ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "trop neutre"
+      },
+      {
+       "id": "lucien_elias_3",
+       "qui": "lucien",
+       "texte": "Le premier jour. Pas après.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "un temps"
+      }
+     ]
+    }
+   }
+  },
+  "celestine": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "celestine_debut_1",
+       "qui": "celestine",
+       "texte": "Tu as mis quatre jours à répondre à ma lettre. Tu as mis huit ans à écrire la tienne.",
+       "emotion": "bougon",
+       "geste": "croise_les_bras",
+       "jeu": "sévère, les yeux brillants"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je suis là.",
+       "vers": "la"
+      },
+      {
+       "texte": "Je ne savais pas quoi écrire.",
+       "vers": "ecrire"
+      },
+      {
+       "texte": "(La serrer dans ses bras)",
+       "vers": "bras"
+      }
+     ]
+    },
+    "la": {
+     "lignes": [
+      {
+       "id": "celestine_la_1",
+       "qui": "camille",
+       "texte": "Je suis là, Célestine.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "simple"
+      },
+      {
+       "id": "celestine_la_2",
+       "qui": "celestine",
+       "texte": "Oui. C'est bien ce qui me fait peur.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "à mi-voix"
+      }
+     ],
+     "vers": "papa"
+    },
+    "ecrire": {
+     "lignes": [
+      {
+       "id": "celestine_ecrire_1",
+       "qui": "camille",
+       "texte": "Je ne savais pas quoi écrire.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "honnête"
+      },
+      {
+       "id": "celestine_ecrire_2",
+       "qui": "celestine",
+       "texte": "« Je suis vivante. » Trois mots. Même Wendell y serait arrivé.",
+       "emotion": "bougon",
+       "geste": "secoue_la_tete",
+       "jeu": "blessée",
+       "texte_h": "« Je suis vivant. » Trois mots. Même Wendell y serait arrivé."
+      }
+     ],
+     "vers": "papa"
+    },
+    "bras": {
+     "lignes": [
+      {
+       "id": "celestine_bras_1",
+       "qui": "celestine",
+       "texte": "Ne me décoiffe pas. Voilà. Encore un peu.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "cède d'un coup"
+      }
+     ],
+     "vers": "papa",
+     "retenir": [
+      "celestine_tendre"
+     ]
+    },
+    "papa": {
+     "lignes": [
+      {
+       "id": "celestine_papa_1",
+       "qui": "celestine",
+       "texte": "Écoute-moi avant d'entrer. S'il t'appelle Rosalie, tu réponds. C'était sa mère.",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "grave"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Et s'il me reconnaît ?",
+       "vers": "reconnait"
+      },
+      {
+       "texte": "Depuis quand ?",
+       "vers": "quand"
+      },
+      {
+       "texte": "Les autres savent ?",
+       "vers": "autres"
+      }
+     ]
+    },
+    "reconnait": {
+     "lignes": [
+      {
+       "id": "celestine_reconnait_1",
+       "qui": "camille",
+       "texte": "Et s'il me reconnaît ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "petite voix"
+      },
+      {
+       "id": "celestine_reconnait_2",
+       "qui": "celestine",
+       "texte": "Alors profites-en vite, et ne pleure pas devant lui. Il croit toujours que c'est sa faute.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "pratique, pour ne pas craquer"
+      }
+     ],
+     "vers": "fin"
+    },
+    "quand": {
+     "lignes": [
+      {
+       "id": "celestine_quand_1",
+       "qui": "camille",
+       "texte": "Depuis quand ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "neutre"
+      },
+      {
+       "id": "celestine_quand_2",
+       "qui": "celestine",
+       "texte": "Deux ans que je m'en rends compte. Trois ans qu'il le cache. C'est un voleur, il cache bien.",
+       "emotion": "triste",
+       "geste": "soupire",
+       "jeu": "presque fière"
+      }
+     ],
+     "vers": "fin"
+    },
+    "autres": {
+     "lignes": [
+      {
+       "id": "celestine_autres_1",
+       "qui": "camille",
+       "texte": "Les autres savent ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "basse"
+      },
+      {
+       "id": "celestine_autres_2",
+       "qui": "celestine",
+       "texte": "Tout le monde sait. Personne ne le dit. C'est une famille.",
+       "emotion": "neutre",
+       "geste": "hausse_les_epaules",
+       "jeu": "sèche"
+      }
+     ],
+     "vers": "fin"
+    },
+    "fin": {
+     "lignes": [
+      {
+       "id": "celestine_fin_1",
+       "qui": "celestine",
+       "texte": "Et mange. Quoi qu'il se dise à cette table, mange.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "ordre d'amour"
+      }
+     ]
+    }
+   }
+  },
+  "repas": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "repas_debut_1",
+       "qui": "honore",
+       "texte": "Qui a mis une assiette de plus ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "patriarche, amusé"
+      },
+      {
+       "id": "repas_debut_2",
+       "qui": "wendell",
+       "texte": "Regarde qui la tient, Papa.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "retient son souffle"
+      },
+      {
+       "id": "repas_debut_3",
+       "qui": "honore",
+       "texte": "…Camille. Ma petite. Tu es en retard pour le dîner.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "un éblouissement ; il la reconnaît",
+       "texte_h": "…Rémy. Mon grand. Tu es en retard pour le dîner."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "De huit ans. Pardon, Papa.",
+       "vers": "pardon"
+      },
+      {
+       "texte": "Il reste du gombo ?",
+       "vers": "gombo"
+      },
+      {
+       "texte": "(Embrasser son front)",
+       "vers": "front"
+      }
+     ]
+    },
+    "pardon": {
+     "lignes": [
+      {
+       "id": "repas_pardon_1",
+       "qui": "camille",
+       "texte": "De huit ans. Pardon, Papa.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "gorge serrée"
+      },
+      {
+       "id": "repas_pardon_2",
+       "qui": "honore",
+       "texte": "On ne s'excuse pas à table. On passe le pain.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "royal"
+      }
+     ],
+     "vers": "odile",
+     "retenir": [
+      "pardon_demande"
+     ]
+    },
+    "gombo": {
+     "lignes": [
+      {
+       "id": "repas_gombo_1",
+       "qui": "camille",
+       "texte": "Il reste du gombo ?",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "s'accroche à la blague"
+      },
+      {
+       "id": "repas_gombo_2",
+       "qui": "honore",
+       "texte": "Pour qui sait voler la louche à Célestine, toujours.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": "complice"
+      }
+     ],
+     "vers": "odile"
+    },
+    "front": {
+     "lignes": [
+      {
+       "id": "repas_front_1",
+       "qui": "honore",
+       "texte": "Tu sens le train. Et la peur. Assieds-toi, ici on n'a peur que des factures.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "tout bas, lucide"
+      }
+     ],
+     "vers": "odile",
+     "retenir": [
+      "honore_tendre"
+     ]
+    },
+    "odile": {
+     "lignes": [
+      {
+       "id": "repas_odile_1",
+       "qui": "odile",
+       "texte": "Avant que tout le monde pleure dans la soupe : pourquoi maintenant, Camille ?",
+       "emotion": "mefiant",
+       "geste": "croise_les_bras",
+       "jeu": "calme, tranchante",
+       "texte_h": "Avant que tout le monde pleure dans la soupe : pourquoi maintenant, Rémy ?"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Célestine m'a écrit.",
+       "vers": "lettre"
+      },
+      {
+       "texte": "Vous me manquiez.",
+       "vers": "manque"
+      },
+      {
+       "texte": "Demande ce que tu veux vraiment savoir.",
+       "vers": "franche"
+      }
+     ]
+    },
+    "lettre": {
+     "lignes": [
+      {
+       "id": "repas_lettre_1",
+       "qui": "camille",
+       "texte": "Célestine m'a écrit.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "simple"
+      },
+      {
+       "id": "repas_lettre_2",
+       "qui": "odile",
+       "texte": "À moi, elle n'a pas dit qu'elle l'avait fait. Intéressant.",
+       "emotion": "mefiant",
+       "geste": "reflechit",
+       "jeu": "note l'information"
+      }
+     ],
+     "vers": "maison"
+    },
+    "manque": {
+     "lignes": [
+      {
+       "id": "repas_manque_1",
+       "qui": "camille",
+       "texte": "Vous me manquiez.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "nue"
+      },
+      {
+       "id": "repas_manque_2",
+       "qui": "odile",
+       "texte": "Nous aussi. Certains en ont même gardé ta chaise. D'autres auraient préféré la vendre.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "honnête"
+      }
+     ],
+     "vers": "maison"
+    },
+    "franche": {
+     "lignes": [
+      {
+       "id": "repas_franche_1",
+       "qui": "camille",
+       "texte": "Demande ce que tu veux vraiment savoir.",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": "tient le regard"
+      },
+      {
+       "id": "repas_franche_2",
+       "qui": "odile",
+       "texte": "Où étais-tu, le matin où ils ont pris Elias ?",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": "posé comme un couteau"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Dans un car. J'ai eu peur.",
+       "vers": "peur"
+      },
+      {
+       "texte": "Demande à Elias.",
+       "vers": "elias"
+      },
+      {
+       "texte": "(Se taire)",
+       "vers": "silence"
+      }
+     ],
+     "retenir": [
+      "odile_soupconne"
+     ]
+    },
+    "peur": {
+     "lignes": [
+      {
+       "id": "repas_peur_1",
+       "qui": "camille",
+       "texte": "Dans un car. J'ai eu peur, et je suis partie.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "la moitié de la vérité",
+       "texte_h": "Dans un car. J'ai eu peur, et je suis parti."
+      },
+      {
+       "id": "repas_peur_2",
+       "qui": "odile",
+       "texte": "C'est la première phrase vraie de la soirée.",
+       "emotion": "neutre",
+       "geste": "hoche_la_tete",
+       "jeu": "presque douce"
+      }
+     ],
+     "vers": "maison",
+     "retenir": [
+      "demi_verite"
+     ]
+    },
+    "elias": {
+     "lignes": [
+      {
+       "id": "repas_elias_1",
+       "qui": "camille",
+       "texte": "Demande à Elias.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "attaque pour se défendre"
+      },
+      {
+       "id": "repas_elias_2",
+       "qui": "wendell",
+       "texte": "Hé. Pas à table. Pas avec lui sur le toit au-dessus de nos têtes.",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "désamorce"
+      }
+     ],
+     "vers": "maison"
+    },
+    "silence": {
+     "lignes": [
+      {
+       "id": "repas_silence_1",
+       "qui": "jo",
+       "texte": "Elle ne répond pas. Quand moi je ne réponds pas, on dit que j'ai fait une bêtise.",
+       "emotion": "amuse",
+       "geste": "montre_du_doigt",
+       "jeu": "innocente, terrible",
+       "texte_h": "Il ne répond pas. Quand moi je ne réponds pas, on dit que j'ai fait une bêtise."
+      }
+     ],
+     "vers": "maison",
+     "retenir": [
+      "jo_a_vu_silence"
+     ]
+    },
+    "maison": {
+     "lignes": [
+      {
+       "id": "repas_maison_1",
+       "qui": "honore",
+       "texte": "On vend la cour. Enfin, on nous la vend. Augustin a envoyé un papier très poli.",
+       "emotion": "bougon",
+       "geste": "",
+       "jeu": "brusquement au présent"
+      },
+      {
+       "id": "repas_maison_2",
+       "qui": "odile",
+       "texte": "Neuf jours. Après, c'est l'huissier. Ou l'ouragan, selon qui arrive le premier.",
+       "emotion": "neutre",
+       "geste": "soupire",
+       "jeu": "les chiffres"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Augustin ? Notre Augustin ?",
+       "vers": "augustin"
+      },
+      {
+       "texte": "Combien il nous faut ?",
+       "vers": "combien"
+      },
+      {
+       "texte": "On pourrait partir.",
+       "vers": "partir"
+      }
+     ]
+    },
+    "augustin": {
+     "lignes": [
+      {
+       "id": "repas_augustin_1",
+       "qui": "camille",
+       "texte": "Augustin ? Notre Augustin ?",
+       "emotion": "surpris",
+       "geste": "",
+       "jeu": "n'y croit pas"
+      },
+      {
+       "id": "repas_augustin_2",
+       "qui": "honore",
+       "texte": "Je lui ai appris à lacer ses chaussures. Il les fait lacer par d'autres, maintenant.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "sans haine"
+      }
+     ],
+     "vers": "jo"
+    },
+    "combien": {
+     "lignes": [
+      {
+       "id": "repas_combien_1",
+       "qui": "camille",
+       "texte": "Combien il nous faut ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "déjà dans le coup"
+      },
+      {
+       "id": "repas_combien_2",
+       "qui": "odile",
+       "texte": "Plus que ce qu'on a volé en dix ans. J'ai fait le compte deux fois.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "sèche"
+      }
+     ],
+     "vers": "jo",
+     "retenir": [
+      "camille_volontaire"
+     ]
+    },
+    "partir": {
+     "lignes": [
+      {
+       "id": "repas_partir_1",
+       "qui": "camille",
+       "texte": "On pourrait partir.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "essaie"
+      },
+      {
+       "id": "repas_partir_2",
+       "qui": "celestine",
+       "texte": "Et l'emmener où ? Il ne sait plus que cette cour.",
+       "emotion": "triste",
+       "geste": "secoue_la_tete",
+       "jeu": "la phrase tombe"
+      }
+     ],
+     "vers": "jo"
+    },
+    "jo": {
+     "lignes": [
+      {
+       "id": "repas_jo_1",
+       "qui": "jo",
+       "texte": "Moi j'ai une idée. Demain c'est la fanfare. Il y aura mille poches.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "les yeux qui brillent"
+      },
+      {
+       "id": "repas_jo_2",
+       "qui": "wendell",
+       "texte": "Non.",
+       "emotion": "bougon",
+       "geste": "",
+       "jeu": "immédiat"
+      },
+      {
+       "id": "repas_jo_3",
+       "qui": "honore",
+       "texte": "Elle a tes mains, Camille. Montre-lui.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "fier, sans voir le problème",
+       "texte_h": "Elle a tes mains, Rémy. Montre-lui."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "D'accord. Une fois, avec moi.",
+       "vers": "oui"
+      },
+      {
+       "texte": "Elle a treize ans.",
+       "vers": "treize"
+      },
+      {
+       "texte": "Je le ferai seule.",
+       "vers": "seule",
+       "texte_h": "Je le ferai seul."
+      }
+     ]
+    },
+    "oui": {
+     "lignes": [
+      {
+       "id": "repas_oui_1",
+       "qui": "camille",
+       "texte": "D'accord. Une fois. Avec moi, et tu fais ce que je dis.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "regrette déjà"
+      },
+      {
+       "id": "repas_oui_2",
+       "qui": "jo",
+       "texte": "Je fais toujours ce qu'on dit. Juste pas longtemps.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": "ravie"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "jo_volera"
+     ]
+    },
+    "treize": {
+     "lignes": [
+      {
+       "id": "repas_treize_1",
+       "qui": "camille",
+       "texte": "Elle a treize ans.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "dure"
+      },
+      {
+       "id": "repas_treize_2",
+       "qui": "honore",
+       "texte": "Tu en avais douze.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "tendre ; et c'est pire"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "jo_protegee"
+     ]
+    },
+    "seule": {
+     "lignes": [
+      {
+       "id": "repas_seule_1",
+       "qui": "camille",
+       "texte": "Je le ferai seule.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "tranche",
+       "texte_h": "Je le ferai seul."
+      },
+      {
+       "id": "repas_seule_2",
+       "qui": "wendell",
+       "texte": "Seule. Huit ans, et elle n'a appris aucun autre mot.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "blessé",
+       "texte_h": "Seul. Huit ans, et il n'a appris aucun autre mot."
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "camille_seule"
+     ]
+    },
+    "fin": {
+     "lignes": [
+      {
+       "id": "repas_fin_1",
+       "qui": "honore",
+       "texte": "Rosalie, ressers la petite. Elle a fait un long voyage.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "le regard s'est vidé ; personne ne bouge",
+       "texte_h": "Rosalie, ressers le petit. Il a fait un long voyage."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Oui, Honoré.",
+       "vers": "rosalie"
+      },
+      {
+       "texte": "C'est moi, Papa. Camille.",
+       "vers": "camille",
+       "texte_h": "C'est moi, Papa. Rémy."
+      }
+     ]
+    },
+    "rosalie": {
+     "lignes": [
+      {
+       "id": "repas_rosalie_1",
+       "qui": "camille",
+       "texte": "Oui, Honoré. Tout de suite.",
+       "emotion": "triste",
+       "geste": "sourit",
+       "jeu": "joue le jeu, le cœur en miettes"
+      }
+     ],
+     "retenir": [
+      "mensonge_doux"
+     ]
+    },
+    "camille": {
+     "lignes": [
+      {
+       "id": "repas_camille_1",
+       "qui": "camille",
+       "texte": "C'est moi, Papa. C'est Camille.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "doucement",
+       "texte_h": "C'est moi, Papa. C'est Rémy."
+      },
+      {
+       "id": "repas_camille_2",
+       "qui": "honore",
+       "texte": "Camille est sur un toit. Il faut que j'y retourne avec la barque.",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "il se lève, perdu",
+       "texte_h": "Rémy est sur un toit. Il faut que j'y retourne avec la barque."
+      }
+     ],
+     "retenir": [
+      "verite_dure",
+      "barque"
+     ]
+    }
+   }
+  },
+  "wendell": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "wendell_debut_1",
+       "qui": "wendell",
+       "texte": "Règle numéro un : quand je monte dans l'aigu, tout le monde lève la tête. C'est là que tu travailles.",
+       "emotion": "amuse",
+       "geste": "montre_du_doigt",
+       "jeu": "le grand jeu"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Et la règle numéro deux ?",
+       "vers": "deux"
+      },
+      {
+       "texte": "Tu m'en veux ?",
+       "vers": "veux"
+      },
+      {
+       "texte": "Tu as des ennuis, Wendell ?",
+       "vers": "ennuis"
+      }
+     ]
+    },
+    "deux": {
+     "lignes": [
+      {
+       "id": "wendell_deux_1",
+       "qui": "camille",
+       "texte": "Et la règle numéro deux ?",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "joue avec lui"
+      },
+      {
+       "id": "wendell_deux_2",
+       "qui": "wendell",
+       "texte": "Ne vole jamais quelqu'un qui danse. Ça porte malheur, et ça gâche le morceau.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": "rire"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Tu m'en veux ?",
+       "vers": "veux"
+      },
+      {
+       "texte": "Je suis prête.",
+       "vers": "pret",
+       "texte_h": "Je suis prêt."
+      }
+     ]
+    },
+    "veux": {
+     "lignes": [
+      {
+       "id": "wendell_veux_1",
+       "qui": "camille",
+       "texte": "Tu m'en veux ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "au détour d'une phrase"
+      },
+      {
+       "id": "wendell_veux_2",
+       "qui": "wendell",
+       "texte": "J'ai joué à ta fenêtre pendant un mois. Tu étais déjà partie. Le voisin, lui, m'en veut encore.",
+       "emotion": "triste",
+       "geste": "sourit",
+       "jeu": "sourire qui ne tient pas",
+       "texte_h": "J'ai joué à ta fenêtre pendant un mois. Tu étais déjà parti. Le voisin, lui, m'en veut encore."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "J'aurais dû te prévenir.",
+       "vers": "prevenir"
+      },
+      {
+       "texte": "Il ne faut pas m'attendre.",
+       "vers": "attendre"
+      }
+     ]
+    },
+    "prevenir": {
+     "lignes": [
+      {
+       "id": "wendell_prevenir_1",
+       "qui": "camille",
+       "texte": "J'aurais dû te prévenir.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "sincère"
+      },
+      {
+       "id": "wendell_prevenir_2",
+       "qui": "wendell",
+       "texte": "Oui. Bon. C'est dit. On n'en fait pas une chanson.",
+       "emotion": "chaleureux",
+       "geste": "hoche_la_tete",
+       "jeu": "essuie ça d'un geste"
+      }
+     ],
+     "vers": "pret",
+     "retenir": [
+      "wendell_apaise"
+     ]
+    },
+    "attendre": {
+     "lignes": [
+      {
+       "id": "wendell_attendre_1",
+       "qui": "camille",
+       "texte": "Il ne faut pas m'attendre, Wendell.",
+       "emotion": "neutre",
+       "geste": "detourne_le_regard",
+       "jeu": "froide par honte"
+      },
+      {
+       "id": "wendell_attendre_2",
+       "qui": "wendell",
+       "texte": "Je sais. J'ai arrêté. Enfin, j'arrête demain.",
+       "emotion": "triste",
+       "geste": "hausse_les_epaules",
+       "jeu": "blague ratée"
+      }
+     ],
+     "vers": "pret"
+    },
+    "ennuis": {
+     "lignes": [
+      {
+       "id": "wendell_ennuis_1",
+       "qui": "camille",
+       "texte": "Tu as des ennuis, Wendell ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "le connaît par cœur"
+      },
+      {
+       "id": "wendell_ennuis_2",
+       "qui": "wendell",
+       "texte": "Moi ? J'ai des amis à qui je dois de l'argent. Ce n'est pas pareil : eux, ils prennent des nouvelles.",
+       "emotion": "inquiet",
+       "geste": "detourne_le_regard",
+       "jeu": "léger, sue un peu"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Combien ?",
+       "vers": "combien"
+      },
+      {
+       "texte": "On en parlera après.",
+       "vers": "pret"
+      }
+     ],
+     "retenir": [
+      "wendell_dettes"
+     ]
+    },
+    "combien": {
+     "lignes": [
+      {
+       "id": "wendell_combien_1",
+       "qui": "camille",
+       "texte": "Combien ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "directe"
+      },
+      {
+       "id": "wendell_combien_2",
+       "qui": "wendell",
+       "texte": "Assez pour que tu fasses cette tête-là. Allez. On joue.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "ferme la porte"
+      }
+     ],
+     "vers": "pret"
+    },
+    "pret": {
+     "lignes": [
+      {
+       "id": "wendell_pret_1",
+       "qui": "wendell",
+       "texte": "Quand tu entends la note qui dure, tu disparais. Moi, je la tiens tant que je peux.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "plus grave ; il parle d'autre chose aussi"
+      }
+     ]
+    }
+   }
+  },
+  "jo_toit": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "jo_toit_debut_1",
+       "qui": "jo",
+       "texte": "On a semé des vrais policiers ! Tu as vu mon saut ? Dis que tu as vu mon saut.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": "essoufflée, ivre de joie"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Il était parfait.",
+       "vers": "parfait"
+      },
+      {
+       "texte": "Tu aurais pu te tuer.",
+       "vers": "tuer"
+      },
+      {
+       "texte": "Montre ce que tu as pris.",
+       "vers": "pris"
+      }
+     ]
+    },
+    "parfait": {
+     "lignes": [
+      {
+       "id": "jo_toit_parfait_1",
+       "qui": "camille",
+       "texte": "Il était parfait.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "malgré elle"
+      },
+      {
+       "id": "jo_toit_parfait_2",
+       "qui": "jo",
+       "texte": "Je le savais. Demain je saute la rue Royale.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": "elle le pense"
+      }
+     ],
+     "vers": "porte",
+     "retenir": [
+      "jo_encouragee"
+     ]
+    },
+    "tuer": {
+     "lignes": [
+      {
+       "id": "jo_toit_tuer_1",
+       "qui": "camille",
+       "texte": "Tu aurais pu te tuer.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "la peur sort en colère"
+      },
+      {
+       "id": "jo_toit_tuer_2",
+       "qui": "jo",
+       "texte": "Toi aussi. Tu as sauté la première.",
+       "emotion": "bougon",
+       "geste": "croise_les_bras",
+       "jeu": "vexée",
+       "texte_h": "Toi aussi. Tu as sauté le premier."
+      }
+     ],
+     "vers": "porte",
+     "retenir": [
+      "jo_grondee"
+     ]
+    },
+    "pris": {
+     "lignes": [
+      {
+       "id": "jo_toit_pris_1",
+       "qui": "camille",
+       "texte": "Montre ce que tu as pris.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "professionnelle"
+      }
+     ],
+     "vers": "porte"
+    },
+    "porte": {
+     "lignes": [
+      {
+       "id": "jo_toit_porte_1",
+       "qui": "jo",
+       "texte": "Un portefeuille. Quarante dollars, et une photo. Un monsieur avec un bébé.",
+       "emotion": "neutre",
+       "geste": "reflechit",
+       "jeu": "ralentit en le disant"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "On garde l'argent, on rend le reste.",
+       "vers": "rend"
+      },
+      {
+       "texte": "On rend tout.",
+       "vers": "tout"
+      },
+      {
+       "texte": "La photo, tu la jettes.",
+       "vers": "jette"
+      }
+     ]
+    },
+    "rend": {
+     "lignes": [
+      {
+       "id": "jo_toit_rend_1",
+       "qui": "camille",
+       "texte": "On garde l'argent. Le reste, on le glisse dans une boîte aux lettres.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "la règle de la maison"
+      },
+      {
+       "id": "jo_toit_rend_2",
+       "qui": "jo",
+       "texte": "C'est ce qu'Honoré dit. Ça fait qu'on est gentils ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "vraie question"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Ça fait qu'on dort.",
+       "vers": "dort"
+      },
+      {
+       "texte": "Non.",
+       "vers": "non"
+      }
+     ],
+     "retenir": [
+      "regle_maison"
+     ]
+    },
+    "tout": {
+     "lignes": [
+      {
+       "id": "jo_toit_tout_1",
+       "qui": "camille",
+       "texte": "On rend tout.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "décide"
+      },
+      {
+       "id": "jo_toit_tout_2",
+       "qui": "jo",
+       "texte": "Alors on a couru pour rien ?",
+       "emotion": "surpris",
+       "geste": "",
+       "jeu": "outrée"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "On a couru ensemble.",
+       "vers": "ensemble"
+      },
+      {
+       "texte": "Oui. Retiens-le.",
+       "vers": "non"
+      }
+     ],
+     "retenir": [
+      "portefeuille_rendu"
+     ]
+    },
+    "jette": {
+     "lignes": [
+      {
+       "id": "jo_toit_jette_1",
+       "qui": "camille",
+       "texte": "La photo, tu la jettes. On ne regarde jamais les photos.",
+       "emotion": "neutre",
+       "geste": "detourne_le_regard",
+       "jeu": "vieille leçon, voix d'Honoré"
+      },
+      {
+       "id": "jo_toit_jette_2",
+       "qui": "jo",
+       "texte": "Toi, tu les regardes. Je t'ai vue.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "tranquille",
+       "texte_h": "Toi, tu les regardes. Je t'ai vu."
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "jo_endurcie"
+     ]
+    },
+    "dort": {
+     "lignes": [
+      {
+       "id": "jo_toit_dort_1",
+       "qui": "camille",
+       "texte": "Ça fait qu'on dort.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "pas sûre"
+      }
+     ],
+     "vers": "fin"
+    },
+    "non": {
+     "lignes": [
+      {
+       "id": "jo_toit_non_1",
+       "qui": "camille",
+       "texte": "Non. Ça ne fait pas ça.",
+       "emotion": "triste",
+       "geste": "secoue_la_tete",
+       "jeu": "honnête"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "jo_doute"
+     ]
+    },
+    "ensemble": {
+     "lignes": [
+      {
+       "id": "jo_toit_ensemble_1",
+       "qui": "camille",
+       "texte": "On a couru ensemble. Ce n'est pas rien.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "tendre"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "jo_attachee"
+     ]
+    },
+    "fin": {
+     "lignes": [
+      {
+       "id": "jo_toit_fin_1",
+       "qui": "jo",
+       "texte": "Elias dit que quelqu'un l'a vendu. Il dit qu'il saura qui. Tu crois qu'on le reconnaît, quelqu'un comme ça ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "regarde les toits, sans malice"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Non. C'est ça, le pire.",
+       "vers": "pire"
+      },
+      {
+       "texte": "Descends, il est tard.",
+       "vers": "tard"
+      }
+     ]
+    },
+    "pire": {
+     "lignes": [
+      {
+       "id": "jo_toit_pire_1",
+       "qui": "camille",
+       "texte": "Non. C'est ça, le pire.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "presque un aveu"
+      }
+     ],
+     "retenir": [
+      "presque_avoue_jo"
+     ]
+    },
+    "tard": {
+     "lignes": [
+      {
+       "id": "jo_toit_tard_1",
+       "qui": "camille",
+       "texte": "Descends. Il est tard.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "coupe court"
+      },
+      {
+       "id": "jo_toit_tard_2",
+       "qui": "jo",
+       "texte": "Il est cinq heures.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "la regarde"
+      }
+     ],
+     "retenir": [
+      "jo_a_vu_silence"
+     ]
+    }
+   }
+  },
+  "nora": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "nora_debut_1",
+       "qui": "nora",
+       "texte": "Ne te retourne pas. Donne à manger aux pigeons, tu fais ça très bien.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "voix égale, assise dos à dos"
+      },
+      {
+       "id": "nora_debut_2",
+       "qui": "camille",
+       "texte": "Notre accord, c'était huit ans. Il est fini.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "glacée"
+      },
+      {
+       "id": "nora_debut_3",
+       "qui": "nora",
+       "texte": "Notre accord, c'était : personne d'autre ne meurt. Il court toujours.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "sans hausser le ton"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Que voulez-vous ?",
+       "vers": "veut"
+      },
+      {
+       "texte": "Vous m'aviez promis pour Elias.",
+       "vers": "promis"
+      },
+      {
+       "texte": "Je me lève et je m'en vais.",
+       "vers": "part"
+      }
+     ]
+    },
+    "promis": {
+     "lignes": [
+      {
+       "id": "nora_promis_1",
+       "qui": "camille",
+       "texte": "Vous m'aviez promis qu'il ne ferait pas de prison.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "la vieille plaie"
+      },
+      {
+       "id": "nora_promis_2",
+       "qui": "nora",
+       "texte": "Je l'ai demandé. On m'a dit non. J'ai signé quand même. Tu vois, moi aussi je dors mal.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "vraie"
+      }
+     ],
+     "vers": "veut",
+     "retenir": [
+      "nora_humaine"
+     ]
+    },
+    "part": {
+     "lignes": [
+      {
+       "id": "nora_part_1",
+       "qui": "nora",
+       "texte": "Vas-y. Elias est à vingt mètres, sur le toit d'en face. Il a une vue magnifique.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "pas fière d'elle"
+      }
+     ],
+     "vers": "veut",
+     "retenir": [
+      "nora_menace"
+     ]
+    },
+    "veut": {
+     "lignes": [
+      {
+       "id": "nora_veut_1",
+       "qui": "camille",
+       "texte": "Que voulez-vous ?",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": "vaincue pour l'instant"
+      },
+      {
+       "id": "nora_veut_2",
+       "qui": "nora",
+       "texte": "Un dernier coup se prépare. Je veux savoir où, avant. Pour que personne n'y reste, cette fois.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "sincère et menaçante"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je ne vends plus personne.",
+       "vers": "refus"
+      },
+      {
+       "texte": "Et si je dis oui ?",
+       "vers": "oui"
+      },
+      {
+       "texte": "Qui était l'homme de 2018 ?",
+       "vers": "gardien"
+      }
+     ]
+    },
+    "gardien": {
+     "lignes": [
+      {
+       "id": "nora_gardien_1",
+       "qui": "camille",
+       "texte": "L'homme de 2018. Comment s'appelait-il, vraiment ?",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "n'a jamais osé demander"
+      },
+      {
+       "id": "nora_gardien_2",
+       "qui": "nora",
+       "texte": "Paul. Il faisait des mots croisés la nuit. Sa femme habite toujours rue Dumaine.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "l'ami perdu"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je ne vends plus personne.",
+       "vers": "refus"
+      },
+      {
+       "texte": "Et si je dis oui ?",
+       "vers": "oui"
+      }
+     ],
+     "retenir": [
+      "sait_paul",
+      "veuve_paul"
+     ]
+    },
+    "refus": {
+     "lignes": [
+      {
+       "id": "nora_refus_1",
+       "qui": "camille",
+       "texte": "Je ne vends plus personne.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "ferme"
+      },
+      {
+       "id": "nora_refus_2",
+       "qui": "nora",
+       "texte": "Alors prie pour qu'ils soient prudents. Moi, j'ai essayé la prière : ça ne prend pas les appels.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "se lève"
+      }
+     ],
+     "retenir": [
+      "nora_refusee"
+     ]
+    },
+    "oui": {
+     "lignes": [
+      {
+       "id": "nora_oui_1",
+       "qui": "camille",
+       "texte": "Et si je dis oui ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "se déteste"
+      },
+      {
+       "id": "nora_oui_2",
+       "qui": "nora",
+       "texte": "Alors ils iront en prison vivants. C'est tout ce que j'ai à offrir. C'est déjà beaucoup.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "honnête"
+      }
+     ],
+     "retenir": [
+      "nora_entrouverte"
+     ]
+    }
+   }
+  },
+  "elias": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "elias_debut_1",
+       "qui": "elias",
+       "texte": "Tu regardes toujours les sorties en premier.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "derrière elle ; doux"
+      },
+      {
+       "id": "elias_debut_2",
+       "qui": "camille",
+       "texte": "Elias.",
+       "emotion": "surpris",
+       "geste": "se_retourne",
+       "jeu": "un souffle"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Tu as maigri.",
+       "vers": "maigri"
+      },
+      {
+       "texte": "Je voulais venir te voir.",
+       "vers": "voir"
+      },
+      {
+       "texte": "(Se taire)",
+       "vers": "tait"
+      }
+     ]
+    },
+    "maigri": {
+     "lignes": [
+      {
+       "id": "elias_maigri_1",
+       "qui": "camille",
+       "texte": "Tu as maigri.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "bête et vrai"
+      },
+      {
+       "id": "elias_maigri_2",
+       "qui": "elias",
+       "texte": "La cuisine de Célestine s'en occupe. Elle a un plan, avec des dates.",
+       "emotion": "amuse",
+       "geste": "sourit",
+       "jeu": "sourire rare"
+      }
+     ],
+     "vers": "prison"
+    },
+    "voir": {
+     "lignes": [
+      {
+       "id": "elias_voir_1",
+       "qui": "camille",
+       "texte": "Je voulais venir te voir. J'ai pris le billet trois fois.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "vrai"
+      },
+      {
+       "id": "elias_voir_2",
+       "qui": "elias",
+       "texte": "Je sais. Le bureau des visites notait les annulations. J'aimais bien les lire.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "sans reproche ; c'est pire"
+      }
+     ],
+     "vers": "prison",
+     "retenir": [
+      "elias_annulations"
+     ]
+    },
+    "tait": {
+     "lignes": [
+      {
+       "id": "elias_tait_1",
+       "qui": "elias",
+       "texte": "Ça va. J'ai appris à aimer le silence. Le tien était le mieux.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "tendre"
+      }
+     ],
+     "vers": "prison"
+    },
+    "prison": {
+     "lignes": [
+      {
+       "id": "elias_prison_1",
+       "qui": "elias",
+       "texte": "Sept ans, c'est long. Alors j'ai fait une liste. Six personnes connaissaient l'heure et la porte.",
+       "emotion": "neutre",
+       "geste": "reflechit",
+       "jeu": "calme ; d'un calme travaillé"
+      },
+      {
+       "id": "elias_prison_2",
+       "qui": "elias",
+       "texte": "J'ai rayé Honoré. J'ai rayé Célestine. J'ai rayé ton nom en premier.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "un cadeau"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "C'était moi.",
+       "vers": "aveu"
+      },
+      {
+       "texte": "Pourquoi le mien en premier ?",
+       "vers": "pourquoi"
+      },
+      {
+       "texte": "Et Wendell ?",
+       "vers": "wendell"
+      },
+      {
+       "texte": "Laisse cette liste, Elias.",
+       "vers": "laisse"
+      }
+     ]
+    },
+    "pourquoi": {
+     "lignes": [
+      {
+       "id": "elias_pourquoi_1",
+       "qui": "camille",
+       "texte": "Pourquoi le mien en premier ?",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "il ne faut pas demander"
+      },
+      {
+       "id": "elias_pourquoi_2",
+       "qui": "elias",
+       "texte": "Parce que sinon, je n'aurais pas tenu.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "nu"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "C'était moi.",
+       "vers": "aveu"
+      },
+      {
+       "texte": "(Prendre sa main)",
+       "vers": "main"
+      },
+      {
+       "texte": "Laisse cette liste, Elias.",
+       "vers": "laisse"
+      }
+     ]
+    },
+    "wendell": {
+     "lignes": [
+      {
+       "id": "elias_wendell_1",
+       "qui": "camille",
+       "texte": "Et Wendell ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": "les mots sont sortis tout seuls"
+      },
+      {
+       "id": "elias_wendell_2",
+       "qui": "elias",
+       "texte": "Wendell avait des dettes, déjà. Et il ne me regarde plus dans les yeux. Je n'ai pas rayé Wendell.",
+       "emotion": "mefiant",
+       "geste": "detourne_le_regard",
+       "jeu": "douloureux"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Ce n'est pas lui.",
+       "vers": "innocent"
+      },
+      {
+       "texte": "C'était moi.",
+       "vers": "aveu"
+      },
+      {
+       "texte": "(Se taire)",
+       "vers": "accuse"
+      }
+     ]
+    },
+    "innocent": {
+     "lignes": [
+      {
+       "id": "elias_innocent_1",
+       "qui": "camille",
+       "texte": "Ce n'est pas lui.",
+       "emotion": "agace",
+       "geste": "",
+       "jeu": "trop vite"
+      },
+      {
+       "id": "elias_innocent_2",
+       "qui": "elias",
+       "texte": "Tu as l'air sûre.",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": "la regarde pour la première fois"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "C'était moi.",
+       "vers": "aveu"
+      },
+      {
+       "texte": "Je le connais, c'est tout.",
+       "vers": "laisse"
+      }
+     ],
+     "retenir": [
+      "elias_intrigue"
+     ]
+    },
+    "accuse": {
+     "lignes": [
+      {
+       "id": "elias_accuse_1",
+       "qui": "elias",
+       "texte": "Voilà. Toi aussi, tu y as pensé.",
+       "emotion": "triste",
+       "geste": "hoche_la_tete",
+       "jeu": "soulagé de ne pas être seul ; terrible"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "wendell_accuse"
+     ]
+    },
+    "main": {
+     "lignes": [
+      {
+       "id": "elias_main_1",
+       "qui": "elias",
+       "texte": "Tu as les mains froides. Comme avant.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": "ferme les yeux"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "elias_proche"
+     ]
+    },
+    "laisse": {
+     "lignes": [
+      {
+       "id": "elias_laisse_1",
+       "qui": "camille",
+       "texte": "Laisse cette liste, Elias.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "supplie sans en avoir l'air"
+      },
+      {
+       "id": "elias_laisse_2",
+       "qui": "elias",
+       "texte": "Donne-moi autre chose à tenir, et je la laisse.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "à peine une blague"
+      }
+     ],
+     "vers": "fin",
+     "retenir": [
+      "elias_liste"
+     ]
+    },
+    "aveu": {
+     "lignes": [
+      {
+       "id": "elias_aveu_1",
+       "qui": "camille",
+       "texte": "C'était moi. L'heure, la porte. C'était moi.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "tout sort d'un coup"
+      },
+      {
+       "id": "elias_aveu_2",
+       "qui": "elias",
+       "texte": "…",
+       "emotion": "surpris",
+       "geste": "",
+       "jeu": "long silence ; la fanfare, au loin"
+      },
+      {
+       "id": "elias_aveu_3",
+       "qui": "elias",
+       "texte": "Répète-le. Pas pour me faire mal. Pour que je sois sûr de l'avoir entendu.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "voix blanche"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Un homme était mort. J'ai eu peur.",
+       "vers": "raison"
+      },
+      {
+       "texte": "On m'avait promis que tu n'irais pas.",
+       "vers": "promesse"
+      },
+      {
+       "texte": "C'était moi.",
+       "vers": "nue"
+      }
+     ],
+     "retenir": [
+      "elias_sait"
+     ]
+    },
+    "raison": {
+     "lignes": [
+      {
+       "id": "elias_raison_1",
+       "qui": "camille",
+       "texte": "Un homme était mort, Elias. J'ai eu peur qu'il y en ait un autre.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "ne s'excuse pas"
+      },
+      {
+       "id": "elias_raison_2",
+       "qui": "elias",
+       "texte": "Moi aussi, j'avais peur. Je t'attendais pour en parler.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "brisé"
+      }
+     ],
+     "vers": "parti",
+     "retenir": [
+      "aveu_raison"
+     ]
+    },
+    "promesse": {
+     "lignes": [
+      {
+       "id": "elias_promesse_1",
+       "qui": "camille",
+       "texte": "On m'avait promis que tu n'irais pas en prison.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "dérisoire"
+      },
+      {
+       "id": "elias_promesse_2",
+       "qui": "elias",
+       "texte": "Et tu les as crus. Toi. La meilleure menteuse que j'aie connue.",
+       "emotion": "agace",
+       "geste": "secoue_la_tete",
+       "jeu": "un rire sans joie",
+       "texte_h": "Et tu les as crus. Toi. Le meilleur menteur que j'aie connu."
+      }
+     ],
+     "vers": "parti",
+     "retenir": [
+      "aveu_promesse"
+     ]
+    },
+    "nue": {
+     "lignes": [
+      {
+       "id": "elias_nue_1",
+       "qui": "camille",
+       "texte": "C'était moi.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "rien d'autre"
+      },
+      {
+       "id": "elias_nue_2",
+       "qui": "elias",
+       "texte": "Merci.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": "à peine audible"
+      }
+     ],
+     "vers": "parti",
+     "retenir": [
+      "aveu_nu"
+     ]
+    },
+    "parti": {
+     "lignes": [
+      {
+       "id": "elias_parti_1",
+       "qui": "elias",
+       "texte": "Ne me suis pas. Je ne sais pas encore qui je suis, ce soir.",
+       "emotion": "triste",
+       "geste": "se_retourne",
+       "jeu": "s'éloigne"
+      }
+     ]
+    },
+    "fin": {
+     "lignes": [
+      {
+       "id": "elias_fin_1",
+       "qui": "elias",
+       "texte": "Reste jusqu'à la fin du morceau. Tu partais toujours avant.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "s'assoit à côté d'elle"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je reste.",
+       "vers": "reste"
+      },
+      {
+       "texte": "Je dois rentrer.",
+       "vers": "rentre"
+      }
+     ]
+    },
+    "reste": {
+     "lignes": [
+      {
+       "id": "elias_reste_1",
+       "qui": "camille",
+       "texte": "Je reste.",
+       "emotion": "chaleureux",
+       "geste": "",
+       "jeu": "et c'est à la fois vrai et un mensonge"
+      }
+     ],
+     "retenir": [
+      "elias_proche",
+      "restee"
+     ]
+    },
+    "rentre": {
+     "lignes": [
+      {
+       "id": "elias_rentre_1",
+       "qui": "camille",
+       "texte": "Je dois rentrer.",
+       "emotion": "triste",
+       "geste": "detourne_le_regard",
+       "jeu": "fuit"
+      },
+      {
+       "id": "elias_rentre_2",
+       "qui": "elias",
+       "texte": "Bien sûr.",
+       "emotion": "triste",
+       "geste": "sourit",
+       "jeu": "comme avant"
+      }
+     ],
+     "retenir": [
+      "partie_avant"
+     ]
+    }
+   }
+  },
+  "rue_1": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_1_debut_1",
+       "qui": "passant",
+       "texte": "Bonjour ! Vous cherchez quelque chose ?",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Un bon endroit où manger ?",
+       "vers": "manger"
+      },
+      {
+       "texte": "C'est à vendre, par ici ?",
+       "vers": "vendre"
+      },
+      {
+       "texte": "Non, je me promène.",
+       "vers": "promene"
+      }
+     ]
+    },
+    "manger": {
+     "lignes": [
+      {
+       "id": "rue_1_manger_1",
+       "qui": "camille",
+       "texte": "Un bon endroit où manger ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_1_manger_2",
+       "qui": "passant",
+       "texte": "Suivez votre nez. S'il y a la queue et pas de nappe, c'est là.",
+       "emotion": "amuse",
+       "geste": "rit",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Merci !",
+       "vers": "merci"
+      },
+      {
+       "texte": "Vous êtes d'ici ?",
+       "vers": "ici"
+      }
+     ]
+    },
+    "vendre": {
+     "lignes": [
+      {
+       "id": "rue_1_vendre_1",
+       "qui": "camille",
+       "texte": "C'est à vendre, par ici ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_1_vendre_2",
+       "qui": "passant",
+       "texte": "Tout est à vendre. Un monsieur Delery achète des rues entières. Très poli, paraît-il.",
+       "emotion": "mefiant",
+       "geste": "hausse_les_epaules",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Et ceux qui y vivent ?",
+       "vers": "vivent"
+      },
+      {
+       "texte": "Merci.",
+       "vers": "merci"
+      }
+     ],
+     "retenir": [
+      "rumeur_delery"
+     ]
+    },
+    "vivent": {
+     "lignes": [
+      {
+       "id": "rue_1_vivent_1",
+       "qui": "camille",
+       "texte": "Et ceux qui y vivent ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_1_vivent_2",
+       "qui": "passant",
+       "texte": "Certains pleurent. D'autres signent en courant. Demandez à une maison inondée ce qu'elle vaut.",
+       "emotion": "neutre",
+       "geste": "reflechit",
+       "jeu": ""
+      }
+     ]
+    },
+    "promene": {
+     "lignes": [
+      {
+       "id": "rue_1_promene_1",
+       "qui": "camille",
+       "texte": "Non, je me promène.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_1_promene_2",
+       "qui": "passant",
+       "texte": "Alors vous avez tout compris à cette ville.",
+       "emotion": "chaleureux",
+       "geste": "hoche_la_tete",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Vous êtes d'ici ?",
+       "vers": "ici"
+      },
+      {
+       "texte": "Bonne journée.",
+       "vers": "merci"
+      }
+     ]
+    },
+    "ici": {
+     "lignes": [
+      {
+       "id": "rue_1_ici_1",
+       "qui": "camille",
+       "texte": "Vous êtes d'ici ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_1_ici_2",
+       "qui": "passant",
+       "texte": "Depuis toujours. L'eau monte, on reste.",
+       "emotion": "neutre",
+       "geste": "hausse_les_epaules",
+       "jeu": ""
+      }
+     ]
+    },
+    "merci": {
+     "lignes": [
+      {
+       "id": "rue_1_merci_1",
+       "qui": "passant",
+       "texte": "Bonne promenade !",
+       "emotion": "chaleureux",
+       "geste": "salut",
+       "jeu": ""
+      }
+     ]
+    }
+   }
+  },
+  "rue_2": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_2_debut_1",
+       "qui": "passant",
+       "texte": "Quelle chaleur. On se croirait déjà dans l'orage.",
+       "emotion": "neutre",
+       "geste": "soupire",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Un ouragan est annoncé ?",
+       "vers": "ouragan"
+      },
+      {
+       "texte": "Vous partirez ?",
+       "vers": "partir"
+      },
+      {
+       "texte": "Courage !",
+       "vers": "courage"
+      }
+     ]
+    },
+    "ouragan": {
+     "lignes": [
+      {
+       "id": "rue_2_ouragan_1",
+       "qui": "camille",
+       "texte": "Un ouragan est annoncé ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_2_ouragan_2",
+       "qui": "passant",
+       "texte": "Il s'appelle Solange. On leur donne des noms de tante, ça ne les rend pas plus aimables.",
+       "emotion": "amuse",
+       "geste": "secoue_la_tete",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Vous partirez ?",
+       "vers": "partir"
+      },
+      {
+       "texte": "Prenez soin de vous.",
+       "vers": "courage"
+      }
+     ]
+    },
+    "partir": {
+     "lignes": [
+      {
+       "id": "rue_2_partir_1",
+       "qui": "camille",
+       "texte": "Vous partirez ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_2_partir_2",
+       "qui": "passant",
+       "texte": "En 2005, on a fermé pour trois jours. On a rouvert un an après. Cette fois, je reste.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Où étiez-vous, en 2005 ?",
+       "vers": "ou"
+      },
+      {
+       "texte": "Bon courage.",
+       "vers": "courage"
+      }
+     ]
+    },
+    "ou": {
+     "lignes": [
+      {
+       "id": "rue_2_ou_1",
+       "qui": "camille",
+       "texte": "Où étiez-vous, en 2005 ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_2_ou_2",
+       "qui": "passant",
+       "texte": "Sur un pont, avec un chat et une vieille dame que je ne connaissais pas. On s'écrit encore.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": ""
+      }
+     ],
+     "retenir": [
+      "souvenir_pont"
+     ]
+    },
+    "courage": {
+     "lignes": [
+      {
+       "id": "rue_2_courage_1",
+       "qui": "passant",
+       "texte": "Restez à l'ombre !",
+       "emotion": "chaleureux",
+       "geste": "salut",
+       "jeu": ""
+      }
+     ]
+    }
+   }
+  },
+  "rue_3": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_3_debut_1",
+       "qui": "passant",
+       "texte": "Oui ? Je suis un peu en retard…",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Une seule question.",
+       "vers": "question"
+      },
+      {
+       "texte": "Je ne vous retiens pas.",
+       "vers": "file"
+      }
+     ]
+    },
+    "question": {
+     "lignes": [
+      {
+       "id": "rue_3_question_1",
+       "qui": "camille",
+       "texte": "Une seule question, promis.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_3_question_2",
+       "qui": "passant",
+       "texte": "Allez-y, mais vite.",
+       "emotion": "amuse",
+       "geste": "hoche_la_tete",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "À quelle heure joue la fanfare ?",
+       "vers": "fanfare"
+      },
+      {
+       "texte": "La fête aura lieu, dimanche ?",
+       "vers": "fete"
+      }
+     ]
+    },
+    "fanfare": {
+     "lignes": [
+      {
+       "id": "rue_3_fanfare_1",
+       "qui": "camille",
+       "texte": "À quelle heure joue la fanfare ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_3_fanfare_2",
+       "qui": "passant",
+       "texte": "Quand elle est réveillée. Et surveillez votre sac : on m'a pris le mien pendant un solo.",
+       "emotion": "amuse",
+       "geste": "montre_du_doigt",
+       "jeu": ""
+      }
+     ]
+    },
+    "fete": {
+     "lignes": [
+      {
+       "id": "rue_3_fete_1",
+       "qui": "camille",
+       "texte": "La fête aura lieu, dimanche ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_3_fete_2",
+       "qui": "passant",
+       "texte": "On a dansé après chaque enterrement, ici. Ce n'est pas un peu de vent qui va nous arrêter.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": ""
+      }
+     ]
+    },
+    "file": {
+     "lignes": [
+      {
+       "id": "rue_3_file_1",
+       "qui": "passant",
+       "texte": "C'est gentil. Bonne journée !",
+       "emotion": "chaleureux",
+       "geste": "salut",
+       "jeu": ""
+      }
+     ]
+    }
+   }
+  },
+  "rue_revu": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_revu_debut_1",
+       "qui": "passant",
+       "texte": "Tiens, encore vous ! Vous vous plaisez ici ?",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je suis née ici.",
+       "vers": "oui",
+       "texte_h": "Je suis né ici."
+      },
+      {
+       "texte": "Je ne sais pas encore.",
+       "vers": "bof"
+      },
+      {
+       "texte": "À bientôt !",
+       "vers": "fin"
+      }
+     ]
+    },
+    "oui": {
+     "lignes": [
+      {
+       "id": "rue_revu_oui_1",
+       "qui": "camille",
+       "texte": "Je suis née ici.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "",
+       "texte_h": "Je suis né ici."
+      },
+      {
+       "id": "rue_revu_oui_2",
+       "qui": "passant",
+       "texte": "Alors vous rentrez. Ce n'est jamais simple, de rentrer.",
+       "emotion": "chaleureux",
+       "geste": "hoche_la_tete",
+       "jeu": ""
+      }
+     ]
+    },
+    "bof": {
+     "lignes": [
+      {
+       "id": "rue_revu_bof_1",
+       "qui": "camille",
+       "texte": "Je ne sais pas encore.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_revu_bof_2",
+       "qui": "passant",
+       "texte": "La ville non plus ne sait pas encore, pour vous.",
+       "emotion": "neutre",
+       "geste": "hoche_la_tete",
+       "jeu": ""
+      }
+     ]
+    },
+    "fin": {
+     "lignes": [
+      {
+       "id": "rue_revu_fin_1",
+       "qui": "passant",
+       "texte": "À bientôt !",
+       "emotion": "chaleureux",
+       "geste": "salut",
+       "jeu": ""
+      }
+     ]
+    }
+   }
+  },
+  "rue_musicien": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_musicien_debut_1",
+       "qui": "musicien",
+       "texte": "Une demande spéciale ? Je joue tout, sauf les airs tristes. Enfin… pas avant la nuit.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Un air triste, alors.",
+       "vers": "triste"
+      },
+      {
+       "texte": "Quelque chose de gai !",
+       "vers": "gai"
+      },
+      {
+       "texte": "Vous connaissez Wendell ?",
+       "vers": "wendell"
+      }
+     ]
+    },
+    "triste": {
+     "lignes": [
+      {
+       "id": "rue_musicien_triste_1",
+       "qui": "camille",
+       "texte": "Un air triste, alors.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_musicien_triste_2",
+       "qui": "musicien",
+       "texte": "Il y en a un que je tiens de ma mère. On ne le joue qu'à quelqu'un qui revient.",
+       "emotion": "triste",
+       "geste": "",
+       "jeu": ""
+      }
+     ]
+    },
+    "gai": {
+     "lignes": [
+      {
+       "id": "rue_musicien_gai_1",
+       "qui": "camille",
+       "texte": "Quelque chose de gai !",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_musicien_gai_2",
+       "qui": "musicien",
+       "texte": "Ça, c'est mon métier.",
+       "emotion": "chaleureux",
+       "geste": "sourit",
+       "jeu": ""
+      }
+     ]
+    },
+    "wendell": {
+     "lignes": [
+      {
+       "id": "rue_musicien_wendell_1",
+       "qui": "camille",
+       "texte": "Vous connaissez Wendell ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_musicien_wendell_2",
+       "qui": "musicien",
+       "texte": "Tout le monde connaît Wendell. Surtout les gens à qui il doit de l'argent.",
+       "emotion": "amuse",
+       "geste": "",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "À qui, par exemple ?",
+       "vers": "dettes"
+      },
+      {
+       "texte": "Jouez quelque chose de gai.",
+       "vers": "gai"
+      }
+     ],
+     "retenir": [
+      "wendell_dettes"
+     ]
+    },
+    "dettes": {
+     "lignes": [
+      {
+       "id": "rue_musicien_dettes_1",
+       "qui": "camille",
+       "texte": "À qui, par exemple ?",
+       "emotion": "inquiet",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_musicien_dettes_2",
+       "qui": "musicien",
+       "texte": "Je joue de la musique, moi. Je ne donne pas les noms.",
+       "emotion": "mefiant",
+       "geste": "",
+       "jeu": ""
+      }
+     ]
+    }
+   }
+  },
+  "rue_police": {
+   "debut": "debut",
+   "noeuds": {
+    "debut": {
+     "lignes": [
+      {
+       "id": "rue_police_debut_1",
+       "qui": "police",
+       "texte": "Bonjour, madame. Tout va bien ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "",
+       "texte_h": "Bonjour, monsieur. Tout va bien ?"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Tout va bien, merci.",
+       "vers": "bien"
+      },
+      {
+       "texte": "Le quartier est-il sûr, la nuit ?",
+       "vers": "nuit"
+      },
+      {
+       "texte": "Vous cherchez quelqu'un ?",
+       "vers": "cherche"
+      }
+     ]
+    },
+    "bien": {
+     "lignes": [
+      {
+       "id": "rue_police_bien_1",
+       "qui": "camille",
+       "texte": "Tout va bien, merci.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "un peu trop aimable"
+      },
+      {
+       "id": "rue_police_bien_2",
+       "qui": "police",
+       "texte": "Gardez votre sac devant vous. Bonne journée.",
+       "emotion": "neutre",
+       "geste": "hoche_la_tete",
+       "jeu": ""
+      }
+     ]
+    },
+    "nuit": {
+     "lignes": [
+      {
+       "id": "rue_police_nuit_1",
+       "qui": "camille",
+       "texte": "Le quartier est-il sûr, la nuit ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_police_nuit_2",
+       "qui": "police",
+       "texte": "Là où il y a de la musique, oui. Quand elle s'arrête, rentrez.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      }
+     ]
+    },
+    "cherche": {
+     "lignes": [
+      {
+       "id": "rue_police_cherche_1",
+       "qui": "camille",
+       "texte": "Vous cherchez quelqu'un ?",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": ""
+      },
+      {
+       "id": "rue_police_cherche_2",
+       "qui": "police",
+       "texte": "Une gamine qui court vite. Vous n'auriez rien vu ?",
+       "emotion": "mefiant",
+       "geste": "reflechit",
+       "jeu": ""
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Non, désolée.",
+       "vers": "menti",
+       "texte_h": "Non, désolé."
+      },
+      {
+       "texte": "Elle est partie vers le fleuve.",
+       "vers": "fleuve"
+      }
+     ]
+    },
+    "menti": {
+     "lignes": [
+      {
+       "id": "rue_police_menti_1",
+       "qui": "camille",
+       "texte": "Non, désolée.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "",
+       "texte_h": "Non, désolé."
+      },
+      {
+       "id": "rue_police_menti_2",
+       "qui": "police",
+       "texte": "C'est ce que tout le monde répond, dans cette rue.",
+       "emotion": "neutre",
+       "geste": "soupire",
+       "jeu": ""
+      }
+     ],
+     "retenir": [
+      "couvre_jo"
+     ]
+    },
+    "fleuve": {
+     "lignes": [
+      {
+       "id": "rue_police_fleuve_1",
+       "qui": "camille",
+       "texte": "Elle est partie vers le fleuve.",
+       "emotion": "neutre",
+       "geste": "",
+       "jeu": "ment sans ciller"
+      },
+      {
+       "id": "rue_police_fleuve_2",
+       "qui": "police",
+       "texte": "Merci. Ça me change.",
+       "emotion": "chaleureux",
+       "geste": "salut",
+       "jeu": ""
+      }
+     ],
+     "retenir": [
+      "couvre_jo",
+      "police_egaree"
+     ]
+    }
+   }
+  }
+ }
+}

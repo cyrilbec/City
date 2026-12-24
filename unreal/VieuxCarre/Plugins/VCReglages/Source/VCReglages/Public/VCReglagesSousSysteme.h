@@ -74,6 +74,8 @@ public:
 
 	// ---- menu
 	void Basculer();
+	/** Échap en jeu : le menu principal (greffon VCMenu) s'y branche ; sinon Échap ouvre les réglages. */
+	static FSimpleDelegate& SurEchap();
 	bool EstOuvert() const { return bOuvert; }
 	const TArray<FVCReglage>& GetReglages() const { return Reglages; }
 	/** Index du choix courant (relit la variable de console). */

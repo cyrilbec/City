@@ -70,6 +70,12 @@ class Life:
         for p in inst.pts.get("column", ()):
             if p[2] < .6:
                 self.posts.setdefault((int(p[0] // 8), int(p[1] // 8)), []).append((p[0], p[1]))
+        self.futs = {}                                      # tous les poteaux au sol (« column~… » compris) : rien ne les traverse
+        for name, pts in inst.pts.items():
+            if name.startswith("column") or name == "post":
+                for p in pts:
+                    if p[2] < .6:
+                        self.futs.setdefault((int(p[0] // 8), int(p[1] // 8)), []).append((p[0], p[1]))
         self.rng2 = random.Random(77)                       # tirages ajoutés après coup (modèles de voiture) : ne décalent pas ceux de la vie de rue
         self.tree_grid = {}                                 # grands arbres, pour les racines qui soulèvent les trottoirs
         for name, reach in TREES.items():
@@ -88,6 +94,13 @@ class Life:
     def put(self, name, x, y, rot, r, scale=1., z=Z0, tint=(1, 1, 1), anywhere=False, tint2=(1, 1, 1)):
         if name in NEED and name not in self.have:
             return False
+        if name in ("trash_can", "trash_bag"):              # pas à travers un poteau de galerie : on les écarte du fût
+            cx, cy = int(x // 8), int(y // 8)
+            for px, py in (q for i in (cx - 1, cx, cx + 1) for j in (cy - 1, cy, cy + 1) for q in self.futs.get((i, j), ())):
+                d = math.hypot(x - px, y - py)
+                if d < .42:
+                    ux, uy = ((x - px) / d, (y - py) / d) if d > .01 else (1., 0.)
+                    x, y = px + ux * .42, py + uy * .42
         if not self.occ.free(x, y, r) or not (anywhere or all(max(abs(x - a), abs(y - e)) > h for a, e, h in self.calm)):
             return False
         self.occ.add(x, y, r)

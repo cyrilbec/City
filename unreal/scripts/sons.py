@@ -58,9 +58,9 @@ def importe():
     index = json.loads((WAV / "index.json").read_text(encoding="utf-8")) if (WAV / "index.json").exists() else {}
     boucles = set()
     cat = json.loads((PROJET / "Data" / "sons.json").read_text(encoding="utf-8")).get("catalogue", {}) if (PROJET / "Data" / "sons.json").exists() else {}
-    for son, liste in index.items():
-        if cat.get(son, {}).get("boucle"):
-            boucles.update(Path(x).stem for x in liste)
+    for son, c in cat.items():
+        if c.get("boucle"):
+            boucles.update(Path(x).stem for x in list(index.get(son, ())) + list(c.get("fichiers", ())))
     echecs = 0
     for f, _, marque in a_faire:
         a = unreal.load_asset(f"{DEST}/{f.stem}")
@@ -69,6 +69,12 @@ def importe():
             log("échec d'import :", f.name)
             continue
         a.set_editor_property("looping", f.stem in boucles)
+        # mémoire : les sons longs (fonds, musiques) sont lus au fil de l'eau, les brefs gardent leur début prêt à partir
+        try:
+            long = a.get_editor_property("duration") > 8
+            a.set_editor_property("loading_behavior", unreal.SoundWaveLoadingBehavior.LOAD_ON_DEMAND if long else unreal.SoundWaveLoadingBehavior.PRIME_ON_LOAD)
+        except Exception as e:                                # réglage de confort : l'import reste bon sans lui
+            log("chargement par défaut pour", f.stem, ":", e)
         EAL.set_metadata_tag(a, "VC_wav", marque)
         EAL.save_loaded_asset(a, False)
     log(len(a_faire) - echecs, "sons importés,", len(fichiers) - len(a_faire), "inchangés,", echecs, "échecs")

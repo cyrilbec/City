@@ -123,7 +123,6 @@ def etape_materiaux(man):
     """Textures, matériaux maîtres (M_Surface, M_BoisPeint, M_Plaque, M_Vegetal, M_Verre, M_Vitrine, M_Emissif), instances MI_<matériau>
     et fichier de correspondance : tout est dans materiaux_ue.py (graphes décrits en Python)."""
     sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-    import importlib
     import graphe_mat
     import materiaux_ue
     importlib.reload(graphe_mat)
@@ -592,7 +591,6 @@ def spawn(cls, loc=None, rot=None, label=None, dossier=None, partout=False):
 def lumiere(cams, man):
     """Soleil, ciel, nuages, brume, post-traitement (voir ciel.py ; les acteurs existants sont mis à jour en place)."""
     sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-    import importlib
     import ciel
     importlib.reload(ciel)
     ciel.applique_jour(cams)
@@ -601,7 +599,6 @@ def lumiere(cams, man):
 def etape_lumiere():
     """Réapplique l'éclairage au niveau existant, sans le reconstruire (VC_MODE=nuit pour le mode de nuit)."""
     sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-    import importlib
     import ciel
     importlib.reload(ciel)
     cams = lit_json(EXPORT / "cameras.json")
@@ -620,7 +617,6 @@ def etape_lumiere():
 def etape_lampes():
     """Recrée seulement les lampes de nuit (lanternes et réverbères à gaz proches des vues), sans reprendre le ciel ni parcourir tout le niveau."""
     sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-    import importlib
     import ciel
     importlib.reload(ciel)
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -1028,7 +1024,6 @@ def main():
         sauve_etape("ambiance")
     if "collisions" in etapes:                             # le promeneur ne traverse plus tables, voitures, passants... : voir collisions.py et docs/UNREAL.md
         sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-        import importlib
         importlib.reload(collisions)
         collisions.main()
         sauve_etape("collisions")

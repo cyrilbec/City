@@ -8,5 +8,6 @@ public class VCAnimaux : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
 		PrivateDependencyModuleNames.AddRange(new string[] { "CableComponent", "Json" });
+		PrivateIncludePathModuleNames.Add("VCFoule");             // VCVolOiseau.h seulement (tout en ligne) : pas de lien entre les deux greffons
 	}
 }

@@ -110,9 +110,32 @@ def chaussee(st):
     return st["width"] - 2 * st["sidewalk"]
 
 
+def fermee(city, lab, p, q):
+    """Tronçon p-q sans voitures : rue piétonne, rue fermée, ou l'un des trois côtés dallés de la place Jackson (St. Peter, Chartres, St. Ann ; la rue large qui longe
+    le quatrième, Decatur, reste ouverte), comme dans la vraie ville."""
+    S = city["streets"]
+    if S[lab]["class"] == "pedestrian" or lab in FERMEES:
+        return True
+    if S[lab]["class"] == "main":
+        return False
+    x, y = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+    for l in city["landmarks"]:
+        if l["type"] == "jackson_square":
+            h = l["depth"] / 2
+            cx, cy = l["origin"][0] - math.sin(l["angle"]) * h, l["origin"][1] + math.cos(l["angle"]) * h
+            if max(abs(x - cx), abs(y - cy)) < max(l["width"], l["depth"]) / 2 + 13.5:      # même zone que `calm` de blender/street.py
+                return True
+    return False
+
+
+INVERSES = {"St. Peter St", "St. Ann St"}              # leur bout côté fleuve est fermé : Chartres sort par St. Peter et revient par St. Ann, sans impasse
+
+
 def sens_unique(city, lab, u):
     """Sens de circulation sur une rue à sens unique, comme street.py : +1 si on roule dans le sens de u."""
     e = 1 if sum(map(ord, lab)) % 2 else -1
+    if lab in INVERSES and any(l["type"] == "jackson_square" for l in city["landmarks"]):
+        e = -e
     return e if (u[0] + u[1] > 0) else -e
 
 
@@ -158,9 +181,9 @@ def ruelles_pietonnes(city, net):
     S = city["streets"]
     for c in city["centerlines"]:
         lab = c["street"]
-        if S[lab]["class"] != "pedestrian" and lab not in FERMEES:
-            continue
         p, q = c["pts"][0], c["pts"][-1]
+        if not fermee(city, lab, p, q):
+            continue
         L = math.dist(p, q)
         u = unit(p, q)
         road = chaussee(S[lab])
@@ -311,9 +334,9 @@ def voies(city):
     for c in city["centerlines"]:
         lab = c["street"]
         st = S[lab]
-        if st["class"] == "pedestrian" or lab in FERMEES:
-            continue
         p, q = c["pts"][0], c["pts"][-1]
+        if fermee(city, lab, p, q):
+            continue
         u = unit(p, q)
         road = chaussee(st)
         one = road < 10
@@ -344,9 +367,9 @@ def stationnement(city):
         sg = 1 if area(pts) > 0 else -1
         for i in range(n):
             lab = labs[i]
-            if lab not in S or lab in FERMEES or S[lab]["class"] == "pedestrian" or chaussee(S[lab]) <= 6.5:
-                continue
             p, q = pts[i], pts[(i + 1) % n]
+            if lab not in S or fermee(city, lab, p, q) or chaussee(S[lab]) <= 6.5:
+                continue
             L = math.dist(p, q)
             u = unit(p, q)
             v = (-sg * u[1], sg * u[0])

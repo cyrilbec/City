@@ -14,6 +14,9 @@ class UMaterialInterface;
 class USkeletalMesh;
 class USkeletalMeshComponent;
 class UVCAnimauxAnim;
+struct FVCBoucle;
+struct FVCReglesVol;
+struct FVCTrajet;
 
 UCLASS()
 class VCANIMAUX_API AVCAnimauxActeur : public AActor
@@ -87,6 +90,7 @@ struct FVCPigeon
 	double Yaw = 0.0, Roulis = 0.0, T0 = 0.0, Duree = 1.0, Fin = 0.0, Depart = 0.0, Rayon = 400.0, Haut = 350.0;
 	int32 Etat = 0;                                 // 0 au sol, 1 marche, 2 vole vers Autre, 3 tour avec le groupe
 	bool bParti = false;                            // Etat du BP_Pigeon au tour précédent
+	double Allure = 0.0;                            // cm/s mesurés sur l'acteur suivi (vc.oiseaux 1)
 };
 
 struct FVCMouette
@@ -96,6 +100,10 @@ struct FVCMouette
 	double Yaw = 0.0, Roulis = 0.0, Fin = 0.0, Bat = 0.0;
 	int32 Perchoir = INDEX_NONE, Vol = INDEX_NONE;
 	int32 Etat = 0;                                 // 0 posée, 1 en vol, 2 revient se poser
+	// vc.oiseaux 1 : sur des courbes vérifiées (Data/oiseaux.json)
+	TSharedPtr<FVCTrajet> Tr;                       // départ ou retour ; nul : posée ou sur sa boucle
+	int32 Boucle = INDEX_NONE;
+	double S = 0.0, Vit = 0.0, Tangage = 0.0;
 };
 
 UCLASS()
@@ -104,6 +112,7 @@ class VCANIMAUX_API UVCAnimauxSousSysteme : public UTickableWorldSubsystem
 	GENERATED_BODY()
 
 public:
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
@@ -121,7 +130,7 @@ private:
 	void Montre(FVCBete& B, bool bMontre);
 	bool Joue(FVCBete& B, FName Clip, float Fondu = .2f, float Cadence = 1.f, bool bBoucle = true, float Debut = -1.f);
 	double DureeClip(FName Espece, FName Clip) const;
-	void Place(FVCBete& B, const FVector& P, double Yaw, double Roulis = 0.0);
+	void Place(FVCBete& B, const FVector& P, double Yaw, double Roulis = 0.0, double Tangage = 0.0);
 	void Regard(FVCBete& B, const FVector& P, double Yaw, double HautTete, double Poids);
 	bool Sol(const FVector& P, double Dessus, double Dessous, const AActor* Sauf, double& Z) const;
 
@@ -132,7 +141,10 @@ private:
 	void RecensePigeons();
 	void TickPigeon(FVCPigeon& D, float Dt);
 	void Rend(FVCPigeon& D);
+	void SuitPigeon(FVCPigeon& D, const AActor* A, float Dt);
 	void TickMouettes(float Dt);
+	void TickMouettesGuidees(float Dt);
+	bool ChargeVols();
 
 	UPROPERTY() TObjectPtr<AVCAnimauxActeur> Acteur;
 	UPROPERTY() TObjectPtr<AActor> Hote;
@@ -149,6 +161,11 @@ private:
 	TArray<TWeakObjectPtr<AActor>> TousPigeons;
 	TArray<TPair<FVector, double>> Perchoirs;
 	TArray<FVol> Vols;
+	struct FPerchoirVol { FVector P = FVector::ZeroVector; double Lacet = 0.0; int32 Boucle = 0; double UDepart = 0.0, URetour = 0.0; FVector D1, D2, R1, R2; };
+	TArray<FPerchoirVol> PerchoirsVol;
+	TArray<TSharedPtr<FVCBoucle>> Boucles;
+	TSharedPtr<FVCReglesVol> ReglesMouette;
+	bool bVolsLus = false, bGuidees = false;
 	FDoubleProperty* PEtat = nullptr;
 	FVector Cam = FVector::ZeroVector, Pion = FVector::ZeroVector, VPion = FVector::ZeroVector;
 	bool bPion = false, bLu = false, bEchec = false;

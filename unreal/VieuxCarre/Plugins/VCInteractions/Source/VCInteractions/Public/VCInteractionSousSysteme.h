@@ -17,6 +17,8 @@
 //    de son côté (TwoBoneIK des bras d'ABP_Camille, ceux de l'accoudoir, l'autre bras gardé à sa place). Un vantail s'arrête s'il allait
 //    heurter Camille. Une porte fermée par défaut qu'on a ouverte (Napoléon) se referme seule au bout de 20 à 30 s (`vc.porte.refermer`),
 //    quand Camille n'est ni dans l'embrasure ni sur la trajectoire d'un vantail ; la cathédrale et les portes ouvertes par défaut ne bougent pas.
+//  - intérieurs (greffon VCCommerces) : l'acteur d'une salle présente porte des étiquettes `vc_siege=x,y,z,lacet,hauteur` et `vc_lampe=x,y,z,clé` ;
+//    fauteuils, canapés et bancs s'utilisent comme une chaise, une lampe à pied ou de chevet s'allume et s'éteint (« F  Éteindre la lampe »).
 // La touche E reste au dialogue : F ne parle jamais, E ne fait jamais asseoir.
 #pragma once
 
@@ -50,6 +52,7 @@ public:
 
 private:
 	void SurAction();
+	void SurSaut();
 	TWeakObjectPtr<APlayerController> Controleur;
 };
 
@@ -66,6 +69,19 @@ public:
 
 	/** Touche F. */
 	void Action();
+
+	/** Siège qui bouge (barque du bayou) : à rappeler à chaque image ; assied Camille au premier appel. Assise et Plancher : hauteurs du monde (cm). */
+	bool SiegeMobile(const FVector& Assise, float Lacet, float Plancher);
+	void QuitterSiege();
+
+	/** Espace : saute, ou franchit le garde-corps ou le muret devant elle (VCChute.cpp). */
+	UFUNCTION(BlueprintCallable, Category = "Interactions")
+	void Sauter();
+	/** Végétation à hauteur de buste devant Camille (0 rien, 1 dense), à rappeler à chaque image : elle l'écarte des mains. */
+	void Broussaille(float Densite);
+	/** Mains occupées à écarter : poids du geste et positions (monde). */
+	float Mains(FVector& G, FVector& D) const;
+	bool bMarcheEssai = false;               // essais automatiques : comme une touche de marche tenue
 
 	/** État en JSON (pour Python : unreal.VCInteractionSousSysteme.etat(monde)). */
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
@@ -93,8 +109,8 @@ public:
 	static bool Porte(const UObject* Contexte, const FString& Nom, bool bOuvrir, bool bImmediat);
 
 private:
-	enum class EEtat : uint8 { Libre, Approche, Entree, Assise, Sortie, Retour, AccApproche, AccTourne, AccEntree, Accoudee, AccSortie };
-	enum class EGenre : uint8 { Banc, Chaise, Rambarde };
+	enum class EEtat : uint8 { Libre, Approche, Entree, Assise, Sortie, Retour, AccApproche, AccTourne, AccEntree, Accoudee, AccSortie, Vol };
+	enum class EGenre : uint8 { Banc, Chaise, Rambarde, Lampe };
 	struct FPoint
 	{
 		EGenre Genre = EGenre::Banc;
@@ -102,6 +118,9 @@ private:
 		float Lacet = 0.f;                    // sens où regarde Camille assise ou accoudée
 		float Siege = 45.f;                   // hauteur de l'assise au-dessus de Pos
 		bool bTable = false;
+		int32 Cle = 0;                        // lampe : clé de VCCommerces
+		bool bEteinte = false;
+		bool bSalle = false;                  // point d'une salle : pas à travers les murs
 	};
 	struct FPlan                            // ce qu'il faut pour un point, calculé au choix
 	{
@@ -119,6 +138,8 @@ private:
 	void ChargerPoints();
 	void RecenserAssis();
 	bool PrepareMeshInter();
+	void RecenserSalles(const TArray<FString>& Marques);
+	void BasculerLampe(int32 I);
 	FPlan Planifier(int32 I);
 	int32 Proche(FPlan* Plan);
 	bool Lancer(int32 I, const FPlan& P);
@@ -171,6 +192,29 @@ private:
 	bool GeneRefermer(const FBaie& B) const;      // Camille dans l'embrasure ou sur la trajectoire d'un vantail
 	void ArmerRefermer(FBaie& B);
 	void TickMain(float Dt);
+
+	// saut, chute, végétation (VCChute.cpp)
+	enum class EVol : uint8 { Rien, Elan, Franchir, Air, Sol, ATerre };
+	UAnimSequence* AnimVol(const TCHAR* Nom);
+	bool JouerVol(const TCHAR* Nom, float T0, float InFondu, float Vitesse, bool bBoucle);
+	class UVCPoseAnim* PoseVol() const;
+	void BloquerMarche(bool bOui);
+	void GuetterChute(float Dt);
+	void Recevoir();
+	void Cesser();
+	void TickVol(float Dt);
+	void TickBroussaille(float Dt);
+	void Noter(const FString& Mot);
+	UPROPERTY(Transient)
+	TMap<FString, TObjectPtr<UAnimSequence>> AnimsVol;
+	EVol Vol_ = EVol::Rien;
+	float AirT = 0.f, ZHaut = 0.f, VitAir = 0.f, Lente = 0.f, Fondu = 0.35f, SortieLibre = 0.f, HChute = 0.f, FrT0 = 0.f, FrT1 = 1.f;
+	bool bRacine = false, bMarcheBloquee = false;
+	FVector FrA = FVector::ZeroVector, FrB = FVector::ZeroVector, VitVol = FVector::ZeroVector;
+	float FrHaut = 0.f, FrMilieu = 0.f;
+	float BrDens = 0.f, BrAlpha = 0.f, BrPhase = 0.f;
+	double BrVu = -10.0;
+
 	TArray<FVantail> Vantaux;
 	TArray<FBaie> Baies;
 	bool bPortesLues = false;
@@ -187,6 +231,7 @@ private:
 
 	TArray<FPoint> Pts;
 	bool bPtsLus = false;
+	int32 PtsFixes = 0;                      // au-delà : points des salles présentes, relus à chaque recensement
 	TArray<FVector> Assis;                   // figurants assis (position de l'acteur)
 	double ProchainRecensement = 0.0;
 	double Horloge = 0.0;
@@ -231,6 +276,8 @@ private:
 	double ProchainChoix = 0.0;
 	TSharedPtr<SWidget> Invite;
 	bool bArreterSortie = false;
+	bool bMobile = false;                    // assise dans la barque
+	double MobileZ = 0.0;                    // hauteur de la capsule pendant ce temps
 	FVector AccMainG = FVector::ZeroVector, AccMainD = FVector::ZeroVector, AccCoudeG = FVector::ZeroVector, AccCoudeD = FVector::ZeroVector;
 	FQuat AccBuste1 = FQuat::Identity, AccBuste2 = FQuat::Identity;
 	FRotator PoignetG = FRotator::ZeroRotator, PoignetD = FRotator::ZeroRotator;

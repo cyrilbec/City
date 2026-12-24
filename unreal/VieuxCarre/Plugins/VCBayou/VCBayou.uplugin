@@ -1,0 +1,36 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Bayou",
+	"Description": "Bayou jouable : plantes, betes, barque, heure du jour, lieux. Voir docs/BAYOU.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VCBayou",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "VCInteractions",
+			"Enabled": true
+		},
+		{
+			"Name": "VCMeteo",
+			"Enabled": true
+		},
+		{
+			"Name": "VCReglages",
+			"Enabled": true
+		}
+	]
+}

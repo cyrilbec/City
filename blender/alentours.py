@@ -499,7 +499,7 @@ def riverfront(city, b, inst, ys, gx0, gx1):
         d = rng.uniform(D["crest"] + 4, D["slope"] - 2)
         tree(f"tree{rng.randrange(3)}", x + rng.uniform(-5, 5), Y(d), zz(d), rng.uniform(.8, 1.15), rng.uniform(0, 6.3))
         if rng.random() < .6:
-            tree(rng.choice(("palm0", "palm1")), x + 9, Y(D["crest"] + 2.5), zc, rng.uniform(.85, 1.1), rng.uniform(0, 6.3))
+            tree(rng.choice(("palm0", "palm1")), x + 9, Y(D["crest"] + 2.5), zz(D["crest"] + 2.5), rng.uniform(.85, 1.1), rng.uniform(0, 6.3))
         x += rng.uniform(14, 26)
     chairs = []
     if jack:

@@ -2,6 +2,7 @@
 
 python tools/assets.py            liste les fichiers et leur taille, sans rien télécharger
 python tools/assets.py --fetch    télécharge dans assets/ ; chaque fichier est vérifié par son MD5
+python tools/assets.py --interieurs [--fetch]   seulement les meubles et matières des intérieurs (M19)
 """
 import hashlib
 import http.client
@@ -26,6 +27,16 @@ MODELS = """jacaranda_tree tree_small_02 fern_02 potted_plant_01 potted_plant_02
 water_manhole_cover outdoor_table_chair_set_01 standing_chalkboard_01 utility_box_01 covered_car grass_medium_01 island_tree_01 shrub_01 shrub_04 periwinkle_plant weed_plant_02 flower_heliophila anthurium_botany_01
 calathea_orbifolia_01 utility_box_02 security_camera_01 modular_metal_gutter exterior_aircon_unit planter_box_01 planter_pot_clay
 wine_barrel_01 plastic_crate_01 cardboard_box_01 hand_truck garden_hose_wall_mounted_01 bark_debris_01""".split()
+# meubles et matières des intérieurs (M19, accord du 23/12) : glTF 1k et matières 2k (couleur, normale DirectX, occlusion-rugosité-métal), à part dans assets/interieurs,
+# que la construction de la ville ne lit pas (HORS_VILLE_ASSETS de generate.py). Lus par tools/commerces_blender.py et unreal/scripts/commerces.py.
+INT_TEXTURES = """quatrefoil_jacquard_fabric velour_velvet patterned_plaster_wall herringbone_parquet wood_floor_worn marble_tiles brown_leather""".split()
+INT_MODELS = """ArmChair_01 Sofa_01 sofa_02 sofa_03 GothicBed_01 GothicCabinet_01 GothicCommode_01 ClassicConsole_01 ClassicNightstand_01 CoffeeTable_01 Ottoman_01 Rockingchair_01 WoodenChair_01
+WoodenTable_01 dining_table dining_chair_02 bar_chair_round_01 chinese_cabinet chinese_commode drawer_cabinet gallinera_table gallinera_chair mid_century_lounge_chair old_bed_frame
+ornate_mirror_01 painted_wooden_cabinet painted_wooden_shelves round_wooden_table_01 side_table_01 vintage_cabinet_01 vintage_day_bed wooden_bookshelf_worn wooden_display_shelves_01
+wooden_stool_01 CashRegister_01 ceiling_fan electric_stove Chandelier_01 Chandelier_02 Chandelier_03 brass_candleholders lantern_chandelier_01 desk_lamp_arm_01 vintage_oil_lamp
+wooden_candlestick wine_bottles_01 brass_vase_01 brass_vase_02 brass_vase_03 antique_ceramic_vase_01 ceramic_vase_01 ceramic_vase_02 ceramic_vase_03 book_encyclopedia_set_01
+fancy_picture_frame_01 fancy_picture_frame_02 hanging_picture_frame_01 hanging_picture_frame_02 mantel_clock_01 marble_bust_01 vintage_grandfather_clock_01 vintage_suitcase treasure_chest
+throw_pillows_01 potted_plant_04 wall_clock wicker_basket_01 croissant carrot_cake strawberry_chocolate_cake boombox chess_set brass_goblets""".split()
 SKIES = ["kloofendal_48d_partly_cloudy_puresky"]
 
 # statuette de Clark Mills (1855), même composition que la statue de Jackson Square ; numérisée par la National Portrait Gallery
@@ -118,6 +129,19 @@ def wanted():
     yield from {i[2]: i for i in github()}.values()
 
 
+def wanted_interieurs():
+    with ThreadPoolExecutor(8) as ex:
+        tex, mod = list(ex.map(api, INT_TEXTURES)), list(ex.map(api, INT_MODELS))
+    for n, d in zip(INT_TEXTURES, tex):
+        for key, short in (("Diffuse", "diff"), ("nor_dx", "nor_dx"), ("arm", "arm")):
+            yield "matières", n, f"interieurs/textures/{n}/{short}.jpg", d[key]["2k"]["jpg"]
+    for n, d in zip(INT_MODELS, mod):
+        g = d["gltf"]["1k"]["gltf"]
+        yield "meubles", n, f"interieurs/models/{n}/{n}.gltf", g
+        for rel, f in g["include"].items():
+            yield "meubles", n, f"interieurs/models/{n}/{rel}", f
+
+
 def fetch(item):
     _, _, rel, f = item
     dst = Path(os.path.abspath(OUT / rel))
@@ -142,7 +166,7 @@ def fetch(item):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    items = list(wanted())
+    items = list(wanted_interieurs() if "--interieurs" in sys.argv else wanted())
     tot = {}
     for cat, n, _, f in items:
         tot.setdefault((cat, n), [0, 0])

@@ -13,6 +13,7 @@ blender -b --factory-startup -P tools/export_passants.py -- <dossier de sortie> 
               passants.json (après un changement de `people.HAT_DROP` ou de `people.hat`)
   --tetes : ne réécrit que les FBX des personnages (tous, ou ceux de --perso) et leur ligne de passants.json : à faire quand les têtes
               MetaHuman (`blender/tetes_mh.py`) changent ; plusieurs processus peuvent se partager les personnages par --perso
+  --teints : ne recalcule que `teint` (peau du corps ramenée à celle du visage) dans passants.json, sans réécrire de FBX ; ensuite, `VC_FOULE=placer`
   --ajouter : n'exporte que les clips absents de passants.json (ou ceux de --clips), sans toucher aux personnages, et les ajoute
               au manifeste existant (gestes de conversation de `people/gestes/`, chantier M8) ; foule.py n'importera que ceux-là
   verification.json                                   avec --verifier : réimport de chaque fichier dans Blender (os, clips, points)
@@ -37,7 +38,7 @@ import people  # noqa: E402
 
 def options():
     a = sys.argv[sys.argv.index("--") + 1:]
-    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False, "ajouter": False, "tetes": False}
+    o = {"dir": Path(a[0]).resolve(), "perso": None, "variantes": 2, "clips": None, "tous": True, "verifier": False, "coiffes": False, "ajouter": False, "tetes": False, "teints": False}
     i = 1
     while i < len(a):
         t = a[i]
@@ -56,6 +57,8 @@ def options():
             o["ajouter"] = True
         elif t == "--tetes":
             o["tetes"] = True
+        elif t == "--teints":
+            o["teints"] = True
         elif t == "--verifier":
             o["verifier"] = True
         i += 1
@@ -133,6 +136,29 @@ def export_people(who, out, count, log, seulement=None):
     return res
 
 
+def teints(out, who_all, log):
+    """`teint` de chaque personnage à tête MetaHuman, d'après la peau de ses mains (passants.peau_mains)."""
+    f = out / "passants.json"
+    m = json.loads(f.read_text(encoding="utf-8"))
+    for who in who_all:
+        ps = [p for p in m["personnages"] if p["personnage"] == who and p.get("mh")]
+        if not ps:
+            continue
+        clear()
+        dossier = ROOT / "assets" / "people" / who
+        obs = people.load(next(dossier.glob("*.fbx")))
+        mesh = max((o for o in obs if o.type == "MESH"), key=lambda o: len(o.data.polygons))
+        nue = P.peau_mains(mesh, dossier)
+        if nue is None:
+            log(who, ": mains couvertes, teint gardé")
+            continue
+        for p in ps:
+            t = P.teint_mh(p["mh"]["nom"], nue)
+            log(p["personnage"], p["variante"], p["teint"], "->", list(t), "clarté x%.2f" % (sum(a * b for a, b in zip(t, nue)) / max(1e-6, sum(a * b for a, b in zip(p["teint"], nue)))))
+            p["teint"] = list(t)
+    f.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def verifier(out, manifest, log):
     """Réimporte chaque FBX dans une scène vide : nombre d'os, clips, plage d'images, sommets, groupes de sommets."""
     rep = {"personnages": [], "animations": []}
@@ -186,6 +212,9 @@ def main():
     who_all = o["perso"] or people.names(tous=True)
     if o["ajouter"]:
         ajouter(o, out, who_all, log)
+        return
+    if o["teints"]:
+        teints(out, who_all, log)
         return
     if o["tetes"]:                                    # personnages seuls (têtes MetaHuman), part par part : passants.json n'est touché que pour eux
         import os

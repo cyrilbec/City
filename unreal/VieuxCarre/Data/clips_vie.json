@@ -19,5 +19,7 @@
  "essuie_front": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 8.0},
  "promene_chien": {"sexes": ["F", "M"], "boucle": true, "posture": "marche", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 4.8, "base": "marche", "vitesse_ms": {"F": 1.214, "M": 1.012}},
  "adosse_mur": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 14.0, "mur": 24.0},
- "photo_appareil": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "appareil_photo", "main": "R", "decalage": [6.57, -2.95, 0.81], "rotation": [11.8, 13.05, -91.53], "duree": 10.0, "decalage_F": [6.47, -2.74, 0.6], "decalage_M": [6.68, -3.15, 1.03]}
+ "photo_appareil": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "appareil_photo", "main": "R", "decalage": [6.57, -2.95, 0.81], "rotation": [11.8, 13.05, -91.53], "duree": 10.0, "decalage_F": [6.47, -2.74, 0.6], "decalage_M": [6.68, -3.15, 1.03]},
+ "essuie_comptoir": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": "chiffon", "main": "R", "decalage": [8.57, -1.69, 0.55], "rotation": [-175.97, -77.51, -92.82], "duree": 14.0, "comptoir": [35, 108], "decalage_F": [8.6, -1.45, 0.35], "decalage_M": [8.55, -1.94, 0.75]},
+ "range_comptoir": {"sexes": ["F", "M"], "boucle": true, "posture": "debout", "objet": null, "main": "R", "decalage": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "duree": 13.0, "comptoir": [35, 108]}
 }

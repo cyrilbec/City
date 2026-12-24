@@ -153,6 +153,10 @@ def suite(phase):
 
 
 def tick(dt):
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+    if w and os.environ.get("VC_PERSO") and not etat.get("perso_regle"):   # héros masculin (réglage « Personnage », VCReglages actif)
+        etat["perso_regle"] = True
+        unreal.SystemLibrary.execute_console_command(w, "vc.personnage " + os.environ["VC_PERSO"])
     try:
         tick_interne()
     except Exception:

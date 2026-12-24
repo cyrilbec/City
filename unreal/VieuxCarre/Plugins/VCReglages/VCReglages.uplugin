@@ -10,6 +10,7 @@
 	"CanContainContent": false,
 	"Installed": false,
 	"Modules": [
+		{ "Name": "VCChargement", "Type": "Runtime", "LoadingPhase": "PreLoadingScreen", "PlatformAllowList": [ "Win64" ] },
 		{
 			"Name": "VCReglages",
 			"Type": "Runtime",
