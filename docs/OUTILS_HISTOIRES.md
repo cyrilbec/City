@@ -10,6 +10,18 @@
 4. Un outil incomplet ou faux se corrige sur place, et la ligne est mise à jour. Pas de deuxième script à côté.
 5. La qualité des histoires et des graphismes passe avant l'économie de tokens : le script fait le répétitif, le modèle écrit et juge les images.
 
+## Après chaque histoire : rendre la suivante moins chère
+
+Une histoire n'est finie qu'une fois ces cinq points faits.
+
+1. **Tout ce qui a été fait deux fois à la main** devient un outil, ou une option d'un outil existant.
+2. **Tout défaut trouvé en jeu** devient un contrôle dans `tools/verif_histoires.py`, pour ne plus jamais lancer Unreal pour le découvrir.
+3. **Toute scène réussie** (dîner, filature, mort…) entre dans la bibliothèque de scènes, réglable par ses données.
+4. **Tout lieu ou cadrage validé** entre dans le catalogue des lieux ; toute voix validée, dans la fiche des personnages.
+5. **Une ligne dans `docs/JOURNAL_HISTOIRES.md`** : coût, essais, ce qui a coincé, ce qui a été ajouté.
+
+Avant d'en commencer une, lire ce journal : si le même blocage y figure deux fois, le corriger d'abord. Si une histoire coûte plus que la précédente sans être plus riche, dire pourquoi dans le journal.
+
 ## Outils existants
 
 | Commande | À quoi il sert |
