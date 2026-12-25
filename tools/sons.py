@@ -228,7 +228,7 @@ def depuis_plan(city, vie):
         fx, fy = F.p(0, sq["depth"] / 2 + FONTAINE_FY)
         sources.append({"id": "fontaine_jackson", "son": "fontaine", "x": r2(fx), "y": r2(fy), "z": .9, "portee": 28., "heures": [0., 24.],
                         "note": "même centre que unreal/scripts/fontaine.py"})
-        # fanfare de Wendell : devant la grille côté cathédrale (docs/HISTOIRE.md, lundi 21 h)
+        # fanfare de Wendell : devant la grille côté cathédrale (le soir, 21 h)
         P, N = vie["pietons"], vie["pietons"]["noeuds"]
         grille = {i for e in P["aretes"] if e["type"] == "grille" for i in (e["a"], e["b"])}
         gx, gy = F.p(0, sq["depth"])

@@ -73,10 +73,6 @@ Après le premier essai, les suivants partent du dernier acte qui donne la même
 | `python tools/histoires/infiltration.py <id> <étape>` | étape « infiltrer » : rejoue les rondes hors d'Unreal et dit quand partir sans être vu (valeur d'« attendre » du premier point d'`essai`) |
 | `tools/histoires/ecriture.py` | aides Python pour écrire `histoire.json` (`Histoire`, `L`, `N`, `Dit`, `A`, `personne`) |
 
-## Anciens scripts
-
-`tools/histoires_essais/` : copie brute du brouillon de l'agent de la mécanique (générateurs d'histoires, corrections ponctuelles). Chemins temporaires en dur, **pas utilisables tels quels** ; les outils repris et propres sont dans `tools/histoires/`. Seuls les générateurs d'histoires (`pilote.py`, `long_chien.py`, `histoire*.py`, `fins.py`) peuvent servir de référence.
-
 ## Ce qui manque
 
 - La **bibliothèque de scènes** (dîner, filature, infiltration, mort), réglable par ses données : la commencer avec la prochaine histoire, à partir d'une scène réussie en jeu.

@@ -1,4 +1,4 @@
-"""Dialogues écrits du jeu (docs/SCENARIO_CHAPITRE1.md) -> unreal/VieuxCarre/Data/recit/chapitre1.json, avec contrôle.
+"""Dialogues écrits du jeu (docs/archives/SCENARIO_CHAPITRE1.md) -> unreal/VieuxCarre/Data/recit/chapitre1.json, avec contrôle.
 
 python tools/ecrit_recit.py [--voix]        --voix : liste les répliques à enregistrer (identifiant, personnage, jeu, texte)
 

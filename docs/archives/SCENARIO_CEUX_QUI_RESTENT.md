@@ -1,6 +1,8 @@
 # « Ceux qui restent » : histoire du jeu, validée le 23/12/2026
 
-Demande de l'utilisateur : « de l'action, des sentiments ambigus, comme RDR 2. Pas de bien ou mal ». **Validée par l'utilisateur.** Remplace `HISTOIRE.md` et les versions de `ancien_recit/`. Premières scènes : `SCENARIO_CHAPITRE1.md`. Plus de confrérie, de malédiction ni d'énigme historique : une famille de voleurs, une trahison, un quartier qui disparaît. Personnages, commerces et événements d'aujourd'hui inventés ; rien n'est repris de RDR 2, seulement ce qui le rend fort : une bande qu'on aime, un chef qui vacille, un monde qui finit.
+**Archivé le 25/12/2026** : le jeu avance désormais par petites histoires (`docs/HISTOIRES.md`).
+
+Demande de l'utilisateur : « de l'action, des sentiments ambigus, comme RDR 2. Pas de bien ou mal ». **Validée par l'utilisateur.** Remplaçait des récits antérieurs, supprimés le 25/12. Premières scènes : `SCENARIO_CHAPITRE1.md`. Plus de confrérie, de malédiction ni d'énigme historique : une famille de voleurs, une trahison, un quartier qui disparaît. Personnages, commerces et événements d'aujourd'hui inventés ; rien n'est repris de RDR 2, seulement ce qui le rend fort : une bande qu'on aime, un chef qui vacille, un monde qui finit.
 
 ## En une phrase
 

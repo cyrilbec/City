@@ -15,7 +15,7 @@ Cinq règles tranchent tous les cas douteux :
 2. **Tout a une cause.** Aucun événement important ne tombe du hasard ; le joueur peut remonter à l'origine.
 3. **Personne ne sait tout.** Chacun agit d'après ce qu'il a vu ou entendu, même si c'est faux.
 4. **Toute suite se voit** : boutique fermée, chaise vide, regard changé.
-5. **Les règles décident, l'IA n'écrit que des mots.** Le modèle local ne crée ni événement, ni secret, ni argent.
+5. **Les règles décident, les textes sont écrits d'avance.** Aucun modèle de langage en jeu (décision de l'utilisateur).
 
 Le ton et les limites de `REGLES_HISTOIRES.md` restent valables : roman noir, aucun bon choix signalé, aucune arme montrée, aucun combat, aucun enfant mêlé à l'intrigue.
 
@@ -176,7 +176,7 @@ Il **ne crée aucun événement**. Il choisit, parmi ce que la simulation produi
 - **Répliques écrites à l'avance**, rangées par intention (réclamer, avouer, nier, supplier, remercier…), par humeur et par personnage. Pour l'essai : 10 habitants × 20 intentions × 3 variantes, soit **600 répliques**, plus une centaine sur les faits précis. À comparer aux 358 d'« Oncle Désiré ».
 - **Texte seul d'abord.** Les voix ne sont générées qu'une fois l'essai jugé bon.
 - Une voix enregistrée ne peut pas insérer un nom variable : les répliques qui nomment quelqu'un sont enregistrées pour chaque nom possible, les autres disent « lui », « cette femme », « votre ami ».
-- **Conversation libre** (touche E) : facultative. L'état du quartier alimente la fiche du personnage. Le modèle ne peut dire que ce que l'habitant sait et accepte de révéler. Rien d'essentiel n'en dépend, car la préparation prend 26 à 45 s.
+- **Pas de conversation libre** : on parle toujours par choix, avec le lecteur de dialogues des histoires (`VCRecit`).
 
 ## 8. Réalisation
 
