@@ -57,6 +57,8 @@ S = sites()
 CHAMPS = [(-1195, -985, -205, "haute"), (-862, -560, -285, "haute"), (-545, -215, -300, "haute"), (-545, -215, -400, "jeune"),
           (212, 462, -215, "haute"), (232, 455, -330, "jeune"), (588, 905, -260, "haute"), (962, 1195, -215, "haute"), (-190, 195, -420, "haute"),
           (-1195, -900, -350, "chaume")]
+# entrée de champ (x, demi-largeur) : ni clôture ni fossé côté canne, les rangs labourés viennent jusqu'au bord de la route
+ENTREES = [(256.0, 8.0)]
 
 
 def chemins():
@@ -116,7 +118,7 @@ def relief(X, Y):
     for x0, x1, y_bas, genre in CHAMPS:
         dedans = lisse(0, 3, X - x0) * lisse(0, 3, x1 - X) * lisse(0, 3, Y - y_bas) * lisse(0, 3, (yr - 13.0) - Y)
         champ = np.maximum(champ, dedans)
-    Z = Z * (1 - champ) + champ * (.165 * np.cos(2 * math.pi * X / 1.9))
+    Z = Z * (1 - champ)                                              # les billons sont des maillages posés rang par rang (fv_billon)
     # arrière-marais au sud
     fond = lisse(-430.0, -470.0, Y)
     Z = Z * (1 - fond) + fond * (-.75 + .35 * bruit(X, Y, 31.0, 5))
@@ -135,7 +137,8 @@ def relief(X, Y):
     plat = lisse(7.5, 5.2, d)
     Z = Z * (1 - plat) + plat * (.14 - .012 * np.minimum(d, 4.0))
     terre = np.maximum(terre, lisse(5.6, 4.4, d) * lisse(3.2, 3.6, d))
-    fosse = np.maximum(lisse(2.0, .5, np.abs(Y - (yr - 9.0))), lisse(2.0, .5, np.abs(Y - (yr + 9.0))))
+    ond = .45 * bruit(X, Y, 5.5, 13) + .2 * bruit(X, Y, 1.9, 17)          # les berges des fossés ne sont pas tirées au cordeau
+    fosse = np.maximum(lisse(2.0 + ond, .4, np.abs(Y - (yr - 9.0) - ond * .6)), lisse(2.0 + ond, .4, np.abs(Y - (yr + 9.0) + ond * .6)))
     champ *= 1 - lisse(12.6, 11.4, d)
     bord = np.zeros(X.shape, bool)
     for x0, x1, y_bas, genre in CHAMPS:
@@ -150,6 +153,13 @@ def relief(X, Y):
         champ = champ * (1 - lisse(l + 3.0, l + 1.2, dc))
         sol_plat = np.where(Z > -.2, Z, .02)
         Z = Z * (1 - f * .9) + f * .9 * np.where(Z < 0, .02, sol_plat * .3)
+    for xe, l in ENTREES:                                            # entrée de champ : fossé comblé, terre de labour à nu jusqu'à l'accotement
+        f = lisse(l + 1.5, l, np.abs(X - xe)) * (Y < yr)
+        fosse = fosse * (1 - f)
+        lab = f * lisse(5.6, 6.6, d) * lisse(14.0, 12.6, d)
+        champ = np.maximum(champ, lab)
+        terre = terre * (1 - lab)
+        Z = Z * (1 - f * lisse(5.2, 6.2, d) * lisse(14.0, 12.6, d))
     Z = Z - .85 * fosse
     boue = np.maximum(boue, fosse * .9)
     # digue : crête de 5 m, talus à 1 pour 3
@@ -237,12 +247,26 @@ def poses(Z, C, T, B):
     # ---- canne à sucre
     regle("fv_canne", cull=520, col=False, wpo=75, lumen=False)
     regle("fv_chaume", cull=90, col=False, ombre=False, lumen=False)
+    regle("fv_billon", cull=230, col=False, lumen=False)
     for x0, x1, y_bas, genre in CHAMPS:
         xs = np.arange(x0 + 1.0, x1 - .5, 1.9)
         xs = np.round((xs - .0) / 1.9) * 1.9                          # sur la crête des billons (cos = 1)
         for x in xs:
             y = y_bas + 1.5
-            while y < yr(x) - 12.6:
+            entree = any(abs(x - xe) < l for xe, l in ENTREES)
+            haut = yr(x) - (10.2 if entree else 12.6)
+            if genre != "chaume" and hors_sites(x, haut - 3, 6) and libre(x, haut - 3, 1.6) and val(C, x, yr(x) - 15.0) > .75:          # billons au bord de la route
+                if entree:
+                    for j in range(3):
+                        add(f"fv_billon{int(g.integers(2))}", x, haut - 5.2 + 2.6 * j, -.0, 0.0, 1.0)
+                    add("fv_billon2", x, haut + 2.6, -.0, 0.0, 1.0)
+                    yb = haut - 7.8
+                else:
+                    add("fv_billon2", x, yr(x) - 11.9, -.02, 0.0, .9)
+                    yb = haut - 2.0
+                for j in range(2):
+                    add(f"fv_billon{int(g.integers(2))}", x, yb - 2.6 * j, -.0, 0.0, 1.0)
+            while y < haut:
                 if val(C, x, y) > .75 and hors_sites(x, y, 6) and libre(x, y, 1.6) and not (genre == "haute" and x0 == -190 and y > -300):
                     if genre == "chaume":
                         add("fv_chaume", x, y, zz(x, y) - .03, math.pi * g.integers(2), g.uniform(.85, 1.15))
@@ -344,11 +368,13 @@ def poses(Z, C, T, B):
     regle("gazon", cull=42, col=False, ombre=False, lumen=False, wpo=30)
     regle("fv_herbe", cull=75, col=False, ombre=False, lumen=False, wpo=40)
     regle("fv_fleurs", cull=60, col=False, ombre=False, lumen=False, wpo=30)
+    regle("fv_gazon", cull=70, col=False, ombre=False, lumen=False, wpo=30)
     regle("roseaux", cull=130, col=False, wpo=40)
     regle("iris", cull=90, col=False, wpo=30)
     regle("palmetto", cull=220, col=False, wpo=40)
     regle("fougere", cull=60, col=False, ombre=False)
     n_herbe = 0
+    en_entree = lambda px, py: any(abs(px - xe) < l for xe, l in ENTREES) and 5.6 < yr(px) - py < 24.0
     for x in np.arange(X0 + 5, X1 - 5, .9):
         r, yd = yr(x), float(digue(x))
         for y, p in ((r - 5.2, .75), (r - 6.4, .8), (r - 7.6, .5), (r - 11.0, .7), (r - 12.4, .6), (r + 5.2, .75), (r + 6.4, .8), (r + 11.0, .8), (r + 13.0, .6), (r + 15.5, .5),
@@ -358,11 +384,13 @@ def poses(Z, C, T, B):
             px, py = x + g.uniform(-.45, .45), y + g.uniform(-.6, .6)
             if not libre(px, py, .2) or val(T, px, py) > .2 or not hors_sites(px, py, -12, ("maison",)):
                 continue
+            if en_entree(px, py):
+                continue
             q = g.random()
             if abs(y - yd) < 30:                                        # la digue est tondue : gazon court, rien de sec
-                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.4, .75))
+                add(f"fv_gazon{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.4, .75))
             elif q < .72:
-                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .02, None, g.uniform(.5, .9))
+                add(f"fv_gazon{g.integers(3)}", px, py, zz(px, py) - .02, None, g.uniform(.5, .9))
             elif q < .95:
                 add("fv_herbe0", px, py, zz(px, py) - .03, None, g.uniform(.4, .75))
             else:
@@ -370,7 +398,7 @@ def poses(Z, C, T, B):
             n_herbe += 1
         # fossés : roseaux et iris
         for y in (r - 9.0, r + 9.0):
-            if g.random() < .09 and libre(x, y, 1.5):
+            if g.random() < .09 and libre(x, y, 1.5) and not en_entree(x, y):
                 add(f"roseaux{g.integers(3)}" if g.random() < .7 else f"iris{g.integers(3)}", x, y + g.uniform(-.5, .5), zz(x, y) - .05, None, g.uniform(.45, .8))
         if g.random() < .16:                                            # bord de l'eau
             y = float(rive(x)) + g.uniform(-3, 1)
@@ -380,6 +408,26 @@ def poses(Z, C, T, B):
             y = float(rive(x)) - g.uniform(8, 20)
             if libre(x, y, 1.5):
                 add(f"palmetto{g.integers(3)}", x, y, None, None, g.uniform(.6, 1.2))
+    # au bord de la route : une charrette, des caisses et des tonneaux oubliés
+    for x, y in ((-1090, yr(-1090) + 7.4), (-1087, yr(-1087) + 7.8), (-240, yr(-240) + 7.6), (-236, yr(-236) + 7.4)):
+        add("fv_caisses", x, y, None, None, .9)
+    add("fv_charrette", -1066.0, yr(-1066) + 7.6, None, .08, 1.0)
+    add("fv_tonneau", -1070.0, yr(-1070) + 7.2, None, None, .9)
+    # lentilles d'eau, nénuphars et joncs des fossés
+    regle("fv_lentilles", cull=110, col=False, ombre=False, lumen=False)
+    g4 = np.random.default_rng(311)
+    for x in np.arange(X0 + 5, X1 - 5, 1.1):
+        for s in (-1, 1):
+            y = yr(x) + s * 9.0 + g4.uniform(-.9, .9)
+            if not libre(x, y, 1.5) or en_entree(x, y) or zz(x, y) > EAU - .08:
+                continue
+            q = g4.random()
+            if q < .72:
+                add(f"fv_lentilles{g4.integers(2)}", x, y, EAU + .012, float(g4.uniform(0, 6.28)), float(g4.uniform(.7, 1.5)))
+            for bord in (-1, 1):                                       # joncs et touffes qui mordent sur l'eau, des deux côtés
+                if g4.random() < .30:
+                    bx, by = x + g4.uniform(-.5, .5), yr(x) + s * 9.0 + bord * g4.uniform(.95, 1.75)
+                    add(f"roseaux{g4.integers(3)}" if g4.random() < .4 else f"fv_herbe{g4.integers(3)}", bx, by, zz(bx, by) - .06, None, float(g4.uniform(.4, .85)))
     # herbes folles autour des lieux et le long de l'allée
     for nom, (cx, cy, hx, hy) in S.items():
         for _ in range(int(hx * hy * 4 * {"maison": .55, "magasin": .25, "cases": .3, "sucrerie": .55, "cimetiere": .4}[nom])):
@@ -388,13 +436,13 @@ def poses(Z, C, T, B):
                 continue
             q = g.random()
             if nom == "maison":                                        # devant la maison : gazon court seulement
-                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.35, .6))
+                add(f"fv_gazon{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.35, .6))
                 continue
-            add(f"gazon{g.integers(3)}" if q < .55 else f"fv_herbe{g.integers(3)}" if q < .93 else "fv_fleurs0", px, py, zz(px, py) - .02, None, g.uniform(.45, .9))
+            add(f"fv_gazon{g.integers(3)}" if q < .55 else f"fv_herbe{g.integers(3)}" if q < .93 else "fv_fleurs0", px, py, zz(px, py) - .02, None, g.uniform(.45, .9))
     for _ in range(5200):                                             # pelouse de l'allée : rase
         px, py = g.uniform(-24, 24), g.uniform(-185, yr(0) - 13)
         if abs(px) > 2.6 and val(T, px, py) < .2:
-            add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .04, None, g.uniform(.35, .55))
+            add(f"fv_gazon{g.integers(3)}", px, py, zz(px, py) - .04, None, g.uniform(.35, .55))
     for _ in range(90):
         px, py = g.uniform(-60, 60), g.uniform(-300, -190)
         if libre(px, py, 1) and not dans_bati(px, py) and abs(px) > 18:
@@ -418,7 +466,7 @@ def poses(Z, C, T, B):
             continue
         for x in np.arange(x0, x1 - 2.9, 3.0):
             y = yr(x + 1.5) - 11.6
-            if libre(x + 1.5, y, 2.0) and hors_sites(x + 1.5, y, 3) and g.random() > .06:
+            if libre(x + 1.5, y, 2.0) and not en_entree(x + 1.5, y) and hors_sites(x + 1.5, y, 3) and g.random() > .06:
                 add("fv_barbele", x + 1.5, y, zz(x + 1.5, y) - .05, math.atan2(yr(x + 3) - yr(x), 3.0), 1.0)
     for x in np.arange(-190, 190, 3.0):                                 # devant la plantation : clôture de bois blanche, écaillée
         if abs(x + 1.5) > 5.5:
@@ -476,6 +524,7 @@ def poses(Z, C, T, B):
     pose_bati("fv_maison", hx, hy)
     pose_bati("fv_maison_interieur", hx, hy)
     pose_bati("fv_maison_draps", hx, hy)
+    pose_bati("fv_maison_tissus", hx, hy)
     add("fv_maison_vitres__verre", hx, hy, zz(hx, hy), math.pi, 1)
     pose_bati("fv_garconniere", -40.0, -218.0, math.pi - .5)
     pose_bati("fv_garconniere", 40.0, -250.0, math.pi + .35)
@@ -490,14 +539,7 @@ def poses(Z, C, T, B):
     regle("gd_m_", cull=70, col=False)
     # salon (à gauche), salle à manger (à droite), hall au milieu
     meuble("gd_m_Sofa_01", -6.6, 3.2, math.pi)
-    meuble("gd_m_ArmChair_01", -8.2, .4, -1.2)
-    meuble("gd_m_ArmChair_01", -4.6, -.2, 1.4)
-    meuble("gd_m_CoffeeTable_01", -6.4, .9)
-    meuble("gd_m_ornate_mirror_01", -9.05, .6, -math.pi / 2, 1.1)
     meuble("gd_m_vintage_grandfather_clock_01", -3.2, 4.6, math.pi)
-    meuble("gd_m_dining_table", 6.2, .6, math.pi / 2)
-    for du, dv, a in ((-1.1, -.8, -1.57), (-1.1, .8, -1.45), (1.15, -.7, 1.57), (1.2, 1.0, 1.9), (.1, -1.9, 0.0)):
-        meuble("gd_m_dining_chair_02", 6.2 + du, .6 + dv, a)
     meuble("gd_m_wooden_bookshelf_worn", 8.9, 2.8, math.pi / 2)
     meuble("gd_m_painted_wooden_cabinet", 4.6, 5.5, math.pi)
     meuble("gd_m_ClassicConsole_01", -1.75, 1.6, -math.pi / 2)
@@ -510,7 +552,7 @@ def poses(Z, C, T, B):
     meuble("gd_m_potted_plant_04", -3.7, -4.4, 0.0, .73, 1.8)
     for u, v, w in ((-7.2, 1.5, 1.0), (-4.2, -2.5, .7), (6.2, .6, .9), (0.0, -3.0, .6), (0.0, 3.4, .6)):          # salon, salle à manger, hall
         lampe(hx - u, hy - v, zz(hx, hy) + 3.3, w, "jour", 5200, 9)
-    add("lampe_tempete", hx - 6.4, hy - .9, zz(hx, hy) + .52 + .46, 0.3, 1.0)
+    add("lampe_tempete", hx - 6.4, hy - .9, zz(hx, hy) + .52 + .76, 0.3, 1.0)
     lampe(hx - 6.4, hy - .9, zz(hx, hy) + 1.15, 9.0, "nuit", 2100, 11)
     add("lampe_tempete", hx + 1.5, hy + 4.6, zz(hx, hy) + .52, 0.3, 1.0)
     lampe(hx + 1.3, hy + 4.4, zz(hx, hy) + .82, 4.0, "nuit", 2000, 8)
@@ -532,7 +574,7 @@ def poses(Z, C, T, B):
             if abs(px - x) < 3.0 and -298.8 < py < -291.4:
                 continue
             q = g2.random()
-            add(f"fv_herbe{g2.integers(3)}" if q < .7 else f"gazon{g2.integers(3)}" if q < .94 else "fv_fleurs0", px, py, zz(px, py) - .03, None, g2.uniform(.6, 1.25))
+            add(f"fv_herbe{g2.integers(3)}" if q < .7 else f"fv_gazon{g2.integers(3)}" if q < .94 else "fv_fleurs0", px, py, zz(px, py) - .03, None, g2.uniform(.6, 1.25))
     for dx, dy in ((-.45, .65), (.25, .7), (.55, .55)):
         add("fv_bougie", 76.0 + dx, -279.0 + dy, zz(76, -279), 0, g.uniform(.8, 1.2))
     lampe(76.0, -278.2, zz(76, -279) + .35, 1.6, "nuit", 1900, 5)
@@ -659,6 +701,10 @@ def vie(copies, Z):
         bete("heron_guet", x, yr(x) + s, fuit=14, quand="jour", envol=True, z=zz(x, yr(x) + s) + .02)
     for x in (-1060, -1052, -1041, -1070, -1032):
         bete("ibis", x, -190 + float(g.uniform(-12, 12)), fuit=16, quand="jour", envol=True)
+    for x, s in ((-1102, 9), (-1052, -9), (244, -9), (-120, 9), (430, -9)):
+        bete("aigrette_guet", float(x), yr(x) + s, fuit=12, quand="jour", envol=True, z=EAU + .02)
+    for x, s in ((-1118, 9), (-1074, 9), (268, -9), (-70, -9)):
+        bete("tortue", float(x), yr(x) + s, fuit=4, z=EAU + .05)
     for x in (-700, 300, 860):
         bete("aigrette_guet", float(x), float(rive(x)) - 1.5, fuit=18, quand="jour", envol=True)
     for x, y in ((-60, -276), (66, -250), (-890, yr(-930) - 46), (466, -120), (905, -40), (-300, yr(-300) - 12)):
@@ -695,8 +741,10 @@ def vie(copies, Z):
     ligne = [[round(float(x), 1), round(yr(x), 2)] for x in xs]
     depart = dict(p=[-1124.0, yr(-1124) - 3.6, 1.2], cap=0.0)
     # nappes de brume du matin, couchées sur le fleuve (et quelques-unes dans les fonds) : x, y, z, rayon
-    brumes = [[float(x), round(float(rive(x)) + 18 + 55 * ((i * 7) % 5) / 4, 1), -.6, 46 + 9 * ((i * 3) % 4)] for i, x in enumerate(range(-1150, 1200, 85))]
+    brumes = [[float(x), round(float(rive(x)) + 18 + 55 * ((i * 7) % 5) / 4 + (85 if 690 < x < 880 else 0), 1), -.6, 46 + 9 * ((i * 3) % 4)] for i, x in enumerate(range(-1150, 1200, 85))]
     brumes += [[float(x), round(float(rive(x)) + 150, 1), -.6, 85] for x in range(-1100, 1200, 170)]
+    brumes += [[float(x), round(float(rive(x)) - 14, 1), -1.2, 30 + 6 * ((i * 3) % 3)] for i, x in enumerate(range(-1110, 1200, 120)) if not 690 < x < 880]          # sur la batture, au pied de la digue
+    brumes += [[float(x), round(yr(x) - 46 - 30 * (i % 2), 1), -2.5, 34] for i, x in enumerate((-1010, -760, -480, -250, 150, 420, 700, 960))]     # au ras des champs
     brumes += [[-640.0, -250.0, -1.0, 45], [340.0, -300.0, -1.0, 50], [-90.0, -360.0, -1.0, 55], [860.0, -230.0, -1.0, 40]]
     return dict(gens=gens, marcheurs=marcheurs, chiens=chiens, mouettes=mouettes, vautours=vautours, vols=vols, betes=betes, lucioles=lucioles,
                 sons=sons, voitures=voitures, trafic=trafic, passages=passages, vapeur=vapeur, brumes=brumes, route=ligne, depart=depart,

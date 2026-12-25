@@ -103,7 +103,7 @@ def maitre_sol():
     T = lambda q, s, ech: g.tex(q + "tex", t[q], s, uv / ech)
     # la photo de gazon est celle d'une herbe sèche, jaune-brune : on n'en garde que la valeur, puis on la teinte
     gris = lambda c: g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, .22);", dict(C=c), 3, "gris")
-    herbe = gris(T("HC", "color", 210.)) * g.lerp((.23, .55, .12), (.40, .60, .16), g.ss(.30, .72, n.r)) * g.lerp(.84, 1.16, n.g_)          # herbe rase, tondue
+    herbe = gris(T("HC", "color", 210.)) * g.lerp((.24, .37, .17), (.37, .42, .21), g.ss(.30, .72, n.r)) * g.lerp(.84, 1.16, n.g_)          # herbe rase, tondue
     herbe = g.lerp(herbe, herbe * gris(g.tex("Hloin", t["HC"], "color", uv / 1730.)) * 4.3, .40)
     # taches à trois échelles : touffes sombres d'herbes folles, plaques sèches, terre nue
     v = g.custom(BRUIT + """float2 p=WP.xy;
@@ -340,7 +340,7 @@ SOLIDES = ("fv_sol_", "fv_maison", "fv_sucrerie", "fv_magasin", "fv_case", "fv_p
            "fv_garconniere", "fv_pigeonnier", "fv_citerne", "fv_poteau", "fv_cloture", "fv_barbele", "fv_grille", "fv_boite", "fv_panneau", "fv_borne", "fv_tonneau", "fv_caisses",
            "fv_banc", "fv_charrette", "fv_pompe", "fv_chaudron")
 VOXELS = ("fv_canne", "fv_saule", "fv_cheminee")
-AIRE = ("fv_chene", "fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbele", "fv_fil", "fv_grille")
+AIRE = ("fv_chene", "fv_gazon", "fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbele", "fv_fil", "fv_grille")
 
 
 def maillages():

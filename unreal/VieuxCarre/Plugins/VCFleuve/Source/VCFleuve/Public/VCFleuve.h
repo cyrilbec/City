@@ -136,6 +136,7 @@ private:
 	TWeakObjectPtr<UDirectionalLightComponent> Soleil;
 	TWeakObjectPtr<USkyLightComponent> Ciel;
 	TWeakObjectPtr<UExponentialHeightFogComponent> Brume;
+	TWeakObjectPtr<class USkyAtmosphereComponent> Atmo;
 	TWeakObjectPtr<UStaticMeshComponent> Etoiles, Roue;
 	TSharedPtr<SWidget> Ecran;
 

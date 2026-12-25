@@ -16,6 +16,7 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/LocalFogVolumeComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SkyLightComponent.h"
@@ -360,7 +361,7 @@ void UVCFleuveSousSysteme::PoserDecor(const FJsonObject& O)
 		L->RegisterComponent();
 		// « jour » : la lumière du dehors renvoyée par les murs et le sol, que les pièces profondes ne reçoivent pas assez ; sans ombre
 		const bool bJour = Texte(*Q, TEXT("g")) == TEXT("jour");
-		if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; L->SpecularScale = 0.08f; }   // pas de lampe fantôme dans les miroirs
+		if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; L->SpecularScale = 0.f; }   // pas de lampe fantôme dans les miroirs
 		Lampes.Add({ L, float(Nombre(*Q, TEXT("w"), 10.0)), Texte(*Q, TEXT("g")) == TEXT("toujours"), bJour });
 	}
 	for (const auto& V : Liste(O, TEXT("maisons")))
@@ -990,17 +991,22 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 	const float Nuit = Courbe({ { 5.7f, 1.f }, { 6.6f, 0.f }, { 18.6f, 0.f }, { 19.3f, 1.f } }, Heure);
 	const UVCMeteoSousSysteme* Meteo = UVCMeteoSousSysteme::Obtenir(this);
 	const bool bMeteo = Meteo && Meteo->GetChoix() > 0;
+	const float Rouge = bMeteo ? 0.f : Courbe({ { 17.6f, 0.f }, { 18.1f, 0.55f }, { 18.45f, 1.f }, { 18.75f, 1.f }, { 19.2f, 0.f } }, Heure);
+	const float Matin = bMeteo ? 0.f : Courbe({ { 5.f, 0.f }, { 5.8f, 1.f }, { 7.6f, 1.f }, { 8.8f, 0.f } }, Heure);
 	if (UDirectionalLightComponent* S = Soleil.Get())
 	{
 		S->SetWorldRotation((-(bLune ? DL : DS)).Rotation());
 		S->SetIntensity(bLune ? 0.34f * FMath::SmoothStep(4.f, 9.f, -Site) : FMath::Max(0.02f, 10.f * FMath::SmoothStep(-1.5f, 7.f, Site)));
-		S->SetLightColor(bLune ? FLinearColor(0.62f, 0.76f, 1.f) : FLinearColor(1.f, 0.975f, 0.94f));
+		S->SetLightColor(bLune ? FLinearColor(0.62f, 0.76f, 1.f)
+			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.975f, 0.94f), FLinearColor(0.84f, 0.90f, 1.f), Matin), FLinearColor(1.f, 0.47f, 0.21f), Rouge));
 	}
+	if (USkyAtmosphereComponent* S = Atmo.Get())          // couchant rouge orangé sur le fleuve
+		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.20f, 0.54f, 0.38f), Rouge));
 	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.15f, 1.5f, Nuit));
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
 	{
 		// brume de fleuve au petit matin, air clair à midi, voile doré le soir
-		F->SetFogDensity(Courbe({ { 4.f, 0.012f }, { 6.8f, 0.016f }, { 8.f, 0.005f }, { 9.f, 0.0045f }, { 12.f, 0.0035f }, { 16.f, 0.004f }, { 18.5f, 0.010f }, { 21.f, 0.008f } }, Heure));
+		F->SetFogDensity(Courbe({ { 4.f, 0.014f }, { 6.8f, 0.024f }, { 8.f, 0.008f }, { 9.f, 0.0045f }, { 12.f, 0.0035f }, { 16.f, 0.004f }, { 18.5f, 0.010f }, { 21.f, 0.008f } }, Heure));
 		F->SetStartDistance(Courbe({ { 4.f, 900.f }, { 7.f, 2500.f }, { 10.f, 6000.f }, { 17.f, 5000.f }, { 19.f, 2500.f } }, Heure));
 	}
 	const float Nappe = bMeteo ? 0.f : Courbe({ { 4.f, 0.f }, { 5.5f, 1.f }, { 7.4f, 1.f }, { 9.f, 0.f } }, Heure);
@@ -1008,8 +1014,10 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		if (C.IsValid())
 		{
 			C->SetVisibility(Nappe > 0.01f);
-			C->SetRadialFogExtinction(0.7f * Nappe);
-			C->SetHeightFogExtinction(2.4f * Nappe);
+			C->SetRadialFogExtinction(1.05f * Nappe);
+			C->SetHeightFogExtinction(3.4f * Nappe);
+			C->SetFogAlbedo(FLinearColor(0.60f, 0.70f, 0.88f));                     // une brume de fleuve est blanche et froide, pas dorée
+			C->SetFogEmissive(FLinearColor(0.050f, 0.070f, 0.105f) * Nappe);
 		}
 	if (IV && (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f)) { IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
 	else if (!IV) NuitEcrite = Nuit;
@@ -1036,10 +1044,14 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		// sous la voûte de l'allée, l'œil s'ouvre
 		const float Sous = (1.f - FMath::SmoothStep(13.f, 22.f, float(FMath::Abs(Oeil.X)))) * float(Oeil.Y > -175.0 && Oeil.Y < 30.0 && Oeil.Z < 12.0) * (1.f - Nuit);
 		Voute = IVue >= 0 ? Sous : FMath::FInterpTo(Voute, Sous, FApp::GetDeltaTime(), 1.2f);
-		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + .9f * Voute + CVarExpo.GetValueOnGameThread();
+		S.AutoExposureBias = FMath::Lerp(Dehors - 0.3f * Rouge, Int, Dedans) + .9f * Voute + CVarExpo.GetValueOnGameThread();
+		// dedans, les reflets sont éclairés au point touché : les miroirs montrent la pièce, et non sa maquette grossière
+		S.bOverride_LumenRayLightingMode = S.bOverride_LumenMaxReflectionBounces = bDedans;
+		S.LumenRayLightingMode = ELumenRayLightingModeOverride::HitLightingForReflections;
+		S.LumenMaxReflectionBounces = 2;
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
-		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7400.f }, { 18.5f, 8200.f }, { 19.f, 6600.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 5600.f }, { 7.3f, 5500.f }, { 8.f, 6400.f }, { 12.f, 6450.f }, { 17.5f, 7400.f }, { 18.5f, 8200.f }, { 19.f, 6600.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
 	}
 }
 
@@ -1059,6 +1071,7 @@ void UVCFleuveSousSysteme::OnWorldBeginPlay(UWorld& W)
 	for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
 	for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
 	for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
+	for (TActorIterator<ASkyAtmosphere> It(&W); It; ++It) Atmo = It->GetComponent();
 	for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
 	Etalon = W.SpawnActor<APostProcessVolume>(SP);
 	Etalon->bUnbound = true;
