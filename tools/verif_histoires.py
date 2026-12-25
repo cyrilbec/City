@@ -25,8 +25,8 @@ COMMUNES = {"type", "niveau", "objectif", "moment", "meteo", "presents", "base",
 PRESENT = {"a", "vers", "cap", "anim", "regarde", "descente", "penche", "main", "os", "decale", "rot", "cache", "garder", "bord", "flot", "si", "sauf", "images"}
 ACTION = {"t", "qui", "dit", "duree", "voix", "jeu", "jeu_tts", "emotion", "geste", "place", "cap", "va", "vitesse", "anim",
           "regarde", "tourne", "montre", "descente", "penche", "main", "os", "joueur", "son", "a", "volume",
-          "portee", "retenir", "porter", "notifier", "bord", "flot", "eau", "chute", "si", "sauf", "images"}
-PLAN = {"duree", "de", "vers", "regarde", "regarde_fin", "champ", "champ_fin", "flou", "fondu", "actions", "hauteur", "lumiere", "noir", "si", "sauf", "images", "sobre"}
+          "portee", "retenir", "porter", "notifier", "bord", "flot", "eau", "chute", "si", "sauf", "images", "secoue"}
+PLAN = {"duree", "de", "vers", "regarde", "regarde_fin", "champ", "champ_fin", "flou", "fondu", "actions", "hauteur", "lumiere", "expo", "noir", "si", "sauf", "images", "sobre"}
 NIVEAUX = {"ville", "bayou", "garden"}
 SPECIAUX = {"joueur", "narrateur", "camille", "compagnon", ""}
 
@@ -135,7 +135,7 @@ class Verif:
                 self.point(f"{ou} {k}", a[k], la)
         for p in a.get("va", []):
             self.point(f"{ou} va", p, la)
-        for k, permises, points in (("eau", {"a", "force", "duree", "rayon"}, ("a",)), ("chute", {"de", "vers", "cap", "bascule", "duree"}, ("de", "vers"))):
+        for k, permises, points in (("eau", {"a", "force", "duree", "rayon", "sang"}, ("a",)), ("chute", {"de", "vers", "cap", "bascule", "duree"}, ("de", "vers"))):
             if k in a:
                 self.cles(f"{ou} {k}", a[k], permises)
                 for c in points:
@@ -219,6 +219,8 @@ class Verif:
             self.cles(f"acte {k + 1}", x, {"debut", "titre", "sous_titre", "n"})
             if x.get("debut") not in self.etapes:
                 self.err(f"acte {k + 1} : « debut » inconnu « {x.get('debut')} »")
+            if x.get("debut") in self.etapes and not self.etapes[x["debut"]].get("moment") and h.get("niveau") != "ville":
+                self.av(f"acte {k + 1} : « {x['debut']} » sans « moment » : en reprenant l'acte, on le joue à l'heure du moment (souvent en plein jour)")
             if not x.get("titre"):
                 self.err(f"acte {k + 1} : « titre » manquant")
             elif self.etapes.get(x.get("debut"), {}).get("titre"):

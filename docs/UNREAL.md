@@ -1225,6 +1225,8 @@ Pièges : le moteur renumérote les sommets du tube à l'import (porter les cart
 
 **Cheveux** : `VC_HEROS=cheveux VC_HEROS_MAIN=1` écrit la teinte dans les matériaux assemblés, sans assemblage ; à relancer après tout `assembler`.
 
+**Camille chauve assise (25/12).** Dans la barque, la moitié avant de la coiffure disparaissait : le blueprint donne aux mèches une liaison à la peau **et** un os d'accroche (mouvement compté deux fois), et la liaison seule perd encore l'avant quand elle est assise. `VCPersonnage.cpp` (`CoiffureSurLaTete`, au lancement du jeu) ôte l'os aux sourcils et aux cils, et ôte la liaison aux cheveux, portés d'un bloc par l'os de la tête. Contrôle : `bash tools/histoires/vues_bayou.sh assise` (profil, face, dos, nuit).
+
 Vidéo : `essai_robe.py film_x --film --variantes a=CA_Robe3`, puis `essai_robe.py <nom> --montage film_a film_b`.
 
 ## Mémoire vidéo (23/12/2026)

@@ -86,7 +86,7 @@ Chaque étape : `type`, `objectif` (affiché), `presents`, `suite` ; au besoin `
 | `type` | Obligatoire | Facultatif |
 |---|---|---|
 | `aller` | `ou` | `rayon`, `essai_chemin` |
-| `parler` | `qui`, `dialogue` | `invite`, `distance`, `lumiere` (candelas, appoint de nuit), `auto` (s'ouvre seul) |
+| `parler` | `qui`, `dialogue` | `invite`, `distance`, `lumiere` (candelas, appoint de nuit), `expo` (diaphragmes, -0.7 pour les visages brûlés), `auto` (s'ouvre seul) |
 | `examiner`, `chercher` | `objets` `[{a, invite, image, titre, texte, retenir}]` | `nombre` |
 | `prendre` / `donner` | `objet` / `qui` | `invite`, `distance` |
 | `porter` | `vers` | `rayon` |
@@ -106,7 +106,7 @@ Chaque étape : `type`, `objectif` (affiché), `presents`, `suite` ; au besoin `
 
 ### Actions (dans `entree`, `actions`, plans, pauses)
 
-`{t, qui, …}` : `dit` (sous-titre ; `duree`, `jeu`, `jeu_tts`, `voix`), `place`+`cap`, `va`+`vitesse`, `anim` (avec `duree` : un geste ; sans : la nouvelle pose), `regarde`, `tourne`, `montre`, `descente`, `penche`, `main`+`os`, `joueur`+`cap` (téléporte), `bord`, `flot` (ne pas poser au sol : sur l'eau, dans une barque), `son`+`a`+`volume`+`portee` (`portee` 0 sans `a` : non spatial, radio), `retenir`, `porter`, `notifier`, `eau` `{a, force, duree, rayon}` (gerbe, écume et remous), `chute` `{de, vers, cap, bascule, duree}` (le personnage joueur apparaît aux pieds `de`, bascule de `bascule` degrés et s'enfonce en `vers`).
+`{t, qui, …}` : `dit` (sous-titre ; `duree`, `jeu`, `jeu_tts`, `voix`), `place`+`cap`, `va`+`vitesse` (avec `secoue`, en degrés, un décor se débat pendant le trajet), `anim` (avec `duree` : un geste ; sans : la nouvelle pose), `regarde`, `tourne`, `montre`, `descente`, `penche`, `main`+`os`, `joueur`+`cap` (téléporte), `bord`, `flot` (ne pas poser au sol : sur l'eau, dans une barque), `son`+`a`+`volume`+`portee` (`portee` 0 sans `a` : non spatial, radio), `retenir`, `porter`, `notifier`, `eau` `{a, force, duree, rayon, sang}` (gerbe, écume et remous ; `sang` : rouges), `chute` `{de, vers, cap, bascule, duree}` (le personnage joueur apparaît aux pieds `de`, bascule de `bascule` degrés et s'enfonce en `vers`).
 
 ### Dialogues
 
@@ -138,6 +138,7 @@ Une ouverture qui pose le cadre, une transition au tournant, une fin selon le ch
 - Bandes noires, fondus, retour à la main du joueur, heure et météo sous le noir : automatiques. `fondu` sur un plan : passage par le noir.
 - Une réplique attend la fin de la précédente, et un plan ne se coupe pas au milieu d'une phrase.
 - `lumiere` sur un plan (candelas) : appoint chaud sur ce qu'on regarde, pour les visages de nuit.
+- `expo` sur un plan ou une étape `parler` (diaphragmes) : assombrit (ou éclaircit) la caméra ; -0.5 à -0.8 près des lanternes du village, quand les blancs brûlent.
 - `noir` sur un plan : écran noir, le son continue (coup, plongeon, hors-champ).
 - **Entrée** passe la scène : les actions restantes sont appliquées dans leur état final.
 - Placer la caméra relativement à un acteur (`["anatole", 150, -50, 165]`) évite de calculer des points ; vérifier les cadrages avec l'essai (une capture par plan).

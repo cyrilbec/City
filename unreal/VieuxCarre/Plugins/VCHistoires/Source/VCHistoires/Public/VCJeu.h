@@ -46,6 +46,7 @@ struct FVCActeur
 	TSharedPtr<FJsonObject> Def;
 	FString Porteur;                                  // décor tenu par cet acteur
 	float Temps = 0.f;
+	float Secousse = 0.f;                             // décor qui se débat en suivant son chemin (degrés)
 	bool bBord = false;                               // à bord de la barque du bayou : place dans son repère
 	FVector Bord = FVector::ZeroVector;
 	float BordCap = 0.f;
@@ -105,6 +106,8 @@ public:
 	virtual void CameraRendre(float Fondu = 0.8f) = 0;
 	/** Éclairage d'appoint chaud, sans ombre, pour les visages la nuit ; 0 cd : éteint (éteint aussi au changement d'étape). */
 	virtual void Lumiere(const FVector& Position, float Candelas) = 0;
+	/** Pose les lumières ou les corrige sur la caméra en cours (jamais celle du joueur) : « expo », en diaphragmes (-0.7 = plus sombre). */
+	virtual void Expo(float EV) = 0;
 	virtual void Bandes(bool bOui) = 0;
 	/** Scène jouée : objectif et invites masqués, F et Entrée la passent. */
 	virtual void Cinema(bool bOui) = 0;

@@ -434,40 +434,7 @@
    "balance": 2.5,
    "pieces": [
     {
-     "forme": "Cylinder",
-     "taille": [
-      36,
-      36,
-      3
-     ],
-     "p": [
-      0,
-      0,
-      2
-     ],
-     "couleur": [
-      0.19,
-      0.14,
-      0.07
-     ]
-    },
-    {
-     "forme": "Cylinder",
-     "taille": [
-      19,
-      19,
-      11
-     ],
-     "p": [
-      0,
-      0,
-      8
-     ],
-     "couleur": [
-      0.19,
-      0.14,
-      0.07
-     ]
+     "mesh": "/Game/Histoires/Dur/SM_alli_chapeau"
     }
    ]
   },
@@ -557,7 +524,7 @@
   },
   "odile": {
    "genre": "personne",
-   "corps": "Female_Adult_10",
+   "corps": "Female_Adult_02",
    "sexe": "F",
    "nom": "Votre mère",
    "voix": "La mère : voix douce, usée, digne.",
@@ -803,58 +770,7 @@
    "genre": "decor",
    "pieces": [
     {
-     "forme": "Cylinder",
-     "taille": [
-      21,
-      21,
-      9
-     ],
-     "p": [
-      0,
-      0,
-      4
-     ],
-     "couleur": [
-      0.03,
-      0.07,
-      0.16
-     ]
-    },
-    {
-     "forme": "Cube",
-     "taille": [
-      14,
-      18,
-      2
-     ],
-     "p": [
-      13,
-      0,
-      1
-     ],
-     "couleur": [
-      0.03,
-      0.07,
-      0.16
-     ]
-    },
-    {
-     "forme": "Cube",
-     "taille": [
-      7,
-      4,
-      1
-     ],
-     "p": [
-      8,
-      12,
-      0
-     ],
-     "couleur": [
-      0.6,
-      0.5,
-      0.32
-     ]
+     "mesh": "/Game/Histoires/Dur/SM_alli_casquette"
     }
    ]
   },
@@ -1302,7 +1218,7 @@
      ],
      "champ": 30,
      "flou": 2.0,
-     "lumiere": 7,
+     "lumiere": 3,
      "fondu": true,
      "actions": [
       {
@@ -1318,7 +1234,8 @@
        "qui": "arceneaux",
        "jeu_tts": "Affable, velvety, with ice underneath."
       }
-     ]
+     ],
+     "expo": -0.8
     }
    ],
    "suite": "marche"
@@ -1329,7 +1246,7 @@
    "objectif": "Parlez à Monsieur Arceneaux, sur le ponton du village",
    "qui": "arceneaux",
    "dialogue": "marche",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "arceneaux": {
      "a": [
@@ -1342,7 +1259,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "voyage1"
+   "suite": "voyage1",
+   "expo": -0.7
   },
   "voyage1": {
    "type": "barque",
@@ -1767,19 +1685,19 @@
     {
      "duree": 7,
      "de": [
-      47165,
-      -34520,
-      95
+      47188,
+      -34572,
+      155
      ],
      "vers": [
-      47200,
-      -34560,
-      70
+      47208,
+      -34598,
+      120
      ],
      "regarde": [
-      47275,
-      -34690,
-      10
+      47270,
+      -34668,
+      4
      ],
      "champ": 38,
      "champ_fin": 30,
@@ -1797,7 +1715,7 @@
        "place": [
         47270,
         -34670,
-        0
+        6
        ],
        "cap": 115,
        "flot": true,
@@ -1844,28 +1762,69 @@
        "qui": "morsure",
        "va": [
         [
-         47290,
+         47286,
          -34650,
-         0
+         4
+        ],
+        [
+         47256,
+         -34690,
+         11
+        ],
+        [
+         47286,
+         -34678,
+         11
         ],
         [
          47250,
-         -34690,
-         -4
+         -34653,
+         7
         ],
         [
-         47295,
-         -34680,
-         0
+         47276,
+         -34656,
+         11
+        ],
+        [
+         47262,
+         -34683,
+         9
+        ],
+        [
+         47289,
+         -34667,
+         11
+        ],
+        [
+         47254,
+         -34668,
+         4
+        ],
+        [
+         47288,
+         -34654,
+         11
+        ],
+        [
+         47253,
+         -34683,
+         11
+        ],
+        [
+         47284,
+         -34677,
+         4
         ],
         [
          47240,
          -34640,
-         -30
+         -35
         ]
        ],
-       "vitesse": 85,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.05,
@@ -1877,7 +1836,8 @@
         ],
         "force": 1.8,
         "duree": 3.5,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -1890,7 +1850,8 @@
         ],
         "force": 1.1,
         "duree": 2.0,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -2000,7 +1961,7 @@
    "dialogue": "paye1",
    "auto": true,
    "distance": 2600,
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "ponton": {
      "a": [
@@ -2233,7 +2194,8 @@
        "volume": 0.6,
        "portee": 3000
       }
-     ]
+     ],
+     "expo": -0.5
     }
    ],
    "suite": "billet"
@@ -2320,10 +2282,12 @@
        "qui": "narrateur",
        "jeu_tts": "Grave and fatalistic, slow."
       }
-     ]
+     ],
+     "expo": -0.5
     }
    ],
-   "suite": "yvette1"
+   "suite": "yvette1",
+   "moment": "nuit"
   },
   "yvette1": {
    "type": "parler",
@@ -2331,7 +2295,7 @@
    "objectif": "La femme de Rosaire vous appelle depuis sa galerie",
    "qui": "yvette",
    "dialogue": "yvette1",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "yvette": {
      "a": [
@@ -2344,7 +2308,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "celestine"
+   "suite": "celestine",
+   "expo": -1.1
   },
   "celestine": {
    "type": "parler",
@@ -2352,7 +2317,7 @@
    "objectif": "Parlez à Célestine Hébert",
    "qui": "celestine",
    "dialogue": "celestine",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "celestine": {
      "a": [
@@ -2365,7 +2330,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "voyage2"
+   "suite": "voyage2",
+   "expo": -0.7
   },
   "voyage2": {
    "type": "barque",
@@ -2692,7 +2658,7 @@
      ],
      "champ": 32,
      "flou": 2.0,
-     "lumiere": 6,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.5,
@@ -2712,23 +2678,23 @@
     {
      "duree": 7,
      "de": [
-      47165,
-      -34520,
-      95
+      47188,
+      -34572,
+      155
      ],
      "vers": [
-      47200,
-      -34560,
-      70
+      47208,
+      -34598,
+      120
      ],
      "regarde": [
-      47275,
-      -34690,
-      10
+      47270,
+      -34668,
+      4
      ],
      "champ": 38,
      "champ_fin": 30,
-     "lumiere": 6,
+     "lumiere": 2,
      "actions": [
       {
        "t": 0.0,
@@ -2742,7 +2708,7 @@
        "place": [
         47270,
         -34670,
-        0
+        6
        ],
        "cap": 115,
        "flot": true,
@@ -2789,28 +2755,69 @@
        "qui": "morsure",
        "va": [
         [
-         47290,
+         47286,
          -34650,
-         0
+         4
+        ],
+        [
+         47256,
+         -34690,
+         11
+        ],
+        [
+         47286,
+         -34678,
+         11
         ],
         [
          47250,
-         -34690,
-         -4
+         -34653,
+         7
         ],
         [
-         47295,
-         -34680,
-         0
+         47276,
+         -34656,
+         11
+        ],
+        [
+         47262,
+         -34683,
+         9
+        ],
+        [
+         47289,
+         -34667,
+         11
+        ],
+        [
+         47254,
+         -34668,
+         4
+        ],
+        [
+         47288,
+         -34654,
+         11
+        ],
+        [
+         47253,
+         -34683,
+         11
+        ],
+        [
+         47284,
+         -34677,
+         4
         ],
         [
          47240,
          -34640,
-         -30
+         -35
         ]
        ],
-       "vitesse": 85,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.05,
@@ -2822,7 +2829,8 @@
         ],
         "force": 1.8,
         "duree": 3.5,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -2835,7 +2843,8 @@
         ],
         "force": 1.1,
         "duree": 2.0,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -2878,7 +2887,7 @@
        "place": [
         47300,
         -34640,
-        1
+        2.5
        ],
        "cap": 40,
        "flot": true,
@@ -3047,7 +3056,7 @@
       120
      ],
      "champ": 40,
-     "lumiere": 4,
+     "lumiere": 2,
      "actions": [
       {
        "t": 1.0,
@@ -3057,7 +3066,8 @@
        "jeu": "lourd",
        "jeu_tts": "Heavy, haunted, slow."
       }
-     ]
+     ],
+     "expo": -0.7
     }
    ],
    "suite": "yvette2"
@@ -3067,7 +3077,7 @@
    "objectif": "Parlez à Yvette Naquin",
    "qui": "yvette",
    "dialogue": "yvette2",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "yvette": {
      "a": [
@@ -3080,7 +3090,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "sucrerie_intro"
+   "suite": "sucrerie_intro",
+   "expo": -1.1
   },
   "sucrerie_intro": {
    "type": "cinema",
@@ -3880,7 +3891,7 @@
   "aube": {
    "type": "cinema",
    "nom": "aube",
-   "moment": "aube",
+   "moment": "7.0",
    "cacher_joueur": true,
    "joueur": [
     45860,
@@ -4032,8 +4043,9 @@
    "dialogue": "liste",
    "auto": true,
    "distance": 900,
-   "lumiere": 3,
-   "suite": "voyage_cabane"
+   "lumiere": 1.5,
+   "suite": "voyage_cabane",
+   "expo": -0.8
   },
   "voyage_cabane": {
    "type": "barque",
@@ -4270,7 +4282,7 @@
      ],
      "champ": 34,
      "flou": 1.8,
-     "lumiere": 4,
+     "lumiere": 2,
      "actions": [
       {
        "t": 1.0,
@@ -4280,7 +4292,8 @@
        "qui": "narrateur",
        "jeu_tts": "Tender and grave, slow."
       }
-     ]
+     ],
+     "expo": -0.5
     }
    ],
    "suite": "pere"
@@ -4293,7 +4306,7 @@
    "dialogue": "pere",
    "auto": true,
    "distance": 1500,
-   "lumiere": 6,
+   "lumiere": 3,
    "presents": {
     "alcide": {
      "a": [
@@ -4317,7 +4330,7 @@
    "dialogue": "alcide",
    "auto": true,
    "distance": 1500,
-   "lumiere": 6,
+   "lumiere": 3,
    "presents": {
     "alcide": {
      "a": [
@@ -4756,19 +4769,19 @@
     {
      "duree": 8,
      "de": [
-      47165,
-      -34520,
-      95
+      47188,
+      -34572,
+      155
      ],
      "vers": [
-      47200,
-      -34560,
-      70
+      47208,
+      -34598,
+      120
      ],
      "regarde": [
-      47275,
-      -34690,
-      10
+      47270,
+      -34668,
+      4
      ],
      "champ": 38,
      "champ_fin": 30,
@@ -4786,7 +4799,7 @@
        "place": [
         47270,
         -34670,
-        0
+        6
        ],
        "cap": 115,
        "flot": true,
@@ -4833,28 +4846,69 @@
        "qui": "morsure",
        "va": [
         [
-         47290,
+         47286,
          -34650,
-         0
+         4
+        ],
+        [
+         47256,
+         -34690,
+         11
+        ],
+        [
+         47286,
+         -34678,
+         11
         ],
         [
          47250,
-         -34690,
-         -4
+         -34653,
+         7
         ],
         [
-         47295,
-         -34680,
-         0
+         47276,
+         -34656,
+         11
+        ],
+        [
+         47262,
+         -34683,
+         9
+        ],
+        [
+         47289,
+         -34667,
+         11
+        ],
+        [
+         47254,
+         -34668,
+         4
+        ],
+        [
+         47288,
+         -34654,
+         11
+        ],
+        [
+         47253,
+         -34683,
+         11
+        ],
+        [
+         47284,
+         -34677,
+         4
         ],
         [
          47240,
          -34640,
-         -30
+         -35
         ]
        ],
-       "vitesse": 85,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.05,
@@ -4866,7 +4920,8 @@
         ],
         "force": 1.8,
         "duree": 3.5,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -4879,7 +4934,8 @@
         ],
         "force": 1.1,
         "duree": 2.0,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -5073,7 +5129,7 @@
    "dialogue": "temoin",
    "auto": true,
    "distance": 2600,
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "ponton": {
      "a": [
@@ -5461,7 +5517,7 @@
      ],
      "champ": 46,
      "flou": 1.6,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.8,
@@ -5501,7 +5557,7 @@
      ],
      "champ": 30,
      "flou": 2.2,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.6,
@@ -5823,7 +5879,7 @@
        "place": [
         50095,
         -39525,
-        0
+        6
        ],
        "cap": 10,
        "flot": true,
@@ -5835,23 +5891,58 @@
        "va": [
         [
          50115,
-         -39510,
-         0
+         -39507,
+         7
         ],
         [
-         50070,
+         50076,
          -39540,
-         -6
+         2
         ],
         [
-         50120,
-         -39540,
-         0
+         50110,
+         -39532,
+         7
         ],
         [
-         50065,
-         -39505,
-         -4
+         50077,
+         -39512,
+         9
+        ],
+        [
+         50099,
+         -39506,
+         7
+        ],
+        [
+         50082,
+         -39539,
+         11
+        ],
+        [
+         50113,
+         -39521,
+         2
+        ],
+        [
+         50078,
+         -39523,
+         9
+        ],
+        [
+         50112,
+         -39509,
+         11
+        ],
+        [
+         50077,
+         -39546,
+         2
+        ],
+        [
+         50111,
+         -39531,
+         2
         ],
         [
          50105,
@@ -5859,8 +5950,9 @@
          -35
         ]
        ],
-       "vitesse": 110,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.6,
@@ -5906,7 +5998,8 @@
         ],
         "force": 2.0,
         "duree": 5.0,
-        "rayon": 100
+        "rayon": 100,
+        "sang": true
        }
       },
       {
@@ -5919,7 +6012,8 @@
         ],
         "force": 1.5,
         "duree": 3.0,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -6190,7 +6284,8 @@
         ],
         "force": 1.8,
         "duree": 4.0,
-        "rayon": 110
+        "rayon": 110,
+        "sang": true
        }
       },
       {
@@ -6203,7 +6298,8 @@
         ],
         "force": 1.3,
         "duree": 2.8,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -6216,7 +6312,8 @@
         ],
         "force": 0.9,
         "duree": 2.4,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -6321,7 +6418,7 @@
        "place": [
         50080,
         -39515,
-        0
+        8
        ],
        "cap": 35,
        "flot": true
@@ -6385,7 +6482,8 @@
         ],
         "force": 1.0,
         "duree": 3.0,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -6517,7 +6615,8 @@
         ],
         "force": 0.15,
         "duree": 3.0,
-        "rayon": 35
+        "rayon": 35,
+        "sang": true
        }
       },
       {
@@ -6575,7 +6674,7 @@
   "epilogue_livre": {
    "type": "cinema",
    "nom": "epilogue_livre",
-   "moment": "aube",
+   "moment": "7.0",
    "cacher_joueur": true,
    "joueur": [
     45860,
@@ -6668,7 +6767,8 @@
        "jeu": "le coup de grâce",
        "jeu_tts": "The final blow, quiet and slow."
       }
-     ]
+     ],
+     "expo": -0.5
     }
    ],
    "suite": [
@@ -6813,7 +6913,7 @@
    "objectif": "Allez chercher Yvette Naquin",
    "qui": "yvette",
    "dialogue": "yvette_prise",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "yvette": {
      "a": [
@@ -6826,7 +6926,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "voyage_yvette"
+   "suite": "voyage_yvette",
+   "expo": -1.1
   },
   "voyage_yvette": {
    "type": "barque",
@@ -7194,19 +7295,19 @@
     {
      "duree": 8,
      "de": [
-      47165,
-      -34520,
-      95
+      47188,
+      -34572,
+      155
      ],
      "vers": [
-      47200,
-      -34560,
-      70
+      47208,
+      -34598,
+      120
      ],
      "regarde": [
-      47275,
-      -34690,
-      10
+      47270,
+      -34668,
+      4
      ],
      "champ": 38,
      "champ_fin": 30,
@@ -7224,7 +7325,7 @@
        "place": [
         47270,
         -34670,
-        0
+        6
        ],
        "cap": 115,
        "flot": true,
@@ -7271,28 +7372,69 @@
        "qui": "morsure",
        "va": [
         [
-         47290,
+         47286,
          -34650,
-         0
+         4
+        ],
+        [
+         47256,
+         -34690,
+         11
+        ],
+        [
+         47286,
+         -34678,
+         11
         ],
         [
          47250,
-         -34690,
-         -4
+         -34653,
+         7
         ],
         [
-         47295,
-         -34680,
-         0
+         47276,
+         -34656,
+         11
+        ],
+        [
+         47262,
+         -34683,
+         9
+        ],
+        [
+         47289,
+         -34667,
+         11
+        ],
+        [
+         47254,
+         -34668,
+         4
+        ],
+        [
+         47288,
+         -34654,
+         11
+        ],
+        [
+         47253,
+         -34683,
+         11
+        ],
+        [
+         47284,
+         -34677,
+         4
         ],
         [
          47240,
          -34640,
-         -30
+         -35
         ]
        ],
-       "vitesse": 85,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.05,
@@ -7304,7 +7446,8 @@
         ],
         "force": 1.8,
         "duree": 3.5,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -7317,7 +7460,8 @@
         ],
         "force": 1.1,
         "duree": 2.0,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -7496,7 +7640,7 @@
    "objectif": "Rentrez chez vous",
    "qui": "odile",
    "dialogue": "mere_prise",
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "odile": {
      "a": [
@@ -7509,7 +7653,8 @@
      "regarde": "joueur"
     }
    },
-   "suite": "voyage_mere"
+   "suite": "voyage_mere",
+   "expo": -0.7
   },
   "voyage_mere": {
    "type": "barque",
@@ -7858,19 +8003,19 @@
     {
      "duree": 8,
      "de": [
-      47165,
-      -34520,
-      95
+      47188,
+      -34572,
+      155
      ],
      "vers": [
-      47200,
-      -34560,
-      70
+      47208,
+      -34598,
+      120
      ],
      "regarde": [
-      47275,
-      -34690,
-      10
+      47270,
+      -34668,
+      4
      ],
      "champ": 38,
      "champ_fin": 30,
@@ -7888,7 +8033,7 @@
        "place": [
         47270,
         -34670,
-        0
+        6
        ],
        "cap": 115,
        "flot": true,
@@ -7935,28 +8080,69 @@
        "qui": "morsure",
        "va": [
         [
-         47290,
+         47286,
          -34650,
-         0
+         4
+        ],
+        [
+         47256,
+         -34690,
+         11
+        ],
+        [
+         47286,
+         -34678,
+         11
         ],
         [
          47250,
-         -34690,
-         -4
+         -34653,
+         7
         ],
         [
-         47295,
-         -34680,
-         0
+         47276,
+         -34656,
+         11
+        ],
+        [
+         47262,
+         -34683,
+         9
+        ],
+        [
+         47289,
+         -34667,
+         11
+        ],
+        [
+         47254,
+         -34668,
+         4
+        ],
+        [
+         47288,
+         -34654,
+         11
+        ],
+        [
+         47253,
+         -34683,
+         11
+        ],
+        [
+         47284,
+         -34677,
+         4
         ],
         [
          47240,
          -34640,
-         -30
+         -35
         ]
        ],
-       "vitesse": 85,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.05,
@@ -7968,7 +8154,8 @@
         ],
         "force": 1.8,
         "duree": 3.5,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -7981,7 +8168,8 @@
         ],
         "force": 1.1,
         "duree": 2.0,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -8139,7 +8327,7 @@
    "dialogue": "soir",
    "auto": true,
    "distance": 2600,
-   "lumiere": 7,
+   "lumiere": 3,
    "presents": {
     "ponton": {
      "a": [
@@ -8551,7 +8739,7 @@
      ],
      "champ": 46,
      "flou": 1.6,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.8,
@@ -8605,7 +8793,7 @@
      ],
      "champ": 30,
      "flou": 2.2,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.6,
@@ -8927,7 +9115,7 @@
        "place": [
         50095,
         -39525,
-        0
+        6
        ],
        "cap": 10,
        "flot": true,
@@ -8939,23 +9127,58 @@
        "va": [
         [
          50115,
-         -39510,
-         0
+         -39507,
+         7
         ],
         [
-         50070,
+         50076,
          -39540,
-         -6
+         2
         ],
         [
-         50120,
-         -39540,
-         0
+         50110,
+         -39532,
+         7
         ],
         [
-         50065,
-         -39505,
-         -4
+         50077,
+         -39512,
+         9
+        ],
+        [
+         50099,
+         -39506,
+         7
+        ],
+        [
+         50082,
+         -39539,
+         11
+        ],
+        [
+         50113,
+         -39521,
+         2
+        ],
+        [
+         50078,
+         -39523,
+         9
+        ],
+        [
+         50112,
+         -39509,
+         11
+        ],
+        [
+         50077,
+         -39546,
+         2
+        ],
+        [
+         50111,
+         -39531,
+         2
         ],
         [
          50105,
@@ -8963,8 +9186,9 @@
          -35
         ]
        ],
-       "vitesse": 110,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.6,
@@ -9010,7 +9234,8 @@
         ],
         "force": 2.0,
         "duree": 5.0,
-        "rayon": 100
+        "rayon": 100,
+        "sang": true
        }
       },
       {
@@ -9023,7 +9248,8 @@
         ],
         "force": 1.5,
         "duree": 3.0,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -9294,7 +9520,8 @@
         ],
         "force": 1.8,
         "duree": 4.0,
-        "rayon": 110
+        "rayon": 110,
+        "sang": true
        }
       },
       {
@@ -9307,7 +9534,8 @@
         ],
         "force": 1.3,
         "duree": 2.8,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -9320,7 +9548,8 @@
         ],
         "force": 0.9,
         "duree": 2.4,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -9425,7 +9654,7 @@
        "place": [
         50080,
         -39515,
-        0
+        8
        ],
        "cap": 35,
        "flot": true
@@ -9489,7 +9718,8 @@
         ],
         "force": 1.0,
         "duree": 3.0,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -9621,7 +9851,8 @@
         ],
         "force": 0.15,
         "duree": 3.0,
-        "rayon": 35
+        "rayon": 35,
+        "sang": true
        }
       },
       {
@@ -9679,7 +9910,7 @@
   "epilogue_prevenu": {
    "type": "cinema",
    "nom": "epilogue_prevenu",
-   "moment": "aube",
+   "moment": "7.0",
    "cacher_joueur": true,
    "joueur": [
     45860,
@@ -9799,7 +10030,8 @@
         "betes_arceneaux.yvette"
        ]
       }
-     ]
+     ],
+     "expo": -0.6
     }
    ],
    "suite": [
@@ -10277,7 +10509,7 @@
      ],
      "champ": 46,
      "flou": 1.6,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.8,
@@ -10317,7 +10549,7 @@
      ],
      "champ": 30,
      "flou": 2.2,
-     "lumiere": 5,
+     "lumiere": 3,
      "actions": [
       {
        "t": 0.6,
@@ -10639,7 +10871,7 @@
        "place": [
         50095,
         -39525,
-        0
+        6
        ],
        "cap": 10,
        "flot": true,
@@ -10651,23 +10883,58 @@
        "va": [
         [
          50115,
-         -39510,
-         0
+         -39507,
+         7
         ],
         [
-         50070,
+         50076,
          -39540,
-         -6
+         2
         ],
         [
-         50120,
-         -39540,
-         0
+         50110,
+         -39532,
+         7
         ],
         [
-         50065,
-         -39505,
-         -4
+         50077,
+         -39512,
+         9
+        ],
+        [
+         50099,
+         -39506,
+         7
+        ],
+        [
+         50082,
+         -39539,
+         11
+        ],
+        [
+         50113,
+         -39521,
+         2
+        ],
+        [
+         50078,
+         -39523,
+         9
+        ],
+        [
+         50112,
+         -39509,
+         11
+        ],
+        [
+         50077,
+         -39546,
+         2
+        ],
+        [
+         50111,
+         -39531,
+         2
         ],
         [
          50105,
@@ -10675,8 +10942,9 @@
          -35
         ]
        ],
-       "vitesse": 110,
-       "images": "dures"
+       "vitesse": 72,
+       "images": "dures",
+       "secoue": 24
       },
       {
        "t": 0.6,
@@ -10722,7 +10990,8 @@
         ],
         "force": 2.0,
         "duree": 5.0,
-        "rayon": 100
+        "rayon": 100,
+        "sang": true
        }
       },
       {
@@ -10735,7 +11004,8 @@
         ],
         "force": 1.5,
         "duree": 3.0,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -11006,7 +11276,8 @@
         ],
         "force": 1.8,
         "duree": 4.0,
-        "rayon": 110
+        "rayon": 110,
+        "sang": true
        }
       },
       {
@@ -11019,7 +11290,8 @@
         ],
         "force": 1.3,
         "duree": 2.8,
-        "rayon": 80
+        "rayon": 80,
+        "sang": true
        }
       },
       {
@@ -11032,7 +11304,8 @@
         ],
         "force": 0.9,
         "duree": 2.4,
-        "rayon": 70
+        "rayon": 70,
+        "sang": true
        }
       },
       {
@@ -11137,7 +11410,7 @@
        "place": [
         50080,
         -39515,
-        0
+        8
        ],
        "cap": 35,
        "flot": true
@@ -11201,7 +11474,8 @@
         ],
         "force": 1.0,
         "duree": 3.0,
-        "rayon": 90
+        "rayon": 90,
+        "sang": true
        }
       },
       {
@@ -11333,7 +11607,8 @@
         ],
         "force": 0.15,
         "duree": 3.0,
-        "rayon": 35
+        "rayon": 35,
+        "sang": true
        }
       },
       {
@@ -11391,7 +11666,7 @@
   "epilogue_fui": {
    "type": "cinema",
    "nom": "epilogue_fui",
-   "moment": "aube",
+   "moment": "7.0",
    "cacher_joueur": true,
    "joueur": [
     45860,
@@ -11469,31 +11744,32 @@
        "jeu": "le coup de grâce",
        "jeu_tts": "The final blow, quiet and slow."
       }
-     ]
+     ],
+     "expo": -0.6
     },
     {
      "duree": 8,
      "de": [
       "odile",
+      120,
       -150,
-      190,
-      130
+      175
      ],
      "vers": [
       "odile",
-      -110,
-      150,
-      120
+      105,
+      -125,
+      170
      ],
      "regarde": [
       "odile",
       0,
       0,
-      50
+      130
      ],
      "champ": 34,
      "flou": 1.8,
-     "lumiere": 4,
+     "lumiere": 1.5,
      "fondu": true,
      "actions": [
       {
@@ -11504,7 +11780,8 @@
        "jeu": "affable",
        "jeu_tts": "Affable, velvety."
       }
-     ]
+     ],
+     "expo": -0.8
     }
    ],
    "suite": [

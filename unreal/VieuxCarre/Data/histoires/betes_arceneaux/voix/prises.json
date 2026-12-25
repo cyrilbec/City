@@ -287,15 +287,6 @@
   "conforme": true,
   "graine": 405
  },
- "d_dff8ead19c": {
-  "sha": "91374786e31c",
-  "qui": "arceneaux",
-  "similarite": 0.988,
-  "hz": 92,
-  "duree": 7.76,
-  "conforme": true,
-  "graine": 405
- },
  "d_df0e7ea632": {
   "sha": "cb6be49b6cb4",
   "qui": "narrateur",
@@ -566,15 +557,6 @@
   "conforme": true,
   "graine": 61
  },
- "alcide_sauve_2": {
-  "sha": "ad928e00b884",
-  "qui": "alcide",
-  "similarite": 0.994,
-  "hz": 79,
-  "duree": 9.04,
-  "conforme": true,
-  "graine": 61
- },
  "alcide_monte_1": {
   "sha": "bc7af88d04b7",
   "qui": "alcide",
@@ -664,5 +646,1004 @@
   "duree": 2.24,
   "conforme": true,
   "graine": 405
+ },
+ "d_c4e8dc4ecc": {
+  "sha": "7fecdfa81ad0",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 85,
+  "duree": 7.84,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_ba21185af4": {
+  "sha": "f73a1f7e6ed6",
+  "qui": "narrateur",
+  "similarite": 0.979,
+  "hz": 94,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_b509763828": {
+  "sha": "cbd594772e59",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 92,
+  "duree": 6.16,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_13e32cb28b": {
+  "sha": "2571b8b6a065",
+  "qui": "narrateur",
+  "similarite": 0.983,
+  "hz": 116,
+  "duree": 3.84,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1b6c167bee": {
+  "sha": "b063c898dfa0",
+  "qui": "narrateur",
+  "similarite": 0.981,
+  "hz": 89,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_b1efeb9dca": {
+  "sha": "eafb649c8a1d",
+  "qui": "narrateur",
+  "similarite": 0.983,
+  "hz": 78,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_775fa73127": {
+  "sha": "68477ed58e76",
+  "qui": "narrateur",
+  "similarite": 0.992,
+  "hz": 92,
+  "duree": 7.2,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_25daaa0654": {
+  "sha": "8149aeb06099",
+  "qui": "narrateur",
+  "similarite": 0.992,
+  "hz": 98,
+  "duree": 10.64,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_77b6d7c56a": {
+  "sha": "eeb2a93d3bc7",
+  "qui": "arceneaux",
+  "similarite": 0.987,
+  "hz": 90,
+  "duree": 5.84,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_4057b47771": {
+  "sha": "1c406df7f9e0",
+  "qui": "arceneaux",
+  "similarite": 0.984,
+  "hz": 85,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_5f7081a8bc": {
+  "sha": "65f13191db96",
+  "qui": "arceneaux",
+  "similarite": 0.984,
+  "hz": 96,
+  "duree": 5.04,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_3655297168": {
+  "sha": "cfcb158ca9ea",
+  "qui": "dede",
+  "similarite": 0.99,
+  "hz": 86,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_fe4845fb06": {
+  "sha": "393eed330511",
+  "qui": "dede",
+  "similarite": 0.993,
+  "hz": 97,
+  "duree": 3.28,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_cda27ba1b8": {
+  "sha": "1c01c54295e1",
+  "qui": "dede",
+  "similarite": 0.965,
+  "hz": 114,
+  "duree": 1.12,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_d66bbaa4cb": {
+  "sha": "5e9735b9eea6",
+  "qui": "dede",
+  "similarite": 0.992,
+  "hz": 96,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_3ff8c29b8d": {
+  "sha": "2de1a415929a",
+  "qui": "tijules",
+  "similarite": 0.968,
+  "hz": 79,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 1415
+ },
+ "d_5bbe7b6996": {
+  "sha": "82599e0246bc",
+  "qui": "tijules",
+  "similarite": 0.973,
+  "hz": 107,
+  "duree": 2.24,
+  "conforme": true,
+  "graine": 3415
+ },
+ "d_3e457c6769": {
+  "sha": "a44108418f1c",
+  "qui": "tijules",
+  "similarite": 1.0,
+  "hz": 126,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 415
+ },
+ "d_f353231a8f": {
+  "sha": "901467151a61",
+  "qui": "dede",
+  "similarite": 0.97,
+  "hz": 86,
+  "duree": 0.96,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_aa3e691ec1": {
+  "sha": "e79b9d1f0ffb",
+  "qui": "tijules",
+  "similarite": 0.944,
+  "hz": 197,
+  "duree": 2.4,
+  "conforme": false,
+  "graine": 1415
+ },
+ "d_753c1526e7": {
+  "sha": "8f72f1bce333",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 78,
+  "duree": 8.16,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_0244d8f7c4": {
+  "sha": "b88ddef61ee1",
+  "qui": "narrateur",
+  "similarite": 0.992,
+  "hz": 94,
+  "duree": 4.72,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_58ce1e9ca0": {
+  "sha": "5aa1666883b3",
+  "qui": "narrateur",
+  "similarite": 0.981,
+  "hz": 114,
+  "duree": 5.2,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_0c0bf196bd": {
+  "sha": "8504f8005b73",
+  "qui": "narrateur",
+  "similarite": 0.994,
+  "hz": 85,
+  "duree": 7.76,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_f3a39c7b17": {
+  "sha": "be4ccfb14398",
+  "qui": "alcide",
+  "similarite": 0.987,
+  "hz": 82,
+  "duree": 6.72,
+  "conforme": true,
+  "graine": 2061
+ },
+ "d_ff04889b2d": {
+  "sha": "e79fcd3e6425",
+  "qui": "narrateur",
+  "similarite": 0.985,
+  "hz": 111,
+  "duree": 5.44,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_4fe0f8a0db": {
+  "sha": "61872168829a",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 97,
+  "duree": 9.04,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_a47030d602": {
+  "sha": "f16a57b163a9",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 85,
+  "duree": 6.56,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_0dca98599c": {
+  "sha": "edcc84e41557",
+  "qui": "arceneaux",
+  "similarite": 0.994,
+  "hz": 82,
+  "duree": 6.32,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_3df1517f77": {
+  "sha": "b5942be4c326",
+  "qui": "arceneaux",
+  "similarite": 0.988,
+  "hz": 82,
+  "duree": 10.24,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_3df1517f77_h": {
+  "sha": "7921c02a51f8",
+  "qui": "arceneaux",
+  "similarite": 0.994,
+  "hz": 75,
+  "duree": 9.12,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_c17b8079f9": {
+  "sha": "c3d6942a8cef",
+  "qui": "arceneaux",
+  "similarite": 0.986,
+  "hz": 105,
+  "duree": 7.52,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_9b49273354": {
+  "sha": "9eacfc9ec496",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 91,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_898b41bd59": {
+  "sha": "9c2d14b93a49",
+  "qui": "narrateur",
+  "similarite": 0.985,
+  "hz": 82,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_741466a2e0": {
+  "sha": "f79f6f4b3338",
+  "qui": "narrateur",
+  "similarite": 0.98,
+  "hz": 94,
+  "duree": 9.44,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_add8fb072e": {
+  "sha": "65ed41d1b867",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 83,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_ae0001c1df": {
+  "sha": "e54dadbdfa3f",
+  "qui": "yvette",
+  "similarite": 0.988,
+  "hz": 231,
+  "duree": 5.68,
+  "conforme": true,
+  "graine": 412
+ },
+ "d_5cd5041c60": {
+  "sha": "4daa4515767c",
+  "qui": "yvette",
+  "similarite": 0.992,
+  "hz": 238,
+  "duree": 4.0,
+  "conforme": true,
+  "graine": 3412
+ },
+ "d_8572723edd": {
+  "sha": "87497341e1f3",
+  "qui": "yvette",
+  "similarite": 0.989,
+  "hz": 250,
+  "duree": 3.6,
+  "conforme": true,
+  "graine": 412
+ },
+ "d_1df3c4f7d8": {
+  "sha": "89dce8c36c21",
+  "qui": "arceneaux",
+  "similarite": 0.989,
+  "hz": 92,
+  "duree": 4.96,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_dbf3223590": {
+  "sha": "8d5beca38017",
+  "qui": "yvette",
+  "similarite": 0.986,
+  "hz": 270,
+  "duree": 2.8,
+  "conforme": true,
+  "graine": 412
+ },
+ "d_65ceb07414": {
+  "sha": "d08aba6f3b4e",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 87,
+  "duree": 7.84,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_284230b267": {
+  "sha": "98924a88895d",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 86,
+  "duree": 4.16,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_6c652dc333": {
+  "sha": "c1d1e7291098",
+  "qui": "odile",
+  "similarite": 0.991,
+  "hz": 208,
+  "duree": 3.44,
+  "conforme": true,
+  "graine": 413
+ },
+ "d_1a750bcbf5": {
+  "sha": "a3f0a9927d6e",
+  "qui": "odile",
+  "similarite": 0.993,
+  "hz": 209,
+  "duree": 4.8,
+  "conforme": true,
+  "graine": 413
+ },
+ "d_74d22cf0c4": {
+  "sha": "17f2de883b2f",
+  "qui": "odile",
+  "similarite": 0.992,
+  "hz": 166,
+  "duree": 5.84,
+  "conforme": true,
+  "graine": 413
+ },
+ "d_3698c671d3": {
+  "sha": "87101ae92697",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 83,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_4cd0cbb50f": {
+  "sha": "64e8442a5bde",
+  "qui": "odile",
+  "similarite": 0.979,
+  "hz": 170,
+  "duree": 4.16,
+  "conforme": true,
+  "graine": 413
+ },
+ "d_4cd0cbb50f_h": {
+  "sha": "3c150f7aeadc",
+  "qui": "odile",
+  "similarite": 0.971,
+  "hz": 198,
+  "duree": 3.28,
+  "conforme": true,
+  "graine": 413
+ },
+ "d_910a9246e9": {
+  "sha": "85f17784ef04",
+  "qui": "narrateur",
+  "similarite": 0.983,
+  "hz": 81,
+  "duree": 7.2,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_5563247e74": {
+  "sha": "77a523f48c8a",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 75,
+  "duree": 6.16,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_e3ef5dc677": {
+  "sha": "af484bf5af4a",
+  "qui": "arceneaux",
+  "similarite": 0.992,
+  "hz": 77,
+  "duree": 7.68,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_e2db55f42c": {
+  "sha": "345a5d62a9c3",
+  "qui": "arceneaux",
+  "similarite": 0.987,
+  "hz": 76,
+  "duree": 7.52,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_65a624f51f": {
+  "sha": "1558de9ea98a",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 91,
+  "duree": 7.12,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_d30e67f14e": {
+  "sha": "0d318302bcc2",
+  "qui": "narrateur",
+  "similarite": 0.984,
+  "hz": 86,
+  "duree": 4.8,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_db3913ad9a": {
+  "sha": "081a0255061c",
+  "qui": "dede",
+  "similarite": 0.969,
+  "hz": 143,
+  "duree": 3.6,
+  "conforme": true,
+  "graine": 414
+ },
+ "d_c4538aa8a1": {
+  "sha": "762aa21cec5b",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 92,
+  "duree": 5.44,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_974b5efbdc": {
+  "sha": "81cd7723792e",
+  "qui": "narrateur",
+  "similarite": 0.986,
+  "hz": 104,
+  "duree": 5.68,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_7356daacd3": {
+  "sha": "59043c79582b",
+  "qui": "narrateur",
+  "similarite": 0.986,
+  "hz": 77,
+  "duree": 6.64,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1d692881bf": {
+  "sha": "8e63033df7ef",
+  "qui": "arceneaux",
+  "similarite": 0.987,
+  "hz": 75,
+  "duree": 4.08,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_5b7ee9501e": {
+  "sha": "798c612f38ac",
+  "qui": "arceneaux",
+  "similarite": 0.986,
+  "hz": 96,
+  "duree": 7.76,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_3e1ede9bba": {
+  "sha": "acdd304c7075",
+  "qui": "narrateur",
+  "similarite": 0.982,
+  "hz": 82,
+  "duree": 6.64,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_3edcb5404a": {
+  "sha": "ba86df845c16",
+  "qui": "narrateur",
+  "similarite": 0.991,
+  "hz": 100,
+  "duree": 6.96,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1c92afe5c6": {
+  "sha": "e0bd6491aac1",
+  "qui": "arceneaux",
+  "similarite": 0.984,
+  "hz": 110,
+  "duree": 4.08,
+  "conforme": true,
+  "graine": 405
+ },
+ "d_fddf8b157a": {
+  "sha": "c7128546bc92",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 75,
+  "duree": 8.56,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_f8f6f7b7ea": {
+  "sha": "55da5d9a2a9a",
+  "qui": "alcide",
+  "similarite": 0.993,
+  "hz": 86,
+  "duree": 6.64,
+  "conforme": true,
+  "graine": 61
+ },
+ "d_b21f056f66": {
+  "sha": "cd9581d71b14",
+  "qui": "narrateur",
+  "similarite": 0.988,
+  "hz": 96,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 7
+ },
+ "marche_refus_1": {
+  "sha": "f7af0ca35369",
+  "qui": "arceneaux",
+  "similarite": 0.99,
+  "hz": 78,
+  "duree": 7.44,
+  "conforme": true,
+  "graine": 405
+ },
+ "paye1_jette_1": {
+  "sha": "627591c81538",
+  "qui": "arceneaux",
+  "similarite": 0.991,
+  "hz": 79,
+  "duree": 8.08,
+  "conforme": true,
+  "graine": 405
+ },
+ "celestine_muet_1": {
+  "sha": "71b8bad5183b",
+  "qui": "celestine",
+  "similarite": 0.991,
+  "hz": 212,
+  "duree": 7.12,
+  "conforme": true,
+  "graine": 409
+ },
+ "alcide_sauve_yvette_1": {
+  "sha": "1720b4b9c970",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 92,
+  "duree": 4.8,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_yvette_2": {
+  "sha": "ad928e00b884",
+  "qui": "alcide",
+  "similarite": 0.992,
+  "hz": 79,
+  "duree": 9.04,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_mere_1": {
+  "sha": "3603a5242421",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 93,
+  "duree": 4.88,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_mere_1_h": {
+  "sha": "670a82ab4210",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 84,
+  "duree": 5.36,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_mere_2": {
+  "sha": "9570df617208",
+  "qui": "alcide",
+  "similarite": 0.984,
+  "hz": 83,
+  "duree": 5.68,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_sauve_rien_1": {
+  "sha": "6614f450e2cd",
+  "qui": "alcide",
+  "similarite": 0.99,
+  "hz": 101,
+  "duree": 5.2,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_fuir_1": {
+  "sha": "16645175dd20",
+  "qui": "alcide",
+  "similarite": 0.98,
+  "hz": 74,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_fuir_2": {
+  "sha": "61379836d698",
+  "qui": "alcide",
+  "similarite": 0.984,
+  "hz": 89,
+  "duree": 7.28,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_rien_1": {
+  "sha": "abad5695e768",
+  "qui": "alcide",
+  "similarite": 0.99,
+  "hz": 82,
+  "duree": 5.84,
+  "conforme": true,
+  "graine": 61
+ },
+ "alcide_rien_2": {
+  "sha": "52a667da317a",
+  "qui": "alcide",
+  "similarite": 0.97,
+  "hz": 131,
+  "duree": 4.08,
+  "conforme": true,
+  "graine": 61
+ },
+ "yvette1_a_1": {
+  "sha": "0d92d62876b7",
+  "qui": "yvette",
+  "similarite": 0.991,
+  "hz": 219,
+  "duree": 3.68,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette1_a_2": {
+  "sha": "b30608039d7e",
+  "qui": "yvette",
+  "similarite": 0.992,
+  "hz": 262,
+  "duree": 5.04,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette1_lafayette_1": {
+  "sha": "d0f67e15f0aa",
+  "qui": "yvette",
+  "similarite": 0.986,
+  "hz": 267,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette1_lafayette_2": {
+  "sha": "6be2a2b5f6af",
+  "qui": "yvette",
+  "similarite": 0.983,
+  "hz": 188,
+  "duree": 5.28,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette1_mort_1": {
+  "sha": "7dce59496a27",
+  "qui": "yvette",
+  "similarite": 0.989,
+  "hz": 220,
+  "duree": 4.96,
+  "conforme": true,
+  "graine": 2412
+ },
+ "yvette1_mort_2": {
+  "sha": "da39aebc9ff5",
+  "qui": "yvette",
+  "similarite": 0.99,
+  "hz": 238,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 1412
+ },
+ "yvette1_tu_1": {
+  "sha": "550c74375378",
+  "qui": "yvette",
+  "similarite": 0.986,
+  "hz": 203,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette1_tu_2": {
+  "sha": "a4a7172eda9b",
+  "qui": "yvette",
+  "similarite": 0.991,
+  "hz": 258,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_a_1": {
+  "sha": "c617714d8caf",
+  "qui": "yvette",
+  "similarite": 0.989,
+  "hz": 251,
+  "duree": 4.16,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_a_2": {
+  "sha": "369000a4c772",
+  "qui": "yvette",
+  "similarite": 0.991,
+  "hz": 251,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_a_3": {
+  "sha": "6f6a818c14f7",
+  "qui": "yvette",
+  "similarite": 0.988,
+  "hz": 258,
+  "duree": 5.76,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_a_4": {
+  "sha": "a928d49fc227",
+  "qui": "yvette",
+  "similarite": 0.981,
+  "hz": 224,
+  "duree": 5.36,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_a_5": {
+  "sha": "fbda5e082485",
+  "qui": "yvette",
+  "similarite": 0.982,
+  "hz": 249,
+  "duree": 3.68,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_rendre_1": {
+  "sha": "43ca55548bce",
+  "qui": "yvette",
+  "similarite": 0.99,
+  "hz": 200,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_somme_1": {
+  "sha": "0a0b6408caf7",
+  "qui": "yvette",
+  "similarite": 0.991,
+  "hz": 245,
+  "duree": 2.64,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette2_rien_1": {
+  "sha": "a6731a9de88a",
+  "qui": "yvette",
+  "similarite": 0.993,
+  "hz": 264,
+  "duree": 5.04,
+  "conforme": true,
+  "graine": 412
+ },
+ "pere_a_1": {
+  "sha": "4a4111bb0159",
+  "qui": "alcide",
+  "similarite": 0.987,
+  "hz": 70,
+  "duree": 7.12,
+  "conforme": true,
+  "graine": 61
+ },
+ "pere_rame_1": {
+  "sha": "0019b2bf757b",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 85,
+  "duree": 5.52,
+  "conforme": true,
+  "graine": 61
+ },
+ "pere_menti_1": {
+  "sha": "e9210eced973",
+  "qui": "alcide",
+  "similarite": 0.987,
+  "hz": 99,
+  "duree": 3.92,
+  "conforme": true,
+  "graine": 61
+ },
+ "pere_muet_1": {
+  "sha": "6e6d15d81bd3",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 77,
+  "duree": 5.12,
+  "conforme": true,
+  "graine": 61
+ },
+ "pere_b_1": {
+  "sha": "ca50a652354f",
+  "qui": "alcide",
+  "similarite": 0.98,
+  "hz": 78,
+  "duree": 8.96,
+  "conforme": true,
+  "graine": 61
+ },
+ "pere_b_2": {
+  "sha": "5ac2f2007b87",
+  "qui": "alcide",
+  "similarite": 0.991,
+  "hz": 91,
+  "duree": 10.64,
+  "conforme": true,
+  "graine": 61
+ },
+ "yvette_prise_a_1": {
+  "sha": "5d14f3eaf34d",
+  "qui": "yvette",
+  "similarite": 0.984,
+  "hz": 222,
+  "duree": 2.4,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette_prise_attend_1": {
+  "sha": "328d5b64c3c1",
+  "qui": "yvette",
+  "similarite": 0.986,
+  "hz": 253,
+  "duree": 3.68,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette_prise_argent_1": {
+  "sha": "921f6949fc12",
+  "qui": "yvette",
+  "similarite": 0.99,
+  "hz": 240,
+  "duree": 6.16,
+  "conforme": true,
+  "graine": 412
+ },
+ "yvette_prise_rien_1": {
+  "sha": "ea24e9d99621",
+  "qui": "yvette",
+  "similarite": 0.994,
+  "hz": 267,
+  "duree": 5.2,
+  "conforme": true,
+  "graine": 412
+ },
+ "mere_prise_a_1": {
+  "sha": "eba98fa301cb",
+  "qui": "odile",
+  "similarite": 0.994,
+  "hz": 175,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 413
+ },
+ "mere_prise_manteau_1": {
+  "sha": "b1ddb6d4c5a8",
+  "qui": "odile",
+  "similarite": 0.985,
+  "hz": 209,
+  "duree": 4.8,
+  "conforme": true,
+  "graine": 413
+ },
+ "mere_prise_toi_1": {
+  "sha": "830404904b70",
+  "qui": "odile",
+  "similarite": 0.993,
+  "hz": 189,
+  "duree": 6.08,
+  "conforme": true,
+  "graine": 413
+ },
+ "mere_prise_rien_1": {
+  "sha": "82d82957c5a0",
+  "qui": "odile",
+  "similarite": 0.984,
+  "hz": 264,
+  "duree": 6.08,
+  "conforme": true,
+  "graine": 413
+ },
+ "mere_prise_boucles_1": {
+  "sha": "98f44f8ee912",
+  "qui": "odile",
+  "similarite": 0.987,
+  "hz": 195,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 413
  }
 }

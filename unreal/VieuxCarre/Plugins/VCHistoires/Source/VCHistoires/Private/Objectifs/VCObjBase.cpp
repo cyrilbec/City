@@ -58,6 +58,8 @@ namespace
 			else if (Lum > 0.f) { J.Lumiere(FVector::ZeroVector, 0.f); }
 			if (J.DialogueFini(VCCle::S(Cfg, TEXT("dialogue")))) { J.Lumiere(FVector::ZeroVector, 0.f); J.Reussir(); }
 		}
+		// « Tick » s'arrête tant que la conversation de l'histoire est ouverte
+		virtual void EnConversation(FVCJeu& J) override { J.Expo(VCCle::N(Cfg, TEXT("expo"), 0.f)); }
 		virtual bool Touche(FVCJeu& J) override
 		{
 			return Pres(J) && !J.EnDialogue() && J.Parler(VCCle::S(Cfg, TEXT("qui")), VCCle::S(Cfg, TEXT("dialogue")));
@@ -83,7 +85,7 @@ namespace
 			else { J.EssaiAller(But, Dt, 60.f); }
 		}
 	};
-	VC_OBJECTIF("parler", FObjParler, "qui dialogue", "invite distance lumiere auto")
+	VC_OBJECTIF("parler", FObjParler, "qui dialogue", "invite distance lumiere expo auto")
 
 	/** examiner / chercher : « objets » [{a, invite, image, titre, texte, retenir, distance}] ; « nombre » à trouver (tous par défaut). */
 	struct FObjExaminer : FVCObjectif

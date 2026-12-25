@@ -150,6 +150,7 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 				if (Re.Num() >= 3) { Teleporter(FVector(Re[0]->AsNumber(), Re[1]->AsNumber(), Re[2]->AsNumber()), Re.Num() > 3 ? Re[3]->AsNumber() : 0.f); }
 				Journal(TEXT("essai : saut à l'étape ") + Et);
 				Entrer(Et);
+				if (VCCle::S(Liste[Active].Etape(Et), TEXT("type")) == TEXT("barque")) { Monter(); }   // sinon le personnage reste à pied, loin de la barque
 			}
 			EssaiPhase = 5;
 			EssaiT = 0.f;

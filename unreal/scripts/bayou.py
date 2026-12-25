@@ -379,7 +379,19 @@ float gr=s.n(p*1.1)*.5+s.n(p*.45)*.5; float cell=lerp(smoothstep(.30,.42,gr),1,s
 // lentilles : grains serrés, vert mat, plaques plus sombres ou jaunies, trouées d'eau noire de près
 float3 v=lerp(float3(.028,.058,.008),float3(.085,.125,.022),s.n(p*.02)*.6+s.n(p*.9)*.4); v=lerp(v,float3(.11,.105,.022),smoothstep(.62,.80,s.n(p*.006+3))*.55);
 float grain=s.n(p*.55)*.6+s.n(p*1.7)*.4; v*=lerp(.45+1.05*grain,1,saturate(dist/2500.));
-float f=smoothstep(.800,.815,s.n(p*.16)*s.n(p*.031+7)*1.45)*(1-saturate(dist/3500.)); c=lerp(c,float3(.10,.062,.022),f*(1-l));
+// de près : des folioles rondes, une à une (le bruit seul dessine des carreaux et des trous carrés)
+float pres=1-saturate((dist-350.)/650.);
+if(pres>0){ float2 r2=float2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)/.85; float2 ic=floor(r2), fc=frac(r2); float dm=9, id=0; float2 cm=ic;
+  [unroll] for(int j=-1;j<=1;j++) [unroll] for(int i=-1;i<=1;i++){ float2 cc=ic+float2(i,j); float d2=length(float2(i,j)+.15+.7*float2(s.h(cc),s.h(cc+17.3))-fc); if(d2<dm){dm=d2; cm=cc; id=s.h(cc+5.1);} }
+  float2 pc=cm*.85; pc=float2(pc.x*.8+pc.y*.6,-pc.x*.6+pc.y*.8);
+  float tap=C.g+(s.n(pc*.008)*.6+s.n(pc*.05)*.4-.5)*.9*saturate(C.g*4); tap=smoothstep(.40,.52,tap)*(1-ou);
+  float plein=smoothstep(.20,.34,s.n(pc*.11+7)*.55+s.n(pc*.29+31)*.45)*step(id*.9+.05,tap);
+  float fol=smoothstep(.74,.60,dm); float lp=plein*lerp(.55,1,fol)*step(dm,.92);
+  float3 vp=v/(.45+1.05*grain)*(.65+.75*id)*lerp(.38,1.0+.25*(1-dm),fol);
+  l=lerp(l,lp,pres); v=lerp(v,vp,pres); }
+// écume et débris : bords rongés par deux bruits fins (sans eux, à ras d'eau, des polygones plats)
+float f=smoothstep(.76,.90,s.n(p*.16)*s.n(p*.031+7)*1.45)*(1-saturate(dist/3500.));
+f*=smoothstep(.42,.72,s.n(p*.9+19)*.55+s.n(p*2.7+5)*.45)*.8; c=lerp(c,float3(.062,.040,.016)*(.6+.8*s.n(p*1.3)),saturate(f*1.4)*(1-l));
 float ec=ou*saturate(BA.w/300.)*exp(-max(x,0)/420.)*smoothstep(.55,.8,s.n(p*.07+T*.6)); c=lerp(c,float3(.20,.17,.12),ec*.55*(1-l));
 return float4(lerp(c,v,l),saturate(l+f*.8+ec*.5));"""
 

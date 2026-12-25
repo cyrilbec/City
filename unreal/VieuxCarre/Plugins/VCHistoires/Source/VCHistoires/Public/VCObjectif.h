@@ -19,6 +19,8 @@ public:
 	virtual void Tick(FVCJeu& J, float Dt) {}
 	/** L'étape se termine (réussie, ratée ou abandonnée) : tout rendre. */
 	virtual void Sortir(FVCJeu& J) {}
+	/** À la place de Tick tant qu'une conversation de l'histoire est ouverte (réglages de la caméra). */
+	virtual void EnConversation(FVCJeu& J) {}
 	/** Touche F : vrai si l'objectif l'a prise. */
 	virtual bool Touche(FVCJeu& J) { return false; }
 	/** Touche de passage (Entrée, Espace, B à la manette) : scènes jouées. */

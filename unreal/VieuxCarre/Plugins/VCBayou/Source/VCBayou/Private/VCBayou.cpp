@@ -6,6 +6,7 @@
 
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
@@ -101,6 +102,8 @@ namespace
 		{
 			const UVCBayouSousSysteme* S = Moi.Get();
 			if (!S) return C;
+			// cinématique ou dialogue (la vue n'est plus celle du personnage) : ni titre de lieu ni aide de la barque
+			if (!S->VueDuJoueur()) return C;
 			if (const float A = S->TitreAlpha(); A > 0.01f)
 			{
 				FVCToile T(G, L, C, A);
@@ -113,8 +116,8 @@ namespace
 			if (const FString I = S->Invite(); !I.IsEmpty())
 			{
 				FVCToile T(G, L, C, 1.f);
-				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 931.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
-				T.Texte(I, T.Largeur() * 0.5f, 930, 25, VCCouleur::Creme, 0.5f);
+				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 1029.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
+				T.Texte(I, T.Largeur() * 0.5f, 1028, 25, VCCouleur::Creme, 0.5f);   // sous les sous-titres
 			}
 			return C + 4;
 		}
@@ -503,13 +506,17 @@ void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
 	}
 	if (FParse::Value(FCommandLine::Get(), TEXT("VCBayouEssai="), Dossier))
 	{
-		if (TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/bayou/vues.json")); O.IsValid())
+		// -VCBayouFichier=<nom> : une autre liste de vues de Data/bayou (vues_assise.json : Camille assise, de près)
+		FString Fichier = TEXT("vues.json");
+		FParse::Value(FCommandLine::Get(), TEXT("VCBayouFichier="), Fichier);
+		if (TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/bayou") / Fichier); O.IsValid())
 			for (const auto& V : O->GetArrayField(TEXT("vues")))
 			{
 				const auto Q = V->AsObject();
 				FVue& X = Vues.AddDefaulted_GetRef();
 				X.Nom = Q->GetStringField(TEXT("nom")); X.P = V3(Q->GetArrayField(TEXT("p")));
 				Q->TryGetStringField(TEXT("action"), X.Action);
+				Q->TryGetStringField(TEXT("console"), X.Console);          // commandes (séparées par « ; ») passées en arrivant sur la vue
 				double D;
 				if (Q->TryGetNumberField(TEXT("cap"), D)) X.Cap = D;
 				if (Q->TryGetNumberField(TEXT("tangage"), D)) X.Tangage = D;
@@ -517,6 +524,7 @@ void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
 				if (Q->TryGetNumberField(TEXT("champ"), D)) X.Champ = D;
 				if (Q->TryGetNumberField(TEXT("duree"), D)) X.Duree = D;
 				if (Q->TryGetNumberField(TEXT("cote"), D)) X.Cote = D;
+				if (Q->TryGetNumberField(TEXT("avant"), D)) X.Avant = D;       // mètres devant le personnage (avec « cote »)
 				if (Q->TryGetNumberField(TEXT("elan"), D)) X.Elan = D;
 				if (Q->TryGetNumberField(TEXT("pas"), D)) X.Pas = D;
 				if (Q->TryGetNumberField(TEXT("images"), D)) X.Images = FMath::Max(1, int32(D));
@@ -1164,6 +1172,11 @@ void UVCBayouSousSysteme::TickVieChoses(float Dt)
 
 // ------------------------------------------------------------------ lieux, écran, sons
 void UVCBayouSousSysteme::Dire(const FString& A, const FString& B) { Titre = A; SousTitre = B; TTitre = 0.f; }
+bool UVCBayouSousSysteme::VueDuJoueur() const
+{
+	const APlayerController* C = PC.Get();
+	return !C || IVue >= 0 || (C->GetViewTarget() == C->GetPawn() && !(C->PlayerCameraManager && C->PlayerCameraManager->PendingViewTarget.Target));
+}
 float UVCBayouSousSysteme::TitreAlpha() const { return Lisse(0.f, 1.f, TTitre) * (1.f - Lisse(5.f, 6.5f, TTitre)); }
 
 FString UVCBayouSousSysteme::Invite() const
@@ -1309,6 +1322,8 @@ void UVCBayouSousSysteme::TickEssai(float Dt)
 			PC->SetViewTarget(C);
 			return;
 		}
+		TArray<FString> Cmds; X.Console.ParseIntoArray(Cmds, TEXT(";"));
+		for (const FString& Cmd : Cmds) PC->ConsoleCommand(Cmd.TrimStartAndEnd());
 		PC->SetViewTarget(Perso.Get());
 		PC->SetControlRotation(FRotator(-9.f, -X.Cap, 0));
 		if (X.Action == TEXT("barque")) { if (X.P.Z > -1.0) { BP = FVector2D(X.P); BLacet = FMath::DegreesToRadians(X.Cap); } BV = 0.f; Embarquer(); }
@@ -1327,7 +1342,7 @@ void UVCBayouSousSysteme::TickEssai(float Dt)
 		if (!Camera.IsValid()) Camera = GetWorld()->SpawnActor<ACameraActor>();
 		ACameraActor* C = Cast<ACameraActor>(Camera.Get());
 		const FRotator R(0, -X.Cap, 0);
-		const FVector Va = Perso->GetActorLocation(), O = Va + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * X.Cote * 100.f + R.Vector() * FMath::Abs(X.Cote) * 25.f + FVector(0, 0, 35);
+		const FVector Va = Perso->GetActorLocation(), O = Va + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * X.Cote * 100.f + R.Vector() * (X.Avant >= 0.f ? X.Avant * 100.f : FMath::Abs(X.Cote) * 25.f) + FVector(0, 0, 35);
 		C->GetCameraComponent()->SetFieldOfView(X.Champ); C->GetCameraComponent()->bConstrainAspectRatio = false;
 		C->SetActorLocationAndRotation(O, (Va - O).Rotation());
 		PC->SetViewTarget(C);
@@ -1336,6 +1351,31 @@ void UVCBayouSousSysteme::TickEssai(float Dt)
 	if (TVue > X.Duree && !bPris)
 	{
 		bPris = true;
+		// -VCDiagPerso : où sont les pièces du personnage (cheveux, visage, robe) au moment de l'image
+		if (FParse::Param(FCommandLine::Get(), TEXT("VCDiagPerso")))
+		{
+			TArray<AActor*> Ac{ Perso.Get() };
+			Perso->GetAllChildActors(Ac, true);
+			for (const AActor* A : Ac)
+			{
+				TInlineComponentArray<USceneComponent*> Cs(A);
+				for (const USceneComponent* S : Cs)
+				{
+					UE_LOG(LogVCBayou, Display, TEXT("diag %s %s (%s) sur %s os %s : z %.0f, bornes z %.0f +- %.0f, rel %s%s"), *X.Nom, *S->GetName(), *S->GetClass()->GetName(),
+						S->GetAttachParent() ? *S->GetAttachParent()->GetName() : TEXT("-"), *S->GetAttachSocketName().ToString(), S->GetComponentLocation().Z, S->Bounds.Origin.Z, S->Bounds.BoxExtent.Z, *S->GetRelativeLocation().ToCompactString(), S->IsVisible() ? TEXT("") : TEXT(" (caché)"));
+				}
+				TInlineComponentArray<UPrimitiveComponent*> Ps(A);
+				for (const UPrimitiveComponent* S : Ps)
+				{
+					if (S->GetFName() == TEXT("Hair") || S->GetFName() == TEXT("Face")) UE_LOG(LogVCBayou, Display, TEXT("diag %s boîte de %s : centre %s, demi %s"), *X.Nom, *S->GetName(), *S->Bounds.Origin.ToCompactString(), *S->Bounds.BoxExtent.ToCompactString());
+				}
+				TInlineComponentArray<USkeletalMeshComponent*> Ms(A);
+				for (const USkeletalMeshComponent* M : Ms)
+				{
+					if (M->GetBoneIndex(TEXT("head")) != INDEX_NONE) UE_LOG(LogVCBayou, Display, TEXT("diag %s tête de %s : %s, LOD %d, rot %s"), *X.Nom, *M->GetName(), *M->GetBoneLocation(TEXT("head")).ToCompactString(), M->GetPredictedLODLevel(), *M->GetBoneQuaternion(TEXT("head")).Rotator().ToCompactString());
+				}
+			}
+		}
 		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + (X.Images > 1 ? FString::Printf(TEXT("_%02d"), NbPris) : FString()) + TEXT(".png")), false, false);
 		if (++NbPris < X.Images) { bPris = false; TVue = X.Duree - X.Pas + 1e-3f; return; }
 		FTextureMemoryStats Mem; RHIGetTextureMemoryStats(Mem);

@@ -73,6 +73,8 @@ public:
 	bool Libre() const { return IVue < 0 && TTitre > 6.5f; }
 	/** Texte au bas de l'écran (F, commandes de la barque). */
 	FString Invite() const;
+	/** Faux quand une caméra de scène (cinématique, dialogue) a la vue : rien de l'écran de jeu ne s'affiche. */
+	bool VueDuJoueur() const;
 	FString Titre, SousTitre;
 	float TitreAlpha() const;
 
@@ -181,7 +183,7 @@ private:
 	FVector SommeMs = FVector::ZeroVector;
 
 	// essai automatique (-VCBayouEssai=<dossier>)
-	struct FVue { float Cote = 0.f, Elan = 0.f, Pas = 0.2f; int32 Images = 1; FString Nom, Action; FVector P; float Cap = 0.f, Tangage = 0.f, Heure = 9.f, Champ = 80.f, Duree = 3.f; };
+	struct FVue { FString Console; float Avant = -1.f; float Cote = 0.f, Elan = 0.f, Pas = 0.2f; int32 Images = 1; FString Nom, Action; FVector P; float Cap = 0.f, Tangage = 0.f, Heure = 9.f, Champ = 80.f, Duree = 3.f; };
 	TArray<FVue> Vues;
 	bool bSauteVue = false;
 	int32 NbPris = 0;

@@ -1382,6 +1382,9 @@ void FVCScene::TickCamera(float Dt)
 	Cc->SetCurrentFocalLength(FocaleCamera);
 	Cc->SetCurrentAperture(OuvertureCamera);
 	Cc->FocusSettings.ManualFocusDistance = DistanceNettete;
+	// exposition manuelle (bayou) : le diaphragme du flou ne doit pas éclaircir l'image ; la vitesse compense (f/4 à 1/60 : la vue du jeu)
+	Cc->PostProcessSettings.bOverride_CameraShutterSpeed = true;
+	Cc->PostProcessSettings.CameraShutterSpeed = 960.f / FMath::Square(FMath::Max(OuvertureCamera, 0.7f));
 }
 
 void FVCScene::ForcerPlan(int32 Plan)

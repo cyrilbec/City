@@ -1,0 +1,9 @@
+{
+ "_": "Camille assise dans la barque, de près (cheveux, assise) : -VCBayouEssai=<dossier> -VCBayouFichier=vues_assise.json",
+ "vues": [
+  {"nom": "assise_profil", "action": "barque", "p": [503, 412, 0], "cap": 90, "heure": 9.0, "duree": 9, "cote": -1.0, "champ": 55},
+  {"nom": "assise_face", "action": "barque", "p": [503, 412, 0], "cap": 90, "heure": 9.0, "duree": 7, "cote": -0.4, "avant": 1.0, "champ": 45},
+  {"nom": "assise_dos", "action": "barque", "p": [503, 412, 0], "cap": 90, "heure": 9.0, "duree": 6},
+  {"nom": "assise_nuit", "action": "barque", "p": [503, 412, 0], "cap": 90, "heure": 22.5, "duree": 7, "cote": -1.0, "champ": 55}
+ ]
+}

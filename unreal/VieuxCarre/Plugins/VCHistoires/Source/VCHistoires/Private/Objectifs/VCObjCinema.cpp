@@ -93,6 +93,7 @@ namespace
 			else if (const TSharedPtr<FJsonValue> V = P->TryGetField(TEXT("regarde_fin")); V && V->Type == EJson::String) { Rf.Z += VCCle::N(P, TEXT("hauteur"), 140.f); }
 			const float Ch = VCCle::N(P, TEXT("champ"), 40.f);
 			J.Camera(FMath::Lerp(De, Vers, S), FMath::Lerp(R, Rf, S), FMath::Lerp(Ch, VCCle::N(P, TEXT("champ_fin"), Ch), S), VCCle::N(P, TEXT("flou"), 0.f));
+			J.Expo(VCCle::N(P, TEXT("expo"), 0.f));
 			// appoint : à côté de la caméra, à un mètre de ce qu'on regarde
 			{
 				const FVector Cbl = FMath::Lerp(R, Rf, S), Vc = (FMath::Lerp(De, Vers, S) - Cbl).GetSafeNormal2D();

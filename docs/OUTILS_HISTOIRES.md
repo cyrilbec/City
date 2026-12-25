@@ -52,10 +52,11 @@ Après le premier essai, les suivants partent du dernier acte qui donne la même
 | `python tools/histoires/catalogue.py --captures <dossier> <id>` puis `--valider` / `--rejeter <capture>` | note les plans « vus » d'après les captures, puis « validés » après les avoir regardés (`docs/lieux_vus.json`) |
 | `python tools/verif_histoires.py [<id>] [--chemins]` | contrôle une histoire sans lancer Unreal (champs, maillages, images, voix ; trajets avec `--chemins`) |
 | `assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires <id> [--refaire] [--liste]` | génère les voix des répliques (GPU : sous `verrou`) ; même avec `--liste`, **efface les prises des textes disparus** |
-| `blender -b --factory-startup -P blender/dur/build.py -- [noms] [--sans-apercu]` | modèles des images dures → `out/dur/` |
-| `unreal/scripts/dur.py` (commande en tête du fichier) | importe ces modèles sous `/Game/Histoires/Dur` (sous `verrou_ue`) |
+| `blender -b --factory-startup -P blender/dur/build.py -- [noms séparés par des espaces] [--sans-apercu]` | modèles des images dures → `out/dur/` |
+| `unreal/scripts/dur.py` (commande en tête du fichier) | importe ces modèles sous `/Game/Histoires/Dur` (sous `verrou_ue`) ; supprime l'ancien maillage avant d'importer : un réimport par-dessus a réduit des maillages à quelques triangles, ou à 1/100 de leur taille, sans aucune erreur |
 | `python tools/dur_images.py`, `python tools/dur_sons.py` | documents à plat et sons synthétisés des images dures |
 | `bash tools/histoires/essai.sh <nom> <id> [-VCHistoireChoix=0,9 -VCHistoireEtape=… -VCHistoireReprise=… -VCImagesDures=0]` | déroulé scripté dans Unreal (carte choisie d'après la fiche ; `verrou_ue`) → `out/essais/<nom>/journal.txt` et captures |
+| `bash tools/histoires/vues_bayou.sh <nom> [fichier.json] [-VCDiagPerso]` | vues du bayou sans histoire (liste de `unreal/VieuxCarre/Data/bayou/`, par défaut `vues_assise.json` : Camille assise dans la barque, de près) → `out/essais/<nom>/` ; `-VCDiagPerso` écrit au journal chaque pièce du personnage (parent, os, hauteur) à chaque vue ; une vue accepte aussi `cote` / `avant` (caméra à côté et devant, en mètres) et `console` (commandes séparées par « ; », pour comparer des réglages en un seul lancement) ; `verrou_ue` |
 | `python tools/histoires/planche.py <dossier> <sortie.jpg> [motif] [colonnes] [largeur] [par_page]` | toutes les captures d'un essai sur une image (ou des pages), à regarder en une fois |
 | `bash tools/histoires/compiler.sh` | compile les greffons du jeu (`verrou_ue`) → `out/compilation.log`, n'affiche que les erreurs |
 | `bash tools/histoires/voix.sh <id>…` | voix, histoire par histoire, sous `verrou` |
@@ -85,7 +86,7 @@ Les scripts de `tools/histoires/` les créent dans `out/verrous/` (ou `VC_VERROU
 - `verif_histoires.py` avant tout essai : un essai dans Unreal dure des minutes.
 - `-VCHistoireEtape=<étape>` pour rejouer seulement la partie corrigée (la fabrique le choisit seule).
 - Dans le journal d'essai, « BARQUE REPOSÉE » : le déroulé n'a pas su suivre le trajet et a été replacé ; revoir le `chemin`.
-- **Ne pas sauter** (`-VCHistoireEtape`) sur une étape en barque : le personnage reste à pied et le déroulé tourne à vide jusqu'au délai (1 h). Sauter sur la cinématique ou le dialogue qui la précède.
+- Sauter (`-VCHistoireEtape`) sur une étape en barque : depuis le 25/12 l'essai embarque le personnage (avant, il restait à pied et le déroulé tournait à vide jusqu'au délai, 1 h ; `VC_DELAI` pour le raccourcir). Une étape qui commence un acte doit porter son `moment` (sinon la reprise se joue à l'heure courante ; le contrôle le signale).
 - Un essai court s'arrête tout seul avec `VC_DELAI=400 bash tools/histoires/essai.sh …` (secondes) : pas de `journal.txt` dans ce cas, lire `out/essais/<nom>.log`.
 - Le déroulé lance le jeu sans menu : « retour au menu » n'est alors qu'écrit au journal. Pour le voir, `VC_MENU=1`, au bayou seulement (ailleurs le menu s'ouvre au lancement).
 - Infiltration qui échoue en boucle : la ligne « repéré par » de `out/essais/<nom>.log` donne les positions ; puis `infiltration.py`.

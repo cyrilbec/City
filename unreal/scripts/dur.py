@@ -220,6 +220,8 @@ def importer(nom, maitres):
     fiche = json.loads((d / "fiche.json").read_text(encoding="utf-8"))
     tex = importer_textures(d, fiche)
     mats = instances(fiche, tex, maitres)
+    if EAL.does_asset_exist(f"{DEST}/{nom}"):                          # un réimport par-dessus a déjà réduit un maillage à 781 triangles, sans erreur
+        EAL.delete_asset(f"{DEST}/{nom}")
     t = tache(d / f"{nom}.fbx", DEST, nom, options_fixe(), unreal.FbxFactory())
     AT.import_asset_tasks([t])
     m = unreal.load_asset(f"{DEST}/{nom}")
@@ -257,6 +259,11 @@ def main():
     if not noms:
         return
     maitres = {g: maitre(f"M_Dur_{g}", g) for g in ("opaque", "masque", "verre", "nappe", "souffle", "grouille")}
+    mv = maitres["verre"]                                 # sert aussi aux gouttes et aux bulles du jeu, copiées en nombre
+    if not mv.get_editor_property("used_with_instanced_static_meshes"):
+        mv.set_editor_property("used_with_instanced_static_meshes", True)
+        MEL.recompile_material(mv)
+        EAL.save_loaded_asset(mv)
     echecs = []
     for n in noms:
         try:

@@ -49,9 +49,11 @@ def moignon(p, axe, rayon, graine=0, os_long=.06, lambeaux=7, tissu=None):
     q = a.to_track_quat("Z", "Y").to_euler()
     obs = [lib.patate("plaie", p, (rayon * 1.02, rayon * 1.02, rayon * .55), chair(1), graine, .55, 3.2, 4, rot=q)]
     for i in range(9):
-        an, r = rng.uniform(0, math.tau), rayon * rng.uniform(.15, .85)
+        an, r = rng.uniform(0, math.tau), rayon * rng.uniform(.15, .7)
         c = p + (u * math.cos(an) + w * math.sin(an)) * r + a * rng.uniform(.0, rayon * .5)
-        obs.append(lib.patate("charpie", c, (rayon * rng.uniform(.18, .36),) * 3, chair(i % 2 * 2), graine + i, .9, 2.5, 3))
+        d = rayon * rng.uniform(.16, .28)                                      # des languettes molles, pas des boules : en jeu, des cailloux rouges
+        rot = (a + (u * math.cos(an) + w * math.sin(an)) * .5).to_track_quat("X", "Z").to_euler()
+        obs.append(lib.patate("charpie", c, (d * 1.7, d * .6, d * .34), chair(i % 2 * 2), graine + i, .45, 1.8, 4, rot=rot))
     # l'os : fût creux, cassé en biseau
     n = 14
     r = rayon * .34
@@ -311,8 +313,8 @@ def nappe_sang():
     rng = random.Random(4)
     for i in range(16):                                             # caillots, débris
         an, r = rng.uniform(0, math.tau), rng.random() ** 1.6 * .5
-        s = rng.uniform(.006, .024)
-        obs.append(lib.patate("caillot", (math.cos(an) * r, math.sin(an) * r, .004), (s, s * rng.uniform(.6, 1.6), s * .45), chair(i % 3, i % 2), i, .8, 2.5, 3))
+        s = rng.uniform(.006, .020)                                   # à fleur d'eau, mous et sombres : anguleux, ils font des cailloux
+        obs.append(lib.patate("caillot", (math.cos(an) * r, math.sin(an) * r, .003), (s, s * rng.uniform(.6, 1.8), s * .22), chair(i % 3, True), i, .4, 1.8, 4))
     return obs, {}
 
 
@@ -444,14 +446,14 @@ def tissu_tache(nom, fond, graine, sang=1.0):
 
 def lambeau():
     """Un pan de chemise, déchiré, qui flotte avec ce qu'il a emporté."""
-    mat = tissu_tache("chemise", (.42, .47, .50), 3, 1.0)
-    n = 44
+    mat = tissu_tache("chemise", (.24, .27, .30), 3, 1.0)
+    n = 150                                          # assez fin pour que la déchirure ne fasse pas de marches d'escalier
     u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n))
     P = np.stack([u.ravel(), v.ravel(), np.zeros(n * n)], 1)
     x = u.ravel() * .25 * (1 + .25 * (lib.fbm(P, 1.6, 1) - .5))
     y = v.ravel() * .17 * (1 + .3 * (lib.fbm(P, 1.6, 2) - .5))
     z = .028 * (lib.fbm(P, 2.6, 3) - .42) + .006 * np.sin(u.ravel() * 9 + 3 * lib.fbm(P, 2, 4))
-    bord = np.maximum(np.abs(u.ravel()), np.abs(v.ravel())) + 1.1 * (lib.fbm(P, 3.4, 5) - .5)
+    bord = np.maximum(np.abs(u.ravel()), np.abs(v.ravel())) + 1.1 * (lib.fbm(P, 3.4, 5) - .5) + .28 * (lib.fbm(P, 17.0, 8) - .5)
     trou = lib.fbm(P, 4.2, 6)
     garde = (bord < .86) & (trou < .66)
     idx = -np.ones(n * n, int)
@@ -590,7 +592,7 @@ def clou(p):
 
 
 def chapeau(p, style, graine, penche=0.0):
-    paille = lib.tex_matiere("paille", "brown_leather", (1.6, 1.25, .62), .75)
+    paille = lib.tex_matiere("paille", "brown_leather", (2.3, 2.3, 1.55), .8)
     feutre = lib.tex_matiere("feutre", "velour_velvet", (.16, .11, .08), .9)
     ruban = lib.matiere("ruban", teinte=(.07, .008, .006), rug=.6)
     p = V(p)
@@ -599,13 +601,14 @@ def chapeau(p, style, graine, penche=0.0):
     elif style == "feutre":
         mat, prof = feutre, [(.140, .004), (.135, -.002), (.092, .000), (.086, .012), (.078, .095), (.060, .108), (.030, .100), (0, .092)]
     else:
-        mat, prof = lib.tex_matiere("toile", "velour_velvet", (.30, .34, .40), .95), [(.090, -.002), (.091, .020), (.084, .055), (.060, .078), (.028, .088), (0, .090)]
+        mat, prof = lib.matiere("toile_casquette", teinte=(.030, .068, .155), rug=.92), [(.090, -.002), (.091, .020), (.084, .055), (.060, .078), (.028, .088), (0, .090)]
     obs = [lib.revolution("chapeau", prof, mat, 36)]
     if style != "casquette":
         obs.append(lib.revolution("ruban", [(.0895, .012), (.087, .040)], ruban, 36))
     else:
-        v = [(math.cos(a) * r, math.sin(a) * r, z) for r, z in ((.090, .002), (.150, -.012)) for a in np.linspace(math.radians(215), math.radians(325), 13)]
-        v = [(x, y, z - (.022 if abs(x) < .012 and y < -.12 else 0)) for x, y, z in v]
+        angles = np.linspace(math.radians(220), math.radians(320), 13)              # visière arrondie
+        v = [(math.cos(a) * .089, math.sin(a) * .089, .004) for a in angles]
+        v += [(math.cos(a) * r, math.sin(a) * r, -.010) for k, a in enumerate(angles) for r in (.089 + .058 * math.sin(math.pi * (k + .25) / 12.5) ** .6,)]
         obs.append(lib.objet("visiere", v, [(i, i + 1, i + 14, i + 13) for i in range(12)], mat))
     # pendu au clou : le dessus du chapeau vers nous
     M = Matrix.Translation(p) @ Matrix.Rotation(penche, 4, "Y") @ Matrix.Rotation(math.pi / 2 - .12, 4, "X")
@@ -801,6 +804,22 @@ def planches():
                           ((.45, -1.0, .55), (.20, -.45, 0), 60, [((-.4, -1.1, .7), 8, (1.0, .6, .3), .08), ((.7, .0, .5), 2, (.55, .66, 1.0), .3)], "_visage")]}
 
 
+def pose_a_plat(style, graine):
+    """Un chapeau du mur aux trophées, redressé : il flotte ou traîne, calotte en haut."""
+    obs = chapeau((0, 0, 0), style, graine)
+    lib.placer(obs, Matrix.Rotation(math.pi / 2 - .12, 4, "X").inverted())
+    return obs, {"vues": [((.35, -.7, .5), (0, 0, .03), 55, [((-.8, -.9, 1.2), 14, (1.0, .7, .45), .15), ((1.0, .4, .5), 5, (.55, .66, 1.0), .5)], "")]}
+
+
+def chapeau_flot():
+    return pose_a_plat("paille", 3)
+
+
+def casquette_flot():
+    return pose_a_plat("casquette", 4)
+
+
 REGISTRE = {"SM_alli_morsure": morsure, "SM_alli_sang": nappe_sang, "SM_alli_main_bouchon": main_bouchon, "SM_alli_rame": rame,
             "SM_alli_lambeau": lambeau, "SM_alli_corps": corps_flottant, "SM_alli_botte": botte, "SM_alli_vestiaire": vestiaire,
-            "SM_alli_os": os_tas, "SM_alli_planches": planches}
+            "SM_alli_os": os_tas, "SM_alli_planches": planches,
+            "SM_alli_chapeau": chapeau_flot, "SM_alli_casquette": casquette_flot}

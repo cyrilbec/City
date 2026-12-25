@@ -11,8 +11,8 @@ class UWorld;
 class FVCEffets
 {
 public:
-	/** « eau » : {a, force, duree, rayon} ; P : le point sur la surface. */
-	void Eau(UWorld* W, const FVector& P, float Force, float Duree, float Rayon);
+	/** « eau » : {a, force, duree, rayon, sang} ; P : le point sur la surface ; sang : l'eau et l'écume sont rouges. */
+	void Eau(UWorld* W, const FVector& P, float Force, float Duree, float Rayon, bool bSang = false);
 	/** « chute » : {de, vers, cap, bascule, duree} : le personnage joueur apparaît en « de » (les pieds), bascule et s'enfonce jusqu'en « vers », puis disparaît. */
 	void Chute(ACharacter* C, const FVector& De, const FVector& Vers, float Cap, float Bascule, float Duree);
 	void Tick(UWorld* W, ACharacter* C, float Dt);

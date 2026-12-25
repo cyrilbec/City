@@ -567,7 +567,7 @@ void UVCHistoiresSousSysteme::Action(const TSharedPtr<FJsonObject>& A, bool bFin
 				const FVector Avant = Ch.Num() > 1 ? Ch[Ch.Num() - 2] : X->P;
 				M->Placer(*X, Q, (Ch.Last() - Avant).Rotation().Yaw);
 			}
-			else { M->Marcher(*X, Ch, VCCle::N(A, TEXT("vitesse"), 110.f)); }
+			else { M->Marcher(*X, Ch, VCCle::N(A, TEXT("vitesse"), 110.f)); X->Secousse = VCCle::N(A, TEXT("secoue"), 0.f); }
 		}
 		const FString An = VCCle::S(A, TEXT("anim"));
 		if (!An.IsEmpty())
@@ -597,7 +597,7 @@ void UVCHistoiresSousSysteme::Action(const TSharedPtr<FJsonObject>& A, bool bFin
 	{
 		if (!Effets) { Effets = MakeShared<FVCEffets>(); }
 		FVector Pa, Pb;
-		if (Ea && PointDe(TEXT("a"), Ea, Pa)) { Effets->Eau(Monde(), Pa, VCCle::N(Ea, TEXT("force"), 1.f), VCCle::N(Ea, TEXT("duree"), 3.f), VCCle::N(Ea, TEXT("rayon"), 80.f)); }
+		if (Ea && PointDe(TEXT("a"), Ea, Pa)) { Effets->Eau(Monde(), Pa, VCCle::N(Ea, TEXT("force"), 1.f), VCCle::N(Ea, TEXT("duree"), 3.f), VCCle::N(Ea, TEXT("rayon"), 80.f), VCCle::B(Ea, TEXT("sang"))); }
 		if (Ch && PointDe(TEXT("de"), Ch, Pa) && PointDe(TEXT("vers"), Ch, Pb)) { Effets->Chute(Joueur(), Pa, Pb, VCCle::N(Ch, TEXT("cap"), 0.f), VCCle::N(Ch, TEXT("bascule"), 95.f), VCCle::N(Ch, TEXT("duree"), 1.2f)); }
 	}
 	const FString Ret = VCCle::S(A, TEXT("retenir"));
@@ -720,6 +720,9 @@ void UVCHistoiresSousSysteme::Camera(const FVector& Position, const FVector& Cib
 	C->PostProcessSettings.DepthOfFieldFstop = Ouverture;
 	C->PostProcessSettings.bOverride_DepthOfFieldFocalDistance = Ouverture > 0.f;
 	C->PostProcessSettings.DepthOfFieldFocalDistance = FVector::Dist(Position, Cible_);
+	// l'exposition est manuelle : ouvrir le diaphragme pour le flou brûlait l'image. La vitesse compense (f/4 à 1/60 : celle de la vue du jeu).
+	C->PostProcessSettings.bOverride_CameraShutterSpeed = Ouverture > 0.f;
+	C->PostProcessSettings.CameraShutterSpeed = Ouverture > 0.f ? 960.f / (Ouverture * Ouverture) : 60.f;
 	if (PC->GetViewTarget() != Vue.Get()) { PC->SetViewTarget(Vue.Get()); }
 }
 
@@ -732,6 +735,20 @@ void UVCHistoiresSousSysteme::CameraRendre(float Fondu)
 		else { PC->SetViewTarget(PC->GetPawn()); }
 	}
 	if (Vue.IsValid()) { Vue->SetLifeSpan(FMath::Max(Fondu, 0.1f) + 0.5f); Vue.Reset(); }
+}
+
+void UVCHistoiresSousSysteme::Expo(float EV)
+{
+	APlayerController* PC = Controleur();
+	AActor* V = PC ? PC->GetViewTarget() : nullptr;
+	if (!V || V == PC->GetPawn()) { return; }
+	UCameraComponent* C = V->FindComponentByClass<UCameraComponent>();
+	if (!C) { return; }
+	// le gain de couleur : ne remplace pas le biais d'exposition réglé par le niveau, et adoucit aussi les halos
+	const float G = FMath::Pow(2.f, EV);
+	if (EV != 0.f && !C->PostProcessSettings.bOverride_ColorGain) { UE_LOG(LogVCHistoire, Log, TEXT("expo %.2f sur %s (%s)"), EV, *V->GetName(), *C->GetName()); }
+	C->PostProcessSettings.bOverride_ColorGain = EV != 0.f;
+	C->PostProcessSettings.ColorGain = FVector4(G, G, G, 1.f);
 }
 
 void UVCHistoiresSousSysteme::Lumiere(const FVector& Position, float Candelas)
@@ -1106,6 +1123,8 @@ void UVCHistoiresSousSysteme::Demarrer(int32 i, bool bDuDebut, bool bRejoindre)
 	if (bNeuve) { Notifier(TEXT("Nouvelle histoire : ") + H.Titre); }
 	E.TitreT = 0.f;
 	Entrer(Etape);
+	// reprendre un acte qui commence en barque : on est assis dedans, pas à côté dans l'eau
+	if (bRejoindre && VCCle::S(Et, TEXT("type")) == TEXT("barque")) { Monter(); }
 }
 
 void UVCHistoiresSousSysteme::Entrer(const FString& Nom, bool bRejouee)
@@ -1695,7 +1714,8 @@ bool UVCHistoiresSousSysteme::Tick(float Dt)
 	{
 		TEtape += Dt;
 		TickActions(Dt);
-		if (!bDialogueOuvert)
+		if (bDialogueOuvert) { Obj->EnConversation(*this); }
+		else
 		{
 			Obj->Tick(*this, Dt);
 			// « limite » : ne rien faire mène ailleurs (issue « temps »)
@@ -1710,7 +1730,7 @@ bool UVCHistoiresSousSysteme::Tick(float Dt)
 		}
 		if (Obj && !bDialogueOuvert)
 		{
-			E.Invite = E.bCinema || E.bFiche ? FString() : Obj->Invite(*this);
+			E.Invite = E.bCinema || E.bFiche || EnDialogue() ? FString() : Obj->Invite(*this);
 			E.Detail = Obj->Detail(*this);
 		}
 	}

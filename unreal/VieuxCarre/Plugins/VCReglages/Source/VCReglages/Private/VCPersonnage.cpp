@@ -11,6 +11,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Misc/PackageName.h"
 #include "UObject/StrongObjectPtr.h"
+#include "UObject/UnrealType.h"
+#include "Engine/SkeletalMesh.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCPersonnage, Log, All);
 
@@ -38,6 +40,60 @@ namespace
 			Tete->SetLeaderPoseComponent(Corps, true);
 		}
 	}
+
+	/** Mèches du MetaHuman. Le blueprint leur donne à la fois une liaison à la peau et un os d'accroche (« AttachmentName ») que le moteur
+	    ajoute par-dessus (UGroomComponent::TickComponent) : le mouvement de la tête comptait deux fois. Et la liaison elle-même perd la moitié
+	    avant de la coiffure quand elle est assise. Résultat : Camille chauve dans la barque.
+	    Sourcils et cils gardent la liaison (ils suivent les expressions) sans l'os ; les cheveux perdent la liaison et sont portés d'un bloc par
+	    l'os de la tête. */
+	void CoiffureSurLaTete(AActor* Fils)
+	{
+		if (!Fils)
+		{
+			return;
+		}
+		TInlineComponentArray<USceneComponent*> Pieces(Fils);
+		for (USceneComponent* S : Pieces)
+		{
+			USkeletalMeshComponent* Tete = S->GetClass()->GetFName() == FName(TEXT("GroomComponent")) ? Cast<USkeletalMeshComponent>(S->GetAttachParent()) : nullptr;
+			const FStrProperty* Accroche = Tete ? FindFProperty<FStrProperty>(S->GetClass(), TEXT("AttachmentName")) : nullptr;
+			const FObjectPropertyBase* PLiaison = Tete ? FindFProperty<FObjectPropertyBase>(S->GetClass(), TEXT("BindingAsset")) : nullptr;
+			UObject* Liaison = PLiaison ? PLiaison->GetObjectPropertyValue_InContainer(S) : nullptr;
+			if (!Accroche || !Liaison || Accroche->GetPropertyValue_InContainer(S).IsEmpty())
+			{
+				continue;          // sans liaison (ou déjà fait), l'os de la tête est la seule chose qui les fait suivre
+			}
+			const FName Os(*Accroche->GetPropertyValue_InContainer(S));
+			Accroche->SetPropertyValue_InContainer(S, FString());
+			// la position d'une mèche portée par l'os : l'inverse de la pose de référence de la tête sur laquelle elle a été coiffée
+			USkeletalMesh* Coiffee = nullptr;
+			for (const TCHAR* Nom : { TEXT("SourceSkeletalMesh"), TEXT("TargetSkeletalMesh") })
+			{
+				const FObjectPropertyBase* P = FindFProperty<FObjectPropertyBase>(Liaison->GetClass(), Nom);
+				if (!Coiffee && P)
+				{
+					Coiffee = Cast<USkeletalMesh>(P->GetObjectPropertyValue_InContainer(Liaison));
+				}
+			}
+			const int32 I = Coiffee ? Coiffee->GetRefSkeleton().FindBoneIndex(Os) : INDEX_NONE;
+			UFunction* Delier = S->GetFName() == FName(TEXT("Hair")) && I != INDEX_NONE ? S->FindFunction(TEXT("SetBindingAsset")) : nullptr;
+			if (Delier)
+			{
+				struct { UObject* Liaison = nullptr; } Args;
+				S->ProcessEvent(Delier, &Args);
+				S->AttachToComponent(Tete, FAttachmentTransformRules::KeepRelativeTransform, Os);
+				S->SetRelativeTransform(FTransform(Coiffee->GetComposedRefPoseMatrix(I)).Inverse());
+			}
+			else
+			{
+				S->AttachToComponent(Tete, FAttachmentTransformRules::KeepRelativeTransform, NAME_None);
+				S->SetRelativeTransform(FTransform::Identity);
+			}
+			S->MarkRenderStateDirty();
+			UE_LOG(LogVCPersonnage, Log, TEXT("%s : %s"), *S->GetName(), Delier ? TEXT("portés par la tête") : TEXT("liés à la peau, sans l'os d'accroche"));
+		}
+	}
+
 }
 
 namespace VCPersonnage
@@ -93,6 +149,7 @@ namespace VCPersonnage
 			{
 				SuivreTete(C->GetChildActor());
 			}
+			CoiffureSurLaTete(C->GetChildActor());
 		}
 	}
 }

@@ -119,6 +119,7 @@ public:
 	virtual void Camera(const FVector& Position, const FVector& Cible_, float Champ, float Ouverture) override;
 	virtual void CameraRendre(float Fondu) override;
 	virtual void Lumiere(const FVector& Position, float Candelas) override;
+	virtual void Expo(float EV) override;
 	virtual bool ABord() const override;
 	virtual bool Barque(FVector& P, float& Lacet) const override;
 	virtual void Monter() override;

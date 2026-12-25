@@ -8,19 +8,19 @@ Positions en cm Unreal, à 10 m près. « vus » : plans dont une capture existe
 
 | x, y, z | histoires | usages | moments | plans | vus | validés |
 |---|---|---|---|---|---|---|
-| 19770, -36800, 80 | betes_arceneaux | cinéma | nuit | 1 | 0 | 0 |
-| 20740, -36330, 60 | betes_arceneaux | cinéma, parler | nuit | 2 | 0 | 0 |
-| 45000, -23140, 80 | betes_arceneaux | cinéma | aube | 1 | 0 | 0 |
-| 45800, -14200, 120 | betes_arceneaux, lumiere_de_zelie | cinéma, decouverte, depart, parler | aube, nuit | 10 | 0 | 0 |
+| 19770, -36800, 80 | betes_arceneaux | cinéma | nuit | 1 | 1 | 0 |
+| 20740, -36330, 60 | betes_arceneaux | cinéma, parler | nuit | 2 | 2 | 0 |
+| 45000, -23140, 80 | betes_arceneaux | cinéma | 7.0 | 1 | 1 | 0 |
+| 45800, -14200, 120 | betes_arceneaux, lumiere_de_zelie | cinéma, decouverte, depart, parler | 7.0, aube, nuit | 10 | 7 | 0 |
 | 45900, -19100, 80 | lumiere_de_zelie | cinéma | nuit | 1 | 0 | 0 |
-| 46100, -16000, 60 | betes_arceneaux | cinéma | aube, nuit | 2 | 0 | 0 |
-| 46140, -17920, 90 | betes_arceneaux, lumiere_de_zelie | cinéma | nuit | 2 | 0 | 0 |
+| 46100, -16000, 60 | betes_arceneaux | cinéma | 7.0, nuit | 2 | 2 | 0 |
+| 46140, -17920, 90 | betes_arceneaux, lumiere_de_zelie | cinéma | nuit | 2 | 1 | 0 |
 | 46650, -19790, 100 | lumiere_de_zelie | cinéma | aube | 1 | 0 | 0 |
-| 47240, -34780, 40 | betes_arceneaux, lumiere_de_zelie | cinéma, parler | nuit | 17 | 0 | 0 |
-| 49900, -39700, 90 | betes_arceneaux | cinéma | nuit | 11 | 0 | 0 |
-| 50300, -42670, 640 | betes_arceneaux | cinéma | aube | 1 | 0 | 0 |
-| 59920, -31290, 100 | betes_arceneaux | cinéma, examiner, infiltrer | nuit | 2 | 0 | 0 |
-| 65500, -21400, 80 | betes_arceneaux | aller, cinéma | nuit | 1 | 0 | 0 |
+| 47240, -34780, 40 | betes_arceneaux, lumiere_de_zelie | cinéma, parler | nuit | 17 | 10 | 0 |
+| 49900, -39700, 90 | betes_arceneaux | cinéma | nuit | 11 | 11 | 0 |
+| 50300, -42670, 640 | betes_arceneaux | cinéma | 7.0 | 1 | 1 | 0 |
+| 59920, -31290, 100 | betes_arceneaux | cinéma, examiner, infiltrer | nuit | 2 | 2 | 0 |
+| 65500, -21400, 80 | betes_arceneaux | aller, cinéma | nuit | 1 | 1 | 0 |
 
 ## garden
 

@@ -514,6 +514,14 @@ void FVCMonde::Tick(float Dt, const FVector& Joueur)
 				A.Vitesse = A.VitesseVoulue;
 				if (!A.Chemin.IsValidIndex(A.IChemin)) { A.bArrive = true; }
 			}
+			// « secoue » : la bête se débat, roule et donne des coups de tête tant qu'elle avance
+			if (AActor* X = A.A.Get(); X && A.Secousse > 0.f)
+			{
+				A.Temps += Dt;
+				const float S = A.bArrive ? 0.f : A.Secousse, T = A.Temps;
+				X->SetActorRotation(FRotator(0.3f * S * FMath::Sin(T * 9.3f), A.Cap + S * FMath::Sin(T * 6.1f), 1.6f * S * FMath::Sin(T * 3.4f)));
+				if (A.bArrive) { A.Secousse = 0.f; }
+			}
 			const float Balance = VCCle::N(A.Def, TEXT("balance"), 0.f);
 			if (AActor* X = A.A.Get(); X && A.Porteur.IsEmpty() && !A.bBord)
 			{

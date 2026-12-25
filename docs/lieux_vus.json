@@ -1,4 +1,238 @@
 {
+ "bayou|1810,-531,22|1846,-717,4|49|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/03_cine_ouverture_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1812,-591,8|1824,-607,3|36|7.0": {
+  "capture": "out/essais/betes_epifui/03_cine_epilogue_fui_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1815,-547,14|1844,-640,2|48|nuit": {
+  "capture": "out/essais/betes_nuit2/04_cine_nuit2_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1815,-561,6|1844,-640,2|44|7.0": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_mere/44_cine_epilogue_prevenu_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1816,-555,9|1842,-584,3|42|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/18_cine_accoste_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1817,-555,9|1842,-582,7|40|nuit": {
+  "capture": "out/essais/betes_nuit2/16_cine_retour2_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1819,-606,8|1824,-602,6|34|7.0": {
+  "capture": "out/essais/betes_epifui/04_cine_epilogue_fui_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1819,-897,7|1800,-926,3|38|7.0": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_mere/43_cine_epilogue_prevenu_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1825,-621,8|1842,-582,7|34|7.0": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_livre/23_cine_epilogue_livre_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1837,-575,9|1842,-582,8|34|7.0": {
+  "capture": "out/essais/betes_nuit2/33_cine_aube_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1838,-577,9|1842,-582,8|30|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/05_cine_ouverture_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1845,-1347,5|1888,-1388,1|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/04_cine_ouverture_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1846,-1341,11|1892,-1392,3|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/12_cine_depot1_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1848,-1360,2|1860,-1376,0|22|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_livre_lettre/15_cine_depot2_plan4.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1850,-1348,11|1892,-1392,3|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_livre/07_cine_depot3_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1868,-1368,6|1892,-1392,5|44|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_prevenu_lettre/11_cine_depot1_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1875,-1369,3|1879,-1375,0|42|nuit": {
+  "capture": "out/essais/betes_nuit2/14_cine_depot2_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1875,-1369,4|1890,-1386,0|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_mere/27_cine_depot_mere_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1888,-1383,5|1891,-1387,0|33|nuit": {
+  "capture": "out/essais/betes_nuit2/13_cine_depot2_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1891,-1384,8|1887,-1390,7|30|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_livre/05_cine_depot3_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1891,-1384,8|1887,-1390,7|32|nuit": {
+  "capture": "out/essais/betes_nuit2/12_cine_depot2_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1972,-1560,8|1996,-1588,0|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/13_cine_mort_fui_plan8.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1975,-1565,8|1996,-1588,4|48|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/06_cine_mort_fui_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1999,-1587,4|1992,-1588,6|46|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/07_cine_mort_fui_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|1999,-1588,5|1992,-1588,7|30|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/08_cine_mort_fui_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2000,-1577,5|2003,-1581,0|31|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/15_cine_mort_fui_plan10.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2002,-1562,16|2003,-1581,0|40|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/14_cine_mort_fui_plan9.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2002,-1582,1|2009,-1580,1|52|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/11_cine_mort_fui_plan6.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2003,-1582,1|2028,-1576,0|50|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/10_cine_mort_fui_plan5.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2006,-1575,3|1979,-1595,1|42|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/16_cine_mort_fui_plan11.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2006,-1591,10|2012,-1707,26|58|7.0": {
+  "capture": "out/essais/betes_nuit2/32_cine_aube_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2007,-1580,2|2004,-1581,0|34|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/12_cine_mort_fui_plan7.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2009,-1584,5|1998,-1585,2|46|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_fui/09_cine_mort_fui_plan4.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2420,-1218,10|2426,-1240,10|32|nuit": {
+  "capture": "out/essais/betes_nuit2/28_cine_alerte_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2444,-1215,9|2427,-1236,9|31|nuit": {
+  "capture": "out/essais/betes_nuit2/23_cine_entree_sucrerie_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|2601,-782,9|2620,-864,8|35|nuit": {
+  "capture": "out/essais/betes_nuit2/21_cine_sucrerie_intro_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|836,-1462,9|830,-1453,8|34|nuit": {
+  "capture": "out/essais/betes_nuit2/39_cine_retour_alcide_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|838,-1452,7|826,-1474,3|34|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_rien/18_cine_seul_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
+ "bayou|839,-1448,8|791,-1472,3|33|nuit": {
+  "capture": "out/essais/fab_betes_arceneaux_fin_mere/20_cine_depart_alcide_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "betes_arceneaux"
+ },
  "garden|-37,44,25|24,-5,9|52|soir": {
   "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/03_cine_ouverture_plan1.png",
   "date": "2026-12-25",
