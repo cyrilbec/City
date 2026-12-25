@@ -298,7 +298,10 @@ def poses(Z, C, T, B):
     g2 = np.random.default_rng(97)                                    # sous-bois devant ce mur : sinon on voit le vide sous les troncs
     for x in np.arange(X0, X1, 3.5):
         px, py = x + g2.uniform(-1.6, 1.6), g2.uniform(-436, -422)
-        add(f"fe1{g2.integers(4, 8)}", px, py, zz(px, py) - .15, None, g2.uniform(.8, 1.7))
+        add(f"fe1{g2.integers(4, 7)}", px, py, zz(px, py) - .15, None, g2.uniform(.8, 1.7))
+    for yl, pas_ in ((-585, 9.0), (-690, 13.0), (-860, 19.0), (-1100, 27.0)):          # et d'autres lisières au loin, sur le sol plat d'au-delà
+        for x in np.arange(X0 - 250, X1 + 250, pas_):
+            add(f"cypres{g2.integers(1, 6)}", x + g2.uniform(-pas_ / 2, pas_ / 2), yl + g2.uniform(-38, 38), -.8, None, g2.uniform(.6, 1.25))
     for xb in (-1232.0, 1232.0):                                      # les deux bouts de la carte
         for y in np.arange(-440, float(route(xb)) - 12, 9.0):
             add(f"cypres{g.integers(1, 6)}", xb + g.uniform(-14, 14), y + g.uniform(-4, 4), None, None, g.uniform(.55, .9))
@@ -486,6 +489,8 @@ def poses(Z, C, T, B):
     meuble("gd_m_ClassicConsole_01", -1.75, 1.6, -math.pi / 2)
     meuble("gd_m_mantel_clock_01", -1.75, 1.6, -math.pi / 2, .86)
     meuble("gd_m_Rockingchair_01", 7.6, -3.8, -.6)
+    for u, v, w in ((-7.2, 1.5, 1.0), (-4.2, -2.5, .7), (6.2, .6, .9), (0.0, -3.0, .6), (0.0, 3.4, .6)):          # salon, salle à manger, hall
+        lampe(hx - u, hy - v, zz(hx, hy) + 3.3, w, "jour", 3900, 9)
     add("lampe_tempete", hx - 6.4, hy - .9, zz(hx, hy) + .52 + .46, 0.3, 1.0)
     lampe(hx - 6.4, hy - .9, zz(hx, hy) + 1.15, 9.0, "nuit", 2100, 11)
     add("lampe_tempete", hx + 1.5, hy + 4.6, zz(hx, hy) + .52, 0.3, 1.0)
@@ -496,6 +501,13 @@ def poses(Z, C, T, B):
     for i, x in enumerate((92.0, 111.0, 130.0, 149.0, 168.0)):
         pose_bati(f"fv_case{i % 2}", x, -296.0 + g.uniform(-.8, .8), math.pi + g.uniform(-.05, .05))
     pose_bati("fv_stele", 76.0, -279.0, math.pi - .35)
+    for x in (92.0, 111.0, 130.0, 149.0, 168.0):                      # herbes hautes au pied des piliers et autour
+        for _ in range(130):
+            px, py = x + g2.uniform(-5.5, 5.5), -296.0 + g2.uniform(-5.0, 7.0)
+            if abs(px - x) < 3.0 and -298.8 < py < -291.4:
+                continue
+            q = g2.random()
+            add(f"fv_herbe{g2.integers(3)}" if q < .7 else f"gazon{g2.integers(3)}" if q < .94 else "fv_fleurs0", px, py, zz(px, py) - .03, None, g2.uniform(.6, 1.25))
     for dx, dy in ((-.45, .65), (.25, .7), (.55, .55)):
         add("fv_bougie", 76.0 + dx, -279.0 + dy, zz(76, -279), 0, g.uniform(.8, 1.2))
     lampe(76.0, -278.2, zz(76, -279) + .35, 1.6, "nuit", 1900, 5)

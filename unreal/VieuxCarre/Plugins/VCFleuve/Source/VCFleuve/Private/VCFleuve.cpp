@@ -1,5 +1,7 @@
 // Route du fleuve : voir VCFleuve.h et docs/FLEUVE.md.
 #include "VCFleuve.h"
+#include "VCFleuveDepart.h"
+#include "VCFleuveEssaiDepart.h"
 
 #include "Animation/AnimSequence.h"
 #if WITH_EDITOR
@@ -355,7 +357,10 @@ void UVCFleuveSousSysteme::PoserDecor(const FJsonObject& O)
 		L->MaxDrawDistance = 30000.f; L->MaxDistanceFadeRange = 2000.f;
 		L->bAllowMegaLights = true;
 		L->RegisterComponent();
-		Lampes.Add({ L, float(Nombre(*Q, TEXT("w"), 10.0)), Texte(*Q, TEXT("g")) == TEXT("toujours") });
+		// « jour » : la lumière du dehors renvoyée par les murs et le sol, que les pièces profondes ne reçoivent pas assez ; sans ombre
+		const bool bJour = Texte(*Q, TEXT("g")) == TEXT("jour");
+		if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; }
+		Lampes.Add({ L, float(Nombre(*Q, TEXT("w"), 10.0)), Texte(*Q, TEXT("g")) == TEXT("toujours"), bJour });
 	}
 	for (const auto& V : Liste(O, TEXT("maisons")))
 	{
@@ -720,7 +725,11 @@ FString UVCFleuveSousSysteme::Compteur() const
 void UVCFleuveSousSysteme::Voyager(const FVCFleuvePassage& P)
 {
 	if (UGameInstance* G = GetWorld()->GetGameInstance())
-		if (UVCMenuSousSysteme* M = G->GetSubsystem<UVCMenuSousSysteme>(); M && M->Voyager(P.Lieu)) return;
+		if (UVCMenuSousSysteme* M = G->GetSubsystem<UVCMenuSousSysteme>())
+		{
+			// on rentre à côté de la camionnette de la berge, d'où l'on était parti
+			if (P.Carte.Contains(TEXT("L_VieuxCarre")) ? M->VoyagerVers(TEXT("La berge du Mississippi"), 0, VCFleuveBerge::Trottoir, VCFleuveBerge::Regard) : M->Voyager(P.Lieu)) return;
+		}
 	UGameplayStatics::OpenLevel(GetWorld(), *P.Carte);
 }
 
@@ -968,8 +977,8 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
 	{
 		// brume de fleuve au petit matin, air clair à midi, voile doré le soir
-		F->SetFogDensity(Courbe({ { 4.f, 0.016f }, { 6.8f, 0.028f }, { 9.f, 0.008f }, { 12.f, 0.0035f }, { 16.f, 0.004f }, { 18.5f, 0.010f }, { 21.f, 0.008f } }, Heure));
-		F->SetStartDistance(Courbe({ { 4.f, 500.f }, { 7.f, 900.f }, { 10.f, 5000.f }, { 17.f, 5000.f }, { 19.f, 2500.f } }, Heure));
+		F->SetFogDensity(Courbe({ { 4.f, 0.012f }, { 6.8f, 0.016f }, { 8.f, 0.005f }, { 9.f, 0.0045f }, { 12.f, 0.0035f }, { 16.f, 0.004f }, { 18.5f, 0.010f }, { 21.f, 0.008f } }, Heure));
+		F->SetStartDistance(Courbe({ { 4.f, 900.f }, { 7.f, 2500.f }, { 10.f, 6000.f }, { 17.f, 5000.f }, { 19.f, 2500.f } }, Heure));
 	}
 	if (IV && (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f)) { IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
 	else if (!IV) NuitEcrite = Nuit;
@@ -985,18 +994,18 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 	Dedans = IVue >= 0 ? (bDedans ? 1.f : 0.f) : FMath::FInterpTo(Dedans, bDedans ? 1.f : 0.f, FApp::GetDeltaTime(), 1.6f);
 	const float Soir = Courbe({ { 5.9f, 1.f }, { 6.9f, 0.f }, { 17.7f, 0.f }, { 18.7f, 1.f } }, Heure);
 	for (FVCFleuveLampe& L : Lampes)
-		if (L.L.IsValid()) L.L->SetIntensity(L.bToujours ? L.W * FMath::Lerp(2.5f, 5.f, Soir) : Soir * L.W * 5.f);
+		if (L.L.IsValid()) L.L->SetIntensity(L.bJour ? (1.f - Nuit) * L.W * 5.f : L.bToujours ? L.W * FMath::Lerp(2.5f, 5.f, Soir) : Soir * L.W * 5.f);
 	if (Etalon)
 	{
 		FPostProcessSettings& S = Etalon->Settings;
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
-		const float Dehors = Courbe({ { 5.2f, 11.4f }, { 6.1f, 12.4f }, { 6.9f, 11.5f }, { 8.f, 10.9f }, { 12.f, 10.5f }, { 16.5f, 10.8f }, { 17.8f, 11.7f }, { 18.5f, 12.4f }, { 19.1f, 11.9f }, { 19.8f, 11.1f }, { 21.f, 10.8f } }, Heure);
-		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.7f }, { 17.f, 12.7f }, { 21.f, 10.4f } }, Heure);          // les pièces n'ont que leurs fenêtres
+		const float Dehors = Courbe({ { 5.2f, 11.4f }, { 6.1f, 12.4f }, { 6.9f, 11.2f }, { 8.f, 9.85f }, { 12.f, 10.5f }, { 16.5f, 10.8f }, { 17.8f, 11.7f }, { 18.5f, 12.4f }, { 19.1f, 11.9f }, { 19.8f, 11.1f }, { 21.f, 10.8f } }, Heure);
+		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.6f }, { 17.f, 12.6f }, { 21.f, 10.5f } }, Heure);          // les pièces n'ont que leurs fenêtres
 		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
-		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7000.f }, { 19.f, 6300.f }, { 22.f, 5900.f } }, Heure), 4900.f, Dedans);
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7000.f }, { 19.f, 6300.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
 	}
 }
 
@@ -1070,6 +1079,7 @@ void UVCFleuveSousSysteme::Tick(float Dt)
 	Perso = PC.IsValid() ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
 	if (!PC.IsValid() || !PC->PlayerCameraManager) return;
 	TickEssai(Dt);
+	TickEssaiDepart(Dt);
 	TickHeure(Dt);
 	Actionner();
 	TickConduite(Dt);
@@ -1078,6 +1088,40 @@ void UVCFleuveSousSysteme::Tick(float Dt)
 	TickVapeur(Dt, Perso.IsValid() ? Plan(Perso->GetActorLocation()) : FVector::ZeroVector);
 	TickLieux(Dt);
 	TickSons(Dt);
+}
+
+// essai de l'aller-retour depuis la ville (VCFleuveDepart) : arrivé, on capture, on va au bout ouest et on rentre
+void UVCFleuveSousSysteme::TickEssaiDepart(float Dt)
+{
+	using namespace VCFleuveEssaiDepart;
+	if (VCFleuveEssaiDepart::Dossier().IsEmpty() || (Etape != 2 && Etape != 3) || !Perso.IsValid() || Passages.IsEmpty()) return;
+#if WITH_EDITOR
+	if (Horloge < 300.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
+#endif
+	UVCMenuSousSysteme* M = GetWorld()->GetGameInstance()->GetSubsystem<UVCMenuSousSysteme>();
+	if (M && !M->Jouable()) { TDepart = 0.f; return; }
+	const float Avant = TDepart;
+	TDepart += Dt;
+	if (Etape == 2 && Avant < 3.f && TDepart >= 3.f) PC->ConsoleCommand(TEXT("DisableAllScreenMessages"));
+	if (Etape == 2 && Avant < 10.f && TDepart >= 10.f)
+	{
+		FScreenshotRequest::RequestScreenshot(VCFleuveEssaiDepart::Dossier() / TEXT("22_arrivee_route.png"), true, false);
+		const FVector P = Plan(Perso->GetActorLocation());
+		UE_LOG(LogVCFleuve, Display, TEXT("essai du départ : arrivé en %.0f %.0f %.1f"), P.X, P.Y, P.Z);
+	}
+	if (Etape == 2 && TDepart >= 12.f)
+	{
+		Etape = 3; TDepart = 0.f;
+		const FVCFleuvePassage& P = Passages[0];
+		Perso->TeleportTo(Ue(P.P.X, P.P.Y, 1.1), FRotator(0, 180, 0), false, true);
+		PC->SetControlRotation(FRotator(-8.f, 180, 0));
+	}
+	else if (Etape == 3 && Avant < 4.f && TDepart >= 4.f)
+	{
+		UE_LOG(LogVCFleuve, Display, TEXT("essai du départ : au bout ouest, invite « %s »"), *InviteF);
+		FScreenshotRequest::RequestScreenshot(VCFleuveEssaiDepart::Dossier() / TEXT("22b_bout_ouest.png"), true, false);
+	}
+	else if (Etape == 3 && TDepart >= 6.f) { Etape = 4; Voyager(Passages[0]); }
 }
 
 // ------------------------------------------------------------------ essai automatique : captures et mesures

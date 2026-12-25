@@ -36,7 +36,7 @@ public:
 	AVCFleuvePorteur();
 };
 
-struct FVCFleuveLampe { TWeakObjectPtr<UPointLightComponent> L; float W = 10.f; bool bToujours = false; };
+struct FVCFleuveLampe { TWeakObjectPtr<UPointLightComponent> L; float W = 10.f; bool bToujours = false, bJour = false; };
 struct FVCFleuveLieu { FString Nom, Texte; FVector2D P; bool bVu = false; };
 struct FVCFleuveGens { TWeakObjectPtr<USceneComponent> Q; FString Quand; };
 struct FVCFleuveMarcheur
@@ -116,6 +116,7 @@ private:
 	void TickLieux(float Dt);
 	void TickSons(float Dt);
 	void TickEssai(float Dt);
+	void TickEssaiDepart(float Dt);
 	void Actionner();
 	void Monter(int32 i);
 	void Descendre();
@@ -171,6 +172,6 @@ private:
 	TArray<FVue> Vues;
 	FString Dossier, Mesures;
 	int32 IVue = -1, NbDt = 0;
-	float TVue = 0.f, TPose = 0.f, SommeDt = 0.f, SommeGpu = 0.f;
+	float TVue = 0.f, TPose = 0.f, SommeDt = 0.f, SommeGpu = 0.f, TDepart = 0.f;
 	bool bPris = false;
 };

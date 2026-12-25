@@ -373,6 +373,7 @@ def ville():
     lieu(L, "jackson", "Place Jackson", "Les grilles, les palmiers, les artistes et le général à cheval.", 4.6, -272.8, "place", r=48, repere=True)
     lieu(L, "napoleon", "Napoleon House", "La vieille maison d'angle au belvédère, café à toute heure.", -250.3, -201, "cafe", r=20, repere=True)
     lieu(L, "berge", "Promenade du Mississippi", "La berge du fleuve, au grand air.", 4.65, -381, "ancre", r=34, repere=True)
+    lieu(L, "camionnette", "La camionnette du fleuve", "Garée rue Decatur, côté berge : elle emmène sur la route du fleuve.", -12, -334, "ancre", r=9, repere=True)
     lieu(L, "royale", "Rue Royale", "Les galeries de fonte et les vitrines d'antiquaires.", 357, -113.5, "maison", r=22, repere=True)
     lieu(L, "bourbon", "Rue Bourbon", "Les enseignes, la foule et la musique.", 64, -5.2, "musique", r=22, repere=True)
     lieu(L, "librairie", "Librairie de l'allée des Pirates", "Des livres du sol au plafond, et une petite cour derrière.", -11.2, -172.4, "livre", r=9, zmin=1.5)

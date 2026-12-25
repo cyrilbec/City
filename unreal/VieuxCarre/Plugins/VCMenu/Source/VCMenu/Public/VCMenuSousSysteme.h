@@ -51,6 +51,12 @@ public:
 	/** Une histoire finie sur la mort du personnage : on revient à l'écran du menu principal. */
 	/** Depuis le jeu : partir pour le lieu d'indice donné (le même trajet que le menu). Faux si le menu ne peut pas s'en charger. L_RouteFleuve. */
 	bool Voyager(int32 IndexDuLieu);
+	/** Comme Voyager, vers un point qui n'est pas dans la liste (carte : 0 la ville, 1 le bayou, 2 le Garden, 3 la route du fleuve). */
+	bool VoyagerVers(const TCHAR* Nom, int32 IndexCarte, const FVector& P, float Cap);
+	/** En jeu, menu fermé et prêt à repartir. */
+	bool Jouable() const;
+	/** Le menu (principal ou pause) est à l'écran, ou un trajet est en cours. */
+	bool AuMenu() const { return Etat != EEtat::Jeu; }
 	void RetourMenu();                  // depuis le bayou ou le Garden : on revient d'abord en ville
 
 private:
@@ -73,6 +79,11 @@ private:
 	EEtat Etat = EEtat::Attente;
 	int32 Choix = 0;
 	int32 IndexLieu = 0;
+	bool bLibre = false;                // trajet vers un point de VoyagerVers
+	FString NomLibre;
+	FVector PLibre = FVector::ZeroVector;
+	float CapLibre = 0.f;
+	int32 CarteLibre = 0;
 	bool bCommandes = false;
 	bool bPuisHistoires = false;
 	bool bQuitter = false;

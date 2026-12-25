@@ -12,11 +12,11 @@ Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. L
 
 | Lot | Contenu | État |
 |---|---|---|
-| F1 | La carte : route, digue, Mississippi, champs de canne, allée de chênes, habitation, sucrerie, cases, cimetière, épicerie, ponton, vie et sons | en cours : dans Unreal, premières captures montrées |
-| F2 | Départ depuis la berge du Vieux Carré (camionnette, touche E) et retour au même endroit | en cours |
-| F3 | Détails, passe 1 : lumière du matin (surexposée), intérieurs de l'habitation (sombres, bleutés, nus) | après F1 et F2 |
-| F4 | Détails, passe 2 : herbe et terre moins uniformes, champs vus de haut, rives et eau du Mississippi | après F3 |
-| F5 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | après F4 |
+| F1 | La carte : route, digue, Mississippi, champs de canne, allée de chênes, habitation, sucrerie, cases, cimetière, épicerie, ponton, vie et sons | fait (première version) ; à essayer par l'utilisateur |
+| F2 | Départ depuis la berge du Vieux Carré (camionnette, touche E) et retour au même endroit | fait, vérifié par l'essai automatique |
+| F3 | Détails, passe 1 : lumière du matin (surexposée), intérieurs de l'habitation (sombres, bleutés, nus) | fait |
+| F4 | Détails, passe 2 : herbe et terre moins uniformes, champs vus de haut, rives et eau du Mississippi | commencé (herbe, terre, champs, horizon, eau) ; reste à comparer aux photos |
+| F5 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | commencé (cases détaillées, herbes) ; reste le reste |
 
 Chaque passe : mêmes vues avant et après, comparées à des photos (celles de l'utilisateur, à déposer dans `references/route_fleuve/`, sont les bienvenues), puis montrées à l'utilisateur. D'autres passes s'il reste des écarts.
 

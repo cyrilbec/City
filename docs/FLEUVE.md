@@ -6,8 +6,9 @@ D'ouest en est : l'arrivée depuis la ville, l'épicerie Thibodeaux, le Mississi
 
 ## Y aller
 
+- **Depuis le quartier** : une camionnette vert d'eau est garée rue Decatur, côté berge, devant la place Jackson (repère « La camionnette du fleuve » sur la carte). À côté d'elle, **E** « Prendre la route du fleuve » : écran de chargement, arrivée à l'entrée ouest de la route.
 - Menu : quatre lieux « Route du fleuve » (la digue, l'habitation, la sucrerie, le ponton).
-- Sur place : **E** au bout ouest de la route pour rentrer au Vieux Carré, au bout est pour le bayou.
+- Retour : **E** au bout ouest (« Rentrer au Vieux Carré ») ramène à côté de la camionnette ; au bout est, la piste du bayou.
 
 ## Commandes
 
@@ -23,7 +24,7 @@ UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/script
 #   VC_FLEUVE=materiaux,maillages,niveau (défaut : tout)
 ```
 
-Incrémental : seuls les FBX changés sont réimportés (`out/fleuve/ue/importes.json`) ; les quatre matières maîtresses ne sont créées que si elles manquent (`VC_FORCER_MAT=1` pour les refaire). Rien n'est écrit hors de `/Game/Fleuve` : les matières et maillages du bayou, du Garden District et de la ville sont seulement lus.
+Incrémental : seuls les FBX changés sont réimportés (`out/fleuve/ue/importes.json`) ; les quatre matières maîtresses ne sont créées que si elles manquent (`VC_FORCER_MAT=1` pour les refaire, ou `VC_FORCER_MAT=M_FSol,M_FFleuve` pour certaines). Le premier import de tout le terrain est long (une heure sur une machine chargée). Rien n'est écrit hors de `/Game/Fleuve` : les matières et maillages du bayou, du Garden District et de la ville sont seulement lus.
 
 Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est posé au démarrage par le greffon `VCFleuve` d'après `Data/fleuve/fleuve.json` : changer un placement demande seulement de relancer `fleuve_plan.py`.
 
@@ -32,7 +33,7 @@ Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est 
 | `tools/fleuve_plan.py` | plan de la carte (graine fixe) |
 | `tools/fleuve_export.py` | terrain, canne, saules, bâtiments, bateau, matières |
 | `unreal/scripts/fleuve.py` | matières, import, niveau |
-| `unreal/VieuxCarre/Plugins/VCFleuve` | pose du décor, heure et lumière, vie, sons, voitures, passages |
+| `unreal/VieuxCarre/Plugins/VCFleuve` | pose du décor, heure et lumière, vie, sons, voitures, passages ; `VCFleuveDepart` pose la camionnette sur la carte de la ville à l'exécution (le niveau n'est pas modifié) |
 
 Compiler le greffon : cible `VieuxCarreEditor`, éditeur et jeu fermés.
 
@@ -43,5 +44,7 @@ UnrealEditor.exe VieuxCarre.uproject /Game/Fleuve/L_RouteFleuve -game -RenderOff
 ```
 
 Vues de `Data/fleuve/vues.json` (`-VCFleuveVues=nom,nom`) : images et `mesures.txt`, puis le jeu se ferme. `action` : vide (caméra libre), `marche` (à pied, droit devant) ou `conduit` (monte dans la voiture la plus proche). `-VCFleuveHeure=18` règle l'heure de départ. Console : `vc.fleuve.heure`, `vc.fleuve.expo`.
+
+Aller-retour depuis la ville (avec le menu, donc sans `-VCSansMenu`) : `UnrealEditor.exe VieuxCarre.uproject /Game/Ville/L_VieuxCarre -game ... -VCDepartEssai=<dossier>` prend la camionnette, roule jusqu'à la route, rentre, et enregistre les captures.
 
 Performances : `python unreal/scripts/perf.py <nom> --carte /Game/Fleuve/L_RouteFleuve --lieu nom:x:y:z:cap:champ:tangage` (cm d'Unreal ; y et cap opposés à ceux du plan).

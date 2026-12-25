@@ -267,6 +267,7 @@ void UVCMenuSousSysteme::OuvrirMenu(bool bPause)
 	Etat = bPause ? EEtat::Pause : EEtat::Menu;
 	Choix = Commencer;
 	IndexLieu = bPause ? -1 : 0;
+	bLibre = false;
 	bCommandes = bQuitter = false;
 	Opacite = 0.f;
 	Noir = 0.f;
@@ -472,9 +473,22 @@ bool UVCMenuSousSysteme::Voyager(int32 IndexDuLieu)
 {
 	if (Etat != EEtat::Jeu || !Menu.IsValid() || IndexDuLieu < 0 || IndexDuLieu >= NLIEUX) { return false; }
 	IndexLieu = IndexDuLieu;
+	bLibre = false;
 	Partir();
 	return true;
 }
+
+bool UVCMenuSousSysteme::VoyagerVers(const TCHAR* Nom, int32 IndexCarte, const FVector& P, float Cap)
+{
+	if (!Jouable()) { return false; }
+	NomLibre = Nom; CarteLibre = IndexCarte; PLibre = P; CapLibre = Cap;
+	IndexLieu = 0;
+	bLibre = true;
+	Partir();
+	return true;
+}
+
+bool UVCMenuSousSysteme::Jouable() const { return Etat == EEtat::Jeu && Menu.IsValid(); }
 
 void UVCMenuSousSysteme::Partir()
 {
@@ -485,7 +499,7 @@ void UVCMenuSousSysteme::Partir()
 		FermerMenu();
 		return;
 	}
-	const FLieu& L = LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
+	const FLieu L = bLibre ? FLieu{ *NomLibre, TEXT(""), PLibre, CapLibre, CarteLibre } : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
 	if (L.Carte != CarteDe(C->GetWorld()))
 	{
 		// l'autre carte : le voile reste pendant l'ouverture, SurCarte reprend le trajet
@@ -539,7 +553,7 @@ bool UVCMenuSousSysteme::Tick(float Dt)
 	switch (Etat)
 	{
 	case EEtat::Ouverture:
-		if (PC->GetPawn() && CarteDe(W) == LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)].Carte && T - Depuis > 0.5)
+		if (PC->GetPawn() && CarteDe(W) == (bLibre ? CarteLibre : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)].Carte) && T - Depuis > 0.5)
 		{
 			bAutreCarte = false;
 			Partir();

@@ -105,8 +105,38 @@ def maitre_sol():
     gris = lambda c: g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, .22);", dict(C=c), 3, "gris")
     herbe = gris(T("HC", "color", 210.)) * g.lerp((.30, .54, .17), (.52, .58, .22), g.ss(.30, .72, n.r)) * g.lerp(.72, 1.22, n.g_)
     herbe = g.lerp(herbe, herbe * gris(g.tex("Hloin", t["HC"], "color", uv / 1730.)) * 4.3, .40)
-    terre = T("DC", "color", 270.) * g.lerp((1.05, .88, .68), (1.45, 1.22, .92), n.b)
-    champ = T("BC", "color", 290.) * g.lerp((.62, .48, .33), (.95, .74, .50), n.r)
+    # taches à trois échelles : touffes sombres d'herbes folles, plaques sèches, terre nue
+    v = g.custom(BRUIT + """float2 p=WP.xy;
+float a=s.n(p*.0031+5)*.55+s.n(p*.0127+2)*.45;
+float b=s.n(p*.00095+19)*.6+s.n(p*.0071+4)*.4;
+float c=s.n(p*.0057+41)*.6+s.n(p*.031+13)*.4;
+return float3(smoothstep(.56,.72,a), smoothstep(.58,.78,b), smoothstep(.70,.82,c));""", dict(WP=WP), 3, "vegetation")
+    herbe = g.lerp(herbe, herbe * (.48, .72, .50), v.r)
+    herbe = g.lerp(herbe, gris(T("HC", "color", 330.)) * (.62, .52, .24), v.g_ * .75)
+    terre = gris(T("DC", "color", 270.)) * g.lerp((.92, .78, .60), (1.22, 1.04, .80), n.b) * g.lerp(.80, 1.18, v.r)
+    herbe = g.lerp(herbe, terre * .85, v.b * .7)
+    terre = g.lerp(terre, herbe, g.sat(v.r * .9 - .25))                       # des herbes reprennent sur la terre battue
+    # labour : sillons, chaume pâle en bandes, mauvaises herbes, fonds humides
+    s_ = g.custom(BRUIT + """float2 p=WP.xy;
+float r=abs(frac((p.y+s.n(p*.004)*40)/185.)-.5)*2;
+float loin=saturate(1-length(CP-WP)/45000.);
+float paille=smoothstep(.55,.75,s.n(float2(p.x*.0011,p.y*.0093)+7)*.65+s.n(p*.011)*.35);
+float herbes=smoothstep(.58,.74,s.n(p*.0019+23)*.6+s.n(p*.013)*.4);
+float parcelle=s.h(floor(float2(p.x*.00012+.5,p.y*.000065)));
+return float4(lerp(1.0, lerp(.66,1.22,smoothstep(.15,.85,r)), .35+.65*loin), paille, herbes, parcelle);""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 4, "sillons")
+    champ = T("BC", "color", 290.) * g.lerp((.58, .46, .33), (.92, .74, .52), n.r) * g.lerp(.74, 1.24, s_.a)
+    champ = g.lerp(champ, gris(T("HC", "color", 250.)) * (.66, .52, .22), s_.g_ * .65)
+    champ = g.lerp(champ, herbe * .85, s_.b * .8)
+    champ = champ * s_.r
+    # de loin, les pièces de terre diffèrent : repousses vertes, fonds mouillés, fossés de drainage enherbés tous les 42 m
+    z = g.custom(BRUIT + """float2 p=WP.xy;
+float repousse=smoothstep(.48,.70,s.n(p*float2(.00021,.00009)+61)*.7+s.n(p*.0011)*.3);
+float mouille=smoothstep(.55,.80,s.n(p*.00016+97)*.65+s.n(p*.0009+3)*.35);
+float fosse=1-smoothstep(90,170,abs(frac(p.x/4200+.5)-.5)*4200);
+return float3(repousse, mouille, fosse);""", dict(WP=WP), 3, "parcelles")
+    champ = g.lerp(champ, herbe * g.lerp(.75, 1.15, n.g_), z.r * .7)
+    champ = champ * g.lerp(1.0, .55, z.g_)
+    champ = g.lerp(champ, herbe * .9, z.b * .85)
     boue = T("BC", "color", 410.) * (.50, .40, .28)
     kc = g.sat(M.r * 1.15 + (n.g_ - .5) * .5)
     kd = g.ss(.28, .72, M.g_ + (n.g_ - .5) * .75)
@@ -119,7 +149,7 @@ def maitre_sol():
     g.sortie("base", c * g.lerp(1.0, .55, pl) * g.lerp(1.0, .45, fl))
     rug = g.lerp(g.lerp(.90, g.lerp(.92, .80, n.a), kd), .38, kb)
     g.sortie("rug", g.lerp(g.lerp(rug, rug * .55, pl), .03, fl))
-    g.sortie("specular", g.lerp(.18, .35, g.sat(kb + pl)))
+    g.sortie("specular", g.lerp(.05, .35, g.sat(kb + pl)))
     no = g.lerp(T("HN", "normal", 210.), T("DN", "normal", 270.), kd)
     no = g.lerp(no, T("BN", "normal", 290.), g.sat(kc + kb))
     g.sortie("normal", g.custom("return normalize(lerp(float3(N.xy*1.4,N.z), float3(0,0,1), F));", dict(N=no, F=fl), 3, "relief"))
@@ -180,8 +210,10 @@ def maitre_fleuve():
 float w=s.n(q*.021)*.6+s.n(q*.057)*.4;
 float2 q2=q+float2(s.n(q*.035+3),s.n(q*.035+9))*14;
 float a=s.n(q2*float2(.018,.075))*.65+s.n(q2*float2(.05,.21))*.35;
-float3 col=lerp(float3(.070,.042,.018), float3(.128,.088,.040), smoothstep(.32,.72,a));
-col=lerp(col, float3(.052,.040,.022), smoothstep(.5,.75,w));
+float3 col=lerp(float3(.095,.060,.028), float3(.185,.130,.062), smoothstep(.32,.72,a));
+col=lerp(col, float3(.070,.056,.032), smoothstep(.5,.75,w));
+float nappe=s.n(q*float2(.0031,.012)+31)*.65+s.n(q*float2(.011,.047))*.35;
+col=lerp(col, float3(.215,.165,.090), smoothstep(.56,.78,nappe));
 float tr=smoothstep(.71,.79,s.n(q2*float2(.022,.33)))*smoothstep(.55,.75,s.n(q*.011+17));
 float gr=smoothstep(.55,.8,s.n(q*2.1)*.6+s.n(q*5.3)*.4);
 float e=tr*gr*saturate(1-length(CP-WP)/22000.);
@@ -193,12 +225,14 @@ float2 n=s.g(q*.11+float2(0,T*.04))*.022 + s.g(q*.31+float2(T*.11,-T*.07))*.020*
  + s.g(q*.93+float2(-T*.35,T*.22))*.014*saturate(1-d/9000.) + s.g(q*2.9+float2(T*.8,T*.5))*.007*saturate(1-d/2500.);
 float2 t=q*.043; float r=s.n(t+s.n(t*2.3)*1.3); n+=s.g(q*.55)*smoothstep(.55,.85,r)*.02;
 n*=(1.0+2.4*P)*(.55+.9*s.n(q*.006+T*.02));
+n*=lerp(.35,2.2,smoothstep(.35,.75,s.n(q*float2(.0022,.0093)+11)*.6+s.n(q*float2(.008,.031))*.4));
 if(P>.01){ float2 c=floor(p/.3); float2 o=frac(p/.3)-.5; float h=s.h(c); float f=frac(T*1.4+h); float dd=length(o)-f*.5; n+=normalize(o+1e-4)*sin(dd*40)*exp(-abs(dd)*22)*(1-f)*.3*P*saturate(1-d/3000.); }
 return normalize(float3(-n,1));""", dict(WP=WP, T=T, CP=CP, P=pluie(g)), 3, "courant")
     g.sortie("base", c.rgb)
     g.sortie("normal", n)
-    g.sortie("rug", g.lerp(g.sp("Rugosite", .07), .7, c.a))
-    g.sortie("specular", .45)
+    ventee = g.custom(BRUIT + "float2 q=WP.xy*.01-float2(T*.85,0); return smoothstep(.45,.72,s.n(q*float2(.0022,.0093)+11)*.6+s.n(q*float2(.008,.031))*.4);", dict(WP=WP, T=T), 1, "risees")
+    g.sortie("rug", g.lerp(g.lerp(g.sp("Rugosite", .10), .34, ventee), .7, c.a))
+    g.sortie("specular", g.lerp(.34, .22, ventee))
     g.sortie("metal", 0.)
     fini(m)
     return m
