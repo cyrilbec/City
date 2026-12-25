@@ -212,3 +212,13 @@ Conception : `docs/QUARTIER_VIVANT.md` (proposition ; choix de la section 12 à 
 | Q2 | Trois situations, metteur en scène, banc d'essai | à faire |
 | Q3 | Version texte jouable ; l'utilisateur juge s'il faut continuer | à faire |
 | Q4 à Q6 | Greffon `VCQuartier`, situations dans Unreal, voix | à faire, après l'accord donné en Q3 |
+
+## Route du fleuve (demandé le 25/12/2026)
+
+Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. Lieux et personnes inventés.
+
+| Lot | Contenu | État |
+|---|---|---|
+| F1 | Route, digue, Mississippi, champs de canne, allée de chênes, habitation, sucrerie, cases, cimetière, épicerie, ponton ; heure, météo, vie, sons, voitures, passages | fait le 25/12, à juger par l'utilisateur en jouant |
+| F2 | À pied et au volant jusqu'au bout de la route, menu et passages vers les autres cartes, sons à l'oreille | à essayer par un joueur |
+| F3 | Étage de l'habitation, plus de gens et de petites histoires sur la route, carte (touche M) du fleuve | à faire si l'utilisateur le veut |

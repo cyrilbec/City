@@ -2,6 +2,9 @@
 #include "VCFleuve.h"
 
 #include "Animation/AnimSequence.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#endif
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/AudioComponent.h"
@@ -989,7 +992,7 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
 		const float Dehors = Courbe({ { 5.2f, 11.4f }, { 6.1f, 12.4f }, { 6.9f, 11.5f }, { 8.f, 10.9f }, { 12.f, 10.5f }, { 16.5f, 10.8f }, { 17.8f, 11.7f }, { 18.5f, 12.4f }, { 19.1f, 11.9f }, { 19.8f, 11.1f }, { 21.f, 10.8f } }, Heure);
-		const float Int = Courbe({ { 5.f, 8.3f }, { 9.f, 8.6f }, { 17.f, 8.6f }, { 21.f, 8.0f } }, Heure);
+		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.7f }, { 17.f, 12.7f }, { 21.f, 10.4f } }, Heure);          // les pièces n'ont que leurs fenêtres
 		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
@@ -1081,6 +1084,10 @@ void UVCFleuveSousSysteme::Tick(float Dt)
 void UVCFleuveSousSysteme::TickEssai(float Dt)
 {
 	if (Dossier.IsEmpty() || Horloge < 16.0 || !Vues.Num() || !Perso.IsValid()) return;
+#if WITH_EDITOR
+	// en « -game » sur le contenu non cuit : pas de capture tant que des matières ou des maillages se préparent (5 minutes au plus)
+	if (IVue < 0 && Horloge < 300.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
+#endif
 	TVue += Dt;
 	TPose += Dt;
 	auto Pose = [&](int32 k)
@@ -1120,7 +1127,7 @@ void UVCFleuveSousSysteme::TickEssai(float Dt)
 			if (q != INDEX_NONE) Monter(q);
 		}
 	};
-	if (IVue < 0) { Pose(0); return; }
+	if (IVue < 0) { PC->ConsoleCommand(TEXT("DisableAllScreenMessages")); Pose(0); return; }
 	const FVue& X = Vues[IVue];
 	if (X.Action == TEXT("marche"))
 	{

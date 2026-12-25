@@ -335,17 +335,19 @@ def grille_terrain(nom, x0, y0, pas, n=100):
     F = np.c_[i, i + 1, i + m + 1, i + m]
     # jupes au bord des carreaux : pas de jour entre deux finesses
     bords = [np.arange(m), np.arange(m - 1, m * m, m), np.arange(m * m - 1, m * m - m - 1, -1), np.arange(m * (m - 1), -1, -m)]
-    for b in bords:
-        n0 = len(V)
-        bas = V[b].copy()
+    U = V[:, :2].copy()
+    for b in bords:          # sommets à part pour la jupe : sinon le lissage couche les normales du bord (coutures visibles entre carreaux)
+        n0, nb = len(V), len(b)
+        haut, bas = V[b].copy(), V[b].copy()
         bas[:, 2] -= .6
-        V, M = np.r_[V, bas], np.r_[M, M[b]]
-        q = np.arange(len(b) - 1)
-        F = np.r_[F, np.c_[b[q], n0 + q, n0 + q + 1, b[q + 1]]]
+        V, M = np.r_[V, haut, bas], np.r_[M, M[b], M[b]]
+        U = np.r_[U, haut[:, :2], bas[:, :2] + .6]
+        q = np.arange(nb - 1)
+        F = np.r_[F, np.c_[n0 + q, n0 + nb + q, n0 + nb + q + 1, n0 + q + 1]]
     B = Bois()
     B.v = [V]
     B.f = F.tolist()
-    B.uv = V[F.ravel(), :2].tolist()
+    B.uv = U[F.ravel()].tolist()
     B.m = [SOL] * len(F)
     col = np.c_[M[F.ravel()], np.ones(F.size)]
     ecrit(nom, B, True, col)

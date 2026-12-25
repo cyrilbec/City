@@ -641,7 +641,7 @@ def vie(copies, Z):
              dict(nom="carillon_vent_1", p=[-3.0, -222.0, 3.4], vol=.3, rayon=2, portee=18, quand=""),
              dict(nom="ventilateur_0", p=[mx - 1, my - 2, 2.8], vol=.25, rayon=1.5, portee=9, quand="jour")]
 
-    voitures = [dict(mesh="/Game/Ville/Modules/SM_car_pickup", p=[-1112.0, yr(-1112) - 2.0], cap=math.atan2(yr(-1108) - yr(-1116), 8.0), teinte=[.085, .16, .17]),
+    voitures = [dict(mesh="/Game/Ville/Modules/SM_car_pickup", p=[-1112.0, yr(-1112) - 3.5], cap=math.atan2(yr(-1108) - yr(-1116), 8.0), teinte=[.085, .16, .17]),
                 dict(mesh="/Game/Ville/Modules/SM_car_pickup", p=[mx + 8.0, my + 12.0], cap=math.pi, teinte=[.22, .03, .02]),
                 dict(mesh="/Game/Ville/Modules/SM_car_pickup", p=[7.5, yr(7.5) - 16.0], cap=math.pi / 2, teinte=[.30, .26, .18])]
     trafic = dict(mesh="/Game/Ville/Modules/SM_car_pickup", v=12.0, teinte=[.55, .54, .50])
