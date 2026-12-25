@@ -1144,6 +1144,18 @@
    "suite": [
     {
      "si": [
+      "signez_ici.muet"
+     ],
+     "vers": "fin_muet"
+    },
+    {
+     "si": [
+      "signez_ici.marche"
+     ],
+     "vers": "fin_marche"
+    },
+    {
+     "si": [
       "signez_ici.public"
      ],
      "vers": "fin_public"
@@ -1448,6 +1460,204 @@
    "titre": "Une heure d'avance",
    "texte": "Les aveux sont dans le sac de Mme Trahan. Elle vous a demandé de ne pas lui demander s'ils en sortiront.",
    "fin": "discret"
+  },
+  "fin_marche": {
+   "type": "cinema",
+   "nom": "fin_marche",
+   "cacher_joueur": true,
+   "suite": "fini_marche",
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "theriot": {
+     "a": [
+      2420,
+      22200,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "azema",
+      190,
+      -90,
+      162
+     ],
+     "vers": [
+      "azema",
+      160,
+      -75,
+      158
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      148
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "azema",
+       "dit": "Là ? Et là aussi ? ... Vous êtes sûr{|e} que je peux, {nom} ?",
+       "duree": 6.0,
+       "jeu": "confiance entière",
+       "jeu_tts": "Trusting, hopeful, trembling: she believes in you completely."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      2000,
+      21400,
+      260
+     ],
+     "vers": [
+      1600,
+      21000,
+      420
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      90
+     ],
+     "champ": 44,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle a signé parce que vous avez hoché la tête. Elle couche depuis chez une nièce, sur un canapé.",
+       "duree": 6.5,
+       "jeu": "glacé, lent",
+       "jeu_tts": "Cold and slow."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_marche": {
+   "type": "fin",
+   "titre": "Moitié-moitié",
+   "texte": "La maison est à lui, la moitié à vous. Elle vous remercie encore quand elle vous croise.",
+   "fin": "marche"
+  },
+  "fin_muet": {
+   "type": "cinema",
+   "nom": "fin_muet",
+   "cacher_joueur": true,
+   "suite": "fini_silence",
+   "presents": {
+    "azema": {
+     "a": [
+      2400,
+      22420,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "theriot": {
+     "a": [
+      2420,
+      22200,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_01"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "azema",
+      190,
+      -90,
+      162
+     ],
+     "vers": [
+      "azema",
+      160,
+      -75,
+      158
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      148
+     ],
+     "champ": 30,
+     "flou": 2.2,
+     "lumiere": 6,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "azema",
+       "dit": "Là ? Et là aussi ? ... Vous êtes sûr{|e} que je peux, {nom} ?",
+       "duree": 6.0,
+       "jeu": "confiance entière",
+       "jeu_tts": "Trusting, hopeful, trembling: she believes in you completely."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      2000,
+      21400,
+      260
+     ],
+     "vers": [
+      1600,
+      21000,
+      420
+     ],
+     "regarde": [
+      "azema",
+      0,
+      0,
+      90
+     ],
+     "champ": 44,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Huit heures ont sonné. Vous saviez tout. Vous l'avez regardée signer.",
+       "duree": 6.0,
+       "jeu": "glacé, lent",
+       "jeu_tts": "Cold and slow."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_silence": {
+   "type": "fin",
+   "titre": "Huit heures",
+   "texte": "Il a la maison. Vous avez gardé le silence, qui ne vaut rien.",
+   "fin": "silence"
   }
  },
  "dialogues": {
@@ -1537,7 +1747,9 @@
        "texte": "Onze heures dix. Vous y étiez ?",
        "vers": "cerne"
       }
-     ]
+     ],
+     "temps": 9,
+     "sinon": "muet"
     },
     "cerne": {
      "lignes": [
@@ -1558,8 +1770,14 @@
       {
        "texte": "Écrivez tout, signez, et elle vous laisse une heure.",
        "vers": "discret"
+      },
+      {
+       "texte": "La moitié pour moi, et je n'ai jamais ouvert cette sacoche.",
+       "vers": "marche"
       }
-     ]
+     ],
+     "temps": 11,
+     "sinon": "muet"
     },
     "public": {
      "lignes": [
@@ -1588,6 +1806,34 @@
      ],
      "retenir": [
       "signez_ici.discret"
+     ]
+    },
+    "marche": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "Voilà enfin quelqu'un qui parle ma langue. La moitié. Allez donc lui dire qu'elle peut signer.",
+       "emotion": "amuse",
+       "jeu": "le velours revient",
+       "jeu_tts": "Velvet voice returns, delighted and vile."
+      }
+     ],
+     "retenir": [
+      "signez_ici.marche"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "qui": "theriot",
+       "texte": "Rien à dire ? Alors rendez-moi mes papiers. Il est huit heures, et une dame m'attend.",
+       "emotion": "amuse",
+       "jeu": "reprend le dessus",
+       "jeu_tts": "Regaining the upper hand, smooth and cruel."
+      }
+     ],
+     "retenir": [
+      "signez_ici.muet"
      ]
     }
    }

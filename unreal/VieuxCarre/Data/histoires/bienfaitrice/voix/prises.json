@@ -1,0 +1,362 @@
+{
+ "d_99921fd1a7": {
+  "sha": "3e1bed4ca6ea",
+  "qui": "narrateur",
+  "similarite": 0.99,
+  "hz": 73,
+  "duree": 10.8,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_717b77339e": {
+  "sha": "01675e6407ab",
+  "qui": "euphemie",
+  "similarite": 0.992,
+  "hz": 209,
+  "duree": 6.0,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_5aa967f863": {
+  "sha": "ae92fa5500cd",
+  "qui": "sidonie",
+  "similarite": 0.979,
+  "hz": 235,
+  "duree": 4.0,
+  "conforme": true,
+  "graine": 702
+ },
+ "d_5aa967f863_h": {
+  "sha": "140b8af48182",
+  "qui": "sidonie",
+  "similarite": 0.967,
+  "hz": 216,
+  "duree": 4.24,
+  "conforme": true,
+  "graine": 1702
+ },
+ "d_81f79d1cfe": {
+  "sha": "e92782d6226f",
+  "qui": "fulbert",
+  "similarite": 0.992,
+  "hz": 94,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 705
+ },
+ "d_b024984ef5": {
+  "sha": "14e0ff1a8ef1",
+  "qui": "fulbert",
+  "similarite": 0.992,
+  "hz": 82,
+  "duree": 4.56,
+  "conforme": true,
+  "graine": 705
+ },
+ "d_ec1d2336bb": {
+  "sha": "f2d3379eb24c",
+  "qui": "fulbert",
+  "similarite": 0.965,
+  "hz": 137,
+  "duree": 6.32,
+  "conforme": true,
+  "graine": 3705
+ },
+ "d_ec1d2336bb_h": {
+  "sha": "6d44f84a9db5",
+  "qui": "fulbert",
+  "similarite": 0.966,
+  "hz": 137,
+  "duree": 5.92,
+  "conforme": true,
+  "graine": 3705
+ },
+ "d_3f21a18187": {
+  "sha": "f52f7e80a535",
+  "qui": "theophile",
+  "similarite": 0.994,
+  "hz": 89,
+  "duree": 3.92,
+  "conforme": true,
+  "graine": 703
+ },
+ "d_1ac8bd18b2": {
+  "sha": "51a7160e0e23",
+  "qui": "theophile",
+  "similarite": 0.962,
+  "hz": 78,
+  "duree": 0.88,
+  "conforme": true,
+  "graine": 703
+ },
+ "d_83ac03b0a2": {
+  "sha": "a14c74b7c7e5",
+  "qui": "theophile",
+  "similarite": 0.971,
+  "hz": 76,
+  "duree": 3.52,
+  "conforme": true,
+  "graine": 703
+ },
+ "d_c3542fb73b": {
+  "sha": "9fa4cdb3d2dc",
+  "qui": "rosine",
+  "similarite": 0.96,
+  "hz": 240,
+  "duree": 3.28,
+  "conforme": true,
+  "graine": 2704
+ },
+ "d_96b8175e89": {
+  "sha": "6109727169d3",
+  "qui": "rosine",
+  "similarite": 1.0,
+  "hz": 240,
+  "duree": 5.04,
+  "conforme": true,
+  "graine": 704
+ },
+ "d_38b35a3ac4": {
+  "sha": "f67a9e8bf5fc",
+  "qui": "fulbert",
+  "similarite": 0.96,
+  "hz": 136,
+  "duree": 4.72,
+  "conforme": true,
+  "graine": 705
+ },
+ "d_acbe0d6468": {
+  "sha": "1626402e81d6",
+  "qui": "narrateur",
+  "similarite": 0.986,
+  "hz": 81,
+  "duree": 4.16,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_96f39d4931": {
+  "sha": "9329c148197b",
+  "qui": "euphemie",
+  "similarite": 0.99,
+  "hz": 198,
+  "duree": 4.96,
+  "conforme": true,
+  "graine": 1701
+ },
+ "d_96f39d4931_h": {
+  "sha": "68b13e42eb67",
+  "qui": "euphemie",
+  "similarite": 0.992,
+  "hz": 226,
+  "duree": 5.52,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_11a365b027": {
+  "sha": "a5505bf091ff",
+  "qui": "euphemie",
+  "similarite": 0.992,
+  "hz": 233,
+  "duree": 6.64,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_44228d0f99": {
+  "sha": "015e40ed9ea2",
+  "qui": "narrateur",
+  "similarite": 0.988,
+  "hz": 91,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_1f66d26a7b": {
+  "sha": "bdf4c244fe7c",
+  "qui": "theophile",
+  "similarite": 0.994,
+  "hz": 94,
+  "duree": 4.48,
+  "conforme": true,
+  "graine": 703
+ },
+ "d_ddf7053140": {
+  "sha": "c8e863891f4d",
+  "qui": "sidonie",
+  "similarite": 0.975,
+  "hz": 250,
+  "duree": 4.32,
+  "conforme": true,
+  "graine": 702
+ },
+ "d_98ed9ff97b": {
+  "sha": "488e85be95a3",
+  "qui": "narrateur",
+  "similarite": 0.986,
+  "hz": 78,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_87fd08327d": {
+  "sha": "304a724c0a89",
+  "qui": "narrateur",
+  "similarite": 0.989,
+  "hz": 79,
+  "duree": 7.84,
+  "conforme": true,
+  "graine": 1007
+ },
+ "d_70c8520b4b": {
+  "sha": "f5f41a58d702",
+  "qui": "euphemie",
+  "similarite": 0.992,
+  "hz": 190,
+  "duree": 6.24,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_3fac117717": {
+  "sha": "381a099ac7cf",
+  "qui": "narrateur",
+  "similarite": 0.994,
+  "hz": 101,
+  "duree": 8.64,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_aec70a4aa0": {
+  "sha": "0ff02667b3f8",
+  "qui": "euphemie",
+  "similarite": 0.984,
+  "hz": 195,
+  "duree": 7.12,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_aec70a4aa0_h": {
+  "sha": "c4f7f665f2c4",
+  "qui": "euphemie",
+  "similarite": 0.982,
+  "hz": 174,
+  "duree": 4.96,
+  "conforme": true,
+  "graine": 701
+ },
+ "d_9714cbada8": {
+  "sha": "d19e8a46da89",
+  "qui": "narrateur",
+  "similarite": 0.996,
+  "hz": 88,
+  "duree": 9.44,
+  "conforme": true,
+  "graine": 7
+ },
+ "d_9714cbada8_h": {
+  "sha": "8c808abd5b75",
+  "qui": "narrateur",
+  "similarite": 0.997,
+  "hz": 89,
+  "duree": 10.72,
+  "conforme": true,
+  "graine": 7
+ },
+ "sidonie_a_1": {
+  "sha": "6b7c2ba61ab8",
+  "qui": "sidonie",
+  "similarite": 0.99,
+  "hz": 247,
+  "duree": 4.8,
+  "conforme": true,
+  "graine": 702
+ },
+ "sidonie_a_2": {
+  "sha": "54aa19e793ad",
+  "qui": "sidonie",
+  "similarite": 0.988,
+  "hz": 253,
+  "duree": 4.64,
+  "conforme": true,
+  "graine": 5702
+ },
+ "sidonie_a_3": {
+  "sha": "279c9565e512",
+  "qui": "sidonie",
+  "similarite": 0.994,
+  "hz": 222,
+  "duree": 6.24,
+  "conforme": true,
+  "graine": 702
+ },
+ "sidonie_police_1": {
+  "sha": "d955f51e162f",
+  "qui": "sidonie",
+  "similarite": 0.992,
+  "hz": 231,
+  "duree": 3.6,
+  "conforme": true,
+  "graine": 702
+ },
+ "sidonie_oui_1": {
+  "sha": "8404a46eabea",
+  "qui": "sidonie",
+  "similarite": 0.988,
+  "hz": 208,
+  "duree": 6.24,
+  "conforme": true,
+  "graine": 2702
+ },
+ "face_a_1": {
+  "sha": "1bf7b253670d",
+  "qui": "euphemie",
+  "similarite": 0.987,
+  "hz": 203,
+  "duree": 8.48,
+  "conforme": true,
+  "graine": 701
+ },
+ "face_a_2": {
+  "sha": "f46075a17bd4",
+  "qui": "euphemie",
+  "similarite": 0.991,
+  "hz": 209,
+  "duree": 8.24,
+  "conforme": true,
+  "graine": 701
+ },
+ "face_a_3": {
+  "sha": "d4200b52d83a",
+  "qui": "euphemie",
+  "similarite": 0.992,
+  "hz": 220,
+  "duree": 6.88,
+  "conforme": true,
+  "graine": 701
+ },
+ "face_boire_1": {
+  "sha": "762c629f3a00",
+  "qui": "euphemie",
+  "similarite": 0.972,
+  "hz": 203,
+  "duree": 0.96,
+  "conforme": true,
+  "graine": 701
+ },
+ "face_feindre_1": {
+  "sha": "6051454e0f19",
+  "qui": "euphemie",
+  "similarite": 0.987,
+  "hz": 222,
+  "duree": 3.36,
+  "conforme": true,
+  "graine": 701
+ },
+ "face_argent_1": {
+  "sha": "4cc834123484",
+  "qui": "euphemie",
+  "similarite": 0.984,
+  "hz": 214,
+  "duree": 6.24,
+  "conforme": true,
+  "graine": 701
+ }
+}

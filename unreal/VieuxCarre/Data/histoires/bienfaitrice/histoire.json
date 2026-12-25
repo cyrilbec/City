@@ -1,0 +1,5890 @@
+{
+ "titre": "La bienfaitrice",
+ "resume": "Toute la ville adore Euphémie Landry. Ses vieux protégés meurent dans leur sommeil, les comptes vides. Ce soir, elle donne un bal masqué de Noël. La jeune femme qui vous y envoie n'a pas tout dit.",
+ "niveau": "garden",
+ "duree": "35 à 45 minutes",
+ "genres": [
+  "infiltration",
+  "filature",
+  "poursuite",
+  "roman noir",
+  "Noël"
+ ],
+ "ordre": 9,
+ "debut": "ouverture",
+ "depart": {
+  "a": [
+   1450,
+   180,
+   20
+  ],
+  "cap": 180
+ },
+ "decouverte": {
+  "a": [
+   1040,
+   150,
+   20
+  ],
+  "rayon": 480,
+  "invite": "F  Une jeune femme, à l'écart de la fête",
+  "presents": {
+   "sidonie": {
+    "a": [
+     1040,
+     150,
+     20
+    ],
+    "cap": 0,
+    "anim": "idle_neutral_02"
+   }
+  }
+ },
+ "masquer_rencontres": [
+  "cafe"
+ ],
+ "noms": {
+  "euphemie": "Euphémie Landry",
+  "sidonie": "Sidonie",
+  "theophile": "Théophile",
+  "rosine": "Mme Rosine",
+  "fulbert": "M. Fulbert",
+  "toussaint": "Mme Toussaint",
+  "alcide": "M. Alcide"
+ },
+ "acteurs": {
+  "euphemie": {
+   "genre": "personne",
+   "corps": "Female_Party_01",
+   "sexe": "F",
+   "nom": "Euphémie Landry",
+   "voix": "La bienfaitrice : mezzo soyeux, angélique, patient.",
+   "voix_en": "A fifty year old society woman from New Orleans speaking French with a refined soft Louisiana accent. Silky, warm mezzo female voice, angelic, patient, never a hard consonant.",
+   "graine": 701
+  },
+  "sidonie": {
+   "genre": "personne",
+   "corps": "Female_Adult_06",
+   "sexe": "F",
+   "nom": "Sidonie Toussaint",
+   "voix": "Nièce d'une victime : voix claire, colère contenue.",
+   "voix_en": "A twenty-eight year old woman from New Orleans speaking French with a Louisiana accent. Clear higher female voice, angry grief held tight.",
+   "graine": 702
+  },
+  "theophile": {
+   "genre": "personne",
+   "corps": "Business_Male_01",
+   "sexe": "M",
+   "nom": "Théophile",
+   "voix": "Majordome : basse sèche, cérémonieuse.",
+   "voix_en": "A sixty year old butler speaking French with a slow formal New Orleans accent. Deep dry bass, very formal.",
+   "graine": 703
+  },
+  "rosine": {
+   "genre": "personne",
+   "corps": "Female_Party_02",
+   "sexe": "F",
+   "nom": "Mme Rosine",
+   "voix": "Invitée grise : voix de gorge, rit fort.",
+   "voix_en": "A forty year old party guest speaking French with a Louisiana lilt. Bright throaty female voice, tipsy, laughing.",
+   "graine": 704
+  },
+  "fulbert": {
+   "genre": "personne",
+   "corps": "Male_Adult_05",
+   "sexe": "M",
+   "nom": "M. Fulbert",
+   "voix": "Invité : baryton rond et pompeux.",
+   "voix_en": "A fifty year old man from New Orleans speaking French. Round, deep, heavy baritone, a self-satisfied pompous party guest who speaks slowly.",
+   "graine": 705
+  },
+  "masque_e": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      4.1
+     ],
+     "couleur": [
+      0.55,
+      0.38,
+      0.06
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      -4.1
+     ],
+     "couleur": [
+      0.55,
+      0.38,
+      0.06
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2.0,
+      1.6,
+      2.4
+     ],
+     "p": [
+      1.6,
+      0,
+      0
+     ],
+     "couleur": [
+      0.55,
+      0.38,
+      0.06
+     ]
+    }
+   ]
+  },
+  "masque_t": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      4.1
+     ],
+     "couleur": [
+      0.01,
+      0.01,
+      0.012
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      -4.1
+     ],
+     "couleur": [
+      0.01,
+      0.01,
+      0.012
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2.0,
+      1.6,
+      2.4
+     ],
+     "p": [
+      1.6,
+      0,
+      0
+     ],
+     "couleur": [
+      0.01,
+      0.01,
+      0.012
+     ]
+    }
+   ]
+  },
+  "masque_r": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      4.1
+     ],
+     "couleur": [
+      0.28,
+      0.01,
+      0.03
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      -4.1
+     ],
+     "couleur": [
+      0.28,
+      0.01,
+      0.03
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2.0,
+      1.6,
+      2.4
+     ],
+     "p": [
+      1.6,
+      0,
+      0
+     ],
+     "couleur": [
+      0.28,
+      0.01,
+      0.03
+     ]
+    }
+   ]
+  },
+  "masque_f": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      4.1
+     ],
+     "couleur": [
+      0.02,
+      0.05,
+      0.22
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      4.6,
+      2.0,
+      6.4
+     ],
+     "p": [
+      0.4,
+      0,
+      -4.1
+     ],
+     "couleur": [
+      0.02,
+      0.05,
+      0.22
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      2.0,
+      1.6,
+      2.4
+     ],
+     "p": [
+      1.6,
+      0,
+      0
+     ],
+     "couleur": [
+      0.02,
+      0.05,
+      0.22
+     ]
+    }
+   ]
+  },
+  "sapin": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      14,
+      14,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      15
+     ],
+     "couleur": [
+      0.05,
+      0.025,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cone",
+     "taille": [
+      110,
+      110,
+      80
+     ],
+     "p": [
+      0,
+      0,
+      70
+     ],
+     "couleur": [
+      0.008,
+      0.055,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cone",
+     "taille": [
+      88,
+      88,
+      70
+     ],
+     "p": [
+      0,
+      0,
+      115
+     ],
+     "couleur": [
+      0.008,
+      0.055,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cone",
+     "taille": [
+      64,
+      64,
+      60
+     ],
+     "p": [
+      0,
+      0,
+      155
+     ],
+     "couleur": [
+      0.008,
+      0.055,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cone",
+     "taille": [
+      40,
+      40,
+      50
+     ],
+     "p": [
+      0,
+      0,
+      192
+     ],
+     "couleur": [
+      0.008,
+      0.055,
+      0.015
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      56.0,
+      0.0,
+      45.0
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -39.3,
+      36.0,
+      54.2
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      4.4,
+      -50.5,
+      63.4
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      29.2,
+      38.1,
+      72.6
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -44.6,
+      -7.9,
+      81.8
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      36.0,
+      -22.9,
+      91.0
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -10.4,
+      38.6,
+      100.2
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -17.2,
+      -33.1,
+      109.4
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      32.6,
+      11.9,
+      118.6
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -29.6,
+      12.2,
+      127.8
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      12.4,
+      -26.6,
+      137.0
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      8.0,
+      25.4,
+      146.2
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -20.8,
+      -12.0,
+      155.4
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      20.8,
+      -4.6,
+      164.6
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -10.7,
+      15.3,
+      173.8
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -2.0,
+      -15.9,
+      183.0
+     ],
+     "couleur": [
+      0.8,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      10.2,
+      8.6,
+      192.2
+     ],
+     "couleur": [
+      0.9,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "forme": "Sphere",
+     "taille": [
+      6,
+      6,
+      6
+     ],
+     "p": [
+      -10.7,
+      0.4,
+      201.4
+     ],
+     "couleur": [
+      0.05,
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      62,
+      0,
+      90
+     ],
+     "candelas": 3.5,
+     "rayon": 320,
+     "couleur": [
+      1.0,
+      0.25,
+      0.1
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      -55,
+      30,
+      150
+     ],
+     "candelas": 3.5,
+     "rayon": 320,
+     "couleur": [
+      1.0,
+      0.75,
+      0.25
+     ]
+    }
+   ]
+  },
+  "secretaire": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      48,
+      92,
+      76
+     ],
+     "p": [
+      0,
+      0,
+      38
+     ],
+     "couleur": [
+      0.075,
+      0.03,
+      0.012
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      20,
+      88,
+      26
+     ],
+     "p": [
+      -12,
+      0,
+      89
+     ],
+     "couleur": [
+      0.09,
+      0.038,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      1,
+      24,
+      17
+     ],
+     "p": [
+      12,
+      -16,
+      77
+     ],
+     "rot": [
+      0,
+      8,
+      0
+     ],
+     "couleur": [
+      0.7,
+      0.64,
+      0.48
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      30,
+      25,
+      120
+     ],
+     "candelas": 3,
+     "rayon": 260
+    }
+   ]
+  },
+  "flacons": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      12
+     ],
+     "p": [
+      0,
+      -9,
+      6
+     ],
+     "couleur": [
+      0.08,
+      0.03,
+      0.008
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      12
+     ],
+     "p": [
+      2,
+      0,
+      6
+     ],
+     "couleur": [
+      0.08,
+      0.03,
+      0.008
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      12
+     ],
+     "p": [
+      -1,
+      9,
+      6
+     ],
+     "couleur": [
+      0.08,
+      0.03,
+      0.008
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      20,
+      34,
+      2
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.25,
+      0.18,
+      0.08
+     ]
+    }
+   ]
+  },
+  "carnet": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      14,
+      20,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      1.5
+     ],
+     "couleur": [
+      0.015,
+      0.07,
+      0.035
+     ]
+    }
+   ]
+  },
+  "verres": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      6,
+      6,
+      11
+     ],
+     "p": [
+      0,
+      -10,
+      5.5
+     ],
+     "couleur": [
+      0.55,
+      0.3,
+      0.05
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      6,
+      6,
+      11
+     ],
+     "p": [
+      0,
+      10,
+      5.5
+     ],
+     "couleur": [
+      0.55,
+      0.3,
+      0.05
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      12,
+      12,
+      24
+     ],
+     "p": [
+      -6,
+      0,
+      12
+     ],
+     "couleur": [
+      0.2,
+      0.08,
+      0.02
+     ]
+    }
+   ]
+  },
+  "toussaint": {
+   "genre": "personne",
+   "corps": "Female_Adult_09",
+   "sexe": "F",
+   "nom": "Mme Toussaint",
+   "voix": "La mère : voix âgée, pâteuse, douce.",
+   "voix_en": "A sixty-five year old woman from New Orleans speaking French. Old, soft, thick drowsy voice, very gentle.",
+   "graine": 61
+  },
+  "alcide": {
+   "genre": "personne",
+   "corps": "Male_Adult_03",
+   "sexe": "M",
+   "nom": "M. Alcide",
+   "voix": "Vieil homme : voix basse, cassée, polie.",
+   "voix_en": "An eighty year old man speaking French with an old New Orleans accent. Low, cracked, breathy male voice, polite and frightened.",
+   "graine": 67
+  },
+  "alcide_mort": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "mesh": "/Game/Histoires/Dur/SM_alcide_fauteuil"
+    }
+   ]
+  },
+  "fauteuil": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      62,
+      72,
+      16
+     ],
+     "p": [
+      -8,
+      0,
+      30
+     ],
+     "couleur": [
+      0.12,
+      0.03,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      14,
+      72,
+      92
+     ],
+     "p": [
+      -38,
+      0,
+      70
+     ],
+     "couleur": [
+      0.12,
+      0.03,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      62,
+      10,
+      26
+     ],
+     "p": [
+      -8,
+      40,
+      52
+     ],
+     "couleur": [
+      0.1,
+      0.025,
+      0.016
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      62,
+      10,
+      26
+     ],
+     "p": [
+      -8,
+      -40,
+      52
+     ],
+     "couleur": [
+      0.1,
+      0.025,
+      0.016
+     ]
+    }
+   ]
+  },
+  "page": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      15,
+      21,
+      0.5
+     ],
+     "p": [
+      0,
+      0,
+      0.5
+     ],
+     "couleur": [
+      0.72,
+      0.68,
+      0.5
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      0.4,
+      14,
+      0.1
+     ],
+     "p": [
+      1,
+      -3,
+      1.0
+     ],
+     "couleur": [
+      0.05,
+      0.05,
+      0.12
+     ]
+    }
+   ]
+  },
+  "lettre_oncle": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      16,
+      22,
+      0.6
+     ],
+     "p": [
+      0,
+      0,
+      0.5
+     ],
+     "couleur": [
+      0.78,
+      0.72,
+      0.55
+     ]
+    }
+   ]
+  },
+  "flacon_neuf": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      6,
+      6,
+      12
+     ],
+     "p": [
+      0,
+      0,
+      6
+     ],
+     "couleur": [
+      0.18,
+      0.08,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      4,
+      4,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      13
+     ],
+     "couleur": [
+      0.7,
+      0.7,
+      0.68
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      0.4,
+      4,
+      6
+     ],
+     "p": [
+      3,
+      0,
+      6
+     ],
+     "couleur": [
+      0.75,
+      0.72,
+      0.62
+     ]
+    }
+   ]
+  },
+  "tasse": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      9,
+      9,
+      10
+     ],
+     "p": [
+      0,
+      0,
+      5
+     ],
+     "couleur": [
+      0.72,
+      0.7,
+      0.66
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      8,
+      8,
+      0.6
+     ],
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "couleur": [
+      0.14,
+      0.1,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      1.5,
+      4,
+      5
+     ],
+     "p": [
+      0,
+      6,
+      5
+     ],
+     "couleur": [
+      0.72,
+      0.7,
+      0.66
+     ]
+    }
+   ]
+  },
+  "thermos": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      9,
+      9,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.05,
+      0.1,
+      0.07
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      6,
+      6,
+      5
+     ],
+     "p": [
+      0,
+      0,
+      17
+     ],
+     "couleur": [
+      0.6,
+      0.6,
+      0.62
+     ]
+    }
+   ]
+  },
+  "lampe_mere": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "candelas": 6,
+     "rayon": 420,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
+  }
+ },
+ "voix_off": {
+  "voix_en": "A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, calm, intimate male voice, close to the microphone, unhurried.",
+  "graine": 7,
+  "voix": "Conteur : grave, lent, près du micro."
+ },
+ "etapes": {
+  "ouverture": {
+   "type": "cinema",
+   "nom": "ouverture",
+   "moment": "nuit",
+   "cacher_joueur": true,
+   "joueur": [
+    1240,
+    180,
+    20
+   ],
+   "cap": -90,
+   "presents": {
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    },
+    "euphemie": {
+     "a": [
+      1300,
+      -1030,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "masque_e": {
+     "main": "euphemie",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      -1500,
+      1500,
+      900
+     ],
+     "vers": [
+      -500,
+      800,
+      420
+     ],
+     "regarde": [
+      200,
+      350,
+      250
+     ],
+     "regarde_fin": [
+      1300,
+      -1100,
+      300
+     ],
+     "champ": 58,
+     "champ_fin": 44,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/musique_bar_jazz_0",
+       "a": "sapin",
+       "volume": 0.8,
+       "portee": 3500
+      },
+      {
+       "t": 1.8,
+       "dit": "Euphémie Landry soigne les vieux du quartier. Gratuitement. Quatre sont morts dans leur sommeil depuis l'été ; elle a payé les quatre enterrements.",
+       "duree": 7.0,
+       "jeu": "voix de conteur",
+       "qui": "narrateur",
+       "jeu_tts": "Film noir storyteller. Dry, low, unhurried; the last part falls heavy."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "euphemie",
+      330,
+      -150,
+      175
+     ],
+     "vers": [
+      "euphemie",
+      210,
+      -95,
+      168
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      152
+     ],
+     "champ": 34,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 8,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Entrez, entrez ! Personne ne passe Noël seul chez moi. Personne.",
+       "duree": 5.0,
+       "jeu": "angélique",
+       "qui": "euphemie",
+       "jeu_tts": "Angelic hostess, radiant and warm; the last word quieter and firm."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "sidonie",
+      210,
+      100,
+      165
+     ],
+     "regarde": [
+      "sidonie",
+      0,
+      0,
+      150
+     ],
+     "champ": 32,
+     "flou": 2.4,
+     "fondu": true,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "sidonie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 0.8,
+       "dit": "{nom} ! Par ici. Ne vous montrez pas à la porte.",
+       "duree": 4.0,
+       "jeu": "à voix basse, pressante",
+       "qui": "sidonie",
+       "jeu_tts": "Urgent whisper, nervous."
+      }
+     ]
+    }
+   ],
+   "suite": "sidonie"
+  },
+  "sidonie": {
+   "type": "parler",
+   "base": "ouverture",
+   "objectif": "Parlez à Sidonie, à la grille",
+   "qui": "sidonie",
+   "dialogue": "sidonie",
+   "lumiere": 6,
+   "presents": {
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "monter"
+  },
+  "monter": {
+   "type": "infiltrer",
+   "base": "sidonie",
+   "objectif": "Montez au bureau sans vous faire voir",
+   "but": [
+    1020,
+    -1360,
+    525
+   ],
+   "rayon": 130,
+   "presents": {
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "theophile": {
+     "a": [
+      1370,
+      -1320,
+      115
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "rosine": {
+     "a": [
+      1790,
+      -1350,
+      115
+     ],
+     "cap": 0,
+     "anim": "gestic_talk_relaxed_02"
+    },
+    "fulbert": {
+     "a": [
+      1660,
+      -1020,
+      115
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01"
+    },
+    "masque_e": {
+     "main": "euphemie",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_t": {
+     "main": "theophile",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_r": {
+     "main": "rosine",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_f": {
+     "main": "fulbert",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "euphemie": {
+     "a": [
+      1580,
+      -1400,
+      115
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "secretaire": {
+     "a": [
+      830,
+      -1530,
+      525
+     ],
+     "cap": 0
+    },
+    "flacons": {
+     "a": [
+      960,
+      -1900,
+      525
+     ],
+     "cap": 0
+    },
+    "carnet": {
+     "a": [
+      834,
+      -1530,
+      628
+     ],
+     "cap": 0
+    },
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "gardes": [
+    {
+     "qui": "fulbert",
+     "ronde": [
+      [
+       1660,
+       -1020,
+       115
+      ],
+      [
+       940,
+       -1020,
+       115
+      ]
+     ],
+     "vitesse": 60,
+     "champ": 90,
+     "portee": 720,
+     "ouie": 0.7,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 6,
+       "cap": 0,
+       "anim": "gestic_talk_relaxed_02"
+      },
+      {
+       "i": 1,
+       "duree": 6,
+       "cap": 180,
+       "anim": "idle_waiting_01",
+       "dit": "Une femme pareille, ça devrait avoir sa statue, je vous le dis !",
+       "jeu_tts": "Pompous and slow, a bit drunk, to nobody in particular."
+      }
+     ],
+     "doute": "Qui va là ? C'est vous, Gustave ?",
+     "doute_jeu_tts": "Deep, slow, puzzled, a bit drunk.",
+     "pris": "Sans masque et sans carton ! Allons, {mademoiselle|monsieur}, la sortie est par là.",
+     "pris_jeu_tts": "Deep, firm, self-important, satisfied to have caught someone."
+    },
+    {
+     "qui": "theophile",
+     "ronde": [
+      [
+       1370,
+       -1320,
+       115
+      ],
+      [
+       1370,
+       -2060,
+       115
+      ]
+     ],
+     "vitesse": 70,
+     "champ": 90,
+     "portee": 800,
+     "ouie": 1.0,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 4,
+       "cap": 0,
+       "anim": "gestic_listen_neutral_01"
+      },
+      {
+       "i": 1,
+       "duree": 6,
+       "cap": 0,
+       "anim": "range_comptoir",
+       "dit": "Encore des verres. Madame veut que personne ne reste à jeun.",
+       "jeu_tts": "Formal muttering, weary disapproval."
+      }
+     ],
+     "doute": "Il y a quelqu'un ?",
+     "doute_jeu_tts": "Slow, deep, formal and wary.",
+     "pris": "L'étage est privé. Madame y tient beaucoup.",
+     "pris_jeu_tts": "Cold, ceremonious, very low, quietly menacing."
+    },
+    {
+     "qui": "rosine",
+     "ronde": [
+      [
+       1800,
+       -1350,
+       115
+      ],
+      [
+       1620,
+       -1350,
+       115
+      ]
+     ],
+     "vitesse": 45,
+     "champ": 75,
+     "portee": 620,
+     "ouie": 0.5,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 7,
+       "cap": 0,
+       "anim": "gestic_talk_relaxed_02"
+      },
+      {
+       "i": 1,
+       "duree": 3,
+       "cap": 180,
+       "anim": "idle_look_around_02"
+      }
+     ],
+     "doute": "Oh ! Un masque qui n'en a pas !",
+     "doute_jeu_tts": "Tipsy woman, delighted surprise, bright.",
+     "pris": "Théophile ! J'ai attrapé un fantôme de Noël !",
+     "pris_jeu_tts": "Tipsy woman, laughing, calling loudly across the room."
+    }
+   ],
+   "cachettes": [
+    {
+     "a": [
+      1185,
+      -1255,
+      115
+     ],
+     "rayon": 75
+    },
+    {
+     "a": [
+      1405,
+      -1830,
+      115
+     ],
+     "rayon": 80
+    }
+   ],
+   "diversions": [
+    {
+     "a": [
+      840,
+      -520,
+      20
+     ],
+     "invite": "F  Faire tinter la cloche du jardin",
+     "garde": "fulbert",
+     "va": [
+      [
+       940,
+       -1020,
+       115
+      ]
+     ],
+     "duree": 9,
+     "dit": "La cloche ? Le père Noël est en avance !",
+     "jeu_tts": "Deep, jovial, slow, a bit drunk.",
+     "son": "/Game/Sons/porte_clochette_0"
+    }
+   ],
+   "essai": [
+    {
+     "a": [
+      1300,
+      80,
+      20
+     ],
+     "debout": true
+    },
+    {
+     "a": [
+      1300,
+      -500,
+      20
+     ],
+     "debout": true,
+     "attendre": 6
+    },
+    {
+     "a": [
+      1300,
+      -780,
+      20
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -890,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -1060,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -1240,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1190,
+      -1390,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1195,
+      -2130,
+      525
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1340,
+      -2140,
+      525
+     ]
+    },
+    {
+     "a": [
+      1340,
+      -1340,
+      525
+     ]
+    },
+    {
+     "a": [
+      1080,
+      -1330,
+      525
+     ]
+    }
+   ],
+   "echec": "monter",
+   "reprise": [
+    1300,
+    140,
+    20,
+    -90
+   ],
+   "echec_texte": "Raccompagné{e|} à la grille avec une part de bûche. Recommencez.",
+   "suite": "bureau"
+  },
+  "bureau": {
+   "type": "chercher",
+   "base": "monter",
+   "objectif": "Fouillez le bureau d'Euphémie",
+   "nombre": 2,
+   "entree": [
+    {
+     "t": 0.5,
+     "dit": "La musique monte à travers le plancher. Vous avez quelques minutes.",
+     "duree": 4.0,
+     "jeu": "chuchoté",
+     "qui": "narrateur",
+     "jeu_tts": "Whispered, tense, short of time."
+    }
+   ],
+   "objets": [
+    {
+     "a": "secretaire",
+     "invite": "F  Ouvrir le secrétaire",
+     "distance": 230,
+     "image": "actes.png",
+     "titre": "Les procurations",
+     "texte": "Quatre procurations bancaires, quatre signatures tremblées. Toutes au nom d'Euphémie Landry. La plus ancienne date de juin."
+    },
+    {
+     "a": "flacons",
+     "invite": "F  Regarder les flacons",
+     "distance": 230,
+     "image": "flacons.png",
+     "titre": "Les flacons",
+     "texte": "Trois flacons de somnifère, étiquettes aux noms de trois morts. Vides. Le quatrième manque."
+    }
+   ],
+   "suite": "reconnue"
+  },
+  "reconnue": {
+   "type": "cinema",
+   "nom": "reconnue",
+   "cacher_joueur": true,
+   "joueur": [
+    1090,
+    -1540,
+    525
+   ],
+   "cap": 180,
+   "presents": {
+    "secretaire": {
+     "a": [
+      830,
+      -1530,
+      525
+     ],
+     "cap": 0
+    },
+    "flacons": {
+     "a": [
+      960,
+      -1900,
+      525
+     ],
+     "cap": 0
+    },
+    "carnet": {
+     "a": [
+      834,
+      -1530,
+      628
+     ],
+     "cap": 0
+    },
+    "euphemie": {
+     "a": [
+      1330,
+      -1340,
+      525
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "masque_e": {
+     "main": "euphemie",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "verres": {
+     "a": [
+      860,
+      -1530,
+      525
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      900,
+      -1420,
+      675
+     ],
+     "vers": [
+      940,
+      -1430,
+      670
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      135
+     ],
+     "champ": 46,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/porte_bois_0",
+       "a": "euphemie",
+       "volume": 1.0,
+       "portee": 1500
+      },
+      {
+       "t": 0.6,
+       "qui": "euphemie",
+       "va": [
+        [
+         1120,
+         -1420,
+         525
+        ]
+       ],
+       "vitesse": 65
+      },
+      {
+       "t": 3.2,
+       "dit": "Je savais que c'était vous, {nom}. Vous marchez comme quelqu'un qui n'a pas été invité{e|}.",
+       "duree": 4.8,
+       "jeu": "doux, sans surprise",
+       "qui": "euphemie",
+       "jeu_tts": "Soft, unsurprised, smiling, almost a caress."
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "euphemie",
+      130,
+      -60,
+      162
+     ],
+     "vers": [
+      "euphemie",
+      100,
+      -45,
+      160
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      153
+     ],
+     "champ": 28,
+     "flou": 2.8,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "euphemie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "dit": "Il vous manque le carnet. Sans lui, vous n'avez qu'une vieille dame généreuse et trois bouteilles vides.",
+       "duree": 5.6,
+       "jeu": "patiente",
+       "qui": "euphemie",
+       "jeu_tts": "Patient, silky, amused certainty."
+      }
+     ]
+    }
+   ],
+   "suite": "face"
+  },
+  "face": {
+   "type": "parler",
+   "base": "reconnue",
+   "objectif": "Répondez à Euphémie",
+   "qui": "euphemie",
+   "dialogue": "face",
+   "auto": true,
+   "distance": 800,
+   "lumiere": 5,
+   "entree": [
+    {
+     "t": 0.0,
+     "qui": "euphemie",
+     "regarde": "joueur"
+    }
+   ],
+   "suite": "a2_ouverture"
+  },
+  "a2_ouverture": {
+   "type": "cinema",
+   "nom": "a2_ouverture",
+   "cacher_joueur": true,
+   "moment": "nuit",
+   "joueur": [
+    1090,
+    -1540,
+    525
+   ],
+   "cap": 180,
+   "presents": {
+    "secretaire": {
+     "a": [
+      830,
+      -1530,
+      525
+     ],
+     "cap": 0
+    },
+    "flacons": {
+     "a": [
+      960,
+      -1900,
+      525
+     ],
+     "cap": 0
+    },
+    "carnet": {
+     "a": [
+      834,
+      -1530,
+      628
+     ],
+     "cap": 0
+    },
+    "verres": {
+     "a": [
+      860,
+      -1530,
+      525
+     ],
+     "cap": 0
+    },
+    "euphemie": {
+     "a": [
+      1300,
+      -1600,
+      525
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      900,
+      -1420,
+      665
+     ],
+     "regarde": [
+      840,
+      -1530,
+      615
+     ],
+     "champ": 46,
+     "vers": [
+      880,
+      -1500,
+      650
+     ],
+     "champ_fin": 30,
+     "flou": 1.8,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Vous avez bu. Elle avait dosé pour quelqu'un de léger. Quand vous rouvrez les yeux, l'orchestre joue encore.",
+       "duree": 7.5,
+       "jeu": "pâteux, inquiet",
+       "jeu_tts": "Groggy, slow, coming back, uneasy.",
+       "si": [
+        "bienfaitrice.boire"
+       ]
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle a refermé la porte doucement, comme sur un malade. Vous avez versé le verre dans la fougère.",
+       "duree": 6.5,
+       "jeu": "chuchoté",
+       "jeu_tts": "Whispered, shaken, slowly regaining composure.",
+       "si": [
+        "bienfaitrice.feindre"
+       ]
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle a posé l'enveloppe à côté du carnet et elle est descendue. Elle ne surveille jamais les gens raisonnables.",
+       "duree": 7.0,
+       "jeu": "bas, honteux",
+       "jeu_tts": "Low, ashamed, dry.",
+       "si": [
+        "bienfaitrice.argent"
+       ]
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Vous n'avez rien dit, le verre à la main. Elle a pris cela pour un oui, et elle est descendue.",
+       "duree": 6.5,
+       "jeu": "blanc",
+       "jeu_tts": "Flat, quiet, numb.",
+       "si": [
+        "bienfaitrice.muet"
+       ]
+      }
+     ]
+    }
+   ],
+   "suite": "carnet"
+  },
+  "carnet": {
+   "type": "examiner",
+   "base": "a2_ouverture",
+   "objectif": "Elle vous croit assoupi{e|}. Prenez le carnet, sur le secrétaire",
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1600,
+      525
+     ],
+     "cache": true
+    }
+   },
+   "objets": [
+    {
+     "a": "carnet",
+     "invite": "F  Prendre le carnet vert",
+     "distance": 240,
+     "image": "carnet.png",
+     "titre": "Le carnet",
+     "texte": "Des noms, des sommes, et une croix en face de ceux qui dorment. La dernière ligne, sans croix : « Mme Toussaint, jeudi. » La mère de Sidonie."
+    }
+   ],
+   "suite": "sortir"
+  },
+  "sortir": {
+   "type": "infiltrer",
+   "objectif": "Sortez avec le carnet",
+   "but": [
+    1300,
+    80,
+    20
+   ],
+   "rayon": 130,
+   "presents": {
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "theophile": {
+     "a": [
+      1370,
+      -1320,
+      115
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "rosine": {
+     "a": [
+      1790,
+      -1350,
+      115
+     ],
+     "cap": 0,
+     "anim": "gestic_talk_relaxed_02"
+    },
+    "fulbert": {
+     "a": [
+      1660,
+      -1020,
+      115
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01"
+    },
+    "masque_e": {
+     "main": "euphemie",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_t": {
+     "main": "theophile",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_r": {
+     "main": "rosine",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "masque_f": {
+     "main": "fulbert",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "euphemie": {
+     "a": [
+      1580,
+      -1400,
+      115
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "secretaire": {
+     "a": [
+      830,
+      -1530,
+      525
+     ],
+     "cap": 0
+    },
+    "flacons": {
+     "a": [
+      960,
+      -1900,
+      525
+     ],
+     "cap": 0
+    },
+    "carnet": {
+     "a": [
+      834,
+      -1530,
+      628
+     ],
+     "cap": 0
+    },
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "gardes": [
+    {
+     "qui": "fulbert",
+     "ronde": [
+      [
+       1660,
+       -1020,
+       115
+      ],
+      [
+       940,
+       -1020,
+       115
+      ]
+     ],
+     "vitesse": 60,
+     "champ": 90,
+     "portee": 720,
+     "ouie": 0.7,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 6,
+       "cap": 0,
+       "anim": "gestic_talk_relaxed_02"
+      },
+      {
+       "i": 1,
+       "duree": 6,
+       "cap": 180,
+       "anim": "idle_waiting_01",
+       "dit": "Une femme pareille, ça devrait avoir sa statue, je vous le dis !",
+       "jeu_tts": "Pompous and slow, a bit drunk, to nobody in particular."
+      }
+     ],
+     "doute": "Qui va là ? C'est vous, Gustave ?",
+     "doute_jeu_tts": "Deep, slow, puzzled, a bit drunk.",
+     "pris": "Sans masque et sans carton ! Allons, {mademoiselle|monsieur}, la sortie est par là.",
+     "pris_jeu_tts": "Deep, firm, self-important, satisfied to have caught someone."
+    },
+    {
+     "qui": "theophile",
+     "ronde": [
+      [
+       1370,
+       -1320,
+       115
+      ],
+      [
+       1370,
+       -2060,
+       115
+      ]
+     ],
+     "vitesse": 70,
+     "champ": 90,
+     "portee": 800,
+     "ouie": 1.0,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 4,
+       "cap": 0,
+       "anim": "gestic_listen_neutral_01"
+      },
+      {
+       "i": 1,
+       "duree": 6,
+       "cap": 0,
+       "anim": "range_comptoir",
+       "dit": "Encore des verres. Madame veut que personne ne reste à jeun.",
+       "jeu_tts": "Formal muttering, weary disapproval."
+      }
+     ],
+     "doute": "Il y a quelqu'un ?",
+     "doute_jeu_tts": "Slow, deep, formal and wary.",
+     "pris": "L'étage est privé. Madame y tient beaucoup.",
+     "pris_jeu_tts": "Cold, ceremonious, very low, quietly menacing."
+    },
+    {
+     "qui": "rosine",
+     "ronde": [
+      [
+       1800,
+       -1350,
+       115
+      ],
+      [
+       1620,
+       -1350,
+       115
+      ]
+     ],
+     "vitesse": 45,
+     "champ": 75,
+     "portee": 620,
+     "ouie": 0.5,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 7,
+       "cap": 0,
+       "anim": "gestic_talk_relaxed_02"
+      },
+      {
+       "i": 1,
+       "duree": 3,
+       "cap": 180,
+       "anim": "idle_look_around_02"
+      }
+     ],
+     "doute": "Oh ! Un masque qui n'en a pas !",
+     "doute_jeu_tts": "Tipsy woman, delighted surprise, bright.",
+     "pris": "Théophile ! J'ai attrapé un fantôme de Noël !",
+     "pris_jeu_tts": "Tipsy woman, laughing, calling loudly across the room."
+    }
+   ],
+   "cachettes": [
+    {
+     "a": [
+      1185,
+      -1255,
+      115
+     ],
+     "rayon": 75
+    },
+    {
+     "a": [
+      1405,
+      -1830,
+      115
+     ],
+     "rayon": 80
+    }
+   ],
+   "essai": [
+    {
+     "a": [
+      1080,
+      -1330,
+      525
+     ],
+     "attendre": 16
+    },
+    {
+     "a": [
+      1340,
+      -1340,
+      525
+     ]
+    },
+    {
+     "a": [
+      1340,
+      -2140,
+      525
+     ]
+    },
+    {
+     "a": [
+      1195,
+      -2130,
+      525
+     ]
+    },
+    {
+     "a": [
+      1190,
+      -1390,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -1240,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -1060,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      -860,
+      115
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      1300,
+      80,
+      20
+     ],
+     "court": false
+    }
+   ],
+   "echec": "sortir",
+   "reprise": [
+    1040,
+    -1340,
+    525,
+    0
+   ],
+   "echec_texte": "On vous remonte vous reposer. Recommencez.",
+   "suite": "a2_grille",
+   "diversions": [
+    {
+     "a": [
+      1195,
+      -2130,
+      525
+     ],
+     "invite": "F  Lâcher une boule de Noël dans l'escalier",
+     "garde": "theophile",
+     "va": [
+      [
+       1370,
+       -2060,
+       115
+      ]
+     ],
+     "duree": 8,
+     "dit": "Une boule du sapin... Madame y tient, à ces boules.",
+     "jeu_tts": "Formal muttering to himself, low, mildly dismayed.",
+     "son": "/Game/Sons/verre_pose_0"
+    }
+   ]
+  },
+  "a2_grille": {
+   "type": "cinema",
+   "nom": "a2_grille",
+   "cacher_joueur": true,
+   "joueur": [
+    1180,
+    170,
+    20
+   ],
+   "cap": 180,
+   "presents": {
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "sidonie",
+      190,
+      90,
+      165
+     ],
+     "regarde": [
+      "sidonie",
+      0,
+      0,
+      148
+     ],
+     "champ": 32,
+     "vers": [
+      "sidonie",
+      140,
+      65,
+      160
+     ],
+     "flou": 2.2,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "sidonie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "qui": "sidonie",
+       "dit": "Donnez. Je veux le voir écrit, de sa main.",
+       "duree": 4.0,
+       "jeu": "avide, tendue",
+       "jeu_tts": "Tense and eager, low, short of breath."
+      },
+      {
+       "t": 5.4,
+       "qui": "narrateur",
+       "dit": "Elle lit, devient blanche, et arrache la dernière page avant de vous rendre le carnet.",
+       "duree": 3.6,
+       "jeu": "bas, alerte",
+       "jeu_tts": "Low, suddenly alert."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "sidonie",
+      120,
+      -55,
+      162
+     ],
+     "regarde": [
+      "sidonie",
+      0,
+      0,
+      153
+     ],
+     "champ": 26,
+     "flou": 2.8,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "sidonie",
+       "dit": "Allez vous coucher, {nom}. Maman m'attend.",
+       "duree": 4.5,
+       "jeu": "soudain froide",
+       "jeu_tts": "Suddenly cold and calm, very soft."
+      }
+     ]
+    }
+   ],
+   "suite": "a3_ouverture"
+  },
+  "a3_ouverture": {
+   "type": "cinema",
+   "nom": "a3_ouverture",
+   "cacher_joueur": true,
+   "moment": "nuit",
+   "joueur": [
+    1180,
+    170,
+    20
+   ],
+   "cap": 0,
+   "presents": {
+    "sidonie": {
+     "a": [
+      1040,
+      150,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      700,
+      -250,
+      330
+     ],
+     "regarde": [
+      "sidonie",
+      0,
+      0,
+      120
+     ],
+     "champ": 44,
+     "vers": [
+      950,
+      -450,
+      260
+     ],
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "sidonie",
+       "va": [
+        [
+         1300,
+         180,
+         20
+        ],
+        [
+         2200,
+         180,
+         20
+        ]
+       ],
+       "vitesse": 120
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "La dernière ligne disait : Mme Toussaint, jeudi. Nous sommes jeudi depuis dix minutes. Sa fille court chez elle, la page dans son gant.",
+       "duree": 8.0,
+       "jeu": "tendu, pressant",
+       "jeu_tts": "Tense, urgent, low. A short silence before the last sentence."
+      }
+     ]
+    }
+   ],
+   "suite": "a3_filature"
+  },
+  "a3_filature": {
+   "type": "filer",
+   "objectif": "Suivez Sidonie jusque chez sa mère, sans vous montrer",
+   "qui": "sidonie",
+   "chemin": [
+    [
+     1040,
+     180,
+     20
+    ],
+    [
+     2200,
+     180,
+     20
+    ],
+    [
+     3400,
+     180,
+     20
+    ],
+    [
+     3400,
+     -300,
+     20
+    ],
+    [
+     3400,
+     -630,
+     20
+    ],
+    [
+     3000,
+     -650,
+     20
+    ],
+    [
+     3000,
+     -860,
+     75
+    ],
+    [
+     3250,
+     -920,
+     75
+    ]
+   ],
+   "vitesse": 130,
+   "trop_pres": 330,
+   "trop_loin": 2400,
+   "portee": 1500,
+   "pauses": [
+    {
+     "i": 1,
+     "duree": 4,
+     "regard": true,
+     "actions": [
+      {
+       "qui": "sidonie",
+       "dit": "Elle ne saura rien. Elle ne sait jamais rien.",
+       "jeu_tts": "Muttering to herself, fast, feverish, low."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "duree": 4,
+     "regard": true
+    },
+    {
+     "i": 5,
+     "duree": 4,
+     "regard": true,
+     "actions": [
+      {
+       "qui": "sidonie",
+       "dit": "Maman ? C'est moi. J'ai de quoi te faire dormir.",
+       "jeu_tts": "Sweet singsong daughter voice through a door, soft."
+      }
+     ]
+    }
+   ],
+   "presents": {
+    "sidonie": {
+     "a": [
+      1040,
+      180,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "echec": "a3_filature",
+   "reprise": [
+    1180,
+    170,
+    20,
+    0
+   ],
+   "vu_texte": "Elle vous a vu{e|}. Elle fait demi-tour.",
+   "echec_texte": "Vous l'avez perdue de vue.",
+   "suite": "a3_cottage"
+  },
+  "a3_cottage": {
+   "type": "infiltrer",
+   "objectif": "Entrez, et atteignez la cuisine avant que la tisane soit bue",
+   "but": [
+    3380,
+    -1320,
+    75
+   ],
+   "rayon": 140,
+   "limite": 150,
+   "limite_nom": "Avant qu'elle ne boive",
+   "presents": {
+    "toussaint": {
+     "a": [
+      3350,
+      -1410,
+      75
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 35
+    },
+    "page": {
+     "a": [
+      3120,
+      -1430,
+      152
+     ],
+     "cap": 20
+    },
+    "lettre_oncle": {
+     "a": [
+      3170,
+      -1390,
+      152
+     ],
+     "cap": -15
+    },
+    "flacon_neuf": {
+     "a": [
+      3220,
+      -1430,
+      152
+     ]
+    },
+    "tasse": {
+     "a": [
+      3230,
+      -1380,
+      152
+     ],
+     "cap": 40
+    },
+    "lampe_mere": {
+     "a": [
+      3250,
+      -1400,
+      230
+     ]
+    },
+    "sidonie": {
+     "a": [
+      3150,
+      -950,
+      75
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "gardes": [
+    {
+     "qui": "sidonie",
+     "ronde": [
+      [
+       3150,
+       -950,
+       75
+      ],
+      [
+       3480,
+       -950,
+       75
+      ],
+      [
+       3160,
+       -950,
+       75
+      ],
+      [
+       3160,
+       -1280,
+       75
+      ],
+      [
+       3160,
+       -950,
+       75
+      ]
+     ],
+     "vitesse": 65,
+     "champ": 80,
+     "portee": 650,
+     "ouie": 1.0,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 5,
+       "cap": 90,
+       "anim": "idle_look_around_02"
+      },
+      {
+       "i": 3,
+       "duree": 7,
+       "cap": 0,
+       "anim": "range_comptoir",
+       "dit": "Bois pendant que c'est chaud. Juste pour moi.",
+       "jeu_tts": "Cooing to her mother, falsely tender, a tremor underneath."
+      }
+     ],
+     "doute": "Maman ? Tu t'es levée ?",
+     "doute_jeu_tts": "Sharp whisper, startled, suspicious.",
+     "pris": "Sortez de chez ma mère ! Vous reviendrez quand elle dormira.",
+     "pris_jeu_tts": "Hissing with rage, keeping her voice down."
+    }
+   ],
+   "cachettes": [
+    {
+     "a": [
+      3030,
+      -820,
+      75
+     ],
+     "rayon": 80
+    },
+    {
+     "a": [
+      3500,
+      -1140,
+      75
+     ],
+     "rayon": 80
+    }
+   ],
+   "essai": [
+    {
+     "a": [
+      3400,
+      -300,
+      20
+     ]
+    },
+    {
+     "a": [
+      3400,
+      -630,
+      20
+     ]
+    },
+    {
+     "a": [
+      3000,
+      -650,
+      20
+     ]
+    },
+    {
+     "a": [
+      3000,
+      -860,
+      75
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      3050,
+      -900,
+      75
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      3160,
+      -1150,
+      75
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      3160,
+      -1280,
+      75
+     ],
+     "guette": true
+    },
+    {
+     "a": [
+      3380,
+      -1320,
+      75
+     ],
+     "guette": true
+    }
+   ],
+   "echec": "a3_cottage",
+   "reprise": [
+    3400,
+    -300,
+    20,
+    90
+   ],
+   "echec_texte": "Elle vous met dehors et tire le verrou. Recommencez.",
+   "suite": [
+    {
+     "issue": "temps",
+     "vers": "a3_bue"
+    },
+    {
+     "vers": "a3_preuves"
+    }
+   ]
+  },
+  "a3_bue": {
+   "type": "cinema",
+   "nom": "a3_bue",
+   "cacher_joueur": true,
+   "retenir": "bienfaitrice.bu_mere",
+   "joueur": [
+    3380,
+    -1320,
+    75
+   ],
+   "cap": 180,
+   "presents": {
+    "toussaint": {
+     "a": [
+      3350,
+      -1410,
+      75
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 55
+    },
+    "page": {
+     "a": [
+      3120,
+      -1430,
+      152
+     ],
+     "cap": 20
+    },
+    "lettre_oncle": {
+     "a": [
+      3170,
+      -1390,
+      152
+     ],
+     "cap": -15
+    },
+    "flacon_neuf": {
+     "a": [
+      3220,
+      -1430,
+      152
+     ]
+    },
+    "tasse": {
+     "a": [
+      3230,
+      -1380,
+      152
+     ],
+     "cap": 40
+    },
+    "lampe_mere": {
+     "a": [
+      3250,
+      -1400,
+      230
+     ]
+    },
+    "sidonie": {
+     "a": [
+      3160,
+      -1260,
+      75
+     ],
+     "cap": 45,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "toussaint",
+      110,
+      40,
+      120
+     ],
+     "regarde": [
+      "toussaint",
+      0,
+      0,
+      108
+     ],
+     "champ": 28,
+     "vers": [
+      "toussaint",
+      80,
+      28,
+      116
+     ],
+     "champ_fin": 17,
+     "flou": 2.6,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.6,
+       "son": "/Game/Sons/verre_pose_0",
+       "a": "tasse",
+       "volume": 1.0,
+       "portee": 900
+      },
+      {
+       "t": 1.5,
+       "qui": "narrateur",
+       "dit": "La tasse est vide. Le menton tombe sur la poitrine, la bouche reste ouverte, la tisane coule au coin des lèvres.",
+       "duree": 7.0,
+       "jeu": "très bas, horrifié",
+       "jeu_tts": "Very low and slow, horrified."
+      }
+     ],
+     "sobre": {
+      "de": [
+       3050,
+       -1280,
+       230
+      ],
+      "vers": [
+       3100,
+       -1280,
+       220
+      ],
+      "regarde": [
+       3350,
+       -1410,
+       150
+      ],
+      "champ": 40,
+      "champ_fin": 36,
+      "flou": 0,
+      "actions": [
+       {
+        "t": 0.6,
+        "son": "/Game/Sons/verre_pose_0",
+        "a": "tasse",
+        "volume": 1.0,
+        "portee": 900
+       },
+       {
+        "t": 1.5,
+        "qui": "narrateur",
+        "dit": "La tasse est vide. Elle s'est endormie à table.",
+        "duree": 4.5,
+        "jeu": "très bas",
+        "jeu_tts": "Very low and slow."
+       }
+      ]
+     }
+    }
+   ],
+   "suite": "a3_preuves"
+  },
+  "a3_preuves": {
+   "type": "chercher",
+   "objectif": "Lisez ce qu'il y a sur la table",
+   "nombre": 3,
+   "presents": {
+    "toussaint": {
+     "a": [
+      3350,
+      -1410,
+      75
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 35
+    },
+    "page": {
+     "a": [
+      3120,
+      -1430,
+      152
+     ],
+     "cap": 20
+    },
+    "lettre_oncle": {
+     "a": [
+      3170,
+      -1390,
+      152
+     ],
+     "cap": -15
+    },
+    "flacon_neuf": {
+     "a": [
+      3220,
+      -1430,
+      152
+     ]
+    },
+    "tasse": {
+     "a": [
+      3230,
+      -1380,
+      152
+     ],
+     "cap": 40
+    },
+    "lampe_mere": {
+     "a": [
+      3250,
+      -1400,
+      230
+     ]
+    },
+    "sidonie": {
+     "a": [
+      3160,
+      -950,
+      75
+     ],
+     "cache": true
+    }
+   },
+   "objets": [
+    {
+     "a": "page",
+     "invite": "F  Lisser la page arrachée",
+     "distance": 260,
+     "image": "page.png",
+     "titre": "La page",
+     "texte": "« Mme Toussaint, jeudi. La prévenir : sa fille a sa procuration. » Euphémie ne venait pas l'endormir. Elle venait la mettre en garde.",
+     "retenir": "bienfaitrice.page"
+    },
+    {
+     "a": "lettre_oncle",
+     "invite": "F  Lire la lettre",
+     "distance": 260,
+     "image": "lettre_oncle.png",
+     "titre": "La lettre de l'oncle",
+     "texte": "Datée de juin, jamais postée : « Sidonie m'a tout pris. Le soir, elle met quelque chose dans ma tasse. Madame Landry, aidez-moi. »",
+     "retenir": "bienfaitrice.oncle"
+    },
+    {
+     "a": "flacon_neuf",
+     "invite": "F  Lire l'étiquette",
+     "distance": 260,
+     "image": "flacons.png",
+     "titre": "Le flacon",
+     "texte": "Un flacon neuf, à moitié vide. L'étiquette de la pharmacie porte le nom de l'acheteuse : S. Toussaint. Acheté lundi."
+    },
+    {
+     "a": "tasse",
+     "invite": "F  Regarder la tasse",
+     "distance": 260,
+     "images": "dures",
+     "image": "tasse_dure.png",
+     "titre": "La tasse",
+     "texte": "Au fond, une pâte blanche qui n'a pas fondu. Sur le bord, la marque des lèvres de sa mère."
+    }
+   ],
+   "suite": "a3_sidonie"
+  },
+  "a3_sidonie": {
+   "type": "parler",
+   "base": "a3_preuves",
+   "objectif": "Sidonie est dans votre dos",
+   "qui": "sidonie",
+   "dialogue": "tisane",
+   "auto": true,
+   "distance": 1200,
+   "lumiere": 5,
+   "presents": {
+    "sidonie": {
+     "a": [
+      3380,
+      -1180,
+      75
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "toussaint": {
+     "a": [
+      3350,
+      -1410,
+      75
+     ],
+     "cap": 180,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 35
+    }
+   },
+   "suite": "a4_ouverture"
+  },
+  "a4_ouverture": {
+   "type": "cinema",
+   "nom": "a4_ouverture",
+   "cacher_joueur": true,
+   "moment": "nuit",
+   "joueur": [
+    3260,
+    -1060,
+    75
+   ],
+   "cap": 90,
+   "presents": {
+    "sidonie": {
+     "a": [
+      3250,
+      -920,
+      75
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      3600,
+      500,
+      300
+     ],
+     "regarde": [
+      3100,
+      -700,
+      150
+     ],
+     "champ": 44,
+     "vers": [
+      3800,
+      600,
+      260
+     ],
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/porte_bois_0",
+       "a": [
+        3000,
+        -740,
+        180
+       ],
+       "volume": 1.0,
+       "portee": 2500
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle rafle la page, le carnet et le sac de sa mère. Au cimetière, des cierges brûlent. La preuve ne tiendra pas une minute.",
+       "duree": 6.5,
+       "jeu": "haletant",
+       "jeu_tts": "Fast, breathless, low."
+      }
+     ]
+    }
+   ],
+   "suite": "a4_poursuite"
+  },
+  "a4_poursuite": {
+   "type": "poursuivre",
+   "objectif": "Rattrapez Sidonie avant le cimetière",
+   "qui": "sidonie",
+   "chemin": [
+    [
+     3250,
+     -920,
+     75
+    ],
+    [
+     3000,
+     -860,
+     75
+    ],
+    [
+     3000,
+     -650,
+     20
+    ],
+    [
+     3400,
+     -630,
+     20
+    ],
+    [
+     3400,
+     -300,
+     20
+    ],
+    [
+     3400,
+     180,
+     20
+    ],
+    [
+     5000,
+     180,
+     20
+    ],
+    [
+     5000,
+     -2000,
+     20
+    ],
+    [
+     5000,
+     -3800,
+     20
+    ],
+    [
+     1000,
+     -3800,
+     20
+    ],
+    [
+     -2260,
+     -3800,
+     20
+    ],
+    [
+     -2260,
+     -4300,
+     20
+    ],
+    [
+     -2300,
+     -4900,
+     20
+    ]
+   ],
+   "vitesse": 300,
+   "rattraper": 180,
+   "perdu": 3000,
+   "au_moins": 3000,
+   "presents": {
+    "sidonie": {
+     "a": [
+      3250,
+      -920,
+      75
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "echec": "a4_poursuite",
+   "reprise": [
+    3260,
+    -1060,
+    75,
+    90
+   ],
+   "echec_texte": "Elle a disparu dans le noir. Recommencez.",
+   "suite": "a4_tombes"
+  },
+  "a4_tombes": {
+   "type": "cinema",
+   "nom": "a4_tombes",
+   "cacher_joueur": true,
+   "joueur": [
+    -2300,
+    -4900,
+    20
+   ],
+   "cap": 0,
+   "presents": {
+    "sidonie": {
+     "a": [
+      -1900,
+      -4900,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    },
+    "euphemie": {
+     "a": [
+      -2300,
+      -4600,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "masque_e": {
+     "main": "euphemie",
+     "os": "Bip01-Head",
+     "decale": [
+      7.2,
+      10.6,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    "lampe_mere": {
+     "a": [
+      -1860,
+      -4930,
+      90
+     ]
+    },
+    "page": {
+     "a": [
+      -1860,
+      -4930,
+      62
+     ],
+     "cap": 20
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      -2250,
+      -4840,
+      175
+     ],
+     "regarde": [
+      "sidonie",
+      0,
+      0,
+      140
+     ],
+     "champ": 36,
+     "vers": [
+      -2150,
+      -4860,
+      170
+     ],
+     "champ_fin": 28,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/bayou_chouette_0",
+       "a": "sidonie",
+       "volume": 0.8,
+       "portee": 2500
+      },
+      {
+       "t": 0.3,
+       "qui": "sidonie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "qui": "sidonie",
+       "dit": "Il allait me déshériter ! Elle l'a juste fini. C'est elle qui l'a tué, pas moi !",
+       "duree": 7.0,
+       "jeu": "hors d'elle",
+       "jeu_tts": "Hysterical, sobbing and shouting, out of breath."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      "euphemie",
+      150,
+      -60,
+      162
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      152
+     ],
+     "champ": 28,
+     "vers": [
+      "euphemie",
+      110,
+      -45,
+      160
+     ],
+     "flou": 2.6,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "euphemie",
+       "dit": "Je n'ai fait que terminer ce que vous aviez commencé. Vous le tourmentiez tous les soirs. Moi, une seule fois.",
+       "duree": 8.0,
+       "jeu": "douce, implacable",
+       "jeu_tts": "Gentle, silky, implacable, never raising the voice."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -2550,
+      -4350,
+      320
+     ],
+     "regarde": [
+      -2100,
+      -4800,
+      100
+     ],
+     "champ": 46,
+     "vers": [
+      -2400,
+      -4200,
+      420
+     ],
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle vous suivait depuis le bal. Elle savait tout, depuis le début. Elle vous a laissé{e|} voir.",
+       "duree": 6.5,
+       "jeu": "glacé",
+       "jeu_tts": "Chilled, very low, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "a4_euphemie"
+  },
+  "a4_euphemie": {
+   "type": "parler",
+   "base": "a4_tombes",
+   "objectif": "Euphémie vous attend entre les tombes",
+   "qui": "euphemie",
+   "dialogue": "tombes",
+   "auto": true,
+   "distance": 900,
+   "lumiere": 5,
+   "presents": {
+    "euphemie": {
+     "a": [
+      -2250,
+      -4660,
+      20
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "a5_ouverture"
+  },
+  "a5_ouverture": {
+   "type": "cinema",
+   "nom": "a5_ouverture",
+   "cacher_joueur": true,
+   "moment": "nuit",
+   "joueur": [
+    -4900,
+    180,
+    20
+   ],
+   "cap": 0,
+   "presents": {
+    "euphemie": {
+     "a": [
+      -4500,
+      180,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    },
+    "thermos": {
+     "main": "euphemie",
+     "os": "hand_r",
+     "decale": [
+      0,
+      0,
+      -10
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      -4100,
+      600,
+      330
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      120
+     ],
+     "champ": 46,
+     "vers": [
+      -3600,
+      500,
+      260
+     ],
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "euphemie",
+       "va": [
+        [
+         -3300,
+         180,
+         20
+        ],
+        [
+         -2400,
+         180,
+         20
+        ]
+       ],
+       "vitesse": 80
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle a un thermos, un trousseau de clés et une liste. Vous la suivez, parce que vous ne savez pas quoi faire d'autre.",
+       "duree": 7.5,
+       "jeu": "las, inquiet",
+       "jeu_tts": "Weary, uneasy, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "a5_filature"
+  },
+  "a5_filature": {
+   "type": "filer",
+   "objectif": "Suivez Euphémie dans sa tournée",
+   "qui": "euphemie",
+   "chemin": [
+    [
+     -4500,
+     180,
+     20
+    ],
+    [
+     -3300,
+     180,
+     20
+    ],
+    [
+     -1360,
+     180,
+     20
+    ],
+    [
+     -1360,
+     -800,
+     20
+    ],
+    [
+     -1380,
+     -900,
+     115
+    ],
+    [
+     -1380,
+     -1150,
+     115
+    ],
+    [
+     -1100,
+     -1200,
+     115
+    ],
+    [
+     -950,
+     -1260,
+     115
+    ]
+   ],
+   "vitesse": 100,
+   "trop_pres": 250,
+   "trop_loin": 2400,
+   "portee": 1400,
+   "pauses": [
+    {
+     "i": 1,
+     "duree": 4,
+     "regard": true,
+     "actions": [
+      {
+       "qui": "euphemie",
+       "dit": "Ici, Mme Léonie. Dimanche dernier. Elle m'a remerciée.",
+       "jeu_tts": "Fond reminiscence, murmured, serene."
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "duree": 3,
+     "actions": [
+      {
+       "qui": "euphemie",
+       "dit": "Monsieur Alcide ! C'est votre ange.",
+       "jeu_tts": "Bright, sweet singsong at the door."
+      }
+     ]
+    }
+   ],
+   "presents": {
+    "euphemie": {
+     "a": [
+      -4500,
+      180,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    },
+    "thermos": {
+     "main": "euphemie",
+     "os": "hand_r",
+     "decale": [
+      0,
+      0,
+      -10
+     ]
+    }
+   },
+   "echec": "a5_filature",
+   "reprise": [
+    -4900,
+    180,
+    20,
+    0
+   ],
+   "vu_texte": "Restez loin derrière elle. Recommencez.",
+   "echec_texte": "Vous l'avez perdue.",
+   "suite": "a5_alcide"
+  },
+  "a5_alcide": {
+   "type": "parler",
+   "objectif": "Entrez dans le salon de M. Alcide",
+   "qui": "alcide",
+   "dialogue": "alcide",
+   "auto": true,
+   "distance": 420,
+   "lumiere": 5,
+   "presents": {
+    "fauteuil": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90
+    },
+    "alcide": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 12
+    },
+    "lampe_mere": {
+     "a": [
+      -900,
+      -1320,
+      240
+     ]
+    },
+    "thermos": {
+     "main": "euphemie",
+     "os": "hand_r",
+     "decale": [
+      0,
+      0,
+      -10
+     ]
+    },
+    "euphemie": {
+     "a": [
+      -1040,
+      -1360,
+      115
+     ],
+     "cap": -20,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "suite": [
+    {
+     "si": [
+      "bienfaitrice.alcide_bu"
+     ],
+     "vers": "a5_mort"
+    },
+    {
+     "vers": "a5_reste"
+    }
+   ]
+  },
+  "a5_mort": {
+   "type": "cinema",
+   "nom": "a5_mort",
+   "cacher_joueur": true,
+   "joueur": [
+    -950,
+    -1240,
+    115
+   ],
+   "cap": -90,
+   "presents": {
+    "fauteuil": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90,
+     "images": "sobres"
+    },
+    "alcide_mort": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90,
+     "images": "dures"
+    },
+    "alcide": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 45,
+     "images": "sobres"
+    },
+    "euphemie": {
+     "a": [
+      -1040,
+      -1360,
+      115
+     ],
+     "cap": -20,
+     "anim": "idle_neutral_02"
+    },
+    "lampe_mere": {
+     "a": [
+      -900,
+      -1320,
+      240
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      "alcide_mort",
+      135,
+      35,
+      135
+     ],
+     "regarde": [
+      "alcide_mort",
+      8,
+      0,
+      112
+     ],
+     "champ": 30,
+     "vers": [
+      "alcide_mort",
+      82,
+      20,
+      126
+     ],
+     "champ_fin": 17,
+     "flou": 2.8,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/cloches_heure_0",
+       "a": "alcide_mort",
+       "volume": 0.5,
+       "portee": 2500
+      },
+      {
+       "t": 1.5,
+       "qui": "narrateur",
+       "dit": "Il a souri. Ses paupières se sont arrêtées à mi-course. La bouche s'est ouverte et ne s'est plus refermée.",
+       "duree": 8.0,
+       "jeu": "très grave, très lent",
+       "jeu_tts": "Very grave, very slow, numb, a pause after each sentence."
+      }
+     ],
+     "sobre": {
+      "de": [
+       -1160,
+       -1220,
+       250
+      ],
+      "vers": [
+       -1140,
+       -1240,
+       240
+      ],
+      "regarde": [
+       -950,
+       -1400,
+       115
+      ],
+      "champ": 44,
+      "champ_fin": 40,
+      "flou": 0,
+      "actions": [
+       {
+        "t": 0.5,
+        "son": "/Game/Sons/cloches_heure_0",
+        "a": [
+         -950,
+         -1400,
+         115
+        ],
+        "volume": 0.5,
+        "portee": 2500
+       },
+       {
+        "t": 1.5,
+        "qui": "narrateur",
+        "dit": "Il a souri. Ses paupières se sont arrêtées à mi-course. La bouche s'est ouverte et ne s'est plus refermée.",
+        "duree": 8.0,
+        "jeu": "très grave, très lent",
+        "jeu_tts": "Very grave, very slow, numb, a pause after each sentence."
+       }
+      ]
+     }
+    },
+    {
+     "duree": 8,
+     "de": [
+      "euphemie",
+      130,
+      50,
+      165
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      152
+     ],
+     "champ": 28,
+     "flou": 2.4,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "euphemie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "qui": "euphemie",
+       "dit": "Vous voyez comme il est bien. Fermez-lui les yeux, {nom}. Moi, je n'ai plus la main sûre.",
+       "duree": 6.5,
+       "jeu": "tendre",
+       "jeu_tts": "Tender, hushed, intimate, chilling."
+      }
+     ]
+    }
+   ],
+   "suite": "a5_voir"
+  },
+  "a5_voir": {
+   "type": "examiner",
+   "base": "a5_mort",
+   "objectif": "Fermez-lui les yeux",
+   "objets": [
+    {
+     "a": "alcide_mort",
+     "invite": "F  Approcher la main",
+     "distance": 260,
+     "image": "alcide_dur.png",
+     "images": "dures",
+     "titre": "M. Alcide",
+     "texte": "La peau est déjà cireuse. La bouche béante. Un œil ne s'est pas fermé, et il vous suit.",
+     "retenir": "bienfaitrice.vu"
+    },
+    {
+     "a": "alcide",
+     "invite": "F  Approcher la main",
+     "distance": 260,
+     "images": "sobres",
+     "titre": "M. Alcide",
+     "texte": "Il a l'air de dormir.",
+     "retenir": "bienfaitrice.vu"
+    }
+   ],
+   "suite": "a6_ouverture"
+  },
+  "a5_reste": {
+   "type": "cinema",
+   "nom": "a5_reste",
+   "cacher_joueur": true,
+   "joueur": [
+    -950,
+    -1240,
+    115
+   ],
+   "cap": -90,
+   "presents": {
+    "fauteuil": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90
+    },
+    "alcide": {
+     "a": [
+      -950,
+      -1400,
+      115
+     ],
+     "cap": 90,
+     "anim": "sit_chair_idle_neutral_01",
+     "penche": 12
+    },
+    "lampe_mere": {
+     "a": [
+      -900,
+      -1320,
+      240
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "alcide",
+      170,
+      -60,
+      150
+     ],
+     "regarde": [
+      "alcide",
+      0,
+      0,
+      108
+     ],
+     "champ": 34,
+     "vers": [
+      "alcide",
+      130,
+      -45,
+      140
+     ],
+     "flou": 2.2,
+     "lumiere": 3,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "alcide",
+       "dit": "Ne me laissez pas tout seul... S'il vous plaît. Il fait si froid.",
+       "duree": 6.0,
+       "jeu": "suppliant, faible",
+       "jeu_tts": "Weak, trembling plea, nearly crying.",
+       "si": [
+        "bienfaitrice.alcide_seul"
+       ]
+      },
+      {
+       "t": 1.0,
+       "qui": "alcide",
+       "dit": "C'était pour mon enterrement...",
+       "duree": 4.0,
+       "jeu": "comprend, anéanti",
+       "jeu_tts": "Crushed, tiny voice, on the verge of tears.",
+       "si": [
+        "bienfaitrice.alcide_vole"
+       ]
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -1360,
+      -200,
+      210
+     ],
+     "regarde": [
+      -1000,
+      -1300,
+      180
+     ],
+     "champ": 40,
+     "vers": [
+      -1360,
+      300,
+      260
+     ],
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Vous avez fermé la porte sur lui. Derrière vous, il a appelé longtemps.",
+       "duree": 5.5,
+       "jeu": "bas, coupable",
+       "jeu_tts": "Low, guilty, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "a6_ouverture"
+  },
+  "a6_ouverture": {
+   "type": "cinema",
+   "nom": "a6_ouverture",
+   "cacher_joueur": true,
+   "moment": "aube",
+   "joueur": [
+    1300,
+    -1220,
+    115
+   ],
+   "cap": -90,
+   "presents": {
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      -200,
+      700,
+      560
+     ],
+     "regarde": [
+      1300,
+      -1150,
+      260
+     ],
+     "champ": 52,
+     "vers": [
+      500,
+      400,
+      380
+     ],
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/cloches_angelus_0",
+       "a": "sapin",
+       "volume": 0.8,
+       "portee": 5000
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Le matin de Noël. Elle vous avait invité{e|} à déjeuner. Vous y êtes allé{e|}.",
+       "duree": 5.5,
+       "jeu": "lent, sans joie",
+       "jeu_tts": "Slow, joyless, quiet."
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "euphemie",
+      200,
+      -90,
+      165
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      148
+     ],
+     "champ": 32,
+     "vers": [
+      "euphemie",
+      150,
+      -60,
+      160
+     ],
+     "flou": 2.2,
+     "fondu": true,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 0.2,
+       "qui": "euphemie",
+       "regarde": "joueur"
+      },
+      {
+       "t": 1.0,
+       "qui": "euphemie",
+       "dit": "Joyeux Noël, {nom}. Asseyez-vous. Nous avons des choses à finir.",
+       "duree": 5.5,
+       "jeu": "radieuse",
+       "jeu_tts": "Radiant, warm hostess, a shade too calm."
+      }
+     ]
+    }
+   ],
+   "suite": "a6_face"
+  },
+  "a6_face": {
+   "type": "parler",
+   "base": "a6_ouverture",
+   "objectif": "Répondez-lui",
+   "qui": "euphemie",
+   "dialogue": "noel",
+   "auto": true,
+   "distance": 700,
+   "lumiere": 6,
+   "suite": [
+    {
+     "si": [
+      "bienfaitrice.pacte"
+     ],
+     "vers": "fin_argent"
+    },
+    {
+     "si": [
+      "bienfaitrice.police"
+     ],
+     "vers": "fin_preuve"
+    },
+    {
+     "si": [
+      "bienfaitrice.livrer"
+     ],
+     "vers": "fin_sidonie"
+    },
+    {
+     "si": [
+      "bienfaitrice.tournee"
+     ],
+     "vers": "fin_tournee"
+    },
+    {
+     "vers": "fin_sommeil"
+    }
+   ]
+  },
+  "fin_argent": {
+   "type": "cinema",
+   "nom": "fin_argent",
+   "cacher_joueur": true,
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "euphemie",
+      170,
+      80,
+      165
+     ],
+     "vers": [
+      "euphemie",
+      130,
+      60,
+      160
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.4,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Voilà qui est raisonnable. Vous remercierez Sidonie pour sa mère. Je passe jeudi.",
+       "duree": 6.0,
+       "jeu": "tendre",
+       "qui": "euphemie",
+       "jeu_tts": "Tender and soft, quietly chilling."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      1100,
+      -100,
+      520
+     ],
+     "vers": [
+      1500,
+      500,
+      850
+     ],
+     "regarde": [
+      1100,
+      -1200,
+      300
+     ],
+     "champ": 48,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Vous avez compté l'enveloppe sous le réverbère. Puis vous avez pris l'autre trottoir, pour ne pas passer devant chez les Toussaint.",
+       "duree": 7.0,
+       "jeu": "très bas",
+       "qui": "narrateur",
+       "jeu_tts": "Very low, ashamed, slow."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_argent"
+  },
+  "fin_preuve": {
+   "type": "cinema",
+   "nom": "fin_preuve",
+   "cacher_joueur": true,
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      1300,
+      -700,
+      200
+     ],
+     "vers": [
+      1300,
+      -900,
+      195
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "son": "/Game/Sons/cloches_heure_0",
+       "a": "euphemie",
+       "volume": 1.0,
+       "portee": 3000
+      },
+      {
+       "t": 1.5,
+       "dit": "On l'a arrêtée le vingt-six. La moitié du quartier a signé pour la faire libérer. Vous avez changé de boulangerie.",
+       "duree": 8.0,
+       "jeu": "ironie amère",
+       "qui": "narrateur",
+       "jeu_tts": "Bitter and weary, slow, dry on the last sentence."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      -1300,
+      800,
+      320
+     ],
+     "vers": [
+      -1250,
+      500,
+      270
+     ],
+     "regarde": [
+      -1000,
+      -1300,
+      200
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Au premier gel, on a trouvé le vieux monsieur Alcide mort dans son fauteuil. Il n'avait plus qu'elle. Personne n'était monté.",
+       "duree": 8.0,
+       "jeu": "grave, très lent",
+       "jeu_tts": "Grave, very slow, quiet guilt. A silence before the last sentence.",
+       "sauf": [
+        "bienfaitrice.alcide_bu"
+       ]
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "La soupe du dimanche a fermé le soir même. En janvier, on a compté trois vieux morts de froid.",
+       "duree": 7.0,
+       "jeu": "plat, accablé",
+       "jeu_tts": "Flat and heavy, slow.",
+       "si": [
+        "bienfaitrice.alcide_bu"
+       ]
+      }
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      3600,
+      600,
+      220
+     ],
+     "regarde": [
+      3100,
+      -740,
+      150
+     ],
+     "champ": 38,
+     "vers": [
+      3400,
+      500,
+      200
+     ],
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Sidonie a hérité de son oncle. Elle porte des gants neufs et passe voir sa mère, le jeudi.",
+       "duree": 6.5,
+       "jeu": "amer, très bas",
+       "jeu_tts": "Bitter, very low, a silence before the last words."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_preuve"
+  },
+  "fin_sidonie": {
+   "type": "cinema",
+   "nom": "fin_sidonie",
+   "cacher_joueur": true,
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "euphemie",
+      150,
+      55,
+      165
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      152
+     ],
+     "champ": 28,
+     "vers": [
+      "euphemie",
+      110,
+      40,
+      160
+     ],
+     "flou": 2.6,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "euphemie",
+       "dit": "Merci. Elle a l'air si fatiguée, la pauvre. Je passerai jeudi.",
+       "duree": 5.5,
+       "jeu": "ravie, maternelle",
+       "jeu_tts": "Delighted, motherly, soft and slow."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      3600,
+      600,
+      220
+     ],
+     "regarde": [
+      3100,
+      -740,
+      150
+     ],
+     "champ": 40,
+     "vers": [
+      3300,
+      400,
+      190
+     ],
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/cloches_heure_0",
+       "a": [
+        3100,
+        -740,
+        200
+       ],
+       "volume": 0.7,
+       "portee": 4000
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Sidonie s'est endormie le jeudi suivant. À l'enterrement, sa mère vous a remercié{e|} d'être venu{e|}.",
+       "duree": 6.5,
+       "jeu": "blanc",
+       "jeu_tts": "Flat, numb, very quiet."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_sidonie"
+  },
+  "fin_tournee": {
+   "type": "cinema",
+   "nom": "fin_tournee",
+   "cacher_joueur": true,
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "euphemie",
+      170,
+      -70,
+      165
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      150
+     ],
+     "champ": 30,
+     "vers": [
+      "euphemie",
+      130,
+      -50,
+      160
+     ],
+     "flou": 2.4,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "euphemie",
+       "dit": "Vous avez la main douce. Ils le disent tous.",
+       "duree": 4.5,
+       "jeu": "fière",
+       "jeu_tts": "Proud and tender, hushed."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      -4500,
+      600,
+      340
+     ],
+     "regarde": [
+      -2500,
+      180,
+      120
+     ],
+     "champ": 46,
+     "vers": [
+      -3000,
+      700,
+      420
+     ],
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Depuis Noël, c'est vous qui portez le thermos. Vous dites que c'est pour qu'ils aient chaud. Certains soirs, vous le croyez.",
+       "duree": 8.0,
+       "jeu": "très bas, lucide",
+       "jeu_tts": "Very low, slow, lucid and ashamed."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_tournee"
+  },
+  "fin_sommeil": {
+   "type": "cinema",
+   "nom": "fin_sommeil",
+   "cacher_joueur": true,
+   "presents": {
+    "euphemie": {
+     "a": [
+      1300,
+      -1420,
+      115
+     ],
+     "cap": 90,
+     "anim": "idle_neutral_02"
+    },
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    },
+    "verres": {
+     "a": [
+      1300,
+      -1340,
+      115
+     ],
+     "cap": 0
+    }
+   },
+   "plans": [
+    {
+     "duree": 7,
+     "de": [
+      "euphemie",
+      150,
+      -40,
+      150
+     ],
+     "vers": [
+      "euphemie",
+      90,
+      -25,
+      130
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      155
+     ],
+     "champ": 34,
+     "flou": 2.8,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "dit": "Là... Fermez les yeux. Vous avez l'air si fatigué{e|}.",
+       "duree": 4.5,
+       "jeu": "berceuse",
+       "qui": "euphemie",
+       "jeu_tts": "Lullaby voice, very soft and slow, close to the ear."
+      }
+     ]
+    },
+    {
+     "duree": 4,
+     "de": [
+      1300,
+      -1220,
+      260
+     ],
+     "regarde": [
+      "euphemie",
+      0,
+      0,
+      190
+     ],
+     "champ": 60,
+     "noir": true,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 0.5,
+       "son": "/Game/Sons/cloches_heure_0",
+       "a": "euphemie",
+       "volume": 0.8,
+       "portee": 3000
+      }
+     ]
+    }
+   ],
+   "suite": "reveil"
+  },
+  "reveil": {
+   "type": "cinema",
+   "nom": "reveil",
+   "cacher_joueur": true,
+   "moment": "aube",
+   "presents": {
+    "sapin": {
+     "a": [
+      1920,
+      -1300,
+      115
+     ]
+    }
+   },
+   "plans": [
+    {
+     "duree": 11,
+     "de": [
+      1700,
+      300,
+      200
+     ],
+     "vers": [
+      1850,
+      450,
+      420
+     ],
+     "regarde": [
+      1300,
+      -1100,
+      180
+     ],
+     "champ": 46,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 2.0,
+       "dit": "Vous vous êtes réveillé{e|} à l'aube sur un banc, sans vos preuves, avec sa couverture sur les genoux. Jeudi, Mme Toussaint n'a pas ouvert ses volets.",
+       "duree": 8.5,
+       "jeu": "grave",
+       "qui": "narrateur",
+       "jeu_tts": "Grave and very slow, numb, a long silence before the last sentence."
+      }
+     ]
+    }
+   ],
+   "suite": "fini_sommeil"
+  },
+  "fini_preuve": {
+   "type": "fin",
+   "titre": "La part de bûche",
+   "texte": "Euphémie attend son procès et reçoit des fleurs. La soupe a fermé. Sidonie a touché l'héritage.",
+   "fin": "preuve"
+  },
+  "fini_argent": {
+   "type": "fin",
+   "titre": "L'enveloppe",
+   "texte": "Deux mille dollars. Le quartier dit toujours qu'Euphémie Landry est une sainte, et vous ne le contredisez pas.",
+   "fin": "argent"
+  },
+  "fini_sidonie": {
+   "type": "fin",
+   "titre": "Le jeudi de Sidonie",
+   "fin": "sidonie",
+   "texte": "Vous avez livré une coupable à une autre. Le quartier a porté des fleurs blanches."
+  },
+  "fini_tournee": {
+   "type": "fin",
+   "titre": "La main douce",
+   "fin": "tournee",
+   "texte": "Vous avez maintenant un trousseau de clés et une liste. Il y a des noms que vous connaissez."
+  },
+  "fini_sommeil": {
+   "type": "fin",
+   "titre": "La tisane",
+   "texte": "Elle vous salue dans la rue. Elle vous demande si vous dormez bien.",
+   "fin": "sommeil"
+  }
+ },
+ "dialogues": {
+  "sidonie": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "sidonie",
+       "texte": "Mon oncle est mort cet été sans un dollar. Il en avait soixante mille au printemps.",
+       "emotion": "triste",
+       "jeu": "colère et deuil",
+       "jeu_tts": "Grief and anger held tight, low and fast.",
+       "id": "sidonie_a_1"
+      },
+      {
+       "qui": "sidonie",
+       "texte": "Depuis novembre, elle passe chez ma mère. Avec de la tisane.",
+       "emotion": "trouble",
+       "jeu": "la peur sous la colère",
+       "jeu_tts": "Fear breaking through the anger, voice unsteady.",
+       "id": "sidonie_a_2"
+      },
+      {
+       "qui": "sidonie",
+       "texte": "Elle garde tout dans son bureau, à l'étage. Ce soir il y a bal masqué : personne ne compte les visages.",
+       "emotion": "presse",
+       "jeu": "vite, bas",
+       "jeu_tts": "Fast and low, conspiratorial, determined.",
+       "id": "sidonie_a_3"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "La police n'a rien fait ?",
+       "vers": "police"
+      },
+      {
+       "texte": "Je monte.",
+       "vers": "oui"
+      }
+     ]
+    },
+    "police": {
+     "lignes": [
+      {
+       "qui": "sidonie",
+       "texte": "Le capitaine a dansé avec elle tout à l'heure. Allez voir.",
+       "emotion": "agace",
+       "jeu": "amère",
+       "geste": "hoche_la_tete",
+       "jeu_tts": "Bitter, sharp, contemptuous.",
+       "id": "sidonie_police_1"
+      }
+     ],
+     "vers": "oui"
+    },
+    "oui": {
+     "lignes": [
+      {
+       "qui": "sidonie",
+       "texte": "Faites attention au majordome. Et si elle vous offre quelque chose à boire... ne buvez pas.",
+       "emotion": "trouble",
+       "jeu": "la peur perce",
+       "jeu_tts": "Fear showing through, hesitant before the last words.",
+       "id": "sidonie_oui_1"
+      }
+     ]
+    }
+   }
+  },
+  "face": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "euphemie",
+       "texte": "Ils avaient mal, ils avaient peur, ils étaient seuls. Je leur ai donné des nuits. Une dernière, très longue.",
+       "emotion": "chaleureux",
+       "jeu": "sincère, sans remords",
+       "jeu_tts": "Deeply sincere, tender, not a trace of remorse, slow.",
+       "id": "face_a_1"
+      },
+      {
+       "qui": "euphemie",
+       "texte": "Le vieux monsieur Alcide ne mange que si c'est moi qui tiens la cuillère. Enlevez-moi à lui, et demandez-vous qui montera demain.",
+       "emotion": "emu",
+       "jeu": "sincère, et c'est vrai",
+       "jeu_tts": "Moved, voice trembling slightly, truly caring, then pointed and quiet.",
+       "id": "face_a_2"
+      },
+      {
+       "qui": "euphemie",
+       "texte": "Tenez. C'est Noël. Trinquons, et ensuite vous choisirez ce que vous avez vu.",
+       "emotion": "chaleureux",
+       "jeu": "elle tend un verre",
+       "geste": "sourit",
+       "jeu_tts": "Offering a glass, silky, festive and gentle.",
+       "id": "face_a_3"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Boire avec elle.",
+       "vers": "boire"
+      },
+      {
+       "texte": "Dire que c'est Sidonie qui vous envoie, et vider le verre en douce.",
+       "vers": "feindre"
+      },
+      {
+       "texte": "Combien, pour n'avoir rien vu ?",
+       "vers": "argent"
+      }
+     ],
+     "temps": 12,
+     "sinon": "muet"
+    },
+    "boire": {
+     "lignes": [
+      {
+       "qui": "euphemie",
+       "texte": "À votre santé.",
+       "emotion": "chaleureux",
+       "jeu": "ravie",
+       "jeu_tts": "Delighted, soft, intimate toast.",
+       "id": "face_boire_1"
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.boire"
+     ]
+    },
+    "feindre": {
+     "lignes": [
+      {
+       "id": "face_feindre_n1",
+       "qui": "euphemie",
+       "texte": "Sidonie... Merci de me l'avoir dit.",
+       "emotion": "neutre",
+       "jeu": "le sourire se fige",
+       "jeu_tts": "Very quiet, the smile freezing, slow and dangerous."
+      },
+      {
+       "qui": "euphemie",
+       "texte": "Asseyez-vous un moment. Je redescends voir mes invités.",
+       "emotion": "chaleureux",
+       "jeu": "maternelle",
+       "jeu_tts": "Motherly, gentle, as to a patient.",
+       "id": "face_feindre_1"
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.feindre"
+     ]
+    },
+    "argent": {
+     "lignes": [
+      {
+       "qui": "euphemie",
+       "texte": "Deux mille. J'ai toujours une enveloppe prête : on n'imagine pas combien de gens sont raisonnables.",
+       "emotion": "amuse",
+       "jeu": "ravie",
+       "geste": "sourit",
+       "jeu_tts": "Delighted, light, cheerfully cynical.",
+       "id": "face_argent_1"
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.argent"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "id": "face_muet_n1",
+       "qui": "euphemie",
+       "texte": "Vous ne dites rien. Alors c'est oui. Tenez : ça aide à ne rien dire.",
+       "emotion": "chaleureux",
+       "jeu": "tendre",
+       "jeu_tts": "Sweet, patient, coaxing, soft."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.muet"
+     ]
+    }
+   }
+  },
+  "tisane": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "id": "tisane_a_n1",
+       "qui": "sidonie",
+       "texte": "Vous lisez vite. Moi aussi, j'ai lu : la vieille allait tout lui dire.",
+       "emotion": "agace",
+       "jeu": "à voix basse, sèche",
+       "jeu_tts": "Low, dry, hard, without any tears."
+      },
+      {
+       "id": "tisane_a_n2",
+       "qui": "sidonie",
+       "texte": "La maison vaut deux cent mille. Tenez-lui la tasse, et il y en a la moitié pour vous.",
+       "emotion": "presse",
+       "jeu": "marchande, fiévreuse",
+       "jeu_tts": "Feverish bargaining, whispering fast.",
+       "sauf": [
+        "bienfaitrice.bu_mere"
+       ]
+      },
+      {
+       "id": "tisane_a_n3",
+       "qui": "sidonie",
+       "texte": "Elle a bu. La maison vaut deux cent mille. Aidez-moi à la coucher, et la moitié est à vous.",
+       "emotion": "presse",
+       "jeu": "marchande, fiévreuse",
+       "jeu_tts": "Feverish bargaining, whispering fast.",
+       "si": [
+        "bienfaitrice.bu_mere"
+       ]
+      }
+     ],
+     "choix": [
+      {
+       "texte": "La moitié. Et je ne suis jamais venu{e|}.",
+       "vers": "moitie"
+      },
+      {
+       "texte": "Servez-vous une tasse, et buvez.",
+       "vers": "force"
+      },
+      {
+       "texte": "Secouer sa mère, qu'elle voie sa fille.",
+       "vers": "reveil"
+      }
+     ],
+     "temps": 10,
+     "sinon": "rien"
+    },
+    "moitie": {
+     "lignes": [
+      {
+       "id": "tisane_moitie_n1",
+       "qui": "sidonie",
+       "texte": "Voilà. Vous étiez venu{e|} pour une enveloppe, vous aussi.",
+       "emotion": "amuse",
+       "jeu": "méprisante",
+       "jeu_tts": "Contemptuous little laugh, low."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.moitie"
+     ]
+    },
+    "force": {
+     "lignes": [
+      {
+       "id": "tisane_force_n1",
+       "qui": "sidonie",
+       "texte": "Vous êtes {folle|fou}... Une gorgée. Je dirai que vous m'avez forcée.",
+       "emotion": "trouble",
+       "jeu": "terrifiée",
+       "jeu_tts": "Terrified, choking, gagging voice."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.force"
+     ]
+    },
+    "reveil": {
+     "lignes": [
+      {
+       "id": "tisane_reveil_n1",
+       "qui": "toussaint",
+       "texte": "Sidonie ? Pourquoi tu pleures, ma fille ? Tu m'as fait ma tisane ?",
+       "emotion": "emu",
+       "jeu": "ensommeillée, confiante",
+       "jeu_tts": "Drowsy, slurred, trusting and loving, very slow."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.reveil"
+     ]
+    },
+    "rien": {
+     "lignes": [
+      {
+       "id": "tisane_rien_n1",
+       "qui": "sidonie",
+       "texte": "Vous regardez ? Comme tout le quartier. Tiens, maman. Bois.",
+       "emotion": "neutre",
+       "jeu": "froide",
+       "jeu_tts": "Cold and soft, sing-song at the end."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.spectateur"
+     ]
+    }
+   }
+  },
+  "tombes": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "id": "tombes_a_n1",
+       "qui": "euphemie",
+       "texte": "Avec leurs comptes, soixante personnes mangent chaud tous les jours. Vous en avez vu, des mendiants, ici ?",
+       "emotion": "chaleureux",
+       "jeu": "sincère",
+       "jeu_tts": "Sincere and proud, gentle, persuasive."
+      },
+      {
+       "id": "tombes_a_n2",
+       "qui": "euphemie",
+       "texte": "Vous avez voulu voir. Venez voir ma tournée.",
+       "emotion": "neutre",
+       "jeu": "invitation",
+       "jeu_tts": "Soft invitation, quietly commanding."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Qu'est-ce qui vous donne le droit ?",
+       "vers": "droit"
+      },
+      {
+       "texte": "Je vous suis.",
+       "vers": "suit"
+      }
+     ],
+     "temps": 10,
+     "sinon": "suit"
+    },
+    "droit": {
+     "lignes": [
+      {
+       "id": "tombes_droit_n1",
+       "qui": "euphemie",
+       "texte": "Personne. Il n'y avait personne. C'est pour ça que j'y suis allée.",
+       "emotion": "triste",
+       "jeu": "la seule fêlure",
+       "jeu_tts": "Quiet, a crack of real grief, slow."
+      }
+     ],
+     "vers": "suit"
+    },
+    "suit": {
+     "lignes": [
+      {
+       "id": "tombes_suit_n1",
+       "qui": "euphemie",
+       "texte": "Marchez doucement. Les vieux ont le sommeil léger.",
+       "emotion": "chaleureux",
+       "jeu": "chuchoté",
+       "jeu_tts": "Whispered, motherly."
+      }
+     ]
+    }
+   }
+  },
+  "alcide": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "id": "alcide_a_n1",
+       "qui": "alcide",
+       "texte": "Madame Euphémie ? Je ne veux plus être une charge. Vous l'avez dit, que j'en étais une.",
+       "emotion": "triste",
+       "jeu": "humble, effrayé",
+       "jeu_tts": "Humble, ashamed, frightened, very slow."
+      },
+      {
+       "id": "alcide_a_n2",
+       "qui": "euphemie",
+       "texte": "Je ne l'ai dit qu'une fois. Tenez-lui la tasse, {nom}. Il vous le demande.",
+       "emotion": "chaleureux",
+       "jeu": "douce",
+       "jeu_tts": "Gentle, coaxing, implacable."
+      },
+      {
+       "id": "alcide_a_n3",
+       "qui": "alcide",
+       "texte": "Vous voulez bien ? J'ai les mains qui tremblent.",
+       "emotion": "emu",
+       "jeu": "implorant",
+       "jeu_tts": "Pleading, trembling, barely audible."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Lui tenir la tasse.",
+       "vers": "tasse"
+      },
+      {
+       "texte": "Refuser, et le laisser seul dans le noir.",
+       "vers": "seul"
+      },
+      {
+       "texte": "Prendre l'argent sur la cheminée, et partir.",
+       "vers": "vole"
+      }
+     ],
+     "temps": 15,
+     "sinon": "rien"
+    },
+    "tasse": {
+     "lignes": [
+      {
+       "id": "alcide_tasse_n1",
+       "qui": "alcide",
+       "texte": "Merci. C'est sucré... Vous êtes gentil{le|}.",
+       "emotion": "emu",
+       "jeu": "reconnaissant",
+       "jeu_tts": "Grateful, drowsy, fading away."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.alcide_bu"
+     ]
+    },
+    "seul": {
+     "lignes": [
+      {
+       "id": "alcide_seul_n1",
+       "qui": "euphemie",
+       "texte": "Alors vous le laissez avec sa peur. C'est plus propre, pour vous.",
+       "emotion": "triste",
+       "jeu": "déçue",
+       "jeu_tts": "Disappointed, soft, cutting."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.alcide_seul"
+     ]
+    },
+    "vole": {
+     "lignes": [
+      {
+       "id": "alcide_vole_n1",
+       "qui": "euphemie",
+       "texte": "Prenez, prenez. Il n'en aura bientôt plus besoin.",
+       "emotion": "amuse",
+       "jeu": "amusée",
+       "jeu_tts": "Amused, indulgent, quiet."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.alcide_vole"
+     ]
+    },
+    "rien": {
+     "lignes": [
+      {
+       "id": "alcide_rien_n1",
+       "qui": "euphemie",
+       "texte": "Vous ne bougez pas. Je la tiendrai, alors. Regardez bien.",
+       "emotion": "neutre",
+       "jeu": "calme",
+       "jeu_tts": "Calm, matter-of-fact, soft."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.alcide_bu"
+     ]
+    }
+   }
+  },
+  "noel": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "id": "noel_a_n1",
+       "qui": "euphemie",
+       "texte": "Vous avez tout vu. Sidonie, Alcide, moi. Il n'y a personne d'innocent dans cette histoire.",
+       "emotion": "neutre",
+       "jeu": "posée",
+       "jeu_tts": "Calm, clear, slow."
+      },
+      {
+       "id": "noel_a_n2",
+       "qui": "euphemie",
+       "texte": "Vous avez pris la moitié d'une maison pour regarder une fille endormir sa mère.",
+       "emotion": "amuse",
+       "jeu": "sans méchanceté",
+       "jeu_tts": "Light, almost kind, devastating.",
+       "si": [
+        "bienfaitrice.moitie"
+       ]
+      },
+      {
+       "id": "noel_a_n3",
+       "qui": "euphemie",
+       "texte": "Vous avez tenu la tasse. Elle n'a presque pas tremblé.",
+       "emotion": "chaleureux",
+       "jeu": "complice",
+       "jeu_tts": "Intimate, proud, hushed.",
+       "si": [
+        "bienfaitrice.alcide_bu"
+       ]
+      },
+      {
+       "id": "noel_a_n4",
+       "qui": "euphemie",
+       "texte": "Alcide a appelé toute la nuit. Les voisins ont fermé leurs volets. Vous aussi.",
+       "emotion": "triste",
+       "jeu": "doux reproche",
+       "jeu_tts": "Soft reproach, slow.",
+       "si": [
+        "bienfaitrice.alcide_seul"
+       ]
+      },
+      {
+       "id": "noel_a_n5",
+       "qui": "euphemie",
+       "texte": "Vous avez volé un mourant. Et c'est moi qu'on appellera un monstre.",
+       "emotion": "amuse",
+       "jeu": "ironique",
+       "jeu_tts": "Gentle irony, quiet.",
+       "si": [
+        "bienfaitrice.alcide_vole"
+       ]
+      },
+      {
+       "id": "noel_a_n6",
+       "qui": "euphemie",
+       "texte": "Alors, qu'allez-vous faire de nous ?",
+       "emotion": "chaleureux",
+       "jeu": "elle attend",
+       "jeu_tts": "Soft, patient question."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Me taire. Contre une enveloppe chaque mois.",
+       "vers": "pacte"
+      },
+      {
+       "texte": "Appeler la police. Tant pis pour ceux qui mangent.",
+       "vers": "police"
+      },
+      {
+       "texte": "Vous livrer Sidonie, et qu'on me laisse tranquille.",
+       "vers": "livrer"
+      },
+      {
+       "texte": "Faire la tournée avec vous.",
+       "vers": "tournee"
+      }
+     ],
+     "temps": 15,
+     "sinon": "muet"
+    },
+    "pacte": {
+     "lignes": [
+      {
+       "id": "noel_pacte_n1",
+       "qui": "euphemie",
+       "texte": "Raisonnable. J'ai toujours une enveloppe prête.",
+       "emotion": "amuse",
+       "jeu": "satisfaite",
+       "jeu_tts": "Satisfied, velvety."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.pacte"
+     ]
+    },
+    "police": {
+     "lignes": [
+      {
+       "id": "noel_police_n1",
+       "qui": "euphemie",
+       "texte": "Appelez. Et dites à soixante personnes que c'est vous.",
+       "emotion": "triste",
+       "jeu": "digne",
+       "jeu_tts": "Dignified, sorrowful, cold."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.police"
+     ]
+    },
+    "livrer": {
+     "lignes": [
+      {
+       "id": "noel_livrer_n1",
+       "qui": "euphemie",
+       "texte": "Vous me l'offrez ? Quel beau cadeau.",
+       "emotion": "chaleureux",
+       "jeu": "ravie",
+       "jeu_tts": "Delighted, hushed."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.livrer"
+     ]
+    },
+    "tournee": {
+     "lignes": [
+      {
+       "id": "noel_tournee_n1",
+       "qui": "euphemie",
+       "texte": "Je savais que vous étiez des nôtres.",
+       "emotion": "emu",
+       "jeu": "émue",
+       "jeu_tts": "Moved, tender, near tears."
+      }
+     ],
+     "retenir": [
+      "bienfaitrice.tournee"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "id": "noel_muet_n1",
+       "qui": "euphemie",
+       "texte": "Vous êtes épuisé{e|}. Buvez un peu. Vous déciderez en dormant.",
+       "emotion": "chaleureux",
+       "jeu": "maternelle",
+       "jeu_tts": "Motherly, soft, inevitable."
+      }
+     ]
+    }
+   }
+  }
+ },
+ "actes": [
+  {
+   "n": 1,
+   "debut": "ouverture",
+   "titre": "Le bal",
+   "sous_titre": "Veille de Noël"
+  },
+  {
+   "n": 2,
+   "debut": "a2_ouverture",
+   "titre": "Le carnet",
+   "sous_titre": "Avant minuit"
+  },
+  {
+   "n": 3,
+   "debut": "a3_ouverture",
+   "titre": "La tisane",
+   "sous_titre": "Jeudi, depuis dix minutes"
+  },
+  {
+   "n": 4,
+   "debut": "a4_ouverture",
+   "titre": "La course",
+   "sous_titre": "Vers Sainte-Roseline"
+  },
+  {
+   "n": 5,
+   "debut": "a5_ouverture",
+   "titre": "La tournée",
+   "sous_titre": "Quatre heures du matin"
+  },
+  {
+   "n": 6,
+   "debut": "a6_ouverture",
+   "titre": "Noël",
+   "sous_titre": "On se met à table"
+  }
+ ]
+}

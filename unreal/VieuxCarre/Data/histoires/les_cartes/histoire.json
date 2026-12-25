@@ -575,12 +575,12 @@
      "duree": 9,
      "de": [
       2400,
-      20000,
-      800
+      21650,
+      700
      ],
      "vers": [
-      1600,
-      21200,
+      1500,
+      21900,
       330
      ],
      "regarde": [
@@ -623,21 +623,21 @@
      "duree": 7,
      "de": [
       "philomene",
-      230,
-      -130,
-      165
+      300,
+      -150,
+      172
      ],
      "vers": [
       "philomene",
-      180,
-      -100,
-      155
+      255,
+      -125,
+      166
      ],
      "regarde": [
       "philomene",
       0,
       0,
-      122
+      138
      ],
      "champ": 34,
      "fondu": true,
@@ -955,6 +955,16 @@
   },
   "marguerite": {
    "base": "pralines",
+   "presents": {
+    "teeboy": {
+     "a": [
+      -900,
+      21950,
+      20
+     ],
+     "vers": "marguerite"
+    }
+   },
    "type": "parler",
    "objectif": "Faites parler Mlle Marguerite",
    "qui": "marguerite",
@@ -1199,6 +1209,18 @@
     }
    },
    "suite": [
+    {
+     "si": [
+      "les_cartes.muet"
+     ],
+     "vers": "fin_muet"
+    },
+    {
+     "si": [
+      "les_cartes.mari"
+     ],
+     "vers": "fin_mari"
+    },
     {
      "si": [
       "les_cartes.verite"
@@ -1640,6 +1662,365 @@
    "titre": "Le car de neuf heures",
    "texte": "Marguerite et Tee-Boy sont à Mobile. Octave a été repêché à l'aube. Les cartes ne disent pas comment.",
    "fin": "ruse"
+  },
+  "fin_mari": {
+   "type": "cinema",
+   "nom": "fin_mari",
+   "cacher_joueur": true,
+   "suite": "fini_mari",
+   "moment": "soir",
+   "presents": {
+    "table": {
+     "a": [
+      600,
+      22430,
+      20
+     ],
+     "cap": -90
+    },
+    "philomene": {
+     "a": [
+      600,
+      22515,
+      20
+     ],
+     "cap": -90,
+     "anim": "discussion"
+    },
+    "etal": {
+     "a": [
+      -2100,
+      22490,
+      20
+     ],
+     "cap": -90
+    },
+    "marguerite": {
+     "a": [
+      -2100,
+      22415,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "teeboy": {
+     "a": [
+      -1950,
+      22330,
+      20
+     ],
+     "vers": "marguerite",
+     "anim": "idle_neutral_01"
+    },
+    "minuit": {
+     "a": [
+      -2190,
+      22300,
+      20
+     ],
+     "cap": -90,
+     "anim": "assis"
+    },
+    "bouquet": {
+     "main": "teeboy"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      340,
+      200,
+      165
+     ],
+     "vers": [
+      "marguerite",
+      260,
+      150,
+      158
+     ],
+     "regarde": [
+      "marguerite",
+      40,
+      10,
+      120
+     ],
+     "champ": 36,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "teeboy",
+       "tourne": "marguerite"
+      },
+      {
+       "t": 0.8,
+       "qui": "marguerite",
+       "dit": "Tee-Boy ? Non. Va-t'en. Il est presque sept heures.",
+       "duree": 4.2,
+       "jeu": "peur",
+       "jeu_tts": "Frightened whisper, urgent."
+      },
+      {
+       "t": 4.8,
+       "qui": "teeboy",
+       "va": [
+        [
+         -2600,
+         22300,
+         20
+        ]
+       ],
+       "vitesse": 110
+      }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      -1400,
+      21400,
+      300
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      90
+     ],
+     "champ": 42,
+     "noir": true,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "son": "/Game/Sons/porte_bois_0"
+      },
+      {
+       "t": 1.2,
+       "qui": "teeboy",
+       "dit": "Pardon, monsieur. Pardon. Pardon.",
+       "duree": 4.0,
+       "jeu": "calme effrayant",
+       "jeu_tts": "Terrifyingly calm, apologising while doing something awful, breathing hard."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "marguerite",
+      170,
+      -90,
+      160
+     ],
+     "vers": [
+      "marguerite",
+      150,
+      -75,
+      156
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      140
+     ],
+     "champ": 32,
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 5,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Un homme est tombé, comme l'avaient dit les cartes. Philomène a doublé ses tarifs.",
+       "duree": 6.0,
+       "jeu": "humour noir",
+       "jeu_tts": "Dry black humour, slow."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_mari": {
+   "type": "fin",
+   "titre": "La carte avait raison",
+   "texte": "Le mari ne se relèvera pas. Tee-Boy demande pardon à un juge. Vous l'avez envoyé là.",
+   "fin": "mari"
+  },
+  "fin_muet": {
+   "type": "cinema",
+   "nom": "fin_muet",
+   "cacher_joueur": true,
+   "suite": "fini_silence",
+   "moment": "soir",
+   "presents": {
+    "table": {
+     "a": [
+      600,
+      22430,
+      20
+     ],
+     "cap": -90
+    },
+    "philomene": {
+     "a": [
+      600,
+      22515,
+      20
+     ],
+     "cap": -90,
+     "anim": "discussion"
+    },
+    "etal": {
+     "a": [
+      -2100,
+      22490,
+      20
+     ],
+     "cap": -90
+    },
+    "marguerite": {
+     "a": [
+      -2100,
+      22415,
+      20
+     ],
+     "cap": -90,
+     "anim": "idle_neutral_02"
+    },
+    "teeboy": {
+     "a": [
+      -2600,
+      22300,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01"
+    },
+    "minuit": {
+     "a": [
+      -2190,
+      22300,
+      20
+     ],
+     "cap": -90,
+     "anim": "assis"
+    },
+    "bouquet": {
+     "main": "teeboy"
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "marguerite",
+      260,
+      150,
+      158
+     ],
+     "vers": [
+      "marguerite",
+      200,
+      110,
+      154
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      135
+     ],
+     "champ": 32,
+     "flou": 2.0,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Personne n'a apporté de fleurs. À sept heures, le mari est rentré.",
+       "duree": 5.5,
+       "jeu": "glacé, lent",
+       "jeu_tts": "Cold and slow."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      -1400,
+      21400,
+      300
+     ],
+     "regarde": [
+      "marguerite",
+      0,
+      0,
+      90
+     ],
+     "champ": 42,
+     "noir": true,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "son": "/Game/Sons/porte_bois_0"
+      },
+      {
+       "t": 1.0,
+       "qui": "marguerite",
+       "dit": "Non, attends... attends, je t'en prie...",
+       "duree": 4.0,
+       "jeu": "peur, derrière une porte",
+       "jeu_tts": "Pleading, terrified, muffled behind a door."
+      }
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "philomene",
+      230,
+      -120,
+      165
+     ],
+     "vers": [
+      "philomene",
+      180,
+      -90,
+      158
+     ],
+     "regarde": [
+      "philomene",
+      0,
+      0,
+      135
+     ],
+     "champ": 32,
+     "fondu": true,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "philomene",
+       "dit": "Elle s'est cognée à une porte. C'est ce qu'il a dit au docteur. Elle n'a pas démenti : elle ne peut pas encore parler.",
+       "duree": 7.0,
+       "jeu": "sans rire, pour une fois",
+       "jeu_tts": "Grave for once, low, no comedy."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_silence": {
+   "type": "fin",
+   "titre": "La porte",
+   "texte": "Vous n'avez rien dit. La porte, si.",
+   "fin": "silence"
   }
  },
  "dialogues": {
@@ -1823,8 +2204,14 @@
       {
        "texte": "La Mort, dans les cartes, c'est un départ. Emmenez-la à Mobile.",
        "vers": "ruse"
+      },
+      {
+       "texte": "C'est pour ce soir, oui. Mais pour le mari, à sept heures.",
+       "vers": "mari"
       }
-     ]
+     ],
+     "temps": 11,
+     "sinon": "muet"
     },
     "verite": {
      "lignes": [
@@ -1853,6 +2240,34 @@
      ],
      "retenir": [
       "les_cartes.ruse"
+     ]
+    },
+    "mari": {
+     "lignes": [
+      {
+       "qui": "teeboy",
+       "texte": "Le mari... La carte disait qu'un homme tomberait. Elle disait pas lequel, hein.",
+       "emotion": "mefiant",
+       "jeu": "l'idée fait son chemin",
+       "jeu_tts": "Slow dawning, dangerous calm, low voice."
+      }
+     ],
+     "retenir": [
+      "les_cartes.mari"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "qui": "teeboy",
+       "texte": "Vous savez pas non plus. Alors je vais rester ici à regarder l'eau.",
+       "emotion": "triste",
+       "jeu": "abandonné",
+       "jeu_tts": "Empty, abandoned, very quiet."
+      }
+     ],
+     "retenir": [
+      "les_cartes.muet"
      ]
     }
    }

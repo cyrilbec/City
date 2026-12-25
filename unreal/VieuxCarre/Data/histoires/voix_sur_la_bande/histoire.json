@@ -1095,6 +1095,12 @@
    "suite": [
     {
      "si": [
+      "voix_sur_la_bande.efface"
+     ],
+     "vers": "fin_efface"
+    },
+    {
+     "si": [
       "voix_sur_la_bande.ensemble"
      ],
      "vers": "ensemble"
@@ -1317,7 +1323,8 @@
       1080,
       -1330,
       525
-     ]
+     ],
+     "attendre": 16
     },
     {
      "a": [
@@ -1875,6 +1882,127 @@
    "titre": "Deux chaises",
    "texte": "Ils ont écouté jusqu'au bout. Le bal s'est terminé sans eux.",
    "fin": "ensemble"
+  },
+  "fin_efface": {
+   "type": "cinema",
+   "nom": "fin_efface",
+   "cacher_joueur": true,
+   "suite": "fini_effacee",
+   "presents": {
+    "odette": {
+     "a": [
+      400,
+      360,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_01"
+    },
+    "clovis": {
+     "a": [
+      862,
+      -1602,
+      525
+     ],
+     "cap": 90,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "magneto": {
+     "a": [
+      860,
+      -1530,
+      581
+     ],
+     "cap": 90
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      "magneto",
+      -110,
+      70,
+      40
+     ],
+     "vers": [
+      "magneto",
+      -80,
+      50,
+      30
+     ],
+     "regarde": [
+      "magneto",
+      0,
+      0,
+      0
+     ],
+     "champ": 34,
+     "flou": 2.0,
+     "lumiere": 4,
+     "actions": [
+      {
+       "t": 1.0,
+       "qui": "etienne",
+       "dit": "...et si tu entends ça, ma douce, c'est que...",
+       "duree": 3.6,
+       "jeu": "voix sur bande",
+       "jeu_tts": "Old tape recording, warm, slow, tender."
+      },
+      {
+       "t": 4.8,
+       "qui": "narrateur",
+       "son": "/Game/Sons/porte_bois_0",
+       "volume": 0.4
+      },
+      {
+       "t": 5.6,
+       "qui": "narrateur",
+       "dit": "Puis le souffle. Onze ans de sa voix, et puis le souffle.",
+       "duree": 3.4,
+       "jeu": "glacé, lent",
+       "jeu_tts": "Cold and slow."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      100,
+      700,
+      260
+     ],
+     "vers": [
+      250,
+      850,
+      340
+     ],
+     "regarde": [
+      "odette",
+      0,
+      0,
+      120
+     ],
+     "champ": 40,
+     "fondu": true,
+     "actions": [
+      {
+       "t": 1.5,
+       "qui": "odette",
+       "dit": "Vide ? ... Il n'y avait rien ? Alors il ne m'a jamais chanté. J'ai dû rêver.",
+       "duree": 6.5,
+       "jeu": "elle doute d'elle-même",
+       "jeu_tts": "Lost, doubting her own memory, fragile."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_effacee": {
+   "type": "fin",
+   "titre": "Bande vierge",
+   "texte": "Il ne reste rien d'Étienne. Elle croit avoir inventé sa voix.",
+   "fin": "effacee"
   }
  },
  "dialogues": {
@@ -1993,7 +2121,9 @@
        "texte": "Pourquoi l'écouter chaque soir ?",
        "vers": "soir"
       }
-     ]
+     ],
+     "temps": 12,
+     "sinon": "muet"
     },
     "soir": {
      "lignes": [
@@ -2034,8 +2164,14 @@
       {
        "texte": "Ce n'est pas à moi de le lui dire. C'est à vous.",
        "vers": "vous"
+      },
+      {
+       "texte": "Effacez-la. Je lui dirai qu'il n'y avait rien dessus.",
+       "vers": "efface"
       }
-     ]
+     ],
+     "temps": 12,
+     "sinon": "muet"
     },
     "vous": {
      "lignes": [
@@ -2059,8 +2195,14 @@
       {
        "texte": "Alors gardez-la.",
        "vers": "laisser"
+      },
+      {
+       "texte": "Effacez-la. Personne ne saura jamais.",
+       "vers": "efface"
       }
-     ]
+     ],
+     "temps": 12,
+     "sinon": "muet"
     },
     "prendre": {
      "lignes": [
@@ -2105,6 +2247,34 @@
      ],
      "retenir": [
       "voix_sur_la_bande.ensemble"
+     ]
+    },
+    "efface": {
+     "lignes": [
+      {
+       "qui": "clovis",
+       "texte": "Effacer mon frère... Vous me le demandez. Alors poussez le bouton avec moi.",
+       "emotion": "emu",
+       "jeu": "horreur et soulagement",
+       "jeu_tts": "Horror mixed with relief, very low, breaking."
+      }
+     ],
+     "retenir": [
+      "voix_sur_la_bande.efface"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "qui": "clovis",
+       "texte": "Vous ne dites rien. Alors c'est moi qui choisis, et j'ai peur. J'efface.",
+       "emotion": "triste",
+       "jeu": "décide seul, lâchement",
+       "jeu_tts": "Deciding alone, cowardly, exhausted."
+      }
+     ],
+     "retenir": [
+      "voix_sur_la_bande.efface"
      ]
     }
    }

@@ -281,7 +281,7 @@
       0
      ],
      "champ": 30,
-     "lumiere": 3,
+     "lumiere": 2.5,
      "fondu": true,
      "actions": [
       {
@@ -321,7 +321,7 @@
      ],
      "champ": 28,
      "flou": 2.2,
-     "lumiere": 9,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 0.2,
@@ -352,13 +352,19 @@
    "objectif": "Parlez à Alcide, sur le ponton",
    "qui": "alcide",
    "dialogue": "alcide",
-   "lumiere": 7,
+   "lumiere": 2.5,
    "suite": "embarque"
   },
   "embarque": {
    "type": "barque",
    "objectif": "Montez dans la barque avec Alcide",
    "moment": "nuit",
+   "placer": [
+    45600,
+    -15000,
+    0,
+    -90
+   ],
    "presents": {
     "alcide": {
      "bord": [
@@ -635,7 +641,8 @@
       -22
      ],
      "cap": 115,
-     "anim": "sit_chair_idle_neutral_01"
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
     },
     "lanterne": {
      "a": [
@@ -675,7 +682,7 @@
       80
      ],
      "champ": 34,
-     "lumiere": 4,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 0.0,
@@ -714,7 +721,7 @@
      ],
      "champ": 28,
      "flou": 2.0,
-     "lumiere": 8,
+     "lumiere": 2.5,
      "fondu": true,
      "actions": [
       {
@@ -750,7 +757,7 @@
    "dialogue": "zelie",
    "auto": true,
    "distance": 1200,
-   "lumiere": 8,
+   "lumiere": 2.5,
    "presents": {
     "pirogue": {
      "a": [
@@ -767,7 +774,8 @@
       -22
      ],
      "cap": 115,
-     "anim": "sit_chair_idle_neutral_01"
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
     },
     "lanterne": {
      "a": [
@@ -787,6 +795,18 @@
     }
    },
    "suite": [
+    {
+     "si": [
+      "lumiere_de_zelie.cruel"
+     ],
+     "vers": "fin_cruel"
+    },
+    {
+     "si": [
+      "lumiere_de_zelie.muet"
+     ],
+     "vers": "fin_muet"
+    },
     {
      "si": [
       "lumiere_de_zelie.adieu"
@@ -967,7 +987,7 @@
       100
      ],
      "champ": 34,
-     "lumiere": 3,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 2.0,
@@ -1002,7 +1022,7 @@
      "champ": 30,
      "flou": 2.2,
      "fondu": true,
-     "lumiere": 6,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 1.0,
@@ -1111,7 +1131,7 @@
       100
      ],
      "champ": 34,
-     "lumiere": 3,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 2.0,
@@ -1146,7 +1166,7 @@
      "champ": 30,
      "flou": 2.2,
      "fondu": true,
-     "lumiere": 6,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 1.0,
@@ -1216,7 +1236,8 @@
       -22
      ],
      "cap": 115,
-     "anim": "sit_chair_idle_neutral_01"
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
     },
     "lanterne": {
      "a": [
@@ -1258,7 +1279,7 @@
      ],
      "champ": 30,
      "flou": 2.0,
-     "lumiere": 8,
+     "lumiere": 2.5,
      "actions": [
       {
        "t": 1.0,
@@ -1328,6 +1349,348 @@
    "titre": "La lanterne soufflée",
    "texte": "Zélie a dit au revoir à son fils. Alcide, lui, n'a rien dit du tout.",
    "fin": "adieu"
+  },
+  "fin_muet": {
+   "type": "cinema",
+   "nom": "fin_muet",
+   "cacher_joueur": true,
+   "suite": "fini_silence",
+   "presents": {
+    "pirogue": {
+     "a": [
+      47300,
+      -34500,
+      0
+     ],
+     "cap": 25
+    },
+    "zelie": {
+     "a": [
+      47300,
+      -34500,
+      -22
+     ],
+     "cap": 115,
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
+    },
+    "lanterne": {
+     "a": [
+      47360,
+      -34570,
+      42
+     ],
+     "cap": 0
+    },
+    "lueur": {
+     "a": [
+      47360,
+      -34570,
+      55
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "zelie",
+      230,
+      -100,
+      140
+     ],
+     "vers": [
+      "zelie",
+      180,
+      -80,
+      130
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "lumiere": 2.5,
+     "actions": [
+      {
+       "t": 0.6,
+       "qui": "zelie",
+       "anim": "idle_neutral_01"
+      },
+      {
+       "t": 1.0,
+       "qui": "zelie",
+       "va": [
+        [
+         47440,
+         -34620,
+         -90
+        ]
+       ],
+       "vitesse": 35
+      },
+      {
+       "t": 3.0,
+       "qui": "narrateur",
+       "son": "/Game/Sons/bayou_plouf_1",
+       "volume": 0.5
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "zelie",
+      400,
+      200,
+      260
+     ],
+     "regarde": [
+      "lanterne",
+      0,
+      0,
+      0
+     ],
+     "champ": 36,
+     "noir": true,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "narrateur",
+       "son": "/Game/Sons/bayou_plouf_1"
+      },
+      {
+       "t": 0.6,
+       "qui": "lanterne",
+       "montre": false
+      },
+      {
+       "t": 1.4,
+       "qui": "alcide",
+       "dit": "Zélie ! Zélie !",
+       "duree": 3.0,
+       "jeu": "cri perdu",
+       "jeu_tts": "Desperate shout across water at night, old man."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      "pirogue",
+      -500,
+      300,
+      260
+     ],
+     "vers": [
+      "pirogue",
+      -800,
+      450,
+      420
+     ],
+     "regarde": [
+      "pirogue",
+      0,
+      0,
+      20
+     ],
+     "champ": 40,
+     "fondu": true,
+     "lumiere": 2.5,
+     "actions": [
+      {
+       "t": 2.0,
+       "qui": "narrateur",
+       "dit": "Au matin, il restait la lanterne, qui flottait. Elle brûlait encore. Vous n'aviez rien dit.",
+       "duree": 6.0,
+       "jeu": "glacé, lent",
+       "jeu_tts": "Cold and slow narration."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_silence": {
+   "type": "fin",
+   "titre": "Sans réponse",
+   "texte": "Zélie est descendue chercher son fils. Personne ne l'a retenue.",
+   "fin": "silence"
+  },
+  "fin_cruel": {
+   "type": "cinema",
+   "nom": "fin_cruel",
+   "cacher_joueur": true,
+   "suite": "fini_cruel",
+   "presents": {
+    "pirogue": {
+     "a": [
+      47300,
+      -34500,
+      0
+     ],
+     "cap": 25
+    },
+    "zelie": {
+     "a": [
+      47300,
+      -34500,
+      -22
+     ],
+     "cap": 115,
+     "anim": "sit_chair_idle_neutral_01",
+     "flot": true
+    },
+    "lanterne": {
+     "a": [
+      47360,
+      -34570,
+      42
+     ],
+     "cap": 0
+    },
+    "lueur": {
+     "a": [
+      47360,
+      -34570,
+      55
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      "zelie",
+      230,
+      -100,
+      140
+     ],
+     "vers": [
+      "zelie",
+      180,
+      -80,
+      130
+     ],
+     "regarde": [
+      "zelie",
+      0,
+      0,
+      100
+     ],
+     "champ": 30,
+     "flou": 2.0,
+     "lumiere": 2.5,
+     "actions": [
+      {
+       "t": 0.6,
+       "qui": "zelie",
+       "anim": "idle_neutral_01"
+      },
+      {
+       "t": 1.0,
+       "qui": "zelie",
+       "va": [
+        [
+         47440,
+         -34620,
+         -90
+        ]
+       ],
+       "vitesse": 35
+      },
+      {
+       "t": 1.5,
+       "qui": "zelie",
+       "dit": "Dites-lui, s'il écrit... que j'ai éteint.",
+       "duree": 4.5,
+       "jeu": "adieu calme",
+       "jeu_tts": "A calm farewell, very tired."
+      }
+     ]
+    },
+    {
+     "duree": 6,
+     "de": [
+      "zelie",
+      400,
+      200,
+      260
+     ],
+     "regarde": [
+      "lanterne",
+      0,
+      0,
+      0
+     ],
+     "champ": 36,
+     "noir": true,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "narrateur",
+       "son": "/Game/Sons/bayou_plouf_1"
+      },
+      {
+       "t": 0.6,
+       "qui": "lanterne",
+       "montre": false
+      },
+      {
+       "t": 1.4,
+       "qui": "alcide",
+       "dit": "Zélie ! Zélie !",
+       "duree": 3.0,
+       "jeu": "cri perdu",
+       "jeu_tts": "Desperate shout across water at night, old man."
+      }
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      "pirogue",
+      -500,
+      300,
+      260
+     ],
+     "vers": [
+      "pirogue",
+      -800,
+      450,
+      420
+     ],
+     "regarde": [
+      "pirogue",
+      0,
+      0,
+      20
+     ],
+     "champ": 40,
+     "fondu": true,
+     "lumiere": 2.5,
+     "actions": [
+      {
+       "t": 2.0,
+       "qui": "narrateur",
+       "dit": "Plus personne n'a vu de lumière sur ce bras du bayou. On vous en remercie, à La Place.",
+       "duree": 6.0,
+       "jeu": "amer",
+       "jeu_tts": "Bitter and slow."
+      }
+     ]
+    }
+   ]
+  },
+  "fini_cruel": {
+   "type": "fin",
+   "titre": "La lumière éteinte",
+   "texte": "Vous lui avez dit la pire chose. Elle vous a {crue|cru}.",
+   "fin": "cruel"
   }
  },
  "dialogues": {
@@ -1455,7 +1818,9 @@
        "texte": "Alcide... dites-lui.",
        "vers": "alcide"
       }
-     ]
+     ],
+     "temps": 11,
+     "sinon": "muet"
     },
     "non": {
      "lignes": [
@@ -1476,7 +1841,9 @@
        "texte": "Il dort déjà, à la maison. Rentrez.",
        "vers": "theo"
       }
-     ]
+     ],
+     "temps": 11,
+     "sinon": "muet"
     },
     "alcide": {
      "lignes": [
@@ -1524,8 +1891,14 @@
       {
        "texte": "Je ne peux pas rester, maman. Mais je vais bien. Tu peux dormir.",
        "vers": "adieu"
+      },
+      {
+       "texte": "Théo est parti à Mobile avec une fille. Il ne pense plus à vous.",
+       "vers": "cruel"
       }
-     ]
+     ],
+     "temps": 11,
+     "sinon": "muet"
     },
     "rentre": {
      "lignes": [
@@ -1553,6 +1926,41 @@
      ],
      "retenir": [
       "lumiere_de_zelie.adieu"
+     ]
+    },
+    "cruel": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Avec une fille... Alors il n'a plus besoin qu'on lui laisse la lumière.",
+       "emotion": "triste",
+       "jeu": "quelque chose s'éteint",
+       "jeu_tts": "Something in her goes out; flat, tiny, very slow."
+      },
+      {
+       "qui": "alcide",
+       "texte": "Pourquoi vous lui avez dit ça ? Pourquoi ?",
+       "emotion": "trouble",
+       "jeu": "horrifié, bas",
+       "jeu_tts": "Horrified, low and hoarse."
+      }
+     ],
+     "retenir": [
+      "lumiere_de_zelie.cruel"
+     ]
+    },
+    "muet": {
+     "lignes": [
+      {
+       "qui": "zelie",
+       "texte": "Tu ne réponds pas à ta mère... Tu es fâché. Alors je viens te chercher, mon garçon.",
+       "emotion": "emu",
+       "jeu": "douce, résolue, effrayante",
+       "jeu_tts": "Gentle, resolved and frightening, as if calling a child."
+      }
+     ],
+     "retenir": [
+      "lumiere_de_zelie.muet"
      ]
     }
    }
