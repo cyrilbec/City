@@ -295,6 +295,10 @@ def poses(Z, C, T, B):
         if g.random() < .8:
             px, py = x + g.uniform(-3, 3), g.uniform(-452, -428)
             add(f"fe1{g.integers(1, 4)}", px, py, zz(px, py) - .1, None, g.uniform(.9, 1.6))
+    g2 = np.random.default_rng(97)                                    # sous-bois devant ce mur : sinon on voit le vide sous les troncs
+    for x in np.arange(X0, X1, 3.5):
+        px, py = x + g2.uniform(-1.6, 1.6), g2.uniform(-436, -422)
+        add(f"fe1{g2.integers(4, 8)}", px, py, zz(px, py) - .15, None, g2.uniform(.8, 1.7))
     for xb in (-1232.0, 1232.0):                                      # les deux bouts de la carte
         for y in np.arange(-440, float(route(xb)) - 12, 9.0):
             add(f"cypres{g.integers(1, 6)}", xb + g.uniform(-14, 14), y + g.uniform(-4, 4), None, None, g.uniform(.55, .9))

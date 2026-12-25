@@ -6,7 +6,7 @@
  {"nom": "05_allee", "p": [0, 16, 1.8], "cap": -90, "tangage": 2, "heure": 9.5, "champ": 70},
  {"nom": "06_maison", "p": [11, -196, 2.4], "cap": -108, "tangage": 5, "heure": 16.8, "champ": 70},
  {"nom": "07_maison_hall", "p": [0.3, -227.4, 2.15], "cap": -92, "tangage": -3, "heure": 11.0, "champ": 85},
- {"nom": "08_maison_salon", "p": [3.2, -228.0, 2.15], "cap": -28, "tangage": -7, "heure": 11.0, "champ": 85},
+ {"nom": "08_maison_salon", "p": [3.2, -228.0, 2.15], "cap": -44, "tangage": -7, "heure": 11.0, "champ": 85},
  {"nom": "09_sucrerie", "p": [496, -62, 2.2], "cap": -55, "tangage": 8, "heure": 17.2, "champ": 75},
  {"nom": "10_sucrerie_halle", "p": [533, -94, 2.0], "cap": 182, "tangage": 4, "heure": 14.0, "champ": 88},
  {"nom": "11_cases", "p": [84, -272, 2.0], "cap": -28, "tangage": -3, "heure": 8.6, "champ": 72},
@@ -18,5 +18,5 @@
  {"nom": "17_digue_nuit", "p": [-370, 66, 7.2], "cap": 25, "tangage": -2, "heure": 22.0, "champ": 80},
  {"nom": "18_marche_maison", "p": [0.2, -214, 0.1], "cap": -90, "tangage": -6, "heure": 10.5, "action": "marche", "duree": 9},
  {"nom": "19_conduite", "p": [-1112, 41.5, 0.1], "cap": 0, "heure": 17.5, "action": "conduit", "duree": 9},
- {"nom": "20_pluie", "p": [-20, 30, 1.9], "cap": -77, "tangage": -3, "heure": 12.0, "champ": 75, "pluie": 4}
+ {"nom": "20_pluie", "p": [-911, 30, 2.6], "cap": -129, "tangage": -3, "heure": 12.0, "champ": 75, "pluie": 4}
 ]}

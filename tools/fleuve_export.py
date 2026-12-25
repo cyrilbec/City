@@ -360,6 +360,11 @@ def lot_terrain():
             pres = y0 < 170 and y0 + 100 > -340
             au_bord = y0 <= float(PL.route(x0 + 50)) < y0 + 100          # la rangée de la route : fossés et talus au mètre
             grille_terrain(f"fv_sol_{(x0 - int(PL.X0)) // 100}_{j}", x0, y0, 1.0 if au_bord else 2.0 if pres else 4.0)
+    # au-delà de la carte, derrière le mur de cyprès : un sol plat, sinon on voit le vide entre les troncs
+    B = Bois()
+    for x0, x1, y0, y1 in ((-2900, 2900, -2900, PL.Y0), (-2900, PL.X0, PL.Y0, -60), (PL.X1, 2900, PL.Y0, -60)):
+        B.faces([(x0, y0, -.55), (x1, y0, -.55), (x1, y1, -.55), (x0, y1, -.55)], [(0, 1, 2, 3)], [((x0, y0), (x1, y0), (x1, y1), (x0, y1))], SOL)
+    ecrit("fv_sol_loin", B, True, np.tile((0., 0., 0., 1.), (12, 1)))
     # la route : ruban bombé, coupé en tronçons de 200 m
     for k, xa in enumerate(range(int(PL.X0), int(PL.X1), 200)):
         B = Bois()
@@ -816,7 +821,8 @@ def lot_maison():
                     dst.n += len(P)
     for s, xx in ((-1, -MX), (1, MX)):                                 # pignons : fenêtres à persiennes
         for y, w, zb, zt in cote:
-            V.faces([(xx - s * .1, y - w / 2, zb), (xx - s * .1, y + w / 2, zb), (xx - s * .1, y + w / 2, zt), (xx - s * .1, y - w / 2, zt)], [(0, 1, 2, 3)], [((0, 0), (1, 0), (1, 1), (0, 1))], VITRE)
+            # face tournée vers le dehors des deux côtés : de l'intérieur la vitre ne se voit pas, on regarde au travers
+            V.faces([(xx - s * .1, y - s * w / 2, zb), (xx - s * .1, y + s * w / 2, zb), (xx - s * .1, y + s * w / 2, zt), (xx - s * .1, y - s * w / 2, zt)], [(0, 1, 2, 3)], [((0, 0), (1, 0), (1, 1), (0, 1))], VITRE)
             B.boite((xx - .14, y - .68, zt), (xx + .14, y + .68, zt + .14), BOISERIE), B.boite((xx - .16, y - .68, zb - .1), (xx + .16, y + .68, zb), BOISERIE)
             for zz in (zb, (zb + zt) / 2, zt - .04):
                 B.boite((xx - .1, y - w / 2, zz), (xx + .02 if s > 0 else xx + .1, y + w / 2, zz + .04), BOISERIE)
@@ -958,15 +964,15 @@ def lot_maison():
         B.boite((-8.9 + k * .0, 3.0 + k * .16, zs - .012), (-6.4, 3.08 + k * .16, zs - .004), GRIS)
     def drap(cx, cy, lx, ly, h, seed):
         r = random.Random(seed)
-        nx, ny = 24, 18
+        nx, ny = 36, 28
         P = {}
         for i in range(nx + 1):
             for j in range(ny + 1):
                 u, v = i / nx * 2 - 1, j / ny * 2 - 1
                 bord = max(abs(u), abs(v))
                 chute = min(1.0, max(0.0, (bord - .62) / .38))
-                pli = .035 * math.sin((u * 7 + v * 3) * 2.3 + seed) + .025 * math.sin(v * 17 + u * 5)
-                z = h * (1 - chute ** 1.6) + pli * (1 - chute) + .02 * r.random() + (.14 * math.exp(-((u - .2) ** 2 + (v + .3) ** 2) * 6))
+                pli = .030 * math.sin(u * 7 + v * 3 + seed) + .016 * math.sin(v * 8 + u * 3)
+                z = h * (1 - chute ** 1.6) + pli * (1 - chute) + .004 * r.random() + (.14 * math.exp(-((u - .2) ** 2 + (v + .3) ** 2) * 6))
                 evase = 1 + chute * (.10 + .07 * math.sin(13 * math.atan2(v, u) + seed))
                 P[i, j] = (cx + u * lx / 2 * evase, cy + v * ly / 2 * evase, ZP + max(.012, z))
         for i in range(nx):
