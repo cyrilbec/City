@@ -31,11 +31,9 @@ La page à lire avant d'écrire ; format des données : `docs/HISTOIRES.md`, out
 | M. Arceneaux (`arceneaux`) | 405 | 86 | betes_arceneaux | usurier, 60 ans, créole raffiné, velours grave, poli, menace en souriant |
 | Alcide Broussard (`alcide`) | 61 | 92 | betes_arceneaux, lumiere_de_zelie | pêcheur cadien, 65 ans, très grave, rocailleux, lent |
 | Rosaire Naquin (`naquin`) | 408 | 123 | betes_arceneaux | pêcheur de crevettes, 40 ans, nerveux, rapide, faux enjouement |
-| Célestine Hébert (`celestine`) | 409 | 201 | betes_arceneaux, oncle_desire (au téléphone) | femme du bayou, 45 ans, lasse, digne, posée |
+| Célestine Hébert (`celestine`) | 409 | 201 | betes_arceneaux | femme du bayou, 45 ans, lasse, digne, posée |
 
-`oncle_desire` fait aussi revenir au téléphone : Anatole (23), Odette (21), Zélie (77), Marguerite (52), Mme Trahan (64), le docteur Lemaire (603), Euphémie (701), Ozella (501).
-
-**Exceptions à connaître** : le narrateur a une autre graine dans `chien_qui_attend` et `voix_sur_la_bande` (110), `table_dressee` (615), et une autre description dans `oncle_desire`. Les identifiants `clovis` et `odile` désignent chacun deux personnes différentes. « M. Alcide » de `bienfaitrice` n'est pas Alcide Broussard.
+**Exceptions à connaître** : le narrateur a une autre graine dans `chien_qui_attend` et `voix_sur_la_bande` (110), `table_dressee` (615). Les identifiants `clovis` et `odile` désignent chacun deux personnes différentes. « M. Alcide » de `bienfaitrice` n'est pas Alcide Broussard.
 
 ## Voix d'une nouvelle histoire
 

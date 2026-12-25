@@ -46,26 +46,22 @@ Positions en cm Unreal, à 10 m près. « vus » : plans dont une capture existe
 | -24000, -10860, 20 | course_corbillards | cinéma, decouverte, depart, parler | nuit | 3 | 0 | 0 |
 | -22500, -10400, 110 | course_corbillards | cinéma | nuit | 2 | 0 | 0 |
 | -5250, 33320, 160 | course_corbillards | cinéma | nuit | 4 | 0 | 0 |
-| -4850, 17900, 20 | oncle_desire | cinéma, parler | nuit | 22 | 0 | 0 |
 | -4000, 21740, 20 | les_cartes | parler | - | 0 | 0 | 0 |
 | -3340, 10700, 20 | chien_qui_attend | cinéma, parler | jour | 1 | 0 | 0 |
 | -2190, 11100, 140 | chien_qui_attend | cinéma | jour | 1 | 0 | 0 |
 | -2100, 22380, 140 | les_cartes | cinéma | jour, soir | 8 | 0 | 0 |
 | -800, 22620, 20 | chien_qui_attend | cinéma, decouverte, parler | aube | 7 | 0 | 0 |
-| -650, 41900, 0 | oncle_desire | cinéma | nuit | 5 | 0 | 0 |
-| -440, 38200, 440 | chien_qui_attend, oncle_desire | aller, cinéma, parler | nuit, soir | 22 | 0 | 0 |
+| -440, 38200, 440 | chien_qui_attend | aller, cinéma, parler | soir | 18 | 0 | 0 |
 | -350, 21300, 20 | chien_qui_attend, les_cartes | cinéma, depart | jour | 1 | 0 | 0 |
 | -130, 21640, 800 | chien_qui_attend | cinéma | - | 1 | 0 | 0 |
 | 430, 22590, 330 | les_cartes | cinéma | jour | 1 | 0 | 0 |
 | 600, 22430, 20 | les_cartes | cinéma, decouverte, parler | jour, soir | 3 | 0 | 0 |
-| 1000, 11250, 20 | oncle_desire | aller, cinéma, infiltrer | nuit | 3 | 0 | 0 |
-| 1200, 21600, 20 | les_cartes, oncle_desire, signez_ici | cinéma, depart, parler | jour, nuit | 5 | 0 | 0 |
+| 1200, 21600, 20 | les_cartes, signez_ici | cinéma, depart | jour | 1 | 0 | 0 |
 | 1890, 38170, 440 | chien_qui_attend | cinéma, infiltrer | nuit | 4 | 0 | 0 |
-| 1980, 11600, 20 | oncle_desire, signez_ici | cinéma, examiner, infiltrer, parler | nuit, soir | 4 | 0 | 0 |
-| 3000, 21900, 20 | oncle_desire, signez_ici | cinéma, decouverte, depart, parler | nuit, soir | 19 | 0 | 0 |
-| 3270, 11250, 140 | signez_ici | cinéma | soir | 2 | 0 | 0 |
-| 4600, 22300, 20 | chien_qui_attend, oncle_desire, signez_ici | cinéma, parler | nuit, soir | 3 | 0 | 0 |
-| 5940, 21920, 160 | chien_qui_attend, oncle_desire | aller, cinéma, examiner, parler | aube, jour, nuit | 10 | 0 | 0 |
-| 8160, 21500, 20 | chien_qui_attend, oncle_desire | aller, cinéma, parler | aube, jour, nuit | 4 | 0 | 0 |
+| 2400, 22420, 20 | signez_ici | cinéma, decouverte, parler | soir | 9 | 0 | 0 |
+| 2460, 11560, 20 | signez_ici | cinéma, infiltrer | soir | 4 | 0 | 0 |
+| 4600, 22300, 20 | chien_qui_attend, signez_ici | cinéma, parler | soir | 1 | 0 | 0 |
+| 5940, 21920, 160 | chien_qui_attend | cinéma | jour | 2 | 0 | 0 |
+| 8160, 21500, 20 | chien_qui_attend | aller, cinéma, parler | aube, jour | 2 | 0 | 0 |
 | 38140, 28300, 140 | course_corbillards | cinéma | nuit | 1 | 0 | 0 |
 | 38660, 29250, 20 | course_corbillards | cinéma, parler | nuit | 3 | 0 | 0 |

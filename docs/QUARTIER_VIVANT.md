@@ -173,7 +173,7 @@ Il **ne crée aucun événement**. Il choisit, parmi ce que la simulation produi
 
 ## 7. Ce que disent les gens
 
-- **Répliques écrites à l'avance**, rangées par intention (réclamer, avouer, nier, supplier, remercier…), par humeur et par personnage. Pour l'essai : 10 habitants × 20 intentions × 3 variantes, soit **600 répliques**, plus une centaine sur les faits précis. À comparer aux 358 d'« Oncle Désiré ».
+- **Répliques écrites à l'avance**, rangées par intention (réclamer, avouer, nier, supplier, remercier…), par humeur et par personnage. Pour l'essai : 10 habitants × 20 intentions × 3 variantes, soit **600 répliques**, plus une centaine sur les faits précis.
 - **Texte seul d'abord.** Les voix ne sont générées qu'une fois l'essai jugé bon.
 - Une voix enregistrée ne peut pas insérer un nom variable : les répliques qui nomment quelqu'un sont enregistrées pour chaque nom possible, les autres disent « lui », « cette femme », « votre ami ».
 - **Pas de conversation libre** : on parle toujours par choix, avec le lecteur de dialogues des histoires (`VCRecit`).
