@@ -177,7 +177,7 @@ def histoires(o):
             if o.refaire or prises.get(ident, {}).get("sha") != sha or not (d / f"voix/{ident}.wav").exists():
                 travaux.append((d, ident, qui, desc, graine, texte, jeu, sha))
         for f in (d / "voix").glob("*.wav"):                        # prises d'un texte disparu
-            if f.stem not in lignes:
+            if f.stem not in lignes and not o.liste:                # --liste ne doit rien effacer
                 f.unlink()
         print(f"{d.name} : {len(lignes)} répliques, {sum(t[0] == d for t in travaux)} à générer")
     if o.liste or not travaux:

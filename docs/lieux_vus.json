@@ -1,0 +1,44 @@
+{
+ "garden|-37,44,25|24,-5,9|52|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/03_cine_ouverture_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|26,-74,27|39,-62,26|50|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/18_cine_clovis_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|32,-65,25|34,-61,23|34|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/25_cine_fin_efface_plan1.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|41,17,8|42,6,7|30|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/06_cine_ouverture_plan4.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|45,26,17|39,-46,22|37|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/05_cine_ouverture_plan3.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|51,14,8|42,6,7|34|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/04_cine_ouverture_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ },
+ "garden|7,31,12|16,14,6|40|soir": {
+  "capture": "out/essais/fab_voix_sur_la_bande_fini_effacee/26_cine_fin_efface_plan2.png",
+  "date": "2026-12-25",
+  "etat": "vu",
+  "histoire": "voix_sur_la_bande"
+ }
+}

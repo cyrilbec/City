@@ -22,25 +22,65 @@ Une histoire n'est finie qu'une fois ces cinq points faits.
 
 Avant d'en commencer une, lire ce journal : si le même blocage y figure deux fois, le corriger d'abord. Si une histoire coûte plus que la précédente sans être plus riche, dire pourquoi dans le journal.
 
+## La fabrique : la marche normale
+
+Une fois `histoire.json` écrit (règles et personnages : `docs/REGLES_HISTOIRES.md` ; lieux et cadrages : `docs/LIEUX_HISTOIRES.md`) :
+
+```bash
+python tools/histoires/fabrique.py <id> --plan          # contrôle, cadrages douteux, voix à faire, essais prévus : quelques secondes
+python tools/histoires/fabrique.py <id>                 # tout, sans surveillance (en arrière-plan) → out/fabrique/<id>/rapport.txt
+```
+
+1. Lire **le rapport**, pas les journaux ; n'ouvrir `out/essais/fab_<id>_<fin>/journal.txt` que pour une fin en échec.
+2. Regarder les planches (`planche.jpg`, `planche_2.jpg`…), en commençant par les captures signalées.
+3. Juger les cadrages : `catalogue.py --valider` / `--rejeter <capture>`.
+4. Corriger, relancer la même commande : les essais réussis d'un `histoire.json` inchangé ne sont pas refaits (`--refaire` après une compilation).
+
+Options : `--sans-voix`, `--sans-essais`, `--sans-attendre` (rien sur la carte graphique si le verrou Unreal est pris), `--complet`, `--fins a,b`, `--sobre`, `--chemins`, `--forcer`.
+Après le premier essai, les suivants partent du dernier acte qui donne la même suite : bien plus court, et cela prouve aussi que les actes se suffisent.
+
 ## Outils existants
 
 | Commande | À quoi il sert |
 |---|---|
+| `python tools/histoires/fabrique.py <id> [options]` | la chaîne entière d'une histoire : contrôle, voix manquantes, un essai par fin, tri, planches, catalogue, rapport court ; code 1 s'il reste un échec |
+| `python tools/histoires/chemins.py <id> [--sobre] [--complet]` | sans Unreal : pour chaque fin, les `-VCHistoireChoix` à donner, l'étape de départ possible, les fins inatteignables |
+| `python tools/histoires/tri.py <dossier d'essai> <id>` | signale les captures noires, surexposées, unies, en double, figées, une tête coupée ou celui qui parle hors champ ; ne juge pas la beauté |
+| `python tools/histoires/tri.py --plans <id>` | sans Unreal : plans dont la caméra rate celui qui parle ou lui coupe la tête (calculé, sans les murs ; parfois voulu) |
+| `python tools/histoires/catalogue.py` | réécrit `docs/LIEUX_HISTOIRES.md` (lieux déjà employés, plans vus en jeu) |
+| `python tools/histoires/catalogue.py --pres <x> <y> [niveau] [rayon_m]` | cadrages autour d'un point, à recopier : `de`, `regarde`, `champ`, places des acteurs, vu ou non |
+| `python tools/histoires/catalogue.py --captures <dossier> <id>` puis `--valider` / `--rejeter <capture>` | note les plans « vus » d'après les captures, puis « validés » après les avoir regardés (`docs/lieux_vus.json`) |
 | `python tools/verif_histoires.py [<id>] [--chemins]` | contrôle une histoire sans lancer Unreal (champs, maillages, images, voix ; trajets avec `--chemins`) |
-| `assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires <id> [--refaire] [--liste]` | génère les voix des répliques (GPU : sous `verrou`) |
+| `assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires <id> [--refaire] [--liste]` | génère les voix des répliques (GPU : sous `verrou`) ; même avec `--liste`, **efface les prises des textes disparus** |
 | `blender -b --factory-startup -P blender/dur/build.py -- [noms] [--sans-apercu]` | modèles des images dures → `out/dur/` |
 | `unreal/scripts/dur.py` (commande en tête du fichier) | importe ces modèles sous `/Game/Histoires/Dur` (sous `verrou_ue`) |
 | `python tools/dur_images.py`, `python tools/dur_sons.py` | documents à plat et sons synthétisés des images dures |
+| `bash tools/histoires/essai.sh <nom> <id> [-VCHistoireChoix=0,9 -VCHistoireEtape=… -VCHistoireReprise=… -VCImagesDures=0]` | déroulé scripté dans Unreal (carte choisie d'après la fiche ; `verrou_ue`) → `out/essais/<nom>/journal.txt` et captures |
+| `python tools/histoires/planche.py <dossier> <sortie.jpg> [motif] [colonnes] [largeur] [par_page]` | toutes les captures d'un essai sur une image (ou des pages), à regarder en une fois |
+| `bash tools/histoires/compiler.sh` | compile les greffons du jeu (`verrou_ue`) → `out/compilation.log`, n'affiche que les erreurs |
+| `bash tools/histoires/voix.sh <id>…` | voix, histoire par histoire, sous `verrou` |
+| `python tools/histoires/libre.py <x> <y> [z] [largeur] [profondeur]` | objets solides du Vieux Carré dans un rectangle : où poser un décor ou faire passer un trajet |
+| `tools/histoires/ecriture.py` | aides Python pour écrire `histoire.json` (`Histoire`, `L`, `N`, `Dit`, `A`, `personne`) |
 
-## Scripts d'essai, à reprendre
+## Anciens scripts
 
-`tools/histoires_essais/` est la copie des scripts de l'agent de la mécanique : `essai.sh <nom> <histoire> [options]` (déroulé scripté dans Unreal), `voix.sh <id>…`, `chaine3.sh` (essais à la file), `build.sh`.
-Ils contiennent encore des chemins temporaires en dur et **ne sont pas utilisables tels quels** : en faire la « fabrique » de `tools/histoires/`.
+`tools/histoires_essais/` : copie brute du brouillon de l'agent de la mécanique (générateurs d'histoires, corrections ponctuelles). Chemins temporaires en dur, **pas utilisables tels quels** ; les outils repris et propres sont dans `tools/histoires/`. Seuls les générateurs d'histoires (`pilote.py`, `long_chien.py`, `histoire*.py`, `fins.py`) peuvent servir de référence.
 
 ## Ce qui manque
 
-Liste et ordre dans `docs/TODO.md`, « Outils pour créer des histoires à moindre coût » : fabrique, catalogue des lieux, tri des captures, bibliothèque de scènes, fiche de règles et de personnages.
+- La **bibliothèque de scènes** (dîner, filature, infiltration, mort), réglable par ses données : la commencer avec la prochaine histoire, à partir d'une scène réussie en jeu.
+- Le tri ne sait pas dire qu'un **objet manque** à l'image ni qu'un mur cache un visage : regarder les planches.
+- La fabrique ne sait pas laisser expirer une étape à temps ni abîmer une voiture : elle signale ces fins « pas jouables par l'essai ».
+
+`chemins.py` reproduit les règles du moteur (conditions, choix offerts, issues, essai scripté) : tout changement de ces règles en C++ s'y reporte.
 
 ## Verrous
 
 Une seule session Unreal (`verrou_ue`) et une seule tâche sur la carte graphique (`verrou`) à la fois. Rendre ceux qu'on a pris, jamais ceux des autres.
+Les scripts de `tools/histoires/` les créent dans `out/verrous/` (ou `VC_VERROUS`) : toutes les sessions qui travaillent en même temps doivent utiliser le même dossier.
+
+## Essayer sans gaspiller
+
+- `verif_histoires.py` avant tout essai : un essai dans Unreal dure des minutes.
+- `-VCHistoireEtape=<étape>` pour rejouer seulement la partie corrigée (la fabrique le choisit seule).
+- Dans le journal d'essai, « BARQUE REPOSÉE » : le déroulé n'a pas su suivre le trajet et a été replacé ; revoir le `chemin`.

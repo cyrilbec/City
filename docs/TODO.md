@@ -191,7 +191,8 @@ Reste (voir M44) : objets tenus et membres pendant les animations non contrôlé
 5. Fiche de règles et de personnages (ton, limites, voix).
 6. Documentation : `docs/OUTILS_HISTOIRES.md`, et une ligne dans `CLAUDE.md` pour que chaque session s'en serve.
 
-Point de départ : `tools/histoires_essais/` (copie des scripts d'essai de l'agent de la mécanique, chemins temporaires encore en dur).
+Fait le 25/12 : 1 (`fabrique.py`, `chemins.py`), 2 (`catalogue.py`, `docs/LIEUX_HISTOIRES.md`), 3 (`tri.py`), 5 (`docs/REGLES_HISTOIRES.md`), 6 côté `OUTILS_HISTOIRES.md`.
+Reste : 4 (bibliothèque de scènes), la ligne dans `CLAUDE.md`, et un passage complet de la fabrique sur une histoire.
 
 ## File de la nuit du 25/12/2026 (dans l'ordre, commit à chaque étape)
 
