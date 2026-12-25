@@ -201,3 +201,14 @@ Reste : 4 (bibliothèque de scènes), la ligne dans `CLAUDE.md`, et un passage c
 3. « Les bêtes de Monsieur Arceneaux » jouée de bout en bout, toutes les fins, images dures importées, captures.
 4. Les autres histoires une à une avec la fabrique (ragoût, voix sur la bande, table dressée, puis le reste).
 5. Nouvelle passe sur la robe (épaule bras levé, genoux).
+
+## Quartier vivant : bac à sable qui se renouvelle (demandé le 25/12/2026)
+
+Conception : `docs/QUARTIER_VIVANT.md` (proposition ; choix de la section 12 à confirmer par l'utilisateur). Une rue, dix habitants, sept jours.
+
+| Lot | Contenu | État |
+|---|---|---|
+| Q1 | Moteur Rust `quartier/` : habitants, actions, rumeurs | à faire |
+| Q2 | Trois situations, metteur en scène, banc d'essai | à faire |
+| Q3 | Version texte jouable ; l'utilisateur juge s'il faut continuer | à faire |
+| Q4 à Q6 | Greffon `VCQuartier`, situations dans Unreal, voix | à faire, après l'accord donné en Q3 |
