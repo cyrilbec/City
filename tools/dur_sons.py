@@ -1,5 +1,6 @@
-"""Sons des images dures, synthétisés (aucun enregistrement) : python tools/dur_sons.py
+"""Sons des images dures, synthétisés (aucun enregistrement) : python tools/dur_sons.py [histoire/nom…]
 Écrit des .wav mono 16 bits dans Data/histoires/<id>/sons/."""
+import sys
 import wave
 from pathlib import Path
 
@@ -250,6 +251,8 @@ def ecrire(f, x):
 if __name__ == "__main__":
     for histoire, sons in SONS.items():
         for k, fn in enumerate(sons):
+            if sys.argv[1:] and f"{histoire}/{fn.__name__}" not in sys.argv[1:]:
+                continue
             f = HIST / histoire / "sons" / f"{fn.__name__}.wav"
             x = fn(np.random.default_rng(100 + k))
             ecrire(f, x)

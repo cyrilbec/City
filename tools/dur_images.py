@@ -1,6 +1,7 @@
-"""Documents à plat des images dures (billet mouillé, registre du fournisseur) : python tools/dur_images.py
+"""Documents à plat des images dures (billet mouillé, registre du fournisseur) : python tools/dur_images.py [noms…]
 Objets de jeu fictifs ; polices du système. Les images rendues en 3D sont faites par blender/dur/images.py."""
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -8,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HIST = Path(__file__).resolve().parents[1] / "unreal" / "VieuxCarre" / "Data" / "histoires"
 F = "C:/Windows/Fonts/"
+VOULUS = sys.argv[1:]            # noms à écrire (aucun : tous) ; tout est calculé, pour que le tirage reste le même
 rng = np.random.default_rng(7)
 
 
@@ -133,7 +135,8 @@ def billet():
     sortie = lumiere(poser(fond_table(1100, 640), im, (550, 320), 5), (.33, .35))
     f = HIST / "betes_arceneaux" / "images" / "billet.png"
     f.parent.mkdir(parents=True, exist_ok=True)
-    sortie.save(f)
+    if not VOULUS or f.stem in VOULUS:
+        sortie.save(f)
     return f
 
 
@@ -191,7 +194,8 @@ def registre():
     sortie = lumiere(poser(fond_table(1120, 1520) if 1520 <= 1120 else np.zeros((1520, 1120, 3)) + (22, 15, 10), im, (560, 760), -1.2), (.36, .26))
     f = HIST / "course_corbillards" / "images" / "registre.png"
     f.parent.mkdir(parents=True, exist_ok=True)
-    sortie.resize((1000, 1357), Image.LANCZOS).save(f)
+    if not VOULUS or f.stem in VOULUS:
+        sortie.resize((1000, 1357), Image.LANCZOS).save(f)
     return f
 
 
