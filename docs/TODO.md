@@ -192,3 +192,11 @@ Reste (voir M44) : objets tenus et membres pendant les animations non contrôlé
 6. Documentation : `docs/OUTILS_HISTOIRES.md`, et une ligne dans `CLAUDE.md` pour que chaque session s'en serve.
 
 Point de départ : `tools/histoires_essais/` (copie des scripts d'essai de l'agent de la mécanique, chemins temporaires encore en dur).
+
+## File de la nuit du 25/12/2026 (dans l'ordre, commit à chaque étape)
+
+1. Outils d'histoires (en parallèle de la mécanique).
+2. Mécanique rendue, essayée, commitée.
+3. « Les bêtes de Monsieur Arceneaux » jouée de bout en bout, toutes les fins, images dures importées, captures.
+4. Les autres histoires une à une avec la fabrique (ragoût, voix sur la bande, table dressée, puis le reste).
+5. Nouvelle passe sur la robe (épaule bras levé, genoux).
