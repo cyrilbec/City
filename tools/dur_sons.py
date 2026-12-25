@@ -250,6 +250,8 @@ def ecrire(f, x):
 
 if __name__ == "__main__":
     for histoire, sons in SONS.items():
+        if not (HIST / histoire / "histoire.json").exists():          # histoire retirée
+            continue
         for k, fn in enumerate(sons):
             if sys.argv[1:] and f"{histoire}/{fn.__name__}" not in sys.argv[1:]:
                 continue

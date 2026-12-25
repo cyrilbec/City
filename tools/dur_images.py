@@ -200,5 +200,6 @@ def registre():
 
 
 if __name__ == "__main__":
-    for fn in (billet, registre):
-        print(fn())
+    for fn, histoire in ((billet, "betes_arceneaux"), (registre, "course_corbillards")):
+        if (HIST / histoire / "histoire.json").exists():          # sinon : histoire retirée
+            print(fn())

@@ -13,17 +13,7 @@ Greffon : `unreal/VieuxCarre/Plugins/VCHistoires`. Données : `unreal/VieuxCarre
 
 Ton, demandé le 24/12 (voir aussi « Histoires longues ») : **roman noir du Sud, pour adultes**. Meurtre, chantage, adultère, drogue, dettes, trahisons ; personnages ambigus, choix sans bonne réponse, fins qui laissent des traces ; un peu d'humour noir. Le sexe reste suggéré, aucune nudité ; les enfants restent hors de tout cela ; adultes inventés ; Katrina avec respect ; rite vaudou digne. Aucune arme montrée : la violence reste hors champ, on en voit les conséquences.
 
-| Histoire | Lieu | Genres | Dossier |
-|---|---|---|---|
-| Le chien qui attend | Vieux Carré | roman noir, poursuite, filature | `chien_qui_attend` |
-| La voix sur la bande | Garden District, soir du bal | infiltration | `voix_sur_la_bande` |
-| La lumière de Zélie | bayou, la nuit | barque, frisson | `lumiere_de_zelie` |
-| Les cartes de Philomène | Vieux Carré | comédie noire, filature, course au chat | `les_cartes` |
-| Signez ici | Vieux Carré, le soir | filature, infiltration, fuite | `signez_ici` |
-| Les bêtes de Monsieur Arceneaux | bayou, la nuit | barque, dilemme ; le personnage meurt | `betes_arceneaux` |
-| Le ragoût de la veillée | Garden District | enquête, huis clos, horreur suggérée | `ragout` |
-| Course de corbillards | Vieux Carré, la nuit | course, poursuite en voiture | `course_corbillards` |
-| La bienfaitrice | Garden District, Noël | infiltration d'un bal masqué | `bienfaitrice` |
+**Aucune histoire dans le jeu** : toutes ont été retirées le 25/12/2026 à la demande de l'utilisateur (dernier état dans git : `f76c41a`, dossier `Data/histoires/`). Le moteur, les outils et `_gabarit` restent, notamment pour le quartier vivant (`QUARTIER_VIVANT.md`).
 
 ## Histoires longues (demandé le 24/12)
 
@@ -37,7 +27,7 @@ Ton, demandé le 24/12 (voir aussi « Histoires longues ») : **roman noir du Su
 - La première étape d'un acte doit se suffire : `presents` (ou `base`), `moment`, joueur placé (`joueur`, `reprise` ou barque `placer`). Pas de `titre` sur son cinéma.
 - **Choix à temps** : sur le nœud de dialogue qui a des `choix`, `"temps": 8, "sinon": "<nœud>"`. Une barre se vide ; sans réponse, on va à `sinon`.
 - **Étape à temps** : `"limite": 30, "limite_nom": "Il monte l'escalier"` sur n'importe quelle étape ; à l'expiration, issue `temps` : `"suite": [{"issue": "temps", "vers": "…"}, {"vers": "…"}]`. Ne s'écoule pas pendant un dialogue.
-- **Mémoire entre histoires** : à la fin d'une histoire, ses souvenirs `<id>.x` sont copiés en `fini.<id>.x`, avec `fini.<id>` et `fini.<id>.fin.<fin>` ; ils restent si on rejoue. Toujours prévoir le repli : `[{"si": ["fini.les_cartes.x"], "vers": "a"}, {"si": ["fini.les_cartes"], "vers": "b"}, {"vers": "jamais_jouee"}]`.
+- **Mémoire entre histoires** : à la fin d'une histoire, ses souvenirs `<id>.x` sont copiés en `fini.<id>.x`, avec `fini.<id>` et `fini.<id>.fin.<fin>` ; ils restent si on rejoue. Toujours prévoir le repli : `[{"si": ["fini.autre_histoire.x"], "vers": "a"}, {"si": ["fini.autre_histoire"], "vers": "b"}, {"vers": "jamais_jouee"}]`.
 - **`si` / `sauf`** (listes de souvenirs : tous les `si`, aucun `sauf`) valent sur : entrées de `suite`, choix, répliques, actions, plans de cinéma, `presents`, objets d'`examiner`.
 - `joueur.homme` / `joueur.femme` : souvenirs posés d'après le personnage choisi (Rémy ou Camille), utilisables dans `si` / `sauf`.
 - **Images dures** : `"sobre": {…}` sur un plan remplace ses clés quand l'option est coupée ; `"images": "dures"` ou `"sobres"` réserve un plan, une action, une réplique, un présent ou un objet à l'un des deux réglages. Chaque plan dur doit avoir sa version retenue.

@@ -2,7 +2,7 @@
 """Vérifie les histoires (unreal/VieuxCarre/Data/histoires/<id>/histoire.json) sans lancer Unreal.
 
     python tools/verif_histoires.py                 # toutes
-    python tools/verif_histoires.py chien_qui_attend
+    python tools/verif_histoires.py <id>
     python tools/verif_histoires.py --chemins       # aussi les trajets contre les obstacles (niveau « ville »)
 
 Code de retour 1 si une erreur est trouvée. Les types d'étape et leurs clés sont lus dans le C++ (VC_OBJECTIF).

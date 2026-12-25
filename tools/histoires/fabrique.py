@@ -1,7 +1,7 @@
 """La fabrique : tout ce qui se répète après l'écriture d'une histoire, en une commande, sans agent qui attend.
 
     python tools/histoires/fabrique.py <id>… [options]
-    python tools/histoires/fabrique.py --tout --sauf betes_arceneaux
+    python tools/histoires/fabrique.py --tout --sauf <id>
 
 Contrôle (verif_histoires.py), modèles, images et sons manquants (modeles.sh), voix manquantes, un essai dans Unreal
 par fin (chemins.py), tri des captures, planches, catalogue des lieux, rapport court dans out/fabrique/<id>/rapport.txt,

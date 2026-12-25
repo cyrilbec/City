@@ -23,19 +23,13 @@ La page à lire avant d'écrire ; format des données : `docs/HISTOIRES.md`, out
 - Commande : `bash tools/histoires/voix.sh <id>` (ou la fabrique). `voix/prises.json` : `conforme` faux = prise à réécouter.
 - Jamais la voix d'une personne réelle.
 
-## Personnages récurrents : reprendre `graine` et `voix_en` à l'identique
+## Voix du narrateur
 
-| Personnage (`id`) | graine | Hz mesurés | histoires | voix (début de `voix_en`, le reste dans l'histoire citée en premier) |
-|---|---|---|---|---|
-| Narrateur (`narrateur`) | 7 | 84-87 | la plupart | homme, 50 ans, conteur, doux accent de La Nouvelle-Orléans, grave, calme, intime, près du micro |
-| M. Arceneaux (`arceneaux`) | 405 | 86 | betes_arceneaux | usurier, 60 ans, créole raffiné, velours grave, poli, menace en souriant |
-| Alcide Broussard (`alcide`) | 61 | 92 | betes_arceneaux, lumiere_de_zelie | pêcheur cadien, 65 ans, très grave, rocailleux, lent |
-| Rosaire Naquin (`naquin`) | 408 | 123 | betes_arceneaux | pêcheur de crevettes, 40 ans, nerveux, rapide, faux enjouement |
-| Célestine Hébert (`celestine`) | 409 | 201 | betes_arceneaux | femme du bayou, 45 ans, lasse, digne, posée |
+Graine 7 (84 à 87 Hz mesurés), `voix_en` : « A fifty year old storyteller, speaking French with a soft New Orleans accent. Low, calm, intimate male voice, close to the microphone, unhurried. »
 
-**Exceptions à connaître** : le narrateur a une autre graine dans `chien_qui_attend` et `voix_sur_la_bande` (110), `table_dressee` (615). Les identifiants `clovis` et `odile` désignent chacun deux personnes différentes. « M. Alcide » de `bienfaitrice` n'est pas Alcide Broussard.
+Personnage appelé à revenir : noter ici sa graine et son `voix_en` complet, à reprendre à l'identique.
 
 ## Voix d'une nouvelle histoire
 
-Graine libre et identifiant neuf (chercher d'abord dans `unreal/VieuxCarre/Data/histoires/*/histoire.json`). Voix validée à l'écoute et personnage appelé à revenir : l'ajouter au tableau.
+Graine libre et identifiant neuf (chercher d'abord dans `unreal/VieuxCarre/Data/histoires/*/histoire.json`). Voix validée à l'écoute et personnage appelé à revenir : la noter ci-dessus.
 La série principale (« Ceux qui restent ») a ses propres voix dans `tools/generer_voix.py` (`PERSONNAGES`).

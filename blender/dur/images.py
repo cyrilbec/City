@@ -29,6 +29,8 @@ def chemin(histoire, nom):
 
 
 def rendre(histoire, nom, cam, vise, focale, lumieres, taille=(1140, 900), flou=None, expo=0.0, sol=None):
+    if not (lib.HISTOIRES / histoire / "histoire.json").exists():          # histoire retirée
+        return
     lib.studio(cam, vise, chemin(histoire, nom), focale=focale, taille=taille, lumieres=lumieres, samples=96, flou=flou, exposition=expo, sol=sol)
 
 

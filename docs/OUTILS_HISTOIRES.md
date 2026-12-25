@@ -30,7 +30,7 @@ Une fois `histoire.json` écrit (règles et personnages : `docs/REGLES_HISTOIRES
 python tools/histoires/fabrique.py <id> --plan          # contrôle, cadrages douteux, voix à faire, essais prévus : quelques secondes
 python tools/histoires/fabrique.py <id>                 # tout, sans surveillance (en arrière-plan) → out/fabrique/<id>/rapport.txt
 python tools/histoires/fabrique.py <id> <id> <id>       # à la file
-python tools/histoires/fabrique.py --tout --sauf betes_arceneaux   # toutes les autres → out/fabrique/resume.txt
+python tools/histoires/fabrique.py --tout --sauf <id>   # toutes les autres → out/fabrique/resume.txt
 ```
 
 Pour chaque histoire, dans l'ordre : contrôle ; **modèles** (maillages `/Game/Histoires/Dur`, images et sons que le contrôle dit absents : construits et importés, eux seuls, `modeles.sh`, détail dans `modeles.txt`) ; voix ; essais ; planche résumé.
