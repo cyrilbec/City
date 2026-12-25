@@ -2,7 +2,7 @@
  "titre": "Oncle Désiré",
  "resume": "La nuit, un animateur de radio affectueux recueille des confessions et vous envoie les vérifier. Il les diffuse à l'heure où la personne trahie écoute. La dernière émission, c'est la vôtre. Pour adultes.",
  "niveau": "ville",
- "duree": "30 à 40 minutes",
+ "duree": "environ 40 minutes",
  "genres": [
   "enquête",
   "filature",
@@ -75,18 +75,24 @@
   },
   {
    "n": 3,
+   "debut": "b_debut",
+   "titre": "La lampe de Léonie",
+   "sous_titre": "Celle qui vous aime le plus écoute à quatre heures."
+  },
+  {
+   "n": 4,
    "debut": "a3_debut",
    "titre": "Le grenier",
    "sous_titre": "Août deux mille cinq."
   },
   {
-   "n": 4,
+   "n": 5,
    "debut": "a4_debut",
    "titre": "Les neveux",
    "sous_titre": "Toute la ville a la radio allumée."
   },
   {
-   "n": 5,
+   "n": 6,
    "debut": "a5_studio",
    "titre": "La dernière émission",
    "sous_titre": "La vôtre."
@@ -116,7 +122,10 @@
   "m_lemaire": "Le docteur Lemaire",
   "m_euphemie": "Euphémie, au téléphone",
   "lafleur": "Monsieur Lafleur",
-  "lafleur_radio": "Monsieur Lafleur, à l'antenne"
+  "lafleur_radio": "Monsieur Lafleur, à l'antenne",
+  "leonie": "Léonie",
+  "leonie_bande": "Léonie, sur la bande",
+  "hippolyte": "Monsieur Hippolyte"
  },
  "acteurs": {
   "desire": {
@@ -2934,6 +2943,1425 @@
      ]
     }
    ]
+  },
+  "leonie": {
+   "genre": "personne",
+   "corps": "Female_Adult_03",
+   "sexe": "F",
+   "nom": "Léonie",
+   "voix": "La sœur aînée : claire, chaude, un peu trop gaie, puis très calme.",
+   "voix_en": "A forty five year old woman from New Orleans speaking French with a soft Louisiana accent. Clear, warm, medium-high female voice, a little too cheerful, that can turn suddenly flat and very calm. Film acting.",
+   "graine": 782
+  },
+  "leonie_bande": {
+   "genre": "personne",
+   "corps": "Female_Adult_03",
+   "sexe": "F",
+   "nom": "Léonie, sur la bande",
+   "voix": "La même, deux ans plus tôt, au téléphone.",
+   "voix_en": "A forty five year old woman from New Orleans speaking French with a soft Louisiana accent. Clear, warm, medium-high female voice, a little too cheerful, that can turn suddenly flat and very calm. Film acting.",
+   "graine": 782,
+   "filtre": "bande"
+  },
+  "hippolyte": {
+   "genre": "personne",
+   "corps": "Male_Adult_09",
+   "sexe": "M",
+   "nom": "Monsieur Hippolyte",
+   "voix": "Revenant professionnel : poli, sec, précis, jamais un mot plus haut.",
+   "voix_en": "A fifty five year old man from Louisiana speaking French. Medium-low, polite, precise, dry male voice of a tired travelling salesman, unhurried, never raised, faintly amused.",
+   "graine": 783
+  },
+  "couvert": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      55,
+      90,
+      4
+     ],
+     "p": [
+      0,
+      0,
+      72
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      7,
+      7,
+      70
+     ],
+     "p": [
+      0,
+      0,
+      36
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      2
+     ],
+     "p": [
+      4,
+      -26,
+      75
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      13,
+      13,
+      3
+     ],
+     "p": [
+      4,
+      -26,
+      77
+     ],
+     "couleur": [
+      0.11,
+      0.02,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      24,
+      24,
+      2
+     ],
+     "p": [
+      4,
+      26,
+      75
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      12,
+      12,
+      3
+     ],
+     "p": [
+      2,
+      25,
+      77
+     ],
+     "couleur": [
+      0.11,
+      0.02,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      5,
+      5,
+      1
+     ],
+     "p": [
+      11,
+      32,
+      76.5
+     ],
+     "couleur": [
+      0.6,
+      0.4,
+      0.01
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      17,
+      2,
+      1
+     ],
+     "p": [
+      4,
+      -42,
+      75
+     ],
+     "couleur": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      17,
+      2,
+      1
+     ],
+     "p": [
+      4,
+      10,
+      75
+     ],
+     "couleur": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      8,
+      8,
+      9
+     ],
+     "p": [
+      -18,
+      -16,
+      79
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      8,
+      8,
+      9
+     ],
+     "p": [
+      -18,
+      16,
+      79
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      20,
+      0,
+      125
+     ],
+     "candelas": 1.2,
+     "rayon": 230,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
+  },
+  "chaise_leonie": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      44,
+      46,
+      5
+     ],
+     "p": [
+      -6,
+      0,
+      42
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      46,
+      50
+     ],
+     "p": [
+      -27,
+      0,
+      69
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    }
+   ]
+  },
+  "chaise_vide": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      44,
+      46,
+      5
+     ],
+     "p": [
+      -6,
+      0,
+      42
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      46,
+      50
+     ],
+     "p": [
+      -27,
+      0,
+      69
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    }
+   ]
+  },
+  "chaise_hip": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      44,
+      46,
+      5
+     ],
+     "p": [
+      -6,
+      0,
+      42
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      46,
+      50
+     ],
+     "p": [
+      -27,
+      0,
+      69
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      12,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      5,
+      5,
+      40
+     ],
+     "p": [
+      -25,
+      -19,
+      20
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    }
+   ]
+  },
+  "chapeau_gab": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      33,
+      33,
+      2
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.5,
+      0.33,
+      0.045
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      20,
+      20,
+      12
+     ],
+     "p": [
+      0,
+      0,
+      7
+     ],
+     "couleur": [
+      0.5,
+      0.33,
+      0.045
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      20.6,
+      20.6,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      3
+     ],
+     "couleur": [
+      0.25,
+      0.008,
+      0.006
+     ]
+    }
+   ]
+  },
+  "chapeau_hip": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      33,
+      33,
+      2
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.5,
+      0.33,
+      0.045
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      20,
+      20,
+      12
+     ],
+     "p": [
+      0,
+      0,
+      7
+     ],
+     "couleur": [
+      0.5,
+      0.33,
+      0.045
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      20.6,
+      20.6,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      3
+     ],
+     "couleur": [
+      0.25,
+      0.008,
+      0.006
+     ]
+    }
+   ]
+  },
+  "lettre_gab": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      21,
+      15,
+      0.4
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.55,
+      0.48,
+      0.33
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      21,
+      15,
+      0.4
+     ],
+     "p": [
+      1,
+      2,
+      0.5
+     ],
+     "couleur": [
+      0.55,
+      0.48,
+      0.33
+     ],
+     "rot": [
+      0,
+      14,
+      0
+     ]
+    }
+   ]
+  },
+  "boite_cartes": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      20,
+      28,
+      9
+     ],
+     "p": [
+      0,
+      0,
+      4.5
+     ],
+     "couleur": [
+      0.25,
+      0.008,
+      0.006
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      14,
+      9,
+      0.5
+     ],
+     "p": [
+      2,
+      0,
+      9.5
+     ],
+     "couleur": [
+      0.55,
+      0.48,
+      0.33
+     ],
+     "rot": [
+      0,
+      20,
+      0
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      14,
+      9,
+      0.5
+     ],
+     "p": [
+      -3,
+      4,
+      10
+     ],
+     "couleur": [
+      0.2,
+      0.3,
+      0.4
+     ],
+     "rot": [
+      0,
+      -12,
+      0
+     ]
+    }
+   ]
+  },
+  "table_cafe": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cylinder",
+     "taille": [
+      62,
+      62,
+      3
+     ],
+     "p": [
+      0,
+      0,
+      71
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      6,
+      6,
+      70
+     ],
+     "p": [
+      0,
+      0,
+      35
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      15,
+      11,
+      3
+     ],
+     "p": [
+      6,
+      -6,
+      75
+     ],
+     "couleur": [
+      0.45,
+      0.22,
+      0.05
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      15,
+      11,
+      2
+     ],
+     "p": [
+      6,
+      -6,
+      77.4
+     ],
+     "couleur": [
+      0.2,
+      0.04,
+      0.02
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      15,
+      11,
+      3
+     ],
+     "p": [
+      6,
+      -6,
+      79.8
+     ],
+     "couleur": [
+      0.45,
+      0.22,
+      0.05
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      8,
+      8,
+      10
+     ],
+     "p": [
+      -10,
+      15,
+      77
+     ],
+     "couleur": [
+      0.55,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      30,
+      130
+     ],
+     "candelas": 1.0,
+     "rayon": 220,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
+  },
+  "vestiaire": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      300,
+      52,
+      4
+     ],
+     "p": [
+      0,
+      0,
+      90
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      6,
+      6,
+      90
+     ],
+     "p": [
+      -145,
+      0,
+      45
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      6,
+      6,
+      90
+     ],
+     "p": [
+      145,
+      0,
+      45
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cube",
+     "taille": [
+      300,
+      2,
+      16
+     ],
+     "p": [
+      0,
+      -26,
+      80
+     ],
+     "couleur": [
+      0.07,
+      0.035,
+      0.015
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      30,
+      30,
+      2
+     ],
+     "p": [
+      -120,
+      4,
+      93
+     ],
+     "couleur": [
+      0.02,
+      0.012,
+      0.008
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      12
+     ],
+     "p": [
+      -120,
+      4,
+      99
+     ],
+     "couleur": [
+      0.02,
+      0.012,
+      0.008
+     ]
+    },
+    {
+     "texte": "MARI. BREAUX",
+     "p": [
+      -120,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      30,
+      30,
+      2
+     ],
+     "p": [
+      -72,
+      4,
+      93
+     ],
+     "couleur": [
+      0.2,
+      0.12,
+      0.05
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      12
+     ],
+     "p": [
+      -72,
+      4,
+      99
+     ],
+     "couleur": [
+      0.2,
+      0.12,
+      0.05
+     ]
+    },
+    {
+     "texte": "FRÈRE. DUGAS",
+     "p": [
+      -72,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      30,
+      30,
+      2
+     ],
+     "p": [
+      -24,
+      4,
+      93
+     ],
+     "couleur": [
+      0.05,
+      0.05,
+      0.055
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      12
+     ],
+     "p": [
+      -24,
+      4,
+      99
+     ],
+     "couleur": [
+      0.05,
+      0.05,
+      0.055
+     ]
+    },
+    {
+     "texte": "FIANCÉ. ROY",
+     "p": [
+      -24,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      30,
+      30,
+      2
+     ],
+     "p": [
+      24,
+      4,
+      93
+     ],
+     "couleur": [
+      0.3,
+      0.27,
+      0.2
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      12
+     ],
+     "p": [
+      24,
+      4,
+      99
+     ],
+     "couleur": [
+      0.3,
+      0.27,
+      0.2
+     ]
+    },
+    {
+     "texte": "ONCLE. HOUMA",
+     "p": [
+      24,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      30,
+      30,
+      2
+     ],
+     "p": [
+      72,
+      4,
+      93
+     ],
+     "couleur": [
+      0.03,
+      0.05,
+      0.09
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      19,
+      19,
+      12
+     ],
+     "p": [
+      72,
+      4,
+      99
+     ],
+     "couleur": [
+      0.03,
+      0.05,
+      0.09
+     ]
+    },
+    {
+     "texte": "MARI. SAVOIE",
+     "p": [
+      72,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "forme": "Cylinder",
+     "taille": [
+      3,
+      3,
+      24
+     ],
+     "p": [
+      122,
+      4,
+      104
+     ],
+     "couleur": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "texte": "MARI. LÉONIE",
+     "p": [
+      122,
+      -27.5,
+      80
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ],
+     "corps_lettres": 8,
+     "couleur": [
+      0.9,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      -110,
+      210
+     ],
+     "candelas": 3.0,
+     "rayon": 520,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
+  },
+  "tas_chaussures": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "mesh": "/Game/Histoires/Dur/SM_chaussures"
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      60,
+      -40,
+      110
+     ],
+     "candelas": 0.8,
+     "rayon": 220,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
+  },
+  "fiche_leonie": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "forme": "Cube",
+     "taille": [
+      18,
+      12,
+      0.5
+     ],
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "couleur": [
+      0.55,
+      0.48,
+      0.33
+     ]
+    }
+   ]
+  },
+  "bobine_leonie": {
+   "genre": "decor",
+   "pieces": [
+    {
+     "mesh": "/Game/Histoires/Dur/SM_bobine"
+    },
+    {
+     "genre_piece": "lampe",
+     "p": [
+      0,
+      -25,
+      45
+     ],
+     "candelas": 0.7,
+     "rayon": 150,
+     "couleur": [
+      1.0,
+      0.62,
+      0.3
+     ]
+    }
+   ]
   }
  },
  "voix_off": {
@@ -5268,6 +6696,2378 @@
        "jeu": "satisfait",
        "jeu_tts": "Satisfied, warm, lilting."
       }
+     ]
+    }
+   ],
+   "suite": "b_debut"
+  },
+  "b_debut": {
+   "type": "cinema",
+   "cacher_joueur": true,
+   "nom": "leonie_debut",
+   "moment": "aube",
+   "joueur": [
+    -5270,
+    18420,
+    20
+   ],
+   "cap": -90,
+   "presents": {
+    "chaise_leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0
+    },
+    "couvert": {
+     "a": [
+      -5325,
+      18162,
+      20
+     ],
+     "cap": 0
+    },
+    "chaise_vide": {
+     "a": [
+      -5330,
+      18272,
+      20
+     ],
+     "cap": 0
+    },
+    "poste": {
+     "a": [
+      -5352,
+      17915,
+      20
+     ],
+     "cap": 0
+    },
+    "lampe_fenetre": {
+     "a": [
+      -5436,
+      18150,
+      190
+     ],
+     "cap": 0,
+     "flot": true
+    },
+    "lettre_gab": {
+     "a": [
+      -5305,
+      18150,
+      95
+     ],
+     "cap": 20
+    },
+    "boite_cartes": {
+     "a": [
+      -5338,
+      18190,
+      94
+     ],
+     "cap": -15
+    },
+    "leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "chapeau_gab": {
+     "a": [
+      -5336,
+      18272,
+      66
+     ],
+     "cap": 0,
+     "flot": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      -4600,
+      17350,
+      460
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 40,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/cloches_heure_0",
+       "volume": 0.6,
+       "portee": 0
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Six heures. Les réverbères s'éteignent l'un après l'autre. Une seule fenêtre reste allumée.",
+       "jeu": "bas, lent",
+       "jeu_tts": "Low, slow, dawn quiet."
+      }
+     ],
+     "vers": [
+      -4950,
+      17750,
+      300
+     ],
+     "fondu": true
+    },
+    {
+     "duree": 9,
+     "de": [
+      "leonie",
+      105,
+      75,
+      165
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      105
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Léonie, votre sœur aînée. Depuis deux ans, elle met deux assiettes et laisse la lampe pour Gabriel, son mari, parti travailler à Mobile.",
+       "jeu": "posé, sans appuyer",
+       "jeu_tts": "Matter-of-fact, gentle."
+      }
+     ],
+     "lumiere": 3
+    },
+    {
+     "duree": 9,
+     "de": [
+      -5232,
+      18320,
+      165
+     ],
+     "regarde": [
+      "couvert",
+      0,
+      0,
+      78
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Bonjour, {nom}. Tu vois la lampe ? C'est la personne qui t'aime le plus. Elle écoute à quatre heures.",
+       "jeu": "tendre, menaçant sans le dire",
+       "jeu_tts": "Tender morning voice, very close, the threat hidden in the affection."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 3
+    },
+    {
+     "duree": 8,
+     "de": [
+      "chaise_vide",
+      120,
+      60,
+      135
+     ],
+     "regarde": [
+      "chaise_vide",
+      0,
+      0,
+      62
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Moi aussi, j'écris des lettres. J'ai une très belle écriture d'homme parti.",
+       "jeu": "gourmand",
+       "jeu_tts": "Savouring, soft, amused."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4
+    },
+    {
+     "duree": 8,
+     "de": [
+      "leonie",
+      100,
+      -45,
+      148
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      116
+     ],
+     "champ": 29,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Ce matin, elle a reçu une lettre de Mobile. Vous, vous n'avez rien envoyé depuis Noël.",
+       "jeu": "très calme, le coup porte",
+       "jeu_tts": "Very calm, then a heavy beat on the second sentence."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4
+    }
+   ],
+   "suite": "b_leonie"
+  },
+  "b_leonie": {
+   "type": "parler",
+   "base": "b_debut",
+   "objectif": "Parlez à Léonie",
+   "qui": "leonie",
+   "dialogue": "leonie",
+   "auto": true,
+   "distance": 420,
+   "lumiere": 4,
+   "presents": {
+    "leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0,
+     "anim": "sit_chair_idle_neutral_01",
+     "regarde": "joueur"
+    }
+   },
+   "suite": "b_indices"
+  },
+  "b_indices": {
+   "type": "examiner",
+   "base": "b_debut",
+   "objectif": "Regardez ce que Gabriel a laissé",
+   "presents": {
+    "leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0,
+     "cache": true
+    }
+   },
+   "objets": [
+    {
+     "a": [
+      -5298,
+      18140,
+      96
+     ],
+     "invite": "F  Lire la lettre de Gabriel",
+     "titre": "La lettre de Gabriel",
+     "image": "lettre.png",
+     "texte": "« Ma Léonie. Je rentre. Allume la radio à quatre heures, je te dirai pourquoi je suis resté si longtemps dans l'eau. » C'est son écriture, presque. Mais « je pense à tes mains », c'est une phrase à vous. Dans la marge, au crayon : « ici, elle pleure ».",
+     "retenir": "oncle_desire.b_lettre",
+     "distance": 180
+    },
+    {
+     "a": [
+      -5338,
+      18192,
+      96
+     ],
+     "invite": "F  Ouvrir la boîte à biscuits",
+     "titre": "Les cartes de Mobile",
+     "image": "cartes.png",
+     "texte": "Vingt-trois cartes : le port, la cathédrale de là-bas, un héron. « Il fait chaud, je pense à tes mains. » Toutes signées Gabriel. Toutes écrites de votre main. Elle les a rangées par date, sous un ruban.",
+     "retenir": "oncle_desire.b_cartes",
+     "distance": 180
+    },
+    {
+     "a": [
+      -5318,
+      18188,
+      90
+     ],
+     "invite": "F  Regarder la seconde assiette",
+     "titre": "La seconde assiette",
+     "texte": "Des haricots rouges et du riz, la fourchette à gauche : Gabriel était gaucher. Quelqu'un a mangé, cette nuit. Il a laissé une noisette de moutarde au bord. Gabriel ne supportait pas la moutarde.",
+     "retenir": "oncle_desire.b_moutarde",
+     "distance": 180
+    },
+    {
+     "a": [
+      -5336,
+      18272,
+      66
+     ],
+     "invite": "F  Toucher le chapeau",
+     "titre": "Le chapeau jaune",
+     "texte": "La paille dégoutte encore sur le siège. Il n'a pas plu depuis huit jours. La dernière fois que vous l'avez vu, il tournait sur l'eau noire, au pied de la levée. Vous aviez les mains dans les poches.",
+     "retenir": "oncle_desire.b_chapeau",
+     "distance": 180
+    }
+   ],
+   "suite": "b_arrive"
+  },
+  "b_arrive": {
+   "type": "cinema",
+   "cacher_joueur": true,
+   "nom": "leonie_arrive",
+   "presents": {
+    "chaise_leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0
+    },
+    "couvert": {
+     "a": [
+      -5325,
+      18162,
+      20
+     ],
+     "cap": 0
+    },
+    "chaise_vide": {
+     "a": [
+      -5330,
+      18272,
+      20
+     ],
+     "cap": 0
+    },
+    "poste": {
+     "a": [
+      -5352,
+      17915,
+      20
+     ],
+     "cap": 0
+    },
+    "lampe_fenetre": {
+     "a": [
+      -5436,
+      18150,
+      190
+     ],
+     "cap": 0,
+     "flot": true
+    },
+    "lettre_gab": {
+     "a": [
+      -5305,
+      18150,
+      95
+     ],
+     "cap": 20
+    },
+    "boite_cartes": {
+     "a": [
+      -5338,
+      18190,
+      94
+     ],
+     "cap": -15
+    },
+    "chapeau_gab": {
+     "a": [
+      -5336,
+      18272,
+      66
+     ],
+     "cap": 0,
+     "flot": true
+    },
+    "hippolyte": {
+     "a": [
+      -4750,
+      18200,
+      20
+     ],
+     "cap": 180
+    },
+    "chapeau_hip": {
+     "main": "hippolyte",
+     "os": "Bip01-Head",
+     "decale": [
+      19,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      -5250,
+      18460,
+      175
+     ],
+     "regarde": [
+      "hippolyte",
+      0,
+      0,
+      122
+     ],
+     "champ": 44,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "va": [
+        [
+         -5170,
+         18205,
+         20
+        ],
+        [
+         -5255,
+         18238,
+         20
+        ]
+       ],
+       "vitesse": 85
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Un homme remonte la rue en boitant. Il s'arrête, recommence, et boite mieux.",
+       "jeu": "attentif",
+       "jeu_tts": "Attentive, low."
+      }
+     ],
+     "fondu": true
+    },
+    {
+     "duree": 10,
+     "de": [
+      -5378,
+      18350,
+      172
+     ],
+     "regarde": [
+      "hippolyte",
+      0,
+      0,
+      142
+     ],
+     "champ": 38,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "tourne": "lampe_fenetre"
+      },
+      {
+       "t": 0.8,
+       "qui": "hippolyte",
+       "dit": "« Léonie. C'est moi. » Non. « Ma Léonie, me voilà. » Voilà. Plus mouillée, la voix.",
+       "jeu": "répète, essaie deux voix",
+       "jeu_tts": "Rehearsing lines under his breath, trying two different tones, then satisfied."
+      }
+     ],
+     "lumiere": 3
+    },
+    {
+     "duree": 9,
+     "de": [
+      -5238,
+      18420,
+      172
+     ],
+     "regarde": [
+      "chaise_vide",
+      0,
+      0,
+      90
+     ],
+     "champ": 36,
+     "actions": [
+      {
+       "t": 1.8,
+       "son": "/Game/Sons/bayou_plouf_0",
+       "volume": 0.3,
+       "portee": 0
+      },
+      {
+       "t": 2.0,
+       "qui": "chapeau_gab",
+       "montre": false
+      },
+      {
+       "t": 2.0,
+       "qui": "chapeau_hip",
+       "montre": true
+      },
+      {
+       "t": 2.4,
+       "qui": "narrateur",
+       "dit": "Il prend le chapeau sur la chaise et s'en coiffe. L'eau lui coule dans le col. Il ne bronche pas.",
+       "jeu": "retenu",
+       "jeu_tts": "Restrained, uneasy."
+      }
+     ]
+    }
+   ],
+   "suite": "b_filature"
+  },
+  "b_filature": {
+   "type": "filer",
+   "objectif": "Suivez l'homme au chapeau jaune sans vous montrer",
+   "qui": "hippolyte",
+   "chemin": [
+    [
+     -5150,
+     18200,
+     20
+    ],
+    [
+     -4750,
+     18200,
+     20
+    ],
+    [
+     -4750,
+     19800,
+     20
+    ],
+    [
+     -4750,
+     21350,
+     20
+    ],
+    [
+     -4300,
+     21900,
+     20
+    ],
+    [
+     -3200,
+     21900,
+     20
+    ],
+    [
+     -3000,
+     22200,
+     20
+    ]
+   ],
+   "vitesse": 112,
+   "trop_pres": 380,
+   "trop_loin": 3000,
+   "portee": 1300,
+   "essai_ecart": 1000,
+   "vu_texte": "Il se retourne et vous salue du chapeau : « Jamais pendant les répétitions. » Recommencez.",
+   "echec": "b_filature",
+   "reprise": [
+    -5285,
+    18340,
+    20,
+    -20
+   ],
+   "presents": {
+    "hippolyte": {
+     "a": [
+      -5150,
+      18200,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01"
+    },
+    "chapeau_hip": {
+     "main": "hippolyte",
+     "os": "Bip01-Head",
+     "decale": [
+      19,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   },
+   "pauses": [
+    {
+     "i": 1,
+     "duree": 7.0,
+     "actions": [
+      {
+       "t": 0,
+       "qui": "hippolyte",
+       "dit": "« J'ai pensé à toi tous les soirs, sur le port. » Les ports, ça marche toujours.",
+       "jeu": "répète, content de lui",
+       "jeu_tts": "Rehearsing, then dry satisfaction."
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "duree": 8.0,
+     "regard": true,
+     "actions": [
+      {
+       "t": 0,
+       "qui": "desire_radio",
+       "dit": "Trente-deux maris, cet homme-là. Aucun ne s'est plaint. Deux femmes l'ont gardé.",
+       "jeu": "admiratif, confidentiel",
+       "jeu_tts": "Low admiring commentary, intimate."
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "duree": 8.5,
+     "actions": [
+      {
+       "t": 0,
+       "qui": "hippolyte",
+       "dit": "La fourchette à gauche. La moutarde, jamais. La moutarde, jamais, imbécile.",
+       "jeu": "se gronde",
+       "jeu_tts": "Scolding himself quietly, irritated."
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "duree": 9.0,
+     "regard": true,
+     "actions": [
+      {
+       "t": 0,
+       "qui": "hippolyte",
+       "dit": "« Allume la radio, ma douce. » Ma douce, ou mon cœur ? Il disait comment, le mort ?",
+       "jeu": "cherche, le dernier mot sec",
+       "jeu_tts": "Searching for the right words; the last two words flat and casual."
+      }
+     ]
+    }
+   ],
+   "suite": "b_hippolyte"
+  },
+  "b_hippolyte": {
+   "type": "parler",
+   "objectif": "Abordez Monsieur Hippolyte",
+   "qui": "hippolyte",
+   "dialogue": "hippolyte",
+   "distance": 300,
+   "lumiere": 5,
+   "presents": {
+    "hippolyte": {
+     "a": [
+      -3000,
+      22200,
+      20
+     ],
+     "cap": -90,
+     "anim": "sit_chair_idle_neutral_01",
+     "regarde": "joueur"
+    },
+    "chaise_hip": {
+     "a": [
+      -3000,
+      22200,
+      20
+     ],
+     "cap": -90
+    },
+    "table_cafe": {
+     "a": [
+      -2935,
+      22170,
+      20
+     ],
+     "cap": 0
+    },
+    "chapeau_hip": {
+     "main": "hippolyte",
+     "os": "Bip01-Head",
+     "decale": [
+      19,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   },
+   "suite": "b_nuit"
+  },
+  "b_nuit": {
+   "type": "cinema",
+   "cacher_joueur": true,
+   "nom": "leonie_nuit",
+   "moment": "nuit",
+   "joueur": [
+    -3900,
+    22050,
+    20
+   ],
+   "cap": 30,
+   "presents": {
+    "vestiaire": {
+     "a": [
+      -3100,
+      22760,
+      20
+     ],
+     "cap": 0
+    },
+    "tas_chaussures": {
+     "a": [
+      -2885,
+      22760,
+      20
+     ],
+     "cap": 200
+    },
+    "table_cafe": {
+     "a": [
+      -2935,
+      22170,
+      20
+     ],
+     "cap": 0
+    },
+    "caisses": {
+     "a": [
+      -3450,
+      22160,
+      20
+     ],
+     "cap": 0
+    },
+    "fiche_leonie": {
+     "a": [
+      -3225,
+      22742,
+      114
+     ],
+     "cap": -10,
+     "flot": true
+    },
+    "bobine_leonie": {
+     "a": [
+      -2975,
+      22742,
+      113
+     ],
+     "cap": 180,
+     "flot": true
+    },
+    "neveu1": {
+     "a": [
+      -3700,
+      22560,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    },
+    "neveu2": {
+     "a": [
+      -2380,
+      22750,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "plans": [
+    {
+     "duree": 9,
+     "de": [
+      -3900,
+      21950,
+      420
+     ],
+     "regarde": [
+      "vestiaire",
+      0,
+      0,
+      60
+     ],
+     "champ": 42,
+     "actions": [
+      {
+       "t": 0.8,
+       "qui": "narrateur",
+       "dit": "La nuit tombée. Derrière le café fermé, deux neveux veillent sur une table où l'on range des chapeaux.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow, scene setting."
+      }
+     ],
+     "vers": [
+      -3600,
+      22300,
+      280
+     ],
+     "fondu": true
+    },
+    {
+     "duree": 8,
+     "de": [
+      -3000,
+      22520,
+      170
+     ],
+     "regarde": [
+      "vestiaire",
+      40,
+      0,
+      100
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Ne touche à rien, mon trésor. Chacun de ces messieurs a quelqu'un qui l'attend.",
+       "jeu": "affectueux",
+       "jeu_tts": "Affectionate warning."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 3
+    }
+   ],
+   "suite": "b_vestiaire"
+  },
+  "b_vestiaire": {
+   "type": "infiltrer",
+   "objectif": "Entrez dans la réserve aux costumes sans être vu{e|}",
+   "moment": "nuit",
+   "but": [
+    -3150,
+    22660,
+    20
+   ],
+   "rayon": 140,
+   "consigne": "Restez accroupi{e|}, passez dans leur dos. Les caisses cachent.",
+   "presents": {
+    "vestiaire": {
+     "a": [
+      -3100,
+      22760,
+      20
+     ],
+     "cap": 0
+    },
+    "tas_chaussures": {
+     "a": [
+      -2885,
+      22760,
+      20
+     ],
+     "cap": 200
+    },
+    "table_cafe": {
+     "a": [
+      -2935,
+      22170,
+      20
+     ],
+     "cap": 0
+    },
+    "caisses": {
+     "a": [
+      -3450,
+      22160,
+      20
+     ],
+     "cap": 0
+    },
+    "fiche_leonie": {
+     "a": [
+      -3225,
+      22742,
+      114
+     ],
+     "cap": -10,
+     "flot": true
+    },
+    "bobine_leonie": {
+     "a": [
+      -2975,
+      22742,
+      113
+     ],
+     "cap": 180,
+     "flot": true
+    },
+    "neveu1": {
+     "a": [
+      -3700,
+      22560,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    },
+    "neveu2": {
+     "a": [
+      -2380,
+      22750,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "gardes": [
+    {
+     "qui": "neveu1",
+     "ronde": [
+      [
+       -3700,
+       22560,
+       20
+      ],
+      [
+       -2350,
+       22560,
+       20
+      ]
+     ],
+     "vitesse": 70,
+     "champ": 80,
+     "portee": 620,
+     "ouie": 0.7,
+     "pauses": [
+      {
+       "i": 0,
+       "duree": 7,
+       "cap": 180,
+       "anim": "idle_look_around_02"
+      },
+      {
+       "i": 1,
+       "duree": 6,
+       "cap": 0,
+       "anim": "idle_waiting_01",
+       "dit": "Brosser les chapeaux, tous les soirs. Ils reviennent mouillés quand même.",
+       "jeu_tts": "Grumbling to himself, superstitious and tired."
+      }
+     ],
+     "doute": "Qui est là, à cette heure ?",
+     "doute_jeu_tts": "Sharp low call.",
+     "pris": "Les morts de mon oncle ne se visitent pas sans rendez-vous.",
+     "pris_jeu_tts": "Calm, menacing, devoted."
+    },
+    {
+     "qui": "neveu2",
+     "ronde": [
+      [
+       -2380,
+       22750,
+       20
+      ]
+     ],
+     "vitesse": 0,
+     "champ": 80,
+     "portee": 400,
+     "ouie": 0.45,
+     "doute": "Hippolyte ? C'est toi qui rentres ?",
+     "doute_jeu_tts": "Tense, suspicious.",
+     "pris": "Dehors. Ou on vous met une étiquette, à vous aussi.",
+     "pris_jeu_tts": "Cold and curt."
+    }
+   ],
+   "cachettes": [
+    {
+     "a": [
+      -3450,
+      22060,
+      20
+     ],
+     "rayon": 100
+    },
+    {
+     "a": [
+      -3420,
+      22260,
+      20
+     ],
+     "rayon": 90
+    }
+   ],
+   "diversions": [
+    {
+     "a": [
+      -3640,
+      22200,
+      20
+     ],
+     "invite": "F  Faire tinter les verres",
+     "garde": "neveu1",
+     "va": [
+      [
+       -3660,
+       22260,
+       20
+      ]
+     ],
+     "duree": 6,
+     "dit": "C'est toi, Hippolyte ? Tu as encore soif ?",
+     "jeu_tts": "Low weary mutter.",
+     "son": "/Game/Sons/verres_trinquent_0"
+    }
+   ],
+   "essai": [
+    {
+     "a": [
+      -3900,
+      22050,
+      20
+     ],
+     "debout": true
+    },
+    {
+     "a": [
+      -3450,
+      22060,
+      20
+     ]
+    },
+    {
+     "a": [
+      -3150,
+      22660,
+      20
+     ],
+     "guette": true
+    }
+   ],
+   "echec": "b_vestiaire",
+   "echec_texte": "« Il a dit de ne rien casser. » On vous raccompagne au trottoir. Recommencez.",
+   "reprise": [
+    -3900,
+    22050,
+    20,
+    30
+   ],
+   "suite": "b_fiches"
+  },
+  "b_fiches": {
+   "type": "examiner",
+   "base": "b_vestiaire",
+   "objectif": "Trouvez ce qu'il garde sur Léonie",
+   "presents": {
+    "neveu1": {
+     "a": [
+      -3700,
+      22560,
+      20
+     ],
+     "cap": 180,
+     "anim": "idle_waiting_01"
+    },
+    "neveu2": {
+     "a": [
+      -2380,
+      22750,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_02"
+    }
+   },
+   "objets": [
+    {
+     "a": [
+      -3070,
+      22740,
+      100
+     ],
+     "invite": "F  Compter les chapeaux",
+     "titre": "Les chapeaux des autres",
+     "texte": "Cinq chapeaux, chacun son étiquette : mari, frère, fiancé, oncle, mari. Le sixième crochet est vide. L'étiquette dit : « Mari. Léonie. Sortie ce matin, à rendre mouillée ».",
+     "retenir": "oncle_desire.b_chapeaux",
+     "distance": 170
+    },
+    {
+     "a": [
+      -2900,
+      22755,
+      30
+     ],
+     "invite": "F  Regarder les chaussures",
+     "titre": "Les chaussures",
+     "texte": "Il les prête à Hippolyte pour attraper la démarche. Une paire d'homme est encore pleine de vase séchée. À côté, une paire neuve, à votre pointure, sans étiquette.",
+     "retenir": "oncle_desire.b_chaussures",
+     "distance": 170
+    },
+    {
+     "a": [
+      -3225,
+      22742,
+      115
+     ],
+     "invite": "F  Lire la fiche « Léonie »",
+     "titre": "La fiche « Léonie »",
+     "image": "fiche.png",
+     "texte": "« Appel du 18 juin. Demande où est son mari. Sur la levée : un témoin, même sang, les mains dans les poches. Ne rien passer avant le vingtième mensonge. » Vingt-trois bâtons rouges. Le témoin, c'est vous.",
+     "retenir": "oncle_desire.b_fiche",
+     "distance": 170
+    },
+    {
+     "a": [
+      -2975,
+      22742,
+      115
+     ],
+     "invite": "F  Lancer la bobine « Juin »",
+     "titre": "La bobine de juin",
+     "texte": "Sur la boîte, de sa belle écriture : « Léonie. Juin. Ne pas couper. Elle pleure bien. »",
+     "retenir": "oncle_desire.b_bobine",
+     "distance": 170
+    }
+   ],
+   "suite": "b_appel"
+  },
+  "b_appel": {
+   "type": "cinema",
+   "cacher_joueur": true,
+   "nom": "leonie_appel",
+   "presents": {
+    "vestiaire": {
+     "a": [
+      -3100,
+      22760,
+      20
+     ],
+     "cap": 0
+    },
+    "tas_chaussures": {
+     "a": [
+      -2885,
+      22760,
+      20
+     ],
+     "cap": 200
+    },
+    "table_cafe": {
+     "a": [
+      -2935,
+      22170,
+      20
+     ],
+     "cap": 0
+    },
+    "caisses": {
+     "a": [
+      -3450,
+      22160,
+      20
+     ],
+     "cap": 0
+    },
+    "fiche_leonie": {
+     "a": [
+      -3225,
+      22742,
+      114
+     ],
+     "cap": -10,
+     "flot": true
+    },
+    "bobine_leonie": {
+     "a": [
+      -2975,
+      22742,
+      113
+     ],
+     "cap": 180,
+     "flot": true
+    },
+    "noye": {
+     "a": [
+      -150,
+      41850,
+      0
+     ],
+     "cap": -110,
+     "flot": true,
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 10,
+     "de": [
+      "bobine_leonie",
+      70,
+      -20,
+      45
+     ],
+     "regarde": [
+      "bobine_leonie",
+      0,
+      0,
+      4
+     ],
+     "champ": 26,
+     "actions": [
+      {
+       "t": 0.2,
+       "son": "/Game/Sons/carnet_0",
+       "volume": 1.2,
+       "portee": 0
+      },
+      {
+       "t": 1.2,
+       "qui": "leonie_bande",
+       "dit": "Mon oncle ? C'est la première fois que j'appelle. Mon mari n'est pas rentré depuis six jours.",
+       "jeu": "petite voix, polie",
+       "jeu_tts": "Small, polite, holding herself together on the phone."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 4
+    },
+    {
+     "duree": 8,
+     "de": [
+      -3300,
+      22420,
+      190
+     ],
+     "regarde": [
+      "vestiaire",
+      0,
+      0,
+      90
+     ],
+     "champ": 40,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie_bande",
+       "dit": "Si vous savez quelque chose, dites-le-moi doucement.",
+       "jeu": "la voix tremble",
+       "jeu_tts": "Trembling, very quiet."
+      }
+     ],
+     "vers": [
+      -3180,
+      22520,
+      160
+     ]
+    },
+    {
+     "duree": 12,
+     "de": [
+      "fiche_leonie",
+      30,
+      -55,
+      45
+     ],
+     "regarde": [
+      "fiche_leonie",
+      0,
+      0,
+      0
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie_bande",
+       "dit": "Et s'il est mort, dites-moi que c'est la faute de quelqu'un. N'importe qui. Je ne peux pas que ce soit juste de l'eau.",
+       "jeu": "s'effondre, puis supplie",
+       "jeu_tts": "Breaking down, then pleading with terrible clarity."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4
+    },
+    {
+     "duree": 11,
+     "de": [
+      110,
+      41610,
+      160
+     ],
+     "regarde": [
+      "noye",
+      0,
+      0,
+      0
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "noye",
+       "montre": true,
+       "images": "dures"
+      },
+      {
+       "t": 0.1,
+       "qui": "noye",
+       "va": [
+        [
+         -330,
+         42060,
+         0
+        ]
+       ],
+       "vitesse": 26,
+       "images": "dures"
+      },
+      {
+       "t": 0.4,
+       "son": "/Game/Sons/bayou_clapotis_0",
+       "volume": 1.4,
+       "portee": 0
+      },
+      {
+       "t": 2.0,
+       "qui": "narrateur",
+       "dit": "C'était juste de l'eau. Et quelqu'un au bord, les mains au chaud. Gabriel vous a regardé jusqu'à ce qu'il ne puisse plus.",
+       "jeu": "très lent, insoutenable",
+       "jeu_tts": "Very slow, restrained horror, no dramatics."
+      }
+     ],
+     "vers": [
+      -30,
+      41720,
+      110
+     ],
+     "fondu": true,
+     "lumiere": 2,
+     "sobre": {
+      "noir": true
+     }
+    },
+    {
+     "duree": 10,
+     "de": [
+      "bobine_leonie",
+      60,
+      25,
+      38
+     ],
+     "regarde": [
+      "bobine_leonie",
+      0,
+      0,
+      4
+     ],
+     "champ": 24,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/carnet_1",
+       "volume": 1.0,
+       "portee": 0
+      },
+      {
+       "t": 1.6,
+       "qui": "desire_radio",
+       "dit": "Je lui ai promis, mes choux. Elle aura quelqu'un. Toi, tu fais un très beau quelqu'un.",
+       "jeu": "en direct, tout près",
+       "jeu_tts": "Live, close, warm and pitiless."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 3
+    }
+   ],
+   "suite": "b_choix"
+  },
+  "b_choix": {
+   "type": "parler",
+   "base": "b_appel",
+   "objectif": "Décidez ce que Léonie saura",
+   "qui": "hippolyte",
+   "dialogue": "veille",
+   "auto": true,
+   "distance": 420,
+   "lumiere": 5,
+   "presents": {
+    "hippolyte": {
+     "a": [
+      -3280,
+      22620,
+      20
+     ],
+     "cap": 0,
+     "anim": "idle_neutral_01",
+     "regarde": "joueur"
+    },
+    "chapeau_hip": {
+     "main": "hippolyte",
+     "os": "Bip01-Head",
+     "decale": [
+      19,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    }
+   },
+   "suite": "b_quatre"
+  },
+  "b_quatre": {
+   "type": "cinema",
+   "cacher_joueur": true,
+   "nom": "leonie_quatre",
+   "moment": "nuit",
+   "joueur": [
+    -5270,
+    18420,
+    20
+   ],
+   "cap": -90,
+   "presents": {
+    "chaise_leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0
+    },
+    "couvert": {
+     "a": [
+      -5325,
+      18162,
+      20
+     ],
+     "cap": 0
+    },
+    "chaise_vide": {
+     "a": [
+      -5330,
+      18272,
+      20
+     ],
+     "cap": 0
+    },
+    "poste": {
+     "a": [
+      -5352,
+      17915,
+      20
+     ],
+     "cap": 0
+    },
+    "lampe_fenetre": {
+     "a": [
+      -5436,
+      18150,
+      190
+     ],
+     "cap": 0,
+     "flot": true
+    },
+    "lettre_gab": {
+     "a": [
+      -5305,
+      18150,
+      95
+     ],
+     "cap": 20
+    },
+    "boite_cartes": {
+     "a": [
+      -5338,
+      18190,
+      94
+     ],
+     "cap": -15
+    },
+    "leonie": {
+     "a": [
+      -5330,
+      18050,
+      20
+     ],
+     "cap": 0,
+     "anim": "sit_chair_idle_neutral_01"
+    },
+    "hippolyte": {
+     "a": [
+      -4900,
+      18600,
+      20
+     ],
+     "cap": 180,
+     "cache": true
+    },
+    "chapeau_hip": {
+     "main": "hippolyte",
+     "os": "Bip01-Head",
+     "decale": [
+      19,
+      1,
+      0
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "cache": true
+    }
+   },
+   "plans": [
+    {
+     "duree": 8,
+     "de": [
+      -4700,
+      17550,
+      420
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 38,
+     "actions": [
+      {
+       "t": 0.3,
+       "son": "/Game/Sons/cloches_quart_0",
+       "volume": 0.6,
+       "portee": 0
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Quatre heures. La lampe de Léonie est la seule de la rue. Elle vous a fait asseoir.",
+       "jeu": "bas",
+       "jeu_tts": "Low and tense."
+      }
+     ],
+     "vers": [
+      -5000,
+      17850,
+      280
+     ],
+     "fondu": true
+    },
+    {
+     "duree": 7,
+     "de": [
+      "leonie",
+      95,
+      30,
+      142
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Hier matin, tu as dit « bien sûr ». Alors vas-y. J'écoute.",
+       "jeu": "calme, confiante",
+       "jeu_tts": "Calm and trusting, which makes it worse."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_jure"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "leonie",
+      95,
+      30,
+      142
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Il vaut mieux ne pas savoir, hein ? Tu sais, toi. Regarde-moi.",
+       "jeu": "dure",
+       "jeu_tts": "Hard, quiet, accusing."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_pas"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "leonie",
+      95,
+      30,
+      142
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Hier tu n'as rien répondu. J'ai attendu toute la journée que tu répondes.",
+       "jeu": "usée",
+       "jeu_tts": "Worn out, very soft."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_muet"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "leonie",
+      115,
+      -40,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Vous lui dites tout, devant l'assiette froide. La levée. L'eau noire. Vos deux mains, au chaud.",
+       "jeu": "sans détour",
+       "jeu_tts": "Plain, unsparing, slow."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "leonie",
+      85,
+      35,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Tu étais là. Tu étais là, et tu m'envoyais le soleil de Mobile.",
+       "jeu": "d'une voix égale, effrayante",
+       "jeu_tts": "Perfectly level voice, devastated underneath."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 12,
+     "de": [
+      "leonie",
+      115,
+      -40,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Les cartes, je savais qu'elles n'étaient pas de lui. Il ne mettait jamais de point. J'ai cru qu'il avait une femme. J'aurais préféré.",
+       "jeu": "lasse, lucide",
+       "jeu_tts": "Tired, lucid, quiet; the last words barely there."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 11,
+     "de": [
+      -5235,
+      18330,
+      170
+     ],
+     "regarde": [
+      "couvert",
+      0,
+      0,
+      78
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Elle essuie la seconde assiette. Longtemps. Elle casse dans le torchon. Elle continue d'essuyer, avec les morceaux dedans.",
+       "jeu": "insoutenable, clinique",
+       "jeu_tts": "Clinical, unbearably slow."
+      },
+      {
+       "t": 3.6,
+       "son": "/Game/Sons/verre_pose_1",
+       "volume": 1.6,
+       "portee": 0
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "poste",
+      110,
+      40,
+      110
+     ],
+     "regarde": [
+      "poste",
+      0,
+      0,
+      68
+     ],
+     "champ": 26,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Tu m'as volé mon moment, mon trésor. Ça ne se fait pas. Je te garde pour la dernière.",
+       "jeu": "vexé, doux, promesse",
+       "jeu_tts": "Hurt velvet voice making a soft promise."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      -5235,
+      18340,
+      175
+     ],
+     "regarde": [
+      "couvert",
+      0,
+      0,
+      80
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Vous écrivez sur vos genoux, de l'écriture de Gabriel. Elle lit par-dessus votre épaule, pendant que vous signez.",
+       "jeu": "retenu",
+       "jeu_tts": "Restrained, the horror is in the calm."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "leonie",
+      85,
+      35,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Tu as mis un point au bout. Comme sur toutes les autres.",
+       "jeu": "très douce",
+       "jeu_tts": "Very gentle, and terribly clear."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "leonie",
+      115,
+      -40,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Ça ne fait rien. J'irai quand même à Mobile. Il faut bien qu'il soit quelque part.",
+       "jeu": "décidée, les yeux brillants",
+       "jeu_tts": "Feverish calm determination."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 11,
+     "de": [
+      -5200,
+      18240,
+      240
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      100
+     ],
+     "champ": 34,
+     "actions": [
+      {
+       "t": 0.3,
+       "qui": "leonie",
+       "va": [
+        [
+         -5180,
+         18100,
+         20
+        ],
+        [
+         -5180,
+         17300,
+         20
+        ]
+       ],
+       "vitesse": 60
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Le premier car part à cinq heures. Elle emporte les vingt-trois cartes pour reconnaître les rues. Elle ne sait pas nager.",
+       "jeu": "lent, sans commentaire",
+       "jeu_tts": "Slow, no comment, dread."
+      }
+     ],
+     "fondu": true,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "poste",
+      110,
+      40,
+      110
+     ],
+     "regarde": [
+      "poste",
+      0,
+      0,
+      68
+     ],
+     "champ": 26,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Elle éteint sa radio pour te faire plaisir. Une radio, ça se rallume.",
+       "jeu": "patient, gourmand",
+       "jeu_tts": "Patient and pleased."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      -5238,
+      18390,
+      175
+     ],
+     "regarde": [
+      "hippolyte",
+      0,
+      0,
+      120
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "place": [
+        -5250,
+        17960,
+        20
+       ],
+       "cap": 80
+      },
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "chapeau_hip",
+       "montre": true
+      },
+      {
+       "t": 0.8,
+       "qui": "hippolyte",
+       "dit": "Madame. Votre mari vit à Mobile avec une dame. Elle a les mains douces. Il ne pense plus à vous.",
+       "jeu": "débite, chapeau à la main",
+       "jeu_tts": "Delivering a rehearsed speech, solemn and smooth."
+      }
+     ],
+     "fondu": true,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "leonie",
+      85,
+      -30,
+      140
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Comment elle s'appelle ?",
+       "jeu": "immobile, avide",
+       "jeu_tts": "Very still, hungry for the answer."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 10,
+     "de": [
+      "hippolyte",
+      130,
+      30,
+      155
+     ],
+     "regarde": [
+      "hippolyte",
+      0,
+      0,
+      140
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 1.4,
+       "qui": "hippolyte",
+       "dit": "Rose. Elle s'appelle Rose.",
+       "jeu": "cherche, puis lâche n'importe quoi",
+       "jeu_tts": "A hesitation, then improvising badly."
+      },
+      {
+       "t": 5.0,
+       "qui": "leonie",
+       "dit": "Il avait horreur des roses.",
+       "jeu": "tout bas",
+       "jeu_tts": "Barely audible."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 11,
+     "de": [
+      -5230,
+      18340,
+      160
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      100
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Elle le croit quand même. Il lui fallait quelqu'un. Elle met vos cartes dans le poêle, une par une, et regarde votre écriture se tordre.",
+       "jeu": "lent",
+       "jeu_tts": "Slow, heavy."
+      }
+     ],
+     "fondu": true,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      "poste",
+      110,
+      40,
+      110
+     ],
+     "regarde": [
+      "poste",
+      0,
+      0,
+      68
+     ],
+     "champ": 26,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Une autre femme ! Je n'aurais pas osé. Tu me donnes des leçons, mon trésor.",
+       "jeu": "ravi",
+       "jeu_tts": "Delighted, soft laugh in the voice."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      -5232,
+      18130,
+      170
+     ],
+     "regarde": [
+      "hippolyte",
+      0,
+      0,
+      130
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "place": [
+        -5300,
+        17850,
+        20
+       ],
+       "cap": 95
+      },
+      {
+       "t": 0.0,
+       "qui": "hippolyte",
+       "montre": true
+      },
+      {
+       "t": 0.0,
+       "qui": "chapeau_hip",
+       "montre": true
+      },
+      {
+       "t": 0.6,
+       "son": "/Game/Sons/volet_bois_0",
+       "volume": 1.0,
+       "portee": 0
+      },
+      {
+       "t": 1.3,
+       "son": "/Game/Sons/volet_bois_0",
+       "volume": 1.0,
+       "portee": 0
+      },
+      {
+       "t": 2.4,
+       "qui": "hippolyte",
+       "dit": "Léonie. C'est moi. J'ai froid.",
+       "jeu": "la voix d'un autre, mouillée",
+       "jeu_tts": "Imitating another man: wet, weak, shivering."
+      }
+     ],
+     "fondu": true,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "leonie",
+      95,
+      -35,
+      145
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      116
+     ],
+     "champ": 29,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie",
+       "dit": "Gabriel ne disait jamais qu'il avait froid. Entre quand même.",
+       "jeu": "sait, et choisit",
+       "jeu_tts": "She knows, and chooses anyway; soft, resolved."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
+     "duree": 11,
+     "de": [
+      -5225,
+      18150,
+      175
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      120
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "leonie",
+       "va": [
+        [
+         -5305,
+         17920,
+         20
+        ]
+       ],
+       "vitesse": 70
+      },
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "Elle sait que ce n'est pas lui. Elle le serre contre elle, le chapeau trempé contre sa joue, et elle allume elle-même la radio.",
+       "jeu": "lent",
+       "jeu_tts": "Slow, painful."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
+     "duree": 11,
+     "de": [
+      "poste",
+      100,
+      45,
+      105
+     ],
+     "regarde": [
+      "poste",
+      0,
+      0,
+      68
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire_radio",
+       "dit": "Bonjour, Léonie. Tu voulais quelqu'un. Il est chez toi, assis à ta table. Les mains dans les poches.",
+       "jeu": "doux, lent, implacable",
+       "jeu_tts": "Gentle, slow, implacable."
+      }
+     ],
+     "flou": 2.0,
+     "fondu": true,
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
+     "duree": 9,
+     "de": [
+      "leonie",
+      75,
+      70,
+      165
+     ],
+     "regarde": [
+      "leonie",
+      0,
+      0,
+      114
+     ],
+     "champ": 32,
+     "actions": [
+      {
+       "t": 0.0,
+       "qui": "leonie",
+       "tourne": "joueur"
+      },
+      {
+       "t": 1.0,
+       "qui": "narrateur",
+       "dit": "Elle lâche l'inconnu. Elle vous regarde. Elle ne cligne pas.",
+       "jeu": "à voix basse",
+       "jeu_tts": "Very low."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_rien"
      ]
     }
    ],
@@ -9237,6 +13037,125 @@
      ]
     },
     {
+     "duree": 7,
+     "de": [
+      "desire",
+      92,
+      -36,
+      124
+     ],
+     "regarde": [
+      "desire",
+      0,
+      0,
+      110
+     ],
+     "champ": 24,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire",
+       "dit": "Puis, chez ta sœur, tu as enfin dit la vérité. Elle essuie encore la même assiette, avec les morceaux.",
+       "jeu": "velouté",
+       "jeu_tts": "Velvet late-night host, slow, fond and merciless."
+      }
+     ],
+     "flou": 2.2,
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "perpetue",
+      130,
+      30,
+      152
+     ],
+     "regarde": [
+      "perpetue",
+      0,
+      0,
+      140
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire",
+       "dit": "Puis, chez ta sœur, tu as écrit la vingt-quatrième carte. Elle est dans un car. Elle cherche un héron.",
+       "jeu": "velouté",
+       "jeu_tts": "Velvet late-night host, slow, fond and merciless."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 5,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "desire",
+      120,
+      45,
+      132
+     ],
+     "regarde": [
+      "desire",
+      0,
+      0,
+      108
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire",
+       "dit": "Puis, chez ta sœur, tu as payé un inconnu pour lui inventer une Rose. Elle a brûlé ton écriture.",
+       "jeu": "velouté",
+       "jeu_tts": "Velvet late-night host, slow, fond and merciless."
+      }
+     ],
+     "flou": 2.0,
+     "lumiere": 5,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      "studio_vif",
+      170,
+      -90,
+      150
+     ],
+     "regarde": [
+      "studio_vif",
+      0,
+      0,
+      90
+     ],
+     "champ": 36,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "desire",
+       "dit": "Puis, chez ta sœur, tu n'as rien fait. Un autre boit le café du mort, le chapeau sur la tête.",
+       "jeu": "velouté",
+       "jeu_tts": "Velvet late-night host, slow, fond and merciless."
+      }
+     ],
+     "lumiere": 3,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
      "duree": 6,
      "de": [
       "desire",
@@ -10143,6 +14062,114 @@
      ]
     },
     {
+     "duree": 8,
+     "de": [
+      -4990,
+      17640,
+      232
+     ],
+     "regarde": [
+      -5270,
+      17600,
+      100
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "La ligne trois sonne. C'est Léonie. Elle ne dit rien. Elle vous écoute respirer, jusqu'au matin.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -4990,
+      17640,
+      232
+     ],
+     "regarde": [
+      -5270,
+      17600,
+      100
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie_bande",
+       "dit": "Bonsoir. J'appelle de Mobile. Vous ne sauriez pas dans quelle rue habite mon mari ?",
+       "jeu": "polie, perdue",
+       "jeu_tts": "Polite, lost, hopeful, on a bad line."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -4990,
+      17640,
+      232
+     ],
+     "regarde": [
+      -5270,
+      17600,
+      100
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie_bande",
+       "dit": "Bonsoir. Vous qui savez tout, cette Rose, est-ce qu'elle est plus jolie que moi ?",
+       "jeu": "petite voix",
+       "jeu_tts": "Small, humiliated voice on the phone."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 8,
+     "de": [
+      -4990,
+      17640,
+      232
+     ],
+     "regarde": [
+      -5270,
+      17600,
+      100
+     ],
+     "champ": 30,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "leonie_bande",
+       "dit": "Bonsoir. Il dort. Il ronfle autrement qu'avant. Ne me dites pas qui c'est.",
+       "jeu": "chuchote, supplie",
+       "jeu_tts": "Whispering, pleading not to be told."
+      }
+     ],
+     "lumiere": 4,
+     "si": [
+      "oncle_desire.b_rien"
+     ]
+    },
+    {
      "duree": 10,
      "de": [
       "studio_vif",
@@ -10314,6 +14341,114 @@
        "qui": "fenetre_noire",
        "montre": true
       }
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      -4980,
+      17620,
+      232
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "C'est la lampe de Léonie. Elle sait tout, et elle la laisse encore allumée pour vous.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow."
+      }
+     ],
+     "si": [
+      "oncle_desire.b_aveu"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      -4980,
+      17620,
+      232
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "C'est la lampe de Léonie. Elle n'est pas partie. Elle voulait l'entendre de votre bouche.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow."
+      }
+     ],
+     "si": [
+      "oncle_desire.b_carte"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      -4980,
+      17620,
+      232
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "C'est la lampe de Léonie. Elle a brûlé votre écriture. Il lui restait votre voix.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow."
+      }
+     ],
+     "si": [
+      "oncle_desire.b_femme"
+     ]
+    },
+    {
+     "duree": 7,
+     "de": [
+      -4980,
+      17620,
+      232
+     ],
+     "regarde": [
+      "lampe_fenetre",
+      0,
+      0,
+      0
+     ],
+     "champ": 28,
+     "actions": [
+      {
+       "t": 0.4,
+       "qui": "narrateur",
+       "dit": "C'est la lampe de Léonie. Sur sa table, un chapeau jaune finit de goutter.",
+       "jeu": "bas",
+       "jeu_tts": "Low, slow."
+      }
+     ],
+     "si": [
+      "oncle_desire.b_rien"
      ]
     },
     {
@@ -11614,6 +15749,376 @@
      ],
      "retenir": [
       "oncle_desire.fin_deux"
+     ]
+    }
+   }
+  },
+  "leonie": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Te voilà. Tu as une figure de nuit blanche. Assieds-toi, j'ai fait du café pour deux. Enfin. Pour trois.",
+       "emotion": "chaleureux",
+       "jeu": "gaie, trop gaie",
+       "jeu_tts": "Bright, too bright, a little laugh in the words."
+      },
+      {
+       "qui": "leonie",
+       "texte": "Il m'a écrit. Une vraie lettre, cette fois. Pas une carte avec un héron. Quatre pages.",
+       "emotion": "emu",
+       "jeu": "le souffle court",
+       "jeu_tts": "Breathless with happiness.",
+       "geste": "sourit"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Montre-la-moi.",
+       "vers": "montre"
+      },
+      {
+       "texte": "Brûle-la. Ne la lis pas.",
+       "vers": "bruler"
+      }
+     ]
+    },
+    "montre": {
+     "vers": "rentre",
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Après. Laisse-moi te regarder. Tu as l'air de quelqu'un qui n'a pas dormi depuis deux ans.",
+       "emotion": "neutre",
+       "jeu": "le regard fixe, doux",
+       "jeu_tts": "Soft, but suddenly very attentive."
+      }
+     ]
+    },
+    "bruler": {
+     "vers": "rentre",
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "La brûler ? Tu ne m'as jamais demandé de brûler les cartes.",
+       "emotion": "mefiant",
+       "jeu": "le sourire s'arrête",
+       "jeu_tts": "The smile drops; flat and slow."
+      },
+      {
+       "qui": "leonie",
+       "texte": "Les cartes, tu les lisais par-dessus mon épaule. En souriant.",
+       "emotion": "neutre",
+       "jeu": "calme, précise",
+       "jeu_tts": "Calm, precise, quiet.",
+       "geste": "croise_les_bras"
+      }
+     ]
+    },
+    "rentre": {
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Il dit qu'il rentre. Et qu'à quatre heures, chez l'Oncle, il me dira pourquoi il est resté si longtemps.",
+       "emotion": "emu",
+       "jeu": "radieuse",
+       "jeu_tts": "Radiant, whispering it like a secret."
+      },
+      {
+       "qui": "leonie",
+       "texte": "Gabriel à la radio ! Lui qui raccrochait quand le facteur appelait.",
+       "emotion": "amuse",
+       "jeu": "rit, un peu faux",
+       "jeu_tts": "A small laugh that rings slightly false."
+      },
+      {
+       "qui": "leonie",
+       "texte": "Regarde, il a laissé son chapeau sur la chaise. Il a dû passer pendant que je dormais, ce timide.",
+       "emotion": "chaleureux",
+       "jeu": "attendrie",
+       "jeu_tts": "Tender, fond.",
+       "geste": "montre_du_doigt"
+      },
+      {
+       "qui": "leonie",
+       "texte": "Dis-moi. Si tu savais quelque chose sur lui, quelque chose de mauvais, tu me le dirais, toi ?",
+       "emotion": "trouble",
+       "jeu": "sans sourire, pour la première fois",
+       "jeu_tts": "For the first time without a smile; slow, pleading, looking straight at you."
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Bien sûr que je te le dirais.",
+       "vers": "jure"
+      },
+      {
+       "texte": "Il y a des choses qu'il vaut mieux ne pas savoir.",
+       "vers": "pas"
+      }
+     ],
+     "temps": 12,
+     "sinon": "muet"
+    },
+    "jure": {
+     "retenir": [
+      "oncle_desire.b_jure"
+     ],
+     "vers": "cheveux",
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Bien sûr. Toi, tu ne m'as jamais menti. C'est pour ça que je dors.",
+       "emotion": "chaleureux",
+       "jeu": "pose la main sur la vôtre",
+       "jeu_tts": "Warm, completely trusting.",
+       "geste": "sourit"
+      }
+     ]
+    },
+    "pas": {
+     "retenir": [
+      "oncle_desire.b_pas"
+     ],
+     "vers": "cheveux",
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Non. Il n'y en a pas. J'ai attendu deux ans : je veux tout, même le sale.",
+       "emotion": "agace",
+       "jeu": "sec, soudain",
+       "jeu_tts": "Suddenly hard and clear.",
+       "geste": "secoue_la_tete"
+      }
+     ]
+    },
+    "muet": {
+     "retenir": [
+      "oncle_desire.b_muet"
+     ],
+     "vers": "cheveux",
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Tu ne réponds pas. Bon. Gabriel aussi mettait du temps.",
+       "emotion": "triste",
+       "jeu": "attend, puis renonce",
+       "jeu_tts": "Waits, then lets it go, quietly hurt.",
+       "geste": "detourne_le_regard"
+      }
+     ]
+    },
+    "cheveux": {
+     "lignes": [
+      {
+       "qui": "leonie",
+       "texte": "Je vais me laver les cheveux. Il les aime mouillés. Lis, si tu veux. Tu connais son écriture mieux que moi.",
+       "emotion": "neutre",
+       "jeu": "légère, puis le regard qui reste",
+       "jeu_tts": "Light at first; the last sentence slow and level.",
+       "geste": "se_retourne"
+      }
+     ]
+    }
+   }
+  },
+  "hippolyte": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Vous suivez mal. Vous marchez comme un mari jaloux. J'en ai joué douze, je connais.",
+       "emotion": "amuse",
+       "jeu": "sans lever les yeux de son sandwich",
+       "jeu_tts": "Dry, polite, mouth half full, not looking up."
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "Hippolyte Fontenot. Revenant. Je fais les maris, les frères, un oncle de Houma. Tarif de nuit à partir de minuit.",
+       "emotion": "neutre",
+       "jeu": "représentant de commerce",
+       "jeu_tts": "Courteous salesman reciting his rates.",
+       "geste": "hoche_la_tete"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Qui vous paie ?",
+       "vers": "paie"
+      },
+      {
+       "texte": "Gabriel est mort.",
+       "vers": "mort"
+      }
+     ]
+    },
+    "paie": {
+     "vers": "fiche",
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "L'Oncle. Pour la préparer. Chez nous, on ne trompe personne. On prépare.",
+       "emotion": "neutre",
+       "jeu": "tranquille, professionnel",
+       "jeu_tts": "Calm, professional, almost kind."
+      }
+     ]
+    },
+    "mort": {
+     "vers": "fiche",
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Oui. On me donne toujours la fiche. Noyé un soir de juin, devant témoin. Le témoin avait les mains dans les poches.",
+       "emotion": "neutre",
+       "jeu": "lit de mémoire, puis regarde les mains",
+       "jeu_tts": "Reciting from memory, then a long look on the last sentence."
+      }
+     ]
+    },
+    "fiche": {
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "C'est elle qui a appelé, vous savez. La première semaine. Quatre minutes. Elle a demandé où il était.",
+       "emotion": "triste",
+       "jeu": "plus bas",
+       "jeu_tts": "Quieter, no more salesman."
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "L'Oncle a répondu qu'il cherchait. Il cherche avec beaucoup de soin. Ça lui a pris deux ans.",
+       "emotion": "neutre",
+       "jeu": "admiratif, glacé",
+       "jeu_tts": "Quiet professional admiration, chilling."
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "Vous ne me croyez pas ? Sa voix est à la réserve, derrière les tables, avec les chapeaux des autres. Les neveux dorment à moitié, la nuit.",
+       "emotion": "mefiant",
+       "jeu": "baisse la voix",
+       "jeu_tts": "Lowered, confidential.",
+       "geste": "montre_du_doigt"
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "Allez-y ce soir. Et laissez-moi finir mon sandwich. Je ne mange jamais en costume.",
+       "emotion": "bougon",
+       "jeu": "vexé, précis",
+       "jeu_tts": "Mildly offended, fussy.",
+       "geste": "soupire"
+      }
+     ]
+    }
+   }
+  },
+  "veille": {
+   "debut": "a",
+   "noeuds": {
+    "a": {
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Trois heures et demie. À quatre heures moins cinq, je frappe à son carreau.",
+       "emotion": "neutre",
+       "jeu": "regarde sa montre",
+       "jeu_tts": "Flat, practical, checking a watch."
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "Elle ouvre, je pleure, l'Oncle passe la bande. Elle apprend qui regardait, pendant qu'elle me tient dans ses bras.",
+       "emotion": "triste",
+       "jeu": "sans plaisir",
+       "jeu_tts": "No pleasure at all, low and slow."
+      },
+      {
+       "qui": "hippolyte",
+       "texte": "Alors ? Vous me payez, vous me remplacez, vous faites quoi ? Je suis payé à l'heure, pas à la réflexion.",
+       "emotion": "presse",
+       "jeu": "impatient, poli",
+       "jeu_tts": "Polite impatience.",
+       "geste": "hausse_les_epaules"
+      }
+     ],
+     "choix": [
+      {
+       "texte": "Je lui dis la vérité moi-même.",
+       "vers": "aveu"
+      },
+      {
+       "texte": "J'écris une dernière carte : qu'elle n'écoute pas.",
+       "vers": "carte"
+      },
+      {
+       "texte": "Voilà de l'argent. Dites-lui qu'il a une autre femme.",
+       "vers": "femme"
+      }
+     ],
+     "temps": 20,
+     "sinon": "rien"
+    },
+    "aveu": {
+     "retenir": [
+      "oncle_desire.b_aveu"
+     ],
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "La vérité. Ça, c'est un métier que je ne connais pas. Buvez son café avant. Pas après.",
+       "emotion": "emu",
+       "jeu": "presque respectueux",
+       "jeu_tts": "Almost respectful, dry.",
+       "geste": "hoche_la_tete"
+      }
+     ]
+    },
+    "carte": {
+     "retenir": [
+      "oncle_desire.b_carte"
+     ],
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Une carte. Les gens qui écrivent pour les morts, ça ne s'arrête jamais. Tenez, ma carte à moi, pour quand vous serez fatigué{e|}.",
+       "emotion": "amuse",
+       "jeu": "tend un carton",
+       "jeu_tts": "Gently amused, sincere job offer.",
+       "geste": "sourit"
+      }
+     ]
+    },
+    "femme": {
+     "retenir": [
+      "oncle_desire.b_femme"
+     ],
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Une autre femme. Très bien. Je la fais blonde ? Les blondes font plus mal.",
+       "emotion": "amuse",
+       "jeu": "compte les billets",
+       "jeu_tts": "Cheerful professional cruelty, counting bills.",
+       "geste": "hoche_la_tete"
+      }
+     ]
+    },
+    "rien": {
+     "retenir": [
+      "oncle_desire.b_rien"
+     ],
+     "lignes": [
+      {
+       "qui": "hippolyte",
+       "texte": "Vous ne dites rien. Très bien, je garde le costume.",
+       "emotion": "neutre",
+       "jeu": "boutonne sa veste",
+       "jeu_tts": "Quiet, final, buttoning his jacket.",
+       "geste": "se_retourne"
+      }
      ]
     }
    }

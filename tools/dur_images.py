@@ -199,6 +199,140 @@ def registre():
     return f
 
 
+def lettre():
+    """La lettre de « Gabriel » : à l'encre, et dans la marge, au crayon, la note de celui qui l'a montée."""
+    w, h = 1000, 1300
+    a = np.tile(np.array((222, 212, 182), float), (h, w, 1)) * (.9 + .18 * fbm(w, h, 260))[..., None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    for y in range(250, h - 90, 82):
+        d.line((70, y, w - 60, y), fill=(150, 164, 184), width=2)
+    encre = (26, 42, 112)
+    manuscrit(im, (600, 90), "Mobile, le dix-sept", 40, encre)
+    y = 193
+    for t in ("Ma Léonie,", "Je rentre. Allume la radio", "à quatre heures, je te dirai", "pourquoi je suis resté",
+              "si longtemps dans l'eau.", "Laisse la lampe. Laisse", "la deuxième assiette.", "", "Je pense à tes mains.", "", "                  Gabriel."):
+        if t:
+            manuscrit(im, (110, y), t, 58, encre)
+        y += 82
+    # au crayon, dans la marge
+    marge = Image.new("L", (360, 70), 0)
+    ImageDraw.Draw(marge).text((6, 6), "ici, elle pleure", font=police("Inkfree.ttf", 42), fill=235)
+    marge = marge.rotate(9, expand=True, resample=Image.BICUBIC)
+    im.paste(Image.new("RGB", marge.size, (78, 76, 74)), (630, 505), marge)
+    d.arc((590, 540, 660, 610), 100, 260, fill=(86, 84, 82), width=3)
+    a = np.asarray(im, float)
+    y_, x_ = np.mgrid[0:h, 0:w]
+    rond = np.hypot(x_ - 790, y_ - 1010) / 130 + .25 * (fbm(w, h, 50) - .5)        # l'auréole d'une tasse mouillée
+    a = melange(a, (150, 120, 76), np.exp(-((rond - 1.0) / .035) ** 2) * .55 + np.clip((1 - rond) * 3, 0, 1) * .12)
+    for k in (460, 880):                                                            # les plis
+        col = np.arange(h)
+        a *= (1 + .10 * np.exp(-((col - k) / 4) ** 2) - .16 * np.exp(-((col - k - 7) / 6) ** 2))[:, None, None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    sortie = lumiere(poser(np.zeros((1420, 1120, 3)) + (30, 20, 13), im, (560, 710), 1.6), (.34, .3))
+    f = HIST / "oncle_desire" / "images" / "lettre.png"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    if not VOULUS or f.stem in VOULUS:
+        sortie.resize((1000, 1268), Image.LANCZOS).save(f)
+    return f
+
+
+def cartes():
+    """Trois cartes postales de Mobile, et le dos de l'une d'elles."""
+    def vue(motif):
+        w, h = 560, 370
+        ciel = np.linspace(0, 1, h)[:, None, None]
+        a = np.array((232, 176, 120), float) * (1 - ciel) + np.array((110, 150, 170), float) * ciel
+        a = np.tile(a, (1, w, 1)) * (.9 + .2 * fbm(w, h, 90))[..., None]
+        c = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        d = ImageDraw.Draw(c)
+        d.rectangle((0, 250, w, h), fill=(56, 92, 112))
+        for i in range(26):
+            d.line((30 + i * 37 % w, 262 + i * 29 % 92, 70 + i * 37 % w, 262 + i * 29 % 92), fill=(150, 184, 190), width=3)
+        sombre = (38, 34, 40)
+        if motif == "port":
+            for x, k in ((60, 130), (250, 90), (430, 150)):
+                d.line((x, 250, x, k), fill=sombre, width=7)
+                d.line((x, k, x + 80, k + 40), fill=sombre, width=5)
+            d.polygon([(130, 252), (330, 252), (300, 290), (160, 290)], fill=sombre)
+        elif motif == "eglise":
+            d.rectangle((150, 170, 410, 250), fill=sombre)
+            for x in (170, 390):
+                d.rectangle((x - 24, 110, x + 24, 250), fill=sombre)
+                d.polygon([(x - 28, 112), (x, 40), (x + 28, 112)], fill=sombre)
+        else:
+            d.line((300, 330, 312, 230), fill=sombre, width=6)
+            d.line((340, 330, 326, 232), fill=sombre, width=6)
+            d.ellipse((270, 170, 380, 240), fill=sombre)
+            d.line((282, 190, 250, 100), fill=sombre, width=14)
+            d.ellipse((232, 80, 272, 108), fill=sombre)
+            d.line((236, 94, 170, 104), fill=sombre, width=6)
+        d.text((w // 2, 346), "SOUVENIR DE MOBILE, ALABAMA", font=police("timesbd.ttf", 26), fill=(236, 226, 196), anchor="mm")
+        bord = Image.new("RGB", (w + 36, h + 36), (226, 218, 196))
+        bord.paste(c, (18, 18))
+        return bord
+
+    dos = Image.new("RGB", (640, 420), (220, 208, 178))
+    d = ImageDraw.Draw(dos)
+    d.line((390, 30, 390, 390), fill=(120, 108, 90), width=2)
+    d.rectangle((530, 28, 608, 120), outline=(120, 60, 50), width=4)
+    for i in range(4):
+        d.line((420, 210 + i * 46, 610, 210 + i * 46), fill=(120, 108, 90), width=2)
+    encre = (26, 42, 112)
+    for i, t in enumerate(("Il fait chaud.", "Je pense à tes mains", "quand tu écosses", "les haricots.", "Ne veille pas trop tard.", "       Gabriel.")):
+        manuscrit(dos, (28, 40 + i * 58), t, 36, encre)
+    manuscrit(dos, (424, 176), "Mme Léonie", 30, encre)
+    manuscrit(dos, (424, 222), "rue Saint-Louis", 30, encre)
+    fond = np.zeros((900, 1200, 3)) + (44, 30, 19)
+    im = Image.fromarray((fond * (.8 + .4 * fbm(1200, 900, 140))[..., None]).astype(np.uint8))
+    for feuille, pos, angle in ((vue("port"), (380, 270), 9), (vue("eglise"), (820, 300), -12), (vue("heron"), (360, 620), -5)):
+        im = poser(np.asarray(im, float), feuille, pos, angle)
+    ImageDraw.Draw(im).line((40, 472, 300, 452, 610, 486, 1170, 440), fill=(108, 14, 22), width=15, joint="curve")   # le ruban défait
+    im = poser(np.asarray(im, float), dos, (790, 630), 4)
+    sortie = lumiere(im, (.4, .34))
+    f = HIST / "oncle_desire" / "images" / "cartes.png"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    if not VOULUS or f.stem in VOULUS:
+        sortie.save(f)
+    return f
+
+
+def fiche():
+    """La fiche de l'Oncle sur Léonie, tapée à la machine, avec ses bâtons."""
+    w, h = 1000, 660
+    a = np.tile(np.array((216, 204, 168), float), (h, w, 1)) * (.9 + .18 * fbm(w, h, 180))[..., None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    d.line((0, 120, w, 120), fill=(160, 62, 54), width=4)
+    for y in range(184, h - 20, 58):
+        d.line((0, y, w, y), fill=(136, 150, 168), width=2)
+    noir = (34, 28, 26)
+    d.text((50, 70), "LÉONIE", font=police("courbd.ttf", 62), fill=noir, anchor="lm")
+    d.text((950, 70), "rue Saint-Louis", font=police("cour.ttf", 32), fill=noir, anchor="rm")
+    for i, t in enumerate(("Appel du 18 juin.", "Demande où est son mari.", "Sur la levée : un témoin.", "Même sang. Mains dans les poches.",
+                           "Ne rien passer avant", "le vingtième mensonge.")):
+        d.text((50, 160 + i * 58), t, font=police("cour.ttf", 40), fill=noir, anchor="lm")
+    rouge = (132, 18, 14)
+    for i in range(23):
+        g, k = divmod(i, 5)
+        x, y = 90 + g * 130, 560
+        if k < 4:
+            d.line((x + k * 22, y - 2 * (i % 3), x + k * 22 + 4, y + 62), fill=rouge, width=6)
+        else:
+            d.line((x - 14, y + 48, x + 84, y + 12), fill=rouge, width=6)
+    manuscrit(im, (720, 565), "elle pleure bien", 38, (78, 76, 74))
+    a = np.asarray(im, float)
+    a = tache_sang(a, 955, 440, 30, 9)
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+    empreinte(im, 860, 250, 52, -24, couleur=(48, 40, 36), force=170)
+    sortie = lumiere(poser(np.zeros((820, 1180, 3)) + (26, 18, 12), im, (590, 410), -2.2), (.34, .3))
+    f = HIST / "oncle_desire" / "images" / "fiche.png"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    if not VOULUS or f.stem in VOULUS:
+        sortie.save(f)
+    return f
+
+
 if __name__ == "__main__":
-    for fn in (billet, registre):
+    for fn in (billet, registre, lettre, cartes, fiche):
         print(fn())
