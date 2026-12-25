@@ -291,15 +291,7 @@ def maitre_canne():
     return m
 
 
-def maitre_rien():
-    """Matière qui ne montre rien : posée à la place de la mousse d'une partie des chênes de l'allée (greffon VCFleuve, noms en « ~nu »)."""
-    m, g = nouveau("M_FRien", blend_mode=unreal.BlendMode.BLEND_MASKED)
-    g.sortie("masque", 0.)
-    fini(m)
-    return m
-
-
-MAITRES = dict(rien=("M_FRien", maitre_rien), sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne))
+MAITRES = dict(sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne))
 
 
 def materiaux():
@@ -348,13 +340,13 @@ SOLIDES = ("fv_sol_", "fv_maison", "fv_sucrerie", "fv_magasin", "fv_case", "fv_p
            "fv_garconniere", "fv_pigeonnier", "fv_citerne", "fv_poteau", "fv_cloture", "fv_barbele", "fv_grille", "fv_boite", "fv_panneau", "fv_borne", "fv_tonneau", "fv_caisses",
            "fv_banc", "fv_charrette", "fv_pompe", "fv_chaudron")
 VOXELS = ("fv_canne", "fv_saule", "fv_cheminee")
-AIRE = ("fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbele", "fv_fil", "fv_grille")
+AIRE = ("fv_chene", "fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbele", "fv_fil", "fv_grille")
 
 
 def maillages():
     src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")      # importer.py s'exécute à l'import : on n'en prend que les options FBX
     esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def import_fbx_propre")], esp)
+    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     marque = UE / "importes.json"
     vus = json.load(open(marque)) if marque.exists() else {}
     seuls = [q for q in ENV.get("VC_FLEUVE_MAILLES", "").split(",") if q]
@@ -368,6 +360,12 @@ def maillages():
     for i in range(0, len(fs), 12):
         L = []
         for f, _ in fs[i:i + 12]:
+            # la dalle reste dans le niveau : on la réimporte en place (import_fbx_propre : sinon un 2e réimport perd ses couleurs de sommet).
+            # Les autres sont posées au lancement par leur nom : on les refait à neuf, un réimport garde les emplacements de matière et les mêle
+            if f.stem.startswith(("fv_sol_", "fv_route", "fv_eau")):
+                esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")
+            elif EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
+                EAL.delete_asset(f"{SM}/SM_{f.stem}")
             t = unreal.AssetImportTask()
             for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True,
                              factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
@@ -415,7 +413,8 @@ def regle_maillage(n):
             log("forme non gardée", n, str(e)[:60])
     t = m.get_num_triangles(0)
     ns.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)
-    ns.set_editor_property("fallback_percent_triangles", 1. if n.startswith(SOLIDES) else min(1., 900 / max(1, t)))
+    # les chênes gardent un repli assez fin : à 900 triangles, leurs ombres tombaient en grands polygones
+    ns.set_editor_property("fallback_percent_triangles", 1. if n.startswith(SOLIDES) else .2 if n.startswith("fv_chene") else min(1., 900 / max(1, t)))
     b = m.get_editor_property("body_setup")
     if b:
         b.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE if n.startswith(SOLIDES) else unreal.CollisionTraceFlag.CTF_USE_DEFAULT, muet)

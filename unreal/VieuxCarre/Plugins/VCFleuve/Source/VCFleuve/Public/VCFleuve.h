@@ -142,6 +142,7 @@ private:
 	TArray<FVCFleuveLampe> Lampes;
 	TArray<FVCFleuveLieu> Lieux;
 	TArray<FBox> Maisons;
+	TArray<TWeakObjectPtr<class ULocalFogVolumeComponent>> Brumes;
 	TArray<FVCFleuveGens> Fixes;
 	TArray<FVCFleuveMarcheur> Marcheurs;
 	TArray<FVCFleuveVol> Mouettes, Vautours;
@@ -161,14 +162,14 @@ private:
 	double VapeurX = 0.0, VapeurY = 260.0, VapeurX0 = -1500.0, VapeurX1 = 1500.0;
 	float VapeurV = 2.6f, Corne = 20.f;
 
-	float Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f;
+	float Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Voute = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f;
 	int32 Trouves = 0, AuVolant = INDEX_NONE;
 	float OeilCap = 0.f, OeilZ = 0.f, TVol = 0.f;
 	bool bArriereVue = false;
 	FString InviteF;
 
 	// essai automatique (-VCFleuveEssai=dossier)
-	struct FVue { FString Nom, Action; FVector P; float Cap = 0, Tangage = 0, Heure = 10, Champ = 70, Duree = 4, Pluie = -1; };
+	struct FVue { FString Nom, Action; FVector P; float Cap = 0, Tangage = 0, Heure = 10, Champ = 70, Duree = 4, Pluie = -1; double Bateau = -1e9; };
 	TArray<FVue> Vues;
 	FString Dossier, Mesures;
 	int32 IVue = -1, NbDt = 0;

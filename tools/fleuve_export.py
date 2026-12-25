@@ -27,7 +27,7 @@ TEX = RACINE / "assets" / "textures"
 TEXB = RACINE / "assets" / "bayou" / "textures"
 arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 lit = lambda n, d: arg[arg.index(n) + 1] if n in arg else d
-LOTS = lit("--lots", "terrain,plantes,abords,magasin,maison,sucrerie,cases,fleuve").split(",")
+LOTS = lit("--lots", "terrain,plantes,abords,magasin,maison,sucrerie,cases,chenes,fleuve").split(",")
 SEUL = lit("--seul", "")
 T0 = time.time()
 
@@ -92,6 +92,9 @@ LIERRE = feuille("f_fv_lierre", (.028, .062, .012), (.070, .110, .028), .35, (.3
 FL_J = feuille("f_fleur_fv_jaune", (.60, .42, .012), (.70, .52, .03), .6)
 FL_M = feuille("f_fleur_fv_mauve", (.22, .10, .45), (.34, .17, .55), .6)
 ECORCE = tex("fv_ecorce", "jolcham_oak_bark_01", (.085, .065, .048), 1.0, gris=1.)
+ECORCE_CV = tex("fv_ecorce_chene", "jolcham_oak_bark_01", (.074, .063, .050), .9, crasse=.3, gris=1.)
+FEUILLE_CV = feuille("f_fv_chene", (.092, .130, .046), (.048, .072, .028), .45, (.40, .52, .12), balance=.25, fremir=.35)
+MOUSSE_CV = feuille("f_fv_mousse_chene", (.27, .29, .245), (.15, .17, .14), .8, (.30, .34, .24), balance=.9, fremir=.25)
 
 GRIS = tex("fv_bois_gris", "weathered_planks", (.20, .175, .145), .7, crasse=.55)
 GRIS_C = tex("fv_bois_clair", "weathered_planks", (.34, .28, .20), .8, crasse=.4)
@@ -117,9 +120,18 @@ FIL = uni("fv_fil_fer", (.11, .085, .065), .5, .8)
 BETON = tex("fv_beton", "concrete_floor_worn_001", (.28, .27, .24), .5, crasse=.6)
 PIERRE = tex("fv_pierre", "concrete_wall_003", (.50, .48, .42), .8, crasse=.7)
 CHAUX = tex("fv_chaux", "white_stucco", (.56, .54, .48), .8, crasse=.95)
+CHAUX_B = tex("fv_chaux_blanche", "white_stucco", (.66, .65, .59), .8, crasse=1.0)
 VITRE = uni("fv_vitre", (.012, .018, .020), .06, .25)
 NOIR = uni("fv_noir", (.006, .006, .006), .8)
-DRAP = uni("fv_drap", (.30, .28, .22), .85)
+PEINT_B = uni("fv_bateau_blanc", (.80, .80, .76), .4)
+MARBRE_N = uni("fv_marbre_noir", (.018, .018, .022), .12)
+DRAP = uni("fv_drap", (.33, .31, .25), .9)
+NAPPE = uni("fv_nappe", (.40, .34, .22), .9)
+MARBRE = uni("fv_marbre", (.50, .49, .45), .3)
+CRISTAL = uni("fv_cristal", (.55, .60, .62), .06, .75)
+PORCELAINE = uni("fv_porcelaine", (.52, .50, .42), .12)
+PORCELAINE_B = uni("fv_porcelaine_bleue", (.05, .10, .22), .14)
+ARGENT = uni("fv_argent_terni", (.22, .20, .16), .3, 1.)
 RIDEAU = uni("fv_rideau", (.105, .048, .036), .92)
 TAPIS_B = uni("fv_tapis_ocre", (.21, .16, .09), .95)
 TAPIS_C = uni("fv_tapis_bleu", (.050, .060, .078), .95)
@@ -155,13 +167,14 @@ def fane(nom, dossier, teinte, gris=.4, crasse=.6, zoom=1., rug=1.):
     return _ajoute(nom, dict(genre="tex", im=im, teinte=list(teinte), gris=gris, zoom=zoom, rug=rug, crasse=crasse))
 
 
-PARQUET = fane("fv_parquet_use", "gd_parquet", (.25, .20, .165), .35, .25, .5, 1.3)
+PARQUET = fane("fv_parquet_use", "gd_parquet", (.135, .112, .098), .7, .35, .5, 1.1)
 M_SALON = fane("fv_papier_salon", "gd_papier_salon", (.52, .62, .52), .25, .6)
 M_MANGER = fane("fv_papier_manger", "gd_papier_manger", (.58, .42, .36), .30, .65)
 M_HALL = fane("fv_papier_hall", "gd_papier_hall", (.66, .63, .54), .35, .5)
 PLATRE = tex("fv_platre_vieux", "damaged_plaster", (.50, .48, .42), .35, crasse=.3)
 MOULURE = tex("fv_moulure_vieille", "white_planks_clean", (.52, .50, .43), .8, .6, crasse=.55)
-MIROIR = uni("fv_miroir", (.055, .068, .066), .34, .45)
+BRIQUE_ALLEE = tex("fv_brique_allee", "herringbone_brick", (.34, .175, .12), .5, crasse=.15)
+MIROIR = uni("fv_miroir", (.16, .19, .18), .2, .9)
 CYPRES = tex("fv_cypres", "weathered_planks", (.29, .285, .265), .7, crasse=.3)
 CYPRES_C = tex("fv_cypres_clair", "weathered_planks", (.38, .37, .34), .8, crasse=.3)
 FEUILLE_MORTE = uni("fv_feuille_morte", (.085, .050, .018), .85)
@@ -287,14 +300,14 @@ def feuillage(B, g, centre, rayons, n, mats, taille):
         B.faces([p, p + u * .5 + v, p + u, p + u * .5 - v], [(0, 1, 2, 3)], [((0, .5), (.5, 1), (1, .5), (.5, 0))], g.choice(mats))
 
 
-def lierre_mur(B, g, axe, fixe, sens, a0, a1, z0, hmax, n=2200):
+def lierre_mur(B, g, axe, fixe, sens, a0, a1, z0, hmax, n=2200, sauf=()):
     """Lierre collé à un mur : plaques qui montent, plus denses en bas."""
     germes = [(g.uniform(a0, a1), g.uniform(z0, z0 + hmax)) for _ in range(8)] + [(g.uniform(a0, a1), z0) for _ in range(6)]
     for _ in range(n):
         u, z = germes[g.randrange(len(germes))]
         u += g.gauss(0, .28)
         z = max(z0, z + g.gauss(0, .34))
-        if not (a0 <= u <= a1):
+        if not (a0 <= u <= a1) or any(b0 < u < b1 and c0 < z < c1 for b0, b1, c0, c1 in sauf):
             continue
         p = [u, fixe + sens * g.uniform(.015, .09), z] if axe == 0 else [fixe + sens * g.uniform(.015, .09), u, z]
         feuillage(B, g, p, (.04, .04, .04), 1, [LIERRE], (.07, .13))
@@ -463,20 +476,24 @@ def lot_plantes():
         jeune = k == 3
         nom = "fv_canne_jeune" if jeune else f"fv_canne{k}"
         g, B = random.Random(100 + k), Bois()
-        for i in range(17):
-            y = -1.35 + 2.7 * (i + g.random() * .8) / 17
-            x = g.gauss(0, .14)
-            h = g.uniform(1.0, 1.5) if jeune else g.uniform(2.15, 2.95)
+        for i in range(17 if jeune else 24):                           # une souche serrée : jets en gerbe, feuilles en fontaine
+            y = -1.35 + 2.7 * (i + g.random() * .8) / (17 if jeune else 24)
+            x = g.gauss(0, .13)
+            h = g.uniform(1.0, 1.5) if jeune else g.uniform(2.6, 3.55)
             m = TIGE_V if g.random() < .35 else TIGE
-            q = tige(B, g, (x, y, 0), h, CANNE_J if jeune else m, .013 if jeune else g.uniform(.017, .024), (g.gauss(0, .22), g.gauss(0, .2)))
+            q = tige(B, g, (x, y, 0), h, CANNE_J if jeune else m, .013 if jeune else g.uniform(.018, .027), (g.gauss(0, .24), g.gauss(0, .2)))
             for j in range(8 if jeune else 9):
                 t = .18 + .80 * j / 8.5 + g.uniform(-.03, .03)
                 sec = not jeune and t < .42
-                a = g.uniform(0, 6.283)
-                lame(B, q(min(t, .98)), a, g.uniform(.65, 1.15) * (1 - .25 * max(0, t - .75) * 4), g.uniform(.020, .033),
-                     g.uniform(.35, .7) if sec else g.uniform(.75, 1.25), g.uniform(2.3, 3.0) if sec else g.uniform(1.4, 2.5), CANNE_S if sec else CANNE_J if jeune else CANNE, 5, g.uniform(-.7, .7))
-            for j in range(3):                                          # le plumet du sommet, droit
-                lame(B, q(.97), g.uniform(0, 6.283), g.uniform(.55, .9), .024, g.uniform(1.25, 1.5), g.uniform(.3, 1.0), CANNE_J if jeune else CANNE, 4)
+                a = g.uniform(0, 6.283) if g.random() < .45 else g.choice((1.5708, -1.5708)) + g.gauss(0, .7)   # surtout le long du rang : le sillon reste lisible
+                lame(B, q(min(t, .98)), a, g.uniform(.75, 1.3) * (1 - .25 * max(0, t - .75) * 4), g.uniform(.022, .036),
+                     g.uniform(.35, .7) if sec else g.uniform(.95, 1.35), g.uniform(2.3, 3.0) if sec else g.uniform(1.4, 2.6), CANNE_S if sec else CANNE_J if jeune else CANNE, 5, g.uniform(-.7, .7))
+            for j in range(3 if jeune else 6):                          # le plumet du sommet : monte puis s'arque
+                lame(B, q(.97), g.uniform(0, 6.283), g.uniform(.55, .9) * (1 if jeune else 1.35), .024, g.uniform(1.15, 1.5), g.uniform(.3, 1.0) if jeune else g.uniform(.7, 1.9), CANNE_J if jeune else CANNE, 5)
+        if not jeune:                                                   # paille au pied de la souche
+            for i in range(46):
+                x, y = g.gauss(0, .12), g.uniform(-1.35, 1.35)
+                lame(B, (x, y, g.uniform(.1, .7)), g.choice((0, 3.1416)) + g.gauss(0, .8), g.uniform(.45, .85), g.uniform(.012, .02), g.uniform(-.2, .6), g.uniform(1.6, 2.6), CANNE_S, 4)
         ecrit(nom, B)
     g, B = random.Random(9), Bois()                                   # chaume : souches coupées et paille
     for i in range(46):
@@ -819,6 +836,137 @@ def rambarde(B, g, x0, x1, y, z, manque=.12, axe=0):
             B.tourne(q[0], q[1], [(z + .13, .028), (z + .3, .045), (z + .48, .022), (z + .82, .022), (z + .93, .032)], BOISERIE, 6)
 
 
+# ------------------------------------------------------------------ les toiles : peintes par le projet (portraits et paysages vernis, craquelés)
+def _bruit2(g, h, w, pas_x, pas_y):
+    nx, ny = int(w / pas_x) + 3, int(h / pas_y) + 3
+    G = g.random((ny, nx))
+    x, y = np.arange(w) / pas_x, np.arange(h) / pas_y
+    ix, iy = x.astype(int), y.astype(int)
+    fx, fy = x - ix, (y - iy)[:, None]
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a, b = G[iy][:, ix], G[iy][:, ix + 1]
+    c, d = G[iy + 1][:, ix], G[iy + 1][:, ix + 1]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def _toile(k, portrait):
+    """Image (h, w, 3), ligne 0 en haut."""
+    g = np.random.default_rng(900 + k * 2 + portrait)
+    w, h = (256, 344) if portrait else (384, 256)
+    X, Y = np.meshgrid(np.arange(w), np.arange(h))
+    u, v = (X - w / 2) / (w / 2), (h / 2 - Y) / (w / 2)                 # v vers le haut
+
+    def mele(img, masque, couleur):
+        return img + (np.array(couleur, float) - img) * np.clip(masque, 0, 1)[..., None]
+
+    def rond(cu, cv, ru, rv, doux=.06):
+        return np.clip((1 - np.sqrt(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2)) / doux + .5, 0, 1)
+
+    def tache(cu, cv, ru, rv):
+        return np.exp(-(((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2))
+
+    fond = _bruit2(g, h, w, 30, 30)
+    if portrait:
+        femme = k % 2 == 0
+        img = np.zeros((h, w, 3)) + (.13, .095, .065)
+        img = mele(img, tache(-.3, .45, .85, .9) * .9, (.33, .25, .155))
+        habit = ((.13, .20, .16), (.07, .065, .075), (.30, .10, .09), (.085, .085, .10))[k % 4]
+        chev = ((.09, .055, .035), (.055, .04, .035), (.24, .14, .065), (.33, .31, .28))[k % 4]
+        chair = np.array((.74, .55, .42)) * g.uniform(.9, 1.04)
+        if femme:                                                      # chignon derrière la tête
+            img = mele(img, rond(.02, .70, .24, .20, .1), chev)
+        img = mele(img, rond(0, .30, .43, .55, .05) * (v > -.02 if femme else v > .22), chev)
+        epaules = np.clip((1 - ((np.abs(u) / .86) ** 2.6 + (np.clip(v + 1.45, 0, 9) / 1.02) ** 2.2)) * 7, 0, 1)
+        img = mele(img, epaules, habit)
+        img = mele(img, epaules * tache(-.5, -.75, .25, .4) * .5, np.array(habit) * 2.2)
+        img = mele(img, rond(0, -.20, .15, .30) * (v < .02), chair * .78)        # cou, dans l'ombre du menton
+        col = np.clip((.30 - np.abs(u) - (-.34 - v) * .75) * 14, 0, 1) * (v < -.33) * (v > -.72)
+        img = mele(img, col, (.80, .76, .65))
+        img = mele(img, col * tache(.12, -.5, .1, .15), (.52, .48, .40))
+        if not femme:
+            img = mele(img, ((np.abs(u) < .06 + (-.52 - v) * .08) & (v < -.46) & (v > -.95)).astype(float), (.05, .045, .05))   # cravate
+        else:
+            img = mele(img, rond(0, -.62, .045, .06, .25), (.62, .46, .18))        # broche
+        visage = rond(0, .22, .31, .43, .05)
+        img = mele(img, visage, chair)
+        img = mele(img, visage * np.clip((u + .02) / .36, 0, 1) * .85, chair * (.62, .55, .54))      # joue dans l'ombre
+        img = mele(img, visage * tache(-.12, .48, .14, .12) * .7, chair * 1.14)
+        for cu in (-.165, .09):
+            img = mele(img, visage * tache(cu, .08, .085, .06) * .5, (.66, .30, .24))              # joues
+        for cu in (-.125, .125):
+            img = mele(img, visage * tache(cu, .29, .105, .07) * .75, chair * (.55, .45, .42))    # orbite
+            img = mele(img, rond(cu, .272, .062, .026, .25), (.66, .60, .52))
+            img = mele(img, rond(cu + .008, .272, .026, .028, .3), (.09, .055, .035))
+            img = mele(img, rond(cu - .004, .281, .007, .007, .6), (.9, .88, .8))
+            img = mele(img, tache(cu, .306, .07, .011) * .9, (.22, .11, .08))                      # paupière
+            img = mele(img, tache(cu * 1.05, .365, .09, .013) * .85, np.array(chev) * 1.1)          # sourcil
+        img = mele(img, tache(.035, .17, .022, .13) * .75, chair * (.60, .48, .45))                # arête du nez
+        img = mele(img, tache(-.012, .17, .016, .12) * .7, chair * 1.16)
+        img = mele(img, tache(.008, .06, .06, .018) * .8, chair * (.55, .40, .36))
+        img = mele(img, rond(0, -.035, .10, .030, .4), (.55, .24, .20))
+        img = mele(img, tache(0, -.035, .10, .007), (.26, .09, .08))
+        img = mele(img, tache(0, -.09, .08, .018) * .6, chair * (.62, .5, .46))
+        meche = rond(0, .56, .36, .17, .12) * (1 - rond(-.05, .36, .29, .24, .1)) + rond(-.31, .30, .085, .27, .2) + rond(.31, .30, .085, .27, .2)
+        img = mele(img, meche, chev)
+        img = mele(img, meche * np.clip(_bruit2(g, h, w, 3, 14) - .5, 0, 1) * 1.3, np.array(chev) * 2.4)
+    else:
+        hz = -.06
+        t = np.clip((v - hz) / .7, 0, 1)
+        img = np.array((.86, .68, .42)) * (1 - t)[..., None] + np.array((.34, .42, .48)) * t[..., None]
+        nu = np.clip((_bruit2(g, h, w, 60, 16) * .65 + _bruit2(g, h, w, 18, 7) * .35 - .5) * 3.2, 0, 1) * (v > hz)
+        img = mele(img, nu * .7, (.90, .80, .62))
+        lisiere = hz + .06 + .16 * _bruit2(g, h, w, 40, 999)[0] + .09 * _bruit2(g, h, w, 9, 999)[0]
+        bois = (v < lisiere) & (v > hz)
+        img = mele(img, bois * .95, (.14, .17, .10))
+        img = mele(img, bois * np.clip(_bruit2(g, h, w, 6, 5) - .45, 0, 1), (.30, .30, .14))
+        eau = v <= hz
+        ref = img[np.clip(2 * int(h / 2 - hz * w / 2) - Y, 0, h - 1), np.clip(X + ((_bruit2(g, h, w, 24, 3) - .5) * 9).astype(int), 0, w - 1)]
+        img = np.where(eau[..., None], ref * (.66, .64, .58), img)
+        img = mele(img, eau * np.clip((_bruit2(g, h, w, 30, 2) - .66) * 4, 0, 1) * .6, (.72, .62, .42))
+        img = mele(img, ((v < -.48 + .09 * _bruit2(g, h, w, 25, 999)[0]) | ((np.abs(u) > .78) & (v < -.3))).astype(float), (.075, .085, .04))
+        for cu, ht in zip(g.uniform(-.95, -.5, 2).tolist() + [g.uniform(.6, .92)], (.62, .5, .55)):        # cyprès et leur mousse
+            tronc = (np.abs(u - cu - .012 * np.sin(v * 9)) < .016 + .03 * np.clip(-.3 - v, 0, 1)) & (v < ht) & (v > -.45)
+            img = mele(img, tronc.astype(float), (.10, .075, .05))
+            for _ in range(9):
+                du, dv = g.uniform(-.16, .16), g.uniform(ht - .28, ht + .06)
+                m = rond(cu + du, dv, g.uniform(.07, .16), g.uniform(.03, .06), .8) * np.clip(_bruit2(g, h, w, 3, 9) * 1.8 - .4, 0, 1)
+                img = mele(img, m, (.13, .16, .09) if g.random() < .6 else (.34, .36, .28))
+        img = mele(img, rond(.14, hz - .1, .13, .022, .3), (.11, .07, .04))      # pirogue et passeur
+        img = mele(img, rond(.17, hz - .045, .018, .055, .4), (.16, .09, .06))
+    # la touche, le vernis jauni, les craquelures, l'ombre du cadre
+    img = img * (1 + (_bruit2(g, h, w, 9, 3) - .5)[..., None] * .16 + (_bruit2(g, h, w, 2, 2) - .5)[..., None] * .10 + (fond - .5)[..., None] * .14)
+    n = max(24, w * h // 700)
+    C = np.c_[g.uniform(0, w, n), g.uniform(0, h, n)]
+    D = np.sqrt((X[..., None] + (_bruit2(g, h, w, 7, 7) * 6)[..., None] - C[:, 0]) ** 2 + (Y[..., None] + (_bruit2(g, h, w, 7, 7) * 6)[..., None] - C[:, 1]) ** 2)
+    D = np.partition(D, 1, axis=2)
+    fente = np.clip(1.4 - (D[..., 1] - D[..., 0]), 0, 1) * np.clip(_bruit2(g, h, w, 40, 40) * 1.6 - .3, 0, 1)
+    img = img * (1 - .28 * fente)[..., None]
+    img = img * (1.0, .93, .74)
+    img = img * (1 - .45 * np.clip((np.maximum(np.abs(u), np.abs(v) * w / h) - .72) / .28, 0, 1))[..., None]
+    return np.clip(img, 0, 1)
+
+
+TOILES = {}
+
+
+def peinte(k, portrait):
+    """Matière d'une toile : image écrite dans out/fleuve/ue/toiles, texture Unreal du même nom."""
+    nom = f"fv_toile_{'portrait' if portrait else 'paysage'}{k}"
+    d = SORTIE / "toiles" / nom
+    f = d / "diff.png"
+    if not f.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        img = _toile(k, portrait)
+        h, w, _ = img.shape
+        im = bpy.data.images.new(nom, w, h, alpha=False)
+        im.pixels.foreach_set(np.c_[img[::-1].reshape(-1, 3), np.ones(h * w)].astype(np.float32).ravel())
+        im.filepath_raw, im.file_format = str(f), "PNG"
+        im.save()
+        bpy.data.images.remove(im)
+    return _ajoute(nom, dict(genre="tex", im=dict(C=str(f), N=str(TEX / "painted_plaster_wall" / "nor.jpg"), R=str(TEX / "painted_plaster_wall" / "rough.jpg")),
+                             teinte=[.9, .9, .9], gris=0., zoom=1., rug=.55, crasse=.12))
+
+
 def tableau(B, g, x, y, z, l, h, n, penche=0.):
     """Cadre doré terni et toile peinte (paysage de bayou ou portrait), accroché au point (x, y), face vers n = (nx, ny)."""
     nx, ny = n
@@ -832,27 +980,10 @@ def tableau(B, g, x, y, z, l, h, n, penche=0.):
     for a0, a1, b0, b1 in ((-L - .07, L + .07, H, H + .07), (-L - .07, L + .07, -H - .07, -H), (-L - .07, -L, -H, H), (L, L + .07, -H, H)):
         for d in (.02, .05):
             plaque(a0, a1, b0, b1, d, LAITON if d > .03 else SOMBRE)
-    if h > l:                                                          # portrait : fond sombre, buste, visage
-        plaque(-L, L, -H, H, .025, SOMBRE)
-        plaque(-L * .62, L * .62, -H, -H * .25, .028, ENCRE)
-        def ovale(ca, cb, ra, rb, d, mat):
-            for t in range(12):
-                a0, a1 = t * math.tau / 12, (t + 1) * math.tau / 12
-                pan(B, [p(ca, cb, d), p(ca + ra * math.cos(a0), cb + rb * math.sin(a0), d), p(ca + ra * math.cos(a1), cb + rb * math.sin(a1), d)], mat, True)
-        ovale(0, H * .24, L * .36, H * .34, .030, TOILE_CHEVEUX)          # chevelure, visage, col, yeux
-        ovale(0, H * .16, L * .25, H * .26, .032, TOILE_CHAIR)
-        ovale(0, -H * .12, L * .11, H * .10, .0315, TOILE_CHAIR)
-        for a in (-L * .09, L * .09):
-            ovale(a, H * .21, L * .035, H * .02, .034, ENCRE)
-        ovale(0, H * .06, L * .08, H * .012, .034, TOILE_CHEVEUX)
-        pan(B, [p(-L * .24, -H * .2, .033), p(0, -H * .44, .033), p(L * .24, -H * .2, .033)], DRAP, True)
-    else:                                                              # paysage : ciel, lisière, eau
-        plaque(-L, L, -H * .05, H, .025, TOILE_CIEL)
-        plaque(-L, L, -H, -H * .05, .025, TOILE_EAU)
-        for i in range(14):
-            a = -L + (i + .5) * l / 14
-            hh = g.uniform(.12, .5) * H * (1.6 if i < 4 or i > 10 else .8)
-            plaque(a - l / 24, a + l / 24, -H * .08, -H * .08 + hh, .028 + i * 1e-4, TOILE_BOIS)
+    portrait = h > l                                                   # la toile : une des images peintes, choisie par la place
+    mat = TOILES[portrait][int(abs(x * 3.1 + y * 1.7 + z * 5.3)) % len(TOILES[portrait])]
+    Q = [p(-L, -H, .028), p(L, -H, .028), p(L, H, .028), p(-L, H, .028)]
+    B.faces(Q, [(0, 1, 2, 3)], [[(0, 0), (1, 0), (1, 1), (0, 1)]], mat)
 
 
 def rideau(B, g, x, y, z0, z1, l, n, dechire=0.):
@@ -871,6 +1002,297 @@ def rideau(B, g, x, y, z0, z1, l, n, dechire=0.):
         pan(B, [Bs[i], Bs[i + 1], H[i + 1], H[i]], RIDEAU, True)
     B.tube([(x - u[0] * (l / 2 + .1) + nx * .08, y - u[1] * (l / 2 + .1) + ny * .08, z1 + .02),
             (x + u[0] * (l / 2 + .1) + nx * .08, y + u[1] * (l / 2 + .1) + ny * .08, z1 + .02)], .018, LAITON, 8)
+
+
+# ------------------------------------------------------------------ le mobilier qui reste : lustres, miroirs, bibelots, table mise, draps
+def _cristal(B, x, y, z, l=.05, w=.011):
+    """Pendeloque taillée : un losange à huit faces."""
+    E = [(x + w, y, z), (x, y + w, z), (x - w, y, z), (x, y - w, z)]
+    for i in range(4):
+        pan(B, [E[i], E[(i + 1) % 4], (x, y, z + l * .4)], CRISTAL)
+        pan(B, [E[(i + 1) % 4], E[i], (x, y, z - l * .6)], CRISTAL)
+
+
+def _anneau(B, x, y, z, r, ep, mat, n=28):
+    B.tube([(x + r * math.cos(a), y + r * math.sin(a), z) for a in np.linspace(0, math.tau, n + 1)], ep, mat, 6, False)
+
+
+def rosace(B, x, y, z):
+    """Rosace de plâtre au plafond."""
+    for r, ep in ((.62, .030), (.50, .016), (.30, .026), (.16, .02)):
+        _anneau(B, x, y, z - ep * .6, r, ep, MOULURE, 36)
+    for i in range(16):
+        a = math.tau * i / 16
+        B.tube([(x + .17 * math.cos(a), y + .17 * math.sin(a), z - .012), (x + .34 * math.cos(a + .12), y + .34 * math.sin(a + .12), z - .02), (x + .48 * math.cos(a), y + .48 * math.sin(a), z - .006)], [.008, .028, .006], MOULURE, 5)
+
+
+def lustre(B, g, x, y, zp, chute=1.25, bras=8, r=.46, penche=0.):
+    """Lustre à pendeloques : fût de laiton, deux couronnes de bras, bougies et guirlandes de cristal."""
+    rosace(B, x, y, zp)
+    zc = zp - chute
+    B.tube([(x, y, zp), (x + penche * .4, y, zc + .5)], .011, FER, 5)
+    x += penche
+    B.tourne(x, y, [(zc - .30, .012), (zc - .24, .06), (zc - .16, .025), (zc - .04, .09), (zc + .04, .085), (zc + .12, .022), (zc + .28, .045), (zc + .36, .02), (zc + .52, .012)], LAITON, 14)
+    for rang, (n, rr, z) in enumerate(((bras, r, zc), (bras // 2 + 1, r * .55, zc + .30))):
+        bouts = []
+        for i in range(n):
+            a = math.tau * (i + .5 * rang) / n
+            c, s = math.cos(a), math.sin(a)
+            P = [(x + c * q, y + s * q, z + w) for q, w in ((.05, .02), (rr * .35, -.10), (rr * .7, -.11), (rr * .95, -.03), (rr, .06))]
+            B.tube(P, .011, LAITON, 6, False)
+            bx, by, bz = P[-1]
+            B.tourne(bx, by, [(bz, .012), (bz + .015, .048), (bz + .025, .042), (bz + .028, .014)], LAITON, 10)
+            B.tourne(bx, by, [(bz + .028, .012), (bz + .028 + g.uniform(.06, .15), .011)], CIRE, 8)
+            for k in range(3):
+                _cristal(B, bx + c * .02 * (k - 1), by + s * .02 * (k - 1), bz - .05 - (k == 1) * .03, .07)
+            bouts.append(np.array((bx, by, bz)))
+        for i in range(n):                                             # guirlandes d'un bras à l'autre ; une ou deux se sont défaites
+            p, q = bouts[i], bouts[(i + 1) % n]
+            if g.random() < .12:
+                for k in range(1, 7):
+                    _cristal(B, p[0], p[1], p[2] - .03 - k * .045, .042)
+                continue
+            for k in range(1, 9):
+                t = k / 9
+                w = p + (q - p) * t
+                _cristal(B, w[0], w[1], w[2] - .02 - .16 * 4 * t * (1 - t), .036, .009)
+    for k in range(14):
+        a = math.tau * k / 14
+        for j in range(3):
+            _cristal(B, x + (.10 - j * .025) * math.cos(a), y + (.10 - j * .025) * math.sin(a), zc - .12 - j * .07, .06)
+    _cristal(B, x, y, zc - .38, .12, .034)
+
+
+def glace(B, x, y, z0, l, h, n):
+    """Grand miroir à cadre doré : moulures, perles et fronton à volutes. (x, y) sur le mur, face vers n."""
+    nx, ny = n
+    u = (-ny, nx)
+    def p(a, z, d):
+        return (x + u[0] * a + nx * d, y + u[1] * a + ny * d, z)
+    L = l / 2
+    pan(B, [p(-L, z0, .025), p(L, z0, .025), p(L, z0 + h, .025), p(-L, z0 + h, .025)], MIROIR, True)
+    for marge, ep, d in ((0.0, .022, .040), (.05, .038, .045), (.105, .020, .035)):
+        a, zb, zt = L + marge, z0 - marge, z0 + h + marge
+        B.tube([p(-a, zb, d), p(a, zb, d), p(a, zt, d), p(-a, zt, d), p(-a, zb, d)], ep, LAITON, 8, False)
+    for k in range(int(l / .055)):                                     # rang de perles
+        q = p(-L + .03 + k * .055, z0 + h + .105, .055)
+        B.tourne(q[0], q[1], [(q[2] - .016, .004), (q[2], .017), (q[2] + .016, .004)], LAITON, 6)
+    haut = z0 + h + .12
+    for s in (-1, 1):                                                  # fronton : deux volutes et une coquille
+        B.tube([p(s * L * .9, haut, .045), p(s * L * .55, haut + .05, .05), p(s * L * .25, haut + .2, .05), p(s * .05, haut + .26, .05)], [.015, .03, .04, .03], LAITON, 8)
+        B.tube([p(s * (L * .9 - .09 * math.cos(t) * (1 - t / 9)), haut + .07 + .07 * math.sin(t) * (1 - t / 9), .05) for t in np.linspace(0, 6.6, 18)], .013, LAITON, 6)
+    for k in range(9):
+        a = math.pi * (k + .5) / 9
+        B.tube([p(0, haut + .22, .055), p(.17 * math.cos(a), haut + .22 + .19 * math.sin(a), .045)], [.012, .026], LAITON, 6)
+
+
+def vase(B, x, y, z, h, mat, forme=0):
+    pr = (((0, .045), (.03, .075), (.12, .03), (.3, .10), (.55, .115), (.75, .06), (.88, .035), (1.0, .075)),
+          ((0, .07), (.08, .10), (.35, .135), (.6, .10), (.8, .045), (.92, .05), (1.0, .065)),
+          ((0, .06), (.05, .045), (.2, .02), (.45, .055), (.7, .085), (1.0, .10)))[forme % 3]
+    B.tourne(x, y, [(z + h * t, r * h / .34) for t, r in pr], mat, 18)
+
+
+def bouquet_sec(B, g, x, y, z, n=22, h=.45):
+    """Fleurs mortes : tiges brunes, têtes affaissées."""
+    for i in range(n):
+        a, e, l = g.uniform(0, 6.3), g.uniform(.1, .75), h * g.uniform(.5, 1.0)
+        c, s = math.cos(a), math.sin(a)
+        P = [(x, y, z), (x + c * l * e * .35, y + s * l * e * .35, z + l * .7), (x + c * l * e, y + s * l * e, z + l * (.9 - e * .4))]
+        B.tube(P, .0028, FEUILLE_MORTE, 4, False)
+        q = P[-1]
+        for k in range(5):
+            dx, dy = g.gauss(0, .02), g.gauss(0, .02)
+            pan(B, [q, (q[0] + dx - .014, q[1] + dy, q[2] - .02), (q[0] + dx * 1.6, q[1] + dy * 1.6, q[2] - .045), (q[0] + dx + .014, q[1] + dy, q[2] - .02)], FEUILLE_MORTE, True)
+
+
+def candelabre(B, g, x, y, z, axe=(1, 0), h=.42):
+    B.tourne(x, y, [(z, .075), (z + .02, .08), (z + .05, .025), (z + h * .55, .016), (z + h * .65, .032), (z + h * .7, .012), (z + h * .92, .016)], LAITON, 12)
+    u = np.array((axe[0], axe[1], 0.))
+    for s in (-1, 0, 1):
+        q = np.array((x, y, z + h * .92 + (0 if s else .06))) + u * .13 * s
+        if s:
+            B.tube([(x, y, z + h * .66), tuple((np.array((x, y, z + h * .68)) + u * .10 * s)), tuple(q)], .009, LAITON, 6, False)
+        B.tourne(q[0], q[1], [(q[2], .008), (q[2] + .012, .03), (q[2] + .02, .011)], LAITON, 8)
+        if g.random() < .8:
+            B.tourne(q[0], q[1], [(q[2] + .02, .010), (q[2] + .02 + g.uniform(.04, .17), .009)], CIRE, 8)
+
+
+def pendule(B, x, y, z, n):
+    """Pendule de cheminée sous globe disparu."""
+    nx, ny = n
+    u = (-ny, nx)
+    def bt(a0, a1, z0, z1, d, mat):
+        P = [(x + u[0] * a + nx * q, y + u[1] * a + ny * q) for a in (a0, a1) for q in (-d, d)]
+        monde(B, (min(p[0] for p in P), min(p[1] for p in P), z + z0), (max(p[0] for p in P), max(p[1] for p in P), z + z1), mat)
+    bt(-.16, .16, 0, .05, .07, SOMBRE), bt(-.11, .11, .05, .30, .045, LAITON), bt(-.13, .13, .30, .33, .06, SOMBRE)
+    for r, mat, d in ((.085, CIRE, .048), (.004, ENCRE, .052)):
+        c = (x + nx * d, y + ny * d, z + .19)
+        for t in range(16):
+            a0, a1 = t * math.tau / 16, (t + 1) * math.tau / 16
+            pan(B, [c, (c[0] + u[0] * r * math.cos(a0), c[1] + u[1] * r * math.cos(a0), c[2] + r * math.sin(a0)), (c[0] + u[0] * r * math.cos(a1), c[1] + u[1] * r * math.cos(a1), c[2] + r * math.sin(a1))], mat, True)
+    B.tube([(x + nx * .055, y + ny * .055, z + .19), (x + nx * .055 + u[0] * .045, y + ny * .055 + u[1] * .045, z + .225)], .004, ENCRE, 4)
+    B.tourne(x, y, [(z + .33, .03), (z + .37, .045), (z + .42, .012), (z + .47, .004)], LAITON, 10)
+
+
+def livres(B, g, x, y, z, n=4, a=0.):
+    for i in range(n):
+        l, w, e = g.uniform(.17, .28), g.uniform(.12, .19), g.uniform(.025, .055)
+        t = a + g.uniform(-.35, .35)
+        c, s = math.cos(t), math.sin(t)
+        B.poutre((x - c * l / 2, y - s * l / 2, z + e / 2), (x + c * l / 2, y + s * l / 2, z + e / 2), w, e, g.choice((RIDEAU, TAPIS_C, VERT, SOMBRE)))
+        B.poutre((x - c * (l / 2 - .006), y - s * (l / 2 - .006), z + e / 2), (x + c * (l / 2 + .002), y + s * (l / 2 + .002), z + e / 2), w * .94, e * .7, CIRE)
+        z += e
+
+
+def assiette(B, x, y, z, r=.125):
+    B.tourne(x, y, [(z, r * .62), (z + .006, r * .66), (z + .02, r), (z + .024, r * .98), (z + .012, r * .6), (z + .011, .002)], PORCELAINE, 20)
+
+
+def verre(B, x, y, z, couche=None):
+    if couche is not None:                                             # renversé
+        B.tube([(x, y, z + .032), (x + .09 * math.cos(couche), y + .09 * math.sin(couche), z + .022), (x + .16 * math.cos(couche), y + .16 * math.sin(couche), z + .03)], [.032, .006, .03], CRISTAL, 10, False)
+        return
+    B.tourne(x, y, [(z, .032), (z + .006, .028), (z + .012, .005), (z + .08, .005), (z + .10, .026), (z + .145, .034), (z + .17, .032)], CRISTAL, 12)
+
+
+def table_mise(B, g, x, y, z):
+    """Restes d'un dernier couvert : chemin de table (voir les draps), assiettes, verres, carafe, candélabres, fleurs mortes."""
+    for dx, dy, a in ((-.47, -.72, 0), (-.47, .02, 0), (-.47, .74, 0), (.47, -.70, 3.1416), (.47, .72, 3.1416)):
+        px, py = x + dx + g.uniform(-.03, .03), y + dy + g.uniform(-.05, .05)
+        assiette(B, px, py, z)
+        if g.random() < .5:
+            assiette(B, px, py, z + .016, .09)
+        verre(B, px - math.copysign(.02, dx), py + .19, z, g.uniform(0, 6.3) if g.random() < .2 else None)
+        for k, d in enumerate((-.175, .175)):                          # couverts
+            B.poutre((px - .07, py + d, z + .004), (px + .07, py + d + g.uniform(-.02, .02), z + .004), .012, .004, ARGENT)
+    for dy in (-.45, .50):
+        candelabre(B, g, x, y + dy, z, (0, 1), .46)
+    vase(B, x, y + .03, z, .26, PORCELAINE_B, 2)
+    bouquet_sec(B, g, x, y + .03, z + .22, 30, .42)
+    B.tourne(x + .16, y - .2, [(z, .07), (z + .03, .09), (z + .12, .085), (z + .19, .022), (z + .27, .018), (z + .29, .028)], CRISTAL, 14)     # carafe
+    assiette(B, x - .1, y + .28, z, .17)
+
+
+def cheminee_garnie(B, g, fx, s, z):
+    """Tablette de la cheminée (dessus en z) : vases, candélabres, pendule, cadres."""
+    x = fx + s * .27
+    pendule(B, x, 0., z, (s, 0))
+    for t in (-1, 1):
+        candelabre(B, g, x, t * .52, z, (0, 1), .36)
+        vase(B, x + s * .03, t * .92, z, .34, PORCELAINE_B if t > 0 else PORCELAINE, 0)
+        if t > 0:
+            bouquet_sec(B, g, x + s * .03, t * .92, z + .3, 14, .3)
+    vase(B, x, -.27, z, .16, PORCELAINE, 1)
+    tableau(B, g, x - s * .06, .29, z + .11, .13, .17, (s, 0), .04)
+
+
+def lambrequin(B, g, x, y, z, l, n):
+    """Draperie en festons au-dessus d'une porte-fenêtre, avec ses chutes et sa frange."""
+    nx, ny = n
+    u = (-ny, nx)
+    def p(a, w, d):
+        return (x + u[0] * a + nx * d, y + u[1] * a + ny * d, w)
+    for k in range(2):                                                 # deux festons
+        a0 = -l / 2 + k * l / 2
+        m = 12
+        for j in range(5):
+            f0, f1 = j / 5, (j + 1) / 5
+            Q = [[p(a0 + l / 2 * i / m, z - f * (.10 + .34 * math.sin(math.pi * i / m)) , .12 + .035 * math.sin(f * 14 + i * .3) + .02 * f) for i in range(m + 1)] for f in (f0, f1)]
+            for i in range(m):
+                pan(B, [Q[1][i], Q[1][i + 1], Q[0][i + 1], Q[0][i]], RIDEAU, True)
+        for i in range(0, m + 1):
+            f = .10 + .34 * math.sin(math.pi * i / m)
+            a = a0 + l / 2 * i / m
+            B.tube([p(a, z - f, .14), p(a + g.uniform(-.008, .008), z - f - .075, .14)], [.007, .004], TAPIS_B, 4)
+    for s in (-1, 1):                                                  # chutes en bout et au milieu
+        for i in range(5):
+            a = s * (l / 2 - .02 - i * .06)
+            pan(B, [p(a, z, .13 + .02 * (i % 2)), p(a - s * .06, z, .13 + .02 * ((i + 1) % 2)), p(a - s * .06, z - .55 - .07 * i, .12 + .02 * ((i + 1) % 2)), p(a, z - .62 - .07 * i, .12 + .02 * (i % 2))], RIDEAU, True)
+    B.tube([p(-l / 2 - .1, z + .02, .12), p(l / 2 + .1, z + .02, .12)], .028, LAITON, 8)
+    for a in (-l / 2 - .1, l / 2 + .1, 0.):
+        q = p(a, z + .02, .12)
+        B.tourne(q[0], q[1], [(q[2] - .05, .01), (q[2], .055), (q[2] + .06, .015), (q[2] + .1, .002)], LAITON, 10)
+
+
+def etoffe(B, boites, cx, cy, lx, ly, z, graine, frais=80, mat=None):
+    """Drap jeté sur des meubles : simulation de tissu dans Blender (collision avec des boîtes et le plancher), figée en maillage.
+    boites : (x0, y0, z0, x1, y1, z1) ; z : hauteur d'où on le laisse tomber."""
+    if not veut("fv_maison_draps"):
+        return
+    sc = bpy.context.scene
+    objets = []
+
+    def objet(nom, V, F):
+        me = bpy.data.meshes.new(nom)
+        me.from_pydata(V, [], F)
+        o = bpy.data.objects.new(nom, me)
+        sc.collection.objects.link(o)
+        objets.append(o)
+        return o
+
+    for i, (x0, y0, z0, x1, y1, z1) in enumerate(list(boites) + [(cx - 4, cy - 4, ZP - .2, cx + 4, cy + 4, ZP + .006)]):
+        V = [(x, y, w) for w in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+        o = objet(f"col{i}", V, [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (1, 3, 7, 5), (0, 4, 6, 2)])
+        o.modifiers.new("c", "COLLISION")
+        o.collision.thickness_outer = .018
+        o.collision.cloth_friction = 12.
+    g = random.Random(graine)
+    nx, ny = max(8, int(lx / .045)), max(8, int(ly / .045))
+    a = g.uniform(-.12, .12)
+    c, s = math.cos(a), math.sin(a)
+    V = []
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            u, v = (i / nx - .5) * lx, (j / ny - .5) * ly
+            V.append((cx + c * u - s * v, cy + s * u + c * v, z + .002 * g.random()))
+    F = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
+    o = objet("drap", V, F)
+    m = o.modifiers.new("t", "CLOTH")
+    r = m.settings
+    r.quality, r.mass, r.air_damping = 8, .3, 2.0
+    r.tension_stiffness = r.compression_stiffness = 12
+    r.shear_stiffness, r.bending_stiffness = 6, .35
+    k = m.collision_settings
+    k.collision_quality, k.distance_min = 3, .008
+    k.use_self_collision, k.self_distance_min = True, .006
+    m.point_cache.frame_start, m.point_cache.frame_end = 1, frais
+    for f in range(1, frais + 1):
+        sc.frame_set(f)
+    ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me = ev.to_mesh()
+    P = np.array([v.co[:] for v in me.vertices])
+    N = np.array([v.normal[:] for v in me.vertices])
+    ev.to_mesh_clear()
+    for o_ in objets:
+        d = o_.data
+        bpy.data.objects.remove(o_)
+        bpy.data.meshes.remove(d)
+    sc.frame_set(1)
+    UV = [[(V[i][0], V[i][1]) for i in f] for f in F]
+    mat = DRAP if mat is None else mat
+    B.faces(P, F, UV, mat)
+    B.faces(P - N * .004, [f[::-1] for f in F], [u[::-1] for u in UV], mat)
+
+
+def draps_maison():
+    """Les meubles sous leurs draps, le chemin de table : maillage à part, lissé."""
+    B = Bois()
+    def m(cx, cy, dx, dy, z0, z1):
+        return (cx + dx[0], cy + dy[0], ZP + z0, cx + dx[1], cy + dy[1], ZP + z1)
+    # canapé
+    etoffe(B, [m(-6.6, -3.6, (-.8, .8), (-.34, .36), .1, .46), m(-6.6, -3.6, (-.8, .8), (-.36, -.16), .46, .95), m(-6.6, -3.6, (-.82, -.62), (-.3, .36), .46, .68), m(-6.6, -3.6, (.62, .82), (-.3, .36), .46, .68)],
+           -6.6, -3.58, 2.5, 1.75, ZP + 1.02, 3)
+    # fauteuil à haut dossier
+    etoffe(B, [m(-4.2, 3.6, (-.38, .38), (-.36, .36), .1, .48), m(-4.2, 3.6, (-.34, .34), (.2, .36), .48, 1.18), m(-4.2, 3.6, (-.42, -.28), (-.3, .3), .48, .7), m(-4.2, 3.6, (.28, .42), (-.3, .3), .48, .7)],
+           -4.2, 3.55, 1.85, 1.95, ZP + 1.24, 5)
+    # secrétaire
+    etoffe(B, [m(7.2, 4.3, (-.62, .62), (-.28, .28), 0, 1.12), m(7.2, 4.3, (-.5, .5), (.0, .26), 1.12, 1.42)], 7.2, 4.28, 2.0, 1.7, ZP + 1.48, 8)
+    # guéridon et ce qu'on y a laissé
+    etoffe(B, [m(5.0, -4.3, (-.36, .36), (-.36, .36), .70, .76), m(5.0, -4.3, (-.06, .06), (-.06, .06), 0, .72), m(5.12, -4.22, (-.08, .08), (-.08, .08), .76, 1.08)], 5.0, -4.3, 1.55, 1.55, ZP + 1.14, 11)
+    # chemin de table jauni, qui retombe aux deux bouts
+    etoffe(B, [(6.2 - .70, .6 - 1.13, ZP + .80, 6.2 + .70, .6 + 1.13, ZP + .878)], 6.2, .6, .62, 3.1, ZP + .90, 21, 60, NAPPE)
+    ecrit("fv_maison_draps", B, True)
 
 
 def amenagement(B, g):
@@ -920,6 +1342,8 @@ def amenagement(B, g):
 
 
 def lot_maison():
+    TOILES[True] = [peinte(k, True) for k in range(5)]
+    TOILES[False] = [peinte(k, False) for k in range(3)]
     g, B, V, I = random.Random(41), Bois(), Bois(), Bois()
     z1, z2 = ZP + H1, ZP + H1 + H2
     # soubassement bas et perron
@@ -1027,9 +1451,9 @@ def lot_maison():
     for x in (-6.4, 6.4):                                             # souches de cheminée
         monde(B, (x - .45, 1.6, zt), (x + .45, 2.3, zt + hf + .9), BRIQUE_V)
         monde(B, (x - .55, 1.5, zt + hf + .9), (x + .55, 2.4, zt + hf + 1.1), BRIQUE_V)
-    lierre_mur(B, g, 0, -MY - .01, -1, -MX, -MX + 2.4, ZP, 5.5, 2600)
-    lierre_mur(B, g, 1, -MX - .01, -1, -MY, -1.5, ZP, 6.5, 3200)
-    lierre_mur(B, g, 1, MX + .01, 1, 2.0, MY, ZP, 3.5, 1200)
+    lierre_mur(B, g, 0, -MY - .01, -1, -MX, -MX + 2.4, ZP, 5.5, 2600, [(-8.05, -6.75, ZP - .1, ZP + 3.1), (-8.05, -6.75, z1, z1 + 2.95)])
+    lierre_mur(B, g, 1, -MX - .01, -1, -MY, -1.5, ZP, 6.5, 3200, [(y - .7, y + .7, zb - .1, zt + .1) for y, w, zb, zt in cote])
+    lierre_mur(B, g, 1, MX + .01, 1, 2.0, MY, ZP, 3.5, 1200, [(y - .7, y + .7, zb - .1, zt + .1) for y, w, zb, zt in cote])
     for y in (-MY - GAL + .3,):                                        # lierre enroulé sur une colonne
         for k in range(500):
             t = k / 500
@@ -1081,9 +1505,16 @@ def lot_maison():
             fx = x + s * .02
             def bx(d0, d1, ya, yb, za, zb, m):
                 monde(B, (min(fx + s * d0, fx + s * d1), y + ya, za), (max(fx + s * d0, fx + s * d1), y + yb, zb), m)
-            bx(0, .42, -1.0, -.55, ZP, ZP + 1.35, MOULURE), bx(0, .42, .55, 1.0, ZP, ZP + 1.35, MOULURE)
-            bx(0, .42, -1.0, 1.0, ZP + 1.0, ZP + 1.35, MOULURE), bx(0, .52, -1.15, 1.15, ZP + 1.35, ZP + 1.43, SOMBRE)
-            bx(0, .05, -.55, .55, ZP, ZP + 1.0, NOIR), bx(0, .72, -.85, .85, ZP, ZP + .04, BRIQUE_SOL)
+            bx(0, .42, -1.0, -.55, ZP, ZP + 1.35, MARBRE_N), bx(0, .42, .55, 1.0, ZP, ZP + 1.35, MARBRE_N)
+            bx(0, .42, -1.0, 1.0, ZP + 1.0, ZP + 1.35, MARBRE_N), bx(0, .52, -1.15, 1.15, ZP + 1.35, ZP + 1.43, MARBRE_N)
+            bx(0, .05, -.55, .55, ZP, ZP + 1.0, BRIQUE_V), bx(0, .72, -.85, .85, ZP, ZP + .04, BRIQUE_SOL)
+            bx(.05, .07, -.3, .3, ZP + .05, ZP + .75, NOIR)
+            for yy in (-.62, .62):                                         # colonnettes du manteau
+                B.tourne(fx + s * .46, y + yy * 1.2, [(ZP, .075), (ZP + .09, .075), (ZP + .12, .05), (ZP + 1.0, .045), (ZP + 1.06, .075), (ZP + 1.12, .075)], MARBRE_N, 12)
+            for yy in (-.34, .34):                                         # chenets de laiton
+                B.tube([(fx + s * .5, y + yy, ZP + .04), (fx + s * .46, y + yy, ZP + .34)], .02, FER, 6)
+                B.tourne(fx + s * .46, y + yy, [(ZP + .34, .02), (ZP + .4, .05), (ZP + .45, .015)], LAITON, 10)
+                B.tube([(fx + s * .46, y + yy, ZP + .14), (fx + s * .1, y + yy, ZP + .12)], .016, FER, 5)
             bx(0, .3, -.85, .85, ZP + 1.43, zs, ENDUIT)
             for k in range(3):
                 B.tube([(fx + s * .2, y - .35 + k * .12, ZP + .1 + k * .03), (fx + s * .25, y + .3 - k * .1, ZP + .12 + k * .03)], .045, SOMBRE, 6)
@@ -1108,40 +1539,57 @@ def lot_maison():
     debris(B, g, -2.3, 2.3, -yi + .3, yi - .3, ZP, 45, [PLATRE, GRIS], (.02, .08))
     for k in range(12):
         B.boite((-8.9 + k * .0, 3.0 + k * .16, zs - .012), (-6.4, 3.08 + k * .16, zs - .004), GRIS)
-    def drap(cx, cy, lx, ly, h, seed):
-        r = random.Random(seed)
-        nx, ny = 36, 28
-        P = {}
-        for i in range(nx + 1):
-            for j in range(ny + 1):
-                u, v = i / nx * 2 - 1, j / ny * 2 - 1
-                bord = max(abs(u), abs(v))
-                chute = min(1.0, max(0.0, (bord - .62) / .38))
-                pli = .030 * math.sin(u * 7 + v * 3 + seed) + .016 * math.sin(v * 8 + u * 3)
-                z = h * (1 - chute ** 1.6) + pli * (1 - chute) + .004 * r.random() + (.14 * math.exp(-((u - .2) ** 2 + (v + .3) ** 2) * 6))
-                evase = 1 + chute * (.10 + .07 * math.sin(13 * math.atan2(v, u) + seed))
-                P[i, j] = (cx + u * lx / 2 * evase, cy + v * ly / 2 * evase, ZP + max(.012, z))
-        for i in range(nx):
-            for j in range(ny):
-                pan(B, [P[i, j], P[i + 1, j], P[i + 1, j + 1], P[i, j + 1]], DRAP, True)
-    drap(-6.6, -3.6, 2.2, 1.0, .9, 3)
-    drap(-4.2, 3.6, 1.1, 1.1, 1.15, 5)
-    drap(7.2, 4.3, 1.5, .8, 1.35, 8)
-    drap(5.0, -4.3, 1.0, 1.0, .85, 11)
-    B.tube([(-8.6, -2.0, ZP + .14), (-8.6, 1.0, ZP + .14)], .14, VERT, 12)          # tapis roulé
+    for x, y in ((-8.75, 4.75), (8.7, -4.85), (8.7, 4.8)):              # sellettes des bustes
+        B.tourne(x, y, [(ZP, .2), (ZP + .06, .2), (ZP + .1, .11), (ZP + .9, .09), (ZP + .98, .17), (ZP + 1.04, .18)], MARBRE, 16)
     amenagement(B, random.Random(47))
-    for y in (-.6, 1.6):                                                              # lustre tombé du hall : chaîne seule
-        pass
-    B.tube([(0, 0, zs), (0, 0, zs - .7)], .012, FER, 5)
-    B.tourne(0, 0, [(zs - .72, .02), (zs - .78, .18), (zs - .9, .05)], LAITON, 16)
-    for k in range(9):                                                                # vaisselle et feuillets sur le parquet
-        x, y = g.uniform(3.4, 8.4), g.uniform(-4.8, 4.8)
-        B.tourne(x, y, [(ZP, .10), (ZP + .012, .12), (ZP + .02, .002)], MOULURE, 16)
-    for k in range(60):
+    h = random.Random(53)
+    lustre(B, h, -6.2, .8, zs, 1.05, 8, .5)                                          # salon
+    lustre(B, h, 6.2, .6, zs, 1.35, 6, .42, .07)                                     # salle à manger : de travers
+    lustre(B, h, 0.0, .4, zs, .85, 5, .3)                                            # hall
+    for x, y, z0, l, ht, n in ((-6.0, yi - .02, ZP + 1.05, 1.0, 2.0, (0, -1)), (6.0, yi - .02, ZP + 1.25, 1.0, 1.75, (0, -1)), (6.0, -yi + .02, ZP + 1.45, .95, 1.5, (0, 1))):   # la cheminée de la salle à manger porte un paysage, pas de glace
+        glace(B, x, y, z0, l, ht, n)
+    for x, s in ((-xi, 1), (xi, -1)):
+        cheminee_garnie(B, h, x + s * .02, s, ZP + 1.43)
+    for x in (-7.4, -4.6, 4.6, 7.4):
+        for y, n in ((-yi, (0, 1)), (yi, (0, -1))):
+            lambrequin(B, h, x, y, ZP + 3.5, 1.5, n)
+    table_mise(B, h, 6.2, .6, ZP + .89)
+    # buffet de la salle à manger, contre la façade : portes, argenterie, carafes
+    bx, by = 6.0, -yi + .33
+    monde(B, (bx - .9, by - .28, ZP + .08), (bx + .9, by + .26, ZP + .95), SOMBRE)
+    monde(B, (bx - .96, by - .31, ZP + .95), (bx + .96, by + .30, ZP + 1.0), SOMBRE)
+    for k in (-1, 0, 1):
+        monde(B, (bx + k * .58 - .24, by + .26, ZP + .18), (bx + k * .58 + .24, by + .28, ZP + .82), PARQUET)
+        B.tourne(bx + k * .58 + .17, by + .30, [(ZP + .5, .008), (ZP + .52, .018), (ZP + .54, .008)], LAITON, 8)
+    for s in (-1, 1):
+        for t in (-1, 1):
+            B.tourne(bx + s * .82, by + t * .2, [(ZP, .03), (ZP + .09, .045)], SOMBRE, 8)
+        candelabre(B, h, bx + s * .68, by, ZP + 1.0, (1, 0), .4)
+    vase(B, bx - .32, by, ZP + 1.0, .3, PORCELAINE_B, 1)
+    B.tourne(bx + .18, by, [(ZP + 1.0, .06), (ZP + 1.02, .02), (ZP + 1.06, .02), (ZP + 1.1, .11), (ZP + 1.2, .12), (ZP + 1.24, .07), (ZP + 1.27, .015)], ARGENT, 18)
+    for k in range(3):
+        verre(B, bx + .42 + k * .09, by + .05, ZP + 1.0)
+    for k in range(4):
+        x = bx - .75 + k * .5
+        B.tube([(x, by - .26, ZP + 1.02), (x, by - .22, ZP + 1.22)], [.10, .10], PORCELAINE, 3)
+    # table basse et console : livres, porcelaine
+    livres(B, h, -6.75, .75, ZP + .52, 4)
+    vase(B, -5.95, 1.05, ZP + .52, .24, PORCELAINE, 2)
+    assiette(B, -6.1, .65, ZP + .52, .10)
+    livres(B, h, -1.78, 1.15, ZP + .95, 3, 1.57)
+    vase(B, -1.75, 2.1, ZP + .95, .42, PORCELAINE_B, 0)
+    bouquet_sec(B, h, -1.75, 2.1, ZP + 1.33, 26, .55)
+    # piano : partitions, photographie, candélabre
+    candelabre(B, h, -6.55, -yi + .3, ZP + 1.30, (1, 0), .34)
+    tableau(B, h, -5.6, -yi + .2, ZP + 1.45, .2, .26, (0, 1), -.03)
+    livres(B, h, -5.95, -yi + .34, ZP + 1.30, 2)
+    # un cadre décroché, posé contre le mur
+    tableau(B, h, 2.72, 4.4, ZP + .36, .62, .82, (1, 0), .06)
+    for k in range(60):                                                               # feuillets sur le parquet
         x, y, a_ = g.uniform(-8.8, 8.8), g.uniform(-5.6, 5.6), g.uniform(0, 3.1)
         if abs(abs(x) - 2.6) > .5:
-            dx, dy = .11 * math.cos(a_), .11 * math.sin(a_)
-            pan(B, [(x - dx, y - dy, ZP + .004 + k * 1e-5), (x + dy * .7, y - dx * .7, ZP + .005), (x + dx, y + dy, ZP + .006), (x - dy * .7, y + dx * .7, ZP + .005)], DRAP)
+            dx, dy = .075 * math.cos(a_), .075 * math.sin(a_)
+            pan(B, [(x - dx, y - dy, ZP + .004 + k * 1e-5), (x + dy * .7, y - dx * .7, ZP + .005), (x + dx, y + dy, ZP + .006), (x - dy * .7, y + dx * .7, ZP + .005)], NAPPE)
     for k in range(700):                                              # feuilles mortes et poussière entrées par les portes
         cx, cy = g.choice(((0, -5.4), (0, 5.4), (-7.4, -5.4), (4.6, 5.4), (-4.6, 5.4), (7.4, -5.4)))
         x, y, a_ = cx + g.gauss(0, .55), max(-5.85, min(5.85, cy - math.copysign(abs(g.gauss(0, .9)), cy) + .2)), g.uniform(0, 6.3)
@@ -1153,6 +1601,7 @@ def lot_maison():
         B.poutre((s * .95, -MY + .25, ZP + 1.52), (s * .72, -MY + 1.15, ZP + 1.52), .06, 3.0, SOMBRE)
         B.poutre((s * .95, MY - .25, ZP + 1.52), (s * .9, MY - 1.2, ZP + 1.52), .06, 3.0, SOMBRE)
     ecrit("fv_maison_interieur", B)
+    draps_maison()
 
     # ---- dépendances
     g, B = random.Random(43), Bois()                                  # garçonnière : petit pavillon à étage, clos
@@ -1555,30 +2004,268 @@ def lot_cases():
         B.tube([(x, y, .12), (x + g.gauss(0, .06), y + g.gauss(0, .05), .16 + g.random() * .06)], .005, HERBE, 3)
         feuillage(B, g, (x, y, .19), (.03, .03, .02), 6, [FL_M if k % 3 else FL_J], (.02, .045))
     ecrit("fv_stele", B)
-    g, B = random.Random(64), Bois()                                  # caveaux hors sol
-    for i, x in enumerate((-10.5, -6.6, -2.8, 2.9, 6.9, 10.6)):
-        for j, y in enumerate((-7.0, -1.5, 4.5)):
-            if (i * 3 + j) % 7 == 3:
-                continue
-            l, L, h = g.uniform(1.0, 1.5), g.uniform(2.0, 2.4), g.uniform(.9, 1.7)
-            m = g.choice((CHAUX, CHAUX, ENDUIT, BRIQUE_V))
-            dx, dy = x + g.uniform(-.4, .4), y + g.uniform(-.3, .3)
-            monde(B, (dx - l / 2 - .1, dy - L / 2 - .1, -.1), (dx + l / 2 + .1, dy + L / 2 + .1, .18), BRIQUE_V)
-            monde(B, (dx - l / 2, dy - L / 2, .18), (dx + l / 2, dy + L / 2, .18 + h), m)
-            monde(B, (dx - l / 2 - .07, dy - L / 2 - .07, .18 + h), (dx + l / 2 + .07, dy + L / 2 + .07, .18 + h + .1), m)
-            z = .28 + h
-            for yy in (dy - L / 2 - .02, dy + L / 2 + .02):
-                pan(B, [(dx - l / 2, yy, z), (dx + l / 2, yy, z), (dx, yy, z + .32)], m, True)
-            pan(B, [(dx - l / 2 - .04, dy - L / 2 - .04, z), (dx - l / 2 - .04, dy + L / 2 + .04, z), (dx, dy + L / 2 + .04, z + .34), (dx, dy - L / 2 - .04, z + .34)], m, True)
-            pan(B, [(dx, dy - L / 2 - .04, z + .34), (dx, dy + L / 2 + .04, z + .34), (dx + l / 2 + .04, dy + L / 2 + .04, z), (dx + l / 2 + .04, dy - L / 2 - .04, z)], m, True)
-            B.boite((dx - .3, dy + L / 2, .5), (dx + .3, dy + L / 2 + .025, .5 + min(.7, h * .6)), PIERRE)
-            texte(B, g.choice(("Famille Thibodeaux", "Famille Arnaud", "M. Delorme", "Famille Roussel", "A. Guidry", "Famille Batiste")), (dx, dy + L / 2 + .03, .85), (0, 1, 0), .075, ENCRE)
-            if g.random() < .6:
-                cz = z + .34
-                B.boite((dx - .025, dy + L / 2 - .1, cz), (dx + .025, dy + L / 2 - .05, cz + .5), FER), B.boite((dx - .15, dy + L / 2 - .1, cz + .3), (dx + .15, dy + L / 2 - .05, cz + .35), FER)
+    g, B = random.Random(64), Bois()                                  # le cimetière : de hauts caveaux blancs le long d'une allée de coquilles
+    NOMS_F = ("Famille Thibodeaux", "Famille Arnaud", "M. Delorme", "Famille Roussel", "A. Guidry", "Famille Batiste", "Vve Chauvin", "Famille Lemaire", "J. B. Fortier")
+
+    def caveau(cx, cy, f, genre, l, L, h, m):
+        """f : côté de la façade (+1 ou -1 selon x). l : largeur le long de l'allée, L : profondeur, h : hauteur du corps."""
+        def bt(u0, u1, v0, v1, z0, z1, mat):
+            x0, x1 = sorted((cx + f * v0, cx + f * v1))
+            y0, y1 = sorted((cy + f * u0, cy + f * u1))
+            monde(B, (x0, y0, z0), (x1, y1, z1), mat)
+        P = lambda u, v, z: (cx + f * v, cy + f * u, z)
+        a, b = l / 2, L / 2
+        bt(-a - .14, a + .14, -b - .14, b + .24, -.12, .14, BRIQUE_V)
+        bt(-a - .07, a + .07, -b - .07, b + .12, .14, .30, m)
+        z = .30 + h
+        bt(-a, a, -b, b, .30, z, m)
+        bt(-a - .06, a + .06, -b - .06, b + .09, z, z + .07, m)
+        bt(-a - .11, a + .11, -b - .11, b + .14, z + .07, z + .16, m)
+        z += .16
+        for s_ in (-1, 1):                                             # pilastres d'angle
+            bt(s_ * a - .07, s_ * a + .07, b, b + .05, .30, .30 + h, m)
+            bt(s_ * a - .09, s_ * a + .09, b, b + .07, .30 + h - .1, .30 + h, m)
+        pw, ph = min(.42, a - .18), min(h * .62, 1.05)                  # porte du caveau : encadrement, dalle de marbre, noms
+        bt(-pw - .07, pw + .07, b, b + .025, .38, .38 + ph + .07, m)
+        bt(-pw, pw, b + .025, b + .045, .42, .42 + ph, MARBRE)
+        nom = g.choice(NOMS_F)
+        texte(B, nom, P(0, b + .052, .42 + ph - .16), (f, 0, 0), min(.085, pw * 1.7 / max(8, len(nom)) * 1.7), ENCRE)
+        for k in range(3):
+            texte(B, g.choice(("1831 - 1878", "1847 - 1853", "1809 - 1867", "1852 - 1891", "ici reposent", "1866 - 1867")), P(0, b + .052, .42 + ph - .34 - k * .14), (f, 0, 0), .05, ENCRE)
+
+        def croix(u, v, zc, hc=.5):
+            bt(u - .022, u + .022, v - .025, v + .025, zc, zc + hc, FER)
+            bt(u - .15, u + .15, v - .025, v + .025, zc + hc * .62, zc + hc * .62 + .045, FER)
+
+        if genre == "fronton":
+            for v in (b + .09, -b - .06):
+                pan(B, [P(-a - .11, v, z), P(a + .11, v, z), P(0, v, z + .52)], m, True)
+            for s_ in (-1, 1):
+                pan(B, [P(s_ * (a + .15), -b - .1, z), P(s_ * (a + .15), b + .15, z), P(0, b + .15, z + .57), P(0, -b - .1, z + .57)], m, True)
+                B.tube([P(s_ * (a + .14), b + .16, z + .01), P(0, b + .16, z + .59)], .035, m, 6)
+            croix(0, b, z + .55)
+            for s_ in (-1, 1):
+                vase(B, *P(s_ * (a - .02), b + .14, 0)[:2], .30, .34, m, 1)
+        elif genre == "voute":
+            n = 14
+            for k in range(n):
+                t0, t1 = math.pi * k / n, math.pi * (k + 1) / n
+                A0, A1 = (math.cos(t0) * a, math.sin(t0) * a * .72), (math.cos(t1) * a, math.sin(t1) * a * .72)
+                pan(B, [P(A0[0], -b, z + A0[1]), P(A1[0], -b, z + A1[1]), P(A1[0], b - .1, z + A1[1]), P(A0[0], b - .1, z + A0[1])], m, True)
+                for v in (b + .02, -b):                                # parapets
+                    pan(B, [P(A0[0] * 1.1, v, z), P(A0[0] * 1.1, v, z + A0[1] * 1.22), P(A1[0] * 1.1, v, z + A1[1] * 1.22), P(A1[0] * 1.1, v, z)], m, True)
+                B.tube([P(A0[0] * 1.12, b + .04, z + A0[1] * 1.23), P(A1[0] * 1.12, b + .04, z + A1[1] * 1.23)], .045, m, 6)
+            croix(0, b, z + a * .88, .55)
+        elif genre == "obelisque":
+            bt(-a * .7, a * .7, -b * .5, b * .5, z, z + .28, m)
+            bt(-.3, .3, -.3, .3, z + .28, z + .62, m)
+            B.tube([P(0, 0, z + .62), P(0, 0, z + 2.05), P(0, 0, z + 2.3)], [.25, .14, .004], m, 4)
+            for s_ in (-1, 1):
+                vase(B, *P(s_ * a * .8, b * .7, 0)[:2], z, .42, m, 0)
+        elif genre == "societe":                                       # tombeau de société : deux rangs d'enfeus
+            for k, u in enumerate((-a * .52, a * .52)):
+                if abs(u) - .42 < pw + .08:
+                    continue
+                for zz in (.42, .42 + h * .48):
+                    bt(u - .36, u + .36, b, b + .02, zz, zz + h * .4, MARBRE)
+                    texte(B, g.choice(NOMS_F), P(u, b + .028, zz + h * .22), (f, 0, 0), .045, ENCRE)
+            pan(B, [P(-a * .7, b + .1, z), P(a * .7, b + .1, z), P(0, b + .1, z + .62)], m, True)
+            bt(-a * .7, a * .7, -b * .6, b * .1, z, z + .2, m)
+            croix(0, b, z + .6, .65)
+            vase(B, *P(a - .15, b - .05, 0)[:2], z, .45, m, 0)
+            vase(B, *P(-a + .15, b - .05, 0)[:2], z, .45, m, 0)
+        else:                                                          # basse, de brique, l'enduit tombé
+            for _ in range(9):
+                u, zz = g.uniform(-a + .1, a - .25), g.uniform(.32, .30 + h - .2)
+                if abs(u) > pw + .05:
+                    bt(u, u + g.uniform(.15, .4), b, b + .012, zz, zz + g.uniform(.1, .25), BRIQUE_V)
+            bt(-a - .02, a + .02, -b, b, z, z + .08, BRIQUE_V)
+            if g.random() < .7:
+                croix(0, b - .2, z + .08)
+        if g.random() < .45:                                           # fleurs, fraîches ou fanées
+            u = g.choice((-1, 1)) * (a - .15)
+            q = P(u, b + .24, .14)
+            vase(B, q[0], q[1], .14, .24, BRIQUE_V if g.random() < .5 else m, 2)
             if g.random() < .5:
-                feuillage(B, g, (dx, dy + L / 2 + .25, .25), (.18, .12, .09), 60, [FL_J, HERBE, FL_M], (.03, .07))
+                bouquet_sec(B, g, q[0], q[1], .34, 14, .3)
+            else:
+                feuillage(B, g, (q[0], q[1], .46), (.09, .09, .07), 40, [FL_J, HERBE, FL_M], (.03, .06))
+
+    genres = ("fronton", "voute", "fronton", "obelisque", "societe", "basse", "voute", "fronton", "societe")
+    k = 0
+    for f in (1, -1):                                                  # f = +1 : à l'ouest de l'allée, tourné vers elle
+        y = 9.4
+        while y > -8.6:                                                # premier rang, serré le long de l'allée
+            genre = genres[(k * 2) % len(genres)]
+            l = g.uniform(2.3, 2.8) if genre == "societe" else g.uniform(1.35, 1.75)
+            L, h = g.uniform(2.1, 2.5), g.uniform(1.0, 1.25) if genre == "basse" else g.uniform(1.75, 2.35)
+            caveau(-f * (2.05 + L / 2 + g.uniform(0, .25)), y - l / 2, f, genre, l, L, h, g.choice((CHAUX_B, CHAUX_B, CHAUX, CHAUX)) if genre != "basse" else ENDUIT)
+            y -= l + g.uniform(.5, .9)
+            k += 1
+        y = 8.6
+        while y > -8.0:                                                # second rang, plus lâche
+            genre = genres[(k * 5 + 1) % len(genres)]
+            l, L, h = g.uniform(1.3, 1.7), g.uniform(2.0, 2.4), g.uniform(1.0, 1.9)
+            caveau(-f * g.uniform(8.4, 11.6), y - l / 2, f, genre, l, L, h, g.choice((CHAUX_B, CHAUX, ENDUIT)))
+            y -= l + g.uniform(1.2, 2.6)
+            k += 1
+    # au fond : le mur des enfeus
+    for x0, x1 in ((-13.6, -1.6), (1.6, 13.6)):
+        monde(B, (x0, -12.5, -.1), (x1, -11.6, 2.55), CHAUX)
+        monde(B, (x0 - .08, -12.58, 2.55), (x1 + .08, -11.5, 2.72), CHAUX_B)
+        x = x0 + .2
+        while x + 1.0 < x1:
+            for zz in (.25, 1.0, 1.75):
+                monde(B, (x + .05, -11.6, zz), (x + .93, -11.57, zz + .66), CHAUX_B)
+                monde(B, (x + .14, -11.57, zz + .06), (x + .84, -11.55, zz + .52), MARBRE if g.random() < .8 else BRIQUE_V)
+                if g.random() < .6:
+                    texte(B, g.choice(NOMS_F), (x + .49, -11.545, zz + .36), (0, 1, 0), .045, ENCRE)
+            x += 1.05
+    # l'entrée : deux piliers, l'arche de fer et sa croix
+    for s_ in (-1, 1):
+        monde(B, (s_ * 2.0 - .28, 11.72, -.1), (s_ * 2.0 + .28, 12.28, 2.5), CHAUX)
+        monde(B, (s_ * 2.0 - .36, 11.64, 2.5), (s_ * 2.0 + .36, 12.36, 2.64), CHAUX_B)
+        vase(B, s_ * 2.0, 12.0, 2.64, .4, CHAUX_B, 0)
+        for t in range(9):                                             # vantaux ouverts
+            y = 12.3 + t * .19
+            B.tube([(s_ * (1.72 + t * .02), y, .08), (s_ * (1.72 + t * .02), y, 2.0 - t * .04)], .013, FER, 5)
+        for zz in (.2, 1.75):
+            B.tube([(s_ * 1.72, 12.3, zz), (s_ * 1.9, 13.82, zz - .2 if zz > 1 else zz)], .018, FER, 5)
+    for r_, z0 in ((2.0, 2.5), (1.82, 2.45)):
+        B.tube([(r_ * math.cos(t), 12.0, z0 + .75 * r_ / 2 * math.sin(t)) for t in np.linspace(0, math.pi, 20)], .022, FER, 6, False)
+    for t in np.linspace(.2, math.pi - .2, 12):
+        B.tube([(1.82 * math.cos(t), 12.0, 2.45 + .68 * math.sin(t)), (2.0 * math.cos(t), 12.0, 2.5 + .75 * math.sin(t))], .01, FER, 4)
+    B.tube([(0, 12, 3.25), (0, 12, 3.95)], .025, FER, 6), B.tube([(-.22, 12, 3.7), (.22, 12, 3.7)], .022, FER, 6)
     ecrit("fv_caveaux", B)
+
+
+# ------------------------------------------------------------------ les chênes verts de l'allée
+def _chemin(r, depart, azimut, hauteur, portee, onde, n):
+    """Charpentière sinueuse : part vers le haut, s'étale, ondule. hauteur(t), t de 0 à 1 : montée au-dessus du départ."""
+    u = np.array((math.cos(azimut), math.sin(azimut), 0.))
+    w = np.array((-u[1], u[0], 0.))
+    f1, f2, p1, p2 = r.uniform(5., 9.), r.uniform(9., 15.), r.uniform(0, 6.3), r.uniform(0, 6.3)
+    P = []
+    for i in range(n + 1):
+        t = i / n
+        a = min(1., t * 4)
+        P.append(np.asarray(depart, float) + u * portee * t + w * a * onde * (math.sin(t * f1 + p1) * .8 + math.sin(t * f2 + p2) * .35)
+                 + np.array((0, 0, hauteur(t) + a * onde * .45 * math.sin(t * f2 + p1))))
+    return np.array(P)
+
+
+def _branche(B, g, P, R, cotes, creux=.10, noeuds=0):
+    """Tube d'écorce : sillons en long, renflements et noeuds (un tuyau lisse ne ressemble pas à un chêne)."""
+    n = len(P)
+    R = np.array(R, float) * (1 + g.normal(0, .05, n))
+    for _ in range(noeuds):
+        i = int(g.integers(2, max(3, n - 2)))
+        R[i] *= g.uniform(1.12, 1.24)
+    B.tube(P, R, ECORCE_CV, cotes, False)
+    V = B.v[-1].reshape(n, cotes, 3)
+    a = np.linspace(0, math.tau, cotes, endpoint=False)
+    c = V.mean(1, keepdims=True)
+    f = 1 + creux * np.sin(a * (cotes // 3) + 1.7 * np.sin(np.arange(n) * .8)[:, None] + g.uniform(0, 6)) + g.normal(0, creux * .55, (n, cotes))
+    B.v[-1] = (c + (V - c) * f[..., None]).reshape(-1, 3)
+
+
+def chene_vert(k):
+    """Vieux chêne vert : fût court et massif, charpentières basses qui s'étalent ; celles de +x passent au-dessus de l'allée."""
+    r = random.Random(400 + k)
+    B = Bois()
+    haut = r.uniform(2.3, 2.8)
+    gb = np.random.default_rng(600 + k)
+    dx, dy = r.uniform(-.15, .15), r.uniform(-.15, .15)
+    _branche(B, gb, [(0, 0, -.35), (0, 0, .05), (dx * .2, dy * .2, .3), (dx * .4, dy * .4, .55), (dx * .7, dy * .7, .95), (dx, dy, 1.4), (dx, dy, 1.9), (dx, dy, haut), (dx, dy, haut + .55)],
+             [1.85, 1.50, 1.28, 1.16, 1.06, 1.01, 1.02, 1.06, .55], 33, .12)
+    for i in range(7):                                                 # contreforts et racines qui courent sur l'herbe
+        a = math.tau * i / 7 + r.uniform(-.3, .3)
+        c, s, l = math.cos(a), math.sin(a), r.uniform(1.8, 2.9)
+        _branche(B, gb, [(c * .55, s * .55, .85), (c * 1.05, s * 1.05, .22), (c * 1.55 - s * .2, s * 1.55 + c * .2, .06), (c * l, s * l, -.12)], [.46, .33, .18, .05], 9, .14)
+    troncs = []                                                        # (chemin, rayon à la base)
+    for az, vers in ((-.62, True), (-.05, True), (.55, True), (1.65, False), (2.75, False), (3.75, False), (4.75, False)):
+        az += r.uniform(-.18, .18)
+        d = (dx + .45 * math.cos(az), dy + .45 * math.sin(az), haut - r.uniform(.1, .7))
+        if vers:                                                       # la voûte : monte à une dizaine de mètres puis s'étale
+            h, portee, ray = r.uniform(6.4, 8.8), r.uniform(12.5, 15.5), r.uniform(.56, .68)
+            f = lambda t, h=h: h * math.sin(min(1., t * 1.3) * math.pi / 2) - 1.2 * max(0., t - .75) * 4
+        else:                                                          # dehors : basses, certaines retombent presque au sol puis se relèvent
+            h, portee, ray = r.uniform(2.2, 5.6), r.uniform(10., 14.5), r.uniform(.46, .62)
+            bas = r.uniform(.45, 1.05)
+            f = lambda t, h=h, bas=bas: h * math.sin(min(1., t * 1.9) * math.pi / 2) * (1 - bas * max(0., math.sin((t - .35) * math.pi / .75)) * (t > .35))
+        P = _chemin(r, d, az, f, portee, r.uniform(1.3, 2.1), 30)
+        P[2:] += np.cumsum(gb.normal(0, .07, (len(P) - 2, 3)), 0)               # le bois a poussé par à-coups : des coudes
+        t = np.linspace(0, 1, len(P))
+        _branche(B, gb, P, ray * (1 - t) ** .72 + .05, 15, .09, 3)
+        troncs.append((P, ray, vers))
+    bouts, mousse, dessus = [], [], []
+    for P, ray, vers in troncs:
+        n = len(P) - 1
+        for i in range(6, n + 1, 2):
+            t = i / n
+            az = math.atan2(*(P[i] - P[i - 1])[1::-1]) + r.choice((-1, 1)) * r.uniform(.6, 1.5)
+            monte, l = r.uniform(.6, 2.6), r.uniform(2.6, 5.2) * (1.15 - .4 * t)
+            Q = _chemin(r, P[i], az, lambda s, m=monte: m * s, l, .7, 7)
+            _branche(B, gb, Q, np.linspace(.20 * (1 - .5 * t), .035, len(Q)), 7, .07)
+            mousse.append((Q[r.randrange(2, 7)], 1.))
+            for j in (2, 3, 4, 5, 7):                                  # rameaux
+                a2 = az + r.choice((-1, 1)) * r.uniform(.5, 1.4)
+                R_ = _chemin(r, Q[j], a2, lambda s, m=r.uniform(-.1, 1.1): m * s, r.uniform(.9, 2.0), .2, 4)
+                B.tube(R_, np.linspace(.04, .012, len(R_)), ECORCE_CV, 4, False)
+                bouts += [R_[i_] + np.array((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(-.05, .3))) for i_ in (1, 2, 3, 4, 4)]
+                bouts.append(R_[4] + np.array((r.uniform(-.7, .7), r.uniform(-.7, .7), r.uniform(0, .7))))
+            bouts += [Q[j] + np.array((r.uniform(-.6, .6), r.uniform(-.6, .6), r.uniform(.15, .8))) for j in (3, 4, 5, 6, 7)]
+        mousse += [(P[i] - (0, 0, ray * (1 - i / n) ** .72), .9 if vers else .6) for i in range(8, n, 3)]
+        dessus += [P[i] + (0, 0, ray * (1 - i / n) ** .75) for i in range(2, int(n * .6))]
+    # feuillage : bouquets de petites feuilles (celles du chêne vert), des trouées laissent passer le soleil
+    g = np.random.default_rng(500 + k)
+
+    def feuilles(centres, n_, etale, lon, larg, mat):
+        C = np.repeat(np.array(centres), n_, 0) + g.normal(0, 1, (len(centres) * n_, 3)) * etale
+        m = len(C)
+        U = g.normal(0, 1, (m, 3)) * (1, 1, .55)
+        U /= np.linalg.norm(U, axis=1)[:, None]
+        W = np.cross(U, g.normal(0, 1, (m, 3)) * (.45, .45, .25) + (0, 0, 1))
+        W /= np.linalg.norm(W, axis=1)[:, None] + 1e-9
+        L = g.uniform(*lon, m)[:, None]
+        V = np.stack([C, C + U * L * .45 + W * L * larg, C + U * L, C + U * L * .45 - W * L * larg], 1).reshape(-1, 3)
+        uv = [(0, .5), (.45, 1), (1, .5), (.45, 0)]
+        B.faces(V, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(m)], [uv] * m, mat)
+
+    mousse += [(q - (0, 0, .15), .45) for q in bouts[::17]]
+    feuilles(bouts, 40, (.33, .33, .20), (.10, .155), .30, FEUILLE_CV)
+    feuilles(dessus, 9, (.09, .09, .03), (.07, .12), .24, LIERRE)     # fougères de résurrection sur le dessus des grosses branches
+    for p, poids in mousse:                                            # mousse espagnole : mèches fines, grises, en touffes inégales
+        if r.random() > .8 * poids + .15:
+            continue
+        lmax = min(r.choice((.3, .4, .5, .65, .85, 1.35)) * r.uniform(.7, 1.2), p[2] - 3.4)
+        if lmax < .25:
+            continue
+        for _ in range(int(22 + 34 * r.random())):
+            q = p + np.array((r.gauss(0, .15), r.gauss(0, .15), r.uniform(-.14, .08)))
+            l, a, w = lmax * r.uniform(.3, 1.), r.uniform(0, 6.3), r.uniform(.008, .016)
+            seg = 4
+            pts = [q]
+            for i in range(seg):
+                pts.append(pts[-1] + np.array((r.gauss(0, .075), r.gauss(0, .075), -l / seg * r.uniform(.6, 1.2))))   # mèches frisées
+            V = [x + np.array((math.cos(a + i * .9), math.sin(a + i * .9), 0)) * s * w * (1 - (i / (seg + .4)) ** 2) for i, x in enumerate(pts) for s in (-1, 1)]
+            B.faces(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(seg)], [[(0, i / seg), (1, i / seg), (1, (i + 1) / seg), (0, (i + 1) / seg)] for i in range(seg)], MOUSSE_CV)
+    return B
+
+
+def lot_chenes():
+    for k in range(3):
+        ecrit(f"fv_chene{k}", chene_vert(k))
+    B = Bois()                                                         # l'allée de brique, de la route au perron
+    y0, y1 = -217.0, float(PL.route(0.0)) - 9.6
+    ys = np.arange(y0, y1 + .01, 1.0)
+    for a, b in zip(ys[:-1], ys[1:]):
+        P = [(x, y, float(PL.relief(np.array([x]), np.array([y]))[0][0]) + .035) for x, y in ((-1.55, a), (1.55, a), (1.55, b), (-1.55, b))]
+        B.faces(P, [(0, 1, 2, 3)], [[(p[0], p[1]) for p in P]], BRIQUE_ALLEE)
+        for s in (-1, 1):                                              # bordure de briques sur chant
+            Q = [(s * x, y, float(PL.relief(np.array([s * x]), np.array([y]))[0][0]) + z) for x, y, z in ((1.55, a, .05), (1.72, a, .0), (1.72, b, .0), (1.55, b, .05))]
+            B.faces(Q[::s], [(0, 1, 2, 3)], [[(p[0], p[1]) for p in Q[::s]]], BRIQUE_SOL)
+    ecrit("fv_allee_brique", B)
 
 
 # ------------------------------------------------------------------ le fleuve : ponton, cabane de pêche, bateau à aubes, rive d'en face
@@ -1603,6 +2290,45 @@ def lot_fleuve():
     for k in range(26):                                               # casier de bambou et filet
         a, x = 2 * math.pi * k / 26, 3.0
         B.tube([(x, .72 + .24 * math.cos(a), 1.11 + .24 * math.sin(a)), (x + .7, .72 + .24 * math.cos(a), 1.11 + .24 * math.sin(a))], .007, CORDE, 3)
+    for x in (8.7, 10.9, 13.2):                                       # l'abri à bateau : la darse, son chemin de planches et son toit de tôle
+        for y in (-1.25, 3.55):
+            B.tube([(x + g.gauss(0, .02), y, -3.0), (x, y, 3.15 + (.0 if y < 0 else -.0))], .1, CREOSOTE, 9)
+        B.boite((x - .06, -1.3, 2.95), (x + .06, 3.6, 3.08), CREOSOTE)
+        B.tube([(x, -1.25, 3.05), (x, 1.15, 3.72), (x, 3.55, 3.05)], .05, CREOSOTE, 6)
+        B.tube([(x, 2.9, -3.0), (x, 2.9, .84)], .1, CREOSOTE, 8)
+    x = 8.6
+    while x < 13.3:
+        B.boite((x, 2.75, .76), (x + .2, 3.6 + g.uniform(-.04, .05), .82), GRIS)
+        x += .23
+    for y in (2.8, 3.55):
+        B.boite((8.6, y - .05, .66), (13.3, y + .05, .77), CREOSOTE)
+    for cote, (y0, y1) in enumerate(((-1.6, 1.15), (3.9, 1.15))):
+        x = 8.35
+        while x < 13.5:
+            dz = .025 if int((x - 8.35) / .24) % 2 else 0.                 # tôle ondulée : une bande sur deux en relief
+            pan(B, [(x, y0, 3.08 + dz), (x + .26, y0, 3.08 + dz), (x + .26, y1, 3.76 + dz), (x, y1, 3.76 + dz)][::1 if cote == 0 else -1], TOLE_G if g.random() < .82 else TOLE, True)
+            x += .24
+    B.tube([(8.35, 1.15, 3.78), (13.5, 1.15, 3.78)], .05, TOLE_G, 6)
+    for x, y in ((2.1, 1.0), (6.3, -1.0), (8.7, 3.55), (13.2, -1.25)):    # pneus contre les pieux
+        B.tube([(x + .26 * math.cos(a), y + (.14 if y > 0 else -.14), .35 + .26 * math.sin(a)) for a in np.linspace(0, math.tau, 20)], .085, NOIR, 8, False)
+    for x, y, h in ((5.0, 2.6, 1.3), (7.0, -2.4, 1.0), (14.6, .4, 1.6), (15.2, 3.0, 1.2), (3.2, -2.8, .7)):     # vieux pieux d'amarrage
+        B.tube([(x, y, -3.0), (x + g.gauss(0, .06), y, h * .5), (x + g.gauss(0, .1), y + g.gauss(0, .08), h)], [.16, .14, .1], CREOSOTE, 8)
+    for x, y, z in ((5.2, -.72, .87), (5.3, -.7, 1.27), (9.6, 3.2, .82)):   # casiers à crabes en fil de fer
+        for dz in (0, .36):
+            B.tube([(x - .3, y - .25, z + dz), (x + .3, y - .25, z + dz), (x + .3, y + .25, z + dz), (x - .3, y + .25, z + dz), (x - .3, y - .25, z + dz)], .009, FIL, 4, False)
+        for k in range(9):
+            u = -.3 + k * .075
+            for s_ in (-.25, .25):
+                B.tube([(x + u, y + s_, z), (x + u, y + s_, z + .36)], .004, FIL, 3)
+            B.tube([(x + u, y - .25, z + .36), (x + u, y + .25, z + .36)], .004, FIL, 3)
+        B.tube([(x + .2, y, z + .4), (x + .2, y, z + .5)], .05, ROUGE, 8)
+    for i in range(40):                                                # filet en tas
+        a, b = g.uniform(0, 6.3), g.uniform(0, 6.3)
+        B.tube([(10.0 + .4 * math.cos(a), -.55 + .25 * math.sin(a), .88), (10.0 + g.gauss(0, .15), -.55 + g.gauss(0, .1), .9 + g.uniform(0, .18)), (10.0 + .4 * math.cos(b), -.55 + .25 * math.sin(b), .88)], .004, CORDE, 3)
+    for x in (9.4, 12.2):
+        B.tube([(x, .2, 3.5), (x, .2, 2.75)], .006, FER, 4)
+        B.tourne(x, .2, [(2.52, .06), (2.56, .1), (2.58, .07), (2.72, .08), (2.76, .11), (2.8, .02)], FER, 10)
+        B.tourne(x, .2, [(2.59, .065), (2.71, .075)], FENETRE, 10)
     ecrit("fv_ponton", B)
     g, B = random.Random(72), Bois()                                  # cabane de pêcheur sur pilotis
     Z = .9
@@ -1638,52 +2364,70 @@ def lot_fleuve():
             pan(B, [(xa, ya, z0), (xb, yb, z0), (xb, yb, z1), (xa, ya, z1)], m, True)
         pan(B, [(x, y, z1) for x, y in P], PLANCHER)
     coque(-.6, .35, 17, 4.4, NOIR, 7)
-    coque(.35, 1.25, 17.3, 4.6, BLANC, 7)
+    coque(.35, 1.25, 17.3, 4.6, PEINT_B, 7)
     B.tube([(-17.3, -4.62, .5), (10.3, -4.62, .5)], .09, ROUGE, 8), B.tube([(-17.3, 4.62, .5), (10.3, 4.62, .5)], .09, ROUGE, 8)
     for z0, L, l in ((1.25, 11.5, 3.5), (4.45, 9.5, 3.0)):
-        monde(B, (-L, -l, z0), (L - 1.5, l, z0 + 2.7), BLANC)
+        monde(B, (-L, -l, z0), (L - 1.5, l, z0 + 2.7), PEINT_B)
         for x in np.arange(-L + .9, L - 2.2, 1.35):
             for s in (-1, 1):
-                B.boite((x - .28, s * l - .02, z0 + .75), (x + .28, s * l + .02, z0 + 2.05), FENETRE if g.random() < .7 else VITRE)
-                B.boite((x - .34, s * l - .04, z0 + 2.05), (x + .34, s * l + .04, z0 + 2.2), BOISERIE)
-        monde(B, (-L - 3.2, -l - 1.3, z0 + 2.7), (L + 1.5, l + 1.3, z0 + 2.88), BLANC)
+                B.boite((x - .28, s * l - .02, z0 + .75), (x + .28, s * l + .02, z0 + 2.05), FENETRE if g.random() < .18 else VITRE)
+                B.boite((x - .34, s * l - .04, z0 + 2.05), (x + .34, s * l + .04, z0 + 2.2), PEINT_B)
+        monde(B, (-L - 3.2, -l - 1.3, z0 + 2.7), (L + 1.5, l + 1.3, z0 + 2.88), PEINT_B)
         monde(B, (-L - 3.0, -l - 1.2, z0 - .02), (L + 1.3, l + 1.2, z0 + .05), PLANCHER)
         for x in np.arange(-L - 2.8, L + 1.4, 1.9):
             for s in (-1, 1):
-                B.tube([(x, s * (l + 1.15), z0), (x, s * (l + 1.15), z0 + 2.7)], .05, BOISERIE, 6)
-                B.tube([(x, s * (l + 1.15), z0 + 2.45), (x + .4, s * (l + 1.15), z0 + 2.7)], .025, BOISERIE, 4)
+                B.tube([(x, s * (l + 1.15), z0), (x, s * (l + 1.15), z0 + 2.7)], .05, PEINT_B, 6)
+                B.tube([(x, s * (l + 1.15), z0 + 2.45), (x + .4, s * (l + 1.15), z0 + 2.7)], .025, PEINT_B, 4)
         for s in (-1, 1):
             for z in (.55, .95):
-                B.tube([(-L - 2.8, s * (l + 1.15), z0 + z), (L + 1.2, s * (l + 1.15), z0 + z)], .035, BOISERIE, 5)
+                B.tube([(-L - 2.8, s * (l + 1.15), z0 + z), (L + 1.2, s * (l + 1.15), z0 + z)], .035, PEINT_B, 5)
             for x in np.arange(-L - 2.7, L + 1.1, .24):
-                B.tube([(x, s * (l + 1.15), z0), (x, s * (l + 1.15), z0 + .95)], .014, BOISERIE, 3)
-    monde(B, (2.0, -1.6, 7.33), (6.0, 1.6, 9.5), BLANC)                # timonerie
+                B.tube([(x, s * (l + 1.15), z0), (x, s * (l + 1.15), z0 + .95)], .014, PEINT_B, 3)
+    for z, L, l in ((3.93, 14.7, 4.8), (7.13, 12.7, 4.3)):           # lisses rouges au bord des ponts, frise découpée dessous
+        for s in (-1, 1):
+            B.tube([(-L, s * l, z + .04), (L - 3.2 + .0, s * l, z + .04)], .075, ROUGE, 6)
+            for x in np.arange(-L + .2, L - 3.4, .42):
+                pan(B, [(x, s * l, z), (x + .34, s * l, z), (x + .17, s * l, z - .26)], PEINT_B, True)
+    for s in (-1, 1):                                                  # pont supérieur : lisse et mâts à fanions
+        for z in (7.85, 8.25):
+            B.tube([(-12.4, s * 4.1, z), (10.6, s * 4.1, z)], .035, PEINT_B, 4)
+        for x in np.arange(-12.4, 10.7, 1.15):
+            B.tube([(x, s * 4.1, 7.33), (x, s * 4.1, 8.25)], .022, PEINT_B, 4)
+    for x, h, mat in ((-12.0, 3.4, ROUGE), (-6.0, 2.4, BLEU), (-1.0, 2.6, ROUGE), (13.0, 3.8, BLEU), (11.0, 2.4, PEINT_B)):
+        B.tube([(x, 0, 7.3), (x, 0, 7.3 + h + 1.0)], .04, PEINT_B, 5)
+        pan(B, [(x, 0, 7.3 + h + .95), (x - 1.5, 0, 7.3 + h + .7), (x, 0, 7.3 + h + .4)], mat, True)
+    monde(B, (-9.0, -1.9, 7.33), (1.6, 1.9, 9.0), PEINT_B)                 # le rouf des officiers
+    for s in (-1, 1):
+        for x in np.arange(-8.4, 1.0, 1.1):
+            B.boite((x - .25, s * 1.9 - .02, 7.9), (x + .25, s * 1.9 + .02, 8.7), VITRE)
+    monde(B, (-9.3, -2.2, 9.0), (1.9, 2.2, 9.12), ROUGE)
+    monde(B, (2.0, -1.6, 7.33), (6.0, 1.6, 9.5), PEINT_B)                # timonerie
     for s in (-1, 1):
         B.boite((2.3, s * 1.6 - .02, 8.1), (5.7, s * 1.6 + .02, 9.1), FENETRE)
     B.boite((5.98, -1.3, 8.1), (6.03, 1.3, 9.1), FENETRE)
     monde(B, (1.6, -2.0, 9.5), (6.5, 2.0, 9.68), ROUGE)
     for y in (-1.9, 1.9):                                              # les deux cheminées couronnées
-        B.tube([(8.2, y, 4.4), (8.2, y, 14.2)], .55, NOIR, 20)
-        B.tube([(8.2, y, 14.2), (8.2, y, 14.55)], .72, NOIR, 20)
+        B.tube([(8.2, y, 4.4), (8.2, y, 15.2)], .6, NOIR, 20)
+        B.tube([(8.2, y, 15.2), (8.2, y, 15.55)], .78, NOIR, 20)
         for k in range(12):
             a = 2 * math.pi * k / 12
-            B.tube([(8.2 + .7 * math.cos(a), y + .7 * math.sin(a), 14.5), (8.2 + .92 * math.cos(a), y + .92 * math.sin(a), 15.1)], .06, NOIR, 5)
+            B.tube([(8.2 + .7 * math.cos(a), y + .7 * math.sin(a), 15.5), (8.2 + .92 * math.cos(a), y + .92 * math.sin(a), 16.2)], .06, NOIR, 5)
         B.tube([(8.2 + .56 * math.cos(a), y + .56 * math.sin(a), 13.2) for a in np.linspace(0, 2 * math.pi, 25)], .09, ROUGE, 6, False)
     B.tube([(8.2, -1.9, 12.4), (8.2, 1.9, 12.4)], .07, FER, 6)
     texte(B, "LA BELLE ODILE", (-1.0, -5.0, 4.33), (0, -1, 0), .75, ROUGE)
     texte(B, "LA BELLE ODILE", (-1.0, 5.0, 4.33), (0, 1, 0), .75, ROUGE)
     for s in (-1, 1):
         B.poutre((-17.0, s * 3.4, 1.0), (-20.4, s * 3.4, 1.6), .25, .4, SOMBRE)
-    B.tube([(15.0, 0, 1.25), (16.6, 0, 6.5)], .08, BOISERIE, 8)
+    B.tube([(15.0, 0, 1.25), (16.6, 0, 6.5)], .08, PEINT_B, 8)
     ecrit("fv_vapeur", B)
     g, B = random.Random(74), Bois()                                  # la roue à aubes, axe selon y, à l'origine
     for y in (-2.9, -1.0, 1.0, 2.9):
-        roue(B, (0, y, 0), 2.6, ROUGE, 10, .1, "y", .09)
-        roue(B, (0, y, 0), 1.5, ROUGE, 10, .1, "y", .05)
+        roue(B, (0, y, 0), 3.2, ROUGE, 12, .14, "y", .13)
+        roue(B, (0, y, 0), 2.0, ROUGE, 12, .12, "y", .09)
     for k in range(14):
         a = 2 * math.pi * k / 14
         d = np.array((math.cos(a), 0, math.sin(a)))
-        B.poutre(d * 2.55 + (0, -3.0, 0), d * 2.55 + (0, 3.0, 0), .7, .08, ROUGE, haut=tuple(np.cross((0, 1, 0), d)))
+        B.poutre(d * 3.1 + (0, -3.3, 0), d * 3.1 + (0, 3.3, 0), 1.0, .12, ROUGE, haut=tuple(np.cross((0, 1, 0), d)))
     B.tube([(0, -3.5, 0), (0, 3.5, 0)], .22, FONTE, 12)
     ecrit("fv_vapeur_roue", B)
     g, B = random.Random(75), Bois()                                  # maison de l'autre rive (silhouette)

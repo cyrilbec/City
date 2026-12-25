@@ -15,6 +15,7 @@
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/LocalFogVolumeComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SkyLightComponent.h"
@@ -180,17 +181,11 @@ UStaticMeshComponent* UVCFleuveSousSysteme::Piece(const FString& Nom, USceneComp
 
 UInstancedStaticMeshComponent* UVCFleuveSousSysteme::Copies(const FString& Nom, int32 NbPerso)
 {
-	// « nom~nu » : le même maillage sans sa mousse (une partie des chênes de l'allée)
-	const bool bNu = Nom.EndsWith(TEXT("~nu"));
-	UStaticMesh* M = Actif<UStaticMesh>(Ressource(bNu ? Nom.LeftChop(3) : Nom));
+	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
 	if (!M) { UE_LOG(LogVCFleuve, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
 	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
 	C->SetMobility(EComponentMobility::Movable);
 	C->SetStaticMesh(M);
-	if (bNu)
-		if (UMaterialInterface* Rien = Actif<UMaterialInterface>(TEXT("/Game/Fleuve/Materiaux/M_FRien.M_FRien")))
-			for (int32 i = 0; i < M->GetStaticMaterials().Num(); ++i)
-				if (const UMaterialInterface* Mi = M->GetStaticMaterials()[i].MaterialInterface; Mi && Mi->GetName().Contains(TEXT("mousse"))) C->SetMaterial(i, Rien);
 	C->NumCustomDataFloats = NbPerso;
 	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	C->SetGenerateOverlapEvents(false);
@@ -365,7 +360,7 @@ void UVCFleuveSousSysteme::PoserDecor(const FJsonObject& O)
 		L->RegisterComponent();
 		// « jour » : la lumière du dehors renvoyée par les murs et le sol, que les pièces profondes ne reçoivent pas assez ; sans ombre
 		const bool bJour = Texte(*Q, TEXT("g")) == TEXT("jour");
-		if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; }
+		if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; L->SpecularScale = 0.08f; }   // pas de lampe fantôme dans les miroirs
 		Lampes.Add({ L, float(Nombre(*Q, TEXT("w"), 10.0)), Texte(*Q, TEXT("g")) == TEXT("toujours"), bJour });
 	}
 	for (const auto& V : Liste(O, TEXT("maisons")))
@@ -518,6 +513,28 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 	// fonds à plat : vent dans la canne, insectes du jour, de la nuit
 	for (const TPair<const TCHAR*, const TCHAR*>& F : { TPair<const TCHAR*, const TCHAR*>(TEXT("bayou_feuillage_0"), TEXT("")), { TEXT("bayou_insectes_jour_0"), TEXT("jour") }, { TEXT("bayou_insectes_nuit_0"), TEXT("nuit") } })
 		if (UAudioComponent* C = Son(F.Key, FVector::ZeroVector, 0.35f, 0.f, 0.f)) Fonds.Add({ C, 0.35f, F.Value });
+	// les nappes de brume du matin sur le fleuve
+	{
+		AActor* Porte = GetWorld()->SpawnActor<AVCFleuvePorteur>();
+		const TArray<TSharedPtr<FJsonValue>>* Liste_;
+		if (Porte && O.TryGetArrayField(TEXT("brumes"), Liste_))
+			for (const TSharedPtr<FJsonValue>& V : *Liste_)
+			{
+				const TArray<TSharedPtr<FJsonValue>>& Q = V->AsArray();
+				if (Q.Num() < 4) continue;
+				ULocalFogVolumeComponent* C = NewObject<ULocalFogVolumeComponent>(Porte, NAME_None, RF_Transient);
+				C->SetupAttachment(Porte->GetRootComponent());
+				C->RegisterComponent();
+				C->SetWorldLocation(Ue(Q[0]->AsNumber(), Q[1]->AsNumber(), Q[2]->AsNumber()));
+				C->SetWorldScale3D(FVector(Q[3]->AsNumber() * 100.0 / ULocalFogVolumeComponent::GetBaseVolumeSize()));
+				C->SetHeightFogFalloff(2600.f);
+				C->SetFogPhaseG(0.25f);
+				C->SetRadialFogExtinction(0.f);
+				C->SetHeightFogExtinction(0.f);
+				C->SetVisibility(false);
+				Brumes.Add(C);
+			}
+	}
 	// le bateau à aubes
 	const TSharedPtr<FJsonObject>* Bt;
 	if (O.TryGetObjectField(TEXT("vapeur"), Bt))
@@ -986,6 +1003,14 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		F->SetFogDensity(Courbe({ { 4.f, 0.012f }, { 6.8f, 0.016f }, { 8.f, 0.005f }, { 9.f, 0.0045f }, { 12.f, 0.0035f }, { 16.f, 0.004f }, { 18.5f, 0.010f }, { 21.f, 0.008f } }, Heure));
 		F->SetStartDistance(Courbe({ { 4.f, 900.f }, { 7.f, 2500.f }, { 10.f, 6000.f }, { 17.f, 5000.f }, { 19.f, 2500.f } }, Heure));
 	}
+	const float Nappe = bMeteo ? 0.f : Courbe({ { 4.f, 0.f }, { 5.5f, 1.f }, { 7.4f, 1.f }, { 9.f, 0.f } }, Heure);
+	for (const TWeakObjectPtr<ULocalFogVolumeComponent>& C : Brumes)
+		if (C.IsValid())
+		{
+			C->SetVisibility(Nappe > 0.01f);
+			C->SetRadialFogExtinction(0.7f * Nappe);
+			C->SetHeightFogExtinction(2.4f * Nappe);
+		}
 	if (IV && (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f)) { IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
 	else if (!IV) NuitEcrite = Nuit;
 	if (UStaticMeshComponent* E = Etoiles.Get())
@@ -1008,7 +1033,10 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		S.AutoExposureMethod = AEM_Manual;
 		const float Dehors = Courbe({ { 5.2f, 11.4f }, { 6.1f, 12.4f }, { 6.9f, 11.2f }, { 8.f, 9.85f }, { 12.f, 10.5f }, { 16.5f, 10.8f }, { 17.8f, 11.7f }, { 18.5f, 12.4f }, { 19.1f, 11.9f }, { 19.8f, 11.1f }, { 21.f, 10.8f } }, Heure);
 		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.25f }, { 17.f, 12.25f }, { 21.f, 10.5f } }, Heure);          // les pièces n'ont que leurs fenêtres
-		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + CVarExpo.GetValueOnGameThread();
+		// sous la voûte de l'allée, l'œil s'ouvre
+		const float Sous = (1.f - FMath::SmoothStep(13.f, 22.f, float(FMath::Abs(Oeil.X)))) * float(Oeil.Y > -175.0 && Oeil.Y < 30.0 && Oeil.Z < 12.0) * (1.f - Nuit);
+		Voute = IVue >= 0 ? Sous : FMath::FInterpTo(Voute, Sous, FApp::GetDeltaTime(), 1.2f);
+		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + .9f * Voute + CVarExpo.GetValueOnGameThread();
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
 		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7400.f }, { 18.5f, 8200.f }, { 19.f, 6600.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
@@ -1051,7 +1079,7 @@ void UVCFleuveSousSysteme::OnWorldBeginPlay(UWorld& W)
 				FVue& X = Vues.AddDefaulted_GetRef();
 				X.Nom = Texte(*Q, TEXT("nom")); X.P = V3(Q->GetArrayField(TEXT("p"))); X.Action = Texte(*Q, TEXT("action"));
 				X.Cap = float(Nombre(*Q, TEXT("cap"))); X.Tangage = float(Nombre(*Q, TEXT("tangage"))); X.Heure = float(Nombre(*Q, TEXT("heure"), 10));
-				X.Champ = float(Nombre(*Q, TEXT("champ"), 75)); X.Duree = float(Nombre(*Q, TEXT("duree"), 5)); X.Pluie = float(Nombre(*Q, TEXT("pluie"), -1));
+				X.Champ = float(Nombre(*Q, TEXT("champ"), 75)); X.Duree = float(Nombre(*Q, TEXT("duree"), 5)); X.Pluie = float(Nombre(*Q, TEXT("pluie"), -1)); X.Bateau = Nombre(*Q, TEXT("bateau"), -1e9);
 			}
 		FString Seules;
 		if (FParse::Value(FCommandLine::Get(), TEXT("VCFleuveVues="), Seules, false))
@@ -1145,6 +1173,7 @@ void UVCFleuveSousSysteme::TickEssai(float Dt)
 		if (AuVolant != INDEX_NONE) Descendre();
 		IVue = k; TVue = 0.f; TPose = 0.f; SommeDt = SommeGpu = 0.f; NbDt = 0; bPris = false;
 		const FVue& X = Vues[k];
+		if (X.Bateau > -1e8) VapeurX = X.Bateau;
 		ReglerHeure(X.Heure);
 		if (X.Pluie >= 0.f)          // indice dans Data/meteo.json ; pas enregistré comme choix du joueur
 			if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(int32(X.Pluie), true, false);

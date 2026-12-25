@@ -35,7 +35,14 @@ Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est 
 | `unreal/scripts/fleuve.py` | matières, import, niveau |
 | `unreal/VieuxCarre/Plugins/VCFleuve` | pose du décor, heure et lumière, vie, sons, voitures, passages ; `VCFleuveDepart` pose la camionnette sur la carte de la ville à l'exécution (le niveau n'est pas modifié) |
 
-Dans `fleuve.json`, un nom de copie terminé par `~nu` (`chene9~nu`) pose le maillage sans sa mousse (matière `M_FRien`) : deux chênes de l'allée sur trois, pour que la voûte reste claire.
+## Ce que fabrique `fleuve_export.py` (au-delà des bâtiments)
+
+- **Chênes verts** (lot `chenes`, `fv_chene0` à `2`) : fût court et massif, charpentières basses et sinueuses (celles de +x passent au-dessus de l'allée), petites feuilles, mousse espagnole en mèches, fougères sur les branches. Ils remplacent les chênes du bayou sur toute la carte ; repli Nanite à 20 % (à 900 triangles les ombres tombaient en grands polygones). Lot aussi : `fv_allee_brique`.
+- **Toiles** : portraits et paysages peints par le script (`out/fleuve/ue/toiles`), vernis et craquelés. Supprimer une image pour la refaire.
+- **Draps** (`fv_maison_draps`) : simulation de tissu de Blender sur des boîtes à la forme des meubles (une minute à l'export).
+- **Brume du matin** : liste `brumes` de `fleuve.json` (x, y, z, rayon), des `LocalFogVolume` allumés de 4 h à 9 h.
+
+À l'import, les dalles du sol, la route et l'eau sont réimportées en place (elles sont dans le niveau, couleurs de sommet gardées) ; les autres maillages changés sont supprimés puis refaits, sinon Unreal mêle les emplacements de matière.
 
 Les photos de `references/route_fleuve/` (non suivies) ne servent que de modèles.
 
@@ -47,7 +54,7 @@ Compiler le greffon : cible `VieuxCarreEditor`, éditeur et jeu fermés.
 UnrealEditor.exe VieuxCarre.uproject /Game/Fleuve/L_RouteFleuve -game -RenderOffScreen -ResX=1920 -ResY=1080 -ForceRes -VCSansMenu -VCSansHistoires -VCFleuveEssai=<dossier>
 ```
 
-Vues de `Data/fleuve/vues.json` (`-VCFleuveVues=nom,nom`) : images et `mesures.txt`, puis le jeu se ferme. `action` : vide (caméra libre), `marche` (à pied, droit devant) ou `conduit` (monte dans la voiture la plus proche). `-VCFleuveHeure=18` règle l'heure de départ. Console : `vc.fleuve.heure`, `vc.fleuve.expo`.
+Vues de `Data/fleuve/vues.json` (`-VCFleuveVues=nom,nom`) : images et `mesures.txt`, puis le jeu se ferme. `bateau` place le bateau à aubes (x du plan). `action` : vide (caméra libre), `marche` (à pied, droit devant) ou `conduit` (monte dans la voiture la plus proche). `-VCFleuveHeure=18` règle l'heure de départ. Console : `vc.fleuve.heure`, `vc.fleuve.expo`.
 
 Aller-retour depuis la ville (avec le menu, donc sans `-VCSansMenu`) : `UnrealEditor.exe VieuxCarre.uproject /Game/Ville/L_VieuxCarre -game ... -VCDepartEssai=<dossier>` prend la camionnette, roule jusqu'à la route, rentre, et enregistre les captures.
 
