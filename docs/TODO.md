@@ -222,3 +222,16 @@ Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. L
 | F1 | Route, digue, Mississippi, champs de canne, allée de chênes, habitation, sucrerie, cases, cimetière, épicerie, ponton ; heure, météo, vie, sons, voitures, passages | fait le 25/12, à juger par l'utilisateur en jouant |
 | F2 | À pied et au volant jusqu'au bout de la route, menu et passages vers les autres cartes, sons à l'oreille | à essayer par un joueur |
 | F3 | Étage de l'habitation, plus de gens et de petites histoires sur la route, carte (touche M) du fleuve | à faire si l'utilisateur le veut |
+| F4 | Détails, passe 1 (demandé le 25/12 : itérer plusieurs fois) : lumière du matin (surexposée), intérieurs de l'habitation (sombres, bleutés, nus) | après F1 et F2 |
+| F5 | Détails, passe 2 : herbe et terre moins uniformes, champs vus de haut, rives et eau du Mississippi | après F4 |
+| F6 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | après F5 |
+
+Chaque passe : mêmes vues avant et après, comparées à des photos (celles de l'utilisateur, à déposer dans `references/route_fleuve/`, sont les bienvenues), puis montrées à l'utilisateur. D'autres passes s'il reste des écarts.
+
+## Agrandir le Garden District (demandé le 25/12/2026, après F4 à F6)
+
+| Lot | Contenu | État |
+|---|---|---|
+| G1 | Plan de l'agrandissement d'après `references/garden_district/` et `docs/GARDEN.md` : nouveaux îlots, rues, tramway ; taille à fixer avec l'utilisateur (proposition : doubler) | à faire |
+| G2 | Nouveaux manoirs inventés (pas de copie), chênes, grilles, jardins, intérieurs visitables | après G1 |
+| G3 | Vie, sons, contrôle des collisions, fluidité mesurée dans Unreal | après G2 |
