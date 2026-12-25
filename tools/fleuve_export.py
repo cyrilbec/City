@@ -119,10 +119,10 @@ PIERRE = tex("fv_pierre", "concrete_wall_003", (.50, .48, .42), .8, crasse=.7)
 CHAUX = tex("fv_chaux", "white_stucco", (.56, .54, .48), .8, crasse=.95)
 VITRE = uni("fv_vitre", (.012, .018, .020), .06, .25)
 NOIR = uni("fv_noir", (.006, .006, .006), .8)
-DRAP = uni("fv_drap", (.42, .40, .34), .85)
-RIDEAU = uni("fv_rideau", (.20, .045, .035), .92)
-TAPIS_B = uni("fv_tapis_ocre", (.33, .22, .09), .95)
-TAPIS_C = uni("fv_tapis_bleu", (.045, .065, .11), .95)
+DRAP = uni("fv_drap", (.30, .28, .22), .85)
+RIDEAU = uni("fv_rideau", (.105, .048, .036), .92)
+TAPIS_B = uni("fv_tapis_ocre", (.21, .16, .09), .95)
+TAPIS_C = uni("fv_tapis_bleu", (.050, .060, .078), .95)
 TOILE_CIEL = uni("fv_toile_ciel", (.36, .38, .34), .7)
 TOILE_EAU = uni("fv_toile_eau", (.10, .12, .085), .7)
 TOILE_BOIS = uni("fv_toile_bois", (.030, .050, .024), .7)
@@ -141,8 +141,30 @@ CIRE = uni("fv_cire", (.55, .50, .38), .4)
 FLAMME = uni("fv_flamme", (1., .48, .10), .5, 0., 60.)
 CORDE = uni("fv_corde", (.20, .15, .085), .9)
 
-PARQUET, M_SALON, M_MANGER, M_HALL = (emprunte(n) for n in ("gd_int_parquet", "gd_int_salon", "gd_int_manger", "gd_int_hall"))
-PLATRE, MOULURE = emprunte("gd_int_platre"), emprunte("gd_int_moulure")
+
+
+def fane(nom, dossier, teinte, gris=.4, crasse=.6, zoom=1., rug=1.):
+    """Papier peint ou parquet du Garden District (dessinés par le projet), passé, sali : la maison est abandonnée."""
+    d = RACINE / "out" / "bayou" / "ue" / "textures_gd" / dossier
+    if not (d / "diff.png").exists():
+        return uni(nom, [q * .4 for q in teinte], .8)
+    im = dict(C=str(d / "diff.png"))
+    for q, repli in (("N", "nor"), ("R", "rough")):
+        f = d / f"{repli}.png"
+        im[q] = str(f if f.exists() else TEX / "painted_plaster_wall" / f"{repli}.jpg")
+    return _ajoute(nom, dict(genre="tex", im=im, teinte=list(teinte), gris=gris, zoom=zoom, rug=rug, crasse=crasse))
+
+
+PARQUET = fane("fv_parquet_use", "gd_parquet", (.25, .20, .165), .35, .25, .5, 1.3)
+M_SALON = fane("fv_papier_salon", "gd_papier_salon", (.52, .62, .52), .25, .6)
+M_MANGER = fane("fv_papier_manger", "gd_papier_manger", (.58, .42, .36), .30, .65)
+M_HALL = fane("fv_papier_hall", "gd_papier_hall", (.66, .63, .54), .35, .5)
+PLATRE = tex("fv_platre_vieux", "damaged_plaster", (.50, .48, .42), .35, crasse=.3)
+MOULURE = tex("fv_moulure_vieille", "white_planks_clean", (.52, .50, .43), .8, .6, crasse=.55)
+MIROIR = uni("fv_miroir", (.055, .068, .066), .34, .45)
+CYPRES = tex("fv_cypres", "weathered_planks", (.29, .285, .265), .7, crasse=.3)
+CYPRES_C = tex("fv_cypres_clair", "weathered_planks", (.38, .37, .34), .8, crasse=.3)
+FEUILLE_MORTE = uni("fv_feuille_morte", (.085, .050, .018), .85)
 
 
 # ------------------------------------------------------------------ écriture
@@ -755,6 +777,22 @@ def lot_magasin():
     B.tourne(-2.0, y0 - 2.0, [(Z + 2.6, .02), (Z + 2.64, .055), (Z + 2.71, .035), (Z + 2.74, .006)], AMBRE, 10)
     B.tube([(-2.0, y0 - 2.0, Z + 2.74), (-2.0, y0 - 2.0, Z + 2.92)], .006, FER, 4)
     lierre_mur(B, g, 1, x0 - .02, -1, y0 + 1, y1, Z, 2.8, 900)
+    # réclames de tôle, roue de charrette, banc et glacière sous la galerie
+    for x, z, r, fond, mot, encre in ((-4.3, Z + 3.95, .40, ROUGE, "CAFÉ", CREME), (4.35, Z + 3.95, .40, BLEU, "SODA", CREME), (-1.15, Z + 2.9, .0, None, "", None)):
+        if r:
+            B.tube([(x, y0 - .06, z), (x, y0 - .11, z)], r, fond, 20)
+            texte(B, mot, (x, y0 - .115, z - .08), (0, -1, 0), .20, encre)
+    for xa, xb, z0_, z1_, fond, mot, encre in ((-4.85, -4.15, Z + 1.0, Z + 1.55, CREME, "APPÂTS", ROUGE), (4.2, 4.9, Z + 1.3, Z + 1.8, BLEU, "BIÈRE\nFRAÎCHE", CREME),
+                                             (1.5, 2.05, Z + 1.95, Z + 2.45, ROUGE, "POSTE", CREME)):
+        B.boite((xa, y0 - .07, z0_), (xb, y0 - .045, z1_), fond)
+        texte(B, mot, ((xa + xb) / 2, y0 - .075, z1_ - .22), (0, -1, 0), .13, encre)
+    B.boite((1.9, y0 - .85, Z), (3.3, y0 - .2, Z + .95), BLANC), B.boite((1.86, y0 - .89, Z + .95), (3.34, y0 - .18, Z + 1.02), BOISERIE)
+    texte(B, "GLACE", (2.6, y0 - .86, Z + .42), (0, -1, 0), .30, BLEU)
+    B.boite((-4.0, y0 - .75, Z + .42), (-2.0, y0 - .32, Z + .48), SOMBRE)
+    B.boite((-4.0, y0 - .36, Z + .48), (-2.0, y0 - .30, Z + .95), SOMBRE)
+    for x in (-3.9, -2.14):
+        B.boite((x, y0 - .72, Z), (x + .05, y0 - .34, Z + .42), FER)
+    roue(B, (0.0, y0 - .12, Z + 3.02), .26, SOMBRE, 10, .05, "y", .035)
     ecrit("fv_magasin", B)
     ecrit("fv_magasin_vitres__verre", V)
 
@@ -840,13 +878,24 @@ def amenagement(B, g):
     xi, yi = MX - .26, MY - .26
     for s in (-1, 1):                                                  # pignons : de part et d'autre de la cheminée et au-dessus
         n = (-s, 0)
-        tableau(B, g, s * (xi - .33), 0, ZP + 2.25, .95, .62, n)
+        if s > 0:
+            tableau(B, g, s * (xi - .33), 0, ZP + 2.25, .95, .62, n)
+        else:                                                          # trumeau piqué au-dessus de la cheminée du salon
+            mx_ = s * (xi - .33)
+            monde(B, (mx_ - .0, -.62, ZP + 1.5), (mx_ + .045, .62, ZP + 3.02), LAITON)
+            monde(B, (mx_ + .045, -.52, ZP + 1.6), (mx_ + .05, .52, ZP + 2.92), MIROIR)
+            monde(B, (mx_ + .045, -.74, ZP + 3.02), (mx_ + .06, .74, ZP + 3.10), SOMBRE)
         tableau(B, g, s * xi, -1.75, ZP + 2.0, .55, .75, n, g.uniform(-.02, .02))
         tableau(B, g, s * xi, 1.75, ZP + 2.0, .55, .75, n, g.uniform(-.09, .09))
         tableau(B, g, s * xi, -4.85, ZP + 1.9, .9, .62, n)
         for y in (-3.2, 3.2):
             for c, d in ((-.82, 0.), (.82, .9 if (s, y) == (1, 3.2) else 0.)):
                 rideau(B, g, s * xi, y + c, ZP + .06 + (.0 if d == 0 else 1.0), ZP + 3.12, .42, n, d * .5)
+    for x in (-7.4, -4.6, 4.6, 7.4):                                   # hauts rideaux fanés aux portes-fenêtres, devant et derrière
+        for y, n in ((-yi, (0, 1)), (yi, (0, -1))):
+            for c in (-.78, .78):
+                pendu = g.random() < .16
+                rideau(B, g, x + c, y, ZP + (.9 if pendu else .03), ZP + 3.3, .40, n, .5 if pendu else 0.)
     for x0, x1, y0, y1 in ((-8.0, -4.4, -.9, 2.5), (4.5, 7.9, -1.3, 2.4)):          # tapis : bordure, champ, médaillon
         for k, (r, mat) in enumerate(((0.0, RIDEAU), (.18, TAPIS_B), (.34, RIDEAU), (.5, TAPIS_C))):
             z = ZP + .004 + k * .0015
@@ -1093,6 +1142,12 @@ def lot_maison():
         if abs(abs(x) - 2.6) > .5:
             dx, dy = .11 * math.cos(a_), .11 * math.sin(a_)
             pan(B, [(x - dx, y - dy, ZP + .004 + k * 1e-5), (x + dy * .7, y - dx * .7, ZP + .005), (x + dx, y + dy, ZP + .006), (x - dy * .7, y + dx * .7, ZP + .005)], DRAP)
+    for k in range(700):                                              # feuilles mortes et poussière entrées par les portes
+        cx, cy = g.choice(((0, -5.4), (0, 5.4), (-7.4, -5.4), (4.6, 5.4), (-4.6, 5.4), (7.4, -5.4)))
+        x, y, a_ = cx + g.gauss(0, .55), max(-5.85, min(5.85, cy - math.copysign(abs(g.gauss(0, .9)), cy) + .2)), g.uniform(0, 6.3)
+        dx, dy = .045 * math.cos(a_), .045 * math.sin(a_)
+        z = ZP + .006 + (k % 9) * .0007
+        pan(B, [(x - dx, y - dy, z), (x + dy * .6, y - dx * .6, z), (x + dx, y + dy, z + .006), (x - dy * .6, y + dx * .6, z)], FEUILLE_MORTE)
     # vantaux de l'entrée, entrouverts
     for s in (-1, 1):
         B.poutre((s * .95, -MY + .25, ZP + 1.52), (s * .72, -MY + 1.15, ZP + 1.52), .06, 3.0, SOMBRE)
@@ -1358,7 +1413,7 @@ def bardage(B, g, axe, fixe, a0, a1, z0, z1, trous=(), pas=.24):
     u = a0
     while u < a1 - .02:
         v = min(a1, u + g.uniform(pas * .8, pas * 1.25))
-        mat = g.choice((GRIS, GRIS, GRIS, GRIS_C, CREOSOTE))
+        mat = g.choice((CYPRES, CYPRES, CYPRES, CYPRES_C, CYPRES_C))
         dec = g.uniform(-.014, .014)
         for p, q, zb, zt in troue(u + .004, v - .004, z0, z1, trous):
             zb2 = zb - (g.uniform(0, .07) if zb <= z0 + .01 else 0)
@@ -1391,21 +1446,21 @@ def lot_cases():
             B.poutre((-2.7, y, Z + 2.55), (2.7, y, Z + 2.55), .12, .1, CREOSOTE)
         for c, w, zb, zt in facade:                                   # chambranles
             for sx in (-1, 1):
-                monde(B, (c + sx * (w / 2 + .03) - .04, -2.07, zb), (c + sx * (w / 2 + .03) + .04, -2.0, zt + .03), GRIS_C)
+                monde(B, (c + sx * (w / 2 + .03) - .04, -2.07, zb), (c + sx * (w / 2 + .03) + .04, -2.0, zt + .03), CYPRES_C)
             monde(B, (c - w / 2 - .1, -2.09, zt), (c + w / 2 + .1, -1.99, zt + .11), CREOSOTE)
         monde(B, (porte - .5, -1.9, Z), (porte + .5, -1.86, Z + 2.1), SOMBRE)          # porte à planches et ses traverses
         for q in np.arange(porte - .46, porte + .47, .185):
-            monde(B, (q - .085, -1.945 - g.uniform(0, .008), Z + .02), (q + .085, -1.9, Z + 2.07), GRIS)
+            monde(B, (q - .085, -1.945 - g.uniform(0, .008), Z + .02), (q + .085, -1.9, Z + 2.07), CYPRES)
         for zz in (Z + .28, Z + 1.75):
-            monde(B, (porte - .46, -1.975, zz), (porte + .46, -1.945, zz + .12), GRIS_C)
-        B.poutre((porte - .44, -1.97, Z + .4), (porte + .44, -1.97, Z + 1.75), .025, .11, GRIS_C, haut=(0, 0, 1))
+            monde(B, (porte - .46, -1.975, zz), (porte + .46, -1.945, zz + .12), CYPRES_C)
+        B.poutre((porte - .44, -1.97, Z + .4), (porte + .44, -1.97, Z + 1.75), .025, .11, CYPRES_C, haut=(0, 0, 1))
         for c, w, zb, zt in facade[1:]:                               # fenêtres sans vitre : volets de planches ouverts
             monde(B, (c - w / 2, -1.86, zb), (c + w / 2, -1.83, zt), NOIR)
             monde(B, (c - w / 2 - .08, -2.11, zb - .07), (c + w / 2 + .08, -1.99, zb), CREOSOTE)
             for sx in (-1, 1):
                 x0 = c + sx * (w / 2 + .09) - (w / 2 if sx < 0 else 0)
                 penche = -.14 if (sx > 0 and k) else g.uniform(-.03, .03)
-                volet(B, x0, -2.11 - (.03 if penche < -.1 else 0), zb, w / 2, zt - zb, GRIS_C if g.random() < .4 else GRIS, penche=penche)
+                volet(B, x0, -2.11 - (.03 if penche < -.1 else 0), zb, w / 2, zt - zb, CYPRES_C if g.random() < .4 else CYPRES, penche=penche)
         ym, zf = .05, Z + 4.05
         couv = (BARDEAU, BARDEAU) if not k else (TOLE, TOLE_G)
         for y0, sy in ((-2.35, -1), (2.45, 1)):                       # deux pans en bandes légèrement décalées, chevrons apparents
@@ -1420,7 +1475,7 @@ def lot_cases():
             for x in np.arange(-2.6, 2.7, .65):
                 B.poutre((x, y0 + .05 * -sy, Z + 2.42), (x, ym, zf - .07), .07, .09, CREOSOTE)
             for x in (-2.93, 2.9):
-                B.poutre((x, y0, Z + 2.46), (x, ym, zf + .01), .04, .14, GRIS)
+                B.poutre((x, y0, Z + 2.46), (x, ym, zf + .01), .04, .14, CYPRES)
         B.poutre((-2.93, ym, zf + .03), (2.9, ym, zf + .03), .16, .05, CREOSOTE)
         for x in (-2.58, 2.58):                                       # pignons en planches
             u = -2.0
@@ -1429,7 +1484,7 @@ def lot_cases():
                 m = (u + v) / 2
                 zt = Z + 2.55 + (zf - Z - 2.62) * max(0.0, 1 - abs(m - ym) / 2.1)
                 if zt > Z + 2.6:
-                    monde(B, (x - .03, u + .004, Z + 2.55), (x + .03, v - .004, zt), g.choice((GRIS, GRIS, GRIS_C, CREOSOTE)))
+                    monde(B, (x - .03, u + .004, Z + 2.55), (x + .03, v - .004, zt), g.choice((CYPRES, CYPRES, CYPRES_C, CREOSOTE)))
                 u = v
         for x in (-2.45, -.82, .82, 2.45):                            # galerie : poteaux, sablière, chevrons, couverture, plancher
             B.poutre((x, -3.32, -.1), (x + g.uniform(-.04, .04), -3.32, Z + 1.98), .1, .1, CREOSOTE, haut=(0, 1, 0))
@@ -1445,12 +1500,12 @@ def lot_cases():
         x = -2.62
         while x < 2.6:
             lx = g.uniform(.19, .27)
-            monde(B, (x, -3.42 + g.uniform(-.04, .03), Z - .1), (min(2.62, x + lx - .012), -2.02, Z - .04), g.choice((GRIS, GRIS, GRIS_C)))
+            monde(B, (x, -3.42 + g.uniform(-.04, .03), Z - .1), (min(2.62, x + lx - .012), -2.02, Z - .04), g.choice((CYPRES, CYPRES, CYPRES_C)))
             x += lx
         for x in (-2.45, 0, 2.45):
             monde(B, (x - .17, -3.45, -.1), (x + .17, -3.15, Z - .1), BRIQUE_V)
         for j in range(3):                                            # marches
-            monde(B, (porte - .6, -4.35 + .31 * j, -.05), (porte + .6, -3.43, (Z - .1) * (j + 1) / 3.5), GRIS)
+            monde(B, (porte - .6, -4.35 + .31 * j, -.05), (porte + .6, -3.43, (Z - .1) * (j + 1) / 3.5), CYPRES)
         cx = 2.62 if k else -2.62                                     # cheminée de brique en pignon, chaque case en a une
         s_ = 1 if k else -1
         monde(B, (min(cx, cx + s_ * .62), -.6, -.1), (max(cx, cx + s_ * .62), .7, 1.9), BRIQUE_V)
@@ -1462,14 +1517,24 @@ def lot_cases():
         for zz in (Z + .12, Z + .62):
             B.tourne(tx, -2.55, [(zz, .318), (zz + .035, .318)], ROUILLE, 14)
         bx = porte + (1.3 if porte < .5 else -1.3)
-        monde(B, (bx - .65, -2.45, Z + .36), (bx + .65, -2.12, Z + .41), GRIS_C)
+        monde(B, (bx - .65, -2.45, Z + .36), (bx + .65, -2.12, Z + .41), CYPRES_C)
         for q in (-.55, .55):
-            monde(B, (bx + q - .03, -2.43, Z - .04), (bx + q + .03, -2.15, Z + .36), GRIS)
+            monde(B, (bx + q - .03, -2.43, Z - .04), (bx + q + .03, -2.15, Z + .36), CYPRES)
         B.tourne(-cx * 1.12, .9 - 1.6 * k, [(.02, .34), (.34, .40), (.36, .37)], ROUILLE, 16)
         for n in range(34):
             yy, zz = 1.0 + (n % 9) * .14, .06 + (n // 9) * .11
-            B.tube([(cx + s_ * .12, yy + g.uniform(-.02, .02), zz), (cx + s_ * .62, yy + g.uniform(-.02, .02), zz + g.uniform(-.01, .01))], g.uniform(.045, .06), SOMBRE if n % 3 else GRIS_C, 7)
+            B.tube([(cx + s_ * .12, yy + g.uniform(-.02, .02), zz), (cx + s_ * .62, yy + g.uniform(-.02, .02), zz + g.uniform(-.01, .01))], g.uniform(.045, .06), SOMBRE if n % 3 else CYPRES_C, 7)
         ecrit(f"fv_case{k}", B)
+    g, B = random.Random(66), Bois()                                   # chaudière à sucre en fonte, seule dans l'herbe, eau croupie
+    def jatte(profil, mat):
+        for (z0_, r0), (z1_, r1) in zip(profil[:-1], profil[1:]):
+            for k in range(28):
+                a, b = math.tau * k / 28, math.tau * (k + 1) / 28
+                pan(B, [(r0 * math.cos(a), r0 * math.sin(a), z0_), (r0 * math.cos(b), r0 * math.sin(b), z0_), (r1 * math.cos(b), r1 * math.sin(b), z1_), (r1 * math.cos(a), r1 * math.sin(a), z1_)], mat, True)
+    jatte([(.02, .30), (.12, .68), (.30, .93), (.52, 1.06), (.60, 1.09), (.62, 1.19), (.66, 1.19)], ROUILLE)
+    jatte([(.66, 1.19), (.62, 1.04), (.48, .98), (.26, .82), (.12, .45), (.09, .02)], FONTE)
+    jatte([(.40, .93), (.40, .02)], VITRE)
+    ecrit("fv_chaudron", B, True)
     B = Bois()                                                        # la stèle
     monde(B, (-1.25, -.5, -.15), (1.25, .45, .12), BRIQUE_SOL)
     monde(B, (-.95, -.02, .1), (.95, .22, .32), PIERRE)

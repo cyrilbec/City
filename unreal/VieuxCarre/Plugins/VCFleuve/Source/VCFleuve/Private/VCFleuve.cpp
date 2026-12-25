@@ -180,11 +180,17 @@ UStaticMeshComponent* UVCFleuveSousSysteme::Piece(const FString& Nom, USceneComp
 
 UInstancedStaticMeshComponent* UVCFleuveSousSysteme::Copies(const FString& Nom, int32 NbPerso)
 {
-	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
+	// « nom~nu » : le même maillage sans sa mousse (une partie des chênes de l'allée)
+	const bool bNu = Nom.EndsWith(TEXT("~nu"));
+	UStaticMesh* M = Actif<UStaticMesh>(Ressource(bNu ? Nom.LeftChop(3) : Nom));
 	if (!M) { UE_LOG(LogVCFleuve, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
 	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
 	C->SetMobility(EComponentMobility::Movable);
 	C->SetStaticMesh(M);
+	if (bNu)
+		if (UMaterialInterface* Rien = Actif<UMaterialInterface>(TEXT("/Game/Fleuve/Materiaux/M_FRien.M_FRien")))
+			for (int32 i = 0; i < M->GetStaticMaterials().Num(); ++i)
+				if (const UMaterialInterface* Mi = M->GetStaticMaterials()[i].MaterialInterface; Mi && Mi->GetName().Contains(TEXT("mousse"))) C->SetMaterial(i, Rien);
 	C->NumCustomDataFloats = NbPerso;
 	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	C->SetGenerateOverlapEvents(false);
@@ -1001,11 +1007,11 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
 		const float Dehors = Courbe({ { 5.2f, 11.4f }, { 6.1f, 12.4f }, { 6.9f, 11.2f }, { 8.f, 9.85f }, { 12.f, 10.5f }, { 16.5f, 10.8f }, { 17.8f, 11.7f }, { 18.5f, 12.4f }, { 19.1f, 11.9f }, { 19.8f, 11.1f }, { 21.f, 10.8f } }, Heure);
-		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.6f }, { 17.f, 12.6f }, { 21.f, 10.5f } }, Heure);          // les pièces n'ont que leurs fenêtres
+		const float Int = Courbe({ { 5.f, 11.0f }, { 9.f, 12.25f }, { 17.f, 12.25f }, { 21.f, 10.5f } }, Heure);          // les pièces n'ont que leurs fenêtres
 		S.AutoExposureBias = FMath::Lerp(Dehors, Int, Dedans) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
-		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7000.f }, { 19.f, 6300.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6900.f }, { 8.f, 6600.f }, { 12.f, 6450.f }, { 17.5f, 7400.f }, { 18.5f, 8200.f }, { 19.f, 6600.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
 	}
 }
 

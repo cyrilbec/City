@@ -103,7 +103,7 @@ def maitre_sol():
     T = lambda q, s, ech: g.tex(q + "tex", t[q], s, uv / ech)
     # la photo de gazon est celle d'une herbe sèche, jaune-brune : on n'en garde que la valeur, puis on la teinte
     gris = lambda c: g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, .22);", dict(C=c), 3, "gris")
-    herbe = gris(T("HC", "color", 210.)) * g.lerp((.30, .54, .17), (.52, .58, .22), g.ss(.30, .72, n.r)) * g.lerp(.72, 1.22, n.g_)
+    herbe = gris(T("HC", "color", 210.)) * g.lerp((.23, .55, .12), (.40, .60, .16), g.ss(.30, .72, n.r)) * g.lerp(.84, 1.16, n.g_)          # herbe rase, tondue
     herbe = g.lerp(herbe, herbe * gris(g.tex("Hloin", t["HC"], "color", uv / 1730.)) * 4.3, .40)
     # taches à trois échelles : touffes sombres d'herbes folles, plaques sèches, terre nue
     v = g.custom(BRUIT + """float2 p=WP.xy;
@@ -111,10 +111,15 @@ float a=s.n(p*.0031+5)*.55+s.n(p*.0127+2)*.45;
 float b=s.n(p*.00095+19)*.6+s.n(p*.0071+4)*.4;
 float c=s.n(p*.0057+41)*.6+s.n(p*.031+13)*.4;
 return float3(smoothstep(.56,.72,a), smoothstep(.58,.78,b), smoothstep(.70,.82,c));""", dict(WP=WP), 3, "vegetation")
-    herbe = g.lerp(herbe, herbe * (.48, .72, .50), v.r)
-    herbe = g.lerp(herbe, gris(T("HC", "color", 330.)) * (.62, .52, .24), v.g_ * .75)
-    terre = gris(T("DC", "color", 270.)) * g.lerp((.92, .78, .60), (1.22, 1.04, .80), n.b) * g.lerp(.80, 1.18, v.r)
-    herbe = g.lerp(herbe, terre * .85, v.b * .7)
+    herbe = g.lerp(herbe, herbe * (.70, .84, .66), v.r)
+    herbe = g.lerp(herbe, gris(T("HC", "color", 330.)) * (.50, .52, .20), v.g_ * .30)
+    # chemins et accotements : gravier gris-beige semé de coquilles ; en crête de digue, presque blanc
+    terre = gris(T("DC", "color", 270.)) * g.lerp((1.02, .97, .86), (1.30, 1.25, 1.12), n.b) * g.lerp(.86, 1.12, v.r)
+    coq = g.custom(BRUIT + """float2 p=WP.xy; float h=s.h(floor(p/3.1)); float proche=saturate(1-length(CP-WP)/2500.);
+return float2(step(.90,h)*proche + .08*(1-proche), saturate((WP.z-330)/90.));""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 2, "coquilles")
+    terre = g.lerp(terre, (.40, .37, .30), coq.r * .65)
+    terre = g.lerp(terre, terre * 1.5 + (.09, .085, .07), coq.g_)
+    herbe = g.lerp(herbe, terre * .85, v.b * .22)
     terre = g.lerp(terre, herbe, g.sat(v.r * .9 - .25))                       # des herbes reprennent sur la terre battue
     # labour : sillons, chaume pâle en bandes, mauvaises herbes, fonds humides
     s_ = g.custom(BRUIT + """float2 p=WP.xy;
@@ -124,7 +129,7 @@ float paille=smoothstep(.55,.75,s.n(float2(p.x*.0011,p.y*.0093)+7)*.65+s.n(p*.01
 float herbes=smoothstep(.58,.74,s.n(p*.0019+23)*.6+s.n(p*.013)*.4);
 float parcelle=s.h(floor(float2(p.x*.00012+.5,p.y*.000065)));
 return float4(lerp(1.0, lerp(.66,1.22,smoothstep(.15,.85,r)), .35+.65*loin), paille, herbes, parcelle);""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 4, "sillons")
-    champ = T("BC", "color", 290.) * g.lerp((.58, .46, .33), (.92, .74, .52), n.r) * g.lerp(.74, 1.24, s_.a)
+    champ = gris(T("BC", "color", 290.)) * g.lerp((.62, .54, .43), (.98, .88, .72), n.r) * g.lerp(.80, 1.20, s_.a)          # limon gris-beige
     champ = g.lerp(champ, gris(T("HC", "color", 250.)) * (.66, .52, .22), s_.g_ * .65)
     champ = g.lerp(champ, herbe * .85, s_.b * .8)
     champ = champ * s_.r
@@ -137,6 +142,19 @@ return float3(repousse, mouille, fosse);""", dict(WP=WP), 3, "parcelles")
     champ = g.lerp(champ, herbe * g.lerp(.75, 1.15, n.g_), z.r * .7)
     champ = champ * g.lerp(1.0, .55, z.g_)
     champ = g.lerp(champ, herbe * .9, z.b * .85)
+    # au-delà de la carte : un damier de pièces de terre (canne mûre, verte, labour, paille) séparées de fossés
+    pc = g.custom(BRUIT + """float2 p=WP.xy;
+float col=floor(p.x/14000.); float2 c=float2(p.x/14000., (p.y+s.h(float2(col,3))*19000.)/23000.);
+float2 ic=floor(c), fc=frac(c); float h=s.h(ic+17);
+float3 t = h<.28 ? float3(.205,.185,.042) : h<.56 ? float3(.070,.130,.026) : h<.80 ? float3(.170,.135,.090) : float3(.290,.225,.105);
+t*=.82+.36*s.n(p*.0014)+.10*(s.h(ic+5)-.5);
+float rang=abs(frac(p.y/230.)-.5)*2; t*=lerp(1.0, .82+.36*rang, saturate(1-length(CP-WP)/30000.));
+float e=min(min(fc.x,1-fc.x)*14000., min(fc.y,1-fc.y)*23000.);
+t=lerp(t, float3(.060,.095,.025), 1-smoothstep(550,750,e));
+t=lerp(t, float3(.030,.034,.022), 1-smoothstep(180,300,e));
+float loin=saturate(smoothstep(57000,59500,p.y)+smoothstep(124500,127000,abs(p.x))*step(-6000,p.y));
+return float4(t, loin);""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 4, "damier")
+    champ = g.lerp(champ, pc.rgb, g.lerp(0.0, .35, s_.b))
     boue = T("BC", "color", 410.) * (.50, .40, .28)
     kc = g.sat(M.r * 1.15 + (n.g_ - .5) * .5)
     kd = g.ss(.28, .72, M.g_ + (n.g_ - .5) * .75)
@@ -144,6 +162,7 @@ return float3(repousse, mouille, fosse);""", dict(WP=WP), 3, "parcelles")
     c = g.lerp(herbe, champ, kc)
     c = g.lerp(c, terre, kd)
     c = g.lerp(c, boue, kb)
+    c = g.lerp(c, pc.rgb, pc.a)
     pl = pluie(g)
     fl = g.ss(.56, .66, n.b) * g.sat(kd + kc + kb) * pl
     g.sortie("base", c * g.lerp(1.0, .55, pl) * g.lerp(1.0, .45, fl))
@@ -184,8 +203,8 @@ return float4(acc, ligne, roues*(1-acc), saturate(piece*.85+fis)) ;""", dict(U=U
     bitume = g.lerp(bitume, bitume * .60, k.b * .7)
     bitume = g.lerp(bitume, (.016, .015, .014), k.a * .8)
     bitume = g.lerp(bitume, (.36, .27, .085), k.g_ * .85)
-    acc = d * (1.55, 1.38, 1.12)
-    acc = g.lerp(acc, (.34, .31, .25), h.g_ * .65)
+    acc = g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, .25);", dict(C=d), 3, "gravier") * (1.75, 1.68, 1.52)
+    acc = g.lerp(acc, (.44, .42, .36), h.g_ * .65)
     c = g.lerp(bitume, acc, k.r)
     c = g.lerp(c, d * (.55, .75, .30), h.r)
     pl = pluie(g)
@@ -272,7 +291,15 @@ def maitre_canne():
     return m
 
 
-MAITRES = dict(sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne))
+def maitre_rien():
+    """Matière qui ne montre rien : posée à la place de la mousse d'une partie des chênes de l'allée (greffon VCFleuve, noms en « ~nu »)."""
+    m, g = nouveau("M_FRien", blend_mode=unreal.BlendMode.BLEND_MASKED)
+    g.sortie("masque", 0.)
+    fini(m)
+    return m
+
+
+MAITRES = dict(rien=("M_FRien", maitre_rien), sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne))
 
 
 def materiaux():
@@ -319,7 +346,7 @@ def materiaux():
 # ------------------------------------------------------------------ maillages
 SOLIDES = ("fv_sol_", "fv_maison", "fv_sucrerie", "fv_magasin", "fv_case", "fv_ponton", "fv_cabanon", "fv_moulin", "fv_chaudieres", "fv_cuves", "fv_cheminee", "fv_caveaux", "fv_stele",
            "fv_garconniere", "fv_pigeonnier", "fv_citerne", "fv_poteau", "fv_cloture", "fv_barbele", "fv_grille", "fv_boite", "fv_panneau", "fv_borne", "fv_tonneau", "fv_caisses",
-           "fv_banc", "fv_charrette", "fv_pompe")
+           "fv_banc", "fv_charrette", "fv_pompe", "fv_chaudron")
 VOXELS = ("fv_canne", "fv_saule", "fv_cheminee")
 AIRE = ("fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbele", "fv_fil", "fv_grille")
 

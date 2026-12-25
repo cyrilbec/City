@@ -15,8 +15,8 @@ Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. L
 | F1 | La carte : route, digue, Mississippi, champs de canne, allée de chênes, habitation, sucrerie, cases, cimetière, épicerie, ponton, vie et sons | fait (première version) ; à essayer par l'utilisateur |
 | F2 | Départ depuis la berge du Vieux Carré (camionnette, touche E) et retour au même endroit | fait, vérifié par l'essai automatique |
 | F3 | Détails, passe 1 : lumière du matin (surexposée), intérieurs de l'habitation (sombres, bleutés, nus) | fait |
-| F4 | Détails, passe 2 : herbe et terre moins uniformes, champs vus de haut, rives et eau du Mississippi | commencé (herbe, terre, champs, horizon, eau) ; reste à comparer aux photos |
-| F5 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | commencé (cases détaillées, herbes) ; reste le reste |
+| F4 | Détails, passe 2 : herbe et terre moins uniformes, champs vus de haut, rives et eau du Mississippi | fait, comparé aux photos : digue tondue et chemin de coquilles, limon gris-beige, damier de parcelles au loin, voûte de chênes. Reste : chênes aux branches basses moins couchées, maison vue du fleuve, sol nu entre les rangs de canne en bord de route |
+| F5 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | en partie : cases en cyprès gris, chaudières, chênes, intérieurs patinés, réclames de l'épicerie. Reste : cimetière, ponton et camps de pêche, brume du matin et couchants sur le fleuve, bateau à aubes de près, objets et vie le long de la route |
 
 Chaque passe : mêmes vues avant et après, comparées à des photos (celles de l'utilisateur, à déposer dans `references/route_fleuve/`, sont les bienvenues), puis montrées à l'utilisateur. D'autres passes s'il reste des écarts.
 

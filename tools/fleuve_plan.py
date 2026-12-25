@@ -249,12 +249,18 @@ def poses(Z, C, T, B):
     y = yr(0) - 18.0
     while y > -176.0:
         for s in (-1, 1):
-            x = s * 14.0 + g.uniform(-.7, .7)
-            n = ("chene5", "chene6", "chene9")[k % 3]
-            add(n, x, y + g.uniform(-.8, .8), zz(x, y) - .2, g.uniform(0, 6.28), g.uniform(.95, 1.12))
-            boite(x, y, 2.0, .9, .9, 2.4)
+            x = s * 13.0 + g.uniform(-.6, .6)
+            # chene9 penche ses grosses branches d'un côté : on le tourne vers le chemin pour que la voûte se ferme
+            penche = (k // 2 + (s > 0)) % 2 == 0
+            n = "chene9" if penche else ("chene5", "chene6")[(k // 2) % 2]
+            a = (0.0 if s < 0 else math.pi) + g.uniform(-.25, .25) if penche else g.uniform(0, 6.28)
+            e = g.uniform(1.42, 1.56) if penche else g.uniform(1.28, 1.42)
+            if k % 3 != 1:                                            # deux sur trois sans mousse : la voûte reste claire et verte
+                n += "~nu"
+            add(n, x, y + g.uniform(-.8, .8), zz(x, y) - .2, a, e)
+            boite(x, y, 2.0, 1.2, 1.2, 2.4)
             k += 1
-        y -= 19.0
+        y -= 16.0
 
     def chene(x, y, e=1.0):
         add(("chene5", "chene6", "chene9")[int(g.integers(3))], x, y, zz(x, y) - .2, g.uniform(0, 6.28), e)
@@ -349,10 +355,12 @@ def poses(Z, C, T, B):
             if not libre(px, py, .2) or val(T, px, py) > .2 or not hors_sites(px, py, -12, ("maison",)):
                 continue
             q = g.random()
-            if q < .50:
-                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .02, None, g.uniform(.55, 1.05))
-            elif q < .93:
-                add(f"fv_herbe{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.45, 1.0))
+            if abs(y - yd) < 30:                                        # la digue est tondue : gazon court, rien de sec
+                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .03, None, g.uniform(.4, .75))
+            elif q < .72:
+                add(f"gazon{g.integers(3)}", px, py, zz(px, py) - .02, None, g.uniform(.5, .9))
+            elif q < .95:
+                add("fv_herbe0", px, py, zz(px, py) - .03, None, g.uniform(.4, .75))
             else:
                 add("fv_fleurs0" if g.random() < .6 else "fv_fleurs1", px, py, zz(px, py) - .02, None, g.uniform(.7, 1.2))
             n_herbe += 1
@@ -501,6 +509,12 @@ def poses(Z, C, T, B):
     for i, x in enumerate((92.0, 111.0, 130.0, 149.0, 168.0)):
         pose_bati(f"fv_case{i % 2}", x, -296.0 + g.uniform(-.8, .8), math.pi + g.uniform(-.05, .05))
     pose_bati("fv_stele", 76.0, -279.0, math.pi - .35)
+    for x, y, e in ((101.5, -304.0, 1.1), (139.5, -306.0, 1.2), (178.0, -301.0, 1.05), (121.0, -311.0, .9), (86.0, -309.0, 1.0)):
+        chene(x, y, e)
+    for x, y, a in ((97.0, -283.5, .3), (101.0, -282.0, 2.1), (105.2, -283.2, 4.0)):          # chaudières à sucre, rappel du travail forcé
+        add("fv_chaudron", x, y, zz(x, y) - .05, a, 1.0)
+        boite(x, y, zz(x, y) + .3, 1.1, 1.1, .4)
+    regle("fv_chaudron", cull=400)
     for x in (92.0, 111.0, 130.0, 149.0, 168.0):                      # herbes hautes au pied des piliers et autour
         for _ in range(130):
             px, py = x + g2.uniform(-5.5, 5.5), -296.0 + g2.uniform(-5.0, 7.0)

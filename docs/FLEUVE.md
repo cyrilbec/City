@@ -35,6 +35,10 @@ Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est 
 | `unreal/scripts/fleuve.py` | matières, import, niveau |
 | `unreal/VieuxCarre/Plugins/VCFleuve` | pose du décor, heure et lumière, vie, sons, voitures, passages ; `VCFleuveDepart` pose la camionnette sur la carte de la ville à l'exécution (le niveau n'est pas modifié) |
 
+Dans `fleuve.json`, un nom de copie terminé par `~nu` (`chene9~nu`) pose le maillage sans sa mousse (matière `M_FRien`) : deux chênes de l'allée sur trois, pour que la voûte reste claire.
+
+Les photos de `references/route_fleuve/` (non suivies) ne servent que de modèles.
+
 Compiler le greffon : cible `VieuxCarreEditor`, éditeur et jeu fermés.
 
 ## Essais
