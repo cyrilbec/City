@@ -214,11 +214,22 @@ def histoires(o):
         ecrit(chemin, w[0], sr)
 
     # 1. une première prise par réplique, à la graine du personnage
-    m = charge("VoiceDesign")
-    for t in travaux:
-        joue(m, t, t[4], t[0] / f"voix/{t[1]}.wav")
-    del m
-    torch.cuda.empty_cache()
+    #    en_cours.json retient leur empreinte : un travail interrompu reprend sans les rejouer
+    faites = {}
+    for d in infos:
+        try:
+            faites[d] = json.loads((d / "voix/en_cours.json").read_text(encoding="utf-8"))
+        except Exception:
+            faites[d] = {}
+    a_jouer = [t for t in travaux if o.refaire or faites[t[0]].get(t[1]) != t[7] or not (t[0] / f"voix/{t[1]}.wav").exists()]
+    if a_jouer:
+        m = charge("VoiceDesign")
+        for t in a_jouer:
+            joue(m, t, t[4], t[0] / f"voix/{t[1]}.wav")
+            faites[t[0]][t[1]] = t[7]
+            (t[0] / "voix/en_cours.json").write_text(json.dumps(faites[t[0]]), encoding="utf-8")
+        del m
+        torch.cuda.empty_cache()
 
     # 2. mesures, puis empreintes vocales : la référence d'un personnage est la moyenne de ses prises conformes les plus proches les unes des autres
     def modele_base():
@@ -308,6 +319,7 @@ def histoires(o):
                 prises[t[1]] = {"sha": t[7], "qui": t[2], "similarite": round(scores[f], 3), "hz": round(h), "duree": round(duree, 2),
                                 "conforme": ecart == 0.0, "graine": graines.get(f, t[4])}
         p.write_text(json.dumps(prises, ensure_ascii=False, indent=1), encoding="utf-8")
+        (d / "voix/en_cours.json").unlink(missing_ok=True)
         for qui in sorted({v["qui"] for v in prises.values()}):
             v = [x for x in prises.values() if x["qui"] == qui]
             s = [x["similarite"] for x in v]

@@ -59,7 +59,7 @@ Après le premier essai, les suivants partent du dernier acte qui donne la même
 | `python tools/histoires/catalogue.py --pres <x> <y> [niveau] [rayon_m]` | cadrages autour d'un point, à recopier : `de`, `regarde`, `champ`, places des acteurs, vu ou non |
 | `python tools/histoires/catalogue.py --captures <dossier> <id>` puis `--valider` / `--rejeter <capture>` | note les plans « vus » d'après les captures, puis « validés » après les avoir regardés (`docs/lieux_vus.json`) |
 | `python tools/verif_histoires.py [<id>] [--chemins]` | contrôle une histoire sans lancer Unreal (champs, maillages, images, voix ; trajets avec `--chemins`) |
-| `assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires <id> [--refaire] [--liste]` | génère les voix des répliques (GPU : sous `verrou`) ; même avec `--liste`, **efface les prises des textes disparus** |
+| `assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires <id> [--refaire] [--liste]` | génère les voix des répliques (GPU : sous `verrou`) ; efface les prises des textes disparus (sauf avec `--liste`) ; **interrompu, il reprend** où il en était (`voix/en_cours.json`) |
 | `blender -b --factory-startup -P blender/dur/build.py -- [noms séparés par des espaces] [--sans-apercu]` | modèles des images dures → `out/dur/` |
 | `unreal/scripts/dur.py` (commande en tête du fichier) | importe ces modèles sous `/Game/Histoires/Dur` (sous `verrou_ue`) ; supprime l'ancien maillage avant d'importer : un réimport par-dessus a réduit des maillages à quelques triangles, ou à 1/100 de leur taille, sans aucune erreur |
 | `python tools/dur_images.py [noms…]`, `python tools/dur_sons.py [histoire/nom…]` | documents à plat et sons synthétisés des images dures (sans nom : tous) |
