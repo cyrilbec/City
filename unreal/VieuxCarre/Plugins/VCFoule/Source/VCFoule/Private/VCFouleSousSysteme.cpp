@@ -63,7 +63,7 @@ namespace
 
 bool UVCFouleSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
-	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict"));
+	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict")) && !GetNameSafe(Outer).Contains(TEXT("L_RouteFleuve"));
 }
 
 bool UVCFouleSousSysteme::DoesSupportWorldType(const EWorldType::Type WorldType) const

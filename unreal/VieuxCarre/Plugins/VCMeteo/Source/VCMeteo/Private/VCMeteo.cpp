@@ -133,7 +133,7 @@ void UVCMeteoSousSysteme::OnWorldBeginPlay(UWorld& W)
 	UE_LOG(LogVCMeteo, Display, TEXT("brume %d, soleil %d, ciel %d, voûte %d, étoiles %d, abri %d"), Brume.IsValid(), LumiereSoleil.IsValid(), LumiereCiel.IsValid(), Voute.IsValid(), Etoiles != nullptr, Toits != nullptr);
 	FString Lu0;
 	const bool bMesure = FString(FCommandLine::Get()).Contains(TEXT("-VCPerf=")) || FString(FCommandLine::Get()).Contains(TEXT("-ExecutePythonScript"));
-	const bool bBayou = W.GetName().Contains(TEXT("L_Bayou")) || W.GetName().Contains(TEXT("L_GardenDistrict"));          // le bayou a ses ambiances selon l'heure : on y arrive par temps dégagé
+	const bool bBayou = W.GetName().Contains(TEXT("L_Bayou")) || W.GetName().Contains(TEXT("L_GardenDistrict")) || W.GetName().Contains(TEXT("L_RouteFleuve"));          // le bayou a ses ambiances selon l'heure : on y arrive par temps dégagé
 	if (bPret && !bMesure && !bBayou && FFileHelper::LoadFileToString(Lu0, *(FPaths::ProjectSavedDir() / CHOIX_ENREGISTRE))) ChoisirNom(Lu0.TrimStartAndEnd(), true);
 }
 

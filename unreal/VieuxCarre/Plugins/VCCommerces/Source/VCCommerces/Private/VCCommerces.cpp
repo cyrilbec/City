@@ -42,7 +42,7 @@ static FAutoConsoleCommandWithWorld CmdEssai(TEXT("vc.commerces.essai"), TEXT("U
 
 bool UVCCommercesSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
-	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict"));          // le bayou a sa propre vie (VCBayou)
+	return Super::ShouldCreateSubsystem(Outer) && !GetNameSafe(Outer).Contains(TEXT("L_Bayou")) && !GetNameSafe(Outer).Contains(TEXT("L_GardenDistrict")) && !GetNameSafe(Outer).Contains(TEXT("L_RouteFleuve"));          // le bayou a sa propre vie (VCBayou)
 }
 
 bool UVCCommercesSousSysteme::DoesSupportWorldType(const EWorldType::Type T) const { return T == EWorldType::Game || T == EWorldType::PIE; }

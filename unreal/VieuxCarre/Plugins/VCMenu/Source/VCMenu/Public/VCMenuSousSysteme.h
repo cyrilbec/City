@@ -49,6 +49,8 @@ public:
 	void Echap();
 
 	/** Une histoire finie sur la mort du personnage : on revient à l'écran du menu principal. */
+	/** Depuis le jeu : partir pour le lieu d'indice donné (le même trajet que le menu). Faux si le menu ne peut pas s'en charger. L_RouteFleuve. */
+	bool Voyager(int32 IndexDuLieu);
 	void RetourMenu();                  // depuis le bayou ou le Garden : on revient d'abord en ville
 
 private:

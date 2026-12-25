@@ -1,0 +1,21 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Fleuve",
+	"Description": "Route du fleuve : pose le décor, la vie, les sons et l'heure du jour sur la carte L_RouteFleuve d'après Data/fleuve/fleuve.json ; voitures qu'on prend au passage, retour vers la ville. Voir docs/FLEUVE.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "VCFleuve", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	],
+	"Plugins": [
+		{ "Name": "VCMeteo", "Enabled": true },
+		{ "Name": "VCCourse", "Enabled": true },
+		{ "Name": "VCMenu", "Enabled": true },
+		{ "Name": "VCReglages", "Enabled": true }
+	]
+}

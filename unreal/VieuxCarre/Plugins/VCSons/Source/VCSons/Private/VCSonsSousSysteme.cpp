@@ -82,7 +82,7 @@ namespace
 bool UVCSonsSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && !W->GetName().Contains(TEXT("L_Bayou")) && !W->GetName().Contains(TEXT("L_GardenDistrict")) && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && !IsRunningDedicatedServer() && !IsRunningCommandlet();
+	return W && !W->GetName().Contains(TEXT("L_Bayou")) && !W->GetName().Contains(TEXT("L_GardenDistrict")) && !W->GetName().Contains(TEXT("L_RouteFleuve")) && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && !IsRunningDedicatedServer() && !IsRunningCommandlet();
 }
 
 void UVCSonsSousSysteme::Deinitialize()

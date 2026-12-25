@@ -52,10 +52,15 @@ namespace
 		{ TEXT("Garden District : le cimetière"), TEXT("Des caveaux blanchis derrière leur grille."), FVector(-2300, -4020, 120), -90.f, 2 },
 		{ TEXT("Garden District : le café d'angle"), TEXT("Chicorée et beignets chez Odalie."), FVector(5680, 220, 120), -20.f, 2 },
 		{ TEXT("Garden District : l'hôtel"), TEXT("La galerie, le jardin et la piscine."), FVector(-8200, 220, 120), -90.f, 2 },
+		// autre carte : L_RouteFleuve (docs/FLEUVE.md)
+		{ TEXT("Route du fleuve : la digue"), TEXT("La canne d'un côté, le Mississippi de l'autre ; une camionnette attend au bord."), FVector(-112400, -3991, 105), 0.f, 3 },
+		{ TEXT("Route du fleuve : Habitation Bellerose"), TEXT("Au bout de l'allée des chênes, une maison qu'on ne repeint plus."), FVector(0, -2385, 100), 90.f, 3 },
+		{ TEXT("Route du fleuve : la sucrerie"), TEXT("La cheminée de brique au-dessus des champs."), FVector(52000, 8000, 100), 90.f, 3 },
+		{ TEXT("Route du fleuve : le ponton"), TEXT("Une cabane de pêche et le fleuve à perte de vue."), FVector(77900, -11073, 105), -90.f, 3 },
 	};
-	const TCHAR* CARTES[3] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict") };
+	const TCHAR* CARTES[4] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve") };
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }
-	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : 0; }
+	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : W && W->GetName().Contains(TEXT("L_RouteFleuve")) ? 3 : 0; }
 	bool HerosHomme()
 	{
 		const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"));
@@ -461,6 +466,14 @@ void UVCMenuSousSysteme::BasculerNuit()
 		PC->InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), EKeys::N, IE_Pressed, 0));
 		Relacher = FPlatformTime::Seconds() + 0.1;
 	}
+}
+
+bool UVCMenuSousSysteme::Voyager(int32 IndexDuLieu)
+{
+	if (Etat != EEtat::Jeu || !Menu.IsValid() || IndexDuLieu < 0 || IndexDuLieu >= NLIEUX) { return false; }
+	IndexLieu = IndexDuLieu;
+	Partir();
+	return true;
 }
 
 void UVCMenuSousSysteme::Partir()
