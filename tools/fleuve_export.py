@@ -5,6 +5,7 @@
 
 Écrit out/fleuve/ue/fbx/fv_*.fbx et out/fleuve/ue/matieres.json (lus par unreal/scripts/fleuve.py). Mètres, z vers le haut.
 Repère d'un bâtiment : façade côté -y, origine au sol au milieu. Lieux inventés ; rien n'est téléchargé (assets/textures et assets/bayou)."""
+import hashlib
 import json
 import math
 import random
@@ -141,9 +142,22 @@ def veut(nom):
     return not SEUL or nom in SEUL.split(",")
 
 
+EMPREINTES = SORTIE / "empreintes.json"
+VUES = json.load(open(EMPREINTES)) if EMPREINTES.exists() else {}
+
+
 def ecrit(nom, B, lisse=False, col=None, uv_libre=False):
     if not veut(nom) or not B.f:
         return
+    h = hashlib.md5()
+    for q in (np.round(np.concatenate(B.v), 4), np.asarray(B.uv, np.float32), col if col is not None else 0):
+        h.update(np.ascontiguousarray(q).tobytes())
+    h.update(repr((B.f, [NOMS[i] for i in B.m], lisse)).encode())
+    h = h.hexdigest()
+    if VUES.get(nom) == h and (SORTIE / "fbx" / f"{nom}.fbx").exists():          # inchangé : ne pas réécrire, Unreal ne réimportera pas
+        FAITS[nom] = len(B.f)
+        return
+    VUES[nom] = h
     me = bpy.data.meshes.new(nom)
     me.from_pydata(np.concatenate(B.v).tolist(), [], B.f)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.asarray(B.uv, np.float32).ravel())
@@ -342,7 +356,8 @@ def lot_terrain():
     for x0 in range(int(PL.X0), int(PL.X1), 100):
         for j, y0 in enumerate(range(int(PL.Y0), int(PL.Y1), 100)):
             pres = y0 < 170 and y0 + 100 > -340
-            grille_terrain(f"fv_sol_{(x0 - int(PL.X0)) // 100}_{j}", x0, y0, 1.0 if pres else 4.0)
+            au_bord = y0 <= float(PL.route(x0 + 50)) < y0 + 100          # la rangée de la route : fossés et talus au mètre
+            grille_terrain(f"fv_sol_{(x0 - int(PL.X0)) // 100}_{j}", x0, y0, 1.0 if au_bord else 2.0 if pres else 4.0)
     # la route : ruban bombé, coupé en tronçons de 200 m
     for k, xa in enumerate(range(int(PL.X0), int(PL.X1), 200)):
         B = Bois()
@@ -1479,4 +1494,5 @@ if __name__ == "__main__":
         vieux = json.load(open(f, encoding="utf-8"))["modules"] if f.exists() else {}
         vieux.update(FAITS)
         json.dump(dict(matieres=MATIERES, modules=vieux), open(f, "w", encoding="utf-8"), indent=0)
+        json.dump(VUES, open(EMPREINTES, "w"))
         print("[fleuve] fini", len(FAITS), "maillages,", sum(FAITS.values()), "faces,", round(time.time() - T0), "s", flush=True)

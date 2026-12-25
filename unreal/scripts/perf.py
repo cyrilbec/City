@@ -112,7 +112,7 @@ def lance(nom, a):
     d = plan(nom, a)
     (d / "mesures.json").unlink(missing_ok=True)
     w, h = a.res.split("x")
-    cmd = ([str(EXE)] if a.exe else [str(EDITEUR), str(PROJET), "/Game/Ville/L_VieuxCarre", "-game"]) + [
+    cmd = ([str(EXE)] if a.exe else [str(EDITEUR), str(PROJET), a.carte, "-game"]) + [
         f"-VCPerf={(d / 'plan.json').as_posix()}", *(["-VCFocus"] if a.fenetre else ["-RenderOffScreen"]), "-windowed", f"-ResX={w}", f"-ResY={h}", "-ForceRes", "-nosplash", "-unattended", "-NoSound", "-NoVSync",
         f"-abslog={(d / 'jeu.log').as_posix()}"] + a.arg
     with Verrous():
@@ -197,6 +197,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("nom")
     ap.add_argument("suite", nargs="*")
+    ap.add_argument("--carte", default="/Game/Ville/L_VieuxCarre")                # autre carte : avec --lieu (les LIEUX nommés sont ceux de la ville)
     ap.add_argument("--lieux")
     ap.add_argument("--lieu", action="append", default=[], help="point de vue libre : nom:x:y:z:cap:champ:tangage (cm, degres) ; nom en _nuit : le soir")
     ap.add_argument("--preset", type=int, default=1)
