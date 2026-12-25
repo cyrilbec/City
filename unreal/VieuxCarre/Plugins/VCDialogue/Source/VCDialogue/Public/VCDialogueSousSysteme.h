@@ -212,6 +212,8 @@ public:
 
 	/** Pour l'interface. */
 	bool AfficherInvite() const;
+	/** Une histoire en cours a ses propres invites : on cache « E Parler » (cinéma, filature...). */
+	void MasquerInvite(bool bMasquer) { bInviteMasquee = bMasquer; }
 	FString TexteAffiche() const;
 	FString GesteAffiche() const;
 	FString StatutAffiche() const;
@@ -280,6 +282,7 @@ private:
 	TSharedPtr<SVCRecitFenetre> RecitFenetre;
 	bool bRecit = false;
 	bool bClavierBloque = false;
+	bool bInviteMasquee = false;
 	bool bEssai = false;
 	float DelaiEssai = 4.f;
 	TArray<FVCDialogueTour> ToursEssai;

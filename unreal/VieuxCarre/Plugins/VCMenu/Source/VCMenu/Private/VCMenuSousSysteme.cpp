@@ -231,6 +231,20 @@ void UVCMenuSousSysteme::Camera(float Dt)
 	}
 }
 
+void UVCMenuSousSysteme::RetourMenu()
+{
+	UWorld* W = GetGameInstance()->GetWorld();
+	if (W && CarteDe(W) != 0)
+	{
+		// les vues du menu sont en ville : le voile reste pendant l'ouverture, SurCarte enchaîne
+		MontrerVoile();
+		Etat = EEtat::Attente;
+		UGameplayStatics::OpenLevel(W, CARTES[0]);
+		return;
+	}
+	OuvrirMenu(false);
+}
+
 void UVCMenuSousSysteme::OuvrirMenu(bool bPause)
 {
 	APlayerController* PC = Controleur();

@@ -117,6 +117,13 @@ int32 SVCRecitFenetre::OnPaint(const FPaintArgs&, const FGeometry& G, const FSla
 			C.Texte(Ch[i]->Texte, M, Yc, 24.f * K, Coul, 0.5f);
 		}
 	}
+	if (const float Reste = R->ChoixReste(); n && Reste >= 0.f)
+	{
+		// le temps se vide par les deux bouts, et rougit à la fin
+		const float Larg = 340.f * Reste;
+		C.Aplat(M - Larg * 0.5f, HautChoix(n, K) - 18.f, Larg, 5.f, FMath::Lerp(FLinearColor(0.55f, 0.03f, 0.02f, 0.95f), OR, FMath::Clamp(Reste * 2.f - 0.4f, 0.f, 1.f)));
+		C.Suivante();
+	}
 	const TCHAR* Aide = n ? (R->PeutQuitter() ? TEXT("Entrée : choisir     Échap : partir") : TEXT("Entrée : choisir")) : TEXT("Espace : passer");
 	C.Texte(Aide, W - 60.f, 1040.f, 13.f, VCCouleur::Creme.CopyWithNewOpacity(0.5f), 1.f);
 	return C.GetCouche() + 2;

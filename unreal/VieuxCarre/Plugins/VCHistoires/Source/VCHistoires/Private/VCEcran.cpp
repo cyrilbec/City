@@ -173,6 +173,11 @@ namespace
 				const FString Action_ = Etat == TEXT("à faire") ? TEXT("Commencer") : (Etat == TEXT("terminée") ? TEXT("Rejouer") : TEXT("Reprendre au dernier point"));
 				Ombre(T, TEXT("Entrée  ·  ") + Action_, Xd, 860, 26, OR, 0.f);
 				if (Etat == TEXT("en cours")) { Ombre(T, TEXT("Suppr  ·  Abandonner"), Xd, 904, 21, VCCouleur::Creme.CopyWithNewOpacity(0.75f), 0.f); }
+				if (const FString Acte = S->ActeDe(X); !Acte.IsEmpty())
+				{
+					Ombre(T, Acte, Xd, 812, 21, OR, 0.f, true);
+					Ombre(T, TEXT("R  ·  Reprendre cet acte depuis son début"), Xd, 946, 21, VCCouleur::Creme.CopyWithNewOpacity(0.75f), 0.f);
+				}
 			}
 			Ombre(T, TEXT("Flèches : choisir     J ou Échap : fermer     Manette : A valider, Y abandonner, B fermer"), X0, 1016, 15, VCCouleur::Creme.CopyWithNewOpacity(0.6f), 0.f);
 			return T.GetCouche() + 1;
@@ -188,6 +193,7 @@ namespace
 			else if (K == EKeys::Down || K == EKeys::S || K == EKeys::Gamepad_DPad_Down || K == EKeys::Gamepad_LeftStick_Down) { Sel = (Sel + 1) % N; }
 			else if (K == EKeys::Enter || K == EKeys::SpaceBar || K == EKeys::Gamepad_FaceButton_Bottom) { S->Choisir(Sel); }
 			else if (K == EKeys::Delete || K == EKeys::BackSpace || K == EKeys::Gamepad_FaceButton_Top) { S->Abandonner(Sel); }
+			else if (K == EKeys::R || K == EKeys::Gamepad_FaceButton_Left) { S->ReprendreActe(Sel); }
 			else if (K == EKeys::Escape || K == EKeys::J || K == EKeys::Gamepad_FaceButton_Right || K == EKeys::Gamepad_Special_Right) { S->FermerCarnet(); }
 			return FReply::Handled();
 		}

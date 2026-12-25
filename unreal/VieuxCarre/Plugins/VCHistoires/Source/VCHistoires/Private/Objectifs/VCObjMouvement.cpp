@@ -23,7 +23,13 @@ namespace
 			Route = J.Chemin(Cfg);
 			for (const TSharedPtr<FJsonValue>& V : VCCle::A(Cfg, TEXT("pauses"))) { Arrets.Add(int32(VCCle::N(V->AsObject(), TEXT("i"), 0.f))); }
 			Vitesse = VCCle::N(Cfg, TEXT("vitesse"), 110.f);
-			if (const FVCActeur* A = J.Acteur(Qui())) { Trace.Noter(J.PosJoueur()); Trace.Noter(A->P); }
+			// l'écart de départ est jalonné : sinon l'essai, qui suit la trace, attend que « qui » soit trop loin
+			if (const FVCActeur* A = J.Acteur(Qui()))
+			{
+				const FVector M = J.PosJoueur();
+				const int32 N = FMath::Max(1, FMath::CeilToInt(FVector::Dist2D(M, A->P) / 100.f));
+				for (int32 k = 0; k <= N; ++k) { Trace.Noter(FMath::Lerp(M, A->P, float(k) / N)); }
+			}
 			Partir(J, Vitesse);
 		}
 		/** Vers le prochain arrêt (ou la fin). */
@@ -108,6 +114,7 @@ namespace
 					J.Regarder(Qui(), TEXT("joueur"));
 					const TSharedPtr<FJsonObject> Ap = VCCle::Obj(Cfg, TEXT("appel"));
 					if (Ap) { J.Action(Ap); }
+					return;          // sans quoi l'arrêt forcé passerait pour une arrivée à l'étape suivante
 				}
 				else if (bAttend)
 				{
@@ -124,7 +131,7 @@ namespace
 			if (!A) { return; }
 			FVector V;
 			if (Trace.Derriere(J.PosJoueur(), bArrive ? 0.f : 280.f, ITrace, V)) { J.EssaiAller(V, Dt, 100.f, Dist(J, A->P) > 700.f); }
-			else if (bArrive && Dist(J, A->P) > 300.f) { J.EssaiAller(A->P, Dt, 250.f); }
+			else if (Dist(J, A->P) > (bArrive ? 300.f : bAttend ? VCCle::N(Cfg, TEXT("attendre"), 900.f) * 0.4f : 600.f)) { J.EssaiAller(A->P, Dt, 250.f); }
 		}
 	};
 	VC_OBJECTIF("suivre", FObjSuivre, "qui chemin", "vitesse attendre perdu pauses appel arrivee echec echec_texte")
@@ -224,7 +231,9 @@ namespace
 			if (T > VCCle::N(Cfg, TEXT("avance"), 1.5f) && A->bArrive)
 			{
 				TArray<FVector> P;
-				for (int32 k = I; k < Trace.P.Num(); ++k) { P.Add(Trace.P[k]); }
+				// un poursuivant « décor » (barque) suit le sillage en restant à sa hauteur
+				const bool bDecor = A->Genre == FVCActeur::EGenre::Decor;
+				for (int32 k = I; k < Trace.P.Num(); ++k) { P.Add(bDecor ? FVector(Trace.P[k].X, Trace.P[k].Y, A->P.Z) : Trace.P[k]); }
 				I = Trace.P.Num();
 				if (P.Num()) { J.Marcher(Qui(), P, VCCle::N(Cfg, TEXT("vitesse"), 320.f)); }
 			}
@@ -234,9 +243,18 @@ namespace
 		virtual bool Cible(FVCJeu& J, FVector& P) override { return J.PointDe(TEXT("vers"), Cfg, P); }
 		virtual FString Detail(FVCJeu& J) override { FVector P; return Cible(J, P) ? Metres(Dist(J, P)) : FString(); }
 		virtual void Sortir(FVCJeu& J) override { J.Halte(Qui()); }
-		virtual void Essai(FVCJeu& J, float Dt) override { FVector P; if (!J.EssaiRate() && Cible(J, P)) { J.EssaiAller(P, Dt, 150.f, true); } }
+		int32 IEssai = 0;
+		virtual void Essai(FVCJeu& J, float Dt) override
+		{
+			// « chemin » : par où l'essai passe (méandres en barque)
+			const TArray<FVector> C = J.Chemin(Cfg);
+			FVector P;
+			if (J.EssaiRate()) { return; }
+			if (C.IsValidIndex(IEssai)) { if (J.EssaiAller(C[IEssai], Dt, 150.f, true)) { ++IEssai; } return; }
+			if (Cible(J, P)) { J.EssaiAller(P, Dt, 150.f, true); }
+		}
 	};
-	VC_OBJECTIF("fuir", FObjFuir, "qui vers", "vitesse rayon avance echec echec_texte")
+	VC_OBJECTIF("fuir", FObjFuir, "qui vers", "vitesse rayon avance echec echec_texte chemin")
 	/** barque : monter dans la barque du bayou (F au ponton) et aller jusqu'à « ou ». « placer » : [x, y, z, lacet], où elle attend ;
 	    « fanal » : 0..1 ; « discret » : cm, près de « ou » il faut avancer lentement (sinon retour au départ). */
 	struct FObjBarque : FVCObjectif

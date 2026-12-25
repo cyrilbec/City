@@ -20,7 +20,7 @@ namespace VCObj
 			float Reste = 0.f;
 			int32 Fin = P.Num() - 1;
 			while (Fin > 0 && Reste < Ecart) { Reste += FVector::Dist2D(P[Fin], P[Fin - 1]); --Fin; }
-			while (I < Fin && FVector::Dist2D(Joueur, P[I]) < 130.f) { ++I; }
+			while (I < Fin && (FVector::Dist2D(Joueur, P[I]) < 130.f || FVector::Dist2D(Joueur, P[I + 1]) < FVector::Dist2D(P[I], P[I + 1]))) { ++I; }          // atteint, ou dépassé (en barque, on reste à l'arrière)
 			if (I >= Fin || !P.IsValidIndex(I)) { return false; }
 			Vise = P[I];
 			return true;

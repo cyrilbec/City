@@ -2084,6 +2084,11 @@
    "moment": "nuit",
    "chemin": [
     [
+     46600,
+     -32600,
+     0
+    ],
+    [
      46000,
      -31350,
      0
@@ -3588,44 +3593,46 @@
    "essai": [
     {
      "a": [
+      61376,
+      -30074,
+      108
+     ],
+     "attendre": 17
+    },
+    {
+     "a": [
       60711,
       -30699,
       105
-     ],
-     "guette": true
+     ]
     },
     {
      "a": [
       60632,
       -31071,
       105
-     ],
-     "guette": true
+     ]
     },
     {
      "a": [
       60587,
       -31286,
       104
-     ],
-     "guette": true
+     ]
     },
     {
      "a": [
       60215,
       -31207,
       102
-     ],
-     "guette": true,
-     "attendre": 2
+     ]
     },
     {
      "a": [
       59922,
       -31288,
       103
-     ],
-     "guette": true
+     ]
     }
    ],
    "suite": "vestiaire"
@@ -9956,7 +9963,8 @@
      "jeu_tts": "Shameful relief, fast whisper."
     }
    ],
-   "suite": "lanterne_devant"
+   "suite": "lanterne_devant",
+   "echec": "fuite_large"
   },
   "lanterne_devant": {
    "type": "barque",

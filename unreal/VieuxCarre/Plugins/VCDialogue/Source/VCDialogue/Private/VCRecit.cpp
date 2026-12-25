@@ -158,6 +158,8 @@ void FVCRecit::LireFichier(const FString& F, const FString& Prefixe)
 				FVCNoeud& Y = X.Noeuds.Add(FString(Kn.Key));
 				D->TryGetStringField(TEXT("vers"), Y.Vers);
 				Y.Retenir = Liste(D, TEXT("retenir"));
+				D->TryGetNumberField(TEXT("temps"), Y.Temps);
+				D->TryGetStringField(TEXT("sinon"), Y.Sinon);
 				if (D->TryGetArrayField(TEXT("lignes"), A))
 				{
 					for (const auto& V : *A)
@@ -171,6 +173,9 @@ void FVCRecit::LireFichier(const FString& F, const FString& Prefixe)
 						R->TryGetStringField(TEXT("texte_h"), L.TexteH);
 						R->TryGetStringField(TEXT("emotion"), L.Emotion);
 						R->TryGetStringField(TEXT("geste"), L.Geste);
+						R->TryGetStringField(TEXT("images"), L.Images);
+						L.Si = Liste(R, TEXT("si"));
+						L.Sauf = Liste(R, TEXT("sauf"));
 						if (L.Id.IsEmpty()) { L.Id = FString::Printf(TEXT("%s_%s_%d"), *FString(K.Key), *FString(Kn.Key), Y.Lignes.Num()); }
 					}
 				}
@@ -209,6 +214,10 @@ void FVCRecit::LireSouvenirs()
 	{
 		for (const auto& V : M) { Souvenirs.Add(V->AsString()); }
 	}
+	// « joueur.homme » / « joueur.femme » : d'après le personnage choisi, pour « si » et « sauf »
+	Souvenirs.Remove(TEXT("joueur.homme"));
+	Souvenirs.Remove(TEXT("joueur.femme"));
+	Souvenirs.Add(HerosHomme() ? TEXT("joueur.homme") : TEXT("joueur.femme"));
 }
 
 void FVCRecit::FichierSouvenirs(const FString& F)
@@ -261,6 +270,9 @@ void FVCRecit::Commencer(const FString& Id, const AActor* A)
 	Conv = Conversations.Find(Id);
 	if (!Conv) { return; }
 	const bool bHomme = HerosHomme();
+	Souvenirs.Remove(TEXT("joueur.homme"));
+	Souvenirs.Remove(TEXT("joueur.femme"));
+	Souvenirs.Add(bHomme ? TEXT("joueur.homme") : TEXT("joueur.femme"));
 	FString NomHomme;
 	if (const FString* X = Noms.Find(TEXT("heros_h"))) { NomHomme = *X; }
 	Noms.Add(TEXT("camille"), bHomme && !NomHomme.IsEmpty() ? NomHomme : FString(TEXT("Camille")));
@@ -311,7 +323,22 @@ void FVCRecit::Aller(const FString& Noeud)
 	bChoix = false;
 	Offerts.Reset();
 	for (const FString& X : N->Retenir) { Retenir(X); }
-	if (N->Lignes.Num()) { Jouer(0); } else { FinDuNoeud(); }
+	if (const int32 k = Prochaine(0); k != INDEX_NONE) { Jouer(k); } else { FinDuNoeud(); }
+}
+
+int32 FVCRecit::Prochaine(int32 k) const
+{
+	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.images.dures"));
+	const bool bDures = !V || V->GetInt() != 0;
+	for (; N && N->Lignes.IsValidIndex(k); ++k)
+	{
+		const FVCReplique& R = N->Lignes[k];
+		if (!R.Images.IsEmpty() && (R.Images == TEXT("dures")) != bDures) { continue; }
+		if (R.Si.ContainsByPredicate([this](const FString& X) { return !Souvenirs.Contains(X); })) { continue; }
+		if (R.Sauf.ContainsByPredicate([this](const FString& X) { return Souvenirs.Contains(X); })) { continue; }
+		return k;
+	}
+	return INDEX_NONE;
 }
 
 void FVCRecit::Jouer(int32 k)
@@ -371,6 +398,7 @@ void FVCRecit::FinDuNoeud()
 			Offerts.Add(&N->Choix.Last());
 		}
 		Sel = 0;
+		TempsChoix = 0.f;
 		bChoix = true;
 		S->SurChoix(true);
 	}
@@ -400,11 +428,25 @@ void FVCRecit::Tick(float Dt)
 		}
 		return;
 	}
+	if (bChoix && N && N->Temps > 0.f && !N->Sinon.IsEmpty())
+	{
+		// ne rien dire est aussi une réponse
+		TempsChoix += Dt;
+		if (TempsChoix >= N->Temps)
+		{
+			UE_LOG(LogVCRecit, Log, TEXT("%s/%s : silence"), *IdConv, *IdNoeud);
+			bChoix = false;
+			++Pris;
+			S->SurChoix(false);
+			Aller(FString(N->Sinon));
+		}
+		return;
+	}
 	if (bChoix || !N) { return; }
 	Temps += Dt;
 	if (Temps > Fin + PAUSE)
 	{
-		if (iLigne + 1 < N->Lignes.Num()) { Jouer(iLigne + 1); } else { FinDuNoeud(); }
+		if (const int32 k = Prochaine(iLigne + 1); k != INDEX_NONE) { Jouer(k); } else { FinDuNoeud(); }
 	}
 }
 

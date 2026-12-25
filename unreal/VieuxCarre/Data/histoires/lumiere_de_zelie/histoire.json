@@ -441,7 +441,7 @@
    "perdu": 9500,
    "arrivee": 1500,
    "echec_texte": "La lumière s'est fondue dans la brume.",
-   "echec": "suivre",
+   "echec": "embarque",
    "presents": {
     "alcide": {
      "bord": [

@@ -55,6 +55,10 @@ public:
 	// ---- pour les histoires (VCHistoires)
 	bool ABord() const { return bABord; }
 	void MonterBarque();
+	/** Fait quitter la barque sans chercher de berge : on est emmené ailleurs (scène d'histoire). */
+	void Lacher();
+	/** Remous dans l'eau autour de P (cm Unreal), tant qu'on l'appelle : plongeon, bête qui se débat. */
+	void Remuer(const FVector& P, float Force) { RemueP = P; RemueF = Force; RemueReste = 0.15f; }
 	/** Position (cm Unreal) et lacet (degrés Unreal) de la barque. */
 	bool BarqueOu(FVector& P, float& Lacet) const;
 	/** Amène la barque en P, cm Unreal (avec ceux qui sont dedans). */
@@ -147,6 +151,8 @@ private:
 	FVector2D BP = FVector2D::ZeroVector;
 	float BLacet = 0.f, BV = 0.f, BW = 0.f, BRoulis = 0.f, BTang = 0.f, BLateral = 0.f;
 	bool bABord = false, bPresBarque = false;
+	FVector RemueP = FVector::ZeroVector;
+	float RemueF = 0.f, RemueReste = 0.f;
 	float PiloteGaz = 0.f, PiloteBarre = 0.f, PiloteReste = 0.f, FanalK = 1.f;
 	float Refus = 0.f, TBord = 0.f;
 

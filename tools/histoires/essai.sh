@@ -11,9 +11,11 @@ NIV=$(python -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-
 case "$NIV" in garden) CARTE=/Game/Garden/L_GardenDistrict;; bayou) CARTE=/Game/Bayou/L_Bayou;; *) CARTE=/Game/Ville/L_VieuxCarre;; esac
 D=$RACINE/out/essais/$NOM
 rm -rf "$D"; mkdir -p "$D"
+# VC_MENU=1 : garder le menu (pour voir le retour au menu d'une mort) ; VC_DELAI : arrêt forcé, en secondes
+SANSMENU=-VCSansMenu; [ -n "$VC_MENU" ] && SANSMENU=
 prendre verrou_ue 2
-timeout -k 20 3600 "$UE/Engine/Binaries/Win64/UnrealEditor.exe" "$PROJET/VieuxCarre.uproject" $CARTE -game -windowed -ResX=1600 -ResY=900 \
-  -unattended -nosplash -VCSansMenu -VCHistoireEssai="$D" -VCHistoire="$HIST" "$@" -ExecCmds=DisableAllScreenMessages -abslog="$D.log" >/dev/null 2>&1
+timeout -k 20 ${VC_DELAI:-3600} "$UE/Engine/Binaries/Win64/UnrealEditor.exe" "$PROJET/VieuxCarre.uproject" $CARTE -game -windowed -ResX=1600 -ResY=900 \
+  -unattended -nosplash $SANSMENU -VCHistoireEssai="$D" -VCHistoire="$HIST" "$@" -ExecCmds=DisableAllScreenMessages -abslog="$D.log" >/dev/null 2>&1
 echo "code $?"
 rendre verrou_ue
 grep -v "mesure " "$D/journal.txt" 2>/dev/null | cut -c8-200

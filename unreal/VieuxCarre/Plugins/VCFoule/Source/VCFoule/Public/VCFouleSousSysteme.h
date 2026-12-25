@@ -147,6 +147,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZeroTrafic(const UObject* Contexte);
 
+	/** Véhicule conduit hors de la circulation (VCCourse) : les marcheurs l'attendent et ne marchent pas dedans, les voitures de la ville s'arrêtent
+	 *  devant lui. À redire à chaque image (oublié 0,4 s après le dernier appel). Demi : demi-longueur (cm) ; Id : un par véhicule. */
+	static void SignalerVehicule(const UObject* Contexte, const FVector& Centre, const FVector& Avant, float Demi, const FVector& Vitesse, int32 Id);
+
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 
@@ -258,6 +262,8 @@ private:
 		int32 Voiture = -1;           // (genre 1) indice dans Voitures
 	};
 
+	struct FExterne { FVector2D P, F, V; float Demi = 250.f; double Quand = 0.0; };
+	TMap<int32, FExterne> Externes;   // véhicules signalés (SignalerVehicule) : genre 1, Voiture = -2
 	void Recense();
 	void TickRegard(float Dt);
 	// ---- quartier vivant (M7, VCVivant.cpp)

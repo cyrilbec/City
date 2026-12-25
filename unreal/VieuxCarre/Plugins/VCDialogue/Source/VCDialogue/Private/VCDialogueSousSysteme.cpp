@@ -1374,7 +1374,7 @@ FString UVCDialogueSousSysteme::GetEtatTexte() const
 
 bool UVCDialogueSousSysteme::AfficherInvite() const
 {
-	return Etat == EVCDialogueEtat::Libre && Proche.IsValid();
+	return !bInviteMasquee && Etat == EVCDialogueEtat::Libre && Proche.IsValid();
 }
 
 FString UVCDialogueSousSysteme::TexteAffiche() const

@@ -4,6 +4,7 @@
 
 #include "Animation/AnimSequence.h"
 #include "Components/PointLightComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -197,16 +198,20 @@ void FVCMonde::Decor(FVCActeur& A, AActor* Hote)
 		}
 		if (VCCle::S(Q, TEXT("genre_piece")) == TEXT("lampe"))
 		{
-			UPointLightComponent* L = NewObject<UPointLightComponent>(Hote, NAME_None, RF_Transient);
+			// « cone » : projecteur (demi-angle en degrés, orienté par « rot ») ; « ombres » ; « vacille » 0..1
+			const float Cone = VCCle::N(Q, TEXT("cone"), 0.f);
+			UPointLightComponent* L = Cone > 0.f ? NewObject<USpotLightComponent>(Hote, NAME_None, RF_Transient) : NewObject<UPointLightComponent>(Hote, NAME_None, RF_Transient);
 			L->SetMobility(EComponentMobility::Movable);
 			L->SetupAttachment(Hote->GetRootComponent());
 			L->RegisterComponent();
+			if (USpotLightComponent* Sp = Cast<USpotLightComponent>(L)) { Sp->SetOuterConeAngle(Cone); Sp->SetInnerConeAngle(Cone * 0.6f); Sp->SetRelativeRotation(Rot); }
 			L->SetIntensityUnits(ELightUnits::Candelas);
 			L->SetIntensity(VCCle::N(Q, TEXT("candelas"), 12.f));
 			L->SetLightColor(Couleur(VCCle::A(Q, TEXT("couleur")), FLinearColor(1.f, 0.68f, 0.35f)));
 			L->SetAttenuationRadius(VCCle::N(Q, TEXT("rayon"), 450.f));
-			L->SetCastShadows(false);
+			L->SetCastShadows(VCCle::B(Q, TEXT("ombres")));
 			L->SetRelativeLocation(P);
+			if (const float Va = VCCle::N(Q, TEXT("vacille"), 0.f); Va > 0.f) { Vacillantes.Add({ L, L->Intensity, FMath::Clamp(Va, 0.f, 1.f) }); }
 			continue;
 		}
 		const FString Chemin = !Mesh.IsEmpty() ? Mesh : FString::Printf(TEXT("/Engine/BasicShapes/%s"), Forme.IsEmpty() ? TEXT("Cube") : *Forme);
@@ -219,6 +224,7 @@ void FVCMonde::Decor(FVCActeur& A, AActor* Hote)
 		C->SetGenerateOverlapEvents(false);
 		C->SetupAttachment(Hote->GetRootComponent());
 		C->RegisterComponent();
+		if (VCCle::B(Q, TEXT("collision")) || VCCle::B(A.Def, TEXT("collision"))) { C->SetCollisionProfileName(TEXT("BlockAll")); A.bBloque = true; }
 		FVector Ech(VCCle::N(Q, TEXT("echelle"), 1.f));
 		if (Mesh.IsEmpty()) { Ech = Vec(VCCle::A(Q, TEXT("taille")), FVector(10)) / 100.0; }
 		FRotator Ro = Rot;
@@ -484,6 +490,15 @@ void FVCMonde::Dialogue(FVCActeur& A, bool bOui)
 
 void FVCMonde::Tick(float Dt, const FVector& Joueur)
 {
+	// lampes qui vacillent : bougie, néon qui lâche
+	Horloge += Dt;
+	for (int32 i = Vacillantes.Num() - 1; i >= 0; --i)
+	{
+		const FVacille& V = Vacillantes[i];
+		if (!V.L.IsValid()) { Vacillantes.RemoveAtSwap(i); continue; }
+		const float B = 0.5f + 0.5f * FMath::PerlinNoise1D(Horloge * 7.f + i * 13.7f) - 1.4f * FMath::Max(0.f, FMath::PerlinNoise1D(Horloge * 2.3f + i * 5.1f) - 0.35f);
+		V.L->SetIntensity(V.Base * FMath::Max(0.02f, 1.f - V.Force + V.Force * 2.f * B));
+	}
 	for (auto& P : Acteurs)
 	{
 		FVCActeur& A = *P.Value;

@@ -46,4 +46,7 @@ private:
 	TWeakObjectPtr<UWorld> Monde;
 	TMap<FString, TSharedPtr<FVCActeur>> Acteurs;
 	TMap<FString, TStrongObjectPtr<UObject>> Charges;
+	struct FVacille { TWeakObjectPtr<class UPointLightComponent> L; float Base = 0.f, Force = 0.f; };
+	TArray<FVacille> Vacillantes;
+	float Horloge = 0.f;
 };

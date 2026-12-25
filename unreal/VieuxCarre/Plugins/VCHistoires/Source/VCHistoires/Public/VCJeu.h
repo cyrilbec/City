@@ -32,6 +32,7 @@ struct FVCActeur
 	int32 IChemin = 0;
 	float Vitesse = 0.f, VitesseVoulue = 0.f;
 	bool bArrive = true;
+	bool bBloque = false;                              // décor solide : arrête le pas et le regard
 	// regard : « joueur », l'identifiant d'un acteur, ou rien
 	FString Regarde;
 	// retouches lissées (accroupi, main...) voulues par un objectif
@@ -148,6 +149,8 @@ public:
 	virtual void EssaiPhoto(const FString& Nom) = 0;
 	/** Vrai si l'essai doit d'abord échouer (infiltration repérée, poursuite perdue). */
 	virtual bool EssaiRate() const = 0;
+	/** « si » / « sauf » (souvenirs), « images » : « dures » ou « sobres ». Ajouter les méthodes à la fin : d'autres greffons héritent de la table. */
+	virtual bool Condition(const TSharedPtr<FJsonObject>& C) const { return true; }
 };
 
 /** Lecture commode des clés d'une étape. */

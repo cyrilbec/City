@@ -670,7 +670,7 @@ void UVCFouleSousSysteme::SondeVoiture(int32 Vi, const TArray<FEntite>& Ent, con
 				for (int32 k : *Liste)
 				{
 					const FEntite& E = Ent[k];
-					if (E.Genre == 1) continue;
+					if (E.Genre == 1 && E.Voiture != -2) continue;   // (-2 : véhicule conduit, on s'arrête devant lui)
 					if (E.Genre == 0 && E.Groupe < 0) continue;      // figurants et métiers : sur les trottoirs, les terrasses
 					for (int32 p = 0; p < 2; ++p)
 					{
@@ -832,7 +832,7 @@ bool UVCFouleSousSysteme::GardeContact(const FGroupe& G, int32 Gi, const TArray<
 					for (int32 k : *Liste)
 					{
 						const FEntite& E = Ent[k];
-						if (E.Groupe == Gi || E.Genre == 1) continue;
+						if (E.Groupe == Gi || (E.Genre == 1 && E.Voiture != -2)) continue;
 						if (FVector2D::DistSquared(E.Pos, M.Pos) < FMath::Square(CONTACT_CAMILLE + 110.0)) { bPres = true; break; }
 					}
 				}
@@ -854,7 +854,7 @@ bool UVCFouleSousSysteme::GardeContact(const FGroupe& G, int32 Gi, const TArray<
 				for (int32 k : *Liste)
 				{
 					const FEntite& E = Ent[k];
-					if (E.Groupe == Gi || E.Genre == 1) continue;
+					if (E.Groupe == Gi || (E.Genre == 1 && E.Voiture != -2)) continue;
 					const double Dmin = E.Genre == 2 ? CONTACT_CAMILLE : FMath::Max(CONTACT, RAYON_CORPS + E.Rayon - 14.0);
 					const double Dnv = FVector2D::Distance(Pn, E.Pos);
 					if (Dnv >= Dmin) continue;
@@ -1044,6 +1044,15 @@ void UVCFouleSousSysteme::Mesure(const TArray<FEntite>& Ent, const TMap<FIntPoin
 	PairesFrolees = MoveTemp(Froles);
 }
 
+void UVCFouleSousSysteme::SignalerVehicule(const UObject* Contexte, const FVector& Centre, const FVector& Avant, float Demi, const FVector& Vitesse, int32 Id)
+{
+	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
+	if (UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr)
+	{
+		S->Externes.Add(Id, { FVector2D(Centre.X, Centre.Y), FVector2D(Avant.X, Avant.Y).GetSafeNormal(), FVector2D(Vitesse.X, Vitesse.Y), Demi, W->GetTimeSeconds() });
+	}
+}
+
 void UVCFouleSousSysteme::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -1176,6 +1185,17 @@ void UVCFouleSousSysteme::Tick(float DeltaTime)
 		for (double S = -Vo.DemiLong + RAYON_VOITURE * 0.7; S <= Vo.DemiLong + Vo.Avant; S += 120.0)
 		{
 			Ent.Add({ P + Fw * S, Vv, (float)RAYON_VOITURE, -1, 1, Vi });
+		}
+	}
+	// véhicules conduits (VCCourse) : comme des voitures, et les voitures de la ville s'arrêtent devant eux
+	for (auto It = Externes.CreateIterator(); It; ++It)
+	{
+		const FExterne& X = It.Value();
+		if (Maintenant - X.Quand > 0.4) { It.RemoveCurrent(); continue; }
+		for (double S = -X.Demi + RAYON_VOITURE * 0.7; ; S += 120.0)
+		{
+			Ent.Add({ X.P + X.F * FMath::Min(S, X.Demi - RAYON_VOITURE * 0.7), X.V, (float)RAYON_VOITURE, -1, 1, -2 });
+			if (S >= X.Demi - RAYON_VOITURE * 0.7) break;
 		}
 	}
 	// (M7) métiers : ils voient les figurants et les marcheurs (pas eux-mêmes ni leurs objets) ; les marcheurs les voient, eux et leurs objets

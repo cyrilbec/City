@@ -471,6 +471,16 @@ def exporter(nom, obs, infos=None):
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)
+    gris = None                                          # une face sans matière : le dire, ne pas planter
+    for o in obs:
+        if o and o.type == "MESH" and (not o.data.materials or any(m is None for m in o.data.materials)):
+            print(f"[dur] {nom} : « {o.name} » a une case de matière vide")
+            gris = gris or matiere("sans_matiere", teinte=(.2, .2, .2), rug=.6)
+            if not o.data.materials:
+                o.data.materials.append(gris)
+            for k, m in enumerate(o.data.materials):
+                if m is None:
+                    o.data.materials[k] = gris
     ob = joindre(list(obs), nom)
     utiles = sorted({p.material_index for p in ob.data.polygons})
     mats = [ob.data.materials[i] for i in utiles]

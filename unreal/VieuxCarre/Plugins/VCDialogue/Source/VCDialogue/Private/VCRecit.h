@@ -10,9 +10,9 @@ class UAudioComponent;
 class AActor;
 
 // TexteF / TexteH : le texte selon le héros choisi (vc.personnage, voir tools/ecrit_recit.py) ; Texte : celui de la conversation en cours.
-struct FVCReplique { FString Id, Qui, Texte, Emotion, Geste, TexteF, TexteH; };
+struct FVCReplique { FString Id, Qui, Texte, Emotion, Geste, TexteF, TexteH; TArray<FString> Si, Sauf; FString Images; };
 struct FVCChoix { FString Texte, Vers; TArray<FString> Si, Sauf; bool bUneFois = true; int32 Mini = 0; FString TexteF, TexteH; };
-struct FVCNoeud { TArray<FVCReplique> Lignes; TArray<FVCChoix> Choix; TArray<FString> Retenir; FString Vers; };
+struct FVCNoeud { TArray<FVCReplique> Lignes; TArray<FVCChoix> Choix; TArray<FString> Retenir; FString Vers; float Temps = 0.f; FString Sinon; };          // Temps : secondes pour choisir, sinon « Sinon »
 struct FVCConversation { FString Debut; TMap<FString, FVCNoeud> Noeuds; };
 
 class FVCRecit
@@ -39,6 +39,8 @@ public:
 	const FString& IdLigne() const { return Ligne; }
 	const TArray<const FVCChoix*>& Choix() const { return Offerts; }
 	int32 Selection() const { return Sel; }
+	/** Part du temps qui reste pour choisir (1 à 0) ; négatif : le choix attend sans limite. */
+	float ChoixReste() const { return EnChoix() && N && N->Temps > 0.f ? FMath::Max(0.f, 1.f - TempsChoix / N->Temps) : -1.f; }
 	void Selectionner(int32 i);
 	void Valider(int32 i = INDEX_NONE);
 	/** Réplique suivante (les choix, eux, attendent). */
@@ -60,6 +62,8 @@ private:
 	void Aller(const FString& Noeud);
 	void Jouer(int32 k);
 	void FinDuNoeud();
+	/** Première réplique à partir de k dont les conditions sont remplies ; INDEX_NONE : plus aucune. */
+	int32 Prochaine(int32 k) const;
 	void LireSouvenirs();
 	void LireFichier(const FString& F, const FString& Prefixe = FString());
 	float JouerWav(const FString& Fichier_);
@@ -81,7 +85,7 @@ private:
 	const FVCConversation* Conv = nullptr;
 	const FVCNoeud* N = nullptr;
 	int32 iLigne = 0, Sel = 0, Pris = 0;
-	float Temps = 0.f, Fin = 0.f, Attente = 0.f;
+	float Temps = 0.f, Fin = 0.f, Attente = 0.f, TempsChoix = 0.f;
 	TSet<FString> Uses;
 	TArray<const FVCChoix*> Offerts;
 	TWeakObjectPtr<UAudioComponent> Voix;

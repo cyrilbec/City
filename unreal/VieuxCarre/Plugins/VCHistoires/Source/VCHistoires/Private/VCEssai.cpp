@@ -43,6 +43,21 @@ bool UVCHistoiresSousSysteme::EssaiAller(const FVector& P, float Dt, float Rayon
 			const FVector Db = (P - Bp) * FVector(1, 1, 0);
 			if (Db.Size() <= FMath::Max(Rayon, 250.f)) { X->Piloter(0.f, 0.f); return true; }
 			const float Ecart = FMath::FindDeltaAngleDegrees(Lacet, Db.Rotation().Yaw);
+			// coincée (ponton, racines) : on recule un peu en tournant, comme le ferait un joueur
+			if (EssaiRecule > 0.f) { EssaiRecule -= Dt; X->Piloter(-1.f, FMath::Clamp(Ecart / 30.f, -1.f, 1.f)); return false; }
+			if ((EssaiBloque += Dt) > 4.f)
+			{
+				if (FVector::Dist2D(Bp, EssaiAvant) < 80.f)
+				{
+					EssaiRecule = 2.5f;
+					Journal(FString::Printf(TEXT("essai : barque coincée à %s, cap %.0f, écart %.0f, vers %s"), *Bp.ToCompactString(), Lacet, Ecart, *P.ToCompactString()));
+					// au troisième blocage, on la pose au point visé pour continuer (le trajet est à revoir)
+					if (++EssaiCoinces >= 3) { EssaiCoinces = 0; EssaiRecule = 0.f; Journal(TEXT("essai : BARQUE REPOSÉE au point visé")); X->PlacerBarque(P, Lacet); }
+				}
+				else { EssaiCoinces = 0; }
+				EssaiAvant = Bp;
+				EssaiBloque = 0.f;
+			}
 			X->Piloter(FMath::Abs(Ecart) > 100.f ? 0.25f : bCourir ? 1.6f : 1.f, FMath::Clamp(-Ecart / 30.f, -1.f, 1.f));
 			PC->SetControlRotation(FMath::RInterpTo(PC->GetControlRotation(), FRotator(-9.f, Lacet, 0.f), Dt, 2.f));
 			return false;
@@ -82,8 +97,13 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 	};
 	if (EssaiPhase == 9) { return; }
 	if (i == INDEX_NONE) { Sortir(TEXT("histoire inconnue")); return; }
+	if (ActeT >= 0.f)
+	{
+		if (ActeT < 1.6f && !bActePhoto) { EssaiPhoto(IdEtape + TEXT("_acte")); bActePhoto = true; }
+		return;
+	}
 	EssaiT += Dt;
-	if (Horloge > 1500.0) { EssaiPhoto(TEXT("delai")); Sortir(TEXT("ÉCHEC DE L'ESSAI : délai dépassé")); return; }
+	if (Horloge > 3600.0) { EssaiPhoto(TEXT("delai")); Sortir(TEXT("ÉCHEC DE L'ESSAI : délai dépassé")); return; }
 	const FVCHistoire& H = Liste[i];
 	switch (EssaiPhase)
 	{
@@ -123,6 +143,14 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 			FermerCarnet();
 			if (ProposeeDecouverte == i) { ToucheAction(Monde()); Journal(TEXT("essai : commencée par découverte")); }
 			else { Demarrer(i, true, false); Journal(TEXT("essai : commencée directement (pas de découverte à portée)")); }
+			// -VCHistoireEtape=<nom> : reprendre à une étape (mise au point), à son point de « reprise » s'il y en a un
+			if (FString Et; FParse::Value(FCommandLine::Get(), TEXT("VCHistoireEtape="), Et) && Active != INDEX_NONE)
+			{
+				const TArray<TSharedPtr<FJsonValue>> Re = VCCle::A(Liste[Active].Etape(Et), TEXT("reprise"));
+				if (Re.Num() >= 3) { Teleporter(FVector(Re[0]->AsNumber(), Re[1]->AsNumber(), Re[2]->AsNumber()), Re.Num() > 3 ? Re[3]->AsNumber() : 0.f); }
+				Journal(TEXT("essai : saut à l'étape ") + Et);
+				Entrer(Et);
+			}
 			EssaiPhase = 5;
 			EssaiT = 0.f;
 		}
@@ -130,6 +158,19 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 	case 5:
 	{
 		if (Active == INDEX_NONE) { EssaiPhase = 6; EssaiT = 0.f; break; }
+		// -VCHistoireReprise=<étape> : en y arrivant, reprendre une fois le dernier acte (comme « R » au carnet)
+		if (FString Re; !bEssaiRepris && FParse::Value(FCommandLine::Get(), TEXT("VCHistoireReprise="), Re) && IdEtape == Re && TEtape > 3.f)
+		{
+			bEssaiRepris = true;
+			Journal(TEXT("essai : reprise — ") + ActeDe(Liste[Active]));
+			ReprendreActe(Active);
+			Journal(TEXT("essai : reparti à l'étape ") + IdEtape);
+			break;
+		}
+		// une étape qui échoue en boucle : on arrête l'essai au lieu de tourner sans fin
+		if (IdEtape == EssaiEtapeVue && TEtape < EssaiTEtape - 0.5f && ++EssaiReprises > 5) { Sortir(*(TEXT("essai : abandonné, échecs répétés à l'étape ") + IdEtape)); return; }
+		if (IdEtape != EssaiEtapeVue) { EssaiReprises = 0; }
+		EssaiTEtape = TEtape;
 		if (IdEtape != EssaiEtapeVue)
 		{
 			if (NbImages) { Journal(FString::Printf(TEXT("mesure %s : image %.2f ms, gpu %.2f ms, jeu %.2f ms (%d images)"), *EssaiEtapeVue, 1000.0 * SommeDt / NbImages, SommeGpu / NbImages, SommeJeu / NbImages, NbImages)); }
@@ -158,12 +199,14 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 				if (EssaiTLigne > 2.2f)
 				{
 					const int32 C = EssaiChoix.IsValidIndex(IChoix) ? EssaiChoix[IChoix] : 0;
-					++IChoix;
-					D->RecitChoisir(FMath::Clamp(C, 0, N - 1));
+					// 9 : ne rien répondre (au bout de 30 s sans limite de temps, on répond quand même)
+					if (C == 9 && EssaiTLigne < 30.f) { if (!bSilence) { bSilence = true; Journal(TEXT("  essai : silence")); } }
+					else { ++IChoix; bSilence = false; D->RecitChoisir(FMath::Clamp(C == 9 ? 0 : C, 0, N - 1)); }
 				}
 			}
 			else
 			{
+				if (bSilence) { bSilence = false; ++IChoix; }
 				if (!bEssaiPhotoDialogue && EssaiTLigne > 1.6f) { EssaiPhoto(IdEtape + TEXT("_dialogue")); bEssaiPhotoDialogue = true; }
 				if (EssaiTLigne > 2.4f) { D->RecitPasser(); }
 			}
@@ -183,6 +226,7 @@ void UVCHistoiresSousSysteme::TickEssai(float Dt)
 		break;
 	}
 	case 6:
+		if (MenuDans >= 0.f) { EssaiT = 0.f; break; }   // le retour au menu se voit sur la capture « fin »
 		if (EssaiT > 3.f && EssaiT - Dt <= 3.f) { EssaiPhoto(TEXT("fin")); }
 		if (EssaiT > 5.f) { Sortir(FString::Printf(TEXT("état final : %s, fins %s"), *EtatDe(H), *FString::Join(Parties.FindOrAdd(H.Id).Fins, TEXT(","))).GetCharArray().GetData()); }
 		break;

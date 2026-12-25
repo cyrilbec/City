@@ -1,6 +1,7 @@
 // Voir VCHistoiresSousSysteme.h et docs/HISTOIRES.md.
 #include "VCHistoiresSousSysteme.h"
 #include "VCLevres.h"
+#include "VCEffets.h"
 #include "VCGarden.h"
 #include "VCEcran.h"
 #include "VCMonde.h"
@@ -112,6 +113,36 @@ TSharedPtr<FJsonObject> FVCHistoire::Etape(const FString& E) const
 	return VCCle::Obj(VCCle::Obj(O, TEXT("etapes")), *E);
 }
 
+namespace
+{
+	TAutoConsoleVariable<int32> CVarImages(TEXT("vc.images.dures"), 1, TEXT("Histoires : 1 les plans les plus éprouvants, 0 leur version retenue."));
+
+	TArray<FString> LireMemoire(const FString& F)
+	{
+		TArray<FString> L;
+		FString T;
+		TArray<TSharedPtr<FJsonValue>> V;
+		if (FFileHelper::LoadFileToString(T, *F) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(T), V))
+		{
+			for (const auto& X : V) { L.Add(X->AsString()); }
+		}
+		return L;
+	}
+	void EcrireMemoire(const FString& F, const TArray<FString>& L)
+	{
+		TArray<TSharedPtr<FJsonValue>> V;
+		for (const FString& X : L) { V.Add(MakeShared<FJsonValueString>(X)); }
+		FString S;
+		FJsonSerializer::Serialize(V, TJsonWriterFactory<>::Create(&S));
+		FFileHelper::SaveStringToFile(S, *F, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	}
+	const TCHAR* Romain(int32 N)
+	{
+		static const TCHAR* R[] = { TEXT("I"), TEXT("II"), TEXT("III"), TEXT("IV"), TEXT("V"), TEXT("VI"), TEXT("VII"), TEXT("VIII"), TEXT("IX") };
+		return R[FMath::Clamp(N - 1, 0, 8)];
+	}
+}
+
 bool UVCHistoiresSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	FString X;
@@ -122,6 +153,8 @@ bool UVCHistoiresSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 
 void UVCHistoiresSousSysteme::Initialize(FSubsystemCollectionBase& Collection)
 {
+	int32 Dures = 1;
+	if (FParse::Value(FCommandLine::Get(), TEXT("-VCImagesDures="), Dures)) { CVarImages->Set(Dures, ECVF_SetByCommandline); }
 	Super::Initialize(Collection);
 	Collection.InitializeDependency(UVCDialogueSousSysteme::StaticClass());
 	M = MakeShared<FVCMonde>();
@@ -213,6 +246,11 @@ void UVCHistoiresSousSysteme::Lire()
 			P->TryGetStringArrayField(TEXT("fins"), X.Fins);
 			Vec3(VCCle::A(P, TEXT("joueur")), X.Joueur);
 			X.Cap = VCCle::N(P, TEXT("cap"), 0.f);
+			X.Acte = FMath::RoundToInt(VCCle::N(P, TEXT("acte"), 0.f));
+			X.ActeEtape = VCCle::S(P, TEXT("acte_etape"));
+			Vec3(VCCle::A(P, TEXT("acte_joueur")), X.ActeJoueur);
+			X.ActeCap = VCCle::N(P, TEXT("acte_cap"), 0.f);
+			P->TryGetStringArrayField(TEXT("acte_souvenirs"), X.ActeSouvenirs);
 		}
 	}
 }
@@ -233,6 +271,17 @@ void UVCHistoiresSousSysteme::Ecrire() const
 		P->SetArrayField(TEXT("fins"), F);
 		P->SetArrayField(TEXT("joueur"), J);
 		P->SetNumberField(TEXT("cap"), FMath::RoundToFloat(K.Value.Cap));
+		if (K.Value.Acte > 0)
+		{
+			TArray<TSharedPtr<FJsonValue>> Aj, Am;
+			for (const double V : { K.Value.ActeJoueur.X, K.Value.ActeJoueur.Y, K.Value.ActeJoueur.Z }) { Aj.Add(MakeShared<FJsonValueNumber>(FMath::RoundToDouble(V))); }
+			for (const FString& X : K.Value.ActeSouvenirs) { Am.Add(MakeShared<FJsonValueString>(X)); }
+			P->SetNumberField(TEXT("acte"), K.Value.Acte);
+			P->SetStringField(TEXT("acte_etape"), K.Value.ActeEtape);
+			P->SetArrayField(TEXT("acte_joueur"), Aj);
+			P->SetNumberField(TEXT("acte_cap"), FMath::RoundToFloat(K.Value.ActeCap));
+			P->SetArrayField(TEXT("acte_souvenirs"), Am);
+		}
 		H->SetObjectField(K.Key, P);
 	}
 	O->SetObjectField(TEXT("histoires"), H);
@@ -373,7 +422,7 @@ bool UVCHistoiresSousSysteme::Voit(const FVector& De, const FVector& Vers) const
 	if (!W) { return false; }
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCHistoireVue), true);
 	if (const ACharacter* C = Joueur()) { Q.AddIgnoredActor(C); }
-	for (const FString& Id : M->Ids()) { if (const FVCActeur* A = M->Trouver(Id); A && A->A.IsValid()) { Q.AddIgnoredActor(A->A.Get()); } }
+	for (const FString& Id : M->Ids()) { if (const FVCActeur* A = M->Trouver(Id); A && A->A.IsValid() && !A->bBloque) { Q.AddIgnoredActor(A->A.Get()); } }
 	FHitResult H;
 	return !W->LineTraceSingleByChannel(H, De, Vers, ECC_Visibility, Q);
 }
@@ -394,7 +443,8 @@ FVCActeur* UVCHistoiresSousSysteme::Poser(const FString& Id, const TSharedPtr<FJ
 	float Cap = VCCle::N(Place, TEXT("cap"), A ? A->Cap : 0.f);
 	FVector V;
 	if (PointDe(TEXT("vers"), Place, V)) { Cap = (V - P).Rotation().Yaw; }
-	const bool bDecor = VCCle::S(Def, TEXT("genre"), TEXT("personne")) == TEXT("decor");
+	// « flot » : debout ou assis sur un décor (pirogue, ponton de planches), on ne le repose pas sur le sol ou le fond
+	const bool bDecor = VCCle::S(Def, TEXT("genre"), TEXT("personne")) == TEXT("decor") || VCCle::B(Place, TEXT("flot"));
 	bool bNeuf = false;
 	if (!A)
 	{
@@ -457,7 +507,8 @@ TSharedPtr<FJsonObject> UVCHistoiresSousSysteme::Presents(const FString& Etape, 
 	{
 		for (const auto& K : P->Values)
 		{
-			if (K.Value->Type == EJson::Object) { R->SetField(FString(K.Key), K.Value); }
+			// « si », « sauf », « images » : présent seulement à ces conditions
+			if (K.Value->Type == EJson::Object && Condition(K.Value->AsObject())) { R->SetField(FString(K.Key), K.Value); }
 			else { R->RemoveField(FString(K.Key)); }
 		}
 	}
@@ -482,7 +533,7 @@ void UVCHistoiresSousSysteme::Synchroniser(const TSharedPtr<FJsonObject>& P, boo
 
 void UVCHistoiresSousSysteme::Action(const TSharedPtr<FJsonObject>& A, bool bFin)
 {
-	if (!A.IsValid()) { return; }
+	if (!A.IsValid() || !Condition(A)) { return; }
 	const FString Qui = VCCle::S(A, TEXT("qui"));
 	FVCActeur* X = Qui.IsEmpty() ? nullptr : M->Trouver(Qui);
 	const FString Dit = VCCle::S(A, TEXT("dit"));
@@ -503,7 +554,7 @@ void UVCHistoiresSousSysteme::Action(const TSharedPtr<FJsonObject>& A, bool bFin
 		else if (A->HasField(TEXT("place")) || A->HasField(TEXT("va"))) { X->bBord = false; }
 		if (PointDe(TEXT("place"), A, P))
 		{
-			if (X->Genre != FVCActeur::EGenre::Decor) { Sol(P); }
+			if (X->Genre != FVCActeur::EGenre::Decor && !VCCle::B(A, TEXT("flot"))) { Sol(P); }
 			M->Placer(*X, P, VCCle::N(A, TEXT("cap"), X->Cap));
 		}
 		const TArray<FVector> Ch = Chemin(A, TEXT("va"));
@@ -540,6 +591,15 @@ void UVCHistoiresSousSysteme::Action(const TSharedPtr<FJsonObject>& A, bool bFin
 	if (PointDe(TEXT("joueur"), A, J)) { Teleporter(J, VCCle::N(A, TEXT("cap"), 0.f)); }
 	const FString Son = VCCle::S(A, TEXT("son"));
 	if (!Son.IsEmpty() && !bFin) { SonA(Son, VCCle::S(A, TEXT("a")), VCCle::N(A, TEXT("volume"), 1.f), VCCle::N(A, TEXT("portee"), 2500.f)); }
+	// effets : « eau » {a, force, duree, rayon} et « chute » {de, vers, cap, bascule, duree} (le personnage joueur tombe)
+	const TSharedPtr<FJsonObject> Ea = VCCle::Obj(A, TEXT("eau")), Ch = VCCle::Obj(A, TEXT("chute"));
+	if ((Ea || Ch) && !bFin)
+	{
+		if (!Effets) { Effets = MakeShared<FVCEffets>(); }
+		FVector Pa, Pb;
+		if (Ea && PointDe(TEXT("a"), Ea, Pa)) { Effets->Eau(Monde(), Pa, VCCle::N(Ea, TEXT("force"), 1.f), VCCle::N(Ea, TEXT("duree"), 3.f), VCCle::N(Ea, TEXT("rayon"), 80.f)); }
+		if (Ch && PointDe(TEXT("de"), Ch, Pa) && PointDe(TEXT("vers"), Ch, Pb)) { Effets->Chute(Joueur(), Pa, Pb, VCCle::N(Ch, TEXT("cap"), 0.f), VCCle::N(Ch, TEXT("bascule"), 95.f), VCCle::N(Ch, TEXT("duree"), 1.2f)); }
+	}
 	const FString Ret = VCCle::S(A, TEXT("retenir"));
 	if (!Ret.IsEmpty()) { Retenir(Ret); }
 	if (A->HasField(TEXT("porter"))) { Porter(VCCle::S(A, TEXT("porter"))); }
@@ -791,6 +851,9 @@ void UVCHistoiresSousSysteme::Retenir(const FString& X)
 
 bool UVCHistoiresSousSysteme::Souvenir(const FString& X) const
 {
+	// le personnage peut changer en cours d'histoire
+	if (X == TEXT("joueur.homme")) { return Homme(); }
+	if (X == TEXT("joueur.femme")) { return !Homme(); }
 	const UVCDialogueSousSysteme* D = UVCDialogueSousSysteme::Obtenir(Monde());
 	return D && D->RecitSouvenir(X);
 }
@@ -805,6 +868,8 @@ bool UVCHistoiresSousSysteme::Condition(const TSharedPtr<FJsonObject>& C) const
 	for (const FString& X : Sauf) { if (Souvenir(X)) { return false; } }
 	const FString Mo = VCCle::S(C, TEXT("moment"));
 	if (!Mo.IsEmpty() && (Mo == TEXT("soir")) != Nuit()) { return false; }
+	const FString Im = VCCle::S(C, TEXT("images"));
+	if (!Im.IsEmpty() && (Im == TEXT("dures")) != (CVarImages.GetValueOnGameThread() != 0)) { return false; }
 	if (C->HasField(TEXT("pluie")))
 	{
 		const UVCMeteoSousSysteme* X = UVCMeteoSousSysteme::Obtenir(Monde());
@@ -969,6 +1034,8 @@ void UVCHistoiresSousSysteme::Teleporter(const FVector& P, float Cap)
 	ACharacter* C = Joueur();
 	APlayerController* PC = Controleur();
 	if (!C || !PC) { return; }
+	// encore dans la barque : on la quitte, sinon elle garde le passager tant qu'il reste à moins de 9 m
+	if (UWorld* W = Monde()) { if (UVCBayouSousSysteme* Ba = W->GetSubsystem<UVCBayouSousSysteme>(); Ba && Ba->ABord()) { Ba->Lacher(); } }
 	C->GetCharacterMovement()->StopMovementImmediately();
 	C->TeleportTo(P + FVector(0, 0, C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 4.f), FRotator(0, Cap, 0), false, true);
 	PC->SetControlRotation(FRotator(-8.f, Cap, 0.f));
@@ -993,6 +1060,9 @@ void UVCHistoiresSousSysteme::Demarrer(int32 i, bool bDuDebut, bool bRejoindre)
 	{
 		P.Etat = TEXT("en_cours");
 		P.Etape = VCCle::S(H.O, TEXT("debut"));
+		P.Acte = 0;
+		P.ActeEtape.Reset();
+		P.ActeSouvenirs.Reset();
 		// recommencer une histoire oublie ce qu'on y avait choisi (les souvenirs « <id>.… »)
 		const FString F = DossierPartie() / TEXT("souvenirs.json");
 		FString T;
@@ -1043,9 +1113,12 @@ void UVCHistoiresSousSysteme::Entrer(const FString& Nom, bool bRejouee)
 	if (!Liste.IsValidIndex(Active)) { return; }
 	FVCHistoire& H = Liste[Active];
 	if (Obj) { Obj->Sortir(*this); Obj.Reset(); }
+	if (Effets) { Effets->Arreter(Joueur()); }
 	Actions.Reset();
 	TActions = 0.f;
 	TEtape = 0.f;
+	TLimite = 0.f;
+	if (ActeT >= 0.f) { ActeT = -1.f; E.Voile = 0.f; if (bFigeActe) { Figer(false); } }
 	bReussi = bEchec = false;
 	IssueReussite.Reset();
 	Jauge(-1.f, FString());
@@ -1061,6 +1134,23 @@ void UVCHistoiresSousSysteme::Entrer(const FString& Nom, bool bRejouee)
 	{
 		P.Joueur = PosJoueur();
 		P.Cap = Joueur() ? Joueur()->GetActorRotation().Yaw : 0.f;
+	}
+	// début d'un acte : on garde de quoi le reprendre
+	const TArray<TSharedPtr<FJsonValue>> Actes = VCCle::A(H.O, TEXT("actes"));
+	TSharedPtr<FJsonObject> Acte;
+	int32 NumeroActe = 0;
+	for (int32 k = 0; k < Actes.Num(); ++k)
+	{
+		const TSharedPtr<FJsonObject> X = Actes[k]->AsObject();
+		if (VCCle::S(X, TEXT("debut")) == Nom) { Acte = X; NumeroActe = FMath::RoundToInt(VCCle::N(X, TEXT("n"), k + 1.f)); break; }
+	}
+	if (Acte && !bRejouee && VCCle::S(Et, TEXT("niveau"), H.Niveau) == NiveauCourant())
+	{
+		P.Acte = NumeroActe;
+		P.ActeEtape = Nom;
+		P.ActeJoueur = P.Joueur;
+		P.ActeCap = P.Cap;
+		P.ActeSouvenirs = LireMemoire(DossierPartie() / TEXT("souvenirs.json")).FilterByPredicate([&H](const FString& X) { return X.StartsWith(H.Id + TEXT(".")); });
 	}
 	Ecrire();
 	E.Objectif = Accorder(VCCle::S(Et, TEXT("objectif")));
@@ -1091,7 +1181,20 @@ void UVCHistoiresSousSysteme::Entrer(const FString& Nom, bool bRejouee)
 	Obj = VCCreerObjectif(FName(*VCCle::S(Et, TEXT("type"))));
 	if (!Obj) { UE_LOG(LogVCHistoire, Error, TEXT("%s/%s : type d'objectif inconnu « %s »"), *H.Id, *Nom, *VCCle::S(Et, TEXT("type"))); return; }
 	Obj->Cfg = Et;
+	if (Acte && !bRejouee) { E.Voile = 1.f; VitesseVoile = 0.f; }      // le noir avant que l'étape ne s'installe
 	Obj->Entrer(*this);
+	if (Acte && !bRejouee)
+	{
+		// carton sur noir : l'étape attend qu'on l'ait lu
+		const FString Sous = VCCle::S(Acte, TEXT("sous_titre"));
+		Carton(FString::Printf(TEXT("Acte %s"), Romain(NumeroActe)), VCCle::S(Acte, TEXT("titre")) + (Sous.IsEmpty() ? FString() : TEXT(" — ") + Sous), 3.8f);
+		ActeT = 3.8f;
+		bActePhoto = false;
+		E.Voile = 1.f;
+		VitesseVoile = 0.f;
+		bFigeActe = !bFige;
+		Figer(true);
+	}
 }
 
 void UVCHistoiresSousSysteme::Installation()
@@ -1130,18 +1233,49 @@ void UVCHistoiresSousSysteme::Finir(const FString& Titre, const FString& Texte, 
 	FVCPartie& P = Parties.FindOrAdd(Liste[Active].Id);
 	P.Etat = TEXT("finie");
 	if (!Fin.IsEmpty()) { P.Fins.AddUnique(Fin); }
+	// « menu » sur l'étape de fin : après le carton, retour au menu principal (la mort d'un personnage)
+	const bool bVersMenu = Obj && VCCle::B(Obj->Cfg, TEXT("menu"));
+	const TSharedPtr<FJsonObject> Dep = VCCle::Obj(Liste[Active].O, TEXT("depart"));
+	const TArray<TSharedPtr<FJsonValue>> Ad = VCCle::A(Dep, TEXT("a"));
 	Carton(Titre, Texte, 9.f);
 	Notifier(TEXT("Histoire terminée : ") + Liste[Active].Titre);
 	Journal(TEXT("FIN ") + Fin);
+	{
+		// « fini.<id>.… » : copie des choix, gardée quand on rejoue, remplacée à la fin suivante
+		const FString Id = Liste[Active].Id, F = DossierPartie() / TEXT("souvenirs.json"), Pf = TEXT("fini.") + Id;
+		TArray<FString> Mem = LireMemoire(F);
+		Mem.RemoveAll([&Pf](const FString& X) { return X == Pf || X.StartsWith(Pf + TEXT(".")); });
+		const TArray<FString> Ici = Mem.FilterByPredicate([&Id](const FString& X) { return X.StartsWith(Id + TEXT(".")); });
+		Mem.Add(Pf);
+		if (!Fin.IsEmpty()) { Mem.AddUnique(Pf + TEXT(".fin.") + Fin); }
+		for (const FString& X : Ici) { Mem.AddUnique(TEXT("fini.") + X); }
+		EcrireMemoire(F, Mem);
+		if (UVCDialogueSousSysteme* D = UVCDialogueSousSysteme::Obtenir(Monde())) { D->RecitFichierSouvenirs(F); }
+	}
 	Suivie.Reset();
 	Ecrire();
 	Quitter(true);
+	if (bVersMenu)
+	{
+		// le mort ne reparaît pas derrière le carton : noir complet, personnage caché et immobile jusqu'au menu
+		MenuDans = 10.f;
+		bMort = true;
+		ACharacter* C = Joueur();
+		MortRetour = Ad.Num() >= 3 ? FVector(Ad[0]->AsNumber(), Ad[1]->AsNumber(), Ad[2]->AsNumber()) : (C ? C->GetActorLocation() : FVector::ZeroVector);
+		MortCap = VCCle::N(Dep, TEXT("cap"), 0.f);
+		E.Voile = 1.f;
+		VitesseVoile = 0.f;
+		FVCEffets::Montrer(C, false);
+		Figer(true);
+	}
 }
 
 void UVCHistoiresSousSysteme::Quitter(bool bRetirerActeurs)
 {
 	if (Obj) { Obj->Sortir(*this); Obj.Reset(); }
 	Actions.Reset();
+	if (Effets) { Effets->Arreter(Joueur()); }
+	if (bMort) { bMort = false; MenuDans = -1.f; FVCEffets::Montrer(Joueur(), true); }
 	if (bDialogueOuvert)
 	{
 		if (UVCDialogueSousSysteme* D = UVCDialogueSousSysteme::Obtenir(Monde())) { D->Fermer(); }
@@ -1267,6 +1401,7 @@ void UVCHistoiresSousSysteme::Decouverte()
 bool UVCHistoiresSousSysteme::ToucheAction(UWorld* W)
 {
 	if (W != Monde() || CVarHistoires.GetValueOnGameThread() == 0) { return false; }
+	if (bMort) { return true; }
 	if (E.bFiche) { FermerFiche(); return true; }
 	if (Liste.IsValidIndex(Active))
 	{
@@ -1327,7 +1462,7 @@ void UVCHistoiresSousSysteme::BasculerCarnet()
 	UWorld* W = Monde();
 	APlayerController* PC = Controleur();
 	UGameViewportClient* V = GetGameInstance()->GetGameViewportClient();
-	if (!W || !PC || !V || EnDialogue() || E.bCinema || (PC->bShowMouseCursor) || UGameplayStatics::IsGamePaused(W)) { return; }
+	if (bMort || !W || !PC || !V || EnDialogue() || E.bCinema || (PC->bShowMouseCursor) || UGameplayStatics::IsGamePaused(W)) { return; }
 	Carnet = VCCreerCarnet(this);
 	V->AddViewportWidgetContent(Carnet.ToSharedRef(), 60);
 	UGameplayStatics::SetGamePaused(W, true);
@@ -1367,6 +1502,46 @@ void UVCHistoiresSousSysteme::Choisir(int32 i)
 	Demarrer(i, !P || P->Etat == TEXT("finie"), true);
 }
 
+FString UVCHistoiresSousSysteme::ActeDe(const FVCHistoire& H) const
+{
+	const FVCPartie* P = Parties.Find(H.Id);
+	if (!P || P->Acte <= 0) { return FString(); }
+	int32 Total = 0;
+	FString Titre;
+	const TArray<TSharedPtr<FJsonValue>> Actes = VCCle::A(H.O, TEXT("actes"));
+	for (int32 k = 0; k < Actes.Num(); ++k)
+	{
+		const TSharedPtr<FJsonObject> X = Actes[k]->AsObject();
+		Total = FMath::Max(Total, FMath::RoundToInt(VCCle::N(X, TEXT("n"), k + 1.f)));
+		if (VCCle::S(X, TEXT("debut")) == P->ActeEtape) { Titre = VCCle::S(X, TEXT("titre")); }
+	}
+	return Total ? FString::Printf(TEXT("Acte %d sur %d — %s"), P->Acte, Total, *Titre) : FString();
+}
+
+void UVCHistoiresSousSysteme::ReprendreActe(int32 i)
+{
+	if (!Liste.IsValidIndex(i)) { return; }
+	const FString Id = Liste[i].Id;
+	const FVCPartie* P0 = Parties.Find(Id);
+	if (!P0 || P0->ActeEtape.IsEmpty() || !Liste[i].Etape(P0->ActeEtape).IsValid()) { return; }
+	FermerCarnet();
+	Decouvertes.Reset();
+	Quitter(true);
+	M->Vider();
+	FVCPartie& P = Parties.FindOrAdd(Id);
+	// les choix faits après le début de l'acte sont oubliés
+	const FString F = DossierPartie() / TEXT("souvenirs.json");
+	TArray<FString> Mem = LireMemoire(F);
+	Mem.RemoveAll([&Id](const FString& X) { return X.StartsWith(Id + TEXT(".")); });
+	Mem.Append(P.ActeSouvenirs);
+	EcrireMemoire(F, Mem);
+	P.Etat = TEXT("en_cours");
+	P.Etape = P.ActeEtape;
+	P.Joueur = P.ActeJoueur;
+	P.Cap = P.ActeCap;
+	Demarrer(i, false, true);
+}
+
 void UVCHistoiresSousSysteme::Abandonner(int32 i)
 {
 	if (!Liste.IsValidIndex(i)) { return; }
@@ -1396,6 +1571,10 @@ void UVCHistoiresSousSysteme::NouveauMonde(UWorld* W)
 	Touches.Reset();
 	Vue.Reset();
 	bFige = bDialogueOuvert = bSouvenirsHistoire = false;
+	bMort = false;
+	MenuDans = -1.f;
+	ActeT = -1.f;
+	Effets.Reset();
 	E = FVCEcranDonnees();
 	DepuisMonde = Horloge;
 	MondeConnu = W;
@@ -1432,7 +1611,26 @@ bool UVCHistoiresSousSysteme::Tick(float Dt)
 	Installer(W);
 	if (!Ecran.IsValid()) { return true; }
 	if (!Dossier.IsEmpty()) { TickEssai(Dt); }
+	if (UVCDialogueSousSysteme* D = UVCDialogueSousSysteme::Obtenir(W)) { D->MasquerInvite(Active != INDEX_NONE); }
+	if (MenuDans >= 0.f && (MenuDans -= Dt) < 0.f)
+	{
+		Journal(TEXT("retour au menu"));
+		if (bMort)
+		{
+			// au menu : le personnage attend au point de départ de l'histoire, et les autres histoires restent ouvertes
+			bMort = false;
+			Teleporter(MortRetour, MortCap);
+			FVCEffets::Montrer(Joueur(), true);
+			Figer(false);
+			E.Voile = 0.f;
+		}
+		FermerCarnet();
+		if (UVCMenuSousSysteme* Mn = W->GetGameInstance()->GetSubsystem<UVCMenuSousSysteme>()) { Mn->RetourMenu(); }
+		if (!Dossier.IsEmpty()) { EssaiT = 0.f; }
+	}
 	if (W->IsPaused()) { return true; }
+	if (Effets) { Effets->Tick(W, Joueur(), Dt); }
+	if (bMort) { return true; }                // écran de mort : ni invite, ni action
 	const APlayerController* PC = Controleur();
 	// menu, réglages : on ne joue pas et on ne montre rien
 	const bool bMenu = PC && PC->bShowMouseCursor && !bDialogueOuvert;
@@ -1466,7 +1664,7 @@ bool UVCHistoiresSousSysteme::Tick(float Dt)
 		{
 			M->Vider();
 			Decouvertes.Reset();
-			Demarrer(i, false, false);
+			Demarrer(i, false, true);      // replacer là où la partie s'est arrêtée
 		}
 	}
 	const ACharacter* C = Joueur();
@@ -1482,13 +1680,32 @@ bool UVCHistoiresSousSysteme::Tick(float Dt)
 	E.Invite.Reset();
 	E.Detail.Reset();
 	Echec(Dt);
-	if (TEchec < 0.f && Obj)
+	if (ActeT >= 0.f)
+	{
+		E.Voile = 1.f;
+		ActeT -= Dt;
+		if (ActeT < 0.f)
+		{
+			ActeT = -1.f;
+			Devoiler(1.2f);
+			if (bFigeActe) { Figer(false); }
+		}
+	}
+	else if (TEchec < 0.f && Obj)
 	{
 		TEtape += Dt;
 		TickActions(Dt);
 		if (!bDialogueOuvert)
 		{
 			Obj->Tick(*this, Dt);
+			// « limite » : ne rien faire mène ailleurs (issue « temps »)
+			if (const float Lim = Obj ? VCCle::N(Obj->Cfg, TEXT("limite"), 0.f) : 0.f; Lim > 0.f && !bReussi)
+			{
+				TLimite += Dt;
+				const FString Nom = VCCle::S(Obj->Cfg, TEXT("limite_nom"));
+				if (!Nom.IsEmpty()) { Jauge(FMath::Clamp(1.f - TLimite / Lim, 0.f, 1.f), Accorder(Nom)); }
+				if (TLimite >= Lim) { Jauge(-1.f, FString()); bReussi = true; IssueReussite = TEXT("temps"); }
+			}
 			if (bReussi && Obj) { bReussi = false; SuiteEtape(); }
 		}
 		if (Obj && !bDialogueOuvert)

@@ -48,6 +48,9 @@ public:
 	void Retour();
 	void Echap();
 
+	/** Une histoire finie sur la mort du personnage : on revient à l'écran du menu principal. */
+	void RetourMenu();                  // depuis le bayou ou le Garden : on revient d'abord en ville
+
 private:
 	bool Tick(float Dt);
 	void SurCarte(UWorld* W);

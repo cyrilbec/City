@@ -41,7 +41,7 @@ namespace
 		void Achever(FVCJeu& J) { for (const FA& X : L) { J.Action(X.A, true); } L.Reset(); }
 	};
 
-	/** plans : [{duree, de, vers, regarde, regarde_fin, champ, champ_fin, flou, fondu, actions}] ; « cacher_joueur » ; « joueur » [x,y,z] et « cap ». */
+	/** plans : [{duree, de, vers, regarde, regarde_fin, champ, champ_fin, flou, fondu, noir, actions}] ; « cacher_joueur » ; « joueur » [x,y,z] et « cap ». */
 	struct FObjCinema : FVCObjectif
 	{
 		enum class EPhase { Entree, Plans, Sortie };
@@ -54,7 +54,22 @@ namespace
 
 		virtual void Entrer(FVCJeu& J) override
 		{
-			Plans = VCCle::A(Cfg, TEXT("plans"));
+			// plans dont les conditions sont remplies ; images dures coupées : les clés de « sobre » remplacent celles du plan
+			TSharedPtr<FJsonObject> Sobres = MakeShared<FJsonObject>();
+			Sobres->SetStringField(TEXT("images"), TEXT("sobres"));
+			const bool bSobre = J.Condition(Sobres);
+			Plans.Reset();
+			for (const TSharedPtr<FJsonValue>& V : VCCle::A(Cfg, TEXT("plans")))
+			{
+				const TSharedPtr<FJsonObject> O = V->AsObject();
+				if (!O.IsValid() || !J.Condition(O)) { continue; }
+				const TSharedPtr<FJsonObject> Retenu = VCCle::Obj(O, TEXT("sobre"));
+				if (!bSobre || !Retenu) { Plans.Add(V); continue; }
+				TSharedPtr<FJsonObject> F = MakeShared<FJsonObject>();
+				for (const auto& K : O->Values) { F->SetField(FString(K.Key), K.Value); }
+				for (const auto& K : Retenu->Values) { F->SetField(FString(K.Key), K.Value); }
+				Plans.Add(MakeShared<FJsonValueObject>(F));
+			}
 			Actions.Ajouter(Cfg);
 			J.Figer(true);
 			J.Bandes(true);
@@ -123,6 +138,7 @@ namespace
 			// ouverture depuis le noir, et fondus entre les plans qui le demandent
 			float Noir = I == 0 ? 1.f - FMath::Clamp(TPlan / 1.2f, 0.f, 1.f) : (VCCle::B(P, TEXT("fondu")) ? 1.f - FMath::Clamp(TPlan / 0.5f, 0.f, 1.f) : 0.f);
 			if (Plans.IsValidIndex(I + 1) && VCCle::B(Plans[I + 1]->AsObject(), TEXT("fondu"))) { Noir = FMath::Max(Noir, FMath::Clamp((TPlan - (Duree - 0.5f)) / 0.5f, 0.f, 1.f)); }
+			if (VCCle::B(P, TEXT("noir"))) { Noir = 1.f; }          // coupe au noir : la bande son et les répliques continuent
 			J.Voile(Noir);
 			Cadrer(J);
 			if (!bPhoto && TPlan > Duree * 0.55f) { J.EssaiPhoto(FString::Printf(TEXT("cine_%s_plan%d"), *VCCle::S(Cfg, TEXT("nom"), TEXT("x")), I + 1)); bPhoto = true; }

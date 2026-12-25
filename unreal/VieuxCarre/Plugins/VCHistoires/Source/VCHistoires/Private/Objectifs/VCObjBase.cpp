@@ -89,6 +89,16 @@ namespace
 	struct FObjExaminer : FVCObjectif
 	{
 		TSet<int32> Vus;
+		virtual void Entrer(FVCJeu& J) override
+		{
+			// objets soumis à « si », « sauf » ou « images » : on travaille sur une copie filtrée de l'étape
+			TArray<TSharedPtr<FJsonValue>> L;
+			for (const TSharedPtr<FJsonValue>& V : VCCle::A(Cfg, TEXT("objets"))) { if (J.Condition(V->AsObject())) { L.Add(V); } }
+			TSharedPtr<FJsonObject> F = MakeShared<FJsonObject>();
+			for (const auto& K : Cfg->Values) { F->SetField(FString(K.Key), K.Value); }
+			F->SetArrayField(TEXT("objets"), L);
+			Cfg = F;
+		}
 		bool Lieu(FVCJeu& J, int32 i, FVector& P, TSharedPtr<FJsonObject>& O) const
 		{
 			const TArray<TSharedPtr<FJsonValue>> L = VCCle::A(Cfg, TEXT("objets"));
@@ -264,5 +274,5 @@ namespace
 	{
 		virtual void Tick(FVCJeu& J, float) override { J.Finir(VCCle::S(Cfg, TEXT("titre"), TEXT("Fin")), VCCle::S(Cfg, TEXT("texte")), VCCle::S(Cfg, TEXT("fin"))); }
 	};
-	VC_OBJECTIF("fin", FObjFin, "", "titre texte fin")
+	VC_OBJECTIF("fin", FObjFin, "", "titre texte fin menu")
 }

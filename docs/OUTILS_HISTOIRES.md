@@ -60,6 +60,7 @@ Après le premier essai, les suivants partent du dernier acte qui donne la même
 | `bash tools/histoires/compiler.sh` | compile les greffons du jeu (`verrou_ue`) → `out/compilation.log`, n'affiche que les erreurs |
 | `bash tools/histoires/voix.sh <id>…` | voix, histoire par histoire, sous `verrou` |
 | `python tools/histoires/libre.py <x> <y> [z] [largeur] [profondeur]` | objets solides du Vieux Carré dans un rectangle : où poser un décor ou faire passer un trajet |
+| `python tools/histoires/infiltration.py <id> <étape>` | étape « infiltrer » : rejoue les rondes hors d'Unreal et dit quand partir sans être vu (valeur d'« attendre » du premier point d'`essai`) |
 | `tools/histoires/ecriture.py` | aides Python pour écrire `histoire.json` (`Histoire`, `L`, `N`, `Dit`, `A`, `personne`) |
 
 ## Anciens scripts
@@ -84,3 +85,7 @@ Les scripts de `tools/histoires/` les créent dans `out/verrous/` (ou `VC_VERROU
 - `verif_histoires.py` avant tout essai : un essai dans Unreal dure des minutes.
 - `-VCHistoireEtape=<étape>` pour rejouer seulement la partie corrigée (la fabrique le choisit seule).
 - Dans le journal d'essai, « BARQUE REPOSÉE » : le déroulé n'a pas su suivre le trajet et a été replacé ; revoir le `chemin`.
+- **Ne pas sauter** (`-VCHistoireEtape`) sur une étape en barque : le personnage reste à pied et le déroulé tourne à vide jusqu'au délai (1 h). Sauter sur la cinématique ou le dialogue qui la précède.
+- Un essai court s'arrête tout seul avec `VC_DELAI=400 bash tools/histoires/essai.sh …` (secondes) : pas de `journal.txt` dans ce cas, lire `out/essais/<nom>.log`.
+- Le déroulé lance le jeu sans menu : « retour au menu » n'est alors qu'écrit au journal. Pour le voir, `VC_MENU=1`, au bayou seulement (ailleurs le menu s'ouvre au lancement).
+- Infiltration qui échoue en boucle : la ligne « repéré par » de `out/essais/<nom>.log` donne les positions ; puis `infiltration.py`.

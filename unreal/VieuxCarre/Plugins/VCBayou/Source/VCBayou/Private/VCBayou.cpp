@@ -702,6 +702,7 @@ void UVCBayouSousSysteme::PlacerBarque(const FVector& P, float Lacet)
 	BP = FVector2D(Q.X, Q.Y);
 	BLacet = -FMath::DegreesToRadians(Lacet);
 	BV = BW = 0.f;
+	TBord = 0.f;                  // le passager suit la barque : ne pas le croire débarqué
 }
 
 void UVCBayouSousSysteme::Embarquer()
@@ -709,6 +710,14 @@ void UVCBayouSousSysteme::Embarquer()
 	bABord = true;
 	BV = BW = 0.f;
 	PC->SetControlRotation(FRotator(-8.f, -FMath::RadiansToDegrees(BLacet), 0.f));
+}
+
+void UVCBayouSousSysteme::Lacher()
+{
+	if (!bABord) return;
+	bABord = false;
+	BV = 0.f;
+	if (UVCInteractionSousSysteme* I = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>()) I->QuitterSiege();
 }
 
 bool UVCBayouSousSysteme::Debarquer()
@@ -812,7 +821,8 @@ void UVCBayouSousSysteme::TickBarque(float Dt)
 	{
 		I->SetVectorParameterValue(TEXT("Barque"), FLinearColor(U.X, U.Y, -BLacet, FMath::Abs(BV) * 100.f));
 		const FVector P = Perso.IsValid() ? Perso->GetActorLocation() : FVector(-1e6);
-		I->SetVectorParameterValue(TEXT("Joueur"), FLinearColor(P.X, P.Y, Remous, 0));
+		RemueReste = FMath::Max(0.f, RemueReste - Dt);
+		I->SetVectorParameterValue(TEXT("Joueur"), RemueReste > 0.f ? FLinearColor(RemueP.X, RemueP.Y, RemueF, 0) : FLinearColor(P.X, P.Y, Remous, 0));
 		// la végétation s'écarte autour du corps, et derrière lui se relève avec un peu de retard
 		const FVector Q = bABord ? FVector(0, 0, -1e5) : P;
 		Trace = FVector::DistSquared(Trace, Q) > 1e6 ? Q : FMath::VInterpTo(Trace, Q, Dt, 2.6f);

@@ -222,6 +222,8 @@ namespace
 				if (G.Attention > Pire) { Pire = G.Attention; Cote = A->P - P; }
 				if (G.Attention >= 1.f)
 				{
+					UE_LOG(LogTemp, Display, TEXT("VCHistoire : repéré par %s ; joueur %s, %.0f cm/s ; garde %s cap %.0f ; point d'essai %d"),
+						*G.Id, *P.ToCompactString(), Vitesse, *A->P.ToCompactString(), A->Cap, EtapeEssai);
 					const FString T = VCCle::S(G.Def, TEXT("pris"));
 					if (!T.IsEmpty()) { J.Dire(G.Id, T, 3.5f, VCCle::S(G.Def, TEXT("pris_voix"))); }
 					J.Echouer(J.Accorder(VCCle::S(Cfg, TEXT("echec_texte"), TEXT("On vous raccompagne poliment à la porte."))));
@@ -305,17 +307,47 @@ namespace
 		}
 
 		// ------------------------------------------------ essai scripté
-		/** Aller de Ici à La est-il sûr, avec la position présente des gardes ? */
+		/** Aller de Ici à La est-il sûr ? Les rondes sont rejouées en avance pendant le trajet (et l'arrêt qui le suit). */
 		bool Sur(FVCJeu& J, const FVector& Ici, const FVector& La, float Marge)
 		{
+			const float Trajet = Dist2D(Ici, La) / 105.f;
 			for (const FGarde& G : Gardes)
 			{
 				const FVCActeur* A = J.Acteur(G.Id);
 				if (!A) { continue; }
-				for (int32 k = 0; k <= 6; ++k)
+				FVCActeur Essai_ = *A;
+				const float V = FMath::Max(1.f, VCCle::N(G.Def, TEXT("vitesse"), 80.f));
+				int32 I = G.I;
+				float Attente = G.Attente;
+				for (float T = 0.f; T <= Trajet + 1.f; T += 0.25f)
 				{
-					const FVector P = FMath::Lerp(Ici, La, k / 6.f);
-					if (Vue(J, G, *A, P, true) > 0.f || (FMath::Abs(P.Z - A->P.Z) < 220.f && Dist2D(A->P, P) < Marge && J.Voit(A->P + FVector(0, 0, 150), P + FVector(0, 0, 90)))) { return false; }
+					const FVector P = FMath::Lerp(Ici, La, Trajet > 0.f ? FMath::Min(1.f, T / Trajet) : 1.f);
+					if (Vue(J, G, Essai_, P, true) > 0.f
+						|| (FMath::Abs(P.Z - Essai_.P.Z) < 220.f && Dist2D(Essai_.P, P) < Marge && J.Voit(Essai_.P + FVector(0, 0, 150), P + FVector(0, 0, 90)))) { return false; }
+					if (G.Ronde.Num() < 2) { continue; }
+					if (Attente > 0.f) { Attente -= 0.25f; continue; }
+					// en marche vers le point visé : celui d'avant I quand la marche est déjà lancée
+					const int32 Vers = I % G.Ronde.Num();
+					const FVector D = G.Ronde[Vers] - Essai_.P;
+					const float L = D.Size2D();
+					if (L <= V * 0.25f + 1.f)
+					{
+						Essai_.P = G.Ronde[Vers];
+						I = (Vers + 1) % G.Ronde.Num();
+						for (const TSharedPtr<FJsonValue>& X : VCCle::A(G.Def, TEXT("pauses")))
+						{
+							const TSharedPtr<FJsonObject> Pa = X->AsObject();
+							if (int32(VCCle::N(Pa, TEXT("i"), -1.f)) != Vers) { continue; }
+							Attente = VCCle::N(Pa, TEXT("duree"), 3.f);
+							if (Pa->HasField(TEXT("cap"))) { Essai_.Cap = VCCle::N(Pa, TEXT("cap"), 0.f); }
+							break;
+						}
+					}
+					else
+					{
+						Essai_.P += D * (V * 0.25f / L);
+						Essai_.Cap = D.Rotation().Yaw;
+					}
 				}
 			}
 			return true;

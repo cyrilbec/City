@@ -41,6 +41,12 @@ struct FVCPartie
 	TArray<FString> Fins;
 	FVector Joueur = FVector::ZeroVector;
 	float Cap = 0.f;
+	// dernier acte commencé : de quoi le reprendre
+	int32 Acte = 0;
+	FString ActeEtape;
+	FVector ActeJoueur = FVector::ZeroVector;
+	float ActeCap = 0.f;
+	TArray<FString> ActeSouvenirs;
 };
 
 /** Ce que montre l'écran (lu par VCEcran.cpp). */
@@ -68,6 +74,10 @@ public:
 	/** Action principale sur une histoire du carnet (commencer, reprendre, rejouer). */
 	void Choisir(int32 i);
 	void Abandonner(int32 i);
+	/** Carnet : reprendre au début du dernier acte, avec les choix qu'on avait à ce moment-là. */
+	void ReprendreActe(int32 i);
+	/** « Acte 2 sur 5 — titre », ou vide. */
+	FString ActeDe(const FVCHistoire& H) const;
 	const TArray<FVCHistoire>& Histoires() const { return Liste; }
 	/** « à faire », « en cours », « terminée ». */
 	FString EtatDe(const FVCHistoire& H) const;
@@ -165,7 +175,7 @@ private:
 	void Synchroniser(const TSharedPtr<FJsonObject>& P, bool bForcer);
 	FVCActeur* Poser(const FString& Id, const TSharedPtr<FJsonObject>& Place, bool bForcer);
 	TSharedPtr<FJsonObject> DefActeur(const FString& Id) const;
-	bool Condition(const TSharedPtr<FJsonObject>& C) const;
+	virtual bool Condition(const TSharedPtr<FJsonObject>& C) const override;
 	void Decouverte();
 	void TickDialogue(float Dt);
 	void TickActions(float Dt);
@@ -218,6 +228,18 @@ private:
 
 	// essai scripté
 	FString Dossier, EssaiId, JournalTexte;
+	int32 EssaiReprises = 0;
+	float EssaiTEtape = 0.f;
+	float EssaiRecule = 0.f;
+	int32 EssaiCoinces = 0;
+	float MenuDans = -1.f;
+	float ActeT = -1.f;                         // carton d'acte à l'écran : l'étape attend
+	float TLimite = 0.f;                        // étape à temps limité
+	bool bFigeActe = false, bActePhoto = false, bSilence = false, bEssaiRepris = false;
+	bool bMort = false;                         // fin avec « menu » : noir et personnage caché jusqu'au menu
+	FVector MortRetour = FVector::ZeroVector;
+	float MortCap = 0.f;
+	TSharedPtr<class FVCEffets> Effets;
 	TArray<int32> EssaiChoix;
 	int32 IChoix = 0, EssaiPhase = 0, EssaiNb = 0;
 	bool bEssaiRate = false;

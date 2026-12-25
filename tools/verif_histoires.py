@@ -13,27 +13,27 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 PROJET = RACINE / "unreal" / "VieuxCarre"
 DOSSIER = PROJET / "Data" / "histoires"
-SOURCES = PROJET / "Plugins" / "VCHistoires" / "Source" / "VCHistoires" / "Private" / "Objectifs"
+SOURCES = PROJET / "Plugins"            # un type d'objectif peut venir de n'importe quel greffon (VCHistoires, VCCourse...)
 
 EMOTIONS = {"neutre", "amuse", "chaleureux", "bougon", "mefiant", "trouble", "emu", "agace", "triste", "presse"}
 GESTES = {"hoche_la_tete", "secoue_la_tete", "detourne_le_regard", "croise_les_bras", "montre_du_doigt",
           "soupire", "sourit", "rit", "signe_de_croix", "hausse_les_epaules", "se_retourne"}
 HISTOIRE = {"titre", "ordre", "resume", "niveau", "duree", "genres", "debut", "depart", "decouverte", "compagnon",
-            "masquer_rencontres", "noms", "acteurs", "voix_off", "etapes", "dialogues"}
+            "masquer_rencontres", "noms", "acteurs", "voix_off", "etapes", "dialogues", "actes"}
 COMMUNES = {"type", "niveau", "objectif", "moment", "meteo", "presents", "base", "entree", "retenir", "suite",
-            "echec", "echec_texte", "reprise"}
-PRESENT = {"a", "vers", "cap", "anim", "regarde", "descente", "penche", "main", "os", "decale", "rot", "cache", "garder", "bord"}
+            "echec", "echec_texte", "reprise", "limite", "limite_nom"}
+PRESENT = {"a", "vers", "cap", "anim", "regarde", "descente", "penche", "main", "os", "decale", "rot", "cache", "garder", "bord", "flot", "si", "sauf", "images"}
 ACTION = {"t", "qui", "dit", "duree", "voix", "jeu", "jeu_tts", "emotion", "geste", "place", "cap", "va", "vitesse", "anim",
           "regarde", "tourne", "montre", "descente", "penche", "main", "os", "joueur", "son", "a", "volume",
-          "portee", "retenir", "porter", "notifier", "bord"}
-PLAN = {"duree", "de", "vers", "regarde", "regarde_fin", "champ", "champ_fin", "flou", "fondu", "actions", "hauteur", "lumiere"}
+          "portee", "retenir", "porter", "notifier", "bord", "flot", "eau", "chute", "si", "sauf", "images"}
+PLAN = {"duree", "de", "vers", "regarde", "regarde_fin", "champ", "champ_fin", "flou", "fondu", "actions", "hauteur", "lumiere", "noir", "si", "sauf", "images", "sobre"}
 NIVEAUX = {"ville", "bayou", "garden"}
 SPECIAUX = {"joueur", "narrateur", "camille", "compagnon", ""}
 
 
 def objectifs():
     types = {}
-    for f in SOURCES.glob("*.cpp"):
+    for f in SOURCES.glob("*/Source/**/*.cpp"):
         t = f.read_text(encoding="utf-8")
         for m in re.finditer(r'VC_OBJECTIF\("(\w+)",\s*\w+,\s*"([^"]*)",\s*"([^"]*)"\)', t):
             types[m[1]] = (set(m[2].split()), set(m[3].split()))
@@ -52,6 +52,7 @@ class Verif:
     def __init__(self, dossier, types):
         self.d, self.id, self.types = dossier, dossier.name, types
         self.erreurs, self.avis = [], []
+        self.conditions = set()
         self.clips = {p.stem.split("_", 2)[2] for p in (PROJET / "Content/Passants/Animations/M").glob("A_M_*.uasset")}
 
     def err(self, t): self.erreurs.append(t)
@@ -112,6 +113,7 @@ class Verif:
 
     def action(self, ou, a, la, cine=False):
         self.cles(ou, a, ACTION)
+        self.conditions.update(a.get("si", []) + a.get("sauf", []))
         if "dit" in a:
             self.texte(ou, a["dit"])
             q = a.get("qui", "narrateur")
@@ -133,9 +135,20 @@ class Verif:
                 self.point(f"{ou} {k}", a[k], la)
         for p in a.get("va", []):
             self.point(f"{ou} va", p, la)
+        for k, permises, points in (("eau", {"a", "force", "duree", "rayon"}, ("a",)), ("chute", {"de", "vers", "cap", "bascule", "duree"}, ("de", "vers"))):
+            if k in a:
+                self.cles(f"{ou} {k}", a[k], permises)
+                for c in points:
+                    if c in a[k]:
+                        self.point(f"{ou} {k}.{c}", a[k][c], la)
+                    else:
+                        self.err(f"{ou} : « {k} » sans « {c} »")
         if "anim" in a and q in self.acteurs:
             self.anim(ou, q, a["anim"])
-        if "son" in a and not actif(a["son"]):
+        if str(a.get("son", "")).endswith(".wav"):
+            if not (self.d / "sons" / a["son"]).exists() and not (PROJET / "Content" / "Sons" / a["son"]).exists():
+                self.err(f"{ou} : son absent sons/{a['son']}")
+        elif "son" in a and not actif(a["son"]):
             self.err(f"{ou} : son absent {a['son']}")
 
     def anim(self, ou, qui, clip):
@@ -202,6 +215,15 @@ class Verif:
             if rencontres and r not in rencontres:
                 self.av(f"masquer_rencontres : « {r} » introuvable dans rencontres.json")
 
+        for k, x in enumerate(h.get("actes", [])):
+            self.cles(f"acte {k + 1}", x, {"debut", "titre", "sous_titre", "n"})
+            if x.get("debut") not in self.etapes:
+                self.err(f"acte {k + 1} : « debut » inconnu « {x.get('debut')} »")
+            if not x.get("titre"):
+                self.err(f"acte {k + 1} : « titre » manquant")
+            elif self.etapes.get(x.get("debut"), {}).get("titre"):
+                self.av(f"acte {k + 1} : le cinéma de début d'acte a aussi un « titre » (le carton de l'acte suffit)")
+
         retenus = set()
         for nom, e in self.etapes.items():
             ou = f"étape {nom}"
@@ -266,6 +288,14 @@ class Verif:
                 duree = 0
                 for i, p in enumerate(e.get("plans", [])):
                     self.cles(f"{ou} plan {i + 1}", p, PLAN)
+                    self.conditions.update(p.get("si", []) + p.get("sauf", []))
+                    if "sobre" in p:
+                        self.cles(f"{ou} plan {i + 1} sobre", p["sobre"], PLAN - {"sobre", "si", "sauf", "images"})
+                        for c in ("de", "vers", "regarde", "regarde_fin"):
+                            if c in p["sobre"]:
+                                self.point(f"{ou} plan {i + 1} sobre {c}", p["sobre"][c], la)
+                        for a in p["sobre"].get("actions", []):
+                            self.action(f"{ou} plan {i + 1} sobre", a, la, True)
                     for c in ("de", "regarde"):
                         if c not in p:
                             self.err(f"{ou} plan {i + 1} : « {c} » manquant")
@@ -283,7 +313,7 @@ class Verif:
                     self.av(f"{ou} : scène de {duree} s (20 à 60 s recommandées)")
             if t in ("examiner", "chercher"):
                 for o in e.get("objets", []):
-                    self.cles(f"{ou} objet", o, {"a", "invite", "image", "titre", "texte", "retenir", "distance"})
+                    self.cles(f"{ou} objet", o, {"a", "invite", "image", "titre", "texte", "retenir", "distance", "si", "sauf", "images"})
                     self.point(f"{ou} objet", o.get("a"), la)
                     for c in ("titre", "texte", "invite"):
                         self.texte(f"{ou} objet", o.get(c, ""))
@@ -313,7 +343,9 @@ class Verif:
                     continue
                 atteints.add(n)
                 x = noeuds[n]
-                for v in [x.get("vers"), *[c.get("vers") for c in x.get("choix", [])]]:
+                if "temps" in x and (not x.get("choix") or not x.get("sinon")):
+                    self.err(f"{ou}.{n} : « temps » demande des « choix » et un « sinon »")
+                for v in [x.get("vers"), x.get("sinon"), *[c.get("vers") for c in x.get("choix", [])]]:
                     if v:
                         if v not in noeuds:
                             self.err(f"{ou}.{n} : « vers » inconnu « {v} »")
@@ -342,6 +374,7 @@ class Verif:
                         self.av(f"{ou}.{n} : émotion « {l['emotion']} » sans effet (connues : {', '.join(sorted(EMOTIONS))})")
                     if l.get("geste") and l["geste"] not in GESTES:
                         self.av(f"{ou}.{n} : geste inconnu « {l['geste']} »")
+                    self.conditions.update(l.get("si", []) + l.get("sauf", []))
                     self.repliques += 1
                     if not l.get("jeu"):
                         self.sans_jeu += 1
@@ -378,9 +411,18 @@ class Verif:
             self.err(f"étape {n} : inaccessible")
         if not any(self.etapes[n].get("type") == "fin" for n in atteintes):
             self.err("aucune étape « fin » atteignable")
-        for c in conditions:
+        for c in conditions | self.conditions:
             if c.startswith(self.id + ".") and c not in retenus:
                 self.err(f"souvenir « {c} » testé mais jamais retenu")
+            if c.startswith("fini."):
+                # « fini.<histoire> », « fini.<histoire>.fin.<fin> » ou « fini.<histoire>.<souvenir> »
+                autre = c.split(".")[1]
+                f = DOSSIER / autre / "histoire.json"
+                reste = c[len("fini."):]
+                if not f.exists():
+                    self.av(f"« {c} » : pas d'histoire « {autre} »")
+                elif reste != autre and ".fin." not in reste and f'"{reste}"' not in f.read_text(encoding="utf-8"):
+                    self.av(f"« {c} » : « {reste} » n'est retenu nulle part dans « {autre} »")
 
         for q in self.parlants:
             d = self.acteurs.get(q, {})
