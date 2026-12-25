@@ -179,3 +179,16 @@ Au 22/12, préréglage Qualité en 3440x1440 : rue Bourbon 8 -> 40 images/s, pla
 
 Fait : bayou (troncs, plantes et bêtes dégagés des constructions, `tools/bayou_degage.py` ; contrôle `tools/verif_collisions_bayou.py`, 52 défauts -> 0 ; troncs, bois mort et meubles solides) ; ville (figurants debout l'un dans l'autre 213 -> 0 ; voitures de cour et palmiers des gradins posés au sol ; poubelles hors des poteaux ; marcheurs et figurants descendus sur la chaussée près de Camille) ; Garden (vantail à 89 degrés et solide une fois ouvert).
 Reste (voir M44) : objets tenus et membres pendant les animations non contrôlés ; loin de Camille (plus de 30 m), les passants restent à la hauteur du trottoir sur la chaussée.
+
+## Outils pour créer des histoires à moindre coût (demandé le 25/12/2026)
+
+À faire **dès que la mécanique des histoires est rendue** (accord donné). La qualité des histoires et des graphismes passe avant l'économie de tokens : les scripts font le répétitif, le modèle fort écrit et juge les images.
+
+1. Fabrique : une commande (contrôle, voix, essai de toutes les fins, captures, planche, rapport court), lancée la nuit, sans agent qui attend.
+2. Catalogue des lieux : positions et cadrages vérifiés une fois.
+3. Tri des captures : images noires, personnage hors champ, objet manquant.
+4. Bibliothèque de scènes (dîner, filature, infiltration, mort).
+5. Fiche de règles et de personnages (ton, limites, voix).
+6. Documentation : `docs/OUTILS_HISTOIRES.md`, et une ligne dans `CLAUDE.md` pour que chaque session s'en serve.
+
+Point de départ : `tools/histoires_essais/` (copie des scripts d'essai de l'agent de la mécanique, chemins temporaires encore en dur).
