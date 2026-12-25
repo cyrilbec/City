@@ -9,6 +9,7 @@ But final : s'y promener dans **Unreal**, avec le rendu le plus réaliste possib
 
 Chantiers en cours et répartition entre agents : `docs/TODO.md` (le tenir à jour, s'en servir pour avancer).
 Le jeu avance par petites histoires indépendantes (`docs/HISTOIRES.md`) et vers un quartier qui se renouvelle (`docs/QUARTIER_VIVANT.md`). « Ceux qui restent » n'est plus la voie suivie (`docs/archives/`) ; ses dialogues de rue servent encore (`tools/ecrit_recit.py`).
+- **Scénario du jeu** (proposition du 26/12, rien de codé) : `docs/SCENARIO.md`, « Long Live Royal » ; ses points à trancher sont en section 8.
 - **Petites histoires** (préparer ou implémenter) : lire d'abord `docs/OUTILS_HISTOIRES.md`. Se servir de ses outils ; **s'il en manque un, l'écrire dans `tools/histoires/` et l'y documenter** pour les agents suivants.
 
 À lire selon la tâche : `LISEZMOI.md` (usage, clés de la fiche), `docs/REALISME.md` (ajouter des détails), `docs/UNREAL.md` (export vers Unreal : `blender/export_unreal.py`, projet `unreal/VieuxCarre`, `unreal/scripts/importer.py` et ses étapes ; matériaux, lumière jour/nuit, foule, oiseaux, intérieur de la cathédrale).
