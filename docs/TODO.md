@@ -54,6 +54,19 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4, **avant la conversion 1920 de la ville** (ordre choisi le 26/12 : « La carte d'abord ») |
 | Points d’intérêt | Environ 15 hauts lieux, 60 lieux et 400 découvertes, sans histoire (« Points d’intérêt » dans `docs/CARTE.md`) | à terme (lots C3 à C5) |
 
+## 3 ter. Armes et chasse (demandé le 26/12, après le socle et la réunion des zones)
+
+« Je prévois que le personnage principal puisse avoir des armes pour chasser ou tuer tout ce qui marche ou rampe. »
+
+| Lot | Contenu |
+|---|---|
+| A1 Porter et viser | Roue d’équipement, couteau, carabine à levier, fusil à deux coups, revolver (années 1920), visée, recul, sons, munitions |
+| A2 Chasse | Pistes et empreintes, vent et bruit, fuite ou attaque des animaux (ours, alligator, serpent…), blessure, dépouille, vente au comptoir |
+| A3 Les gens | On peut blesser et tuer les adultes ; témoins qui fuient et préviennent, police de 1926, recherche, conséquences. **Les enfants ne sont jamais des cibles.** |
+| A4 Monde | Armurerie, comptoirs de fourrures, cabanes et affûts dans les points d’intérêt |
+
+Les modèles 3D d’armes ne sont pas dessinés par Claude : modèles de jeu tout faits, pris avec l’accord de l’utilisateur.
+
 ## 4. Monde ouvert, sans histoire (décidé le 26/12)
 
 « Long Live Royal » est abandonné. Zones et éléments graphiques gardés.
