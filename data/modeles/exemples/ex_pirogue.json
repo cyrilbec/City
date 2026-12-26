@@ -1,0 +1,12 @@
+{
+ "id": "ex_pirogue",
+ "famille": "barque",
+ "description": "Pirogue de bayou en cyprès",
+ "graine": 10,
+ "parametres": {
+  "style": "pirogue",
+  "longueur": 4.6,
+  "largeur": 0.95,
+  "rames": true
+ }
+}

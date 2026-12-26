@@ -1,0 +1,36 @@
+partdown 3
+part "Plancher" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(120 mm) {
+    c0 = rect(145 mm, 2099.51 mm, center: [-825 mm, 2.49 mm])
+    c1 = rect(145 mm, 2095.93 mm, center: [-675 mm, -2.45 mm])
+    c2 = rect(145 mm, 2092.1 mm, center: [-525 mm, 2.68 mm])
+    c3 = rect(145 mm, 2099.1 mm, center: [-375 mm, -0.46 mm])
+    c4 = rect(145 mm, 2098.92 mm, center: [-225 mm, -1.12 mm])
+    c5 = rect(145 mm, 2095.03 mm, center: [-75 mm, -2.02 mm])
+    c6 = rect(145 mm, 2094.43 mm, center: [75 mm, -2.69 mm])
+    c7 = rect(145 mm, 2098.63 mm, center: [225 mm, 1.89 mm])
+    c8 = rect(145 mm, 2096.8 mm, center: [375 mm, -0.49 mm])
+    c9 = rect(145 mm, 2095.23 mm, center: [525 mm, -0.14 mm])
+    c10 = rect(145 mm, 2096.92 mm, center: [675 mm, -2.82 mm])
+    c11 = rect(145 mm, 2094.19 mm, center: [825 mm, 2.8 mm])
+  }
+  f1 = extrude(s2, 30 mm)
+  sketch s4 on xy(0) {
+    c0 = rect(1800 mm, 80 mm, center: [0, -990 mm])
+  }
+  f3 = extrude(s4, 119.5 mm)
+  sketch s6 on xy(0) {
+    c0 = rect(1800 mm, 80 mm, center: [0, 0])
+  }
+  f5 = extrude(s6, 119.5 mm)
+  sketch s8 on xy(0) {
+    c0 = rect(1800 mm, 80 mm, center: [0, 990 mm])
+  }
+  f7 = extrude(s8, 119.5 mm)
+  sketch s10 on xy(-30 mm) {
+    c0 = rect(1800 mm, 22 mm, center: [0, -1067 mm])
+  }
+  f9 = extrude(s10, 148 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

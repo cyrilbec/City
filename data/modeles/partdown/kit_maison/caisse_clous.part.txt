@@ -1,0 +1,35 @@
+partdown 3
+part "Clous" {
+  material "Iron" (density: 7800 kg/m3)
+  sketch s2 on xz(247 mm) {
+    c0 = circle(d: 9 mm, center: [-326.93 mm, 42.43 mm])
+    c1 = circle(d: 9 mm, center: [-321.48 mm, 115.28 mm])
+    c2 = circle(d: 9 mm, center: [-325.29 mm, 182.07 mm])
+    c3 = circle(d: 9 mm, center: [-320.66 mm, 256.9 mm])
+    c4 = circle(d: 9 mm, center: [-324.97 mm, 332.21 mm])
+    c5 = circle(d: 9 mm, center: [-324.03 mm, 403.33 mm])
+    c6 = circle(d: 9 mm, center: [319.18 mm, 36.68 mm])
+    c7 = circle(d: 9 mm, center: [327.01 mm, 108.3 mm])
+    c8 = circle(d: 9 mm, center: [320.6 mm, 188.65 mm])
+    c9 = circle(d: 9 mm, center: [324.32 mm, 250.8 mm])
+    c10 = circle(d: 9 mm, center: [323.51 mm, 331.97 mm])
+    c11 = circle(d: 9 mm, center: [319.65 mm, 401.82 mm])
+  }
+  f1 = extrude(s2, 2.5 mm)
+  sketch s4 on xz(-249.5 mm) {
+    c0 = circle(d: 9 mm, center: [-326.93 mm, 42.43 mm])
+    c1 = circle(d: 9 mm, center: [-321.48 mm, 115.28 mm])
+    c2 = circle(d: 9 mm, center: [-325.29 mm, 182.07 mm])
+    c3 = circle(d: 9 mm, center: [-320.66 mm, 256.9 mm])
+    c4 = circle(d: 9 mm, center: [-324.97 mm, 332.21 mm])
+    c5 = circle(d: 9 mm, center: [-324.03 mm, 403.33 mm])
+    c6 = circle(d: 9 mm, center: [319.18 mm, 36.68 mm])
+    c7 = circle(d: 9 mm, center: [327.01 mm, 108.3 mm])
+    c8 = circle(d: 9 mm, center: [320.6 mm, 188.65 mm])
+    c9 = circle(d: 9 mm, center: [324.32 mm, 250.8 mm])
+    c10 = circle(d: 9 mm, center: [323.51 mm, 331.97 mm])
+    c11 = circle(d: 9 mm, center: [319.65 mm, 401.82 mm])
+  }
+  f3 = extrude(s4, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

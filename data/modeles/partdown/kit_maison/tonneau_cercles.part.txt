@@ -1,0 +1,21 @@
+partdown 3
+part "Cercles de fer" {
+  material "Iron" (density: 7800 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[268.65 mm, 22 mm], [279.32 mm, 64 mm], [283.72 mm, 64 mm], [273.05 mm, 22 mm]])
+  }
+  f2 = revolve(s1, axis: y)
+  sketch s3 on xz {
+    c0 = polygon([[304.58 mm, 190 mm], [310.74 mm, 232 mm], [315.14 mm, 232 mm], [308.98 mm, 190 mm]])
+  }
+  f4 = revolve(s3, axis: y)
+  sketch s5 on xz {
+    c0 = polygon([[310.48 mm, 650 mm], [304.26 mm, 692 mm], [308.66 mm, 692 mm], [314.88 mm, 650 mm]])
+  }
+  f6 = revolve(s5, axis: y)
+  sketch s7 on xz {
+    c0 = polygon([[278.84 mm, 818 mm], [268.11 mm, 860 mm], [272.51 mm, 860 mm], [283.24 mm, 818 mm]])
+  }
+  f8 = revolve(s7, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+{
+ "id": "ex_tonneau",
+ "famille": "tonneau",
+ "description": "Tonneau de chêne à cercles de fer",
+ "graine": 6,
+ "parametres": {
+  "hauteur": 0.95,
+  "diametre": 0.65
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "ex_maison",
+ "famille": "maison",
+ "description": "Maison créole à galerie, murs blanchis, volets verts, toit de bardeaux",
+ "graine": 3,
+ "parametres": {
+  "travees_facade": 5,
+  "travees_profondeur": 3,
+  "surelevation": 0.75,
+  "murs": "bois_blanchi",
+  "volets": "peint_vert",
+  "portes": "peint_vert",
+  "toit": "bardeau",
+  "piliers": "brique",
+  "cheminee": "droite"
+ }
+}

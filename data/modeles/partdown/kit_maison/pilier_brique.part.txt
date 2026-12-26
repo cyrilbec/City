@@ -1,0 +1,25 @@
+partdown 3
+part "Pilier de brique" {
+  material "Brick" (density: 1900 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(100 mm, 215 mm, center: [-120 mm, -62.5 mm])
+    c1 = rect(100 mm, 115 mm, center: [-120 mm, 112.5 mm])
+    c2 = rect(100 mm, 215 mm, center: [120 mm, -62.5 mm])
+    c3 = rect(100 mm, 115 mm, center: [120 mm, 112.5 mm])
+    c4 = rect(120 mm, 100 mm, center: [0, -120 mm])
+    c5 = rect(120 mm, 100 mm, center: [0, 120 mm])
+  }
+  f1 = extrude(s2, 60 mm)
+  f3 = repeat(f1, count: 5, by: [0, 0, 140 mm])
+  sketch s5 on xy(70 mm) {
+    c0 = rect(107.5 mm, 100 mm, center: [-116.25 mm, -120 mm])
+    c1 = rect(215 mm, 100 mm, center: [55 mm, -120 mm])
+    c2 = rect(107.5 mm, 100 mm, center: [-116.25 mm, 120 mm])
+    c3 = rect(215 mm, 100 mm, center: [55 mm, 120 mm])
+    c4 = rect(100 mm, 107.5 mm, center: [-120 mm, -6.25 mm])
+    c5 = rect(100 mm, 107.5 mm, center: [120 mm, -6.25 mm])
+  }
+  f4 = extrude(s5, 60 mm)
+  f6 = repeat(f4, count: 4, by: [0, 0, 140 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,55 @@
+{
+ "note": "File de tâches des modèles : une fiche par tâche dans data/modeles/fiches/. Voir docs/MODELES_CONSIGNE_HAIKU.md.",
+ "taches": [
+  {
+   "id": "essai01_maison_pecheur",
+   "famille": "maison",
+   "description": "Petite maison de pêcheur au bord du bayou : 4 travées de façade, 2 de profondeur, très surélevée (1,4 m), murs de cyprès brut, volets bleus fermés, toit de tôle, une seule porte, sans garde-corps, cheminée à gauche."
+  },
+  {
+   "id": "essai02_remise_rouge",
+   "famille": "grange",
+   "description": "Remise à outils de 4 m de façade sur 5 m de profondeur, planches peintes en rouge, toit de bardeaux très pentu, portes grandes ouvertes, pas de fenêtres."
+  },
+  {
+   "id": "essai03_cloture_blanche",
+   "famille": "cloture",
+   "description": "Tronçon de 3 m de clôture de jardin à pieux peints en blanc, haute d'un mètre."
+  },
+  {
+   "id": "essai04_cageot",
+   "famille": "caisse",
+   "description": "Cageot à légumes : 50 cm sur 35 cm, 22 cm de haut, planches à jour, sans couvercle, pin clair."
+  },
+  {
+   "id": "essai05_baril_melasse",
+   "famille": "tonneau",
+   "description": "Petit baril de mélasse de 55 cm de haut et 40 cm de large, trois cercles de fer, peint en vert."
+  },
+  {
+   "id": "essai06_banc",
+   "famille": "meuble",
+   "description": "Banc de galerie en cyprès : 1,5 m de long, 35 cm de profondeur, 45 cm de haut."
+  },
+  {
+   "id": "essai07_forgeron",
+   "famille": "enseigne",
+   "description": "Enseigne du forgeron « J. THIBODEAUX » (seconde ligne « BLACKSMITH »), en drapeau sur une potence, fond sombre, lettres crème."
+  },
+  {
+   "id": "essai08_puits_pierre",
+   "famille": "puits",
+   "description": "Vieux puits de ferme en pierres, large de 1,5 m, sans toit, avec son treuil et son seau."
+  },
+  {
+   "id": "essai09_esquif",
+   "famille": "barque",
+   "description": "Esquif à arrière plat de 3,5 m de long et 1,3 m de large, peint en bleu, un seul banc, avec ses rames."
+  },
+  {
+   "id": "essai10_berline",
+   "famille": "vehicule",
+   "description": "Berline noire des années 1920 d'un notaire (voiture civile inventée, à quatre portes)."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ex_table",
+ "famille": "meuble",
+ "description": "Table de cuisine en chêne à pieds tournés",
+ "graine": 7,
+ "parametres": {
+  "genre": "table",
+  "largeur": 1.4,
+  "profondeur": 0.85,
+  "hauteur": 0.76,
+  "tourne": true
+ }
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Faîtage" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on yz(-900 mm) {
+    c0 = polygon([[-4 mm, 40 mm], [-170 mm, -99.29 mm], [-170 mm, -77.29 mm], [-4 mm, 62 mm]])
+  }
+  f1 = extrude(s2, 1800 mm)
+  sketch s4 on yz(-900 mm) {
+    c0 = polygon([[4 mm, 40 mm], [170 mm, -99.29 mm], [170 mm, -77.29 mm], [4 mm, 62 mm]])
+  }
+  f3 = extrude(s4, 1800 mm)
+  sketch s6 on xy(52 mm) {
+    c0 = rect(1800 mm, 56 mm, center: [0, 0])
+  }
+  f5 = extrude(s6, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

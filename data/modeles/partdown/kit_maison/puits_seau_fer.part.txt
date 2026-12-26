@@ -1,0 +1,14 @@
+partdown 3
+part "Cercles et anse du seau" {
+  material "Iron" (density: 7800 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[119 mm, 30 mm], [121.57 mm, 52 mm], [124.57 mm, 52 mm], [122 mm, 30 mm]])
+  }
+  f2 = revolve(s1, axis: y)
+  sketch s3 on xz {
+    c0 = polygon([[144.67 mm, 250 mm], [147.23 mm, 272 mm], [150.23 mm, 272 mm], [147.67 mm, 250 mm]])
+  }
+  f4 = revolve(s3, axis: y)
+  anse = tube(along: spline([[-150 mm, 0, 275 mm], [-105 mm, 0, 400 mm], [0, 0, 445 mm], [105 mm, 0, 400 mm], [150 mm, 0, 275 mm]]), d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

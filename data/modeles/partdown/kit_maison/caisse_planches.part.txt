@@ -1,0 +1,109 @@
+partdown 3
+part "Caisse de planches" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(3 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, -221.5 mm])
+  }
+  f1 = extrude(s2, 138.67 mm)
+  sketch s4 on xy(3 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, 221.5 mm])
+  }
+  f3 = extrude(s4, 138.67 mm)
+  sketch s6 on xy(3 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [-341.5 mm, 0])
+  }
+  f5 = extrude(s6, 138.67 mm)
+  sketch s8 on xy(3 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [341.5 mm, 0])
+  }
+  f7 = extrude(s8, 138.67 mm)
+  sketch s10 on xy(147.67 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, -221.5 mm])
+  }
+  f9 = extrude(s10, 138.67 mm)
+  sketch s12 on xy(147.67 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, 221.5 mm])
+  }
+  f11 = extrude(s12, 138.67 mm)
+  sketch s14 on xy(147.67 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [-341.5 mm, 0])
+  }
+  f13 = extrude(s14, 138.67 mm)
+  sketch s16 on xy(147.67 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [341.5 mm, 0])
+  }
+  f15 = extrude(s16, 138.67 mm)
+  sketch s18 on xy(292.33 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, -221.5 mm])
+  }
+  f17 = extrude(s18, 138.67 mm)
+  sketch s20 on xy(292.33 mm) {
+    c0 = rect(700 mm, 17 mm, center: [0, 221.5 mm])
+  }
+  f19 = extrude(s20, 138.67 mm)
+  sketch s22 on xy(292.33 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [-341.5 mm, 0])
+  }
+  f21 = extrude(s22, 138.67 mm)
+  sketch s24 on xy(292.33 mm) {
+    c0 = rect(17 mm, 424.8 mm, center: [341.5 mm, 0])
+  }
+  f23 = extrude(s24, 138.67 mm)
+  sketch s26 on xy(437.5 mm) {
+    c0 = rect(712 mm, 110 mm, center: [0, -172.5 mm])
+  }
+  f25 = extrude(s26, 18.5 mm)
+  sketch s28 on xy(3 mm) {
+    c0 = rect(664.8 mm, 108.5 mm, center: [0, -172.75 mm])
+  }
+  f27 = extrude(s28, 17 mm)
+  sketch s30 on xy(437.5 mm) {
+    c0 = rect(712 mm, 110 mm, center: [0, -57.5 mm])
+  }
+  f29 = extrude(s30, 18.5 mm)
+  sketch s32 on xy(3 mm) {
+    c0 = rect(664.8 mm, 108.5 mm, center: [0, -57.75 mm])
+  }
+  f31 = extrude(s32, 17 mm)
+  sketch s34 on xy(437.5 mm) {
+    c0 = rect(712 mm, 110 mm, center: [0, 57.5 mm])
+  }
+  f33 = extrude(s34, 18.5 mm)
+  sketch s36 on xy(3 mm) {
+    c0 = rect(664.8 mm, 108.5 mm, center: [0, 57.25 mm])
+  }
+  f35 = extrude(s36, 17 mm)
+  sketch s38 on xy(437.5 mm) {
+    c0 = rect(712 mm, 110 mm, center: [0, 172.5 mm])
+  }
+  f37 = extrude(s38, 18.5 mm)
+  sketch s40 on xy(3 mm) {
+    c0 = rect(664.8 mm, 108.5 mm, center: [0, 172.25 mm])
+  }
+  f39 = extrude(s40, 17 mm)
+  sketch s42 on xy(0) {
+    c0 = rect(57 mm, 16.4 mm, center: [-323.5 mm, -238.8 mm])
+  }
+  f41 = extrude(s42, 437 mm)
+  sketch s44 on xy(0) {
+    c0 = rect(57 mm, 16.4 mm, center: [-323.5 mm, 238.8 mm])
+  }
+  f43 = extrude(s44, 437 mm)
+  sketch s46 on xy(0) {
+    c0 = rect(57 mm, 16.4 mm, center: [323.5 mm, -238.8 mm])
+  }
+  f45 = extrude(s46, 437 mm)
+  sketch s48 on xy(0) {
+    c0 = rect(57 mm, 16.4 mm, center: [323.5 mm, 238.8 mm])
+  }
+  f47 = extrude(s48, 437 mm)
+  sketch s50 on xy(456.6 mm) {
+    c0 = rect(64 mm, 472 mm, center: [-324 mm, 0])
+  }
+  f49 = extrude(s50, 13.4 mm)
+  sketch s52 on xy(456.6 mm) {
+    c0 = rect(64 mm, 472 mm, center: [324 mm, 0])
+  }
+  f51 = extrude(s52, 13.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

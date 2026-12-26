@@ -1,0 +1,23 @@
+partdown 3
+part "Toit du puits, voliges" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(-22 mm) {
+    c0 = rect(1919 mm, 207.33 mm, center: [0, 106.67 mm])
+    c1 = rect(1919 mm, 207.33 mm, center: [0, 320 mm])
+    c2 = rect(1919 mm, 207.33 mm, center: [0, 533.33 mm])
+  }
+  f1 = extrude(s2, 21.5 mm)
+  sketch s4 on xy(-125 mm) {
+    c0 = rect(64 mm, 630 mm, center: [-600 mm, 320 mm])
+  }
+  f3 = extrude(s4, 102.5 mm)
+  sketch s6 on xy(-125 mm) {
+    c0 = rect(64 mm, 630 mm, center: [0, 320 mm])
+  }
+  f5 = extrude(s6, 102.5 mm)
+  sketch s8 on xy(-125 mm) {
+    c0 = rect(64 mm, 630 mm, center: [600 mm, 320 mm])
+  }
+  f7 = extrude(s8, 102.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Toit galerie, bardeaux de cyprès" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on yz(-124.5 mm) {
+    c0 = polygon([[-10 mm, 8 mm], [195 mm, 0], [195 mm, 4 mm], [-10 mm, 20 mm]])
+  }
+  f1 = extrude(s2, 249 mm)
+  rangs = repeat(f1, count: 15, by: [0, 160 mm, 0])
+  arase = cut(below: xz(-2380.41 mm))
+  sketch s4 on xy {
+    c0 = rect(4.7 mm, 160 mm, center: [3.65 mm, 70 mm])
+    c1 = rect(4.65 mm, 160 mm, center: [-18.18 mm, 230 mm])
+    c2 = rect(6.63 mm, 160 mm, center: [11.29 mm, 390 mm])
+    c3 = rect(5.99 mm, 160 mm, center: [50.73 mm, 550 mm])
+    c4 = rect(5.8 mm, 160 mm, center: [63 mm, 710 mm])
+    c5 = rect(6.52 mm, 160 mm, center: [8.48 mm, 870 mm])
+    c6 = rect(6.21 mm, 160 mm, center: [60.84 mm, 1030 mm])
+    c7 = rect(3.65 mm, 160 mm, center: [58.78 mm, 1190 mm])
+    c8 = rect(4.76 mm, 160 mm, center: [-16.91 mm, 1350 mm])
+    c9 = rect(5.96 mm, 160 mm, center: [-22.33 mm, 1510 mm])
+    c10 = rect(3.6 mm, 160 mm, center: [7.28 mm, 1670 mm])
+    c11 = rect(4.63 mm, 160 mm, center: [31.71 mm, 1830 mm])
+    c12 = rect(3.36 mm, 160 mm, center: [62.36 mm, 1990 mm])
+    c13 = rect(5.75 mm, 160 mm, center: [53.19 mm, 2150 mm])
+    c14 = rect(4.72 mm, 160 mm, center: [-43.69 mm, 2310 mm])
+  }
+  f3 = cut(s4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

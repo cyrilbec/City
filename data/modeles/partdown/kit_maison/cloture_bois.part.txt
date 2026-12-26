@@ -1,0 +1,77 @@
+partdown 3
+part "Clôture de pieux de cyprès" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(110 mm, 110 mm, center: [-900 mm, 0])
+  }
+  f1 = extrude(s2, 1180 mm)
+  sketch s4 on xz(-58 mm) {
+    c0 = polygon([[-955 mm, 1180.5 mm], [-845 mm, 1180.5 mm], [-900 mm, 1250 mm]])
+  }
+  f3 = extrude(s4, 116 mm)
+  sketch s6 on xz(-18 mm) {
+    c0 = polygon([[-844.5 mm, 260 mm], [844.5 mm, 253.97 mm], [844.5 mm, 345 mm], [-844.5 mm, 345 mm]])
+  }
+  f5 = extrude(s6, 36 mm)
+  sketch s8 on xz(-18 mm) {
+    c0 = polygon([[-844.5 mm, 800 mm], [844.5 mm, 797.39 mm], [844.5 mm, 885 mm], [-844.5 mm, 885 mm]])
+  }
+  f7 = extrude(s8, 36 mm)
+  sketch s10 on xz(18.5 mm) {
+    c0 = polygon([[-795 mm, 59.23 mm], [-714.5 mm, 58.25 mm], [-716.24 mm, 919.75 mm], [-753.9 mm, 1009.42 mm], [-796.73 mm, 930.19 mm]])
+  }
+  f9 = extrude(s10, 21 mm)
+  sketch s12 on xz(18.5 mm) {
+    c0 = polygon([[-680.02 mm, 47.18 mm], [-598.67 mm, 53.18 mm], [-604.41 mm, 987.65 mm], [-644.75 mm, 1045.96 mm], [-685.76 mm, 979.08 mm]])
+  }
+  f11 = extrude(s12, 21 mm)
+  sketch s14 on xz(18.5 mm) {
+    c0 = polygon([[-569.81 mm, 42.52 mm], [-485.26 mm, 35.95 mm], [-492.42 mm, 982.2 mm], [-539.96 mm, 1065.83 mm], [-576.97 mm, 968.98 mm]])
+  }
+  f13 = extrude(s14, 21 mm)
+  sketch s16 on xz(18.5 mm) {
+    c0 = polygon([[-449.5 mm, 28.25 mm], [-368.08 mm, 28.81 mm], [-368.43 mm, 960.96 mm], [-410.22 mm, 1039.95 mm], [-449.85 mm, 960.54 mm]])
+  }
+  f15 = extrude(s16, 21 mm)
+  sketch s18 on xz(18.5 mm) {
+    c0 = polygon([[-339.59 mm, 41.61 mm], [-243.73 mm, 48.63 mm], [-248.47 mm, 913.72 mm], [-306.81 mm, 999.01 mm], [-344.34 mm, 903.73 mm]])
+  }
+  f17 = extrude(s18, 21 mm)
+  sketch s20 on xz(18.5 mm) {
+    c0 = polygon([[-208.84 mm, 49.67 mm], [-113.7 mm, 47.23 mm], [-105.71 mm, 922.01 mm], [-151.62 mm, 991.82 mm], [-200.85 mm, 934.3 mm]])
+  }
+  f19 = extrude(s20, 21 mm)
+  sketch s22 on xz(18.5 mm) {
+    c0 = polygon([[-89.38 mm, 46.99 mm], [-2.31 mm, 45.2 mm], [-2.86 mm, 943.96 mm], [-57.56 mm, 1007.93 mm], [-89.93 mm, 938.71 mm]])
+  }
+  f21 = extrude(s22, 21 mm)
+  sketch s24 on xz(18.5 mm) {
+    c0 = polygon([[39.28 mm, 57.76 mm], [134.86 mm, 50.33 mm], [132.31 mm, 953.04 mm], [76.03 mm, 1016.85 mm], [36.73 mm, 944.61 mm]])
+  }
+  f23 = extrude(s24, 21 mm)
+  sketch s26 on xz(18.5 mm) {
+    c0 = polygon([[158.38 mm, 33.7 mm], [262.57 mm, 30.36 mm], [264.44 mm, 928.03 mm], [218.63 mm, 1015.13 mm], [160.26 mm, 924.36 mm]])
+  }
+  f25 = extrude(s26, 21 mm)
+  sketch s28 on xz(18.5 mm) {
+    c0 = polygon([[294.04 mm, 51.5 mm], [389.92 mm, 49.37 mm], [390.06 mm, 995.07 mm], [339.34 mm, 1079.52 mm], [294.19 mm, 1007.95 mm]])
+  }
+  f27 = extrude(s28, 21 mm)
+  sketch s30 on xz(18.5 mm) {
+    c0 = polygon([[421.02 mm, 57.04 mm], [522.22 mm, 63.97 mm], [524.25 mm, 956.22 mm], [472.9 mm, 1019.87 mm], [423.05 mm, 951.72 mm]])
+  }
+  f29 = extrude(s30, 21 mm)
+  sketch s32 on xz(18.5 mm) {
+    c0 = polygon([[546.53 mm, 49.23 mm], [627.62 mm, 48.39 mm], [621.16 mm, 945.01 mm], [581.68 mm, 1009.06 mm], [540.06 mm, 941.66 mm]])
+  }
+  f31 = extrude(s32, 21 mm)
+  sketch s34 on xz(18.5 mm) {
+    c0 = polygon([[664.47 mm, 39.88 mm], [750.17 mm, 34.22 mm], [743.49 mm, 962.24 mm], [706.05 mm, 1025.02 mm], [657.79 mm, 952.34 mm]])
+  }
+  f33 = extrude(s34, 21 mm)
+  sketch s36 on xz(18.5 mm) {
+    c0 = polygon([[784.2 mm, 47.98 mm], [843 mm, 50.49 mm], [840.36 mm, 963.8 mm], [812.34 mm, 1051.46 mm], [781.57 mm, 951.1 mm]])
+  }
+  f35 = extrude(s36, 21 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

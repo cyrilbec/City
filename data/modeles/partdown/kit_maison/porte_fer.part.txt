@@ -1,0 +1,33 @@
+partdown 3
+part "Ferrures de porte" {
+  material "Iron" (density: 7800 kg/m3)
+  sketch s2 on xz(24 mm) {
+    c0 = polygon([[0, 212 mm], [620 mm, 229 mm], [660 mm, 240 mm], [620 mm, 251 mm], [0, 268 mm]])
+  }
+  f1 = extrude(s2, 6 mm)
+  sketch s4 on xy(200 mm) {
+    c0 = circle(d: 26 mm, center: [-4 mm, -22 mm])
+  }
+  f3 = extrude(s4, 80 mm)
+  sketch s6 on xz(24 mm) {
+    c0 = polygon([[0, 2050 mm], [620 mm, 2067 mm], [660 mm, 2078 mm], [620 mm, 2089 mm], [0, 2106 mm]])
+  }
+  f5 = extrude(s6, 6 mm)
+  sketch s8 on xy(2038 mm) {
+    c0 = circle(d: 26 mm, center: [-4 mm, -22 mm])
+  }
+  f7 = extrude(s8, 80 mm)
+  sketch s10 on xy(1060 mm) {
+    c0 = rect(80 mm, 5.5 mm, center: [938 mm, -27.25 mm])
+  }
+  f9 = extrude(s10, 130 mm)
+  sketch s12 on xy(1105 mm) {
+    c0 = circle(d: 34 mm, center: [938 mm, -50 mm])
+  }
+  f11 = extrude(s12, 34 mm)
+  sketch s14 on xy(1112 mm) {
+    c0 = rect(20 mm, 5.5 mm, center: [938 mm, -33.25 mm])
+  }
+  f13 = extrude(s14, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

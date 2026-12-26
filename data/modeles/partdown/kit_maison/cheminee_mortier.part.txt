@@ -1,0 +1,41 @@
+partdown 3
+part "Mortier de cheminée" {
+  material "Mortar" (density: 1800 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(1282 mm, 542 mm, center: [0, -280 mm])
+  }
+  f1 = extrude(s2, 1820 mm)
+  sketch s4 on xy(1820 mm) {
+    c0 = rect(1122 mm, 492 mm, center: [0, -255 mm])
+  }
+  f3 = extrude(s4, 210 mm)
+  sketch s6 on xy(2030 mm) {
+    c0 = rect(962 mm, 462 mm, center: [0, -240 mm])
+  }
+  f5 = extrude(s6, 210 mm)
+  sketch s8 on xy(2240 mm) {
+    c0 = rect(802 mm, 432 mm, center: [0, -225 mm])
+  }
+  f7 = extrude(s8, 210 mm)
+  sketch s10 on xy(2450 mm) {
+    c0 = rect(642 mm, 422 mm, center: [0, -220 mm])
+  }
+  f9 = extrude(s10, 4060 mm)
+  sketch s12 on xy(6510 mm) {
+    c0 = rect(742 mm, 522 mm, center: [0, -270 mm])
+  }
+  f11 = extrude(s12, 70 mm)
+  sketch s14 on xy(6580 mm) {
+    c0 = rect(822 mm, 602 mm, center: [0, -310 mm])
+  }
+  f13 = extrude(s14, 70 mm)
+  sketch s16 on xy(6650 mm) {
+    c0 = rect(682 mm, 462 mm, center: [0, -240 mm])
+  }
+  f15 = extrude(s16, 70 mm)
+  sketch s18 on xy {
+    c0 = rect(300 mm, 220 mm, center: [0, -220 mm])
+  }
+  f17 = cut(s18)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+part "Fonds" {
+  material "Oak" (density: 700 kg/m3)
+  sketch s2 on xy(45 mm) {
+    c0 = polygon([[-247.03 mm, -27.26 mm], [-198.83 mm, -149.12 mm], [-150.62 mm, -197.69 mm], [-150.62 mm, 197.69 mm], [-198.83 mm, 149.12 mm], [-247.03 mm, 27.26 mm]])
+  }
+  f1 = extrude(s2, 22 mm)
+  sketch s4 on xy(45 mm) {
+    c0 = polygon([[-147.62 mm, -199.94 mm], [-99.41 mm, -227.78 mm], [-51.21 mm, -243.2 mm], [-51.21 mm, 243.2 mm], [-99.41 mm, 227.78 mm], [-147.62 mm, 199.94 mm]])
+  }
+  f3 = extrude(s4, 22 mm)
+  sketch s6 on xy(45 mm) {
+    c0 = polygon([[-48.21 mm, -243.81 mm], [0, -248.53 mm], [48.21 mm, -243.81 mm], [48.21 mm, 243.81 mm], [0, 248.53 mm], [-48.21 mm, 243.81 mm]])
+  }
+  f5 = extrude(s6, 22 mm)
+  sketch s8 on xy(45 mm) {
+    c0 = polygon([[51.21 mm, -243.2 mm], [99.41 mm, -227.78 mm], [147.62 mm, -199.94 mm], [147.62 mm, 199.94 mm], [99.41 mm, 227.78 mm], [51.21 mm, 243.2 mm]])
+  }
+  f7 = extrude(s8, 22 mm)
+  sketch s10 on xy(45 mm) {
+    c0 = polygon([[150.62 mm, -197.69 mm], [198.83 mm, -149.12 mm], [247.03 mm, -27.26 mm], [247.03 mm, 27.26 mm], [198.83 mm, 149.12 mm], [150.62 mm, 197.69 mm]])
+  }
+  f9 = extrude(s10, 22 mm)
+  sketch s12 on xy(800 mm) {
+    c0 = polygon([[-255.5 mm, -27.73 mm], [-205.6 mm, -154.2 mm], [-155.7 mm, -204.46 mm], [-155.7 mm, 204.46 mm], [-205.6 mm, 154.2 mm], [-255.5 mm, 27.73 mm]])
+  }
+  f11 = extrude(s12, 22 mm)
+  sketch s14 on xy(800 mm) {
+    c0 = polygon([[-152.7 mm, -206.71 mm], [-102.8 mm, -235.54 mm], [-52.9 mm, -251.49 mm], [-52.9 mm, 251.49 mm], [-102.8 mm, 235.54 mm], [-152.7 mm, 206.71 mm]])
+  }
+  f13 = extrude(s14, 22 mm)
+  sketch s16 on xy(800 mm) {
+    c0 = polygon([[-49.9 mm, -252.11 mm], [0, -257 mm], [49.9 mm, -252.11 mm], [49.9 mm, 252.11 mm], [0, 257 mm], [-49.9 mm, 252.11 mm]])
+  }
+  f15 = extrude(s16, 22 mm)
+  sketch s18 on xy(800 mm) {
+    c0 = polygon([[52.9 mm, -251.49 mm], [102.8 mm, -235.54 mm], [152.7 mm, -206.71 mm], [152.7 mm, 206.71 mm], [102.8 mm, 235.54 mm], [52.9 mm, 251.49 mm]])
+  }
+  f17 = extrude(s18, 22 mm)
+  sketch s20 on xy(800 mm) {
+    c0 = polygon([[155.7 mm, -204.46 mm], [205.6 mm, -154.2 mm], [255.5 mm, -27.73 mm], [255.5 mm, 27.73 mm], [205.6 mm, 154.2 mm], [155.7 mm, 204.46 mm]])
+  }
+  f19 = extrude(s20, 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

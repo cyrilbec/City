@@ -1,0 +1,10 @@
+partdown 3
+part "Puits, pierres de couronnement" {
+  material "Stone" (density: 2400 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[490 mm, 746 mm], [685 mm, 746 mm], [695 mm, 762 mm], [695 mm, 835 mm], [670 mm, 850 mm], [500 mm, 850 mm], [485 mm, 835 mm]])
+  }
+  bloc = revolve(s1, axis: y, angle: 44.4 deg)
+  blocs = spin(bloc, count: 8, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

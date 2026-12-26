@@ -1,0 +1,77 @@
+partdown 3
+part "Escalier de galerie" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on yz(-700 mm) {
+    c0 = polygon([[0, 0], [261 mm, 0], [1490 mm, 577.6 mm], [1490 mm, 732 mm], [1160 mm, 730 mm], [1160 mm, 575.6 mm], [870 mm, 575.6 mm], [870 mm, 421.2 mm], [580 mm, 421.2 mm], [580 mm, 266.8 mm], [290 mm, 266.8 mm], [290 mm, 112.4 mm], [0, 112.4 mm]])
+  }
+  f1 = extrude(s2, 40 mm)
+  sketch s4 on yz(660 mm) {
+    c0 = polygon([[0, 0], [261 mm, 0], [1490 mm, 577.6 mm], [1490 mm, 732 mm], [1160 mm, 730 mm], [1160 mm, 575.6 mm], [870 mm, 575.6 mm], [870 mm, 421.2 mm], [580 mm, 421.2 mm], [580 mm, 266.8 mm], [290 mm, 266.8 mm], [290 mm, 112.4 mm], [0, 112.4 mm]])
+  }
+  f3 = extrude(s4, 40 mm)
+  sketch s6 on xy(112.9 mm) {
+    c0 = rect(1500 mm, 310 mm, center: [0, 120 mm])
+  }
+  f5 = extrude(s6, 41.5 mm)
+  sketch s8 on xy(267.3 mm) {
+    c0 = rect(1500 mm, 310 mm, center: [0, 410 mm])
+  }
+  f7 = extrude(s8, 41.5 mm)
+  sketch s10 on xy(421.7 mm) {
+    c0 = rect(1500 mm, 310 mm, center: [0, 700 mm])
+  }
+  f9 = extrude(s10, 41.5 mm)
+  sketch s12 on xy(576.1 mm) {
+    c0 = rect(1500 mm, 310 mm, center: [0, 990 mm])
+  }
+  f11 = extrude(s12, 41.5 mm)
+  sketch s14 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [-745 mm, 25 mm])
+  }
+  f13 = extrude(s14, 1020 mm)
+  sketch s16 on xy(1020.5 mm) {
+    c0 = rect(110 mm, 110 mm, center: [-745 mm, 25 mm])
+  }
+  f15 = extrude(s16, 39.5 mm)
+  sketch s18 on yz(-780 mm) {
+    c0 = polygon([[70.5 mm, 860 mm], [70.5 mm, 935 mm], [1470 mm, 1635 mm], [1470 mm, 1560 mm]])
+  }
+  f17 = extrude(s18, 70 mm)
+  sketch s20 on xy(308.8 mm) {
+    c0 = rect(40 mm, 40 mm, center: [-745 mm, 580 mm])
+  }
+  f19 = extrude(s20, 826.2 mm)
+  sketch s22 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [-745 mm, 1395 mm])
+  }
+  f21 = extrude(s22, 1640 mm)
+  sketch s24 on xy(1640.5 mm) {
+    c0 = rect(110 mm, 110 mm, center: [-745 mm, 1395 mm])
+  }
+  f23 = extrude(s24, 39.5 mm)
+  sketch s26 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [745 mm, 25 mm])
+  }
+  f25 = extrude(s26, 1020 mm)
+  sketch s28 on xy(1020.5 mm) {
+    c0 = rect(110 mm, 110 mm, center: [745 mm, 25 mm])
+  }
+  f27 = extrude(s28, 39.5 mm)
+  sketch s30 on yz(710 mm) {
+    c0 = polygon([[70.5 mm, 860 mm], [70.5 mm, 935 mm], [1470 mm, 1635 mm], [1470 mm, 1560 mm]])
+  }
+  f29 = extrude(s30, 70 mm)
+  sketch s32 on xy(308.8 mm) {
+    c0 = rect(40 mm, 40 mm, center: [745 mm, 580 mm])
+  }
+  f31 = extrude(s32, 826.2 mm)
+  sketch s34 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [745 mm, 1395 mm])
+  }
+  f33 = extrude(s34, 1640 mm)
+  sketch s36 on xy(1640.5 mm) {
+    c0 = rect(110 mm, 110 mm, center: [745 mm, 1395 mm])
+  }
+  f35 = extrude(s36, 39.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

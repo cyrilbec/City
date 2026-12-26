@@ -1,0 +1,11 @@
+{
+ "id": "ex_puits",
+ "famille": "puits",
+ "description": "Puits de brique à toit de bardeaux, treuil et seau",
+ "graine": 9,
+ "parametres": {
+  "diametre": 1.4,
+  "margelle": "brique",
+  "toit": "bardeau"
+ }
+}

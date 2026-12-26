@@ -1,0 +1,26 @@
+partdown 3
+part "Colonnette tournée de galerie" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(160 mm, 160 mm, center: [0, 0])
+  }
+  f1 = extrude(s2, 70 mm)
+  sketch s4 on xy(70 mm) {
+    c0 = rect(124 mm, 124 mm, center: [0, 0])
+  }
+  f3 = extrude(s4, 550 mm)
+  sketch s5 on xz {
+    c0 = polygon([[0, 620 mm], [62 mm, 620 mm], [66 mm, 648 mm], [50 mm, 668 mm], [62 mm, 700 mm], [60 mm, 760 mm], [44 mm, 1900 mm], [58 mm, 1925 mm], [44 mm, 1950 mm], [58 mm, 1975 mm], [0, 1975 mm]])
+  }
+  fut = revolve(s5, axis: y)
+  sketch s7 on xy(1974 mm) {
+    c0 = rect(112 mm, 112 mm, center: [0, 0])
+  }
+  f6 = extrude(s7, 101 mm)
+  sketch s9 on xy(2074 mm) {
+    c0 = rect(156 mm, 156 mm, center: [0, 0])
+  }
+  f8 = extrude(s9, 46 mm)
+  aretes = chamfer(edges(f1, vertical), 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

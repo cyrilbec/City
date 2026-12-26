@@ -1,0 +1,32 @@
+partdown 3
+part "Toit galerie, voliges et chevrons" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(-22 mm) {
+    c0 = rect(1799 mm, 191.53 mm, center: [0, 98.77 mm])
+    c1 = rect(1799 mm, 191.53 mm, center: [0, 296.3 mm])
+    c2 = rect(1799 mm, 191.53 mm, center: [0, 493.84 mm])
+    c3 = rect(1799 mm, 191.53 mm, center: [0, 691.37 mm])
+    c4 = rect(1799 mm, 191.53 mm, center: [0, 888.9 mm])
+    c5 = rect(1799 mm, 191.53 mm, center: [0, 1086.44 mm])
+    c6 = rect(1799 mm, 191.53 mm, center: [0, 1283.97 mm])
+    c7 = rect(1799 mm, 191.53 mm, center: [0, 1481.51 mm])
+    c8 = rect(1799 mm, 191.53 mm, center: [0, 1679.04 mm])
+    c9 = rect(1799 mm, 191.53 mm, center: [0, 1876.58 mm])
+    c10 = rect(1799 mm, 191.53 mm, center: [0, 2074.11 mm])
+    c11 = rect(1799 mm, 191.53 mm, center: [0, 2271.64 mm])
+  }
+  f1 = extrude(s2, 21.5 mm)
+  sketch s4 on xy(-125 mm) {
+    c0 = rect(64 mm, 2360.41 mm, center: [-600 mm, 1185.21 mm])
+  }
+  f3 = extrude(s4, 102.5 mm)
+  sketch s6 on xy(-125 mm) {
+    c0 = rect(64 mm, 2360.41 mm, center: [0, 1185.21 mm])
+  }
+  f5 = extrude(s6, 102.5 mm)
+  sketch s8 on xy(-125 mm) {
+    c0 = rect(64 mm, 2360.41 mm, center: [600 mm, 1185.21 mm])
+  }
+  f7 = extrude(s8, 102.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

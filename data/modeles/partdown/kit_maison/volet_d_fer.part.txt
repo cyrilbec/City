@@ -1,0 +1,21 @@
+partdown 3
+part "Pentures de volet" {
+  material "Iron" (density: 7800 kg/m3)
+  sketch s2 on xz(-18 mm) {
+    c0 = polygon([[0, 168 mm], [-370 mm, 181 mm], [-400 mm, 190 mm], [-370 mm, 199 mm], [0, 212 mm]])
+  }
+  f1 = extrude(s2, 5.5 mm)
+  sketch s4 on xy(156 mm) {
+    c0 = circle(d: 22 mm, center: [4 mm, 8 mm])
+  }
+  f3 = extrude(s4, 68 mm)
+  sketch s6 on xz(-18 mm) {
+    c0 = polygon([[0, 1278 mm], [-370 mm, 1291 mm], [-400 mm, 1300 mm], [-370 mm, 1309 mm], [0, 1322 mm]])
+  }
+  f5 = extrude(s6, 5.5 mm)
+  sketch s8 on xy(1266 mm) {
+    c0 = circle(d: 22 mm, center: [4 mm, 8 mm])
+  }
+  f7 = extrude(s8, 68 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

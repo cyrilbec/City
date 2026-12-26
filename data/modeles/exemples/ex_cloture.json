@@ -1,0 +1,11 @@
+{
+ "id": "ex_cloture",
+ "famille": "cloture",
+ "description": "Clôture à pieux en cyprès",
+ "graine": 2,
+ "parametres": {
+  "longueur": 2.4,
+  "hauteur": 1.2,
+  "style": "pieux"
+ }
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Toit arriere, bardeaux de cyprès" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on yz(-124.5 mm) {
+    c0 = polygon([[-10 mm, 8 mm], [195 mm, 0], [195 mm, 4 mm], [-10 mm, 20 mm]])
+  }
+  f1 = extrude(s2, 249 mm)
+  rangs = repeat(f1, count: 25, by: [0, 160 mm, 0])
+  arase = cut(below: xz(-3991.49 mm))
+  sketch s4 on xy {
+    c0 = rect(5.51 mm, 160 mm, center: [26.15 mm, 70 mm])
+    c1 = rect(6.39 mm, 160 mm, center: [30.64 mm, 230 mm])
+    c2 = rect(3.02 mm, 160 mm, center: [54.17 mm, 390 mm])
+    c3 = rect(5.44 mm, 160 mm, center: [-62.97 mm, 550 mm])
+    c4 = rect(3.65 mm, 160 mm, center: [67.19 mm, 550 mm])
+    c5 = rect(5.72 mm, 160 mm, center: [-45.8 mm, 710 mm])
+    c6 = rect(3.83 mm, 160 mm, center: [63.25 mm, 710 mm])
+    c7 = rect(5.64 mm, 160 mm, center: [14.89 mm, 870 mm])
+    c8 = rect(3.11 mm, 160 mm, center: [56.29 mm, 1030 mm])
+    c9 = rect(5.45 mm, 160 mm, center: [-9.95 mm, 1190 mm])
+    c10 = rect(4.4 mm, 160 mm, center: [59.17 mm, 1350 mm])
+    c11 = rect(3.64 mm, 160 mm, center: [31.65 mm, 1510 mm])
+    c12 = rect(5.4 mm, 160 mm, center: [-2.99 mm, 1670 mm])
+    c13 = rect(3.81 mm, 160 mm, center: [-45.61 mm, 1830 mm])
+    c14 = rect(6.08 mm, 160 mm, center: [-52.82 mm, 1990 mm])
+    c15 = rect(3.88 mm, 160 mm, center: [37.73 mm, 2150 mm])
+    c16 = rect(3.84 mm, 160 mm, center: [-60.5 mm, 2310 mm])
+    c17 = rect(5.39 mm, 160 mm, center: [67.5 mm, 2310 mm])
+    c18 = rect(3.64 mm, 160 mm, center: [10.8 mm, 2470 mm])
+    c19 = rect(6.49 mm, 160 mm, center: [39.65 mm, 2630 mm])
+    c20 = rect(6.48 mm, 160 mm, center: [-2.14 mm, 2790 mm])
+    c21 = rect(3.41 mm, 160 mm, center: [19.53 mm, 2950 mm])
+    c22 = rect(3.29 mm, 160 mm, center: [29.59 mm, 3110 mm])
+    c23 = rect(4.23 mm, 160 mm, center: [66.7 mm, 3270 mm])
+    c24 = rect(4.53 mm, 160 mm, center: [16.25 mm, 3430 mm])
+    c25 = rect(4.34 mm, 160 mm, center: [36.36 mm, 3590 mm])
+    c26 = rect(6.75 mm, 160 mm, center: [47.16 mm, 3750 mm])
+    c27 = rect(6.1 mm, 160 mm, center: [-18.32 mm, 3910 mm])
+  }
+  f3 = cut(s4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

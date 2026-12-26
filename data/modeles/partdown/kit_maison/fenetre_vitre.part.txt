@@ -1,0 +1,20 @@
+partdown 3
+part "Vitres" {
+  material "Glass" (density: 2500 kg/m3)
+  sketch s2 on xz(-34 mm) {
+    c0 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 324.33 mm])
+    c1 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 747 mm])
+    c2 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 1169.67 mm])
+    c3 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 324.33 mm])
+    c4 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 747 mm])
+    c5 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 1169.67 mm])
+    c6 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 324.33 mm])
+    c7 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 747 mm])
+    c8 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 1169.67 mm])
+    c9 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 324.33 mm])
+    c10 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 747 mm])
+    c11 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 1169.67 mm])
+  }
+  f1 = extrude(s2, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Puits, charpente et couvercle" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [-725 mm, 0])
+  }
+  f1 = extrude(s2, 2150 mm)
+  sketch s4 on xy(0) {
+    c0 = rect(90 mm, 90 mm, center: [725 mm, 0])
+  }
+  f3 = extrude(s4, 2150 mm)
+  sketch s6 on xy(2150.5 mm) {
+    c0 = rect(1800 mm, 110 mm, center: [0, 0])
+  }
+  f5 = extrude(s6, 99.5 mm)
+  sketch s8 on xy(1620 mm) {
+    c0 = rect(1359 mm, 160 mm, center: [0, 0])
+  }
+  f7 = extrude(s8, 160 mm)
+  treuil = chamfer(edges(f3, straight), 30 mm)
+  sketch s10 on yz(-680 mm) {
+    c0 = polygon([[-46 mm, 1900 mm], [-46 mm, 1975 mm], [-4 mm, 2149 mm], [-4 mm, 2100 mm]])
+  }
+  f9 = extrude(s10, 50 mm)
+  sketch s12 on yz(550 mm) {
+    c0 = polygon([[46 mm, 1900 mm], [46 mm, 1975 mm], [4 mm, 2149 mm], [4 mm, 2100 mm]])
+  }
+  f11 = extrude(s12, 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

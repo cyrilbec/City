@@ -1,0 +1,9 @@
+partdown 3
+part "Puits, mortier" {
+  material "Mortar" (density: 1800 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[538 mm, 0], [631 mm, 0], [631 mm, 745 mm], [538 mm, 745 mm]])
+  }
+  fut = revolve(s1, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

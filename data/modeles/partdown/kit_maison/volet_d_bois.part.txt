@@ -1,0 +1,24 @@
+partdown 3
+part "Volet à planches" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xz(8 mm) {
+    c0 = rect(119.5 mm, 1490 mm, center: [-61.75 mm, 745 mm])
+    c1 = rect(119.5 mm, 1484 mm, center: [-185.25 mm, 745 mm])
+    c2 = rect(119.5 mm, 1490 mm, center: [-308.75 mm, 745 mm])
+    c3 = rect(119.5 mm, 1484 mm, center: [-432.25 mm, 745 mm])
+  }
+  f1 = extrude(s2, 24 mm)
+  sketch s4 on xy(135 mm) {
+    c0 = rect(458 mm, 19.5 mm, center: [-247 mm, 2.25 mm])
+  }
+  f3 = extrude(s4, 110 mm)
+  sketch s6 on xy(1245 mm) {
+    c0 = rect(458 mm, 19.5 mm, center: [-247 mm, 2.25 mm])
+  }
+  f5 = extrude(s6, 110 mm)
+  sketch s8 on xz(-12 mm) {
+    c0 = polygon([[-30 mm, 260 mm], [-120 mm, 260 mm], [-464 mm, 1230 mm], [-374 mm, 1230 mm]])
+  }
+  f7 = extrude(s8, 19.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Douves" {
+  material "Oak" (density: 700 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[262 mm, 0], [289.12 mm, 110 mm], [312.44 mm, 250 mm], [324 mm, 440 mm], [312.44 mm, 630 mm], [289.12 mm, 770 mm], [262 mm, 880 mm], [238 mm, 880 mm], [265.12 mm, 770 mm], [288.44 mm, 630 mm], [300 mm, 440 mm], [288.44 mm, 250 mm], [265.12 mm, 110 mm], [238 mm, 0]])
+  }
+  douve = revolve(s1, axis: y, angle: 19.45 deg)
+  autres = spin(douve, count: 18, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

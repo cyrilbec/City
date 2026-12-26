@@ -1,0 +1,13 @@
+{
+ "id": "ex_enseigne",
+ "famille": "enseigne",
+ "description": "Enseigne d'épicerie peinte en vert sur deux poteaux",
+ "graine": 8,
+ "parametres": {
+  "texte": "LEBLANC & SONS",
+  "ligne2": "DRY GOODS - FEED - ICE",
+  "largeur": 2.2,
+  "hauteur": 0.7,
+  "support": "poteaux"
+ }
+}

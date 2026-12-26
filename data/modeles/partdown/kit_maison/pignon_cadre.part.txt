@@ -1,0 +1,26 @@
+partdown 3
+part "Pignon, lucarne à persiennes" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(560 mm) {
+    c0 = rect(80 mm, 48 mm, center: [-320 mm, -28 mm])
+  }
+  f1 = extrude(s2, 680 mm)
+  sketch s4 on xy(560 mm) {
+    c0 = rect(80 mm, 48 mm, center: [320 mm, -28 mm])
+  }
+  f3 = extrude(s4, 680 mm)
+  sketch s6 on xy(1240 mm) {
+    c0 = rect(780 mm, 58 mm, center: [0, -33 mm])
+  }
+  f5 = extrude(s6, 70 mm)
+  sketch s8 on xy(540 mm) {
+    c0 = rect(800 mm, 86 mm, center: [0, -47 mm])
+  }
+  f7 = extrude(s8, 50 mm)
+  sketch s10 on yz(-279 mm) {
+    c0 = polygon([[-45 mm, 612 mm], [-32 mm, 600 mm], [25 mm, 668 mm], [12 mm, 680 mm]])
+  }
+  f9 = extrude(s10, 558 mm)
+  lames = repeat(f9, count: 8, by: [0, 0, 74 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

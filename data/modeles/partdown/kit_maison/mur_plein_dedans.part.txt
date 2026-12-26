@@ -1,0 +1,22 @@
+partdown 3
+part "Mur plein, intérieur" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = rect(1799 mm, 79.5 mm, center: [0, 40.25 mm])
+  }
+  f1 = extrude(s2, 2900 mm)
+  sketch s4 on xz(-100 mm) {
+    c0 = rect(174.9 mm, 2900 mm, center: [-809.55 mm, 1450 mm])
+    c1 = rect(174.9 mm, 2900 mm, center: [-629.65 mm, 1450 mm])
+    c2 = rect(174.9 mm, 2900 mm, center: [-449.75 mm, 1450 mm])
+    c3 = rect(174.9 mm, 2900 mm, center: [-269.85 mm, 1450 mm])
+    c4 = rect(174.9 mm, 2900 mm, center: [-89.95 mm, 1450 mm])
+    c5 = rect(174.9 mm, 2900 mm, center: [89.95 mm, 1450 mm])
+    c6 = rect(174.9 mm, 2900 mm, center: [269.85 mm, 1450 mm])
+    c7 = rect(174.9 mm, 2900 mm, center: [449.75 mm, 1450 mm])
+    c8 = rect(174.9 mm, 2900 mm, center: [629.65 mm, 1450 mm])
+    c9 = rect(174.9 mm, 2900 mm, center: [809.55 mm, 1450 mm])
+  }
+  f3 = extrude(s4, 20.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

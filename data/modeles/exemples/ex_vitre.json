@@ -1,0 +1,11 @@
+{
+ "id": "ex_vitre",
+ "famille": "vitre",
+ "description": "Carreau de vitrine à cadre blanc",
+ "graine": 13,
+ "parametres": {
+  "largeur": 1.0,
+  "hauteur": 1.4,
+  "eclats": 24
+ }
+}

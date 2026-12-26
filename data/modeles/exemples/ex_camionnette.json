@@ -1,0 +1,10 @@
+{
+ "id": "ex_camionnette",
+ "famille": "vehicule",
+ "description": "Camionnette verte à plateau de bois",
+ "graine": 12,
+ "parametres": {
+  "genre": "camionnette",
+  "peinture": "email_vert"
+ }
+}

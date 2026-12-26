@@ -1,0 +1,41 @@
+partdown 3
+part "Mur fenetre, chambranle" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xz(30 mm) {
+    c0 = rect(95 mm, 1595 mm, center: [-539.5 mm, 1502.5 mm])
+  }
+  f1 = extrude(s2, 24 mm)
+  sketch s4 on xz(30 mm) {
+    c0 = rect(95 mm, 1595 mm, center: [539.5 mm, 1502.5 mm])
+  }
+  f3 = extrude(s4, 24 mm)
+  sketch s6 on xy(2294 mm) {
+    c0 = rect(1220 mm, 30 mm, center: [0, -43 mm])
+  }
+  f5 = extrude(s6, 116 mm)
+  sketch s8 on yz(-640 mm) {
+    c0 = polygon([[-85 mm, 2412 mm], [-22 mm, 2412 mm], [-22 mm, 2450 mm], [-85 mm, 2428 mm]])
+  }
+  f7 = extrude(s8, 1280 mm)
+  sketch s10 on xy(800 mm) {
+    c0 = rect(22 mm, 134 mm, center: [-489 mm, 37 mm])
+  }
+  f9 = extrude(s10, 1500 mm)
+  sketch s12 on xy(800 mm) {
+    c0 = rect(22 mm, 134 mm, center: [489 mm, 37 mm])
+  }
+  f11 = extrude(s12, 1500 mm)
+  sketch s14 on xy(2278 mm) {
+    c0 = rect(955 mm, 134 mm, center: [0, 37 mm])
+  }
+  f13 = extrude(s14, 22 mm)
+  sketch s16 on yz(-615 mm) {
+    c0 = polygon([[-90 mm, 748 mm], [100 mm, 758 mm], [100 mm, 800 mm], [-90 mm, 784 mm]])
+  }
+  f15 = extrude(s16, 1230 mm)
+  sketch s18 on xy(672 mm) {
+    c0 = rect(1140 mm, 20 mm, center: [0, -36 mm])
+  }
+  f17 = extrude(s18, 74 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

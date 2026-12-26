@@ -1,0 +1,14 @@
+partdown 3
+part "Seau" {
+  material "Oak" (density: 700 kg/m3)
+  sketch s1 on xz {
+    c0 = polygon([[115 mm, 0], [150 mm, 300 mm], [132 mm, 300 mm], [99 mm, 0]])
+  }
+  douve = revolve(s1, axis: y, angle: 28.9 deg)
+  douves = spin(douve, count: 12, about: z)
+  sketch s3 on xy(14 mm) {
+    c0 = circle(d: 198 mm)
+  }
+  f2 = extrude(s3, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

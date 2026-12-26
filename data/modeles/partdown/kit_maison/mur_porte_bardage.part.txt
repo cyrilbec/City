@@ -1,0 +1,30 @@
+partdown 3
+part "Mur porte, clins" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on yz(-899.5 mm) {
+    c0 = polygon([[-28 mm, 0], [-16 mm, 0], [0, 200 mm], [-12 mm, 200 mm]])
+  }
+  f1 = extrude(s2, 1799 mm)
+  rangs = repeat(f1, count: 18, by: [0, 0, 170 mm])
+  arase = cut(above: xy(2900 mm))
+  sketch s4 on xz {
+    c0 = rect(2.5 mm, 162 mm, center: [-364.95 mm, 263 mm])
+    c1 = rect(2.5 mm, 162 mm, center: [-633.31 mm, 433 mm])
+    c2 = rect(2.5 mm, 162 mm, center: [85.33 mm, 773 mm])
+    c3 = rect(2.5 mm, 162 mm, center: [-445.11 mm, 943 mm])
+    c4 = rect(2.5 mm, 162 mm, center: [-531.04 mm, 1113 mm])
+    c5 = rect(2.5 mm, 162 mm, center: [-551.85 mm, 1283 mm])
+    c6 = rect(2.5 mm, 162 mm, center: [-413.19 mm, 1453 mm])
+    c7 = rect(2.5 mm, 162 mm, center: [677.67 mm, 1623 mm])
+    c8 = rect(2.5 mm, 162 mm, center: [553.82 mm, 1963 mm])
+    c9 = rect(2.5 mm, 162 mm, center: [-152.14 mm, 2133 mm])
+    c10 = rect(2.5 mm, 162 mm, center: [-575.12 mm, 2473 mm])
+    c11 = rect(2.5 mm, 162 mm, center: [-347.84 mm, 2813 mm])
+  }
+  f3 = cut(s4)
+  sketch s6 on xz {
+    c0 = rect(1100 mm, 2350 mm, center: [0, 1175 mm])
+  }
+  f5 = cut(s6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

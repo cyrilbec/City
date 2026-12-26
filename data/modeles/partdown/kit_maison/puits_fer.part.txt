@@ -1,0 +1,6 @@
+partdown 3
+part "Puits, manivelle" {
+  material "Iron" (density: 7800 kg/m3)
+  manivelle = tube(along: [[771 mm, 0, 1700 mm], [870 mm, 0, 1700 mm], [870 mm, 0, 1440 mm], [1020 mm, 0, 1440 mm]], d: 26 mm, bend: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

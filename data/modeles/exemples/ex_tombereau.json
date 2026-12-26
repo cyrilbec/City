@@ -1,0 +1,9 @@
+{
+ "id": "ex_tombereau",
+ "famille": "charrette",
+ "description": "Tombereau à deux roues et brancards",
+ "graine": 11,
+ "parametres": {
+  "genre": "tombereau"
+ }
+}

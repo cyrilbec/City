@@ -1,0 +1,59 @@
+partdown 3
+part "Fenêtre à deux vantaux" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xz(-60 mm) {
+    c0 = rect(34 mm, 1470 mm, center: [-459 mm, 735 mm])
+    c1 = rect(34 mm, 1470 mm, center: [459 mm, 735 mm])
+  }
+  f1 = extrude(s2, 50 mm)
+  sketch s4 on xz(-60 mm) {
+    c0 = rect(883 mm, 34 mm, center: [0, 17 mm])
+    c1 = rect(883 mm, 34 mm, center: [0, 1453 mm])
+  }
+  f3 = extrude(s4, 50 mm)
+  sketch s6 on xz(-50 mm) {
+    c0 = rect(52 mm, 1396 mm, center: [-414.5 mm, 735 mm])
+    c1 = rect(52 mm, 1396 mm, center: [-28.5 mm, 735 mm])
+  }
+  f5 = extrude(s6, 36 mm)
+  sketch s8 on xz(-50 mm) {
+    c0 = rect(333 mm, 76 mm, center: [-221.5 mm, 75 mm])
+    c1 = rect(333 mm, 52 mm, center: [-221.5 mm, 1407 mm])
+  }
+  f7 = extrude(s8, 36 mm)
+  sketch s10 on xy(524.67 mm) {
+    c0 = rect(333 mm, 18 mm, center: [-221.5 mm, 31 mm])
+  }
+  f9 = extrude(s10, 22 mm)
+  sketch s12 on xy(947.33 mm) {
+    c0 = rect(333 mm, 18 mm, center: [-221.5 mm, 31 mm])
+  }
+  f11 = extrude(s12, 22 mm)
+  sketch s14 on xy(113.5 mm) {
+    c0 = rect(22 mm, 24 mm, center: [-221.5 mm, 32 mm])
+  }
+  f13 = extrude(s14, 1267 mm)
+  sketch s16 on xz(-50 mm) {
+    c0 = rect(52 mm, 1396 mm, center: [28.5 mm, 735 mm])
+    c1 = rect(52 mm, 1396 mm, center: [414.5 mm, 735 mm])
+  }
+  f15 = extrude(s16, 36 mm)
+  sketch s18 on xz(-50 mm) {
+    c0 = rect(333 mm, 76 mm, center: [221.5 mm, 75 mm])
+    c1 = rect(333 mm, 52 mm, center: [221.5 mm, 1407 mm])
+  }
+  f17 = extrude(s18, 36 mm)
+  sketch s20 on xy(524.67 mm) {
+    c0 = rect(333 mm, 18 mm, center: [221.5 mm, 31 mm])
+  }
+  f19 = extrude(s20, 22 mm)
+  sketch s22 on xy(947.33 mm) {
+    c0 = rect(333 mm, 18 mm, center: [221.5 mm, 31 mm])
+  }
+  f21 = extrude(s22, 22 mm)
+  sketch s24 on xy(113.5 mm) {
+    c0 = rect(22 mm, 24 mm, center: [221.5 mm, 32 mm])
+  }
+  f23 = extrude(s24, 1267 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

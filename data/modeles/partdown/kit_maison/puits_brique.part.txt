@@ -1,0 +1,15 @@
+partdown 3
+part "Puits, margelle de brique" {
+  material "Brick" (density: 1900 kg/m3)
+  sketch s2 on xy(0) {
+    c0 = spin(polygon([[631.29 mm, -105.22 mm], [640 mm, 0], [631.29 mm, 105.22 mm], [522.96 mm, 86.12 mm], [522.96 mm, -86.12 mm]]), count: 18)
+  }
+  f1 = extrude(s2, 65 mm)
+  f3 = repeat(f1, count: 5, by: [0, 0, 150 mm])
+  sketch s5 on xy(75 mm) {
+    c0 = spin(polygon([[639.97 mm, 6 mm], [630.28 mm, 111.13 mm], [603.43 mm, 213.25 mm], [500.06 mm, 175.62 mm], [529.97 mm, 6 mm]]), count: 18)
+  }
+  f4 = extrude(s5, 65 mm)
+  f6 = repeat(f4, count: 5, by: [0, 0, 150 mm])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

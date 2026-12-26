@@ -1,0 +1,104 @@
+partdown 3
+part "Vitres brisées" {
+  material "Glass" (density: 2500 kg/m3)
+  sketch s2 on xz(-34 mm) {
+    c0 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 324.33 mm])
+    c1 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 747 mm])
+    c2 = rect(154.5 mm, 400.67 mm, center: [-310.25 mm, 1169.67 mm])
+    c3 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 324.33 mm])
+    c4 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 747 mm])
+    c5 = rect(154.5 mm, 400.67 mm, center: [-132.75 mm, 1169.67 mm])
+    c6 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 324.33 mm])
+    c7 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 747 mm])
+    c8 = rect(154.5 mm, 400.67 mm, center: [132.75 mm, 1169.67 mm])
+    c9 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 324.33 mm])
+    c10 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 747 mm])
+    c11 = rect(154.5 mm, 400.67 mm, center: [310.25 mm, 1169.67 mm])
+  }
+  f1 = extrude(s2, 3 mm)
+  sketch s4 on xz {
+    c0 = stroke([[-319.44 mm, 269.44 mm], [-579.6 mm, 105.8 mm]], width: 1.2 mm)
+    c1 = stroke([[-322.8 mm, 269.49 mm], [-67.8 mm, 97.92 mm]], width: 1.2 mm)
+    c2 = stroke([[-322.49 mm, 266.91 mm], [-114.01 mm, 492.73 mm]], width: 1.2 mm)
+    c3 = stroke([[-320.09 mm, 266.67 mm], [-480.3 mm, 528.95 mm]], width: 1.2 mm)
+  }
+  f3 = cut(s4)
+  sketch s6 on xz {
+    c0 = stroke([[-308.4 mm, 671.43 mm], [-521.33 mm, 893.07 mm]], width: 1.2 mm)
+    c1 = stroke([[-308.37 mm, 674.29 mm], [-525.98 mm, 457.25 mm]], width: 1.2 mm)
+    c2 = stroke([[-311.56 mm, 673.81 mm], [-39.85 mm, 530.17 mm]], width: 1.2 mm)
+    c3 = stroke([[-310.04 mm, 670.89 mm], [-271.94 mm, 975.86 mm]], width: 1.2 mm)
+  }
+  f5 = cut(s6)
+  sketch s8 on xz {
+    c0 = stroke([[-332.78 mm, 1127.18 mm], [-443.68 mm, 840.54 mm]], width: 1.2 mm)
+    c1 = stroke([[-335.03 mm, 1126.6 mm], [-100.51 mm, 927.96 mm]], width: 1.2 mm)
+    c2 = stroke([[-335.02 mm, 1124.01 mm], [-101.07 mm, 1323.32 mm]], width: 1.2 mm)
+    c3 = stroke([[-331.62 mm, 1124.64 mm], [-620.99 mm, 1228.18 mm]], width: 1.2 mm)
+  }
+  f7 = cut(s8)
+  sketch s10 on xz {
+    c0 = stroke([[-160.92 mm, 379.79 mm], [-138.74 mm, 686.33 mm]], width: 1.2 mm)
+    c1 = stroke([[-158.78 mm, 381.59 mm], [-464.7 mm, 411.08 mm]], width: 1.2 mm)
+    c2 = stroke([[-160.92 mm, 383.78 mm], [-137.74 mm, 77.31 mm]], width: 1.2 mm)
+    c3 = stroke([[-162.49 mm, 380.77 mm], [102.32 mm, 536.76 mm]], width: 1.2 mm)
+  }
+  f9 = cut(s10)
+  sketch s12 on xz {
+    c0 = stroke([[-151.03 mm, 761.45 mm], [-374.66 mm, 550.62 mm]], width: 1.2 mm)
+    c1 = stroke([[-154.06 mm, 761.3 mm], [89.28 mm, 573.57 mm]], width: 1.2 mm)
+    c2 = stroke([[-154.26 mm, 759.16 mm], [118.75 mm, 900.32 mm]], width: 1.2 mm)
+    c3 = stroke([[-151.57 mm, 758.3 mm], [-291.93 mm, 1031.72 mm]], width: 1.2 mm)
+  }
+  f11 = cut(s12)
+  sketch s14 on xz {
+    c0 = stroke([[-149.3 mm, 1197.41 mm], [-398.8 mm, 1376.88 mm]], width: 1.2 mm)
+    c1 = stroke([[-150.18 mm, 1200.44 mm], [-264 mm, 914.95 mm]], width: 1.2 mm)
+    c2 = stroke([[-152.68 mm, 1199.54 mm], [117.25 mm, 1052.58 mm]], width: 1.2 mm)
+    c3 = stroke([[-152.11 mm, 1196.97 mm], [30.61 mm, 1444.1 mm]], width: 1.2 mm)
+  }
+  f13 = cut(s14)
+  sketch s16 on xz {
+    c0 = stroke([[151 mm, 354.23 mm], [142.06 mm, 661.44 mm]], width: 1.2 mm)
+    c1 = stroke([[152.94 mm, 356.2 mm], [-154.36 mm, 360.88 mm]], width: 1.2 mm)
+    c2 = stroke([[150.35 mm, 358.14 mm], [241.08 mm, 64.49 mm]], width: 1.2 mm)
+    c3 = stroke([[148.97 mm, 355.89 mm], [451.96 mm, 407.43 mm]], width: 1.2 mm)
+  }
+  f15 = cut(s16)
+  sketch s18 on xz {
+    c0 = stroke([[118.07 mm, 822.72 mm], [359.4 mm, 1013.03 mm]], width: 1.2 mm)
+    c1 = stroke([[121.3 mm, 822.83 mm], [-132.72 mm, 995.85 mm]], width: 1.2 mm)
+    c2 = stroke([[121.46 mm, 824.79 mm], [-158.14 mm, 697.18 mm]], width: 1.2 mm)
+    c3 = stroke([[118.31 mm, 825.44 mm], [323.58 mm, 596.7 mm]], width: 1.2 mm)
+  }
+  f17 = cut(s18)
+  sketch s20 on xz {
+    c0 = stroke([[103.96 mm, 1198.6 mm], [151.36 mm, 894.94 mm]], width: 1.2 mm)
+    c1 = stroke([[102.45 mm, 1195.8 mm], [382.2 mm, 1323.08 mm]], width: 1.2 mm)
+    c2 = stroke([[104.12 mm, 1194.63 mm], [128.25 mm, 1501.02 mm]], width: 1.2 mm)
+    c3 = stroke([[106.2 mm, 1197.15 mm], [-190.43 mm, 1116.73 mm]], width: 1.2 mm)
+  }
+  f19 = cut(s20)
+  sketch s22 on xz {
+    c0 = stroke([[318.08 mm, 337.2 mm], [10.87 mm, 328.18 mm]], width: 1.2 mm)
+    c1 = stroke([[315.84 mm, 339.12 mm], [353.71 mm, 34.12 mm]], width: 1.2 mm)
+    c2 = stroke([[314.17 mm, 337.73 mm], [607.78 mm, 246.9 mm]], width: 1.2 mm)
+    c3 = stroke([[315.82 mm, 335.15 mm], [355.37 mm, 639.94 mm]], width: 1.2 mm)
+  }
+  f21 = cut(s22)
+  sketch s24 on xz {
+    c0 = stroke([[283.51 mm, 781.25 mm], [221.05 mm, 480.32 mm]], width: 1.2 mm)
+    c1 = stroke([[281.23 mm, 779.99 mm], [569 mm, 672.09 mm]], width: 1.2 mm)
+    c2 = stroke([[281.61 mm, 777.96 mm], [510.95 mm, 982.56 mm]], width: 1.2 mm)
+    c3 = stroke([[284.56 mm, 777.93 mm], [59.96 mm, 987.73 mm]], width: 1.2 mm)
+  }
+  f23 = cut(s24)
+  sketch s26 on xz {
+    c0 = stroke([[322.39 mm, 1092.12 mm], [58.92 mm, 1250.37 mm]], width: 1.2 mm)
+    c1 = stroke([[321.78 mm, 1094.81 mm], [151.6 mm, 838.89 mm]], width: 1.2 mm)
+    c2 = stroke([[319.07 mm, 1094.34 mm], [565.74 mm, 911 mm]], width: 1.2 mm)
+    c3 = stroke([[320.67 mm, 1091.15 mm], [320.94 mm, 1398.49 mm]], width: 1.2 mm)
+  }
+  f25 = cut(s26)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

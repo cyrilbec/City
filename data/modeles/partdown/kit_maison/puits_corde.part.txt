@@ -1,0 +1,10 @@
+partdown 3
+part "Puits, corde" {
+  material "Hemp" (density: 1400 kg/m3)
+  sketch s2 on xy(1140 mm) {
+    c0 = circle(d: 22 mm, center: [-60 mm, -92 mm])
+  }
+  f1 = extrude(s2, 560 mm)
+  spires = tube(along: helix(d: 190 mm, pitch: 27 mm, turns: 7, about: place(origin: [-150 mm, 0, 1700 mm], z: [1, 0, 0], x: [0, -1, 0])), d: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

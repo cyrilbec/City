@@ -1,0 +1,9 @@
+partdown 3
+part "Planche de rive" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(-130 mm) {
+    c0 = rect(32 mm, 1000 mm, center: [0, 500 mm])
+  }
+  f1 = extrude(s2, 164 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

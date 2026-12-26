@@ -1,0 +1,13 @@
+{
+ "id": "ex_grange",
+ "famille": "grange",
+ "description": "Grange à planches de cyprès et toit de tôle rouillée",
+ "graine": 5,
+ "parametres": {
+  "largeur": 6.0,
+  "profondeur": 8.0,
+  "bardage": "cypres",
+  "toit": "tole",
+  "ouverture_portes": 35
+ }
+}

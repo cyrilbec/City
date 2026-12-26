@@ -1,0 +1,12 @@
+{
+ "id": "ex_caisse",
+ "famille": "caisse",
+ "description": "Caisse de marchandises en pin, cerclée",
+ "graine": 4,
+ "parametres": {
+  "largeur": 0.8,
+  "profondeur": 0.6,
+  "hauteur": 0.6,
+  "cerclage": true
+ }
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Planches cornières" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(-40 mm) {
+    c0 = rect(110 mm, 22 mm, center: [7 mm, -37 mm])
+  }
+  f1 = extrude(s2, 2940 mm)
+  sketch s4 on xy(-40 mm) {
+    c0 = rect(22 mm, 87.5 mm, center: [-37 mm, 18.25 mm])
+  }
+  f3 = extrude(s4, 2940 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

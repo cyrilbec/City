@@ -1,0 +1,39 @@
+partdown 3
+part "Toit avant, voliges et chevrons" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xy(-22 mm) {
+    c0 = rect(1799 mm, 179.51 mm, center: [0, 92.75 mm])
+    c1 = rect(1799 mm, 179.51 mm, center: [0, 278.26 mm])
+    c2 = rect(1799 mm, 179.51 mm, center: [0, 463.76 mm])
+    c3 = rect(1799 mm, 179.51 mm, center: [0, 649.27 mm])
+    c4 = rect(1799 mm, 179.51 mm, center: [0, 834.77 mm])
+    c5 = rect(1799 mm, 179.51 mm, center: [0, 1020.28 mm])
+    c6 = rect(1799 mm, 179.51 mm, center: [0, 1205.78 mm])
+    c7 = rect(1799 mm, 179.51 mm, center: [0, 1391.29 mm])
+    c8 = rect(1799 mm, 179.51 mm, center: [0, 1576.79 mm])
+    c9 = rect(1799 mm, 179.51 mm, center: [0, 1762.3 mm])
+    c10 = rect(1799 mm, 179.51 mm, center: [0, 1947.81 mm])
+    c11 = rect(1799 mm, 179.51 mm, center: [0, 2133.31 mm])
+    c12 = rect(1799 mm, 179.51 mm, center: [0, 2318.82 mm])
+    c13 = rect(1799 mm, 179.51 mm, center: [0, 2504.32 mm])
+    c14 = rect(1799 mm, 179.51 mm, center: [0, 2689.83 mm])
+    c15 = rect(1799 mm, 179.51 mm, center: [0, 2875.33 mm])
+    c16 = rect(1799 mm, 179.51 mm, center: [0, 3060.84 mm])
+    c17 = rect(1799 mm, 179.51 mm, center: [0, 3246.34 mm])
+    c18 = rect(1799 mm, 179.51 mm, center: [0, 3431.85 mm])
+  }
+  f1 = extrude(s2, 21.5 mm)
+  sketch s4 on xy(-125 mm) {
+    c0 = rect(64 mm, 3514.6 mm, center: [-600 mm, 1762.3 mm])
+  }
+  f3 = extrude(s4, 102.5 mm)
+  sketch s6 on xy(-125 mm) {
+    c0 = rect(64 mm, 3514.6 mm, center: [0, 1762.3 mm])
+  }
+  f5 = extrude(s6, 102.5 mm)
+  sketch s8 on xy(-125 mm) {
+    c0 = rect(64 mm, 3514.6 mm, center: [600 mm, 1762.3 mm])
+  }
+  f7 = extrude(s8, 102.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

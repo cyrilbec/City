@@ -1,0 +1,37 @@
+partdown 3
+part "Mur porte, chambranle" {
+  material "Cypress" (density: 510 kg/m3)
+  sketch s2 on xz(30 mm) {
+    c0 = rect(95 mm, 2350 mm, center: [-589.5 mm, 1175 mm])
+  }
+  f1 = extrude(s2, 24 mm)
+  sketch s4 on xz(30 mm) {
+    c0 = rect(95 mm, 2350 mm, center: [589.5 mm, 1175 mm])
+  }
+  f3 = extrude(s4, 24 mm)
+  sketch s6 on xy(2344 mm) {
+    c0 = rect(1320 mm, 30 mm, center: [0, -43 mm])
+  }
+  f5 = extrude(s6, 116 mm)
+  sketch s8 on yz(-690 mm) {
+    c0 = polygon([[-85 mm, 2462 mm], [-22 mm, 2462 mm], [-22 mm, 2500 mm], [-85 mm, 2478 mm]])
+  }
+  f7 = extrude(s8, 1380 mm)
+  sketch s10 on xy(0) {
+    c0 = rect(22 mm, 134 mm, center: [-539 mm, 37 mm])
+  }
+  f9 = extrude(s10, 2350 mm)
+  sketch s12 on xy(0) {
+    c0 = rect(22 mm, 134 mm, center: [539 mm, 37 mm])
+  }
+  f11 = extrude(s12, 2350 mm)
+  sketch s14 on xy(2328 mm) {
+    c0 = rect(1055 mm, 134 mm, center: [0, 37 mm])
+  }
+  f13 = extrude(s14, 22 mm)
+  sketch s16 on xy(-32 mm) {
+    c0 = rect(1140 mm, 179 mm, center: [0, 14.5 mm])
+  }
+  f15 = extrude(s16, 32 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
