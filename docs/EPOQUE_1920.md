@@ -6,6 +6,7 @@ Rien n'est encore changé dans le jeu. Fait le 26/12 en lisant le code, sans lan
 
 - Année proposée : **1926** (à confirmer). Le tramway de Royal et Bourbon roule, la Ford T est partout, pas de pont sur le Mississippi avant 1935.
 - **Tranché** : la ville est montrée **mélangée**, sans affiches ni règles de ségrégation.
+- **Tranché** : la **réalité économique** des Noirs reste vraie (métiers, habits, logements, moyens), sans la ségrégation ; voir « Époque » dans `docs/CARTE.md`. À appliquer aux habits, aux rôles des passants, au bâti et aux dialogues.
 - Aucune arme, aucune histoire, aucune mission.
 - Aucun point ne demande un réimport complet des maillages (55 min).
 - Les plus gros postes : habits, véhicules, berge et horizon, dialogues.

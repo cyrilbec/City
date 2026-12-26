@@ -257,3 +257,10 @@ Ce qui est construit montre la ville d'aujourd'hui (voitures de 2005 à 2023, cl
 
 Tramways, mules et premières autos, vapeurs, jazz, industrie de brique et de fer, faubourgs en bois. Toute zone nouvelle se construit d'emblée dans cette époque. La ville est montrée mélangée : ni affiches ni règles de ségrégation (choix de l'utilisateur, 26/12).
 
+**Réalité économique** (utilisateur, 26/12 : « prévois que la réalité économique des noirs reflète la vérité, sans la ségrégation »). Pas de séparation, mais la condition matérielle de 1920-1926 est montrée telle qu'elle était :
+
+- La plupart des familles noires sont pauvres : métayers et coupeurs de canne endettés au magasin de la plantation, anciennes cases, dockers, rouleurs de coton, terrassiers des levées, lavandières, domestiques des belles maisons, rues de terre et fossés dans les quartiers les plus mal servis.
+- Tout aussi vrai : maçons, plâtriers, ferronniers et charpentiers réputés, sociétés d'entraide et d'enterrement, églises, petits commerces, barbiers, assurances de quartier, fanfares, écoles.
+- Ni caricature ni misère décorative. Il y a aussi des familles blanches et immigrées pauvres, et des familles noires aisées, dans des proportions honnêtes.
+- Cela se traduit dans le bâti, les habits, les métiers des passants et leurs conversations.
+
