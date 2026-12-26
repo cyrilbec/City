@@ -1,11 +1,11 @@
-"""Planche de contrôle d'une passe de `blender/armes_base.py` : une ligne par geste et par vue (python tools/armes_base_planche.py 1)."""
+"""Planche de contrôle d'une passe de `blender/armes_base.py` : une ligne par geste et par vue (python tools/armes_base_planche.py 1 [camille])."""
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-DOSSIER = Path(__file__).resolve().parent.parent / "out" / "pilote_carabine" / "passes" / f"p{sys.argv[1]}"
+DOSSIER = Path(__file__).resolve().parent.parent / "out" / "pilote_carabine" / (sys.argv[2] if len(sys.argv) > 2 else "") / "passes" / f"p{sys.argv[1]}"
 lignes = defaultdict(list)
 for f in sorted((DOSSIER / "film").glob("*.png")):
     geste, vue, _ = f.stem.split("__")

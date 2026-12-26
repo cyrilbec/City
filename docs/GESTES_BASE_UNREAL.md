@@ -56,5 +56,42 @@ python tools/armes_base_montage.py unreal
 - Rechargement : la main droite fait jusqu'à 6,4 cm par image, encore vif.
 - Marche : l'arme et les bras bougent très peu par rapport au buste, cela fait raide.
 - Pas de rechargement cartouche à cartouche interruptible, pas de visée haut/bas, pas de transitions entre clips.
-- Personnages du jeu : ils passent par un retargeter (autres proportions), les mains ne tomberont pas juste sans IK de main. À essayer avant
-  d'étendre aux autres armes.
+- Personnages du jeu : voir « Camille » ; les passants n'ont pas été essayés.
+
+## Camille (le personnage du joueur)
+
+Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus bas).
+
+- Ses bras sont plus courts que ceux du mannequin : passée par le retargeter du jeu, la main gauche tombe à 20–30 cm de sa prise. « Weapon Goals »
+  n'y change rien (le retargeter du jeu coupe l'IK des bras, et même allumée, avec un solveur par bras, les mains ne bougent pas : non élucidé).
+  Il ne servirait qu'à retargeter des animations d'arme venues d'ailleurs.
+- Nos clips sont donc calculés directement sur elle (`blender/armes_base.py --perso camille`) : épaule gauche qui s'avance, prise sur le fût
+  plus près, cou avancé et tête droite, crosse calée sur sa peau dans la pose, doigts gauches refermés jusqu'au contact de l'arme.
+
+```powershell
+python tools/armes_camille_copie.py
+& "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 12 --controle --film 8
+python tools/armes_base_planche.py 12 camille
+```
+
+Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
+bases de marche sans avance de racine.
+
+Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
+
+1. Calcul du mannequin appliqué tel quel : mains en place, pas de tête à l'image, main gauche qui glissait sur le fût.
+2. Tête ajoutée, coude écarté. Défaut : marche disloquée (base retargetée avec l'avance de la racine).
+3. Bases de marche sans avance : jambes correctes.
+4. à 6. Crosse qui passait derrière l'épaule (l'arme reculait quand le bras gauche manquait) : l'épaule gauche s'avance, prise plus près.
+7. à 9. Tête baissée vers le sol, crosse dans la poitrine, peau du cou décollée : cou avancé et regard droit, crosse calée dans la pose.
+10. à 12. Doigts de la main gauche refermés au contact du fût. La main droite garde sa forme fixe : ses doigts sont dans la boucle du levier.
+
+Restes sur Camille : la crosse entre de 4 à 5 cm dans la poitrine à certaines images, l'arme ou la cartouche de 5 à 6 cm au rechargement et à la
+marche, l'œil à 5,7 cm de la ligne de visée pendant le tir. Rien n'est jugé dans Unreal avec ses vêtements.
+
+## Os d'IK des personnages
+
+`unreal/scripts/os_ik.py` ajoute `ik_hand_root/gun/l/r` et `ik_foot_root/l/r` à tout maillage qui a des mains et pas ces os (MetaHumans, passants).
+De vrais os sans poids de peau : sommets, expressions, matériaux, physique et données MetaHuman inchangés (vérifié sur Camille : 342 → 349 os).
+À relancer après une reconstruction MetaHuman. `Content/` n'est pas versionné : les fichiers d'origine sont copiés dans `Saved/avant_os_ik/`.

@@ -2,10 +2,13 @@
 carabine à levier). Les manœuvres que le fusil d'Epic n'a pas (levier, chargement par la fenêtre) sont ajoutées par-dessus.
 
     blender -b --factory-startup --python-exit-code 1 -P blender/armes_base.py -- [--clips visee,tirer,recharger,marche]
-        [--passe 1] [--film 10] [--fbx] [--controle]
+        [--passe 1] [--film 10] [--fbx] [--controle] [--perso camille]
 
 Entrées : out/pilote_carabine/base/*.fbx (`tools/armes_base_unreal.py`). Sorties : out/pilote_carabine/passes/pN/ et unreal/.
-L'os `ik_hand_gun` porte la trajectoire de l'arme : c'est là qu'il faut l'attacher dans le jeu (la main droite la quitte)."""
+L'os `ik_hand_gun` porte la trajectoire de l'arme : c'est là qu'il faut l'attacher dans le jeu (la main droite la quitte).
+
+`--perso camille` : les mains sont posées sur son squelette (animations de base retargetées, `tools/armes_camille_unreal.py`). Elle n'a pas
+d'os `ik_hand_gun` : l'arme s'attache à sa main gauche, qui ne la lâche jamais (décalage constant écrit dans le .json)."""
 import argparse
 import json
 import math
@@ -58,11 +61,28 @@ def scalaire(cles, t):
     return a + (b - a) * w
 
 
+# ---------------------------------------------------------------- les personnages
+
+# oeil : depuis l'os de la tête (devant, gauche, haut) ; creux : de l'articulation de l'épaule vers le creux (dedans, haut) ;
+# taille : réduit les places de l'arme données près du corps ; fut : la main gauche recule sur le fût quand le bras est plus court
+# peau : mesurer aussi l'arme qui entre dans le corps et le visage (seulement pour un personnage à la forme précise)
+PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.032, .068), "creux": (.078, -.006),
+                    "taille": 1.0, "fut": 1.0, "tete": .082, "buste": .10, "sortie": "", "coude_d": (-.30, -.50, -.82),
+                    "hausse_epaule": 5, "regard": None, "plaque": (0,)},
+          "camille": {"base": "base_camille", "corps": "corps.fbx", "oeil": (.0813, -.030, .0595), "creux": (.060, -.018),
+                      "taille": .87, "fut": .65, "tete": .076, "buste": .085, "sortie": "camille",
+                      # coude droit plus écarté (poitrine) ; l'arme portée par la main gauche, qui ne glisse donc jamais dessus
+                      "coude_d": (-.26, -.66, -.70), "porte_gauche": True, "visage": "visage.fbx",
+                      "hausse_epaule": 15, "regard": 12, "plaque": (-.05, -.025, 0, .025)}}
+
 # ---------------------------------------------------------------- squelette et clips
 
 class Manny:
-    def __init__(self):
-        bpy.ops.import_scene.fbx(filepath=os.path.join(DOSSIER, "base", "SKM_Manny.fbx"))
+    """Squelette d'un personnage aux noms d'os du mannequin (Manny, ou un MetaHuman)."""
+
+    def __init__(self, fiche):
+        self.fiche = fiche
+        bpy.ops.import_scene.fbx(filepath=os.path.join(DOSSIER, fiche["base"], fiche["corps"]))
         self.arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
         self.maillages = [o for o in bpy.data.objects if o.type == "MESH"]
         bpy.context.view_layer.update()
@@ -89,8 +109,51 @@ class Manny:
             self.repos_local[n] = self.repos[p].inverted() @ self.repos[n] if p else self.repos[n].copy()
         for pb in self.arm.pose.bones:
             pb.rotation_mode = "QUATERNION"
+        self.visage = self._visage()
         self.paume = {c: self._paume(c) for c in "rl"}
         self.creux = self._creux()
+
+    def _visage(self):
+        """Le visage d'un MetaHuman est un maillage à part, avec la peau du cou et du décolleté ; il suit les mêmes os que le corps."""
+        if not self.fiche.get("visage"):
+            return []
+        avant = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(DOSSIER, self.fiche["base"], self.fiche["visage"]))
+        neufs = [x for x in bpy.data.objects if x not in avant]
+        bpy.context.view_layer.update()
+        peaux = [x for x in neufs if x.type == "MESH"]
+        mondes = {x: x.matrix_world.copy() for x in peaux}
+        os_visage = next(x for x in neufs if x.type == "ARMATURE").data.bones
+        connus = set(self.arm.data.bones.keys())
+
+        def porteur(nom):
+            """L'os du corps qui porte un os propre au visage : son premier parent que le corps connaît."""
+            b = os_visage.get(nom)
+            while b is not None and b.name not in connus:
+                b = b.parent
+            return b.name if b is not None else "head"
+
+        for x, m in mondes.items():
+            x.parent = None
+            x.modifiers.clear()
+            x.data.transform(m)
+            x.matrix_world = Matrix()
+            x.color = (.72, .55, .46, 1)
+            noms = {g.index: g.name for g in x.vertex_groups}
+            poids = [{} for _ in x.data.vertices]
+            for s_ in x.data.vertices:
+                for g in s_.groups:
+                    n = porteur(noms[g.group])
+                    poids[s_.index][n] = poids[s_.index].get(n, 0.0) + g.weight
+            x.vertex_groups.clear()
+            for i, d in enumerate(poids):
+                for n, w in d.items():
+                    (x.vertex_groups.get(n) or x.vertex_groups.new(name=n)).add([i], w, "REPLACE")
+            x.modifiers.new("corps", "ARMATURE").object = self.arm
+        for x in [x for x in neufs if x not in peaux]:
+            bpy.data.objects.remove(x)
+        bpy.context.view_layer.update()
+        return peaux
 
     def pos(self, n):
         return self.repos[n].translation
@@ -111,19 +174,20 @@ class Manny:
     def _creux(self):
         """Creux de l'épaule droite, depuis l'articulation : (devant, vers la gauche, haut)."""
         ep = self.pos("upperarm_r")
-        dedans, haut = .078, -.006
+        dedans, haut = self.fiche["creux"]
         loin = []
-        for m in self.maillages:
+        for m in self.maillages + self.visage:
             arbre = BVHTree.FromPolygons([m.matrix_world @ s.co for s in m.data.vertices], [list(q.vertices) for q in m.data.polygons])
-            touche = arbre.ray_cast(ep + v(.5, dedans, haut), -AV, 1.0)[0]
-            if touche:
-                loin.append((touche - ep).dot(AV))
+            for dz in self.fiche["plaque"]:                   # toute la plaque de couche, pas seulement son milieu
+                touche = arbre.ray_cast(ep + v(.5, dedans, haut + dz), -AV, 1.0)[0]
+                if touche and (touche - ep).dot(AV) > 0:
+                    loin.append((touche - ep).dot(AV) - (.008 if dz else 0))
         return (max(loin) if loin else .07, dedans, haut)
 
     def lit_clip(self, nom):
         """[{os : transformation par rapport au parent}] à 30 images par seconde, sans le déplacement de la racine."""
         avant = set(bpy.data.objects)
-        bpy.ops.import_scene.fbx(filepath=os.path.join(DOSSIER, "base", nom + ".fbx"), anim_offset=0)
+        bpy.ops.import_scene.fbx(filepath=os.path.join(DOSSIER, self.fiche["base"], nom + ".fbx"), anim_offset=0)
         neufs = [o for o in bpy.data.objects if o not in avant]
         src = next(o for o in neufs if o.type == "ARMATURE")
         debut, fin = (int(round(x)) for x in src.animation_data.action.frame_range)
@@ -184,7 +248,7 @@ def tourne(point, q):
 # ---------------------------------------------------------------- la carabine
 
 class Carabine:
-    def __init__(self):
+    def __init__(self, avancee=1.0):
         with open(os.path.join(RACINE, "data", "armes", "referentiel.json"), encoding="utf-8") as fh:
             self.fiche = json.load(fh)["armes"][ARME]
         self.os = {o["nom"]: o for o in self.fiche["os"]}
@@ -192,6 +256,7 @@ class Carabine:
         self.crosse = m(self.fiche["tenue"]["appui_epaule"])
         self.hausse = m(self.fiche["tir_et_effets"]["visee"]["hausse"])
         self.fut = m(self.fiche["tenue"]["main_gauche"])
+        self.fut.x *= avancee
         self.levier_pivot = m(self.os["levier"]["pivot"])
         self.boucle = Vector((.012, 0, -.058))                 # creux de la boucle du levier, où passent les doigts
         self.fenetre = Vector((.085, -.024, .006))             # fenêtre de chargement, flanc droit du boîtier
@@ -209,12 +274,36 @@ class Carabine:
         return 0.0
 
 
+def metal_de_l_arme(fiche):
+    """La surface de l'arme au repos, dans son repère (x canon, y gauche, z haut)."""
+    avant = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(RACINE, fiche["fichiers"]["glb"]))
+    neufs = [x for x in bpy.data.objects if x not in avant]
+    for x in neufs:
+        x.animation_data_clear()
+    bpy.context.view_layer.update()
+    racine = next((x for x in neufs if x.type == "ARMATURE" and x.parent is None), neufs[0])
+    inv = racine.matrix_world.inverted()
+    sommets, faces = [], []
+    for x in neufs:
+        if x.type == "MESH":
+            e = x.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            n0 = len(sommets)
+            sommets += [inv @ e.matrix_world @ s.co for s in e.data.vertices]
+            faces += [[n0 + i for i in f.vertices] for f in e.data.polygons]
+    for x in neufs:
+        bpy.data.objects.remove(x)
+    return BVHTree.FromPolygons(sommets, faces)
+
+
 # ---------------------------------------------------------------- les gestes
 
 class Atelier:
     def __init__(self, rig, arme):
         self.rig, self.arme = rig, arme
         self.clips = {}
+        self.metal = metal_de_l_arme(arme.fiche)
+        self.serrage, self.contact = {}, {}
         ads = self.clip("MF_Rifle_Idle_ADS")[0]
         W = rig.monde(ads)
         # prise d'Epic : l'arme tenue droit devant, poignée au creux de la main droite
@@ -232,14 +321,21 @@ class Atelier:
         """À partir d'une image de visée : épaule droite montée, cou penché et tête inclinée pour que l'œil tombe sur la ligne de
         visée d'une crosse calée au creux de l'épaule. Renvoie (rotations imposées aux os, pose de l'arme)."""
         rig, a = self.rig, self.arme
-        clav = Quaternion(AV, math.radians(-5)) @ Quaternion(Z, math.radians(-8))
+        clav = Quaternion(AV, math.radians(-rig.fiche["hausse_epaule"])) @ Quaternion(Z, math.radians(-8))
         repos_tete = rig.repos["head"].to_quaternion()
-        oeil_local = rig.repos["head"].inverted() @ (rig.pos("head") + v(.092, -.032, .068))
+        oeil_local = rig.repos["head"].inverted() @ (rig.pos("head") + v(*rig.fiche["oeil"]))
 
         def essai(penche, incline):
             q = Quaternion(GAUCHE, math.radians(penche)) @ Quaternion(AV, math.radians(incline))
-            impose = {"clavicle_r": tourne(None, clav), "neck_01": tourne(None, Quaternion().slerp(q, .6)),
-                      "head": tourne(None, Quaternion().slerp(q, .35))}
+            cou, tete = Quaternion().slerp(q, .6), Quaternion().slerp(q, .35)
+            regard = rig.fiche["regard"]
+            if regard is not None:        # le cou s'avance, la tête se redresse : le regard reste presque à l'horizontale
+                cou = Quaternion(GAUCHE, math.radians(penche)) @ Quaternion(AV, math.radians(incline * .6))
+                avant_ = rig.monde(L, {"clavicle_r": tourne(None, clav), "neck_01": tourne(None, cou)})["head"].to_quaternion()
+                f_ = avant_ @ repos_tete.inverted() @ AV
+                baisse = math.atan2(-f_.z, math.hypot(f_.x, f_.y))
+                tete = Quaternion(GAUCHE, math.radians(regard) - baisse) @ Quaternion(AV, math.radians(incline * .4))
+            impose = {"clavicle_r": tourne(None, clav), "neck_01": tourne(None, cou), "head": tourne(None, tete)}
             W = rig.monde(L, impose)
             ep = W["upperarm_r"].translation
             devant, dedans, haut = rig.creux
@@ -259,7 +355,25 @@ class Atelier:
             p = min(max(p - (f.x * dr.y - dr.x * f.y) / det, -35.0), 35.0)
             r = min(max(r - (dp.x * f.y - f.x * dp.y) / det, -22.0), 22.0)
         impose, origine, ecart = essai(p, r)
-        del repos_tete
+        if rig.fiche["regard"] is not None:
+            # la peau bouge avec la pose : on avance la crosse jusqu'à ce que toute la plaque affleure (8 mm dans les vêtements)
+            W = rig.monde(L, impose)
+            GA.applique(rig, *rig.base(W))
+            graphe = bpy.context.evaluated_depsgraph_get()
+            arbres = []
+            for m in rig.maillages:
+                e = m.evaluated_get(graphe)
+                arbres.append(BVHTree.FromPolygons([e.matrix_world @ s_.co for s_ in e.data.vertices], [list(f.vertices) for f in e.data.polygons]))
+            axe, pousse = C @ X, 0.0
+            for dz in (-.05, -.025, 0, .025, .05):
+                for dy in (-.016, .016):
+                    point = origine + C @ (a.crosse + Vector((0, dy, dz)))
+                    for arbre in arbres:
+                        touche = arbre.ray_cast(point + axe * .16, -axe, .26)[0]
+                        if touche:
+                            pousse = max(pousse, (touche - point).dot(axe) - .008)
+            origine = origine + axe * min(pousse, .06)
+            print("EPAULE cou", round(p, 1), "incline", round(r, 1), "écart œil", round(ecart.length * 100, 1), "cm ; crosse avancée de", round(pousse * 100, 1), "cm")
         return impose, mat(origine, C), ecart
 
     # ---- bras ----
@@ -346,18 +460,110 @@ class Atelier:
                     pile += [e for e in rig.ordre if rig.parent[e] == courant]
             del f_w
 
+    def chaine(self, W, c, doigt, angles):
+        """Les points d'un doigt plié de `angles`, sans toucher à la pose : les deux dernières articulations et le bout."""
+        rig = self.rig
+        _, n_l, _ = rig.paume[c]
+        os_ = [f"{doigt}_0{i}_{c}" for i in (1, 2, 3)]
+        q_repos = rig.repos[f"hand_{c}"].to_quaternion()
+        n_w = q_repos @ n_l
+        vers_ou = (n_w - (rig.pos(f"index_01_{c}") - rig.pos(f"pinky_01_{c}")).normalized() * .9).normalized() if doigt == "thumb" else n_w
+        axe = (rig.pos(os_[1]) - rig.pos(os_[0])).normalized().cross(vers_ou).normalized()
+        main_q = W[f"hand_{c}"].to_quaternion()
+        avant, cumul, points = W[rig.parent[os_[0]]], 0.0, []
+        for os_nom, angle in zip(os_, angles):
+            cumul += angle
+            place = (avant @ rig.repos_local[os_nom]).translation
+            q = main_q @ q_repos.inverted() @ Quaternion(axe, math.radians(cumul)) @ rig.repos[os_nom].to_quaternion()
+            avant = mat(place, q)
+            points.append(place)
+        bout = rig.pos(os_[2]) + (rig.pos(os_[2]) - rig.pos(os_[1])) * .9
+        points.append(avant @ (rig.repos[os_[2]].inverted() @ bout))
+        return points
+
+    def serre(self, W, c, formes, arme):
+        """Referme chaque doigt jusqu'au contact de l'arme (facteur sur ses angles)."""
+        rel = arme.inverted() @ W[f"hand_{c}"]
+        cle = (c, tuple(round(x * 400) for x in rel.translation), tuple(round(x * 40) for x in rel.to_quaternion()))
+        rendu = []
+        for doigt, angles, poids in formes:
+            if poids <= 0:
+                rendu.append((doigt, angles, poids))
+                continue
+            k = self.serrage.get((*cle, doigt))
+            if k is None:
+                k = self.serrage[(*cle, doigt)] = self.facteur(W, c, doigt, angles, arme)
+            # la main qui s'approche ou s'en va garde la forme d'Epic à proportion
+            rendu.append((doigt, tuple(a * (1 + (k - 1) * poids) for a in angles), poids))
+        return rendu
+
+    def facteur(self, W, c, doigt, angles, arme):
+        rayon = .0095 if doigt == "thumb" else .0075
+        inv = arme.inverted()
+
+        def jeu(k):
+            """Distance (m) de la peau du doigt à l'arme ; négative : dedans."""
+            pts = [inv @ p for p in self.chaine(W, c, doigt, [a * k for a in angles])]
+            pire = 1.0
+            for a_, b_ in zip(pts, pts[1:]):
+                for t in (.25, .5, .75, 1.0):
+                    p = a_.lerp(b_, t)
+                    q, n, _, d = self.metal.find_nearest(p, .05)
+                    if q is None:
+                        continue
+                    pire = min(pire, (-d if (p - q).dot(n) < 0 and d < .02 else d) - rayon)
+            return pire
+
+        debut = -.7 if doigt == "thumb" else .25                          # le pouce peut avoir à s'ouvrir
+        essais = [debut + .07 * i for i in range(int((1.58 - debut) / .07) + 1)]
+        jeux = [jeu(k) for k in essais]
+        touche = next((i for i, g in enumerate(jeux) if g < -.0015), None)
+        if touche is None:                                                # rien à serrer : au plus près, sans crispation
+            i = min(range(len(essais)), key=lambda i: (abs(jeux[i]), abs(essais[i] - 1)))
+        elif touche == 0:                                                 # la main elle-même est trop près : forme de base
+            i = min(range(len(essais)), key=lambda i: abs(essais[i] - 1))
+        else:
+            i = touche - 1
+        if jeux[i] < .03:                                                 # main au loin (rechargement) : pas une prise
+            self.contact[(c, doigt)] = max(self.contact.get((c, doigt), -1.0), jeux[i] * 100)
+        return essais[i]
+
     # ---- composition d'une image ----
     def image(self, L, impose, arme, droite, gauche, poignee=True):
         """droite / gauche : None (main d'Epic) ou (creux visé, orientation, coude)."""
         rig = self.rig
         W = rig.monde(L, impose)
         erreurs = {}
+        porte = rig.fiche.get("porte_gauche") and arme is not None and gauche is not None
+        if porte:
+            S = W["upperarm_l"].translation
+            portee = (W["lowerarm_l"].translation - S).length + (W["hand_l"].translation - W["lowerarm_l"].translation).length - .012
+            bras_tendu = gauche[0] - gauche[1] @ rig.paume["l"][0] - S
+            if bras_tendu.length > portee:
+                # bras trop court : l'épaule gauche s'avance d'abord (jusqu'à 16°), l'arme ne recule que pour le reste
+                C_ = W["clavicle_l"].translation
+                levier = S - C_
+                angle = min((bras_tendu.length - portee) / max(levier.length, .05), math.radians(16))
+                q_ = Quaternion(levier.cross(bras_tendu).normalized(), angle)
+                epaule_g = {"clavicle_l"}
+                for n_ in rig.ordre:
+                    if n_ in epaule_g or rig.parent[n_] in epaule_g:
+                        epaule_g.add(n_)
+                        W[n_] = mat(C_ + q_ @ (W[n_].translation - C_), q_ @ W[n_].to_quaternion())
+                S = W["upperarm_l"].translation
+                bras_tendu = gauche[0] - gauche[1] @ rig.paume["l"][0] - S
+            if bras_tendu.length > portee:
+                decale = bras_tendu.normalized() * (portee - bras_tendu.length)
+                arme.translation += decale                    # sur place : l'appelant garde la même matrice
+                gauche = (gauche[0] + decale, *gauche[1:])
+                if droite is not None and poignee:
+                    droite = (droite[0] + decale, *droite[1:])
         for c, cible in (("r", droite), ("l", gauche)):
             if cible is None:
                 continue
             creux, q, coude = cible
             poignet = creux - q @ rig.paume[c][0]
-            if c == "l" and arme is not None:
+            if c == "l" and arme is not None and not porte:
                 S = W["upperarm_l"].translation
                 portee = (W["lowerarm_l"].translation - S).length + (W["hand_l"].translation - W["lowerarm_l"].translation).length - .012
                 axe, recul = arme.to_quaternion() @ X, 0.0
@@ -368,7 +574,7 @@ class Atelier:
         for n, m in (("ik_hand_gun", arme), ("ik_hand_r", W["hand_r"]), ("ik_hand_l", W["hand_l"])):
             if n in W:
                 W[n] = m.copy()
-        self.forme_fut(W)
+        self.forme_fut(W, arme if gauche is not None else None)
         if droite is not None and poignee:
             self.forme_poignee(W)
         return W, erreurs
@@ -386,7 +592,7 @@ class Atelier:
         ql = Quaternion(Y, math.radians(angle))
         centre = a.levier_pivot + ql @ (centre - a.levier_pivot)
         q = Quaternion(Y, math.radians(angle * .72)) @ q
-        return arme @ centre, arme.to_quaternion() @ q, (v(-.30, -.50, -.82), coude) if coude else None
+        return arme @ centre, arme.to_quaternion() @ q, (v(*self.rig.fiche["coude_d"]), coude) if coude else None
 
     def au_fut(self, arme, coude=.55):
         """Main gauche en berceau sous le fût, paume vers le haut, doigts remontant sur le flanc droit."""
@@ -396,11 +602,14 @@ class Atelier:
     def forme_poignee(self, W, poids=1.0, index=True):
         d = [("middle", (52, 66, 42), poids), ("ring", (58, 70, 42), poids), ("pinky", (64, 72, 42), poids), ("thumb", (10, 22, 26), poids)]
         d.append(("index", (18, 32, 28), poids) if index else ("index", (40, 58, 40), poids))
-        self.doigts(W, "r", d)
+        self.doigts(W, "r", d)          # forme fixe : les doigts passent DANS la boucle du levier, que le serrage prendrait pour un obstacle
 
-    def forme_fut(self, W):
-        self.doigts(W, "l", [("index", (20, 30, 22), 1), ("middle", (22, 34, 24), 1), ("ring", (24, 36, 26), 1), ("pinky", (26, 38, 28), 1),
-                             ("thumb", (14, 20, 22), 1)])
+    def forme_fut(self, W, arme=None):
+        d = [("index", (20, 30, 22), 1), ("middle", (22, 34, 24), 1), ("ring", (24, 36, 26), 1), ("pinky", (26, 38, 28), 1),
+             ("thumb", (14, 20, 22), 1)]
+        if arme is not None:
+            d = self.serre(W, "l", d, arme)
+        self.doigts(W, "l", d)
 
     # ---- visée ----
     def visee(self):
@@ -460,10 +669,9 @@ class Atelier:
     # ---- chargement par la fenêtre, cartouche après cartouche ----
     def recharger(self):
         src = self.clip("MM_Rifle_Reload")
-        impose, epaulee, _ = self.epaule(self.clip("MF_Rifle_Idle_ADS")[0])
-        del impose
         brut = lambda W: W["hand_r"] @ self.prise_d.inverted()
         cartouches = 3
+        rig_t = self.rig.fiche["taille"]
         debut, cycle = 24, 29
         duree = debut + cartouches * cycle + 30
         # le buste et la tête d'Epic, étirés : il se penche sur l'arme, y reste le temps de charger, puis se redresse
@@ -480,14 +688,14 @@ class Atelier:
             W = self.rig.monde(L)
             torse = W["spine_05"]
             # l'arme descend à hauteur de poitrine, canon relevé vers la gauche, fenêtre tournée vers le haut
-            centre = torse.translation + v(.27, -.13, -.085)
+            centre = torse.translation + v(.27, -.13, -.085) * rig_t
             q_bas = Quaternion(Z, math.radians(24)) @ C @ Quaternion(Y, math.radians(-14)) @ Quaternion(X, math.radians(-58))
             arme = mat(arme0.translation.lerp(centre, charge), arme0.to_quaternion().slerp(q_bas, charge))
             pg, qg, _ = self.a_la_poignee(arme)
             qa = arme.to_quaternion()
             fenetre = arme @ self.arme.fenetre
             dehors = qa @ Vector((0, -1, 0))
-            ceinture = W["pelvis"].translation + v(.13, -.20, .10)
+            ceinture = W["pelvis"].translation + v(.13, -.20, .10) * rig_t
             q_pince = self.main_sur("r", Vector(), qa @ Vector((.42, .80, -.20)), qa @ Vector((.10, -.25, -1.0)))[1]
             q_poche = Quaternion(AV, math.radians(18)) @ Quaternion(GAUCHE, math.radians(42)) @ W0["hand_r"].to_quaternion()
             n = (k - debut) / cycle
@@ -537,7 +745,7 @@ class Atelier:
             lacet_buste = math.atan2(tour.dot(GAUCHE), tour.dot(AV))
             q = Quaternion(Z, lacet_buste * .5 + math.radians(27 + 2.0 * math.sin(2 * math.pi * u))) @ C \
                 @ Quaternion(Y, math.radians(17 + 1.6 * pas)) @ Quaternion(X, math.radians(-14))
-            arme = mat(torse + v(.200, -.098, -.248 + .006 * pas), q)
+            arme = mat(torse + v(.200, -.098, -.248 + .006 * pas) * self.rig.fiche["taille"], q)
             releve = {"spine_02": tourne(None, Quaternion(GAUCHE, math.radians(-4))),
                       "neck_01": tourne(None, Quaternion(GAUCHE, math.radians(-6))), "head": tourne(None, Quaternion(GAUCHE, math.radians(-6)))}
             droite = self.a_la_poignee(arme)[:2] + ((v(-.35, -1.0, -.15), .85),)            # coude écarté : l'avant-bras passe hors de la crosse
@@ -552,9 +760,10 @@ CLIPS = ("visee", "tirer", "recharger", "marche")
 
 def mesures(atelier, suite):
     rig, a = atelier.rig, atelier.arme
-    oeil_local = rig.repos["head"].inverted() @ (rig.pos("head") + v(.092, -.032, .068))
+    oeil_local = rig.repos["head"].inverted() @ (rig.pos("head") + v(*rig.fiche["oeil"]))
     r = {"main_d_cm": 0.0, "main_g_cm": 0.0, "saut_cm": 0.0, "traverse_cm": 0.0, "tete_cm": 0.0, "oeil_visee_cm": 0.0}
-    prec = None
+    prec = socle = None
+    crosse = []
     for k, im in enumerate(suite):
         W, arme = im["W"], im["arme"]
         for c, cle in (("r", "main_d_cm"), ("l", "main_g_cm")):
@@ -570,25 +779,67 @@ def mesures(atelier, suite):
         bas, haut = W["pelvis"].translation, W["spine_05"].translation
         for i in range(21):
             p = arme @ Vector((a.crosse.x + .03 + i * .045, 0, 0))
-            r["traverse_cm"] = max(r["traverse_cm"], round(GA.dans_capsule(p, bas, haut, .10) * 100, 1))
+            r["traverse_cm"] = max(r["traverse_cm"], round(GA.dans_capsule(p, bas, haut, rig.fiche["buste"]) * 100, 1))
         tete = W["head"] @ (rig.repos["head"].inverted() @ (rig.pos("head") + v(.015, 0, .075)))
         for i in range(30):
             p = arme @ Vector((a.crosse.x + i * .02, 0, -.02 if i < 10 else .02))
-            r["tete_cm"] = max(r["tete_cm"], round(max(0.0, .082 - (p - tete).length) * 100, 1))
+            r["tete_cm"] = max(r["tete_cm"], round(max(0.0, rig.fiche["tete"] - (p - tete).length) * 100, 1))
+        porte = W["hand_l"].inverted() @ arme
+        socle = socle or porte
+        r["prise_g_varie_cm"] = max(r.get("prise_g_varie_cm", 0.0), round((porte.translation - socle.translation).length * 100, 1))
         if im["epaulee"]:
+            crosse.append((arme @ a.crosse - W["upperarm_r"].translation).length)
             oeil = W["head"] @ oeil_local
             ligne = arme @ Vector((oeil.x * 0, 0, a.hausse.z + .006))
             axe = arme.to_quaternion() @ X
             d = oeil - ligne
             r["oeil_visee_cm"] = max(r["oeil_visee_cm"], round((d - axe * d.dot(axe)).length * 100, 1))
+    if crosse:
+        r["crosse_epaule_cm"] = round(100 * sum(crosse) / len(crosse), 1)
     return r
+
+
+def dans_la_peau(rig, suite, arme_objets, racine, peaux, pas=4):
+    """Profondeur (cm) dont l'arme entre dans le corps ou le visage, hors des deux mains qui la tiennent.
+    Les deux peaux sont ouvertes (au cou) : un point est dedans si presque tous les rayons qui en partent touchent la peau."""
+    directions = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+    pire, ou = 0.0, ""
+    for k in range(0, len(suite), pas):
+        W = suite[k]["W"]
+        GA.applique(rig, *rig.base(W))
+        racine.matrix_world = suite[k]["arme"]
+        graphe = bpy.context.evaluated_depsgraph_get()
+        sommets, faces = [], []
+        for x in peaux["corps"] + peaux["visage"]:
+            e = x.evaluated_get(graphe)
+            n0 = len(sommets)
+            sommets += [e.matrix_world @ s_.co for s_ in e.data.vertices]
+            faces += [[n0 + i for i in f.vertices] for f in e.data.polygons]
+        arbre = BVHTree.FromPolygons(sommets, faces)
+        mains = [(W[f"hand_{c}"].translation + W[f"middle_01_{c}"].translation) / 2 for c in "rl"]
+        for x in arme_objets:
+            if x.type != "MESH":
+                continue
+            e = x.evaluated_get(graphe)
+            for s_ in list(e.data.vertices)[::5]:
+                p = e.matrix_world @ s_.co
+                if min((p - h).length for h in mains) < .11:
+                    continue
+                d = arbre.find_nearest(p, .09)[3]
+                if d is None or d <= pire or sum(arbre.ray_cast(p, r_, .5)[0] is not None for r_ in directions) < 5:
+                    continue
+                pire = d
+                ici = suite[k]["arme"].inverted() @ p
+                ou = f"image {k}, sur l'arme à x {ici.x * 100:.0f} y {ici.y * 100:.0f} z {ici.z * 100:.0f} cm"
+    return round(pire * 100, 1), ou
 
 
 # ---------------------------------------------------------------- images
 
 VUES = {"trois_quarts": (v(2.2, -2.2, .7), 2.0, None), "profil": (v(0, -3, .25), 2.0, None),
         "gauche": (v(1.8, 2.4, .7), 2.0, None), "gros_plan": (v(.9, -1.6, .7), .85, "arme"),
-        "mains": (v(.15, -1.0, .12), .52, "arme"), "dessous": (v(.3, .9, -.45), .60, "arme"), "devant": (v(2.0, -.35, .25), .95, "tete")}
+        "mains": (v(.15, -1.0, .12), .52, "arme"), "dessous": (v(.3, .9, -.45), .60, "arme"), "devant": (v(2.0, -.35, .25), .95, "tete"),
+        "dessus": (v(-.15, .02, 1.6), .80, "tete"), "epaule": (v(-1.2, -.7, 1.0), .70, "tete"), "joue": (v(.5, 2.0, .15), .60, "tete")}
 
 
 def cadre(cam, vue, W, arme):
@@ -616,25 +867,22 @@ def main():
     ap.add_argument("--video", action="store_true", help="toutes les images, pour un film à regarder (trois-quarts et gros plan)")
     ap.add_argument("--fbx", action="store_true")
     ap.add_argument("--controle", action="store_true")
+    ap.add_argument("--perso", default="manny", choices=PERSOS)
     o = ap.parse_args(a)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    rig = Manny()
-    arme = Carabine()
+    fiche = PERSOS[o.perso]
+    rig = Manny(fiche)
+    arme = Carabine(fiche["fut"])
     atelier = Atelier(rig, arme)
     noms = o.clips.split(",")
     suites = {n: list(getattr(atelier, n)()) for n in noms}
-    sortie = os.path.join(DOSSIER, "passes", f"p{o.passe}")
+    print("DOIGTS écart à l'arme (cm, peau à métal)", {f"{d}_{c}": round(v, 1) for (c, d), v in sorted(atelier.contact.items())})
+    sortie = os.path.join(DOSSIER, fiche["sortie"], "passes", f"p{o.passe}")
     os.makedirs(sortie, exist_ok=True)
 
-    if o.controle:
-        bilan = {n: mesures(atelier, s) for n, s in suites.items()}
-        for n, b in bilan.items():
-            print("MESURE", n, len(suites[n]), "images", json.dumps(b))
-        with open(os.path.join(sortie, "mesures.json"), "w", encoding="utf-8") as fh:
-            json.dump(bilan, fh, indent=1)
-
-    if o.film or o.video:
+    peau = o.controle and fiche.get("visage")
+    if o.film or o.video or peau:
         cam = GA.studio()
         bpy.context.scene.render.resolution_x = bpy.context.scene.render.resolution_y = 420
         for m in rig.maillages:
@@ -647,7 +895,8 @@ def main():
             x.color = (.13, .10, .08, 1)
         racine = next((x for x in objets if x.type == "ARMATURE" and x.parent is None), objets[0])
         balle = cartouche()
-        for nom, suite in suites.items():
+        peaux = {"corps": rig.maillages, "visage": rig.visage}
+        for nom, suite in (suites.items() if o.film or o.video else ()):
             vues = ("trois_quarts", "gros_plan") if o.video else o.vues.split(",")
             indices = range(len(suite)) if o.video else [round(i * (len(suite) - 1) / (o.film - 1)) for i in range(o.film)]
             for vue in vues:
@@ -674,12 +923,22 @@ def main():
                     bpy.context.scene.render.filepath = os.path.join(sortie, dossier, f"{nom}__{vue}__{rang:03d}.png")
                     bpy.ops.render.render(write_still=True)
 
+    if o.controle:
+        bilan = {n: mesures(atelier, s) for n, s in suites.items()}
+        if peau:
+            for n, b in bilan.items():
+                b["peau_cm"], b["peau_ou"] = dans_la_peau(rig, suites[n], objets, racine, peaux)
+        for n, b in bilan.items():
+            print("MESURE", n, len(suites[n]), "images", json.dumps(b))
+        with open(os.path.join(sortie, "mesures.json"), "w", encoding="utf-8") as fh:
+            json.dump(bilan, fh, indent=1)
+
     if o.fbx:
         arm = rig.arm
         for x in [x for x in bpy.data.objects if x != arm and x not in rig.maillages]:
             bpy.data.objects.remove(x)
         arm.name = "root"
-        dossier = os.path.join(DOSSIER, "unreal")
+        dossier = os.path.join(DOSSIER, fiche["sortie"], "unreal")
         scene = bpy.context.scene
         # SK_Mannequin est en centimètres, os « root » à l'échelle 1 : sans cela Unreal garde l'échelle 100 à la racine et le personnage est géant
         scene.unit_settings.system, scene.unit_settings.scale_length = "METRIC", .01
@@ -702,9 +961,12 @@ def main():
                     for e_ in arme.fiche["animations"]["rearmer"]["evenements"] if e_["nom"] != "pret"]
             if nom == "recharger":
                 evenements = [{"image": k, "nom": "cartouche_inseree"} for k, im in enumerate(suite) if im.get("insertion")]
+            porte = suite[0]["W"]["hand_l"].inverted() @ suite[0]["arme"]
+            attache = {"arme_sur_os": "ik_hand_gun"} if "ik_hand_gun" in rig.ordre else {
+                "arme_sur_os": "hand_l", "decalage_m": [round(x, 4) for x in porte.translation], "rotation_wxyz": [round(x, 5) for x in porte.to_quaternion()]}
             with open(os.path.join(dossier, f"A_{ARME}_{nom}.json"), "w", encoding="utf-8") as fh:
-                json.dump({"images": len(images), "ips": IPS, "arme_sur_os": "ik_hand_gun", "evenements": evenements,
-                           "animations_arme": animations_arme, "mains": [[list(im["W"][n].translation) for n in ("hand_r", "hand_l", "ik_hand_gun")] for im in suite[::10]]}, fh)
+                json.dump({"images": len(images), "ips": IPS, **attache, "evenements": evenements,
+                           "animations_arme": animations_arme, "mains": [[list(im["W"][n].translation) for n in ("hand_r", "hand_l")] + [list(im["arme"].translation)] for im in suite[::10]]}, fh)
         print("FBX", dossier)
 
 
