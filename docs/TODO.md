@@ -28,8 +28,8 @@ Chaque passe : mêmes vues avant et après, comparées à des photos (celles de 
 | Lot | Contenu | État |
 |---|---|---|
 | G1 | Plan de l'agrandissement d'après `references/garden_district/` et `docs/GARDEN.md` : nouveaux îlots, rues, tramway ; taille : doubler la surface (annoncé à l'utilisateur le 26/12, sans objection) | fait le 26/12 : 400 x 146 m, deux rues transversales, tramway et voûte de chênes prolongés (`docs/GARDEN.md`) |
-| G2 | Nouveaux manoirs inventés (pas de copie), chênes, grilles, jardins, intérieurs visitables | après G1 |
-| G3 | Vie, sons, contrôle des collisions, fluidité mesurée dans Unreal | après G2 |
+| G2 | Nouveaux manoirs inventés (pas de copie), chênes, grilles, jardins, intérieurs visitables | fait le 26/12 : douze manoirs, trois visitables (salon bleu nuit et bar, salle de bal, salon rose), jardin des Camélias. Reste : neuf maisons aux portes closes, ferronneries de galerie plus simples que sur les photos, pelouses nues au-delà des limites |
+| G3 | Vie, sons, contrôle des collisions, fluidité mesurée dans Unreal | fait le 26/12 : temps GPU stable (`docs/GARDEN.md`, « Fluidité »). Reste : à-coups et temps processeur à remesurer au calme ; sons et parcours à essayer par l’utilisateur |
 
 ## 3. Zone montagneuse (demandée le 26/12, après le Garden District)
 

@@ -56,8 +56,24 @@ def charge(nom):
         for o in set(bpy.data.objects) - avant:
             bpy.data.objects.remove(o)
         if V:
-            MAILLES[nom] = (np.concatenate(V), np.concatenate(T))
+            MAILLES[nom] = allege(np.concatenate(V), np.concatenate(T), .10 if "chene" in nom else .03 if not nom.startswith("gd_m_") else .025)
     return MAILLES[nom]
+
+
+def allege(v, t, pas):
+    """Fusion des sommets sur une grille : sans elle, les troncs de chênes et les meubles sculptés demandent plus de 20 Go pour le quartier agrandi."""
+    u, t = np.unique(t, return_inverse=True)                # les sommets du feuillage écarté ne servent plus : ils pesaient à chaque copie
+    v, t = v[u], t.reshape(-1, 3).astype(np.int32)
+    if len(t) < 6000:
+        return v, t
+    cle, inv = np.unique(np.round(v / pas).astype(np.int32), axis=0, return_inverse=True)
+    t = inv.ravel()[t]
+    t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+    _, premier = np.unique(np.sort(t, 1), axis=0, return_index=True)
+    t = t[premier]
+    u, t = np.unique(t, return_inverse=True)
+    print(f"[controle] allégé : {len(t) // 3} triangles", flush=True)
+    return (cle[u] * pas).astype(np.float32), t.reshape(-1, 3).astype(np.int32)
 
 
 def place(v, c):
@@ -73,7 +89,7 @@ DECOR_V, DECOR_T, DECOR_N, noms = [], [], [], []
 FIXE_N = []
 FIXE_V, FIXE_T, base, nf = [], [], 0, 0
 for nom, C in Q["copies"].items():
-    if nom.startswith(("cypres", "chene")) or "__verre" in nom:
+    if nom.startswith(("cypres", "chene", "gazon")) or "__verre" in nom:                 # les touffes d'herbe ne gênent personne (27 millions de triangles)
         continue
     g = charge(nom)
     if g is None:
@@ -86,6 +102,12 @@ for nom, C in Q["copies"].items():
             FIXE_V.append(w), FIXE_T.append(g[1] + nf), FIXE_N.append(np.full(len(g[1]), len(noms), np.int32))
             nf += len(w)
     noms.append(nom)
+somme = sum(map(len, DECOR_T))
+print(f"[controle] à indexer : {somme} triangles, {sum(map(len, DECOR_V))} sommets", flush=True)
+for k in sorted(range(len(noms)), key=lambda k: -len(MAILLES[noms[k]][1]) * len(Q["copies"][noms[k]]))[:8]:
+    print(f"[controle]   {noms[k]} : {len(MAILLES[noms[k]][1])} triangles x {len(Q['copies'][noms[k]])}", flush=True)
+if somme > 14_000_000:
+    raise SystemExit("[controle] trop de triangles")
 V = np.concatenate(DECOR_V)
 T = np.concatenate(DECOR_T)
 NT = np.concatenate(DECOR_N)
@@ -208,7 +230,7 @@ N["personnages fixes contrôlés"] = len(pris)
 
 
 def chaussee(x, y):
-    return -21.1 < y < -18.6 or -6.1 < y < -3.6 or 48.5 < abs(x) < 55.5
+    return -21.1 < y < -18.6 or -6.1 < y < -3.6 or any(a < x < b for a, b in Q.get("transversales", ((-55.5, -48.5), (48.5, 55.5))))
 
 
 def gene(x, y, z, cap, chien, rayon, hauteurs):
@@ -391,7 +413,7 @@ def points_hanche():
     ok = (aire > 2e-3) & (np.abs(n[:, 2]) < .35 * 2 * aire) & (np.maximum(np.maximum(A[:, 2], Bb[:, 2]), Cc[:, 2]) - np.minimum(np.minimum(A[:, 2], Bb[:, 2]), Cc[:, 2]) > .12)
     k = np.nonzero(ok)[0]
     g = np.random.default_rng(38)
-    k = g.choice(k, 90000, p=aire[k] / aire[k].sum())
+    k = g.choice(k, 180000, p=aire[k] / aire[k].sum())
     u, v = g.random(len(k)), g.random(len(k))
     r = u + v > 1
     u[r], v[r] = 1 - u[r], 1 - v[r]
@@ -403,7 +425,7 @@ def points_hanche():
 P, NN, QUI = points_hanche()
 libres, vus = {}, set()
 for p, n, qui in zip(P, NN, QUI):
-    if abs(p[0]) > 108 or abs(p[1]) > 80:
+    if abs(p[0]) > 208 or abs(p[1]) > 80:
         continue
     # un côté de la paroi doit être accessible : un sol 45 cm à 1,3 m plus bas, devant elle
     for s in (1, -1):

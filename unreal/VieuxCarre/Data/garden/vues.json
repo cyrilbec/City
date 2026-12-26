@@ -429,12 +429,494 @@
    "action": "suitO0",
    "duree": 5
   },
-  {"nom": "80_secondline", "p": [9, -3.0, 1.75], "cap": -172.6, "tangage": -1.5, "heure": 16.5, "champ": 70, "duree": 5},
-  {"nom": "81_secondline_face", "p": [2, -4.6, 1.7], "cap": -178.6, "tangage": -1.4, "heure": 17.0, "champ": 65, "duree": 3},
-  {"nom": "82_secondline_haut", "p": [4, -0.6, 5.0], "cap": -159.7, "tangage": -16.9, "heure": 15.5, "champ": 75, "duree": 3},
-  {"nom": "83_bal", "p": [-12.5, -2.2, 2.3], "cap": -5.5, "tangage": -2.8, "heure": 19.6, "champ": 75, "duree": 5},
-  {"nom": "84_bal_pres", "p": [-5.5, -0.9, 1.7], "cap": -33.9, "tangage": -4.3, "heure": 21.0, "champ": 75, "duree": 4},
-  {"nom": "85_bal_orchestre", "p": [2.5, -4.0, 1.8], "cap": 13.8, "tangage": -3.9, "heure": 21.5, "champ": 70, "duree": 4},
-  {"nom": "86_bal_haut", "p": [-13, -1.2, 4.3], "cap": -9.9, "tangage": -10.8, "heure": 22.0, "champ": 70, "duree": 4}
+  {
+   "nom": "80_secondline",
+   "p": [
+    9,
+    -3.0,
+    1.75
+   ],
+   "cap": -172.6,
+   "tangage": -1.5,
+   "heure": 16.5,
+   "champ": 70,
+   "duree": 5
+  },
+  {
+   "nom": "81_secondline_face",
+   "p": [
+    2,
+    -4.6,
+    1.7
+   ],
+   "cap": -178.6,
+   "tangage": -1.4,
+   "heure": 17.0,
+   "champ": 65,
+   "duree": 3
+  },
+  {
+   "nom": "82_secondline_haut",
+   "p": [
+    4,
+    -0.6,
+    5.0
+   ],
+   "cap": -159.7,
+   "tangage": -16.9,
+   "heure": 15.5,
+   "champ": 75,
+   "duree": 3
+  },
+  {
+   "nom": "83_bal",
+   "p": [
+    -12.5,
+    -2.2,
+    2.3
+   ],
+   "cap": -5.5,
+   "tangage": -2.8,
+   "heure": 19.6,
+   "champ": 75,
+   "duree": 5
+  },
+  {
+   "nom": "84_bal_pres",
+   "p": [
+    -5.5,
+    -0.9,
+    1.7
+   ],
+   "cap": -33.9,
+   "tangage": -4.3,
+   "heure": 21.0,
+   "champ": 75,
+   "duree": 4
+  },
+  {
+   "nom": "85_bal_orchestre",
+   "p": [
+    2.5,
+    -4.0,
+    1.8
+   ],
+   "cap": 13.8,
+   "tangage": -3.9,
+   "heure": 21.5,
+   "champ": 70,
+   "duree": 4
+  },
+  {
+   "nom": "86_bal_haut",
+   "p": [
+    -13,
+    -1.2,
+    4.3
+   ],
+   "cap": -9.9,
+   "tangage": -10.8,
+   "heure": 22.0,
+   "champ": 70,
+   "duree": 4
+  },
+  {
+   "nom": "40_dentelle",
+   "p": [
+    130,
+    -3,
+    1.75
+   ],
+   "cap": 60,
+   "tangage": 9,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "41_paon",
+   "p": [
+    162.5,
+    -4.2,
+    1.75
+   ],
+   "cap": 90,
+   "tangage": 11,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "42_brique",
+   "p": [
+    178,
+    -3,
+    1.75
+   ],
+   "cap": 55,
+   "tangage": 10,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "43_italien",
+   "p": [
+    -130,
+    -3,
+    1.75
+   ],
+   "cap": 122,
+   "tangage": 10,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "44_rotonde",
+   "p": [
+    -163,
+    -4.2,
+    1.75
+   ],
+   "cap": 90,
+   "tangage": 10,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "45_arcades",
+   "p": [
+    -180,
+    -3,
+    1.75
+   ],
+   "cap": 122,
+   "tangage": 9,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "46_perron",
+   "p": [
+    137,
+    -20.8,
+    1.75
+   ],
+   "cap": -90,
+   "tangage": 8,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "47_azur",
+   "p": [
+    169,
+    -20.8,
+    1.75
+   ],
+   "cap": -122,
+   "tangage": 8,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "48_beurre",
+   "p": [
+    180,
+    -20.8,
+    1.75
+   ],
+   "cap": -60,
+   "tangage": 9,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "49_chaux",
+   "p": [
+    -130,
+    -20.8,
+    1.75
+   ],
+   "cap": -122,
+   "tangage": 9,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "50_corail",
+   "p": [
+    -180,
+    -20.8,
+    1.75
+   ],
+   "cap": -60,
+   "tangage": 9,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "51_square",
+   "p": [
+    -162,
+    39,
+    1.9
+   ],
+   "cap": 90,
+   "tangage": 0,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "52_square_haut",
+   "p": [
+    -162,
+    24,
+    18
+   ],
+   "cap": 90,
+   "tangage": -28,
+   "heure": 10.0,
+   "champ": 85
+  },
+  {
+   "nom": "53_voie_est",
+   "p": [
+    150,
+    -10.6,
+    2.3
+   ],
+   "cap": 180,
+   "tangage": 1,
+   "heure": 10.0,
+   "champ": 75,
+   "tram": 132,
+   "action": "tramfige"
+  },
+  {
+   "nom": "54_haut_est",
+   "p": [
+    92,
+    -52,
+    32
+   ],
+   "cap": 42,
+   "tangage": -24,
+   "heure": 10.0,
+   "champ": 85
+  },
+  {
+   "nom": "55_haut_ouest",
+   "p": [
+    -92,
+    -52,
+    32
+   ],
+   "cap": 138,
+   "tangage": -24,
+   "heure": 10.0,
+   "champ": 85
+  },
+  {
+   "nom": "56_bout_est",
+   "p": [
+    196,
+    -2.5,
+    1.75
+   ],
+   "cap": 180,
+   "tangage": 3,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "57_bout_ouest",
+   "p": [
+    -196,
+    -2.5,
+    1.75
+   ],
+   "cap": 0,
+   "tangage": 3,
+   "heure": 10.0,
+   "champ": 70
+  },
+  {
+   "nom": "58_rue_nord",
+   "p": [
+    62,
+    35.5,
+    1.8
+   ],
+   "cap": 8,
+   "tangage": 3,
+   "heure": 10.0,
+   "champ": 80
+  },
+  {
+   "nom": "59_allee_manoirs",
+   "p": [
+    150,
+    -1.7,
+    1.7
+   ],
+   "cap": 10,
+   "tangage": 8,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "60_nuit_manoirs",
+   "p": [
+    130,
+    -3,
+    1.75
+   ],
+   "cap": 60,
+   "tangage": 9,
+   "heure": 21.0,
+   "champ": 75
+  },
+  {
+   "nom": "61_soir_square",
+   "p": [
+    -162,
+    39,
+    1.9
+   ],
+   "cap": 90,
+   "tangage": 2,
+   "heure": 19.3,
+   "champ": 80
+  },
+  {
+   "nom": "62_jardin_pres",
+   "p": [
+    134,
+    1.5,
+    1.7
+   ],
+   "cap": 75,
+   "tangage": 2,
+   "heure": 10.0,
+   "champ": 75
+  },
+  {
+   "nom": "63_nuit_salon",
+   "p": [
+    164.5,
+    12.7,
+    2.75
+   ],
+   "cap": 38,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "64_nuit_salon2",
+   "p": [
+    169.5,
+    17.5,
+    2.75
+   ],
+   "cap": -142,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "65_nuit_bar",
+   "p": [
+    164.6,
+    18.7,
+    2.75
+   ],
+   "cap": 42,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "66_hall_paon",
+   "p": [
+    162.5,
+    12.5,
+    2.75
+   ],
+   "cap": 90,
+   "tangage": 2,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "67_bal",
+   "p": [
+    -134.9,
+    12.5,
+    2.75
+   ],
+   "cap": 48,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "68_bal2",
+   "p": [
+    -130.5,
+    17.4,
+    2.75
+   ],
+   "cap": -132,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "69_rose",
+   "p": [
+    139.1,
+    12.2,
+    2.75
+   ],
+   "cap": 45,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "70_rose2",
+   "p": [
+    141.8,
+    17.5,
+    2.75
+   ],
+   "cap": -128,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  },
+  {
+   "nom": "71_seuil_paon",
+   "p": [
+    162.5,
+    9.3,
+    2.6
+   ],
+   "cap": 90,
+   "tangage": 4,
+   "heure": 11.0,
+   "champ": 75
+  },
+  {
+   "nom": "72_manger_rose",
+   "p": [
+    139.2,
+    18.6,
+    2.75
+   ],
+   "cap": 40,
+   "tangage": -3,
+   "heure": 11.0,
+   "champ": 85
+  }
  ]
-}
+}

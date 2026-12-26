@@ -89,6 +89,31 @@ def interieur(nom, plan, theme, meubles):
             setattr(T, k, v)
 
 
+# ------------------------------------------------------------------ plantes grimpantes : (fleur, bout de galerie -1 ou 1 ou les deux, clôtures)
+GRIMPANTES = dict(dentelle=("FL_BLANC", (-1,), False), paon=("FL_MAUVE", (1,), False), perron=("FL_MAUVE", (-1, 1), False), italien=(None, (), True),
+                  arcades=("FL_MAUVE", (-1,), True), corail=("FL_ROSE", (1,), False), beurre=("FL_ROUGE", (), True), chaux=("FL_ROSE", (), True),
+                  sauge=("FL_ROSE", (-1,), True), azur=("FL_BLANC", (1,), False), rotonde=(None, (), True))
+
+
+def grimpantes(nom, S, plan, recul):
+    """Glycines et bougainvillées : un pied qui monte au bout de la galerie et retombe en rideau, les mitoyennetés couvertes. Maillage au repère de la maison."""
+    fleur, bouts, cloture = GRIMPANTES.get(nom, (None, (), False))
+    g, V = random.Random(len(nom) * 131 + ord(nom[0])), T.Bois()
+    f = getattr(T, fleur) if fleur else None
+    W, Z1 = S["W"], plan["Z1"]
+    for c in bouts:
+        x = c * (W / 2 - .12)
+        T.lierre(V, g, (x, -.16), (x, -.16), Z1 - .2, 0., 1100, f)                      # le pied, le long du dernier poteau
+        T.lierre(V, g, (x, -.2), (x - c * 3.4, -.2), 1.0, Z1 - .45, 1300, f)            # le rideau sous le balcon
+        T.lierre(V, g, (x, -.14), (x - c * 1.8, -.14), .55, Z1 + .75, 600, f)           # et sur le garde-corps de l'étage
+    if cloture:
+        for c in (-1, 1):
+            x = c * (LARG / 2 - .2)
+            T.lierre(V, g, (x, -recul + .9), (x, -.6), 1.25, .35, 1500, f or T.FL_ROSE)
+    T.ecrit(f"gd_grimpe_{nom}_vegetation", V)
+    return f"gd_grimpe_{nom}_vegetation"
+
+
 # ------------------------------------------------------------------ pose
 Q = dict(copies={}, boites=[], lampes=[], portes=[], maisons=[], vie={}, lieux=[], emprises=[])
 
@@ -161,6 +186,8 @@ def construit():
         hx, hy = P(0, recul)
         H = lambda u, v: P(u, recul + v)
         met("gd_manoir_" + nom, hx, hy, 0, a), met(plan["vitrage"], hx, hy, 0, a)
+        if nom in GRIMPANTES:
+            met(grimpantes(nom, S, plan, recul), hx, hy, 0, a)
         boites(plan["boites"], hx, hy, a)
         (ex0, ey0), (ex1, ey1) = H(-plan["W"] / 2, 0), H(plan["W"] / 2, plan["D"])
         Q["emprises"].append([min(ex0, ex1), min(ey0, ey1), max(ex0, ex1), max(ey0, ey1)])

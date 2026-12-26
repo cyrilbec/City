@@ -43,7 +43,8 @@ LIEUX = {
 # nom : x, y, z (m du plan), cap (degrés du plan), tangage
 for _n, (_x, _y, _z, _c, _t) in dict(gd_avenue=(-30, -2.5, 1.75, 10, 2), gd_est=(44, -2.6, 1.8, 180, 2), gd_voie=(40, -10.6, 2.3, 180, 0), gd_haute=(-60, -40, 28, 38, -24),
                                      gd_cafe=(56, -2.5, 1.8, 40, 3), gd_cimetiere=(-23, 40, 2.6, 90, -4), gd_jardin=(13, 1, 2.0, 60, -6), gd_salon=(-12.6, 11.0, 2.9, 40, -8),
-                                     gd_bout_est=(92, -2.5, 1.8, 0, 2), gd_bout_ouest=(-92, -2.5, 1.8, 180, 2)).items():
+                                     gd_bout_est=(92, -2.5, 1.8, 0, 2), gd_bout_ouest=(-92, -2.5, 1.8, 180, 2),
+                                     gd_manoirs=(150, -1.7, 1.75, 10, 4), gd_dentelle=(130, -3, 1.75, 60, 8), gd_square=(-162, 39, 1.9, 90, 0), gd_nuit=(164.5, 12.7, 2.75, 38, -3)).items():
     LIEUX[_n] = dict(lieu=(100 * _x - 300 * math.cos(math.radians(-_c)), -100 * _y - 300 * math.sin(math.radians(-_c)), 190, -_c), camera=[100 * _x, -100 * _y, 100 * _z, -_c, _t, 80], tangage=_t, tour=0)
 LIEUX["gd_course"] = dict(lieu=(-9000, 200, 190, 0), vitesse=520, cap=0, duree=34, tour=0, tangage=-4)
 

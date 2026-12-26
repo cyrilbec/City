@@ -46,6 +46,12 @@ La zone praticable passe de 200 x 146 m à 400 x 146 m (x de -200 à 200, y de -
 
 Après `gd_export.py` et `gd_lieux.py`, lancer `blender ... -P tools/gd_extension.py` puis `python unreal/scripts/garden.py`. Les rues transversales et la vitesse du tramway sont lues dans `garden.json` (`transversales`, `vitesse_tram`). Les chênes d'origine n'ont pas bougé (les nouveaux ont leur propre graine).
 
+Intérieurs visitables : `gd_interieur` avec des papiers par thème (`THEMES` de `gd_extension.py`) et des pièces remplacées (`gd_salons.py`). La porte d'un intérieur regarde forcément vers -y (le greffon ne tourne pas les vantaux) : les maisons visitables sont toutes du côté nord.
+
+Import sélectif (sans tout refaire) : `VC_BAYOU=materiaux,maillages` avec `VC_BAYOU_MAILLES=<maillages changés>` et `VC_BAYOU_MAT=<matières changées>`. Plan du quartier : `python tools/carte.py garden` (lit `ajouts_garden3.json`).
+
+Vues d'essai ajoutées : `40_*` à `62_*` (manoirs, jardin public, vues hautes, nuit), `63_*` à `72_*` (intérieurs).
+
 ## Lumière et blancs
 
 Exposition manuelle (`VCGarden.cpp`) ; les lampes des pièces (`n` = `int`) sont faibles quand la caméra est dehors de jour et montent quand elle entre. Aucun blanc peint au-dessus d'un albédo de 0,6 ; dans `tex()`, la teinte est divisée par ce que la matière applique à la photo (sans cela les crépis clairs brûlaient). Les façades (`SALI`) reçoivent le paramètre `Crasse`.
@@ -68,6 +74,14 @@ blender -b --factory-startup --python-exit-code 1 -P tools/gd_controle.py -- --a
 Au 24/12 (avant, après) : positions de trajet en collision 552 -> 0 sur environ 11 600 ; pieds hors sol 203 -> 23 ; cases de 50 cm à paroi sans collision 135 -> 0 ; meubles dans le bâti 11 -> 3 (la literie sur les trois lits, voulue). Non contrôlés : les membres pendant les animations, les croisements entre personnages en mouvement.
 
 Le vantail des portes s'ouvre à 89 degrés (à 102, lui et son bouton traversaient le promeneur au pied de l'escalier) et porte une boîte de collision, active seulement porte grande ouverte (`VCGarden.cpp`, `TickPortes`) ; `gd_controle.py` ne voit pas les vantaux.
+
+Au 26/12, quartier agrandi (après corrections) : 1 position de trajet en collision sur 27 924, pieds hors sol 72, cases sans collision 0, meubles dans le bâti 6 (la literie des six lits). Le contrôle fusionne les sommets sur une grille et ignore l'herbe en touffes : sans cela il demandait plus de 50 Go.
+
+Plantes grimpantes (glycines, bougainvillées) : `GRIMPANTES` dans `gd_extension.py`, maillages `gd_grimpe_*_vegetation`.
+
+## Fluidité (26/12, avant et après l'agrandissement)
+
+`perf.py <nom> --carte /Game/Garden/L_GardenDistrict --lieux gd_avenue,…` (3440x1440), temps GPU médian en ms. Avant / après : avenue 21,9 / 20,5 ; est 21,1 / 19,7 ; voie 18,9 / 17,9 ; vue haute 17,7 / 17,4 ; café 18,6 / 18,0 ; cimetière 14,4 / 14,6 ; jardin 17,6 / 17,4 ; salon 17,1 / 17,1 ; ancien bout est 14,3 / 15,6 ; ancien bout ouest 15,8 / 18,1 ; course 20,0 / 20,0. Nouveaux points : manoirs 18,9 ; dentelle rose 17,7 ; jardin des Camélias 17,1 ; salon bleu nuit 16,7. Mémoire vidéo au plus : 7,8 Go avant, 9,7 Go après. Les temps processeur de la série « après » ne valent rien (autres programmes actifs) : à-coups à remesurer au calme.
 
 ## Commandes
 
