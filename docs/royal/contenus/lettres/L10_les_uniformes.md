@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Frère Royal, notre société a joué à ton enterrement et n'a pas demandé un sou. L'huissier a saisi nos instruments et nos uniformes pour la dette de la salle. Notre défilé anniversaire est dimanche, le soixantième. Une société qui ne sort pas le jour de son anniversaire est une société morte, et tu sais ce que c'est. »
+« Frère Royal, notre société a joué à ton enterrement et n'a pas demandé un sou. On nous a pris nos instruments et nos uniformes pour la dette de la salle. Notre défilé anniversaire est dimanche, le soixantième. Une société qui ne sort pas le jour de son anniversaire est une société morte, et tu sais ce que c'est. »
 
 ## Service demandé
 

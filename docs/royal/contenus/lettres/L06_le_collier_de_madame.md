@@ -33,7 +33,7 @@ Gagner le collier au jeu, à la table du preneur de paris, ou le racheter avec l
 ## Couplet gagné
 
 > Madame a retrouvé ses perles
-> derrière un tiroir, quel émoi.
+> derrière un tiroir, quelle joie.
 > Monsieur son fils dort moins tranquille :
 > il a trouvé son reçu sous son toit.
 

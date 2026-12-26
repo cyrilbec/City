@@ -34,7 +34,7 @@ Remplacer la fiole par de l'eau sucrée pendant le dîner du vétérinaire. Le f
 
 > Le cheval devait dormir debout,
 > il a couru comme on se venge.
-> Qui a changé la fiole ? Un mort, c'est tout :
+> Qui a changé le flacon ? Un mort, c'est tout :
 > il aimait les courses, c'est étrange.
 
 ## Suite

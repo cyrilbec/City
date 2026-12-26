@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-Un paquet, adressé à « M. Royal, cimetière ». Dedans, la montre de Jack, et un mot : « On ne prend pas de gage à un homme qu'on a sorti de l'eau. Nanette dit que vous lisez votre courrier. Si c'est vrai : le garde-pêche nous confisque nos filets et on les revoit à vendre à trente milles d'ici. Ne venez pas pour nous. Venez pour les filets. »
+Un paquet, adressé à « M. Royal, cimetière ». Dedans, la montre de Jack, et un mot : « On ne garde pas la montre d'un homme qu'on a sorti de l'eau. Nanette dit que vous lisez votre courrier. Si c'est vrai : le garde-pêche nous prend nos filets et on les revoit à vendre à trente milles d'ici. Ne venez pas pour nous. Venez pour les filets. »
 
 ## Service demandé
 

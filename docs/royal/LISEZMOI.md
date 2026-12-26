@@ -76,10 +76,11 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 
 L'utilisateur vise une histoire du niveau des meilleurs récits de jeu en monde ouvert (il cite *Red Dead Redemption 2*). On n'en emprunte rien : ni nom, ni personnage, ni scène, ni réplique (bible, section 1). Ce que ce niveau demande, et sur quoi relire chaque texte :
 
+- **Des mots simples, une langue parlée** (demande du 26/12/2026). Tout ce que le joueur lit ou entend emploie des mots de tous les jours : « pommade », pas « camphre » ; « pressing », pas « teinturerie » ; « ciment », pas « mortier ». Les gens parlent comme dans la vie : phrases courtes, « je sais pas », « y a », pas de belle formule ni de mot d'auteur. Si une réplique sonne écrite, on la coupe ou on la dit plus bêtement. Seuls restent les mots du pays que le jeu explique en les montrant (krewe, *den*, doublon, flambeaux).
 - **Les personnages ont raison.** Chacun, Gus compris, défend quelque chose de défendable. Personne n'est là pour être détesté.
 - **Le temps long.** Les scènes calmes (un trajet, un café sur une marche, une chaise qu'on pose) portent l'attachement. On ne coupe pas pour aller plus vite à l'action.
 - **Ce qui est dit n'est pas ce qui est en jeu.** Une réplique qui explique un sentiment est à réécrire.
 - **Les voix se reconnaissent sans le nom.** Si deux personnages peuvent échanger leurs répliques, l'un des deux n'est pas écrit.
 - **Les conséquences sont tardives et précises.** Un choix revient vingt heures plus tard, par un détail, et le joueur se souvient de l'avoir fait.
-- **L'humour et la tendresse tiennent à côté du pire.** Un jeu uniformément noir ne fait plus mal.
+- **Un humour discret, de temps en temps** (demande du 26/12/2026). Par petites touches, jamais appuyé : une remarque dite sans sourire, qui vient du caractère ou de la situation. Personne ne rit de sa propre phrase, personne ne fait de numéro, pas de gag. Quelques touches par scène au plus, et aucune au moment le plus dur. Avec la tendresse, c'est ce qui permet au pire de faire mal : un jeu tout noir ne touche plus.
 - **Le monde ne tourne pas autour du héros.** Les gens ont un métier, des morts, une semaine à finir.

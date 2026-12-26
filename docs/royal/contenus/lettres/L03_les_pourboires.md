@@ -33,9 +33,9 @@ Se faire engager pour le banquet comme sommelier remplaçant. Pendant le discour
 ## Couplet gagné
 
 > Quatorze casiers, quatorze enveloppes,
-> le compte y était, au sou près.
-> Le patron cherche encore qui dope
-> ses serveuses d'un tel respect.
+> le compte est bon, à un sou près.
+> Le patron cherche, et rien ne colle :
+> c'est un mort qui a fait la paie.
 
 ## Suite
 

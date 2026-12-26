@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur Royal, les banques, c'est votre partie. La mienne a mis les scellés sur le coffre 212 depuis que mon neveu conteste la succession. Je ne veux ni les titres ni les bijoux. Il y a dedans la photographie de notre mariage et les lettres que mon mari m'écrivait de la guerre. À mon âge, on n'attend pas la fin d'un procès. »
+« Monsieur Royal, les banques, c'est votre métier. La mienne a bloqué le coffre 212 depuis que mon neveu se bat pour l'héritage. Je ne veux ni les papiers ni les bijoux. Il y a dedans la photo de notre mariage et les lettres que mon mari m'écrivait de la guerre. À mon âge, on n'attend pas la fin d'un procès. »
 
 ## Service demandé
 

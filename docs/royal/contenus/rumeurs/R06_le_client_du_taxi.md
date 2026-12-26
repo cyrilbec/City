@@ -7,7 +7,7 @@
 
 ## Texte
 
-« Un barbu, des lunettes, il conduisait une voiture de maître. Au feu, il me regarde et il me fait : "Votre embrayage patine, elle va vous lâcher jeudi." Elle m'a lâché jeudi.
+« Un barbu, des lunettes, il conduisait une grosse voiture noire. Au feu, il me regarde et il me fait : "Votre embrayage patine, elle va vous lâcher jeudi." Elle m'a lâché jeudi.
 — Et alors ?
 — Alors il n'y a qu'un homme dans cet État qui entend un embrayage à travers deux vitres. Et il est au cimetière. Soi-disant. »
 

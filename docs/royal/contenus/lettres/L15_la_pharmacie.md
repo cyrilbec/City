@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Je ne sais pas à qui d'autre écrire. La pharmacie de l'hôpital est vide une semaine sur deux. Le grossiste livre la moitié de ce qui est payé et revend le reste aux cliniques privées. J'ai les bons de commande, personne ne veut les lire. Vous arrêtiez les fourgons, à ce qu'on dit. Il y en a un tous les mardis. »
+« Je ne sais pas à qui d'autre écrire. La pharmacie de l'hôpital est vide une semaine sur deux. Le fournisseur livre la moitié de ce qui est payé et revend le reste aux cliniques privées. J'ai les bons de commande, personne ne veut les lire. Vous arrêtiez les fourgons, à ce qu'on dit. Il y en a un tous les mardis. »
 
 ## Service demandé
 

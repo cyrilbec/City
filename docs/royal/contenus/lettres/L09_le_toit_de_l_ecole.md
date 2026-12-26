@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur, je n'approuve pas ce que vous faisiez et je le dis à mes élèves. Mais un homme est passé cet automne, avec une belle voiture et un registre. Il a collecté pour refaire le toit de l'école : huit cent quarante dollars, tout ce que le hameau avait. Il n'est pas revenu. Il pleut sur le tableau. Vous qui connaissez les voleurs, vous devez savoir où ils vont. »
+« Monsieur, je n'approuve pas ce que vous faisiez et je le dis à mes élèves. Mais un homme est passé cet automne, avec une belle voiture et un gros cahier. Il a ramassé de l'argent pour refaire le toit de l'école : huit cent quarante dollars, tout ce que le village avait. Il n'est pas revenu. Il pleut sur le tableau. Vous qui connaissez les voleurs, vous devez savoir où ils vont. »
 
 ## Service demandé
 
@@ -32,8 +32,8 @@ Escroquer l'escroc. Se présenter comme un ancien de la bande de Royal et lui ve
 
 ## Couplet gagné
 
-> Il collectait pour les toits des autres
-> et collectionnait un voleur.
+> Il ramassait pour les toits des autres,
+> il est tombé sur un voleur.
 > Il a payé huit cent quarante
 > la carte d'un trou, et l'odeur.
 

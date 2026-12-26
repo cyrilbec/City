@@ -12,7 +12,7 @@
 > Mais si ce soir un moteur passe,
 > écartez-vous, laissez filer !
 >
-> Il n'a rien pris qui fût à vous,
+> Il n'a rien pris qui soit à vous,
 > il a rendu ce qu'on vous doit.
 > Vive le mort ! Vive ses roues !
 > Vive Royal ! Longue vie au roi !

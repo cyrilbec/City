@@ -7,7 +7,7 @@
 
 ## Texte
 
-> On a chanté un gentilhomme,
+> On a chanté un honnête homme,
 > on a pleuré sur du papier.
 > Comptez les morts, faites la somme :
 > le marbre a menti le premier.

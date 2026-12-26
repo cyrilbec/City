@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Cher monsieur Royal, je vous écris de la côte, je ne sais pas si le courrier arrive jusqu'à vous. Des hommes accostent la nuit à la jetée de mon mari. Ils ont coupé l'amarre de sa barque, qui est tout ce qu'il me reste de lui. Ils m'ont dit de fermer mes volets. Je les ferme. Je n'aime pas ça. »
+« Cher monsieur Royal, je vous écris de la côte, je ne sais pas si le courrier arrive jusqu'à vous. Des hommes arrivent en bateau, la nuit, à la jetée de mon mari. Ils ont coupé la corde de sa barque, qui est tout ce qu'il me reste de lui. Ils m'ont dit de fermer mes volets. Je les ferme. Je n'aime pas ça. »
 
 ## Service demandé
 

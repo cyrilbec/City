@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur Royal, mon grand-père a mis sa trompette en gage pour payer l'hôpital. Le monsieur du magasin l'a vendue avant la date. Papy dit que ce n'est pas grave mais il ne siffle plus. Le défilé de sa société est dans trois semaines. Je peux vous donner mon vélo. »
+« Monsieur Royal, mon grand-père a laissé sa trompette au prêteur pour payer l'hôpital. Le monsieur du magasin l'a vendue avant la date. Papy dit que ce n'est pas grave mais il ne siffle plus. Le défilé de sa société est dans trois semaines. Je peux vous donner mon vélo. »
 
 ## Service demandé
 
@@ -35,7 +35,7 @@ Se présenter en accordeur envoyé par le marchand, emporter la trompette « pou
 > Qui a rendu son cuivre au vieux ?
 > Personne n'a rien vu passer.
 > Mais il rejoue, et c'est tant mieux :
-> les morts ont l'oreille exercée.
+> les morts savent bien écouter.
 
 ## Suite
 

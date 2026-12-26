@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Royal, l'Exposition nous doit six semaines et ne les paiera pas, on a compris. Ce qu'on ne comprend pas, c'est qu'ils gardent nos outils. Ils sont enfermés dans le pavillon qu'on montait, avec le reste, pour les créanciers. Ce sont nos outils à nous. Sans eux on ne travaille pas ailleurs. On ne te demande pas de voler. On te demande de reprendre. »
+« Royal, l'Exposition nous doit six semaines et ne les paiera pas, on a compris. Ce qu'on ne comprend pas, c'est qu'ils gardent nos outils. Ils sont enfermés dans le pavillon qu'on montait, avec le reste, pour ceux à qui elle doit de l'argent. Ce sont nos outils à nous. Sans eux on ne travaille pas ailleurs. On ne te demande pas de voler. On te demande de reprendre. »
 
 ## Service demandé
 
