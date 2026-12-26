@@ -165,3 +165,33 @@ Règles pour que cela reste crédible :
 5. **Au bayou**, les cyprès sont verts (été) : les teintes rousses des images de conception ne sont pas à reprendre.
 
 À vérifier dès le lot C1, puis à chaque zone posée : parcourir chaque passage du tableau des transitions avec des captures tous les 200 m, et regarder les vues lointaines depuis les prairies et le Garden District (les pentes d'automne et de neige ne doivent s'y voir qu'adoucies par la brume).
+
+### Implémentation (proposée le 26/12, remplace « Ordre des travaux »)
+
+Principe : ce qui est étendu (relief, eau, végétation, routes) sort de règles et des fichiers de la carte (`out/carte/monde.npz`, `monde.json`) ; la main va aux lieux. Chaque lot se parcourt, se mesure et se juge sur captures avant le suivant.
+
+| Lot | Contenu | Passe au suivant si |
+|---|---|---|
+| C1 Socle | Carte unique World Partition ; terrain (environ 2 m par point), eau, côtes, limites ; vues lointaines (HLOD) ; le Vieux Carré posé | fluidité, mémoire vidéo, à-coups et place disque tiennent |
+| C2 Réunion | Bayou, Garden District, route du fleuve, monts posés à leur place ; trajets réels et montures ; un seul ciel, une heure, un temps | on va d'un bout à l'autre sans chargement |
+| C3 Fabriques | Outils communs : végétation et sol par zone, transitions, météo selon le lieu, faune, nécessaires de points d'intérêt | une bande d'essai d'une zone à l'autre est crédible |
+| C4 Zones | Les zones neuves une par une, hautes montagnes et lac gelé d'abord : relief retouché, flore, faune, sons, haut lieu | la zone est validée par l'utilisateur |
+| C5 Peuplement | Lieux et découvertes (ci-dessous), zone par zone | |
+| C6 Finitions | Carte, boussole, lieux découverts, sons, fluidité, essais longs | |
+
+Risques à suivre : mémoire vidéo (16 Go), disque (89 Go libres sur E: le 26/12, dont `out/` prend 53 Go), qualité des grandes étendues (en dessous des lieux faits à la main), modèles d'animaux et de plantes à obtenir (accord avant tout téléchargement).
+
+### Points d'intérêt
+
+Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt partout ». Des lieux à découvrir et des scènes de vie, sans histoire ni mission.
+
+| Niveau | Nombre visé | Exemples | Fabrication |
+|---|---|---|---|
+| Hauts lieux | 15, un par zone | grotte de glace, grande arche, phare | à la main |
+| Lieux | environ 60 | village, camp, ferme, ruine, ponton, point de vue | nécessaires réutilisables, puis retouche |
+| Découvertes | environ 400, une tous les 300 à 400 m | barque échouée, feu éteint, arbre foudroyé, tanière, ruches, tombe, source cachée | règles et petits nécessaires variés |
+
+- Un catalogue unique (`data/points_interet.json` : nom, zone, position, niveau, contenu, état) : la carte du jeu, la construction et les vérifications le lisent.
+- Depuis presque partout, quelque chose attire l'œil ou l'oreille : silhouette, fumée, lumière, bruit.
+- Jamais deux découvertes identiques à la suite.
+

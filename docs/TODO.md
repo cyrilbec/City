@@ -50,7 +50,8 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | Lot | Contenu | État |
 |---|---|---|
 | C0 | Schéma de la carte présenté à l’utilisateur | **fait** : version 5 validée le 26/12, saisons variées séparées, transitions progressives et crédibles |
-| C1 à C5 | Voir `docs/CARTE.md` | après M4 |
+| C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4 |
+| Points d’intérêt | Environ 15 hauts lieux, 60 lieux et 400 découvertes, sans histoire (« Points d’intérêt » dans `docs/CARTE.md`) | à terme (lots C3 à C5) |
 
 ## 4. Monde ouvert, sans histoire (décidé le 26/12)
 
