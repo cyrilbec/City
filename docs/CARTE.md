@@ -1,0 +1,167 @@
+# La grande carte
+
+Demandes du 26/12 : « il faut prévoir de lier les zones créées, le joueur doit pouvoir se balader sans rechargement » ; « on va laisser tomber les histoires pour le moment. Je veux une grande carte cohérente. mets de l'eau autour de la carte pour éviter que le joueur puisse sortir ».
+
+État : **carte version 5 validée le 26/12** (« oui, je valide la carte avec des saisons variées séparées. Prévois des transitions progressives entre les zones. Il faut que ce soit crédible »). Rien de construit dans Unreal. Les sections avant « Version 5 » sont l'historique des propositions ; en cas d'écart, la version 5 fait foi.
+
+## Disposition (nord en haut)
+
+Une seule région d'environ 6 km (est-ouest) sur 7,5 km (nord-sud), fermée au nord par des montagnes infranchissables et par l'eau à l'ouest, à l'est et au sud. Schéma : `out/carte/plan_grande_carte.png`.
+
+```
+     ^^^^^^^^ MONTAGNES TRÈS HAUTES, INACCESSIBLES ^^^^^^^^
+~~~        HAUTES MONTAGNES, lac gelé                  ~~~
+~~~        MONTS DE LA BRUME (lac, chute)              ~~~
+~~~        piémont : la route qui monte                ~~~
+~~~   campagne          BAYOU et marais                ~~~
+~~~                     Esplanade                      ~~~
+~~~  ROUTE DU FLEUVE — GARDEN DISTRICT — VIEUX CARRÉ   ~~~
+~~~~~~~~~~~~~~~~~~~~~~~~ le Mississippi ~~~~~~~~~~~~~~~~~~
+```
+
+## Transitions (demandées le 26/12 : « ajoute les zones de transition réalistes »)
+
+Aucune zone ne commence d'un coup : la végétation, le bâti, le relief et les sons changent peu à peu sur la longueur de la transition.
+
+| | Entre | Ce qu'on traverse |
+|---|---|---|
+| A | ville → bayou (Esplanade) | maisons créoles qui s'espacent, chênes du terre-plein, puis pelouses au bord du bayou |
+| B | ville → Garden District (avenue St. Charles) | brique et commerces, puis maisons de plus en plus grandes avec jardins, chênes sur les voies |
+| C | Garden District → route du fleuve | village de la levée : maisons « shotgun », entrepôts, puis premiers champs de canne |
+| D | bayou → monts (piémont) | roseaux, terre ferme, pinèdes, fermes et pâturages qui montent |
+| E | route du fleuve → monts (collines, à l'ouest) | champs, prairies, bois mêlés, entrée de vallée ; ferme la boucle |
+| F | monts → hautes montagnes | feuillus, sapins, alpages, éboulis, neige |
+
+Le centre de la région est une campagne de prés et de bois.
+
+## Zones et liaisons
+
+| Zone | Taille actuelle | Place | Liaison |
+|---|---|---|---|
+| Vieux Carré | 1 420 × 660 m | sud-est, sur le fleuve | centre du jeu |
+| Garden District | 400 × 146 m | à l'ouest de la ville | tramway |
+| Route du fleuve | environ 2,5 km | à l'ouest du Garden District, le long du fleuve | camionnette, mule, à pied |
+| Bayou | 1 000 × 800 m | au nord de la ville | Esplanade, puis barque |
+| Monts de la Brume | environ 2,5 × 1,5 km | au nord du bayou | route qui monte à travers le piémont |
+| Hautes montagnes (à créer) | environ 1,5 × 1,5 km | extrême nord | sentier depuis les monts |
+
+## Les bords
+
+Demandé le 26/12 : « le haut de la carte est une zone montagneuse, des montagnes très hautes inaccessibles empêcheront le joueur de sortir de la carte et sur les côtés et le sud, il faut de l'eau ».
+
+- **Nord** : une muraille de très hautes montagnes (parois trop raides, neige), d'une rive à l'autre, derrière les hautes montagnes que l'on visite. Elle plonge dans l'eau aux deux bouts : on ne la contourne pas.
+- **Ouest, est, sud** : de l'eau jusqu'à l'horizon (le Mississippi au sud), rives lointaines dans la brume, sans détail.
+- On entre dans l'eau jusqu'à la taille environ, pas plus loin. Les barques font demi-tour avec le courant.
+- Une limite invisible double le tout par sécurité, au pied des parois comme dans l'eau.
+
+## Ordre des travaux
+
+| Lot | Contenu |
+|---|---|
+| C1 | Terre et eau de toute la région, côtes, limites ; le Vieux Carré posé à sa place ; mesures (mémoire vidéo, à-coups) |
+| C2 | Bayou et Garden District posés dans la région, trajets réels, un seul ciel, une seule heure, un seul temps |
+| C3 | Route du fleuve et monts de la Brume, route du piémont |
+| C4 | Hautes montagnes et lac gelé, construits directement dans la grande carte |
+| C5 | Menu, carte et boussole ; départs en camionnette remplacés par les trajets |
+
+À décider en C1 : niveaux chargés en fond ou carte unique World Partition (essai et mesure).
+
+## Variante « paysages » (proposée le 26/12, à valider)
+
+Demande : « que proposes-tu comme carte pour un maximum de diversité et de beauté des paysages et de la nature ? ». Schéma : `out/carte/plan_grande_carte_v2.png`. Mêmes bords et mêmes transitions, plus :
+
+- **Une rivière d'un bout à l'autre**, du lac gelé à la mer : elle relie les zones et guide la balade.
+- **7 Gorges** (canyon, rapides, cascades, ponts suspendus, grottes), **8 Forêt des géants**, **9 Prairies fleuries**, **10 Plages** (côte est, dunes, phare, îlots), **11 Delta et lagunes** (ouest).
+- Falaises sur les côtes nord-est et nord-ouest.
+- Contrastes de saison par zone (neige en altitude, automne aux monts, fleurs dans les prairies) : choix de jeu.
+
+## Grande échelle, à la taille de RDR2 (proposée le 26/12, à valider)
+
+Demande : « améliore encore la carte, elle doit être grande comme celle de rdr2 ». Schéma : `out/carte/plan_grande_carte_v4.png` (étoiles : haut lieu de chaque zone, fiches dans `docs/CARTE_ZONES.md`), refait par `python tools/carte_apercu.py`. Environ 9,5 × 10 km, 73 km² à parcourir (RDR2 : environ 75 km² d'après les estimations des joueurs). Remplace les deux schémas précédents s'il est validé.
+
+- Quinze zones : hautes montagnes et lac gelé, fjords, forêt des géants, monts de la Brume, gorges, terres rouges, grand lac, pinèdes et tourbières, prairies fleuries, bayou, delta, route du fleuve, Garden District, Vieux Carré, plages.
+- Lieux à découvrir (village des fjords, refuge, camp de trappeurs, mine, ranch, bourg de la gare, fort, port, phare, etc.), routes, sentiers, voie ferrée en boucle, rivières du lac gelé à la mer.
+- Ce que cette taille impose : relief et nature produits par des règles (comme `tools/montagne_plan.py`), le détail à la main concentré sur les lieux ; chargement par cases et vues lointaines (World Partition, HLOD) ; une monture ou les téléportations pour les longs trajets ; place disque à surveiller.
+- Ordre : terrain, eaux et routes de toute la carte d'abord (vide mais parcourable, mesuré), puis les zones une par une, les existantes en premier.
+
+## Version 5 (26/12, validée)
+
+Demande : « affine encore, la carte n'a pas besoin d'être carrée, fais dans le magnifique ». Remplace le schéma v4 ; les anciennes images sont gardées.
+
+- Images : `out/carte/monde_relief.png` (vue en relief depuis le sud), `monde_carte.png` (vue de dessus, légende), `monde_zones.png` (les quinze paysages, chacun à son heure), `monde_vue_geants.png`, `_fjords.png`, `_rouges.png`, `_bayou.png` (quatre grandes vues).
+- Ce qui change : contour naturel (baies, caps, fjords, delta, archipel) ; vraie chaîne en arc qui plonge dans la mer aux deux bouts ; relief calculé avec érosion ; rivières qui suivent les creux du lac gelé à la mer ; routes et voie ferrée qui suivent le terrain, avec ponts. Environ 75 km² à pied (sol sec, sous 900 m, pente sous 45°).
+- Ce sont des images de conception : arbres, maisons et hauts lieux y sont simplifiés, et grossis sur les vues d'ensemble.
+
+Refaire, dans l'ordre (sorties dans `out/carte/`, rendus Cycles) :
+
+```bash
+python tools/carte_monde.py                    # géographie -> monde.npz, monde.json (environ 4 min)
+B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+"$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue relief --largeur 5120 --samples 96
+"$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue carte --largeur 4400 --samples 96
+for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15; do "$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue z$i --largeur 1600 --samples 48; done
+python tools/carte_habillage.py relief carte zones
+python tools/carte_habillage.py z02 z03 z06 z10    # grandes vues, après un rendu en --largeur 3840 --samples 128
+```
+
+Réglages des vues (cadrage, heure, ciel) : `tools/carte_vues.py`. Modèles : `tools/carte_flore.py`. Ciel, brume et noms : `tools/carte_image.py`, `tools/carte_habillage.py`.
+
+### Transitions de climat (version 5)
+
+Demande : « les transitions d'une zone à l'autre (climat etc.) sont-elles crédibles ? ». Règles retenues, visibles sur la carte :
+
+- **Vent dominant d'ouest.** Une crête côtière (environ 400 m) arrête la pluie de l'océan : versant mouillé et boisé côté mer, terres rouges à l'abri derrière.
+- **Ceinture sèche** d'environ 700 m autour des terres rouges (herbe jaune, sauge, genévriers, pins clairsemés) avant toute forêt humide ou prairie.
+- **Mélange en mosaïque** d'environ 500 à 800 m entre deux zones voisines (sol, plantes, roche), sans ligne de coupure. Les champs s'éclaircissent parcelle par parcelle.
+- **Étagement** jusqu'à la neige : feuillus (sous 300 m), sapins (300 à 650 m), alpages (650 à 850 m), éboulis (800 à 950 m), neige au-dessus (plus bas aux fjords et sur les versants nord).
+- **Deux mers** : un cap rocheux sépare l'eau froide et sombre des fjords (orques, macareux) de l'eau chaude et claire des plages (tortues).
+- **Saisons variées et séparées** (choix de l'utilisateur) : voir « Saisons » ci-dessous.
+
+| Passage | Ce qu'on traverse | Comment le temps change |
+|---|---|---|
+| 1 Montagnes - 2 Fjords | éboulis, puis sapins accrochés aux parois | la neige redevient pluie fine et brouillard de mer |
+| 1 Montagnes - 3 Géants | alpages, pins tordus, sapins, puis séquoias | neige, puis pluie ; brume qui reste sous les grands arbres |
+| 1 Montagnes - 4 Monts de la Brume | éboulis, alpages, sapins, puis érables | neige, pluie froide, nappes de brume dans les vallées |
+| 2 Fjords - 8 Pinèdes | forêt d'épicéas qui devient pinède, sol plus sec | la bruine cesse, l'air se réchauffe |
+| 2 Fjords - 15 Plages | le cap rocheux et le port | on quitte l'eau froide et la brume pour le soleil et la brise |
+| 3 Géants - 6 Terres rouges | séquoias, pins clairsemés, sauge, herbe jaune, roche rouge | l'humidité tombe, le vent devient sec et poussiéreux |
+| 3 Géants - 5 Gorges | lisière, garrigue sèche, bord du canyon | temps sec, fraîcheur au fond |
+| 4 Monts - 5 Gorges | la rivière s'encaisse, érables puis genévriers | moins de brume, soleil plus franc |
+| 4 Monts - 7 Grand lac | collines boisées qui descendent à l'eau | brume du matin sur le lac |
+| 4 Monts - 8 Pinèdes | érables et bouleaux, puis pins et tourbe rouge | pluie fine, sol gorgé d'eau |
+| 5 Gorges - 6 Terres rouges | plateau sec à genévriers, mêmes bancs de roche | chaleur, poussière |
+| 5 Gorges - 7 Grand lac | saules au bord de l'eau | l'air redevient doux |
+| 6 Terres rouges - 9 Prairies | herbe jaune, sauge, puis herbe verte et fleurs | la poussière retombe, les nuages reviennent |
+| 6 Terres rouges - océan | mesas, crête côtière, versant boisé, falaises | l'ouest est pluvieux, l'abri de la crête est sec |
+| 7 Grand lac - 8 Pinèdes, 9 Prairies | rives boisées, puis landes ou herbages | temps doux, brume d'aube |
+| 7 Grand lac, 8 Pinèdes - 10 Bayou | la terre s'abaisse, mares, premiers cyprès | chaleur moite, brume au ras de l'eau |
+| 8 Pinèdes - 15 Plages | pins, pins parasols, dunes | le vent de mer chasse la brume |
+| 9 Prairies - 12 Route du fleuve | haies, puis champs d'arpents | ciel plus lourd, orages d'été |
+| 9 Prairies - 11 Delta | herbages qui deviennent roseaux dorés | air salé et humide |
+| 10 Bayou - 14 Vieux Carré, 13 Garden District | Esplanade sous les chênes, faubourgs | la brume se lève, moiteur de la ville |
+| 11 Delta - 12 Route du fleuve | roseaux, levée, premiers champs de canne | même air humide, orages venus du golfe |
+| 12 Route du fleuve - 13 Garden District - 14 Vieux Carré | village de la levée, avenue St. Charles, commerces | même climat, seuls le décor et les bruits changent |
+
+À faire dans Unreal pour que cela se sente : un seul ciel, dont la pluie, la brume, la poussière et la neige dépendent de la position et de l'altitude, avec un fondu sur ces mêmes largeurs.
+
+### Saisons (validées le 26/12 : variées, séparées, progressives, crédibles)
+
+Chaque zone garde la même allure toute l'année (pas de cycle de saisons), comme dans RDR2.
+
+| Allure | Zones |
+|---|---|
+| Hiver | 1 Hautes montagnes |
+| Froid de fin d'automne | 2 Fjords |
+| Automne | 4 Monts de la Brume |
+| Printemps | 9 Prairies fleuries, 13 Garden District |
+| Été | 3 Forêt des géants, 5 Gorges, 6 Terres rouges, 7 Grand lac, 8 Pinèdes, 10 Bayou, 11 Delta, 12 Route du fleuve, 14 Vieux Carré, 15 Plages |
+
+Règles pour que cela reste crédible :
+
+1. **Le froid vient avec l'altitude et le nord** : été en bas, puis automne, puis neige. Jamais de neige au sol ni de feuillage d'automne en plaine au sud.
+2. **Jamais d'automne contre le printemps** : au moins une zone d'été, une crête ou une forêt de conifères entre les deux.
+3. **Changement arbre par arbre** : sur 500 à 800 m, la part d'arbres roussis, de fleurs ou de plaques de neige monte peu à peu. Aucune ligne, aucune limite droite.
+4. **Le temps suit le sol** : pluie, brume, poussière, neige et lumière fondent sur les mêmes largeurs que la végétation.
+5. **Au bayou**, les cyprès sont verts (été) : les teintes rousses des images de conception ne sont pas à reprendre.
+
+À vérifier dès le lot C1, puis à chaque zone posée : parcourir chaque passage du tableau des transitions avec des captures tous les 200 m, et regarder les vues lointaines depuis les prairies et le Garden District (les pentes d'automne et de neige ne doivent s'y voir qu'adoucies par la brume).
