@@ -51,3 +51,16 @@ Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pa
 ## Performances
 
 `MSYS_NO_PATHCONV=1 VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --cvar "vc.meteo 0 immediat" --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.
+
+Mesuré le 26/12 (3440x1440, préréglage 1, temps dégagé, huit points) : 55 à 57 images/s, temps GPU 16,8 à 17,6 ms. La marge est mince : tout ajout de l'itération 1 doit être remesuré.
+
+## Points faibles à reprendre (M2), du plus visible au moins visible
+
+1. Torrent : canal droit et régulier aux talus de galets étirés, écume en confettis. Il lui faut des méandres, des blocs en lit, de petites chutes.
+2. Parois du terrain : lèvre du belvédère et pan derrière la cascade lisses et rayés (texture étirée), lus comme du bois.
+3. Moulin et chapelle : murs en damier (joints trop réguliers), sacs en polyèdres, chapelle trop simple et sans intérieur.
+4. Sol : aplats jaune et vert des clairières, vu de haut le pré est rayé ; manquent cailloux, racines, touffes.
+5. Automne trop saturé et uniforme face aux photos : ajouter des arbres nus, des bruns, des taches sombres ; lointains plus bleus et mieux étagés.
+6. Lumière : couchant et intérieur de cabane très orangés ; midi un peu délavé depuis les crêtes.
+7. Cabane : bardeaux et pierre de cheminée à éclaircir (bois gris vieilli sur les photos).
+8. Cascade : une seule chute droite ; ressauts sur des blocs, rochers mouillés sombres.
