@@ -1,0 +1,10 @@
+{
+ "id": "essai10_berline",
+ "famille": "vehicule",
+ "description": "Berline noire des années 1920 d'un notaire (voiture civile inventée, à quatre portes).",
+ "graine": 1819,
+ "parametres": {
+  "genre": "berline",
+  "peinture": "email_noir"
+}
+}

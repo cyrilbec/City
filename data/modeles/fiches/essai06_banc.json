@@ -1,0 +1,13 @@
+{
+ "id": "essai06_banc",
+ "famille": "meuble",
+ "description": "Banc de galerie en cyprès : 1,5 m de long, 35 cm de profondeur, 45 cm de haut.",
+ "graine": 3525,
+ "parametres": {
+  "genre": "banc",
+  "largeur": 1.5,
+  "profondeur": 0.35,
+  "hauteur": 0.45,
+  "bois": "cypres"
+ }
+}

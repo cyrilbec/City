@@ -1,0 +1,12 @@
+{
+ "id": "essai03_cloture_blanche",
+ "famille": "cloture",
+ "description": "Tronçon de 3 m de clôture de jardin à pieux peints en blanc, haute d'un mètre.",
+ "graine": 1819,
+ "parametres": {
+  "longueur": 3.0,
+  "hauteur": 1.0,
+  "style": "pieux",
+  "bois": "peint_blanc"
+}
+}

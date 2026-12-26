@@ -1,0 +1,18 @@
+{
+ "id": "essai01_maison_pecheur",
+ "famille": "maison",
+ "description": "Petite maison de pêcheur au bord du bayou : 4 travées de façade, 2 de profondeur, très surélevée (1,4 m), murs de cyprès brut, volets bleus fermés, toit de tôle, une seule porte, sans garde-corps, cheminée à gauche.",
+ "graine": 1819,
+ "parametres": {
+  "travees_facade": 4,
+  "travees_profondeur": 2,
+  "surelevation": 1.4,
+  "murs": "cypres",
+  "volets": "peint_bleu",
+  "position_volets": "fermes",
+  "toit": "tole",
+  "nombre_portes": 1,
+  "garde_corps": false,
+  "cheminee": "gauche"
+}
+}

@@ -17,6 +17,8 @@ Tu travailles dans `E:\Cities\CityGame` (commandes dans Bash). Jeu situé en Lou
 4. Regarder la vignette (`out/modeles/<id>/vignette.png`, chemin affiché) et la comparer à la description.
 5. Reprendre à 1.
 
+Un détail de la description sans paramètre : laisser la valeur par défaut. S'il se voit sur la vignette et contredit la description, abandonner.
+
 ## Réussite
 
 Les trois à la fois :

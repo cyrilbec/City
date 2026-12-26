@@ -17,7 +17,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent.parent

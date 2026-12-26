@@ -1,0 +1,16 @@
+{
+ "id": "essai02_remise_rouge",
+ "famille": "grange",
+ "description": "Remise à outils de 4 m de façade sur 5 m de profondeur, planches peintes en rouge, toit de bardeaux très pentu, portes grandes ouvertes, pas de fenêtres.",
+ "graine": 761,
+ "parametres": {
+  "largeur": 4.0,
+  "profondeur": 5.0,
+  "pente": 50,
+  "bardage": "peint_rouge",
+  "toit": "bardeau",
+  "ouverture_portes": 90,
+  "fenetres": false,
+  "lucarne": false
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "essai07_forgeron",
+ "famille": "enseigne",
+ "description": "Enseigne du forgeron « J. THIBODEAUX » (seconde ligne « BLACKSMITH »), en drapeau sur une potence, fond sombre, lettres crème.",
+ "graine": 1819,
+ "parametres": {
+  "texte": "J. THIBODEAUX",
+  "ligne2": "BLACKSMITH",
+  "support": "potence",
+  "fond": "cypres_sombre",
+  "lettres": "peint_creme"
+}
+}

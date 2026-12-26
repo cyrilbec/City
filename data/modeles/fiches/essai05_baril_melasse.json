@@ -1,0 +1,13 @@
+{
+ "id": "essai05_baril_melasse",
+ "famille": "tonneau",
+ "description": "Petit baril de mélasse de 55 cm de haut et 40 cm de large, trois cercles de fer, peint en vert.",
+ "graine": 1819,
+ "parametres": {
+  "hauteur": 0.55,
+  "diametre": 0.40,
+  "cercles": 3,
+  "bois": "peint_vert",
+  "fer": "fer"
+}
+}

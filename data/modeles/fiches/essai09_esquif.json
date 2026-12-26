@@ -1,0 +1,14 @@
+{
+ "id": "essai09_esquif",
+ "famille": "barque",
+ "description": "Esquif à arrière plat de 3,5 m de long et 1,3 m de large, peint en bleu, un seul banc, avec ses rames.",
+ "graine": 7042,
+ "parametres": {
+  "style": "esquif",
+  "longueur": 3.5,
+  "largeur": 1.3,
+  "bois": "peint_bleu",
+  "bancs": 1,
+  "rames": true
+ }
+}

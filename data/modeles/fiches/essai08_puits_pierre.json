@@ -1,0 +1,13 @@
+{
+ "id": "essai08_puits_pierre",
+ "famille": "puits",
+ "description": "Vieux puits de ferme en pierres, large de 1,5 m, sans toit, avec son treuil et son seau.",
+ "graine": 8867,
+ "parametres": {
+  "diametre": 1.5,
+  "margelle": "pierre",
+  "potence": true,
+  "seau": true,
+  "toit": "aucun"
+ }
+}

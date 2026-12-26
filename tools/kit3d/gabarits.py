@@ -515,7 +515,8 @@ def grange(m, v):
                 m.planche((a, 0.06, zz), (b, 0.06, zz), 0.14, 0.1, "cypres_sombre", dehors=(0, 1, 0), segments=2)
         m.transforme(d, M)
 
-    mur(W, [(-lp / 2, lp / 2, 0, hpo), (-0.55, 0.55, H + 0.15, H + min(1.15, hp - 0.25))], T(0, -D / 2, 0), True)
+    foin = [(-0.55, 0.55, H + 0.15, H + min(1.15, hp - 0.25))] if v["lucarne"] else []
+    mur(W, [(-lp / 2, lp / 2, 0, hpo)] + foin, T(0, -D / 2, 0), True)
     mur(W, [], T(0, D / 2, 0, rz=PI), True)
     for sg in (-1, 1):
         mur(D, [(-0.45, 0.45, 1.2, 2.0)] if v["fenetres"] else [], T(sg * W / 2, 0, 0, rz=sg * PI / 2))
@@ -546,13 +547,14 @@ def grange(m, v):
         m.transforme(d, T(sg * lp / 2, -D / 2 - 0.05, 0, rz=sg * math.radians(v["ouverture_portes"])))
     m.boite(-lp / 2 - 0.1, lp / 2 + 0.1, -D / 2 - 0.06, -D / 2 + 0.02, hpo, hpo + 0.16, "cypres_sombre")
     # lucarne à foin
-    d = m.depuis()
-    zh = H + min(1.14, hp - 0.26)
-    planches_v(m, -0.54, 0.54, H + 0.16, zh, portes, y=-0.02, couvre_joint=False)
-    for z in (H + 0.3, zh - 0.14):
-        m.boite(-0.5, 0.5, -0.075, -0.045, z - 0.05, z + 0.05, portes)
-    m.boite(-0.05, 0.05, -0.55, 0.1, zh + 0.12, zh + 0.24, "cypres_sombre")
-    m.transforme(d, T(0, -D / 2, 0))
+    if v["lucarne"]:
+        d = m.depuis()
+        zh = H + min(1.14, hp - 0.26)
+        planches_v(m, -0.54, 0.54, H + 0.16, zh, portes, y=-0.02, couvre_joint=False)
+        for z in (H + 0.3, zh - 0.14):
+            m.boite(-0.5, 0.5, -0.075, -0.045, z - 0.05, z + 0.05, portes)
+        m.boite(-0.05, 0.05, -0.55, 0.1, zh + 0.12, zh + 0.24, "cypres_sombre")
+        m.transforme(d, T(0, -D / 2, 0))
     n = int(W / 0.22)                                                           # plancher
     for i in range(n):
         x = -W / 2 + (i + 0.5) * W / n
@@ -578,7 +580,8 @@ GAB_GRANGE = Gabarit("grange", "Grange ou remise à planches verticales, grandes
     dict(largeur=nombre(6.0, 3.0, 14.0, "façade, en m"), profondeur=nombre(8.0, 3.0, 20.0, "en m"), hauteur_mur=nombre(3.2, 2.4, 5.0, "en m"),
          pente=nombre(38, 22, 50, "pente du toit en degrés"), bardage=choix("cypres", BOIS, "planches des murs"), portes=choix("cypres_sombre", BOIS, "portes"),
          largeur_porte=nombre(2.6, 1.2, 4.0, "ouverture des deux vantaux, en m"), ouverture_portes=entier(12, 0, 110, "angle d'ouverture des portes, degrés"),
-         toit=choix("tole", TOITS, "couverture"), couvre_joints=oui(True, "lattes sur les joints"), fenetres=oui(True, "une ouverture par côté")),
+         toit=choix("tole", TOITS, "couverture"), couvre_joints=oui(True, "lattes sur les joints"), fenetres=oui(True, "une ouverture par côté"),
+                      lucarne=oui(True, "lucarne à foin au pignon de façade")),
     200000, False, grange_dims, grange)
 
 

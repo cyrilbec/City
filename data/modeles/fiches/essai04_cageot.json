@@ -1,0 +1,14 @@
+{
+ "id": "essai04_cageot",
+ "famille": "caisse",
+ "description": "Cageot à légumes : 50 cm sur 35 cm, 22 cm de haut, planches à jour, sans couvercle, pin clair.",
+ "graine": 4769,
+ "parametres": {
+  "largeur": 0.5,
+  "profondeur": 0.35,
+  "hauteur": 0.22,
+  "bois": "pin",
+  "couvercle": false,
+  "a_jour": true
+ }
+}
