@@ -53,6 +53,7 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | Papier | Zones du sud (16, 17) dans la géographie, fiches des 17 zones, réseau de chemins (`tools/carte_sentiers.py`, environ 235 km hors rues) | fait le 26/12 ; restent les images rendues avec Blender (`docs/CARTE.md`), après M4. En C1, remplacer le Vieux Carré schématique par l’emprise réelle (`out/vieux_carre/city.json`) : sa berge trop courte fait se croiser les rues sur les images |
 | C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4, **avant la conversion 1920 de la ville** (ordre choisi le 26/12 : « La carte d'abord ») |
 | Points d’intérêt | 17 hauts lieux, 67 lieux, 503 découvertes, sans histoire (`docs/POINTS_INTERET.md`, données `data/carte/points_interet.json`) | liste faite le 26/12 ; construction aux lots C3 à C5 |
+| Faune | Animaux sauvages et domestiques des 17 zones et de la campagne (`docs/FAUNE.md`, profils de zone, `data/carte/faune_campagne.json`, clé `animaux` de `data/carte/modeles_manquants.json`) | liste faite le 26/12 ; à faire : squelettes et animations, modèles (accord avant téléchargement), remplacer le ragondin du bayou par le rat musqué (`tools/bayou_plan.py`) |
 
 ## 3 ter. Armes et chasse (demandé le 26/12, après le socle et la réunion des zones)
 

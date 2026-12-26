@@ -1,265 +1,3602 @@
 {
  "note": "Ce qui est nommé dans les profils de zone et n'existe pas dans le projet. Tiré des couches des profils (préfixe « M: »). Rien n'a été téléchargé ; tout téléchargement demande l'accord de l'utilisateur. Les zones sont des numéros.",
  "modeles": [
-  {"nom": "cairn (3 tailles)", "zones": [1, 2, 5, 6]},
-  {"nom": "passerelle de planches sur pieux (éléments répétables)", "zones": [7, 10, 11]},
-  {"nom": "saule noir", "zones": [10, 11, 16]},
-  {"nom": "bac à vapeur 1920", "zones": [12, 16]},
-  {"nom": "caillebotis de planches", "zones": [8, 15]},
-  {"nom": "castor", "zones": [4, 7]},
-  {"nom": "corbeau animé", "zones": [1, 2]},
-  {"nom": "crotale", "zones": [6, 8]},
-  {"nom": "dauphin", "zones": [11, 15]},
-  {"nom": "figuier", "zones": [12, 17]},
-  {"nom": "genévrier mort", "zones": [5, 6]},
-  {"nom": "loutre", "zones": [2, 5]},
-  {"nom": "passereau animé", "zones": [13, 17]},
-  {"nom": "peuplier", "zones": [9, 16]},
-  {"nom": "rat musqué", "zones": [10, 11]},
-  {"nom": "bac à câble", "zones": [7]},
-  {"nom": "bac à la perche", "zones": [10]},
-  {"nom": "barque de pêche", "zones": [11]},
-  {"nom": "barque à clins", "zones": [2]},
-  {"nom": "passerelle suspendue", "zones": [5]},
-  {"nom": "adventices hautes", "zones": [16]},
-  {"nom": "althéa en fleurs", "zones": [17]},
-  {"nom": "arbre de Josué", "zones": [6]},
-  {"nom": "arbre en fleurs blanches et roses", "zones": [9]},
-  {"nom": "arche détaillée", "zones": [6]},
-  {"nom": "armoise détaillée", "zones": [5]},
-  {"nom": "asclépiade (plante des monarques)", "zones": [9]},
-  {"nom": "aulne", "zones": [7]},
-  {"nom": "baccharis", "zones": [11]},
-  {"nom": "balbuzard", "zones": [7]},
-  {"nom": "balle de coton cerclée, sacs, régimes de bananes", "zones": [16]},
-  {"nom": "bison animé", "zones": [9]},
-  {"nom": "bougainvillée à bractées", "zones": [14]},
-  {"nom": "bouse", "zones": [9]},
-  {"nom": "cannas et pots de fer-blanc", "zones": [17]},
-  {"nom": "capillaire (jardins suspendus)", "zones": [5]},
-  {"nom": "charrette à mule", "zones": [16]},
-  {"nom": "cheminée de grès", "zones": [5]},
-  {"nom": "cheminées de grès", "zones": [6]},
-  {"nom": "chien bâtard jaune", "zones": [17]},
-  {"nom": "chien de prairie", "zones": [9]},
-  {"nom": "chouette (bayou a une silhouette de nuit seulement)", "zones": [3]},
-  {"nom": "chèvre", "zones": [17]},
-  {"nom": "chèvre des neiges", "zones": [1]},
-  {"nom": "chèvrefeuille", "zones": [17]},
-  {"nom": "chêne nain", "zones": [5]},
-  {"nom": "chêne torturé par le sel", "zones": [11]},
-  {"nom": "coque sur cale et madriers", "zones": [16]},
-  {"nom": "coquillages (5 formes)", "zones": [15]},
-  {"nom": "coréopsis détaillé", "zones": [9]},
-  {"nom": "coussins de mousse", "zones": [2]},
-  {"nom": "crottin et paille", "zones": [14]},
-  {"nom": "crâne et cornes de mouflon", "zones": [1]},
-  {"nom": "céphalanthe à boules blanches", "zones": [7]},
-  {"nom": "cépée de séquoia", "zones": [3]},
-  {"nom": "drosera (perles) et dionée", "zones": [8]},
-  {"nom": "décalque de lichen sur roche", "zones": [1]},
-  {"nom": "détaillée", "zones": [9]},
-  {"nom": "faucon de près", "zones": [5]},
-  {"nom": "genévrier rampant", "zones": [1]},
-  {"nom": "genévrier torse", "zones": [6]},
-  {"nom": "genévrier à tronc torse et écorce filandreuse", "zones": [5]},
-  {"nom": "glycine en grappes", "zones": [13]},
-  {"nom": "gophère (dériver de bayou:tortue)", "zones": [8]},
-  {"nom": "grand chêne détaillé couvert de papillons", "zones": [9]},
-  {"nom": "grand pic", "zones": [3]},
-  {"nom": "grimpante à petites fleurs", "zones": [13]},
-  {"nom": "grue animée", "zones": [8]},
-  {"nom": "géocoucou", "zones": [6]},
-  {"nom": "haie taillée", "zones": [13]},
-  {"nom": "herbe haute qui ondule", "zones": [9]},
-  {"nom": "herbier immergé", "zones": [7]},
-  {"nom": "huard", "zones": [7]},
-  {"nom": "jouets de 1920", "zones": [17]},
-  {"nom": "kalmia persistant", "zones": [4]},
-  {"nom": "lagerstroemia (écorce lisse marbrée)", "zones": [13]},
-  {"nom": "lagerstroemia en fleurs d'été", "zones": [17]},
-  {"nom": "lagopède", "zones": [1]},
-  {"nom": "laisse de roseaux et coquilles", "zones": [11]},
-  {"nom": "lapin", "zones": [12]},
-  {"nom": "lichen pendant (comme la mousse espagnole, plus clair)", "zones": [2]},
-  {"nom": "limace)", "zones": [3]},
-  {"nom": "limicole", "zones": [15]},
-  {"nom": "linaigrette", "zones": [8]},
-  {"nom": "linge étendu (vent)", "zones": [17]},
-  {"nom": "liseron grimpant", "zones": [16]},
-  {"nom": "liseron rampant", "zones": [15]},
-  {"nom": "lièvre (dériver du lapin)", "zones": [6]},
-  {"nom": "loutre, lynx, ours", "zones": [10]},
-  {"nom": "lupin détaillé", "zones": [9]},
-  {"nom": "lynx", "zones": [8]},
-  {"nom": "lézard", "zones": [5]},
-  {"nom": "macareux de près", "zones": [2]},
-  {"nom": "magnolia détaillé", "zones": [12]},
-  {"nom": "margousier", "zones": [17]},
-  {"nom": "margousier à baies jaunes", "zones": [16]},
-  {"nom": "marmotte", "zones": [1]},
-  {"nom": "maïs sec d'août", "zones": [12]},
-  {"nom": "moineau", "zones": [17]},
-  {"nom": "moineau animé", "zones": [14]},
-  {"nom": "mouflon animé", "zones": [5]},
-  {"nom": "mouflon animé (la carte n'a qu'une silhouette)", "zones": [1]},
-  {"nom": "myrtillier d'automne", "zones": [2]},
-  {"nom": "myrtillier à baies", "zones": [3]},
-  {"nom": "nappe d'oxalis", "zones": [3]},
-  {"nom": "nid détaillé avec oeufs", "zones": [11]},
-  {"nom": "nénuphar jaune", "zones": [7]},
-  {"nom": "orignal animé", "zones": [7]},
-  {"nom": "orque animée", "zones": [2]},
-  {"nom": "os et crâne", "zones": [6]},
-  {"nom": "ours noir", "zones": [3]},
-  {"nom": "oyat à panicules", "zones": [15]},
-  {"nom": "pacanier", "zones": [12]},
-  {"nom": "pacanier (houppier haut et large, noix)", "zones": [17]},
-  {"nom": "paille de canne", "zones": [12]},
-  {"nom": "palétuvier bas et pneumatophores", "zones": [11]},
-  {"nom": "passereau rouge animé", "zones": [12]},
-  {"nom": "pensées", "zones": [13]},
-  {"nom": "petit oiseau animé", "zones": [9]},
-  {"nom": "petit pic", "zones": [8]},
-  {"nom": "peuplier (feuillage clair et mobile)", "zones": [5]},
-  {"nom": "phoque", "zones": [2]},
-  {"nom": "pic à bec d'ivoire", "zones": [10]},
-  {"nom": "pin des marais (fût nu, houppier en pompons)", "zones": [8]},
-  {"nom": "pin parasol détaillé", "zones": [15]},
-  {"nom": "pin tordu à tronc couché et bois mort argenté", "zones": [1]},
-  {"nom": "planches de légumes (6 sortes, rames de bambou)", "zones": [17]},
-  {"nom": "plaque d'aiguilles et cônes", "zones": [1]},
-  {"nom": "pommes de pin longues et aiguilles", "zones": [8]},
-  {"nom": "poteau indicateur à planchettes", "zones": [4]},
-  {"nom": "poulailler, citerne de bois, baquet à lessive", "zones": [17]},
-  {"nom": "poule et coq animés", "zones": [17]},
-  {"nom": "pruche (cime penchée, rameaux plats)", "zones": [2]},
-  {"nom": "prunier en fleurs", "zones": [9]},
-  {"nom": "prêle", "zones": [5]},
-  {"nom": "pélican animé", "zones": [11]},
-  {"nom": "pétales au sol", "zones": [13]},
-  {"nom": "rapace animé de près (dériver de bayou:pygargue)", "zones": [1]},
-  {"nom": "raquettes à aiguillons et fruits", "zones": [6]},
-  {"nom": "rat", "zones": [16]},
-  {"nom": "rhododendron en fleurs", "zones": [3]},
-  {"nom": "ricin", "zones": [16]},
-  {"nom": "roncier", "zones": [16]},
-  {"nom": "roncier sans feuilles", "zones": [2]},
-  {"nom": "ruines détaillées (colonnes, marches, voûte)", "zones": [7]},
-  {"nom": "sagittaire", "zones": [11]},
-  {"nom": "saule de rivière détaillé", "zones": [5]},
-  {"nom": "saule pleureur à rameaux tombants", "zones": [7]},
-  {"nom": "saule rampant (rameaux au sol)", "zones": [1]},
-  {"nom": "scorpion", "zones": [6]},
-  {"nom": "serpent", "zones": [10]},
-  {"nom": "souche géante creuse", "zones": [3]},
-  {"nom": "spartine", "zones": [11]},
-  {"nom": "stalactites et drapés de glace", "zones": [1]},
-  {"nom": "séquoia de près (écorce fibreuse, contreforts, nœuds)", "zones": [3]},
-  {"nom": "tas de charbon et ferraille", "zones": [16]},
-  {"nom": "tortue marine animée", "zones": [15]},
-  {"nom": "touffe de longues aiguilles", "zones": [8]},
-  {"nom": "touffe de lupin alpin détaillée", "zones": [1]},
-  {"nom": "trace et nid", "zones": [15]},
-  {"nom": "trille", "zones": [3]},
-  {"nom": "tronc couché de séquoia, fougères dessus", "zones": [3]},
-  {"nom": "tupélo (pied renflé, houppier rond)", "zones": [10]},
-  {"nom": "virevoltant (pousse et roule)", "zones": [6]},
-  {"nom": "wapiti animé (dériver de bayou:cerf)", "zones": [3]},
-  {"nom": "yucca détaillé à hampe", "zones": [6]},
-  {"nom": "écureuil volant", "zones": [3]},
-  {"nom": "églantier", "zones": [9]},
-  {"nom": "épave de bois", "zones": [15]},
-  {"nom": "éphédra", "zones": [6]},
-  {"nom": "épicéa à lichens pendants", "zones": [2]}
+  {
+   "nom": "cairn (3 tailles)",
+   "zones": [
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "nom": "passerelle de planches sur pieux (éléments répétables)",
+   "zones": [
+    7,
+    10,
+    11
+   ]
+  },
+  {
+   "nom": "saule noir",
+   "zones": [
+    10,
+    11,
+    16
+   ]
+  },
+  {
+   "nom": "bac à vapeur 1920",
+   "zones": [
+    12,
+    16
+   ]
+  },
+  {
+   "nom": "caillebotis de planches",
+   "zones": [
+    8,
+    15
+   ]
+  },
+  {
+   "nom": "figuier",
+   "zones": [
+    12,
+    17
+   ]
+  },
+  {
+   "nom": "genévrier mort",
+   "zones": [
+    5,
+    6
+   ]
+  },
+  {
+   "nom": "peuplier",
+   "zones": [
+    9,
+    16
+   ]
+  },
+  {
+   "nom": "bac à câble",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "bac à la perche",
+   "zones": [
+    10
+   ]
+  },
+  {
+   "nom": "barque de pêche",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "barque à clins",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "passerelle suspendue",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "adventices hautes",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "althéa en fleurs",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "arbre de Josué",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "arbre en fleurs blanches et roses",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "arche détaillée",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "armoise détaillée",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "asclépiade (plante des monarques)",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "aulne",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "baccharis",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "balle de coton cerclée, sacs, régimes de bananes",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "bougainvillée à bractées",
+   "zones": [
+    14
+   ]
+  },
+  {
+   "nom": "bouse",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "cannas et pots de fer-blanc",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "capillaire (jardins suspendus)",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "charrette à mule",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "cheminée de grès",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "cheminées de grès",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "chèvrefeuille",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "chêne nain",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "chêne torturé par le sel",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "coque sur cale et madriers",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "coquillages (5 formes)",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "coréopsis détaillé",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "coussins de mousse",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "crottin et paille",
+   "zones": [
+    14
+   ]
+  },
+  {
+   "nom": "crâne et cornes de mouflon",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "céphalanthe à boules blanches",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "cépée de séquoia",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "drosera (perles) et dionée",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "décalque de lichen sur roche",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "détaillée",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "genévrier rampant",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "genévrier torse",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "genévrier à tronc torse et écorce filandreuse",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "glycine en grappes",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "grand chêne détaillé couvert de papillons",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "grimpante à petites fleurs",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "haie taillée",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "herbe haute qui ondule",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "herbier immergé",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "jouets de 1920",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "kalmia persistant",
+   "zones": [
+    4
+   ]
+  },
+  {
+   "nom": "lagerstroemia (écorce lisse marbrée)",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "lagerstroemia en fleurs d'été",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "laisse de roseaux et coquilles",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "lichen pendant (comme la mousse espagnole, plus clair)",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "linaigrette",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "linge étendu (vent)",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "liseron grimpant",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "liseron rampant",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "lupin détaillé",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "magnolia détaillé",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "margousier",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "margousier à baies jaunes",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "maïs sec d'août",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "myrtillier d'automne",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "myrtillier à baies",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "nappe d'oxalis",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "nid détaillé avec oeufs",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "nénuphar jaune",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "os et crâne",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "oyat à panicules",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "pacanier",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "pacanier (houppier haut et large, noix)",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "paille de canne",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "palétuvier bas et pneumatophores",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "pensées",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "peuplier (feuillage clair et mobile)",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "pin des marais (fût nu, houppier en pompons)",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "pin parasol détaillé",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "pin tordu à tronc couché et bois mort argenté",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "planches de légumes (6 sortes, rames de bambou)",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "plaque d'aiguilles et cônes",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "pommes de pin longues et aiguilles",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "poteau indicateur à planchettes",
+   "zones": [
+    4
+   ]
+  },
+  {
+   "nom": "poulailler, citerne de bois, baquet à lessive",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "pruche (cime penchée, rameaux plats)",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "prunier en fleurs",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "prêle",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "pétales au sol",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "raquettes à aiguillons et fruits",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "rhododendron en fleurs",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "ricin",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "roncier",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "roncier sans feuilles",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "ruines détaillées (colonnes, marches, voûte)",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "sagittaire",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "saule de rivière détaillé",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "saule pleureur à rameaux tombants",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "saule rampant (rameaux au sol)",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "souche géante creuse",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "spartine",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "stalactites et drapés de glace",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "séquoia de près (écorce fibreuse, contreforts, nœuds)",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "tas de charbon et ferraille",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "touffe de longues aiguilles",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "touffe de lupin alpin détaillée",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "trace et nid",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "trille",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "tronc couché de séquoia, fougères dessus",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "tupélo (pied renflé, houppier rond)",
+   "zones": [
+    10
+   ]
+  },
+  {
+   "nom": "virevoltant (pousse et roule)",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "yucca détaillé à hampe",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "églantier",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "épave de bois",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "éphédra",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "épicéa à lichens pendants",
+   "zones": [
+    2
+   ]
+  }
  ],
  "textures": [
-  {"nom": "coquilles broyées", "zones": [12, 17]},
-  {"nom": "argile craquelée", "zones": [6]},
-  {"nom": "coquillages et varech sec", "zones": [15]},
-  {"nom": "coquilles", "zones": [11]},
-  {"nom": "croûte noire grumeleuse", "zones": [6]},
-  {"nom": "glace bleue (translucide, fissures)", "zones": [1]},
-  {"nom": "mâchefer et poussière de charbon", "zones": [16]},
-  {"nom": "nappe d'oxalis", "zones": [3]},
-  {"nom": "neige (poudreuse et croûtée, normale et brillance)", "zones": [1]},
-  {"nom": "sable de plage sec ridé", "zones": [15]},
-  {"nom": "sable rouge ridé (ou bayou:damp_sand reteinté, sec)", "zones": [6]},
-  {"nom": "sol de fleurs basses", "zones": [9]},
-  {"nom": "sphaigne en coussins (rouge, ocre, vert)", "zones": [8]},
-  {"nom": "tapis de spartine", "zones": [11]},
-  {"nom": "travertin (vasques, concrétions)", "zones": [5]},
-  {"nom": "varech et algues brunes", "zones": [2]}
+  {
+   "nom": "coquilles broyées",
+   "zones": [
+    12,
+    17
+   ]
+  },
+  {
+   "nom": "argile craquelée",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "coquillages et varech sec",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "coquilles",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "croûte noire grumeleuse",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "glace bleue (translucide, fissures)",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "mâchefer et poussière de charbon",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "nappe d'oxalis",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "neige (poudreuse et croûtée, normale et brillance)",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "sable de plage sec ridé",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "sable rouge ridé (ou bayou:damp_sand reteinté, sec)",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "sol de fleurs basses",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "sphaigne en coussins (rouge, ocre, vert)",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "tapis de spartine",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "travertin (vasques, concrétions)",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "varech et algues brunes",
+   "zones": [
+    2
+   ]
+  }
  ],
  "sons": [
-  {"nom": "cris de marchands en 1926", "zones": [14, 17]},
-  {"nom": "sternes", "zones": [11, 15]},
-  {"nom": "éolienne de ranch", "zones": [6, 9]},
-  {"nom": "aigle royal", "zones": [1]},
-  {"nom": "balbuzard", "zones": [7]},
-  {"nom": "banjo et phonographe", "zones": [17]},
-  {"nom": "bison", "zones": [9]},
-  {"nom": "bruissement d'herbe haute", "zones": [9]},
-  {"nom": "butineurs", "zones": [9]},
-  {"nom": "camion 1920", "zones": [16]},
-  {"nom": "carouge à épaulettes", "zones": [7]},
-  {"nom": "cheval", "zones": [6]},
-  {"nom": "chien de prairie", "zones": [9]},
-  {"nom": "chocs de wagons", "zones": [16]},
-  {"nom": "choeur et harmonium (air composé pour le jeu)", "zones": [17]},
-  {"nom": "chouette tachetée", "zones": [3]},
-  {"nom": "chèvre", "zones": [17]},
-  {"nom": "clapot sur rocher", "zones": [2]},
-  {"nom": "cloche de bouée", "zones": [11]},
-  {"nom": "cloche de brume, coques et cordages", "zones": [2]},
-  {"nom": "colonie d'oiseaux d'eau", "zones": [11]},
-  {"nom": "corne du phare", "zones": [15]},
-  {"nom": "coyotes", "zones": [6]},
-  {"nom": "croassements", "zones": [4]},
-  {"nom": "crotale", "zones": [6]},
-  {"nom": "dindon", "zones": [4]},
-  {"nom": "enfants et cloche d'école", "zones": [17]},
-  {"nom": "faucon", "zones": [5]},
-  {"nom": "fond de forêt ancienne", "zones": [3]},
-  {"nom": "fond de port 1926", "zones": [16]},
-  {"nom": "fond de rue 1926 (synthese:fond_rues contient autos modernes et climatiseurs)", "zones": [14]},
-  {"nom": "froissement de canne", "zones": [12]},
-  {"nom": "froissement des roseaux", "zones": [11]},
-  {"nom": "geai bleu", "zones": [13]},
-  {"nom": "glace qui chante et craque", "zones": [1]},
-  {"nom": "grincements de bois", "zones": [3]},
-  {"nom": "grive et roitelet", "zones": [3]},
-  {"nom": "grues du Canada", "zones": [8]},
-  {"nom": "huard", "zones": [7]},
-  {"nom": "locomotive à vapeur", "zones": [16]},
-  {"nom": "macareux", "zones": [2]},
-  {"nom": "marmotte", "zones": [1]},
-  {"nom": "moteur Ford T et klaxon", "zones": [12]},
-  {"nom": "pas neige, 6 variantes", "zones": [1]},
-  {"nom": "pas sable", "zones": [15]},
-  {"nom": "phonographe 78 tours", "zones": [13]},
-  {"nom": "phoques", "zones": [2]},
-  {"nom": "porte à moustiquaire, pompe", "zones": [17]},
-  {"nom": "poules et coq", "zones": [17]},
-  {"nom": "pygargue", "zones": [2]},
-  {"nom": "rainette des canyons", "zones": [5]},
-  {"nom": "ressac sur sable", "zones": [15]},
-  {"nom": "rivetage et charpente", "zones": [16]},
-  {"nom": "réverbération de canyon", "zones": [5]},
-  {"nom": "scierie à vapeur", "zones": [8]},
-  {"nom": "sifflet de locomotive à vapeur", "zones": [9]},
-  {"nom": "sifflet et sirène lointains", "zones": [17]},
-  {"nom": "sirène d'usine", "zones": [16]},
-  {"nom": "souffle d'orque", "zones": [2]},
-  {"nom": "souffle de dauphin", "zones": [11]},
-  {"nom": "souffle des longues aiguilles", "zones": [8]},
-  {"nom": "sources chaudes", "zones": [5]},
-  {"nom": "sturnelle", "zones": [9]},
-  {"nom": "treuil à vapeur", "zones": [16]},
-  {"nom": "troglodyte des canyons", "zones": [5]},
-  {"nom": "usine à vapeur", "zones": [16]},
-  {"nom": "voix au loin", "zones": [12]},
-  {"nom": "wapiti", "zones": [3]},
-  {"nom": "éboulement et coulée lointaine", "zones": [1]}
+  {
+   "nom": "cris de marchands en 1926",
+   "zones": [
+    14,
+    17
+   ]
+  },
+  {
+   "nom": "sternes",
+   "zones": [
+    11,
+    15
+   ]
+  },
+  {
+   "nom": "éolienne de ranch",
+   "zones": [
+    6,
+    9
+   ]
+  },
+  {
+   "nom": "aigle royal",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "balbuzard",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "banjo et phonographe",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "bison",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "bruissement d'herbe haute",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "butineurs",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "camion 1920",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "carouge à épaulettes",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "cheval",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "chien de prairie",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "chocs de wagons",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "choeur et harmonium (air composé pour le jeu)",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "chouette tachetée",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "chèvre",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "clapot sur rocher",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "cloche de bouée",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "cloche de brume, coques et cordages",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "colonie d'oiseaux d'eau",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "corne du phare",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "coyotes",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "croassements",
+   "zones": [
+    4
+   ]
+  },
+  {
+   "nom": "crotale",
+   "zones": [
+    6
+   ]
+  },
+  {
+   "nom": "dindon",
+   "zones": [
+    4
+   ]
+  },
+  {
+   "nom": "enfants et cloche d'école",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "faucon",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "fond de forêt ancienne",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "fond de port 1926",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "fond de rue 1926 (synthese:fond_rues contient autos modernes et climatiseurs)",
+   "zones": [
+    14
+   ]
+  },
+  {
+   "nom": "froissement de canne",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "froissement des roseaux",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "geai bleu",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "glace qui chante et craque",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "grincements de bois",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "grive et roitelet",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "grues du Canada",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "huard",
+   "zones": [
+    7
+   ]
+  },
+  {
+   "nom": "locomotive à vapeur",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "macareux",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "marmotte",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "moteur Ford T et klaxon",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "pas neige, 6 variantes",
+   "zones": [
+    1
+   ]
+  },
+  {
+   "nom": "pas sable",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "phonographe 78 tours",
+   "zones": [
+    13
+   ]
+  },
+  {
+   "nom": "phoques",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "porte à moustiquaire, pompe",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "poules et coq",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "pygargue",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "rainette des canyons",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "ressac sur sable",
+   "zones": [
+    15
+   ]
+  },
+  {
+   "nom": "rivetage et charpente",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "réverbération de canyon",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "scierie à vapeur",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "sifflet de locomotive à vapeur",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "sifflet et sirène lointains",
+   "zones": [
+    17
+   ]
+  },
+  {
+   "nom": "sirène d'usine",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "souffle d'orque",
+   "zones": [
+    2
+   ]
+  },
+  {
+   "nom": "souffle de dauphin",
+   "zones": [
+    11
+   ]
+  },
+  {
+   "nom": "souffle des longues aiguilles",
+   "zones": [
+    8
+   ]
+  },
+  {
+   "nom": "sources chaudes",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "sturnelle",
+   "zones": [
+    9
+   ]
+  },
+  {
+   "nom": "treuil à vapeur",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "troglodyte des canyons",
+   "zones": [
+    5
+   ]
+  },
+  {
+   "nom": "usine à vapeur",
+   "zones": [
+    16
+   ]
+  },
+  {
+   "nom": "voix au loin",
+   "zones": [
+    12
+   ]
+  },
+  {
+   "nom": "wapiti",
+   "zones": [
+    3
+   ]
+  },
+  {
+   "nom": "éboulement et coulée lointaine",
+   "zones": [
+    1
+   ]
+  }
+ ],
+ "note_animaux": "Liste « animaux » : les plus utiles d'abord (nombre de zones, 0 = campagne de liaison, puis nombre d'entrées). Aucune bête du bayou n'a encore de squelette. Déjà animés et donc absents d'ici : animaux:chat, shiba, labrador, pigeon, mouette ; ville:mule ; models:cheval_ogarigged a un squelette. Les sons d'animaux à obtenir sont nommés dans le champ « sons » de chaque espèce des profils.",
+ "animaux": [
+  {
+   "nom": "M:passereau",
+   "etat": "à créer",
+   "zones": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "alouette hausse-col",
+    "cardinal rouge",
+    "cassenoix d'Amérique",
+    "cincle d'Amérique",
+    "geai bleu",
+    "grive à collier et grive solitaire",
+    "merle d'Amérique",
+    "merle-bleu de l'Est",
+    "moqueur polyglotte",
+    "mésangeai du Canada",
+    "mésanges",
+    "oiseaux en cage (serin, perroquet)",
+    "pie-grièche",
+    "roitelets et troglodytes des forêts",
+    "sittelle à tête brune",
+    "sturnelle",
+    "troglodyte des canyons et des cactus",
+    "tyran à longue queue"
+   ],
+   "variantes": [
+    "cage",
+    "longue queue"
+   ]
+  },
+  {
+   "nom": "bayou:moustique",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "brûlots et taons",
+    "mouches",
+    "mouches à chevreuil",
+    "moustiques",
+    "puces des neiges",
+    "taons et simulies"
+   ],
+   "variantes": [
+    "particules",
+    "particules, gros"
+   ]
+  },
+  {
+   "nom": "bayou:couleuvre",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "couleuvre roi et rayée",
+    "couleuvre verte",
+    "couleuvres (rayée, verte, roi)",
+    "couleuvres d'eau",
+    "serpent corail",
+    "serpent des pins",
+    "serpent indigo",
+    "serpent-ratier et taureau"
+   ],
+   "variantes": [
+    "anneaux",
+    "grosse",
+    "noire"
+   ]
+  },
+  {
+   "nom": "M:poule et coq",
+   "etat": "à créer",
+   "zones": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "pintades",
+    "poule et coq",
+    "poules et coq"
+   ],
+   "variantes": [
+    "pintade"
+   ]
+  },
+  {
+   "nom": "bayou:crapaud",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "crapaud à couteaux",
+    "crapauds"
+   ]
+  },
+  {
+   "nom": "bayou:raton",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "raton laveur"
+   ]
+  },
+  {
+   "nom": "M:vache",
+   "etat": "à créer",
+   "zones": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    17
+   ],
+   "especes": [
+    "bovins du ranch",
+    "bœufs de ranch",
+    "bœufs de trait et de débardage",
+    "vaches et veaux"
+   ],
+   "variantes": [
+    "bœuf sous joug",
+    "longues cornes"
+   ]
+  },
+  {
+   "nom": "bayou:cerf",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "especes": [
+    "cerf de Virginie",
+    "cerf mulet",
+    "cerf à queue noire"
+   ],
+   "variantes": [
+    "déjà dans la zone",
+    "grandes oreilles",
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:hirondelle",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    5,
+    7,
+    9,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "engoulevent d'Amérique",
+    "hirondelle noire (maisons à martinets)",
+    "hirondelles",
+    "martinet ramoneur",
+    "martinet à gorge blanche"
+   ],
+   "variantes": [
+    "grande",
+    "noire"
+   ]
+  },
+  {
+   "nom": "bayou:buse",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    15
+   ],
+   "especes": [
+    "balbuzard",
+    "busard",
+    "buse à queue rousse",
+    "buse à épaulettes",
+    "faucon crécerelle",
+    "faucon des prairies",
+    "faucon pèlerin",
+    "milan du Mississippi"
+   ],
+   "variantes": [
+    "balbuzard",
+    "faucon, teintes",
+    "grise",
+    "mince",
+    "réduite"
+   ]
+  },
+  {
+   "nom": "bayou:ecrevisse",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17
+   ],
+   "especes": [
+    "chevrettes (crevettes d'eau douce)",
+    "chevrettes de rivière",
+    "crevettes",
+    "écrevisses"
+   ],
+   "variantes": [
+    "grise, petite"
+   ]
+  },
+  {
+   "nom": "bayou:rainette",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    3,
+    5,
+    8,
+    9,
+    10,
+    12,
+    13,
+    16,
+    17
+   ],
+   "especes": [
+    "grenouille à queue",
+    "rainette des canyons",
+    "rainettes"
+   ],
+   "variantes": [
+    "brune"
+   ]
+  },
+  {
+   "nom": "bayou:poisson",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    15
+   ],
+   "especes": [
+    "carpe",
+    "choupique (poisson-castor)",
+    "hareng du Pacifique",
+    "mulet",
+    "pompano et poissons de rouleau",
+    "saumon",
+    "saumon du Colorado et chevesne bossu",
+    "saumon kéta et coho",
+    "tambour rouge et truite de mer",
+    "touladi et omble de lac",
+    "truite",
+    "truite fardée et arc-en-ciel"
+   ],
+   "variantes": [
+    "argenté",
+    "argenté, petit",
+    "brun",
+    "cuivré",
+    "doré",
+    "grand",
+    "gris",
+    "réduit",
+    "saumon",
+    "teintes à ajouter",
+    "truite"
+   ]
+  },
+  {
+   "nom": "bayou:ecureuil",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    12,
+    13
+   ],
+   "especes": [
+    "tamia",
+    "écureuil",
+    "écureuil de Douglas",
+    "écureuil des rochers",
+    "écureuil fauve",
+    "écureuil gris"
+   ],
+   "variantes": [
+    "gris moucheté",
+    "petit, rayé",
+    "roux"
+   ]
+  },
+  {
+   "nom": "bayou:chouette",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12
+   ],
+   "especes": [
+    "chevêche des terriers",
+    "chouette rayée",
+    "chouette tachetée",
+    "effraie",
+    "grand-duc d'Amérique",
+    "petit-duc maculé"
+   ],
+   "variantes": [
+    "aigrettes",
+    "blanche",
+    "petite",
+    "petite, haute sur pattes",
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:lapin",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12,
+    15
+   ],
+   "especes": [
+    "lapin des marais",
+    "lapin du désert",
+    "lapin à queue blanche",
+    "lièvre d'Amérique",
+    "lièvre à queue noire"
+   ],
+   "variantes": [
+    "lièvre : grandes pattes et oreilles",
+    "pâle"
+   ]
+  },
+  {
+   "nom": "M:corbeau et corneille",
+   "etat": "à créer",
+   "zones": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    12,
+    16
+   ],
+   "especes": [
+    "corneille d'Amérique",
+    "grand corbeau"
+   ]
+  },
+  {
+   "nom": "bayou:criquet",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    3,
+    4,
+    6,
+    9,
+    10,
+    12,
+    15,
+    17
+   ],
+   "especes": [
+    "sauterelles, criquets et grillons"
+   ]
+  },
+  {
+   "nom": "bayou:lucioles",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    17
+   ],
+   "especes": [
+    "lucioles"
+   ]
+  },
+  {
+   "nom": "bayou:poisson_chat",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   "especes": [
+    "barbue de mer et de rivière",
+    "barbue et poisson-chat",
+    "lotte"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:sauterelle",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    3,
+    4,
+    6,
+    9,
+    10,
+    12,
+    15,
+    17
+   ],
+   "especes": [
+    "sauterelles, criquets et grillons"
+   ]
+  },
+  {
+   "nom": "bayou:vautour",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    16
+   ],
+   "especes": [
+    "urubu noir",
+    "urubu à tête rouge",
+    "vautour à tête rouge"
+   ],
+   "variantes": [
+    "tête noire"
+   ]
+  },
+  {
+   "nom": "M:gallinacé sauvage",
+   "etat": "à créer",
+   "zones": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    12
+   ],
+   "especes": [
+    "colin de Virginie",
+    "colin écaillé et de Gambel",
+    "gélinotte huppée",
+    "tétras des prairies",
+    "tétras sombre"
+   ]
+  },
+  {
+   "nom": "M:moineau et tourterelle",
+   "etat": "à créer",
+   "zones": [
+    0,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "moineau",
+    "moineau domestique",
+    "tourterelle triste"
+   ]
+  },
+  {
+   "nom": "bayou:heron_guet",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    2,
+    4,
+    5,
+    7,
+    10,
+    11,
+    15,
+    16
+   ],
+   "especes": [
+    "bihoreau",
+    "butor d'Amérique",
+    "grand héron",
+    "héron"
+   ],
+   "variantes": [
+    "brun"
+   ]
+  },
+  {
+   "nom": "bayou:renard",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12
+   ],
+   "especes": [
+    "renard",
+    "renard gris",
+    "renard nain",
+    "renard roux"
+   ],
+   "variantes": [
+    "petit, pâle",
+    "robe d'hiver à ajouter",
+    "robe rousse"
+   ]
+  },
+  {
+   "nom": "bayou:chauve_souris",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "chauve-souris",
+    "chauve-souris brune et rousse",
+    "chauve-souris du Brésil"
+   ]
+  },
+  {
+   "nom": "M:cochon",
+   "etat": "à créer",
+   "zones": [
+    0,
+    4,
+    8,
+    9,
+    10,
+    12,
+    15,
+    17
+   ],
+   "especes": [
+    "cochons"
+   ],
+   "variantes": [
+    "dériver de bayou:sanglier"
+   ]
+  },
+  {
+   "nom": "bayou:carouge",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    7,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16
+   ],
+   "especes": [
+    "carouge à épaulettes et quiscale",
+    "quiscale des marais"
+   ]
+  },
+  {
+   "nom": "bayou:opossum",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    8,
+    10,
+    12,
+    13,
+    16,
+    17
+   ],
+   "especes": [
+    "opossum"
+   ]
+  },
+  {
+   "nom": "bayou:papillon_tigre",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    3,
+    5,
+    8,
+    9,
+    12,
+    14,
+    17
+   ],
+   "especes": [
+    "papillons de jour"
+   ]
+  },
+  {
+   "nom": "bayou:ouaouaron",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    12,
+    17
+   ],
+   "especes": [
+    "grenouilles vertes et léopard",
+    "ouaouaron"
+   ],
+   "variantes": [
+    "petit"
+   ]
+  },
+  {
+   "nom": "M:petit rongeur",
+   "etat": "à créer",
+   "zones": [
+    1,
+    3,
+    6,
+    9,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "campagnol",
+    "castor de montagne",
+    "gaufre (rat à poches)",
+    "pika",
+    "rat-kangourou",
+    "souris grise"
+   ]
+  },
+  {
+   "nom": "bayou:colvert",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    2,
+    4,
+    7,
+    10,
+    11,
+    17
+   ],
+   "especes": [
+    "canard brun du golfe",
+    "canard colvert",
+    "canards de ferme",
+    "harles et canard arlequin"
+   ],
+   "variantes": [
+    "blanc",
+    "brun",
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:abeille",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    7,
+    9,
+    10,
+    13,
+    17
+   ],
+   "especes": [
+    "abeilles et bourdons"
+   ]
+  },
+  {
+   "nom": "bayou:araignee",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    3,
+    5,
+    6,
+    10,
+    11,
+    14,
+    16
+   ],
+   "especes": [
+    "araignées tisseuses",
+    "tarentule"
+   ],
+   "variantes": [
+    "velue"
+   ]
+  },
+  {
+   "nom": "bayou:geai",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    12,
+    17
+   ],
+   "especes": [
+    "geai bleu",
+    "geai de Steller",
+    "geai des pinèdes"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:crapet",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    7,
+    8,
+    9,
+    10
+   ],
+   "especes": [
+    "achigan (black-bass)",
+    "perchaude et crapets"
+   ],
+   "variantes": [
+    "allongé"
+   ]
+  },
+  {
+   "nom": "bayou:vison",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    1,
+    2,
+    3,
+    7,
+    10,
+    11
+   ],
+   "especes": [
+    "hermine",
+    "martre d'Amérique",
+    "pékan",
+    "vison"
+   ],
+   "variantes": [
+    "grossi",
+    "robe blanche"
+   ]
+  },
+  {
+   "nom": "M:rat",
+   "etat": "à créer",
+   "zones": [
+    2,
+    12,
+    13,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "rat",
+    "rat noir",
+    "rat surmulot"
+   ]
+  },
+  {
+   "nom": "M:oie",
+   "etat": "à créer",
+   "zones": [
+    0,
+    2,
+    4,
+    7,
+    9,
+    17
+   ],
+   "especes": [
+    "bernaches du Canada",
+    "oies",
+    "oies des neiges"
+   ],
+   "variantes": [
+    "blanche"
+   ]
+  },
+  {
+   "nom": "bayou:biche",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    7,
+    8,
+    10,
+    11
+   ],
+   "especes": [
+    "cerf de Virginie"
+   ],
+   "variantes": [
+    "déjà dans la zone"
+   ]
+  },
+  {
+   "nom": "bayou:cigale",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    6,
+    8,
+    10,
+    12,
+    13,
+    17
+   ],
+   "especes": [
+    "cigales"
+   ]
+  },
+  {
+   "nom": "bayou:coyote",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    1,
+    2,
+    6,
+    9,
+    10
+   ],
+   "especes": [
+    "coyote",
+    "loup côtier",
+    "loup gris",
+    "loup roux"
+   ],
+   "variantes": [
+    "grossi, robe grise",
+    "robe rousse"
+   ]
+  },
+  {
+   "nom": "bayou:dindon",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    8,
+    9,
+    12,
+    17
+   ],
+   "especes": [
+    "dindes de ferme",
+    "dindon sauvage"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:lepisoste",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    7,
+    8,
+    10,
+    11,
+    12,
+    16
+   ],
+   "especes": [
+    "brochet",
+    "lépisosté alligator"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:libellule",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    5,
+    7,
+    8,
+    10,
+    11,
+    17
+   ],
+   "especes": [
+    "libellule",
+    "libellules et demoiselles"
+   ]
+  },
+  {
+   "nom": "bayou:lynx_roux",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    1,
+    4,
+    5,
+    8,
+    10
+   ],
+   "especes": [
+    "lynx du Canada",
+    "lynx roux"
+   ],
+   "variantes": [
+    "gris, grandes pattes"
+   ]
+  },
+  {
+   "nom": "bayou:mouffette",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    0,
+    4,
+    5,
+    9,
+    10,
+    12
+   ],
+   "especes": [
+    "mouffette rayée",
+    "mouffette tachetée"
+   ],
+   "variantes": [
+    "taches"
+   ]
+  },
+  {
+   "nom": "bayou:tortue",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    7,
+    10,
+    11,
+    15
+   ],
+   "especes": [
+    "tortue",
+    "tortue d'eau",
+    "tortue serpentine",
+    "tortue à dos diamanté",
+    "tortue-alligator"
+   ],
+   "variantes": [
+    "grossie, rugueuse",
+    "teintes"
+   ]
+  },
+  {
+   "nom": "bayou:loutre",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    2,
+    5,
+    7,
+    10,
+    11
+   ],
+   "especes": [
+    "loutre de mer",
+    "loutre de rivière"
+   ]
+  },
+  {
+   "nom": "M:engoulevent",
+   "etat": "à créer",
+   "zones": [
+    0,
+    6,
+    8,
+    10,
+    12
+   ],
+   "especes": [
+    "engoulevent de Caroline",
+    "engoulevent de Nuttall"
+   ]
+  },
+  {
+   "nom": "M:mouton",
+   "etat": "à créer",
+   "zones": [
+    0,
+    4,
+    6,
+    7,
+    9
+   ],
+   "especes": [
+    "moutons"
+   ]
+  },
+  {
+   "nom": "M:serpent venimeux",
+   "etat": "à créer",
+   "zones": [
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "especes": [
+    "crotale",
+    "crotale de l'Ouest",
+    "crotale des bois",
+    "crotale des prairies",
+    "crotale diamantin"
+   ],
+   "variantes": [
+    "dériver de bayou:serpent"
+   ]
+  },
+  {
+   "nom": "M:tortue terrestre",
+   "etat": "à créer",
+   "zones": [
+    0,
+    6,
+    8,
+    9,
+    12
+   ],
+   "especes": [
+    "tortue du désert",
+    "tortue gaufrée",
+    "tortue-boîte"
+   ]
+  },
+  {
+   "nom": "bayou:anole",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    10,
+    13,
+    14,
+    15,
+    17
+   ],
+   "especes": [
+    "anole vert"
+   ]
+  },
+  {
+   "nom": "bayou:cardinal",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    10,
+    13,
+    14,
+    17
+   ],
+   "especes": [
+    "cardinal rouge"
+   ]
+  },
+  {
+   "nom": "bayou:chien",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    3,
+    6,
+    8,
+    9,
+    10
+   ],
+   "especes": [
+    "chiens catahoula",
+    "chiens de berger et de ferme",
+    "chiens de chasse"
+   ]
+  },
+  {
+   "nom": "bayou:demoiselle",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    5,
+    8,
+    10,
+    11,
+    17
+   ],
+   "especes": [
+    "libellules et demoiselles"
+   ]
+  },
+  {
+   "nom": "bayou:ours_noir",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    2,
+    3,
+    4,
+    8,
+    10
+   ],
+   "especes": [
+    "ours noir",
+    "ours noir de Louisiane"
+   ]
+  },
+  {
+   "nom": "bayou:sanglier",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    8,
+    10,
+    11
+   ],
+   "especes": [
+    "porc marron (razorback)",
+    "sanglier échappé de chasse privée"
+   ]
+  },
+  {
+   "nom": "bayou:crabe",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    2,
+    11,
+    14,
+    15
+   ],
+   "especes": [
+    "crabe bleu",
+    "crabe dormeur",
+    "crabe fantôme",
+    "crabe violoniste"
+   ],
+   "variantes": [
+    "grand",
+    "petit",
+    "pâle"
+   ]
+  },
+  {
+   "nom": "bayou:salamandre",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    3,
+    4,
+    8,
+    10
+   ],
+   "especes": [
+    "ménopome",
+    "salamandre-tigre et amphiume",
+    "salamandres de montagne",
+    "triton rugueux"
+   ],
+   "variantes": [
+    "brune, ventre orange",
+    "grosse",
+    "géante, plate"
+   ]
+  },
+  {
+   "nom": "M:esturgeon",
+   "etat": "à créer",
+   "zones": [
+    7,
+    10,
+    12,
+    16
+   ],
+   "especes": [
+    "esturgeon",
+    "spatulaire"
+   ],
+   "variantes": [
+    "spatule"
+   ]
+  },
+  {
+   "nom": "bayou:aigrette_guet",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11,
+    12,
+    15
+   ],
+   "especes": [
+    "grande aigrette et aigrette neigeuse",
+    "héron tricolore et aigrette bleue"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "M:blatte",
+   "etat": "à créer",
+   "zones": [
+    13,
+    14,
+    16,
+    17
+   ],
+   "especes": [
+    "blattes américaines"
+   ]
+  },
+  {
+   "nom": "M:chèvre",
+   "etat": "à créer",
+   "zones": [
+    2,
+    6,
+    12,
+    17
+   ],
+   "especes": [
+    "chèvre",
+    "chèvres"
+   ]
+  },
+  {
+   "nom": "M:puma",
+   "etat": "à créer",
+   "zones": [
+    3,
+    5,
+    6,
+    10
+   ],
+   "especes": [
+    "puma"
+   ]
+  },
+  {
+   "nom": "M:rat musqué",
+   "etat": "à créer",
+   "zones": [
+    0,
+    7,
+    10,
+    11
+   ],
+   "especes": [
+    "rat musqué"
+   ]
+  },
+  {
+   "nom": "bayou:ephemere",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    7,
+    10,
+    13,
+    14
+   ],
+   "especes": [
+    "termites",
+    "éphémères"
+   ],
+   "variantes": [
+    "particules"
+   ]
+  },
+  {
+   "nom": "bayou:fourmi",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    3,
+    6,
+    8,
+    10
+   ],
+   "especes": [
+    "fourmis",
+    "fourmis moissonneuses"
+   ]
+  },
+  {
+   "nom": "bayou:martin_pecheur",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    2,
+    7,
+    10,
+    12
+   ],
+   "especes": [
+    "martin-pêcheur d'Amérique"
+   ]
+  },
+  {
+   "nom": "bayou:pic",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    3,
+    4,
+    8,
+    10
+   ],
+   "especes": [
+    "grand pic"
+   ]
+  },
+  {
+   "nom": "M:limicole",
+   "etat": "à créer",
+   "zones": [
+    0,
+    9,
+    15
+   ],
+   "especes": [
+    "bécassine et bécasse",
+    "huîtrier d'Amérique",
+    "maubèche des champs",
+    "pluviers et bécasseaux",
+    "sternes"
+   ],
+   "variantes": [
+    "grand"
+   ]
+  },
+  {
+   "nom": "M:sterne et bec-en-ciseaux",
+   "etat": "à créer",
+   "zones": [
+    7,
+    11,
+    15
+   ],
+   "especes": [
+    "bec-en-ciseaux",
+    "sternes"
+   ]
+  },
+  {
+   "nom": "bayou:escargot",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    2,
+    3,
+    13
+   ],
+   "especes": [
+    "escargots",
+    "limace banane"
+   ],
+   "variantes": [
+    "sans coquille",
+    "sans coquille : M:limace"
+   ]
+  },
+  {
+   "nom": "bayou:gallinule",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    7,
+    10,
+    11
+   ],
+   "especes": [
+    "foulque et gallinule",
+    "râle et talève"
+   ]
+  },
+  {
+   "nom": "bayou:pelican",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    11,
+    14,
+    16
+   ],
+   "especes": [
+    "pélican blanc d'Amérique",
+    "pélican brun"
+   ],
+   "variantes": [
+    "brun"
+   ]
+  },
+  {
+   "nom": "bayou:pygargue",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    2,
+    7,
+    10
+   ],
+   "especes": [
+    "balbuzard",
+    "pygargue à tête blanche"
+   ],
+   "variantes": [
+    "teintes"
+   ]
+  },
+  {
+   "nom": "M:bancs de coquillages",
+   "etat": "à créer",
+   "zones": [
+    2,
+    11,
+    15
+   ],
+   "especes": [
+    "huîtres et moules",
+    "moules"
+   ]
+  },
+  {
+   "nom": "M:castor",
+   "etat": "à créer",
+   "zones": [
+    4,
+    5,
+    7
+   ],
+   "especes": [
+    "castor"
+   ]
+  },
+  {
+   "nom": "M:colibri",
+   "etat": "à créer",
+   "zones": [
+    0,
+    10,
+    12
+   ],
+   "especes": [
+    "colibri à gorge rubis"
+   ]
+  },
+  {
+   "nom": "M:dauphin",
+   "etat": "à créer",
+   "zones": [
+    2,
+    11,
+    15
+   ],
+   "especes": [
+    "grand dauphin",
+    "marsouin"
+   ]
+  },
+  {
+   "nom": "M:rapace planeur",
+   "etat": "à créer",
+   "zones": [
+    1,
+    5,
+    6
+   ],
+   "especes": [
+    "aigle royal"
+   ],
+   "variantes": [
+    "dériver de bayou:pygargue"
+   ]
+  },
+  {
+   "nom": "bayou:aigrette_peche",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11,
+    15
+   ],
+   "especes": [
+    "grande aigrette et aigrette neigeuse"
+   ]
+  },
+  {
+   "nom": "bayou:aigrette_vol",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11,
+    15
+   ],
+   "especes": [
+    "grande aigrette et aigrette neigeuse"
+   ]
+  },
+  {
+   "nom": "bayou:alligator",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11,
+    12
+   ],
+   "especes": [
+    "alligator",
+    "alligator d'Amérique"
+   ]
+  },
+  {
+   "nom": "bayou:cormoran",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    2,
+    3,
+    7
+   ],
+   "especes": [
+    "cormoran",
+    "guillemot marbré"
+   ],
+   "variantes": [
+    "petit"
+   ]
+  },
+  {
+   "nom": "bayou:lune",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    13,
+    16
+   ],
+   "especes": [
+    "papillons de nuit"
+   ]
+  },
+  {
+   "nom": "bayou:serpent",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    0,
+    4,
+    8
+   ],
+   "especes": [
+    "serpent à tête cuivrée"
+   ],
+   "variantes": [
+    "cuivré"
+   ]
+  },
+  {
+   "nom": "bayou:carolin",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    7,
+    10
+   ],
+   "especes": [
+    "canard carolin",
+    "canard colvert",
+    "grèbe à bec bigarré"
+   ],
+   "variantes": [
+    "brun, petit"
+   ]
+  },
+  {
+   "nom": "M:lézard",
+   "etat": "à créer",
+   "zones": [
+    5,
+    6
+   ],
+   "especes": [
+    "lézard cornu",
+    "lézard à collier et lézard des palissades",
+    "lézards des rochers"
+   ],
+   "variantes": [
+    "cornu",
+    "dériver de bayou:anole"
+   ]
+  },
+  {
+   "nom": "bayou:spatule",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11
+   ],
+   "especes": [
+    "ibis blanc",
+    "spatule rosée"
+   ]
+  },
+  {
+   "nom": "M:blaireau",
+   "etat": "à créer",
+   "zones": [
+    6,
+    9
+   ],
+   "especes": [
+    "blaireau d'Amérique"
+   ]
+  },
+  {
+   "nom": "M:chien bâtard jaune",
+   "etat": "à créer",
+   "zones": [
+    16,
+    17
+   ],
+   "especes": [
+    "chien bâtard jaune"
+   ]
+  },
+  {
+   "nom": "M:frégate",
+   "etat": "à créer",
+   "zones": [
+    11,
+    15
+   ],
+   "especes": [
+    "frégate"
+   ]
+  },
+  {
+   "nom": "M:grue",
+   "etat": "à créer",
+   "zones": [
+    8,
+    11
+   ],
+   "especes": [
+    "grue blanche (grue d'Amérique)",
+    "grue du Canada"
+   ],
+   "variantes": [
+    "blanche"
+   ]
+  },
+  {
+   "nom": "M:marmotte",
+   "etat": "à créer",
+   "zones": [
+    1,
+    4
+   ],
+   "especes": [
+    "marmotte",
+    "marmotte d'Amérique"
+   ]
+  },
+  {
+   "nom": "M:mouflon",
+   "etat": "à créer",
+   "zones": [
+    1,
+    5
+   ],
+   "especes": [
+    "mouflon",
+    "mouflon du désert"
+   ],
+   "variantes": [
+    "la carte n'a qu'une silhouette"
+   ]
+  },
+  {
+   "nom": "M:scorpion",
+   "etat": "à créer",
+   "zones": [
+    5,
+    6
+   ],
+   "especes": [
+    "scorpion"
+   ]
+  },
+  {
+   "nom": "M:âne",
+   "etat": "à créer",
+   "zones": [
+    5,
+    6
+   ],
+   "especes": [
+    "âne marron des mines"
+   ],
+   "variantes": [
+    "dériver de la mule"
+   ]
+  },
+  {
+   "nom": "M:écureuil volant",
+   "etat": "à créer",
+   "zones": [
+    3,
+    4
+   ],
+   "especes": [
+    "grand polatouche",
+    "petit polatouche"
+   ]
+  },
+  {
+   "nom": "bayou:coccinelle",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    8,
+    9
+   ],
+   "especes": [
+    "coccinelles et scarabées"
+   ]
+  },
+  {
+   "nom": "bayou:dynaste",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    8,
+    9
+   ],
+   "especes": [
+    "coccinelles et scarabées"
+   ]
+  },
+  {
+   "nom": "bayou:guepe",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    4,
+    12
+   ],
+   "especes": [
+    "guêpes et frelons"
+   ]
+  },
+  {
+   "nom": "bayou:heron_vert",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    11,
+    12
+   ],
+   "especes": [
+    "bihoreau",
+    "héron vert"
+   ],
+   "variantes": [
+    "gris, grossi"
+   ]
+  },
+  {
+   "nom": "bayou:ibis",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10,
+    11
+   ],
+   "especes": [
+    "ibis blanc"
+   ]
+  },
+  {
+   "nom": "bayou:mocassin",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    10,
+    12
+   ],
+   "especes": [
+    "mocassin d'eau"
+   ]
+  },
+  {
+   "nom": "bayou:papillon",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    9,
+    13
+   ],
+   "especes": [
+    "monarque",
+    "papillon"
+   ],
+   "variantes": [
+    "orange"
+   ]
+  },
+  {
+   "nom": "bayou:paruline",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    8,
+    10
+   ],
+   "especes": [
+    "paruline des pins",
+    "parulines des marais"
+   ]
+  },
+  {
+   "nom": "bayou:tatou",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    8,
+    10
+   ],
+   "especes": [
+    "tatou à neuf bandes"
+   ]
+  },
+  {
+   "nom": "M:alque",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "guillemot",
+    "macareux"
+   ],
+   "variantes": [
+    "macareux, guillemot"
+   ]
+  },
+  {
+   "nom": "M:phoque",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "otarie de Steller",
+    "phoque commun"
+   ],
+   "variantes": [
+    "grossi"
+   ]
+  },
+  {
+   "nom": "M:tortue marine",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "tortue caouanne",
+    "tortue de Kemp"
+   ],
+   "variantes": [
+    "petite"
+   ]
+  },
+  {
+   "nom": "M:antilocapre",
+   "etat": "à créer",
+   "zones": [
+    6
+   ],
+   "especes": [
+    "antilocapre"
+   ]
+  },
+  {
+   "nom": "M:baleine",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "baleine à bosse"
+   ]
+  },
+  {
+   "nom": "M:bassaris",
+   "etat": "à créer",
+   "zones": [
+    5
+   ],
+   "especes": [
+    "bassaris (chat à queue annelée)"
+   ]
+  },
+  {
+   "nom": "M:bison",
+   "etat": "à créer",
+   "zones": [
+    9
+   ],
+   "especes": [
+    "bison"
+   ]
+  },
+  {
+   "nom": "M:carcajou",
+   "etat": "à créer",
+   "zones": [
+    1
+   ],
+   "especes": [
+    "carcajou"
+   ]
+  },
+  {
+   "nom": "M:chien de prairie",
+   "etat": "à créer",
+   "zones": [
+    9
+   ],
+   "especes": [
+    "chien de prairie"
+   ]
+  },
+  {
+   "nom": "M:chien de traîneau",
+   "etat": "à créer",
+   "zones": [
+    1
+   ],
+   "especes": [
+    "chiens de traîneau et de secours"
+   ]
+  },
+  {
+   "nom": "M:chèvre des neiges",
+   "etat": "à créer",
+   "zones": [
+    1
+   ],
+   "especes": [
+    "chèvre des neiges"
+   ]
+  },
+  {
+   "nom": "M:grand poisson marin",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "tarpon"
+   ]
+  },
+  {
+   "nom": "M:grizzly",
+   "etat": "à créer",
+   "zones": [
+    1
+   ],
+   "especes": [
+    "grizzly"
+   ]
+  },
+  {
+   "nom": "M:gros lézard",
+   "etat": "à créer",
+   "zones": [
+    6
+   ],
+   "especes": [
+    "monstre de Gila"
+   ]
+  },
+  {
+   "nom": "M:géocoucou",
+   "etat": "à créer",
+   "zones": [
+    6
+   ],
+   "especes": [
+    "géocoucou"
+   ]
+  },
+  {
+   "nom": "M:huard",
+   "etat": "à créer",
+   "zones": [
+    7
+   ],
+   "especes": [
+    "huard"
+   ]
+  },
+  {
+   "nom": "M:lagopède",
+   "etat": "à créer",
+   "zones": [
+    1
+   ],
+   "especes": [
+    "lagopède"
+   ]
+  },
+  {
+   "nom": "M:milan à queue fourchue",
+   "etat": "à créer",
+   "zones": [
+    10
+   ],
+   "especes": [
+    "milan à queue fourchue"
+   ]
+  },
+  {
+   "nom": "M:méduse",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "méduses et physalie"
+   ]
+  },
+  {
+   "nom": "M:orignal",
+   "etat": "à créer",
+   "zones": [
+    7
+   ],
+   "especes": [
+    "orignal"
+   ]
+  },
+  {
+   "nom": "M:orque",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "orque"
+   ]
+  },
+  {
+   "nom": "M:petit pic",
+   "etat": "à créer",
+   "zones": [
+    8
+   ],
+   "especes": [
+    "pic à face blanche"
+   ]
+  },
+  {
+   "nom": "M:petites bêtes de grève",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "bernard-l'ermite, donax et limule"
+   ]
+  },
+  {
+   "nom": "M:petites bêtes des champs",
+   "etat": "à créer",
+   "zones": [
+    12
+   ],
+   "especes": [
+    "charançon du coton"
+   ]
+  },
+  {
+   "nom": "M:pic à bec d'ivoire",
+   "etat": "à créer",
+   "zones": [
+    10
+   ],
+   "especes": [
+    "pic à bec ivoire"
+   ]
+  },
+  {
+   "nom": "M:poisson plat",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "flétan et morue du Pacifique"
+   ]
+  },
+  {
+   "nom": "M:raie",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "raie pastenague"
+   ]
+  },
+  {
+   "nom": "M:requin",
+   "etat": "à créer",
+   "zones": [
+    15
+   ],
+   "especes": [
+    "requin bouledogue"
+   ]
+  },
+  {
+   "nom": "M:wapiti",
+   "etat": "à créer",
+   "zones": [
+    3
+   ],
+   "especes": [
+    "wapiti"
+   ],
+   "variantes": [
+    "dériver de bayou:cerf"
+   ]
+  },
+  {
+   "nom": "M:étoile de mer",
+   "etat": "à créer",
+   "zones": [
+    2
+   ],
+   "especes": [
+    "étoiles de mer et anémones"
+   ]
+  },
+  {
+   "nom": "bayou:anhinga",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    10
+   ],
+   "especes": [
+    "anhinga"
+   ]
+  },
+  {
+   "nom": "bayou:colibri",
+   "etat": "maquette Blender seulement : à exporter et animer",
+   "zones": [
+    13
+   ],
+   "especes": [
+    "colibri"
+   ]
+  },
+  {
+   "nom": "bayou:monarque",
+   "etat": "forme exportée, squelette et animations à faire",
+   "zones": [
+    4
+   ],
+   "especes": [
+    "monarque"
+   ]
+  }
  ]
 }
