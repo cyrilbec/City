@@ -12,7 +12,12 @@ TN, CN, TP, CS, TS = (-3.6, -.1), (-6.1, -3.6), (-18.6, -6.1), (-21.1, -18.6), (
 VOIES = (-10.6, -14.1)
 RANGS = ((-6.6, -math.pi / 2), (-18.1, math.pi / 2))      # rangs de chênes : y, direction des voies vue du tronc
 GABARIT = dict(demi=1.55, haut=6.2)                       # volume libre au-dessus de chaque voie (voiture 2,6 m + marge ; toit et perche)
-X_TRAM = 96.0
+X_TRAM = 192.0
+TRANS = ((-124., -112.), (-58., -46.), (46., 58.), (112., 124.))       # rues transversales (x), agrandissement compris
+XB = 215.0                                                            # bout des trottoirs et de l'avenue
+ARRETS = (-172., -132., -70., -24., 22., 70., 132., 172.)
+def dans_rue(x, marge=0.):
+    return any(a - marge < x < b + marge for a, b in TRANS)
 COPIES, BOITES, LAMPES, PORTES, MAISONS_Q = {}, [], [], [], []
 VIE = dict(marcheurs=[], gens=[], berceuses=[], chats=[], pigeons=[], ecureuils=[], vehicules=[], sons=[], oiseaux=[])
 
@@ -206,10 +211,9 @@ def jardin(T, nom, L, P, porte_x, seed, style, haute=1.35):
 # ------------------------------------------------------------------ rues et terrain
 def rues(T):
     g, B = random.Random(5), T.Bois()
-    monde, X0, X1 = T.monde, -115., 115.
-    TRANS = ((-58., -46.), (46., 58.))
+    monde, X0, X1 = T.monde, -XB, XB
     BANDES = ((-90., -64., "bloc"), (-64., -52., "rue"), (-52., -24.6, "bloc"), (-24.6, -.1, "avenue"), (-.1, 30., "bloc"), (30., 42., "rue"), (42., 90., "bloc"))
-    ilots = ((X0, -58.), (-46., 46.), (58., X1))
+    ilots = tuple(zip((X0,) + tuple(b for a, b in TRANS), tuple(a for a, b in TRANS) + (X1,)))
 
     def trottoir(x0, y0, x1, y1, briques=True):
         monde(B, (x0, y0, -.25), (x1, y1, -.01), T.BETON)
@@ -221,7 +225,7 @@ def rues(T):
         monde(B, (x0, y0, -.3), (x1, y1, -.14), T.BITUME)
         boite(T, (x0, y0, -1.), (x1, y1, -.14))
 
-    monde(B, (-260, -200, -1.4), (260, 200, -.32), T.HERBE)
+    monde(B, (-330, -200, -1.4), (330, 200, -.32), T.HERBE)
     for y0, y1, genre in BANDES:
         if genre == "bloc":
             for x0, x1 in ilots:
@@ -268,14 +272,14 @@ def rues(T):
     for x0, x1 in TRANS:
         chaussee(x0, TS[0], x1, TN[1])
     for c in VOIES:                                          # traverses dans l'herbe, rails polis, continus aux carrefours
-        for x in np.arange(-130, 130, .65):
+        for x in np.arange(-226, 226, .65):
             if not any(a - .3 < x < b for a, b in TRANS):
                 monde(B, (x, c - 1.15, -.05), (x + .22, c + 1.15, .006), T.PLANCHER)
         for s in (-.72, .72):
-            monde(B, (-130, c + s - .035, -.14), (130, c + s + .035, .085), T.ACIER)
-            monde(B, (-130, c + s - .07, -.14), (130, c + s - .045, .0), T.NOIR_MAT)
+            monde(B, (-226, c + s - .035, -.14), (226, c + s + .035, .085), T.ACIER)
+            monde(B, (-226, c + s - .07, -.14), (226, c + s - .045, .0), T.NOIR_MAT)
     mil = sum(VOIES) / 2
-    for x in np.arange(-99, 100, 22):                        # poteaux entre les voies, consoles et fils
+    for x in np.arange(-209, 210, 22):                       # poteaux entre les voies, consoles et fils
         if any(a - 1 < x < b + 1 for a, b in TRANS):
             continue
         B.tourne(x, mil, [(0, .12), (.6, .08), (5.9, .065), (6.1, .09), (6.2, .005)], T.FER_VERT, 10)
@@ -284,28 +288,32 @@ def rues(T):
             B.tube([(x, mil, 6.05), (x, c, 5.57)], .008, T.FER, 4)
         boite(T, (x - .1, mil - .1, 0), (x + .1, mil + .1, 3.0))
     for c in VOIES:
-        B.tube([(-130, c, 5.53), (130, c, 5.53)], .008, T.FER, 4)
+        B.tube([(-226, c, 5.53), (226, c, 5.53)], .008, T.FER, 4)
     # réverbères à crosse, loin des voies
-    for x in (-88., -70., -35., -8., 19., 41., 70., 88.):
+    for x in (-199.5, -174.5, -149.5, -106., -88., -70., -35., -8., 19., 41., 70., 88., 106., 149.5, 174.5, 199.5):
         for y in (-3.25, -21.4):
             reverbere(T, B, x, y)
-    for x in (-60.5, -20., 20., 60.5):
+    for x in (-199.5, -174.5, -149.5, -126.5, -92., -60.5, -20., 20., 60.5, 92., 126.5, 149.5, 174.5, 199.5):
         reverbere(T, B, x, 32.), reverbere(T, B, x, -62.)
+    for x in (-124., 112.):
+        plaque(T, B, x - .6, -2.9, ("AVENUE DES CHÊNES", "RUE DES LILAS" if x > 0 else "RUE DES MYRTES"))
+    plaque(T, B, 124.6, 32., ("RUE DES TOURTERELLES", "RUE DES LILAS"))
+    plaque(T, B, -124.6, 32., ("RUE DES TOURTERELLES", "RUE DES MYRTES"))
     for x in (-58., 58.):
         plaque(T, B, x - math.copysign(.6, x), -2.9, ("AVENUE DES CHÊNES", "RUE PRYTANÉE"))
     plaque(T, B, -44.9, -2.9, ("AVENUE DES CHÊNES", "RUE DU MAGNOLIA"))
     plaque(T, B, 44.9, -2.9, ("AVENUE DES CHÊNES", "RUE DES CAMÉLIAS"))
     plaque(T, B, 44.9, 32., ("RUE DES TOURTERELLES", "RUE DES CAMÉLIAS"))
-    for x in (-24., 22.):                                     # arrêts du tramway
+    for x in ARRETS:                                          # arrêts du tramway
         y = VOIES[0] + 2.25
         B.tourne(x + 6.6, y, [(0, .08), (2.5, .03), (2.55, .045), (2.62, .005)], T.FER_VERT, 10)
         B.boite((x + 6.6 - .22, y - .012, 2.05), (x + 6.6 + .22, y + .012, 2.42), T.EMAIL_BLANC)
         for s in (-1, 1):
             T.texte(B, "ARRÊT", (x + 6.6, y + s * .014, 2.3), (0, s, 0), .1, T.FEU_ROUGE)
             T.texte(B, "TRAMWAY", (x + 6.6, y + s * .014, 2.16), (0, s, 0), .075, T.EMAIL_BLEU)
-    for x in (-38.5, -19.5, 2., 24.6, 39.):                   # bornes à chevaux au bord du trottoir
+    for x in (-181., -156., -38.5, -19.5, 2., 24.6, 39., 144., 169.):     # bornes à chevaux au bord du trottoir
         borne_cheval(T, B, x, -3.2)
-    for x in np.arange(-40, 41, 8.3):                          # racines qui crèvent l'herbe au pied des chênes
+    for x in [float(v) for v in np.arange(-40, 41, 8.3)] + [-184., -171., -159., -147., -133., 132., 145., 158., 170., 183.]:          # racines qui crèvent l'herbe au pied des chênes
         for y, sens in ((RANGS[0][0], 1), (RANGS[1][0], -1)):
             for k in range(4):
                 a = g.uniform(-.7, .7)
@@ -313,7 +321,7 @@ def rues(T):
                 for i in range(1, 6):
                     p.append((p[0][0] + math.sin(a) * i * .32 + g.uniform(-.1, .1), y + sens * min(.95, math.cos(a) * i * .28), .04 * (1 - i / 6) - .02))
                 B.tube(p, [.075 * (1 - i / 7) for i in range(6)], T.RACINE_M, 8)
-    for x in (-35., -8., 19., 41.):
+    for x in (-174.5, -149.5, -35., -8., 19., 41., 149.5, 174.5):
         for k, m in enumerate((T.PERLE_V, T.PERLE_O, T.PERLE_M)):
             chapelet(T, B, (x - .12 + k * .05, -3.25, 3.3), (x + .06 + k * .05, -3.25, 3.3), .28 + .07 * k, m)
     T.ecrit("gd_rue", B)
@@ -414,9 +422,27 @@ def plante_chenes(T):
             boite(T, (x - .55, y - .5, 0), (x + .55, y + .5, 4.))
     for x, y in ((-75, -38), (-64, 70), (20, 74), (40, 68), (92, -40), (-30, -76), (30, -78), (-100, 38), (100, 38), (70, 66), (-52, 60)):
         met(g.choice(("chene5", "chene6")), x, y, -.2, g.uniform(0, 6.28), g.uniform(.8, 1.1))
-    for k in range(110):                                       # rideau d'arbres au loin : on ne voit pas le bord du sol
-        a = k * math.tau / 110
-        met(f"cypres{g.choice((1, 3, 4, 5))}", 155 * math.cos(a) + g.uniform(-9, 9), 118 * math.sin(a) - 6 + g.uniform(-8, 8), -.3, g.uniform(0, 6.28), g.uniform(.6, .9))
+    h = random.Random(29)                                      # prolongement de la voûte le long du tramway
+    for rang, (y, vers) in enumerate(RANGS):
+        for sens in (-1, 1):
+            for x in np.arange(96, 206, 12.5):
+                x = sens * (float(x) + rang * 5.5 + h.uniform(-1.5, 1.5))
+                if dans_rue(x, 4):
+                    x = sens * (abs(x) + 9)
+                if dans_rue(x, 3.5):
+                    continue
+                n = 5 + h.randrange(2)
+                s = sommets[n][1]
+                a, e = vers - s * math.pi / 2 + h.uniform(-.012, .012), h.uniform(.82, .95)
+                A.append((n, x, y, a, e))
+                met(f"gd_chene{n}t", x, y, 0., a, e)
+                boite(T, (x - .55, y - .5, 0), (x + .55, y + .5, 4.))
+    for x, y in ((-200, -40), (-150, -47), (-137, 40), (150, -46), (175, 77), (130, 77), (200, -38), (-175, 76), (-130, 76), (110, 76), (-110, -76), (150, -76),
+                 (-160, -76), (200, 70), (-206, 48), (-90, 77), (86, 76)):
+        met(h.choice(("chene5", "chene6")), x, y, -.2, h.uniform(0, 6.28), h.uniform(.75, 1.0))
+    for k in range(180):                                       # rideau d'arbres au loin : on ne voit pas le bord du sol
+        a = k * math.tau / 180
+        met(f"cypres{g.choice((1, 3, 4, 5))}", 262 * math.cos(a) + g.uniform(-9, 9), 122 * math.sin(a) - 6 + g.uniform(-8, 8), -.3, g.uniform(0, 6.28), g.uniform(.6, .9))
     return A, sommets
 
 
@@ -551,7 +577,7 @@ def quartier(T, interieurs, meubles):
         pass
     for x, y in ((-55.5, -5), (55.5, -20)):
         T.coll((x, y, 0), (x + .1, y + .1, .1), BOITES)
-    for a, b in (((-101, -66, 0), (-100, 80, 3)), ((100, -66, 0), (101, 80, 3)), ((-101, 79, 0), (101, 80, 3)), ((-101, -66, 0), (101, -65, 3))):      # limites du quartier
+    for a, b in (((-202, -66, 0), (-201, 80, 3)), ((201, -66, 0), (202, 80, 3)), ((-202, 79, 0), (202, 80, 3)), ((-202, -66, 0), (202, -65, 3))):      # limites du quartier
         T.coll(a, b, BOITES)
     lieux = [dict(nom="Avenue des Chênes", texte="Les chênes verts font une voûte au-dessus du tramway.", p=[-2, -2], cap=math.pi),
              dict(nom="La maison à la fonte", texte="Deux galeries de fer forgé. La porte est ouverte.", p=[-13.6, 2.5], cap=math.pi / 2),
@@ -559,5 +585,6 @@ def quartier(T, interieurs, meubles):
              dict(nom="La tourelle", texte="Une maison d'angle à toit en poivrière.", p=[-33, 3], cap=math.pi / 2),
              dict(nom="Le cottage rose", texte="Volets turquoise et fauteuils à bascule.", p=[34, 2], cap=math.pi / 2)]
     return dict(format=1, copies=COPIES, boites=BOITES, lampes=LAMPES, portes=PORTES, maisons=MAISONS_Q, vie=VIE, lieux=lieux, gabarit=dict(GABARIT, fautes=fautes, voies=list(VOIES)),
-                tram=dict(voies=list(VOIES), x=X_TRAM, arrets=[-70., -24., 22., 70.], boites=T.gd_tram.BOITES, sieges=T.gd_tram.SIEGES, perche=[3.2, 0, 4.06]),
+                transversales=[[a + 2.5, b - 2.5] for a, b in TRANS], vitesse_tram=7.5,
+                tram=dict(voies=list(VOIES), x=X_TRAM, arrets=list(ARRETS), boites=T.gd_tram.BOITES, sieges=T.gd_tram.SIEGES, perche=[3.2, 0, 4.06]),
                 depart=dict(p=[-13.6, -2.0, .1], cap=math.pi / 2))

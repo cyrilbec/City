@@ -19,7 +19,7 @@ Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. L
 | F5 | Détails, passe 3 : cases (avec gravité, voir `docs/FLEUVE.md`), cimetière, épicerie, objets et vie le long de la route | en partie : cases en cyprès gris, chaudières, intérieurs patinés, réclames de l'épicerie |
 | F6 | Passe 4, demandée par l'utilisateur : allée de chênes (modèle propre, maison entière au bout), canne et terre nue vues de la route, intérieurs plus riches, bateau à aubes, brume et couchant, cimetière, ponton et campement | fait, comparé aux photos |
 | F7 | Passe 5, demandée par l'utilisateur : canne en rangs sur terre labourée jusqu'à la route, intérieurs refaits (lustres à pampilles, cheminées de marbre, miroirs, rideaux drapés, sièges et tables modelés, portraits, parquet ciré, papiers arrachés), écorce en relief et barbes de mousse, couchant rouge orangé, brume blanche du matin, ponton garni, fossés (lentilles, joncs), saules fournis | fait, comparé aux photos et à la passe 4 (`out/fleuve/avant_apres.jpg`) ; à essayer par l'utilisateur. Reste : salon plus « neuf » que les photos d'abandon, escalier et rampe sommaires, peu de vie visible depuis la route, maison vue du fleuve, à-coups de 100 ms mesurés dans la salle à manger (processeur, GPU stable à 17 ms ; machine occupée par un autre programme, à remesurer au calme) |
-| F8 | Deux défauts relevés par l'utilisateur : mousse espagnole lue comme des chiffons blancs, couchant qui teignait tout en orange | fait, vérifié en capture (`out/fleuve/essai35`). Reste : de tout près la mousse fait brins plats ; au couchant la mousse des cyprès de la digue reste claire ; à-coups de la salle à manger toujours pas remesurés (un autre programme occupait le processeur) ; allée non remesurée avec `perf.py` depuis la mousse (+0,6 ms de GPU en 1080p aux captures) |
+| F8 | Deux défauts relevés par l'utilisateur : mousse espagnole lue comme des chiffons blancs, couchant qui teignait tout en orange | fait, vérifié en capture (`out/fleuve/essai35`). Reste : de tout près la mousse fait brins plats ; au couchant la mousse des cyprès de la digue reste claire ; à-coups de la salle à manger toujours pas remesurés (un autre programme occupait le processeur) ; allée non remesurée avec `perf.py` depuis la mousse (+0,6 ms de GPU en 1080p aux captures) ; au couchant, traînées floues autour des arbres de la rive (déjà là avant la correction, `03d_couchant`, `03_digue_soir`) |
 
 Chaque passe : mêmes vues avant et après, comparées à des photos (celles de l'utilisateur, à déposer dans `references/route_fleuve/`, sont les bienvenues), puis montrées à l'utilisateur. D'autres passes s'il reste des écarts.
 
@@ -27,6 +27,17 @@ Chaque passe : mêmes vues avant et après, comparées à des photos (celles de 
 
 | Lot | Contenu | État |
 |---|---|---|
-| G1 | Plan de l'agrandissement d'après `references/garden_district/` et `docs/GARDEN.md` : nouveaux îlots, rues, tramway ; taille à fixer avec l'utilisateur (proposition : doubler) | à faire |
+| G1 | Plan de l'agrandissement d'après `references/garden_district/` et `docs/GARDEN.md` : nouveaux îlots, rues, tramway ; taille : doubler la surface (annoncé à l'utilisateur le 26/12, sans objection) | fait le 26/12 : 400 x 146 m, deux rues transversales, tramway et voûte de chênes prolongés (`docs/GARDEN.md`) |
 | G2 | Nouveaux manoirs inventés (pas de copie), chênes, grilles, jardins, intérieurs visitables | après G1 |
 | G3 | Vie, sons, contrôle des collisions, fluidité mesurée dans Unreal | après G2 |
+
+## 3. Zone montagneuse (demandée le 26/12, après le Garden District)
+
+Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérations de détails. La Louisiane étant plate, région inventée d'allure appalachienne (crêtes boisées, brumes dans les vallées, torrent, cascade, lac, cabanes), reliée au jeu par un départ comme celui de la route du fleuve. Téléchargements autorisés le 26/12 pour ces travaux s'ils améliorent le rendu (« tu peux télécharger si cela améliore le rendu ») : gratuits, licence libre, sans compte, notés dans `assets/CREDITS.md`.
+
+| Lot | Contenu | État |
+|---|---|---|
+| M1 | Première version : relief, forêt, eau, chemins, cabanes, départ et retour, heures et temps | après le Garden District |
+| M2 | Itération 1 : comparaison aux photos et détails | après M1 |
+| M3 | Itération 2 | après M2 |
+| M4 | Itération 3 | après M3 |

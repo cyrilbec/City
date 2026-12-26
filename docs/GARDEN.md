@@ -1,6 +1,6 @@
 # Garden District praticable (M38)
 
-Niveau à part, `/Game/Garden/L_GardenDistrict`, accessible depuis le menu (quatre lieux « Garden District ») avec Camille ou Rémy. Maisons inventées ; les photos de `references/garden_district` ne servent qu'à juger.
+Niveau à part, `/Game/Garden/L_GardenDistrict`, accessible depuis le menu (six lieux « Garden District ») avec Camille ou Rémy. Maisons inventées ; les photos de `references/garden_district` ne servent qu'à juger.
 
 ## Chaîne
 
@@ -9,6 +9,7 @@ python tools/gd_textures.py                                                  # p
 blender -b --factory-startup --python-exit-code 1 -P tools/gd_export.py     # maisons, intérieurs, tramway, rues, jardins, chênes taillés
 blender -b --factory-startup --python-exit-code 1 -P tools/gd_lieux.py      # cimetière, café, maisons, hôtel
 python unreal/scripts/garden.py                                              # Data/garden/garden.json
+blender -b --factory-startup --python-exit-code 1 -P tools/gd_extension.py  # agrandissement : manoirs, jardin des Camélias (avant garden.py)
 # puis, une seule session Unreal à la fois :
 #   VC_BAYOU=materiaux,maillages VC_BAYOU_MAILLES=gd_... sur unreal/scripts/bayou.py (matières et maillages gd_*)
 #   VC_GARDEN=niveau sur unreal/scripts/garden.py (seulement pour créer ou refaire le niveau)
@@ -23,6 +24,27 @@ Le décor, la vie et les collisions ne sont pas dans le niveau : le greffon `VCG
 | `tools/gd_tram.py` | tramway (inventé) |
 | `tools/gd_abords.py` | rues, voies, jardins, chênes, collisions, vie, lieux |
 | `unreal/VieuxCarre/Plugins/VCGarden` | jour et nuit, lampes, tramway, portes, gens, bêtes, calèche, vélo, sons, titres |
+
+## Agrandissement du 26/12 (lots G1 à G3)
+
+La zone praticable passe de 200 x 146 m à 400 x 146 m (x de -200 à 200, y de -66 à 80 ; repère du plan, x vers l'est, y vers le nord). L'avenue, les deux voies et la voûte de chênes sont prolongées aux deux bouts.
+
+| Secteur | Contenu |
+|---|---|
+| Deux rues transversales | « Rue des Lilas » (x 112 à 124), « Rue des Myrtes » (x -124 à -112) |
+| Tramway | butoirs à x = +-192, huit arrêts (+-172, +-132, -70, -24, 22, 70), 7,5 m/s |
+| Avenue, côté nord (portes ouvertes) | dentelle rose (x 137), maison au paon et son salon bleu nuit (162,5), brique à colonnes (187,3), villa au belvédère et salle de bal (-137), rotonde (-163), arcades (-187,3) |
+| Avenue, côté sud | double perron (137), azur (162,5), jaune beurre (187,3), brique chaulée (-137), sauge (-163), corail (-187,3) |
+| Rue des Tourterelles, est | les maisons de `gd_lieux` reprises (`PLACES`), x 58 à 200 |
+| Nord-ouest | jardin public des Camélias (x -198 à -126) : long miroir d'eau, pavillon blanc, parterres, bancs |
+
+| Fichier | Contenu |
+|---|---|
+| `tools/gd_manoirs.py` | les manoirs inventés (six silhouettes : dentelle de fonte, italien, colonnes colossales, rotonde, arcades, double perron), grilles et jardins |
+| `tools/gd_salons.py` | salon bleu nuit à arches de brique, bar, salle de bal, salon rose, jardin des Camélias |
+| `tools/gd_extension.py` | pose des douze lots, intérieurs, vie des nouveaux secteurs ; écrit `*_garden3.json` |
+
+Après `gd_export.py` et `gd_lieux.py`, lancer `blender ... -P tools/gd_extension.py` puis `python unreal/scripts/garden.py`. Les rues transversales et la vitesse du tramway sont lues dans `garden.json` (`transversales`, `vitesse_tram`). Les chênes d'origine n'ont pas bougé (les nouveaux ont leur propre graine).
 
 ## Lumière et blancs
 

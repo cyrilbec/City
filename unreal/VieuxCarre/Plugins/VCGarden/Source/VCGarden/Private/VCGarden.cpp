@@ -426,7 +426,7 @@ void UVCGardenSousSysteme::TickTram(float Dt)
 				const float D = float((Arrets[i] - T.X) * T.Sens);
 				if (i != T.Arret && D > -0.3f && D < Reste) { Reste = D; Vise = i; }
 			}
-			float Vmax = FMath::Min(6.f, FMath::Sqrt(FMath::Max(0.f, 1.6f * Reste) + 0.02f));
+			float Vmax = FMath::Min(VitesseTram, FMath::Sqrt(FMath::Max(0.f, 1.6f * Reste) + 0.02f));
 			if (bGene) Vmax = FMath::Min(Vmax, FMath::Sqrt(FMath::Max(0.f, 2.4f * (Avant - 10.f))));
 			T.V = T.V < Vmax ? FMath::Min(Vmax, T.V + 0.8f * Dt) : FMath::Max(Vmax, T.V - 3.f * Dt);
 			T.X += T.V * Dt * T.Sens;
@@ -886,12 +886,13 @@ void UVCGardenSousSysteme::TickVie(float Dt)
 			M.Cap = float(FMath::FixedTurn(M.Cap, Regarde(FMath::Atan2(Dir.Y, Dir.X)), 260.f * Dt));
 		}
 		// sur la chaussée, les pieds descendent
-		const bool bChaussee = (M.P.Y > -21.1 && M.P.Y < -18.6) || (M.P.Y > -6.1 && M.P.Y < -3.6) || (FMath::Abs(M.P.X) > 48.5 && FMath::Abs(M.P.X) < 55.5);
+		const bool bChaussee = (M.P.Y > -21.1 && M.P.Y < -18.6) || (M.P.Y > -6.1 && M.P.Y < -3.6) || Transversales.ContainsByPredicate([&](const FVector2D& R) { return M.P.X > R.X && M.P.X < R.Y; });
 		// les pieds suivent le sol : dessus de la boîte de collision sous eux (perrons, terrasse de l'hôtel, salles), sinon trottoir ou chaussée
 		FHitResult H;
 		float Z = bChaussee ? -0.14f : 0.02f;
 		double Haut = -1e9;                                     // le plus haut sous les pieds, un pas devant et derrière compris : franchit les petites fentes
-		for (const double E : { 0.0, 0.25, -0.25 })
+		if (FVector2D::Distance(M.P, FVector2D(Oeil)) > 110.0) { M.Z = Z; }          // trop loin pour être vu : pas de rayons
+		else for (const double E : { 0.0, 0.25, -0.25 })
 		{
 			const FVector2D Q = M.P + Dir * E;
 			if (GetWorld()->LineTraceSingleByChannel(H, Ue(Q.X, Q.Y, M.Z + 0.6), Ue(Q.X, Q.Y, M.Z - 0.6), ECC_Visibility)) Haut = FMath::Max(Haut, H.ImpactPoint.Z / 100.0);
@@ -1083,6 +1084,8 @@ void UVCGardenSousSysteme::OnWorldBeginPlay(UWorld& W)
 	Porteur = W.SpawnActor<AVCGardenPorteur>(SP);
 	const TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/garden/garden.json"));
 	if (!O.IsValid()) { UE_LOG(LogVCGarden, Error, TEXT("Data/garden/garden.json illisible")); return; }
+	VitesseTram = float(Nombre(*O, TEXT("vitesse_tram"), 6.0));
+	for (const auto& E : Liste(*O, TEXT("transversales"))) { const TArray<double> Q = Nombres(E); if (Q.Num() > 1) Transversales.Add(FVector2D(Q[0], Q[1])); }
 	PoserDecor(*O);
 	PoserTram(*O);
 	PoserVie(*O);

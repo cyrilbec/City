@@ -172,6 +172,8 @@ private:
 	TArray<float> Arrets;
 	TArray<FVector> Sieges;                                   // repère de la voiture, m
 	double BoutX = 96.0;
+	float VitesseTram = 6.f;
+	TArray<FVector2D> Transversales;                          // chaussées des rues transversales (x0, x1), m
 	struct FLieuG { FString Nom, Texte; FVector2D P; bool bVu = false; };
 	TArray<FLieuG> Lieux;
 	int32 Trouves = 0;
