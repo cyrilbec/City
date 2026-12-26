@@ -11,7 +11,7 @@
 
 ## Pourquoi ce coup
 
-Le contrebandier se sert de la jetée de l'hôtel et paie Pearl en menaces. Elle veut qu'il parte ruiné et sans savoir par qui. Elle a déjà imprimé les faux titres : « Les miens sont mieux. Le papier est d'époque. »
+Le contrebandier se sert de la jetée de l'hôtel et paie Pearl en menaces. Elle veut qu'il parte ruiné et sans savoir par qui. Elle a déjà imprimé les faux titres : "Mine are better. The paper's the right age." [FR : « Les miens sont mieux. Le papier est d'époque. »]
 
 ## Repérage
 
@@ -27,12 +27,12 @@ Le contrebandier se sert de la jetée de l'hôtel et paie Pearl en menaces. Elle
 
 ## Imprévu
 
-Un invité, ancien client d'une banque de 1966, regarde Jack de trop près : « Je vous ai déjà vu. Dans un journal. » Les hommes du contrebandier approchent.
+Un invité, ancien client d'une banque de 1966, regarde Jack de trop près : "I've seen you before. In a newspaper." [FR : « Je vous ai déjà vu. Dans un journal. »] Les hommes du contrebandier approchent.
 
 Il y a deux façons de s'en sortir.
 
-- **Brûler Pearl** : désigner la pianiste, ou la patronne de l'hôtel : « Demandez-lui, elle me connaît. » On croit Jack, on la soupçonne. C'est 1973. Le coup réussit ; Pearl doit fermer l'hôtel dans le mois. Elle ne viendra pas à l'acte 4.
-- **Se brûler** : sourire, avouer une ressemblance, signer un autographe « Jack Royal » sur le menu, en riant, et sauter du pont. La rumeur monte en flèche, la légende aussi. Pearl : « Tu as ruiné un colonel que j'avais mis trois jours à faire. C'est la chose la plus gentille que tu aies faite pour moi. »
+- **Brûler Pearl** : désigner la pianiste, ou la patronne de l'hôtel : "Ask her, she knows me." [FR : « Demandez-lui, elle me connaît. »] On croit Jack, on la soupçonne. C'est 1973. Le coup réussit ; Pearl doit fermer l'hôtel dans le mois. Elle ne viendra pas à l'acte 4.
+- **Se brûler** : sourire, avouer une ressemblance, signer un autographe « Jack Royal » sur le menu, en riant, et sauter du pont. La rumeur monte en flèche, la légende aussi. Pearl : "You ruined a colonel it took me three days to set up. That's the nicest thing you ever did for me." [FR : « Tu as ruiné un colonel que j'avais mis trois jours à faire. C'est la chose la plus gentille que tu aies faite pour moi. »]
 
 ## Fuite
 

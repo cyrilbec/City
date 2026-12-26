@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Mon fils a dix-neuf ans. Le sergent Brill l'a gardé une nuit pour une chose qu'il n'avait pas faite. Il est rentré avec le bras cassé et il ne parle plus. On m'a dit de ne pas porter plainte. Je ne te demande pas de l'argent. Je te demande de lui faire ce qu'il a fait. »
+"My son is nineteen. Sergeant Brill kept him one night for something he didn't do. He came home with a broken arm and he doesn't talk anymore. They told me not to file a complaint. I'm not asking you for money. I'm asking you to do to him what he did." [FR : « Mon fils a dix-neuf ans. Le sergent Brill l'a gardé une nuit pour une chose qu'il n'avait pas faite. Il est rentré avec le bras cassé et il ne parle plus. On m'a dit de ne pas porter plainte. Je ne te demande pas de l'argent. Je te demande de lui faire ce qu'il a fait. »]
 
 ## Service demandé
 
@@ -32,11 +32,18 @@ Lui prendre la clé dans la cohue d'un bar, vider le casier, et porter les envel
 
 ## Refuser
 
-Ne rien faire. La lettre reste sous sa pierre. Au bout d'un mois, une seconde arrive : « Je croyais que les morts avaient le temps. »
+Ne rien faire. La lettre reste sous sa pierre. Au bout d'un mois, une seconde arrive : "I thought the dead had time." [FR : « Je croyais que les morts avaient le temps. »]
 
 ## Couplet gagné
 
 Finesse :
+
+> The sergeant counted his envelopes,
+> a dead man counted them as well.
+> He never raised a hand to him:
+> he took them to the judge to tell.
+
+`FR`
 
 > Le sergent comptait ses enveloppes,
 > un mort les a comptées aussi.
@@ -47,4 +54,4 @@ Force : pas de couplet. Les fanfares ne chantent pas ça.
 
 ## Suite
 
-Si le sergent est tombé par la justice, la mère revient, déçue d'abord, puis avec son fils, qui pose lui-même la bougie. S'il a été battu, ses collègues achetés cherchent « celui qui se prend pour Royal » : une patrouille de plus dans le Quartier jusqu'à la fin de l'acte.
+Si le sergent est tombé par la justice, la mère revient, déçue d'abord, puis avec son fils, qui pose lui-même la bougie. S'il a été battu, ses collègues achetés cherchent "the one who thinks he's Royal" [FR : « celui qui se prend pour Royal »] : une patrouille de plus dans le Quartier jusqu'à la fin de l'acte.

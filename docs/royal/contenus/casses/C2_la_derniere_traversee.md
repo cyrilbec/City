@@ -29,7 +29,7 @@ Gretna retient la paie de Dell depuis douze ans pour une dette qui grossit toute
 
 La vedette de Gretna comprend avant l'accostage et vient couper la route du bac. Dell n'a qu'une parade : lancer le bac contre elle. Il regarde Jack. C'est 1972.
 
-- **Sacrifier la voiture** : Jack desserre le frein de sa propre voiture, celle que Gus lui a donnée, et la laisse rouler par la rampe avant sur la vedette. Elle coule, la sienne aussi. « Deux fois dans le même fleuve », dit Dell.
+- **Sacrifier la voiture** : Jack desserre le frein de sa propre voiture, celle que Gus lui a donnée, et la laisse rouler par la rampe avant sur la vedette. Elle coule, la sienne aussi. "Twice in the same river" [FR : « Deux fois dans le même fleuve »], dit Dell.
 - **Sacrifier le bac** : Dell éperonne. Le coup réussit, le bac est perdu, Dell est licencié et recherché. Il prend sa part et ne viendra pas à l'acte 4.
 
 ## Fuite
@@ -38,8 +38,8 @@ Par le site de l'Exposition : allées vides, pavillons bâchés, canal à sec, s
 
 ## Passager et conversation du retour
 
-Dell, qui conduit le canot ou regarde Jack conduire. Sujets : le *Sweet Louise*, planche par planche ; ce que c'est de travailler douze ans sur le bateau d'un autre ; la nuit du 29 octobre, qu'il commence à raconter (« J'ai vu sortir une voiture, cet automne. Sans police. ») et qui ouvre D3.
+Dell, qui conduit le canot ou regarde Jack conduire. Sujets : le *Sweet Louise*, planche par planche ; ce que c'est de travailler douze ans sur le bateau d'un autre ; la nuit du 29 octobre, qu'il commence à raconter ("I saw them pull a car out, this fall. No police." [FR : « J'ai vu sortir une voiture, cet automne. Sans police. »]) et qui ouvre D3.
 
 ## Suite
 
-Ouvre D3 (la barge). Sacrifier la voiture est la condition de la venue de Dell au dernier casse. Gus, au retour : « Tu as perdu la voiture ? Ce n'est rien. » Il regarde quand même si Jack a toujours ses poches.
+Ouvre D3 (la barge). Sacrifier la voiture est la condition de la venue de Dell au dernier casse. Gus, au retour : "You lost the car? That's nothing." [FR : « Tu as perdu la voiture ? Ce n'est rien. »] Il regarde quand même si Jack a toujours ses poches.

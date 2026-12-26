@@ -11,12 +11,12 @@
 
 ## Pourquoi ce coup
 
-Le patron prête aux pêcheurs à la morte-saison et saisit les cabanes à la première échéance manquée. Ses papiers sont en règle : c'est pour cela qu'il faut les prendre. Moses a juré de ne plus toucher un coffre. Il accepte pour ses paroissiens, à une condition : « Cette fois, tu restes dans la pièce jusqu'à ce que j'aie fini. »
+Le patron prête aux pêcheurs à la morte-saison et saisit les cabanes à la première échéance manquée. Ses papiers sont en règle : c'est pour cela qu'il faut les prendre. Moses a juré de ne plus toucher un coffre. Il accepte pour ses paroissiens, à une condition : "This time you stay in the room till I'm done." [FR : « Cette fois, tu restes dans la pièce jusqu'à ce que j'aie fini. »]
 
 ## Repérage
 
 - En barque, de jour, en vendant des écrevisses au ponton : compter les gardes (trois, armés de fusils), noter l'heure du bateau de glace.
-- Le bureau est au-dessus de la chambre froide. Le coffre est un vieux modèle à molette que Moses reconnaît à la description : « Celui-là chante. »
+- Le bureau est au-dessus de la chambre froide. Le coffre est un vieux modèle à molette que Moses reconnaît à la description : "This one sings." [FR : « Celui-là chante. »]
 - La marée : à marée haute, l'eau entre sous le plancher du bureau. À marée basse, on passe à pied entre les pilotis.
 
 ## Trois approches
@@ -40,9 +40,9 @@ En barque, moteur coupé, à la perche entre les cyprès, pendant que le bateau 
 
 ## Passager et conversation du retour
 
-Moses, à l'avant, les papiers sous sa veste. Il les distribuera le dimanche, sans dire d'où ils viennent : « Ils croiront à un miracle. Laisse-les. »
+Moses, à l'avant, les papiers sous sa veste. Il les distribuera le dimanche, sans dire d'où ils viennent : "They'll think it's a miracle. Let 'em." [FR : « Ils croiront à un miracle. Laisse-les. »]
 
-Sujets : la chambre forte de 1969, vue de l'intérieur (ce que ça fait d'entendre la voiture partir) ; ce qu'il a lu en prison ; pourquoi il a pardonné et pourquoi ça n'arrange rien. Si Jack est resté : « Tu vois que ce n'était pas si difficile. Il t'a fallu quinze ans. »
+Sujets : la chambre forte de 1969, vue de l'intérieur (ce que ça fait d'entendre la voiture partir) ; ce qu'il a lu en prison ; pourquoi il a pardonné et pourquoi ça n'arrange rien. Si Jack est resté : "See, that wasn't so hard. Only took you fifteen years." [FR : « Tu vois que ce n'était pas si difficile. Il t'a fallu quinze ans. »]
 
 ## Suite
 

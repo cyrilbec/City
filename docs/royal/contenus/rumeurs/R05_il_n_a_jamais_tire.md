@@ -7,6 +7,18 @@
 
 ## Texte
 
+> "He never fired a shot," says the stone.
+> Go ask around down on the docks.
+> Ask the old man short two fingers,
+> ask who had to clean it up.
+>
+> The marble's clean, but powder
+> stays on your fingers, it won't go.
+> I'll sing his glory if you want:
+> pay me first. I don't lie for free, you know.
+
+`FR`
+
 > Il n'a jamais tiré, dit la pierre.
 > Demandez donc à ceux des quais.
 > Demandez au vieux sans ses doigts,
@@ -19,8 +31,8 @@
 
 ## Variante, si des passants ont été blessés
 
-Le pianiste s'arrête au milieu et referme le clavier : « Non. Pas ce soir. »
+Le pianiste s'arrête au milieu et referme le clavier : "No. Not tonight." [FR : « Non. Pas ce soir. »]
 
 ## Note
 
-Le pendant sombre de R04. « Le vieux sans ses doigts » prépare l'identification de Finch. Les fanfares ne reprennent jamais ce couplet : quand la légende est sombre, elles jouent l'air sans paroles.
+Le pendant sombre de R04. "The old man short two fingers" [FR : « Le vieux sans ses doigts »] prépare l'identification de Finch. Les fanfares ne reprennent jamais ce couplet : quand la légende est sombre, elles jouent l'air sans paroles.

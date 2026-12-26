@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Royal, on dit que tu as joué gagnant ici en 1960 avant de partir avec la caisse. Aujourd'hui tu perdrais. Un preneur de paris décide des arrivées. Les jockeys qui refusent ne montent plus. Dimanche il arrange la grande course. Moi je ne veux pas d'argent, je veux voir une course courue. »
+"Royal, they say you bet on a winner here in 1960 before you left with the cash box. Today you'd lose. A bookie decides who wins. Jockeys who say no don't ride anymore. Sunday he's fixing the big race. Me, I don't want money. I want to see one race run straight." [FR : « Royal, on dit que tu as joué gagnant ici en 1960 avant de partir avec la caisse. Aujourd'hui tu perdrais. Un preneur de paris décide des arrivées. Les jockeys qui refusent ne montent plus. Dimanche il arrange la grande course. Moi je ne veux pas d'argent, je veux voir une course courue. »]
 
 ## Service demandé
 
@@ -31,6 +31,13 @@ Braquer la salle des comptes pendant la course. Les quatre hommes tirent. On rep
 Remplacer la fiole par de l'eau sucrée pendant le dîner du vétérinaire. Le favori court comme un favori et gagne de six longueurs. Le preneur de paris doit, en une après-midi, plus qu'il ne possède. Ses propres clients s'occupent de la suite.
 
 ## Couplet gagné
+
+> The horse was meant to sleep on his feet,
+> he ran like he had a score to pay.
+> Who switched the bottle? A dead man did:
+> he liked the races, strange to say.
+
+`FR`
 
 > Le cheval devait dormir debout,
 > il a couru comme on se venge.

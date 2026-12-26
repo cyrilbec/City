@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur Royal, mon mari coud depuis le lendemain du dernier Mardi gras. Tous les soirs, un an, les perles une par une. On nous a pris son costume dans la nuit, à trois semaines du jour. Il ne dira rien, il ne demandera rien. Un chef ne sort pas avec le costume de l'an passé. Je vous écris parce que lui ne le fera pas. »
+"Mr. Royal, my husband has been sewing since the day after last Mardi Gras. Every night, one year, bead by bead. They took his suit in the night, three weeks before the day. He won't say a thing, he won't ask for a thing. A chief doesn't come out in last year's suit. I'm writing because he won't." [FR : « Monsieur Royal, mon mari coud depuis le lendemain du dernier Mardi gras. Tous les soirs, un an, les perles une par une. On nous a pris son costume dans la nuit, à trois semaines du jour. Il ne dira rien, il ne demandera rien. Un chef ne sort pas avec le costume de l'an passé. Je vous écris parce que lui ne le fera pas. »]
 
 ## Service demandé
 
@@ -32,9 +32,16 @@ Entrer de nuit dans la galerie. La patrouille privée de l'avenue est armée. On
 
 ## Issue en finesse
 
-Se présenter en expert d'un musée du Nord, examiner le costume à la loupe et le déclarer, avec regret, « copie récente, sans valeur, sans doute volée ». Le collectionneur, qui a peur du mot « volée », demande lui-même qu'on l'en débarrasse. Le rapporter à l'atelier dans une housse, de nuit, sans se montrer.
+Se présenter en expert d'un musée du Nord, examiner le costume à la loupe et le déclarer, avec regret, "recent copy, worthless, probably stolen" [FR : « copie récente, sans valeur, sans doute volée »]. Le collectionneur, qui a peur du mot « volée », demande lui-même qu'on l'en débarrasse. Le rapporter à l'atelier dans une housse, de nuit, sans se montrer.
 
 ## Couplet gagné
+
+> One year of beads, one night of thieves,
+> one morning, a bag at the door.
+> The chief came out, prettier than day:
+> who brought it back? Don't ask no more.
+
+`FR`
 
 > Un an de perles, une nuit de voleurs,
 > et un matin, la housse à la porte.
@@ -43,4 +50,4 @@ Se présenter en expert d'un musée du Nord, examiner le costume à la loupe et 
 
 ## Suite
 
-Le matin du Mardi gras, la tribu passe devant le cimetière et le chef s'arrête, salue la grille, et repart. Léontine : « Celui-là ne salue personne. » Si le service est rendu, la tribu barre une rue aux poursuivants pendant le final.
+Le matin du Mardi gras, la tribu passe devant le cimetière et le chef s'arrête, salue la grille, et repart. Léontine : "That one doesn't bow to anybody." [FR : « Celui-là ne salue personne. »] Si le service est rendu, la tribu barre une rue aux poursuivants pendant le final.

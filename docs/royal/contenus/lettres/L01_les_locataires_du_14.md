@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Jack, le propriétaire de la rue Dumaine nous met dehors avant Noël. Tu prenais aux riches, toi. Signé : les locataires du 14. »
+"Jack, the landlord on Dumaine Street is putting us out before Christmas. You took from the rich, didn't you. Signed: the tenants at number 14." [FR : « Jack, le propriétaire de la rue Dumaine nous met dehors avant Noël. Tu prenais aux riches, toi. Signé : les locataires du 14. »]
 
 ## Service demandé
 
@@ -24,13 +24,20 @@ Empêcher l'expulsion.
 
 ## Issue en force
 
-Le propriétaire emploie deux encaisseurs armés qui cassent les portes des mauvais payeurs. Les attendre dans l'escalier du 14, les désarmer, et leur faire porter un message : « Dites-lui que le 14 a un protecteur, et qu'il est mort. » Le propriétaire recule, et parle à toute la rue.
+Le propriétaire emploie deux encaisseurs armés qui cassent les portes des mauvais payeurs. Les attendre dans l'escalier du 14, les désarmer, et leur faire porter un message : "Tell him number 14's got somebody looking out for it. And he's dead." [FR : « Dites-lui que le 14 a un protecteur, et qu'il est mort. »] Le propriétaire recule, et parle à toute la rue.
 
 ## Issue en finesse
 
 Ouvrir le coffre pendant sa sieste, prendre le carnet à souches, le déposer chez le juge de paix avec la promesse de vente. L'expulsion tombe d'elle-même. Personne ne sait comment le carnet est arrivé là.
 
 ## Couplet gagné
+
+> Fourteen Dumaine, they're staying put,
+> the roof, the key, the whole first floor.
+> A dead man came and paid the rent,
+> this month's and the month before.
+
+`FR`
 
 > Au quatorze de la rue Dumaine,
 > on a gardé le toit, la clé :
@@ -39,4 +46,4 @@ Ouvrir le coffre pendant sa sieste, prendre le carnet à souches, le déposer ch
 
 ## Suite
 
-Première bougie sur la tombe, et un mot : « Merci pour le toit. » La couturière, plus tard, retouche des costumes sans poser de questions (système des déguisements).
+Première bougie sur la tombe, et un mot : "Thanks for the roof." [FR : « Merci pour le toit. »] La couturière, plus tard, retouche des costumes sans poser de questions (système des déguisements).

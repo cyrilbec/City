@@ -70,7 +70,7 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 3. Écrire en vieilles affaires complètes (version racontée, par qui, où ; version jouable) les quatre griefs et le casse 21.
 4. Dialogues : une seule scène est écrite (`scenes/3.3_le_cercueil.md`, à valider) ; ailleurs, les répliques des fiches sont des échantillons de voix.
 5. Reprendre les contenus au ton adulte : liste en fin de `TON_ADULTE.md`.
-7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : seule la scène 3.3 l'est.
+7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : c'est fait pour la scène 3.3 et pour tout `contenus/` ; il reste les répliques d'exemple de `PERSONNAGES.md`, celles de `MISSIONS.md`, de `DILEMMES.md` et de `MEMOIRE.md`, et les titres.
 6. Si `MEMOIRE.md` est retenu : la liste des faits, puis les champs « lit » et « écrit » dans chaque contenu.
 
 ## Langues
@@ -81,8 +81,11 @@ Décision de l'utilisateur, le 26/12/2026 : **voix en anglais, sous-titres en fr
 - Le sous-titre français suit l'anglais : même sens, mêmes mots simples, rien d'ajouté. Deux lignes d'environ quarante caractères au plus ; une réplique plus longue se coupe en plusieurs sous-titres. Cette longueur est un usage courant, à régler dans le jeu.
 - Ce qui est écrit dans le décor (plaques, lettres, journaux, enseignes) est en anglais à l'image, avec un sous-titre français.
 - Les chansons et les couplets sont chantés en anglais : ils demandent un texte anglais qui rime, le français n'en est que la traduction.
-- Modèle de présentation : `scenes/3.3_le_cercueil.md` (numéro, réplique anglaise, ligne `FR`).
-- À faire : l'anglais des vingt lettres, des dix rumeurs et couplets, des dix rencontres et des répliques d'exemple n'existe pas encore. Et il faut une relecture par quelqu'un dont l'anglais est la langue, si possible de Louisiane.
+- Deux présentations, contrôlées par `verif_royal.py` :
+  - une scène (`scenes/3.3_le_cercueil.md`) : numéro, réplique anglaise, puis une ligne `FR` ;
+  - une fiche de `contenus/` : l'anglais entre guillemets droits, puis le français entre crochets, ainsi : `"Where?" [FR : « Où ? »]`. Un couplet est en deux blocs, l'anglais, une ligne `FR`, puis le français.
+- Les couplets anglais riment et se chantent ; ils ne traduisent pas le français mot à mot. Là où les deux diffèrent, l'anglais fait foi.
+- Fait le 26/12/2026 : les vingt lettres et leurs couplets, les dix rumeurs et chansons, les dix rencontres, les quatre derniers coups. À faire : les répliques d'exemple des autres fiches, et une relecture par quelqu'un dont l'anglais est la langue, si possible de Louisiane. Personne ne l'a encore relu.
 
 ## Exigence
 

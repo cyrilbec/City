@@ -11,11 +11,11 @@ La noce commence dans vingt minutes, à douze milles. Le père regarde le moteur
 
 ## Issue A : les conduire
 
-Les prendre à bord et arriver à l'heure. La mariée parle tout le long : sa mère s'est mariée en 1963 grâce à une enveloppe trouvée dans la boîte aux lettres, la semaine où Royal avait fait la banque du port de pêche. « Maman dit que c'était lui. Papa dit que c'était la tante Odile. »
+Les prendre à bord et arriver à l'heure. La mariée parle tout le long : sa mère s'est mariée en 1963 grâce à une enveloppe trouvée dans la boîte aux lettres, la semaine où Royal avait fait la banque du port de pêche. "Mama says it was him. Daddy says it was Aunt Odile." [FR : « Maman dit que c'était lui. Papa dit que c'était la tante Odile. »]
 
-Jack sait que ce n'était pas lui. Le joueur choisit de sourire ou de dire : « Je parierais sur la tante. »
+Jack sait que ce n'était pas lui. Le joueur choisit de sourire ou de dire : "I'd bet on the aunt." [FR : « Je parierais sur la tante. »]
 
-Si le joueur conduit vite et bien, le père, en descendant : « Vous avez appris où ? » (rumeur +3). S'il conduit sagement et arrive juste : rien.
+Si le joueur conduit vite et bien, le père, en descendant : "Where'd you learn to drive?" [FR : « Vous avez appris où ? »] (rumeur +3). S'il conduit sagement et arrive juste : rien.
 
 ## Issue B : réparer
 

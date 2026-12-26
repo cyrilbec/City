@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur Royal, les banques, c'est votre métier. La mienne a bloqué le coffre 212 depuis que mon neveu se bat pour l'héritage. Je ne veux ni les papiers ni les bijoux. Il y a dedans la photo de notre mariage et les lettres que mon mari m'écrivait de la guerre. À mon âge, on n'attend pas la fin d'un procès. »
+"Mr. Royal, banks are your trade. Mine has locked up box 212 since my nephew started fighting over the will. I don't want the papers or the jewels. Inside is our wedding picture and the letters my husband wrote me from the war. At my age, you don't wait for a trial to end." [FR : « Monsieur Royal, les banques, c'est votre métier. La mienne a bloqué le coffre 212 depuis que mon neveu se bat pour l'héritage. Je ne veux ni les papiers ni les bijoux. Il y a dedans la photo de notre mariage et les lettres que mon mari m'écrivait de la guerre. À mon âge, on n'attend pas la fin d'un procès. »]
 
 ## Service demandé
 
@@ -24,7 +24,7 @@ Sortir la photographie et les lettres du coffre 212 du Planters & Mariners Trust
 
 ## Issue en force
 
-De nuit, par les sous-sols. Le veilleur est armé et fait bien son travail : il faut le neutraliser sans le blesser, ce qui est difficile. Les journaux titrent sur une effraction dans la banque du vice-président Sterling. Gus, le lendemain, est blême : « Tu aurais pu me demander. »
+De nuit, par les sous-sols. Le veilleur est armé et fait bien son travail : il faut le neutraliser sans le blesser, ce qui est difficile. Les journaux titrent sur une effraction dans la banque du vice-président Sterling. Gus, le lendemain, est blême : "You could've asked me." [FR : « Tu aurais pu me demander. »]
 
 ## Issue en finesse
 
@@ -32,9 +32,16 @@ Se présenter comme le neveu, avec un pouvoir que Pearl saurait faire (sans elle
 
 ## Ce que Jack voit en passant
 
-Dans la salle, une dizaine de coffres de grandes familles portent une étiquette discrète : « vérifié, G. S. ». Trois sont entrouverts, vides. Jack pense à un inventaire.
+Dans la salle, une dizaine de coffres de grandes familles portent une étiquette discrète : "checked, G. S." [FR : « vérifié, G. S. »]. Trois sont entrouverts, vides. Jack pense à un inventaire.
 
 ## Couplet gagné
+
+> He walked into a bank one day
+> and took no gold and took no bills:
+> some love letters, one photograph,
+> and a "good morning" at the till.
+
+`FR`
 
 > Il est entré dans une banque
 > et n'a pris ni or ni billets :

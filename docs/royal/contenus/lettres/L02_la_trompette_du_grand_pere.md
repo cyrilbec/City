@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Monsieur Royal, mon grand-père a laissé sa trompette au prêteur pour payer l'hôpital. Le monsieur du magasin l'a vendue avant la date. Papy dit que ce n'est pas grave mais il ne siffle plus. Le défilé de sa société est dans trois semaines. Je peux vous donner mon vélo. »
+"Mr. Royal, my grandpa pawned his trumpet to pay the hospital. The man at the shop sold it before the date. Grandpa says it's okay but he doesn't whistle anymore. His club's parade is in three weeks. I can give you my bike." [FR : « Monsieur Royal, mon grand-père a laissé sa trompette au prêteur pour payer l'hôpital. Le monsieur du magasin l'a vendue avant la date. Papy dit que ce n'est pas grave mais il ne siffle plus. Le défilé de sa société est dans trois semaines. Je peux vous donner mon vélo. »]
 
 ## Service demandé
 
@@ -28,9 +28,16 @@ Couper le courant pendant la réception et prendre la trompette dans la vitrine.
 
 ## Issue en finesse
 
-Se présenter en accordeur envoyé par le marchand, emporter la trompette « pour réglage » et laisser à sa place une copie de bazar, lustrée. Le collectionneur ne joue pas : il ne s'en apercevra jamais.
+Se présenter en accordeur envoyé par le marchand, emporter la trompette "for tuning" [FR : « pour réglage »] et laisser à sa place une copie de bazar, lustrée. Le collectionneur ne joue pas : il ne s'en apercevra jamais.
 
 ## Couplet gagné
+
+> Who gave the old man back his horn?
+> Nobody saw a thing go by.
+> But he's playing again, so that's all right:
+> the dead hear fine, and that's no lie.
+
+`FR`
 
 > Qui a rendu son cuivre au vieux ?
 > Personne n'a rien vu passer.

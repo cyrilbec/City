@@ -7,6 +7,18 @@
 
 ## Texte
 
+> Put away your dimes, hide your pearls,
+> Royal's dead and laid down low!
+> But if tonight an engine passes,
+> step aside and let him go!
+>
+> He took nothing that was yours,
+> he gave back all that he could bring.
+> Long live the dead man and his wheels!
+> Long live Royal! Long live the king!
+
+`FR`
+
 > Rangez vos sous, cachez vos perles,
 > Royal est mort et bien couché !
 > Mais si ce soir un moteur passe,
@@ -23,4 +35,4 @@ La foule s'écarte devant la voiture de Jack et se referme derrière : les pours
 
 ## Note
 
-« Longue vie au roi » est le titre, chanté par des gens qui acclament un mort sans savoir qu'il passe devant eux. Si Jack choisit ensuite de mourir en légende, la fanfare reprend ce couplet devant sa seconde mort.
+"Long live the king" [FR : « Longue vie au roi »] est le titre, chanté par des gens qui acclament un mort sans savoir qu'il passe devant eux. Si Jack choisit ensuite de mourir en légende, la fanfare reprend ce couplet devant sa seconde mort.

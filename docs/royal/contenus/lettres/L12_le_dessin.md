@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-Un dessin aux crayons de couleur : un monsieur avec un chapeau, un sac, et des ailes. Au dos, en grosses lettres : « EST-CE QUE LES VOLEURS VONT AU PARADIS ? MAMIE DIT OUI SI ILS DISENT PARDON. TU AS DIT PARDON ? »
+Un dessin aux crayons de couleur : un monsieur avec un chapeau, un sac, et des ailes. Au dos, en grosses lettres : "DO ROBBERS GO TO HEAVEN? GRANDMA SAYS YES IF THEY SAY SORRY. DID YOU SAY SORRY?" [FR : « EST-CE QUE LES VOLEURS VONT AU PARADIS ? MAMIE DIT OUI SI ILS DISENT PARDON. TU AS DIT PARDON ? »]
 
 ## Service demandé
 
@@ -28,9 +28,16 @@ Ici, la voie voyante : laisser dans le panier de pralines un billet de vingt dol
 
 ## Issue en finesse
 
-Écrire au dos du dessin, en lettres bâtons, de la main gauche : « OUI, S'ILS DISENT PARDON. J'APPRENDS. » Le reposer sous la même pierre. L'enfant le trouve le lendemain. Personne d'autre ne le saura.
+Écrire au dos du dessin, en lettres bâtons, de la main gauche : "YES, IF THEY SAY SORRY. I'M LEARNING." [FR : « OUI, S'ILS DISENT PARDON. J'APPRENDS. »] Le reposer sous la même pierre. L'enfant le trouve le lendemain. Personne d'autre ne le saura.
 
 ## Couplet gagné
+
+> A little girl wrote to the thief
+> to ask if he had said he's sorry.
+> He wrote her back with all his heart:
+> "I'm learning." That's a start. Don't worry.
+
+`FR`
 
 > Une petite a écrit au voleur
 > pour savoir s'il avait dit pardon.

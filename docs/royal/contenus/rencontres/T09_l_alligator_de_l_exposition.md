@@ -7,7 +7,7 @@
 
 ## Situation
 
-Il a fait l'animation d'un pavillon pendant six mois : danser, saluer, poser avec les familles. L'Exposition lui doit deux mois. Le costume, il l'a gardé : « C'est tout ce qu'ils m'ont laissé, et encore, c'est parce que j'étais dedans. »
+Il a fait l'animation d'un pavillon pendant six mois : danser, saluer, poser avec les familles. L'Exposition lui doit deux mois. Le costume, il l'a gardé : "It's all they left me, and that's only 'cause I was in it." [FR : « C'est tout ce qu'ils m'ont laissé, et encore, c'est parce que j'étais dedans. »]
 
 Il a un seul engagement cette semaine, un anniversaire d'enfant de l'autre côté de la ville, dans une heure. Les autobus ne prennent pas les alligators.
 

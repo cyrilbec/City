@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Royal, l'Exposition nous doit six semaines et ne les paiera pas, on a compris. Ce qu'on ne comprend pas, c'est qu'ils gardent nos outils. Ils sont enfermés dans le pavillon qu'on montait, avec le reste, pour ceux à qui elle doit de l'argent. Ce sont nos outils à nous. Sans eux on ne travaille pas ailleurs. On ne te demande pas de voler. On te demande de reprendre. »
+"Royal, the Fair owes us six weeks and won't pay, we got that. What we don't get is why they're keeping our tools. They're locked in the pavilion we were building, with everything else, for the people it owes money to. Those are our own tools. Without them we can't work anywhere else. We're not asking you to steal. We're asking you to take back." [FR : « Royal, l'Exposition nous doit six semaines et ne les paiera pas, on a compris. Ce qu'on ne comprend pas, c'est qu'ils gardent nos outils. Ils sont enfermés dans le pavillon qu'on montait, avec le reste, pour ceux à qui elle doit de l'argent. Ce sont nos outils à nous. Sans eux on ne travaille pas ailleurs. On ne te demande pas de voler. On te demande de reprendre. »]
 
 ## Service demandé
 
@@ -32,6 +32,13 @@ Prendre la dernière télécabine du soir, sauter sur le toit bâché quand elle
 
 ## Couplet gagné
 
+> They closed the fair and locked inside
+> the tools of every working man.
+> A dead man came in on the wires,
+> took what was theirs, and then he ran.
+
+`FR`
+
 > Ils ont fermé la grande foire
 > avec les outils des ouvriers.
 > Un mort est passé par les câbles
@@ -39,4 +46,4 @@ Prendre la dernière télécabine du soir, sauter sur le toit bâché quand elle
 
 ## Suite
 
-Les charpentiers posent sur la tombe un petit cercueil de bois, parfaitement assemblé, avec un mot : « Le vôtre était mal fait. » Ils répareront la porte du mausolée, et plus tard construiront ce qu'il faut pour le dernier casse.
+Les charpentiers posent sur la tombe un petit cercueil de bois, parfaitement assemblé, avec un mot : "Yours was badly made." [FR : « Le vôtre était mal fait. »] Ils répareront la porte du mausolée, et plus tard construiront ce qu'il faut pour le dernier casse.

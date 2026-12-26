@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Royal. Ma femme me trompe avec un nommé Carl, qui tient le garage du coin de ma rue. Tue-le. Cinq mille dollars seront sous le banc de la place, jeudi à minuit. Un mari. »
+"Royal. My wife is cheating on me with a man named Carl, who runs the garage on the corner of my street. Kill him. Five thousand dollars will be under the bench in the square, Thursday at midnight. A husband." [FR : « Royal. Ma femme me trompe avec un nommé Carl, qui tient le garage du coin de ma rue. Tue-le. Cinq mille dollars seront sous le banc de la place, jeudi à minuit. Un mari. »]
 
 ## Service demandé
 
@@ -18,7 +18,7 @@ Un meurtre, sur un homme désarmé. Jack ne le fera pas : ce n'est jamais propos
 
 ## Étapes
 
-1. Léontine la lit par-dessus son épaule : « Le papier. C'est du papier à en-tête dont on a coupé le haut. Je connais ce grain : c'est celui des cautions du tribunal. »
+1. Léontine la lit par-dessus son épaule : "The paper. Somebody cut the top off. I know this paper: it's what the bail office uses, at the courthouse." [FR : « Le papier. On a coupé le haut. Je le connais, ce papier : c'est celui du bureau des cautions, au tribunal. »]
 2. Aller voir le garage : il n'y a pas de Carl. Il y a une vue dégagée sur la place et son banc.
 3. Jeudi, avant minuit, regarder la place d'en haut : une femme seule dans une voiture, un carnet, et trois hommes dans les portes cochères.
 
@@ -28,9 +28,16 @@ Descendre sur la place. C'est ce qu'elle attendait : un homme vient chercher l'a
 
 ## Issue en finesse
 
-Ne pas descendre. Payer un ivrogne pour aller s'asseoir sur le banc et y poser une enveloppe. Dedans, de l'écriture de Léontine : « Les morts ne tuent pas les maris. Ils lisent leur courrier, c'est tout. » Opal reste avec un ivrogne, une lettre d'une main de femme et un doute.
+Ne pas descendre. Payer un ivrogne pour aller s'asseoir sur le banc et y poser une enveloppe. Dedans, de l'écriture de Léontine : "The dead don't kill husbands. They read their mail, that's all." [FR : « Les morts ne tuent pas les maris. Ils lisent leur courrier, c'est tout. »] Opal reste avec un ivrogne, une lettre d'une main de femme et un doute.
 
 ## Couplet gagné
+
+> She set a trap to catch a ghost,
+> a trap that had a bench on top.
+> She caught a drunk, she caught a cold,
+> and the ghost, he never showed up.
+
+`FR`
 
 > Elle a tendu pour un fantôme
 > un piège avec un banc dessus.

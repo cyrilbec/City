@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Royal, toi tu laissais un pourboire même quand tu volais. Notre patron garde les nôtres depuis le mois de mai. Il dit que c'est pour la casse. On est quatorze. Si on se plaint, il appelle son cousin de la police. »
+"Royal, you left a tip even when you were robbing the place. Our boss has been keeping ours since May. He says it's for breakage. There's fourteen of us. If we complain, he calls his cousin on the police." [FR : « Royal, toi tu laissais un pourboire même quand tu volais. Notre patron garde les nôtres depuis le mois de mai. Il dit que c'est pour la casse. On est quatorze. Si on se plaint, il appelle son cousin de la police. »]
 
 ## Service demandé
 
@@ -31,6 +31,13 @@ Attendre la fermeture. Le patron a deux videurs armés, anciens policiers. Les n
 Se faire engager pour le banquet comme sommelier remplaçant. Pendant le discours, monter, ouvrir le coffre, répartir l'argent d'après le cahier, au centime, dans les quatorze casiers du vestiaire. Laisser le cahier ouvert sur le bureau, et dans le bocal vide un billet plié en quatre.
 
 ## Couplet gagné
+
+> Fourteen lockers, fourteen envelopes,
+> every dollar, every dime.
+> The boss still can't make it add up:
+> a dead man paid them, right on time.
+
+`FR`
 
 > Quatorze casiers, quatorze enveloppes,
 > le compte est bon, à un sou près.

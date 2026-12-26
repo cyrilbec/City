@@ -11,7 +11,7 @@
 
 ## Pourquoi ce coup
 
-La carrière veut la crête. Elle a déjà coupé la source du hameau « par erreur ». Doc ne descend plus en ville, mais il a un plan depuis deux ans, écrit dans son carnet, minuté. Il lui manquait un pilote. Sa condition : « Mon plan. À la seconde. Tu ne changes rien. Si tu as une idée, tu la gardes. »
+La carrière veut la crête. Elle a déjà coupé la source du hameau « par erreur ». Doc ne descend plus en ville, mais il a un plan depuis deux ans, écrit dans son carnet, minuté. Il lui manquait un pilote. Sa condition : "My plan. To the second. You change nothing. You get an idea, you keep it." [FR : « Mon plan. À la seconde. Tu ne changes rien. Si tu as une idée, tu la gardes. »]
 
 ## Repérage
 
@@ -31,7 +31,7 @@ Au moment prévu, un autocar scolaire vide, qui redescend au dépôt, s'engage s
 
 C'est 1975. Le joueur a la télécommande en main et Doc, à vingt mètres, compte à voix haute, sa mauvaise oreille tournée vers lui.
 
-- **Suivre le plan** : attendre le compte de Doc. Il avait prévu la marge : l'autocar s'arrête de lui-même devant l'éboulis, loin. « Trente secondes de marge. Je mets toujours trente secondes. Tu ne me l'as jamais demandé. »
+- **Suivre le plan** : attendre le compte de Doc. Il avait prévu la marge : l'autocar s'arrête de lui-même devant l'éboulis, loin. "Thirty seconds to spare. I always put in thirty seconds. You never asked." [FR : « Trente secondes de marge. Je mets toujours trente secondes. Tu ne me l'as jamais demandé. »]
 - **Changer le plan** : déclencher tôt. Le coup réussit tout de même, mais le talus part de travers et Doc, qui n'a rien entendu venir, est jeté à terre. Il n'est pas blessé. Il ramasse son carnet et s'en va à pied. Il ne viendra pas à l'acte 4.
 
 ## Fuite

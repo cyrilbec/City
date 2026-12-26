@@ -7,15 +7,19 @@
 
 ## Texte
 
-Acte 1 : « Vingt ans après Royal, et pas à l'enterrement. Tu parles d'un chasseur.
-— Il boude. On lui a noyé son gibier. »
+Acte 1 : "Twenty years after Royal, and not at the funeral. Some hunter.
+— He's sulking. Somebody drowned his game." [FR : « Vingt ans après Royal, et pas à l'enterrement. Tu parles d'un chasseur.
+— Il boude. On lui a noyé son gibier. »]
 
-Acte 2 : « Urquhart demande encore après lui.
+Acte 2 : "Urquhart's asking about him again.
+— Finch is fishing. He's always fishing. He's got a cabin somewhere on the river, he won't say where.
+— Since October?
+— He's got time. That's all he's got left." [FR : « Urquhart demande encore après lui.
 — Finch est à la pêche. Il est toujours à la pêche. Il a une cabane quelque part sur le fleuve, il ne dit pas où.
 — Depuis octobre ?
-— Il a le temps. Il n'a plus que ça. »
+— Il a le temps. Il n'a plus que ça. »]
 
-Acte 3, après la mission 3.3 : la table est vide. Sur la porte du commissariat, un avis de recherche neuf : une photo d'identité, et la mention « signe particulier : deux doigts manquants à la main gauche ».
+Acte 3, après la mission 3.3 : la table est vide. Sur la porte du commissariat, un avis de recherche neuf : une photo d'identité, et la mention "distinguishing mark: two fingers missing, left hand" [FR : « signe particulier : deux doigts manquants à la main gauche »].
 
 ## Note
 

@@ -7,13 +7,15 @@
 
 ## Texte
 
-« Un barbu, des lunettes, il conduisait une grosse voiture noire. Au feu, il me regarde et il me fait : "Votre embrayage patine, elle va vous lâcher jeudi." Elle m'a lâché jeudi.
+"A man with a beard, glasses, driving a big black car. At the light he looks at me and says: 'Your clutch is slipping, she'll quit on you Thursday.' She quit on me Thursday.
+— So?
+— So there's only one man in this state who can hear a clutch through two windows. And he's in the cemetery. So they say." [FR : « Un barbu, des lunettes, il conduisait une grosse voiture noire. Au feu, il me regarde et il me fait : "Votre embrayage patine, elle va vous lâcher jeudi." Elle m'a lâché jeudi.
 — Et alors ?
-— Alors il n'y a qu'un homme dans cet État qui entend un embrayage à travers deux vitres. Et il est au cimetière. Soi-disant. »
+— Alors il n'y a qu'un homme dans cet État qui entend un embrayage à travers deux vitres. Et il est au cimetière. Soi-disant. »]
 
 ## Variante, rumeur à 80 ou plus
 
-Le même, à une cliente : « Je ne dis pas qu'il est vivant. Je dis que si j'étais mort, je voudrais conduire comme ça. »
+Le même, à une cliente : "I'm not saying he's alive. I'm saying if I was dead, I'd want to drive like that." [FR : « Je ne dis pas qu'il est vivant. Je dis que si j'étais mort, je voudrais conduire comme ça. »]
 
 ## Note
 

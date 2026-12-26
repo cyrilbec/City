@@ -7,7 +7,11 @@ rubriques (bible, section 12), que les quarante casses sont bien quarante,
 dans l'ordre des années, avec des présences possibles, et que les renvois
 entre fichiers (L07, R02, T10, C3, X5, « n° 21 ») désignent quelque chose,
 et que chaque croisée de DILEMMES.md a sa situation, ce qu'elle oppose et au
-moins deux options.
+moins deux options. Vérifie aussi les langues (voix en anglais, sous-titres
+français) : dans les lettres, rumeurs, rencontres et derniers coups, toute phrase citée a son
+anglais devant (« "English." [FR : « français »] »), tout couplet est en deux
+blocs, l'anglais puis `FR` puis le français ; dans scenes/, chaque réplique
+numérotée est suivie de sa ligne `FR`, qui tient dans un sous-titre.
 Code 1 si un défaut est trouvé.
 """
 import re
@@ -149,6 +153,57 @@ def croisees():
     return connus
 
 
+BILINGUES = ("lettres", "rumeurs", "rencontres", "casses")
+CITATION_LONGUE = 30      # en dessous, un mot cité dans une explication n'est pas une réplique
+SOUS_TITRE = 84           # deux lignes d'environ quarante caractères
+
+
+def langues():
+    """Voix en anglais, sous-titres français : rien de dit ou d'écrit en français seul."""
+    for dossier in BILINGUES:
+        for fichier in sorted((RACINE / "contenus" / dossier).glob("*.md")):
+            texte = fichier.read_text(encoding="utf-8")
+            hors_couplets = "\n".join(l for l in texte.split("\n") if not l.startswith(">"))
+            for m in re.finditer(r"«[^»]*»", hors_couplets):
+                devant = hors_couplets[max(0, m.start() - 8):m.start()]
+                if devant.endswith("[FR : "):
+                    if not devant.endswith('" [FR : '):
+                        defaut(fichier.name, f"pas d'anglais devant {m.group()[:40]}")
+                elif len(m.group()) >= CITATION_LONGUE:
+                    defaut(fichier.name, f"en français seulement : {m.group()[:40]}")
+            # couplets : des blocs « > », par paires séparées d'une ligne `FR`
+            blocs, dedans = [], False
+            lignes = texte.split("\n")
+            for n, ligne in enumerate(lignes):
+                if ligne.startswith(">") and not dedans:
+                    blocs.append(n)
+                dedans = ligne.startswith(">")
+            if len(blocs) % 2:
+                defaut(fichier.name, "un couplet n'a pas ses deux langues")
+            for debut in blocs[1::2]:
+                if "`FR`" not in lignes[max(0, debut - 3):debut]:
+                    defaut(fichier.name, f"ligne {debut + 1} : couplet français sans `FR` au-dessus")
+            if dossier in ("lettres", "rumeurs") and "[FR : " not in texte and not blocs:
+                defaut(fichier.name, "aucun texte anglais")
+    for fichier in sorted((RACINE / "scenes").glob("*.md")):
+        lignes = fichier.read_text(encoding="utf-8").split("\n")
+        attendu = 1
+        for n, ligne in enumerate(lignes):
+            m = re.match(r"`(\d\d)` \*\*", ligne)
+            if m:
+                if int(m[1]) != attendu:
+                    defaut(fichier.name, f"réplique {m[1]} : numéro {attendu:02d} attendu")
+                attendu = int(m[1]) + 1
+                if not (n + 1 < len(lignes) and lignes[n + 1].startswith("`FR` ")):
+                    defaut(fichier.name, f"réplique {m[1]} sans ligne `FR`")
+            if ligne.startswith("`FR` "):
+                for carte in ligne[5:].split(" / "):
+                    if len(carte) > SOUS_TITRE:
+                        defaut(fichier.name, f"sous-titre de {len(carte)} caractères : {carte[:30]}…")
+        if attendu == 1:
+            defaut(fichier.name, "aucune réplique numérotée")
+
+
 def renvois(connus):
     for fichier in sorted(RACINE.rglob("*.md")):
         if fichier.name == "BIBLE.md":
@@ -165,6 +220,7 @@ def renvois(connus):
 if __name__ == "__main__":
     renvois(contenus() | croisees())
     quarante_casses()
+    langues()
     for ligne in defauts:
         print(ligne)
     print(f"{len(defauts)} défaut(s) dans {RACINE}")

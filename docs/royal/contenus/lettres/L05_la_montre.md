@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-Un paquet, adressé à « M. Royal, cimetière ». Dedans, la montre de Jack, et un mot : « On ne garde pas la montre d'un homme qu'on a sorti de l'eau. Nanette dit que vous lisez votre courrier. Si c'est vrai : le garde-pêche nous prend nos filets et on les revoit à vendre à trente milles d'ici. Ne venez pas pour nous. Venez pour les filets. »
+Un paquet, adressé à "Mr. Royal, the cemetery" [FR : « M. Royal, cimetière »]. Dedans, la montre de Jack, et un mot : "You don't keep a man's watch after you pull him out of the water. Nanette says you read your mail. If that's true: the game warden takes our nets and we see them for sale thirty miles off. Don't come for us. Come for the nets." [FR : « On ne garde pas la montre d'un homme qu'on a sorti de l'eau. Nanette dit que vous lisez votre courrier. Si c'est vrai : le garde-pêche nous prend nos filets et on les revoit à vendre à trente milles d'ici. Ne venez pas pour nous. Venez pour les filets. »]
 
 ## Service demandé
 
@@ -31,6 +31,13 @@ L'aborder sur l'eau pendant une saisie. Il est armé d'un fusil et tire sans som
 Marquer discrètement les filets des Lafourche d'un fil rouge, les laisser saisir, puis écrire à l'inspecteur de l'État, d'une belle écriture de notaire, où chercher des filets à fil rouge. Le garde est pris avec son stock.
 
 ## Couplet gagné
+
+> One red thread knotted in the net,
+> one game warden up in court.
+> The bayou saw one boat go by:
+> the man can't row. We'll keep it short.
+
+`FR`
 
 > Un fil rouge dans la maille,
 > un garde-pêche au tribunal.

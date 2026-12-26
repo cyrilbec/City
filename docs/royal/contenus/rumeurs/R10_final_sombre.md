@@ -7,6 +7,18 @@
 
 ## Texte
 
+> We sang about an honest man,
+> we cried on paper, you and I.
+> Count the dead and add them up:
+> the marble was the first to lie.
+>
+> Go on, car, go on by fast,
+> nobody here will make you stay.
+> But don't you ask us for a roof:
+> we don't know you anyway.
+
+`FR`
+
 > On a chanté un honnête homme,
 > on a pleuré sur du papier.
 > Comptez les morts, faites la somme :

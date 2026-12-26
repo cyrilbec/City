@@ -10,7 +10,7 @@
 
 ## Texte de la lettre
 
-« Frère Royal, notre société a joué à ton enterrement et n'a pas demandé un sou. On nous a pris nos instruments et nos uniformes pour la dette de la salle. Notre défilé anniversaire est dimanche, le soixantième. Une société qui ne sort pas le jour de son anniversaire est une société morte, et tu sais ce que c'est. »
+"Brother Royal, our club played at your funeral and didn't ask a cent. They took our instruments and our uniforms for the debt on the hall. Our anniversary parade is Sunday, the sixtieth. A club that doesn't come out on its anniversary is a dead club, and you know what that's like." [FR : « Frère Royal, notre société a joué à ton enterrement et n'a pas demandé un sou. On nous a pris nos instruments et nos uniformes pour la dette de la salle. Notre défilé anniversaire est dimanche, le soixantième. Une société qui ne sort pas le jour de son anniversaire est une société morte, et tu sais ce que c'est. »]
 
 ## Service demandé
 
@@ -32,6 +32,13 @@ Emprunter. Le dimanche à l'aube, présenter aux gardiens un faux ordre de trans
 
 ## Couplet gagné
 
+> Sixty suits and twelve brass horns,
+> he stole them for a single day,
+> and brought them back that very night.
+> My friends, that's manners, I would say.
+
+`FR`
+
 > Il a volé pour une journée
 > soixante habits et douze cuivres,
 > et le soir il a tout rangé.
@@ -39,4 +46,4 @@ Emprunter. Le dimanche à l'aube, présenter aux gardiens un faux ordre de trans
 
 ## Suite
 
-La société inscrit « J. R., membre honoraire » à son registre. À partir de là, sa fanfare joue devant le mausolée chaque fois que la jauge de légende monte d'un cran.
+La société inscrit "J. R., honorary member" [FR : « J. R., membre honoraire »] à son registre. À partir de là, sa fanfare joue devant le mausolée chaque fois que la jauge de légende monte d'un cran.

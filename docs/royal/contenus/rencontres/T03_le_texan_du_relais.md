@@ -9,7 +9,7 @@
 
 Un homme mange seul au comptoir, le chapeau posé à l'envers sur le tabouret voisin. Il montre une photo à la serveuse. Ce n'est pas celle de Jack : c'est celle d'un policier d'une cinquantaine d'années.
 
-« Amos Finch. On a travaillé ensemble en 1971, une semaine, sur une banque. Il devait m'appeler fin octobre. Un homme qui n'appelle pas, je comprends. Lui, non. »
+"Amos Finch. We worked together in '71, one week, on a bank. He was supposed to call me end of October. A man who doesn't call, I get that. Not him." [FR : « Amos Finch. On a travaillé ensemble en 1971, une semaine, sur une banque. Il devait m'appeler fin octobre. Un homme qui n'appelle pas, je comprends. Lui, non. »]
 
 Il n'a de Jack que des photos vieilles de dix ans.
 
@@ -17,7 +17,7 @@ Il n'a de Jack que des photos vieilles de dix ans.
 
 Prendre le tabouret d'à côté et parler, sous le nom d'Eli. Marais raconte Finch : l'homme qui disait que Royal tirait et que personne n'écoutait. Il dit aussi pourquoi il est là : la prime, d'abord ; ensuite, il n'aime pas un enterrement où le chasseur ne vient pas.
 
-Risque : à la troisième question trop précise, il regarde les mains de Jack. « Vous portez votre montre à droite. C'est rare. » Rumeur +5, et il se souviendra de ce chauffeur.
+Risque : à la troisième question trop précise, il regarde les mains de Jack. "You wear your watch on the right. Don't see that much." [FR : « Vous portez votre montre à droite. C'est rare. »] Rumeur +5, et il se souviendra de ce chauffeur.
 
 ## Issue B : payer et partir
 
