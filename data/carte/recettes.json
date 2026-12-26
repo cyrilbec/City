@@ -1,0 +1,68 @@
+{
+ "note": "Recettes par milieu (voir monde.json « milieux »), appliquées bloc par bloc par tools/socle_vie.py. Changer une recette ne refait que la partie concernée des blocs concernés. vegetation : [espèce, pieds par hectare, options]. Options : pente [min,max], eau [distance min, max en m], alt [min,max], ech [min,max], bouquet (pieds groupés). Les grands arbres viennent de tools/carte_monde.py ; ici le sous-étage, les fleurs, les roseaux et les rochers. L'herbe rase sera faite par Unreal à partir des poids de sol.",
+ "vegetation": {
+  "campagne": [["fougere", 4, {"bouquet": 4}], ["azalee", 1, {}], ["marguerite", 6, {"bouquet": 8}], ["rocher", 0.6, {"ech": [0.3, 0.9]}]],
+  "alpin": [["lupin_alpin", 8, {"bouquet": 6, "alt": [0, 320], "pente": [0, 0.6]}], ["rocher", 5, {"ech": [0.4, 2.2]}], ["genevrier", 1.5, {"ech": [0.3, 0.8], "alt": [0, 280]}]],
+  "fjords": [["rocher", 5, {"ech": [0.4, 2.0]}], ["fougere", 8, {"bouquet": 4}], ["genevrier", 2, {"ech": [0.5, 1.0]}]],
+  "geants": [["fougere", 26, {"bouquet": 5, "ech": [0.8, 1.8]}], ["azalee", 3, {"bouquet": 3}], ["arbre_mort", 0.3, {}], ["rocher", 1.2, {"ech": [0.4, 1.4]}]],
+  "monts": [["fougere", 16, {"bouquet": 4}], ["rocher", 2, {"ech": [0.4, 1.6]}], ["arbre_mort", 0.5, {}], ["azalee", 2, {"bouquet": 4}]],
+  "gorges": [["rocher", 6, {"ech": [0.5, 2.5]}], ["sauge", 8, {"bouquet": 4}], ["genevrier", 1, {}]],
+  "rouges": [["sauge", 14, {"bouquet": 5}], ["yucca", 3, {}], ["cactus", 1.2, {}], ["rocher", 3, {"ech": [0.4, 2.5]}]],
+  "lac": [["roseau", 30, {"eau": [0, 7], "bouquet": 10}], ["nenuphar", 8, {"eau": [-12, -1], "bouquet": 6}], ["fougere", 4, {}], ["rudbeckie", 4, {"bouquet": 8}]],
+  "pins": [["sarracenie", 10, {"bouquet": 10, "eau": [0, 60]}], ["fougere", 8, {"bouquet": 5}], ["palmette", 3, {"bouquet": 3}], ["arbre_mort", 0.4, {}]],
+  "prairies": [["coreopsis", 16, {"bouquet": 14}], ["rudbeckie", 12, {"bouquet": 12}], ["lupin", 10, {"bouquet": 12}], ["marguerite", 8, {"bouquet": 10}], ["rose", 1, {"bouquet": 3}]],
+  "bayou": [["palmette", 10, {"eau": [1, 60], "bouquet": 3}], ["roseau", 24, {"eau": [-1, 5], "bouquet": 8}], ["nenuphar", 14, {"eau": [-20, -1], "bouquet": 8}], ["fougere", 8, {"bouquet": 4}], ["arbre_mort", 1.2, {"eau": [-6, 10]}]],
+  "delta": [["roseau", 60, {"eau": [-1, 30], "bouquet": 14}], ["nenuphar", 6, {"eau": [-10, -1], "bouquet": 6}], ["arbre_mort", 0.4, {}]],
+  "plage": [["roseau", 6, {"eau": [6, 90], "bouquet": 6, "ech": [0.4, 0.7]}], ["palmette", 2, {"eau": [25, 500]}]],
+  "champs": [["marguerite", 1.5, {"bouquet": 8}]],
+  "ville": [["rose", 0.8, {"bouquet": 3}], ["azalee", 0.8, {}]],
+  "sec": [["sauge", 8, {"bouquet": 4}], ["rocher", 1.5, {"ech": [0.3, 1.2]}], ["arbre_mort", 0.3, {}]],
+  "mouille": [["roseau", 26, {"eau": [0, 25], "bouquet": 8}], ["sarracenie", 4, {"bouquet": 8}], ["palmette", 4, {"bouquet": 3}]],
+  "industrie": [["arbre_mort", 0.2, {}], ["rocher", 0.3, {"ech": [0.2, 0.6]}]],
+  "faubourgs": [["bananier", 1.5, {"bouquet": 3}], ["azalee", 1.5, {}], ["rose", 1.0, {"bouquet": 4}]],
+  "iles": [["sauge", 3, {"bouquet": 4, "eau": [8, 900]}], ["marguerite", 3, {"bouquet": 8, "eau": [15, 900]}], ["arbre_mort", 0.3, {"eau": [0, 12]}]]
+ },
+ "partout": [["rocher", 14, {"pente": [0.8, 9], "ech": [0.8, 3.2], "nom": "falaise"}], ["rocher", 4, {"pente": [0.25, 9], "eau": [0, 10], "ech": [0.5, 1.8], "nom": "cote_rocheuse"}]],
+ "faune_iles": ["pélican brun", "sternes", "mouette atricille", "bec-en-ciseaux", "frégate", "huîtrier d'Amérique", "balbuzard", "grand héron", "tortue caouanne", "grand dauphin", "mulet", "crabes", "raton laveur", "moustiques"],
+ "sons": {
+  "campagne": {"jour": ["oiseaux_prairie", "vent_leger", "insectes_jour"], "nuit": ["grillons", "chouette_lointaine"]},
+  "alpin": {"jour": ["vent_fort", "corbeau"], "nuit": ["vent_fort", "loup_lointain"]},
+  "fjords": {"jour": ["vagues_rochers", "oiseaux_mer", "vent"], "nuit": ["vagues_rochers", "vent"]},
+  "geants": {"jour": ["foret_profonde", "pic", "craquements"], "nuit": ["foret_nuit", "chouette"]},
+  "monts": {"jour": ["foret_brume", "gouttes", "corneille"], "nuit": ["foret_nuit", "chouette", "coyote"]},
+  "gorges": {"jour": ["vent_canyon", "rapace"], "nuit": ["vent_canyon", "coyote"]},
+  "rouges": {"jour": ["vent_sec", "cigales", "rapace"], "nuit": ["grillons", "coyote"]},
+  "lac": {"jour": ["clapotis", "huard", "canards"], "nuit": ["clapotis", "huard", "grenouilles"]},
+  "pins": {"jour": ["vent_pins", "pic", "cigales"], "nuit": ["grenouilles", "engoulevent"]},
+  "prairies": {"jour": ["vent_herbes", "sturnelle", "abeilles"], "nuit": ["grillons", "vent_herbes"]},
+  "bayou": {"jour": ["marais_jour", "cigales", "heron"], "nuit": ["grenouilles", "alligator_lointain", "insectes_nuit"]},
+  "delta": {"jour": ["roseaux_vent", "oiseaux_marais"], "nuit": ["grenouilles", "clapotis"]},
+  "plage": {"jour": ["ressac", "mouettes"], "nuit": ["ressac"]},
+  "champs": {"jour": ["vent_champs", "tourterelle", "travaux_champs"], "nuit": ["grillons"]},
+  "ville": {"jour": ["rumeur_ville", "pas_pave"], "nuit": ["ville_nuit"]},
+  "sec": {"jour": ["vent_sec", "cigales"], "nuit": ["grillons"]},
+  "mouille": {"jour": ["marais_jour", "insectes_jour"], "nuit": ["grenouilles", "insectes_nuit"]},
+  "industrie": {"jour": ["machines_vapeur", "marteaux", "sifflet"], "nuit": ["chaudiere", "chien_lointain"]},
+  "faubourgs": {"jour": ["quartier", "enfants_jouant", "poules"], "nuit": ["grillons", "piano_lointain"]},
+  "iles": {"jour": ["ressac", "mouettes", "vent"], "nuit": ["ressac", "vent"]}
+ },
+ "sources_sonores": {
+  "public_eglise": ["cloche", 900, "heures"], "public_chapelle": ["cloche_petite", 500, "heures"], "public_ecole": ["cloche_ecole", 300, "matin"],
+  "public_forge": ["forge", 120, "jour"], "public_halle_du_marche": ["marche", 90, "matin"], "public_magasin_general": ["galerie_magasin", 40, "jour"],
+  "public_saloon": ["piano_saloon", 90, "soir"], "public_gare": ["gare", 250, "jour"], "public_scierie": ["scie", 350, "jour"],
+  "public_moulin": ["moulin", 150, "jour"], "public_puits": ["poulie", 25, "jour"], "feu_de_camp": ["feu", 20, "soir"], "phare": ["corne_brume", 2500, "brume"]
+ },
+ "meteo": {
+  "note": "Part du temps, par saison de la zone (profils). La carte garde une saison fixe par zone ; les transitions suivent la distance aux voisines.",
+  "hiver": {"clair": 0.35, "couvert": 0.3, "neige": 0.25, "brume": 0.1, "temp_c": [-14, 1]},
+  "printemps": {"clair": 0.45, "couvert": 0.25, "pluie": 0.2, "brume": 0.1, "temp_c": [8, 21]},
+  "été": {"clair": 0.6, "couvert": 0.15, "pluie": 0.1, "orage": 0.08, "brume": 0.07, "temp_c": [23, 34]},
+  "automne": {"clair": 0.4, "couvert": 0.25, "pluie": 0.15, "brume": 0.2, "temp_c": [6, 19]}
+ },
+ "lumieres": {
+  "fenetre": {"couleur_k": 2200, "lumens": 120, "allumee": [17.5, 23.0], "part_des_maisons": 0.65},
+  "lanterne_publique": {"couleur_k": 2000, "lumens": 250, "allumee": [17.5, 6.0]},
+  "feu_de_camp": {"couleur_k": 1700, "lumens": 400, "allumee": [17.0, 2.0]},
+  "phare": {"couleur_k": 2700, "lumens": 60000, "allumee": [17.0, 6.5], "tourne_s": 12}
+ }
+}

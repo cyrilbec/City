@@ -42,3 +42,5 @@ __pycache__/
 !/dialogue/llama/llama.h
 # montagne : positions de la foret, refaites par tools/montagne_plan.py (26 Mo)
 /unreal/VieuxCarre/Data/montagne/inst/
+# grande carte : vie, sons et cassables par bloc, refaits par unreal/scripts/socle.py
+/unreal/VieuxCarre/Data/monde/

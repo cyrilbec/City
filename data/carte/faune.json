@@ -1,0 +1,5157 @@
+{
+ "note": "Classement fait par mots (tools/socle_vie.py --faune) : corriger ici et mettre \"retouche\": true. modele et comportement : à fournir (Unreal).",
+ "especes": {
+  "abeilles et bourdons": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "achigan (black-bass)": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "aigle royal": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "aigrettes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "alligator": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "alligator d'Amérique": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "alligators": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "alouettes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "anhinga": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "anole vert": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "antilocapre": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "araignées tisseuses": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "balbuzard": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "balbuzards": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "baleine à bosse": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "barbue de mer et de rivière": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "barbue et poisson-chat": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bassaris (chat à queue annelée)": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bec-en-ciseaux": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bernaches du Canada": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bernard-l'ermite, donax et limule": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bihoreau": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bisons": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "blaireau d'Amérique": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "blattes américaines": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "bovins du ranch": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "brochet": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "brûlots et taons": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "busard": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "buse à queue rousse": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "buse à épaulettes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "butor d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bécassine et bécasse": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bœufs de ranch": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "bœufs de trait et de débardage": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "campagnol": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "canard brun du golfe": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "canard carolin": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "canard colvert": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "canards de ferme": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "carcajou": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cardinal rouge": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cardinaux": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "carouge à épaulettes et quiscale": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "carpe": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cassenoix d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "castor": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "castor de montagne": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "castors": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "castors et leurs barrages": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cerf de Virginie": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cerf mulet": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cerf à queue noire": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cerfs": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "charançon du coton": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "chat": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chats": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chats errants": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chauve-souris": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chauve-souris brune et rousse": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chauve-souris du Brésil": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chauves-souris": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cheval en liberté": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux de police et d'attelage": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux de selle et de trait": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux de trait": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux de voiture": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevaux libres": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevrettes (crevettes d'eau douce)": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevrettes de rivière": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chevêche des terriers": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chien bâtard jaune": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chien de ferme": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chien de gardien": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chien tenu ou en jardin": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens catahoula": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens de berger et de ferme": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens de chasse": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens de prairie": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chiens de traîneau et de secours": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chouette rayée": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chouettes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "choupique (poisson-castor)": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chèvres": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "chèvres des neiges": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cigales": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "cincle d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "coccinelles et scarabées": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "cochons": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "colibri à gorge rubis": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "colibris": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "colin de Virginie": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "colin écaillé et de Gambel": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "cormoran": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "corneille d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "couleuvre roi et rayée": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "couleuvre verte": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "couleuvres": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "couleuvres (rayée, verte, roi)": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "couleuvres d'eau": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "coyote": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "coyotes": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crabe bleu": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crabe dormeur": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crabe violoniste": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crabes": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crabes bleus": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crapaud à couteaux": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crapauds": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crevettes": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crotale": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crotale de l'Ouest": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crotale des bois": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crotale des prairies": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "crotale diamantin": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "dauphins": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "dauphins dans les passes": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "dindes de ferme": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "dindon sauvage": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "dindons sauvages": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "effraie": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "engoulevent d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "engoulevent de Caroline": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "engoulevent de Nuttall": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "escargots": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "esturgeon": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "faucon crécerelle": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "faucon des prairies": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "faucons": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "faucons pèlerins": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "flétan et morue du Pacifique": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "foulque et gallinule": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "fourmis": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "fourmis moissonneuses": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "frégate": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "gaufre (rat à poches)": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "geai bleu": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "geai de Steller": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "geai des pinèdes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "geais bleus": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "goéland à ailes grises": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand corbeau": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand dauphin": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand héron": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand pic": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand polatouche": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grand-duc d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grande aigrette et aigrette neigeuse": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grands pics": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grenouille à queue": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grenouilles vertes et léopard": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grive à collier et grive solitaire": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grizzly": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grue blanche (grue d'Amérique)": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grues": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "grèbe à bec bigarré": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "guillemot": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "guillemot marbré": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "guêpes et frelons": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "gélinotte huppée": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "géocoucou": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hareng du Pacifique": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "harles et canard arlequin": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hermine": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hirondelle noire (maisons à martinets)": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hirondelles": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "huards": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "huîtres et moules": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "huîtrier d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "héron": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "héron tricolore": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "héron tricolore et aigrette bleue": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "héron vert": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hérons": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "hérons sur les pontons": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ibis": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ibis blanc": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lagopède": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lapin des marais": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lapin du désert": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lapin à queue blanche": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "libellule": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "libellules et demoiselles": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "limace banane": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "lièvre d'Amérique": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lièvre à queue noire": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lièvres": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lotte": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "loup côtier": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "loup gris": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "loup roux": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "loutre de rivière": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "loutres": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lucioles": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "lynx du Canada": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lynx roux": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lépisosté alligator": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lézard cornu": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lézard à collier et lézard des palissades": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "lézards des rochers": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "macareux": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "marmotte d'Amérique": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "marmottes": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "marsouin": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "martin-pêcheur d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "martinet ramoneur": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "martinet à gorge blanche": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "martre d'Amérique": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "maubèche des champs": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "merle d'Amérique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "merle-bleu de l'Est": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "milan du Mississippi": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "milan à queue fourchue": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mocassin d'eau": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moineau domestique": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moineaux": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "monarque": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "monstre de Gila": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moqueur polyglotte": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moqueurs": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouches": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "mouches à chevreuil": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "mouette atricille": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouettes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouffette rayée": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouffette tachetée": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouflon du désert": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mouflons": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moules": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "moustiques": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "moutons": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mule de halage et de camionnage": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mule de livraison": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mules": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mulet": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mustangs": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "méduses et physalie": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ménopome": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mésangeai du Canada": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "mésanges": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "oies": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "oies des neiges": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "oiseaux en cage (serin, perroquet)": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "opossum": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "orignal": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "orignaux": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "orques": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "otarie": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "otarie de Steller": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ouaouaron": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ours noir": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ours noir de Louisiane": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "ours noirs": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "papillon": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "papillons de jour": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "papillons de nuit": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "paruline des pins": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "parulines des marais": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "perchaude et crapets": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "petit polatouche": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "petit-duc maculé": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "phoque": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "phoques": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pic à bec ivoire": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pic à face blanche": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pie-grièche": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pigeon biset": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pigeons": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pigeons de colombier et lapins de clapier": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pika": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pintades": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pluviers et bécasseaux": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pompano et poissons de rouleau": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "porc marron (razorback)": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "poules": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "poules et coq": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "puces des neiges": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "puma": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pygargue à tête blanche": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pygargues": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pékan": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pélican brun": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "pélicans": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "quiscale des marais": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "raie pastenague": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rainette des canyons": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rainettes": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rat musqué": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rat noir": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rat surmulot": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rat-kangourou": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "raton laveur": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "rats": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "renard": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "renard gris": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "renard nain": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "renard roux": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "requin bouledogue": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "roitelets et troglodytes des forêts": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "râle et talève": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "salamandre-tigre et amphiume": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "salamandres de montagne": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "sanglier échappé de chasse privée": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "saumon": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "saumon du Colorado et chevesne bossu": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "saumon kéta et coho": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "sauterelles, criquets et grillons": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "scorpion": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "serpent corail": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "serpent des pins": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "serpent indigo": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "serpent à tête cuivrée": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "serpent-ratier et taureau": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "serpents à sonnette": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "sittelle à tête brune": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "souris grise": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "spatulaire": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "spatule rosée": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "spatules roses": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "sternes": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "sturnelle": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tambour rouge et truite de mer": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tamia": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "taons et simulies": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "tarentule": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "tarpon": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tatou à neuf bandes": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "termites": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "tiques et aoûtats": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue caouanne": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue d'eau": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue de Kemp": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue du désert": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue gaufrée": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue serpentine": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue à dos diamanté": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortue-boîte": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortues": {
+   "classe": "reptile",
+   "habitat": "berge",
+   "groupe": [
+    1,
+    2
+   ],
+   "activite": "jour",
+   "rayon_m": 40,
+   "par_km2": 2.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tortues marines": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "touladi et omble de lac": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tourterelle triste": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "triton rugueux": {
+   "classe": "amphibien",
+   "habitat": "berge",
+   "groupe": [
+    3,
+    12
+   ],
+   "activite": "nuit",
+   "rayon_m": 25,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "troglodyte des canyons et des cactus": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "truite": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "truite fardée et arc-en-ciel": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "truites": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tyran à longue queue": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tétras des prairies": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "tétras sombre": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "urubu noir": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "urubu à tête rouge": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "vaches et veaux": {
+   "classe": "domestique",
+   "habitat": "ferme",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "jour",
+   "rayon_m": 25,
+   "par_km2": 0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "vautour à tête rouge": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "vautours": {
+   "classe": "oiseau",
+   "habitat": "air",
+   "groupe": [
+    1,
+    7
+   ],
+   "activite": "jour",
+   "rayon_m": 140,
+   "par_km2": 6.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "vison": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "wapitis": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "âne marron des mines": {
+   "classe": "grand",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    4
+   ],
+   "activite": "aube_soir",
+   "rayon_m": 180,
+   "par_km2": 1.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écrevisses": {
+   "classe": "poisson",
+   "habitat": "eau",
+   "groupe": [
+    3,
+    14
+   ],
+   "activite": "toujours",
+   "rayon_m": 60,
+   "par_km2": 5.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuil de Douglas": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuil des rochers": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuil fauve": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuil gris": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuils": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "écureuils volants": {
+   "classe": "moyen",
+   "habitat": "terre",
+   "groupe": [
+    1,
+    3
+   ],
+   "activite": "nuit",
+   "rayon_m": 90,
+   "par_km2": 3.0,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  },
+  "éphémères": {
+   "classe": "insecte",
+   "habitat": "ambiance",
+   "groupe": [
+    0,
+    0
+   ],
+   "activite": "selon",
+   "rayon_m": 0,
+   "par_km2": 0,
+   "vulnerable": false,
+   "modele": null,
+   "comportement": null
+  },
+  "étoiles de mer et anémones": {
+   "classe": "mer",
+   "habitat": "eau",
+   "groupe": [
+    1,
+    6
+   ],
+   "activite": "toujours",
+   "rayon_m": 120,
+   "par_km2": 1.5,
+   "vulnerable": true,
+   "modele": null,
+   "comportement": null
+  }
+ }
+}

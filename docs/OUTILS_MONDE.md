@@ -1,0 +1,76 @@
+# Outils de la grande carte
+
+Une commande pour le socle :
+
+```bash
+python tools/socle.py --a-blanc        # ce qui changerait
+python tools/socle.py                  # catalogue, export par blocs, contrôles, formes provisoires
+python tools/socle.py --maillages      # + FBX de terrain et d'eau des blocs changés
+python tools/socle.py --unreal         # + Unreal : /Game/Monde/L_Monde (prend les deux verrous)
+python tools/socle.py --unreal --blocs U20,V21    # essai sur quelques blocs
+```
+
+Ajouter un hameau : une fiche au format de `data/carte/villages.json` dans `data/carte/fiches/`, puis `python tools/socle.py --unreal`. Seuls les blocs touchés sont refaits.
+
+## Tous les éléments
+
+État : **existe** (essayé hors Unreal), **posé** (dans Unreal), **à écrire**, **attend Unreal** (code de jeu), **attend des modèles**.
+
+| Élément | Donnée source | Fabrique | Contrôle | État |
+|---|---|---|---|---|
+| Relief (2 m jouable, 10 m décor) | `out/carte/monde.npz` | `socle_export.py`, `socle_maillages.py` | raccords entre blocs (`socle_controle.py`) | posé ; matière par couleurs, sans texture |
+| Poids du sol (9 couches) | milieux, pente, neige, chemins, parcelles | `socle_export.py` (UV1-4) | captures | posé ; textures à écrire (profils de zone) |
+| Côtes et îles | `data/carte/iles_large.json` | `carte_iles.py` (carte), socle | aperçus de la carte | existe ; blocs des îles exportés |
+| Eau (mer, fleuve, lacs, rivières, bayous) | `monde.npz` | `socle_export.py` | captures | posé (surface unie) ; matériau d'eau et courant à écrire |
+| Rochers et falaises | pente, rivage, `recettes.json` | `socle_vie.py` | flottants et enfouis | existe (formes provisoires) ; parois verticales à écrire |
+| Végétation : grands arbres | `monde.npz` (`veg`) | `carte_monde.py`, socle | flottants, budgets | posé en formes provisoires ; vrais arbres à écrire |
+| Végétation : sous-étage, fleurs, roseaux | `recettes.json` (par milieu) | `socle_vie.py` | budgets | posé en formes provisoires |
+| Herbe rase | poids du sol | herbe d'Unreal ou PCG | images par seconde | à écrire (attend Unreal) |
+| Végétation par saison | `profils/*.json` | matériaux | captures | à écrire |
+| Routes, chemins, sentiers | `monde.json` | `carte_sentiers.py`, socle (terrain aplani et peint) | chemins traversant un bâtiment | posé (peints) ; ornières et bords à écrire |
+| Ponts, passerelles, bacs, pontons, quais, rail | `monde.json` | `socle_export.py` (tronçons) | captures | posé en tabliers provisoires ; vrais ponts attendent des modèles |
+| Bâtiments des villages et fermes | `villages.json` | `carte_villages.py`, socle (replats) | chemins bouchés, flottants | posé en formes provisoires ; attend des modèles |
+| Intérieurs | à définir par type de bâtiment | à écrire (assembleur d'intérieurs) | à écrire | à écrire ; attend des modèles creux |
+| Points d'intérêt | `points_interet.json` | `socle_export.py` (objets et petites constructions lus dans le texte) | flottants | posé ; les lieux naturels et les hauts lieux restent à composer à la main |
+| Objets | catalogue | socle ; modèles par `tools/modele.py` | `modele.py` (contrôles), catalogue | formes provisoires ; la chaîne à fiches remplace au fur et à mesure |
+| Véhicules et barques | points d'intérêt, villages | socle | cassables listés | posés en formes provisoires ; roulage et casse attendent Unreal |
+| Animaux | `profils/*.json`, `faune_campagne.json`, `faune.json` | `socle_vie.py` (places, groupes, horaires) | comptes | données prêtes ; modèles et comportements attendent Unreal |
+| Habitants et passants | `villages.json`, réseau | `socle_vie.py` (foyers, métiers, lieux de travail) | enfants invulnérables | données prêtes ; apparition et routines attendent Unreal |
+| Sons | `recettes.json` (fonds par milieu, sources) | `socle_vie.py` | à écrire | données prêtes ; fichiers sons à produire (`synthese_sons.py`), greffon à écrire |
+| Météo | `recettes.json` (par saison) | manifeste | à écrire | données prêtes ; transitions attendent Unreal |
+| Lumières (fenêtres, lanternes, feux, phares) | poses | `socle_vie.py` | captures de nuit | données prêtes ; pose dans Unreal à écrire |
+| Casse et réparation | `destruction.json`, catalogue | à écrire (greffon) | `socle_controle.py` (règles) | données prêtes ; voir `docs/DESTRUCTION.md` |
+| Collisions et limites | formes, eau profonde, bord du monde | socle | `controles_ue.json` | posé ; à parcourir en jeu |
+| Modèles 3D | `data/carte/catalogue_modeles.json`, `data/modeles/fiches/` | `tools/modele.py` (chaîne à fiches), 3D Builds | `modele.py` | existe (autre agent) ; repris par le catalogue dès qu'un modèle réussit |
+
+## Fichiers produits (`out/carte/socle/`, ignorés par git)
+
+`manifeste.json` (repère, limites, empreintes et comptes par bloc), `blocs/<ID>/` (`terrain.npz`, `eau.npz`, `poses.json`, `vegetation.json`, `vie.json`, `sons.json`, `lumieres.json`, `limites.json`, `lignes.json`), `fbx/`, `formes/`, `controles.json`, `dernier_changement.json`, `maillages.json`, `ue_etat.json`.
+
+Repère d'Unreal : celui du Vieux Carré (rien à déplacer dans les `Data/*.json` de la ville) ; la grande carte est tournée et translatée autour d'elle (`manifeste.json` « repere »).
+
+## Vieux Carré dans la grande carte
+
+`L_Monde` contient en instance de niveau une **copie** `L_VieuxCarre_Monde`, sans les lointains de la ville (sol et fleuve à 14 km, faubourgs, arbres) qui recouvraient la grande carte. L'original n'est ni modifié ni réimporté ; la copie (environ 1 Go d'acteurs) est refaite quand la ville change.
+
+## État dans Unreal (26/12/2026)
+
+`L_Monde` est **partiel** : 128 blocs posés sur 1120, 193 maillages importés sur 1710 (les blocs proches de la ville et des points de vue ne sont pas tous faits). Reprendre : `python tools/socle.py --unreal` ; seuls les maillages et blocs manquants sont faits. `VC_SOCLE_MINUTES=60` borne la durée des imports (ordre : ville et points de vue d'abord).
+
+- Durée d'import d'une tuile de sol à 2 m : environ 12 s sur machine peu chargée, 45 à 70 s processeur saturé. Pose des blocs : moins d'une minute pour 128.
+- Collision : maillage de repli par défaut de Nanite (écart au relief sur 225 points : médiane 0,2 cm, au plus 6 cm).
+- Pièges du commandlet (réglés dans `unreal/scripts/socle.py`) : `spawn_actor_from_object` ne fait rien ; `destroy_actor` puis enregistrer ne supprime rien (on supprime les fichiers d'acteurs, niveau déchargé) ; un composant d'instances est recréé à chaque réglage de collision ; une instance de niveau « toujours chargée » charge toute la ville partout.
+- 2 m par point tient sur le disque (environ 3,4 Mo par tuile, environ 2 Go pour les 577 tuiles jouables), mais n'ajoute pas d'information au relief source (6,4 m) hors des replats, chemins et raccords avec la ville. Mémoire vidéo de la carte complète : à mesurer.
+
+### Passes sur les éléments 3D (règle des 4 itérations : aucun n'est fini)
+
+| Élément | Passes vues en image | Défauts notés, à corriger |
+|---|---|---|
+| Matière du sol | 2 (images dans `out/carte/socle/iterations/`) | trop claire (exposition héritée de la ville), sans herbe ni grain fin ; passe 3 écrite (touffes, grain, relief), pas appliquée : `VC_FORCER_MAT=1 VC_SOCLE=materiaux` |
+| Relief | 2 | pas de détail de près ; raccords à voir en jeu |
+| Formes provisoires (maisons, arbres, véhicules) | 1 | volumes unis, à remplacer par les modèles |
+| Eau | 0 | pas regardée en jeu |
+
+### Restent à faire
+
+Fin de la construction ; HLOD de `L_Monde` (au-delà de 384 m, les objets et la ville disparaissent ; seuls le relief et l'eau restent) ; vérifier en jeu que la ville instanciée se charge par distance et mesurer la mémoire vidéo ; exposition en rase campagne ; matières du sol et de l'eau ; images par seconde avec `perf.py` sur machine libre ; reconstruction partielle dans Unreal avec une fiche de hameau (essayée à blanc : 4 blocs sur 1120 changent).

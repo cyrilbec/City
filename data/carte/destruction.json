@@ -1,0 +1,64 @@
+{
+ "note": "Réglages de la casse, voir docs/DESTRUCTION.md. Valeurs de départ, à juger en jeu. Rien n'est encore codé dans le jeu.",
+ "reparation": {
+  "active": true,
+  "jours_de_jeu": 3,
+  "minutes_reelles_par_jour_de_jeu": 48,
+  "condition": {"distance_min_m": 150, "hors_champ": true, "une_des_deux_suffit": true},
+  "debris_effaces_apres_s": 90,
+  "debris_effaces_au_dela_m": 60,
+  "sauvegarde": ["id_objet", "parties_cassees", "jour_de_casse"],
+  "sauvegarde_max_entrees": 20000
+ },
+ "budgets": {
+  "objets_fracturant_en_meme_temps": 4,
+  "morceaux_simules_max": 200,
+  "particules_debris_max": 2000,
+  "vehicules_abimes_actifs_max": 6,
+  "cassables_par_bloc_max": 400,
+  "vehicules_par_bloc_max": 30,
+  "chargement_version_cassable": "au premier choc, asynchrone"
+ },
+ "matieres": {
+  "verre": {"solidite": 5, "morceaux": [8, 24], "masse_volumique": 2500, "debris": "eclats", "debris_s": 60, "son": "verre_brise", "marque": "eclats_au_sol"},
+  "ceramique": {"solidite": 15, "morceaux": [5, 14], "masse_volumique": 2200, "debris": "tessons", "debris_s": 90, "son": "poterie", "marque": "tessons"},
+  "bois": {"solidite": 60, "morceaux": [6, 16], "masse_volumique": 600, "debris": "planches_echardes", "debris_s": 120, "son": "bois_qui_craque", "marque": "echardes"},
+  "metal": {"solidite": 250, "morceaux": [0, 0], "masse_volumique": 7800, "debris": "aucun", "debris_s": 0, "son": "choc_metal", "marque": "bosse_rayure"},
+  "tole": {"solidite": 80, "morceaux": [0, 0], "masse_volumique": 7800, "debris": "verre_et_peinture", "debris_s": 60, "son": "tole_froissee", "marque": "bosse_trou"},
+  "caoutchouc": {"solidite": 40, "morceaux": [0, 0], "masse_volumique": 950, "debris": "aucun", "debris_s": 0, "son": "eclatement_pneu", "marque": "pneu_a_plat"},
+  "tissu": {"solidite": 30, "morceaux": [0, 0], "masse_volumique": 300, "debris": "aucun", "debris_s": 0, "son": "dechirure", "marque": "accroc"},
+  "brique": {"solidite": 1000, "morceaux": [0, 0], "masse_volumique": 1900, "debris": "poussiere", "debris_s": 10, "son": "choc_pierre", "marque": "impact"},
+  "pierre": {"solidite": 1500, "morceaux": [0, 0], "masse_volumique": 2600, "debris": "poussiere", "debris_s": 10, "son": "choc_pierre", "marque": "impact"},
+  "vegetal": {"solidite": 1000, "morceaux": [0, 0], "masse_volumique": 700, "debris": "feuilles", "debris_s": 5, "son": "feuillage", "marque": "aucune"}
+ },
+ "vehicules": {
+  "parties": {
+   "vitres": {"matiere": "verre", "effet": "verre remplacé par la version brisée, éclats"},
+   "phares": {"matiere": "verre", "effet": "lumière éteinte, éclats"},
+   "pneu": {"matiere": "caoutchouc", "effet": "à plat : rayon réduit, tenue de route dégradée"},
+   "roue": {"matiere": "bois", "effet": "détachée : véhicule immobilisé ou traîné"},
+   "portiere": {"matiere": "tole", "effet": "ouverte, pendante ou arrachée"},
+   "carrosserie": {"matiere": "tole", "effet": "variante cabossée ou percée, décalques"},
+   "moteur": {"matiere": "metal", "effet": "panne : puissance nulle, fumée"},
+   "caisse": {"matiere": "bois", "effet": "planches cassées"},
+   "brancards": {"matiere": "bois", "effet": "attelage impossible"},
+   "capote": {"matiere": "tissu", "effet": "déchirée"},
+   "lanternes": {"matiere": "verre", "effet": "éteintes"},
+   "perche": {"matiere": "metal", "effet": "tramway arrêté"},
+   "bordage": {"matiere": "bois", "effet": "voie d'eau, la barque s'enfonce"},
+   "bancs": {"matiere": "bois", "effet": "cassés"},
+   "gouvernail": {"matiere": "bois", "effet": "barque difficile à diriger"}
+  },
+  "tramway": "vitres, phares, portières et panne seulement, sans déraillement, tant que sa conduite reste simple",
+  "non_cassables": ["wagon", "bac"]
+ },
+ "non_cassables": ["batiments", "murs", "ponts", "quais", "vegetation", "relief"],
+ "vivants": {
+  "note": "Place réservée dans les données seulement : aucune mécanique n'est écrite.",
+  "animaux": {"vulnerable": true, "ciblable": true, "vie": null, "blessure": null, "reaction": null},
+  "adultes": {"vulnerable": true, "ciblable": true, "vie": null, "blessure": null, "reaction": null},
+  "enfants": {"vulnerable": false, "ciblable": false, "vie": null, "blessure": null, "reaction": null,
+              "invulnerable": true,
+              "protege_de": ["coups", "tirs", "vehicules", "chute_d_objets", "debris", "chutes", "feu", "eau", "animaux"]}
+ }
+}

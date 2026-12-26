@@ -1,0 +1,41 @@
+{
+ "note": "Réglages du socle de la grande carte (tools/socle.py). Changer une valeur ne refait que les blocs dont le résultat change.",
+ "terrain": {
+  "pas_jouable_m": 2.0,
+  "pas_decor_m": 10.0,
+  "detail_amplitude_m": {"plat": 0.12, "pente": 1.2},
+  "jupe_m": 6.0,
+  "replat_fondu_m": 6.0,
+  "route_demi_largeur_m": 4.5,
+  "rail_demi_largeur_m": 3.0,
+  "chemin_demi_largeur_m": {"chemin": 1.8, "sentier": 0.9, "sente": 0.45}
+ },
+ "eau": {"pas_m": 10.0, "profondeur_limite_m": 1.2, "hauteur_limite_au_dessus_m": 1.2, "passage_libre_m": 9.0, "muraille_altitude_m": 1150},
+ "vieux_carre": {
+  "actif": true,
+  "niveau": "/Game/Ville/L_VieuxCarre",
+  "note": "La grande carte vient au Vieux Carré, pas l'inverse : dans Unreal, l'origine et les axes restent ceux de la ville (rien à déplacer dans Data/*.json). Le point « cathedrale_ville » (repère de la ville, mètres) correspond à monde.json ville.cathedrale.",
+  "cathedrale_ville": [4.853, -212.361],
+  "cap_cathedrale_ville_rad": 0.000796,
+  "emprise_terre": [-715, -414, 715, 335],
+  "emprise_eau": [-1612, -1016, 1612, -414],
+  "altitude_sol_m": -0.6,
+  "fondu_m": 250
+ },
+ "controles": {"flottant_m": 0.6, "enfoui_m": 1.2},
+ "budgets_par_bloc": {
+  "instances": 7000,
+  "instances_solides": 3500,
+  "triangles_terrain": 135000,
+  "triangles_modeles_affiches_prevus": 12000000,
+  "cassables": 400,
+  "vehicules": 30
+ },
+ "vues": [
+  {"id": "ville_nord", "xy": [2120, -2900], "cap": 90, "hauteur": 1.7},
+  {"id": "esplanade_bayou", "xy": [2072, -2609], "cap": 270, "hauteur": 1.7},
+  {"id": "prairies", "xy": [-750, -1800], "cap": 0, "hauteur": 1.7},
+  {"id": "monts", "xy": [1375, 2074], "cap": 90, "hauteur": 1.7},
+  {"id": "survol", "xy": [2200, -4600], "cap": 110, "hauteur": 400}
+ ]
+}

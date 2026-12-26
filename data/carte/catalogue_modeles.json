@@ -1,0 +1,5893 @@
+{
+ "note": "Engendré par tools/catalogue_modeles.py. Pour remplacer une forme provisoire : etat = 3d_builds ou final, fichier = chemin FBX relatif au projet (mètres, z en haut, pivot au centre au sol, x = longueur), dim = taille réelle. Ces champs sont gardés à la régénération.",
+ "etats": [
+  "provisoire",
+  "atelier",
+  "3d_builds",
+  "final"
+ ],
+ "modeles": {
+  "arbre_mort": {
+   "categorie": "vegetation",
+   "dim": [
+    4.0,
+    4.0,
+    12.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 209,
+   "priorite": 35,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "azalee": {
+   "categorie": "vegetation",
+   "dim": [
+    1.8,
+    1.8,
+    1.4
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 496,
+   "priorite": 32,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "bac": {
+   "categorie": "vehicule",
+   "dim": [
+    14.0,
+    6.0,
+    2.5
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "bateau",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 12,
+   "priorite": 64,
+   "sources": [
+    "socle"
+   ]
+  },
+  "bananier": {
+   "categorie": "vegetation",
+   "dim": [
+    3.0,
+    3.0,
+    4.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1365,
+   "priorite": 20,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "barque": {
+   "categorie": "vehicule",
+   "dim": [
+    5.0,
+    1.6,
+    0.8
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "bateau",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 126,
+   "priorite": 41,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "bordage",
+    "bancs",
+    "gouvernail"
+   ]
+  },
+  "bocal": {
+   "categorie": "objet",
+   "dim": [
+    0.18,
+    0.18,
+    0.28
+   ],
+   "matiere": "verre",
+   "collision": false,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "bocal",
+   "solidite": 5,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 32,
+   "priorite": 56,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "bois_empile": {
+   "categorie": "decor",
+   "dim": [
+    2.4,
+    1.0,
+    1.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 76,
+   "priorite": 44,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "bouleau": {
+   "categorie": "vegetation",
+   "dim": [
+    5.0,
+    5.0,
+    13.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2877,
+   "priorite": 12,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "bouteille": {
+   "categorie": "objet",
+   "dim": [
+    0.09,
+    0.09,
+    0.3
+   ],
+   "matiere": "verre",
+   "collision": false,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "bouteille",
+   "solidite": 5,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 22,
+   "priorite": 60,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "brique": {
+   "categorie": "bati",
+   "dim": [
+    13.0,
+    10.0,
+    9.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 621,
+   "priorite": 28,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "cabane": {
+   "categorie": "bati",
+   "dim": [
+    11.0,
+    8.0,
+    5.2
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 174,
+   "priorite": 37,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "cactus": {
+   "categorie": "vegetation",
+   "dim": [
+    1.2,
+    1.2,
+    2.5
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 321,
+   "priorite": 34,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "caisse": {
+   "categorie": "objet",
+   "dim": [
+    0.8,
+    0.6,
+    0.6
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": true,
+   "classe_destruction": "caisse",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 61,
+   "priorite": 48,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "caleche": {
+   "categorie": "vehicule",
+   "dim": [
+    3.4,
+    1.7,
+    2.3
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "vehicule",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 77,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "roue_avg",
+    "roue_avd",
+    "roue_arg",
+    "roue_ard",
+    "caisse",
+    "brancards",
+    "capote",
+    "lanternes"
+   ]
+  },
+  "camion": {
+   "categorie": "vehicule",
+   "dim": [
+    5.2,
+    2.0,
+    2.5
+   ],
+   "matiere": "tole",
+   "collision": true,
+   "forme": "vehicule",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 80,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 82,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "vitres",
+    "phares",
+    "portiere_g",
+    "portiere_d",
+    "carrosserie",
+    "moteur",
+    "pneu_avg",
+    "pneu_avd",
+    "pneu_arg",
+    "pneu_ard",
+    "roue_avg",
+    "roue_avd",
+    "roue_arg",
+    "roue_ard"
+   ]
+  },
+  "charrette": {
+   "categorie": "vehicule",
+   "dim": [
+    3.0,
+    1.6,
+    1.3
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "vehicule",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 62,
+   "priorite": 46,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "roue_g",
+    "roue_d",
+    "caisse",
+    "brancards"
+   ]
+  },
+  "chateau_eau": {
+   "categorie": "bati",
+   "dim": [
+    9.0,
+    9.0,
+    20.0
+   ],
+   "matiere": "metal",
+   "collision": true,
+   "forme": "chateau_eau",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 88,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "cheminee": {
+   "categorie": "bati",
+   "dim": [
+    4.0,
+    4.0,
+    30.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 16,
+   "priorite": 61,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "chene": {
+   "categorie": "vegetation",
+   "dim": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 8177,
+   "priorite": 6,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "chene_dore": {
+   "categorie": "vegetation",
+   "dim": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2617,
+   "priorite": 14,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "chene_vert": {
+   "categorie": "vegetation",
+   "dim": [
+    18.0,
+    18.0,
+    14.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2782,
+   "priorite": 13,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "cloture_planches": {
+   "categorie": "objet",
+   "dim": [
+    2.4,
+    0.12,
+    1.2
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "cloture",
+   "cassable": true,
+   "classe_destruction": "cloture_planches",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 198,
+   "priorite": 36,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "commerce": {
+   "categorie": "bati",
+   "dim": [
+    14.0,
+    10.0,
+    7.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 12,
+   "priorite": 65,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "coque": {
+   "categorie": "bati",
+   "dim": [
+    18.0,
+    6.0,
+    4.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "bateau",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 83,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "coreopsis": {
+   "categorie": "vegetation",
+   "dim": [
+    0.8,
+    0.8,
+    0.5
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 830,
+   "priorite": 24,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "cypres": {
+   "categorie": "vegetation",
+   "dim": [
+    8.0,
+    8.0,
+    22.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 8299,
+   "priorite": 5,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "ecole": {
+   "categorie": "bati",
+   "dim": [
+    21.0,
+    11.0,
+    9.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 96,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "eglise_bois": {
+   "categorie": "bati",
+   "dim": [
+    20.0,
+    11.0,
+    14.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "eglise",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 78,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "entrepot": {
+   "categorie": "bati",
+   "dim": [
+    30.0,
+    14.0,
+    9.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 50,
+   "priorite": 51,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "epicea": {
+   "categorie": "vegetation",
+   "dim": [
+    6.0,
+    6.0,
+    18.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 15252,
+   "priorite": 2,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "erable": {
+   "categorie": "vegetation",
+   "dim": [
+    10.0,
+    10.0,
+    14.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3011,
+   "priorite": 11,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "feu_de_camp": {
+   "categorie": "decor",
+   "dim": [
+    1.2,
+    1.2,
+    0.4
+   ],
+   "matiere": "pierre",
+   "collision": false,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 37,
+   "priorite": 54,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "filet_sechoir": {
+   "categorie": "decor",
+   "dim": [
+    4.0,
+    0.2,
+    2.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "cloture",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 49,
+   "priorite": 52,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "flottante": {
+   "categorie": "bati",
+   "dim": [
+    12.0,
+    8.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "bateau",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 8,
+   "priorite": 70,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "fougere": {
+   "categorie": "vegetation",
+   "dim": [
+    1.6,
+    1.6,
+    0.9
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3445,
+   "priorite": 9,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "genevrier": {
+   "categorie": "vegetation",
+   "dim": [
+    3.0,
+    3.0,
+    4.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3424,
+   "priorite": 10,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "grange": {
+   "categorie": "bati",
+   "dim": [
+    16.0,
+    11.0,
+    8.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 147,
+   "priorite": 39,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "grue": {
+   "categorie": "bati",
+   "dim": [
+    10.0,
+    10.0,
+    26.0
+   ],
+   "matiere": "metal",
+   "collision": true,
+   "forme": "pylone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 7,
+   "priorite": 72,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "hangar": {
+   "categorie": "bati",
+   "dim": [
+    22.0,
+    11.0,
+    6.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 15,
+   "priorite": 62,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "lanterne": {
+   "categorie": "objet",
+   "dim": [
+    0.25,
+    0.25,
+    0.4
+   ],
+   "matiere": "verre",
+   "collision": false,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "lanterne",
+   "solidite": 5,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 104,
+   "priorite": 43,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "limite": {
+   "categorie": "ouvrage",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "aucune",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": null,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "lupin": {
+   "categorie": "vegetation",
+   "dim": [
+    0.8,
+    0.8,
+    0.7
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1766,
+   "priorite": 16,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "lupin_alpin": {
+   "categorie": "vegetation",
+   "dim": [
+    0.7,
+    0.7,
+    0.5
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 555,
+   "priorite": 31,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "magnolia": {
+   "categorie": "vegetation",
+   "dim": [
+    9.0,
+    9.0,
+    12.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 702,
+   "priorite": 26,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "maison": {
+   "categorie": "bati",
+   "dim": [
+    13.0,
+    9.0,
+    7.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1248,
+   "priorite": 23,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "manoir": {
+   "categorie": "bati",
+   "dim": [
+    27.0,
+    19.0,
+    12.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 76,
+   "priorite": 45,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "manquant_adventices_hautes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "adventices hautes",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_althea_en_fleurs": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "althéa en fleurs",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_arbre_de_josue": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "arbre de Josué",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_arbre_en_fleurs_blanches_et_roses": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "arbre en fleurs blanches et roses",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_arche_detaillee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "arche détaillée",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_armoise_detaillee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "armoise détaillée",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_asclepiade_plante_des_monarques": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "asclépiade (plante des monarques)",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_aulne": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "aulne",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_bac_a_cable": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "bac à câble",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_bac_a_la_perche": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "bac à la perche",
+   "zones": [
+    10
+   ]
+  },
+  "manquant_bac_a_vapeur_1920": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "bac à vapeur 1920",
+   "zones": [
+    12,
+    16
+   ]
+  },
+  "manquant_baccharis": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "baccharis",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_balle_de_coton_cerclee_sacs_regimes_de_bananes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "balle de coton cerclée, sacs, régimes de bananes",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_barque_a_clins": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "barque à clins",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_barque_de_peche": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "barque de pêche",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_bougainvillee_a_bractees": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "bougainvillée à bractées",
+   "zones": [
+    14
+   ]
+  },
+  "manquant_bouse": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "bouse",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_caillebotis_de_planches": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "caillebotis de planches",
+   "zones": [
+    8,
+    15
+   ]
+  },
+  "manquant_cairn_3_tailles": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "cairn (3 tailles)",
+   "zones": [
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  "manquant_cannas_et_pots_de_fer_blanc": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "cannas et pots de fer-blanc",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_capillaire_jardins_suspendus": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "capillaire (jardins suspendus)",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_cepee_de_sequoia": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "cépée de séquoia",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_cephalanthe_a_boules_blanches": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "céphalanthe à boules blanches",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_charrette_a_mule": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "charrette à mule",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_cheminee_de_gres": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "cheminée de grès",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_cheminees_de_gres": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "cheminées de grès",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_chene_nain": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "chêne nain",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_chene_torture_par_le_sel": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "chêne torturé par le sel",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_chevrefeuille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "chèvrefeuille",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_coque_sur_cale_et_madriers": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "coque sur cale et madriers",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_coquillages_5_formes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "coquillages (5 formes)",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_coreopsis_detaille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "coréopsis détaillé",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_coussins_de_mousse": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "coussins de mousse",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_crane_et_cornes_de_mouflon": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "crâne et cornes de mouflon",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_crottin_et_paille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "crottin et paille",
+   "zones": [
+    14
+   ]
+  },
+  "manquant_decalque_de_lichen_sur_roche": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "décalque de lichen sur roche",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_detaillee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "détaillée",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_drosera_perles_et_dionee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "drosera (perles) et dionée",
+   "zones": [
+    8
+   ]
+  },
+  "manquant_eglantier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "églantier",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_epave_de_bois": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "épave de bois",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_ephedra": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "éphédra",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_epicea_a_lichens_pendants": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "épicéa à lichens pendants",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_figuier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "figuier",
+   "zones": [
+    12,
+    17
+   ]
+  },
+  "manquant_genevrier_a_tronc_torse_et_ecorce_filandreuse": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "genévrier à tronc torse et écorce filandreuse",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_genevrier_mort": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "genévrier mort",
+   "zones": [
+    5,
+    6
+   ]
+  },
+  "manquant_genevrier_rampant": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "genévrier rampant",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_genevrier_torse": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "genévrier torse",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_glycine_en_grappes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "glycine en grappes",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_grand_chene_detaille_couvert_de_papillons": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "grand chêne détaillé couvert de papillons",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_grimpante_a_petites_fleurs": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "grimpante à petites fleurs",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_haie_taillee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "haie taillée",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_herbe_haute_qui_ondule": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "herbe haute qui ondule",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_herbier_immerge": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "herbier immergé",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_jouets_de_1920": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "jouets de 1920",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_kalmia_persistant": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "kalmia persistant",
+   "zones": [
+    4
+   ]
+  },
+  "manquant_lagerstroemia_ecorce_lisse_marbree": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "lagerstroemia (écorce lisse marbrée)",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_lagerstroemia_en_fleurs_d_ete": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "lagerstroemia en fleurs d'été",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_laisse_de_roseaux_et_coquilles": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "laisse de roseaux et coquilles",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_lichen_pendant_comme_la_mousse_espagnole_plus_clair": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "lichen pendant (comme la mousse espagnole, plus clair)",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_linaigrette": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "linaigrette",
+   "zones": [
+    8
+   ]
+  },
+  "manquant_linge_etendu_vent": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "linge étendu (vent)",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_liseron_grimpant": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "liseron grimpant",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_liseron_rampant": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "liseron rampant",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_lupin_detaille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "lupin détaillé",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_magnolia_detaille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "magnolia détaillé",
+   "zones": [
+    12
+   ]
+  },
+  "manquant_mais_sec_d_aout": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "maïs sec d'août",
+   "zones": [
+    12
+   ]
+  },
+  "manquant_margousier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "margousier",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_margousier_a_baies_jaunes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "margousier à baies jaunes",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_myrtillier_a_baies": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "myrtillier à baies",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_myrtillier_d_automne": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "myrtillier d'automne",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_nappe_d_oxalis": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "nappe d'oxalis",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_nenuphar_jaune": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "nénuphar jaune",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_nid_detaille_avec_oeufs": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "nid détaillé avec oeufs",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_os_et_crane": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "os et crâne",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_oyat_a_panicules": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "oyat à panicules",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_pacanier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pacanier",
+   "zones": [
+    12
+   ]
+  },
+  "manquant_pacanier_houppier_haut_et_large_noix": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pacanier (houppier haut et large, noix)",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_paille_de_canne": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "paille de canne",
+   "zones": [
+    12
+   ]
+  },
+  "manquant_paletuvier_bas_et_pneumatophores": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "palétuvier bas et pneumatophores",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_passerelle_de_planches_sur_pieux_elements_repetables": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "passerelle de planches sur pieux (éléments répétables)",
+   "zones": [
+    7,
+    10,
+    11
+   ]
+  },
+  "manquant_passerelle_suspendue": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "passerelle suspendue",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_pensees": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pensées",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_petales_au_sol": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pétales au sol",
+   "zones": [
+    13
+   ]
+  },
+  "manquant_peuplier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "peuplier",
+   "zones": [
+    9,
+    16
+   ]
+  },
+  "manquant_peuplier_feuillage_clair_et_mobile": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "peuplier (feuillage clair et mobile)",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_pin_des_marais_fut_nu_houppier_en_pompons": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pin des marais (fût nu, houppier en pompons)",
+   "zones": [
+    8
+   ]
+  },
+  "manquant_pin_parasol_detaille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pin parasol détaillé",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_pin_tordu_a_tronc_couche_et_bois_mort_argente": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pin tordu à tronc couché et bois mort argenté",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_planches_de_legumes_6_sortes_rames_de_bambou": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "planches de légumes (6 sortes, rames de bambou)",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_plaque_d_aiguilles_et_cones": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "plaque d'aiguilles et cônes",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_pommes_de_pin_longues_et_aiguilles": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pommes de pin longues et aiguilles",
+   "zones": [
+    8
+   ]
+  },
+  "manquant_poteau_indicateur_a_planchettes": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "poteau indicateur à planchettes",
+   "zones": [
+    4
+   ]
+  },
+  "manquant_poulailler_citerne_de_bois_baquet_a_lessive": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "poulailler, citerne de bois, baquet à lessive",
+   "zones": [
+    17
+   ]
+  },
+  "manquant_prele": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "prêle",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_pruche_cime_penchee_rameaux_plats": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "pruche (cime penchée, rameaux plats)",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_prunier_en_fleurs": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "prunier en fleurs",
+   "zones": [
+    9
+   ]
+  },
+  "manquant_raquettes_a_aiguillons_et_fruits": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "raquettes à aiguillons et fruits",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_rhododendron_en_fleurs": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "rhododendron en fleurs",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_ricin": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "ricin",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_roncier": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "roncier",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_roncier_sans_feuilles": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "roncier sans feuilles",
+   "zones": [
+    2
+   ]
+  },
+  "manquant_ruines_detaillees_colonnes_marches_voute": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "ruines détaillées (colonnes, marches, voûte)",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_sagittaire": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "sagittaire",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_saule_de_riviere_detaille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "saule de rivière détaillé",
+   "zones": [
+    5
+   ]
+  },
+  "manquant_saule_noir": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "saule noir",
+   "zones": [
+    10,
+    11,
+    16
+   ]
+  },
+  "manquant_saule_pleureur_a_rameaux_tombants": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "saule pleureur à rameaux tombants",
+   "zones": [
+    7
+   ]
+  },
+  "manquant_saule_rampant_rameaux_au_sol": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "saule rampant (rameaux au sol)",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_sequoia_de_pres_ecorce_fibreuse_contreforts_nuds": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "séquoia de près (écorce fibreuse, contreforts, nœuds)",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_souche_geante_creuse": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "souche géante creuse",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_spartine": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "spartine",
+   "zones": [
+    11
+   ]
+  },
+  "manquant_stalactites_et_drapes_de_glace": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "stalactites et drapés de glace",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_tas_de_charbon_et_ferraille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "tas de charbon et ferraille",
+   "zones": [
+    16
+   ]
+  },
+  "manquant_touffe_de_longues_aiguilles": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "touffe de longues aiguilles",
+   "zones": [
+    8
+   ]
+  },
+  "manquant_touffe_de_lupin_alpin_detaillee": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "touffe de lupin alpin détaillée",
+   "zones": [
+    1
+   ]
+  },
+  "manquant_trace_et_nid": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "trace et nid",
+   "zones": [
+    15
+   ]
+  },
+  "manquant_trille": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "trille",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_tronc_couche_de_sequoia_fougeres_dessus": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "tronc couché de séquoia, fougères dessus",
+   "zones": [
+    3
+   ]
+  },
+  "manquant_tupelo_pied_renfle_houppier_rond": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "tupélo (pied renflé, houppier rond)",
+   "zones": [
+    10
+   ]
+  },
+  "manquant_virevoltant_pousse_et_roule": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "virevoltant (pousse et roule)",
+   "zones": [
+    6
+   ]
+  },
+  "manquant_yucca_detaille_a_hampe": {
+   "categorie": "a_classer",
+   "dim": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 0,
+   "sources": [
+    "modeles_manquants"
+   ],
+   "libelle": "yucca détaillé à hampe",
+   "zones": [
+    6
+   ]
+  },
+  "marguerite": {
+   "categorie": "vegetation",
+   "dim": [
+    0.8,
+    0.8,
+    0.5
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 574,
+   "priorite": 30,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "nenuphar": {
+   "categorie": "vegetation",
+   "dim": [
+    1.6,
+    1.6,
+    0.1
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "plat",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1452,
+   "priorite": 18,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "outil": {
+   "categorie": "decor",
+   "dim": [
+    1.4,
+    0.2,
+    0.2
+   ],
+   "matiere": "bois",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 30,
+   "priorite": 57,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "palmette": {
+   "categorie": "vegetation",
+   "dim": [
+    2.5,
+    2.5,
+    1.8
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1980,
+   "priorite": 15,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "panneau": {
+   "categorie": "decor",
+   "dim": [
+    0.8,
+    0.1,
+    2.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 10,
+   "priorite": 67,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "passerelle": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    1.4,
+    0.2
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "tablier",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "petit_meuble": {
+   "categorie": "objet",
+   "dim": [
+    0.9,
+    0.5,
+    0.9
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "table",
+   "cassable": true,
+   "classe_destruction": "petit_meuble",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 143,
+   "priorite": 40,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "phare": {
+   "categorie": "bati",
+   "dim": [
+    7.0,
+    7.0,
+    22.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "pilotis": {
+   "categorie": "bati",
+   "dim": [
+    12.0,
+    9.0,
+    6.5
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "pilotis",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 59,
+   "priorite": 49,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "pin_haut": {
+   "categorie": "vegetation",
+   "dim": [
+    7.0,
+    7.0,
+    22.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 10206,
+   "priorite": 3,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "pin_parasol": {
+   "categorie": "vegetation",
+   "dim": [
+    10.0,
+    10.0,
+    13.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 654,
+   "priorite": 27,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "pin_vent": {
+   "categorie": "vegetation",
+   "dim": [
+    7.0,
+    7.0,
+    8.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "cone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1299,
+   "priorite": 21,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "pont_rail": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    4.0,
+    0.5
+   ],
+   "matiere": "metal",
+   "collision": true,
+   "forme": "tablier",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "pont_route": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    7.0,
+    0.5
+   ],
+   "matiere": "pierre",
+   "collision": true,
+   "forme": "tablier",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "pont_sentier": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    2.5,
+    0.3
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "tablier",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "ponton": {
+   "categorie": "ouvrage",
+   "dim": [
+    6.0,
+    3.0,
+    0.8
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "pot": {
+   "categorie": "objet",
+   "dim": [
+    0.4,
+    0.4,
+    0.45
+   ],
+   "matiere": "ceramique",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "pot",
+   "solidite": 15,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 37,
+   "priorite": 55,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "public_abri_de_tonte": {
+   "categorie": "public",
+   "dim": [
+    22.0,
+    11.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 97,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_armurier": {
+   "categorie": "public",
+   "dim": [
+    9.0,
+    8.0,
+    6.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 79,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_assurance": {
+   "categorie": "public",
+   "dim": [
+    8.0,
+    7.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 98,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_atelier": {
+   "categorie": "public",
+   "dim": [
+    12.0,
+    8.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 99,
+   "sources": [
+    "villages"
+   ],
+   "repli": "grange"
+  },
+  "public_banque": {
+   "categorie": "public",
+   "dim": [
+    12.0,
+    10.0,
+    9.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 100,
+   "sources": [
+    "villages"
+   ],
+   "repli": "brique"
+  },
+  "public_bocard": {
+   "categorie": "public",
+   "dim": [
+    20.0,
+    15.0,
+    11.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 101,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_bureau_de_poste": {
+   "categorie": "public",
+   "dim": [
+    9.0,
+    7.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 84,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_buvette": {
+   "categorie": "public",
+   "dim": [
+    9.0,
+    7.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 89,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_cantine": {
+   "categorie": "public",
+   "dim": [
+    18.0,
+    9.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 90,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_chapelle": {
+   "categorie": "public",
+   "dim": [
+    15.0,
+    8.0,
+    11.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "eglise",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 11,
+   "priorite": 66,
+   "sources": [
+    "villages"
+   ],
+   "repli": "eglise_bois"
+  },
+  "public_chateau_d_eau": {
+   "categorie": "public",
+   "dim": [
+    9.0,
+    9.0,
+    20.0
+   ],
+   "matiere": "metal",
+   "collision": true,
+   "forme": "chateau_eau",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 85,
+   "sources": [
+    "villages"
+   ],
+   "repli": "chateau_eau"
+  },
+  "public_chaudieres": {
+   "categorie": "public",
+   "dim": [
+    4.0,
+    4.0,
+    10.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 102,
+   "sources": [
+    "villages"
+   ],
+   "repli": "cheminee"
+  },
+  "public_chevalement": {
+   "categorie": "public",
+   "dim": [
+    10.0,
+    10.0,
+    26.0
+   ],
+   "matiere": "metal",
+   "collision": true,
+   "forme": "pylone",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 91,
+   "sources": [
+    "villages"
+   ],
+   "repli": "grue"
+  },
+  "public_comptoir": {
+   "categorie": "public",
+   "dim": [
+    12.0,
+    9.0,
+    6.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 92,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_debarcadere": {
+   "categorie": "public",
+   "dim": [
+    12.0,
+    7.0,
+    4.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 86,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_ecole": {
+   "categorie": "public",
+   "dim": [
+    21.0,
+    11.0,
+    9.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 8,
+   "priorite": 71,
+   "sources": [
+    "villages"
+   ],
+   "repli": "ecole"
+  },
+  "public_eglise": {
+   "categorie": "public",
+   "dim": [
+    24.0,
+    12.0,
+    17.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "eglise",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 7,
+   "priorite": 73,
+   "sources": [
+    "villages"
+   ],
+   "repli": "eglise_bois"
+  },
+  "public_forge": {
+   "categorie": "public",
+   "dim": [
+    11.0,
+    8.0,
+    5.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 13,
+   "priorite": 63,
+   "sources": [
+    "villages"
+   ],
+   "repli": "grange"
+  },
+  "public_four": {
+   "categorie": "public",
+   "dim": [
+    5.0,
+    5.0,
+    3.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 93,
+   "sources": [
+    "villages"
+   ],
+   "repli": "cabane"
+  },
+  "public_fumoir": {
+   "categorie": "public",
+   "dim": [
+    7.0,
+    6.0,
+    4.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 103,
+   "sources": [
+    "villages"
+   ],
+   "repli": "cabane"
+  },
+  "public_gare": {
+   "categorie": "public",
+   "dim": [
+    28.0,
+    9.0,
+    7.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 104,
+   "sources": [
+    "villages"
+   ],
+   "repli": "entrepot"
+  },
+  "public_glaciere": {
+   "categorie": "public",
+   "dim": [
+    19.0,
+    12.0,
+    9.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 105,
+   "sources": [
+    "villages"
+   ],
+   "repli": "entrepot"
+  },
+  "public_halle": {
+   "categorie": "public",
+   "dim": [
+    26.0,
+    14.0,
+    6.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 6,
+   "priorite": 75,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_halte_du_train": {
+   "categorie": "public",
+   "dim": [
+    12.0,
+    6.0,
+    5.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 106,
+   "sources": [
+    "villages"
+   ],
+   "repli": "entrepot"
+  },
+  "public_magasin": {
+   "categorie": "public",
+   "dim": [
+    14.0,
+    10.0,
+    7.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 107,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_magasin_de": {
+   "categorie": "public",
+   "dim": [
+    17.0,
+    12.0,
+    8.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 80,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_magasin_general": {
+   "categorie": "public",
+   "dim": [
+    17.0,
+    12.0,
+    8.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 9,
+   "priorite": 68,
+   "sources": [
+    "villages"
+   ],
+   "repli": "commerce"
+  },
+  "public_moulin": {
+   "categorie": "public",
+   "dim": [
+    13.0,
+    10.0,
+    12.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 94,
+   "sources": [
+    "villages"
+   ],
+   "repli": "grange"
+  },
+  "public_relais": {
+   "categorie": "public",
+   "dim": [
+    19.0,
+    11.0,
+    7.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 3,
+   "priorite": 87,
+   "sources": [
+    "villages"
+   ],
+   "repli": "grange"
+  },
+  "public_salle": {
+   "categorie": "public",
+   "dim": [
+    19.0,
+    11.0,
+    6.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4,
+   "priorite": 81,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_scierie": {
+   "categorie": "public",
+   "dim": [
+    46.0,
+    17.0,
+    9.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 108,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_sechoirs_a": {
+   "categorie": "public",
+   "dim": [
+    16.0,
+    7.0,
+    4.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 2,
+   "priorite": 95,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "public_table_d_ecaillage": {
+   "categorie": "public",
+   "dim": [
+    20.0,
+    7.0,
+    4.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1,
+   "priorite": 109,
+   "sources": [
+    "villages"
+   ],
+   "repli": "hangar"
+  },
+  "puits": {
+   "categorie": "decor",
+   "dim": [
+    1.6,
+    1.6,
+    2.2
+   ],
+   "matiere": "pierre",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 54,
+   "priorite": 50,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "quai": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    6.0,
+    1.0
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "rocher": {
+   "categorie": "vegetation",
+   "dim": [
+    3.0,
+    2.5,
+    1.8
+   ],
+   "matiere": "pierre",
+   "collision": true,
+   "forme": "rocher",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 5400,
+   "priorite": 7,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "rose": {
+   "categorie": "vegetation",
+   "dim": [
+    1.2,
+    1.2,
+    1.0
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 367,
+   "priorite": 33,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "roseau": {
+   "categorie": "vegetation",
+   "dim": [
+    1.5,
+    1.5,
+    2.2
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 20171,
+   "priorite": 1,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "rudbeckie": {
+   "categorie": "vegetation",
+   "dim": [
+    0.8,
+    0.8,
+    0.6
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 711,
+   "priorite": 25,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "ruine": {
+   "categorie": "bati",
+   "dim": [
+    9.0,
+    7.0,
+    2.6
+   ],
+   "matiere": "pierre",
+   "collision": true,
+   "forme": "ruine",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "sac": {
+   "categorie": "decor",
+   "dim": [
+    0.7,
+    0.45,
+    0.35
+   ],
+   "matiere": "tissu",
+   "collision": false,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 30,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 62,
+   "priorite": 47,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "sarracenie": {
+   "categorie": "vegetation",
+   "dim": [
+    0.6,
+    0.6,
+    0.7
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 4204,
+   "priorite": 8,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "sauge": {
+   "categorie": "vegetation",
+   "dim": [
+    1.2,
+    1.2,
+    0.8
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 9430,
+   "priorite": 4,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "saule": {
+   "categorie": "vegetation",
+   "dim": [
+    9.0,
+    9.0,
+    10.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1700,
+   "priorite": 17,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "sequoia": {
+   "categorie": "vegetation",
+   "dim": [
+    12.0,
+    12.0,
+    55.0
+   ],
+   "matiere": "vegetal",
+   "collision": true,
+   "forme": "arbre",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1270,
+   "priorite": 22,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "shotgun": {
+   "categorie": "bati",
+   "dim": [
+    17.0,
+    7.0,
+    5.8
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 1395,
+   "priorite": 19,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "tente": {
+   "categorie": "bati",
+   "dim": [
+    6.0,
+    5.0,
+    3.0
+   ],
+   "matiere": "tissu",
+   "collision": true,
+   "forme": "tente",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 30,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 7,
+   "priorite": 74,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "tombe": {
+   "categorie": "decor",
+   "dim": [
+    0.8,
+    0.2,
+    1.0
+   ],
+   "matiere": "pierre",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1500,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 41,
+   "priorite": 53,
+   "sources": [
+    "points_interet"
+   ]
+  },
+  "tonneau": {
+   "categorie": "objet",
+   "dim": [
+    0.65,
+    0.65,
+    0.95
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "tonneau",
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 106,
+   "priorite": 42,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "tramway": {
+   "categorie": "vehicule",
+   "dim": [
+    12.0,
+    2.6,
+    3.4
+   ],
+   "matiere": "tole",
+   "collision": true,
+   "forme": "vehicule",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 80,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 5,
+   "priorite": 76,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "vitres",
+    "phares",
+    "portiere_av",
+    "portiere_ar",
+    "carrosserie",
+    "moteur",
+    "perche"
+   ]
+  },
+  "usine": {
+   "categorie": "bati",
+   "dim": [
+    40.0,
+    20.0,
+    12.0
+   ],
+   "matiere": "brique",
+   "collision": true,
+   "forme": "maison",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 9,
+   "priorite": 69,
+   "sources": [
+    "carte_monde"
+   ]
+  },
+  "vaisselle": {
+   "categorie": "objet",
+   "dim": [
+    0.3,
+    0.3,
+    0.08
+   ],
+   "matiere": "ceramique",
+   "collision": false,
+   "forme": "cylindre",
+   "cassable": true,
+   "classe_destruction": "vaisselle",
+   "solidite": 15,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 24,
+   "priorite": 58,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ]
+  },
+  "vitre": {
+   "categorie": "objet",
+   "dim": [
+    1.0,
+    0.02,
+    1.4
+   ],
+   "matiere": "verre",
+   "collision": true,
+   "forme": "plaque",
+   "cassable": true,
+   "classe_destruction": "vitre",
+   "solidite": 5,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "destruction"
+   ]
+  },
+  "voie_ferree": {
+   "categorie": "ouvrage",
+   "dim": [
+    8.0,
+    2.4,
+    0.25
+   ],
+   "matiere": "metal",
+   "collision": false,
+   "forme": "voie",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 250,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 0,
+   "priorite": 0,
+   "sources": [
+    "socle"
+   ]
+  },
+  "voiture": {
+   "categorie": "vehicule",
+   "dim": [
+    3.9,
+    1.7,
+    1.8
+   ],
+   "matiere": "tole",
+   "collision": true,
+   "forme": "vehicule",
+   "cassable": true,
+   "classe_destruction": "vehicule",
+   "solidite": 80,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 24,
+   "priorite": 59,
+   "sources": [
+    "destruction",
+    "points_interet"
+   ],
+   "parties": [
+    "vitres",
+    "phares",
+    "portiere_g",
+    "portiere_d",
+    "carrosserie",
+    "moteur",
+    "pneu_avg",
+    "pneu_avd",
+    "pneu_arg",
+    "pneu_ard",
+    "roue_avg",
+    "roue_avd",
+    "roue_arg",
+    "roue_ard"
+   ]
+  },
+  "wagon": {
+   "categorie": "ouvrage",
+   "dim": [
+    12.0,
+    3.0,
+    3.6
+   ],
+   "matiere": "bois",
+   "collision": true,
+   "forme": "boite",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 60,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 150,
+   "priorite": 38,
+   "sources": [
+    "socle"
+   ]
+  },
+  "yucca": {
+   "categorie": "vegetation",
+   "dim": [
+    1.5,
+    1.5,
+    2.5
+   ],
+   "matiere": "vegetal",
+   "collision": false,
+   "forme": "touffe",
+   "cassable": false,
+   "classe_destruction": null,
+   "solidite": 1000,
+   "etat": "provisoire",
+   "fichier": null,
+   "pivot": "centre_au_sol",
+   "emplois": 598,
+   "priorite": 29,
+   "sources": [
+    "carte_monde"
+   ]
+  }
+ }
+}
