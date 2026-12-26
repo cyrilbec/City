@@ -484,7 +484,7 @@ if PRES:
     # couvert au sol selon le milieu, seulement dans le champ
     MIL = Z["milieu"]
     NOMS_MIL = ["campagne", "alpin", "fjords", "geants", "monts", "gorges", "rouges", "lac", "pins", "prairies", "bayou",
-                "delta", "plage", "champs", "ville", "sec", "mouille"]
+                "delta", "plage", "champs", "ville", "sec", "mouille", "industrie", "faubourgs"]
     COUVERT = {  # espèce, probabilité, échelle
         "campagne": [("herbe", .6, 1.0)], "alpin": [("herbe_seche", .3, .8), ("caillou", .1, 1.0), ("lupin_alpin", .05, .35)],
         "fjords": [("mousse", .4, 1.2), ("fougere", .2, .34), ("caillou", .08, 1.0)],
@@ -497,6 +497,7 @@ if PRES:
         "bayou": [("herbe", .3, 1.2), ("iris", .14, 1.2), ("mousse", .2, 1.2), ("palmette", .012, .55)],
         "delta": [("oyat", .4, 1.3), ("herbe", .2, 1.0)], "plage": [("oyat", .06, .9), ("caillou", .006, .5)],
         "champs": [("canne", .8, 1.0)], "ville": [],
+        "industrie": [("herbe_seche", .1, .7), ("caillou", .08, .8)], "faubourgs": [("herbe", .22, .7)],
         "sec": [("herbe_seche", .5, 1.1), ("sauge", .06, .6), ("caillou", .03, 1.0)],
         "mouille": [("mousse", .3, 1.2), ("fougere", .3, .34), ("herbe", .2, 1.0)]}
     rmax = min(max(V["dist"] * 1.5, 260), 750)
@@ -773,12 +774,21 @@ def ruban(nom, pts, largeur, m, leve=0.0, decalage=0.0, z_brut=False):
     return o
 
 
+# wagons de la gare de triage et fumées (zone industrielle)
+loco_g, wagon_g = loco, wagon
+for k, (x, y, a, tete) in enumerate(J.get("wagons", [])):
+    poser(loco_g if tete else wagon_g, x, y, z=sol(x, y) + 0.6, lacet=a, ech=0.5 if PRES else 0.8, nom="wagon_gare_%d" % k)
+panache = F.fumee(modeles)
+panache.hide_render = panache.hide_viewport = True
+for k, (x, y, ht) in enumerate(J.get("cheminees", [])):
+    o_ = poser(panache, x, y, z=sol(x, y) + ht * eb_v / VZ, ech=1.0 if PRES else 1.5, nom="fumee_%d" % k)
+    o_.hide_render = o_.hide_viewport = False
 acier = F.mat("rail_acier", (70, 62, 60), rug=0.4, metal=0.6)
 traverse = F.mat("traverse", (84, 60, 44))
 ballast = F.mat("ballast", (150, 138, 122))
 pont_bois = F.mat("pont", (184, 160, 126))
 pont_fer = F.mat("pont_fer", (126, 60, 46), rug=0.5, metal=0.3)
-for i, c in enumerate(J["rail"]):
+for i, c in enumerate(J["rail"] + J.get("gare", [])):
     ruban("ballast%d" % i, c, 11, ballast, 0.8)
     for d_ in (-2.6, 2.6):
         ruban("rail%d_%d" % (i, int(d_)), c, 1.3, acier, 1.6, d_)
@@ -1269,6 +1279,7 @@ sortie = {"taille": [W_, H_], "camera": list(oc.location), "vz": VZ,
           "routes": [[proj(*p) for p in c] for c in J["routes"]],
           "rail": [[proj(*p) for p in c] for c in J["rail"]],
           "sentiers": [[proj(*p) for p in c] for c in J["sentiers"]],
+          "reseau": [dict(rang=c["rang"], pts=[proj(*p) for p in c["pts"]]) for c in J.get("reseau", [])],
           "embruns": [proj(x, y, z / VZ) + [r, z] for x, y, z, r in embruns],
           "focale_px": 0 if VUE == "carte" else cam.lens / cam.sensor_width * W_,
           "rot": [list(r_) for r_ in oc.matrix_world.to_3x3()],

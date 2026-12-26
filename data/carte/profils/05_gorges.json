@@ -17,17 +17,605 @@
  ],
  "moment": "midi : le soleil touche l'eau émeraude",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "grès ocre et beige en bancs",
+     "part_pct": 40,
+     "couleur": "#B48A5A",
+     "texture": "montagne:rock_face_03 (teinte ocre)",
+     "ou": "parois et vires, mêmes bancs que les terres rouges"
+    },
+    {
+     "matiere": "sable et graviers",
+     "part_pct": 20,
+     "couleur": "#C8A878",
+     "texture": "montagne:dry_river_pebbles",
+     "ou": "fond du canyon"
+    },
+    {
+     "matiere": "terre sèche caillouteuse",
+     "part_pct": 25,
+     "couleur": "#A07850",
+     "texture": "montagne:rocky_trail_02",
+     "ou": "plateau"
+    },
+    {
+     "matiere": "travertin des sources",
+     "part_pct": 5,
+     "couleur": "#D8CCA8",
+     "texture": "M:travertin (vasques, concrétions)",
+     "ou": "sources chaudes"
+    },
+    {
+     "matiere": "mousse et limon humides",
+     "part_pct": 10,
+     "couleur": "#5A7240",
+     "texture": "montagne:mossy_rock",
+     "ou": "au bord de l'eau et sous les suintements"
+    }
+   ],
+   "relief": "marches rocheuses de 0,3 à 2 m, vires, blocs tombés",
+   "mouillure": "sec en haut ; suintements noirs sur les parois, sol trempé derrière la cascade",
+   "transitions": "plateau : herbe jaune et genévriers vers les terres rouges ; vers le lac : saules et herbe verte sur 500 m"
+  },
+  "arbres": [
+   {
+    "espece": "genévrier des plateaux",
+    "nom_latin": "Juniperus osteosperma",
+    "hauteur_m": [
+     2,
+     6
+    ],
+    "tronc_cm": [
+     20,
+     60
+    ],
+    "par_ha": [
+     80,
+     300
+    ],
+    "couleurs": [
+     "#4E6240",
+     "#8A7A64"
+    ],
+    "modele": "carte:genevrier ; M:genévrier à tronc torse et écorce filandreuse",
+    "ou": "plateau et vires"
+   },
+   {
+    "espece": "pin pignon",
+    "nom_latin": "Pinus edulis",
+    "hauteur_m": [
+     3,
+     9
+    ],
+    "tronc_cm": [
+     20,
+     50
+    ],
+    "par_ha": [
+     30,
+     120
+    ],
+    "couleurs": [
+     "#46603C"
+    ],
+    "modele": "montagne:mt_pin (réduit, plus dense)",
+    "ou": "plateau"
+   },
+   {
+    "espece": "peuplier de Fremont",
+    "nom_latin": "Populus fremontii",
+    "hauteur_m": [
+     10,
+     22
+    ],
+    "tronc_cm": [
+     40,
+     120
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleurs": [
+     "#7E9A40",
+     "#B8B096"
+    ],
+    "modele": "M:peuplier (feuillage clair et mobile)",
+    "ou": "fond du canyon"
+   },
+   {
+    "espece": "saule",
+    "nom_latin": "Salix exigua, S. gooddingii",
+    "hauteur_m": [
+     2,
+     9
+    ],
+    "par_ha": [
+     100,
+     600
+    ],
+    "couleurs": [
+     "#8EA860"
+    ],
+    "modele": "carte:saule ; M:saule de rivière détaillé",
+    "ou": "rives, en fourrés"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "sauge et rabbitbrush",
+    "nom_latin": "Artemisia tridentata, Ericameria",
+    "hauteur_m": [
+     0.4,
+     1.5
+    ],
+    "par_ha": [
+     800,
+     2500
+    ],
+    "couleurs": [
+     "#8E9C7E",
+     "#C8A828"
+    ],
+    "modele": "carte:sauge ; M:armoise détaillée",
+    "ou": "plateau et talus"
+   },
+   {
+    "espece": "chêne arbustif",
+    "nom_latin": "Quercus gambelii",
+    "hauteur_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     100,
+     500
+    ],
+    "couleurs": [
+     "#5A7034"
+    ],
+    "modele": "bayou:shrub_02 ; M:chêne nain",
+    "ou": "ravins frais"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "capillaire des suintements",
+    "nom_latin": "Adiantum capillus-veneris",
+    "hauteur_m": [
+     0.1,
+     0.4
+    ],
+    "touffes_m2": 6,
+    "couvert_pct": 60,
+    "couleurs": [
+     "#6A9A48"
+    ],
+    "modele": "M:capillaire (jardins suspendus)",
+    "ou": "parois humides, derrière la cascade"
+   },
+   {
+    "espece": "herbe sèche",
+    "nom_latin": "Bouteloua, Achnatherum",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 4,
+    "couvert_pct": 20,
+    "couleurs": [
+     "#C0A060"
+    ],
+    "modele": "montagne:mt_herbe_seche",
+    "ou": "plateau"
+   },
+   {
+    "espece": "prêle et jonc",
+    "nom_latin": "Equisetum, Juncus",
+    "hauteur_m": [
+     0.3,
+     1
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#5E8A4A"
+    ],
+    "modele": "montagne:mt_jonc ; M:prêle",
+    "ou": "sources"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bois flotté coincé",
+    "taille_m": [
+     0.5,
+     5
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleur": "#A89878",
+    "modele": "montagne:mt_tronc, mt_branches (teinte pâle)",
+    "ou": "au-dessus de l'eau, amas sur les blocs"
+   },
+   {
+    "objet": "genévriers morts tordus",
+    "taille_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleur": "#9A8A74",
+    "modele": "M:genévrier mort",
+    "ou": "plateau"
+   },
+   {
+    "objet": "feuilles de peuplier et brindilles",
+    "taille_m": [
+     0.03,
+     0.1
+    ],
+    "par_ha": [
+     2000,
+     8000
+    ],
+    "couleur": "#B89A48",
+    "modele": "montagne:mt_feuilles_mortes",
+    "ou": "sous les peupliers"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs éboulés anguleux",
+    "taille_m": [
+     1,
+     8
+    ],
+    "par_ha": [
+     20,
+     100
+    ],
+    "couleur": "#A88058",
+    "modele": "montagne:mt_bloc, mt_parm_d (teinte ocre)",
+    "ou": "pied des parois"
+   },
+   {
+    "objet": "galets polis",
+    "taille_m": [
+     0.1,
+     0.6
+    ],
+    "par_ha": [
+     2000,
+     8000
+    ],
+    "couleur": "#B8A488",
+    "modele": "montagne:mt_galet",
+    "ou": "lit et grèves"
+   },
+   {
+    "objet": "parois stratifiées de 30 à 190 m",
+    "taille_m": [
+     30,
+     190
+    ],
+    "par_ha": [
+     1,
+     2
+    ],
+    "couleur": "#B07A50",
+    "modele": "montagne:mt_paroi_* (teinte) ; falaises procédurales à strates",
+    "ou": "les deux rives"
+   },
+   {
+    "objet": "cheminées de fée",
+    "taille_m": [
+     3,
+     15
+    ],
+    "par_ha": [
+     0.5,
+     3
+    ],
+    "couleur": "#BE8A5E",
+    "modele": "M:cheminée de grès",
+    "ou": "rebords du plateau"
+   }
+  ],
+  "eau": [
+   {
+    "type": "rivière de gorge",
+    "couleur": "émeraude #14A086",
+    "voit_jusqu_a_m": 3,
+    "profondeur_m": [
+     0.5,
+     6
+    ],
+    "mouvement": "vasques calmes et rapides à 2-4 m/s",
+    "rives": "plages de sable, saules, blocs"
+   },
+   {
+    "type": "sources chaudes (38 à 42 °C)",
+    "couleur": "turquoise laiteux #6AC8BC",
+    "voit_jusqu_a_m": 1,
+    "profondeur_m": [
+     0.3,
+     1.2
+    ],
+    "mouvement": "bulles, débordements en nappe",
+    "rives": "travertin blanc et ocre, vapeur"
+   },
+   {
+    "type": "cascade que l'on traverse par derrière",
+    "couleur": "blanc",
+    "voit_jusqu_a_m": 0.5,
+    "profondeur_m": [
+     1,
+     4
+    ],
+    "mouvement": "rideau de 20 à 40 m, embruns",
+    "rives": "vire glissante, capillaires"
+   }
+  ],
+  "vent": {
+   "direction": "dans l'axe du canyon",
+   "moyenne_ms": [
+    1,
+    4
+   ],
+   "rafales_ms": [
+    8,
+    15
+   ],
+   "selon_l_heure": "montant le jour, descendant la nuit ; fort sur le plateau",
+   "effets": "poussière sur le plateau, embruns déviés, vapeur des sources couchée"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     12,
+     16
+    ],
+    "apres_midi": [
+     28,
+     34
+    ]
+   },
+   "temps_pct": {
+    "degage": 65,
+    "nuageux": 20,
+    "couvert": 5,
+    "orage": 10
+   },
+   "brume": "vapeur des sources à l'aube ; air clair sinon (visibilité de plus de 5 km)",
+   "pluie_neige": "orages brefs de fin d'après-midi en juillet-août",
+   "particules": "poussière du plateau, vapeur, moucherons sur l'eau",
+   "lumiere": "midi : soleil jusqu'à l'eau émeraude ; reflets orange d'une paroi sur l'autre"
+  },
+  "sons": [
+   {
+    "son": "rivière dans le canyon, avec écho",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 150,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_torrent ; M:réverbération de canyon"
+   },
+   {
+    "son": "cascade",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 250,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_chute"
+   },
+   {
+    "son": "sources chaudes : bulles et ruissellement",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 30,
+    "cadence": "boucle",
+    "fichier": "M:sources chaudes"
+   },
+   {
+    "son": "troglodyte des canyons (cascade de notes)",
+    "genre": "ponctuel",
+    "heures": "5-11",
+    "portee_m": 200,
+    "cadence": "toutes les 20 à 90 s",
+    "fichier": "M:troglodyte des canyons"
+   },
+   {
+    "son": "cri de faucon renvoyé par les parois",
+    "genre": "ponctuel",
+    "heures": "8-18",
+    "portee_m": 300,
+    "cadence": "toutes les 2 à 5 min",
+    "fichier": "M:faucon"
+   },
+   {
+    "son": "cigales du plateau",
+    "genre": "fond",
+    "heures": "11-18",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_jour ; bayou:bayou_cigale_0"
+   },
+   {
+    "son": "chauves-souris et grenouilles de canyon",
+    "genre": "ponctuel",
+    "heures": "20-5",
+    "portee_m": 60,
+    "cadence": "fréquent",
+    "fichier": "M:rainette des canyons"
+   },
+   {
+    "son": "vent dans la gorge",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:vent"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "loutre de rivière",
+    "nom_latin": "Lontra canadensis",
+    "effectif": "2 à 4",
+    "groupe": "famille",
+    "heures": "aube et soir",
+    "habitat": "vasques",
+    "comportement": "glissades, plongeons, poisson mangé sur un rocher",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "têtes dressées, puis plongent"
+    },
+    "modele": "M:loutre"
+   },
+   {
+    "espece": "faucon pèlerin",
+    "nom_latin": "Falco peregrinus",
+    "effectif": "1 couple par 3 km de gorge",
+    "groupe": "couple",
+    "heures": "7-18",
+    "habitat": "corniches",
+    "comportement": "piqués, cris près de l'aire",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "crie si on approche à 30 m de l'aire"
+    },
+    "modele": "bayou:buse ; M:faucon de près"
+   },
+   {
+    "espece": "chauve-souris",
+    "nom_latin": "Antrozous pallidus, Myotis",
+    "effectif": "nuées de 50 à 300",
+    "groupe": "colonie",
+    "heures": "crépuscule et nuit",
+    "habitat": "grotte derrière la cascade",
+    "comportement": "sortent en ruban, chassent au ras de l'eau",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "évitent"
+    },
+    "modele": "bayou:chauve_souris"
+   },
+   {
+    "espece": "mouflon du désert",
+    "nom_latin": "Ovis canadensis nelsoni",
+    "effectif": "1 harde de 4 à 8",
+    "groupe": "harde",
+    "heures": "6-10 et 16-19",
+    "habitat": "vires",
+    "comportement": "descendent boire",
+    "reaction_joueur": {
+     "distance_m": 45,
+     "action": "remontent la paroi"
+    },
+    "modele": "M:mouflon animé"
+   },
+   {
+    "espece": "lézard à collier et lézard des palissades",
+    "nom_latin": "Crotaphytus, Sceloporus",
+    "effectif": "20 à 60 par ha au soleil",
+    "groupe": "seuls",
+    "heures": "9-18",
+    "habitat": "blocs chauds",
+    "comportement": "pompes sur les rochers",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "filent dans une fente"
+    },
+    "modele": "bayou:salamandre (forme) ; M:lézard"
+   },
+   {
+    "espece": "truite",
+    "nom_latin": "Oncorhynchus clarkii",
+    "effectif": "bancs visibles en eau claire",
+    "groupe": "bancs",
+    "heures": "6-20",
+    "habitat": "vasques",
+    "comportement": "face au courant, gobages",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "s'écartent"
+    },
+    "modele": "bayou:poisson"
+   },
+   {
+    "espece": "grand héron",
+    "nom_latin": "Ardea herodias",
+    "effectif": "1 à 2",
+    "groupe": "seul",
+    "heures": "6-19",
+    "habitat": "grèves",
+    "comportement": "pêche",
+    "reaction_joueur": {
+     "distance_m": 18,
+     "action": "remonte la gorge en vol"
+    },
+    "modele": "bayou:heron_guet"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "aucun : les gorges ne passent pas en charrette hors de la route",
+    "couleur": "-",
+    "largeur_m": 0,
+    "bords": "-"
+   },
+   "sentier": {
+    "matiere": "vire taillée dans le calcaire, sable au fond",
+    "couleur": "#B68E64",
+    "largeur_m": 0.8,
+    "bords": "buis, genévriers, parfois le vide"
+   },
+   "sente": {
+    "matiere": "lit de galets sec",
+    "couleur": "#C0A074",
+    "largeur_m": 0.4,
+    "bords": "galets roulés"
+   },
+   "ouvrages": [
+    "échelles et mains courantes de fer scellées",
+    "gués quand l'eau est basse",
+    "passerelle suspendue de planches (M: passerelle suspendue)"
+   ],
+   "reperes": [
+    "traces de peinture ocre sur la roche",
+    "cairns à chaque sortie de ravine"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 3,
+   "largeur_m": 600,
+   "ce_qui_change": "lisière et garrigue sèche avant la forêt"
+  },
+  {
+   "vers_zone": 4,
+   "largeur_m": 500,
+   "ce_qui_change": "érables puis genévriers ; moins de brume"
+  },
+  {
+   "vers_zone": 6,
+   "largeur_m": 700,
+   "ce_qui_change": "plateau à genévriers, mêmes bancs de roche ; chaleur et poussière"
+  },
+  {
+   "vers_zone": 7,
+   "largeur_m": 500,
+   "ce_qui_change": "saules au bord de l'eau ; l'air redevient doux"
+  }
+ ]
 }

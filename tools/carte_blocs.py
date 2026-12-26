@@ -10,6 +10,7 @@ et n'est jamais remplacé (les fichiers manquants sont créés).
 import argparse
 import ast
 import json
+import math
 import sys
 import unicodedata
 from pathlib import Path
@@ -30,9 +31,11 @@ SAISONS = {1: "hiver", 2: "fin d'automne", 3: "été", 4: "automne", 5: "été",
            9: "printemps", 10: "été", 11: "été", 12: "été", 13: "printemps", 14: "été", 15: "été"}
 # milieu dominant de monde.npz -> zone ; None : campagne de liaison, sans zone propre
 MILIEUX = ["campagne", "alpin", "fjords", "geants", "monts", "gorges", "rouges", "lac", "pins", "prairies",
-           "bayou", "delta", "plage", "champs", "ville", "sec", "mouille"]
+           "bayou", "delta", "plage", "champs", "ville", "sec", "mouille",
+           "industrie", "faubourgs"]
 ZONE_DE = {"alpin": 1, "fjords": 2, "geants": 3, "monts": 4, "gorges": 5, "rouges": 6, "lac": 7, "pins": 8,
-           "prairies": 9, "bayou": 10, "delta": 11, "plage": 15, "champs": 12, "ville": 14, "sec": 6, "mouille": 6}
+           "prairies": 9, "bayou": 10, "delta": 11, "plage": 15, "champs": 12, "ville": 14, "sec": 6, "mouille": 6,
+           "industrie": 16, "faubourgs": 17}
 EAUX = {1: "mer", 2: "fleuve", 3: "lac", 4: "rivière", 5: "bayou", 6: "gelé"}
 ETATS = ["ébauche", "précisé", "validé", "construit"]
 NIVEAUX = ["haut_lieu", "lieu", "decouverte"]
@@ -43,7 +46,8 @@ FONDU_MIN = 30                    # un accent ne commence jamais net
 IMAGES_MIN = 55                   # images par seconde
 # ce qu'un profil de zone doit préciser avant que l'un de ses blocs soit validé (« aucun » si sans objet)
 COUCHES = ["sol", "arbres", "arbustes", "herbes", "litiere_bois_mort", "rochers", "eau", "vent", "meteo", "sons",
-           "comportements_faune"]
+           "comportements_faune", "chemins"]
+PART_CHEMINS = 0.80                              # part praticable d'une zone à portée d'un chemin (250 m, 500 m sauvage)
 
 
 def nom_col(c):
@@ -172,6 +176,7 @@ def mesurer(monde, grille, pois):
     types = {v: k for k, v in monde["bati_types"].items()}
     lignes = [("route", "route", p) for p in monde["routes"]] + [("rail", "voie ferrée", p) for p in monde["rail"]]
     lignes += [("sentier", "sentier", p) for p in monde["sentiers"]]
+    lignes += [("chemin", {"chemin": "chemin de terre"}.get(c["rang"], c["rang"]), c["pts"]) for c in monde.get("reseau", [])]
     lignes += [("eau", r["nom"], r["pts"]) for r in monde["rivieres"]]
     raccords = traversees(lignes)
     presents = {}
@@ -324,6 +329,21 @@ def verifier(blocs, pois):
     return err
 
 
+def verifier_chemins(monde, grille):
+    """Part de chaque zone hors des villes à portée d'un chemin ; renvoie les défauts."""
+    import carte_sentiers
+    if "reseau" not in monde:
+        return ["monde.json sans réseau de chemins : relancer tools/carte_monde.py"]
+    res = carte_sentiers.couverture(monde, grille, ZONE_DE)
+    print("zones à portée d'un chemin : " + ", ".join(
+        "%s %d %%" % (z or "campagne", round(part * 100)) for z, (part, _) in sorted(res.items())))
+    total = sum(math.dist(a[:2], b[:2]) for c in monde["routes"] + monde["sentiers"] + [r["pts"] for r in monde["reseau"]]
+                for a, b in zip(c, c[1:]))
+    print("chemins hors rues : %.0f km" % (total / 1000))
+    return ["zone %s : %d %% seulement à portée d'un chemin" % (z or "campagne", round(part * 100))
+            for z, (part, aire) in sorted(res.items()) if aire >= 0.2 and part < PART_CHEMINS]
+
+
 def plan(monde, grille, blocs):
     h, eau, sol = grille["h"][::-1], grille["eau"][::-1], grille["sol"][::-1].astype(float)   # nord en haut
     pas, (bx0, by0) = monde["pas"], monde["boite"][:2]
@@ -430,7 +450,7 @@ def main():
     print("points d'intérêt au catalogue : %d" % len(pois))
     opp = saisons_opposees(blocs)
     print("automne contre printemps : %d" % len(opp), opp[:10])
-    err = verifier(blocs, pois)
+    err = verifier(blocs, pois) + verifier_chemins(monde, grille)
     print("défauts des fichiers : %d" % len(err))
     for e in err:
         print("  -", e)

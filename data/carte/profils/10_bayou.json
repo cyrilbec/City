@@ -18,17 +18,677 @@
  ],
  "moment": "le crépuscule aux lucioles",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "vase brune et feuilles",
+     "part_pct": 35,
+     "couleur": "#4A3C2A",
+     "texture": "bayou:brown_mud_leaves_01",
+     "ou": "bords d'eau et forêt inondée"
+    },
+    {
+     "matiere": "litière de forêt humide",
+     "part_pct": 25,
+     "couleur": "#5A4A30",
+     "texture": "bayou:forest_leaves_03, mud_forest",
+     "ou": "levées et îles"
+    },
+    {
+     "matiere": "pelouse et terre de parc",
+     "part_pct": 20,
+     "couleur": "#6A8A3A",
+     "texture": "bayou:grass_bermuda_01 ; park_dirt",
+     "ou": "berges habitées"
+    },
+    {
+     "matiere": "boue nue",
+     "part_pct": 10,
+     "couleur": "#54422E",
+     "texture": "bayou:brown_mud_03",
+     "ou": "débarcadères"
+    },
+    {
+     "matiere": "mousse sur bois et racines",
+     "part_pct": 10,
+     "couleur": "#5C7438",
+     "texture": "bayou:moss_wood",
+     "ou": "pieds des cyprès, souches"
+    }
+   ],
+   "relief": "plat (0 à 2 m) ; genoux de cyprès de 20 à 120 cm, racines, buttes",
+   "mouillure": "toujours mouillé près de l'eau ; flaques après pluie",
+   "transitions": "zone déjà construite : docs/BAYOU.md fait foi ; au sud : Esplanade, chênes puis faubourgs ; au nord : terre ferme, pinèdes"
+  },
+  "arbres": [
+   {
+    "espece": "cyprès chauve",
+    "nom_latin": "Taxodium distichum",
+    "hauteur_m": [
+     12,
+     32
+    ],
+    "tronc_cm": [
+     40,
+     180
+    ],
+    "par_ha": [
+     150,
+     350
+    ],
+    "couleurs": [
+     "#687E46",
+     "#847A3E",
+     "#80684E"
+    ],
+    "modele": "bayou:cypres1-5, cypres7, cypres8",
+    "ou": "dans l'eau jusqu'à 1 m et sur les bords"
+   },
+   {
+    "espece": "tupélo aquatique",
+    "nom_latin": "Nyssa aquatica",
+    "hauteur_m": [
+     10,
+     22
+    ],
+    "tronc_cm": [
+     30,
+     90
+    ],
+    "par_ha": [
+     50,
+     200
+    ],
+    "couleurs": [
+     "#4E6E34"
+    ],
+    "modele": "M:tupélo (pied renflé, houppier rond)",
+    "ou": "eau peu profonde, avec les cyprès"
+   },
+   {
+    "espece": "chêne de Virginie à mousse espagnole",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     10,
+     18
+    ],
+    "tronc_cm": [
+     80,
+     200
+    ],
+    "envergure_m": [
+     18,
+     30
+    ],
+    "par_ha": [
+     5,
+     40
+    ],
+    "couleurs": [
+     "#325A28",
+     "#4A7030",
+     "#A4AC8C"
+    ],
+    "modele": "bayou:chene5, chene6, chene9",
+    "ou": "levées, îles, berges habitées"
+   },
+   {
+    "espece": "érable rouge des marais",
+    "nom_latin": "Acer rubrum var. drummondii",
+    "hauteur_m": [
+     8,
+     18
+    ],
+    "par_ha": [
+     20,
+     100
+    ],
+    "couleurs": [
+     "#4E7A30"
+    ],
+    "modele": "bayou:fe14, fe15, fe16",
+    "ou": "buttes"
+   },
+   {
+    "espece": "saule noir",
+    "nom_latin": "Salix nigra",
+    "hauteur_m": [
+     5,
+     15
+    ],
+    "tronc_cm": [
+     20,
+     60
+    ],
+    "par_ha": [
+     10,
+     80
+    ],
+    "couleurs": [
+     "#8EA84A"
+    ],
+    "modele": "carte:saule ; M:saule noir",
+    "ou": "bords ensoleillés"
+   },
+   {
+    "espece": "chicot de cyprès",
+    "nom_latin": "arbre mort",
+    "hauteur_m": [
+     3,
+     15
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleurs": [
+     "#A89C8A"
+    ],
+    "modele": "carte:arbre_mort ; bayou:dead_tree_trunk",
+    "ou": "lacs, perchoirs d'anhingas"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "palmier nain",
+    "nom_latin": "Sabal minor",
+    "hauteur_m": [
+     0.8,
+     2
+    ],
+    "par_ha": [
+     400,
+     2000
+    ],
+    "couleurs": [
+     "#60883E"
+    ],
+    "modele": "bayou:palmetto0-2",
+    "ou": "terre ferme"
+   },
+   {
+    "espece": "céphalanthe et cirier",
+    "nom_latin": "Cephalanthus, Morella",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     200,
+     900
+    ],
+    "couleurs": [
+     "#4A6A30"
+    ],
+    "modele": "bayou:fe11, fe12, fe13",
+    "ou": "lisières"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "fougères",
+    "nom_latin": "Osmunda, Woodwardia",
+    "hauteur_m": [
+     0.3,
+     1.1
+    ],
+    "touffes_m2": 0.8,
+    "couvert_pct": 40,
+    "couleurs": [
+     "#4A7E30"
+    ],
+    "modele": "bayou:fougere0-1",
+    "ou": "sous-bois"
+   },
+   {
+    "espece": "roseaux, massettes, herbe à couteau",
+    "nom_latin": "Phragmites, Typha, Zizaniopsis",
+    "hauteur_m": [
+     1,
+     2.8
+    ],
+    "touffes_m2": 1.2,
+    "couvert_pct": 60,
+    "couleurs": [
+     "#8A9A48",
+     "#6A3A20"
+    ],
+    "modele": "bayou:roseaux0-2",
+    "ou": "bords d'eau par nappes"
+   },
+   {
+    "espece": "iris de Louisiane",
+    "nom_latin": "Iris giganticaerulea",
+    "hauteur_m": [
+     0.5,
+     1
+    ],
+    "touffes_m2": 1.5,
+    "couvert_pct": 15,
+    "couleurs": [
+     "#705AD6"
+    ],
+    "modele": "bayou:iris0-2",
+    "ou": "eau de 0 à 20 cm"
+   },
+   {
+    "espece": "jacinthe d'eau",
+    "nom_latin": "Eichhornia crassipes",
+    "hauteur_m": [
+     0.1,
+     0.3
+    ],
+    "touffes_m2": 6,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#5A8A38",
+     "#B0A0E0"
+    ],
+    "modele": "bayou:jacinthes0-4",
+    "ou": "radeaux dans les eaux mortes"
+   },
+   {
+    "espece": "nénuphar et lotus jaune",
+    "nom_latin": "Nymphaea odorata, Nelumbo lutea",
+    "hauteur_m": [
+     0,
+     0.8
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 45,
+    "couleurs": [
+     "#52883C",
+     "#F4D6E2",
+     "#E8D860"
+    ],
+    "modele": "bayou:nenuphar0-6",
+    "ou": "eaux calmes"
+   },
+   {
+    "espece": "lentilles d'eau",
+    "nom_latin": "Lemna",
+    "hauteur_m": [
+     0,
+     0.01
+    ],
+    "touffes_m2": 0,
+    "couvert_pct": 60,
+    "couleurs": [
+     "#8AAA30"
+    ],
+    "modele": "bayou:feuille_eau (matériau)",
+    "ou": "zones abritées"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "genoux de cyprès",
+    "taille_m": [
+     0.2,
+     1.2
+    ],
+    "par_ha": [
+     300,
+     900
+    ],
+    "couleur": "#806A50",
+    "modele": "bayou:genou0-5",
+    "ou": "autour des cyprès"
+   },
+   {
+    "objet": "troncs, souches et branches",
+    "taille_m": [
+     0.5,
+     8
+    ],
+    "par_ha": [
+     20,
+     60
+    ],
+    "couleur": "#6A5A44",
+    "modele": "bayou:dead_tree_trunk, tree_stump_01, dry_branches_medium_01, root_cluster_01",
+    "ou": "eau peu profonde"
+   },
+   {
+    "objet": "feuilles et aiguilles de cyprès flottantes",
+    "taille_m": [
+     0.02,
+     0.08
+    ],
+    "par_ha": [
+     2000,
+     10000
+    ],
+    "couleur": "#8A6A30",
+    "modele": "bayou:feuille_eau",
+    "ou": "remous"
+   }
+  ],
+  "rochers": "aucun : aucune roche dans un marais alluvial",
+  "eau": [
+   {
+    "type": "bayou, couleur thé",
+    "couleur": "#286054 au large, brun clair au bord",
+    "voit_jusqu_a_m": 0.6,
+    "profondeur_m": [
+     0.2,
+     3
+    ],
+    "mouvement": "presque immobile (moins de 0,1 m/s), sillage de la barque, bulles",
+    "rives": "genoux, lentilles, vase, pontons"
+   },
+   {
+    "type": "lacs du bayou",
+    "couleur": "noir miroir",
+    "voit_jusqu_a_m": 1,
+    "profondeur_m": [
+     1,
+     4
+    ],
+    "mouvement": "rides légères, reflets parfaits à l'aube",
+    "rives": "cyprès les pieds dans l'eau"
+   }
+  ],
+  "vent": {
+   "direction": "sud (air du golfe)",
+   "moyenne_ms": [
+    0.3,
+    2.5
+   ],
+   "rafales_ms": [
+    5,
+    10
+   ],
+   "selon_l_heure": "nul la nuit et à l'aube, faible brise l'après-midi",
+   "effets": "mousse espagnole qui balance, lentilles qui dérivent, roseaux qui frottent"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     23,
+     26
+    ],
+    "apres_midi": [
+     31,
+     35
+    ]
+   },
+   "temps_pct": {
+    "degage": 30,
+    "nuageux": 25,
+    "couvert": 10,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 15
+   },
+   "brume": "nappes au ras de l'eau de 4 h à 8 h (visibilité 30 à 200 m)",
+   "pluie_neige": "orages violents et brefs de l'après-midi",
+   "particules": "moustiques, éphémères, lucioles de 20 h à 23 h",
+   "lumiere": "crépuscule violet et lucioles (haut lieu)"
+  },
+  "sons": [
+   {
+    "son": "insectes de jour et de nuit",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_insectes_jour_0, bayou_insectes_nuit_0"
+   },
+   {
+    "son": "chœur de grenouilles et ouaouarons",
+    "genre": "fond",
+    "heures": "19-6",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_grenouilles_0, bayou_ouaouaron_0-1"
+   },
+   {
+    "son": "feuillage et aube",
+    "genre": "fond",
+    "heures": "5-9",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_aube_0, bayou_feuillage_0"
+   },
+   {
+    "son": "eau et clapotis",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 30,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_eau_0, bayou_clapotis_0"
+   },
+   {
+    "son": "héron, cardinal, moqueur, tourterelle",
+    "genre": "ponctuel",
+    "heures": "5-20",
+    "portee_m": 100,
+    "cadence": "toutes les 6 à 30 s",
+    "fichier": "bayou:bayou_heron_0, bayou_cardinal_*, bayou_moqueur_*, bayou_tourterelle_*"
+   },
+   {
+    "son": "chouette rayée",
+    "genre": "ponctuel",
+    "heures": "20-5",
+    "portee_m": 300,
+    "cadence": "toutes les 1 à 3 min",
+    "fichier": "bayou:bayou_chouette_0-1"
+   },
+   {
+    "son": "plongeons de tortues et poissons",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 30,
+    "cadence": "toutes les 5 à 40 s",
+    "fichier": "bayou:bayou_plouf_0-2"
+   },
+   {
+    "son": "pas sur herbe et sur bois, rame",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 10,
+    "cadence": "à chaque pas",
+    "fichier": "bayou:bayou_pas_herbe_*, bayou_pas_bois_*, bayou_rame_*"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "alligator",
+    "nom_latin": "Alligator mississippiensis",
+    "effectif": "1 pour 3 à 6 ha, 1 sur 5 visible",
+    "groupe": "seul ; jeunes en groupe",
+    "heures": "nage 0-24, au soleil 9-16",
+    "habitat": "chenaux et berges boueuses",
+    "comportement": "flotte yeux et narines hors de l'eau, se chauffe ; yeux rouges à la lanterne",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "glisse dans l'eau et disparaît ; aucun danger"
+    },
+    "modele": "bayou:alligator"
+   },
+   {
+    "espece": "héron, aigrette, ibis, spatule",
+    "nom_latin": "Ardea, Egretta, Eudocimus, Platalea",
+    "effectif": "1 pour 2 ha plus une colonie de 80",
+    "groupe": "seuls ou petits groupes",
+    "heures": "6-19",
+    "habitat": "eau de moins de 40 cm",
+    "comportement": "guettent, piquent, volent en ligne au soir",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "envol ; la colonie part en alarme à 34 m"
+    },
+    "modele": "bayou:aigrette_guet/peche/vol, heron_guet, spatule, ibis"
+   },
+   {
+    "espece": "tortue",
+    "nom_latin": "Trachemys scripta, Macrochelys",
+    "effectif": "37 à 49 par ha d'eau, 5 % au soleil",
+    "groupe": "en file",
+    "heures": "9-17",
+    "habitat": "troncs",
+    "comportement": "se chauffe, flotte tête dehors",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "plonge"
+    },
+    "modele": "bayou:tortue"
+   },
+   {
+    "espece": "cerf, sanglier",
+    "nom_latin": "Odocoileus, Sus scrofa",
+    "effectif": "0 à 20 cerfs par km2",
+    "groupe": "1 à 4",
+    "heures": "aube et soir",
+    "habitat": "levées",
+    "comportement": "broutent, fouissent",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "fuite bruyante"
+    },
+    "modele": "bayou:cerf, biche, sanglier"
+   },
+   {
+    "espece": "raton, opossum, tatou, écureuil",
+    "nom_latin": "Procyon, Didelphis, Dasypus",
+    "effectif": "1 pour 5 à 10 ha chacun",
+    "groupe": "seuls",
+    "heures": "soir et nuit (écureuil le jour)",
+    "habitat": "berges et arbres",
+    "comportement": "fouillent, grimpent",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "filent"
+    },
+    "modele": "bayou:raton, opossum, tatou, ecureuil",
+    "a_verifier": "tatou : arrivé en Louisiane vers les années 1920, encore rare"
+   },
+   {
+    "espece": "rat musqué",
+    "nom_latin": "Ondatra zibethicus",
+    "effectif": "1 pour 3 ha de marais",
+    "groupe": "seul",
+    "heures": "aube et soir",
+    "habitat": "bords d'eau",
+    "comportement": "nage en sillage, huttes d'herbes",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "plonge"
+    },
+    "modele": "bayou:ragondin (réduit, queue aplatie) ; M:rat musqué",
+    "a_verifier": "REMPLACE le ragondin du bayou actuel : introduit en Louisiane vers 1938, donc anachronique en 1926"
+   },
+   {
+    "espece": "grenouille et rainette",
+    "nom_latin": "Lithobates catesbeianus, Hyla",
+    "effectif": "50 à 200 par ha humide",
+    "groupe": "chœurs",
+    "heures": "soir et nuit",
+    "habitat": "nénuphars et berges",
+    "comportement": "gonflent la gorge, sautent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "plouf et silence dans un rayon de 5 m"
+    },
+    "modele": "bayou:ouaouaron, rainette"
+   },
+   {
+    "espece": "serpent d'eau et mocassin",
+    "nom_latin": "Nerodia, Agkistrodon",
+    "effectif": "1 à 2 par ha de berge, presque tous cachés",
+    "groupe": "seuls",
+    "heures": "9-18",
+    "habitat": "racines",
+    "comportement": "nage en S, lové au soleil",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "s'éloigne"
+    },
+    "modele": "M:serpent"
+   },
+   {
+    "espece": "loutre, lynx, renard, ours noir de Louisiane",
+    "nom_latin": "Lontra, Lynx, Urocyon, Ursus americanus luteolus",
+    "effectif": "0 à 6 de chaque",
+    "groupe": "seuls",
+    "heures": "aube et soir",
+    "habitat": "levées profondes",
+    "comportement": "rencontre exceptionnelle",
+    "reaction_joueur": {
+     "distance_m": 40,
+     "action": "disparaît"
+    },
+    "modele": "bayou:renard, vison ; M:loutre, lynx, ours"
+   },
+   {
+    "espece": "pic à bec ivoire",
+    "nom_latin": "Campephilus principalis",
+    "effectif": "1 couple sur toute la zone",
+    "groupe": "couple",
+    "heures": "7-11",
+    "habitat": "vieux cyprès du nord",
+    "comportement": "découverte rare : double coup sec",
+    "reaction_joueur": {
+     "distance_m": 30,
+     "action": "s'envole"
+    },
+    "modele": "M:pic à bec d'ivoire",
+    "a_verifier": "encore présent en Louisiane dans les années 1920 et 1930, très rare"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "levée de terre et coquilles au sommet, 1 à 2 m au-dessus de l'eau",
+    "couleur": "#92764F",
+    "largeur_m": 2.8,
+    "bords": "lentilles, palmettos, cyprès"
+   },
+   "sentier": {
+    "matiere": "levée étroite de terre noire ; passerelles de planches au-dessus de l'eau",
+    "couleur": "#92764F",
+    "largeur_m": 0.8,
+    "bords": "iris, genoux de cyprès"
+   },
+   "sente": {
+    "matiere": "trace dans la litière des îlots, noyée par endroits",
+    "couleur": "#7E6A48",
+    "largeur_m": 0.3,
+    "bords": "palmettos"
+   },
+   "ouvrages": [
+    "passerelles de planches sur pieux (0,7 à 1,2 m de large, 0,8 m au-dessus de l'eau)",
+    "chenaux en pirogue (tracés « pirogues » de monde.json)",
+    "bacs à la perche sur les grands bayous (M: bac à la perche)"
+   ],
+   "reperes": [
+    "rubans et bouteilles aux branches pour repérer les chenaux",
+    "lanternes aux débarcadères",
+    "pieux numérotés"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 7,
+   "largeur_m": 700,
+   "ce_qui_change": "la terre s'élève, saules et lac"
+  },
+  {
+   "vers_zone": 8,
+   "largeur_m": 700,
+   "ce_qui_change": "les mares se ferment, pins sur les buttes"
+  },
+  {
+   "vers_zone": 14,
+   "largeur_m": 500,
+   "ce_qui_change": "Esplanade sous les chênes : la brume se lève, moiteur de la ville"
+  },
+  {
+   "vers_zone": 17,
+   "largeur_m": 300,
+   "ce_qui_change": "chemins de terre, potagers, poulaillers ; les cabanes deviennent maisons"
+  }
+ ]
 }

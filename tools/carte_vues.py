@@ -68,4 +68,10 @@ VUES = {
     "z15": dict(zone=15, lieu="phare", az=74, dist=330, haut=22, vise=(0, 0, 30), focale=30, soleil=(82, 4.5),
                 lumiere=((255, 176, 112), 5.0), ciel=AUBE, force_ciel=1.0, nuages=(0.4, (255, 190, 140), (150, 126, 170)),
                 voile=(900, 7000, (244, 190, 160), 400, 0.8), expo=1.08, soleil_visible=True),
+    "z16": dict(zone=16, lieu="gare_triage", az=258, dist=380, haut=62, vise=(0, 0, 12), focale=30, soleil=(264, 8),
+                lumiere=((255, 166, 92), 4.6), ciel=SOIR, force_ciel=0.9, nuages=(0.4, (255, 184, 120), (130, 104, 150)),
+                voile=(300, 3000, (214, 164, 140), 220, 0.8), expo=1.1),
+    "z17": dict(zone=17, lieu="faubourg", az=292, dist=170, haut=34, vise=(0, 0, 4), focale=30, soleil=(258, 18),
+                lumiere=((255, 204, 140), 5.2), ciel=JOUR, force_ciel=1.0, nuages=(0.35, (255, 236, 210), (160, 170, 204)),
+                voile=(250, 2200, (214, 196, 176), 220, 0.6), expo=1.15),
 }

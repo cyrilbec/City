@@ -18,17 +18,582 @@
  ],
  "moment": "le couchant : la roche s'embrase",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "sable rouge-orangé",
+     "part_pct": 40,
+     "couleur": "#CE763E",
+     "texture": "M:sable rouge ridé (ou bayou:damp_sand reteinté, sec)",
+     "ou": "fonds et pieds de mesas"
+    },
+    {
+     "matiere": "grès en dalles",
+     "part_pct": 30,
+     "couleur": "#B8603A",
+     "texture": "montagne:rock_face_03 (teinte rouge)",
+     "ou": "mesas, buttes, arche"
+    },
+    {
+     "matiere": "terre caillouteuse ocre",
+     "part_pct": 20,
+     "couleur": "#B05C34",
+     "texture": "montagne:rocky_trail_02 (teinte rouge)",
+     "ou": "replats"
+    },
+    {
+     "matiere": "croûte à cryptogames",
+     "part_pct": 5,
+     "couleur": "#8A5A44",
+     "texture": "M:croûte noire grumeleuse",
+     "ou": "replats jamais piétinés"
+    },
+    {
+     "matiere": "lit de sable clair craquelé",
+     "part_pct": 5,
+     "couleur": "#E8C48C",
+     "texture": "M:argile craquelée",
+     "ou": "ravines sèches"
+    }
+   ],
+   "relief": "rides de sable de 2 à 5 cm, dalles, ravines de 1 à 4 m, bancs rocheux tous les 13 à 17 m de hauteur",
+   "mouillure": "sec ; après un orage, ravines en eau 20 à 40 min puis boue qui craquelle",
+   "transitions": "ceinture sèche de 700 m tout autour : le sable laisse place à l'herbe jaune et à la sauge, puis à la forêt ou à la prairie"
+  },
+  "arbres": [
+   {
+    "espece": "genévrier de l'Utah",
+    "nom_latin": "Juniperus osteosperma",
+    "hauteur_m": [
+     1.5,
+     5
+    ],
+    "tronc_cm": [
+     20,
+     60
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleurs": [
+     "#4E5E3C",
+     "#8E7A60"
+    ],
+    "modele": "carte:genevrier ; M:genévrier torse",
+    "ou": "ravines et pieds de falaise"
+   },
+   {
+    "espece": "genévrier mort sculpté",
+    "nom_latin": "Juniperus",
+    "hauteur_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     2,
+     10
+    ],
+    "couleurs": [
+     "#A89A84"
+    ],
+    "modele": "M:genévrier mort",
+    "ou": "replats venteux"
+   },
+   {
+    "espece": "arbre de Josué",
+    "nom_latin": "Yucca brevifolia",
+    "hauteur_m": [
+     2,
+     7
+    ],
+    "par_ha": [
+     0,
+     8
+    ],
+    "couleurs": [
+     "#7A8450",
+     "#9A8464"
+    ],
+    "modele": "M:arbre de Josué",
+    "ou": "quelques bouquets près de l'arche",
+    "a_verifier": "propre au désert Mojave, hors de l'aire des genévriers de l'Utah : choix de paysage"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "yucca en fleurs",
+    "nom_latin": "Yucca baccata, Y. glauca",
+    "hauteur_m": [
+     0.6,
+     2
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleurs": [
+     "#84924E",
+     "#FAF0D0"
+    ],
+    "modele": "carte:yucca ; M:yucca détaillé à hampe",
+    "ou": "sable et talus"
+   },
+   {
+    "espece": "figuier de Barbarie",
+    "nom_latin": "Opuntia",
+    "hauteur_m": [
+     0.3,
+     1.2
+    ],
+    "par_ha": [
+     20,
+     200
+    ],
+    "couleurs": [
+     "#6A8E50",
+     "#CE3862"
+    ],
+    "modele": "carte:cactus ; M:raquettes à aiguillons et fruits",
+    "ou": "pentes chaudes"
+   },
+   {
+    "espece": "armoise et éphédra",
+    "nom_latin": "Artemisia, Ephedra",
+    "hauteur_m": [
+     0.3,
+     1.2
+    ],
+    "par_ha": [
+     300,
+     1500
+    ],
+    "couleurs": [
+     "#909C7C",
+     "#8AA058"
+    ],
+    "modele": "carte:sauge ; M:éphédra",
+    "ou": "replats"
+   },
+   {
+    "espece": "buisson roulant sec",
+    "nom_latin": "Salsola",
+    "hauteur_m": [
+     0.4,
+     0.9
+    ],
+    "par_ha": [
+     1,
+     10
+    ],
+    "couleurs": [
+     "#B89A68"
+    ],
+    "modele": "M:virevoltant (pousse et roule)",
+    "ou": "contre les obstacles ; roule au vent fort",
+    "a_verifier": "introduit vers 1870, présent en 1926"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "herbe à grama sèche",
+    "nom_latin": "Bouteloua",
+    "hauteur_m": [
+     0.15,
+     0.4
+    ],
+    "touffes_m2": 1.5,
+    "couvert_pct": 10,
+    "couleurs": [
+     "#C8A660"
+    ],
+    "modele": "montagne:mt_herbe_seche (réduite)",
+    "ou": "touffes isolées"
+   },
+   {
+    "espece": "fleurs de désert",
+    "nom_latin": "Sphaeralcea, Castilleja",
+    "hauteur_m": [
+     0.15,
+     0.5
+    ],
+    "touffes_m2": 0.1,
+    "couvert_pct": 1,
+    "couleurs": [
+     "#E87424",
+     "#C8281E"
+    ],
+    "modele": "montagne:mt_fleurs (teintes)",
+    "ou": "bords de ravines"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "branches de genévrier blanchies",
+    "taille_m": [
+     0.3,
+     2
+    ],
+    "par_ha": [
+     20,
+     100
+    ],
+    "couleur": "#AC9E88",
+    "modele": "montagne:mt_branches (teinte pâle)",
+    "ou": "sous les genévriers et au fond des ravines"
+   },
+   {
+    "objet": "os blanchis, crâne de bovin",
+    "taille_m": [
+     0.2,
+     0.8
+    ],
+    "par_ha": [
+     0.1,
+     0.5
+    ],
+    "couleur": "#E0D8C4",
+    "modele": "M:os et crâne",
+    "ou": "rare, près du relais"
+   },
+   {
+    "objet": "cailloux et gravillons rouges",
+    "taille_m": [
+     0.02,
+     0.15
+    ],
+    "par_ha": [
+     20000,
+     60000
+    ],
+    "couleur": "#9E4A2E",
+    "modele": "montagne:mt_caillou_a/b (teinte)",
+    "ou": "partout"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs de grès",
+    "taille_m": [
+     0.5,
+     5
+    ],
+    "par_ha": [
+     20,
+     80
+    ],
+    "couleur": "#B4562E",
+    "modele": "montagne:mt_roc_*, mt_bloc (teinte rouge)",
+    "ou": "pieds de mesas"
+   },
+   {
+    "objet": "mesas et buttes à strates",
+    "taille_m": [
+     40,
+     220
+    ],
+    "par_ha": [
+     0.1,
+     0.5
+    ],
+    "couleur": "#BC562E",
+    "modele": "terrain + falaises procédurales à strates",
+    "ou": "horizon"
+   },
+   {
+    "objet": "grande arche",
+    "taille_m": [
+     40,
+     90
+    ],
+    "couleur": "#C86A3A",
+    "modele": "carte:arche ; M:arche détaillée",
+    "ou": "haut lieu"
+   },
+   {
+    "objet": "colonnes et chapeaux",
+    "taille_m": [
+     3,
+     25
+    ],
+    "par_ha": [
+     0.5,
+     3
+    ],
+    "couleur": "#AA4A2A",
+    "modele": "M:cheminées de grès",
+    "ou": "rebords"
+   }
+  ],
+  "eau": [
+   {
+    "type": "mare de roche après orage",
+    "couleur": "#8A4A34 trouble",
+    "voit_jusqu_a_m": 0.3,
+    "profondeur_m": [
+     0.05,
+     0.5
+    ],
+    "mouvement": "immobile, reflets du ciel",
+    "rives": "boue craquelée, traces d'animaux"
+   },
+   {
+    "type": "abreuvoir du relais",
+    "couleur": "#3A4A40",
+    "voit_jusqu_a_m": 0.5,
+    "profondeur_m": [
+     0.3,
+     0.6
+    ],
+    "mouvement": "immobile ; éolienne qui le remplit",
+    "rives": "planches, boue piétinée"
+   }
+  ],
+  "vent": {
+   "direction": "ouest, sec (air descendant de la crête côtière)",
+   "moyenne_ms": [
+    3,
+    7
+   ],
+   "rafales_ms": [
+    10,
+    20
+   ],
+   "selon_l_heure": "calme à l'aube, fort de 12 h à 19 h",
+   "effets": "traînées de sable, tourbillons de poussière de 5 à 40 m, virevoltants, herbe qui siffle"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     14,
+     19
+    ],
+    "apres_midi": [
+     32,
+     40
+    ]
+   },
+   "temps_pct": {
+    "degage": 75,
+    "nuageux": 15,
+    "vent_de_poussiere": 5,
+    "orage": 5
+   },
+   "brume": "aucune ; voile de poussière (visibilité 300 m à 2 km dans un coup de vent)",
+   "pluie_neige": "orages secs, virga ; averse violente rare",
+   "particules": "poussière ocre, ondulations de chaleur à midi",
+   "lumiere": "couchant : la roche s'embrase ; nuit très étoilée"
+  },
+  "sons": [
+   {
+    "son": "vent sec sur la roche",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:vent"
+   },
+   {
+    "son": "crotale (crécelle)",
+    "genre": "ponctuel",
+    "heures": "8-20",
+    "portee_m": 15,
+    "cadence": "à moins de 4 m du serpent",
+    "fichier": "M:crotale"
+   },
+   {
+    "son": "hurlements de coyotes",
+    "genre": "ponctuel",
+    "heures": "19-6",
+    "portee_m": 1000,
+    "cadence": "toutes les 3 à 10 min",
+    "fichier": "M:coyotes"
+   },
+   {
+    "son": "hennissements et galop",
+    "genre": "ponctuel",
+    "heures": "6-20",
+    "portee_m": 200,
+    "cadence": "à l'approche des mustangs",
+    "fichier": "M:cheval ; synthese:caleche_pas (sabots)"
+   },
+   {
+    "son": "cigales et criquets",
+    "genre": "fond",
+    "heures": "10-19",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_jour"
+   },
+   {
+    "son": "éolienne et enseigne qui grincent",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 60,
+    "cadence": "boucle au relais",
+    "fichier": "M:éolienne de ranch"
+   },
+   {
+    "son": "pas sur le sable et la roche",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 10,
+    "cadence": "à chaque pas",
+    "fichier": "synthese:pas_gravillon"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "mustang",
+    "nom_latin": "Equus caballus",
+    "effectif": "1 à 3 hardes de 5 à 12",
+    "groupe": "harde menée par une jument, étalon à l'écart",
+    "heures": "5-9 et 17-21 à découvert",
+    "habitat": "plaines et abreuvoir",
+    "comportement": "broutent, se roulent dans la poussière, galopent",
+    "reaction_joueur": {
+     "distance_m": 60,
+     "action": "étalon qui fait front, puis galop de la harde sur 200 m"
+    },
+    "modele": "carte:mustangs ; models:cheval_ogarigged (squelette existant)"
+   },
+   {
+    "espece": "coyote",
+    "nom_latin": "Canis latrans",
+    "effectif": "0,5 à 1 par km2",
+    "groupe": "seul ou couple",
+    "heures": "aube, soir, nuit",
+    "habitat": "ravines",
+    "comportement": "trotte, mulote",
+    "reaction_joueur": {
+     "distance_m": 35,
+     "action": "s'arrête, regarde, s'éclipse"
+    },
+    "modele": "bayou:coyote"
+   },
+   {
+    "espece": "lièvre à queue noire",
+    "nom_latin": "Lepus californicus",
+    "effectif": "10 à 40 par km2",
+    "groupe": "seul",
+    "heures": "soir et matin, à l'ombre à midi",
+    "habitat": "armoises",
+    "comportement": "assis, oreilles dressées",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "bonds en zigzag"
+    },
+    "modele": "M:lièvre (dériver du lapin)"
+   },
+   {
+    "espece": "crotale",
+    "nom_latin": "Crotalus oreganus",
+    "effectif": "1 à 3 par ha rocheux",
+    "groupe": "seul",
+    "heures": "8-11 et 17-22",
+    "habitat": "sous les dalles",
+    "comportement": "se chauffe, lové",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "sonne et se retire ; ne mord jamais (décor vivant)"
+    },
+    "modele": "M:crotale"
+   },
+   {
+    "espece": "urubu à tête rouge",
+    "nom_latin": "Cathartes aura",
+    "effectif": "3 à 10",
+    "groupe": "en ronde",
+    "heures": "10-18",
+    "habitat": "ciel",
+    "comportement": "cercles",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférents"
+    },
+    "modele": "bayou:vautour"
+   },
+   {
+    "espece": "géocoucou",
+    "nom_latin": "Geococcyx californianus",
+    "effectif": "0,5 par ha",
+    "groupe": "seul",
+    "heures": "7-19",
+    "habitat": "pistes",
+    "comportement": "court, queue levée",
+    "reaction_joueur": {
+     "distance_m": 12,
+     "action": "détale"
+    },
+    "modele": "M:géocoucou"
+   },
+   {
+    "espece": "tarentule et scorpion",
+    "nom_latin": "Aphonopelma, Centruroides",
+    "effectif": "rares",
+    "groupe": "seuls",
+    "heures": "nuit",
+    "habitat": "sous les pierres",
+    "comportement": "marchent lentement",
+    "reaction_joueur": {
+     "distance_m": 1,
+     "action": "s'arrêtent"
+    },
+    "modele": "bayou:araignee ; M:scorpion"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "sable rouge tassé, deux ornières",
+    "couleur": "#D69260",
+    "largeur_m": 3,
+    "bords": "herbe sèche au milieu, pierres roulées"
+   },
+   "sentier": {
+    "matiere": "piste de chevaux dans le sable et la dalle",
+    "couleur": "#D69260",
+    "largeur_m": 0.8,
+    "bords": "armoise, cactus raquettes"
+   },
+   "sente": {
+    "matiere": "trace d'animaux vers l'eau",
+    "couleur": "#C88A5C",
+    "largeur_m": 0.3,
+    "bords": "aucun"
+   },
+   "ouvrages": [
+    "gué de sable dans les lits à sec (crue possible après orage)",
+    "clôtures à barrière coulissante",
+    "rampes dans les rochers"
+   ],
+   "reperes": [
+    "cairns plats",
+    "crâne de bovin sur un piquet",
+    "abreuvoirs de planches et éolienne aux points d'eau"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 3,
+   "largeur_m": 700,
+   "ce_qui_change": "pins clairsemés, sauge, herbe jaune avant toute forêt humide"
+  },
+  {
+   "vers_zone": 5,
+   "largeur_m": 700,
+   "ce_qui_change": "plateau à genévriers, mêmes bancs de roche"
+  },
+  {
+   "vers_zone": 9,
+   "largeur_m": 800,
+   "ce_qui_change": "herbe jaune et sauge puis herbe verte et fleurs ; la poussière retombe"
+  },
+  {
+   "vers_zone": 0,
+   "largeur_m": 500,
+   "ce_qui_change": "océan : mesas, crête côtière, versant boisé mouillé, falaises ; pluie à l'ouest, sec à l'abri"
+  }
+ ]
 }

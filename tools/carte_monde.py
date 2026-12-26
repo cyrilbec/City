@@ -13,6 +13,7 @@ import math
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -22,6 +23,9 @@ from scipy.sparse.csgraph import dijkstra
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from carte_bruit import cretes, fbm, lisse  # noqa: E402
+import carte_sud  # noqa: E402
+import carte_sentiers  # noqa: E402
+from carte_blocs import ZONE_DE  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "carte"
@@ -658,7 +662,9 @@ def a_sec(x, y):
 
 BATI = []                                              # genre, x, y, z, angle, lx, ly, hauteur
 TYPES = {"maison": 0, "brique": 1, "manoir": 2, "entrepot": 3, "cabane": 4, "grange": 5, "pilotis": 6, "tente": 7,
-         "shotgun": 8, "flottante": 9, "commerce": 10}
+         "shotgun": 8, "flottante": 9, "commerce": 10,
+         "usine": 11, "cheminee": 12, "chateau_eau": 13, "grue": 14, "eglise_bois": 15, "ecole": 16, "hangar": 17,
+         "coque": 18}
 
 
 def bati(genre_, x, y, ang, lx, ly, ht, z=None):
@@ -976,6 +982,9 @@ lieu("voute", "La voûte du tramway", le_long(GD, GDs, 420, 205)[0], 13, True)
 lieu("cathedrale", "Cathédrale Saint-Louis", CATHEDRALE, 14, True)
 phare = terre_proche(7.45, -1.8, 100)
 lieu("phare", "Le grand phare", phare, 15, True)
+p, n = bord_fleuve(4050)
+lieu("gare_triage", "Le port et sa gare de triage", p + n * 140, 16, True)
+lieu("faubourg", "Les vérandas sous les pacaniers", terre_proche(2.75, -3.05), 17, True)
 
 # lieux à découvrir
 p = terre_proche(-1.0, 3.62)
@@ -1238,6 +1247,11 @@ m_jackson = masque_poly([vc(JACKSON - 88, 10)[0], vc(JACKSON + 88, 10)[0], vc(JA
 col = np.where(m_jackson[..., None], C(86, 146, 62), col)
 ss = (np.abs(((X - CATHEDRALE[0]) * math.cos(ANG_CATH) + (Y - CATHEDRALE[1]) * math.sin(ANG_CATH))))
 col = np.where((m_jackson & (ss < 8))[..., None], C(214, 196, 160), col)
+# zones ajoutées au sud : zone industrielle et faubourgs (tools/carte_sud.py)
+sud = carte_sud.Sud(SimpleNamespace(
+    X=X, Y=Y, X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, courbe_rive=courbe_rive, le_long=le_long, champ_ligne=champ_ligne,
+    ville_poly=ville_poly, routes=[c for c, s in ROUTES3], rail=[c for c, s in RAIL3]), TYPES, None)
+col = sud.peindre(col)
 # rues du Vieux Carré
 for bd in range(7):
     pts = [vc(s, bd * 110 + 2)[0] for s in np.linspace(0, 1420, 60)]
@@ -1569,16 +1583,19 @@ for k in range(1500):
     if a_sec(*p) and np.hypot(*(p - c_)) > 45:
         pose(["lupin", "coreopsis", "rudbeckie", "marguerite"][int(RNG.integers(0, 4))], p[0], p[1], RNG.uniform(0.7, 1.2))
 veg = np.concatenate(VEG)
+sud.E = E
+veg, BATI = sud.implanter(veg, BATI)
 note("%d plantes et rochers" % len(veg))
 
 # ------------------------------------------------------------------ 14. enregistrement
 SORTIE.mkdir(parents=True, exist_ok=True)
 MILIEUX = ["campagne", "alpin", "fjords", "geants", "monts", "gorges", "rouges", "lac", "pins", "prairies", "bayou", "delta", "plage",
-           "champs", "ville", "sec", "mouille"]
+           "champs", "ville", "sec", "mouille", "industrie", "faubourgs"]
 pile = np.stack([np.full((NY, NX), 0.45, np.float32)] + [W[k] for k in MILIEUX[1:12]] + [plage * 1.2, m_champs * 1.5,
                  ((m_ville | m_jackson) * 2.0).astype(np.float32), W["sec"] * 1.05, W["mouille"] * 1.05])
 milieu = np.argmax(pile, axis=0).astype(np.uint8)
 del pile
+sud.milieux(milieu, MILIEUX)
 # ponts : portions des routes et du rail au-dessus de l'eau
 PONTS = []
 for genre_p, lignes in (("route", ROUTES3), ("rail", RAIL3), ("sentier", SENT3)):
@@ -1605,10 +1622,26 @@ ZONES = [(1, "Hautes montagnes", (-2.2, 4.25)), (2, "Fjords", (5.55, 3.2)), (3, 
          (4, "Monts de la Brume", (2.0, 2.85)), (5, "Gorges", (-2.15, 1.45)), (6, "Terres rouges", (-4.65, .55)),
          (7, "Grand lac", (-.55, .25)), (8, "Pinèdes et tourbières", (3.1, .9)), (9, "Prairies fleuries", (-2.15, -1.6)),
          (10, "Bayou", (3.15, -1.95)), (11, "Delta", (-5.0, -4.65)), (12, "Route du fleuve", (-2.0, -3.15)),
-         (13, "Garden District", (.9, -3.15)), (14, "Vieux Carré", (2.6, -3.3)), (15, "Plages", (5.9, -1.35))]
+         (13, "Garden District", (.9, -3.15)), (14, "Vieux Carré", (2.6, -3.3)), (15, "Plages", (5.9, -1.35)),
+         (16, "Zone industrielle", (4.15, -3.4)), (17, "Faubourgs", (2.75, -2.95))]
 zones = []
 for num_, nom, (x, y) in ZONES:
     zones.append({"num": num_, "nom": nom, "xy": [x * 1000, y * 1000], "z": sol(x * 1000, y * 1000)})
+
+# chemins, sentiers et sentes sur toute la carte (tools/carte_sentiers.py)
+note("réseau de chemins")
+pois = SORTIE.parent.parent / "data" / "carte" / "points_interet.json"
+res = carte_sentiers.Reseau(SimpleNamespace(
+    X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genre=genre, milieu=milieu, noms=MILIEUX, zone_de=ZONE_DE, bati=BATI,
+    gd=[le_long(GD, GDs, s, 205)[0] for s in np.linspace(0, GDs[-1], 24)], lieux=LIEUX,
+    pois=json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else [], zones=zones, adoucir=adoucir,
+    existant=[c[:, :2] for c, s in ROUTES3] + [c[:, :2] for c, s in SENT3] + sud.rues + sud.chemins))
+res.construire()
+ouvrages, ponts_res = res.finir()
+PONTS += ponts_res
+col = res.peindre(col)
+veg = res.degager(veg)
+note("%d tracés, %.0f km, %d ouvrages, %d tours" % (len(res.traces), sum(t["long"] for t in res.traces) / 1000, len(ouvrages), res.tours))
 TRANS = [("A", "Esplanade", ROUTES3[0][0], 0.16), ("B", "Avenue St. Charles", ROUTES3[2][0], 0.06),
          ("C", "Village de la levée", ROUTES3[2][0], 0.245), ("D", "Du bayou aux pinèdes", ROUTES3[0][0], 0.45),
          ("E", "Du fleuve aux prairies", ROUTES3[2][0], 0.75), ("F", "Montée vers les neiges", SENT3[0][0], 0.6)]
@@ -1645,11 +1678,16 @@ data = {
     "rivieres": [{"nom": r["nom"], "pts": liste(np.column_stack([r["xy"], r["z"]]), 4), "w": liste(r["w"], 4)} for r in RIVIERES],
     "fleuve": liste(FLEUVE, 3), "arete": liste(ARETE_C, 4), "fjords": [liste(c, 4) for c in FJ],
     "routes": [liste(c, 3) for c, s in ROUTES3], "rail": [liste(c, 3) for c, s in RAIL3],
-    "sentiers": [liste(c, 3) for c, s in SENT3], "ponts": PONTS, "quais": quais,
+    "sentiers": [liste(c, 3) for c, s in SENT3], "ponts": PONTS,
+    "quais": quais + [[[round(float(v), 1) for v in p] for p in q] for q in sud.quais],
+    "gare": [liste(np.column_stack([c, [sol(*p) for p in c]]), 2) for c in sud.gare],
+    "rues": [liste(c, 3) for c in sud.rues], "chemins": [liste(c, 3) for c in sud.chemins], "wagons": sud.wagons, "cheminees": sud.cheminees,
     "ville": {"poly": [list(map(float, p)) for p in ville_poly], "cathedrale": [float(CATHEDRALE[0]), float(CATHEDRALE[1]), ANG_CATH],
               "gd": [list(map(float, le_long(GD, GDs, s, 205)[0])) for s in np.linspace(0, GDs[-1], 24)],
               "maison": [float(maison[0]), float(maison[1]), float(math.atan2(nn[1], nn[0]))]},
-    "bati_types": TYPES, "especes": ESP,
+    "bati_types": TYPES, "especes": ESP, "milieux": MILIEUX,
+    "reseau": res.exporter(), "ouvrages": ouvrages,
+    "pirogues": [np.round(p, 1).tolist() for p in res.pirogues],
 }
 (SORTIE / "monde.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 np.savez_compressed(SORTIE / "monde.npz", h=h.astype(np.float32), eau=eau.astype(np.float32), genre=genre,

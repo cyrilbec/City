@@ -59,10 +59,23 @@ FICHES = {
          "mules, chiens, pigeons, moineaux, chauves-souris", "cathedrale"),
     15: ("Plages", "Le grand phare et la ponte des tortues au clair de lune", "oyats, liserons des dunes, pins parasols",
          "tortues marines, dauphins, sternes, crabes", "phare"),
+    16: ("Zone industrielle", "Le port et sa gare de triage au crépuscule", "herbes folles entre les voies, saules, ronces",
+         "mouettes, pigeons, rats, chats errants, hérons", "gare_triage"),
+    17: ("Faubourgs", "Les maisons de bois à vérandas, sous les pacaniers", "pacaniers, bananiers, potagers, chèvrefeuille",
+         "chiens, chats, poules, chèvres, moqueurs", "faubourg"),
 }
 COULEURS = {1: (150, 170, 200), 2: (46, 104, 150), 3: (38, 100, 56), 4: (196, 92, 36), 5: (26, 150, 130), 6: (190, 78, 40),
             7: (44, 110, 178), 8: (112, 118, 66), 9: (150, 100, 190), 10: (70, 120, 88), 11: (176, 148, 50),
-            12: (130, 156, 52), 13: (200, 90, 130), 14: (150, 62, 62), 15: (206, 168, 90)}
+            12: (130, 156, 52), 13: (200, 90, 130), 14: (150, 62, 62), 15: (206, 168, 90),
+            16: (96, 84, 80), 17: (188, 128, 60)}
+
+NOMBRES = {15: "Quinze", 16: "Seize", 17: "Dix-sept"}
+
+
+def presentes(meta=None, vues=False):
+    """Zones que les rendus permettent d'habiller : haut lieu connu de la vue, ou vue rapprochée calculée."""
+    return [n for n, f in FICHES.items()
+            if (meta is None or f[4] in meta["lieux"]) and (not vues or (DOSSIER / "brut" / ("z%02d.exr" % n)).exists())]
 
 
 # ------------------------------------------------------------------ placement sans chevauchement
@@ -250,18 +263,22 @@ def relief():
     tw, th, _ = mesurer(titre)
     cal.bloc(80 * k, 60 * k, titre, "gauche", int(5 * k) + 1)
     pl.occupe(40 * k, 30 * k, 80 * k + tw + 40 * k, 60 * k + th + 30 * k)
-    anchors = {n: meta["lieux"][f[4]]["px"] for n, f in FICHES.items()}
+    anchors = {n: meta["lieux"][FICHES[n][4]]["px"] for n in presentes(meta)}
     for n, (x, y, _z) in anchors.items():
         pl.rond(x, y, 26 * k)
     # ordre : d'abord les endroits les plus serrés
     pref = {1: (180, 200, 160, 270, 340, 20), 2: (0, 345, 15, 320), 3: (180, 200, 160, 225), 4: (0, 340, 20, 310),
             5: (180, 165, 195, 225), 6: (180, 210, 150, 270), 7: (0, 20, 340, 90), 8: (0, 340, 20, 45),
             9: (180, 160, 200, 120), 10: (0, 20, 340, 90), 11: (270, 250, 210, 180), 12: (90, 110, 70, 135),
-            13: (90, 75, 110, 60), 14: (55, 70, 40, 90, 20), 15: (0, 340, 20, 300)}
-    for n in (14, 13, 12, 5, 7, 4, 1, 9, 10, 8, 6, 3, 11, 15, 2):
+            13: (90, 75, 110, 60), 14: (55, 70, 40, 90, 20), 15: (0, 340, 20, 300), 16: (0, 320, 340, 290),
+            17: (110, 90, 130, 70)}
+    for n in (14, 17, 16, 13, 12, 5, 7, 4, 1, 9, 10, 8, 6, 3, 11, 15, 2):
+        if n not in anchors:
+            continue
         nom, haut = FICHES[n][0], FICHES[n][1]
         court = {5: "La cascade et les sources chaudes", 12: "L'allée de chênes centenaires", 14: "La cathédrale et sa place",
-                 15: "Le grand phare", 1: "La grotte de glace bleue", 8: "Le tapis de plantes carnivores"}.get(n, haut)
+                 15: "Le grand phare", 1: "La grotte de glace bleue", 8: "Le tapis de plantes carnivores",
+                 16: "Le port et la gare de triage", 17: "Les vérandas sous les pacaniers"}.get(n, haut)
         lignes = [("%d  %s" % (n, nom.upper()), police(62 * k, "g"), CREME, 3 * k), (court, police(48 * k, "i"), OR, 0)]
         w, h, _ = mesurer(lignes)
         ax, ay = anchors[n][0], anchors[n][1]
@@ -350,6 +367,14 @@ def carte():
         p = lissee(c)
         d.line(p, fill=(64, 42, 24, 190), width=int(11 * k), joint="curve")
         d.line(p, fill=(255, 232, 184, 255), width=int(6 * k), joint="curve")
+    for c in meta.get("reseau", []):                       # réseau de chemins, discret sous les grands sentiers
+        p = lissee(c["pts"])
+        if c["rang"] == "chemin":
+            d.line(p, fill=(236, 214, 170, 215), width=max(int(4 * k), 1), joint="curve")
+        elif c["rang"] == "sentier":
+            tirets(d, p, 13 * k, 9 * k, (240, 222, 184, 205), max(int(3 * k), 1))
+        else:
+            tirets(d, p, 4 * k, 9 * k, (240, 222, 184, 170), max(int(3 * k), 1))
     for c in meta["sentiers"]:
         tirets(d, lissee(c), 20 * k, 13 * k, (50, 30, 16, 220), int(9 * k))
         tirets(d, lissee(c), 20 * k, 13 * k, (255, 196, 130, 255), int(4 * k))
@@ -394,7 +419,7 @@ def carte():
     pl.occupe(ex - 44 * k, ey - 78 * k, ex + 4 * km1 + 90 * k, ey + 46 * k)
 
     # repères (réservés avant les noms)
-    hauts = {n: meta["lieux"][f[4]]["px"] for n, f in FICHES.items()}
+    hauts = {n: meta["lieux"][FICHES[n][4]]["px"] for n in presentes(meta)}
     autres = {c: v for c, v in meta["lieux"].items() if not v["haut"] and c != "plantation" and c != "hameau_levee"}
     for x, y, _z in hauts.values():
         pl.rond(x, y, 30 * k)
@@ -427,7 +452,8 @@ def carte():
         ax, ay = z["px"][0], z["px"][1]
         noms = {8: ["PINÈDES ET", "TOURBIÈRES"], 3: ["FORÊT", "DES GÉANTS"], 4: ["MONTS DE", "LA BRUME"],
                 6: ["TERRES", "ROUGES"], 9: ["PRAIRIES", "FLEURIES"], 1: ["HAUTES", "MONTAGNES"],
-                12: ["ROUTE DU", "FLEUVE"], 13: ["GARDEN", "DISTRICT"], 14: ["VIEUX", "CARRÉ"]}.get(n, [FICHES[n][0].upper()])
+                12: ["ROUTE DU", "FLEUVE"], 13: ["GARDEN", "DISTRICT"], 14: ["VIEUX", "CARRÉ"],
+                16: ["ZONE", "INDUSTRIELLE"]}.get(n, [FICHES[n][0].upper()])
         t = 60 if n not in (13,) else 50
         lignes = [(s_, police(t * k, "g"), CREME, 5 * k) for s_ in noms]
         w, h, _ = mesurer(lignes)
@@ -445,7 +471,8 @@ def carte():
                "chute_voile": "La chute du Voile", "sources": "Sources chaudes", "arche": "La grande arche",
                "ile_ruines": "L'île aux ruines", "carnivores": "Plantes carnivores", "monarques": "Chêne aux monarques",
                "cypres": "Cathédrale de cyprès", "oiseaux": "L'île aux oiseaux", "allee": "Allée de chênes",
-               "voute": "Voûte du tramway", "cathedrale": "La cathédrale", "phare": "Le grand phare"}[FICHES[n][4]]
+               "voute": "Voûte du tramway", "cathedrale": "La cathédrale", "phare": "Le grand phare",
+               "gare_triage": "Gare de triage", "faubourg": "Les vérandas"}[FICHES[n][4]]
         lignes = [(nom, police(48 * k, "gi"), OR, 0)]
         w, h, _ = mesurer(lignes)
         r = pl.placer(x, y, w + 8 * k, h, ecarts=[e * k for e in (32, 56, 90, 140, 200, 280, 380, 500)])
@@ -521,7 +548,8 @@ def legende(plan, meta, monde, k):
     colonnes, marge = 2, int(90 * k)
     cw = (W - marge * 2 - int(80 * k)) // colonnes
     haut_fiche = int(440 * k)
-    rangs = 8
+    numeros = presentes(vues=True)
+    rangs = (len(numeros) + 1) // 2
     bas = int(170 * k) + rangs * haut_fiche + int(910 * k)
     page = Image.new("RGB", (W, H + bas), fond_c)
     # grain de papier
@@ -535,9 +563,10 @@ def legende(plan, meta, monde, k):
     d.rectangle((0, 0, W - 1, H - 1), outline=brun, width=int(16 * k))
     d.rectangle((int(16 * k), int(16 * k), W - int(16 * k), H - int(16 * k)), outline=(214, 176, 110), width=int(6 * k))
     d.rectangle((0, H, W, H + int(12 * k)), fill=brun)
-    d.text((W / 2, H + 92 * k), "Quinze paysages, quinze caractères", font=police(96 * k, "g"), fill=brun, anchor="mm")
-    for i, n in enumerate(range(1, 16)):
-        col, rang = i // 8, i % 8
+    mot = NOMBRES.get(len(numeros), str(len(numeros)))
+    d.text((W / 2, H + 92 * k), "%s paysages, %s caractères" % (mot, mot.lower()), font=police(96 * k, "g"), fill=brun, anchor="mm")
+    for i, n in enumerate(numeros):
+        col, rang = i // rangs, i % rangs
         x = marge + col * (cw + int(80 * k))
         y = H + int(180 * k) + rang * haut_fiche
         nom, haut, flore, faune, cle = FICHES[n]
@@ -574,7 +603,7 @@ def legende(plan, meta, monde, k):
     xs_, pas = marge + int(20 * k), int(84 * k)
 
     def symbole(i, dessin, texte):
-        col, rang = i // 4, i % 4
+        col, rang = i // 5, i % 5
         x = xs_ + col * int(740 * k)
         yy = sy + rang * pas
         dessin(x, yy)
@@ -586,6 +615,12 @@ def legende(plan, meta, monde, k):
 
     def l_sentier(x, yy):
         tirets(d, [(x, yy), (x + 100 * k, yy)], 22 * k, 14 * k, (150, 80, 30), int(10 * k))
+
+    def l_chemin(x, yy):
+        d.line([(x, yy), (x + 100 * k, yy)], fill=(150, 116, 70), width=int(7 * k))
+
+    def l_sente(x, yy):
+        tirets(d, [(x, yy), (x + 100 * k, yy)], 6 * k, 12 * k, (150, 100, 60), int(7 * k))
 
     def l_rail(x, yy):
         d.line([(x, yy), (x + 100 * k, yy)], fill=(32, 26, 26), width=int(14 * k))
@@ -607,7 +642,8 @@ def legende(plan, meta, monde, k):
     def l_trans(x, yy):
         pastille(d, x + 50 * k, yy, 32 * k, "A", (60, 70, 92))
 
-    for i, (dessin, texte) in enumerate(((l_route, "route"), (l_sentier, "sentier"), (l_rail, "voie ferrée"), (l_limite, "limite dans l'eau"),
+    for i, (dessin, texte) in enumerate(((l_route, "route"), (l_chemin, "chemin de terre"), (l_sentier, "sentier"), (l_sente, "sente"),
+                                         (l_rail, "voie ferrée"), (l_limite, "limite dans l'eau"),
                                          (l_etoile, "haut lieu"), (l_lieu, "lieu à découvrir"), (l_sommet, "sommet"), (l_trans, "transition"))):
         symbole(i, dessin, texte)
     tx = marge + int(1560 * k)
@@ -645,22 +681,26 @@ MOMENTS = {1: "l'aube : les sommets virent au rose", 2: "la nuit claire, sous l'
            6: "le couchant : la roche s'embrase", 7: "l'aube : lac miroir et nappes de brume", 8: "le petit matin voilé",
            9: "le printemps, sous de grands nuages", 10: "le crépuscule aux lucioles",
            11: "le soir : grands vols sur les lagunes", 12: "la fin du jour sur la levée", 13: "le printemps, après la pluie",
-           14: "l'heure bleue et les réverbères", 15: "le lever du soleil sur la mer"}
+           14: "l'heure bleue et les réverbères", 15: "le lever du soleil sur la mer",
+           16: "le soir : lampes, vapeur et fumées sur le fleuve", 17: "la fin d'après-midi, les gens sur les vérandas"}
 
 
 def planche():
     cw, ch = 1600, 1000
-    cols, rangs, jeu, tete = 3, 5, 28, 330
+    numeros = presentes(vues=True)
+    cols, jeu, tete = 3, 28, 330
+    rangs = (len(numeros) + cols - 1) // cols
     bas_t = 190
     W = cols * cw + (cols + 1) * jeu
     H = tete + rangs * (ch + bas_t + jeu) + jeu
     page = Image.new("RGB", (W, H), (14, 22, 36))
     d = ImageDraw.Draw(page)
-    d.text((W / 2, 130), "QUINZE PAYSAGES, QUINZE HEURES", font=police(128, "g"), fill=CREME, anchor="mm")
+    mot = NOMBRES.get(len(numeros), str(len(numeros))).upper()
+    d.text((W / 2, 130), "%s PAYSAGES, %s HEURES" % (mot, mot), font=police(128, "g"), fill=CREME, anchor="mm")
     d.text((W / 2, 250), "Chaque zone à son plus beau moment, avec sa flore et sa faune", font=police(64, "i"), fill=OR, anchor="mm")
-    for n in range(1, 16):
-        x = jeu + ((n - 1) % cols) * (cw + jeu)
-        y = tete + ((n - 1) // cols) * (ch + bas_t + jeu)
+    for i_, n in enumerate(numeros):
+        x = jeu + (i_ % cols) * (cw + jeu)
+        y = tete + (i_ // cols) * (ch + bas_t + jeu)
         im, _ = zone_dev(n)
         page.paste(im.resize((cw, ch), Image.LANCZOS), (x, y))
         d.rectangle((x, y + ch, x + cw, y + ch + bas_t), fill=(232, 220, 192))
@@ -681,7 +721,8 @@ def planche():
 
 # ------------------------------------------------------------------ vues rapprochées en grand
 NOMS_VUES = {1: "glaciers", 2: "fjords", 3: "geants", 4: "brume", 5: "gorges", 6: "rouges", 7: "lac", 8: "tourbieres",
-             9: "prairies", 10: "bayou", 11: "delta", 12: "plantation", 13: "garden", 14: "ville", 15: "phare"}
+             9: "prairies", 10: "bayou", 11: "delta", 12: "plantation", 13: "garden", 14: "ville", 15: "phare",
+             16: "industrie", 17: "faubourgs"}
 
 
 def vue(n):

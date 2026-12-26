@@ -17,17 +17,705 @@
  ],
  "moment": "la fin d'après-midi d'automne",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "feuilles mortes rousses et brunes",
+     "part_pct": 45,
+     "couleur": "#8A5228",
+     "texture": "montagne:forest_leaves_02",
+     "ou": "sous les feuillus"
+    },
+    {
+     "matiere": "sol forestier à aiguilles",
+     "part_pct": 15,
+     "couleur": "#5A4632",
+     "texture": "montagne:forrest_ground_01",
+     "ou": "sous les sapins"
+    },
+    {
+     "matiere": "roche moussue",
+     "part_pct": 15,
+     "couleur": "#6A705A",
+     "texture": "montagne:mossy_rock",
+     "ou": "crêtes, torrent, ressauts"
+    },
+    {
+     "matiere": "pré d'automne",
+     "part_pct": 15,
+     "couleur": "#9A8A48",
+     "texture": "montagne:aerial_grass_rock",
+     "ou": "autour du lac et du hameau"
+    },
+    {
+     "matiere": "sentier rocailleux",
+     "part_pct": 5,
+     "couleur": "#8A7660",
+     "texture": "montagne:rocky_trail_02",
+     "ou": "chemins"
+    },
+    {
+     "matiere": "galets secs",
+     "part_pct": 5,
+     "couleur": "#9A9488",
+     "texture": "montagne:dry_river_pebbles",
+     "ou": "lit du torrent"
+    }
+   ],
+   "relief": "rochers affleurants, racines, marches naturelles de 10 à 40 cm",
+   "mouillure": "mouillé 0,3 à 0,6 : feuilles luisantes, flaques sur les sentiers après pluie",
+   "transitions": "zone déjà construite : docs/MONTAGNE.md fait foi pour le détail ; vers le bas, érables et bouleaux puis pins et tourbe"
+  },
+  "arbres": [
+   {
+    "espece": "érable rouge",
+    "nom_latin": "Acer rubrum",
+    "hauteur_m": [
+     8,
+     18
+    ],
+    "tronc_cm": [
+     15,
+     60
+    ],
+    "par_ha": [
+     100,
+     250
+    ],
+    "couleurs": [
+     "#A8301C",
+     "#D86A20",
+     "#C89A28"
+    ],
+    "modele": "montagne:mt_feuillu_a, mt_jeune_feuillu",
+    "ou": "mi-pente, bords du lac"
+   },
+   {
+    "espece": "chêne",
+    "nom_latin": "Quercus rubra, Q. alba",
+    "hauteur_m": [
+     10,
+     17
+    ],
+    "tronc_cm": [
+     20,
+     80
+    ],
+    "par_ha": [
+     80,
+     200
+    ],
+    "couleurs": [
+     "#8A4A20",
+     "#B07828"
+    ],
+    "modele": "montagne:mt_feuillu_c, mt_feuillu_nu_b",
+    "ou": "versants sud"
+   },
+   {
+    "espece": "bouleau jaune et blanc",
+    "nom_latin": "Betula alleghaniensis, B. papyrifera",
+    "hauteur_m": [
+     10,
+     18
+    ],
+    "tronc_cm": [
+     10,
+     40
+    ],
+    "par_ha": [
+     40,
+     150
+    ],
+    "couleurs": [
+     "#D8A828",
+     "#D8D2C4"
+    ],
+    "modele": "montagne:mt_feuillu_b, mt_feuillu_nu",
+    "ou": "creux frais"
+   },
+   {
+    "espece": "sapin et épicéa rouge",
+    "nom_latin": "Abies fraseri, Picea rubens",
+    "hauteur_m": [
+     8,
+     25
+    ],
+    "tronc_cm": [
+     15,
+     60
+    ],
+    "par_ha": [
+     80,
+     500
+    ],
+    "couleurs": [
+     "#2C4A34"
+    ],
+    "modele": "montagne:mt_sapin_a/b/c, mt_jeune_sapin",
+    "ou": "au-dessus de 300 m, versants nord"
+   },
+   {
+    "espece": "pin",
+    "nom_latin": "Pinus strobus",
+    "hauteur_m": [
+     8,
+     22
+    ],
+    "tronc_cm": [
+     20,
+     70
+    ],
+    "par_ha": [
+     20,
+     80
+    ],
+    "couleurs": [
+     "#3E5A40"
+    ],
+    "modele": "montagne:mt_pin, mt_jeune_pin",
+    "ou": "crêtes sèches"
+   },
+   {
+    "espece": "arbres nus et chandelles",
+    "nom_latin": "-",
+    "hauteur_m": [
+     6,
+     17
+    ],
+    "par_ha": [
+     20,
+     60
+    ],
+    "couleurs": [
+     "#8A847A"
+    ],
+    "modele": "montagne:mt_feuillu_nu, mt_chandelle, mt_loin_nu",
+    "ou": "crêtes et bord de tourbière"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "arbustes d'automne",
+    "nom_latin": "Vaccinium, Hamamelis",
+    "hauteur_m": [
+     0.4,
+     2
+    ],
+    "par_ha": [
+     500,
+     1500
+    ],
+    "couleurs": [
+     "#8A2E1E",
+     "#B08A2A",
+     "#6A6A30"
+    ],
+    "modele": "montagne:mt_arbuste_a/b",
+    "ou": "lisières et sous-bois clair"
+   },
+   {
+    "espece": "kalmia et rhododendron",
+    "nom_latin": "Kalmia latifolia",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     50,
+     300
+    ],
+    "couleurs": [
+     "#2E4A2A"
+    ],
+    "modele": "M:kalmia persistant",
+    "ou": "bords du torrent"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "fougère sèche et verte",
+    "nom_latin": "Dryopteris, Pteridium",
+    "hauteur_m": [
+     0.3,
+     1
+    ],
+    "touffes_m2": 1.2,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#9A6A2A",
+     "#6A7A34"
+    ],
+    "modele": "montagne:mt_fougere_a/b, mt_litiere_fougere",
+    "ou": "sous-bois"
+   },
+   {
+    "espece": "herbe de pré jaunie",
+    "nom_latin": "Schizachyrium, Danthonia",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 8,
+    "couvert_pct": 55,
+    "couleurs": [
+     "#B09050",
+     "#8A8A44"
+    ],
+    "modele": "montagne:mt_herbe_pre, mt_herbe_seche, mt_touffe",
+    "ou": "clairières"
+   },
+   {
+    "espece": "fleurs tardives (asters, verge d'or)",
+    "nom_latin": "Symphyotrichum, Solidago",
+    "hauteur_m": [
+     0.3,
+     0.9
+    ],
+    "touffes_m2": 0.6,
+    "couvert_pct": 8,
+    "couleurs": [
+     "#7A5AB0",
+     "#D8A81E"
+    ],
+    "modele": "montagne:mt_fleurs",
+    "ou": "prés et talus"
+   },
+   {
+    "espece": "jonc",
+    "nom_latin": "Juncus",
+    "hauteur_m": [
+     0.4,
+     1.2
+    ],
+    "touffes_m2": 2,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#6A7A34",
+     "#C0A05A"
+    ],
+    "modele": "montagne:mt_jonc",
+    "ou": "rives du lac"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "tas de feuilles et brindilles",
+    "taille_m": [
+     0.3,
+     1
+    ],
+    "par_ha": [
+     200,
+     700
+    ],
+    "couleur": "#9A5A28",
+    "modele": "montagne:mt_feuilles_mortes",
+    "ou": "creux et pied des rochers"
+   },
+   {
+    "objet": "troncs et souches moussus",
+    "taille_m": [
+     1,
+     8
+    ],
+    "par_ha": [
+     20,
+     60
+    ],
+    "couleur": "#5A5A3A",
+    "modele": "montagne:mt_tronc, mt_souche, mt_racine",
+    "ou": "sous-bois"
+   },
+   {
+    "objet": "branches sèches",
+    "taille_m": [
+     0.5,
+     2
+    ],
+    "par_ha": [
+     100,
+     300
+    ],
+    "couleur": "#8A7A64",
+    "modele": "montagne:mt_branches",
+    "ou": "sous-bois"
+   },
+   {
+    "objet": "champignons",
+    "taille_m": [
+     0.02,
+     0.2
+    ],
+    "par_ha": [
+     30,
+     200
+    ],
+    "couleur": "#A8481E",
+    "modele": "montagne:mt_champignon_a/b/c",
+    "ou": "humus et souches"
+   },
+   {
+    "objet": "feuilles flottantes",
+    "taille_m": [
+     0.05,
+     0.1
+    ],
+    "par_ha": [
+     500,
+     3000
+    ],
+    "couleur": "#B06A20",
+    "modele": "montagne:mt_feuilles_flottantes",
+    "ou": "remous et rives"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs moussus",
+    "taille_m": [
+     0.5,
+     3
+    ],
+    "par_ha": [
+     30,
+     150
+    ],
+    "couleur": "#6A6E5E",
+    "modele": "montagne:mt_roc_*, mt_bloc",
+    "ou": "torrent et pentes"
+   },
+   {
+    "objet": "parois et bancs de roche",
+    "taille_m": [
+     3,
+     30
+    ],
+    "par_ha": [
+     2,
+     10
+    ],
+    "couleur": "#76706A",
+    "modele": "montagne:mt_parm_a-d, mt_paroi_a-c",
+    "ou": "gorge de la chute, crêtes"
+   },
+   {
+    "objet": "cailloux et galets",
+    "taille_m": [
+     0.1,
+     0.5
+    ],
+    "par_ha": [
+     1000,
+     6000
+    ],
+    "couleur": "#8E867A",
+    "modele": "montagne:mt_caillou_a/b/c, mt_galet",
+    "ou": "lit et sentiers"
+   }
+  ],
+  "eau": [
+   {
+    "type": "lac aux Corbeaux",
+    "couleur": "#16303A, miroir sombre",
+    "voit_jusqu_a_m": 2,
+    "profondeur_m": [
+     0.3,
+     25
+    ],
+    "mouvement": "calme, risées ; brume qui fume à l'aube",
+    "rives": "joncs, galets, ponton"
+   },
+   {
+    "type": "torrent et chute du Voile",
+    "couleur": "clair ambré #6A5232, écume blanche",
+    "voit_jusqu_a_m": 1.5,
+    "profondeur_m": [
+     0.1,
+     1.5
+    ],
+    "mouvement": "1 à 3 m/s, ressauts ; chute de plus de 100 m à embruns permanents",
+    "rives": "blocs mouillés, mousse"
+   }
+  ],
+  "vent": {
+   "direction": "ouest à nord-ouest",
+   "moyenne_ms": [
+    1.5,
+    5
+   ],
+   "rafales_ms": [
+    8,
+    14
+   ],
+   "selon_l_heure": "calme à l'aube, se lève vers 10 h",
+   "effets": "pluie de feuilles rousses par rafales, cimes qui ondulent, fumées des cheminées couchées"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     2,
+     8
+    ],
+    "apres_midi": [
+     11,
+     17
+    ]
+   },
+   "temps_pct": {
+    "degage": 30,
+    "nuageux": 25,
+    "couvert": 20,
+    "bruine": 8,
+    "pluie": 7,
+    "brume": 10
+   },
+   "brume": "nappes dans les vallées de 5 h à 10 h ; visibilité 100 à 800 m dans la nappe, crêtes dégagées au-dessus",
+   "pluie_neige": "pluie froide ; givre rare au matin",
+   "particules": "feuilles en vol, buée le matin",
+   "lumiere": "soleil bas doré, ombres bleues, lointains en crêtes bleutées"
+  },
+  "sons": [
+   {
+    "son": "forêt d'automne : feuillage sec",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle selon le vent",
+    "fichier": "synthese:fond_feuillage ; montagne:mt_vent"
+   },
+   {
+    "son": "torrent",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 80,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_torrent"
+   },
+   {
+    "son": "chute",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 400,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_chute"
+   },
+   {
+    "son": "roue du moulin",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 40,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_roue"
+   },
+   {
+    "son": "feu et cheminées",
+    "genre": "localisé",
+    "heures": "17-8",
+    "portee_m": 15,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_feu"
+   },
+   {
+    "son": "corbeaux",
+    "genre": "ponctuel",
+    "heures": "7-18",
+    "portee_m": 300,
+    "cadence": "toutes les 30 à 120 s",
+    "fichier": "M:croassements"
+   },
+   {
+    "son": "dindons qui glougloutent",
+    "genre": "ponctuel",
+    "heures": "6-10 et 16-19",
+    "portee_m": 120,
+    "cadence": "toutes les 1 à 3 min",
+    "fichier": "M:dindon"
+   },
+   {
+    "son": "chouette rayée",
+    "genre": "ponctuel",
+    "heures": "19-5",
+    "portee_m": 300,
+    "cadence": "toutes les 1 à 4 min",
+    "fichier": "bayou:bayou_chouette_1"
+   },
+   {
+    "son": "pas dans les feuilles mortes",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 12,
+    "cadence": "à chaque pas",
+    "fichier": "pas_tinyworlds (feuilles)"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "cerf de Virginie",
+    "nom_latin": "Odocoileus virginianus",
+    "effectif": "8 à 20 par km2",
+    "groupe": "biches en groupe de 2 à 5, mâle seul",
+    "heures": "aube et soir",
+    "habitat": "clairières, lac",
+    "comportement": "broutent, boivent",
+    "reaction_joueur": {
+     "distance_m": 22,
+     "action": "queue blanche levée, bonds et disparition sous bois"
+    },
+    "modele": "bayou:cerf, biche (déjà dans la zone)"
+   },
+   {
+    "espece": "dindon sauvage",
+    "nom_latin": "Meleagris gallopavo",
+    "effectif": "5 à 15 par km2",
+    "groupe": "bandes de 6 à 20",
+    "heures": "6-18, perchés la nuit",
+    "habitat": "litière",
+    "comportement": "grattent les feuilles en avançant",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "courent, puis vol court"
+    },
+    "modele": "bayou:dindon"
+   },
+   {
+    "espece": "castor",
+    "nom_latin": "Castor canadensis",
+    "effectif": "1 famille par 500 m de rive calme",
+    "groupe": "famille",
+    "heures": "soir, nuit, aube",
+    "habitat": "anse du lac",
+    "comportement": "nage, tire des branches, claque la queue",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "claque l'eau et plonge"
+    },
+    "modele": "M:castor",
+    "a_verifier": "très raréfié dans les Appalaches en 1926"
+   },
+   {
+    "espece": "faucon et buse",
+    "nom_latin": "Falco peregrinus, Buteo jamaicensis",
+    "effectif": "2 à 4 en vue",
+    "groupe": "seuls",
+    "heures": "9-17",
+    "habitat": "crêtes",
+    "comportement": "planent, piquent",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférents"
+    },
+    "modele": "bayou:buse"
+   },
+   {
+    "espece": "vautour à tête rouge",
+    "nom_latin": "Cathartes aura",
+    "effectif": "3 à 8",
+    "groupe": "en ronde",
+    "heures": "10-17",
+    "habitat": "ascendances",
+    "comportement": "cercles lents",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférents"
+    },
+    "modele": "bayou:vautour"
+   },
+   {
+    "espece": "héron",
+    "nom_latin": "Ardea herodias",
+    "effectif": "1 à 3",
+    "groupe": "seul",
+    "heures": "6-19",
+    "habitat": "rives du lac",
+    "comportement": "guette immobile",
+    "reaction_joueur": {
+     "distance_m": 14,
+     "action": "s'envole au ras de l'eau"
+    },
+    "modele": "bayou:heron_guet"
+   },
+   {
+    "espece": "écureuil gris",
+    "nom_latin": "Sciurus carolinensis",
+    "effectif": "3 à 8 par ha",
+    "groupe": "seul",
+    "heures": "7-18",
+    "habitat": "chênes",
+    "comportement": "enterre des glands",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "grimpe"
+    },
+    "modele": "bayou:ecureuil"
+   },
+   {
+    "espece": "truite",
+    "nom_latin": "Salvelinus fontinalis",
+    "effectif": "quelques-unes par vasque",
+    "groupe": "bancs lâches",
+    "heures": "6-20",
+    "habitat": "vasques",
+    "comportement": "gobages, sauts",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "filent sous les blocs"
+    },
+    "modele": "bayou:poisson (réduit)"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "terre battue et pierre, bande d'herbe au milieu",
+    "couleur": "#96704E",
+    "largeur_m": 3,
+    "bords": "fossé, talus moussu, lierre"
+   },
+   "sentier": {
+    "matiere": "terre brune et racines ; dalles de schiste aux raidillons",
+    "couleur": "#96704E",
+    "largeur_m": 0.9,
+    "bords": "fougères, myrtilles, mousse"
+   },
+   "sente": {
+    "matiere": "coulée dans la fougère",
+    "couleur": "#86684A",
+    "largeur_m": 0.35,
+    "bords": "fougères jusqu'à la taille"
+   },
+   "ouvrages": [
+    "pont de bois à garde-corps (modèle des Monts déjà construit)",
+    "gué de grosses pierres",
+    "lacets sur les pentes"
+   ],
+   "reperes": [
+    "croix de chemin et bornes moussues",
+    "piles de bûches",
+    "poteau indicateur à planchettes"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 1,
+   "largeur_m": 700,
+   "ce_qui_change": "sapins, alpages, éboulis ; pluie froide puis neige"
+  },
+  {
+   "vers_zone": 5,
+   "largeur_m": 500,
+   "ce_qui_change": "la rivière s'encaisse, érables puis genévriers ; soleil plus franc"
+  },
+  {
+   "vers_zone": 7,
+   "largeur_m": 600,
+   "ce_qui_change": "collines boisées jusqu'à l'eau ; brume du matin"
+  },
+  {
+   "vers_zone": 8,
+   "largeur_m": 600,
+   "ce_qui_change": "érables et bouleaux puis pins et tourbe rouge ; sol gorgé d'eau"
+  }
+ ]
 }

@@ -17,17 +17,512 @@
  ],
  "moment": "le soir : grands vols au-dessus des lagunes",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "vase grise et limon",
+     "part_pct": 40,
+     "couleur": "#7A6E56",
+     "texture": "bayou:brown_mud_03 (gris)",
+     "ou": "bancs découverts à marée basse"
+    },
+    {
+     "matiere": "marais à herbes dorées",
+     "part_pct": 35,
+     "couleur": "#C4AC52",
+     "texture": "M:tapis de spartine",
+     "ou": "platières"
+    },
+    {
+     "matiere": "sable et débris de coquilles",
+     "part_pct": 15,
+     "couleur": "#D8CCA4",
+     "texture": "bayou:damp_sand ; M:coquilles",
+     "ou": "bords du golfe"
+    },
+    {
+     "matiere": "levées de terre boisées",
+     "part_pct": 10,
+     "couleur": "#6A7A40",
+     "texture": "bayou:forest_leaves_03",
+     "ou": "rives des bras"
+    }
+   ],
+   "relief": "moins de 1 m de relief ; chenaux de 2 à 60 m",
+   "mouillure": "tout est humide ; la marée (30 à 50 cm) noie les bords",
+   "transitions": "vers les prairies : les roseaux deviennent herbages ; vers la route du fleuve : levée puis premiers champs de canne"
+  },
+  "arbres": [
+   {
+    "espece": "saule noir des levées",
+    "nom_latin": "Salix nigra",
+    "hauteur_m": [
+     4,
+     12
+    ],
+    "tronc_cm": [
+     15,
+     50
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleurs": [
+     "#8EA24A"
+    ],
+    "modele": "carte:saule ; M:saule noir",
+    "ou": "atterrissements neufs"
+   },
+   {
+    "espece": "palétuvier noir",
+    "nom_latin": "Avicennia germinans",
+    "hauteur_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     0,
+     400
+    ],
+    "couleurs": [
+     "#6A8060"
+    ],
+    "modele": "M:palétuvier bas et pneumatophores",
+    "ou": "bords salés du sud",
+    "a_verifier": "rare et gélif en Louisiane"
+   },
+   {
+    "espece": "chênes morts sur les cheniers",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     4,
+     12
+    ],
+    "par_ha": [
+     2,
+     15
+    ],
+    "couleurs": [
+     "#A89A86",
+     "#4A6A32"
+    ],
+    "modele": "bayou:chene9 (dépouillé) ; M:chêne torturé par le sel",
+    "ou": "rares buttes de coquilles"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "palmier nain",
+    "nom_latin": "Sabal minor",
+    "hauteur_m": [
+     0.6,
+     1.8
+    ],
+    "par_ha": [
+     50,
+     500
+    ],
+    "couleurs": [
+     "#6A8A40"
+    ],
+    "modele": "bayou:palmetto0-2",
+    "ou": "levées"
+   },
+   {
+    "espece": "baccharis",
+    "nom_latin": "Baccharis halimifolia",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     50,
+     300
+    ],
+    "couleurs": [
+     "#8A9A64"
+    ],
+    "modele": "M:baccharis",
+    "ou": "lisières salées"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "roseau commun",
+    "nom_latin": "Phragmites australis",
+    "hauteur_m": [
+     2,
+     4
+    ],
+    "touffes_m2": 8,
+    "couvert_pct": 60,
+    "couleurs": [
+     "#CEB254",
+     "#A89A6A"
+    ],
+    "modele": "carte:roseau ; bayou:roseaux0-2 (dorés, 1,4 fois plus hauts)",
+    "ou": "bords des bras"
+   },
+   {
+    "espece": "spartine",
+    "nom_latin": "Spartina alterniflora",
+    "hauteur_m": [
+     0.4,
+     1.2
+    ],
+    "touffes_m2": 20,
+    "couvert_pct": 85,
+    "couleurs": [
+     "#B6A850",
+     "#708040"
+    ],
+    "modele": "M:spartine",
+    "ou": "platières salées"
+   },
+   {
+    "espece": "jacinthe d'eau et sagittaire",
+    "nom_latin": "Eichhornia, Sagittaria",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 4,
+    "couvert_pct": 50,
+    "couleurs": [
+     "#5A8A38",
+     "#B0A0E0"
+    ],
+    "modele": "bayou:jacinthes0-4 ; M:sagittaire",
+    "ou": "bras d'eau douce"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bois flotté",
+    "taille_m": [
+     0.5,
+     8
+    ],
+    "par_ha": [
+     20,
+     120
+    ],
+    "couleur": "#B0A692",
+    "modele": "bayou:dead_tree_trunk, dry_branches_medium_01 (teinte pâle)",
+    "ou": "bords du golfe et levées"
+   },
+   {
+    "objet": "laisses de coquilles et roseaux secs",
+    "taille_m": [
+     0.05,
+     1
+    ],
+    "par_ha": [
+     500,
+     3000
+    ],
+    "couleur": "#D0C090",
+    "modele": "M:laisse de roseaux et coquilles",
+    "ou": "ligne de marée"
+   },
+   {
+    "objet": "nids de brindilles et guano",
+    "taille_m": [
+     0.3,
+     0.8
+    ],
+    "par_ha": [
+     200,
+     1500
+    ],
+    "couleur": "#D8D4C0",
+    "modele": "carte:nids ; M:nid détaillé avec oeufs",
+    "ou": "île aux oiseaux"
+   },
+   {
+    "objet": "casiers à crabes et pieux",
+    "taille_m": [
+     0.5,
+     3
+    ],
+    "couleur": "#6A5A48",
+    "modele": "procédural (bois)",
+    "ou": "près des cabanes flottantes"
+   }
+  ],
+  "rochers": "aucun : aucune roche : vase, sable et coquilles",
+  "eau": [
+   {
+    "type": "bras du delta",
+    "couleur": "brun doré limoneux #7A7258",
+    "voit_jusqu_a_m": 0.2,
+    "profondeur_m": [
+     0.5,
+     8
+    ],
+    "mouvement": "0,3 à 1 m/s vers le golfe, marée qui freine",
+    "rives": "roseaux, vase lisse, bulles"
+   },
+   {
+    "type": "lagunes",
+    "couleur": "#5A8C80",
+    "voit_jusqu_a_m": 0.6,
+    "profondeur_m": [
+     0.3,
+     2
+    ],
+    "mouvement": "clapot court",
+    "rives": "spartine, huîtrières"
+   },
+   {
+    "type": "golfe au large",
+    "couleur": "#46988C puis #0E3A5C",
+    "voit_jusqu_a_m": 3,
+    "profondeur_m": [
+     5,
+     40
+    ],
+    "mouvement": "houle 0,3 à 1 m, panache de limon",
+    "rives": "plages de coquilles"
+   }
+  ],
+  "vent": {
+   "direction": "sud-est (golfe)",
+   "moyenne_ms": [
+    3,
+    7
+   ],
+   "rafales_ms": [
+    12,
+    20
+   ],
+   "selon_l_heure": "faible à l'aube, brise soutenue dès 11 h",
+   "effets": "mer d'herbes dorées qui ondule, odeur de sel et de vase"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     25,
+     27
+    ],
+    "apres_midi": [
+     31,
+     34
+    ]
+   },
+   "temps_pct": {
+    "degage": 40,
+    "nuageux": 30,
+    "couvert": 5,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 5
+   },
+   "brume": "brume de rayonnement à l'aube sur les bras",
+   "pluie_neige": "orages venus du golfe, trombes rares au loin",
+   "particules": "embruns, moucherons, plumes sur l'île aux oiseaux",
+   "lumiere": "grands ciels, couchant orange sur les lagunes"
+  },
+  "sons": [
+   {
+    "son": "roseaux au vent",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:froissement des roseaux"
+   },
+   {
+    "son": "colonie de pélicans et d'ibis",
+    "genre": "localisé",
+    "heures": "5-20",
+    "portee_m": 400,
+    "cadence": "continu",
+    "fichier": "M:colonie d'oiseaux d'eau"
+   },
+   {
+    "son": "goélands et sternes",
+    "genre": "ponctuel",
+    "heures": "6-19",
+    "portee_m": 200,
+    "cadence": "toutes les 5 à 20 s",
+    "fichier": "synthese:mouette ; M:sternes"
+   },
+   {
+    "son": "souffle de dauphin",
+    "genre": "ponctuel",
+    "heures": "6-20",
+    "portee_m": 80,
+    "cadence": "toutes les 20 à 90 s en barque",
+    "fichier": "M:souffle de dauphin"
+   },
+   {
+    "son": "clapot contre les cabanes flottantes",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 30,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_clapotis_0"
+   },
+   {
+    "son": "cloche de bouée et sirène de vapeur au loin",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 3000,
+    "cadence": "toutes les 5 à 15 min",
+    "fichier": "synthese:corne_bateau ; M:cloche de bouée"
+   },
+   {
+    "son": "accordéon du soir aux cabanes",
+    "genre": "localisé",
+    "heures": "18-23",
+    "portee_m": 150,
+    "cadence": "airs de 3 min",
+    "fichier": "magie:two-step (composé pour le jeu)"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "pélican brun et blanc",
+    "nom_latin": "Pelecanus occidentalis, P. erythrorhynchos",
+    "effectif": "300 à 800 sur l'île aux oiseaux",
+    "groupe": "colonie ; vols en file de 5 à 20",
+    "heures": "6-19",
+    "habitat": "île et bras",
+    "comportement": "planent au ras de l'eau, plongent en piqué",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "se lèvent par vagues"
+    },
+    "modele": "carte:pelicans ; M:pélican animé"
+   },
+   {
+    "espece": "ibis blanc et spatule",
+    "nom_latin": "Eudocimus albus, Platalea ajaja",
+    "effectif": "200 à 600",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "platières",
+    "comportement": "sondent la vase en marchant",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "envol groupé"
+    },
+    "modele": "bayou:ibis, spatule"
+   },
+   {
+    "espece": "grand dauphin",
+    "nom_latin": "Tursiops truncatus",
+    "effectif": "3 à 10",
+    "groupe": "groupe",
+    "heures": "6-20",
+    "habitat": "embouchures",
+    "comportement": "font surface, accompagnent la barque",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "suivent ou plongent"
+    },
+    "modele": "M:dauphin"
+   },
+   {
+    "espece": "crabe bleu",
+    "nom_latin": "Callinectes sapidus",
+    "effectif": "2 à 10 par m de rive en vue",
+    "groupe": "seuls",
+    "heures": "0-24",
+    "habitat": "eau de moins de 50 cm",
+    "comportement": "marchent de côté, pinces levées",
+    "reaction_joueur": {
+     "distance_m": 1.5,
+     "action": "reculent sous l'eau"
+    },
+    "modele": "bayou:crustace (crabe)"
+   },
+   {
+    "espece": "alligator",
+    "nom_latin": "Alligator mississippiensis",
+    "effectif": "1 pour 10 ha (eau douce seulement)",
+    "groupe": "seul",
+    "heures": "9-17",
+    "habitat": "bras d'eau douce",
+    "comportement": "au soleil",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "glisse à l'eau"
+    },
+    "modele": "bayou:alligator"
+   },
+   {
+    "espece": "mulet",
+    "nom_latin": "Mugil cephalus",
+    "effectif": "bancs",
+    "groupe": "bancs",
+    "heures": "6-20",
+    "habitat": "lagunes",
+    "comportement": "sauts répétés",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "s'éloignent"
+    },
+    "modele": "bayou:poisson"
+   },
+   {
+    "espece": "rat musqué et loutre",
+    "nom_latin": "Ondatra, Lontra",
+    "effectif": "rares à communs",
+    "groupe": "seuls",
+    "heures": "aube et soir",
+    "habitat": "herbiers",
+    "comportement": "nagent",
+    "reaction_joueur": {
+     "distance_m": 12,
+     "action": "plongent"
+    },
+    "modele": "M:rat musqué"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "aucun au-delà du village : on circule en bateau",
+    "couleur": "-",
+    "largeur_m": 0,
+    "bords": "-"
+   },
+   "sentier": {
+    "matiere": "sommet de digue de terre et de coquilles",
+    "couleur": "#B2A070",
+    "largeur_m": 0.9,
+    "bords": "roseau commun, saule noir"
+   },
+   "sente": {
+    "matiere": "trace sur la vase sèche entre les roseaux",
+    "couleur": "#A0906A",
+    "largeur_m": 0.3,
+    "bords": "roseaux de 2 à 4 m"
+   },
+   "ouvrages": [
+    "digues basses (0,5 à 1,5 m)",
+    "passerelles sur pilotis",
+    "bacs et barques entre les passes (M: barque de pêche)"
+   ],
+   "reperes": [
+    "perches de balisage à fanion",
+    "casiers et filets qui sèchent"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 9,
+   "largeur_m": 700,
+   "ce_qui_change": "roseaux dorés qui deviennent herbages"
+  },
+  {
+   "vers_zone": 12,
+   "largeur_m": 700,
+   "ce_qui_change": "roseaux, levée, premiers champs de canne ; même air humide"
+  }
+ ]
 }

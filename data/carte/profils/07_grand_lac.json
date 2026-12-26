@@ -17,17 +17,634 @@
  ],
  "moment": "l'aube : lac miroir et nappes de brume",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "herbe grasse de rive",
+     "part_pct": 45,
+     "couleur": "#5C8A3E",
+     "texture": "montagne:aerial_grass_rock (vert)",
+     "ou": "berges et clairières"
+    },
+    {
+     "matiere": "sous-bois de feuilles",
+     "part_pct": 25,
+     "couleur": "#6A5436",
+     "texture": "montagne:forest_leaves_02",
+     "ou": "bois de rive"
+    },
+    {
+     "matiere": "sable et graviers de grève",
+     "part_pct": 15,
+     "couleur": "#B8A482",
+     "texture": "montagne:dry_river_pebbles ; bayou:damp_sand",
+     "ou": "anses"
+    },
+    {
+     "matiere": "vase et racines",
+     "part_pct": 10,
+     "couleur": "#4A3E2C",
+     "texture": "bayou:brown_mud_leaves_01",
+     "ou": "roselières"
+    },
+    {
+     "matiere": "vieilles dalles des ruines",
+     "part_pct": 5,
+     "couleur": "#9A9284",
+     "texture": "montagne:rustic_stone_wall ; ville:stone_pavers",
+     "ou": "île aux ruines"
+    }
+   ],
+   "relief": "berges de 0,2 à 1 m, petites falaises au nord, bosses de racines",
+   "mouillure": "rives trempées sur 2 m ; rosée abondante à l'aube",
+   "transitions": "vers le bayou : la terre s'abaisse, mares, premiers cyprès ; vers les gorges : saules puis roche sèche"
+  },
+  "arbres": [
+   {
+    "espece": "saule pleureur ou noir",
+    "nom_latin": "Salix nigra",
+    "hauteur_m": [
+     6,
+     18
+    ],
+    "tronc_cm": [
+     30,
+     100
+    ],
+    "par_ha": [
+     40,
+     200
+    ],
+    "couleurs": [
+     "#8EA84A",
+     "#A8B656"
+    ],
+    "modele": "carte:saule ; M:saule pleureur à rameaux tombants",
+    "ou": "à moins de 25 m de l'eau"
+   },
+   {
+    "espece": "bouleau",
+    "nom_latin": "Betula nigra, B. papyrifera",
+    "hauteur_m": [
+     8,
+     16
+    ],
+    "tronc_cm": [
+     10,
+     35
+    ],
+    "par_ha": [
+     40,
+     120
+    ],
+    "couleurs": [
+     "#7AA040",
+     "#D8D2C4"
+    ],
+    "modele": "montagne:mt_feuillu_b (vert)",
+    "ou": "rives et lisières"
+   },
+   {
+    "espece": "chêne blanc et érable",
+    "nom_latin": "Quercus alba, Acer saccharinum",
+    "hauteur_m": [
+     12,
+     22
+    ],
+    "tronc_cm": [
+     25,
+     90
+    ],
+    "par_ha": [
+     80,
+     180
+    ],
+    "couleurs": [
+     "#4E7A34",
+     "#6A903C"
+    ],
+    "modele": "montagne:mt_feuillu_a/c (verts)",
+    "ou": "bois"
+   },
+   {
+    "espece": "aulne",
+    "nom_latin": "Alnus serrulata",
+    "hauteur_m": [
+     3,
+     7
+    ],
+    "par_ha": [
+     100,
+     400
+    ],
+    "couleurs": [
+     "#4A6A34"
+    ],
+    "modele": "bayou:fe13 ; M:aulne",
+    "ou": "queues d'anse"
+   },
+   {
+    "espece": "grand pin isolé",
+    "nom_latin": "Pinus strobus",
+    "hauteur_m": [
+     15,
+     30
+    ],
+    "tronc_cm": [
+     50,
+     110
+    ],
+    "par_ha": [
+     2,
+     15
+    ],
+    "couleurs": [
+     "#2E5038"
+    ],
+    "modele": "montagne:mt_pin (agrandi)",
+    "ou": "caps et île"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "céphalanthe (bois-bouton)",
+    "nom_latin": "Cephalanthus occidentalis",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     50,
+     400
+    ],
+    "couleurs": [
+     "#5A7A3A",
+     "#F2EEE0"
+    ],
+    "modele": "bayou:fe11 ; M:céphalanthe à boules blanches",
+    "ou": "pieds dans l'eau"
+   },
+   {
+    "espece": "cornouiller et sureau",
+    "nom_latin": "Cornus sericea, Sambucus",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     100,
+     500
+    ],
+    "couleurs": [
+     "#4C7234",
+     "#F0ECD8"
+    ],
+    "modele": "montagne:mt_arbuste_a/b",
+    "ou": "lisières"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "quenouille et jonc",
+    "nom_latin": "Typha, Schoenoplectus",
+    "hauteur_m": [
+     1,
+     2.5
+    ],
+    "touffes_m2": 6,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#6E8A3C",
+     "#7A4A24"
+    ],
+    "modele": "bayou:roseaux0-2",
+    "ou": "anses peu profondes"
+   },
+   {
+    "espece": "iris versicolore",
+    "nom_latin": "Iris versicolor",
+    "hauteur_m": [
+     0.4,
+     0.8
+    ],
+    "touffes_m2": 2,
+    "couvert_pct": 20,
+    "couleurs": [
+     "#6A5CC0"
+    ],
+    "modele": "bayou:iris0-2",
+    "ou": "bord de l'eau"
+   },
+   {
+    "espece": "prairie de rive",
+    "nom_latin": "Calamagrostis, Carex",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 10,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#7AA048"
+    ],
+    "modele": "montagne:mt_herbe_pre, mt_touffe",
+    "ou": "clairières"
+   },
+   {
+    "espece": "nénuphar jaune et blanc",
+    "nom_latin": "Nuphar, Nymphaea",
+    "hauteur_m": [
+     0,
+     0.1
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 40,
+    "couleurs": [
+     "#4E8A40",
+     "#F4F0E0",
+     "#E8C828"
+    ],
+    "modele": "bayou:nenuphar0-6 ; M:nénuphar jaune",
+    "ou": "eau calme de moins de 2 m, jusqu'à 30 m des rives"
+   },
+   {
+    "espece": "potamot sous l'eau",
+    "nom_latin": "Potamogeton",
+    "hauteur_m": [
+     0.5,
+     1.5
+    ],
+    "touffes_m2": 2,
+    "couvert_pct": 15,
+    "couleurs": [
+     "#5A6A30"
+    ],
+    "modele": "M:herbier immergé",
+    "ou": "hauts-fonds"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "troncs tombés dans l'eau",
+    "taille_m": [
+     3,
+     12
+    ],
+    "par_ha": [
+     4,
+     12
+    ],
+    "couleur": "#6A5A44",
+    "modele": "montagne:mt_tronc ; bayou:dead_tree_trunk_02",
+    "ou": "rives boisées, perchoirs de tortues"
+   },
+   {
+    "objet": "souches et racines lavées",
+    "taille_m": [
+     0.5,
+     2.5
+    ],
+    "par_ha": [
+     5,
+     30
+    ],
+    "couleur": "#7A6A50",
+    "modele": "montagne:mt_souche, mt_racine ; bayou:root_cluster_01",
+    "ou": "grèves"
+   },
+   {
+    "objet": "feuilles et brindilles",
+    "taille_m": [
+     0.03,
+     0.2
+    ],
+    "par_ha": [
+     3000,
+     10000
+    ],
+    "couleur": "#8A6A34",
+    "modele": "montagne:mt_feuilles_mortes (peu)",
+    "ou": "sous-bois"
+   },
+   {
+    "objet": "colonnes et pierres tombées",
+    "taille_m": [
+     0.4,
+     3
+    ],
+    "par_ha": [
+     40,
+     200
+    ],
+    "couleur": "#B0A690",
+    "modele": "carte:temple ; M:ruines détaillées (colonnes, marches, voûte)",
+    "ou": "île aux ruines seulement"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs arrondis",
+    "taille_m": [
+     0.4,
+     3
+    ],
+    "par_ha": [
+     8,
+     40
+    ],
+    "couleur": "#827C70",
+    "modele": "montagne:mt_roc_*, mt_bloc",
+    "ou": "caps et grèves"
+   },
+   {
+    "objet": "galets",
+    "taille_m": [
+     0.05,
+     0.25
+    ],
+    "par_ha": [
+     3000,
+     20000
+    ],
+    "couleur": "#968E7E",
+    "modele": "montagne:mt_galet",
+    "ou": "grèves"
+   }
+  ],
+  "eau": [
+   {
+    "type": "lac",
+    "couleur": "#42968E près des bords, #0C3E5C au large",
+    "voit_jusqu_a_m": 3,
+    "profondeur_m": [
+     1,
+     40
+    ],
+    "mouvement": "miroir à l'aube, clapot de 5 à 20 cm l'après-midi ; rames et sillage",
+    "rives": "roselières, saules, grèves ; reflets nets"
+   }
+  ],
+  "vent": {
+   "direction": "ouest",
+   "moyenne_ms": [
+    1,
+    5
+   ],
+   "rafales_ms": [
+    8,
+    12
+   ],
+   "selon_l_heure": "calme complet de la nuit à 9 h, brise de lac l'après-midi",
+   "effets": "rides en plaques, saules qui ondulent, quenouilles qui frottent"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     17,
+     20
+    ],
+    "apres_midi": [
+     27,
+     32
+    ]
+   },
+   "temps_pct": {
+    "degage": 45,
+    "nuageux": 25,
+    "couvert": 5,
+    "pluie": 5,
+    "orage": 10,
+    "brume": 10
+   },
+   "brume": "nappes sur l'eau de 5 h à 8 h (visibilité 50 à 300 m), dissipées par le soleil",
+   "pluie_neige": "orages d'été brefs",
+   "particules": "éphémères en nuages au soir, pollen",
+   "lumiere": "aube rose et lac miroir (haut lieu), soir doré"
+  },
+  "sons": [
+   {
+    "son": "clapot de rive",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 40,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_clapotis_0"
+   },
+   {
+    "son": "plongeon huard",
+    "genre": "ponctuel",
+    "heures": "18-8",
+    "portee_m": 1500,
+    "cadence": "toutes les 1 à 5 min",
+    "fichier": "M:huard"
+   },
+   {
+    "son": "grenouilles",
+    "genre": "fond",
+    "heures": "19-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_grenouilles_0"
+   },
+   {
+    "son": "insectes d'été",
+    "genre": "fond",
+    "heures": "10-20",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_jour"
+   },
+   {
+    "son": "balbuzard qui siffle",
+    "genre": "ponctuel",
+    "heures": "8-19",
+    "portee_m": 300,
+    "cadence": "toutes les 2 à 6 min",
+    "fichier": "M:balbuzard"
+   },
+   {
+    "son": "saut de poisson",
+    "genre": "ponctuel",
+    "heures": "0-24, surtout aube et soir",
+    "portee_m": 50,
+    "cadence": "toutes les 5 à 30 s",
+    "fichier": "bayou:bayou_plouf_0-2"
+   },
+   {
+    "son": "coups de rame",
+    "genre": "ponctuel",
+    "heures": "quand on rame",
+    "portee_m": 20,
+    "cadence": "à chaque coup",
+    "fichier": "bayou:bayou_rame_0-2"
+   },
+   {
+    "son": "oiseaux chanteurs de rive",
+    "genre": "ponctuel",
+    "heures": "5-10 et 17-20",
+    "portee_m": 80,
+    "cadence": "toutes les 8 à 30 s",
+    "fichier": "bayou:bayou_cardinal_0 ; M:carouge à épaulettes"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "orignal",
+    "nom_latin": "Alces alces",
+    "effectif": "2 à 4 sur la zone",
+    "groupe": "seul ou mère et petit",
+    "heures": "aube et soir",
+    "habitat": "anses à nénuphars",
+    "comportement": "dans l'eau jusqu'au ventre, broute la tête sous l'eau",
+    "reaction_joueur": {
+     "distance_m": 40,
+     "action": "relève la tête ruisselante, sort lentement"
+    },
+    "modele": "carte:orignaux (silhouette) ; M:orignal animé",
+    "a_verifier": "très au sud de son aire : licence de la carte"
+   },
+   {
+    "espece": "huard",
+    "nom_latin": "Gavia immer",
+    "effectif": "2 à 4 couples",
+    "groupe": "couple",
+    "heures": "0-24",
+    "habitat": "eau libre",
+    "comportement": "plonge 30 à 60 s, ressurgit loin",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "plonge"
+    },
+    "modele": "M:huard",
+    "a_verifier": "hivernant seulement dans le Sud en réalité"
+   },
+   {
+    "espece": "balbuzard",
+    "nom_latin": "Pandion haliaetus",
+    "effectif": "3 à 5",
+    "groupe": "seul",
+    "heures": "7-19",
+    "habitat": "cimes mortes, île",
+    "comportement": "vol sur place puis plongeon",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "s'envole"
+    },
+    "modele": "bayou:pygargue (teintes) ; M:balbuzard"
+   },
+   {
+    "espece": "castor",
+    "nom_latin": "Castor canadensis",
+    "effectif": "2 à 3 huttes",
+    "groupe": "famille",
+    "heures": "soir à aube",
+    "habitat": "anses",
+    "comportement": "tire des branches, claque la queue",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "claque et plonge"
+    },
+    "modele": "M:castor"
+   },
+   {
+    "espece": "tortue d'eau",
+    "nom_latin": "Trachemys, Chrysemys",
+    "effectif": "10 à 40 par ha de rive",
+    "groupe": "en file sur les troncs",
+    "heures": "9-17",
+    "habitat": "troncs échoués",
+    "comportement": "se chauffe",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "plouf en chaîne"
+    },
+    "modele": "bayou:tortue"
+   },
+   {
+    "espece": "libellule",
+    "nom_latin": "Anax junius",
+    "effectif": "20 à 100 en vue",
+    "groupe": "seules ou en tandem",
+    "heures": "9-18",
+    "habitat": "roselières",
+    "comportement": "vol saccadé, se pose sur la barque",
+    "reaction_joueur": {
+     "distance_m": 1,
+     "action": "s'écarte"
+    },
+    "modele": "bayou:libellule"
+   },
+   {
+    "espece": "colvert et canard carolin",
+    "nom_latin": "Anas platyrhynchos, Aix sponsa",
+    "effectif": "30 à 80",
+    "groupe": "bandes de 3 à 15",
+    "heures": "6-19",
+    "habitat": "anses",
+    "comportement": "barbotent, basculent",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "envol bruyant à 8 m"
+    },
+    "modele": "bayou:colvert, carolin"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "terre et gravier, ombragé de saules",
+    "couleur": "#A08262",
+    "largeur_m": 3,
+    "bords": "herbe, talus vers la rive"
+   },
+   "sentier": {
+    "matiere": "sentier de berge en terre ferme, planches aux endroits noyés",
+    "couleur": "#B69870",
+    "largeur_m": 0.9,
+    "bords": "joncs, saules"
+   },
+   "sente": {
+    "matiere": "coulée de pêcheur entre les roseaux",
+    "couleur": "#8E7452",
+    "largeur_m": 0.35,
+    "bords": "roseaux de 2 m"
+   },
+   "ouvrages": [
+    "pontons de planches de 5 à 20 m",
+    "bac à câble ou barque vers l'île (M: bac à câble)",
+    "petits ponts sur les ruisseaux"
+   ],
+   "reperes": [
+    "piquets d'amarrage",
+    "barques retournées"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 4,
+   "largeur_m": 600,
+   "ce_qui_change": "collines boisées ; brume du matin"
+  },
+  {
+   "vers_zone": 5,
+   "largeur_m": 500,
+   "ce_qui_change": "saules puis garrigue"
+  },
+  {
+   "vers_zone": 8,
+   "largeur_m": 600,
+   "ce_qui_change": "rives boisées puis landes et pins"
+  },
+  {
+   "vers_zone": 9,
+   "largeur_m": 600,
+   "ce_qui_change": "rives boisées puis herbages ; brume d'aube"
+  },
+  {
+   "vers_zone": 10,
+   "largeur_m": 700,
+   "ce_qui_change": "la terre s'abaisse, mares, premiers cyprès ; chaleur moite"
+  }
+ ]
 }

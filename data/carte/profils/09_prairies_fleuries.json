@@ -18,17 +18,608 @@
  ],
  "moment": "le printemps, sous de grands nuages",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "herbe haute verte",
+     "part_pct": 55,
+     "couleur": "#84A43A",
+     "texture": "montagne:aerial_grass_rock (vert tendre)",
+     "ou": "partout"
+    },
+    {
+     "matiere": "coulées de fleurs",
+     "part_pct": 20,
+     "couleur": "#8A7AC0",
+     "texture": "M:sol de fleurs basses",
+     "ou": "grandes taches de 50 à 300 m, une couleur dominante chacune"
+    },
+    {
+     "matiere": "terre brune des pistes",
+     "part_pct": 8,
+     "couleur": "#A8845A",
+     "texture": "montagne:rocky_trail_02",
+     "ou": "chemins, abords du ranch et du bourg"
+    },
+    {
+     "matiere": "terre nue des villes de chiens de prairie",
+     "part_pct": 5,
+     "couleur": "#B8966A",
+     "texture": "bayou:park_dirt",
+     "ou": "buttes rondes de 1 à 2 m"
+    },
+    {
+     "matiere": "herbe rase pâturée",
+     "part_pct": 12,
+     "couleur": "#9AAC4A",
+     "texture": "montagne:aerial_grass_rock",
+     "ou": "près du ranch et des troupeaux"
+    }
+   ],
+   "relief": "ondulations de 1 à 8 m sur 100 m, pas de rochers",
+   "mouillure": "rosée lourde le matin, flaques dans les ornières après pluie",
+   "transitions": "vers les terres rouges : herbe jaune et sauge ; vers le delta : roseaux dorés ; vers la route du fleuve : haies puis champs"
+  },
+  "arbres": [
+   {
+    "espece": "chêne de prairie isolé",
+    "nom_latin": "Quercus macrocarpa",
+    "hauteur_m": [
+     10,
+     18
+    ],
+    "tronc_cm": [
+     50,
+     140
+    ],
+    "envergure_m": [
+     12,
+     24
+    ],
+    "par_ha": [
+     0.3,
+     3
+    ],
+    "couleurs": [
+     "#6A9438",
+     "#86AC44"
+    ],
+    "modele": "montagne:mt_feuillu_c (élargi, vert tendre)",
+    "ou": "isolés ou par bouquets de 3 à 5"
+   },
+   {
+    "espece": "chêne aux monarques",
+    "nom_latin": "Quercus",
+    "hauteur_m": [
+     18,
+     22
+    ],
+    "tronc_cm": [
+     200,
+     250
+    ],
+    "envergure_m": [
+     30,
+     36
+    ],
+    "couleurs": [
+     "#B0BE42",
+     "#E8862A"
+    ],
+    "modele": "carte:chene_monarques ; M:grand chêne détaillé couvert de papillons",
+    "ou": "haut lieu"
+   },
+   {
+    "espece": "peuplier deltoïde le long des ruisseaux",
+    "nom_latin": "Populus deltoides",
+    "hauteur_m": [
+     12,
+     25
+    ],
+    "tronc_cm": [
+     40,
+     120
+    ],
+    "par_ha": [
+     5,
+     40
+    ],
+    "couleurs": [
+     "#8CAA48"
+    ],
+    "modele": "M:peuplier",
+    "ou": "fonds de vallon"
+   },
+   {
+    "espece": "aubépine et pommier sauvage en fleurs",
+    "nom_latin": "Crataegus, Malus",
+    "hauteur_m": [
+     3,
+     7
+    ],
+    "par_ha": [
+     1,
+     10
+    ],
+    "couleurs": [
+     "#F6F2EE",
+     "#E8A8C0"
+    ],
+    "modele": "M:arbre en fleurs blanches et roses",
+    "ou": "haies et clôtures"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "rosier sauvage",
+    "nom_latin": "Rosa carolina",
+    "hauteur_m": [
+     0.4,
+     1.2
+    ],
+    "par_ha": [
+     20,
+     200
+    ],
+    "couleurs": [
+     "#E86092",
+     "#4A7A34"
+    ],
+    "modele": "carte:rose ; M:églantier",
+    "ou": "talus"
+   },
+   {
+    "espece": "sumac et prunier sauvage",
+    "nom_latin": "Rhus, Prunus angustifolia",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     10,
+     100
+    ],
+    "couleurs": [
+     "#5A8A3A",
+     "#FAF6EE"
+    ],
+    "modele": "bayou:shrub_02 ; M:prunier en fleurs",
+    "ou": "haies"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "grandes herbes",
+    "nom_latin": "Andropogon gerardii, Sorghastrum",
+    "hauteur_m": [
+     0.3,
+     1
+    ],
+    "touffes_m2": 10,
+    "couvert_pct": 80,
+    "couleurs": [
+     "#96B046",
+     "#B2B648"
+    ],
+    "modele": "montagne:mt_herbe_pre ; M:herbe haute qui ondule",
+    "ou": "partout ; plus courte au printemps"
+   },
+   {
+    "espece": "lupin bleu",
+    "nom_latin": "Lupinus texensis",
+    "hauteur_m": [
+     0.2,
+     0.5
+    ],
+    "touffes_m2": 5,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#5C64CE",
+     "#F2F2F8"
+    ],
+    "modele": "carte:lupin ; M:lupin détaillé",
+    "ou": "coulées"
+   },
+   {
+    "espece": "coréopsis",
+    "nom_latin": "Coreopsis",
+    "hauteur_m": [
+     0.3,
+     0.7
+    ],
+    "touffes_m2": 5,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#FAC828"
+    ],
+    "modele": "carte:coreopsis ; M:coréopsis détaillé",
+    "ou": "coulées"
+   },
+   {
+    "espece": "rudbeckie et gaillarde",
+    "nom_latin": "Rudbeckia, Gaillardia",
+    "hauteur_m": [
+     0.3,
+     0.8
+    ],
+    "touffes_m2": 4,
+    "couvert_pct": 25,
+    "couleurs": [
+     "#E87E22",
+     "#8A2A20"
+    ],
+    "modele": "carte:rudbeckie ; M:détaillée",
+    "ou": "coulées"
+   },
+   {
+    "espece": "marguerite et onagre rose",
+    "nom_latin": "Erigeron, Oenothera",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 4,
+    "couvert_pct": 20,
+    "couleurs": [
+     "#F0F0E4",
+     "#D66294"
+    ],
+    "modele": "carte:marguerite ; montagne:mt_fleurs",
+    "ou": "coulées"
+   },
+   {
+    "espece": "asclépiade",
+    "nom_latin": "Asclepias",
+    "hauteur_m": [
+     0.4,
+     1
+    ],
+    "touffes_m2": 0.3,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#D88A9A",
+     "#E87A20"
+    ],
+    "modele": "M:asclépiade (plante des monarques)",
+    "ou": "autour du chêne"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "herbe sèche de l'an passé couchée",
+    "taille_m": [
+     0.3,
+     1
+    ],
+    "par_ha": [
+     500,
+     2000
+    ],
+    "couleur": "#B8A46A",
+    "modele": "montagne:mt_herbe_seche (aplatie)",
+    "ou": "sous l'herbe neuve"
+   },
+   {
+    "objet": "piquets et clôtures de bois",
+    "taille_m": [
+     1,
+     1.4
+    ],
+    "couleur": "#8A7658",
+    "modele": "procédural (bois gris)",
+    "ou": "le long des pistes, autour du ranch"
+   },
+   {
+    "objet": "branche morte sous les chênes",
+    "taille_m": [
+     1,
+     5
+    ],
+    "par_ha": [
+     1,
+     6
+    ],
+    "couleur": "#7A6A52",
+    "modele": "montagne:mt_branches",
+    "ou": "pied des arbres"
+   },
+   {
+    "objet": "bouses et crottes",
+    "taille_m": [
+     0.1,
+     0.4
+    ],
+    "par_ha": [
+     20,
+     100
+    ],
+    "couleur": "#5A4A32",
+    "modele": "M:bouse",
+    "ou": "pâtures"
+   }
+  ],
+  "rochers": "aucun : prairie profonde sans affleurement ; quelques blocs de moins de 1 m, au plus 0,5 à l'hectare (montagne:mt_caillou_b)",
+  "eau": [
+   {
+    "type": "ruisseaux de prairie",
+    "couleur": "#4A6A50",
+    "voit_jusqu_a_m": 0.6,
+    "profondeur_m": [
+     0.2,
+     0.8
+    ],
+    "mouvement": "0,2 à 0,6 m/s, méandres",
+    "rives": "herbe qui trempe, peupliers"
+   },
+   {
+    "type": "mares à bétail",
+    "couleur": "#5A5A40 trouble",
+    "voit_jusqu_a_m": 0.3,
+    "profondeur_m": [
+     0.3,
+     1
+    ],
+    "mouvement": "immobile",
+    "rives": "boue piétinée, éolienne"
+   }
+  ],
+  "vent": {
+   "direction": "ouest",
+   "moyenne_ms": [
+    2,
+    6
+   ],
+   "rafales_ms": [
+    10,
+    16
+   ],
+   "selon_l_heure": "léger le matin, soutenu l'après-midi",
+   "effets": "grandes vagues dans l'herbe (longueur 8 à 20 m), pétales et pollen, éoliennes qui tournent"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     11,
+     15
+    ],
+    "apres_midi": [
+     21,
+     26
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 40,
+    "couvert": 8,
+    "pluie": 7,
+    "orage": 5,
+    "brume": 5
+   },
+   "brume": "brume d'aube dans les fonds, jusqu'à 8 h",
+   "pluie_neige": "averses de printemps avec arc-en-ciel",
+   "particules": "pétales, pollen, monarques, graines de peuplier",
+   "lumiere": "grands cumulus, ombres qui courent sur l'herbe"
+  },
+  "sons": [
+   {
+    "son": "herbes et vent",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:vent ; M:bruissement d'herbe haute"
+   },
+   {
+    "son": "alouette des prés",
+    "genre": "ponctuel",
+    "heures": "5-19",
+    "portee_m": 150,
+    "cadence": "toutes les 5 à 20 s",
+    "fichier": "M:sturnelle"
+   },
+   {
+    "son": "abeilles et insectes sur les fleurs",
+    "genre": "localisé",
+    "heures": "9-19",
+    "portee_m": 8,
+    "cadence": "boucle",
+    "fichier": "M:butineurs"
+   },
+   {
+    "son": "grillons",
+    "genre": "fond",
+    "heures": "19-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_nuit"
+   },
+   {
+    "son": "bisons : souffles et grognements",
+    "genre": "localisé",
+    "heures": "6-21",
+    "portee_m": 150,
+    "cadence": "toutes les 10 à 40 s",
+    "fichier": "M:bison"
+   },
+   {
+    "son": "sifflets des chiens de prairie",
+    "genre": "ponctuel",
+    "heures": "8-18",
+    "portee_m": 100,
+    "cadence": "à l'approche",
+    "fichier": "M:chien de prairie"
+   },
+   {
+    "son": "cloche et sifflet du train au bourg",
+    "genre": "ponctuel",
+    "heures": "7, 12, 18, 22",
+    "portee_m": 3000,
+    "cadence": "4 passages par jour",
+    "fichier": "M:sifflet de locomotive à vapeur"
+   },
+   {
+    "son": "éolienne",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 60,
+    "cadence": "boucle",
+    "fichier": "M:éolienne de ranch"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "bison",
+    "nom_latin": "Bison bison",
+    "effectif": "1 troupeau de 15 à 40",
+    "groupe": "troupeau, veaux roux au printemps",
+    "heures": "6-20",
+    "habitat": "plaine au sud du chêne",
+    "comportement": "broutent en avançant, se roulent",
+    "reaction_joueur": {
+     "distance_m": 60,
+     "action": "les mâles font face et soufflent à 30 m ; le troupeau s'écarte sans charger"
+    },
+    "modele": "carte:bisons (silhouettes) ; M:bison animé",
+    "a_verifier": "plus aucun bison libre dans la région en 1926 : licence de la carte"
+   },
+   {
+    "espece": "cheval libre",
+    "nom_latin": "Equus caballus",
+    "effectif": "6 à 12",
+    "groupe": "petit groupe",
+    "heures": "6-20",
+    "habitat": "près du ranch",
+    "comportement": "broutent, poulains qui jouent",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "curieux à 10 m puis s'éloignent au trot"
+    },
+    "modele": "models:cheval_ogarigged"
+   },
+   {
+    "espece": "chien de prairie",
+    "nom_latin": "Cynomys ludovicianus",
+    "effectif": "1 ou 2 bourgs de 50 à 150",
+    "groupe": "colonie",
+    "heures": "8-18",
+    "habitat": "terre rase",
+    "comportement": "debout sur les buttes, jappent",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "alerte puis plongent"
+    },
+    "modele": "M:chien de prairie",
+    "a_verifier": "absent de Louisiane"
+   },
+   {
+    "espece": "monarque",
+    "nom_latin": "Danaus plexippus",
+    "effectif": "milliers au haut lieu, 2 à 10 ailleurs en vue",
+    "groupe": "essaims",
+    "heures": "9-18",
+    "habitat": "chêne et asclépiades",
+    "comportement": "tourbillonnent, couvrent l'écorce",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'envolent en nuage"
+    },
+    "modele": "carte:papillons ; bayou:papillon (orange)"
+   },
+   {
+    "espece": "alouette et sturnelle",
+    "nom_latin": "Sturnella, Eremophila",
+    "effectif": "20 à 60 par km2",
+    "groupe": "seules",
+    "heures": "5-19",
+    "habitat": "herbe et piquets",
+    "comportement": "chantent perchées",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "vol bas"
+    },
+    "modele": "M:petit oiseau animé"
+   },
+   {
+    "espece": "antilope ou cerf",
+    "nom_latin": "Odocoileus virginianus",
+    "effectif": "3 à 8 par km2",
+    "groupe": "1 à 5",
+    "heures": "aube et soir",
+    "habitat": "haies",
+    "comportement": "broutent",
+    "reaction_joueur": {
+     "distance_m": 30,
+     "action": "bonds"
+    },
+    "modele": "bayou:cerf"
+   },
+   {
+    "espece": "faucon crécerelle",
+    "nom_latin": "Falco sparverius",
+    "effectif": "2 à 5 en vue",
+    "groupe": "seul",
+    "heures": "8-18",
+    "habitat": "piquets",
+    "comportement": "vol sur place",
+    "reaction_joueur": {
+     "distance_m": 12,
+     "action": "change de piquet"
+    },
+    "modele": "bayou:buse (réduite)"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "terre claire, deux ornières profondes et bande d'herbe",
+    "couleur": "#BEA06C",
+    "largeur_m": 2.8,
+    "bords": "herbes hautes et fleurs qui se referment"
+   },
+   "sentier": {
+    "matiere": "herbe couchée puis terre nue",
+    "couleur": "#BEA06C",
+    "largeur_m": 0.7,
+    "bords": "herbes de 0,5 à 1,5 m"
+   },
+   "sente": {
+    "matiere": "traînée d'herbe couchée, comme un passage de bête",
+    "couleur": "#AE9A68",
+    "largeur_m": 0.35,
+    "bords": "herbes hautes"
+   },
+   "ouvrages": [
+    "barrières de ranch à ouvrir",
+    "gués empierrés",
+    "petits ponts de planches"
+   ],
+   "reperes": [
+    "clôtures de piquets et fil lisse",
+    "boîte aux lettres au carrefour",
+    "arbre isolé servant de repère"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 6,
+   "largeur_m": 800,
+   "ce_qui_change": "herbe jaune et sauge puis herbe verte et fleurs"
+  },
+  {
+   "vers_zone": 7,
+   "largeur_m": 600,
+   "ce_qui_change": "rives boisées puis herbages ; brume d'aube"
+  },
+  {
+   "vers_zone": 12,
+   "largeur_m": 700,
+   "ce_qui_change": "haies puis champs d'arpents ; ciel plus lourd, orages d'été (le printemps ne doit pas toucher d'automne)"
+  },
+  {
+   "vers_zone": 11,
+   "largeur_m": 700,
+   "ce_qui_change": "herbages qui deviennent roseaux dorés ; air salé"
+  }
+ ]
 }

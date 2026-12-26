@@ -18,17 +18,566 @@
  ],
  "moment": "l'aube : les sommets virent au rose",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "neige tassée et soufflée",
+     "part_pct": 45,
+     "couleur": "#E8EEF6",
+     "texture": "M:neige (poudreuse et croûtée, normale et brillance)",
+     "ou": "au-dessus de 900 m, plus bas sur les versants nord"
+    },
+    {
+     "matiere": "roche grise à lichens",
+     "part_pct": 25,
+     "couleur": "#77726C",
+     "texture": "montagne:rock_face_03",
+     "ou": "pentes de plus de 40°, arêtes balayées"
+    },
+    {
+     "matiere": "éboulis",
+     "part_pct": 15,
+     "couleur": "#928A7E",
+     "texture": "montagne:gray_rocks",
+     "ou": "pied des parois, couloirs, 800 à 950 m"
+    },
+    {
+     "matiere": "pelouse alpine rase gelée",
+     "part_pct": 10,
+     "couleur": "#8A8456",
+     "texture": "montagne:aerial_grass_rock",
+     "ou": "replats de 650 à 850 m, givre blanc le matin"
+    },
+    {
+     "matiere": "glace vive",
+     "part_pct": 5,
+     "couleur": "#9CCBE0",
+     "texture": "M:glace bleue (translucide, fissures)",
+     "ou": "lac gelé, cascades prises, grotte"
+    }
+   ],
+   "relief": "bosses et congères de 20 à 150 cm, rides de vent de 2 à 8 cm ; traces de pas qui restent environ 5 min",
+   "mouillure": "pas de flaques ; givre à l'aube, suintements gelés en stalactites sur les parois sud",
+   "transitions": "vers le bas : neige en plaques de plus en plus rares de 950 à 700 m, pelouse jaune puis sapins"
+  },
+  "arbres": [
+   {
+    "espece": "pin tordu (limite des arbres)",
+    "nom_latin": "Pinus albicaulis",
+    "hauteur_m": [
+     1.5,
+     6
+    ],
+    "tronc_cm": [
+     10,
+     50
+    ],
+    "par_ha": [
+     10,
+     80
+    ],
+    "couleurs": [
+     "#3C5638",
+     "#7A6A52"
+    ],
+    "modele": "carte:pin_vent ; M:pin tordu à tronc couché et bois mort argenté",
+    "ou": "650 à 850 m, couché dans le sens du vent"
+   },
+   {
+    "espece": "épicéa nain",
+    "nom_latin": "Picea engelmannii",
+    "hauteur_m": [
+     1,
+     8
+    ],
+    "tronc_cm": [
+     5,
+     30
+    ],
+    "par_ha": [
+     0,
+     150
+    ],
+    "couleurs": [
+     "#2E4A36",
+     "#DDE6EE"
+    ],
+    "modele": "montagne:mt_jeune_sapin, mt_sapin_c (réduits, neige à ajouter)",
+    "ou": "bouquets abrités sous 750 m, jupes au ras du sol"
+   },
+   {
+    "espece": "chicot argenté",
+    "nom_latin": "arbre mort sur pied",
+    "hauteur_m": [
+     2,
+     7
+    ],
+    "tronc_cm": [
+     15,
+     60
+    ],
+    "par_ha": [
+     1,
+     5
+    ],
+    "couleurs": [
+     "#A8A298"
+    ],
+    "modele": "montagne:mt_chandelle",
+    "ou": "crêtes et bord du lac"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "saule arctique rampant",
+    "nom_latin": "Salix arctica",
+    "hauteur_m": [
+     0.05,
+     0.3
+    ],
+    "par_ha": [
+     200,
+     800
+    ],
+    "couleurs": [
+     "#8A6A3A",
+     "#5E6B45"
+    ],
+    "modele": "M:saule rampant (rameaux au sol)",
+    "ou": "creux humides près du lac"
+   },
+   {
+    "espece": "genévrier couché",
+    "nom_latin": "Juniperus communis",
+    "hauteur_m": [
+     0.2,
+     0.8
+    ],
+    "envergure_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     30,
+     150
+    ],
+    "couleurs": [
+     "#4A5E46"
+    ],
+    "modele": "carte:genevrier ; M:genévrier rampant",
+    "ou": "rochers exposés au sud"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "laîche alpine sèche",
+    "nom_latin": "Carex spp.",
+    "hauteur_m": [
+     0.05,
+     0.2
+    ],
+    "touffes_m2": 14,
+    "couvert_pct": 40,
+    "couleurs": [
+     "#A89458",
+     "#7E7A4C"
+    ],
+    "modele": "montagne:mt_touffe (réduite, givre)",
+    "ou": "replats hors neige"
+   },
+   {
+    "espece": "lupin alpin (tiges sèches, quelques touffes tardives)",
+    "nom_latin": "Lupinus lepidus",
+    "hauteur_m": [
+     0.1,
+     0.3
+    ],
+    "touffes_m2": 0.4,
+    "couvert_pct": 4,
+    "couleurs": [
+     "#7A68AE",
+     "#8C7A5A"
+    ],
+    "modele": "carte:lupin_alpin ; M:touffe de lupin alpin détaillée",
+    "ou": "combes abritées ; fleurs seulement sous 700 m (licence : la zone est en hiver)",
+    "a_verifier": "fleurs en hiver : choix de la carte, pas réaliste"
+   },
+   {
+    "espece": "lichen orange et gris",
+    "nom_latin": "Xanthoria, Rhizocarpon",
+    "hauteur_m": [
+     0.0,
+     0.01
+    ],
+    "touffes_m2": 0,
+    "couvert_pct": 25,
+    "couleurs": [
+     "#D2771E",
+     "#9AA08C"
+    ],
+    "modele": "M:décalque de lichen sur roche",
+    "ou": "faces sud et perchoirs d'oiseaux"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bois mort blanchi et vrillé",
+    "taille_m": [
+     0.5,
+     4
+    ],
+    "par_ha": [
+     5,
+     25
+    ],
+    "couleur": "#A9A49A",
+    "modele": "montagne:mt_branches, mt_tronc (teinte argentée)",
+    "ou": "sous les pins tordus"
+   },
+   {
+    "objet": "aiguilles et cônes sur la neige",
+    "taille_m": [
+     0.02,
+     0.08
+    ],
+    "par_ha": [
+     2000,
+     6000
+    ],
+    "couleur": "#6E5A3C",
+    "modele": "M:plaque d'aiguilles et cônes",
+    "ou": "rayon de 3 m autour des conifères"
+   },
+   {
+    "objet": "os et bois de mouflon blanchis",
+    "taille_m": [
+     0.2,
+     0.8
+    ],
+    "par_ha": [
+     0.2,
+     0.5
+    ],
+    "couleur": "#D9D2C0",
+    "modele": "M:crâne et cornes de mouflon",
+    "ou": "éboulis, rare"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs d'éboulis anguleux",
+    "taille_m": [
+     0.3,
+     2
+    ],
+    "par_ha": [
+     300,
+     900
+    ],
+    "couleur": "#8E867A",
+    "modele": "montagne:mt_roc_a/b/c, mt_caillou_a/b",
+    "ou": "couloirs et pieds de paroi, alignés par la pente"
+   },
+   {
+    "objet": "gros blocs erratiques",
+    "taille_m": [
+     2,
+     7
+    ],
+    "par_ha": [
+     2,
+     8
+    ],
+    "couleur": "#76716B",
+    "modele": "montagne:mt_bloc, mt_parm_d",
+    "ou": "replats et rives du lac"
+   },
+   {
+    "objet": "parois et aiguilles",
+    "taille_m": [
+     10,
+     120
+    ],
+    "par_ha": [
+     1,
+     3
+    ],
+    "couleur": "#6C6760",
+    "modele": "montagne:mt_paroi_a/b/c ; falaises procédurales",
+    "ou": "murs du cirque"
+   },
+   {
+    "objet": "stalactites et cascade de glace",
+    "taille_m": [
+     0.3,
+     12
+    ],
+    "par_ha": [
+     5,
+     30
+    ],
+    "couleur": "#B8DCEC",
+    "modele": "M:stalactites et drapés de glace",
+    "ou": "surplombs, entrée de la grotte"
+   }
+  ],
+  "eau": [
+   {
+    "type": "lac gelé",
+    "couleur": "#A6D2E6 en surface, failles #3E8AB0, fonds noirs",
+    "voit_jusqu_a_m": 1.5,
+    "profondeur_m": [
+     2,
+     25
+    ],
+    "mouvement": "immobile ; glace qui craque ; on marche dessus sur 30 m le long des rives",
+    "rives": "galets pris dans la glace, congères"
+   },
+   {
+    "type": "torrent naissant sous la glace",
+    "couleur": "#2A5E6C",
+    "voit_jusqu_a_m": 2,
+    "profondeur_m": [
+     0.2,
+     0.8
+    ],
+    "mouvement": "0,6 à 1,5 m/s, entre ponts de neige",
+    "rives": "lèvres de glace et de neige en surplomb"
+   }
+  ],
+  "vent": {
+   "direction": "ouest",
+   "moyenne_ms": [
+    4,
+    9
+   ],
+   "rafales_ms": [
+    12,
+    22
+   ],
+   "selon_l_heure": "calme à l'aube, fort de 11 h à 17 h",
+   "effets": "poudre de neige arrachée aux crêtes (panaches de 10 à 80 m), aiguilles des pins qui frémissent, souffle sur le micro"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     -18,
+     -6
+    ],
+    "apres_midi": [
+     -8,
+     2
+    ]
+   },
+   "temps_pct": {
+    "degage": 40,
+    "nuageux": 25,
+    "couvert": 10,
+    "neige": 20,
+    "tempete_de_neige": 5
+   },
+   "brume": "nappes sous les sommets ; dans la tempête, visibilité 15 à 60 m",
+   "pluie_neige": "neige fine ou gros flocons ; jamais de pluie au-dessus de 800 m",
+   "particules": "cristaux scintillants au soleil bas ; buée du personnage",
+   "lumiere": "aube rose sur les sommets (haut lieu), neige bleutée à l'ombre, ciel bleu profond"
+  },
+  "sons": [
+   {
+    "son": "vent d'altitude, souffle et sifflement",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle, volume selon le vent",
+    "fichier": "synthese:vent ; montagne:mt_vent"
+   },
+   {
+    "son": "craquements et chants de la glace du lac",
+    "genre": "ponctuel",
+    "heures": "0-24, surtout aube et soir",
+    "portee_m": 200,
+    "cadence": "toutes les 20 à 90 s",
+    "fichier": "M:glace qui chante et craque"
+   },
+   {
+    "son": "pas dans la neige (poudreuse, croûtée)",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 15,
+    "cadence": "à chaque pas",
+    "fichier": "M:pas neige, 6 variantes"
+   },
+   {
+    "son": "sifflet d'alarme de marmotte",
+    "genre": "ponctuel",
+    "heures": "8-17",
+    "portee_m": 150,
+    "cadence": "à l'approche",
+    "fichier": "M:marmotte"
+   },
+   {
+    "son": "cri d'aigle",
+    "genre": "ponctuel",
+    "heures": "9-16",
+    "portee_m": 400,
+    "cadence": "toutes les 3 à 8 min",
+    "fichier": "M:aigle royal"
+   },
+   {
+    "son": "chutes de pierres et petites avalanches lointaines",
+    "genre": "ponctuel",
+    "heures": "11-16",
+    "portee_m": 800,
+    "cadence": "toutes les 4 à 12 min",
+    "fichier": "M:éboulement et coulée lointaine"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "mouflon",
+    "nom_latin": "Ovis canadensis",
+    "effectif": "4 à 10 par km2",
+    "groupe": "bandes de 3 à 12",
+    "heures": "6-19",
+    "habitat": "corniches et pentes rocheuses",
+    "comportement": "broutent, montent sur les vires, béliers qui se heurtent (rare)",
+    "reaction_joueur": {
+     "distance_m": 40,
+     "action": "tête levée, puis montée lente dans la paroi ; fuite à 20 m"
+    },
+    "modele": "M:mouflon animé (la carte n'a qu'une silhouette)"
+   },
+   {
+    "espece": "chèvre des neiges",
+    "nom_latin": "Oreamnos americanus",
+    "effectif": "1 à 3 par km2",
+    "groupe": "seule ou mère et petit",
+    "heures": "6-19",
+    "habitat": "parois très raides près des glaces",
+    "comportement": "immobile de longs moments sur une vire",
+    "reaction_joueur": {
+     "distance_m": 60,
+     "action": "regarde sans bouger ; s'éloigne par le haut"
+    },
+    "modele": "M:chèvre des neiges"
+   },
+   {
+    "espece": "marmotte",
+    "nom_latin": "Marmota caligata",
+    "effectif": "3 à 8 par ha d'éboulis",
+    "groupe": "colonies",
+    "heures": "8-17, rentrées en tempête",
+    "habitat": "éboulis et pelouse",
+    "comportement": "au soleil sur un bloc, guette debout (en hiver réel elle hiberne : licence)",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "siffle et plonge sous les blocs ; ressort après 60 s"
+    },
+    "modele": "M:marmotte",
+    "a_verifier": "hibernation d'octobre à mai dans la réalité"
+   },
+   {
+    "espece": "aigle royal",
+    "nom_latin": "Aquila chrysaetos",
+    "effectif": "1 couple pour 30 km2",
+    "groupe": "seul ou couple",
+    "heures": "9-17",
+    "habitat": "au-dessus du cirque",
+    "comportement": "plane en cercles de 100 à 200 m de rayon à 50-300 m de haut",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférent"
+    },
+    "modele": "carte:aigle ; M:rapace animé de près (dériver de bayou:pygargue)"
+   },
+   {
+    "espece": "renard",
+    "nom_latin": "Vulpes vulpes",
+    "effectif": "0,2 à 0,5 par km2",
+    "groupe": "seul",
+    "heures": "aube et soir",
+    "habitat": "lisière et neige",
+    "comportement": "trotte, saute le museau dans la neige sur les campagnols",
+    "reaction_joueur": {
+     "distance_m": 30,
+     "action": "s'arrête, fixe, file"
+    },
+    "modele": "bayou:renard (robe d'hiver à ajouter)"
+   },
+   {
+    "espece": "lagopède",
+    "nom_latin": "Lagopus leucura",
+    "effectif": "5 à 15 par km2",
+    "groupe": "compagnies de 4 à 10",
+    "heures": "7-18",
+    "habitat": "neige et pelouse",
+    "comportement": "blanc sur blanc, picore",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "court puis vole au ras sur 30 m"
+    },
+    "modele": "M:lagopède"
+   },
+   {
+    "espece": "grand corbeau",
+    "nom_latin": "Corvus corax",
+    "effectif": "2 à 6 en vue",
+    "groupe": "couples",
+    "heures": "7-18",
+    "habitat": "parois et refuge",
+    "comportement": "acrobaties dans le vent, se pose près du refuge",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "s'envole en croassant"
+    },
+    "modele": "M:corbeau animé"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "aucun : pas de charroi au-dessus de la limite des arbres",
+    "couleur": "-",
+    "largeur_m": 0,
+    "bords": "-"
+   },
+   "sentier": {
+    "matiere": "éboulis tassés et dalles nues ; neige damée aux passages à l'ombre",
+    "couleur": "#A49888",
+    "largeur_m": 0.8,
+    "bords": "pierres repoussées sur le côté, herbe rase"
+   },
+   "sente": {
+    "matiere": "trace dans la neige ou l'éboulis, souvent celle des chèvres sauvages",
+    "couleur": "#B4ACA2",
+    "largeur_m": 0.35,
+    "bords": "aucun"
+   },
+   "ouvrages": [
+    "lacets serrés (tous les 12 à 20 m de dénivelé)",
+    "marches de pierre aux ressauts",
+    "passages sur la glace des lacs gelés"
+   ],
+   "reperes": [
+    "cairns de 0,4 à 1,2 m tous les 40 à 80 m",
+    "perches plantées au col (1 à 2 m)"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 2,
+   "largeur_m": 600,
+   "ce_qui_change": "éboulis puis sapins accrochés aux parois ; neige en pluie fine et brouillard de mer"
+  },
+  {
+   "vers_zone": 3,
+   "largeur_m": 700,
+   "ce_qui_change": "alpages, pins tordus, sapins, puis séquoias ; neige puis pluie, brume sous les grands arbres"
+  },
+  {
+   "vers_zone": 4,
+   "largeur_m": 700,
+   "ce_qui_change": "éboulis, alpages, sapins, puis érables ; neige puis pluie froide, brume en vallée"
+  }
+ ]
 }

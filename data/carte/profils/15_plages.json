@@ -17,17 +17,504 @@
  ],
  "moment": "le lever du soleil sur la mer",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "sable blanc-crème sec",
+     "part_pct": 45,
+     "couleur": "#ECD69E",
+     "texture": "M:sable de plage sec ridé",
+     "ou": "haut de plage et dunes"
+    },
+    {
+     "matiere": "sable mouillé",
+     "part_pct": 15,
+     "couleur": "#C8B07A",
+     "texture": "bayou:damp_sand",
+     "ou": "estran"
+    },
+    {
+     "matiere": "herbe de dune sur sable",
+     "part_pct": 20,
+     "couleur": "#969C58",
+     "texture": "montagne:aerial_grass_rock (pâle)",
+     "ou": "crête et arrière des dunes"
+    },
+    {
+     "matiere": "aiguilles et sable sous les pins",
+     "part_pct": 12,
+     "couleur": "#A88A5A",
+     "texture": "montagne:forrest_ground_01 (clair)",
+     "ou": "arrière-dune"
+    },
+    {
+     "matiere": "laisse de mer",
+     "part_pct": 8,
+     "couleur": "#B8A482",
+     "texture": "M:coquillages et varech sec",
+     "ou": "ligne de haute mer"
+    }
+   ],
+   "relief": "dunes de 2 à 8 m, rides de 3 cm, empreintes qui restent",
+   "mouillure": "estran luisant ; sable sec ailleurs",
+   "transitions": "cap rocheux vers les fjords (roche, herbe sèche) ; vers les pinèdes : pins et sable gris sur 700 m"
+  },
+  "arbres": [
+   {
+    "espece": "pin parasol",
+    "nom_latin": "Pinus pinea",
+    "hauteur_m": [
+     6,
+     14
+    ],
+    "tronc_cm": [
+     30,
+     70
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleurs": [
+     "#426A36",
+     "#965C3C"
+    ],
+    "modele": "carte:pin_parasol ; M:pin parasol détaillé",
+    "ou": "arrière des dunes",
+    "a_verifier": "méditerranéen : choix de la carte validée ; l'équivalent local serait Pinus elliottii"
+   },
+   {
+    "espece": "chêne couché par le vent",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     2,
+     6
+    ],
+    "envergure_m": [
+     4,
+     10
+    ],
+    "par_ha": [
+     2,
+     30
+    ],
+    "couleurs": [
+     "#3E5E30"
+    ],
+    "modele": "bayou:chene9 (couché)",
+    "ou": "arrière-pays"
+   },
+   {
+    "espece": "palmier sabal",
+    "nom_latin": "Sabal palmetto",
+    "hauteur_m": [
+     3,
+     8
+    ],
+    "par_ha": [
+     1,
+     15
+    ],
+    "couleurs": [
+     "#4A7A3A"
+    ],
+    "modele": "ville:palmiers",
+    "ou": "bouquets près du phare"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "palmier nain de Floride",
+    "nom_latin": "Serenoa repens",
+    "hauteur_m": [
+     0.6,
+     1.5
+    ],
+    "par_ha": [
+     100,
+     800
+    ],
+    "couleurs": [
+     "#7A9460"
+    ],
+    "modele": "bayou:palmetto0-2 (glauque)",
+    "ou": "arrière-dune"
+   },
+   {
+    "espece": "cirier et houx yaupon",
+    "nom_latin": "Morella, Ilex vomitoria",
+    "hauteur_m": [
+     0.5,
+     2.5
+    ],
+    "par_ha": [
+     50,
+     400
+    ],
+    "couleurs": [
+     "#3E5A30"
+    ],
+    "modele": "bayou:shrub_02, shrub_03",
+    "ou": "creux abrités"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "oyat d'Amérique",
+    "nom_latin": "Uniola paniculata",
+    "hauteur_m": [
+     0.8,
+     1.7
+    ],
+    "touffes_m2": 1.5,
+    "couvert_pct": 35,
+    "couleurs": [
+     "#BCB068",
+     "#8C965A"
+    ],
+    "modele": "carte:oyat ; M:oyat à panicules",
+    "ou": "crêtes des dunes"
+   },
+   {
+    "espece": "liseron des dunes",
+    "nom_latin": "Ipomoea imperati",
+    "hauteur_m": [
+     0.02,
+     0.1
+    ],
+    "touffes_m2": 2,
+    "couvert_pct": 15,
+    "couleurs": [
+     "#5A8A40",
+     "#F6F2E8"
+    ],
+    "modele": "M:liseron rampant",
+    "ou": "pied des dunes"
+   },
+   {
+    "espece": "herbe rase",
+    "nom_latin": "Spartina patens",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "touffes_m2": 8,
+    "couvert_pct": 40,
+    "couleurs": [
+     "#9AA060"
+    ],
+    "modele": "montagne:mt_herbe_seche",
+    "ou": "arrière-dune"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bois flotté",
+    "taille_m": [
+     0.4,
+     6
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleur": "#B8AE9C",
+    "modele": "bayou:dead_tree_trunk, dry_branches_medium_01 (pâli)",
+    "ou": "laisse de mer"
+   },
+   {
+    "objet": "coquillages",
+    "taille_m": [
+     0.02,
+     0.15
+    ],
+    "par_ha": [
+     1000,
+     8000
+    ],
+    "couleur": "#E8D8C4",
+    "modele": "M:coquillages (5 formes)",
+    "ou": "estran"
+   },
+   {
+    "objet": "épave et membrures",
+    "taille_m": [
+     3,
+     15
+    ],
+    "couleur": "#6A5A48",
+    "modele": "M:épave de bois",
+    "ou": "une ou deux, à découvrir"
+   },
+   {
+    "objet": "traces et nids de tortues",
+    "taille_m": [
+     0.8,
+     1.5
+    ],
+    "par_ha": [
+     1,
+     6
+    ],
+    "couleur": "#D8C490",
+    "modele": "M:trace et nid",
+    "ou": "haut de plage, nuit"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "rochers du cap et enrochements du phare",
+    "taille_m": [
+     0.5,
+     4
+    ],
+    "par_ha": [
+     50,
+     200
+    ],
+    "couleur": "#7A746A",
+    "modele": "montagne:mt_rocm_a/b/c",
+    "ou": "cap et pied du phare seulement"
+   }
+  ],
+  "eau": [
+   {
+    "type": "mer chaude",
+    "couleur": "turquoise #5CBEB6 puis bleu #16769E",
+    "voit_jusqu_a_m": 6,
+    "profondeur_m": [
+     0,
+     30
+    ],
+    "mouvement": "rouleaux de 0,2 à 0,8 m toutes les 6 à 10 s, écume sur l'estran",
+    "rives": "sable lisse, bancs, îlots"
+   },
+   {
+    "type": "mares de marée",
+    "couleur": "#7AB8A8",
+    "voit_jusqu_a_m": 1,
+    "profondeur_m": [
+     0.05,
+     0.4
+    ],
+    "mouvement": "immobile",
+    "rives": "coquillages, petits crabes"
+   }
+  ],
+  "vent": {
+   "direction": "sud-est, brise de mer",
+   "moyenne_ms": [
+    3,
+    7
+   ],
+   "rafales_ms": [
+    10,
+    18
+   ],
+   "selon_l_heure": "brise de terre faible à l'aube, brise de mer l'après-midi",
+   "effets": "oyats couchés, sable qui file à plus de 6 m/s, drapeau du phare"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     23,
+     25
+    ],
+    "apres_midi": [
+     29,
+     32
+    ]
+   },
+   "temps_pct": {
+    "degage": 60,
+    "nuageux": 25,
+    "couvert": 5,
+    "pluie": 3,
+    "orage": 7
+   },
+   "brume": "rare ; voile d'embruns au loin",
+   "pluie_neige": "grains sur la mer visibles de loin",
+   "particules": "embruns, sable rasant",
+   "lumiere": "lever de soleil sur la mer ; clair de lune et ponte des tortues"
+  },
+  "sons": [
+   {
+    "son": "ressac",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 200,
+    "cadence": "boucle, rythme des rouleaux",
+    "fichier": "M:ressac sur sable"
+   },
+   {
+    "son": "sternes et mouettes",
+    "genre": "ponctuel",
+    "heures": "5-20",
+    "portee_m": 200,
+    "cadence": "toutes les 4 à 20 s",
+    "fichier": "synthese:mouette ; M:sternes"
+   },
+   {
+    "son": "vent dans les pins et les oyats",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:vent"
+   },
+   {
+    "son": "corne de brume du phare",
+    "genre": "ponctuel",
+    "heures": "par brouillard",
+    "portee_m": 3000,
+    "cadence": "toutes les 30 s",
+    "fichier": "M:corne du phare"
+   },
+   {
+    "son": "pas dans le sable sec et mouillé",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 10,
+    "cadence": "à chaque pas",
+    "fichier": "M:pas sable ; synthese:pas_mouille"
+   },
+   {
+    "son": "grillons d'arrière-dune",
+    "genre": "fond",
+    "heures": "20-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_nuit"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "tortue caouanne",
+    "nom_latin": "Caretta caretta",
+    "effectif": "1 à 4 pontes par nuit de pleine lune",
+    "groupe": "seules",
+    "heures": "22-4",
+    "habitat": "haut de plage",
+    "comportement": "rampe, creuse, pond, repart (20 à 40 min)",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "continue si on reste derrière ; rentre à la mer si on s'approche de la tête"
+    },
+    "modele": "carte:tortues ; M:tortue marine animée"
+   },
+   {
+    "espece": "grand dauphin",
+    "nom_latin": "Tursiops truncatus",
+    "effectif": "4 à 12",
+    "groupe": "groupe",
+    "heures": "6-20",
+    "habitat": "au large de 80 à 300 m",
+    "comportement": "sauts",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférents"
+    },
+    "modele": "M:dauphin"
+   },
+   {
+    "espece": "sterne et bécasseau",
+    "nom_latin": "Sterna, Calidris",
+    "effectif": "20 à 200",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "estran",
+    "comportement": "les bécasseaux courent avec la vague",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "vol ras groupé puis se reposent plus loin"
+    },
+    "modele": "carte:sternes ; M:limicole"
+   },
+   {
+    "espece": "crabe fantôme",
+    "nom_latin": "Ocypode quadrata",
+    "effectif": "1 à 5 pour 10 m2 la nuit",
+    "groupe": "seuls",
+    "heures": "18-6",
+    "habitat": "sable",
+    "comportement": "courent de côté, rentrent au terrier",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "filent au trou"
+    },
+    "modele": "bayou:crustace (crabe, pâle)"
+   },
+   {
+    "espece": "pélican brun",
+    "nom_latin": "Pelecanus occidentalis",
+    "effectif": "5 à 30",
+    "groupe": "file",
+    "heures": "6-19",
+    "habitat": "ligne des rouleaux",
+    "comportement": "planent au ras des vagues",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférents"
+    },
+    "modele": "carte:pelicans"
+   },
+   {
+    "espece": "lapin et raton",
+    "nom_latin": "Sylvilagus, Procyon",
+    "effectif": "rares",
+    "groupe": "seuls",
+    "heures": "aube et nuit",
+    "habitat": "dunes",
+    "comportement": "fouillent",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "filent"
+    },
+    "modele": "bayou:raton"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "chemin de coquilles et de sable tassé derrière la dune",
+    "couleur": "#C8B088",
+    "largeur_m": 2.8,
+    "bords": "oyats, palmettos"
+   },
+   "sentier": {
+    "matiere": "sentier de sable entre les buttes",
+    "couleur": "#D6BE8E",
+    "largeur_m": 0.8,
+    "bords": "herbes de dune, pins tordus"
+   },
+   "sente": {
+    "matiere": "trace dans le sable, effacée par le vent",
+    "couleur": "#D8C69C",
+    "largeur_m": 0.35,
+    "bords": "aucun"
+   },
+   "ouvrages": [
+    "caillebotis sur les dunes",
+    "passerelles sur les lagunes",
+    "cale de barques"
+   ],
+   "reperes": [
+    "bois flotté dressé en repère",
+    "perches à filets",
+    "le phare comme amer"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 2,
+   "largeur_m": 600,
+   "ce_qui_change": "cap rocheux et port ; on quitte la brume pour le soleil"
+  },
+  {
+   "vers_zone": 8,
+   "largeur_m": 700,
+   "ce_qui_change": "pins, pins parasols, dunes ; le vent de mer chasse la brume"
+  }
+ ]
 }

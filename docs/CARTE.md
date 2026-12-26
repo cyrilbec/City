@@ -99,7 +99,7 @@ python tools/carte_monde.py                    # géographie -> monde.npz, monde
 B="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 "$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue relief --largeur 5120 --samples 96
 "$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue carte --largeur 4400 --samples 96
-for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15; do "$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue z$i --largeur 1600 --samples 48; done
+for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17; do "$B" -b --factory-startup --python-exit-code 1 -P tools/carte_rendu.py -- --vue z$i --largeur 1600 --samples 48; done
 python tools/carte_habillage.py relief carte zones
 python tools/carte_habillage.py z02 z03 z06 z10    # grandes vues, après un rendu en --largeur 3840 --samples 128
 ```
@@ -187,7 +187,7 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 
 | Niveau | Nombre visé | Exemples | Fabrication |
 |---|---|---|---|
-| Hauts lieux | 15, un par zone | grotte de glace, grande arche, phare | à la main |
+| Hauts lieux | 17, un par zone | grotte de glace, grande arche, phare | à la main |
 | Lieux | environ 60 | village, camp, ferme, ruine, ponton, point de vue | nécessaires réutilisables, puis retouche |
 | Découvertes | 400 à 500, une tous les 300 à 400 m | barque échouée, feu éteint, arbre foudroyé, tanière, ruches, tombe, source cachée | règles et petits nécessaires variés |
 
@@ -198,7 +198,11 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 
 ### Zones ajoutées au sud (demandées le 26/12 : « une zone industrielle et une zone périurbaine crédible »)
 
-Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les images de la carte : à intégrer à `tools/carte_monde.py`.
+Contours et fondus : `data/carte/zones_ajoutees.json`. Posées dans la géographie par `tools/carte_sud.py`, appelé par `tools/carte_monde.py` (sol, rues et chemins, voies de triage, quais, bâti, végétation ; graine à part). Les images rendues avec Blender (`monde_relief.png`, `monde_carte.png`, `monde_zones.png`) ne les montrent qu'après un nouveau rendu (commandes ci-dessus, avec z16 et z17).
+
+- Faubourgs : brique serrée contre le Vieux Carré (le coin vide entre la ville et le contour est rempli), maisons de bois à vérandas, puis, au nord de y = -2950, une rue sur deux en chemin de terre, maraîchers et cabanes.
+- Zone industrielle : appontements, grues, hangars, magasins de brique, six voies de triage avec wagons, raffinerie, cheminées, châteaux d'eau, chantier naval ; friches vers l'est.
+- Détail par zone (densités, sons, faune) : `data/carte/profils/16_zone_industrielle.json` et `17_faubourgs.json`.
 
 | | Zone | Place | Ce qu'on y trouve | Passage |
 |---|---|---|---|---|
@@ -206,6 +210,46 @@ Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les image
 | 17 | Faubourgs (environ 2,5 km²) | entre la ville, la zone industrielle et le bayou (blocs U21 à AA21, V22 à X23) | maisons « shotgun » en bois, vérandas, épiceries d'angle, petites églises, école, terrain de jeu, potagers, poulaillers | brique serrée, puis bois avec jardins, puis maraîchers et chemins de terre jusqu'au bayou |
 
 Les quartiers des ouvriers touchent l'industrie ; les jardins s'agrandissent en montant vers le bayou. La fumée et le bruit des machines portent vers la ville et baissent avec la distance.
+
+### Chemins (demandés le 26/12 : des sentiers un peu partout)
+
+Tracés par `tools/carte_sentiers.py`, appelé par `tools/carte_monde.py` après la végétation : ils suivent le terrain, font des lacets dans le raide, sont peints sur le sol et écartent la végétation. Règle et contrôle : `docs/CARTE_FORMAT.md`. Matière et ouvrages de chaque zone : couche `chemins` de `data/carte/profils/`.
+
+- Trois rangs : **chemin de terre** (entre les villages et les lieux habités), **sentier**, **sente** (vers les endroits sauvages et pour fermer les boucles).
+- On les prend à pied ; les routes et les cinq grands sentiers d'avant restent. Chaque lieu et point d'intérêt a un chemin à moins de 100 m (la cathédrale par les rues), les zones voisines sont reliées, la pirogue suit quatre chenaux du bayou.
+- L'eau : passerelles de planches au bayou et au delta, gués, ponts de bois, bacs (deux sur le Mississippi : au port et près de la plantation).
+- Dans `monde.json` : `reseau` (rang, zone, points), `ouvrages` (pont, gué, passerelle, bac : position et longueur), `pirogues`.
+
+<!-- longueurs -->
+Longueurs du nouveau réseau (km) et part du terrain praticable à portée d'un chemin, routes et grands sentiers compris :
+
+| Zone | Chemins de terre | Sentiers | Sentes | À portée |
+|---|---|---|---|---|
+| 1 Hautes montagnes | 0,0 | 2,7 | 1,4 | 90 % |
+| 2 Fjords | 0,2 | 5,6 | 12,5 | 90 % |
+| 3 Forêt des géants | 0,7 | 7,2 | 0,0 | 87 % |
+| 4 Monts de la Brume | 0,4 | 6,3 | 0,0 | 95 % |
+| 5 Gorges | 0,0 | 0,9 | 1,3 | 100 % |
+| 6 Terres rouges | 3,1 | 24,7 | 7,7 | 89 % |
+| 7 Grand lac | 0,5 | 3,2 | 1,5 | 92 % |
+| 8 Pinèdes et tourbières | 3,1 | 9,4 | 2,9 | 92 % |
+| 9 Prairies fleuries | 3,9 | 5,8 | 1,6 | 90 % |
+| 10 Bayou | 0,8 | 1,7 | 4,7 | 94 % |
+| 11 Delta | 0,0 | 6,4 | 1,5 | 87 % |
+| 12 Route du fleuve | 0,0 | 3,8 | 0,1 | 89 % |
+| 14 Vieux Carré | 0,0 | 0,0 | 0,0 | rues |
+| 15 Plages | 0,0 | 3,3 | 1,5 | 87 % |
+| 16 Zone industrielle | 0,0 | 2,2 | 0,9 | 94 % |
+| 17 Faubourgs | 0,0 | 0,2 | 0,0 | rues |
+| Campagne entre les zones | 1,8 | 30,3 | 5,3 | 88 % |
+| **Total** | **14** | **114** | **43** | |
+
+Avec les routes et les grands sentiers d'avant (63 km), environ **235 km** hors des rues. Ouvrages : 43 passerelle de planches, 19 pont de bois, 8 bac, 5 gué.
+<!-- /longueurs -->
+
+Au Garden District (13), au Vieux Carré (14) et dans les faubourgs (17), les rues tiennent lieu de chemins.
+La demande visait 150 à 200 km : le réseau en compte 235, pour qu'environ 9 points sur 10 soient à la distance voulue ; `PART_VISEE`, en tête de l'outil, règle ce compromis.
+Aperçus sans Blender : `out/carte/apercu_chemins.png` (et `apercu_zones_sud.png` pour le sud), dessinés depuis `monde.json`.
 
 ### Époque : années 1920 (choisie le 26/12)
 

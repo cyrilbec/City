@@ -17,17 +17,573 @@
  ],
  "moment": "la fin du jour sur la levée",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "terre limoneuse labourée",
+     "part_pct": 30,
+     "couleur": "#8E6A40",
+     "texture": "bayou:park_dirt (sillons)",
+     "ou": "inter-rangs de canne"
+    },
+    {
+     "matiere": "herbe de la levée et des bas-côtés",
+     "part_pct": 30,
+     "couleur": "#7A9640",
+     "texture": "bayou:grass_bermuda_01",
+     "ou": "levée, pâtures, cours"
+    },
+    {
+     "matiere": "route de terre et de coquilles broyées",
+     "part_pct": 8,
+     "couleur": "#D8C49A",
+     "texture": "M:coquilles broyées",
+     "ou": "route du fleuve ; aucune chaussée noire en campagne"
+    },
+    {
+     "matiere": "litière de chêne",
+     "part_pct": 10,
+     "couleur": "#6A5236",
+     "texture": "bayou:forest_leaves_03",
+     "ou": "allée de chênes et jardins"
+    },
+    {
+     "matiere": "vase de la berge",
+     "part_pct": 12,
+     "couleur": "#6E5C42",
+     "texture": "bayou:brown_mud_03",
+     "ou": "entre la levée et le fleuve"
+    },
+    {
+     "matiere": "cours de terre battue",
+     "part_pct": 10,
+     "couleur": "#A8865E",
+     "texture": "ville:cobblestone_floor_08 (non) ; bayou:park_dirt",
+     "ou": "cases, épicerie, sucrerie"
+    }
+   ],
+   "relief": "plat ; levée de 4 à 6 m, fossés de 1 m tous les 64 m, ornières",
+   "mouillure": "fossés en eau, boue après pluie, poussière par temps sec",
+   "transitions": "zone construite (docs/FLEUVE.md) ; à passer en 1926 (docs/EPOQUE_1920.md) ; vers la ville : village de la levée, puis Garden District"
+  },
+  "arbres": [
+   {
+    "espece": "chêne de Virginie de l'allée",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     15,
+     20
+    ],
+    "tronc_cm": [
+     150,
+     220
+    ],
+    "envergure_m": [
+     28,
+     36
+    ],
+    "par_ha": [
+     30,
+     40
+    ],
+    "couleurs": [
+     "#32582A",
+     "#4A7032",
+     "#A4AC8C"
+    ],
+    "modele": "fleuve:fv_chene0-2",
+    "ou": "deux rangs à 33 m de pas, 76 m d'écart"
+   },
+   {
+    "espece": "magnolia à grandes fleurs",
+    "nom_latin": "Magnolia grandiflora",
+    "hauteur_m": [
+     8,
+     18
+    ],
+    "tronc_cm": [
+     40,
+     90
+    ],
+    "par_ha": [
+     3,
+     20
+    ],
+    "couleurs": [
+     "#2E5A2A",
+     "#FAF2E8"
+    ],
+    "modele": "carte:magnolia ; gd:magnolia ; M:magnolia détaillé",
+    "ou": "jardins de l'habitation"
+   },
+   {
+    "espece": "pacanier",
+    "nom_latin": "Carya illinoinensis",
+    "hauteur_m": [
+     15,
+     25
+    ],
+    "tronc_cm": [
+     40,
+     100
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleurs": [
+     "#5A7E34"
+    ],
+    "modele": "M:pacanier",
+    "ou": "cours des cases et de l'épicerie"
+   },
+   {
+    "espece": "saule et peuplier de batture",
+    "nom_latin": "Salix, Populus",
+    "hauteur_m": [
+     6,
+     20
+    ],
+    "tronc_cm": [
+     15,
+     60
+    ],
+    "par_ha": [
+     100,
+     500
+    ],
+    "couleurs": [
+     "#8EA84A"
+    ],
+    "modele": "fleuve:saules",
+    "ou": "entre levée et fleuve"
+   },
+   {
+    "espece": "micocoulier et cyprès de fond de champ",
+    "nom_latin": "Celtis, Taxodium",
+    "hauteur_m": [
+     8,
+     22
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleurs": [
+     "#4E7030"
+    ],
+    "modele": "bayou:chene5, cypres3 ; fleuve:rideaux d'arbres",
+    "ou": "au bout des parcelles"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "azalée et camélia",
+    "nom_latin": "Rhododendron indicum, Camellia japonica",
+    "hauteur_m": [
+     0.8,
+     2.5
+    ],
+    "par_ha": [
+     50,
+     400
+    ],
+    "couleurs": [
+     "#3E6A30",
+     "#D84E86"
+    ],
+    "modele": "carte:azalee ; gd:camelia",
+    "ou": "jardins (fleurs passées en été)"
+   },
+   {
+    "espece": "figuier et bananier",
+    "nom_latin": "Ficus carica, Musa",
+    "hauteur_m": [
+     2,
+     4
+    ],
+    "par_ha": [
+     2,
+     20
+    ],
+    "couleurs": [
+     "#6A9A3A"
+    ],
+    "modele": "ville:SM_banana0-2 ; M:figuier",
+    "ou": "arrière des cuisines"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "canne à sucre",
+    "nom_latin": "Saccharum officinarum",
+    "hauteur_m": [
+     1.8,
+     3.5
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 90,
+    "couleurs": [
+     "#80A634",
+     "#B2B04A",
+     "#8A5A6A"
+    ],
+    "modele": "fleuve:canne",
+    "ou": "parcelles de 64 m de large, rangs tous les 1,8 m ; certaines coupées ou en labour"
+   },
+   {
+    "espece": "maïs",
+    "nom_latin": "Zea mays",
+    "hauteur_m": [
+     1.5,
+     2.2
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#9A9A44"
+    ],
+    "modele": "M:maïs sec d'août",
+    "ou": "petits champs des métayers"
+   },
+   {
+    "espece": "herbes des fossés",
+    "nom_latin": "Sorghum halepense, Juncus",
+    "hauteur_m": [
+     0.4,
+     1.5
+    ],
+    "touffes_m2": 5,
+    "couvert_pct": 60,
+    "couleurs": [
+     "#8A9A48"
+    ],
+    "modele": "montagne:mt_jonc, mt_herbe_seche",
+    "ou": "fossés et talus"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bagasse et feuilles de canne sèches",
+    "taille_m": [
+     0.3,
+     1.5
+    ],
+    "par_ha": [
+     1000,
+     5000
+    ],
+    "couleur": "#C0A060",
+    "modele": "M:paille de canne",
+    "ou": "chemins de champ, sucrerie"
+   },
+   {
+    "objet": "feuilles de chêne et mousse tombée",
+    "taille_m": [
+     0.02,
+     0.4
+    ],
+    "par_ha": [
+     3000,
+     10000
+    ],
+    "couleur": "#6A5A38",
+    "modele": "montagne:mt_feuilles_mortes",
+    "ou": "allée"
+   },
+   {
+    "objet": "poteaux télégraphiques, clôtures blanches",
+    "taille_m": [
+     1,
+     9
+    ],
+    "couleur": "#8A7A62",
+    "modele": "fleuve (existant)",
+    "ou": "route"
+   },
+   {
+    "objet": "bois flotté",
+    "taille_m": [
+     1,
+     6
+    ],
+    "par_ha": [
+     10,
+     50
+    ],
+    "couleur": "#9A8A72",
+    "modele": "bayou:dead_tree_trunk",
+    "ou": "batture"
+   }
+  ],
+  "rochers": "aucun : plaine alluviale ; seules les briques en tas à la sucrerie (ville:red_brick_03) et les coquilles des chemins",
+  "eau": [
+   {
+    "type": "Mississippi",
+    "couleur": "brun doré #867A58, limoneux",
+    "voit_jusqu_a_m": 0.1,
+    "profondeur_m": [
+     10,
+     40
+    ],
+    "mouvement": "1 à 1,5 m/s vers l'est, tourbillons, sillage des vapeurs",
+    "rives": "batture de saules, levée, pontons"
+   },
+   {
+    "type": "fossés et coulées",
+    "couleur": "#4A5230",
+    "voit_jusqu_a_m": 0.3,
+    "profondeur_m": [
+     0.1,
+     0.8
+    ],
+    "mouvement": "quasi immobile",
+    "rives": "herbes, grenouilles"
+   }
+  ],
+  "vent": {
+   "direction": "sud et ouest",
+   "moyenne_ms": [
+    1.5,
+    4
+   ],
+   "rafales_ms": [
+    8,
+    15
+   ],
+   "selon_l_heure": "brise de fleuve matin et soir",
+   "effets": "vagues dans la canne (froissement), mousse des chênes, drapeaux du vapeur"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     23,
+     26
+    ],
+    "apres_midi": [
+     31,
+     35
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 30,
+    "couvert": 10,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 5
+   },
+   "brume": "brume du fleuve de 5 h à 8 h",
+   "pluie_neige": "orages d'été, rideaux de pluie sur les champs",
+   "particules": "poussière derrière les charrettes, lucioles",
+   "lumiere": "soleil bas dans l'allée de chênes (haut lieu)"
+  },
+  "sons": [
+   {
+    "son": "canne au vent",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:froissement de canne"
+   },
+   {
+    "son": "cigales et grillons",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_jour, fond_insectes_nuit"
+   },
+   {
+    "son": "vapeur à aubes : sirène, roue, orgue",
+    "genre": "localisé",
+    "heures": "9-22",
+    "portee_m": 1500,
+    "cadence": "un passage toutes les 20 min",
+    "fichier": "synthese:corne_bateau, natchez_orgue"
+   },
+   {
+    "son": "mules, charrettes et harnais",
+    "genre": "ponctuel",
+    "heures": "6-19",
+    "portee_m": 80,
+    "cadence": "à chaque passage",
+    "fichier": "synthese:caleche_pas, caleche_roues, mule_ebrouement"
+   },
+   {
+    "son": "Ford T et camion",
+    "genre": "ponctuel",
+    "heures": "6-21",
+    "portee_m": 300,
+    "cadence": "rare : quelques-uns par heure",
+    "fichier": "M:moteur Ford T et klaxon"
+   },
+   {
+    "son": "cardinal, moqueur",
+    "genre": "ponctuel",
+    "heures": "5-20",
+    "portee_m": 80,
+    "cadence": "toutes les 10 à 40 s",
+    "fichier": "bayou:bayou_cardinal_*, bayou_moqueur_*"
+   },
+   {
+    "son": "cloche de l'habitation et chant de travail lointain",
+    "genre": "ponctuel",
+    "heures": "6, 12, 18",
+    "portee_m": 600,
+    "cadence": "3 fois par jour",
+    "fichier": "synthese:cloches_heure ; M:voix au loin"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "mule",
+    "nom_latin": "Equus asinus x caballus",
+    "effectif": "attelages et 10 à 30 au pré",
+    "groupe": "paires",
+    "heures": "6-19",
+    "habitat": "champs et cours",
+    "comportement": "tirent, broutent, secouent la tête",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "tourne les oreilles, s'ébroue"
+    },
+    "modele": "ville:mule (tools/mule_vraie.py)"
+   },
+   {
+    "espece": "héron garde-boeufs, aigrette",
+    "nom_latin": "Egretta thula",
+    "effectif": "5 à 20",
+    "groupe": "petits groupes",
+    "heures": "6-19",
+    "habitat": "fossés",
+    "comportement": "pêchent",
+    "reaction_joueur": {
+     "distance_m": 15,
+     "action": "envol"
+    },
+    "modele": "bayou:aigrette_guet",
+    "a_verifier": "le héron garde-boeufs n'arrive qu'après 1950 : ne pas l'employer"
+   },
+   {
+    "espece": "cardinal et geai bleu",
+    "nom_latin": "Cardinalis, Cyanocitta",
+    "effectif": "20 à 60 par km2",
+    "groupe": "couples",
+    "heures": "5-20",
+    "habitat": "haies et chênes",
+    "comportement": "sautillent",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "volent à l'arbre suivant"
+    },
+    "modele": "M:passereau rouge animé"
+   },
+   {
+    "espece": "faucon et buse",
+    "nom_latin": "Buteo lineatus",
+    "effectif": "2 à 4 en vue",
+    "groupe": "seuls",
+    "heures": "9-17",
+    "habitat": "poteaux",
+    "comportement": "guette",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "plane"
+    },
+    "modele": "bayou:buse"
+   },
+   {
+    "espece": "lapin des marais",
+    "nom_latin": "Sylvilagus aquaticus",
+    "effectif": "20 à 60 par km2",
+    "groupe": "seuls",
+    "heures": "aube et soir",
+    "habitat": "bords de champs",
+    "comportement": "broute",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "file dans la canne"
+    },
+    "modele": "M:lapin"
+   },
+   {
+    "espece": "chien de ferme",
+    "nom_latin": "Canis familiaris",
+    "effectif": "2 à 4",
+    "groupe": "-",
+    "heures": "6-22",
+    "habitat": "cours",
+    "comportement": "dort à l'ombre, aboie une fois",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "vient flairer"
+    },
+    "modele": "animaux:shiba, labrador"
+   },
+   {
+    "espece": "lucioles",
+    "nom_latin": "Photinus",
+    "effectif": "centaines par ha au soir",
+    "groupe": "essaims",
+    "heures": "20-23",
+    "habitat": "fossés et jardins",
+    "comportement": "clignotent",
+    "reaction_joueur": {
+     "distance_m": 1,
+     "action": "s'écartent"
+    },
+    "modele": "carte:luciole ; bayou:lucioles"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "route de levée et chemins de parcelle en terre brune",
+    "couleur": "#96744C",
+    "largeur_m": 3.5,
+    "bords": "fossés d'irrigation, rangs de canne"
+   },
+   "sentier": {
+    "matiere": "tournière entre deux parcelles",
+    "couleur": "#A08058",
+    "largeur_m": 1.0,
+    "bords": "canne de 2 à 4 m, clôtures"
+   },
+   "sente": {
+    "matiere": "passage le long du fossé",
+    "couleur": "#8C7048",
+    "largeur_m": 0.35,
+    "bords": "herbes"
+   },
+   "ouvrages": [
+    "ponceaux de planches sur les fossés",
+    "rampes de levée",
+    "bac du Mississippi (M: bac à vapeur 1920)"
+   ],
+   "reperes": [
+    "poteaux télégraphiques",
+    "clôtures blanches devant les maisons",
+    "chênes d'alignement"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 9,
+   "largeur_m": 700,
+   "ce_qui_change": "champs qui s'éclaircissent parcelle par parcelle, haies, puis prairie en fleurs"
+  },
+  {
+   "vers_zone": 11,
+   "largeur_m": 700,
+   "ce_qui_change": "levée, roseaux, fin des champs"
+  },
+  {
+   "vers_zone": 13,
+   "largeur_m": 500,
+   "ce_qui_change": "village de la levée (maisons shotgun, entrepôts) puis avenue et jardins"
+  }
+ ]
 }

@@ -18,17 +18,610 @@
  ],
  "moment": "la nuit claire, avec aurores boréales",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "roche sombre mouillée",
+     "part_pct": 35,
+     "couleur": "#4E555C",
+     "texture": "montagne:cliff_side (assombrie, mouillée)",
+     "ou": "parois et estran"
+    },
+    {
+     "matiere": "mousse épaisse",
+     "part_pct": 25,
+     "couleur": "#47643A",
+     "texture": "montagne:mossy_rock",
+     "ou": "replats, sous-bois, versants nord"
+    },
+    {
+     "matiere": "litière d'aiguilles",
+     "part_pct": 20,
+     "couleur": "#5A4A34",
+     "texture": "montagne:forrest_ground_01",
+     "ou": "sous les épicéas"
+    },
+    {
+     "matiere": "galets et varech",
+     "part_pct": 12,
+     "couleur": "#6A6A62",
+     "texture": "montagne:river_small_rocks ; M:varech et algues brunes",
+     "ou": "grèves des fonds de fjord"
+    },
+    {
+     "matiere": "herbe rousse détrempée",
+     "part_pct": 8,
+     "couleur": "#8A7A48",
+     "texture": "montagne:aerial_grass_rock",
+     "ou": "bas des vallons, autour du village"
+    }
+   ],
+   "relief": "ressauts rocheux de 1 à 5 m, mousse en coussins de 10 à 30 cm",
+   "mouillure": "toujours mouillé : brillance forte, ruissellements sur les parois, flaques entre les galets",
+   "transitions": "vers le sud (plages) : la roche s'éclaircit, la mousse cède à l'herbe sèche au passage du cap"
+  },
+  "arbres": [
+   {
+    "espece": "épicéa de Sitka",
+    "nom_latin": "Picea sitchensis",
+    "hauteur_m": [
+     12,
+     40
+    ],
+    "tronc_cm": [
+     30,
+     120
+    ],
+    "par_ha": [
+     400,
+     800
+    ],
+    "couleurs": [
+     "#24433A",
+     "#33543E"
+    ],
+    "modele": "montagne:fir_tree_01 (mt_sapin_a/b) ; M:épicéa à lichens pendants",
+    "ou": "tout ce qui a moins de 55° de pente"
+   },
+   {
+    "espece": "pruche de l'Ouest",
+    "nom_latin": "Tsuga heterophylla",
+    "hauteur_m": [
+     10,
+     30
+    ],
+    "tronc_cm": [
+     20,
+     80
+    ],
+    "par_ha": [
+     60,
+     200
+    ],
+    "couleurs": [
+     "#3A5A40"
+    ],
+    "modele": "M:pruche (cime penchée, rameaux plats)",
+    "ou": "sous-étage des vallons"
+   },
+   {
+    "espece": "aulne rouge sans feuilles",
+    "nom_latin": "Alnus rubra",
+    "hauteur_m": [
+     6,
+     15
+    ],
+    "tronc_cm": [
+     10,
+     35
+    ],
+    "par_ha": [
+     20,
+     120
+    ],
+    "couleurs": [
+     "#8C877C",
+     "#6E3E28"
+    ],
+    "modele": "montagne:mt_feuillu_nu",
+    "ou": "bords de ruisseaux et grèves (fin d'automne)"
+   },
+   {
+    "espece": "épicéa accroché à la paroi",
+    "nom_latin": "Picea sitchensis",
+    "hauteur_m": [
+     2,
+     10
+    ],
+    "par_ha": [
+     30,
+     150
+    ],
+    "couleurs": [
+     "#2A4A38"
+    ],
+    "modele": "montagne:mt_sapin_c, mt_jeune_sapin",
+    "ou": "vires et fissures, tronc courbé à la base"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "myrtillier rougi",
+    "nom_latin": "Vaccinium ovalifolium",
+    "hauteur_m": [
+     0.3,
+     1.2
+    ],
+    "par_ha": [
+     500,
+     2000
+    ],
+    "couleurs": [
+     "#8E3B24",
+     "#A86A2C"
+    ],
+    "modele": "M:myrtillier d'automne",
+    "ou": "clairières et lisières"
+   },
+   {
+    "espece": "ronce élégante nue",
+    "nom_latin": "Rubus spectabilis",
+    "hauteur_m": [
+     0.8,
+     2
+    ],
+    "par_ha": [
+     100,
+     600
+    ],
+    "couleurs": [
+     "#7A4A30"
+    ],
+    "modele": "M:roncier sans feuilles",
+    "ou": "bords d'eau"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "grande fougère épée",
+    "nom_latin": "Polystichum munitum",
+    "hauteur_m": [
+     0.5,
+     1.3
+    ],
+    "touffes_m2": 0.8,
+    "couvert_pct": 35,
+    "couleurs": [
+     "#3C6A34",
+     "#8A6A36"
+    ],
+    "modele": "montagne:mt_fougere_a/b",
+    "ou": "sous-bois ombragé"
+   },
+   {
+    "espece": "mousse et sphaigne",
+    "nom_latin": "Hylocomium, Sphagnum",
+    "hauteur_m": [
+     0.03,
+     0.15
+    ],
+    "touffes_m2": 0,
+    "couvert_pct": 50,
+    "couleurs": [
+     "#5C7A34",
+     "#8A5A38"
+    ],
+    "modele": "bayou:moss_01 ; M:coussins de mousse",
+    "ou": "partout au sol et au pied des troncs"
+   },
+   {
+    "espece": "lichen barbu",
+    "nom_latin": "Usnea longissima",
+    "hauteur_m": [
+     0.3,
+     1.5
+    ],
+    "touffes_m2": 0,
+    "couvert_pct": 0,
+    "couleurs": [
+     "#AEB894"
+    ],
+    "modele": "M:lichen pendant (comme la mousse espagnole, plus clair)",
+    "ou": "branches basses"
+   },
+   {
+    "espece": "herbe des grèves jaunie",
+    "nom_latin": "Leymus mollis",
+    "hauteur_m": [
+     0.4,
+     1
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 40,
+    "couleurs": [
+     "#A8955A"
+    ],
+    "modele": "montagne:mt_herbe_seche",
+    "ou": "haut des grèves"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "troncs échoués et blanchis",
+    "taille_m": [
+     3,
+     15
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleur": "#9C968A",
+    "modele": "montagne:mt_tronc ; bayou:dead_tree_trunk",
+    "ou": "laisse de mer des grèves"
+   },
+   {
+    "objet": "troncs moussus à terre",
+    "taille_m": [
+     4,
+     20
+    ],
+    "par_ha": [
+     30,
+     80
+    ],
+    "couleur": "#4A5A34",
+    "modele": "montagne:mt_tronc (mousse forte)",
+    "ou": "sous-bois"
+   },
+   {
+    "objet": "aulnes : feuilles brunes en tapis",
+    "taille_m": [
+     0.03,
+     0.1
+    ],
+    "par_ha": [
+     8000,
+     20000
+    ],
+    "couleur": "#6E4A28",
+    "modele": "montagne:mt_feuilles_mortes",
+    "ou": "bords de ruisseaux"
+   },
+   {
+    "objet": "champignons",
+    "taille_m": [
+     0.03,
+     0.15
+    ],
+    "par_ha": [
+     50,
+     300
+    ],
+    "couleur": "#C87838",
+    "modele": "montagne:mt_champignon_a/b/c",
+    "ou": "souches et humus"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "blocs noirs à algues",
+    "taille_m": [
+     0.5,
+     4
+    ],
+    "par_ha": [
+     100,
+     400
+    ],
+    "couleur": "#3E4448",
+    "modele": "montagne:mt_rocm_a/b/c (assombris)",
+    "ou": "estran"
+   },
+   {
+    "objet": "parois verticales striées",
+    "taille_m": [
+     30,
+     300
+    ],
+    "par_ha": [
+     1,
+     2
+    ],
+    "couleur": "#555C62",
+    "modele": "montagne:mt_paroi_a/b/c ; falaises procédurales",
+    "ou": "murs des fjords"
+   },
+   {
+    "objet": "galets ronds",
+    "taille_m": [
+     0.05,
+     0.3
+    ],
+    "par_ha": [
+     20000,
+     60000
+    ],
+    "couleur": "#77746C",
+    "modele": "montagne:mt_galet",
+    "ou": "grèves"
+   }
+  ],
+  "eau": [
+   {
+    "type": "mer de fjord",
+    "couleur": "#0E2E38, vert sombre près des bords",
+    "voit_jusqu_a_m": 2,
+    "profondeur_m": [
+     5,
+     120
+    ],
+    "mouvement": "houle amortie 0,1 à 0,3 m, marée d'environ 3 m, taches de vent",
+    "rives": "varech qui ondule, ligne de marée noire sur la roche"
+   },
+   {
+    "type": "cascades et ruisseaux",
+    "couleur": "blanc et #2A5A62",
+    "voit_jusqu_a_m": 1,
+    "profondeur_m": [
+     0.1,
+     0.8
+    ],
+    "mouvement": "chutes de 20 à 200 m, embruns à la base",
+    "rives": "mousse détrempée, fougères"
+   }
+  ],
+  "vent": {
+   "direction": "sud-ouest, canalisé par les bras",
+   "moyenne_ms": [
+    3,
+    7
+   ],
+   "rafales_ms": [
+    10,
+    18
+   ],
+   "selon_l_heure": "brise de mer l'après-midi, vent catabatique froid la nuit",
+   "effets": "embruns arrachés aux chutes, lichens qui balancent, rides sur l'eau"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     0,
+     5
+    ],
+    "apres_midi": [
+     4,
+     9
+    ]
+   },
+   "temps_pct": {
+    "degage": 15,
+    "nuageux": 20,
+    "couvert": 30,
+    "bruine": 20,
+    "pluie": 10,
+    "brouillard": 5
+   },
+   "brume": "bancs au ras de l'eau le matin, nuages accrochés à mi-paroi ; visibilité 200 à 2000 m",
+   "pluie_neige": "bruine fine ; neige mêlée l'hiver au-dessus de 500 m seulement",
+   "particules": "gouttes sous les arbres, embruns",
+   "lumiere": "lumière froide et basse ; nuit claire : aurore boréale (haut lieu)"
+  },
+  "sons": [
+   {
+    "son": "ressac et clapot sur la roche",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 80,
+    "cadence": "boucle",
+    "fichier": "M:clapot sur rocher"
+   },
+   {
+    "son": "cascade",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 250,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_chute"
+   },
+   {
+    "son": "pluie sur les conifères",
+    "genre": "fond",
+    "heures": "selon la météo",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:pluie_legere"
+   },
+   {
+    "son": "souffle d'orque",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 500,
+    "cadence": "rafales de 3 à 5 quand le groupe passe",
+    "fichier": "M:souffle d'orque"
+   },
+   {
+    "son": "grognements de phoques",
+    "genre": "localisé",
+    "heures": "6-20",
+    "portee_m": 150,
+    "cadence": "toutes les 15 à 60 s",
+    "fichier": "M:phoques"
+   },
+   {
+    "son": "macareux et goélands sur les falaises",
+    "genre": "localisé",
+    "heures": "5-20",
+    "portee_m": 200,
+    "cadence": "continu près des colonies",
+    "fichier": "synthese:mouette ; M:macareux"
+   },
+   {
+    "son": "cri du pygargue",
+    "genre": "ponctuel",
+    "heures": "8-17",
+    "portee_m": 300,
+    "cadence": "toutes les 2 à 6 min",
+    "fichier": "M:pygargue"
+   },
+   {
+    "son": "cloche de brume et bois des pontons",
+    "genre": "localisé",
+    "heures": "0-24 (cloche : brouillard)",
+    "portee_m": 150,
+    "cadence": "cloche toutes les 20 s ; grincements 5 à 30 s",
+    "fichier": "M:cloche de brume, coques et cordages"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "orque",
+    "nom_latin": "Orcinus orca",
+    "effectif": "1 groupe de 3 à 6",
+    "groupe": "famille",
+    "heures": "0-24",
+    "habitat": "bras principaux",
+    "comportement": "surface 3 à 5 souffles, sonde 2 à 5 min ; parcourt 6 km/h",
+    "reaction_joueur": {
+     "distance_m": 100,
+     "action": "barque : passe au large ou longe à 30 m sans agressivité"
+    },
+    "modele": "carte:orque ; M:orque animée"
+   },
+   {
+    "espece": "phoque commun",
+    "nom_latin": "Phoca vitulina",
+    "effectif": "20 à 40",
+    "groupe": "reposoirs",
+    "heures": "6-20",
+    "habitat": "rochers plats des bouts de fjord",
+    "comportement": "couché au soleil, plonge à la marée",
+    "reaction_joueur": {
+     "distance_m": 30,
+     "action": "se jette à l'eau, têtes qui ressortent"
+    },
+    "modele": "M:phoque"
+   },
+   {
+    "espece": "loutre de mer",
+    "nom_latin": "Enhydra lutris",
+    "effectif": "10 à 20",
+    "groupe": "radeaux de 2 à 8",
+    "heures": "6-19",
+    "habitat": "champs d'algues",
+    "comportement": "flotte sur le dos, se toilette",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "plonge, réapparaît plus loin"
+    },
+    "modele": "M:loutre",
+    "a_verifier": "dans la réalité presque disparue par la traite en 1926"
+   },
+   {
+    "espece": "macareux",
+    "nom_latin": "Fratercula corniculata",
+    "effectif": "200 à 500",
+    "groupe": "colonie",
+    "heures": "5-20",
+    "habitat": "falaises herbues du nord",
+    "comportement": "va-et-vient mer-terrier, plongeons",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "s'envole"
+    },
+    "modele": "carte:macareux ; M:macareux de près"
+   },
+   {
+    "espece": "pygargue à tête blanche",
+    "nom_latin": "Haliaeetus leucocephalus",
+    "effectif": "4 à 10",
+    "groupe": "seul",
+    "heures": "8-17",
+    "habitat": "cimes mortes au bord de l'eau",
+    "comportement": "perché, pique sur les poissons",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "s'envole lourdement"
+    },
+    "modele": "bayou:pygargue"
+   },
+   {
+    "espece": "saumon",
+    "nom_latin": "Oncorhynchus keta",
+    "effectif": "nuées dans les ruisseaux",
+    "groupe": "bancs",
+    "heures": "0-24",
+    "habitat": "embouchures",
+    "comportement": "remontent et sautent (fin du frai en automne)",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "se dispersent"
+    },
+    "modele": "bayou:poisson (teintes à ajouter)"
+   },
+   {
+    "espece": "grand corbeau",
+    "nom_latin": "Corvus corax",
+    "effectif": "3 à 10 au village",
+    "groupe": "petits groupes",
+    "heures": "7-17",
+    "habitat": "village et grèves",
+    "comportement": "fouille, appels graves",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "sautille puis vole"
+    },
+    "modele": "M:corbeau animé"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "gravier et dalles, rare : entre le village et la route",
+    "couleur": "#8A7E70",
+    "largeur_m": 3,
+    "bords": "fossé, murets de pierre sèche"
+   },
+   "sentier": {
+    "matiere": "terre noire, racines apparentes, dalles glissantes",
+    "couleur": "#806850",
+    "largeur_m": 0.9,
+    "bords": "fougères, mousses jusqu'au bord"
+   },
+   "sente": {
+    "matiere": "sente de corniche entre les rochers",
+    "couleur": "#8C7860",
+    "largeur_m": 0.35,
+    "bords": "bruyères"
+   },
+   "ouvrages": [
+    "barque de passeur d'une rive à l'autre (M: barque à clins)",
+    "passerelles de rondins sur les cascades",
+    "marches taillées"
+   ],
+   "reperes": [
+    "cairns",
+    "anneaux de fer scellés aux débarcadères",
+    "séchoirs à poisson le long du village"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 1,
+   "largeur_m": 600,
+   "ce_qui_change": "sapins puis éboulis ; la pluie fine devient neige"
+  },
+  {
+   "vers_zone": 8,
+   "largeur_m": 700,
+   "ce_qui_change": "la forêt d'épicéas devient pinède, sol plus sec ; la bruine cesse, l'air se réchauffe"
+  },
+  {
+   "vers_zone": 15,
+   "largeur_m": 600,
+   "ce_qui_change": "cap rocheux et port ; eau froide et brume, puis soleil et brise"
+  }
+ ]
 }

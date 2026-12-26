@@ -17,17 +17,586 @@
  ],
  "moment": "le matin : rayons de lumière dans la brume",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "humus roux d'aiguilles",
+     "part_pct": 50,
+     "couleur": "#6A3E28",
+     "texture": "montagne:forest_leaves_04 (teinte rousse)",
+     "ou": "partout sous les géants"
+    },
+    {
+     "matiere": "mousse",
+     "part_pct": 20,
+     "couleur": "#4E6E32",
+     "texture": "montagne:mossy_rock",
+     "ou": "souches, troncs, pierres"
+    },
+    {
+     "matiere": "terre noire humide",
+     "part_pct": 15,
+     "couleur": "#3A2C22",
+     "texture": "montagne:forrest_ground_01",
+     "ou": "fonds de vallon"
+    },
+    {
+     "matiere": "sentier de terre tassée",
+     "part_pct": 5,
+     "couleur": "#8A6A4A",
+     "texture": "montagne:rocky_trail_02",
+     "ou": "chemins"
+    },
+    {
+     "matiere": "trèfle-oseille en nappes",
+     "part_pct": 10,
+     "couleur": "#5C8A3A",
+     "texture": "M:nappe d'oxalis",
+     "ou": "ombre dense"
+    }
+   ],
+   "relief": "racines saillantes de 20 à 60 cm, buttes d'anciennes souches, ornières",
+   "mouillure": "sol spongieux ; flaques rares, rosée et brume le matin",
+   "transitions": "vers les terres rouges : l'humus pâlit, herbe jaune, sauge et roche rouge sur 700 m"
+  },
+  "arbres": [
+   {
+    "espece": "séquoia à feuilles d'if",
+    "nom_latin": "Sequoia sempervirens",
+    "hauteur_m": [
+     50,
+     90
+    ],
+    "tronc_cm": [
+     150,
+     500
+    ],
+    "par_ha": [
+     30,
+     80
+    ],
+    "couleurs": [
+     "#8E4A32",
+     "#234C28",
+     "#3A642E"
+    ],
+    "modele": "carte:sequoia ; M:séquoia de près (écorce fibreuse, contreforts, nœuds)",
+    "ou": "toute la zone ; géants isolés de 6 m de tronc près de l'arbre creux"
+   },
+   {
+    "espece": "jeune séquoia et cépées",
+    "nom_latin": "Sequoia sempervirens",
+    "hauteur_m": [
+     5,
+     30
+    ],
+    "tronc_cm": [
+     10,
+     80
+    ],
+    "par_ha": [
+     80,
+     200
+    ],
+    "couleurs": [
+     "#3E6A30"
+    ],
+    "modele": "montagne:mt_sapin_c (écorce rousse) ; M:cépée de séquoia",
+    "ou": "anneaux autour des vieilles souches"
+   },
+   {
+    "espece": "douglas",
+    "nom_latin": "Pseudotsuga menziesii",
+    "hauteur_m": [
+     30,
+     70
+    ],
+    "tronc_cm": [
+     80,
+     220
+    ],
+    "par_ha": [
+     15,
+     50
+    ],
+    "couleurs": [
+     "#2C4C34",
+     "#5C4434"
+    ],
+    "modele": "montagne:fir_tree_01 (mt_sapin_a/b agrandis)",
+    "ou": "pentes plus sèches"
+   },
+   {
+    "espece": "érable à grandes feuilles moussu",
+    "nom_latin": "Acer macrophyllum",
+    "hauteur_m": [
+     10,
+     22
+    ],
+    "tronc_cm": [
+     30,
+     90
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleurs": [
+     "#6E9A3A",
+     "#5A6E30"
+    ],
+    "modele": "montagne:mt_feuillu_a (vert, avec mousse et fougères sur les branches)",
+    "ou": "trouées et bords d'eau"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "rhododendron du Pacifique",
+    "nom_latin": "Rhododendron macrophyllum",
+    "hauteur_m": [
+     1.5,
+     4
+    ],
+    "par_ha": [
+     100,
+     400
+    ],
+    "couleurs": [
+     "#3A5A2E",
+     "#D88AB0"
+    ],
+    "modele": "M:rhododendron en fleurs",
+    "ou": "trouées, en bosquets"
+   },
+   {
+    "espece": "myrtillier rouge",
+    "nom_latin": "Vaccinium parvifolium",
+    "hauteur_m": [
+     0.5,
+     2
+    ],
+    "par_ha": [
+     300,
+     1000
+    ],
+    "couleurs": [
+     "#6A9A44",
+     "#C8362C"
+    ],
+    "modele": "bayou:shrub_03 ; M:myrtillier à baies",
+    "ou": "sur les souches"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "fougère épée géante",
+    "nom_latin": "Polystichum munitum",
+    "hauteur_m": [
+     0.8,
+     1.6
+    ],
+    "touffes_m2": 0.7,
+    "couvert_pct": 45,
+    "couleurs": [
+     "#3F6E30",
+     "#6A8A3A"
+    ],
+    "modele": "montagne:mt_fougere_a/b (échelle 1,4)",
+    "ou": "tapis continu"
+   },
+   {
+    "espece": "trille blanc",
+    "nom_latin": "Trillium ovatum",
+    "hauteur_m": [
+     0.15,
+     0.4
+    ],
+    "touffes_m2": 0.5,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#F4F2EA",
+     "#4E7A34"
+    ],
+    "modele": "M:trille",
+    "ou": "petites troupes à l'ombre (floraison de printemps : quelques attardés)",
+    "a_verifier": "en été le trille est presque toujours fané"
+   },
+   {
+    "espece": "oxalis",
+    "nom_latin": "Oxalis oregana",
+    "hauteur_m": [
+     0.05,
+     0.15
+    ],
+    "touffes_m2": 20,
+    "couvert_pct": 25,
+    "couleurs": [
+     "#5E9040"
+    ],
+    "modele": "M:nappe d'oxalis",
+    "ou": "ombre dense"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "troncs géants couchés (on passe dessus ou dessous)",
+    "taille_m": [
+     8,
+     40
+    ],
+    "par_ha": [
+     4,
+     12
+    ],
+    "couleur": "#6A3A26",
+    "modele": "M:tronc couché de séquoia, fougères dessus",
+    "ou": "un tous les 30 à 60 m"
+   },
+   {
+    "objet": "souches creuses",
+    "taille_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     3,
+     10
+    ],
+    "couleur": "#5A3424",
+    "modele": "bayou:tree_stump_01/02 (agrandies) ; M:souche géante creuse",
+    "ou": "anciennes coupes"
+   },
+   {
+    "objet": "branches et écorces",
+    "taille_m": [
+     0.2,
+     2
+    ],
+    "par_ha": [
+     300,
+     900
+    ],
+    "couleur": "#7A4A30",
+    "modele": "montagne:mt_branches ; polyhaven:bark_debris_01",
+    "ou": "pied des troncs"
+   },
+   {
+    "objet": "cônes et aiguilles",
+    "taille_m": [
+     0.02,
+     0.1
+    ],
+    "par_ha": [
+     3000,
+     9000
+    ],
+    "couleur": "#8A5A38",
+    "modele": "montagne:mt_feuilles_mortes (teinte rousse)",
+    "ou": "partout"
+   },
+   {
+    "objet": "champignons en consoles",
+    "taille_m": [
+     0.1,
+     0.5
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleur": "#C8903C",
+    "modele": "bayou:polypore ; montagne:mt_champignon_a",
+    "ou": "bois mort"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "rochers moussus",
+    "taille_m": [
+     0.5,
+     3
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleur": "#5A6A48",
+    "modele": "montagne:mt_roc_a/b/c, mt_bloc",
+    "ou": "vallons et ruisseaux"
+   }
+  ],
+  "eau": [
+   {
+    "type": "ruisseaux clairs",
+    "couleur": "#4A6A5A sur galets roux",
+    "voit_jusqu_a_m": 1.2,
+    "profondeur_m": [
+     0.1,
+     0.6
+    ],
+    "mouvement": "0,3 à 1 m/s, petits barrages de branches",
+    "rives": "fougères, mousse, racines nues"
+   },
+   {
+    "type": "rivière des Géants",
+    "couleur": "#2E6A68",
+    "voit_jusqu_a_m": 2.5,
+    "profondeur_m": [
+     0.5,
+     2.5
+    ],
+    "mouvement": "0,4 à 1,2 m/s",
+    "rives": "bancs de galets, troncs en travers"
+   }
+  ],
+  "vent": {
+   "direction": "ouest, très atténué sous le couvert",
+   "moyenne_ms": [
+    0.5,
+    2
+   ],
+   "rafales_ms": [
+    3,
+    6
+   ],
+   "selon_l_heure": "quasi calme au sol ; les cimes bougent l'après-midi",
+   "effets": "fougères qui frémissent, mousses, rares aiguilles qui tombent"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     9,
+     13
+    ],
+    "apres_midi": [
+     17,
+     24
+    ]
+   },
+   "temps_pct": {
+    "degage": 45,
+    "nuageux": 20,
+    "couvert": 15,
+    "bruine": 5,
+    "pluie": 5,
+    "brume": 10
+   },
+   "brume": "nappes entre les fûts de 5 h à 10 h, rayons obliques ; visibilité 60 à 300 m",
+   "pluie_neige": "égouttement sous le couvert 1 h après la pluie",
+   "particules": "pollen et poussières dans les rayons, moucherons",
+   "lumiere": "pénombre verte, taches de soleil ; rayons dorés du matin (haut lieu)"
+  },
+  "sons": [
+   {
+    "son": "forêt profonde : souffle haut des cimes, silence",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:fond de forêt ancienne"
+   },
+   {
+    "son": "ruisseau",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 40,
+    "cadence": "boucle",
+    "fichier": "montagne:mt_torrent (adouci)"
+   },
+   {
+    "son": "grincement de troncs",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 60,
+    "cadence": "toutes les 1 à 4 min",
+    "fichier": "M:grincements de bois"
+   },
+   {
+    "son": "grand pic qui tambourine",
+    "genre": "ponctuel",
+    "heures": "6-18",
+    "portee_m": 200,
+    "cadence": "toutes les 1 à 5 min",
+    "fichier": "bayou:bayou_pic_0"
+   },
+   {
+    "son": "brame ou appel de wapiti",
+    "genre": "ponctuel",
+    "heures": "17-8",
+    "portee_m": 500,
+    "cadence": "rare (brame à partir de septembre)",
+    "fichier": "M:wapiti"
+   },
+   {
+    "son": "chouette tachetée",
+    "genre": "ponctuel",
+    "heures": "20-5",
+    "portee_m": 300,
+    "cadence": "toutes les 1 à 3 min",
+    "fichier": "bayou:bayou_chouette_0 ; M:chouette tachetée"
+   },
+   {
+    "son": "passereaux de futaie",
+    "genre": "ponctuel",
+    "heures": "5-10 et 17-20",
+    "portee_m": 80,
+    "cadence": "toutes les 10 à 40 s",
+    "fichier": "M:grive et roitelet"
+   },
+   {
+    "son": "pas sur l'humus",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 10,
+    "cadence": "à chaque pas",
+    "fichier": "synthese:pas_herbe ; pas_tinyworlds (feuilles)"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "wapiti",
+    "nom_latin": "Cervus canadensis roosevelti",
+    "effectif": "5 à 15 par km2",
+    "groupe": "hardes de 4 à 15",
+    "heures": "aube et soir, couchés à midi",
+    "habitat": "clairières et ruisseaux",
+    "comportement": "broutent, boivent ; bois en velours l'été",
+    "reaction_joueur": {
+     "distance_m": 50,
+     "action": "tous lèvent la tête, puis s'en vont au pas ; au trot à 25 m"
+    },
+    "modele": "carte:wapitis (silhouette) ; M:wapiti animé (dériver de bayou:cerf)"
+   },
+   {
+    "espece": "ours noir",
+    "nom_latin": "Ursus americanus",
+    "effectif": "0,3 à 1 par km2",
+    "groupe": "seul, ou mère et deux petits",
+    "heures": "6-10 et 16-21",
+    "habitat": "baies et troncs pourris",
+    "comportement": "fouille, retourne le bois, grimpe",
+    "reaction_joueur": {
+     "distance_m": 60,
+     "action": "se dresse, puis s'éloigne ; jamais d'attaque (décor vivant)"
+    },
+    "modele": "M:ours noir"
+   },
+   {
+    "espece": "chouette tachetée",
+    "nom_latin": "Strix occidentalis",
+    "effectif": "0,5 couple par km2",
+    "groupe": "seule",
+    "heures": "crépuscule et nuit",
+    "habitat": "branches basses",
+    "comportement": "guette, tourne la tête",
+    "reaction_joueur": {
+     "distance_m": 12,
+     "action": "cligne, s'envole sans bruit à 6 m"
+    },
+    "modele": "M:chouette (bayou a une silhouette de nuit seulement)"
+   },
+   {
+    "espece": "grand polatouche",
+    "nom_latin": "Glaucomys sabrinus",
+    "effectif": "2 à 6 par ha",
+    "groupe": "seul",
+    "heures": "nuit",
+    "habitat": "de tronc en tronc",
+    "comportement": "plane sur 10 à 30 m",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "remonte en spirale derrière le tronc"
+    },
+    "modele": "M:écureuil volant"
+   },
+   {
+    "espece": "écureuil",
+    "nom_latin": "Tamiasciurus douglasii",
+    "effectif": "1 à 2 par ha",
+    "groupe": "seul",
+    "heures": "6-19",
+    "habitat": "troncs",
+    "comportement": "court, décortique des cônes, proteste",
+    "reaction_joueur": {
+     "distance_m": 8,
+     "action": "grimpe côté opposé"
+    },
+    "modele": "bayou:ecureuil"
+   },
+   {
+    "espece": "limace banane",
+    "nom_latin": "Ariolimax columbianus",
+    "effectif": "5 à 30 par ha",
+    "groupe": "seule",
+    "heures": "temps humide",
+    "habitat": "litière et troncs",
+    "comportement": "rampe",
+    "reaction_joueur": {
+     "distance_m": 0,
+     "action": "aucune"
+    },
+    "modele": "bayou:escargot (sans coquille : M:limace)"
+   },
+   {
+    "espece": "grand pic",
+    "nom_latin": "Dryocopus pileatus",
+    "effectif": "1 à 2 en vue",
+    "groupe": "seul",
+    "heures": "6-18",
+    "habitat": "chicots",
+    "comportement": "frappe, vol onduleux",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "change de tronc"
+    },
+    "modele": "M:grand pic"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "terre rouge sombre et aiguilles, piste de débardage",
+    "couleur": "#8A6044",
+    "largeur_m": 3.5,
+    "bords": "ornières profondes, rondins de calage"
+   },
+   "sentier": {
+    "matiere": "tapis d'aiguilles et d'écorces, très souple",
+    "couleur": "#8A6044",
+    "largeur_m": 1.0,
+    "bords": "oxalis, fougères-épées"
+   },
+   "sente": {
+    "matiere": "passage entre les troncs, à peine tassé",
+    "couleur": "#946C4E",
+    "largeur_m": 0.35,
+    "bords": "aucun"
+   },
+   "ouvrages": [
+    "passerelle taillée dans un tronc abattu",
+    "trouée sciée à travers un géant couché",
+    "pont de rondins"
+   ],
+   "reperes": [
+    "blazes à la hache sur les troncs (entaille claire à 1,5 m)"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 1,
+   "largeur_m": 700,
+   "ce_qui_change": "sapins, pins tordus, alpages ; la pluie devient neige"
+  },
+  {
+   "vers_zone": 6,
+   "largeur_m": 700,
+   "ce_qui_change": "pins clairsemés, sauge, herbe jaune, roche rouge ; l'humidité tombe, vent sec"
+  },
+  {
+   "vers_zone": 5,
+   "largeur_m": 600,
+   "ce_qui_change": "lisière, garrigue sèche, bord du canyon"
+  }
+ ]
 }

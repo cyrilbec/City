@@ -20,17 +20,734 @@
  ],
  "moment": "la fin d'après-midi, les gens sur les vérandas",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "rue de terre et de coquilles",
+     "part_pct": 18,
+     "couleur": "#C8AE80",
+     "texture": "M:coquilles broyées ; bayou:park_dirt",
+     "ou": "rues ; les plus proches de la ville pavées de brique"
+    },
+    {
+     "matiere": "trottoirs de planches ou de brique",
+     "part_pct": 8,
+     "couleur": "#9A7A5A",
+     "texture": "ville:weathered_planks, herringbone_brick",
+     "ou": "rues principales"
+    },
+    {
+     "matiere": "herbe des cours et terrains vagues",
+     "part_pct": 34,
+     "couleur": "#749A40",
+     "texture": "bayou:grass_bermuda_01",
+     "ou": "arrière des maisons"
+    },
+    {
+     "matiere": "terre de potager",
+     "part_pct": 18,
+     "couleur": "#6A4A30",
+     "texture": "bayou:park_dirt (sillons)",
+     "ou": "jardins, surtout vers le nord"
+    },
+    {
+     "matiere": "terre battue des cours",
+     "part_pct": 17,
+     "couleur": "#A88A60",
+     "texture": "bayou:park_dirt",
+     "ou": "devant les poulaillers, l'école"
+    },
+    {
+     "matiere": "boue des fossés",
+     "part_pct": 5,
+     "couleur": "#54422E",
+     "texture": "bayou:brown_mud_03",
+     "ou": "fossés à ciel ouvert le long des rues"
+    }
+   ],
+   "relief": "fossés de 30 à 60 cm franchis par des planches, ornières, racines",
+   "mouillure": "flaques longues après orage, boue dans les rues de terre ; poussière par temps sec",
+   "transitions": "trois anneaux depuis la ville : brique serrée (0 à 200 m), maisons de bois avec jardins (200 à 700 m), maraîchers et chemins de terre jusqu'au bayou"
+  },
+  "arbres": [
+   {
+    "espece": "pacanier",
+    "nom_latin": "Carya illinoinensis",
+    "hauteur_m": [
+     12,
+     22
+    ],
+    "tronc_cm": [
+     40,
+     90
+    ],
+    "envergure_m": [
+     12,
+     20
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleurs": [
+     "#5A7E34",
+     "#7A9240"
+    ],
+    "modele": "M:pacanier (houppier haut et large, noix)",
+    "ou": "rues et cours (haut lieu)"
+   },
+   {
+    "espece": "chêne de Virginie",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     8,
+     16
+    ],
+    "tronc_cm": [
+     60,
+     150
+    ],
+    "envergure_m": [
+     14,
+     24
+    ],
+    "par_ha": [
+     1,
+     6
+    ],
+    "couleurs": [
+     "#32582A"
+    ],
+    "modele": "bayou:chene5, chene6",
+    "ou": "places, église, école"
+   },
+   {
+    "espece": "lilas des Indes",
+    "nom_latin": "Lagerstroemia indica",
+    "hauteur_m": [
+     3,
+     6
+    ],
+    "par_ha": [
+     5,
+     25
+    ],
+    "couleurs": [
+     "#5A8A3A",
+     "#E8609A",
+     "#F4F0F4"
+    ],
+    "modele": "M:lagerstroemia en fleurs d'été",
+    "ou": "devant les maisons"
+   },
+   {
+    "espece": "figuier, plaqueminier, néflier",
+    "nom_latin": "Ficus carica, Diospyros, Eriobotrya",
+    "hauteur_m": [
+     2,
+     6
+    ],
+    "par_ha": [
+     5,
+     30
+    ],
+    "couleurs": [
+     "#5E8A38"
+    ],
+    "modele": "M:figuier",
+    "ou": "arrière-cours"
+   },
+   {
+    "espece": "margousier",
+    "nom_latin": "Melia azedarach",
+    "hauteur_m": [
+     5,
+     10
+    ],
+    "par_ha": [
+     1,
+     8
+    ],
+    "couleurs": [
+     "#5A7A34"
+    ],
+    "modele": "M:margousier",
+    "ou": "bords de rues"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "bananier",
+    "nom_latin": "Musa x paradisiaca",
+    "hauteur_m": [
+     2,
+     4
+    ],
+    "par_ha": [
+     10,
+     80
+    ],
+    "couleurs": [
+     "#70A036"
+    ],
+    "modele": "ville:banana0-2",
+    "ou": "contre les murs, arrière-cours"
+   },
+   {
+    "espece": "laurier-rose, althéa",
+    "nom_latin": "Nerium, Hibiscus syriacus",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleurs": [
+     "#4A7A3A",
+     "#E86A8A",
+     "#C8B0E0"
+    ],
+    "modele": "M:althéa en fleurs",
+    "ou": "clôtures"
+   },
+   {
+    "espece": "sureau et mûrier sauvage",
+    "nom_latin": "Sambucus, Morus",
+    "hauteur_m": [
+     1,
+     4
+    ],
+    "par_ha": [
+     5,
+     40
+    ],
+    "couleurs": [
+     "#4A7230"
+    ],
+    "modele": "montagne:mt_arbuste_a/b",
+    "ou": "terrains vagues"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "potager : choux verts, gombos, tomates, haricots, piments, patates douces",
+    "nom_latin": "Brassica, Abelmoschus, Solanum, Phaseolus, Capsicum, Ipomoea",
+    "hauteur_m": [
+     0.2,
+     2
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#5A8A3C",
+     "#C8342A",
+     "#E8E0B0"
+    ],
+    "modele": "M:planches de légumes (6 sortes, rames de bambou)",
+    "ou": "un jardin de 40 à 200 m2 sur deux maisons, plus grands vers le bayou"
+   },
+   {
+    "espece": "chèvrefeuille sur les palissades",
+    "nom_latin": "Lonicera japonica",
+    "hauteur_m": [
+     1,
+     2.5
+    ],
+    "touffes_m2": 0.3,
+    "couvert_pct": 6,
+    "couleurs": [
+     "#4A7A34",
+     "#F4EAC0"
+    ],
+    "modele": "M:chèvrefeuille",
+    "ou": "clôtures"
+   },
+   {
+    "espece": "herbe et pissenlits",
+    "nom_latin": "Cynodon",
+    "hauteur_m": [
+     0.02,
+     0.15
+    ],
+    "touffes_m2": 40,
+    "couvert_pct": 70,
+    "couleurs": [
+     "#7AA040"
+    ],
+    "modele": "montagne:mt_touffe (réduite)",
+    "ou": "cours"
+   },
+   {
+    "espece": "fleurs en boîtes de conserve et cannas",
+    "nom_latin": "Canna, Zinnia",
+    "hauteur_m": [
+     0.2,
+     1.5
+    ],
+    "touffes_m2": 0.5,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#E84A2A",
+     "#F0B020"
+    ],
+    "modele": "M:cannas et pots de fer-blanc",
+    "ou": "vérandas et pas de porte"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "linge sur cordes",
+    "taille_m": [
+     2,
+     8
+    ],
+    "par_ha": [
+     20,
+     60
+    ],
+    "couleur": "#E8E4DA",
+    "modele": "M:linge étendu (vent)",
+    "ou": "arrière-cours"
+   },
+   {
+    "objet": "palissades et clôtures à lattes",
+    "taille_m": [
+     1,
+     1.5
+    ],
+    "couleur": "#B8B0A0",
+    "modele": "procédural (bois peint ou gris)",
+    "ou": "toutes les parcelles"
+   },
+   {
+    "objet": "poulaillers, clapiers, citernes d'eau de pluie, baquets",
+    "taille_m": [
+     0.6,
+     3
+    ],
+    "par_ha": [
+     15,
+     50
+    ],
+    "couleur": "#8A7A66",
+    "modele": "M:poulailler, citerne de bois, baquet à lessive",
+    "ou": "arrière-cours"
+   },
+   {
+    "objet": "jouets : cerceau, toupie, carriole",
+    "taille_m": [
+     0.2,
+     1
+    ],
+    "par_ha": [
+     5,
+     20
+    ],
+    "couleur": "#8A5A34",
+    "modele": "M:jouets de 1920",
+    "ou": "trottoirs, école"
+   },
+   {
+    "objet": "tas de bois, sacs, outils",
+    "taille_m": [
+     0.5,
+     2
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleur": "#7A5A3A",
+    "modele": "procédural ; ville:wine_barrel_01",
+    "ou": "cours"
+   },
+   {
+    "objet": "feuilles, écales de pacanes, journaux",
+    "taille_m": [
+     0.02,
+     0.3
+    ],
+    "par_ha": [
+     500,
+     3000
+    ],
+    "couleur": "#8A7A40",
+    "modele": "montagne:mt_feuilles_mortes (peu)",
+    "ou": "caniveaux"
+   }
+  ],
+  "rochers": "aucun : plaine alluviale",
+  "eau": [
+   {
+    "type": "fossés de rue",
+    "couleur": "#4E4A32 trouble",
+    "voit_jusqu_a_m": 0.15,
+    "profondeur_m": [
+     0.05,
+     0.4
+    ],
+    "mouvement": "immobile, coule après l'orage",
+    "rives": "herbe, planches, grenouilles"
+   },
+   {
+    "type": "mares au bout des chemins",
+    "couleur": "#3E5238",
+    "voit_jusqu_a_m": 0.3,
+    "profondeur_m": [
+     0.3,
+     1
+    ],
+    "mouvement": "immobile",
+    "rives": "roseaux, canards"
+   }
+  ],
+  "vent": {
+   "direction": "sud-est",
+   "moyenne_ms": [
+    0.8,
+    3
+   ],
+   "rafales_ms": [
+    6,
+    12
+   ],
+   "selon_l_heure": "lourd à midi, brise en fin d'après-midi",
+   "effets": "linge qui claque, pacaniers, odeur de cuisine et de fumée de charbon"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     24,
+     27
+    ],
+    "apres_midi": [
+     32,
+     36
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 30,
+    "couvert": 10,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 5
+   },
+   "brume": "brume légère venue du bayou à l'aube, au nord",
+   "pluie_neige": "orages de l'après-midi : toits de tôle qui résonnent, rues en boue",
+   "particules": "poussière des charrettes, lucioles de 20 h à 23 h, fumée des cuisines ; fumée d'usine au sud-est",
+   "lumiere": "fin d'après-midi dorée sur les vérandas (haut lieu) ; lampes à pétrole et ampoules rares"
+  },
+  "sons": [
+   {
+    "son": "voix sur les vérandas, rires",
+    "genre": "localisé",
+    "heures": "7-23",
+    "portee_m": 30,
+    "cadence": "continu en fin de journée",
+    "fichier": "synthese:conversation_balcon, rire, discussion_groupe"
+   },
+   {
+    "son": "enfants qui jouent, cloche d'école",
+    "genre": "localisé",
+    "heures": "8-18",
+    "portee_m": 150,
+    "cadence": "récréations et cloche à 8 h, 12 h, 15 h",
+    "fichier": "M:enfants et cloche d'école"
+   },
+   {
+    "son": "poules, coq",
+    "genre": "ponctuel",
+    "heures": "5-19 (coq à l'aube)",
+    "portee_m": 80,
+    "cadence": "toutes les 10 à 60 s",
+    "fichier": "M:poules et coq"
+   },
+   {
+    "son": "chèvres",
+    "genre": "ponctuel",
+    "heures": "7-19",
+    "portee_m": 60,
+    "cadence": "toutes les 1 à 3 min",
+    "fichier": "M:chèvre"
+   },
+   {
+    "son": "chiens au loin",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 300,
+    "cadence": "toutes les 1 à 5 min",
+    "fichier": "synthese:chien_lointain"
+   },
+   {
+    "son": "moqueur",
+    "genre": "ponctuel",
+    "heures": "5-20 (parfois la nuit)",
+    "portee_m": 100,
+    "cadence": "toutes les 10 à 30 s",
+    "fichier": "synthese:moqueur"
+   },
+   {
+    "son": "chants et orgue des petites églises",
+    "genre": "localisé",
+    "heures": "dimanche 9-13 et 18-20 ; répétition un soir",
+    "portee_m": 150,
+    "cadence": "morceaux de 3 min",
+    "fichier": "M:choeur et harmonium (air composé pour le jeu)"
+   },
+   {
+    "son": "piano, banjo, phonographe, trompette qui s'exerce",
+    "genre": "localisé",
+    "heures": "15-23",
+    "portee_m": 60,
+    "cadence": "airs de 2 à 4 min",
+    "fichier": "synthese:solo_trompette, musique_piano_bar ; M:banjo et phonographe"
+   },
+   {
+    "son": "marchands : glace, lait, charbon, légumes",
+    "genre": "ponctuel",
+    "heures": "6-18",
+    "portee_m": 80,
+    "cadence": "toutes les 3 à 8 min",
+    "fichier": "M:cris de marchands en 1926 ; synthese:caleche_roues"
+   },
+   {
+    "son": "portes à moustiquaire, pompe à eau, vaisselle",
+    "genre": "ponctuel",
+    "heures": "6-23",
+    "portee_m": 20,
+    "cadence": "toutes les 20 à 60 s",
+    "fichier": "synthese:porte_bois, vaisselle_cuisine ; M:porte à moustiquaire, pompe"
+   },
+   {
+    "son": "train et usine au loin",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 700,
+    "cadence": "toutes les 5 à 15 min, plus fort au sud-est",
+    "fichier": "M:sifflet et sirène lointains"
+   },
+   {
+    "son": "grillons et grenouilles",
+    "genre": "fond",
+    "heures": "20-5",
+    "portee_m": null,
+    "cadence": "boucle, plus fort vers le bayou",
+    "fichier": "synthese:fond_insectes_nuit ; bayou:bayou_grenouilles_0"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "poule et coq",
+    "nom_latin": "Gallus gallus",
+    "effectif": "4 à 12 par parcelle sur trois",
+    "groupe": "basse-cour",
+    "heures": "6-19 (rentrées la nuit)",
+    "habitat": "cours et rues de terre",
+    "comportement": "grattent, picorent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "trottent en caquetant"
+    },
+    "modele": "M:poule et coq animés"
+   },
+   {
+    "espece": "chèvre",
+    "nom_latin": "Capra hircus",
+    "effectif": "1 à 3 pour 20 maisons",
+    "groupe": "seules ou avec chevreau",
+    "heures": "7-19",
+    "habitat": "terrains vagues, piquet",
+    "comportement": "broute, grimpe sur les caisses",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "bêle, s'approche"
+    },
+    "modele": "M:chèvre"
+   },
+   {
+    "espece": "chien",
+    "nom_latin": "Canis familiaris",
+    "effectif": "1 pour 4 maisons",
+    "groupe": "libres",
+    "heures": "0-24",
+    "habitat": "vérandas, rues",
+    "comportement": "dort, suit les enfants",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "aboie puis remue la queue"
+    },
+    "modele": "animaux:shiba, labrador ; M:chien bâtard jaune"
+   },
+   {
+    "espece": "chat",
+    "nom_latin": "Felis catus",
+    "effectif": "1 pour 3 maisons",
+    "groupe": "seuls",
+    "heures": "0-24",
+    "habitat": "rebords, sous les maisons",
+    "comportement": "dort, guette",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "file sous la maison"
+    },
+    "modele": "animaux:chat"
+   },
+   {
+    "espece": "moqueur et geai",
+    "nom_latin": "Mimus polyglottos, Cyanocitta",
+    "effectif": "3 à 6 par ha",
+    "groupe": "couples",
+    "heures": "5-20",
+    "habitat": "clôtures et pacaniers",
+    "comportement": "chantent, piquent les chats",
+    "reaction_joueur": {
+     "distance_m": 5,
+     "action": "change de perchoir"
+    },
+    "modele": "M:passereau animé"
+   },
+   {
+    "espece": "moineau et tourterelle",
+    "nom_latin": "Passer domesticus, Zenaida macroura",
+    "effectif": "10 à 40 par ha",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "rues",
+    "comportement": "picorent le crottin",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "envol"
+    },
+    "modele": "animaux:pigeon (réduit) ; M:moineau"
+   },
+   {
+    "espece": "mule de livraison",
+    "nom_latin": "Equus asinus x caballus",
+    "effectif": "5 à 15 en tournée",
+    "groupe": "seules",
+    "heures": "6-18",
+    "habitat": "rues",
+    "comportement": "tire la charrette, attend",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'ébroue"
+    },
+    "modele": "ville:mule"
+   },
+   {
+    "espece": "grenouille, crapaud, lucioles",
+    "nom_latin": "Anaxyrus, Photinus",
+    "effectif": "communs près des fossés",
+    "groupe": "-",
+    "heures": "19-5",
+    "habitat": "fossés et jardins",
+    "comportement": "chantent, clignotent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "se taisent"
+    },
+    "modele": "bayou:rainette ; carte:luciole"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "rue de terre et de coquilles, sans pavés au nord",
+    "couleur": "#A2845E",
+    "largeur_m": 4,
+    "bords": "fossés ouverts, planches d'accès aux porches"
+   },
+   "sentier": {
+    "matiere": "sentier de planches ou de briques devant les maisons",
+    "couleur": "#A87862",
+    "largeur_m": 1.0,
+    "bords": "jardins, clôtures de piquets"
+   },
+   "sente": {
+    "matiere": "raccourci à travers les terrains vagues",
+    "couleur": "#8E7454",
+    "largeur_m": 0.35,
+    "bords": "herbes, bananiers"
+   },
+   "ouvrages": [
+    "planches en travers des fossés",
+    "petits ponts sur le canal"
+   ],
+   "reperes": [
+    "pompes à eau au coin des rues",
+    "poteaux électriques"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 14,
+   "largeur_m": 300,
+   "ce_qui_change": "maisons de brique mitoyennes puis maisons de bois détachées"
+  },
+  {
+   "vers_zone": 16,
+   "largeur_m": 250,
+   "ce_qui_change": "les maisons d'ouvriers touchent les magasins ; fumée, suie sur les façades, bruit des machines"
+  },
+  {
+   "vers_zone": 10,
+   "largeur_m": 400,
+   "ce_qui_change": "maisons espacées, maraîchers, chemins de terre, cabanes, puis roseaux et premiers cyprès"
+  }
+ ],
+ "bati": [
+  {
+   "objet": "maison shotgun simple",
+   "taille_m": "4 à 5 x 16 à 22, faîte à 6, sur piles de 0,6 à 0,9",
+   "nombre": "800 à 1 000",
+   "details": "véranda à 2 ou 3 poteaux, volets, clins peints (blanc, ocre, vert d'eau, rose passé, bleu gris) ou bois gris"
+  },
+  {
+   "objet": "maison shotgun double et à étage arrière",
+   "taille_m": "8 à 10 x 18 à 24",
+   "nombre": "250 à 350",
+   "details": "deux portes, deux perrons"
+  },
+  {
+   "objet": "maison de brique à étage",
+   "taille_m": "6 à 10 x 14 à 20, haut de 8 à 9",
+   "nombre": "150 à 200",
+   "details": "côté Vieux Carré seulement : galerie de fer, portes cochères"
+  },
+  {
+   "objet": "épicerie d'angle avec logement",
+   "taille_m": "8 x 14, haut de 8",
+   "nombre": "1 pour 60 maisons (une vingtaine ; la carte n'en montre que 3)",
+   "details": "pan coupé, auvent, réclames peintes inventées, sodas"
+  },
+  {
+   "objet": "petite église de bois",
+   "taille_m": "9 x 18, clocher de 14",
+   "nombre": "4",
+   "details": "fenêtres en ogive, perron, chêne devant"
+  },
+  {
+   "objet": "école",
+   "taille_m": "30 x 14, deux niveaux, haut de 11",
+   "nombre": "1",
+   "details": "brique ou bois, cloche, cour de terre, grandes fenêtres ; un seul bâtiment pour tous les enfants"
+  },
+  {
+   "objet": "terrain de jeu",
+   "taille_m": "50 x 40",
+   "nombre": "1 à 2",
+   "details": "balançoires à cordes, marelle, base de baseball de terre"
+  },
+  {
+   "objet": "hangars, remises, poulaillers",
+   "taille_m": "2 à 6",
+   "nombre": "1 pour 2 maisons",
+   "details": "bois et tôle"
+  }
+ ],
+ "gens": "familles mélangées de toutes origines sur les mêmes vérandas, enfants ensemble à l'école et au terrain de jeu, aucun signe de ségrégation, aucune arme ; habits de 1926 ; 400 à 800 personnes visibles dans la zone en fin d'après-midi"
 }

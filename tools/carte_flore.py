@@ -756,7 +756,141 @@ def batiments(col, types):
         m.toit((0, 0, .03), 1.0, 1.0, .95, mat("toile_%d" % i, c))
         tentes.append(m.objet(col))
     out["tente"] = tentes
+    out.update(batiments_1920(col))
     return out
+
+
+def batiments_1920(col):
+    """Zone industrielle et faubourgs : mêmes objets unité (1 x 1 x 1 au faîte), x le long de l'axe long."""
+    brique = mat("ind_brique", (150, 82, 64), rug=0.85, var=0.1)
+    brique2 = mat("ind_brique_sombre", (112, 66, 56), rug=0.85, var=0.1)
+    tole = mat("ind_tole", (116, 110, 108), rug=0.45, var=0.12, metal=0.25)
+    rouille = mat("ind_rouille", (138, 88, 62), rug=0.6, var=0.18)
+    bois = mat("ind_bois", (126, 100, 76), rug=0.9, var=0.12)
+    noir = mat("ind_fer", (48, 46, 48), rug=0.45, metal=0.45)
+    baie = mat("ind_baies", (50, 56, 66), rug=0.2, spec=0.6)
+    allume = mat("ind_baies_allumees", (255, 186, 100), rug=0.3, emis=NUIT) if NUIT else baie
+    blanc = mat("eglise_bois_blanc", (238, 234, 222), rug=0.75)
+    ardoise = mat("eglise_toit", (92, 92, 104), rug=0.6, var=0.1)
+    out = {}
+    hangars = []
+    for i, (mur, toit) in enumerate(((bois, tole), (tole, rouille), (bois, rouille))):
+        m = M("hangar_%d" % i)
+        m.boite((0, 0, 0), 1.0, 1.0, .62, mur)
+        m.toit((0, 0, .62), 1.0, 1.0, .38, toit, mur)
+        for x in (-.34, -.11, .12, .35):
+            for y in (-.506, .506):
+                m.boite((x, y, 0), .13, .012, .42, noir)
+        hangars.append(m.objet(col))
+    out["hangar"] = hangars
+    usines = []
+    for i, mur in enumerate((brique, brique2)):
+        m = M("usine_%d" % i)
+        m.boite((0, 0, 0), 1.0, 1.0, .84, mur)
+        m.boite((0, 0, .84), 1.02, 1.02, .035, noir)
+        for e in range(4):
+            for k in range(11):
+                x = -.45 + k * .09
+                for y in (-.503, .503):
+                    m.boite((x, y, .07 + e * .19), .04, .008, .11, allume if R.random() < 0.3 else baie)
+            for k in range(5):
+                for x in (-.503, .503):
+                    m.boite((x, -.36 + k * .18, .07 + e * .19), .008, .07, .11, baie)
+        for k in range(5):
+            m.toit((-.4 + k * .2, 0, .87), .17, .8, .13, tole, mur, ang=0.0)
+        usines.append(m.objet(col))
+    out["usine"] = usines
+    m = M("cheminee")
+    m.cone((0, 0, 0), .5, .33, 1.0, 12, brique)
+    m.cone((0, 0, .93), .4, .4, .05, 12, brique2)
+    m.cone((0, 0, 1.0), .27, .27, .006, 12, noir, fond=True)
+    out["cheminee"] = [m.objet(col)]
+    m = M("chateau_eau")
+    for x in (-.3, .3):
+        for y in (-.3, .3):
+            m.tige((x * 1.25, y * 1.25, 0), (x, y, .64), .035, noir, n=5)
+    for z in (.22, .44):
+        for a_, b_ in (((-.34, -.34), (.34, -.34)), ((.34, -.34), (.34, .34)), ((.34, .34), (-.34, .34)), ((-.34, .34), (-.34, -.34))):
+            m.tige((a_[0], a_[1], z), (b_[0], b_[1], z), .018, noir, n=4)
+    m.cone((0, 0, .62), .47, .47, .25, 14, bois, fond=True)
+    for z in (.66, .74, .83):
+        m.cone((0, 0, z), .483, .483, .016, 14, noir)
+    m.cone((0, 0, .87), .52, .02, .13, 14, rouille)
+    out["chateau_eau"] = [m.objet(col)]
+    m = M("grue")
+    m.boite((0, 0, 0), .8, .8, .08, noir)
+    m.tige((0, 0, .08), (0, 0, .72), .07, noir, n=6)
+    m.boite((0, .14, .45), .5, .55, .2, rouille)
+    m.boite((0, .14, .65), .56, .62, .025, noir)
+    m.tige((0, -.1, .5), (0, -1.7, 1.0), .045, noir, n=5, r2=.025)
+    m.tige((0, 0, .9), (0, -1.7, 1.0), .012, noir, n=4)
+    m.tige((0, 0, .72), (0, 0, .9), .03, noir, n=4)
+    m.tige((0, -1.68, 1.0), (0, -1.68, .35), .008, noir, n=4)
+    out["grue"] = [m.objet(col)]
+    eglises = []
+    for i, toit in enumerate((ardoise, rouille)):
+        m = M("eglise_bois_%d" % i)
+        m.boite((.08, 0, 0), .84, .86, .34, blanc)
+        m.toit((.08, 0, .34), .84, .86, .2, toit, blanc)
+        for k in range(4):
+            for y in (-.433, .433):
+                m.boite((-.18 + k * .18, y, .09), .05, .008, .18, baie)
+        m.boite((-.4, 0, 0), .2, .42, .66, blanc)
+        m.boite((-.4, 0, .52), .21, .44, .09, baie)
+        m.boite((-.4, 0, .66), .23, .46, .02, blanc)
+        m.cone((-.4, 0, .68), .14, .004, .32, 4, toit, tourne=math.pi / 4)
+        eglises.append(m.objet(col))
+    out["eglise_bois"] = eglises
+    m = M("ecole")
+    m.boite((0, 0, 0), 1.0, 1.0, .66, brique)
+    m.toit((0, 0, .66), 1.0, 1.0, .2, ardoise, brique)
+    for e in range(2):
+        for k in range(10):
+            for y in (-.505, .505):
+                m.boite((-.45 + k * .1, y, .08 + e * .3), .055, .012, .18, baie)
+    m.boite((0, -.52, 0), .16, .06, .7, blanc)
+    m.boite((0, 0, .78), .1, .24, .13, blanc)
+    m.cone((0, 0, .91), .09, .004, .09, 4, ardoise, tourne=math.pi / 4)
+    out["ecole"] = [m.objet(col)]
+    coques = []
+    for i, bordage in enumerate((bois, rouille)):
+        m = M("coque_%d" % i)
+        profil = [(-.5, .12), (-.3, .42), (0, .5), (.28, .45), (.5, .03)]
+        v, f = [], []
+        for x, y in profil:
+            v += [(x, -y, .8), (x, -y * .55, .25), (x, 0, .12), (x, y * .55, .25), (x, y, .8)]
+        for k in range(len(profil) - 1):
+            a_ = k * 5
+            f += [(a_ + j, a_ + j + 1, a_ + j + 6, a_ + j + 5) for j in range(4)]
+        m.faces(v, f, bordage)
+        for k in range(9):                                       # ber et étais
+            x = -.4 + k * .1
+            m.boite((x, 0, 0), .03, .5, .13, noir)
+            for y in (-.62, .62):
+                m.tige((x, y, 0), (x, y * .72, .5), .012, bois, n=4)
+        for k in range(11):                                      # membrures encore nues
+            x = -.45 + k * .09
+            if i == 0 and x > 0:
+                m.tige((x, -.45, .8), (x, -.45, 1.0), .012, bois, n=4)
+                m.tige((x, .45, .8), (x, .45, 1.0), .012, bois, n=4)
+        coques.append(m.objet(col))
+    out["coque"] = coques
+    return out
+
+
+def fumee(col):
+    """Panache d'une cheminée : bouffées qui montent en dérivant vers le nord-ouest (vent de sud-est)."""
+    m = M("fumee")
+    gris = bpy.data.materials.new("fumee_charbon")
+    gris.use_nodes = True
+    p = gris.node_tree.nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value = (0.11, 0.10, 0.095, 1)
+    p.inputs["Roughness"].default_value = 1.0
+    p.inputs["Alpha"].default_value = 0.22
+    for k in range(9):
+        r = 3.0 + k * 2.1
+        m.boule((-k * 9.0, k * 6.0, 3 + k * 5.0 - k * k * 0.22), r, r, r * 0.8, gris, sub=2, bosse=0.45, graine=60 + k)
+    return m.objet(col)
 
 
 # ------------------------------------------------------------------ monuments des hauts lieux

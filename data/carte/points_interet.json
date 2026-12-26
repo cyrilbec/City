@@ -474,5 +474,33 @@
   "contenu": "pirogue retournée, à demi prise dans les iris, rame cassée.",
   "vie": "Des tortues sur la coque, qui glissent à l'eau quand on approche.",
   "etat": "ébauche"
+ },
+ {
+  "id": "gare_triage",
+  "nom": "Le port et sa gare de triage",
+  "niveau": "haut_lieu",
+  "zone": 16,
+  "xy": [
+   4029,
+   -3492
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "faubourg",
+  "nom": "Les vérandas sous les pacaniers",
+  "niveau": "haut_lieu",
+  "zone": 17,
+  "xy": [
+   2750,
+   -3050
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
  }
 ]

@@ -18,17 +18,707 @@
  ],
  "moment": "le soir : lampes, vapeur et fumées sur le fleuve",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "terre noire de charbon et de mâchefer",
+     "part_pct": 30,
+     "couleur": "#4A423A",
+     "texture": "M:mâchefer et poussière de charbon",
+     "ou": "gare de triage, cours d'usine"
+    },
+    {
+     "matiere": "ballast et traverses",
+     "part_pct": 15,
+     "couleur": "#8A8076",
+     "texture": "montagne:river_small_rocks (gris brun) ; traverses:wood_planks_grey",
+     "ou": "faisceau de voies"
+    },
+    {
+     "matiere": "pavés gras et briques",
+     "part_pct": 20,
+     "couleur": "#6E5A50",
+     "texture": "ville:cobblestone_floor_08, large_red_bricks",
+     "ou": "rues d'entrepôts, quais de chargement"
+    },
+    {
+     "matiere": "planchers de quai",
+     "part_pct": 8,
+     "couleur": "#7A664E",
+     "texture": "ville:weathered_planks",
+     "ou": "appontements sur pieux"
+    },
+    {
+     "matiere": "terre battue avec ornières",
+     "part_pct": 15,
+     "couleur": "#8A6A48",
+     "texture": "bayou:park_dirt",
+     "ou": "dessertes et chantiers"
+    },
+    {
+     "matiere": "friche herbeuse",
+     "part_pct": 12,
+     "couleur": "#80803E",
+     "texture": "montagne:aerial_grass_rock (sec)",
+     "ou": "terrains vagues, vers l'est"
+    }
+   ],
+   "relief": "ornières de 5 à 15 cm, tas de charbon, de sable et de coquilles de 1 à 5 m",
+   "mouillure": "flaques noires irisées, boue dans les ornières, vapeur au sol près des purges",
+   "transitions": "vers la ville (400 m) : entrepôts puis échoppes, pavés puis brique ; vers l'est (500 m) : terrains vagues, friches puis prés ; vers le nord : maisons d'ouvriers"
+  },
+  "arbres": [
+   {
+    "espece": "saule noir des berges",
+    "nom_latin": "Salix nigra",
+    "hauteur_m": [
+     6,
+     14
+    ],
+    "tronc_cm": [
+     20,
+     60
+    ],
+    "par_ha": [
+     5,
+     60
+    ],
+    "couleurs": [
+     "#8A9A4A"
+    ],
+    "modele": "carte:saule ; M:saule noir",
+    "ou": "rives entre les quais"
+   },
+   {
+    "espece": "faux lilas (margousier)",
+    "nom_latin": "Melia azedarach",
+    "hauteur_m": [
+     5,
+     10
+    ],
+    "tronc_cm": [
+     20,
+     50
+    ],
+    "par_ha": [
+     2,
+     15
+    ],
+    "couleurs": [
+     "#5A7A34",
+     "#C8B45A"
+    ],
+    "modele": "M:margousier à baies jaunes",
+    "ou": "terrains vagues et cours"
+   },
+   {
+    "espece": "peuplier et micocoulier spontanés",
+    "nom_latin": "Populus deltoides, Celtis",
+    "hauteur_m": [
+     8,
+     18
+    ],
+    "tronc_cm": [
+     20,
+     70
+    ],
+    "par_ha": [
+     1,
+     20
+    ],
+    "couleurs": [
+     "#7A9240"
+    ],
+    "modele": "M:peuplier",
+    "ou": "friches de l'est"
+   },
+   {
+    "espece": "chêne isolé épargné",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     8,
+     14
+    ],
+    "par_ha": [
+     0.2,
+     2
+    ],
+    "couleurs": [
+     "#32582A"
+    ],
+    "modele": "bayou:chene6",
+    "ou": "près de la maison du chef de gare"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "ronces",
+    "nom_latin": "Rubus trivialis",
+    "hauteur_m": [
+     0.3,
+     1.5
+    ],
+    "par_ha": [
+     200,
+     1500
+    ],
+    "couleurs": [
+     "#4A5A2E",
+     "#6A2A34"
+    ],
+    "modele": "M:roncier",
+    "ou": "remblais, clôtures, wagons abandonnés"
+   },
+   {
+    "espece": "baccharis et sureau",
+    "nom_latin": "Baccharis, Sambucus canadensis",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     50,
+     400
+    ],
+    "couleurs": [
+     "#6A8448",
+     "#F0ECD8"
+    ],
+    "modele": "montagne:mt_arbuste_a",
+    "ou": "fossés"
+   },
+   {
+    "espece": "ricin",
+    "nom_latin": "Ricinus communis",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     5,
+     60
+    ],
+    "couleurs": [
+     "#5A7030",
+     "#8A2A20"
+    ],
+    "modele": "M:ricin",
+    "ou": "décombres"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "herbes folles entre les voies",
+    "nom_latin": "Cynodon, Sorghum halepense",
+    "hauteur_m": [
+     0.05,
+     1.2
+    ],
+    "touffes_m2": 4,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#8A8E46",
+     "#A89A58"
+    ],
+    "modele": "montagne:mt_herbe_seche, mt_touffe",
+    "ou": "voies de garage et talus ; rien sur les voies principales"
+   },
+   {
+    "espece": "ambroisie, amarante, verge d'or",
+    "nom_latin": "Ambrosia, Amaranthus, Solidago",
+    "hauteur_m": [
+     0.3,
+     1.8
+    ],
+    "touffes_m2": 1.5,
+    "couvert_pct": 25,
+    "couleurs": [
+     "#6A8A3A",
+     "#C8A828"
+    ],
+    "modele": "M:adventices hautes",
+    "ou": "terrains vagues"
+   },
+   {
+    "espece": "roseaux des fossés",
+    "nom_latin": "Typha",
+    "hauteur_m": [
+     1,
+     2
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#7A8A40"
+    ],
+    "modele": "bayou:roseaux0-2",
+    "ou": "fossés et anses"
+   },
+   {
+    "espece": "volubilis sur les grillages de bois",
+    "nom_latin": "Ipomoea",
+    "hauteur_m": [
+     0.5,
+     2.5
+    ],
+    "touffes_m2": 0.2,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#5A6AD0"
+    ],
+    "modele": "M:liseron grimpant",
+    "ou": "palissades"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "traverses et rails de réemploi empilés",
+    "taille_m": [
+     2,
+     10
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleur": "#5A4636",
+    "modele": "procédural",
+    "ou": "bords de la gare"
+   },
+   {
+    "objet": "tonneaux de mélasse, sacs de sucre et de café, balles de coton",
+    "taille_m": [
+     0.6,
+     1.5
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleur": "#C8BCA0",
+    "modele": "ville:wine_barrel_01 ; M:balle de coton cerclée, sacs, régimes de bananes",
+    "ou": "quais et magasins"
+   },
+   {
+    "objet": "tas de charbon, de briques cassées, de ferraille",
+    "taille_m": [
+     1,
+     6
+    ],
+    "par_ha": [
+     2,
+     10
+    ],
+    "couleur": "#2E2A28",
+    "modele": "M:tas de charbon et ferraille",
+    "ou": "arrière des usines"
+   },
+   {
+    "objet": "charrettes, brouettes, diables de bois",
+    "taille_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     3,
+     20
+    ],
+    "couleur": "#6A5238",
+    "modele": "ville:calèche (dériver) ; M:charrette à mule",
+    "ou": "quais"
+   },
+   {
+    "objet": "bois flotté et pieux cassés",
+    "taille_m": [
+     1,
+     8
+    ],
+    "par_ha": [
+     10,
+     60
+    ],
+    "couleur": "#6A5C4A",
+    "modele": "bayou:dead_tree_trunk",
+    "ou": "pied des appontements"
+   },
+   {
+    "objet": "copeaux, étraves, membrures",
+    "taille_m": [
+     0.1,
+     8
+    ],
+    "par_ha": [
+     50,
+     300
+    ],
+    "couleur": "#B89464",
+    "modele": "M:coque sur cale et madriers",
+    "ou": "chantier naval"
+   }
+  ],
+  "rochers": "aucun : plaine alluviale ; enrochements de berge en blocs rapportés (montagne:mt_caillou_b, sur les seuls talus de quai)",
+  "eau": [
+   {
+    "type": "Mississippi le long des quais",
+    "couleur": "brun #7A6A4E, traînées irisées et mousses",
+    "voit_jusqu_a_m": 0.1,
+    "profondeur_m": [
+     8,
+     30
+    ],
+    "mouvement": "1 à 1,5 m/s, remous entre les pieux, sillages de remorqueurs",
+    "rives": "quais sur pieux, pontons, hérons"
+   },
+   {
+    "type": "fossés et bassin du chantier",
+    "couleur": "#3E4232 trouble",
+    "voit_jusqu_a_m": 0.2,
+    "profondeur_m": [
+     0.3,
+     2
+    ],
+    "mouvement": "immobile",
+    "rives": "planches, roseaux"
+   }
+  ],
+  "vent": {
+   "direction": "sud-est ; la fumée est portée vers la ville et le nord-ouest",
+   "moyenne_ms": [
+    1,
+    4
+   ],
+   "rafales_ms": [
+    8,
+    14
+   ],
+   "selon_l_heure": "brise de fleuve le soir (haut lieu)",
+   "effets": "panaches des cheminées et locomotives couchés, poussière de charbon, linge gris des maisons voisines"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     24,
+     27
+    ],
+    "apres_midi": [
+     32,
+     36
+    ]
+   },
+   "temps_pct": {
+    "degage": 30,
+    "nuageux": 30,
+    "couvert": 15,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 5
+   },
+   "brume": "brume du fleuve mêlée de fumée à l'aube (visibilité 100 à 600 m)",
+   "pluie_neige": "orages : ruissellement noir, vapeur sur les tôles",
+   "particules": "fumée, escarbilles près des locomotives, poussière de sucre et de charbon",
+   "lumiere": "soir : lampes à ampoules nues, lanternes, vapeur et fumées dorées sur le fleuve"
+  },
+  "sons": [
+   {
+    "son": "rumeur du port : treuils, chaînes, appels d'équipes",
+    "genre": "fond",
+    "heures": "6-19",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:fond de port 1926"
+   },
+   {
+    "son": "locomotive de manoeuvre : souffle, cloche, sifflet",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 600,
+    "cadence": "manoeuvres toutes les 3 à 10 min",
+    "fichier": "M:locomotive à vapeur"
+   },
+   {
+    "son": "tampons et attelages de wagons",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 400,
+    "cadence": "toutes les 1 à 4 min",
+    "fichier": "M:chocs de wagons"
+   },
+   {
+    "son": "raffinerie : turbines, vapeur, courroies",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 300,
+    "cadence": "boucle",
+    "fichier": "M:usine à vapeur"
+   },
+   {
+    "son": "marteaux et scies du chantier naval",
+    "genre": "localisé",
+    "heures": "7-18",
+    "portee_m": 350,
+    "cadence": "par salves",
+    "fichier": "M:rivetage et charpente"
+   },
+   {
+    "son": "grues à vapeur",
+    "genre": "localisé",
+    "heures": "6-19",
+    "portee_m": 200,
+    "cadence": "cycle de 40 à 90 s",
+    "fichier": "M:treuil à vapeur"
+   },
+   {
+    "son": "sirène d'usine",
+    "genre": "ponctuel",
+    "heures": "7, 12, 13, 17",
+    "portee_m": 2000,
+    "cadence": "quatre fois par jour",
+    "fichier": "M:sirène d'usine"
+   },
+   {
+    "son": "cornes de vapeurs et remorqueurs",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 2000,
+    "cadence": "toutes les 3 à 10 min",
+    "fichier": "synthese:corne_bateau"
+   },
+   {
+    "son": "mouettes, pigeons",
+    "genre": "ponctuel",
+    "heures": "6-19",
+    "portee_m": 100,
+    "cadence": "continu sur les quais",
+    "fichier": "synthese:mouette, pigeons_roucoulement"
+   },
+   {
+    "son": "mules, roues ferrées, camions anciens",
+    "genre": "ponctuel",
+    "heures": "6-19",
+    "portee_m": 80,
+    "cadence": "fréquent",
+    "fichier": "synthese:caleche_roues, mule_ebrouement ; M:camion 1920"
+   },
+   {
+    "son": "atténuation vers la ville",
+    "genre": "règle",
+    "heures": "0-24",
+    "portee_m": 700,
+    "cadence": "le niveau des machines baisse avec la distance jusqu'à disparaître à 700 m ; grillons et grenouilles la nuit",
+    "fichier": "réglage du moteur"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "mouette",
+    "nom_latin": "Leucophaeus atricilla",
+    "effectif": "50 à 200",
+    "groupe": "bandes",
+    "heures": "5-20",
+    "habitat": "quais, poissons",
+    "comportement": "planent, se disputent",
+    "reaction_joueur": {
+     "distance_m": 5,
+     "action": "envol court"
+    },
+    "modele": "animaux:mouette"
+   },
+   {
+    "espece": "pigeon",
+    "nom_latin": "Columba livia",
+    "effectif": "100 à 400",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "silos, gare, grain répandu",
+    "comportement": "picorent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "envol"
+    },
+    "modele": "animaux:pigeon"
+   },
+   {
+    "espece": "rat",
+    "nom_latin": "Rattus norvegicus",
+    "effectif": "quelques-uns en vue la nuit",
+    "groupe": "seuls ou petits groupes",
+    "heures": "19-5",
+    "habitat": "entrepôts, quais",
+    "comportement": "longent les murs",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "filent dans un trou"
+    },
+    "modele": "M:rat"
+   },
+   {
+    "espece": "chat errant",
+    "nom_latin": "Felis catus",
+    "effectif": "20 à 50",
+    "groupe": "seuls",
+    "heures": "0-24",
+    "habitat": "magasins, wagons",
+    "comportement": "guette les rats",
+    "reaction_joueur": {
+     "distance_m": 5,
+     "action": "s'esquive"
+    },
+    "modele": "animaux:chat"
+   },
+   {
+    "espece": "héron",
+    "nom_latin": "Nycticorax, Ardea herodias",
+    "effectif": "3 à 10",
+    "groupe": "seuls",
+    "heures": "aube, soir, nuit",
+    "habitat": "pontons",
+    "comportement": "immobile sur un pieu",
+    "reaction_joueur": {
+     "distance_m": 14,
+     "action": "s'envole en criant"
+    },
+    "modele": "bayou:heron_guet"
+   },
+   {
+    "espece": "mule de halage et de camionnage",
+    "nom_latin": "Equus asinus x caballus",
+    "effectif": "20 à 40",
+    "groupe": "paires",
+    "heures": "6-19",
+    "habitat": "quais et rues",
+    "comportement": "tirent, attendent sac au museau",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'ébroue"
+    },
+    "modele": "ville:mule"
+   },
+   {
+    "espece": "chien de gardien",
+    "nom_latin": "Canis familiaris",
+    "effectif": "3 à 8",
+    "groupe": "-",
+    "heures": "0-24",
+    "habitat": "cours",
+    "comportement": "dort, aboie",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "vient à la barrière"
+    },
+    "modele": "animaux:labrador, shiba"
+   },
+   {
+    "espece": "chauve-souris",
+    "nom_latin": "Tadarida brasiliensis",
+    "effectif": "nuées au soir",
+    "groupe": "colonies",
+    "heures": "19-5",
+    "habitat": "toits des magasins, lampes",
+    "comportement": "zigzags",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférentes"
+    },
+    "modele": "bayou:chauve_souris"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "pavés de granit et mâchefer, ornières de charrettes",
+    "couleur": "#6E625C",
+    "largeur_m": 5,
+    "bords": "rails, caniveaux d'eau noire"
+   },
+   "sentier": {
+    "matiere": "chemin de planches ou de cendres le long des voies",
+    "couleur": "#7A6C60",
+    "largeur_m": 1.2,
+    "bords": "herbes folles, traverses empilées"
+   },
+   "sente": {
+    "matiere": "raccourci entre les hangars",
+    "couleur": "#6A5E54",
+    "largeur_m": 0.4,
+    "bords": "adventices"
+   },
+   "ouvrages": [
+    "passages à niveau de planches",
+    "quais de bois et passerelles",
+    "bac du fleuve (M: bac à vapeur 1920)"
+   ],
+   "reperes": [
+    "panneaux peints",
+    "lanternes d'aiguillage"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 14,
+   "largeur_m": 400,
+   "ce_qui_change": "échoppes, entrepôts de plus en plus grands, rails dans la rue"
+  },
+  {
+   "vers_zone": 17,
+   "largeur_m": 250,
+   "ce_qui_change": "rues de maisons d'ouvriers au pied des usines"
+  },
+  {
+   "vers_zone": 0,
+   "largeur_m": 500,
+   "ce_qui_change": "vers l'est : voies qui se réunissent, friches, terrains vagues, prés ; le bruit et la fumée s'éteignent"
+  }
+ ],
+ "bati": [
+  {
+   "objet": "magasin de brique à étages",
+   "taille_m": "25 à 60 x 14 à 25, haut de 8 à 16",
+   "nombre": "30 à 50",
+   "details": "arcs, volets de fer, monte-charge à potence, réclames peintes inventées"
+  },
+  {
+   "objet": "hangar de quai en bois et tôle",
+   "taille_m": "40 à 90 x 16 à 24, haut de 7",
+   "nombre": "12 à 15",
+   "details": "grandes portes coulissantes, plancher à hauteur de wagon"
+  },
+  {
+   "objet": "raffinerie de sucre",
+   "taille_m": "bloc de 60 x 30, haut de 30, plus annexes",
+   "nombre": "1",
+   "details": "6 à 7 niveaux de fenêtres, 2 cheminées de brique de 35 à 45 m"
+  },
+  {
+   "objet": "château d'eau",
+   "taille_m": "cuve de 8 de diamètre à 22 de haut",
+   "nombre": "2 à 3",
+   "details": "cuve de bois cerclée sur pylône"
+  },
+  {
+   "objet": "cheminées d'usine",
+   "taille_m": "25 à 45",
+   "nombre": "5 à 8",
+   "details": "fumée portée vers la ville"
+  },
+  {
+   "objet": "gare de triage",
+   "taille_m": "6 à 10 voies sur 700 à 900 m",
+   "nombre": "1",
+   "details": "locomotives à vapeur, wagons de bois couverts et plats, aiguilles à levier, lanternes, poste d'aiguillage"
+  },
+  {
+   "objet": "chantier naval",
+   "taille_m": "2 cales de 40 m",
+   "nombre": "1",
+   "details": "coques en bois sur ber, grue, scierie"
+  },
+  {
+   "objet": "grue de quai",
+   "taille_m": "mât de 15 à 20",
+   "nombre": "6 à 7",
+   "details": "treuil à vapeur, flèche, élingues"
+  }
+ ],
+ "gens": "dockers, cheminots, ouvriers, charretiers et marchands de repas : une foule mélangée, habits de travail de 1926 (casquettes, bretelles, chapeaux), sans affiche ni règle de ségrégation, aucune arme ; 100 à 300 personnes de jour, quelques veilleurs à lanterne la nuit"
 }

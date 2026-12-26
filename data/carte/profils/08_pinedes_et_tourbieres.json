@@ -18,17 +18,572 @@
  ],
  "moment": "le petit matin voilé",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "tapis d'aiguilles de pin",
+     "part_pct": 40,
+     "couleur": "#9A7040",
+     "texture": "montagne:forrest_ground_01 (teinte rousse)",
+     "ou": "sous les pins"
+    },
+    {
+     "matiere": "sphaigne rouge et vert-jaune",
+     "part_pct": 25,
+     "couleur": "#96503A",
+     "texture": "bayou:moss_01 ; M:sphaigne en coussins (rouge, ocre, vert)",
+     "ou": "tourbières"
+    },
+    {
+     "matiere": "tourbe noire",
+     "part_pct": 15,
+     "couleur": "#342A22",
+     "texture": "bayou:mud_forest (assombrie)",
+     "ou": "gouilles et ornières"
+    },
+    {
+     "matiere": "sable clair",
+     "part_pct": 10,
+     "couleur": "#C8B48A",
+     "texture": "bayou:damp_sand",
+     "ou": "chemins et buttes"
+    },
+    {
+     "matiere": "herbe fine",
+     "part_pct": 10,
+     "couleur": "#7A7A42",
+     "texture": "montagne:aerial_grass_rock",
+     "ou": "clairières"
+    }
+   ],
+   "relief": "plat, coussins de sphaigne de 10 à 40 cm, touradons",
+   "mouillure": "sol gorgé : empreintes qui se remplissent, gouilles, caillebotis",
+   "transitions": "vers les fjords : épicéas et mousse ; vers les plages : pins parasols et sable ; vers le bayou : mares puis cyprès"
+  },
+  "arbres": [
+   {
+    "espece": "pin à longues aiguilles",
+    "nom_latin": "Pinus palustris",
+    "hauteur_m": [
+     15,
+     30
+    ],
+    "tronc_cm": [
+     30,
+     80
+    ],
+    "par_ha": [
+     80,
+     220
+    ],
+    "couleurs": [
+     "#4A6A34",
+     "#9A6440"
+    ],
+    "modele": "carte:pin_haut ; M:pin des marais (fût nu, houppier en pompons)",
+    "ou": "toute la zone, fûts espacés, on voit à 150 m"
+   },
+   {
+    "espece": "jeune pin au stade herbe",
+    "nom_latin": "Pinus palustris",
+    "hauteur_m": [
+     0.3,
+     2
+    ],
+    "par_ha": [
+     50,
+     300
+    ],
+    "couleurs": [
+     "#7A9A48"
+    ],
+    "modele": "M:touffe de longues aiguilles",
+    "ou": "clairières"
+   },
+   {
+    "espece": "chandelle noircie",
+    "nom_latin": "pin mort",
+    "hauteur_m": [
+     3,
+     15
+    ],
+    "par_ha": [
+     2,
+     8
+    ],
+    "couleurs": [
+     "#4A4038"
+    ],
+    "modele": "montagne:mt_chandelle (teinte brûlée)",
+    "ou": "anciens feux"
+   },
+   {
+    "espece": "cyrille et magnolia de Virginie",
+    "nom_latin": "Cyrilla, Magnolia virginiana",
+    "hauteur_m": [
+     3,
+     9
+    ],
+    "par_ha": [
+     20,
+     150
+    ],
+    "couleurs": [
+     "#3E6A34",
+     "#F2EEE0"
+    ],
+    "modele": "bayou:fe14, fe15",
+    "ou": "bords de ruisseaux et tourbières"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "cirier",
+    "nom_latin": "Morella cerifera",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     100,
+     600
+    ],
+    "couleurs": [
+     "#4A6A30"
+    ],
+    "modele": "bayou:shrub_02 ; fe16",
+    "ou": "lisières"
+   },
+   {
+    "espece": "palmier nain",
+    "nom_latin": "Sabal minor",
+    "hauteur_m": [
+     0.6,
+     1.8
+    ],
+    "par_ha": [
+     100,
+     500
+    ],
+    "couleurs": [
+     "#5A8A3E"
+    ],
+    "modele": "bayou:palmetto0-2",
+    "ou": "fonds humides"
+   },
+   {
+    "espece": "myrtillier",
+    "nom_latin": "Vaccinium",
+    "hauteur_m": [
+     0.3,
+     1
+    ],
+    "par_ha": [
+     500,
+     2000
+    ],
+    "couleurs": [
+     "#5A7A34",
+     "#3A4A7A"
+    ],
+    "modele": "bayou:shrub_03",
+    "ou": "sous les pins"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "sarracénie (trompettes)",
+    "nom_latin": "Sarracenia leucophylla, S. alata",
+    "hauteur_m": [
+     0.3,
+     0.9
+    ],
+    "touffes_m2": 3,
+    "couvert_pct": 30,
+    "couleurs": [
+     "#BC2E30",
+     "#C2B43E",
+     "#F6F2E8"
+    ],
+    "modele": "carte:sarracenie (détaillée)",
+    "ou": "tourbières ; tapis serré au haut lieu (8 touffes au m2)"
+   },
+   {
+    "espece": "drosera et dionée",
+    "nom_latin": "Drosera, Dionaea",
+    "hauteur_m": [
+     0.02,
+     0.1
+    ],
+    "touffes_m2": 8,
+    "couvert_pct": 5,
+    "couleurs": [
+     "#C0342E",
+     "#8AAA3A"
+    ],
+    "modele": "M:drosera (perles) et dionée",
+    "ou": "bords de gouilles, vus de près",
+    "a_verifier": "la dionée ne pousse à l'état naturel qu'en Caroline"
+   },
+   {
+    "espece": "linaigrette et herbe à fil",
+    "nom_latin": "Eriophorum, Aristida",
+    "hauteur_m": [
+     0.3,
+     0.8
+    ],
+    "touffes_m2": 6,
+    "couvert_pct": 50,
+    "couleurs": [
+     "#B8A058",
+     "#F4F0E4"
+    ],
+    "modele": "montagne:mt_herbe_seche ; M:linaigrette",
+    "ou": "partout"
+   },
+   {
+    "espece": "fougère aigle",
+    "nom_latin": "Pteridium",
+    "hauteur_m": [
+     0.5,
+     1.2
+    ],
+    "touffes_m2": 0.8,
+    "couvert_pct": 20,
+    "couleurs": [
+     "#6A8A34",
+     "#A07030"
+    ],
+    "modele": "montagne:mt_fougere_a/b",
+    "ou": "sous les pins secs"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "aiguilles longues en tapis et pommes de pin",
+    "taille_m": [
+     0.02,
+     0.25
+    ],
+    "par_ha": [
+     5000,
+     20000
+    ],
+    "couleur": "#A87840",
+    "modele": "M:pommes de pin longues et aiguilles",
+    "ou": "sous les pins"
+   },
+   {
+    "objet": "troncs brûlés à terre",
+    "taille_m": [
+     3,
+     14
+    ],
+    "par_ha": [
+     5,
+     20
+    ],
+    "couleur": "#3A302A",
+    "modele": "montagne:mt_tronc (noirci)",
+    "ou": "clairières"
+   },
+   {
+    "objet": "souches résineuses",
+    "taille_m": [
+     0.4,
+     1.2
+    ],
+    "par_ha": [
+     15,
+     60
+    ],
+    "couleur": "#8A5A34",
+    "modele": "montagne:mt_souche",
+    "ou": "anciennes coupes"
+   },
+   {
+    "objet": "caillebotis et planches",
+    "taille_m": [
+     2,
+     4
+    ],
+    "couleur": "#8A7A60",
+    "modele": "montagne:wood_planks_grey (procédural)",
+    "ou": "traversées des tourbières"
+   }
+  ],
+  "rochers": "aucun : plaine sableuse et tourbeuse ; quelques affleurements de grès ferrugineux au nord (montagne:mt_caillou_a, moins de 1 à l'hectare)",
+  "eau": [
+   {
+    "type": "gouilles de tourbière",
+    "couleur": "brun thé #3A2A1E, reflet noir",
+    "voit_jusqu_a_m": 0.4,
+    "profondeur_m": [
+     0.1,
+     1.2
+    ],
+    "mouvement": "immobile",
+    "rives": "sphaigne qui avance sur l'eau"
+   },
+   {
+    "type": "ru des Tourbières",
+    "couleur": "#4A3420 clair",
+    "voit_jusqu_a_m": 0.8,
+    "profondeur_m": [
+     0.2,
+     1
+    ],
+    "mouvement": "0,2 à 0,5 m/s",
+    "rives": "cirier et fougères"
+   }
+  ],
+  "vent": {
+   "direction": "ouest à sud",
+   "moyenne_ms": [
+    1,
+    4
+   ],
+   "rafales_ms": [
+    8,
+    15
+   ],
+   "selon_l_heure": "calme à l'aube, brise de mer arrivant vers midi",
+   "effets": "chant grave des pins, linaigrettes qui tremblent, odeur de résine"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     19,
+     22
+    ],
+    "apres_midi": [
+     29,
+     34
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 25,
+    "couvert": 10,
+    "bruine": 5,
+    "pluie": 10,
+    "orage": 5,
+    "brume": 10
+   },
+   "brume": "petit matin voilé (visibilité 100 à 500 m), fumerolles sur les gouilles",
+   "pluie_neige": "pluie fine venue des monts, orages l'après-midi",
+   "particules": "moucherons, pollen",
+   "lumiere": "soleil bas entre les fûts, rougeoiement des sphaignes"
+  },
+  "sons": [
+   {
+    "son": "vent dans les pins",
+    "genre": "fond",
+    "heures": "0-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:souffle des longues aiguilles"
+   },
+   {
+    "son": "grues",
+    "genre": "ponctuel",
+    "heures": "6-10 et 16-19",
+    "portee_m": 1500,
+    "cadence": "toutes les 1 à 5 min",
+    "fichier": "M:grues du Canada"
+   },
+   {
+    "son": "grand pic",
+    "genre": "ponctuel",
+    "heures": "6-18",
+    "portee_m": 200,
+    "cadence": "toutes les 1 à 4 min",
+    "fichier": "bayou:bayou_pic_0"
+   },
+   {
+    "son": "grenouilles des tourbières",
+    "genre": "fond",
+    "heures": "19-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_grenouilles_0"
+   },
+   {
+    "son": "cigales",
+    "genre": "fond",
+    "heures": "11-19",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "bayou:bayou_cigale_0"
+   },
+   {
+    "son": "scierie : lame à vapeur et planches",
+    "genre": "localisé",
+    "heures": "7-17",
+    "portee_m": 400,
+    "cadence": "par à-coups",
+    "fichier": "M:scierie à vapeur"
+   },
+   {
+    "son": "pas dans la sphaigne et la boue",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 10,
+    "cadence": "à chaque pas",
+    "fichier": "synthese:pas_mouille"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "grue du Canada",
+    "nom_latin": "Antigone canadensis pulla",
+    "effectif": "4 à 8 couples",
+    "groupe": "couples et familles",
+    "heures": "6-19",
+    "habitat": "tourbières ouvertes",
+    "comportement": "marchent, piquent le sol, danse rare",
+    "reaction_joueur": {
+     "distance_m": 40,
+     "action": "cessent de manger, s'éloignent au pas puis s'envolent"
+    },
+    "modele": "bayou:heron_guet (à modifier) ; M:grue animée"
+   },
+   {
+    "espece": "lynx roux",
+    "nom_latin": "Lynx rufus",
+    "effectif": "0,2 à 0,4 par km2",
+    "groupe": "seul",
+    "heures": "aube, soir, nuit",
+    "habitat": "lisières",
+    "comportement": "traverse un chemin, guette",
+    "reaction_joueur": {
+     "distance_m": 30,
+     "action": "disparaît sans bruit"
+    },
+    "modele": "M:lynx"
+   },
+   {
+    "espece": "pic à face blanche",
+    "nom_latin": "Dryobates borealis",
+    "effectif": "1 groupe par 80 ha",
+    "groupe": "famille de 3 à 5",
+    "heures": "6-18",
+    "habitat": "vieux pins",
+    "comportement": "frappe, coulées de résine blanche sur le tronc",
+    "reaction_joueur": {
+     "distance_m": 10,
+     "action": "tourne derrière le tronc"
+    },
+    "modele": "M:petit pic"
+   },
+   {
+    "espece": "cerf de Virginie",
+    "nom_latin": "Odocoileus virginianus",
+    "effectif": "5 à 10 par km2",
+    "groupe": "1 à 4",
+    "heures": "aube et soir",
+    "habitat": "sous les pins",
+    "comportement": "broute",
+    "reaction_joueur": {
+     "distance_m": 25,
+     "action": "bonds, queue levée"
+    },
+    "modele": "bayou:cerf, biche"
+   },
+   {
+    "espece": "gopher tortue",
+    "nom_latin": "Gopherus polyphemus",
+    "effectif": "1 à 4 par ha sableux",
+    "groupe": "seule, terriers",
+    "heures": "9-17",
+    "habitat": "buttes de sable",
+    "comportement": "broute lentement, rentre au terrier",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "rentre"
+    },
+    "modele": "M:gophère (dériver de bayou:tortue)"
+   },
+   {
+    "espece": "dindon sauvage",
+    "nom_latin": "Meleagris gallopavo",
+    "effectif": "3 à 10 par km2",
+    "groupe": "bandes",
+    "heures": "6-18",
+    "habitat": "clairières",
+    "comportement": "grattent",
+    "reaction_joueur": {
+     "distance_m": 20,
+     "action": "courent"
+    },
+    "modele": "bayou:dindon"
+   },
+   {
+    "espece": "crotale diamantin",
+    "nom_latin": "Crotalus adamanteus",
+    "effectif": "rare",
+    "groupe": "seul",
+    "heures": "9-12 et 17-20",
+    "habitat": "souches",
+    "comportement": "lové",
+    "reaction_joueur": {
+     "distance_m": 4,
+     "action": "sonne et recule"
+    },
+    "modele": "M:crotale"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "sable gris et aiguilles, ornières d'eau dans les creux",
+    "couleur": "#B08C62",
+    "largeur_m": 3,
+    "bords": "fossé d'eau brune, molinie"
+   },
+   "sentier": {
+    "matiere": "aiguilles sèches ; caillebotis dans la tourbière",
+    "couleur": "#B08C62",
+    "largeur_m": 0.8,
+    "bords": "bruyères, myrtilles"
+   },
+   "sente": {
+    "matiere": "coulée dans la molinie ou la sphaigne",
+    "couleur": "#96805A",
+    "largeur_m": 0.3,
+    "bords": "sphaignes, linaigrettes"
+   },
+   "ouvrages": [
+    "caillebotis de planches de 0,6 m sur la tourbe",
+    "chemin de rondins (corduroy road) aux fondrières",
+    "ponceaux"
+   ],
+   "reperes": [
+    "pots de résine sur les pins en bordure",
+    "perches blanches au bord des tourbières"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 2,
+   "largeur_m": 700,
+   "ce_qui_change": "la forêt d'épicéas devient pinède ; la bruine cesse"
+  },
+  {
+   "vers_zone": 4,
+   "largeur_m": 600,
+   "ce_qui_change": "érables et bouleaux puis pins et tourbe"
+  },
+  {
+   "vers_zone": 10,
+   "largeur_m": 700,
+   "ce_qui_change": "la terre s'abaisse, mares, premiers cyprès"
+  },
+  {
+   "vers_zone": 15,
+   "largeur_m": 700,
+   "ce_qui_change": "pins, pins parasols, dunes ; le vent de mer chasse la brume"
+  }
+ ]
 }

@@ -18,17 +18,559 @@
  ],
  "moment": "l'heure bleue et les réverbères",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "chaussée d'asphalte et pavés, sans marquage",
+     "part_pct": 45,
+     "couleur": "#706460",
+     "texture": "ville:asphalt_02, cobblestone_floor_08",
+     "ou": "rues"
+    },
+    {
+     "matiere": "trottoirs de brique et dalles",
+     "part_pct": 30,
+     "couleur": "#9A7A6A",
+     "texture": "ville:herringbone_brick, concrete_pavement, stone_pavers",
+     "ou": "des deux côtés"
+    },
+    {
+     "matiere": "cours pavées",
+     "part_pct": 15,
+     "couleur": "#8A7A68",
+     "texture": "ville:large_grey_tiles, stone_pavers",
+     "ou": "coeurs d'îlots"
+    },
+    {
+     "matiere": "pelouses et massifs de la place",
+     "part_pct": 8,
+     "couleur": "#569244",
+     "texture": "ville:leafy_grass",
+     "ou": "Jackson Square"
+    },
+    {
+     "matiere": "bois des quais",
+     "part_pct": 2,
+     "couleur": "#7A6A54",
+     "texture": "ville:weathered_planks",
+     "ou": "berge de 1926"
+    }
+   ],
+   "relief": "caniveaux, bordures de granit, affaissements",
+   "mouillure": "trottoirs lavés le matin, flaques et crottin ; luisant après l'orage",
+   "transitions": "zone construite (docs/REALISME.md, docs/EPOQUE_1920.md) ; vers l'est : entrepôts puis zone industrielle ; vers le nord : faubourgs puis bayou"
+  },
+  "arbres": [
+   {
+    "espece": "chêne de la place",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     8,
+     15
+    ],
+    "tronc_cm": [
+     50,
+     120
+    ],
+    "par_ha": [
+     10,
+     25
+    ],
+    "couleurs": [
+     "#32582A"
+    ],
+    "modele": "ville:chene, chene2 (cours.py)",
+    "ou": "Jackson Square et cours"
+   },
+   {
+    "espece": "magnolia de la place",
+    "nom_latin": "Magnolia grandiflora",
+    "hauteur_m": [
+     6,
+     12
+    ],
+    "par_ha": [
+     5,
+     20
+    ],
+    "couleurs": [
+     "#2E5A2A",
+     "#FAF2E8"
+    ],
+    "modele": "ville:magnolia (tree_small)",
+    "ou": "square et cours"
+   },
+   {
+    "espece": "lilas des Indes, tilleul",
+    "nom_latin": "Lagerstroemia, Tilia",
+    "hauteur_m": [
+     3,
+     9
+    ],
+    "par_ha": [
+     5,
+     30
+    ],
+    "couleurs": [
+     "#5A8A3A",
+     "#E85C98"
+    ],
+    "modele": "ville:myrte, tilleul",
+    "ou": "cours"
+   },
+   {
+    "espece": "palmier",
+    "nom_latin": "Sabal, Washingtonia",
+    "hauteur_m": [
+     3,
+     10
+    ],
+    "par_ha": [
+     2,
+     10
+    ],
+    "couleurs": [
+     "#4A7A34"
+    ],
+    "modele": "ville:palmiers",
+    "ou": "cours et square"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "bananier",
+    "nom_latin": "Musa x paradisiaca",
+    "hauteur_m": [
+     2,
+     4
+    ],
+    "par_ha": [
+     20,
+     120
+    ],
+    "couleurs": [
+     "#70A036"
+    ],
+    "modele": "ville:banana0-2",
+    "ou": "cours, près des murs"
+   },
+   {
+    "espece": "laurier-rose et plantes en pots",
+    "nom_latin": "Nerium, divers",
+    "hauteur_m": [
+     0.5,
+     2.5
+    ],
+    "par_ha": [
+     30,
+     200
+    ],
+    "couleurs": [
+     "#4A7A3A",
+     "#E86A8A"
+    ],
+    "modele": "ville:potted_plant_01/02, planter_pot_clay",
+    "ou": "cours, galeries"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "fougères en corbeilles aux balcons",
+    "nom_latin": "Nephrolepis",
+    "hauteur_m": [
+     0.3,
+     0.8
+    ],
+    "touffes_m2": 0.3,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#4E8A36"
+    ],
+    "modele": "ville:fern0, fern_02",
+    "ou": "galeries de fer"
+   },
+   {
+    "espece": "bougainvillée",
+    "nom_latin": "Bougainvillea",
+    "hauteur_m": [
+     1,
+     6
+    ],
+    "touffes_m2": 0.05,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#D02A7A"
+    ],
+    "modele": "ville:vegetal_mur ; M:bougainvillée à bractées",
+    "ou": "façades au soleil"
+   },
+   {
+    "espece": "figuier rampant, lierre, mousse des toits",
+    "nom_latin": "Ficus pumila, Hedera",
+    "hauteur_m": [
+     0.1,
+     4
+    ],
+    "touffes_m2": 0,
+    "couvert_pct": 8,
+    "couleurs": [
+     "#4A6A30"
+    ],
+    "modele": "ville:vegetal_mur",
+    "ou": "murs de brique des cours"
+   },
+   {
+    "espece": "herbes des joints",
+    "nom_latin": "Poa, Cynodon",
+    "hauteur_m": [
+     0.02,
+     0.15
+    ],
+    "touffes_m2": 2,
+    "couvert_pct": 3,
+    "couleurs": [
+     "#7A9A48"
+    ],
+    "modele": "ville:weed_plant_02",
+    "ou": "pieds de murs"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "papiers, journaux, mégots, bouteilles de verre",
+    "taille_m": [
+     0.02,
+     0.4
+    ],
+    "par_ha": [
+     200,
+     1000
+    ],
+    "couleur": "#D0C8B0",
+    "modele": "ville:nature (sans plastique, voir EPOQUE_1920)",
+    "ou": "caniveaux"
+   },
+   {
+    "objet": "feuilles et pétales",
+    "taille_m": [
+     0.02,
+     0.1
+    ],
+    "par_ha": [
+     500,
+     3000
+    ],
+    "couleur": "#7A7A34",
+    "modele": "montagne:mt_feuilles_mortes (vert-brun)",
+    "ou": "cours et square"
+   },
+   {
+    "objet": "tonneaux, caisses de bois, sacs",
+    "taille_m": [
+     0.5,
+     1.2
+    ],
+    "par_ha": [
+     20,
+     80
+    ],
+    "couleur": "#8A6A44",
+    "modele": "ville:wine_barrel_01 ; procédural",
+    "ou": "devant les commerces et sur les quais"
+   },
+   {
+    "objet": "crottin et paille",
+    "taille_m": [
+     0.1,
+     0.5
+    ],
+    "par_ha": [
+     20,
+     100
+    ],
+    "couleur": "#7A6A34",
+    "modele": "M:crottin et paille",
+    "ou": "stationnement des attelages"
+   }
+  ],
+  "rochers": "aucun : ville",
+  "eau": [
+   {
+    "type": "Mississippi devant la ville",
+    "couleur": "brun doré #867A58",
+    "voit_jusqu_a_m": 0.1,
+    "profondeur_m": [
+     15,
+     40
+    ],
+    "mouvement": "1 à 1,5 m/s, sillages des vapeurs et remorqueurs",
+    "rives": "levée, quais de bois, pieux"
+   },
+   {
+    "type": "fontaines du square et des cours",
+    "couleur": "#3A5A60",
+    "voit_jusqu_a_m": 0.5,
+    "profondeur_m": [
+     0.2,
+     0.6
+    ],
+    "mouvement": "jets",
+    "rives": "margelles de pierre"
+   }
+  ],
+  "vent": {
+   "direction": "sud-est",
+   "moyenne_ms": [
+    1,
+    3
+   ],
+   "rafales_ms": [
+    6,
+    12
+   ],
+   "selon_l_heure": "air lourd à midi, brise de fleuve le soir",
+   "effets": "linge aux balcons, enseignes pendues, fougères qui tournent, papiers"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     24,
+     27
+    ],
+    "apres_midi": [
+     32,
+     35
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 30,
+    "couvert": 10,
+    "pluie": 5,
+    "orage": 15,
+    "brume": 5
+   },
+   "brume": "brume du fleuve à l'aube ; air lourd et laiteux à midi",
+   "pluie_neige": "déluge d'orage de 15 à 40 min, gouttières qui débordent",
+   "particules": "insectes autour des lampes, vapeur du pavé après la pluie",
+   "lumiere": "heure bleue et réverbères (haut lieu)"
+  },
+  "sons": [
+   {
+    "son": "rumeur de rue : voix, roues ferrées, sabots, rares autos",
+    "genre": "fond",
+    "heures": "6-24",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "M:fond de rue 1926 (synthese:fond_rues contient autos modernes et climatiseurs)"
+   },
+   {
+    "son": "cloches de la cathédrale",
+    "genre": "localisé",
+    "heures": "6-22",
+    "portee_m": 1500,
+    "cadence": "quarts, heures, angélus",
+    "fichier": "synthese:cloches_quart, cloches_heure, cloches_angelus"
+   },
+   {
+    "son": "jazz derrière les portes et dans la rue",
+    "genre": "localisé",
+    "heures": "17-2",
+    "portee_m": 60,
+    "cadence": "morceaux de 3 min",
+    "fichier": "synthese:musique_bar_jazz, fanfare_*"
+   },
+   {
+    "son": "marchands ambulants (glace, pralines, fruits)",
+    "genre": "ponctuel",
+    "heures": "7-19",
+    "portee_m": 60,
+    "cadence": "toutes les 1 à 3 min",
+    "fichier": "M:cris de marchands en 1926"
+   },
+   {
+    "son": "tramway Desire",
+    "genre": "localisé",
+    "heures": "5-1",
+    "portee_m": 150,
+    "cadence": "toutes les 6 à 10 min",
+    "fichier": "synthese:tramway_passage, tramway_cloche"
+   },
+   {
+    "son": "pigeons et moineaux",
+    "genre": "ponctuel",
+    "heures": "6-20",
+    "portee_m": 25,
+    "cadence": "continu sur la place",
+    "fichier": "synthese:pigeons_roucoulement, moineau"
+   },
+   {
+    "son": "sirènes de vapeurs",
+    "genre": "ponctuel",
+    "heures": "0-24",
+    "portee_m": 2000,
+    "cadence": "toutes les 5 à 15 min",
+    "fichier": "synthese:corne_bateau, natchez_orgue"
+   },
+   {
+    "son": "insectes de nuit des cours",
+    "genre": "fond",
+    "heures": "20-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_nuit"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "mule",
+    "nom_latin": "Equus asinus x caballus",
+    "effectif": "10 à 25 attelages",
+    "groupe": "seules ou paires",
+    "heures": "6-23",
+    "habitat": "rues",
+    "comportement": "tirent charrettes et calèches, attendent tête basse",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'ébroue, tourne la tête"
+    },
+    "modele": "ville:mule"
+   },
+   {
+    "espece": "chien",
+    "nom_latin": "Canis familiaris",
+    "effectif": "20 à 40",
+    "groupe": "seuls ou avec quelqu'un",
+    "heures": "7-23",
+    "habitat": "trottoirs et cours",
+    "comportement": "trottent, dorment à l'ombre",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "viennent flairer"
+    },
+    "modele": "animaux:shiba, labrador"
+   },
+   {
+    "espece": "chat",
+    "nom_latin": "Felis catus",
+    "effectif": "30 à 60",
+    "groupe": "seuls",
+    "heures": "0-24, surtout nuit",
+    "habitat": "cours et rebords",
+    "comportement": "rôde, dort",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'éloigne ou se laisse caresser"
+    },
+    "modele": "animaux:chat"
+   },
+   {
+    "espece": "pigeon",
+    "nom_latin": "Columba livia",
+    "effectif": "200 à 500 sur la place",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "place et toits",
+    "comportement": "picorent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "envol en groupe"
+    },
+    "modele": "animaux:pigeon"
+   },
+   {
+    "espece": "moineau",
+    "nom_latin": "Passer domesticus",
+    "effectif": "100 à 300",
+    "groupe": "bandes",
+    "heures": "6-19",
+    "habitat": "crottin et terrasses",
+    "comportement": "sautillent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "volettent"
+    },
+    "modele": "M:moineau animé"
+   },
+   {
+    "espece": "chauve-souris",
+    "nom_latin": "Tadarida brasiliensis",
+    "effectif": "nuées au soir",
+    "groupe": "colonies sous les toits",
+    "heures": "19-5",
+    "habitat": "réverbères",
+    "comportement": "zigzags",
+    "reaction_joueur": {
+     "distance_m": null,
+     "action": "indifférentes"
+    },
+    "modele": "bayou:chauve_souris"
+   },
+   {
+    "espece": "mouette et pélican du fleuve",
+    "nom_latin": "Larus, Pelecanus",
+    "effectif": "10 à 40",
+    "groupe": "-",
+    "heures": "6-19",
+    "habitat": "quais",
+    "comportement": "planent, se posent sur les pieux",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "s'envolent"
+    },
+    "modele": "animaux:mouette"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "rue pavée (pierres de lest, briques) : tient lieu de chemin",
+    "couleur": "#8A807A",
+    "largeur_m": 7,
+    "bords": "banquettes, galeries"
+   },
+   "sentier": {
+    "matiere": "passage couvert vers une cour",
+    "couleur": "#9A7A66",
+    "largeur_m": 1.5,
+    "bords": "portes cochères"
+   },
+   "sente": {
+    "matiere": "allée de service",
+    "couleur": "#7E7068",
+    "largeur_m": 0.8,
+    "bords": "tonneaux"
+   },
+   "ouvrages": [
+    "planches sur les caniveaux",
+    "promenade au sommet de la levée"
+   ],
+   "reperes": [
+    "plaques de rue",
+    "bornes d'angle de fonte"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 13,
+   "largeur_m": 500,
+   "ce_qui_change": "avenue St. Charles : commerces puis jardins"
+  },
+  {
+   "vers_zone": 16,
+   "largeur_m": 400,
+   "ce_qui_change": "façades qui deviennent entrepôts de brique, rails dans la chaussée, odeur de mélasse et de charbon"
+  },
+  {
+   "vers_zone": 17,
+   "largeur_m": 300,
+   "ce_qui_change": "brique serrée puis maisons de bois avec jardins"
+  },
+  {
+   "vers_zone": 10,
+   "largeur_m": 500,
+   "ce_qui_change": "Esplanade sous les chênes jusqu'au bayou"
+  }
+ ]
 }

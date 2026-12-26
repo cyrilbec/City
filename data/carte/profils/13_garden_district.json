@@ -18,17 +18,550 @@
  ],
  "moment": "le printemps, après la pluie",
  "couches": {
-  "sol": "",
-  "arbres": "",
-  "arbustes": "",
-  "herbes": "",
-  "litiere_bois_mort": "",
-  "rochers": "",
-  "eau": "",
-  "vent": "",
-  "meteo": "",
-  "sons": "",
-  "comportements_faune": ""
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "trottoir de briques en chevrons",
+     "part_pct": 20,
+     "couleur": "#9A5A44",
+     "texture": "ville:herringbone_brick",
+     "ou": "avenues, soulevé par les racines"
+    },
+    {
+     "matiere": "pelouse",
+     "part_pct": 40,
+     "couleur": "#5A9A3E",
+     "texture": "ville:leafy_grass",
+     "ou": "jardins et terre-plein"
+    },
+    {
+     "matiere": "chaussée pavée ou de coquilles",
+     "part_pct": 18,
+     "couleur": "#8A7A70",
+     "texture": "ville:cobblestone_floor_08",
+     "ou": "rues ; aucun marquage"
+    },
+    {
+     "matiere": "parterres de terre brune",
+     "part_pct": 12,
+     "couleur": "#4A3628",
+     "texture": "bayou:park_dirt",
+     "ou": "massifs"
+    },
+    {
+     "matiere": "dalles et allées",
+     "part_pct": 10,
+     "couleur": "#B0A490",
+     "texture": "ville:stone_pavers",
+     "ou": "allées des maisons"
+    }
+   ],
+   "relief": "trottoirs déformés par les racines (bosses de 3 à 10 cm)",
+   "mouillure": "flaques dans les creux après pluie ; arrosage des jardins le matin",
+   "transitions": "vers la ville : brique et commerces, façades au ras du trottoir ; vers la route du fleuve : maisons shotgun, entrepôts, champs"
+  },
+  "arbres": [
+   {
+    "espece": "chêne de Virginie en voûte",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     12,
+     18
+    ],
+    "tronc_cm": [
+     80,
+     160
+    ],
+    "envergure_m": [
+     18,
+     28
+    ],
+    "par_ha": [
+     40,
+     70
+    ],
+    "couleurs": [
+     "#32582A",
+     "#4A7032"
+    ],
+    "modele": "bayou:chene5/6 ; gd:chênes taillés",
+    "ou": "deux rangs au-dessus des voies, voûte fermée"
+   },
+   {
+    "espece": "magnolia en fleurs",
+    "nom_latin": "Magnolia grandiflora",
+    "hauteur_m": [
+     8,
+     15
+    ],
+    "tronc_cm": [
+     30,
+     70
+    ],
+    "par_ha": [
+     10,
+     30
+    ],
+    "couleurs": [
+     "#2E5A2A",
+     "#FAF2E8"
+    ],
+    "modele": "carte:magnolia ; gd:magnolia",
+    "ou": "jardins, un par maison"
+   },
+   {
+    "espece": "lilas des Indes",
+    "nom_latin": "Lagerstroemia indica",
+    "hauteur_m": [
+     3,
+     7
+    ],
+    "par_ha": [
+     10,
+     40
+    ],
+    "couleurs": [
+     "#5A8A3A",
+     "#E85C98"
+    ],
+    "modele": "M:lagerstroemia (écorce lisse marbrée)",
+    "ou": "bords d'allées (fleurit l'été : en bourgeons au printemps)"
+   },
+   {
+    "espece": "palmier à chanvre et sabal",
+    "nom_latin": "Trachycarpus, Sabal palmetto",
+    "hauteur_m": [
+     3,
+     8
+    ],
+    "par_ha": [
+     3,
+     15
+    ],
+    "couleurs": [
+     "#4A7A34"
+    ],
+    "modele": "ville:palmiers (blender/cours.py)",
+    "ou": "angles de jardins"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "camélia",
+    "nom_latin": "Camellia japonica",
+    "hauteur_m": [
+     1,
+     3
+    ],
+    "par_ha": [
+     80,
+     300
+    ],
+    "couleurs": [
+     "#2E5A2C",
+     "#D83A6A",
+     "#FAF4F0"
+    ],
+    "modele": "gd:camelia",
+    "ou": "massifs"
+   },
+   {
+    "espece": "azalée en pleine floraison",
+    "nom_latin": "Rhododendron indicum",
+    "hauteur_m": [
+     0.6,
+     1.6
+    ],
+    "par_ha": [
+     150,
+     800
+    ],
+    "couleurs": [
+     "#E64E8C",
+     "#FAF6F4",
+     "#C83C3C"
+    ],
+    "modele": "carte:azalee ; gd:bananier_azalees",
+    "ou": "bordures de clôtures"
+   },
+   {
+    "espece": "buis et troène taillés",
+    "nom_latin": "Buxus, Ligustrum",
+    "hauteur_m": [
+     0.4,
+     1.2
+    ],
+    "par_ha": [
+     100,
+     500
+    ],
+    "couleurs": [
+     "#4A6A30"
+    ],
+    "modele": "M:haie taillée",
+    "ou": "parterres"
+   },
+   {
+    "espece": "bananier",
+    "nom_latin": "Musa x paradisiaca",
+    "hauteur_m": [
+     2,
+     4
+    ],
+    "par_ha": [
+     5,
+     30
+    ],
+    "couleurs": [
+     "#70A036"
+    ],
+    "modele": "ville:SM_banana0-2",
+    "ou": "angles abrités"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "glycine sur les grilles et galeries",
+    "nom_latin": "Wisteria",
+    "hauteur_m": [
+     2,
+     8
+    ],
+    "touffes_m2": 0.05,
+    "couvert_pct": 5,
+    "couleurs": [
+     "#9A7AD0"
+    ],
+    "modele": "ville:vegetal_mur (lierre) ; M:glycine en grappes",
+    "ou": "clôtures et galeries"
+   },
+   {
+    "espece": "gazon",
+    "nom_latin": "Cynodon",
+    "hauteur_m": [
+     0.02,
+     0.08
+    ],
+    "touffes_m2": 80,
+    "couvert_pct": 95,
+    "couleurs": [
+     "#64A044"
+    ],
+    "modele": "bayou:grass_bermuda_01",
+    "ou": "pelouses"
+   },
+   {
+    "espece": "jasmin étoilé et chèvrefeuille",
+    "nom_latin": "Trachelospermum, Lonicera",
+    "hauteur_m": [
+     0.5,
+     3
+    ],
+    "touffes_m2": 0.2,
+    "couvert_pct": 5,
+    "couleurs": [
+     "#F6F2E4",
+     "#E8C868"
+    ],
+    "modele": "M:grimpante à petites fleurs",
+    "ou": "grilles"
+   },
+   {
+    "espece": "iris, pensées, bulbes",
+    "nom_latin": "Iris, Viola",
+    "hauteur_m": [
+     0.1,
+     0.6
+    ],
+    "touffes_m2": 6,
+    "couvert_pct": 10,
+    "couleurs": [
+     "#6A50C0",
+     "#F0C030"
+    ],
+    "modele": "bayou:iris0-2 ; M:pensées",
+    "ou": "parterres"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "feuilles de chêne (chute de printemps)",
+    "taille_m": [
+     0.02,
+     0.06
+    ],
+    "par_ha": [
+     3000,
+     12000
+    ],
+    "couleur": "#8A6A34",
+    "modele": "montagne:mt_feuilles_mortes",
+    "ou": "caniveaux et trottoirs"
+   },
+   {
+    "objet": "pétales de magnolia et d'azalée",
+    "taille_m": [
+     0.02,
+     0.1
+    ],
+    "par_ha": [
+     500,
+     3000
+    ],
+    "couleur": "#F4E4E8",
+    "modele": "M:pétales au sol",
+    "ou": "sous les massifs"
+   },
+   {
+    "objet": "grilles de fer, bornes d'attelage, bancs",
+    "taille_m": [
+     0.6,
+     1.4
+    ],
+    "par_ha": [
+     20,
+     80
+    ],
+    "couleur": "#28282A",
+    "modele": "gd:gd_abords (existant)",
+    "ou": "limites de parcelles"
+   }
+  ],
+  "rochers": "aucun : ville : bordures de granit seulement",
+  "eau": [
+   {
+    "type": "fontaines, miroir d'eau du jardin des Camélias",
+    "couleur": "#3A5A50",
+    "voit_jusqu_a_m": 0.5,
+    "profondeur_m": [
+     0.2,
+     0.6
+    ],
+    "mouvement": "jets, rides",
+    "rives": "margelle de pierre"
+   }
+  ],
+  "vent": {
+   "direction": "sud",
+   "moyenne_ms": [
+    1,
+    3
+   ],
+   "rafales_ms": [
+    6,
+    10
+   ],
+   "selon_l_heure": "calme le matin, brise l'après-midi",
+   "effets": "voûte qui bruit, mousse qui balance, pétales en tourbillons"
+  },
+  "meteo": {
+   "temperature_c": {
+    "aube": [
+     16,
+     19
+    ],
+    "apres_midi": [
+     24,
+     28
+    ]
+   },
+   "temps_pct": {
+    "degage": 35,
+    "nuageux": 30,
+    "couvert": 10,
+    "pluie": 15,
+    "orage": 5,
+    "brume": 5
+   },
+   "brume": "légère brume d'après la pluie, rayons sous la voûte",
+   "pluie_neige": "averses douces de printemps ; feuilles luisantes après (moment du haut lieu)",
+   "particules": "pollen jaune, pétales",
+   "lumiere": "taches de soleil mouvantes sous les chênes"
+  },
+  "sons": [
+   {
+    "son": "tramway : moteur, roues, cloche",
+    "genre": "localisé",
+    "heures": "6-24",
+    "portee_m": 200,
+    "cadence": "un passage toutes les 4 à 8 min",
+    "fichier": "synthese:tramway_passage, tramway_cloche"
+   },
+   {
+    "son": "oiseaux des jardins : moqueur, geai, tourterelle",
+    "genre": "ponctuel",
+    "heures": "5-20",
+    "portee_m": 80,
+    "cadence": "toutes les 5 à 20 s",
+    "fichier": "synthese:moqueur, tourterelle ; M:geai bleu"
+   },
+   {
+    "son": "calèche et mules",
+    "genre": "ponctuel",
+    "heures": "7-22",
+    "portee_m": 100,
+    "cadence": "toutes les 2 à 5 min",
+    "fichier": "synthese:caleche_pas, caleche_roues"
+   },
+   {
+    "son": "piano et phonographe par les fenêtres",
+    "genre": "localisé",
+    "heures": "10-23",
+    "portee_m": 30,
+    "cadence": "airs de 3 min",
+    "fichier": "synthese:musique_piano_bar, solo ; M:phonographe 78 tours"
+   },
+   {
+    "son": "fontaine",
+    "genre": "localisé",
+    "heures": "0-24",
+    "portee_m": 20,
+    "cadence": "boucle",
+    "fichier": "synthese:fontaine_cour"
+   },
+   {
+    "son": "portails, volets, conversations de galerie",
+    "genre": "ponctuel",
+    "heures": "7-23",
+    "portee_m": 25,
+    "cadence": "toutes les 20 à 60 s",
+    "fichier": "synthese:porte_bois, volet_bois, conversation_balcon"
+   },
+   {
+    "son": "grillons de printemps",
+    "genre": "fond",
+    "heures": "20-5",
+    "portee_m": null,
+    "cadence": "boucle",
+    "fichier": "synthese:fond_insectes_nuit"
+   }
+  ],
+  "comportements_faune": [
+   {
+    "espece": "colibri",
+    "nom_latin": "Archilochus colubris",
+    "effectif": "3 à 10 en vue par rue",
+    "groupe": "seuls",
+    "heures": "7-19",
+    "habitat": "massifs et grimpantes",
+    "comportement": "vol sur place devant les fleurs",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "s'élance ailleurs"
+    },
+    "modele": "bayou:colibri"
+   },
+   {
+    "espece": "geai bleu et moqueur",
+    "nom_latin": "Cyanocitta, Mimus",
+    "effectif": "2 à 5 par ha",
+    "groupe": "couples",
+    "heures": "5-20",
+    "habitat": "chênes et grilles",
+    "comportement": "chantent, houspillent les chats",
+    "reaction_joueur": {
+     "distance_m": 5,
+     "action": "change de perchoir"
+    },
+    "modele": "M:passereau animé"
+   },
+   {
+    "espece": "écureuil",
+    "nom_latin": "Sciurus carolinensis",
+    "effectif": "3 à 8 par ha",
+    "groupe": "seuls",
+    "heures": "7-19",
+    "habitat": "chênes et fils",
+    "comportement": "court le long des branches",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "grimpe côté opposé"
+    },
+    "modele": "bayou:ecureuil"
+   },
+   {
+    "espece": "chat",
+    "nom_latin": "Felis catus",
+    "effectif": "2 à 4 par pâté",
+    "groupe": "seuls",
+    "heures": "0-24",
+    "habitat": "galeries",
+    "comportement": "dort, se toilette",
+    "reaction_joueur": {
+     "distance_m": 3,
+     "action": "lève la tête, se laisse approcher"
+    },
+    "modele": "animaux:chat"
+   },
+   {
+    "espece": "chien tenu ou en jardin",
+    "nom_latin": "Canis familiaris",
+    "effectif": "1 à 2 par pâté",
+    "groupe": "-",
+    "heures": "7-21",
+    "habitat": "jardins",
+    "comportement": "dort, aboie",
+    "reaction_joueur": {
+     "distance_m": 6,
+     "action": "vient à la grille"
+    },
+    "modele": "animaux:shiba, labrador"
+   },
+   {
+    "espece": "papillon",
+    "nom_latin": "Papilio glaucus",
+    "effectif": "5 à 20 en vue",
+    "groupe": "seuls",
+    "heures": "9-18",
+    "habitat": "massifs",
+    "comportement": "volettent",
+    "reaction_joueur": {
+     "distance_m": 2,
+     "action": "s'écartent"
+    },
+    "modele": "bayou:papillon"
+   }
+  ],
+  "chemins": {
+   "chemin_de_terre": {
+    "matiere": "rue du quartier : pavés, briques ou coquilles broyées (tient lieu de chemin)",
+    "couleur": "#9A8A78",
+    "largeur_m": 7,
+    "bords": "banquettes de brique, caniveaux"
+   },
+   "sentier": {
+    "matiere": "allée de brique ou de dalles entre deux jardins",
+    "couleur": "#A86C56",
+    "largeur_m": 1.2,
+    "bords": "grilles, haies, fougères"
+   },
+   "sente": {
+    "matiere": "passage de service au fond des cours",
+    "couleur": "#8A7460",
+    "largeur_m": 0.7,
+    "bords": "bananiers"
+   },
+   "ouvrages": [
+    "planches d'égout aux carrefours",
+    "rails du tramway"
+   ],
+   "reperes": [
+    "anneaux à chevaux",
+    "plaques de rue en carreaux"
+   ]
+  }
  },
- "references": []
+ "references": [],
+ "transitions": [
+  {
+   "vers_zone": 12,
+   "largeur_m": 500,
+   "ce_qui_change": "maisons plus modestes, village de la levée puis canne"
+  },
+  {
+   "vers_zone": 14,
+   "largeur_m": 500,
+   "ce_qui_change": "avenue St. Charles : commerces de brique, façades au ras du trottoir, moins de jardins ; printemps vers été sans feuillage roux"
+  }
+ ]
 }
