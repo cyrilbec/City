@@ -196,3 +196,24 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 - Depuis presque partout, quelque chose attire l'œil ou l'oreille : silhouette, fumée, lumière, bruit.
 - Jamais deux découvertes identiques à la suite.
 
+### Zones ajoutées au sud (demandées le 26/12 : « une zone industrielle et une zone périurbaine crédible »)
+
+Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les images de la carte : à intégrer à `tools/carte_monde.py` après le choix de l'époque.
+
+| | Zone | Place | Ce qu'on y trouve | Passage |
+|---|---|---|---|---|
+| 16 | Zone industrielle (environ 1,2 km²) | à l'est du Vieux Carré, le long du fleuve, sur la voie ferrée (blocs Y22 à AA23) | quais, grues, entrepôts de brique, gare de triage, raffinerie de sucre, château d'eau, cheminées, chantier naval | vers la ville : entrepôts puis échoppes ; vers l'est : terrains vagues, friches, puis prés |
+| 17 | Faubourgs (environ 2,5 km²) | entre la ville, la zone industrielle et le bayou (blocs U21 à AA21, V22 à X23) | maisons « shotgun » en bois, vérandas, épiceries d'angle, petites églises, école, terrain de jeu, potagers, poulaillers | brique serrée, puis bois avec jardins, puis maraîchers et chemins de terre jusqu'au bayou |
+
+Les quartiers des ouvriers touchent l'industrie ; les jardins s'agrandissent en montant vers le bayou. La fumée et le bruit des machines portent vers la ville et baissent avec la distance.
+
+### Époque (à décider)
+
+Ce qui est construit montre la ville d'aujourd'hui (voitures de 2005 à 2023, climatiseurs, paraboles), avec une Mustang de 1965.
+
+| Époque | Atout | Coût |
+|---|---|---|
+| **Années 1920** (conseillée) | tramways, mules et premières autos, vapeurs, jazz, industrie de brique et de fer, faubourgs en bois ; s'accorde avec les monts, le train et les trappeurs | le plus lourd : voitures, habits des passants, objets de façade, enseignes ; modèles à trouver, accord avant téléchargement |
+| Années 1970 | grosses américaines, néons, fanfares, pas de téléphone portable | moyen : voitures, habits, objets récents à retirer |
+| Aujourd'hui | rien à refaire, photos faciles à comparer | faubourgs et industrie moins beaux, mules moins naturelles |
+

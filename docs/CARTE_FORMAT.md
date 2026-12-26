@@ -26,6 +26,7 @@ Demandé le 26/12/2026 : « spécifier la carte complète, section par section, 
 |---|---|---|---|
 | Zone (15) | `data/carte/profils/NN_nom.json` | saison, haut lieu, flore, faune, moment, couches détaillées, photos de référence | à la main |
 | Bloc | `data/carte/blocs/<ID>.json` | ce qui est propre à cet endroit | à la main, seulement pour les blocs précisés |
+| Zone ajoutée | `data/carte/zones_ajoutees.json` | contour et fondu (jamais une liste de blocs), saison, haut lieu | à la main |
 | Point d'intérêt | `data/carte/points_interet.json` | un catalogue unique, chaque point avec sa position | à la main |
 | Mesures | `out/carte/blocs_mesures.json` | altitude, eau, zones, saisons, tracés, raccords, constructions, voisins | recalculé depuis la carte |
 

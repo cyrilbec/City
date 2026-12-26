@@ -1,0 +1,34 @@
+{
+ "zone": 16,
+ "nom": "Zone industrielle",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "Le port et sa gare de triage au crépuscule",
+ "flore": [
+  "herbes folles entre les voies",
+  "saules des berges",
+  "ronces"
+ ],
+ "faune": [
+  "mouettes",
+  "pigeons",
+  "rats",
+  "chats errants",
+  "hérons sur les pontons"
+ ],
+ "moment": "le soir : lampes, vapeur et fumées sur le fleuve",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

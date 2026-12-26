@@ -1,0 +1,90 @@
+[
+ {
+  "num": 16,
+  "nom": "Zone industrielle",
+  "saison": "été",
+  "fondu": 250,
+  "haut_lieu": "Le port et sa gare de triage au crépuscule",
+  "flore": "herbes folles entre les voies, saules des berges, ronces",
+  "faune": "mouettes, pigeons, rats, chats errants, hérons sur les pontons",
+  "moment": "le soir : lampes, vapeur et fumées sur le fleuve",
+  "contour": [
+   [
+    3500,
+    -3050
+   ],
+   [
+    4950,
+    -3050
+   ],
+   [
+    4950,
+    -3900
+   ],
+   [
+    4300,
+    -3800
+   ],
+   [
+    3500,
+    -3950
+   ]
+  ]
+ },
+ {
+  "num": 17,
+  "nom": "Faubourgs",
+  "saison": "été",
+  "fondu": 300,
+  "haut_lieu": "Les rues de maisons en bois à vérandas, sous les pacaniers",
+  "flore": "potagers, bananiers, pacaniers, lilas des Indes, chèvrefeuille",
+  "faune": "chiens, chats, poules, chèvres, moqueurs",
+  "moment": "la fin d'après-midi, les gens sur les vérandas",
+  "contour": [
+   [
+    1600,
+    -2750
+   ],
+   [
+    2600,
+    -2650
+   ],
+   [
+    3600,
+    -2600
+   ],
+   [
+    4600,
+    -2650
+   ],
+   [
+    4600,
+    -3000
+   ],
+   [
+    3500,
+    -3050
+   ],
+   [
+    3350,
+    -3600
+   ],
+   [
+    3100,
+    -3600
+   ],
+   [
+    2800,
+    -3400
+   ],
+   [
+    2300,
+    -3350
+   ],
+   [
+    1700,
+    -3200
+   ]
+  ]
+ }
+]

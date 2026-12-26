@@ -87,15 +87,40 @@ def fiches_zones():
     sys.exit("ZONES introuvable dans tools/carte_zones.py")
 
 
+def ajoutees():
+    """Zones ajoutées après la carte v5 : un contour et un fondu, jamais une liste de blocs."""
+    f = DONNEES / "zones_ajoutees.json"
+    return lire(f) if f.exists() else []
+
+
+def poids_contour(points, contour, fondu):
+    """1 dans le contour, puis décroît jusqu'à 0 sur « fondu » mètres."""
+    p = np.asarray(points, float)
+    c = np.asarray(contour, float)
+    dedans = np.zeros(len(p), bool)
+    d = np.full(len(p), np.inf)
+    for a, b in zip(c, np.roll(c, -1, axis=0)):
+        ab = b - a
+        t = np.clip((p - a) @ ab / max(ab @ ab, 1e-9), 0, 1)
+        d = np.minimum(d, np.linalg.norm(p - a - t[:, None] * ab, axis=1))
+        croise = (a[1] > p[:, 1]) != (b[1] > p[:, 1])
+        xi = a[0] + (p[:, 1] - a[1]) * ab[0] / (ab[1] if ab[1] else 1e-9)
+        dedans ^= croise & (p[:, 0] < xi)
+    w = np.where(dedans, 1.0, np.clip(1 - d / fondu, 0, 1))
+    return w * w * (3 - 2 * w)
+
+
 def profils(monde):
     """Un profil par zone : ce qui s'étend sur de grandes surfaces (jamais écrit bloc par bloc)."""
     noms = {z["num"]: z["nom"] for z in monde["zones"]}
-    for num, z in enumerate(fiches_zones(), 1):
-        f = DONNEES / "profils" / ("%02d_%s.json" % (num, slug(noms[num])))
+    fiches = [(num, noms[num], SAISONS[num], z[1], z[2], z[3], z[4]) for num, z in enumerate(fiches_zones(), 1)]
+    fiches += [(z["num"], z["nom"], z["saison"], z["haut_lieu"], z["flore"], z["faune"], z["moment"]) for z in ajoutees()]
+    for num, nom, saison, lieu, flore, faune, moment in fiches:
+        f = DONNEES / "profils" / ("%02d_%s.json" % (num, slug(nom)))
         if not f.exists():
-            ecrire(f, {"zone": num, "nom": noms[num], "etat": "ébauche", "saison": SAISONS[num], "haut_lieu": z[1],
-                       "flore": [s.strip() for s in z[2].split(",")], "faune": [s.strip() for s in z[3].split(",")],
-                       "moment": z[4], "couches": {k: "" for k in COUCHES}, "references": []})
+            ecrire(f, {"zone": num, "nom": nom, "etat": "ébauche", "saison": saison, "haut_lieu": lieu,
+                       "flore": [s.strip() for s in flore.split(",")], "faune": [s.strip() for s in faune.split(",")],
+                       "moment": moment, "couches": {k: "" for k in COUCHES}, "references": []})
 
 
 def catalogue(monde):
@@ -153,7 +178,8 @@ def mesurer(monde, grille, pois):
     for genre_l, nom, pts in lignes:
         for x, y in np.asarray(pts, float)[:, :2]:
             presents.setdefault(case(x, y), set()).add((genre_l, nom))
-    noms_zones = {z["num"]: z["nom"] for z in monde["zones"]}
+    noms_zones = noms_des_zones(monde)
+    saisons = {**SAISONS, **{z["num"]: z["saison"] for z in ajoutees()}}
     gd = np.asarray(monde["ville"]["gd"], float)
 
     blocs = {}
@@ -188,7 +214,14 @@ def mesurer(monde, grille, pois):
                     z = 13
                 if z:
                     zones[z] = round(zones.get(z, 0) + v, 2)
-            zones = dict(sorted(zones.items(), key=lambda kv: -kv[1]))
+            if part_sec:
+                pts = [(x0 + (u + 0.5) * TAILLE / 12, y0 + (v + 0.5) * TAILLE / 12) for u in range(12) for v in range(12)]
+                for za in ajoutees():
+                    part = float(poids_contour(pts, za["contour"], za["fondu"]).mean())
+                    if part >= 0.05:
+                        zones = {k: round(v * (1 - part), 2) for k, v in zones.items()}
+                        zones[za["num"]] = round(part, 2)
+            zones = {k: v for k, v in sorted(zones.items(), key=lambda kv: -kv[1]) if v >= 0.01}
             bx = bati[(bati[:, 1] >= x0) & (bati[:, 1] < x1) & (bati[:, 2] >= y0) & (bati[:, 2] < y1)]
             constructions = {types[int(k)]: int(n) for k, n in zip(*np.unique(bx[:, 0], return_counts=True))}
             sur_place = lambda p: x0 <= p[0] < x1 and y0 <= p[1] < y1
@@ -197,7 +230,7 @@ def mesurer(monde, grille, pois):
                 "altitude": [round(float(h[f].min())), round(float(h[f].max()))],
                 "part_a_pied": round(pied, 2), "part_pente_forte": round(float((sec[f] & (pente[f] >= 1.0)).mean()), 2),
                 "eaux": eaux, "milieux": milieux, "zones": {str(k): v for k, v in zones.items()},
-                "saisons": sorted({SAISONS[z] for z, v in zones.items() if v >= 0.15}),
+                "saisons": sorted({saisons[z] for z, v in zones.items() if v >= 0.15}),
                 "points_interet": [p["id"] for p in pois if sur_place(p["xy"])],
                 "sommets": [s["nom"] for s in monde["sommets"] if sur_place(s["xy"])],
                 "transitions": [t["nom"] for t in monde["transitions"] if sur_place(t["xy"])],
@@ -211,6 +244,10 @@ def mesurer(monde, grille, pois):
     for b in blocs.values():
         b["resume"] = resume(b, noms_zones)
     return blocs
+
+
+def noms_des_zones(monde):
+    return {z["num"]: z["nom"] for z in monde["zones"] + ajoutees()}
 
 
 def resume(b, noms):
@@ -312,6 +349,15 @@ def plan(monde, grille, blocs):
             d.text((px + 6, py + 3), ident, font=police, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
         if (DONNEES / "blocs" / (ident + ".json")).exists():
             d.rectangle((px + 2, py + 2, px + cote - 2, py + cote - 2), outline=(255, 208, 60, 255), width=4)
+    coul = {16: (255, 120, 60), 17: (255, 214, 70)}
+    en_px = lambda q: ((q[0] - X0) * ech, (Y0 + LIGS * TAILLE - q[1]) * ech)
+    for za in ajoutees():
+        pts = [en_px(q) for q in za["contour"]]
+        c = coul.get(za["num"], (255, 90, 200))
+        d.polygon(pts, fill=c + (70,), outline=c + (255,), width=4)
+        milieu_x, milieu_y = np.mean(pts, axis=0)
+        d.text((milieu_x, milieu_y), za["nom"].upper(), font=police, fill=(255, 255, 255), anchor="mm",
+               stroke_width=3, stroke_fill=(0, 0, 0))
     toile.save(SORTIE / "grille_blocs.png")
 
 
@@ -319,7 +365,7 @@ def fiche(ident, monde, blocs, pois):
     b = blocs.get(ident)
     if not b:
         sys.exit("bloc inconnu ou en pleine mer : %s" % ident)
-    noms = {z["num"]: z["nom"] for z in monde["zones"]}
+    noms = noms_des_zones(monde)
     f = DONNEES / "blocs" / (ident + ".json")
     d = lire(f) if f.exists() else {}
     t = ["# Bloc %s%s" % (ident, " : " + d["nom"] if d.get("nom") else ""), "",
