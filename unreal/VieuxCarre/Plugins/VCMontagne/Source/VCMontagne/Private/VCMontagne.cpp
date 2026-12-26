@@ -620,7 +620,7 @@ void UVCMontagneSousSysteme::TickVie(float Dt)
 			const float U = FMath::Frac(Horloge * 0.22f + E.Phase * 7.f);
 			const FVector P = E.C + FVector(E.R * 0.5f * U * FMath::Cos(E.Phase * 40.f), E.R * 0.5f * U * FMath::Sin(E.Phase * 40.f), E.H * FMath::Sin(U * PI * 0.8f));
 			const FVector PU = Ue(P.X, P.Y, P.Z);
-			const float S = (1.2f + 3.2f * U) * FMath::Max(0.02f, FMath::Sin(U * PI));
+			const float S = (0.6f + 1.9f * U) * FMath::Max(0.02f, FMath::Sin(U * PI));
 			T.Add(FTransform(FRotationMatrix::MakeFromZ(Oeil - PU).Rotator(), PU, FVector(S)));
 		}
 		Embrun->BatchUpdateInstancesTransforms(0, T, true, true, false);
@@ -717,19 +717,21 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		S->SetWorldRotation((-(bLune ? DL : DS)).Rotation());
 		S->SetIntensity(bLune ? 0.34f * FMath::SmoothStep(4.f, 9.f, -Site) : FMath::Max(0.02f, 10.f * FMath::SmoothStep(-1.5f, 7.f, Site)));
 		S->SetLightColor(bLune ? FLinearColor(0.62f, 0.76f, 1.f)
-			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.955f, 0.90f), FLinearColor(1.f, 0.74f, 0.50f), Matin), FLinearColor(1.f, 0.50f, 0.22f), Rouge));
+			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.955f, 0.90f), FLinearColor(1.f, 0.74f, 0.50f), Matin), FLinearColor(1.f, 0.60f, 0.34f), Rouge));
 	}
 	if (USkyAtmosphereComponent* S = Atmo.Get())
 	{
-		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.18f, 0.66f, 0.50f), Rouge));
+		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.08f, 0.78f, 0.68f), Rouge));
 		// l'air entre les crêtes : bleu et épais le matin et le soir, plus clair à midi
 		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.2f }, { 8.f, 3.0f }, { 12.f, 1.8f }, { 16.f, 2.0f }, { 18.5f, 2.6f }, { 22.f, 2.0f } }, Heure));
 	}
 	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.1f, 1.6f, Nuit));
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
 	{
-		F->SetFogDensity(Courbe({ { 4.f, 0.010f }, { 6.6f, 0.016f }, { 8.f, 0.009f }, { 10.f, 0.004f }, { 13.f, 0.0025f }, { 17.f, 0.0035f }, { 18.6f, 0.007f }, { 22.f, 0.005f } }, Heure));
-		F->SetStartDistance(Courbe({ { 4.f, 2000.f }, { 7.f, 3500.f }, { 10.f, 12000.f }, { 17.f, 10000.f }, { 19.f, 4000.f } }, Heure));
+		// la brume de hauteur reste légère (elle voile tout depuis les crêtes) : le bleu des lointains vient de l'atmosphère, la brume des vallées des nappes
+		F->SetFogDensity(Courbe({ { 4.f, 0.0016f }, { 6.6f, 0.0026f }, { 8.f, 0.0016f }, { 10.f, 0.0006f }, { 13.f, 0.00035f }, { 17.f, 0.0005f }, { 18.6f, 0.0011f }, { 22.f, 0.0008f } }, Heure));
+		F->SetFogHeightFalloff(0.07f);
+		F->SetStartDistance(Courbe({ { 4.f, 3000.f }, { 7.f, 5000.f }, { 10.f, 15000.f }, { 17.f, 15000.f }, { 19.f, 6000.f } }, Heure));
 	}
 	const float Nappe = bMeteo ? 0.f : Courbe({ { 4.f, 0.35f }, { 5.8f, 1.f }, { 8.0f, 0.9f }, { 10.5f, 0.f }, { 17.6f, 0.f }, { 19.f, 0.3f } }, Heure);
 	for (int32 i = 0; i < Brumes.Num(); ++i)
@@ -737,8 +739,8 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		{
 			const float K = Nappe * BrumesK[i];
 			C->SetVisibility(K > 0.01f);
-			C->SetRadialFogExtinction(0.55f * K);
-			C->SetHeightFogExtinction(1.7f * K);
+			C->SetRadialFogExtinction(0.22f * K);
+			C->SetHeightFogExtinction(0.55f * K);
 			C->SetFogAlbedo(FLinearColor(0.78f, 0.82f, 0.88f));
 			C->SetFogEmissive(FLinearColor(0.020f, 0.028f, 0.042f) * K);
 		}
@@ -776,7 +778,7 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		if (UPointLightComponent* P = L.L.Get())
 		{
 			float I = L.bJour ? (1.f - Nuit) * L.W * 5.f : L.bToujours ? L.W * FMath::Lerp(2.5f, 5.f, Soir) : Soir * L.W * 5.f;
-			if (L.bFeu) I *= 0.75f + 0.5f * FMath::PerlinNoise1D(Horloge * 6.f + L.Phase) + 0.15f * FMath::Sin(Horloge * 17.f);
+			if (L.bFeu) I *= 0.45f + 0.3f * FMath::PerlinNoise1D(Horloge * 6.f + L.Phase) + 0.15f * FMath::Sin(Horloge * 17.f);
 			P->SetIntensity(I);
 		}
 	if (Etalon)
@@ -784,19 +786,25 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		FPostProcessSettings& S = Etalon->Settings;
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
-		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.9f }, { 6.9f, 11.0f }, { 8.f, 10.2f }, { 12.f, 10.6f }, { 16.5f, 10.8f }, { 17.8f, 11.4f }, { 18.5f, 11.9f }, { 19.2f, 11.2f }, { 20.f, 10.3f }, { 22.f, 10.0f } }, Heure);
-		const float Int = Courbe({ { 5.f, 10.0f }, { 9.f, 11.1f }, { 17.f, 11.1f }, { 21.f, 9.3f } }, Heure);
-		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 0.9f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) + CVarExpo.GetValueOnGameThread();
+		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 9.8f }, { 12.f, 10.15f }, { 16.5f, 10.4f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
+		const float Int = Courbe({ { 5.f, 9.4f }, { 9.f, 10.3f }, { 17.f, 10.3f }, { 21.f, 8.8f } }, Heure);
+		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 2.1f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
-		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.03f;
+		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = FMath::Lerp(0.03f, 0.22f, Couvert * (1.f - Dedans));          // sous le couvert, un peu du ciel passe entre les feuilles
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.55f, 0.75f, Nuit);
-		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6100.f }, { 8.f, 6300.f }, { 12.f, 6450.f }, { 17.5f, 7000.f }, { 18.5f, 7500.f }, { 19.2f, 6500.f }, { 22.f, 5600.f } }, Heure), 6000.f, Dedans);
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6100.f }, { 8.f, 6300.f }, { 12.f, 6450.f }, { 17.5f, 6500.f }, { 18.5f, 6300.f }, { 19.2f, 6500.f }, { 22.f, 5600.f } }, Heure), 4900.f, Dedans);
 		S.bOverride_ColorSaturation = S.bOverride_ColorContrast = true;
 		S.ColorSaturation = FVector4(1.04, 1.04, 1.04, 1); S.ColorContrast = FVector4(1.05, 1.05, 1.05, 1);
 	}
 }
 
 // ------------------------------------------------------------------ départ et boucle
+void UVCMontagneSousSysteme::Initialize(FSubsystemCollectionBase& Collection)
+{
+	Super::Initialize(Collection);
+	Collection.InitializeDependency<UVCMeteoSousSysteme>();          // inscrit avant nous, il avance avant nous : par temps dégagé, nos réglages de brume l'emportent
+}
+
 void UVCMontagneSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
@@ -919,8 +927,8 @@ void UVCMontagneSousSysteme::TickEssai(float Dt)
 		ReglerHeure(X.Heure);
 		TArray<FString> Commandes; X.Cmd.ParseIntoArray(Commandes, TEXT(";"));          // essais de réglages (vues de mise au point)
 		for (const FString& Q : Commandes) PC->ConsoleCommand(Q);
-		if (X.Pluie >= 0.f)          // indice dans Data/meteo.json ; pas enregistré comme choix du joueur
-			if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(int32(X.Pluie), true, false);
+		// temps de la vue (indice dans Data/meteo.json), dégagé sinon : les captures ne dépendent pas du choix enregistré du joueur
+		if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(X.Pluie >= 0.f ? int32(X.Pluie) : 0, true, false);
 		if (X.Action.IsEmpty())          // caméra libre ; le promeneur, caché, attend derrière pour que l'ombre et le chargement suivent
 		{
 			if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();

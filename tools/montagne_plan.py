@@ -328,7 +328,9 @@ def sculpte(g, fin):
     marche = np.where(Y > seuil, haut + 0.30 * np.maximum(Y - seuil, 0) + 0.25 * np.maximum(np.abs(X - lx) - 9, 0), pied + 0.04 * np.maximum(Y - (ly - 40), 0))
     H = H * (1 - zone) + marche * zone
     vasque = np.hypot(X - lx, (Y - (ly - 24)) * 1.15)
-    H = np.where(vasque < 17, np.minimum(H, pied - 2.6 * lisse(17, 5, vasque) + 0.2), H)
+    H = np.where(vasque < 17, np.minimum(H, pied - 3.4 * lisse(17, 8, vasque) + 0.2), H)
+    au_pied = np.hypot(X - lx, (Y - (ly - 11)) * 1.1)          # la vasque remonte jusqu'au pied de la chute
+    H = np.where((au_pied < 14) & (Y < seuil - 0.5), np.minimum(H, pied - 3.4 * lisse(14, 6, au_pied) + 0.2), H)
     # le lac : berges douces (grèves) puis fond jusqu'à 11 m
     dl = lac_dist(X, Y)
     berge = lisse(55, 0, dl)
@@ -455,7 +457,7 @@ def main():
 
     # replats des bâtiments
     zb = {}
-    for nom, r in (("moulin", 9), ("cabane", 8), ("cabane2", 6), ("cabane3", 6), ("chapelle", 11), ("depart", 14)):
+    for nom, r in (("moulin", 9), ("cabane", 10), ("cabane2", 6), ("cabane3", 6), ("chapelle", 11), ("depart", 14)):
         x, y = LIEUX[nom]
         zb[nom] = aplatit(pres, x, y, r)
     zb["belvedere"] = float(pres.lire(*BELVEDERE))
@@ -525,7 +527,7 @@ def main():
         eau_pres |= distance_ligne(pres, C, 14.0) < np.mean(C[:, 3]) * 1.15
     k = lisse(3.2 + 2.0 * np.minimum(np.abs(Zs - pres.H), 2.5), 1.0, Ds) * ~eau_pres * (lac_dist(pres.X, pres.Y) > 1)
     pres.H = pres.H * (1 - k) + Zs * k
-    for nom, r in (("moulin", 8), ("cabane", 7), ("cabane2", 5), ("cabane3", 5), ("chapelle", 9)):          # les replats, après les sentiers
+    for nom, r in (("moulin", 8), ("cabane", 10), ("cabane2", 5), ("cabane3", 5), ("chapelle", 9)):          # les replats, après les sentiers
         aplatit(pres, *LIEUX[nom], r, zb[nom], raccord=10.0)
     for q in sentiers:                                        # altitudes relues sur le sol fini
         q[1][:, 2] = pres.lire(q[1][:, 0], q[1][:, 1])
@@ -549,6 +551,8 @@ def main():
     for C in (torrent, emissaire, ruisseau_bas, ruisseau_haut):
         Dc = np.minimum(Dc, distance_ligne(pres, C, 20.0) - np.mean(C[:, 3]))
     humide = np.maximum(lisse(3.5, 0.0, d_eau), lisse(4.0, 0.2, Dc))
+    lx_, ly_ = CHUTE["levre"]          # grève de galets autour de la vasque
+    humide = np.maximum(humide, lisse(27.0, 17.0, np.hypot(pres.X - lx_, (pres.Y - (ly_ - 18)) * 0.9) + 5 * fbm(pres.X, pres.Y, 9, 3, 8)) * (pres.Y < ly_))
     sentier = lisse(1.55, 0.75, Ds + 0.35 * fbm(pres.X, pres.Y, 3.0, 2, 4))
     roc = lisse(0.85, 1.25, pente + 0.12 * fbm(pres.X, pres.Y, 17, 3, 6))
     np.savez_compressed(PLAN / "terrain.npz",
@@ -563,7 +567,7 @@ def main():
     pgx, pgy = np.gradient(milieu.H, milieu.pas)[::-1]
     mpente = np.hypot(pgx, pgy)
 
-    def garde(x, y, marge_sentier, marge_eau, pre_ok=False):
+    def garde(x, y, marge_sentier, marge_eau, pre_ok=False, arbre=False):
         dedans = (x >= pres.x0) & (x <= pres.x[-1]) & (y >= pres.y0) & (y <= pres.y[-1])
         ok = lac_dist(x, y) > marge_eau
         if dedans.any():
@@ -579,6 +583,8 @@ def main():
         ok &= np.hypot(x - 428, y - 240) > 30
         ok &= ~((np.abs(x - bx) < 55) & (y < by + 8) & (y > by - 75))
         ok &= np.hypot(x - bx, y - by) > 16
+        if arbre:          # la trouée devant la chute, depuis le bout du sentier
+            ok &= ~((np.abs(x - 427) < 9 + np.clip(232 - y, 0, None) * 0.14) & (y > 180) & (y < 264))
         return ok
 
     def especes(x, y, z, r, loin_=False):
@@ -608,7 +614,7 @@ def main():
 
     # près : toute la zone praticable
     x, y, r = semis(pres.x0, pres.y0, pres.x[-1], pres.y[-1], 5.6, 21)
-    ok = garde(x, y, 2.6, 3.0)
+    ok = garde(x, y, 2.6, 3.0, arbre=True)
     p = pres.lire(x, y, pente)
     ok &= (p < 1.15) & (r.random(len(x)) > 0.35 * lisse(0.75, 1.15, p))
     x, y = x[ok], y[ok]
@@ -617,7 +623,7 @@ def main():
     # jeunes sujets entre les grands (deuxième étage), près des sentiers
     x, y, r = semis(pres.x0, pres.y0, pres.x[-1], pres.y[-1], 4.6, 22)
     ds = pres.lire(x, y, np.minimum(Ds, 80.0))
-    ok = garde(x, y, 2.0, 1.5) & (ds < 70) & (r.random(len(x)) < 0.38) & (pres.lire(x, y, pente) < 1.0)
+    ok = garde(x, y, 2.0, 1.5, arbre=True) & (ds < 70) & (r.random(len(x)) < 0.38) & (pres.lire(x, y, pente) < 1.0)
     x, y = x[ok], y[ok]
     res, ton = especes(x, y, pres.lire(x, y), r)
     a = r.random(len(x))
@@ -711,7 +717,7 @@ def main():
         zz = min(150 - 3 - r.random() * 44 - 6, 148.5 - (7.1, 6.1, 11.9)[k_ % 3] * e_)          # aucun banc ne dépasse du replat
         lots.ajoute(("mt_paroi_a", "mt_paroi_b", "mt_paroi_c")[k_ % 3], xx, yy, zz, (r.random() - 0.5) * 40, e_, r.random())
     lx, ly = CHUTE["levre"]
-    for k_ in range(70):
+    for k_ in range(130):
         u = r.random() * 2 - 1
         xx = lx + u * 42
         if abs(xx - lx) < 6.5:

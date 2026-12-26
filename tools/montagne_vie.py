@@ -66,6 +66,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     # ---------------- belvédère : garde-corps de rondins au bord, bancs
     bx, by = BELVEDERE
     bz = h(bx, by - 8)
+    alea = np.random.default_rng(33)
     xs = np.arange(bx - 24, bx + 24.1, 2.4)
     bords = []
     for x in xs:
@@ -80,6 +81,13 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         zm = max(h(x0, y0), h(x1, y1))
         pose("mt_garde", xm, ym, zm - 0.08, a, 1.0, L / 2.4)
         boites.append([round(xm, 2), round(ym - 0.1, 2), round(zm + 0.8, 2), L / 2 + 0.2, 0.15, 1.2, round(a, 4)])
+        # au-delà des rondins, des blocs et des buissons accrochés à la lèvre : la paroi ne commence pas au cordeau
+        for t in (0.15, 0.5, 0.85):
+            x, y = x0 + (x1 - x0) * t + alea.uniform(-0.6, 0.6), y0 + (y1 - y0) * t - alea.uniform(0.7, 1.5)
+            z = max(h(x, y), min(h(x0, y0), h(x1, y1)) - 1.3)
+            pose("mt_bloc", x, y, z - 0.45, alea.uniform(0, 6.28), alea.uniform(0.28, 0.65))
+            pose(("mt_arbuste_a", "mt_arbuste_b")[int(alea.integers(2))], x + alea.uniform(-0.8, 0.8), y + 0.1, z - 0.1, alea.uniform(0, 6.28), alea.uniform(0.55, 0.9))
+            pose("mt_touffe", x + alea.uniform(-0.9, 0.9), y + 0.6, z - 0.05, alea.uniform(0, 6.28), alea.uniform(0.8, 1.3))
     ym = max(y for x, y in bords if abs(x - bx) < 8)
     for dx, cap in ((-6.0, 0.12), (5.0, -0.1)):
         pose("mt_banc", bx + dx, ym + 3.6, None, cap)
@@ -122,7 +130,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
 
     x, y = tourne(pt, math.radians(62), 7.6, 0.4)
     g("Male_Adult_13", "M", "idle_waiting_01", x, y, 0.5, math.radians(62))
-    g("Sports_Female_01", "F", "idle_look_around_02", vue_bel[0] + 4.6, vue_bel[1] + 0.2, h(vue_bel[0] + 4.6, vue_bel[1] + 0.2), math.radians(-95))
+    g("Female_Adult_01", "F", "idle_look_around_02", vue_bel[0] + 4.6, vue_bel[1] + 0.2, h(vue_bel[0] + 4.6, vue_bel[1] + 0.2), math.radians(-95))
     g("Male_Adult_05", "M", "idle_neutral_02", vue_bel[0] + 5.8, vue_bel[1] + 0.5, h(vue_bel[0] + 5.8, vue_bel[1] + 0.5), math.radians(-110))
     x, y = tourne(mo[:2], cap_mo, -1.0, -5.0)
     g("Gardener_Male_01", "M", "idle_breathe_01", x, y, h(x, y), cap_mo - math.pi / 2)
@@ -159,7 +167,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         sons.append(dict(nom="mt_vent", p=[x, y, h(x, y) + 6], vol=0.6, rayon=25.0, portee=90, quand=""))
 
     # ---------------- embruns de la cascade, brumes du matin (lac, torrent, creux)
-    embruns = [dict(p=[lx, ly - 2.0, 13.4], r=7.0, n=90, h=9.0), dict(p=[lx, ly + 12, 44.0], r=2.5, n=18, h=2.0)]
+    embruns = [dict(p=[lx, ly - 4.0, 13.6], r=5.5, n=240, h=5.5)]
     brumes = []
     r = np.random.default_rng(9)
     for x, y, z, d, k in ((170, -20, -3, 170, 1.0), (40, 20, -2, 90, 0.8), (320, -60, -2, 110, 0.9), (-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0),
@@ -206,10 +214,10 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     vue("04_lac_reflet", s[0], s[1], 2.1, (150, 260), 1, 9.0, 82)
     vue("05_lac_couchant", 246, -154, None, (-200, 90), 1, 18.25, 80)
     vue("06_lac_est", 404, -62, None, (-120, 30), -1, 16.6, 75)
-    vue("07_cascade", 418, 180, None, (431, 250), 11, 10.5, 72)
+    vue("07_cascade", 423, 193, None, (429, 252), 13, 10.5, 76)
     k = int(np.argmin(np.abs(torrent[:, 0] + 455)))
     vue("08_torrent", torrent[k, 0], torrent[k, 1], torrent[k, 2] + 1.5, (torrent[k - 12, 0], torrent[k - 12, 1]), -6, 11.0, 72)
-    x, y = tourne(mo[:2], cap_mo, 9.0, -15.0)
+    x, y = tourne(mo[:2], cap_mo, 6.0, -13.0)
     vue("09_moulin", x, y, max(h(x, y), 0) + 2.2, (mo[0], mo[1]), 2, 16.2, 70)
     P = sentiers["montee"]
     k = int(len(P) * 0.22)
@@ -218,8 +226,8 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     k = int(len(P) * 0.35)
     vue("11_sous_bois", P[k, 0], P[k, 1], h(P[k, 0], P[k, 1]) + 1.0, (P[k + 6, 0] + 3, P[k + 6, 1] - 3), -13, 11.5, 65)
     vue("12_pre_chapelle", ch[0] + 26, ch[1] - 34, None, (ch[0] - 14, ch[1] + 30), 4, 17.0, 75)
-    x, y = tourne(cab[:2], CABANE_CAP, 7.5, -12.0)
-    vue("13_cabane", x, y, None, (cab[0], cab[1]), 2, 16.0, 68, dz=cab[2] + 1.6)
+    x, y = tourne(cab[:2], CABANE_CAP, 9.0, -8.0)
+    vue("13_cabane", x, y, None, (cab[0], cab[1]), 2, 16.0, 72, dz=cab[2] + 2.0)
     x, y = tourne(cab[:2], CABANE_CAP, 2.0, -1.55)
     a = local(cab, CABANE_CAP, -2.0, 1.0)
     vue("14_cabane_dedans", x, y, cab[2] + 0.32 + 1.55, (a[0], a[1]), -9, 14.0, 85, 6)
@@ -230,7 +238,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     vue("18_crete", -600, 660, h(-600, 660) + 12, (-200, -1200), -5, 9.8, 78)
     vue("19_depart", dp[0] + 7, dp[1] - 3, None, (dp[0] - 30, dp[1] + 12), 0, 10.0, 72)
     vue("20_aerienne", -640, -560, 330.0, (240, 160), -17, 10.0, 75)
-    vue("21_crepuscule_cabane", *tourne(cab[:2], CABANE_CAP, -9.0, -13.0), None, (cab[0], cab[1]), 3, 19.0, 70)
+    vue("21_crepuscule_cabane", *tourne(cab[:2], CABANE_CAP, -10.0, -7.5), None, (cab[0], cab[1]), 3, 18.7, 70)
     (DATA / "vues.json").write_text(json.dumps(dict(vues=vues), ensure_ascii=False, indent=1), encoding="utf-8")
 
     return dict(copies=copies, boites=boites, lampes=lampes, sons=sons, gens=gens, marcheurs=marcheurs, betes=betes, vautours=vautours, lieux=lieux, depart=depart,

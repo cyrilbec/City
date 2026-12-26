@@ -197,6 +197,10 @@ def empreinte(ob):
         a = np.empty(len(u.uv) * 2, np.float32)
         u.uv.foreach_get("vector", a)
         h.update(np.round(a, 3).tobytes())
+    if ob.name.startswith("mt_sol"):          # le sol porte ses propres normales
+        a = np.empty(len(me.loops) * 3, np.float32)
+        me.corner_normals.foreach_get("vector", a)
+        h.update(np.round(a, 3).tobytes())
     h.update("|".join(m.name for m in me.materials if m).encode())
     return h.hexdigest()
 
@@ -245,6 +249,13 @@ def lot_sol():
     def grille(nom, H, x0, y0, pas, trou, cellules, masques=None, roc=None):
         ny, nx = H.shape
         gy, gx = np.gradient(H, pas)
+        # au bord d'un à-pic, la normale suit la face la plus raide : le matériau y met le rocher projeté par les côtés au lieu d'étirer la litière
+        for g_, axe in ((gx, 1), (gy, 0)):
+            d_ = np.diff(H, axis=axe) / pas
+            avant = np.concatenate([d_, d_.take([-1], axe)], axe)
+            arriere = np.concatenate([d_.take([0], axe), d_], axe)
+            fort = np.where(np.abs(avant) > np.abs(arriere), avant, arriere)
+            g_[...] = np.where(np.abs(fort) > 1.1, fort, g_)
         N = np.stack([-gx, -gy, np.ones_like(H)], -1)
         N /= np.linalg.norm(N, axis=-1, keepdims=True)
         k = 0
@@ -366,10 +377,30 @@ def lot_eau():
     for nom in ("torrent", "emissaire", "ruisseau_bas", "ruisseau_haut"):
         ruban(d[nom], f"mt_eau_{nom}")
 
+    # la vasque : une eau presque calme sur le creux au pied de la chute (le sol qui l'entoure en dessine le bord)
+    lx, ly = CHUTE["levre"]
+    na, nr = 40, 7
+    V, col, uv = [], [], []
+    for i in range(nr + 1):
+        for j in range(na):
+            a_, k_ = j / na * 2 * math.pi, i / nr
+            x_, y_ = lx + 15.0 * k_ * math.cos(a_), min(ly - 16 + 19.0 * k_ * math.sin(a_), ly - 0.6)
+            V.append((x_, y_, 13.55))
+            col.append((0.55 * max(0.0, 1 - math.hypot(x_ - lx, y_ - (ly - 4)) / 9.0), 0.0, 0))          # l'écume au point de chute
+            uv.append((x_ - lx, y_ - ly))
+    F = []
+    for i in range(nr):
+        for j in range(na):
+            a_, b_ = i * na + j, i * na + (j + 1) % na
+            F += [(a_, a_ + na, b_ + na), (a_, b_ + na, b_)]
+    mm = M()
+    mm.ajoute(np.array(V), np.array(F), np.array(uv)[np.array(F)], riv, np.array(col)[np.array(F)])
+    fait(mm, "mt_eau_vasque")
+
     # la cascade : trois nappes courbes de la lèvre à la vasque (UV : u en travers, v de haut en bas)
     lx, ly = CHUTE["levre"]
     haut = float(d["ruisseau_haut"][-1, 2]) + 0.05
-    bas_z = 13.1
+    bas_z = 13.5
     m = M()
     r = np.random.default_rng(3)
     for couche, (larg, avance, dz) in enumerate(((3.4, 0.0, 0.0), (2.3, 0.55, -0.1), (4.4, -0.3, -0.25))):

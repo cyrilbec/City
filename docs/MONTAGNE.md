@@ -34,6 +34,14 @@ python tools/montagne_essai.py v1         # captures des points de vue numérot�
 
 Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`.
 
+## Réglages qui ont coûté cher à trouver
+
+- Temps : le greffon VCMeteo écrit la brume à chaque image dès qu'un temps autre que « Dégagé » est choisi, et le choix du joueur est enregistré (`Saved/`). Les captures imposent donc le temps de chaque vue (dégagé par défaut), sans l'enregistrer. En jeu, VCMontagne s'initialise après VCMeteo pour que ses réglages l'emportent par temps dégagé.
+- Unités de lumière : soleil à 10 lux, une surface blanche au soleil vaut environ 2,25. Une émission de 90 ou de 900 donne un aplat blanc.
+- Brume de hauteur : très légère (0,0004 à 0,0026), sinon tout est voilé depuis les crêtes.
+- Sous le couvert : l'exposition monte avec le nombre de troncs voisins et un peu de ciel passe (`LumenSkylightLeaking`).
+- `montagne_export.py` ne réécrit que les FBX dont la géométrie a changé (`out/montagne/ue/empreintes.json`).
+
 ## Points de vue
 
 Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule.

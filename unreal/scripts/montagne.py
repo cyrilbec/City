@@ -135,13 +135,17 @@ def maitre_sol():
     sentier = T("SC", "color", 260) * g.lerp((.86, .78, .66), (1.12, 1.02, .88), n.g_)
     galets = T("PC", "color", 190) * (.75, .72, .66)
     # le rocher, projeté par les côtés (triplanaire) pour ne pas s'étirer sur les pentes raides
-    ux, uy = g.app(WP.y, WP.z * -1.0), g.app(WP.x, WP.z * -1.0)
+    # les bancs sont gauchis et rompus : des strates trop droites font lire la paroi comme un plancher vue d'en haut
+    gauchi = g.custom(BRUIT + "float2 q=WP.xy+WP.z*.37; return (s.n(q*.0016)-.5)*110.0+(s.n(q*.0071+5)-.5)*55.0+(s.n(q*.029)-.5)*22.0;", dict(WP=WP), 1, "gauchi")
+    ux, uy = g.app(WP.y, WP.z * -1.0 + gauchi), g.app(WP.x, WP.z * -1.0 + gauchi)
     poids = g.custom("float2 w=pow(abs(N.xy)+.001, 4); return w.x/(w.x+w.y);", dict(N=VN), 1, "poids")
     roc = g.lerp(g.tex("Rx", t["RC"], "color", uy / 900.), g.tex("Ry", t["RC"], "color", ux / 900.), poids)
     roc2 = g.lerp(g.tex("R2x", t["RC"], "color", uy / 260.), g.tex("R2y", t["RC"], "color", ux / 260.), poids)
     roc = roc * g.lerp(.6, 1.5, g.custom("return dot(C, float3(.3,.59,.11))*3.2;", dict(C=roc2), 1, "grain")) * g.lerp((.80, .80, .82), (1.05, 1.0, .92), n.r)
     roc = g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx*float3(1.04,1.0,.95), C, .35)*1.15;", dict(C=roc), 3, "roc_gris")
     roc = g.lerp(roc, mousse * .8, g.ss(.60, .78, n.b) * g.ss(.55, .80, VN.z))
+    mouss_r = g.lerp(g.tex("Kx", t["KC"], "color", uy / 520.), g.tex("Ky", t["KC"], "color", ux / 520.), poids) * (.62, .68, .50)
+    roc = g.lerp(roc, mouss_r, g.custom(BRUIT + "return smoothstep(.46,.76, s.n(WP.xy*.0023+WP.z*.0041)*.65+s.n(WP.xz*.009+WP.y*.007)*.35);", dict(WP=WP), 1, "taches_roc"))
     masques = g.custom(BRUIT + """float2 p=WP.xy;
 float pente=sqrt(saturate(1-N.z*N.z))/max(N.z,.05);
 float roc=smoothstep(.82,1.22,pente+(s.n(p*.0031)-.5)*.55+(s.n(p*.017)-.5)*.25);
@@ -160,7 +164,7 @@ return float4(roc, sen, pre, max(hum, sous));""", dict(WP=WP, N=VN, M=M), 4, "ma
     # le couvert au loin : des couronnes en cellules de 9 m, chacune sa couleur et son relief
     loin = g.custom(BRUIT + """float2 p=WP.xy;
 float d=length(CP-WP);
-float ff=smoothstep(52000.0, 90000.0, d)*(1-R)*(1-smoothstep(.2,.5,Pre))*step(60.0, WP.z);
+float ff=smoothstep(52000.0, 90000.0, d)*(1-R*(1-.85*smoothstep(40000.0,110000.0,d)))*(1-smoothstep(.2,.5,Pre))*step(60.0, WP.z);
 float2 q=p/900.0 + float2(s.n(p*.0019), s.n(p*.0019+9))*.7; float2 ic=floor(q), fc=frac(q);
 float best=9; float2 bc=0; float2 bv=0;
 for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ float2 o=float2(x,y); float2 c=o+s.h2(ic+o)*.8+.1-fc; float dd=dot(c,c); if(dd<best){best=dd; bc=ic+o; bv=c;} }
@@ -243,7 +247,7 @@ def maitre_flamme():
     uv, T, WP = g.uv(), temps(g), g.poswm()
     a = g.custom(BRUIT + """float v=U.y; float n=s.n(float2(U.x*3+WP.x*.11, v*3-T*5.0+WP.y*.13))*.6+s.n(float2(U.x*8+WP.y*.07, v*7-T*9.0))*.4;
 return saturate((n-.32)*2.4)*saturate(1-v*1.05)*saturate(1-abs(U.x-.5)*1.7);""", dict(U=uv, T=T, WP=WP), 1, "forme")
-    g.sortie("emis", g.lerp((1.0, .18, .02), (1.0, .62, .15), a) * a * g.sp("Eclat", 260.))
+    g.sortie("emis", g.lerp((1.0, .18, .02), (1.0, .62, .15), a) * a * g.sp("Eclat", 22.))
     g.sortie("wpo", g.custom(BRUIT + "float k=U.y; return float3((s.n(float2(T*3+WP.x, WP.y*.1))-.5)*7, (s.n(float2(T*3.7, WP.x*.1+WP.y))-.5)*7, (s.n(float2(T*6,WP.x*.3))-.5)*9)*k;",
                              dict(U=uv, T=T, WP=WP), 3, "danse"))
     return fini(m, "copies")
@@ -256,7 +260,7 @@ def maitre_vitre():
     g.sortie("specular", .6)
     WP = g.poswm()
     k = g.custom(BRUIT + "return .55+.6*s.n(WP.xz*.03+WP.y*.02);", dict(WP=WP), 1, "rideau")
-    g.sortie("emis", g.k_((1.0, .50, .16)) * k * nuit(g) * g.sp("Eclat", 14.))
+    g.sortie("emis", g.k_((1.0, .50, .16)) * k * nuit(g) * g.sp("Eclat", 3.))
     return fini(m)
 
 
@@ -442,7 +446,7 @@ return float2(saturate(al), a);""", dict(U=U, T=T, V=vc), 2, "filets")
     g.sortie("opacite", k.r * g.sp("Opacite", .92))
     g.sortie("rug", .35)
     g.sortie("specular", .4)
-    g.sortie("emis", g.k_((.55, .65, .75)) * k.r * g.lerp(1.0, .04, nuit(g)) * g.sp("Lueur", 90.))
+    g.sortie("emis", g.k_((.55, .65, .75)) * k.r * g.lerp(1.0, .04, nuit(g)) * g.sp("Lueur", .35))
     return fini(m, "copies")
 
 
@@ -453,9 +457,8 @@ def maitre_embrun():
     a = g.custom(BRUIT + "float2 c=U-.5; float d=length(c)*2; return saturate(1-d)*saturate(1-d)*(.5+.8*s.n(U*5+T*.3+R*9));",
                  dict(U=U, T=temps(g), R=X(g, g.n(unreal.MaterialExpressionPerInstanceRandom))), 1, "rond")
     df = g.n(unreal.MaterialExpressionDepthFade, fade_distance_default=120.)
-    g.lie(a * g.sp("Opacite", .16), df, "Opacity")
-    g.sortie("opacite", X(g, df))
-    g.sortie("emis", g.lerp((.62, .70, .80), (.03, .045, .08), nuit(g)) * g.sp("Lueur", 900.))
+    g.sortie("opacite", a * g.sp("Opacite", .075) * X(g, df))
+    g.sortie("emis", g.lerp((.62, .70, .80), (.03, .045, .08), nuit(g)) * g.sp("Lueur", 1.3))
     return fini(m, "copies")
 
 
@@ -611,7 +614,7 @@ def niveau():
         if isinstance(a, unreal.VolumetricCloud):
             ciel.regle(a.get_component_by_class(unreal.VolumetricCloudComponent), layer_bottom_altitude=2.2, layer_height=3.5)
         if isinstance(a, unreal.ExponentialHeightFog):
-            ciel.regle(a.get_component_by_class(unreal.ExponentialHeightFogComponent), fog_density=.006, fog_height_falloff=.09, start_distance=3000., volumetric_fog=True, enable_volumetric_fog=True,
+            ciel.regle(a.get_component_by_class(unreal.ExponentialHeightFogComponent), fog_density=.0006, fog_height_falloff=.07, start_distance=15000., volumetric_fog=True, enable_volumetric_fog=True,
                        volumetric_fog_distance=16000., volumetric_fog_scattering_distribution=.6)
         if isinstance(a, unreal.SkyAtmosphere):
             c = a.get_component_by_class(unreal.SkyAtmosphereComponent)

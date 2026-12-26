@@ -47,7 +47,7 @@ def mats():
         laine=E.uni("mt_laine", (0.22, 0.035, 0.025), rug=0.95),
         laine2=E.uni("mt_laine2", (0.04, 0.075, 0.11), rug=0.95),
         creme=E.uni("mt_creme", (0.62, 0.52, 0.34), rug=0.7),
-        braise=E.uni("mt_braise", (1.0, 0.22, 0.03), rug=0.8, emis=60.0),
+        braise=E.uni("mt_braise", (1.0, 0.22, 0.03), rug=0.8, emis=6.0),
         flamme=E.matiere("mt_flamme", "flamme"),
         paille=E.matiere("mt_herbe", "herbe"),
     )
