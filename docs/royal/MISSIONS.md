@@ -15,7 +15,7 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 
 ### P1. Repérage chez le capitaine
 - **Objectif** : repérer la demeure Prytania pendant un dîner des officiers de la krewe. Apprend à observer : entrées, rondes, emplacement du coffre.
-- **Lieu** : Garden District, demeure du capitaine. **Passager** : aucun ; en approchant, Jack se repasse l'appel de Gus, la veille (« de l'argent, des bijoux, et un petit écrin : un caprice de client »).
+- **Lieu** : Garden District, demeure du capitaine. **Passager** : aucun ; en approchant, Jack se repasse l'appel de Gus, la veille ("cash, jewels, and a little box: a client's whim" [FR : « de l'argent, des bijoux, et un petit écrin : un caprice de client »]).
 - **Finesse** : entrer en extra du traiteur, plateau à la main. **Force** : passer par le toit de la remise et assommer le gardien armé du jardin ; la maison se réveillera plus tôt en P2. Le prologue ne touche pas aux jauges.
 - **Prépare** : un invité sort du bureau en rajustant ses boutons de manchette, vu de dos (Gus). Le boîtier d'alarme du bureau est déjà éteint, ce que Jack prend pour de la chance. Les officiers portent une chevalière au pavot.
 
@@ -23,7 +23,7 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 - **Objectif** : ouvrir le coffre du bureau, remplir le sac. Apprend l'ouverture d'un coffre.
 - **Lieu** : bureau du capitaine. **Passager** : aucun.
 - **Finesse** : à l'oreille, pendant le discours du capitaine. **Force** : au pied-de-biche pendant le feu d'artifice du dîner ; plus rapide, la maison se réveille plus tôt.
-- **Prépare** : Jack ouvre l'écrin, trouve « un doublon de parade dans du velours », rit, l'empoche : « Pour la chance. » L'objet entre dans l'inventaire et n'en sort plus. En refermant le sac : « Avec ce que Ruby me garde, c'est mon dernier. » (le magot comme certitude).
+- **Prépare** : Jack ouvre l'écrin, trouve "a parade doubloon on velvet" [FR : « un doublon de parade dans du velours »], rit, l'empoche : "For luck." [FR : « Pour la chance. »] L'objet entre dans l'inventaire et n'en sort plus. En refermant le sac : "With what Ruby's holding for me, this is my last one." [FR : « Avec ce que Ruby me garde, c'est mon dernier. »] (le magot comme certitude).
 
 ### P3. La route du fleuve
 - **Objectif** : rejoindre le rendez-vous de Gus par la digue. Apprend la conduite et la fuite.
@@ -36,7 +36,7 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 - **Lieu** : un rétrécissement de la digue, entre une raffinerie et le fleuve. **Passager** : aucun.
 - **Force / Finesse** : sans objet. La scène est imposée et le prologue ne touche pas aux jauges.
 - **Déroulé imposé** : deux voitures barrent la route. Jack sort un revolver que la légende ne lui connaît pas, touche un homme (celui que Moses enterrera), reçoit deux balles, part en marche arrière. La voiture bascule dans le Mississippi. Sous l'eau, le doublon brille dans sa main. Noir.
-- **Prépare** : la chevalière au doigt du tireur, en gros plan d'une seconde. Les phares lointains s'arrêtent, s'éteignent ; une portière claque. Le premier coup de feu du jeu est tiré par l'homme qui n'en aurait « jamais tiré un ».
+- **Prépare** : la chevalière au doigt du tireur, en gros plan d'une seconde. Les phares lointains s'arrêtent, s'éteignent ; une portière claque. Le premier coup de feu du jeu est tiré par l'homme qui n'en aurait "never fired a shot" [FR : « jamais tiré un »].
 
 ---
 
@@ -46,24 +46,24 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 - **Objectif** : suivre son propre cortège jusqu'au cimetière sans être reconnu.
 - **Lieu** : de l'église au vieux cimetière. **Passager** : aucun ; Jack marche dans la *first line*, un trombone emprunté à la main, à côté d'un jeune trompettiste (Toot Dumaine).
 - **Finesse** : jouer juste, lent d'abord, vif après le *cut loose* ; écouter les éloges par groupes (le prêtre, un guichetier de 1963, un policier, une inconnue). **Force** : monter sur le corbillard pour un chorus au moment où la fanfare se lâche. La foule adore (`L` +5), trois personnes le regardent trop longtemps (`R` +10).
-- **Prépare** : six fanfares, quatre chevaux, un mausolée de marbre neuf (le coût). Ruby en noir, qui ne pleure pas. Gus, qui pleure. Une jeune femme fait rouler une pièce sur ses phalanges. Un policier : « Même Finch n'est pas venu. Vingt ans après lui, et pas une fleur. » Le prêtre : « L'inspecteur y a laissé deux doigts et n'a jamais pu le haïr. »
+- **Prépare** : six fanfares, quatre chevaux, un mausolée de marbre neuf (le coût). Ruby en noir, qui ne pleure pas. Gus, qui pleure. Une jeune femme fait rouler une pièce sur ses phalanges. Un policier : "Even Finch didn't show. Twenty years after him, and not one flower." [FR : « Même Finch n'est pas venu. Vingt ans après lui, et pas une fleur. »] Le prêtre : "The inspector lost two fingers to him and never could hate him." [FR : « L'inspecteur y a laissé deux doigts et n'a jamais pu le haïr. »]
 
 ### 1.2 Le mausolée
 - **Objectif** : passer sa première nuit dans la ville, dans le seul endroit où personne ne cherchera Jack Royal.
 - **Lieu** : vieux cimetière. **Passager** : aucun.
 - **Finesse** : se laisser enfermer à la fermeture, caché derrière une tombe de société. **Force** : forcer la grille de nuit (trace : la gardienne commence froide, `R` +3).
-- **Prépare** : la plaque dit « Jack Royal, 1934–1984. Il n'a jamais tiré. » Le cercueil est scellé dans le caveau du haut ; Jack dort sur la tablette du bas, « en dessous de moi-même ». Léontine Burgundy passe avec sa lampe, le voit entrer, éteint, s'en va sans un mot. Au matin, première rencontre : elle balaie devant la porte et pose un gobelet de café sur la marche. « Les locataires paient d'avance, d'habitude. »
+- **Prépare** : la plaque dit "Jack Royal, 1934–1984. He never fired a shot." [FR : « Jack Royal, 1934–1984. Il n'a jamais tiré. »] Le cercueil est scellé dans le caveau du haut ; Jack dort sur la tablette du bas, "underneath myself" [FR : « en dessous de moi-même »]. Léontine Burgundy passe avec sa lampe, le voit entrer, éteint, s'en va sans un mot. Au matin, première rencontre : elle balaie devant la porte et pose un gobelet de café sur la marche. "Tenants usually pay up front." [FR : « Les locataires paient d'avance, d'habitude. »]
 
 ### 1.3 Le courrier du mort
 - **Objectif** : comprendre la tombe aux lettres ; rendre un premier service.
 - **Lieu** : mausolée, puis rue Dumaine. **Passager** : Léontine, que Jack raccompagne chez elle en voiture « empruntée ». Elle explique : les gens écrivent depuis le lendemain.
 - **Contenu** : lettre 01, *Les locataires du 14* (voir `contenus/lettres/`). Ses deux issues servent d'apprentissage des jauges.
-- **Prépare** : parmi les lettres, une enveloppe sans timbre, d'une écriture ronde, que Léontine met de côté : « Celle-là revient tous les dimanches. » (Felicity ; lettre 20, lisible à l'acte 2.)
+- **Prépare** : parmi les lettres, une enveloppe sans timbre, d'une écriture ronde, que Léontine met de côté : "That one comes back every Sunday." [FR : « Celle-là revient tous les dimanches. »] (Felicity ; lettre 20, lisible à l'acte 2.)
 
 ### 1.4 La cache
 - **Objectif** : reprendre le magot.
-- **Lieu** : mur des caveaux du même cimetière, case « Famille Rampart ». **Passager** : aucun.
-- **Finesse** : attendre que deux pilleurs, venus pour « le trésor de Royal » dont parlent les journaux, cherchent au mauvais endroit, et ouvrir derrière eux. **Force** : les chasser (ils sont armés d'un pistolet et d'une barre) ; `R` +5.
+- **Lieu** : mur des caveaux du même cimetière, case "Rampart Family" [FR : « Famille Rampart »]. **Passager** : aucun.
+- **Finesse** : attendre que deux pilleurs, venus pour "Royal's treasure" [FR : « le trésor de Royal »] dont parlent les journaux, cherchent au mauvais endroit, et ouvrir derrière eux. **Force** : les chasser (ils sont armés d'un pistolet et d'une barre) ; `R` +5.
 - **Résultat** : la case est vide. Dans la serrure, la seconde clé, celle de Ruby.
 - **Prépare** : Jack choisit ici son faux nom, en lisant la plaque : Rampart. Des éclats de marbre neuf traînent encore au pied du mausolée, à trente mètres.
 - **Croisée X1** (la tombe d'à côté) : les pilleurs vident les caveaux voisins ; rester caché a un prix.
@@ -72,15 +72,15 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 - **Objectif** : trouver de l'aide chez le seul complice qui n'a rien à lui reprocher.
 - **Lieu** : Garden District, maison de Gus. **Passager** : au retour, Gus conduit lui-même Jack jusqu'à la garçonnière, puis jusqu'au Quartier.
 - **Finesse** : se présenter en livreur de fleurs de deuil. **Force** : passer le mur de nuit et se heurter à la patrouille privée de l'avenue, armée (`R` +5).
-- **Déroulé** : Gus le reconnaît de dos. Il pleure, verse à boire, donne une clé, une voiture, des liasses. Puis : « Qui savait ? Moi, je n'en ai parlé à personne. Toi, tu as appelé les cinq. » Il sort une carte et cinq adresses.
-- **Prépare** : des rectangles clairs sur les murs, là où il y avait des tableaux. Un carton d'invitation de la krewe sur la cheminée. Les liasses portent encore la bande de papier du coffre Prytania. Première occurrence de la question : « Et dans le sac, tu avais tout pris ? »
+- **Déroulé** : Gus le reconnaît de dos. Il pleure, verse à boire, donne une clé, une voiture, des liasses. Puis : "Who knew? Me, I told nobody. You called all five." [FR : « Qui savait ? Moi, je n'en ai parlé à personne. Toi, tu as appelé les cinq. »] Il sort une carte et cinq adresses.
+- **Prépare** : des rectangles clairs sur les murs, là où il y avait des tableaux. Un carton d'invitation de la krewe sur la cheminée. Les liasses portent encore la bande de papier du coffre Prytania. Première occurrence de la question : "And the bag, you took everything?" [FR : « Et dans le sac, tu avais tout pris ? »]
 
 ### 1.6 Ruby
 - **Objectif** : demander des comptes à la gardienne du magot.
 - **Lieu** : The Nickel Moon. **Passager** : aucun à l'aller ; au retour, un musicien ivre qui chante la complainte de Royal (premier couplet, voir rumeur 01).
 - **Finesse** : entrer par les toits et la loge, comme autrefois. **Force** : par la porte, où deux chasseurs de primes (les frères Clouet) fouillent les clients ; bagarre dans la ruelle, ils sortent une arme (`R` +10).
-- **Déroulé** : Ruby ne s'évanouit pas. « C'est moi qui ai ouvert ta case. Ne me demande pas le reste. » Elle ne dit ni où est l'argent ni pourquoi, et le met dehors par la scène.
-- **Prépare** : à la table du fond, un notaire boit seul (Ambrose Baronne). Une affiche de prime est punaisée derrière le bar, barrée du mot « PAYÉE ? ». Quand Jack demande qui est « ce gamin qui signe de mon nom », Ruby change de disque. Une photo d'enfant est retournée sur la coiffeuse.
+- **Déroulé** : Ruby ne s'évanouit pas. "I opened your vault myself. Don't ask me the rest." [FR : « C'est moi qui ai ouvert ta case. Ne me demande pas le reste. »] Elle ne dit ni où est l'argent ni pourquoi, et le met dehors par la scène.
+- **Prépare** : à la table du fond, un notaire boit seul (Ambrose Baronne). Une affiche de prime est punaisée derrière le bar, barrée du mot "PAID?" [FR : « PAYÉE ? »]. Quand Jack demande qui est "this kid signing my name" [FR : « ce gamin qui signe de mon nom »], Ruby change de disque. Une photo d'enfant est retournée sur la coiffeuse.
 
 **Fin de l'acte** : cinq suspects, la carte s'ouvre.
 
@@ -100,18 +100,18 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Objectif** : retrouver la chapelle flottante et son prêcheur.
 - **Lieu** : bayou ; on remonte de hameau en hameau en suivant les avis de culte cloués aux pontons. **Passager** : Tibo Lafourche montre le chemin jusqu'à l'embranchement, puis rentre chez lui.
 - **Finesse** : s'asseoir au dernier banc, l'arme sous le livre de cantiques, et ne la montrer qu'à Moses, une fois la chapelle vide. **Force** (ici, la voie voyante) : monter à bord pendant le cantique, l'arme visible à la ceinture, sans menacer personne ; les fidèles s'écartent et sortent (`L` −5).
-- **Face-à-face** : Moses le voit du haut de sa chaire, pâlit, croit à un revenant venu le chercher, et finit son sermon quand même : « S'il est venu pour moi, il attendra l'amen. »
+- **Face-à-face** : Moses le voit du haut de sa chaire, pâlit, croit à un revenant venu le chercher, et finit son sermon quand même : "If he's come for me, he can wait for the amen." [FR : « S'il est venu pour moi, il attendra l'amen. »]
 - **Grief** : vieille affaire jouable, casse 29 (1969). Le joueur conduit la voiture qui s'en va.
-- **Prépare** : Moses l'appelle « Jackson ». Il dit : « Je t'ai vu à la télévision, dans ta boîte. Ils disaient que tu n'avais jamais tiré. J'ai ri si fort que j'ai fait lever les hérons. » (la légende ment).
+- **Prépare** : Moses l'appelle « Jackson ». Il dit : "I saw you on the television, in your box. They said you never fired a shot. I laughed so hard the herons took off." [FR : « Je t'ai vu à la télévision, dans ta boîte. Ils disaient que tu n'avais jamais tiré. J'ai ri si fort que j'ai fait lever les hérons. »] (la légende ment).
 
 **M2. Le dernier coffre** : `contenus/casses/C1_le_coffre_de_la_conserverie.md`.
 
 **M3. La tombe sans nom**
 - **Objectif** : comprendre ce que Moses sait de la nuit du 27 octobre.
 - **Lieu** : petit cimetière de berge derrière la chapelle. **Passager** : Moses, en barque ; conversation sur ce qu'on doit aux morts qu'on ne connaît pas.
-- **Finesse** : aider Moses à relever la croix renversée par la crue ; il parle. **Force** : deux hommes de Calliope viennent reprendre « ce qui appartenait à leur ami » ; les repousser depuis la barque (`R` +5).
+- **Finesse** : aider Moses à relever la croix renversée par la crue ; il parle. **Force** : deux hommes de Calliope viennent reprendre "what belonged to their friend" [FR : « ce qui appartenait à leur ami »] ; les repousser depuis la barque (`R` +5).
 - **Indice** : la chevalière au pavot, prise au doigt d'un noyé par balle arrivé le 28 octobre. Moses n'a pas pu la passer au doigt de qui que ce soit : il n'est pas de la krewe, il ne l'approche pas. Elle l'innocente.
-- **Prépare** : Jack reconnaît la blessure : c'est sa balle. « Jamais un coup de feu », dit Moses en lui rendant la bague.
+- **Prépare** : Jack reconnaît la blessure : c'est sa balle. "Never fired a shot" [FR : « Jamais un coup de feu »], dit Moses en lui rendant la bague.
 - **Croisée X2** (le témoin) : en version adulte, l'homme n'est pas mort ; la tombe sans nom est vide et il est dans la cale.
 
 ### Fleuve : Dell Hayes
@@ -120,9 +120,9 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Objectif** : retrouver Dell sur son bac.
 - **Lieu** : embarcadère de la route du fleuve. **Passager** : aucun ; Jack embarque sa voiture comme un client.
 - **Finesse** : payer sa traversée et monter à la passerelle une fois au milieu du fleuve, l'arme sortie seulement la porte refermée. **Force** : monter armé pendant l'amarrage ; les matelots de Gretna, armés, s'en mêlent (`R` +5).
-- **Face-à-face** : Dell croit voir le noyé remonté du fleuve et lâche la barre ; le bac part en travers. Puis il frappe, pour vérifier : « Les morts ne saignent pas du nez. »
+- **Face-à-face** : Dell croit voir le noyé remonté du fleuve et lâche la barre ; le bac part en travers. Puis il frappe, pour vérifier : "Dead men don't get nosebleeds." [FR : « Les morts ne saignent pas du nez. »]
 - **Grief** : vieille affaire jouable, casse 35 (1972). Le joueur lance lui-même le *Sweet Louise* contre la vedette de police.
-- **Prépare** : du milieu du fleuve, Dell montre l'endroit où la voiture est tombée : « Tu n'as même pas réussi à te noyer du bon côté. »
+- **Prépare** : du milieu du fleuve, Dell montre l'endroit où la voiture est tombée : "You couldn't even drown on the right side." [FR : « Tu n'as même pas réussi à te noyer du bon côté. »]
 
 **D2. La dernière traversée** : `contenus/casses/C2_la_derniere_traversee.md`.
 
@@ -137,11 +137,11 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 
 **W1. La route de corniche**
 - **Objectif** : atteindre la cabane de Doc sans sauter sur un de ses avertisseurs.
-- **Lieu** : montagne, dernière route avant la forêt. **Passager** : une autostoppeuse du hameau, factrice à la retraite, qui explique que « le sourd » tire en l'air et vise mal exprès.
+- **Lieu** : montagne, dernière route avant la forêt. **Passager** : une autostoppeuse du hameau, factrice à la retraite, qui explique que "the deaf one" [FR : « le sourd »] tire en l'air et vise mal exprès.
 - **Finesse** : monter à pied par le lit du torrent et arriver du côté de sa bonne oreille. **Force** : monter en voiture à travers les pétards d'alerte ; Doc tire dans le radiateur (`L` −2).
 - **Face-à-face** : par la fenêtre, à travers une porte fermée, chacun son arme à la main. Doc a vu l'enterrement à la télévision : il croit d'abord à un mort, puis à un piège de chasseur de primes. Il veut une preuve que c'est bien Jack : la date et l'heure exactes de l'explosion de 1975.
 - **Grief** : vieille affaire jouable, casse 40 (1975). Le joueur change lui-même le plan.
-- **Prépare** : sur le mur de Doc, une coupure de journal sur le casse Prytania, annotée : « alarme ? ».
+- **Prépare** : sur le mur de Doc, une coupure de journal sur le casse Prytania, annotée : "alarm?" [FR : « alarme ? »].
 
 **W2. À la seconde** : `contenus/casses/C3_a_la_seconde.md`.
 
@@ -160,7 +160,7 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Finesse** : prendre une chambre sous le nom d'Eli Rampart, l'arme dans la poche du manteau, posée sur le comptoir quand ils sont seuls. **Force** : entrer par les cuisines l'arme à la main ; les contrebandiers qui la rackettent, attablés au bar, dégainent (`R` +5).
 - **Face-à-face** : elle lève les yeux, voit un mort, et sa plume traverse la page du registre. Puis elle se reprend, en comédienne, lui fait remplir toute la fiche, et ne dit « Jack » qu'en lui rendant sa monnaie.
 - **Grief** : vieille affaire jouable, casse 37 (1973). Le joueur donne lui-même le nom au policier.
-- **Prépare** : Pearl corrige sa fausse signature : « Ton R penche. Royal ne penchait jamais. » Elle a, sous verre, une vitrine de passeports « de collection ».
+- **Prépare** : Pearl corrige sa fausse signature : "Your R leans. Royal never leaned." [FR : « Ton R penche. Royal ne penchait jamais. »] Elle a, sous verre, une vitrine de passeports « de collection ».
 - **Croisée X3** (la chambre 6), entre PM1 et PM3 : trois chambres de l'hôtel abritent des femmes à qui Pearl fabrique une autre vie.
 
 **PM2. La mallette** : `contenus/casses/C4_la_mallette.md`.
@@ -169,8 +169,8 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Objectif** : apprendre ce que Pearl a fabriqué avant le casse.
 - **Lieu** : laboratoire photo derrière la lingerie de l'hôtel. **Passager** : Pearl, jusqu'à la poste du bourg.
 - **Finesse** : l'aider à retrouver le négatif dans dix ans d'archives classées par faux noms. **Force** : un contrebandier a volé la boîte pour la faire chanter ; la reprendre sur la jetée, à des hommes armés (`R` +5).
-- **Indice** : un passeport commandé fin septembre, par la poste, pour un homme qui écrivait vouloir « partir vite et ne manquer de rien ». Elle n'a pas trahi Jack : la commande est arrivée trois semaines avant qu'il ne l'appelle pour des plaques, et elle venait d'un autre. Le tirage du double est flou ; elle promet un agrandissement, qui arrivera à la tombe à l'acte 4.
-- **Prépare** : sur la planche, un homme rasé de frais, sans lunettes. Jack dit : « Tête de comptable. » Il ne va pas plus loin.
+- **Indice** : un passeport commandé fin septembre, par la poste, pour un homme qui écrivait vouloir "leave fast and want for nothing" [FR : « partir vite et ne manquer de rien »]. Elle n'a pas trahi Jack : la commande est arrivée trois semaines avant qu'il ne l'appelle pour des plaques, et elle venait d'un autre. Le tirage du double est flou ; elle promet un agrandissement, qui arrivera à la tombe à l'acte 4.
+- **Prépare** : sur la planche, un homme rasé de frais, sans lunettes. Jack dit : "Looks like a bookkeeper." [FR : « Tête de comptable. »] Il ne va pas plus loin.
 
 ### Retours chez Gus (G1 à G4)
 
@@ -178,10 +178,10 @@ Une scène courte après chaque complice, à la garçonnière ou dans le bureau.
 
 | Scène | Ce qui a changé dans la maison | La question de Gus |
 |---|---|---|
-| G1 | le piano est parti | « Et chez lui, tu as vu où il range ses affaires ? » |
-| G2 | plus de cuisinière ; Gus fait le café lui-même | « Il t'a parlé de ce que tu avais pris, cette nuit-là ? » |
-| G3 | des cartons dans l'entrée, « pour une œuvre » | « Il n'a rien gardé pour toi ? Un petit objet ? » |
-| G4 | un atlas ouvert sur l'Amérique du Sud | « Il ne reste que Ruby. Fouille le club. » |
+| G1 | le piano est parti | "And at his place, you see where he keeps his things?" [FR : « Et chez lui, tu as vu où il range ses affaires ? »] |
+| G2 | plus de cuisinière ; Gus fait le café lui-même | "He say anything about what you took that night?" [FR : « Il t'a parlé de ce que tu avais pris, cette nuit-là ? »] |
+| G3 | des cartons dans l'entrée, "for charity" [FR : « pour une œuvre »] | "He didn't keep anything for you? Some little thing?" [FR : « Il n'a rien gardé pour toi ? Un petit objet ? »] |
+| G4 | un atlas ouvert sur l'Amérique du Sud | "That leaves Ruby. Search the club." [FR : « Il ne reste que Ruby. Fouille le club. »] |
 
 Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack, non.
 
@@ -198,9 +198,9 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Prépare** : le billet est plié en quatre, comme Jack plie les siens.
 
 **F2. La petite annonce**
-- **Objectif** : se faire engager. « Cherche chauffeur discret, voiture fournie. »
+- **Objectif** : se faire engager. "Wanted: quiet driver. Car provided." [FR : « Cherche chauffeur discret, voiture fournie. »]
 - **Lieu** : un garage du faubourg. **Passagers** : Felicity à côté, Junior Desire derrière, le chronomètre à la main.
-- **Finesse** : conduire propre, sans une rayure, plus lentement que Junior ne le voudrait. **Force** : conduire comme Royal ; engagé aussi, mais Felicity dit : « Vous conduisez comme lui. C'est dangereux » (`R` +5).
+- **Finesse** : conduire propre, sans une rayure, plus lentement que Junior ne le voudrait. **Force** : conduire comme Royal ; engagé aussi, mais Felicity dit : "You drive like him. That's dangerous" [FR : « Vous conduisez comme lui. C'est dangereux »] (`R` +5).
 - **Prépare** : elle tapote deux fois le toit avant de monter. Jack fait le même geste une seconde après, sans la voir. Le chronomètre de Junior est gravé « E. D. » (prépare la croisée X4).
 
 **F3. Premier trajet**
@@ -208,21 +208,21 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Lieu** : Garden District. **Passagers** : Felicity, Toot, Mags.
 - **Danger caché** : le vigile armé rentre une heure plus tôt.
 - **Finesse** : lui crever un pneu au bon moment, ou l'appeler d'une cabine en se faisant passer pour son chef. **Force** : l'attendre dans l'ombre et le désarmer ; s'il tire, Jack tire (`L` −5 s'il le tue).
-- **Trajet de retour** : « Vous voyez, monsieur Rampart : personne n'a été blessé. Royal disait qu'un coup réussi est un coup dont personne ne se souvient avoir eu peur. »
+- **Trajet de retour** : "You see, Mr. Rampart: nobody got hurt. Royal used to say a good job is one where nobody remembers being scared." [FR : « Vous voyez, monsieur Rampart : personne n'a été blessé. Royal disait qu'un coup réussi est un coup dont personne ne se souvient avoir eu peur. »]
 
 **F4. Le piège**
 - **Objectif** : conduire la bande aux bureaux de l'armement Prytania.
 - **Lieu** : quais. **Passagers** : Felicity, Mags.
 - **Danger caché** : la krewe a tendu un piège au nouveau Royal ; quatre hommes de Calliope attendent dans le noir.
 - **Finesse** : déclencher l'alarme incendie de l'entrepôt voisin avant l'arrivée de la bande ; les pompiers vident le quai. **Force** : nettoyer l'entrepôt avant elle (`L` −3 à −10 selon les morts, `R` +10).
-- **Prépare** : Mags, au retour : « Quatre mégots encore chauds et personne. C'est le troisième coup où on a de la chance. »
+- **Prépare** : Mags, au retour : "Four cigarette butts, still warm, and nobody there. That's three jobs in a row we got lucky." [FR : « Quatre mégots encore chauds et personne. C'est le troisième coup où on a de la chance. »]
 
 **F5. Le collier de la reine**
 - **Objectif** : couvrir le coup le plus fou de Felicity : prendre le collier de la reine d'un bal de la saison, pendant le tableau.
 - **Lieu** : salle de bal, toits voisins. **Passagers** : toute la bande ; au retour, Felicity seule devant, les autres muets.
 - **Danger caché** : Hoyt Marais a suivi la voiture depuis une semaine ; ce n'est pas le nouveau Royal qu'il veut, c'est le chauffeur.
 - **Finesse** : l'attirer sur un autre toit et le laisser enfermé dans un escalier de service. **Force** : duel sur les toits ; Marais est un vrai tireur (`R` +10).
-- **Prépare** : Junior, resté à la voiture, trouve le revolver sous le siège et le remet sans rien dire. Felicity, radieuse : « Vous savez ce que j'aimerais ? Qu'il ait vu ça. »
+- **Prépare** : Junior, resté à la voiture, trouve le revolver sous le siège et le remet sans rien dire. Felicity, radieuse : "You know what I'd like? For him to have seen that." [FR : « Vous savez ce que j'aimerais ? Qu'il ait vu ça. »]
 
 ---
 
@@ -239,7 +239,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Objectif** : obtenir la vérité de Ruby.
 - **Lieu** : The Nickel Moon, après la fermeture. **Passager** : aucun.
 - **Finesse** : pendant que Ruby chante pour retenir la salle, lire le contenu de la serviette du notaire Baronne, à sa table. **Force** : prendre la serviette au garde du corps armé qui la porte, dans la ruelle ; le second dégaine (`R` +5). Baronne, lui, n'est pas touché.
-- **Aveu** : la prime proposée chez elle par Baronne « pour un client de la bonne société » ; le noyé ; le légiste ; la facture du marbrier, qu'elle a gardée. « Ton argent, tu dors dedans. » Et le revolver nickelé, dans le cercueil : « Je voulais qu'il y ait une chose vraie là-dedans. »
+- **Aveu** : la prime proposée chez elle par Baronne "for a client from a good family" [FR : « pour un client de la bonne société »] ; le noyé ; le légiste ; la facture du marbrier, qu'elle a gardée. "Your money? You're sleeping in it." [FR : « Ton argent, tu dors dedans. »] Et le revolver nickelé, dans le cercueil : "I wanted one true thing in there." [FR : « Je voulais qu'il y ait une chose vraie là-dedans. »]
 - **Indice de Ruby** : la prime vient de la krewe. Elle est innocentée : elle a arrêté la chasse, elle ne l'a pas lancée.
 
 ### 3.3 Le cercueil
@@ -286,7 +286,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Objectif** : voir Gus.
 - **Lieu** : Garden District, maison presque vide. **Passager** : aucun.
 - **Déroulé** : Gus sert à boire. Il ne nie pas. Il explique le chiffre : ce qu'il doit, à qui, depuis quand. Il propose le partage. Calliope et quatre hommes sont dans le jardin.
-- **Finesse** : ne pas dégainer ; Gus retient Calliope et laisse partir Jack : « Jusqu'à mardi. Après, je ne pourrai plus rien pour toi. » **Force** : sortir en tirant (`L` −5, `R` +10) ; Gus crie de ne pas viser la tête.
+- **Finesse** : ne pas dégainer ; Gus retient Calliope et laisse partir Jack : "Till Tuesday. After that, I can't do a thing for you." [FR : « Jusqu'à mardi. Après, je ne pourrai plus rien pour toi. »] **Force** : sortir en tirant (`L` −5, `R` +10) ; Gus crie de ne pas viser la tête.
 - **Choix mineur** : montrer ou non le doublon. Le montrer est du panache (`L` +3) et lance Calliope à ses trousses jusqu'au final.
 
 ### 4.4 La bande
@@ -330,6 +330,6 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Objectif** : on joue Felicity. Blanchir le mausolée à la chaux, le fleurir de chrysanthèmes, lire le courrier.
 - **Lieu** : vieux cimetière, plein de familles. **Passagère** : au retour, Ruby.
 - **Changement sur la pierre** : si Léontine a obtenu son service, une seconde plaque porte le nom d'Amos Finch.
-- **Trois lettres, trois réponses** : les lettres sont adressées « au nouveau Royal ». Une demande un service (garder le code), une demande une vengeance (prendre les armes), une vient de Jack (raccrocher lui est permis). Le joueur répond à celle qu'il veut ; les deux autres restent sur la pierre. Les choix offerts et leur ton dépendent de la jauge.
+- **Trois lettres, trois réponses** : les lettres sont adressées "to the new Royal" [FR : « au nouveau Royal »]. Une demande un service (garder le code), une demande une vengeance (prendre les armes), une vient de Jack (raccrocher lui est permis). Le joueur répond à celle qu'il veut ; les deux autres restent sur la pierre. Les choix offerts et leur ton dépendent de la jauge.
 - **Finesse / Force** : ce sont les réponses elles-mêmes. Garder le code est la finesse, prendre les armes la force ; raccrocher n'est ni l'une ni l'autre.
 - **Dernière image** : elle tapote deux fois le marbre avant de partir.

@@ -63,31 +63,31 @@ Le joueur ne lit pas de tableau. Il lit quatre objets du jeu, qui existent déj�
 ## 5. Exemples de répliques qui changent
 
 **Léontine, le matin, sur la marche du mausolée**
-- par défaut : « Les locataires paient d'avance, d'habitude. »
-- si Jack est resté caché en X1 : elle pose le balai, pas le café. « Il y en a trois à refermer, au mur. Je vous ai laissé le mortier. »
-- après un premier mort désarmé : « Vous avez ramené quelqu'un, cette nuit. Je ne le vois pas, mais vous marchez comme un homme qui porte. »
+- par défaut : "Tenants usually pay up front." [FR : « Les locataires paient d'avance, d'habitude. »]
+- si Jack est resté caché en X1 : elle pose le balai, pas le café. "There's three to close up, on the wall. I left you the mortar." [FR : « Il y en a trois à refermer, au mur. Je vous ai laissé le mortier. »]
+- après un premier mort désarmé : "You brought somebody back last night. I can't see him, but you walk like a man carrying something." [FR : « Vous avez ramené quelqu'un, cette nuit. Je ne le vois pas, mais vous marchez comme un homme qui porte. »]
 
 **Moses, quand Jack revient au bayou**
-- aucun mort depuis le prologue : « Tu es venu les mains vides. C'est nouveau. »
-- trois morts ou plus : « J'en ai compté trois dans le journal. Je prie pour eux d'abord. Toi, tu passes après. »
+- aucun mort depuis le prologue : "You came with empty hands. That's new." [FR : « Tu es venu les mains vides. C'est nouveau. »]
+- trois morts ou plus : "I counted three in the paper. I pray for them first. You come after." [FR : « J'en ai compté trois dans le journal. Je prie pour eux d'abord. Toi, tu passes après. »]
 - Lyle tué (X2, D) : rien. Il ferme la porte de la chapelle.
 
 **Felicity, en voiture, à l'acte 2**
-- le vigile de F3 est vivant : « Vous voyez, monsieur Rampart : personne n'a été blessé. »
-- le vigile de F3 est mort, et elle l'a lu : « Le journal dit qu'un gardien est mort, à trois rues de chez nous, la même nuit. Vous n'avez rien entendu, vous ? »
+- le vigile de F3 est vivant : "You see, Mr. Rampart: nobody got hurt." [FR : « Vous voyez, monsieur Rampart : personne n'a été blessé. »]
+- le vigile de F3 est mort, et elle l'a lu : "The paper says a guard died, three streets from us, the same night. You didn't hear anything?" [FR : « Le journal dit qu'un gardien est mort, à trois rues de chez nous, la même nuit. Vous n'avez rien entendu, vous ? »]
 
 **Gus, en servant le verre**
-- Jack a tout raconté des complices : « Tu vois, on avance. » Il ne pose qu'une question.
-- Jack est resté vague deux fois de suite : « Tu ne me dis plus tout, Jack. Je ne te le reproche pas. Je le note. »
+- Jack a tout raconté des complices : "See? We're getting somewhere." [FR : « Tu vois, on avance. »] Il ne pose qu'une question.
+- Jack est resté vague deux fois de suite : "You don't tell me everything anymore, Jack. I'm not blaming you. I'm noting it." [FR : « Tu ne me dis plus tout, Jack. Je ne te le reproche pas. Je le note. »]
 
 **Ruby, pendant l'aveu (3.2)**
-- légende claire : « Je t'ai enterré en gentleman. J'ai cru mentir. »
-- légende sombre : « Six fanfares pour un homme qui n'a jamais tiré. Depuis que tu es mort, tu en es à combien ? »
-- Jack a torturé quelqu'un, et elle l'a su : « On m'a dit ce que tu as fait à ce garçon, sur les quais. Ne me dis pas que c'était pour elle. »
+- légende claire : "I buried you a gentleman. I thought I was lying." [FR : « Je t'ai enterré en gentleman. J'ai cru mentir. »]
+- légende sombre : "Six brass bands for a man who never fired a shot. Since you died, how many is it now?" [FR : « Six fanfares pour un homme qui n'a jamais tiré. Depuis que tu es mort, tu en es à combien ? »]
+- Jack a torturé quelqu'un, et elle l'a su : "They told me what you did to that boy, on the docks. Don't tell me it was for her." [FR : « On m'a dit ce que tu as fait à ce garçon, sur les quais. Ne me dis pas que c'était pour elle. »]
 
 **Doc, à la cabane**
-- plan suivi (C3) : il tourne sa bonne oreille. « Dis. »
-- plan changé : il parle fort, sans tourner la tête, et lit son carnet : « 9 janvier, 23 h 40. Quai des sucres. Deux hommes. Tu veux la suite ? »
+- plan suivi (C3) : il tourne sa bonne oreille. "Go on." [FR : « Dis. »]
+- plan changé : il parle fort, sans tourner la tête, et lit son carnet : "January 9th, 11:40 p.m. Sugar wharf. Two men. You want the rest?" [FR : « 9 janvier, 23 h 40. Quai des sucres. Deux hommes. Tu veux la suite ? »]
 
 **Un guichetier croisé sur la route** (rencontre)
 - rumeur basse : il ne reconnaît personne et raconte « son » casse de 1963, embelli.
@@ -95,7 +95,7 @@ Le joueur ne lit pas de tableau. Il lit quatre objets du jeu, qui existent déj�
 
 **Jack lui-même**
 - limite tenue : il plaisante quand il a peur, se tait quand il va tirer.
-- après la pente : il ne plaisante plus avant. Il propose la menace le premier : « On peut aussi lui demander autrement. »
+- après la pente : il ne plaisante plus avant. Il propose la menace le premier : "We could ask him another way." [FR : « On peut aussi lui demander autrement. »]
 
 ## 6. Pour que cela reste écrivable
 

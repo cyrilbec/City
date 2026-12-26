@@ -10,7 +10,7 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 ### Jack Royal, 50 ans
 
-**Canon** : gentleman braqueur de légende, quarante banques, « jamais un coup de feu ». En vrai : tireur redoutable, égoïste, a roulé chaque complice et abandonné sa fille avant sa naissance. Pilote et meneur. Faux nom : Eli Rampart, chauffeur. Visage connu, vit déguisé. Ne s'en prend jamais à quelqu'un sans défense.
+**Canon** : gentleman braqueur de légende, quarante banques, "never fired a shot" [FR : « jamais un coup de feu »]. En vrai : tireur redoutable, égoïste, a roulé chaque complice et abandonné sa fille avant sa naissance. Pilote et meneur. Faux nom : Eli Rampart, chauffeur. Visage connu, vit déguisé. Ne s'en prend jamais à quelqu'un sans défense.
 
 **Passé**
 - Né en 1934 dans une rue pauvre derrière le Quartier français, fils d'une repasseuse et d'un mécanicien de tramway parti tôt. Apprend à conduire à douze ans sur les camions de glace, à mentir en servant la messe.
@@ -20,24 +20,24 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 - Depuis 1975 : seul, un coup tous les deux ou trois ans, des chambres d'hôtel, une barbe qui va et vient. Sans Moses, il a dû apprendre les coffres, mal d'abord (casse 30) : dix ans pour faire en une heure ce que l'autre faisait en dix minutes. Il n'a jamais écrit à Ruby ; il lui a laissé son magot à garder, ce qu'il prend pour une preuve de confiance.
 
 **Façon de parler**
-- Phrases courtes, toujours une de trop. Compliment d'abord, demande ensuite. Parle des voitures comme de personnes et des personnes comme de voitures (« elle tire à gauche, celle-là »).
+- Phrases courtes, toujours une de trop. Compliment d'abord, demande ensuite. Parle des voitures comme de personnes et des personnes comme de voitures ("she pulls to the left, that one" [FR : « elle tire à gauche, celle-là »]).
 - Plaisante quand il a peur ; se tait quand il va tirer. Le joueur doit apprendre à craindre ses silences.
-- Parle de lui à la troisième personne dès qu'on cite la légende : « Royal aurait fait ça ? Il était bien, ce type. »
-- Exemples : « J'ai lu mon éloge. On m'a beaucoup amélioré. » / « Je ne t'ai pas laissé tomber, Moses. Je suis parti devant. » / « Trois semaines mort et personne n'a arrosé mes plantes. »
+- Parle de lui à la troisième personne dès qu'on cite la légende : "Royal did that? He was all right, that guy." [FR : « Royal aurait fait ça ? Il était bien, ce type. »]
+- Exemples : "I read my eulogy. They improved me a lot." [FR : « J'ai lu mon éloge. On m'a beaucoup amélioré. »] / "I didn't leave you behind, Moses. I went on ahead." [FR : « Je ne t'ai pas laissé tomber, Moses. Je suis parti devant. »] / "Three weeks dead and nobody watered my plants." [FR : « Trois semaines mort et personne n'a arrosé mes plantes. »]
 
 **Ce qu'il porte** : le doublon, qu'il fait rouler sur ses phalanges quand il réfléchit (visible à l'écran et dans l'inventaire du prologue à la fin). Une barbe grise de trois semaines, quinze livres de moins, des lunettes de vue qu'il refusait de porter, une montre neuve au poignet droit, comme l'ancienne (restée chez les Lafourche). Plus de revolver nickelé : il l'avait laissé à Ruby. Il ne sort jamais le doublon devant Gus : chez lui, il a toujours un verre dans la main.
 
 **Évolution**
 - **Prologue** : sûr de lui, brillant, seul. Il empoche le doublon pour rire.
 - **Acte 1** : vexé plus que triste. Veut son argent et un coupable. Accepte l'aide de Gus sans se demander pourquoi elle vient si vite.
-- **Acte 2** : arrive chez chacun « l'arme à la main » et repart avec une faute de plus sur le dos. Il commence par se défendre (« c'était le plan »), finit par ne plus répondre. Jaloux du nouveau Royal, puis fier sans savoir pourquoi.
+- **Acte 2** : arrive chez chacun « l'arme à la main » et repart avec une faute de plus sur le dos. Il commence par se défendre ("that was the plan" [FR : « c'était le plan »]), finit par ne plus répondre. Jaloux du nouveau Royal, puis fier sans savoir pourquoi.
 - **Acte 3** : apprend qu'il est père d'une admiratrice, que son argent est devenu son tombeau et que le seul homme qui le connaissait dort à sa place. Pour la première fois, il rend un service sans public : il dit le nom de Finch sur sa tombe et sauve son dossier.
 - **Acte 4** : sait tout. Choisit ce que devient le nom.
 - **Épilogue** : absent (parti ou en prison), présent par les lettres.
 
 ### Felicity Valentine, 22 ans
 
-**Canon** : fille de Jack et de Ruby, née en 1962, n'a jamais rencontré son père, sait qui il est, croit à la légende. Braque en son nom, sans arme, avec trois jeunes. Vise les familles de la krewe, qu'elle croit coupables. « Le nouveau Royal ». Engage Eli Rampart comme chauffeur sans le reconnaître.
+**Canon** : fille de Jack et de Ruby, née en 1962, n'a jamais rencontré son père, sait qui il est, croit à la légende. Braque en son nom, sans arme, avec trois jeunes. Vise les familles de la krewe, qu'elle croit coupables. "The new Royal" [FR : « Le nouveau Royal »]. Engage Eli Rampart comme chauffeur sans le reconnaître.
 
 **Passé**
 - Née au printemps 1962, élevée dans les loges des clubs où chantait Ruby, puis au-dessus du Nickel Moon. Ruby lui a dit la vérité à dix ans, un soir de journal télévisé, et n'en a plus jamais parlé.
@@ -48,9 +48,9 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 **Pourquoi elle ne le reconnaît pas** : elle ne connaît de lui que des photos de 1960 à 1975, rasé, en costume, trente livres plus lourd, et un avis de recherche vieux de neuf ans. Eli Rampart a une barbe grise, des lunettes, une casquette, le dos d'un homme qui a pris deux balles. Et surtout elle revient de son enterrement : on ne cherche pas un mort sur le siège avant.
 
 **Façon de parler**
-- Vite, avec des listes : « Un, on ne court pas. Deux, on dit merci. Trois, on laisse le pourboire. »
-- Cite son père comme un manuel : « Royal disait qu'une porte fermée est une question polie. » Il n'a jamais dit ça.
-- Vouvoie Eli, l'appelle « monsieur Rampart », puis « Eli », puis plus rien.
+- Vite, avec des listes : "One, we don't run. Two, we say thank you. Three, we leave the tip." [FR : « Un, on ne court pas. Deux, on dit merci. Trois, on laisse le pourboire. »]
+- Cite son père comme un manuel : "Royal used to say a locked door is a polite question." [FR : « Royal disait qu'une porte fermée est une question polie. »] Il n'a jamais dit ça.
+- Vouvoie Eli, l'appelle "Mr. Rampart" [FR : « monsieur Rampart »], puis « Eli », puis plus rien.
 
 **Relation à Jack** : elle aime un père de papier journal et vouvoie l'homme assis à côté d'elle. Elle lui apprend son propre métier, en mieux. Après l'acte 3, elle doit décider lequel des deux était son père.
 
@@ -59,7 +59,7 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 **Évolution**
 - **Acte 1** : invisible. Un pourboire sur un coffre, un titre de journal.
 - **Acte 2** : patronne enthousiaste, donneuse de leçons, de plus en plus imprudente parce que tout réussit. Elle ne voit pas que quelqu'un nettoie derrière elle.
-- **Acte 3** : découvre que son chauffeur est son père, qu'il a tiré sur des hommes pour elle et que « jamais un coup de feu » n'a jamais été vrai. Rupture : elle ne pleure pas, elle récite le code et s'en va.
+- **Acte 3** : découvre que son chauffeur est son père, qu'il a tiré sur des hommes pour elle et que "never fired a shot" [FR : « jamais un coup de feu »] n'a jamais été vrai. Rupture : elle ne pleure pas, elle récite le code et s'en va.
 - **Acte 4** : revient d'elle-même au dernier casse, ou non, selon la jauge de légende et la façon dont Jack l'a secourue en 3.5 (règle dans `MISSIONS.md`, 4.4).
 - **Épilogue** : jouable. Garde le code, prend les armes ou raccroche.
 
@@ -69,9 +69,9 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Passé**
 - Née en 1938. Chante dans les clubs à seize ans. Entre dans la bande en 1959 : elle s'évanouit dans les halls de banque, fait la veuve, la cliente furieuse, la religieuse.
-- 1961 : Jack part « acheter des cigarettes » le jour où elle lui annonce l'enfant. Il ne reparaît devant elle qu'en 1963, avec un landau volé, pour une enfant qui marche déjà. Elle le garde dans la bande et hors de sa chambre.
+- 1961 : Jack part "to buy cigarettes" [FR : « acheter des cigarettes »] le jour où elle lui annonce l'enfant. Il ne reparaît devant elle qu'en 1963, avec un landau volé, pour une enfant qui marche déjà. Elle le garde dans la bande et hors de sa chambre.
 - Reprend les coups en 1963, pour payer l'école de Felicity. Achète le Nickel Moon en 1976 avec sa part.
-- Garde le magot de Jack parce qu'il n'a confiance en personne d'autre : un caveau de mur du vieux cimetière, gravé « Famille Rampart », dont elle a la seconde clé.
+- Garde le magot de Jack parce qu'il n'a confiance en personne d'autre : un caveau de mur du vieux cimetière, gravé "Rampart Family" [FR : « Famille Rampart »], dont elle a la seconde clé.
 
 **Ce qu'elle a fait en novembre** : la prime vide son club des habitués et le remplit de chasseurs. Quand on repêche un noyé de la bonne taille, elle le reconnaît devant le légiste, paie celui-ci, puis dépense tout le reste en funérailles, exprès : six fanfares, un mausolée de marbre, des chevaux. Un enterrement trop cher pour être faux. Elle a fait d'un mensonge une chose que toute la ville a vue.
 
@@ -80,8 +80,8 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 **Pourquoi elle se tait à l'acte 1** : un Jack qui sait est un Jack qui se montre, et la prime repart. Elle ne veut pas de lui près de Felicity. Et elle lui doit vingt-trois ans de silence : il attendra bien trois mois.
 
 **Façon de parler**
-- Lente, de scène, jamais un mot plus haut que l'autre. Répond aux questions par des questions. Appelle tout le monde « mon cœur », sauf Jack, qu'elle appelle « Royal ».
-- Exemples : « Ton argent ? Il a été dépensé pour toi. Tu ne t'es jamais plaint quand c'était dans ce sens-là. » (acte 3) / « Tu as eu la plus belle sortie de la ville. Ne la gâche pas en revenant saluer. »
+- Lente, de scène, jamais un mot plus haut que l'autre. Répond aux questions par des questions. Appelle tout le monde "baby" [FR : « mon cœur »], sauf Jack, qu'elle appelle « Royal ».
+- Exemples : "Your money? It got spent on you. You never complained when it went that way." [FR : « Ton argent ? Il a été dépensé pour toi. Tu ne t'es jamais plaint quand c'était dans ce sens-là. »] (acte 3) / "You had the best exit this town ever saw. Don't spoil it coming back for a bow." [FR : « Tu as eu la plus belle sortie de la ville. Ne la gâche pas en revenant saluer. »]
 
 **Évolution**
 - **Acte 1** : le reçoit sans surprise apparente. Reconnaît avoir ouvert la cache, ne dit ni où est l'argent ni pourquoi. Jack la croit coupable de tout.
@@ -102,18 +102,18 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Façon de parler**
 - Doux, précis, paternel. Donne toujours le chiffre exact. Sert à boire avant de poser une question.
-- Ne demande jamais comment va un complice : il demande ce qu'il a, où il habite, ce qu'il garde. Et, à chaque retour : « Et de cette nuit-là, il t'a parlé de ce que tu avais pris ? »
-- Exemples : « Je ne t'ai jamais menti sur un chiffre, Jack. » (vrai) / « Je t'ai pleuré. Je veux que tu le saches, quoi qu'il arrive. » (vrai aussi)
+- Ne demande jamais comment va un complice : il demande ce qu'il a, où il habite, ce qu'il garde. Et, à chaque retour : "And that night, did he say anything about what you took?" [FR : « Et de cette nuit-là, il t'a parlé de ce que tu avais pris ? »]
+- Exemples : "I never lied to you about a number, Jack." [FR : « Je ne t'ai jamais menti sur un chiffre, Jack. »] (vrai) / "I cried for you. I want you to know that, whatever happens." [FR : « Je t'ai pleuré. Je veux que tu le saches, quoi qu'il arrive. »] (vrai aussi)
 
 **Relation à Jack** : son plus vieil ami, et le seul que Jack n'ait jamais roulé. Gus l'aime comme la meilleure chose qu'il ait dessinée. Il l'a fait tuer en pleurant, et il l'héberge sans cesser de compter.
 
 **Ce qu'il offre** : la garçonnière au fond de son jardin, une voiture, des liasses. L'argent vient du sac du prologue : Jack est financé avec son propre butin.
 
 **Évolution**
-- **Acte 1** : le sauveur. Reconnaît Jack au premier regard, l'embrasse, pleure. Lui souffle : « Moi, je n'en ai parlé à personne. Toi, tu as appelé les cinq. »
+- **Acte 1** : le sauveur. Reconnaît Jack au premier regard, l'embrasse, pleure. Lui souffle : "Me, I told nobody. You called all five." [FR : « Moi, je n'en ai parlé à personne. Toi, tu as appelé les cinq. »]
 - **Acte 2** : le port d'attache. Chaque retour au Garden District est chaleureux et un peu trop curieux. Il maigrit, vend des tableaux, renvoie du personnel : sa ruine se voit dans le décor.
 - **Acte 3** : perd patience. Lance Calliope sur le dossier de Finch. Le passeport est prêt dans son bureau.
-- **Acte 4** : ne nie pas. « Tu as quarante trahisons, j'en ai une. » Il propose encore le partage. Au bal, il porte le masque de la krewe ; c'est le seul visage que Jack ait jamais cru connaître.
+- **Acte 4** : ne nie pas. "You've got forty betrayals. I've got one." [FR : « Tu as quarante trahisons, j'en ai une. »] Il propose encore le partage. Au bal, il porte le masque de la krewe ; c'est le seul visage que Jack ait jamais cru connaître.
 - **Fins** : jugé par la krewe (disparaît, ruiné et rayé, sans procès) ou par un tribunal.
 
 ### Moses Tibbs, 60 ans (bayou)
@@ -122,13 +122,13 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Passé** : né en 1924, fils d'un serrurier du port. Ouvre les coffres à l'oreille. En prison de 1969 à 1975, il lit la Bible parce que c'est le seul livre du quartier d'isolement, puis parce qu'il y trouve des gens pires que lui pardonnés. À sa sortie, il remonte une barge de pêcheur en chapelle et va de hameau en hameau.
 
-**Façon de parler** : grave, lent, en images de pêche et d'Écriture, sans jamais prêcher Jack : « Je t'ai pardonné en 1971. Ça ne veut pas dire que je veux te voir. » Appelle Jack « Jackson », ce qui n'est pas son nom.
+**Façon de parler** : grave, lent, en images de pêche et d'Écriture, sans jamais prêcher Jack : "I forgave you in 1971. Doesn't mean I want to see you." [FR : « Je t'ai pardonné en 1971. Ça ne veut pas dire que je veux te voir. »] Appelle Jack « Jackson », ce qui n'est pas son nom.
 
 **L'indice, concrètement** : un des tueurs, touché par Jack pendant le guet-apens, a dérivé jusqu'au bayou. Des pêcheurs l'ont amené à la chapelle ; Moses l'a enterré sans nom et a gardé sa chevalière dans le tronc : un pavot au-dessus de trois vagues. *Version adulte* : l'homme, Lyle, vit encore, caché dans la cale ; la tombe est vide (`DILEMMES.md`, X2).
 
 **Relation à Jack** : il lui a appris la patience et en a reçu six ans de cellule. Il a pardonné sans absoudre : il attend un acte, pas des mots.
 
-**Évolution** : acte 1, un nom sur la liste de Gus (« six ans de prison, ça fait un mobile »). Acte 2, croit voir un revenant et finit son sermon avant de lui parler. Dit le grief sans colère, ce qui est pire. Accepte un dernier coffre pour ses paroissiens, à une condition : cette fois, Jack reste dans la pièce. Acte 3 : s'il est regagné, il vient dire avec Léontine la prière sur l'inconnu du cercueil. Acte 4 : vient si Jack est resté. Épilogue : bénit le mausolée, ou refuse d'y mettre les pieds.
+**Évolution** : acte 1, un nom sur la liste de Gus ("six years in prison, that's a motive" [FR : « six ans de prison, ça fait un mobile »]). Acte 2, croit voir un revenant et finit son sermon avant de lui parler. Dit le grief sans colère, ce qui est pire. Accepte un dernier coffre pour ses paroissiens, à une condition : cette fois, Jack reste dans la pièce. Acte 3 : s'il est regagné, il vient dire avec Léontine la prière sur l'inconnu du cercueil. Acte 4 : vient si Jack est resté. Épilogue : bénit le mausolée, ou refuse d'y mettre les pieds.
 
 ### Dell Hayes, 55 ans (fleuve)
 
@@ -136,13 +136,13 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Passé** : né en 1929 sur un remorqueur. Premier complice de Jack, en 1958. Son bateau, le *Sweet Louise* (prénom de sa mère), était toute sa fortune et sa maison. Depuis 1972, il conduit le bateau d'un autre, Hollis Gretna, qui lui retient sa paie pour des dettes inventées.
 
-**Façon de parler** : peu. Regarde l'eau, pas les gens. Donne les distances en temps de courant (« c'est à vingt minutes de dérive »). Humour à froid : « Tu es mort noyé. Ça m'a fait plaisir deux jours. »
+**Façon de parler** : peu. Regarde l'eau, pas les gens. Donne les distances en temps de courant ("that's a twenty-minute drift" [FR : « c'est à vingt minutes de dérive »]). Humour à froid : "You drowned. That made me happy for two days." [FR : « Tu es mort noyé. Ça m'a fait plaisir deux jours. »]
 
 **L'indice, concrètement** : la nuit du 29 octobre, depuis sa passerelle, il a vu une barge-grue remonter une voiture, sans police. Il a noté le nom sur la coque et l'a retrouvé au registre du port : une société sans bureau, créée en septembre.
 
 **Relation à Jack** : son premier complice, et celui qui l'a sorti de l'eau en 1968 (casse 27). Il ne lui reproche pas d'être un voleur : il lui reproche d'avoir pris la barre.
 
-**Évolution** : acte 1, un nom sur la liste (« il travaille sur le fleuve où tu es tombé »). Acte 2, croit voir le noyé remonté du fleuve, lâche la barre, puis lui met son poing dans la figure pour vérifier (« les morts ne saignent pas du nez »). Dernier coup : reprendre au patron de quoi acheter un bateau. Acte 3 : s'il est regagné, c'est son canot qui attend sous la cabane de Finch. Acte 4 : vient si Jack a sacrifié sa propre voiture plutôt que le bac. Épilogue : son nouveau bateau porte un nom que la jauge décide.
+**Évolution** : acte 1, un nom sur la liste ("he works the river you went into" [FR : « il travaille sur le fleuve où tu es tombé »]). Acte 2, croit voir le noyé remonté du fleuve, lâche la barre, puis lui met son poing dans la figure pour vérifier ("dead men don't get nosebleeds" [FR : « les morts ne saignent pas du nez »]). Dernier coup : reprendre au patron de quoi acheter un bateau. Acte 3 : s'il est regagné, c'est son canot qui attend sous la cabane de Finch. Acte 4 : vient si Jack a sacrifié sa propre voiture plutôt que le bac. Épilogue : son nouveau bateau porte un nom que la jauge décide.
 
 ### Doc Winslow, 62 ans (montagne)
 
@@ -156,7 +156,7 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Relation à Jack** : Jack lui a sauvé la vie en 1965 (casse 18) et pris une oreille en 1975. Doc tient les deux comptes dans le même carnet et n'arrive pas à faire le total.
 
-**Évolution** : acte 1, un nom sur la liste (« il sait faire sauter une voiture »). Acte 2, croit d'abord à un mort, puis à un piège de chasseur de primes ; tire en l'air et parlemente par la fenêtre. Dernier coup : son plan, à la seconde, sans une initiative. Acte 3 : s'il est regagné, il écoute la radio de la police et prévient d'une cabine que des hommes montent vers la cabane de Finch. Acte 4 : vient si le joueur a suivi le plan. Épilogue : redescend de lui-même, sans qu'on aille le chercher, ou envoie une lettre de trois mots.
+**Évolution** : acte 1, un nom sur la liste ("he knows how to blow up a car" [FR : « il sait faire sauter une voiture »]). Acte 2, croit d'abord à un mort, puis à un piège de chasseur de primes ; tire en l'air et parlemente par la fenêtre. Dernier coup : son plan, à la seconde, sans une initiative. Acte 3 : s'il est regagné, il écoute la radio de la police et prévient d'une cabine que des hommes montent vers la cabane de Finch. Acte 4 : vient si le joueur a suivi le plan. Épilogue : redescend de lui-même, sans qu'on aille le chercher, ou envoie une lettre de trois mots.
 
 ### Pearl Monroe, 52 ans (plage)
 
@@ -164,21 +164,21 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Passé** : née en 1932. Graveuse dans une imprimerie de valeurs, renvoyée pour avoir trop bien fait. Entre dans la bande en 1961. Sa meilleure œuvre était une personne entière : « Mrs. Adele Fontaine », veuve respectable, quinze ans de papiers, un compte en banque, une place à l'église. En 1973, Jack donne ce nom à la police pour sortir d'une garde à vue. Pearl perd sa maison, ses amis et la ville en une nuit.
 
-**Façon de parler** : drôle, mondaine, chaque phrase a un double fond. Change d'accent selon le client. Ne dit jamais « faux » : elle dit « meilleur ».
+**Façon de parler** : drôle, mondaine, chaque phrase a un double fond. Change d'accent selon le client. Ne dit jamais "fake" [FR : « faux »] : elle dit "better" [FR : « meilleur »].
 
 **L'indice, concrètement** : fin septembre, une commande par la poste, payée d'avance, sans nom : un passeport, une photo d'homme rasé de frais, sans lunettes, cheveux teints. Elle ne l'a pas reconnu : elle n'a pas vu Gus depuis onze ans, et il a toujours porté la moustache. Elle garde un double de chaque photo. Jack ne le regarde qu'à l'acte 4.
 
 **Relation à Jack** : elle l'a inventé plusieurs fois (ses papiers, ses rôles, sa « plume ») et il a détruit d'une phrase sa plus belle invention. Elle l'aime bien ; elle ne lui confierait plus un nom.
 
-**Évolution** : acte 1, un nom sur la liste (« elle sait toujours où tu es : c'est elle qui fait tes papiers »). Acte 2, voit un mort, et sa plume traverse le registre ; puis elle se reprend, lui fait remplir la fiche comme à un client, et ne dit « Jack » qu'en lui rendant sa monnaie. Dernier coup : un échange de mallettes où, cette fois, c'est la couverture de Jack qui peut brûler à la place de la sienne. Acte 3 : elle cherche le négatif et poste l'agrandissement promis. Acte 4 : vient s'il a protégé son nom. Épilogue : elle fabrique à Felicity des papiers, ou un diplôme.
+**Évolution** : acte 1, un nom sur la liste ("she always knows where you are: she makes your papers" [FR : « elle sait toujours où tu es : c'est elle qui fait tes papiers »]). Acte 2, voit un mort, et sa plume traverse le registre ; puis elle se reprend, lui fait remplir la fiche comme à un client, et ne dit « Jack » qu'en lui rendant sa monnaie. Dernier coup : un échange de mallettes où, cette fois, c'est la couverture de Jack qui peut brûler à la place de la sienne. Acte 3 : elle cherche le négatif et poste l'agrandissement promis. Acte 4 : vient s'il a protégé son nom. Épilogue : elle fabrique à Felicity des papiers, ou un diplôme.
 
 ### Amos Finch, mort à 55 ans
 
 **Canon** : détective, vingt ans à traquer Jack (depuis 1964). En 1966, une balle de Jack lui coûte deux doigts de la main gauche. Tué la nuit du guet-apens par les hommes de Gus, jeté au fleuve, enterré sous le nom de Jack. Son dossier raconte les quarante casses tels quels et nomme le commanditaire du dernier ; il est caché dans sa cabane de pêche.
 
-**Passé** : né en 1929. Inspecteur à la brigade des vols de la police de la ville. Mis à la retraite d'office en 1982 : trop d'heures sur un seul homme, et un rapport de 1966 que personne n'a voulu lire, où il écrivait que Royal tirait. Les journaux ont préféré « un complice nerveux ». Il continue seul, avec une licence de détective privé et une cabane sur le fleuve.
+**Passé** : né en 1929. Inspecteur à la brigade des vols de la police de la ville. Mis à la retraite d'office en 1982 : trop d'heures sur un seul homme, et un rapport de 1966 que personne n'a voulu lire, où il écrivait que Royal tirait. Les journaux ont préféré "a nervous partner" [FR : « un complice nerveux »]. Il continue seul, avec une licence de détective privé et une cabane sur le fleuve.
 
-**Ce qu'il pensait de Jack** : ni un monstre ni un gentleman. Dans ses notes : « Il ne vole pas pour l'argent. Il vole pour qu'on le regarde partir. » Il ne voulait pas l'abattre : il voulait qu'il s'asseye et qu'il lise.
+**Ce qu'il pensait de Jack** : ni un monstre ni un gentleman. Dans ses notes : "He doesn't steal for the money. He steals so people watch him leave." [FR : « Il ne vole pas pour l'argent. Il vole pour qu'on le regarde partir. »] Il ne voulait pas l'abattre : il voulait qu'il s'asseye et qu'il lise.
 
 **Relation à Jack** : son seul lecteur. Vingt ans à le suivre sans le haïr. Jack l'a mutilé (casse 21), humilié (casse 33), et ne s'est jamais demandé ce qu'il devenait.
 
@@ -199,10 +199,10 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 **Canon** : première dans le secret. Voit Jack entrer dans sa tombe le premier soir et ne dit rien. Lui remet les lettres.
 
 - **Histoire** : veuve du fossoyeur, elle a gardé les clés à sa mort, en 1970, et personne n'a osé les lui reprendre. Elle blanchit les tombes des familles qui ne viennent plus, tient un cahier de qui repose où, et connaît mieux les morts que les vivants. Sa mère faisait le ménage chez des gens du Garden District : elle sait ce que valent les grands noms gravés.
-- **Pourquoi elle se tait** : elle a vu assez d'enterrements pour reconnaître un homme qui n'est pas dans sa boîte. Elle ne dit rien parce que personne ne lui a rien demandé, et parce que les lettres ont commencé d'arriver : « Les gens écrivent à quelqu'un. Autant que quelqu'un lise. »
-- **Façon de parler** : sèche, pratique, sans cérémonie. Tutoie les morts, vouvoie Jack. « Vous êtes mon premier locataire qui se plaint du bruit. »
+- **Pourquoi elle se tait** : elle a vu assez d'enterrements pour reconnaître un homme qui n'est pas dans sa boîte. Elle ne dit rien parce que personne ne lui a rien demandé, et parce que les lettres ont commencé d'arriver : "People are writing to somebody. Somebody might as well read it." [FR : « Les gens écrivent à quelqu'un. Autant que quelqu'un lise. »]
+- **Façon de parler** : sèche, pratique, sans cérémonie. Tutoie les morts, vouvoie Jack. "You're my first tenant to complain about the noise." [FR : « Vous êtes mon premier locataire qui se plaint du bruit. »]
 - **Relation à Jack** : logeuse, puis témoin. Elle ne l'admire pas et ne le juge pas : elle regarde s'il range. C'est la première personne à lui parler sans rien savoir de la légende, ni vouloir en savoir.
-- **Rôle** : boîte aux lettres, conscience, horloge. Elle trie le courrier (« celle-là, c'est une vengeance : lisez-la assis »), signale qui rôde, allume ou non les bougies. Elle ne croit pas aux saints, mais elle voit ce que la tombe fait aux gens.
+- **Rôle** : boîte aux lettres, conscience, horloge. Elle trie le courrier ("that one's a revenge letter: read it sitting down" [FR : « celle-là, c'est une vengeance : lisez-la assis »]), signale qui rôde, allume ou non les bougies. Elle ne croit pas aux saints, mais elle voit ce que la tombe fait aux gens.
 - **Évolution** : acte 1, locataire toléré. Acte 2, elle commence à poser des chaises : la tombe reçoit. Acte 3, c'est elle qui tient la lampe quand il ouvre le cercueil, et qui dit la prière pour l'inconnu. Acte 4, elle demande son seul service : que le mort du dedans ait son vrai nom sur la pierre. Épilogue : elle remet les lettres à Felicity.
 
 ### La bande de Felicity
@@ -213,7 +213,7 @@ Trois jeunes du même quartier, aucun armé. Ils croient tous à la légende, ch
 - **Marguerite « Mags » Erato, 20 ans, les serrures.** Apprentie chez un serrurier-quincaillier, première de sa famille à finir le lycée. Méthodique, ne rit pas, chronomètre tout. Elle est là pour le métier, pas pour la gloire, et c'est la première à remarquer que les coups se passent trop bien.
 - **Junior Desire, 19 ans, l'ancien chauffeur.** Mécanicien. S'est cassé le poignet au premier coup en ratant un virage : d'où l'annonce pour un chauffeur. Jaloux d'Eli, admiratif de sa conduite, il fouille sa voiture. C'est par lui que Felicity apprendra ce qui se passe dans son dos.
 
-Façons de parler : Toot ne finit pas une phrase sans la chanter ; Mags parle en chiffres (« quarante secondes de trop ») ; Junior parle aux moteurs et marmonne aux gens. Relation à Jack : pour eux, Eli est un vieux qui conduit bien ; pour Jack, ce sont les premiers complices à qui il ne peut rien voler.
+Façons de parler : Toot ne finit pas une phrase sans la chanter ; Mags parle en chiffres ("forty seconds too long" [FR : « quarante secondes de trop »]) ; Junior parle aux moteurs et marmonne aux gens. Relation à Jack : pour eux, Eli est un vieux qui conduit bien ; pour Jack, ce sont les premiers complices à qui il ne peut rien voler.
 
 Arc commun : acte 2, une bande d'amis qui gagne. Acte 3, ils se divisent sur Eli : Toot veut le garder, Mags veut des explications, Junior veut qu'il parte. Acte 4, ceux qui viennent au dernier casse dépendent de la jauge. Épilogue : ils sont la bande de Felicity, ou son souvenir.
 
@@ -223,7 +223,7 @@ Arc commun : acte 2, une bande d'amis qui gagne. Acte 3, ils se divisent sur Eli
 
 - **Histoire** : ancien sergent de police, renvoyé en 1978 pour des coups portés à un homme menotté. La krewe l'a engagé comme chef des gardiens de son hangar. Ses hommes portent la chevalière au pavot : c'est leur laissez-passer au *den*, pas un honneur. Gus le paie en plus, à l'insu du capitaine.
 - **Ce qu'il a fait** : il a monté le guet-apens, perdu un homme, tué Finch de sa main et ramené un écrin vide. Depuis, Gus le tient pour un incapable et lui le tient pour un homme fini.
-- **Façon de parler** : poli comme un rapport. Dit « monsieur » à tout le monde, y compris à ceux qu'il frappe.
+- **Façon de parler** : poli comme un rapport. Dit "sir" [FR : « monsieur »] à tout le monde, y compris à ceux qu'il frappe.
 - **Rôle** : l'adversaire armé récurrent. Il ne partage pas la patience de Gus : quand la rumeur monte, c'est lui qui vient, pour suivre Jack jusqu'au doublon et le garder pour lui. Acte 1 : invisible ; ses hommes comptent les têtes à l'enterrement. Acte 2 : on croise ses hommes sans le voir (M3, D3, F4). Acte 3 : course au dossier de Finch. Acte 4 : il tient le hangar. Il peut mourir ou être livré.
 - **Relation à Jack** : c'est l'homme qui l'a tué, et qui le sait vivant. Il n'a rien contre lui : Jack est la preuve de sa seule faute professionnelle.
 - **Limite respectée** : armé, entraîné, jamais sans défense.
@@ -254,7 +254,7 @@ Arc commun : acte 2, une bande d'amis qui gagne. Acte 3, ils se divisent sur Eli
 
 Les frères Clouet traînent autour du Nickel Moon dès l'acte 1 ; sur les routes, tous apparaissent quand la rumeur monte. Tous sont armés et dangereux ; aucun n'est un monstre.
 
-- **Opal Gravier, 49 ans.** Garante de cautions, bureau en face du tribunal. Travaille seule, avec un carnet et une patience de pêcheuse. Elle n'a jamais cru au noyé : « Un homme pareil ne meurt pas un soir de semaine. » Elle peut être semée, trompée, ou payée d'une meilleure histoire. C'est elle qui tend le piège de la lettre 11.
+- **Opal Gravier, 49 ans.** Garante de cautions, bureau en face du tribunal. Travaille seule, avec un carnet et une patience de pêcheuse. Elle n'a jamais cru au noyé : "A man like that doesn't die on a weeknight." [FR : « Un homme pareil ne meurt pas un soir de semaine. »] Elle peut être semée, trompée, ou payée d'une meilleure histoire. C'est elle qui tend le piège de la lettre 11.
 - **Roy et Dale Clouet, 38 et 35 ans.** Deux frères, un pick-up, des fusils. Bruyants, obstinés, mauvais conducteurs ; ils parlent en même temps et se contredisent. Ils servent aux poursuites sur la route du fleuve.
 - **Hoyt Marais, 57 ans.** Ancien policier du Texas, venu pour la prime et resté pour le principe. Parle peu, lentement, et finit ses phrases par une question. Il a connu Finch. Si Jack lui prouve qui est dans la tombe, il change de camp.
 
@@ -263,7 +263,7 @@ Les frères Clouet traînent autour du Nickel Moon dès l'acte 1 ; sur les route
 - **Ambrose Baronne, 61 ans**, notaire de la krewe : l'intermédiaire qui a proposé la prime au Nickel Moon. Il boit toujours la même chose, à la même table.
 - **Dr Lowell Thalia**, légiste : acheté par Ruby. Il a noté la main gauche mutilée, puis déchiré la page.
 - **Wendell Urquhart, 33 ans**, inspecteur, ancien équipier de Finch : le seul policier à le chercher. Honnête, mal vu. Auteur de la lettre 19.
-- **Nell Marengo, 29 ans**, journaliste au *Crescent Courier* : c'est elle qui a trouvé « le nouveau Royal ». Dans la fin « vivre en homme », elle reçoit le dossier.
+- **Nell Marengo, 29 ans**, journaliste au *Crescent Courier* : c'est elle qui a trouvé "the new Royal" [FR : « le nouveau Royal »]. Dans la fin « vivre en homme », elle reçoit le dossier.
 - **Hollis Gretna**, patron du bac de Dell : contrebandier respectable, cible du dernier coup du fleuve.
 
 ### Ajoutés pour le ton adulte (`TON_ADULTE.md`, `DILEMMES.md`)

@@ -70,7 +70,7 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 3. Écrire en vieilles affaires complètes (version racontée, par qui, où ; version jouable) les quatre griefs et le casse 21.
 4. Dialogues : une seule scène est écrite (`scenes/3.3_le_cercueil.md`, à valider) ; ailleurs, les répliques des fiches sont des échantillons de voix.
 5. Reprendre les contenus au ton adulte : liste en fin de `TON_ADULTE.md`.
-7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : c'est fait pour la scène 3.3 et pour tout `contenus/` ; il reste les répliques d'exemple de `PERSONNAGES.md`, celles de `MISSIONS.md`, de `DILEMMES.md` et de `MEMOIRE.md`, et les titres.
+7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : c'est fait pour la scène 3.3, pour tout `contenus/` et pour les répliques citées dans les fiches ; il reste les titres (missions, lettres, casses), les versions embellies des quarante casses, qui seront racontées à voix haute, et les mots cités de moins de trente caractères, traduits à la main sans contrôle.
 6. Si `MEMOIRE.md` est retenu : la liste des faits, puis les champs « lit » et « écrit » dans chaque contenu.
 
 ## Langues
@@ -85,7 +85,7 @@ Décision de l'utilisateur, le 26/12/2026 : **voix en anglais, sous-titres en fr
   - une scène (`scenes/3.3_le_cercueil.md`) : numéro, réplique anglaise, puis une ligne `FR` ;
   - une fiche de `contenus/` : l'anglais entre guillemets droits, puis le français entre crochets, ainsi : `"Where?" [FR : « Où ? »]`. Un couplet est en deux blocs, l'anglais, une ligne `FR`, puis le français.
 - Les couplets anglais riment et se chantent ; ils ne traduisent pas le français mot à mot. Là où les deux diffèrent, l'anglais fait foi.
-- Fait le 26/12/2026 : les vingt lettres et leurs couplets, les dix rumeurs et chansons, les dix rencontres, les quatre derniers coups. À faire : les répliques d'exemple des autres fiches, et une relecture par quelqu'un dont l'anglais est la langue, si possible de Louisiane. Personne ne l'a encore relu.
+- Fait le 26/12/2026 : les vingt lettres et leurs couplets, les dix rumeurs et chansons, les dix rencontres, les quatre derniers coups, et les répliques citées dans `PERSONNAGES.md`, `MISSIONS.md`, `DILEMMES.md`, `MEMOIRE.md`, `PREPARATIONS.md`, `QUARANTE_CASSES.md` et `TON_ADULTE.md`. Une même phrase a le même anglais dans tous les fichiers : en changer une, c'est la changer partout. À faire : une relecture par quelqu'un dont l'anglais est la langue, si possible de Louisiane. Personne ne l'a encore relu.
 
 ## Exigence
 

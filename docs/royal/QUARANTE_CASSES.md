@@ -3,9 +3,9 @@
 Matière des « vieilles affaires » (bible, sections 11 et 12) et du dossier de Finch. Tout est inventé pour cette préparation, sauf les trois griefs du canon : **29** (1969, Moses), **35** (1972, Dell) et **40** (1975, Doc). Le **37** (1973, Pearl) est le grief de Pearl, dont la bible ne donne pas l'année, et le **21** (1966) la balle qui coûte deux doigts à Finch.
 
 **Ce que la liste établit**
-- La légende dit « quarante banques » : il y a quarante casses, dont **vingt-neuf banques**. Les autres sont des paies, des caisses, une bijouterie, un train.
-- La légende dit « jamais un coup de feu » : Jack tire en **1961, 1966, 1970 et 1971**. En 1970, il tue deux hommes armés.
-- La légende dit « pas un blessé » : un garde y laisse sa main en 1967.
+- La légende dit "forty banks" [FR : « quarante banques »] : il y a quarante casses, dont **vingt-neuf banques**. Les autres sont des paies, des caisses, une bijouterie, un train.
+- La légende dit "never fired a shot" [FR : « jamais un coup de feu »] : Jack tire en **1961, 1966, 1970 et 1971**. En 1970, il tue deux hommes armés.
+- La légende dit "nobody hurt" [FR : « pas un blessé »] : un garde y laisse sa main en 1967.
 - Elle ne ment pas toujours : les casses 15, 18 et 36 sont vrais, ou en dessous de la vérité.
 - Gus dessine tous les plans et n'est jamais sur place. Jack ne le lèse jamais ; en 1970, c'est même Gus qui couvre une faute de Jack.
 
@@ -60,7 +60,7 @@ Aucune cible ne porte de nom propre : à inventer et à vérifier le moment venu
 ### 08 · 1961 · La bijouterie du grand hôtel
 - **Type** : bijouterie. **Présents** : Jack, Ruby, Moses.
 - **Version embellie** : il offre une rose à la vendeuse et repart avec la vitrine.
-- **Version vraie** : dans la voiture, avant d'entrer, Ruby lui annonce qu'elle attend un enfant. Il fait le coup la tête ailleurs, oublie de couper le téléphone ; elle rattrape tout en jouant une crise de nerfs. Le soir, il sort « acheter des cigarettes ».
+- **Version vraie** : dans la voiture, avant d'entrer, Ruby lui annonce qu'elle attend un enfant. Il fait le coup la tête ailleurs, oublie de couper le téléphone ; elle rattrape tout en jouant une crise de nerfs. Le soir, il sort "to buy cigarettes" [FR : « acheter des cigarettes »].
 - **Révèle** : le jour où il est parti. Il n'a pas choisi : il a fui.
 
 ### 09 · 1961 · La banque du col
@@ -137,25 +137,25 @@ Aucune cible ne porte de nom propre : à inventer et à vérifier le moment venu
 
 ### 21 · 1966 · La banque du quai
 - **Type** : banque. **Présents** : Jack, Moses, Dell, Doc.
-- **Version embellie** : Finch le tient enfin. Royal lui serre la main et s'évapore. « Un complice nerveux » lâche une balle perdue.
+- **Version embellie** : Finch le tient enfin. Royal lui serre la main et s'évapore. "A nervous partner" [FR : « Un complice nerveux »] lâche une balle perdue.
 - **Version vraie** : coincé sur le quai, Jack tire à dix mètres dans la main qui tient l'arme. Finch y laisse deux doigts. Jack dit qu'il a visé le pistolet. Le rapport de Finch est classé : la ville préfère son gentleman.
 - **Révèle** : c'est un tireur. Et la légende est désormais protégée par ceux qu'elle arrange.
 
 ### 22 · 1966 · La banque de la régate
 - **Type** : banque. **Présents** : Jack, Ruby, Pearl.
-- **Version embellie** : il rend son portefeuille à un client : « Pas les clients, monsieur. »
+- **Version embellie** : il rend son portefeuille à un client : "Not the customers, sir." [FR : « Pas les clients, monsieur. »]
 - **Version vraie** : exact. Puis il prend la voiture du même client pour fuir. L'homme raconte l'histoire du portefeuille depuis dix-huit ans et celle de la voiture à personne.
 - **Révèle** : chacun garde de lui la moitié qui le flatte. (Le client revient dans le casse C4.)
 
 ### 23 · 1966 · Le dépôt du grand magasin
 - **Type** : caisse. **Présents** : Jack, Ruby, Moses, Doc.
 - **Version embellie** : la veille de Noël, il vide le dépôt et fait porter des jouets à l'orphelinat.
-- **Version vraie** : les jouets viennent de Ruby, sur sa part. La carte disait « de la part d'une amie ». Les journaux ont lu « d'un ami ».
+- **Version vraie** : les jouets viennent de Ruby, sur sa part. La carte disait "from a lady friend" [FR : « de la part d'une amie »]. Les journaux ont lu "from a friend" [FR : « d'un ami »].
 - **Révèle** : la bonté de la légende a un autre auteur.
 
 ### 24 · 1967 · La banque de l'avenue
 - **Type** : banque. **Présents** : Jack, Moses, Doc.
-- **Version embellie** : « Quarante banques, pas un blessé. »
+- **Version embellie** : "Forty banks, nobody hurt." [FR : « Quarante banques, pas un blessé. »]
 - **Version vraie** : un garde dégaine. Jack lui referme la porte du coffre sur la main. L'homme ne retravaillera pas. La banque le renvoie avec un mois de paie et cache l'affaire.
 - **Révèle** : il y a eu des blessés. (Sa fille écrit la lettre 16.)
 
@@ -180,12 +180,12 @@ Aucune cible ne porte de nom propre : à inventer et à vérifier le moment venu
 ### 28 · 1968 · La banque sous la neige
 - **Type** : banque. **Présents** : Jack, Ruby, Doc, Pearl.
 - **Version embellie** : il coupe la route de la montagne derrière lui par un éboulis « sur commande ».
-- **Version vraie** : l'éboulis de Doc bloque aussi une ambulance pendant une heure. Personne n'en meurt. Doc ne se le pardonne pas ; Jack dit : « Personne n'est mort. »
+- **Version vraie** : l'éboulis de Doc bloque aussi une ambulance pendant une heure. Personne n'en meurt. Doc ne se le pardonne pas ; Jack dit : "Nobody died." [FR : « Personne n'est mort. »]
 - **Révèle** : pour lui, ce qui n'a pas de conséquence n'est pas arrivé.
 
 ### 29 · 1969 · La chambre forte (grief de Moses, canon)
 - **Type** : banque. **Présents** : Jack, Moses, Doc, Dell.
-- **Version embellie** : il passe la nuit dans la chambre forte et sort au matin avec les employés. Un complice « préféra rester ».
+- **Version embellie** : il passe la nuit dans la chambre forte et sort au matin avec les employés. Un complice "chose to stay" [FR : « préféra rester »].
 - **Version vraie** : la minuterie de la porte se remet en marche, Finch arrive. Jack prend les sacs déjà pleins et s'en va. La porte se referme sur Moses, qu'on trouve le lundi. Six ans. Jack ne vient pas au parloir une seule fois.
 - **Révèle** : la faute que Moses raconte en M1. Jouable : le joueur est au volant.
 
@@ -221,14 +221,14 @@ Aucune cible ne porte de nom propre : à inventer et à vérifier le moment venu
 
 ### 35 · 1972 · La banque du fleuve (grief de Dell, canon)
 - **Type** : banque. **Présents** : Jack, Dell, Doc, Ruby.
-- **Version embellie** : il coule une vedette de police avec « un vieux rafiot qui ne valait rien ».
+- **Version embellie** : il coule une vedette de police avec "an old tub that wasn't worth a thing" [FR : « un vieux rafiot qui ne valait rien »].
 - **Version vraie** : le rafiot est le *Sweet Louise*, le bateau et la maison de Dell. Jack prend la barre pendant que Dell charge la voiture, et le lance sur la vedette. Dell regarde du quai.
 - **Révèle** : la faute que Dell raconte en D1. Jouable : le joueur tient la barre.
 
 ### 36 · 1972 · La banque des cannes
 - **Type** : banque. **Présents** : Jack, Doc, Pearl.
 - **Version embellie** : il sème la police à travers un champ de cannes en feu.
-- **Version vraie** : c'est vrai, et c'était pire : un brûlage de récolte, trois kilomètres sans rien voir, Pearl couchée sur la banquette. Finch, arrêté au bord du champ, a noté : « Je l'ai applaudi. Je n'en suis pas fier. »
+- **Version vraie** : c'est vrai, et c'était pire : un brûlage de récolte, trois kilomètres sans rien voir, Pearl couchée sur la banquette. Finch, arrêté au bord du champ, a noté : "I clapped for him. I'm not proud of it." [FR : « Je l'ai applaudi. Je n'en suis pas fier. »]
 - **Révèle** : il y a un vrai talent sous la légende, et un seul homme pour le mesurer.
 
 ### 37 · 1973 · La garde à vue (grief de Pearl)
@@ -251,6 +251,6 @@ Aucune cible ne porte de nom propre : à inventer et à vérifier le moment venu
 
 ### 40 · 1975 · La banque de la carrière (grief de Doc, canon)
 - **Type** : banque. **Présents** : Jack, Ruby, Doc.
-- **Version embellie** : le mur s'ouvre « comme un rideau » et il salue une dernière fois.
+- **Version embellie** : le mur s'ouvre "like a curtain" [FR : « comme un rideau »] et il salue une dernière fois.
 - **Version vraie** : Jack voit la voiture de Finch et avance l'heure sans prévenir. La charge part alors que Doc est encore à côté. Il perd l'ouïe d'une oreille. La bande se sépare le soir même, dans la cuisine de Gus.
 - **Révèle** : la faute que Doc raconte en W1. Jouable : le joueur appuie.

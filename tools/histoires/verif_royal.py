@@ -8,7 +8,8 @@ dans l'ordre des années, avec des présences possibles, et que les renvois
 entre fichiers (L07, R02, T10, C3, X5, « n° 21 ») désignent quelque chose,
 et que chaque croisée de DILEMMES.md a sa situation, ce qu'elle oppose et au
 moins deux options. Vérifie aussi les langues (voix en anglais, sous-titres
-français) : dans les lettres, rumeurs, rencontres et derniers coups, toute phrase citée a son
+français) : dans les fiches (`FICHES`), les lettres, rumeurs, rencontres et derniers
+coups, toute phrase citée a son
 anglais devant (« "English." [FR : « français »] »), tout couplet est en deux
 blocs, l'anglais puis `FR` puis le français ; dans scenes/, chaque réplique
 numérotée est suivie de sa ligne `FR`, qui tient dans un sous-titre.
@@ -154,23 +155,34 @@ def croisees():
 
 
 BILINGUES = ("lettres", "rumeurs", "rencontres", "casses")
+# fiches où toute réplique citée a son anglais ; leurs six premières lignes citent l'utilisateur
+FICHES = ("PERSONNAGES.md", "MISSIONS.md", "DILEMMES.md", "MEMOIRE.md", "PREPARATIONS.md",
+          "QUARANTE_CASSES.md")
 CITATION_LONGUE = 30      # en dessous, un mot cité dans une explication n'est pas une réplique
 SOUS_TITRE = 84           # deux lignes d'environ quarante caractères
 
 
+def citations(nom, texte):
+    """Toute phrase citée d'au moins trente caractères a son anglais devant elle."""
+    for m in re.finditer(r"«[^»]*»", texte):
+        devant = texte[max(0, m.start() - 8):m.start()]
+        if devant.endswith("[FR : "):
+            if not devant.endswith('" [FR : '):
+                defaut(nom, f"pas d'anglais devant {m.group()[:40]}")
+        elif len(m.group()) >= CITATION_LONGUE:
+            defaut(nom, f"en français seulement : {m.group()[:40]}")
+
+
 def langues():
     """Voix en anglais, sous-titres français : rien de dit ou d'écrit en français seul."""
+    for nom in FICHES:
+        if (RACINE / nom).exists():
+            lignes = (RACINE / nom).read_text(encoding="utf-8").split("\n")
+            citations(nom, "\n".join(lignes[6:]))
     for dossier in BILINGUES:
         for fichier in sorted((RACINE / "contenus" / dossier).glob("*.md")):
             texte = fichier.read_text(encoding="utf-8")
-            hors_couplets = "\n".join(l for l in texte.split("\n") if not l.startswith(">"))
-            for m in re.finditer(r"«[^»]*»", hors_couplets):
-                devant = hors_couplets[max(0, m.start() - 8):m.start()]
-                if devant.endswith("[FR : "):
-                    if not devant.endswith('" [FR : '):
-                        defaut(fichier.name, f"pas d'anglais devant {m.group()[:40]}")
-                elif len(m.group()) >= CITATION_LONGUE:
-                    defaut(fichier.name, f"en français seulement : {m.group()[:40]}")
+            citations(fichier.name, "\n".join(l for l in texte.split("\n") if not l.startswith(">")))
             # couplets : des blocs « > », par paires séparées d'une ligne `FR`
             blocs, dedans = [], False
             lignes = texte.split("\n")
