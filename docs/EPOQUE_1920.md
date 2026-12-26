@@ -221,7 +221,7 @@ Ces deux zones se construisent d'emblée en 1926.
 
 ## 3. Ressources, par ordre d'utilité
 
-Rien n'a été téléchargé. Chaque téléchargement attend ton accord, puis va dans `assets/CREDITS.md`.
+Seuls les quatre véhicules à moteur sont téléchargés (26/12, avec ton accord) ; le reste attend. Chaque téléchargement attend ton accord, puis va dans `assets/CREDITS.md`.
 
 « Vu » veut dire lu sur la page ou dans la réponse du site. Les tailles Sketchfab sont celles du GLB données par son API. La qualité des modèles n'a pas été regardée.
 
@@ -233,6 +233,8 @@ Compte : gratuit, exigé par l'API de téléchargement (le bouton du site n'est 
 - [Ford Model T v2](https://sketchfab.com/3d-models/028ff3c03a284216801eb05623c5b2a3), Libau Media : 43 000 faces, 2,6 Mo.
 - [Ford Model T roadster](https://sketchfab.com/3d-models/905f055d1d994ad782a607dc39cbf83d), BeArt : 30 000 faces, 1,6 Mo.
 - [Old Truck 1917](https://sketchfab.com/3d-models/17dc42689eb541bab425b967208f8514), zhe_kan : 119 000 faces, 18 Mo.
+
+Ces quatre-là sont dans `assets/voitures` (`ford_t_torpedo/`, `ford_t_berline/`, `ford_t_roadster/`, `camion_1917/`), ouverts et regardés (planche `out/_vehicules_1920/planche.png`) : bons tous les quatre. Pas encore branchés dans le jeu. À faire à l'intégration : échelles très différentes d'un fichier à l'autre (à fixer par la longueur), retirer le texte « Ford Model T » et la caméra de la berline, aucune roue animée.
 - [Old Dusty Horse Drawn Cart](https://sketchfab.com/3d-models/712bce265ac24c37b64e9fcdc9e4b793), Meemoe_ : 4 000 faces, 18 Mo.
 
 ### 2. Habits (MakeHuman)
