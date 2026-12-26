@@ -24,7 +24,7 @@ A = RACINE / "assets"
 T0 = time.time()
 MATIERES = {}
 FAITS = {}
-FIL_V = {"mt_clin", "mt_bois_gris", "mt_bardeau", "mt_toit_sombre", "mt_planche_grise", "mt_bois_mouille"}          # photos au fil du bois vertical
+FIL_V = {"mt_clin", "mt_bois_gris", "mt_bardeau", "mt_bardeau_moulin", "mt_toit_sombre", "mt_planche_grise", "mt_bois_mouille"}          # photos au fil du bois vertical
 
 
 def log(*a):
@@ -43,8 +43,14 @@ def tex_photo(nom):
     raise FileNotFoundError(nom)
 
 
+DEFINIES = set()
+
+
 def matiere(nom, genre, **kw):
-    MATIERES.setdefault(nom, dict(genre=genre, **kw))
+    # la première définition de ce passage remplace celle relue de matieres.json (sinon un réglage changé n'arrivait jamais) ; un simple rappel sans réglage la garde
+    if nom not in DEFINIES and (kw or nom not in MATIERES):
+        MATIERES[nom] = dict(genre=genre, **kw)
+        DEFINIES.add(nom)
     m = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
     return m
 
@@ -495,6 +501,9 @@ def torrent(d, riv):
     x = ds - ds[seuil]          # le courant sous le seuil, puis au pied de la roue (rive droite) : l'écume file et dit le sens
     f = np.where((x >= 0) & (x < 22), 0.9 * np.exp(-np.maximum(x - 1.5, 0) / 4.5), 0.0)
     pot = np.maximum(pot, f[:, None] * (0.7 + 0.3 * np.sin(uu * 9.0 + x[:, None] * 0.35) * np.cos(uu * 4.3 - x[:, None] * 0.21)))
+    traine = np.where((x >= 4) & (x < 52), 1.0, 0.0)[:, None] * np.clip(np.sin(uu * 7.3 + 1.9 * np.sin(x[:, None] * 0.23)) * np.sin(x[:, None] * 0.61 + uu * 3.1), 0, 1)
+    pot = np.maximum(pot, 0.30 * traine)          # des traînées d'écume qui s'en vont : en pleine ombre, l'eau garde du relief et un sens
+    pot[:seuil] *= (ds[:seuil] < ds[seuil] - 60)[:, None]          # la retenue dort
     from montagne_plan import LIEUX
     lg = C[:, 0] - LIEUX["moulin"][0]
     pot = np.maximum(pot, (np.where((lg > -0.5) & (lg < 14), 0.75 * np.exp(-np.maximum(lg, 0) / 4.0), 0.0))[:, None] * np.exp(-((XY[..., 1] - LIEUX["moulin"][1] - 5.2) / 1.1) ** 2))
@@ -508,52 +517,6 @@ def torrent(d, riv):
         ruban(C[i0:fin_], ds[i0:fin_], pot[i0:fin_], f"mt_eau_torrent_{q:02d}", riv, fond=fond[i0:fin_])
     f = SORTIE / "fbx" / "mt_eau_torrent.fbx"
     f.exists() and f.unlink()
-
-
-def barrage_eau(mat):
-    """La nappe qui franchit le seuil du moulin : à plat sur la crête, puis en voile et en filets, et son écume au pied. Mêmes UV et couleurs que la cascade."""
-    from montagne_plan import BARRAGE as B
-    bx, by, am, av = B["x"], B["y"], B["amont"], B["aval"]
-    m = M()
-    r = np.random.default_rng(37)
-
-    def feuille(Xs, Ys, Zs, U, demi, decal, coeur, ecume, plat):
-        nv, nu = Xs.shape
-        V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
-        idx = np.arange(nu * nv).reshape(nv, nu)
-        a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
-        F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
-        long_ = np.hypot(Xs - Xs[0], Zs - Zs[0]).ravel()
-        uv = np.stack([(U * demi).ravel() + decal, long_], 1)
-        col = np.stack([coeur.ravel(), ecume.ravel(), np.full(len(V), plat)], 1)
-        m.ajoute(V, F, uv[F], mat, col[F])
-
-    levre = lambda y: 0.09 * np.sin(2.3 * y) + 0.05 * np.sin(5.7 * y + 1.0)          # la lèvre n'est pas un trait
-    voiles = [(0.0, 5.4, 0.0)] + [(float(r.uniform(-4.8, 4.8)), float(r.uniform(0.14, 0.55)), float(r.uniform(0.02, 0.16))) for _ in range(9)]
-    for f, (v0, demi, av_) in enumerate(voiles):
-        nu = max(7, int(demi * 7)) | 1
-        u = np.linspace(-1, 1, nu)
-        for plat in ((True, False) if f == 0 else (False,)):
-            v = np.linspace(0, 1, 5 if plat else 18)
-            U, V_ = np.meshgrid(u, v)
-            Ys = by + v0 + U * demi * (1 + 0.12 * V_ * np.sin(U * 3 + f))
-            if plat:          # sur la crête
-                Xs = bx - 0.9 + (1.14 + levre(Ys)) * V_
-                Zs = am + 0.012 + 0.02 * np.sin(Ys * 3 + f) * np.sin(V_ * np.pi)
-                col_c, ecu = (1 - np.abs(U) ** 4) * V_ ** 3 * 0.3, 0.12 * V_ ** 4
-            else:
-                Xs = bx + 0.24 + levre(Ys) + (0.75 + av_) * V_ + 0.06 * np.sin(U * 11 + f) * V_
-                Zs = am + 0.012 - (am - av + 0.12) * V_ ** 1.8
-                col_c = (1 - np.abs(U) ** 2.2) * (0.3 + 0.22 * np.sin(Ys * 1.7 + f) * np.sin(Ys * 4.1) if f == 0 else 0.85)
-                ecu = np.maximum(np.clip((V_ - 0.55) / 0.45, 0, 1), np.clip(1 - V_ / 0.1, 0, 1) * 0.55)
-            feuille(Xs, Ys, Zs, U, demi, f * 7.3, col_c * np.ones_like(U), ecu * np.ones_like(U), 1.0 if plat else 0.0)
-    u, v = np.linspace(-1, 1, 41), np.linspace(0, 1, 14)          # l'écume au pied, qui s'étire vers l'aval
-    U, V_ = np.meshgrid(u, v)
-    Ys = by + U * 5.3
-    Xs = bx + 0.65 + V_ * (2.3 + 0.7 * np.sin(Ys * 1.3) + 0.4 * np.sin(Ys * 3.1 + 2))
-    Zs = av + 0.035 + 0.06 * np.clip(1 - V_ / 0.3, 0, 1) - 0.0015 * V_
-    feuille(Xs, Ys, Zs, U, 5.3, 2.0, 0.75 * (1 - np.abs(U) ** 4) * (1 - V_) ** 1.3, 0.95 * (1 - V_) ** 0.8, 1.0)
-    fait(m, "mt_eau_barrage")
 
 
 def bouillons(d, graine=29):
@@ -680,7 +643,6 @@ def lot_eau():
     fait(mm, "mt_eau_vasque")
 
     chute_eau(d, chute)
-    barrage_eau(matiere("mt_seuil", "chute", opacite=0.8, lueur=0.04, trous=0.6))
 
 
 def chute_eau(d, mat):

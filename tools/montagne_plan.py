@@ -634,6 +634,14 @@ def main():
     # au seuil, le terrain (maille de 2 m) descend sous le mur et non devant : sinon son talus masque la nappe d'eau
     seuil = (np.abs(pres.X - BARRAGE["x"]) < 1.0) & (np.abs(pres.Y - BARRAGE["y"]) < 6.2)
     pres.H = np.where(seuil, np.minimum(pres.H, BARRAGE["aval"] - 0.7), pres.H)
+    # la retenue s'approfondit contre le seuil ; au nord, la berge reste au-dessus de la retenue puis descend en pente, au lieu d'un mur de terre
+    dx, dy = pres.X - BARRAGE["x"], pres.Y - BARRAGE["y"]
+    pres.H = np.where((dx > -4.5) & (dx < -1.0) & (np.abs(dy) < 5.6), np.minimum(pres.H, BARRAGE["amont"] - 1.6), pres.H)
+    haut_ = BARRAGE["amont"] + 0.25
+    bas_ = pres.lire(np.full_like(pres.X, BARRAGE["x"] + 9.0), pres.Y)
+    nord = (dx > -7) & (dx < 9) & (dy > 6.4) & (dy < 16)
+    t_ = np.clip(dx / 9.0, 0, 1)
+    pres.H = np.where(nord, np.where(dx <= 0, np.maximum(pres.H, haut_), haut_ * (1 - t_) + np.minimum(bas_, haut_) * t_), pres.H)
     for q in sentiers:                                        # altitudes relues sur le sol fini
         q[1][:, 2] = pres.lire(q[1][:, 0], q[1][:, 1])
     log("sentiers", {n: int(len(p) * 1.5) for n, p in sentiers}, "ponts", len(ponts))
@@ -857,10 +865,11 @@ def main():
         yy = ly - 2 + 0.10 * max(abs(xx - lx) - 6, 0) - r.random() * 6
         lots.ajoute(("mt_paroi_a", "mt_paroi_b", "mt_paroi_c")[k_ % 3], xx, yy, 13 + r.random() * 27, (r.random() - 0.5) * 44, 0.6 + r.random() * 1.1, r.random())
     blocs = blocs_torrent(lots, pres, torrent, marches)
+    blocs += abords_seuil(lots, pres)
     np.save(PLAN / "blocs_eau.npy", np.array(blocs or [(0, 0, 0)], float))
     rochers_chute(lots, pres)
     levres_et_ruisseau(lots, pres, ruisseau_bas)
-    abords_seuil(lots, pres)
+    sans_cailloux(lots, pres)
     log("sous-bois et rochers ; blocs dans l'eau :", len(blocs))
 
     total = lots.ecrit(DATA / "inst")
@@ -1126,20 +1135,111 @@ def levres_et_ruisseau(lots, pres, bas, graine=89):
 
 
 def abords_seuil(lots, pres, graine=91):
-    """Le pied du seuil du moulin : blocs mouillés où l'eau retombe, pierres sur la berge d'en face."""
+    """Le moulin au bord de l'eau : des rochers moussus dans le courant, et des berges vivantes (galets à fleur d'eau, roseaux, fougères, racines,
+    feuilles mortes sur l'eau calme). Renvoie les rochers émergés (x, y, diamètre), autour desquels l'eau fait un sillage."""
     r = np.random.default_rng(graine)
-    x0, y0, av = BARRAGE["x"], BARRAGE["y"], BARRAGE["aval"]
-    for _ in range(46):
-        v = float(r.uniform(-5.6, 5.6))
-        d = float(0.2 + 0.55 * r.random() ** 2.0)
-        x = x0 + 2.0 + float(abs(r.normal(0, 1.2)))
-        if v < -2.6 and x > x0 + 2.2:          # sous le bief et la roue : dégagé
+    x0, y0, am, av = BARRAGE["x"], BARRAGE["y"], BARRAGE["amont"], BARRAGE["aval"]
+    vues = ((-526.0, -11.8), (-520.0, -19.8))          # rien de haut sous l'objectif des points de vue 09 et 25
+    blocs = []
+    for k, (x, v, d) in enumerate(((-531.5, 3.0, 0.9), (-529.0, -0.6, 0.5), (-526.0, 3.6, 1.2), (-523.5, 0.9, 0.42), (-515.5, -2.4, 1.15), (-513.0, 2.1, 0.7),
+                                   (-508.5, -0.4, 1.35), (-504.5, 2.4, 0.8), (-537.0, 4.9, 1.15), (-543.6, 5.2, 0.9), (-532.6, -2.3, 0.55))):
+        lots.ajoute(ROCS_M[k % 3], x, y0 + v, av - d * 0.2, r.random() * 360, d, r.random(), (r.random() - 0.5) * 16.0)
+        blocs.append((x, y0 + v, d))
+        for _ in range(4):
+            a_, q = r.random() * 6.283, d * float(r.uniform(0.55, 0.9))
+            lots.ajoute("mt_galet", x + q * math.cos(a_), y0 + v + q * math.sin(a_), av - 0.16, r.random() * 360, float(r.uniform(0.25, 0.55)), r.random())
+
+    def pris(x, y):
+        return ((-544.5 < x < -533.6) and (-33.0 < y < -24.8)) or ((-552.5 < x < -540.0) and (-25.2 < y < -22.6)) or (abs(x - x0) < 1.7 and abs(y - y0) < 6.6)
+
+    n = 0
+    for _ in range(40000):
+        if n >= 1900:
+            break
+        x, y = float(r.uniform(x0 - 26, x0 + 52)), y0 + float(r.uniform(-12.5, 12.5))
+        if pris(x, y):
             continue
-        lots.ajoute(ROCS_M[int(r.integers(3))], x, y0 + v, av - d * float(r.uniform(0.45, 0.62)), r.random() * 360, d, r.random(), (r.random() - 0.5) * 24.0)
-    for _ in range(90):          # la berge d'en face : galets, touffes, fougères
-        x, y = float(r.uniform(x0 - 14, x0 + 30)), y0 + float(r.uniform(4.6, 7.0))
-        nom = ("mt_galet", "mt_caillou_a", "mt_touffe", "mt_touffe", "mt_fougere_a", "mt_caillou_c")[int(r.integers(6))]
-        lots.ajoute(nom, x, y, float(pres.lire(x, y)) - 0.06, r.random() * 360, float(r.uniform(0.4, 1.0)), r.random(), float(r.uniform(-8, 8)))
+        h = float(pres.lire(x, y))
+        niv = am if x < x0 else av - 0.0016 * (x - x0)
+        dz = h - niv
+        if dz < -0.45 or dz > 0.85 or (dz > 0.45 and r.random() < 0.5):
+            continue
+        sous_l_oeil = min(math.hypot(x - vx, y - vy) for vx, vy in vues) < 3.2
+        u, cap, tc = r.random(), r.random() * 360, r.random()
+        inc = float(r.uniform(-10, 10))
+        if dz < -0.08:          # à fleur d'eau : galets, joncs, feuilles qui flottent
+            if u < 0.36:
+                d = float(r.uniform(0.2, 0.55))
+                lots.ajoute("mt_galet", x, y, h - d * 0.1, cap, d, tc, inc)
+            elif u < 0.43 and dz > -0.3 and not sous_l_oeil:
+                lots.ajoute("mt_jonc", x, y, h - 0.05, cap, float(r.uniform(0.6, 1.05)), tc)
+            elif x > x0 + 9 or x < x0 - 6:
+                lots.ajoute("mt_feuilles_flot", x, y, niv + 0.006, cap, float(r.uniform(0.35, 0.8)), tc)
+            else:
+                continue
+        elif dz < 0.25:          # la terre mouillée du bord
+            if u < 0.30:
+                d = float(r.uniform(0.12, 0.42))
+                lots.ajoute(("mt_galet", "mt_caillou_a")[int(r.integers(2))], x, y, h - d * 0.12, cap, d, tc, inc)
+            elif u < 0.37 and not sous_l_oeil:
+                lots.ajoute("mt_jonc", x, y, h - 0.05, cap, float(r.uniform(0.55, 1.0)), tc)
+            elif u < 0.62 and not sous_l_oeil:
+                lots.ajoute(("mt_fougere_a", "mt_fougere_b")[int(r.integers(2))], x, y, h - 0.04, cap, float(r.uniform(0.5, 0.95)), tc)
+            elif u < 0.67:
+                lots.ajoute("mt_racine", x, y, h - 0.08, cap, float(r.uniform(0.6, 1.2)), tc, inc)
+            elif u < 0.84:
+                lots.ajoute("mt_feuilles_mortes", x, y, h + 0.012, cap, float(r.uniform(0.5, 1.1)), tc)
+            elif u < 0.91:
+                d = float(r.uniform(0.3, 0.8))
+                lots.ajoute(ROCS_M[int(r.integers(3))], x, y, h - d * 0.28, cap, d, tc, inc)
+            else:
+                lots.ajoute("mt_touffe", x, y, h - 0.05, cap, float(r.uniform(0.5, 0.9)), tc)
+        else:          # le haut de berge
+            if u < 0.34:
+                lots.ajoute("mt_touffe", x, y, h - 0.05, cap, float(r.uniform(0.45, 1.0)), tc)
+            elif u < 0.62 and not sous_l_oeil:
+                lots.ajoute(("mt_fougere_a", "mt_fougere_b")[int(r.integers(2))], x, y, h - 0.04, cap, float(r.uniform(0.55, 1.1)), tc)
+            elif u < 0.76:
+                lots.ajoute("mt_feuilles_mortes", x, y, h + 0.012, cap, float(r.uniform(0.6, 1.2)), tc)
+            elif u < 0.82 and not sous_l_oeil:
+                lots.ajoute("mt_arbuste_a", x, y, h - 0.06, cap, float(r.uniform(0.4, 0.75)), tc)
+            elif u < 0.88:
+                d = float(r.uniform(0.35, 0.9))
+                lots.ajoute(ROCS_M[int(r.integers(3))], x, y, h - d * 0.3, cap, d, tc, inc)
+            elif not sous_l_oeil:
+                lots.ajoute("mt_herbe_seche", x, y, h - 0.05, cap, float(r.uniform(0.5, 0.9)), tc)
+            else:
+                continue
+        n += 1
+    for _ in range(420):          # la berge nord au bout du seuil : des rochers à demi enfouis, des fougères
+        x, y = float(r.uniform(x0 - 4.0, x0 + 18.0)), y0 + float(r.uniform(6.5, 17.0))
+        h = float(pres.lire(x, y))
+        if r.random() < 0.22:
+            d = float(r.uniform(0.4, 1.3))
+            lots.ajoute(ROCS_M[int(r.integers(3))], x, y, h - d * 0.3, r.random() * 360, d, r.random(), float(r.uniform(-14, 14)))
+        else:
+            nom = ("mt_fougere_a", "mt_fougere_b", "mt_fougere_a", "mt_touffe", "mt_arbuste_a", "mt_racine", "mt_arbuste_b")[int(r.integers(7))]
+            lots.ajoute(nom, x, y, h - 0.06, r.random() * 360, float(r.uniform(0.45, 1.0)), r.random())
+    return blocs
+
+
+def sans_cailloux(lots, pres):
+    """Dans la clairière du moulin, les petits cailloux semés au hasard faisaient des taches noires isolées : on ne les garde qu'au bord de l'eau."""
+    for nom in list(lots.d):
+        if not nom.startswith(("mt_caillou", "mt_galet")):
+            continue
+        A_ = np.concatenate(lots.d[nom])
+        x, y = A_[:, 0], A_[:, 1]
+        niv = np.where(x < BARRAGE["x"], BARRAGE["amont"], BARRAGE["aval"])
+        clair = (x + 537.0) ** 2 + (y + 26.0) ** 2 < 34.0 ** 2
+        lots.d[nom] = [A_[~(clair & (pres.lire(x, y) - niv > 0.4))]]
+    for nom in list(lots.d):          # rien ne perce la retenue : un bout de rocher luisant au milieu faisait une tache
+        if not nom.startswith(("mt_caillou", "mt_galet", "mt_roc")):
+            continue
+        A_ = np.concatenate(lots.d[nom])
+        x, y = A_[:, 0], A_[:, 1]
+        retenue = (x > BARRAGE["x"] - 16.0) & (x < BARRAGE["x"] - 1.6) & (np.abs(y - BARRAGE["y"]) < 6.0)
+        lots.d[nom] = [A_[~(retenue & (pres.lire(x, y) < BARRAGE["amont"] - 0.25))]]
 
 
 def carte(g, sentiers, eaux):

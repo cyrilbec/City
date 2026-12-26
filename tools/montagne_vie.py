@@ -66,7 +66,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
             continue
         u = alea_m.random()
         if u < 0.34:
-            pose(("mt_caillou_c", "mt_caillou_c", "mt_galet", "mt_caillou_a")[int(alea_m.integers(4))], x, y, h(x, y) - 0.02, alea_m.uniform(0, 6.28), alea_m.uniform(0.15, 0.6))
+            continue          # plus de cailloux isolés : sombres sur la terre claire, ils faisaient des crottes
         elif u < 0.56:
             pose("mt_feuilles_mortes", x, y, h(x, y) + 0.01, alea_m.uniform(0, 6.28), alea_m.uniform(0.5, 1.2))
         elif d > 6.0:

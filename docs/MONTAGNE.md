@@ -46,7 +46,8 @@ Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) 
 - La vitesse d'un courant ne doit pas dépendre d'une couleur de sommet : avec le temps qui grandit, l'écume dessine les courbes de niveau de cette couleur.
 - Rocher en triplanaire : la face tournée vers x se lit en (y, z), celle vers y en (x, z) ; inversées, elles donnent des rayures horizontales « en bois ».
 - L'import FBX retourne v : dans les matières d'eau, la distance le long du courant est `1 - U.y`.
-- `montagne_export.py` ne réécrit que les FBX dont la géométrie a changé (`out/montagne/ue/empreintes.json`).
+- `montagne_export.py` ne réécrit que les FBX dont la géométrie a changé (`out/montagne/ue/empreintes.json`). Une matière dont le réglage change dans le code est reprise dans `matieres.json` au passage suivant (auparavant l'ancienne valeur restait), puis appliquée par l'étape `materiaux`.
+- Bruit dans une matière, loin de l'origine : le hachage à virgule de `BRUIT` ne donne pas le même nombre à deux pixels voisins pour le même nœud (grandes coordonnées), et la pente du bruit saute le long de lignes régulières. Sur l'eau calme, c'étaient les « lignes ondulées » de la retenue. `M_MRiviere` utilise un hachage entier (`BRUIT_EXACT`).
 - Les UV des maillages Unreal sont en 16 bits par défaut : une distance de plusieurs centaines de mètres le long d'un torrent saute alors de 50 cm, et l'eau se raie de barres blanches. `montagne.py` demande des UV en 32 bits pour les `mt_eau*`.
 - La carte pose elle-même quelques réglages de console tant qu'on y est (`ReglagesCarte` dans `VCMontagne.cpp`) : pas de carte d'ombre des nuages (leurs ombres sont peintes par la matière du sol), grille de brume volumétrique plus grosse, lancer de rayons limité à 70 m derrière la caméra. À elles trois : environ 4 ms par image.
 - Retirer les arbres du lancer de rayons gagne 2 ms mais délave le sous-bois : refusé.
@@ -103,12 +104,24 @@ Planche : `out/montagne/essais/m4/planche.jpg` ; avant et après : `avant_apres.
 
 Vérifié : eau du torrent, cascade, roue et eau du moulin, herbes, feuilles et fumée bougent (différences entre deux images ; les cours d'eau sont ordonnés vers l'aval, sens dans lequel la matière fait défiler l'écume) ; aller-retour ville et montagne ; les quatre réglages de rendu posés par la carte sont rendus en la quittant (journal, « réglage rendu en quittant ») ; VCMontagne compile et la carte se lance sans le moteur d'histoires.
 
+## Le moulin d'abord (M5, 26/12)
+
+- Seuil (`barrage()` dans `montagne_batis.py`) : un talus de rochers scannés (Poly Haven, déjà dans `assets/`, réduits à 1 400 faces) de toutes tailles, mouillés, sombres et moussus, quatre échancrures (`ECHANCRURES`) et le reste de la crête au sec. Comme les autres ouvrages, il demande `assets/` pour être reconstruit.
+- Eau du seuil (`mt_eau_barrage`, dans le même fichier) : posée sur les rochers par lancer de rayons, elle en suit les bosses, mousse aux ressauts et au pied, avec gouttes et filets perdus.
+- Roue et bief : deux voiles dans les augets du côté amont, auge plus pleine avec filets en surface, fuites de l'auge, éclaboussures.
+- Berges (`abords_seuil` dans `montagne_plan.py`) : galets à fleur d'eau, joncs, fougères, racines, feuilles mortes au sol et sur l'eau, rochers dans le courant ; dans la matière du sol, vase au ras de l'eau, feuilles noires et mousse sur les berges ; la berge nord descend en pente. Plus de cailloux isolés dans la clairière, plus de rocher perçant la retenue.
+- Le moulin a ses propres bardeaux grisés (`mt_bardeau_moulin`) ; les toits des cabanes et de la chapelle ne changent pas.
+
+Images par seconde après M5 (3440x1440, préréglage 1, mêmes onze points) : 58 à 65, moulin 62 à 65 sur trois séries, objectif tenu. Deux séries faites pendant qu'un autre programme travaillait donnaient 44 à 50 par à-coups, avec le même temps de carte graphique (15 ms) : à ne pas retenir.
+
+Planche : `out/montagne/essais/m5/planche.jpg` ; avant et après : `avant_apres.jpg` au même endroit.
+
 ## Points faibles qui restent
 
 1. Crêtes et vue aérienne : encore pâles et lisses au loin, canopée qui reste un tapis vue d'avion.
 2. Torrent : écume en taches plates très blanches, pas de bouillons en volume ; bords de l'eau encore nets par endroits.
 3. Cascade : voiles d'eau très blancs et lisses, rochers des pans en blocs qui se ressemblent, embruns discrets.
-4. Moulin : eau de la roue en traits, filet d'eau discret dans le bief ; les pierres du mur, du seuil et des culées sont anguleuses et très claires au soleil ; le gros rocher lisse à côté de la culée nord ; les berges sont nues et régulières ; en pleine ombre la rivière redevient sombre.
+4. Moulin : les pierres du mur sont encore des blocs réguliers, claires en plein soleil, et le bâtiment est plus massif qu'un vrai moulin à clins ; l'eau de la roue est peu visible de face (cachée par les montants et les piles) ; les nappes du seuil gardent un bord droit sur la crête et des filets lisses de près ; joncs tous pareils ; la clairière reste nue et orangée.
 5. Rive du lac : bord en segments droits de près (vue 17).
 6. Sols nus des aires (départ, cabane, moulin) : encore unis et orangés.
 7. Vitres des fenêtres la nuit vues du dehors et flammes de l'âtre : très simples.

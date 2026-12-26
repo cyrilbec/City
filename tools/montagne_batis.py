@@ -2,6 +2,7 @@
 et l'intérieur de la cabane du trappeur. Appelé par tools/montagne_export.py (lot « batis »). Repère local : façade et porte vers -y."""
 import math
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix
@@ -35,15 +36,15 @@ def mats():
         planche_grise=p("mt_planche_grise", "wood_planks_grey", echelle=1.6),
         parquet=p("mt_parquet", "weathered_brown_planks", teinte=(0.8, 0.66, 0.5), echelle=1.3, rug=0.55),
         pierre=p("mt_pierre", "rustic_stone_wall", echelle=1.6),
-        bardeau=p("mt_bardeau", "rough_wood", teinte=(1.95, 1.82, 1.62), echelle=1.1),          # bardeaux de fente grisés par les ans
+        bardeau=p("mt_bardeau", "weathered_brown_planks", teinte=(0.55, 0.52, 0.5), echelle=0.9),
         clin=p("mt_clin", "rough_wood", teinte=(0.92, 0.82, 0.70), echelle=1.7, mousse=0.0),
         bois_gris=p("mt_bois_gris", "rough_wood", teinte=(1.35, 1.3, 1.24), echelle=1.4),
         bois_mouille=p("mt_bois_mouille", "rough_wood", teinte=(0.55, 0.47, 0.37), echelle=1.4, mousse=0.5, rug=0.55),
-        moellon=p("mt_moellon", "rock_boulder_dry", teinte=(1.0, 0.93, 0.82), echelle=1.3),
+        moellon=p("mt_moellon", "rock_boulder_dry", teinte=(0.66, 0.62, 0.55), echelle=1.3),
         sac=p("mt_sac", "hessian_230", teinte=(1.0, 0.95, 0.85), echelle=0.45),
         tole=p("mt_tole", "rusty_corrugated_iron", echelle=1.5, rug=0.8),
         blanc=p("mt_blanc", "white_planks_clean", teinte=(1.0, 0.98, 0.93), echelle=1.6),
-        toit_sombre=p("mt_toit_sombre", "rough_wood", teinte=(0.82, 0.78, 0.76), echelle=1.1),
+        toit_sombre=p("mt_toit_sombre", "weathered_brown_planks", teinte=(0.28, 0.27, 0.29), echelle=0.9),
         joint=E.uni("mt_joint", (0.30, 0.25, 0.18), rug=0.95),
         mortier=E.uni("mt_mortier", (0.13, 0.11, 0.085), rug=1.0),
         rouge=E.uni("mt_rouge", (0.16, 0.012, 0.012), rug=0.9),
@@ -55,7 +56,7 @@ def mats():
         laine=E.uni("mt_laine", (0.22, 0.035, 0.025), rug=0.95),
         laine2=E.uni("mt_laine2", (0.04, 0.075, 0.11), rug=0.95),
         creme=E.uni("mt_creme", (0.62, 0.52, 0.34), rug=0.7),
-        braise=E.uni("mt_braise", (1.0, 0.22, 0.03), rug=0.8, emis=6.0),
+        braise=E.uni("mt_braise", (1.0, 0.22, 0.03), rug=0.8, emis=60.0),
         flamme=E.matiere("mt_flamme", "flamme"),
         paille=E.matiere("mt_herbe", "herbe"),
     )
@@ -552,24 +553,252 @@ def interieur_cabane(m, R, lx, ly, zs, zm):
 AXE = 0.65          # hauteur de l'axe de la roue au-dessus du plancher du moulin : ses aubes trempent dans la rivière
 
 
+_ROCHERS = []
+_POSES = []          # les triangles des rochers posés au seuil : l'eau les épouse
+
+
+def rochers_scannes():
+    """Quelques rochers photogrammétriques (Poly Haven), décimés, couchés sur leur plus petite épaisseur et ramenés à un cube de 1 m.
+    Renvoie [(V, F, UV, matériau glTF)]."""
+    if _ROCHERS:
+        return _ROCHERS
+    ph, bay = E.A / "montagne" / "models", E.A / "bayou" / "models"
+    for f, noms in ((ph / "boulder_01" / "boulder_01.gltf", ("boulder_01",)),
+                    (ph / "rock_moss_set_02" / "rock_moss_set_02.gltf", ("rock_moss_set_02_rock07", "rock_moss_set_02_rock10", "rock_moss_set_02_rock08")),
+                    (bay / "rock_moss_set_01" / "rock_moss_set_01.gltf", ("rock_moss_set_01_rock03", "rock_moss_set_01_rock04")),
+                    (ph / "rock_07" / "rock_07.gltf", ("rock_07",))):
+        R = E.importe_gltf(f)
+        for nom in noms:
+            V, F, UV, mi, mats_ = R[nom]
+            me = bpy.data.meshes.new("caillou")
+            me.from_pydata(V.tolist(), [], F.tolist())
+            me.uv_layers.new().data.foreach_set("uv", np.asarray(UV, np.float32).ravel())
+            ob = bpy.data.objects.new("caillou", me)
+            bpy.context.scene.collection.objects.link(ob)
+            md = ob.modifiers.new("d", "DECIMATE")
+            md.ratio = min(1.0, 1400 / max(len(F), 1))
+            bm = bmesh.new()          # les scans sont découpés aux coutures : sans les recoudre, la réduction cale
+            bm.from_mesh(me)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+            bm.to_mesh(me)
+            bm.free()
+            ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            m2 = ev.to_mesh()
+            m2.calc_loop_triangles()
+            nt = len(m2.loop_triangles)
+            V2 = np.empty(len(m2.vertices) * 3, np.float32)
+            m2.vertices.foreach_get("co", V2)
+            F2, lo = np.empty(nt * 3, np.int32), np.empty(nt * 3, np.int32)
+            m2.loop_triangles.foreach_get("vertices", F2)
+            m2.loop_triangles.foreach_get("loops", lo)
+            uv = np.empty(len(m2.loops) * 2, np.float32)
+            m2.uv_layers[0].data.foreach_get("uv", uv)
+            UV2 = uv.reshape(-1, 2)[lo].reshape(-1, 3, 2).copy()
+            ev.to_mesh_clear()
+            bpy.data.objects.remove(ob)
+            V2 = V2.reshape(-1, 3)
+            V2 = V2 - (V2.max(0) + V2.min(0)) / 2
+            ordre = np.argsort(np.ptp(V2, axis=0))          # petite, moyenne, grande dimension -> z, x, y
+            P = np.stack([V2[:, ordre[1]], V2[:, ordre[2]], V2[:, ordre[0]]], 1)
+            M_ = np.zeros((3, 3))
+            M_[0, ordre[1]] = M_[1, ordre[2]] = M_[2, ordre[0]] = 1
+            if np.linalg.det(M_) < 0:          # une permutation impaire retournerait les faces
+                P[:, 0] = -P[:, 0]
+            E.log("rocher", nom, len(F), "->", nt)
+            _ROCHERS.append((P / np.ptp(P, axis=0), F2.reshape(-1, 3), UV2, mats_[0]))
+    return _ROCHERS
+
+
+def roche_posee(m, c, dims, cap=0.0, tx=0.0, ty=0.0, mouille=True, k=None):
+    """Un rocher scanné de dimensions dims (profondeur, largeur, hauteur) centré en c ; plus sombre et luisant s'il est près de l'eau."""
+    R = rochers_scannes()
+    V, F, UV, mg = R[int(rng.integers(len(R))) if k is None else k]
+    V = (V * np.array(dims, np.float32)) @ (rz(cap) @ ry(ty) @ rx(tx)).T + np.array(c, np.float32)
+    mat = E.mat_gltf(mg, "mt_sm" if mouille else "mt_ss", "roche", mousse=0.75 if mouille else 0.85, teinte=[0.50, 0.50, 0.47] if mouille else [0.48, 0.47, 0.42],
+                     rug=0.42 if mouille else 0.85)
+    v = rng.uniform(0.75, 1.15)
+    z = V[F][:, :, 2]
+    sombre = 0.5 + 0.5 * np.clip((z - 0.1) / 0.5, 0, 1) if mouille else np.ones_like(z)          # la pierre baignée est noire
+    _POSES.append((V, F))
+    m.ajoute(V, F, UV, mat, (v * sombre)[:, :, None] * np.array((1.0, rng.uniform(0.97, 1.03), rng.uniform(0.92, 1.04)), np.float32))
+
+
+HAUT = 2.8          # la chute au seuil : amont - aval (BARRAGE dans montagne_plan.py)
+# les échancrures de la crête, par où l'eau passe : (position en travers, largeur) ; ailleurs les pierres restent au sec
+ECHANCRURES = ((-3.9, 1.0), (-1.3, 1.9), (1.7, 1.1), (4.1, 0.7))
+
+
+def face(z):
+    """L'avant du seuil, en talus : x (vers l'aval) à la hauteur z."""
+    return 0.0 + (HAUT - z) * 0.40
+
+
 def barrage(R):
-    """Le seuil du moulin : un mur de pierres en travers du torrent, sa crête de dalles et de rondin, deux culées. x vers l'aval, z au-dessus de l'eau d'aval."""
+    """Le seuil du moulin : un talus de gros rochers moussus de toutes tailles, des échancrures dans la crête, des blocs au pied, deux culées.
+    x vers l'aval, z au-dessus de l'eau d'aval. L'eau qui le franchit est un maillage à part (mt_eau_barrage, en coordonnées du monde)."""
     global rng
     rng = np.random.default_rng(43)
+    _POSES.clear()
     m = E.M()
-    haut = 2.8          # la chute : amont - aval (BARRAGE dans montagne_plan.py)
-    mur_moellons(m, R, (-0.35, -6.2), (-0.35, 6.2), -1.4, haut - 0.3, ep=0.5, h=(0.22, 0.4), large=(0.35, 0.8))
-    mur_moellons(m, R, (0.25, -5.6), (0.25, 5.6), -1.4, 0.35, ep=0.4)          # le pied, où l'eau retombe
-    v = -6.1
-    while v < 6.1:          # les dalles de la crête
-        w = float(rng.uniform(0.45, 0.85))
-        moellon(m, R["moellon"], (-0.34, v + w / 2, haut - 0.17), (0.42, w / 2 * 1.03, 0.13), 0.0, col=ton(0.6, 0.95))
-        v += w
-    for s_ in (-1.0, 1.0):          # les culées
-        for k, (y_, z_) in enumerate(((6.35, haut + 0.55), (6.95, haut + 0.2))):
-            mur_moellons(m, R, (-1.5, s_ * y_), (1.0 - 0.3 * k, s_ * y_), -1.4, z_, ep=0.45, h=(0.22, 0.36))
-        rondin(m, (-1.55, s_ * 6.35, haut + 0.62), (1.05, s_ * 6.35, haut + 0.62), 0.12, R["rondin"], 9)
-    E.fait(m, "mt_barrage", lisse=False)
+    mur_moellons(m, dict(R, moellon=R["mortier"]), (-0.75, -6.2), (-0.75, 6.2), -1.4, HAUT - 0.45, ep=0.35, h=(0.3, 0.45), large=(0.5, 0.9))          # le noyau, qu'on ne voit pas
+    z = -0.7          # le talus : assises irrégulières
+    while z < HAUT - 0.55:
+        h = float(rng.uniform(0.42, 0.72))
+        y = -6.3 + float(rng.uniform(-0.2, 0.2))
+        while y < 6.2:
+            w = float(rng.uniform(0.45, 1.25))
+            hh = h * float(rng.uniform(0.8, 1.35))
+            zc = min(z + h / 2 + float(rng.uniform(-0.12, 0.12)), HAUT - 0.25 - hh / 2)
+            d = float(rng.uniform(0.7, 1.05))
+            roche_posee(m, (face(zc) - d / 2 + float(rng.uniform(-0.1, 0.14)), y + w / 2, zc), (d, w * 1.18, hh * 1.15), float(rng.uniform(-0.5, 0.5)),
+                        float(rng.uniform(-0.25, 0.25)), float(rng.uniform(-0.3, 0.2)))
+            y += w * 0.92
+        z += h * 0.88
+    y = -6.3          # la crête : des pierres plus plates ; sous les échancrures, elles restent sous l'eau
+    while y < 6.2:
+        w = float(rng.uniform(0.45, 0.95))
+        yc = y + w / 2
+        noyee = any(abs(yc - e) < le / 2 + w * 0.25 for e, le in ECHANCRURES)
+        dessus = HAUT - float(rng.uniform(0.1, 0.16)) if noyee else HAUT + float(rng.uniform(0.04, 0.32))
+        h = float(rng.uniform(0.4, 0.55))
+        roche_posee(m, (-0.3 + float(rng.uniform(-0.12, 0.12)), yc, dessus - h / 2), (float(rng.uniform(0.75, 1.1)), w * 1.15, h), float(rng.uniform(-0.3, 0.3)),
+                    float(rng.uniform(-0.12, 0.12)), float(rng.uniform(-0.1, 0.1)))
+        y += w * 0.95
+    for i in range(26):          # les blocs tombés au pied
+        y = float(rng.uniform(-6.4, 6.4))
+        d = float(rng.uniform(0.35, 1.1)) if i > 5 else float(rng.uniform(1.0, 1.5))
+        if d > 0.7 and any(abs(y - e) < le / 2 for e, le in ECHANCRURES):
+            d *= 0.55
+        roche_posee(m, (face(0) + float(abs(rng.normal(0.15, 0.55))), y, -d * float(rng.uniform(0.12, 0.3))), (d, d * float(rng.uniform(0.8, 1.3)), d * float(rng.uniform(0.5, 0.75))),
+                    float(rng.uniform(0, 6.3)), float(rng.uniform(-0.3, 0.3)), float(rng.uniform(-0.3, 0.3)))
+    for s_ in (-1.0, 1.0):          # les culées : de gros blocs entassés, qui montent dans la berge
+        for i in range(34):
+            t = float(rng.random())
+            y = s_ * float(rng.uniform(6.2, 8.4 if s_ > 0 else 7.2))
+            z = float(rng.uniform(-0.6, HAUT + 0.55 - 0.45 * max(abs(y) - 6.6, 0)))
+            d = float(rng.uniform(0.6, 1.5))
+            x = float(rng.uniform(-1.7, face(max(z, 0)) + 0.1))
+            roche_posee(m, (x, y, z - d * 0.25), (d, d * float(rng.uniform(0.8, 1.3)), d * float(rng.uniform(0.45, 0.7))), float(rng.uniform(0, 6.3)),
+                        float(rng.uniform(-0.25, 0.25)), float(rng.uniform(-0.25, 0.25)), mouille=z < HAUT - 0.4)
+    E.fait(m, "mt_barrage", lisse=True)
+    eau_du_barrage()
+
+
+def eau_du_barrage():
+    """L'eau qui franchit le seuil : elle glisse dans les échancrures, épouse le talus, se casse sur les ressauts, mousse au pied ; quelques filets ailleurs.
+    UV (en travers, le long) ; couleur R : cœur, V : écume, B : à plat."""
+    from montagne_plan import BARRAGE as B
+    O = np.array((B["x"], B["y"], B["aval"]), np.float32)
+    r = np.random.default_rng(37)
+    nappe_mat = E.matiere("mt_seuil", "chute", opacite=0.78, lueur=0.03, trous=0.62)
+    goutte_mat = E.matiere("mt_seuil_gouttes", "chute", opacite=0.65, lueur=0.03, trous=0.9)
+    mousse_mat = E.matiere("mt_bouillon", "mousse")
+    m = E.M()
+
+    def grille(P, UV, C, mat):
+        nv, nu = P.shape[:2]
+        idx = np.arange(nv * nu).reshape(nv, nu)
+        a, b, c, d = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+        F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+        uv = UV.reshape(-1, 2)
+        m.ajoute(P.reshape(-1, 3) + O, F, uv[F], mat, C.reshape(-1, 3)[F])
+
+    from mathutils.bvhtree import BVHTree
+    sommets, faces, n_ = [], [], 0
+    for V_, F_ in _POSES:
+        sommets += V_.tolist()
+        faces += (F_ + n_).tolist()
+        n_ += len(V_)
+    roc = BVHTree.FromPolygons(sommets, faces)
+    impacts = []
+
+    def devant(y, z):          # la surface de la pierre vue de l'aval
+        hit = roc.ray_cast((face(0) + 3.0, y, z), (-1.0, 0.0, 0.0))[0]
+        return hit.x if hit is not None else face(z) - 0.25
+
+    def dessus(x, y):
+        hit = roc.ray_cast((x, y, HAUT + 2.0), (0.0, 0.0, -1.0))[0]
+        return hit.z if hit is not None else 0.0
+
+    def filet(yc, demi, avance, mat, force, haut=HAUT, nu=9):
+        """Un filet du haut de la crête au pied, posé sur la pierre : il passe la lèvre, suit les bosses, rejaillit sur les ressauts et s'élargit."""
+        ph = float(r.uniform(0, 6.3))
+        u = np.linspace(-1, 1, nu)
+        zs = np.concatenate([np.arange(haut - 0.12, 0.02, -0.075), [-0.03]])
+        lx_ = [-0.95, -0.55, -0.15]          # la lèvre : à plat sur la crête
+        nv = len(lx_) + len(zs)
+        P = np.zeros((nv, nu, 3), np.float32)
+        saut = np.zeros((nv, nu))
+        for c, q in enumerate(u):
+            y0_ = yc + q * demi
+            for k, x in enumerate(lx_):
+                P[k, c] = (x + avance * 0.3, y0_, max(haut + 0.012, dessus(x, y0_) + 0.025))
+            x_av = lx_[-1]
+            for k, z in enumerate(zs):
+                t = 1.0 - z / haut
+                y = yc + q * demi * (0.85 + 0.5 * t ** 1.5) + 0.06 * math.sin(t * 9 + ph * 2) + 0.02 * math.sin(t * 31 + q * 4)
+                x = devant(y, max(z, 0.02)) + 0.045 + avance
+                libre = x_av - 0.035          # l'eau qui tombe ne revient guère vers le mur
+                if x > x_av + 0.13 and k > 2:
+                    saut[len(lx_) + k, c] = 1.0
+                    if nu > 3 and c % 3 == 0:
+                        impacts.append((x, y, z))
+                x = max(x, libre)
+                P[len(lx_) + k, c] = (x, y, z)
+                x_av = x
+        P[1:-1, :, 0] = 0.25 * P[:-2, :, 0] + 0.5 * P[1:-1, :, 0] + 0.25 * P[2:, :, 0]
+        if nu > 4:
+            P[:, 1:-1, 0] = 0.25 * P[:, :-2, 0] + 0.5 * P[:, 1:-1, 0] + 0.25 * P[:, 2:, 0]
+        long_ = np.concatenate([np.zeros((1, nu)), np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2), axis=0)])
+        U = np.broadcast_to(u[None, :], (nv, nu))
+        UV = np.stack([U * demi + yc, long_], 2)
+        T = np.broadcast_to(np.linspace(0, 1, nv)[:, None], (nv, nu))
+        plat = (np.arange(nv) < len(lx_))[:, None] * np.ones((nv, nu))
+        coeur = (1 - np.abs(U) ** 2.0) * force * np.where(plat > 0, np.clip(T * 6, 0, 1), 0.72 + 0.28 * np.sin(U * 5 + T * 13 + ph))
+        eclat = np.maximum(saut, np.roll(saut, 1, 0))
+        eclat = np.maximum(eclat, 0.6 * np.roll(saut, 2, 0))
+        pied = np.clip((0.5 - P[:, :, 2]) / 0.45, 0, 1)
+        ecume = np.where(plat > 0, 0.02, 0.85 * eclat + pied * 0.9 + 0.04)
+        C = np.stack([np.clip(coeur, 0, 1), np.clip(ecume, 0, 1) * (1 - np.abs(U) ** 4), plat], 2)
+        grille(P, UV, C, mat)
+
+    for e, le in ECHANCRURES:
+        filet(e, le * 0.52, 0.0, nappe_mat, 0.8, nu=max(9, int(le * 11)))
+        for k in range(int(2 + le * 3)):
+            filet(e + float(r.uniform(-0.45, 0.45)) * le, float(r.uniform(0.05, 0.17)), float(r.uniform(0.02, 0.07)), nappe_mat if k % 2 else goutte_mat, 1.0, nu=5)
+    for _ in range(14):          # des filets perdus entre les pierres
+        filet(float(r.uniform(-5.6, 5.4)), float(r.uniform(0.025, 0.08)), float(r.uniform(0.0, 0.04)), goutte_mat, 0.9, haut=HAUT - 0.05, nu=3)
+
+    # au pied : une nappe d'écume qui s'étire, des bouillons en relief, des gouttes qui sautent
+    u, v = np.linspace(-1, 1, 61), np.linspace(0, 1, 12)
+    U, V_ = np.meshgrid(u, v)
+    y = U * 5.8
+    force = np.zeros_like(y)
+    for e, le in ECHANCRURES:
+        force = np.maximum(force, np.exp(-((y - e) / (le * 0.75)) ** 4) * min(1.0, 0.4 + le * 0.5))
+    x = face(0) + 0.0 + V_ * (0.8 + 2.4 * force + 0.25 * np.sin(y * 3.1))
+    z = 0.03 + 0.07 * force * np.clip(1 - V_ / 0.35, 0, 1)
+    grille(np.stack([x, y, z], 2), np.stack([y, V_ * 3.0], 2), np.stack([0.62 * force * (1 - V_) ** 1.5, force * (1 - V_) ** 0.9, np.ones_like(U)], 2), nappe_mat)
+    V0, F0 = E.icosphere(1)
+    for x_, y_, z_ in impacts:          # là où l'eau frappe une pierre : quelques éclats
+        for _ in range(7):
+            c = np.array((x_ + float(abs(r.normal(0.03, 0.07))), y_ + float(r.normal(0, 0.09)), z_ + float(r.normal(0.02, 0.07))))
+            s_ = float(r.uniform(0.003, 0.008))
+            m.ajoute(c + np.array(((0, -s_, 0), (0, s_, 0), (0, 0, s_ * 4.0))) + O, ((0, 1, 2),), np.array(((0, 0), (s_, 0), (0, s_)))[None] + r.random(2) * 4, goutte_mat,
+                     np.array(((1.0, 0.9, 1.0),) * 3))
+    for e, le in ECHANCRURES:
+        for _ in range(int(14 * le)):
+            d = float(r.uniform(0.05, 0.17))
+            c = np.array((face(0) + 0.12 + float(abs(r.normal(0, 0.28))), e + float(r.normal(0, le * 0.33)), float(r.uniform(-0.02, 0.05))))
+            V = V0 * np.array((d, d * 1.2, d * float(r.uniform(0.22, 0.4)))) * (1 + 0.25 * (r.random((len(V0), 1)) - 0.5)) + c
+            col = np.array((float(r.uniform(0.55, 0.95)), 0.4, 0.0), np.float32)
+            m.ajoute(V + O, F0, (V[:, :2])[F0], mousse_mat, col)
+        for _ in range(int(70 * le)):          # les gouttes : de petits éclats
+            c = np.array((face(0) + 0.05 + float(abs(r.normal(0, 0.3))), e + float(r.normal(0, le * 0.35)), float(r.random() ** 2.2 * 0.6)))
+            s = float(r.uniform(0.003, 0.009))
+            V = c + np.array(((0, -s, 0), (0, s, 0), (0, 0, s * 4.5)))
+            m.ajoute(V + O, ((0, 1, 2),), np.array(((0, 0), (s, 0), (0, s)))[None] + r.random(2) * 4, goutte_mat, np.array(((1.0, 0.9, 1.0),) * 3))
+    E.fait(m, "mt_eau_barrage", lisse=True)
 
 
 def moulin(R):
@@ -651,7 +880,7 @@ def moulin(R):
     mur_moellons(m, R, (lx + 2.3, -0.45), (lx + 2.3, 0.45), -2.0, AXE - 0.17, ep=0.2)          # le massif, dans la rivière
 
     # le bief : une auge de planches qui descend de l'amont jusqu'au-dessus de la roue, sur des piles de rondins entrecroisés
-    xw, z0f, fin_ = 4.9, 1.35, 12.5          # la prise d'eau est dans la retenue, en amont du seuil
+    xw, z0f, fin_ = 4.9, 1.29, 12.5          # la prise d'eau est dans la retenue, en amont du seuil
     zf = lambda y: z0f + 0.015 * (y - 1.85)
     y = 1.85
     while y < fin_:
@@ -729,15 +958,39 @@ def moulin(R):
         a, b, c, d = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
         F = np.concatenate([np.stack([a, c, b], 1), np.stack([a, d, c], 1)])
         m.ajoute(V.reshape(-1, 3), F, uv[F], mat, col[F])
-    nappe([(xw, y, zf(y) + 0.12) for y in np.linspace(fin_ + 0.3, 1.85, 30)], 0.43, riv, lambda k, q: (0.2 + 0.4 * max(0, k - 0.88) * 8, abs(q), 0))
-    z_l = zf(1.85) + 0.12          # la lèvre du bief
+    nappe([(xw, y, zf(y) + 0.175) for y in np.linspace(fin_ + 0.3, 1.85, 30)], 0.44, riv, lambda k, q: (0.22 + 0.5 * max(0, k - 0.88) * 8, abs(q), 0))
+    fil = E.matiere("mt_bief_fil", "chute", opacite=0.55, lueur=0.03, trous=0.5)          # des filets clairs à la surface : l'eau file
+    nappe([(xw, y, zf(y) + 0.18) for y in np.linspace(fin_ - 0.5, 1.85, 40)], 0.40, fil, lambda k, q: (0.13 + 0.3 * k ** 4 + 0.09 * math.sin(k * 40 + q * 9), 0.08 * k ** 2, 1.0), 9)
+    gt = E.matiere("mt_seuil_gouttes", "chute", opacite=0.65, lueur=0.03, trous=0.9)
+    rg = np.random.default_rng(8)
+    for k_, y_ in enumerate((2.35, 3.6, 4.9, 5.3, 7.9, 9.4, 10.2)):          # l'auge fuit : des filets tombent jusqu'à la rivière
+        x_ = xw + (0.52 if k_ % 3 else -0.52)
+        z_ = zf(y_) + 0.1
+        demi = float(rg.uniform(0.012, 0.04))
+        nappe([(x_ + 0.02 * math.sin(t * 7 + k_), y_ + 0.015 * math.sin(t * 11), z_ - (z_ + 1.2) * t ** 1.6) for t in np.linspace(0, 1, 16)], demi, gt,
+              lambda k, q: (0.9 * (1 - q * q), 0.2 + 0.8 * max(0, k - 0.85) * 6, 0.0), 3)
+    for _ in range(420):          # éclaboussures : sous la lèvre du bief et là où la roue entre dans la rivière
+        if rg.random() < 0.3:
+            c = np.array((xw + rg.normal(0, 0.28), rg.uniform(1.45, 1.95), rg.uniform(0.4, 1.35)))
+        else:
+            c = np.array((xw + rg.normal(0, 0.42), rg.normal(0.2, 0.95), -1.18 + rg.random() ** 2.2 * 0.65))
+        s_ = float(rg.uniform(0.003, 0.009))
+        m.ajoute(c + np.array(((0, -s_, 0), (0, s_, 0), (0, 0, s_ * 5.0))), ((0, 1, 2),), np.array(((0, 0), (s_, 0), (0, s_)))[None] + rg.random(2) * 4, gt,
+                 np.array(((1.0, 0.8, 1.0),) * 3))
+    z_l = zf(1.85) + 0.175          # la lèvre du bief
     nappe([(xw, 1.85 - 0.26 * math.sin(t * 1.57), z_l - 0.5 * t * t) for t in np.linspace(0, 1, 9)], 0.42, chu, lambda k, q: (0.45 * (1 - q * q), 0.1 + 0.25 * k, 0))
     rf = np.random.default_rng(6)
-    for j in range(11):          # l'eau emportée par les augets : des filets minces qui suivent la roue jusqu'à la rivière
+    voile = E.matiere("mt_roue_voile", "chute", opacite=0.72, lueur=0.06, trous=0.7)
+    for ray, haut, bas, demi, ph in ((2.085, z_l - 0.2, -1.22, 0.58, 0.0), (1.82, z_l - 0.5, -1.15, 0.46, 2.1)):
+        nappe([(xw + 0.03 * math.sin(t * 8 + ph), math.sqrt(max(ray * ray - (haut - (haut - bas) * t - AXE) ** 2, 0.09)) + 0.035 * math.sin(t * 40 + ph),
+                haut - (haut - bas) * t) for t in np.linspace(0, 1, 30)], demi, voile,
+              lambda k, q: ((0.55 + 0.25 * math.sin(k * 46 + q * 3)) * (1 - q * q) * min(1.0, k * 4), 0.1 + 0.5 * k ** 3, 0.0), 11)
+    for j in range(26):          # l'eau emportée par les augets : des filets minces qui suivent la roue jusqu'à la rivière
         dx, ray, demi = rf.uniform(-0.38, 0.38), rf.uniform(1.62, 2.0), rf.uniform(0.03, 0.11)
         haut, bas, ph = rf.uniform(0.55, z_l - 0.3), rf.uniform(-1.22, -0.5), rf.uniform(0, 6.28)
         if j < 3:
             haut, bas = z_l - 0.3, -1.22
+        demi *= 1.35 if j < 8 else 0.8
         nappe([(xw + dx + 0.05 * math.sin(t * 9 + ph), math.sqrt(max(ray * ray - (haut - (haut - bas) * t - AXE) ** 2, 0.09)) + 0.03 * math.sin(t * 23 + ph * 3),
                 haut - (haut - bas) * t) for t in np.linspace(0, 1, 18)], demi, chu, lambda k, q: (0.36 * (1 - q * q) * min(1.0, k * 4), 0.3 * k ** 2, 0), 3)
     # l'écume au pied de la roue, emportée vers l'aval (-y)
@@ -1084,7 +1337,8 @@ def tout(export):
     cabane(R, "mt_cabane_b", 22, False)
     cabane(R, "mt_cabane_c", 23, False)
     E.fait(FLAMMES, "mt_flammes", lisse=False)
-    moulin(R)
+    moulin(dict(R, bardeau=E.photo("mt_bardeau_moulin", "rough_wood", teinte=(1.95, 1.82, 1.62), echelle=1.1),          # bardeaux de fente grisés par les ans
+                moellon=E.photo("mt_moellon_moulin", "rock_boulder_dry", teinte=(0.42, 0.39, 0.34), echelle=1.3, mousse=0.42, rug=0.9)))
     barrage(R)
     chapelle(R)
     ouvrages(R)

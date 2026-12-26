@@ -183,6 +183,12 @@ float banc=s.n(float2(z*.021, 3.0))*.6+s.n(float2(z*.067, 9.0))*.4;
 float2 q=float2(WP.x+WP.y, WP.z*2.3)*.012; float f=abs(s.n(q+s.n(q*2.1))-.5);
 float g2=abs(s.n(float2(WP.x-WP.y*.7, WP.z*.9)*.031)-.5);
 return (.62+.76*banc)*lerp(.38,1.0,smoothstep(.0,.055,f))*lerp(.6,1.0,smoothstep(.0,.05,g2));""", dict(WP=WP, Roc=a_roc), 1, "strates")
+    bief = g.custom(BRUIT + """float z=smoothstep(4200.0, 2800.0, length(WP.xy-float2(-53500.0, 2200.0)));
+float niv=WP.x<-54800.0?5430.0:5150.0;
+float h=WP.z + (s.n(WP.xy*.011)-.5)*34.0 + (s.n(WP.xy*.047)-.5)*14.0;
+float d=WP.y-2000.0; float l=d<0.0?smoothstep(2200.0, 1500.0, -d):smoothstep(850.0, 550.0, d);
+return float3(z, z*smoothstep(niv+52.0, niv+10.0, h), z*l*smoothstep(niv+400.0, niv+310.0, h));""", dict(WP=WP), 3, "bief")
+    strates = g.lerp(strates, 1.0, bief.r)          # pas de fissures de falaise au fond de la retenue ni sur ses berges
     roc = roc * grain * strates * g.lerp((.82, .82, .84), (1.08, 1.03, .95), n.r)
     # (grain et mousse calculés : des lectures de texture en moins, la matière du sol est la plus chère de la carte)
     mouss_r = g.custom(BRUIT + "float2 p=float2(WP.x+WP.y*.6, WP.z+WP.y*.4); return lerp(float3(.030,.040,.014), float3(.085,.070,.024), s.n(p*.0071+3))*(.35+1.3*(s.n(p*.028)*.45+s.n(p*.11)*.35+s.n(p*.41)*.2));", dict(WP=WP), 3, "mousse_roc")
@@ -209,6 +215,11 @@ return float4(roc, sen, pre, galet);""", dict(WP=WP, N=VN, M=M), 4, "masques")
     c = g.lerp(c, c * (.42, .50, .30), g.sat(chute * masques.r) * .9)
     c = g.lerp(c, mousse * .55, chute * g.lerp(.25, .9, gorge_m) * masques.r * .8)
     mouille = g.sat(g.ss(60., 0., WP.z) * g.ss(.1, .4, M.b) + chute * .85 + g.ss(.35, .8, M.b) * .45)
+    # les berges de la rivière du moulin : feuilles noires et mousse, pas l'herbe rase du pré
+    c = g.lerp(c, g.lerp(litiere * .9, mousse * .8, g.ss(.45, .68, n.g_)), bief.b * .9)
+    # au bord de la rivière du moulin : une bande de vase et de graviers mouillés au ras de l'eau (retenue à 54,3 m, aval à 51,5 m)
+    c = g.lerp(c, g.lerp(terre * .50, galets * .55, g.ss(.42, .62, n.g_)), bief.g_ * .85)
+    mouille = g.sat(mouille + bief.g_ * .75)
     c = c * g.lerp(1.0, .52, mouille)
     # le couvert au loin : des couronnes en cellules de 9 m, chacune sa couleur et son relief
     loin = g.custom(BRUIT + """float2 p=WP.xy;
@@ -238,6 +249,7 @@ return float4(col, ff);""", dict(WP=WP, CP=CP, R=masques.r, Pre=masques.b), 4, "
     pl = pluie(g)
     g.sortie("base", c * g.lerp(1.0, .55, pl * g.lerp(1.0, .4, loin.a)))
     rug = g.lerp(g.lerp(.93, .70, masques.r), .24, g.sat(g.lerp(mouille * .45, mouille, g.ss(60., 0., WP.z)) * g.lerp(1.0, .45, masques.r) + chute * .4 + pl * .7))
+    rug = g.lerp(rug, .30, bief.g_ * .6)
     g.sortie("rug", g.lerp(rug, .95, loin.a))
     # le reflet rasant blanchissait les cours et les sentiers près de l'eau : presque pas de reflet sur la terre qui n'est que fraîche
     trempe = g.sat(g.ss(60., 0., WP.z) * g.ss(.1, .4, M.b) + chute * .85)
@@ -495,6 +507,12 @@ return normalize(float3(-n,1));""", dict(WP=WP, T=T, CP=CP, P=pl), 3, "rides")
     return fini(m)
 
 
+# hachage entier, exact : avec le hachage à virgule, deux pixels voisins ne tiraient pas le même nombre pour le même nœud loin le long du courant,
+# et la pente du bruit sautait le long de lignes régulières, bien visibles sur l'eau calme
+BRUIT_EXACT = BRUIT.replace("float h(float2 p){p=frac(p*float2(.1031,.1030)); p+=dot(p,p.yx+33.33); return frac((p.x+p.y)*p.y);}",
+                            "float h(float2 p){uint2 q=uint2(int2(floor(p+.5))); uint m=(q.x*1597334673u)^(q.y*3812015801u); m*=1597334673u; return float(m>>8)*(1.0/16777216.0);}")
+
+
 def maitre_riviere():
     """Torrent : eau claire qui file sur les galets, remous et écume dans les passages raides et près des bords. UV : travers et long, en m/10."""
     m, g = nouveau("M_MRiviere", tangent_space_normal=False)
@@ -502,7 +520,7 @@ def maitre_riviere():
     vc = g.colsommet()
     pl = pluie(g)
     # UV en mètres ; l'import FBX retourne v : la distance le long du courant est 1 - U.y
-    r = g.custom(BRUIT + """float2 q=float2(U.x, 1.0-U.y);
+    r = g.custom(BRUIT_EXACT + """float2 q=float2(U.x, 1.0-U.y);
 float pot=V.r;
 float v=1.35;          // constante : une vitesse qui suit une couleur de sommet dessine ses courbes de niveau dès que T grandit
 float2 def=float2(s.n(q*1.7+float2(0,-T*1.6)), s.n(q*1.7+float2(5.2,-T*1.6)))-.5;          // l'eau tourbillonne
@@ -522,7 +540,7 @@ float2 n=s.g(float2(q.x*3.4, q.y*1.3-T*v*1.6)+def)*.042*(1+2.2*pot) + s.g(float2
  + s.g(float2(q.x*15.0, q.y*13.0-T*v*13.0))*.011*saturate(1-length(CP-WP)/3000.0);
 n.y+=sin((q.y + (s.n(q*2.3)-.5)*.5)*21.0)*.11*smoothstep(.1,.5,pot)*(1-mousse);
 n+=s.g(q*9.0+float2(0,-T*v*9.0))*.09*mousse;          // le relief de l'écume
-n+=s.g(float2(q.x*2.2, q.y*1.6-T*v*1.9)+def)*.05*V.b;          // devant le moulin : des rides qui accrochent le ciel
+n+=(s.g(float2(q.x*2.2, q.y*1.6-T*v*1.9)+def)*.065 + s.g(float2(q.x*5.3, q.y*3.7-T*v*3.3)-def)*.03)*V.b;          // devant le moulin : des rides qui accrochent le ciel
 return float4(-n, mousse, e);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "courant")
     g.sortie("base", g.lerp((.008, .010, .009), (.66, .70, .70), r.b) * g.lerp(1.0, g.lerp(.55, 1.22, r.a), r.b))
     g.sortie("rug", g.lerp(.025, .75, r.b))
