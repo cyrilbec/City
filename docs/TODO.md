@@ -6,6 +6,16 @@
 - Agents l'un après l'autre, sauf demande de l'utilisateur. Commit : `git commit -m "..." -- <ses fichiers>`.
 - Ancienne liste (retirée le 25/12/2026 à la demande de l'utilisateur) : `git show 0b1ff39:docs/TODO.md`.
 
+## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
+
+Dans l’ordre, un lot commité avant le suivant ; au moins 4 passes partout ; aucun téléchargement, aucune arme (la session « armes » s’en charge), pas de production en masse.
+
+1. Essai en jeu des 4 animaux au village du bayou, avec leurs sons (agent lancé).
+2. Contrôler et commiter les 10 objets, puis les importer au village avec s’asseoir, porter, ouvrir.
+3. Reprendre les points faibles vus en jeu (plumes du héron et de la poule d’abord), mesurer avec `perf.py` quand la machine est calme.
+4. S’il reste du temps et qu’Unreal est libre : finir la construction de la grande carte (`python tools/socle.py --unreal`, environ 3 h), lointains compris.
+5. Au matin : captures, mesures, défauts, commande pour essayer.
+
 ## 1. Route du fleuve
 
 Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. Lieux et personnes inventés.
