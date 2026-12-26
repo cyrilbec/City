@@ -125,7 +125,7 @@ Règles dans `TON_ADULTE.md`, choix dans `DILEMMES.md`, mémoire dans `MEMOIRE.m
 
 **34. La limite levée et la légende.** Jack peut maintenant tuer quelqu'un de désarmé. La bible règle par la jauge de légende ce que les complices pensent de lui ; elle ne prévoyait pas un Jack qui torture. Jusqu'où les deux fins du canon tiennent-elles ? Un Jack très sombre peut-il encore « mourir en légende » avec un nom « propre » ?
 *Proposition* : oui, et c'est le plus noir des dénouements : la ville chante un saint, et le joueur sait. Le ton de la fin change, pas la fin.
-**Décidé par l'utilisateur le 26/12/2026** : **une troisième fin pour le Jack sombre**, ni légende ni aveu : il finit seul, sans sa fille ni ses complices. Proposition écrite dans `TON_ADULTE.md`, point 8 (« Rester mort »), à valider : le seuil, le sort de Gus et le titre sont de moi.
+**Décidé par l'utilisateur le 26/12/2026** : **une troisième fin pour le Jack sombre**, ni légende ni aveu : il finit seul, sans sa fille ni ses complices. Proposition écrite dans `TON_ADULTE.md`, point 8 (« Rester mort »), à valider : la valeur du seuil, le sort de Gus et le titre sont de moi. Décidé aussi le même jour : à −50 de légende ou moins, c'est **la seule fin possible**.
 
 **35. L'homme du prologue vit (X2).** La préparation le disait mort et enterré par Moses. La version adulte le garde vivant, paralysé, caché. L'indice de Moses (la chevalière) ne change pas. À confirmer, car cela donne un témoin au guet-apens : il ne connaît que Calliope.
 

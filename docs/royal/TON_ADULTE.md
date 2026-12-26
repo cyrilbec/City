@@ -120,7 +120,7 @@ Rien de ceci n'est fait.
 
 ## 8. La troisième fin : rester mort
 
-Décision de l'utilisateur, le 26/12/2026 : un Jack qui a tué et torturé des gens sans défense n'a plus les deux fins de la bible. Il en a une troisième, **ni légende ni aveu : il finit seul, sans sa fille ni ses complices.** Ce qui suit est une proposition, à valider. Le titre, le seuil et les détails sont de moi.
+Décision de l'utilisateur, le 26/12/2026 : un Jack qui a tué et torturé des gens sans défense n'a plus les deux fins de la bible. Il en a une troisième, **ni légende ni aveu : il finit seul, sans sa fille ni ses complices.** Il a décidé aussi qu'à ce niveau elle est la seule fin possible. Le reste est une proposition, à valider : le titre, la valeur du seuil et les détails sont de moi.
 
 **Les trois fins** : mourir en légende, vivre en homme, rester mort (*Die a legend. Live a man. Stay dead.*).
 
@@ -129,7 +129,7 @@ Décision de l'utilisateur, le 26/12/2026 : un Jack qui a tué et torturé des g
 - La légende est à −50 ou moins au moment du choix (mission 4.6). C'est déjà le seuil où Felicity et sa bande ne viennent plus, quoi que Jack ait fait pour elles (mission 4.4). Seuil provisoire.
 - À ce niveau, Moses, Doc et Dell ne sont pas venus non plus au dernier casse. Il ne reste que Ruby, qui vient toujours, et parfois Pearl.
 - **Le joueur doit la voir venir.** Trois signes avant le bal : le couplet sombre des fanfares (R10 : *« we don't know you anyway »*) ; les chaises vides que Léontine a quand même sorties au cimetière ; plus aucune bougie sur la tombe.
-- À décider : à ce niveau, la troisième fin est-elle **la seule**, ou s'ajoute-t-elle aux deux autres ? Je propose qu'elle soit la seule. Personne n'est là pour mettre en scène une belle mort, et personne ne croirait un aveu.
+- **À ce niveau, c'est la seule fin** (décision de l'utilisateur, le 26/12/2026). Les deux autres ne sont plus proposées : personne n'est là pour mettre en scène une belle mort, et personne ne croirait un aveu. Au-dessus de −50, la troisième fin n'existe pas.
 
 ### Ce qui se passe
 

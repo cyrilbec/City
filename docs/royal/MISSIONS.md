@@ -323,7 +323,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Mourir en légende** : brûler le dossier, rendre les registres au capitaine avec la preuve contre Gus, et mourir une seconde fois devant un million de personnes (mise en scène selon les complices présents : le fleuve avec Dell, une explosion avec Doc, un échange de corps de papier avec Pearl). Jack quitte la région.
 - **Vivre en homme** : ôter le masque sur la scène, tendre le dossier à Nell Marengo, attendre la police. Wendell Urquhart passe les menottes.
 - Dans les deux cas, dernier plan : le doublon posé sur le mausolée.
-- **Rester mort** (troisième fin, décision du 26/12/2026 ; proposition dans `TON_ADULTE.md`, point 8) : si la légende est à −50 ou moins, Jack ne choisit pas. Il garde les registres et le dossier, règle Gus sans témoin et part seul. Dernier plan : dix semaines de loyer sur la marche du mausolée.
+- **Rester mort** (troisième fin, décision du 26/12/2026 ; proposition dans `TON_ADULTE.md`, point 8) : si la légende est à −50 ou moins, c'est la seule fin : les deux autres ne sont plus proposées et Jack ne choisit pas. Il garde les registres et le dossier, règle Gus sans témoin et part seul. Dernier plan : dix semaines de loyer sur la marche du mausolée.
 
 ---
 
