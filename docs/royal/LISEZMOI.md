@@ -70,7 +70,19 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 3. Écrire en vieilles affaires complètes (version racontée, par qui, où ; version jouable) les quatre griefs et le casse 21.
 4. Dialogues : une seule scène est écrite (`scenes/3.3_le_cercueil.md`, à valider) ; ailleurs, les répliques des fiches sont des échantillons de voix.
 5. Reprendre les contenus au ton adulte : liste en fin de `TON_ADULTE.md`.
+7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : seule la scène 3.3 l'est.
 6. Si `MEMOIRE.md` est retenu : la liste des faits, puis les champs « lit » et « écrit » dans chaque contenu.
+
+## Langues
+
+Décision de l'utilisateur, le 26/12/2026 : **voix en anglais, sous-titres en français et en anglais.**
+
+- La bible demandait d'écrire en français. Cela reste vrai pour les fiches (personnages, missions, questions). **Tout ce que le joueur entend s'écrit d'abord en anglais** : c'est le texte d'origine, celui que l'acteur dit, et le sous-titre anglais.
+- Le sous-titre français suit l'anglais : même sens, mêmes mots simples, rien d'ajouté. Deux lignes d'environ quarante caractères au plus ; une réplique plus longue se coupe en plusieurs sous-titres. Cette longueur est un usage courant, à régler dans le jeu.
+- Ce qui est écrit dans le décor (plaques, lettres, journaux, enseignes) est en anglais à l'image, avec un sous-titre français.
+- Les chansons et les couplets sont chantés en anglais : ils demandent un texte anglais qui rime, le français n'en est que la traduction.
+- Modèle de présentation : `scenes/3.3_le_cercueil.md` (numéro, réplique anglaise, ligne `FR`).
+- À faire : l'anglais des vingt lettres, des dix rumeurs et couplets, des dix rencontres et des répliques d'exemple n'existe pas encore. Et il faut une relecture par quelqu'un dont l'anglais est la langue, si possible de Louisiane.
 
 ## Exigence
 

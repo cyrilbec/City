@@ -138,4 +138,6 @@ Règles dans `TON_ADULTE.md`, choix dans `DILEMMES.md`, mémoire dans `MEMOIRE.m
 
 **41. Le classement du jeu** (PEGI, ESRB) n'a pas été vérifié. Il dépend surtout de ce que les scènes de sexe montrent à l'écran.
 
+**43. Voix en anglais, sous-titres en français et en anglais** (décision du 26/12/2026). L'anglais devient le texte d'origine des dialogues, des lettres et des chansons. Restent à décider : qui relit l'anglais (personne dont c'est la langue ne l'a relu) ; quel accent pour chaque personnage, ce qui renvoie au point 33 ; si les voix sont jouées par des comédiens ou produites par synthèse, et avec quels droits.
+
 **42. Le niveau d'écriture visé.** L'utilisateur demande une histoire digne des meilleurs récits de jeu en monde ouvert. La préparation ne contient encore aucun dialogue : c'est là que ce niveau se jugera. Voir « Exigence » dans `LISEZMOI.md`.
