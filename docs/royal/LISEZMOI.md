@@ -19,8 +19,11 @@ Travail préparé le 26/12/2026 d'après la bible d'histoire de l'utilisateur. *
 | `contenus/rencontres/` | dix rencontres de route | 6 |
 | `PREPARATIONS.md` | le tableau des préparations, mission par mission | 7 |
 | `QUESTIONS.md` | contradictions du canon et questions ouvertes | 8 |
+| `TON_ADULTE.md` | décision du 26/12/2026 : sexe, gore, violence, voie sale ; ce qui change dans la bible, ce qui reste hors du jeu | |
+| `DILEMMES.md` | les huit croisées, choix sans bonne réponse (X1 à X8) | |
+| `MEMOIRE.md` | ce que le jeu retient des actions passées, et ce que cela change aux dialogues, aux choix et aux réactions | |
 
-**Par où commencer** : `QUESTIONS.md`. Onze points sont de vraies contradictions du canon ; les réponses choisies ici conditionnent tout le reste.
+**Par où commencer** : `QUESTIONS.md`. Onze points sont de vraies contradictions du canon ; les réponses choisies ici conditionnent tout le reste. Puis `TON_ADULTE.md`, qui change le ton de l'ensemble.
 
 ## Contrôle
 
@@ -52,8 +55,9 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 
 ## Règles suivies pour écrire
 
-- Jack ne s'en prend jamais à quelqu'un sans défense : dans chaque voie en force, l'adversaire est armé. Aucune option ne récompense le contraire.
-- Chaque mission et chaque lettre a une voie sans mort.
+- **Ton adulte depuis le 26/12/2026** : `TON_ADULTE.md` prévaut sur la bible là où ils diffèrent. Les contenus écrits avant cette date suivent encore l'ancienne règle (Jack ne s'en prend jamais à quelqu'un sans défense ; dans chaque voie en force, l'adversaire est armé) et restent à reprendre.
+- Chaque mission et chaque lettre a une voie sans mort : cela ne change pas. La voie sale s'ajoute, elle ne remplace rien.
+- Le viol n'est ni jouable ni montré ; aucun enfant n'est victime ni témoin.
 - Rien de surnaturel : la tombe « exauce » parce qu'un homme y lit le courrier.
 - Fanfares, enterrement avec musique, sociétés d'entraide, Indiens de Mardi gras : montrés comme des cultures vivantes, d'après les faits de `FAITS.md`.
 - Aucune cible ne porte de nom d'établissement réel ; les noms de personnes inventés sont listés et vérifiés dans `FAITS.md`.
@@ -64,3 +68,17 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 2. Écrire la fiche du dernier casse (question 15).
 3. Écrire en vieilles affaires complètes (version racontée, par qui, où ; version jouable) les quatre griefs et le casse 21.
 4. Dialogues : aucun n'est écrit ; les répliques des fiches sont des échantillons de voix.
+5. Reprendre les contenus au ton adulte : liste en fin de `TON_ADULTE.md`.
+6. Si `MEMOIRE.md` est retenu : la liste des faits, puis les champs « lit » et « écrit » dans chaque contenu.
+
+## Exigence
+
+L'utilisateur vise une histoire du niveau des meilleurs récits de jeu en monde ouvert (il cite *Red Dead Redemption 2*). On n'en emprunte rien : ni nom, ni personnage, ni scène, ni réplique (bible, section 1). Ce que ce niveau demande, et sur quoi relire chaque texte :
+
+- **Les personnages ont raison.** Chacun, Gus compris, défend quelque chose de défendable. Personne n'est là pour être détesté.
+- **Le temps long.** Les scènes calmes (un trajet, un café sur une marche, une chaise qu'on pose) portent l'attachement. On ne coupe pas pour aller plus vite à l'action.
+- **Ce qui est dit n'est pas ce qui est en jeu.** Une réplique qui explique un sentiment est à réécrire.
+- **Les voix se reconnaissent sans le nom.** Si deux personnages peuvent échanger leurs répliques, l'un des deux n'est pas écrit.
+- **Les conséquences sont tardives et précises.** Un choix revient vingt heures plus tard, par un détail, et le joueur se souvient de l'avoir fait.
+- **L'humour et la tendresse tiennent à côté du pire.** Un jeu uniformément noir ne fait plus mal.
+- **Le monde ne tourne pas autour du héros.** Les gens ont un métier, des morts, une semaine à finir.

@@ -5,7 +5,9 @@
 Vérifie que chaque lettre, rumeur, rencontre et casse a ses champs et ses
 rubriques (bible, section 12), que les quarante casses sont bien quarante,
 dans l'ordre des années, avec des présences possibles, et que les renvois
-entre fichiers (L07, R02, T10, C3, « n° 21 ») désignent quelque chose.
+entre fichiers (L07, R02, T10, C3, X5, « n° 21 ») désignent quelque chose,
+et que chaque croisée de DILEMMES.md a sa situation, ce qu'elle oppose et au
+moins deux options.
 Code 1 si un défaut est trouvé.
 """
 import re
@@ -123,12 +125,36 @@ def quarante_casses():
         defaut("QUARANTE_CASSES.md", f"{banques} banques ; le texte en annonce 29")
 
 
+def croisees():
+    """Les choix sans bonne réponse : X1, X2… dans l'ordre, chacun complet."""
+    fichier = RACINE / "DILEMMES.md"
+    if not fichier.exists():
+        return set()
+    texte = fichier.read_text(encoding="utf-8")
+    connus = set()
+    for rang, bloc in enumerate(re.split(r"^### ", texte, flags=re.M)[1:], 1):
+        code = f"X{rang}"
+        if not bloc.startswith(code + " · "):
+            defaut("DILEMMES.md", f"croisée {rang} : titre attendu « {code} · titre »")
+            continue
+        connus.add(code)
+        for champ in ("Où", "Situation", "Ce qui s'oppose", "Canon"):
+            if f"- **{champ}**" not in bloc:
+                defaut(code, f"champ manquant : {champ}")
+        options = re.findall(r"^- \*\*([A-D])\. ", bloc, re.M)
+        if len(options) < 2 or options != list("ABCD")[:len(options)]:
+            defaut(code, "il faut au moins deux options, A, B… dans l'ordre")
+        if f"| {code} |" not in texte:
+            defaut(code, "absente du tableau de tête")
+    return connus
+
+
 def renvois(connus):
     for fichier in sorted(RACINE.rglob("*.md")):
         if fichier.name == "BIBLE.md":
             continue
         texte = fichier.read_text(encoding="utf-8")
-        for code in set(re.findall(r"\b(?:[LRT]\d\d|C[1-9])\b", texte)):
+        for code in set(re.findall(r"\b(?:[LRT]\d\d|[CX][1-9])\b", texte)):
             if code not in connus:
                 defaut(fichier.name, f"renvoi à {code}, qui n'existe pas")
         for numero in re.findall(r"(?:n° |casses? )(\d{1,2})\b", texte):
@@ -137,7 +163,7 @@ def renvois(connus):
 
 
 if __name__ == "__main__":
-    renvois(contenus())
+    renvois(contenus() | croisees())
     quarante_casses()
     for ligne in defauts:
         print(ligne)

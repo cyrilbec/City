@@ -5,7 +5,7 @@ D'après `BIBLE.md`, section 8. L'ordre et le contenu des étapes du canon sont 
 **Lecture d'une fiche**
 - **Force** et **Finesse** : les deux voies de la bible (section 11). Dans les missions sans adversaire, la force est la voie voyante (panache, effraction, bruit) et la finesse la voie discrète. Effets indicatifs : `L` = jauge de légende, `R` = rumeur « il est vivant » (échelles dans `LISEZMOI.md`).
 - **Prépare** : le détail que le joueur voit sans le comprendre, pour le tableau de `PREPARATIONS.md`.
-- Aucune voie ne fait franchir à Jack sa limite : quand il se bat, c'est contre des hommes armés, et il ne contraint jamais quelqu'un de désarmé.
+- **Ton adulte (décision du 26/12/2026)** : ces fiches sont encore au ton d'avant. Une troisième voie, la voie sale (menacer, torturer, tuer quelqu'un de désarmé), est désormais ouverte partout ; elle reste à écrire mission par mission (`TON_ADULTE.md`). Les huit **croisées**, choix sans bonne réponse, sont signalées ci-dessous et écrites dans `DILEMMES.md`.
 
 Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `contenus/casses/`.
 
@@ -66,6 +66,7 @@ Les quatre « derniers coups » de l'acte 2 ont chacun leur fichier dans `conten
 - **Finesse** : attendre que deux pilleurs, venus pour « le trésor de Royal » dont parlent les journaux, cherchent au mauvais endroit, et ouvrir derrière eux. **Force** : les chasser (ils sont armés d'un pistolet et d'une barre) ; `R` +5.
 - **Résultat** : la case est vide. Dans la serrure, la seconde clé, celle de Ruby.
 - **Prépare** : Jack choisit ici son faux nom, en lisant la plaque : Rampart. Des éclats de marbre neuf traînent encore au pied du mausolée, à trente mètres.
+- **Croisée X1** (la tombe d'à côté) : les pilleurs vident les caveaux voisins ; rester caché a un prix.
 
 ### 1.5 Le seul ami
 - **Objectif** : trouver de l'aide chez le seul complice qui n'a rien à lui reprocher.
@@ -111,6 +112,7 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Finesse** : aider Moses à relever la croix renversée par la crue ; il parle. **Force** : deux hommes de Calliope viennent reprendre « ce qui appartenait à leur ami » ; les repousser depuis la barque (`R` +5).
 - **Indice** : la chevalière au pavot, prise au doigt d'un noyé par balle arrivé le 28 octobre. Moses n'a pas pu la passer au doigt de qui que ce soit : il n'est pas de la krewe, il ne l'approche pas. Elle l'innocente.
 - **Prépare** : Jack reconnaît la blessure : c'est sa balle. « Jamais un coup de feu », dit Moses en lui rendant la bague.
+- **Croisée X2** (le témoin) : en version adulte, l'homme n'est pas mort ; la tombe sans nom est vide et il est dans la cale.
 
 ### Fleuve : Dell Hayes
 
@@ -159,6 +161,7 @@ Après chaque complice, un **retour chez Gus** (scènes G1 à G4, plus bas).
 - **Face-à-face** : elle lève les yeux, voit un mort, et sa plume traverse la page du registre. Puis elle se reprend, en comédienne, lui fait remplir toute la fiche, et ne dit « Jack » qu'en lui rendant sa monnaie.
 - **Grief** : vieille affaire jouable, casse 37 (1973). Le joueur donne lui-même le nom au policier.
 - **Prépare** : Pearl corrige sa fausse signature : « Ton R penche. Royal ne penchait jamais. » Elle a, sous verre, une vitrine de passeports « de collection ».
+- **Croisée X3** (la chambre 6), entre PM1 et PM3 : trois chambres de l'hôtel abritent des femmes à qui Pearl fabrique une autre vie.
 
 **PM2. La mallette** : `contenus/casses/C4_la_mallette.md`.
 
@@ -198,7 +201,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Objectif** : se faire engager. « Cherche chauffeur discret, voiture fournie. »
 - **Lieu** : un garage du faubourg. **Passagers** : Felicity à côté, Junior Desire derrière, le chronomètre à la main.
 - **Finesse** : conduire propre, sans une rayure, plus lentement que Junior ne le voudrait. **Force** : conduire comme Royal ; engagé aussi, mais Felicity dit : « Vous conduisez comme lui. C'est dangereux » (`R` +5).
-- **Prépare** : elle tapote deux fois le toit avant de monter. Jack fait le même geste une seconde après, sans la voir.
+- **Prépare** : elle tapote deux fois le toit avant de monter. Jack fait le même geste une seconde après, sans la voir. Le chronomètre de Junior est gravé « E. D. » (prépare la croisée X4).
 
 **F3. Premier trajet**
 - **Objectif** : conduire la bande à son coup (l'argenterie d'une famille de la krewe) et attendre.
@@ -251,6 +254,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Lieu** : route du fleuve, cabane sur pilotis au pied de la digue. **Passager** : Wendell Urquhart, que Jack trouve sur place ; au retour, le jeune policier parle de Finch à un chauffeur qu'il croit inoffensif.
 - **Finesse** : sortir le dossier par la trappe à nasses et filer en barque pendant que les hommes de Calliope mettent le feu à une cabane vide. **Force** : tenir la cabane, à deux, contre six (`L` −3 à −10, `R` +10).
 - **Contenu du dossier** : les quarante casses tels quels (il déverrouille toutes les vieilles affaires), et la dernière page : le commanditaire est nommé. Elle est collée par l'eau ; elle ne se lira qu'en 4.1, une fois séchée. Jack sait seulement que Finch savait.
+- **Croisée X4** (le fils), juste après : le casse 31 nomme le père de Junior parmi les deux morts.
 
 ### 3.5 La rupture
 - **Objectif** : conduire Felicity à son coup suivant. Il n'aura pas lieu.
@@ -258,6 +262,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Déroulé** : elle fait arrêter la voiture, demande son nom. Il le dit. Elle récite le code, descend, part à pied faire le coup seule. Les hommes de Calliope l'attendent.
 - **Finesse** : la suivre par les toits et lui ouvrir une sortie sans se montrer ; elle ne saura jamais (`L` +5). **Force** : arriver au volant et tirer devant elle ; elle est sauve et elle a vu (`L` −5, `R` +15).
 - **Fin de l'acte** : elle ne répond plus. La lettre du dimanche ne vient pas.
+- **Croisée X5** (le guetteur) : en version adulte, les hommes de Calliope tiennent Toot ; les deux voies ci-dessus deviennent trois options, dont aucune ne sauve tout.
 
 ---
 
@@ -300,6 +305,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **La jauge de légende compte aussi** (bible, section 10) : un complice regagné ne vient que si la légende n'est pas trop sombre pour lui. Seuils provisoires : Moses −20, Doc −40, Dell −40, Pearl −60. Felicity et sa bande : légende à +20 ou plus, ou secours discret en 3.5 ; jamais à −50 ou moins.
 - **Finesse** : repérer le *den* en livreur de papier mâché pour les chars, le bal en accordeur, le parcours en balayeur de la ville. **Force** : prendre le cahier de rondes dans le poste de garde du *den*, tenu par deux hommes armés de Calliope (`R` +10 : Calliope sait qu'on vient).
 - Le détail de chaque repérage ira dans la fiche du dernier casse, qui reste à écrire (`QUESTIONS.md`, point 15).
+- **Croisée X6** (le nom sur la pierre) : le service que demande Léontine oblige à décider ce qu'on dit à Urquhart. Le soir du 18, Ruby ouvre sa porte (`TON_ADULTE.md`, point 5).
 
 ### 4.5 Mardi gras
 - **Objectif** : prendre les registres avant Gus, la nuit où la chambre forte doit s'ouvrir.
@@ -308,6 +314,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Temps 2, la poursuite** : Calliope poursuit à travers le défilé, les fanfares, les flambeaux. Aucun passant ne doit être touché : un passant blessé assombrit la légende plus que tout le reste du jeu. Finesse : semer par les rues que la bande a libérées ; force : régler Calliope au milieu du carnaval.
 - **Temps 3, le bal** : cent hommes masqués, identiques. Gus est l'un d'eux. Le joueur le reconnaît à un geste appris depuis le prologue : le bouton de manchette, le verre qu'on sert avant de questionner. Face-à-face sur la scène, derrière le rideau, pendant que Ruby chante devant. Finesse : le reconnaître et l'isoler sans que la salle s'en aperçoive ; force : lui arracher son masque au milieu du bal, ce qui lance sur Jack les lieutenants armés (`R` +15).
 - **Musique** : ce que jouent les fanfares dépend de la jauge de légende (voir rumeurs 09 et 10).
+- **Croisées X7 et X8** : Calliope à terre à la fin de la poursuite ; puis, avant le bal, une page des registres à couper, une seule.
 
 ### 4.6 Le choix
 - **Lieu** : derrière le rideau, les registres dans une main, le dossier de Finch dans l'autre. **Passager** : aucun. Ni force ni finesse ici : c'est le choix de la bible (section 10).

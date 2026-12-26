@@ -124,7 +124,7 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 
 **Façon de parler** : grave, lent, en images de pêche et d'Écriture, sans jamais prêcher Jack : « Je t'ai pardonné en 1971. Ça ne veut pas dire que je veux te voir. » Appelle Jack « Jackson », ce qui n'est pas son nom.
 
-**L'indice, concrètement** : un des tueurs, touché par Jack pendant le guet-apens, a dérivé jusqu'au bayou. Des pêcheurs l'ont amené à la chapelle ; Moses l'a enterré sans nom et a gardé sa chevalière dans le tronc : un pavot au-dessus de trois vagues.
+**L'indice, concrètement** : un des tueurs, touché par Jack pendant le guet-apens, a dérivé jusqu'au bayou. Des pêcheurs l'ont amené à la chapelle ; Moses l'a enterré sans nom et a gardé sa chevalière dans le tronc : un pavot au-dessus de trois vagues. *Version adulte* : l'homme, Lyle, vit encore, caché dans la cale ; la tombe est vide (`DILEMMES.md`, X2).
 
 **Relation à Jack** : il lui a appris la patience et en a reçu six ans de cellule. Il a pardonné sans absoudre : il attend un acte, pas des mots.
 
@@ -265,3 +265,14 @@ Les frères Clouet traînent autour du Nickel Moon dès l'acte 1 ; sur les route
 - **Wendell Urquhart, 33 ans**, inspecteur, ancien équipier de Finch : le seul policier à le chercher. Honnête, mal vu. Auteur de la lettre 19.
 - **Nell Marengo, 29 ans**, journaliste au *Crescent Courier* : c'est elle qui a trouvé « le nouveau Royal ». Dans la fin « vivre en homme », elle reçoit le dossier.
 - **Hollis Gretna**, patron du bac de Dell : contrebandier respectable, cible du dernier coup du fleuve.
+
+### Ajoutés pour le ton adulte (`TON_ADULTE.md`, `DILEMMES.md`)
+
+Prénoms seuls, pour ne désigner personne.
+
+- **Lyle, 26 ans**, gardien au *den* : l'homme que Jack touche pendant le guet-apens. Paralysé, caché par Moses (X2).
+- **Corinne, 34 ans**, et son mari, **shérif adjoint** d'une paroisse du nord : chambre 6 de l'hôtel de Pearl (X3). Pearl fabrique une autre vie à des femmes qui fuient ; c'est ce qu'elle a fait de son talent depuis 1973.
+- **Emile Desire**, mort en 1970, un des deux hommes tués par Jack au casse 31 : le père de Junior, qui porte son prénom et son chronomètre (X4).
+- **Augustin**, condamné à perpétuité pour un incendie de 1967 qu'il n'a pas mis (X8).
+- **Felicity et Toot** : amants par intermittence ; elle part avant le jour, comme son père. Mags le sait et se tait.
+- **Léontine** : une page des registres, datée de 1913, dit de qui elle est la fille (X8). Elle ne l'a jamais demandé.

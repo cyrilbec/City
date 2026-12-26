@@ -77,14 +77,16 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 
 **21. La limite de Jack et le métier de braqueur.** Menacer un guichetier désarmé, est-ce « s'en prendre à quelqu'un sans défense » ? Les vieilles affaires se rejouent.
 *Proposition* : oui, c'en est. Dans les quarante casses, Jack ne menace jamais un employé : il trompe, il contourne, et ne se bat qu'avec des gardes armés.
+*Depuis le 26/12/2026* : vrai pour le passé (les vieilles affaires). Dans le présent, la limite est levée : `TON_ADULTE.md`, point 3.
 
 **22. Les lettres de vengeance.** La bible en prévoit, que le joueur accorde ou non.
 *Proposition* : la cible est toujours armée et dangereuse (L04), ou la demande est une réparation sans violence (L16), ou c'est un piège (L11). Aucune lettre ne propose de frapper quelqu'un de désarmé.
+*Depuis le 26/12/2026* : cette règle tombe ; les lettres de vengeance peuvent viser quelqu'un de désarmé. À réécrire.
 
 **23. Les jauges.** Aucune échelle n'est donnée. « Chaque mort assombrit » la légende, alors que le jeu prévoit des fusillades et que Jack protège Felicity « par les armes ».
 *Proposition* : légende de −100 à +100, rumeur de 0 à 100 (détail dans `LISEZMOI.md`) ; toute mission a une voie sans mort ; en force, on peut désarmer ou blesser. Le prologue ne compte pas. Un passant blessé coûte plus qu'un adversaire tué.
 
-**24. Les enfants.** Cinq contenus font intervenir un enfant (Tibo, L02, L09, L12, et Felicity à onze ans dans le casse 38) : ils écrivent, ils parlent, ils ne sont jamais en danger ni témoins de violence. L'ancienne règle des histoires était « aucun enfant ». À confirmer.
+**24. Les enfants.** Cinq contenus font intervenir un enfant (Tibo, L02, L09, L12, et Felicity à onze ans dans le casse 38) : ils écrivent, ils parlent, ils ne sont jamais en danger ni témoins de violence. L'ancienne règle des histoires était « aucun enfant ». À confirmer. *Depuis le 26/12/2026* : règle gardée et durcie, aucun enfant n'est victime ni témoin d'une scène de violence, de gore ou de sexe.
 
 ## D. Hors de la bible
 
@@ -112,3 +114,28 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 *Proposition* : il ne l'a jamais demandé. Gus lui a dit « une fille », Ruby n'a rien dit, et il ne sait même pas son âge (casse 12). La bande l'appelle « Fee ». Il lit le prénom entier pour la première fois sur le permis, en 3.1.
 
 **33. Les inégalités de couleur.** La section 3 demande de ne pas les effacer. Les textes préparés montrent celles de quartier et de classe (L01, L04, L06, Léontine) ; ils ne disent la couleur de personne, ni ce qu'elle change en 1984 devant un policier, un banquier ou une krewe fermée. C'est un choix d'auteur qui ne m'appartient pas : il faut décider qui est qui (la bande, Ruby et Felicity, Léontine, Moses, Finch), puis réécrire les scènes où cela compte.
+
+## F. Ouvert par le ton adulte (26/12/2026)
+
+Règles dans `TON_ADULTE.md`, choix dans `DILEMMES.md`, mémoire dans `MEMOIRE.md`.
+
+**34. La limite levée et la légende.** Jack peut maintenant tuer quelqu'un de désarmé. La bible règle par la jauge de légende ce que les complices pensent de lui ; elle ne prévoyait pas un Jack qui torture. Jusqu'où les deux fins du canon tiennent-elles ? Un Jack très sombre peut-il encore « mourir en légende » avec un nom « propre » ?
+*Proposition* : oui, et c'est le plus noir des dénouements : la ville chante un saint, et le joueur sait. Le ton de la fin change, pas la fin.
+
+**35. L'homme du prologue vit (X2).** La préparation le disait mort et enterré par Moses. La version adulte le garde vivant, paralysé, caché. L'indice de Moses (la chevalière) ne change pas. À confirmer, car cela donne un témoin au guet-apens : il ne connaît que Calliope.
+
+**36. Le père de Junior (X4).** Un des deux hommes tués au casse 31 devient le père d'un membre de la bande de Felicity. C'est une coïncidence forte ; elle se prépare (le chronomètre gravé) mais elle peut déplaire. Sans elle, la croisée X4 disparaît.
+
+**37. L'hôtel de Pearl (X3).** Lui donner ce rôle (une autre vie pour des femmes qui fuient) dépasse la bible, qui dit seulement « faussaire, tient un hôtel défraîchi ». À confirmer.
+
+**38. Les registres dans la fin « vivre en homme » (X8).** La bible dit où ils vont dans l'autre fin (à la krewe) mais pas dans celle-ci.
+*Proposition* : saisis et mis sous scellés ; presque rien n'en sort. D'où la valeur de la page coupée.
+
+**39. Les quatre derniers coups ont une bonne réponse.** Rester, sacrifier sa voiture, suivre le plan, se brûler : chacun répare la faute. Faut-il les durcir pour qu'ils coûtent aussi, ou les garder comme les seuls endroits du jeu où bien faire est simple ?
+*Proposition* : les garder. Huit croisées suffisent, et le joueur a besoin de quatre endroits où se racheter est possible.
+
+**40. La torture qui ment.** Proposition : une réponse arrachée est parfois fausse, sans que le jeu prévienne. C'est juste, et c'est un risque de frustration. À confirmer.
+
+**41. Le classement du jeu** (PEGI, ESRB) n'a pas été vérifié. Il dépend surtout de ce que les scènes de sexe montrent à l'écran.
+
+**42. Le niveau d'écriture visé.** L'utilisateur demande une histoire digne des meilleurs récits de jeu en monde ouvert. La préparation ne contient encore aucun dialogue : c'est là que ce niveau se jugera. Voir « Exigence » dans `LISEZMOI.md`.

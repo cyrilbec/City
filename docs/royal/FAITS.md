@@ -21,6 +21,7 @@ Deux traditions employées dans les contenus, vérifiées en plus de la liste de
 |---|---|---|---|
 | Indiens de Mardi gras | **Exact** | Chaque membre coud un costume neuf chaque année, à la main, perle par perle, avec des plumes : jusqu'à un an de travail, souvent en famille, repris quelques jours après le dernier Mardi gras. Rôles : *big chief*, *spy boy*, *flag boy*, *wild man*, *big queen*. Sorties : le matin du Mardi gras, la Saint-Joseph, un dimanche de printemps. | Lettre L18. Le costume n'est ni un déguisement ni une marchandise. |
 | Sociétés d'entraide et leurs défilés | **Exact pour l'essentiel** | Les *social aid and pleasure clubs* tenaient lieu d'assurance maladie et obsèques par cotisations. Chacun défile une fois l'an, un dimanche, souvent à la date de sa fondation, fanfare en tête, sur un parcours fixe, de septembre à mai. | Lettre L10. La coutume des tenues neuves chaque année n'a pas été confirmée : elle a été retirée du texte. |
+| Storyville et ses propriétaires | **Exact** | Quartier réservé de la ville, créé par ordonnance municipale en 1897, fermé le 12 novembre 1917 sous la pression fédérale (bases militaires). Des gens respectables et influents y possédaient des maisons et en touchaient les loyers ; les journaux ont publié des listes de propriétaires. Un quartier séparé, pour les Noirs, existait à côté. | `TON_ADULTE.md`, point 5, et croisée X8 : les registres d'une krewe fondée un siècle avant 1984 peuvent garder la trace de ces loyers. Aucune famille réelle n'est nommée. |
 
 ## 2. Dates fixées pour la préparation (inventées, compatibles avec le canon)
 
@@ -68,6 +69,8 @@ Principe : des noms de rues de la ville, comme Royal, Rampart et Felicity, chois
 | *Sweet Louise* | bateau de Dell | rien sous ce nom |
 | Mrs. Adele Fontaine, sergent Brill | fausse identité de Pearl ; policier de la lettre L04 | **non vérifiables** : noms trop courants |
 
+Ajoutés le 26/12/2026 pour le ton adulte : Lyle, Corinne, Emile (Desire), Augustin. Ce sont des prénoms seuls, qui ne désignent personne ; le shérif adjoint de la croisée X3 n'a ni nom ni paroisse.
+
 Les quarante casses et les lettres ne nomment aucune banque ni aucune entreprise : les cibles sont décrites (« la banque du port », « la paie de la raffinerie »). Leur donner un nom demandera la même vérification.
 
 ## Sources
@@ -93,3 +96,8 @@ Les quarante casses et les lettres ne nomment aucune banque ni aucune entreprise
 - [Social aid and pleasure clubs carry the second line (Historic New Orleans Collection)](https://hnoc.org/publishing/first-draft/streets-fairgrounds-social-aid-and-pleasure-clubs-carry-second-line)
 - [Second line (parades) (Wikipedia)](https://www.wikipedia.org/wiki/Second_line_(parades))
 - [The Truth About Ruby Valentine (Penguin)](https://www.penguin.co.uk/books/55001/the-truth-about-ruby-valentine-by-bond-alison/9780141916156)
+- [Storyville (64 Parishes)](https://64parishes.org/entry/storyville)
+- [Storyville, New Orleans (Wikipedia)](https://en.wikipedia.org/wiki/Storyville,_New_Orleans)
+- [Last Days of Storyville (New Orleans Magazine)](https://www.myneworleans.com/last-days-of-storyville/)
+- [Storyville: the district (The Historic New Orleans Collection)](https://hnoc.org/virtual-exhibitions/storyville/district)
+- [Storyville, New Orleans (EBSCO Research Starters)](https://www.ebsco.com/research-starters/history/storyville-new-orleans-district)
