@@ -100,13 +100,40 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         zm = max(h(x0, y0), h(x1, y1))
         pose("mt_garde", xm, ym, zm - 0.08, a, 1.0, L / 2.4)
         boites.append([round(xm, 2), round(ym - 0.1, 2), round(zm + 0.8, 2), L / 2 + 0.2, 0.15, 1.2, round(a, 4)])
-        # au-delà des rondins, des blocs et des buissons accrochés à la lèvre : la paroi ne commence pas au cordeau
-        for t in (0.15, 0.5, 0.85):
-            x, y = x0 + (x1 - x0) * t + alea.uniform(-0.6, 0.6), y0 + (y1 - y0) * t - alea.uniform(0.7, 1.5)
-            z = max(h(x, y), min(h(x0, y0), h(x1, y1)) - 1.3)
-            pose("mt_bloc", x, y, z - 0.45, alea.uniform(0, 6.28), alea.uniform(0.28, 0.65))
-            pose(("mt_arbuste_a", "mt_arbuste_b")[int(alea.integers(2))], x + alea.uniform(-0.8, 0.8), y + 0.1, z - 0.1, alea.uniform(0, 6.28), alea.uniform(0.55, 0.9))
-            pose("mt_touffe", x + alea.uniform(-0.9, 0.9), y + 0.6, z - 0.05, alea.uniform(0, 6.28), alea.uniform(0.8, 1.3))
+        # au-delà des rondins, la lèvre cassée : des blocs de toutes tailles à cheval sur le vide, des bancs de roche juste dessous,
+        # des touffes et des buissons accrochés entre eux
+        for t in np.arange(0.06, 1.0, 0.16):
+            x, y = x0 + (x1 - x0) * t + alea.uniform(-0.3, 0.3), y0 + (y1 - y0) * t - 1.6 + alea.uniform(-0.55, 0.35)
+            z = h(x, y + 1.0)
+            d = 0.3 + 1.5 * alea.random() ** 2.2
+            pose(f"mt_roc_{'abc'[int(alea.integers(3))]}", x, y - d * 0.15, z - d * alea.uniform(0.42, 0.62), alea.uniform(0, 6.28), d)
+            if alea.random() < 0.7:
+                e = alea.uniform(0.3, 0.8)
+                pose("mt_caillou_b", x + alea.uniform(-0.5, 0.5), y + alea.uniform(0.2, 0.9), z - 0.08 * e, alea.uniform(0, 6.28), e)
+            for _ in range(int(alea.integers(1, 4))):
+                pose(("mt_touffe", "mt_herbe_seche", "mt_touffe", "mt_touffe")[int(alea.integers(4))], x + alea.uniform(-0.6, 0.6), y + alea.uniform(-0.1, 1.0), z - 0.06,
+                     alea.uniform(0, 6.28), alea.uniform(0.6, 1.25))
+        for t in (0.2, 0.7):
+            x, y = x0 + (x1 - x0) * t + alea.uniform(-0.6, 0.6), y0 + (y1 - y0) * t - 2.2 - alea.uniform(0.0, 0.8)
+            z = h(x, y + 2.0)
+            e = alea.uniform(0.22, 0.42)
+            pose(("mt_paroi_a", "mt_paroi_b")[int(alea.integers(2))], x, y + 0.5, z - 7.1 * e - alea.uniform(0.3, 1.4), alea.uniform(-0.35, 0.35), e)
+            if alea.random() < 0.8:
+                pose(("mt_arbuste_a", "mt_arbuste_b")[int(alea.integers(2))], x + alea.uniform(-0.8, 0.8), y + 0.7, z - 0.5, alea.uniform(0, 6.28), alea.uniform(0.45, 0.9))
+    # la terrasse elle-même : terre caillouteuse, touffes au pied du garde-corps et des bancs, feuilles mortes poussées par le vent
+    def bord_en(x):
+        return float(np.interp(x, [q[0] for q in bords], [q[1] for q in bords]))
+    for _ in range(620):
+        x = bx + alea.uniform(-20, 20)
+        y = bord_en(x) + alea.uniform(-0.3, 10.0) ** 1.0
+        u = alea.random()
+        z = h(x, y)
+        if u < 0.42:
+            pose(("mt_caillou_c", "mt_caillou_c", "mt_caillou_a", "mt_galet")[int(alea.integers(4))], x, y, z - 0.015, alea.uniform(0, 6.28), alea.uniform(0.07, 0.3))
+        elif u < 0.66:
+            pose("mt_feuilles_mortes", x, y, z + 0.012, alea.uniform(0, 6.28), alea.uniform(0.45, 1.0))
+        elif y - bord_en(x) < 1.0 or abs(x - bx) > 9:
+            pose(("mt_touffe", "mt_herbe_seche")[int(alea.integers(2))], x, y, z - 0.04, alea.uniform(0, 6.28), alea.uniform(0.4, 0.85))
     ym = max(y for x, y in bords if abs(x - bx) < 8)
     for dx, cap in ((-6.0, 0.12), (5.0, -0.1)):
         pose("mt_banc", bx + dx, ym + 3.6, None, cap)
@@ -192,12 +219,18 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         if hm > 0.45 and -1100 < torrent[k, 0] < 0:
             q = torrent[min(k + 1, len(torrent) - 1)]
             embruns.append(dict(p=[round(float(q[0]), 2), round(float(q[1]), 2), round(float(q[2]), 2)], r=1.1, n=6, h=round(min(1.1, 0.3 + hm), 2)))
-    embruns.append(dict(p=local(mo, cap_mo, 4.9, -2.0, -0.4), r=0.5, n=6, h=0.45))
+    embruns.append(dict(p=local(mo, cap_mo, 4.9, -2.0, -0.45), r=0.3, n=3, h=0.25))
     brumes = []
     r = np.random.default_rng(9)
-    for x, y, z, d, k in ((170, -20, -3, 170, 1.0), (40, 20, -2, 90, 0.8), (320, -60, -2, 110, 0.9), (-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0),
-                          (-1050, -20, 14, 150, 0.8), (1000, -130, -16, 220, 1.0), (428, 215, 14, 35, 0.6)):
+    for x, y, z, d, k in ((170, -20, -3, 170, 0.6), (40, 20, -2, 90, 0.5), (320, -60, -2, 110, 0.55), (-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0),
+                          (-1050, -20, 14, 150, 0.8), (1000, -130, -16, 220, 1.0)):
         brumes.append([x, y, z, d, k])
+    # au pied de la chute, l'air chargé d'eau reste à toute heure (6e valeur : brume permanente)
+    embruns.append(dict(p=[cx, cy - 15.5, 13.2], r=9.0, n=130, h=2.6))
+    brumes += [[cx, cy - 17, 13.5, 17, 0.55, 1], [cx, cy - 8, 24, 11, 0.4, 1]]
+    # la fumée des cheminées (la pierre monte à 5,3 m au-dessus du seuil, au pignon gauche)
+    fumees = [dict(p=local(cab, CABANE_CAP, -3.3, 0.85, 5.45), n=34)]
+    fumees.append(dict(p=local((*LIEUX["cabane2"], zb["cabane2"] + 0.05), math.radians(-35), -3.3, 0.85, 5.45), n=26))
     for x in range(1400, 3200, 420):
         brumes.append([x, -200 + int(r.integers(-150, 150)), -22, 280, 1.0])
 
@@ -276,5 +309,5 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     (DATA / "vues.json").write_text(json.dumps(dict(vues=vues), ensure_ascii=False, indent=1), encoding="utf-8")
 
     return dict(copies=copies, boites=boites, lampes=lampes, sons=sons, gens=gens, marcheurs=marcheurs, betes=betes, vautours=vautours, lieux=lieux, depart=depart,
-                passages=passages, voitures=voitures, embruns=embruns, brumes=brumes, roue=dict(p=roue, cap=cap_mo), feu=feu, camp=[camp[0], camp[1], h(camp[0], camp[1]) + 0.12],
+                passages=passages, voitures=voitures, embruns=embruns, brumes=brumes, fumees=fumees, roue=dict(p=roue, cap=cap_mo), feu=feu, camp=[camp[0], camp[1], h(camp[0], camp[1]) + 0.12],
                 maisons=maisons, cabane=dict(p=list(cab), cap=CABANE_CAP))

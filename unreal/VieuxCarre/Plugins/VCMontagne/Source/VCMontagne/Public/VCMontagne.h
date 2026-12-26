@@ -60,6 +60,9 @@ struct FVCMontEmbrun { FVector C; float R = 4.f, H = 5.f, Phase = 0.f; };
 struct FVCMontPassage { FVector2D P; float R = 6.f; FString Nom, Carte; };
 struct FVCMontSon { TWeakObjectPtr<UAudioComponent> C; float Vol = 1.f; FString Quand; };
 struct FVCMontTronc { FVector P; float R; };
+/** Une feuille qui tombe (autour de la caméra, sous les arbres). */
+struct FVCMontFeuille { FVector P = FVector::ZeroVector; float Sol = 0.f, V = 70.f, Phase = 0.f, Taille = 1.f, Age = 0.f; bool bVive = false; };
+struct FVCMontFumee { FVector P; int32 N = 0; };
 
 UCLASS()
 class VCMONTAGNE_API UVCMontagneSousSysteme : public UTickableWorldSubsystem
@@ -75,6 +78,8 @@ public:
 	virtual TStatId GetStatId() const override;
 
 	void ReglerHeure(float H) { Heure = FMath::Fmod(H + 24.f, 24.f); NuitEcrite = -1.f; }
+	/** Comparaisons de fluidité : montre, cache ou allège les lots dont le maillage commence par Prefixe (vis, rt, ombre, vent). */
+	void ReglerLot(const FString& Prefixe, const FString& Quoi, bool bOui);
 
 	// lus par le dessin
 	float TitreAlpha() const;
@@ -104,6 +109,8 @@ private:
 	void TickSons(float Dt);
 	void TickEssai(float Dt);
 	void TickAller(float Dt);
+	void TickFeuilles(float Dt);
+	void TickFumees(float Dt);
 	void Actionner();
 
 	UPROPERTY() TObjectPtr<AVCMontagnePorteur> Porteur;
@@ -112,6 +119,8 @@ private:
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> MpcVille;
 	UPROPERTY() TArray<TObjectPtr<UBoxComponent>> Troncs;
 	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Embrun;
+	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Feuillage;          // les feuilles qui tombent
+	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Fumee;
 
 	TWeakObjectPtr<APlayerController> PC;
 	TWeakObjectPtr<ACharacter> Perso;
@@ -133,6 +142,9 @@ private:
 	TArray<FVCMontVol> Vautours;
 	TArray<FVCMontBete> Betes;
 	TArray<FVCMontEmbrun> Embruns;
+	TArray<FVCMontFeuille> Feuilles;
+	TArray<FVCMontFumee> Fumees;
+	TArray<bool> BrumesFixes;
 	TArray<FVCMontPassage> Passages;
 	TArray<FVCMontSon> Sons;
 	TMap<FIntPoint, TArray<FVCMontTronc>> Grille;

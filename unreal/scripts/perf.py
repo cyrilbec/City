@@ -91,18 +91,20 @@ class Verrous:
         self.pris = []
 
     def __enter__(self):
-        for n in ("verrou_ue", "verrou"):
-            while True:
-                try:
+        while True:          # les deux ou aucun : ne jamais garder l'un en attendant l'autre
+            try:
+                for n in ("verrou_ue", "verrou"):
                     (self.d / n).mkdir()
                     self.pris.append(self.d / n)
-                    break
-                except FileExistsError:
-                    time.sleep(2)
+                return self
+            except FileExistsError:
+                self.__exit__()
+                time.sleep(5)
 
     def __exit__(self, *_):
         for p in reversed(self.pris):
             p.rmdir()
+        self.pris = []
 
 
 def temps_cpu(poignee=None):

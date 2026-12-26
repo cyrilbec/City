@@ -69,8 +69,21 @@ static FAutoConsoleCommandWithWorldAndArgs CmdHeure(TEXT("vc.montagne.heure"), T
 	if (UVCMontagneSousSysteme* S = W ? W->GetSubsystem<UVCMontagneSousSysteme>() : nullptr; S && A.Num()) S->ReglerHeure(FCString::Atof(*A[0]));
 }));
 
+static FAutoConsoleCommandWithWorldAndArgs CmdLot(TEXT("vc.montagne.lot"), TEXT("Montagne : vc.montagne.lot <prefixe> <vis|rt|ombre|vent> <0|1> (comparaisons de fluidité)."), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+{
+	if (UVCMontagneSousSysteme* S = W ? W->GetSubsystem<UVCMontagneSousSysteme>() : nullptr; S && A.Num() > 2) S->ReglerLot(A[0], A[1], FCString::Atoi(*A[2]) != 0);
+}));
+
 namespace
 {
+	// Réglages propres à cette carte, rendus en la quittant (mesurés le 26/12 : ensemble, environ 2 ms par image).
+	// Les ombres de nuages sont peintes sur les lointains (ombres de la matière) : la carte d'ombres des nuages ne sert pas ;
+	// la brume volumétrique n'éclaire que quelques rayons : une grille deux fois plus large ne se voit pas.
+	const TCHAR* const ReglagesCarte[][2] = {
+		{ TEXT("r.VolumetricCloud.ShadowMap"), TEXT("0") }, { TEXT("r.VolumetricFog.GridPixelSize"), TEXT("16") }, { TEXT("r.VolumetricFog.GridSizeZ"), TEXT("96") },
+		// derrière la caméra, le lancer de rayons s'arrête à 70 m au lieu de 300 (aucune différence visible dans les captures)
+		{ TEXT("r.RayTracing.Culling.Radius"), TEXT("7000") } };
+
 	float Courbe(std::initializer_list<FVector2f> K, float H)
 	{
 		const FVector2f* A = K.end() - 1; float HA = A->X - 24.f;
@@ -301,6 +314,25 @@ float UVCMontagneSousSysteme::Sol(double X, double Y, double Haut) const
 	return GetWorld()->LineTraceSingleByObjectType(H, Ue(X, Y, Haut), Ue(X, Y, Haut - 12.0), FCollisionObjectQueryParams(ECC_WorldStatic), Q) ? float(H.ImpactPoint.Z / 100.0) : float(Haut - 1.0);
 }
 
+void UVCMontagneSousSysteme::ReglerLot(const FString& Prefixe, const FString& Quoi, bool bOui)
+{
+	if (!Porteur) return;
+	TArray<UInstancedStaticMeshComponent*> Lots;
+	Porteur->GetComponents(Lots);
+	int32 N = 0;
+	for (UInstancedStaticMeshComponent* C : Lots)
+	{
+		const UStaticMesh* M = C->GetStaticMesh();
+		if (!M || !M->GetName().StartsWith(TEXT("SM_") + Prefixe)) continue;
+		++N;
+		if (Quoi == TEXT("vis")) C->SetVisibility(bOui);
+		else if (Quoi == TEXT("rt")) { C->bVisibleInRayTracing = bOui; C->MarkRenderStateDirty(); }
+		else if (Quoi == TEXT("ombre")) C->SetCastShadow(bOui);
+		else if (Quoi == TEXT("vent")) { C->bEvaluateWorldPositionOffset = bOui; C->MarkRenderStateDirty(); }
+	}
+	UE_LOG(LogVCMontagne, Display, TEXT("lot %s %s %d : %d composants"), *Prefixe, *Quoi, bOui ? 1 : 0, N);
+}
+
 // ------------------------------------------------------------------ la forêt, le couvert, les rochers (Data/montagne/inst/<maillage>.bin)
 void UVCMontagneSousSysteme::PoserForet()
 {
@@ -395,7 +427,7 @@ void UVCMontagneSousSysteme::PoserDecor(const FJsonObject& O)
 		F->SetRadialFogExtinction(0.f);
 		F->SetHeightFogExtinction(0.f);
 		F->SetVisibility(false);
-		Brumes.Add(F); BrumesK.Add(float(Q.Num() > 4 ? Q[4] : 1.0));
+		Brumes.Add(F); BrumesK.Add(float(Q.Num() > 4 ? Q[4] : 1.0)); BrumesFixes.Add(Q.Num() > 5 && Q[5] > 0.5);
 	}
 	for (const auto& V : Liste(O, TEXT("voitures")))
 	{
@@ -443,6 +475,43 @@ void UVCMontagneSousSysteme::PoserDecor(const FJsonObject& O)
 		Embrun->SetupAttachment(Porteur->GetRootComponent());
 		Embrun->RegisterComponent();
 		for (const FVCMontEmbrun& E : Embruns) Embrun->AddInstance(FTransform(Ue(E.C.X, E.C.Y, E.C.Z)), true);
+	}
+	UMaterialInterface* MiF = Actif<UMaterialInterface>(TEXT("/Game/Montagne/Materiaux/MI_mt_fumee.MI_mt_fumee"));
+	if (Plan_ && MiF && Liste(O, TEXT("fumees")).Num())
+	{
+		Fumee = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+		Fumee->SetMobility(EComponentMobility::Movable);
+		Fumee->SetStaticMesh(Plan_);
+		Fumee->SetMaterial(0, MiF);
+		Fumee->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Fumee->SetCastShadow(false);
+		Fumee->bVisibleInRayTracing = false;
+		Fumee->NumCustomDataFloats = 1;          // l'opacité de chaque bouffée
+		Fumee->SetupAttachment(Porteur->GetRootComponent());
+		Fumee->RegisterComponent();
+		for (const auto& E : Liste(O, TEXT("fumees")))
+		{
+			const auto Q = E->AsObject();
+			const FVector P = V3(Q->GetArrayField(TEXT("p")));
+			FVCMontFumee F; F.P = P; F.N = int32(Nombre(*Q, TEXT("n"), 30));
+			Fumees.Add(F);
+			for (int32 i = 0; i < F.N; ++i) Fumee->AddInstance(FTransform(Ue(P.X, P.Y, P.Z)), true);
+		}
+	}
+	if (UStaticMesh* Mf = Actif<UStaticMesh>(Ressource(TEXT("mt_feuille_vole"))))
+	{
+		Feuillage = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+		Feuillage->SetMobility(EComponentMobility::Movable);
+		Feuillage->SetStaticMesh(Mf);
+		Feuillage->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Feuillage->SetCastShadow(false);
+		Feuillage->bVisibleInRayTracing = false;
+		Feuillage->bAffectDistanceFieldLighting = false;
+		Feuillage->bAffectDynamicIndirectLighting = false;
+		Feuillage->SetupAttachment(Porteur->GetRootComponent());
+		Feuillage->RegisterComponent();
+		Feuilles.SetNum(170);
+		for (int32 i = 0; i < Feuilles.Num(); ++i) Feuillage->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0, 0, -100000), FVector(0.001)), true);
 	}
 	for (const auto& E : Liste(O, TEXT("lieux")))
 	{
@@ -658,6 +727,63 @@ void UVCMontagneSousSysteme::TickProche(float Dt)
 	for (; N < Troncs.Num(); ++N) Troncs[N]->SetWorldLocation(FVector(0, 0, -200000));
 }
 
+// ------------------------------------------------------------------ feuilles qui tombent, fumée des cheminées
+void UVCMontagneSousSysteme::TickFeuilles(float Dt)
+{
+	if (!Feuillage || !PC.IsValid() || !PC->PlayerCameraManager) return;
+	const FVector Oeil = PC->PlayerCameraManager->GetCameraLocation();
+	const FVector Devant = PC->PlayerCameraManager->GetCameraRotation().Vector().GetSafeNormal2D();
+	// les arbres à feuilles des alentours de la caméra (surtout devant)
+	TArray<const FVCMontTronc*, TInlineAllocator<256>> Proches;
+	const FIntPoint C(FMath::FloorToInt((Oeil.X + Devant.X * 1200.0) / 800.0), FMath::FloorToInt((Oeil.Y + Devant.Y * 1200.0) / 800.0));
+	for (int32 dx = -2; dx <= 2; ++dx)
+		for (int32 dy = -2; dy <= 2; ++dy)
+			if (const TArray<FVCMontTronc>* L = Grille.Find(C + FIntPoint(dx, dy)))
+				for (const FVCMontTronc& T : *L)
+					if (Proches.Num() < 256 && FMath::Abs(T.P.Z - Oeil.Z) < 2500.0) Proches.Add(&T);
+	TArray<FTransform> T; T.Reserve(Feuilles.Num());
+	for (FVCMontFeuille& F : Feuilles)
+	{
+		if (F.bVive && (F.P.Z < F.Sol + 4.f || FVector::DistSquared2D(F.P, Oeil) > FMath::Square(3500.0))) F.bVive = false;
+		if (!F.bVive && Proches.Num() && FMath::FRand() < (Horloge < 25.f ? 1.f : Dt * 0.6f))
+		{
+			const FVCMontTronc& A = *Proches[FMath::RandRange(0, Proches.Num() - 1)];
+			const float Ang = FMath::FRand() * TWO_PI, R = FMath::FRandRange(60.f, 420.f);
+			F.Sol = A.P.Z; F.P = FVector(A.P.X + R * FMath::Cos(Ang), A.P.Y + R * FMath::Sin(Ang), A.P.Z + FMath::FRandRange(Horloge < 25.f ? 60.f : 500.f, 1100.f));
+			F.V = FMath::FRandRange(45.f, 95.f); F.Phase = FMath::FRand() * 100.f; F.Taille = FMath::FRandRange(0.75f, 1.35f); F.Age = 0.f; F.bVive = true;
+		}
+		if (!F.bVive) { T.Add(FTransform(FRotator::ZeroRotator, FVector(Oeil.X, Oeil.Y, -100000), FVector(0.001))); continue; }
+		F.Age += Dt;
+		const float H = F.Age * 2.3f + F.Phase;
+		F.P += FVector(22.f + 55.f * FMath::Sin(H), 14.f + 55.f * FMath::Cos(H * 0.77f), -F.V * (0.75f + 0.45f * FMath::Abs(FMath::Cos(H)))) * Dt;
+		T.Add(FTransform(FRotator(62.f * FMath::Sin(H * 1.3f), F.Phase * 57.f + F.Age * 90.f, 55.f * FMath::Cos(H)), F.P, FVector(F.Taille)));
+	}
+	Feuillage->BatchUpdateInstancesTransforms(0, T, true, true, false);
+}
+
+void UVCMontagneSousSysteme::TickFumees(float Dt)
+{
+	if (!Fumee || !PC.IsValid() || !PC->PlayerCameraManager) return;
+	const FVector Oeil = PC->PlayerCameraManager->GetCameraLocation();
+	TArray<FTransform> T;
+	int32 k = 0;
+	for (const FVCMontFumee& F : Fumees)
+	{
+		const bool bPres = FVector::DistSquared(Oeil, Ue(F.P.X, F.P.Y, F.P.Z)) < FMath::Square(40000.0);
+		for (int32 i = 0; i < F.N; ++i, ++k)
+		{
+			const float U = FMath::Frac(Horloge * 0.07f + float(i) / F.N), H = i * 2.399f;
+			// la fumée monte droit puis le vent la couche, elle s'élargit et se perd
+			const FVector P = F.P + FVector(2.6 * U * U + 0.25 * U * FMath::Sin(H + Horloge * 0.6f), 1.1 * U * U + 0.25 * U * FMath::Cos(H * 1.7f + Horloge * 0.5f), 6.5 * U - 1.6 * U * U);
+			const FVector PU = Ue(P.X, P.Y, P.Z);
+			const float S = bPres ? 0.28f + 2.0f * U : 0.001f;
+			T.Add(FTransform(FRotationMatrix::MakeFromZ(Oeil - PU).Rotator(), PU, FVector(S)));
+			Fumee->SetCustomDataValue(k, 0, FMath::Min(U * 8.f, 1.f) * FMath::Square(1.f - U), false);
+		}
+	}
+	Fumee->BatchUpdateInstancesTransforms(0, T, true, true, false);
+}
+
 // ------------------------------------------------------------------ titres, sons
 float UVCMontagneSousSysteme::TitreAlpha() const { return FMath::SmoothStep(0.f, 1.f, TTitre) * (1.f - FMath::SmoothStep(5.f, 6.5f, TTitre)); }
 
@@ -726,14 +852,15 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 	if (USkyAtmosphereComponent* S = Atmo.Get())
 	{
 		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.04f, 0.86f, 0.82f), Rouge));
-		// l'air entre les crêtes : bleu et épais le matin et le soir, plus clair à midi
-		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 4.2f }, { 8.f, 4.0f }, { 12.f, 2.7f }, { 16.f, 3.0f }, { 18.5f, 3.6f }, { 22.f, 2.4f } }, Heure));
+		// l'air entre les crêtes : bleu (diffusion de Rayleigh) et non laiteux (peu de Mie) ; plus chargé le matin et le soir qu'à midi
+		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.0f }, { 8.f, 2.0f }, { 12.f, 1.3f }, { 16.f, 1.7f }, { 18.5f, 2.7f }, { 22.f, 2.0f } }, Heure));
+		S->SetMieScatteringScale(Courbe({ { 5.f, 0.0036f }, { 7.f, 0.0028f }, { 10.f, 0.0012f }, { 16.f, 0.0014f }, { 18.5f, 0.0030f }, { 22.f, 0.0020f } }, Heure));
 	}
 	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.1f, 1.6f, Nuit));
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
 	{
 		// la brume de hauteur reste légère (elle voile tout depuis les crêtes) : le bleu des lointains vient de l'atmosphère, la brume des vallées des nappes
-		F->SetFogDensity(Courbe({ { 4.f, 0.0016f }, { 6.6f, 0.0026f }, { 8.f, 0.0016f }, { 10.f, 0.0006f }, { 13.f, 0.00035f }, { 17.f, 0.0005f }, { 18.6f, 0.0011f }, { 22.f, 0.0008f } }, Heure));
+		F->SetFogDensity(Courbe({ { 4.f, 0.0016f }, { 6.6f, 0.0026f }, { 8.f, 0.0009f }, { 10.f, 0.00012f }, { 13.f, 0.00008f }, { 17.f, 0.00016f }, { 18.6f, 0.0009f }, { 22.f, 0.0008f } }, Heure));
 		F->SetFogHeightFalloff(0.07f);
 		F->SetStartDistance(Courbe({ { 4.f, 3000.f }, { 7.f, 5000.f }, { 10.f, 15000.f }, { 17.f, 15000.f }, { 19.f, 6000.f } }, Heure));
 	}
@@ -741,7 +868,7 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 	for (int32 i = 0; i < Brumes.Num(); ++i)
 		if (ULocalFogVolumeComponent* C = Brumes[i].Get())
 		{
-			const float K = Nappe * BrumesK[i];
+			const float K = (BrumesFixes[i] ? 1.f : Nappe) * BrumesK[i];          // au pied de la chute, l'air reste chargé à toute heure
 			C->SetVisibility(K > 0.01f);
 			C->SetRadialFogExtinction(0.22f * K);
 			C->SetHeightFogExtinction(0.55f * K);
@@ -790,7 +917,7 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		FPostProcessSettings& S = Etalon->Settings;
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
-		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 9.8f }, { 12.f, 10.15f }, { 16.5f, 10.4f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
+		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 10.15f }, { 10.f, 10.55f }, { 12.f, 10.8f }, { 16.5f, 10.75f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
 		const float Int = Courbe({ { 5.f, 9.4f }, { 9.f, 10.3f }, { 17.f, 10.3f }, { 21.f, 8.8f } }, Heure);
 		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 2.1f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) - (bMeteo ? 0.3f : 0.f) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
@@ -818,6 +945,8 @@ void UVCMontagneSousSysteme::OnWorldBeginPlay(UWorld& W)
 	Porteur = W.SpawnActor<AVCMontagnePorteur>(SP);
 	const TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/montagne/montagne.json"));
 	if (!O.IsValid()) { UE_LOG(LogVCMontagne, Error, TEXT("Data/montagne/montagne.json illisible")); return; }
+	for (const auto& R : ReglagesCarte)
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(R[0])) V->Set(R[1], ECVF_SetByCode);
 	PoserForet();
 	PoserDecor(*O);
 	PoserVie(*O);
@@ -867,6 +996,9 @@ void UVCMontagneSousSysteme::Deinitialize()
 	if (UWorld* W = GetWorld()) if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
 	Ecran.Reset();
 	Auto.Reset();
+	if (Porteur)
+		for (const auto& R : ReglagesCarte)
+			if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(R[0])) V->Unset(ECVF_SetByCode);
 	Super::Deinitialize();
 }
 
@@ -886,6 +1018,8 @@ void UVCMontagneSousSysteme::Tick(float Dt)
 	Actionner();
 	TickProche(Dt);
 	TickVie(Dt);
+	TickFeuilles(Dt);
+	TickFumees(Dt);
 	TickLieux(Dt);
 	TickSons(Dt);
 }

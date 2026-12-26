@@ -35,15 +35,15 @@ def mats():
         planche_grise=p("mt_planche_grise", "wood_planks_grey", echelle=1.6),
         parquet=p("mt_parquet", "weathered_brown_planks", teinte=(0.8, 0.66, 0.5), echelle=1.3, rug=0.55),
         pierre=p("mt_pierre", "rustic_stone_wall", echelle=1.6),
-        bardeau=p("mt_bardeau", "rough_wood", teinte=(1.25, 1.2, 1.12), echelle=1.1),
+        bardeau=p("mt_bardeau", "rough_wood", teinte=(1.95, 1.82, 1.62), echelle=1.1),          # bardeaux de fente grisés par les ans
         clin=p("mt_clin", "rough_wood", teinte=(0.92, 0.82, 0.70), echelle=1.7, mousse=0.0),
         bois_gris=p("mt_bois_gris", "rough_wood", teinte=(1.35, 1.3, 1.24), echelle=1.4),
         bois_mouille=p("mt_bois_mouille", "rough_wood", teinte=(0.55, 0.47, 0.37), echelle=1.4, mousse=0.5, rug=0.55),
-        moellon=p("mt_moellon", "rock_boulder_dry", teinte=(0.66, 0.62, 0.55), echelle=1.3),
+        moellon=p("mt_moellon", "rock_boulder_dry", teinte=(1.0, 0.93, 0.82), echelle=1.3),
         sac=p("mt_sac", "hessian_230", teinte=(1.0, 0.95, 0.85), echelle=0.45),
         tole=p("mt_tole", "rusty_corrugated_iron", echelle=1.5, rug=0.8),
         blanc=p("mt_blanc", "white_planks_clean", teinte=(1.0, 0.98, 0.93), echelle=1.6),
-        toit_sombre=p("mt_toit_sombre", "rough_wood", teinte=(0.55, 0.53, 0.55), echelle=1.1),
+        toit_sombre=p("mt_toit_sombre", "rough_wood", teinte=(0.82, 0.78, 0.76), echelle=1.1),
         joint=E.uni("mt_joint", (0.30, 0.25, 0.18), rug=0.95),
         mortier=E.uni("mt_mortier", (0.13, 0.11, 0.085), rug=1.0),
         rouge=E.uni("mt_rouge", (0.16, 0.012, 0.012), rug=0.9),
@@ -658,7 +658,7 @@ def moulin(R):
     E.fait(m, "mt_moulin_roue", lisse=False)
 
     # l'eau du bief, sa chute sur la roue et le bassin de fuite (maillage à part, sans Nanite)
-    riv, chu = E.matiere("mt_riviere", "riviere"), E.matiere("mt_chute", "chute")
+    riv, chu = E.matiere("mt_riviere", "riviere"), E.matiere("mt_chute_roue", "chute", opacite=0.7, lueur=0.05, trous=0.9)
     m = E.M()
 
     def nappe(pts, demi, mat, coul, nu=7):
@@ -792,7 +792,60 @@ def chapelle(R):
             for x in (x0 + 0.03, x1 - 0.03):
                 m.boite((x - 0.03, y - 0.1, zp), (x + 0.03, y + 0.36, zp + 0.62), R["planche"], col=ton(0.6, 0.9))
                 m.boite((x - 0.03, y - 0.12, zp + 0.62), (x + 0.03, y - 0.02, zp + 1.0), R["planche"], col=ton(0.6, 0.9))
-    m.boite((-0.42, -ly + 0.2, zp + 0.002), (0.42, 2.0, zp + 0.012), R["rouge"])
+    # le chemin de l'allée : une lirette, tissée de chiffons en travers (des bandes en long et des tirets faisaient un marquage routier)
+    y_ = -ly + 0.2
+    while y_ < 2.0:
+        l_ = min(float(rng.uniform(0.012, 0.05)), 2.0 - y_)
+        mat_ = (R["rouge"], R["rouge"], R["laine"], R["toile"], R["laine2"], R["creme"])[int(rng.integers(0, 6))]
+        m.boite((-0.4 - float(rng.uniform(0, 0.012)), y_, zp + 0.002), (0.4 + float(rng.uniform(0, 0.012)), y_ + l_, zp + 0.01 + float(rng.uniform(0, 0.003))), mat_, col=ton(0.6, 0.95))
+        y_ += l_
+    for x in np.arange(-0.4, 0.42, 0.035):
+        m.boite((x, 2.0, zp + 0.003), (x + 0.012, 2.09 + rng.uniform(-0.02, 0.02), zp + 0.008), R["creme"])
+    # lambris de planches brunes à hauteur d'appui, et sa cimaise
+    for a, b, trous in murs:
+        a, b = np.array(a, float), np.array(b, float)
+        d_ = (b - a) / np.linalg.norm(b - a)
+        dehors = np.array((d_[1], -d_[0]))
+        L = float(np.linalg.norm(b - a))
+        cap_ = rz(math.atan2(d_[1], d_[0]))
+        sm = 0.1
+        while sm < L - 0.1:
+            w_ = min(rng.uniform(0.11, 0.17), L - 0.1 - sm)
+            sc = sm + w_ / 2
+            if not any(s0 - 0.08 < sc < s1 + 0.08 and t0 < zp + 1.0 for s0, s1, t0, t1 in trous):
+                c = a + d_ * sc - dehors * 0.085
+                m.boite((c[0] - w_ / 2 + 0.003, c[1] - 0.012, zp), (c[0] + w_ / 2 - 0.003, c[1] + 0.012, zp + 0.98), R["planche"], rot=cap_, col=ton(0.55, 1.0))
+                c = a + d_ * sc - dehors * 0.1
+                m.boite((c[0] - w_ / 2 - 0.002, c[1] - 0.026, zp + 0.98), (c[0] + w_ / 2 + 0.002, c[1] + 0.026, zp + 1.04), R["planche"], rot=cap_, col=(0.62, 0.55, 0.48))
+            sm += w_
+    # lampes à pétrole aux murs, entre les fenêtres
+    for x in (-lx + 0.2, lx - 0.2):
+        for y in (-1.2, 1.2):
+            sx_ = math.copysign(1, x)
+            m.boite((x + sx_ * 0.05, y - 0.05, zp + 1.68), (x + sx_ * 0.09, y + 0.05, zp + 1.92), R["fer"])
+            m.tube([(x + sx_ * 0.05, y, zp + 1.76), (x - sx_ * 0.08, y, zp + 1.72)], 0.008, R["fer"], 6)
+            m.tube([(x - sx_ * 0.08, y, zp + 1.72), (x - sx_ * 0.08, y, zp + 1.8), (x - sx_ * 0.08, y, zp + 1.82)], [0.055, 0.065, 0.02], R["fer"], 12)
+            m.tube([(x - sx_ * 0.08, y, zp + 1.82), (x - sx_ * 0.08, y, zp + 1.9), (x - sx_ * 0.08, y, zp + 1.99)], [0.028, 0.042, 0.018], R["creme"], 12, bout=False)          # verre dépoli : le verre à vitre faisait une silhouette noire
+            m.tube([(x - sx_ * 0.08, y, zp + 1.83), (x - sx_ * 0.08, y, zp + 1.9)], [0.008, 0.001], R["flamme"], 6)
+    # livres de cantiques oubliés sur les bancs
+    for y in (-2.2, -0.75, 0.7):
+        for _ in range(int(rng.integers(2, 5))):
+            x = float(rng.choice((-1, 1))) * rng.uniform(0.65, 2.3)
+            cap_ = rz(rng.uniform(-0.5, 0.5))
+            coul = (R["rouge"], R["laine2"], R["noir"])[int(rng.integers(3))]
+            m.boite((x - 0.065, y + 0.07, zp + 0.47), (x + 0.065, y + 0.25, zp + 0.505), coul, rot=cap_)
+            m.boite((x - 0.058, y + 0.077, zp + 0.475), (x + 0.066, y + 0.243, zp + 0.5), R["creme"], rot=cap_)
+    # deux bouquets d'herbes sèches dans des cruches au pied de l'estrade
+    for x in (-1.75, 1.75):
+        m.tube([(x, 2.62, zp + 0.18), (x, 2.62, zp + 0.24), (x, 2.62, zp + 0.42), (x, 2.62, zp + 0.5)], [0.07, 0.12, 0.085, 0.06], R["creme"], 14)
+        for _ in range(46):
+            a_, r_ = rng.uniform(0, 6.28), rng.uniform(0.04, 0.3)
+            fin = (x + r_ * math.cos(a_), 2.62 + r_ * math.sin(a_) * 0.6, zp + 0.5 + rng.uniform(0.18, 0.55))
+            m.tube([(x, 2.62, zp + 0.46), ((x + fin[0]) / 2, (2.62 + fin[1]) / 2, zp + 0.5 + (fin[2] - zp - 0.5) * 0.65), fin], 0.0035, R["toile"], 4, bout=False)
+            m.boite((fin[0] - 0.012, fin[1] - 0.012, fin[2] - 0.02), (fin[0] + 0.012, fin[1] + 0.012, fin[2] + 0.035), (R["toile"], R["laine"], R["creme"])[int(rng.integers(3))])
+    # la corde de la cloche, près de la porte
+    m.tube([(0.75, -ly + 1.0, zm + 0.6), (0.78, -ly + 0.9, zp + 2.2), (0.77, -ly + 0.92, zp + 1.25)], 0.014, R["toile"], 6, bout=False)
+    m.tube([(0.77, -ly + 0.92, zp + 1.25), (0.77, -ly + 0.92, zp + 1.05)], [0.02, 0.045], R["laine"], 10)
     m.boite((-lx + 0.08, 2.35, zp), (lx - 0.08, ly - 0.08, zp + 0.18), R["parquet"], col=(0.8, 0.72, 0.66))
     for x in np.arange(-0.62, 0.62, 0.155):          # la chaire
         m.boite((x, 2.78, zp + 0.18), (x + 0.148, 2.84, zp + 1.18), R["planche"], col=ton(0.6, 1.0))

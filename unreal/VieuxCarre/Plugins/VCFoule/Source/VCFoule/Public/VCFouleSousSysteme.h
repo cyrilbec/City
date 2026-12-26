@@ -416,8 +416,12 @@ private:
 	int64 NbVoituresArretees = 0, NbVoituresFreinent = 0;
 	double GapMinVoiture = 1e9;
 	FString DistMinCamilleDetail;
+	// UPROPERTY : sans cela le ramasse-miettes décharge la classe sur les cartes qui n'en ont aucun exemplaire (plantage sur la montagne)
+	UPROPERTY()
 	UClass* ClassePassant = nullptr;
+	UPROPERTY()
 	UClass* ClasseFigurant = nullptr;
+	UPROPERTY()
 	UClass* ClasseVoiture = nullptr;
 	FDoubleProperty* PDist = nullptr;
 	FDoubleProperty* PVitesse = nullptr;

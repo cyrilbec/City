@@ -774,7 +774,11 @@ def main():
     couvre("mt_souche", 13.0, 55, 40, 0.45, (0.8, 1.5), (2.0, 1.0), enfonce=0.15)
     couvre("mt_tronc", 15.0, 56, 45, 0.45, (0.7, 1.4), (3.0, 1.0), enfonce=0.18, pentemax=0.55)
     couvre("mt_branches", 7.0, 57, 30, 0.45, (0.7, 1.4), (1.6, 0.5))
-    couvre("mt_feuilles_mortes", 1.6, 58, 12, 0.55, (0.8, 1.5), (-1.0, 0.3), enfonce=0.0)
+    couvre("mt_feuilles_mortes", 1.45, 58, 14, 0.62, (0.7, 1.45), (-1.0, 0.3), enfonce=0.0)
+    couvre("mt_champignon_a", 6.5, 66, 14, 0.30, (0.8, 1.6), (0.9, 0.8), enfonce=0.012, taches=(9, 0.02))
+    couvre("mt_champignon_b", 7.5, 67, 16, 0.28, (0.8, 1.7), (0.8, 0.6), enfonce=0.01, taches=(8, 0.04))
+    couvre("mt_champignon_c", 17.0, 68, 12, 0.34, (0.8, 1.4), (0.9, 1.0), enfonce=0.012)
+    couvre("mt_branches", 4.5, 69, 16, 0.30, (0.45, 0.9), (0.9, 0.4))
 
     # parois : des bancs de rocher sur les pentes les plus raides (falaise du belvédère, cascade, crêtes)
     def parois(g, pas, graine, seuil, ech, noms, proba):
@@ -791,7 +795,8 @@ def main():
             haut, fond = {"mt_paroi_a": (7.1, 6.6), "mt_paroi_b": (6.1, 5.3), "mt_paroi_c": (11.9, 4.5), "mt_paroi_loin": (10.6, 10.0)}[nom]
             a_ = np.radians(cap[m])          # le sommet du banc reste sous le sol qui le porte (il ne dépasse pas des crêtes et des replats)
             derriere = g.lire(x[m] - np.cos(a_) * fond * e_ * 0.8, y[m] - np.sin(a_) * fond * e_ * 0.8)
-            zz = np.minimum(g.lire(x[m], y[m]) - 1.2, derriere + 0.8 - haut * e_)
+            marge = np.where(np.hypot(x[m] - bx, y[m] - by) < 45, -0.3, 0.8)          # rien ne perce la terrasse du belvédère
+            zz = np.minimum(g.lire(x[m], y[m]) - 1.2, derriere + marge - haut * e_)
             lots.ajoute(nom, x[m], y[m], zz, cap[m] + 90 + (r.random(m.sum()) - 0.5) * 30, e_, r.random(m.sum()))
 
     parois(pres, 5.5, 61, 1.25, (0.55, 1.5), ("mt_paroi_a", "mt_paroi_b", "mt_paroi_c"), 0.85)
@@ -916,7 +921,8 @@ def rochers_chute(lots, pres, graine=83):
             z = r.uniform(zbas - 1.0, zhaut - d * 0.55)
             if abs(u) < 4.6:          # juste derrière l'eau : en retrait
                 y += 1.2
-            roc(("mt_parm_a", "mt_parm_b"), x, y, z, float(r.uniform(0.35, 0.75)) if abs(u) < 4.6 else float(r.uniform(0.5, 1.05)), 14.0)
+            noms = ("mt_parm_a", "mt_parm_b", "mt_parm_c", "mt_parm_d")          # quatre formes : moins de répétition
+            roc(noms, x, y, z, float(r.uniform(0.35, 0.75)) if abs(u) < 4.6 else float(r.uniform(0.45, 1.15)), 24.0)
         for k in range(26):          # la lèvre du banc : des blocs saillants, qui laissent passer l'eau
             u = (r.uniform(2.2, 13.0)) * (1 if k % 2 else -1)
             d = float(r.uniform(0.7, 2.6))
@@ -933,6 +939,36 @@ def rochers_chute(lots, pres, graine=83):
         d = float(0.35 + 2.4 * r.random() ** 3)
         z = float(pres.lire(x, y)) - d * r.uniform(0.18, 0.35)
         roc(ROCS_M if z < 14.4 else ROCS, x, y, z, d)
+    for k in range(340):          # les flancs de la gorge : bancs rocheux de toutes tailles, fougères et touffes dans les joints
+        cote = 1 if k % 2 else -1
+        x = lx + cote * float(r.uniform(7.0, 36.0))
+        y = ly - float(r.uniform(-4.0, 34.0))
+        z = float(pres.lire(x, y))
+        if abs(float(pres.lire(x, y - 2.5)) - float(pres.lire(x, y + 2.5))) + abs(float(pres.lire(x - 2.5, y)) - float(pres.lire(x + 2.5, y))) < 2.6:
+            continue
+        if k < 200:
+            d = float(0.35 + 1.0 * r.random() ** 2)
+            nom = ("mt_parm_c", "mt_parm_d", "mt_parm_b")[int(r.integers(3))]
+            haut = {"mt_parm_c": 1.6, "mt_parm_d": 2.0, "mt_parm_b": 3.0}[nom]
+            roc((nom,), x, y, z - haut * d * 0.62, d, 28.0)
+        else:
+            nom = ("mt_fougere_a", "mt_touffe", "mt_fougere_b", "mt_arbuste_a", "mt_touffe", "mt_herbe_seche")[int(r.integers(6))]
+            lots.ajoute(nom, x, y, z - 0.1, r.random() * 360, float(r.uniform(0.7, 1.5)), r.random())
+    for k in range(900):          # les grèves de la vasque : galets, cailloux, quelques blocs et des fougères, plus de terre nue
+        a = r.random() * 6.283
+        d_ = float(8.0 + 17.0 * r.random() ** 0.8)
+        x, y = lx + d_ * math.cos(a), ly - 19 + d_ * math.sin(a) * 0.85
+        if y > ly - 9 and abs(x - lx) < 9:
+            continue
+        z = float(pres.lire(x, y))
+        if z < 12.4:
+            continue
+        if k % 9 == 0:
+            lots.ajoute(("mt_fougere_a", "mt_touffe", "mt_arbuste_a")[int(r.integers(3))], x, y, z - 0.08, r.random() * 360, float(r.uniform(0.6, 1.3)), r.random())
+        else:
+            nom = ("mt_galet", "mt_galet", "mt_caillou_c", "mt_caillou_a", "mt_caillou_b", "mt_feuilles_mortes")[int(r.integers(6))]
+            e = float(r.uniform(0.7, 1.4)) if nom == "mt_feuilles_mortes" else float(0.3 + 1.1 * r.random() ** 2)
+            lots.ajoute(nom, x, y, z - (0.0 if nom == "mt_feuilles_mortes" else 0.07), r.random() * 360, e, r.random())
     for k in range(5):
         a = r.uniform(3.3, 6.1)
         lots.ajoute("mt_tronc", lx + 13 * math.cos(a), ly - 20 + 11 * math.sin(a), 14.0, r.random() * 360, r.uniform(0.9, 1.5), 0.5, r.uniform(-14, 14))

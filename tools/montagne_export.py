@@ -249,11 +249,97 @@ def fait(m, nom, decime=0, **kw):
 
 
 # ------------------------------------------------------------------ terrain
+def bruit2(x, y, ech, graine):
+    from montagne_plan import fbm
+    return fbm(x, y, ech, 3, graine)
+
+
+def zones_fines(d):
+    """Cases de la grille de près à redécouper : {nom : (masque des cases, finesse)}. Zones disjointes."""
+    from montagne_plan import BELVEDERE, CHUTE, distance_ligne, Grille
+    x0, y0, pas = d["pres_g"]
+    H = d["pres"].astype(np.float64)
+    ny, nx = H.shape
+    g = Grille(x0, y0, x0 + (nx - 1) * pas, y0 + (ny - 1) * pas, pas)
+    cx, cy = np.meshgrid(x0 + pas * (np.arange(nx - 1) + 0.5), y0 + pas * (np.arange(ny - 1) + 0.5))
+    haut = np.maximum.reduce([H[:-1, :-1], H[:-1, 1:], H[1:, :-1], H[1:, 1:]])
+    bas = np.minimum.reduce([H[:-1, :-1], H[:-1, 1:], H[1:, :-1], H[1:, 1:]])
+    raide = (haut - bas) > 1.1
+    bx, by = BELVEDERE
+    levre = (np.abs(cx - bx) < 56) & (cy > by - 30) & (cy < by - 10)
+    lx, ly = CHUTE["levre"]
+    chute = (np.abs(cx - lx) < 44) & (cy > ly - 46) & (cy < ly + 12) & raide
+    C = d["torrent"]
+    D, (W,) = distance_ligne(g, C, 14.0, (C[:, 3],))
+    Dc = 0.25 * (D[:-1, :-1] + D[:-1, 1:] + D[1:, :-1] + D[1:, 1:])
+    Wc = np.maximum.reduce([W[:-1, :-1], W[:-1, 1:], W[1:, :-1], W[1:, 1:]])
+    rives = (Dc < Wc + 2.6) & (cx > -1150) & (cx < 30) & ~levre
+    return dict(levre=(levre, 8), chute=(chute, 8), rives=(rives, 4))
+
+
+def deplace(nom, X, Y, Z, gx, gy, w):
+    """Relief rocheux d'une zone fine : renvoie X, Y, Z déplacés ; (gx, gy) pente du terrain, w poids (0 au bord de la zone)."""
+    g = np.hypot(gx, gy)
+    ux, uy = -gx / np.maximum(g, 1e-6), -gy / np.maximum(g, 1e-6)          # vers l'aval
+    if nom == "rives":          # la ligne d'eau : des sommets décalés de côté, un bord qui n'est plus droit
+        return (X + w * (0.85 * bruit2(X, Y, 2.3, 3) + 0.3 * bruit2(X, Y, 0.8, 5)),
+                Y + w * (0.85 * bruit2(X, Y, 2.3, 8) + 0.3 * bruit2(X, Y, 0.8, 9)),
+                Z + w * (0.17 * bruit2(X, Y, 1.4, 7) + 0.07 * bruit2(X, Y, 0.55, 2)))
+    raide = np.clip((g - 0.45) / 1.0, 0, 1)
+    # parois : des bancs en encorbellement (dents de scie suivant l'altitude) et de gros blocs
+    long_ = X * 0.8 + Y * 0.55
+    banc = np.mod(Z + 1.6 * bruit2(long_, Z * 0.4, 9.0, 1), 2.4) / 2.4
+    sort = w * raide * (1.15 * (banc ** 2 - 0.3) + 1.4 * bruit2(long_, Z, 4.2, 4) + 0.55 * np.abs(bruit2(long_, Z * 1.6, 1.3, 6)) - 0.2)
+    plat = w * (1 - raide)
+    X2 = X + ux * sort + w * (0.55 * bruit2(X, Y, 3.1, 2) + 0.2 * bruit2(X, Y, 1.0, 5))
+    Y2 = Y + uy * sort + w * (0.95 * bruit2(X, Y, 3.6, 6) + 0.3 * bruit2(X, Y, 1.1, 8))
+    Z2 = Z + plat * (0.28 * np.abs(bruit2(X, Y, 2.4, 9)) + 0.12 * bruit2(X, Y, 0.8, 11) - 0.08)
+    return X2, Y2, Z2
+
+
 def lot_sol():
     d = np.load(PLAN / "terrain.npz")
     sol = matiere("mt_sol", "sol")
 
-    def grille(nom, H, x0, y0, pas, trou, cellules, masques=None, roc=None):
+    def cases_fines(zone, H, x0, y0, pas, masque, W, js, is_, n, masques):
+        """Les cases (js, is_) redécoupées en n x n. W : poids par sommet de la grille (0 au bord de zone : raccord exact)."""
+        t = np.arange(n + 1) / n
+        a, b = np.meshgrid(t, t)                                     # a le long de x, b le long de y
+        a, b = a[None], b[None]
+
+        def bi(A):
+            q = (A[js, is_], A[js, is_ + 1], A[js + 1, is_], A[js + 1, is_ + 1])
+            q = [v[:, None, None] for v in q]
+            return q[0] * (1 - a) * (1 - b) + q[1] * a * (1 - b) + q[2] * (1 - a) * b + q[3] * a * b
+        X = x0 + pas * (is_[:, None, None] + a) * np.ones_like(b)
+        Y = y0 + pas * (js[:, None, None] + b) * np.ones_like(a)
+        Z = bi(H)
+        gy, gx = np.gradient(H, pas)
+        w = bi(W)
+        X2, Y2, Z2 = deplace(zone, X, Y, Z, bi(gx), bi(gy), w)
+        P = np.stack([X2, Y2, Z2], -1)
+        # normales d'après les faces fines, réunies par sommet partagé entre les cases
+        k = n + 1
+        base = np.arange(len(js))[:, None, None] * k * k + np.arange(k * k).reshape(k, k)[None]
+        q0, q1, q2, q3 = base[:, :-1, :-1].ravel(), base[:, :-1, 1:].ravel(), base[:, 1:, 1:].ravel(), base[:, 1:, :-1].ravel()
+        F = np.concatenate([np.stack([q0, q1, q2], 1), np.stack([q0, q2, q3], 1)])
+        P = P.reshape(-1, 3)
+        cles = np.round(np.stack([(X - x0).ravel(), (Y - y0).ravel()], 1) * 64).astype(np.int64)
+        _, inv = np.unique(cles, axis=0, return_inverse=True)
+        inv = inv.ravel()
+        fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+        som = np.zeros((inv.max() + 1, 3))
+        for c_ in range(3):
+            np.add.at(som, inv[F[:, c_]], fn)
+        N = som[inv]
+        N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+        col = np.zeros((len(P), 3), np.float32)
+        if masques is not None:
+            for c_, cle in enumerate(("sentier", "pre", "humide")):
+                col[:, c_] = bi(masques[cle].astype(np.float64)).ravel() / 255.0
+        return P.astype(np.float32), F, col, N.astype(np.float32)
+
+    def grille(nom, H, x0, y0, pas, trou, cellules, masques=None, fines=None):
         ny, nx = H.shape
         gy, gx = np.gradient(H, pas)
         # au bord d'un à-pic, la normale suit la face la plus raide : le matériau y met le rocher projeté par les côtés au lieu d'étirer la litière
@@ -276,7 +362,10 @@ def lot_sol():
                 a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
                 cx, cy = X[:-1, :-1].ravel() + pas / 2, Y[:-1, :-1].ravel() + pas / 2
                 garde = np.ones(len(a), bool) if trou is None else ~((cx > trou[0]) & (cx < trou[2]) & (cy > trou[1]) & (cy < trou[3]))
-                if not garde.any():
+                if fines:          # ces cases sont refaites plus finement ci-dessous
+                    for masque, _ in fines.values():
+                        garde &= ~masque[j0:j1, i0:i1].ravel()
+                if not garde.any() and not fines:
                     continue
                 F = np.concatenate([np.stack([a, b, c], 1)[garde], np.stack([a, c, e], 1)[garde]])
                 V = np.stack([X.ravel(), Y.ravel(), H[J, I].ravel()], 1)
@@ -303,16 +392,30 @@ def lot_sol():
                 Vt = np.concatenate(Vj)
                 Ft = np.concatenate(Fj)
                 sources = np.concatenate([np.arange(len(V))] + bords)
+                Ct, Nt = col[sources], Nv[sources]
+                for zone, (masque, n) in (fines or {}).items():
+                    js, is_ = np.nonzero(masque[j0:j1, i0:i1])
+                    if not len(js):
+                        continue
+                    P_, F_, C_, N_ = cases_fines(zone, H, x0, y0, pas, masque, poids[zone], js + j0, is_ + i0, n, masques)
+                    Ft = np.concatenate([Ft, F_ + len(Vt)])
+                    Vt, Ct, Nt = np.concatenate([Vt, P_]), np.concatenate([Ct, C_]), np.concatenate([Nt, N_])
                 m = M()
-                m.ajoute(Vt, Ft, Vt[Ft][:, :, :2] / 4.0, sol, col[sources][Ft])
-                fait(m, f"{nom}_{k:02d}", normales=Nv[sources])
+                m.ajoute(Vt, Ft, Vt[Ft][:, :, :2] / 4.0, sol, Ct[Ft])
+                fait(m, f"{nom}_{k:02d}", normales=Nt)
                 k += 1
 
     x0, y0, pas = d["pres_g"]
     pres = d["pres"].astype(np.float64)
     ny, nx = pres.shape
     r1 = (x0, y0, x0 + (nx - 1) * pas, y0 + (ny - 1) * pas)
-    grille("mt_sol_a", pres, x0, y0, pas, None, (152, 160), masques={k: d[k] for k in ("sentier", "pre", "humide")})
+    fines = zones_fines(d)
+    poids = {}
+    for zone, (masque, _) in fines.items():          # poids 1 seulement là où les quatre cases voisines sont fines
+        plein = np.pad(masque, 1, constant_values=False)
+        poids[zone] = (plein[:-1, :-1] & plein[:-1, 1:] & plein[1:, :-1] & plein[1:, 1:]).astype(np.float64)
+        log("cases fines", zone, int(masque.sum()))
+    grille("mt_sol_a", pres, x0, y0, pas, None, (152, 160), masques={k: d[k] for k in ("sentier", "pre", "humide")}, fines=fines)
     x0, y0, pas = d["milieu_g"]
     mil = d["milieu"].astype(np.float64)
     grille("mt_sol_b", mil, x0, y0, pas, r1, (100, 100))
@@ -334,7 +437,8 @@ def ruban(C, ds, pot, nom, mat, large=1.2, origine=None):
     XY = P[:, None, :] + n[:, None, :] * (uu[None, :] * w[:, None])[..., None]
     V = np.concatenate([XY, np.broadcast_to(C[:, 2, None, None], (len(P), k, 1))], 2).reshape(-1, 3)
     if pot.ndim == 2:          # les remous bombent un peu la surface aux ressauts
-        V[:, 2] += (pot * 0.07 * np.sin(XY[..., 0] * 7.3 + XY[..., 1] * 5.1) * np.cos(XY[..., 0] * 3.7 - XY[..., 1] * 6.9)).ravel()
+        from montagne_plan import fbm          # un bruit et non des sinus : ceux-ci rayaient l'eau de bandes blanches régulières
+        V[:, 2] += (pot * (0.085 * fbm(XY[..., 0], XY[..., 1], 0.95, 3, 4) + 0.04 * fbm(XY[..., 0], XY[..., 1], 0.4, 2, 7))).ravel()
     col = np.stack([pot, np.broadcast_to(np.abs(uu), pot.shape), np.zeros(pot.shape)], 2).reshape(-1, 3)
     uv = np.stack([uu[None, :] * w[:, None], np.broadcast_to(ds[:, None], pot.shape)], 2).reshape(-1, 2)
     idx = np.arange(len(P) * k).reshape(len(P), k)
@@ -393,6 +497,72 @@ def torrent(d, riv):
     f.exists() and f.unlink()
 
 
+def bouillons(d, graine=29):
+    """Le relief de l'eau blanche aux ressauts du torrent : de petites nappes qui passent entre les blocs et des bourrelets d'écume au pied."""
+    C = d["torrent"]
+    P = C[:, :2]
+    t = np.gradient(P, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    nn = np.stack([-t[:, 1], t[:, 0]], 1)
+    mat = matiere("mt_bouillon", "mousse")
+    r = np.random.default_rng(graine)
+    morceaux = {}
+    for i, h in d["marches"]:
+        i = int(i)
+        if h < 0.13 or not (-1180 < P[i, 0] < 40) or i + 5 >= len(C):
+            continue
+        W = C[i, 3]
+        za = float(C[max(i - 1, 0), 2]) + 0.015
+        zb = float(C[min(i + 3, len(C) - 1), 2]) + 0.01
+        m = morceaux.setdefault(int((P[i, 0] + 1200) // 200), M())
+        for _ in range(int(r.integers(2, 4 + int(min(h, 0.8) * 3)))):
+            u = r.uniform(-0.8, 0.8) * W
+            larg = r.uniform(0.22, 0.75)
+            L = r.uniform(0.55, 1.0) + h * 0.8
+            nu, nv = 7, 9
+            U, V_ = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(0, 1, nv))
+            av = -0.35 + L * V_ + 0.10 * np.sin(U * 5 + i)
+            tr = u + U * larg * 0.5 * (0.75 + 0.6 * V_)
+            x = P[i, 0] + t[i, 0] * av + nn[i, 0] * tr
+            y = P[i, 1] + t[i, 1] * av + nn[i, 1] * tr
+            chute_ = np.clip((V_ - 0.22) / 0.55, 0, 1) ** 1.5
+            z = za + (zb - za) * chute_ + 0.05 * np.sin(np.pi * V_) * (1 - U * U) + 0.025 * r.random((nv, nu))
+            z += -0.05 * (np.abs(U) > 0.9) - 0.04 * (V_ < 0.01) - 0.03 * (V_ > 0.99)          # les bords plongent dans la nappe
+            V = np.stack([x.ravel(), y.ravel(), z.ravel()], 1)
+            idx = np.arange(nu * nv).reshape(nv, nu)
+            a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+            F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
+            uv = np.stack([(U * larg).ravel() + r.uniform(0, 9), (V_ * L).ravel()], 1)
+            coeur = (1 - np.abs(U) ** 2) * np.minimum(1, 4 * V_) * np.minimum(1, 3 * (1 - V_))
+            ecume = np.clip((V_ - 0.45) / 0.35, 0, 1) * 0.75
+            col = np.stack([coeur.ravel(), ecume.ravel(), (V_ > 0.8).astype(float).ravel()], 1)
+            m.ajoute(V, F, uv[F], mat, col[F])
+        for _ in range(int(r.integers(2, 6))):          # bourrelets d'écume au pied du ressaut
+            av, tr = r.uniform(0.5, 1.6), r.uniform(-0.75, 0.75) * W
+            c0 = P[i] + t[i] * av + nn[i] * tr
+            R_ = r.uniform(0.14, 0.42)
+            na = 11
+            ang = np.arange(na) / na * 2 * np.pi
+            anneaux = [(1.0, -0.035), (0.68, 0.02), (0.36, 0.055)]
+            V = [(c0[0], c0[1], zb + 0.07)]
+            coul = [(1.0, 0.8, 1.0)]
+            for k_, (q, hz) in enumerate(anneaux[::-1]):
+                for a_ in ang:
+                    rr = R_ * q * r.uniform(0.7, 1.3)
+                    V.append((c0[0] + rr * math.cos(a_) * 1.3, c0[1] + rr * math.sin(a_), zb + hz * r.uniform(0.5, 1.4)))
+                    coul.append((0.15 if q == 1.0 else 0.75, 0.55, 1.0))
+            F = [(0, 1 + j, 1 + (j + 1) % na) for j in range(na)]
+            for k_ in range(2):
+                o, o2 = 1 + k_ * na, 1 + (k_ + 1) * na
+                F += [(o + j, o2 + j, o2 + (j + 1) % na) for j in range(na)] + [(o + j, o2 + (j + 1) % na, o + (j + 1) % na) for j in range(na)]
+            V, F, coul = np.array(V), np.array(F), np.array(coul)
+            uv = (V[:, :2] - c0) * (1.0, 1.0)
+            m.ajoute(V, F, uv[F], mat, coul[F])
+    f = SORTIE / "fbx"
+    for k_, m in sorted(morceaux.items()):
+        fait(m, f"mt_eau_bouillons_{k_:02d}")
+
+
 def lot_eau():
     d = np.load(PLAN / "terrain.npz")
     from montagne_plan import lac_dist, CHUTE
@@ -428,6 +598,7 @@ def lot_eau():
         ruban(C, ds, np.repeat(pente[:, None], 9, 1), f"mt_eau_{nom}", riv)
 
     torrent(d, riv)
+    bouillons(d)
 
     # la vasque : une eau presque calme sur le creux au pied de la chute (le sol qui l'entoure en dessine le bord)
     lx, ly = CHUTE["levre"]
@@ -854,20 +1025,89 @@ def touffe(nom, mat, graine, n, h, w, rayon, courbe, col_bas, col_haut, tetes=No
     fait(m, nom, lisse=False)
 
 
+def feuille_seche(genre, r):
+    """Une feuille tombée : contour déchiré, limbe recroquevillé. UV : travers (0 à 1) et long."""
+    V, F = feuille_forme(genre)
+    V = V.copy()
+    V[1:, :2] *= 1 + 0.22 * (r.random((len(V) - 1, 1)) - 0.5) * 2
+    uv = V[:, :2] * (1, 1) + (0.5, 0)
+    cr, cl = r.uniform(-0.4, 1.3), r.uniform(-0.6, 0.6)
+    V[:, 2] = cr * V[:, 0] ** 2 + cl * (V[:, 1] - 0.5) ** 2 + 0.07 * (r.random(len(V)) - 0.5)
+    return V, F, uv
+
+
+TONS_MORTS = [(0.20, 0.085, 0.030), (0.26, 0.13, 0.045), (0.14, 0.068, 0.030), (0.33, 0.20, 0.075), (0.10, 0.052, 0.028), (0.23, 0.10, 0.028),
+              (0.42, 0.25, 0.050), (0.34, 0.075, 0.018), (0.17, 0.028, 0.014), (0.29, 0.21, 0.115), (0.46, 0.33, 0.085)]
+
+
 def plaque_feuilles(nom, mat, graine, n, rayon):
-    """Feuilles mortes à plat sur le sol."""
+    """Feuilles mortes en tapis : brunes pour la plupart, quelques vives, mêlées de brindilles."""
     r = np.random.default_rng(graine)
     m = M()
-    formes = [feuille_forme(g) for g in ("erable", "chene", "bouleau")]
-    tons = [(0.36, 0.09, 0.015), (0.45, 0.20, 0.02), (0.22, 0.10, 0.035), (0.50, 0.33, 0.04), (0.16, 0.08, 0.04), (0.30, 0.05, 0.02)]
+    genres = ("erable", "chene", "bouleau", "chene", "bouleau")
     for i in range(n):
-        V, F = formes[i % 3]
+        V, F, uv = feuille_seche(genres[i % 5], r)
+        a, d = r.random() * 6.283, r.random() ** 0.65 * rayon
+        R = Matrix.Rotation(r.random() * 6.283, 3, "Z") @ Matrix.Rotation((r.random() - 0.5) * 0.55, 3, "X") @ Matrix.Rotation((r.random() - 0.5) * 0.55, 3, "Y")
+        v = V * (0.038 + 0.055 * r.random() ** 1.5)
+        ton = np.array(TONS_MORTS[int(len(TONS_MORTS) * r.random() ** 1.7)]) * r.uniform(0.75, 1.2)
+        m.ajoute(v @ np.array(R, np.float32).T + (d * math.cos(a), d * math.sin(a), 0.012 + 0.022 * r.random()), F, uv[F], mat, ton)
+    for i in range(n // 4):          # brindilles et aiguilles
         a, d = r.random() * 6.283, math.sqrt(r.random()) * rayon
-        R = Matrix.Rotation(r.random() * 6.283, 3, "Z") @ Matrix.Rotation((r.random() - 0.5) * 0.7, 3, "X") @ Matrix.Rotation((r.random() - 0.5) * 0.7, 3, "Y")
-        v = V * (0.05 + 0.06 * r.random())
-        v[:, 2] *= 2.5
-        m.ajoute(v @ np.array(R, np.float32).T + (d * math.cos(a), d * math.sin(a), 0.015 + 0.02 * r.random()), F, None, mat, tons[r.integers(len(tons))])
+        p = np.array((d * math.cos(a), d * math.sin(a), 0.01 + 0.015 * r.random()))
+        b = r.random() * 6.283
+        u = np.array((math.cos(b), math.sin(b), r.uniform(-0.05, 0.08))) * r.uniform(0.04, 0.17)
+        c = np.array((-u[1], u[0], 0)) / (np.linalg.norm(u[:2]) + 1e-6) * r.uniform(0.0018, 0.0045)
+        V = np.array([p - c, p + c, p + u + c * 0.4, p + u - c * 0.4])
+        m.ajoute(V, [(0, 1, 2), (0, 2, 3)], np.zeros((2, 3, 2)), mat, np.array((0.085, 0.055, 0.032)) * r.uniform(0.6, 1.5))
     fait(m, nom, lisse=False)
+
+
+def feuille_volante(mat):
+    r = np.random.default_rng(4)
+    m = M()
+    V, F, uv = feuille_seche("erable", r)
+    V = (V - (0, 0.5, 0)) * 0.095
+    m.ajoute(V, F, uv[F], mat, (0.42, 0.17, 0.028))
+    fait(m, "mt_feuille_vole", lisse=False)
+
+
+def feuilles_flottantes(mat):
+    r = np.random.default_rng(14)
+    m = M()
+    for i in range(16):
+        V, F, uv = feuille_seche(("erable", "bouleau", "chene")[i % 3], r)
+        V = V * (0.05 + 0.04 * r.random())
+        V[:, 2] *= 0.25
+        a, d = r.random() * 6.283, r.random() ** 1.6 * 0.7
+        R = Matrix.Rotation(r.random() * 6.283, 3, "Z")
+        m.ajoute(V @ np.array(R, np.float32).T + (d * math.cos(a) * 1.4, d * math.sin(a), 0.006), F, uv[F], mat, np.array(TONS_MORTS[int(r.integers(len(TONS_MORTS)))]) * 1.3)
+    fait(m, "mt_feuilles_flot", lisse=False)
+
+
+def champignons(nom, graine, n, rayon, taille, chapeau, pied):
+    """Une touffe de champignons à lames : pied un peu tordu, chapeau bombé."""
+    r = np.random.default_rng(graine)
+    m = M()
+    ico_v, ico_f = icosphere(1)
+    for i in range(n):
+        a, d = r.random() * 6.283, math.sqrt(r.random()) * rayon
+        base = np.array((d * math.cos(a), d * math.sin(a), 0.0))
+        s = taille * r.uniform(0.55, 1.35)
+        haut = s * r.uniform(1.0, 2.0)
+        tete = base + (r.uniform(-0.3, 0.3) * s, r.uniform(-0.3, 0.3) * s, haut)
+        m.tube([base - (0, 0, 0.01), (base + tete) / 2 + (r.uniform(-0.15, 0.15) * s, 0, 0), tete], [s * 0.26, s * 0.19, s * 0.17], pied, 6, 1.0, bout=False)
+        V = ico_v.copy()
+        V[:, 2] = np.where(V[:, 2] < 0, V[:, 2] * 0.12, V[:, 2] * r.uniform(0.45, 0.8))
+        V = V * s * (1 + 0.12 * (r.random((len(V), 1)) - 0.5))
+        R = Matrix.Rotation(r.uniform(-0.3, 0.3), 3, "X") @ Matrix.Rotation(r.uniform(-0.3, 0.3), 3, "Y")
+        m.ajoute(V @ np.array(R, np.float32).T + tete, ico_f, None, chapeau, ton_(r))
+    fait(m, nom, lisse=True)
+
+
+def ton_(r):
+    v = r.uniform(0.75, 1.2)
+    return (v, v * r.uniform(0.94, 1.05), v * r.uniform(0.9, 1.08))
 
 
 def gltf_ensemble(f, noms, sortie, prefixe, genre, rng, echelle=1.0, budget=None, col=(1, 1, 1), renomme=None, **kw):
@@ -899,12 +1139,18 @@ def gltf_ensemble(f, noms, sortie, prefixe, genre, rng, echelle=1.0, budget=None
 def lot_couvert():
     rng = np.random.default_rng(12)
     herbe = matiere("mt_herbe", "herbe")
-    touffe("mt_touffe", herbe, 1, 110, 0.20, 0.006, 0.20, 0.7, (0.035, 0.055, 0.012), (0.14, 0.19, 0.045))
+    touffe("mt_touffe", herbe, 1, 110, 0.20, 0.006, 0.20, 0.7, (0.045, 0.043, 0.014), (0.22, 0.165, 0.055))
     touffe("mt_herbe_pre", herbe, 2, 130, 0.42, 0.005, 0.30, 0.55, (0.075, 0.075, 0.022), (0.30, 0.235, 0.095))
-    touffe("mt_herbe_seche", herbe, 3, 90, 0.75, 0.0045, 0.28, 0.4, (0.11, 0.075, 0.035), (0.37, 0.26, 0.125), tetes=(0.35, 0.012, [(0.28, 0.17, 0.08)], 3.5))
+    touffe("mt_herbe_seche", herbe, 3, 90, 0.75, 0.0045, 0.28, 0.4, (0.11, 0.075, 0.035), (0.37, 0.26, 0.125), tetes=(0.35, 0.005, [(0.28, 0.17, 0.08)], 3.5))
     touffe("mt_fleurs", herbe, 4, 46, 0.48, 0.005, 0.26, 0.35, (0.04, 0.08, 0.015), (0.10, 0.17, 0.035), tetes=(0.85, 0.022, [(0.36, 0.20, 0.62), (0.85, 0.58, 0.02), (0.80, 0.80, 0.72)], 0.6))
     touffe("mt_jonc", herbe, 5, 120, 1.05, 0.007, 0.34, 0.22, (0.05, 0.07, 0.015), (0.36, 0.27, 0.09), tetes=(0.07, 0.022, [(0.12, 0.06, 0.025)], 5.0))
-    plaque_feuilles("mt_feuilles_mortes", matiere("mt_feuille_sol", "herbe"), 6, 130, 0.85)
+    morte = matiere("mt_morte", "morte", clair=1.0)
+    plaque_feuilles("mt_feuilles_mortes", morte, 6, 250, 0.95)
+    feuille_volante(matiere("mt_morte_vol", "morte", clair=1.5))
+    feuilles_flottantes(morte)
+    champignons("mt_champignon_a", 21, 9, 0.17, 0.034, uni("mt_champ_roux", (0.27, 0.095, 0.022), rug=0.45), uni("mt_champ_pied", (0.52, 0.43, 0.27), rug=0.7))
+    champignons("mt_champignon_b", 22, 14, 0.13, 0.022, uni("mt_champ_pale", (0.55, 0.42, 0.22), rug=0.6), uni("mt_champ_pied", (0.52, 0.43, 0.27), rug=0.7))
+    champignons("mt_champignon_c", 23, 4, 0.22, 0.062, uni("mt_champ_rouge", (0.33, 0.035, 0.012), rug=0.35), uni("mt_champ_blanc", (0.62, 0.57, 0.46), rug=0.7))
 
     fern = A / "models" / "fern_02" / "fern_02.gltf"
     gltf_ensemble(fern, ["fern_02_b", "fern_02_c", "fern_02_a"], "mt_fougere_a", "mt_f", "fougere", rng, 1.15)
@@ -941,10 +1187,12 @@ def lot_rochers():
     rm2 = ph / "rock_moss_set_02" / "rock_moss_set_02.gltf"
     formes = ((ph / "boulder_01" / "boulder_01.gltf", "boulder_01", 1.0), (rm2, "rock_moss_set_02_rock07", 1.15), (rm2, "rock_moss_set_02_rock10", 1.15))
     for q, (f, obj, plat) in zip("abc", formes):
-        normalise(f, obj, f"mt_roc_{q}", "mt_rs", 1.0, 0.85, (0.92, 0.93, 0.9), 1.0, 9000, plat)
+        normalise(f, obj, f"mt_roc_{q}", "mt_rs", 1.0, 0.62, (0.90, 0.90, 0.86), 1.0, 9000, plat)
         normalise(f, obj, f"mt_rocm_{q}", "mt_rw", 1.0, 0.45, (0.42, 0.42, 0.40), 0.36, 9000, plat)
     normalise(ph / "rock_face_01" / "rock_face_01.gltf", "rock_face_01", "mt_parm_a", "mt_rp", 6.0, 0.35, (0.52, 0.52, 0.50), 0.42, 14000)
     normalise(ph / "rock_face_02" / "rock_face_02.gltf", "rock_face_02", "mt_parm_b", "mt_rp", 7.0, 0.35, (0.52, 0.52, 0.50), 0.42, 14000)
+    normalise(ph / "rock_07" / "rock_07.gltf", "rock_07", "mt_parm_c", "mt_rp", 3.0, 0.45, (0.48, 0.47, 0.44), 0.42, 12000)
+    normalise(ph / "boulder_01" / "boulder_01.gltf", "boulder_01", "mt_parm_d", "mt_rp", 5.0, 0.55, (0.46, 0.45, 0.42), 0.42, 12000, 0.42)
     normalise(ph / "rock_09" / "rock_09.gltf", "rock_09_LOD0", "mt_caillou_c", "mt_rc", 0.32, 0.15, (0.95, 0.92, 0.88), 1.0, 500)
     normalise(bay / "single_root" / "single_root.gltf", "single_root", "mt_racine", "mt_b", 1.5, 0.35, (0.95, 0.9, 0.85), 1.0, 2500, 0.9)
     rocher(ph / "boulder_01" / "boulder_01.gltf", ["boulder_01"], "mt_bloc", 1.4, 0.7)

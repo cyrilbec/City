@@ -34,7 +34,7 @@ python tools/montagne_essai.py v1         # captures des points de vue numérot�
 - Les trois lieux du menu (`VCMenuSousSysteme.cpp`) portent une altitude en dur : la revoir si le relief change, sinon Camille arrive sous terre.
 - Le temps choisi au menu vaut aussi en montagne : avec « Brouillard », on n'y voit rien des crêtes.
 
-Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`.
+Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`, `vc.montagne.lot <préfixe> <vis|rt|ombre|vent> <0|1>` (couper une famille de copies pour mesurer ce qu'elle coûte).
 
 ## Réglages qui ont coûté cher à trouver
 
@@ -47,6 +47,10 @@ Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) 
 - Rocher en triplanaire : la face tournée vers x se lit en (y, z), celle vers y en (x, z) ; inversées, elles donnent des rayures horizontales « en bois ».
 - L'import FBX retourne v : dans les matières d'eau, la distance le long du courant est `1 - U.y`.
 - `montagne_export.py` ne réécrit que les FBX dont la géométrie a changé (`out/montagne/ue/empreintes.json`).
+- Les UV des maillages Unreal sont en 16 bits par défaut : une distance de plusieurs centaines de mètres le long d'un torrent saute alors de 50 cm, et l'eau se raie de barres blanches. `montagne.py` demande des UV en 32 bits pour les `mt_eau*`.
+- La carte pose elle-même quelques réglages de console tant qu'on y est (`ReglagesCarte` dans `VCMontagne.cpp`) : pas de carte d'ombre des nuages (leurs ombres sont peintes par la matière du sol), grille de brume volumétrique plus grosse, lancer de rayons limité à 70 m derrière la caméra. À elles trois : environ 4 ms par image.
+- Retirer les arbres du lancer de rayons gagne 2 ms mais délave le sous-bois : refusé.
+- Ne pas lancer `perf.py` sous `timeout` : le jeu, privé de sa sortie, peut rester bloqué en mémoire et garder ouverts les fichiers de la carte jusqu'au redémarrage de la machine.
 
 ## Points de vue
 
@@ -56,23 +60,50 @@ Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pa
 
 `MSYS_NO_PATHCONV=1 VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --cvar "vc.meteo 0 immediat" --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.
 
-Mesuré le 26/12 (3440x1440, préréglage 1, temps dégagé, huit points) : 55 à 57 images/s, temps GPU 16,8 à 17,6 ms. La marge est mince : tout ajout de l'itération 1 doit être remesuré.
+Après l'itération 2 (26/12, 3440x1440, préréglage 1, temps dégagé, neuf points dans une même série) : **59 à 74 images/s, objectif tenu**. Le même jour, d'autres séries ont donné 51 images/s sur les crêtes et dans la forêt : la machine est partagée et un même contenu varie beaucoup d'une série à l'autre. Comparer dans une même série : les trois réglages posés par la carte y gagnent 5 à 12 images/s (voir « Réglages qui ont coûté cher »). Mémoire vidéo : jusqu'à 15 Go sur 16 pendant ces mesures, un jeu resté bloqué en occupant près de la moitié.
 
-Après l'itération 1 (26/12, neuf points, torrent en plus, matière du sol allégée) : **53 à 55 images/s, GPU 17,6 à 18,4 ms : l'objectif de 55 n'est plus tenu** (environ 0,8 ms de plus qu'avant). La machine était partagée avec une autre session : d'une série à l'autre, le même contenu varie de plus de 1 ms. L'allègement du sol et des petites pierres n'a rien montré de mesurable ; la cause n'est pas isolée (suspects : arbres nus aux branches fines sous Nanite, à essayer en M3). Levier mesuré dans une même session : `r.Nanite.MaxPixelsPerEdge 1.35` gagne 0,5 à 0,8 ms sans différence visible de loin ; non imposé, c'est le réglage « Finesse de Nanite » du menu (1 px au préréglage 1).
+Après l'itération 1 : 53 à 55 images/s.
+
+Levier non imposé : `r.Nanite.MaxPixelsPerEdge 1.35` (réglage « Finesse de Nanite » du menu) gagne 0,5 à 0,8 ms sans différence visible de loin.
 
 ## Itération 1 (M2, 26/12)
 
 Torrent refait (méandres, ressauts, barres de blocs, galets au fond et sur la ligne d'eau, eau claire et ambrée, écume étirée), cascade en trois ressauts sur blocs mouillés, moulin et chapelle remodelés (moellons, bardage à clins, sacs, bief à auge ; chapelle ouverte et meublée, petit cimetière), roche projetée sur trois plans, sol moins uniforme, automne plus brun avec arbres nus, lointains plus bleus, lampes et balance des blancs moins orangées. Planche et avant/après : `out/montagne/essais/m2/`.
 
-## Points faibles à reprendre (M3), du plus visible au moins visible
+## Itération 2 (M3, 26/12)
 
-1. Sous-bois et sentiers : fougères, herbes et conifères trop verts et lisses ; feuilles mortes en découpes plates ; terre unie où racines et humus se voient peu.
-2. Vues depuis les crêtes : midi laiteux, canopée mouchetée et uniforme, arbres nus peu lisibles au loin.
-3. Torrent : écume en plaques striées sans relief ; bord de l'eau en segments droits (grille de 2 m) ; ni feuilles flottantes ni bois en travers.
-4. Cascade : blocs au même maillage répété, pans lisses et pâles de part et d'autre, embruns peu visibles, lèvre plate.
-5. Sentiers et abords du moulin presque blancs en plein soleil ; lèvre du belvédère encore lisse et rayée devant la clôture (vue rasante du sol, non résolu : la pente par la face réelle n'y a rien changé).
-6. Lac : surface opaque (l'entrée « opacité » n'y est pas branchée), aucun fond visible près des rives.
-7. Cabane : bardeaux et cheminée encore sombres dehors ; intérieur et crépuscule restent chauds.
-8. Chapelle : intérieur propre mais nu et froid.
+- Belvédère : lèvre de roche cassée à cheval sur le bord, bancs de pierre dessous, touffes, cailloux, feuilles ; plus de rocher qui perce la terrasse.
+- Sous-bois : fougères, herbes et conifères aux couleurs d'automne, feuilles mortes en petits tas avec brindilles, champignons, branches, humus, terre et sentiers plus sombres.
+- Cascade : quatre formes de rochers, parois de la gorge garnies, pourtour de la vasque semé, embruns permanents.
+- Torrent : eau plus claire, écume en bouillons, maillages d'écume aux ressauts. Lac : l'eau laisse voir le fond près des rives.
+- Lointains : ombres des nuages sur les versants, crêtes et vallons mieux séparés, canopée moins mouchetée.
+- Bâtiments : bardeaux et cheminée de la cabane éclaircis, fumée aux cheminées ; chapelle lambrissée, lampes, cantiques, bouquets, corde de cloche. Feuilles qui tombent autour de la caméra.
+- Correctif de plantage : le greffon VCFoule gardait des classes non suivies par le ramasse-miettes et pouvait planter sur la carte de montagne (`VCFouleSousSysteme.h`).
+- Marche vérifiée en jeu : les deux ponts, l'entrée de la chapelle et de la cabane, la clôture du belvédère, le gué du torrent.
 
-Non vérifié : le sens d'écoulement du torrent et de la cascade en mouvement (les captures sont fixes).
+Planche : `out/montagne/essais/m3/planche.jpg` ; avant et après : `avant_apres.jpg` au même endroit (captures prises juste avant le retrait du rocher qui perçait la terrasse).
+
+## À appliquer après redémarrage de la machine
+
+Deux jeux d'essai sont restés bloqués en mémoire (processus impossibles à arrêter) : ils tiennent presque toute la mémoire vidéo et les fichiers de la carte, qu'Unreal ne peut plus enregistrer. Après redémarrage :
+
+```bash
+python tools/montagne_plan.py
+"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py -- --lots batis
+VC_MONTAGNE=maillages UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/montagne.py -AllowCommandletRendering
+```
+
+Cela corrige les barres blanches du torrent (UV en 32 bits ; le réglage passe en commandlet, essayé sans rien enregistrer), et applique l'allée tissée et le verre des lampes de la chapelle. Aucune de ces trois corrections n'a été vue en jeu.
+
+## Points faibles à reprendre (M4), du plus visible au moins visible
+
+1. Torrent : barres blanches sur l'eau tant que l'import ci-dessus n'est pas fait ; ensuite juger l'écume, les bords en segments droits, l'absence de bois en travers.
+2. Crêtes et vue aérienne : encore laiteux à midi, canopée en moquette, lointains délavés.
+3. Lac : la nappe de brume fait une bande blanche plate sur la vue 04.
+4. Cascade : pans latéraux pâles et plats, sol nu et uni au pied, embruns discrets.
+5. Moulin : cour et sentiers presque blancs en plein soleil, bord du bassin en hexagone, eau de la roue en bandes droites.
+6. Terrasse du belvédère : la texture du sol se répète en carreaux, visible d'en haut.
+7. Feuillage : quelques conifères et plaques au sol encore verts.
+8. Chapelle : lampes en silhouettes noires et allée qui fait marquage routier tant que l'import n'est pas fait.
+
+Non vérifié : tout ce qui est en mouvement (sens du courant, feuilles qui tombent, fumée), l'aller-retour ville-montagne après cette itération (essai interrompu), le retour des réglages de rendu en quittant la carte.
