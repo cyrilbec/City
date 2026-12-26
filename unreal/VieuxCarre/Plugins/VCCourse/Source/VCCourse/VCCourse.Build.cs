@@ -8,6 +8,6 @@ public class VCCourse : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "Json" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "VCHistoires", "VCFoule" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "VCFoule" });
 	}
 }

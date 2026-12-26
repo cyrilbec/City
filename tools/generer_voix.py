@@ -125,6 +125,9 @@ def repliques(dossier):
     voix = {a: (v.get("voix_en"), v.get("graine", 1)) for a, v in h.get("acteurs", {}).items()}
     off = h.get("voix_off", {})
     voix["narrateur"] = (off.get("voix_en"), off.get("graine", 1))
+    # le personnage joué n'a de voix que si l'histoire la décrit (« voix_joueur ») : Jack Royal, pas Camille ni Rémy
+    jr = h.get("voix_joueur", {})
+    voix["joueur"] = voix["camille"] = (jr.get("voix_en"), jr.get("graine", 1))
     return sortie, voix
 
 
@@ -192,6 +195,8 @@ def histoires(o):
     def sexe(d, qui):
         if qui == "narrateur":
             return infos[d].get("voix_off", {}).get("sexe", "M")
+        if qui in ("joueur", "camille"):
+            return infos[d].get("voix_joueur", {}).get("sexe", "M")
         return infos[d].get("acteurs", {}).get(qui, {}).get("sexe", "F")
 
     def mesure(f, d, qui, texte):
@@ -209,7 +214,9 @@ def histoires(o):
         d, ident, qui, desc, _, texte, jeu, _ = t
         genre = "A MAN. Male voice, low pitched, masculine chest register. " if sexe(d, qui) == "M" else "A WOMAN. Female voice. "
         torch.manual_seed(graine)
-        w, sr = m.generate_voice_design(text=texte, language="French", instruct=f"{genre}{desc} {jeu} Film acting, never like a narrator reading.",
+        # « langue » de l'histoire : la langue dite (les sous-titres français d'une histoire en anglais sont dans sa table « fr »)
+        langue = {"en": "English"}.get(infos[d].get("langue", "fr"), "French")
+        w, sr = m.generate_voice_design(text=texte, language=langue, instruct=f"{genre}{desc} {jeu} Film acting, never like a narrator reading.",
                                         max_new_tokens=int(min(2048, 150 + len(texte) * 14)))
         ecrit(chemin, w[0], sr)
 

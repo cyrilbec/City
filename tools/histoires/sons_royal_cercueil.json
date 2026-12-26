@@ -1,0 +1,16 @@
+{
+ "vis": [3, "Old brass screw turning slowly out of marble with a screwdriver, short squeaks of metal on stone, very close, quiet night, no voices", 0.55, null],
+ "vis_tombe": [2, "A small brass screw dropped into a metal tin, single light clink, close, quiet", 0.5, null],
+ "marbre_pose": [4, "Heavy marble slab dragged off a stone ledge and set down leaning against a wall, stone scraping on stone then a dull thud, close, outdoor", 0.75, null],
+ "brique_1": [3, "A single loose brick pulled out of a wall, dry mortar crumbling, brick scraping on brick, close", 0.6, null],
+ "brique_2": [3, "A brick dropped into a metal bucket with some mortar crumbs, dull clank, close", 0.6, null],
+ "cercueil_glisse": [5, "Heavy wooden coffin dragged slowly over rough brick, long low wood scraping on stone, creaking, close, echo inside a small stone vault", 0.8, null],
+ "fermoir": [2, "A metal casket latch snapping open, single firm click, close, quiet", 0.6, null],
+ "couvercle": [4, "Heavy wooden coffin lid opening slowly, brass hinges creaking softly, wood groaning, close, quiet night", 0.7, null],
+ "couvercle_ferme": [3, "Heavy wooden coffin lid closing, soft dull padded thud, air pushed out, close", 0.75, null],
+ "tissu": [3, "Damp stiff cloth of a suit jacket being moved, slow fabric rustle, very close, quiet", 0.4, null],
+ "gant_ote": [4, "A tight cotton glove slowly peeled off a hand, dry fabric stretching and sliding, very close, silent room", 0.4, null],
+ "souffle_retenu": [3, "A middle aged man takes one short sharp breath through his nose and holds it, very close, no voice, silent", 0.35, null],
+ "souffle_long": [4, "A middle aged man slowly breathing out through his mouth, tired, very close, no voice, silent", 0.35, null],
+ "bouteille": [3, "Tin cup set down on a stone step, single small dull clink, close, quiet night", 0.4, null]
+}

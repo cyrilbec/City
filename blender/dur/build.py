@@ -53,7 +53,7 @@ def main():
     registre["SM_coussin_c"] = lambda: (table.coussin("C"), {})
     registre["SM_coussin_r"] = lambda: (table.coussin("R"), {})
     registre["SM_mains_cousues"] = lambda: table.mains_cousues()
-    for mod in ("betes", "salles", "gisants"):
+    for mod in ("betes", "salles", "gisants", "royal", "royal_corps"):
         if (ICI / f"{mod}.py").exists():
             registre.update(__import__(mod).REGISTRE)
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

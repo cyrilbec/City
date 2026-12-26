@@ -118,6 +118,7 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 
 **33. Les inégalités de couleur.** La section 3 demande de ne pas les effacer. Les textes préparés montrent celles de quartier et de classe (L01, L04, L06, Léontine) ; ils ne disent la couleur de personne, ni ce qu'elle change en 1984 devant un policier, un banquier ou une krewe fermée. C'est un choix d'auteur qui ne m'appartient pas : il faut décider qui est qui (la bande, Ruby et Felicity, Léontine, Moses, Finch), puis réécrire les scènes où cela compte.
 **Décidé par l'utilisateur le 26/12/2026** : il fixe lui-même la couleur et l'origine de chaque personnage, et donnera sa distribution. **Personne ne propose rien à sa place.** D'ici là, les textes ne disent la couleur de personne et les accents des voix restent ouverts.
+**Jack, demandé par l'utilisateur le 26/12/2026** : un homme blanc, beau visage de brute, singulier, allure de star de cinéma, barbe de quelques jours. Portrait dans `tools/histoires/portrait_jack.json`, à valider.
 
 ## F. Ouvert par le ton adulte (26/12/2026)
 

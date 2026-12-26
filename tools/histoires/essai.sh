@@ -20,3 +20,5 @@ echo "code $?"
 rendre verrou_ue
 grep -v "mesure " "$D/journal.txt" 2>/dev/null | cut -c8-200
 grep -E "Fatal|Assertion failed|Unhandled Exception|LogVCHistoire: (Warning|Error)" "$D.log" | cut -c1-220 | sort -u | head -20
+# les captures à regarder d'abord : le tri voit les images brûlées, trop sombres ou mal cadrées, il ne juge pas la beauté
+python "$RACINE/tools/histoires/tri.py" "$D" "$HIST" 2>&1 | cut -c1-200 | tail -40

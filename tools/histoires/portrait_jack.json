@@ -1,0 +1,40 @@
+{
+ "jack": {
+  "peau": "Victor",
+  "relief": "Bruce",
+  "teinte": [
+   0.93,
+   1.1,
+   1.16
+  ],
+  "iris": [
+   0.18,
+   0.25,
+   0.31
+  ],
+  "sourcils": 1.0,
+  "rides": 1.5,
+  "couleur": [
+   0.024,
+   0.015,
+   0.01
+  ],
+  "gris": 0.5,
+  "gris_barbe": 0.22,
+  "jours": 3.4,
+  "cicatrice": [
+   0.605
+  ],
+  "cheveux": "Hair_S_SweptUp",
+  "racines": false,
+  "avance": [
+   0.008,
+   0.009
+  ],
+  "visage": {
+   "Victor": 0.85,
+   "Bruce": 0.4,
+   "Trey": -0.25
+  }
+ }
+}

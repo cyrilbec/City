@@ -21,14 +21,11 @@ class VCMENU_API UVCMenuSousSysteme : public UGameInstanceSubsystem
 
 public:
 	enum class EEtat : uint8 { Attente, Voile, Menu, Depart, Trajet, Jeu, Pause, Ouverture };
-	enum EEntree : int32 { Commencer, Histoires, Lieu, Moment, Temps, Reglages, Commandes, Quitter, NombreEntrees };
+	enum EEntree : int32 { Commencer, Lieu, Moment, Temps, Reglages, Commandes, Quitter, NombreEntrees };
 
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
-
-	/** Posé par le greffon VCHistoires : ouvre le carnet des histoires (une fois en jeu). */
-	static TFunction<void(UGameInstance*)>& SurHistoires();
 
 	// ---- lus par le dessin
 	bool EnPause() const { return Etat == EEtat::Pause; }
@@ -87,7 +84,6 @@ private:
 	float CapLibre = 0.f;
 	int32 CarteLibre = 0;
 	bool bCommandes = false;
-	bool bPuisHistoires = false;
 	bool bQuitter = false;
 	bool bReglagesOuverts = false;
 	float Noir = 0.f;

@@ -42,7 +42,7 @@ def cadrage_douteux(c, personnes):
     tete = lambda q: 118 if q in c["assis"] else 160
     attendus = [q for q in c["parlent"] if q not in MUETS]
     if isinstance(p.get("regarde"), str):
-        attendus.append(p["regarde"])
+        attendus.append(p["regarde"].removeprefix("tete:"))
     for q in dict.fromkeys(attendus):
         a = c["joueur"] if q in ("joueur", "camille") else c["acteurs"].get(q)
         if not a:
@@ -66,6 +66,15 @@ def vignette(f):
     return Image.open(f).convert("L").resize((96, 54), 2)
 
 
+def quantile(histo, q):
+    """Valeur (0 à 255) sous laquelle se trouve la part `q` de l'image."""
+    n, reste = 0, q * sum(histo)
+    while n < 255 and reste > histo[n]:
+        reste -= histo[n]
+        n += 1
+    return n
+
+
 def personnes(h):
     """Les acteurs en chair et en os (ni bêtes ni décors)."""
     return {k for k, v in h.get("acteurs", {}).items() if v.get("genre", "personne") == "personne"}
@@ -78,8 +87,12 @@ def analyser(dossier, ident, sobre=False):
     h = charger(ident)
     sim = Sim(h, sobre)
     plans = {}
+    films = {}
     for c in sim.cadrages():
-        plans.setdefault((c["nom"], c["n"]), []).append(c)
+        if c.get("film"):
+            films.setdefault(c["nom"], []).append(c)           # capture « plan_<nom> », puis « plan_<nom>_2 »…
+        else:
+            plans.setdefault((c["nom"], c["n"]), []).append(c)
     noirs_voulus = {(e.get("nom", "x"), n) for e in sim.etapes.values() if e.get("type") == "cinema"
                     for n, p in enumerate(sim.plans(e, frozenset()), 1) if p.get("noir")}
     gens = personnes(h)
@@ -108,6 +121,8 @@ def analyser(dossier, ident, sobre=False):
                 s.append("image noire")
         elif stat.mean[0] < 9 and not titre.endswith(("_acte", "fin")):
             s.append("très sombre")
+        elif titre.startswith("plan_") and quantile(histo, .90) < 40:
+            s.append("trop sombre pour voir l'action")
         elif sum(histo[238:]) > 0.15 * sum(histo):
             s.append("surexposée")
         elif stat.stddev[0] < 3:
@@ -125,7 +140,13 @@ def analyser(dossier, ident, sobre=False):
         else:
             meme = 0
         avant = (im, groupe, f.name)
-        for c in plans.get(cle, [])[:1]:
+        du_film = []
+        if titre.startswith("plan_"):
+            nom, k = titre[5:].removesuffix("_fin") if titre.endswith("_fin") and titre[5:] not in films else titre[5:], 1
+            if nom not in films and (q := re.fullmatch(r"(.*)_(\d+)", nom)):
+                nom, k = q[1], int(q[2])
+            du_film = [] if titre.endswith("_fin") else films.get(nom, [])[k - 1:k]
+        for c in plans.get(cle, [])[:1] + du_film:
             s += cadrage_douteux(c, gens)
         if s:
             r[f.name] = s

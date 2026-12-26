@@ -331,7 +331,30 @@ class Sim:
                                       "assis": {k for k, v in la.items() if assis(v.get("anim"))}})
                         for a in actions:
                             joueur = agir(a, scene, joueur)
-                for a in e.get("actions", []) if e.get("type") != "cinema" else []:
+                if e.get("type") == "film":                                 # les plans sont posés par les actions, puis par chaque geste
+                    if e.get("joueur"):
+                        joueur = (tuple(e["joueur"][:3]), e.get("cap", 0))
+                    suite = list(e.get("actions", []))
+                    for c in e.get("cibles", []):
+                        if self.vrai(c, mem):
+                            suite += c.get("actions", []) + c.get("chaque", []) + [a for q in c.get("pressions", []) for a in q]
+                    n = 0
+                    for a in suite:
+                        if not self.vrai(a, mem):
+                            continue
+                        joueur = agir(a, scene, joueur)
+                        p = a.get("plan")
+                        if not p:
+                            continue
+                        n += 1
+                        de, reg = point(p.get("de"), scene, joueur), cible(p, "regarde", scene, joueur)
+                        cle = (nom, n, str(p.get("de")), str(p.get("regarde")))
+                        if de and reg and cle not in vus:
+                            vus.add(cle)
+                            r.append({"etape": nom, "nom": p.get("nom", "?"), "n": n, "film": True, "cam": de, "cible": reg, "champ": p.get("champ", 40),
+                                      "acteurs": dict(scene), "parlent": [], "plan": p, "moment": moment,
+                                      "joueur": None if p.get("cacher_joueur") else joueur, "assis": {k for k, v in la.items() if assis(v.get("anim"))}})
+                for a in e.get("actions", []) if e.get("type") not in ("cinema", "film") else []:
                     joueur = agir(a, scene, joueur)
                 if e.get("qui") in scene and e.get("chemin"):
                     q = point(e["chemin"][-1], scene, joueur)
@@ -355,7 +378,8 @@ def mele(a, b, s):
 def point(v, scene, joueur):
     """Lieu du fichier -> (x, y, z) en cm, ou None si on ne peut pas le savoir."""
     if isinstance(v, str):
-        a = joueur if v == "joueur" else scene.get(v)
+        q = v.removeprefix("tete:")
+        a = joueur if q == "joueur" else scene.get(q)
         return a[0] if a else None
     if not isinstance(v, list) or len(v) < 3:
         return None
@@ -372,7 +396,7 @@ def point(v, scene, joueur):
 def cible(p, cle, scene, joueur):
     q = point(p.get(cle), scene, joueur)
     if q and isinstance(p.get(cle), str):
-        q = (q[0], q[1], q[2] + p.get("hauteur", 140))
+        q = (q[0], q[1], q[2] + (160 if p[cle].startswith("tete:") else p.get("hauteur", 140)))
     return q
 
 

@@ -1330,12 +1330,10 @@ Petites scènes jouées avec un personnage inventé ou un animal : approche, inv
 - Essai scripté : `-game -VCRencontreEssai=<dossier> [-VCRencontres=id,id]` (captures et `mesures.txt`, puis quitte).
 - Version empaquetée non essayée (les formes de `/Engine/BasicShapes` et `EmissiveMeshMaterial` sont à vérifier à la cuisson).
 
-## Conduite et course (greffon `Plugins/VCCourse`, 24/12/2026)
+## Conduite (greffon `Plugins/VCCourse`, 24/12/2026)
 
-Étape d'histoire `course`, inscrite par `VC_OBJECTIF` sans toucher à VCHistoires. Aucune histoire ne s'en sert depuis le 25/12/2026.
+Sert à la route du fleuve (`VCFleuve`) et à la montagne (`VCMontagne`). L'étape « course » (parcours, adversaire) est partie le 26/12/2026 avec le moteur d'histoires : branche `archive/long-live-royal`.
 
 - **Conduite arcade écrite en C++** (`VCVehicule.cpp`), pas ChaosVehicles : les voitures de la ville sont des maillages fixes sans squelette ni roues simulables, et les modèles de `TP_VehicleAdv` sont des voitures modernes. Modèle « bicyclette », frein à main, quatre lancers pour l'assiette, sphères balayées contre le décor, disques contre passants et circulation (jamais traversés).
 - Commandes : Z Q S D ou flèches, Espace (frein à main), H (klaxon), C (regarder derrière), R (remettre sur le parcours) ; manette : gâchettes, stick gauche, RB, Y. Le personnage, caché, suit la voiture.
 - `VCObstacles.cpp` : relève passants et voitures de `VCFoule` ; retire la circulation de la rue du parcours. `VCFoule` voit en retour la voiture (`UVCFouleSousSysteme::SignalerVehicule`) : la circulation s'arrête, les passants n'entrent pas dedans.
-- Clés : `depart` `[x, y, z, cap]`, `route` `[[x, y, z]…]` (points de passage), obligatoires ; `pilote` (trajet suivi par l'essai et la remise en route), `vehicule` `{mesh, teinte, phares, lacet}`, `rayon`, `rival` `{depart, chemin, vitesse, retard, vehicule}`, `passages` `[{i, actions}]`, `choc`, `pieton`, `devant`, `derriere` (listes d'actions, une par occurrence), `temps` + `echec_texte`, `degats_max` + `casse_texte`, `abime` (% de dégâts) + `actions`, `corridor`, `attente`, `echec`, `reprise`. Issues pour `suite` : `gagne`, `perdu`.
-- Essai : `-VCHistoire=<id> -VCHistoireEtape=course`. `-VCCourseVise=pieton` ou `auto` : le pilote fonce sur le passant ou le véhicule le plus proche ; le journal (`LogVCCourse`) donne le plus petit écart mesuré.

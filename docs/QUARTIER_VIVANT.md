@@ -1,5 +1,7 @@
 # Le quartier vivant : conception
 
+> **En sommeil depuis le 26/12/2026** : le jeu est une balade libre, le moteur `VCHistoires` est retiré du projet. Dernier état : branche locale `archive/long-live-royal`.
+
 Demandé le 25/12/2026 : un bac à sable où l'on ne s'ennuie pas et qui se renouvelle en jouant.
 État : **proposition, rien n'est codé**. Les nombres (durées, seuils, montants) sont des points de départ à régler au banc d'essai.
 

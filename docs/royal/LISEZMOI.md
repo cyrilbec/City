@@ -1,5 +1,7 @@
 # Long Live Royal : préparation de l'histoire
 
+> **En sommeil depuis le 26/12/2026** : le jeu est une balade libre, le moteur `VCHistoires` est retiré du projet. Dernier état : branche locale `archive/long-live-royal`.
+
 Travail préparé le 26/12/2026 d'après la bible d'histoire de l'utilisateur. **Rien n'est codé.** Ce dossier ne contient que du texte ; il ne touche ni au générateur ni au projet Unreal.
 
 `BIBLE.md` est le canon : on ne le modifie pas. Tout le reste est une proposition, à valider.
@@ -53,6 +55,22 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 - **Légende**, de −100 (l'homme, sombre) à +100 (le gentleman, claire). Départ à 0. Un contenu la déplace de 15 au plus. Un adversaire tué : −5. Un passant blessé : −20. Paliers des couplets : ±40 (R04, R05) et ±50 au final (R09, R10).
 - **Rumeur « il est vivant »**, de 0 à 100. Départ à 0. Un contenu l'augmente de 20 au plus. Elle baisse d'un point par jour de jeu sans incident, de cinq quand on change de déguisement et de voiture. Paliers : 20 (on en parle), 40 (les frères Clouet sur les routes), 50 (Opal Gravier, les taxis), 80 (Vernon Calliope).
 - **Force et finesse** : la force déplace les deux jauges dans le mauvais sens, la finesse éclaire la légende et touche peu la rumeur. Le panache (être brillant devant témoins) éclaire la légende et fait monter la rumeur : c'est le dilemme permanent.
+
+## Mise en scène (décision de l'utilisateur, 26/12/2026)
+
+Règle de tout le jeu, prise pour sa façon de raconter à RDR2 (la grammaire, jamais le contenu) :
+
+- **Les scènes qui comptent sont des scènes de film** : bandes noires, caméra cadrée, découpage écrit. Le joueur regarde, et ne prend la main que par moments : un geste à faire (dévisser, tirer, soulever), un choix, une approche. L'image attend son geste, puis repart.
+- **Le reste se joue** : trajets, repérages, casses, poursuites, bagarres, exploration. La caméra revient alors derrière le personnage.
+- **On parle aussi en marchant ou en roulant**, joueur aux commandes : ce qui n'a pas besoin d'un cadrage se dit en chemin, pas dans une scène.
+- **Le passage de l'un à l'autre se voit à peine** : la scène commence là où le joueur est arrivé, et lui rend la main là où elle finit.
+- Entrée passe jusqu'au prochain geste. Un silence voulu (la main de Finch) ne se passe pas.
+- On montre d'abord le visage de celui qui regarde, puis ce qu'il voit.
+- **Les lèvres suivent la voix anglaise**, pour tous ceux qui parlent (demande de l'utilisateur, 26/12/2026), quelle que soit la langue des sous-titres : `bash tools/histoires/visages.sh <id>` après chaque nouvelle voix.
+- Une scène n'est livrée qu'après la grille `GRILLE_FILM.md`.
+- Pour faire une scène : suivre la marche de `CARNET_SCENE.md` et le compléter (durées, réglages trouvés, ratés) ; règles pour filmer : `DECOUPAGE.md`.
+
+Dans le moteur : type d'étape `film` (`docs/HISTOIRES.md`). Modèle : `tools/histoires/royal_cercueil.py`.
 
 ## Règles suivies pour écrire
 

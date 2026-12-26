@@ -65,7 +65,11 @@ def main():
     ap.add_argument("--graines", type=int, default=2)
     ap.add_argument("--pas", type=int, default=100)
     ap.add_argument("--sortie", type=Path, default=ROOT / "assets" / "sons" / "ia")
+    ap.add_argument("--fiche", type=Path, help="JSON {nom: [durée, description]} ajouté à la liste (tools/histoires/sons_scene.py)")
     o = ap.parse_args()
+    if o.fiche:
+        SONS.clear()
+        SONS.update({n: tuple(v) for n, v in json.loads(o.fiche.read_text(encoding="utf-8")).items()})
     noms = list(ESSAI) if o.liste == "essai" else list(SONS) if o.liste == "tout" else o.liste.split(",")
     inconnus = [n for n in noms if n not in SONS]
     if inconnus:

@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "VC Course",
-	"Description": "Conduite et course : véhicule au clavier ou à la manette, caméra de poursuite, parcours à points de passage, adversaire, départ, arrivée, échec. Passants et circulation ne sont jamais traversés. Sert aux histoires (étape « course »).",
+	"Description": "Conduite : véhicule au clavier ou à la manette, obstacles, chocs. Passants et circulation ne sont jamais traversés. Sert à la route du fleuve et à la montagne.",
 	"Category": "VieuxCarre",
 	"CreatedBy": "CityGame",
 	"EnabledByDefault": true,
@@ -13,7 +13,6 @@
 		{ "Name": "VCCourse", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
 	],
 	"Plugins": [
-		{ "Name": "VCHistoires", "Enabled": true },
 		{ "Name": "VCFoule", "Enabled": true }
 	]
 }

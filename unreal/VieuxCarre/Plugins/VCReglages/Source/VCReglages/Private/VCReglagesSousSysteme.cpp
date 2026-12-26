@@ -208,9 +208,7 @@ void UVCReglagesSousSysteme::Construire()
 
 	Titre(TEXT("Jeu"));
 	Cv(TEXT("personnage"), TEXT("Personnage"), TEXT("vc.personnage"), { {TEXT("Camille"), 0}, {TEXT("Rémy"), 1} }, X, X, X,
-	   TEXT("Qui se promène et vit l'histoire : Camille Arceneaux ou son équivalent masculin, Rémy. Changement immédiat."));
-	Cv(TEXT("images_dures"), TEXT("Images dures (histoires)"), TEXT("vc.images.dures"), OuiNon, X, X, X,
-	   TEXT("Oui : les histoires montrent leurs plans les plus éprouvants. Non : les mêmes scènes, en version retenue."));
+	   TEXT("Qui se promène : Camille Arceneaux ou son équivalent masculin, Rémy. Changement immédiat."));
 	Cv(TEXT("boussole"), TEXT("Boussole"), TEXT("vc.carte.boussole"), { {TEXT("masquée"), 0}, {TEXT("affichée"), 1} }, X, X, X,
 	   TEXT("En haut de l'écran : points cardinaux, lieux proches et repère posé sur la carte (touche M)."));
 	Cv(TEXT("noms"), TEXT("Noms des lieux"), TEXT("vc.carte.noms"), { {TEXT("masqués"), 0}, {TEXT("affichés"), 1} }, X, X, X,

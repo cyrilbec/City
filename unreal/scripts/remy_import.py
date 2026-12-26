@@ -199,7 +199,7 @@ def assemblee():
 
 
 def blueprint(corps, tete, grooms, abp_face):
-    nom = "BP_MHC_Remy"
+    nom = "BP_" + MH.rsplit("/", 1)[1]                                          # BP_MHC_Remy ; un autre nom par personnage_mh.py
     chemin = f"{MH}/{nom}"
     if EAL.does_asset_exist(chemin):
         bp = unreal.load_asset(chemin)

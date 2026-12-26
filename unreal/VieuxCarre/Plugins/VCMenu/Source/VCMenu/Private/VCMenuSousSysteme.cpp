@@ -306,7 +306,6 @@ FString UVCMenuSousSysteme::Titre(int32 E) const
 	switch (E)
 	{
 	case Commencer: return EnPause() ? TEXT("Reprendre la promenade") : TEXT("Commencer la promenade");
-	case Histoires: return TEXT("Histoires");
 	case Lieu: return EnPause() ? TEXT("Aller ailleurs") : TEXT("Point de départ");
 	case Moment: return TEXT("Moment");
 	case Temps: return TEXT("Temps");
@@ -329,7 +328,6 @@ FString UVCMenuSousSysteme::Aide(int32 E) const
 	switch (E)
 	{
 	case Commencer: return IndexLieu >= 0 ? FString::Printf(TEXT("%s. %s"), LIEUX[IndexLieu].Nom, LIEUX[IndexLieu].Aide) : FString(HerosHomme() ? TEXT("Retrouver Rémy là où il est.") : TEXT("Retrouver Camille là où elle est."));
-	case Histoires: return TEXT("Le carnet : commencer, reprendre ou rejouer une histoire (en jeu : touche J).");
 	case Lieu: return IndexLieu >= 0 ? LIEUX[IndexLieu].Aide : TEXT("Choisir un autre lieu du quartier.");
 	case Moment: return TEXT("Le jour, ou le soir à la lueur des lanternes à gaz.");
 	case Temps: { const UVCMeteoSousSysteme* X = Meteo(); return X && X->Nombre() ? X->Aide(X->GetChoix()) : FString(TEXT("Indisponible.")); }
@@ -378,12 +376,6 @@ void UVCMenuSousSysteme::Valider()
 	}
 	switch (Choix)
 	{
-	case Histoires:
-		if (!SurHistoires()) { break; }
-		bPuisHistoires = true;
-		if (EnPause() || IndexLieu < 0) { FermerMenu(); }
-		else { Etat = EEtat::Depart; Depuis = FPlatformTime::Seconds(); }
-		break;
 	case Commencer:
 		if (IndexLieu < 0) { FermerMenu(); }
 		else { Etat = EEtat::Depart; Depuis = FPlatformTime::Seconds(); }
@@ -541,15 +533,8 @@ void UVCMenuSousSysteme::Partir()
 	Depuis = PretDepuis = SaccadeA = FPlatformTime::Seconds();
 }
 
-TFunction<void(UGameInstance*)>& UVCMenuSousSysteme::SurHistoires() { static TFunction<void(UGameInstance*)> F; return F; }
-
 bool UVCMenuSousSysteme::Tick(float Dt)
 {
-	if (bPuisHistoires && Etat == EEtat::Jeu)
-	{
-		bPuisHistoires = false;
-		SurHistoires()(GetGameInstance());
-	}
 	UWorld* W = GetGameInstance()->GetWorld();
 	APlayerController* PC = Controleur();
 	if (!W || !W->HasBegunPlay() || !PC)
@@ -658,12 +643,12 @@ void UVCMenuSousSysteme::Essai()
 	}
 	struct FGeste { const TCHAR* Capture; const TCHAR* Touches; double Attente; };
 	static const FGeste GESTES[] = {
-		{ TEXT("01_menu"), TEXT("Down Down Down Right"), 6.0 }, { TEXT("02_soir"), TEXT("Down Right Right Right"), 9.0 }, { TEXT("02b_brouillard"), TEXT("Down Down Enter"), 2.0 }, { TEXT("03_commandes"), TEXT("Escape Up Enter"), 2.0 },
+		{ TEXT("01_menu"), TEXT("Down Down Right"), 6.0 }, { TEXT("02_soir"), TEXT("Down Right Right Right"), 9.0 }, { TEXT("02b_brouillard"), TEXT("Down Down Enter"), 2.0 }, { TEXT("03_commandes"), TEXT("Escape Up Enter"), 2.0 },
 		{ TEXT("04_reglages"), TEXT("Down Down Down Down Right Left Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down"), 1.5 }, { TEXT("05_reglages_bas"), TEXT("Escape"), 1.5 },
 		{ TEXT("06_retour"), TEXT("Up Up Up Up Enter"), 6.0 }, { TEXT("07_jeu"), TEXT("Escape"), 2.0 }, { TEXT("08_pause"), TEXT("Escape"), 2.0 }, { TEXT("09_reprise"), TEXT("O"), 1.5 }, { TEXT("10_reglages_jeu"), TEXT("Escape"), 1.0 },
 	};
 	static const FGeste VERS_GARDEN[] = {          // -VCMenuGarden : choisir « Garden District : l'avenue » au clavier et y aller
-		{ TEXT("g01_menu"), TEXT("Down Down Left Left Left Left"), 2.0 }, { TEXT("g02_lieu"), TEXT("Up Up Enter"), 45.0 }, { TEXT("g03_quartier"), TEXT(""), 2.0 },
+		{ TEXT("g01_menu"), TEXT("Down Left Left Left Left"), 2.0 }, { TEXT("g02_lieu"), TEXT("Up Enter"), 45.0 }, { TEXT("g03_quartier"), TEXT(""), 2.0 },
 	};
 	const bool bGarden = FParse::Param(FCommandLine::Get(), TEXT("VCMenuGarden"));
 	const int32 i = EtapeEssai - 2;

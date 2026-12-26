@@ -41,3 +41,9 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | M2 | Itération 1 : comparaison aux photos et détails | fait le 26/12 (`docs/MONTAGNE.md`) : torrent, cascade, roche, moulin, chapelle, sol, couleurs. Fluidité passée à 53-55 images/s (objectif 55 non tenu), à reprendre avec les points faibles en M3 |
 | M3 | Itération 2 : points faibles listés dans `docs/MONTAGNE.md` | fait le 26/12 : belvédère, sous-bois, cascade, détails, fluidité 59-74 images/s. **Après redémarrage de la machine**, appliquer l'import en attente (barres blanches du torrent, chapelle) : « À appliquer après redémarrage » de `docs/MONTAGNE.md` |
 | M4 | Itération 3 : points faibles (M4) de `docs/MONTAGNE.md` | à faire |
+
+## 4. Monde ouvert, sans histoire (décidé le 26/12)
+
+« Long Live Royal » est abandonné. Zones et éléments graphiques gardés.
+
+- [x] moteur d'histoires (`VCHistoires`) retiré le 26/12, avec l'entrée « Histoires » du menu, le carnet et l'étape « course » ; menu et cinq zones rouverts sans plantage. Dernier état : branche locale `archive/long-live-royal`
