@@ -1051,6 +1051,13 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		S.LumenMaxReflectionBounces = 2;
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.05f;
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.5f, 0.75f, Nuit);
+		// au couchant, seuls le ciel et l'eau restent rouges (M_FCouchant) ; dedans, rien ne change
+		if (Couchant)
+		{
+			const float Force = Rouge * (1.f - Dedans);
+			Couchant->SetScalarParameterValue(TEXT("Force"), Force);
+			S.AddBlendable(Couchant.Get(), Force > 0.002f ? 1.f : 0.f);
+		}
 		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 5600.f }, { 7.3f, 5500.f }, { 8.f, 6400.f }, { 12.f, 6450.f }, { 17.5f, 7400.f }, { 18.5f, 8200.f }, { 19.f, 6600.f }, { 22.f, 5900.f } }, Heure), 6700.f, Dedans);
 	}
 }
@@ -1075,6 +1082,7 @@ void UVCFleuveSousSysteme::OnWorldBeginPlay(UWorld& W)
 	for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
 	Etalon = W.SpawnActor<APostProcessVolume>(SP);
 	Etalon->bUnbound = true;
+	if (UMaterialInterface* M = Actif<UMaterialInterface>(TEXT("/Game/Fleuve/Materiaux/M_FCouchant.M_FCouchant"))) Couchant = UMaterialInstanceDynamic::Create(M, this);
 	W.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; W.InsertPostProcessVolume(Etalon);
 	if (UGameViewportClient* V = W.GetGameViewport())
 	{

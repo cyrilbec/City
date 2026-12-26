@@ -1,7 +1,7 @@
 """Route du fleuve : matériaux, maillages et niveau /Game/Fleuve/L_RouteFleuve, d'après out/fleuve/ue (tools/fleuve_export.py).
 
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/fleuve.py -AllowCommandletRendering
-    VC_FLEUVE=materiaux,maillages,niveau (défaut : tout) ; VC_FLEUVE_MAILLES=nom,nom : réimporter ceux-là ; VC_FLEUVE_MAX=n : n maillages au plus ; VC_FORCER_MAT=1 (ou M_FSol,...) : refaire les quatre maîtres (ou ceux-là).
+    VC_FLEUVE=materiaux,maillages,niveau (défaut : tout) ; VC_FLEUVE_MAILLES=nom,nom : réimporter ceux-là ; VC_FLEUVE_MAX=n : n maillages au plus ; VC_FORCER_MAT=1 (ou M_FSol,...) : refaire les maîtres (ou ceux-là).
 
 Incrémental : un maillage n'est réimporté que si son FBX a changé (out/fleuve/ue/importes.json), un maître que s'il manque.
 Ne touche à rien hors de /Game/Fleuve : les maîtres et les matières du bayou sont lus, jamais refaits.
@@ -291,7 +291,33 @@ def maitre_canne():
     return m
 
 
-MAITRES = dict(sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne))
+def maitre_couchant():
+    """Post-traitement du couchant, dosé par VCFleuve (« Force ») : le ciel et l'eau gardent le rouge orangé ; la terre, les arbres, la digue, le ponton,
+    que le soleil et le ciel rougis teignaient en entier, reprennent leur propre couleur, assombrie : des silhouettes. Ce qui brille (lampes, fenêtres) reste."""
+    m, g = nouveau("M_FCouchant", material_domain=unreal.MaterialDomain.MD_POST_PROCESS, blendable_location=unreal.BlendableLocation.BL_SCENE_COLOR_AFTER_DOF)
+
+    def scene(quoi):
+        return X(g, g.n(unreal.MaterialExpressionSceneTexture, scene_texture_id=quoi), "Color")
+    S = scene(unreal.SceneTextureId.PPI_POST_PROCESS_INPUT0)
+    code = """float3 c=S.rgb; const float3 Y=float3(.3,.59,.11);
+if(Z > 1.5e6) return c;                                         // le ciel
+float eau=1-smoothstep(-43.0, -40.0, WP.z);                     // le fleuve et les fossés sont à -45 cm
+float l=dot(c,Y); float3 b=max(Base.rgb, .006); float3 t=b/max(dot(b,Y), .02);
+float3 sombre=l*Ombre*lerp(float3(1,1,1), t, Teinte)*float3(.93,.97,1.12) + c*Reste;
+float loin=smoothstep(25000.0, 250000.0, Z);                    // au loin, la brume garde un peu de la couleur du ciel
+sombre*=lerp(1.0, .62, smoothstep(1500.0, 12000.0, Z));          // en silhouette dès qu'on s'éloigne
+sombre=lerp(sombre, c*.45, loin*.6);
+sombre=lerp(sombre, c, smoothstep(.9, 2.6, l));                 // lampes, fenêtres éclairées, éclats
+return lerp(c, sombre, Force*(1-eau));"""
+    g.sortie("emis", g.custom(code, dict(S=S, Base=scene(unreal.SceneTextureId.PPI_BASE_COLOR), Z=scene(unreal.SceneTextureId.PPI_SCENE_DEPTH).r, WP=g.poswm(),
+                                         Force=g.sp("Force", 0.), Ombre=g.sp("Ombre", .27), Teinte=g.sp("Teinte", .85), Reste=g.sp("Reste", .06)), 3, "couchant"))
+    MEL.recompile_material(m)
+    EAL.save_loaded_asset(m)
+    return m
+
+
+MAITRES = dict(sol=("M_FSol", maitre_sol), route=("M_FRoute", maitre_route), fleuve=("M_FFleuve", maitre_fleuve), canne=("M_FCanne", maitre_canne),
+               couchant=("M_FCouchant", maitre_couchant))
 
 
 def materiaux():
@@ -315,7 +341,7 @@ def materiaux():
             if ge == "canne":
                 S("Travers", d["travers"])
             else:
-                for k, p in (("balance", "Balance"), ("fremir", "Fremir")):
+                for k, p in (("balance", "Balance"), ("fremir", "Fremir"), ("specular", "Specular"), ("travers", "Travers")):
                     if k in d:
                         S(p, d[k])
                 if n.startswith("f_fleur"):

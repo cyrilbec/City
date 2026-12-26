@@ -128,6 +128,7 @@ private:
 	UPROPERTY() TObjectPtr<AVCFleuvePorteur> Vapeur;
 	UPROPERTY() TObjectPtr<ACameraActor> Cam;
 	UPROPERTY() TObjectPtr<APostProcessVolume> Etalon;
+	UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> Couchant;          // le sol et les arbres restent sombres quand le ciel rougit
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> MpcVille;
 	UPROPERTY() TMap<FString, TObjectPtr<UInstancedStaticMeshComponent>> Ism;
 

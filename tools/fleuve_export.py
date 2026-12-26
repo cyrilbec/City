@@ -99,7 +99,7 @@ FL_M = feuille("f_fleur_fv_mauve", (.22, .10, .45), (.34, .17, .55), .6)
 ECORCE = tex("fv_ecorce", "jolcham_oak_bark_01", (.085, .065, .048), 1.0, gris=1.)
 ECORCE_CV = tex("fv_ecorce_chene", "jolcham_oak_bark_01", (1.45, 1.36, 1.25), .8, crasse=.2, gris=0.)          # la photo telle quelle, éclaircie : ses sillons se lisent
 FEUILLE_CV = feuille("f_fv_chene", (.092, .130, .046), (.048, .072, .028), .45, (.40, .52, .12), balance=.25, fremir=.35)
-MOUSSE_CV = feuille("f_fv_mousse_chene", (.38, .39, .37), (.23, .25, .23), .8, (.34, .37, .30), balance=.9, fremir=.25)
+MOUSSE_CV = feuille("f_fv_mousse_chene", (.300, .325, .255), (.165, .190, .145), .95, (.46, .50, .34), balance=.9, fremir=.12, specular=.08, travers=1.5)     # gris-vert, la lumière passe à travers
 
 GRIS = tex("fv_bois_gris", "weathered_planks", (.20, .175, .145), .7, crasse=.55)
 GRIS_C = tex("fv_bois_clair", "weathered_planks", (.34, .28, .20), .8, crasse=.4)
@@ -2296,48 +2296,73 @@ def chene_vert(k):
         uv = [(0, .5), (.45, 1), (1, .5), (.45, 0)]
         B.faces(V, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(m)], [uv] * m, mat)
 
-    mousse += [(q - (0, 0, .15), .45) for q in bouts[::17]]
+    mousse += [(q - (0, 0, .15), .45) for q in bouts[::23]]
     feuilles(bouts, 40, (.33, .33, .20), (.10, .155), .30, FEUILLE_CV)
     feuilles(dessus, 9, (.09, .09, .03), (.07, .12), .24, LIERRE)     # fougères de résurrection sur le dessus des grosses branches
-    for p, poids in mousse:                                            # mousse espagnole : mèches fines, grises, en touffes inégales
-        if r.random() > .8 * poids + .15:
-            continue
-        lmax = min(r.choice((.3, .4, .5, .65, .85, 1.35)) * r.uniform(.7, 1.2), p[2] - 3.4)
-        if lmax < .25:
-            continue
-        for _ in range(int(22 + 34 * r.random())):
-            q = p + np.array((r.gauss(0, .15), r.gauss(0, .15), r.uniform(-.14, .08)))
-            l, a, w = lmax * r.uniform(.3, 1.), r.uniform(0, 6.3), r.uniform(.008, .016)
-            seg = 4
-            pts = [q]
-            for i in range(seg):
-                pts.append(pts[-1] + np.array((r.gauss(0, .075), r.gauss(0, .075), -l / seg * r.uniform(.6, 1.2))))   # mèches frisées
-            V = [x + np.array((math.cos(a + i * .9), math.sin(a + i * .9), 0)) * s * w * (1 - (i / (seg + .4)) ** 2) for i, x in enumerate(pts) for s in (-1, 1)]
-            B.faces(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(seg)], [[(0, i / seg), (1, i / seg), (1, (i + 1) / seg), (0, (i + 1) / seg)] for i in range(seg)], MOUSSE_CV)
-    barbes = []
-    for P, ray, vers in troncs:
-        n = len(P) - 1
-        for i in range(5, n + 1, 2):
-            if r.random() < (.75 if vers else .5):
-                p = P[i] - (0, 0, ray * (1 - i / n) ** .72)
-                barbes.append(p + np.array((r.uniform(-.4, .4), r.uniform(-.4, .4), r.uniform(-.1, .05))))
-    barbes += [q - (0, 0, .1) for q in bouts[::53]]
-    for p in barbes:
-        lmax = min(r.choice((.45, .7, .95, 1.3, 1.8)) * r.uniform(.8, 1.2), p[2] - 3.1)
-        if lmax < .35:
-            continue
-        ry = r.uniform(.10, .24)
-        for _ in range(int(60 + 110 * lmax * r.uniform(.6, 1.0))):
-            ex, ey = r.gauss(0, .5), r.gauss(0, .5)
-            q = p + np.array((ex * ry, ey * ry, r.uniform(-.25, .06) * lmax))
-            l = lmax * r.uniform(.45, 1.) * max(.25, 1 - .55 * math.hypot(ex, ey))          # la touffe s'effile vers le bas
-            a, w = r.uniform(0, 6.3), r.uniform(.007, .014)
-            pts = [q]
-            for i in range(5):
-                pts.append(pts[-1] + np.array((r.gauss(0, .045) - ex * ry * .12, r.gauss(0, .045) - ey * ry * .12, -l / 5 * r.uniform(.7, 1.25))))
-            V = [x + np.array((math.cos(a + i * 1.1), math.sin(a + i * 1.1), 0)) * s * w * (1.25 - (i / 5.6) ** 2) for i, x in enumerate(pts) for s in (-1, 1)]
-            B.faces(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(5)], [[(0, i / 5), (1, i / 5), (1, (i + 1) / 5), (0, (i + 1) / 5)] for i in range(5)], MOUSSE_CV)
+    pend_mousse(B, np.random.default_rng(700 + k), mousse, troncs)
     return B
+
+
+def _barbe(B, g, p, longueur, large):
+    """Une barbe de mousse espagnole : deux ou trois fils qui serpentent et, tout du long, des brins courts et frisés qui s'en écartent.
+    Renflements, étranglements et bout effiloché : ébouriffée, trouée, jamais deux fois la même largeur."""
+    n = max(4, int(longueur / .07))
+    t = np.linspace(0, 1, n + 1)
+    derive = np.cumsum(g.normal(0, .020, (n + 1, 2)), 0) + np.outer(np.sin(t * g.uniform(3, 8) + g.uniform(0, 6)), g.normal(0, .045, 2)) * min(1., longueur)
+    axe = np.c_[p[0] + derive[:, 0] - derive[0, 0], p[1] + derive[:, 1] - derive[0, 1], p[2] - t * longueur]
+    epais = large * (.30 + .70 * np.abs(np.sin(t * g.uniform(1.2, 1.2 + 3.5 * longueur) * math.pi + g.uniform(0, 3)))) * (1 - .8 * t ** 2.5)
+    for _ in range(int(g.integers(1, 4))):                             # les fils porteurs, qui ne s'arrêtent pas ensemble
+        m = int(g.integers(max(3, n // 2), n + 1))
+        P = axe[:m] + g.normal(0, .016, (m, 3))
+        cote = g.normal(0, 1, (m, 3)) * (1, 1, .1)
+        cote *= (.0055 / np.linalg.norm(cote, axis=1))[:, None]
+        V = np.stack([P - cote, P + cote], 1).reshape(-1, 3)
+        B.faces(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(m - 1)], [[(0, 0), (1, 0), (1, 1), (0, 1)]] * (m - 1), MOUSSE_CV)
+    m = int(longueur * g.uniform(170, 280) * (large / .06) ** .7) + 24    # les brins
+    s = g.uniform(0, 1, m)
+    q = np.stack([np.interp(s, t, axe[:, i]) for i in range(3)], 1) + g.normal(0, 1, (m, 3)) * np.interp(s, t, epais)[:, None] * (.75, .75, .4)
+    d = g.normal(0, 1, (m, 3)) * (1, 1, .6) - (0, 0, .7)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    lon = g.uniform(.05, .15, m)[:, None]
+    cote = np.cross(d, g.normal(0, 1, (m, 3)))
+    cote *= (g.uniform(.0032, .0062, m) / (np.linalg.norm(cote, axis=1) + 1e-9))[:, None]
+    V = []
+    for k, w in enumerate((1., .9, .7, .2)):                             # trois coudes : la mousse est faite de boucles, pas de brins d'herbe
+        V += [q - cote * w, q + cote * w]
+        d = d + g.normal(0, .75, (m, 3))
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        q = q + d * lon / 3 - (0, 0, .08) * lon
+    V = np.stack(V, 1).reshape(-1, 3)
+    B.faces(V, [(8 * i + j, 8 * i + j + 1, 8 * i + j + 3, 8 * i + j + 2) for i in range(m) for j in (0, 2, 4)], [[(0, j / 3), (1, j / 3), (1, (j + 1) / 3), (0, (j + 1) / 3)] for j in range(3)] * m, MOUSSE_CV)
+
+
+def pend_mousse(B, g, attaches, troncs):
+    """Les touffes de mousse d'un chêne : grappes de barbes de longueurs très inégales, certaines branches chargées, d'autres nues."""
+    ph = g.uniform(0, 6.3, 3)
+
+    def richesse(p):
+        return float(np.clip(.50 + .80 * math.sin(p[0] * .83 + ph[0]) * math.sin(p[1] * .71 + ph[1]) + .4 * math.sin((p[0] + p[1]) * .39 + p[2] * .8 + ph[2]), .02, 1.))
+
+    cand = [(p, poids) for p, poids in attaches]
+    for P, ray, vers in troncs:                                        # sous et contre les charpentières
+        n = len(P) - 1
+        for i in range(5, n + 1):
+            if g.random() < .8:
+                q = P[i] + (P[i - 1] - P[i]) * g.random()
+                cand.append((q - (0, 0, ray * (1 - i / n) ** .72) + g.normal(0, .2, 3) * (1, 1, .3), 1. if vers else .7))
+    for p, poids in cand:
+        r = richesse(p)
+        if g.random() > r * (.45 + .55 * poids):
+            continue
+        for _ in range(min(8, 1 + int(g.exponential(.4 + 3.0 * r * r)))):     # ici un paquet, là un fil
+            q = p + g.normal(0, 1, 3) * (.27, .27, .07)
+            u = g.random()
+            lon = g.uniform(.2, .45) if u < .38 else g.uniform(.45, 1.0) if u < .76 else g.uniform(1.0, 2.1)
+            lon = min(lon * (.6 + .4 * poids), q[2] - 3.2)                # au-dessus des têtes
+            if lon > .14:
+                _barbe(B, g, q, lon, (.03 + .11 * g.random() ** 2) * (.75 + .35 * lon))
+        if g.random() < .3 and p[2] > 3.6:                             # un paquet court accroché sur la branche
+            _barbe(B, g, p + (0, 0, .08), g.uniform(.14, .3), g.uniform(.10, .17))
 
 
 def lot_chenes():

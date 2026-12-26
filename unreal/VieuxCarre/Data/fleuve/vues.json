@@ -23,6 +23,7 @@
  {"nom": "13_ponton", "p": [767, 100, 4.0], "cap": 52, "tangage": -9, "heure": 7.0, "champ": 75},
  {"nom": "13c_ponton_pres", "p": [782.0, 127.5, 2.3], "cap": 91, "tangage": -17, "heure": 9.5, "champ": 82},
  {"nom": "13b_campement", "p": [793, 161, 3.4], "cap": 244, "tangage": -5, "heure": 18.2, "champ": 68},
+ {"nom": "13d_ponton_couchant", "p": [767, 100, 4.0], "cap": 52, "tangage": -9, "heure": 18.45, "champ": 75},
  {"nom": "14_aerien", "p": [-120, 190, 95], "cap": -66, "tangage": -21, "heure": 16.0, "champ": 75, "duree": 7},
  {"nom": "15_maison_nuit", "p": [8, -197, 2.2], "cap": -104, "tangage": 5, "heure": 21.5, "champ": 70},
  {"nom": "16_magasin_nuit", "p": [-917, 27, 2.0], "cap": -125, "tangage": 0, "heure": 21.5, "champ": 75},

@@ -24,7 +24,7 @@ UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/script
 #   VC_FLEUVE=materiaux,maillages,niveau (défaut : tout)
 ```
 
-Incrémental : seuls les FBX changés sont réimportés (`out/fleuve/ue/importes.json`) ; les quatre matières maîtresses ne sont créées que si elles manquent (`VC_FORCER_MAT=1` pour les refaire, ou `VC_FORCER_MAT=M_FSol,M_FFleuve` pour certaines). Le premier import de tout le terrain est long (une heure sur une machine chargée). Rien n'est écrit hors de `/Game/Fleuve` : les matières et maillages du bayou, du Garden District et de la ville sont seulement lus.
+Incrémental : seuls les FBX changés sont réimportés (`out/fleuve/ue/importes.json`) ; les matières maîtresses (sol, route, fleuve, canne, couchant) ne sont créées que si elles manquent (`VC_FORCER_MAT=1` pour les refaire, ou `VC_FORCER_MAT=M_FSol,M_FFleuve` pour certaines). Le premier import de tout le terrain est long (une heure sur une machine chargée). Rien n'est écrit hors de `/Game/Fleuve` : les matières et maillages du bayou, du Garden District et de la ville sont seulement lus.
 
 Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est posé au démarrage par le greffon `VCFleuve` d'après `Data/fleuve/fleuve.json` : changer un placement demande seulement de relancer `fleuve_plan.py`.
 
@@ -39,12 +39,13 @@ Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est 
 
 ## Ce que fabrique `fleuve_export.py` (au-delà des bâtiments)
 
-- **Chênes verts** (lot `chenes`, `fv_chene0` à `2`) : fût court et massif, charpentières basses et sinueuses (celles de +x passent au-dessus de l'allée), petites feuilles, mousse espagnole en mèches, fougères sur les branches. Ils remplacent les chênes du bayou sur toute la carte ; repli Nanite à 20 % (à 900 triangles les ombres tombaient en grands polygones). Lot aussi : `fv_allee_brique`.
+- **Chênes verts** (lot `chenes`, `fv_chene0` à `2`) : fût court et massif, charpentières basses et sinueuses (celles de +x passent au-dessus de l'allée), petites feuilles, mousse espagnole (voir plus bas), fougères sur les branches. Ils remplacent les chênes du bayou sur toute la carte ; repli Nanite à 20 % (à 900 triangles les ombres tombaient en grands polygones). Lot aussi : `fv_allee_brique`.
+- **Mousse espagnole** (`pend_mousse` et `_barbe`) : des grappes de barbes de 0,2 à 2,1 m, faites de deux ou trois fils qui serpentent et de centaines de brins courts, coudés trois fois, gris-vert et translucides (`f_fv_mousse_chene` : `lum`, `travers`, `specular` bas). La richesse varie d'une branche à l'autre. Des rubans longs et pâles se lisaient comme des chiffons : garder des brins courts (5 à 15 cm), étroits (1 cm au plus) et une couleur plus sombre que le ciel. La mousse ne consomme des tirages qu'après le bois et les feuilles : la modifier ne change pas la silhouette.
 - **Canne** : deux touffes par module, rangs perpendiculaires à la route ; près d'elle, des billons de terre labourée (`fv_billon0` à `2`, en maillage : la grille du terrain, au mètre, ne peut pas les porter). `ENTREES` (`fleuve_plan.py`) : entrées de champ sans fossé, herbe ni barbelé, pour voir le pied des cannes.
 - **Toiles** : paysages peints par le script, portraits par `tools/fleuve_portraits.py` (à lancer avant l'export : `blender -b --factory-startup -P tools/fleuve_portraits.py`), dans `out/fleuve/ue/toiles`. Unreal ne réimporte pas une image dont la texture existe déjà : changer d'image demande un nouveau nom de dossier.
 - **Draps** (`fv_maison_draps`) : simulation de tissu de Blender sur des boîtes à la forme des meubles (une minute à l'export).
 - **Brume du matin** : liste `brumes` de `fleuve.json` (x, y, z, rayon), des `LocalFogVolume` allumés de 4 h à 9 h, blancs et froids.
-- **Couchant** : de 17 h 20 à 19 h 10, soleil et ciel (`SkyAtmosphere`) rougis par le greffon.
+- **Couchant** : de 17 h 36 à 19 h 12, soleil et ciel (`SkyAtmosphere`) rougis par le greffon. Comme cela teignait aussi la terre et les arbres en orange, un post-traitement, `M_FCouchant` (`maitre_couchant`, dosé par la même courbe, nul dedans et par temps couvert), laisse le ciel et l'eau (sous z = -40 cm) et rend au reste sa propre couleur, assombrie, d'autant plus qu'il est loin ; ce qui brille (lampes, fenêtres) reste. Réglages : `Ombre`, `Teinte`, `Reste` ; `VC_FORCER_MAT=M_FCouchant` pour le refaire.
 - **Miroirs** : matière lisse et métallique ; à l'intérieur, les reflets Lumen sont éclairés au point touché, et les lampes d'appoint n'ont pas de reflet propre (sinon de grands disques blancs).
 - **Écorce** : relief modelé (crêtes et gerçures) sur le fût et les charpentières, photo non désaturée.
 
