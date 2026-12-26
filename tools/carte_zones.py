@@ -25,7 +25,7 @@ ZONES = [
     ("Forêt des géants", "L'arbre creux que l'on traverse à pied",
      "séquoias, fougères hautes comme un homme, trilles blancs", "wapitis, ours noirs, chouettes, écureuils volants",
      "le matin : rayons de lumière dans la brume", ((150, 186, 150), (228, 236, 190), (96, 132, 100), (32, 50, 34), (58, 82, 46), "doux", "geant", False)),
-    ("Monts de la Brume", "La chute du Voile et le lac aux Corbeaux",
+    ("Monts de la Brume", "Bridal Veil Drop et Crow Lake",
      "érables rouges, chênes, bouleaux dorés", "cerfs, dindons sauvages, castors et leurs barrages, faucons",
      "la fin d'après-midi d'automne", ((106, 152, 208), (248, 214, 160), (148, 120, 140), (150, 62, 32), (92, 66, 46), "cretes", "feuillu", True)),
     ("Gorges", "La cascade derrière laquelle on passe, puis les sources chaudes",

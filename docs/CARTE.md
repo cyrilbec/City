@@ -50,7 +50,7 @@ Le centre de la région est une campagne de prés et de bois.
 Demandé le 26/12 : « le haut de la carte est une zone montagneuse, des montagnes très hautes inaccessibles empêcheront le joueur de sortir de la carte et sur les côtés et le sud, il faut de l'eau ».
 
 - **Nord** : une muraille de très hautes montagnes (parois trop raides, neige), d'une rive à l'autre, derrière les hautes montagnes que l'on visite. Elle plonge dans l'eau aux deux bouts : on ne la contourne pas.
-- **Ouest, est, sud** : de l'eau jusqu'à l'horizon (le Mississippi au sud), rives lointaines dans la brume, sans détail.
+- **Ouest, est, sud** : de l'eau jusqu'à l'horizon (le Mississippi au sud), rives lointaines dans la brume, sans détail ; au large, les îles (« Îles du large »), la limite passant au-delà.
 - On entre dans l'eau jusqu'à la taille environ, pas plus loin. Les barques font demi-tour avec le courant.
 - Une limite invisible double le tout par sécurité, au pied des parois comme dans l'eau.
 
@@ -193,7 +193,7 @@ But : ajouter un hameau = remplir une fiche et lancer une commande, qui ne refai
 6. **Systèmes communs** écrits une fois (ciel, heure, météo, saisons, sons, faune, passants, collisions) ; les zones ne donnent que des réglages.
 7. **Budgets par bloc** (mémoire vidéo, instances, images par seconde) et **contrôles automatiques** (objets flottants ou noyés, traversables, captures de points fixes).
 8. **Vieux Carré posé en instance de niveau**, sans réimport de ses maillages.
-9. **Tout est destructible** (demandé le 26/12). Chaque modèle porte une matière (bois, brique, pierre, verre, métal, végétal, tissu), une solidité et des morceaux pleins et fermés. Intact, c’est un maillage ordinaire ; la version cassable n’est chargée qu’au premier choc ; les débris sont limités et effacés au loin. Le relief ne se creuse pas (marques seulement). Les enfants ne sont jamais blessés.
+9. **Casse limitée** (26/12, remplace « tout est destructible ») : seuls certains objets se cassent (vitres, bouteilles, vaisselle, lanternes, caisses, tonneaux, pots, clôtures de planches, petits meubles), les **véhicules** (vitres, phares, pneus, roues, portières, carrosserie), et les animaux et adultes peuvent être blessés. Bâtiments, végétation et relief ne se cassent pas. Ce qui est cassé revient après quelques jours de jeu, hors de la vue du joueur. Les enfants sont invulnérables et ne peuvent jamais être visés.
 10. **Modèles faits avec 3D Builds** (demandé le 26/12) pour le bâti, le mobilier, les véhicules et les outils : modèle → export → Blender (UV, matières, pivot, morceaux) → Unreal. Pas pour les animaux, les gens ni la végétation, ni pour les armes.
 
 Preuve à la fin de C1 : un hameau d’essai ajouté par sa seule fiche, durée mesurée.
@@ -212,6 +212,36 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 - La spécification bloc par bloc (500 m) et son format : `docs/CARTE_FORMAT.md`, outil `tools/carte_blocs.py`.
 - Depuis presque partout, quelque chose attire l'œil ou l'oreille : silhouette, fumée, lumière, bruit.
 - Jamais deux découvertes identiques à la suite.
+
+### Bourgs, hameaux et fermes (demandés le 26/12 : « des villages typiques et très typés »)
+
+Données : `data/carte/villages.json` (6 bourgs, 16 hameaux, 88 fermes), posées par `tools/carte_villages.py`, appelé par `tools/carte_monde.py` (maisons, bâtiments publics, rues, champs, végétation ; `tools/carte_sentiers.py` les relie au réseau).
+
+- Aucun bourg ni hameau n'en copie un autre : plan (`forme`), style, matériaux, couleurs, repère visible de loin, activité, odeurs, sons, communauté, cuisine, musique, fête, marché. Un générateur 3D construit chacun d'après ces clés.
+- Les fermes ont le style de leur zone, leurs cultures, leurs bêtes et le statut de la famille (métayer, propriétaire, fermier, ouvrier logé, occupant sans titre).
+- Noms en anglais de Louisiane vers 1920 (26/12), comme tous les points d'intérêt ; les zones gardent leur nom français.
+- Aperçus : `python tools/carte_villages_apercu.py` (`out/carte/apercu_villages.png`, `apercu_fermes.png`, `planche_villages.png`, `village_<id>.png`).
+- Le bâti de la grande carte reste un volume par genre : les matériaux et les silhouettes propres (adobe, rondins, galeries, roue de moulin, chevalement, plates-formes de séchage) sont à modéliser.
+
+### Îles du large (demandées le 26/12 : « le personnage pourra y aller à terme »)
+
+Zone 18. Données : `data/carte/iles_large.json` (contour, débarcadère, point de départ, bâti, faune) ; relief, sol, végétation, sentiers, débarcadères et route de la barque : `tools/carte_iles.py`, appelé par `tools/carte_monde.py` une fois la grande terre finie (la grille est agrandie, rien ne bouge à terre). Profil : `data/carte/profils/18_iles_du_large.json`. Villages et fermes : `villages.json` (clé `ile`).
+
+| Île | Caractère | On y trouve |
+|---|---|---|
+| Last Waltz Island | île-barrière : dunes au large, lagunes à l'abri, deux brèches d'ouragan | Gull Stilts (pilotis), ruines du grand hôtel (The Drowned Ballroom), plage des tortues |
+| Salt Hill Island | dôme de sel de 60 m au-dessus des marais | mine et cité de compagnie (Brine Hill Quarters), jardins de piments |
+| Feather Island | marais de chenaux | colonie d'aigrettes et de spatules, cabane du gardien |
+| Lantern Island | rocher à falaises | phare et maison du gardien |
+| Shell Mound Island | tertres de coquilles en croissant, grands chênes | parcs à huîtres, bétail redevenu libre |
+| Seal Stacks | aiguilles rocheuses au nord-ouest | phoques, macareux, cabane de chasseurs |
+| Powder Key | îlot plat | batterie côtière abandonnée |
+| Pelican Bar | banc de sable nu | vapeur à aubes échoué |
+
+- On n'y va qu'en barque : débarcadère sur l'île et à la côte, tracé dans `monde.json` (`barques`).
+- La grille va de x = -11500 à 11700 et de y = -10228 à 7400 ; la limite invisible passe à 600 m du bord (`limite_marge`), au-delà des îles. L'eau empêche toujours de sortir.
+- Blocs de 500 m : les noms d'origine ne changent pas ; ZU à ZZ à l'ouest, AI à AO à l'est, lignes 30 à 36 au sud.
+- Aperçu : `out/carte/apercu_iles.png` (`python tools/carte_villages_apercu.py`).
 
 ### Zones ajoutées au sud (demandées le 26/12 : « une zone industrielle et une zone périurbaine crédible »)
 

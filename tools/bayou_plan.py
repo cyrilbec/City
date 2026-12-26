@@ -40,18 +40,18 @@ PASSERELLE = [(300, 283), (330, 290), (365, 280), (402, 292), (428, 288), (470, 
 SENTIERS = [[(425, 140), (398, 135), (360, 134), (333, 141)], [(337, 178), (326, 215), (304, 262), (292, 305), (284, 340)], [(580, 312), (606, 306), (640, 262), (655, 215), (652, 196)],
             [(652, 160), (640, 140), (600, 134), (565, 136), (545, 137)], [(425, 140), (450, 134), (483, 137), (520, 134), (545, 137)]]
 LIEUX = [        # nom, position, cap (deg), accès, texte
-    ("Le village sur pilotis", (460, 146), 90, "pied", "Trois maisons créoles, leurs galeries et le ponton où attend la barque."),
-    ("Le pont bossu", (335, 160), 90, "pied", "Une arche de bois au-dessus du chenal ; les barques passent dessous."),
-    ("L'allée des chênes", (318, 235), 110, "pied", "Des chênes centenaires se rejoignent au-dessus du sentier, chargés de mousse."),
-    ("La chapelle oubliée", (285, 352), 90, "pied", "Une chapelle de bois blanc et ses tombes, sur une île que l'eau gagne."),
-    ("La passerelle perdue", (430, 288), 0, "pied", "Trois cents mètres de planches entre les cyprès, au ras de l'eau noire."),
-    ("La sucrerie en ruine", (606, 318), 45, "pied", "Des murs de brique ouverts sur le ciel et une cheminée prise par les figuiers."),
-    ("La nef des cyprès", (503, 425), 90, "barque", "Un cercle de géants millénaires autour d'une eau immobile."),
-    ("Le lac aux lotus", (262, 566), 45, "barque", "Des centaines de lotus jaunes ouverts sur l'eau claire."),
-    ("L'île aux hérons", (775, 602), 0, "barque", "Une colonie d'aigrettes et de spatules roses dans les arbres."),
-    ("L'épave du Belle Aurore", (884, 420), -90, "barque", "Un bateau à aubes échoué, que la forêt a commencé à manger."),
-    ("La cabane du pêcheur", (205, 352), 180, "barque", "Une cabane sur pilotis, ses filets et une lampe qui ne s'éteint jamais."),
-    ("La clairière aux lucioles", (694, 548), 0, "barque", "La nuit, des milliers de lucioles s'allument ensemble.")]
+    ("Waltz Pilings", (460, 146), 90, "pied", "Trois maisons créoles, leurs galeries et le ponton où attend la barque."),
+    ("Humpback Bridge", (335, 160), 90, "pied", "Une arche de bois au-dessus du chenal ; les barques passent dessous."),
+    ("Bayou Oak Lane", (318, 235), 110, "pied", "Des chênes centenaires se rejoignent au-dessus du sentier, chargés de mousse."),
+    ("Our Lady of the Bayou", (285, 352), 90, "pied", "Une chapelle de bois blanc et ses tombes, sur une île que l'eau gagne."),
+    ("Lost Walkway", (430, 288), 0, "pied", "Trois cents mètres de planches entre les cyprès, au ras de l'eau noire."),
+    ("Swallowed Sugar Works", (606, 318), 45, "pied", "Des murs de brique ouverts sur le ciel et une cheminée prise par les figuiers."),
+    ("Cypress Cathedral", (503, 425), 90, "barque", "Un cercle de géants millénaires autour d'une eau immobile."),
+    ("Yellow Lotus Lake", (262, 566), 45, "barque", "Des centaines de lotus jaunes ouverts sur l'eau claire."),
+    ("Heron Island", (775, 602), 0, "barque", "Une colonie d'aigrettes et de spatules roses dans les arbres."),
+    ("Belle Aurore Wreck", (884, 420), -90, "barque", "Un bateau à aubes échoué, que la forêt a commencé à manger."),
+    ("Fisherman's Shanty", (205, 352), 180, "barque", "Une cabane sur pilotis, ses filets et une lampe qui ne s'éteint jamais."),
+    ("Lightning Bug Glade", (694, 548), 0, "barque", "La nuit, des milliers de lucioles s'allument ensemble.")]
 
 
 # ------------------------------------------------------------------ outils

@@ -1,0 +1,292 @@
+{
+ "zone": 18,
+ "nom": "Îles du large",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "La salle de bal de Last Waltz Island au couchant",
+ "flore": [
+  "oyats",
+  "chênes verts couchés par le vent",
+  "palmiers nains",
+  "roseaux",
+  "cyprès et saules des mares",
+  "figuiers de Barbarie",
+  "lande du rocher du phare"
+ ],
+ "faune": [
+  "pélican brun",
+  "sternes",
+  "mouette atricille",
+  "tortue caouanne",
+  "grand dauphin",
+  "crabes",
+  "raton laveur",
+  "pluviers et bécasseaux",
+  "mulet",
+  "crevettes",
+  "cerf de Virginie",
+  "alligator d'Amérique",
+  "grand héron",
+  "loutre de rivière",
+  "lapin des marais",
+  "colibri à gorge rubis",
+  "moustiques",
+  "mules",
+  "porc marron (razorback)",
+  "grande aigrette et aigrette neigeuse",
+  "spatule rosée",
+  "ibis blanc",
+  "anhinga",
+  "héron tricolore",
+  "rat musqué",
+  "balbuzard",
+  "cormoran",
+  "vaches et veaux",
+  "chevaux",
+  "huîtres et moules",
+  "tortue à dos diamanté",
+  "pygargue à tête blanche",
+  "mocassin d'eau",
+  "phoque",
+  "otarie",
+  "macareux",
+  "orques",
+  "anole vert",
+  "lapin à queue blanche",
+  "frégate",
+  "bec-en-ciseaux",
+  "huîtrier d'Amérique",
+  "requin bouledogue",
+  "raie pastenague",
+  "couleuvres"
+ ],
+ "moment": "le couchant, quand les bateaux rentrent",
+ "couches": {
+  "sol": {
+   "matieres": [
+    {
+     "matiere": "sable clair et laisse de mer",
+     "part_pct": 25,
+     "couleur": "#E2CE98",
+     "ou": "plages, Pelican Bar, dunes de Last Waltz"
+    },
+    {
+     "matiere": "herbe de dune et lande rase",
+     "part_pct": 30,
+     "couleur": "#98A060",
+     "ou": "Last Waltz, Lantern Island, Powder Key"
+    },
+    {
+     "matiere": "sous-bois et feuilles de chêne",
+     "part_pct": 20,
+     "couleur": "#53703A",
+     "ou": "colline de Salt Hill, tertres"
+    },
+    {
+     "matiere": "vase et herbes de marais",
+     "part_pct": 15,
+     "couleur": "#7A8C4C",
+     "ou": "Feather Island, pieds des îles"
+    },
+    {
+     "matiere": "coquilles concassées",
+     "part_pct": 5,
+     "couleur": "#DED6C4",
+     "ou": "tertres et grèves de Shell Mound"
+    },
+    {
+     "matiere": "roche grise battue",
+     "part_pct": 5,
+     "couleur": "#7C766C",
+     "ou": "Seal Stacks, falaises du phare"
+    }
+   ],
+   "relief": "plat à 2 m sur les bancs et marais ; dunes de 3 à 7 m ; dôme de sel à 60 m ; tertres de 3 à 8 m ; falaises de 15 à 50 m",
+   "mouillure": "estrans luisants, mares et chenaux à niveau",
+   "transitions": "toujours la mer : plage, grève de coquilles ou roche"
+  },
+  "arbres": [
+   {
+    "espece": "chêne vert couché par le vent",
+    "nom_latin": "Quercus virginiana",
+    "hauteur_m": [
+     4,
+     14
+    ],
+    "couleurs": [
+     "#3E5E30"
+    ],
+    "modele": "carte:chene_vert",
+    "ou": "Salt Hill, tertres, Last Waltz à l'abri"
+   },
+   {
+    "espece": "magnolia",
+    "nom_latin": "Magnolia grandiflora",
+    "hauteur_m": [
+     8,
+     18
+    ],
+    "couleurs": [
+     "#2F5230"
+    ],
+    "modele": "carte:magnolia",
+    "ou": "colline de Salt Hill"
+   },
+   {
+    "espece": "cyprès chauve",
+    "nom_latin": "Taxodium distichum",
+    "hauteur_m": [
+     6,
+     20
+    ],
+    "couleurs": [
+     "#5E7A44"
+    ],
+    "modele": "carte:cypres",
+    "ou": "mares de Salt Hill et Feather Island"
+   },
+   {
+    "espece": "saule noir",
+    "nom_latin": "Salix nigra",
+    "hauteur_m": [
+     3,
+     9
+    ],
+    "couleurs": [
+     "#8AA050"
+    ],
+    "modele": "carte:saule",
+    "ou": "colonie d'oiseaux de Feather Island"
+   },
+   {
+    "espece": "pin tordu",
+    "nom_latin": "Pinus sp.",
+    "hauteur_m": [
+     3,
+     8
+    ],
+    "couleurs": [
+     "#3C5638"
+    ],
+    "modele": "carte:pin_vent",
+    "ou": "Lantern Island"
+   }
+  ],
+  "arbustes": [
+   {
+    "espece": "palmier nain",
+    "nom_latin": "Sabal minor",
+    "hauteur_m": [
+     0.6,
+     2.0
+    ],
+    "couleurs": [
+     "#4A7A3A"
+    ],
+    "modele": "carte:palmette",
+    "ou": "arrière des dunes, tertres"
+   },
+   {
+    "espece": "figuier de Barbarie",
+    "nom_latin": "Opuntia",
+    "hauteur_m": [
+     0.4,
+     1.5
+    ],
+    "couleurs": [
+     "#5E8A50"
+    ],
+    "modele": "carte:cactus",
+    "ou": "Powder Key"
+   }
+  ],
+  "herbes": [
+   {
+    "espece": "oyat d'Amérique",
+    "nom_latin": "Uniola paniculata",
+    "hauteur_m": [
+     0.8,
+     1.6
+    ],
+    "couleurs": [
+     "#BCB068"
+    ],
+    "modele": "carte:sauge ; M:oyat",
+    "ou": "crêtes des dunes"
+   },
+   {
+    "espece": "roseau et spartine",
+    "nom_latin": "Spartina alterniflora",
+    "hauteur_m": [
+     0.6,
+     2.0
+    ],
+    "couleurs": [
+     "#909A50"
+    ],
+    "modele": "carte:roseau",
+    "ou": "rives et marais"
+   },
+   {
+    "espece": "lupin et herbe de falaise",
+    "nom_latin": "Lupinus",
+    "hauteur_m": [
+     0.2,
+     0.6
+    ],
+    "couleurs": [
+     "#6A6AB0",
+     "#7A8A52"
+    ],
+    "modele": "carte:lupin",
+    "ou": "Lantern Island"
+   }
+  ],
+  "litiere_bois_mort": [
+   {
+    "objet": "bois flotté blanchi",
+    "ou": "toutes les grèves"
+   },
+   {
+    "objet": "arbres morts noyés",
+    "ou": "Feather Island, Pelican Bar"
+   },
+   {
+    "objet": "planches et débris de l'hôtel",
+    "ou": "Last Waltz"
+   }
+  ],
+  "rochers": [
+   {
+    "objet": "roche grise à arêtes",
+    "ou": "Seal Stacks, Lantern Island"
+   },
+   {
+    "objet": "blocs de sel gris",
+    "ou": "galerie de Salt Hill"
+   }
+  ],
+  "eau": {
+   "mer": "turquoise clair sur les hauts-fonds, bleu profond au large, ressac blanc côté large",
+   "interieur": "lagunes et chenaux bruns, lisses"
+  },
+  "vent": "brise de mer constante, forte au nord-ouest ; herbes et palmiers penchés vers le nord",
+  "meteo": "chaleur humide, orages d'après-midi, grain qui arrive de la mer ; brume au phare et aux Seal Stacks",
+  "sons": [
+   "ressac",
+   "sternes et mouettes",
+   "cloche du mât de Gull Stilts",
+   "sifflet de la mine",
+   "grondement des phoques",
+   "vent dans les voûtes du fort"
+  ],
+  "comportements_faune": [
+   "les colonies s'envolent à l'approche d'une barque",
+   "tortues sur la plage la nuit",
+   "phoques et otaries sur les roches basses",
+   "bétail libre qui charge si on approche"
+  ],
+  "chemins": "sentes de sable ou de coquilles du débarcadère à chaque lieu ; on n'arrive qu'en barque"
+ },
+ "references": []
+}

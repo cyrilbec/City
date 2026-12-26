@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 R = Path(__file__).resolve().parent.parent
 NOMS = {0: "Campagne de liaison", 1: "Hautes montagnes", 2: "Fjords", 3: "Forêt des géants", 4: "Monts de la Brume",
         5: "Gorges", 6: "Terres rouges", 7: "Grand lac", 8: "Pinèdes et tourbières", 9: "Prairies fleuries",
-        10: "Bayou", 11: "Delta", 12: "Route du fleuve", 13: "Garden District", 14: "Vieux Carré", 15: "Plages et îles",
-        16: "Zone industrielle", 17: "Faubourgs"}
+        10: "Bayou", 11: "Delta", 12: "Route du fleuve", 13: "Garden District", 14: "Vieux Carré", 15: "Plages",
+        16: "Zone industrielle", 17: "Faubourgs", 18: "Îles du large"}
 STYLE = {"haut_lieu": ("#ffd23f", 13), "lieu": ("#ffffff", 9), "decouverte": ("#ff5a36", 5)}
 
 
@@ -41,7 +41,7 @@ def liste(points):
 def carte(points):
     m = json.loads((R / "out/carte/monde.json").read_text(encoding="utf-8"))
     g = np.load(R / "out/carte/monde.npz")
-    x0, y0, pas = -8300.0, -6900.0, float(m["pas"])          # repère de tools/carte_monde.py
+    x0, y0, pas = float(m["boite"][0]), float(m["boite"][1]), float(m["pas"])
     h, eau = g["h"], g["eau"] > 0
     gy, gx = np.gradient(h, pas)
     ombre = np.clip(0.82 + (gx - gy) * 0.35, 0.45, 1.2)[..., None]

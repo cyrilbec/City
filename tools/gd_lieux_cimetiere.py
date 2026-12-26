@@ -338,7 +338,7 @@ def construit():
     vie(LOT, "allees", lieu="cimetiere", pts=[[0, 1.9], [16, 1.9], [0, 1.9], [0, 12.3], [16, 12.3], [0, 12.3]])
     for x, y, a in ((-6.0, 1.9, math.pi / 2), (5.0, 12.0, -math.pi / 2), (-1.1, 31.0, math.pi / 2)):
         vie(LOT, "debout", p=[x, y, .03], cap_rad=a, lieu="cimetiere")
-    lieu(LOT, "Cimetière Sainte-Roseline", "Les caveaux blanchis, à l'ombre du portail.", 0, -2.0, math.pi / 2)
+    lieu(LOT, "St. Roseline Cemetery", "Les caveaux blanchis, à l'ombre du portail.", 0, -2.0, math.pi / 2)
     lampe(LOT, 0, P - 4.6, 2.0, 10.)
     sortie(LOT, "gd_cim_bati", B)
     sortie(LOT, "gd_cim_vegetation", V)

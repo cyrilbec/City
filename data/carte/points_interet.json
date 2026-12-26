@@ -1,21 +1,21 @@
 [
  {
   "id": "z00_bourg_du_bac",
-  "nom": "Le bourg du bac",
+  "nom": "Artichoke Landing",
   "niveau": "lieu",
   "zone": 0,
   "xy": [
    2440,
    -5080
   ],
-  "rayon": 60,
-  "contenu": "Au débarcadère d'en face : quelques maisons de bois, une buvette à limonade, une forge de marine et le banc des voyageurs, avec la ville et ses flèches de l'autre côté de l'eau. Le bac fait vivre l'endroit.",
-  "vie": "Arrivées toutes les demi-heures de 6 h à 22 h : domestiques et dockers à l'aube, charrettes ensuite ; la nuit, lanterne et lumières de la ville sur le fleuve.",
+  "rayon": 160,
+  "contenu": "Au débarcadère d'en face : quelques maisons de bois, une buvette à limonade, une forge de marine et le banc des voyageurs, avec la ville et ses flèches de l'autre côté de l'eau. Le bac fait vivre l'endroit. Repère : la cloche et la lanterne du bac. Activité : maraîchage pour les marchés de la ville, passage du fleuve. Style : un seul rang de maisons sur la levée, longues planches de légumes derrière, treilles et fours.",
+  "vie": "Arrivées toutes les demi-heures de 6 h à 22 h : domestiques et dockers à l'aube, charrettes ensuite ; la nuit, lanterne et lumières de la ville sur le fleuve. Cuisine : pâtes à l'aubergine, pain au sésame, olives ; musique : mandoline, fanfare de procession ; fête : l'autel de la Saint-Joseph, chargé de pains ; marché : départ des charrettes de légumes à 4 h.",
   "etat": "précisé"
  },
  {
   "id": "z00_sechoir_crevettes",
-  "nom": "Le plancher à crevettes",
+  "nom": "The Shrimp Floor",
   "niveau": "lieu",
   "zone": 0,
   "xy": [
@@ -28,8 +28,22 @@
   "etat": "précisé"
  },
  {
+  "id": "b_trois_chenes",
+  "nom": "Jubilee Oaks",
+  "niveau": "lieu",
+  "zone": 0,
+  "xy": [
+   150,
+   -1225
+  ],
+  "rayon": 270,
+  "contenu": "Bourg de 40 maisons : bourg fondé par d'anciens esclaves affranchis. Repère : les trois grands chênes de la place et les deux tours de l'église. Activité : marché de campagne, maçonnerie et plâtre, école. Style : grande place ronde sous trois chênes, église à deux tours basses, école et salle de la société d'entraide face à face, maisons à galerie sur piliers de brique. Bâtiments : église, école, magasin général, forge, halle du marché, moulin à maïs, bureau de poste, salle de la société d'entraide, assurance d'enterrement, cimetière et puits. Une fierté du pays et des moyens modestes : beaucoup de petites fermes hypothéquées, des métayers des grandes terres voisines qui viennent au marché, quelques artisans réputés jusqu'en ville.",
+  "vie": "Cloche, chorale, enclume, cris d'écoliers ; odeurs : fumée de barbecue, chaux, terre labourée. Cuisine : barbecue à la fosse, feuilles de chou au lard, tarte aux patates douces ; musique : chorales, fanfare de la société, piano de l'école ; fête : la fête de l'Émancipation, avec défilé et barbecue ; marché : samedi, autour des chênes.",
+  "etat": "précisé"
+ },
+ {
   "id": "z00_aiguille_rail",
-  "nom": "La citerne du chemin de fer",
+  "nom": "Railroad Tank",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -43,7 +57,7 @@
  },
  {
   "id": "z00_biplan",
-  "nom": "L'avion dans le pré",
+  "nom": "Barnstormer's Meadow",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -57,7 +71,7 @@
  },
  {
   "id": "z00_cabane_filets",
-  "nom": "Les filets qui sèchent",
+  "nom": "Tarred Seines",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -71,7 +85,7 @@
  },
  {
   "id": "z00_cabane_vannier",
-  "nom": "La vannière au palmier nain",
+  "nom": "Basket Woman's Arbor",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -85,7 +99,7 @@
  },
  {
   "id": "z00_cale_seche",
-  "nom": "La cale des lougres",
+  "nom": "Lugger Ways",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -99,7 +113,7 @@
  },
  {
   "id": "z00_cannes_pecheurs",
-  "nom": "Le ponton aux crabes",
+  "nom": "Crabbing Pier",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -113,7 +127,7 @@
  },
  {
   "id": "z00_chalutier_echoue",
-  "nom": "Le bateau dans les roseaux",
+  "nom": "Reed Wreck",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -127,7 +141,7 @@
  },
  {
   "id": "z00_chapelle_marins",
-  "nom": "La chapelle des gens de mer",
+  "nom": "Seamen's Chapel",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -141,7 +155,7 @@
  },
  {
   "id": "z00_chapiteau",
-  "nom": "Le chapiteau du réveil",
+  "nom": "Camp Meeting Tent",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -155,7 +169,7 @@
  },
  {
   "id": "z00_charbonniere",
-  "nom": "Les meules du charbonnier",
+  "nom": "Charcoal Mounds",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -169,7 +183,7 @@
  },
  {
   "id": "z00_cimetiere_tempete",
-  "nom": "Le cimetière des marais",
+  "nom": "Storm Burying Ground",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -183,7 +197,7 @@
  },
  {
   "id": "z00_decharge_ferraille",
-  "nom": "Le champ de ferraille",
+  "nom": "The Iron Yard",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -197,7 +211,7 @@
  },
  {
   "id": "z00_derrick",
-  "nom": "Le derrick de bois",
+  "nom": "Wildcat Derrick",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -211,7 +225,7 @@
  },
  {
   "id": "z00_fanal_rive",
-  "nom": "Le fanal du fleuve",
+  "nom": "River Lantern Post",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -225,7 +239,7 @@
  },
  {
   "id": "z00_ferme_coqs",
-  "nom": "La petite ferme au puits couvert",
+  "nom": "Rooster Well Farm",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -239,7 +253,7 @@
  },
  {
   "id": "z00_guinguette_voie",
-  "nom": "La halte aux pastèques",
+  "nom": "Watermelon Stand",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -253,7 +267,7 @@
  },
  {
   "id": "z00_maison_brulee",
-  "nom": "La cheminée debout",
+  "nom": "Burnt-Out Chimney",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -267,7 +281,7 @@
  },
  {
   "id": "z00_moustiques_fumoir",
-  "nom": "La mule au pot à fumée",
+  "nom": "Smudge-Pot Pasture",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -281,7 +295,7 @@
  },
  {
   "id": "z00_pacage_chevaux",
-  "nom": "Les chevaux des marais",
+  "nom": "Marsh Tacky Pen",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -295,7 +309,7 @@
  },
  {
   "id": "z00_point_de_vue_clochers",
-  "nom": "Le banc face à la ville",
+  "nom": "Steeple View Bench",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -309,7 +323,7 @@
  },
  {
   "id": "z00_roulotte",
-  "nom": "La voiture du montreur",
+  "nom": "Showman's Wagon",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -323,7 +337,7 @@
  },
  {
   "id": "z00_terrain_balle",
-  "nom": "Le pré à la balle",
+  "nom": "Cow Pasture Diamond",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -337,7 +351,7 @@
  },
  {
   "id": "z00_tertre_coquilles_huitres",
-  "nom": "La montagne d'écailles",
+  "nom": "Oyster Shell Mountain",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -351,7 +365,7 @@
  },
  {
   "id": "z00_vaches_levee",
-  "nom": "Les vaches sur la levée d'en face",
+  "nom": "Longhorns on the Levee",
   "niveau": "decouverte",
   "zone": 0,
   "xy": [
@@ -365,7 +379,7 @@
  },
  {
   "id": "grotte_glace",
-  "nom": "Grotte de glace bleue",
+  "nom": "Blue Ice Cave",
   "niveau": "haut_lieu",
   "zone": 1,
   "xy": [
@@ -379,7 +393,7 @@
  },
  {
   "id": "refuge",
-  "nom": "Refuge",
+  "nom": "Graystone Refuge",
   "niveau": "lieu",
   "zone": 1,
   "xy": [
@@ -393,7 +407,7 @@
  },
  {
   "id": "z01_station_neiges",
-  "nom": "La station des neiges",
+  "nom": "Snow Station",
   "niveau": "lieu",
   "zone": 1,
   "xy": [
@@ -407,7 +421,7 @@
  },
  {
   "id": "z01_telepherique_minerai",
-  "nom": "Le téléphérique à minerai",
+  "nom": "Ore Tramway",
   "niveau": "lieu",
   "zone": 1,
   "xy": [
@@ -421,7 +435,7 @@
  },
  {
   "id": "z01_abri_estive",
-  "nom": "L'abri des bergers d'été",
+  "nom": "Summer Herders' Hut",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -435,7 +449,7 @@
  },
  {
   "id": "z01_aire_aigle",
-  "nom": "L'aire de l'aigle",
+  "nom": "Eagle Eyrie",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -449,7 +463,7 @@
  },
  {
   "id": "z01_banc_aube",
-  "nom": "Le banc de l'aube",
+  "nom": "Daybreak Bench",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -457,13 +471,13 @@
    3442
   ],
   "rayon": 15,
-  "contenu": "Banc d'un demi-tronc équarri sur deux pierres, tourné vers les sommets, un cercle de pierres noircies à côté. D'ici la Dent Blanche rosit la première.",
+  "contenu": "Banc d'un demi-tronc équarri sur deux pierres, tourné vers les sommets, un cercle de pierres noircies à côté. D'ici le sommet du White Tooth rosit le premier.",
   "vie": "À l'aube, parfois quelqu'un sous une couverture avec une cafetière.",
   "etat": "précisé"
  },
  {
   "id": "z01_bloc_perche",
-  "nom": "La pierre posée",
+  "nom": "Perched Rock",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -477,7 +491,7 @@
  },
  {
   "id": "z01_cabane_ecrasee",
-  "nom": "La cabane écrasée",
+  "nom": "Caved-In Cabin",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -491,7 +505,7 @@
  },
  {
   "id": "z01_cairn_registre",
-  "nom": "Le grand cairn au registre",
+  "nom": "Logbook Cairn",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -505,7 +519,7 @@
  },
  {
   "id": "z01_cascade_prise",
-  "nom": "La cascade prise",
+  "nom": "Frozen Falls",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -519,7 +533,7 @@
  },
  {
   "id": "z01_cite_marmottes",
-  "nom": "La cité des marmottes",
+  "nom": "Marmot Town",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -533,7 +547,7 @@
  },
  {
   "id": "z01_couloir_avalanche",
-  "nom": "Le couloir d'avalanche",
+  "nom": "Slide Alley",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -547,7 +561,7 @@
  },
  {
   "id": "z01_dalles_polies",
-  "nom": "Les dalles rayées",
+  "nom": "Scratched Ledges",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -561,7 +575,7 @@
  },
  {
   "id": "z01_doyen_argente",
-  "nom": "Le doyen argenté",
+  "nom": "Old Silver Pine",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -575,7 +589,7 @@
  },
  {
   "id": "z01_filon_quartz",
-  "nom": "Le ruban de quartz",
+  "nom": "Quartz Ribbon",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -589,7 +603,7 @@
  },
  {
   "id": "z01_galerie_prospecteur",
-  "nom": "La galerie du prospecteur",
+  "nom": "Prospector's Drift",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -603,7 +617,7 @@
  },
  {
   "id": "z01_grotte_givre",
-  "nom": "La niche aux plumes de givre",
+  "nom": "Frost Feather Nook",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -617,7 +631,7 @@
  },
  {
   "id": "z01_grotte_ours_glace",
-  "nom": "La langue de neige creuse",
+  "nom": "Snowmelt Tunnel",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -631,7 +645,7 @@
  },
  {
   "id": "z01_lichens_perchoir",
-  "nom": "Les blocs orange",
+  "nom": "Orange Boulders",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -645,7 +659,7 @@
  },
  {
   "id": "z01_mare_bulles",
-  "nom": "La mare aux bulles prises",
+  "nom": "Bubble Pond",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -659,7 +673,7 @@
  },
  {
   "id": "z01_mur_coupe_vent",
-  "nom": "Le mur contre le vent",
+  "nom": "Windbreak Wall",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -673,7 +687,7 @@
  },
  {
   "id": "z01_perches_neige",
-  "nom": "Les perches à neige",
+  "nom": "Snow Poles",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -687,7 +701,7 @@
  },
  {
   "id": "z01_pierre_sel",
-  "nom": "La pierre à sel des mouflons",
+  "nom": "Bighorn Lick",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -701,7 +715,7 @@
  },
  {
   "id": "z01_pins_couches",
-  "nom": "La hutte des pins couchés",
+  "nom": "Krummholz Den",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -715,7 +729,7 @@
  },
  {
   "id": "z01_plateforme_photographe",
-  "nom": "La plate-forme du photographe",
+  "nom": "Picture Man's Terrace",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -729,7 +743,7 @@
  },
  {
   "id": "z01_pont_neige",
-  "nom": "Le pont de neige",
+  "nom": "Snow Bridge",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -743,7 +757,7 @@
  },
  {
   "id": "z01_scie_glace",
-  "nom": "La glacière du lac",
+  "nom": "Lake Ice Cut",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -757,7 +771,7 @@
  },
  {
   "id": "z01_signal_geodesique",
-  "nom": "Le signal des arpenteurs",
+  "nom": "Surveyors' Signal",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -771,7 +785,7 @@
  },
  {
   "id": "z01_source_fumante",
-  "nom": "La source qui ne gèle pas",
+  "nom": "Smoking Spring",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -785,7 +799,7 @@
  },
  {
   "id": "z01_traineau_brise",
-  "nom": "Le traîneau abandonné",
+  "nom": "Broken Freight Sled",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -799,7 +813,7 @@
  },
  {
   "id": "z01_tube_pluie",
-  "nom": "Le tube à neige solitaire",
+  "nom": "Lone Snow Gauge",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -813,7 +827,7 @@
  },
  {
   "id": "z01_vire_chevres",
-  "nom": "La vire des chèvres",
+  "nom": "Goat Ledge",
   "niveau": "decouverte",
   "zone": 1,
   "xy": [
@@ -827,7 +841,7 @@
  },
  {
   "id": "cascade_fjord",
-  "nom": "La cascade dans la mer",
+  "nom": "Sea Veil Falls",
   "niveau": "haut_lieu",
   "zone": 2,
   "xy": [
@@ -841,21 +855,21 @@
  },
  {
   "id": "village_fjords",
-  "nom": "Village des fjords",
+  "nom": "Codfish Steps",
   "niveau": "lieu",
   "zone": 2,
   "xy": [
    4140,
    2660
   ],
-  "rayon": 60,
-  "contenu": "Une douzaine de maisons de planches peintes en rouge passé et en blanc, étagées sur la pente sur de hauts pieds, séchoirs à poisson, cloche de brume, et un long escalier de bois doublé d'un câble monte-charge qui descend aux pontons et hangars à barques. Seul versant abrité où la route arrive près de la mer.",
-  "vie": "Départ des barques à 5 h, femmes aux séchoirs le matin, retour du poisson vers 16 h ; enfants sur les pontons, chiens, corbeaux et goélands ; lampes à pétrole et fumées le soir.",
+  "rayon": 190,
+  "contenu": "Une douzaine de maisons de planches peintes en rouge passé et en blanc, étagées sur la pente sur de hauts pieds, séchoirs à poisson, cloche de brume, et un long escalier de bois doublé d'un câble monte-charge qui descend aux pontons et hangars à barques. Seul versant abrité où la route arrive près de la mer. Repère : le portique de la cloche de brume et le monte-charge à câble. Activité : pêche et séchage de la morue sur claies. Style : maisons étagées sur de hauts pieds le long des courbes de niveau, long escalier de bois jusqu'aux pontons.",
+  "vie": "Départ des barques à 5 h, femmes aux séchoirs le matin, retour du poisson vers 16 h ; enfants sur les pontons, chiens, corbeaux et goélands ; lampes à pétrole et fumées le soir. Cuisine : soupe de poisson, pommes de terre au hareng ; musique : harmonium de la chapelle, accordéon ; fête : le retour de la grande pêche ; marché : le bateau du mareyeur, le vendredi.",
   "etat": "précisé"
  },
  {
   "id": "z02_fanal_cormorans",
-  "nom": "Le fanal de la Pointe aux Cormorans",
+  "nom": "Cormorant Point Light",
   "niveau": "lieu",
   "zone": 2,
   "xy": [
@@ -869,7 +883,7 @@
  },
  {
   "id": "z02_ferme_renards",
-  "nom": "La ferme aux renards",
+  "nom": "Silver Fox Farm",
   "niveau": "lieu",
   "zone": 2,
   "xy": [
@@ -883,7 +897,7 @@
  },
  {
   "id": "z02_saurisserie",
-  "nom": "La saurisserie du Passage Gris",
+  "nom": "Graypass Smokehouse",
   "niveau": "lieu",
   "zone": 2,
   "xy": [
@@ -897,7 +911,7 @@
  },
  {
   "id": "z02_cale_cabestan",
-  "nom": "La cale au cabestan",
+  "nom": "Capstan Slip",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -911,7 +925,7 @@
  },
  {
   "id": "z02_casiers_crabes",
-  "nom": "Les casiers à crabes",
+  "nom": "Crab Pot Float",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -925,7 +939,7 @@
  },
  {
   "id": "z02_chandelle_pygargue",
-  "nom": "La chandelle aux pygargues",
+  "nom": "Eagle Snag",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -939,7 +953,7 @@
  },
  {
   "id": "z02_crique_loutres",
-  "nom": "La crique aux loutres",
+  "nom": "Otter Nook",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -953,7 +967,7 @@
  },
  {
   "id": "z02_echelle_marees",
-  "nom": "L'échelle des marées",
+  "nom": "Tide Ladder",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -967,7 +981,7 @@
  },
  {
   "id": "z02_ecorce_levee",
-  "nom": "L'arbre à l'écorce levée",
+  "nom": "Peeled Cedar",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -981,7 +995,7 @@
  },
  {
   "id": "z02_epave_caboteur",
-  "nom": "L'épave du caboteur",
+  "nom": "Coaster Wreck",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -995,7 +1009,7 @@
  },
  {
   "id": "z02_falaise_macareux",
-  "nom": "La pelouse aux macareux",
+  "nom": "Puffin Slope",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1009,12 +1023,12 @@
  },
  {
   "id": "z02_fumoir",
-  "nom": "Le fumoir dans les épicéas",
+  "nom": "Spruce Smoke Shack",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
-   4103,
-   2489
+   4060,
+   2439
   ],
   "rayon": 15,
   "contenu": "Cabane de planches de 3 x 3 m aux fentes noires de suie, fumée bleue par le faîte, bois d'aulne empilé, saumons rouges pendus visibles par la porte. Construit à l'écart des maisons à cause du feu.",
@@ -1023,7 +1037,7 @@
  },
  {
   "id": "z02_glissoire_billes",
-  "nom": "La glissoire à billes",
+  "nom": "Log Chute",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1037,7 +1051,7 @@
  },
  {
   "id": "z02_grotte_marine",
-  "nom": "La grotte aux reflets",
+  "nom": "Shimmer Grotto",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1051,7 +1065,7 @@
  },
  {
   "id": "z02_maison_flottante",
-  "nom": "La maison sur ses billes",
+  "nom": "Float House",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1065,7 +1079,7 @@
  },
  {
   "id": "z02_pierre_marins",
-  "nom": "La pierre des absents",
+  "nom": "Stone of the Missing",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1079,7 +1093,7 @@
  },
  {
   "id": "z02_radeau_grumes",
-  "nom": "Le parc à grumes",
+  "nom": "Boom Pen",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1093,7 +1107,7 @@
  },
  {
   "id": "z02_reposoir_phoques",
-  "nom": "Le reposoir des phoques",
+  "nom": "Seal Haul-Out",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1107,7 +1121,7 @@
  },
  {
   "id": "z02_rocher_aurores",
-  "nom": "Le rocher du guet aux aurores",
+  "nom": "Northern Lights Rock",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1121,7 +1135,7 @@
  },
  {
   "id": "z02_roue_poissons",
-  "nom": "La roue à poissons",
+  "nom": "Fish Wheel",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1135,7 +1149,7 @@
  },
  {
   "id": "z02_souches_entailles",
-  "nom": "Les souches à entailles",
+  "nom": "Springboard Stumps",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1149,7 +1163,7 @@
  },
  {
   "id": "z02_tourbiere_replat",
-  "nom": "La tourbière du replat",
+  "nom": "Bench Bog",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1163,7 +1177,7 @@
  },
  {
   "id": "z02_treuil_vapeur",
-  "nom": "Le treuil à vapeur oublié",
+  "nom": "Forgotten Steam Winch",
   "niveau": "decouverte",
   "zone": 2,
   "xy": [
@@ -1177,7 +1191,7 @@
  },
  {
   "id": "arbre_creux",
-  "nom": "L'arbre creux",
+  "nom": "The Hollow Giant",
   "niveau": "haut_lieu",
   "zone": 3,
   "xy": [
@@ -1191,7 +1205,7 @@
  },
  {
   "id": "trappeurs",
-  "nom": "Camp de trappeurs",
+  "nom": "Mossback Trappers' Camp",
   "niveau": "lieu",
   "zone": 3,
   "xy": [
@@ -1205,7 +1219,7 @@
  },
  {
   "id": "z03_camp_bucherons",
-  "nom": "Le camp de la Grande Souche",
+  "nom": "Big Stump Camp",
   "niveau": "lieu",
   "zone": 3,
   "xy": [
@@ -1219,7 +1233,7 @@
  },
  {
   "id": "z03_tour_guet",
-  "nom": "La tour du guetteur de feux",
+  "nom": "Fire Lookout Perch",
   "niveau": "lieu",
   "zone": 3,
   "xy": [
@@ -1232,8 +1246,22 @@
   "etat": "précisé"
  },
  {
+  "id": "h_bardeaux",
+  "nom": "Shingle Ring",
+  "niveau": "lieu",
+  "zone": 3,
+  "xy": [
+   -2720,
+   2330
+  ],
+  "rayon": 140,
+  "contenu": "Hameau de 10 maisons : camp de fendeurs de bardeaux sous les géants. Repère : le grand mât d'abattage et son câble. Activité : fente des bardeaux, débardage au treuil. Style : cabanes en cercle autour d'une souche géante devenue plancher de danse, abris adossés aux troncs. Bâtiments : comptoir de fourrures, forge, cantine et puits. Payés à la pièce, en bons de la compagnie.",
+  "vie": "Coins et maillets, treuil à vapeur, chute d'un arbre ; odeurs : bois rouge frais, résine, fumée. Cuisine : galettes, lard et café noir ; musique : harmonica, scie musicale ; fête : le concours de hache du 4 juillet ; marché : le muletier du samedi.",
+  "etat": "précisé"
+ },
+ {
   "id": "z03_chemin_rondins",
-  "nom": "La route de rondins",
+  "nom": "Skid Road",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1247,7 +1275,7 @@
  },
  {
   "id": "z03_creux_feu",
-  "nom": "Le creux aux trois lits",
+  "nom": "Three-Bed Hollow",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1261,7 +1289,7 @@
  },
  {
   "id": "z03_echelle_botaniste",
-  "nom": "L'escalier dans le géant",
+  "nom": "Botanist's Stair",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1275,7 +1303,7 @@
  },
  {
   "id": "z03_embacle_vasque",
-  "nom": "L'embâcle aux truites",
+  "nom": "Trout Jam",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1289,7 +1317,7 @@
  },
  {
   "id": "z03_geant_entame",
-  "nom": "Le géant entamé",
+  "nom": "The Half-Felled Giant",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1303,7 +1331,7 @@
  },
  {
   "id": "z03_goulotte_bois",
-  "nom": "La goulotte sur chevalets",
+  "nom": "Trestle Flume",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1317,7 +1345,7 @@
  },
  {
   "id": "z03_locomotive_bois",
-  "nom": "La locomotive des bois",
+  "nom": "Woods Locomotive",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1331,7 +1359,7 @@
  },
  {
   "id": "z03_loupe_geante",
-  "nom": "La loupe du géant",
+  "nom": "Giant Burl",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1345,7 +1373,7 @@
  },
  {
   "id": "z03_motte_racines",
-  "nom": "La muraille de racines",
+  "nom": "Root Wall",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1359,7 +1387,7 @@
  },
  {
   "id": "z03_piles_bardeaux",
-  "nom": "Les piles de bardeaux",
+  "nom": "Shake Stacks",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1373,7 +1401,7 @@
  },
  {
   "id": "z03_ronde_cepees",
-  "nom": "La ronde des filles",
+  "nom": "Nine Sisters Ring",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1387,7 +1415,7 @@
  },
  {
   "id": "z03_rucher_tronc",
-  "nom": "L'arbre qui bourdonne",
+  "nom": "Humming Tree",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1401,7 +1429,7 @@
  },
  {
   "id": "z03_souche_maison",
-  "nom": "La souche habitée",
+  "nom": "Stump House",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1415,7 +1443,7 @@
  },
  {
   "id": "z03_souille_wapitis",
-  "nom": "La souille des wapitis",
+  "nom": "Elk Wallow",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1429,7 +1457,7 @@
  },
  {
   "id": "z03_tranche_comptee",
-  "nom": "La tranche des mille cernes",
+  "nom": "Thousand-Ring Slab",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1443,7 +1471,7 @@
  },
  {
   "id": "z03_troncs_griffes",
-  "nom": "Le bois des griffes",
+  "nom": "Clawed Snag",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1457,7 +1485,7 @@
  },
  {
   "id": "z03_trouee_rhodos",
-  "nom": "La trouée rose",
+  "nom": "Rosebay Gap",
   "niveau": "decouverte",
   "zone": 3,
   "xy": [
@@ -1471,7 +1499,7 @@
  },
  {
   "id": "chute_voile",
-  "nom": "La chute du Voile",
+  "nom": "Bridal Veil Drop",
   "niveau": "haut_lieu",
   "zone": 4,
   "xy": [
@@ -1479,27 +1507,27 @@
    2937
   ],
   "rayon": 60,
-  "contenu": "Chute de plus de 100 m en trois ressauts sur des blocs sombres, rideau d'écume, vasque ambrée, érables rouges accrochés aux bords. Le torrent venu du lac gelé franchit là un banc de roche dure avant de rejoindre le lac aux Corbeaux.",
+  "contenu": "Chute de plus de 100 m en trois ressauts sur des blocs sombres, rideau d'écume, vasque ambrée, érables rouges accrochés aux bords. Le torrent venu du lac gelé franchit là un banc de roche dure avant de rejoindre Crow Lake.",
   "vie": "Embruns permanents, grondement à 400 m ; merles d'eau sur les pierres le jour, cerfs à la vasque à l'aube. Parfois un promeneur du hameau sur le pont.",
   "etat": "précisé"
  },
  {
   "id": "hameau",
-  "nom": "Hameau des monts",
+  "nom": "Lakehead Forge",
   "niveau": "lieu",
   "zone": 4,
   "xy": [
    1375,
    2074
   ],
-  "rayon": 60,
-  "contenu": "Huit maisons de rondins et de planches non peintes à cheminées de pierre, porches, potagers clos, granges, forge et magasin général avec une pompe à essence à bras. Né au bout du lac, où la route, le sentier et l'eau se rejoignent.",
-  "vie": "Coqs à 6 h, marteau du forgeron le matin, lessive à midi, vaches ramenées vers 18 h ; le soir violon sur un porche, lampes à pétrole, fumées dans la brume.",
+  "rayon": 150,
+  "contenu": "Huit maisons de rondins et de planches non peintes à cheminées de pierre, porches, potagers clos, granges, forge et magasin général avec une pompe à essence à bras. Né au bout du lac, où la route, le sentier et l'eau se rejoignent. Repère : la haute cheminée de la forge et le mât du débarcadère. Activité : forge, halte des charrettes et des barques. Style : cabanes de rondins au bord de l'eau, forge ouverte, débarcadère.",
+  "vie": "Coqs à 6 h, marteau du forgeron le matin, lessive à midi, vaches ramenées vers 18 h ; le soir violon sur un porche, lampes à pétrole, fumées dans la brume. Cuisine : truite à la poêle, pain de maïs ; musique : violon sur un porche ; fête : l'écossage du maïs en veillée ; marché : pas de marché : on vend au magasin.",
   "etat": "précisé"
  },
  {
   "id": "z04_chapelle_pre",
-  "nom": "La chapelle du pré",
+  "nom": "Meadow Chapel",
   "niveau": "lieu",
   "zone": 4,
   "xy": [
@@ -1513,7 +1541,7 @@
  },
  {
   "id": "z04_corniche_guetteur",
-  "nom": "La corniche du Guetteur",
+  "nom": "Watcher's Ledge",
   "niveau": "lieu",
   "zone": 4,
   "xy": [
@@ -1527,7 +1555,7 @@
  },
  {
   "id": "z04_ferme_sorgho",
-  "nom": "La ferme au sirop",
+  "nom": "The Syrup Place",
   "niveau": "lieu",
   "zone": 4,
   "xy": [
@@ -1541,7 +1569,7 @@
  },
  {
   "id": "z04_moulin_brume",
-  "nom": "Le moulin à farine de la Brume",
+  "nom": "Haze Gristmill",
   "niveau": "lieu",
   "zone": 4,
   "xy": [
@@ -1554,8 +1582,22 @@
   "etat": "précisé"
  },
  {
+  "id": "b_clairebrume",
+  "nom": "Fiddler's Mill",
+  "niveau": "lieu",
+  "zone": 4,
+  "xy": [
+   2074,
+   1618
+  ],
+  "rayon": 260,
+  "contenu": "Bourg de 36 maisons : bourg-moulin appalachien. Repère : le clocher blanc et la grande roue du moulin. Activité : mouture, pressage du sorgho et commerce des peaux. Style : rue unique qui serpente à flanc de coteau, maisons de rondins à deux corps et de planches brutes, galeries, cheminées de pierre. Bâtiments : église, école, magasin général, comptoir de fourrures, armurier, forge, moulin à farine, halle du marché, relais, cimetière et puits. Petits propriétaires blancs pauvres pour beaucoup ; familles noires (charron, maçon, bûcherons) dans les cabanes du bas ; le magasin fait crédit jusqu'à la vente des peaux et du sirop.",
+  "vie": "Roue du moulin, torrent, cloche, haches ; odeurs : feu de bois, sorgho qui cuit, cuir. Cuisine : pain de maïs, haricots au lard, beurre de pomme ; musique : violon, banjo, chant à quatre voix le dimanche ; fête : la cuite du sirop, avec bal à la grange ; marché : premier samedi du mois, aux peaux et aux bêtes.",
+  "etat": "précisé"
+ },
+ {
   "id": "z04_alambic",
-  "nom": "L'alambic froid",
+  "nom": "Cold Still",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1569,12 +1611,12 @@
  },
  {
   "id": "z04_auto_poulailler",
-  "nom": "L'auto aux poules",
+  "nom": "Hen-Roost Flivver",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
-   1818,
-   1510
+   1798,
+   1489
   ],
   "rayon": 15,
   "contenu": "Automobile haute sans roues ni capot, posée sur des billots dans une cour, paille sur les banquettes, nichoirs dans le coffre. Trop chère à réparer, elle sert encore.",
@@ -1583,7 +1625,7 @@
  },
  {
   "id": "z04_barque_joncs",
-  "nom": "La barque dans les joncs",
+  "nom": "Green Skiff in the Rushes",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1597,7 +1639,7 @@
  },
  {
   "id": "z04_barrage_castors",
-  "nom": "L'anse aux castors",
+  "nom": "Beaver Cove",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1611,7 +1653,7 @@
  },
  {
   "id": "z04_barrage_flottage",
-  "nom": "Le barrage à lâcher l'eau",
+  "nom": "Old Splash Dam",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1625,12 +1667,12 @@
  },
  {
   "id": "z04_boites_lettres",
-  "nom": "La rangée de boîtes aux lettres",
+  "nom": "Mailbox Row",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
-   1793,
-   1676
+   1774,
+   1671
   ],
   "rayon": 15,
   "contenu": "Sept boîtes de tôle dépareillées clouées sur une longue planche au carrefour, noms peints, banc et bidon de lait à côté. La tournée postale rurale ne monte pas plus haut.",
@@ -1639,7 +1681,7 @@
  },
  {
   "id": "z04_chaos_passage",
-  "nom": "Le boyau des blocs moussus",
+  "nom": "Mossy Squeeze",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1653,7 +1695,7 @@
  },
  {
   "id": "z04_chataignier_gris",
-  "nom": "Le grand châtaignier gris",
+  "nom": "Gray Chestnut",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1667,7 +1709,7 @@
  },
  {
   "id": "z04_cheminee_seule",
-  "nom": "La cheminée toute seule",
+  "nom": "Lonesome Chimney",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1681,7 +1723,7 @@
  },
  {
   "id": "z04_cloture_zigzag",
-  "nom": "La clôture perdue",
+  "nom": "Lost Rail Fence",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1695,7 +1737,7 @@
  },
  {
   "id": "z04_corde_vasque",
-  "nom": "La corde au-dessus de la vasque",
+  "nom": "Swimming Rope",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1709,7 +1751,7 @@
  },
  {
   "id": "z04_dalle_nuages",
-  "nom": "La dalle au-dessus des nuages",
+  "nom": "Cloudtop Slab",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1723,7 +1765,7 @@
  },
  {
   "id": "z04_ecole_classe",
-  "nom": "L'école à une classe",
+  "nom": "One-Room School",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1737,7 +1779,7 @@
  },
  {
   "id": "z04_ecorces_tanneur",
-  "nom": "Les écorces du tanneur",
+  "nom": "Tanbark Ricks",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1751,7 +1793,7 @@
  },
  {
   "id": "z04_enclos_famille",
-  "nom": "Le carré sous le genévrier",
+  "nom": "Cedar Family Plot",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1765,7 +1807,7 @@
  },
  {
   "id": "z04_forge_chemin",
-  "nom": "La forge du bord de route",
+  "nom": "Roadside Smithy",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1779,7 +1821,7 @@
  },
  {
   "id": "z04_four_chaux",
-  "nom": "Le four à chaux",
+  "nom": "Old Lime Kiln",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1793,7 +1835,7 @@
  },
  {
   "id": "z04_fumoir_jambons",
-  "nom": "Le fumoir aux jambons",
+  "nom": "Ham House",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1807,7 +1849,7 @@
  },
  {
   "id": "z04_lessive_chaudron",
-  "nom": "Le lavoir au chaudron",
+  "nom": "Wash Pot Branch",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1821,7 +1863,7 @@
  },
  {
   "id": "z04_maison_source",
-  "nom": "La maison de la source",
+  "nom": "Springhouse",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1835,7 +1877,7 @@
  },
  {
   "id": "z04_meules_carriere",
-  "nom": "La carrière aux meules",
+  "nom": "Millstone Quarry",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1849,7 +1891,7 @@
  },
  {
   "id": "z04_passerelle_balancee",
-  "nom": "La passerelle qui danse",
+  "nom": "Swinging Bridge",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1863,7 +1905,7 @@
  },
  {
   "id": "z04_perchoir_dindons",
-  "nom": "L'arbre aux dindons",
+  "nom": "Turkey Roost Oak",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1877,7 +1919,7 @@
  },
  {
   "id": "z04_rond_charbonnier",
-  "nom": "La meule du charbonnier",
+  "nom": "Collier's Hearth",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1891,7 +1933,7 @@
  },
  {
   "id": "z04_ruches_troncs",
-  "nom": "Les ruches en troncs",
+  "nom": "Bee Gum Bench",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1905,7 +1947,7 @@
  },
  {
   "id": "z04_salpetre",
-  "nom": "La grotte à salpêtre",
+  "nom": "Saltpeter Cave",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1919,7 +1961,7 @@
  },
  {
   "id": "z04_sechoir_ginseng",
-  "nom": "La hutte du cueilleur de racines",
+  "nom": "Root Digger's Lean-To",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1933,7 +1975,7 @@
  },
  {
   "id": "z04_sechoir_tabac",
-  "nom": "La grange à tabac",
+  "nom": "Tobacco Barn",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1947,7 +1989,7 @@
  },
  {
   "id": "z04_verger_perdu",
-  "nom": "Le verger retourné au bois",
+  "nom": "Gone-Wild Orchard",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1961,7 +2003,7 @@
  },
  {
   "id": "z04_voie_forestiere",
-  "nom": "La voie mangée par la forêt",
+  "nom": "Swallowed Tram Road",
   "niveau": "decouverte",
   "zone": 4,
   "xy": [
@@ -1975,7 +2017,7 @@
  },
  {
   "id": "sources",
-  "nom": "Cascade et sources chaudes",
+  "nom": "Curtain Falls and Hot Springs",
   "niveau": "haut_lieu",
   "zone": 5,
   "xy": [
@@ -1989,7 +2031,7 @@
  },
  {
   "id": "z05_camp_arpenteurs",
-  "nom": "Le camp des arpenteurs du barrage",
+  "nom": "Damsite Survey Camp",
   "niveau": "lieu",
   "zone": 5,
   "xy": [
@@ -2003,7 +2045,7 @@
  },
  {
   "id": "z05_auvent_pecheurs",
-  "nom": "L'auvent des pêcheurs",
+  "nom": "Fishermen's Overhang",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2017,7 +2059,7 @@
  },
  {
   "id": "z05_barque_brisee",
-  "nom": "La barque brisée sur son rocher",
+  "nom": "Stove-In Boat Rock",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2031,7 +2073,7 @@
  },
  {
   "id": "z05_bois_des_crues",
-  "nom": "Le bois des crues",
+  "nom": "Flood Drift",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2045,7 +2087,7 @@
  },
  {
   "id": "z05_cable_jaugeur",
-  "nom": "Le câble du jaugeur",
+  "nom": "Gauging Cable",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2059,7 +2101,7 @@
  },
  {
   "id": "z05_dames_coiffees",
-  "nom": "Les dames coiffées",
+  "nom": "The Hatted Ladies",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2073,7 +2115,7 @@
  },
  {
   "id": "z05_fissure_chauves",
-  "nom": "La fente aux chauves-souris",
+  "nom": "Bat Crevice",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2087,7 +2129,7 @@
  },
  {
   "id": "z05_jardins_suspendus",
-  "nom": "L'alcôve aux jardins suspendus",
+  "nom": "Weeping Garden Alcove",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2101,7 +2143,7 @@
  },
  {
   "id": "z05_mains_ocre",
-  "nom": "Les mains d'ocre",
+  "nom": "Ochre Hands",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2115,7 +2157,7 @@
  },
  {
   "id": "z05_marmites",
-  "nom": "Les marmites rondes",
+  "nom": "Round Potholes",
   "niveau": "decouverte",
   "zone": 5,
   "xy": [
@@ -2129,7 +2171,7 @@
  },
  {
   "id": "arche",
-  "nom": "La grande arche",
+  "nom": "The Great Arch",
   "niveau": "haut_lieu",
   "zone": 6,
   "xy": [
@@ -2143,7 +2185,7 @@
  },
  {
   "id": "mine",
-  "nom": "Mine abandonnée",
+  "nom": "Played-Out Mine",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2157,7 +2199,7 @@
  },
  {
   "id": "relais",
-  "nom": "Relais de diligence",
+  "nom": "Old Stage Stand",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2171,21 +2213,21 @@
  },
  {
   "id": "z06_bourg_adobe",
-  "nom": "Le bourg de l'Acéquia",
+  "nom": "Acequia Plaza",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
-   -2777,
-   985
+   -2607,
+   1025
   ],
-  "rayon": 45,
-  "contenu": "Cinq maisons de briques crues à toits plats et poutres saillantes autour d'une cour, four en dôme, canal d'irrigation, carrés de maïs et pêchers. La rivière des Géants permet d'arroser au pied des terres sèches.",
-  "vie": "Une dizaine d'habitants : vannes ouvertes à 6 h, pain au four vers 10 h, sieste, guitare le soir ; ânes, poules, chiens.",
+  "rayon": 200,
+  "contenu": "Cinq maisons de briques crues à toits plats et poutres saillantes autour d'une cour, four en dôme, canal d'irrigation, carrés de maïs et pêchers. La rivière des Géants permet d'arroser au pied des terres sèches. Repère : le mur à cloches de la chapelle. Activité : irrigation, chapelets de piments, briques au soleil. Style : maisons de briques crues à toits plats en anneau fermé, poutres saillantes, four en dôme.",
+  "vie": "Une dizaine d'habitants : vannes ouvertes à 6 h, pain au four vers 10 h, sieste, guitare le soir ; ânes, poules, chiens. Cuisine : galettes de maïs, piments grillés ; musique : guitare et violon ; fête : le curage du canal au printemps, suivi d'un repas commun ; marché : pas de marché : troc au four.",
   "etat": "précisé"
  },
  {
   "id": "z06_camp_moutonniers",
-  "nom": "Le camp de la tonte",
+  "nom": "Shearing Camp",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2199,7 +2241,7 @@
  },
  {
   "id": "z06_decor_cinema",
-  "nom": "La rue de planches du cinéma",
+  "nom": "Picture-Show Street",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2213,7 +2255,7 @@
  },
  {
   "id": "z06_derrick_soif",
-  "nom": "Le derrick de la Soif",
+  "nom": "Dry Hole Derrick",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2227,7 +2269,7 @@
  },
  {
   "id": "z06_fleche_courrier",
-  "nom": "La flèche du courrier aérien",
+  "nom": "Air Mail Arrow",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2241,7 +2283,7 @@
  },
  {
   "id": "z06_fouille_os",
-  "nom": "La fouille aux grands os",
+  "nom": "Big Bone Dig",
   "niveau": "lieu",
   "zone": 6,
   "xy": [
@@ -2254,8 +2296,22 @@
   "etat": "précisé"
  },
  {
+  "id": "b_pierrerousse",
+  "nom": "Redjack Diggings",
+  "niveau": "lieu",
+  "zone": 6,
+  "xy": [
+   -2450,
+   150
+  ],
+  "rayon": 270,
+  "contenu": "Bourg de 32 maisons : bourg minier des terres rouges. Repère : le chevalement du puits et sa cheminée. Activité : extraction du cuivre et bocard qui broie le minerai. Style : grande rue à fausses façades, rangées courtes de logements identiques montant vers le chevalement, adobe et planches rougies de poussière. Bâtiments : église, école, magasin de la compagnie, armurier, forge, relais, halle du marché, chevalement, bocard, château d'eau, parcs à bétail, cimetière et puits. Logés par la compagnie et payés en partie en bons ; les postes les plus dangereux et les moins payés vont aux Mexicains et aux Noirs.",
+  "vie": "Pilons du bocard jour et nuit, sirène du puits, wagonnets ; odeurs : poussière, graisse, fumée de charbon. Cuisine : galettes de maïs, ragoût de chèvre aux piments, pâtes du dimanche ; musique : guitares et cuivres de la mine ; fête : la Sainte-Barbe des mineurs ; marché : le soir de paie, étals devant le magasin.",
+  "etat": "précisé"
+ },
+ {
   "id": "z06_abeilles_falaise",
-  "nom": "La coulée de miel",
+  "nom": "Honey Streak",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2269,7 +2325,7 @@
  },
  {
   "id": "z06_aiguille_aigle",
-  "nom": "L'aiguille au nid",
+  "nom": "Nest Needle",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2283,7 +2339,7 @@
  },
  {
   "id": "z06_arbre_urubus",
-  "nom": "L'arbre des urubus",
+  "nom": "Buzzard Tree",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2297,7 +2353,7 @@
  },
  {
   "id": "z06_arbres_drapeaux",
-  "nom": "Les pins en drapeau",
+  "nom": "Flag Pines",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2311,7 +2367,7 @@
  },
  {
   "id": "z06_arche_fenetre",
-  "nom": "La petite fenêtre",
+  "nom": "Little Window",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2325,7 +2381,7 @@
  },
  {
   "id": "z06_auto_ensablee",
-  "nom": "L'auto dans la dune",
+  "nom": "Sand-Stuck Roadster",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2339,7 +2395,7 @@
  },
  {
   "id": "z06_bergerie_ronde",
-  "nom": "La bergerie ronde",
+  "nom": "Round Stone Fold",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2353,7 +2409,7 @@
  },
  {
   "id": "z06_bivouac_auvent",
-  "nom": "Le bivouac aux murs noirs",
+  "nom": "Smoke-Black Overhang",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2367,7 +2423,7 @@
  },
  {
   "id": "z06_bois_petrifie",
-  "nom": "Les troncs de pierre",
+  "nom": "Agate Logs",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2381,7 +2437,7 @@
  },
  {
   "id": "z06_borne_arpentage",
-  "nom": "La borne du quart de section",
+  "nom": "Quarter-Section Stone",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2395,7 +2451,7 @@
  },
  {
   "id": "z06_bornes_pierre",
-  "nom": "Les trois veilleurs de pierre",
+  "nom": "Three Stone Watchers",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2409,7 +2465,7 @@
  },
  {
   "id": "z06_briqueterie_crue",
-  "nom": "Les briques au soleil",
+  "nom": "Sun Brick Yard",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2423,7 +2479,7 @@
  },
  {
   "id": "z06_butte_echelle",
-  "nom": "La butte à l'échelle",
+  "nom": "Ladder Butte",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2437,7 +2493,7 @@
  },
  {
   "id": "z06_cabane_roc",
-  "nom": "La cabane sous la dalle",
+  "nom": "Under-Rock Cabin",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2451,7 +2507,7 @@
  },
  {
   "id": "z06_camp_geologue",
-  "nom": "Le camp du géologue",
+  "nom": "Geologist's Tent",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2465,7 +2521,7 @@
  },
  {
   "id": "z06_canal_jardiniers",
-  "nom": "La vanne des jardiniers",
+  "nom": "Garden Headgate",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2479,7 +2535,7 @@
  },
  {
   "id": "z06_candelabre",
-  "nom": "Le candélabre",
+  "nom": "The Candelabra",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2493,7 +2549,7 @@
  },
  {
   "id": "z06_carriere_gres",
-  "nom": "La carrière aux blocs carrés",
+  "nom": "Red Block Quarry",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2507,7 +2563,7 @@
  },
  {
   "id": "z06_cascade_orage",
-  "nom": "Le toboggan des orages",
+  "nom": "Thunder Chute",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2521,7 +2577,7 @@
  },
  {
   "id": "z06_champ_abandonne",
-  "nom": "Le champ qu'on a quitté",
+  "nom": "Quit Claim Field",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2535,7 +2591,7 @@
  },
  {
   "id": "z06_champ_secours",
-  "nom": "Le champ de secours aux pierres blanches",
+  "nom": "White Rock Landing Strip",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2549,7 +2605,7 @@
  },
  {
   "id": "z06_chandelles_yucca",
-  "nom": "Le bosquet de chandelles",
+  "nom": "Yucca Candle Grove",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2563,7 +2619,7 @@
  },
  {
   "id": "z06_chariot_brise",
-  "nom": "Le chariot au cerceau",
+  "nom": "Hoop Wagon",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2577,7 +2633,7 @@
  },
  {
   "id": "z06_chouettes_terrier",
-  "nom": "Le village des chouettes",
+  "nom": "Burrow Owl Town",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2591,7 +2647,7 @@
  },
  {
   "id": "z06_cirque_echo",
-  "nom": "Le cirque qui répond",
+  "nom": "Answering Rim",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2605,7 +2661,7 @@
  },
  {
   "id": "z06_citerne_roc",
-  "nom": "La citerne de la roche",
+  "nom": "Rock Tank",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2619,7 +2675,7 @@
  },
  {
   "id": "z06_colporteur",
-  "nom": "La charrette du colporteur",
+  "nom": "Peddler's Cart",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2633,12 +2689,12 @@
  },
  {
   "id": "z06_corral_marquage",
-  "nom": "Le corral du marquage",
+  "nom": "Red Dust Branding Pen",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
-   -2188,
-   31
+   -2165,
+   17
   ],
   "rayon": 15,
   "contenu": "Corral de lisses grises, poteau central poli, foyer à fers, barrière haute portant la marque du ranch peinte. Au bord des pâtures de la rivière.",
@@ -2647,7 +2703,7 @@
  },
  {
   "id": "z06_crassier",
-  "nom": "La colline verte et jaune",
+  "nom": "Green and Yellow Dump",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2661,7 +2717,7 @@
  },
  {
   "id": "z06_croute_sel",
-  "nom": "La cuvette blanche",
+  "nom": "White Pan",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2675,7 +2731,7 @@
  },
  {
   "id": "z06_cuve_detiquer",
-  "nom": "La fosse à bain du bétail",
+  "nom": "Sheep Dip Trench",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2689,7 +2745,7 @@
  },
  {
   "id": "z06_dalle_serpents",
-  "nom": "La dalle chaude",
+  "nom": "Snake Ledge",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2703,7 +2759,7 @@
  },
  {
   "id": "z06_dune_rouge",
-  "nom": "La dune aux rides",
+  "nom": "Ripple Dune",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2717,7 +2773,7 @@
  },
  {
   "id": "z06_enseigne_rocher",
-  "nom": "Le rocher réclame",
+  "nom": "Billboard Rock",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2731,7 +2787,7 @@
  },
  {
   "id": "z06_eolienne_abreuvoir",
-  "nom": "L'éolienne du Creux Jaune",
+  "nom": "Yellow Draw Windmill",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2745,7 +2801,7 @@
  },
  {
   "id": "z06_ermite_ponton",
-  "nom": "Le jardin de bouteilles",
+  "nom": "Bottle Garden",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2759,7 +2815,7 @@
  },
  {
   "id": "z06_fente_etroite",
-  "nom": "La gorge où l'on passe de côté",
+  "nom": "Sidestep Slot",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2773,7 +2829,7 @@
  },
  {
   "id": "z06_figues_barbarie",
-  "nom": "La pente aux figues rouges",
+  "nom": "Red Pear Slope",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2787,7 +2843,7 @@
  },
  {
   "id": "z06_fours_ruches",
-  "nom": "Les quatre ruches de brique",
+  "nom": "Four Brick Beehives",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2801,7 +2857,7 @@
  },
  {
   "id": "z06_genevrier_doyen",
-  "nom": "Le vieux genévrier torse",
+  "nom": "Old Twisted Cedar",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2815,7 +2871,7 @@
  },
  {
   "id": "z06_genevriers_morts",
-  "nom": "Le bois d'os gris",
+  "nom": "Gray Bone Woods",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2829,7 +2885,7 @@
  },
  {
   "id": "z06_glissiere_minerai",
-  "nom": "La goulotte à minerai",
+  "nom": "Ore Slide",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2843,7 +2899,7 @@
  },
  {
   "id": "z06_greniers_anciens",
-  "nom": "Les greniers sous la corniche",
+  "nom": "Cliff Granaries",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2857,7 +2913,7 @@
  },
  {
   "id": "z06_grotte_vent",
-  "nom": "La bouche à vent",
+  "nom": "Blowing Hole",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2871,7 +2927,7 @@
  },
  {
   "id": "z06_gue_sable",
-  "nom": "Le gué du lit sec",
+  "nom": "Dry Wash Crossing",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2885,7 +2941,7 @@
  },
  {
   "id": "z06_ligne_fil",
-  "nom": "Les poteaux aux isolateurs verts",
+  "nom": "Green Insulator Line",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2899,7 +2955,7 @@
  },
  {
   "id": "z06_maison_creusee",
-  "nom": "La maison dans le talus",
+  "nom": "Dugout House",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2913,7 +2969,7 @@
  },
  {
   "id": "z06_mare_mustangs",
-  "nom": "La mare aux chevaux libres",
+  "nom": "Mustang Waterhole",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2927,7 +2983,7 @@
  },
  {
   "id": "z06_meule_sel",
-  "nom": "La pierre à lécher des vaches",
+  "nom": "Cow Lick Troughs",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2941,7 +2997,7 @@
  },
  {
   "id": "z06_meules_vent",
-  "nom": "Les champignons de grès",
+  "nom": "Toadstool Rocks",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2955,7 +3011,7 @@
  },
  {
   "id": "z06_mur_nuages",
-  "nom": "Le pied du mur des nuages",
+  "nom": "Foot of the Cloud Wall",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2969,7 +3025,7 @@
  },
  {
   "id": "z06_niche_lampe",
-  "nom": "La niche à la lampe",
+  "nom": "Lamp Niche",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2983,7 +3039,7 @@
  },
  {
   "id": "z06_ornieres_roc",
-  "nom": "Les ornières dans la roche",
+  "nom": "Stone Wagon Ruts",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -2997,7 +3053,7 @@
  },
  {
   "id": "z06_penitents",
-  "nom": "Les trois pénitentes",
+  "nom": "The Three Penitents",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3011,7 +3067,7 @@
  },
  {
   "id": "z06_peupliers_suintement",
-  "nom": "Les trois peupliers verts",
+  "nom": "Three Cottonwoods Seep",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3025,7 +3081,7 @@
  },
  {
   "id": "z06_piege_mustangs",
-  "nom": "Le corral aux ailes",
+  "nom": "Wing Corral",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3039,7 +3095,7 @@
  },
  {
   "id": "z06_pin_foudroye",
-  "nom": "Le pin fendu",
+  "nom": "Split Pine",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3053,7 +3109,7 @@
  },
  {
   "id": "z06_poteau_fers",
-  "nom": "Le poteau aux fers",
+  "nom": "Horseshoe Post",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3067,7 +3123,7 @@
  },
  {
   "id": "z06_puits_bascule",
-  "nom": "Le puits au balancier",
+  "nom": "Sweep Well",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3081,7 +3137,7 @@
  },
  {
   "id": "z06_reservoir_pilotis",
-  "nom": "La cuve sur jambes",
+  "nom": "Long-Legged Tank",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3095,7 +3151,7 @@
  },
  {
   "id": "z06_ressaut_fossiles",
-  "nom": "Le banc aux coquilles",
+  "nom": "Shell Ledge",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3109,7 +3165,7 @@
  },
  {
   "id": "z06_roche_balancee",
-  "nom": "Le guéridon",
+  "nom": "The Teetering Table",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3123,7 +3179,7 @@
  },
  {
   "id": "z06_rocher_registre",
-  "nom": "Le rocher aux noms",
+  "nom": "Name Rock",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3137,7 +3193,7 @@
  },
  {
   "id": "z06_taniere_coyotes",
-  "nom": "La tanière des coyotes",
+  "nom": "Coyote Den",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3151,7 +3207,7 @@
  },
  {
   "id": "z06_tonneau_voyageurs",
-  "nom": "La jarre du voyageur",
+  "nom": "Traveler's Olla",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3165,7 +3221,7 @@
  },
  {
   "id": "z06_tortues_desert",
-  "nom": "Les terriers des tortues",
+  "nom": "Gopher Turtle Mound",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3179,7 +3235,7 @@
  },
  {
   "id": "z06_traces_geantes",
-  "nom": "La dalle aux trois doigts",
+  "nom": "Three-Toe Slab",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3193,7 +3249,7 @@
  },
  {
   "id": "z06_trou_jaune",
-  "nom": "Le trou à pierre jaune",
+  "nom": "Yellow Rock Diggings",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3207,12 +3263,12 @@
  },
  {
   "id": "z06_verger_pechers",
-  "nom": "Le verger clos",
+  "nom": "Walled Peach Yard",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
    -2777,
-   818
+   740
   ],
   "rayon": 15,
   "contenu": "Quinze pêchers lourds derrière un mur de terre coiffé de branches épineuses, claies de fruits qui sèchent au soleil. Arrosé par le canal.",
@@ -3221,7 +3277,7 @@
  },
  {
   "id": "z06_virevoltants",
-  "nom": "La clôture aux boules d'épines",
+  "nom": "Tumbleweed Fence",
   "niveau": "decouverte",
   "zone": 6,
   "xy": [
@@ -3235,7 +3291,7 @@
  },
  {
   "id": "ile_ruines",
-  "nom": "L'île aux ruines",
+  "nom": "Island of Ruins",
   "niveau": "haut_lieu",
   "zone": 7,
   "xy": [
@@ -3249,7 +3305,7 @@
  },
  {
   "id": "fort",
-  "nom": "Fort en ruine",
+  "nom": "Fort Desolation",
   "niveau": "lieu",
   "zone": 7,
   "xy": [
@@ -3263,7 +3319,7 @@
  },
  {
   "id": "z07_debarcadere_bouleaux",
-  "nom": "Le débarcadère des Trois Bouleaux",
+  "nom": "Three Birches Landing",
   "niveau": "lieu",
   "zone": 7,
   "xy": [
@@ -3277,7 +3333,7 @@
  },
  {
   "id": "z07_pavillon_lune",
-  "nom": "Le Pavillon de la Lune pâle",
+  "nom": "Pale Moon Pavilion",
   "niveau": "lieu",
   "zone": 7,
   "xy": [
@@ -3291,7 +3347,7 @@
  },
  {
   "id": "z07_affut_photographe",
-  "nom": "L'affût aux plaques de verre",
+  "nom": "Glass Plate Blind",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3305,7 +3361,7 @@
  },
  {
   "id": "z07_anse_nenuphars",
-  "nom": "L'anse de l'orignal",
+  "nom": "Moose Cove",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3319,7 +3375,7 @@
  },
  {
   "id": "z07_banc_des_brumes",
-  "nom": "Le rocher aux initiales",
+  "nom": "Initials Rock",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3327,13 +3383,13 @@
    927
   ],
   "rayon": 12,
-  "contenu": "Gros bloc plat en surplomb, banc fait d'un demi-tronc, dizaines d'initiales gravées et cercle de feu ancien. Le meilleur endroit pour voir l'île aux ruines sortir de la brume.",
+  "contenu": "Gros bloc plat en surplomb, banc fait d'un demi-tronc, dizaines d'initiales gravées et cercle de feu ancien. Le meilleur endroit pour voir Island of Ruins sortir de la brume.",
   "vie": "À l'aube, parfois un couple enveloppé d'une couverture ; cri du huard portant sur tout le lac ; l'après-midi, lézards au soleil.",
   "etat": "précisé"
  },
  {
   "id": "z07_cheminee_seule",
-  "nom": "La cheminée et les iris",
+  "nom": "Chimney and Iris",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3347,7 +3403,7 @@
  },
  {
   "id": "z07_corde_plongeon",
-  "nom": "Le saule à la corde",
+  "nom": "Rope Willow",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3361,7 +3417,7 @@
  },
  {
   "id": "z07_echelle_des_eaux",
-  "nom": "L'échelle des eaux",
+  "nom": "Lake Stage Gauge",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3375,7 +3431,7 @@
  },
  {
   "id": "z07_filets_de_rive",
-  "nom": "Les filets sur les perches",
+  "nom": "Net Racks",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3389,7 +3445,7 @@
  },
  {
   "id": "z07_glaciere_sciure",
-  "nom": "La glacière à sciure",
+  "nom": "Sawdust Icehouse",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3403,7 +3459,7 @@
  },
  {
   "id": "z07_hutte_castors",
-  "nom": "La digue aux castors",
+  "nom": "Beaver Works",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3417,7 +3473,7 @@
  },
  {
   "id": "z07_marches_ile",
-  "nom": "Les marches dans le lac",
+  "nom": "Drowned Steps",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3431,7 +3487,7 @@
  },
  {
   "id": "z07_nid_pin_mort",
-  "nom": "Le pin aux balbuzards",
+  "nom": "Osprey Snag",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3445,7 +3501,7 @@
  },
  {
   "id": "z07_radeau_billes",
-  "nom": "L'estacade aux billes",
+  "nom": "Log Boom Trestle",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3459,7 +3515,7 @@
  },
  {
   "id": "z07_vapeur_echoue",
-  "nom": "La roue dans les joncs",
+  "nom": "Paddlewheel in the Rushes",
   "niveau": "decouverte",
   "zone": 7,
   "xy": [
@@ -3473,7 +3529,7 @@
  },
  {
   "id": "carnivores",
-  "nom": "Tapis de plantes carnivores",
+  "nom": "Pitcher Plant Savanna",
   "niveau": "haut_lieu",
   "zone": 8,
   "xy": [
@@ -3487,35 +3543,35 @@
  },
  {
   "id": "port",
-  "nom": "Port de pêche",
+  "nom": "Mullet Harbor",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
    5450,
    500
   ],
-  "rayon": 60,
-  "contenu": "Port de pêche dans une crique rocheuse : quais de bois, une douzaine de bateaux à voile et à moteur à pétrole, glacière, hangar à filets, écaillerie et maisons de planches étagées. Premier abri profond entre la côte à pins et les fjords, relié par le rail.",
-  "vie": "De 4 h à 7 h, départs au bruit des moteurs ; de 15 h à 18 h, débarquement, criée, mouettes ; le soir, lampes aux fenêtres et cloche du môle.",
+  "rayon": 300,
+  "contenu": "Port de pêche dans une crique rocheuse : quais de bois, une douzaine de bateaux à voile et à moteur à pétrole, glacière, hangar à filets, écaillerie et maisons de planches étagées. Premier abri profond entre la côte à pins et les fjords, relié par le rail. Repère : la cheminée de la glacière et la cloche du môle. Activité : pêche, criée et fabrique de glace. Style : maisons de planches à bardeaux argentés étagées en arcs, hangars à filets sur pieux, môle de pierre.",
+  "vie": "De 4 h à 7 h, départs au bruit des moteurs ; de 15 h à 18 h, débarquement, criée, mouettes ; le soir, lampes aux fenêtres et cloche du môle. Cuisine : soupe de poisson au piment, crabes bouillis ; musique : accordéon à bord, chants de halage ; fête : la bénédiction des bateaux ; marché : la criée, chaque après-midi.",
   "etat": "précisé"
  },
  {
   "id": "scierie",
-  "nom": "Scierie",
+  "nom": "Yellow Row",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
    3900,
    550
   ],
-  "rayon": 60,
-  "contenu": "Scierie à vapeur : long hangar ouvert à scie à ruban, bassin à grumes, wagonnet sur rampe, haute cheminée de tôle, brûleur à sciure en cône, piles de planches sur cales, bureau et magasin de la compagnie. Posée à la jonction de la voie et du chemin, au milieu de ce qui reste à couper.",
-  "vie": "De 7 h à 17 h, sifflet, hurlement de la lame, ouvriers sur le bassin avec leurs gaffes, mules et wagons ; la nuit, lueur rouge du brûleur et un veilleur.",
+  "rayon": 200,
+  "contenu": "Scierie à vapeur : long hangar ouvert à scie à ruban, bassin à grumes, wagonnet sur rampe, haute cheminée de tôle, brûleur à sciure en cône, piles de planches sur cales, bureau et magasin de la compagnie. Posée à la jonction de la voie et du chemin, au milieu de ce qui reste à couper. Repère : la cheminée de la scierie et son sifflet. Activité : sciage du pin. Style : maisons de compagnie toutes identiques en rangs droits, toutes peintes du même ocre, hangar de sciage et brûleur.",
+  "vie": "De 7 h à 17 h, sifflet, hurlement de la lame, ouvriers sur le bassin avec leurs gaffes, mules et wagons ; la nuit, lueur rouge du brûleur et un veilleur. Cuisine : porc salé, patates douces ; musique : guitare à la goupille, cantiques ; fête : le jour de paie ; marché : le magasin de la compagnie.",
   "etat": "précisé"
  },
  {
   "id": "z08_camp_resiniers",
-  "nom": "La distillerie de la Résine blonde",
+  "nom": "Blond Rosin Still",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
@@ -3529,7 +3585,7 @@
  },
  {
   "id": "z08_eglise_rondins",
-  "nom": "La chapelle du Ru-Clair",
+  "nom": "Clear Branch Chapel",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
@@ -3543,7 +3599,7 @@
  },
  {
   "id": "z08_tour_feu",
-  "nom": "La tour du guetteur",
+  "nom": "Iron Fire Tower",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
@@ -3557,7 +3613,7 @@
  },
  {
   "id": "z08_ville_scierie_morte",
-  "nom": "Les Cheminées de Vieux-Copeaux",
+  "nom": "Sawdust City Chimneys",
   "niveau": "lieu",
   "zone": 8,
   "xy": [
@@ -3570,8 +3626,22 @@
   "etat": "précisé"
  },
  {
+  "id": "h_bergers",
+  "nom": "The Bell Fold",
+  "niveau": "lieu",
+  "zone": 8,
+  "xy": [
+   1550,
+   300
+  ],
+  "rayon": 140,
+  "contenu": "Hameau de 9 maisons : station de bergers des pâturages. Repère : le mât à cloche du parc et les longues meules. Activité : moutons, tonte et laine. Style : maisons basses de pierre en U autour d'un grand parc à moutons, roulottes de berger. Bâtiments : parc à moutons, abri de tonte, forge et puits. Bergers payés en bêtes et en laine, peu d'argent.",
+  "vie": "Sonnailles, chiens, bêlements ; odeurs : suint, foin, fromage. Cuisine : ragoût de mouton, fromage de brebis ; musique : chants à pleine voix d'une crête à l'autre ; fête : la tonte, avec jeux de force ; marché : le marchand de laine, au printemps.",
+  "etat": "précisé"
+ },
+ {
   "id": "z08_alambic_cache",
-  "nom": "La cabane à l'odeur de maïs",
+  "nom": "Sour Mash Thicket",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3585,7 +3655,7 @@
  },
  {
   "id": "z08_arbre_miel",
-  "nom": "L'arbre à abeilles",
+  "nom": "Bee Tree",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3599,7 +3669,7 @@
  },
  {
   "id": "z08_bain_tiques",
-  "nom": "Le bain à tiques",
+  "nom": "Cattle Dipping Vat",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3613,7 +3683,7 @@
  },
  {
   "id": "z08_barils_gomme",
-  "nom": "Le quai à barils",
+  "nom": "Gum Barrel Dock",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3627,7 +3697,7 @@
  },
  {
   "id": "z08_boite_aux_lettres",
-  "nom": "Les sept boîtes du carrefour",
+  "nom": "Seven Boxes Corner",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3641,7 +3711,7 @@
  },
  {
   "id": "z08_boutique_croisee",
-  "nom": "Le comptoir à la pompe rouge",
+  "nom": "Red Pump Store",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3655,7 +3725,7 @@
  },
  {
   "id": "z08_brulis",
-  "nom": "La lande noire et verte",
+  "nom": "The Burnoff",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3669,7 +3739,7 @@
  },
  {
   "id": "z08_cabane_guerisseuse",
-  "nom": "Le séchoir aux herbes",
+  "nom": "Yarb Woman's Shed",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3683,7 +3753,7 @@
  },
  {
   "id": "z08_caillebotis_grues",
-  "nom": "Le caillebotis des grues",
+  "nom": "Crane Boardwalk",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3697,7 +3767,7 @@
  },
  {
   "id": "z08_camp_bucherons",
-  "nom": "Le wagon-dortoir",
+  "nom": "Camp Cars",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3711,7 +3781,7 @@
  },
  {
   "id": "z08_chandelle_pics",
-  "nom": "La chandelle aux pics",
+  "nom": "Woodpecker Snag",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3725,12 +3795,12 @@
  },
  {
   "id": "z08_chemin_rondins",
-  "nom": "La chaussée de rondins",
+  "nom": "Corduroy Road",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
-   1530,
-   390
+   1502,
+   479
   ],
   "rayon": 18,
   "contenu": "Cent mètres de troncs jointifs en travers d'une fondrière, certains enfoncés, une roue de chariot cassée appuyée sur le bord. Les attelages ne passent ici que grâce à ce bois.",
@@ -3739,7 +3809,7 @@
  },
  {
   "id": "z08_cloture_serpent",
-  "nom": "La barrière en zigzag",
+  "nom": "Snake Fence",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3753,7 +3823,7 @@
  },
  {
   "id": "z08_cueilleurs_myrtilles",
-  "nom": "Les seaux bleus",
+  "nom": "Blue Pails Thicket",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3767,7 +3837,7 @@
  },
  {
   "id": "z08_debusqueur",
-  "nom": "Le treuil à vapeur",
+  "nom": "Steam Skidder",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3781,7 +3851,7 @@
  },
  {
   "id": "z08_ecole_classe",
-  "nom": "L'école des camps sous les pins",
+  "nom": "Piney Camp School",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3795,7 +3865,7 @@
  },
  {
   "id": "z08_four_goudron",
-  "nom": "Le tertre qui fume",
+  "nom": "Smoking Tar Kiln",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3809,7 +3879,7 @@
  },
  {
   "id": "z08_gres_rouge",
-  "nom": "Les bancs de grès rouillé",
+  "nom": "Ironstone Shelves",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3823,7 +3893,7 @@
  },
  {
   "id": "z08_gue_cirier",
-  "nom": "Le bain du Ru des Tourbières",
+  "nom": "Bog Branch Washhole",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3837,7 +3907,7 @@
  },
  {
   "id": "z08_jardin_droseras",
-  "nom": "La rosée qui ne sèche pas",
+  "nom": "Sundew Bank",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3851,7 +3921,7 @@
  },
  {
   "id": "z08_lieu_bapteme",
-  "nom": "La grève blanche du baptême",
+  "nom": "White Sand Baptizing",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3865,7 +3935,7 @@
  },
  {
   "id": "z08_loutre_ru",
-  "nom": "La glissade de boue",
+  "nom": "Otter Slide",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3879,7 +3949,7 @@
  },
  {
   "id": "z08_lynx_passage",
-  "nom": "La coulée du lynx",
+  "nom": "Bobcat Crossing",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3893,7 +3963,7 @@
  },
  {
   "id": "z08_maison_galerie",
-  "nom": "La maison au couloir ouvert",
+  "nom": "The Dogtrot House",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3907,7 +3977,7 @@
  },
  {
   "id": "z08_mare_aux_cerfs",
-  "nom": "La boire aux cerfs",
+  "nom": "Deer Lick Pond",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3921,7 +3991,7 @@
  },
  {
   "id": "z08_mer_de_souches",
-  "nom": "La plaine des souches",
+  "nom": "Stump Sea",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3935,7 +4005,7 @@
  },
  {
   "id": "z08_meule_charbon",
-  "nom": "La place des charbonniers",
+  "nom": "Coaling Ground",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3949,7 +4019,7 @@
  },
  {
   "id": "z08_moulin_ru",
-  "nom": "Le vieux moulin à farine du ru",
+  "nom": "Branch Gristmill",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3963,7 +4033,7 @@
  },
  {
   "id": "z08_oeil_noir",
-  "nom": "L'Oeil de thé",
+  "nom": "Tea Water Eye",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3977,7 +4047,7 @@
  },
  {
   "id": "z08_parc_porcs",
-  "nom": "Le parc aux oreilles fendues",
+  "nom": "Split-Ear Hog Pen",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -3991,7 +4061,7 @@
  },
  {
   "id": "z08_pepiniere",
-  "nom": "Les planches à petits pins",
+  "nom": "Pine Seedling Beds",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4005,7 +4075,7 @@
  },
  {
   "id": "z08_perches_sphaigne",
-  "nom": "Les perches blanches de la sphaigne",
+  "nom": "White Bog Stakes",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4019,7 +4089,7 @@
  },
  {
   "id": "z08_pin_foudroye",
-  "nom": "Le pin fendu en spirale",
+  "nom": "Spiral-Split Pine",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4033,7 +4103,7 @@
  },
  {
   "id": "z08_pins_a_godets",
-  "nom": "Les pins à visage de chat",
+  "nom": "Catface Pines",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4047,7 +4117,7 @@
  },
  {
   "id": "z08_pont_ecorce",
-  "nom": "Le ponceau aux initiales de la compagnie",
+  "nom": "Company Initials Bridge",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4061,7 +4131,7 @@
  },
  {
   "id": "z08_puits_artesien",
-  "nom": "Le tuyau qui jaillit",
+  "nom": "Gushing Pipe",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4075,7 +4145,7 @@
  },
  {
   "id": "z08_ruches_troncs",
-  "nom": "Les ruches en tronçons",
+  "nom": "Tupelo Bee Gums",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4089,7 +4159,7 @@
  },
  {
   "id": "z08_source_gobelet",
-  "nom": "La fontaine au gobelet",
+  "nom": "Tin Cup Spring",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4103,7 +4173,7 @@
  },
  {
   "id": "z08_terriers_gopher",
-  "nom": "La butte aux tortues de sable",
+  "nom": "Sandhill Burrows",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4117,7 +4187,7 @@
  },
  {
   "id": "z08_tombe_colporteur",
-  "nom": "Le tertre aux verres bleus",
+  "nom": "Blue Glass Grave",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4131,7 +4201,7 @@
  },
  {
   "id": "z08_touradons",
-  "nom": "La cuvette des linaigrettes",
+  "nom": "Cotton Grass Bottom",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4145,7 +4215,7 @@
  },
  {
   "id": "z08_traineau_mousse",
-  "nom": "Les bottes dans la fondrière",
+  "nom": "Bogged Moss Sled",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4159,7 +4229,7 @@
  },
  {
   "id": "z08_tramway_bois",
-  "nom": "La locomotive dans les myrtilles",
+  "nom": "Huckleberry Dummy Engine",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4173,7 +4243,7 @@
  },
  {
   "id": "z08_tronc_dindons",
-  "nom": "Le perchoir des dindons",
+  "nom": "Gobbler Roost Pine",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4187,7 +4257,7 @@
  },
  {
   "id": "z08_vieux_pins_coulures",
-  "nom": "Les fûts aux larmes blanches",
+  "nom": "White Tears Pines",
   "niveau": "decouverte",
   "zone": 8,
   "xy": [
@@ -4201,7 +4271,7 @@
  },
  {
   "id": "monarques",
-  "nom": "Le chêne aux monarques",
+  "nom": "Monarch Oak",
   "niveau": "haut_lieu",
   "zone": 9,
   "xy": [
@@ -4215,21 +4285,21 @@
  },
  {
   "id": "gare",
-  "nom": "Bourg de la gare",
+  "nom": "Hatcher's Switch",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
    -750,
    -1850
   ],
-  "rayon": 60,
-  "contenu": "Bourg de gare d'une rue : bâtiment de bois jaune à auvent, quai, château d'eau sur pilotis, magasin à riz sur cales, banque de briques, hôtel à étage, épicerie, barbier et parcs à bétail. Né là où le train s'arrête pour faire de l'eau.",
-  "vie": "Trains à 7 h, 12 h, 18 h et 22 h avec cloche et vapeur, portefaix et curieux sur le quai ; le samedi, chariots et autos dans la rue ; la nuit, lampe du chef de gare et télégraphe qui cliquette.",
+  "rayon": 300,
+  "contenu": "Bourg de gare d'une rue : bâtiment de bois jaune à auvent, quai, château d'eau sur pilotis, magasin à riz sur cales, banque de briques, hôtel à étage, épicerie, barbier et parcs à bétail. Né là où le train s'arrête pour faire de l'eau. Repère : le château d'eau sur pilotis et la tour du magasin à riz. Activité : embarquement du bétail et usinage du riz. Style : une grande rue face à la voie, façades à fronton plat et auvents continus, trottoirs de planches.",
+  "vie": "Trains à 7 h, 12 h, 18 h et 22 h avec cloche et vapeur, portefaix et curieux sur le quai ; le samedi, chariots et autos dans la rue ; la nuit, lampe du chef de gare et télégraphe qui cliquette. Cuisine : riz aux haricots rouges, saucisse fumée, café à la chicorée ; musique : fanfare du samedi devant la gare, piano mécanique à l'hôtel ; fête : la foire aux bêtes d'automne ; marché : samedi, devant le quai.",
   "etat": "précisé"
  },
  {
   "id": "ranch",
-  "nom": "Ranch",
+  "nom": "Lazy Spur Ranch",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
@@ -4243,21 +4313,21 @@
  },
  {
   "id": "z09_carrefour_bal",
-  "nom": "Le carrefour des Quatre-Cyprins",
+  "nom": "Two-Step Crossing",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
    -1318,
    -2394
   ],
-  "rayon": 65,
-  "contenu": "Magasin général à galerie, salle de bal de planches à volets relevables, forge, chapelle à clocheton et barre d'attache. Le seul point de rencontre des fermes de la prairie.",
-  "vie": "En semaine, forgeron de 7 h à 17 h et clients au magasin ; le samedi dès 19 h, accordéon et violon, chevaux et autos serrés devant, enfants endormis sur des bancs.",
+  "rayon": 170,
+  "contenu": "Magasin général à galerie, salle de bal de planches à volets relevables, forge, chapelle à clocheton et barre d'attache. Le seul point de rencontre des fermes de la prairie. Repère : les volets relevables et le toit haut de la salle de bal. Activité : riz, chevaux, bal du samedi. Style : maisons à toit débordant sur galerie, escalier extérieur vers la garçonnière, magasin et salle de bal au carrefour.",
+  "vie": "En semaine, forgeron de 7 h à 17 h et clients au magasin ; le samedi dès 19 h, accordéon et violon, chevaux et autos serrés devant, enfants endormis sur des bancs. Cuisine : boudin, riz sale, boucherie partagée ; musique : accordéon, violon, triangle ; fête : le fais-do-do du samedi et la course du mardi gras à cheval ; marché : la boucherie du samedi matin.",
   "etat": "précisé"
  },
  {
   "id": "z09_champ_aviateur",
-  "nom": "Le pré de l'oiseau de toile",
+  "nom": "Canvas Bird Field",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
@@ -4271,7 +4341,7 @@
  },
  {
   "id": "z09_derricks",
-  "nom": "Les trois chevalements de Terre-qui-Sent",
+  "nom": "Sour Gas Derricks",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
@@ -4285,7 +4355,7 @@
  },
  {
   "id": "z09_pompes_riz",
-  "nom": "Les pompes du canal Belle-Gerbe",
+  "nom": "Sheafwater Pumping Plant",
   "niveau": "lieu",
   "zone": 9,
   "xy": [
@@ -4299,7 +4369,7 @@
  },
  {
   "id": "z09_abri_meteo",
-  "nom": "La manche et le pluviomètre",
+  "nom": "Weather Sock and Gauge",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4313,7 +4383,7 @@
  },
  {
   "id": "z09_abri_orage",
-  "nom": "La cave à tornades",
+  "nom": "Twister Cellar",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4327,12 +4397,12 @@
  },
  {
   "id": "z09_alouettes_piquet",
-  "nom": "Le piquet des sturnelles",
+  "nom": "Fieldlark Picket",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
-   -582,
-   -1716
+   -486,
+   -1628
   ],
   "rayon": 10,
   "contenu": "Ligne de vieux piquets penchés au fil détendu, l'un plus haut que les autres, blanchi, à la lisière d'une nappe de lupins bleus. Perchoir de chant au milieu de rien.",
@@ -4341,7 +4411,7 @@
  },
  {
   "id": "z09_aqueduc_bois",
-  "nom": "La goulotte de cyprès",
+  "nom": "Cypress Flume",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4355,7 +4425,7 @@
  },
  {
   "id": "z09_arbre_haie_fleurs",
-  "nom": "La haie blanche",
+  "nom": "White Hedgerow",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4369,7 +4439,7 @@
  },
  {
   "id": "z09_asclepiades",
-  "nom": "La nursery des chenilles",
+  "nom": "Caterpillar Nursery",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4383,7 +4453,7 @@
  },
  {
   "id": "z09_batteuse",
-  "nom": "La batteuse sous le lierre",
+  "nom": "Vine-Choked Thresher",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4397,7 +4467,7 @@
  },
  {
   "id": "z09_borne_arpenteur",
-  "nom": "La table de l'arpenteur",
+  "nom": "Surveyor's Table",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4411,7 +4481,7 @@
  },
  {
   "id": "z09_bourg_chiens",
-  "nom": "La cité des guetteurs",
+  "nom": "Prairie Dog Town",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4425,7 +4495,7 @@
  },
  {
   "id": "z09_butte_bosselee",
-  "nom": "Les taupinières géantes",
+  "nom": "Pimple Mounds",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4439,7 +4509,7 @@
  },
  {
   "id": "z09_butte_cerfsvolants",
-  "nom": "La colline aux cerfs-volants",
+  "nom": "Kite Knoll",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4453,7 +4523,7 @@
  },
  {
   "id": "z09_camp_vachers",
-  "nom": "La roulotte-cuisine",
+  "nom": "Chuck Wagon",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4467,7 +4537,7 @@
  },
  {
   "id": "z09_chariot_fleuri",
-  "nom": "Le chariot aux coréopsis",
+  "nom": "Coreopsis Wagon",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4481,7 +4551,7 @@
  },
  {
   "id": "z09_chene_foudre",
-  "nom": "Le chêne en deux moitiés",
+  "nom": "Split Oak",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4495,7 +4565,7 @@
  },
  {
   "id": "z09_corral_marquage",
-  "nom": "Le corral rond des marques",
+  "nom": "Round Marking Pen",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4509,7 +4579,7 @@
  },
  {
   "id": "z09_croix_fer",
-  "nom": "Le petit enclos aux croix de fer",
+  "nom": "Iron Cross Plot",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4523,7 +4593,7 @@
  },
  {
   "id": "z09_danse_grues",
-  "nom": "La piste de danse des grues",
+  "nom": "Crane Dance Floor",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4537,7 +4607,7 @@
  },
  {
   "id": "z09_ecole_prairie",
-  "nom": "L'école au cheval",
+  "nom": "Horseback School",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4551,7 +4621,7 @@
  },
  {
   "id": "z09_eolienne_grinceuse",
-  "nom": "L'éolienne aux douze pales",
+  "nom": "Squeaking Twelve-Blade",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4565,7 +4635,7 @@
  },
  {
   "id": "z09_faucon_poteau",
-  "nom": "Les poteaux du télégraphe au faucon",
+  "nom": "Hawk Poles",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4579,7 +4649,7 @@
  },
  {
   "id": "z09_feu_prairie",
-  "nom": "La cicatrice verte",
+  "nom": "Green Burn Scar",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4593,7 +4663,7 @@
  },
  {
   "id": "z09_four_pain",
-  "nom": "Le four de bousillage",
+  "nom": "Mud Bake Oven",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4607,7 +4677,7 @@
  },
  {
   "id": "z09_gue_peupliers",
-  "nom": "Le gué des peupliers",
+  "nom": "Cottonwood Ford",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4621,7 +4691,7 @@
  },
  {
   "id": "z09_hangar_tondeurs",
-  "nom": "La bergerie de tonte",
+  "nom": "Shearing Shed",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4635,7 +4705,7 @@
  },
  {
   "id": "z09_maison_escalier",
-  "nom": "La maison à l'escalier dehors",
+  "nom": "Outside Stair House",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4649,7 +4719,7 @@
  },
  {
   "id": "z09_mer_bleue",
-  "nom": "La houle bleue",
+  "nom": "Blue Swell",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4663,7 +4733,7 @@
  },
  {
   "id": "z09_meules_foin",
-  "nom": "Les meules et l'échelle",
+  "nom": "Haycock Ladder",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4677,7 +4747,7 @@
  },
  {
   "id": "z09_pierre_sel",
-  "nom": "Le cercle blanc",
+  "nom": "Pale Salt Ring",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4691,7 +4761,7 @@
  },
  {
   "id": "z09_pique_nique",
-  "nom": "La nappe sous l'aubépine",
+  "nom": "Hawthorn Picnic",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4705,12 +4775,12 @@
  },
  {
   "id": "z09_piste_courses",
-  "nom": "La ligne droite du dimanche",
+  "nom": "Sunday Straightaway",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
-   -1151,
-   -2446
+   -1104,
+   -2413
   ],
   "rayon": 35,
   "contenu": "Deux couloirs de terre battue de 300 m entre des lisses blanches, portillon de départ de planches, estrade du juge, ardoise des mises lavée par la pluie. Les fermes de la prairie y font courir leurs chevaux.",
@@ -4719,7 +4789,7 @@
  },
  {
   "id": "z09_platin_canards",
-  "nom": "La mare ronde aux mille pattes",
+  "nom": "Round Duck Slough",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4733,7 +4803,7 @@
  },
  {
   "id": "z09_pont_train",
-  "nom": "Le pont de bois aux hirondelles",
+  "nom": "Swallow Trestle",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4747,7 +4817,7 @@
  },
  {
   "id": "z09_poste_lait",
-  "nom": "La cabane des bidons",
+  "nom": "Milk Can Stand",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4761,7 +4831,7 @@
  },
  {
   "id": "z09_poulains",
-  "nom": "Le vallon des poulains",
+  "nom": "Colt Draw",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4775,12 +4845,12 @@
  },
  {
   "id": "z09_puits_margelle",
-  "nom": "Le puits au chèvrefeuille",
+  "nom": "Honeysuckle Well",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
-   -786,
-   -2049
+   -810,
+   -2190
   ],
   "rayon": 10,
   "contenu": "Margelle de briques coiffée d'un toit à deux pentes, poulie, seau, marches d'une maison disparue et poirier en fleurs. La ferme a été déplacée sur des rouleaux jusqu'au chemin neuf ; le puits est resté.",
@@ -4789,7 +4859,7 @@
  },
  {
   "id": "z09_rizieres_diguettes",
-  "nom": "Les damiers d'eau",
+  "nom": "Rice Checkerboard",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4803,7 +4873,7 @@
  },
  {
   "id": "z09_roulotte_elixir",
-  "nom": "La voiture du marchand d'élixir",
+  "nom": "Elixir Man's Wagon",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4817,12 +4887,12 @@
  },
  {
   "id": "z09_ruches_prairie",
-  "nom": "Le rucher bleu",
+  "nom": "Blue Bee Yard",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
-   -940,
-   -2094
+   -972,
+   -2114
   ],
   "rayon": 18,
   "contenu": "Trente ruches à cadres peintes en bleu et blanc en rangs au milieu des rudbeckies, miellerie de planches, fûts. La floraison de la prairie donne un miel clair.",
@@ -4831,7 +4901,7 @@
  },
  {
   "id": "z09_souille_bisons",
-  "nom": "Les souilles des bisons",
+  "nom": "Buffalo Wallows",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4845,7 +4915,7 @@
  },
  {
   "id": "z09_tente_reveil",
-  "nom": "La grande tente blanche",
+  "nom": "Big White Tent",
   "niveau": "decouverte",
   "zone": 9,
   "xy": [
@@ -4859,7 +4929,7 @@
  },
  {
   "id": "cypres",
-  "nom": "La cathédrale de cyprès",
+  "nom": "Cypress Cathedral",
   "niveau": "haut_lieu",
   "zone": 10,
   "xy": [
@@ -4873,7 +4943,7 @@
  },
  {
   "id": "eglise_bayou",
-  "nom": "Église du bayou",
+  "nom": "Our Lady of the Bayou",
   "niveau": "lieu",
   "zone": 10,
   "xy": [
@@ -4887,21 +4957,21 @@
  },
  {
   "id": "pilotis",
-  "nom": "Maisons sur pilotis",
+  "nom": "Waltz Pilings",
   "niveau": "lieu",
   "zone": 10,
   "xy": [
    3234,
    -1473
   ],
-  "rayon": 60,
-  "contenu": "Un village de maisons à galeries sur pilotis, pontons de planches, pirogues attachées, filets et lampes. Pêcheurs, ramasseurs de mousse et trappeurs vivent ici de l'eau, avec peu (le village sur pilotis, déjà construit).",
-  "vie": "Départ des barques à 5 h, linge et ramendage le jour, café à 16 h ; le soir, fais-do-do sur la piste de planches, violon et accordéon jusqu'à minuit, grenouilles.",
+  "rayon": 220,
+  "contenu": "Un village de maisons à galeries sur pilotis, pontons de planches, pirogues attachées, filets et lampes. Pêcheurs, ramasseurs de mousse et trappeurs vivent ici de l'eau, avec peu (le village sur pilotis, déjà construit). Repère : la piste de danse éclairée sur l'eau. Activité : pêche, ramassage de la mousse, piégeage. Style : maisons à galeries sur pilotis, pontons, piste de danse de planches.",
+  "vie": "Départ des barques à 5 h, linge et ramendage le jour, café à 16 h ; le soir, fais-do-do sur la piste de planches, violon et accordéon jusqu'à minuit, grenouilles. Cuisine : gombo de fruits de mer ; musique : violon et accordéon ; fête : le fais-do-do ; marché : l'épicier en barque.",
   "etat": "précisé"
  },
  {
   "id": "z10_ile_herons",
-  "nom": "L'île aux hérons",
+  "nom": "Heron Island",
   "niveau": "lieu",
   "zone": 10,
   "xy": [
@@ -4915,7 +4985,7 @@
  },
  {
   "id": "z10_ilot_tambours",
-  "nom": "L'îlot des tambours",
+  "nom": "Drum Islet",
   "niveau": "lieu",
   "zone": 10,
   "xy": [
@@ -4929,7 +4999,7 @@
  },
  {
   "id": "z10_sucrerie_marais",
-  "nom": "La sucrerie en ruine du marais",
+  "nom": "Swallowed Sugar Works",
   "niveau": "lieu",
   "zone": 10,
   "xy": [
@@ -4942,8 +5012,22 @@
   "etat": "précisé"
  },
  {
+  "id": "h_vieille_rive",
+  "nom": "Bayou Oldbank",
+  "niveau": "lieu",
+  "zone": 10,
+  "xy": [
+   4240,
+   -1220
+  ],
+  "rayon": 170,
+  "contenu": "Hameau de 10 maisons : village houma le long du bayou. Repère : les grands chênes du bourrelet et le séchoir à mousse. Activité : pêche, piégeage, mousse espagnole, vannerie. Style : maisons de bois sur piliers en file sur le bourrelet de terre, quelques abris couverts de palmettes, pirogues creusées dans le cyprès. Bâtiments : chapelle, atelier de pirogues et puits. Terres mal reconnues et menacées par les acheteurs ; à montrer comme des voisins au travail, sans costume ni décor de spectacle.",
+  "vie": "Herminette, oiseaux d'eau, rames ; odeurs : cyprès taillé, mousse sèche, eau. Cuisine : poisson, crevettes séchées, semoule de maïs ; musique : accordéon et chant en français ; fête : le repas partagé à la Toussaint ; marché : on va vendre peaux et paniers en pirogue.",
+  "etat": "précisé"
+ },
+ {
   "id": "banc_du_chene",
-  "nom": "Le banc sous le grand chêne",
+  "nom": "Big Oak Bench",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -4957,7 +5041,7 @@
  },
  {
   "id": "pirogue_iris",
-  "nom": "La pirogue dans les iris",
+  "nom": "Iris Pirogue",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -4971,12 +5055,12 @@
  },
  {
   "id": "z10_alambic",
-  "nom": "La fumée dans les palmettos",
+  "nom": "Palmetto Smoke",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
-   4220,
-   -1155
+   4184,
+   -1012
   ],
   "rayon": 20,
   "contenu": "Sous une bâche, un alambic de cuivre, des fûts et des sacs de sucre, à l'écart de tout chemin. La Prohibition a envoyé les distillateurs au fond du marais.",
@@ -4985,7 +5069,7 @@
  },
  {
   "id": "z10_allee_chenes_bayou",
-  "nom": "L'allée des chênes du bayou",
+  "nom": "Bayou Oak Lane",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -4999,7 +5083,7 @@
  },
  {
   "id": "z10_arbre_foudroye_marais",
-  "nom": "Le cyprès fendu par l'orage",
+  "nom": "Storm-Split Cypress",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5013,7 +5097,7 @@
  },
  {
   "id": "z10_boite_lettres_pirogue",
-  "nom": "Le poteau du facteur en pirogue",
+  "nom": "Pirogue Mail Post",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5027,7 +5111,7 @@
  },
  {
   "id": "z10_cabane_pecheur",
-  "nom": "La cabane du pêcheur",
+  "nom": "Fisherman's Shanty",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5041,7 +5125,7 @@
  },
  {
   "id": "z10_caisses_cypres",
-  "nom": "Les caisses sous les racines",
+  "nom": "Crates Under the Knees",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5055,12 +5139,12 @@
  },
  {
   "id": "z10_camp_rat_musque",
-  "nom": "Le camp du trappeur en été",
+  "nom": "Muskrat Trapper's Camp",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
-   4130,
-   -1295
+   4054,
+   -1328
   ],
   "rayon": 25,
   "contenu": "Une cabane de planches sur la butte, des formes à peaux vides empilées sous l'auvent, une pirogue tirée au sec. La fourrure de rat musqué se récolte l'hiver : en été, on répare.",
@@ -5069,7 +5153,7 @@
  },
  {
   "id": "z10_chantier_pirogues",
-  "nom": "La fabrique de pirogues",
+  "nom": "Pirogue Maker's Shed",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5083,7 +5167,7 @@
  },
  {
   "id": "z10_chemins_grumes",
-  "nom": "Les souches aux encoches",
+  "nom": "Notched Stumps",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5097,7 +5181,7 @@
  },
  {
   "id": "z10_cimetiere_chien",
-  "nom": "La tombe du chien de garde",
+  "nom": "Old Watchdog's Grave",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5111,7 +5195,7 @@
  },
  {
   "id": "z10_clairiere_lucioles",
-  "nom": "La clairière aux lucioles",
+  "nom": "Lightning Bug Glade",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5125,7 +5209,7 @@
  },
  {
   "id": "z10_cloche_appel",
-  "nom": "La cloche des chenaux",
+  "nom": "Channel Bell",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5139,7 +5223,7 @@
  },
  {
   "id": "z10_croix_noyes",
-  "nom": "La croix des eaux hautes",
+  "nom": "High Water Cross",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5153,7 +5237,7 @@
  },
  {
   "id": "z10_echelle_crue",
-  "nom": "Le hangar juché",
+  "nom": "Perched Hay Barn",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5167,7 +5251,7 @@
  },
  {
   "id": "z10_ecole_pirogue",
-  "nom": "Le débarcadère des écoliers",
+  "nom": "Scholars' Landing",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5181,7 +5265,7 @@
  },
  {
   "id": "z10_epave_belle_aurore",
-  "nom": "L'épave du Belle Aurore",
+  "nom": "Belle Aurore Wreck",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5195,7 +5279,7 @@
  },
  {
   "id": "z10_faucheuse_jacinthes",
-  "nom": "La barge aux jacinthes",
+  "nom": "Hyacinth Barge",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5209,7 +5293,7 @@
  },
  {
   "id": "z10_four_bousillage",
-  "nom": "Le four à pain sous l'auvent",
+  "nom": "Bousillage Oven",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5223,7 +5307,7 @@
  },
  {
   "id": "z10_gare_bac_perche",
-  "nom": "Le bac à la perche",
+  "nom": "Poled Ferry",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5237,7 +5321,7 @@
  },
  {
   "id": "z10_iris_bleus",
-  "nom": "Le chenal des iris bleus",
+  "nom": "Blue Flag Channel",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5251,7 +5335,7 @@
  },
  {
   "id": "z10_lac_lotus",
-  "nom": "Le lac aux lotus",
+  "nom": "Yellow Lotus Lake",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5265,7 +5349,7 @@
  },
  {
   "id": "z10_lanterne_grenouilles",
-  "nom": "Le pêcheur de grenouilles",
+  "nom": "Frogger's Lamp",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5279,7 +5363,7 @@
  },
  {
   "id": "z10_magasin_flottant",
-  "nom": "L'épicerie sur chaland",
+  "nom": "Trading Boat",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5293,7 +5377,7 @@
  },
  {
   "id": "z10_oratoire_eau",
-  "nom": "La Vierge dans le cyprès creux",
+  "nom": "Virgin in the Cypress",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5307,7 +5391,7 @@
  },
  {
   "id": "z10_parc_tortues",
-  "nom": "Le parc aux tortues",
+  "nom": "Turtle Crawl",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5321,7 +5405,7 @@
  },
  {
   "id": "z10_passerelle_perdue",
-  "nom": "La passerelle perdue",
+  "nom": "Lost Walkway",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5335,7 +5419,7 @@
  },
  {
   "id": "z10_peintre_marais",
-  "nom": "Le chevalet devant les cyprès",
+  "nom": "Painter's Easel",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5349,7 +5433,7 @@
  },
  {
   "id": "z10_pieux_bouteilles",
-  "nom": "L'arbre aux bouteilles",
+  "nom": "Swamp Bottle Tree",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5363,7 +5447,7 @@
  },
  {
   "id": "z10_pont_bossu",
-  "nom": "Le pont bossu",
+  "nom": "Humpback Bridge",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5377,7 +5461,7 @@
  },
  {
   "id": "z10_poste_guet_ibis",
-  "nom": "La colonie d'ibis blancs",
+  "nom": "White Ibis Rookery",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5391,7 +5475,7 @@
  },
  {
   "id": "z10_radeau_maison",
-  "nom": "La maison-chaland amarrée",
+  "nom": "Green Houseboat",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5405,7 +5489,7 @@
  },
  {
   "id": "z10_ramasseurs_mousse",
-  "nom": "Le séchoir à mousse",
+  "nom": "Moss Curing Yard",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5419,7 +5503,7 @@
  },
  {
   "id": "z10_ruches_tupelos",
-  "nom": "Les ruches sous les tupélos",
+  "nom": "Tupelo Honey Stand",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5433,12 +5517,12 @@
  },
  {
   "id": "z10_tertre_coquilles",
-  "nom": "La butte aux coquilles",
+  "nom": "Shell Hummock",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
-   3115,
-   -1350
+   3047,
+   -1286
   ],
   "rayon": 30,
   "contenu": "Un tertre de coquilles blanches coiffé de chênes, seul relief à la ronde. Des peuples autochtones l'ont élevé bien avant la ville ; on le traverse avec respect.",
@@ -5447,7 +5531,7 @@
  },
  {
   "id": "z10_train_grumes",
-  "nom": "Le train de bois flotté",
+  "nom": "Cypress Log Raft",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5461,7 +5545,7 @@
  },
  {
   "id": "z10_traiteuse",
-  "nom": "La cabane de la guérisseuse",
+  "nom": "Traiteuse's Cabin",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5475,7 +5559,7 @@
  },
  {
   "id": "z10_veillee_banjo",
-  "nom": "La galerie au banjo",
+  "nom": "Banjo Gallery",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5489,12 +5573,12 @@
  },
  {
   "id": "z10_vivier_alligator",
-  "nom": "La berge du grand vieux",
+  "nom": "Old Granddaddy's Bank",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
-   4345,
-   -1070
+   4363,
+   -1044
   ],
   "rayon": 30,
   "contenu": "Une coulée de vase lisse et un nid de feuilles en tas au bord de l'eau : un très gros alligator vit là. Les habitants ont planté un pieu peint en rouge pour prévenir.",
@@ -5503,7 +5587,7 @@
  },
  {
   "id": "z10_viviers_crabes",
-  "nom": "Les viviers aux crabes bleus",
+  "nom": "Blue Crab Cars",
   "niveau": "decouverte",
   "zone": 10,
   "xy": [
@@ -5517,7 +5601,7 @@
  },
  {
   "id": "oiseaux",
-  "nom": "L'île aux oiseaux",
+  "nom": "Bird Island",
   "niveau": "haut_lieu",
   "zone": 11,
   "xy": [
@@ -5531,35 +5615,35 @@
  },
  {
   "id": "cabanes",
-  "nom": "Cabanes flottantes",
+  "nom": "Shantyboat Bend",
   "niveau": "lieu",
   "zone": 11,
   "xy": [
    -5022,
    -3797
   ],
-  "rayon": 60,
-  "contenu": "Hameau de cabanes sur chalands amarrés dans une lagune abritée : toits de tôle, galeries, pots de fleurs, poulailler flottant, passerelles de planches et pirogues. Les familles de pêcheurs se déplacent avec l'eau et le poisson sans payer de terre.",
-  "vie": "De 5 h à 8 h, départs à la perche ; à midi, lessive et enfants qui pêchent depuis la galerie ; de 18 h à 23 h, lampes, accordéon et odeur de soupe.",
+  "rayon": 270,
+  "contenu": "Hameau de cabanes sur chalands amarrés dans une lagune abritée : toits de tôle, galeries, pots de fleurs, poulailler flottant, passerelles de planches et pirogues. Les familles de pêcheurs se déplacent avec l'eau et le poisson sans payer de terre. Repère : la perche à fanion du premier chaland. Activité : pêche nomade. Style : cabanes sur chalands amarrés, passerelles de planches.",
+  "vie": "De 5 h à 8 h, départs à la perche ; à midi, lessive et enfants qui pêchent depuis la galerie ; de 18 h à 23 h, lampes, accordéon et odeur de soupe. Cuisine : soupe de poisson ; musique : accordéon ; fête : pas de date : quand la pêche a été bonne ; marché : le bateau-épicerie.",
   "etat": "précisé"
  },
  {
   "id": "z11_sechoirs_crevettes",
-  "nom": "Les Planchers roses de Bayou-Sel",
+  "nom": "Pink Platforms",
   "niveau": "lieu",
   "zone": 11,
   "xy": [
    -5042,
    -4410
   ],
-  "rayon": 70,
-  "contenu": "Grandes plates-formes de planches bombées sur pieux, couvertes de crevettes roses qui sèchent, bâches roulées, chaudières de saumure, cabanes à toit de tôle reliées par des passerelles. On sèche ici la pêche des lagunes, qui se gâterait avant d'atteindre la ville.",
-  "vie": "De 6 h à 17 h, des équipes venues de plusieurs pays ratissent et foulent les crevettes en cadence pour les décortiquer ; vapeur, sel, mouettes ; le soir, riz, musique et lampes au-dessus de l'eau.",
+  "rayon": 200,
+  "contenu": "Grandes plates-formes de planches bombées sur pieux, couvertes de crevettes roses qui sèchent, bâches roulées, chaudières de saumure, cabanes à toit de tôle reliées par des passerelles. On sèche ici la pêche des lagunes, qui se gâterait avant d'atteindre la ville. Repère : la plate-forme rose et la fumée des chaudières. Activité : crevettes bouillies, séchées au soleil puis foulées en dansant pour les décortiquer. Style : grandes plates-formes bombées sur pieux, cabanes en couronne tout autour, chaudières de saumure. Sur un pieu, la petite niche des marins garde sa statuette, ses fleurs de papier et sa lampe à huile.",
+  "vie": "De 6 h à 17 h, des équipes venues de plusieurs pays ratissent et foulent les crevettes en cadence pour les décortiquer ; vapeur, sel, mouettes ; le soir, riz, musique et lampes au-dessus de l'eau. Cuisine : riz, poisson au vinaigre, crevettes séchées ; musique : guitare et mandoline, chants du pays ; fête : le Nouvel An lunaire et la fête patronale ; marché : le chaland emporte les sacs vers la ville.",
   "etat": "précisé"
  },
  {
   "id": "z11_station_pilotes",
-  "nom": "La vigie des Pilotes",
+  "nom": "Bar Pilots' Lookout",
   "niveau": "lieu",
   "zone": 11,
   "xy": [
@@ -5573,7 +5657,7 @@
  },
  {
   "id": "z11_alligator_soleil",
-  "nom": "La berge du vieux dormeur",
+  "nom": "Old Sleeper's Bank",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5587,7 +5671,7 @@
  },
  {
   "id": "z11_arbre_bouteilles",
-  "nom": "L'arbre aux bouteilles bleues",
+  "nom": "Blue Bottle Cedar",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5601,7 +5685,7 @@
  },
  {
   "id": "z11_balise_fanions",
-  "nom": "Les feux d'alignement",
+  "nom": "Range Lights",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5615,7 +5699,7 @@
  },
  {
   "id": "z11_boutique_barque",
-  "nom": "L'épicerie flottante",
+  "nom": "Grocery Boat",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5629,12 +5713,12 @@
  },
  {
   "id": "z11_camp_trappeur_vide",
-  "nom": "Le camp aux planchettes vides",
+  "nom": "Stretcher Board Camp",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
-   -4870,
-   -3841
+   -4707,
+   -3797
   ],
   "rayon": 18,
   "contenu": "Cabane basse sur pilotis, centaines de planchettes à tendre les peaux empilées et propres, pirogue et longue perche, barrique d'eau de pluie. Les familles viennent l'hiver pour le rat musqué ; l'été, tout dort.",
@@ -5643,12 +5727,12 @@
  },
  {
   "id": "z11_casiers_crabes",
-  "nom": "La rangée de flotteurs",
+  "nom": "Float Line Dock",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
-   -5100,
-   -3930
+   -5203,
+   -4055
   ],
   "rayon": 15,
   "contenu": "Ponton de trois planches, pile de nasses de bois et de fil, baquets couverts de sacs mouillés, flotteurs peints en ligne sur la lagune. Le crabe bleu part vivant au marché.",
@@ -5657,12 +5741,12 @@
  },
  {
   "id": "z11_chantier_pirogues",
-  "nom": "L'herminette sous l'auvent",
+  "nom": "Adze Shed",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
-   -4882,
-   -4404
+   -4841,
+   -4269
   ],
   "rayon": 15,
   "contenu": "Auvent de palmes, tronc de cyprès à demi creusé, yole sur tréteaux montrant ses membrures, copeaux, pot d'étoupe. Sans route, chaque famille a besoin d'un bateau et un voisin sait le faire.",
@@ -5671,7 +5755,7 @@
  },
  {
   "id": "z11_chenier_chenes",
-  "nom": "La butte aux chênes couchés",
+  "nom": "Leaning Oak Ridge",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5685,7 +5769,7 @@
  },
  {
   "id": "z11_citerne_cypres",
-  "nom": "La citerne du camp brûlé",
+  "nom": "Burnt Camp Cistern",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5699,7 +5783,7 @@
  },
  {
   "id": "z11_digue_musique",
-  "nom": "Le plancher de danse sur l'eau",
+  "nom": "Over-Water Dance Deck",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5713,7 +5797,7 @@
  },
  {
   "id": "z11_epave_remorqueur",
-  "nom": "La cheminée dans les roseaux",
+  "nom": "Smokestack in the Reeds",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5727,7 +5811,7 @@
  },
  {
   "id": "z11_gloriette_gardien",
-  "nom": "Le poste du gardien des aigrettes",
+  "nom": "Egret Warden's Post",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5741,7 +5825,7 @@
  },
  {
   "id": "z11_gue_ibis",
-  "nom": "La platière aux ibis",
+  "nom": "Ibis Flats",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5755,7 +5839,7 @@
  },
  {
   "id": "z11_huitriere",
-  "nom": "Le banc qui crache",
+  "nom": "Spitting Reef",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5769,7 +5853,7 @@
  },
  {
   "id": "z11_jacinthes_piege",
-  "nom": "La pelouse qui flotte",
+  "nom": "Floating Lawn",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5783,7 +5867,7 @@
  },
  {
   "id": "z11_levee_rompue",
-  "nom": "La brèche de la levée",
+  "nom": "The Crevasse",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5797,7 +5881,7 @@
  },
  {
   "id": "z11_lougre_gite",
-  "nom": "Le lougre à la voile rouille",
+  "nom": "Rust-Sail Lugger",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5811,7 +5895,7 @@
  },
  {
   "id": "z11_maison_echouee",
-  "nom": "La maison dans les roseaux",
+  "nom": "Storm-Carried House",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5825,12 +5909,12 @@
  },
  {
   "id": "z11_monticule_coquilles",
-  "nom": "La colline des anciens",
+  "nom": "Ancients' Mound",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
-   -4793,
-   -3649
+   -4764,
+   -3616
   ],
   "rayon": 25,
   "contenu": "Tertre de coquilles blanches de 4 m couvert de palmettos et d'un grand chêne, tessons à fleur de sol, pancarte de bois demandant de ne rien prendre. Élevé sur des siècles par les premiers peuples du delta, dont des descendants vivent encore alentour.",
@@ -5839,7 +5923,7 @@
  },
  {
   "id": "z11_orangers_levee",
-  "nom": "Les orangers de la levée",
+  "nom": "Satsuma Ridge",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5853,7 +5937,7 @@
  },
  {
   "id": "z11_passerelle_conque",
-  "nom": "La passerelle à la conque",
+  "nom": "Conch Walkway",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5867,7 +5951,7 @@
  },
  {
   "id": "z11_pelicans_pieux",
-  "nom": "Le vieux quai aux pélicans",
+  "nom": "Pelican Pilings",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5880,22 +5964,8 @@
   "etat": "précisé"
  },
  {
-  "id": "z11_priere_pecheurs",
-  "nom": "La niche des marins",
-  "niveau": "decouverte",
-  "zone": 11,
-  "xy": [
-   -5183,
-   -4346
-  ],
-  "rayon": 8,
-  "contenu": "Petit oratoire sur un pieu, statuette dans une caisse vitrée, fleurs de papier, lampe à huile, noms gravés. On y demande le retour des bateaux par gros temps.",
-  "vie": "Une femme allume la lampe vers 19 h ; en saison d'orage, plusieurs silhouettes ; sinon le clapot.",
-  "etat": "précisé"
- },
- {
   "id": "z11_saules_neufs",
-  "nom": "La terre neuve",
+  "nom": "New Ground",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5909,7 +5979,7 @@
  },
  {
   "id": "z11_sel_marais",
-  "nom": "La mer d'herbes au couchant",
+  "nom": "Sundown Grass Sea",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5923,7 +5993,7 @@
  },
  {
   "id": "z11_tour_orage",
-  "nom": "L'échelle de la vigie",
+  "nom": "Lookout Ladder",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5937,7 +6007,7 @@
  },
  {
   "id": "z11_trou_dauphins",
-  "nom": "La passe aux souffles",
+  "nom": "Porpoise Pass",
   "niveau": "decouverte",
   "zone": 11,
   "xy": [
@@ -5951,7 +6021,7 @@
  },
  {
   "id": "allee",
-  "nom": "L'allée de chênes",
+  "nom": "The Long Oak Walk",
   "niveau": "haut_lieu",
   "zone": 12,
   "xy": [
@@ -5965,21 +6035,21 @@
  },
  {
   "id": "hameau_levee",
-  "nom": "Village de la levée",
+  "nom": "Roustabout Landing",
   "niveau": "lieu",
   "zone": 12,
   "xy": [
    -43,
    -3473
   ],
-  "rayon": 60,
-  "contenu": "Un village serré de maisons shotgun en bois au pied de la levée, entrepôts, épicerie et buvette, rues de coquilles et fossés. Dockers, journaliers et pêcheurs, noirs et blancs, y louent à petit prix entre la ville et la canne.",
-  "vie": "Départs à 5 h vers le port et les champs, enfants et vendeurs le jour, vérandas pleines de 18 h à 22 h ; sirènes des vapeurs toute la nuit.",
+  "rayon": 430,
+  "contenu": "Un village serré de maisons shotgun en bois au pied de la levée, entrepôts, épicerie et buvette, rues de coquilles et fossés. Dockers, journaliers et pêcheurs, noirs et blancs, y louent à petit prix entre la ville et la canne. Repère : le mât de charge du débarcadère, au-dessus de la levée. Activité : déchargement des bateaux et coupe de la canne. Style : maisons shotgun en rangs parallèles à la levée, vérandas à trois poteaux, rues de coquilles et fossés.",
+  "vie": "Départs à 5 h vers le port et les champs, enfants et vendeurs le jour, vérandas pleines de 18 h à 22 h ; sirènes des vapeurs toute la nuit. Cuisine : gombo, poisson-chat frit, pain de maïs ; musique : fanfare de cuivres aux enterrements, blues sur les vérandas ; fête : le défilé de la société d'entraide ; marché : samedi matin, sous la halle.",
   "etat": "précisé"
  },
  {
   "id": "plantation",
-  "nom": "Plantation",
+  "nom": "Bellefontaine Manor",
   "niveau": "lieu",
   "zone": 12,
   "xy": [
@@ -5993,21 +6063,21 @@
  },
  {
   "id": "sucrerie",
-  "nom": "Sucrerie",
+  "nom": "Cold Chimney Quarters",
   "niveau": "lieu",
   "zone": 12,
   "xy": [
    -2750,
    -2900
   ],
-  "rayon": 60,
-  "contenu": "Une halle de brique au toit crevé, haute cheminée, rouleaux de fonte et file de chaudières, cases et remises autour. Le moulin s'est tu quand la mosaïque a ruiné la canne ; des ouvriers sans moulin logent encore à côté (la sucrerie Bellerose, déjà construite).",
-  "vie": "Vautours en ronde l'après-midi, chauves-souris au soir ; poules et lessive devant les maisons habitées.",
+  "rayon": 170,
+  "contenu": "Une halle de brique au toit crevé, haute cheminée, rouleaux de fonte et file de chaudières, cases et remises autour. Le moulin s'est tu quand la mosaïque a ruiné la canne ; des ouvriers sans moulin logent encore à côté (la sucrerie Bellerose, déjà construite). Repère : la cheminée de la sucrerie. Activité : journées aux champs, jardins. Style : deux rangées de cases identiques face à face sous une halle de brique crevée.",
+  "vie": "Vautours en ronde l'après-midi, chauves-souris au soir ; poules et lessive devant les maisons habitées. Cuisine : haricots, riz, légumes du jardin ; musique : cantiques et chants de travail ; fête : le réveil religieux d'été ; marché : le magasin de la plantation.",
   "etat": "précisé"
  },
  {
   "id": "z12_epicerie_thibodeaux",
-  "nom": "Épicerie Thibodeaux",
+  "nom": "Thibodeaux's Grocery",
   "niveau": "lieu",
   "zone": 12,
   "xy": [
@@ -6021,7 +6091,7 @@
  },
  {
   "id": "z12_quartier_cases",
-  "nom": "Le quartier des cases",
+  "nom": "The Old Quarters",
   "niveau": "lieu",
   "zone": 12,
   "xy": [
@@ -6034,13 +6104,27 @@
   "etat": "précisé"
  },
  {
+  "id": "h_longs_jardins",
+  "nom": "Long Lot Gardens",
+  "niveau": "lieu",
+  "zone": 12,
+  "xy": [
+   -3000,
+   -3550
+  ],
+  "rayon": 170,
+  "contenu": "Hameau de 12 maisons : hameau maraîcher de la côte des Allemands. Repère : le clocher pointu de la chapelle et les rangs au cordeau. Activité : choux, oignons et patates douces pour la ville. Style : maisons blanches en ligne sur le chemin du fleuve, derrière chacune une bande étroite de légumes jusqu'au marais, fumoirs. Bâtiments : chapelle, école, forge, fumoir commun et puits. Petits propriétaires ; des journaliers noirs, logés au bout du chemin, sont payés à la journée. Au bout du chemin, un chêne aux branches traînantes porte une balançoire : c'est le terrain de jeu des enfants.",
+  "vie": "Clochette des vaches, tonnelier, oies ; odeurs : chou, fumoir, terre du fleuve. Cuisine : choucroute, andouille et saucisse fumée, gâteau au beurre ; musique : accordéon et cuivres, valses ; fête : la fête des saucisses à la fin de l'hiver ; marché : charrettes vers la ville le vendredi.",
+  "etat": "précisé"
+ },
+ {
   "id": "z12_abreuvoir_chaudiere",
-  "nom": "La chaudière à sucre devenue abreuvoir",
+  "nom": "Sugar Kettle Trough",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
-   -2620,
-   -3020
+   -2612,
+   -3065
   ],
   "rayon": 12,
   "contenu": "Une immense cuve de fonte ronde posée dans l'herbe, pleine d'eau verte, où boivent les mules. Elle vient d'une vieille sucrerie.",
@@ -6049,7 +6133,7 @@
  },
  {
   "id": "z12_allee_pacaniers",
-  "nom": "Le verger de pacaniers",
+  "nom": "Pecan Rows",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6063,7 +6147,7 @@
  },
  {
   "id": "z12_auto_capot",
-  "nom": "L'auto en panne",
+  "nom": "Broke-Down Sedan",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6077,7 +6161,7 @@
  },
  {
   "id": "z12_bac_tiques",
-  "nom": "Le bain contre les tiques",
+  "nom": "Tick Dip",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6091,7 +6175,7 @@
  },
  {
   "id": "z12_batture_saules",
-  "nom": "La batture aux saules",
+  "nom": "Willow Batture",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6105,7 +6189,7 @@
  },
  {
   "id": "z12_camp_levee",
-  "nom": "Le camp des terrassiers",
+  "nom": "Levee Camp",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6119,7 +6203,7 @@
  },
  {
   "id": "z12_champ_canne_sentier",
-  "nom": "La tournière dans la canne",
+  "nom": "Cane Turnrow",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6132,22 +6216,8 @@
   "etat": "précisé"
  },
  {
-  "id": "z12_chene_pendant",
-  "nom": "Le chêne à la balançoire",
-  "niveau": "decouverte",
-  "zone": 12,
-  "xy": [
-   -3020,
-   -3560
-  ],
-  "rayon": 25,
-  "contenu": "Un chêne aux branches traînant au sol, une planche pendue à deux cordes, herbe usée dessous. C'est le terrain de jeu des environs.",
-  "vie": "Enfants après 16 h, grincement des cordes ; cardinaux à l'aube.",
-  "etat": "précisé"
- },
- {
   "id": "z12_cimetiere_route",
-  "nom": "Le cimetière du bord de route",
+  "nom": "River Road Cemetery",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6161,7 +6231,7 @@
  },
  {
   "id": "z12_cloche_habitation",
-  "nom": "La cloche des champs",
+  "nom": "Field Bell",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6175,7 +6245,7 @@
  },
  {
   "id": "z12_colombier_martinets",
-  "nom": "Les gourdes aux hirondelles",
+  "nom": "Martin Gourds",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6189,7 +6259,7 @@
  },
  {
   "id": "z12_debarcadere_vapeur",
-  "nom": "Le débarcadère du vapeur à aubes",
+  "nom": "Sternwheeler Landing",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6203,7 +6273,7 @@
  },
  {
   "id": "z12_digue_vue",
-  "nom": "Sur la levée des deux côtés",
+  "nom": "Levee Crown View",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6217,7 +6287,7 @@
  },
  {
   "id": "z12_ecole_paroisse",
-  "nom": "L'école à classe unique",
+  "nom": "Parish Schoolhouse",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6231,7 +6301,7 @@
  },
  {
   "id": "z12_eglise_champs",
-  "nom": "La chapelle des coupeurs de canne",
+  "nom": "Cane Cutters' Chapel",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6245,7 +6315,7 @@
  },
  {
   "id": "z12_etal_figues",
-  "nom": "L'étal aux figues et pastèques",
+  "nom": "Fig and Melon Stand",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6259,7 +6329,7 @@
  },
  {
   "id": "z12_forge_route",
-  "nom": "La forge du charron",
+  "nom": "Wheelwright's Forge",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6273,7 +6343,7 @@
  },
  {
   "id": "z12_four_briques",
-  "nom": "La briqueterie au bord du fleuve",
+  "nom": "Riverside Brick Kiln",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6287,7 +6357,7 @@
  },
  {
   "id": "z12_lessive_fosse",
-  "nom": "La buanderie au bord de la coulée",
+  "nom": "Coulee Washhouse",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6301,7 +6371,7 @@
  },
  {
   "id": "z12_magasin_habitation",
-  "nom": "Le magasin de l'habitation",
+  "nom": "Plantation Store",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6315,7 +6385,7 @@
  },
  {
   "id": "z12_maison_batture",
-  "nom": "La cabane de batture",
+  "nom": "Batture Shack",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6329,7 +6399,7 @@
  },
  {
   "id": "z12_moulin_sirop",
-  "nom": "Le moulin à sirop",
+  "nom": "Syrup Mill",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6343,7 +6413,7 @@
  },
  {
   "id": "z12_pigeonnier",
-  "nom": "Le pigeonnier octogonal",
+  "nom": "Octagon Pigeonnier",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6357,7 +6427,7 @@
  },
  {
   "id": "z12_ponton_passeur",
-  "nom": "Le ponton du passeur",
+  "nom": "Skiff Ferry Stage",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6371,12 +6441,12 @@
  },
  {
   "id": "z12_poste_garde_levee",
-  "nom": "La guérite de la levée",
+  "nom": "High Water Watch Box",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
-   -315,
-   -3625
+   -418,
+   -3788
   ],
   "rayon": 12,
   "contenu": "Une guérite de planches, une échelle graduée plantée dans l'eau, une lanterne et un registre. En saison de crue, on veille la digue nuit et jour.",
@@ -6385,7 +6455,7 @@
  },
  {
   "id": "z12_pre_mules",
-  "nom": "Le pré des mules",
+  "nom": "Mule Lot",
   "niveau": "decouverte",
   "zone": 12,
   "xy": [
@@ -6399,7 +6469,7 @@
  },
  {
   "id": "voute",
-  "nom": "La voûte du tramway",
+  "nom": "Streetcar Arbor",
   "niveau": "haut_lieu",
   "zone": 13,
   "xy": [
@@ -6413,7 +6483,7 @@
  },
  {
   "id": "z13_cimetiere_roseline",
-  "nom": "Cimetière Sainte-Roseline",
+  "nom": "St. Roseline Cemetery",
   "niveau": "lieu",
   "zone": 13,
   "xy": [
@@ -6427,7 +6497,7 @@
  },
  {
   "id": "z13_arret_tram_butoir",
-  "nom": "Le terminus du tramway",
+  "nom": "End of the Line",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6455,7 +6525,7 @@
  },
  {
   "id": "z13_hotel_belle_cypriere",
-  "nom": "Hôtel Belle Cyprière",
+  "nom": "Belle Cyprière Hotel",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6469,7 +6539,7 @@
  },
  {
   "id": "z13_jardin_camelias",
-  "nom": "Le jardin des Camélias",
+  "nom": "Camellia Gardens",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6483,7 +6553,7 @@
  },
  {
   "id": "z13_maison_dentelle",
-  "nom": "La maison à la dentelle rose",
+  "nom": "Pink Lace House",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6497,7 +6567,7 @@
  },
  {
   "id": "z13_maison_paon",
-  "nom": "La maison au paon",
+  "nom": "Peacock House",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6511,7 +6581,7 @@
  },
  {
   "id": "z13_marchande_azalees",
-  "nom": "La charrette de la fleuriste",
+  "nom": "Flower Cart",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6525,7 +6595,7 @@
  },
  {
   "id": "z13_porte_service",
-  "nom": "La porte de service",
+  "nom": "Service Gate",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6539,7 +6609,7 @@
  },
  {
   "id": "z13_remise_electrique",
-  "nom": "La voiture électrique sous la remise",
+  "nom": "Electric Coupe Carriage House",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6553,7 +6623,7 @@
  },
  {
   "id": "z13_villa_belvedere",
-  "nom": "La villa au belvédère",
+  "nom": "Belvedere Villa",
   "niveau": "decouverte",
   "zone": 13,
   "xy": [
@@ -6567,7 +6637,7 @@
  },
  {
   "id": "cathedrale",
-  "nom": "Cathédrale Saint-Louis",
+  "nom": "St. Louis Cathedral",
   "niveau": "haut_lieu",
   "zone": 14,
   "xy": [
@@ -6575,13 +6645,13 @@
    -4191
   ],
   "rayon": 60,
-  "contenu": "La cathédrale Saint-Louis, ses trois flèches entre le Cabildo et le Presbytère, parvis pavé face à la place ; nef et vitraux visitables. C'est le repère de toute la ville, visible du fleuve (déjà construite).",
+  "contenu": "St. Louis Cathedral, ses trois flèches entre le Cabildo et le Presbytère, parvis pavé face à la place ; nef et vitraux visitables. C'est le repère de toute la ville, visible du fleuve (déjà construite).",
   "vie": "Cloches aux quarts de 6 h à 22 h, marchandes et peintres sur le parvis, messes le matin ; à la nuit tombante, réverbères, pigeons qui se rangent, un cornet au loin.",
   "etat": "précisé"
  },
  {
   "id": "z14_halle_maraichers",
-  "nom": "La halle aux maraîchers du quai",
+  "nom": "Truck Farmers' Shed",
   "niveau": "lieu",
   "zone": 14,
   "xy": [
@@ -6609,7 +6679,7 @@
  },
  {
   "id": "z14_place_jackson",
-  "nom": "Place Jackson",
+  "nom": "Jackson Square",
   "niveau": "lieu",
   "zone": 14,
   "xy": [
@@ -6623,7 +6693,7 @@
  },
  {
   "id": "z14_arret_desire",
-  "nom": "L'arrêt du tramway Desire",
+  "nom": "Desire Car Stop",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6637,7 +6707,7 @@
  },
  {
   "id": "z14_atelier_masques",
-  "nom": "L'atelier de carnaval",
+  "nom": "Carnival Den",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6651,7 +6721,7 @@
  },
  {
   "id": "z14_boutique_delery",
-  "nom": "Boutique Delery",
+  "nom": "Delery's Antiques",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6665,7 +6735,7 @@
  },
  {
   "id": "z14_camionnette_fleuve",
-  "nom": "La camionnette du fleuve",
+  "nom": "River Road Truck",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6679,7 +6749,7 @@
  },
  {
   "id": "z14_caveau_jazz",
-  "nom": "La salle de répétition au fond de la cour",
+  "nom": "Back Court Band Room",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6693,7 +6763,7 @@
  },
  {
   "id": "z14_cinema_muet",
-  "nom": "Le cinématographe de la rue",
+  "nom": "Nickel Picture House",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6707,7 +6777,7 @@
  },
  {
   "id": "z14_cour_fontaine",
-  "nom": "Le patio à la fontaine sèche",
+  "nom": "Dry Fountain Patio",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6721,7 +6791,7 @@
  },
  {
   "id": "z14_etal_cireur",
-  "nom": "La chaise du cireur et le crieur",
+  "nom": "Shine Chair and Newsboy",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6735,7 +6805,7 @@
  },
  {
   "id": "z14_fanfare_coin",
-  "nom": "La fanfare de rue",
+  "nom": "Corner Brass Band",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6749,7 +6819,7 @@
  },
  {
   "id": "z14_ferronnier",
-  "nom": "La forge du ferronnier d'art",
+  "nom": "Ironworker's Forge",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6763,7 +6833,7 @@
  },
  {
   "id": "z14_glacier_charrette",
-  "nom": "La charrette du marchand de glace",
+  "nom": "Ice Wagon",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6777,7 +6847,7 @@
  },
  {
   "id": "z14_imprimeur",
-  "nom": "L'imprimerie à main",
+  "nom": "Job Printer's Shop",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6791,7 +6861,7 @@
  },
  {
   "id": "z14_levee_coton",
-  "nom": "La levée aux balles de coton",
+  "nom": "Cotton Wharf",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6805,7 +6875,7 @@
  },
  {
   "id": "z14_librairie_pirates",
-  "nom": "Librairie de l'allée des Pirates",
+  "nom": "Pirate's Alley Books",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6819,7 +6889,7 @@
  },
  {
   "id": "z14_maison_cordonnier",
-  "nom": "L'échoppe du cordonnier",
+  "nom": "Cobbler's Stall",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6833,7 +6903,7 @@
  },
  {
   "id": "z14_pralines",
-  "nom": "Le coin de la marchande de pralines",
+  "nom": "Praline Woman's Corner",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6847,7 +6917,7 @@
  },
  {
   "id": "z14_rampart_oratoire",
-  "nom": "La chandelle au coin du Rempart",
+  "nom": "Rampart Candle Corner",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6861,7 +6931,7 @@
  },
  {
   "id": "z14_remouleur",
-  "nom": "La meule du rémouleur",
+  "nom": "Scissors Grinder",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6875,7 +6945,7 @@
  },
  {
   "id": "z14_soft_drinks_bourbon",
-  "nom": "Le débit de sodas à porte dérobée",
+  "nom": "Back Door Soda Parlor",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6889,7 +6959,7 @@
  },
  {
   "id": "z14_ursulines_mur",
-  "nom": "Le mur du vieux couvent",
+  "nom": "Convent Wall",
   "niveau": "decouverte",
   "zone": 14,
   "xy": [
@@ -6903,7 +6973,7 @@
  },
  {
   "id": "phare",
-  "nom": "Le grand phare",
+  "nom": "The Great Light",
   "niveau": "haut_lieu",
   "zone": 15,
   "xy": [
@@ -6917,7 +6987,7 @@
  },
  {
   "id": "z15_bains_de_mer",
-  "nom": "Les Bains de la Coquille d'or",
+  "nom": "Golden Shell Bathhouse",
   "niveau": "lieu",
   "zone": 15,
   "xy": [
@@ -6931,21 +7001,21 @@
  },
  {
   "id": "z15_camp_ecaillers",
-  "nom": "Le camp des Écaillers",
+  "nom": "Whiteshell Camp",
   "niveau": "lieu",
   "zone": 15,
   "xy": [
    4340,
    -4750
   ],
-  "rayon": 60,
-  "contenu": "Cabanes sur pilotis, longue table d'écaillage sous un toit, montagne de coquilles blanches, lougres à voile, chemin pavé de coquilles. Les bancs d'huîtres sont devant la porte.",
-  "vie": "De 5 h à 14 h, cliquetis des couteaux à huîtres et chants ; mouettes sur le tas ; soir, fumée de friture et dominos.",
+  "rayon": 180,
+  "contenu": "Cabanes sur pilotis, longue table d'écaillage sous un toit, montagne de coquilles blanches, lougres à voile, chemin pavé de coquilles. Les bancs d'huîtres sont devant la porte. Repère : le tertre de coquilles et les mâts des lougres. Activité : huîtres : parcs, écaillage, chargement. Style : cabanes sur pieux de deux mètres en ligne sur la grève, table d'écaillage sous un toit, montagnes de coquilles blanches.",
+  "vie": "De 5 h à 14 h, cliquetis des couteaux à huîtres et chants ; mouettes sur le tas ; soir, fumée de friture et dominos. Cuisine : huîtres grillées, poisson en sauce, vin fait à la maison ; musique : chœurs d'hommes à plusieurs voix ; fête : le méchoui de Pâques ; marché : le bateau collecteur, à chaque marée.",
   "etat": "précisé"
  },
  {
   "id": "z15_lazaret",
-  "nom": "Le lazaret des Deux-Rives",
+  "nom": "Two Shores Quarantine",
   "niveau": "lieu",
   "zone": 15,
   "xy": [
@@ -6959,7 +7029,7 @@
  },
  {
   "id": "z15_station_sauvetage",
-  "nom": "La station des Canotiers",
+  "nom": "Surfmen's Station",
   "niveau": "lieu",
   "zone": 15,
   "xy": [
@@ -6972,8 +7042,22 @@
   "etat": "précisé"
  },
  {
+  "id": "h_pointe_decima",
+  "nom": "Decima Point",
+  "niveau": "lieu",
+  "zone": 15,
+  "xy": [
+   6182,
+   -926
+  ],
+  "rayon": 150,
+  "contenu": "Hameau de 11 maisons : village de pêcheurs et trappeurs isleños. Repère : le mât de guet à échelle et ses fanions. Activité : crevettes et poisson l'été, rat musqué l'hiver. Style : maisons basses de planches le long de la grève, filets sur perches, pirogues et peaux sur cadres. Bâtiments : salle commune, chapelle, magasin et puits. Très pauvres hors saison, ils doivent leur barque au marchand.",
+  "vie": "Chant seul, ressac, espagnol sur les galeries ; odeurs : peaux, sel, bouillon. Cuisine : caldo de légumes et de poisson, canard au riz ; musique : décimas chantées a cappella par les anciens ; fête : la veillée aux décimas avant la saison de piégeage ; marché : l'acheteur de peaux en bateau.",
+  "etat": "précisé"
+ },
+ {
   "id": "z15_amer_noir",
-  "nom": "La balise à damier",
+  "nom": "Checkered Daymark",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -6987,7 +7071,7 @@
  },
  {
   "id": "z15_atelier_bouteilles",
-  "nom": "Le banc des bouteilles à la mer",
+  "nom": "Bottle Letter Bench",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7001,7 +7085,7 @@
  },
  {
   "id": "z15_auto_ensablee",
-  "nom": "La voiture dans le sable",
+  "nom": "Beach-Bogged Tourer",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7015,7 +7099,7 @@
  },
  {
   "id": "z15_balancoire_batture",
-  "nom": "La balançoire face à la ville",
+  "nom": "City View Swing",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7029,7 +7113,7 @@
  },
  {
   "id": "z15_batture_fleuve",
-  "nom": "La grève de la courbe",
+  "nom": "Bend Sandbar",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7043,7 +7127,7 @@
  },
  {
   "id": "z15_bois_dresse",
-  "nom": "La cabane de bois flotté",
+  "nom": "Driftwood Tipi",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7057,12 +7141,12 @@
  },
  {
   "id": "z15_bouee_echouee",
-  "nom": "La grosse cloche rouge",
+  "nom": "Big Red Bell",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
-   6228,
-   -846
+   6351,
+   -828
   ],
   "rayon": 12,
   "contenu": "Bouée de chenal de 3 m couchée, cloche de bronze verdie, chaîne serpentant vers l'eau, numéro peint. Rompue par la tempête.",
@@ -7071,7 +7155,7 @@
  },
  {
   "id": "z15_briques_batture",
-  "nom": "La grève des briques rouges",
+  "nom": "Red Brick Shore",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7085,7 +7169,7 @@
  },
  {
   "id": "z15_cable_telegraphe",
-  "nom": "La cabane du câble",
+  "nom": "Cable Hut",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7099,7 +7183,7 @@
  },
  {
   "id": "z15_cale_barques",
-  "nom": "La cale aux barques vertes",
+  "nom": "Green Skiff Ramp",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7113,7 +7197,7 @@
  },
  {
   "id": "z15_cargaison",
-  "nom": "La plage aux caisses",
+  "nom": "Banana Wrack Beach",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7127,7 +7211,7 @@
  },
  {
   "id": "z15_carrelet",
-  "nom": "Le carrelet sur échasses",
+  "nom": "Dip Net on Stilts",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7141,7 +7225,7 @@
  },
  {
   "id": "z15_chaudiere_epave",
-  "nom": "La chaudière du vapeur",
+  "nom": "Steamer Boiler",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7155,7 +7239,7 @@
  },
  {
   "id": "z15_chaudieres_sel",
-  "nom": "Les marmites à sel",
+  "nom": "Salt Kettles",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7169,12 +7253,12 @@
  },
  {
   "id": "z15_chene_sculpte",
-  "nom": "Les chênes peignés par le vent",
+  "nom": "Wind-Combed Oaks",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
-   6100,
-   -948
+   5990,
+   -960
   ],
   "rayon": 30,
   "contenu": "Bosquet de chênes verts rasés en biseau par les embruns, voûte basse où l'on marche courbé, sol de feuilles sèches et fraîcheur soudaine. Seul abri avant la dune.",
@@ -7183,7 +7267,7 @@
  },
  {
   "id": "z15_chevalet_peintre",
-  "nom": "L'ombrelle du peintre",
+  "nom": "Painter's Parasol",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7197,7 +7281,7 @@
  },
  {
   "id": "z15_chevaux_greve",
-  "nom": "La grève des chevaux du sel",
+  "nom": "Salt Horse Flats",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7211,7 +7295,7 @@
  },
  {
   "id": "z15_cimetiere_marins",
-  "nom": "Les stèles de sable",
+  "nom": "Sandblown Markers",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7225,7 +7309,7 @@
  },
  {
   "id": "z15_corps_mort",
-  "nom": "L'ancre de la côte ouest",
+  "nom": "West Shore Anchor",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7239,7 +7323,7 @@
  },
  {
   "id": "z15_coup_de_filet",
-  "nom": "La senne à deux charrettes",
+  "nom": "Two-Cart Seine",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7253,7 +7337,7 @@
  },
  {
   "id": "z15_dune_briques",
-  "nom": "Le dallage sous la dune",
+  "nom": "Buried Brick Floor",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7267,7 +7351,7 @@
  },
  {
   "id": "z15_dune_haute",
-  "nom": "La grande dune aux oyats",
+  "nom": "High Sea Oat Dune",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7281,7 +7365,7 @@
  },
  {
   "id": "z15_eclosion",
-  "nom": "Le nid à la lanterne masquée",
+  "nom": "Shaded Lantern Nest",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7295,7 +7379,7 @@
  },
  {
   "id": "z15_feu_de_greve",
-  "nom": "Le four des pêcheurs de crabes",
+  "nom": "Crabbers' Boil",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7309,7 +7393,7 @@
  },
  {
   "id": "z15_filets_ile",
-  "nom": "La pointe des nasses",
+  "nom": "Trap Point",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7323,7 +7407,7 @@
  },
  {
   "id": "z15_gril_carenage",
-  "nom": "Le gril de carénage",
+  "nom": "Careening Grid",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7337,7 +7421,7 @@
  },
  {
   "id": "z15_jardin_gardien",
-  "nom": "Le potager dans les coquilles",
+  "nom": "Shell Bed Garden",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7351,7 +7435,7 @@
  },
  {
   "id": "z15_ligne_de_surf",
-  "nom": "Les cannes plantées",
+  "nom": "Surf Rods",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7365,7 +7449,7 @@
  },
  {
   "id": "z15_lueurs_mer",
-  "nom": "L'anse aux étincelles",
+  "nom": "Sparkle Cove",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7379,7 +7463,7 @@
  },
  {
   "id": "z15_maison_conques",
-  "nom": "La rangée de conques",
+  "nom": "Conch Shack",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7393,7 +7477,7 @@
  },
  {
   "id": "z15_mares_cap",
-  "nom": "Les cuvettes du cap",
+  "nom": "Cape Tide Pools",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7407,7 +7491,7 @@
  },
  {
   "id": "z15_membrures",
-  "nom": "Les côtes de la goélette",
+  "nom": "Schooner Ribs",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7421,7 +7505,7 @@
  },
  {
   "id": "z15_observatoire_fregates",
-  "nom": "Le bosquet aux frégates",
+  "nom": "Frigate Bird Thicket",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7435,7 +7519,7 @@
  },
  {
   "id": "z15_parasols_pins",
-  "nom": "Les hamacs sous les pins parasols",
+  "nom": "Hammock Pines",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7449,7 +7533,7 @@
  },
  {
   "id": "z15_phare_ancien",
-  "nom": "Le moignon de la vieille tour",
+  "nom": "Old Light Stump",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7463,7 +7547,7 @@
  },
  {
   "id": "z15_pointe_becs_ciseaux",
-  "nom": "La langue aux becs-en-ciseaux",
+  "nom": "Skimmer Spit",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7477,7 +7561,7 @@
  },
  {
   "id": "z15_puits_boucanier",
-  "nom": "Le puits dans les palmettos",
+  "nom": "Buccaneer's Well",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7491,7 +7575,7 @@
  },
  {
   "id": "z15_roue_batture",
-  "nom": "Le tronc géant de la batture",
+  "nom": "Giant Drift Tree",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7505,7 +7589,7 @@
  },
  {
   "id": "z15_sable_chantant",
-  "nom": "Le banc qui crisse",
+  "nom": "Squeaking Sand",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7519,7 +7603,7 @@
  },
  {
   "id": "z15_signal_tempete",
-  "nom": "Le mât aux pavillons rouges",
+  "nom": "Storm Flag Mast",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7533,12 +7617,12 @@
  },
  {
   "id": "z15_tente_tortues",
-  "nom": "La tente du savant",
+  "nom": "Professor's Turtle Tent",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
-   6234,
-   -1031
+   6264,
+   -1103
   ],
   "rayon": 15,
   "contenu": "Tente de toile, table pliante avec balance et pied à coulisse, carnets, plaques numérotées, tamis. Un naturaliste d'université compte nids et coquillages pendant l'été.",
@@ -7547,7 +7631,7 @@
  },
  {
   "id": "z15_tortue_trace",
-  "nom": "Les deux sillons de la tortue",
+  "nom": "Turtle Crawl Tracks",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7561,7 +7645,7 @@
  },
  {
   "id": "z15_troupeau_ile",
-  "nom": "Les vaches sur la plage",
+  "nom": "Beach Cattle Trough",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7575,7 +7659,7 @@
  },
  {
   "id": "z15_veilleur_crue",
-  "nom": "La cabane du veilleur de levée",
+  "nom": "Levee Watchman's Shack",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7589,7 +7673,7 @@
  },
  {
   "id": "z15_vessies_bleues",
-  "nom": "La laisse bleue",
+  "nom": "Blue Bladder Wrack",
   "niveau": "decouverte",
   "zone": 15,
   "xy": [
@@ -7603,7 +7687,7 @@
  },
  {
   "id": "gare_triage",
-  "nom": "Le port et sa gare de triage",
+  "nom": "Port and Switchyard",
   "niveau": "haut_lieu",
   "zone": 16,
   "xy": [
@@ -7617,7 +7701,7 @@
  },
  {
   "id": "z16_chantier_naval",
-  "nom": "Le chantier des coques",
+  "nom": "Hull Yard",
   "niveau": "lieu",
   "zone": 16,
   "xy": [
@@ -7631,7 +7715,7 @@
  },
  {
   "id": "z16_raffinerie",
-  "nom": "La raffinerie de sucre",
+  "nom": "Sugar Refinery",
   "niveau": "lieu",
   "zone": 16,
   "xy": [
@@ -7645,7 +7729,7 @@
  },
  {
   "id": "z16_aiguilleur",
-  "nom": "La cabane de l'aiguilleur",
+  "nom": "Switch Tower",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7659,7 +7743,7 @@
  },
  {
   "id": "z16_camp_vagabonds",
-  "nom": "Le feu derrière les traverses",
+  "nom": "Hobo Fire",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7673,7 +7757,7 @@
  },
  {
   "id": "z16_cantine_docks",
-  "nom": "La marmite des dockers",
+  "nom": "Stevedores' Pot",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7687,7 +7771,7 @@
  },
  {
   "id": "z16_cour_tonnelier",
-  "nom": "La cour du tonnelier",
+  "nom": "Cooperage Yard",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7701,7 +7785,7 @@
  },
  {
   "id": "z16_drague",
-  "nom": "La drague à vapeur",
+  "nom": "Steam Dredge",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7715,7 +7799,7 @@
  },
  {
   "id": "z16_elevateur_grain",
-  "nom": "La tour à grain",
+  "nom": "Grain Elevator",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7729,7 +7813,7 @@
  },
  {
   "id": "z16_embauche_quai",
-  "nom": "L'embauche au petit jour",
+  "nom": "Daybreak Shape-Up",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7743,7 +7827,7 @@
  },
  {
   "id": "z16_glaciere_brasserie",
-  "nom": "La fabrique de glace et de sodas",
+  "nom": "Ice and Soda Works",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7757,7 +7841,7 @@
  },
  {
   "id": "z16_quai_bananes",
-  "nom": "Le quai aux bananes",
+  "nom": "Banana Wharf",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7771,7 +7855,7 @@
  },
  {
   "id": "z16_remorqueur",
-  "nom": "Le remorqueur à l'amarre",
+  "nom": "Tugboat Berth",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7785,7 +7869,7 @@
  },
  {
   "id": "z16_rotonde_grue_eau",
-  "nom": "La grue à eau des locomotives",
+  "nom": "Water Column",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7799,7 +7883,7 @@
  },
  {
   "id": "z16_sacs_cafe",
-  "nom": "Le magasin aux sacs de café",
+  "nom": "Coffee Shed",
   "niveau": "decouverte",
   "zone": 16,
   "xy": [
@@ -7813,7 +7897,7 @@
  },
  {
   "id": "faubourg",
-  "nom": "Les vérandas sous les pacaniers",
+  "nom": "Pecan Shade Porches",
   "niveau": "haut_lieu",
   "zone": 17,
   "xy": [
@@ -7827,7 +7911,7 @@
  },
  {
   "id": "z17_depot_tramways",
-  "nom": "La remise des tramways",
+  "nom": "Streetcar Barn",
   "niveau": "lieu",
   "zone": 17,
   "xy": [
@@ -7841,7 +7925,7 @@
  },
  {
   "id": "z17_ecole_faubourg",
-  "nom": "L'école et son terrain de jeu",
+  "nom": "Neighborhood School",
   "niveau": "lieu",
   "zone": 17,
   "xy": [
@@ -7855,7 +7939,7 @@
  },
  {
   "id": "z17_eglise_faubourg",
-  "nom": "L'église de planches et son clocher bas",
+  "nom": "Low Steeple Church",
   "niveau": "lieu",
   "zone": 17,
   "xy": [
@@ -7869,7 +7953,7 @@
  },
  {
   "id": "z17_assurance_quartier",
-  "nom": "Le guichet de l'assurance du quartier",
+  "nom": "Burial Insurance Window",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7883,7 +7967,7 @@
  },
  {
   "id": "z17_atelier_monuments",
-  "nom": "La cour du tailleur de pierres tombales",
+  "nom": "Tombstone Cutter's Yard",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7897,7 +7981,7 @@
  },
  {
   "id": "z17_barbier",
-  "nom": "Le barbier à la fenêtre ouverte",
+  "nom": "Open Window Barber",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7911,7 +7995,7 @@
  },
  {
   "id": "z17_boulangerie",
-  "nom": "Le fournil avant le jour",
+  "nom": "Before-Day Bakery",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7925,7 +8009,7 @@
  },
  {
   "id": "z17_costume_perles",
-  "nom": "La véranda aux perles",
+  "nom": "Beadwork Porch",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7939,7 +8023,7 @@
  },
  {
   "id": "z17_eglise_spirituelle",
-  "nom": "La boutique aux cierges",
+  "nom": "Candle Shop",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7953,7 +8037,7 @@
  },
  {
   "id": "z17_epicerie_coin",
-  "nom": "L'épicerie au coin coupé",
+  "nom": "Corner Grocery",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7967,7 +8051,7 @@
  },
  {
   "id": "z17_fosse_planches",
-  "nom": "La planche sur le fossé",
+  "nom": "Ditch Plank",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7981,7 +8065,7 @@
  },
  {
   "id": "z17_four_charbon",
-  "nom": "Le dépôt du charbonnier",
+  "nom": "Charcoal Peddler's Shed",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -7995,7 +8079,7 @@
  },
  {
   "id": "z17_glace_cheval",
-  "nom": "L'écurie des mules de louage",
+  "nom": "Livery Mule Barn",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8009,7 +8093,7 @@
  },
  {
   "id": "z17_gombo_marmite",
-  "nom": "La marmite du samedi",
+  "nom": "Saturday Gumbo Pot",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8023,7 +8107,7 @@
  },
  {
   "id": "z17_guerisseur_herbes",
-  "nom": "Le potager de simples",
+  "nom": "Herb Patch",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8037,7 +8121,7 @@
  },
  {
   "id": "z17_jeu_billes",
-  "nom": "Le carré de billes sous le pacanier",
+  "nom": "Marble Ring",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8051,7 +8135,7 @@
  },
  {
   "id": "z17_kiosque_orchestre",
-  "nom": "Le terre-plein des répétitions",
+  "nom": "Neutral Ground Rehearsal",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8065,7 +8149,7 @@
  },
  {
   "id": "z17_laitier",
-  "nom": "L'étable du laitier",
+  "nom": "Dairyman's Stable",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8079,7 +8163,7 @@
  },
  {
   "id": "z17_lavoir_cour",
-  "nom": "La cour aux draps",
+  "nom": "Sheet Yard",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8093,7 +8177,7 @@
  },
  {
   "id": "z17_linge_voie",
-  "nom": "Le passage à niveau du faubourg",
+  "nom": "Faubourg Grade Crossing",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8107,7 +8191,7 @@
  },
  {
   "id": "z17_maitre_platrier",
-  "nom": "La cour du maître plâtrier",
+  "nom": "Master Plasterer's Yard",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8121,7 +8205,7 @@
  },
  {
   "id": "z17_maraicher",
-  "nom": "Le jardin du maraîcher",
+  "nom": "Market Gardener's Rows",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8135,7 +8219,7 @@
  },
  {
   "id": "z17_perron_bavardage",
-  "nom": "Les perrons du soir",
+  "nom": "Evening Stoops",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8149,7 +8233,7 @@
  },
  {
   "id": "z17_pompe_coin",
-  "nom": "La pompe du coin",
+  "nom": "Corner Pump",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8163,7 +8247,7 @@
  },
  {
   "id": "z17_poulailler_chevres",
-  "nom": "Le terrain aux chèvres",
+  "nom": "Goat Lot",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8177,7 +8261,7 @@
  },
  {
   "id": "z17_radio_antenne",
-  "nom": "La maison à l'antenne",
+  "nom": "Wireless House",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8191,7 +8275,7 @@
  },
  {
   "id": "z17_societe_secours",
-  "nom": "La salle de la société de secours",
+  "nom": "Benevolent Society Hall",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8205,7 +8289,7 @@
  },
  {
   "id": "z17_veillee_funebre",
-  "nom": "La porte au crêpe",
+  "nom": "Crape on the Door",
   "niveau": "decouverte",
   "zone": 17,
   "xy": [
@@ -8216,5 +8300,495 @@
   "contenu": "Un ruban noir et des fleurs à la porte d'une maison, chaises louées sur le trottoir, café et voisins. Le faubourg veille ses morts chez eux.",
   "vie": "Toute la nuit, voix basses et cantiques ; au matin, le corbillard à chevaux et la fanfare lente.",
   "etat": "précisé"
+ },
+ {
+  "id": "ile_salle_bal",
+  "nom": "The Drowned Ballroom",
+  "niveau": "haut_lieu",
+  "zone": 18,
+  "xy": [
+   190,
+   -8695
+  ],
+  "rayon": 120,
+  "contenu": "Ce qui reste d'un grand hôtel balnéaire emporté par un ouragan une nuit de bal : deux cheminées debout, un plancher de danse à ciel ouvert à demi ensablé, des colonnes couchées dans l'eau.",
+  "vie": "Sternes sur les cheminées, crabes entre les lames ; au couchant le plancher mouillé renvoie le ciel.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "h_pilotis_houle",
+  "nom": "Gull Stilts",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   -914,
+   -8417
+  ],
+  "rayon": 190,
+  "contenu": "Village de pêcheurs de crevettes sur hauts pilotis, passerelles de planches, bois de l'hôtel remployé ; magasin du marchand, chapelle, séchoirs, débarcadère.",
+  "vie": "Filets qu'on ravaude, crevettes qu'on retourne au râteau, comptes au magasin.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_passe_ouragan",
+  "nom": "Hurricane Cut",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -1900,
+   -8650
+  ],
+  "rayon": 20,
+  "contenu": "La brèche que l'ouragan a ouverte en travers de l'île ; on la passe à gué à marée basse ou en barque.",
+  "vie": "Mulets qui sautent dans le courant.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_manege",
+  "nom": "Sunken Carousel",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -430,
+   -8760
+  ],
+  "rayon": 20,
+  "contenu": "Les chevaux de bois d'un manège dépassent du sable.",
+  "vie": "Bernard-l'ermite dans les naseaux.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_piano",
+  "nom": "Piano in the Dunes",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   480,
+   -8780
+  ],
+  "rayon": 20,
+  "contenu": "Le cadre de fonte d'un piano de concert, planté dans la dune, cordes rouillées.",
+  "vie": "Le vent le fait sonner.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_tortues",
+  "nom": "Loggerhead Beach",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   1050,
+   -8900
+  ],
+  "rayon": 20,
+  "contenu": "Traces de tortues montées pondre de nuit sur le sable face au large.",
+  "vie": "Ratons laveurs qui fouillent les nids à l'aube.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_lanterne_veuve",
+  "nom": "Widow's Lantern",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -2850,
+   -8720
+  ],
+  "rayon": 20,
+  "contenu": "Un fanal de navire sur un poteau à la pointe ouest, qu'une femme du village rallume chaque soir.",
+  "vie": "Lueur visible de la mer.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "h_saline",
+  "nom": "Brine Hill Quarters",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   5050,
+   -7550
+  ],
+  "rayon": 230,
+  "contenu": "Cité de la compagnie du sel : deux rangs de maisons grises, magasin à jetons, école, chapelle, chevalement et broyeur.",
+  "vie": "Sifflet des relèves, mules aux wagonnets, mineurs blancs de sel.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_galerie_sel",
+  "nom": "The Old Salt Gallery",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   5690,
+   -7660
+  ],
+  "rayon": 60,
+  "contenu": "La première entrée de mine, abandonnée après une venue d'eau : voûte de sel gris veiné, rails tordus, lac souterrain immobile.",
+  "vie": "Air frais, gouttes, chauves-souris à la tombée du jour.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_pierre_a_lecher",
+  "nom": "Deer Lick Spring",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   5300,
+   -8320
+  ],
+  "rayon": 20,
+  "contenu": "Source salée au pied de la colline, l'argile est creusée par les langues.",
+  "vie": "Cerfs de Virginie au petit matin.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_chene_crete",
+  "nom": "Crest Oak",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   5460,
+   -7930
+  ],
+  "rayon": 20,
+  "contenu": "Un grand chêne au sommet de la colline : toute l'île, les marais et la côte au loin.",
+  "vie": "Vautours qui tournent.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_tonneaux",
+  "nom": "Pepper Mash Shed",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   5880,
+   -8160
+  ],
+  "rayon": 20,
+  "contenu": "Hangar de tonneaux de piment au sel qui fermente sous des couvercles de cyprès.",
+  "vie": "L'odeur pique les yeux.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_chaudrons",
+  "nom": "Old Brine Kettles",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   4820,
+   -8200
+  ],
+  "rayon": 20,
+  "contenu": "Grandes chaudières de fonte rouillées où l'on faisait le sel à la vapeur pendant la guerre de Sécession.",
+  "vie": "Grenouilles dans l'eau de pluie.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_heronniere",
+  "nom": "Egret Rookery",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   -10200,
+   -2300
+  ],
+  "rayon": 60,
+  "contenu": "La grande colonie d'aigrettes et de spatules dans les saules, au milieu des chenaux ; on n'approche qu'en barque.",
+  "vie": "Des milliers d'oiseaux, vacarme au lever du jour, alligators sous les nids.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_gardien",
+  "nom": "Warden's Blind",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -9480,
+   -2260
+  ],
+  "rayon": 20,
+  "contenu": "Cabane du gardien du sanctuaire et sa tour de planches ; registre des nids, longue-vue.",
+  "vie": "Le gardien veille contre les chasseurs de plumes.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_plumassiers",
+  "nom": "Plume Hunters' Camp",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -10450,
+   -2800
+  ],
+  "rayon": 20,
+  "contenu": "Camp abandonné des chasseurs d'aigrettes d'avant l'interdiction : douilles, cadres, un coffre de plumes moisies.",
+  "vie": "Un urubu perché.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_spatules",
+  "nom": "Spoonbill Pool",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -9700,
+   -2800
+  ],
+  "rayon": 20,
+  "contenu": "Mare peu profonde toute rose à la saison.",
+  "vie": "Spatules rosées qui fauchent l'eau.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_phare",
+  "nom": "Lantern Island Light",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   10450,
+   -420
+  ],
+  "rayon": 80,
+  "contenu": "Le phare au bord de la falaise, la maison du gardien et le magasin à huile ; du balcon, les bancs de sable et les feux de la côte.",
+  "vie": "Le faisceau tourne toute la nuit, le gardien monte l'huile.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_escalier_huile",
+  "nom": "Keeper's Stair",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   10100,
+   -600
+  ],
+  "rayon": 20,
+  "contenu": "Escalier taillé dans le rocher depuis la cale, rampe de corde.",
+  "vie": "Embruns, oyats.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_corniche_cormorans",
+  "nom": "Cormorant Ledge",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   10550,
+   -800
+  ],
+  "rayon": 20,
+  "contenu": "Corniche blanche de fiente sous la falaise sud.",
+  "vie": "Cormorans les ailes ouvertes.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_cloche_epave",
+  "nom": "Wreck Bell",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   10000,
+   -300
+  ],
+  "rayon": 20,
+  "contenu": "La cloche d'un brick naufragé, pendue à un chevalet pour les jours de brume.",
+  "vie": "Elle tinte seule par gros vent.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_tertres",
+  "nom": "The Old Shell Mounds",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   -6560,
+   -8510
+  ],
+  "rayon": 110,
+  "contenu": "Croissants de coquilles hauts de plusieurs mètres élevés il y a des siècles par les peuples autochtones ; des chênes énormes y ont pris racine. On les regarde, on ne les creuse pas.",
+  "vie": "Silence, mousse espagnole, pygargues.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_bancs_huitres",
+  "nom": "Oyster Stakes",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -7550,
+   -8700
+  ],
+  "rayon": 20,
+  "contenu": "Piquets qui marquent les parcs à huîtres dans les hauts-fonds.",
+  "vie": "Huîtriers et sternes à marée basse.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_bouge_betes",
+  "nom": "Cattle Wallow",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -7000,
+   -8220
+  ],
+  "rayon": 20,
+  "contenu": "Mare piétinée où viennent boire les bêtes redevenues libres.",
+  "vie": "Vaches aux longues cornes, porcs.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_tessons",
+  "nom": "Potsherd Bank",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -7295,
+   -8596
+  ],
+  "rayon": 20,
+  "contenu": "Une berge entaillée montre des tessons décorés pris dans les coquilles.",
+  "vie": "Lézards au soleil.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_chasseurs_phoques",
+  "nom": "Sealers' Shack",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   -9830,
+   4610
+  ],
+  "rayon": 60,
+  "contenu": "Cabane de chasseurs de phoques abandonnée sur le plus gros rocher : poêle, harpons, barils d'huile.",
+  "vie": "Phoques qui grondent en contrebas, houle.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_macareux",
+  "nom": "Puffin Ledge",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -10250,
+   4950
+  ],
+  "rayon": 20,
+  "contenu": "Vire herbeuse criblée de terriers.",
+  "vie": "Macareux au bec chargé.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_os_baleine",
+  "nom": "Whale Rib Arch",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -9500,
+   5050
+  ],
+  "rayon": 20,
+  "contenu": "Deux côtes de baleine dressées en arche.",
+  "vie": "Cormorans.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_marmite",
+  "nom": "Rusted Try-Pot",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   -9700,
+   4450
+  ],
+  "rayon": 20,
+  "contenu": "La marmite à fondre la graisse, à demi pleine d'eau de pluie.",
+  "vie": "Une otarie dort contre elle.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_batterie",
+  "nom": "Powder Key Battery",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   9830,
+   -4600
+  ],
+  "rayon": 60,
+  "contenu": "Batterie côtière de briques abandonnée : rempart, casemates voûtées, poudrière, canons sans affût.",
+  "vie": "Hérons sur le rempart, écho dans les voûtes.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_canon_cactus",
+  "nom": "Cactus Cannon",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   9600,
+   -4700
+  ],
+  "rayon": 20,
+  "contenu": "Un canon couché disparaît sous les figuiers de Barbarie.",
+  "vie": "Anoles sur la fonte chaude.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_citerne_fort",
+  "nom": "Garrison Cistern",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   10000,
+   -4520
+  ],
+  "rayon": 20,
+  "contenu": "Citerne de briques encore pleine, escalier descendant dans l'ombre.",
+  "vie": "Grenouilles.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_vapeur",
+  "nom": "The Stranded Sidewheeler",
+  "niveau": "lieu",
+  "zone": 18,
+  "xy": [
+   3300,
+   -8950
+  ],
+  "rayon": 60,
+  "contenu": "Carcasse d'un vapeur à aubes jeté sur le banc par un coup de vent : roue, chaudière, pont crevé.",
+  "vie": "Pélicans sur la roue, poissons dans la cale.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_trone_bois",
+  "nom": "Driftwood Throne",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   2750,
+   -8900
+  ],
+  "rayon": 20,
+  "contenu": "Un enchevêtrement de troncs blanchis venus du fleuve.",
+  "vie": "Balbuzard sur la plus haute branche.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_becs_ciseaux",
+  "nom": "Skimmer Shoals",
+  "niveau": "decouverte",
+  "zone": 18,
+  "xy": [
+   3700,
+   -8930
+  ],
+  "rayon": 20,
+  "contenu": "Pointe de sable où nichent les becs-en-ciseaux.",
+  "vie": "Ils rasent l'eau au crépuscule.",
+  "etat": "ébauche"
  }
 ]

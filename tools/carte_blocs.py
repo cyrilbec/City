@@ -23,8 +23,11 @@ SORTIE = RACINE / "out" / "carte"
 DONNEES = RACINE / "data" / "carte"
 
 TAILLE = 500                      # côté d'un bloc, en mètres
-X0, Y0 = -8500, -7000             # coin sud-ouest de la grille
+X0, Y0 = -8500, -7000             # coin sud-ouest de la grille d'origine (les noms des blocs en dépendent)
 COLS, LIGS = 34, 29
+# La grille déborde vers les îles du large sans renommer les blocs d'origine : colonnes ZU..ZZ à l'ouest,
+# AI..AO à l'est, lignes 30 à 36 au sud.
+COL_MIN, COL_MAX, LIG_MAX = -6, 41, 36
 BORDS = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "O": (-1, 0)}   # colonne, ligne (ligne 1 au nord)
 
 SAISONS = {1: "hiver", 2: "fin d'automne", 3: "été", 4: "automne", 5: "été", 6: "été", 7: "été", 8: "été",
@@ -32,10 +35,10 @@ SAISONS = {1: "hiver", 2: "fin d'automne", 3: "été", 4: "automne", 5: "été",
 # milieu dominant de monde.npz -> zone ; None : campagne de liaison, sans zone propre
 MILIEUX = ["campagne", "alpin", "fjords", "geants", "monts", "gorges", "rouges", "lac", "pins", "prairies",
            "bayou", "delta", "plage", "champs", "ville", "sec", "mouille",
-           "industrie", "faubourgs"]
+           "industrie", "faubourgs", "iles"]
 ZONE_DE = {"alpin": 1, "fjords": 2, "geants": 3, "monts": 4, "gorges": 5, "rouges": 6, "lac": 7, "pins": 8,
            "prairies": 9, "bayou": 10, "delta": 11, "plage": 15, "champs": 12, "ville": 14, "sec": 6, "mouille": 6,
-           "industrie": 16, "faubourgs": 17}
+           "industrie": 16, "faubourgs": 17, "iles": 18}
 EAUX = {1: "mer", 2: "fleuve", 3: "lac", 4: "rivière", 5: "bayou", 6: "gelé"}
 ETATS = ["ébauche", "précisé", "validé", "construit"]
 NIVEAUX = ["haut_lieu", "lieu", "decouverte"]
@@ -51,6 +54,8 @@ PART_CHEMINS = 0.80                              # part praticable d'une zone à
 
 
 def nom_col(c):
+    if c < 0:
+        return "Z" + chr(65 + 26 + c)
     return (chr(64 + c // 26) if c >= 26 else "") + chr(65 + c % 26)
 
 
@@ -97,6 +102,12 @@ def ajoutees():
     return lire(f) if f.exists() else []
 
 
+def large():
+    """La zone des îles du large (data/carte/iles_large.json) : sans contour, c'est le milieu « iles » qui la trace."""
+    f = DONNEES / "iles_large.json"
+    return [lire(f)["zone"]] if f.exists() else []
+
+
 def poids_contour(points, contour, fondu):
     """1 dans le contour, puis décroît jusqu'à 0 sur « fondu » mètres."""
     p = np.asarray(points, float)
@@ -118,7 +129,7 @@ def profils(monde):
     """Un profil par zone : ce qui s'étend sur de grandes surfaces (jamais écrit bloc par bloc)."""
     noms = {z["num"]: z["nom"] for z in monde["zones"]}
     fiches = [(num, noms[num], SAISONS[num], z[1], z[2], z[3], z[4]) for num, z in enumerate(fiches_zones(), 1)]
-    fiches += [(z["num"], z["nom"], z["saison"], z["haut_lieu"], z["flore"], z["faune"], z["moment"]) for z in ajoutees()]
+    fiches += [(z["num"], z["nom"], z["saison"], z["haut_lieu"], z["flore"], z["faune"], z["moment"]) for z in ajoutees() + large()]
     for num, nom, saison, lieu, flore, faune, moment in fiches:
         f = DONNEES / "profils" / ("%02d_%s.json" % (num, slug(nom)))
         if not f.exists():
@@ -177,6 +188,7 @@ def mesurer(monde, grille, pois):
     lignes = [("route", "route", p) for p in monde["routes"]] + [("rail", "voie ferrée", p) for p in monde["rail"]]
     lignes += [("sentier", "sentier", p) for p in monde["sentiers"]]
     lignes += [("chemin", {"chemin": "chemin de terre"}.get(c["rang"], c["rang"]), c["pts"]) for c in monde.get("reseau", [])]
+    lignes += [("chemin", "rue de village", p) for p in monde.get("rues_villages", [])]
     lignes += [("eau", r["nom"], r["pts"]) for r in monde["rivieres"]]
     raccords = traversees(lignes)
     presents = {}
@@ -184,12 +196,12 @@ def mesurer(monde, grille, pois):
         for x, y in np.asarray(pts, float)[:, :2]:
             presents.setdefault(case(x, y), set()).add((genre_l, nom))
     noms_zones = noms_des_zones(monde)
-    saisons = {**SAISONS, **{z["num"]: z["saison"] for z in ajoutees()}}
+    saisons = {**SAISONS, **{z["num"]: z["saison"] for z in ajoutees() + large()}}
     gd = np.asarray(monde["ville"]["gd"], float)
 
     blocs = {}
-    for lig in range(1, LIGS + 1):
-        for c in range(COLS):
+    for lig in range(1, LIG_MAX + 1):
+        for c in range(COL_MIN, COL_MAX):
             x0, y0, x1, y1 = boite(c, lig)
             j0, j1 = max(int(np.ceil((x0 - bx0) / pas)), 0), min(int(np.ceil((x1 - bx0) / pas)), h.shape[1])
             i0, i1 = max(int(np.ceil((y0 - by0) / pas)), 0), min(int(np.ceil((y1 - by0) / pas)), h.shape[0])
@@ -244,7 +256,7 @@ def mesurer(monde, grille, pois):
                 "decouvertes_visees": round(pied * TAILLE * TAILLE / 160000, 1),
                 "raccords": raccords.get(ident, {}),
                 "voisins": {b: nom_bloc(c + dc, lig + dl) for b, (dc, dl) in BORDS.items()
-                            if 0 <= c + dc < COLS and 1 <= lig + dl <= LIGS},
+                            if COL_MIN <= c + dc < COL_MAX and 1 <= lig + dl <= LIG_MAX},
             }
     for b in blocs.values():
         b["resume"] = resume(b, noms_zones)
@@ -354,15 +366,16 @@ def plan(monde, grille, blocs):
     ech = 0.25                                                   # pixels par mètre
     fond = Image.fromarray(img.astype(np.uint8)).resize(
         (int(h.shape[1] * pas * ech), int(h.shape[0] * pas * ech)), Image.BILINEAR)
-    toile = Image.new("RGB", (int(COLS * TAILLE * ech), int(LIGS * TAILLE * ech)), (38, 68, 96))
+    ouest, nord = X0 + COL_MIN * TAILLE, Y0 + LIGS * TAILLE      # bords de la grille agrandie
+    toile = Image.new("RGB", (int((COL_MAX - COL_MIN) * TAILLE * ech), int(LIG_MAX * TAILLE * ech)), (38, 68, 96))
     haut = by0 + (h.shape[0] - 1) * pas
-    toile.paste(fond, (int((bx0 - X0) * ech), int((Y0 + LIGS * TAILLE - haut) * ech)))
+    toile.paste(fond, (int((bx0 - ouest) * ech), int((nord - haut) * ech)))
     d = ImageDraw.Draw(toile, "RGBA")
     police = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 26)
     cote = TAILLE * ech
     for ident, b in blocs.items():
         x0, y0 = b["boite"][0], b["boite"][1]
-        px, py = (x0 - X0) * ech, (Y0 + LIGS * TAILLE - y0 - TAILLE) * ech
+        px, py = (x0 - ouest) * ech, (nord - y0 - TAILLE) * ech
         jouable = b["categorie"] == "jouable"
         d.rectangle((px, py, px + cote, py + cote), outline=(255, 255, 255, 190 if jouable else 70), width=1)
         if jouable:
@@ -370,7 +383,7 @@ def plan(monde, grille, blocs):
         if (DONNEES / "blocs" / (ident + ".json")).exists():
             d.rectangle((px + 2, py + 2, px + cote - 2, py + cote - 2), outline=(255, 208, 60, 255), width=4)
     coul = {16: (255, 120, 60), 17: (255, 214, 70)}
-    en_px = lambda q: ((q[0] - X0) * ech, (Y0 + LIGS * TAILLE - q[1]) * ech)
+    en_px = lambda q: ((q[0] - ouest) * ech, (nord - q[1]) * ech)
     for za in ajoutees():
         pts = [en_px(q) for q in za["contour"]]
         c = coul.get(za["num"], (255, 90, 200))

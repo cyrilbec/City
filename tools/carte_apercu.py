@@ -360,12 +360,12 @@ def pastille(x, y, s, fond=(250, 196, 70), r=23, t=26):
     d.text((u, v), s, font=police(t), fill=(28, 20, 6), anchor="mm")
 
 
-LIEUX = [(8.65, 8.55, "village des fjords"), (3.9, 8.9, "refuge"), (1.5, 8.4, "camp de trappeurs"),
-         (4.55, 6.95, "hameau des monts"), (1.3, 5.3, "mine abandonnée"), (2.4, 4.9, "relais de diligence"),
-         (5.3, 5.1, "île aux ruines"), (3.55, 3.15, "ranch"), (4.7, 3.4, "bourg de la gare"),
-         (9.3, 5.4, "port de pêche"), (8.4, 6.65, "scierie"), (9.55, 3.9, "phare"), (7.6, 3.2, "maisons sur pilotis"),
-         (1.0, 1.85, "cabanes flottantes"), (3.3, 1.5, "plantation"), (6.15, 5.35, "fort en ruine"),
-         (7.55, 2.15, "église du bayou"), (3.0, 7.25, "grotte")]
+LIEUX = [(8.65, 8.55, "Codfish Steps"), (3.9, 8.9, "Graystone Refuge"), (1.5, 8.4, "Mossback Trappers' Camp"),
+         (4.55, 6.95, "hameau des monts"), (1.3, 5.3, "Played-Out Mine"), (2.4, 4.9, "relais de diligence"),
+         (5.3, 5.1, "Island of Ruins"), (3.55, 3.15, "Lazy Spur Ranch"), (4.7, 3.4, "Hatcher's Switch"),
+         (9.3, 5.4, "Mullet Harbor"), (8.4, 6.65, "Yellow Row"), (9.55, 3.9, "The Great Light"), (7.6, 3.2, "Waltz Pilings"),
+         (1.0, 1.85, "Shantyboat Bend"), (3.3, 1.5, "Bellefontaine Manor"), (6.15, 5.35, "Fort Desolation"),
+         (7.55, 2.15, "Our Lady of the Bayou"), (3.0, 7.25, "Blue Ice Cave")]
 for x, y, nom in LIEUX:
     u, v = pix(x, y)
     d.polygon([(u, v - 13), (u + 11, v), (u, v + 13), (u - 11, v)], fill=(255, 250, 235), outline=(34, 24, 10), width=3)

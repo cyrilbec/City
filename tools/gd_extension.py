@@ -52,11 +52,11 @@ MANOIRS = [
                                     couronne="pignons", baies=("capot", "droit"), chaines=False, grille="lances", jardin="parterres")),
 ]
 LARG = 24.6
-NOMS_LIEUX = {"dentelle": ("La maison à la dentelle rose", "Trois arches de fonte par étage. La porte est ouverte."),
-              "paon": ("La maison au paon", "Plafonds sarcelle, et un salon bleu nuit."),
-              "italien": ("La villa au belvédère", "On danse parfois sous le lustre."),
-              "brique": ("La maison de brique", "Colonnes blanches et lucarnes rondes."),
-              "perron": ("La maison au double perron", "Deux volées de pierre et des glycines.")}
+NOMS_LIEUX = {"dentelle": ("Pink Lace House", "Trois arches de fonte par étage. La porte est ouverte."),
+              "paon": ("Peacock House", "Plafonds sarcelle, et un salon bleu nuit."),
+              "italien": ("Belvedere Villa", "On danse parfois sous le lustre."),
+              "brique": ("Brick House", "Colonnes blanches et lucarnes rondes."),
+              "perron": ("Double Stair House", "Deux volées de pierre et des glycines.")}
 
 # ------------------------------------------------------------------ intérieurs
 _i = lambda n, d, c=(.4, .4, .4): T.dessin(n, d, 1., .95, c, (.85, .85, .85))
@@ -240,7 +240,7 @@ def construit():
     # le jardin public des Camélias, au nord-ouest
     gd_salons.square(T, "square")
     pose_lot("square", -162.0, 42.0, 0.)
-    Q["lieux"].append(dict(nom="Le jardin des Camélias", texte="Un long miroir d'eau, un pavillon blanc et des bancs à l'ombre.", p=[-162.0, 43.0], cap_rad=math.pi / 2, id="square"))
+    Q["lieux"].append(dict(nom="Camellia Gardens", texte="Un long miroir d'eau, un pavillon blanc et des bancs à l'ombre.", p=[-162.0, 43.0], cap_rad=math.pi / 2, id="square"))
     rue()
 
 

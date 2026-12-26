@@ -78,7 +78,7 @@ def raster(lignes, shape, x0, y0, pas):
 
 
 def lignes_de(monde):
-    return (monde["routes"] + monde["sentiers"] + monde.get("rues", []) + monde.get("chemins", [])
+    return (monde["routes"] + monde["sentiers"] + monde.get("rues", []) + monde.get("chemins", []) + monde.get("rues_villages", [])
             + [c["pts"] for c in monde.get("reseau", [])])
 
 
@@ -105,7 +105,7 @@ def couverture(monde, grille, zone_de):
 
 class Reseau:
     def __init__(s, c):
-        """c : X0, Y0, PAS, h, eau, genre, milieu, noms, gd, bati, lieux, pois, zones, existant, adoucir, zone_de."""
+        """c : X0, Y0, PAS, h, eau, genre, milieu, noms, gd, bati, lieux, pois, zones, habites, existant, adoucir, zone_de."""
         s.c = c
         s.R = c.PAS * RP
         s.h = c.h[::RP, ::RP]
@@ -296,6 +296,14 @@ class Reseau:
             cible[s.noeud(*lieux[autre])] = True
             s.ajouter(s.tracer(s.noeud(*lieux[k]), "chemin", cible, facteur_reseau=0.45), "chemin")
         mesure("villages")
+        # 1 bis. bourgs, hameaux et fermes de villages.json : un chemin jusqu'au réseau, puis leurs rues en font partie
+        for _, xy, _, rues in getattr(c, "habites", []):
+            n = s.noeud(*xy)
+            if (ndi.distance_transform_edt(~s.net) * s.R).ravel()[n] > 40:
+                s.ajouter(s.tracer(n, "chemin", s.net.ravel()), "chemin")
+            if rues:
+                s.net |= raster(rues, s.net.shape, c.X0, c.Y0, s.R)
+        mesure("habitations")
         # 2. d'une zone à l'autre, par un second trajet que celui des routes
         centres = {z["num"]: z["xy"] for z in c.zones}
         for a, b in LIAISONS:

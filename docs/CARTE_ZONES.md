@@ -9,7 +9,7 @@ Proposition, pas encore validée. Plusieurs espèces et paysages (séquoias, fjo
 | 1 | Hautes montagnes | La grotte de glace bleue au bord du lac gelé | pins tordus par le vent, lupins alpins, lichens orange | mouflons, chèvres des neiges, marmottes, aigle royal, renard | l'aube : les sommets virent au rose |
 | 2 | Fjords | Une cascade qui tombe droit dans la mer | épicéas accrochés aux parois, mousses, grandes fougères | orques, phoques, loutres, macareux, pygargues | la nuit claire, avec aurores boréales |
 | 3 | Forêt des géants | L'arbre creux que l'on traverse à pied | séquoias, fougères hautes comme un homme, trilles blancs | wapitis, ours noirs, chouettes, écureuils volants | le matin : rayons de lumière dans la brume |
-| 4 | Monts de la Brume | La chute du Voile et le lac aux Corbeaux | érables rouges, chênes, bouleaux dorés | cerfs, dindons sauvages, castors et leurs barrages, faucons | la fin d'après-midi d'automne |
+| 4 | Monts de la Brume | Bridal Veil Drop et Crow Lake | érables rouges, chênes, bouleaux dorés | cerfs, dindons sauvages, castors et leurs barrages, faucons | la fin d'après-midi d'automne |
 | 5 | Gorges | La cascade derrière laquelle on passe, puis les sources chaudes | genévriers, capillaires des parois, saules | loutres, truites, faucons pèlerins, chauves-souris | midi : le soleil touche l'eau émeraude |
 | 6 | Terres rouges | La grande arche de pierre | yuccas en fleurs, figuiers de Barbarie, sauge argentée | mustangs, coyotes, lièvres, serpents à sonnette, vautours | le couchant : la roche s'embrase |
 | 7 | Grand lac | L'île aux ruines, atteinte en barque | saules pleureurs, bouleaux, nénuphars | orignaux, huards, balbuzards, castors | l'aube : lac miroir et nappes de brume |

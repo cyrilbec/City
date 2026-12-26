@@ -369,15 +369,15 @@ def ville():
     noms.append(dict(t="FLEUVE MISSISSIPPI", x=190, y=-458, a=0, taille=24, genre="eau"))
     noms.append(dict(t="La berge", x=-230, y=-381, a=0, taille=13, zmin=1.3, genre="eau"))
     L = []
-    lieu(L, "cathedrale", "Cathédrale Saint-Louis", "Trois flèches au-dessus de la place, et les vitraux dans la nef.", 4.85, -197, "cathedrale", r=32, repere=True)
-    lieu(L, "jackson", "Place Jackson", "Les grilles, les palmiers, les artistes et le général à cheval.", 4.6, -272.8, "place", r=48, repere=True)
+    lieu(L, "cathedrale", "St. Louis Cathedral", "Trois flèches au-dessus de la place, et les vitraux dans la nef.", 4.85, -197, "cathedrale", r=32, repere=True)
+    lieu(L, "jackson", "Jackson Square", "Les grilles, les palmiers, les artistes et le général à cheval.", 4.6, -272.8, "place", r=48, repere=True)
     lieu(L, "napoleon", "Napoleon House", "La vieille maison d'angle au belvédère, café à toute heure.", -250.3, -201, "cafe", r=20, repere=True)
-    lieu(L, "berge", "Promenade du Mississippi", "La berge du fleuve, au grand air.", 4.65, -381, "ancre", r=34, repere=True)
-    lieu(L, "camionnette", "La camionnette du fleuve", "Garée rue Decatur, côté berge : elle emmène sur la route du fleuve.", -12, -334, "ancre", r=9, repere=True)
+    lieu(L, "berge", "Levee Promenade", "La berge du fleuve, au grand air.", 4.65, -381, "ancre", r=34, repere=True)
+    lieu(L, "camionnette", "River Road Truck", "Garée rue Decatur, côté berge : elle emmène sur la route du fleuve.", -12, -334, "ancre", r=9, repere=True)
     lieu(L, "royale", "Rue Royale", "Les galeries de fonte et les vitrines d'antiquaires.", 357, -113.5, "maison", r=22, repere=True)
     lieu(L, "bourbon", "Rue Bourbon", "Les enseignes, la foule et la musique.", 64, -5.2, "musique", r=22, repere=True)
-    lieu(L, "librairie", "Librairie de l'allée des Pirates", "Des livres du sol au plafond, et une petite cour derrière.", -11.2, -172.4, "livre", r=9, zmin=1.5)
-    lieu(L, "delery", "Boutique Delery", "Antiquités de la rue Royale.", 4.9, -112.2, "clef", r=9, zmin=1.5)
+    lieu(L, "librairie", "Pirate's Alley Books", "Des livres du sol au plafond, et une petite cour derrière.", -11.2, -172.4, "livre", r=9, zmin=1.5)
+    lieu(L, "delery", "Delery's Antiques", "Antiquités de la rue Royale.", 4.9, -112.2, "clef", r=9, zmin=1.5)
     f = RACINE / "unreal/VieuxCarre/Data/commerces.json"
     if f.exists():
         genres = {"bar": ("Bar", "verre"), "patisserie": ("Pâtisserie", "gateau"), "librairie": ("Librairie", "livre"), "antiquaire": ("Antiquaire", "clef"),
@@ -394,7 +394,7 @@ def ville():
             rue = francais.get(s["rue"], s["rue"])
             lieu(L, f"com{s['id']}", f"{n}, {rue[0].lower() + rue[1:] if rue.startswith(('Rue', 'Avenue')) else rue}", "", x, y, ic, zmin=2.8, petit=True)
     zones = [dict(nom=l["nom"], x=l["x"], y=l["y"], r=l["r"]) for l in L if l.get("r") and l["id"] not in ("royale", "bourbon")]
-    zones += [dict(nom="Place Jackson", rect=[-42.4, -321, 51.5, -224])]
+    zones += [dict(nom="Jackson Square", rect=[-42.4, -321, 51.5, -224])]
     zones += [dict(nom="La berge du Mississippi", rect=[bx0, -414, bx1, -331], large=True)]
     zones += [dict(nom="Le Mississippi", rect=[-1610, -1014, 1610, -414], large=True)]
     ecrit_json("ville", t, nord=nord, titre="Vieux Carré", quartier="Vieux Carré", ailleurs="Les faubourgs", noms=noms, lieux=L, zones=zones,
@@ -491,15 +491,15 @@ def bayou():
     t.cartouche(1090, 805, "Le Bayou Saint-Jean", "et le marais des cyprès")
     t.ecrit("bayou")
 
-    noms = [dict(t="BAYOU SAINT-JEAN", x=196, y=187, a=-25, taille=18, genre="eau"), dict(t="Le chenal de la nef", x=470, y=232, a=80, taille=12, zmin=1.5, genre="eau"),
-            dict(t="La traverse", x=745, y=472, a=10, taille=12, zmin=1.5, genre="eau"), dict(t="Chenal des lucioles", x=668, y=520, a=-55, taille=11, zmin=1.8, genre="eau"),
+    noms = [dict(t="BAYOU SAINT-JEAN", x=196, y=187, a=-25, taille=18, genre="eau"), dict(t="Cathedral Channel", x=470, y=232, a=80, taille=12, zmin=1.5, genre="eau"),
+            dict(t="The Cut", x=745, y=472, a=10, taille=12, zmin=1.5, genre="eau"), dict(t="Lightning Bug Channel", x=668, y=520, a=-55, taille=11, zmin=1.8, genre="eau"),
             dict(t="LE MARAIS DES CYPRÈS", x=375, y=645, a=0, taille=20, zmax=2.6, genre="quartier"), dict(t="LE VILLAGE", x=500, y=92, a=0, taille=17, zmax=2.6, genre="quartier"),
             dict(t="LES LEVÉES", x=545, y=265, a=0, taille=15, zmax=2.6, genre="quartier")]
-    icones = {"Le village sur pilotis": ("village", "village"), "Le pont bossu": ("pont", "pont"), "L'allée des chênes": ("chenes", "arbre"),
-              "La chapelle oubliée": ("chapelle", "chapelle"), "La passerelle perdue": ("passerelle", "pont"), "La sucrerie en ruine": ("sucrerie", "ruine"),
-              "La nef des cyprès": ("nef", "cypres"), "Le lac aux lotus": ("lotus", "lotus"), "L'île aux hérons": ("herons", "heron"),
-              "L'épave du Belle Aurore": ("epave", "epave"), "La cabane du pêcheur": ("cabane", "cabane"), "La clairière aux lucioles": ("lucioles", "luciole"),
-              "L'îlot des tambours": ("rite", "tambour")}
+    icones = {"Waltz Pilings": ("village", "village"), "Humpback Bridge": ("pont", "pont"), "Bayou Oak Lane": ("chenes", "arbre"),
+              "Our Lady of the Bayou": ("chapelle", "chapelle"), "Lost Walkway": ("passerelle", "pont"), "Swallowed Sugar Works": ("sucrerie", "ruine"),
+              "Cypress Cathedral": ("nef", "cypres"), "Yellow Lotus Lake": ("lotus", "lotus"), "Heron Island": ("herons", "heron"),
+              "Belle Aurore Wreck": ("epave", "epave"), "Fisherman's Shanty": ("cabane", "cabane"), "Lightning Bug Glade": ("lucioles", "luciole"),
+              "Drum Islet": ("rite", "tambour")}
     L = []
     for q in P["lieux"]:
         ident, ic = icones.get(q["nom"], (q["nom"], "place"))
@@ -509,9 +509,9 @@ def bayou():
         if q["acces"] == "barque":
             k["barque"] = True
         lieu(L, ident, q["nom"], q["texte"], q["x"], q["y"], ic, **k)
-    lieu(L, "tombes", "Le cimetière de la chapelle", "Quelques tombes à plaque d'ardoise, que l'eau approche.", 270, 341, "cimetiere", r=9, zmin=1.3)
-    lieu(L, "ponton", "Le ponton à la barque", "La barque attend ici.", 470, 150, "barque", zmin=1.3)
-    lieu(L, "faisdodo", "Le fais-do-do", "Le soir, on danse sur les planches au son du two-step.", 457, 134, "musique", zmin=1.3)
+    lieu(L, "tombes", "Chapel Graveyard", "Quelques tombes à plaque d'ardoise, que l'eau approche.", 270, 341, "cimetiere", r=9, zmin=1.3)
+    lieu(L, "ponton", "Skiff Landing", "La barque attend ici.", 470, 150, "barque", zmin=1.3)
+    lieu(L, "faisdodo", "The Fais-Do-Do", "Le soir, on danse sur les planches au son du two-step.", 457, 134, "musique", zmin=1.3)
     zones = [dict(nom=l["nom"], x=l["x"], y=l["y"], r=l["r"], **(dict(secret=l["id"]) if l.get("secret") else {})) for l in L if l.get("r")]
     zones.sort(key=lambda z: z["r"])
     zones += [dict(nom="Le village et le bayou Saint-Jean", rect=[0, 0, 1000, 200], large=True), dict(nom="Le marais des cyprès", rect=[0, 200, 1000, 800], large=True)]
@@ -642,15 +642,17 @@ def garden():
             dict(t="Rue des Camélias", x=52, y=14, a=90, taille=13, genre="rue"), dict(t="Rue des Lilas", x=118, y=14, a=90, taille=13, genre="rue"),
             dict(t="Rue des Myrtes", x=-118, y=14, a=90, taille=13, genre="rue")]
     L = []
-    icones = {"Avenue des Chênes": ("avenue", "arbre", 0), "La maison à la fonte": ("fonte", "maison", 9), "La maison à colonnes": ("colonnes", "maison", 9),
-              "La tourelle": ("tourelle", "maison", 9), "Le cottage rose": ("cottage", "maison", 8), "Cimetière Sainte-Roseline": ("cimetiere", "cimetiere", 0),
-              "Chez Odalie": ("odalie", "cafe", 9), "La maison jaune": ("jaune", "maison", 6), "La maison double": ("double", "maison", 8),
-              "La maison à la double galerie": ("galerie", "maison", 8), "La maison créole": ("creole", "maison", 8), "La maison aux colonnes": ("neoclassique", "maison", 8),
-              "La maison aux pignons": ("pignons", "maison", 8), "Hôtel Belle Cyprière": ("hotel", "hotel", 12), "La piscine": ("piscine", "piscine", 9)}
+    icones = {"Oak Avenue": ("avenue", "arbre", 0), "Iron Lace House": ("fonte", "maison", 9), "Column House": ("colonnes", "maison", 9),
+              "Turret House": ("tourelle", "maison", 9), "Rose Cottage": ("cottage", "maison", 8), "St. Roseline Cemetery": ("cimetiere", "cimetiere", 0),
+              "Chez Odalie": ("odalie", "cafe", 9), "Yellow House": ("jaune", "maison", 6), "Shotgun Double": ("double", "maison", 8),
+              "Double Gallery House": ("galerie", "maison", 8), "Creole Cottage": ("creole", "maison", 8), "Six Columns": ("neoclassique", "maison", 8),
+              "Gable House": ("pignons", "maison", 8), "Belle Cyprière Hotel": ("hotel", "hotel", 12), "Hotel Pool": ("piscine", "piscine", 9)}
     places = {"avenue": (-2, -12.35), "cimetiere": (-23, 60), "odalie": (66.7, 8.3), "hotel": (-91.7, 14), "piscine": (-68.3, 14.2), "fonte": (-11, 15.4),
               "colonnes": (13, 17.3), "tourelle": (-33, 16.2), "cottage": (34, 12)}
     zones = []
+    ANCIENS = {'Avenue des Chênes': 'Oak Avenue', 'La maison à la fonte': 'Iron Lace House', 'La maison à colonnes': 'Column House', 'La tourelle': 'Turret House', 'Le cottage rose': 'Rose Cottage', 'Cimetière Sainte-Roseline': 'St. Roseline Cemetery', 'La maison jaune': 'Yellow House', 'La maison à la double galerie': 'Double Gallery House', 'La maison double': 'Shotgun Double', 'La maison créole': 'Creole Cottage', 'La maison aux colonnes': 'Six Columns', 'La maison aux pignons': 'Gable House', 'Hôtel Belle Cyprière': 'Belle Cyprière Hotel', 'La piscine': 'Hotel Pool', 'La maison à la dentelle rose': 'Pink Lace House', 'La maison au paon': 'Peacock House', 'La maison de brique': 'Brick House', 'La villa au belvédère': 'Belvedere Villa', 'La maison au double perron': 'Double Stair House', 'Le jardin des Camélias': 'Camellia Gardens', 'Arrêt du tramway': 'Car Stop', 'Le bal sous les chênes': 'Ball Under the Oaks'}     # out/bayou/ue pas encore réexporté
     for q in G["lieux"]:
+        q = dict(q, nom=ANCIENS.get(q["nom"], q["nom"]))
         ident, ic, ray = icones.get(q["nom"], (q["nom"], "maison", 8))
         ident = q.get("id", ident)
         x, y = places.get(ident, (q["p"][0], q["p"][1]))
@@ -671,10 +673,10 @@ def garden():
         elif ident != "avenue":
             zones.append(dict(nom=q["nom"], x=round(float(q["p"][0]), 2), y=round(float(q["p"][1]), 2), r=ray * .8))
     for i, x in enumerate(G["tram"]["arrets"]):
-        lieu(L, f"tram{i}", "Arrêt du tramway", "F pour monter quand il est à l'arrêt.", x, -8.1, "tramway", petit=True, repere=i in (1, 2))
-        zones.append(dict(nom="Arrêt du tramway", x=x, y=-6.0, r=4.5))
-    lieu(L, "bal", "Le bal sous les chênes", "Lampions et orchestre, de 18 h 18 à 23 h 30.", 0, -3.2, "musique", zmin=1.3)
-    zones += [dict(nom="Avenue des Chênes", rect=[-215, -24.7, 215, 0], large=True), dict(nom="Rue des Tourterelles", rect=[-212, 30, 212, 42], large=True),
+        lieu(L, f"tram{i}", "Car Stop", "F pour monter quand il est à l'arrêt.", x, -8.1, "tramway", petit=True, repere=i in (1, 2))
+        zones.append(dict(nom="Car Stop", x=x, y=-6.0, r=4.5))
+    lieu(L, "bal", "Ball Under the Oaks", "Lampions et orchestre, de 18 h 18 à 23 h 30.", 0, -3.2, "musique", zmin=1.3)
+    zones += [dict(nom="Oak Avenue", rect=[-215, -24.7, 215, 0], large=True), dict(nom="Rue des Tourterelles", rect=[-212, 30, 212, 42], large=True),
               dict(nom="Rue Prytanée", rect=[-212, -64, 212, -52], large=True), dict(nom="Rue du Magnolia", rect=[-58, -64, -46, 42], large=True),
               dict(nom="Rue des Camélias", rect=[46, -64, 58, 42], large=True), dict(nom="Rue des Lilas", rect=[112, -64, 124, 42], large=True),
               dict(nom="Rue des Myrtes", rect=[-124, -64, -112, 42], large=True)]

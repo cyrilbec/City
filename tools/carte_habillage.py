@@ -63,11 +63,13 @@ FICHES = {
          "mouettes, pigeons, rats, chats errants, hérons", "gare_triage"),
     17: ("Faubourgs", "Les maisons de bois à vérandas, sous les pacaniers", "pacaniers, bananiers, potagers, chèvrefeuille",
          "chiens, chats, poules, chèvres, moqueurs", "faubourg"),
+    18: ("Îles du large", "La salle de bal engloutie, au couchant", "oyats, chênes couchés, palmiers nains",
+         "pélicans, sternes, phoques, tortues, dauphins", "ile_salle_bal"),
 }
 COULEURS = {1: (150, 170, 200), 2: (46, 104, 150), 3: (38, 100, 56), 4: (196, 92, 36), 5: (26, 150, 130), 6: (190, 78, 40),
             7: (44, 110, 178), 8: (112, 118, 66), 9: (150, 100, 190), 10: (70, 120, 88), 11: (176, 148, 50),
             12: (130, 156, 52), 13: (200, 90, 130), 14: (150, 62, 62), 15: (206, 168, 90),
-            16: (96, 84, 80), 17: (188, 128, 60)}
+            16: (96, 84, 80), 17: (188, 128, 60), 18: (40, 130, 160)}
 
 NOMBRES = {15: "Quinze", 16: "Seize", 17: "Dix-sept"}
 
@@ -453,7 +455,7 @@ def carte():
         noms = {8: ["PINÈDES ET", "TOURBIÈRES"], 3: ["FORÊT", "DES GÉANTS"], 4: ["MONTS DE", "LA BRUME"],
                 6: ["TERRES", "ROUGES"], 9: ["PRAIRIES", "FLEURIES"], 1: ["HAUTES", "MONTAGNES"],
                 12: ["ROUTE DU", "FLEUVE"], 13: ["GARDEN", "DISTRICT"], 14: ["VIEUX", "CARRÉ"],
-                16: ["ZONE", "INDUSTRIELLE"]}.get(n, [FICHES[n][0].upper()])
+                16: ["ZONE", "INDUSTRIELLE"], 18: ["ÎLES", "DU LARGE"]}.get(n, [FICHES[n][0].upper()])
         t = 60 if n not in (13,) else 50
         lignes = [(s_, police(t * k, "g"), CREME, 5 * k) for s_ in noms]
         w, h, _ = mesurer(lignes)

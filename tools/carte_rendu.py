@@ -484,7 +484,7 @@ if PRES:
     # couvert au sol selon le milieu, seulement dans le champ
     MIL = Z["milieu"]
     NOMS_MIL = ["campagne", "alpin", "fjords", "geants", "monts", "gorges", "rouges", "lac", "pins", "prairies", "bayou",
-                "delta", "plage", "champs", "ville", "sec", "mouille", "industrie", "faubourgs"]
+                "delta", "plage", "champs", "ville", "sec", "mouille", "industrie", "faubourgs", "iles"]
     COUVERT = {  # espèce, probabilité, échelle
         "campagne": [("herbe", .6, 1.0)], "alpin": [("herbe_seche", .3, .8), ("caillou", .1, 1.0), ("lupin_alpin", .05, .35)],
         "fjords": [("mousse", .4, 1.2), ("fougere", .2, .34), ("caillou", .08, 1.0)],
@@ -497,6 +497,7 @@ if PRES:
         "bayou": [("herbe", .3, 1.2), ("iris", .14, 1.2), ("mousse", .2, 1.2), ("palmette", .012, .55)],
         "delta": [("oyat", .4, 1.3), ("herbe", .2, 1.0)], "plage": [("oyat", .06, .9), ("caillou", .006, .5)],
         "champs": [("canne", .8, 1.0)], "ville": [],
+        "iles": [("oyat", .12, 1.0), ("herbe", .2, .9)],
         "industrie": [("herbe_seche", .1, .7), ("caillou", .08, .8)], "faubourgs": [("herbe", .22, .7)],
         "sec": [("herbe_seche", .5, 1.1), ("sauge", .06, .6), ("caillou", .03, 1.0)],
         "mouille": [("mousse", .3, 1.2), ("fougere", .3, .34), ("herbe", .2, 1.0)]}

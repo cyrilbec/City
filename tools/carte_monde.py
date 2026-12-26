@@ -25,6 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from carte_bruit import cretes, fbm, lisse  # noqa: E402
 import carte_sud  # noqa: E402
 import carte_sentiers  # noqa: E402
+import carte_iles
+import carte_villages  # noqa: E402
 from carte_blocs import ZONE_DE  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -284,9 +286,9 @@ plonge = lisse(0, 1, dist_cote / (90 + 260 * (1 - falaise)))
 h = np.where(terre, np.maximum(h, (muraille + contre * lisse(150, 900, fond)) * plonge + h * 0.25), 0)
 
 # sommets nommés
-SOMMETS = [(-0.75, 5.05, 2350, 1.15, "La Dent Blanche"), (-3.55, 5.3, 1950, .95, "Les Trois Sœurs"),
-           (-3.1, 5.5, 1750, .7, ""), (-4.0, 5.05, 1650, .65, ""), (2.35, 5.15, 2050, 1.05, "L'Aiguille du Corbeau"),
-           (4.6, 4.75, 1500, .8, ""), (-5.6, 4.35, 1300, .75, "Le Grand Veilleur"), (1.0, 5.75, 1750, .75, ""),
+SOMMETS = [(-0.75, 5.05, 2350, 1.15, "White Tooth"), (-3.55, 5.3, 1950, .95, "Three Sisters"),
+           (-3.1, 5.5, 1750, .7, ""), (-4.0, 5.05, 1650, .65, ""), (2.35, 5.15, 2050, 1.05, "Crow Needle"),
+           (4.6, 4.75, 1500, .8, ""), (-5.6, 4.35, 1300, .75, "The Big Watchman"), (1.0, 5.75, 1750, .75, ""),
            (-2.0, 5.55, 1700, .75, ""), (6.45, 4.3, 900, .55, "")]
 for k, (cx, cy, hs, r, _n) in enumerate(SOMMETS):
     cx, cy, r = cx * 1000, cy * 1000, r * 1000
@@ -556,20 +558,20 @@ def riviere(nom, pts, niveaux, largeurs, pente_berge, gorge=None, graine=0, amp=
     RIVIERES.append({"nom": nom, "xy": c, "z": z, "w": w})
 
 
-riviere("torrent", [(-.42, 3.78), (-.1, 3.5), (.28, 3.22), (.42, 3.02), (.62, 2.78), (.82, 2.52), (.95, 2.36)],
+riviere("Freshet Creek", [(-.42, 3.78), (-.1, 3.5), (.28, 3.22), (.42, 3.02), (.62, 2.78), (.82, 2.52), (.95, 2.36)],
         [(0, 839), (2, 770), (3, 735), (4, 420), (5, 320), (6, 298)], [13, 18, 24], 0.9, graine=1, amp=30)
-riviere("rivière de la Brume", [(.75, 2.2), (.35, 1.98), (-.25, 2.02), (-.78, 1.78), (-1.3, 1.6), (-1.18, 1.22),
+riviere("Haze River", [(.75, 2.2), (.35, 1.98), (-.25, 2.02), (-.78, 1.78), (-1.3, 1.6), (-1.18, 1.22),
                                 (-1.62, .98), (-1.38, .66), (-.95, .5)],
         [(0, 298), (2, 225), (3, 190), (6, 92), (7, 66), (8, 62)], [20, 30, 36, 38, 46], 0.55, gorge=(2, 6), graine=2, amp=38)
-riviere("rivière du Grand Lac", [(.3, .05), (.8, -.55), (1.35, -1.0), (1.95, -1.52), (2.75, -1.68), (3.55, -1.42),
+riviere("Big Lake River", [(.3, .05), (.8, -.55), (1.35, -1.0), (1.95, -1.52), (2.75, -1.68), (3.55, -1.42),
                                  (4.35, -1.85), (5.15, -2.2), (5.75, -2.55)],
         [(0, 62), (1, 30), (2, 8), (3, 1.2), (5, .5), (8, 0)], [30, 40, 52, 62, 75], 0.12, graine=3, amp=110)
-riviere("rivière des Géants", [(-3.9, 3.7), (-3.55, 3.0), (-3.15, 2.2), (-2.75, 1.35), (-2.85, .55), (-2.7, -.2),
+riviere("Giants River", [(-3.9, 3.7), (-3.55, 3.0), (-3.15, 2.2), (-2.75, 1.35), (-2.85, .55), (-2.7, -.2),
                               (-2.95, -.9), (-3.35, -1.7), (-3.6, -2.55), (-4.15, -3.35), (-4.45, -3.95), (-4.55, -4.35)],
         [(0, 560), (2, 190), (4, 80), (6, 30), (8, 7), (11, 0)], [10, 18, 26, 34, 48, 55], 0.22, graine=4, amp=90)
-riviere("ru des Fjords", [(3.3, 4.6), (3.75, 4.0), (4.2, 3.55), (4.2, 2.92)],
+riviere("Fjord Branch", [(3.3, 4.6), (3.75, 4.0), (4.2, 3.55), (4.2, 2.92)],
         [(0, 620), (1, 420), (2, 230), (3, 0)], [8, 13, 18], 0.8, graine=5, amp=45)
-riviere("ru des Tourbières", [(1.9, 2.1), (2.6, 1.5), (3.1, .75), (3.55, -.25), (3.7, -1.35)],
+riviere("Bog Branch", [(1.9, 2.1), (2.6, 1.5), (3.1, .75), (3.55, -.25), (3.7, -1.35)],
         [(0, 280), (1, 110), (2, 45), (3, 12), (4, .6)], [7, 10, 14, 18], 0.25, graine=6, amp=80)
 note("lacs et rivières")
 
@@ -948,7 +950,7 @@ def lieu(cle, nom, p, zone=None, haut=False, z=None):
 
 # hauts lieux
 grotte = terre_proche(-1.05, 3.9)
-lieu("grotte_glace", "Grotte de glace bleue", grotte, 1, True)
+lieu("grotte_glace", "Blue Ice Cave", grotte, 1, True)
 c2 = FJ[2]
 i = int(len(c2) * 0.42)
 t = c2[i + 3] - c2[i - 3]
@@ -956,72 +958,72 @@ n = np.array([-t[1], t[0]]) / np.linalg.norm(t)
 if n[1] < 0:
     n = -n
 chute_fj = c2[i] + n * 190
-lieu("cascade_fjord", "La cascade dans la mer", chute_fj, 2, True)
+lieu("cascade_fjord", "Sea Veil Falls", chute_fj, 2, True)
 arbre = terre_proche(-4.55, 3.05)
-lieu("arbre_creux", "L'arbre creux", arbre, 3, True)
+lieu("arbre_creux", "The Hollow Giant", arbre, 3, True)
 rv = RIVIERES[0]
 i = int(np.argmin(np.abs(rv["z"] - 600)))
-lieu("chute_voile", "La chute du Voile", rv["xy"][i], 4, True, z=600)
+lieu("chute_voile", "Bridal Veil Drop", rv["xy"][i], 4, True, z=600)
 gz = RIVIERES[1]
 i = int(np.argmin(np.abs(gz["z"] - 120)))
-lieu("sources", "Cascade et sources chaudes", terre_proche(gz["xy"][i][0] / 1000 + .12, gz["xy"][i][1] / 1000 + .09, pente_max=1.6), 5, True)
+lieu("sources", "Curtain Falls and Hot Springs", terre_proche(gz["xy"][i][0] / 1000 + .12, gz["xy"][i][1] / 1000 + .09, pente_max=1.6), 5, True)
 arche = terre_proche(-5.35, .05)
-lieu("arche", "La grande arche", arche, 6, True)
-lieu("ile_ruines", "L'île aux ruines", (-180, 330), 7, True)
-lieu("carnivores", "Tapis de plantes carnivores", terre_proche(3.45, 1.25), 8, True)
+lieu("arche", "The Great Arch", arche, 6, True)
+lieu("ile_ruines", "Island of Ruins", (-180, 330), 7, True)
+lieu("carnivores", "Pitcher Plant Savanna", terre_proche(3.45, 1.25), 8, True)
 monarques = terre_proche(-2.15, -.95)
-lieu("monarques", "Le chêne aux monarques", monarques, 9, True)
+lieu("monarques", "Monarch Oak", monarques, 9, True)
 cath_cypres = terre_proche(2.45, -1.2, 120)
-lieu("cypres", "La cathédrale de cyprès", RIVIERES[2]["xy"][int(len(RIVIERES[2]["xy"]) * 0.47)], 10, True)
+lieu("cypres", "Cypress Cathedral", RIVIERES[2]["xy"][int(len(RIVIERES[2]["xy"]) * 0.47)], 10, True)
 oiseaux = terre_proche(-5.55, -5.15)
-lieu("oiseaux", "L'île aux oiseaux", oiseaux, 11, True)
+lieu("oiseaux", "Bird Island", oiseaux, 11, True)
 p, n = bord_fleuve(-1500)
 maison = p + n * 560
-lieu("allee", "L'allée de chênes", maison, 12, True)
-lieu("voute", "La voûte du tramway", le_long(GD, GDs, 420, 205)[0], 13, True)
-lieu("cathedrale", "Cathédrale Saint-Louis", CATHEDRALE, 14, True)
+lieu("allee", "The Long Oak Walk", maison, 12, True)
+lieu("voute", "Streetcar Arbor", le_long(GD, GDs, 420, 205)[0], 13, True)
+lieu("cathedrale", "St. Louis Cathedral", CATHEDRALE, 14, True)
 phare = terre_proche(7.45, -1.8, 100)
-lieu("phare", "Le grand phare", phare, 15, True)
+lieu("phare", "The Great Light", phare, 15, True)
 p, n = bord_fleuve(4050)
-lieu("gare_triage", "Le port et sa gare de triage", p + n * 140, 16, True)
-lieu("faubourg", "Les vérandas sous les pacaniers", terre_proche(2.75, -3.05), 17, True)
+lieu("gare_triage", "Port and Switchyard", p + n * 140, 16, True)
+lieu("faubourg", "Pecan Shade Porches", terre_proche(2.75, -3.05), 17, True)
 
 # lieux à découvrir
 p = terre_proche(-1.0, 3.62)
 village(p, "cabane", 3, 70, 22, 16, 9)
-lieu("refuge", "Refuge", p, 1)
+lieu("refuge", "Graystone Refuge", p, 1)
 p = terre_proche(4.2, 2.66)
 village(p, "maison", 16, 170, 22, 15, 10)
-lieu("village_fjords", "Village des fjords", p, 2)
+lieu("village_fjords", "Codfish Steps", p, 2)
 p = terre_proche(-4.55, 3.75)
 village(p, "tente", 7, 110, 16, 16, 10)
-lieu("trappeurs", "Camp de trappeurs", p, 3)
+lieu("trappeurs", "Mossback Trappers' Camp", p, 3)
 p = terre_proche(1.35, 2.15)
 village(p, "cabane", 9, 150, 22, 15, 9)
-lieu("hameau", "Hameau des monts", p, 4)
+lieu("hameau", "Lakehead Forge", p, 4)
 p = terre_proche(-5.55, .45)
 village(p, "cabane", 5, 100, 20, 14, 8)
-lieu("mine", "Mine abandonnée", p, 6)
+lieu("mine", "Played-Out Mine", p, 6)
 p = terre_proche(-3.3, .72)
 village(p, "grange", 3, 80, 34, 20, 11)
-lieu("relais", "Relais de diligence", p, 6)
+lieu("relais", "Old Stage Stand", p, 6)
 p = terre_proche(1.05, .15)
-lieu("fort", "Fort en ruine", p, 7)
+lieu("fort", "Fort Desolation", p, 7)
 p = terre_proche(-2.45, -1.5)
 village(p, "grange", 5, 140, 40, 24, 12)
 village(p, "maison", 3, 140, 22, 15, 9)
-lieu("ranch", "Ranch", p, 9)
+lieu("ranch", "Lazy Spur Ranch", p, 9)
 p = terre_proche(-.75, -1.85, 120)
 village(p, "maison", 22, 190, 22, 14, 9)
 village(p, "commerce", 4, 80, 34, 18, 11, 0.1)
-lieu("gare", "Bourg de la gare", p, 9)
+lieu("gare", "Hatcher's Switch", p, 9)
 p = terre_proche(3.9, .55)
 village(p, "entrepot", 4, 110, 44, 20, 9)
 village(p, "cabane", 4, 130, 20, 14, 8)
-lieu("scierie", "Scierie", p, 8)
+lieu("scierie", "Yellow Row", p, 8)
 p = terre_proche(5.45, .5, 120)
 village(p, "maison", 15, 150, 21, 14, 9)
-lieu("port", "Port de pêche", p, 8)
+lieu("port", "Mullet Harbor", p, 8)
 q = np.array(rivage(5.75, .45))
 quais = [[list(p), list(p + (q - p) * 1.6)], [[p[0] + 40, p[1] - 90], [q[0] + 90, q[1] - 90]]]
 
@@ -1042,18 +1044,18 @@ def sur_eau(x, y, n, rayon, genre_bati, lx, ly, ht, niv=None):
 
 
 pp = sur_eau(3.15, -1.5, 11, 280, "pilotis", 20, 13, 8)
-lieu("pilotis", "Maisons sur pilotis", np.mean(pp, axis=0) if pp else (3150, -1500), 10, z=1.0)
+lieu("pilotis", "Waltz Pilings", np.mean(pp, axis=0) if pp else (3150, -1500), 10, z=1.0)
 p = terre_proche(1.85, -1.95)
-lieu("eglise_bayou", "Église du bayou", p, 10)
+lieu("eglise_bayou", "Our Lady of the Bayou", p, 10)
 village(p, "maison", 4, 110, 18, 12, 7)
 pp = sur_eau(-5.0, -4.0, 8, 380, "flottante", 20, 13, 7)
-lieu("cabanes", "Cabanes flottantes", np.mean(pp, axis=0) if pp else (-5000, -4000), 11, z=0.5)
-lieu("plantation", "Plantation", maison, 12)
+lieu("cabanes", "Shantyboat Bend", np.mean(pp, axis=0) if pp else (-5000, -4000), 11, z=0.5)
+lieu("plantation", "Bellefontaine Manor", maison, 12)
 p = terre_proche(-2.75, -2.9)
 village(p, "maison", 7, 120, 20, 13, 8)
 village(p, "grange", 3, 100, 44, 20, 11)
-lieu("sucrerie", "Sucrerie", p, 12)
-lieu("hameau_levee", "Village de la levée", bord_fleuve(90)[0] + bord_fleuve(90)[1] * 105, None)
+lieu("sucrerie", "Cold Chimney Quarters", p, 12)
+lieu("hameau_levee", "Roustabout Landing", bord_fleuve(90)[0] + bord_fleuve(90)[1] * 105, None)
 
 # ------------------------------------------------------------------ 11. milieux : poids fondus
 note("milieux")
@@ -1252,6 +1254,11 @@ sud = carte_sud.Sud(SimpleNamespace(
     X=X, Y=Y, X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, courbe_rive=courbe_rive, le_long=le_long, champ_ligne=champ_ligne,
     ville_poly=ville_poly, routes=[c for c, s in ROUTES3], rail=[c for c, s in RAIL3]), TYPES, None)
 col = sud.peindre(col)
+# bourgs, hameaux et fermes (tools/carte_villages.py) : plans et sol ; bâti et plantes après ceux du sud
+villages = carte_villages.Villages(SimpleNamespace(
+    X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, routes=[c for c, s in ROUTES3], rail=[c for c, s in RAIL3],
+    rues=sud.rues + sud.chemins, bati=BATI), TYPES)
+col = villages.peindre(col)
 # rues du Vieux Carré
 for bd in range(7):
     pts = [vc(s, bd * 110 + 2)[0] for s in np.linspace(0, 1420, 60)]
@@ -1585,6 +1592,7 @@ for k in range(1500):
 veg = np.concatenate(VEG)
 sud.E = E
 veg, BATI = sud.implanter(veg, BATI)
+veg, BATI = villages.implanter(veg, BATI, E)
 note("%d plantes et rochers" % len(veg))
 
 # ------------------------------------------------------------------ 14. enregistrement
@@ -1634,7 +1642,9 @@ pois = SORTIE.parent.parent / "data" / "carte" / "points_interet.json"
 res = carte_sentiers.Reseau(SimpleNamespace(
     X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genre=genre, milieu=milieu, noms=MILIEUX, zone_de=ZONE_DE, bati=BATI,
     gd=[le_long(GD, GDs, s, 205)[0] for s in np.linspace(0, GDs[-1], 24)], lieux=LIEUX,
-    pois=json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else [], zones=zones, adoucir=adoucir,
+    pois=[p_ for p_ in (json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else []) if p_.get("zone") != carte_iles.ZONE],
+    zones=zones, adoucir=adoucir,
+    habites=villages.habites,
     existant=[c[:, :2] for c, s in ROUTES3] + [c[:, :2] for c, s in SENT3] + sud.rues + sud.chemins))
 res.construire()
 ouvrages, ponts_res = res.finir()
@@ -1643,7 +1653,7 @@ col = res.peindre(col)
 veg = res.degager(veg)
 note("%d tracés, %.0f km, %d ouvrages, %d tours" % (len(res.traces), sum(t["long"] for t in res.traces) / 1000, len(ouvrages), res.tours))
 TRANS = [("A", "Esplanade", ROUTES3[0][0], 0.16), ("B", "Avenue St. Charles", ROUTES3[2][0], 0.06),
-         ("C", "Village de la levée", ROUTES3[2][0], 0.245), ("D", "Du bayou aux pinèdes", ROUTES3[0][0], 0.45),
+         ("C", "Roustabout Landing", ROUTES3[2][0], 0.245), ("D", "Du bayou aux pinèdes", ROUTES3[0][0], 0.45),
          ("E", "Du fleuve aux prairies", ROUTES3[2][0], 0.75), ("F", "Montée vers les neiges", SENT3[0][0], 0.6)]
 trans = []
 for lettre, nom, c, f in TRANS:
@@ -1687,11 +1697,39 @@ data = {
               "maison": [float(maison[0]), float(maison[1]), float(math.atan2(nn[1], nn[0]))]},
     "bati_types": TYPES, "especes": ESP, "milieux": MILIEUX,
     "reseau": res.exporter(), "ouvrages": ouvrages,
+    "rues_villages": [liste(c, 2) for c in villages.rues], "villages": villages.export(),
     "pirogues": [np.round(p, 1).tolist() for p in res.pirogues],
 }
+# ------------------------------------------------------------------ 15. les îles au large (tools/carte_iles.py)
+# La carte ci-dessus est finie ; la grille est maintenant agrandie vers le large, sans rien déplacer.
+note("îles au large")
+MILIEUX.append("iles")
+neige = np.dstack([np.clip(lim_tex / 4000.0, 0, 1), np.clip(W["rouges"], 0, 1), np.clip(W["gorges"], 0, 1)]).__mul__(255).astype(np.uint8)
+iles = carte_iles.Iles(SimpleNamespace(X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genre=genre, col=col, ceau=ceau, neige=neige, milieu=milieu))
+iles.relief()
+veg, BATI, habitants = iles.peupler(veg, BATI, TYPES, E, [c[:, :2] for c, s in ROUTES3], [c[:, :2] for c, s in RAIL3],
+                                    sud.rues + sud.chemins)
+pois_ = json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else []
+quais_i, sentiers_i, ouvrages_i, barques, fiches_i = iles.relier(pois_, habitants)
+veg = iles.degager(veg, sentiers_i)
+iles.milieux(MILIEUX)
+za = carte_iles.zone()
+centre_ = fiches_i[0]["centre"]
+zones.append({"num": za["num"], "nom": za["nom"], "xy": [float(centre_[0]), float(centre_[1])], "z": 4.0})
+X0, Y0, NX, NY = iles.X0, iles.Y0, iles.NX, iles.NY
+data.update({"boite": [X0, Y0, X0 + (NX - 1) * PAS, Y0 + (NY - 1) * PAS], "nx": NX, "ny": NY, "iles": fiches_i, "barques": barques,
+             "limite_marge": iles.def_["cadre"]["marge_limite"]})
+data["quais"] += quais_i
+data["reseau"] += sentiers_i
+data["ouvrages"] += ouvrages_i
+data["rues_villages"] += [liste(c, 2) for c in habitants.rues]
+data["villages"].update(habitants.export())
+h, eau, genre, col, ceau, neige, milieu = iles.h, iles.eau, iles.genre, iles.col, iles.ceau, iles.neige, iles.milieu
+note("%d îles, carte agrandie à %d x %d" % (len(fiches_i), NX, NY))
+
 (SORTIE / "monde.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 np.savez_compressed(SORTIE / "monde.npz", h=h.astype(np.float32), eau=eau.astype(np.float32), genre=genre,
-                    sol=col, ceau=ceau, neige=np.dstack([np.clip(lim_tex / 4000.0, 0, 1), np.clip(W["rouges"], 0, 1), np.clip(W["gorges"], 0, 1)]).__mul__(255).astype(np.uint8), veg=veg.astype(np.float32),
+                    sol=col, ceau=ceau, neige=neige, veg=veg.astype(np.float32),
                     bati=np.array(BATI, np.float32), milieu=milieu)
 note("monde.npz écrit")
 

@@ -1,0 +1,644 @@
+{
+ "note": "Îles au large (tools/carte_iles.py), zone 18. Coordonnées en mètres. « depart » : point de la grande terre d'où part la barque (ramené au rivage). « bati » : [genre, x, y, angle, longueur, largeur, hauteur, ce que c'est].",
+ "cadre": {
+  "ouest": 3200,
+  "est": 3200,
+  "sud": 3328,
+  "nord": 0,
+  "marge_limite": 600
+ },
+ "iles": [
+  {
+   "id": "ile_valse",
+   "nom": "Last Waltz Island",
+   "genre": "barriere",
+   "caractere": "île-barrière : dunes au large, lagunes à l'abri, village de pêcheurs sur pilotis, ruines d'un grand hôtel balnéaire emporté par un ouragan en plein bal",
+   "contour": [
+    [
+     -3150,
+     -8700
+    ],
+    [
+     -2400,
+     -8420
+    ],
+    [
+     -1400,
+     -8300
+    ],
+    [
+     -350,
+     -8360
+    ],
+    [
+     600,
+     -8500
+    ],
+    [
+     1420,
+     -8800
+    ],
+    [
+     1350,
+     -9060
+    ],
+    [
+     500,
+     -8970
+    ],
+    [
+     -400,
+     -8940
+    ],
+    [
+     -1400,
+     -8910
+    ],
+    [
+     -2400,
+     -8990
+    ],
+    [
+     -3080,
+     -8960
+    ]
+   ],
+   "debarcadere": [
+    -900,
+    -8330
+   ],
+   "depart": [
+    -900,
+    -5300
+   ],
+   "bati": [
+    [
+     "brique",
+     150,
+     -8720,
+     0.15,
+     30,
+     9,
+     6,
+     "aile écroulée de l'hôtel"
+    ],
+    [
+     "brique",
+     205,
+     -8690,
+     1.72,
+     18,
+     8,
+     4,
+     "salle de bal effondrée"
+    ],
+    [
+     "cheminee",
+     120,
+     -8690,
+     0,
+     4,
+     4,
+     14,
+     "cheminée de l'hôtel"
+    ],
+    [
+     "cheminee",
+     250,
+     -8735,
+     0,
+     4,
+     4,
+     9,
+     "cheminée brisée"
+    ]
+   ],
+   "faune": [
+    "pélican brun",
+    "sternes",
+    "mouette atricille",
+    "tortue caouanne",
+    "grand dauphin",
+    "crabes",
+    "raton laveur",
+    "pluviers et bécasseaux",
+    "mulet",
+    "crevettes"
+   ]
+  },
+  {
+   "id": "ile_sel",
+   "nom": "Salt Hill Island",
+   "genre": "dome",
+   "caractere": "dôme de sel : une colline boisée de chênes au-dessus des marais, la mine de sel et les jardins de piments rouges",
+   "contour": [
+    [
+     4550,
+     -7450
+    ],
+    [
+     5250,
+     -7050
+    ],
+    [
+     6050,
+     -7200
+    ],
+    [
+     6450,
+     -7750
+    ],
+    [
+     6250,
+     -8450
+    ],
+    [
+     5550,
+     -8750
+    ],
+    [
+     4800,
+     -8600
+    ],
+    [
+     4400,
+     -8100
+    ]
+   ],
+   "debarcadere": [
+    5000,
+    -7200
+   ],
+   "depart": [
+    5000,
+    -4600
+   ],
+   "bati": [
+    [
+     "hangar",
+     5660,
+     -7720,
+     0.4,
+     34,
+     14,
+     9,
+     "magasin à sel"
+    ],
+    [
+     "cheminee",
+     5690,
+     -7690,
+     0,
+     5,
+     5,
+     22,
+     "cheminée des chaudières"
+    ]
+   ],
+   "faune": [
+    "cerf de Virginie",
+    "raton laveur",
+    "alligator d'Amérique",
+    "grand héron",
+    "loutre de rivière",
+    "lapin des marais",
+    "colibri à gorge rubis",
+    "moustiques",
+    "mules",
+    "porc marron (razorback)"
+   ]
+  },
+  {
+   "id": "ile_plumes",
+   "nom": "Feather Island",
+   "genre": "marais",
+   "caractere": "sanctuaire d'oiseaux : un marais de chenaux et de saules, les colonies d'aigrettes et la cabane du gardien",
+   "contour": [
+    [
+     -10700,
+     -1750
+    ],
+    [
+     -9900,
+     -1550
+    ],
+    [
+     -9250,
+     -1900
+    ],
+    [
+     -9100,
+     -2550
+    ],
+    [
+     -9600,
+     -3050
+    ],
+    [
+     -10350,
+     -3100
+    ],
+    [
+     -10850,
+     -2550
+    ]
+   ],
+   "debarcadere": [
+    -9200,
+    -2300
+   ],
+   "depart": [
+    -6600,
+    -2400
+   ],
+   "bati": [
+    [
+     "pilotis",
+     -9480,
+     -2250,
+     0.2,
+     9,
+     7,
+     6,
+     "cabane du gardien"
+    ],
+    [
+     "cheminee",
+     -9900,
+     -2350,
+     0,
+     2,
+     2,
+     14,
+     "tour de guet de planches"
+    ]
+   ],
+   "faune": [
+    "grande aigrette et aigrette neigeuse",
+    "spatule rosée",
+    "ibis blanc",
+    "anhinga",
+    "héron tricolore",
+    "alligator d'Amérique",
+    "rat musqué",
+    "balbuzard"
+   ]
+  },
+  {
+   "id": "ile_lanterne",
+   "nom": "Lantern Island",
+   "genre": "phare",
+   "caractere": "rocher du phare : falaises, lande rase, la tour et la maison du gardien",
+   "contour": [
+    [
+     9850,
+     -250
+    ],
+    [
+     10250,
+     -60
+    ],
+    [
+     10700,
+     -250
+    ],
+    [
+     10750,
+     -700
+    ],
+    [
+     10350,
+     -950
+    ],
+    [
+     9950,
+     -780
+    ]
+   ],
+   "debarcadere": [
+    9900,
+    -600
+   ],
+   "depart": [
+    7600,
+    -1700
+   ],
+   "bati": [
+    [
+     "cheminee",
+     10450,
+     -420,
+     0,
+     7,
+     7,
+     34,
+     "tour du phare"
+    ],
+    [
+     "maison",
+     10400,
+     -470,
+     0.3,
+     14,
+     9,
+     7,
+     "maison du gardien"
+    ],
+    [
+     "grange",
+     10350,
+     -430,
+     1.9,
+     9,
+     6,
+     5,
+     "magasin à huile"
+    ]
+   ],
+   "faune": [
+    "sternes",
+    "cormoran",
+    "pélican brun",
+    "balbuzard",
+    "grand dauphin",
+    "crabes"
+   ]
+  },
+  {
+   "id": "ile_coquilles",
+   "nom": "Shell Mound Island",
+   "genre": "coquilles",
+   "caractere": "tertres de coquilles élevés par les peuples autochtones, grands chênes, bétail redevenu libre, bancs d'huîtres",
+   "contour": [
+    [
+     -7850,
+     -8350
+    ],
+    [
+     -7200,
+     -8050
+    ],
+    [
+     -6450,
+     -8100
+    ],
+    [
+     -5950,
+     -8450
+    ],
+    [
+     -6200,
+     -8900
+    ],
+    [
+     -7000,
+     -9000
+    ],
+    [
+     -7650,
+     -8800
+    ]
+   ],
+   "debarcadere": [
+    -6700,
+    -8100
+   ],
+   "depart": [
+    -5900,
+    -5900
+   ],
+   "bati": [],
+   "faune": [
+    "vaches et veaux",
+    "chevaux",
+    "porc marron (razorback)",
+    "huîtres et moules",
+    "tortue à dos diamanté",
+    "pygargue à tête blanche",
+    "raton laveur",
+    "mocassin d'eau"
+   ]
+  },
+  {
+   "id": "ile_phoques",
+   "nom": "Seal Stacks",
+   "genre": "roches",
+   "caractere": "aiguilles de roche battues par la houle au nord-ouest : phoques, macareux, une cabane de chasseurs de phoques abandonnée",
+   "pics": [
+    [
+     -9850,
+     4650,
+     260,
+     52
+    ],
+    [
+     -10250,
+     4950,
+     130,
+     38
+    ],
+    [
+     -9500,
+     5050,
+     110,
+     30
+    ],
+    [
+     -10100,
+     4250,
+     150,
+     24
+    ],
+    [
+     -9400,
+     4350,
+     90,
+     41
+    ],
+    [
+     -10450,
+     4550,
+     70,
+     18
+    ]
+   ],
+   "debarcadere": [
+    -9650,
+    4550
+   ],
+   "depart": [
+    -7300,
+    3000
+   ],
+   "bati": [
+    [
+     "cabane",
+     -9830,
+     4600,
+     0.5,
+     8,
+     6,
+     4,
+     "cabane de chasseurs de phoques abandonnée"
+    ]
+   ],
+   "faune": [
+    "phoque",
+    "otarie",
+    "macareux",
+    "cormoran",
+    "sternes",
+    "orques"
+   ]
+  },
+  {
+   "id": "ile_poudre",
+   "nom": "Powder Key",
+   "genre": "fort",
+   "caractere": "îlot plat avec une batterie côtière de briques abandonnée, figuiers de Barbarie et hérons",
+   "contour": [
+    [
+     9450,
+     -4350
+    ],
+    [
+     9900,
+     -4250
+    ],
+    [
+     10250,
+     -4550
+    ],
+    [
+     10050,
+     -4950
+    ],
+    [
+     9600,
+     -4900
+    ],
+    [
+     9400,
+     -4650
+    ]
+   ],
+   "debarcadere": [
+    9500,
+    -4500
+   ],
+   "depart": [
+    5300,
+    -3600
+   ],
+   "bati": [
+    [
+     "brique",
+     9830,
+     -4620,
+     0.0,
+     34,
+     8,
+     5,
+     "rempart de la batterie"
+    ],
+    [
+     "brique",
+     9850,
+     -4570,
+     1.57,
+     20,
+     7,
+     4,
+     "casemate"
+    ],
+    [
+     "brique",
+     9780,
+     -4670,
+     0.0,
+     12,
+     9,
+     4,
+     "poudrière"
+    ]
+   ],
+   "faune": [
+    "grand héron",
+    "anole vert",
+    "couleuvres (rayée, verte, roi)",
+    "lapin à queue blanche",
+    "mouette atricille",
+    "frégate"
+   ]
+  },
+  {
+   "id": "ile_pelicans",
+   "nom": "Pelican Bar",
+   "genre": "banc",
+   "caractere": "long banc de sable nu : pélicans, carcasse d'un vapeur échoué, bois flotté",
+   "contour": [
+    [
+     2500,
+     -8950
+    ],
+    [
+     2950,
+     -8780
+    ],
+    [
+     3550,
+     -8820
+    ],
+    [
+     3900,
+     -9000
+    ],
+    [
+     3400,
+     -9060
+    ],
+    [
+     2800,
+     -9080
+    ]
+   ],
+   "debarcadere": [
+    3050,
+    -8800
+   ],
+   "depart": [
+    4600,
+    -8100
+   ],
+   "bati": [
+    [
+     "coque",
+     3300,
+     -8950,
+     0.35,
+     34,
+     9,
+     6,
+     "carcasse de vapeur"
+    ]
+   ],
+   "faune": [
+    "pélican brun",
+    "sternes",
+    "bec-en-ciseaux",
+    "huîtrier d'Amérique",
+    "requin bouledogue",
+    "raie pastenague"
+   ]
+  }
+ ],
+ "zone": {
+  "num": 18,
+  "nom": "Îles du large",
+  "saison": "été",
+  "haut_lieu": "La salle de bal de Last Waltz Island au couchant",
+  "flore": "oyats, chênes verts couchés par le vent, palmiers nains, roseaux, cyprès et saules des mares, figuiers de Barbarie, lande du rocher du phare",
+  "faune": "pélican brun, sternes, mouette atricille, tortue caouanne, grand dauphin, crabes, raton laveur, pluviers et bécasseaux, mulet, crevettes, cerf de Virginie, alligator d'Amérique, grand héron, loutre de rivière, lapin des marais, colibri à gorge rubis, moustiques, mules, porc marron (razorback), grande aigrette et aigrette neigeuse, spatule rosée, ibis blanc, anhinga, héron tricolore, rat musqué, balbuzard, cormoran, vaches et veaux, chevaux, huîtres et moules, tortue à dos diamanté, pygargue à tête blanche, mocassin d'eau, phoque, otarie, macareux, orques, anole vert, lapin à queue blanche, frégate, bec-en-ciseaux, huîtrier d'Amérique, requin bouledogue, raie pastenague, couleuvres",
+  "moment": "le couchant, quand les bateaux rentrent"
+ }
+}
