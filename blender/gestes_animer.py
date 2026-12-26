@@ -15,6 +15,7 @@ import sys
 
 import bpy
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
@@ -76,6 +77,13 @@ def entre(cles, t):
         if t <= t1:
             return v0, v1, lisse((t - t0) / max(t1 - t0, 1e-6), al)
     return cles[-1][1], cles[-1][1], 0.0
+
+
+OEIL = Vector((.085, -.032, .07))                      # œil droit, depuis la base du crâne
+# épaulé : haussement et avancée de l'épaule (degrés), limites du cou penché et de la tête inclinée, direction des coudes, plaque de couche
+# « creux » : vers le sternum et au-dessus de l'articulation ; l'avant se mesure sur la peau du personnage (`Rig.creux_peau`)
+EPAULE = {"monte": 14.0, "avance": 12.0, "penche": (-10.0, 42.0), "roulis": (-8.0, 18.0), "creux": (.08, .02), "jeu": .018, "couche": .035, "tendu": .85,
+          "coudes": {"d": (-.2, -.75, -.65), "g": (.1, .2, -1.0)}, "torsion": .45}
 
 
 class Rig:
@@ -140,6 +148,29 @@ class Rig:
             n = a_u.cross(f_u) if c == "d" else f_u.cross(a_u)
             self.main[c] = (f_u, a_u, n.normalized(), f.length)
         self.objet_q = self.Q["objet"]
+        self.creux = self.creux_peau()
+
+    def creux_peau(self):
+        """Creux de l'épaule droite au repos, depuis l'articulation : on vise la poitrine de face pour trouver la peau."""
+        ep = self.P[self.r["bras_d"]]
+        dedans, haut = EPAULE["creux"]
+        depart = ep + Vector((.5, dedans, haut))
+        loin = []
+        for m in (x for x in self.arm.children if x.type == "MESH"):
+            mw = self.c2m.inverted() @ m.matrix_world
+            arbre = BVHTree.FromPolygons([mw @ v.co for v in m.data.vertices], [list(q.vertices) for q in m.data.polygons])
+            touche = arbre.ray_cast(depart, Vector((-1, 0, 0)), 1.0)[0]
+            if touche:
+                loin.append(touche.x - ep.x)
+        return Vector((max(loin) if loin else .06, dedans, haut))
+
+    def creux_de(self, epaule, q_tronc):
+        """Le creux de l'épaule posée, à un doigt devant la peau (la plaque de couche est plate, la poitrine tournée)."""
+        # la profondeur est comptée le long du canon : tournée avec le buste, elle écarterait la crosse de l'œil
+        # à plat ventre, ce qui est devant la crosse n'est plus la poitrine mais le dessus de l'épaule, moins loin
+        couche = min(max((1 - (q_tronc @ Z).z) / .8, 0.0), 1.0)
+        avant = (self.creux.x + EPAULE["jeu"]) * (1 - couche) + EPAULE["couche"] * couche
+        return epaule + q_tronc @ Vector((0, self.creux.y, self.creux.z)) + Vector((avant, 0, 0))
 
     # ---- pose ----
     def pose(self, buste):
@@ -225,6 +256,53 @@ class Scene:
             nom = self.os[nom]["parent"]
         return P
 
+    def epauler(self, poids, q_bassin, bassin, q_buste, q_tete):
+        """Arme épaulée : l'épaule monte et avance un peu, le cou se penche et la tête s'incline jusqu'à ce que l'œil droit tombe sur la
+        ligne de visée d'une crosse calée au creux de l'épaule. Renvoie les rotations imposées (cou, tête, clavicules)."""
+        rig, R = self.rig, self.rig.r
+        colonne, cou, tete = list(R["colonne"]), R["cou"], R["tete"]
+        clav = {c: rig.parent[R[f"bras_{c}"]] for c in "dg"}
+        qt = q_buste(1)
+
+        def quat(n):                                         # écart de rotation d'un os du tronc par rapport au repos
+            if n in colonne:
+                return q_buste((colonne.index(n) + 1) / len(colonne))
+            return q_bassin if n == R["bassin"] else quat(rig.parent[n])
+
+        def pos(n):
+            if n == R["bassin"]:
+                return bassin
+            p = rig.parent[n]
+            return pos(p) + (quat(p) @ rig.Q[p]) @ rig.off[n]
+
+        base_cou = pos(cou)
+        cou0 = qt.slerp(q_tete, .5)
+        hausse = {"d": Quaternion(X, math.radians(-EPAULE["monte"])) @ Quaternion(Z, math.radians(EPAULE["avance"])),
+                  "g": Quaternion(Z, math.radians(-EPAULE["avance"] * .5))}
+        ecart = self.points["visee"] - self.points["crosse"]
+
+        def essai(penche, roulis):
+            qn = Quaternion(Y, math.radians(penche)) @ Quaternion(X, math.radians(roulis * .6)) @ cou0
+            qh = Quaternion(Y, math.radians(penche * .2)) @ Quaternion(X, math.radians(roulis)) @ q_tete
+            oeil = base_cou + (qn @ rig.Q[cou]) @ rig.off[tete] + qh @ OEIL
+            qc = qt @ hausse["d"]
+            ep = base_cou + (qn @ rig.Q[cou]) @ rig.off[clav["d"]] + (qc @ rig.Q[clav["d"]]) @ rig.off[R["bras_d"]]
+            creux = rig.creux_de(ep, qt)
+            return qn, qh, Vector((oeil.y - (creux.y + ecart.y), oeil.z - (creux.z + ecart.z + .008), 0))
+
+        p, r = 10.0, 8.0
+        for _ in range(8):                                   # deux inconnues (pencher, incliner), deux écarts : Newton
+            f = essai(p, r)[2]
+            dp, dr = (essai(p + 1, r)[2] - f), (essai(p, r + 1)[2] - f)
+            det = dp.x * dr.y - dr.x * dp.y
+            if abs(det) < 1e-9:
+                break
+            p = min(max(p - (f.x * dr.y - dr.x * f.y) / det, EPAULE["penche"][0]), EPAULE["penche"][1])
+            r = min(max(r - (dp.x * f.y - f.x * dp.y) / det, EPAULE["roulis"][0]), EPAULE["roulis"][1])
+        qn, qh, _ = essai(p, r)
+        return {cou: cou0.slerp(qn, poids), tete: q_tete.slerp(qh, poids),
+                **{clav[c]: cou0.slerp(qt @ hausse[c], poids) for c in "dg"}}
+
     def posture(self, t):
         g = self.g
         cles = [(k[0], G.POSTURES[k[1]], "doux") for k in g.get("postures", [[0, g["posture"]]])]
@@ -263,6 +341,9 @@ class Scene:
             return (q_bassin @ Quaternion(Z, math.radians(buste[1] * f)) @ Quaternion(Y, math.radians((post["buste"] + buste[0] + souffle * 1.1) * f))
                     @ Quaternion(X, math.radians(buste[2] * f)))
         q_tete = rot(tete[0] + post["lacet"] * 0.0, tete[1], tete[2])
+        u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g["objet"]], t)
+        epaule = min(max((u["ancre"] == "creux") * (1 - w) + (v["ancre"] == "creux") * w, 0.0), 1.0)
+        impose = self.epauler(epaule, q_bassin, bassin, q_buste, q_tete) if epaule > 0 else {}
         jambes = {R[f"cuisse_{c}"]: c for c in "dg"}
         bas = {R[f"jambe_{c}"]: c for c in "dg"}
         pieds = {R[f"pied_{c}"]: c for c in "dg"}
@@ -271,7 +352,9 @@ class Scene:
         for n in rig.ordre:
             if n in membres or (rig.parent[n] and rig.parent[n] not in P):
                 continue                                    # les bras, leurs doigts et ce qui en descend viennent après
-            if n == R["bassin"]:
+            if n in impose:
+                place(n, impose[n] @ rig.Q[n])
+            elif n == R["bassin"]:
                 place(n, q_bassin @ rig.Q[n], bassin)
             elif n in colonne:
                 place(n, q_buste((colonne.index(n) + 1) / len(colonne)) @ rig.Q[n])
@@ -306,12 +389,15 @@ class Scene:
         haut = q_buste(1)
         col0, col1 = P[colonne[0]], P[colonne[-1]]
         ep_d, ep_g = (P[rig.parent[R[f"bras_{c}"]]] + Q[rig.parent[R[f"bras_{c}"]]] @ rig.off[R[f"bras_{c}"]] for c in "dg")
-        oeil = P[R["tete"]] + q_tete @ Vector((.085, -.032, .07))
+        q_vue = impose.get(R["tete"], q_tete)
+        oeil = P[R["tete"]] + q_vue @ OEIL
         a = {"monde": Vector((0, 0, 0)), "sol": Vector((.30, -.18, 0)), "bassin": bassin,
              "hanche_d": bassin + yaw @ Vector((.02, -.17, .07)), "hanche_g": bassin + yaw @ Vector((.02, .17, .07)),
              "cuisse_d": bassin + yaw @ Vector((0, -.23, -.05)), "cuisse_g": bassin + yaw @ Vector((0, .23, -.05)),
              "ventre": col0 + haut @ Vector((.13, 0, .02)), "poitrine": col1 + haut @ Vector((.14, 0, .04)), "dos": col1 + haut @ Vector((-.11, 0, .10)),
-             "epaule_d": ep_d, "epaule_g": ep_g, "tete": P[R["tete"]], "oeil": oeil, "joue": Vector((ep_d.x + .05, oeil.y - .012, oeil.z - .008))}
+             "epaule_d": ep_d, "epaule_g": ep_g, "creux": rig.creux_de(ep_d, haut), "tete": P[R["tete"]], "oeil": oeil, "joue": Vector((ep_d.x + .05, oeil.y - .012, oeil.z - .008))}
+
+        self.ancres = a
 
         # objet
         def pose_objet(k):
@@ -373,11 +459,14 @@ class Scene:
 
             def glisse(k, e):
                 """Trop loin du fût : la main recule le long de l'arme jusqu'à pouvoir le tenir."""
-                if k.get("sur") != "main_gauche" or (e[0] - S_).length <= portee:
+                porte = portee * (1 - (1 - EPAULE["tendu"]) * epaule)      # épaulé : coude gauche plié, pas bras tendu
+                poignee = bool(epaule) and c == "g" and "suit" in k          # pompe, levier : la main tient l'arrière de la pièce
+                if not (k.get("sur") == "main_gauche" or poignee) or (e[0] - S_).length <= porte:
                     return e
                 axe = obj_q @ X
                 recul = 0.0
-                while (e[0] - axe * recul - S_).length > portee and recul < self.points["prise"].x + self.point("main_gauche").x - .13:
+                butee = .05 if poignee else self.points["prise"].x + self.point("main_gauche").x - (.13 - .05 * epaule)
+                while (e[0] - axe * recul - S_).length > porte and recul < butee:
                     recul += .01
                 return (e[0] - axe * recul,) + e[1:]
             e0, e1 = glisse(u, e0), glisse(v, e1)
@@ -391,6 +480,8 @@ class Scene:
             pole = Vector((-.15, signe * 1.0, -.15)).lerp(Vector((-.28, signe * .55, -.78)), bas_)
             if post["bascule"] > 45:                       # à plat ventre, les coudes restent au sol
                 pole = Vector((-.1, signe * .8, -.6))
+            if epaule and post["bascule"] <= 45:           # épaulé : coude droit bas et un peu écarté, coude gauche sous le fût
+                pole = pole.lerp(rot(post["lacet"]) @ Vector(EPAULE["coudes"][c]), epaule)
             coude, fin, pl = rig.deux_os(S, poignet, rig.L[c][0], rig.L[c][1], pole)
             if (fin - poignet).length > .001 and e0[3] and e1[3]:
                 erreurs[c] = (fin - poignet).length
@@ -400,6 +491,9 @@ class Scene:
             place(avant)
             pouce = q_main @ a_r
             q_av = vers(rig.P[main] - rig.P[avant], a_r, fin - P[avant], pouce * .8 - pl * .2)
+            if epaule:                                  # sans os de torsion, l'avant-bras n'en prend qu'une part : le coude ne s'écrase pas
+                q_pli = (q_bras @ (rig.P[main] - rig.P[avant])).rotation_difference(fin - P[avant]) @ q_bras
+                q_av = q_av.slerp(q_pli, epaule * (1 - EPAULE["torsion"]))
             place(avant, q_av @ rig.Q[avant])
             place(main, q_main @ rig.Q[main])
             for i, doigt in enumerate(R[f"doigts_{c}"]):
@@ -545,6 +639,13 @@ def fiches_armes():
     return base, gestes, variantes
 
 
+def fiches_objets():
+    """Objets du quotidien (`--catalogue objets`) : même forme que les armes ; `objets_gestes` ajoute ses postures et ses prises."""
+    import objets_gestes as OG
+    with open(os.path.join(OG.DATA, "gestes_secteur.json"), encoding="utf-8") as fh:
+        return OG.lit(), json.load(fh)["objets"], {}
+
+
 def fiche_de(nom, base, variantes):
     if nom in base:
         return base[nom], nom
@@ -643,10 +744,11 @@ def main():
     ap.add_argument("--film", type=int, default=0, help="nombre d'images par geste, sous deux angles (out/.../film/)")
     ap.add_argument("--controle", default="", help="fichier JSON des défauts mesurés image par image")
     ap.add_argument("--vue", default="droite", choices=("droite", "gauche", "face", "profil"))
-    ap.add_argument("--out", default=os.path.join(RACINE, "out", "armes", "gestes"))
+    ap.add_argument("--catalogue", default="armes", choices=("armes", "objets"), help="« objets » : ceux de data/modeles (--armes les nomme aussi)")
+    ap.add_argument("--out", default="", help="défaut : out/armes/gestes (objets : out/modeles/gestes)")
     o = ap.parse_args(a)
-    o.out = os.path.abspath(o.out)
-    base, gestes, variantes = fiches_armes()
+    o.out = os.path.abspath(o.out or os.path.join(RACINE, "out", "modeles" if o.catalogue == "objets" else "armes", "gestes"))
+    base, gestes, variantes = fiches_objets() if o.catalogue == "objets" else fiches_armes()
     noms = [n for n in o.armes.split(",") if n] or list(gestes)
     motifs = o.gestes.split(",")
     bpy.ops.wm.read_factory_settings(use_empty=True)

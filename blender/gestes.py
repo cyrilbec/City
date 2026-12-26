@@ -16,6 +16,7 @@ ANCRES = {
     "poitrine": "devant le sternum",
     "epaule_d": "épaule droite", "epaule_g": "épaule gauche",
     "tete": "base du crâne", "oeil": "œil droit",
+    "creux": "creux de l'épaule droite : la plaque de couche d'une arme épaulée s'y cale ; la tête descend alors jusqu'à la ligne de visée",
     "joue": "à hauteur et à l'aplomb de l'œil droit, en arrière au droit de l'épaule : la ligne de visée d'une arme épaulée y passe",
     "dos": "entre les omoplates, derrière", "cuisse_d": "le long de la cuisse droite", "cuisse_g": "le long de la cuisse gauche",
 }

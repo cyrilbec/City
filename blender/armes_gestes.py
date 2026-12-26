@@ -24,7 +24,7 @@ def os_de(fiche):
 # ---------- poses de l'objet selon la famille ----------
 def poses(cat):
     if cat == "arme_d_epaule":
-        return {"vise": ("joue", (0, 0, 0), (0, 0, 0), "ligne"), "hanche": ("hanche_d", (.20, .06, .06), (3, 1, 0)),
+        return {"vise": ("creux", (0, 0, 0), (0, 0, 0), "crosse"), "hanche": ("hanche_d", (.20, .06, .06), (3, 1, 0)),
                 "bas": ("ventre", (.06, -.10, .02), (26, -30, 0)), "porte": ("poitrine", (.10, -.10, -.18), (50, 36, 0)),
                 "manie": ("ventre", (.14, -.11, .12), (22, 14, 0)), "range": ("dos", (.02, -.14, -.22), (90, 66, 0)),
                 "epaule": ("epaule_d", (.18, -.01, -.14), (180, 34, 0))}

@@ -42,6 +42,19 @@ Animations dans `out/armes/gestes/A_<arme>.glb` (un clip par geste). Options : `
 
 Allures d'arrivée : `doux` (défaut), `sec` (frappe, recul), `rebond` (dépasse puis revient), `chute`, `lin`.
 
+## Épauler
+
+Une arme d'épaule en visée pose sa crosse sur l'ancre `creux` (catégorie `arme_d_epaule`, pose `vise`). `gestes_animer.py` (`EPAULE`,
+`Scene.epauler`, `Rig.creux_peau`) calcule alors, sans rien à écrire dans le geste :
+
+- le creux sur la peau du personnage (mesuré, donc différent d'un personnage à l'autre) ; un peu moins en avant à plat ventre ;
+- l'épaule droite montée et avancée, le cou et la tête inclinés (18° au plus) jusqu'à la ligne de visée ;
+- les coudes, le bras gauche plié (la main recule sur le fût ou sur la pompe) et la torsion de l'avant-bras répartie.
+
+Quatre passes (26/12/2026), images et défauts de chacune dans `out/armes/passes_epaule/` (`p0` = avant). Crosse à 0 à 2 cm de la peau debout
+(elle était au cou), 2 à 5 cm à plat ventre ; œil à 2 cm de la ligne de visée. Restent : coude droit un peu anguleux, et main gauche qui
+n'atteint pas la pompe au réarmement couché ou accroupi.
+
 ## Pour un objet qui n'est pas une arme
 
 Écrire un catalogue (par exemple `objets_gestes.py`) avec `gestes.geste`, `objet`, `sur`, `corps`. Le moteur attend de la fiche de l'objet :
@@ -75,7 +88,7 @@ puis `tools/armes_unreal_vues.py` dans l'éditeur **avec fenêtre** (voir son en
 
 - 24 armes : dimensions, centre, bouche du canon, os et durées des animations conformes (écart d'un millimètre au plus).
 - Personnage : 1,82 m, 82 os ; mains et os `objet` aux mêmes positions que dans Blender, en GLB comme en FBX.
-- Vu en images : visée debout, à genoux, couché, verrou, rechargement du revolver, coup de couteau, mitrailleuse servie.
+- Vu en images : visée debout, à genoux, couché (avec le nouvel épaulé), verrou, rechargement du revolver, coup de couteau, mitrailleuse servie.
 - Non essayé : le jeu lui-même (attache en direct, superposition à la marche, sons), le squelette des passants, les variantes.
 
 ## État (26/12/2026) : quatre passes jugées en mouvement

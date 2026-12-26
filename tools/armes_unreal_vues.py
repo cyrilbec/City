@@ -20,7 +20,8 @@ EAL = unreal.EditorAssetLibrary
 # arme, geste, instants (fraction de la durée)
 PLAN = [("revolver", "visee", (.2,)), ("revolver", "recharger", (.3, .55)), ("revolver", "repos", (.1,)),
         ("fusil_verrou", "visee", (.2,)), ("fusil_verrou", "rearmer", (.2, .45, .7)), ("fusil_verrou", "visee_couche", (.2,)),
-        ("fusil_verrou", "visee_genou", (.2,)), ("couteau_chasse", "taille_droite", (.15, .45, .7)), ("mitrailleuse", "servir", (.2,))]
+        ("fusil_verrou", "visee_genou", (.2,)), ("fusil_verrou", "viser", (.35, 1.0)),
+        ("fusil_verrou", "rearmer_en_joue", (.45,)), ("couteau_chasse", "taille_droite", (.15, .45, .7)), ("mitrailleuse", "servir", (.2,))]
 VUES = {"profil": ((-300, 30, 105), 0), "trois_quarts": ((-190, 250, 150), 0), "face": ((0, 330, 120), 0)}
 
 
@@ -147,7 +148,7 @@ def main():
                         cc.capture_scene()
                         yield 4
                     unreal.RenderingLibrary.export_render_target(monde, cible, str(SORTIE), f"{nom}__{ident}__{int(u * 100):02d}__{vue}.png")
-                if ident in ("visee", "recharger", "rearmer", "servir"):      # gros plan sur les mains, côté droit
+                if ident.startswith(("visee", "recharger", "rearmer", "servir")):      # gros plan sur les mains, côté droit
                     centre = main_
                     l = centre + unreal.Vector(-110, 90, 45)
                     cam.set_actor_location_and_rotation(l, unreal.MathLibrary.find_look_at_rotation(l, centre), False, False)
