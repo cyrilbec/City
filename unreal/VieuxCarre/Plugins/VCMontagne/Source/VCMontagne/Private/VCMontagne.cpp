@@ -204,9 +204,9 @@ UInstancedStaticMeshComponent* UVCMontagneSousSysteme::Copies(const FString& Nom
 	if (bLoin) { C->bVisibleInRayTracing = false; C->SetCastShadow(false); }
 	if (bHerbe) { C->SetCastShadow(Nom.StartsWith(TEXT("mt_jonc"))); C->SetCullDistances(9000, 11000); }
 	if (bPlante) C->SetCullDistances(20000, 24000);
-	if (bCail) C->SetCullDistances(25000, 30000);
+	if (bCail) C->SetCullDistances(11000, 14000);          // des pierres de quelques décimètres : invisibles au-delà
 	if (Nom.StartsWith(TEXT("mt_caillou_c")) || Nom.StartsWith(TEXT("mt_racine"))) { C->SetCullDistances(6000, 7500); C->bAffectDistanceFieldLighting = false; }
-	if (Commence(Nom, { TEXT("mt_roc") })) C->SetCullDistances(32000, 38000);          // les blocs du torrent, par milliers
+	if (Commence(Nom, { TEXT("mt_roc") })) C->SetCullDistances(17000, 21000);          // les blocs du torrent, par milliers
 	if (bArbre || bPlante) { C->WorldPositionOffsetDisableDistance = bArbre ? 9000 : 4000; C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Rigid; }
 	if (bHerbe) C->WorldPositionOffsetDisableDistance = 3500;
 	const bool bEau = Commence(Nom, { TEXT("mt_flume") });          // l'eau du bief du moulin

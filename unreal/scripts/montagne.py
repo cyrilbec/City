@@ -120,7 +120,7 @@ ECHANTILLONS = []
 def maitre_sol():
     """Litière de feuilles, mousse, pré, sentier, galets des rives et rocher des pentes, mêlés d'après la couleur de sommet (R sentier, G pré, B humide)
     et la pente. Au loin, le sol prend l'aspect d'un couvert d'arbres (couronnes de toutes les couleurs), pour les crêtes sans arbres posés."""
-    t = photos(L="forest_leaves_02", F="forest_leaves_04", G="aerial_grass_rock", S="rocky_trail_02", P="dry_river_pebbles", R="rock_boulder_dry", K="mossy_rock", W="river_small_rocks", H="lichen_rock", E="forrest_ground_01")
+    t = photos(L="forest_leaves_02", G="aerial_grass_rock", S="rocky_trail_02", P="dry_river_pebbles", R="rock_boulder_dry", K="mossy_rock", W="river_small_rocks", E="forrest_ground_01")
     m, g = nouveau("M_MSol", tangent_space_normal=False)
     brut = g.tex
     def tex_(*a, **k):          # tous les échantillons du sol sont retenus : ils passeront en échantillonneur partagé
@@ -137,13 +137,13 @@ def maitre_sol():
     T = lambda q, s, ech: g.tex(q + "t" + str(ech), t[q], s, uv / float(ech))
     gris = lambda C, k, nom: g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, K);", dict(C=C, K=g.k_(k)), 3, nom)
     litiere = T("LC", "color", 230) * g.lerp((.72, .60, .50), (1.05, .90, .70), n.r)
-    litiere2 = T("FC", "color", 300) * (.80, .70, .62)
+    litiere2 = litiere * (.74, .66, .60)
     litiere = g.lerp(litiere, litiere2, g.ss(.40, .62, n.b))
     litiere = gris(litiere, .82, "litiere_sourde")
     mousse = T("KC", "color", 170) * (.55, .90, .32)
     litiere = g.lerp(litiere, mousse, g.ss(.62, .80, n.g_) * g.ss(.40, .65, n.r))
     # le pré : deux échelles croisées (pas de motif répété vu d'en haut), des plages de paille, d'herbe sèche brune et de terre
-    pre = g.lerp(T("GC", "color", 420), g.tex("GCl", t["GC"], "color", g.app(uv.g_, uv.r * -1.0) / 1370.), .45)
+    pre = T("GC", "color", 420)
     pre = g.lerp(pre, T("EC", "color", 290), g.ss(.42, .70, n.a) * .7)
     pre = gris(pre, .42, "pre_sourd")
     taches = g.custom(BRUIT + """float2 p=WP.xy; float a=s.n(p*.00115)*.6+s.n(p*.0067+3)*.4, b=s.n(p*.0031+9)*.65+s.n(p*.022)*.35;
@@ -164,7 +164,7 @@ return c*(.80+.40*s.n(p*.011+5));""", dict(WP=WP), 3, "taches_pre")
     tri = g.custom("float3 f=normalize(cross(ddy(WP), ddx(WP))); float3 w=pow(abs(f)+.001, 5); return w/(w.x+w.y+w.z);", dict(WP=WP), 3, "faces")
     trois = lambda q, nom, e: (g.tex(nom + "x", t[q], "color", ux / e) * tri.r + g.tex(nom + "y", t[q], "color", uy / e) * tri.g_ + g.tex(nom + "z", t[q], "color", uv / e) * tri.b)
     roc = trois("RC", "R", 620.) * (.52, .50, .46)
-    roc = g.lerp(roc, trois("HC", "H", 480.) * (1.05, 1.02, .95), g.custom(BRUIT + "return smoothstep(.40,.66, s.n(WP.xy*.0019+WP.z*.0033)*.65+s.n(WP.xz*.0067+WP.y*.005)*.35);", dict(WP=WP), 1, "lichen"))
+    roc = g.lerp(roc, roc * (1.55, 1.62, 1.45), g.custom(BRUIT + "return smoothstep(.40,.66, s.n(WP.xy*.0019+WP.z*.0033)*.65+s.n(WP.xz*.0067+WP.y*.005)*.35);", dict(WP=WP), 1, "lichen"))
     grain = g.custom(BRUIT + "float a=s.n(float2(WP.x+WP.y, WP.z*1.7)*.011), b=s.n(float2(WP.x-WP.y, WP.z)*.037+9); return .62+.78*(a*.6+b*.4);", dict(WP=WP), 1, "grain")
     roc = roc * grain * g.lerp((.82, .82, .84), (1.08, 1.03, .95), n.r)
     # (grain et mousse calculés : des lectures de texture en moins, la matière du sol est la plus chère de la carte)
@@ -172,6 +172,8 @@ return c*(.80+.40*s.n(p*.011+5));""", dict(WP=WP), 3, "taches_pre")
     roc = g.lerp(roc, mouss_r, g.custom(BRUIT + "return smoothstep(.50,.74, s.n(WP.xy*.0023+WP.z*.0041+7)*.65+s.n(WP.xz*.009+WP.y*.007)*.35 + F.z*.16);", dict(WP=WP, F=tri), 1, "taches_roc"))
     masques = g.custom(BRUIT + """float2 p=WP.xy;
 float pente=sqrt(saturate(1-N.z*N.z))/max(N.z,.05);
+float3 f=normalize(cross(ddy(WP), ddx(WP)));          // à la lèvre d'un à-pic la normale lissée dit « plat » : la face réelle tranche
+pente=max(pente, smoothstep(.85,1.7,sqrt(saturate(1-f.z*f.z))/max(abs(f.z),.05))*1.45);
 float roc=smoothstep(.82,1.22,pente+(s.n(p*.0031)-.5)*.55+(s.n(p*.017)-.5)*.25);
 float sen=smoothstep(.25,.65,M.r+(s.n(p*.021)-.5)*.35);
 float pre=smoothstep(.30,.70,M.g+(s.n(p*.008)-.5)*.45);
