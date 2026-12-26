@@ -94,7 +94,7 @@ puis `tools/armes_unreal_vues.py` dans l'éditeur **avec fenêtre** (voir son en
 ## État (26/12/2026) : quatre passes jugées en mouvement
 
 Images et corrections de chaque passe : `out/armes/passes_gestes/`. Mesures sur les 941 gestes à la 4e passe : aucun pied qui glisse ; aucune
-arme n'entre de plus de 4 cm dans le buste (depuis l'épaulé, mesure refaite le 26/12) ; 69 gestes où une main reste à plus de 3 cm de sa prise, 13 cm au
+arme n'entre de plus de 4 cm dans le buste (depuis l'épaulé, mesure refaite le 26/12) ; 69 gestes où une main reste à plus de 3 cm de sa prise, 14 cm au
 pire (ramasser, enrayage, pompe couchée, bouche du mortier) ; à-coups de 31 cm par image au plus (les frappes).
 
 **Limites** : environ 50 gestes vus en film, les autres seulement mesurés ; doigts approximatifs, non ajustés à chaque poignée ; les jambes ne
