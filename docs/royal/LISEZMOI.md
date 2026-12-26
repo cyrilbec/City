@@ -22,7 +22,7 @@ Travail préparé le 26/12/2026 d'après la bible d'histoire de l'utilisateur. *
 | `TON_ADULTE.md` | décision du 26/12/2026 : sexe, gore, violence, voie sale ; ce qui change dans la bible, ce qui reste hors du jeu | |
 | `DILEMMES.md` | les huit croisées, choix sans bonne réponse (X1 à X8) | |
 | `MEMOIRE.md` | ce que le jeu retient des actions passées, et ce que cela change aux dialogues, aux choix et aux réactions | |
-| `scenes/` | scènes écrites en entier, dialogues compris. `3.3_le_cercueil.md` est la **scène étalon** : première version, à valider avant de servir de modèle | |
+| `scenes/` | scènes écrites en entier, dialogues compris. `3.3_le_cercueil.md` est la **scène étalon**, validée par l'utilisateur le 26/12/2026 : toute nouvelle scène suit sa présentation et son ton | |
 
 **Par où commencer** : `QUESTIONS.md`. Onze points sont de vraies contradictions du canon ; les réponses choisies ici conditionnent tout le reste. Puis `TON_ADULTE.md`, qui change le ton de l'ensemble.
 
@@ -68,7 +68,7 @@ La bible ne donne pas de chiffres. Ceux-ci servent à écrire des contenus compa
 1. Trancher les points de `QUESTIONS.md` (au moins 1, 3, 8, 9, 10, 11, 19, 20, 25, 31 et 33).
 2. Écrire la fiche du dernier casse (question 15).
 3. Écrire en vieilles affaires complètes (version racontée, par qui, où ; version jouable) les quatre griefs et le casse 21.
-4. Dialogues : une seule scène est écrite (`scenes/3.3_le_cercueil.md`, à valider) ; ailleurs, les répliques des fiches sont des échantillons de voix.
+4. Dialogues : une seule scène est écrite (`scenes/3.3_le_cercueil.md`, validée comme modèle le 26/12/2026) ; ailleurs, les répliques des fiches sont des échantillons de voix.
 5. Reprendre les contenus au ton adulte : liste en fin de `TON_ADULTE.md`.
 7. Écrire en anglais tout ce que le joueur lit ou entend (voir « Langues ») : c'est fait pour la scène 3.3, pour tout `contenus/` et pour les répliques citées dans les fiches ; il reste les titres (missions, lettres, casses), les versions embellies des quarante casses, qui seront racontées à voix haute, et les mots cités de moins de trente caractères, traduits à la main sans contrôle.
 6. Si `MEMOIRE.md` est retenu : la liste des faits, puis les champs « lit » et « écrit » dans chaque contenu.
