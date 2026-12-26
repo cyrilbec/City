@@ -52,6 +52,9 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | C0 | Schéma de la carte présenté à l’utilisateur | **fait** : version 5 validée le 26/12, saisons variées séparées, transitions progressives et crédibles |
 | Papier | Zones du sud (16, 17) dans la géographie, fiches des 17 zones, réseau de chemins (`tools/carte_sentiers.py`, environ 235 km hors rues) | fait le 26/12 ; restent les images rendues avec Blender (`docs/CARTE.md`), après M4. En C1, remplacer le Vieux Carré schématique par l’emprise réelle (`out/vieux_carre/city.json`) : sa berge trop courte fait se croiser les rues sur les images |
 | C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4, **avant la conversion 1920 de la ville** (ordre choisi le 26/12 : « La carte d'abord ») |
+| C1 Outils | « Oui, lance-le » (26/12) : données du socle, catalogue de modèles, formes provisoires, contrôles (« Exigences du socle » de `docs/CARTE.md`) | en cours ; construction Unreal après la fin du moulin |
+| Chaîne 3D Builds | Modèle → export → Blender → Unreal, essai sur un kit de maison cassable | en cours |
+| Destruction | Tout est destructible (26/12). Les zones déjà construites (ville, bayou, Garden District, fleuve, monts) devront être redécoupées : lot à part | à faire après le socle |
 | Points d’intérêt | 17 hauts lieux, 67 lieux, 503 découvertes, sans histoire (`docs/POINTS_INTERET.md`, données `data/carte/points_interet.json`) | liste faite le 26/12 ; construction aux lots C3 à C5 |
 | Faune | Animaux sauvages et domestiques des 17 zones et de la campagne (`docs/FAUNE.md`, profils de zone, `data/carte/faune_campagne.json`, clé `animaux` de `data/carte/modeles_manquants.json`) | liste faite le 26/12 ; à faire : squelettes et animations, modèles (accord avant téléchargement), remplacer le ragondin du bayou par le rat musqué (`tools/bayou_plan.py`) |
 

@@ -193,6 +193,8 @@ But : ajouter un hameau = remplir une fiche et lancer une commande, qui ne refai
 6. **Systèmes communs** écrits une fois (ciel, heure, météo, saisons, sons, faune, passants, collisions) ; les zones ne donnent que des réglages.
 7. **Budgets par bloc** (mémoire vidéo, instances, images par seconde) et **contrôles automatiques** (objets flottants ou noyés, traversables, captures de points fixes).
 8. **Vieux Carré posé en instance de niveau**, sans réimport de ses maillages.
+9. **Tout est destructible** (demandé le 26/12). Chaque modèle porte une matière (bois, brique, pierre, verre, métal, végétal, tissu), une solidité et des morceaux pleins et fermés. Intact, c’est un maillage ordinaire ; la version cassable n’est chargée qu’au premier choc ; les débris sont limités et effacés au loin. Le relief ne se creuse pas (marques seulement). Les enfants ne sont jamais blessés.
+10. **Modèles faits avec 3D Builds** (demandé le 26/12) pour le bâti, le mobilier, les véhicules et les outils : modèle → export → Blender (UV, matières, pivot, morceaux) → Unreal. Pas pour les animaux, les gens ni la végétation, ni pour les armes.
 
 Preuve à la fin de C1 : un hameau d’essai ajouté par sa seule fiche, durée mesurée.
 
