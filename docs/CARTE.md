@@ -198,7 +198,7 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 
 ### Zones ajoutées au sud (demandées le 26/12 : « une zone industrielle et une zone périurbaine crédible »)
 
-Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les images de la carte : à intégrer à `tools/carte_monde.py` après le choix de l'époque.
+Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les images de la carte : à intégrer à `tools/carte_monde.py`.
 
 | | Zone | Place | Ce qu'on y trouve | Passage |
 |---|---|---|---|---|
@@ -207,13 +207,9 @@ Contours et fondus : `data/carte/zones_ajoutees.json`. Pas encore dans les image
 
 Les quartiers des ouvriers touchent l'industrie ; les jardins s'agrandissent en montant vers le bayou. La fumée et le bruit des machines portent vers la ville et baissent avec la distance.
 
-### Époque (à décider)
+### Époque : années 1920 (choisie le 26/12)
 
-Ce qui est construit montre la ville d'aujourd'hui (voitures de 2005 à 2023, climatiseurs, paraboles), avec une Mustang de 1965.
+Ce qui est construit montre la ville d'aujourd'hui (voitures de 2005 à 2023, climatiseurs, paraboles), avec une Mustang de 1965 : à convertir. Inventaire et plan : `docs/EPOQUE_1920.md`.
 
-| Époque | Atout | Coût |
-|---|---|---|
-| **Années 1920** (conseillée) | tramways, mules et premières autos, vapeurs, jazz, industrie de brique et de fer, faubourgs en bois ; s'accorde avec les monts, le train et les trappeurs | le plus lourd : voitures, habits des passants, objets de façade, enseignes ; modèles à trouver, accord avant téléchargement |
-| Années 1970 | grosses américaines, néons, fanfares, pas de téléphone portable | moyen : voitures, habits, objets récents à retirer |
-| Aujourd'hui | rien à refaire, photos faciles à comparer | faubourgs et industrie moins beaux, mules moins naturelles |
+Tramways, mules et premières autos, vapeurs, jazz, industrie de brique et de fer, faubourgs en bois. Toute zone nouvelle se construit d'emblée dans cette époque. La ville est montrée mélangée : ni affiches ni règles de ségrégation (choix de l'utilisateur, 26/12).
 
