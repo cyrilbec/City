@@ -14,13 +14,14 @@ Le moteur d'histoires (`VCHistoires`) est retiré ; dernier état et scène du c
 À lire selon la tâche : `LISEZMOI.md` (usage, clés de la fiche), `docs/REALISME.md` (ajouter des détails), `docs/UNREAL.md` (export vers Unreal : `blender/export_unreal.py`, projet `unreal/VieuxCarre`, `unreal/scripts/importer.py` et ses étapes ; matériaux, lumière jour/nuit, foule, oiseaux, intérieur de la cathédrale).
 - **Unreal : ne refaire que ce qui a changé.** Passer par la commande unique incrémentale décrite en tête de `docs/UNREAL.md` (essayer d'abord l'option à blanc). Ne jamais forcer un réimport complet des maillages (environ 55 min) ni reconstruire tout le niveau sans raison écrite dans cette section. Une seule session Unreal à la fois sur le projet.
 
-## Éléments 3D : au moins 4 itérations
+## Éléments 3D et animations : au moins 4 itérations
 
 Demandé par l'utilisateur le 26/12/2026. Tout élément 3D que l'on crée ou modélise (objet, bâtiment, véhicule, végétation, animal, personnage, terrain…) passe par **au moins 4 itérations** avant d'être déclaré fini.
 - Une itération : construire, produire les images (plusieurs angles et un gros plan ; dans Unreal aussi si l'élément y va), les regarder en les comparant aux références, noter les défauts, puis ajouter des détails et corriger.
 - Chaque itération apporte un changement visible. Garder les images de chaque passe et la liste des corrections, et le dire dans le compte rendu (nombre de passes faites).
 - Corriger le code, le gabarit ou la fiche, jamais le `.blend` à la main ; rester dans le budget de triangles.
-- Qui délègue un travail 3D à un agent lui transmet cette règle.
+- **Les animations aussi** (personnages, animaux, objets qui bougent, tissus, végétation) : au moins 4 passes. Les juger en mouvement (suite d'images ou vidéo, sous au moins deux angles) : pieds qui glissent, mains mal placées, objets ou vêtements traversés, à-coups, poids et rythme, raccords entre gestes.
+- Qui délègue un travail 3D ou d'animation à un agent lui transmet cette règle.
 
 ## Chaîne
 
