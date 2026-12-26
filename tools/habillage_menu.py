@@ -1,6 +1,7 @@
 """Dessine l'habillage du menu principal et de l'écran de chargement (greffon VCMenu) : tout est tracé ici, rien n'est téléchargé.
 
     python tools/habillage_menu.py [--fond capture.png]
+    python tools/habillage_menu.py --titre          # le titre seul
 
 Écrit unreal/VieuxCarre/Data/menu/ : frise.png (fonte de galerie, se répète en largeur), fleur.png (fleur de lys en laiton), filet.png, titre.png,
 halo.png (lueur de lanterne), voile.png (dégradé), fond.png (capture du jeu, fond du chargement). Titres : Palatino de Windows, rendue en image (la police n'est pas copiée)."""
@@ -145,11 +146,13 @@ def filet():
 def texte(nom, lignes, larg, haut):
     m = Image.new("L", (larg, haut), 0)
     d = ImageDraw.Draw(m)
-    for s, police, taille, y, esp in lignes:
+    x = 14
+    for s, police, taille, y, esp in lignes:          # y à None : à la suite, sur la même ligne
         f = ImageFont.truetype(f"C:/Windows/Fonts/{police}", taille)
-        x = 14
+        if y is not None:
+            x, y0 = 14, y
         for ch in s:
-            d.text((x, y), ch, font=f, fill=255)
+            d.text((x, y0), ch, font=f, fill=255)
             x += d.textlength(ch, font=f) + esp
     clair = np.linspace(0, 1, haut)[:, None, None]
     c = relief(m, (196, 148, 78), (255, 236, 186), 0.9, 1.2)
@@ -159,13 +162,19 @@ def texte(nom, lignes, larg, haut):
     o.save(OUT / nom)
 
 
+def titre():
+    texte("titre.png", [("Deep ", "pala.ttf", 208, 62, 2), ("South", "palai.ttf", 208, None, 2)], 1120, 340)
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--fond", type=Path, default=FOND); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--fond", type=Path, default=FOND); ap.add_argument("--titre", action="store_true"); a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if a.titre:
+        return titre()
     frise(); filet()
     t = Trait(256, 256); fleur(t, 128, 128, 236)
     relief(t.masque(), (146, 102, 46), (252, 224, 160), 1.0, 2.2).save(OUT / "fleur.png")
-    texte("titre.png", [("La semaine", "pala.ttf", 132, 14, 1), ("de la Saint-Louis", "palai.ttf", 132, 152, 1)], 1120, 340)
+    titre()
     y, x = np.mgrid[-1:1:256j, -1:1:256j]
     r = np.clip(1 - np.hypot(x, y), 0, 1) ** 2.2
     Image.fromarray(np.dstack([np.full_like(r, 255), np.full_like(r, 190), np.full_like(r, 104), r * 255]).astype("uint8"), "RGBA").save(OUT / "halo.png")
