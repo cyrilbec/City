@@ -72,6 +72,7 @@ Après le premier essai, les suivants partent du dernier acte qui donne la même
 | `python tools/histoires/libre.py <x> <y> [z] [largeur] [profondeur]` | objets solides du Vieux Carré dans un rectangle : où poser un décor ou faire passer un trajet |
 | `python tools/histoires/infiltration.py <id> <étape>` | étape « infiltrer » : rejoue les rondes hors d'Unreal et dit quand partir sans être vu (valeur d'« attendre » du premier point d'`essai`) |
 | `tools/histoires/ecriture.py` | aides Python pour écrire `histoire.json` (`Histoire`, `L`, `N`, `Dit`, `A`, `personne`) |
+| `python tools/histoires/verif_royal.py [dossier]` | sans Unreal : contrôle les contenus de « Long Live Royal » (`docs/royal`) : champs et rubriques de chaque lettre, rumeur, rencontre et casse, les quarante casses (ordre, présences, nombre de banques), les renvois entre fichiers ; code 1 s'il reste un défaut. Formats en tête du script (`FORMATS`) |
 
 ## Ce qui manque
 

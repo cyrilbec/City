@@ -3,6 +3,8 @@
 Début de scénario donné par l'utilisateur le 26/12/2026. **Proposition en cours : rien n'est codé, rien n'est au programme de `TODO.md`.**
 Les sections 1 à 6 sont son texte. Les sections 7 et 8 sont des remarques de l'agent, à confirmer.
 
+> **Premier jet.** Le même jour, l'utilisateur a donné une bible d'histoire plus complète : `docs/royal/BIBLE.md`. Elle fait foi là où les deux diffèrent (1984 et non 1974 ; Jack est un tireur au visage connu, pas un braqueur masqué et sans arme). La préparation qui en découle est dans `docs/royal/` ; la section 7 ci-dessous (ce que le jeu a déjà) reste utile.
+
 > Jack Royal est mort. Vive Royal.
 
 Le héros s'appelle Jack Royal, d'après Royal Street, la rue des antiquaires du Quartier français. Le nom se prononce pareil partout et donne le titre et la phrase d'accroche.
