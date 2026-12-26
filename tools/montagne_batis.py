@@ -48,6 +48,7 @@ def mats():
         mortier=E.uni("mt_mortier", (0.13, 0.11, 0.085), rug=1.0),
         rouge=E.uni("mt_rouge", (0.16, 0.012, 0.012), rug=0.9),
         vitre=E.matiere("mt_vitre", "vitre"),
+        vitre_dedans=E.uni("mt_vitre_dedans", (0.014, 0.018, 0.024), rug=0.05),
         fer=E.uni("mt_fer", (0.025, 0.022, 0.02), rug=0.45, metal=0.7),
         noir=E.uni("mt_noir", (0.006, 0.005, 0.004), rug=1.0),
         toile=E.uni("mt_toile", (0.52, 0.44, 0.30), rug=0.95),
@@ -179,6 +180,22 @@ def mur_rondins(m, R, x0, y0, x1, y1, z0, z1, trous=()):
     r = 0.135
     k = 0
     z = z0 + r
+    ang = math.atan2(d[1], d[0])
+    rangs = []
+    while z < z1:
+        rangs.append(z)
+        z += r * 2 * 0.95
+    for s0, s1, h0, h1 in trous:          # appui et linteau : les rangs coupés laissaient un jour sous et sur la fenêtre
+        coupes = [u for u in rangs if h0 - 0.1 < u < h1 + 0.1]
+        if not coupes:
+            continue
+        for bas, haut in ((max(min(coupes) - r, z0), h0), (h1, max(coupes) + r)):
+            if haut - bas > 0.015:
+                c = a + d * (s0 + s1) / 2
+                c = np.array((c[0], c[1], (bas + haut) / 2), np.float32)
+                demi = np.array(((s1 - s0) / 2 + 0.01, 0.105, (haut - bas) / 2), np.float32)
+                m.boite(tuple(c - demi), tuple(c + demi), R["rondin"], rot=rz(ang), centre=c, col=(0.8, 0.74, 0.66))
+    z = z0 + r
     while z < z1:
         decal = 0.0
         morceaux = [(-0.22, L + 0.22)]
@@ -241,7 +258,7 @@ def toit(m, R, lx, ly, z_mur, pente, deb, mat, bardeaux=True, pignon=None, pigno
     return h
 
 
-def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None, vitre=True):
+def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None, vitre=True, dedans=False):
     """Fenêtre à petits carreaux dans un mur dont la face extérieure regarde (sin ang, -cos ang)."""
     Q = rz(ang)
     c = np.array((cx, cy, cz), np.float32)
@@ -256,6 +273,8 @@ def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None,
     b(np.array((-w / 2, -0.05, -0.018)), np.array((w / 2, 0.0, 0.018)), cad)
     if vitre:
         b(np.array((-w / 2, -0.03, -h / 2)), np.array((w / 2, -0.02, h / 2)), R["vitre"])
+        if dedans:          # la vitre éclairée ne doit pas faire un panneau blanc vu de la pièce
+            b(np.array((-w / 2, -0.019, -h / 2)), np.array((w / 2, -0.012, h / 2)), R["vitre_dedans"])
     if volets:
         for s in (-1, 1):
             for i in range(3):
@@ -325,6 +344,15 @@ def cheminee(m, R, x, y, z0, z1, large=1.5, prof=0.75, foyer=True, sens=1):
             u += w
         zz += hp
     bx(-0.05, 0.02, -0.42, 0.3, 0.42, 1.25, R["noir"])
+    zz = 0.36
+    while zz < 1.22:          # le fond de l'âtre : des pierres couvertes de suie
+        hp = rng.uniform(0.13, 0.2)
+        u = -0.39
+        while u < 0.36:
+            w = min(rng.uniform(0.16, 0.3), 0.39 - u)
+            bx(0.02, 0.03 + rng.uniform(0, 0.025), u + 0.008, zz, u + w - 0.008, min(zz + hp, 1.25) - 0.012, R["pierre"], ton(0.08, 0.2))
+            u += w
+        zz += hp
     bx(0.0, 0.75, -0.8, 0.28, 0.8, 0.36, R["pierre"], (0.7, 0.68, 0.66))
     for i, (du, dz, a) in enumerate(((-0.15, 0.43, 0.3), (0.12, 0.44, -0.35), (0.0, 0.52, 0.05))):
         rondin(m, (xi + sens * 0.14 - 0.05, y + du - 0.28 * math.sin(a + 1.57), dz), (xi + sens * 0.24, y + du + 0.28 * math.sin(a + 1.57), dz), 0.055, R["rondin"], 7)
@@ -355,9 +383,9 @@ def meuble(m, nom, pos, ang=0.0, ech=1.0, col=(1, 1, 1)):
         V = (V - centre) * ech @ rz(ang).T + np.array(pos, np.float32)
         for k, mm in enumerate(mg):
             sel = mi == k
-            if sel.any():
+            if sel.any() and "glass" not in mm.name.lower():
                 used, Fr = np.unique(F[sel], return_inverse=True)
-                mat = E.mat_gltf(mm, "mt_m", "tex", teinte=[1, 1, 1], zoom=1.0, mousse=0.0, rug=1.0)
+                mat = E.matiere("mt_flamme", "flamme") if "flame" in mm.name.lower() else E.mat_gltf(mm, "mt_m", "tex", teinte=[1, 1, 1], zoom=1.0, mousse=0.0, rug=1.0)
                 m.ajoute(V[used], Fr.reshape(-1, 3), UV[sel], mat, col)
     return float(tout[:, 2].max() - tout[:, 2].min()) * ech
 
@@ -385,9 +413,9 @@ def cabane(R, nom, graine, interieur):
     mur_rondins(m, R, lx, -ly, lx, ly, zs + 0.13, zm, [(1.9, 2.9, zs + 0.95, zs + 1.85)])
     mur_rondins(m, R, lx, ly, -lx, ly, zs, zm, [(1.6, 2.6, zs + 1.0, zs + 1.85)])
     mur_rondins(m, R, -lx, ly, -lx, -ly, zs + 0.13, zm, [(ly - 0.85 - 0.45, ly - 0.85 + 0.45, 0, 1.3)])
-    fenetre(m, R, -lx + 1.65, -ly, zs + 1.4, 1.0, 0.85, 0.0, volets=True)
-    fenetre(m, R, lx, -ly + 2.4, zs + 1.4, 0.9, 0.85, math.pi / 2)
-    fenetre(m, R, lx - 2.1, ly, zs + 1.42, 0.9, 0.8, math.pi)
+    fenetre(m, R, -lx + 1.65, -ly, zs + 1.4, 1.0, 0.85, 0.0, volets=True, dedans=interieur)
+    fenetre(m, R, lx, -ly + 2.4, zs + 1.4, 0.9, 0.85, math.pi / 2, dedans=interieur)
+    fenetre(m, R, lx - 2.1, ly, zs + 1.42, 0.9, 0.8, math.pi, dedans=interieur)
     px = (porte_s[0] + porte_s[1]) / 2 - lx
     for s in (-1, 1):
         m.boite((px + s * 0.58 - 0.05, -ly - 0.17, zs), (px + s * 0.58 + 0.05, -ly + 0.17, zs + 2.12), R["planche_grise"])
@@ -521,6 +549,29 @@ def interieur_cabane(m, R, lx, ly, zs, zm):
         m.tube([(-lx + 0.24, y, zs + 1.74), (-lx + 0.25, y, zs + 1.45), (-lx + 0.27, y, zs + 0.95)], [0.05, 0.17, 0.2], mat, 9)
 
 
+AXE = 0.65          # hauteur de l'axe de la roue au-dessus du plancher du moulin : ses aubes trempent dans la rivière
+
+
+def barrage(R):
+    """Le seuil du moulin : un mur de pierres en travers du torrent, sa crête de dalles et de rondin, deux culées. x vers l'aval, z au-dessus de l'eau d'aval."""
+    global rng
+    rng = np.random.default_rng(43)
+    m = E.M()
+    haut = 2.8          # la chute : amont - aval (BARRAGE dans montagne_plan.py)
+    mur_moellons(m, R, (-0.35, -6.2), (-0.35, 6.2), -1.4, haut - 0.3, ep=0.5, h=(0.22, 0.4), large=(0.35, 0.8))
+    mur_moellons(m, R, (0.25, -5.6), (0.25, 5.6), -1.4, 0.35, ep=0.4)          # le pied, où l'eau retombe
+    v = -6.1
+    while v < 6.1:          # les dalles de la crête
+        w = float(rng.uniform(0.45, 0.85))
+        moellon(m, R["moellon"], (-0.34, v + w / 2, haut - 0.17), (0.42, w / 2 * 1.03, 0.13), 0.0, col=ton(0.6, 0.95))
+        v += w
+    for s_ in (-1.0, 1.0):          # les culées
+        for k, (y_, z_) in enumerate(((6.35, haut + 0.55), (6.95, haut + 0.2))):
+            mur_moellons(m, R, (-1.5, s_ * y_), (1.0 - 0.3 * k, s_ * y_), -1.4, z_, ep=0.45, h=(0.22, 0.36))
+        rondin(m, (-1.55, s_ * 6.35, haut + 0.62), (1.05, s_ * 6.35, haut + 0.62), 0.12, R["rondin"], 9)
+    E.fait(m, "mt_barrage", lisse=False)
+
+
 def moulin(R):
     """Moulin à farine : rez-de-chaussée en pierres brutes, étage à clins gris, toit de bardeaux, roue par-dessus alimentée par un bief de planches sur des piles
     de rondins. Façade vers -y ; la roue est au pignon +x ; le bief arrive de +y (l'amont)."""
@@ -596,33 +647,33 @@ def moulin(R):
     for zz in (0.14, 0.3, 0.46):
         m.boite((1.35, -ly - 0.95, zz - 0.075), (2.0, -ly - 0.4, zz + 0.06), R["planche"], col=ton(0.6, 1.0))
     # l'arbre de la roue et son massif
-    m.tube([(lx, 0, 1.55), (lx + 2.35, 0, 1.55)], 0.17, R["rondin"], 12)
-    mur_moellons(m, R, (lx + 2.3, -0.45), (lx + 2.3, 0.45), -1.4, 1.38, ep=0.2)
+    m.tube([(lx, 0, AXE), (lx + 2.35, 0, AXE)], 0.17, R["rondin"], 12)
+    mur_moellons(m, R, (lx + 2.3, -0.45), (lx + 2.3, 0.45), -2.0, AXE - 0.17, ep=0.2)          # le massif, dans la rivière
 
     # le bief : une auge de planches qui descend de l'amont jusqu'au-dessus de la roue, sur des piles de rondins entrecroisés
-    xw, z0f, fin_ = 4.9, 3.74, 23.0
-    zf = lambda y: z0f + 0.018 * (y - 0.1)
-    y = 0.1
+    xw, z0f, fin_ = 4.9, 1.35, 12.5          # la prise d'eau est dans la retenue, en amont du seuil
+    zf = lambda y: z0f + 0.015 * (y - 1.85)
+    y = 1.85
     while y < fin_:
         y2 = min(y + 2.9, fin_)
         ym, zm_ = (y + y2) / 2, zf((y + y2) / 2)
-        incl = rx(math.atan(0.018))
+        incl = rx(math.atan(0.015))
         for i in range(4):
             x = xw - 0.45 + i * 0.225
             m.boite((x + 0.005, y + 0.01, zm_ - 0.07), (x + 0.22, y2 - 0.01, zm_ - 0.02), R["bois_mouille"], rot=incl, col=ton(0.7, 1.2))
         for s in (-1, 1):
             for k in range(2):
-                m.boite((xw + s * 0.47 - 0.035, y + 0.01, zm_ - 0.07 + k * 0.19), (xw + s * 0.47 + 0.035, y2 - 0.012, zm_ + 0.11 + k * 0.19), R["bois_mouille"], rot=incl, col=ton(0.65, 1.2))
+                m.boite((xw + s * 0.47 - 0.035, y + 0.01, zm_ - 0.07 + k * 0.19), (xw + s * 0.47 + 0.035, y2 - 0.012, zm_ + 0.11 + k * 0.09), R["bois_mouille"], rot=incl, col=ton(0.65, 1.2))
         for yy in (y + 0.25, ym, y2 - 0.25):
             z = zf(yy)
             for s in (-1, 1):
-                m.boite((xw + s * 0.56 - 0.04, yy - 0.05, z - 0.14), (xw + s * 0.56 + 0.04, yy + 0.05, z + 0.42), R["rondin"], col=(0.6, 0.55, 0.5))
+                m.boite((xw + s * 0.56 - 0.04, yy - 0.05, z - 0.14), (xw + s * 0.56 + 0.04, yy + 0.05, z + 0.34), R["rondin"], col=(0.6, 0.55, 0.5))
             rondin(m, (xw - 0.66, yy, z - 0.13), (xw + 0.66, yy, z - 0.13), 0.055, R["rondin"], 7)
         y = y2
     for s in (-1, 1):          # longerons
-        rondin(m, (xw + s * 0.34, 0.6, zf(0.6) - 0.22), (xw + s * 0.34, fin_, zf(fin_) - 0.22), 0.12, R["rondin"], 9)
-    for yc in (3.0, 8.0, 13.0, 18.0, 22.6):
-        z, k = -1.2, 0
+        rondin(m, (xw + s * 0.34, 2.1, zf(2.1) - 0.22), (xw + s * 0.34, fin_, zf(fin_) - 0.22), 0.12, R["rondin"], 9)
+    for yc in (3.2, 7.0, 11.0):
+        z, k = -2.0, 0
         while z < zf(yc) - 0.42:
             if k % 2:
                 for s in (-1, 1):
@@ -633,10 +684,14 @@ def moulin(R):
             z += 0.20
             k += 1
         rondin(m, (xw - 0.8, yc, zf(yc) - 0.36), (xw + 0.8, yc, zf(yc) - 0.36), 0.12, R["rondin"], 9)
-    for yy in np.arange(0.3, 3.2, 0.55):          # la passerelle de la vanne
-        m.boite((lx + 0.02, yy, 3.55), (xw - 0.55, yy + 0.5, 3.6), R["planche"], col=ton(0.6, 1.0))
-    m.boite((xw - 0.5, 0.45, zf(0.5) + 0.05), (xw + 0.5, 0.53, zf(0.5) + 0.62), R["bois_mouille"])          # la vanne levée
-    m.tube([(xw, 0.49, zf(0.5) + 0.62), (xw, 0.49, zf(0.5) + 1.05)], 0.035, R["fer"], 7)
+    for yy in np.arange(2.1, 3.9, 0.55):          # la passerelle de la vanne
+        m.boite((lx + 0.02, yy, zf(yy) - 0.12), (xw - 0.55, yy + 0.5, zf(yy) - 0.07), R["planche"], col=ton(0.6, 1.0))
+    yv = fin_ - 0.45
+    for s_ in (-0.52, 0.52):          # la prise d'eau : deux montants, la vanne levée, sa crémaillère
+        m.boite((xw + s_ - 0.07, yv - 0.07, zf(yv) - 0.9), (xw + s_ + 0.07, yv + 0.07, zf(yv) + 1.25), R["rondin"], col=(0.6, 0.55, 0.5))
+    m.boite((xw - 0.62, yv - 0.08, zf(yv) + 1.12), (xw + 0.62, yv + 0.08, zf(yv) + 1.27), R["rondin"], col=(0.6, 0.55, 0.5))
+    m.boite((xw - 0.46, yv - 0.04, zf(yv) + 0.3), (xw + 0.46, yv + 0.04, zf(yv) + 0.82), R["bois_mouille"])
+    m.tube([(xw, yv, zf(yv) + 0.82), (xw, yv, zf(yv) + 1.5)], 0.035, R["fer"], 7)
     E.fait(m, "mt_moulin", lisse=False)
 
     m = E.M()          # la roue à augets, centrée sur son axe (x)
@@ -674,18 +729,20 @@ def moulin(R):
         a, b, c, d = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
         F = np.concatenate([np.stack([a, c, b], 1), np.stack([a, d, c], 1)])
         m.ajoute(V.reshape(-1, 3), F, uv[F], mat, col[F])
-    nappe([(xw, y, zf(y) + 0.16) for y in np.linspace(fin_, 0.1, 40)], 0.42, riv, lambda k, q: (0.06 + 0.5 * max(0, k - 0.9) * 10, abs(q), 0))
-    nappe([(xw, 0.1 - 0.75 * math.sin(t * 1.57), zf(0.1) + 0.16 - 0.62 * t * t) for t in np.linspace(0, 1, 9)], 0.42, chu, lambda k, q: (0.45 * (1 - q * q), 0.1 + 0.25 * k, 0))
-    for dx, dy, demi, bas in ((0.0, 0.0, 0.27, -0.42), (0.28, -0.18, 0.11, -0.42), (-0.27, -0.3, 0.09, 0.4)):
-        nappe([(xw + dx, dy - 0.65 - 1.45 * math.sin(t * 1.57), 3.3 - (3.3 - bas) * t ** 1.5) for t in np.linspace(0, 1, 16)], demi, chu,
-              lambda k, q: (0.34 * (1 - q * q), 0.3 * k ** 3, 0))          # des filets clairs, pas un drap blanc
-    bief = ((xw, 1.2), (xw, -1.0), (xw, -4.0), (6.4, -8.5), (8.6, -12.5), (10.6, -15.5))
-    P = []
-    for (x0, y0), (x1, y1) in zip(bief, bief[1:]):
-        for t in np.linspace(0, 1, 9)[:-1]:
-            P.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, -0.43))
-    nappe(P, np.interp(np.linspace(0, 1, len(P)), (0, 0.1, 0.35, 1), (0.9, 1.25, 0.85, 0.45)), riv,
-          lambda k, q: (0.75 * math.exp(-((k - 0.14) / 0.09) ** 2), abs(q), 0), 11)
+    nappe([(xw, y, zf(y) + 0.12) for y in np.linspace(fin_ + 0.3, 1.85, 30)], 0.43, riv, lambda k, q: (0.2 + 0.4 * max(0, k - 0.88) * 8, abs(q), 0))
+    z_l = zf(1.85) + 0.12          # la lèvre du bief
+    nappe([(xw, 1.85 - 0.26 * math.sin(t * 1.57), z_l - 0.5 * t * t) for t in np.linspace(0, 1, 9)], 0.42, chu, lambda k, q: (0.45 * (1 - q * q), 0.1 + 0.25 * k, 0))
+    rf = np.random.default_rng(6)
+    for j in range(11):          # l'eau emportée par les augets : des filets minces qui suivent la roue jusqu'à la rivière
+        dx, ray, demi = rf.uniform(-0.38, 0.38), rf.uniform(1.62, 2.0), rf.uniform(0.03, 0.11)
+        haut, bas, ph = rf.uniform(0.55, z_l - 0.3), rf.uniform(-1.22, -0.5), rf.uniform(0, 6.28)
+        if j < 3:
+            haut, bas = z_l - 0.3, -1.22
+        nappe([(xw + dx + 0.05 * math.sin(t * 9 + ph), math.sqrt(max(ray * ray - (haut - (haut - bas) * t - AXE) ** 2, 0.09)) + 0.03 * math.sin(t * 23 + ph * 3),
+                haut - (haut - bas) * t) for t in np.linspace(0, 1, 18)], demi, chu, lambda k, q: (0.36 * (1 - q * q) * min(1.0, k * 4), 0.3 * k ** 2, 0), 3)
+    # l'écume au pied de la roue, emportée vers l'aval (-y)
+    nappe([(xw, y, -1.21) for y in np.linspace(1.6, -2.8, 16)], np.interp(np.linspace(0, 1, 16), (0, 0.3, 1), (0.55, 0.75, 0.95)), chu,
+          lambda k, q: (0.3 * max(0.0, 1 - 1.2 * q * q) * min(1.0, k * 5) * (1 - k), 0.85 * (1 - k), 1.0), 9)
     E.fait(m, "mt_flume_eau", lisse=True)
 
 
@@ -1028,5 +1085,6 @@ def tout(export):
     cabane(R, "mt_cabane_c", 23, False)
     E.fait(FLAMMES, "mt_flammes", lisse=False)
     moulin(R)
+    barrage(R)
     chapelle(R)
     ouvrages(R)

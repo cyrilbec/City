@@ -756,7 +756,7 @@ void UVCMontagneSousSysteme::TickFeuilles(float Dt)
 		F.Age += Dt;
 		const float H = F.Age * 2.3f + F.Phase;
 		F.P += FVector(22.f + 55.f * FMath::Sin(H), 14.f + 55.f * FMath::Cos(H * 0.77f), -F.V * (0.75f + 0.45f * FMath::Abs(FMath::Cos(H)))) * Dt;
-		T.Add(FTransform(FRotator(62.f * FMath::Sin(H * 1.3f), F.Phase * 57.f + F.Age * 90.f, 55.f * FMath::Cos(H)), F.P, FVector(F.Taille)));
+		T.Add(FTransform(FRotator(62.f * FMath::Sin(H * 1.3f), F.Phase * 57.f + F.Age * 90.f, 55.f * FMath::Cos(H)), F.P, FVector(F.Taille * FMath::Clamp((FVector::Dist(F.P, Oeil) - 90.0) / 180.0, 0.001, 1.0))));          // pas de feuille géante contre l'objectif
 	}
 	Feuillage->BatchUpdateInstancesTransforms(0, T, true, true, false);
 }
@@ -853,8 +853,8 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 	{
 		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.04f, 0.86f, 0.82f), Rouge));
 		// l'air entre les crêtes : bleu (diffusion de Rayleigh) et non laiteux (peu de Mie) ; plus chargé le matin et le soir qu'à midi
-		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.0f }, { 8.f, 2.0f }, { 12.f, 1.3f }, { 16.f, 1.7f }, { 18.5f, 2.7f }, { 22.f, 2.0f } }, Heure));
-		S->SetMieScatteringScale(Courbe({ { 5.f, 0.0036f }, { 7.f, 0.0028f }, { 10.f, 0.0012f }, { 16.f, 0.0014f }, { 18.5f, 0.0030f }, { 22.f, 0.0020f } }, Heure));
+		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.0f }, { 8.f, 1.65f }, { 12.f, 0.95f }, { 16.f, 1.35f }, { 18.5f, 2.5f }, { 22.f, 2.0f } }, Heure));
+		S->SetMieScatteringScale(Courbe({ { 5.f, 0.0036f }, { 7.f, 0.0028f }, { 10.f, 0.0008f }, { 16.f, 0.0011f }, { 18.5f, 0.0030f }, { 22.f, 0.0020f } }, Heure));
 	}
 	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.1f, 1.6f, Nuit));
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
@@ -917,7 +917,7 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		FPostProcessSettings& S = Etalon->Settings;
 		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
 		S.AutoExposureMethod = AEM_Manual;
-		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 10.15f }, { 10.f, 10.55f }, { 12.f, 10.8f }, { 16.5f, 10.75f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
+		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 10.05f }, { 10.f, 10.3f }, { 12.f, 10.5f }, { 16.5f, 10.55f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
 		const float Int = Courbe({ { 5.f, 9.4f }, { 9.f, 10.3f }, { 17.f, 10.3f }, { 21.f, 8.8f } }, Heure);
 		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 2.1f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) - (bMeteo ? 0.3f : 0.f) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
@@ -998,7 +998,12 @@ void UVCMontagneSousSysteme::Deinitialize()
 	Auto.Reset();
 	if (Porteur)
 		for (const auto& R : ReglagesCarte)
-			if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(R[0])) V->Unset(ECVF_SetByCode);
+			if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(R[0]))
+			{
+				const FString Avant = V->GetString();
+				V->Unset(ECVF_SetByCode);
+				UE_LOG(LogVCMontagne, Display, TEXT("réglage rendu en quittant : %s %s -> %s"), R[0], *Avant, *V->GetString());
+			}
 	Super::Deinitialize();
 }
 
@@ -1069,8 +1074,10 @@ void UVCMontagneSousSysteme::TickEssai(float Dt)
 	if (IVue < 0 && Horloge < 600.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
 #endif
 	TVue += Dt;
+	static bool bSuite = false;          // « bouge » : une deuxième image juste après la première, pour voir ce qui remue
 	auto Pose = [&](int32 k)
 	{
+		bSuite = false;
 		IVue = k; TVue = 0.f; SommeDt = SommeGpu = 0.f; NbDt = 0; bPris = false;
 		const FVue& X = Vues[k];
 		ReglerHeure(X.Heure);
@@ -1078,7 +1085,7 @@ void UVCMontagneSousSysteme::TickEssai(float Dt)
 		for (const FString& Q : Commandes) PC->ConsoleCommand(Q);
 		// temps de la vue (indice dans Data/meteo.json), dégagé sinon : les captures ne dépendent pas du choix enregistré du joueur
 		if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(X.Pluie >= 0.f ? int32(X.Pluie) : 0, true, false);
-		if (X.Action.IsEmpty())          // caméra libre ; le promeneur, caché, attend derrière pour que l'ombre et le chargement suivent
+		if (X.Action != TEXT("marche"))          // caméra libre ; le promeneur, caché, attend derrière pour que l'ombre et le chargement suivent
 		{
 			if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
 			Cam->GetCameraComponent()->SetFieldOfView(X.Champ); Cam->GetCameraComponent()->bConstrainAspectRatio = false;
@@ -1121,7 +1128,13 @@ void UVCMontagneSousSysteme::TickEssai(float Dt)
 		FFileHelper::SaveStringToFile(Mesures, *(Dossier / TEXT("mesures.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
 		return;
 	}
-	if (bPris && TVue > X.Duree + 0.6f)
+	if (bPris && !bSuite && X.Action == TEXT("bouge") && TVue > X.Duree + 0.12f)
+	{
+		bSuite = true;
+		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + TEXT("_b.png")), true, false);
+		return;
+	}
+	if (bPris && TVue > X.Duree + 1.0f)
 	{
 		if (IVue + 1 < Vues.Num()) { Pose(IVue + 1); return; }
 		UE_LOG(LogVCMontagne, Display, TEXT("essai fini"));

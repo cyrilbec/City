@@ -138,6 +138,9 @@ def maitre_sol():
     T = lambda q, s, ech: g.tex(q + "t" + str(ech), t[q], s, uv / float(ech))
     gris = lambda C, k, nom: g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, K);", dict(C=C, K=g.k_(k)), 3, nom)
     litiere = T("LC", "color", 230) * g.lerp((.72, .60, .50), (1.05, .90, .70), n.r)
+    uv_t = g.custom("float2 q=WP.xy; return float2(q.x*.7986-q.y*.6018, -q.x*.6018-q.y*.7986)/367.0 + .37;", dict(WP=WP), 2, "uv_tourne")
+    autre = g.tex("LCbis", t["LC"], "color", uv_t) * g.lerp((.72, .60, .50), (1.05, .90, .70), n.r)
+    litiere = g.lerp(litiere, autre, g.custom(BRUIT + "float2 p=WP.xy; return smoothstep(.40,.60, s.n(p*.0057+61)*.65+s.n(p*.019+7)*.35);", dict(WP=WP), 1, "plages"))
     litiere2 = litiere * (.74, .66, .60)
     litiere = g.lerp(litiere, litiere2, g.ss(.40, .62, n.b))
     # l'humus : des creux noirs et humides entre les feuilles
@@ -158,8 +161,8 @@ return c*(.80+.40*s.n(p*.011+5));""", dict(WP=WP), 3, "taches_pre")
     terre = T("SC", "color", 330) * (.42, .34, .27)
     pre = g.lerp(pre, terre, g.custom(BRUIT + "float2 p=WP.xy; return smoothstep(.62,.80, s.n(p*.0042+17)*.6+s.n(p*.019)*.4);", dict(WP=WP), 1, "pelades"))
     # les sentiers : terre brune et humide, pierres affleurantes, feuilles piétinées sur les bords
-    sentier = T("SC", "color", 260) * g.lerp((.46, .38, .30), (.66, .56, .45), n.g_)
-    sentier = g.lerp(sentier, T("WC", "color", 210) * (.52, .47, .41), g.ss(.48, .72, n.a) * .65)
+    sentier = T("SC", "color", 260) * g.lerp((.37, .30, .23), (.54, .45, .35), n.g_)
+    sentier = g.lerp(sentier, T("WC", "color", 210) * (.42, .37, .31), g.ss(.48, .72, n.a) * .65)
     sentier = g.lerp(sentier, sentier * (.50, .46, .42), g.ss(.56, .72, n.b) * .8)
     sentier = g.lerp(sentier, litiere * .92, g.custom(BRUIT + "float2 p=WP.xy; return smoothstep(.56,.70, s.n(p*.013+23)*.55+s.n(p*.047)*.45) + (1-smoothstep(.55,.95,M))*.6;", dict(WP=WP, M=M.r), 1, "feuilles_bord"))
     galets = g.lerp(T("WC", "color", 240), T("PC", "color", 190) * (.80, .78, .72), g.ss(.45, .66, n.g_)) * (.56, .47, .36)          # galets ambrés : ce sont eux qu'on voit sous l'eau claire
@@ -202,6 +205,9 @@ return float4(roc, sen, pre, galet);""", dict(WP=WP, N=VN, M=M), 4, "masques")
     c = g.lerp(c, roc, masques.r)
     # sous l'eau et au bord, sombre et mouillé ; la gorge de la chute ruisselle
     chute = g.custom("float d=length((WP.xy-float2(43000.0,-25200.0))*float2(.8,1.0)); return smoothstep(5200.0,2600.0,d)*step(WP.z,5200.0);", dict(WP=WP), 1, "gorge")
+    gorge_m = g.custom(BRUIT + "float2 p=float2(WP.x+WP.y*.6, WP.z*1.4); return smoothstep(.34,.66, s.n(p*.0031+2)*.6+s.n(p*.017)*.4);", dict(WP=WP), 1, "gorge_mousse")
+    c = g.lerp(c, c * (.42, .50, .30), g.sat(chute * masques.r) * .9)
+    c = g.lerp(c, mousse * .55, chute * g.lerp(.25, .9, gorge_m) * masques.r * .8)
     mouille = g.sat(g.ss(60., 0., WP.z) * g.ss(.1, .4, M.b) + chute * .85 + g.ss(.35, .8, M.b) * .45)
     c = c * g.lerp(1.0, .52, mouille)
     # le couvert au loin : des couronnes en cellules de 9 m, chacune sa couleur et son relief
@@ -221,19 +227,21 @@ float creux=smoothstep(.95,.15,best);
 col*=lerp(.48,1.05,creux)*(.90+.20*s.h(bc+2.7));
 col*=lerp(.66,1.16, s.n(p*.000052+19)*.6+s.n(p*.00018+8)*.4);          // vallons sombres et croupes claires
 col=lerp(col, s.pal(.50+nap*.8)*.72, smoothstep(220000.0, 600000.0, d));
-float nu=smoothstep(.50,.68, s.n(p*.00019+23)*.6+s.n(p*.0011+2)*.4 + (WP.z-14000.0)/60000.0);          // des versants déjà défeuillés
+float nu=smoothstep(.44,.64, s.n(p*.00019+23)*.6+s.n(p*.0011+2)*.4 + (WP.z-14000.0)/60000.0);          // des versants déjà défeuillés
 col=lerp(col, float3(.092,.066,.052)*(.55+.9*s.h(bc+9.1))*lerp(.5,1.1,creux), nu*(1-resineux)*.85);
 col*=lerp(1.0, .48, s.nuage(p));
-col=max(lerp(dot(col, float3(.3,.59,.11)).xxx, col, 1.18), 0)*.70;
+col=max(lerp(dot(col, float3(.3,.59,.11)).xxx, col, 1.14), 0)*.56;
 col=lerp(col, float3(.040,.066,.125), smoothstep(60000.0, 420000.0, d)*.66);          // les lointains bleuissent
 return float4(col, ff);""", dict(WP=WP, CP=CP, R=masques.r, Pre=masques.b), 4, "couvert")
     c = g.lerp(c, loin.rgb, loin.a)
     c = c * g.custom(BRUIT + "return lerp(1.0, .55, s.nuage(WP.xy)*smoothstep(25000.0, 60000.0, length(CP-WP))*(1-A));", dict(WP=WP, CP=CP, A=loin.a), 1, "nuage_sol")
     pl = pluie(g)
     g.sortie("base", c * g.lerp(1.0, .55, pl * g.lerp(1.0, .4, loin.a)))
-    rug = g.lerp(g.lerp(.88, .70, masques.r), .24, g.sat(mouille * g.lerp(1.0, .45, masques.r) + pl * .7))
+    rug = g.lerp(g.lerp(.93, .70, masques.r), .24, g.sat(g.lerp(mouille * .45, mouille, g.ss(60., 0., WP.z)) * g.lerp(1.0, .45, masques.r) + chute * .4 + pl * .7))
     g.sortie("rug", g.lerp(rug, .95, loin.a))
-    g.sortie("specular", g.lerp(g.lerp(.12, .45, g.sat(mouille * g.lerp(1.0, .4, masques.r) + pl)), .05, loin.a))
+    # le reflet rasant blanchissait les cours et les sentiers près de l'eau : presque pas de reflet sur la terre qui n'est que fraîche
+    trempe = g.sat(g.ss(60., 0., WP.z) * g.ss(.1, .4, M.b) + chute * .85)
+    g.sortie("specular", g.lerp(g.lerp(.04, .45, g.sat(trempe * g.lerp(1.0, .4, masques.r) + pl)), .05, loin.a))
     # normale monde : celle du terrain, perturbée par les cartes (au sol et sur les côtés) et, au loin, par la bosse des couronnes
     ND = g.tex("Ln", t["LN"], "normal", uv / 230.)
     NG = g.tex("Gn", t["GN"], "normal", uv / 420.)
@@ -324,6 +332,13 @@ def maitre_vitre():
 
 
 # ------------------------------------------------------------------ végétation
+# vu de loin, un arbre de près prend les mêmes plages que les lointains : vallons sombres, ombres des nuages, roux plus sourds
+LOIN_COMMUN = """float ld=smoothstep(12000.0, 60000.0, length(CP-WP));
+[branch] if(ld>0.0){ float2 pw=WP.xy;
+ float3 cl=c*lerp(.48,1.12, smoothstep(.25,.75, s.n(pw*.000052+19)*.6+s.n(pw*.00018+8)*.4))*lerp(1.0,.55, s.nuage(pw));
+ cl=lerp(cl, cl*float3(1.0,.80,.82), smoothstep(.45,.7, s.n(pw*.00034+31)));
+ c=lerp(c, cl*.84, ld); }
+"""
 VENT = """float h=saturate(LP.z/H); float k=h*h;
 float ph=WP.x*.0021+WP.y*.0017-T*1.1;
 float r=.5+.5*sin(ph)*sin(ph*.41+1.3);
@@ -352,8 +367,8 @@ if(e>1.5) c=lerp(c, float3(.17,.075,.022), .30)*.92;
 if(e>.5 && e<1.5) c*=float3(1.15,1.15,1.0);
 c*= (.72+.56*V.r) * lerp(.50, 1.08, saturate(V.b*1.4));
 c*= .74+.48*frac(Ton*9.7);          // des arbres plus sombres que leurs voisins
-float n=1-smoothstep(.01,.05,abs(U.x-.5));
-return c*(1+.30*n);""", dict(Ton=ton, Esp=g.sp("Espece", 0.), V=vc, U=g.uv()), 3, "automne")
+""" + LOIN_COMMUN + """float n=1-smoothstep(.01,.05,abs(U.x-.5));
+return c*(1+.30*n);""", dict(Ton=ton, Esp=g.sp("Espece", 0.), V=vc, U=g.uv(), WP=g.poswm(), CP=camera(g)), 3, "automne")
     pl = pluie(g)
     g.sortie("base", c * g.lerp(1.0, .75, pl))
     g.sortie("sss", c * g.sp("Travers", 1.5) * (1.0, .92, .45))
@@ -370,6 +385,7 @@ def maitre_aiguille():
     ton = g.inst1(0, .5)
     c = C * g.lerp((.50, .66, .60), (1.02, .92, .58), g.ss(.35, .95, ton)) * g.sp("Clair", 1.0)
     c = g.custom("float l=dot(C, float3(.3,.59,.11)); return lerp(C, l*float3(.95,1.0,.72), .45)*.74;", dict(C=c), 3, "eteint")
+    c = g.custom(BRUIT + "float3 c=C;\n" + LOIN_COMMUN + "return c;", dict(C=c, WP=g.poswm(), CP=camera(g)), 3, "loin_res")
     pl = pluie(g)
     g.sortie("base", c * g.lerp(1.0, .75, pl))
     g.sortie("sss", c * (1.1, 1.1, .55) * g.sp("Travers", .6))
@@ -431,7 +447,7 @@ def maitre_loin():
 float3 c=lerp(s.pal(t), float3(.022,.042,.026)*(.8+.6*Ton), saturate(Res));
 if(Res>1.5) c=float3(.118,.092,.078)*(.7+.6*Ton);
 c*=.87+.26*frac(Ton*9.7);
-c=max(lerp(dot(c, float3(.3,.59,.11)).xxx, c, 1.18), 0)*.70;
+c=max(lerp(dot(c, float3(.3,.59,.11)).xxx, c, 1.14), 0)*.56;
 float2 p=WP.xy;
 c*=lerp(.66,1.16, s.n(p*.000052+19)*.6+s.n(p*.00018+8)*.4);          // les mêmes plages que le couvert peint
 c*=lerp(1.0, .48, s.nuage(p)*smoothstep(25000.0, 60000.0, length(CP-WP)));
@@ -506,6 +522,7 @@ float2 n=s.g(float2(q.x*3.4, q.y*1.3-T*v*1.6)+def)*.042*(1+2.2*pot) + s.g(float2
  + s.g(float2(q.x*15.0, q.y*13.0-T*v*13.0))*.011*saturate(1-length(CP-WP)/3000.0);
 n.y+=sin((q.y + (s.n(q*2.3)-.5)*.5)*21.0)*.11*smoothstep(.1,.5,pot)*(1-mousse);
 n+=s.g(q*9.0+float2(0,-T*v*9.0))*.09*mousse;          // le relief de l'écume
+n+=s.g(float2(q.x*2.2, q.y*1.6-T*v*1.9)+def)*.05*V.b;          // devant le moulin : des rides qui accrochent le ciel
 return float4(-n, mousse, e);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "courant")
     g.sortie("base", g.lerp((.008, .010, .009), (.66, .70, .70), r.b) * g.lerp(1.0, g.lerp(.55, 1.22, r.a), r.b))
     g.sortie("rug", g.lerp(.025, .75, r.b))
@@ -513,7 +530,12 @@ return float4(-n, mousse, e);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "couran
     g.sortie("metal", 0.)
     g.sortie("normal", g.custom("return normalize(float3(N, 1));", dict(N=r.rg), 3, "normale"))
     g.sortie("opacite", r.b * .96)          # sans cela l'entrée vaut 1 : l'eau reste opaque et le lit ne se voit pas
-    eau_slw(g, (.000035, .000050, .000045), (.0058, .0046, .0070))          # claire, à peine ambrée ; les fosses sont sombres
+    # claire, à peine ambrée ; les fosses sont sombres. V.b (devant le moulin) : une eau profonde, vert-brun, qui se voit en plein soleil
+    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)
+    for x, q in ((g.lerp(g.vp("Diffusion", (.000035, .000050, .000045)), (.00020, .00024, .00018), vc.b), "Scattering Coefficients"),
+                 (g.lerp(g.vp("Absorption", (.0058, .0046, .0070)), (.027, .022, .031), vc.b), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G")):
+        if not any(MEL.connect_material_expressions(x.e, x.o, so, z) for z in (q, q.replace(" ", ""))):
+            log("entrée d'eau refusée :", q)
     m.set_editor_property("shading_model", SMO.MSM_SINGLE_LAYER_WATER)
     return fini(m)
 

@@ -425,7 +425,7 @@ def lot_sol():
 
 
 # ------------------------------------------------------------------ eaux
-def ruban(C, ds, pot, nom, mat, large=1.2, origine=None):
+def ruban(C, ds, pot, nom, mat, large=1.2, origine=None, fond=None):
     """Ruban d'eau le long de C (x, y, z, demi-largeur) ; pot (n, k) : écume attendue (couleur R) ; UV en mètres (en travers, le long)."""
     P = C[:, :2]
     k = pot.shape[1]
@@ -439,7 +439,7 @@ def ruban(C, ds, pot, nom, mat, large=1.2, origine=None):
     if pot.ndim == 2:          # les remous bombent un peu la surface aux ressauts
         from montagne_plan import fbm          # un bruit et non des sinus : ceux-ci rayaient l'eau de bandes blanches régulières
         V[:, 2] += (pot * (0.085 * fbm(XY[..., 0], XY[..., 1], 0.95, 3, 4) + 0.04 * fbm(XY[..., 0], XY[..., 1], 0.4, 2, 7))).ravel()
-    col = np.stack([pot, np.broadcast_to(np.abs(uu), pot.shape), np.zeros(pot.shape)], 2).reshape(-1, 3)
+    col = np.stack([pot, np.broadcast_to(np.abs(uu), pot.shape), np.zeros(pot.shape) if fond is None else np.broadcast_to(fond[:, None], pot.shape)], 2).reshape(-1, 3)
     uv = np.stack([uu[None, :] * w[:, None], np.broadcast_to(ds[:, None], pot.shape)], 2).reshape(-1, 2)
     idx = np.arange(len(P) * k).reshape(len(P), k)
     a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
@@ -461,6 +461,10 @@ def torrent(d, riv):
     loin_ = np.arange(0, s0, 2.0)
     ds = np.concatenate([loin_, np.arange(s0, ds0[-1], 0.33)])
     C = np.stack([np.interp(ds, ds0, C0[:, j]) for j in range(4)], 1)
+    from montagne_plan import BARRAGE as B
+    pres_seuil = np.abs(C[:, 0] - B["x"]) < 5.0
+    C[pres_seuil, 2] = np.where(C[pres_seuil, 0] < B["x"], B["amont"], B["aval"])
+    seuil = int(np.argmax(pres_seuil & (C[:, 0] >= B["x"])))          # premier point en aval
     k = 21
     uu = np.linspace(-1, 1, k)
     pot = np.zeros((len(ds), k))
@@ -488,13 +492,68 @@ def torrent(d, riv):
         sillage = (lg > 0) * np.exp(-np.maximum(lg - r, 0) / (0.4 + 1.2 * r)) * np.exp(-(tr / (r * 0.85 + 0.16 * np.maximum(lg, 0))) ** 4)
         coussin = np.exp(-((np.hypot(lg, tr) - r * 1.05) / 0.22) ** 2) * np.where(lg < 0, 1.0, 0.55)
         pot[a:b] = np.maximum(pot[a:b], np.maximum(sillage * 0.62, coussin * 0.7) * min(1.0, 0.45 + dia * 0.45))
+    x = ds - ds[seuil]          # le courant sous le seuil, puis au pied de la roue (rive droite) : l'écume file et dit le sens
+    f = np.where((x >= 0) & (x < 22), 0.9 * np.exp(-np.maximum(x - 1.5, 0) / 4.5), 0.0)
+    pot = np.maximum(pot, f[:, None] * (0.7 + 0.3 * np.sin(uu * 9.0 + x[:, None] * 0.35) * np.cos(uu * 4.3 - x[:, None] * 0.21)))
+    from montagne_plan import LIEUX
+    lg = C[:, 0] - LIEUX["moulin"][0]
+    pot = np.maximum(pot, (np.where((lg > -0.5) & (lg < 14), 0.75 * np.exp(-np.maximum(lg, 0) / 4.0), 0.0))[:, None] * np.exp(-((XY[..., 1] - LIEUX["moulin"][1] - 5.2) / 1.1) ** 2))
+    from montagne_plan import lisse          # devant le moulin l'eau est profonde et sombre : une rivière, même en plein soleil
+    fond = lisse(-640.0, -590.0, C[:, 0]) * lisse(-470.0, -505.0, C[:, 0])
     pas = int(60 / 0.33)
     n0 = len(loin_)
-    bouts = [0] + list(range(n0, len(ds) - 20, pas)) + [len(ds) - 1]
+    bouts = sorted([0, seuil, len(ds) - 1] + [i for i in range(n0, len(ds) - 20, pas) if abs(i - seuil) > 40])
     for q, (i0, i1) in enumerate(zip(bouts, bouts[1:])):
-        ruban(C[i0:i1 + 1], ds[i0:i1 + 1], pot[i0:i1 + 1], f"mt_eau_torrent_{q:02d}", riv)
+        fin_ = i1 if i1 == seuil else i1 + 1          # pas de raccord par-dessus le seuil
+        ruban(C[i0:fin_], ds[i0:fin_], pot[i0:fin_], f"mt_eau_torrent_{q:02d}", riv, fond=fond[i0:fin_])
     f = SORTIE / "fbx" / "mt_eau_torrent.fbx"
     f.exists() and f.unlink()
+
+
+def barrage_eau(mat):
+    """La nappe qui franchit le seuil du moulin : à plat sur la crête, puis en voile et en filets, et son écume au pied. Mêmes UV et couleurs que la cascade."""
+    from montagne_plan import BARRAGE as B
+    bx, by, am, av = B["x"], B["y"], B["amont"], B["aval"]
+    m = M()
+    r = np.random.default_rng(37)
+
+    def feuille(Xs, Ys, Zs, U, demi, decal, coeur, ecume, plat):
+        nv, nu = Xs.shape
+        V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
+        idx = np.arange(nu * nv).reshape(nv, nu)
+        a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+        F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
+        long_ = np.hypot(Xs - Xs[0], Zs - Zs[0]).ravel()
+        uv = np.stack([(U * demi).ravel() + decal, long_], 1)
+        col = np.stack([coeur.ravel(), ecume.ravel(), np.full(len(V), plat)], 1)
+        m.ajoute(V, F, uv[F], mat, col[F])
+
+    levre = lambda y: 0.09 * np.sin(2.3 * y) + 0.05 * np.sin(5.7 * y + 1.0)          # la lèvre n'est pas un trait
+    voiles = [(0.0, 5.4, 0.0)] + [(float(r.uniform(-4.8, 4.8)), float(r.uniform(0.14, 0.55)), float(r.uniform(0.02, 0.16))) for _ in range(9)]
+    for f, (v0, demi, av_) in enumerate(voiles):
+        nu = max(7, int(demi * 7)) | 1
+        u = np.linspace(-1, 1, nu)
+        for plat in ((True, False) if f == 0 else (False,)):
+            v = np.linspace(0, 1, 5 if plat else 18)
+            U, V_ = np.meshgrid(u, v)
+            Ys = by + v0 + U * demi * (1 + 0.12 * V_ * np.sin(U * 3 + f))
+            if plat:          # sur la crête
+                Xs = bx - 0.9 + (1.14 + levre(Ys)) * V_
+                Zs = am + 0.012 + 0.02 * np.sin(Ys * 3 + f) * np.sin(V_ * np.pi)
+                col_c, ecu = (1 - np.abs(U) ** 4) * V_ ** 3 * 0.3, 0.12 * V_ ** 4
+            else:
+                Xs = bx + 0.24 + levre(Ys) + (0.75 + av_) * V_ + 0.06 * np.sin(U * 11 + f) * V_
+                Zs = am + 0.012 - (am - av + 0.12) * V_ ** 1.8
+                col_c = (1 - np.abs(U) ** 2.2) * (0.3 + 0.22 * np.sin(Ys * 1.7 + f) * np.sin(Ys * 4.1) if f == 0 else 0.85)
+                ecu = np.maximum(np.clip((V_ - 0.55) / 0.45, 0, 1), np.clip(1 - V_ / 0.1, 0, 1) * 0.55)
+            feuille(Xs, Ys, Zs, U, demi, f * 7.3, col_c * np.ones_like(U), ecu * np.ones_like(U), 1.0 if plat else 0.0)
+    u, v = np.linspace(-1, 1, 41), np.linspace(0, 1, 14)          # l'écume au pied, qui s'étire vers l'aval
+    U, V_ = np.meshgrid(u, v)
+    Ys = by + U * 5.3
+    Xs = bx + 0.65 + V_ * (2.3 + 0.7 * np.sin(Ys * 1.3) + 0.4 * np.sin(Ys * 3.1 + 2))
+    Zs = av + 0.035 + 0.06 * np.clip(1 - V_ / 0.3, 0, 1) - 0.0015 * V_
+    feuille(Xs, Ys, Zs, U, 5.3, 2.0, 0.75 * (1 - np.abs(U) ** 4) * (1 - V_) ** 1.3, 0.95 * (1 - V_) ** 0.8, 1.0)
+    fait(m, "mt_eau_barrage")
 
 
 def bouillons(d, graine=29):
@@ -594,7 +653,7 @@ def lot_eau():
     for nom in ("emissaire", "ruisseau_bas", "ruisseau_haut"):
         C = d[nom]
         ds = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C[:, :2], axis=0), axis=1))])
-        pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(ds), 0.1) * 6, 0, 1)
+        pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(ds), 0.1) * 6, 0, 0.68 if nom == "ruisseau_bas" else 1)
         ruban(C, ds, np.repeat(pente[:, None], 9, 1), f"mt_eau_{nom}", riv)
 
     torrent(d, riv)
@@ -621,6 +680,7 @@ def lot_eau():
     fait(mm, "mt_eau_vasque")
 
     chute_eau(d, chute)
+    barrage_eau(matiere("mt_seuil", "chute", opacite=0.8, lueur=0.04, trous=0.6))
 
 
 def chute_eau(d, mat):
@@ -655,6 +715,10 @@ def chute_eau(d, mat):
             else:          # la nappe quitte le bord et se redresse : y vite, z de plus en plus vite
                 Ys = ly + ya + (yb - ya) * np.sin(np.minimum(V_ * 1.6, 1) * np.pi / 2) - av * np.sin(V_ * np.pi / 2) + 0.18 * np.sin(U * 13 + f * 2) * V_
                 Zs = za - h * V_ ** 1.55
+            # les lèvres n'étaient que des traits droits : elles avancent, reculent et s'échancrent (même courbe pour les deux nappes qui s'y joignent)
+            poids = V_ ** 2 if q % 2 == 0 else (1 - V_) ** 2
+            Ys = Ys + poids * (0.45 * np.sin(1.9 * Xs) + 0.24 * np.sin(4.3 * Xs + 1.3))
+            Zs = Zs + poids * (0.24 * np.sin(2.7 * Xs + 0.7) + 0.11 * np.sin(6.1 * Xs))
             V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
             idx = np.arange(nu * nv).reshape(nv, nu)
             a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()

@@ -276,10 +276,13 @@ CHUTE = dict(levre=(430.0, 262.0), pied=(428.0, 228.0),
 RUISSEAU_BAS = [(428, 222), (400, 185), (420, 140), (380, 105), (320, 80)]
 
 BELVEDERE = (-235.0, 505.0)
+# le moulin est au bord du torrent : un seuil de pierres retient l'eau en amont (altitude « amont »), le bief y prend sa source,
+# la roue la rend à la rivière, qui repart plus bas (« aval ») ; le torrent file droit vers l'est devant le moulin
+BARRAGE = dict(x=-548.0, y=-20.0, amont=54.3, aval=51.5)
 LIEUX = dict(
-    depart=(-930.0, -95.0), moulin=(-505.0, -62.0), cabane=(-128.0, -150.0), cabane2=(-330.0, 120.0), cabane3=(250.0, -330.0), chapelle=(45.0, -345.0),
+    depart=(-930.0, -95.0), moulin=(-539.0, -28.8), cabane=(-128.0, -150.0), cabane2=(-330.0, 120.0), cabane3=(250.0, -330.0), chapelle=(45.0, -345.0),
     ponton=(2.0, -163.0), chute=(428.0, 196.0), belvedere=BELVEDERE, crete=(-600.0, 660.0), sud=(330.0, -470.0))
-CLAIRIERES = [((45, -340), 95), ((-150, -185), 55), ((-860, -110), 75), ((300, -320), 60), ((-505, -90), 45), ((-330, 130), 30), ((-210, 40), 55), ((250, -178), 32), ((8, -178), 30)]
+CLAIRIERES = [((45, -340), 95), ((-150, -185), 55), ((-860, -110), 75), ((300, -320), 60), ((-525, -50), 34), ((-524, -3), 24), ((-550, -20), 22), ((-330, 130), 30), ((-210, 40), 55), ((250, -178), 32), ((8, -178), 30)]
 
 
 def lac_dist(x, y):
@@ -303,6 +306,17 @@ def relief():
     milieu.H = loin.lire(milieu.X, milieu.Y, cubique=True) + 2.5 * fbm(milieu.X, milieu.Y, 90, 4, 10) * lisse(8, 60, loin.lire(milieu.X, milieu.Y))
     milieu.H = erosion(milieu.H, milieu.pas, 500_000, graine=5, vie=50)
     log("érosion au milieu")
+    # les Appalaches sont de vieilles montagnes rondes : au-delà de la zone qu'on approche, les crêtes perdent leurs dents
+    # (après le calcul du milieu, qui ne change donc pas : mêmes sentiers, mêmes points de vue)
+    b = loin.H.copy()
+    for _ in range(22):
+        b[1:-1, 1:-1] = (4 * b[1:-1, 1:-1] + 2 * (b[:-2, 1:-1] + b[2:, 1:-1] + b[1:-1, :-2] + b[1:-1, 2:]) + b[:-2, :-2] + b[2:, 2:] + b[2:, :-2] + b[:-2, 2:]) / 16
+    k = lisse(3200, 4600, np.maximum(np.abs(loin.X), np.abs(loin.Y)))
+    loin.H = loin.H * (1 - k) + b * k
+    # les vallées filaient jusqu'au bord : une bande plate à l'horizon. Des collines ferment le tour.
+    k = lisse(6600, 8800, np.maximum(np.abs(loin.X), np.abs(loin.Y)))
+    cible = 430 + 330 * fbm(loin.X, loin.Y, 1100, 3, 5)
+    loin.H = loin.H + k * np.maximum(cible - loin.H, 0.0)
     return loin, milieu
 
 
@@ -383,6 +397,8 @@ def torrent_profil(g, pts, graine=17):
     """Le torrent : méandres, pente d'au moins 1,2 %, escalier de plats et de ressauts, largeur qui se resserre aux ressauts et s'ouvre en vasques.
     Renvoie (N, 4) tous les mètres environ, et les ressauts (indice, hauteur)."""
     P = spline(meandre(pts, 8.5, 74.0).tolist(), 1.0)
+    droit = lisse(-602.0, -568.0, P[:, 0]) * lisse(-490.0, -520.0, P[:, 0])          # le bief du moulin : un cours droit
+    P[:, 1] = P[:, 1] * (1 - droit) + BARRAGE["y"] * droit
     n = len(P)
     s = np.arange(n, dtype=float)
     z = g.lire(P[:, 0], P[:, 1]) - 0.6
@@ -406,10 +422,18 @@ def torrent_profil(g, pts, graine=17):
             bouts.append((k, float(za - zb)))
         i = j
     zs = np.minimum.accumulate(zs)
+    kb = int(np.argmin(np.hypot(P[:, 0] - BARRAGE["x"], P[:, 1] - BARRAGE["y"])))          # le seuil : retenue plate, chute franche
+    zs[:kb + 1] = np.maximum(zs[:kb + 1], BARRAGE["amont"])
+    zs[kb + 1:] = np.minimum(zs[kb + 1:], BARRAGE["aval"] - 0.0015 * np.arange(n - kb - 1))
+    bouts = [(k, float(zs[max(k - 1, 0)] - zs[min(k + 3, n - 1)])) for k, _ in bouts if abs(k - kb) > 6]
+    bouts = [(k, h) for k, h in bouts if h > 0.12]
     w = 3.0 * (1 + 0.55 * fbm(s, np.zeros(n), 31, 3, 9) + 0.2 * fbm(s, np.zeros(n), 9, 2, 4))
     for k, h in bouts:          # étranglement à la lèvre, vasque élargie en dessous
         a = np.arange(max(0, k - 5), min(n, k + 14))
         w[a] *= 1 - 0.22 * np.exp(-((a - k) / 2.5) ** 2) + 0.34 * np.exp(-((a - k - 6) / 3.5) ** 2)
+    for large, de, a0 in ((5.2, -48.0, 2.0), (4.3, 2.0, 24.0)):          # la retenue, puis la vasque sous la roue
+        f_ = lisse(de - 8.0, de + 4.0, s - kb) * lisse(a0 + 8.0, a0 - 2.0, s - kb)
+        w = w * (1 - f_) + large * f_
     hors = lac_dist(P[:, 0], P[:, 1]) > -5
     C = np.stack([P[:, 0], P[:, 1], zs, w], 1)[hors]
     return C, [(k, h) for k, h in bouts if k < len(C) - 4]
@@ -417,12 +441,14 @@ def torrent_profil(g, pts, graine=17):
 
 def creuse_torrent(g, C, berge=True):
     """Lit du torrent : fond inégal (mouilles sous les ressauts, hauts-fonds), berges basses et cassées, fond de vallon large et doux."""
-    D, (Z, W) = distance_ligne(g, C, 46.0, (C[:, 2], C[:, 3]))
+    zl = np.convolve(np.pad(C[:, 2], 30, mode="edge"), np.ones(61) / 61, mode="valid")          # les berges ne sautent pas avec l'eau au seuil
+    D, (Z, W, ZL) = distance_ligne(g, C, 46.0, (C[:, 2], C[:, 3], zl))
     q = D / np.maximum(W, 0.1)
     fond = Z - 0.72 * lisse(1.2, 0.1, q) * (1 + 0.6 * fbm(g.X, g.Y, 9, 3, 5)) + 0.08 + 0.28 * fbm(g.X, g.Y, 3.3, 3, 8) * lisse(0.1, 0.6, q)
-    cible = Z + 0.12 + np.maximum(D - W, 0) * 0.17 + 0.9 * fbm(g.X, g.Y, 8, 3, 3) * lisse(0.0, 4.0, D - W) + 1.6 * np.maximum(fbm(g.X, g.Y, 27, 3, 1), 0) * lisse(2.0, 9.0, D - W)
+    Zr = Z + (ZL - Z) * lisse(1.0, 16.0, D - W)
+    cible = Zr + 0.12 + np.maximum(D - W, 0) * 0.17 + 0.9 * fbm(g.X, g.Y, 8, 3, 3) * lisse(0.0, 4.0, D - W) + 1.6 * np.maximum(fbm(g.X, g.Y, 27, 3, 1), 0) * lisse(2.0, 9.0, D - W)
     k = lisse(44.0, W * 1.6 + 2, D)
-    autour = g.H * (1 - k) + np.minimum(np.maximum(g.H, Z + 0.15), cible) * k
+    autour = g.H * (1 - k) + np.minimum(np.maximum(g.H, Zr + 0.15), cible) * k
     g.H = np.where(D < W * 1.1, np.minimum(np.minimum(g.H, fond + 3.0), fond), np.where(D < 45.0, autour, g.H))
     return D, W
 
@@ -514,9 +540,13 @@ def main():
     ruisseau_haut = cours_eau(pres, RUISSEAU_HAUT, None, 46.0, 2.3, profondeur=0.6)
     ruisseau_haut[:, 2] = np.maximum(ruisseau_haut[:, 2], 46.0 + np.linspace(3.0, 0.0, len(ruisseau_haut)))
     ruisseau_bas = cours_eau(pres, RUISSEAU_BAS, 13.2, 0.0, 2.2)
+    # le ruisseau de la vasque finissait par un mur d'eau au bord du lac : il descend maintenant sur ses 70 derniers mètres
+    reste = np.concatenate([np.cumsum(np.linalg.norm(np.diff(ruisseau_bas[::-1, :2], axis=0), axis=1))[::-1], [0.0]])
+    ruisseau_bas[:, 2] = np.minimum(ruisseau_bas[:, 2], 13.2 * np.clip(reste / 70.0, 0.0, 1.0) ** 1.15)
     torrent, marches = torrent_profil(milieu, TORRENT)
     emissaire = cours_eau(milieu, EMISSAIRE, -0.02, -14.0, 4.0)
-    creuse_torrent(pres, torrent)
+    d_lit, w_lit = creuse_torrent(pres, torrent)
+    lit = pres.H.copy()
     creuse_torrent(milieu, torrent)
     for C, p in ((emissaire, 1.2), (ruisseau_bas, 0.9), (ruisseau_haut, 0.7)):
         creuse(pres, C, p)
@@ -528,7 +558,8 @@ def main():
     zb = {}
     for nom, r in (("moulin", 9), ("cabane", 10), ("cabane2", 6), ("cabane3", 6), ("chapelle", 11), ("depart", 14)):
         x, y = LIEUX[nom]
-        zb[nom] = aplatit(pres, x, y, r)
+        # le moulin : son plancher se règle sur la rivière, pas sur le terrain
+        zb[nom] = aplatit(pres, x, y, 6.5, BARRAGE["aval"] + 1.15, raccord=6.0) if nom == "moulin" else aplatit(pres, x, y, r)
     zb["belvedere"] = float(pres.lire(*BELVEDERE))
 
     # sentiers
@@ -536,19 +567,20 @@ def main():
     nav.H = pres.lire(nav.X, nav.Y)
     interdit = (lac_dist(nav.X, nav.Y) < 6) | ((np.abs(nav.X - 428) < 45) & (nav.Y > 205) & (nav.Y < 285))
     bx, by = BELVEDERE
+    interdit |= (nav.X > -606) & (nav.X < -500) & (np.abs(nav.Y - BARRAGE["y"]) < 10)          # pas de sentier à travers la retenue ni la roue
     interdit |= (np.abs(nav.X - bx) < 90) & (nav.Y < by - 18) & (nav.Y > by - 110)
     Lx = LIEUX
     # les sentiers vont à la porte des bâtiments, pas à travers eux : (lieu, cap de la façade en degrés, distance)
     portes = {n: (Lx[n][0] + d * math.sin(math.radians(c)), Lx[n][1] - d * math.cos(math.radians(c))) for n, c, d in
-              (("moulin", 114.4, 7.0), ("cabane", 122.0, 5.5), ("cabane2", -35.0, 5.5), ("cabane3", 160.0, 5.5), ("chapelle", 12.0, 8.0))}
+              (("moulin", 90.0, 7.0), ("cabane", 122.0, 5.5), ("cabane2", -35.0, 5.5), ("cabane3", 160.0, 5.5), ("chapelle", 12.0, 8.0))}
     batis = {n: (Lx[n], r) for n, r in (("moulin", 6.5), ("cabane", 5.0), ("cabane2", 5.0), ("cabane3", 5.0), ("chapelle", 7.0))}
     Lx = {**LIEUX, **portes}
-    trajets = [("depart", "moulin", [Lx["depart"], (-720, -115), Lx["moulin"]]),
+    trajets = [("depart", "moulin", [Lx["depart"], (-720, -115), (-546, -54), Lx["moulin"]]),
                ("lac", "cabane", [Lx["moulin"], (-330, -85), (-150, -128), Lx["cabane"]]),
                ("rive", "ponton", [Lx["cabane"], (-55, -165), Lx["ponton"]]),
                ("chapelle", "chapelle", [Lx["cabane"], (-60, -260), Lx["chapelle"]]),
                ("tour", "cascade", [Lx["chapelle"], Lx["cabane3"], (470, -230), (560, -60), (510, 80), (455, 160), Lx["chute"]]),
-               ("montee", "belvedere", [Lx["moulin"], (-420, 40), Lx["cabane2"], (-280, 270), (-330, 420), (BELVEDERE[0] - 30, BELVEDERE[1] + 25), BELVEDERE]),
+               ("montee", "belvedere", [Lx["moulin"], (-480, -44), (-420, 40), Lx["cabane2"], (-280, 270), (-330, 420), (BELVEDERE[0] - 30, BELVEDERE[1] + 25), BELVEDERE]),
                ("crete", "crete", [BELVEDERE, (-420, 600), Lx["crete"]])]
     sentiers = []
     for nom, _, etapes in trajets:
@@ -596,17 +628,12 @@ def main():
         eau_pres |= distance_ligne(pres, C, 14.0) < np.mean(C[:, 3]) * 1.15
     k = lisse(3.2 + 2.0 * np.minimum(np.abs(Zs - pres.H), 2.5), 1.0, Ds) * ~eau_pres * (lac_dist(pres.X, pres.Y) > 1)
     pres.H = pres.H * (1 - k) + Zs * k
-    for nom, r in (("moulin", 8), ("cabane", 10), ("cabane2", 5), ("cabane3", 5), ("chapelle", 9)):          # les replats, après les sentiers
-        aplatit(pres, *LIEUX[nom], r, zb[nom], raccord=10.0)
-    # le bassin de fuite sous la roue du moulin et son chenal (l'eau est dans mt_flume_eau, repère du moulin)
-    mx, my = LIEUX["moulin"]
-    i = int(np.argmin(np.hypot(torrent[:, 0] - mx, torrent[:, 1] - my)))
-    cap = math.atan2(torrent[i, 1] - my, torrent[i, 0] - mx)
-    ca, sa = math.cos(cap), math.sin(cap)
-    bief = np.array([(mx + ca * x - sa * y, my + sa * x + ca * y) for x, y in ((4.9, 1.2), (4.9, -1.0), (4.9, -4.0), (6.4, -8.5), (8.6, -12.5), (10.6, -15.5))])
-    Db = distance_ligne(pres, spline(bief.tolist(), 0.5), 6.0)
-    larg = 0.55 + 0.75 * np.exp(-((pres.X - bief[1, 0]) ** 2 + (pres.Y - bief[1, 1]) ** 2) / 9.0)
-    pres.H = np.where(Db < 3.5, np.minimum(pres.H, zb["moulin"] - 0.85 + np.maximum(Db - larg, 0) * 0.75), pres.H)
+    for nom, r in (("moulin", 6), ("cabane", 10), ("cabane2", 5), ("cabane3", 5), ("chapelle", 9)):          # les replats, après les sentiers
+        aplatit(pres, *LIEUX[nom], r, zb[nom], raccord=6.0 if nom == "moulin" else 10.0)
+    pres.H = np.where((d_lit < w_lit + 0.3) & (np.abs(pres.X - BARRAGE["x"]) < 60), np.minimum(pres.H, lit), pres.H)          # ni replat ni sentier dans le lit
+    # au seuil, le terrain (maille de 2 m) descend sous le mur et non devant : sinon son talus masque la nappe d'eau
+    seuil = (np.abs(pres.X - BARRAGE["x"]) < 1.0) & (np.abs(pres.Y - BARRAGE["y"]) < 6.2)
+    pres.H = np.where(seuil, np.minimum(pres.H, BARRAGE["aval"] - 0.7), pres.H)
     for q in sentiers:                                        # altitudes relues sur le sol fini
         q[1][:, 2] = pres.lire(q[1][:, 0], q[1][:, 1])
     log("sentiers", {n: int(len(p) * 1.5) for n, p in sentiers}, "ponts", len(ponts))
@@ -632,6 +659,10 @@ def main():
     lx_, ly_ = CHUTE["levre"]          # grève de galets autour de la vasque
     humide = np.maximum(humide, lisse(27.0, 17.0, np.hypot(pres.X - lx_, (pres.Y - (ly_ - 18)) * 0.9) + 5 * fbm(pres.X, pres.Y, 9, 3, 8)) * (pres.Y < ly_))
     sentier = lisse(1.55, 0.75, Ds + 0.35 * fbm(pres.X, pres.Y, 3.0, 2, 4))
+    # les cours des bâtiments : terre battue et brune, en plaques, plutôt qu'un pré rasé
+    for nom, r_ in (("moulin", 10.0), ("cabane", 9.0), ("chapelle", 6.0)):
+        d_ = np.hypot(pres.X - LIEUX[nom][0], pres.Y - LIEUX[nom][1]) + 3.5 * fbm(pres.X, pres.Y, 7, 3, 13)
+        sentier = np.maximum(sentier, 0.62 * lisse(r_, r_ * 0.45, d_) * (0.75 + 0.5 * fbm(pres.X, pres.Y, 3.0, 2, 14)))
     roc = lisse(0.85, 1.25, pente + 0.12 * fbm(pres.X, pres.Y, 17, 3, 6))
     np.savez_compressed(PLAN / "terrain.npz",
                         pres=pres.H.astype(np.float32), pres_g=[pres.x0, pres.y0, pres.pas], milieu=milieu.H.astype(np.float32), milieu_g=[milieu.x0, milieu.y0, milieu.pas],
@@ -659,6 +690,8 @@ def main():
             lx, ly = LIEUX[nom]
             ok &= np.hypot(x - lx, y - ly) > r
         ok &= (x - LIEUX["moulin"][0]) ** 2 + (y - LIEUX["moulin"][1]) ** 2 > 7.5 ** 2
+        for vx, vy, vr in ((-524.0, -9.0, 11.0), (-552.0, -10.0, 9.0), (-520.0, -20.0, 9.0), (-548.0, -20.0, 10.0)):          # on voit la rivière, le seuil et la roue ensemble
+            ok &= (x - vx) ** 2 + (y - vy) ** 2 > vr ** 2
         # vasque de la cascade et vue dégagée devant le belvédère
         ok &= np.hypot(x - 428, y - 240) > 30
         ok &= ~((np.abs(x - bx) < 55) & (y < by + 8) & (y > by - 75))
@@ -683,7 +716,10 @@ def main():
         taille = 0.72 + 0.55 * r.random(n) + 0.16 * fbm(x, y, 90, 2, 8)
         rase = lisse(230, 470, z)
         taille = taille * (1 - 0.35 * rase)
-        nu = ~res & (fbm(x, y, 75, 3, 10) + 0.8 * (alea - 0.5) + (z - 120) / 700.0 > 0.25)          # des arbres déjà défeuillés, surtout en hauteur
+        nu = ~res & (fbm(x, y, 75, 3, 10) + 0.8 * (alea - 0.5) + (z - 120) / 700.0 > 0.18)          # des arbres déjà défeuillés, surtout en hauteur
+        # la canopée n'est pas une moquette : des sujets qui dépassent, des creux où les arbres restent bas (sans tirage en plus)
+        taille = taille * np.where(np.modf(alea * 17.3)[0] > 0.93, 1.32, 1.0) * (1.0 + 0.34 * np.clip(fbm(x, y, 38, 2, 12), -0.6, 0.6))
+        taille = taille * np.where(np.hypot(x - LIEUX["crete"][0], y - LIEUX["crete"][1]) < 60.0, 0.72, 1.0)          # au bout du sentier de crête, les arbres ne bouchent pas la vue
         if loin_:
             lots.ajoute("mt_loin_nu", x[nu], y[nu], z[nu] - 0.8, lac[nu], taille[nu], ton[nu])
             res, x, y, z, lac, taille, ton, alea = [a_[~nu] for a_ in (res, x, y, z, lac, taille, ton, alea)]
@@ -823,6 +859,8 @@ def main():
     blocs = blocs_torrent(lots, pres, torrent, marches)
     np.save(PLAN / "blocs_eau.npy", np.array(blocs or [(0, 0, 0)], float))
     rochers_chute(lots, pres)
+    levres_et_ruisseau(lots, pres, ruisseau_bas)
+    abords_seuil(lots, pres)
     log("sous-bois et rochers ; blocs dans l'eau :", len(blocs))
 
     total = lots.ecrit(DATA / "inst")
@@ -848,7 +886,7 @@ def blocs_torrent(lots, pres, C, marches, graine=81):
     t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
     nn = np.stack([-t[:, 1], t[:, 0]], 1)
     pres_ = lambda i: -1180 < P[i, 0] < 40
-    ponts_libres = [(456, -49), (-414, 39)]
+    ponts_libres = [(456, -49), (-423, 36)]
     dans = []
 
     def lot(noms, x, y, z, d, incl=8.0):
@@ -858,8 +896,9 @@ def blocs_torrent(lots, pres, C, marches, graine=81):
         W = C[i, 3]
         return float(P[i, 0] + nn[i, 0] * u * W + t[i, 0] * long), float(P[i, 1] + nn[i, 1] * u * W + t[i, 1] * long)
 
+    bief = lambda i: -568.0 < P[i, 0] < -520.0          # devant le moulin : la retenue et la roue restent dégagées
     for k, h in marches:          # la barre de rochers qui fait le ressaut, avec des passages
-        if not pres_(k) or h < 0.16:
+        if not pres_(k) or h < 0.16 or bief(k):
             continue
         u = -1.15
         while u < 1.15:
@@ -875,7 +914,7 @@ def blocs_torrent(lots, pres, C, marches, graine=81):
             continue
         W = C[i, 3]
         z0 = C[i, 2]
-        if r.random() < 0.34:          # dans le courant
+        if r.random() < 0.34 and not bief(i):          # dans le courant
             u, d = r.uniform(-0.95, 0.95), float(0.22 + 1.5 * r.random() ** 3.5)
             x, y = pos(i, u, r.uniform(-0.5, 0.5))
             fond = float(pres.lire(x, y))
@@ -886,7 +925,7 @@ def blocs_torrent(lots, pres, C, marches, graine=81):
         for _ in range(int(r.integers(3, 7))):          # le pavage du fond, qu'on voit à travers l'eau claire
             x, y = pos(i, r.uniform(-0.95, 0.95), r.uniform(-0.5, 0.5))
             lots.ajoute(("mt_galet", "mt_caillou_a", "mt_caillou_b")[int(r.integers(3))], x, y, float(pres.lire(x, y)) - 0.06, r.random() * 360, 0.2 + 0.6 * r.random() ** 2, r.random())
-        for cote in (-1.0, 1.0):
+        for cote in (() if abs(P[i, 0] - BARRAGE["x"]) < 12 else (1.0,) if bief(i) else (-1.0, 1.0)):
             if r.random() < 0.55:          # la berge : gros blocs à demi enfouis
                 u, d = cote * (1.0 + abs(r.normal(0, 0.33))), float(0.45 + 2.3 * r.random() ** 4)
                 x, y = pos(i, u, r.uniform(-0.5, 0.5))
@@ -900,7 +939,62 @@ def blocs_torrent(lots, pres, C, marches, graine=81):
                 x, y = pos(i, cote * r.uniform(0.9, 1.22), r.uniform(-0.5, 0.5))
                 d = 0.28 + 0.75 * r.random() ** 2
                 lot(ROCS_M, x, y, min(float(pres.lire(x, y)), C[i, 2]) - d * r.uniform(0.15, 0.3), d, 30.0)
+    dans += habille_torrent(lots, pres, C, ponts_libres + [(x_, BARRAGE["y"]) for x_ in (-566, -556, -546, -536, -526)])
     return [q for q in dans if not any(math.hypot(q[0] - a, q[1] - b) < 6 for a, b in ponts_libres)]
+
+
+def habille_torrent(lots, pres, C, ponts_libres, graine=87):
+    """Ce qui fait un torrent de montagne sur les photos : de gros blocs moussus qui sortent de l'eau par groupes, des troncs tombés en travers,
+    des branches accrochées, des fourrés qui penchent sur les berges. Tirage à part : le reste du torrent ne bouge pas."""
+    r = np.random.default_rng(graine)
+    P = C[:, :2]
+    t = np.gradient(P, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    nn = np.stack([-t[:, 1], t[:, 0]], 1)
+    dans = []
+    libre = lambda x, y, m=8.0: all(math.hypot(x - a, y - b) > m for a, b in ponts_libres)
+    ou = lambda i, u: (float(P[i, 0] + nn[i, 0] * u * C[i, 3]), float(P[i, 1] + nn[i, 1] * u * C[i, 3]))
+    idx = [i for i in range(len(P)) if -1180 < P[i, 0] < 40]
+    prochain_bloc = prochain_tronc = 0
+    for i in idx:
+        z0, W = float(C[i, 2]), float(C[i, 3])
+        if i >= prochain_bloc:          # un groupe : un gros rocher et deux ou trois plus petits serrés contre lui
+            prochain_bloc = i + int(r.integers(3, 8))
+            u = float(r.uniform(0.25, 1.05)) * (1 if r.random() < 0.5 else -1)
+            x, y = ou(i, u)
+            d = float(0.8 + 1.5 * r.random() ** 1.6)
+            if libre(x, y):
+                for k in range(int(r.integers(2, 5))):
+                    e = d if k == 0 else d * float(r.uniform(0.3, 0.62))
+                    xx, yy = (x, y) if k == 0 else (x + float(r.uniform(-0.75, 0.75)) * d, y + float(r.uniform(-0.75, 0.75)) * d)
+                    z = max(float(pres.lire(xx, yy)) - e * 0.25, z0 - e * float(r.uniform(0.22, 0.36)))
+                    lots.ajoute(ROCS[int(r.integers(3))], xx, yy, z, r.random() * 360, e, r.random(), (r.random() - 0.5) * 18.0)
+                    if z < z0 < z + e * 0.6:
+                        dans.append((xx, yy, e * 0.8))
+        if i >= prochain_tronc:          # un tronc tombé : en travers, ou échoué le long de la berge
+            prochain_tronc = i + int(r.integers(16, 34))
+            travers = r.random() < 0.65
+            cote = 1 if r.random() < 0.5 else -1
+            a = math.atan2(nn[i, 1] * cote, nn[i, 0] * cote) + float(r.uniform(-0.6, 0.6)) if travers else math.atan2(t[i, 1], t[i, 0]) + float(r.uniform(-0.3, 0.3))
+            e = float(np.clip((2.0 * W + 2.4) / 6.0, 0.7, 1.55)) if travers else float(r.uniform(0.5, 0.85))
+            cx_, cy_ = ou(i, float(r.uniform(-0.2, 0.2)) if travers else cote * float(r.uniform(0.75, 1.05)))
+            if libre(cx_, cy_, 12.0):
+                incl = float(r.uniform(2.0, 9.0))          # un bout plus haut, posé sur la berge
+                # le maillage va de -0,6 à 5,5 m le long de son axe, pour 1,5 m de large
+                x, y = cx_ - math.cos(a) * 2.44 * e, cy_ - math.sin(a) * 2.44 * e
+                zc = z0 + (0.34 if travers else 0.02) * e
+                lots.ajoute("mt_tronc", x, y, zc - 0.3 * e - math.sin(math.radians(incl)) * 2.44 * e, math.degrees(a), e * float(r.uniform(0.92, 1.08)), r.random(), incl)
+                for _ in range(int(r.integers(1, 4))):          # le bois mort qui s'y accroche
+                    s_ = float(r.uniform(-1.8, 1.8)) * e
+                    lots.ajoute("mt_branches", cx_ + math.cos(a) * s_, cy_ + math.sin(a) * s_, z0 - 0.08, r.random() * 360, float(r.uniform(0.5, 1.0)), r.random(), (r.random() - 0.5) * 16.0)
+        for cote in (-1.0, 1.0):          # les fourrés et les fougères qui penchent sur l'eau
+            if r.random() < 0.30:
+                x, y = ou(i, cote * float(r.uniform(1.3, 2.3)))
+                if libre(x, y, 6.0):
+                    nom = ("mt_arbuste_a", "mt_arbuste_b", "mt_fougere_a", "mt_fougere_b", "mt_touffe")[int(r.integers(5))]
+                    e = float(r.uniform(1.0, 1.8)) if nom.startswith("mt_arbuste") else float(r.uniform(0.7, 1.3))
+                    lots.ajoute(nom, x, y, float(pres.lire(x, y)) - 0.08, r.random() * 360, e, r.random(), float(r.uniform(-10, 10)))
+    return dans
 
 
 def rochers_chute(lots, pres, graine=83):
@@ -972,6 +1066,80 @@ def rochers_chute(lots, pres, graine=83):
     for k in range(5):
         a = r.uniform(3.3, 6.1)
         lots.ajoute("mt_tronc", lx + 13 * math.cos(a), ly - 20 + 11 * math.sin(a), 14.0, r.random() * 360, r.uniform(0.9, 1.5), 0.5, r.uniform(-14, 14))
+    r = np.random.default_rng(graine + 1)
+    for k in range(1500):          # le sol du cirque, mouillé par les embruns : fougères, fourrés, feuilles et blocs moussus, plus de terre nue
+        a = r.random() * 6.283
+        d_ = float(11.0 + 27.0 * r.random())
+        x, y = lx + d_ * math.cos(a), ly - 19 + d_ * math.sin(a) * 0.9
+        if y > ly - 7 and abs(x - lx) < 10:
+            continue
+        z = float(pres.lire(x, y))
+        if z < 13.0:
+            continue
+        u = r.random()
+        if u < 0.50:
+            nom = ("mt_fougere_a", "mt_fougere_b", "mt_touffe", "mt_fougere_a", "mt_arbuste_a", "mt_arbuste_b", "mt_herbe_seche")[int(r.integers(7))]
+            lots.ajoute(nom, x, y, z - 0.08, r.random() * 360, float(r.uniform(0.7, 1.7)), r.random())
+        elif u < 0.82:
+            lots.ajoute("mt_feuilles_mortes", x, y, z + 0.0, r.random() * 360, float(r.uniform(0.7, 1.5)), r.random())
+        elif u < 0.985:
+            d = float(0.3 + 1.3 * r.random() ** 2.5)
+            roc(ROCS, x, y, z - d * 0.25, d)
+        else:
+            lots.ajoute("mt_tronc", x, y, z - 0.15, r.random() * 360, float(r.uniform(0.6, 1.1)), r.random(), float(r.uniform(-9, 9)))
+    for k in range(260):          # les parois de côté : des bancs en plus, des fourrés accrochés
+        cote = 1 if k % 2 else -1
+        x = lx + cote * float(r.uniform(9.0, 30.0))
+        y = ly - float(r.uniform(-1.0, 13.0))
+        z = float(pres.lire(x, y))
+        if abs(float(pres.lire(x, y - 2.5)) - float(pres.lire(x, y + 2.5))) < 2.2:
+            continue
+        if k % 3:
+            nom = ("mt_parm_c", "mt_parm_d", "mt_parm_b", "mt_parm_a")[int(r.integers(4))]
+            d = float(r.uniform(0.5, 1.2))
+            roc((nom,), x, y, z - {"mt_parm_c": 1.6, "mt_parm_d": 2.0, "mt_parm_b": 3.0, "mt_parm_a": 3.4}[nom] * d * 0.6, d, 30.0)
+        else:
+            nom = ("mt_arbuste_a", "mt_fougere_a", "mt_arbuste_b", "mt_jeune_sapin")[int(r.integers(4))]
+            lots.ajoute(nom, x, y - 0.4, z - 0.25, r.random() * 360, float(r.uniform(0.35, 0.6)) if nom == "mt_jeune_sapin" else float(r.uniform(0.8, 1.8)), r.random())
+
+
+def levres_et_ruisseau(lots, pres, bas, graine=89):
+    """De petits blocs sur les lèvres de la cascade (le bord de la nappe n'est plus un trait droit) et dans la descente du ruisseau vers le lac."""
+    r = np.random.default_rng(graine)
+    lx, ly = CHUTE["levre"]
+    for dy, z in ((-0.9, 46.0), (-5.8, 35.0), (-10.8, 24.2)):
+        for _ in range(16):
+            u = float(r.uniform(-4.2, 4.2))
+            d = float(r.uniform(0.22, 0.62) if abs(u) < 2.0 else r.uniform(0.4, 1.0))
+            lots.ajoute(ROCS_M[int(r.integers(3))], lx + u, ly + dy + float(r.uniform(-0.5, 0.3)), z - d * float(r.uniform(0.35, 0.55)), r.random() * 360, d, r.random(), (r.random() - 0.5) * 24.0)
+    for i in range(len(bas)):
+        x, y, z, w = bas[i]
+        if z > 12.6 or z < 0.1:
+            continue
+        for cote in (-1.0, 1.0, 0.0):
+            if r.random() < 0.6:
+                d = float(r.uniform(0.3, 1.3) if cote else r.uniform(0.2, 0.7))
+                xx = float(x) + float(r.uniform(-0.6, 0.6)) + cote * float(w) * 0.8
+                yy = float(y) + float(r.uniform(-0.6, 0.6)) + cote * float(w) * 0.5
+                lots.ajoute(ROCS_M[int(r.integers(3))] if cote == 0 or r.random() < 0.4 else ROCS[int(r.integers(3))], xx, yy, min(float(pres.lire(xx, yy)), float(z)) - d * 0.3,
+                            r.random() * 360, d, r.random(), (r.random() - 0.5) * 24.0)
+
+
+def abords_seuil(lots, pres, graine=91):
+    """Le pied du seuil du moulin : blocs mouillés où l'eau retombe, pierres sur la berge d'en face."""
+    r = np.random.default_rng(graine)
+    x0, y0, av = BARRAGE["x"], BARRAGE["y"], BARRAGE["aval"]
+    for _ in range(46):
+        v = float(r.uniform(-5.6, 5.6))
+        d = float(0.2 + 0.55 * r.random() ** 2.0)
+        x = x0 + 2.0 + float(abs(r.normal(0, 1.2)))
+        if v < -2.6 and x > x0 + 2.2:          # sous le bief et la roue : dégagé
+            continue
+        lots.ajoute(ROCS_M[int(r.integers(3))], x, y0 + v, av - d * float(r.uniform(0.45, 0.62)), r.random() * 360, d, r.random(), (r.random() - 0.5) * 24.0)
+    for _ in range(90):          # la berge d'en face : galets, touffes, fougères
+        x, y = float(r.uniform(x0 - 14, x0 + 30)), y0 + float(r.uniform(4.6, 7.0))
+        nom = ("mt_galet", "mt_caillou_a", "mt_touffe", "mt_touffe", "mt_fougere_a", "mt_caillou_c")[int(r.integers(6))]
+        lots.ajoute(nom, x, y, float(pres.lire(x, y)) - 0.06, r.random() * 360, float(r.uniform(0.4, 1.0)), r.random(), float(r.uniform(-8, 8)))
 
 
 def carte(g, sentiers, eaux):

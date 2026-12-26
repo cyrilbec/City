@@ -42,14 +42,43 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         pose(nm, o[0], o[1], o[2], cap)
         lampes.append(dict(p=local(o, cap, 0.0, -2.9, 2.1), w=2.5, t=2700, r=8, g=""))
     mo = (*LIEUX["moulin"], zb["moulin"] + 0.05)
-    # la roue trempe dans le torrent : le moulin lui présente son pignon droit
-    i = int(np.argmin(np.hypot(torrent[:, 0] - mo[0], torrent[:, 1] - mo[1])))
-    cap_mo = math.atan2(torrent[i, 1] - mo[1], torrent[i, 0] - mo[0])          # +x local vers l'eau
+    # le torrent file vers l'est au nord du moulin : la roue trempe dedans, la porte regarde l'aval, le bief vient de l'amont (ouest)
+    cap_mo = math.pi / 2
     pose("mt_moulin", mo[0], mo[1], mo[2], cap_mo)
     pose("mt_flume_eau", mo[0], mo[1], mo[2], cap_mo)
-    roue = local(mo, cap_mo, 4.9, 0.0, 1.55)
+    roue = local(mo, cap_mo, 4.9, 0.0, 0.65)
+    from montagne_plan import BARRAGE          # le seuil
+    bx_, by_, am_, av_ = (BARRAGE[k] for k in ("x", "y", "amont", "aval"))
+    pose("mt_barrage", bx_, by_, av_, 0.0)
+    boites.append([bx_ - 0.3, by_, av_ + 1.4, 0.9, 6.6, 1.6, 0.0])
+    sons.append(dict(nom="mt_chute", p=[bx_ + 1.0, by_, av_ + 1.0], vol=0.55, rayon=4.0, portee=70, quand=""))
     lampes.append(dict(p=local(mo, cap_mo, 0.0, -3.6, 2.4), w=3.0, t=2200, r=10, g=""))
     sons.append(dict(nom="mt_roue", p=roue, vol=0.7, rayon=2.0, portee=30, quand=""))
+    # la cour n'est pas balayée : cailloux, touffes, feuilles, sauf devant la porte et sur les sentiers ; des pierres moussues autour du bassin
+    alea_m = np.random.default_rng(44)
+    sent_ = np.concatenate(list(sentiers.values()))
+    cm, sm = math.cos(cap_mo), math.sin(cap_mo)
+    for _ in range(1100):
+        d, a_ = 3.6 + 13.0 * alea_m.random() ** 0.85, alea_m.uniform(0, 6.283)
+        x, y = mo[0] + d * math.cos(a_), mo[1] + d * math.sin(a_)
+        lx_, ly_ = (x - mo[0]) * cm + (y - mo[1]) * sm, -(x - mo[0]) * sm + (y - mo[1]) * cm
+        if (abs(lx_) < 4.4 and abs(ly_) < 3.6) or (abs(lx_) < 2.2 and -8.0 < ly_ < 0) or lx_ > 4.2 or np.hypot(sent_[:, 0] - x, sent_[:, 1] - y).min() < 0.9:
+            continue
+        u = alea_m.random()
+        if u < 0.34:
+            pose(("mt_caillou_c", "mt_caillou_c", "mt_galet", "mt_caillou_a")[int(alea_m.integers(4))], x, y, h(x, y) - 0.02, alea_m.uniform(0, 6.28), alea_m.uniform(0.15, 0.6))
+        elif u < 0.56:
+            pose("mt_feuilles_mortes", x, y, h(x, y) + 0.01, alea_m.uniform(0, 6.28), alea_m.uniform(0.5, 1.2))
+        elif d > 6.0:
+            pose(("mt_touffe", "mt_touffe", "mt_herbe_seche", "mt_herbe_pre")[int(alea_m.integers(4))], x, y, h(x, y) - 0.05, alea_m.uniform(0, 6.28), alea_m.uniform(0.4, 0.95))
+    for _ in range(60):          # la berge devant la roue : pierres moussues, joncs
+        x, y = tourne(mo[:2], cap_mo, float(alea_m.uniform(3.6, 4.6)), float(alea_m.uniform(-9.0, 8.0)))
+        u = alea_m.random()
+        if u < 0.4:
+            d = alea_m.uniform(0.3, 0.8)
+            pose(f"mt_rocm_{'abc'[int(alea_m.integers(3))]}", x, y, h(x, y) - d * 0.35, alea_m.uniform(0, 6.28), d)
+        else:
+            pose(("mt_fougere_a", "mt_touffe", "mt_jonc", "mt_jonc")[int(alea_m.integers(4))], x, y, h(x, y) - 0.05, alea_m.uniform(0, 6.28), alea_m.uniform(0.6, 1.1))
     ch = (*LIEUX["chapelle"], zb["chapelle"] + 0.05)
     cap_ch = math.radians(12)
     pose("mt_chapelle", ch[0], ch[1], ch[2], cap_ch)
@@ -160,7 +189,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     camp = local(cab, CABANE_CAP, -3.5, -7.0)
     pose("mt_foyer", camp[0], camp[1], None, 0.0)
     lampes.append(dict(p=[camp[0], camp[1], h(camp[0], camp[1]) + 0.5], w=3.2, t=2400, r=10, g=""))
-    for nom, p, c in (("mt_panneau_depart", (-915, -103), 0.2), ("mt_panneau_moulin", (-488, -74), 1.2), ("mt_panneau_cascade", (452, 172), 2.7), ("mt_panneau_guetteur", (-420, 40), 0.6)):
+    for nom, p, c in (("mt_panneau_depart", (-915, -103), 0.2), ("mt_panneau_moulin", (-524, -40), 1.2), ("mt_panneau_cascade", (452, 172), 2.7), ("mt_panneau_guetteur", (-420, 40), 0.6)):
         d = np.hypot(sent[:, 0] - p[0], sent[:, 1] - p[1])
         q = sent[int(np.argmin(d))]
         pose(nom, q[0] + 1.9, q[1] + 0.4, None, c)
@@ -169,6 +198,21 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     dp = LIEUX["depart"]
     voitures = [dict(mesh="/Game/Ville/Modules/SM_car_pickup", p=[dp[0] - 6, dp[1] + 7, 0.0], cap=0.15, teinte=[0.16, 0.045, 0.03])]
     pose("mt_souche_banc", dp[0] + 3.5, dp[1] + 5.0, None, 0.4)
+
+    # l'aire du départ : herbe rase, cailloux et feuilles, pas un terrain uni
+    alea_d = np.random.default_rng(45)
+    for _ in range(1500):
+        d, a_ = 3.0 + 22.0 * alea_d.random() ** 0.8, alea_d.uniform(0, 6.283)
+        x, y = dp[0] + d * math.cos(a_), dp[1] + d * math.sin(a_)
+        if math.hypot(x - (dp[0] - 6), y - (dp[1] + 7)) < 4.2 or np.hypot(sent[:, 0] - x, sent[:, 1] - y).min() < 0.9:
+            continue
+        u = alea_d.random()
+        if u < 0.28:
+            pose(("mt_caillou_c", "mt_caillou_c", "mt_galet")[int(alea_d.integers(3))], x, y, h(x, y) - 0.02, alea_d.uniform(0, 6.28), alea_d.uniform(0.12, 0.45))
+        elif u < 0.52:
+            pose("mt_feuilles_mortes", x, y, h(x, y) + 0.01, alea_d.uniform(0, 6.28), alea_d.uniform(0.5, 1.2))
+        else:
+            pose(("mt_touffe", "mt_touffe", "mt_touffe", "mt_herbe_seche", "mt_herbe_pre")[int(alea_d.integers(5))], x, y, h(x, y) - 0.05, alea_d.uniform(0, 6.28), alea_d.uniform(0.35, 0.9))
 
     # ---------------- gens : un pêcheur au ponton, deux randonneurs au belvédère, le meunier ; marcheurs sur les sentiers
     def g(perso, sexe, clip, x, y, z, cap, quand="jour"):
@@ -219,12 +263,14 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         if hm > 0.45 and -1100 < torrent[k, 0] < 0:
             q = torrent[min(k + 1, len(torrent) - 1)]
             embruns.append(dict(p=[round(float(q[0]), 2), round(float(q[1]), 2), round(float(q[2]), 2)], r=1.1, n=6, h=round(min(1.1, 0.3 + hm), 2)))
-    embruns.append(dict(p=local(mo, cap_mo, 4.9, -2.0, -0.45), r=0.3, n=3, h=0.25))
     brumes = []
     r = np.random.default_rng(9)
-    for x, y, z, d, k in ((170, -20, -3, 170, 0.6), (40, 20, -2, 90, 0.5), (320, -60, -2, 110, 0.55), (-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0),
-                          (-1050, -20, 14, 150, 0.8), (1000, -130, -16, 220, 1.0)):
+    for x, y, z, d, k in ((-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0), (-1050, -20, 14, 150, 0.8), (1000, -130, -16, 220, 1.0)):
         brumes.append([x, y, z, d, k])
+    # sur le lac, des écharpes séparées (tailles et densités inégales), avec de l'eau nette entre elles : une seule grande nappe fait une bande blanche
+    rb = np.random.default_rng(17)
+    for x, y, d in ((60, 40, 34), (105, 70, 22), (150, -30, 46), (225, 30, 30), (275, -75, 38), (330, -30, 24), (190, 105, 26), (30, -55, 28), (355, -105, 20), (120, -95, 18)):
+        brumes.append([x + float(rb.uniform(-12, 12)), y + float(rb.uniform(-12, 12)), -1.5, d, round(float(rb.uniform(0.18, 0.42)), 2)])
     # au pied de la chute, l'air chargé d'eau reste à toute heure (6e valeur : brume permanente)
     embruns.append(dict(p=[cx, cy - 15.5, 13.2], r=9.0, n=130, h=2.6))
     brumes += [[cx, cy - 17, 13.5, 17, 0.55, 1], [cx, cy - 8, 24, 11, 0.4, 1]]
@@ -275,8 +321,8 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     vue("07_cascade", 423, 193, None, (429, 252), 13, 10.5, 76)
     k = int(np.argmin(np.abs(torrent[:, 0] + 455)))
     vue("08_torrent", torrent[k, 0], torrent[k, 1], torrent[k, 2] + 1.5, (torrent[k - 12, 0], torrent[k - 12, 1]), -6, 11.0, 72)
-    x, y = tourne(mo[:2], cap_mo, 6.0, -13.0)
-    vue("09_moulin", x, y, max(h(x, y), 0) + 2.2, (mo[0], mo[1]), 2, 16.2, 70)
+    x, y = tourne(mo[:2], cap_mo, 16.0, -13.0)          # depuis l'autre berge, en aval : la façade, la roue, la rivière et le seuil
+    vue("09_moulin", x, y, max(h(x, y), 0) + 1.9, local(mo, cap_mo, 4.0, 2.0)[:2], 0, 11.0, 72)
     P = sentiers["montee"]
     k = int(len(P) * 0.22)
     vue("10_sentier_foret", P[k, 0], P[k, 1], None, (P[k + 9, 0], P[k + 9, 1]), 1, 10.0, 75)
@@ -303,9 +349,12 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     k = int(np.argmin(np.abs(torrent[:, 0] + 640)))
     q, q2 = torrent[k], torrent[max(k - 14, 0)]
     vue("23_torrent_ressauts", q[0], q[1], float(q[2]) + 2.6, (q2[0], q2[1]), -13, 15.0, 66)
-    x, y = tourne(mo[:2], cap_mo, 13.0, 9.0)
-    a = local(mo, cap_mo, 3.0, 2.0)
-    vue("24_moulin_bief", x, y, None, (a[0], a[1]), 6, 9.8, 72)
+    x, y = tourne(mo[:2], cap_mo, 16.0, 13.0)          # depuis le bord de la retenue : la prise d'eau, le bief, le seuil
+    a = local(mo, cap_mo, 4.0, 5.0)
+    vue("24_moulin_bief", x, y, 57.0, (a[0], a[1]), -13, 9.8, 74)
+    x, y = tourne(mo[:2], cap_mo, 9.0, -19.0)          # au ras de l'eau, depuis l'aval
+    a = local(mo, cap_mo, 7.0, 4.0)
+    vue("25_moulin_riviere", x, y, 51.5 + 1.5, (a[0], a[1]), 3, 9.3, 70)
     (DATA / "vues.json").write_text(json.dumps(dict(vues=vues), ensure_ascii=False, indent=1), encoding="utf-8")
 
     return dict(copies=copies, boites=boites, lampes=lampes, sons=sons, gens=gens, marcheurs=marcheurs, betes=betes, vautours=vautours, lieux=lieux, depart=depart,

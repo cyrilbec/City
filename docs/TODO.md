@@ -39,8 +39,8 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 |---|---|---|
 | M1 | Première version : relief, forêt, eau, chemins, cabanes, départ et retour, heures et temps | fait le 26/12 (`docs/MONTAGNE.md`) ; points faibles à reprendre en M2 |
 | M2 | Itération 1 : comparaison aux photos et détails | fait le 26/12 (`docs/MONTAGNE.md`) : torrent, cascade, roche, moulin, chapelle, sol, couleurs. Fluidité passée à 53-55 images/s (objectif 55 non tenu), à reprendre avec les points faibles en M3 |
-| M3 | Itération 2 : points faibles listés dans `docs/MONTAGNE.md` | fait le 26/12 : belvédère, sous-bois, cascade, détails, fluidité 59-74 images/s. **Après redémarrage de la machine**, appliquer l'import en attente (barres blanches du torrent, chapelle) : « À appliquer après redémarrage » de `docs/MONTAGNE.md` |
-| M4 | Itération 3 : points faibles (M4) de `docs/MONTAGNE.md` | à faire |
+| M3 | Itération 2 : points faibles listés dans `docs/MONTAGNE.md` | fait le 26/12 : belvédère, sous-bois, cascade, détails, fluidité 59-74 images/s |
+| M4 | Itération 3 : points faibles (M4) de `docs/MONTAGNE.md` | fait le 26/12 : imports en attente, torrent, cascade, lointains, sol, cabane, moulin mis au bord de la rivière (seuil, bief, roue) ; mouvement et aller-retour vérifiés ; ce qui reste faible est listé dans `docs/MONTAGNE.md` |
 | M5 | Demandé le 26/12 : « après l'itération 3, ajoute des hautes montagnes et un lac bleu / gelé. Tout doit être magnifique. » Étage alpin : sommets enneigés que l'on atteint, lac bleu en partie gelé, dans la même région, à l'heure et au temps du menu | après M4 |
 
 ## 3 bis. La grande carte (demandée le 26/12, priorité après la montagne)
@@ -50,7 +50,8 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | Lot | Contenu | État |
 |---|---|---|
 | C0 | Schéma de la carte présenté à l’utilisateur | **fait** : version 5 validée le 26/12, saisons variées séparées, transitions progressives et crédibles |
-| C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4 |
+| Papier | Zones du sud (16, 17) dans la géographie, fiches des 17 zones, réseau de chemins (`tools/carte_sentiers.py`, environ 235 km hors rues) | fait le 26/12 ; restent les images rendues avec Blender (`docs/CARTE.md`), après M4. En C1, remplacer le Vieux Carré schématique par l’emprise réelle (`out/vieux_carre/city.json`) : sa berge trop courte fait se croiser les rues sur les images |
+| C1 à C6 | Voir « Implémentation » dans `docs/CARTE.md` | après M4, **avant la conversion 1920 de la ville** (ordre choisi le 26/12 : « La carte d'abord ») |
 | Points d’intérêt | Environ 15 hauts lieux, 60 lieux et 400 découvertes, sans histoire (« Points d’intérêt » dans `docs/CARTE.md`) | à terme (lots C3 à C5) |
 
 ## 4. Monde ouvert, sans histoire (décidé le 26/12)

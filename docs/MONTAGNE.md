@@ -54,11 +54,13 @@ Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) 
 
 ## Points de vue
 
-Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule, 22 intérieur de la chapelle, 23 ressauts du torrent, 24 bief du moulin.
+Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule, 22 intérieur de la chapelle, 23 ressauts du torrent, 24 moulin depuis la retenue (seuil, prise d'eau, bief, roue), 25 moulin et rivière depuis l'aval, au ras de l'eau. 09, 24 et 25 montrent ensemble le moulin et la rivière.
 
 ## Performances
 
 `MSYS_NO_PATHCONV=1 VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --cvar "vc.meteo 0 immediat" --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.
+
+Après l'itération 3 (26/12, 3440x1440, préréglage 1, temps dégagé, onze points dans une même série, machine au repos) : **61 à 65 images/s, objectif tenu** (belvédère 63, lac 64, cascade 66, forêt 65, pré 65, cabane 63, crête 64, vue aérienne 61, torrent 63, moulin 65, départ 65 ; 99e centile 16 à 18 ms ; mémoire vidéo au plus 8,2 Go).
 
 Après l'itération 2 (26/12, 3440x1440, préréglage 1, temps dégagé, neuf points dans une même série) : **59 à 74 images/s, objectif tenu**. Le même jour, d'autres séries ont donné 51 images/s sur les crêtes et dans la forêt : la machine est partagée et un même contenu varie beaucoup d'une série à l'autre. Comparer dans une même série : les trois réglages posés par la carte y gagnent 5 à 12 images/s (voir « Réglages qui ont coûté cher »). Mémoire vidéo : jusqu'à 15 Go sur 16 pendant ces mesures, un jeu resté bloqué en occupant près de la moitié.
 
@@ -83,27 +85,34 @@ Torrent refait (méandres, ressauts, barres de blocs, galets au fond et sur la l
 
 Planche : `out/montagne/essais/m3/planche.jpg` ; avant et après : `avant_apres.jpg` au même endroit (captures prises juste avant le retrait du rocher qui perçait la terrasse).
 
-## À appliquer après redémarrage de la machine
+## Itération 3 (M4, 26/12)
 
-Deux jeux d'essai sont restés bloqués en mémoire (processus impossibles à arrêter) : ils tiennent presque toute la mémoire vidéo et les fichiers de la carte, qu'Unreal ne peut plus enregistrer. Après redémarrage :
+- Imports restés en attente appliqués et vus en jeu : plus de barres blanches sur le torrent, allée tissée et verre dépoli des lampes de la chapelle.
+- Torrent : blocs moussus émergés, troncs couchés en travers avec branches prises dedans, arbustes et fougères sur les berges. Le ruisseau de la vasque descend sur ses 70 derniers mètres au lieu de finir par un mur d'eau au bord du lac.
+- Cascade : lèvres irrégulières et semées de blocs, sol du cirque garni, parois latérales moins pâles.
+- Lac : dix petites écharpes de brume au lieu d'une nappe blanche plate.
+- Lointains : crêtes adoucies, collines qui ferment le tour (plus de bande plate à l'horizon), perspective aérienne moins laiteuse à midi, canopée aux tailles inégales ; arbres abaissés au bout du sentier de crête.
+- Sol : second échantillon tourné contre la répétition, sentiers et cours moins clairs, presque plus de reflet rasant sur la terre sèche (la cour du moulin était blanche) ; aires de terre battue et aire du départ semées.
+- **Le moulin est au bord de la rivière** (il en était à 53 m, avec un bief qui commençait en l'air et un canal de fuite qui finissait en flaque). Le torrent file droit devant lui ; en amont, un seuil de pierres (`mt_barrage`) retient une retenue (eau à 54,3 m), la prise d'eau à vanne y alimente le bief (auge de planches sur piles de rondins), la roue prend l'eau de côté, trempe dans la vasque (51,5 m) et l'eau repart dans la rivière : elle ne remonte jamais. Plancher du moulin à 52,65 m, porte vers l'aval, sentiers, clairière, meunier, panneau et sons déplacés avec lui.
+  Réglages : `BARRAGE` et `LIEUX["moulin"]` dans `montagne_plan.py` (lit, niveaux, largeurs, blocs écartés), `barrage()` et `moulin()` dans `montagne_batis.py` (`AXE` : hauteur de la roue), `barrage_eau()` et la coupure du ruban du torrent au seuil dans `montagne_export.py` (sans elle, le torrent tend une nappe pleine largeur du haut en bas). Devant le moulin l'eau est rendue plus profonde de couleur et un peu ridée (couleur de sommet B du ruban, lue par `M_MRiviere`) : sans cela, en plein soleil, on ne voyait que le lit et pas de rivière. Pas d'embruns au moulin : leurs disques faisaient des boules blanches ; l'écume est dans les maillages d'eau.
+- Cabane : appui et linteau aux fenêtres (il y avait un jour sous et sur chacune), vitre sombre vue du dedans la nuit, lampe à pétrole sans verre opaque (bâton noir), fond d'âtre en pierres noircies.
+- Feuilles qui tombent : elles s'effacent près de l'objectif.
+- Essai du mouvement : une vue avec `"action": "bouge"` prend une seconde image `<nom>_b.png` un huitième de seconde après (liste de vues à part, `--plus="-VCMontagneVuesFichier=<chemin>"`).
 
-```bash
-python tools/montagne_plan.py
-"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py -- --lots batis
-VC_MONTAGNE=maillages UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/montagne.py -AllowCommandletRendering
-```
+Planche : `out/montagne/essais/m4/planche.jpg` ; avant et après : `avant_apres.jpg` au même endroit.
 
-Cela corrige les barres blanches du torrent (UV en 32 bits ; le réglage passe en commandlet, essayé sans rien enregistrer), et applique l'allée tissée et le verre des lampes de la chapelle. Aucune de ces trois corrections n'a été vue en jeu.
+Vérifié : eau du torrent, cascade, roue et eau du moulin, herbes, feuilles et fumée bougent (différences entre deux images ; les cours d'eau sont ordonnés vers l'aval, sens dans lequel la matière fait défiler l'écume) ; aller-retour ville et montagne ; les quatre réglages de rendu posés par la carte sont rendus en la quittant (journal, « réglage rendu en quittant ») ; VCMontagne compile et la carte se lance sans le moteur d'histoires.
 
-## Points faibles à reprendre (M4), du plus visible au moins visible
+## Points faibles qui restent
 
-1. Torrent : barres blanches sur l'eau tant que l'import ci-dessus n'est pas fait ; ensuite juger l'écume, les bords en segments droits, l'absence de bois en travers.
-2. Crêtes et vue aérienne : encore laiteux à midi, canopée en moquette, lointains délavés.
-3. Lac : la nappe de brume fait une bande blanche plate sur la vue 04.
-4. Cascade : pans latéraux pâles et plats, sol nu et uni au pied, embruns discrets.
-5. Moulin : cour et sentiers presque blancs en plein soleil, bord du bassin en hexagone, eau de la roue en bandes droites.
-6. Terrasse du belvédère : la texture du sol se répète en carreaux, visible d'en haut.
-7. Feuillage : quelques conifères et plaques au sol encore verts.
-8. Chapelle : lampes en silhouettes noires et allée qui fait marquage routier tant que l'import n'est pas fait.
+1. Crêtes et vue aérienne : encore pâles et lisses au loin, canopée qui reste un tapis vue d'avion.
+2. Torrent : écume en taches plates très blanches, pas de bouillons en volume ; bords de l'eau encore nets par endroits.
+3. Cascade : voiles d'eau très blancs et lisses, rochers des pans en blocs qui se ressemblent, embruns discrets.
+4. Moulin : eau de la roue en traits, filet d'eau discret dans le bief ; les pierres du mur, du seuil et des culées sont anguleuses et très claires au soleil ; le gros rocher lisse à côté de la culée nord ; les berges sont nues et régulières ; en pleine ombre la rivière redevient sombre.
+5. Rive du lac : bord en segments droits de près (vue 17).
+6. Sols nus des aires (départ, cabane, moulin) : encore unis et orangés.
+7. Vitres des fenêtres la nuit vues du dehors et flammes de l'âtre : très simples.
 
-Non vérifié : tout ce qui est en mouvement (sens du courant, feuilles qui tombent, fumée), l'aller-retour ville-montagne après cette itération (essai interrompu), le retour des réglages de rendu en quittant la carte.
+Marche vérifiée en jeu autour du moulin : du sentier jusqu'à la porte, le seuil arrête (on ne passe pas sur la retenue), la rivière se traverse à gué en aval.
+
+Non vérifié : le sens du courant à l'œil en jouant, le son, le meunier et les promeneurs en mouvement près du moulin, une marche complète après les blocs ajoutés au torrent et à la cascade.
