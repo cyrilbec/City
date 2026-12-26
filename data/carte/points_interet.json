@@ -1,0 +1,478 @@
+[
+ {
+  "id": "grotte_glace",
+  "nom": "Grotte de glace bleue",
+  "niveau": "haut_lieu",
+  "zone": 1,
+  "xy": [
+   -1110,
+   3900
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "cascade_fjord",
+  "nom": "La cascade dans la mer",
+  "niveau": "haut_lieu",
+  "zone": 2,
+  "xy": [
+   6521,
+   3902
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "arbre_creux",
+  "nom": "L'arbre creux",
+  "niveau": "haut_lieu",
+  "zone": 3,
+  "xy": [
+   -4484,
+   2904
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "chute_voile",
+  "nom": "La chute du Voile",
+  "niveau": "haut_lieu",
+  "zone": 4,
+  "xy": [
+   499,
+   2937
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "sources",
+  "nom": "Cascade et sources chaudes",
+  "niveau": "haut_lieu",
+  "zone": 5,
+  "xy": [
+   -1130,
+   1272
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "arche",
+  "nom": "La grande arche",
+  "niveau": "haut_lieu",
+  "zone": 6,
+  "xy": [
+   -5410,
+   50
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ile_ruines",
+  "nom": "L'île aux ruines",
+  "niveau": "haut_lieu",
+  "zone": 7,
+  "xy": [
+   -180,
+   330
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "carnivores",
+  "nom": "Tapis de plantes carnivores",
+  "niveau": "haut_lieu",
+  "zone": 8,
+  "xy": [
+   3450,
+   1250
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "monarques",
+  "nom": "Le chêne aux monarques",
+  "niveau": "haut_lieu",
+  "zone": 9,
+  "xy": [
+   -2150,
+   -950
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "cypres",
+  "nom": "La cathédrale de cyprès",
+  "niveau": "haut_lieu",
+  "zone": 10,
+  "xy": [
+   2665,
+   -1614
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "oiseaux",
+  "nom": "L'île aux oiseaux",
+  "niveau": "haut_lieu",
+  "zone": 11,
+  "xy": [
+   -5550,
+   -5150
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "allee",
+  "nom": "L'allée de chênes",
+  "niveau": "haut_lieu",
+  "zone": 12,
+  "xy": [
+   -1328,
+   -3426
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "voute",
+  "nom": "La voûte du tramway",
+  "niveau": "haut_lieu",
+  "zone": 13,
+  "xy": [
+   876,
+   -3260
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "cathedrale",
+  "nom": "Cathédrale Saint-Louis",
+  "niveau": "haut_lieu",
+  "zone": 14,
+  "xy": [
+   2543,
+   -4191
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "phare",
+  "nom": "Le grand phare",
+  "niveau": "haut_lieu",
+  "zone": 15,
+  "xy": [
+   7450,
+   -1800
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "refuge",
+  "nom": "Refuge",
+  "niveau": "lieu",
+  "zone": 1,
+  "xy": [
+   -940,
+   3620
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "village_fjords",
+  "nom": "Village des fjords",
+  "niveau": "lieu",
+  "zone": 2,
+  "xy": [
+   4140,
+   2660
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "trappeurs",
+  "nom": "Camp de trappeurs",
+  "niveau": "lieu",
+  "zone": 3,
+  "xy": [
+   -4550,
+   3470
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "hameau",
+  "nom": "Hameau des monts",
+  "niveau": "lieu",
+  "zone": 4,
+  "xy": [
+   1375,
+   2074
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "mine",
+  "nom": "Mine abandonnée",
+  "niveau": "lieu",
+  "zone": 6,
+  "xy": [
+   -5550,
+   450
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "relais",
+  "nom": "Relais de diligence",
+  "niveau": "lieu",
+  "zone": 6,
+  "xy": [
+   -3300,
+   720
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "fort",
+  "nom": "Fort en ruine",
+  "niveau": "lieu",
+  "zone": 7,
+  "xy": [
+   1070,
+   150
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "ranch",
+  "nom": "Ranch",
+  "niveau": "lieu",
+  "zone": 9,
+  "xy": [
+   -2450,
+   -1500
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "gare",
+  "nom": "Bourg de la gare",
+  "niveau": "lieu",
+  "zone": 9,
+  "xy": [
+   -750,
+   -1850
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "scierie",
+  "nom": "Scierie",
+  "niveau": "lieu",
+  "zone": 8,
+  "xy": [
+   3900,
+   550
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "port",
+  "nom": "Port de pêche",
+  "niveau": "lieu",
+  "zone": 8,
+  "xy": [
+   5450,
+   500
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "pilotis",
+  "nom": "Maisons sur pilotis",
+  "niveau": "lieu",
+  "zone": 10,
+  "xy": [
+   3234,
+   -1473
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "eglise_bayou",
+  "nom": "Église du bayou",
+  "niveau": "lieu",
+  "zone": 10,
+  "xy": [
+   1850,
+   -1950
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "cabanes",
+  "nom": "Cabanes flottantes",
+  "niveau": "lieu",
+  "zone": 11,
+  "xy": [
+   -5022,
+   -3797
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "plantation",
+  "nom": "Plantation",
+  "niveau": "lieu",
+  "zone": 12,
+  "xy": [
+   -1328,
+   -3426
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "sucrerie",
+  "nom": "Sucrerie",
+  "niveau": "lieu",
+  "zone": 12,
+  "xy": [
+   -2750,
+   -2900
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "hameau_levee",
+  "nom": "Village de la levée",
+  "niveau": "lieu",
+  "zone": null,
+  "xy": [
+   -43,
+   -3473
+  ],
+  "rayon": 60,
+  "contenu": "",
+  "vie": "",
+  "etat": "ébauche"
+ },
+ {
+  "id": "banc_du_chene",
+  "nom": "Le banc sous le grand chêne",
+  "niveau": "decouverte",
+  "zone": 10,
+  "xy": [
+   2125,
+   -2800
+  ],
+  "rayon": 15,
+  "contenu": "banc de planches usées autour d'un tronc, panier à linge oublié.",
+  "vie": "Un chien y dort ; le matin, un vieil homme y fume la pipe.",
+  "etat": "ébauche"
+ },
+ {
+  "id": "pirogue_iris",
+  "nom": "La pirogue dans les iris",
+  "niveau": "decouverte",
+  "zone": 10,
+  "xy": [
+   2262,
+   -2552
+  ],
+  "rayon": 15,
+  "contenu": "pirogue retournée, à demi prise dans les iris, rame cassée.",
+  "vie": "Des tortues sur la coque, qui glissent à l'eau quand on approche.",
+  "etat": "ébauche"
+ }
+]

@@ -189,9 +189,10 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 |---|---|---|---|
 | Hauts lieux | 15, un par zone | grotte de glace, grande arche, phare | à la main |
 | Lieux | environ 60 | village, camp, ferme, ruine, ponton, point de vue | nécessaires réutilisables, puis retouche |
-| Découvertes | environ 400, une tous les 300 à 400 m | barque échouée, feu éteint, arbre foudroyé, tanière, ruches, tombe, source cachée | règles et petits nécessaires variés |
+| Découvertes | 400 à 500, une tous les 300 à 400 m | barque échouée, feu éteint, arbre foudroyé, tanière, ruches, tombe, source cachée | règles et petits nécessaires variés |
 
-- Un catalogue unique (`data/points_interet.json` : nom, zone, position, niveau, contenu, état) : la carte du jeu, la construction et les vérifications le lisent.
+- Un catalogue unique (`data/carte/points_interet.json`) : la carte du jeu, la construction et les vérifications le lisent.
+- La spécification bloc par bloc (500 m) et son format : `docs/CARTE_FORMAT.md`, outil `tools/carte_blocs.py`.
 - Depuis presque partout, quelque chose attire l'œil ou l'oreille : silhouette, fumée, lumière, bruit.
 - Jamais deux découvertes identiques à la suite.
 

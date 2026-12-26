@@ -1,0 +1,34 @@
+{
+ "zone": 6,
+ "nom": "Terres rouges",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "La grande arche de pierre",
+ "flore": [
+  "yuccas en fleurs",
+  "figuiers de Barbarie",
+  "sauge argentée"
+ ],
+ "faune": [
+  "mustangs",
+  "coyotes",
+  "lièvres",
+  "serpents à sonnette",
+  "vautours"
+ ],
+ "moment": "le couchant : la roche s'embrase",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

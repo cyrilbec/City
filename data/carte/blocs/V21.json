@@ -1,0 +1,96 @@
+{
+ "id": "V21",
+ "nom": "L'Esplanade, de la ville au bayou",
+ "etat": "ébauche",
+ "description": "On quitte le Vieux Carré par l'Esplanade. Les maisons créoles s'espacent, les jardins s'élargissent, puis les pelouses deviennent des prés humides. Au nord, après la voie ferrée, les premiers cyprès et l'odeur de vase annoncent le bayou. Rien ne change d'un coup : sur 500 m, la brique devient terre battue, les réverbères deviennent lanternes puis s'arrêtent.",
+ "vue": "Au sud, la ville au bout de l'avenue ; au nord, la ligne sombre des cyprès dans la brume.",
+ "sons": "Les bruits de la ville (sabots, cloche du tramway) s'éteignent peu à peu ; grenouilles et cigales montent.",
+ "accents": [
+  {
+   "nom": "Chênes du terre-plein",
+   "ligne": [
+    [
+     2148,
+     -2990
+    ],
+    [
+     2110,
+     -2846
+    ],
+    [
+     2098,
+     -2702
+    ],
+    [
+     2082,
+     -2630
+    ]
+   ],
+   "rayon": 18,
+   "fondu": 40,
+   "ce_qui_change": "deux rangs de vieux chênes verts à mousse espagnole, de plus en plus espacés vers le nord"
+  },
+  {
+   "nom": "Dernières maisons créoles",
+   "xy": [
+    2110,
+    -2900
+   ],
+   "rayon": 120,
+   "fondu": 80,
+   "ce_qui_change": "maisons basses à volets, palissades, bananiers, de plus en plus loin les unes des autres"
+  },
+  {
+   "nom": "Pré humide",
+   "xy": [
+    2200,
+    -2620
+   ],
+   "rayon": 140,
+   "fondu": 90,
+   "ce_qui_change": "herbe haute, touffes d'iris, flaques, premiers genoux de cyprès"
+  },
+  {
+   "nom": "Passage à niveau",
+   "xy": [
+    2008,
+    -2516
+   ],
+   "rayon": 30,
+   "fondu": 30,
+   "ce_qui_change": "planches entre les rails, poteau à lanterne et à cloche"
+  }
+ ],
+ "chemins": [
+  {
+   "nom": "Sentier des lavandières",
+   "points": [
+    [
+     2098,
+     -2702
+    ],
+    [
+     2180,
+     -2660
+    ],
+    [
+     2260,
+     -2560
+    ]
+   ]
+  }
+ ],
+ "vues": [
+  {
+   "depuis": [
+    2060,
+    -2560
+   ],
+   "vers": [
+    2600,
+    -3900
+   ],
+   "ce_qu_on_voit": "les flèches de la cathédrale au-dessus des toits (à vérifier en jeu)"
+  }
+ ]
+}

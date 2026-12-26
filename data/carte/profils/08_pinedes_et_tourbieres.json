@@ -1,0 +1,34 @@
+{
+ "zone": 8,
+ "nom": "Pinèdes et tourbières",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "Le tapis de plantes carnivores sous les pins",
+ "flore": [
+  "grands pins",
+  "sphaignes rouges",
+  "sarracénies",
+  "linaigrettes"
+ ],
+ "faune": [
+  "grues",
+  "lynx roux",
+  "grands pics",
+  "cerfs"
+ ],
+ "moment": "le petit matin voilé",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

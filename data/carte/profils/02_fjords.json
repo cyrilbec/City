@@ -1,0 +1,34 @@
+{
+ "zone": 2,
+ "nom": "Fjords",
+ "etat": "ébauche",
+ "saison": "fin d'automne",
+ "haut_lieu": "Une cascade qui tombe droit dans la mer",
+ "flore": [
+  "épicéas accrochés aux parois",
+  "mousses",
+  "grandes fougères"
+ ],
+ "faune": [
+  "orques",
+  "phoques",
+  "loutres",
+  "macareux",
+  "pygargues"
+ ],
+ "moment": "la nuit claire, avec aurores boréales",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

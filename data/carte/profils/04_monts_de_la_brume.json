@@ -1,0 +1,33 @@
+{
+ "zone": 4,
+ "nom": "Monts de la Brume",
+ "etat": "ébauche",
+ "saison": "automne",
+ "haut_lieu": "La chute du Voile et le lac aux Corbeaux",
+ "flore": [
+  "érables rouges",
+  "chênes",
+  "bouleaux dorés"
+ ],
+ "faune": [
+  "cerfs",
+  "dindons sauvages",
+  "castors et leurs barrages",
+  "faucons"
+ ],
+ "moment": "la fin d'après-midi d'automne",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

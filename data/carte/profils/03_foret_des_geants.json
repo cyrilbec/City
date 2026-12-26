@@ -1,0 +1,33 @@
+{
+ "zone": 3,
+ "nom": "Forêt des géants",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "L'arbre creux que l'on traverse à pied",
+ "flore": [
+  "séquoias",
+  "fougères hautes comme un homme",
+  "trilles blancs"
+ ],
+ "faune": [
+  "wapitis",
+  "ours noirs",
+  "chouettes",
+  "écureuils volants"
+ ],
+ "moment": "le matin : rayons de lumière dans la brume",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

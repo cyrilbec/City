@@ -1,0 +1,34 @@
+{
+ "zone": 14,
+ "nom": "Vieux Carré",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "La place devant la cathédrale, à la nuit tombante",
+ "flore": [
+  "bougainvillées",
+  "fougères aux balcons",
+  "bananiers des patios"
+ ],
+ "faune": [
+  "mules",
+  "chiens",
+  "pigeons",
+  "moineaux",
+  "chauves-souris"
+ ],
+ "moment": "l'heure bleue et les réverbères",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

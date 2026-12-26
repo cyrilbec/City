@@ -1,0 +1,33 @@
+{
+ "zone": 15,
+ "nom": "Plages",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "Le phare et la ponte des tortues au clair de lune",
+ "flore": [
+  "oyats",
+  "dunes à liserons",
+  "pins parasols du bord de mer"
+ ],
+ "faune": [
+  "tortues marines",
+  "dauphins",
+  "sternes",
+  "crabes"
+ ],
+ "moment": "le lever du soleil sur la mer",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

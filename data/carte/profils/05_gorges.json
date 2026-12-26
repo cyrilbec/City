@@ -1,0 +1,33 @@
+{
+ "zone": 5,
+ "nom": "Gorges",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "La cascade derrière laquelle on passe, puis les sources chaudes",
+ "flore": [
+  "genévriers",
+  "capillaires des parois",
+  "saules"
+ ],
+ "faune": [
+  "loutres",
+  "truites",
+  "faucons pèlerins",
+  "chauves-souris"
+ ],
+ "moment": "midi : le soleil touche l'eau émeraude",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

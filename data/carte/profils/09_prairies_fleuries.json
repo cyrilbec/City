@@ -1,0 +1,34 @@
+{
+ "zone": 9,
+ "nom": "Prairies fleuries",
+ "etat": "ébauche",
+ "saison": "printemps",
+ "haut_lieu": "Le chêne aux papillons monarques",
+ "flore": [
+  "lupins bleus",
+  "coréopsis",
+  "rudbeckies",
+  "grandes herbes"
+ ],
+ "faune": [
+  "bisons",
+  "chevaux libres",
+  "chiens de prairie",
+  "alouettes"
+ ],
+ "moment": "le printemps, sous de grands nuages",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

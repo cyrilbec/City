@@ -1,0 +1,33 @@
+{
+ "zone": 11,
+ "nom": "Delta",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "L'île aux oiseaux, couverte de nids",
+ "flore": [
+  "roseaux dorés",
+  "jacinthes d'eau",
+  "palmettos"
+ ],
+ "faune": [
+  "pélicans",
+  "ibis",
+  "dauphins dans les passes",
+  "crabes bleus"
+ ],
+ "moment": "le soir : grands vols au-dessus des lagunes",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

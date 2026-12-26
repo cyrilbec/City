@@ -1,0 +1,34 @@
+{
+ "zone": 10,
+ "nom": "Bayou",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "La cathédrale de cyprès, voûte au-dessus de l'eau",
+ "flore": [
+  "cyprès chauves",
+  "mousse espagnole",
+  "iris de Louisiane"
+ ],
+ "faune": [
+  "alligators",
+  "hérons",
+  "aigrettes",
+  "spatules roses",
+  "tortues"
+ ],
+ "moment": "le crépuscule aux lucioles",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

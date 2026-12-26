@@ -1,0 +1,33 @@
+{
+ "zone": 7,
+ "nom": "Grand lac",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "L'île aux ruines, atteinte en barque",
+ "flore": [
+  "saules pleureurs",
+  "bouleaux",
+  "nénuphars"
+ ],
+ "faune": [
+  "orignaux",
+  "huards",
+  "balbuzards",
+  "castors"
+ ],
+ "moment": "l'aube : lac miroir et nappes de brume",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

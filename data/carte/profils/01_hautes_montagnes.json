@@ -1,0 +1,34 @@
+{
+ "zone": 1,
+ "nom": "Hautes montagnes",
+ "etat": "ébauche",
+ "saison": "hiver",
+ "haut_lieu": "La grotte de glace bleue au bord du lac gelé",
+ "flore": [
+  "pins tordus par le vent",
+  "lupins alpins",
+  "lichens orange"
+ ],
+ "faune": [
+  "mouflons",
+  "chèvres des neiges",
+  "marmottes",
+  "aigle royal",
+  "renard"
+ ],
+ "moment": "l'aube : les sommets virent au rose",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

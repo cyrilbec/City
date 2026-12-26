@@ -1,0 +1,34 @@
+{
+ "zone": 13,
+ "nom": "Garden District",
+ "etat": "ébauche",
+ "saison": "printemps",
+ "haut_lieu": "La voûte de chênes au-dessus du tramway",
+ "flore": [
+  "magnolias",
+  "camélias",
+  "azalées",
+  "glycines"
+ ],
+ "faune": [
+  "colibris",
+  "geais bleus",
+  "écureuils",
+  "chats"
+ ],
+ "moment": "le printemps, après la pluie",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}

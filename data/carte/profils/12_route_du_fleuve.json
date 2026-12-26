@@ -1,0 +1,33 @@
+{
+ "zone": 12,
+ "nom": "Route du fleuve",
+ "etat": "ébauche",
+ "saison": "été",
+ "haut_lieu": "L'allée de chênes centenaires jusqu'à la maison",
+ "flore": [
+  "chênes verts",
+  "canne à sucre",
+  "magnolias"
+ ],
+ "faune": [
+  "aigrettes",
+  "cardinaux",
+  "mules",
+  "faucons"
+ ],
+ "moment": "la fin du jour sur la levée",
+ "couches": {
+  "sol": "",
+  "arbres": "",
+  "arbustes": "",
+  "herbes": "",
+  "litiere_bois_mort": "",
+  "rochers": "",
+  "eau": "",
+  "vent": "",
+  "meteo": "",
+  "sons": "",
+  "comportements_faune": ""
+ },
+ "references": []
+}
