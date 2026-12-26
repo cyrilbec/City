@@ -38,6 +38,6 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | Lot | Contenu | État |
 |---|---|---|
 | M1 | Première version : relief, forêt, eau, chemins, cabanes, départ et retour, heures et temps | fait le 26/12 (`docs/MONTAGNE.md`) ; points faibles à reprendre en M2 |
-| M2 | Itération 1 : comparaison aux photos et détails | fait le 26/12 (`docs/MONTAGNE.md`) : torrent, cascade, roche, moulin, chapelle, sol, couleurs. Points faibles à reprendre en M3 |
+| M2 | Itération 1 : comparaison aux photos et détails | fait le 26/12 (`docs/MONTAGNE.md`) : torrent, cascade, roche, moulin, chapelle, sol, couleurs. Fluidité passée à 53-55 images/s (objectif 55 non tenu), à reprendre avec les points faibles en M3 |
 | M3 | Itération 2 : points faibles listés dans `docs/MONTAGNE.md` | après M2 |
 | M4 | Itération 3 | après M3 |

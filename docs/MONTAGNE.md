@@ -58,6 +58,8 @@ Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pa
 
 Mesuré le 26/12 (3440x1440, préréglage 1, temps dégagé, huit points) : 55 à 57 images/s, temps GPU 16,8 à 17,6 ms. La marge est mince : tout ajout de l'itération 1 doit être remesuré.
 
+Après l'itération 1 (26/12, neuf points, torrent en plus, matière du sol allégée) : **53 à 55 images/s, GPU 17,6 à 18,4 ms : l'objectif de 55 n'est plus tenu** (environ 0,8 ms de plus qu'avant). La machine était partagée avec une autre session : d'une série à l'autre, le même contenu varie de plus de 1 ms. L'allègement du sol et des petites pierres n'a rien montré de mesurable ; la cause n'est pas isolée (suspects : arbres nus aux branches fines sous Nanite, à essayer en M3). Levier mesuré dans une même session : `r.Nanite.MaxPixelsPerEdge 1.35` gagne 0,5 à 0,8 ms sans différence visible de loin ; non imposé, c'est le réglage « Finesse de Nanite » du menu (1 px au préréglage 1).
+
 ## Itération 1 (M2, 26/12)
 
 Torrent refait (méandres, ressauts, barres de blocs, galets au fond et sur la ligne d'eau, eau claire et ambrée, écume étirée), cascade en trois ressauts sur blocs mouillés, moulin et chapelle remodelés (moellons, bardage à clins, sacs, bief à auge ; chapelle ouverte et meublée, petit cimetière), roche projetée sur trois plans, sol moins uniforme, automne plus brun avec arbres nus, lointains plus bleus, lampes et balance des blancs moins orangées. Planche et avant/après : `out/montagne/essais/m2/`.
@@ -68,7 +70,7 @@ Torrent refait (méandres, ressauts, barres de blocs, galets au fond et sur la l
 2. Vues depuis les crêtes : midi laiteux, canopée mouchetée et uniforme, arbres nus peu lisibles au loin.
 3. Torrent : écume en plaques striées sans relief ; bord de l'eau en segments droits (grille de 2 m) ; ni feuilles flottantes ni bois en travers.
 4. Cascade : blocs au même maillage répété, pans lisses et pâles de part et d'autre, embruns peu visibles, lèvre plate.
-5. Sentiers et abords du moulin presque blancs en plein soleil.
+5. Sentiers et abords du moulin presque blancs en plein soleil ; lèvre du belvédère encore lisse et rayée devant la clôture (vue rasante du sol, non résolu : la pente par la face réelle n'y a rien changé).
 6. Lac : surface opaque (l'entrée « opacité » n'y est pas branchée), aucun fond visible près des rives.
 7. Cabane : bardeaux et cheminée encore sombres dehors ; intérieur et crépuscule restent chauds.
 8. Chapelle : intérieur propre mais nu et froid.
