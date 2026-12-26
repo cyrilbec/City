@@ -53,13 +53,14 @@ int32 SVCRecitFenetre::OnPaint(const FPaintArgs&, const FGeometry& G, const FSla
 		if (X->AfficherInvite())
 		{
 			const FString Mot = TEXT("Parler");
+			const float Y = 992.f;          // sous les invites F des rencontres, du tramway et des voitures (930 à 988), au-dessus de celle du bayou (1036)
 			const float L = C.Mesurer(Mot, 20.f, true) + 46.f;
 			FLinearColor F = VCCouleur::Nuit;
 			F.A = 0.55f;
-			C.Aplat(M - L * 0.5f - 20.f, 968.f, L + 40.f, 44.f, F);
+			C.Aplat(M - L * 0.5f - 20.f, Y, L + 40.f, 44.f, F);
 			C.Suivante();
-			C.Texte(TEXT("E"), M - L * 0.5f, 975.f, 21.f, OR);
-			C.Texte(Mot, M - L * 0.5f + 38.f, 975.f, 20.f, VCCouleur::Creme, 0.f, true);
+			C.Texte(TEXT("E"), M - L * 0.5f, Y + 7.f, 21.f, OR);
+			C.Texte(Mot, M - L * 0.5f + 38.f, Y + 7.f, 20.f, VCCouleur::Creme, 0.f, true);
 		}
 		return C.GetCouche() + 2;
 	}
