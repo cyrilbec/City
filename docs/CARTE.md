@@ -181,6 +181,21 @@ Principe : ce qui est étendu (relief, eau, végétation, routes) sort de règle
 
 Risques à suivre : mémoire vidéo (16 Go), disque (89 Go libres sur E: le 26/12, dont `out/` prend 53 Go), qualité des grandes étendues (en dessous des lieux faits à la main), modèles d'animaux et de plantes à obtenir (accord avant tout téléchargement).
 
+### Exigences du socle (C1), pour accélérer les ajouts
+
+But : ajouter un hameau = remplir une fiche et lancer une commande, qui ne refait que les blocs touchés.
+
+1. **Les données commandent.** Le niveau Unreal sort entièrement des fichiers (`monde.npz`, `villages.json`, `points_interet.json`, profils) ; rien n’est posé à la main sans y être inscrit.
+2. **Blocs de 500 m** reconstruits un par un (World Partition, couches de données par zone).
+3. **Catalogue de modèles :** chaque objet a un nom logique et, faute de modèle fini, une forme simple à la bonne taille. Remplacer un modèle le change partout.
+4. **Couches continues** (sol, eau, climat, vent) lues à la position : les transitions ne dépendent d’aucun bloc.
+5. **Terrain retouché par les fiches :** replats, chemins et clairières calculés à la construction.
+6. **Systèmes communs** écrits une fois (ciel, heure, météo, saisons, sons, faune, passants, collisions) ; les zones ne donnent que des réglages.
+7. **Budgets par bloc** (mémoire vidéo, instances, images par seconde) et **contrôles automatiques** (objets flottants ou noyés, traversables, captures de points fixes).
+8. **Vieux Carré posé en instance de niveau**, sans réimport de ses maillages.
+
+Preuve à la fin de C1 : un hameau d’essai ajouté par sa seule fiche, durée mesurée.
+
 ### Points d'intérêt
 
 Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt partout ». Des lieux à découvrir et des scènes de vie, sans histoire ni mission.
