@@ -202,6 +202,12 @@ def main():
     papier("gd_papier_chambre", (146, 163, 182), (222, 218, 204), fleurettes, 6, g, raies=(12, .5, (136, 154, 176)))
     papier("gd_papier_bureau", (158, 122, 72), (196, 164, 100), fleurettes, 9, g, raies=(8, .42, (140, 104, 60)), liseré=(190, 156, 96))
     papier("gd_papier_hotel", (198, 190, 168), (164, 148, 112), None, 1, g, raies=(10, .45, (172, 166, 144)), liseré=(150, 122, 74))
+    # manoirs de l'agrandissement
+    papier("gd_papier_nuit", (30, 40, 60), (58, 66, 78), damas, 5, np.random.default_rng(41))
+    papier("gd_papier_rose", (196, 150, 144), (232, 208, 196), fleurettes, 7, np.random.default_rng(42), raies=(10, .4, (184, 136, 132)))
+    papier("gd_papier_ivoire", (214, 200, 164), (184, 148, 84), damas, 4, np.random.default_rng(43), liseré=(190, 160, 96))
+    papier("gd_papier_sauge", (120, 138, 112), (190, 190, 160), treillis, 9, np.random.default_rng(44), raies=(9, .5, (108, 126, 102)))
+    papier("gd_papier_paon", (26, 74, 78), (150, 128, 72), damas, 4, np.random.default_rng(45))
     parquet(g)
     tableau("gd_toile_a", g, (116, 146, 172), (226, 204, 170), (92, 108, 64), (52, 74, 36))
     tableau("gd_toile_b", g, (84, 78, 110), (232, 150, 92), (70, 66, 52), (44, 46, 30))

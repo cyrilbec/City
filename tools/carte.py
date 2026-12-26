@@ -524,29 +524,29 @@ def garden():
     lots = json.loads((RACINE / "out/bayou/ue/gd_lieux_lots.json").read_text(encoding="utf-8"))["lots"]
     sys.path.insert(0, str(RACINE / "tools"))
     from gd_lieux_pose import PLACES
-    t = Toile((-152, -86, 152, 92), graine=31)
+    t = Toile((-232, -118, 232, 118), graine=31)
     r = np.random.default_rng(9)
     # ---- pelouses, rues et avenue
-    t.rect(-116, -77, 116, 78, VERT + (58,))
+    t.rect(-216, -77, 216, 78, VERT + (58,))
     for y0, y1 in ((-64, -52), (30, 42)):
-        t.rect(-112, y0, 112, y1, (226, 208, 168, 255))
-        t.ligne([(-112, y0), (112, y0)], ENCRE + (220,), 3 * t.u)
-        t.ligne([(-112, y1), (112, y1)], ENCRE + (220,), 3 * t.u)
-    for x0, x1 in ((-58, -46), (46, 58)):
+        t.rect(-212, y0, 212, y1, (226, 208, 168, 255))
+        t.ligne([(-212, y0), (212, y0)], ENCRE + (220,), 3 * t.u)
+        t.ligne([(-212, y1), (212, y1)], ENCRE + (220,), 3 * t.u)
+    for x0, x1 in ((-124, -112), (-58, -46), (46, 58), (112, 124)):
         t.rect(x0, -64, x1, 42, (226, 208, 168, 255))
         t.ligne([(x0, -52), (x0, -24.7)], ENCRE + (220,), 3 * t.u)
         t.ligne([(x1, -52), (x1, -24.7)], ENCRE + (220,), 3 * t.u)
         t.ligne([(x0, 0), (x0, 30)], ENCRE + (220,), 3 * t.u)
         t.ligne([(x1, 0), (x1, 30)], ENCRE + (220,), 3 * t.u)
-    t.rect(-120, -24.7, 120, 0, (226, 208, 168, 255))
-    t.rect(-120, -18.6, 120, -6.1, (160, 168, 112, 235), ENCRE + (200,), 2 * t.u)
+    t.rect(-218, -24.7, 218, 0, (226, 208, 168, 255))
+    t.rect(-218, -18.6, 218, -6.1, (160, 168, 112, 235), ENCRE + (200,), 2 * t.u)
     for y in (0.0, -24.7):
-        t.ligne([(-120, y), (120, y)], ENCRE + (255,), 4 * t.u)
+        t.ligne([(-218, y), (218, y)], ENCRE + (255,), 4 * t.u)
     for v in G["tram"]["voies"]:
-        for x in np.arange(-112, 112, 1.5):
+        for x in np.arange(-212, 212, 1.5):
             t.ligne([(x, v - 1.05), (x, v + 1.05)], ENCRE_PALE + (200,), 3 * t.u)
         for s in (-.72, .72):
-            t.ligne([(-112, v + s), (112, v + s)], ENCRE + (255,), 3 * t.u)
+            t.ligne([(-212, v + s), (212, v + s)], ENCRE + (255,), 3 * t.u)
     for x in G["tram"]["arrets"]:
         t.rect(x - 2.5, -8.8, x + 2.5, -7.4, BISTRE + (255,), ENCRE + (255,), 2 * t.u)
 
@@ -577,7 +577,7 @@ def garden():
     for m in G["maisons"]:
         x0, y0 = m["min"][:2]
         x1, y1 = m["max"][:2]
-        if m["nom"] not in ("cafe", "hotel"):
+        if m["nom"] not in ("cafe", "hotel") and abs(x0) < 45:
             maison(x0, y0, x1, y1)
             maison(x0, -24.7 - y1, x1, -24.7 - y0)          # les maisons d'en face
             deja.append((x0, y0, x1, y1))
@@ -589,6 +589,17 @@ def garden():
         for x, y, a in places:
             s = math.cos(a)
             maison(x - w / 2, min(y + s * 7, y + s * (7 + dp)), x + w / 2, max(y + s * 7, y + s * (7 + dp)))
+    # les manoirs de l'agrandissement et le jardin des Camélias
+    f = RACINE / "out/bayou/ue/ajouts_garden3.json"
+    if f.exists():
+        for q in json.loads(f.read_text(encoding="utf-8"))["emprises"]:
+            maison(*q)
+    t.rect(-198, 42, -126, 72, (196, 190, 142, 255), ENCRE + (255,), 4 * t.u)
+    for x0, x1 in ((-169, -166), (-158, -155)):
+        t.rect(x0, 42, x1, 66, (226, 208, 168, 255))
+    t.rect(-163.3, 51.4, -160.7, 63.4, (116, 156, 160, 255), ENCRE + (255,), 3 * t.u)
+    t.disque(-162, 47.3, 2.2, (116, 156, 160, 255), ENCRE + (255,), 3 * t.u)
+    maison(-168, 66.2, -156, 71)
     # café : pan coupé à l'angle
     t.poly([(59.4, 4.6), (62, 2), (74, 2), (74, 14.6), (59.4, 14.6)], (166, 108, 74, 255), ENCRE + (255,), 3 * t.u)
     # hôtel et piscine
@@ -614,21 +625,22 @@ def garden():
             for x, y, z, a, e in sorted(L, key=lambda q: -q[1]):
                 if t.x0 + 4 < x < t.x1 - 4 and t.y0 + 4 < y < t.y1 - 4:
                     t.arbre(x, y, 4.2 * e if nom.startswith("gd_") else 3.0 * e, (104, 116, 66), 165 if nom.startswith("gd_") else 190)
-    for _ in range(150):
-        x, y = r.uniform(-110, 110), r.uniform(-76, 76)
-        if (-27 < y < 0.5) or (28 < y < 44) or (-66 < y < -50) or (44 < abs(x) < 60) or (-45 < x < -1 and 42 < y < 79) or (-103 < x < -58 and 0 < y < 31) or (-44 < x < 44 and -50 < y < 30) \
+    for _ in range(290):
+        x, y = r.uniform(-210, 210), r.uniform(-76, 76)
+        if (-27 < y < 0.5) or (28 < y < 44) or (-66 < y < -50) or (44 < abs(x) < 60) or (110 < abs(x) < 126) or (abs(x) > 124 and -50 < y < 30) or (-199 < x < -125 and 40 < y < 74) or (-45 < x < -1 and 42 < y < 79) or (-103 < x < -58 and 0 < y < 31) or (-44 < x < 44 and -50 < y < 30) \
                 or (57 < x < 76 and 0 < y < 21) or (76 < x < 111 and 0 < y < 31):
             continue
         t.arbre(x, y, r.uniform(1.0, 2.1), a=190)
     nord = [0.0, 1.0]
-    t.rose(132, -66, 10, nord)
-    t.echelle(62, -83, 40)
-    t.cartouche(-118, -68, "Garden District", "Les chênes et le tramway")
+    t.rose(204, -96, 11, nord)
+    t.echelle(120, -106, 40)
+    t.cartouche(-176, -94, "Garden District", "Les chênes et le tramway")
     t.ecrit("garden")
 
     noms = [dict(t="Rue des Tourterelles", x=20, y=36, a=0, taille=13, genre="rue"),
             dict(t="Rue Prytanée", x=-40, y=-58, a=0, taille=13, genre="rue"), dict(t="Rue du Magnolia", x=-52, y=14, a=90, taille=13, genre="rue"),
-            dict(t="Rue des Camélias", x=52, y=14, a=90, taille=13, genre="rue")]
+            dict(t="Rue des Camélias", x=52, y=14, a=90, taille=13, genre="rue"), dict(t="Rue des Lilas", x=118, y=14, a=90, taille=13, genre="rue"),
+            dict(t="Rue des Myrtes", x=-118, y=14, a=90, taille=13, genre="rue")]
     L = []
     icones = {"Avenue des Chênes": ("avenue", "arbre", 0), "La maison à la fonte": ("fonte", "maison", 9), "La maison à colonnes": ("colonnes", "maison", 9),
               "La tourelle": ("tourelle", "maison", 9), "Le cottage rose": ("cottage", "maison", 8), "Cimetière Sainte-Roseline": ("cimetiere", "cimetiere", 0),
@@ -640,7 +652,12 @@ def garden():
     zones = []
     for q in G["lieux"]:
         ident, ic, ray = icones.get(q["nom"], (q["nom"], "maison", 8))
+        ident = q.get("id", ident)
         x, y = places.get(ident, (q["p"][0], q["p"][1]))
+        if str(ident).startswith("m_"):
+            y = 16.0 if y > -12 else -38.0
+        if ident == "square":
+            y = 57.0
         if ident in ("jaune", "galerie", "pignons"):
             y = 54.0
         if ident in ("creole", "neoclassique"):
@@ -657,9 +674,10 @@ def garden():
         lieu(L, f"tram{i}", "Arrêt du tramway", "F pour monter quand il est à l'arrêt.", x, -8.1, "tramway", petit=True, repere=i in (1, 2))
         zones.append(dict(nom="Arrêt du tramway", x=x, y=-6.0, r=4.5))
     lieu(L, "bal", "Le bal sous les chênes", "Lampions et orchestre, de 18 h 18 à 23 h 30.", 0, -3.2, "musique", zmin=1.3)
-    zones += [dict(nom="Avenue des Chênes", rect=[-120, -24.7, 120, 0], large=True), dict(nom="Rue des Tourterelles", rect=[-112, 30, 112, 42], large=True),
-              dict(nom="Rue Prytanée", rect=[-112, -64, 112, -52], large=True), dict(nom="Rue du Magnolia", rect=[-58, -64, -46, 42], large=True),
-              dict(nom="Rue des Camélias", rect=[46, -64, 58, 42], large=True)]
+    zones += [dict(nom="Avenue des Chênes", rect=[-215, -24.7, 215, 0], large=True), dict(nom="Rue des Tourterelles", rect=[-212, 30, 212, 42], large=True),
+              dict(nom="Rue Prytanée", rect=[-212, -64, 212, -52], large=True), dict(nom="Rue du Magnolia", rect=[-58, -64, -46, 42], large=True),
+              dict(nom="Rue des Camélias", rect=[46, -64, 58, 42], large=True), dict(nom="Rue des Lilas", rect=[112, -64, 124, 42], large=True),
+              dict(nom="Rue des Myrtes", rect=[-124, -64, -112, 42], large=True)]
     ecrit_json("garden", t, nord=nord, titre="Garden District", quartier="Garden District", ailleurs="Les jardins", noms=noms, lieux=L, zones=zones)
 
 

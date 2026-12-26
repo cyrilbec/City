@@ -52,6 +52,8 @@ namespace
 		{ TEXT("Garden District : le cimetière"), TEXT("Des caveaux blanchis derrière leur grille."), FVector(-2300, -4020, 120), -90.f, 2 },
 		{ TEXT("Garden District : le café d'angle"), TEXT("Chicorée et beignets chez Odalie."), FVector(5680, 220, 120), -20.f, 2 },
 		{ TEXT("Garden District : l'hôtel"), TEXT("La galerie, le jardin et la piscine."), FVector(-8200, 220, 120), -90.f, 2 },
+		{ TEXT("Garden District : les manoirs"), TEXT("Dentelle rose, salon bleu nuit et grandes colonnes."), FVector(14950, 250, 120), 180.f, 2 },
+		{ TEXT("Garden District : le jardin des Camélias"), TEXT("Un long miroir d'eau et un pavillon blanc."), FVector(-16200, -3950, 120), -90.f, 2 },
 		// autre carte : L_RouteFleuve (docs/FLEUVE.md)
 		{ TEXT("Route du fleuve : la digue"), TEXT("La canne d'un côté, le Mississippi de l'autre ; une camionnette attend au bord."), FVector(-112400, -3991, 105), 0.f, 3 },
 		{ TEXT("Route du fleuve : Habitation Bellerose"), TEXT("Au bout de l'allée des chênes, une maison qu'on ne repeint plus."), FVector(0, -2385, 100), 90.f, 3 },

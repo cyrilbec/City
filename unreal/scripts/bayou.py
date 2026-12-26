@@ -1,7 +1,7 @@
 """Bayou jouable (chantier M21) : matériaux, maillages et niveau /Game/Bayou/L_Bayou, d'après out/bayou/ue (tools/bayou_export.py) et out/bayou/plan.
 
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou.py -AllowCommandletRendering
-    VC_BAYOU=donnees,materiaux,maillages,niveau (défaut : tout) ; VC_BAYOU_MAILLES=nom,nom : réimporter ceux-là seulement ; VC_FORCER_MAT=1 : refaire les matériaux.
+    VC_BAYOU=donnees,materiaux,maillages,niveau (défaut : tout) ; VC_BAYOU_MAILLES=nom,nom : réimporter ceux-là seulement ; VC_BAYOU_MAT=nom,nom : ces matériaux seulement ; VC_FORCER_MAT=1 : refaire les matériaux.
 
 Les plantes (270 000 copies), les bêtes, les lampes et la barque ne sont pas dans le niveau : le plugin VCBayou les pose au démarrage d'après Data/bayou.
 """
@@ -465,6 +465,8 @@ def materiaux():
         if v["genre"] == "tex" and k.startswith(("m_bois", "m_enduit", "m_barque", "m_volet", "m_brique")):
             v["crasse"] = .85
     L["verre_lampe"] = dict(genre="uni", c=(1., .62, .30), rug=.15, metal=0., emis=36.)
+    if ENV.get("VC_BAYOU_MAT"):                              # ceux-là seulement (liste de noms)
+        L = {k: v for k, v in L.items() if k in ENV["VC_BAYOU_MAT"].split(",")}
     for n, d in L.items():
         ch = f"{MAT}/MI_{n}"
         mi = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(f"MI_{n}", MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())

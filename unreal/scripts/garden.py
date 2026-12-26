@@ -16,13 +16,15 @@ UE, DATA = RACINE / "out" / "bayou" / "ue", RACINE / "unreal" / "VieuxCarre" / "
 
 def donnees():
     Q = json.load(open(UE / "ajouts_garden.json", encoding="utf-8"))
-    f = UE / "ajouts_garden2.json"                        # cimetière, café, maisons, hôtel (tools/gd_lieux.py)
-    if f.exists():
+    # cimetière, café, maisons, hôtel (tools/gd_lieux.py), puis les manoirs de l'agrandissement (tools/gd_extension.py)
+    for f in (UE / "ajouts_garden2.json", UE / "ajouts_garden3.json"):
+        if not f.exists():
+            continue
         L = json.load(open(f, encoding="utf-8"))
         for n, c in L["copies"].items():
             Q["copies"].setdefault(n, []).extend(c)
-        for k in ("boites", "lampes", "lieux"):
-            Q[k] += L.get(k, [])
+        for k in ("boites", "lampes", "lieux", "portes", "maisons"):
+            Q.setdefault(k, []).extend(L.get(k, []))
         for k, v in L.get("vie", {}).items():
             Q["vie"].setdefault(k, []).extend(v)
     # pièces des lieux où l'on entre : la pose s'y adapte (comme dans les maisons)
@@ -50,9 +52,13 @@ def donnees():
     f = UE / "gazon_garden.json"
     if f.exists():
         herbe = [[], [], []]
-        for nom, pts in json.load(open(f, encoding="utf-8")).items():
+        G = json.load(open(f, encoding="utf-8"))
+        g3 = UE / "gazon_garden3.json"
+        if g3.exists():
+            G.update(json.load(open(g3, encoding="utf-8")))
+        for nom, pts in G.items():
             if nom == "gd_rue":                            # le terre-plein seulement, entre les deux chaussées
-                pts = [q for q in pts if -19.5 < q[1] < -6.2 and abs(q[0]) < 62]
+                pts = [q for q in pts if -19.5 < q[1] < -6.2 and abs(q[0]) < 190]
             for x, y, z, a, *reste in Q["copies"].get(nom, [[0, 0, 0, 0]] if nom == "gd_rue" else []):
                 c, s = math.cos(a), math.sin(a)
                 for k, (px, py, pz, pa, e) in enumerate(pts):

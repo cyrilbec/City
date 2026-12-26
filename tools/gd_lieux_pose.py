@@ -10,13 +10,13 @@ PLACES = {
     "cimetiere": [(-23., 42., 0.)],
     "cafe": [(67., 0., 0.)],
     "hotel": [(-82., 0., 0.)],
-    "villa_gothique": [(10., 42., 0.), (-88., -24.7, PI)],
-    "villa_shotgun": [(23., 42., 0.), (-101., -24.7, PI), (-75., -24.7, PI)],
-    "villa_galerie": [(36., 42., 0.), (66., -24.7, PI)],
-    "villa_neoclassique": [(87., 0., 0.), (97., -24.7, PI)],
-    "villa_creole": [(103., 0., 0.), (81., -24.7, PI)],
-    "villa_double": [(-64., -24.7, PI)],
-}
+    "villa_gothique": [(10., 42., 0.), (-88., -24.7, PI), (102., 42., 0.), (134., 42., 0.)],
+    "villa_shotgun": [(23., 42., 0.), (-101., -24.7, PI), (-75., -24.7, PI), (-101., 42., 0.), (148., 42., 0.)],
+    "villa_galerie": [(36., 42., 0.), (66., -24.7, PI), (-66., 42., 0.), (178., 42., 0.)],
+    "villa_neoclassique": [(87., 0., 0.), (97., -24.7, PI), (-86., 42., 0.)],
+    "villa_creole": [(103., 0., 0.), (81., -24.7, PI), (66., 42., 0.), (162., 42., 0.)],
+    "villa_double": [(-64., -24.7, PI), (84., 42., 0.), (193., 42., 0.)],
+}                                                  # les premiers de chaque liste portent la vie et les lieux ; la suite remplit l'agrandissement
 
 
 def ecrit(sortie, lots):
