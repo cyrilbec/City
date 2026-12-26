@@ -9,7 +9,7 @@
 
 L'hôtel où elle chantait vient de fermer. Elle a une audition jeudi, dans un club du Quartier français : The Nickel Moon. "They say the boss is a terror. She sang it all before anybody else did." [FR : « La patronne est une terreur, il paraît. Elle a tout chanté avant tout le monde. »]
 
-Pour répéter, elle chante en voiture la vieille chanson de Ruby Valentine. Elle la chante bien, et à côté : trop vite, trop gai. C'est une chanson de rupture ; elle en fait une chanson de bal.
+Pour répéter, elle chante en voiture la vieille chanson de Ruby Constance. Elle la chante bien, et à côté : trop vite, trop gai. C'est une chanson de rupture ; elle en fait une chanson de bal.
 
 Jack était dans la salle le soir où Ruby l'a chantée pour la première fois, en 1961. Il sait pour qui.
 

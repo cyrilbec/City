@@ -17,6 +17,7 @@ Ce fichier fixe les règles. Les huit choix difficiles sont dans `DILEMMES.md`, 
 | Section 2, public | « le plus large possible » | adultes. Le reste de la ligne tient : l'histoire se résume en une phrase, chaque mission a un objectif évident. |
 | Section 3, limite de Jack | il ne s'en prend jamais à quelqu'un sans défense ; aucune mission ne le propose | **levée comme verrou.** Le joueur peut menacer, frapper, torturer et tuer n'importe quel adulte, armé ou non. Voir le point 3. |
 | Section 3, violence | « sèche et lisible, jamais complaisante » | sèche, lisible, et montrée jusqu'au bout : on voit ce qu'elle fait aux corps. |
+| Section 10, les fins | deux fins : mourir en légende, vivre en homme | une troisième pour le Jack sombre, **rester mort** (point 8). Décision du 26/12/2026. |
 | Section 11, casses | « toujours deux voies, la force et la finesse » | une troisième existe partout, la voie sale (point 3), et huit croisées n'ont aucune bonne voie. |
 
 Ce qui ne change pas : l'humour, l'absence de surnaturel, l'exactitude et le respect dus aux cultures locales, les inégalités de quartier et de couleur ni effacées ni exploitées (`QUESTIONS.md`, point 33, devient plus pressant).
@@ -116,3 +117,42 @@ Rien de ceci n'est fait.
 4. `contenus/casses/` : les quatre derniers coups ont une bonne réponse (réparer la faute). Les garder ainsi, ou les durcir : à décider.
 5. `PERSONNAGES.md` : ajouter à chaque fiche ce que le personnage fait d'un Jack qui a franchi sa limite.
 6. Classement du jeu (PEGI, ESRB) : non vérifié. À regarder avant de décider jusqu'où vont les scènes de sexe à l'écran.
+
+## 8. La troisième fin : rester mort
+
+Décision de l'utilisateur, le 26/12/2026 : un Jack qui a tué et torturé des gens sans défense n'a plus les deux fins de la bible. Il en a une troisième, **ni légende ni aveu : il finit seul, sans sa fille ni ses complices.** Ce qui suit est une proposition, à valider. Le titre, le seuil et les détails sont de moi.
+
+**Les trois fins** : mourir en légende, vivre en homme, rester mort (*Die a legend. Live a man. Stay dead.*).
+
+### Quand
+
+- La légende est à −50 ou moins au moment du choix (mission 4.6). C'est déjà le seuil où Felicity et sa bande ne viennent plus, quoi que Jack ait fait pour elles (mission 4.4). Seuil provisoire.
+- À ce niveau, Moses, Doc et Dell ne sont pas venus non plus au dernier casse. Il ne reste que Ruby, qui vient toujours, et parfois Pearl.
+- **Le joueur doit la voir venir.** Trois signes avant le bal : le couplet sombre des fanfares (R10 : *« we don't know you anyway »*) ; les chaises vides que Léontine a quand même sorties au cimetière ; plus aucune bougie sur la tombe.
+- À décider : à ce niveau, la troisième fin est-elle **la seule**, ou s'ajoute-t-elle aux deux autres ? Je propose qu'elle soit la seule. Personne n'est là pour mettre en scène une belle mort, et personne ne croirait un aveu.
+
+### Ce qui se passe
+
+- **Derrière le rideau**, Jack a les registres dans une main et le dossier de Finch dans l'autre, comme dans les deux autres fins. Il ne choisit pas. Il garde les deux.
+- **Gus** : personne ne le fait tomber, ni la krewe ni la justice. Jack règle ça lui-même, sans témoin, et le joueur décide comment. Dans tous les cas la ville n'en sait rien : un banquier ruiné a disparu un soir de Mardi gras.
+- **Ruby** chante devant le rideau. Quand elle passe derrière, il n'y a plus personne. Pas d'adieu.
+- **Felicity** ne sait pas qu'il a vécu. Elle garde un père mort et une légende. C'est la seule fin où elle ne le rencontre jamais comme son père.
+- **La fuite** : seul dans la voiture, à travers le défilé. Les fanfares jouent le couplet sombre. Personne ne se retourne.
+- **La dernière image**. Dans les deux autres fins, c'est le doublon posé sur le tombeau. Ici, c'est une enveloppe sur la marche : dix semaines de loyer, en billets, le compte juste. Léontine les compte, les met dans sa poche, et balaie. La plaque dit toujours *He never fired a shot*. Amos Finch est toujours dessous, sous le nom d'un autre, sauf si le joueur a gravé son nom (croisée X6).
+
+### L'épilogue
+
+- On joue quand même Felicity, à la Toussaint. Les lettres arrivent toujours, moins nombreuses, et adressées à Jack : personne ne lui a passé le nom.
+- Il n'y a pas de lettre de Jack. Elle répond à l'une des deux autres, ou à aucune.
+- Ce que deviennent les registres et le dossier, que Jack a emportés, reste à décider : c'est de quoi tenir une ville, ou de quoi faire un feu.
+
+### Ce que cette fin doit éviter
+
+- Elle n'est pas une punition tombée du ciel : aucun personnage ne fait la morale, et Jack n'est ni arrêté ni tué. Il a ce qu'il a toujours pris, tout, et plus personne à qui le montrer.
+- Elle ne doit pas être la « mauvaise fin » ratée d'un jeu qui en aurait deux bonnes. Elle doit être aussi écrite que les autres.
+
+### Ce qu'il reste à reprendre
+
+- `DILEMMES.md` : les suites de X2, X4, X6, X7 et X8 sont écrites pour deux fins.
+- `MISSIONS.md` : 4.6 et l'épilogue ne font que la signaler.
+- `PREPARATIONS.md` : les trois signes à semer.

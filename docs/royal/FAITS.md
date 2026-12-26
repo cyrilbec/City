@@ -40,8 +40,8 @@ Deux traditions employées dans les contenus, vérifiées en plus de la liste de
 |---|---|---|
 | *Long Live Royal* | Aucune œuvre de ce titre. Titres voisins : *Long Live the Queen* (jeu), *Long Live the Royals* (série animée, 2015). | Gardable. |
 | Jack Royal | Rien de connu. | Gardable. |
-| **Ruby Valentine** | **Roman *The Truth About Ruby Valentine* (Alison Bond, Penguin, 2006) : une légende d'Hollywood dont la mort mystérieuse révèle une fille cachée.** | **À changer** : le nom, la légende, la mort et la fille secrète se recoupent trop. Pistes dans le même esprit de rue : Ruby Constance, Ruby Clio, Ruby Annunciation. Felicity suivrait. Gardé dans ces fichiers en attendant la décision. |
-| Felicity Valentine | Rien. Felicity Street existe dans la ville : c'est voulu. | Suit Ruby. |
+| Ruby Constance | Remplace « Ruby Valentine », nom de la bible, depuis le 26/12/2026 : un roman, *The Truth About Ruby Valentine* (Alison Bond, Penguin, 2006), raconte une légende d'Hollywood dont la mort mystérieuse révèle une fille cachée. Pour « Ruby Constance » : aucune œuvre ni aucune personne connue de ce nom. Voisinage à connaître : la chanteuse de rock Ruby Starr (1949–1995) était née Constance Mierzwiak. Constance Street existe dans la ville : c'est voulu. | Gardable. Choisi par l'utilisateur. |
+| Felicity Constance | Rien de connu. Felicity Street et Constance Street existent dans la ville : c'est voulu. | Gardable. Suit Ruby. |
 | Gus Sterling | Rien de connu. | Gardable. |
 | Amos Finch | Rien sous ce nom entier. Deux voisins : Amos Walker (détective privé d'une longue série de romans) et Atticus Finch. | Gardable ; à surveiller si le personnage devient détective privé à Detroit, ce qu'il n'est pas. |
 | Moses Tibbs | Rien sous ce nom entier. Voisin : l'inspecteur Virgil Tibbs (*Dans la chaleur de la nuit*). | Gardable : Moses n'est pas policier. |
@@ -101,3 +101,4 @@ Les quarante casses et les lettres ne nomment aucune banque ni aucune entreprise
 - [Last Days of Storyville (New Orleans Magazine)](https://www.myneworleans.com/last-days-of-storyville/)
 - [Storyville: the district (The Historic New Orleans Collection)](https://hnoc.org/virtual-exhibitions/storyville/district)
 - [Storyville, New Orleans (EBSCO Research Starters)](https://www.ebsco.com/research-starters/history/storyville-new-orleans-district)
+- [Ruby Starr (Wikipedia)](https://en.wikipedia.org/wiki/Ruby_Starr)

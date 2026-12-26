@@ -35,13 +35,16 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 - **Acte 4** : sait tout. Choisit ce que devient le nom.
 - **Épilogue** : absent (parti ou en prison), présent par les lettres.
 
-### Felicity Valentine, 22 ans
+### Felicity Constance, 22 ans
+
+*« Felicity Valentine » dans la bible : nom changé le 26/12/2026 (`QUESTIONS.md`, point 25).*
 
 **Canon** : fille de Jack et de Ruby, née en 1962, n'a jamais rencontré son père, sait qui il est, croit à la légende. Braque en son nom, sans arme, avec trois jeunes. Vise les familles de la krewe, qu'elle croit coupables. "The new Royal" [FR : « Le nouveau Royal »]. Engage Eli Rampart comme chauffeur sans le reconnaître.
 
 **Passé**
 - Née au printemps 1962, élevée dans les loges des clubs où chantait Ruby, puis au-dessus du Nickel Moon. Ruby lui a dit la vérité à dix ans, un soir de journal télévisé, et n'en a plus jamais parlé.
 - A découpé tous les articles. Connaît les quarante casses par cœur, dans la version des journaux. A appris seule ce qu'elle croit être le métier : les serrures avec Mags, les plans à la bibliothèque municipale.
+- Sa bande l'appelle « Fee », jamais Felicity. Jack n'a jamais demandé le prénom de sa fille : il le lit pour la première fois sur son permis, en 3.1 (décision du 26/12/2026).
 - Travaille le jour comme coursière pour un cabinet d'architectes : elle a les plans des grandes maisons, et une raison d'y entrer.
 - Son premier coup date du lendemain de l'enterrement. Elle a laissé un pourboire sur le coffre vide et la ville a compris.
 
@@ -63,7 +66,9 @@ Fiches préparées d'après `BIBLE.md` (sections 6 et 7). Dans chaque fiche, la 
 - **Acte 4** : revient d'elle-même au dernier casse, ou non, selon la jauge de légende et la façon dont Jack l'a secourue en 3.5 (règle dans `MISSIONS.md`, 4.4).
 - **Épilogue** : jouable. Garde le code, prend les armes ou raccroche.
 
-### Ruby Valentine, 46 ans
+### Ruby Constance, 46 ans
+
+*« Ruby Valentine » dans la bible : nom changé le 26/12/2026 (`QUESTIONS.md`, point 25).*
 
 **Canon** : ancienne diversion de la bande, chanteuse et comédienne, tient un club du Quartier français. Abandonnée enceinte en 1961. A fait enterrer Jack : a identifié le noyé, acheté le légiste, payé les funérailles avec le magot dont elle était gardienne, glissé le revolver nickelé dans le cercueil. Ne savait pas si Jack vivait. Sait que la prime a été proposée chez elle par un intermédiaire de la krewe.
 

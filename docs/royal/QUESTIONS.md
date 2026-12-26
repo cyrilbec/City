@@ -70,6 +70,7 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 *Proposition* : le dernier casse de son père visait le capitaine, et il est mort la nuit même. Trois en plus d'elle.
 
 **19. « Reprendre son butin. »** C'est le but annoncé au joueur, mais le magot est dépensé en marbre et en fanfares. Que reprend-on ? Le sac du prologue, que Gus dépense lui aussi ? Rien ? Si la réponse est « rien », c'est une bonne fin d'acte 3, mais il faut le décider.
+**Décidé par l'utilisateur le 26/12/2026** : **rien.** L'argent est parti pour de bon : Ruby l'a dépensé pour le tombeau et les fanfares, et Jack ne reprend pas non plus le sac du prologue. À la fin de 3.2, le but du jeu change : trouver qui lui a tiré dessus.
 
 **20. « Vivre en homme » : le dossier accuse tout le monde.** Il raconte les quarante casses « tels qu'ils se sont passés » : il nomme donc Ruby, Moses, Dell, Doc et Pearl, et l'aveu de Jack expose aussi la fraude de Ruby (le légiste, la fausse identification). Donner le dossier à la presse les livre. Est-ce voulu ? Sinon, Jack retire-t-il des pages, et la jauge en tient-elle compte ?
 
@@ -91,6 +92,7 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 ## D. Hors de la bible
 
 **25. Le nom « Ruby Valentine »** existe déjà : un roman de 2006, *The Truth About Ruby Valentine*, sur une célébrité dont la mort mystérieuse révèle une fille cachée. À changer, voir `FAITS.md`.
+**Décidé par l'utilisateur le 26/12/2026** : **Ruby Constance**, et Felicity Constance. Vérifié le même jour (`FAITS.md`). La bible, qui ne se modifie pas, garde « Valentine » ; partout ailleurs le nom est changé. `docs/SCENARIO.md`, premier jet, n'est pas repris.
 
 **26. Écarts avec `docs/SCENARIO.md`.** L'ancien scénario situait l'histoire en 1974, donnait à Jack un code sans arme et proposait qu'il ait toujours braqué masqué. La bible dit 1984, un tireur, et un visage connu de la télévision. Cette préparation suit la bible. Le jeu existant, lui, montre une ville d'aujourd'hui.
 
@@ -112,8 +114,10 @@ Jack le récupère en 3.4, et il « nomme le commanditaire du dernier » casse. 
 
 **32. Jack connaît-il le prénom de sa fille ?** S'il le connaît, il comprend dès qu'une « Felicity » de vingt-deux ans l'engage, à l'acte 2.
 *Proposition* : il ne l'a jamais demandé. Gus lui a dit « une fille », Ruby n'a rien dit, et il ne sait même pas son âge (casse 12). La bande l'appelle « Fee ». Il lit le prénom entier pour la première fois sur le permis, en 3.1.
+**Décidé par l'utilisateur le 26/12/2026** : la proposition est retenue. Jack ne connaît pas le prénom de sa fille. La bande dit « Fee ». Il lit « Felicity » pour la première fois sur le permis, en 3.1.
 
 **33. Les inégalités de couleur.** La section 3 demande de ne pas les effacer. Les textes préparés montrent celles de quartier et de classe (L01, L04, L06, Léontine) ; ils ne disent la couleur de personne, ni ce qu'elle change en 1984 devant un policier, un banquier ou une krewe fermée. C'est un choix d'auteur qui ne m'appartient pas : il faut décider qui est qui (la bande, Ruby et Felicity, Léontine, Moses, Finch), puis réécrire les scènes où cela compte.
+**Décidé par l'utilisateur le 26/12/2026** : il fixe lui-même la couleur et l'origine de chaque personnage, et donnera sa distribution. **Personne ne propose rien à sa place.** D'ici là, les textes ne disent la couleur de personne et les accents des voix restent ouverts.
 
 ## F. Ouvert par le ton adulte (26/12/2026)
 
@@ -121,6 +125,7 @@ Règles dans `TON_ADULTE.md`, choix dans `DILEMMES.md`, mémoire dans `MEMOIRE.m
 
 **34. La limite levée et la légende.** Jack peut maintenant tuer quelqu'un de désarmé. La bible règle par la jauge de légende ce que les complices pensent de lui ; elle ne prévoyait pas un Jack qui torture. Jusqu'où les deux fins du canon tiennent-elles ? Un Jack très sombre peut-il encore « mourir en légende » avec un nom « propre » ?
 *Proposition* : oui, et c'est le plus noir des dénouements : la ville chante un saint, et le joueur sait. Le ton de la fin change, pas la fin.
+**Décidé par l'utilisateur le 26/12/2026** : **une troisième fin pour le Jack sombre**, ni légende ni aveu : il finit seul, sans sa fille ni ses complices. Proposition écrite dans `TON_ADULTE.md`, point 8 (« Rester mort »), à valider : le seuil, le sort de Gus et le titre sont de moi.
 
 **35. L'homme du prologue vit (X2).** La préparation le disait mort et enterré par Moses. La version adulte le garde vivant, paralysé, caché. L'indice de Moses (la chevalière) ne change pas. À confirmer, car cela donne un témoin au guet-apens : il ne connaît que Calliope.
 

@@ -201,6 +201,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Objectif** : se faire engager. "Wanted: quiet driver. Car provided." [FR : « Cherche chauffeur discret, voiture fournie. »]
 - **Lieu** : un garage du faubourg. **Passagers** : Felicity à côté, Junior Desire derrière, le chronomètre à la main.
 - **Finesse** : conduire propre, sans une rayure, plus lentement que Junior ne le voudrait. **Force** : conduire comme Royal ; engagé aussi, mais Felicity dit : "You drive like him. That's dangerous" [FR : « Vous conduisez comme lui. C'est dangereux »] (`R` +5).
+- **Le prénom** : dans toutes les missions F, la bande dit « Fee ». Personne ne dit « Felicity » devant Jack avant 3.1 (décision du 26/12/2026).
 - **Prépare** : elle tapote deux fois le toit avant de monter. Jack fait le même geste une seconde après, sans la voir. Le chronomètre de Junior est gravé « E. D. » (prépare la croisée X4).
 
 **F3. Premier trajet**
@@ -231,7 +232,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 ### 3.1 Le permis
 - **Objectif** : ramener Felicity chez elle après une reconnaissance, malgré un barrage de police.
 - **Lieu** : du Garden District au Quartier français. **Passagère** : Felicity.
-- **Finesse** : tendre les papiers et parler ; Jack lit le permis de sa passagère en le passant à l'agent : *Valentine, Felicity, née le 4 mai 1962*. **Force** : forcer le barrage ; le permis tombe ouvert sur le tableau de bord pendant la poursuite (`R` +8).
+- **Finesse** : tendre les papiers et parler ; Jack lit le permis de sa passagère en le passant à l'agent : *CONSTANCE, FELICITY. Born May 4, 1962* (Constance, Felicity, née le 4 mai 1962). C'est la première fois qu'il lit le prénom entier : la bande dit « Fee ». **Force** : forcer le barrage ; le permis tombe ouvert sur le tableau de bord pendant la poursuite (`R` +8).
 - **Suite immédiate** : il la dépose devant la porte privée du Nickel Moon. Ruby ouvre.
 - **Paie** : le sujet évité, la photo retournée, la pièce, le toit tapoté, le billet plié.
 
@@ -240,6 +241,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Lieu** : The Nickel Moon, après la fermeture. **Passager** : aucun.
 - **Finesse** : pendant que Ruby chante pour retenir la salle, lire le contenu de la serviette du notaire Baronne, à sa table. **Force** : prendre la serviette au garde du corps armé qui la porte, dans la ruelle ; le second dégaine (`R` +5). Baronne, lui, n'est pas touché.
 - **Aveu** : la prime proposée chez elle par Baronne "for a client from a good family" [FR : « pour un client de la bonne société »] ; le noyé ; le légiste ; la facture du marbrier, qu'elle a gardée. "Your money? You're sleeping in it." [FR : « Ton argent, tu dors dedans. »] Et le revolver nickelé, dans le cercueil : "I wanted one true thing in there." [FR : « Je voulais qu'il y ait une chose vraie là-dedans. »]
+- **Le but change** (décision du 26/12/2026) : il n'y a plus rien à reprendre. Le jeu ne parle plus du butin après cette scène. Le but affiché passe de "Get your money back." [FR : « Reprendre ton argent. »] à "Find who shot you." [FR : « Trouver qui t'a tiré dessus. »] (formules à confirmer).
 - **Indice de Ruby** : la prime vient de la krewe. Elle est innocentée : elle a arrêté la chasse, elle ne l'a pas lancée.
 
 ### 3.3 Le cercueil
@@ -321,6 +323,7 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Mourir en légende** : brûler le dossier, rendre les registres au capitaine avec la preuve contre Gus, et mourir une seconde fois devant un million de personnes (mise en scène selon les complices présents : le fleuve avec Dell, une explosion avec Doc, un échange de corps de papier avec Pearl). Jack quitte la région.
 - **Vivre en homme** : ôter le masque sur la scène, tendre le dossier à Nell Marengo, attendre la police. Wendell Urquhart passe les menottes.
 - Dans les deux cas, dernier plan : le doublon posé sur le mausolée.
+- **Rester mort** (troisième fin, décision du 26/12/2026 ; proposition dans `TON_ADULTE.md`, point 8) : si la légende est à −50 ou moins, Jack ne choisit pas. Il garde les registres et le dossier, règle Gus sans témoin et part seul. Dernier plan : dix semaines de loyer sur la marche du mausolée.
 
 ---
 
@@ -332,4 +335,5 @@ Gus ne demande jamais comment va le complice. Le joueur peut le remarquer ; Jack
 - **Changement sur la pierre** : si Léontine a obtenu son service, une seconde plaque porte le nom d'Amos Finch.
 - **Trois lettres, trois réponses** : les lettres sont adressées "to the new Royal" [FR : « au nouveau Royal »]. Une demande un service (garder le code), une demande une vengeance (prendre les armes), une vient de Jack (raccrocher lui est permis). Le joueur répond à celle qu'il veut ; les deux autres restent sur la pierre. Les choix offerts et leur ton dépendent de la jauge.
 - **Finesse / Force** : ce sont les réponses elles-mêmes. Garder le code est la finesse, prendre les armes la force ; raccrocher n'est ni l'une ni l'autre.
+- **Troisième fin** (rester mort) : les lettres sont encore adressées à Jack, et il n'y en a pas de lui.
 - **Dernière image** : elle tapote deux fois le marbre avant de partir.
