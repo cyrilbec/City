@@ -37,7 +37,7 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 
 | Lot | Contenu | État |
 |---|---|---|
-| M1 | Première version : relief, forêt, eau, chemins, cabanes, départ et retour, heures et temps | après le Garden District |
+| M1 | Première version : relief, forêt, eau, chemins, cabanes, départ et retour, heures et temps | fait le 26/12 (`docs/MONTAGNE.md`) ; points faibles à reprendre en M2 |
 | M2 | Itération 1 : comparaison aux photos et détails | après M1 |
 | M3 | Itération 2 | après M2 |
 | M4 | Itération 3 | après M3 |

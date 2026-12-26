@@ -131,6 +131,12 @@ void UVCMontagneDepart::Tick(float Dt)
 #if WITH_EDITOR
 		if (Horloge < 600.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
 #endif
+		if (VCMontagneAller::Etape == 0 && M && !M->Jouable())          // « Commencer » au menu principal, rappelé tant qu'il n'est pas ouvert
+		{
+			static double Encore = 0.0;
+			if (FPlatformTime::Seconds() > Encore) { Encore = FPlatformTime::Seconds() + 5.0; Menu(W)->Valider(); }
+			return;
+		}
 		const float Avant = TEssai;
 		TEssai += Dt;
 		if (Avant == 0.f)

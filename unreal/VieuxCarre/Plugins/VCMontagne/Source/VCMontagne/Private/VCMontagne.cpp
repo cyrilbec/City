@@ -788,7 +788,7 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		S.AutoExposureMethod = AEM_Manual;
 		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.6f }, { 6.9f, 10.6f }, { 8.f, 9.8f }, { 12.f, 10.15f }, { 16.5f, 10.4f }, { 17.8f, 11.1f }, { 18.5f, 11.8f }, { 19.2f, 12.0f }, { 20.f, 10.8f }, { 22.f, 10.0f } }, Heure);
 		const float Int = Courbe({ { 5.f, 9.4f }, { 9.f, 10.3f }, { 17.f, 10.3f }, { 21.f, 8.8f } }, Heure);
-		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 2.1f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) + CVarExpo.GetValueOnGameThread();
+		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 2.1f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) - (bMeteo ? 0.3f : 0.f) + CVarExpo.GetValueOnGameThread();
 		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = FMath::Lerp(0.03f, 0.22f, Couvert * (1.f - Dedans));          // sous le couvert, un peu du ciel passe entre les feuilles
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.55f, 0.75f, Nuit);
@@ -888,6 +888,16 @@ void UVCMontagneSousSysteme::Tick(float Dt)
 // arrivé depuis la ville (VCMontagneDepart) : on capture, on va à la camionnette, on capture et on rentre
 void UVCMontagneSousSysteme::TickAller(float Dt)
 {
+	static double Trace = 0.0;
+	if (!VCMontagneAller::Dossier().IsEmpty() && FPlatformTime::Seconds() > Trace)          // suivi de l'essai dans le journal
+	{
+		Trace = FPlatformTime::Seconds() + 20.0;
+		int32 Reste = 0;
+#if WITH_EDITOR
+		Reste = FAssetCompilingManager::Get().GetNumRemainingAssets();
+#endif
+		UE_LOG(LogVCMontagne, Display, TEXT("essai aller : étape %d, horloge %.0f, personnage %d, passages %d, éléments en préparation %d"), VCMontagneAller::Etape, Horloge, Perso.IsValid() ? 1 : 0, Passages.Num(), Reste);
+	}
 	if (VCMontagneAller::Dossier().IsEmpty() || VCMontagneAller::Etape == 0 || VCMontagneAller::Etape > 3 || Horloge < 30.f || !Perso.IsValid() || !Passages.Num()) return;
 #if WITH_EDITOR
 	if (Horloge < 600.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;

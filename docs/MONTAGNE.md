@@ -31,6 +31,8 @@ python tools/montagne_essai.py v1         # captures des points de vue numérot�
 - Menu « Se déplacer » : trois lieux « Monts de la Brume » (départ, lac, Rocher du Guetteur).
 - Retour : « E » près de la camionnette du départ des sentiers.
 - Essai automatique de l'aller-retour : `python tools/montagne_essai.py aller --aller`.
+- Les trois lieux du menu (`VCMenuSousSysteme.cpp`) portent une altitude en dur : la revoir si le relief change, sinon Camille arrive sous terre.
+- Le temps choisi au menu vaut aussi en montagne : avec « Brouillard », on n'y voit rien des crêtes.
 
 Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`.
 
@@ -48,4 +50,4 @@ Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pa
 
 ## Performances
 
-`VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.
+`MSYS_NO_PATHCONV=1 VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --cvar "vc.meteo 0 immediat" --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.
