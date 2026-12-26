@@ -1,0 +1,43 @@
+# Zone montagneuse : les monts de la Brume
+
+Carte `/Game/Montagne/L_Montagne` : région inventée d'allure appalachienne (crêtes successives, lac aux Corbeaux, torrent et chute du Voile, forêt d'automne, moulin, chapelle, cabanes). Aucune carte réelle ni lieu précis copié.
+
+## Chaîne
+
+```bash
+python tools/montagne_assets.py           # une fois : modèles et matières Poly Haven (CC0) dans assets/montagne/
+python tools/montagne_plan.py --carte     # relief, eaux, sentiers, forêt, décor, vie -> out/montagne/plan/ et unreal/VieuxCarre/Data/montagne/
+"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py
+                                          # maillages FBX -> out/montagne/ue/ ; -- --lots sol,eau,arbres,couvert,rochers,batis pour n'en refaire qu'une partie
+python tools/montagne_sons.py             # boucles synthétisées : chute, torrent, roue, feu, vent
+UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/montagne.py -AllowCommandletRendering
+                                          # VC_MONTAGNE=materiaux,maillages,sons,niveau ; maillages incrémentaux ; VC_FORCER_MAT=M_MSol,... pour refaire un maître
+python tools/montagne_essai.py v1         # captures des points de vue numérotés et planche de contact -> out/montagne/essais/v1/
+```
+
+`Data/montagne/inst/` (positions de la forêt, ignoré de git) est refait par `montagne_plan.py` : après un clone, lancer le plan avant de jouer. La même graine donne la même région.
+
+| Fichier | Contenu |
+|---|---|
+| `tools/montagne_plan.py` | relief (crêtes, érosion), sculptures (belvédère, chute, lac), cours d'eau, lieux, sentiers (A*), ponts, masques du sol, semis de la forêt et du couvert, falaises |
+| `tools/montagne_vie.py` | bâtiments et mobilier posés, limites, lampes, sons, gens, promeneurs, bêtes, brumes, lieux, départ, retour ; écrit aussi `vues.json` |
+| `tools/montagne_export.py`, `montagne_batis.py` | terrain en tuiles (2 m, 8 m, 32 m), eaux, arbres, couvert, rochers ; cabanes, moulin, chapelle, ouvrages |
+| `unreal/scripts/montagne.py` | matériaux (`M_M*`), import, niveau (terrain, eaux, ciel, brume, étoiles) |
+| `Plugins/VCMontagne` | pose tout le reste au lancement, heure du jour (T), brumes, embruns, roue, feu, vie, sons, titres, départ (ville) et retour |
+
+## Aller et retour
+
+- Dans le Vieux Carré, sur Decatur : la camionnette rouge brique, à l'ouest de celle de la route du fleuve. « E Partir pour les montagnes ».
+- Menu « Se déplacer » : trois lieux « Monts de la Brume » (départ, lac, Rocher du Guetteur).
+- Retour : « E » près de la camionnette du départ des sentiers.
+- Essai automatique de l'aller-retour : `python tools/montagne_essai.py aller --aller`.
+
+Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`.
+
+## Points de vue
+
+Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule.
+
+## Performances
+
+`VC_VERROUS=E:/Cities/CityGame/out/verrous python unreal/scripts/perf.py <nom> --carte /Game/Montagne/L_Montagne --lieu nom:x:y:z:cap:champ:tangage` (voir `docs/UNREAL.md`, « Performances »). Objectif : 55 images/s au moins en 3440x1440, préréglage 1.

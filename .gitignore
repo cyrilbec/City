@@ -40,3 +40,5 @@ __pycache__/
 /dialogue/modeles/
 /dialogue/llama/*
 !/dialogue/llama/llama.h
+# montagne : positions de la foret, refaites par tools/montagne_plan.py (26 Mo)
+/unreal/VieuxCarre/Data/montagne/inst/

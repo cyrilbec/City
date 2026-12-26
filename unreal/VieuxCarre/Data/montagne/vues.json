@@ -1,0 +1,298 @@
+{
+ "vues": [
+  {
+   "nom": "01_belvedere_matin",
+   "p": [
+    -236.5,
+    494.95,
+    151.68
+   ],
+   "cap": -65.8,
+   "tangage": -7,
+   "heure": 9.3,
+   "champ": 80,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "02_belvedere_aube",
+   "p": [
+    -236.5,
+    494.95,
+    151.68
+   ],
+   "cap": -46.6,
+   "tangage": -6,
+   "heure": 6.6,
+   "champ": 80,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "03_belvedere_couchant",
+   "p": [
+    -239.5,
+    494.95,
+    151.61
+   ],
+   "cap": -151.1,
+   "tangage": -4,
+   "heure": 18.2,
+   "champ": 80,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "04_lac_reflet",
+   "p": [
+    6.05,
+    -156.66,
+    2.1
+   ],
+   "cap": 70.9,
+   "tangage": 1,
+   "heure": 9.0,
+   "champ": 82,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "05_lac_couchant",
+   "p": [
+    246.0,
+    -154.0,
+    3.29
+   ],
+   "cap": 151.3,
+   "tangage": 1,
+   "heure": 18.25,
+   "champ": 80,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "06_lac_est",
+   "p": [
+    404.0,
+    -62.0,
+    1.24
+   ],
+   "cap": 170.0,
+   "tangage": -1,
+   "heure": 16.6,
+   "champ": 75,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "07_cascade",
+   "p": [
+    418.0,
+    180.0,
+    30.09
+   ],
+   "cap": 79.5,
+   "tangage": 11,
+   "heure": 10.5,
+   "champ": 72,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "08_torrent",
+   "p": [
+    -455.0,
+    30.7,
+    56.66
+   ],
+   "cap": -154.6,
+   "tangage": -6,
+   "heure": 11.0,
+   "champ": 72,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "09_moulin",
+   "p": [
+    -495.07,
+    -47.6,
+    53.94
+   ],
+   "cap": -124.6,
+   "tangage": 2,
+   "heure": 16.2,
+   "champ": 70,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "10_sentier_foret",
+   "p": [
+    -366.92,
+    69.56,
+    60.25
+   ],
+   "cap": 48.9,
+   "tangage": 1,
+   "heure": 10.0,
+   "champ": 75,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "11_sous_bois",
+   "p": [
+    -360.48,
+    -76.89,
+    48.1
+   ],
+   "cap": -28.3,
+   "tangage": -13,
+   "heure": 11.5,
+   "champ": 65,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "12_pre_chapelle",
+   "p": [
+    71.0,
+    -379.0,
+    58.54
+   ],
+   "cap": 122.0,
+   "tangage": 4,
+   "heure": 17.0,
+   "champ": 75,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "13_cabane",
+   "p": [
+    -121.8,
+    -137.28,
+    40.38
+   ],
+   "cap": -116.0,
+   "tangage": 12.9,
+   "heure": 16.0,
+   "champ": 68,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "14_cabane_dedans",
+   "p": [
+    -127.75,
+    -147.48,
+    43.9
+   ],
+   "cap": -90.5,
+   "tangage": -9,
+   "heure": 14.0,
+   "champ": 85,
+   "duree": 6,
+   "pluie": -1
+  },
+  {
+   "nom": "15_cabane_feu",
+   "p": [
+    -127.75,
+    -147.48,
+    43.9
+   ],
+   "cap": -90.5,
+   "tangage": -9,
+   "heure": 21.0,
+   "champ": 85,
+   "duree": 6,
+   "pluie": -1
+  },
+  {
+   "nom": "16_nuit_etoiles",
+   "p": [
+    6.05,
+    -156.66,
+    2.1
+   ],
+   "cap": 70.9,
+   "tangage": 14,
+   "heure": 22.0,
+   "champ": 85,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "17_pluie_lac",
+   "p": [
+    246.0,
+    -154.0,
+    3.29
+   ],
+   "cap": 128.5,
+   "tangage": 1,
+   "heure": 14.0,
+   "champ": 80,
+   "duree": 9,
+   "pluie": 2
+  },
+  {
+   "nom": "18_crete",
+   "p": [
+    -600.0,
+    660.0,
+    278.92
+   ],
+   "cap": -77.9,
+   "tangage": -5,
+   "heure": 9.8,
+   "champ": 78,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "19_depart",
+   "p": [
+    -923.0,
+    -98.0,
+    59.27
+   ],
+   "cap": 157.9,
+   "tangage": 0,
+   "heure": 10.0,
+   "champ": 72,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "20_aerienne",
+   "p": [
+    -640.0,
+    -560.0,
+    330.0
+   ],
+   "cap": 39.3,
+   "tangage": -17,
+   "heure": 10.0,
+   "champ": 75,
+   "duree": 5,
+   "pluie": -1
+  },
+  {
+   "nom": "21_crepuscule_cabane",
+   "p": [
+    -112.21,
+    -150.74,
+    33.11
+   ],
+   "cap": 177.3,
+   "tangage": 3,
+   "heure": 19.0,
+   "champ": 70,
+   "duree": 5,
+   "pluie": -1
+  }
+ ]
+}

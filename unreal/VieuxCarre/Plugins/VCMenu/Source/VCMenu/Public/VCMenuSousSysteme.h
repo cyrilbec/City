@@ -51,7 +51,9 @@ public:
 	/** Une histoire finie sur la mort du personnage : on revient à l'écran du menu principal. */
 	/** Depuis le jeu : partir pour le lieu d'indice donné (le même trajet que le menu). Faux si le menu ne peut pas s'en charger. L_RouteFleuve. */
 	bool Voyager(int32 IndexDuLieu);
-	/** Comme Voyager, vers un point qui n'est pas dans la liste (carte : 0 la ville, 1 le bayou, 2 le Garden, 3 la route du fleuve). */
+	/** Voyager par le nom du lieu : les indices changent quand la liste s'allonge. */
+	bool VoyagerLieu(const FString& Nom);
+	/** Comme Voyager, vers un point qui n'est pas dans la liste (carte : 0 la ville, 1 le bayou, 2 le Garden, 3 la route du fleuve, 4 la montagne). */
 	bool VoyagerVers(const TCHAR* Nom, int32 IndexCarte, const FVector& P, float Cap);
 	/** En jeu, menu fermé et prêt à repartir. */
 	bool Jouable() const;

@@ -35,7 +35,7 @@ namespace VCFleuveEssaiDepart
 namespace
 {
 	// lieu « la digue » du menu (VCMenu) : l'entrée ouest de la route, à côté de la camionnette qui attend
-	constexpr int32 LIEU_ARRIVEE = 14;
+	const TCHAR* LIEU_ARRIVEE = TEXT("Route du fleuve : la digue");
 
 	class SVCDepartInvite : public SLeafWidget
 	{
@@ -118,7 +118,7 @@ void UVCFleuveDepart::Deinitialize()
 
 void UVCFleuveDepart::Partir()
 {
-	if (UVCMenuSousSysteme* M = Menu(GetWorld()); M && M->Voyager(LIEU_ARRIVEE)) return;
+	if (UVCMenuSousSysteme* M = Menu(GetWorld()); M && M->VoyagerLieu(LIEU_ARRIVEE)) return;
 	UGameplayStatics::OpenLevel(GetWorld(), TEXT("/Game/Fleuve/L_RouteFleuve"));
 }
 

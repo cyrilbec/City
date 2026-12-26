@@ -1,0 +1,973 @@
+// Zone montagneuse : voir VCMontagne.h et docs/MONTAGNE.md.
+#include "VCMontagne.h"
+#include "VCMontagneDepart.h"
+
+#include "Animation/AnimSequence.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#endif
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/LocalFogVolumeComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "DynamicRHI.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/GameInstance.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/PostProcessVolume.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/SkyLight.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "EngineUtils.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
+#include "InputCoreTypes.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "Modules/ModuleManager.h"
+#include "RHIStats.h"
+#include "RenderTimer.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Sound/SoundAttenuation.h"
+#include "Sound/SoundBase.h"
+#include "Sound/SoundWave.h"
+#include "UnrealClient.h"
+#include "VCHabillage.h"
+#include "VCMenuSousSysteme.h"
+#include "VCMeteo.h"
+#include "Widgets/SLeafWidget.h"
+
+IMPLEMENT_MODULE(FDefaultModuleImpl, VCMontagne)
+DEFINE_LOG_CATEGORY_STATIC(LogVCMontagne, Log, All);
+
+static TAutoConsoleVariable<float> CVarExpo(TEXT("vc.montagne.expo"), 0.f, TEXT("Montagne : décalage d'exposition (IL)."));
+static FAutoConsoleCommandWithWorldAndArgs CmdHeure(TEXT("vc.montagne.heure"), TEXT("Montagne : règle l'heure (0 à 24)."), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
+{
+	if (UVCMontagneSousSysteme* S = W ? W->GetSubsystem<UVCMontagneSousSysteme>() : nullptr; S && A.Num()) S->ReglerHeure(FCString::Atof(*A[0]));
+}));
+
+namespace
+{
+	float Courbe(std::initializer_list<FVector2f> K, float H)
+	{
+		const FVector2f* A = K.end() - 1; float HA = A->X - 24.f;
+		for (const FVector2f& B : K)
+		{
+			if (H <= B.X) return FMath::Lerp(A->Y, B.Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, B.X - HA)));
+			A = &B; HA = B.X;
+		}
+		return FMath::Lerp(A->Y, K.begin()->Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, K.begin()->X + 24.f - HA)));
+	}
+	TSharedPtr<FJsonObject> Json(const FString& F)
+	{
+		FString S; TSharedPtr<FJsonObject> O;
+		if (FFileHelper::LoadFileToString(S, *F)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), O);
+		return O;
+	}
+	using FVals = TArray<TSharedPtr<FJsonValue>>;
+	TArray<double> Nombres(const TSharedPtr<FJsonValue>& V) { TArray<double> R; for (const auto& Q : V->AsArray()) R.Add(Q->AsNumber()); return R; }
+	FVector V3(const FVals& A) { return FVector(A[0]->AsNumber(), A[1]->AsNumber(), A.Num() > 2 ? A[2]->AsNumber() : 0.0); }
+	const FVals& Liste(const FJsonObject& O, const TCHAR* N)
+	{
+		static const FVals Vide;
+		const FVals* A;
+		return O.TryGetArrayField(N, A) ? *A : Vide;
+	}
+	FString Texte(const FJsonObject& O, const TCHAR* N) { FString S; O.TryGetStringField(N, S); return S; }
+	double Nombre(const FJsonObject& O, const TCHAR* N, double D = 0.0) { O.TryGetNumberField(N, D); return D; }
+	template <class T> T* Actif(const FString& Chemin) { return LoadObject<T>(nullptr, *Chemin, nullptr, LOAD_NoWarn | LOAD_Quiet); }
+	/** « mt_xxx » (la montagne), « xxx » (le bayou) ou chemin complet /Game/... */
+	FString Ressource(const FString& Nom)
+	{
+		if (Nom.StartsWith(TEXT("/Game/"))) return Nom + TEXT(".") + FPaths::GetBaseFilename(Nom);
+		return FString::Printf(TEXT("/Game/%s/Maillages/SM_%s.SM_%s"), Nom.StartsWith(TEXT("mt_")) ? TEXT("Montagne") : TEXT("Bayou"), *Nom, *Nom);
+	}
+	float Regarde(double CapPlan) { return float(-FMath::RadiansToDegrees(CapPlan) - 90.0); }          // un personnage regarde +Y
+	float Deg(double CapPlan) { return float(-FMath::RadiansToDegrees(CapPlan)); }
+	bool Commence(const FString& N, std::initializer_list<const TCHAR*> P) { for (const TCHAR* Q : P) if (N.StartsWith(Q)) return true; return false; }
+	/** Le lac aux Corbeaux (tools/montagne_plan.py, LAC), un peu élargi. */
+	bool DansLeLac(const FVector& P)
+	{
+		const double C = FMath::Cos(FMath::DegreesToRadians(12.0)), S = FMath::Sin(FMath::DegreesToRadians(12.0));
+		const double X = P.X - 170.0, Y = P.Y + 20.0, U = X * C + Y * S, V = -X * S + Y * C;
+		return FMath::Square(U / 300.0) + FMath::Square(V / 180.0) < 1.0;
+	}
+
+	class SVCMontEcran : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SVCMontEcran) {}
+		SLATE_END_ARGS()
+		void Construct(const FArguments&, UVCMontagneSousSysteme* S) { Moi = S; SetVisibility(EVisibility::HitTestInvisible); FVCHabillage::Obtenir().Charger(); }
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
+		virtual bool ComputeVolatility() const override { return true; }
+		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& L, int32 C, const FWidgetStyle&, bool) const override
+		{
+			const UVCMontagneSousSysteme* S = Moi.Get();
+			if (!S) return C;
+			if (const float A = S->TitreAlpha(); A > 0.01f)
+			{
+				FVCToile T(G, L, C, A);
+				const float X = T.Largeur() * 0.5f;
+				T.Texte(S->Titre, X + 2, 212, 52, FLinearColor(0, 0, 0, 0.75f), 0.5f); T.Suivante();
+				T.Texte(S->Titre, X, 210, 52, VCCouleur::Creme, 0.5f);
+				T.Texte(S->SousTitre, X + 1.5f, 285.5f, 24, FLinearColor(0, 0, 0, 0.8f), 0.5f, true); T.Suivante();
+				T.Texte(S->SousTitre, X, 284, 24, VCCouleur::Creme, 0.5f, true);
+			}
+			if (const FString& I = S->Invite(); !I.IsEmpty())
+			{
+				FVCToile T(G, L, C, 1.f);
+				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 931.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
+				T.Texte(I, T.Largeur() * 0.5f, 930, 25, VCCouleur::Creme, 0.5f);
+			}
+			return C + 4;
+		}
+		TWeakObjectPtr<UVCMontagneSousSysteme> Moi;
+	};
+}
+
+AVCMontagnePorteur::AVCMontagnePorteur()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
+	RootComponent->SetMobility(EComponentMobility::Movable);
+}
+
+bool UVCMontagneSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
+{
+	const UWorld* W = Cast<UWorld>(Outer);
+	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Montagne"));
+}
+
+TStatId UVCMontagneSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCMontagneSousSysteme, STATGROUP_Tickables); }
+
+// ------------------------------------------------------------------ briques
+UStaticMeshComponent* UVCMontagneSousSysteme::Piece(const FString& Nom, USceneComponent* Parent, const FTransform& T)
+{
+	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
+	if (!M) { UE_LOG(LogVCMontagne, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
+	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->SetGenerateOverlapEvents(false);
+	C->SetCanEverAffectNavigation(false);
+	C->SetupAttachment(Parent);
+	C->SetRelativeTransform(T);
+	C->RegisterComponent();
+	return C;
+}
+
+/** Un lot de copies d'un maillage, réglé d'après la famille de son nom. */
+UInstancedStaticMeshComponent* UVCMontagneSousSysteme::Copies(const FString& Nom, const TArray<FTransform>& T, const TArray<float>* Teintes)
+{
+	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
+	if (!M) { UE_LOG(LogVCMontagne, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
+	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetStaticMesh(M);
+	C->SetGenerateOverlapEvents(false);
+	C->SetCanEverAffectNavigation(false);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	const bool bArbre = Commence(Nom, { TEXT("mt_sapin"), TEXT("mt_pin"), TEXT("mt_feuillu"), TEXT("mt_jeune"), TEXT("mt_chandelle") });
+	const bool bLoin = Commence(Nom, { TEXT("mt_loin"), TEXT("mt_paroi_loin") });
+	const bool bHerbe = Commence(Nom, { TEXT("mt_touffe"), TEXT("mt_herbe"), TEXT("mt_fleurs"), TEXT("mt_jonc"), TEXT("mt_feuilles"), TEXT("mt_litiere") });
+	const bool bPlante = Commence(Nom, { TEXT("mt_fougere"), TEXT("mt_arbuste") });
+	const bool bCail = Commence(Nom, { TEXT("mt_caillou"), TEXT("mt_galet"), TEXT("mt_branches") });
+	const bool bDur = !bArbre && !bLoin && !bHerbe && !bPlante && !bCail;          // rochers, troncs, bâtiments
+	if (bHerbe || bCail || bPlante) C->bVisibleInRayTracing = false;
+	if (bHerbe || bLoin) { C->bAffectDistanceFieldLighting = false; C->bAffectDynamicIndirectLighting = false; }
+	if (bLoin) { C->bVisibleInRayTracing = false; C->SetCastShadow(false); }
+	if (bHerbe) { C->SetCastShadow(Nom.StartsWith(TEXT("mt_jonc"))); C->SetCullDistances(9000, 11000); }
+	if (bPlante) C->SetCullDistances(20000, 24000);
+	if (bCail) C->SetCullDistances(25000, 30000);
+	if (bArbre || bPlante) { C->WorldPositionOffsetDisableDistance = bArbre ? 9000 : 4000; C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Rigid; }
+	if (bHerbe) C->WorldPositionOffsetDisableDistance = 3500;
+	if (bDur && !Nom.StartsWith(TEXT("mt_panneau")))
+	{
+		C->SetCollisionProfileName(TEXT("BlockAll"));
+		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	}
+	C->SetupAttachment(Porteur->GetRootComponent());
+	C->NumCustomDataFloats = Teintes ? 1 : 0;
+	C->AddInstances(T, false, false);
+	if (Teintes && Teintes->Num() == T.Num()) C->PerInstanceSMCustomData = *Teintes;
+	C->RegisterComponent();
+	NbCopies += T.Num();
+	return C;
+}
+
+UBoxComponent* UVCMontagneSousSysteme::Boite(const FVector& Centre, const FVector& Demi, const FRotator& R)
+{
+	UBoxComponent* B = NewObject<UBoxComponent>(Porteur, NAME_None, RF_Transient);
+	B->SetMobility(EComponentMobility::Movable);
+	B->InitBoxExtent(Demi);
+	B->SetCollisionProfileName(TEXT("BlockAll"));
+	B->SetGenerateOverlapEvents(false);
+	B->SetCanEverAffectNavigation(false);
+	B->SetupAttachment(Porteur->GetRootComponent());
+	B->SetRelativeLocationAndRotation(Centre, R);
+	B->RegisterComponent();
+	return B;
+}
+
+USkeletalMeshComponent* UVCMontagneSousSysteme::Gens(const FString& Nom, const FVector& P, float Lacet)
+{
+	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Passants/Personnages/%s/SKM_%s_v0.SKM_%s_v0"), *Nom, *Nom, *Nom));
+	if (!M) { UE_LOG(LogVCMontagne, Warning, TEXT("personnage absent : %s"), *Nom); return nullptr; }
+	USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(Porteur, NAME_None, RF_Transient);
+	C->SetMobility(EComponentMobility::Movable);
+	C->SetSkeletalMeshAsset(M);
+	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	C->SetGenerateOverlapEvents(false);
+	C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+	C->bEnableUpdateRateOptimizations = true;
+	C->LDMaxDrawDistance = 20000.f;
+	C->SetupAttachment(Porteur->GetRootComponent());
+	C->SetRelativeLocationAndRotation(P, FRotator(0, Lacet, 0));
+	C->RegisterComponent();
+	for (int32 i = 0; i < 9; ++i) C->SetCustomPrimitiveDataFloat(i, 1.f);          // teintes d'origine
+	return C;
+}
+
+UAudioComponent* UVCMontagneSousSysteme::Son(const FString& Nom, const FVector& P, float Volume, float Rayon, float Portee)
+{
+	const TCHAR* D = Nom.StartsWith(TEXT("mt_")) ? TEXT("/Game/Montagne/Sons") : TEXT("/Game/Sons");
+	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("%s/%s.%s"), D, *Nom, *Nom));
+	if (!S) { UE_LOG(LogVCMontagne, Warning, TEXT("son absent : %s"), *Nom); return nullptr; }
+	if (USoundWave* W = Cast<USoundWave>(S)) W->bLooping = true;          // en mémoire seulement
+	UAudioComponent* C = NewObject<UAudioComponent>(Porteur, NAME_None, RF_Transient);
+	C->SetSound(S);
+	C->SetupAttachment(Porteur->GetRootComponent());
+	C->SetRelativeLocation(P);
+	C->SetVolumeMultiplier(Volume);
+	C->bAllowSpatialization = Portee > 0.f;
+	if (Portee > 0.f)
+	{
+		C->bOverrideAttenuation = true;
+		FSoundAttenuationSettings& A = C->AttenuationOverrides;
+		A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(Rayon * 100.f, 0, 0); A.FalloffDistance = Portee * 100.f;
+	}
+	C->bAutoActivate = false;
+	C->RegisterComponent();
+	C->Play(FMath::FRand() * 2.f);
+	return C;
+}
+
+void UVCMontagneSousSysteme::Sonner(const FString& Nom, const FVector& P, float Volume, float Portee)
+{
+	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("/Game/Sons/%s.%s"), *Nom, *Nom));
+	if (!S) return;
+	USoundAttenuation* At = NewObject<USoundAttenuation>(Porteur);
+	FSoundAttenuationSettings& R = At->Attenuation;
+	R.bAttenuate = R.bSpatialize = true; R.AttenuationShapeExtents = FVector(800.f, 0, 0); R.FalloffDistance = Portee * 100.f;
+	UGameplayStatics::PlaySoundAtLocation(this, S, P, Volume, FMath::FRandRange(0.95f, 1.05f), 0.f, At);
+}
+
+/** Dessus du sol (ou d'un plancher) sous le point du plan, cherché depuis Haut (m) sur 12 m. */
+float UVCMontagneSousSysteme::Sol(double X, double Y, double Haut) const
+{
+	FHitResult H;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCMontSol), true);
+	if (Perso.IsValid()) Q.AddIgnoredActor(Perso.Get());
+	return GetWorld()->LineTraceSingleByObjectType(H, Ue(X, Y, Haut), Ue(X, Y, Haut - 12.0), FCollisionObjectQueryParams(ECC_WorldStatic), Q) ? float(H.ImpactPoint.Z / 100.0) : float(Haut - 1.0);
+}
+
+// ------------------------------------------------------------------ la forêt, le couvert, les rochers (Data/montagne/inst/<maillage>.bin)
+void UVCMontagneSousSysteme::PoserForet()
+{
+	const FString D = FPaths::ProjectDir() / TEXT("Data/montagne/inst/");
+	TArray<FString> Fs;
+	IFileManager::Get().FindFiles(Fs, *(D + TEXT("*.bin")), true, false);
+	Fs.Sort();
+	for (const FString& F : Fs)
+	{
+		TArray<uint8> Octets;
+		if (!FFileHelper::LoadFileToArray(Octets, *(D + F))) continue;
+		const float* V = reinterpret_cast<const float*>(Octets.GetData());          // x, y, z, lacet (degrés), échelle, teinte, inclinaison
+		const int32 N = Octets.Num() / (7 * sizeof(float));
+		const FString Nom = FPaths::GetBaseFilename(F);
+		TArray<FTransform> T; T.Reserve(N);
+		TArray<float> Teintes; Teintes.Reserve(N);
+		const float Tronc = Commence(Nom, { TEXT("mt_sapin"), TEXT("mt_pin") }) ? 0.28f : Commence(Nom, { TEXT("mt_feuillu") }) ? 0.32f : Commence(Nom, { TEXT("mt_chandelle") }) ? 0.24f : 0.f;
+		for (int32 i = 0; i < N; ++i, V += 7)
+		{
+			const FVector P = Ue(V[0], V[1], V[2]);
+			T.Add(FTransform(FRotator(V[6], -V[3], 0), P, FVector(V[4])));
+			Teintes.Add(V[5]);
+			if (Tronc > 0.f) Grille.FindOrAdd(FIntPoint(FMath::FloorToInt(P.X / 800.0), FMath::FloorToInt(P.Y / 800.0))).Add({ P, Tronc * V[4] });
+		}
+		if (N) Copies(Nom, T, &Teintes);
+	}
+}
+
+// ------------------------------------------------------------------ bâtiments, ouvrages, lumières, brumes, sons
+void UVCMontagneSousSysteme::PoserDecor(const FJsonObject& O)
+{
+	const TSharedPtr<FJsonObject>* C;
+	if (O.TryGetObjectField(TEXT("copies"), C))
+		for (const auto& E : (*C)->Values)
+		{
+			TArray<FTransform> T;
+			for (const auto& V : E.Value->AsArray())
+			{
+				const TArray<double> Q = Nombres(V);          // x, y, z, cap, échelle, allongement
+				T.Add(FTransform(FRotator(0, Deg(Q[3]), 0), Ue(Q[0], Q[1], Q[2]), FVector(Q[4] * (Q.Num() > 5 ? Q[5] : 1.0), Q[4], Q[4])));
+			}
+			const FString Nom(*E.Key);
+			UInstancedStaticMeshComponent* M = Copies(Nom, T, nullptr);
+			if (M && Nom.Contains(TEXT("barque"))) M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		}
+	for (const auto& V : Liste(O, TEXT("boites")))
+	{
+		const TArray<double> Q = Nombres(V);
+		Boite(Ue(Q[0], Q[1], Q[2]), FVector(Q[3], Q[4], Q[5]) * 100.0, FRotator(Q.Num() > 7 ? FMath::RadiansToDegrees(Q[7]) : 0.0, Deg(Q.Num() > 6 ? Q[6] : 0.0), 0));
+	}
+	const TArray<TSharedPtr<FJsonValue>>& Feu = Liste(O, TEXT("feu"));
+	const FVector PF = Feu.Num() == 3 ? V3(Feu) : FVector(1e9);
+	for (const auto& V : Liste(O, TEXT("lampes")))
+	{
+		const auto Q = V->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		UPointLightComponent* L = NewObject<UPointLightComponent>(Porteur, NAME_None, RF_Transient);
+		L->SetMobility(EComponentMobility::Movable);
+		L->SetupAttachment(Porteur->GetRootComponent());
+		L->SetRelativeLocation(Ue(P.X, P.Y, P.Z));
+		L->IntensityUnits = ELightUnits::Candelas; L->Intensity = 0.f; L->bUseTemperature = true;
+		L->Temperature = float(Nombre(*Q, TEXT("t"), 2200));
+		L->AttenuationRadius = float(Nombre(*Q, TEXT("r"), 10.0)) * 100.f;
+		L->SourceRadius = 7.f;
+		L->MaxDrawDistance = 30000.f; L->MaxDistanceFadeRange = 2000.f;
+		L->bAllowMegaLights = true;
+		L->VolumetricScatteringIntensity = 0.f;          // pas de halo orange dans les pièces
+		L->RegisterComponent();
+		FVCMontLampe M; M.L = L; M.W = float(Nombre(*Q, TEXT("w"), 5)); M.Phase = Lampes.Num() * 3.7f;
+		const FString G = Texte(*Q, TEXT("g"));
+		M.bToujours = G == TEXT("toujours"); M.bJour = G == TEXT("jour"); M.bFeu = FVector::Dist(P, PF) < 1.5;
+		Lampes.Add(M);
+	}
+	for (const auto& V : Liste(O, TEXT("maisons"))) Maisons.Add(V->AsObject());
+	for (const auto& E : Liste(O, TEXT("sons")))
+	{
+		const auto Q = E->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		if (UAudioComponent* A = Son(Texte(*Q, TEXT("nom")), Ue(P.X, P.Y, P.Z), float(Nombre(*Q, TEXT("vol"), 1)), float(Nombre(*Q, TEXT("rayon"), 2)), float(Nombre(*Q, TEXT("portee"), 40))))
+			Sons.Add({ A, float(Nombre(*Q, TEXT("vol"), 1)), Texte(*Q, TEXT("quand")) });
+	}
+	for (const auto& V : Liste(O, TEXT("brumes")))
+	{
+		const TArray<double> Q = Nombres(V);
+		ULocalFogVolumeComponent* F = NewObject<ULocalFogVolumeComponent>(Porteur, NAME_None, RF_Transient);
+		F->SetupAttachment(Porteur->GetRootComponent());
+		F->RegisterComponent();
+		F->SetWorldLocation(Ue(Q[0], Q[1], Q[2]));
+		F->SetWorldScale3D(FVector(Q[3] * 100.0 / ULocalFogVolumeComponent::GetBaseVolumeSize()));
+		F->SetHeightFogFalloff(2200.f);
+		F->SetFogPhaseG(0.3f);
+		F->SetRadialFogExtinction(0.f);
+		F->SetHeightFogExtinction(0.f);
+		F->SetVisibility(false);
+		Brumes.Add(F); BrumesK.Add(float(Q.Num() > 4 ? Q[4] : 1.0));
+	}
+	for (const auto& V : Liste(O, TEXT("voitures")))
+	{
+		const auto Q = V->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		Q->SetBoolField(TEXT("phares"), false);
+		TSharedPtr<FVCVehicule> A = MakeShared<FVCVehicule>();
+		const float Z = Sol(P.X, P.Y, 66.0);
+		if (A->Creer(GetWorld(), Q, Texte(*Q, TEXT("mesh")), Ue(P.X, P.Y, Z), Deg(Nombre(*Q, TEXT("cap"))), false))
+		{
+			Auto = A;
+			Boite(A->Position() + FVector(0, 0, 100), FVector(A->DemiLongueur(), A->DemiLargeur(), 90), FRotator(0, Deg(Nombre(*Q, TEXT("cap"))), 0));
+		}
+	}
+	const TSharedPtr<FJsonObject>* R;
+	if (O.TryGetObjectField(TEXT("roue"), R))
+	{
+		const FVector P = V3((*R)->GetArrayField(TEXT("p")));
+		RoueQ = FRotator(0, Deg(Nombre(**R, TEXT("cap"))), 0).Quaternion();
+		Roue = Piece(TEXT("mt_moulin_roue"), Porteur->GetRootComponent(), FTransform(RoueQ, Ue(P.X, P.Y, P.Z)));
+	}
+	// les embruns au pied de la chute : des disques doux qui montent et retombent (matériau MI_mt_embrun)
+	UStaticMesh* Plan_ = Actif<UStaticMesh>(TEXT("/Engine/BasicShapes/Plane.Plane"));
+	UMaterialInterface* Mi = Actif<UMaterialInterface>(TEXT("/Game/Montagne/Materiaux/MI_mt_embrun.MI_mt_embrun"));
+	if (Plan_ && Mi)
+	{
+		FRandomStream Hasard(5);
+		for (const auto& E : Liste(O, TEXT("embruns")))
+		{
+			const auto Q = E->AsObject();
+			const FVector C_ = V3(Q->GetArrayField(TEXT("p")));
+			for (int32 i = 0; i < int32(Nombre(*Q, TEXT("n"), 20)); ++i)
+			{
+				const float A = Hasard.FRandRange(0.f, 6.283f), D = FMath::Sqrt(Hasard.FRand()) * float(Nombre(*Q, TEXT("r"), 4));
+				Embruns.Add({ C_ + FVector(D * FMath::Cos(A), D * FMath::Sin(A), 0), float(D + 1.f), float(Nombre(*Q, TEXT("h"), 5) * Hasard.FRandRange(0.4f, 1.f)), float(Hasard.FRand()) });
+			}
+		}
+		Embrun = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+		Embrun->SetMobility(EComponentMobility::Movable);
+		Embrun->SetStaticMesh(Plan_);
+		Embrun->SetMaterial(0, Mi);
+		Embrun->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Embrun->SetCastShadow(false);
+		Embrun->bVisibleInRayTracing = false;
+		Embrun->SetupAttachment(Porteur->GetRootComponent());
+		Embrun->RegisterComponent();
+		for (const FVCMontEmbrun& E : Embruns) Embrun->AddInstance(FTransform(Ue(E.C.X, E.C.Y, E.C.Z)), true);
+	}
+	for (const auto& E : Liste(O, TEXT("lieux")))
+	{
+		const auto Q = E->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		Lieux.Add({ Texte(*Q, TEXT("nom")), Texte(*Q, TEXT("texte")), FVector2D(P.X, P.Y) });
+	}
+	for (const auto& E : Liste(O, TEXT("passages")))
+	{
+		const auto Q = E->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		Passages.Add({ FVector2D(P.X, P.Y), float(Nombre(*Q, TEXT("rayon"), 6)), Texte(*Q, TEXT("nom")), Texte(*Q, TEXT("carte")) });
+	}
+}
+
+// ------------------------------------------------------------------ gens et bêtes
+void UVCMontagneSousSysteme::PoserVie(const FJsonObject& O)
+{
+	for (const auto& E : Liste(O, TEXT("gens")))
+	{
+		const auto Q = E->AsObject();
+		const FVector P = V3(Q->GetArrayField(TEXT("p")));
+		if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("perso")), Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap")))))
+		{
+			const FString Nom = FString::Printf(TEXT("A_%s_%s"), *Texte(*Q, TEXT("sexe")), *Texte(*Q, TEXT("clip")));
+			if (UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Passants/Animations/%s/%s.%s"), *Texte(*Q, TEXT("sexe")), *Nom, *Nom))) { G->PlayAnimation(A, true); G->SetPosition(FMath::FRand() * A->GetPlayLength(), false); }
+			Fixes.Add({ G, Texte(*Q, TEXT("quand")) });
+		}
+	}
+	for (const auto& E : Liste(O, TEXT("marcheurs")))
+	{
+		const auto Q = E->AsObject();
+		FVCMontMarcheur M;
+		for (const auto& V : Q->GetArrayField(TEXT("pts"))) { const TArray<double> P = Nombres(V); M.Pts.Add(FVector2D(P[0], P[1])); }
+		if (M.Pts.Num() < 2) continue;
+		M.P = M.Pts[0]; M.V = float(Nombre(*Q, TEXT("v"), 1.2)); M.Quand = Texte(*Q, TEXT("quand"));
+		M.Z = Sol(M.P.X, M.P.Y, 130.0);
+		for (float H = 130.f; M.Z >= H - 1.01f && H > -20.f; ) { H -= 10.f; M.Z = Sol(M.P.X, M.P.Y, H); }          // le terrain monte et descend beaucoup
+		M.Corps = Gens(Texte(*Q, TEXT("perso")), Ue(M.P.X, M.P.Y, M.Z), 0.f);
+		const FString Sexe = Texte(*Q, TEXT("sexe")), Nom = FString::Printf(TEXT("A_%s_marche"), *Sexe);
+		UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Passants/Animations/%s/%s.%s"), *Sexe, *Nom, *Nom));
+		if (M.Corps.IsValid() && A) M.Corps->PlayAnimation(A, true);
+		Marcheurs.Add(M);
+	}
+	for (const auto& E : Liste(O, TEXT("vautours")))
+	{
+		const auto Q = E->AsObject();
+		const FVector C = V3(Q->GetArrayField(TEXT("c")));
+		for (int32 i = 0; i < int32(Nombre(*Q, TEXT("n"), 2)); ++i)
+		{
+			FVCMontVol V; V.C = C + FVector(0, 0, i * 7.0); V.R = float(Nombre(*Q, TEXT("r"), 60)) * (1.f + 0.2f * i); V.V = float(Nombre(*Q, TEXT("v"), 0.1)); V.Phase = i * 2.1f;
+			if (UStaticMeshComponent* M = Piece(TEXT("vautour"), Porteur->GetRootComponent(), FTransform(Ue(C.X, C.Y, C.Z)))) { M->SetCastShadow(false); V.Q = M; Vautours.Add(V); }
+		}
+	}
+	for (const auto& E : Liste(O, TEXT("betes")))
+	{
+		const auto Q = E->AsObject();
+		FVCMontBete B;
+		B.M = Texte(*Q, TEXT("m")); B.Quand = Texte(*Q, TEXT("quand"));
+		B.P = B.P0 = V3(Q->GetArrayField(TEXT("p")));
+		B.Cap = B.Cap0 = float(Nombre(*Q, TEXT("cap"))); B.Fuit = float(Nombre(*Q, TEXT("fuit"), 9)); B.Phase = Betes.Num() * 1.7f;
+		bool bEnvol = false; Q->TryGetBoolField(TEXT("envol"), bEnvol); B.bEnvol = bEnvol;
+		B.Corps = Piece(B.M, Porteur->GetRootComponent(), FTransform(FRotator(0, Deg(B.Cap), 0), Ue(B.P.X, B.P.Y, B.P.Z)));
+		if (B.bEnvol) { B.Vol = Piece(TEXT("aigrette_vol"), Porteur->GetRootComponent(), FTransform(Ue(B.P.X, B.P.Y, B.P.Z))); if (B.Vol.IsValid()) B.Vol->SetVisibility(false); }
+		Betes.Add(B);
+	}
+}
+
+// ------------------------------------------------------------------ actions
+void UVCMontagneSousSysteme::Actionner()
+{
+	InviteF.Reset();
+	if (!Perso.IsValid() || !PC.IsValid()) return;
+	if (UGameInstance* G = GetWorld()->GetGameInstance())
+		if (const UVCMenuSousSysteme* M = G->GetSubsystem<UVCMenuSousSysteme>(); M && M->AuMenu()) return;
+	const bool bE = PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right);
+	const FVector J = Plan(Perso->GetActorLocation());
+	for (const FVCMontPassage& P : Passages)
+		if (FVector2D::Distance(FVector2D(J), P.P) < P.R)
+		{
+			InviteF = FString::Printf(TEXT("E  %s"), *P.Nom);
+			if (bE || VCMontagneAller::Etape == 3)
+			{
+				if (UGameInstance* G = GetWorld()->GetGameInstance())
+					if (UVCMenuSousSysteme* M = G->GetSubsystem<UVCMenuSousSysteme>())
+						if (M->VoyagerVers(TEXT("Le Vieux Carré"), 0, VCMontagneVille::Trottoir, VCMontagneVille::Regard)) { VCMontagneAller::Etape = VCMontagneAller::Etape ? 4 : 0; return; }
+				UGameplayStatics::OpenLevel(GetWorld(), *P.Carte);
+			}
+			return;
+		}
+}
+
+// ------------------------------------------------------------------ ce qui bouge
+void UVCMontagneSousSysteme::TickBetes(float Dt, const FVector& J)
+{
+	const bool bNuit = NuitEcrite > 0.5f;
+	const bool bCrepuscule = Heure < 8.5f || Heure > 16.5f;
+	for (FVCMontBete& B : Betes)
+	{
+		if (!B.Corps.IsValid()) continue;
+		const bool bHeure = B.Quand.IsEmpty() || (B.Quand == TEXT("jour") && !bNuit) || (B.Quand == TEXT("nuit") && bNuit) || (B.Quand == TEXT("crepuscule") && bCrepuscule);
+		const double DJ = FVector::Dist2D(B.P, J);
+		if (!bHeure) { B.Corps->SetVisibility(false); if (B.Vol.IsValid()) B.Vol->SetVisibility(false); continue; }
+		if (DJ > 180.0 && B.Etat == 0) { B.Corps->SetVisibility(true); continue; }
+		B.T += Dt;
+		const FVector Loin = (B.P - J).GetSafeNormal2D();
+		const bool bGrand = B.M == TEXT("biche") || B.M == TEXT("cerf");
+		float Z = float(B.P.Z), Tangage = 0.f;
+		if (B.Etat == 0)
+		{
+			B.Cap = B.Cap0 + 0.9f * FMath::Sin(FMath::FloorToFloat((Horloge + B.Phase) / 9.f) * 2.4f);
+			if (B.Fuit > 0.f && DJ < B.Fuit) { B.Etat = 1; B.T = 0.f; B.Cap = FMath::Atan2(Loin.Y, Loin.X); if (B.bEnvol) Sonner(TEXT("bayou_envol_0"), Ue(B.P.X, B.P.Y, B.P.Z), 0.8f, 45.f); }
+		}
+		else if (B.Etat == 1)
+		{
+			if (B.bEnvol && B.Vol.IsValid())
+			{
+				const FVector V(FMath::Cos(B.Cap) * 7.0, FMath::Sin(B.Cap) * 7.0, FMath::Max(0.6, 3.2 - B.T * 0.5));
+				B.P += V * Dt;
+				B.Vol->SetRelativeLocationAndRotation(Ue(B.P.X, B.P.Y, B.P.Z + 0.6), FRotator(12, Deg(B.Cap), 0));
+				if (B.T > 14.f) { B.Etat = 2; B.T = 0.f; }
+			}
+			else
+			{
+				const float V = bGrand ? 7.5f : 3.0f, F = bGrand ? 1.7f : 3.4f, Hs = bGrand ? 0.5f : 0.09f;
+				B.P += FVector(FMath::Cos(B.Cap), FMath::Sin(B.Cap), 0) * (V * Dt);
+				const float A = FMath::Frac(B.T * F);
+				B.P.Z = Sol(B.P.X, B.P.Y, B.P.Z + 3.0);
+				Z = float(B.P.Z) + 4.f * Hs * A * (1.f - A); Tangage = (bGrand ? 12.f : 5.f) * (1.f - 2.f * A);
+				if (B.T > 5.f) { B.Etat = 2; B.T = 0.f; }
+			}
+		}
+		else if (B.T > 60.f && FVector::Dist2D(B.P0, J) > B.Fuit + 40.0) { B.Etat = 0; B.T = 0.f; B.P = B.P0; Z = float(B.P0.Z); }
+		B.Corps->SetVisibility(B.Etat == 0 || (B.Etat == 1 && !B.bEnvol));
+		if (B.Vol.IsValid()) B.Vol->SetVisibility(B.bEnvol && B.Etat == 1);
+		if (B.Etat == 0 || (B.Etat == 1 && !B.bEnvol)) B.Corps->SetRelativeLocationAndRotation(Ue(B.P.X, B.P.Y, Z), FRotator(Tangage, Deg(B.Cap), 0));
+	}
+}
+
+void UVCMontagneSousSysteme::TickVie(float Dt)
+{
+	const FVector J = Perso.IsValid() ? Plan(Perso->GetActorLocation()) : FVector(1e6, 1e6, 0);
+	const FVector Oeil = PC->PlayerCameraManager->GetCameraLocation();
+	const bool bNuit = NuitEcrite > 0.5f;
+	for (FVCMontGens& G : Fixes)
+		if (G.Q.IsValid()) G.Q->SetVisibility(G.Quand.IsEmpty() || (G.Quand == TEXT("jour")) != bNuit);
+	for (FVCMontMarcheur& M : Marcheurs)
+	{
+		if (!M.Corps.IsValid()) continue;
+		M.Corps->SetVisibility(M.Quand != TEXT("jour") || !bNuit);
+		const FVector2D D = M.Pts[M.Vers] - M.P;
+		const double L = D.Size(), Pas = M.V * Dt;
+		const FVector2D Dir = L > 1e-3 ? D / L : FVector2D(1, 0);
+		if (L <= Pas) { if (M.Vers + M.Sens < 0 || M.Vers + M.Sens >= M.Pts.Num()) M.Sens = -M.Sens; M.Vers += M.Sens; }
+		else M.P += Dir * Pas;
+		M.Cap = float(FMath::FixedTurn(M.Cap, Regarde(FMath::Atan2(Dir.Y, Dir.X)), 200.f * Dt));
+		M.Z = FMath::FInterpTo(M.Z, Sol(M.P.X, M.P.Y, M.Z + 1.6), Dt, 10.f);
+		M.Corps->SetRelativeLocationAndRotation(Ue(M.P.X, M.P.Y, M.Z), FRotator(0, M.Cap, 0));
+	}
+	for (FVCMontVol& V : Vautours)
+	{
+		if (!V.Q.IsValid()) continue;
+		V.Q->SetVisibility(!bNuit);
+		const float A = Horloge * V.V + V.Phase;
+		const FVector P = V.C + FVector(V.R * FMath::Cos(A), V.R * FMath::Sin(A), 4.0 * FMath::Sin(A * 0.7f));
+		V.Q->SetRelativeLocationAndRotation(Ue(P.X, P.Y, P.Z), FRotator(0, Deg(A + HALF_PI), 14.f));
+	}
+	TickBetes(Dt, J);
+	if (Roue.IsValid())
+	{
+		RoueA = FMath::Fmod(RoueA + 0.7f * Dt, TWO_PI);
+		Roue->SetRelativeRotation(RoueQ * FQuat(FVector(1, 0, 0), RoueA));
+	}
+	if (Embrun && Embruns.Num() && FVector::DistSquared(Oeil, Ue(Embruns[0].C.X, Embruns[0].C.Y, Embruns[0].C.Z)) < FMath::Square(60000.0))
+	{
+		TArray<FTransform> T; T.Reserve(Embruns.Num());
+		for (const FVCMontEmbrun& E : Embruns)
+		{
+			const float U = FMath::Frac(Horloge * 0.22f + E.Phase * 7.f);
+			const FVector P = E.C + FVector(E.R * 0.5f * U * FMath::Cos(E.Phase * 40.f), E.R * 0.5f * U * FMath::Sin(E.Phase * 40.f), E.H * FMath::Sin(U * PI * 0.8f));
+			const FVector PU = Ue(P.X, P.Y, P.Z);
+			const float S = (1.2f + 3.2f * U) * FMath::Max(0.02f, FMath::Sin(U * PI));
+			T.Add(FTransform(FRotationMatrix::MakeFromZ(Oeil - PU).Rotator(), PU, FVector(S)));
+		}
+		Embrun->BatchUpdateInstancesTransforms(0, T, true, true, false);
+	}
+}
+
+/** Les troncs ne portent pas de collision (des dizaines de milliers d'arbres) : quelques boîtes suivent le joueur sur les plus proches. */
+void UVCMontagneSousSysteme::TickProche(float Dt)
+{
+	if (!Perso.IsValid()) return;
+	const FVector J = Perso->GetActorLocation();
+	// personne ne marche au fond du lac
+	const FVector P = Plan(J);
+	const double Pieds = P.Z - Perso->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() / 100.0;
+	if (IVue < 0 && DansLeLac(P) && Pieds < -1.1 && !Sur.IsZero()) Perso->TeleportTo(Sur, Perso->GetActorRotation(), false, true);
+	else if (Pieds > -0.4 && Perso->GetCharacterMovement()->IsMovingOnGround()) Sur = J;
+	if ((TTronc -= Dt) > 0.f) return;
+	TTronc = 0.2f;
+	int32 N = 0;
+	const FIntPoint C(FMath::FloorToInt(J.X / 800.0), FMath::FloorToInt(J.Y / 800.0));
+	for (int32 dx = -1; dx <= 1; ++dx)
+		for (int32 dy = -1; dy <= 1; ++dy)
+			if (const TArray<FVCMontTronc>* L = Grille.Find(C + FIntPoint(dx, dy)))
+				for (const FVCMontTronc& T : *L)
+				{
+					if (N >= Troncs.Num() || FVector::Dist2D(T.P, J) > 800.0) continue;
+					Troncs[N]->SetBoxExtent(FVector(T.R * 100.f, T.R * 100.f, 200.f), false);
+					Troncs[N]->SetWorldLocation(T.P + FVector(0, 0, 170));
+					++N;
+				}
+	for (; N < Troncs.Num(); ++N) Troncs[N]->SetWorldLocation(FVector(0, 0, -200000));
+}
+
+// ------------------------------------------------------------------ titres, sons
+float UVCMontagneSousSysteme::TitreAlpha() const { return FMath::SmoothStep(0.f, 1.f, TTitre) * (1.f - FMath::SmoothStep(5.f, 6.5f, TTitre)); }
+
+void UVCMontagneSousSysteme::TickLieux(float Dt)
+{
+	TTitre += Dt;
+	if (!Perso.IsValid() || IVue >= 0 || Horloge < 3.f) return;
+	const FVector J = Plan(Perso->GetActorLocation());
+	for (FVCMontLieu& L : Lieux)
+		if (!L.bVu && FVector2D::Distance(FVector2D(J), L.P) < 28.f)
+		{
+			L.bVu = true; Titre = L.Nom; SousTitre = L.Texte; TTitre = 0.f;
+		}
+}
+
+void UVCMontagneSousSysteme::TickSons(float Dt)
+{
+	const bool bNuit = NuitEcrite > 0.5f;
+	for (FVCMontSon& S : Sons)
+		if (S.C.IsValid() && !S.Quand.IsEmpty()) S.C->SetVolumeMultiplier(S.Vol * FMath::Max(0.001f, (S.Quand == TEXT("nuit")) == bNuit ? 1.f : 0.f));
+	if ((ProchainCri -= Dt) > 0.f || !PC.IsValid() || !PC->PlayerCameraManager) return;
+	ProchainCri = FMath::FRandRange(2.f, 9.f);
+	static const TCHAR* JOUR[] = { TEXT("bayou_cardinal_0"), TEXT("bayou_cardinal_1"), TEXT("bayou_pic_0"), TEXT("tourterelle_1"), TEXT("moqueur_0"), TEXT("moqueur_2") };
+	static const TCHAR* NUIT[] = { TEXT("bayou_chouette_0"), TEXT("bayou_chouette_1"), TEXT("chien_lointain_0"), TEXT("bayou_plouf_0") };
+	const TCHAR* N = bNuit ? NUIT[FMath::RandRange(0, 3)] : JOUR[FMath::RandRange(0, 5)];
+	const float A = FMath::FRand() * TWO_PI, D = FMath::FRandRange(1500.f, 5000.f);
+	Sonner(N, PC->PlayerCameraManager->GetCameraLocation() + FVector(D * FMath::Cos(A), D * FMath::Sin(A), 500), 0.5f, 70.f);
+}
+
+// ------------------------------------------------------------------ heure du jour
+void UVCMontagneSousSysteme::TickHeure(float Dt)
+{
+	UWorld* W = GetWorld();
+	UMaterialParameterCollectionInstance* IV = MpcVille ? W->GetParameterCollectionInstance(MpcVille) : nullptr;
+	float Lue = 0.f;
+	if (IV) IV->GetScalarParameterValue(TEXT("Nuit"), Lue);
+	if (NuitEcrite >= 0.f && FMath::Abs(Lue - NuitEcrite) > 0.4f && IVue < 0) ReglerHeure(Lue > 0.5f ? 22.f : 9.5f);          // touche N, menu « Moment »
+	if (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))
+	{
+		const float Moments[] = { 6.6f, 9.3f, 13.f, 16.5f, 18.25f, 19.0f, 22.f };
+		float S = 6.6f;
+		for (float P : Moments) if (P > Heure + 0.2f) { S = P; break; }
+		ReglerHeure(S);
+		Titre = FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)); SousTitre = TEXT("La lumière tourne sur les crêtes."); TTitre = 0.f;
+	}
+	// le soleil se lève à l'est (+x) et passe par le sud (+y d'Unreal) : depuis le Rocher du Guetteur, les crêtes sont à contre-jour
+	const float A = (Heure - 6.25f) / 12.5f * PI;
+	const FVector DS = FVector(FMath::Cos(A), 0.70f * FMath::Sin(A), 0.66f * FMath::Sin(A)).GetSafeNormal();
+	const float Site = FMath::RadiansToDegrees(FMath::Asin(DS.Z));
+	const float HN = Heure < 12.f ? Heure + 24.f : Heure;
+	const float B = FMath::Clamp((HN - 18.2f) / 13.f, 0.04f, 0.96f) * PI;
+	const FVector DL = FVector(FMath::Cos(B), 0.6f * FMath::Sin(B), 0.62f * FMath::Sin(B) + 0.10f).GetSafeNormal();
+	const bool bLune = Site < -4.f;
+	const float Nuit = Courbe({ { 5.7f, 1.f }, { 6.5f, 0.f }, { 18.8f, 0.f }, { 19.6f, 1.f } }, Heure);
+	const UVCMeteoSousSysteme* Meteo = UVCMeteoSousSysteme::Obtenir(this);
+	const bool bMeteo = Meteo && Meteo->GetChoix() > 0;
+	const float Rouge = bMeteo ? 0.f : Courbe({ { 17.3f, 0.f }, { 18.0f, 0.6f }, { 18.45f, 1.f }, { 18.8f, 0.8f }, { 19.4f, 0.f } }, Heure);
+	const float Matin = bMeteo ? 0.f : Courbe({ { 5.f, 0.f }, { 5.9f, 1.f }, { 7.4f, 0.8f }, { 8.8f, 0.f } }, Heure);
+	if (UDirectionalLightComponent* S = Soleil.Get())
+	{
+		S->SetWorldRotation((-(bLune ? DL : DS)).Rotation());
+		S->SetIntensity(bLune ? 0.34f * FMath::SmoothStep(4.f, 9.f, -Site) : FMath::Max(0.02f, 10.f * FMath::SmoothStep(-1.5f, 7.f, Site)));
+		S->SetLightColor(bLune ? FLinearColor(0.62f, 0.76f, 1.f)
+			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.955f, 0.90f), FLinearColor(1.f, 0.74f, 0.50f), Matin), FLinearColor(1.f, 0.50f, 0.22f), Rouge));
+	}
+	if (USkyAtmosphereComponent* S = Atmo.Get())
+	{
+		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.18f, 0.66f, 0.50f), Rouge));
+		// l'air entre les crêtes : bleu et épais le matin et le soir, plus clair à midi
+		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.2f }, { 8.f, 3.0f }, { 12.f, 1.8f }, { 16.f, 2.0f }, { 18.5f, 2.6f }, { 22.f, 2.0f } }, Heure));
+	}
+	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.1f, 1.6f, Nuit));
+	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
+	{
+		F->SetFogDensity(Courbe({ { 4.f, 0.010f }, { 6.6f, 0.016f }, { 8.f, 0.009f }, { 10.f, 0.004f }, { 13.f, 0.0025f }, { 17.f, 0.0035f }, { 18.6f, 0.007f }, { 22.f, 0.005f } }, Heure));
+		F->SetStartDistance(Courbe({ { 4.f, 2000.f }, { 7.f, 3500.f }, { 10.f, 12000.f }, { 17.f, 10000.f }, { 19.f, 4000.f } }, Heure));
+	}
+	const float Nappe = bMeteo ? 0.f : Courbe({ { 4.f, 0.35f }, { 5.8f, 1.f }, { 8.0f, 0.9f }, { 10.5f, 0.f }, { 17.6f, 0.f }, { 19.f, 0.3f } }, Heure);
+	for (int32 i = 0; i < Brumes.Num(); ++i)
+		if (ULocalFogVolumeComponent* C = Brumes[i].Get())
+		{
+			const float K = Nappe * BrumesK[i];
+			C->SetVisibility(K > 0.01f);
+			C->SetRadialFogExtinction(0.55f * K);
+			C->SetHeightFogExtinction(1.7f * K);
+			C->SetFogAlbedo(FLinearColor(0.78f, 0.82f, 0.88f));
+			C->SetFogEmissive(FLinearColor(0.020f, 0.028f, 0.042f) * K);
+		}
+	if (IV && (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f)) { IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
+	else if (!IV) NuitEcrite = Nuit;
+	if (UStaticMeshComponent* E = Etoiles.Get())
+	{
+		UMaterialInstanceDynamic* M = Cast<UMaterialInstanceDynamic>(E->GetMaterial(0));
+		if (!M) M = E->CreateDynamicMaterialInstance(0);
+		if (M) M->SetVectorParameterValue(TEXT("LuneDir"), FLinearColor(DL.X, DL.Y, DL.Z, 0));
+	}
+	const FVector Oeil = PC->PlayerCameraManager ? Plan(PC->PlayerCameraManager->GetCameraLocation()) : FVector::ZeroVector;
+	bool bDedans = false;
+	for (const TSharedPtr<FJsonObject>& M : Maisons)
+	{
+		const FVector C = V3(M->GetArrayField(TEXT("c")));
+		const FVals& Demi = M->GetArrayField(TEXT("demi"));
+		const double Cap = Nombre(*M, TEXT("cap")), X = Oeil.X - C.X, Y = Oeil.Y - C.Y;
+		bDedans |= FMath::Abs(X * FMath::Cos(Cap) + Y * FMath::Sin(Cap)) < Demi[0]->AsNumber() && FMath::Abs(-X * FMath::Sin(Cap) + Y * FMath::Cos(Cap)) < Demi[1]->AsNumber()
+			&& Oeil.Z > C.Z - 0.5 && Oeil.Z < C.Z + Nombre(*M, TEXT("haut"), 3.0) + 0.5;
+	}
+	Dedans = IVue >= 0 ? (bDedans ? 1.f : 0.f) : FMath::FInterpTo(Dedans, bDedans ? 1.f : 0.f, FApp::GetDeltaTime(), 1.6f);
+	// sous les arbres, l'œil s'ouvre : d'après le nombre de troncs autour de la caméra
+	int32 Autour = 0;
+	const FVector OeilUe = PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector;
+	const FIntPoint CO(FMath::FloorToInt(OeilUe.X / 800.0), FMath::FloorToInt(OeilUe.Y / 800.0));
+	for (int32 dx = -2; dx <= 2; ++dx)
+		for (int32 dy = -2; dy <= 2; ++dy)
+			if (const TArray<FVCMontTronc>* T = Grille.Find(CO + FIntPoint(dx, dy)))
+				for (const FVCMontTronc& Q : *T) Autour += FVector::Dist2D(Q.P, OeilUe) < 1600.0 && FMath::Abs(Q.P.Z - OeilUe.Z) < 2000.0;
+	const float SousBois = FMath::Clamp((Autour - 2) / 12.f, 0.f, 1.f);
+	Couvert = IVue >= 0 ? SousBois : FMath::FInterpTo(Couvert, SousBois, FApp::GetDeltaTime(), 1.0f);
+	const float Soir = Courbe({ { 5.9f, 1.f }, { 6.9f, 0.f }, { 17.4f, 0.f }, { 18.5f, 1.f } }, Heure);
+	for (FVCMontLampe& L : Lampes)
+		if (UPointLightComponent* P = L.L.Get())
+		{
+			float I = L.bJour ? (1.f - Nuit) * L.W * 5.f : L.bToujours ? L.W * FMath::Lerp(2.5f, 5.f, Soir) : Soir * L.W * 5.f;
+			if (L.bFeu) I *= 0.75f + 0.5f * FMath::PerlinNoise1D(Horloge * 6.f + L.Phase) + 0.15f * FMath::Sin(Horloge * 17.f);
+			P->SetIntensity(I);
+		}
+	if (Etalon)
+	{
+		FPostProcessSettings& S = Etalon->Settings;
+		S.bOverride_AutoExposureMethod = S.bOverride_AutoExposureBias = true;
+		S.AutoExposureMethod = AEM_Manual;
+		const float Dehors = Courbe({ { 5.2f, 11.0f }, { 6.1f, 11.9f }, { 6.9f, 11.0f }, { 8.f, 10.2f }, { 12.f, 10.6f }, { 16.5f, 10.8f }, { 17.8f, 11.4f }, { 18.5f, 11.9f }, { 19.2f, 11.2f }, { 20.f, 10.3f }, { 22.f, 10.0f } }, Heure);
+		const float Int = Courbe({ { 5.f, 10.0f }, { 9.f, 11.1f }, { 17.f, 11.1f }, { 21.f, 9.3f } }, Heure);
+		S.AutoExposureBias = FMath::Lerp(Dehors + 0.35f + 0.9f * Couvert * (1.f - Nuit) - 0.3f * Rouge, Int, Dedans) + CVarExpo.GetValueOnGameThread();
+		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
+		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = 0.03f;
+		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.55f, 0.75f, Nuit);
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6100.f }, { 8.f, 6300.f }, { 12.f, 6450.f }, { 17.5f, 7000.f }, { 18.5f, 7500.f }, { 19.2f, 6500.f }, { 22.f, 5600.f } }, Heure), 6000.f, Dedans);
+		S.bOverride_ColorSaturation = S.bOverride_ColorContrast = true;
+		S.ColorSaturation = FVector4(1.04, 1.04, 1.04, 1); S.ColorContrast = FVector4(1.05, 1.05, 1.05, 1);
+	}
+}
+
+// ------------------------------------------------------------------ départ et boucle
+void UVCMontagneSousSysteme::OnWorldBeginPlay(UWorld& W)
+{
+	Super::OnWorldBeginPlay(W);
+	const double D0 = FPlatformTime::Seconds();
+	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
+	Porteur = W.SpawnActor<AVCMontagnePorteur>(SP);
+	const TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/montagne/montagne.json"));
+	if (!O.IsValid()) { UE_LOG(LogVCMontagne, Error, TEXT("Data/montagne/montagne.json illisible")); return; }
+	PoserForet();
+	PoserDecor(*O);
+	PoserVie(*O);
+	for (int32 i = 0; i < 48; ++i) Troncs.Add(Boite(FVector(0, 0, -200000), FVector(30, 30, 200), FRotator::ZeroRotator));
+	MpcVille = Actif<UMaterialParameterCollection>(TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
+	for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
+	for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
+	for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
+	for (TActorIterator<ASkyAtmosphere> It(&W); It; ++It) Atmo = It->GetComponent();
+	for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
+	Etalon = W.SpawnActor<APostProcessVolume>(SP);
+	Etalon->bUnbound = true;
+	W.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; W.InsertPostProcessVolume(Etalon);
+	if (UGameViewportClient* V = W.GetGameViewport())
+	{
+		SAssignNew(Ecran, SVCMontEcran, this);
+		V->AddViewportWidgetContent(Ecran.ToSharedRef(), 25);
+	}
+	float H = 0.f;
+	if (FParse::Value(FCommandLine::Get(), TEXT("VCMontagneHeure="), H)) Heure = H;
+	if (FParse::Value(FCommandLine::Get(), TEXT("VCMontagneEssai="), Dossier))
+	{
+		FString Fichier = FPaths::ProjectDir() / TEXT("Data/montagne/vues.json");
+		FParse::Value(FCommandLine::Get(), TEXT("VCMontagneVuesFichier="), Fichier);
+		if (TSharedPtr<FJsonObject> Vj = Json(Fichier); Vj.IsValid())
+			for (const auto& E : Vj->GetArrayField(TEXT("vues")))
+			{
+				const auto Q = E->AsObject();
+				FVue& X = Vues.AddDefaulted_GetRef();
+				X.Nom = Texte(*Q, TEXT("nom")); X.Cmd = Texte(*Q, TEXT("cmd")); X.P = V3(Q->GetArrayField(TEXT("p"))); X.Action = Texte(*Q, TEXT("action"));
+				X.Cap = float(Nombre(*Q, TEXT("cap"))); X.Tangage = float(Nombre(*Q, TEXT("tangage"))); X.Heure = float(Nombre(*Q, TEXT("heure"), 10));
+				X.Champ = float(Nombre(*Q, TEXT("champ"), 75)); X.Duree = float(Nombre(*Q, TEXT("duree"), 5)); X.Pluie = float(Nombre(*Q, TEXT("pluie"), -1));
+			}
+		FString Seules;
+		if (FParse::Value(FCommandLine::Get(), TEXT("VCMontagneVues="), Seules, false))
+		{
+			TArray<FString> N; Seules.ParseIntoArray(N, TEXT(","));
+			Vues.RemoveAll([&](const FVue& X) { return !N.ContainsByPredicate([&](const FString& Q) { return X.Nom.StartsWith(Q); }); });
+		}
+	}
+	Titre = TEXT("Les monts de la Brume"); SousTitre = TEXT("Les sentiers partent d'ici. T : changer d'heure."); TTitre = -1.f;
+	UE_LOG(LogVCMontagne, Display, TEXT("montagne posée en %.2f s : %d copies, %d bêtes, %d lampes, %d sons"), FPlatformTime::Seconds() - D0, NbCopies, Betes.Num(), Lampes.Num(), Sons.Num());
+}
+
+void UVCMontagneSousSysteme::Deinitialize()
+{
+	if (UWorld* W = GetWorld()) if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
+	Ecran.Reset();
+	Auto.Reset();
+	Super::Deinitialize();
+}
+
+void UVCMontagneSousSysteme::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	UWorld* W = GetWorld();
+	if (!Porteur || !W->HasBegunPlay()) return;
+	Dt = FMath::Min(Dt, 0.1f);
+	Horloge += Dt;
+	PC = W->GetFirstPlayerController();
+	Perso = PC.IsValid() ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
+	if (!PC.IsValid() || !PC->PlayerCameraManager) return;
+	TickEssai(Dt);
+	TickAller(Dt);
+	TickHeure(Dt);
+	Actionner();
+	TickProche(Dt);
+	TickVie(Dt);
+	TickLieux(Dt);
+	TickSons(Dt);
+}
+
+// arrivé depuis la ville (VCMontagneDepart) : on capture, on va à la camionnette, on capture et on rentre
+void UVCMontagneSousSysteme::TickAller(float Dt)
+{
+	if (VCMontagneAller::Dossier().IsEmpty() || VCMontagneAller::Etape == 0 || VCMontagneAller::Etape > 3 || Horloge < 30.f || !Perso.IsValid() || !Passages.Num()) return;
+#if WITH_EDITOR
+	if (Horloge < 600.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
+#endif
+	const float Avant = TAller;
+	TAller += Dt;
+	if (Avant == 0.f) PC->ConsoleCommand(TEXT("DisableAllScreenMessages"));
+	if (Avant < 6.f && TAller >= 6.f)
+	{
+		FScreenshotRequest::RequestScreenshot(VCMontagneAller::Dossier() / TEXT("aller_2_montagne.png"), true, false);
+		const FVector P = Plan(Perso->GetActorLocation());
+		UE_LOG(LogVCMontagne, Display, TEXT("essai aller : arrivé en %.1f %.1f %.1f"), P.X, P.Y, P.Z);
+	}
+	if (Avant < 8.f && TAller >= 8.f)
+	{
+		const FVector2D P = Passages[0].P + FVector2D(2.5, -2.5);
+		Perso->TeleportTo(Ue(P.X, P.Y, Sol(P.X, P.Y, 66.0) + 1.0), FRotator(0, 135, 0), false, true);
+		PC->SetControlRotation(FRotator(-10, 135, 0));
+		VCMontagneAller::Etape = 2;
+	}
+	if (Avant < 12.f && TAller >= 12.f) FScreenshotRequest::RequestScreenshot(VCMontagneAller::Dossier() / TEXT("aller_3_passage.png"), true, false);
+	if (Avant < 14.f && TAller >= 14.f) VCMontagneAller::Etape = 3;          // Actionner fait le retour, comme avec E
+}
+
+void UVCMontagneSousSysteme::TickEssai(float Dt)
+{
+	if (Dossier.IsEmpty() || Horloge < 20.0 || !Vues.Num() || !Perso.IsValid()) return;
+#if WITH_EDITOR
+	// en « -game » sur le contenu non cuit : pas de capture tant que des matières ou des maillages se préparent (10 minutes au plus)
+	if (IVue < 0 && Horloge < 600.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
+#endif
+	TVue += Dt;
+	auto Pose = [&](int32 k)
+	{
+		IVue = k; TVue = 0.f; SommeDt = SommeGpu = 0.f; NbDt = 0; bPris = false;
+		const FVue& X = Vues[k];
+		ReglerHeure(X.Heure);
+		TArray<FString> Commandes; X.Cmd.ParseIntoArray(Commandes, TEXT(";"));          // essais de réglages (vues de mise au point)
+		for (const FString& Q : Commandes) PC->ConsoleCommand(Q);
+		if (X.Pluie >= 0.f)          // indice dans Data/meteo.json ; pas enregistré comme choix du joueur
+			if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(int32(X.Pluie), true, false);
+		if (X.Action.IsEmpty())          // caméra libre ; le promeneur, caché, attend derrière pour que l'ombre et le chargement suivent
+		{
+			if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
+			Cam->GetCameraComponent()->SetFieldOfView(X.Champ); Cam->GetCameraComponent()->bConstrainAspectRatio = false;
+			Cam->SetActorLocationAndRotation(Ue(X.P.X, X.P.Y, X.P.Z), FRotator(X.Tangage, -X.Cap, 0));
+			Perso->SetActorHiddenInGame(true);
+			TArray<AActor*> Enfants; Perso->GetAttachedActors(Enfants, true, true);
+			for (AActor* E : Enfants) E->SetActorHiddenInGame(true);
+			Perso->GetCharacterMovement()->DisableMovement();
+			Perso->SetActorEnableCollision(false);
+			Perso->SetActorLocation(Ue(X.P.X, X.P.Y, X.P.Z) - FRotator(0, -X.Cap, 0).Vector() * 300.0);
+			PC->SetViewTarget(Cam);
+			return;
+		}
+		Perso->SetActorHiddenInGame(false);
+		Perso->SetActorEnableCollision(true);
+		Perso->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		PC->SetViewTarget(Perso.Get());
+		PC->SetControlRotation(FRotator(X.Tangage ? X.Tangage : -9.f, -X.Cap, 0));
+		Perso->TeleportTo(Ue(X.P.X, X.P.Y, X.P.Z + 0.95), FRotator(0, -X.Cap, 0), false, true);
+	};
+	if (IVue < 0) { PC->ConsoleCommand(TEXT("DisableAllScreenMessages")); TTitre = 100.f; Pose(0); return; }
+	const FVue& X = Vues[IVue];
+	TTitre = 100.f;
+	if (X.Action == TEXT("marche"))
+	{
+		Perso->AddMovementInput(FRotator(0, -X.Cap, 0).Vector(), 1.f);
+		if (int32(TVue) != int32(TVue - Dt))
+		{
+			const FVector P = Plan(Perso->GetActorLocation());
+			UE_LOG(LogVCMontagne, Display, TEXT("essai %s %.0f s : joueur %.2f %.2f %.2f"), *X.Nom, TVue, P.X, P.Y, P.Z);
+		}
+	}
+	if (TVue > X.Duree * 0.5f && !bPris) { SommeDt += FApp::GetDeltaTime(); SommeGpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()); ++NbDt; }
+	if (TVue > X.Duree && !bPris)
+	{
+		bPris = true;
+		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + TEXT(".png")), true, false);
+		const FVector P = Plan(Perso->GetActorLocation());
+		Mesures += FString::Printf(TEXT("%s\t%.1f ms\tGPU %.1f ms\tjoueur %.2f %.2f %.2f\n"), *X.Nom, 1000.f * SommeDt / FMath::Max(1, NbDt), SommeGpu / FMath::Max(1, NbDt), P.X, P.Y, P.Z);
+		FFileHelper::SaveStringToFile(Mesures, *(Dossier / TEXT("mesures.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
+		return;
+	}
+	if (bPris && TVue > X.Duree + 0.6f)
+	{
+		if (IVue + 1 < Vues.Num()) { Pose(IVue + 1); return; }
+		UE_LOG(LogVCMontagne, Display, TEXT("essai fini"));
+		FPlatformMisc::RequestExit(false, TEXT("VCMontagne"));
+	}
+}

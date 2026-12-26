@@ -1,0 +1,829 @@
+"""Zone montagneuse : maillages (terrain, eaux, végétation, rochers, bâtiments) et matières, pour unreal/scripts/montagne.py. Voir docs/MONTAGNE.md.
+
+    blender -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py -- [--lots sol,eau,arbres,couvert,rochers,batis] [--apercu nom image.png]
+    (défaut : tous les lots ; après tools/montagne_plan.py)
+
+Sortie : out/montagne/ue/fbx/*.fbx et matieres.json. Les arbres, fougères et rochers viennent de Poly Haven (assets/, CC0), les feuillus, herbes et
+bâtiments sont modelés ici. Graine fixe."""
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "tools"))
+PLAN = RACINE / "out" / "montagne" / "plan"
+SORTIE = RACINE / "out" / "montagne" / "ue"
+A = RACINE / "assets"
+T0 = time.time()
+MATIERES = {}
+FAITS = {}
+
+
+def log(*a):
+    print("[montagne]", *a, f"({time.time() - T0:.0f} s)", flush=True)
+
+
+# ------------------------------------------------------------------ matières
+def tex_photo(nom):
+    """Textures d'un dossier Poly Haven (montagne, bayou, ville ou intérieurs)."""
+    for d in (A / "montagne" / "textures", A / "bayou" / "textures", A / "textures", A / "interieurs" / "textures"):
+        p = d / nom
+        if p.exists():
+            n = p / "nor_dx.jpg"
+            r = p / "arm.jpg"
+            return dict(C=str(p / "diff.jpg"), N=str(n if n.exists() else p / "nor.jpg"), R=str(r if r.exists() else p / "rough.jpg"), arm=r.exists())
+    raise FileNotFoundError(nom)
+
+
+def matiere(nom, genre, **kw):
+    MATIERES.setdefault(nom, dict(genre=genre, **kw))
+    m = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
+    return m
+
+
+def photo(nom, dossier, teinte=(1, 1, 1), echelle=1.0, mousse=0.0, rug=1.0, **kw):
+    """Matière photographiée ; UV en mètres, `echelle` = taille d'une tuile en mètres."""
+    t = tex_photo(dossier)
+    return matiere(nom, "tex", im=dict(C=t["C"], N=t["N"], R=t["R"]), arm=t["arm"], teinte=list(teinte), zoom=1.0 / echelle, mousse=mousse, rug=rug, **kw)
+
+
+def uni(nom, c, rug=0.8, metal=0.0, emis=0.0):
+    return matiere(nom, "uni", c=list(c), rug=rug, metal=metal, emis=emis)
+
+
+# ------------------------------------------------------------------ maillages en tableaux
+class M:
+    """Maillage triangulé : V (n, 3), F (m, 3), UV (m, 3, 2), mat (m,) indices dans mats, col (m, 3, 3)."""
+
+    def __init__(s):
+        s.V, s.F, s.UV, s.mat, s.col = [], [], [], [], []
+        s.mats = []
+        s.n = 0
+
+    def m_id(s, mat):
+        if mat not in s.mats:
+            s.mats.append(mat)
+        return s.mats.index(mat)
+
+    def ajoute(s, V, F, UV, mat, col=None):
+        V = np.asarray(V, np.float32)
+        F = np.asarray(F, np.int32).reshape(-1, 3)
+        k = len(F)
+        if not k:
+            return
+        s.V.append(V)
+        s.F.append(F + s.n)
+        s.UV.append(np.zeros((k, 3, 2), np.float32) if UV is None else np.asarray(UV, np.float32).reshape(k, 3, 2))
+        s.mat.append(np.full(k, s.m_id(mat), np.int32) if isinstance(mat, bpy.types.Material) else np.asarray([s.m_id(q) for q in mat[1]], np.int32)[mat[0]])
+        c = np.ones((k, 3, 3), np.float32) if col is None else np.broadcast_to(np.asarray(col, np.float32), (k, 3, 3)).copy()
+        s.col.append(c)
+        s.n += len(V)
+
+    def fusion(s):
+        return [np.concatenate(x) if x else np.zeros((0, 3)) for x in (s.V, s.F, s.UV, s.mat, s.col)]
+
+    def boite(s, a, b, mat, rot=None, centre=None, col=None):
+        """Boîte de a à b, UV en mètres ; rot : matrice 3x3 autour de centre."""
+        x0, y0, z0 = a
+        x1, y1, z1 = b
+        faces = (([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], 0, 2), ([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], 0, 2),
+                 ([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], 1, 2), ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], 1, 2),
+                 ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], 0, 1), ([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)], 0, 1))
+        V, F, UV = [], [], []
+        # le fil du bois suit le plus grand côté
+        dims = (abs(x1 - x0), abs(y1 - y0), abs(z1 - z0))
+        long_ = int(np.argmax(dims))
+        for q, (pts, i, j) in enumerate(faces):
+            if j == long_:
+                i, j = j, i
+            k = len(V)
+            V += pts
+            F += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
+            uv = [(p[i], p[j]) for p in pts]
+            UV += [(uv[0], uv[1], uv[2]), (uv[0], uv[2], uv[3])]
+        V = np.array(V, np.float32)
+        if rot is not None:
+            c = np.array(centre if centre is not None else [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], np.float32)
+            V = (V - c) @ np.array(rot, np.float32).T + c
+        s.ajoute(V, F, UV, mat, col)
+
+    def tube(s, pts, rayons, mat, cotes=8, uvr=1.0, col=None, bout=True, bruit=0.0, rng=None):
+        """Tube le long d'une ligne brisée ; rayons par point ; UV : tour (m) et longueur (m)."""
+        P = np.array(pts, np.float32)
+        R = np.broadcast_to(np.asarray(rayons, np.float32), (len(P),))
+        V, F, UV = [], [], []
+        d = np.zeros(len(P))
+        d[1:] = np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))
+        ref = np.array((0.0, 0.0, 1.0))
+        a = np.arange(cotes + 1) / cotes * 2 * np.pi
+        cote_prec = None
+        for i in range(len(P)):
+            t = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]
+            t = t / (np.linalg.norm(t) + 1e-9)
+            u = np.cross(t, ref if abs(t[2]) < 0.95 else (1.0, 0, 0)) if cote_prec is None else cote_prec - t * np.dot(cote_prec, t)
+            u /= np.linalg.norm(u) + 1e-9
+            cote_prec = u
+            v = np.cross(t, u)
+            r = R[i] * (1 + (bruit * (rng.random(cotes + 1) - 0.5) if bruit else 0))
+            r = np.broadcast_to(r, (cotes + 1,)).copy()
+            r[-1] = r[0]
+            V += list(P[i] + (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v) * r[:, None])
+        n = cotes + 1
+        tour = 2 * np.pi * float(R[0])
+        for i in range(len(P) - 1):
+            for k in range(cotes):
+                q = (i * n + k, i * n + k + 1, (i + 1) * n + k + 1, (i + 1) * n + k)
+                uv = [(k / cotes * tour / uvr, d[i] / uvr), ((k + 1) / cotes * tour / uvr, d[i] / uvr), ((k + 1) / cotes * tour / uvr, d[i + 1] / uvr), (k / cotes * tour / uvr, d[i + 1] / uvr)]
+                F += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+                UV += [(uv[0], uv[1], uv[2]), (uv[0], uv[2], uv[3])]
+        if bout:
+            for i, sens in ((0, -1), (len(P) - 1, 1)):
+                c = len(V)
+                V.append(P[i])
+                for k in range(cotes):
+                    q = (c, i * n + k + (0 if sens > 0 else 1), i * n + k + (1 if sens > 0 else 0))
+                    F.append(q)
+                    UV.append(tuple((V[j][0] - P[i][0] + V[j][2], V[j][1] - P[i][1]) for j in q))
+        s.ajoute(V, F, UV, mat, col)
+
+    def objet(s, nom, lisse=True, normales=None):
+        V, F, UV, mat, col = s.fusion()
+        me = bpy.data.meshes.new(nom)
+        nf = len(F)
+        me.vertices.add(len(V))
+        me.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
+        me.loops.add(nf * 3)
+        me.loops.foreach_set("vertex_index", np.asarray(F, np.int32).ravel())
+        me.polygons.add(nf)
+        me.polygons.foreach_set("loop_start", np.arange(nf, dtype=np.int32) * 3)
+        for q in s.mats:
+            me.materials.append(q)
+        me.polygons.foreach_set("material_index", np.asarray(mat, np.int32))
+        me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.asarray(UV, np.float32).ravel())
+        ca = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
+        c4 = np.ones((nf * 3, 4), np.float32)
+        c4[:, :3] = np.asarray(col, np.float32).reshape(-1, 3)
+        ca.data.foreach_set("color", c4.ravel())
+        me.polygons.foreach_set("use_smooth", np.full(nf, lisse))
+        me.update()
+        me.validate(clean_customdata=False)
+        if normales is not None:
+            me.normals_split_custom_set_from_vertices(normales)
+        ob = bpy.data.objects.new(nom, me)
+        bpy.context.collection.objects.link(ob)
+        return ob
+
+
+def empreinte(ob):
+    """Résumé de la géométrie : un maillage inchangé n'est pas réécrit (Unreal ne réimporte que les fichiers modifiés)."""
+    me = ob.data
+    h = hashlib.md5()
+    for q, n, k, dt in ((me.vertices, "co", 3, np.float32), (me.loops, "vertex_index", 1, np.int32), (me.polygons, "material_index", 1, np.int32)):
+        a = np.empty(len(q) * k, dt)
+        q.foreach_get(n, a)
+        h.update(a.tobytes())
+    for c in me.color_attributes:
+        a = np.empty(len(c.data) * 4, np.float32)
+        c.data.foreach_get("color", a)
+        h.update(np.round(a, 3).tobytes())
+    for u in me.uv_layers:
+        a = np.empty(len(u.uv) * 2, np.float32)
+        u.uv.foreach_get("vector", a)
+        h.update(np.round(a, 3).tobytes())
+    h.update("|".join(m.name for m in me.materials if m).encode())
+    return h.hexdigest()
+
+
+def exporte(ob, nom=None):
+    nom = nom or ob.name
+    (SORTIE / "fbx").mkdir(parents=True, exist_ok=True)
+    marque = SORTIE / "empreintes.json"
+    vus = json.loads(marque.read_text()) if marque.exists() else {}
+    sig = empreinte(ob)
+    if vus.get(nom) == sig and (SORTIE / "fbx" / f"{nom}.fbx").exists() and not APERCU:
+        FAITS[nom] = len(ob.data.polygons)
+        me = ob.data
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(me)
+        return
+    vus[nom] = sig
+    marque.write_text(json.dumps(vus))
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.export_scene.fbx(filepath=str(SORTIE / "fbx" / f"{nom}.fbx"), use_selection=True, object_types={"MESH"}, use_mesh_modifiers=True, mesh_smooth_type="OFF", use_tspace=False,
+                             colors_type="LINEAR", axis_forward="-Z", axis_up="Y", global_scale=1.0, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE", bake_space_transform=False,
+                             add_leaf_bones=False, bake_anim=False, path_mode="AUTO")
+    FAITS[nom] = len(ob.data.polygons)
+    if not APERCU:
+        me = ob.data
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(me)
+    log(nom, FAITS[nom], "faces")
+
+
+APERCU = None
+
+
+def fait(m, nom, **kw):
+    exporte(m.objet(nom, **kw), nom)
+
+
+# ------------------------------------------------------------------ terrain
+def lot_sol():
+    d = np.load(PLAN / "terrain.npz")
+    sol = matiere("mt_sol", "sol")
+
+    def grille(nom, H, x0, y0, pas, trou, cellules, masques=None, roc=None):
+        ny, nx = H.shape
+        gy, gx = np.gradient(H, pas)
+        N = np.stack([-gx, -gy, np.ones_like(H)], -1)
+        N /= np.linalg.norm(N, axis=-1, keepdims=True)
+        k = 0
+        for j0 in range(0, ny - 1, cellules[1]):
+            for i0 in range(0, nx - 1, cellules[0]):
+                i1, j1 = min(i0 + cellules[0], nx - 1), min(j0 + cellules[1], ny - 1)
+                I, J = np.meshgrid(np.arange(i0, i1 + 1), np.arange(j0, j1 + 1))
+                X, Y = x0 + I * pas, y0 + J * pas
+                w, h = i1 - i0 + 1, j1 - j0 + 1
+                idx = np.arange(w * h).reshape(h, w)
+                a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+                cx, cy = X[:-1, :-1].ravel() + pas / 2, Y[:-1, :-1].ravel() + pas / 2
+                garde = np.ones(len(a), bool) if trou is None else ~((cx > trou[0]) & (cx < trou[2]) & (cy > trou[1]) & (cy < trou[3]))
+                if not garde.any():
+                    continue
+                F = np.concatenate([np.stack([a, b, c], 1)[garde], np.stack([a, c, e], 1)[garde]])
+                V = np.stack([X.ravel(), Y.ravel(), H[J, I].ravel()], 1)
+                Nv = N[J, I].reshape(-1, 3)
+                col = np.zeros((len(V), 3), np.float32)
+                uv1 = np.zeros((len(V), 2), np.float32)
+                if masques is not None:
+                    col[:, 0] = masques["sentier"][J, I].ravel() / 255.0
+                    col[:, 1] = masques["pre"][J, I].ravel() / 255.0
+                    col[:, 2] = masques["humide"][J, I].ravel() / 255.0
+                # jupe : un rideau sous chaque bord du morceau, pour cacher les raccords entre finesses
+                bords = [idx[0, :], idx[:, -1], idx[-1, ::-1], idx[::-1, 0]]
+                base = len(V)
+                Vj, Fj = [V], [F]
+                for bd in bords:
+                    n = len(bd)
+                    bas = V[bd].copy()
+                    bas[:, 2] -= pas * 1.5
+                    Vj.append(bas)
+                    q = np.arange(n - 1)
+                    Fj.append(np.stack([bd[q], base + q, base + q + 1], 1))
+                    Fj.append(np.stack([bd[q], base + q + 1, bd[q + 1]], 1))
+                    base += n
+                Vt = np.concatenate(Vj)
+                Ft = np.concatenate(Fj)
+                sources = np.concatenate([np.arange(len(V))] + bords)
+                m = M()
+                m.ajoute(Vt, Ft, Vt[Ft][:, :, :2] / 4.0, sol, col[sources][Ft])
+                fait(m, f"{nom}_{k:02d}", normales=Nv[sources])
+                k += 1
+
+    x0, y0, pas = d["pres_g"]
+    pres = d["pres"].astype(np.float64)
+    ny, nx = pres.shape
+    r1 = (x0, y0, x0 + (nx - 1) * pas, y0 + (ny - 1) * pas)
+    grille("mt_sol_a", pres, x0, y0, pas, None, (152, 160), masques={k: d[k] for k in ("sentier", "pre", "humide")})
+    x0, y0, pas = d["milieu_g"]
+    mil = d["milieu"].astype(np.float64)
+    grille("mt_sol_b", mil, x0, y0, pas, r1, (100, 100))
+    x0, y0, pas = d["loin_g"]
+    loin = d["loin"].astype(np.float64)[::2, ::2]
+    grille("mt_sol_c", loin, x0, y0, pas * 2, (-3200, -3200, 3200, 3200), (100, 100))
+
+
+# ------------------------------------------------------------------ eaux
+def lot_eau():
+    d = np.load(PLAN / "terrain.npz")
+    from montagne_plan import lac_dist, CHUTE
+    lac = matiere("mt_lac", "lac")
+    riv = matiere("mt_riviere", "riviere")
+    chute = matiere("mt_chute", "chute")
+    x0, y0, pas = d["pres_g"]
+    H = d["pres"][::2, ::2].astype(np.float64)
+    pas = pas * 2
+    ny, nx = H.shape
+    X, Y = np.meshgrid(x0 + pas * np.arange(nx), y0 + pas * np.arange(ny))
+    DL = lac_dist(X, Y)
+    bas = (H < 0.5) & (DL < 30)
+    idx = np.arange(ny * nx).reshape(ny, nx)
+    q = bas[:-1, :-1] | bas[:-1, 1:] | bas[1:, :-1] | bas[1:, 1:]
+    a, b, c, e = idx[:-1, :-1][q], idx[:-1, 1:][q], idx[1:, 1:][q], idx[1:, :-1][q]
+    F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
+    V = np.stack([X.ravel(), Y.ravel(), np.zeros(nx * ny)], 1)
+    col = np.zeros((nx * ny, 3))
+    col[:, 0] = np.clip(-H.ravel() / 8.0, 0, 1)
+    col[:, 1] = np.clip(1 - np.abs(DL.ravel()) / 6.0, 0, 1)
+    u = np.unique(F)
+    inv = np.zeros(nx * ny, np.int64)
+    inv[u] = np.arange(len(u))
+    m = M()
+    m.ajoute(V[u], inv[F], V[F][:, :, :2] / 10.0, lac, col[F])
+    fait(m, "mt_eau_lac")
+
+    def ruban(C, nom, large=1.25, z_add=0.0):
+        P = C[:, :2]
+        t = np.gradient(P, axis=0)
+        t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+        n = np.stack([-t[:, 1], t[:, 0]], 1)
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(s), 0.1) * 12, 0, 1)
+        k = 9
+        V, col, uv = [], [], []
+        for i in range(len(P)):
+            for j in range(k):
+                uu = j / (k - 1) * 2 - 1
+                p = P[i] + n[i] * uu * C[i, 3] * large
+                V.append((p[0], p[1], C[i, 2] + z_add))
+                col.append((pente[i], abs(uu), 0))
+                uv.append((uu * C[i, 3] * large, s[i]))
+        F = []
+        for i in range(len(P) - 1):
+            for j in range(k - 1):
+                a_ = i * k + j
+                F += [(a_, a_ + 1, a_ + k + 1), (a_, a_ + k + 1, a_ + k)]
+        F = np.array(F)
+        V, col, uv = np.array(V), np.array(col), np.array(uv)
+        # le ruban doit regarder vers le haut
+        va, vb, vc = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+        dessous = ((vb - va)[:, 0] * (vc - va)[:, 1] - (vb - va)[:, 1] * (vc - va)[:, 0]) < 0
+        F[dessous] = F[dessous][:, ::-1]
+        mm = M()
+        mm.ajoute(V, F, uv[F], riv, col[F])
+        fait(mm, nom)
+
+    for nom in ("torrent", "emissaire", "ruisseau_bas", "ruisseau_haut"):
+        ruban(d[nom], f"mt_eau_{nom}")
+
+    # la cascade : trois nappes courbes de la lèvre à la vasque (UV : u en travers, v de haut en bas)
+    lx, ly = CHUTE["levre"]
+    haut = float(d["ruisseau_haut"][-1, 2]) + 0.05
+    bas_z = 13.1
+    m = M()
+    r = np.random.default_rng(3)
+    for couche, (larg, avance, dz) in enumerate(((3.4, 0.0, 0.0), (2.3, 0.55, -0.1), (4.4, -0.3, -0.25))):
+        nu, nv = 25, 60
+        u = np.linspace(-1, 1, nu)
+        v = np.linspace(0, 1, nv)
+        U, Vv = np.meshgrid(u, v)
+        Xs = lx + U * larg * (0.55 + 0.75 * Vv ** 0.8) + 0.35 * np.sin(U * 9 + Vv * 17 + couche) * Vv
+        arc = np.minimum(Vv * 7, 1.0)
+        Ys = ly + 1.6 - 1.9 * np.sin(arc * np.pi / 2) - (avance + 3.6) * Vv ** 1.6 + 0.25 * np.sin(U * 13 + couche * 2) * Vv
+        Zs = haut + dz - (haut + dz - bas_z) * np.clip((Vv - 0.04) / 0.96, 0, 1) ** 1.15
+        V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
+        idx = np.arange(nu * nv).reshape(nv, nu)
+        a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+        F = np.concatenate([np.stack([a, e, c], 1), np.stack([a, c, b], 1)])
+        uv = np.stack([(U.ravel() + 1) / 2, Vv.ravel()], 1)
+        col = np.zeros((len(V), 3))
+        col[:, 0] = couche / 2.0
+        m.ajoute(V, F, uv[F], chute, col[F])
+    fait(m, "mt_eau_chute")
+
+
+# ------------------------------------------------------------------ Poly Haven
+def importe_gltf(f):
+    """{nom d'objet : (V, F, UV, mat, [matériaux glTF])} en repère monde, posé à l'origine (centre du pied)."""
+    avant = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(f))
+    R = {}
+    for o in set(bpy.data.objects) - avant:
+        if o.type != "MESH":
+            continue
+        me = o.data
+        me.calc_loop_triangles()
+        nt = len(me.loop_triangles)
+        V = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", V)
+        V = V.reshape(-1, 3)
+        mw = np.array(o.matrix_world, np.float32)
+        V = V @ mw[:3, :3].T + mw[:3, 3]
+        F = np.empty(nt * 3, np.int32)
+        me.loop_triangles.foreach_get("vertices", F)
+        lo = np.empty(nt * 3, np.int32)
+        me.loop_triangles.foreach_get("loops", lo)
+        mi = np.empty(nt, np.int32)
+        me.loop_triangles.foreach_get("material_index", mi)
+        uv = np.empty(len(me.loops) * 2, np.float32)
+        me.uv_layers[0].data.foreach_get("uv", uv)
+        R[o.name] = (V, F.reshape(-1, 3), uv.reshape(-1, 2)[lo].reshape(-1, 3, 2), mi, list(me.materials))
+    for o in set(bpy.data.objects) - avant:
+        bpy.data.objects.remove(o)
+    return R
+
+
+def au_pied(V):
+    """Centre le maillage sur son pied (les jeux de Poly Haven rangent les variantes côte à côte)."""
+    zmin = V[:, 2].min()
+    h = V[:, 2].max() - zmin
+    pied = V[V[:, 2] < zmin + max(0.04 * h, 0.02)]
+    V = V.copy()
+    V[:, 0] -= float(np.median(pied[:, 0]))
+    V[:, 1] -= float(np.median(pied[:, 1]))
+    return V
+
+
+def mat_gltf(mg, prefixe, genre, **kw):
+    """Matière d'après un matériau glTF : ses images deviennent celles de la nôtre."""
+    nom = f"{prefixe}_{mg.name}".replace(".", "_")
+    im = {}
+    for n in mg.node_tree.nodes:
+        if n.type == "TEX_IMAGE" and n.image:
+            f = Path(bpy.path.abspath(n.image.filepath))
+            s = f.stem
+            im["C" if "_diff" in s else "N" if "_nor" in s else "R"] = str(f)
+    return matiere(nom, genre, im=im, arm=True, **kw)
+
+
+def composantes(F, nv):
+    """Étiquette de morceau connexe par triangle."""
+    L = np.arange(nv)
+    while True:
+        m = np.minimum(np.minimum(L[F[:, 0]], L[F[:, 1]]), L[F[:, 2]])
+        avant = L.copy()
+        for k in range(3):
+            np.minimum.at(L, F[:, k], m)
+        L = L[L]
+        L = L[L]
+        if np.array_equal(avant, L):
+            break
+    return L[F[:, 0]]
+
+
+def amincis(V, F, UV, garde, gonfle, rng):
+    """Ne garde qu'une fraction des rameaux (morceaux connexes) et grossit ceux-là autour de leur centre : même masse, bien moins de triangles."""
+    if garde >= 0.999:
+        return V, F, UV
+    lab = composantes(F, len(V))
+    u, inv = np.unique(lab, return_inverse=True)
+    choisi = rng.random(len(u)) < garde
+    k = choisi[inv]
+    F2, UV2 = F[k], UV[k]
+    used, F3 = np.unique(F2, return_inverse=True)
+    V2 = V[used].astype(np.float64)
+    F3 = F3.reshape(-1, 3)
+    lv = np.zeros(len(used), np.int64)
+    for q in range(3):
+        lv[F3[:, q]] = inv[k]
+    cnt = np.bincount(lv, minlength=len(u))[:, None]
+    cen = np.stack([np.bincount(lv, V2[:, q], len(u)) for q in range(3)], 1) / np.maximum(cnt, 1)
+    V2 = cen[lv] + (V2 - cen[lv]) * gonfle
+    return V2.astype(np.float32), F3, UV2
+
+
+def arbre_gltf(obj, mats_fin, prefixe, nom, budget, rng, col=(1, 1, 1), echelle=1.0, aiguilles=("twig", "leaves"), gonfle=None, **kw):
+    """Un arbre Poly Haven ramené à un budget de triangles pour les rameaux ; tronc et écorce gardés."""
+    V, F, UV, mi, mats = obj
+    V = au_pied(V) * echelle
+    m = M()
+    for k, mg in enumerate(mats):
+        sel = mi == k
+        if not sel.any():
+            continue
+        fin = any(a in mg.name for a in aiguilles)
+        Fk, UVk = F[sel], UV[sel]
+        used, Fr = np.unique(Fk, return_inverse=True)
+        Vk, Fr = V[used], Fr.reshape(-1, 3)
+        if fin:
+            g = min(1.0, budget / len(Fr))
+            Vk, Fr, UVk = amincis(Vk, Fr, UVk, g, gonfle or min(2.6, g ** -0.42), rng)
+        mat = mat_gltf(mg, prefixe, mats_fin if fin else "ecorce", **kw)
+        m.ajoute(Vk, Fr, UVk, mat, col)
+    fait(m, nom)
+
+
+# ------------------------------------------------------------------ feuillus modelés
+def feuille_forme(genre):
+    """Contour d'une feuille (longueur 1, le long de +y), à plat ; triangles en éventail depuis le milieu."""
+    if genre == "erable":
+        c = [(0, 0), (.16, .16), (.52, .12), (.34, .40), (.56, .62), (.24, .62), (.20, .80), (0, 1.0)]
+    elif genre == "chene":
+        c = [(0, 0), (.10, .18), (.30, .28), (.17, .42), (.36, .60), (.18, .68), (.22, .86), (0, 1.0)]
+    else:          # bouleau, hêtre : ovale pointu
+        c = [(0, 0), (.20, .14), (.34, .34), (.32, .55), (.20, .75), (0, 1.0)]
+    pts = c + [(-x, y) for x, y in c[-2:0:-1]]
+    V = [(0.0, 0.45, 0.0)] + [(x, y, 0.16 * abs(x) - 0.10 * (y - 0.45) ** 2) for x, y in pts]
+    n = len(pts)
+    F = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+    return np.array(V, np.float32), np.array(F, np.int32)
+
+
+def rameau(genre, taille, nb, rng):
+    """Un rameau : brindilles en éventail et leurs feuilles. Renvoie (V, F, UV, col) autour de l'origine, poussant vers +x."""
+    fv, ff = feuille_forme(genre)
+    Vs, Fs, UVs, Cs = [], [], [], []
+    n0 = 0
+    for i in range(nb):
+        t = rng.random()
+        cote = rng.choice((-1.0, 1.0))
+        p = np.array([0.15 + 0.85 * t, cote * (0.42 * math.sin(t * 2.6) * rng.random() + 0.03), (rng.random() - 0.5) * 0.28 - 0.10 * t * t])
+        ang = cote * (0.5 + rng.random() * 0.9) - math.pi / 2
+        R = (Matrix.Rotation(ang, 3, "Z") @ Matrix.Rotation((rng.random() - 0.5) * 1.1, 3, "Y") @ Matrix.Rotation((rng.random() - 0.65) * 1.1, 3, "X"))
+        v = fv * taille * (0.7 + 0.6 * rng.random())
+        Vs.append(v @ np.array(R, np.float32).T + p)
+        Fs.append(ff + n0)
+        UVs.append(fv[ff][:, :, :2] * (1, 1) + (0.5, 0))
+        c = np.array([rng.random(), 0.0, 0.0], np.float32)
+        Cs.append(np.broadcast_to(c, (len(ff), 3, 3)))
+        n0 += len(fv)
+    return [np.concatenate(x).astype(np.float32) for x in (Vs, Fs, UVs, Cs)]
+
+
+def feuillu(nom, genre, graine, hauteur, fut, etalement, n_rameaux, feuille, par_rameau=34, port="rond"):
+    rng = np.random.default_rng(graine)
+    bark = photo("mt_ecorce_" + ("bouleau" if genre == "bouleau" else "feuillu"), "bark_brown_02", teinte=(1.9, 1.85, 1.75) if genre == "bouleau" else (0.85, 0.8, 0.75), echelle=1.6, mousse=0.25)
+    fmat = matiere(f"mt_feuille_{genre}", "feuillage", espece=genre)
+    m = M()
+    r0 = hauteur * 0.018
+    tronc = [(0, 0, -0.3)]
+    x = y = 0.0
+    n = 8
+    for i in range(1, n + 1):
+        z = hauteur * 0.86 * i / n
+        x += (rng.random() - 0.5) * hauteur * 0.028
+        y += (rng.random() - 0.5) * hauteur * 0.028
+        tronc.append((x, y, z))
+    rt = [r0 * 1.45] + [r0 * (1 - 0.82 * i / n) for i in range(1, n + 1)]
+    m.tube(tronc, rt, bark, 10, 1.0, bout=False, bruit=0.22, rng=rng)
+    for k in range(4):          # empattements au pied
+        a = k * 1.57 + rng.random()
+        m.tube([(math.cos(a) * r0 * 3.0, math.sin(a) * r0 * 3.0, -0.2), (math.cos(a) * r0 * 1.2, math.sin(a) * r0 * 1.2, 0.18), (0, 0, 0.9)], [r0 * 0.25, r0 * 0.45, r0 * 0.6], bark, 6, 1.0, bout=False)
+    tr = np.array(tronc)
+
+    def sur_tronc(z):
+        return np.array([np.interp(z, tr[:, 2], tr[:, 0]), np.interp(z, tr[:, 2], tr[:, 1]), z])
+    bouts = []
+    nb = 15
+    for i in range(nb):
+        t = (i + rng.random()) / nb
+        z = fut + (hauteur * 0.84 - fut) * t
+        a = i * 2.39996 + rng.random() * 0.6
+        if port == "rond":
+            portee = etalement * (0.55 + 0.45 * math.sin(math.pi * min(1, t * 0.85 + 0.12))) * (0.8 + 0.35 * rng.random())
+        else:
+            portee = etalement * (1.0 - 0.6 * t) * (0.75 + 0.4 * rng.random())
+        d = np.array([math.cos(a), math.sin(a), 0.0])
+        p0 = sur_tronc(z)
+        monte = portee * (0.25 + 0.55 * t)
+        pts = [p0, p0 + d * portee * 0.36 + (0, 0, monte * 0.55), p0 + d * portee * 0.70 + (0, 0, monte * 0.85), p0 + d * portee + (0, 0, monte)]
+        rb = r0 * (1 - 0.75 * t) * 0.55
+        m.tube(pts, [rb, rb * 0.7, rb * 0.45, rb * 0.15], bark, 6, 1.0, bout=False)
+        for j in (1, 2, 3):
+            bouts.append((pts[j], d, portee))
+            for c in (-1, 1):
+                d2 = np.array([math.cos(a + c * 0.95), math.sin(a + c * 0.95), 0.0])
+                q = pts[j] + d2 * portee * 0.30 * (0.6 + rng.random() * 0.6) + (0, 0, (rng.random() - 0.25) * portee * 0.28)
+                m.tube([pts[j], (pts[j] + q) / 2 + (0, 0, 0.12), q], [rb * 0.3, rb * 0.2, rb * 0.08], bark, 4, 1.0, bout=False)
+                bouts.append((q, d2, portee))
+    bouts.append((tr[-1], np.array([1.0, 0, 0]), etalement))
+    bouts.append((tr[-1] + (0, 0, hauteur * 0.08), np.array([0, 1.0, 0]), etalement))
+    modeles = [rameau(genre, feuille, par_rameau, rng) for _ in range(5)]
+    for i in range(n_rameaux):
+        p, d, portee = bouts[rng.integers(len(bouts))]
+        V, F, UV, C = modeles[i % 5]
+        a = math.atan2(d[1], d[0]) + (rng.random() - 0.5) * 2.6
+        R = Matrix.Rotation(a, 3, "Z") @ Matrix.Rotation((rng.random() - 0.35) * 0.9, 3, "Y") @ Matrix.Rotation((rng.random() - 0.5) * 0.9, 3, "X")
+        s = hauteur * 0.058 * (0.7 + 0.7 * rng.random())
+        jit = (rng.random(3) - 0.5) * hauteur * 0.07
+        col = C.copy()
+        col[:, :, 1] = rng.random()
+        col[:, :, 2] = np.clip((p[2] + jit[2] - fut) / (hauteur - fut), 0, 1)
+        m.ajoute(V @ np.array(R, np.float32).T * s + p + jit, F.astype(np.int32), UV, fmat, col)
+    fait(m, nom)
+
+
+# ------------------------------------------------------------------ arbres
+def lot_arbres():
+    rng = np.random.default_rng(11)
+    ph = A / "montagne" / "models"
+    fir = importe_gltf(ph / "fir_tree_01" / "fir_tree_01.gltf")
+    arbre_gltf(fir["fir_tree_01_a_LOD0"], "aiguille", "mt", "mt_sapin_a", 420_000, rng)
+    arbre_gltf(fir["fir_tree_01_b_LOD0"], "aiguille", "mt", "mt_sapin_b", 360_000, rng)
+    del fir
+    pin = importe_gltf(ph / "pine_sapling_medium" / "pine_sapling_medium.gltf")
+    arbre_gltf(pin["pine_sapling_medium_a_LOD0"], "aiguille", "mt", "mt_pin", 330_000, rng, echelle=1.45)
+    del pin
+    fm = importe_gltf(ph / "fir_sapling_medium" / "fir_sapling_medium.gltf")
+    arbre_gltf(fm["fir_sapling_medium_a_LOD0"], "aiguille", "mt", "mt_jeune_sapin", 170_000, rng)
+    arbre_gltf(fm["fir_sapling_medium_c_LOD0"], "aiguille", "mt", "mt_jeune_pin", 120_000, rng)
+    arbre_gltf(fm["fir_sapling_medium_a_LOD0"], "aiguille", "mt", "mt_sapin_c", 300_000, rng, echelle=1.85)
+    del fm
+
+    feuillu("mt_feuillu_a", "erable", 1, 17.0, 4.5, 5.6, 1450, 0.23, par_rameau=30)
+    feuillu("mt_feuillu_b", "bouleau", 2, 18.5, 6.0, 3.9, 1200, 0.19, par_rameau=30, port="pointu")
+    feuillu("mt_feuillu_c", "chene", 3, 15.5, 3.6, 6.6, 1700, 0.23, par_rameau=30)
+    feuillu("mt_jeune_feuillu", "erable", 4, 8.0, 1.6, 2.7, 380, 0.16, port="pointu")
+
+    # chandelle : un tronc mort, cassé, avec des moignons
+    bark = photo("mt_bois_mort", "pine_bark", teinte=(1.35, 1.3, 1.25), echelle=1.4, mousse=0.35)
+    m = M()
+    r = np.random.default_rng(8)
+    pts = [(0, 0, -0.3), (0.05, 0, 3), (0.2, 0.1, 6), (0.15, 0.2, 9.5)]
+    m.tube(pts, [0.42, 0.30, 0.22, 0.14], bark, 12, 1.0, bruit=0.45, rng=r)
+    for i in range(16):
+        z = 3 + r.random() * 6
+        a = r.random() * 6.3
+        p0 = np.array([0.1, 0.1, z])
+        d = np.array([math.cos(a), math.sin(a), 0.1 + r.random() * 0.5])
+        L = 0.3 + r.random() * 1.6
+        m.tube([p0, p0 + d * L * 0.6 + (0, 0, -0.05), p0 + d * L + (0, 0, -0.2)], [0.07, 0.04, 0.012], bark, 5, 1.0, bruit=0.3, rng=r)
+    fait(m, "mt_chandelle")
+
+    # arbres lointains : quelques dizaines de triangles ; la couleur de sommet donne le creux de la couronne (B : hauteur)
+    ico_v, ico_f = icosphere(1)
+    lm = matiere("mt_loin_feuillu", "loin", espece="feuillu")
+    ls = matiere("mt_loin_sapin", "loin", espece="sapin")
+    for nom, graine in (("mt_loin_feuillu_a", 1), ("mt_loin_feuillu_b", 2)):
+        r = np.random.default_rng(graine)
+        m = M()
+        for c, rad in (((0, 0, 11.5), (4.6, 4.6, 5.0)), ((2.1, 0.8, 9.0), (3.0, 3.0, 3.0)), ((-1.8, -1.4, 9.6), (3.1, 3.1, 3.2)), ((-0.6, 1.6, 14.2), (2.7, 2.7, 3.1))):
+            V = ico_v * np.array(rad) * (1 + 0.55 * (r.random((len(ico_v), 1)) - 0.5)) + c
+            h = np.clip((V[:, 2] - 6) / 11, 0, 1)
+            col = np.stack([np.full(len(V), r.random()), h, np.zeros(len(V))], 1)
+            m.ajoute(V, ico_f, None, lm, col[ico_f])
+        m.tube([(0, 0, -0.5), (0, 0, 9)], [0.3, 0.2], lm, 4, col=(0.0, 0.0, 1.0), bout=False)
+        fait(m, nom, lisse=False)
+    for nom, graine in (("mt_loin_sapin_a", 3), ("mt_loin_sapin_b", 4)):
+        r = np.random.default_rng(graine)
+        m = M()
+        n = 9
+        for k in range(5):
+            z0 = 2.5 + k * 2.9
+            rad = 3.4 * (1 - k / 5.8)
+            a = np.arange(n) / n * 6.283 + r.random()
+            rr = rad * (0.7 + 0.6 * r.random(n))
+            V = np.concatenate([np.stack([np.cos(a) * rr, np.sin(a) * rr, z0 + (r.random(n) - 0.5) * 1.2], 1), [(0, 0, z0 + 4.6)]])
+            F = [(i, (i + 1) % n, n) for i in range(n)]
+            h = np.clip(V[:, 2] / 19, 0, 1)
+            col = np.stack([np.full(len(V), r.random()), h * (0.6 + 0.4 * (np.arange(len(V)) == n)), np.zeros(len(V))], 1)
+            m.ajoute(V, F, None, ls, col[np.array(F)])
+        fait(m, nom, lisse=False)
+
+
+def icosphere(n):
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=n + 1, radius=1.0)
+    bm.verts.ensure_lookup_table()
+    V = np.array([v.co for v in bm.verts], np.float32)
+    F = np.array([[v.index for v in f.verts] for f in bm.faces], np.int32)
+    bm.free()
+    return V, F
+
+
+# ------------------------------------------------------------------ couvert : herbes, fougères, arbustes
+def touffe(nom, mat, graine, n, h, w, rayon, courbe, col_bas, col_haut, tetes=None):
+    r = np.random.default_rng(graine)
+    m = M()
+    for i in range(n):
+        a = r.random() * 6.283
+        d = math.sqrt(r.random()) * rayon
+        base = np.array([d * math.cos(a), d * math.sin(a), 0.0])
+        b = r.random() * 6.283
+        dirx = np.array([math.cos(b), math.sin(b), 0.0])
+        cote = np.array([-dirx[1], dirx[0], 0.0])
+        H = h * (0.55 + 0.7 * r.random())
+        cb = courbe * (0.3 + 1.2 * r.random())
+        seg = 4
+        V, cols = [], []
+        for k in range(seg + 1):
+            t = k / seg
+            p = base + dirx * cb * H * t * t + np.array([0, 0, H * (t - 0.28 * cb * t * t * t)])
+            ww = w * (1 - 0.92 * t)
+            V += [p - cote * ww, p + cote * ww]
+            c = np.array(col_bas) * (1 - t) + np.array(col_haut) * t
+            cols += [c, c]
+        F = []
+        for k in range(seg):
+            q = 2 * k
+            F += [(q, q + 1, q + 3), (q, q + 3, q + 2)]
+        V, cols, F = np.array(V), np.array(cols), np.array(F)
+        m.ajoute(V, F, None, mat, cols[F])
+        if tetes and r.random() < tetes[0]:
+            p = V[-1]
+            rt = tetes[1] * (0.7 + 0.6 * r.random())
+            ico_v, ico_f = icosphere(0)
+            m.ajoute(ico_v * (rt, rt, rt * tetes[3]) + p, ico_f, None, mat, tetes[2][r.integers(len(tetes[2]))])
+    fait(m, nom, lisse=False)
+
+
+def plaque_feuilles(nom, mat, graine, n, rayon):
+    """Feuilles mortes à plat sur le sol."""
+    r = np.random.default_rng(graine)
+    m = M()
+    formes = [feuille_forme(g) for g in ("erable", "chene", "bouleau")]
+    tons = [(0.36, 0.09, 0.015), (0.45, 0.20, 0.02), (0.22, 0.10, 0.035), (0.50, 0.33, 0.04), (0.16, 0.08, 0.04), (0.30, 0.05, 0.02)]
+    for i in range(n):
+        V, F = formes[i % 3]
+        a, d = r.random() * 6.283, math.sqrt(r.random()) * rayon
+        R = Matrix.Rotation(r.random() * 6.283, 3, "Z") @ Matrix.Rotation((r.random() - 0.5) * 0.7, 3, "X") @ Matrix.Rotation((r.random() - 0.5) * 0.7, 3, "Y")
+        v = V * (0.05 + 0.06 * r.random())
+        v[:, 2] *= 2.5
+        m.ajoute(v @ np.array(R, np.float32).T + (d * math.cos(a), d * math.sin(a), 0.015 + 0.02 * r.random()), F, None, mat, tons[r.integers(len(tons))])
+    fait(m, nom, lisse=False)
+
+
+def gltf_ensemble(f, noms, sortie, prefixe, genre, rng, echelle=1.0, budget=None, col=(1, 1, 1), renomme=None, **kw):
+    """Plusieurs objets d'un glTF réunis en un maillage, chacun posé au pied."""
+    objs = importe_gltf(f)
+    m = M()
+    for i, n in enumerate(noms):
+        V, F, UV, mi, mats = objs[n]
+        V = au_pied(V) * echelle
+        if len(noms) > 1:
+            a = i * 2.4
+            V = V @ np.array(Matrix.Rotation(a * 1.7, 3, "Z"), np.float32).T + (math.cos(a) * 0.28 * echelle * (i > 0), math.sin(a) * 0.28 * echelle * (i > 0), 0)
+        for k, mg in enumerate(mats):
+            sel = mi == k
+            if not sel.any():
+                continue
+            used, Fr = np.unique(F[sel], return_inverse=True)
+            Vk, Fr, UVk = V[used], Fr.reshape(-1, 3), UV[sel]
+            if budget and len(Fr) > budget:
+                Vk, Fr, UVk = amincis(Vk, Fr, UVk, budget / len(Fr), min(2.0, (len(Fr) / budget) ** 0.4), rng)
+            mat = mat_gltf(mg, prefixe, genre, **kw)
+            if renomme:
+                MATIERES[f"{renomme}"] = MATIERES[mat.name]
+                mat = bpy.data.materials.get(renomme) or bpy.data.materials.new(renomme)
+            m.ajoute(Vk, Fr, UVk, mat, col)
+    fait(m, sortie)
+
+
+def lot_couvert():
+    rng = np.random.default_rng(12)
+    herbe = matiere("mt_herbe", "herbe")
+    touffe("mt_touffe", herbe, 1, 110, 0.20, 0.006, 0.20, 0.7, (0.035, 0.055, 0.012), (0.14, 0.19, 0.045))
+    touffe("mt_herbe_pre", herbe, 2, 130, 0.42, 0.005, 0.30, 0.55, (0.07, 0.09, 0.018), (0.42, 0.34, 0.10))
+    touffe("mt_herbe_seche", herbe, 3, 90, 0.75, 0.0045, 0.28, 0.4, (0.13, 0.10, 0.028), (0.55, 0.38, 0.14), tetes=(0.35, 0.012, [(0.45, 0.28, 0.10)], 3.5))
+    touffe("mt_fleurs", herbe, 4, 46, 0.48, 0.005, 0.26, 0.35, (0.04, 0.08, 0.015), (0.10, 0.17, 0.035), tetes=(0.85, 0.022, [(0.36, 0.20, 0.62), (0.85, 0.58, 0.02), (0.80, 0.80, 0.72)], 0.6))
+    touffe("mt_jonc", herbe, 5, 120, 1.05, 0.007, 0.34, 0.22, (0.05, 0.07, 0.015), (0.36, 0.27, 0.09), tetes=(0.07, 0.022, [(0.12, 0.06, 0.025)], 5.0))
+    plaque_feuilles("mt_feuilles_mortes", matiere("mt_feuille_sol", "herbe"), 6, 130, 0.85)
+
+    fern = A / "models" / "fern_02" / "fern_02.gltf"
+    gltf_ensemble(fern, ["fern_02_b", "fern_02_c", "fern_02_a"], "mt_fougere_a", "mt_f", "fougere", rng, 1.15)
+    gltf_ensemble(fern, ["fern_02_c", "fern_02_d"], "mt_fougere_b", "mt_f", "fougere", rng, 1.0)
+    gltf_ensemble(fern, ["fern_02_b", "fern_02_a", "fern_02_d", "fern_02_c"], "mt_litiere_fougere", "mt_fs", "fougere", rng, 0.9, col=(0.0, 1.0, 1.0))
+    sh = A / "bayou" / "models" / "shrub_02" / "shrub_02.gltf"
+    gltf_ensemble(sh, ["shrub_02_b"], "mt_arbuste_a", "mt_sh", "buisson", rng, 0.75)
+    gltf_ensemble(sh, ["shrub_02_d", "shrub_02_a"], "mt_arbuste_b", "mt_sh2", "buisson", rng, 0.65, col=(0.0, 1.0, 1.0))
+
+
+# ------------------------------------------------------------------ rochers, bois mort
+def lot_rochers():
+    rng = np.random.default_rng(13)
+    ph = A / "montagne" / "models"
+    bay = A / "bayou" / "models"
+
+    def rocher(f, noms, sortie, ech, mousse, teinte=(1, 1, 1)):
+        gltf_ensemble(f, noms, sortie, "mt_r" + str(int(mousse * 10)), "roche", rng, ech, mousse=mousse, teinte=list(teinte))
+
+    rocher(ph / "boulder_01" / "boulder_01.gltf", ["boulder_01"], "mt_bloc", 1.4, 0.7)
+    rocher(bay / "rock_moss_set_01" / "rock_moss_set_01.gltf", ["rock_moss_set_01_rock04"], "mt_caillou_b", 0.6, 0.8)
+    rocher(bay / "rock_moss_set_01" / "rock_moss_set_01.gltf", ["rock_moss_set_01_rock03"], "mt_caillou_a", 0.3, 0.4)
+    rocher(ph / "rock_moss_set_02" / "rock_moss_set_02.gltf", ["rock_moss_set_02_rock08"], "mt_galet", 0.55, 0.0, (0.85, 0.84, 0.82))
+    rocher(ph / "rock_face_01" / "rock_face_01.gltf", ["rock_face_01"], "mt_paroi_a", 2.0, 0.35, (1.3, 1.28, 1.22))
+    rocher(ph / "rock_face_02" / "rock_face_02.gltf", ["rock_face_02"], "mt_paroi_b", 2.6, 0.35, (1.3, 1.28, 1.22))
+    gltf_ensemble(ph / "mountainside" / "mountainside.gltf", ["mountainside"], "mt_paroi_c", "mt_r3", "roche", rng, 1.15, mousse=0.2, teinte=[1.25, 1.22, 1.18])
+    rocher(ph / "rock_face_01" / "rock_face_01.gltf", ["rock_face_01"], "mt_paroi_loin", 3.0, 0.2, (1.2, 1.18, 1.14))
+    for n, src, obj, e in (("mt_souche", "tree_stump_01", "tree_stump_01", 1.0), ("mt_tronc", "dead_tree_trunk_02", "dead_tree_trunk_02", 1.5)):
+        gltf_ensemble(bay / src / f"{src}.gltf", [obj], n, "mt_b", "roche", rng, e, mousse=0.8, teinte=[1, 1, 1])
+    gltf_ensemble(bay / "dry_branches_medium_01" / "dry_branches_medium_01.gltf", ["dry_branches_medium_01_a", "dry_branches_medium_01_b", "dry_branches_medium_01_c"], "mt_branches", "mt_b", "roche", rng, 1.4, mousse=0.2,
+                  teinte=[1, 1, 1])
+
+
+def lot_batis():
+    import montagne_batis
+    montagne_batis.tout(sys.modules[__name__])
+
+
+LOTS = dict(sol=lot_sol, eau=lot_eau, arbres=lot_arbres, couvert=lot_couvert, rochers=lot_rochers, batis=lot_batis)
+
+
+def main():
+    global APERCU
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    lots = args[args.index("--lots") + 1].split(",") if "--lots" in args else list(LOTS)
+    SORTIE.mkdir(parents=True, exist_ok=True)
+    f = SORTIE / "matieres.json"
+    if f.exists():
+        MATIERES.update(json.loads(f.read_text(encoding="utf-8"))["matieres"])
+    for lot in lots:
+        LOTS[lot]()
+        f.write_text(json.dumps(dict(matieres=MATIERES), indent=1), encoding="utf-8")
+        log("lot fini :", lot)
+
+
+if __name__ == "__main__":
+    main()

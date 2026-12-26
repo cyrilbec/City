@@ -1,0 +1,657 @@
+"""Zone montagneuse : textures, matériaux, maillages et niveau /Game/Montagne/L_Montagne, d'après out/montagne/ue (tools/montagne_export.py).
+
+    UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/montagne.py -AllowCommandletRendering
+    VC_MONTAGNE=materiaux,maillages,sons,niveau (défaut : tout) ; VC_MONTAGNE_MAILLES=préfixe,préfixe : réimporter ceux-là ; VC_FORCER_MAT=1 (ou M_MSol,...) : refaire les maîtres.
+
+Incrémental : un maillage n'est réimporté que si son FBX a changé (out/montagne/ue/importes.json). Ne touche à rien hors de /Game/Montagne.
+Le décor, la forêt, la vie et les collisions des arbres ne sont pas dans le niveau : le plugin VCMontagne les pose d'après Data/montagne."""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import unreal
+
+RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+
+UE = RACINE / "out" / "montagne" / "ue"
+DATA = RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne"
+JEU, MAT, TEX, SM = "/Game/Montagne", "/Game/Montagne/Materiaux", "/Game/Montagne/Textures", "/Game/Montagne/Maillages"
+EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
+SMO = unreal.MaterialShadingModel
+ENV = os.environ
+PLUIE = "/Game/Meteo/MPC_Meteo"
+VILLE = "/Game/Ville/Materiaux/MPC_Ville"
+T0 = time.time()
+
+
+def log(*a):
+    unreal.log_warning("[montagne] " + " ".join(map(str, a)) + f" ({time.time() - T0:.0f} s)")
+
+
+# ------------------------------------------------------------------ textures
+def texture(f, genre):
+    import materiaux_ue as MU
+    f = Path(f)
+    nom = "T_" + (f.parent.name + "_" + f.stem if f.stem in ("diff", "nor", "nor_dx", "arm", "rough", "disp") else f.stem).replace(".", "_")
+    ch = f"{TEX}/{nom}"
+    if EAL.does_asset_exist(ch):
+        return ch
+    TC = unreal.TextureCompressionSettings
+    r = dict(C=dict(srgb=True, compression_settings=TC.TC_DEFAULT), N=dict(srgb=False, compression_settings=TC.TC_NORMALMAP, flip_green_channel="nor_dx" not in f.name),
+             R=dict(srgb=False, compression_settings=TC.TC_MASKS))[genre]
+    return MU.importe(f, TEX, nom, **r)
+
+
+def photos(**dossiers):
+    R = {}
+    for p, d in dossiers.items():
+        for base in (RACINE / "assets" / "montagne" / "textures", RACINE / "assets" / "bayou" / "textures", RACINE / "assets" / "textures"):
+            if (base / d).exists():
+                break
+        dos = base / d
+        for q, noms in (("C", ("diff.jpg",)), ("N", ("nor_dx.jpg", "nor.jpg")), ("R", ("arm.jpg", "rough.jpg"))):
+            f = next((dos / n for n in noms if (dos / n).exists()), None)
+            R[p + q] = texture(f, q)
+    return R
+
+
+# ------------------------------------------------------------------ outils de graphe
+def nouveau(nom, **props):
+    ch = f"{MAT}/{nom}"
+    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
+    MEL.delete_all_material_expressions(m)
+    for k, v in props.items():
+        m.set_editor_property(k, v)
+    return m, Graphe(m)
+
+
+def fini(m, usages=True):
+    for k in (("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels") if usages is True else ("used_with_instanced_static_meshes",) if usages else ()):
+        try:
+            m.set_editor_property(k, True)
+        except Exception as e:
+            log("usage non posé :", k, str(e)[:80])
+    MEL.recompile_material(m)
+    EAL.save_loaded_asset(m)
+    return m
+
+
+def pluie(g):
+    return g.mpc(PLUIE, "Pluie") if EAL.does_asset_exist(PLUIE) else g.k_(0.)
+
+
+def nuit(g):
+    return g.mpc(VILLE, "Nuit") if EAL.does_asset_exist(VILLE) else g.k_(0.)
+
+
+def camera(g):
+    return X(g, g.n(unreal.MaterialExpressionCameraPositionWS))
+
+
+def temps(g):
+    return X(g, g.n("Time"))
+
+
+# bruit et couleurs d'automne, communs au feuillage, aux arbres lointains et au couvert peint sur les crêtes
+BRUIT = """struct S{ float h(float2 p){p=frac(p*float2(.1031,.1030)); p+=dot(p,p.yx+33.33); return frac((p.x+p.y)*p.y);}
+float2 h2(float2 p){return float2(h(p),h(p+17.7));}
+float n(float2 p){float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}
+float2 g(float2 p){float e=.1; float a=n(p); return float2(n(p+float2(e,0))-a,n(p+float2(0,e))-a)/e;}
+float3 pal(float t){ t=saturate(t);
+ float3 c=lerp(float3(.030,.062,.016), float3(.105,.130,.022), smoothstep(.08,.26,t));
+ c=lerp(c, float3(.50,.33,.022), smoothstep(.28,.44,t));
+ c=lerp(c, float3(.50,.155,.010), smoothstep(.50,.64,t));
+ c=lerp(c, float3(.30,.030,.010), smoothstep(.70,.82,t));
+ c=lerp(c, float3(.150,.065,.022), smoothstep(.88,.99,t));
+ return c; }
+}; S s;
+"""
+
+
+# ------------------------------------------------------------------ le sol
+def maitre_sol():
+    """Litière de feuilles, mousse, pré, sentier, galets des rives et rocher des pentes, mêlés d'après la couleur de sommet (R sentier, G pré, B humide)
+    et la pente. Au loin, le sol prend l'aspect d'un couvert d'arbres (couronnes de toutes les couleurs), pour les crêtes sans arbres posés."""
+    t = photos(L="forest_leaves_02", F="forrest_ground_01", G="aerial_grass_rock", S="rocky_trail_02", P="dry_river_pebbles", R="cliff_side", K="mossy_rock")
+    m, g = nouveau("M_MSol", tangent_space_normal=False)
+    WP = g.poswm()
+    CP = camera(g)
+    VN = X(g, g.n(unreal.MaterialExpressionVertexNormalWS))
+    M = g.colsommet()
+    uv = g.app(WP.x, WP.y * -1.0)
+    n = g.custom(BRUIT + "float2 p=WP.xy; return float4(s.n(p*.0007)*.6+s.n(p*.0041)*.4, s.n(p*.0119+7)*.6+s.n(p*.057)*.4, s.n(p*.0023+31)*.6+s.n(p*.017)*.4, s.n(p*.19+3));", dict(WP=WP), 4, "taches")
+    T = lambda q, s, ech: g.tex(q + "t" + str(ech), t[q], s, uv / float(ech))
+    litiere = T("LC", "color", 230) * g.lerp((.80, .66, .52), (1.25, 1.02, .72), n.r)
+    litiere2 = T("FC", "color", 310) * (.75, .72, .60)
+    litiere = g.lerp(litiere, litiere2, g.ss(.45, .65, n.b))
+    mousse = T("KC", "color", 170) * (.55, .95, .30)
+    litiere = g.lerp(litiere, mousse, g.ss(.62, .80, n.g_) * g.ss(.40, .65, n.r))
+    pre = T("GC", "color", 420)
+    pre = g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx, C, .55);", dict(C=pre), 3, "gris") * g.lerp((.62, .86, .30), (1.45, 1.10, .48), g.ss(.30, .72, n.b)) * g.lerp(.82, 1.18, n.g_)
+    sentier = T("SC", "color", 260) * g.lerp((.86, .78, .66), (1.12, 1.02, .88), n.g_)
+    galets = T("PC", "color", 190) * (.75, .72, .66)
+    # le rocher, projeté par les côtés (triplanaire) pour ne pas s'étirer sur les pentes raides
+    ux, uy = g.app(WP.y, WP.z * -1.0), g.app(WP.x, WP.z * -1.0)
+    poids = g.custom("float2 w=pow(abs(N.xy)+.001, 4); return w.x/(w.x+w.y);", dict(N=VN), 1, "poids")
+    roc = g.lerp(g.tex("Rx", t["RC"], "color", uy / 900.), g.tex("Ry", t["RC"], "color", ux / 900.), poids)
+    roc2 = g.lerp(g.tex("R2x", t["RC"], "color", uy / 260.), g.tex("R2y", t["RC"], "color", ux / 260.), poids)
+    roc = roc * g.lerp(.6, 1.5, g.custom("return dot(C, float3(.3,.59,.11))*3.2;", dict(C=roc2), 1, "grain")) * g.lerp((.80, .80, .82), (1.05, 1.0, .92), n.r)
+    roc = g.custom("return lerp(dot(C, float3(.3,.59,.11)).xxx*float3(1.04,1.0,.95), C, .35)*1.15;", dict(C=roc), 3, "roc_gris")
+    roc = g.lerp(roc, mousse * .8, g.ss(.60, .78, n.b) * g.ss(.55, .80, VN.z))
+    masques = g.custom(BRUIT + """float2 p=WP.xy;
+float pente=sqrt(saturate(1-N.z*N.z))/max(N.z,.05);
+float roc=smoothstep(.82,1.22,pente+(s.n(p*.0031)-.5)*.55+(s.n(p*.017)-.5)*.25);
+float sen=smoothstep(.25,.65,M.r+(s.n(p*.021)-.5)*.35);
+float pre=smoothstep(.30,.70,M.g+(s.n(p*.008)-.5)*.45);
+float hum=smoothstep(.25,.75,M.b+(s.n(p*.013)-.5)*.4);
+float sous=smoothstep(30.0,-40.0,WP.z);
+return float4(roc, sen, pre, max(hum, sous));""", dict(WP=WP, N=VN, M=M), 4, "masques")
+    c = g.lerp(litiere, pre, masques.b)
+    c = g.lerp(c, galets, masques.a)
+    c = g.lerp(c, sentier, masques.g_)
+    c = g.lerp(c, roc, masques.r)
+    # sous l'eau et au bord, sombre et mouillé
+    mouille = g.ss(60., 0., WP.z) * g.ss(.1, .4, M.b)
+    c = c * g.lerp(1.0, .55, mouille)
+    # le couvert au loin : des couronnes en cellules de 9 m, chacune sa couleur et son relief
+    loin = g.custom(BRUIT + """float2 p=WP.xy;
+float d=length(CP-WP);
+float ff=smoothstep(52000.0, 90000.0, d)*(1-R)*(1-smoothstep(.2,.5,Pre))*step(60.0, WP.z);
+float2 q=p/900.0 + float2(s.n(p*.0019), s.n(p*.0019+9))*.7; float2 ic=floor(q), fc=frac(q);
+float best=9; float2 bc=0; float2 bv=0;
+for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ float2 o=float2(x,y); float2 c=o+s.h2(ic+o)*.8+.1-fc; float dd=dot(c,c); if(dd<best){best=dd; bc=ic+o; bv=c;} }
+float nap=(s.n(p*.000085)-.5)*1.9+(s.n(p*.00023+4)-.5)*1.1;
+float h=s.h(bc+5.3);
+float resineux=step(.62, s.n(p*.00007+11)*.7+s.n(p*.0003)*.3 + (WP.z-22000.0)/90000.0 + (s.h(bc)-.5)*.3);
+float3 col=s.pal(.50+nap+(h-.5)*.45);
+col=lerp(col, float3(.022,.045,.022), resineux);
+float creux=smoothstep(.95,.15,best);
+col*=lerp(.34,1.08,creux)*(.8+.4*s.h(bc+2.7));
+col=lerp(col, s.pal(.50+nap*.8)*.72, smoothstep(220000.0, 600000.0, d));
+return float4(col, ff);""", dict(WP=WP, CP=CP, R=masques.r, Pre=masques.b), 4, "couvert")
+    c = g.lerp(c, loin.rgb, loin.a)
+    pl = pluie(g)
+    g.sortie("base", c * g.lerp(1.0, .55, pl * g.lerp(1.0, .4, loin.a)))
+    rug = g.lerp(g.lerp(.88, .70, masques.r), .35, g.sat(mouille + pl * .7))
+    g.sortie("rug", g.lerp(rug, .95, loin.a))
+    g.sortie("specular", g.lerp(g.lerp(.12, .45, g.sat(mouille + pl)), .05, loin.a))
+    # normale monde : celle du terrain, perturbée par les cartes (au sol et sur les côtés) et, au loin, par la bosse des couronnes
+    ND = g.tex("Ln", t["LN"], "normal", uv / 230.)
+    NG = g.tex("Gn", t["GN"], "normal", uv / 420.)
+    NS = g.tex("Sn", t["SN"], "normal", uv / 260.)
+    NRx = g.tex("Rnx", t["RN"], "normal", uy / 900.)
+    NRy = g.tex("Rny", t["RN"], "normal", ux / 900.)
+    nsol = g.lerp(g.lerp(ND, NG, masques.b), NS, masques.g_)
+    no = g.custom(BRUIT + """float3 n=N; float2 d=float2(Sol.x, -Sol.y)*.9;
+float3 plat=normalize(float3(n.xy+d, n.z));
+float3 rx=float3(0, Rx.x, -Rx.y), ry=float3(Ry.x, 0, -Ry.y);
+float3 pente=normalize(n + lerp(ry, rx, W)*1.6);
+float3 r=normalize(lerp(plat, pente, Roc));
+float2 p=WP.xy/900.0; float2 gr=s.g(p*1.0)*.9+s.g(p*2.7)*.35;
+float3 couv=normalize(float3(n.x*.8-gr.x, n.y*.8-gr.y, n.z));
+return normalize(lerp(r, couv, Loin));""", dict(N=VN, Sol=nsol, Rx=NRx, Ry=NRy, W=poids, Roc=masques.r, WP=WP, Loin=loin.a), 3, "normale")
+    g.sortie("normal", no)
+    return fini(m)
+
+
+# ------------------------------------------------------------------ pierre, bois, écorce (textures + mousse)
+def maitre_tex():
+    t = photos(K="mossy_rock", D="weathered_brown_planks")
+    m, g = nouveau("M_MTex", two_sided=True)
+    uv = g.uv() * g.sp("Zoom", 1.0)
+    WP = g.poswm()
+    VN = X(g, g.n(unreal.MaterialExpressionVertexNormalWS))
+    C = g.tex("TexC", t["DC"], "color", uv)
+    N = g.tex("TexN", t["DN"], "normal", uv)
+    R = X(g, g.n("TextureSampleParameter2D", parameter_name="TexR", texture=unreal.load_asset(t["DR"]), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS), "RGB")
+    g.lie(uv, R.e, "UVs")
+    vc = g.colsommet()
+    base = C * g.vp("Teinte", (1, 1, 1)) * vc
+    mo = g.tex("Mousse", t["KC"], "color", g.app(WP.x, WP.y) / 130.) * (.50, .85, .28)
+    k = g.custom(BRUIT + """float2 p=WP.xy+WP.z*.7;
+return saturate(smoothstep(.45,.85,N.z + (s.n(p*.021)-.5)*.9 + (s.n(p*.09)-.5)*.5) * M * 1.4) * smoothstep(.30,.55,s.n(p*.006+3)+M*.25);""", dict(WP=WP, N=VN, M=g.sp("Mousse", 0.)), 1, "mousse")
+    base = g.lerp(base, mo, k)
+    pl = pluie(g)
+    g.sortie("base", base * g.lerp(1.0, .6, pl * g.sat(VN.z + .4)))
+    arm = g.sp("Arm", 1.0)
+    rug = g.sat(g.lerp(R.r, R.g_, arm) * g.sp("Rugosite", 1.0))
+    g.sortie("rug", g.lerp(g.lerp(rug, .95, k), .15, pl * g.ss(.5, .95, VN.z)))
+    g.sortie("ao", g.lerp(1.0, R.r, arm))
+    g.sortie("specular", .3)
+    g.sortie("normal", g.lerp(N, (0, 0, 1), k * .6))
+    return fini(m)
+
+
+def maitre_uni():
+    m, g = nouveau("M_MUni", two_sided=True)
+    c = g.vp("Couleur", (.5, .5, .5))
+    g.sortie("base", c * g.colsommet())
+    g.sortie("rug", g.sp("Rugosite", .8))
+    g.sortie("metal", g.sp("Metal", 0.))
+    WP = g.poswm()
+    fl = g.custom(BRUIT + "return .55+.9*s.n(WP.xy*.37+T*3.1)*s.n(WP.yz*.21-T*2.3)*2;", dict(WP=WP, T=temps(g)), 1, "braise")
+    g.sortie("emis", c * g.sp("Eclat", 0.) * fl)
+    return fini(m)
+
+
+def maitre_flamme():
+    m, g = nouveau("M_MFlamme", blend_mode=unreal.BlendMode.BLEND_ADDITIVE, shading_model=SMO.MSM_UNLIT, two_sided=True)
+    uv, T, WP = g.uv(), temps(g), g.poswm()
+    a = g.custom(BRUIT + """float v=U.y; float n=s.n(float2(U.x*3+WP.x*.11, v*3-T*5.0+WP.y*.13))*.6+s.n(float2(U.x*8+WP.y*.07, v*7-T*9.0))*.4;
+return saturate((n-.32)*2.4)*saturate(1-v*1.05)*saturate(1-abs(U.x-.5)*1.7);""", dict(U=uv, T=T, WP=WP), 1, "forme")
+    g.sortie("emis", g.lerp((1.0, .18, .02), (1.0, .62, .15), a) * a * g.sp("Eclat", 260.))
+    g.sortie("wpo", g.custom(BRUIT + "float k=U.y; return float3((s.n(float2(T*3+WP.x, WP.y*.1))-.5)*7, (s.n(float2(T*3.7, WP.x*.1+WP.y))-.5)*7, (s.n(float2(T*6,WP.x*.3))-.5)*9)*k;",
+                             dict(U=uv, T=T, WP=WP), 3, "danse"))
+    return fini(m, "copies")
+
+
+def maitre_vitre():
+    m, g = nouveau("M_MVitre")
+    g.sortie("base", (.012, .016, .018))
+    g.sortie("rug", .04)
+    g.sortie("specular", .6)
+    WP = g.poswm()
+    k = g.custom(BRUIT + "return .55+.6*s.n(WP.xz*.03+WP.y*.02);", dict(WP=WP), 1, "rideau")
+    g.sortie("emis", g.k_((1.0, .50, .16)) * k * nuit(g) * g.sp("Eclat", 14.))
+    return fini(m)
+
+
+# ------------------------------------------------------------------ végétation
+VENT = """float h=saturate(LP.z/H); float k=h*h;
+float ph=WP.x*.0021+WP.y*.0017-T*1.1;
+float r=.5+.5*sin(ph)*sin(ph*.41+1.3);
+float3 o=float3(1,.4,0)*k*(1+9*r*r)*F*(1+1.6*P);
+o+=float3(sin(T*2.3+WP.y*.017+WP.z*.011), cos(T*1.9+WP.x*.019), .5*sin(T*3.1+WP.x*.023+WP.z*.031))*h*F*1.6;
+return o;"""
+
+
+def vent(g, hauteur, force):
+    lp = X(g, g.n(unreal.MaterialExpressionLocalPosition, local_origin=unreal.LocalPositionOrigin.INSTANCE))
+    g.sortie("wpo", g.custom(VENT, dict(LP=lp, WP=g.poswm(), T=temps(g), H=g.k_(hauteur), F=g.k_(force), P=pluie(g)), 3, "vent"))
+
+
+def maitre_feuillage():
+    """Feuilles modelées des feuillus : couleur d'automne tirée de la teinte de l'arbre, variée par rameau et par feuille, couronne assombrie en bas."""
+    m, g = nouveau("M_MFeuillage", shading_model=SMO.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
+    vc = g.colsommet()
+    ton = g.inst1(0, .5)
+    c = g.custom(BRUIT + """float t=Ton;
+float e=Esp;                                  // 0 érable, 1 bouleau, 2 chêne
+if(e>1.5) t=lerp(.05, 1.0, smoothstep(.05,.95,Ton));
+else if(e>.5) t=Ton*.62;
+t += (V.g-.5)*.20 + (V.r-.5)*.14;
+float3 c=s.pal(t);
+if(e>1.5) c=lerp(c, float3(.17,.075,.022), .30)*.92;
+if(e>.5 && e<1.5) c*=float3(1.15,1.15,1.0);
+c*= (.72+.56*V.r) * lerp(.55, 1.08, saturate(V.b*1.4));
+float n=1-smoothstep(.01,.05,abs(U.x-.5));
+return c*(1+.30*n);""", dict(Ton=ton, Esp=g.sp("Espece", 0.), V=vc, U=g.uv()), 3, "automne")
+    pl = pluie(g)
+    g.sortie("base", c * g.lerp(1.0, .75, pl))
+    g.sortie("sss", c * g.sp("Travers", 1.5) * (1.0, .92, .45))
+    g.sortie("rug", g.lerp(.52, .22, pl))
+    g.sortie("specular", .28)
+    vent(g, 1700., .7)
+    return fini(m)
+
+
+def maitre_aiguille():
+    t = photos(D="weathered_brown_planks")
+    m, g = nouveau("M_MAiguille", shading_model=SMO.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
+    C = g.tex("TexC", t["DC"], "color", g.uv())
+    ton = g.inst1(0, .5)
+    c = C * g.lerp((.80, .95, .85), (1.45, 1.35, .80), g.ss(.3, .9, ton)) * g.sp("Clair", 1.15)
+    pl = pluie(g)
+    g.sortie("base", c * g.lerp(1.0, .75, pl))
+    g.sortie("sss", c * (1.3, 1.5, .5) * g.sp("Travers", 1.1))
+    g.sortie("rug", g.lerp(.62, .25, pl))
+    g.sortie("specular", .22)
+    vent(g, 1700., .55)
+    return fini(m)
+
+
+def maitre_plante():
+    """Fougères et buissons photographiés ; couleur de sommet R à 0 : plante roussie par l'automne."""
+    t = photos(D="weathered_brown_planks")
+    m, g = nouveau("M_MPlante", shading_model=SMO.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
+    C = g.tex("TexC", t["DC"], "color", g.uv())
+    vc = g.colsommet()
+    ton = g.inst1(0, .5)
+    vert = C * g.lerp((.85, 1.0, .75), (1.35, 1.15, .60), g.ss(.35, .75, ton))
+    roux = g.custom("float l=dot(C, float3(.3,.59,.11)); return l*lerp(float3(2.6,1.05,.22), float3(3.0,2.0,.30), smoothstep(.3,.7,T));", dict(C=C, T=ton), 3, "roux")
+    c = g.lerp(roux, vert, vc.r) * g.sp("Clair", 1.0)
+    pl = pluie(g)
+    g.sortie("base", c * g.lerp(1.0, .75, pl))
+    g.sortie("sss", c * (1.6, 1.5, .5))
+    g.sortie("rug", g.lerp(.6, .25, pl))
+    g.sortie("specular", .25)
+    vent(g, 90., .8)
+    return fini(m)
+
+
+def maitre_herbe():
+    m, g = nouveau("M_MHerbe", shading_model=SMO.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
+    vc = g.colsommet()
+    WP = g.poswm()
+    ton = g.inst1(0, .5)
+    k = g.custom(BRUIT + "float2 p=WP.xy; return lerp(float3(.80,.92,.75), float3(1.25,1.08,.80), smoothstep(.3,.7,s.n(p*.0016)*.6+s.n(p*.011)*.4))*(.82+.36*T);", dict(WP=WP, T=ton), 3, "ton")
+    c = vc * k
+    pl = pluie(g)
+    g.sortie("base", c * g.lerp(1.0, .75, pl))
+    g.sortie("sss", c * 1.7)
+    g.sortie("rug", g.lerp(.75, .3, pl))
+    g.sortie("specular", .2)
+    vent(g, 80., 1.3)
+    return fini(m)
+
+
+def maitre_loin():
+    """Arbres lointains (quelques dizaines de triangles) : mêmes couleurs que de près, creux de la couronne par la couleur de sommet."""
+    m, g = nouveau("M_MLoin", two_sided=True)
+    vc = g.colsommet()
+    ton = g.inst1(0, .5)
+    WP = g.poswm()
+    c = g.custom(BRUIT + """float t=Ton+(V.r-.5)*.22;
+float3 c=lerp(s.pal(t), float3(.024,.048,.024)*(.8+.6*Ton), Res);
+c*=lerp(.30, 1.12, saturate(V.g*1.15));
+float n=s.n(WP.xy*.012+WP.z*.017)*.6+s.n(WP.xy*.043-WP.z*.037)*.4;
+c*=lerp(.55,1.45,n);
+return lerp(c, float3(.035,.028,.022), V.b);""", dict(Ton=ton, Res=g.sp("Sapin", 0.), V=vc, WP=WP), 3, "loin")
+    g.sortie("base", c)
+    g.sortie("rug", .95)
+    g.sortie("specular", .05)
+    return fini(m)
+
+
+# ------------------------------------------------------------------ les eaux
+def eau_slw(g, diffusion, absorption):
+    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)
+    for x, q in ((g.vp("Diffusion", diffusion), "Scattering Coefficients"), (g.vp("Absorption", absorption), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G")):
+        if not any(MEL.connect_material_expressions(x.e, x.o, so, z) for z in (q, q.replace(" ", ""))):
+            log("entrée d'eau refusée :", q)
+
+
+def maitre_lac():
+    """Le lac : eau noire et calme qui reflète les crêtes, risées par plaques, ronds de poissons, pluie."""
+    m, g = nouveau("M_MLac", tangent_space_normal=False)
+    WP, T, CP = g.poswm(), temps(g), camera(g)
+    pl = pluie(g)
+    N = g.custom(BRUIT + """float2 p=WP.xy*.01; float d=length(CP-WP);
+float risee=smoothstep(.50,.72,s.n(p*.011+float2(T*.011,0))*.65+s.n(p*.037-float2(0,T*.017))*.35);
+float2 n=s.g(p*.55+float2(T*.11,T*.07))*.0035 + s.g(p*1.9+float2(-T*.23,T*.19))*.0022*saturate(1-d/6000.0);
+n+=(s.g(p*2.6+float2(T*.9,T*.4))*.016+s.g(p*6.1-float2(T*1.1,0))*.009)*risee*saturate(1-d/9000.0);
+// ronds : un poisson de temps en temps
+{ float2 c=floor(p/14.0); float h=s.h(c+floor(T/5.0)); if(h>.93){ float2 o=p-(c+.3+.4*s.h2(c))*14.0; float f=frac(T/5.0); float r=length(o); float w=r-f*4.0; n+=o/(r+.01)*sin(w*14.0)*exp(-abs(w)*3.0)*(1-f)*.05; } }
+if(P>.01){ for(int k=0;k<2;k++){ float2 c=floor(p/.45+k*.5); float2 o=frac(p/.45+k*.5)-.5; float h=s.h(c+k*7); float f=frac(T*1.3+h); float dd=length(o)-f*.5; n+=normalize(o+1e-4)*sin(dd*40)*exp(-abs(dd)*22)*(1-f)*.22*P*saturate(1-d/3500.0); }
+ n+=s.g(p*1.3+T*.6)*.02*P; }
+return normalize(float3(-n,1));""", dict(WP=WP, T=T, CP=CP, P=pl), 3, "rides")
+    g.sortie("base", (.004, .006, .005))
+    g.sortie("rug", g.lerp(.012, .06, pl))
+    g.sortie("specular", .5)
+    g.sortie("metal", 0.)
+    g.sortie("normal", N)
+    eau_slw(g, (.0007, .0010, .0008), (.022, .0105, .012))
+    m.set_editor_property("shading_model", SMO.MSM_SINGLE_LAYER_WATER)
+    return fini(m)
+
+
+def maitre_riviere():
+    """Torrent : eau claire qui file sur les galets, remous et écume dans les passages raides et près des bords. UV : travers et long, en m/10."""
+    m, g = nouveau("M_MRiviere", tangent_space_normal=False)
+    WP, T, CP, U = g.poswm(), temps(g), camera(g), g.uv()
+    vc = g.colsommet()
+    pl = pluie(g)
+    r = g.custom(BRUIT + """float2 q=float2(U.x*10.0, U.y*10.0);          // m
+float v=1.1+V.r*1.8;
+float2 a=q*float2(1.6,1.0)-float2(0,T*v), b=q*float2(3.7,2.3)-float2(.4,T*v*1.7);
+float2 n=s.g(a)*.030*(1+2.5*V.r) + s.g(b)*.018*(1+2.0*V.r) + s.g(b*2.3)*.008*saturate(1-length(CP-WP)/2500.0);
+float e=s.n(a*1.7+s.n(b*.7))*.6+s.n(b*2.9)*.4;
+float mousse=smoothstep(.62-.34*V.r-.14*smoothstep(.45,.85,V.g), .86-.30*V.r, e);
+mousse*=saturate(.20+V.r*1.3+smoothstep(.5,.9,V.g)*.5);
+return float4(-n, mousse, 0);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "courant")
+    g.sortie("base", g.lerp((.006, .008, .006), (.55, .60, .60), r.b))
+    g.sortie("rug", g.lerp(.03, .6, r.b))
+    g.sortie("specular", .45)
+    g.sortie("metal", 0.)
+    g.sortie("normal", g.custom("return normalize(float3(N, 1));", dict(N=r.rg), 3, "normale"))
+    eau_slw(g, (.0016, .0019, .0014), (.016, .008, .010))
+    m.set_editor_property("shading_model", SMO.MSM_SINGLE_LAYER_WATER)
+    return fini(m)
+
+
+def maitre_chute():
+    """La cascade : des filets blancs qui tombent en accélérant, translucides, trois nappes."""
+    m, g = nouveau("M_MChute", blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT, two_sided=True)
+    m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    U, T = g.uv(), temps(g)
+    vc = g.colsommet()
+    k = g.custom(BRUIT + """float u=U.x, v=U.y; float c=V.r*7.0;
+float chute=sqrt(v*3.0+.06)*2.4;                    // temps de chute : l'eau accélère
+float f=chute-T*1.55;
+float a=s.n(float2(u*26+c, f*2.2))*.55+s.n(float2(u*63+c, f*5.5))*.45;
+float b=s.n(float2(u*9+c*3, f*1.1-T*.2));
+float bord=smoothstep(0,.22,u)*smoothstep(1,.78,u);
+float al=saturate((a*.75+b*.55-.50)*2.3)*bord*(.55+.45*saturate(v*3));
+al=max(al, smoothstep(.86,1.0,v)*bord*s.n(float2(u*14, f*3))*1.3);
+return float2(saturate(al), a);""", dict(U=U, T=T, V=vc), 2, "filets")
+    g.sortie("base", g.lerp((.55, .62, .66), (.92, .95, .96), k.g_))
+    g.sortie("opacite", k.r * g.sp("Opacite", .92))
+    g.sortie("rug", .35)
+    g.sortie("specular", .4)
+    g.sortie("emis", g.k_((.55, .65, .75)) * k.r * g.lerp(1.0, .04, nuit(g)) * g.sp("Lueur", 90.))
+    return fini(m, "copies")
+
+
+def maitre_embrun():
+    """Embruns de la cascade : disques doux (posés et animés par le greffon), face à la caméra."""
+    m, g = nouveau("M_MEmbrun", blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT, shading_model=SMO.MSM_UNLIT, two_sided=True)
+    U = g.uv()
+    a = g.custom(BRUIT + "float2 c=U-.5; float d=length(c)*2; return saturate(1-d)*saturate(1-d)*(.5+.8*s.n(U*5+T*.3+R*9));",
+                 dict(U=U, T=temps(g), R=X(g, g.n(unreal.MaterialExpressionPerInstanceRandom))), 1, "rond")
+    df = g.n(unreal.MaterialExpressionDepthFade, fade_distance_default=120.)
+    g.lie(a * g.sp("Opacite", .16), df, "Opacity")
+    g.sortie("opacite", X(g, df))
+    g.sortie("emis", g.lerp((.62, .70, .80), (.03, .045, .08), nuit(g)) * g.sp("Lueur", 900.))
+    return fini(m, "copies")
+
+
+MAITRES = dict(sol=("M_MSol", maitre_sol), tex=("M_MTex", maitre_tex), uni=("M_MUni", maitre_uni), flamme=("M_MFlamme", maitre_flamme), vitre=("M_MVitre", maitre_vitre),
+               feuillage=("M_MFeuillage", maitre_feuillage), aiguille=("M_MAiguille", maitre_aiguille), plante=("M_MPlante", maitre_plante), herbe=("M_MHerbe", maitre_herbe),
+               loin=("M_MLoin", maitre_loin), lac=("M_MLac", maitre_lac), riviere=("M_MRiviere", maitre_riviere), chute=("M_MChute", maitre_chute), embrun=("M_MEmbrun", maitre_embrun))
+GENRES = dict(fougere="plante", buisson="plante", roche="tex", ecorce="tex")
+
+
+def materiaux():
+    R = {}
+    forcer = ENV.get("VC_FORCER_MAT", "")
+    for genre, (nom, f) in MAITRES.items():
+        ch = f"{MAT}/{nom}"
+        R[genre] = f() if forcer == "1" or nom in forcer.split(",") or not EAL.does_asset_exist(ch) else unreal.load_asset(ch)
+    if ECHECS:
+        log("échecs du graphe :", ECHECS[-20:])
+    L = json.load(open(UE / "matieres.json", encoding="utf-8"))["matieres"]
+    L["mt_embrun"] = dict(genre="embrun")
+    for n, d in L.items():
+        ch = f"{MAT}/MI_{n}"
+        mi = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(f"MI_{n}", MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        ge = GENRES.get(d["genre"], d["genre"])
+        MEL.set_material_instance_parent(mi, R[ge])
+        S = lambda k, v: MEL.set_material_instance_scalar_parameter_value(mi, k, float(v))
+        V = lambda k, v: MEL.set_material_instance_vector_parameter_value(mi, k, unreal.LinearColor(*[float(q) for q in v[:3]], 1.))
+
+        def tex(q, f):
+            a = texture(f, q)
+            a and MEL.set_material_instance_texture_parameter_value(mi, "Tex" + q, unreal.load_asset(a))
+        if ge == "tex":
+            for q in ("C", "N", "R"):
+                f = d["im"].get(q)
+                if f and Path(f).exists():
+                    tex(q, f)
+            V("Teinte", d.get("teinte", (1, 1, 1))), S("Zoom", d.get("zoom", 1)), S("Mousse", d.get("mousse", 0)), S("Rugosite", d.get("rug", 1)), S("Arm", 1 if d.get("arm", True) else 0)
+        elif ge in ("aiguille", "plante"):
+            tex("C", d["im"]["C"])
+        elif ge == "uni":
+            V("Couleur", d["c"]), S("Rugosite", d["rug"]), S("Metal", d["metal"]), S("Eclat", d["emis"])
+        elif ge == "feuillage":
+            S("Espece", dict(erable=0, bouleau=1, chene=2)[d["espece"]])
+        elif ge == "loin":
+            S("Sapin", 1 if d["espece"] == "sapin" else 0)
+        MEL.update_material_instance(mi)
+        EAL.save_loaded_asset(mi)
+    log(len(L), "instances de matériaux")
+
+
+# ------------------------------------------------------------------ maillages
+ARBRES = ("mt_sapin", "mt_pin", "mt_feuillu", "mt_jeune", "mt_chandelle")
+SOLIDES = ("mt_sol_", "mt_cabane", "mt_moulin", "mt_chapelle", "mt_pont", "mt_ponton", "mt_cloture", "mt_garde", "mt_banc", "mt_panneau", "mt_bloc", "mt_paroi_a", "mt_paroi_b",
+           "mt_paroi_c", "mt_souche", "mt_tronc", "mt_meule", "mt_foyer", "mt_caillou_b")
+COUVERT = ("mt_touffe", "mt_herbe", "mt_fleurs", "mt_jonc", "mt_feuilles", "mt_fougere", "mt_litiere", "mt_arbuste")
+
+
+def maillages():
+    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")
+    esp = {"unreal": unreal}
+    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
+    marque = UE / "importes.json"
+    vus = json.load(open(marque)) if marque.exists() else {}
+    seuls = [q for q in ENV.get("VC_MONTAGNE_MAILLES", "").split(",") if q]
+    fs = []
+    for f in sorted((UE / "fbx").glob("*.fbx"), key=lambda f: f.stat().st_size):
+        sig = [f.stat().st_size, int(f.stat().st_mtime)]
+        if (f.stem.startswith(tuple(seuls))) if seuls else (vus.get(f.stem) != sig or not EAL.does_asset_exist(f"{SM}/SM_{f.stem}")):
+            fs.append((f, sig))
+    log(len(fs), "maillages à importer")
+    for i in range(0, len(fs), 10):
+        L = []
+        for f, _ in fs[i:i + 10]:
+            if EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
+                if f.stem.startswith(("mt_sol_", "mt_eau")):
+                    esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")          # dans le niveau : réimportés en place
+                else:
+                    EAL.delete_asset(f"{SM}/SM_{f.stem}")
+            t = unreal.AssetImportTask()
+            for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True,
+                             factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
+                setattr(t, k, v)
+            L.append(t)
+        AT.import_asset_tasks(L)
+        for f, sig in fs[i:i + 10]:
+            if regle_maillage(f.stem):
+                vus[f.stem] = sig
+        json.dump(vus, open(marque, "w"))
+        unreal.SystemLibrary.collect_garbage()
+        log("importés :", min(i + 10, len(fs)), "/", len(fs))
+
+
+def regle_maillage(n):
+    m = unreal.load_asset(f"{SM}/SM_{n}")
+    if not isinstance(m, unreal.StaticMesh):
+        log("maillage absent :", n)
+        return False
+    muet = unreal.PropertyAccessChangeNotifyMode.NEVER
+    neufs = []
+    for s in m.get_editor_property("static_materials"):
+        k = str(s.get_editor_property("imported_material_slot_name") or s.get_editor_property("material_slot_name"))
+        a = unreal.load_asset(f"{MAT}/MI_{k}") if EAL.does_asset_exist(f"{MAT}/MI_{k}") else None
+        if a:
+            s.set_editor_property("material_interface", a)
+        else:
+            log("matière absente :", n, k)
+        neufs.append(s)
+    m.set_editor_property("static_materials", neufs, muet)
+    b = m.get_editor_property("body_setup")
+    if b:
+        b.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE if n.startswith(SOLIDES) else unreal.CollisionTraceFlag.CTF_USE_DEFAULT, muet)
+    ns = m.get_editor_property("nanite_settings")
+    ns.set_editor_property("enabled", not n.startswith(("mt_eau", "mt_flammes")))
+    if n.startswith(ARBRES + COUVERT):
+        try:
+            ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.VOXELIZE if n.startswith(ARBRES) else unreal.NaniteShapePreservation.PRESERVE_AREA)
+        except Exception as e:
+            log("forme non gardée", n, str(e)[:60])
+    t = m.get_num_triangles(0)
+    ns.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)
+    # le repli sert aux collisions du sol et des murs, et au lancer de rayons (lumière) : entier pour ce qu'on touche, léger pour les arbres
+    ns.set_editor_property("fallback_percent_triangles", 1. if n.startswith(SOLIDES) and t < 200000 else min(1., 24000 / max(1, t)) if n.startswith(ARBRES) else min(1., 6000 / max(1, t)))
+    m.set_editor_property("nanite_settings", ns)
+    EAL.save_loaded_asset(m)
+    return True
+
+
+def sons():
+    fs = sorted((UE / "sons").glob("*.wav"))
+    L = []
+    for f in fs:
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename=str(f), destination_path=JEU + "/Sons", destination_name=f.stem, automated=True, save=True, replace_existing=True).items():
+            setattr(t, k, v)
+        L.append(t)
+    AT.import_asset_tasks(L)
+    log(len(L), "sons")
+
+
+# ------------------------------------------------------------------ niveau : le terrain, les eaux, le ciel ; le reste est posé par VCMontagne
+def niveau():
+    import ciel
+    les, eas = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem), unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    ch = f"{JEU}/L_Montagne"
+    if EAL.does_asset_exist(ch):
+        les.load_level(ch)
+        for a in eas.get_all_level_actors():
+            if not isinstance(a, (unreal.WorldSettings, unreal.Brush)):
+                a.destroy_actor()
+    else:
+        les.new_level(ch, False)
+    ciel.applique_jour({"square": dict(soleil_elevation_deg=32, soleil_azimut_deg=140)})
+    for a in eas.get_all_level_actors():
+        if isinstance(a, unreal.VolumetricCloud):
+            ciel.regle(a.get_component_by_class(unreal.VolumetricCloudComponent), layer_bottom_altitude=2.2, layer_height=3.5)
+        if isinstance(a, unreal.ExponentialHeightFog):
+            ciel.regle(a.get_component_by_class(unreal.ExponentialHeightFogComponent), fog_density=.006, fog_height_falloff=.09, start_distance=3000., volumetric_fog=True, enable_volumetric_fog=True,
+                       volumetric_fog_distance=16000., volumetric_fog_scattering_distribution=.6)
+        if isinstance(a, unreal.SkyAtmosphere):
+            c = a.get_component_by_class(unreal.SkyAtmosphereComponent)
+            ciel.regle(c, aerial_pespective_view_distance_scale=2.2)
+    et = ciel.acteur(unreal.StaticMeshActor, "CielEtoile", (0, 0, 0))
+    c = et.get_component_by_class(unreal.StaticMeshComponent)
+    c.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Sphere.Sphere"))
+    et.set_actor_scale3d(unreal.Vector(40000., 40000., 40000.))
+    c.set_material(0, unreal.load_asset("/Game/Ville/Materiaux/M_CielEtoile"))
+    ciel.regle(c, cast_shadow=False, mobility=unreal.ComponentMobility.MOVABLE, affect_dynamic_indirect_lighting=False, visible_in_ray_tracing=False, visible_in_real_time_sky_captures=False, generate_overlap_events=False)
+    c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    n = 0
+    for f in sorted((UE / "fbx").glob("*.fbx")):
+        if not f.stem.startswith(("mt_sol_", "mt_eau")):
+            continue
+        m = unreal.load_asset(f"{SM}/SM_{f.stem}")
+        if not m:
+            log("absent du niveau :", f.stem)
+            continue
+        a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0))
+        a.set_actor_label(f.stem), a.set_folder_path("Montagne")
+        c = a.get_component_by_class(unreal.StaticMeshComponent)
+        c.set_static_mesh(m)
+        ciel.regle(c, mobility=unreal.ComponentMobility.STATIC)
+        if f.stem.startswith("mt_eau"):
+            c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+            ciel.regle(c, cast_shadow=False, affect_distance_field_lighting=False, visible_in_ray_tracing=False)
+        elif f.stem.startswith("mt_sol_c"):
+            c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        n += 1
+    q = json.load(open(DATA / "montagne.json", encoding="utf-8"))["depart"]
+    ps = eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(q["p"][0] * 100, -q["p"][1] * 100, q["p"][2] * 100), unreal.Rotator(0, 0, -q["cap"]))
+    ps.set_actor_label("Depart")
+    w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    ciel.regle(w.get_world_settings(), kill_z=-8000.)
+    les.save_current_level()
+    log("niveau enregistré,", n, "maillages")
+
+
+if __name__ == "__main__":
+    for q in ENV.get("VC_MONTAGNE", "materiaux,maillages,sons,niveau").split(","):
+        globals()[q]()
+        log("étape finie :", q)
