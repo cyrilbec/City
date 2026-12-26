@@ -73,7 +73,9 @@ PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.0
                       "taille": .87, "fut": .65, "tete": .076, "buste": .085, "sortie": "camille",
                       # coude droit plus écarté (poitrine) ; l'arme portée par la main gauche, qui ne glisse donc jamais dessus
                       "coude_d": (-.26, -.66, -.70), "porte_gauche": True, "visage": "visage.fbx",
-                      "hausse_epaule": 15, "regard": 12, "plaque": (-.05, -.025, 0, .025)}}
+                      "hausse_epaule": 15, "regard": 12, "plaque": (-.05, -.025, 0, .025),
+                      # l'arme un peu écartée (devant, gauche, haut) : sinon la crosse entre dans la hanche et les côtes
+                      "ecart_marche": (.04, -.06, -.02), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04)}}
 
 # ---------------------------------------------------------------- squelette et clips
 
@@ -690,7 +692,7 @@ class Atelier:
             # l'arme descend à hauteur de poitrine, canon relevé vers la gauche, fenêtre tournée vers le haut
             centre = torse.translation + v(.27, -.13, -.085) * rig_t
             q_bas = Quaternion(Z, math.radians(24)) @ C @ Quaternion(Y, math.radians(-14)) @ Quaternion(X, math.radians(-58))
-            arme = mat(arme0.translation.lerp(centre, charge), arme0.to_quaternion().slerp(q_bas, charge))
+            arme = mat(arme0.translation.lerp(centre, charge) + v(*self.rig.fiche.get("ecart_charge", (0, 0, 0))), arme0.to_quaternion().slerp(q_bas, charge))
             pg, qg, _ = self.a_la_poignee(arme)
             qa = arme.to_quaternion()
             fenetre = arme @ self.arme.fenetre
@@ -745,10 +747,10 @@ class Atelier:
             lacet_buste = math.atan2(tour.dot(GAUCHE), tour.dot(AV))
             q = Quaternion(Z, lacet_buste * .5 + math.radians(27 + 2.0 * math.sin(2 * math.pi * u))) @ C \
                 @ Quaternion(Y, math.radians(17 + 1.6 * pas)) @ Quaternion(X, math.radians(-14))
-            arme = mat(torse + v(.200, -.098, -.248 + .006 * pas) * self.rig.fiche["taille"], q)
+            arme = mat(torse + v(.200, -.098, -.248 + .006 * pas) * self.rig.fiche["taille"] + v(*self.rig.fiche.get("ecart_marche", (0, 0, 0))), q)
             releve = {"spine_02": tourne(None, Quaternion(GAUCHE, math.radians(-4))),
                       "neck_01": tourne(None, Quaternion(GAUCHE, math.radians(-6))), "head": tourne(None, Quaternion(GAUCHE, math.radians(-6)))}
-            droite = self.a_la_poignee(arme)[:2] + ((v(-.35, -1.0, -.15), .85),)            # coude écarté : l'avant-bras passe hors de la crosse
+            droite = self.a_la_poignee(arme)[:2] + ((v(*self.rig.fiche.get("coude_marche", (-.35, -1.0, -.15))), .85),)            # coude écarté : l'avant-bras passe hors de la crosse
             W, e = self.image(L, releve, arme, droite, self.au_fut(arme, coude=.3))
             yield {"W": W, "arme": arme, "erreurs": e, "levier": 0.0, "epaulee": False}
 

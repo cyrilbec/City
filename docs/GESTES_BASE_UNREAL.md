@@ -71,8 +71,8 @@ Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus ba
 ```powershell
 python tools/armes_camille_copie.py
 & "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
-& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 12 --controle --film 8
-python tools/armes_base_planche.py 12 camille
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 15 --controle --film 8 --fbx
+python tools/armes_base_planche.py 15 camille
 ```
 
 Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
@@ -87,8 +87,12 @@ Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
 7. à 9. Tête baissée vers le sol, crosse dans la poitrine, peau du cou décollée : cou avancé et regard droit, crosse calée dans la pose.
 10. à 12. Doigts de la main gauche refermés au contact du fût. La main droite garde sa forme fixe : ses doigts sont dans la boucle du levier.
 
-Restes sur Camille : la crosse entre de 4 à 5 cm dans la poitrine à certaines images, l'arme ou la cartouche de 5 à 6 cm au rechargement et à la
-marche, l'œil à 5,7 cm de la ligne de visée pendant le tir. Rien n'est jugé dans Unreal avec ses vêtements.
+13. Export et import dans Unreal : mains à 5–10 cm de la valeur calculée. Unreal ré-étire les os des animations d'un squelette MetaHuman : chaque
+    clip doit avoir le corps de Camille en `retarget_source_asset` (écart nul ensuite).
+14. et 15. Arme qui entrait dans la hanche à la marche (6,5 cm) et dans les côtes au rechargement : arme un peu écartée (0 et 3 cm), coude droit rabattu.
+
+Restes sur Camille : la crosse entre de 3 à 5 cm dans la poitrine (tir, visée, début du rechargement), l'œil à 5,7 cm de la ligne de visée pendant
+le tir, le haut du corps reste raide à la marche.
 
 ## Os d'IK des personnages
 
