@@ -7,6 +7,6 @@ public class VCMenu : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "Slate", "SlateCore" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "RHI", "VCChargement", "VCMeteo", "VCReglages" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "RHI", "VCChargement", "VCDialogue", "VCMeteo", "VCReglages" });
 	}
 }

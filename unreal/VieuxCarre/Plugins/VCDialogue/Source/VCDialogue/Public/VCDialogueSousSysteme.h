@@ -212,7 +212,7 @@ public:
 
 	/** Pour l'interface. */
 	bool AfficherInvite() const;
-	/** Une histoire en cours a ses propres invites : on cache « E Parler » (cinéma, filature...). */
+	/** Appelé par le menu (VCMenu) : cache « E Parler » tant qu'il est à l'écran ou pendant un trajet. */
 	void MasquerInvite(bool bMasquer) { bInviteMasquee = bMasquer; }
 	FString TexteAffiche() const;
 	FString GesteAffiche() const;

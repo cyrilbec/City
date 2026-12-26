@@ -13,6 +13,7 @@
 		{ "Name": "VCMenu", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
 	],
 	"Plugins": [
+		{ "Name": "VCDialogue", "Enabled": true },
 		{ "Name": "VCReglages", "Enabled": true },
 		{ "Name": "VCMeteo", "Enabled": true }
 	]

@@ -3,10 +3,12 @@
 #include "AssetCompilingManager.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -21,6 +23,7 @@
 #include "Modules/ModuleManager.h"
 #include "PipelineStateCache.h"
 #include "SVCMenu.h"
+#include "VCDialogueSousSysteme.h"
 #include "VCHabillage.h"
 #include "VCMeteo.h"
 #include "VCPerfSousSysteme.h"
@@ -612,11 +615,41 @@ bool UVCMenuSousSysteme::Tick(float Dt)
 			FSlateApplication::Get().SetKeyboardFocus(Menu, EFocusCause::SetDirectly);
 		}
 	}
+	if (UVCDialogueSousSysteme* D = GetGameInstance()->GetSubsystem<UVCDialogueSousSysteme>())
+	{
+		D->MasquerInvite(AuMenu());          // pas de « E Parler » derrière le menu, la pause ou un trajet
+	}
 	if (!DossierEssai.IsEmpty())
 	{
 		Essai();
 	}
 	return true;
+}
+
+namespace
+{
+	/** Essai : pose Camille face à la personne la plus proche à qui l'on peut parler, pour voir « E Parler » en promenade. */
+	void ApprocherPersonne(ACharacter* C)
+	{
+		if (!C) { return; }
+		AActor* Proche = nullptr;
+		FVector Q = FVector::ZeroVector;
+		double Min = TNumericLimits<double>::Max();
+		for (TActorIterator<AActor> It(C->GetWorld()); It; ++It)
+		{
+			if (!It->ActorHasTag(TEXT("VC_Dialogue")) || It->ActorHasTag(TEXT("vc_histoire")) || It->IsHidden()) { continue; }
+			const USkeletalMeshComponent* M = It->FindComponentByClass<USkeletalMeshComponent>();
+			const FVector P = M ? M->GetComponentLocation() : It->GetActorLocation();
+			const double L = FVector::Dist2D(P, C->GetActorLocation());
+			if (L < Min && FMath::Abs(P.Z - C->GetActorLocation().Z) < 150.0) { Min = L; Proche = *It; Q = P; }
+		}
+		if (!Proche) { UE_LOG(LogVCMenu, Warning, TEXT("essai : personne à qui parler")); return; }
+		const FVector D = (Q - C->GetActorLocation()).GetSafeNormal2D();
+		const FVector But(Q.X - D.X * 150.0, Q.Y - D.Y * 150.0, C->GetActorLocation().Z + 10.0);
+		const bool bOk = C->TeleportTo(But, D.Rotation(), false, true);
+		if (AController* PC = C->GetController()) { PC->SetControlRotation(D.Rotation()); }
+		UE_LOG(LogVCMenu, Display, TEXT("essai : Camille devant %s, qui était à %.0f cm, posée %d"), *Proche->GetName(), Min, bOk ? 1 : 0);
+	}
 }
 
 void UVCMenuSousSysteme::Essai()
@@ -645,7 +678,7 @@ void UVCMenuSousSysteme::Essai()
 	static const FGeste GESTES[] = {
 		{ TEXT("01_menu"), TEXT("Down Down Right"), 6.0 }, { TEXT("02_soir"), TEXT("Down Right Right Right"), 9.0 }, { TEXT("02b_brouillard"), TEXT("Down Down Enter"), 2.0 }, { TEXT("03_commandes"), TEXT("Escape Up Enter"), 2.0 },
 		{ TEXT("04_reglages"), TEXT("Down Down Down Down Right Left Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down Down"), 1.5 }, { TEXT("05_reglages_bas"), TEXT("Escape"), 1.5 },
-		{ TEXT("06_retour"), TEXT("Up Up Up Up Enter"), 6.0 }, { TEXT("07_jeu"), TEXT("Escape"), 2.0 }, { TEXT("08_pause"), TEXT("Escape"), 2.0 }, { TEXT("09_reprise"), TEXT("O"), 1.5 }, { TEXT("10_reglages_jeu"), TEXT("Escape"), 1.0 },
+		{ TEXT("06_retour"), TEXT("Up Up Up Up Enter"), 6.0 }, { TEXT("07_jeu"), TEXT("Escape"), 2.0 }, { TEXT("08_pause"), TEXT("Escape"), 2.0 }, { TEXT("09_reprise"), TEXT("Approcher"), 3.0 }, { TEXT("09b_invite"), TEXT("O"), 1.5 }, { TEXT("10_reglages_jeu"), TEXT("Escape"), 1.0 },
 	};
 	static const FGeste VERS_GARDEN[] = {          // -VCMenuGarden : choisir « Garden District : l'avenue » au clavier et y aller
 		{ TEXT("g01_menu"), TEXT("Down Left Left Left Left"), 2.0 }, { TEXT("g02_lieu"), TEXT("Up Enter"), 45.0 }, { TEXT("g03_quartier"), TEXT(""), 2.0 },
@@ -664,6 +697,7 @@ void UVCMenuSousSysteme::Essai()
 	FString(Geste.Touches).ParseIntoArray(K, TEXT(" "));
 	for (const FString& X : K)
 	{
+		if (X == TEXT("Approcher")) { ApprocherPersonne(Cast<ACharacter>(Controleur()->GetPawn())); continue; }
 		if (Etat == EEtat::Jeu) { R->SimulerTouche(X); continue; }
 		const FKeyEvent E(FKey(*X), FModifierKeysState(), 0, false, 0, 0);
 		if (!R->EstOuvert() && Menu.IsValid()) { FSlateApplication::Get().SetKeyboardFocus(Menu, EFocusCause::SetDirectly); }
