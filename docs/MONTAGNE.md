@@ -42,11 +42,15 @@ Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) 
 - Unités de lumière : soleil à 10 lux, une surface blanche au soleil vaut environ 2,25. Une émission de 90 ou de 900 donne un aplat blanc.
 - Brume de hauteur : très légère (0,0004 à 0,0026), sinon tout est voilé depuis les crêtes.
 - Sous le couvert : l'exposition monte avec le nombre de troncs voisins et un peu de ciel passe (`LumenSkylightLeaking`).
+- Eau du torrent (`M_MRiviere`, Single Layer Water) : l'entrée « opacité » vaut 1 si rien n'y est branché, et l'eau reste alors une surface opaque vert-gris quels que soient les coefficients. Elle suit l'écume.
+- La vitesse d'un courant ne doit pas dépendre d'une couleur de sommet : avec le temps qui grandit, l'écume dessine les courbes de niveau de cette couleur.
+- Rocher en triplanaire : la face tournée vers x se lit en (y, z), celle vers y en (x, z) ; inversées, elles donnent des rayures horizontales « en bois ».
+- L'import FBX retourne v : dans les matières d'eau, la distance le long du courant est `1 - U.y`.
 - `montagne_export.py` ne réécrit que les FBX dont la géométrie a changé (`out/montagne/ue/empreintes.json`).
 
 ## Points de vue
 
-Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule.
+Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pas renuméroter pour que les itérations se comparent : 01-03 belvédère (matin, aube, couchant), 04-06 lac, 07 cascade, 08 torrent, 09 moulin, 10 sentier, 11 sous-bois, 12 pré et chapelle, 13 cabane, 14-15 intérieur, 16 nuit, 17 pluie, 18 crête, 19 départ, 20 aérienne, 21 cabane au crépuscule, 22 intérieur de la chapelle, 23 ressauts du torrent, 24 bief du moulin.
 
 ## Performances
 
@@ -54,13 +58,19 @@ Jeu fixe dans `Data/montagne/vues.json` (écrit par `montagne_vie.py`), à ne pa
 
 Mesuré le 26/12 (3440x1440, préréglage 1, temps dégagé, huit points) : 55 à 57 images/s, temps GPU 16,8 à 17,6 ms. La marge est mince : tout ajout de l'itération 1 doit être remesuré.
 
-## Points faibles à reprendre (M2), du plus visible au moins visible
+## Itération 1 (M2, 26/12)
 
-1. Torrent : canal droit et régulier aux talus de galets étirés, écume en confettis. Il lui faut des méandres, des blocs en lit, de petites chutes.
-2. Parois du terrain : lèvre du belvédère et pan derrière la cascade lisses et rayés (texture étirée), lus comme du bois.
-3. Moulin et chapelle : murs en damier (joints trop réguliers), sacs en polyèdres, chapelle trop simple et sans intérieur.
-4. Sol : aplats jaune et vert des clairières, vu de haut le pré est rayé ; manquent cailloux, racines, touffes.
-5. Automne trop saturé et uniforme face aux photos : ajouter des arbres nus, des bruns, des taches sombres ; lointains plus bleus et mieux étagés.
-6. Lumière : couchant et intérieur de cabane très orangés ; midi un peu délavé depuis les crêtes.
-7. Cabane : bardeaux et pierre de cheminée à éclaircir (bois gris vieilli sur les photos).
-8. Cascade : une seule chute droite ; ressauts sur des blocs, rochers mouillés sombres.
+Torrent refait (méandres, ressauts, barres de blocs, galets au fond et sur la ligne d'eau, eau claire et ambrée, écume étirée), cascade en trois ressauts sur blocs mouillés, moulin et chapelle remodelés (moellons, bardage à clins, sacs, bief à auge ; chapelle ouverte et meublée, petit cimetière), roche projetée sur trois plans, sol moins uniforme, automne plus brun avec arbres nus, lointains plus bleus, lampes et balance des blancs moins orangées. Planche et avant/après : `out/montagne/essais/m2/`.
+
+## Points faibles à reprendre (M3), du plus visible au moins visible
+
+1. Sous-bois et sentiers : fougères, herbes et conifères trop verts et lisses ; feuilles mortes en découpes plates ; terre unie où racines et humus se voient peu.
+2. Vues depuis les crêtes : midi laiteux, canopée mouchetée et uniforme, arbres nus peu lisibles au loin.
+3. Torrent : écume en plaques striées sans relief ; bord de l'eau en segments droits (grille de 2 m) ; ni feuilles flottantes ni bois en travers.
+4. Cascade : blocs au même maillage répété, pans lisses et pâles de part et d'autre, embruns peu visibles, lèvre plate.
+5. Sentiers et abords du moulin presque blancs en plein soleil.
+6. Lac : surface opaque (l'entrée « opacité » n'y est pas branchée), aucun fond visible près des rives.
+7. Cabane : bardeaux et cheminée encore sombres dehors ; intérieur et crépuscule restent chauds.
+8. Chapelle : intérieur propre mais nu et froid.
+
+Non vérifié : le sens d'écoulement du torrent et de la cascade en mouvement (les captures sont fixes).

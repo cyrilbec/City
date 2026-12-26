@@ -17,7 +17,7 @@ def tourne(o, cap, x, y):
     return (o[0] + c * x - s * y, o[1] + s * x + c * y)
 
 
-def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVEDERE):
+def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVEDERE, marches=()):
     h = lambda x, y: float(pres.lire(x, y))
     copies, boites, lampes, sons, gens, marcheurs, betes, lieux = {}, [], [], [], [], [], [], []
 
@@ -32,28 +32,47 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     cab = (*LIEUX["cabane"], zb["cabane"] + 0.05)
     pose("mt_cabane", cab[0], cab[1], cab[2], CABANE_CAP)
     pose("mt_flammes", cab[0], cab[1], cab[2], CABANE_CAP)
-    for dx, dy, z, w, t, r, g in ((-1.95, 0.9, 1.0, 9.0, 1800, 9, "toujours"), (0.9, -0.55, 1.5, 3.0, 2200, 7, "toujours"), (1.6, 1.5, 2.1, 1.5, 2400, 6, ""),
-                                  (0.0, 0.0, 2.2, 1.4, 6500, 7, "jour"), (-0.9, -3.4, 2.1, 2.5, 2100, 8, "")):
+    for dx, dy, z, w, t, r, g in ((-1.95, 0.9, 1.0, 8.0, 2500, 9, "toujours"), (0.9, -0.55, 1.5, 3.0, 3100, 7, "toujours"), (1.6, 1.5, 2.1, 1.5, 3200, 6, ""),
+                                  (0.0, 0.0, 2.2, 1.4, 6500, 7, "jour"), (-0.9, -3.4, 2.1, 2.5, 2800, 8, "")):
         lampes.append(dict(p=local(cab, CABANE_CAP, dx, dy, z), w=w, t=t, r=r, g=g))
     feu = local(cab, CABANE_CAP, -2.25, 0.85, 0.35)
     sons.append(dict(nom="mt_feu", p=feu, vol=0.8, rayon=1.0, portee=9, quand=""))
     for nom, cap, nm in (("cabane2", math.radians(-35), "mt_cabane_b"), ("cabane3", math.radians(160), "mt_cabane_c")):
         o = (*LIEUX[nom], zb[nom] + 0.05)
         pose(nm, o[0], o[1], o[2], cap)
-        lampes.append(dict(p=local(o, cap, 0.0, -2.9, 2.1), w=2.5, t=2100, r=8, g=""))
+        lampes.append(dict(p=local(o, cap, 0.0, -2.9, 2.1), w=2.5, t=2700, r=8, g=""))
     mo = (*LIEUX["moulin"], zb["moulin"] + 0.05)
     # la roue trempe dans le torrent : le moulin lui présente son pignon droit
     i = int(np.argmin(np.hypot(torrent[:, 0] - mo[0], torrent[:, 1] - mo[1])))
     cap_mo = math.atan2(torrent[i, 1] - mo[1], torrent[i, 0] - mo[0])          # +x local vers l'eau
     pose("mt_moulin", mo[0], mo[1], mo[2], cap_mo)
+    pose("mt_flume_eau", mo[0], mo[1], mo[2], cap_mo)
     roue = local(mo, cap_mo, 4.9, 0.0, 1.55)
     lampes.append(dict(p=local(mo, cap_mo, 0.0, -3.6, 2.4), w=3.0, t=2200, r=10, g=""))
     sons.append(dict(nom="mt_roue", p=roue, vol=0.7, rayon=2.0, portee=30, quand=""))
     ch = (*LIEUX["chapelle"], zb["chapelle"] + 0.05)
     cap_ch = math.radians(12)
     pose("mt_chapelle", ch[0], ch[1], ch[2], cap_ch)
-    lampes.append(dict(p=local(ch, cap_ch, 0.0, -5.6, 2.6), w=3.0, t=2200, r=10, g=""))
-    lampes.append(dict(p=local(ch, cap_ch, 0.0, 0.0, 2.6), w=5.0, t=2400, r=10, g=""))
+    lampes.append(dict(p=local(ch, cap_ch, 0.0, -5.6, 2.6), w=3.0, t=2800, r=10, g=""))
+    lampes.append(dict(p=local(ch, cap_ch, 0.0, -0.4, 2.7), w=4.0, t=2400, r=10, g=""))
+    lampes.append(dict(p=local(ch, cap_ch, 0.0, 2.2, 2.9), w=1.6, t=5200, r=8, g="jour"))
+    lampes.append(dict(p=local(ch, cap_ch, 1.15, 3.4, 1.8), w=0.8, t=1900, r=5, g="toujours"))
+    # le petit cimetière, à l'ouest de la chapelle, dans sa palissade
+    alea_c = np.random.default_rng(12)
+    for ligne in range(3):
+        for col in range(5):
+            if alea_c.random() < 0.2:
+                continue
+            x, y = tourne(ch[:2], cap_ch, -8.0 - ligne * 2.1 + alea_c.uniform(-0.2, 0.2), -2.6 + col * 1.45 + alea_c.uniform(-0.2, 0.2))
+            pose(f"mt_stele_{'abc'[int(alea_c.integers(3))]}", x, y, None, cap_ch + math.pi / 2 + alea_c.uniform(-0.08, 0.08), alea_c.uniform(0.85, 1.15))
+    enclos = ((-6.4, -4.2), (-13.6, -4.2), (-13.6, 4.8), (-6.4, 4.8))
+    for i, (a_, b_) in enumerate(zip(enclos, enclos[1:] + enclos[:1])):
+        n_ = max(1, int(round(math.dist(a_, b_) / 3.0)))
+        for k in range(n_):
+            if i == 3 and k == 1:          # le portillon
+                continue
+            (x0, y0), (x1, y1) = [tourne(ch[:2], cap_ch, a_[0] + (b_[0] - a_[0]) * t / n_, a_[1] + (b_[1] - a_[1]) * t / n_) for t in (k, k + 1)]
+            pose("mt_palis", (x0 + x1) / 2, (y0 + y1) / 2, min(h(x0, y0), h(x1, y1)), math.atan2(y1 - y0, x1 - x0), 1.0, math.hypot(x1 - x0, y1 - y0) / 3.0)
 
     # ---------------- ponts, ponton, barque
     for q in ponts:
@@ -113,7 +132,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         pose("mt_meule", x, y, None, c)
     camp = local(cab, CABANE_CAP, -3.5, -7.0)
     pose("mt_foyer", camp[0], camp[1], None, 0.0)
-    lampes.append(dict(p=[camp[0], camp[1], h(camp[0], camp[1]) + 0.5], w=4.0, t=1800, r=10, g=""))
+    lampes.append(dict(p=[camp[0], camp[1], h(camp[0], camp[1]) + 0.5], w=3.2, t=2400, r=10, g=""))
     for nom, p, c in (("mt_panneau_depart", (-915, -103), 0.2), ("mt_panneau_moulin", (-488, -74), 1.2), ("mt_panneau_cascade", (452, 172), 2.7), ("mt_panneau_guetteur", (-420, 40), 0.6)):
         d = np.hypot(sent[:, 0] - p[0], sent[:, 1] - p[1])
         q = sent[int(np.argmin(d))]
@@ -167,7 +186,13 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         sons.append(dict(nom="mt_vent", p=[x, y, h(x, y) + 6], vol=0.6, rayon=25.0, portee=90, quand=""))
 
     # ---------------- embruns de la cascade, brumes du matin (lac, torrent, creux)
-    embruns = [dict(p=[lx, ly - 4.0, 13.6], r=5.5, n=240, h=5.5)]
+    cx, cy = CHUTE["levre"]
+    embruns = [dict(p=[cx, cy - 12.5, 13.6], r=4.8, n=210, h=5.0), dict(p=[cx, cy - 7.0, 24.8], r=3.2, n=80, h=2.6), dict(p=[cx, cy - 2.2, 36.0], r=2.6, n=60, h=2.2)]
+    for k, hm in marches:          # un peu d'écume en l'air aux plus grands ressauts du torrent
+        if hm > 0.45 and -1100 < torrent[k, 0] < 0:
+            q = torrent[min(k + 1, len(torrent) - 1)]
+            embruns.append(dict(p=[round(float(q[0]), 2), round(float(q[1]), 2), round(float(q[2]), 2)], r=1.1, n=6, h=round(min(1.1, 0.3 + hm), 2)))
+    embruns.append(dict(p=local(mo, cap_mo, 4.9, -2.0, -0.4), r=0.5, n=6, h=0.45))
     brumes = []
     r = np.random.default_rng(9)
     for x, y, z, d, k in ((170, -20, -3, 170, 1.0), (40, 20, -2, 90, 0.8), (320, -60, -2, 110, 0.9), (-300, 0, 2, 100, 0.7), (-620, -40, 8, 120, 0.8), (640, -60, -8, 160, 1.0),
@@ -194,7 +219,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
         boites.append([cx, cy, 150.0, dx, dy, 250.0, 0.0])
 
     maisons = []
-    for o, cap, demi, haut in ((cab, CABANE_CAP, (2.9, 2.3), 2.9),):
+    for o, cap, demi, haut in ((cab, CABANE_CAP, (2.9, 2.3), 2.9), ((ch[0], ch[1], ch[2] + 0.35), cap_ch, (2.8, 4.3), 3.6)):
         maisons.append(dict(c=[o[0], o[1], o[2]], cap=cap, demi=list(demi), haut=haut))
 
     # ---------------- vues d'essai numérotées (les mêmes à chaque itération)
@@ -239,6 +264,15 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVED
     vue("19_depart", dp[0] + 7, dp[1] - 3, None, (dp[0] - 30, dp[1] + 12), 0, 10.0, 72)
     vue("20_aerienne", -640, -560, 330.0, (240, 160), -17, 10.0, 75)
     vue("21_crepuscule_cabane", *tourne(cab[:2], CABANE_CAP, -10.0, -7.5), None, (cab[0], cab[1]), 3, 18.7, 70)
+    x, y = tourne(ch[:2], cap_ch, 0.35, -3.9)
+    a = local(ch, cap_ch, -0.2, 3.0)
+    vue("22_chapelle_dedans", x, y, ch[2] + 0.4 + 1.6, (a[0], a[1]), -5, 14.0, 82, 6)
+    k = int(np.argmin(np.abs(torrent[:, 0] + 640)))
+    q, q2 = torrent[k], torrent[max(k - 14, 0)]
+    vue("23_torrent_ressauts", q[0], q[1], float(q[2]) + 2.6, (q2[0], q2[1]), -13, 15.0, 66)
+    x, y = tourne(mo[:2], cap_mo, 13.0, 9.0)
+    a = local(mo, cap_mo, 3.0, 2.0)
+    vue("24_moulin_bief", x, y, None, (a[0], a[1]), 6, 9.8, 72)
     (DATA / "vues.json").write_text(json.dumps(dict(vues=vues), ensure_ascii=False, indent=1), encoding="utf-8")
 
     return dict(copies=copies, boites=boites, lampes=lampes, sons=sons, gens=gens, marcheurs=marcheurs, betes=betes, vautours=vautours, lieux=lieux, depart=depart,

@@ -24,6 +24,7 @@ A = RACINE / "assets"
 T0 = time.time()
 MATIERES = {}
 FAITS = {}
+FIL_V = {"mt_clin", "mt_bois_gris", "mt_bardeau", "mt_toit_sombre", "mt_planche_grise", "mt_bois_mouille"}          # photos au fil du bois vertical
 
 
 def log(*a):
@@ -97,16 +98,18 @@ class M:
                  ([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], 1, 2), ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], 1, 2),
                  ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], 0, 1), ([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)], 0, 1))
         V, F, UV = [], [], []
-        # le fil du bois suit le plus grand côté
+        # chaque pièce prend un autre morceau de la photo ; le fil du bois suit le plus grand côté
+        du, dv = (x0 * 7.31 + y0 * 3.77 + z0 * 5.13) % 4.0, (x0 * 2.91 + y1 * 1.73 + z0 * 8.3) % 4.0
+        fil_v = getattr(mat, "name", "") in FIL_V
         dims = (abs(x1 - x0), abs(y1 - y0), abs(z1 - z0))
         long_ = int(np.argmax(dims))
         for q, (pts, i, j) in enumerate(faces):
-            if j == long_:
+            if (j == long_) != fil_v and long_ in (i, j):
                 i, j = j, i
             k = len(V)
             V += pts
             F += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
-            uv = [(p[i], p[j]) for p in pts]
+            uv = [(p[i] + du, p[j] + dv) for p in pts]
             UV += [(uv[0], uv[1], uv[2]), (uv[0], uv[2], uv[3])]
         V = np.array(V, np.float32)
         if rot is not None:
@@ -237,8 +240,12 @@ def exporte(ob, nom=None):
 APERCU = None
 
 
-def fait(m, nom, **kw):
-    exporte(m.objet(nom, **kw), nom)
+def fait(m, nom, decime=0, **kw):
+    ob = m.objet(nom, **kw)
+    if decime and len(ob.data.polygons) > decime:
+        md = ob.modifiers.new("d", "DECIMATE")
+        md.ratio = decime / len(ob.data.polygons)
+    exporte(ob, nom)
 
 
 # ------------------------------------------------------------------ terrain
@@ -315,6 +322,77 @@ def lot_sol():
 
 
 # ------------------------------------------------------------------ eaux
+def ruban(C, ds, pot, nom, mat, large=1.2, origine=None):
+    """Ruban d'eau le long de C (x, y, z, demi-largeur) ; pot (n, k) : écume attendue (couleur R) ; UV en mètres (en travers, le long)."""
+    P = C[:, :2]
+    k = pot.shape[1]
+    t = np.gradient(P, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    n = np.stack([-t[:, 1], t[:, 0]], 1)
+    uu = np.linspace(-1, 1, k)
+    w = C[:, 3] * large
+    XY = P[:, None, :] + n[:, None, :] * (uu[None, :] * w[:, None])[..., None]
+    V = np.concatenate([XY, np.broadcast_to(C[:, 2, None, None], (len(P), k, 1))], 2).reshape(-1, 3)
+    if pot.ndim == 2:          # les remous bombent un peu la surface aux ressauts
+        V[:, 2] += (pot * 0.07 * np.sin(XY[..., 0] * 7.3 + XY[..., 1] * 5.1) * np.cos(XY[..., 0] * 3.7 - XY[..., 1] * 6.9)).ravel()
+    col = np.stack([pot, np.broadcast_to(np.abs(uu), pot.shape), np.zeros(pot.shape)], 2).reshape(-1, 3)
+    uv = np.stack([uu[None, :] * w[:, None], np.broadcast_to(ds[:, None], pot.shape)], 2).reshape(-1, 2)
+    idx = np.arange(len(P) * k).reshape(len(P), k)
+    a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+    F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
+    va, vb, vc = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    dessous = ((vb - va)[:, 0] * (vc - va)[:, 1] - (vb - va)[:, 1] * (vc - va)[:, 0]) < 0
+    F[dessous] = F[dessous][:, ::-1]
+    m = M()
+    m.ajoute(V, F, uv[F], mat, col[F])
+    fait(m, nom)
+
+
+def torrent(d, riv):
+    """Le torrent en tronçons de 60 m (élimination hors champ) ; l'écume attendue vient des ressauts et du sillage des blocs qui affleurent."""
+    C0 = d["torrent"]
+    ds0 = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C0[:, :2], axis=0), axis=1))])
+    proche = (C0[:, 0] > -1200) & (C0[:, 0] < 60)
+    s0 = float(ds0[proche][0])
+    loin_ = np.arange(0, s0, 2.0)
+    ds = np.concatenate([loin_, np.arange(s0, ds0[-1], 0.33)])
+    C = np.stack([np.interp(ds, ds0, C0[:, j]) for j in range(4)], 1)
+    k = 21
+    uu = np.linspace(-1, 1, k)
+    pot = np.zeros((len(ds), k))
+    t = np.gradient(C[:, :2], axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    nn = np.stack([-t[:, 1], t[:, 0]], 1)
+    XY = C[:, None, :2] + nn[:, None, :] * (uu[None, :] * (C[:, 3] * 1.2)[:, None])[..., None]
+    for i, h in d["marches"]:
+        i = int(i)
+        if h <= 0:
+            continue
+        bas = float(ds0[min(i + 2, len(ds0) - 1)])
+        x = ds - bas
+        fort = min(1.0, 0.45 + h)
+        f = np.where(x < 0, np.clip(1 + (x + 1.8) / 0.8, 0, 1) * (x > -2.6), np.exp(-x / (1.2 + 2.2 * fort))) * fort
+        trav = 0.75 + 0.25 * np.sin(uu * 6.3 + i) * np.cos(uu * 11.1 - i * 0.7)
+        pot = np.maximum(pot, f[:, None] * trav[None, :])
+    for bx_, by_, dia in np.load(PLAN / "blocs_eau.npy"):
+        j = int(np.argmin((C[:, 0] - bx_) ** 2 + (C[:, 1] - by_) ** 2))
+        a, b = max(0, j - 12), min(len(ds), j + 34)
+        rel = XY[a:b] - (bx_, by_)
+        lg = rel @ t[j]
+        tr = rel @ nn[j]
+        r = dia * 0.5
+        sillage = (lg > 0) * np.exp(-np.maximum(lg - r, 0) / (0.4 + 1.2 * r)) * np.exp(-(tr / (r * 0.85 + 0.16 * np.maximum(lg, 0))) ** 4)
+        coussin = np.exp(-((np.hypot(lg, tr) - r * 1.05) / 0.22) ** 2) * np.where(lg < 0, 1.0, 0.55)
+        pot[a:b] = np.maximum(pot[a:b], np.maximum(sillage * 0.62, coussin * 0.7) * min(1.0, 0.45 + dia * 0.45))
+    pas = int(60 / 0.33)
+    n0 = len(loin_)
+    bouts = [0] + list(range(n0, len(ds) - 20, pas)) + [len(ds) - 1]
+    for q, (i0, i1) in enumerate(zip(bouts, bouts[1:])):
+        ruban(C[i0:i1 + 1], ds[i0:i1 + 1], pot[i0:i1 + 1], f"mt_eau_torrent_{q:02d}", riv)
+    f = SORTIE / "fbx" / "mt_eau_torrent.fbx"
+    f.exists() and f.unlink()
+
+
 def lot_eau():
     d = np.load(PLAN / "terrain.npz")
     from montagne_plan import lac_dist, CHUTE
@@ -343,39 +421,13 @@ def lot_eau():
     m.ajoute(V[u], inv[F], V[F][:, :, :2] / 10.0, lac, col[F])
     fait(m, "mt_eau_lac")
 
-    def ruban(C, nom, large=1.25, z_add=0.0):
-        P = C[:, :2]
-        t = np.gradient(P, axis=0)
-        t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
-        n = np.stack([-t[:, 1], t[:, 0]], 1)
-        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-        pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(s), 0.1) * 12, 0, 1)
-        k = 9
-        V, col, uv = [], [], []
-        for i in range(len(P)):
-            for j in range(k):
-                uu = j / (k - 1) * 2 - 1
-                p = P[i] + n[i] * uu * C[i, 3] * large
-                V.append((p[0], p[1], C[i, 2] + z_add))
-                col.append((pente[i], abs(uu), 0))
-                uv.append((uu * C[i, 3] * large, s[i]))
-        F = []
-        for i in range(len(P) - 1):
-            for j in range(k - 1):
-                a_ = i * k + j
-                F += [(a_, a_ + 1, a_ + k + 1), (a_, a_ + k + 1, a_ + k)]
-        F = np.array(F)
-        V, col, uv = np.array(V), np.array(col), np.array(uv)
-        # le ruban doit regarder vers le haut
-        va, vb, vc = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
-        dessous = ((vb - va)[:, 0] * (vc - va)[:, 1] - (vb - va)[:, 1] * (vc - va)[:, 0]) < 0
-        F[dessous] = F[dessous][:, ::-1]
-        mm = M()
-        mm.ajoute(V, F, uv[F], riv, col[F])
-        fait(mm, nom)
+    for nom in ("emissaire", "ruisseau_bas", "ruisseau_haut"):
+        C = d[nom]
+        ds = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C[:, :2], axis=0), axis=1))])
+        pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(ds), 0.1) * 6, 0, 1)
+        ruban(C, ds, np.repeat(pente[:, None], 9, 1), f"mt_eau_{nom}", riv)
 
-    for nom in ("torrent", "emissaire", "ruisseau_bas", "ruisseau_haut"):
-        ruban(d[nom], f"mt_eau_{nom}")
+    torrent(d, riv)
 
     # la vasque : une eau presque calme sur le creux au pied de la chute (le sol qui l'entoure en dessine le bord)
     lx, ly = CHUTE["levre"]
@@ -397,29 +449,51 @@ def lot_eau():
     mm.ajoute(np.array(V), np.array(F), np.array(uv)[np.array(F)], riv, np.array(col)[np.array(F)])
     fait(mm, "mt_eau_vasque")
 
-    # la cascade : trois nappes courbes de la lèvre à la vasque (UV : u en travers, v de haut en bas)
+    chute_eau(d, chute)
+
+
+def chute_eau(d, mat):
+    """La cascade suit le profil des trois ressauts : voiles en chute, coulées sur les bancs, filets de côté.
+    UV en mètres (en travers, le long depuis le haut du voile) ; couleur R : cœur du filet (0 au bord), V : écume, B : coulée sur un banc."""
+    from montagne_plan import CHUTE
     lx, ly = CHUTE["levre"]
     haut = float(d["ruisseau_haut"][-1, 2]) + 0.05
-    bas_z = 13.5
+    prof = [(dy, haut if z is None else (haut + z if z < 0 else z)) for dy, z in CHUTE["profil"]]
     m = M()
     r = np.random.default_rng(3)
-    for couche, (larg, avance, dz) in enumerate(((3.4, 0.0, 0.0), (2.3, 0.55, -0.1), (4.4, -0.3, -0.25))):
-        nu, nv = 25, 60
-        u = np.linspace(-1, 1, nu)
-        v = np.linspace(0, 1, nv)
-        U, Vv = np.meshgrid(u, v)
-        Xs = lx + U * larg * (0.55 + 0.75 * Vv ** 0.8) + 0.35 * np.sin(U * 9 + Vv * 17 + couche) * Vv
-        arc = np.minimum(Vv * 7, 1.0)
-        Ys = ly + 1.6 - 1.9 * np.sin(arc * np.pi / 2) - (avance + 3.6) * Vv ** 1.6 + 0.25 * np.sin(U * 13 + couche * 2) * Vv
-        Zs = haut + dz - (haut + dz - bas_z) * np.clip((Vv - 0.04) / 0.96, 0, 1) ** 1.15
-        V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
-        idx = np.arange(nu * nv).reshape(nv, nu)
-        a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
-        F = np.concatenate([np.stack([a, e, c], 1), np.stack([a, c, b], 1)])
-        uv = np.stack([(U.ravel() + 1) / 2, Vv.ravel()], 1)
-        col = np.zeros((len(V), 3))
-        col[:, 0] = couche / 2.0
-        m.ajoute(V, F, uv[F], chute, col[F])
+    #        décalage en x (haut, bas), demi-largeur (haut, bas), avancée, tronçons suivis
+    filets = ((0.0, 0.2, 1.7, 2.6, 0.0, range(6)), (-0.5, -1.3, 1.1, 2.0, 0.28, range(6)), (0.9, 1.7, 0.9, 1.7, 0.16, range(6)),
+              (-2.3, -4.2, 0.35, 0.9, -0.1, range(2, 6)), (2.6, 4.4, 0.45, 1.0, -0.15, range(1, 4)), (3.4, 5.3, 0.3, 0.8, 0.0, range(4, 6)), (0.2, -0.3, 2.4, 3.8, -0.3, range(4, 6)))
+    for f, (x0, x1, w0, w1, av, qui) in enumerate(filets):
+        for q in qui:
+            (ya, za), (yb, zb) = prof[q], prof[q + 1]
+            plat = za - zb < 1.5
+            h = za - zb
+            nv = max(8, int(max(h, abs(yb - ya)) / 0.3))
+            nu = max(7, int((w0 + w1) / 0.28)) | 1
+            u = np.linspace(-1, 1, nu)
+            v = np.linspace(0, 1, nv)
+            U, V_ = np.meshgrid(u, v)
+            av_g = (q + V_) / 6.0          # avancement d'ensemble, pour l'élargissement
+            demi = w0 + (w1 - w0) * av_g
+            xc = x0 + (x1 - x0) * av_g + 0.22 * np.sin(V_ * 5 + f * 2.1 + q)
+            Xs = lx + xc + U * demi * (1 + 0.14 * np.sin(V_ * 11 + U * 3 + f))
+            if plat:
+                Ys = ly + ya + (yb - ya) * V_ + 0.22 * np.sin(U * 7 + f) * np.sin(V_ * np.pi)
+                Zs = za + (zb - za) * V_ + 0.10 * np.sin(U * 9 + V_ * 13 + f) * np.sin(V_ * np.pi) + 0.04
+            else:          # la nappe quitte le bord et se redresse : y vite, z de plus en plus vite
+                Ys = ly + ya + (yb - ya) * np.sin(np.minimum(V_ * 1.6, 1) * np.pi / 2) - av * np.sin(V_ * np.pi / 2) + 0.18 * np.sin(U * 13 + f * 2) * V_
+                Zs = za - h * V_ ** 1.55
+            V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
+            idx = np.arange(nu * nv).reshape(nv, nu)
+            a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+            F = np.concatenate([np.stack([a, e, c], 1), np.stack([a, c, b], 1)])
+            long_ = (np.hypot(Ys - Ys[0], Zs - Zs[0])).ravel()
+            uv = np.stack([(U * demi).ravel() + f * 7.3 + q * 3.1, long_], 1)
+            coeur = 1 - np.abs(U) ** 2.2
+            ecume = np.full_like(V_, 0.8) if plat else np.maximum(np.clip((V_ - 0.62) / 0.38, 0, 1), np.clip(1 - V_ / 0.07, 0, 1) * 0.6)
+            col = np.stack([coeur.ravel(), ecume.ravel(), np.full(len(V), 1.0 if plat else 0.0)], 1)
+            m.ajoute(V, F, uv[F], mat, col[F])
     fait(m, "mt_eau_chute")
 
 
@@ -571,7 +645,7 @@ def rameau(genre, taille, nb, rng):
     return [np.concatenate(x).astype(np.float32) for x in (Vs, Fs, UVs, Cs)]
 
 
-def feuillu(nom, genre, graine, hauteur, fut, etalement, n_rameaux, feuille, par_rameau=34, port="rond"):
+def feuillu(nom, genre, graine, hauteur, fut, etalement, n_rameaux, feuille, par_rameau=34, port="rond", nu=False):
     rng = np.random.default_rng(graine)
     bark = photo("mt_ecorce_" + ("bouleau" if genre == "bouleau" else "feuillu"), "bark_brown_02", teinte=(1.9, 1.85, 1.75) if genre == "bouleau" else (0.85, 0.8, 0.75), echelle=1.6, mousse=0.25)
     fmat = matiere(f"mt_feuille_{genre}", "feuillage", espece=genre)
@@ -619,6 +693,18 @@ def feuillu(nom, genre, graine, hauteur, fut, etalement, n_rameaux, feuille, par
                 bouts.append((q, d2, portee))
     bouts.append((tr[-1], np.array([1.0, 0, 0]), etalement))
     bouts.append((tr[-1] + (0, 0, hauteur * 0.08), np.array([0, 1.0, 0]), etalement))
+    if nu:          # sans feuilles : la ramure fine, en gerbes au bout de chaque branche
+        for p, d, portee in bouts:
+            for _ in range(9):
+                a = math.atan2(d[1], d[0]) + (rng.random() - 0.5) * 2.4
+                L = hauteur * (0.035 + 0.06 * rng.random())
+                v = np.array([math.cos(a), math.sin(a), rng.uniform(-0.15, 1.1)])
+                q = p + v / np.linalg.norm(v) * L
+                milieu = (p + q) / 2 + (rng.random(3) - 0.5) * L * 0.35
+                m.tube([p, milieu, q], [r0 * 0.085, r0 * 0.05, r0 * 0.012], bark, 3, 1.0, bout=False)
+                for _ in range(2):
+                    q2 = milieu + (rng.random(3) - (0.5, 0.5, 0.2)) * L * 0.9
+                    m.tube([milieu, q2], [r0 * 0.035, r0 * 0.008], bark, 3, 1.0, bout=False)
     modeles = [rameau(genre, feuille, par_rameau, rng) for _ in range(5)]
     for i in range(n_rameaux):
         p, d, portee = bouts[rng.integers(len(bouts))]
@@ -655,6 +741,25 @@ def lot_arbres():
     feuillu("mt_feuillu_b", "bouleau", 2, 18.5, 6.0, 3.9, 1200, 0.19, par_rameau=30, port="pointu")
     feuillu("mt_feuillu_c", "chene", 3, 15.5, 3.6, 6.6, 1700, 0.23, par_rameau=30)
     feuillu("mt_jeune_feuillu", "erable", 4, 8.0, 1.6, 2.7, 380, 0.16, port="pointu")
+
+    feuillu("mt_feuillu_nu", "bouleau", 5, 16.5, 4.5, 4.6, 0, 0.19, port="pointu", nu=True)
+    feuillu("mt_feuillu_nu_b", "chene", 6, 14.0, 3.4, 5.8, 0, 0.23, nu=True)
+
+    # arbre nu au loin : quelques branches
+    r = np.random.default_rng(9)
+    m = M()
+    ln = matiere("mt_loin_nu", "loin", espece="nu")
+    m.tube([(0, 0, -0.5), (0.2, 0.1, 9), (0.1, 0.3, 14.5)], [0.34, 0.2, 0.05], ln, 4, col=(0.5, 0.5, 0.0), bout=False)
+    for i in range(16):
+        z = 5 + 9 * r.random()
+        a = i * 2.4
+        L = 1.6 + 3.6 * r.random() * (1 - (z - 5) / 14)
+        q = np.array((math.cos(a) * L, math.sin(a) * L, z + L * 0.7))
+        m.tube([(0, 0, z), q], [0.13, 0.03], ln, 3, col=(r.random(), 0.6, 0.0), bout=False)
+        for k in range(3):
+            p0 = np.array((0, 0, z)) + (q - (0, 0, z)) * (0.35 + 0.25 * k)
+            m.tube([p0, p0 + (r.random(3) - (0.5, 0.5, 0.1)) * 2.2], [0.05, 0.015], ln, 3, col=(r.random(), 0.8, 0.0), bout=False)
+    fait(m, "mt_loin_nu", lisse=False)
 
     # chandelle : un tronc mort, cassé, avec des moignons
     bark = photo("mt_bois_mort", "pine_bark", teinte=(1.35, 1.3, 1.25), echelle=1.4, mousse=0.35)
@@ -795,8 +900,8 @@ def lot_couvert():
     rng = np.random.default_rng(12)
     herbe = matiere("mt_herbe", "herbe")
     touffe("mt_touffe", herbe, 1, 110, 0.20, 0.006, 0.20, 0.7, (0.035, 0.055, 0.012), (0.14, 0.19, 0.045))
-    touffe("mt_herbe_pre", herbe, 2, 130, 0.42, 0.005, 0.30, 0.55, (0.07, 0.09, 0.018), (0.42, 0.34, 0.10))
-    touffe("mt_herbe_seche", herbe, 3, 90, 0.75, 0.0045, 0.28, 0.4, (0.13, 0.10, 0.028), (0.55, 0.38, 0.14), tetes=(0.35, 0.012, [(0.45, 0.28, 0.10)], 3.5))
+    touffe("mt_herbe_pre", herbe, 2, 130, 0.42, 0.005, 0.30, 0.55, (0.075, 0.075, 0.022), (0.30, 0.235, 0.095))
+    touffe("mt_herbe_seche", herbe, 3, 90, 0.75, 0.0045, 0.28, 0.4, (0.11, 0.075, 0.035), (0.37, 0.26, 0.125), tetes=(0.35, 0.012, [(0.28, 0.17, 0.08)], 3.5))
     touffe("mt_fleurs", herbe, 4, 46, 0.48, 0.005, 0.26, 0.35, (0.04, 0.08, 0.015), (0.10, 0.17, 0.035), tetes=(0.85, 0.022, [(0.36, 0.20, 0.62), (0.85, 0.58, 0.02), (0.80, 0.80, 0.72)], 0.6))
     touffe("mt_jonc", herbe, 5, 120, 1.05, 0.007, 0.34, 0.22, (0.05, 0.07, 0.015), (0.36, 0.27, 0.09), tetes=(0.07, 0.022, [(0.12, 0.06, 0.025)], 5.0))
     plaque_feuilles("mt_feuilles_mortes", matiere("mt_feuille_sol", "herbe"), 6, 130, 0.85)
@@ -819,6 +924,29 @@ def lot_rochers():
     def rocher(f, noms, sortie, ech, mousse, teinte=(1, 1, 1)):
         gltf_ensemble(f, noms, sortie, "mt_r" + str(int(mousse * 10)), "roche", rng, ech, mousse=mousse, teinte=list(teinte))
 
+    def normalise(f, nom_obj, sortie, prefixe, largeur, mousse, teinte, rug, faces, plat=1.0):
+        """Un rocher ramené à `largeur` mètres de plus grande dimension en plan."""
+        V, F, UV, mi, mats = importe_gltf(f)[nom_obj]
+        V = au_pied(V)
+        V = V * (largeur / max(np.ptp(V[:, 0]), np.ptp(V[:, 1])))
+        V[:, 2] *= plat
+        m = M()
+        for k, mg in enumerate(mats):
+            sel = mi == k
+            if sel.any():
+                used, Fr = np.unique(F[sel], return_inverse=True)
+                m.ajoute(V[used], Fr.reshape(-1, 3), UV[sel], mat_gltf(mg, prefixe, "roche", mousse=mousse, teinte=list(teinte), rug=rug))
+        fait(m, sortie, decime=faces)
+
+    rm2 = ph / "rock_moss_set_02" / "rock_moss_set_02.gltf"
+    formes = ((ph / "boulder_01" / "boulder_01.gltf", "boulder_01", 1.0), (rm2, "rock_moss_set_02_rock07", 1.15), (rm2, "rock_moss_set_02_rock10", 1.15))
+    for q, (f, obj, plat) in zip("abc", formes):
+        normalise(f, obj, f"mt_roc_{q}", "mt_rs", 1.0, 0.85, (0.92, 0.93, 0.9), 1.0, 9000, plat)
+        normalise(f, obj, f"mt_rocm_{q}", "mt_rw", 1.0, 0.45, (0.42, 0.42, 0.40), 0.36, 9000, plat)
+    normalise(ph / "rock_face_01" / "rock_face_01.gltf", "rock_face_01", "mt_parm_a", "mt_rp", 6.0, 0.35, (0.52, 0.52, 0.50), 0.42, 14000)
+    normalise(ph / "rock_face_02" / "rock_face_02.gltf", "rock_face_02", "mt_parm_b", "mt_rp", 7.0, 0.35, (0.52, 0.52, 0.50), 0.42, 14000)
+    normalise(ph / "rock_09" / "rock_09.gltf", "rock_09_LOD0", "mt_caillou_c", "mt_rc", 0.32, 0.15, (0.95, 0.92, 0.88), 1.0, 500)
+    normalise(bay / "single_root" / "single_root.gltf", "single_root", "mt_racine", "mt_b", 1.5, 0.35, (0.95, 0.9, 0.85), 1.0, 2500, 0.9)
     rocher(ph / "boulder_01" / "boulder_01.gltf", ["boulder_01"], "mt_bloc", 1.4, 0.7)
     rocher(bay / "rock_moss_set_01" / "rock_moss_set_01.gltf", ["rock_moss_set_01_rock04"], "mt_caillou_b", 0.6, 0.8)
     rocher(bay / "rock_moss_set_01" / "rock_moss_set_01.gltf", ["rock_moss_set_01_rock03"], "mt_caillou_a", 0.3, 0.4)

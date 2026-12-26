@@ -13,7 +13,8 @@ import assets as A
 MODELES = dict(fir_tree_01="2k", fir_sapling="2k", fir_sapling_medium="2k", pine_sapling_medium="2k", island_tree_02="2k", island_tree_03="2k",
                rock_moss_set_02="2k", boulder_01="2k", rock_face_01="2k", rock_face_02="2k", mountainside="2k", rock_07="2k", rock_09="2k")
 MATIERES = """forest_leaves_02 forest_leaves_04 forrest_ground_01 mossy_rock aerial_grass_rock cliff_side rock_face_03 gray_rocks rocky_trail_02
-dry_river_pebbles weathered_brown_planks wood_planks_grey rustic_stone_wall rusty_corrugated_iron pine_bark bark_brown_02""".split()
+dry_river_pebbles weathered_brown_planks wood_planks_grey rustic_stone_wall rusty_corrugated_iron pine_bark bark_brown_02
+rough_wood rock_boulder_dry lichen_rock hessian_230 river_small_rocks""".split()
 
 
 def voulus():

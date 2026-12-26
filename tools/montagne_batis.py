@@ -35,11 +35,18 @@ def mats():
         planche_grise=p("mt_planche_grise", "wood_planks_grey", echelle=1.6),
         parquet=p("mt_parquet", "weathered_brown_planks", teinte=(0.8, 0.66, 0.5), echelle=1.3, rug=0.55),
         pierre=p("mt_pierre", "rustic_stone_wall", echelle=1.6),
-        bardeau=p("mt_bardeau", "weathered_brown_planks", teinte=(0.55, 0.52, 0.5), echelle=0.9),
+        bardeau=p("mt_bardeau", "rough_wood", teinte=(1.25, 1.2, 1.12), echelle=1.1),
+        clin=p("mt_clin", "rough_wood", teinte=(0.92, 0.82, 0.70), echelle=1.7, mousse=0.0),
+        bois_gris=p("mt_bois_gris", "rough_wood", teinte=(1.35, 1.3, 1.24), echelle=1.4),
+        bois_mouille=p("mt_bois_mouille", "rough_wood", teinte=(0.55, 0.47, 0.37), echelle=1.4, mousse=0.5, rug=0.55),
+        moellon=p("mt_moellon", "rock_boulder_dry", teinte=(0.66, 0.62, 0.55), echelle=1.3),
+        sac=p("mt_sac", "hessian_230", teinte=(1.0, 0.95, 0.85), echelle=0.45),
         tole=p("mt_tole", "rusty_corrugated_iron", echelle=1.5, rug=0.8),
         blanc=p("mt_blanc", "white_planks_clean", teinte=(1.0, 0.98, 0.93), echelle=1.6),
-        toit_sombre=p("mt_toit_sombre", "weathered_brown_planks", teinte=(0.28, 0.27, 0.29), echelle=0.9),
+        toit_sombre=p("mt_toit_sombre", "rough_wood", teinte=(0.55, 0.53, 0.55), echelle=1.1),
         joint=E.uni("mt_joint", (0.30, 0.25, 0.18), rug=0.95),
+        mortier=E.uni("mt_mortier", (0.13, 0.11, 0.085), rug=1.0),
+        rouge=E.uni("mt_rouge", (0.16, 0.012, 0.012), rug=0.9),
         vitre=E.matiere("mt_vitre", "vitre"),
         fer=E.uni("mt_fer", (0.025, 0.022, 0.02), rug=0.45, metal=0.7),
         noir=E.uni("mt_noir", (0.006, 0.005, 0.004), rug=1.0),
@@ -52,6 +59,108 @@ def mats():
         paille=E.matiere("mt_herbe", "herbe"),
     )
     return R
+
+
+def moellon(m, mat, c, demi, cap=0.0, col=None, carre=0.38, bosse=0.16):
+    """Une pierre brute : ni boîte ni boule ; centre c, demi-dimensions demi (le long, en travers, en hauteur)."""
+    V0, F = E.icosphere(1)
+    V = np.sign(V0) * np.abs(V0) ** carre
+    V = V * (1 + bosse * (rng.random((len(V), 1)) - 0.5) * 2) * np.array(demi, np.float32)
+    n = V0[F].mean(1)
+    axe = np.argmax(np.abs(n), 1)
+    deux = np.array(((1, 2), (0, 2), (0, 1)))[axe]
+    UV = np.stack([V[F[:, k]][np.arange(len(F))[:, None], deux] for k in range(3)], 1) + rng.random(2) * 3.0
+    V = V @ rz(cap).T + np.array(c, np.float32)
+    m.ajoute(V, F, UV, mat, col if col is not None else ton(0.7, 1.15))
+
+
+def mur_moellons(m, R, a, b, z0, z1, ep=0.22, trous=(), h=(0.17, 0.33), large=(0.24, 0.62)):
+    """Mur de pierres sèches garni de mortier, de a à b (plan) ; trous : (s0, s1, z0, z1) le long du mur."""
+    a, b = np.array(a, float), np.array(b, float)
+    L = float(np.linalg.norm(b - a))
+    d = (b - a) / L
+    cap = math.atan2(d[1], d[0])
+    z = z0
+    while z < z1 - 0.04:
+        hp = min(rng.uniform(*h), z1 - z)
+        u = -rng.uniform(0, 0.12)
+        while u < L - 0.04:
+            w = rng.uniform(*large)
+            w = min(w, L - u + 0.08)
+            c = a + d * (u + w / 2)
+            if not any(s0 < u + w / 2 < s1 and t0 - 0.06 < z + hp / 2 < t1 for s0, s1, t0, t1 in trous):
+                moellon(m, R["moellon"], (c[0], c[1], z + hp / 2 + rng.uniform(-0.015, 0.015)), (w / 2 * 1.02, ep * rng.uniform(0.9, 1.2), hp / 2 * 1.06), cap)
+            u += w
+        z += hp
+    morceaux = [(0.0, L)]
+    for s0, s1, t0, t1 in trous:
+        m_ = []
+        for u, v in morceaux:
+            if s0 > u:
+                m_.append((u, min(v, s0)))
+            if s1 < v:
+                m_.append((max(u, s1), v))
+        morceaux = m_
+    for u, v in morceaux + [(s0, s1) for s0, s1, t0, t1 in trous if t1 < z1 - 0.2]:          # le mortier, en retrait
+        c = a + d * (u + v) / 2
+        haut = z1 - 0.03
+        bas = z0 if (u, v) in morceaux else next(t1 for s0, s1, t0, t1 in trous if s0 == u)
+        if v - u > 0.05 and haut > bas:
+            m.boite((c[0] - (v - u) / 2, c[1] - ep * 0.62, bas), (c[0] + (v - u) / 2, c[1] + ep * 0.62, haut), R["mortier"], rot=rz(cap))
+
+
+def clins(m, mat, a, b, z0, z1, trous=(), ep=0.035, pas=0.17, dehors=True, col=(0.85, 1.08), largeur=None):
+    """Bardage à clins horizontaux de a à b, la face tournée vers la droite de a->b ; trous (s0, s1, z0, z1) ; largeur(z) : retrait aux deux bouts (pignons)."""
+    a, b = np.array(a, float), np.array(b, float)
+    L = float(np.linalg.norm(b - a))
+    d = (b - a) / L
+    cap = math.atan2(d[1], d[0])
+    z = z0
+    while z < z1 - 0.02:
+        hp = min(pas, z1 - z)
+        t = ton(*col)
+        ret = largeur(z + hp) if largeur else 0.0
+        morceaux = [(ret, L - ret)]
+        for s0, s1, t0, t1 in trous:
+            if t0 < z + hp / 2 < t1:
+                m_ = []
+                for u, v in morceaux:
+                    if s0 > u:
+                        m_.append((u, min(v, s0)))
+                    if s1 < v:
+                        m_.append((max(u, s1), v))
+                morceaux = m_
+        for u, v in morceaux:
+            if v - u < 0.04:
+                continue
+            c = a + d * (u + v) / 2
+            m.boite((c[0] - (v - u) / 2, c[1] - ep / 2, z), (c[0] + (v - u) / 2, c[1] + ep / 2, z + hp + (0.022 if dehors else -0.006)), mat,
+                    rot=rz(cap) @ rx(-0.10 if dehors else 0.0), col=t)
+        z += hp
+
+
+def sac(m, R, x, y, z, h=0.62, r=0.24, ang=0.0, penche=0.0):
+    """Un sac de grain : panse affaissée, col lié, bords qui bâillent."""
+    ns, nt = 22, 18
+    t = np.linspace(0, 1, nt)
+    profil = np.interp(t, (0, 0.04, 0.16, 0.36, 0.62, 0.76, 0.84, 0.88, 1.0), (0.45, 0.94, 1.10, 1.02, 0.80, 0.52, 0.19, 0.20, 0.44))
+    a = np.arange(ns + 1) / ns * 2 * np.pi
+    A, T = np.meshgrid(a, t)
+    phase = rng.uniform(0, 6.3, 3)
+    pli = 1 + 0.06 * np.sin(A * 5 + phase[0] + T * 4) * np.sin(T * 9 + phase[1]) + 0.20 * np.sin(A * 9 + phase[2]) * np.clip((T - 0.72) / 0.28, 0, 1)
+    Rr = r * profil[:, None] * pli
+    X = Rr * np.cos(A) + penche * h * T ** 2
+    Y = Rr * np.sin(A) * 0.74
+    Z = T * h + 0.02 * np.sin(A * 3 + phase[0]) * T
+    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1) @ rz(ang).T + np.array((x, y, z), np.float32)
+    idx = np.arange(nt * (ns + 1)).reshape(nt, ns + 1)
+    i0, i1, i2, i3 = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+    F = np.concatenate([np.stack([i0, i1, i2], 1), np.stack([i0, i2, i3], 1)])
+    uv = np.stack([(A * r).ravel(), (T * h).ravel()], 1)
+    m.ajoute(V, F, uv[F], R["sac"], ton(0.85, 1.05))
+    c = np.array((x, y, z), np.float32)
+    anneau = [np.array((0.215 * r * math.cos(q) + penche * h * 0.73, 0.165 * r * math.sin(q), h * 0.855)) @ rz(ang).T + c for q in np.linspace(0, 6.2832, 12)]
+    m.tube(anneau, 0.012, R["noir"], 5, bout=False)
 
 
 def rondin(m, p0, p1, r, mat, cotes=9):
@@ -98,7 +207,7 @@ def mur_rondins(m, R, x0, y0, x1, y1, z0, z1, trous=()):
         k += 1
 
 
-def toit(m, R, lx, ly, z_mur, pente, deb, mat, bardeaux=True, pignon=None):
+def toit(m, R, lx, ly, z_mur, pente, deb, mat, bardeaux=True, pignon=None, pignons=True):
     """Toit à deux pans, faîte le long de x ; lx, ly : demi-dimensions des murs ; deb : débord."""
     h = ly * math.tan(pente)
     for cote in (-1, 1):
@@ -122,7 +231,7 @@ def toit(m, R, lx, ly, z_mur, pente, deb, mat, bardeaux=True, pignon=None):
                 x += w
     rondin(m, (-lx - deb, 0, z_mur + h + 0.05), (lx + deb, 0, z_mur + h + 0.05), 0.07, R["rondin"])
     # pignons en planches verticales
-    for x in (-lx, lx):
+    for x in (-lx, lx) if pignons else ():
         u = -ly
         while u < ly - 0.02:
             w = min(rng.uniform(0.16, 0.26), ly - u)
@@ -132,7 +241,7 @@ def toit(m, R, lx, ly, z_mur, pente, deb, mat, bardeaux=True, pignon=None):
     return h
 
 
-def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None):
+def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None, vitre=True):
     """Fenêtre à petits carreaux dans un mur dont la face extérieure regarde (sin ang, -cos ang)."""
     Q = rz(ang)
     c = np.array((cx, cy, cz), np.float32)
@@ -145,7 +254,8 @@ def fenetre(m, R, cx, cy, cz, w, h, ang, lumiere=True, volets=False, cadre=None)
         b(np.array((-w / 2 - 0.09, -0.18, s * h / 2 - 0.05)), np.array((w / 2 + 0.09, 0.12, s * h / 2 + 0.05)), cad)
     b(np.array((-0.018, -0.05, -h / 2)), np.array((0.018, 0.0, h / 2)), cad)
     b(np.array((-w / 2, -0.05, -0.018)), np.array((w / 2, 0.0, 0.018)), cad)
-    b(np.array((-w / 2, -0.03, -h / 2)), np.array((w / 2, -0.02, h / 2)), R["vitre"])
+    if vitre:
+        b(np.array((-w / 2, -0.03, -h / 2)), np.array((w / 2, -0.02, h / 2)), R["vitre"])
     if volets:
         for s in (-1, 1):
             for i in range(3):
@@ -184,7 +294,9 @@ def cheminee(m, R, x, y, z0, z1, large=1.5, prof=0.75, foyer=True, sens=1):
             w = min(rng.uniform(0.2, 0.48), ray - u)
             sail = rng.uniform(0, 0.05)
             xa, xb = sorted((x - sens * (dp + sail), x))
-            m.boite((xa, y + u + 0.01, z + 0.008), (xb, y + u + w - 0.01, z + hp - 0.008), R["pierre"], col=ton(0.7, 1.2))
+            prof_ = xb - xa
+            for px_ in ((xa + 0.13, xb - 0.13) if prof_ > 0.4 else ((xa + xb) / 2,)):
+                moellon(m, R["moellon"], (px_, y + u + w / 2, z + hp / 2), (min(0.17, prof_ / 2), w / 2 * 1.03, hp / 2 * 1.07))
             u += w
         z += hp
     m.boite((min(x - sens * prof * 0.8, x - sens * 0.05), y - large / 2 + 0.3, z), (max(x - sens * prof * 0.8, x - sens * 0.05), y + large / 2 - 0.3, z + 0.1), R["pierre"], col=ton(0.6, 0.8))
@@ -260,9 +372,8 @@ def cabane(R, nom, graine, interieur):
         u = -max(dx, dy)
         while u < max(dx, dy):
             w = rng.uniform(0.25, 0.55)
-            a = (cx + u, cy - dy, -0.25) if dx > dy else (cx - dx, cy + u, -0.25)
-            b = (cx + min(u + w - 0.02, dx), cy + dy, zs - 0.02) if dx > dy else (cx + dx, cy + min(u + w - 0.02, dy), zs - 0.02)
-            m.boite(a, b, R["pierre"], col=ton(0.6, 1.1))
+            c_ = (cx + u + w / 2, cy, zs / 2 - 0.13) if dx > dy else (cx, cy + u + w / 2, zs / 2 - 0.13)
+            moellon(m, R["moellon"], c_, (w / 2 * 1.04, 0.17, zs / 2 + 0.11), 0.0 if dx > dy else math.pi / 2)
             u += w
     u = -ly + 0.05          # plancher
     while u < ly - 0.05:
@@ -411,131 +522,333 @@ def interieur_cabane(m, R, lx, ly, zs, zm):
 
 
 def moulin(R):
+    """Moulin à farine : rez-de-chaussée en pierres brutes, étage à clins gris, toit de bardeaux, roue par-dessus alimentée par un bief de planches sur des piles
+    de rondins. Façade vers -y ; la roue est au pignon +x ; le bief arrive de +y (l'amont)."""
     global rng
     rng = np.random.default_rng(41)
     m = E.M()
-    lx, ly, z1, z2 = 3.3, 4.0, 3.0, 5.4
-    # rez-de-chaussée en pierres
-    for x0, y0, x1, y1 in ((-lx, -ly, lx, -ly), (lx, -ly, lx, ly), (lx, ly, -lx, ly), (-lx, ly, -lx, -ly)):
-        a, b = np.array((x0, y0)), np.array((x1, y1))
-        L = float(np.linalg.norm(b - a))
-        d = (b - a) / L
-        z = -1.2
-        while z < z1:
-            hp = rng.uniform(0.18, 0.34)
-            u = 0.0
-            while u < L - 0.02:
-                w = min(rng.uniform(0.3, 0.7), L - u)
-                if not (y0 == y1 == -ly and lx - 0.75 < u + w / 2 < lx + 0.75 and 0 < z < 2.2):
-                    c = a + d * (u + w / 2)
-                    m.boite((c[0] - w / 2 + 0.01, c[1] - 0.2 - rng.uniform(0, 0.04), z + 0.008), (c[0] + w / 2 - 0.01, c[1] + 0.2, min(z + hp, z1) - 0.008), R["pierre"],
-                            rot=rz(math.atan2(d[1], d[0])), col=ton(0.65, 1.2))
-                u += w
+    lx, ly, z1, z2 = 3.3, 4.0, 3.0, 5.6
+    porte_t = (lx - 0.78, lx + 0.78, -0.2, 2.2)
+    mur_moellons(m, R, (-lx, -ly), (lx, -ly), -1.2, z1, trous=[porte_t, (lx - 2.3, lx - 1.45, 1.2, 2.05), (lx + 1.45, lx + 2.3, 1.2, 2.05)])
+    mur_moellons(m, R, (lx, -ly), (lx, ly), -1.2, z1)
+    mur_moellons(m, R, (lx, ly), (-lx, ly), -1.2, z1)
+    mur_moellons(m, R, (-lx, ly), (-lx, -ly), -1.2, z1, trous=[(1.6, 2.5, 1.2, 2.05), (5.5, 6.4, 1.2, 2.05)])
+    for x, y in ((-lx, -ly), (lx, -ly), (lx, ly), (-lx, ly)):          # chaînes d'angle
+        z = 0.0
+        k = 0
+        while z < z1 - 0.1:
+            hp = rng.uniform(0.24, 0.32)
+            moellon(m, R["moellon"], (x, y, z + hp / 2), (0.36, 0.25, hp / 2), (k % 2) * math.pi / 2, carre=0.22, bosse=0.08)
             z += hp
-        u = 0.0          # étage en planches verticales
-        while u < L - 0.02:
-            w = min(rng.uniform(0.18, 0.3), L - u)
-            c = a + d * (u + w / 2)
-            m.boite((c[0] - w / 2 + 0.008, c[1] - 0.06, z1), (c[0] + w / 2 - 0.008, c[1] + 0.06, z2), R["planche_grise"], rot=rz(math.atan2(d[1], d[0])), col=ton(0.6, 1.15))
-            u += w
-    porte(m, R, 0, -ly, 0.0, 1.4, 2.15, 0.0)
-    m.boite((-0.95, -ly - 0.25, 2.18), (0.95, -ly + 0.2, 2.42), R["rondin"], col=(0.6, 0.55, 0.5))
-    for x, z in ((-1.9, 1.6), (1.9, 1.6), (-1.7, 4.3), (1.7, 4.3), (0, 4.3)):
-        fenetre(m, R, x, -ly - 0.08, z, 0.8, 0.9, 0.0)
-    for y in (-2.0, 2.0):
-        fenetre(m, R, -lx - 0.08, y, 4.3, 0.8, 0.9, -math.pi / 2)
-        fenetre(m, R, lx + 0.08, y, 4.3, 0.8, 0.9, math.pi / 2)
-    # toit de tôle, faîte le long de y
-    avant = (len(m.V),)
-    toit(m, R, ly, lx, z2, math.radians(34), 0.5, R["tole"], bardeaux=False, pignon=R["planche_grise"])
-    for i in range(avant[0], len(m.V)):
+            k += 1
+    # sablière, étage à clins, cornières
+    coins = ((-lx, -ly), (lx, -ly), (lx, ly), (-lx, ly))
+    for i in range(4):
+        a, b = np.array(coins[i]), np.array(coins[(i + 1) % 4])
+        d = (b - a) / np.linalg.norm(b - a)
+        rondin(m, (a[0] - d[0] * 0.2, a[1] - d[1] * 0.2, z1 + 0.06), (b[0] + d[0] * 0.2, b[1] + d[1] * 0.2, z1 + 0.06), 0.11, R["rondin"])
+        clins(m, R["clin"], a, b, z1 + 0.12, z2, col=(0.75, 1.15), pas=0.19)
+        m.boite((a[0] - 0.1, a[1] - 0.1, z1 + 0.1), (a[0] + 0.1, a[1] + 0.1, z2), R["clin"], col=ton(0.8, 1.0))
+    h = lx * math.tan(math.radians(36))
+    for y, a_, b_ in ((-ly, (-lx, -ly), (lx, -ly)), (ly, (lx, ly), (-lx, ly))):          # pignons à clins
+        clins(m, R["clin"], a_, b_, z2, z2 + h - 0.05, col=(0.75, 1.15), pas=0.19, largeur=lambda z: (z - z2) / math.tan(math.radians(36)))
+    avant = len(m.V)
+    toit(m, R, ly, lx, z2, math.radians(36), 0.5, R["bardeau"], pignons=False)
+    for i in range(avant, len(m.V)):
         m.V[i] = m.V[i] @ rz(math.pi / 2).T
-    # auvent devant la porte, sacs et meules de pierre
-    m.boite((-1.3, -ly - 1.2, 2.55), (1.3, -ly - 0.1, 2.62), R["planche"], rot=rx(0.22), col=ton(0.6, 0.9))
-    for i, (x, y) in enumerate(((-2.4, -ly - 0.6), (-2.0, -ly - 0.75), (-2.25, -ly - 0.55))):
-        z = 0.0 if i < 2 else 0.5
-        m.tube([(x, y, z), (x, y, z + 0.2), (x, y, z + 0.42), (x, y, z + 0.52)], [0.18, 0.24, 0.17, 0.05], R["toile"], 10, bruit=0.15, rng=rng)
-    for k, (x, y, a) in enumerate(((2.3, -ly - 0.45, 0.25), (2.9, -ly - 0.35, 0.45))):
-        c = np.array((x, y, 0.62))
-        d = rx(a) @ np.array((0, 0.2, 0))
-        m.tube([c - d / 2, c + d / 2], 0.62, R["pierre"], 24, 1.0, col=(0.75, 0.72, 0.68))
-    # l'arbre de la roue
-    m.tube([(lx, 0, 1.55), (lx + 2.2, 0, 1.55)], 0.16, R["rondin"], 10)
-    m.boite((lx + 1.95, -0.3, -1.6), (lx + 2.25, 0.3, 1.45), R["pierre"], col=ton(0.6, 0.9))
+    porte(m, R, 0, -ly, 0.0, 1.44, 2.15, 0.0)
+    for s in (-1, 1):
+        m.boite((s * 0.86 - 0.08, -ly - 0.24, 0.0), (s * 0.86 + 0.08, -ly + 0.18, 2.2), R["rondin"], col=(0.7, 0.62, 0.55))
+    m.boite((-1.1, -ly - 0.3, 2.18), (1.1, -ly + 0.2, 2.44), R["rondin"], col=(0.7, 0.62, 0.55))
+    for x, z in ((-1.85, 1.62), (1.85, 1.62)):
+        fenetre(m, R, x, -ly - 0.1, z, 0.82, 0.86, 0.0, cadre=R["bois_gris"])
+    for x, z in ((-1.8, 4.35), (1.8, 4.35), (0, 4.35), (0, 6.35)):
+        fenetre(m, R, x, -ly - 0.05, z, 0.74, 0.96, 0.0, cadre=R["bois_gris"])
+    for y in (-2.0, 2.0):
+        fenetre(m, R, -lx - 0.05, y, 4.35, 0.74, 0.96, -math.pi / 2, cadre=R["bois_gris"])
+        fenetre(m, R, -lx - 0.1, y, 1.62, 0.82, 0.86, -math.pi / 2, cadre=R["bois_gris"])
+    fenetre(m, R, lx + 0.05, 2.4, 4.35, 0.74, 0.96, math.pi / 2, cadre=R["bois_gris"])
+    fenetre(m, R, lx + 0.05, -2.4, 4.35, 0.74, 0.96, math.pi / 2, cadre=R["bois_gris"])
+    # auvent sur consoles, sacs, meules, tonneaux, caisse
+    for i in range(9):
+        x = -1.35 + i * 0.3
+        m.boite((x + 0.008, -ly - 1.25, 2.62), (x + 0.292, -ly - 0.08, 2.65), R["bardeau"], rot=rx(0.24), col=ton(0.7, 1.2))
+    for s in (-1.2, 1.2):
+        m.tube([(s, -ly - 0.15, 1.95), (s, -ly - 1.05, 2.45)], 0.05, R["rondin"], 7)
+    for x, y, z, h_, r_, a, p in ((-2.55, -ly - 0.55, 0.0, 0.68, 0.25, 0.2, 0.02), (-2.08, -ly - 0.62, 0.0, 0.62, 0.24, -0.5, -0.05), (-2.34, -ly - 0.95, 0.0, 0.56, 0.23, 1.1, 0.10),
+                                  (-1.58, -ly - 0.48, 0.0, 0.5, 0.22, 2.4, 0.18)):
+        sac(m, R, x, y, z, h_, r_, a, p)
+    for k, (x, y, a) in enumerate(((2.25, -ly - 0.46, 0.22), (2.95, -ly - 0.36, 0.40))):
+        c = np.array((x, y, 0.6 - 0.04 * k))
+        d = rx(a) @ np.array((0, 0.17, 0))
+        nb = 26
+        for i in range(nb):          # la meule : une couronne de secteurs autour de l'œil
+            u, v = i / nb * 6.2832, (i + 1) / nb * 6.2832
+            pts = [np.array((r_ * math.cos(w), sy * 0.085, r_ * math.sin(w))) for sy in (-1, 1) for r_, w in ((0.12, u), (0.60, u), (0.60, v), (0.12, v))]
+            V = np.array(pts, np.float32) @ rx(a).T + c
+            F = [(0, 1, 2), (0, 2, 3), (4, 6, 5), (4, 7, 6), (1, 5, 6), (1, 6, 2), (0, 3, 7), (0, 7, 4)]
+            UV = [[(pts[j][0] + pts[j][1], pts[j][2]) for j in f] for f in F]
+            m.ajoute(V, F, UV, R["moellon"], (0.82, 0.8, 0.76))
+    for x, y in ((-3.0, -ly - 0.35), (3.6 - 0.2, -ly + 0.6)):
+        m.tube([(x, y, 0.0), (x, y, 0.42), (x, y, 0.86)], [0.28, 0.35, 0.28], R["bois_mouille"], 16, 1.0, col=ton(0.9, 1.2))
+        for zz in (0.12, 0.72):
+            m.tube([(x, y, zz - 0.03), (x, y, zz + 0.02)], [0.335, 0.335], R["fer"], 16, bout=False)
+    for zz in (0.14, 0.3, 0.46):
+        m.boite((1.35, -ly - 0.95, zz - 0.075), (2.0, -ly - 0.4, zz + 0.06), R["planche"], col=ton(0.6, 1.0))
+    # l'arbre de la roue et son massif
+    m.tube([(lx, 0, 1.55), (lx + 2.35, 0, 1.55)], 0.17, R["rondin"], 12)
+    mur_moellons(m, R, (lx + 2.3, -0.45), (lx + 2.3, 0.45), -1.4, 1.38, ep=0.2)
+
+    # le bief : une auge de planches qui descend de l'amont jusqu'au-dessus de la roue, sur des piles de rondins entrecroisés
+    xw, z0f, fin_ = 4.9, 3.74, 23.0
+    zf = lambda y: z0f + 0.018 * (y - 0.1)
+    y = 0.1
+    while y < fin_:
+        y2 = min(y + 2.9, fin_)
+        ym, zm_ = (y + y2) / 2, zf((y + y2) / 2)
+        incl = rx(math.atan(0.018))
+        for i in range(4):
+            x = xw - 0.45 + i * 0.225
+            m.boite((x + 0.005, y + 0.01, zm_ - 0.07), (x + 0.22, y2 - 0.01, zm_ - 0.02), R["bois_mouille"], rot=incl, col=ton(0.7, 1.2))
+        for s in (-1, 1):
+            for k in range(2):
+                m.boite((xw + s * 0.47 - 0.035, y + 0.01, zm_ - 0.07 + k * 0.19), (xw + s * 0.47 + 0.035, y2 - 0.012, zm_ + 0.11 + k * 0.19), R["bois_mouille"], rot=incl, col=ton(0.65, 1.2))
+        for yy in (y + 0.25, ym, y2 - 0.25):
+            z = zf(yy)
+            for s in (-1, 1):
+                m.boite((xw + s * 0.56 - 0.04, yy - 0.05, z - 0.14), (xw + s * 0.56 + 0.04, yy + 0.05, z + 0.42), R["rondin"], col=(0.6, 0.55, 0.5))
+            rondin(m, (xw - 0.66, yy, z - 0.13), (xw + 0.66, yy, z - 0.13), 0.055, R["rondin"], 7)
+        y = y2
+    for s in (-1, 1):          # longerons
+        rondin(m, (xw + s * 0.34, 0.6, zf(0.6) - 0.22), (xw + s * 0.34, fin_, zf(fin_) - 0.22), 0.12, R["rondin"], 9)
+    for yc in (3.0, 8.0, 13.0, 18.0, 22.6):
+        z, k = -1.2, 0
+        while z < zf(yc) - 0.42:
+            if k % 2:
+                for s in (-1, 1):
+                    rondin(m, (xw + s * 0.55, yc - 0.85, z), (xw + s * 0.55, yc + 0.85, z), 0.11, R["rondin"], 9)
+            else:
+                for s in (-1, 1):
+                    rondin(m, (xw - 0.85, yc + s * 0.55, z), (xw + 0.85, yc + s * 0.55, z), 0.11, R["rondin"], 9)
+            z += 0.20
+            k += 1
+        rondin(m, (xw - 0.8, yc, zf(yc) - 0.36), (xw + 0.8, yc, zf(yc) - 0.36), 0.12, R["rondin"], 9)
+    for yy in np.arange(0.3, 3.2, 0.55):          # la passerelle de la vanne
+        m.boite((lx + 0.02, yy, 3.55), (xw - 0.55, yy + 0.5, 3.6), R["planche"], col=ton(0.6, 1.0))
+    m.boite((xw - 0.5, 0.45, zf(0.5) + 0.05), (xw + 0.5, 0.53, zf(0.5) + 0.62), R["bois_mouille"])          # la vanne levée
+    m.tube([(xw, 0.49, zf(0.5) + 0.62), (xw, 0.49, zf(0.5) + 1.05)], 0.035, R["fer"], 7)
     E.fait(m, "mt_moulin", lisse=False)
 
-    m = E.M()          # la roue, centrée sur son axe (x)
-    n, Rr = 22, 1.9
+    m = E.M()          # la roue à augets, centrée sur son axe (x)
+    n, Rr = 24, 1.9
     for x in (-0.5, 0.5):
         for i in range(n):
             a = i / n * 6.2832
             c = np.array((x, Rr * math.cos(a), Rr * math.sin(a)))
-            m.boite(tuple(c - (0.06, 0.29, 0.09)), tuple(c + (0.06, 0.29, 0.09)), R["planche"], rot=rx(a + math.pi / 2), col=ton(0.45, 0.75))
+            m.boite(tuple(c - (0.055, 0.27, 0.09)), tuple(c + (0.055, 0.27, 0.09)), R["bois_mouille"], rot=rx(a + math.pi / 2), col=ton(0.75, 1.15))
         for i in range(8):
             a = i / 8 * 6.2832
-            m.tube([(x, 0.12 * math.cos(a), 0.12 * math.sin(a)), (x, Rr * math.cos(a), Rr * math.sin(a))], 0.06, R["planche"], 6, col=ton(0.45, 0.8))
+            m.tube([(x, 0.12 * math.cos(a), 0.12 * math.sin(a)), (x, Rr * math.cos(a), Rr * math.sin(a))], 0.065, R["bois_mouille"], 7, col=ton(0.75, 1.1))
     for i in range(n):
-        a = (i + 0.5) / n * 6.2832
-        c = np.array((0, (Rr + 0.12) * math.cos(a), (Rr + 0.12) * math.sin(a)))
-        m.boite(tuple(c - (0.56, 0.22, 0.025)), tuple(c + (0.56, 0.22, 0.025)), R["planche_grise"], rot=rx(a), col=ton(0.4, 0.8))
-    m.tube([(-0.65, 0, 0), (0.65, 0, 0)], 0.22, R["fer"], 12)
+        a = i / n * 6.2832
+        for r_, da, ang in ((Rr + 0.13, 0.02, a), (Rr - 0.02, 0.13, a + 0.85)):          # augets : la joue et le fond
+            c = np.array((0, r_ * math.cos(a + da), r_ * math.sin(a + da)))
+            m.boite(tuple(c - (0.55, 0.19, 0.022)), tuple(c + (0.55, 0.19, 0.022)), R["bois_mouille"], rot=rx(ang), col=ton(0.6, 1.1))
+    m.tube([(-0.66, 0, 0), (0.66, 0, 0)], 0.22, R["fer"], 14)
     E.fait(m, "mt_moulin_roue", lisse=False)
+
+    # l'eau du bief, sa chute sur la roue et le bassin de fuite (maillage à part, sans Nanite)
+    riv, chu = E.matiere("mt_riviere", "riviere"), E.matiere("mt_chute", "chute")
+    m = E.M()
+
+    def nappe(pts, demi, mat, coul, nu=7):
+        """Ruban le long de pts (x, y, z), large de 2 demi en travers de x."""
+        P = np.array(pts, np.float32)
+        u = np.linspace(-1, 1, nu)
+        V = np.repeat(P[:, None, :], nu, 1)
+        V[:, :, 0] += u[None, :] * np.broadcast_to(np.asarray(demi, np.float32), (len(P),))[:, None]
+        long_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        uv = np.stack([V[:, :, 0] - P[:, None, 0], np.broadcast_to(long_[:, None], (len(P), nu))], 2).reshape(-1, 2)
+        col = np.array([[coul(k / (len(P) - 1), q) for q in u] for k in range(len(P))], np.float32).reshape(-1, 3)
+        idx = np.arange(len(P) * nu).reshape(len(P), nu)
+        a, b, c, d = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+        F = np.concatenate([np.stack([a, c, b], 1), np.stack([a, d, c], 1)])
+        m.ajoute(V.reshape(-1, 3), F, uv[F], mat, col[F])
+    nappe([(xw, y, zf(y) + 0.16) for y in np.linspace(fin_, 0.1, 40)], 0.42, riv, lambda k, q: (0.06 + 0.5 * max(0, k - 0.9) * 10, abs(q), 0))
+    nappe([(xw, 0.1 - 0.75 * math.sin(t * 1.57), zf(0.1) + 0.16 - 0.62 * t * t) for t in np.linspace(0, 1, 9)], 0.42, chu, lambda k, q: (0.45 * (1 - q * q), 0.1 + 0.25 * k, 0))
+    for dx, dy, demi, bas in ((0.0, 0.0, 0.27, -0.42), (0.28, -0.18, 0.11, -0.42), (-0.27, -0.3, 0.09, 0.4)):
+        nappe([(xw + dx, dy - 0.65 - 1.45 * math.sin(t * 1.57), 3.3 - (3.3 - bas) * t ** 1.5) for t in np.linspace(0, 1, 16)], demi, chu,
+              lambda k, q: (0.34 * (1 - q * q), 0.3 * k ** 3, 0))          # des filets clairs, pas un drap blanc
+    bief = ((xw, 1.2), (xw, -1.0), (xw, -4.0), (6.4, -8.5), (8.6, -12.5), (10.6, -15.5))
+    P = []
+    for (x0, y0), (x1, y1) in zip(bief, bief[1:]):
+        for t in np.linspace(0, 1, 9)[:-1]:
+            P.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, -0.43))
+    nappe(P, np.interp(np.linspace(0, 1, len(P)), (0, 0.1, 0.35, 1), (0.9, 1.25, 0.85, 0.45)), riv,
+          lambda k, q: (0.75 * math.exp(-((k - 0.14) / 0.09) ** 2), abs(q), 0), 11)
+    E.fait(m, "mt_flume_eau", lisse=True)
 
 
 def chapelle(R):
+    """La chapelle des Prés : clins blancs, double porte ouverte, hautes fenêtres claires, clocheton sur le faîte ; dedans six bancs, la chaire, un poêle."""
     global rng
     rng = np.random.default_rng(51)
     m = E.M()
-    lx, ly, zm = 2.9, 4.4, 3.9
-    for x in (-1, 1):          # soubassement
-        m.boite((x * lx - 0.2, -ly - 0.1, -0.5), (x * lx + 0.2, ly + 0.1, 0.4), R["pierre"])
-    m.boite((-lx, -ly - 0.2, -0.5), (lx, -ly + 0.2, 0.4), R["pierre"])
-    m.boite((-lx, ly - 0.2, -0.5), (lx, ly + 0.2, 0.4), R["pierre"])
-    z = 0.4
-    while z < zm:          # clins à recouvrement
-        hp = 0.17
-        t = ton(0.9, 1.05)
-        for y in (-ly, ly):
-            m.boite((-lx - 0.02, y - 0.07, z), (lx + 0.02, y + 0.07, min(z + hp + 0.02, zm)), R["blanc"], rot=rx(0.09 if y > 0 else -0.09), col=t)
-        for x in (-lx, lx):
-            m.boite((x - 0.07, -ly - 0.02, z), (x + 0.07, ly + 0.02, min(z + hp + 0.02, zm)), R["blanc"], rot=ry(-0.09 if x > 0 else 0.09), col=t)
-        z += hp
+    lx, ly, zm, zp = 2.9, 4.4, 3.9, 0.4
+    pente = math.radians(45)
+    int_ = E.photo("mt_blanc_int", "white_planks_clean", teinte=(0.92, 0.86, 0.74), echelle=1.6)
+    for a, b in (((-lx, -ly), (lx, -ly)), ((lx, -ly), (lx, ly)), ((lx, ly), (-lx, ly)), ((-lx, ly), (-lx, -ly))):
+        mur_moellons(m, R, a, b, -0.5, zp - 0.02, ep=0.2, h=(0.18, 0.3))
+    u = -lx + 0.05          # plancher
+    while u < lx - 0.05:
+        w = min(0.19, lx - 0.05 - u)
+        m.boite((u + 0.003, -ly + 0.05, zp - 0.05), (u + w - 0.003, ly - 0.05, zp), R["parquet"], col=ton(0.8, 1.25))
+        u += w
+    porte_t = (lx - 1.08, lx + 1.08, 0.0, zp + 2.45)
+    fen_c = [(ly + y - 0.46, ly + y + 0.46, 1.22, 3.08) for y in (-2.4, 0.0, 2.4)]          # sur les côtés
+    murs = (((-lx, -ly), (lx, -ly), [porte_t]), ((lx, -ly), (lx, ly), fen_c), ((lx, ly), (-lx, ly), []), ((-lx, ly), (-lx, -ly), fen_c))
+    for a, b, trous in murs:
+        a, b = np.array(a, float), np.array(b, float)
+        d = (b - a) / np.linalg.norm(b - a)
+        dehors = np.array((d[1], -d[0]))
+        L = float(np.linalg.norm(b - a))
+        clins(m, R["blanc"], a + dehors * 0.05, b + dehors * 0.05, zp, zm, trous, col=(0.95, 1.06))
+        clins(m, int_, a - dehors * 0.05 + d * 0.05, b - dehors * 0.05 - d * 0.05, zp, zm, [(s0 - 0.05, s1 - 0.05, t0, t1) for s0, s1, t0, t1 in trous], ep=0.025, pas=0.21, dehors=False)
+        for s0, s1, t0, t1 in trous:          # chambranles, dedans et dehors
+            for q in (s0 - 0.04, s1 + 0.04):
+                c = a + d * q
+                m.boite((c[0] - 0.055, c[1] - 0.055, max(t0, zp)), (c[0] + 0.055, c[1] + 0.055, t1 + 0.04), R["blanc"])
+            c = a + d * (s0 + s1) / 2
+            for z in (t1 + 0.07,) + ((t0 - 0.04,) if t0 > zp else ()):
+                m.boite((c[0] - (s1 - s0) / 2 - 0.14, c[1] - 0.11, z - 0.05), (c[0] + (s1 - s0) / 2 + 0.14, c[1] + 0.11, z + 0.05), R["blanc"], rot=rz(math.atan2(d[1], d[0])))
     for x in (-lx, lx):
         for y in (-ly, ly):
-            m.boite((x - 0.12, y - 0.12, 0.4), (x + 0.12, y + 0.12, zm), R["blanc"])
-    for x in (-lx - 0.08, lx + 0.08):
+            m.boite((x - 0.11, y - 0.11, zp - 0.02), (x + 0.11, y + 0.11, zm), R["blanc"])
+    for x in (-lx, lx):
         for y in (-2.4, 0.0, 2.4):
-            fenetre(m, R, x, y, 2.2, 0.85, 1.8, math.copysign(math.pi / 2, x), cadre=R["blanc"])
+            fenetre(m, R, x, y, 2.15, 0.9, 1.84, math.copysign(math.pi / 2, x), cadre=R["blanc"], vitre=False)
+    h = lx * math.tan(pente)
+    retrait = lambda z: (z - zm) / math.tan(pente)
+    for a, b in (((-lx, -ly - 0.05), (lx, -ly - 0.05)), ((lx, ly + 0.05), (-lx, ly + 0.05))):
+        clins(m, R["blanc"], a, b, zm, zm + h - 0.04, col=(0.95, 1.06), largeur=retrait)
     avant = len(m.V)
-    toit(m, R, ly, lx, zm, math.radians(45), 0.4, R["toit_sombre"], pignon=R["blanc"])
+    toit(m, R, ly, lx, zm, pente, 0.42, R["toit_sombre"], pignons=False)
     for i in range(avant, len(m.V)):
         m.V[i] = m.V[i] @ rz(math.pi / 2).T
-    # clocher sur l'entrée
-    y = -ly + 0.2
-    for i, (d, z0, z1) in enumerate(((1.25, 0.4, 6.9), (1.0, 6.9, 8.6))):
-        zz = z0
-        while zz < z1:
-            m.boite((-d, y - d - 0.35 * (i == 0), zz), (d, y + d - 0.35 * (i == 0), min(zz + 0.19, z1)), R["blanc"], col=ton(0.9, 1.05))
-            zz += 0.17
-    for d, zz in ((1.4, 6.85), (1.15, 8.55)):
-        m.boite((-d, y - d - 0.1, zz), (d, y + d - 0.1, zz + 0.14), R["blanc"])
-    for x, yy, a in ((0, y - 1.02, 0.0), (1.02, y, math.pi / 2), (-1.02, y, -math.pi / 2)):
-        m.boite((x - 0.3, yy - 0.03, 7.4), (x + 0.3, yy + 0.03, 8.2), R["noir"], rot=rz(a))
-    base = np.array((0, y, 8.68))
-    coins = [(-1.05, -1.05), (1.05, -1.05), (1.05, 1.05), (-1.05, 1.05)]
+    for y in (-ly - 0.4, ly + 0.4):          # rives et planches de corniche
+        for s in (-1, 1):
+            m.boite((s * (lx + 0.42) / 2 - (lx + 0.42) * 0.71, y - 0.035, zm + (h - 0.42) / 2 - 0.06), (s * (lx + 0.42) / 2 + (lx + 0.42) * 0.71, y + 0.035, zm + (h - 0.42) / 2 + 0.10), R["blanc"],
+                    rot=ry(s * pente))
+    fenetre(m, R, 0, -ly - 0.1, 5.0, 0.7, 0.95, 0.0, cadre=R["blanc"])
+    # clocheton sur le faîte : souche, abat-son et cloche, flèche de bardeaux, croix
+    yc, d = -ly + 1.0, 0.82
+    z0 = zm + h - 0.95
+    for a, b in (((-d, yc - d), (d, yc - d)), ((d, yc - d), (d, yc + d)), ((d, yc + d), (-d, yc + d)), ((-d, yc + d), (-d, yc - d))):
+        clins(m, R["blanc"], a, b, z0, z0 + 1.55, col=(0.95, 1.05), pas=0.15)
+    z1 = z0 + 1.55
+    for x in (-d, d):
+        for y in (yc - d, yc + d):
+            m.boite((x - 0.085, y - 0.085, z0), (x + 0.085, y + 0.085, z1 + 1.25), R["blanc"])
+    for z in (z1, z1 + 1.25):
+        m.boite((-d - 0.16, yc - d - 0.16, z - 0.06), (d + 0.16, yc + d + 0.16, z + 0.07), R["blanc"])
+    for k in range(3):
+        z = z1 + 0.14 + k * 0.13
+        for s in (-1, 1):
+            m.boite((-d, yc + s * d - 0.015, z - 0.06), (d, yc + s * d + 0.015, z + 0.06), R["blanc"], rot=rx(s * 0.7))
+            m.boite((s * d - 0.015, yc - d, z - 0.06), (s * d + 0.015, yc + d, z + 0.06), R["blanc"], rot=ry(-s * 0.7))
+    cz = z1 + 0.62
+    m.tube([(0, yc, cz + 0.48), (0, yc, cz + 0.42), (0, yc, cz + 0.12), (0, yc, cz - 0.04), (0, yc, cz - 0.1)], [0.06, 0.17, 0.22, 0.33, 0.34], R["fer"], 16, bout=False)
+    m.boite((-d, yc - 0.04, cz + 0.48), (d, yc + 0.04, cz + 0.58), R["rondin"])
+    base = np.array((0, yc, z1 + 1.32))
+    coins = [(-d - 0.2, -d - 0.2), (d + 0.2, -d - 0.2), (d + 0.2, d + 0.2), (-d - 0.2, d + 0.2)]
     for i in range(4):
-        a, b = coins[i], coins[(i + 1) % 4]
-        V = [base + (a[0], a[1], 0), base + (b[0], b[1], 0), base + (0, 0, 3.4)]
-        m.ajoute(V, [(0, 1, 2)], [((0, 0), (2, 0), (1, 3))], R["toit_sombre"], (0.8, 0.8, 0.8))
-    m.boite((-0.04, y - 0.04, 12.0), (0.04, y + 0.04, 12.9), R["fer"])
-    m.boite((-0.28, y - 0.03, 12.55), (0.28, y + 0.03, 12.63), R["fer"])
-    porte(m, R, -0.55, -ly - 0.6, 0.4, 1.08, 2.4, 0.0)
-    porte(m, R, 0.55, -ly - 0.6, 0.4, 1.08, 2.4, 0.0)
-    m.boite((-1.3, -ly - 0.75, 2.8), (1.3, -ly - 0.55, 2.98), R["blanc"])
-    fenetre(m, R, 0, -ly - 0.7, 5.0, 0.8, 1.1, 0.0, cadre=R["blanc"])
+        a, b = np.array((*coins[i], 0)), np.array((*coins[(i + 1) % 4], 0))
+        for k in range(15):
+            t0, t1 = k / 15, (k + 1.35) / 15
+            t1 = min(t1, 1.0)
+            V = [base + a * (1 - t0) + (0, 0, 2.7 * t0), base + b * (1 - t0) + (0, 0, 2.7 * t0), base + b * (1 - t1) + (0, 0, 2.7 * t1 - 0.02), base + a * (1 - t1) + (0, 0, 2.7 * t1 - 0.02)]
+            V = [v + (v - base - (0, 0, v[2] - base[2])) * 0.035 if j < 2 else v for j, v in enumerate(V)]
+            L = float(np.linalg.norm(b - a)) * (1 - t0)
+            m.ajoute(V, [(0, 1, 2), (0, 2, 3)], [((0, 0), (L, 0), (L, 0.3)), ((0, 0), (L, 0.3), (0, 0.3))], R["toit_sombre"], ton(0.8, 1.2))
+    m.boite((-0.035, yc - 0.035, base[2] + 2.55), (0.035, yc + 0.035, base[2] + 3.45), R["fer"])
+    m.boite((-0.27, yc - 0.028, base[2] + 3.08), (0.27, yc + 0.028, base[2] + 3.15), R["fer"])
+    # la double porte ouverte vers l'intérieur, le perron
+    porte(m, R, -0.53, -ly + 0.06, zp, 1.04, 2.42, 1.95, R["blanc"])
+    avant = len(m.V)
+    porte(m, R, -0.53, -ly + 0.06, zp, 1.04, 2.42, 1.95, R["blanc"])
+    for i in range(avant, len(m.V)):
+        m.V[i] = m.V[i] * np.array((-1, 1, 1), np.float32)
+        m.F[i] = m.F[i][:, ::-1]
+        m.UV[i] = m.UV[i][:, ::-1]
     for i in range(3):
-        m.boite((-1.5 + i * 0.1, -ly - 1.9 + i * 0.35, -0.3), (1.5 - i * 0.1, -ly - 0.55, 0.14 + i * 0.13), R["pierre"], col=ton(0.7, 1.0))
+        m.boite((-1.6 + i * 0.1, -ly - 1.35 + i * 0.38, -0.3), (1.6 - i * 0.1, -ly - 0.1, 0.13 * (i + 1)), R["moellon"], col=ton(0.75, 1.0))
+
+    # dedans : six bancs, le tapis, l'estrade et la chaire, la croix, le tableau des cantiques, le poêle, les entraits
+    for k, y in enumerate((-2.2, -0.75, 0.7)):
+        for s in (-1, 1):
+            x0, x1 = sorted((s * 0.52, s * 2.45))
+            m.boite((x0, y - 0.02, zp + 0.42), (x1, y + 0.34, zp + 0.47), R["planche"], col=ton(0.8, 1.15))
+            m.boite((x0, y - 0.075, zp + 0.55), (x1, y - 0.04, zp + 0.95), R["planche"], rot=rx(0.11), col=ton(0.7, 1.05))
+            for x in (x0 + 0.03, x1 - 0.03):
+                m.boite((x - 0.03, y - 0.1, zp), (x + 0.03, y + 0.36, zp + 0.62), R["planche"], col=ton(0.6, 0.9))
+                m.boite((x - 0.03, y - 0.12, zp + 0.62), (x + 0.03, y - 0.02, zp + 1.0), R["planche"], col=ton(0.6, 0.9))
+    m.boite((-0.42, -ly + 0.2, zp + 0.002), (0.42, 2.0, zp + 0.012), R["rouge"])
+    m.boite((-lx + 0.08, 2.35, zp), (lx - 0.08, ly - 0.08, zp + 0.18), R["parquet"], col=(0.8, 0.72, 0.66))
+    for x in np.arange(-0.62, 0.62, 0.155):          # la chaire
+        m.boite((x, 2.78, zp + 0.18), (x + 0.148, 2.84, zp + 1.18), R["planche"], col=ton(0.6, 1.0))
+    for s in (-1, 1):
+        m.boite((s * 0.64 - 0.035, 2.78, zp + 0.18), (s * 0.64 + 0.035, 3.3, zp + 1.18), R["planche"], col=ton(0.6, 0.9))
+    m.boite((-0.72, 2.7, zp + 1.18), (0.72, 3.12, zp + 1.23), R["planche"], rot=rx(0.14), col=(0.9, 0.82, 0.72))
+    m.boite((-0.18, 2.78, zp + 1.25), (0.0, 3.02, zp + 1.29), R["creme"], rot=rx(0.14) @ ry(0.08))
+    m.boite((0.0, 2.78, zp + 1.25), (0.18, 3.02, zp + 1.29), R["creme"], rot=rx(0.14) @ ry(-0.08))
+    m.boite((-0.07, ly - 0.16, zp + 1.45), (0.07, ly - 0.09, zp + 2.9), R["rondin"], col=(0.8, 0.7, 0.6))
+    m.boite((-0.45, ly - 0.16, zp + 2.36), (0.45, ly - 0.09, zp + 2.5), R["rondin"], col=(0.8, 0.7, 0.6))
+    m.boite((1.45, ly - 0.14, zp + 1.7), (2.2, ly - 0.1, zp + 2.35), R["planche"], col=(0.45, 0.4, 0.36))
+    for k in range(3):
+        m.boite((1.55, ly - 0.155, zp + 1.82 + k * 0.17), (2.1, ly - 0.14, zp + 1.93 + k * 0.17), R["creme"])
+    for x in (-1.15, 1.15):
+        m.tube([(x, 3.55, zp + 0.18), (x, 3.55, zp + 1.05)], [0.03, 0.022], R["fer"], 8)
+        m.tube([(x, 3.55, zp + 1.05), (x, 3.55, zp + 1.07)], [0.09, 0.09], R["fer"], 12)
+        m.tube([(x, 3.55, zp + 1.07), (x, 3.55, zp + 1.27)], 0.025, R["creme"], 8)
+    sx, sy = -2.05, 1.65          # le poêle et son tuyau
+    for dx in (-0.2, 0.2):
+        for dy in (-0.14, 0.14):
+            m.tube([(sx + dx * 1.15, sy + dy * 1.15, zp), (sx + dx, sy + dy, zp + 0.2)], 0.02, R["fer"], 6)
+    m.tube([(sx - 0.33, sy, zp + 0.45), (sx - 0.3, sy, zp + 0.45), (sx + 0.3, sy, zp + 0.45), (sx + 0.33, sy, zp + 0.45)], [0.12, 0.25, 0.25, 0.12], R["fer"], 18)
+    m.tube([(sx, sy, zp + 0.68), (sx, sy, zm + 0.5), (sx + 0.25, sy, zm + 1.1)], 0.07, R["fer"], 10, bout=False)
+    m.boite((sx - 0.5, sy - 0.4, zp + 0.001), (sx + 0.5, sy + 0.4, zp + 0.02), R["moellon"], col=(0.6, 0.58, 0.55))
+    for y in (-2.9, -0.7, 1.5, 3.4):
+        rondin(m, (-lx + 0.05, y, zm - 0.06), (lx - 0.05, y, zm - 0.06), 0.085, R["rondin"])
+    meuble(m, "Chandelier_02", (0.0, -0.4, zm - 0.95), 0.0, 0.8)
+    m.tube([(0, -0.4, zm - 0.1), (0, -0.4, zm - 0.45)], 0.006, R["fer"], 5)
     E.fait(m, "mt_chapelle", lisse=False)
+
+    # stèles et palissade du petit cimetière (posées par tools/montagne_vie.py, chacune à la hauteur du sol)
+    for q, (w, hs, rond) in enumerate(((0.52, 0.85, 1.0), (0.42, 0.62, 0.45), (0.6, 0.7, 0.12))):
+        m = E.M()
+        pts = [(-w / 2, -0.25)] + [(-w / 2 * math.cos(a), hs - w / 2 * rond + w / 2 * rond * math.sin(a)) for a in np.linspace(0, math.pi, 9)] + [(w / 2, -0.25)]
+        n = len(pts)
+        V = [(x, -0.045, z) for x, z in pts] + [(x, 0.045, z) for x, z in pts]
+        F, UV = [], []
+        for i in range(1, n - 1):
+            F += [(0, i + 1, i), (n, n + i, n + i + 1)]
+        for i in range(n):
+            j = (i + 1) % n
+            F += [(i, j, n + j), (i, n + j, n + i)]
+        UV = [[(V[k][0] + V[k][1] + q, V[k][2]) for k in f] for f in F]
+        m.ajoute(V, F, UV, R["moellon"], (0.95, 0.95, 0.93))
+        moellon(m, R["moellon"], (0, 0, 0.02), (w / 2 + 0.07, 0.11, 0.09), 0.0, (0.55, 0.57, 0.5))
+        E.fait(m, f"mt_stele_{'abc'[q]}", lisse=False)
+    m = E.M()
+    for x in (-1.5, 0.0, 1.5):
+        m.boite((x - 0.045, -0.02, -0.25), (x + 0.045, 0.07, 0.86), R["bois_gris"], col=ton(0.8, 1.1))
+    for z in (0.22, 0.66):
+        m.boite((-1.5, 0.02, z - 0.035), (1.5, 0.06, z + 0.035), R["bois_gris"], col=ton(0.8, 1.1))
+    for i in range(19):
+        x = -1.44 + i * 0.16
+        hp = 0.8 + rng.uniform(-0.04, 0.04)
+        m.boite((x - 0.03, -0.02, 0.06), (x + 0.03, 0.015, hp), R["blanc"], rot=ry(rng.uniform(-0.04, 0.04)), col=ton(0.75, 1.05))
+    E.fait(m, "mt_palis", lisse=False)
 
 
 def ouvrages(R):

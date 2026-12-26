@@ -197,7 +197,7 @@ UInstancedStaticMeshComponent* UVCMontagneSousSysteme::Copies(const FString& Nom
 	const bool bLoin = Commence(Nom, { TEXT("mt_loin"), TEXT("mt_paroi_loin") });
 	const bool bHerbe = Commence(Nom, { TEXT("mt_touffe"), TEXT("mt_herbe"), TEXT("mt_fleurs"), TEXT("mt_jonc"), TEXT("mt_feuilles"), TEXT("mt_litiere") });
 	const bool bPlante = Commence(Nom, { TEXT("mt_fougere"), TEXT("mt_arbuste") });
-	const bool bCail = Commence(Nom, { TEXT("mt_caillou"), TEXT("mt_galet"), TEXT("mt_branches") });
+	const bool bCail = Commence(Nom, { TEXT("mt_caillou"), TEXT("mt_galet"), TEXT("mt_branches"), TEXT("mt_racine") });
 	const bool bDur = !bArbre && !bLoin && !bHerbe && !bPlante && !bCail;          // rochers, troncs, bâtiments
 	if (bHerbe || bCail || bPlante) C->bVisibleInRayTracing = false;
 	if (bHerbe || bLoin) { C->bAffectDistanceFieldLighting = false; C->bAffectDynamicIndirectLighting = false; }
@@ -205,9 +205,13 @@ UInstancedStaticMeshComponent* UVCMontagneSousSysteme::Copies(const FString& Nom
 	if (bHerbe) { C->SetCastShadow(Nom.StartsWith(TEXT("mt_jonc"))); C->SetCullDistances(9000, 11000); }
 	if (bPlante) C->SetCullDistances(20000, 24000);
 	if (bCail) C->SetCullDistances(25000, 30000);
+	if (Nom.StartsWith(TEXT("mt_caillou_c")) || Nom.StartsWith(TEXT("mt_racine"))) { C->SetCullDistances(6000, 7500); C->bAffectDistanceFieldLighting = false; }
+	if (Commence(Nom, { TEXT("mt_roc") })) C->SetCullDistances(32000, 38000);          // les blocs du torrent, par milliers
 	if (bArbre || bPlante) { C->WorldPositionOffsetDisableDistance = bArbre ? 9000 : 4000; C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Rigid; }
 	if (bHerbe) C->WorldPositionOffsetDisableDistance = 3500;
-	if (bDur && !Nom.StartsWith(TEXT("mt_panneau")))
+	const bool bEau = Commence(Nom, { TEXT("mt_flume") });          // l'eau du bief du moulin
+	if (bEau) { C->SetCastShadow(false); C->bVisibleInRayTracing = false; C->bAffectDistanceFieldLighting = false; }
+	if (bDur && !bEau && !Nom.StartsWith(TEXT("mt_panneau")))
 	{
 		C->SetCollisionProfileName(TEXT("BlockAll"));
 		C->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
@@ -717,13 +721,13 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		S->SetWorldRotation((-(bLune ? DL : DS)).Rotation());
 		S->SetIntensity(bLune ? 0.34f * FMath::SmoothStep(4.f, 9.f, -Site) : FMath::Max(0.02f, 10.f * FMath::SmoothStep(-1.5f, 7.f, Site)));
 		S->SetLightColor(bLune ? FLinearColor(0.62f, 0.76f, 1.f)
-			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.955f, 0.90f), FLinearColor(1.f, 0.74f, 0.50f), Matin), FLinearColor(1.f, 0.60f, 0.34f), Rouge));
+			: FMath::Lerp(FMath::Lerp(FLinearColor(1.f, 0.955f, 0.90f), FLinearColor(1.f, 0.80f, 0.62f), Matin), FLinearColor(1.f, 0.70f, 0.49f), Rouge));
 	}
 	if (USkyAtmosphereComponent* S = Atmo.Get())
 	{
-		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.08f, 0.78f, 0.68f), Rouge));
+		S->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor::White, FLinearColor(1.04f, 0.86f, 0.82f), Rouge));
 		// l'air entre les crêtes : bleu et épais le matin et le soir, plus clair à midi
-		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 3.2f }, { 8.f, 3.0f }, { 12.f, 1.8f }, { 16.f, 2.0f }, { 18.5f, 2.6f }, { 22.f, 2.0f } }, Heure));
+		S->SetAerialPespectiveViewDistanceScale(Courbe({ { 5.f, 4.2f }, { 8.f, 4.0f }, { 12.f, 2.7f }, { 16.f, 3.0f }, { 18.5f, 3.6f }, { 22.f, 2.4f } }, Heure));
 	}
 	if (USkyLightComponent* S = Ciel.Get()) S->SetIntensity(FMath::Lerp(1.1f, 1.6f, Nuit));
 	if (UExponentialHeightFogComponent* F = Brume.Get(); F && !bMeteo)
@@ -792,9 +796,10 @@ void UVCMontagneSousSysteme::TickHeure(float Dt)
 		S.bOverride_VignetteIntensity = true; S.VignetteIntensity = 0.25f;
 		S.bOverride_LumenSkylightLeaking = true; S.LumenSkylightLeaking = FMath::Lerp(0.03f, 0.22f, Couvert * (1.f - Dedans));          // sous le couvert, un peu du ciel passe entre les feuilles
 		S.bOverride_BloomIntensity = true; S.BloomIntensity = FMath::Lerp(0.55f, 0.75f, Nuit);
-		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 6100.f }, { 8.f, 6300.f }, { 12.f, 6450.f }, { 17.5f, 6500.f }, { 18.5f, 6300.f }, { 19.2f, 6500.f }, { 22.f, 5600.f } }, Heure), 4900.f, Dedans);
+		// une température de blanc plus basse compense une lumière chaude : couchant et pièces au feu moins orangés
+		S.bOverride_WhiteTemp = true; S.WhiteTemp = FMath::Lerp(Courbe({ { 6.f, 5600.f }, { 8.f, 6000.f }, { 12.f, 6300.f }, { 16.5f, 6000.f }, { 18.2f, 5200.f }, { 19.2f, 5600.f }, { 22.f, 5600.f } }, Heure), 3900.f, Dedans);
 		S.bOverride_ColorSaturation = S.bOverride_ColorContrast = true;
-		S.ColorSaturation = FVector4(1.04, 1.04, 1.04, 1); S.ColorContrast = FVector4(1.05, 1.05, 1.05, 1);
+		S.ColorSaturation = FVector4(0.96, 0.96, 0.96, 1); S.ColorContrast = FVector4(1.05, 1.05, 1.05, 1);
 	}
 }
 
