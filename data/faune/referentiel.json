@@ -1,0 +1,7027 @@
+{
+ "secteur": {
+  "id": "bayou_waltz_pilings",
+  "nom": "Village sur pilotis du bayou (Waltz Pilings)",
+  "plan": "tools/bayou_plan.py : VILLAGE",
+  "eau": "surface en z = 0 (tools/bayou_blender.py)"
+ },
+ "conventions": {
+  "blender": "mètres, z en haut ; la bête regarde +x, sa gauche est +y, pieds en z = 0 ; au repos tous les os ont les axes du monde",
+  "unreal": "attendu : cm, (100x, -100y, 100z) à partir des valeurs Blender ; À VÉRIFIER au premier import (jamais essayé)",
+  "images_par_seconde": 30,
+  "origine_des_clips": "racine au sol ; clips d'eau (champ « eau ») : origine à la surface de l'eau",
+  "deplacement": "clips sur place : c'est le jeu qui déplace la capsule, à la vitesse « vitesse_m_s » du clip ; les clips de saut, d'envol et d'atterrissage portent leur trajet depuis l'origine",
+  "fichiers": "SK_<id>.glb (LOD0, squelette, toutes les animations, une piste par clip), SK_<id>_LOD1.glb, _LOD2.glb, textures/ (couleur, normale, ORM et variantes de robe)"
+ },
+ "sons": "data/faune/sons.json",
+ "gestes": "data/faune/gestes.json",
+ "animaux": {
+  "chien_catahoula": {
+   "nom": "chien catahoula",
+   "latin": "Canis familiaris",
+   "domestique": true,
+   "propriete": "bête d'un habitant",
+   "dangerosite": "faible",
+   "masse_kg": 30,
+   "effectif_secteur": [
+    2,
+    3
+   ],
+   "groupe": "seul ou avec quelqu'un",
+   "heures": "0-24",
+   "activites": {
+    "6-10": {
+     "trotte": 0.4,
+     "flaire": 0.3,
+     "assis": 0.2,
+     "debout": 0.1
+    },
+    "10-17": {
+     "dort": 0.5,
+     "couche": 0.25,
+     "trotte": 0.15,
+     "gratte": 0.1
+    },
+    "17-21": {
+     "trotte": 0.35,
+     "assis": 0.3,
+     "flaire": 0.2,
+     "joue": 0.15
+    },
+    "21-6": {
+     "dort": 0.85,
+     "couche": 0.15
+    }
+   },
+   "capsule": {
+    "rayon_m": 0.22,
+    "demi_hauteur_m": 0.38
+   },
+   "locomotion": [
+    {
+     "clip": "debout",
+     "vitesse_m_s": 0.0
+    },
+    {
+     "clip": "marche",
+     "vitesse_m_s": 1.25
+    },
+    {
+     "clip": "trot",
+     "vitesse_m_s": 2.3
+    },
+    {
+     "clip": "galop",
+     "vitesse_m_s": 5.5
+    }
+   ],
+   "automate": {
+    "debout": {
+     "clips": [
+      "debout",
+      "regarde"
+     ],
+     "vers": [
+      "marche",
+      "assis",
+      "flaire",
+      "gratte",
+      "ebroue",
+      "etire",
+      "alerte"
+     ]
+    },
+    "deplacement": {
+     "clips": [
+      "marche",
+      "trot",
+      "galop",
+      "marche_flaire"
+     ],
+     "vers": [
+      "debout"
+     ]
+    },
+    "assis": {
+     "entree": "debout_assis",
+     "clips": [
+      "assis",
+      "caresse_assis",
+      "donne_patte",
+      "gratte"
+     ],
+     "sortie": "assis_debout",
+     "vers": [
+      "debout"
+     ]
+    },
+    "couche": {
+     "entree": "debout_couche",
+     "clips": [
+      "couche",
+      "leche_patte"
+     ],
+     "sortie": "couche_debout",
+     "vers": [
+      "debout",
+      "dort"
+     ]
+    },
+    "sommeil": {
+     "depuis": "couche",
+     "clips": [
+      "dort"
+     ],
+     "reveil": "couche"
+    },
+    "repas": {
+     "clips": [
+      "manger",
+      "boire",
+      "renifle"
+     ],
+     "vers": [
+      "debout"
+     ]
+    },
+    "eau": {
+     "entree": "saute_eau",
+     "clips": [
+      "nage",
+      "nage_sur_place"
+     ],
+     "sortie": "sortie_eau",
+     "apres": "ebroue"
+    },
+    "saut": {
+     "clips": [
+      "saut_montee",
+      "saut_descente"
+     ]
+    },
+    "menace": {
+     "clips": [
+      "grogne",
+      "aboie",
+      "attaque"
+     ],
+     "vers": [
+      "debout",
+      "fuite"
+     ]
+    },
+    "joie": {
+     "clips": [
+      "joie",
+      "caresse"
+     ]
+    },
+    "blesse": {
+     "clips": [
+      "touche",
+      "fuite"
+     ]
+    },
+    "mort": {
+     "clips": [
+      "mort"
+     ]
+    }
+   },
+   "reactions": [
+    {
+     "quand": "un personnage à moins de 4 m",
+     "faire": "trot vers lui, puis flaire et aboie une fois ou deux ; devient « joie » s'il le connaît",
+     "source": "profil du bayou"
+    },
+    {
+     "quand": "approche à moins de 1,2 m, personnage accroupi ou main tendue",
+     "faire": "assis puis caresse_assis, ou caresse debout"
+    },
+    {
+     "quand": "un étranger court vers sa maison, ou un alligator à moins de 8 m",
+     "faire": "alerte, aboie (en boucle), grogne ; ne se jette pas sur l'alligator"
+    },
+    {
+     "quand": "frappé ou menacé de près",
+     "faire": "touche, puis fuite ; grogne et attaque seulement s'il est acculé"
+    },
+    {
+     "quand": "coup de feu à moins de 60 m",
+     "faire": "fuite sous la maison, puis couche, alerte"
+    }
+   ],
+   "fuite": {
+    "distance_m": 0,
+    "apres": "seulement s'il est frappé ou au coup de feu"
+   },
+   "environnement": {
+    "sol": {
+     "pente_max_deg": 40,
+     "marche_max_m": 0.35,
+     "saut_haut_max_m": 0.9,
+     "saut_bas_max_m": 1.5,
+     "sols": [
+      "planches",
+      "herbe",
+      "terre",
+      "boue"
+     ]
+    },
+    "eau": {
+     "a_gue_jusqu_a_m": 0.35,
+     "nage_au_dela_m": 0.4,
+     "plongeon_depuis_m": 1.2,
+     "sortie_berge_ou_ponton_max_m": 0.35,
+     "origine_clips_eau": "surface de l'eau"
+    },
+    "perche": null,
+    "abris": [
+     "sous les maisons sur pilotis",
+     "galeries à l'ombre"
+    ],
+    "couchages": [
+     "galerie",
+     "seuil",
+     "ponton à l'ombre"
+    ],
+    "nourriture": [
+     "gamelle près de la porte (manger, boire)",
+     "bord de l'eau (boire)"
+    ],
+    "traces": {
+     "empreinte": "patte à quatre doigts et griffes",
+     "taille_cm": [
+      9,
+      8
+     ],
+     "sols": [
+      "boue",
+      "vase",
+      "terre mouillée"
+     ],
+     "planches_mouillees_apres_nage_s": 40
+    },
+    "rides": {
+     "evenements": [
+      "clapot",
+      "plouf",
+      "eclaboussure"
+     ],
+     "rayon_m": 0.45,
+     "sillage_largeur_m": 0.4
+    },
+    "vegetation": {
+     "rayon_m": 0.3,
+     "hauteur_m": 0.7
+    },
+    "evitement": {
+     "rayon_m": 0.35,
+     "contourne": [
+      "eau profonde hors baignade",
+      "feu",
+      "alligator"
+     ]
+    },
+    "meteo": {
+     "pluie": "rentre sous un abri, s'ébroue",
+     "chaleur": "dort à l'ombre, halète"
+    }
+   },
+   "personnages": {
+    "approche_m": 4,
+    "contacts": [
+     "tete",
+     "dos",
+     "poitrail",
+     "patte_avant_d",
+     "collier",
+     "corps"
+    ],
+    "gestes": [
+     "faune_caresser_chien",
+     "faune_caresser_chien_assis",
+     "faune_donner_la_patte",
+     "faune_tenir_au_collier"
+    ],
+    "porter": "non (30 kg) sauf blessé ou mort : points « corps »",
+    "laisse": "point « collier »"
+   },
+   "chasse": {
+    "statut": "a_decider",
+    "note": "animal de compagnie : à décider par l'utilisateur ; les clips touche et mort existent"
+   },
+   "variantes_de_robe": [
+    "gris (merle bleu)",
+    "rouge",
+    "noir_feu"
+   ],
+   "modele": {
+    "famille": "chien",
+    "glb": [
+     "out/faune/chien_catahoula/SK_chien_catahoula.glb",
+     "out/faune/chien_catahoula/SK_chien_catahoula_LOD1.glb",
+     "out/faune/chien_catahoula/SK_chien_catahoula_LOD2.glb"
+    ],
+    "dimensions_m": [
+     1.3961,
+     0.3458,
+     0.7141
+    ],
+    "triangles_par_lod": [
+     47754,
+     19100,
+     6208
+    ],
+    "texture_px": 2048
+   },
+   "squelette": [
+    {
+     "os": "racine",
+     "parent": null,
+     "tete_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "os": "corps",
+     "parent": "racine",
+     "tete_m": [
+      -0.09509,
+      0.0,
+      0.44975
+     ]
+    },
+    {
+     "os": "croupe",
+     "parent": "corps",
+     "tete_m": [
+      -0.23644,
+      0.0,
+      0.49601
+     ]
+    },
+    {
+     "os": "queue1",
+     "parent": "croupe",
+     "tete_m": [
+      -0.34181,
+      0.0,
+      0.49601
+     ]
+    },
+    {
+     "os": "queue2",
+     "parent": "queue1",
+     "tete_m": [
+      -0.38807,
+      0.0,
+      0.46003
+     ]
+    },
+    {
+     "os": "queue3",
+     "parent": "queue2",
+     "tete_m": [
+      -0.45232,
+      0.0,
+      0.42405
+     ]
+    },
+    {
+     "os": "queue4",
+     "parent": "queue3",
+     "tete_m": [
+      -0.51914,
+      0.0,
+      0.40606
+     ]
+    },
+    {
+     "os": "queue5",
+     "parent": "queue4",
+     "tete_m": [
+      -0.59881,
+      0.0,
+      0.40863
+     ]
+    },
+    {
+     "os": "dos2",
+     "parent": "corps",
+     "tete_m": [
+      0.09252,
+      -0.0,
+      0.4626
+     ]
+    },
+    {
+     "os": "cou1",
+     "parent": "dos2",
+     "tete_m": [
+      0.29041,
+      -0.0,
+      0.48316
+     ]
+    },
+    {
+     "os": "cou2",
+     "parent": "cou1",
+     "tete_m": [
+      0.38036,
+      -0.0,
+      0.54484
+     ]
+    },
+    {
+     "os": "tete",
+     "parent": "cou2",
+     "tete_m": [
+      0.45489,
+      -0.0,
+      0.6168
+     ]
+    },
+    {
+     "os": "machoire",
+     "parent": "tete",
+     "tete_m": [
+      0.48573,
+      -0.0,
+      0.58339
+     ]
+    },
+    {
+     "os": "oreille_g1",
+     "parent": "tete",
+     "tete_m": [
+      0.44461,
+      0.07967,
+      0.68362
+     ]
+    },
+    {
+     "os": "oreille_g2",
+     "parent": "oreille_g1",
+     "tete_m": [
+      0.46517,
+      0.1028,
+      0.65535
+     ]
+    },
+    {
+     "os": "oreille_d1",
+     "parent": "tete",
+     "tete_m": [
+      0.44461,
+      -0.07967,
+      0.68362
+     ]
+    },
+    {
+     "os": "oreille_d2",
+     "parent": "oreille_d1",
+     "tete_m": [
+      0.46517,
+      -0.1028,
+      0.65535
+     ]
+    },
+    {
+     "os": "epaule_g",
+     "parent": "dos2",
+     "tete_m": [
+      0.19275,
+      0.06682,
+      0.50886
+     ]
+    },
+    {
+     "os": "bras_g",
+     "parent": "epaule_g",
+     "tete_m": [
+      0.28527,
+      0.08738,
+      0.36494
+     ]
+    },
+    {
+     "os": "avantbras_g",
+     "parent": "bras_g",
+     "tete_m": [
+      0.22873,
+      0.10023,
+      0.26985
+     ]
+    },
+    {
+     "os": "main_g",
+     "parent": "avantbras_g",
+     "tete_m": [
+      0.26471,
+      0.10537,
+      0.11308
+     ]
+    },
+    {
+     "os": "doigts_g",
+     "parent": "main_g",
+     "tete_m": [
+      0.30583,
+      0.11308,
+      0.03598
+     ]
+    },
+    {
+     "os": "epaule_d",
+     "parent": "dos2",
+     "tete_m": [
+      0.19275,
+      -0.06682,
+      0.50886
+     ]
+    },
+    {
+     "os": "bras_d",
+     "parent": "epaule_d",
+     "tete_m": [
+      0.28527,
+      -0.08738,
+      0.36494
+     ]
+    },
+    {
+     "os": "avantbras_d",
+     "parent": "bras_d",
+     "tete_m": [
+      0.22873,
+      -0.10023,
+      0.26985
+     ]
+    },
+    {
+     "os": "main_d",
+     "parent": "avantbras_d",
+     "tete_m": [
+      0.26471,
+      -0.10537,
+      0.11308
+     ]
+    },
+    {
+     "os": "doigts_d",
+     "parent": "main_d",
+     "tete_m": [
+      0.30583,
+      -0.11308,
+      0.03598
+     ]
+    },
+    {
+     "os": "cuisse_g",
+     "parent": "croupe",
+     "tete_m": [
+      -0.27499,
+      0.08738,
+      0.43176
+     ]
+    },
+    {
+     "os": "jambe_g",
+     "parent": "cuisse_g",
+     "tete_m": [
+      -0.18247,
+      0.10794,
+      0.3084
+     ]
+    },
+    {
+     "os": "pied_g",
+     "parent": "jambe_g",
+     "tete_m": [
+      -0.35209,
+      0.11565,
+      0.14906
+     ]
+    },
+    {
+     "os": "doigtsa_g",
+     "parent": "pied_g",
+     "tete_m": [
+      -0.30583,
+      0.12079,
+      0.03341
+     ]
+    },
+    {
+     "os": "cuisse_d",
+     "parent": "croupe",
+     "tete_m": [
+      -0.27499,
+      -0.08738,
+      0.43176
+     ]
+    },
+    {
+     "os": "jambe_d",
+     "parent": "cuisse_d",
+     "tete_m": [
+      -0.18247,
+      -0.10794,
+      0.3084
+     ]
+    },
+    {
+     "os": "pied_d",
+     "parent": "jambe_d",
+     "tete_m": [
+      -0.35209,
+      -0.11565,
+      0.14906
+     ]
+    },
+    {
+     "os": "doigtsa_d",
+     "parent": "pied_d",
+     "tete_m": [
+      -0.30583,
+      -0.12079,
+      0.03341
+     ]
+    },
+    {
+     "os": "paupiere_g",
+     "parent": "tete",
+     "tete_m": [
+      0.551,
+      0.0462,
+      0.6298
+     ]
+    },
+    {
+     "os": "paupiere_d",
+     "parent": "tete",
+     "tete_m": [
+      0.551,
+      -0.0462,
+      0.6298
+     ]
+    }
+   ],
+   "points_de_contact": {
+    "tete": {
+     "os": "tete",
+     "m": [
+      0.4749,
+      -0.0,
+      0.7018
+     ],
+     "usage": "caresse (main à plat), cible"
+    },
+    "dos": {
+     "os": "dos2",
+     "m": [
+      -0.072,
+      0.0,
+      0.5893
+     ],
+     "usage": "caresse le long du dos"
+    },
+    "poitrail": {
+     "os": "dos2",
+     "m": [
+      0.3104,
+      -0.0,
+      0.3832
+     ],
+     "usage": "gratter, repousser"
+    },
+    "museau": {
+     "os": "tete",
+     "m": [
+      0.6549,
+      -0.0,
+      0.5968
+     ],
+     "usage": "flaire la main, reçoit la nourriture"
+    },
+    "patte_avant_d": {
+     "os": "doigts_d",
+     "m": [
+      0.3058,
+      -0.1131,
+      0.036
+     ],
+     "usage": "donne la patte"
+    },
+    "corps": {
+     "os": "corps",
+     "m": [
+      -0.0951,
+      0.0,
+      0.4497
+     ],
+     "rayon_m": 0.18,
+     "usage": "porter (dans les bras), cible de tir (chasse : à décider)"
+    },
+    "collier": {
+     "os": "cou1",
+     "m": [
+      0.2763,
+      -0.0,
+      0.6234
+     ],
+     "usage": "prendre au collier, attacher une laisse ou une corde"
+    }
+   },
+   "points_par_clip": {
+    "debout": {
+     "tete": [
+      0.4849,
+      -0.0232,
+      0.6874
+     ],
+     "dos": [
+      -0.0716,
+      0.0,
+      0.5889
+     ],
+     "poitrail": [
+      0.3119,
+      0.0,
+      0.3848
+     ],
+     "museau": [
+      0.6648,
+      -0.0441,
+      0.5843
+     ],
+     "patte_avant_d": [
+      0.3058,
+      -0.1131,
+      0.036
+     ],
+     "corps": [
+      -0.094,
+      0.0,
+      0.4492
+     ],
+     "collier": [
+      0.2904,
+      0.0007,
+      0.6256
+     ]
+    },
+    "assis": {
+     "tete": [
+      0.5344,
+      -0.0229,
+      0.6844
+     ],
+     "dos": [
+      -0.0217,
+      -0.0,
+      0.3748
+     ],
+     "poitrail": [
+      0.4127,
+      -0.0,
+      0.3727
+     ],
+     "museau": [
+      0.6679,
+      -0.0319,
+      0.5247
+     ],
+     "patte_avant_d": [
+      0.4577,
+      -0.0905,
+      0.036
+     ],
+     "corps": [
+      0.0308,
+      -0.0,
+      0.23
+     ],
+     "collier": [
+      0.297,
+      0.0006,
+      0.5829
+     ]
+    },
+    "couche": {
+     "tete": [
+      0.4342,
+      -0.0028,
+      0.5265
+     ],
+     "dos": [
+      -0.0849,
+      0.0,
+      0.3418
+     ],
+     "poitrail": [
+      0.3169,
+      -0.0,
+      0.1768
+     ],
+     "museau": [
+      0.6171,
+      -0.0068,
+      0.4268
+     ],
+     "patte_avant_d": [
+      0.4608,
+      -0.095,
+      0.0786
+     ],
+     "corps": [
+      -0.0951,
+      -0.0,
+      0.2135
+     ],
+     "collier": [
+      0.2437,
+      0.0003,
+      0.4083
+     ]
+    },
+    "dort": {
+     "tete": [
+      0.5194,
+      0.0682,
+      0.3796
+     ],
+     "dos": [
+      -0.0849,
+      0.0,
+      0.3399
+     ],
+     "poitrail": [
+      0.3169,
+      -0.0,
+      0.1749
+     ],
+     "museau": [
+      0.6659,
+      0.1341,
+      0.2469
+     ],
+     "patte_avant_d": [
+      0.4608,
+      -0.095,
+      0.0767
+     ],
+     "corps": [
+      -0.0951,
+      -0.0,
+      0.2116
+     ],
+     "collier": [
+      0.3299,
+      0.0101,
+      0.4059
+     ]
+    },
+    "manger": {
+     "tete": [
+      0.477,
+      0.0058,
+      0.2305
+     ],
+     "dos": [
+      -0.0112,
+      -0.0,
+      0.5951
+     ],
+     "poitrail": [
+      0.2359,
+      0.0,
+      0.2379
+     ],
+     "museau": [
+      0.5438,
+      0.0139,
+      0.0333
+     ],
+     "patte_avant_d": [
+      0.3058,
+      -0.1131,
+      0.036
+     ],
+     "corps": [
+      -0.1101,
+      0.0,
+      0.4143
+     ],
+     "collier": [
+      0.3969,
+      0.0023,
+      0.3813
+     ]
+    },
+    "caresse": {
+     "tete": [
+      0.4128,
+      0.0081,
+      0.7312
+     ],
+     "dos": [
+      -0.072,
+      0.0004,
+      0.5779
+     ],
+     "poitrail": [
+      0.3103,
+      0.0064,
+      0.3718
+     ],
+     "museau": [
+      0.6107,
+      0.0112,
+      0.6659
+     ],
+     "patte_avant_d": [
+      0.3058,
+      -0.1131,
+      0.036
+     ],
+     "corps": [
+      -0.0951,
+      -0.0,
+      0.4383
+     ],
+     "collier": [
+      0.2474,
+      0.0054,
+      0.606
+     ]
+    },
+    "caresse_assis": {
+     "tete": [
+      0.5022,
+      0.0,
+      0.7088
+     ],
+     "dos": [
+      -0.0217,
+      -0.0,
+      0.375
+     ],
+     "poitrail": [
+      0.4127,
+      -0.0,
+      0.3725
+     ],
+     "museau": [
+      0.6409,
+      0.0,
+      0.5533
+     ],
+     "patte_avant_d": [
+      0.4577,
+      -0.0905,
+      0.036
+     ],
+     "corps": [
+      0.0308,
+      -0.0,
+      0.23
+     ],
+     "collier": [
+      0.274,
+      0.0,
+      0.5713
+     ]
+    },
+    "donne_patte": {
+     "tete": [
+      0.5197,
+      0.0004,
+      0.6997
+     ],
+     "dos": [
+      -0.0258,
+      0.0132,
+      0.3756
+     ],
+     "poitrail": [
+      0.4081,
+      -0.0083,
+      0.3817
+     ],
+     "museau": [
+      0.6395,
+      -0.003,
+      0.5292
+     ],
+     "patte_avant_d": [
+      0.5058,
+      -0.075,
+      0.3
+     ],
+     "corps": [
+      0.0289,
+      -0.0,
+      0.2322
+     ],
+     "collier": [
+      0.2793,
+      0.0169,
+      0.5842
+     ]
+    },
+    "mort": {
+     "tete": [
+      0.556,
+      0.1546,
+      0.174
+     ],
+     "dos": [
+      -0.0651,
+      0.1476,
+      0.1782
+     ],
+     "poitrail": [
+      0.3059,
+      -0.0777,
+      0.1624
+     ],
+     "museau": [
+      0.6306,
+      -0.0157,
+      0.08
+     ],
+     "patte_avant_d": [
+      0.2646,
+      -0.4299,
+      0.1868
+     ],
+     "corps": [
+      -0.0951,
+      -0.0,
+      0.1679
+     ],
+     "collier": [
+      0.3059,
+      0.1602,
+      0.198
+     ]
+    }
+   },
+   "animations": {
+    "debout": {
+     "nom": "debout",
+     "images": 391,
+     "duree_s": 13.033,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "halete"
+      },
+      {
+       "image": 196,
+       "temps_s": 6.533,
+       "nom": "halete"
+      }
+     ],
+     "transitions": {}
+    },
+    "marche": {
+     "nom": "marche",
+     "images": 22,
+     "duree_s": 0.733,
+     "boucle": true,
+     "vitesse_m_s": 1.25,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "pas"
+      },
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "pas"
+      },
+      {
+       "image": 16,
+       "temps_s": 0.533,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "trot": {
+     "nom": "trot",
+     "images": 15,
+     "duree_s": 0.5,
+     "boucle": true,
+     "vitesse_m_s": 2.3,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "pas"
+      },
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "marche_flaire": {
+     "nom": "marche_flaire",
+     "images": 26,
+     "duree_s": 0.867,
+     "boucle": true,
+     "vitesse_m_s": 0.8,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "flaire"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "pas"
+      },
+      {
+       "image": 13,
+       "temps_s": 0.433,
+       "nom": "pas"
+      },
+      {
+       "image": 20,
+       "temps_s": 0.667,
+       "nom": "flaire"
+      },
+      {
+       "image": 20,
+       "temps_s": 0.667,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "galop": {
+     "nom": "galop",
+     "images": 12,
+     "duree_s": 0.4,
+     "boucle": true,
+     "vitesse_m_s": 5.5,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "pas"
+      },
+      {
+       "image": 7,
+       "temps_s": 0.233,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "fuite": {
+     "nom": "fuite",
+     "images": 10,
+     "duree_s": 0.333,
+     "boucle": true,
+     "vitesse_m_s": 6.5,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "pas"
+      },
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "couinement"
+      },
+      {
+       "image": 5,
+       "temps_s": 0.167,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "assis": {
+     "nom": "assis",
+     "images": 391,
+     "duree_s": 13.033,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 20,
+       "temps_s": 0.667,
+       "nom": "halete"
+      },
+      {
+       "image": 215,
+       "temps_s": 7.167,
+       "nom": "halete"
+      }
+     ],
+     "transitions": {}
+    },
+    "debout_assis": {
+     "nom": "debout_assis",
+     "images": 26,
+     "duree_s": 0.867,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {
+      "de": "debout",
+      "vers": "assis"
+     }
+    },
+    "assis_debout": {
+     "nom": "assis_debout",
+     "images": 21,
+     "duree_s": 0.7,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {
+      "de": "assis",
+      "vers": "debout"
+     }
+    },
+    "regarde": {
+     "nom": "regarde",
+     "images": 180,
+     "duree_s": 6.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "couche": {
+     "nom": "couche",
+     "images": 240,
+     "duree_s": 8.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "halete"
+      },
+      {
+       "image": 144,
+       "temps_s": 4.8,
+       "nom": "halete"
+      }
+     ],
+     "transitions": {}
+    },
+    "dort": {
+     "nom": "dort",
+     "images": 210,
+     "duree_s": 7.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 4,
+       "temps_s": 0.133,
+       "nom": "ronflement"
+      },
+      {
+       "image": 109,
+       "temps_s": 3.633,
+       "nom": "ronflement"
+      }
+     ],
+     "transitions": {
+      "entree": "couche"
+     }
+    },
+    "debout_couche": {
+     "nom": "debout_couche",
+     "images": 39,
+     "duree_s": 1.3,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "pas"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "impact_sol"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "couche"
+     }
+    },
+    "couche_debout": {
+     "nom": "couche_debout",
+     "images": 30,
+     "duree_s": 1.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {
+      "de": "couche",
+      "vers": "debout"
+     }
+    },
+    "manger": {
+     "nom": "manger",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "mache"
+      },
+      {
+       "image": 15,
+       "temps_s": 0.5,
+       "nom": "mache"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "mache"
+      },
+      {
+       "image": 39,
+       "temps_s": 1.3,
+       "nom": "mache"
+      },
+      {
+       "image": 51,
+       "temps_s": 1.7,
+       "nom": "mache"
+      },
+      {
+       "image": 63,
+       "temps_s": 2.1,
+       "nom": "mache"
+      },
+      {
+       "image": 75,
+       "temps_s": 2.5,
+       "nom": "mache"
+      },
+      {
+       "image": 87,
+       "temps_s": 2.9,
+       "nom": "mache"
+      },
+      {
+       "image": 101,
+       "temps_s": 3.367,
+       "nom": "deglutit"
+      }
+     ],
+     "transitions": {}
+    },
+    "boire": {
+     "nom": "boire",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "lape"
+      },
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "lape"
+      },
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "lape"
+      },
+      {
+       "image": 20,
+       "temps_s": 0.667,
+       "nom": "lape"
+      },
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "lape"
+      },
+      {
+       "image": 32,
+       "temps_s": 1.067,
+       "nom": "lape"
+      },
+      {
+       "image": 38,
+       "temps_s": 1.267,
+       "nom": "lape"
+      },
+      {
+       "image": 44,
+       "temps_s": 1.467,
+       "nom": "lape"
+      },
+      {
+       "image": 50,
+       "temps_s": 1.667,
+       "nom": "lape"
+      },
+      {
+       "image": 56,
+       "temps_s": 1.867,
+       "nom": "lape"
+      },
+      {
+       "image": 62,
+       "temps_s": 2.067,
+       "nom": "lape"
+      },
+      {
+       "image": 68,
+       "temps_s": 2.267,
+       "nom": "lape"
+      }
+     ],
+     "transitions": {}
+    },
+    "flaire": {
+     "nom": "flaire",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 12,
+       "temps_s": 0.4,
+       "nom": "flaire"
+      },
+      {
+       "image": 42,
+       "temps_s": 1.4,
+       "nom": "flaire"
+      },
+      {
+       "image": 72,
+       "temps_s": 2.4,
+       "nom": "flaire"
+      },
+      {
+       "image": 102,
+       "temps_s": 3.4,
+       "nom": "flaire"
+      }
+     ],
+     "transitions": {}
+    },
+    "gratte": {
+     "nom": "gratte",
+     "images": 96,
+     "duree_s": 3.2,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 25,
+       "temps_s": 0.833,
+       "nom": "grattage"
+      },
+      {
+       "image": 31,
+       "temps_s": 1.033,
+       "nom": "grattage"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "grattage"
+      },
+      {
+       "image": 42,
+       "temps_s": 1.4,
+       "nom": "grattage"
+      },
+      {
+       "image": 48,
+       "temps_s": 1.6,
+       "nom": "grattage"
+      },
+      {
+       "image": 54,
+       "temps_s": 1.8,
+       "nom": "grattage"
+      },
+      {
+       "image": 60,
+       "temps_s": 2.0,
+       "nom": "grattage"
+      },
+      {
+       "image": 65,
+       "temps_s": 2.167,
+       "nom": "grattage"
+      },
+      {
+       "image": 71,
+       "temps_s": 2.367,
+       "nom": "grattage"
+      }
+     ],
+     "transitions": {
+      "de": "assis",
+      "vers": "assis"
+     }
+    },
+    "leche_patte": {
+     "nom": "leche_patte",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "lechage"
+      },
+      {
+       "image": 12,
+       "temps_s": 0.4,
+       "nom": "lechage"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "lechage"
+      },
+      {
+       "image": 32,
+       "temps_s": 1.067,
+       "nom": "lechage"
+      },
+      {
+       "image": 42,
+       "temps_s": 1.4,
+       "nom": "lechage"
+      },
+      {
+       "image": 52,
+       "temps_s": 1.733,
+       "nom": "lechage"
+      },
+      {
+       "image": 62,
+       "temps_s": 2.067,
+       "nom": "lechage"
+      },
+      {
+       "image": 72,
+       "temps_s": 2.4,
+       "nom": "lechage"
+      },
+      {
+       "image": 82,
+       "temps_s": 2.733,
+       "nom": "lechage"
+      }
+     ],
+     "transitions": {
+      "entree": "couche"
+     }
+    },
+    "ebroue": {
+     "nom": "ebroue",
+     "images": 51,
+     "duree_s": 1.7,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 7,
+       "temps_s": 0.233,
+       "nom": "ebrouement"
+      },
+      {
+       "image": 17,
+       "temps_s": 0.567,
+       "nom": "gouttes"
+      },
+      {
+       "image": 31,
+       "temps_s": 1.033,
+       "nom": "gouttes"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "debout"
+     }
+    },
+    "etire": {
+     "nom": "etire",
+     "images": 102,
+     "duree_s": 3.4,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 46,
+       "temps_s": 1.533,
+       "nom": "baillement"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "debout"
+     }
+    },
+    "alerte": {
+     "nom": "alerte",
+     "images": 78,
+     "duree_s": 2.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "aboie": {
+     "nom": "aboie",
+     "images": 42,
+     "duree_s": 1.4,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "aboiement"
+      },
+      {
+       "image": 23,
+       "temps_s": 0.767,
+       "nom": "aboiement"
+      }
+     ],
+     "transitions": {}
+    },
+    "grogne": {
+     "nom": "grogne",
+     "images": 84,
+     "duree_s": 2.8,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 15,
+       "temps_s": 0.5,
+       "nom": "grognement"
+      },
+      {
+       "image": 50,
+       "temps_s": 1.667,
+       "nom": "grognement"
+      }
+     ],
+     "transitions": {
+      "de": "alerte",
+      "vers": "attaque ou debout"
+     }
+    },
+    "attaque": {
+     "nom": "attaque",
+     "images": 36,
+     "duree_s": 1.2,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "grognement"
+      },
+      {
+       "image": 19,
+       "temps_s": 0.633,
+       "nom": "claquement"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {
+      "de": "grogne",
+      "vers": "debout"
+     }
+    },
+    "joie": {
+     "nom": "joie",
+     "images": 54,
+     "duree_s": 1.8,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "aboiement"
+      },
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "pas"
+      },
+      {
+       "image": 40,
+       "temps_s": 1.333,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "caresse": {
+     "nom": "caresse",
+     "images": 108,
+     "duree_s": 3.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "halete"
+      },
+      {
+       "image": 65,
+       "temps_s": 2.167,
+       "nom": "halete"
+      }
+     ],
+     "transitions": {
+      "entree": "debout"
+     }
+    },
+    "caresse_assis": {
+     "nom": "caresse_assis",
+     "images": 108,
+     "duree_s": 3.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "halete"
+      }
+     ],
+     "transitions": {
+      "entree": "assis"
+     }
+    },
+    "donne_patte": {
+     "nom": "donne_patte",
+     "images": 78,
+     "duree_s": 2.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {
+      "de": "assis",
+      "vers": "assis"
+     }
+    },
+    "renifle": {
+     "nom": "renifle",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 7,
+       "temps_s": 0.233,
+       "nom": "flaire"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "flaire"
+      },
+      {
+       "image": 54,
+       "temps_s": 1.8,
+       "nom": "flaire"
+      },
+      {
+       "image": 77,
+       "temps_s": 2.567,
+       "nom": "flaire"
+      }
+     ],
+     "transitions": {
+      "entree": "debout"
+     }
+    },
+    "saut_montee": {
+     "nom": "saut_montee",
+     "images": 30,
+     "duree_s": 1.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 9,
+       "temps_s": 0.3,
+       "nom": "impulsion"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "reception"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "debout"
+     }
+    },
+    "saut_descente": {
+     "nom": "saut_descente",
+     "images": 26,
+     "duree_s": 0.867,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "impulsion"
+      },
+      {
+       "image": 19,
+       "temps_s": 0.633,
+       "nom": "reception"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "debout"
+     }
+    },
+    "nage": {
+     "nom": "nage",
+     "images": 22,
+     "duree_s": 0.733,
+     "boucle": true,
+     "vitesse_m_s": 0.75,
+     "evenements": [
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "clapot"
+      },
+      {
+       "image": 12,
+       "temps_s": 0.4,
+       "nom": "clapot"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "nage_sur_place": {
+     "nom": "nage_sur_place",
+     "images": 28,
+     "duree_s": 0.933,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "clapot"
+      },
+      {
+       "image": 17,
+       "temps_s": 0.567,
+       "nom": "clapot"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "saute_eau": {
+     "nom": "saute_eau",
+     "images": 34,
+     "duree_s": 1.133,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "impulsion"
+      },
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "plouf"
+      }
+     ],
+     "transitions": {
+      "de": "debout",
+      "vers": "nage"
+     },
+     "eau": "sol_puis_eau"
+    },
+    "sortie_eau": {
+     "nom": "sortie_eau",
+     "images": 45,
+     "duree_s": 1.5,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "griffes"
+      },
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 23,
+       "temps_s": 0.767,
+       "nom": "griffes"
+      },
+      {
+       "image": 39,
+       "temps_s": 1.3,
+       "nom": "reception"
+      }
+     ],
+     "transitions": {
+      "de": "nage",
+      "vers": "ebroue"
+     },
+     "eau": "eau_puis_sol"
+    },
+    "touche": {
+     "nom": "touche",
+     "images": 22,
+     "duree_s": 0.733,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "couinement"
+      }
+     ],
+     "transitions": {
+      "vers": "fuite ou debout"
+     }
+    },
+    "mort": {
+     "nom": "mort",
+     "images": 48,
+     "duree_s": 1.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 4,
+       "temps_s": 0.133,
+       "nom": "couinement"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "chute"
+      }
+     ],
+     "transitions": {
+      "de": "debout"
+     },
+     "chasse": "a_decider"
+    }
+   }
+  },
+  "poule": {
+   "nom": "poule",
+   "latin": "Gallus gallus",
+   "domestique": true,
+   "propriete": "bête d'un habitant (la prendre est un vol)",
+   "dangerosite": "nulle",
+   "masse_kg": 2.2,
+   "effectif_secteur": [
+    8,
+    14
+   ],
+   "groupe": "basse-cour",
+   "heures": "6-19, rentrée la nuit",
+   "activites": {
+    "6-9": {
+     "picorer": 0.4,
+     "marche": 0.3,
+     "chant_de_ponte": 0.1,
+     "repos": 0.2
+    },
+    "9-12": {
+     "picorer": 0.3,
+     "gratter": 0.25,
+     "marche": 0.2,
+     "couve": 0.15,
+     "boire": 0.1
+    },
+    "12-15": {
+     "bain_de_poussiere": 0.25,
+     "couche": 0.35,
+     "toilette": 0.2,
+     "picorer": 0.2
+    },
+    "15-19": {
+     "picorer": 0.4,
+     "gratter": 0.3,
+     "marche": 0.2,
+     "boire": 0.1
+    },
+    "19-6": {
+     "perchoir_dort": 1.0
+    }
+   },
+   "capsule": {
+    "rayon_m": 0.14,
+    "demi_hauteur_m": 0.2
+   },
+   "locomotion": [
+    {
+     "clip": "repos",
+     "vitesse_m_s": 0.0
+    },
+    {
+     "clip": "marche",
+     "vitesse_m_s": 0.32
+    },
+    {
+     "clip": "course",
+     "vitesse_m_s": 1.535
+    },
+    {
+     "clip": "fuite",
+     "vitesse_m_s": 2.4
+    }
+   ],
+   "automate": {
+    "debout": {
+     "clips": [
+      "repos",
+      "regarde",
+      "alerte",
+      "caquet",
+      "chant_de_ponte",
+      "cri_alarme",
+      "ebroue",
+      "toilette"
+     ],
+     "vers": [
+      "marche",
+      "picorer",
+      "gratter",
+      "boire",
+      "couche"
+     ]
+    },
+    "deplacement": {
+     "clips": [
+      "marche",
+      "course",
+      "fuite"
+     ],
+     "vers": [
+      "debout"
+     ]
+    },
+    "repas": {
+     "clips": [
+      "picorer",
+      "gratter",
+      "boire"
+     ],
+     "vers": [
+      "debout"
+     ]
+    },
+    "couchee": {
+     "entree": "se_coucher",
+     "clips": [
+      "couche",
+      "dormir",
+      "bain_de_poussiere"
+     ],
+     "sortie": "se_lever",
+     "vers": [
+      "debout"
+     ]
+    },
+    "vol": {
+     "entree": "envol",
+     "clips": [
+      "vol_court"
+     ],
+     "sortie": "atterrissage",
+     "vers": [
+      "debout",
+      "perchee"
+     ]
+    },
+    "perchee": {
+     "entree": "atterrissage",
+     "clips": [
+      "perchoir_dort"
+     ],
+     "sortie": "envol"
+    },
+    "avec_personnage": {
+     "clips": [
+      "manger_dans_la_main",
+      "soumission",
+      "porte"
+     ]
+    },
+    "blesse": {
+     "clips": [
+      "touche",
+      "fuite"
+     ]
+    },
+    "mort": {
+     "clips": [
+      "mort"
+     ]
+    }
+   },
+   "reactions": [
+    {
+     "quand": "un personnage à moins de 2 m",
+     "faire": "course en caquetant (cri_alarme si on court vers elle), envol vers une rambarde si on la serre",
+     "source": "profil du bayou"
+    },
+    {
+     "quand": "un personnage accroupi tend la main (grain)",
+     "faire": "s'approche en marchant, manger_dans_la_main"
+    },
+    {
+     "quand": "une main au-dessus d'elle",
+     "faire": "soumission ; on peut alors la prendre (porte)"
+    },
+    {
+     "quand": "chien à moins de 1,5 m ou coup de feu",
+     "faire": "cri_alarme, fuite, envol ; puis alerte, caquet"
+    },
+    {
+     "quand": "grain jeté au sol à moins de 6 m",
+     "faire": "course jusqu'au grain, picorer"
+    }
+   ],
+   "fuite": {
+    "distance_m": 2,
+    "vitesse_clip": "course",
+    "panique_clip": "fuite"
+   },
+   "environnement": {
+    "sol": {
+     "pente_max_deg": 35,
+     "marche_max_m": 0.2,
+     "vol_haut_max_m": 1.1,
+     "vol_distance_max_m": 3.5,
+     "sols": [
+      "terre",
+      "herbe",
+      "planches",
+      "paille"
+     ]
+    },
+    "eau": {
+     "nage": false,
+     "marge_au_bord_m": 0.4
+    },
+    "perche": {
+     "diametre_m": [
+      0.03,
+      0.08
+     ],
+     "hauteur_m": [
+      0.5,
+      1.2
+     ],
+     "supports": [
+      "rambarde",
+      "traverse",
+      "caisse",
+      "brancard de charrette"
+     ],
+     "point": "origine : dessus du support"
+    },
+    "abris": [
+     "poulailler",
+     "sous la maison sur pilotis"
+    ],
+    "nids": [
+     "paille dans une caisse (se_coucher, couche)"
+    ],
+    "nourriture": [
+     "grain jeté",
+     "terre grattée",
+     "abreuvoir bas (boire)"
+    ],
+    "traces": {
+     "empreinte": "trois doigts devant, un derrière",
+     "taille_cm": [
+      7,
+      6
+     ],
+     "sols": [
+      "boue",
+      "poussière"
+     ],
+     "poussiere": "nuage à gratte et poussiere",
+     "plumes_au_sol": [
+      "touche",
+      "mort",
+      "fuite"
+     ]
+    },
+    "rides": null,
+    "vegetation": {
+     "rayon_m": 0.18,
+     "hauteur_m": 0.45
+    },
+    "evitement": {
+     "rayon_m": 0.2,
+     "contourne": [
+      "eau",
+      "chien",
+      "feu"
+     ]
+    },
+    "meteo": {
+     "pluie": "se réfugie sous un abri, pas de bain de poussière",
+     "nuit": "perchée"
+    }
+   },
+   "personnages": {
+    "approche_m": 0.4,
+    "contacts": [
+     "dos",
+     "bec",
+     "prise_d",
+     "prise_g",
+     "corps"
+    ],
+    "gestes": [
+     "faune_nourrir_poule",
+     "faune_jeter_du_grain",
+     "faune_prendre_poule"
+    ],
+    "porter": "oui : clips soumission puis porte ; attacher la racine de la poule entre les deux mains (points prise_d, prise_g)"
+   },
+   "chasse": {
+    "statut": "a_decider",
+    "note": "volaille d'un habitant : à décider"
+   },
+   "variantes_de_robe": [
+    "rousse",
+    "barree",
+    "blanche",
+    "noire"
+   ],
+   "modele": {
+    "famille": "oiseau",
+    "glb": [
+     "out/faune/poule/SK_poule.glb",
+     "out/faune/poule/SK_poule_LOD1.glb",
+     "out/faune/poule/SK_poule_LOD2.glb"
+    ],
+    "dimensions_m": [
+     0.3191,
+     0.5748,
+     0.3497
+    ],
+    "triangles_par_lod": [
+     61380,
+     24552,
+     7979
+    ],
+    "texture_px": 2048
+   },
+   "squelette": [
+    {
+     "os": "racine",
+     "parent": null,
+     "tete_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "os": "bassin",
+     "parent": "racine",
+     "tete_m": [
+      0.0,
+      0.0,
+      0.1806
+     ]
+    },
+    {
+     "os": "poitrine",
+     "parent": "bassin",
+     "tete_m": [
+      0.02895,
+      0.0,
+      0.18571
+     ]
+    },
+    {
+     "os": "cou1",
+     "parent": "poitrine",
+     "tete_m": [
+      0.0609,
+      0.0,
+      0.2163
+     ]
+    },
+    {
+     "os": "cou2",
+     "parent": "cou1",
+     "tete_m": [
+      0.0777,
+      0.0,
+      0.2667
+     ]
+    },
+    {
+     "os": "tete",
+     "parent": "cou2",
+     "tete_m": [
+      0.08032,
+      0.0,
+      0.31377
+     ]
+    },
+    {
+     "os": "bec_bas",
+     "parent": "tete",
+     "tete_m": [
+      0.10351,
+      0.0,
+      0.30984
+     ]
+    },
+    {
+     "os": "huppe",
+     "parent": "tete",
+     "tete_m": [
+      0.08808,
+      0.0,
+      0.33262
+     ]
+    },
+    {
+     "os": "queue",
+     "parent": "bassin",
+     "tete_m": [
+      -0.08078,
+      0.0,
+      0.17915
+     ]
+    },
+    {
+     "os": "queue_L",
+     "parent": "queue",
+     "tete_m": [
+      -0.08284,
+      0.00504,
+      0.17879
+     ]
+    },
+    {
+     "os": "queue_R",
+     "parent": "queue",
+     "tete_m": [
+      -0.08284,
+      -0.00504,
+      0.17879
+     ]
+    },
+    {
+     "os": "oeil_L",
+     "parent": "tete",
+     "tete_m": [
+      0.10139,
+      0.0173,
+      0.3202
+     ]
+    },
+    {
+     "os": "aile_bras_L",
+     "parent": "poitrine",
+     "tete_m": [
+      0.03528,
+      0.05376,
+      0.21028
+     ]
+    },
+    {
+     "os": "aile_avant_L",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.01797,
+      0.09477,
+      0.20723
+     ]
+    },
+    {
+     "os": "aile_main_L",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.03336,
+      0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "cb_L",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.03528,
+      0.05376,
+      0.21028
+     ]
+    },
+    {
+     "os": "ca_L",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.01797,
+      0.09477,
+      0.20723
+     ]
+    },
+    {
+     "os": "cm_L",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03336,
+      0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "p_L0",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03336,
+      0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "p_L1",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03286,
+      0.14726,
+      0.20938
+     ]
+    },
+    {
+     "os": "p_L2",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03237,
+      0.15092,
+      0.20883
+     ]
+    },
+    {
+     "os": "p_L3",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03187,
+      0.15458,
+      0.20827
+     ]
+    },
+    {
+     "os": "p_L4",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03137,
+      0.15825,
+      0.20771
+     ]
+    },
+    {
+     "os": "p_L5",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03088,
+      0.16191,
+      0.20715
+     ]
+    },
+    {
+     "os": "p_L6",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.03038,
+      0.16557,
+      0.2066
+     ]
+    },
+    {
+     "os": "p_L7",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.02988,
+      0.16923,
+      0.20604
+     ]
+    },
+    {
+     "os": "p_L8",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.02939,
+      0.17289,
+      0.20548
+     ]
+    },
+    {
+     "os": "s_L0",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.01891,
+      0.09826,
+      0.20833
+     ]
+    },
+    {
+     "os": "s_L1",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.02114,
+      0.10524,
+      0.20855
+     ]
+    },
+    {
+     "os": "s_L2",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.02337,
+      0.11221,
+      0.20877
+     ]
+    },
+    {
+     "os": "s_L3",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.02559,
+      0.11919,
+      0.209
+     ]
+    },
+    {
+     "os": "s_L4",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.02782,
+      0.12616,
+      0.20922
+     ]
+    },
+    {
+     "os": "s_L5",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.03005,
+      0.13314,
+      0.20944
+     ]
+    },
+    {
+     "os": "s_L6",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.03227,
+      0.14011,
+      0.20966
+     ]
+    },
+    {
+     "os": "t_L0",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.02898,
+      0.06811,
+      0.21062
+     ]
+    },
+    {
+     "os": "t_L1",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.02409,
+      0.0796,
+      0.21001
+     ]
+    },
+    {
+     "os": "t_L2",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.01919,
+      0.09108,
+      0.2094
+     ]
+    },
+    {
+     "os": "cuisse_L",
+     "parent": "bassin",
+     "tete_m": [
+      -0.0084,
+      0.0237,
+      0.1512
+     ]
+    },
+    {
+     "os": "jambe_L",
+     "parent": "cuisse_L",
+     "tete_m": [
+      0.0315,
+      0.02942,
+      0.1113
+     ]
+    },
+    {
+     "os": "tarse_L",
+     "parent": "jambe_L",
+     "tete_m": [
+      -0.0063,
+      0.0277,
+      0.063
+     ]
+    },
+    {
+     "os": "pied_L",
+     "parent": "tarse_L",
+     "tete_m": [
+      0.0126,
+      0.03027,
+      0.00672
+     ]
+    },
+    {
+     "os": "doigts_L",
+     "parent": "pied_L",
+     "tete_m": [
+      0.01764,
+      0.03027,
+      0.00672
+     ]
+    },
+    {
+     "os": "pouce_L",
+     "parent": "pied_L",
+     "tete_m": [
+      0.0084,
+      0.03027,
+      0.00672
+     ]
+    },
+    {
+     "os": "oeil_R",
+     "parent": "tete",
+     "tete_m": [
+      0.10139,
+      -0.0173,
+      0.3202
+     ]
+    },
+    {
+     "os": "aile_bras_R",
+     "parent": "poitrine",
+     "tete_m": [
+      0.03528,
+      -0.05376,
+      0.21028
+     ]
+    },
+    {
+     "os": "aile_avant_R",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.01797,
+      -0.09477,
+      0.20723
+     ]
+    },
+    {
+     "os": "aile_main_R",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.03336,
+      -0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "cb_R",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.03528,
+      -0.05376,
+      0.21028
+     ]
+    },
+    {
+     "os": "ca_R",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.01797,
+      -0.09477,
+      0.20723
+     ]
+    },
+    {
+     "os": "cm_R",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03336,
+      -0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "p_R0",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03336,
+      -0.1436,
+      0.20994
+     ]
+    },
+    {
+     "os": "p_R1",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03286,
+      -0.14726,
+      0.20938
+     ]
+    },
+    {
+     "os": "p_R2",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03237,
+      -0.15092,
+      0.20883
+     ]
+    },
+    {
+     "os": "p_R3",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03187,
+      -0.15458,
+      0.20827
+     ]
+    },
+    {
+     "os": "p_R4",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03137,
+      -0.15825,
+      0.20771
+     ]
+    },
+    {
+     "os": "p_R5",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03088,
+      -0.16191,
+      0.20715
+     ]
+    },
+    {
+     "os": "p_R6",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.03038,
+      -0.16557,
+      0.2066
+     ]
+    },
+    {
+     "os": "p_R7",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.02988,
+      -0.16923,
+      0.20604
+     ]
+    },
+    {
+     "os": "p_R8",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.02939,
+      -0.17289,
+      0.20548
+     ]
+    },
+    {
+     "os": "s_R0",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.01891,
+      -0.09826,
+      0.20833
+     ]
+    },
+    {
+     "os": "s_R1",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.02114,
+      -0.10524,
+      0.20855
+     ]
+    },
+    {
+     "os": "s_R2",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.02337,
+      -0.11221,
+      0.20877
+     ]
+    },
+    {
+     "os": "s_R3",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.02559,
+      -0.11919,
+      0.209
+     ]
+    },
+    {
+     "os": "s_R4",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.02782,
+      -0.12616,
+      0.20922
+     ]
+    },
+    {
+     "os": "s_R5",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.03005,
+      -0.13314,
+      0.20944
+     ]
+    },
+    {
+     "os": "s_R6",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.03227,
+      -0.14011,
+      0.20966
+     ]
+    },
+    {
+     "os": "t_R0",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.02898,
+      -0.06811,
+      0.21062
+     ]
+    },
+    {
+     "os": "t_R1",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.02409,
+      -0.0796,
+      0.21001
+     ]
+    },
+    {
+     "os": "t_R2",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.01919,
+      -0.09108,
+      0.2094
+     ]
+    },
+    {
+     "os": "cuisse_R",
+     "parent": "bassin",
+     "tete_m": [
+      -0.0084,
+      -0.0237,
+      0.1512
+     ]
+    },
+    {
+     "os": "jambe_R",
+     "parent": "cuisse_R",
+     "tete_m": [
+      0.0315,
+      -0.02942,
+      0.1113
+     ]
+    },
+    {
+     "os": "tarse_R",
+     "parent": "jambe_R",
+     "tete_m": [
+      -0.0063,
+      -0.0277,
+      0.063
+     ]
+    },
+    {
+     "os": "pied_R",
+     "parent": "tarse_R",
+     "tete_m": [
+      0.0126,
+      -0.03027,
+      0.00672
+     ]
+    },
+    {
+     "os": "doigts_R",
+     "parent": "pied_R",
+     "tete_m": [
+      0.01764,
+      -0.03027,
+      0.00672
+     ]
+    },
+    {
+     "os": "pouce_R",
+     "parent": "pied_R",
+     "tete_m": [
+      0.0084,
+      -0.03027,
+      0.00672
+     ]
+    }
+   ],
+   "points_de_contact": {
+    "corps": {
+     "os": "bassin",
+     "m": [
+      0.0,
+      0.0,
+      0.1806
+     ],
+     "rayon_m": 0.063,
+     "usage": "cible (chasse : voir référentiel)"
+    },
+    "dos": {
+     "os": "poitrine",
+     "m": [
+      -0.0019,
+      0.0,
+      0.24
+     ],
+     "usage": "caresse"
+    },
+    "tete": {
+     "os": "tete",
+     "m": [
+      0.0903,
+      0.0,
+      0.3171
+     ],
+     "rayon_m": 0.0252
+    },
+    "bec": {
+     "os": "tete",
+     "m": [
+      0.1401,
+      0.0,
+      0.3149
+     ],
+     "usage": "nourrir, picorer, frapper"
+    },
+    "pieds": {
+     "os": "racine",
+     "m": [
+      0.0126,
+      0,
+      0
+     ],
+     "usage": "origine : sol, rambarde ou pilotis sous les doigts"
+    },
+    "prise_d": {
+     "os": "poitrine",
+     "m": [
+      -0.0015,
+      -0.0672,
+      0.1889
+     ],
+     "usage": "la tenir : main droite sur le flanc"
+    },
+    "prise_g": {
+     "os": "poitrine",
+     "m": [
+      -0.0015,
+      0.0672,
+      0.1889
+     ],
+     "usage": "la tenir : main gauche sur le flanc"
+    }
+   },
+   "points_par_clip": {
+    "repos": {
+     "corps": [
+      0.0,
+      0.0,
+      0.1806
+     ],
+     "dos": [
+      -0.0019,
+      0.0,
+      0.24
+     ],
+     "tete": [
+      0.0867,
+      0.0072,
+      0.318
+     ],
+     "bec": [
+      0.1228,
+      0.0414,
+      0.3211
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0015,
+      -0.0672,
+      0.1889
+     ],
+     "prise_g": [
+      -0.0015,
+      0.0672,
+      0.1889
+     ]
+    },
+    "couche": {
+     "corps": [
+      -0.0,
+      0.0,
+      0.068
+     ],
+     "dos": [
+      -0.006,
+      0.0,
+      0.1272
+     ],
+     "tete": [
+      0.081,
+      0.0056,
+      0.1905
+     ],
+     "bec": [
+      0.1223,
+      0.0334,
+      0.1883
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0021,
+      -0.0672,
+      0.0762
+     ],
+     "prise_g": [
+      -0.0021,
+      0.0672,
+      0.0762
+     ]
+    },
+    "soumission": {
+     "corps": [
+      0.0,
+      0.0,
+      0.0932
+     ],
+     "dos": [
+      0.0043,
+      0.0,
+      0.1525
+     ],
+     "tete": [
+      0.1015,
+      0.0,
+      0.1902
+     ],
+     "bec": [
+      0.1513,
+      0.0,
+      0.188
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0006,
+      -0.0672,
+      0.1017
+     ],
+     "prise_g": [
+      -0.0006,
+      0.0672,
+      0.1017
+     ]
+    },
+    "manger_dans_la_main": {
+     "corps": [
+      0.0,
+      0.0,
+      0.1806
+     ],
+     "dos": [
+      0.0043,
+      0.0,
+      0.2399
+     ],
+     "tete": [
+      0.1706,
+      -0.0016,
+      0.2339
+     ],
+     "bec": [
+      0.2168,
+      -0.0087,
+      0.2165
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0006,
+      -0.0672,
+      0.189
+     ],
+     "prise_g": [
+      -0.0006,
+      0.0672,
+      0.189
+     ]
+    },
+    "porte": {
+     "corps": [
+      0.0,
+      0.0,
+      0.1806
+     ],
+     "dos": [
+      -0.0019,
+      0.0,
+      0.24
+     ],
+     "tete": [
+      0.0887,
+      0.0054,
+      0.3015
+     ],
+     "bec": [
+      0.13,
+      0.0332,
+      0.3045
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0015,
+      -0.0672,
+      0.1889
+     ],
+     "prise_g": [
+      -0.0015,
+      0.0672,
+      0.1889
+     ]
+    },
+    "mort": {
+     "corps": [
+      0.0,
+      -0.0,
+      0.0554
+     ],
+     "dos": [
+      -0.0015,
+      -0.0594,
+      0.0578
+     ],
+     "tete": [
+      0.1635,
+      -0.0633,
+      0.0254
+     ],
+     "bec": [
+      0.2065,
+      -0.0611,
+      0.0004
+     ],
+     "pieds": [
+      0.0126,
+      0.0,
+      0.0
+     ],
+     "prise_d": [
+      -0.0131,
+      -0.0106,
+      -0.0102
+     ],
+     "prise_g": [
+      0.0102,
+      -0.0059,
+      0.1221
+     ]
+    }
+   },
+   "animations": {
+    "repos": {
+     "nom": "repos",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "regarde": {
+     "nom": "regarde",
+     "images": 96,
+     "duree_s": 3.2,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "marche": {
+     "nom": "marche",
+     "images": 22,
+     "duree_s": 0.733,
+     "boucle": true,
+     "vitesse_m_s": 0.32,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "course": {
+     "nom": "course",
+     "images": 11,
+     "duree_s": 0.367,
+     "boucle": true,
+     "vitesse_m_s": 1.535,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "fuite": {
+     "nom": "fuite",
+     "images": 10,
+     "duree_s": 0.333,
+     "boucle": true,
+     "vitesse_m_s": 2.4,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "battement"
+      },
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 5,
+       "temps_s": 0.167,
+       "nom": "pas"
+      },
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {}
+    },
+    "vol_court": {
+     "nom": "vol_court",
+     "images": 16,
+     "duree_s": 0.533,
+     "boucle": true,
+     "vitesse_m_s": 4.5,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "battement"
+      },
+      {
+       "image": 3,
+       "temps_s": 0.1,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 5,
+       "temps_s": 0.167,
+       "nom": "battement"
+      },
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {}
+    },
+    "envol": {
+     "nom": "envol",
+     "images": 30,
+     "duree_s": 1.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 5,
+       "temps_s": 0.167,
+       "nom": "envol"
+      },
+      {
+       "image": 7,
+       "temps_s": 0.233,
+       "nom": "battement"
+      },
+      {
+       "image": 9,
+       "temps_s": 0.3,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "battement"
+      },
+      {
+       "image": 20,
+       "temps_s": 0.667,
+       "nom": "battement"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {
+      "de": "repos ou fuite",
+      "vers": "vol_court ou atterrissage"
+     }
+    },
+    "atterrissage": {
+     "nom": "atterrissage",
+     "images": 30,
+     "duree_s": 1.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "battement"
+      },
+      {
+       "image": 10,
+       "temps_s": 0.333,
+       "nom": "battement"
+      },
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "battement"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "pas"
+      },
+      {
+       "image": 28,
+       "temps_s": 0.933,
+       "nom": "caquet"
+      }
+     ],
+     "transitions": {
+      "de": "vol_court",
+      "vers": "repos"
+     }
+    },
+    "picorer": {
+     "nom": "picorer",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 15,
+       "temps_s": 0.5,
+       "nom": "picore"
+      },
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "picore"
+      },
+      {
+       "image": 37,
+       "temps_s": 1.233,
+       "nom": "picore"
+      },
+      {
+       "image": 48,
+       "temps_s": 1.6,
+       "nom": "picore"
+      },
+      {
+       "image": 68,
+       "temps_s": 2.267,
+       "nom": "caquet"
+      },
+      {
+       "image": 84,
+       "temps_s": 2.8,
+       "nom": "picore"
+      }
+     ],
+     "transitions": {}
+    },
+    "gratter": {
+     "nom": "gratter",
+     "images": 96,
+     "duree_s": 3.2,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "gratte"
+      },
+      {
+       "image": 34,
+       "temps_s": 1.133,
+       "nom": "gratte"
+      },
+      {
+       "image": 49,
+       "temps_s": 1.633,
+       "nom": "gratte"
+      },
+      {
+       "image": 69,
+       "temps_s": 2.3,
+       "nom": "picore"
+      },
+      {
+       "image": 79,
+       "temps_s": 2.633,
+       "nom": "picore"
+      }
+     ],
+     "transitions": {}
+    },
+    "boire": {
+     "nom": "boire",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 16,
+       "temps_s": 0.533,
+       "nom": "gorgee"
+      },
+      {
+       "image": 40,
+       "temps_s": 1.333,
+       "nom": "deglutit"
+      }
+     ],
+     "transitions": {}
+    },
+    "toilette": {
+     "nom": "toilette",
+     "images": 138,
+     "duree_s": 4.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 17,
+       "temps_s": 0.567,
+       "nom": "plumes"
+      },
+      {
+       "image": 63,
+       "temps_s": 2.1,
+       "nom": "plumes"
+      },
+      {
+       "image": 110,
+       "temps_s": 3.667,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {}
+    },
+    "ebroue": {
+     "nom": "ebroue",
+     "images": 48,
+     "duree_s": 1.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 10,
+       "temps_s": 0.333,
+       "nom": "plumes"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "plumes"
+      },
+      {
+       "image": 31,
+       "temps_s": 1.033,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "bain_de_poussiere": {
+     "nom": "bain_de_poussiere",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "poussiere"
+      },
+      {
+       "image": 46,
+       "temps_s": 1.533,
+       "nom": "poussiere"
+      },
+      {
+       "image": 55,
+       "temps_s": 1.833,
+       "nom": "roucoule"
+      },
+      {
+       "image": 65,
+       "temps_s": 2.167,
+       "nom": "poussiere"
+      },
+      {
+       "image": 84,
+       "temps_s": 2.8,
+       "nom": "poussiere"
+      }
+     ],
+     "transitions": {}
+    },
+    "couche": {
+     "nom": "couche",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 45,
+       "temps_s": 1.5,
+       "nom": "roucoule"
+      }
+     ],
+     "transitions": {}
+    },
+    "se_coucher": {
+     "nom": "se_coucher",
+     "images": 39,
+     "duree_s": 1.3,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 23,
+       "temps_s": 0.767,
+       "nom": "pose"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "couche"
+     }
+    },
+    "se_lever": {
+     "nom": "se_lever",
+     "images": 27,
+     "duree_s": 0.9,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "caquet"
+      }
+     ],
+     "transitions": {
+      "de": "couche",
+      "vers": "repos"
+     }
+    },
+    "dormir": {
+     "nom": "dormir",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 60,
+       "temps_s": 2.0,
+       "nom": "roucoule"
+      }
+     ],
+     "transitions": {
+      "entree": "se_coucher"
+     }
+    },
+    "perchoir_dort": {
+     "nom": "perchoir_dort",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {
+      "entree": "atterrissage"
+     }
+    },
+    "alerte": {
+     "nom": "alerte",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 9,
+       "temps_s": 0.3,
+       "nom": "alarme_basse"
+      },
+      {
+       "image": 40,
+       "temps_s": 1.333,
+       "nom": "alarme_basse"
+      }
+     ],
+     "transitions": {}
+    },
+    "caquet": {
+     "nom": "caquet",
+     "images": 60,
+     "duree_s": 2.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 7,
+       "temps_s": 0.233,
+       "nom": "caquet"
+      },
+      {
+       "image": 16,
+       "temps_s": 0.533,
+       "nom": "caquet"
+      },
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "caquet"
+      },
+      {
+       "image": 43,
+       "temps_s": 1.433,
+       "nom": "caquet"
+      }
+     ],
+     "transitions": {}
+    },
+    "cri_alarme": {
+     "nom": "cri_alarme",
+     "images": 45,
+     "duree_s": 1.5,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 9,
+       "temps_s": 0.3,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "cri_alarme"
+      }
+     ],
+     "transitions": {}
+    },
+    "chant_de_ponte": {
+     "nom": "chant_de_ponte",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 9,
+       "temps_s": 0.3,
+       "nom": "caquet"
+      },
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "caquet"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "caquet"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "caquet"
+      },
+      {
+       "image": 56,
+       "temps_s": 1.867,
+       "nom": "chant_ponte"
+      }
+     ],
+     "transitions": {}
+    },
+    "soumission": {
+     "nom": "soumission",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "roucoule"
+      }
+     ],
+     "transitions": {
+      "entree": "repos",
+      "vers": "porte ou repos"
+     }
+    },
+    "manger_dans_la_main": {
+     "nom": "manger_dans_la_main",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "picore"
+      },
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "picore"
+      },
+      {
+       "image": 50,
+       "temps_s": 1.667,
+       "nom": "picore"
+      },
+      {
+       "image": 65,
+       "temps_s": 2.167,
+       "nom": "picore"
+      },
+      {
+       "image": 77,
+       "temps_s": 2.567,
+       "nom": "roucoule"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "porte": {
+     "nom": "porte",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "roucoule"
+      },
+      {
+       "image": 78,
+       "temps_s": 2.6,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {}
+    },
+    "touche": {
+     "nom": "touche",
+     "images": 20,
+     "duree_s": 0.667,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {
+      "vers": "fuite"
+     }
+    },
+    "mort": {
+     "nom": "mort",
+     "images": 48,
+     "duree_s": 1.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "cri_alarme"
+      },
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "chute"
+      },
+      {
+       "image": 30,
+       "temps_s": 1.0,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {},
+     "chasse": "a_decider"
+    }
+   }
+  },
+  "grand_heron": {
+   "nom": "grand héron",
+   "latin": "Ardea herodias",
+   "domestique": false,
+   "propriete": null,
+   "dangerosite": "nulle",
+   "masse_kg": 2.4,
+   "effectif_secteur": [
+    1,
+    2
+   ],
+   "groupe": "seul",
+   "heures": "6-19",
+   "activites": {
+    "6-10": {
+     "guet": 0.45,
+     "marche_guet": 0.3,
+     "peche": 0.15,
+     "repos": 0.1
+    },
+    "10-16": {
+     "repos_une_patte": 0.45,
+     "toilette": 0.2,
+     "guet": 0.25,
+     "dormir": 0.1
+    },
+    "16-19": {
+     "guet": 0.4,
+     "marche_guet": 0.3,
+     "peche": 0.2,
+     "cri": 0.1
+    },
+    "19-6": {
+     "dormir": 1.0
+    }
+   },
+   "capsule": {
+    "rayon_m": 0.22,
+    "demi_hauteur_m": 0.55
+   },
+   "locomotion": [
+    {
+     "clip": "repos",
+     "vitesse_m_s": 0.0
+    },
+    {
+     "clip": "marche_guet",
+     "vitesse_m_s": 0.183
+    },
+    {
+     "clip": "marche",
+     "vitesse_m_s": 0.445
+    }
+   ],
+   "automate": {
+    "debout": {
+     "clips": [
+      "repos",
+      "repos_une_patte",
+      "alerte",
+      "cri",
+      "toilette",
+      "ebroue",
+      "boire",
+      "parade"
+     ],
+     "vers": [
+      "marche",
+      "guet",
+      "dormir",
+      "envol"
+     ]
+    },
+    "affut": {
+     "clips": [
+      "marche_guet",
+      "guet"
+     ],
+     "vers": [
+      "peche",
+      "debout"
+     ]
+    },
+    "peche": {
+     "clips": [
+      "peche"
+     ],
+     "vers": [
+      "affut",
+      "debout"
+     ]
+    },
+    "deplacement": {
+     "clips": [
+      "marche",
+      "marche_guet"
+     ]
+    },
+    "vol": {
+     "entree": "envol",
+     "clips": [
+      "vol_battu",
+      "vol_plane"
+     ],
+     "sortie": "atterrissage",
+     "vers": [
+      "debout"
+     ]
+    },
+    "sommeil": {
+     "clips": [
+      "dormir"
+     ],
+     "vers": [
+      "debout"
+     ]
+    },
+    "blesse": {
+     "clips": [
+      "touche",
+      "envol"
+     ]
+    },
+    "mort": {
+     "clips": [
+      "mort"
+     ]
+    }
+   },
+   "reactions": [
+    {
+     "quand": "un personnage ou un chien à moins de 16 m (8 m s'il est accroupi et immobile)",
+     "faire": "alerte un instant, puis envol, cri, vol au ras de l'eau (1 à 3 m) vers un poste éloigné de 40 à 120 m",
+     "source": "profil du bayou"
+    },
+    {
+     "quand": "barque à moins de 20 m",
+     "faire": "même chose"
+    },
+    {
+     "quand": "coup de feu à moins de 150 m",
+     "faire": "envol immédiat"
+    }
+   ],
+   "fuite": {
+    "distance_m": 16,
+    "vitesse_clip": "vol_battu"
+   },
+   "environnement": {
+    "sol": {
+     "pente_max_deg": 25,
+     "marche_max_m": 0.25,
+     "sols": [
+      "vase",
+      "boue",
+      "herbe",
+      "planches"
+     ]
+    },
+    "eau": {
+     "a_gue_jusqu_a_m": 0.4,
+     "guet_profondeur_m": [
+      0.05,
+      0.35
+     ],
+     "nage": false
+    },
+    "perche": {
+     "diametre_m": [
+      0.15,
+      0.5
+     ],
+     "hauteur_m": [
+      0.3,
+      4.0
+     ],
+     "supports": [
+      "tête de pilotis",
+      "ponton désert",
+      "branche morte",
+      "souche de cyprès"
+     ],
+     "point": "origine : dessus plat du support"
+    },
+    "vol": {
+     "altitude_m": [
+      1,
+      3
+     ],
+     "virage_rayon_m": 6,
+     "pente_montee_deg": 18,
+     "pose_distance_m": 1.3,
+     "envol_course_m": 1.1
+    },
+    "abris": [
+     "cyprès (nuit)"
+    ],
+    "nids": null,
+    "nourriture": [
+     "poissons en eau basse (peche)"
+    ],
+    "traces": {
+     "empreinte": "trois longs doigts et un ergot, fins",
+     "taille_cm": [
+      17,
+      12
+     ],
+     "sols": [
+      "vase",
+      "boue"
+     ]
+    },
+    "rides": {
+     "evenements": [
+      "pas_eau",
+      "frappe",
+      "eclaboussure"
+     ],
+     "rayon_m": 0.3
+    },
+    "vegetation": {
+     "rayon_m": 0.2,
+     "hauteur_m": 0.9
+    },
+    "evitement": {
+     "rayon_m": 0.5,
+     "contourne": [
+      "alligator",
+      "eau profonde"
+     ]
+    },
+    "meteo": {
+     "pluie": "immobile, cou rentré"
+    }
+   },
+   "personnages": {
+    "approche_m": 16,
+    "contacts": [
+     "corps",
+     "tete"
+    ],
+    "gestes": [],
+    "porter": "seulement mort (point « corps »)"
+   },
+   "chasse": {
+    "statut": "aucune",
+    "note": "fiche du bayou : « chasse rien » (oiseau protégé depuis 1918)"
+   },
+   "variantes_de_robe": [],
+   "modele": {
+    "famille": "oiseau",
+    "glb": [
+     "out/faune/grand_heron/SK_grand_heron.glb",
+     "out/faune/grand_heron/SK_grand_heron_LOD1.glb",
+     "out/faune/grand_heron/SK_grand_heron_LOD2.glb"
+    ],
+    "dimensions_m": [
+     0.8378,
+     1.5517,
+     1.0003
+    ],
+    "triangles_par_lod": [
+     57540,
+     23016,
+     7480
+    ],
+    "texture_px": 2048
+   },
+   "squelette": [
+    {
+     "os": "racine",
+     "parent": null,
+     "tete_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "os": "bassin",
+     "parent": "racine",
+     "tete_m": [
+      0.0,
+      0.0,
+      0.5341
+     ]
+    },
+    {
+     "os": "poitrine",
+     "parent": "bassin",
+     "tete_m": [
+      0.0636,
+      0.0,
+      0.5598
+     ]
+    },
+    {
+     "os": "cou1",
+     "parent": "poitrine",
+     "tete_m": [
+      0.1323,
+      0.0,
+      0.6076
+     ]
+    },
+    {
+     "os": "cou2",
+     "parent": "cou1",
+     "tete_m": [
+      0.196,
+      0.0,
+      0.6664
+     ]
+    },
+    {
+     "os": "cou3",
+     "parent": "cou2",
+     "tete_m": [
+      0.1764,
+      0.0,
+      0.7595
+     ]
+    },
+    {
+     "os": "cou4",
+     "parent": "cou3",
+     "tete_m": [
+      0.18424,
+      0.0,
+      0.84966
+     ]
+    },
+    {
+     "os": "cou5",
+     "parent": "cou4",
+     "tete_m": [
+      0.22736,
+      0.0,
+      0.9261
+     ]
+    },
+    {
+     "os": "tete",
+     "parent": "cou5",
+     "tete_m": [
+      0.29494,
+      0.0,
+      0.96071
+     ]
+    },
+    {
+     "os": "bec_bas",
+     "parent": "tete",
+     "tete_m": [
+      0.32091,
+      0.0,
+      0.95048
+     ]
+    },
+    {
+     "os": "huppe",
+     "parent": "tete",
+     "tete_m": [
+      0.30564,
+      0.0,
+      0.9867
+     ]
+    },
+    {
+     "os": "queue",
+     "parent": "bassin",
+     "tete_m": [
+      -0.17815,
+      0.0,
+      0.47798
+     ]
+    },
+    {
+     "os": "queue_L",
+     "parent": "queue",
+     "tete_m": [
+      -0.18269,
+      0.01176,
+      0.47614
+     ]
+    },
+    {
+     "os": "queue_R",
+     "parent": "queue",
+     "tete_m": [
+      -0.18269,
+      -0.01176,
+      0.47614
+     ]
+    },
+    {
+     "os": "oeil_L",
+     "parent": "tete",
+     "tete_m": [
+      0.32399,
+      0.02385,
+      0.96958
+     ]
+    },
+    {
+     "os": "aile_bras_L",
+     "parent": "poitrine",
+     "tete_m": [
+      0.07618,
+      0.06076,
+      0.60716
+     ]
+    },
+    {
+     "os": "aile_avant_L",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.0263,
+      0.1863,
+      0.587
+     ]
+    },
+    {
+     "os": "aile_main_L",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.07064,
+      0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "cb_L",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.07618,
+      0.06076,
+      0.60716
+     ]
+    },
+    {
+     "os": "ca_L",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.0263,
+      0.1863,
+      0.587
+     ]
+    },
+    {
+     "os": "cm_L",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.07064,
+      0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "p_L0",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.07064,
+      0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "p_L1",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06938,
+      0.34696,
+      0.60325
+     ]
+    },
+    {
+     "os": "p_L2",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06812,
+      0.35817,
+      0.60158
+     ]
+    },
+    {
+     "os": "p_L3",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06686,
+      0.36937,
+      0.5999
+     ]
+    },
+    {
+     "os": "p_L4",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.0656,
+      0.38058,
+      0.59823
+     ]
+    },
+    {
+     "os": "p_L5",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06434,
+      0.39179,
+      0.59656
+     ]
+    },
+    {
+     "os": "p_L6",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06308,
+      0.403,
+      0.59489
+     ]
+    },
+    {
+     "os": "p_L7",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06182,
+      0.41421,
+      0.59322
+     ]
+    },
+    {
+     "os": "p_L8",
+     "parent": "aile_main_L",
+     "tete_m": [
+      0.06056,
+      0.42542,
+      0.59155
+     ]
+    },
+    {
+     "os": "s_L0",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.02865,
+      0.19697,
+      0.59028
+     ]
+    },
+    {
+     "os": "s_L1",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.03514,
+      0.21832,
+      0.59248
+     ]
+    },
+    {
+     "os": "s_L2",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.04162,
+      0.23967,
+      0.59467
+     ]
+    },
+    {
+     "os": "s_L3",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.0481,
+      0.26102,
+      0.59687
+     ]
+    },
+    {
+     "os": "s_L4",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.05458,
+      0.28237,
+      0.59906
+     ]
+    },
+    {
+     "os": "s_L5",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.06106,
+      0.30372,
+      0.60126
+     ]
+    },
+    {
+     "os": "s_L6",
+     "parent": "aile_avant_L",
+     "tete_m": [
+      0.06754,
+      0.32507,
+      0.60346
+     ]
+    },
+    {
+     "os": "t_L0",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.05747,
+      0.1047,
+      0.60319
+     ]
+    },
+    {
+     "os": "t_L1",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.04328,
+      0.13985,
+      0.59809
+     ]
+    },
+    {
+     "os": "t_L2",
+     "parent": "aile_bras_L",
+     "tete_m": [
+      0.0291,
+      0.175,
+      0.593
+     ]
+    },
+    {
+     "os": "cuisse_L",
+     "parent": "bassin",
+     "tete_m": [
+      -0.0294,
+      0.0423,
+      0.4851
+     ]
+    },
+    {
+     "os": "jambe_L",
+     "parent": "cuisse_L",
+     "tete_m": [
+      0.04704,
+      0.05249,
+      0.4116
+     ]
+    },
+    {
+     "os": "tarse_L",
+     "parent": "jambe_L",
+     "tete_m": [
+      -0.0294,
+      0.04943,
+      0.245
+     ]
+    },
+    {
+     "os": "pied_L",
+     "parent": "tarse_L",
+     "tete_m": [
+      0.0196,
+      0.05402,
+      0.01176
+     ]
+    },
+    {
+     "os": "doigts_L",
+     "parent": "pied_L",
+     "tete_m": [
+      0.03136,
+      0.05402,
+      0.01176
+     ]
+    },
+    {
+     "os": "pouce_L",
+     "parent": "pied_L",
+     "tete_m": [
+      0.0098,
+      0.05402,
+      0.01176
+     ]
+    },
+    {
+     "os": "oeil_R",
+     "parent": "tete",
+     "tete_m": [
+      0.32399,
+      -0.02385,
+      0.96958
+     ]
+    },
+    {
+     "os": "aile_bras_R",
+     "parent": "poitrine",
+     "tete_m": [
+      0.07618,
+      -0.06076,
+      0.60716
+     ]
+    },
+    {
+     "os": "aile_avant_R",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.0263,
+      -0.1863,
+      0.587
+     ]
+    },
+    {
+     "os": "aile_main_R",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.07064,
+      -0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "cb_R",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.07618,
+      -0.06076,
+      0.60716
+     ]
+    },
+    {
+     "os": "ca_R",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.0263,
+      -0.1863,
+      0.587
+     ]
+    },
+    {
+     "os": "cm_R",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.07064,
+      -0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "p_R0",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.07064,
+      -0.33575,
+      0.60492
+     ]
+    },
+    {
+     "os": "p_R1",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06938,
+      -0.34696,
+      0.60325
+     ]
+    },
+    {
+     "os": "p_R2",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06812,
+      -0.35817,
+      0.60158
+     ]
+    },
+    {
+     "os": "p_R3",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06686,
+      -0.36937,
+      0.5999
+     ]
+    },
+    {
+     "os": "p_R4",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.0656,
+      -0.38058,
+      0.59823
+     ]
+    },
+    {
+     "os": "p_R5",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06434,
+      -0.39179,
+      0.59656
+     ]
+    },
+    {
+     "os": "p_R6",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06308,
+      -0.403,
+      0.59489
+     ]
+    },
+    {
+     "os": "p_R7",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06182,
+      -0.41421,
+      0.59322
+     ]
+    },
+    {
+     "os": "p_R8",
+     "parent": "aile_main_R",
+     "tete_m": [
+      0.06056,
+      -0.42542,
+      0.59155
+     ]
+    },
+    {
+     "os": "s_R0",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.02865,
+      -0.19697,
+      0.59028
+     ]
+    },
+    {
+     "os": "s_R1",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.03514,
+      -0.21832,
+      0.59248
+     ]
+    },
+    {
+     "os": "s_R2",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.04162,
+      -0.23967,
+      0.59467
+     ]
+    },
+    {
+     "os": "s_R3",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.0481,
+      -0.26102,
+      0.59687
+     ]
+    },
+    {
+     "os": "s_R4",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.05458,
+      -0.28237,
+      0.59906
+     ]
+    },
+    {
+     "os": "s_R5",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.06106,
+      -0.30372,
+      0.60126
+     ]
+    },
+    {
+     "os": "s_R6",
+     "parent": "aile_avant_R",
+     "tete_m": [
+      0.06754,
+      -0.32507,
+      0.60346
+     ]
+    },
+    {
+     "os": "t_R0",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.05747,
+      -0.1047,
+      0.60319
+     ]
+    },
+    {
+     "os": "t_R1",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.04328,
+      -0.13985,
+      0.59809
+     ]
+    },
+    {
+     "os": "t_R2",
+     "parent": "aile_bras_R",
+     "tete_m": [
+      0.0291,
+      -0.175,
+      0.593
+     ]
+    },
+    {
+     "os": "cuisse_R",
+     "parent": "bassin",
+     "tete_m": [
+      -0.0294,
+      -0.0423,
+      0.4851
+     ]
+    },
+    {
+     "os": "jambe_R",
+     "parent": "cuisse_R",
+     "tete_m": [
+      0.04704,
+      -0.05249,
+      0.4116
+     ]
+    },
+    {
+     "os": "tarse_R",
+     "parent": "jambe_R",
+     "tete_m": [
+      -0.0294,
+      -0.04943,
+      0.245
+     ]
+    },
+    {
+     "os": "pied_R",
+     "parent": "tarse_R",
+     "tete_m": [
+      0.0196,
+      -0.05402,
+      0.01176
+     ]
+    },
+    {
+     "os": "doigts_R",
+     "parent": "pied_R",
+     "tete_m": [
+      0.03136,
+      -0.05402,
+      0.01176
+     ]
+    },
+    {
+     "os": "pouce_R",
+     "parent": "pied_R",
+     "tete_m": [
+      0.0098,
+      -0.05402,
+      0.01176
+     ]
+    }
+   ],
+   "points_de_contact": {
+    "corps": {
+     "os": "bassin",
+     "m": [
+      0.0,
+      0.0,
+      0.5341
+     ],
+     "rayon_m": 0.147,
+     "usage": "cible (chasse : voir référentiel)"
+    },
+    "dos": {
+     "os": "poitrine",
+     "m": [
+      -0.0332,
+      0.0,
+      0.6687
+     ],
+     "usage": "caresse"
+    },
+    "tete": {
+     "os": "tete",
+     "m": [
+      0.3087,
+      0.0,
+      0.9653
+     ],
+     "rayon_m": 0.0588
+    },
+    "bec": {
+     "os": "tete",
+     "m": [
+      0.4826,
+      0.0,
+      0.9622
+     ],
+     "usage": "nourrir, picorer, frapper"
+    },
+    "pieds": {
+     "os": "racine",
+     "m": [
+      0.0196,
+      0,
+      0
+     ],
+     "usage": "origine : sol, rambarde ou pilotis sous les doigts"
+    }
+   },
+   "points_par_clip": {
+    "repos": {
+     "corps": [
+      0.0,
+      0.0,
+      0.5341
+     ],
+     "dos": [
+      -0.0332,
+      0.0,
+      0.6687
+     ],
+     "tete": [
+      0.2906,
+      0.0077,
+      0.9159
+     ],
+     "bec": [
+      0.4348,
+      0.1049,
+      0.9098
+     ],
+     "pieds": [
+      0.0196,
+      0.0,
+      0.0
+     ]
+    },
+    "mort": {
+     "corps": [
+      0.0,
+      0.0,
+      0.0882
+     ],
+     "dos": [
+      -0.033,
+      -0.1346,
+      0.0929
+     ],
+     "tete": [
+      0.5388,
+      -0.0227,
+      0.0481
+     ],
+     "bec": [
+      0.7059,
+      -0.0196,
+      0.0001
+     ],
+     "pieds": [
+      0.0196,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": {
+    "repos": {
+     "nom": "repos",
+     "images": 180,
+     "duree_s": 6.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "repos_une_patte": {
+     "nom": "repos_une_patte",
+     "images": 180,
+     "duree_s": 6.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "guet": {
+     "nom": "guet",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "marche": {
+     "nom": "marche",
+     "images": 42,
+     "duree_s": 1.4,
+     "boucle": true,
+     "vitesse_m_s": 0.445,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas"
+      },
+      {
+       "image": 21,
+       "temps_s": 0.7,
+       "nom": "pas"
+      }
+     ],
+     "transitions": {}
+    },
+    "marche_guet": {
+     "nom": "marche_guet",
+     "images": 78,
+     "duree_s": 2.6,
+     "boucle": true,
+     "vitesse_m_s": 0.183,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas_eau"
+      },
+      {
+       "image": 39,
+       "temps_s": 1.3,
+       "nom": "pas_eau"
+      }
+     ],
+     "transitions": {}
+    },
+    "peche": {
+     "nom": "peche",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 58,
+       "temps_s": 1.933,
+       "nom": "frappe"
+      },
+      {
+       "image": 64,
+       "temps_s": 2.133,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 78,
+       "temps_s": 2.6,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 116,
+       "temps_s": 3.867,
+       "nom": "gobe"
+      }
+     ],
+     "transitions": {
+      "de": "guet",
+      "vers": "repos"
+     }
+    },
+    "boire": {
+     "nom": "boire",
+     "images": 108,
+     "duree_s": 3.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "eau_bec"
+      },
+      {
+       "image": 67,
+       "temps_s": 2.233,
+       "nom": "deglutit"
+      }
+     ],
+     "transitions": {}
+    },
+    "toilette": {
+     "nom": "toilette",
+     "images": 180,
+     "duree_s": 6.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 25,
+       "temps_s": 0.833,
+       "nom": "plumes"
+      },
+      {
+       "image": 97,
+       "temps_s": 3.233,
+       "nom": "plumes"
+      },
+      {
+       "image": 151,
+       "temps_s": 5.033,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {}
+    },
+    "ebroue": {
+     "nom": "ebroue",
+     "images": 54,
+     "duree_s": 1.8,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "plumes"
+      },
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "plumes"
+      },
+      {
+       "image": 35,
+       "temps_s": 1.167,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "dormir": {
+     "nom": "dormir",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {
+      "entree": "repos_une_patte"
+     }
+    },
+    "alerte": {
+     "nom": "alerte",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "cri": {
+     "nom": "cri",
+     "images": 66,
+     "duree_s": 2.2,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 16,
+       "temps_s": 0.533,
+       "nom": "cri"
+      },
+      {
+       "image": 34,
+       "temps_s": 1.133,
+       "nom": "cri"
+      },
+      {
+       "image": 53,
+       "temps_s": 1.767,
+       "nom": "cri"
+      }
+     ],
+     "transitions": {}
+    },
+    "parade": {
+     "nom": "parade",
+     "images": 138,
+     "duree_s": 4.6,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 28,
+       "temps_s": 0.933,
+       "nom": "parade"
+      },
+      {
+       "image": 91,
+       "temps_s": 3.033,
+       "nom": "claque_bec"
+      },
+      {
+       "image": 102,
+       "temps_s": 3.4,
+       "nom": "claque_bec"
+      },
+      {
+       "image": 113,
+       "temps_s": 3.767,
+       "nom": "claque_bec"
+      }
+     ],
+     "transitions": {}
+    },
+    "envol": {
+     "nom": "envol",
+     "images": 54,
+     "duree_s": 1.8,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "envol"
+      },
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "battement"
+      },
+      {
+       "image": 12,
+       "temps_s": 0.4,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "cri"
+      },
+      {
+       "image": 26,
+       "temps_s": 0.867,
+       "nom": "battement"
+      },
+      {
+       "image": 41,
+       "temps_s": 1.367,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {
+      "de": "alerte ou guet",
+      "vers": "vol_battu"
+     }
+    },
+    "vol_battu": {
+     "nom": "vol_battu",
+     "images": 29,
+     "duree_s": 0.967,
+     "boucle": true,
+     "vitesse_m_s": 8.5,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "battement"
+      },
+      {
+       "image": 14,
+       "temps_s": 0.467,
+       "nom": "battement"
+      }
+     ],
+     "transitions": {}
+    },
+    "vol_plane": {
+     "nom": "vol_plane",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": true,
+     "vitesse_m_s": 7.5,
+     "evenements": [],
+     "transitions": {}
+    },
+    "atterrissage": {
+     "nom": "atterrissage",
+     "images": 66,
+     "duree_s": 2.2,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "battement"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "battement"
+      },
+      {
+       "image": 46,
+       "temps_s": 1.533,
+       "nom": "battement"
+      },
+      {
+       "image": 49,
+       "temps_s": 1.633,
+       "nom": "pas"
+      },
+      {
+       "image": 50,
+       "temps_s": 1.667,
+       "nom": "eclaboussure"
+      }
+     ],
+     "transitions": {
+      "de": "vol_plane",
+      "vers": "repos"
+     }
+    },
+    "touche": {
+     "nom": "touche",
+     "images": 24,
+     "duree_s": 0.8,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "cri"
+      },
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {
+      "vers": "envol"
+     }
+    },
+    "mort": {
+     "nom": "mort",
+     "images": 60,
+     "duree_s": 2.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 6,
+       "temps_s": 0.2,
+       "nom": "cri"
+      },
+      {
+       "image": 41,
+       "temps_s": 1.367,
+       "nom": "chute"
+      },
+      {
+       "image": 43,
+       "temps_s": 1.433,
+       "nom": "plumes"
+      }
+     ],
+     "transitions": {},
+     "chasse": "a_decider"
+    }
+   }
+  },
+  "alligator": {
+   "nom": "alligator d'Amérique",
+   "latin": "Alligator mississippiensis",
+   "domestique": false,
+   "propriete": null,
+   "dangerosite": "forte",
+   "masse_kg": 180,
+   "effectif_secteur": [
+    1,
+    3
+   ],
+   "groupe": "seul",
+   "heures": "nage 0-24, au soleil 9-16",
+   "activites": {
+    "6-9": {
+     "flotte": 0.5,
+     "nage": 0.35,
+     "au_fond": 0.15
+    },
+    "9-16": {
+     "chauffe_gueule_ouverte": 0.35,
+     "repos": 0.3,
+     "flotte": 0.25,
+     "dort": 0.1
+    },
+    "16-20": {
+     "flotte": 0.45,
+     "nage": 0.3,
+     "mugit_dans_l_eau": 0.1,
+     "repos": 0.15
+    },
+    "20-6": {
+     "flotte": 0.5,
+     "nage": 0.3,
+     "au_fond": 0.2
+    }
+   },
+   "saisons": {
+    "printemps": "mugissements (mugit, mugit_dans_l_eau, claque_tete)",
+    "ete": "nids de végétation gardés par la femelle : souffle et charge à moins de 5 m"
+   },
+   "capsule": {
+    "rayon_m": 0.28,
+    "demi_longueur_m": 1.6,
+    "horizontale": true
+   },
+   "locomotion": [
+    {
+     "clip": "repos",
+     "vitesse_m_s": 0.0
+    },
+    {
+     "clip": "rampe",
+     "vitesse_m_s": 0.103
+    },
+    {
+     "clip": "marche_haute",
+     "vitesse_m_s": 0.208
+    },
+    {
+     "clip": "course",
+     "vitesse_m_s": 1.557
+    }
+   ],
+   "locomotion_eau": [
+    {
+     "clip": "flotte",
+     "vitesse_m_s": 0.0
+    },
+    {
+     "clip": "nage",
+     "vitesse_m_s": 1.1
+    },
+    {
+     "clip": "nage_rapide",
+     "vitesse_m_s": 3.2
+    }
+   ],
+   "automate": {
+    "a_terre": {
+     "clips": [
+      "repos",
+      "regarde",
+      "dort",
+      "chauffe_gueule_ouverte",
+      "baille",
+      "se_gratte",
+      "boire",
+      "mange"
+     ],
+     "vers": [
+      "deplacement_terre",
+      "mise_a_l_eau",
+      "menace"
+     ]
+    },
+    "deplacement_terre": {
+     "entree": "se_dresse",
+     "clips": [
+      "marche_haute",
+      "rampe",
+      "course"
+     ],
+     "sortie": "se_couche"
+    },
+    "mise_a_l_eau": {
+     "clips": [
+      "glisse_a_l_eau"
+     ],
+     "vers": [
+      "eau"
+     ]
+    },
+    "eau": {
+     "clips": [
+      "flotte",
+      "nage",
+      "nage_rapide"
+     ],
+     "vers": [
+      "sous_eau",
+      "sortie",
+      "menace_eau",
+      "voix"
+     ]
+    },
+    "sous_eau": {
+     "entree": "plonge",
+     "clips": [
+      "nage_sous_eau",
+      "au_fond"
+     ],
+     "sortie": "remonte"
+    },
+    "sortie": {
+     "clips": [
+      "sort_de_l_eau"
+     ],
+     "vers": [
+      "a_terre"
+     ]
+    },
+    "menace": {
+     "clips": [
+      "alerte",
+      "souffle_menace",
+      "attaque"
+     ]
+    },
+    "menace_eau": {
+     "clips": [
+      "attaque_eau",
+      "roulade"
+     ]
+    },
+    "voix": {
+     "clips": [
+      "mugit",
+      "mugit_dans_l_eau",
+      "claque_tete"
+     ]
+    },
+    "blesse": {
+     "clips": [
+      "touche"
+     ],
+     "vers": [
+      "mise_a_l_eau",
+      "menace"
+     ]
+    },
+    "mort": {
+     "clips": [
+      "mort"
+     ]
+    }
+   },
+   "reactions": [
+    {
+     "quand": "un personnage à moins de 8 m, l'eau accessible",
+     "faire": "alerte puis glisse_a_l_eau, plonge, disparaît 30 à 120 s",
+     "source": "profil du bayou"
+    },
+    {
+     "quand": "blessé, acculé (pas d'eau) ou approché à moins de 3 m",
+     "faire": "souffle_menace, puis attaque (portée 1,6 m depuis la racine + 1,2 m au museau, fente .5 m)",
+     "source": "profil du bayou"
+    },
+    {
+     "quand": "été, femelle près du nid, personnage à moins de 5 m",
+     "faire": "souffle_menace, course vers lui, attaque ; rompt à 8 m du nid"
+    },
+    {
+     "quand": "personnage qui nage ou chien à l'eau à moins de 6 m, alligator faim",
+     "faire": "approche sous l'eau, attaque_eau, roulade",
+     "note": "à doser par le jeu"
+    },
+    {
+     "quand": "nuit, lanterne à moins de 40 m",
+     "faire": "rien : les yeux brillent rouge (point « yeux »)"
+    }
+   ],
+   "fuite": {
+    "distance_m": 8,
+    "vers": "eau la plus proche"
+   },
+   "environnement": {
+    "sol": {
+     "pente_max_deg": 22,
+     "marche_max_m": 0.2,
+     "sols": [
+      "vase",
+      "boue",
+      "herbe",
+      "bois mort",
+      "planches basses"
+     ]
+    },
+    "eau": {
+     "nage_des_m": 0.45,
+     "au_fond_des_m": 1.1,
+     "ligne_de_flottaison": "yeux et narines hors de l'eau : origine des clips à la surface",
+     "berge_pente_max_deg": 22
+    },
+    "perche": null,
+    "abris": [
+     "sous les pontons",
+     "trous de berge",
+     "herbiers"
+    ],
+    "couchages": [
+     "berge au soleil",
+     "tronc couché",
+     "vase"
+    ],
+    "nids": [
+     "monticule de végétation (été)"
+    ],
+    "nourriture": [
+     "poissons, oiseaux d'eau, appâts à la ligne (point « bouche »)"
+    ],
+    "traces": {
+     "empreinte": "traînée de ventre et de queue entre deux files de pattes",
+     "largeur_cm": 45,
+     "sols": [
+      "vase",
+      "boue"
+     ]
+    },
+    "rides": {
+     "evenements": [
+      "sillage",
+      "eau_referme",
+      "eau_surface",
+      "bulles",
+      "bulles_nez",
+      "plouf",
+      "eclaboussure",
+      "claquement_eau",
+      "remous"
+     ],
+     "rayon_m": 1.2,
+     "sillage": "en V, seulement la tête et le dos visibles",
+     "mugissement": "gouttelettes qui dansent au-dessus du dos (eau_qui_danse)"
+    },
+    "vegetation": {
+     "rayon_m": 0.55,
+     "hauteur_m": 0.5
+    },
+    "evitement": {
+     "rayon_m": 0.9,
+     "contourne": [
+      "maisons",
+      "feu"
+     ]
+    },
+    "meteo": {
+     "froid": "reste à l'eau ou au fond",
+     "soleil": "sort se chauffer"
+    }
+   },
+   "personnages": {
+    "approche_m": 8,
+    "contacts": [
+     "museau",
+     "bouche",
+     "crane",
+     "queue",
+     "dos"
+    ],
+    "gestes": [
+     "faune_tirer_alligator_par_la_queue"
+    ],
+    "porter": "non : se tire par la queue, mort"
+   },
+   "chasse": {
+    "statut": "oui",
+    "produits": [
+     "peau (tannerie)",
+     "viande"
+    ],
+    "cible": "point « crane »"
+   },
+   "variantes_de_robe": [],
+   "modele": {
+    "famille": "alligator",
+    "glb": [
+     "out/faune/alligator/SK_alligator.glb",
+     "out/faune/alligator/SK_alligator_LOD1.glb",
+     "out/faune/alligator/SK_alligator_LOD2.glb"
+    ],
+    "dimensions_m": [
+     3.1691,
+     0.8667,
+     0.3868
+    ],
+    "triangles_par_lod": [
+     40270,
+     15302,
+     4832
+    ],
+    "texture_px": 2048
+   },
+   "squelette": [
+    {
+     "os": "racine",
+     "parent": null,
+     "tete_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "os": "bassin",
+     "parent": "racine",
+     "tete_m": [
+      -0.36,
+      0.0,
+      0.22
+     ]
+    },
+    {
+     "os": "lombes",
+     "parent": "bassin",
+     "tete_m": [
+      -0.12,
+      0.0,
+      0.228
+     ]
+    },
+    {
+     "os": "torse",
+     "parent": "lombes",
+     "tete_m": [
+      0.14,
+      0.0,
+      0.23
+     ]
+    },
+    {
+     "os": "cou",
+     "parent": "torse",
+     "tete_m": [
+      0.4,
+      0.0,
+      0.236
+     ]
+    },
+    {
+     "os": "tete",
+     "parent": "cou",
+     "tete_m": [
+      0.56,
+      0.0,
+      0.262
+     ]
+    },
+    {
+     "os": "machoire",
+     "parent": "tete",
+     "tete_m": [
+      0.585,
+      0.0,
+      0.255
+     ]
+    },
+    {
+     "os": "oeil_L",
+     "parent": "tete",
+     "tete_m": [
+      0.742,
+      0.083,
+      0.355
+     ]
+    },
+    {
+     "os": "oeil_R",
+     "parent": "tete",
+     "tete_m": [
+      0.742,
+      -0.083,
+      0.355
+     ]
+    },
+    {
+     "os": "queue1",
+     "parent": "bassin",
+     "tete_m": [
+      -0.52,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue2",
+     "parent": "queue1",
+     "tete_m": [
+      -0.7,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue3",
+     "parent": "queue2",
+     "tete_m": [
+      -0.87,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue4",
+     "parent": "queue3",
+     "tete_m": [
+      -1.04,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue5",
+     "parent": "queue4",
+     "tete_m": [
+      -1.21,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue6",
+     "parent": "queue5",
+     "tete_m": [
+      -1.37,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue7",
+     "parent": "queue6",
+     "tete_m": [
+      -1.53,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue8",
+     "parent": "queue7",
+     "tete_m": [
+      -1.69,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "queue9",
+     "parent": "queue8",
+     "tete_m": [
+      -1.84,
+      0.0,
+      0.221
+     ]
+    },
+    {
+     "os": "bras_L",
+     "parent": "torse",
+     "tete_m": [
+      0.33,
+      0.15,
+      0.21
+     ]
+    },
+    {
+     "os": "avant_L",
+     "parent": "bras_L",
+     "tete_m": [
+      0.27,
+      0.295,
+      0.168
+     ]
+    },
+    {
+     "os": "main_L",
+     "parent": "avant_L",
+     "tete_m": [
+      0.375,
+      0.335,
+      0.058
+     ]
+    },
+    {
+     "os": "cuisse_L",
+     "parent": "bassin",
+     "tete_m": [
+      -0.36,
+      0.14,
+      0.21
+     ]
+    },
+    {
+     "os": "jambe_L",
+     "parent": "cuisse_L",
+     "tete_m": [
+      -0.285,
+      0.315,
+      0.168
+     ]
+    },
+    {
+     "os": "pied_L",
+     "parent": "jambe_L",
+     "tete_m": [
+      -0.335,
+      0.33,
+      0.058
+     ]
+    },
+    {
+     "os": "bras_R",
+     "parent": "torse",
+     "tete_m": [
+      0.33,
+      -0.15,
+      0.21
+     ]
+    },
+    {
+     "os": "avant_R",
+     "parent": "bras_R",
+     "tete_m": [
+      0.27,
+      -0.295,
+      0.168
+     ]
+    },
+    {
+     "os": "main_R",
+     "parent": "avant_R",
+     "tete_m": [
+      0.375,
+      -0.335,
+      0.058
+     ]
+    },
+    {
+     "os": "cuisse_R",
+     "parent": "bassin",
+     "tete_m": [
+      -0.36,
+      -0.14,
+      0.21
+     ]
+    },
+    {
+     "os": "jambe_R",
+     "parent": "cuisse_R",
+     "tete_m": [
+      -0.285,
+      -0.315,
+      0.168
+     ]
+    },
+    {
+     "os": "pied_R",
+     "parent": "jambe_R",
+     "tete_m": [
+      -0.335,
+      -0.33,
+      0.058
+     ]
+    }
+   ],
+   "points_de_contact": {
+    "museau": {
+     "os": "tete",
+     "m": [
+      1.15,
+      0.0,
+      0.3
+     ],
+     "usage": "morsure (portée), claquement"
+    },
+    "bouche": {
+     "os": "machoire",
+     "m": [
+      0.92,
+      0.0,
+      0.24
+     ],
+     "usage": "prise en gueule d'une proie ou d'un appât (pêche à la ligne, piège)"
+    },
+    "crane": {
+     "os": "tete",
+     "m": [
+      0.66,
+      0.0,
+      0.36
+     ],
+     "usage": "cible de chasse (derrière les yeux)"
+    },
+    "yeux": {
+     "os": "tete",
+     "m": [
+      0.742,
+      0.0,
+      0.36
+     ],
+     "usage": "reflet rouge à la lanterne : un matériau émissif faible sur l'iris, la nuit"
+    },
+    "dos": {
+     "os": "lombes",
+     "m": [
+      0.0,
+      0.0,
+      0.37
+     ],
+     "usage": "corps : cible, capsule"
+    },
+    "queue": {
+     "os": "queue4",
+     "m": [
+      -1.04,
+      0.0,
+      0.24
+     ],
+     "usage": "saisir par la queue (prise morte), balayage"
+    },
+    "ventre": {
+     "os": "racine",
+     "m": [
+      0,
+      0,
+      0
+     ],
+     "usage": "origine : sol ou surface de l'eau"
+    }
+   },
+   "points_par_clip": {
+    "repos": {
+     "museau": [
+      1.1504,
+      0.0359,
+      0.2007
+     ],
+     "bouche": [
+      0.9192,
+      0.0261,
+      0.1467
+     ],
+     "crane": [
+      0.6626,
+      0.0152,
+      0.2735
+     ],
+     "yeux": [
+      0.7445,
+      0.0187,
+      0.2713
+     ],
+     "dos": [
+      -0.0,
+      0.0012,
+      0.288
+     ],
+     "queue": [
+      -1.0396,
+      0.02,
+      0.158
+     ],
+     "ventre": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "dort": {
+     "museau": [
+      1.147,
+      0.0977,
+      0.1833
+     ],
+     "bouche": [
+      0.9157,
+      0.071,
+      0.1354
+     ],
+     "crane": [
+      0.664,
+      0.0418,
+      0.2689
+     ],
+     "yeux": [
+      0.7454,
+      0.0512,
+      0.2646
+     ],
+     "dos": [
+      -0.0,
+      0.0031,
+      0.288
+     ],
+     "queue": [
+      -1.0372,
+      0.0544,
+      0.158
+     ],
+     "ventre": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "mort": {
+     "museau": [
+      1.1492,
+      -0.0006,
+      0.0951
+     ],
+     "bouche": [
+      0.9023,
+      -0.0003,
+      0.2472
+     ],
+     "crane": [
+      0.6596,
+      -0.0252,
+      0.0367
+     ],
+     "yeux": [
+      0.7415,
+      -0.0218,
+      0.0364
+     ],
+     "dos": [
+      -0.0,
+      -0.0136,
+      0.0258
+     ],
+     "queue": [
+      -1.0372,
+      -0.0556,
+      0.1591
+     ],
+     "ventre": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": {
+    "repos": {
+     "nom": "repos",
+     "images": 240,
+     "duree_s": 8.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "chauffe_gueule_ouverte": {
+     "nom": "chauffe_gueule_ouverte",
+     "images": 240,
+     "duree_s": 8.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 60,
+       "temps_s": 2.0,
+       "nom": "souffle_calme"
+      },
+      {
+       "image": 180,
+       "temps_s": 6.0,
+       "nom": "souffle_calme"
+      }
+     ],
+     "transitions": {}
+    },
+    "dort": {
+     "nom": "dort",
+     "images": 210,
+     "duree_s": 7.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 105,
+       "temps_s": 3.5,
+       "nom": "souffle_calme"
+      }
+     ],
+     "transitions": {
+      "entree": "repos"
+     }
+    },
+    "regarde": {
+     "nom": "regarde",
+     "images": 180,
+     "duree_s": 6.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "marche_haute": {
+     "nom": "marche_haute",
+     "images": 48,
+     "duree_s": 1.6,
+     "boucle": true,
+     "vitesse_m_s": 0.208,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas_lourd"
+      },
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "pas_lourd"
+      }
+     ],
+     "transitions": {}
+    },
+    "rampe": {
+     "nom": "rampe",
+     "images": 66,
+     "duree_s": 2.2,
+     "boucle": true,
+     "vitesse_m_s": 0.103,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "frottement"
+      },
+      {
+       "image": 33,
+       "temps_s": 1.1,
+       "nom": "frottement"
+      }
+     ],
+     "transitions": {}
+    },
+    "course": {
+     "nom": "course",
+     "images": 16,
+     "duree_s": 0.533,
+     "boucle": true,
+     "vitesse_m_s": 1.557,
+     "evenements": [
+      {
+       "image": 0,
+       "temps_s": 0.0,
+       "nom": "pas_lourd"
+      },
+      {
+       "image": 4,
+       "temps_s": 0.133,
+       "nom": "frottement"
+      },
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "pas_lourd"
+      }
+     ],
+     "transitions": {}
+    },
+    "se_dresse": {
+     "nom": "se_dresse",
+     "images": 33,
+     "duree_s": 1.1,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 16,
+       "temps_s": 0.533,
+       "nom": "frottement"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "marche_haute"
+     }
+    },
+    "se_couche": {
+     "nom": "se_couche",
+     "images": 39,
+     "duree_s": 1.3,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 29,
+       "temps_s": 0.967,
+       "nom": "impact_sol"
+      }
+     ],
+     "transitions": {
+      "de": "marche_haute",
+      "vers": "repos"
+     }
+    },
+    "flotte": {
+     "nom": "flotte",
+     "images": 270,
+     "duree_s": 9.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 81,
+       "temps_s": 2.7,
+       "nom": "bulles_nez"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "nage": {
+     "nom": "nage",
+     "images": 45,
+     "duree_s": 1.5,
+     "boucle": true,
+     "vitesse_m_s": 1.1,
+     "evenements": [
+      {
+       "image": 4,
+       "temps_s": 0.133,
+       "nom": "sillage"
+      },
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "sillage"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "nage_rapide": {
+     "nom": "nage_rapide",
+     "images": 22,
+     "duree_s": 0.733,
+     "boucle": true,
+     "vitesse_m_s": 3.2,
+     "evenements": [
+      {
+       "image": 1,
+       "temps_s": 0.033,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 12,
+       "temps_s": 0.4,
+       "nom": "eclaboussure"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "nage_sous_eau": {
+     "nom": "nage_sous_eau",
+     "images": 51,
+     "duree_s": 1.7,
+     "boucle": true,
+     "vitesse_m_s": 0.9,
+     "evenements": [],
+     "transitions": {},
+     "eau": true
+    },
+    "plonge": {
+     "nom": "plonge",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "eau_referme"
+      },
+      {
+       "image": 40,
+       "temps_s": 1.333,
+       "nom": "bulles"
+      }
+     ],
+     "transitions": {
+      "de": "flotte",
+      "vers": "nage_sous_eau"
+     },
+     "eau": true
+    },
+    "remonte": {
+     "nom": "remonte",
+     "images": 78,
+     "duree_s": 2.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 56,
+       "temps_s": 1.867,
+       "nom": "eau_surface"
+      }
+     ],
+     "transitions": {
+      "de": "nage_sous_eau",
+      "vers": "flotte"
+     },
+     "eau": true
+    },
+    "au_fond": {
+     "nom": "au_fond",
+     "images": 240,
+     "duree_s": 8.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 96,
+       "temps_s": 3.2,
+       "nom": "bulles"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "glisse_a_l_eau": {
+     "nom": "glisse_a_l_eau",
+     "images": 66,
+     "duree_s": 2.2,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "frottement"
+      },
+      {
+       "image": 34,
+       "temps_s": 1.133,
+       "nom": "plouf"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "nage"
+     },
+     "eau": "sol_puis_eau"
+    },
+    "sort_de_l_eau": {
+     "nom": "sort_de_l_eau",
+     "images": 102,
+     "duree_s": 3.4,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 31,
+       "temps_s": 1.033,
+       "nom": "eau_ruisselle"
+      },
+      {
+       "image": 56,
+       "temps_s": 1.867,
+       "nom": "pas_lourd"
+      },
+      {
+       "image": 80,
+       "temps_s": 2.667,
+       "nom": "pas_lourd"
+      },
+      {
+       "image": 94,
+       "temps_s": 3.133,
+       "nom": "impact_sol"
+      }
+     ],
+     "transitions": {
+      "de": "nage",
+      "vers": "repos"
+     },
+     "eau": "eau_puis_sol"
+    },
+    "alerte": {
+     "nom": "alerte",
+     "images": 105,
+     "duree_s": 3.5,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [],
+     "transitions": {}
+    },
+    "souffle_menace": {
+     "nom": "souffle_menace",
+     "images": 102,
+     "duree_s": 3.4,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 18,
+       "temps_s": 0.6,
+       "nom": "sifflement"
+      },
+      {
+       "image": 56,
+       "temps_s": 1.867,
+       "nom": "sifflement"
+      }
+     ],
+     "transitions": {
+      "de": "repos ou alerte",
+      "vers": "attaque ou repos"
+     }
+    },
+    "mugit": {
+     "nom": "mugit",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "mugissement"
+      },
+      {
+       "image": 66,
+       "temps_s": 2.2,
+       "nom": "mugissement"
+      },
+      {
+       "image": 96,
+       "temps_s": 3.2,
+       "nom": "mugissement"
+      }
+     ],
+     "transitions": {}
+    },
+    "mugit_dans_l_eau": {
+     "nom": "mugit_dans_l_eau",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": true,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "mugissement"
+      },
+      {
+       "image": 45,
+       "temps_s": 1.5,
+       "nom": "eau_qui_danse"
+      },
+      {
+       "image": 66,
+       "temps_s": 2.2,
+       "nom": "mugissement"
+      },
+      {
+       "image": 96,
+       "temps_s": 3.2,
+       "nom": "mugissement"
+      }
+     ],
+     "transitions": {},
+     "eau": true
+    },
+    "claque_tete": {
+     "nom": "claque_tete",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 55,
+       "temps_s": 1.833,
+       "nom": "claquement_eau"
+      },
+      {
+       "image": 57,
+       "temps_s": 1.9,
+       "nom": "eclaboussure"
+      }
+     ],
+     "transitions": {
+      "de": "flotte",
+      "vers": "flotte"
+     },
+     "eau": true
+    },
+    "attaque": {
+     "nom": "attaque",
+     "images": 48,
+     "duree_s": 1.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 10,
+       "temps_s": 0.333,
+       "nom": "sifflement"
+      },
+      {
+       "image": 24,
+       "temps_s": 0.8,
+       "nom": "claquement_machoires"
+      },
+      {
+       "image": 28,
+       "temps_s": 0.933,
+       "nom": "frottement"
+      }
+     ],
+     "transitions": {
+      "de": "souffle_menace",
+      "vers": "secoue ou repos"
+     }
+    },
+    "attaque_eau": {
+     "nom": "attaque_eau",
+     "images": 45,
+     "duree_s": 1.5,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 8,
+       "temps_s": 0.267,
+       "nom": "eclaboussure"
+      },
+      {
+       "image": 22,
+       "temps_s": 0.733,
+       "nom": "claquement_machoires"
+      },
+      {
+       "image": 33,
+       "temps_s": 1.1,
+       "nom": "plouf"
+      }
+     ],
+     "transitions": {
+      "de": "flotte",
+      "vers": "flotte"
+     },
+     "eau": true
+    },
+    "roulade": {
+     "nom": "roulade",
+     "images": 72,
+     "duree_s": 2.4,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 11,
+       "temps_s": 0.367,
+       "nom": "remous"
+      },
+      {
+       "image": 29,
+       "temps_s": 0.967,
+       "nom": "remous"
+      },
+      {
+       "image": 47,
+       "temps_s": 1.567,
+       "nom": "remous"
+      },
+      {
+       "image": 61,
+       "temps_s": 2.033,
+       "nom": "eclaboussure"
+      }
+     ],
+     "transitions": {
+      "de": "attaque_eau",
+      "vers": "flotte"
+     },
+     "eau": true
+    },
+    "mange": {
+     "nom": "mange",
+     "images": 120,
+     "duree_s": 4.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 36,
+       "temps_s": 1.2,
+       "nom": "claquement_machoires"
+      },
+      {
+       "image": 58,
+       "temps_s": 1.933,
+       "nom": "claquement_machoires"
+      },
+      {
+       "image": 79,
+       "temps_s": 2.633,
+       "nom": "claquement_machoires"
+      },
+      {
+       "image": 96,
+       "temps_s": 3.2,
+       "nom": "deglutit"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "boire": {
+     "nom": "boire",
+     "images": 150,
+     "duree_s": 5.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 45,
+       "temps_s": 1.5,
+       "nom": "eau_bec"
+      },
+      {
+       "image": 68,
+       "temps_s": 2.267,
+       "nom": "eau_bec"
+      },
+      {
+       "image": 123,
+       "temps_s": 4.1,
+       "nom": "deglutit"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "baille": {
+     "nom": "baille",
+     "images": 108,
+     "duree_s": 3.6,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 32,
+       "temps_s": 1.067,
+       "nom": "souffle_calme"
+      },
+      {
+       "image": 89,
+       "temps_s": 2.967,
+       "nom": "claquement_doux"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "se_gratte": {
+     "nom": "se_gratte",
+     "images": 90,
+     "duree_s": 3.0,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 27,
+       "temps_s": 0.9,
+       "nom": "frottement"
+      },
+      {
+       "image": 40,
+       "temps_s": 1.333,
+       "nom": "frottement"
+      },
+      {
+       "image": 54,
+       "temps_s": 1.8,
+       "nom": "frottement"
+      }
+     ],
+     "transitions": {
+      "de": "repos",
+      "vers": "repos"
+     }
+    },
+    "touche": {
+     "nom": "touche",
+     "images": 27,
+     "duree_s": 0.9,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 2,
+       "temps_s": 0.067,
+       "nom": "sifflement_bref"
+      }
+     ],
+     "transitions": {
+      "vers": "glisse_a_l_eau ou attaque"
+     }
+    },
+    "mort": {
+     "nom": "mort",
+     "images": 96,
+     "duree_s": 3.2,
+     "boucle": false,
+     "vitesse_m_s": 0.0,
+     "evenements": [
+      {
+       "image": 10,
+       "temps_s": 0.333,
+       "nom": "sifflement_bref"
+      },
+      {
+       "image": 33,
+       "temps_s": 1.1,
+       "nom": "frottement"
+      },
+      {
+       "image": 54,
+       "temps_s": 1.8,
+       "nom": "impact_sol"
+      }
+     ],
+     "transitions": {},
+     "chasse": "a_decider"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1873 @@
+{
+ "format": "docs/GESTES.md + champ « bete »",
+ "anime": false,
+ "gestes": [
+  {
+   "id": "faune_caresser_chien",
+   "nom": {
+    "fr": "Caresser le chien",
+    "en": "Pet the dog"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.6,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "monde",
+     "pos": [
+      0.48,
+      -0.1,
+      0.891
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "ouverte"
+    },
+    {
+     "t": 1.2,
+     "ancre": "monde",
+     "pos": [
+      0.52,
+      -0.1,
+      0.801
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 1.7,
+     "ancre": "monde",
+     "pos": [
+      0.693,
+      -0.096,
+      0.715
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 2.0,
+     "ancre": "monde",
+     "pos": [
+      0.52,
+      -0.1,
+      0.801
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 2.5,
+     "ancre": "monde",
+     "pos": [
+      0.693,
+      -0.096,
+      0.715
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 3.6,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 1.0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 2.8,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 3.6,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "buste": [],
+   "tete": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.7,
+     -6,
+     -30,
+     0
+    ],
+    [
+     3.0,
+     -6,
+     -30,
+     0
+    ],
+    [
+     3.6,
+     0,
+     0,
+     0
+    ]
+   ],
+   "evenements": [
+    [
+     1.2,
+     "main_sur_la_bete",
+     null
+    ],
+    [
+     2.6,
+     "main_quitte",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     1.0,
+     "accroupi"
+    ],
+    [
+     2.8,
+     "accroupi"
+    ],
+    [
+     3.6,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "chien_catahoula",
+    "clip": "caresse",
+    "position_m": [
+     0.913,
+     -0.092
+    ],
+    "cap_deg": 180.0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 3.6
+  },
+  {
+   "id": "faune_caresser_chien_assis",
+   "nom": {
+    "fr": "Caresser le chien assis",
+    "en": "Pet the sitting dog"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.6,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "monde",
+     "pos": [
+      0.48,
+      -0.1,
+      0.869
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "ouverte"
+    },
+    {
+     "t": 1.2,
+     "ancre": "monde",
+     "pos": [
+      0.52,
+      -0.1,
+      0.779
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 1.7,
+     "ancre": "monde",
+     "pos": [
+      0.712,
+      -0.1,
+      0.602
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 2.0,
+     "ancre": "monde",
+     "pos": [
+      0.52,
+      -0.1,
+      0.779
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 2.5,
+     "ancre": "monde",
+     "pos": [
+      0.712,
+      -0.1,
+      0.602
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "plate"
+    },
+    {
+     "t": 3.6,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 1.0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 2.8,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 3.6,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "buste": [],
+   "tete": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.7,
+     -6,
+     -30,
+     0
+    ],
+    [
+     3.0,
+     -6,
+     -30,
+     0
+    ],
+    [
+     3.6,
+     0,
+     0,
+     0
+    ]
+   ],
+   "evenements": [
+    [
+     1.2,
+     "main_sur_la_bete",
+     null
+    ],
+    [
+     2.6,
+     "main_quitte",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     1.0,
+     "accroupi"
+    ],
+    [
+     2.8,
+     "accroupi"
+    ],
+    [
+     3.6,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "chien_catahoula",
+    "clip": "caresse_assis",
+    "position_m": [
+     1.002,
+     -0.1
+    ],
+    "cap_deg": 180.0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 3.6
+  },
+  {
+   "id": "faune_donner_la_patte",
+   "nom": {
+    "fr": "Prendre la patte du chien",
+    "en": "Shake the dog's paw"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.0,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.8,
+     "ancre": "monde",
+     "pos": [
+      0.48,
+      -0.12,
+      0.275
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "ouverte"
+    },
+    {
+     "t": 1.4,
+     "ancre": "monde",
+     "pos": [
+      0.48,
+      -0.12,
+      0.275
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 2.1,
+     "ancre": "monde",
+     "pos": [
+      0.48,
+      -0.12,
+      0.275
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 2.2,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "buste": [],
+   "tete": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.6,
+     -6,
+     -28,
+     0
+    ],
+    [
+     2.5,
+     -6,
+     -28,
+     0
+    ],
+    [
+     3.0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "evenements": [
+    [
+     1.2,
+     "patte_dans_la_main",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     0.8,
+     "accroupi"
+    ],
+    [
+     2.3,
+     "accroupi"
+    ],
+    [
+     3.0,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "chien_catahoula",
+    "clip": "donne_patte",
+    "position_m": [
+     0.986,
+     -0.195
+    ],
+    "cap_deg": 180.0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 2.6
+  },
+  {
+   "id": "faune_tenir_au_collier",
+   "nom": {
+    "fr": "Retenir le chien par le collier",
+    "en": "Hold the dog by the collar"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.0,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.8,
+     "ancre": "monde",
+     "pos": [
+      0.42,
+      -0.14,
+      0.646
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    },
+    {
+     "t": 2.4,
+     "ancre": "monde",
+     "pos": [
+      0.42,
+      -0.14,
+      0.646
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "buste": [],
+   "tete": [],
+   "evenements": [
+    [
+     0.8,
+     "collier_saisi",
+     null
+    ],
+    [
+     2.4,
+     "collier_lache",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     0.8,
+     "penche"
+    ],
+    [
+     2.4,
+     "penche"
+    ],
+    [
+     3.0,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "chien_catahoula",
+    "clip": "debout",
+    "position_m": [
+     0.147,
+     -0.041
+    ],
+    "cap_deg": -20,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 13.033
+  },
+  {
+   "id": "faune_nourrir_poule",
+   "nom": {
+    "fr": "Donner du grain à la poule dans la main",
+    "en": "Hand-feed the hen"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.0,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "monde",
+     "pos": [
+      0.42,
+      -0.12,
+      0.202
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.1
+     ],
+     "pouce": [
+      0,
+      -1,
+      0
+     ],
+     "forme": "ouverte"
+    },
+    {
+     "t": 2.3,
+     "ancre": "monde",
+     "pos": [
+      0.42,
+      -0.12,
+      0.202
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.1
+     ],
+     "pouce": [
+      0,
+      -1,
+      0
+     ],
+     "forme": "ouverte"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 2.3,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.1,
+      0,
+      -0.12
+     ],
+     "doigts": [
+      0.4,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 3.0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "buste": [],
+   "tete": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.6,
+     -8,
+     -34,
+     0
+    ],
+    [
+     2.5,
+     -8,
+     -34,
+     0
+    ],
+    [
+     3.0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "evenements": [
+    [
+     0.9,
+     "grain_offert",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     0.9,
+     "accroupi"
+    ],
+    [
+     2.4,
+     "accroupi"
+    ],
+    [
+     3.0,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "poule",
+    "clip": "manger_dans_la_main",
+    "position_m": [
+     0.637,
+     -0.129
+    ],
+    "cap_deg": 180.0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 3.0
+  },
+  {
+   "id": "faune_jeter_du_grain",
+   "nom": {
+    "fr": "Jeter du grain aux poules",
+    "en": "Scatter grain for the hens"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 2.0,
+   "boucle": false,
+   "haut_du_corps": true,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.35,
+     "ancre": "hanche_d",
+     "pos": [
+      0.06,
+      -0.02,
+      0.0
+     ],
+     "doigts": [
+      0.2,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "pince"
+    },
+    {
+     "t": 0.8,
+     "ancre": "hanche_d",
+     "pos": [
+      -0.1,
+      -0.08,
+      0.08
+     ],
+     "doigts": [
+      -0.3,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 1.1,
+     "ancre": "poitrine",
+     "pos": [
+      0.42,
+      -0.26,
+      -0.28
+     ],
+     "doigts": [
+      1,
+      -0.1,
+      -0.1
+     ],
+     "pouce": [
+      0,
+      1,
+      0
+     ],
+     "forme": "ouverte",
+     "allure": "sec"
+    },
+    {
+     "t": 2.0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    }
+   ],
+   "gauche": [],
+   "buste": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.8,
+     2,
+     -12,
+     0
+    ],
+    [
+     1.1,
+     8,
+     10,
+     0
+    ],
+    [
+     2.0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "tete": [],
+   "evenements": [
+    [
+     1.08,
+     "grain_lance",
+     null
+    ]
+   ],
+   "bete": {
+    "animal": "poule",
+    "clip": "repos",
+    "position_m": [
+     1.6,
+     -0.2
+    ],
+    "cap_deg": 160,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 4.0
+  },
+  {
+   "id": "faune_prendre_poule",
+   "nom": {
+    "fr": "Attraper la poule et la tenir contre soi",
+    "en": "Pick up the hen"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 3.2,
+   "boucle": false,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "cuisse_d",
+     "pos": [
+      0.02,
+      -0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "monde",
+     "pos": [
+      0.449,
+      -0.107,
+      0.102
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.5
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 1.3,
+     "ancre": "monde",
+     "pos": [
+      0.449,
+      -0.107,
+      0.102
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 2.4,
+     "ancre": "monde",
+     "pos": [
+      0.3,
+      -0.107,
+      1.05
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 3.2,
+     "ancre": "monde",
+     "pos": [
+      0.3,
+      -0.107,
+      1.05
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "cuisse_g",
+     "pos": [
+      0.02,
+      0.05,
+      0.02
+     ],
+     "doigts": [
+      0,
+      -0.05,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "repos"
+    },
+    {
+     "t": 0.9,
+     "ancre": "monde",
+     "pos": [
+      0.449,
+      0.027,
+      0.102
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.5
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 1.3,
+     "ancre": "monde",
+     "pos": [
+      0.449,
+      0.027,
+      0.102
+     ],
+     "doigts": [
+      1,
+      0,
+      -0.3
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 2.4,
+     "ancre": "monde",
+     "pos": [
+      0.3,
+      0.027,
+      1.05
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    },
+    {
+     "t": 3.2,
+     "ancre": "monde",
+     "pos": [
+      0.3,
+      0.027,
+      1.05
+     ],
+     "doigts": [
+      1,
+      0,
+      0
+     ],
+     "pouce": [
+      0,
+      0,
+      1
+     ],
+     "forme": "boule"
+    }
+   ],
+   "buste": [],
+   "tete": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.7,
+     0,
+     -36,
+     0
+    ],
+    [
+     2.4,
+     0,
+     -12,
+     0
+    ]
+   ],
+   "evenements": [
+    [
+     1.2,
+     "bete_saisie",
+     null
+    ],
+    [
+     1.3,
+     "bete_clip_porte",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "debout"
+    ],
+    [
+     0.9,
+     "accroupi"
+    ],
+    [
+     1.3,
+     "accroupi"
+    ],
+    [
+     2.5,
+     "debout"
+    ]
+   ],
+   "bete": {
+    "animal": "poule",
+    "clip": "soumission",
+    "position_m": [
+     0.45,
+     -0.04
+    ],
+    "cap_deg": 0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 2.4,
+   "apres": {
+    "clip_bete": "porte",
+    "attache": "racine de la bête entre les deux mains, sous le ventre"
+   }
+  },
+  {
+   "id": "faune_tirer_alligator_par_la_queue",
+   "nom": {
+    "fr": "Tirer un alligator mort par la queue (à reculons)",
+    "en": "Drag a dead alligator by the tail"
+   },
+   "famille": "animal",
+   "posture": "debout",
+   "duree_s": 2.0,
+   "boucle": true,
+   "haut_du_corps": false,
+   "objet": [],
+   "droite": [
+    {
+     "t": 0,
+     "ancre": "monde",
+     "pos": [
+      0.4,
+      -0.09,
+      0.179
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    },
+    {
+     "t": 2.0,
+     "ancre": "monde",
+     "pos": [
+      0.4,
+      -0.09,
+      0.179
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    }
+   ],
+   "gauche": [
+    {
+     "t": 0,
+     "ancre": "monde",
+     "pos": [
+      0.4,
+      0.09,
+      0.179
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    },
+    {
+     "t": 2.0,
+     "ancre": "monde",
+     "pos": [
+      0.4,
+      0.09,
+      0.179
+     ],
+     "doigts": [
+      0,
+      0,
+      -1
+     ],
+     "pouce": [
+      1,
+      0,
+      0
+     ],
+     "forme": "poignee"
+    }
+   ],
+   "buste": [],
+   "tete": [],
+   "evenements": [
+    [
+     0.5,
+     "effort",
+     null
+    ],
+    [
+     1.5,
+     "effort",
+     null
+    ]
+   ],
+   "postures": [
+    [
+     0,
+     "penche"
+    ],
+    [
+     2.0,
+     "penche"
+    ]
+   ],
+   "bete": {
+    "animal": "alligator",
+    "clip": "mort",
+    "position_m": [
+     1.437,
+     0.056
+    ],
+    "cap_deg": 0,
+    "depart_s": 0.0
+   },
+   "duree_bete_s": 3.2
+  }
+ ]
+}

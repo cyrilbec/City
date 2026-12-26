@@ -1,0 +1,221 @@
+{
+ "secteur": "bayou_waltz_pilings",
+ "animaux": {
+  "chien_catahoula": {
+   "construit": true,
+   "passes_faites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nombre_de_passes": 6,
+   "regle_4_passes": true,
+   "notes": [
+    {
+     "passe": 1,
+     "note": "premiere version : squelette labrador, robe leopard, allures et postures",
+     "animations": 38
+    },
+    {
+     "passe": 2,
+     "note": "robe aux bords effiloches et dilutions, yeux de verre, paupieres (clignements, sommeil), nage plus basse, mort retravaillee",
+     "animations": 38
+    },
+    {
+     "passe": 3,
+     "note": "gueule qui se ferme, robe fondue par meches, mort reprise, vues couche/dort/mort",
+     "animations": 38
+    },
+    {
+     "passe": 4,
+     "note": "tete au sol devant les pattes, flairer repris, mort couchee sur le flanc (pattes, queue et tete au sol)",
+     "animations": 38
+    },
+    {
+     "passe": 5,
+     "note": "chute sans saut : membres replies a mi-roulade",
+     "animations": 38
+    },
+    {
+     "passe": 6,
+     "note": "chute reprise : la hauteur descend d'un trait, les pattes se replient sur le sol pendant la roulade",
+     "animations": 38
+    }
+   ],
+   "animations": 38,
+   "triangles": [
+    47754,
+    19100,
+    6208
+   ],
+   "planches": [
+    "out/faune/chien_catahoula/passe1",
+    "out/faune/chien_catahoula/passe2",
+    "out/faune/chien_catahoula/passe3",
+    "out/faune/chien_catahoula/passe4",
+    "out/faune/chien_catahoula/passe5",
+    "out/faune/chien_catahoula/passe6"
+   ]
+  },
+  "poule": {
+   "construit": true,
+   "passes_faites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nombre_de_passes": 6,
+   "regle_4_passes": true,
+   "notes": [
+    {
+     "passe": 1,
+     "note": "premiere version : maillage, plumage ou cuirasse, squelette, tous les mouvements",
+     "animations": 28
+    },
+    {
+     "passe": 2,
+     "note": "duvet lisse et plus fin, pattes a ecussons, yeux et cou de la poule, patte repliee du heron, ailes a la mort et au touche",
+     "animations": 28
+    },
+    {
+     "passe": 3,
+     "note": "duvet plus couche et plus fin, queue a liseres, crete, caquet plus marque, toilette du heron sans boucle, patte mieux rentree",
+     "animations": 28
+    },
+    {
+     "passe": 4,
+     "note": "plumes de tete rases, liseres du camail irreguliers, lever sans boucle du cou, toilette du heron moins enroulee",
+     "animations": 28
+    },
+    {
+     "passe": 5,
+     "note": "meches courtes au cou au lieu de rubans sur la tete, cou tendu en course sans boucle",
+     "animations": 28
+    },
+    {
+     "passe": 6,
+     "note": "rayures continues de la rousse remplacees par une moucheture legere, tete unie, duvet ramene sous le budget",
+     "animations": 28
+    }
+   ],
+   "animations": 28,
+   "triangles": [
+    61380,
+    24552,
+    7979
+   ],
+   "planches": [
+    "out/faune/poule/passe1",
+    "out/faune/poule/passe2",
+    "out/faune/poule/passe3",
+    "out/faune/poule/passe4",
+    "out/faune/poule/passe5",
+    "out/faune/poule/passe6"
+   ]
+  },
+  "grand_heron": {
+   "construit": true,
+   "passes_faites": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nombre_de_passes": 5,
+   "regle_4_passes": true,
+   "notes": [
+    {
+     "passe": 1,
+     "note": "premiere version : maillage, plumage ou cuirasse, squelette, tous les mouvements",
+     "animations": 19
+    },
+    {
+     "passe": 2,
+     "note": "duvet lisse et plus fin, pattes a ecussons, yeux et cou de la poule, patte repliee du heron, ailes a la mort et au touche",
+     "animations": 19
+    },
+    {
+     "passe": 3,
+     "note": "duvet plus couche et plus fin, queue a liseres, crete, caquet plus marque, toilette du heron sans boucle, patte mieux rentree",
+     "animations": 19
+    },
+    {
+     "passe": 4,
+     "note": "plumes de tete rases, liseres du camail irreguliers, lever sans boucle du cou, toilette du heron moins enroulee",
+     "animations": 19
+    },
+    {
+     "passe": 5,
+     "note": "patte repliee rentree sous le ventre, doigts fermes (elle se lisait comme un croisillon)",
+     "animations": 19
+    }
+   ],
+   "animations": 19,
+   "triangles": [
+    57540,
+    23016,
+    7480
+   ],
+   "planches": [
+    "out/faune/grand_heron/passe1",
+    "out/faune/grand_heron/passe2",
+    "out/faune/grand_heron/passe3",
+    "out/faune/grand_heron/passe4",
+    "out/faune/grand_heron/passe5"
+   ]
+  },
+  "alligator": {
+   "construit": true,
+   "passes_faites": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "nombre_de_passes": 4,
+   "regle_4_passes": true,
+   "notes": [
+    {
+     "passe": 1,
+     "note": "premiere version : maillage, plumage ou cuirasse, squelette, tous les mouvements",
+     "animations": 32
+    },
+    {
+     "passe": 2,
+     "note": "museau large, dents inegales et cachees en bas, langue, pattes plus fortes et plaquees en nage, fond, grattage, mort sur le dos",
+     "animations": 32
+    },
+    {
+     "passe": 3,
+     "note": "langue et voile de la gueule, dents du bas visibles, cadrages au fond et en nage, planches eclaircies",
+     "animations": 32
+    },
+    {
+     "passe": 4,
+     "note": "pattes qui suivent le corps dans l'eau, sillons du ventre adoucis, langue plus marquee, dents inferieures",
+     "animations": 32
+    }
+   ],
+   "animations": 32,
+   "triangles": [
+    40270,
+    15302,
+    4832
+   ],
+   "planches": [
+    "out/faune/alligator/passe1",
+    "out/faune/alligator/passe2",
+    "out/faune/alligator/passe3",
+    "out/faune/alligator/passe4"
+   ]
+  }
+ },
+ "reprendre": "docs/ANIMAUX.md"
+}
