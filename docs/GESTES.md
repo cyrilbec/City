@@ -1,0 +1,88 @@
+# Gestes des personnages (manipuler une arme ou un objet)
+
+Chaque geste est une donnée (trajet de l'objet, placement des mains, doigts, tronc, tête, moments clés), transformée par script en animation
+d'un squelette. Aucune animation n'est faite à la main.
+
+## Fabriquer
+
+```powershell
+python blender/armes_gestes.py
+```
+
+Écrit `data/armes/gestes.json` (données complètes) et le résumé `gestes` de chaque arme dans `data/armes/referentiel.json`. À relancer après
+toute reconstruction du référentiel par `blender/armes.py`.
+
+```powershell
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/gestes_animer.py -- --armes revolver
+```
+
+Animations dans `out/armes/gestes/A_<arme>.glb` (un clip par geste). Options : `--gestes "viser*,tirer"`, `--personnage <nom ou .fbx>`,
+`--squelette rocketbox|mannequin_unreal`, `--planche` (une image par geste), `--film 8` (suite d'images sous deux angles),
+`--controle defauts.json`, `--sans-glb`, `--fbx` (aussi en FBX, voir « Dans le jeu »). Sans `--armes`, les 24 armes : une quinzaine de minutes, environ 60 Mo.
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `blender/gestes.py` | vocabulaire : repères du corps, postures, formes de main, prises, squelettes, fonctions pour écrire un geste |
+| `blender/gestes_animer.py` | cinématique inverse, export, images et mesures |
+| `blender/armes_gestes.py` | catalogue des armes, déduit de la catégorie et des animations de chaque arme |
+
+## Contenu d'un geste
+
+| Champ | Sens |
+|---|---|
+| `id`, `nom`, `famille`, `posture` | identifiant, libellés fr/en, famille, posture de départ |
+| `duree_s`, `boucle`, `haut_du_corps` | `haut_du_corps` : se superpose à la marche ou à la course |
+| `objet` | poses de l'objet : repère du corps + décalage + (lacet, tangage, roulis), point de l'objet posé là, allure |
+| `droite`, `gauche` | la main sur l'objet (point, prise, forme des doigts, animation de l'arme à suivre) ou libre près du corps |
+| `buste`, `tete`, `postures` | inclinaisons dans le temps ; changement de posture (et transfert de poids) |
+| `animation_objet` | animation de l'arme à jouer en même temps, avec son départ |
+| `evenements` | instant, nom, son (identifiants de `fiche.sons`) |
+
+Allures d'arrivée : `doux` (défaut), `sec` (frappe, recul), `rebond` (dépasse puis revient), `chute`, `lin`.
+
+## Pour un objet qui n'est pas une arme
+
+Écrire un catalogue (par exemple `objets_gestes.py`) avec `gestes.geste`, `objet`, `sur`, `corps`. Le moteur attend de la fiche de l'objet :
+`categorie` (libre), `os` (liste de `{nom, parent, pivot: {m}, mobile, piece}` ; au moins `main_droite` à la prise principale), `tenue`,
+`tir_et_effets` (`{}` accepté), `maillage.boite_min/boite_max`, `animations` (`{}` si rien ne bouge) et `fichiers.glb`.
+Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que le personnage quand on le tient devant soi.
+`gestes_animer.py` lit aujourd'hui `data/armes/` : lui donner les chemins d'un autre catalogue reste à faire.
+
+## Dans le jeu
+
+- Le squelette est celui des passants du jeu (`passants.clean_rig` : mètres, os racine `root`, noms `Bip01-…` dans Unreal), plus l'os `objet`,
+  enfant de `root`. Sans cette préparation, le personnage Rocketbox fait 1,8 cm dans Unreal.
+- Unreal : `--fbx` écrit `out/armes/gestes/unreal/SK_<personnage>.fbx` et un FBX par geste, avec les réglages d'import du jeu
+  (`unreal/scripts/foule.py`), y compris la remise à l'échelle 100 de la piste `root`. Les GLB s'importent aussi.
+- L'os `objet` porte la trajectoire de l'arme : y placer l'arme (position et orientation de l'os, échelle 1, aucun décalage), pas à la main
+  droite, qui la quitte pour certaines manœuvres.
+- Lancer au même instant l'animation de l'arme (`animation_arme` : nom et départ) et les sons des événements.
+- Après `arme_lachee` ou `grenade_lachee`, c'est au jeu de faire voler l'objet ; `main_saisit_l_arme`, `arme_au_sol` : changer d'attache.
+- Le squelette `SK_Passant_*` du jeu n'a pas l'os `objet` : l'y ajouter avant d'importer ces clips (à faire avec l'intégration).
+- Variantes : mêmes gestes, points de prise relus sur la variante (`gestes_animer.py --armes revolver_g7`).
+
+## Essai dans Unreal (26/12/2026)
+
+Projet jetable `out/essai_unreal/ArmesEssai` (le jeu n'est pas touché) :
+
+```powershell
+& "C:/Users/Cyril/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" E:/Cities/CityGame/out/essai_unreal/ArmesEssai/ArmesEssai.uproject -run=pythonscript -script=E:/Cities/CityGame/tools/armes_unreal_essai.py -nullrhi -unattended
+```
+
+puis `tools/armes_unreal_vues.py` dans l'éditeur **avec fenêtre** (voir son en-tête) : sans « tick », un personnage posé n'est pas redessiné.
+
+- 24 armes : dimensions, centre, bouche du canon, os et durées des animations conformes (écart d'un millimètre au plus).
+- Personnage : 1,82 m, 82 os ; mains et os `objet` aux mêmes positions que dans Blender, en GLB comme en FBX.
+- Vu en images : visée debout, à genoux, couché, verrou, rechargement du revolver, coup de couteau, mitrailleuse servie.
+- Non essayé : le jeu lui-même (attache en direct, superposition à la marche, sons), le squelette des passants, les variantes.
+
+## État (26/12/2026) : quatre passes jugées en mouvement
+
+Images et corrections de chaque passe : `out/armes/passes_gestes/`. Mesures sur les 941 gestes à la 4e passe : aucun pied qui glisse ; une
+arme qui entre de 5 cm dans le buste (fusil-mitrailleur penché à gauche) ; 69 gestes où une main reste à plus de 3 cm de sa prise, 13 cm au
+pire (ramasser, enrayage, pompe couchée, bouche du mortier) ; à-coups de 31 cm par image au plus (les frappes).
+
+**Limites** : environ 50 gestes vus en film, les autres seulement mesurés ; doigts approximatifs, non ajustés à chaque poignée ; les jambes ne
+marchent pas (superposer une marche) ; essayé sur un seul personnage Rocketbox ; la correspondance `mannequin_unreal` n'est pas essayée.

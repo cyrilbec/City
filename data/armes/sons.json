@@ -1,0 +1,1086 @@
+{
+ "modele": "MOSS-SoundEffect v2.0 (tools/armes_sons_ia.py)",
+ "nombre": 135,
+ "sons": {
+  "barillet_ferme_revolver": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A revolver cylinder snapping shut with a firm metallic click, on a .38 calibre six-shot service revolver, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Revolver .38 : le barillet se referme.",
+   "armes": 1
+  },
+  "barillet_ouvre_revolver": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A revolver cylinder swinging open with a small metallic latch click, on a .38 calibre six-shot service revolver, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Revolver .38 : le barillet bascule.",
+   "armes": 1
+  },
+  "bascule_ferme_derringer": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A break-action gun snapping closed, heavy solid clack, on a tiny two-barrel pocket derringer, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Petit pistolet de poche : l'arme se referme d'un coup sec.",
+   "armes": 1
+  },
+  "bascule_ferme_fusil_deux_coups": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A break-action gun snapping closed, heavy solid clack, on a 12 gauge side-by-side double-barrel shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de chasse calibre 12 : l'arme se referme d'un coup sec.",
+   "armes": 1
+  },
+  "bascule_ouvre_derringer": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A break-action gun opening, solid lever click then hinge clunk, on a tiny two-barrel pocket derringer, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Petit pistolet de poche : l'arme se casse en deux.",
+   "armes": 1
+  },
+  "bascule_ouvre_fusil_deux_coups": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A break-action gun opening, solid lever click then hinge clunk, on a 12 gauge side-by-side double-barrel shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de chasse calibre 12 : l'arme se casse en deux.",
+   "armes": 1
+  },
+  "bipied_fusil_mitrailleur": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A folding metal bipod being unfolded and clicking into place, on a heavy .30-06 automatic rifle of the First World War, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil-mitrailleur : le bipied se déplie.",
+   "armes": 1
+  },
+  "cartouches_derringer": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a tiny two-barrel pocket derringer, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Petit pistolet de poche : on glisse les cartouches.",
+   "armes": 1
+  },
+  "cartouches_fusil_deux_coups": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a 12 gauge side-by-side double-barrel shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de chasse calibre 12 : on glisse les cartouches.",
+   "armes": 1
+  },
+  "cartouches_revolver": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a .38 calibre six-shot service revolver, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Revolver .38 : on glisse les cartouches.",
+   "armes": 1
+  },
+  "chargeur_entre_fusil_mitrailleur": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine pushed into a firearm and locking with a solid click, on a heavy .30-06 automatic rifle of the First World War, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil-mitrailleur : le chargeur entre et se verrouille.",
+   "armes": 1
+  },
+  "chargeur_entre_mitraillette": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine pushed into a firearm and locking with a solid click, on a .45 calibre drum-fed 1920s submachine gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mitraillette à tambour : le chargeur entre et se verrouille.",
+   "armes": 1
+  },
+  "chargeur_entre_pistolet": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine pushed into a firearm and locking with a solid click, on a heavy .45 calibre semi-automatic pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Pistolet .45 : le chargeur entre et se verrouille.",
+   "armes": 1
+  },
+  "chargeur_sort_fusil_mitrailleur": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine released and sliding out of a firearm, latch click and scrape, on a heavy .30-06 automatic rifle of the First World War, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil-mitrailleur : le chargeur se libère et sort.",
+   "armes": 1
+  },
+  "chargeur_sort_mitraillette": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine released and sliding out of a firearm, latch click and scrape, on a .45 calibre drum-fed 1920s submachine gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mitraillette à tambour : le chargeur se libère et sort.",
+   "armes": 1
+  },
+  "chargeur_sort_pistolet": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal magazine released and sliding out of a firearm, latch click and scrape, on a heavy .45 calibre semi-automatic pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Pistolet .45 : le chargeur se libère et sort.",
+   "armes": 1
+  },
+  "chute_arme_blanche": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping a knife with a leather sheath on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Une lame et son fourreau tombe sur le plancher.",
+   "armes": 6
+  },
+  "chute_arme_contondante": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping a wooden handled tool on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un outil à manche de bois tombe sur le plancher.",
+   "armes": 2
+  },
+  "chute_arme_d_epaule": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping a long wooden-stocked gun with a metal sling ring on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Une arme longue tombe sur le plancher.",
+   "armes": 9
+  },
+  "chute_arme_de_poing": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping a heavy metal handgun on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Une arme de poing tombe sur le plancher.",
+   "armes": 3
+  },
+  "chute_arme_de_position": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping heavy steel equipment on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un matériel d'acier très lourd tombe sur le plancher.",
+   "armes": 3
+  },
+  "chute_explosif": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Dropping a small iron object in a canvas bag on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un objet de fonte dans une sacoche tombe sur le plancher.",
+   "armes": 1
+  },
+  "clic_lame_canif": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A folding blade snapping into position with a small dry click, on a small folding pocket knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canif : la lame claque en place.",
+   "armes": 1
+  },
+  "clic_lame_rasoir": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A folding blade snapping into position with a small dry click, on a straight razor, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Rasoir coupe-chou : la lame claque en place.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_baionnette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a long sword bayonet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Baïonnette : la lame siffle.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_canif": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a small folding pocket knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canif : la lame siffle.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_coupe_canne": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a long heavy sugar cane knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Coupe-coupe : la lame siffle.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_couteau_chasse": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a fixed-blade hunting knife with a leather grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de chasse : la lame siffle.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_couteau_tranchee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a trench knife with a brass knuckle grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de tranchée : la lame siffle.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_hachette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy stick swung through the air, deep whoosh, made by a small wood-handled hatchet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Hachette : l'arme fend l'air.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_matraque": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy stick swung through the air, deep whoosh, made by a turned wooden police club, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Matraque : l'arme fend l'air.",
+   "armes": 1
+  },
+  "coup_dans_le_vide_rasoir": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade swung fast through the air, quick thin whoosh, made by a straight razor, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Rasoir coupe-chou : la lame siffle.",
+   "armes": 1
+  },
+  "cuillere_grenade": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A small spring metal lever flying off with a sharp ping, on a cast-iron hand grenade, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Grenade : la cuillère saute.",
+   "armes": 1
+  },
+  "culasse_canon_ferme_canon_campagne": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "A heavy artillery breech block slamming shut and locking, on a 75 millimetre field gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canon de 75 : la culasse du canon claque.",
+   "armes": 1
+  },
+  "culasse_canon_ouvre_canon_campagne": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "A heavy artillery breech block rotating open, deep metal grinding and clunk, on a 75 millimetre field gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canon de 75 : la culasse du canon s'ouvre.",
+   "armes": 1
+  },
+  "culasse_fusil_mitrailleur": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal slide or charging handle pulled back and released, sharp spring clack, on a heavy .30-06 automatic rifle of the First World War, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil-mitrailleur : la culasse claque.",
+   "armes": 1
+  },
+  "culasse_mitraillette": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal slide or charging handle pulled back and released, sharp spring clack, on a .45 calibre drum-fed 1920s submachine gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mitraillette à tambour : la culasse claque.",
+   "armes": 1
+  },
+  "culasse_mitrailleuse": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal slide or charging handle pulled back and released, sharp spring clack, on a water-cooled .30-06 heavy machine gun on a tripod, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mitrailleuse sur trépied : la culasse claque.",
+   "armes": 1
+  },
+  "culasse_pistolet": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A metal slide or charging handle pulled back and released, sharp spring clack, on a heavy .45 calibre semi-automatic pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Pistolet .45 : la culasse claque.",
+   "armes": 1
+  },
+  "douille_sol_fusil_enfield": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "One empty brass cartridge case pinging onto a hard floor, on a military surplus .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de guerre : une douille tinte au sol.",
+   "armes": 1
+  },
+  "douille_sol_fusil_lunette": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "One empty brass cartridge case pinging onto a hard floor, on a .30-06 scoped marksman rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à lunette : une douille tinte au sol.",
+   "armes": 1
+  },
+  "douille_sol_fusil_verrou": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "One empty brass cartridge case pinging onto a hard floor, on a .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à verrou .30-06 : une douille tinte au sol.",
+   "armes": 1
+  },
+  "douille_sol_pistolet": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "One empty brass cartridge case pinging onto a hard floor, on a heavy .45 calibre semi-automatic pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Pistolet .45 : une douille tinte au sol.",
+   "armes": 1
+  },
+  "douilles_sol_revolver": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "Several empty brass cartridge cases dropping and bouncing on a wooden floor, on a .38 calibre six-shot service revolver, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Revolver .38 : des douilles de laiton tombent sur le plancher.",
+   "armes": 1
+  },
+  "explosion_canon_campagne": {
+   "duree_s": 6.0,
+   "boucle": false,
+   "prompt": "One artillery shell exploding in the distance, deep booming blast, debris raining down, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Obus qui éclate au loin.",
+   "armes": 1
+  },
+  "explosion_grenade": {
+   "duree_s": 4.0,
+   "boucle": false,
+   "prompt": "One hand grenade exploding outdoors, sharp violent blast, dirt and debris falling afterwards, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Explosion de grenade, terre qui retombe.",
+   "armes": 1
+  },
+  "explosion_mortier": {
+   "duree_s": 6.0,
+   "boucle": false,
+   "prompt": "One artillery shell exploding in the distance, deep booming blast, debris raining down, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Obus qui éclate au loin.",
+   "armes": 1
+  },
+  "goupille_grenade": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A small metal safety pin pulled out of a grenade with a tiny ring jingle, on a cast-iron hand grenade, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Grenade : la goupille sort.",
+   "armes": 1
+  },
+  "impact_bois_baionnette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a long sword bayonet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Baïonnette : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_bois_canif": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a small folding pocket knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canif : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_bois_coupe_canne": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a long heavy sugar cane knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Coupe-coupe : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_bois_couteau_chasse": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a fixed-blade hunting knife with a leather grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de chasse : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_bois_couteau_tranchee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a trench knife with a brass knuckle grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de tranchée : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_bois_hachette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy blow hitting a wooden crate, solid crack, made by a small wood-handled hatchet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Hachette : le bois résonne et craque.",
+   "armes": 1
+  },
+  "impact_bois_matraque": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy blow hitting a wooden crate, solid crack, made by a turned wooden police club, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Matraque : le bois résonne et craque.",
+   "armes": 1
+  },
+  "impact_bois_rasoir": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A blade striking and biting into a wooden plank, sharp chop, made by a straight razor, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Rasoir coupe-chou : la lame entame le bois.",
+   "armes": 1
+  },
+  "impact_corps_baionnette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a long sword bayonet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Baïonnette : choc sourd et retenu.",
+   "armes": 1
+  },
+  "impact_corps_canif": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a small folding pocket knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canif : choc sourd et retenu.",
+   "armes": 1
+  },
+  "impact_corps_coupe_canne": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a long heavy sugar cane knife, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Coupe-coupe : choc sourd et retenu.",
+   "armes": 1
+  },
+  "impact_corps_couteau_chasse": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a fixed-blade hunting knife with a leather grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de chasse : choc sourd et retenu.",
+   "armes": 1
+  },
+  "impact_corps_couteau_tranchee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a trench knife with a brass knuckle grip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Couteau de tranchée : choc sourd et retenu.",
+   "armes": 1
+  },
+  "impact_corps_hachette": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A dull muffled thud on a padded body, restrained, no scream, made by a small wood-handled hatchet, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Hachette : choc mat et retenu.",
+   "armes": 1
+  },
+  "impact_corps_matraque": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A dull muffled thud on a padded body, restrained, no scream, made by a turned wooden police club, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Matraque : choc mat et retenu.",
+   "armes": 1
+  },
+  "impact_corps_rasoir": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A muffled soft thud on heavy cloth and leather, restrained, no scream, made by a straight razor, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Rasoir coupe-chou : choc sourd et retenu.",
+   "armes": 1
+  },
+  "levier_ferme_carabine_levier": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A rifle lever action slammed back up, locking with a crisp clack, on a .30-30 lever-action hunting carbine, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Carabine à levier .30-30 : le levier remonte et verrouille.",
+   "armes": 1
+  },
+  "levier_ouvre_carabine_levier": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A rifle lever action pulled down, crisp metallic sliding clack, on a .30-30 lever-action hunting carbine, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Carabine à levier .30-30 : le levier descend.",
+   "armes": 1
+  },
+  "obus_entre_canon_campagne": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A heavy brass artillery shell slid into a breech with a deep metallic ram, on a 75 millimetre field gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Canon de 75 : l'obus lourd entre dans la chambre.",
+   "armes": 1
+  },
+  "obus_tube_mortier": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A finned bomb dropped down a steel tube, sliding metallic rattle ending in a thud, on a small trench mortar, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mortier de tranchée : l'obus glisse dans le tube.",
+   "armes": 1
+  },
+  "pompe_arriere_fusil_pompe": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A shotgun pump racked backwards, loud sliding metallic chunk, on a 12 gauge pump-action shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à pompe calibre 12 : la pompe recule.",
+   "armes": 1
+  },
+  "pompe_arriere_fusil_tranchee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A shotgun pump racked backwards, loud sliding metallic chunk, on a 12 gauge military trench shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de tranchée : la pompe recule.",
+   "armes": 1
+  },
+  "pompe_avant_fusil_pompe": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A shotgun pump pushed forward, loud sliding metallic clack, on a 12 gauge pump-action shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à pompe calibre 12 : la pompe avance.",
+   "armes": 1
+  },
+  "pompe_avant_fusil_tranchee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A shotgun pump pushed forward, loud sliding metallic clack, on a 12 gauge military trench shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de tranchée : la pompe avance.",
+   "armes": 1
+  },
+  "ranger_arme_blanche": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a knife with a leather sheath away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range une lame et son fourreau.",
+   "armes": 6
+  },
+  "ranger_arme_contondante": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a wooden handled tool away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range un outil à manche de bois.",
+   "armes": 2
+  },
+  "ranger_arme_d_epaule": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a long wooden-stocked gun with a metal sling ring away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range une arme longue.",
+   "armes": 9
+  },
+  "ranger_arme_de_poing": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a heavy metal handgun away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range une arme de poing.",
+   "armes": 3
+  },
+  "ranger_arme_de_position": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting heavy steel equipment away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range un matériel d'acier très lourd.",
+   "armes": 3
+  },
+  "ranger_explosif": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a small iron object in a canvas bag away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range un objet de fonte dans une sacoche.",
+   "armes": 1
+  },
+  "rebond_grenade": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A small heavy cast-iron object bouncing twice on hard ground and rolling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La grenade rebondit et roule.",
+   "armes": 1
+  },
+  "sifflement_canon_campagne": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "An incoming artillery shell whistling down through the air, falling pitch, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Sifflement de l'obus qui tombe.",
+   "armes": 1
+  },
+  "sifflement_mortier": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "An incoming artillery shell whistling down through the air, falling pitch, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Sifflement de l'obus qui tombe.",
+   "armes": 1
+  },
+  "sortir_arme_blanche": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a knife with a leather sheath from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort une lame et son fourreau.",
+   "armes": 6
+  },
+  "sortir_arme_contondante": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a wooden handled tool from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort un outil à manche de bois.",
+   "armes": 2
+  },
+  "sortir_arme_d_epaule": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a long wooden-stocked gun with a metal sling ring from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort une arme longue.",
+   "armes": 9
+  },
+  "sortir_arme_de_poing": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a heavy metal handgun from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort une arme de poing.",
+   "armes": 3
+  },
+  "sortir_arme_de_position": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing heavy steel equipment from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort un matériel d'acier très lourd.",
+   "armes": 3
+  },
+  "sortir_explosif": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a small iron object in a canvas bag from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort un objet de fonte dans une sacoche.",
+   "armes": 1
+  },
+  "tir_canon_campagne": {
+   "duree_s": 6.0,
+   "boucle": false,
+   "prompt": "One single artillery shot, enormous concussive boom shaking the ground, long rumbling echo and settling debris, fired from a 75 millimetre field gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de canon de 75 : énorme coup de canon qui fait trembler le sol.",
+   "armes": 1
+  },
+  "tir_carabine_levier": {
+   "duree_s": 3.5,
+   "boucle": false,
+   "prompt": "One single rifle shot, hard crack with a rounded boom rolling across a wetland, fired from a .30-30 lever-action hunting carbine, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de carabine à levier .30-30 : claquement puis grondement qui roule.",
+   "armes": 1
+  },
+  "tir_derringer": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "One single small gunshot, thin snappy pop with very little bass, fired from a tiny two-barrel pocket derringer, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de petit pistolet de poche : petit claquement mince.",
+   "armes": 1
+  },
+  "tir_fusil_deux_coups": {
+   "duree_s": 3.5,
+   "boucle": false,
+   "prompt": "One single shotgun blast, huge deep booming bang with heavy bass and a short echo, fired from a 12 gauge side-by-side double-barrel shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de chasse calibre 12 : énorme détonation grave.",
+   "armes": 1
+  },
+  "tir_fusil_enfield": {
+   "duree_s": 4.0,
+   "boucle": false,
+   "prompt": "One single military rifle shot, hard metallic crack and a long rolling echo, fired from a military surplus .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de guerre : claquement métallique, long écho.",
+   "armes": 1
+  },
+  "tir_fusil_lunette": {
+   "duree_s": 4.5,
+   "boucle": false,
+   "prompt": "One single marksman rifle shot, very sharp crack followed by a very long distant echo, fired from a .30-06 scoped marksman rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à lunette : claquement net, très long écho.",
+   "armes": 1
+  },
+  "tir_fusil_mitrailleur": {
+   "duree_s": 3.0,
+   "boucle": true,
+   "prompt": "One short burst of automatic rifle fire, six loud cracking shots at nine shots per second, fired from a heavy .30-06 automatic rifle of the First World War, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil-mitrailleur : courte rafale de fusil.",
+   "armes": 1
+  },
+  "tir_fusil_pompe": {
+   "duree_s": 3.0,
+   "boucle": false,
+   "prompt": "One single shotgun blast, thick powerful boom with a hard attack, fired from a 12 gauge pump-action shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à pompe calibre 12 : détonation épaisse et brutale.",
+   "armes": 1
+  },
+  "tir_fusil_tranchee": {
+   "duree_s": 3.0,
+   "boucle": false,
+   "prompt": "One single shotgun blast in an open field, thick aggressive boom, fired from a 12 gauge military trench shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de tranchée : détonation épaisse et agressive.",
+   "armes": 1
+  },
+  "tir_fusil_verrou": {
+   "duree_s": 4.0,
+   "boucle": false,
+   "prompt": "One single high-powered rifle shot, violent supersonic crack and a long rolling echo from distant hills, fired from a .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à verrou .30-06 : claquement violent, long écho.",
+   "armes": 1
+  },
+  "tir_lointain_canon_campagne": {
+   "duree_s": 8.0,
+   "boucle": false,
+   "prompt": "One single artillery shot, enormous concussive boom shaking the ground, long rumbling echo and settling debris, fired from a 75 millimetre field gun, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de canon de 75 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_carabine_levier": {
+   "duree_s": 5.5,
+   "boucle": false,
+   "prompt": "One single rifle shot, hard crack with a rounded boom rolling across a wetland, fired from a .30-30 lever-action hunting carbine, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de carabine à levier .30-30 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_derringer": {
+   "duree_s": 4.0,
+   "boucle": false,
+   "prompt": "One single small gunshot, thin snappy pop with very little bass, fired from a tiny two-barrel pocket derringer, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de petit pistolet de poche entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_deux_coups": {
+   "duree_s": 5.5,
+   "boucle": false,
+   "prompt": "One single shotgun blast, huge deep booming bang with heavy bass and a short echo, fired from a 12 gauge side-by-side double-barrel shotgun, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de chasse calibre 12 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_enfield": {
+   "duree_s": 6.0,
+   "boucle": false,
+   "prompt": "One single military rifle shot, hard metallic crack and a long rolling echo, fired from a military surplus .30-06 bolt-action rifle, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de guerre entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_lunette": {
+   "duree_s": 6.5,
+   "boucle": false,
+   "prompt": "One single marksman rifle shot, very sharp crack followed by a very long distant echo, fired from a .30-06 scoped marksman rifle, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à lunette entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_mitrailleur": {
+   "duree_s": 5.0,
+   "boucle": false,
+   "prompt": "One short burst of automatic rifle fire, six loud cracking shots at nine shots per second, fired from a heavy .30-06 automatic rifle of the First World War, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil-mitrailleur entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_pompe": {
+   "duree_s": 5.0,
+   "boucle": false,
+   "prompt": "One single shotgun blast, thick powerful boom with a hard attack, fired from a 12 gauge pump-action shotgun, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à pompe calibre 12 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_tranchee": {
+   "duree_s": 5.0,
+   "boucle": false,
+   "prompt": "One single shotgun blast in an open field, thick aggressive boom, fired from a 12 gauge military trench shotgun, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil de tranchée entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_fusil_verrou": {
+   "duree_s": 6.0,
+   "boucle": false,
+   "prompt": "One single high-powered rifle shot, violent supersonic crack and a long rolling echo from distant hills, fired from a .30-06 bolt-action rifle, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de fusil à verrou .30-06 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_mitraillette": {
+   "duree_s": 5.0,
+   "boucle": false,
+   "prompt": "One short burst of automatic fire, about eight rapid heavy thudding shots at ten shots per second, fired from a .45 calibre drum-fed 1920s submachine gun, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mitraillette à tambour entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_mitrailleuse": {
+   "duree_s": 7.0,
+   "boucle": false,
+   "prompt": "A sustained burst of heavy machine gun fire, steady mechanical hammering at seven and a half shots per second, fired from a water-cooled .30-06 heavy machine gun on a tripod, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mitrailleuse sur trépied entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_mortier": {
+   "duree_s": 5.0,
+   "boucle": false,
+   "prompt": "One mortar round being fired, hollow metallic thump from a steel tube, fired from a small trench mortar, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mortier de tranchée entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_pistolet": {
+   "duree_s": 4.5,
+   "boucle": false,
+   "prompt": "One single gunshot, loud flat bang with a deep punch, followed by the slide snapping back and forth, fired from a heavy .45 calibre semi-automatic pistol, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de pistolet .45 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_lointain_revolver": {
+   "duree_s": 4.5,
+   "boucle": false,
+   "prompt": "One single gunshot, short sharp crack with a tight punchy body and a brief outdoor echo, fired from a .38 calibre six-shot service revolver, heard from 400 metres away across a swamp, muffled and soft with a long natural echo, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de revolver .38 entendu de loin, étouffé, avec écho.",
+   "armes": 1
+  },
+  "tir_mitraillette": {
+   "duree_s": 3.0,
+   "boucle": true,
+   "prompt": "One short burst of automatic fire, about eight rapid heavy thudding shots at ten shots per second, fired from a .45 calibre drum-fed 1920s submachine gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mitraillette à tambour : courte rafale sourde et rapide.",
+   "armes": 1
+  },
+  "tir_mitrailleuse": {
+   "duree_s": 5.0,
+   "boucle": true,
+   "prompt": "A sustained burst of heavy machine gun fire, steady mechanical hammering at seven and a half shots per second, fired from a water-cooled .30-06 heavy machine gun on a tripod, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mitrailleuse sur trépied : longue rafale régulière et martelée.",
+   "armes": 1
+  },
+  "tir_mortier": {
+   "duree_s": 3.0,
+   "boucle": false,
+   "prompt": "One mortar round being fired, hollow metallic thump from a steel tube, fired from a small trench mortar, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de mortier de tranchée : coup sourd et creux sortant du tube.",
+   "armes": 1
+  },
+  "tir_pistolet": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "One single gunshot, loud flat bang with a deep punch, followed by the slide snapping back and forth, fired from a heavy .45 calibre semi-automatic pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de pistolet .45 : détonation grave et pleine, culasse qui claque.",
+   "armes": 1
+  },
+  "tir_revolver": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "One single gunshot, short sharp crack with a tight punchy body and a brief outdoor echo, fired from a .38 calibre six-shot service revolver, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Tir de revolver .38 : un coup sec et claquant.",
+   "armes": 1
+  },
+  "verrou_ferme_fusil_enfield": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt pushed forward and turned down, metal sliding then a solid lock, on a military surplus .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de guerre : le verrou pousse et se ferme.",
+   "armes": 1
+  },
+  "verrou_ferme_fusil_lunette": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt pushed forward and turned down, metal sliding then a solid lock, on a .30-06 scoped marksman rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à lunette : le verrou pousse et se ferme.",
+   "armes": 1
+  },
+  "verrou_ferme_fusil_verrou": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt pushed forward and turned down, metal sliding then a solid lock, on a .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à verrou .30-06 : le verrou pousse et se ferme.",
+   "armes": 1
+  },
+  "verrou_ouvre_fusil_enfield": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt lifted and pulled back, metal sliding and a click, on a military surplus .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de guerre : le verrou se lève et recule.",
+   "armes": 1
+  },
+  "verrou_ouvre_fusil_lunette": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt lifted and pulled back, metal sliding and a click, on a .30-06 scoped marksman rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à lunette : le verrou se lève et recule.",
+   "armes": 1
+  },
+  "verrou_ouvre_fusil_verrou": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A rifle bolt lifted and pulled back, metal sliding and a click, on a .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à verrou .30-06 : le verrou se lève et recule.",
+   "armes": 1
+  },
+  "vide_carabine_levier": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a .30-30 lever-action hunting carbine, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Carabine à levier .30-30 : clic à vide.",
+   "armes": 1
+  },
+  "vide_derringer": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a tiny two-barrel pocket derringer, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Petit pistolet de poche : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_deux_coups": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a 12 gauge side-by-side double-barrel shotgun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de chasse calibre 12 : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_enfield": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a military surplus .30-06 bolt-action rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de guerre : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_lunette": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a .30-06 scoped marksman rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à lunette : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_mitrailleur": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a heavy .30-06 automatic rifle of the First World War, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil-mitrailleur : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_pompe": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a 12 gauge pump-action shotgun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à pompe calibre 12 : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_tranchee": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a 12 gauge military trench shotgun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil de tranchée : clic à vide.",
+   "armes": 1
+  },
+  "vide_fusil_verrou": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a .30-06 bolt-action rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Fusil à verrou .30-06 : clic à vide.",
+   "armes": 1
+  },
+  "vide_mitraillette": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a .45 calibre drum-fed 1920s submachine gun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Mitraillette à tambour : clic à vide.",
+   "armes": 1
+  },
+  "vide_pistolet": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a heavy .45 calibre semi-automatic pistol, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Pistolet .45 : clic à vide.",
+   "armes": 1
+  },
+  "vide_revolver": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "A dry fire click of a .38 calibre six-shot service revolver, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Revolver .38 : clic à vide.",
+   "armes": 1
+  }
+ }
+}
