@@ -1,0 +1,9 @@
+{
+ "id": "hc_poele_a_frire",
+ "famille": "menage",
+ "description": "Poêle à frire en fer noir.",
+ "graine": 8097,
+ "parametres": {
+  "genre": "poele_a_frire"
+ }
+}

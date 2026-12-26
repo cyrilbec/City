@@ -1,0 +1,10 @@
+{
+ "id": "jouet_cerf_volant",
+ "famille": "menage",
+ "description": "Cerf-volant rouge et crème posé avec sa queue.",
+ "graine": 1495,
+ "parametres": {
+  "genre": "cerf_volant"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

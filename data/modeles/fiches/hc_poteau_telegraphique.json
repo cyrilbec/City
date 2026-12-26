@@ -1,0 +1,9 @@
+{
+ "id": "hc_poteau_telegraphique",
+ "famille": "rue",
+ "description": "Poteau télégraphique à deux traverses et isolateurs de verre.",
+ "graine": 9254,
+ "parametres": {
+  "genre": "poteau_telegraphique"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "hc_pompe_essence",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5249157757c8",
+   "triangles": 4692,
+   "parametres": {
+    "genre": "pompe_essence",
+    "texte": "CRESCENT"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_bicyclette",
+ "famille": "rue",
+ "description": "Bicyclette noire des années 1920 à selle de cuir.",
+ "graine": 5897,
+ "parametres": {
+  "genre": "bicyclette"
+ }
+}

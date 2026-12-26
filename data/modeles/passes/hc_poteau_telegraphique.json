@@ -1,0 +1,14 @@
+{
+ "id": "hc_poteau_telegraphique",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5ef0c53ceb57",
+   "triangles": 3176,
+   "parametres": {
+    "genre": "poteau_telegraphique"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_panier",
+ "famille": "menage",
+ "description": "Panier d'osier tressé à anse.",
+ "graine": 7989,
+ "parametres": {
+  "genre": "panier"
+ }
+}

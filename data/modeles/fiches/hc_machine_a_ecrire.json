@@ -1,0 +1,9 @@
+{
+ "id": "hc_machine_a_ecrire",
+ "famille": "menage",
+ "description": "Machine à écrire noire à touches rondes.",
+ "graine": 7212,
+ "parametres": {
+  "genre": "machine_a_ecrire"
+ }
+}

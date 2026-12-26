@@ -1,0 +1,17 @@
+{
+ "id": "essai03_cloture_blanche",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5ba88242e488",
+   "triangles": 1460,
+   "parametres": {
+    "longueur": 3.0,
+    "hauteur": 1.0,
+    "style": "pieux",
+    "bois": "peint_blanc"
+   }
+  }
+ ]
+}

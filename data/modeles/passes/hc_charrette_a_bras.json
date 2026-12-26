@@ -1,0 +1,14 @@
+{
+ "id": "hc_charrette_a_bras",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "ab3fb92d590a",
+   "triangles": 7408,
+   "parametres": {
+    "genre": "charrette_a_bras"
+   }
+  }
+ ]
+}

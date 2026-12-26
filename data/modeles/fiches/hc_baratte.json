@@ -1,0 +1,10 @@
+{
+ "id": "hc_baratte",
+ "famille": "menage",
+ "description": "Baratte à beurre en douves cerclées, avec son bâton.",
+ "graine": 7514,
+ "parametres": {
+  "genre": "baratte",
+  "bois": "cypres"
+ }
+}

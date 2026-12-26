@@ -1,0 +1,10 @@
+{
+ "id": "hc_horloge",
+ "famille": "menage",
+ "description": "Pendule de cheminée en chêne à fronton.",
+ "graine": 378,
+ "parametres": {
+  "genre": "horloge",
+  "bois": "chene"
+ }
+}

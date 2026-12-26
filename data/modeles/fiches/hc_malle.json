@@ -1,0 +1,10 @@
+{
+ "id": "hc_malle",
+ "famille": "menage",
+ "description": "Malle de voyage en chêne, ferrures et poignées.",
+ "graine": 7839,
+ "parametres": {
+  "genre": "malle",
+  "bois": "chene"
+ }
+}

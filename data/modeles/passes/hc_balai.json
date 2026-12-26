@@ -1,0 +1,14 @@
+{
+ "id": "hc_balai",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5c778dd30192",
+   "triangles": 4316,
+   "parametres": {
+    "genre": "balai"
+   }
+  }
+ ]
+}

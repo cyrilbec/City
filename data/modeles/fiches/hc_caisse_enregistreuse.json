@@ -1,0 +1,10 @@
+{
+ "id": "hc_caisse_enregistreuse",
+ "famille": "menage",
+ "description": "Caisse enregistreuse de boutique en laiton sur son tiroir de chêne.",
+ "graine": 6922,
+ "parametres": {
+  "genre": "caisse_enregistreuse",
+  "bois": "chene"
+ }
+}

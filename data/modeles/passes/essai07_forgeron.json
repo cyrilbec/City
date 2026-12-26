@@ -1,0 +1,18 @@
+{
+ "id": "essai07_forgeron",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "fc6dc832f8a6",
+   "triangles": 16396,
+   "parametres": {
+    "texte": "J. THIBODEAUX",
+    "ligne2": "BLACKSMITH",
+    "support": "potence",
+    "fond": "cypres_sombre",
+    "lettres": "peint_creme"
+   }
+  }
+ ]
+}

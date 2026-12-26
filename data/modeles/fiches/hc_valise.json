@@ -1,0 +1,9 @@
+{
+ "id": "hc_valise",
+ "famille": "menage",
+ "description": "Valise de cuir à sangles et coins de laiton.",
+ "graine": 7651,
+ "parametres": {
+  "genre": "valise"
+ }
+}

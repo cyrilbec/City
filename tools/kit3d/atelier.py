@@ -25,6 +25,7 @@ sys.path[:0] = [str(RACINE / "blender"), str(ICI)]
 
 import materials                      # noqa: E402  (matières du projet : la classe N)
 import gabarits                       # noqa: E402
+import prises                         # noqa: E402
 from matieres import MATIERES         # noqa: E402
 
 DOSSIERS_TEX = [RACINE / "assets" / a for a in ("textures", "montagne/textures", "bayou/textures")]
@@ -82,6 +83,32 @@ def _photo(n, d, tuile, tourne, teinte):
         n.set(r.inputs[0], sp.outputs[0]); n.set(r.inputs[1], n.math("SUBTRACT", 1., sp.outputs[1])); n.set(r.inputs[2], sp.outputs[2])
         n.set(nm.inputs["Color"], r.outputs[0])
     return col, rug, nm.outputs[0]
+
+
+def _tole_onde(n, q):
+    """Tôle ondulée galvanisée et rouillée. UV « plan » posé par le gabarit : u en travers des ondes (crête à u = 0),
+    v le long de la pente depuis l'égout ; creux sales, coulures, têtes de clous aux recouvrements."""
+    uv, pos, piece = n.uv(), n.pos(), n.attr("Col")
+    u, v = n.sep(uv, 0), n.sep(uv, 1)
+    crete = n.math("COSINE", n.math("MULTIPLY", u, 2 * math.pi / q["pas"]))
+    zinc = n.mix(n.noise(pos, 9, 5, .65), tuple(q["teinte"]), tuple(c * 1.55 for c in q["teinte"]))
+    zinc = n.mix(n.ramp(n.noise(pos, .9, 5, .6), .42, .62), zinc, tuple(c * .62 for c in q["teinte"]))
+    rouille = n.mix(n.ramp(n.noise(pos, 7, 6, .7), .35, .65), (.20, .072, .022), (.060, .027, .014))
+    taches = n.math("ADD", n.noise(pos, 1.25, 8, .68), n.math("MULTIPLY", n.noise(pos, 8, 4), .22))
+    coulures = n.noise(n.scale(uv, (16, .55, 1)), 1.0, 4, .6)
+    seuil = q["rouille"]
+    quantite = n.math("MAXIMUM", n.ramp(taches, seuil, seuil + .10), n.math("MULTIPLY", n.ramp(coulures, seuil - .06, seuil + .10), .75))
+    quantite = n.math("MAXIMUM", quantite, n.math("MULTIPLY", n.ramp(v, .35, .0), .8))          # bas des tôles
+    clou = n.math("MULTIPLY", n.ramp(n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", n.math("DIVIDE", v, .72)), .5)), .030, .012), n.ramp(crete, .72, .92))
+    sous = n.math("MULTIPLY", n.ramp(n.math("FRACT", n.math("SUBTRACT", n.math("DIVIDE", v, .72), .5)), .72, .98), n.ramp(crete, .55, .95))
+    quantite = n.math("MAXIMUM", quantite, n.math("MAXIMUM", clou, n.math("MULTIPLY", sous, n.ramp(n.noise(pos, 3, 3), .45, .65))))
+    couleur = n.mix(quantite, zinc, rouille)
+    couleur = n.mul(couleur, n.mix(n.ramp(crete, -1.0, 1.0), (.46, .45, .44), (1.28, 1.28, 1.28)))     # ondes lisibles de loin
+    couleur = n.mul(couleur, n.mix(n.ramp(n.noise(n.scale(uv, (2.2, 6, 1)), 1.0, 3), .40, .65), (1.0,) * 3, (.80, .78, .75)))
+    couleur = n.mul(couleur, piece)
+    rug = n.math("ADD", .40, n.math("MULTIPLY", quantite, .45))
+    n.out(couleur, rug, None, Metallic=n.math("SUBTRACT", .65, n.math("MULTIPLY", quantite, .58)))
+    return n.m
 
 
 def nom_matiere(mat, salissure=None):
@@ -146,6 +173,8 @@ def matiere(mat, salissure=None):
         return bpy.data.materials[nom]
     q = MATIERES[mat]
     n = materials.N(nom)
+    if q["genre"] == "onde":
+        return _tole_onde(n, q)
     teinte = tuple(q["teinte"])
     obj = n.new("ShaderNodeTexCoord").outputs["Object"]
     pos = n.pos()
@@ -158,7 +187,11 @@ def matiere(mat, salissure=None):
         uv = n.uv()
         etire = (30, 2.2, 1) if q["genre"] == "bois" else (9, 9, 1)
         grain = n.noise(n.scale(uv, etire), 1.0, 6, .7)
-        col = n.mul(teinte, n.mix(n.ramp(grain, .3, .7), (.62, .6, .58), (1.35, 1.33, 1.3)))
+        clair, fonce = (1.35, 1.33, 1.3), (.62, .6, .58)
+        if q["genre"] == "ceramique":            # émail ou terre : nuage dans l'espace (les UV par face font un damier)
+            grain = n.noise(pos, 7.0, 6, .65)
+            clair, fonce = (1.14, 1.13, 1.12), (.86, .85, .83)
+        col = n.mul(teinte, n.mix(n.ramp(grain, .3, .7), fonce, clair))
         rug = q.get("rugosite", .8)
         normale = n.bump(grain, .35, .004)
     genre = q["genre"]
@@ -196,6 +229,13 @@ def matiere(mat, salissure=None):
         couleur = col
         if genre == "metal":
             couleur = n.mix(n.math("MULTIPLY", arete, n.ramp(n.noise(pos, 20, 4), .45, .65)), couleur, n.mul(couleur, (2.2, 2.0, 1.8)))
+            if q.get("tex") == "green_metal_rust":                  # fer forgé : taches de rouille vive et piqûres
+                force = 1.0 if q["solidite"] < 7.5 else .45
+                tache = n.math("MULTIPLY", n.ramp(n.noise(pos, 26, 6, .68), .50, .64), force)
+                couleur = n.mix(tache, couleur, (.17, .058, .018))
+                pique = n.ramp(n.noise(pos, 85, 3), .56, .70)
+                couleur = n.mix(n.math("MULTIPLY", pique, .75), couleur, (.022, .012, .008))
+                rug = n.math("ADD", rug, n.math("MULTIPLY", tache, .18))
     if relief is not None:
         b = n.new("ShaderNodeBump")
         n.set(b.inputs["Height"], relief)
@@ -223,7 +263,7 @@ def matiere(mat, salissure=None):
         fr, gl, tr, mx = (n.new(t) for t in ("ShaderNodeFresnel", "ShaderNodeBsdfGlossy", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
         fr.inputs["IOR"].default_value = 1.45
         gl.inputs["Roughness"].default_value = .03
-        tr.inputs[0].default_value = (.95, .97, .96, 1)
+        tr.inputs[0].default_value = (*q.get("filtre", (.95, .97, .96)), 1)
         n.set(gl.inputs["Normal"], n.bump(n.noise(pos, 2.5, 2), .10, .02))
         n.set(mx.inputs[0], n.math("MINIMUM", .5, n.math("MULTIPLY", fr.outputs[0], .9)))
         n.nt.links.new(tr.outputs[0], mx.inputs[1])
@@ -532,6 +572,8 @@ class Modele:
         for p in self.pieces[debut:]:
             p.V = [M @ v for v in p.V]
             p.fil = (R @ p.fil).normalized()
+            if isinstance(p.uv, tuple):
+                p.uv = ((R @ p.uv[0]).normalized(), (R @ p.uv[1]).normalized(), M @ p.uv[2])
             if retourne:
                 p.F = [f[::-1] for f in p.F]
 
@@ -587,6 +629,14 @@ def _taille(p):
 
 def _uv(p, co, n, decale):
     g = p.fil
+    if isinstance(p.uv, tuple):                            # (axe u, axe v, origine) : motif continu d'une pièce à l'autre
+        ua, va, o = p.uv
+        w = ua.cross(va)
+        if abs(n.dot(ua)) > 0.8:
+            return [((c - o).dot(w), (c - o).dot(va)) for c in co]
+        if abs(n.dot(va)) > 0.8:
+            return [((c - o).dot(ua), (c - o).dot(w)) for c in co]
+        return [((c - o).dot(ua), (c - o).dot(va)) for c in co]
     if p.uv == "cyl_z" and abs(n.z) < 0.7:                 # douves, fûts : u le long du tour
         lo, hi = p.bornes()
         cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
@@ -765,6 +815,8 @@ def exporte(m, dossier, cassable, famille="", origine=(0, 0, 0), garde=False, ex
 def scene_vide():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
+    for x in list(bpy.data.materials):          # le contrôle d'export laisse des matières vides du même nom
+        bpy.data.materials.remove(x)
 
 
 def reglages(echantillons=48, taille=(720, 540), ciel=True, force=0.9):
@@ -865,12 +917,42 @@ def rend(chemin):
     bpy.ops.render.render(write_still=True)
 
 
+def vues(sortie, lo, hi, tourne, petit):
+    """vues.png : la vignette, la vue opposée et un gros plan de la face, côte à côte (contrôle des passes)."""
+    az = 35 if tourne else -35
+    cadre_objet(lo, hi, azimut=az + 180, hauteur=30 if petit else 24)
+    rend(sortie / "_arriere.png")
+    d = hi - lo
+    demi = min(1.9, max(0.06, 0.2 * float(max(d))))
+    c = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + min(demi, float(d[2]) * 0.55)))
+    if tourne:                                                    # face vers +x
+        c.x, c.y = hi[0] - demi * 0.3, c.y + float(d[1]) * 0.12
+    else:
+        c.x, c.y = c.x + float(d[0]) * 0.12, lo[1] + demi * 0.3
+    cadre_objet(c - Vector((demi,) * 3), c + Vector((demi,) * 3), azimut=(70 if tourne else -20), hauteur=26, focale=60, marge=0.85)
+    rend(sortie / "_detail.png")
+    bandes = []
+    for f in ("vignette.png", "_arriere.png", "_detail.png"):
+        im = bpy.data.images.load(str(sortie / f))
+        w, h = im.size
+        bandes.append(np.array(im.pixels[:], np.float32).reshape(h, w, 4))
+        bpy.data.images.remove(im)
+    a = np.concatenate(bandes, axis=1)
+    out = bpy.data.images.new("vues", a.shape[1], a.shape[0], alpha=True)
+    out.pixels = a.ravel()
+    out.filepath_raw, out.file_format = str(sortie / "vues.png"), "PNG"
+    out.save()
+    bpy.data.images.remove(out)
+    for f in ("_arriere.png", "_detail.png"):
+        (sortie / f).unlink(missing_ok=True)
+
+
 # ------------------------------------------------------------------ gabarit → modèle (ligne de commande)
-TEINTES = {"vert": "peint_vert email_vert", "bleu": "peint_bleu email_bleu", "rouge": "peint_rouge email_rouge toile_rayee", "blanc": "peint_blanc bois_blanchi brique_chaulee",
-           "ocre": "peint_ocre", "jaune": "peint_ocre peint_creme", "creme": "peint_creme", "gris": "peint_gris", "noir": "email_noir fer", "tole": "tole", "bardeau": "bardeau"}
+TEINTES = {"vert": "peint_vert email_vert verre_vert", "bleu": "peint_bleu email_bleu faience_bleue", "rouge": "peint_rouge email_rouge toile_rayee mur_brique_sombre mur_brique", "blanc": "peint_blanc bois_blanchi brique_chaulee mur_brique_blanche faience toile_blanche",
+           "ocre": "peint_ocre", "jaune": "peint_ocre peint_creme", "creme": "peint_creme faience", "gris": "peint_gris zinc ardoise", "noir": "email_noir fer charbon toile_noire", "tole": "tole tole_ondulee tole_rouillee", "bardeau": "bardeau"}
 
 
-def verifie(m, fiche, man, defauts, gab, catalogue=None):
+def verifie(m, fiche, man, defauts, gab, catalogue=None, tourne=False):
     """(erreurs, avertissements), en phrases claires et actionnables."""
     E, A = [], []
     for d in defauts[:5]:
@@ -878,14 +960,17 @@ def verifie(m, fiche, man, defauts, gab, catalogue=None):
     lo, hi = m.bornes()
     dims = hi - lo
     attendu = gab.dimensions(gab.valeurs(fiche))
-    if gab.avant_x:
+    if tourne:
         attendu = (attendu[1], attendu[0], attendu[2])
     for axe, mesure, voulu in zip(("longueur (x)", "profondeur (y)", "hauteur (z)"), dims, attendu):
         if voulu and not voulu * 0.75 <= mesure <= voulu * 1.3 + 0.05:
             E.append(f"DIMENSIONS : {axe} = {mesure:.2f} m pour environ {voulu:.2f} m attendus. Vérifier les paramètres de taille de la fiche.")
-    if catalogue:
+    if catalogue and catalogue.get("categorie") != "a_classer":      # « à classer » : dimensions du catalogue non renseignées
         cat = catalogue["dim"]
-        for axe, mesure, voulu in (("la plus grande dimension au sol", max(dims[0], dims[1]), max(cat[0], cat[1])), ("la hauteur", dims[2], cat[2])):
+        controles = [("la plus grande dimension au sol", max(dims[0], dims[1]), max(cat[0], cat[1])), ("la hauteur", dims[2], cat[2])]
+        if gab.hauteur_libre:                                        # ponts et quais : le catalogue donne l'épaisseur du tablier
+            controles = controles[:1]
+        for axe, mesure, voulu in controles:
             if not voulu * 0.65 <= mesure <= voulu * 1.45:
                 E.append(f"CATALOGUE : {axe} fait {mesure:.2f} m, le catalogue demande environ {voulu:.2f} m pour « {fiche['catalogue']} ». Ajuster les paramètres de taille.")
     if m.pivot == "sol":
@@ -966,25 +1051,40 @@ def principal(fiche_chemin, sortie):
     m = Modele(fiche["id"], fiche.get("graine", 1))
     m.salissure = gab.salissure
     gab.construire(m, gab.valeurs(fiche))
-    if gab.avant_x:
+    tourne = gab.avant_x
+    if not tourne and catalogue and catalogue.get("categorie") in ("bati", "public", "ouvrage", "decor"):
+        # convention du catalogue : x = longueur. Un bâtiment plus profond que large tourne d'un quart, façade vers +x.
+        lo, hi = m.bornes()
+        cat = catalogue["dim"]
+        tourne = cat[0] > cat[1] * 1.15 and (hi - lo)[1] > (hi - lo)[0] * 1.15
+    lo, hi = m.bornes()                                          # données de gestes : points tirés des cotes, avant le quart de tour
+    inter = prises.calcule(gab.nom, gab.valeurs(fiche), [float(x) for x in lo], [float(x) for x in hi], {p.groupe for p in m.pieces} if gab.cassable else (),
+                           getattr(m, "decalage", (0, 0, 0)))
+    inter = prises.dans_le_repere_exporte(inter, tourne, fiche.get("interaction"))
+    if tourne:
         gabarits.place(m, 0, 0, Matrix.Rotation(math.pi / 2, 4, "Z"))
     ob, man, defauts = exporte(m, sortie, gab.cassable, gab.nom, garde=True,
-                               extra=dict(description=fiche.get("description", ""), zone=fiche.get("zone"), catalogue=fiche.get("catalogue"), graine=fiche.get("graine", 1)))
-    erreurs, avertis = verifie(m, fiche, man, defauts, gab, catalogue)
+                               extra=dict(description=fiche.get("description", ""), zone=fiche.get("zone"), catalogue=fiche.get("catalogue"), graine=fiche.get("graine", 1),
+                                          **({"interaction": inter} if inter else {})))
+    erreurs, avertis = verifie(m, fiche, man, defauts, gab, catalogue, tourne)
     avertis += controle_geometrie(ob)
     lo, hi = m.bornes()
     sol(max(120.0, float(max(hi - lo)) * 30), min(0.0, float(lo[2])))
     reglages(40, (640, 480))
-    cadre_objet(lo, hi, azimut=35 if gab.avant_x else -35)
+    petit = float(max(hi - lo)) < 0.6
+    cadre_objet(lo, hi, azimut=35 if tourne else -35, hauteur=14 if petit else 18)
     rend(sortie / "vignette.png")
     im = bpy.data.images.load(str(sortie / "vignette.png"))
     px = np.array(im.pixels[:], np.float32).reshape(-1, 4)[:, :3]
     if float(px.std()) < 0.03:
         erreurs.append("VIGNETTE : image uniforme, l'objet ne se voit pas.")
+    vues(sortie, lo, hi, tourne, petit)
     for n in ("fbx", "fbx_morceaux"):
         if n in man and not (sortie / man[n]).stat().st_size > 1000:
             erreurs.append(f"EXPORT : {man[n]} est vide.")
     erreurs += controle_export(sortie / man["fbx"], man)
+    if inter:
+        erreurs += [f"INTERACTION : {e} (défaut du gabarit, à signaler)." for e in prises.verifie(inter, man["dims"])]
     (sortie / "rapport.json").write_text(json.dumps(dict(id=fiche["id"], famille=gab.nom, ok=not erreurs, erreurs=erreurs, avertissements=avertis, triangles=man["triangles"], dims=man["dims"],
                                                          morceaux=len(man.get("morceaux", []))), ensure_ascii=False, indent=1), encoding="utf-8")
 

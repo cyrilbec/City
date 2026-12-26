@@ -1,0 +1,15 @@
+{
+ "id": "hc_cafetiere",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b36e269ac081",
+   "triangles": 652,
+   "parametres": {
+    "genre": "cafetiere",
+    "couleur": "email_bleu"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_pompe",
+ "famille": "menage",
+ "description": "Pompe à bras en fonte sur sa dalle de pierre, avec son seau.",
+ "graine": 5845,
+ "parametres": {
+  "genre": "pompe"
+ }
+}

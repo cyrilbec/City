@@ -1,0 +1,14 @@
+{
+ "id": "hc_panier",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "34871ff38e4f",
+   "triangles": 8336,
+   "parametres": {
+    "genre": "panier"
+   }
+  }
+ ]
+}

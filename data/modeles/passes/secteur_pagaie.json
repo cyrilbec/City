@@ -1,0 +1,14 @@
+{
+ "id": "secteur_pagaie",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "pagaie isolée : dimensions attendues corrigées",
+   "trace": "b92a965c83db",
+   "triangles": 546,
+   "parametres": {
+    "style": "pagaie"
+   }
+  }
+ ]
+}

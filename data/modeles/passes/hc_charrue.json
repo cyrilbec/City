@@ -1,0 +1,14 @@
+{
+ "id": "hc_charrue",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "68389bf82a86",
+   "triangles": 1316,
+   "parametres": {
+    "genre": "charrue"
+   }
+  }
+ ]
+}

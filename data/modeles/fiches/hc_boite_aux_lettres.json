@@ -1,0 +1,10 @@
+{
+ "id": "hc_boite_aux_lettres",
+ "famille": "rue",
+ "description": "Boîte aux lettres de campagne en zinc sur son poteau, nom « LANDRY ».",
+ "graine": 9828,
+ "parametres": {
+  "genre": "boite_aux_lettres",
+  "texte": "LANDRY"
+ }
+}

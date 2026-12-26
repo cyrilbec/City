@@ -1,0 +1,14 @@
+{
+ "id": "hc_bouee",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b22ca35e7f22",
+   "triangles": 1060,
+   "parametres": {
+    "genre": "bouee"
+   }
+  }
+ ]
+}

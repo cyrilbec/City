@@ -1,0 +1,14 @@
+{
+ "id": "hc_pompe",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5d37c03648ef",
+   "triangles": 1004,
+   "parametres": {
+    "genre": "pompe"
+   }
+  }
+ ]
+}

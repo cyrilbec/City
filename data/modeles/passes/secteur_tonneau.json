@@ -1,0 +1,17 @@
+{
+ "id": "secteur_tonneau",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "d13290812949",
+   "triangles": 6464,
+   "parametres": {
+    "hauteur": 0.9,
+    "diametre": 0.62,
+    "cercles": 4,
+    "bois": "chene"
+   }
+  }
+ ]
+}

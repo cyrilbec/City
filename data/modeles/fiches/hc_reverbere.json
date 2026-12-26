@@ -1,0 +1,9 @@
+{
+ "id": "hc_reverbere",
+ "famille": "rue",
+ "description": "Réverbère de fonte à lanterne de verre.",
+ "graine": 2158,
+ "parametres": {
+  "genre": "reverbere"
+ }
+}

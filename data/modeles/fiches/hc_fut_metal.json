@@ -1,0 +1,9 @@
+{
+ "id": "hc_fut_metal",
+ "famille": "rue",
+ "description": "Fût de métal rouillé et cabossé.",
+ "graine": 8241,
+ "parametres": {
+  "genre": "fut_metal"
+ }
+}

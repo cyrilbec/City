@@ -1,0 +1,14 @@
+{
+ "id": "jouet_cerf_volant",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "cb76bddd85ba",
+   "triangles": 300,
+   "parametres": {
+    "genre": "cerf_volant"
+   }
+  }
+ ]
+}

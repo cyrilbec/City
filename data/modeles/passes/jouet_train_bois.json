@@ -1,0 +1,15 @@
+{
+ "id": "jouet_train_bois",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "7d7827633f61",
+   "triangles": 2180,
+   "parametres": {
+    "genre": "train_bois",
+    "bois": "chene"
+   }
+  }
+ ]
+}

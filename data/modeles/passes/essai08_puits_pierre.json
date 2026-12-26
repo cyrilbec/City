@@ -1,0 +1,18 @@
+{
+ "id": "essai08_puits_pierre",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "cb6018d7dfa8",
+   "triangles": 16218,
+   "parametres": {
+    "diametre": 1.5,
+    "margelle": "pierre",
+    "potence": true,
+    "seau": true,
+    "toit": "aucun"
+   }
+  }
+ ]
+}

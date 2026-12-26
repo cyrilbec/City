@@ -1,0 +1,19 @@
+{
+ "id": "essai04_cageot",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "2968b44efc9b",
+   "triangles": 2228,
+   "parametres": {
+    "largeur": 0.5,
+    "profondeur": 0.35,
+    "hauteur": 0.22,
+    "bois": "pin",
+    "couvercle": false,
+    "a_jour": true
+   }
+  }
+ ]
+}

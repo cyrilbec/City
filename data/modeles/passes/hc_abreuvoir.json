@@ -1,0 +1,14 @@
+{
+ "id": "hc_abreuvoir",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "3f56f0fd9593",
+   "triangles": 376,
+   "parametres": {
+    "genre": "abreuvoir"
+   }
+  }
+ ]
+}

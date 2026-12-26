@@ -1,0 +1,10 @@
+{
+ "id": "jouet_cubes",
+ "famille": "menage",
+ "description": "Cubes de bois à lettres peintes.",
+ "graine": 5563,
+ "parametres": {
+  "genre": "cubes"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

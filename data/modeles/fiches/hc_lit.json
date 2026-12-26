@@ -1,0 +1,10 @@
+{
+ "id": "hc_lit",
+ "famille": "menage",
+ "description": "Lit de bois à montants, matelas et couverture bleue.",
+ "graine": 5778,
+ "parametres": {
+  "genre": "lit",
+  "bois": "chene"
+ }
+}

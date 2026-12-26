@@ -1,0 +1,23 @@
+{
+ "id": "essai01_maison_pecheur",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "9fad72811f4b",
+   "triangles": 90808,
+   "parametres": {
+    "travees_facade": 4,
+    "travees_profondeur": 2,
+    "surelevation": 1.4,
+    "murs": "cypres",
+    "volets": "peint_bleu",
+    "position_volets": "fermes",
+    "toit": "tole",
+    "nombre_portes": 1,
+    "garde_corps": false,
+    "cheminee": "gauche"
+   }
+  }
+ ]
+}

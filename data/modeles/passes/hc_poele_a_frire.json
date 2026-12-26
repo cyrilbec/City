@@ -1,0 +1,14 @@
+{
+ "id": "hc_poele_a_frire",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "2949c4ee18e7",
+   "triangles": 304,
+   "parametres": {
+    "genre": "poele_a_frire"
+   }
+  }
+ ]
+}

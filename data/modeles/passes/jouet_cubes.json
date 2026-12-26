@@ -1,0 +1,14 @@
+{
+ "id": "jouet_cubes",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "094d3c9b6cfd",
+   "triangles": 3028,
+   "parametres": {
+    "genre": "cubes"
+   }
+  }
+ ]
+}

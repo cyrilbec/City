@@ -1,0 +1,14 @@
+{
+ "id": "hc_botte_foin",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "27f04002dcdd",
+   "triangles": 8408,
+   "parametres": {
+    "genre": "botte_foin"
+   }
+  }
+ ]
+}

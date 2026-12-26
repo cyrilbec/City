@@ -1,0 +1,15 @@
+{
+ "id": "hc_boite_aux_lettres",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "4b0da0f9eee0",
+   "triangles": 2576,
+   "parametres": {
+    "genre": "boite_aux_lettres",
+    "texte": "LANDRY"
+   }
+  }
+ ]
+}

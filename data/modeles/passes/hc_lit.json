@@ -1,0 +1,15 @@
+{
+ "id": "hc_lit",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "4b553b80d70e",
+   "triangles": 2528,
+   "parametres": {
+    "genre": "lit",
+    "bois": "chene"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "jouet_toupie",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "0f7e9572bf5a",
+   "triangles": 622,
+   "parametres": {
+    "genre": "toupie",
+    "bois": "pin"
+   }
+  }
+ ]
+}

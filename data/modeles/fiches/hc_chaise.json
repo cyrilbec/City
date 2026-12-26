@@ -1,0 +1,10 @@
+{
+ "id": "hc_chaise",
+ "famille": "menage",
+ "description": "Chaise paillée en pin à dossier à barreaux.",
+ "graine": 4775,
+ "parametres": {
+  "genre": "chaise",
+  "bois": "pin"
+ }
+}

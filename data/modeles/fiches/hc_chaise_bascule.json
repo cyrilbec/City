@@ -1,0 +1,10 @@
+{
+ "id": "hc_chaise_bascule",
+ "famille": "menage",
+ "description": "Chaise à bascule paillée en cyprès.",
+ "graine": 1344,
+ "parametres": {
+  "genre": "chaise_bascule",
+  "bois": "cypres"
+ }
+}

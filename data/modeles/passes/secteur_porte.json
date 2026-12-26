@@ -1,0 +1,15 @@
+{
+ "id": "secteur_porte",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "171c74d16265",
+   "triangles": 4528,
+   "parametres": {
+    "genre": "porte",
+    "bois": "cypres"
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "essai05_baril_melasse",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "45b63a2cbe42",
+   "triangles": 5356,
+   "parametres": {
+    "hauteur": 0.55,
+    "diametre": 0.4,
+    "cercles": 3,
+    "bois": "peint_vert",
+    "fer": "fer"
+   }
+  }
+ ]
+}

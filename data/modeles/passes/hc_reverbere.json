@@ -1,0 +1,14 @@
+{
+ "id": "hc_reverbere",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "dab980928f50",
+   "triangles": 762,
+   "parametres": {
+    "genre": "reverbere"
+   }
+  }
+ ]
+}

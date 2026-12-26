@@ -1,0 +1,15 @@
+{
+ "id": "jouet_cheval_bascule",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "af381d972b23",
+   "triangles": 2428,
+   "parametres": {
+    "genre": "cheval_bascule",
+    "bois": "pin"
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "hc_poele",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "251a42af4976",
+   "triangles": 1716,
+   "parametres": {
+    "genre": "poele"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_ruche",
+ "famille": "rue",
+ "description": "Ruche à hausses peinte en blanc.",
+ "graine": 4845,
+ "parametres": {
+  "genre": "ruche"
+ }
+}

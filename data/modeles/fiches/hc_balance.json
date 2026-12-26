@@ -1,0 +1,10 @@
+{
+ "id": "hc_balance",
+ "famille": "menage",
+ "description": "Balance de comptoir à deux plateaux de laiton et ses poids.",
+ "graine": 233,
+ "parametres": {
+  "genre": "balance",
+  "bois": "chene"
+ }
+}

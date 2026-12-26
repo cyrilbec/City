@@ -1,0 +1,15 @@
+{
+ "id": "hc_baratte",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "db1f47caf0f4",
+   "triangles": 1816,
+   "parametres": {
+    "genre": "baratte",
+    "bois": "cypres"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "hc_phonographe",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "005dc4d7dcd2",
+   "triangles": 1584,
+   "parametres": {
+    "genre": "phonographe",
+    "bois": "chene"
+   }
+  }
+ ]
+}

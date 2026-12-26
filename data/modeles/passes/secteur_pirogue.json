@@ -1,0 +1,20 @@
+{
+ "id": "secteur_pirogue",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "fc1cf8836f76",
+   "triangles": 9654,
+   "parametres": {
+    "style": "pirogue",
+    "longueur": 4.2,
+    "largeur": 0.86,
+    "creux": 0.32,
+    "bois": "cypres",
+    "bancs": 2,
+    "rames": true
+   }
+  }
+ ]
+}

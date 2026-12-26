@@ -1,0 +1,21 @@
+{
+ "id": "essai02_remise_rouge",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "c89dbc22e65a",
+   "triangles": 39044,
+   "parametres": {
+    "largeur": 4.0,
+    "profondeur": 5.0,
+    "pente": 50,
+    "bardage": "peint_rouge",
+    "toit": "bardeau",
+    "ouverture_portes": 90,
+    "fenetres": false,
+    "lucarne": false
+   }
+  }
+ ]
+}

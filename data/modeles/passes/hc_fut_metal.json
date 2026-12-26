@@ -1,0 +1,14 @@
+{
+ "id": "hc_fut_metal",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "129901572396",
+   "triangles": 1040,
+   "parametres": {
+    "genre": "fut_metal"
+   }
+  }
+ ]
+}

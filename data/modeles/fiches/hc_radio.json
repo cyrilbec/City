@@ -1,0 +1,10 @@
+{
+ "id": "hc_radio",
+ "famille": "menage",
+ "description": "Poste de TSF des années 1920 avec son haut-parleur.",
+ "graine": 6575,
+ "parametres": {
+  "genre": "radio",
+  "bois": "chene"
+ }
+}

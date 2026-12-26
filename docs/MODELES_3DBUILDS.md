@@ -23,9 +23,25 @@ Options : `--sans-kit`, `--sans-assets`. Même source, même géométrie (au plu
 ## Le prochain modèle
 
 ### Avec un gabarit existant
-Voir `docs/MODELES_CONSIGNE_HAIKU.md`. Familles : maison, grange, cloture, caisse, tonneau, meuble, enseigne, puits, barque, charrette, vehicule, vitre (`python tools/modele.py --gabarits <famille>`).
+Voir `docs/MODELES_CONSIGNE_HAIKU.md`. `python tools/modele.py --gabarits <famille>` affiche les paramètres permis.
 
-`--preparer-file` ajoute à la file les entrées de `data/carte/catalogue_modeles.json` couvertes par une famille : **18 sur 240 au plus**. La végétation (32), les bâtiments particuliers (église, hangar, phare, usine…), les ouvrages (ponts, voies) et les 120 entrées « à classer » (surtout de la flore et des détails de nature) n'ont pas de gabarit.
+| Fichier de `tools/kit3d/` | Familles |
+|---|---|
+| `gabarits.py` | maison, grange, cloture, caisse, tonneau, meuble, enseigne, puits, barque, charrette, vehicule, vitre |
+| `gab_batiments.py` | batiment (commerces, ateliers, entrepôts, halles, usines, écoles, gares, moulin...), shotgun, manoir, eglise |
+| `gab_ouvrages.py` | tablier (ponts, passerelles, caillebotis), quai, voie, pylone (grue, chevalement, mât de charge), reservoir, cheminee, phare, ruine, tente |
+| `gab_engins.py` | bateau (bac, vapeur à roue, maison flottante, coque en chantier, épave), wagon, tramway, caleche |
+| `gab_objets.py` | recipient (cassable), tas, outil, poulailler, sechoir, tombe, foyer, indicateur |
+
+Les gabarits couvrent **105 des 240 entrées** de `data/carte/catalogue_modeles.json` (`PAR_FAMILLE` dans `tools/modele.py`). Restent : la végétation et la flore (32 + l'essentiel des « à classer »), les animaux et leurs traces, les formations rocheuses (terrain), `limite` (repère invisible) et `jouets_de_1920` (écarté).
+
+La file `data/modeles/file.json` porte une tâche par modèle à fabriquer (variantes comprises pour les bâtiments les plus posés), de la plus posée à la moins posée. `--preparer-file` n'ajoute que les entrées du catalogue couvertes qui n'ont encore aucune tâche.
+
+Pièges des gabarits :
+- le catalogue est contrôlé sur la plus grande dimension au sol et la hauteur (entre 0,65 et 1,45 fois) ; les bâtiments plus larges que profonds restent face à -y, les autres peuvent être tournés d'un quart de tour (façade vers +x) ;
+- les engins (`avant_x`) sont bâtis l'avant vers -y et exportés l'avant vers +x ;
+- `tablier`, `quai`, `voie` sont des tronçons le long de x, à rabouter ; le bas des roues des wagons et du tramway est à z = 0 (à poser sur le dessus du rail) ;
+- la tôle (`tole`, `tole_ondulee`, `tole_rouillee`) est ondulée en géométrie et peinte par une matière calculée (zinc et rouille) : voir `_tole_onde` dans `atelier.py`.
 
 ### Ajouter une famille (modèle fort)
 Dans `gabarits.py` : une fonction `construire(m, v)` avec les primitives de `atelier.Modele` (`boite`, `prisme`, `planche`, `tour`, `tube`, `loft`, `anneau`, `balayage`, `texte`, `rivet`, `cabosse`), puis une entrée `Gabarit(nom, aide, paramètres, budget, cassable, dimensions, construire, salissure="route" | "eau")`. Règles : mètres, z en haut, pivot au centre au sol, l'objet regarde vers -y ; une pièce = un solide fermé ; `with m.ensemble("nom")` regroupe les pièces d'un même morceau de casse ; hasard par `m.r` seulement.
@@ -58,6 +74,29 @@ Artefact d'essai : « https://claude.ai/artifact/5V3RBXXZYid7VEWJBUoxir » (priv
 `unreal/scripts/modeles.py` importe `out/modeles/` dans `/Game/Modeles` (matières `M_Modele` et `M_ModeleVerre`, instances par matière, morceaux séparés, niveau d'essai avec `VC_EXEMPLE=1`). **Écrit, jamais lancé** : à essayer quand Unreal sera libre.
 
 L'aspect dans Unreal sera plus simple que sur les vignettes : l'écaillage, la rouille, la poussière et la boue sont des matières calculées de Blender, que le script n'approche que grossièrement (teinte, usure aux arêtes par l'alpha des couleurs de sommet, boue au pied). Pour les retrouver, il faudra cuire des textures par modèle ou écrire un matériau maître plus riche.
+
+## Secteur d'essai jouable (village sur pilotis du bayou)
+
+Dix objets finis, plus la pagaie : chaise, banc, table, seau, caisse, tonneau, lanterne, nasse, pirogue, porte de cabane. Matières cuites, parties mobiles, prises, gestes du personnage.
+
+```bash
+# textures cuites, FBX par partie, GLB articulé, images (tout, ou une liste : -- chaise,porte)
+blender -b --factory-startup --python-exit-code 1 -P tools/kit3d/pret.py
+python blender/objets_gestes.py             # gestes et entrées des objets dans data/modeles/interactions.json
+blender -b --factory-startup --python-exit-code 1 -P blender/objets_gestes_animer.py -- --fbx --avec-maillage
+# contrôle d'une passe de gestes : ajouter --film 8 --controle defauts.json, puis
+python blender/objets_gestes_animer.py planches out/modeles/gestes <dossier des planches>
+```
+
+| Fichier | Contenu |
+|---|---|
+| `tools/kit3d/secteur.py` | repère de chaque objet, parties mobiles, pivots, prises, animations, sons |
+| `tools/kit3d/pret.py` | cuisson BC/ORM/N, `SM_*.fbx` (pivot de la partie, collisions `UCX_`), GLB, `data/modeles/secteur_bayou.json` |
+| `blender/objets_gestes.py` | gestes (format de `docs/GESTES.md`), écrit `gestes_secteur.json` |
+| `blender/objets_gestes_animer.py` | `gestes_animer.py --catalogue objets` avec pénétration sur le maillage et décor |
+| `data/modeles/passes/secteur.json` | corrections de chaque passe et nombre de passes |
+
+Import : `unreal/scripts/modeles.py` avec `VC_SECTEUR=1` (`VC_SQUELETTE` pour un squelette déjà en place). **Jamais lancé.** Normales cuites en OpenGL (le script inverse le vert). L'os « objet » des gestes porte le GLB de l'objet sans décalage. Sons : noms seulement, aucun fichier.
 
 ## Véhicules : gabarit ou modèles téléchargés
 

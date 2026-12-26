@@ -1,0 +1,15 @@
+{
+ "id": "hc_horloge",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "332fe8b39947",
+   "triangles": 628,
+   "parametres": {
+    "genre": "horloge",
+    "bois": "chene"
+   }
+  }
+ ]
+}

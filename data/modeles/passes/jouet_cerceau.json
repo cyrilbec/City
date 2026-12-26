@@ -1,0 +1,15 @@
+{
+ "id": "jouet_cerceau",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "c7890633f499",
+   "triangles": 744,
+   "parametres": {
+    "genre": "cerceau",
+    "bois": "pin"
+   }
+  }
+ ]
+}

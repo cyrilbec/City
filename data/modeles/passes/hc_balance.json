@@ -1,0 +1,15 @@
+{
+ "id": "hc_balance",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "ac86f9dfe660",
+   "triangles": 1500,
+   "parametres": {
+    "genre": "balance",
+    "bois": "chene"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_cloche",
+ "famille": "rue",
+ "description": "Cloche de ferme sur sa potence de bois.",
+ "graine": 4344,
+ "parametres": {
+  "genre": "cloche"
+ }
+}

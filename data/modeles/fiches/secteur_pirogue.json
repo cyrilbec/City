@@ -1,0 +1,1 @@
+{"id": "secteur_pirogue", "famille": "barque", "description": "Pirogue de cyprès du bayou avec sa pagaie.", "graine": 8, "zone": "bayou", "parametres": {"style": "pirogue", "longueur": 4.2, "largeur": 0.86, "creux": 0.32, "bois": "cypres", "bancs": 2, "rames": true, "nom": "LA CYPRIERE"}}

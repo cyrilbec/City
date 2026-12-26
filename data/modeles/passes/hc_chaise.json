@@ -1,0 +1,15 @@
+{
+ "id": "hc_chaise",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "834b4eb94d47",
+   "triangles": 4964,
+   "parametres": {
+    "genre": "chaise",
+    "bois": "pin"
+   }
+  }
+ ]
+}

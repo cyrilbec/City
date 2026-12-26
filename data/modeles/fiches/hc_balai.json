@@ -1,0 +1,9 @@
+{
+ "id": "hc_balai",
+ "famille": "menage",
+ "description": "Balai de paille à manche de pin.",
+ "graine": 3048,
+ "parametres": {
+  "genre": "balai"
+ }
+}

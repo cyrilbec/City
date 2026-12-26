@@ -1,0 +1,14 @@
+{
+ "id": "hc_borne_incendie",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "8c2d3cf1159c",
+   "triangles": 1256,
+   "parametres": {
+    "genre": "borne_incendie"
+   }
+  }
+ ]
+}

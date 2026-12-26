@@ -1,0 +1,9 @@
+{
+ "id": "hc_bidon_lait",
+ "famille": "menage",
+ "description": "Bidon à lait en zinc à deux anses.",
+ "graine": 9923,
+ "parametres": {
+  "genre": "bidon_lait"
+ }
+}

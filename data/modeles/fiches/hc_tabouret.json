@@ -1,0 +1,10 @@
+{
+ "id": "hc_tabouret",
+ "famille": "menage",
+ "description": "Tabouret de chêne à quatre pieds.",
+ "graine": 5092,
+ "parametres": {
+  "genre": "tabouret",
+  "bois": "chene"
+ }
+}

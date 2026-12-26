@@ -1,0 +1,9 @@
+{
+ "id": "hc_poele",
+ "famille": "menage",
+ "description": "Cuisinière à bois en fonte avec ses foyers, son four et son tuyau.",
+ "graine": 1184,
+ "parametres": {
+  "genre": "poele"
+ }
+}

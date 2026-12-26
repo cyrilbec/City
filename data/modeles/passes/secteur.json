@@ -1,0 +1,205 @@
+{
+ "note": "Passes des objets du secteur d'essai (village sur pilotis du bayou) : images dans out/modeles_passes/secteur_<objet>/ (pret_passe_N.png, anims_passe_N.png), gestes dans out/modeles_passes/secteur_gestes/passe_N/.",
+ "corrections": {
+  "passe_1": {
+   "vu": [
+    "chaise : le paillage ressemble à des lattes parallèles",
+    "banc, table : ni chevilles ni assemblages, surfaces trop régulières",
+    "seau : poignée de bois trop neuve, cercles lisses",
+    "caisse : jour sombre sous le couvercle, ferrures en plaques brunes unies, poignées en fil carré",
+    "tonneau : cercles lisses, pas de bonde ni de marque",
+    "lanterne : cage carrée et fer rouge uni",
+    "nasse : cercles trop fins, anse et ligne en segments droits, flotteur informe",
+    "pirogue : coque nue, ni ponts de bout ni amarre",
+    "pagaie : manche sans prise",
+    "porte : poignée plate, bas du vantail intact"
+   ],
+   "fait": [
+    "paillage en quatre secteurs tressés, traverse haute cintrée",
+    "chevilles, emboîtures, tiroir, pieds évasés ou fuselés",
+    "rivets des cercles, anse en arc régulier",
+    "poignées de corde à noeuds, crampon du moraillon, marque au pochoir",
+    "rivets, bonde de bois, marque au pochoir",
+    "lanterne galvanisée à tubes ronds et cage à anneaux",
+    "cercles de zinc, anse de corde à deux torons, ligne lovée, flotteur de liège peint",
+    "ponts de bout, liston, amarre, anneau, nom peint",
+    "prise gainée de ficelle, ligature de cuir, arête de pelle",
+    "poignée en D forgée sur platine, éclats au bas du vantail"
+   ]
+  },
+  "passe_2": {
+   "vu": [
+    "caisse : lettres en relief coupées par les montants, pentures sans clous",
+    "tonneau : lettres trop grandes et épaisses, cercles noirs unis",
+    "lanterne : trois fois trop grande (variable d'échelle réutilisée), gros plan dans le globe",
+    "seau, lanterne : poignées de bois trop claires",
+    "banc : traverse et ceintures qui ne rejoignent pas les pieds évasés",
+    "chaise : brins trop réguliers"
+   ],
+   "fait": [
+    "pochoir plat et plus étroit, clous forgés sur pentures et moraillon, gâche",
+    "pochoir réduit, cercles de fer rouillé",
+    "boucle renommée : lanterne revenue à 22 x 41 cm",
+    "poignées en chêne",
+    "entretoises de bout, traverse à tenons traversants et clavettes, ceintures allongées",
+    "brins légèrement irréguliers",
+    "fer et fer rouillé : taches de rouille et piqûres"
+   ]
+  },
+  "passe_3": {
+   "vu": [
+    "seau : les rivets des cercles partaient avec l'anse rabattue",
+    "chaise : assemblages sans chevilles",
+    "banc, table : pas de chevilles aux ceintures",
+    "caisse : angles bas nus",
+    "tonneau : fond sans évent",
+    "lanterne : réservoir à facettes, chapeau trop propre",
+    "nasse : ni marque du pêcheur ni herbes",
+    "pirogue : nom posé à plat, décollé de la coque courbe",
+    "pagaie : bout de pelle nu, aucune réparation",
+    "porte : linteau nu, bas du vantail trop sain"
+   ],
+   "fait": [
+    "rivets rattachés au corps du seau, une douve remplacée",
+    "chevilles, brins de paille qui pendent",
+    "chevilles sur les pieds",
+    "cornières, étiquette d'expédition",
+    "évent et chevilles de fond",
+    "36 côtés, noir de fumée, trous d'aération, mèche noircie",
+    "plaque numérotée, herbes accrochées",
+    "nom peint lettre par lettre le long du bordé",
+    "bout ferré de laiton, ligature, initiales",
+    "fer à cheval, pièce de zinc clouée"
+   ]
+  },
+  "passe_4": {
+   "vu": [
+    "pirogue : lettres qui s'enfoncent dans le bordé",
+    "animations : arrêt et reprise à chaque clé intermédiaire, chutes sans accélération ni rebond",
+    "animations : objet trop petit dans les planches pour juger le mouvement"
+   ],
+   "fait": [
+    "lettres avancées",
+    "courbe monotone échantillonnée à chaque image, chute accélérée, rebonds, accroc de la porte au dormant",
+    "cadrage serré, 8 images par ligne"
+   ]
+  },
+  "passe_5": {
+   "vu": [
+    "lanterne : globe levé sans aucun jeu pendant l'allumage",
+    "pirogue : nom désormais lisible ; animations du seau, de la caisse, de la nasse et de la porte sans hésitation"
+   ],
+   "fait": [
+    "léger ballant du globe levé (passe d'animation de plus sur la lanterne)",
+    "aucune retouche des autres animations"
+   ]
+  }
+ },
+ "secteur_chaise": {
+  "passes_modele": 4,
+  "passes_animations_objet": 0,
+  "passes_gestes": 4
+ },
+ "secteur_banc": {
+  "passes_modele": 4,
+  "passes_animations_objet": 0,
+  "passes_gestes": 4
+ },
+ "secteur_table": {
+  "passes_modele": 4,
+  "passes_animations_objet": 0,
+  "passes_gestes": 4
+ },
+ "secteur_seau": {
+  "passes_modele": 4,
+  "passes_animations_objet": 4,
+  "passes_gestes": 8
+ },
+ "secteur_caisse": {
+  "passes_modele": 4,
+  "passes_animations_objet": 4,
+  "passes_gestes": 6
+ },
+ "secteur_tonneau": {
+  "passes_modele": 4,
+  "passes_animations_objet": 0,
+  "passes_gestes": 4
+ },
+ "secteur_lanterne": {
+  "passes_modele": 4,
+  "passes_animations_objet": 4,
+  "passes_gestes": 5
+ },
+ "secteur_nasse": {
+  "passes_modele": 4,
+  "passes_animations_objet": 4,
+  "passes_gestes": 7
+ },
+ "secteur_pirogue": {
+  "passes_modele": 5,
+  "passes_animations_objet": 0,
+  "passes_gestes": 4
+ },
+ "secteur_pagaie": {
+  "passes_modele": 4,
+  "passes_animations_objet": 0,
+  "passes_gestes": 7
+ },
+ "secteur_porte": {
+  "passes_modele": 4,
+  "passes_animations_objet": 4,
+  "passes_gestes": 4
+ },
+ "corrections_gestes": {
+  "note": "Passes non numérotées de façon continue pour chaque objet : passes_gestes ne compte que les passes dont les images ont été regardées (passes 2, 5 et 10 : mesures seules). Passes 7 et 8 : gros plans des mains.",
+  "passes_1_a_2": {
+   "vu": [
+    "accroupissements trop profonds",
+    "cibles hors d'atteinte : seau verser 33 cm, nasse vider 31, lanterne allumer 42, pirogue pousser 53, porte 23, caisse fermer 23"
+   ],
+   "fait": [
+    "postures dédiées (penché, soulevé, à genou), cibles rapprochées, plus aucun écart au-delà de 17 cm"
+   ]
+  },
+  "passes_3_a_6": {
+   "vu": [
+    "avant-bras vrillés quand le seau bascule ou que la lanterne se lève",
+    "boucles assises figées",
+    "à genou pour la caisse : à-coup de 18 cm et avant-bras dans le ventre"
+   ],
+   "fait": [
+    "anse tournée de 90 degrés, la main garde son orientation",
+    "tête, buste et mains animés dans les attentes",
+    "retour à la posture pliée pour la caisse"
+   ]
+  },
+  "passes_7_a_9": {
+   "vu": [
+    "main droite dans la cuisse en pirogue assis",
+    "pagaie : avant-bras devant le visage au retour",
+    "nasse vider : poing à côté de l'anse"
+   ],
+   "fait": [
+    "assise de la pirogue reculée et relevée",
+    "retour de pagaie abaissé"
+   ]
+  },
+  "passes_10_a_11": {
+   "vu": [
+    "vue de face : bras croisés quand la pagaie est tenue en travers",
+    "nasse vider encore à 17 cm, table essuyer 6 cm"
+   ],
+   "fait": [
+    "mains de la pagaie remises chacune de leur côté",
+    "nasse et seau rapprochés du corps, cercle d'essuyage réduit"
+   ]
+  },
+  "reste_faible": [
+   "nasse vider : jusqu'à 9 cm d'écart, poignet très plié",
+   "seau verser : la main gauche ne soutient presque pas le fond, seau près du ventre",
+   "caisse soulever et poser : environ 6 cm de la caisse dans les cuisses ; fermer : grande fente vers le couvercle ouvert",
+   "pagayer : la main haute passe près du visage",
+   "écarts de main de 5 à 8 cm et sauts de 5 à 8 cm par image sur les prises au sol, la porte et la caisse"
+  ]
+ }
+}

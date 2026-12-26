@@ -1,0 +1,14 @@
+{
+ "id": "hc_bidon_lait",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "f2f7fe3f8977",
+   "triangles": 1268,
+   "parametres": {
+    "genre": "bidon_lait"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "hc_bouilloire",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b682f0070e0d",
+   "triangles": 836,
+   "parametres": {
+    "genre": "bouilloire",
+    "couleur": "zinc"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "id": "jouet_toupie",
+ "famille": "menage",
+ "description": "Toupie de bois peinte avec sa ficelle.",
+ "graine": 983,
+ "parametres": {
+  "genre": "toupie",
+  "bois": "pin"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

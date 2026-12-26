@@ -1,0 +1,14 @@
+{
+ "id": "hc_machine_a_ecrire",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "99af0d8ab36f",
+   "triangles": 4048,
+   "parametres": {
+    "genre": "machine_a_ecrire"
+   }
+  }
+ ]
+}

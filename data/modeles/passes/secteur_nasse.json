@@ -1,0 +1,14 @@
+{
+ "id": "secteur_nasse",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b8385512a9cc",
+   "triangles": 29222,
+   "parametres": {
+    "genre": "nasse"
+   }
+  }
+ ]
+}

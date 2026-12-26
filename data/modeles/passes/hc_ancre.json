@@ -1,0 +1,14 @@
+{
+ "id": "hc_ancre",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "9a60bfea9a02",
+   "triangles": 1768,
+   "parametres": {
+    "genre": "ancre"
+   }
+  }
+ ]
+}

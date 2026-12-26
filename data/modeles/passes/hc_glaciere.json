@@ -1,0 +1,15 @@
+{
+ "id": "hc_glaciere",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "ebd4ae55f262",
+   "triangles": 968,
+   "parametres": {
+    "genre": "glaciere",
+    "bois": "chene"
+   }
+  }
+ ]
+}

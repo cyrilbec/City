@@ -1,0 +1,15 @@
+{
+ "id": "hc_piano",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "882dfa2fb423",
+   "triangles": 3508,
+   "parametres": {
+    "genre": "piano",
+    "bois": "chene"
+   }
+  }
+ ]
+}

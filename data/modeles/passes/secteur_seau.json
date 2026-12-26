@@ -1,0 +1,16 @@
+{
+ "id": "secteur_seau",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "becf9b7d635e",
+   "triangles": 2252,
+   "parametres": {
+    "genre": "seau",
+    "bois": "cypres",
+    "metal": "fer_rouille"
+   }
+  }
+ ]
+}

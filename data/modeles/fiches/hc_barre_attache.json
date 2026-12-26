@@ -1,0 +1,9 @@
+{
+ "id": "hc_barre_attache",
+ "famille": "rue",
+ "description": "Barre d'attache pour les chevaux, trois poteaux et anneaux.",
+ "graine": 6870,
+ "parametres": {
+  "genre": "barre_attache"
+ }
+}

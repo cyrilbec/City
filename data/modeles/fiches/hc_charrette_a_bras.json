@@ -1,0 +1,9 @@
+{
+ "id": "hc_charrette_a_bras",
+ "famille": "rue",
+ "description": "Charrette à bras de cyprès à deux roues.",
+ "graine": 6561,
+ "parametres": {
+  "genre": "charrette_a_bras"
+ }
+}

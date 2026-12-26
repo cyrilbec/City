@@ -1,0 +1,15 @@
+{
+ "id": "hc_tabouret",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b2fd9e134051",
+   "triangles": 712,
+   "parametres": {
+    "genre": "tabouret",
+    "bois": "chene"
+   }
+  }
+ ]
+}

@@ -6,6 +6,11 @@ Lancer (une seule session Unreal à la fois) :
 Variables : VC_SEULEMENT (expression régulière sur le nom du modèle), VC_FORCE=1 (réimporter même si à jour), VC_EXEMPLE=1 (niveau
 /Game/Modeles/Essai avec la maison d'exemple du kit).
 
+Objets du secteur d'essai (village sur pilotis du bayou), textures cuites : python tools/modele.py n'est pas nécessaire,
+préparer avec « blender -b --factory-startup -P tools/kit3d/pret.py » puis « blender ... -P blender/objets_gestes_animer.py -- --fbx --avec-maillage ».
+Variables propres : VC_SECTEUR=1 (n'importer que ces objets), VC_SQUELETTE=/Game/.../SK_..._Skeleton (squelette du personnage
+pour les animations de gestes ; sans lui l'import prend celui du SK_<personnage>.fbx des gestes, à retargeter).
+
 Ne touche que /Game/Modeles. Un modèle n'est réimporté que si son manifeste a changé (empreintes dans Data/etat_modeles.json).
 """
 import hashlib
@@ -41,6 +46,8 @@ def manifestes():
     filtre = ENV.get("VC_SEULEMENT")
     for f in sorted(SOURCES.glob("*/*.json")):
         if f.name in ("rapport.json", "kit.json", "maison_exemple.json"):
+            continue
+        if f.parent.name.startswith("secteur_"):                        # importés par secteur(), avec leurs textures cuites
             continue
         man = json.loads(f.read_text(encoding="utf-8"))
         kit = f.parent.name.startswith("kit_")
@@ -273,8 +280,167 @@ def maison_exemple(maillages):
     niveaux.save_current_level()
 
 
+# ------------------------------------------------------------------ objets du secteur d'essai (textures cuites)
+
+def maitre_cuit():
+    """M_Cuit : couleur, normale et ORM (occlusion, rugosité, métal) cuites par tools/kit3d/pret.py."""
+    cible = f"{JEU}/M_Cuit"
+    if EAL.does_asset_exist(cible):
+        return unreal.load_asset(cible)
+    m = AT.create_asset("M_Cuit", JEU, unreal.Material, unreal.MaterialFactoryNew())
+    blanc = unreal.load_asset("/Engine/EngineResources/WhiteSquareTexture")
+    bc = _noeud(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, -250, parameter_name="Couleur", texture=blanc)
+    nor = _noeud(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 50, parameter_name="Normale",
+                 sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, texture=unreal.load_asset("/Engine/EngineMaterials/DefaultNormal"))
+    orm = _noeud(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 350, parameter_name="ORM",
+                 sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR, texture=blanc)
+    MEL.connect_material_property(bc, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    MEL.connect_material_property(nor, "RGB", unreal.MaterialProperty.MP_NORMAL)
+    MEL.connect_material_property(orm, "R", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
+    MEL.connect_material_property(orm, "G", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.connect_material_property(orm, "B", unreal.MaterialProperty.MP_METALLIC)
+    MEL.recompile_material(m)
+    EAL.save_loaded_asset(m)
+    return m
+
+
+def texture_cuite(chemin, dossier, genre):
+    nom = chemin.stem
+    cible = f"{dossier}/{nom}"
+    t = unreal.AssetImportTask()
+    t.filename, t.destination_path, t.destination_name = str(chemin), dossier, nom
+    t.automated, t.save, t.replace_existing = True, False, True
+    AT.import_asset_tasks([t])
+    tex = unreal.load_asset(cible)
+    if tex is None:
+        return None
+    if genre == "N":
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("flip_green_channel", True)          # cuite en OpenGL (+Y)
+    elif genre == "ORM":
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+        tex.set_editor_property("srgb", False)
+    EAL.save_loaded_asset(tex)
+    return tex
+
+
+def importe_glb(chemin, dossier):
+    """GLB articulé (objet à parties mobiles et ses animations), par Interchange."""
+    t = unreal.AssetImportTask()
+    t.filename, t.destination_path = str(chemin), dossier
+    t.automated, t.save, t.replace_existing = True, True, True
+    AT.import_asset_tasks([t])
+    return list(t.get_objects())
+
+
+def importe_fbx_perso(chemin, dossier, squelette=None, animation=False):
+    """Personnage (SK_<nom>.fbx, avec l'os « objet ») ou animation d'un geste (un FBX par geste) : mêmes réglages que la foule."""
+    ui = unreal.FbxImportUI()
+    for cle, val in (("import_mesh", not animation), ("import_textures", False), ("import_materials", False), ("import_as_skeletal", not animation),
+                     ("import_animations", animation), ("automated_import_should_detect_type", False),
+                     ("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION if animation else unreal.FBXImportType.FBXIT_SKELETAL_MESH)):
+        ui.set_editor_property(cle, val)
+    if not animation:
+        ui.set_editor_property("create_physics_asset", False)
+    if squelette:
+        ui.set_editor_property("skeleton", squelette)
+    d = ui.anim_sequence_import_data if animation else ui.skeletal_mesh_import_data
+    d.set_editor_property("convert_scene", True)
+    d.set_editor_property("convert_scene_unit", True)
+    d.set_editor_property("import_uniform_scale", 1.0)
+    t = unreal.AssetImportTask()
+    t.filename, t.destination_path, t.destination_name = str(chemin), dossier, chemin.stem
+    t.automated, t.save, t.replace_existing = True, True, True
+    t.options, t.factory = ui, unreal.FbxFactory()
+    AT.import_asset_tasks([t])
+    return list(t.get_objects())
+
+
+def personnage_gestes():
+    """Squelette des animations de gestes : VC_SQUELETTE, sinon celui du personnage exporté avec les gestes (os « objet » compris)."""
+    if ENV.get("VC_SQUELETTE"):
+        return unreal.load_asset(ENV["VC_SQUELETTE"])
+    for f in sorted((RACINE / "out" / "modeles" / "gestes" / "unreal").glob("SK_*.fbx")):
+        cible = f"{JEU}/Secteur/Personnage"
+        mesh = unreal.load_asset(f"{cible}/{f.stem}")
+        if mesh is None or ENV.get("VC_FORCE") == "1":
+            mesh = next((o for o in importe_fbx_perso(f, cible) if isinstance(o, unreal.SkeletalMesh)), None)
+        if mesh is not None:
+            return mesh.get_editor_property("skeleton")
+        log("ÉCHEC d'import du personnage des gestes :", f.name)
+    return None
+
+
+def secteur(etat):
+    f = RACINE / "data" / "modeles" / "secteur_bayou.json"
+    if not f.exists():
+        return 0
+    n = 0
+    squelette = personnage_gestes()
+    for nom, obj in json.loads(f.read_text(encoding="utf-8"))["objets"].items():
+        if ENV.get("VC_SEULEMENT") and not re.search(ENV["VC_SEULEMENT"], nom):
+            continue
+        src = RACINE / obj["dossier"]
+        gestes = sorted((RACINE / "out" / "modeles" / "gestes" / "unreal" / nom).glob("*.fbx"))
+        fichiers = [src / x["fichier"] for x in obj["fbx"].values()] + [src / x for x in obj["textures"].values()] + [RACINE / obj["glb"]]
+        manque = [x.name for x in fichiers if not x.exists()]
+        if manque:
+            log("secteur, fichiers absents (lancer pret.py) :", nom, manque[:3])
+            continue
+        empreinte = hashlib.sha1(json.dumps(obj, sort_keys=True).encode() + "".join(str(x.stat().st_size) for x in fichiers + gestes if x.exists()).encode()).hexdigest()
+        cible = f"{JEU}/Secteur/{nom}"
+        if etat.get(nom) == empreinte and EAL.does_asset_exist(f"{cible}/SM_{nom}") and ENV.get("VC_FORCE") != "1":
+            continue
+        tex = {k: texture_cuite(src / v, cible, k) for k, v in obj["textures"].items()}
+        mi_chemin = f"{cible}/MI_{obj['objet']}"
+        mi = unreal.load_asset(mi_chemin) or AT.create_asset(f"MI_{obj['objet']}", cible, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        MEL.set_material_instance_parent(mi, maitre_cuit())
+        for cle, param in (("BC", "Couleur"), ("N", "Normale"), ("ORM", "ORM")):
+            if tex.get(cle):
+                MEL.set_material_instance_texture_parameter_value(mi, param, tex[cle])
+        EAL.save_loaded_asset(mi)
+        verre = instance("secteur_verre", dict(genre="verre")) if obj["verre"] else None
+        for partie, x in obj["fbx"].items():                              # un maillage fixe par partie, pivot à l'origine
+            nom_sm = Path(x["fichier"]).stem
+            objs = importe(src / x["fichier"], cible, nom_sm)
+            if not objs:
+                log("ÉCHEC d'import :", x["fichier"])
+                continue
+            mesh = objs[0]
+            a_verre = False
+            for i, st in enumerate(mesh.get_editor_property("static_materials")):
+                est_verre = "verre" in str(st.material_slot_name)
+                a_verre |= est_verre
+                mesh.set_material(i, verre if est_verre and verre else mi)
+            ns = mesh.get_editor_property("nanite_settings")
+            ns.set_editor_property("enabled", not a_verre)
+            mesh.set_editor_property("nanite_settings", ns)
+            EAL.save_loaded_asset(mesh)
+        if obj["animations"]:                                             # version articulée (os = parties mobiles)
+            importe_glb(RACINE / obj["glb"], f"{cible}/SK")
+        if gestes and squelette:
+            for g in gestes:
+                if not any(isinstance(o, unreal.AnimSequence) for o in importe_fbx_perso(g, f"{cible}/Gestes", squelette, animation=True)):
+                    log("ÉCHEC d'import du geste :", nom, g.name)
+        etat[nom] = empreinte
+        ETAT.parent.mkdir(parents=True, exist_ok=True)
+        ETAT.write_text(json.dumps(etat, sort_keys=True, indent=1), encoding="utf-8")
+        n += 1
+        unreal.SystemLibrary.collect_garbage()
+    for source, dest in (("secteur_bayou.json", "secteur_bayou.json"), ("gestes_secteur.json", "gestes_secteur.json"), ("interactions.json", "interactions.json")):
+        s = RACINE / "data" / "modeles" / source
+        if s.exists():                                                    # lus par le jeu : prises, pivots, événements
+            (PROJET / "Data").mkdir(parents=True, exist_ok=True)
+            (PROJET / "Data" / dest).write_bytes(s.read_bytes())
+    return n
+
+
 def main():
     etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {}
+    log("objets du secteur importés :", secteur(etat))
+    if ENV.get("VC_SECTEUR") == "1":
+        return
     maillages, n = {}, 0
     for nom, dossier, man in manifestes():
         cible = f"{JEU}/{nom}"

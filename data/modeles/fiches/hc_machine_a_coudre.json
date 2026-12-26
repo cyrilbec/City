@@ -1,0 +1,10 @@
+{
+ "id": "hc_machine_a_coudre",
+ "famille": "menage",
+ "description": "Machine à coudre à pédale sur sa table de fonte et de chêne.",
+ "graine": 1306,
+ "parametres": {
+  "genre": "machine_a_coudre",
+  "bois": "chene"
+ }
+}

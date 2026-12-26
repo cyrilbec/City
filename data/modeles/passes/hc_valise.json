@@ -1,0 +1,14 @@
+{
+ "id": "hc_valise",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5cccd65e34e6",
+   "triangles": 1328,
+   "parametres": {
+    "genre": "valise"
+   }
+  }
+ ]
+}

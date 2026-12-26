@@ -1,0 +1,10 @@
+{
+ "id": "hc_telephone",
+ "famille": "menage",
+ "description": "Téléphone mural à manivelle sur sa planchette de chêne.",
+ "graine": 2203,
+ "parametres": {
+  "genre": "telephone",
+  "bois": "chene"
+ }
+}

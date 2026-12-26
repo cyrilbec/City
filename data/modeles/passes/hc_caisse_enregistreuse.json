@@ -1,0 +1,15 @@
+{
+ "id": "hc_caisse_enregistreuse",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "ccdc214db873",
+   "triangles": 3532,
+   "parametres": {
+    "genre": "caisse_enregistreuse",
+    "bois": "chene"
+   }
+  }
+ ]
+}

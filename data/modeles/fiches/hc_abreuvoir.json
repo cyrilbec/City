@@ -1,0 +1,9 @@
+{
+ "id": "hc_abreuvoir",
+ "famille": "rue",
+ "description": "Abreuvoir de cyprès cerclé de fer, plein d'eau.",
+ "graine": 7811,
+ "parametres": {
+  "genre": "abreuvoir"
+ }
+}

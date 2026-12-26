@@ -1,0 +1,230 @@
+{
+ "note": "Objets courants de 1920 absents de data/carte/catalogue_modeles.json : une fiche prête par objet. À ajouter au catalogue par qui le tient.",
+ "objets": [
+  {
+   "id": "hc_poele",
+   "objet": "Cuisinière à bois en fonte avec ses foyers, son four et son tuyau",
+   "fiche": "data/modeles/fiches/hc_poele.json"
+  },
+  {
+   "id": "hc_glaciere",
+   "objet": "Glacière de ménage en chêne, portes à loquets de laiton",
+   "fiche": "data/modeles/fiches/hc_glaciere.json"
+  },
+  {
+   "id": "hc_pompe",
+   "objet": "Pompe à bras en fonte sur sa dalle de pierre, avec son seau",
+   "fiche": "data/modeles/fiches/hc_pompe.json"
+  },
+  {
+   "id": "hc_panier",
+   "objet": "Panier d'osier tressé à anse",
+   "fiche": "data/modeles/fiches/hc_panier.json"
+  },
+  {
+   "id": "hc_valise",
+   "objet": "Valise de cuir à sangles et coins de laiton",
+   "fiche": "data/modeles/fiches/hc_valise.json"
+  },
+  {
+   "id": "hc_malle",
+   "objet": "Malle de voyage en chêne, ferrures et poignées",
+   "fiche": "data/modeles/fiches/hc_malle.json"
+  },
+  {
+   "id": "hc_bidon_lait",
+   "objet": "Bidon à lait en zinc à deux anses",
+   "fiche": "data/modeles/fiches/hc_bidon_lait.json"
+  },
+  {
+   "id": "hc_baratte",
+   "objet": "Baratte à beurre en douves cerclées, avec son bâton",
+   "fiche": "data/modeles/fiches/hc_baratte.json"
+  },
+  {
+   "id": "hc_balai",
+   "objet": "Balai de paille à manche de pin",
+   "fiche": "data/modeles/fiches/hc_balai.json"
+  },
+  {
+   "id": "hc_cafetiere",
+   "objet": "Cafetière émaillée bleue",
+   "fiche": "data/modeles/fiches/hc_cafetiere.json"
+  },
+  {
+   "id": "hc_bouilloire",
+   "objet": "Bouilloire de zinc à poignée de bois",
+   "fiche": "data/modeles/fiches/hc_bouilloire.json"
+  },
+  {
+   "id": "hc_poele_a_frire",
+   "objet": "Poêle à frire en fer noir",
+   "fiche": "data/modeles/fiches/hc_poele_a_frire.json"
+  },
+  {
+   "id": "hc_lampe",
+   "objet": "Lampe à pétrole de table en laiton, verre clair",
+   "fiche": "data/modeles/fiches/hc_lampe.json"
+  },
+  {
+   "id": "hc_horloge",
+   "objet": "Pendule de cheminée en chêne à fronton",
+   "fiche": "data/modeles/fiches/hc_horloge.json"
+  },
+  {
+   "id": "hc_telephone",
+   "objet": "Téléphone mural à manivelle sur sa planchette de chêne",
+   "fiche": "data/modeles/fiches/hc_telephone.json"
+  },
+  {
+   "id": "hc_phonographe",
+   "objet": "Phonographe à pavillon de laiton et manivelle",
+   "fiche": "data/modeles/fiches/hc_phonographe.json"
+  },
+  {
+   "id": "hc_radio",
+   "objet": "Poste de TSF des années 1920 avec son haut-parleur",
+   "fiche": "data/modeles/fiches/hc_radio.json"
+  },
+  {
+   "id": "hc_machine_a_coudre",
+   "objet": "Machine à coudre à pédale sur sa table de fonte et de chêne",
+   "fiche": "data/modeles/fiches/hc_machine_a_coudre.json"
+  },
+  {
+   "id": "hc_machine_a_ecrire",
+   "objet": "Machine à écrire noire à touches rondes",
+   "fiche": "data/modeles/fiches/hc_machine_a_ecrire.json"
+  },
+  {
+   "id": "hc_caisse_enregistreuse",
+   "objet": "Caisse enregistreuse de boutique en laiton sur son tiroir de chêne",
+   "fiche": "data/modeles/fiches/hc_caisse_enregistreuse.json"
+  },
+  {
+   "id": "hc_balance",
+   "objet": "Balance de comptoir à deux plateaux de laiton et ses poids",
+   "fiche": "data/modeles/fiches/hc_balance.json"
+  },
+  {
+   "id": "hc_piano",
+   "objet": "Piano droit en chêne, touches blanches et noires",
+   "fiche": "data/modeles/fiches/hc_piano.json"
+  },
+  {
+   "id": "hc_lit",
+   "objet": "Lit de bois à montants, matelas et couverture bleue",
+   "fiche": "data/modeles/fiches/hc_lit.json"
+  },
+  {
+   "id": "hc_chaise",
+   "objet": "Chaise paillée en pin à dossier à barreaux",
+   "fiche": "data/modeles/fiches/hc_chaise.json"
+  },
+  {
+   "id": "hc_chaise_bascule",
+   "objet": "Chaise à bascule paillée en cyprès",
+   "fiche": "data/modeles/fiches/hc_chaise_bascule.json"
+  },
+  {
+   "id": "hc_tabouret",
+   "objet": "Tabouret de chêne à quatre pieds",
+   "fiche": "data/modeles/fiches/hc_tabouret.json"
+  },
+  {
+   "id": "hc_reverbere",
+   "objet": "Réverbère de fonte à lanterne de verre",
+   "fiche": "data/modeles/fiches/hc_reverbere.json"
+  },
+  {
+   "id": "hc_poteau_telegraphique",
+   "objet": "Poteau télégraphique à deux traverses et isolateurs de verre",
+   "fiche": "data/modeles/fiches/hc_poteau_telegraphique.json"
+  },
+  {
+   "id": "hc_borne_incendie",
+   "objet": "Borne d'incendie rouge en fonte",
+   "fiche": "data/modeles/fiches/hc_borne_incendie.json"
+  },
+  {
+   "id": "hc_boite_aux_lettres",
+   "objet": "Boîte aux lettres de campagne en zinc sur son poteau, nom « LANDRY »",
+   "fiche": "data/modeles/fiches/hc_boite_aux_lettres.json"
+  },
+  {
+   "id": "hc_barre_attache",
+   "objet": "Barre d'attache pour les chevaux, trois poteaux et anneaux",
+   "fiche": "data/modeles/fiches/hc_barre_attache.json"
+  },
+  {
+   "id": "hc_abreuvoir",
+   "objet": "Abreuvoir de cyprès cerclé de fer, plein d'eau",
+   "fiche": "data/modeles/fiches/hc_abreuvoir.json"
+  },
+  {
+   "id": "hc_banc_public",
+   "objet": "Banc public à lattes de cyprès et flancs de fonte",
+   "fiche": "data/modeles/fiches/hc_banc_public.json"
+  },
+  {
+   "id": "hc_pompe_essence",
+   "objet": "Pompe à essence à bocal de verre, rouge, marque inventée « CRESCENT »",
+   "fiche": "data/modeles/fiches/hc_pompe_essence.json"
+  },
+  {
+   "id": "hc_fut_metal",
+   "objet": "Fût de métal rouillé et cabossé",
+   "fiche": "data/modeles/fiches/hc_fut_metal.json"
+  },
+  {
+   "id": "hc_bicyclette",
+   "objet": "Bicyclette noire des années 1920 à selle de cuir",
+   "fiche": "data/modeles/fiches/hc_bicyclette.json"
+  },
+  {
+   "id": "hc_bouee",
+   "objet": "Bouée de chenal en tôle rouge",
+   "fiche": "data/modeles/fiches/hc_bouee.json"
+  },
+  {
+   "id": "hc_ancre",
+   "objet": "Ancre de fer rouillée avec quelques maillons",
+   "fiche": "data/modeles/fiches/hc_ancre.json"
+  },
+  {
+   "id": "hc_nasse",
+   "objet": "Casier à crabes en grillage avec sa corde et son flotteur",
+   "fiche": "data/modeles/fiches/hc_nasse.json"
+  },
+  {
+   "id": "hc_cloche",
+   "objet": "Cloche de ferme sur sa potence de bois",
+   "fiche": "data/modeles/fiches/hc_cloche.json"
+  },
+  {
+   "id": "hc_ruche",
+   "objet": "Ruche à hausses peinte en blanc",
+   "fiche": "data/modeles/fiches/hc_ruche.json"
+  },
+  {
+   "id": "hc_botte_foin",
+   "objet": "Botte de foin liée de deux ficelles",
+   "fiche": "data/modeles/fiches/hc_botte_foin.json"
+  },
+  {
+   "id": "hc_charrue",
+   "objet": "Charrue à mancherons et versoir de fer",
+   "fiche": "data/modeles/fiches/hc_charrue.json"
+  },
+  {
+   "id": "hc_etal",
+   "objet": "Étal de marché à auvent de toile rayée et cagettes de légumes",
+   "fiche": "data/modeles/fiches/hc_etal.json"
+  },
+  {
+   "id": "hc_charrette_a_bras",
+   "objet": "Charrette à bras de cyprès à deux roues",
+   "fiche": "data/modeles/fiches/hc_charrette_a_bras.json"
+  }
+ ]
+}

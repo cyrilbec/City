@@ -1,0 +1,15 @@
+{
+ "id": "hc_malle",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "c8de4cd84f68",
+   "triangles": 1484,
+   "parametres": {
+    "genre": "malle",
+    "bois": "chene"
+   }
+  }
+ ]
+}

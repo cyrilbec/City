@@ -1,0 +1,15 @@
+{
+ "id": "essai10_berline",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "1c8b2ace5d9f",
+   "triangles": 93240,
+   "parametres": {
+    "genre": "berline",
+    "peinture": "email_noir"
+   }
+  }
+ ]
+}

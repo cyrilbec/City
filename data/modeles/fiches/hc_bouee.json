@@ -1,0 +1,9 @@
+{
+ "id": "hc_bouee",
+ "famille": "rue",
+ "description": "Bouée de chenal en tôle rouge.",
+ "graine": 2299,
+ "parametres": {
+  "genre": "bouee"
+ }
+}

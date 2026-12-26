@@ -1,0 +1,9 @@
+{
+ "id": "hc_ancre",
+ "famille": "rue",
+ "description": "Ancre de fer rouillée avec quelques maillons.",
+ "graine": 9402,
+ "parametres": {
+  "genre": "ancre"
+ }
+}

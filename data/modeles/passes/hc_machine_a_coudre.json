@@ -1,0 +1,15 @@
+{
+ "id": "hc_machine_a_coudre",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "34d9752ececf",
+   "triangles": 3096,
+   "parametres": {
+    "genre": "machine_a_coudre",
+    "bois": "chene"
+   }
+  }
+ ]
+}

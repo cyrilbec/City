@@ -1,0 +1,10 @@
+{
+ "id": "hc_piano",
+ "famille": "menage",
+ "description": "Piano droit en chêne, touches blanches et noires.",
+ "graine": 4124,
+ "parametres": {
+  "genre": "piano",
+  "bois": "chene"
+ }
+}

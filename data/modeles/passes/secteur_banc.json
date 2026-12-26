@@ -1,0 +1,18 @@
+{
+ "id": "secteur_banc",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "d59f4173fbe6",
+   "triangles": 548,
+   "parametres": {
+    "genre": "banc",
+    "largeur": 1.5,
+    "profondeur": 0.34,
+    "hauteur": 0.46,
+    "bois": "cypres"
+   }
+  }
+ ]
+}

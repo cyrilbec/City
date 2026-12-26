@@ -1,0 +1,9 @@
+{
+ "id": "hc_botte_foin",
+ "famille": "rue",
+ "description": "Botte de foin liée de deux ficelles.",
+ "graine": 2081,
+ "parametres": {
+  "genre": "botte_foin"
+ }
+}

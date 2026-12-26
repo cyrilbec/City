@@ -1,0 +1,11 @@
+{
+ "id": "jouet_cerceau",
+ "famille": "menage",
+ "description": "Cerceau de bois et sa baguette.",
+ "graine": 8104,
+ "parametres": {
+  "genre": "cerceau",
+  "bois": "pin"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

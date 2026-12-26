@@ -1,0 +1,14 @@
+{
+ "id": "hc_ruche",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "13317049cb07",
+   "triangles": 716,
+   "parametres": {
+    "genre": "ruche"
+   }
+  }
+ ]
+}

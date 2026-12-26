@@ -1,0 +1,10 @@
+{
+ "id": "hc_glaciere",
+ "famille": "menage",
+ "description": "Glacière de ménage en chêne, portes à loquets de laiton.",
+ "graine": 4405,
+ "parametres": {
+  "genre": "glaciere",
+  "bois": "chene"
+ }
+}

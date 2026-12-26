@@ -1,0 +1,11 @@
+{
+ "id": "jouet_train_bois",
+ "famille": "menage",
+ "description": "Petit train de bois à trois wagons.",
+ "graine": 2931,
+ "parametres": {
+  "genre": "train_bois",
+  "bois": "chene"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

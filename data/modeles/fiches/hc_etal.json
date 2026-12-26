@@ -1,0 +1,10 @@
+{
+ "id": "hc_etal",
+ "famille": "rue",
+ "description": "Étal de marché à auvent de toile rayée et cagettes de légumes.",
+ "graine": 762,
+ "parametres": {
+  "genre": "etal",
+  "bois": "cypres"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_borne_incendie",
+ "famille": "rue",
+ "description": "Borne d'incendie rouge en fonte.",
+ "graine": 1098,
+ "parametres": {
+  "genre": "borne_incendie"
+ }
+}

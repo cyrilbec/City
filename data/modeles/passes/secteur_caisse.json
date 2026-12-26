@@ -1,0 +1,19 @@
+{
+ "id": "secteur_caisse",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "a850f7eadc9d",
+   "triangles": 4604,
+   "parametres": {
+    "largeur": 0.68,
+    "profondeur": 0.44,
+    "hauteur": 0.38,
+    "bois": "pin",
+    "couvercle": true,
+    "charniere": true
+   }
+  }
+ ]
+}

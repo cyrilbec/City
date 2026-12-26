@@ -1,0 +1,9 @@
+{
+ "id": "hc_banc_public",
+ "famille": "rue",
+ "description": "Banc public à lattes de cyprès et flancs de fonte.",
+ "graine": 6908,
+ "parametres": {
+  "genre": "banc_public"
+ }
+}

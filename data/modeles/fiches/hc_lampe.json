@@ -1,0 +1,9 @@
+{
+ "id": "hc_lampe",
+ "famille": "menage",
+ "description": "Lampe à pétrole de table en laiton, verre clair.",
+ "graine": 8981,
+ "parametres": {
+  "genre": "lampe"
+ }
+}

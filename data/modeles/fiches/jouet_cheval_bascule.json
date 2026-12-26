@@ -1,0 +1,11 @@
+{
+ "id": "jouet_cheval_bascule",
+ "famille": "menage",
+ "description": "Cheval à bascule de bois à crinière.",
+ "graine": 8107,
+ "parametres": {
+  "genre": "cheval_bascule",
+  "bois": "pin"
+ },
+ "catalogue": "manquant_jouets_de_1920"
+}

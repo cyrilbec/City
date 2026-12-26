@@ -1,0 +1,15 @@
+{
+ "id": "hc_chaise_bascule",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "0b51f4157ae4",
+   "triangles": 5824,
+   "parametres": {
+    "genre": "chaise_bascule",
+    "bois": "cypres"
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "hc_lampe",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "41e6809fb646",
+   "triangles": 1284,
+   "parametres": {
+    "genre": "lampe"
+   }
+  }
+ ]
+}

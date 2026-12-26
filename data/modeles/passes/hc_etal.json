@@ -1,0 +1,15 @@
+{
+ "id": "hc_etal",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "2248f93383a9",
+   "triangles": 11304,
+   "parametres": {
+    "genre": "etal",
+    "bois": "cypres"
+   }
+  }
+ ]
+}

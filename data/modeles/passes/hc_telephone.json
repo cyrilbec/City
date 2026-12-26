@@ -1,0 +1,15 @@
+{
+ "id": "hc_telephone",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "e6048a7a0fe4",
+   "triangles": 1292,
+   "parametres": {
+    "genre": "telephone",
+    "bois": "chene"
+   }
+  }
+ ]
+}

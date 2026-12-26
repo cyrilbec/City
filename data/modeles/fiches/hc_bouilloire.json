@@ -1,0 +1,10 @@
+{
+ "id": "hc_bouilloire",
+ "famille": "menage",
+ "description": "Bouilloire de zinc à poignée de bois.",
+ "graine": 1077,
+ "parametres": {
+  "genre": "bouilloire",
+  "couleur": "zinc"
+ }
+}

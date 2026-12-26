@@ -1,0 +1,14 @@
+{
+ "id": "secteur_lanterne",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "8358a120bf8f",
+   "triangles": 3768,
+   "parametres": {
+    "genre": "lanterne"
+   }
+  }
+ ]
+}

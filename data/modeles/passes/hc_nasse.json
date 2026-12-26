@@ -1,0 +1,14 @@
+{
+ "id": "hc_nasse",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "b96a4aa10c75",
+   "triangles": 34310,
+   "parametres": {
+    "genre": "nasse"
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "hc_barre_attache",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "90f623baa63b",
+   "triangles": 600,
+   "parametres": {
+    "genre": "barre_attache"
+   }
+  }
+ ]
+}

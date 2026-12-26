@@ -1,0 +1,18 @@
+{
+ "id": "essai06_banc",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "f7fd73a7d497",
+   "triangles": 1740,
+   "parametres": {
+    "genre": "banc",
+    "largeur": 1.5,
+    "profondeur": 0.35,
+    "hauteur": 0.45,
+    "bois": "cypres"
+   }
+  }
+ ]
+}

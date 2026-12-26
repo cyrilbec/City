@@ -1,0 +1,15 @@
+{
+ "id": "hc_radio",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5e02366a0d9f",
+   "triangles": 2442,
+   "parametres": {
+    "genre": "radio",
+    "bois": "chene"
+   }
+  }
+ ]
+}

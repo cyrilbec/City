@@ -37,11 +37,12 @@ def texte(defaut, maxi, aide):
 
 
 class Gabarit:
-    def __init__(self, nom, aide, params, budget, cassable, dimensions, construire, avant_x=False, salissure=None):
+    def __init__(self, nom, aide, params, budget, cassable, dimensions, construire, avant_x=False, salissure=None, hauteur_libre=False):
         self.nom, self.aide, self.params, self.budget, self.cassable = nom, aide, params, budget, cassable
         self.dimensions, self.construire = dimensions, construire
         self.salissure = salissure        # « route » ou « eau » : boue, poussière, ligne de flottaison
         self.avant_x = avant_x            # engins : bâtis l'avant vers -y, exportés l'avant vers +x (convention du catalogue)
+        self.hauteur_libre = hauteur_libre          # le catalogue ne contrôle pas la hauteur (garde-corps d'un tablier...)
 
     def valeurs(self, fiche):
         v = {k: q["defaut"] for k, q in self.params.items()}
@@ -54,7 +55,7 @@ def valide(fiche):
     E = []
     if not isinstance(fiche, dict):
         return ["La fiche doit être un objet JSON { ... }."]
-    inconnues = set(fiche) - {"id", "famille", "description", "graine", "zone", "parametres", "catalogue"}
+    inconnues = set(fiche) - {"id", "famille", "description", "graine", "zone", "parametres", "catalogue", "interaction"}
     if inconnues:
         E.append(f"Clés inconnues à la racine : {sorted(inconnues)}. Les paramètres vont dans \"parametres\".")
     i = fiche.get("id")
@@ -66,6 +67,9 @@ def valide(fiche):
     g = GABARITS[fam]
     if "graine" in fiche and (not isinstance(fiche["graine"], int) or isinstance(fiche["graine"], bool)):
         E.append("\"graine\" : un nombre entier.")
+    if "interaction" in fiche:
+        import prises
+        E += prises.verifie_bloc(fiche["interaction"])
     P = fiche.get("parametres", {})
     if not isinstance(P, dict):
         return E + ["\"parametres\" : un objet JSON { nom: valeur }."]
@@ -118,7 +122,7 @@ def morceaux_de(a, b, trous):
     return [(u, v) for u, v in r if v - u > 0.02]
 
 
-def clins(m, x0, x1, z0, z1, mat, trous=(), largeur=None, pas=0.17):
+def clins(m, x0, x1, z0, z1, mat, trous=(), largeur=None, pas=0.17, biseau=0.0025):
     """Bardage à clins dans le plan y = 0, face vers -y ; trous (x0, x1, z0, z1) ; largeur(z) : (gauche, droite) pour un pignon."""
     z = z0
     while z < z1 - 0.02:
@@ -133,7 +137,7 @@ def clins(m, x0, x1, z0, z1, mat, trous=(), largeur=None, pas=0.17):
             for a, b in zip(coupes, coupes[1:]):
                 j = m.r.uniform(-0.004, 0.004)
                 profil = [(-0.028, z + j), (-0.015, z + j), (0.0, z + haut), (-0.013, z + haut)]
-                m.prisme(profil, a + 0.0015, b - 0.0015, "yz", mat, fil=(1, 0, 0), var=0.09, biseau=0.0025)
+                m.prisme(profil, a + 0.0015, b - 0.0015, "yz", mat, fil=(1, 0, 0), var=0.09, biseau=biseau)
         z += pas
 
 
@@ -152,20 +156,24 @@ def planches_v(m, x0, x1, z0, z1, mat, trous=(), y=0.0, large=0.2, couvre_joint=
         x += w
 
 
-def bardeaux(m, long_x, long_p, mat="bardeau", pas=0.165):
-    """Couverture d'un pan à plat : x le long de l'égout (centré), y vers le faîte, z dehors. Bardeaux, et voliges dessous."""
+def bardeaux(m, long_x, long_p, mat="bardeau", pas=0.165, k=0.0, large=(0.09, 0.2)):
+    """Couverture d'un pan à plat : x le long de l'égout (centré), y vers le faîte, z dehors. Bardeaux, et voliges dessous.
+    k : retrait des bords en x par mètre de rampant (croupe : les arêtiers couvrent les redans)."""
     n = max(2, int(long_p / 0.2))
     for i in range(n):
         y = (i + 0.5) * long_p / n
-        m.planche((-long_x / 2, y, -0.014), (long_x / 2, y, -0.014), long_p / n - 0.01, 0.022, "cypres", dehors=(0, 0, 1), segments=2)
+        demi = long_x / 2 - k * y
+        if demi > 0.06:
+            m.planche((-demi, y, -0.014), (demi, y, -0.014), long_p / n - 0.01, 0.022, "cypres", dehors=(0, 0, 1), segments=2)
     y = 0.0
     while y < long_p - 0.06:
-        lg = min(0.21, long_p - y + 0.02)
-        x = -long_x / 2
-        while x < long_x / 2 - 0.02:
-            w = min(m.r.uniform(0.09, 0.2), long_x / 2 - x)
-            if long_x / 2 - x - w < 0.05:
-                w = long_x / 2 - x
+        lg = min(0.21 if pas < 0.2 else pas + 0.05, long_p - y + 0.02)
+        demi = long_x / 2 - k * y
+        x = -demi
+        while x < demi - 0.02:
+            w = min(m.r.uniform(*large), demi - x)
+            if demi - x - w < 0.05:
+                w = demi - x
             j = m.r.uniform(-0.012, 0.012)
             e = m.r.uniform(0.010, 0.019)
             profil = [(y - 0.008 + j, 0.007), (y + lg, 0.0), (y + lg, 0.004), (y - 0.008 + j, 0.007 + e)]
@@ -174,30 +182,58 @@ def bardeaux(m, long_x, long_p, mat="bardeau", pas=0.165):
         y += pas
 
 
-def tole(m, long_x, long_p, mat="tole"):
-    """Couverture de tôles ondulées, même repère que bardeaux()."""
-    for i in range(max(2, int(long_p / 0.55))):
-        y = (i + 0.5) * long_p / max(2, int(long_p / 0.55))
-        m.planche((-long_x / 2, y, -0.04), (long_x / 2, y, -0.04), 0.1, 0.05, "cypres", dehors=(0, 0, 1), segments=2)
-    larg = 0.78
-    nf = max(1, int(math.ceil(long_x / (larg - 0.06))))
-    w = (long_x + 0.06 * (nf - 1)) / nf
+def tole(m, long_x, long_p, mat="tole", k=0.0, rouille=0.34, pts_onde=6):
+    """Couverture de tôles ondulées, même repère que bardeaux() : des feuilles de 76 cm qui se recouvrent, ondes dans le sens
+    de la pente, les unes encore grises, les autres rouillées."""
+    from mathutils import Vector
+    pas = MATIERES["tole_ondulee"]["pas"]
+    nl = max(2, int(long_p / 0.7) + 1)
+    for i in range(nl):                                                        # pannes
+        y = 0.04 + i * (long_p - 0.1) / (nl - 1)
+        demi = long_x / 2 - k * y
+        if demi > 0.06:
+            m.planche((-demi, y, -0.04), (demi, y, -0.04), 0.09, 0.045, "cypres", dehors=(0, 0, 1), segments=1)
+    haut = lambda x: long_p if k <= 0 else min(long_p, (long_x / 2 - abs(x)) / k + 0.03)
+    larg, pose = 0.76, 0.70
+    nf = max(1, int(math.ceil((long_x - (larg - pose)) / pose - 1e-6)))
+    nr = max(1, int(math.ceil(long_p / 2.4)))
     for i in range(nf):
-        x = -long_x / 2 + i * (w - 0.06)
-        for k, (y0, y1) in enumerate(((0.0, long_p * 0.52), (long_p * 0.5, long_p)) if long_p > 2.2 else ((0.0, long_p),)):
-            z = 0.004 + (i % 2) * 0.006 + k * 0.012 + m.r.uniform(-0.002, 0.004)
-            ondes = max(4, int(round(w / 0.076)))
-            pts = [(x + w * s / (ondes * 6), z + 0.011 * (1 + math.cos(2 * PI * s / 6))) for s in range(ondes * 6 + 1)]
-            profil = pts + [(a, b - 0.0025) for a, b in reversed(pts)]
-            m.prisme(profil, y0 + m.r.uniform(-0.015, 0.01), y1, "xz", mat, fil=(0, 1, 0), var=0.22, biseau=0.0, lisse=True)
+        x0 = -long_x / 2 + i * pose
+        xb = min(x0 + larg, long_x / 2)
+        if i == nf - 1:
+            x0 = min(x0, long_x / 2 - 0.3)
+        for r in range(nr):
+            y0 = r * long_p / nr + m.r.uniform(-0.02, 0.012)
+            y1 = min(long_p, (r + 1) * long_p / nr + 0.09) + m.r.uniform(-0.012, 0.008)
+            z = 0.002 + (i % 2) * 0.006 + r * 0.011 + m.r.uniform(-0.002, 0.004)
+            leve = m.r.uniform(0.012, 0.035) if m.r.random() < 0.07 else 0.0           # coin soulevé par le vent
+            n = max(2, int(round((xb - x0) / (pas / pts_onde))))
+            sections = []
+            for j in range(n + 1):
+                x = x0 + j * pas / pts_onde
+                if x > xb + 1e-6:
+                    break
+                yt = min(y1, haut(x))
+                if yt < y0 + 0.02:
+                    if sections:
+                        break
+                    continue
+                zz = z + 0.011 * (1 + math.cos(2 * PI * j / pts_onde))
+                zb = zz + leve * max(0.0, 1 - j * pas / pts_onde / 0.3)
+                sections.append([(x, y0, zb - 0.0025), (x, yt, zz - 0.0025), (x, yt, zz), (x, y0, zb)])
+            if len(sections) < 2:
+                continue
+            feuille = "tole_rouillee" if m.r.random() < rouille else "tole_ondulee"
+            m.loft(sections, feuille, fil=(0, 1, 0), var=0.16, biseau=0.0, lisse=True,
+                   uv=(Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((x0, m.r.uniform(-2.0, 0.0), 0))))
 
 
-def pan_de_toit(m, x_centre, long_x, y_egout, z_egout, y_faite, z_faite, mat):
-    """Un pan entre l'égout (y_egout, z_egout) et le faîte ; vers +y ou -y selon l'ordre."""
+def pan_de_toit(m, x_centre, long_x, y_egout, z_egout, y_faite, z_faite, mat, k=0.0, **kw):
+    """Un pan entre l'égout (y_egout, z_egout) et le faîte ; vers +y ou -y selon l'ordre. k : voir bardeaux()."""
     dy, dz = y_faite - y_egout, z_faite - z_egout
     long_p, pente = math.hypot(dy, dz), math.atan2(dz, abs(dy))
     d = m.depuis()
-    (tole if mat == "tole" else bardeaux)(m, long_x, long_p)
+    (tole if mat == "tole" else bardeaux)(m, long_x, long_p, k=k, **kw)
     m.transforme(d, T(x_centre, y_egout, z_egout, rz=0.0 if dy > 0 else PI, rx=pente))
 
 
@@ -235,7 +271,7 @@ def assises_brique(m, x0, x1, y0, y1, z0, z1, mat):
                 if t - s > 0.035:
                     j1 = m.r.uniform(-.004, .004)
                     args = (s, t, fixe - ep / 2 + j1, fixe + ep / 2 + j1) if long_x else (fixe - ep / 2 + j1, fixe + ep / 2 + j1, s, t)
-                    m.boite(*args, z0 + i * h, z0 + (i + 1) * h - j, mat, var=0.3)
+                    m.boite(*args, z0 + i * h, z0 + (i + 1) * h - j, mat, var=0.3, biseau=0.0)     # 12 triangles par brique
                 u += lg + j
         if d:
             rang(x0, x1, y0 + ep / 2, True), rang(x0, x1, y1 - ep / 2, True)
@@ -407,8 +443,9 @@ def maison(m, v):
         rives(m, x, 0.0, F + H + 0.09, ymil, z_haut + 0.02, v["boiseries"])
         rives(m, x, D + arr, F + H + 0.09 - arr * t, ymil, z_haut + 0.02, v["boiseries"])
     zf = z_haut + 0.07 - 0.07 * t
-    m.planche((-long_x / 2, ymil - 0.07, zf), (long_x / 2, ymil - 0.07, zf), 0.17, 0.02, "cypres_sombre", dehors=(0, -t, 1))
-    m.planche((-long_x / 2, ymil + 0.07, zf), (long_x / 2, ymil + 0.07, zf), 0.17, 0.02, "cypres_sombre", dehors=(0, t, 1))
+    mf = "tole_ondulee" if toit == "tole" else "cypres_sombre"
+    m.planche((-long_x / 2, ymil - 0.07, zf), (long_x / 2, ymil - 0.07, zf), 0.17, 0.02, mf, dehors=(0, -t, 1))
+    m.planche((-long_x / 2, ymil + 0.07, zf), (long_x / 2, ymil + 0.07, zf), 0.17, 0.02, mf, dehors=(0, t, 1))
     for y0, z0, y1, z1 in ((0.0, F + H, ymil, faite), (D + arr, F + H - arr * t, ymil, faite)):
         m.collision_points([(x, y, z + dz) for x in (-long_x / 2, long_x / 2) for y, z in ((y0, z0), (y1, z1)) for dz in (-0.05, 0.12)])
     if g:
@@ -451,17 +488,17 @@ def maison(m, v):
     place(m, debut, nc, T(0, -(D - g) / 2, 0))                               # centre l'emprise sur l'origine
 
 
-def garde_corps(m, x0, y0, x1, y1, z, mat):
+def garde_corps(m, x0, y0, x1, y1, z, mat, biseau=0.004, pas=0.14):
     L = math.hypot(x1 - x0, y1 - y0)
     if L < 0.25:
         return
     for dz, w in ((0.93, 0.085), (0.15, 0.05)):
         m.planche((x0, y0, z + dz), (x1, y1, z + dz), w, 0.05, mat, dehors=(0, 0, 1), segments=2)
-    n = max(2, int(L / 0.14))
+    n = max(2, int(L / pas))
     for i in range(n):
         t = (i + 0.5) / n
         x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-        m.boite(x - 0.018, x + 0.018, y - 0.018, y + 0.018, z + 0.176, z + 0.904, mat, biseau=0.004)
+        m.boite(x - 0.018, x + 0.018, y - 0.018, y + 0.018, z + 0.176, z + 0.904, mat, biseau=biseau)
     m.collision(min(x0, x1) - 0.04, max(x0, x1) + 0.04, min(y0, y1) - 0.04, max(y0, y1) + 0.04, z, z + 0.96)
 
 
@@ -651,17 +688,67 @@ def caisse(m, v):
         y = -ly / 2 + (i + 0.5) * ly / nf
         m.planche((-lx / 2 + e, y, 0.012), (lx / 2 - e, y, 0.012), ly / nf - 0.006, 0.018, mat, dehors=(0, 0, 1))
         if v["couvercle"]:
+            d_ = m.depuis()
             m.planche((-lx / 2 - 0.006, y, h + 0.01), (lx / 2 + 0.006, y, h + 0.01), ly / nf - 0.006, 0.018, mat, dehors=(0, 0, 1))
+            if v["charniere"]:
+                partie(m, d_, "couvercle")
     for sx in (-1, 1):
         for sy in (-1, 1):
             m.planche((sx * (lx / 2 - ta / 2), sy * (ly / 2 + 0.008), 0.004), (sx * (lx / 2 - ta / 2), sy * (ly / 2 + 0.008), h - 0.004), ta, 0.015, mat, dehors=(0, sy, 0))
         if v["couvercle"]:
+            d_ = m.depuis()
             m.planche((sx * (lx / 2 - ta), -ly / 2 - 0.004, h + 0.026), (sx * (lx / 2 - ta), ly / 2 + 0.004, h + 0.026), ta, 0.012, mat, dehors=(0, 0, 1))
+            for y_ in (-ly / 2 + 0.035, 0.0, ly / 2 - 0.035):
+                m.rivet((sx * (lx / 2 - ta), y_, h + 0.031), (0, 0, 1), "fer_rouille", 0.0055)
+            if v["charniere"]:
+                partie(m, d_, "couvercle")
         for k in range(n):                                                    # têtes de clous
             for dz in (-0.25, 0.25):
                 z = (k + 0.5 + dz) * h / n
                 for sy in (-1, 1):
                     m.tube([(sx * (lx / 2 - ta / 2), sy * (ly / 2 + 0.0155), z), (sx * (lx / 2 - ta / 2), sy * (ly / 2 + 0.018), z)], 0.0045, "fer_rouille", 6, casse=False, lisse=False)
+    if v["charniere"] and v["couvercle"]:                                       # pentures derrière, moraillon devant
+        for x in (-lx * 0.27, lx * 0.27):
+            m.boite(x - 0.018, x + 0.018, ly / 2 + 0.0165, ly / 2 + 0.0205, h - 0.13, h - 0.004, "fer_rouille")
+            m.tube([(x - 0.024, ly / 2 + 0.02, h + 0.002), (x + 0.024, ly / 2 + 0.02, h + 0.002)], 0.006, "fer_rouille", 8)
+            d_ = m.depuis()
+            m.boite(x - 0.018, x + 0.018, ly / 2 - 0.13, ly / 2 + 0.014, h + 0.0325, h + 0.036, "fer_rouille")
+            m.boite(x - 0.018, x + 0.018, ly / 2 + 0.012, ly / 2 + 0.018, h + 0.002, h + 0.0335, "fer_rouille")
+            for y_ in (ly / 2 - 0.108, ly / 2 - 0.058, ly / 2 - 0.012):        # clous forgés de la penture
+                m.rivet((x + m.r.uniform(-.004, .004), y_, h + 0.036), (0, 0, 1), "fer", 0.0075)
+            partie(m, d_, "couvercle")
+            for z_ in (h - 0.11, h - 0.065, h - 0.022):
+                m.rivet((x + m.r.uniform(-.004, .004), ly / 2 + 0.0205, z_), (0, 1, 0), "fer", 0.0075)
+        d_ = m.depuis()
+        m.boite(-0.022, 0.022, -ly / 2 - 0.014, -ly / 2 - 0.0095, h - 0.055, h + 0.032, "fer_rouille")
+        m.boite(-0.022, 0.022, -ly / 2 - 0.012, -ly / 2 + 0.05, h + 0.0325, h + 0.036, "fer_rouille")
+        for y_ in (-ly / 2 + 0.008, -ly / 2 + 0.036):
+            m.rivet((0, y_, h + 0.036), (0, 0, 1), "fer", 0.0075)
+        partie(m, d_, "couvercle")
+        m.boite(-0.028, 0.028, -ly / 2 - 0.0125, -ly / 2 - 0.0085, h - 0.078, h - 0.028, "fer", biseau=0.0012)
+        for sx in (-1, 1):
+            for z_ in (h - 0.071, h - 0.035):
+                m.rivet((sx * 0.02, -ly / 2 - 0.0125, z_), (0, -1, 0), "fer_rouille", 0.0048)
+        m.tube([(0, -ly / 2 - 0.007, h - 0.045), (0, -ly / 2 - 0.026, h - 0.045)], 0.007, "fer_rouille", 8)
+        m.tube([(-0.009, -ly / 2 - 0.009, h - 0.048), (-0.007, -ly / 2 - 0.022, h - 0.036), (0.007, -ly / 2 - 0.022, h - 0.036), (0.009, -ly / 2 - 0.009, h - 0.048)], 0.0042, "fer", 6)
+        for sx in (-1, 1):
+            for y_ in (-0.078, 0.078):                                           # nœuds d'arrêt des poignées
+                m.tour([(0, 0.0), (0.017, 0.004), (0.019, 0.016), (0.012, 0.028), (0, 0.03)], 10, "corde", centre=(sx * (lx / 2 - 0.004) if sx > 0 else sx * (lx / 2 + 0.026), y_, h * 0.66), axe="x", biseau=0.0)
+        for sx in (-1, 1):                                                       # poignées de corde sur les côtés
+            pts = [(sx * (lx / 2 + 0.004 + 0.042 * math.sin(PI * u)), -0.078 + 0.156 * u, h * (0.66 - 0.13 * math.sin(PI * u) ** 0.8)) for u in (i / 14 for i in range(15))]
+            m.tube(pts, 0.012, "corde", 10, var=0.25)
+    if v["charniere"]:                                                           # cornières clouées aux angles, étiquette d'expédition
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                xa, ya = sx * (lx / 2 + 0.0035), sy * (ly / 2 + 0.0165)
+                m.boite(*sorted((xa - sx * 0.05, xa)), *sorted((ya - sy * 0.0012, ya + sy * 0.002)), 0.004, 0.05, "fer_rouille", biseau=0.001)
+                m.rivet((xa - sx * 0.035, ya + sy * 0.002, 0.026), (0, sy, 0), "fer", 0.006)
+        d_ = m.depuis()
+        m.boite(-0.055, 0.055, -0.0006, 0.0006, -0.032, 0.032, "toile_blanche", biseau=0.0)
+        m.texte("N° 27 — N.O.", (0, -0.0008, -0.008), 0.017, "charbon", 0.1, epais=0.001, serif=False)
+        m.transforme(d_, T(lx * 0.2, ly / 2 + 0.001, h * 0.42, rz=PI + 0.0))
+    if v["marque"]:
+        m.texte(v["marque"], (0, -ly / 2 - 0.0016, h * 0.45), min(0.062, lx * 1.0 / max(4, len(v["marque"]))), "charbon", lx - 2 * ta - 0.11, epais=0.0016, serif=False)
     if v["cerclage"]:
         for z in (h * 0.18, h * 0.82):
             for y in (-ly / 2 - 0.0175, ly / 2 + 0.0175):
@@ -671,13 +758,23 @@ def caisse(m, v):
 
 GAB_CAISSE = Gabarit("caisse", "Caisse de planches clouées (cassable)",
     dict(largeur=nombre(0.7, 0.25, 1.6, "en m"), profondeur=nombre(0.46, 0.2, 1.2, "en m"), hauteur=nombre(0.44, 0.15, 1.2, "en m"),
-         bois=choix("pin", BOIS, "matière"), couvercle=oui(True, "couvercle cloué"), a_jour=oui(False, "planches espacées (cageot)"), cerclage=oui(False, "feuillards de fer")),
-    6000, True, caisse_dims, caisse)
+         bois=choix("pin", BOIS, "matière"), couvercle=oui(True, "couvercle cloué"), a_jour=oui(False, "planches espacées (cageot)"), cerclage=oui(False, "feuillards de fer"),
+         charniere=oui(False, "couvercle sur pentures, moraillon et poignées de corde"),
+         marque=texte("", 12, "marque au pochoir sur la face (nom inventé) ; vide : aucune")),
+    10000, True, caisse_dims, caisse)
 
 
 # ------------------------------------------------------------------ tonneau
 def tonneau_dims(v):
     return (v["diametre"] + 0.01, v["diametre"] + 0.01, v["hauteur"])
+
+
+def texte_plat(m, t, centre, h, large):
+    """Lettres noires au pochoir, couchées sur un fond horizontal (lisibles depuis -y)."""
+    d = m.depuis()
+    m.texte(t, (0, 0, 0), h, "charbon", large, epais=0.0016, serif=False)
+    from mathutils import Matrix
+    m.transforme(d, Matrix.Translation(centre) @ Matrix.Rotation(-PI / 2, 4, "X"))
 
 
 def tonneau(m, v):
@@ -710,14 +807,26 @@ def tonneau(m, v):
         z, w = f * H, min(0.048, H * 0.06)
         a, b = ray(z) + 0.0008, ray(z + w) + 0.0008
         m.tour([(a, z), (b, z + w), (b + 0.005, z + w), (a + 0.005, z)], 40, v["fer"], fil=(0, 0, 1), uv="cyl_z", lisse=True, var=0.12, biseau=0.0012)
+        for k in range(2):                                             # deux rivets au recouvrement du cercle
+            ang = -1.9 + 0.11 * k + f * 2.2
+            rm = (a + b) / 2 + 0.0052
+            m.rivet((rm * math.cos(ang), rm * math.sin(ang), z + w / 2), (math.cos(ang), math.sin(ang), 0), v["fer"], 0.0065)
+    rb = ray(H * 0.5)                                                  # bonde de bois sur la panse
+    m.tube([(0, -rb + 0.004, H * 0.5), (0, -rb - 0.012, H * 0.5)], 0.03, "cypres_sombre", 16, r1=0.024)
+    m.tube([(0, -rb + 0.002, H * 0.5), (0, -rb - 0.003, H * 0.5)], 0.043, v["fer"], 16)
+    if v["fond_haut"]:                                                 # évent et chevilles du fond
+        for xx, yy, rr_ in ((R * 0.28, R * 0.42, 0.016), (-R * 0.36, -R * 0.33, 0.007), (R * 0.36, -R * 0.3, 0.007)):
+            m.tube([(xx, yy, H - 0.042), (xx, yy, H - 0.034)], rr_, "cypres_sombre", 12, r1=rr_ * 0.85)
+    if v["marque"]:
+        texte_plat(m, v["marque"], (0, -0.015, H - 0.0405 if v["fond_haut"] else 0.04), min(0.044, R * 1.15 / max(3, len(v["marque"])) * 1.6), R * 1.15)
     m.collision_points([(r * math.cos(a), r * math.sin(a), z) for z, r in ((0, r0), (H / 2, R), (H, r0)) for a in (2 * PI * k / 10 for k in range(10))])
 
 
 GAB_TONNEAU = Gabarit("tonneau", "Tonneau ou baril à douves cerclées (cassable)",
     dict(hauteur=nombre(0.9, 0.3, 1.4, "en m"), diametre=nombre(0.64, 0.25, 1.1, "au plus large, en m"), bouge=nombre(0.2, 0.0, 0.3, "renflement : 0 droit, 0.2 normal"),
          cercles=entier(4, 2, 6, "nombre de cercles"), bois=choix("chene", BOIS, "douves"), fer=choix("fer_rouille", ["fer", "fer_rouille", "laiton"], "cercles"),
-         fond_haut=oui(True, "false : tonneau ouvert")),
-    7000, True, tonneau_dims, tonneau)
+         fond_haut=oui(True, "false : tonneau ouvert"), marque=texte("", 12, "marque au pochoir sur le fond (nom inventé) ; vide : aucune")),
+    10000, True, tonneau_dims, tonneau)
 
 
 # ------------------------------------------------------------------ meuble
@@ -745,15 +854,51 @@ def meuble(m, v):
     if g in ("table", "banc"):
         e = 0.035
         c = 0.03 if g == "table" else 0.028
-        plateau(-w / 2, w / 2, -p / 2, p / 2, h, e)
+        bout = 0.075 if g == "table" else 0.0
+        plateau(-w / 2 + bout, w / 2 - bout, -p / 2, p / 2, h, e)
         x, y = w / 2 - 0.08, p / 2 - 0.06
-        pieds(x, y, h - e - 0.001, c, v["tourne"])
+        if v["tourne"]:
+            pieds(x, y, h - e - 0.001, c, True)
+        else:                                                           # pieds évasés (banc) ou fuselés (table), chanfreinés
+            ex, ey = (0.042, 0.028) if g == "banc" else (0.006, 0.004)
+            bas = c * (0.95 if g == "banc" else 0.72)
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    carre = lambda cx, cy, r, z: [(cx - r, cy - r, z), (cx + r, cy - r, z), (cx + r, cy + r, z), (cx - r, cy + r, z)]
+                    milieu = 0.62 if g == "table" else 0.5
+                    m.loft([carre(sx * (x + ex), sy * (y + ey), bas, 0), carre(sx * (x + ex * (1 - milieu)), sy * (y + ey * (1 - milieu)), c, (h - e) * milieu),
+                            carre(sx * x, sy * y, c, h - e - 0.001)], mat, fil=(0, 0, 1), biseau=0.006)
+        for sx in (-1, 1):                                              # chevilles traversantes du plateau
+            for sy in (-1, 1):
+                for dx in ((-0.011, 0.014) if g == "banc" else (0.0,)):
+                    m.tour([(0, -0.004), (0.0095, -0.004), (0.0095, 0.0012), (0.007, 0.0028), (0, 0.0028)], 8, "chene", centre=(sx * x + dx, sy * y, h), var=0.3, biseau=0.0)
+        if bout:
+            for sx in (-1, 1):                                          # emboîtures en bout de plateau, chevillées
+                m.boite(*sorted((sx * w / 2, sx * (w / 2 - bout + 0.002))), -p / 2, p / 2, h - e, h + 0.0008, mat, fil=[0, 1, 0], biseau=0.004)
+                for yy in (-p * 0.32, 0.0, p * 0.32):
+                    m.tour([(0, -0.004), (0.008, -0.004), (0.008, 0.0012), (0.006, 0.0026), (0, 0.0026)], 8, "chene", centre=(sx * (w / 2 - bout / 2), yy, h + 0.0008), var=0.3, biseau=0.0)
+            yt = -y - 0.0125                                            # tiroir de ceinture et son bouton
+            m.boite(-w * 0.19 - 0.005, w * 0.19 + 0.005, yt - 0.0025, yt - 0.0002, h - e - 0.104, h - e - 0.007, "sombre", biseau=0.0)
+            m.boite(-w * 0.19, w * 0.19, yt - 0.009, yt - 0.0005, h - e - 0.099, h - e - 0.012, mat, fil=[1, 0, 0], biseau=0.004)
+            m.tube([(0, yt - 0.008, h - e - 0.056), (0, yt - 0.026, h - e - 0.056)], 0.009, "chene", 10)
+            m.tube([(0, yt - 0.024, h - e - 0.056), (0, yt - 0.04, h - e - 0.056)], 0.017, "chene", 14, r1=0.012)
+        entre_ = x - c + (0.016 if g == "banc" and not v["tourne"] else 0.0)
         for sy in (-1, 1):
-            m.boite(-x + c, x - c, sy * y - 0.012, sy * y + 0.012, h - e - 0.11, h - e - 0.001, mat)
+            m.boite(-entre_, entre_, sy * y - 0.012, sy * y + 0.012, h - e - 0.11, h - e - 0.001, mat)
         for sx in (-1, 1):
             m.boite(sx * x - 0.012, sx * x + 0.012, -y + c, y - c, h - e - 0.11, h - e - 0.001, mat)
+        if not v["tourne"]:                                             # chevilles des ceintures, sur la face des pieds
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    for dz in (0.035, 0.08):
+                        ecart = (0.004 if g == "table" else 0.012)
+                        m.tube([(sx * (x + ecart), sy * (y + c - 0.001), h - e - dz), (sx * (x + ecart), sy * (y + c + 0.0075), h - e - dz)], 0.0068, "cypres_sombre", 8)
         if g == "banc":
-            m.boite(-x + c, x - c, -0.02, 0.02, h * 0.3, h * 0.3 + 0.05, mat)
+            m.boite(-x - 0.012, x + 0.012, -0.02, 0.02, h * 0.3, h * 0.3 + 0.05, mat, fil=[1, 0, 0])
+            for sx in (-1, 1):                                          # entretoise de bout, tenon traversant et sa clavette
+                m.boite(sx * (x + 0.026) - 0.014, sx * (x + 0.026) + 0.014, -y - 0.012, y + 0.012, h * 0.3 - 0.004, h * 0.3 + 0.054, mat, fil=[0, 1, 0])
+                m.boite(*sorted((sx * (x + 0.01), sx * (x + 0.092))), -0.011, 0.011, h * 0.3 + 0.012, h * 0.3 + 0.038, mat, fil=[1, 0, 0], biseau=0.003)
+                m.boite(*sorted((sx * (x + 0.064), sx * (x + 0.078))), -0.007, 0.007, h * 0.3 - 0.002, h * 0.3 + 0.062, "chene", fil=[0, 0, 1], biseau=0.002)
     elif g == "chaise":
         ha = min(0.47, h * 0.52)
         x, y = w / 2 - 0.03, p / 2 - 0.03
@@ -948,12 +1093,24 @@ def seau(m, c, mat):
     x, y, z = c
     for k in range(11):
         a = 2 * PI * k / 11
-        m.tour([(0.105, 0), (0.14, 0.27), (0.122, 0.27), (0.089, 0)], 2, mat, centre=c, a0=a + 0.01, a1=a + 2 * PI / 11 - 0.008, var=0.25, biseau=0.002)
+        m.tour([(0.105, 0), (0.14, 0.27), (0.122, 0.27), (0.089, 0)], 2, "pin" if k == 7 else mat, centre=c, a0=a + 0.01, a1=a + 2 * PI / 11 - 0.008, var=0.25, biseau=0.002)   # une douve remplacée
     m.tour([(0, 0.012), (0.092, 0.012), (0.092, 0.028), (0, 0.028)], 22, mat, centre=c)
     for zz in (0.035, 0.215):
         a, b = 0.105 + 0.035 * zz / 0.27, 0.105 + 0.035 * (zz + 0.022) / 0.27
         m.tour([(a + 0.0008, zz), (b + 0.0008, zz + 0.022), (b + 0.004, zz + 0.022), (a + 0.004, zz)], 28, "fer_rouille", centre=c, lisse=True)
-    m.tube([(x - 0.135, y, z + 0.245), (x - 0.1, y, z + 0.35), (x, y, z + 0.4), (x + 0.1, y, z + 0.35), (x + 0.135, y, z + 0.245)], 0.0055, "fer", 6)
+    for s in (-1, 1):                                                   # deux douves plus hautes, percées : les oreilles
+        m.boite(x + s * 0.139 - 0.009, x + s * 0.139 + 0.009, y - 0.027, y + 0.027, z + 0.262, z + 0.325, mat, biseau=0.006, fil=[0, 0, 1])
+        m.tube([(x + s * 0.149, y, z + 0.303), (x + s * 0.158, y, z + 0.303)], 0.009, "fer_rouille", 8)
+    for zz in (0.046, 0.226):                                           # rivets et recouvrement des cercles
+        rr = 0.105 + 0.035 * zz / 0.27 + 0.0045
+        for da in (0.0, 0.14):
+            a_ = -1.75 + da + zz
+            m.rivet((x + rr * math.cos(a_), y + rr * math.sin(a_), z + zz), (math.cos(a_), math.sin(a_), 0), "fer_rouille", 0.005)
+    d = m.depuis()
+    arc = [(x - 0.156 * math.cos(PI * u / 24), y, z + 0.303 + 0.139 * math.sin(PI * u / 24) ** 0.82) for u in range(25)]
+    m.tube(arc, 0.0055, "fer", 8)
+    m.tour([(0.007, -0.048), (0.014, -0.044), (0.0155, 0.0), (0.014, 0.044), (0.007, 0.048)], 14, "chene", centre=(x, y, z + 0.442), axe="x", lisse=True, biseau=0.0)
+    partie(m, d, "anse")
 
 
 GAB_PUITS = Gabarit("puits", "Puits à margelle, potence et treuil, toit facultatif",
@@ -963,14 +1120,57 @@ GAB_PUITS = Gabarit("puits", "Puits à margelle, potence et treuil, toit faculta
 
 
 # ------------------------------------------------------------------ barque
+def partie(m, debut, nom):
+    """Les pièces créées depuis `debut` forment une partie mobile (ou détachable) de l'objet, exportée à part."""
+    for p in m.pieces[debut:]:
+        p.partie = nom
+
+
+def pagaie(m, bois="cypres"):
+    """Pagaie de pirogue debout : manche suivant z, origine à la main basse, pommeau en T en haut, pelle en bas (face selon x)."""
+    m.tube([(0, 0, -0.3), (0, 0, 0.56)], 0.019, bois, 12, r1=0.017)
+    m.tube([(0, -0.062, 0.575), (0, 0.062, 0.575)], 0.017, bois, 10)
+    sections = []
+    for z, w, e in ((-0.27, 0.019, 0.019), (-0.36, 0.045, 0.015), (-0.46, 0.082, 0.011), (-0.62, 0.095, 0.009), (-0.76, 0.088, 0.007), (-0.83, 0.062, 0.006)):
+        sections.append([(-e, -w * 0.55, z), (0, -w, z), (e * 0.35, -w * 0.55, z), (e, 0, z), (e * 0.35, w * 0.55, z), (0, w, z), (-e, w * 0.55, z), (-e * 1.1, 0, z)])
+    m.loft(sections, bois, fil=(0, 0, 1), biseau=0.0015, var=0.1)
+    for k in range(14):                                                 # prise gainée de ficelle
+        m.tour([(0.0185, -0.0042), (0.0222, 0.0), (0.0185, 0.0042)], 14, "corde", centre=(0, 0, -0.052 + k * 0.008), lisse=True, biseau=0.0)
+    for z in (0.5, 0.516, 0.532):
+        m.tour([(0.0165, -0.006), (0.0205, 0.0), (0.0165, 0.006)], 14, "cuir", centre=(0, 0, z), lisse=True, biseau=0.0)
+    for s_ in (-1, 1):                                                  # arête au milieu de la pelle
+        m.tube([(s_ * 0.016, 0, -0.29), (s_ * 0.0105, 0, -0.5), (s_ * 0.006, 0, -0.74)], 0.008, bois, 6, r1=0.003)
+    m.tube([(0, -0.094, -0.62), (0, -0.03, -0.6)], 0.0035, "fer_rouille", 6)
+    bout = [[(-0.0085, -0.074, -0.79), (0.0085, -0.074, -0.79), (0.0085, 0.074, -0.79), (-0.0085, 0.074, -0.79)],
+            [(-0.0078, -0.0635, -0.832), (0.0078, -0.0635, -0.832), (0.0078, 0.0635, -0.832), (-0.0078, 0.0635, -0.832)]]
+    m.loft(bout, "laiton", fil=(0, 1, 0), biseau=0.0015)                  # bout de pelle ferré de laiton
+    for yy in (-0.045, 0.0, 0.045):
+        for s_ in (-1, 1):
+            m.rivet((s_ * 0.0083, yy, -0.803), (s_, 0, 0), "laiton", 0.0045)
+    for z_ in (-0.205, -0.212, -0.219, -0.226):                           # manche fendu, repris au fil de laiton
+        m.tube([(0.0205 * math.cos(2 * PI * i / 14), 0.0205 * math.sin(2 * PI * i / 14), z_ - 0.006 * i / 14) for i in range(15)], 0.0022, "laiton", 5)
+    for s_ in (-1, 1):                                                    # initiales gravées au couteau sur la pelle
+        d_ = m.depuis()
+        m.texte("J.B.", (0, 0, 0), 0.034, "charbon", 0.09, epais=0.0008, serif=False)
+        m.transforme(d_, T(s_ * 0.0108, 0, -0.71, rz=s_ * PI / 2))
+
+
 def barque_dims(v):
+    if v["style"] == "pagaie":
+        return (0.04, 0.19, 1.43)
     L, l, c = v["longueur"], v["largeur"], v["creux"]
     return (l + 0.08, L + 0.06, c * (1.34 if v["style"] == "pirogue" else 1.2) + 0.04)
 
 
 def barque(m, v):
-    from mathutils import Vector as Vector_
+    from mathutils import Matrix, Vector as Vector_
     L, W, C, mat, st = v["longueur"], v["largeur"], v["creux"], v["bois"], v["style"]
+    if st == "pagaie":                                                          # la pagaie seule, debout sur sa pelle
+        d = m.depuis()
+        pagaie(m, mat)
+        m.transforme(d, T(0, 0, 0.83))
+        m.collision(-0.02, 0.02, -0.095, 0.095, 0, 1.43)
+        return
     ns = 18
     pirogue = st == "pirogue"
 
@@ -1036,6 +1236,47 @@ def barque(m, v):
             for k in range(nb):
                 u = (k + 0.4) / nb
                 m.rivet((sx * (f + (g - f) * u ** 0.7 + 0.006 * (nb - k) - 0.0008), y_de(i), z0 + (z1 - z0) * u), (sx, 0, 0), "fer_rouille", 0.0055)
+    if pirogue:                                                                 # ponts de bout, liston et amarre
+        for i0, i1 in ((0, 3), (ns, ns - 3)):
+            idx = [i0, i0 + (1 if i1 > i0 else -1), i1]
+            bord = [(section(i)[1] - 0.004, y_de(i), section(i)[3] - 0.012) for i in idx]
+            V_ = []
+            for dz in (0.0, 0.022):
+                V_ += [(-x, y, z + dz) for x, y, z in bord] + [(x, y, z + dz) for x, y, z in bord[::-1]]
+            n_ = 6
+            F_ = [list(range(n_))[::-1], [n_ + i for i in range(n_)]] + [[i, (i + 1) % n_, n_ + (i + 1) % n_, n_ + i] for i in range(n_)]
+            m.piece(V_, F_, mat, fil=(0, 1, 0), biseau=0.004, var=0.2)
+            x, y, z = bord[-1]
+            m.boite(-x, x, y - 0.014, y + 0.014, z - 0.03, z - 0.0005, mat, fil=[1, 0, 0])
+        for sx in (-1, 1):
+            m.tube([(sx * (section(i)[1] + 0.016), y_de(i), section(i)[3] - 0.055) for i in range(ns + 1)], 0.014, "cypres_sombre", 6)
+        z1 = section(0)[3]
+        m.tube([(-0.0001, -L / 2 - 0.02, z1 - 0.05), (0, -L / 2 - 0.055, z1 - 0.07), (0.02, -L / 2 - 0.03, z1 - 0.1), (0, -L / 2 - 0.018, z1 - 0.06)], 0.006, "fer_rouille", 8)
+        zf = section(2)[2] + 0.03
+        amarre = [(0.02, -L / 2 - 0.035, z1 - 0.09), (0.05, -L / 2 - 0.02, z1 + 0.02), (0.02, -L / 2 + 0.2, z1 + 0.018), (0.05, y_de(3) + 0.02, z1 - 0.02), (0.08, y_de(4), zf)]
+        m.tube(amarre, 0.0085, "corde", 8, var=0.25)
+        if v["nom"]:                                                                # nom peint lettre par lettre, contre le bordé
+            txt, haut, u = v["nom"], 0.07, 0.5
+            k_ = int(u * nb)
+            ua, ub = k_ / nb, min(1.0, (k_ + 1.06) / nb)
+
+            def borde(y):
+                f, g, z0, z1 = section((y + L / 2) / L * ns)
+                pt = lambda w: (f + (g - f) * w ** 0.7 + 0.006 * (nb - k_), z0 + (z1 - z0) * w)
+                (xa, za), (xb, zb) = pt(ua), pt(ub)
+                t = (u - ua) / (ub - ua)
+                return xa + (xb - xa) * t, za + (zb - za) * t, math.atan2(xb - xa, zb - za)
+            pas = haut * 0.74
+            for sx in (-1, 1):
+                for j, ch in enumerate(txt):
+                    if ch == " ":
+                        continue
+                    y = y_de(5) + sx * (j - (len(txt) - 1) / 2) * pas
+                    x, z, devers = borde(y)
+                    pente = math.atan2(borde(y + 0.02)[0] - borde(y - 0.02)[0], 0.04)
+                    d_ = m.depuis()
+                    m.texte(ch, (0, 0, 0), haut, "peint_blanc", epais=0.0016)
+                    m.transforme(d_, T(sx * (x + 0.0055), y, z, rz=sx * PI / 2 - pente) @ Matrix.Rotation(devers, 4, "X"))
     cote = m.r.choice((-1, 1))                                                  # pièce de tôle clouée sur une voie d'eau
     f, g, z0, z1 = section(ns // 3)
     xp = lambda u: cote * (f + (g - f) * u ** 0.7 + 0.008 * nb)
@@ -1052,7 +1293,15 @@ def barque(m, v):
     m.tube(pts_c, 0.0095, "corde", 6, var=0.2)
     f, g, z0, z1 = section(ns - 4)                                              # écope de fer-blanc
     m.tour([(0, 0), (0.062, 0), (0.072, 0.13), (0.065, 0.13), (0.056, 0.008), (0, 0.008)], 14, "tole", centre=(f * 0.45, y_de(ns - 4), z0 + 0.022), lisse=True)
-    if v["rames"]:                                                              # avirons posés dans la barque, pelle façonnée
+    if v["rames"] and pirogue:                                                  # pagaie posée en travers des bancs
+        d = m.depuis()
+        pagaie(m, "cypres")
+        f, g, z0, z1 = section(ns // 2)
+        h_banc = max(section(int(round(ns * (k + 1) / (v["bancs"] + 1))))[2] for k in range(v["bancs"])) if v["bancs"] else z0
+        zp = (h_banc + C * 0.62 + 0.035) if v["bancs"] else z0 + 0.04
+        m.transforme(d, T(0.06, 0.1, zp, rz=math.radians(2)) @ T(rx=-PI / 2) @ T(rz=PI / 2))
+        partie(m, d, "pagaie")
+    elif v["rames"]:                                                            # avirons posés dans la barque, pelle façonnée
         for sx in (-1, 1):
             f, g, z0, z1 = section(ns // 2)
             a = Vector_((sx * min(f * 0.55, 0.3), L * 0.27, z0 + 0.075))
@@ -1075,8 +1324,8 @@ def barque(m, v):
 
 
 GAB_BARQUE = Gabarit("barque", "Barque de planches : pirogue de bayou ou esquif à tableau",
-    dict(style=choix("pirogue", ["pirogue", "esquif"], "pirogue (deux pointes) ou esquif (arrière plat)"), longueur=nombre(4.2, 2.4, 6.5, "en m"), largeur=nombre(1.0, 0.6, 1.9, "en m"),
-         creux=nombre(0.34, 0.24, 0.65, "hauteur des bords, en m"), bois=choix("cypres", BOIS, "matière"), bancs=entier(2, 0, 4, "nombre de bancs"), rames=oui(False, "deux rames posées")),
+    dict(style=choix("pirogue", ["pirogue", "esquif", "pagaie"], "pirogue (deux pointes), esquif (arrière plat) ou pagaie seule"), longueur=nombre(4.2, 2.4, 6.5, "en m"), largeur=nombre(1.0, 0.6, 1.9, "en m"),
+         creux=nombre(0.34, 0.24, 0.65, "hauteur des bords, en m"), bois=choix("cypres", BOIS, "matière"), bancs=entier(2, 0, 4, "nombre de bancs"), rames=oui(False, "rames posées (pirogue : une pagaie)"), nom=texte("", 16, "nom peint à l'avant d'une pirogue (inventé) ; vide : aucun")),
     45000, True, barque_dims, barque, avant_x=True, salissure="eau")
 
 
@@ -1882,6 +2131,16 @@ GAB_VITRE = Gabarit("vitre", "Carreau de fenêtre ou de vitrine qui vole en écl
 
 
 GABARITS = {g.nom: g for g in (GAB_MAISON, GAB_GRANGE, GAB_CLOTURE, GAB_CAISSE, GAB_TONNEAU, GAB_MEUBLE, GAB_ENSEIGNE, GAB_PUITS, GAB_BARQUE, GAB_CHARRETTE, GAB_VEHICULE, GAB_VITRE)}
+
+import gab_batiments  # noqa: E402  (ces modules reprennent les morceaux ci-dessus)
+import gab_ouvrages   # noqa: E402
+import gab_engins     # noqa: E402
+import gab_objets     # noqa: E402
+import gab_menage     # noqa: E402
+import gab_rue        # noqa: E402
+
+for _module in (gab_batiments, gab_ouvrages, gab_engins, gab_objets, gab_menage, gab_rue):
+    GABARITS.update({g.nom: g for g in _module.FAMILLES})
 
 
 def decrit(nom=None):

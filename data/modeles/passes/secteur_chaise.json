@@ -1,0 +1,15 @@
+{
+ "id": "secteur_chaise",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "5e700090e3dc",
+   "triangles": 1492,
+   "parametres": {
+    "genre": "chaise",
+    "bois": "cypres"
+   }
+  }
+ ]
+}

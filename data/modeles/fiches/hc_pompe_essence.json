@@ -1,0 +1,10 @@
+{
+ "id": "hc_pompe_essence",
+ "famille": "rue",
+ "description": "Pompe à essence à bocal de verre, rouge, marque inventée « CRESCENT ».",
+ "graine": 7853,
+ "parametres": {
+  "genre": "pompe_essence",
+  "texte": "CRESCENT"
+ }
+}

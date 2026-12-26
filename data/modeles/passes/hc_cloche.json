@@ -1,0 +1,14 @@
+{
+ "id": "hc_cloche",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "7e7fc2b96466",
+   "triangles": 1144,
+   "parametres": {
+    "genre": "cloche"
+   }
+  }
+ ]
+}

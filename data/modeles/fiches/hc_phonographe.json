@@ -1,0 +1,10 @@
+{
+ "id": "hc_phonographe",
+ "famille": "menage",
+ "description": "Phonographe à pavillon de laiton et manivelle.",
+ "graine": 6065,
+ "parametres": {
+  "genre": "phonographe",
+  "bois": "chene"
+ }
+}

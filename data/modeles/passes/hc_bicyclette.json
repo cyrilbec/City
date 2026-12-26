@@ -1,0 +1,14 @@
+{
+ "id": "hc_bicyclette",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "2558ff832f05",
+   "triangles": 5950,
+   "parametres": {
+    "genre": "bicyclette"
+   }
+  }
+ ]
+}

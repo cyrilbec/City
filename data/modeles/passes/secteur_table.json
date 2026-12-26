@@ -1,0 +1,18 @@
+{
+ "id": "secteur_table",
+ "passes": [
+  {
+   "passe": 1,
+   "corrections": "première construction",
+   "trace": "65ffe1368804",
+   "triangles": 732,
+   "parametres": {
+    "genre": "table",
+    "largeur": 1.4,
+    "profondeur": 0.8,
+    "hauteur": 0.76,
+    "bois": "cypres"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "hc_nasse",
+ "famille": "rue",
+ "description": "Casier à crabes en grillage avec sa corde et son flotteur.",
+ "graine": 364,
+ "parametres": {
+  "genre": "nasse"
+ }
+}

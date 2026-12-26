@@ -1,0 +1,9 @@
+{
+ "id": "hc_charrue",
+ "famille": "rue",
+ "description": "Charrue à mancherons et versoir de fer.",
+ "graine": 1958,
+ "parametres": {
+  "genre": "charrue"
+ }
+}
