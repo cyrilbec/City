@@ -1,0 +1,141 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un secteur : monde/zones/<NN_nom>/<secteur>.json",
+ "type": "object",
+ "additionalProperties": false,
+ "description": "Mètres, dans le repère du secteur (origine et cap : « place » de la fiche de zone), z vers le haut, angles en radians.",
+ "required": [
+  "format",
+  "zone",
+  "secteur"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "zone": {
+   "type": "integer"
+  },
+  "secteur": {
+   "type": "string",
+   "pattern": "^[a-z0-9_]+$"
+  },
+  "poses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "asset"
+    ],
+    "properties": {
+     "asset": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "mode": {
+      "enum": [
+       "echelle",
+       "dim"
+      ]
+     },
+     "poses": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 4,
+       "maxItems": 7
+      },
+      "description": "[x, y, z, angle, ex, ey, ez] ; une seule échelle si ex = ey = ez ; mode « dim » : longueur, largeur, hauteur en mètres."
+     },
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "fichier": {
+      "type": "string",
+      "description": "Très nombreuses copies : fichier binaire à côté, à la place de « poses »."
+     },
+     "regles": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "collisions": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    }
+   },
+   "description": "Boîtes [x, y, z, demi-tailles…, angles]."
+  },
+  "lampes": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "portes": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "batiments": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "lieux": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "vie": {
+   "type": "object",
+   "description": "gens, marcheurs, chiens, betes, oiseaux, lucioles…"
+  },
+  "sons": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "effets": {
+   "type": "object",
+   "description": "brumes, embruns, fumees, feux, vapeur"
+  },
+  "vehicules": {
+   "type": "object",
+   "description": "garés, trafic, tramway, barques"
+  },
+  "traces": {
+   "type": "object",
+   "description": "routes, sentiers, chenaux, rives"
+  },
+  "depart": {
+   "type": "object"
+  },
+  "passages": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "Changements de carte : disparaissent une fois le secteur posé."
+  },
+  "propre": {
+   "type": "object",
+   "description": "Ce qui n'existe que dans ce secteur (roue à eau, rituel…), lu par son module à lui."
+  }
+ }
+}

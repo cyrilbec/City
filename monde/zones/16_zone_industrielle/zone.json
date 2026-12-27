@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 16,
+ "id": "zone_industrielle",
+ "nom": "Zone industrielle",
+ "blocs": [
+  [
+   "Y21",
+   "AB24"
+  ]
+ ],
+ "ambiance": "data/carte/profils/16_zone_industrielle.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

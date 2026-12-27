@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 1,
+ "id": "hautes_montagnes",
+ "nom": "Hautes montagnes",
+ "blocs": [
+  [
+   "A1",
+   "X8"
+  ]
+ ],
+ "ambiance": "data/carte/profils/01_hautes_montagnes.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "poele_fonte",
+ "nom": "Cuisinière à bois en fonte",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.1,
+  0.731,
+  1.946
+ ],
+ "matiere": "metal",
+ "collision": true,
+ "epoque": "1920",
+ "alias": [
+  "hc_poele"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_poele/hc_poele.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_poele.json"
+ }
+}

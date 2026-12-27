@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 15,
+ "id": "plages",
+ "nom": "Plages",
+ "blocs": [
+  [
+   "AC13",
+   "AH24"
+  ]
+ ],
+ "ambiance": "data/carte/profils/15_plages.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

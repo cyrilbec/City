@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 11,
+ "id": "delta",
+ "nom": "Delta",
+ "blocs": [
+  [
+   "A21",
+   "J28"
+  ]
+ ],
+ "ambiance": "data/carte/profils/11_delta.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

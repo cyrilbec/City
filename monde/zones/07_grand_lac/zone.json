@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 7,
+ "id": "grand_lac",
+ "nom": "Grand lac",
+ "blocs": [
+  [
+   "P13",
+   "T16"
+  ]
+ ],
+ "ambiance": "data/carte/profils/07_grand_lac.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

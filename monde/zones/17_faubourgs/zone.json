@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 17,
+ "id": "faubourgs",
+ "nom": "Faubourgs",
+ "blocs": [
+  [
+   "U21",
+   "X22"
+  ]
+ ],
+ "ambiance": "data/carte/profils/17_faubourgs.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

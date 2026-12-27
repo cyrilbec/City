@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "numero": 4,
+ "id": "monts_de_la_brume",
+ "nom": "Monts de la Brume",
+ "blocs": [
+  [
+   "P9",
+   "X12"
+  ]
+ ],
+ "ambiance": "data/carte/profils/04_monts_de_la_brume.json",
+ "contenu": "partiel",
+ "migration": "à faire",
+ "secteurs": [
+  {
+   "id": "lac_aux_corbeaux",
+   "nom": "Sentiers, cabane, chute et lac",
+   "etat": "à part",
+   "place": null,
+   "taille_m": [
+    1411,
+    866
+   ],
+   "debord_m": 0,
+   "origine": {
+    "atelier": [
+     "tools/montagne_plan.py",
+     "tools/montagne_batis.py",
+     "tools/montagne_export.py",
+     "tools/montagne_vie.py"
+    ],
+    "donnees": [
+     "unreal/VieuxCarre/Data/montagne/montagne.json",
+     "unreal/VieuxCarre/Data/montagne/inst"
+    ],
+    "importeur": [
+     "unreal/scripts/montagne.py"
+    ],
+    "greffons": [
+     "VCMontagne"
+    ],
+    "carte_essai": "/Game/Montagne/L_Montagne",
+    "doc": "docs/MONTAGNE.md"
+   }
+  }
+ ]
+}

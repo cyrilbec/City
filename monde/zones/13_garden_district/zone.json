@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "numero": 13,
+ "id": "garden_district",
+ "nom": "Garden District",
+ "blocs": [
+  [
+   "R21",
+   "T24"
+  ]
+ ],
+ "ambiance": "data/carte/profils/13_garden_district.json",
+ "contenu": "partiel",
+ "migration": "à faire",
+ "secteurs": [
+  {
+   "id": "avenue",
+   "nom": "Avenue, manoirs et tramway",
+   "etat": "posé",
+   "place": "unreal/VieuxCarre/Data/zones.json#garden",
+   "debord_m": 0,
+   "origine": {
+    "atelier": [
+     "tools/gd_export.py",
+     "tools/gd_manoirs.py",
+     "tools/gd_lieux.py",
+     "tools/gd_tram.py"
+    ],
+    "donnees": [
+     "unreal/VieuxCarre/Data/garden/garden.json"
+    ],
+    "importeur": [
+     "unreal/scripts/garden.py"
+    ],
+    "greffons": [
+     "VCGarden"
+    ],
+    "carte_essai": "/Game/Garden/L_GardenDistrict",
+    "doc": "docs/GARDEN.md"
+   }
+  }
+ ]
+}

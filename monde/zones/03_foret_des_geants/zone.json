@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 3,
+ "id": "foret_des_geants",
+ "nom": "Forêt des géants",
+ "blocs": [
+  [
+   "A9",
+   "L11"
+  ]
+ ],
+ "ambiance": "data/carte/profils/03_foret_des_geants.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

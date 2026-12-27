@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "numero": 10,
+ "id": "bayou",
+ "nom": "Bayou",
+ "blocs": [
+  [
+   "R17",
+   "AB20"
+  ]
+ ],
+ "ambiance": "data/carte/profils/10_bayou.json",
+ "contenu": "partiel",
+ "migration": "à faire",
+ "secteurs": [
+  {
+   "id": "village",
+   "nom": "Village du bayou",
+   "etat": "posé",
+   "place": "unreal/VieuxCarre/Data/zones.json#bayou",
+   "debord_m": 10,
+   "origine": {
+    "atelier": [
+     "tools/bayou_plan.py",
+     "tools/bayou_relief.py",
+     "tools/bayou_blender.py",
+     "tools/bayou_export.py"
+    ],
+    "donnees": [
+     "unreal/VieuxCarre/Data/bayou/plan.json",
+     "unreal/VieuxCarre/Data/bayou/grille.bin",
+     "unreal/VieuxCarre/Data/bayou/semis",
+     "unreal/VieuxCarre/Data/bayou/objets.json",
+     "unreal/VieuxCarre/Data/bayou/rituel.json",
+     "unreal/VieuxCarre/Data/bayou/faune.json"
+    ],
+    "importeur": [
+     "unreal/scripts/bayou.py",
+     "unreal/scripts/bayou_rituel.py"
+    ],
+    "greffons": [
+     "VCBayou"
+    ],
+    "carte_essai": "/Game/Bayou/L_Bayou",
+    "doc": "docs/BAYOU.md"
+   }
+  }
+ ]
+}

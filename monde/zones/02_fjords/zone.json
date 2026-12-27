@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 2,
+ "id": "fjords",
+ "nom": "Fjords",
+ "blocs": [
+  [
+   "Y1",
+   "AH12"
+  ]
+ ],
+ "ambiance": "data/carte/profils/02_fjords.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

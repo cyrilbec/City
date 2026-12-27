@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 9,
+ "id": "prairies_fleuries",
+ "nom": "Prairies fleuries",
+ "blocs": [
+  [
+   "M17",
+   "Q20"
+  ]
+ ],
+ "ambiance": "data/carte/profils/09_prairies_fleuries.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

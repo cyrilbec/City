@@ -1,0 +1,260 @@
+"""Structure cible du projet (monde/) : lecture des zones rectangulaires et contrôle des fiches. Voir docs/STRUCTURE.md.
+
+    python tools/structure.py                contrôle tout ; code 1 s'il y a une erreur
+    python tools/structure.py zones          tableau des zones : rectangle, surface, contenu, état
+    python tools/structure.py ou 902 1242    zone, bloc et voisines d'un point de la carte (mètres)
+
+Lecture seule. Un rectangle est fait de blocs entiers de 500 m (tools/carte_blocs.py) : chaque bloc du monde a une zone et une seule.
+"""
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "tools"))
+import carte_blocs as B  # noqa: E402
+
+MONDE = RACINE / "monde"
+
+
+def lire(f):
+    return json.loads((RACINE / f).read_text(encoding="utf-8"))
+
+
+def colonne(nom):
+    """Inverse de carte_blocs.nom_col : A = 0, AA = 26, ZZ = -1."""
+    for c in range(B.COL_MIN, B.COL_MAX):
+        if B.nom_col(c) == nom:
+            return c
+    raise ValueError("colonne inconnue : " + nom)
+
+
+def bloc(nom):
+    c, lig = re.fullmatch(r"([A-Z]+)(\d+)", nom).groups()
+    return colonne(c), int(lig)
+
+
+def zones():
+    """Les fiches, avec « rects » (colonne, ligne, colonne, ligne) et « boites » (x0, y0, x1, y1 en mètres)."""
+    res = []
+    for f in sorted((MONDE / "zones").glob("*/zone.json")):
+        z = json.loads(f.read_text(encoding="utf-8"))
+        z["fichier"] = f
+        z["rects"] = [(*bloc(a), *bloc(b)) for a, b in z["blocs"]]
+        z["boites"] = []
+        for c0, l0, c1, l1 in z["rects"]:
+            x0, _, _, y1 = B.boite(c0, l0)
+            _, y0, x1, _ = B.boite(c1, l1)
+            z["boites"].append((x0, y0, x1, y1))
+        res.append(z)
+    return res
+
+
+def pavage(Z):
+    """{(colonne, ligne): numéro} et les erreurs : bloc sans zone, bloc à deux zones, rectangle à l'envers."""
+    g, err = {}, []
+    for z in Z:
+        for c0, l0, c1, l1 in z["rects"]:
+            if c0 > c1 or l0 > l1:
+                err.append("%s : rectangle à l'envers" % z["nom"])
+            for c in range(c0, c1 + 1):
+                for lig in range(l0, l1 + 1):
+                    if (c, lig) in g:
+                        err.append("bloc %s dans deux zones : %d et %d" % (B.nom_bloc(c, lig), g[c, lig], z["numero"]))
+                    g[c, lig] = z["numero"]
+    vides = [B.nom_bloc(c, lig) for c in range(B.COL_MIN, B.COL_MAX) for lig in range(1, B.LIG_MAX + 1) if (c, lig) not in g]
+    if vides:
+        err.append("%d blocs sans zone : %s" % (len(vides), " ".join(vides[:12])))
+    return g, err
+
+
+def place(s):
+    """Place d'un secteur, lue dans l'ancien fichier tant qu'il fait foi : dict u, v, z, cap, emprise ; None si elle n'est pas choisie."""
+    p = s["place"]
+    if not isinstance(p, str):
+        return p
+    f, cle = p.split("#")
+    d = lire(f)
+    d = d["zones"][cle] if "zones" in d else d[cle]
+    if "emprise_terre" in d:                                         # la ville : son repère est celui d'Unreal
+        return {"u": 0.0, "v": 0.0, "z": d["altitude_sol_m"], "cap": 0.0, "emprise": d["emprise_terre"]}
+    return {k: d[k] for k in ("u", "v", "z", "cap", "emprise")}
+
+
+def ville_vers_carte(u, w):
+    """Repère de la ville (et d'Unreal, au signe de y près) -> carte."""
+    cfg = lire("data/carte/socle.json")["vieux_carre"]
+    cx, cy, ang = lire("out/carte/monde.json")["ville"]["cathedrale"]
+    t = ang - cfg["cap_cathedrale_ville_rad"]
+    du, dw = u - cfg["cathedrale_ville"][0], w - cfg["cathedrale_ville"][1]
+    return cx + math.cos(t) * du - math.sin(t) * dw, cy + math.sin(t) * du + math.cos(t) * dw
+
+
+def coins(p):
+    """Emprise d'un secteur posé, en mètres de la carte."""
+    x0, y0, x1, y1 = p["emprise"]
+    c, s = math.cos(math.radians(p["cap"])), math.sin(math.radians(p["cap"]))
+    return [ville_vers_carte(p["u"] + a * c - b * s, p["v"] + a * s + b * c) for a, b in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+
+
+def depasse(boite, pts):
+    x0, y0, x1, y1 = boite
+    return max(max(x0 - x, x - x1, y0 - y, y - y1, 0.0) for x, y in pts)
+
+
+def schema(nom, donnees, ou):
+    try:
+        import jsonschema
+    except ImportError:
+        return []
+    v = jsonschema.Draft7Validator(json.loads((MONDE / "formats" / nom).read_text(encoding="utf-8")))
+    return ["%s : %s (%s)" % (ou, e.message[:160], "/".join(map(str, e.path)) or "racine") for e in v.iter_errors(donnees)]
+
+
+def controle_zones(Z):
+    err, note = [], []
+    for z in Z:
+        ou = z["fichier"].parent.name
+        err += schema("zone.schema.json", json.loads(z["fichier"].read_text(encoding="utf-8")), ou)
+        if ou != "%02d_%s" % (z["numero"], z["id"]):
+            err.append("%s : le dossier ne correspond pas au numéro et à l'identifiant" % ou)
+        if z["ambiance"] is None:
+            note.append("%s : ambiance à écrire" % ou)
+        elif not (RACINE / z["ambiance"]).is_file():
+            err.append("%s : ambiance absente, %s" % (ou, z["ambiance"]))
+        elif lire(z["ambiance"])["zone"] != z["numero"]:
+            err.append("%s : l'ambiance est celle d'une autre zone" % ou)
+    numeros = [z["numero"] for z in Z]
+    err += ["numéro de zone en double : %d" % n for n in set(numeros) if numeros.count(n) > 1]
+    g, e = pavage(Z)
+    err += e
+    noms = {z["numero"]: z["nom"] for z in Z}
+    ailleurs = 0
+    for p in lire("data/carte/points_interet.json"):
+        ici = g.get(B.case(*p["xy"]))
+        if p.get("zone") and ici != p["zone"]:
+            ailleurs += 1
+            if p["niveau"] == "haut_lieu":
+                err.append("haut lieu %s : dans le rectangle de %s, pas dans celui de %s" % (p["id"], noms.get(ici), noms.get(p["zone"])))
+    note.append("%d points d'intérêt changent de zone (la position fait foi, leur champ « zone » disparaît à la migration)" % ailleurs)
+    return err, note
+
+
+def controle_secteurs(Z):
+    err, note = [], []
+    monde = (RACINE / "out/carte/monde.json").is_file()
+    for z in Z:
+        for s in z["secteurs"]:
+            ou = "%s/%s" % (z["fichier"].parent.name, s["id"])
+            o = s.get("origine", {})
+            for f in o.get("atelier", []) + o.get("donnees", []) + o.get("importeur", []) + ([o["doc"]] if "doc" in o else []):
+                if not (RACINE / f).exists():
+                    err.append("%s : source absente, %s" % (ou, f))
+            for g in o.get("greffons", []):
+                if not (RACINE / "unreal/VieuxCarre/Plugins" / g).is_dir():
+                    err.append("%s : greffon absent, %s" % (ou, g))
+            if (s["etat"] == "posé") != (s["place"] is not None):
+                err.append("%s : « posé » et « place » se contredisent" % ou)
+            if s["place"] is None:
+                x0, y0, x1, y1 = z["boites"][0]
+                a, b = s["taille_m"]
+                if max(a, b) > max(x1 - x0, y1 - y0) or min(a, b) > min(x1 - x0, y1 - y0):
+                    err.append("%s : trop grand pour le rectangle de sa zone" % ou)
+                note.append("%s : place à choisir dans la zone" % ou)
+            elif monde:
+                d = min(depasse(b, coins(place(s))) for b in z["boites"])
+                if d > s["debord_m"]:
+                    err.append("%s : dépasse du rectangle de %.0f m (%.0f permis)" % (ou, d, s["debord_m"]))
+                elif d > 0:
+                    note.append("%s : dépasse de %.0f m, prévu" % (ou, d))
+            f = z["fichier"].parent / (s["id"] + ".json")
+            if f.is_file():
+                err += schema("contenu.schema.json", json.loads(f.read_text(encoding="utf-8")), ou)
+            elif z["migration"] == "faite":
+                err.append("%s : zone migrée sans son contenu %s" % (ou, f.name))
+    if not monde:
+        note.append("out/carte/monde.json absent : emprises non contrôlées (python tools/carte_monde.py)")
+    return err, note
+
+
+def controle_correspondance():
+    """Chaque clé des anciens fichiers de zone a une section d'arrivée."""
+    err = []
+    sections = set(json.loads((MONDE / "formats/contenu.schema.json").read_text(encoding="utf-8"))["properties"])
+    for f, t in json.loads((MONDE / "formats/correspondance.json").read_text(encoding="utf-8")).items():
+        if f == "note" or not (RACINE / f).is_file():
+            continue
+        err += ["%s : clé « %s » sans destination" % (f, k) for k in lire(f) if k not in t]
+        err += ["%s : « %s » envoyé vers une section inconnue, %s" % (f, k, v) for k, v in t.items() if v not in sections]
+    return err
+
+
+def controle_catalogue():
+    err, note, vus, n = [], [], {}, 0
+    for f in sorted((MONDE / "catalogue").glob("*/*.json")):
+        a, n = json.loads(f.read_text(encoding="utf-8")), n + 1
+        ou = "catalogue/%s/%s" % (f.parent.name, f.stem)
+        err += schema("asset.schema.json", a, ou)
+        if (a["famille"], a["id"]) != (f.parent.name, f.stem):
+            err.append("%s : rangé sous un autre nom ou une autre famille" % ou)
+        for nom in {a["id"], *a.get("alias", [])}:
+            if nom in vus:
+                err.append("%s : le nom « %s » est déjà pris par %s" % (ou, nom, vus[nom]))
+            vus[nom] = ou
+        src = a["source"]
+        if "fabrique" in src and not (RACINE / src["fabrique"]).exists():
+            err.append("%s : source absente, %s" % (ou, src["fabrique"]))
+        for p in [src.get("dossier"), a.get("fichiers", {}).get("fbx")]:      # hors dépôt : absent sur une autre machine
+            if p and not (RACINE / p).exists():
+                note.append("%s : %s absent de ce disque" % (ou, p))
+    note.append("%d assets au catalogue" % n)
+    return err, note
+
+
+def controle():
+    Z = zones()
+    err, note = controle_zones(Z)
+    for e, n in (controle_secteurs(Z), (controle_correspondance(), []), controle_catalogue()):
+        err += e
+        note += n
+    for n in note:
+        print("  note   ", n)
+    for e in err:
+        print("  ERREUR ", e)
+    print("%d zones, %d blocs, %d secteurs : %s" % (len(Z), len(pavage(Z)[0]), sum(len(z["secteurs"]) for z in Z), "%d erreurs" % len(err) if err else "tout est bon"))
+    return 1 if err else 0
+
+
+def tableau():
+    for z in zones():
+        km2 = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in z["boites"]) / 1e6
+        x0, y0, x1, y1 = z["boites"][0]
+        t = "%.1f x %.1f km" % ((x1 - x0) / 1000, (y1 - y0) / 1000) if len(z["boites"]) == 1 else "%d rectangles" % len(z["boites"])
+        print("%2d  %-22s %-24s %-15s %6.1f km²  %-9s %s" % (z["numero"], z["nom"], " ".join("%s:%s" % tuple(b) for b in z["blocs"]), t, km2, z["contenu"], z["migration"]))
+
+
+def ou(x, y):
+    Z = zones()
+    g, noms = pavage(Z)[0], {z["numero"]: z["nom"] for z in Z}
+    c, lig = B.case(x, y)
+    n = g.get((c, lig))
+    if n is None:
+        sys.exit("hors du monde")
+    z = next(q for q in Z if q["numero"] == n)
+    voisines = {g.get((a + dc, b + dl)) for (a, b), k in g.items() if k == n for dc, dl in B.BORDS.values()} - {n, None}
+    print("bloc %s, zone %d %s (%s)" % (B.nom_bloc(c, lig), n, z["nom"], z["fichier"].relative_to(RACINE).as_posix()))
+    print("voisines : " + ", ".join(noms[v] for v in sorted(voisines)))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["ou"]:
+        ou(float(a[1]), float(a[2]))
+    elif a[:1] == ["zones"]:
+        tableau()
+    elif a:
+        sys.exit(__doc__)
+    else:
+        sys.exit(controle())

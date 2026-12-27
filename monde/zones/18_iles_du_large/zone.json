@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "numero": 18,
+ "id": "iles_du_large",
+ "nom": "Îles du large",
+ "blocs": [
+  [
+   "ZU1",
+   "ZZ28"
+  ],
+  [
+   "AI1",
+   "AO28"
+  ],
+  [
+   "ZU29",
+   "AO36"
+  ]
+ ],
+ "ambiance": "data/carte/profils/18_iles_du_large.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

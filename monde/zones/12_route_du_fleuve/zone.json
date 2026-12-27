@@ -1,0 +1,47 @@
+{
+ "format": 1,
+ "numero": 12,
+ "id": "route_du_fleuve",
+ "nom": "Route du fleuve",
+ "blocs": [
+  [
+   "K21",
+   "Q24"
+  ]
+ ],
+ "ambiance": "data/carte/profils/12_route_du_fleuve.json",
+ "contenu": "partiel",
+ "migration": "à faire",
+ "secteurs": [
+  {
+   "id": "route",
+   "nom": "Route, digue et maisons de plantation",
+   "etat": "à part",
+   "place": null,
+   "taille_m": [
+    2600,
+    1280
+   ],
+   "debord_m": 0,
+   "origine": {
+    "atelier": [
+     "tools/fleuve_plan.py",
+     "tools/fleuve_export.py",
+     "tools/fleuve_salon.py",
+     "tools/fleuve_portraits.py"
+    ],
+    "donnees": [
+     "unreal/VieuxCarre/Data/fleuve/fleuve.json"
+    ],
+    "importeur": [
+     "unreal/scripts/fleuve.py"
+    ],
+    "greffons": [
+     "VCFleuve"
+    ],
+    "carte_essai": "/Game/Fleuve/L_RouteFleuve",
+    "doc": "docs/FLEUVE.md"
+   }
+  }
+ ]
+}

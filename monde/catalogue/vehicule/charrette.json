@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "charrette",
+ "nom": "Charrette à brancards",
+ "famille": "vehicule",
+ "etat": "provisoire",
+ "dim": [
+  3.0,
+  1.6,
+  1.3
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": true,
+ "solidite": 60,
+ "parties": [
+  "roue_g",
+  "roue_d",
+  "caisse",
+  "brancards"
+ ],
+ "epoque": "1920",
+ "alias": [
+  "charrette"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ }
+}

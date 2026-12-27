@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 8,
+ "id": "pinedes_et_tourbieres",
+ "nom": "Pinèdes et tourbières",
+ "blocs": [
+  [
+   "U13",
+   "AB16"
+  ]
+ ],
+ "ambiance": "data/carte/profils/08_pinedes_et_tourbieres.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

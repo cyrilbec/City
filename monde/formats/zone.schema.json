@@ -1,0 +1,167 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Fiche de zone : monde/zones/<NN_nom>/zone.json",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "numero",
+  "id",
+  "nom",
+  "blocs",
+  "ambiance",
+  "contenu",
+  "migration",
+  "secteurs"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "numero": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9_]+$"
+  },
+  "nom": {
+   "type": "string"
+  },
+  "blocs": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Z]{1,2}[0-9]{1,2}$"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "minItems": 1,
+   "description": "Rectangles : bloc du coin nord-ouest, bloc du coin sud-est, compris (blocs de 500 m de tools/carte_blocs.py)."
+  },
+  "ambiance": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Profil d'ambiance (sol, flore, faune, sons, météo) ; null : à écrire."
+  },
+  "contenu": {
+   "enum": [
+    "maquette",
+    "partiel",
+    "ville",
+    "complet"
+   ]
+  },
+  "migration": {
+   "enum": [
+    "à faire",
+    "en cours",
+    "faite"
+   ]
+  },
+  "secteurs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "nom",
+     "etat",
+     "place",
+     "debord_m"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "nom": {
+      "type": "string"
+     },
+     "etat": {
+      "enum": [
+       "à part",
+       "posé"
+      ]
+     },
+     "place": {
+      "description": "Origine du secteur : {u, v, z, cap, emprise} dans le repère de la ville, ou « fichier#clé » tant que l'ancien fichier fait foi ; null : pas encore choisie.",
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "required": [
+         "u",
+         "v",
+         "z",
+         "cap",
+         "emprise"
+        ]
+       }
+      ]
+     },
+     "taille_m": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "debord_m": {
+      "type": "number",
+      "description": "De combien l'emprise peut dépasser du rectangle ; la voisine s'écarte."
+     },
+     "origine": {
+      "type": "object",
+      "description": "D'où vient le contenu avant migration ; retiré à la fin.",
+      "properties": {
+       "atelier": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "donnees": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "importeur": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "greffons": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "carte_essai": {
+        "type": "string"
+       },
+       "doc": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

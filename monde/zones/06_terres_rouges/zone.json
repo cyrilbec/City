@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 6,
+ "id": "terres_rouges",
+ "nom": "Terres rouges",
+ "blocs": [
+  [
+   "A12",
+   "L20"
+  ]
+ ],
+ "ambiance": "data/carte/profils/06_terres_rouges.json",
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}

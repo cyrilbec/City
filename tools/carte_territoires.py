@@ -1,6 +1,7 @@
 """La grande carte avec l'étendue réelle de chaque zone et ce qui y est construit dans Unreal.
 
-    python tools/carte_territoires.py      -> out/carte/monde_territoires.png   (environ 30 s, sans Blender ni Unreal)
+    python tools/carte_territoires.py              -> out/carte/monde_territoires.png   (quelques secondes, sans Blender ni Unreal)
+    python tools/carte_territoires.py rectangles   -> out/carte/monde_rectangles.png    (zones de travail de monde/zones/)
 
 Étendue : le milieu de chaque case de out/carte/monde.npz et la correspondance ZONE_DE de carte_blocs.py ; le Garden District, qui n'a
 pas de milieu à lui, est le couloir de son avenue. Contours lissés : les vraies limites sont des fondus de 500 à 800 m.
@@ -262,5 +263,61 @@ def main():
     print(SORTIE / "monde_territoires.png", page.size, {NOMS[n]: round(v, 1) for n, v in km2.items()})
 
 
+def rectangles():
+    """Les zones de travail : rectangles de blocs entiers (monde/zones/, tools/structure.py) sur le terrain naturel."""
+    import structure
+    Z = structure.zones()
+    coul = COULEURS
+    coul.setdefault(19, (170, 96, 120))
+    im = fond()
+    carte, P = extrait(im, np.zeros(im.shape[:2], np.uint8), (X0, Y0, X1, Y1), LARGE)
+    voile = Image.new("RGBA", carte.size, (0, 0, 0, 0))
+    v = ImageDraw.Draw(voile)
+    for z in Z:
+        for x0, y0, x1, y1 in z["boites"]:
+            v.rectangle((*P((x0, y1)), *P((x1, y0))), fill=(*coul[z["numero"]], 40 if z["numero"] == 18 else 92))
+    carte = Image.alpha_composite(carte.convert("RGBA"), voile).convert("RGB")
+    d = ImageDraw.Draw(carte)
+    traces(d, P, 1.0)
+    for z in Z:
+        for x0, y0, x1, y1 in z["boites"]:
+            a, b = P((x0, y1)), P((x1, y0))
+            d.rectangle((*a, *b), outline=ENCRE, width=9)
+            d.rectangle((a[0] + 2, a[1] + 2, b[0] - 2, b[1] - 2), outline=CREME, width=4)
+    for z in Z:
+        for s in z["secteurs"]:
+            p = structure.place(s)
+            if p:
+                cadre(d, P, structure.coins(p), 0.7)
+    noms = {z["numero"]: z["nom"] for z in Z}
+    NOMS.update(noms)
+    for z in Z:
+        n = z["numero"]
+        x0, y0, x1, y1 = z["boites"][-1]
+        px, py = P(((x0 + x1) / 2, (y0 + y1) / 2))
+        larg, haut = (x1 - x0) * LARGE / (X1 - X0), (y1 - y0) * LARGE / (X1 - X0)
+        if larg < 300:                                               # petit rectangle : le numéro, au coin
+            q = P((x0, y1))
+            pastille(d, q[0] + 34, q[1] + 34, n, 25)
+        else:
+            nom(d, px, py, n, 46 if larg > 480 else 38)
+    d.text((70, 90), "Les dix-neuf zones de travail", font=police(84, "g"), fill=CREME, anchor="lm", stroke_width=5, stroke_fill=ENCRE)
+    pas, col = 74, 7
+    page = Image.new("RGB", (LARGE, carte.height + 190 + pas * col + 90), (238, 226, 198))
+    page.paste(carte, (0, 0))
+    d = ImageDraw.Draw(page)
+    y0 = carte.height + 70
+    d.text((60, y0), "Des rectangles de blocs entiers de 500 m, sans trou ni chevauchement. Cadres dorés : ce qui est détaillé et posé.", font=police(42, "i"), fill=(90, 70, 50), anchor="lm")
+    for i, z in enumerate(Z):
+        x, y = 60 + (i // col) * 1050, y0 + 90 + (i % col) * pas
+        b = z["boites"]
+        pastille(d, x + 28, y, z["numero"], 27)
+        d.text((x + 76, y - 14), z["nom"], font=police(38, "g"), fill=ENCRE, anchor="lm")
+        t = "blocs %s à %s, %s x %s km" % (*z["blocs"][0], *(("%g" % (k / 1000)).replace(".", ",") for k in (b[0][2] - b[0][0], b[0][3] - b[0][1])))
+        d.text((x + 76, y + 21), t if len(b) == 1 else "le large : trois bandes à l'ouest, à l'est et au sud", font=police(28), fill=(100, 78, 56), anchor="lm")
+    page.save(SORTIE / "monde_rectangles.png")
+    print(SORTIE / "monde_rectangles.png", page.size)
+
+
 if __name__ == "__main__":
-    main()
+    rectangles() if sys.argv[1:] == ["rectangles"] else main()

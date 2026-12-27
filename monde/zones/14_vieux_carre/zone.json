@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "numero": 14,
+ "id": "vieux_carre",
+ "nom": "Vieux Carré",
+ "blocs": [
+  [
+   "U23",
+   "X24"
+  ]
+ ],
+ "ambiance": "data/carte/profils/14_vieux_carre.json",
+ "contenu": "ville",
+ "migration": "à faire",
+ "secteurs": [
+  {
+   "id": "ville",
+   "nom": "Vieux Carré et cathédrale",
+   "etat": "posé",
+   "place": "data/carte/socle.json#vieux_carre",
+   "debord_m": 150,
+   "origine": {
+    "atelier": [
+     "generate.py",
+     "presets/vieux_carre.json",
+     "cityforge",
+     "blender/build_city.py",
+     "blender/export_unreal.py"
+    ],
+    "donnees": [
+     "unreal/VieuxCarre/Data/portes.json",
+     "unreal/VieuxCarre/Data/commerces.json",
+     "unreal/VieuxCarre/Data/trafic.json",
+     "unreal/VieuxCarre/Data/sons.json"
+    ],
+    "importeur": [
+     "unreal/scripts/importer.py",
+     "unreal/scripts/socle.py"
+    ],
+    "greffons": [
+     "VCCommerces",
+     "VCFoule",
+     "VCAmbiance"
+    ],
+    "carte_essai": "/Game/Ville/L_VieuxCarre",
+    "doc": "docs/UNREAL.md"
+   }
+  }
+ ]
+}

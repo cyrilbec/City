@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "numero": 19,
+ "id": "rive_sud",
+ "nom": "Rive sud",
+ "blocs": [
+  [
+   "K25",
+   "AH28"
+  ]
+ ],
+ "ambiance": null,
+ "contenu": "maquette",
+ "migration": "à faire",
+ "secteurs": []
+}
