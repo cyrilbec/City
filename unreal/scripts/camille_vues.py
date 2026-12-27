@@ -7,7 +7,7 @@ Se lance dans la copie d'essai `out/pilote_carabine/Export/Export.uproject` (jam
     UnrealEditor-Cmd.exe <copie> -run=pythonscript -script=E:/Cities/CityGame/unreal/scripts/camille_vues.py -nullrhi -unattended -nosplash -stdout
 2. Images (avec fenêtre : verrous out/verrous/verrou_ue et verrou), dans out/pilote_carabine/camille/captures/ :
     UnrealEditor.exe <copie> -windowed -ResX=900 -ResY=600 -unattended -nosplash "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/camille_vues.py"
-   VC_FILM=1 : une image sur deux de tirer, recharger et marche, deux angles, dans film_ue/.
+   VC_FILM=1 : une image sur deux de tirer, recharger et marche, deux angles, dans film_ue/ ; VC_CLIPS=marche n'en filme qu'une partie.
 
 Pièges de l'éditeur (le jeu ne les a pas) :
 - poser l'animation par `override_animation_data` puis basculer le mode d'animation, et le faire deux fois : la pose lue et affichée a
@@ -134,14 +134,28 @@ def ecart_os(corps, k, info):
     return pire
 
 
+def sol_uni():
+    """Gris uni : le matériau par défaut porte une grille fixe dans le monde, qui brouille le tapis roulant."""
+    chemin = "/Game/Pilote/M_SolUni"
+    if not EAL.does_asset_exist(chemin):
+        m = unreal.AssetToolsHelpers.get_asset_tools().create_asset("M_SolUni", "/Game/Pilote", unreal.Material, unreal.MaterialFactoryNew())
+        mel = unreal.MaterialEditingLibrary
+        e = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector)
+        e.set_editor_property("constant", unreal.LinearColor(.22, .22, .22, 1))
+        mel.connect_material_property(e, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        mel.recompile_material(m)
+        EAL.save_loaded_asset(m)
+    return unreal.load_asset(chemin)
+
+
 def images():
     film = bool(os.environ.get("VC_FILM"))      # une image sur deux, deux angles, attentes courtes
     global SORTIE, PLAN, VUES
     if film:
         SORTIE = DOSSIER / "film_ue"
         PLAN = [(c, list(range(0, json.loads((DOSSIER / "unreal" / f"A_{ARME}_{c}.json").read_text(encoding="utf-8"))["images"], 2)))
-                for c in ("tirer", "recharger", "marche")]
-        VUES = {v: VUES[v] for v in ("trois_quarts", "gros_plan")}
+                for c in os.environ.get("VC_CLIPS", "tirer,recharger,marche").split(",")]
+        VUES = {v: VUES[v] for v in os.environ.get("VC_VUES", "trois_quarts,gros_plan").split(",")}
     attente, essais = (3, 2) if film else (30, 4)
     SORTIE.mkdir(parents=True, exist_ok=True)
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).new_level("/Game/Pilote/VuesCamille")
@@ -151,6 +165,16 @@ def images():
     sol = acteur(unreal.StaticMeshActor, (0, 0, -1))
     sol.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
     sol.set_actor_scale3d(unreal.Vector(8, 8, 1))
+    bandes = []
+    if film:      # un tapis roulant : sol uni et une bande sombre tous les 50 cm
+        sol.static_mesh_component.set_material(0, sol_uni())
+        for i in range(14):
+            bande = acteur(unreal.StaticMeshActor, (0, 0, -.4))
+            bande.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+            bande.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
+            bande.static_mesh_component.set_material(0, unreal.load_asset("/Engine/EngineMaterials/BlackUnlitMaterial"))
+            bande.set_actor_scale3d(unreal.Vector(5, .04, .01))
+            bandes.append(bande)
     for (tangage, lacet), force in (((-40, -60), 6.0), ((-25, 40), 3.0), ((-20, -150), 2.5)):
         lum = acteur(unreal.DirectionalLight, (0, 0, 300), unreal.Rotator(roll=0, pitch=tangage, yaw=lacet))
         lum.light_component.set_editor_property("intensity", force)
@@ -197,6 +221,10 @@ def images():
         anim = unreal.load_asset(f"/Game/Pilote/Camille/{nom}")
         info = json.loads((DOSSIER / "unreal" / f"{nom}.json").read_text(encoding="utf-8"))
         for k in instants:
+            # marche filmée : le sol défile à la vitesse du clip (déplacer le personnage laisse ses cheveux sur place), un pied qui glisse se voit
+            for i, bande in enumerate(bandes):
+                y = (i * 50 - info.get("vitesse_cm_s", 0) * k / info["ips"] + 300) % 700 - 300
+                bande.set_actor_location(unreal.Vector(0, y, -.4), False, False)
             joue(corps, anim, k / info["ips"])
             yield 6
             joue(corps, anim, k / info["ips"])      # le moteur ne publie la pose qu'à l'application suivante

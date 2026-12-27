@@ -32,7 +32,7 @@ python tools/armes_base_montage.py unreal
 
 - L'arme s'attache à l'os `ik_hand_gun` (et non à la main droite).
 - Chaque FBX a un `.json` : animations de l'arme à lancer (image de départ), événements (coup, douille, cartouche).
-- `marche` n'a pas de déplacement de racine : la vitesse du personnage doit suivre celle du clip d'Epic.
+- `marche` n'a pas de déplacement de racine : la vitesse du personnage doit suivre celle du clip (Camille : 1,4 m/s, voir plus bas).
 - Export en centimètres, os `root` à l'échelle 1 : en mètres, Unreal garde l'échelle 100 à la racine et le personnage est géant.
 - Les os gardent les longueurs du squelette (seul le bassin se déplace), comme le fait Unreal.
 
@@ -71,8 +71,8 @@ Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus ba
 ```powershell
 python tools/armes_camille_copie.py
 & "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
-& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 39 --controle --film 8 --fbx
-python tools/armes_base_planche.py 39 camille
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 46 --controle --film 8 --fbx
+python tools/armes_base_planche.py 46 camille
 ```
 
 Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
@@ -97,8 +97,17 @@ Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
     de son point de contact jusqu'à la limite (`poignet_d`, `poignet_fut`, `poignet_charge`), doigts gauches en biais sur le fût, pince de la
     cartouche assouplie : 65° au plus. Les limites ne valent que pour Camille ; le mannequin donne les mêmes mesures qu'avant.
 
-Restes sur Camille : la pointe de la plaque de couche entre de 3 à 4 cm dans la poitrine (tir, visée, début du rechargement) ; à la marche, grandes
-foulées et haut du corps raide ; un doigt gauche à 1 cm du fût sur certaines images. Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
+40. à 46. La marche refaite (`allure`, réglage `allure` de `PERSOS`) : la marche d'Epic faisait des pas d'un mètre à 160 par minute, buste fixe.
+    Pieds replacés (pas de 74 cm, 120 par minute, 1,4 m/s comme la marche du jeu), jambes recalculées, pied en vol relevé, bassin remis à la
+    hauteur des genoux ; épaules à l'opposé des hanches, regard droit, carabine qui suit le buste avec du retard. Glissement d'un pied posé : 0,1 cm
+    par image en médiane, 4,2 au plus. Images 40 à 46 et film dans Unreal (sol qui défile).
+
+La vitesse du clip est dans son `.json` (`vitesse_cm_s`) : le personnage doit avancer à cette vitesse, ou le rythme de lecture suivre la sienne.
+
+Restes sur Camille : la pointe de la plaque de couche entre de 3 à 4 cm dans la poitrine (tir, visée, début du rechargement) et l'arme de 3 cm dans
+la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. **Torsion des poignets non contrôlée** (seule la pliure l'est) :
+jusqu'à 117° à gauche en visée et au tir, 179° à droite au rechargement, mesurée entre la main et l'avant-bras ; à régler avant d'aller en jeu.
+Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
 
 ### Voir les gestes habillés dans le moteur
 

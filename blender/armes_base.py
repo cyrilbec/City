@@ -76,11 +76,17 @@ PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.0
                       "hausse_epaule": 6, "epaule_g": 9, "regard": 12,      # épaules ménagées : à 15° la clavicule montait à 41° et l'œil ratait la mire
                        "plaque": (-.05, -.025, 0, .025),
                       # l'arme un peu écartée (devant, gauche, haut) : sinon la crosse entre dans la hanche et les côtes
-                      "ecart_marche": (.04, -.06, -.02), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04),
+                      "ecart_marche": (.11, -.13, .012), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04),
                       # poignets (degrés au plus entre avant-bras et métacarpe) : à 80-100° la main faisait la griffe
                       "poignet_d": 65, "poignet_charge": 45, "poignet_fut": 55, "doigts_fut": (.75, -.66, .06),
                       # la pince qui pousse la cartouche, doigts souples (pouce, index, majeur, annulaire, auriculaire)
-                      "pince": ((6, 14, 10), (18, 28, 20), (26, 36, 24), (32, 42, 28), (38, 46, 30))}}
+                      "pince": ((6, 14, 10), (18, 28, 20), (26, 36, 24), (32, 42, 28), (38, 46, 30)),
+                      # marche (voir `allure`) : vitesse de marche du jeu (m/s) et images d'un tour de deux foulées (120 pas par minute) ;
+                      # levee / tangage : part gardée de la levée du pied et de son inclinaison ; garde : hauteur (m) sous le pied en plein vol ; hanches : part gardée du lacet du bassin ;
+                      # epaules : contre-rotation du buste (part du lacet du bassin) ; ecart_pieds : distance (m) du milieu à chaque cheville, au moins ;
+                      # genou : la jambe d'appui s'allonge d'autant (m) ; roulis, souffle (tangage au rythme des pas), dos, cou, tete en degrés
+                      "allure": {"vitesse": 1.40, "images": 60, "levee": .55, "garde": .03, "tangage": .6, "genou": .028, "hanches": .7,
+                                 "ecart_pieds": .065, "epaules": .9, "roulis": 3.0, "souffle": 2.2, "dos": -4.0, "cou": -11.0, "tete": -8.0}}}
 
 # ---------------------------------------------------------------- squelette et clips
 
@@ -384,10 +390,10 @@ class Atelier:
         return impose, mat(origine, C), ecart
 
     # ---- bras ----
-    def bras(self, W, c, poignet, q_main, coude_vers=None):
+    def bras(self, W, c, poignet, q_main, coude_vers=None, chaine=("upperarm", "lowerarm", "hand"), vrille=.5):
         """Deux os : amène la main `c` au point voulu avec l'orientation voulue ; le coude garde le côté qu'il avait chez Epic."""
         rig = self.rig
-        bras, avant, main = f"upperarm_{c}", f"lowerarm_{c}", f"hand_{c}"
+        bras, avant, main = (f"{n}_{c}" for n in chaine)
         S, E, H = (W[n].translation.copy() for n in (bras, avant, main))
         L1, L2 = (E - S).length, (H - E).length
         axe = poignet - S
@@ -427,7 +433,7 @@ class Atelier:
             torsion.normalize()
             if torsion.w < 0:
                 torsion.negate()
-            q2 = Quaternion().slerp(torsion, .5) @ q2
+            q2 = Quaternion().slerp(torsion, vrille) @ q2
         nouveau[avant] = mat(coude, q2)
         descend(avant, {main})
         nouveau[main] = mat(fin, q_main)
@@ -759,25 +765,183 @@ class Atelier:
             yield {"W": Wf, "arme": arme, "erreurs": e, "levier": 0.0, "cartouche": prend, "epaulee": False, "insertion": k >= debut and k < debut + cartouches * cycle and abs(((k - debut) % cycle) - round(.62 * cycle)) == 0}
 
     # ---- marche, l'arme basse ----
+    def lacet(self, W, n):
+        """Lacet (radians, positif vers la gauche) d'un os du tronc par rapport au repos."""
+        d = (W[n] @ self.rig.repos[n].inverted()).to_quaternion() @ AV
+        return math.atan2(d.dot(GAUCHE), d.dot(AV))
+
+    def allure(self, src, reg):
+        """La marche d'Epic (pas d'un mètre, 160 pas par minute, buste presque fixe) refaite en pas posés : les pieds sont replacés (sans
+        glisser : toute leur trajectoire est réduite d'un même facteur), les jambes recalculées, le bassin remis à la hauteur des genoux,
+        et le buste tourne à l'opposé des hanches, le regard restant droit. Renvoie les images d'un tour (la dernière répète la première)."""
+        rig, N = self.rig, reg["images"]
+        memes = lambda i: all(abs(src[i][n].to_quaternion().dot(src[0][n].to_quaternion())) > .99999 for n in ("thigh_l", "thigh_r", "spine_01"))
+        T = next((i for i in range(len(src) // 2, len(src)) if memes(i)), len(src) - 1)      # tour de la source
+
+        def entre(k):
+            x = k * T / N % T
+            a, b, w = src[int(x)], src[(int(x) + 1) % T], x - int(x)
+            return {n: mat(a[n].translation.lerp(b[n].translation, w), a[n].to_quaternion().slerp(b[n].to_quaternion(), w)) for n in rig.ordre}
+
+        locaux = [entre(k) for k in range(N)]
+        base = [rig.monde(L) for L in locaux]
+        dev = lambda p: p.dot(AV)
+        milieu = sum(dev(W["pelvis"].translation) for W in base) / N
+        sous = {}            # talon et plante, dans le repère du pied
+        for c in "lr":
+            inv, cheville, plante = rig.repos[f"foot_{c}"].inverted(), rig.pos(f"foot_{c}"), rig.pos(f"ball_{c}")
+            sous[c] = (inv.to_quaternion() @ (Vector((cheville.x, cheville.y, 0)) - AV * .055 - cheville),
+                       inv.to_quaternion() @ (Vector((plante.x, plante.y, 0)) - cheville))
+        appuis = []          # par image et par pied : (hauteur du point le plus bas, part de la plante, point d'appui, orientation)
+        for W in base:
+            d = {}
+            for c in "lr":
+                F, q = W[f"foot_{c}"].translation, W[f"foot_{c}"].to_quaternion()
+                talon, plante = (F + q @ o for o in sous[c])
+                part = lisse((talon.z - plante.z) / .02 + .5)
+                d[c] = (max(min(talon.z, plante.z), 0.0), part, talon.lerp(plante, part), q, talon, plante)
+            appuis.append(d)
+        # vitesse de la source : médiane du recul des pieds posés
+        reculs = sorted(dev(appuis[k][c][2]) - dev(appuis[(k + 1) % N][c][2]) for c in "lr" for k in range(N)
+                        if appuis[k][c][0] < .008 and appuis[(k + 1) % N][c][0] < .008)
+        v_source = reculs[len(reculs) // 2] * IPS
+        facteur = reg["vitesse"] / v_source
+        # la phase de vol (le point d'appui avance) : Epic rase le sol en fin de pas, ce qui se voit à pas court ; `garde` la relève
+        garde = {c: [0.0] * N for c in "lr"}
+        for c in "lr":
+            vole = [dev(appuis[(k + 1) % N][c][2]) > dev(appuis[(k - 1) % N][c][2]) for k in range(N)]
+            debut = next(k for k in range(N) if vole[k] and not vole[k - 1])
+            k = 0
+            while k < N:
+                long_ = 0
+                while long_ < N and vole[(debut + k + long_) % N]:
+                    long_ += 1
+                for i in range(long_):
+                    garde[c][(debut + k + i) % N] = reg["garde"] * math.sin(math.pi * (i + 1) / (long_ + 1)) ** .6
+                k += max(long_, 1)
+        pieds = []           # par image et par pied : (cheville voulue, orientation voulue)
+        for k in range(N):
+            d = {}
+            for c in "lr":
+                bas, part, appui, q, talon, plante = appuis[k][c]
+                long_ = plante - talon
+                pente = math.atan2(long_.z, math.hypot(long_.x, long_.y))
+                a_plat = Vector((long_.x, long_.y, 0)).normalized()
+                q_ = Quaternion(a_plat.cross(Z), -pente * (1 - reg["tangage"])) @ q
+                o_t, o_p = (q_ @ o for o in sous[c])
+                lieu = appui + AV * (milieu + facteur * (dev(appui) - milieu) - dev(appui))
+                F = lieu - o_t.lerp(o_p, part)
+                cote = 1 if c == "l" else -1
+                F.x = cote * max(cote * F.x, reg["ecart_pieds"])      # un pied devant l'autre sur une ligne : démarche de défilé
+                F.z = max(bas * reg["levee"], garde[c][k]) - min(o_t.z, o_p.z)
+                d[c] = (F, q_)
+            pieds.append(d)
+        # le buste : hanches moins tournées, épaules à l'opposé, regard droit
+        s = [dev(p["l"][0]) - dev(p["r"][0]) for p in pieds]
+        s = [x / max(map(abs, s)) for x in s]                  # +1 : pied gauche devant
+        hanches = [self.lacet(W, "pelvis") for W in base]
+        souffle = [W["pelvis"].translation.z for W in base]
+        moyen = sum(souffle) / N
+        souffle = [(x - moyen) / max(abs(y - moyen) for y in souffle) for x in souffle]
+        corps = []
+        for k in range(N):
+            dh = (reg["hanches"] - 1) * hanches[k]
+            voulu = -reg["epaules"] * reg["hanches"] * hanches[(k - 2) % N]
+            de = voulu - self.lacet(base[k], "spine_05") - dh
+            penche = math.radians(reg["dos"] - reg["souffle"] * souffle[(k - 3) % N])
+            roulis = math.radians(reg["roulis"]) * s[(k - 2) % N]
+            tete = -(dh + de) * .45
+            impose = {"pelvis": tourne(None, Quaternion(Z, dh)),
+                      "spine_01": tourne(None, Quaternion(GAUCHE, penche)),
+                      "spine_02": tourne(None, Quaternion(Z, de / 4)),
+                      "spine_03": tourne(None, Quaternion(Z, de / 4) @ Quaternion(AV, roulis)),
+                      "spine_04": tourne(None, Quaternion(Z, de / 4)),
+                      "spine_05": tourne(None, Quaternion(Z, de / 4)),
+                      "neck_01": tourne(None, Quaternion(Z, tete) @ Quaternion(GAUCHE, math.radians(reg["cou"]) - penche * .5) @ Quaternion(AV, -roulis * .5)),
+                      "head": tourne(None, Quaternion(Z, tete) @ Quaternion(GAUCHE, math.radians(reg["tete"]) - penche * .5) @ Quaternion(AV, -roulis * .5)),
+                      "clavicle_l": tourne(None, Quaternion(AV, math.radians(2.5) * s[(k - 4) % N])),
+                      "clavicle_r": tourne(None, Quaternion(AV, math.radians(2.5) * s[(k - 4) % N]))}
+            corps.append(impose)
+        # la hauteur du bassin : la jambe d'appui garde sa longueur (un peu plus tendue : `genou`), puis lissage
+        longueur = lambda W, c: (W[f"calf_{c}"].translation - W[f"thigh_{c}"].translation).length + \
+            (W[f"foot_{c}"].translation - W[f"calf_{c}"].translation).length
+        dz = []
+        for k in range(N):
+            W = rig.monde(locaux[k], corps[k])
+            essais = {}
+            for c in "lr":
+                H, F = W[f"thigh_{c}"].translation, pieds[k][c][0]
+                d0 = min((base[k][f"foot_{c}"].translation - base[k][f"thigh_{c}"].translation).length + reg["genou"], longueur(W, c) - .004)
+                plat = math.hypot(H.x - F.x, H.y - F.y)
+                essais[c] = F.z + math.sqrt(max(d0 * d0 - plat * plat, 0)) - H.z
+            poses = [essais[c] for c in "lr" if appuis[k][c][0] < .01]
+            dz.append(min(max(min(poses or essais.values()), -.03), .05))
+        for _ in range(3):
+            dz = [(dz[(k - 2) % N] + 2 * dz[(k - 1) % N] + 3 * dz[k] + 2 * dz[(k + 1) % N] + dz[(k + 2) % N]) / 9 for k in range(N)]
+        suite = []
+        for k in range(N):
+            dh, hauteur = corps[k]["pelvis"], Z * dz[k]
+            corps[k]["pelvis"] = lambda m, f=dh, h=hauteur: mat(f(m).translation + h, f(m).to_quaternion())
+            W = rig.monde(locaux[k], corps[k])
+            for c in "lr":
+                F, q_ = pieds[k][c]
+                self.bras(W, c, F, q_, None, ("thigh", "calf", "foot"), 0.0)
+                orteil = f"ball_{c}"
+                repos = rig.repos_local[orteil].to_quaternion()
+                pli = repos.slerp(locaux[k][orteil].to_quaternion(), reg["tangage"])
+                W[orteil] = W[f"foot_{c}"] @ mat(rig.repos_local[orteil].translation, pli)
+            suite.append({n: W[rig.parent[n]].inverted() @ W[n] if rig.parent[n] else W[n].copy() for n in rig.ordre})
+        # contrôle : un pied posé doit reculer à la vitesse voulue (sinon il glisse), et la longueur du pas
+        ecarts, genoux, pas = [], [], 0.0
+        mondes = [rig.monde(L) for L in suite]
+        for k, W in enumerate(mondes):
+            for c in "lr":
+                talon, plante = ([M[f"foot_{c}"].translation + M[f"foot_{c}"].to_quaternion() @ o for M in (W, mondes[(k + 1) % N])] for o in sous[c])
+                p0, p1 = talon if talon[0].z < plante[0].z else plante
+                if p0.z < .006 and p1.z < .006:
+                    ecarts.append(abs(dev(p0) - dev(p1) - reg["vitesse"] / IPS))
+                h, g, f = (W[f"{x}_{c}"].translation for x in ("thigh", "calf", "foot"))
+                genoux.append(math.degrees((g - h).angle(f - g)))
+            pas = max(pas, abs(dev(W["foot_l"].translation) - dev(W["foot_r"].translation)))
+        ecarts.sort()
+        print("ALLURE source", round(v_source, 2), "m/s ; facteur", round(facteur, 2), "; pas", round(pas * 100), "cm ;", round(4 * 60 * IPS / N),
+              "pas/min ; glissement par image (cm) médian", round(100 * ecarts[len(ecarts) // 2], 1), "max", round(100 * ecarts[-1], 1),
+              "; genou", round(min(genoux)), "à", round(max(genoux)), "° ; bassin", round(100 * min(dz), 1), "à", round(100 * max(dz), 1), "cm")
+        return suite + [suite[0]]
+
     def marche(self):
         src = self.clip("MF_Unarmed_Walk_Fwd")
+        reg = self.rig.fiche.get("allure")
+        releve = {"spine_02": tourne(None, Quaternion(GAUCHE, math.radians(-4))),
+                  "neck_01": tourne(None, Quaternion(GAUCHE, math.radians(-6))), "head": tourne(None, Quaternion(GAUCHE, math.radians(-6)))}
+        if reg:
+            src, releve = self.allure(src, reg), {}
+        mondes = [self.rig.monde(L, releve) for L in src]
+        n = len(src) - 1
         for k, L in enumerate(src):
-            W = self.rig.monde(L, {"spine_02": tourne(None, Quaternion(GAUCHE, math.radians(-4))),
-                                   "neck_01": tourne(None, Quaternion(GAUCHE, math.radians(-6))),
-                                   "head": tourne(None, Quaternion(GAUCHE, math.radians(-6)))})
-            torse = W["spine_05"].translation
-            poitrine = W["spine_05"] @ self.rig.repos["spine_05"].inverted()
+            W = mondes[k]
+            u = k / n
+            if reg:     # l'arme a son poids : elle suit le buste avec un temps de retard et rebondit après chaque pas
+                retard = mondes[(k - 3) % n]
+                torse = W["spine_05"].translation.lerp(retard["spine_05"].translation, .7)
+                lacet_buste = self.lacet(retard, "spine_05")
+                haut = [M["pelvis"].translation.z for M in mondes]
+                moyen = sum(haut) / len(haut)
+                pas = (haut[(k - 4) % n] - moyen) / max(abs(x - moyen) for x in haut)
+                cote = (retard["foot_l"].translation - retard["foot_r"].translation).dot(AV)
+                cote /= max(abs((M["foot_l"].translation - M["foot_r"].translation).dot(AV)) for M in mondes)
+                suit, lancer, rebond, pique = .9, 3.5 * cote, .012, 3.0
+            else:
+                torse = W["spine_05"].translation
+                lacet_buste = self.lacet(W, "spine_05")
+                pas = math.sin(4 * math.pi * u)
+                cote, suit, lancer, rebond, pique = 0.0, .5, 2.0 * math.sin(2 * math.pi * u), .006, 1.6
             # la carabine suit le buste, avec un léger balancement à chaque pas
-            u = k / (len(src) - 1)
-            pas = math.sin(4 * math.pi * u)
-            tour = (poitrine.to_quaternion() @ v(1, 0, 0))
-            lacet_buste = math.atan2(tour.dot(GAUCHE), tour.dot(AV))
-            q = Quaternion(Z, lacet_buste * .5 + math.radians(27 + 2.0 * math.sin(2 * math.pi * u))) @ C \
-                @ Quaternion(Y, math.radians(17 + 1.6 * pas)) @ Quaternion(X, math.radians(-14))
-            arme = mat(torse + v(.200, -.098, -.248 + .006 * pas) * self.rig.fiche["taille"] + v(*self.rig.fiche.get("ecart_marche", (0, 0, 0))), q)
-            releve = {"spine_02": tourne(None, Quaternion(GAUCHE, math.radians(-4))),
-                      "neck_01": tourne(None, Quaternion(GAUCHE, math.radians(-6))), "head": tourne(None, Quaternion(GAUCHE, math.radians(-6)))}
-            droite = self.a_la_poignee(arme)[:2] + ((v(*self.rig.fiche.get("coude_marche", (-.35, -1.0, -.15))), .85),)            # coude écarté : l'avant-bras passe hors de la crosse
+            q = Quaternion(Z, lacet_buste * suit + math.radians(27 + lancer)) @ C \
+                @ Quaternion(Y, math.radians(17 + pique * pas)) @ Quaternion(X, math.radians(-14))
+            arme = mat(torse + v(.200, -.098, -.248 + rebond * pas) * self.rig.fiche["taille"] + v(*self.rig.fiche.get("ecart_marche", (0, 0, 0))), q)
+            coude = v(*self.rig.fiche.get("coude_marche", (-.35, -1.0, -.15))) + AV * .2 * cote
+            droite = self.a_la_poignee(arme)[:2] + ((coude, .85),)            # coude écarté : l'avant-bras passe hors de la crosse
             W, e = self.image(L, releve, arme, droite, self.au_fut(arme, coude=.3))
             yield {"W": W, "arme": arme, "erreurs": e, "levier": 0.0, "epaulee": False}
 
@@ -1002,7 +1166,8 @@ def main():
             attache = {"arme_sur_os": "ik_hand_gun"} if "ik_hand_gun" in rig.ordre else {
                 "arme_sur_os": "hand_l", "decalage_m": [round(x, 4) for x in porte.translation], "rotation_wxyz": [round(x, 5) for x in porte.to_quaternion()]}
             with open(os.path.join(dossier, f"A_{ARME}_{nom}.json"), "w", encoding="utf-8") as fh:
-                json.dump({"images": len(images), "ips": IPS, **attache, "evenements": evenements,
+                allure_ = {"vitesse_cm_s": round(100 * fiche["allure"]["vitesse"])} if nom == "marche" and fiche.get("allure") else {}
+                json.dump({"images": len(images), "ips": IPS, **attache, **allure_, "evenements": evenements,
                            "animations_arme": animations_arme, "mains": [[list(im["W"][n].translation) for n in ("hand_r", "hand_l")] + [list(im["arme"].translation)] for im in suite[::10]]}, fh)
         print("FBX", dossier)
 
