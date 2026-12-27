@@ -64,7 +64,13 @@ Décidé par l'utilisateur le 27/12/2026 : « adapte la grande carte autour des 
 
 - **Ne bougent pas** : blocs de 500 m, rectangles, origine, maille du relief (6,4 m), contenu et relief propres du quartier.
 - **S'adaptent autour** : hauteurs (fondu), berges et eau, tracé des routes et chemins, arbres, maisons et lieux provisoires qui tombent dedans.
-- **Une couche de raccord par secteur**, appliquée par-dessus la carte : la carte d'origine reste intacte, une couche se corrige ou se retire seule.
+- **Pas de surcouche** (« je veux des modifications propres », 27/12) : les quartiers sont une **entrée du générateur** `tools/carte_monde.py`, qui produit
+  une seule carte. Aucune retouche après coup, ni sur `monde.npz`, ni dans Unreal.
+- Chaque secteur déclare dans sa fiche ses **ancrages** : place, emprise, hauteurs du bord, berges, points où ses routes et ses eaux sortent. Le générateur les
+  respecte à l'étape voulue : relief, puis lacs et rivières, routes (son calcul de chemin passe par les ancrages), bâti et végétation (rien dans l'emprise).
+- Les réglages de raccord déjà présents dans `Data/zones.json` (`creux`, `fondu`, `raccords`) deviennent ces ancrages : un seul endroit pour les écrire.
+- Avant d'ajouter un ancrage, prouver que le générateur actuel redonne la carte validée à l'identique. Ensuite, comparer avant et après : **rien ne doit changer
+  loin des quartiers** (relief, eau, villages, lieux) ; tout écart hors de la bande de raccord est une erreur ou s'explique (une route déviée).
 - Contrôle : écart de hauteur sur tout le pourtour, routes et eau continues, puis captures en jeu.
 
 Écarts mesurés sur le plan le 27/12 (rien n'est encore modifié ; places proposées, à valider sur le plan et en captures) :
@@ -86,7 +92,7 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 | M2 Catalogue | les 240 modèles de la carte, les 72 fiches fabriquées, armes, bêtes, voitures, objets et textures, avec source et licence | `CREDITS.md` engendré dit au moins autant que l'actuel ; `socle.py` lit le nouveau catalogue, blocs inchangés |
 | M3 Données des zones | ambiances, villages et points d'intérêt rangés par zone ; `data/carte/` vidé vers `monde/` | socle reconstruit à blanc : aucun bloc ne change |
 | M4 Garden District (pilote) | `avenue.json`, importeur commun, `VCMonde` | mêmes comptes de copies, captures équivalentes, images par seconde pas moins bonnes |
-| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle, couche de raccord et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
+| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle, ancrages dans le générateur de la carte et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
 | M6 Bayou | semis, village, rituel | captures équivalentes, garde-fous d'animation bons |
 | M7 Vieux Carré | reste une instance de niveau ; catalogue et importeur communs seulement | captures équivalentes |
 | M8 Rangement | `ateliers/`, essais, `Content/Catalogue`, anciens greffons et doublons retirés, `CLAUDE.md` et docs à jour | `tools/structure.py` : 19 zones « faite » ; jeu empaqueté lancé |
