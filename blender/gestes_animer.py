@@ -411,7 +411,8 @@ class Scene:
 
         # bras un peu court (posture tournée, autre gabarit) : l'arme tenue vient vers l'épaule, de 14 cm au plus
         u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g["droite"]], t)
-        if "sur" in u and "sur" in v and self.fiche["categorie"] != "arme_de_position" and obj_p.z > .3:
+        posee = self.g.get("arme_posee")                  # crosse au sol : l'arme ne bouge pas pour aider les mains
+        if "sur" in u and "sur" in v and self.fiche["categorie"] != "arme_de_position" and obj_p.z > .3 and not posee:
             f_ = (obj_q @ Vector(G.PRISES[v["prise"]][0])).normalized()
             vise = obj_p + obj_q @ self.point(v["sur"]) - f_ * (rig.main["d"][3] * .72)
             S_d = ep_d
@@ -419,7 +420,7 @@ class Scene:
             if trop > 0:
                 obj_p = obj_p - (vise - S_d).normalized() * min(trop, .14)
         u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g["gauche"]], t)
-        if "suit" in v and obj_p.z > .3 and post["bascule"] < 45 and self.fiche["categorie"] != "arme_de_position":       # la pièce manœuvrée par la main gauche
+        if "suit" in v and not posee and obj_p.z > .3 and post["bascule"] < 45 and self.fiche["categorie"] != "arme_de_position":       # la pièce manœuvrée par la main gauche
             vise = obj_p + obj_q @ self.deplace(self.point(v["sur"]), v["sur"], v["suit"], t)
             trop = (vise - ep_g).length - (rig.L["g"][0] + rig.L["g"][1] + .02)
             if trop > 0:
@@ -482,6 +483,9 @@ class Scene:
                 pole = Vector((-.1, signe * .8, -.6))
             if epaule and post["bascule"] <= 45:           # épaulé : coude droit bas et un peu écarté, coude gauche sous le fût
                 pole = pole.lerp(rot(post["lacet"]) @ Vector(EPAULE["coudes"][c]), epaule)
+            if "coude" in u or "coude" in v:              # le geste dit où va le coude (main haute : le calcul par défaut le fait basculer)
+                pu, pv = (rot(post["lacet"]) @ Vector(k["coude"]) if "coude" in k else pole for k in (u, v))
+                pole = pu.lerp(pv, w)
             coude, fin, pl = rig.deux_os(S, poignet, rig.L[c][0], rig.L[c][1], pole)
             if (fin - poignet).length > .001 and e0[3] and e1[3]:
                 erreurs[c] = (fin - poignet).length

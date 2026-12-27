@@ -64,6 +64,10 @@ Elles reprennent les gestes de leur famille. Neuf sont des armes d'épaule : le 
 **Gestes faux à remplacer** : arc, arbalète, lance-pierre et flèche reçoivent des gestes de corps à corps (il faut encocher, bander,
 décocher). À revoir aussi : fouet, chaîne, faux, rame, pelle, pioche.
 
+Le fusil à baguette (poudre noire) se recharge crosse au sol, canon dressé, à genoux quand on est couché (`armes_gestes.par_la_bouche`,
+`BOUCHE_AU_SOL`). Un geste `arme_posee` ne laisse pas le moteur tirer l'arme vers l'épaule ; une clé de main peut porter `coude` (où va le
+coude). Cinq passes, images dans `out/armes/passes_poudre/`.
+
 ## Pour un objet qui n'est pas une arme
 
 Écrire un catalogue (par exemple `objets_gestes.py`) avec `gestes.geste`, `objet`, `sur`, `corps`. Le moteur attend de la fiche de l'objet :
@@ -84,6 +88,22 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
 - Après `arme_lachee` ou `grenade_lachee`, c'est au jeu de faire voler l'objet ; `main_saisit_l_arme`, `arme_au_sol` : changer d'attache.
 - Le squelette `SK_Passant_*` du jeu n'a pas l'os `objet` : l'y ajouter avant d'importer ces clips (à faire avec l'intégration).
 - Variantes : mêmes gestes, points de prise relus sur la variante (`gestes_animer.py --armes revolver_g7`).
+
+## Dans le bayou (objets du secteur d'essai, 27/12/2026)
+
+- Code : `VCObjets.cpp` (greffon `VCBayou`, `L_Bayou` seulement). Placement : `unreal/VieuxCarre/Data/bayou/objets.json`.
+  Touches : F (s'asseoir, ouvrir ou fermer la porte, prendre ou poser), R (seconde action : couvercle, allumer, verser, vider).
+- Revenir en arrière : `-VCObjetsNon`, `vc.objets 0`, ou retirer `objets.json`.
+- Importer : `unreal/scripts/modeles.py` (commandlet avec `-AllowCommandletRendering`), `VC_SECTEUR=1` pour le secteur seul,
+  `VC_SEULEMENT=<motif>`, `VC_FORCE=1`. La première fois sans `VC_SECTEUR`, avec
+  `VC_SEULEMENT="^(secteur_.*|kit_(mur_porte|mur_plein|plancher))$"` (la remise derrière la porte est en pièces du kit).
+- Ne pas réimporter sur place un personnage ou un geste (le script efface puis recrée) : la pose de référence y perd son échelle
+  et le personnage part à 80 m en jeu. Après un nouvel export du personnage : `VC_FORCE=1` sans `VC_SEULEMENT`.
+- Images d'essai : `-VCObjetsEssai=<dossier> [-VCObjetsSeules=motif]` (vues dans `Data/bayou/objets_vues.json`, mesures dans
+  `objets.txt`) ; passes dans `out/modeles/essai_jeu/passe_N/`.
+- Défauts vus : assise, les mains entrent dans la jupe ; à la lanterne posée, « allumer » rejette un bras en arrière ; caisse portée
+  haut (du bassin à la poitrine) ; la pirogue et la pagaie ne sont que du décor ; petites normales retournées (caisse, nasse,
+  pagaie, pirogue) non corrigées.
 
 ## Essai dans Unreal (26/12/2026)
 

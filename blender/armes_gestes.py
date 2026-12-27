@@ -146,9 +146,51 @@ def transports(fiche):
     return out
 
 
+def par_la_bouche(fiche):
+    """Fusil à baguette : on le recharge crosse au sol, canon dressé devant soi (à l'horizontale, la bouche est à un mètre des mains)."""
+    return "baguette" in os_de(fiche) and fiche["categorie"] == "arme_d_epaule"
+
+
+# par posture : (avance, hauteur de la prise, inclinaison du canon). Debout l'arme est droite contre soi ; plus bas, la crosse part en avant
+# et le canon revient vers la poitrine (plus de 90°), sinon la baguette sortirait hors de portée au-dessus de la tête
+BOUCHE_AU_SOL = {"debout": (-.31, .45, 84, 0), "genou": (.25, .30, 110, 0), "accroupi": (.25, .30, 110, 0), "couche": (.25, .30, 110, 0)}
+
+
+Y_BOUCHE = .02
+
+
+def recharger_par_la_bouche(fiche, ident, fr, en, pose, posture):
+    a, T = fiche["animations"]["recharger"], Tenue(fiche)
+    av = ap = .9
+    d = av + a["duree_s"] + ap
+    avance, haut, penche, tourne = BOUCHE_AU_SOL[posture]
+    sol = ("sol", (avance, Y_BOUCHE, haut), (tourne, penche, 0))  # « sol » est déjà en avant de la main droite
+    seg = next(x for x in a["mains_du_personnage"] if x["suit_os"] == "baguette")
+    t0, t1 = av + seg["de_image"] / IPS, av + seg["a_image"] / IPS
+    fut = lambda t: sur(t, "main_gauche", "fut", "fut", decalage=(.28, 0, 0))
+    droite = [T.droite(0), corps(av - .2, "hanche_d", (.12, 0, -.02), (.3, .3, -1), (1, 0, 0), "pince"),
+              sur(t0, "baguette", "cote_d", "pince", suit="recharger"), sur(t1, "baguette", "cote_d", "pince", suit="recharger"),
+              corps(d - ap + .15, "hanche_d", (.16, -.02, .10), (.6, .2, -.7), (.3, 0, 1), "repos"), T.droite(d)]     # la poignée est encore trop basse
+    gauche = [T.gauche(0), fut(av), fut(d - ap), T.gauche(d)]
+    ev = [(round(av + e["temps_s"], 3), e["nom"], e["son"]) for e in a["evenements"]]
+    for cles, ou in ((droite, (.3, -1.0, -.35)), (gauche, (-.1, .8, -.6))):
+        for k in cles:
+            k["coude"] = list(ou)
+    kw = {}
+    if posture == "couche":                     # impossible à plat ventre : on se met à genoux le temps de charger
+        kw["postures"] = [(0, "couche"), (av, "genou"), (d - ap, "genou"), (d, "couche")]
+    g = geste(ident, fr, en, "rechargement", d, posture=posture, objet_=[P(0, pose), P(av, sol), P(d - ap, sol), P(d, pose)], evenements=ev,
+                 animation_objet=("recharger", av), tete=[(0, 0, 0, 0), (av, -8, -18, 0), (d - ap, -8, -18, 0), (d, 0, 0, 0)],
+                 haut_du_corps=False, droite=droite, gauche=gauche, **kw)
+    g["arme_posee"] = True
+    return g
+
+
 def manoeuvre(fiche, clip, ident, fr, en, pose, posture="debout", tient_droite=True, famille="rechargement"):
     """Une animation de l'arme jouée avec les mains : elles accompagnent les pièces citées par le référentiel, et vont chercher à la ceinture ce
     qui doit entrer dans l'arme."""
+    if clip == "recharger" and par_la_bouche(fiche):
+        return recharger_par_la_bouche(fiche, ident, fr, en, pose, posture)
     a, T = fiche["animations"][clip], Tenue(fiche)
     av, ap = .3, .35
     d = av + a["duree_s"] + ap

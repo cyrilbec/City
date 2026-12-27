@@ -46705,27 +46705,27 @@
      },
      "famille": "rechargement",
      "posture": "debout",
-     "duree_s": 5.32,
+     "duree_s": 6.47,
      "boucle": false,
-     "haut_du_corps": true,
+     "haut_du_corps": false,
      "action": "fusil_poudre_noire__recharger",
      "animation_arme": {
       "nom": "recharger",
-      "depart_s": 0.3
+      "depart_s": 0.9
      },
      "evenements": [
       {
-       "t_s": 1.3,
+       "t_s": 1.9,
        "nom": "poudre_et_balle",
        "son": "cartouches"
       },
       {
-       "t_s": 3.633,
+       "t_s": 4.233,
        "nom": "bourrage",
        "son": "baguette"
       },
       {
-       "t_s": 4.967,
+       "t_s": 5.567,
        "nom": "pret",
        "son": "amorce"
       }
@@ -46829,27 +46829,27 @@
      },
      "famille": "rechargement",
      "posture": "accroupi",
-     "duree_s": 5.32,
+     "duree_s": 6.47,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_poudre_noire__recharger_accroupi",
      "animation_arme": {
       "nom": "recharger",
-      "depart_s": 0.3
+      "depart_s": 0.9
      },
      "evenements": [
       {
-       "t_s": 1.3,
+       "t_s": 1.9,
        "nom": "poudre_et_balle",
        "son": "cartouches"
       },
       {
-       "t_s": 3.633,
+       "t_s": 4.233,
        "nom": "bourrage",
        "son": "baguette"
       },
       {
-       "t_s": 4.967,
+       "t_s": 5.567,
        "nom": "pret",
        "son": "amorce"
       }
@@ -46953,27 +46953,27 @@
      },
      "famille": "rechargement",
      "posture": "genou",
-     "duree_s": 5.32,
+     "duree_s": 6.47,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_poudre_noire__recharger_genou",
      "animation_arme": {
       "nom": "recharger",
-      "depart_s": 0.3
+      "depart_s": 0.9
      },
      "evenements": [
       {
-       "t_s": 1.3,
+       "t_s": 1.9,
        "nom": "poudre_et_balle",
        "son": "cartouches"
       },
       {
-       "t_s": 3.633,
+       "t_s": 4.233,
        "nom": "bourrage",
        "son": "baguette"
       },
       {
-       "t_s": 4.967,
+       "t_s": 5.567,
        "nom": "pret",
        "son": "amorce"
       }
@@ -47077,27 +47077,27 @@
      },
      "famille": "rechargement",
      "posture": "couche",
-     "duree_s": 5.32,
+     "duree_s": 6.47,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_poudre_noire__recharger_couche",
      "animation_arme": {
       "nom": "recharger",
-      "depart_s": 0.3
+      "depart_s": 0.9
      },
      "evenements": [
       {
-       "t_s": 1.3,
+       "t_s": 1.9,
        "nom": "poudre_et_balle",
        "son": "cartouches"
       },
       {
-       "t_s": 3.633,
+       "t_s": 4.233,
        "nom": "bourrage",
        "son": "baguette"
       },
       {
-       "t_s": 4.967,
+       "t_s": 5.567,
        "nom": "pret",
        "son": "amorce"
       }
