@@ -1,4 +1,4 @@
-"""Liste à relire avant génération : tous les sons décrits des armes et nommés des objets.
+"""Liste à relire avant génération : tous les sons des armes et des objets.
 
     python tools/liste_sons.py
 
@@ -55,6 +55,7 @@ def armes():
 
 def objets():
     lignes = []
+    textes = lire("data/modeles/sons_objets.json")["sons"]
     noms = collections.defaultdict(list)
     for objet, o in lire("data/modeles/secteur_bayou.json")["objets"].items():
         for son in o.get("sons", {}):
@@ -66,14 +67,18 @@ def objets():
         matieres[m["son"]].append(matiere)
     for son, qui in matieres.items():
         lignes.append({"id": son, "groupe": "objet", "categorie": "Casse des objets (par matière)", "objet": ", ".join(qui)})
+    for x in lignes:
+        s = textes.get(x["id"], {})
+        x.update(duree_s=s.get("duree_s", ""), boucle="oui" if s.get("boucle") else "", description_fr=s.get("description_fr", ""), prompt=s.get("prompt", ""))
     return lignes
 
 
 def main():
     a, o = armes(), objets()
-    faits = pris("armes")
-    for x in a:
-        x["prise"] = "oui" if x["id"] in faits else ""
+    for lignes, dossier in ((a, "armes"), (o, "objets")):
+        faits = pris(dossier)
+        for x in lignes:
+            x["prise"] = "oui" if x["id"] in faits else ""
     champs = ["groupe", "categorie", "objet", "role", "id", "variante", "duree_s", "boucle", "prise", "description_fr", "prompt"]
     with open(ROOT / "docs" / "SONS_A_GENERER.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, champs, delimiter=";", extrasaction="ignore")
@@ -89,12 +94,12 @@ def main():
          "[SONS_A_GENERER.csv](SONS_A_GENERER.csv).", "",
          "| Groupe | Sons | Sons de base | Avec description | Avec prise audio |", "|---|---|---|---|---|",
          f"| Armes | {len(a)} | {len(racines)} | {len(a)} | {sum(x['prise'] == 'oui' for x in a)} |",
-         f"| Objets | {len(o)} | {len(o)} | 0 | |", "",
+         f"| Objets | {len(o)} | {len(o)} | {sum(bool(x['prompt']) for x in o)} | {sum(x['prise'] == 'oui' for x in o)} |", "",
          "Les « sons de base » ne comptent pas les variantes (neuf, usé, rouillé, canon court, long ou scié).", "",
-         "## Objets : noms sans description", "", "Aucun texte pour le modèle n'est encore écrit pour ces sons."]
+         "## Objets", "", "Textes dans `tools/objets_sons.py`."]
     for categorie in dict.fromkeys(x["categorie"] for x in o):
-        t += ["", f"### {categorie}", "", "| Son | Objets ou matières |", "|---|---|"]
-        t += [f"| `{x['id']}` | {x['objet']} |" for x in o if x["categorie"] == categorie]
+        t += ["", f"### {categorie}", "", "| Son | Objets ou matières | Durée | Description |", "|---|---|---|---|"]
+        t += [f"| `{x['id']}` | {x['objet']} | {x['duree_s']} s{', en boucle' if x['boucle'] else ''} | {x['description_fr']} |" for x in o if x["categorie"] == categorie]
     t += ["", "## Armes"]
     for categorie in list(CATEGORIES.values()) + ["Communs à plusieurs armes"]:
         cles = [k for k in groupes if k[0] == categorie]
@@ -112,7 +117,7 @@ def main():
                 seul = f" ({principal['variante']})" if principal["variante"] else ""
                 t.append(f"| `{principal['id']}`{seul} | {principal['duree_s']} s | {principal['description_fr']} | {', '.join(autres)} |")
     (ROOT / "docs" / "SONS_A_GENERER.md").write_text("\n".join(t) + "\n", encoding="utf-8", newline="\n")
-    print(f"armes : {len(a)} sons, {len(racines)} de base ; objets : {len(o)} noms")
+    print(f"armes : {len(a)} sons, {len(racines)} de base ; objets : {len(o)} sons")
 
 
 if __name__ == "__main__":

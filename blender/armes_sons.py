@@ -77,7 +77,7 @@ MECANIQUES = {
     "obus_tube": (1.5, "a finned bomb dropped down a steel tube, sliding metallic rattle ending in a thud", "l'obus glisse dans le tube"),
     "clic_lame": (.8, "a folding blade snapping into position with a small dry click", "la lame claque en place"),
 }
-# remise de cartouches des fusils qui n'ont pas d'animation « recharger » (aucune ne cite ce son : il est ajouté d'office)
+# textes propres à une arme pour le son « cartouches » ; sans animation « recharger » qui le cite, il est ajouté d'office
 _TUBE = (2.5, "shotgun shells pushed one after another into the tube magazine under the barrel, hollow clicks and a spring catch", "les cartouches entrent une à une dans le magasin tubulaire")
 _UNE_A_UNE = (2.5, "rifle cartridges pressed one by one down into an internal box magazine, small brass clicks against a spring", "les cartouches s'enfoncent une à une dans le magasin")
 _LAME = (2.0, "a stripper clip of five rifle cartridges pushed down into the magazine in one stroke, metal scrape and clicks, the empty steel clip flicked away", "la lame-chargeur pousse cinq cartouches d'un coup, puis saute")
@@ -91,6 +91,83 @@ REMPLISSAGE = {
     "fusil_tranchee": _TUBE,
     "carabine_22": (1.0, "one single tiny cartridge slipped by hand into the chamber, a light brass click", "on glisse une petite cartouche dans la chambre"),
     "fusil_antichar": (1.5, "one huge heavy brass cartridge slid by hand into the chamber, deep metallic clunk", "on pousse une énorme cartouche dans la chambre"),
+    "canardiere": (1.5, "one enormous brass shotgun shell pushed by hand into a single wide breech, hollow metallic clunk", "on pousse un obus de chasse dans la culasse"),
+    "lance_fusee": (1.2, "one fat flare cartridge dropped into the breech of a flare pistol, hollow brass click", "on glisse la fusée dans le canon"),
+    "fusil_poudre_noire": (3.0, "black powder trickling from a flask down a long gun barrel, then a lead ball and cloth patch pushed into the muzzle", "on verse la poudre puis on engage la balle dans le canon"),
+    "pistolet_percussion": (3.0, "black powder trickling from a flask into a short pistol barrel, then a lead ball and cloth patch pushed into the muzzle", "on verse la poudre puis on engage la balle dans le canon"),
+}
+# clic à vide des armes sans chambre à cartouche
+VIDE = {
+    "lance_flammes": ("The trigger of an empty military flamethrower clicking, followed by a short weak hiss of leftover pressure", "la détente claque, un reste de pression siffle"),
+    "fusil_poudre_noire": ("A gun hammer snapping down on a bare metal percussion nipple, one dry click", "le chien frappe la cheminée nue"),
+    "pistolet_percussion": ("A pistol hammer snapping down on a bare metal percussion nipple, one small dry click", "le chien frappe la cheminée nue"),
+}
+
+# sortir, ranger et laisser tomber les objets que le texte de leur catégorie décrirait mal : (anglais, français) pour chacun
+MANIPULATIONS = {
+    "outil_long": (("Taking a long wooden-handled tool with an iron head off the shoulder, wood rubbing on cloth", "On sort un outil à long manche."),
+                   ("Resting a long wooden-handled tool with an iron head back on the shoulder, wood rubbing on cloth and a light tap", "On range un outil à long manche."),
+                   ("A long wooden pole with an iron head falling on a wooden floor, hollow knock and metal clank", "Un outil à long manche tombe sur le plancher.")),
+    "arc": (("Unslinging a wooden longbow from the back, soft wood creak and string brushing cloth", "On décroche l'arc de son dos."),
+            ("Slinging a wooden longbow on the back, string brushing cloth and a soft wooden tap", "On passe l'arc dans le dos."),
+            ("A wooden longbow falling on a wooden floor, light wooden clatter and string twang", "L'arc tombe sur le plancher.")),
+    "arbalete": (("Lifting a heavy homemade wooden crossbow off a strap, wood creak and leather rustle", "On sort l'arbalète."),
+                 ("Putting a heavy homemade wooden crossbow back on its strap, wood knock and leather rustle", "On range l'arbalète."),
+                 ("A heavy wooden crossbow falling on a wooden floor, solid wooden thud and string rattle", "L'arbalète tombe sur le plancher.")),
+    "lance_pierre": (("Pulling a small wooden slingshot out of a trouser pocket, cloth rustle and a soft rubber flap", "On sort le lance-pierre de sa poche."),
+                     ("Stuffing a small wooden slingshot into a trouser pocket, cloth rustle", "On remet le lance-pierre dans sa poche."),
+                     ("A small wooden slingshot falling on a wooden floor, one light wooden tap", "Le lance-pierre tombe sur le plancher.")),
+    "fleche": (("Drawing a wooden arrow out of a leather quiver, dry sliding and feathers brushing", "On tire une flèche du carquois."),
+               ("Sliding a wooden arrow back into a leather quiver, dry rattle", "On remet la flèche au carquois."),
+               ("A single wooden arrow falling on a wooden floor, light clatter with a small steel tick", "La flèche tombe sur le plancher.")),
+    "lance_flammes": (("Hoisting two heavy metal fuel tanks on the back, buckles and straps creaking, a hose dragging", "On endosse les réservoirs."),
+                      ("Taking two heavy metal fuel tanks off the back and setting them down, buckles and a dull metal thud", "On pose les réservoirs."),
+                      ("Heavy metal fuel tanks and a hose dropping on a wooden floor, loud hollow clang", "Les réservoirs tombent sur le plancher.")),
+    "piece_lourde": (("A very heavy steel weapon being hauled into position by hand, metal creaking and boots shuffling", "On met la pièce en place."),
+                     ("A very heavy steel weapon being dragged away, metal scraping and clanking", "On replie la pièce."), None),
+    "dynamite": (("Pulling a bundle of paper-wrapped dynamite sticks out of a canvas bag, paper and cloth rustle", "On sort la dynamite de la sacoche."),
+                 ("Putting a bundle of paper-wrapped dynamite sticks back into a canvas bag, paper and cloth rustle", "On range la dynamite."),
+                 ("A bundle of paper-wrapped sticks falling on a wooden floor, dull soft knock and paper rustle", "La dynamite tombe sur le plancher.")),
+    "bouteille": (("Pulling a full glass bottle out of a canvas bag, liquid sloshing and cloth rustle", "On sort la bouteille de la sacoche."),
+                  ("Sliding a full glass bottle back into a canvas bag, liquid sloshing and cloth rustle", "On range la bouteille."),
+                  ("A full glass bottle dropping on a wooden floor without breaking, heavy clunk and slosh", "La bouteille tombe sans casser.")),
+    "poing_americain": (("Slipping heavy brass knuckles out of a coat pocket, cloth rustle and a small brass clink", "On enfile le coup-de-poing."),
+                        ("Dropping heavy brass knuckles back into a coat pocket, small brass clink and cloth rustle", "On remet le coup-de-poing en poche."),
+                        ("Brass knuckles falling on a wooden floor, bright metal clink and short rattle", "Le coup-de-poing tombe sur le plancher.")),
+    "assommoir": (("Pulling a small leather sap filled with lead out of a back pocket, leather creak and cloth rustle", "On sort l'assommoir."),
+                  ("Sliding a small leather sap filled with lead into a back pocket, leather creak", "On range l'assommoir."),
+                  ("A leather bag filled with lead falling on a wooden floor, one heavy dead thud", "L'assommoir tombe sur le plancher.")),
+    "bouteille_cassee": (("Picking up a broken glass bottle by the neck, small glass shards tinkling", "On empoigne le tesson."),
+                         ("Setting a broken glass bottle down, glass scraping lightly on wood", "On repose le tesson."),
+                         ("A broken glass bottle falling on a wooden floor, glass clattering and splintering", "Le tesson tombe et s'ébrèche.")),
+    "poele": (("Lifting a heavy cast iron skillet off a hook, dull iron clank", "On décroche la poêle."),
+              ("Hanging a heavy cast iron skillet back on a hook, dull iron clank", "On raccroche la poêle."),
+              ("A heavy cast iron skillet falling on a wooden floor, loud ringing clang", "La poêle tombe sur le plancher.")),
+    "outil_fer": (("Pulling a heavy solid iron hand tool out of a canvas tool bag, iron scraping on iron", "On sort l'outil de fer."),
+                  ("Putting a heavy solid iron hand tool back into a canvas tool bag, dull iron clink", "On range l'outil de fer."),
+                  ("A heavy solid iron bar falling on a wooden floor, ringing clank and bounce", "L'outil de fer tombe sur le plancher.")),
+    "chaine": (("A heavy iron chain being uncoiled and picked up, links clinking and dragging", "On déroule la chaîne."),
+               ("A heavy iron chain being coiled up, links clinking and piling", "On enroule la chaîne."),
+               ("A heavy iron chain dropping in a heap on a wooden floor, long metallic rattle", "La chaîne s'écroule sur le plancher.")),
+    "fouet": (("Uncoiling a long plaited leather whip, leather creaking and sliding on the floor", "On déroule le fouet."),
+              ("Coiling up a long plaited leather whip, leather creaking and rubbing", "On enroule le fouet."),
+              ("A coiled leather whip falling on a wooden floor, soft flat slap", "Le fouet tombe sur le plancher.")),
+}
+ARME_MANIPULATION = {
+    **{n: "outil_long" for n in ("faux", "fourche", "lance", "harpon", "foene", "hache_abattage", "gaffe")},
+    **{n: "piece_lourde" for n in ("mitrailleuse", "mortier", "canon_campagne", "canardiere")},
+    "arc": "arc", "arbalete": "arbalete", "lance_pierre": "lance_pierre", "fleche": "fleche", "lance_flammes": "lance_flammes",
+    "dynamite": "dynamite", "paquet_dynamite": "dynamite", "bouteille_incendiaire": "bouteille",
+    "poing_americain": "poing_americain", "assommoir": "assommoir", "bouteille_cassee": "bouteille_cassee", "poele": "poele",
+    "cle_a_molette": "outil_fer", "pied_de_biche": "outil_fer", "chaine": "chaine", "fouet": "fouet",
+}
+# autres sons décrits à tort par la catégorie : {arme: {rôle: (identifiant, durée, anglais, français)}}
+_REBOND = ("rebond_dynamite", 1.0, "A light bundle of paper-wrapped sticks landing on hard ground, two dull soft knocks and a short roll", "La dynamite retombe et roule.")
+AUTRES = {
+    "dynamite": {"rebond": _REBOND},
+    "paquet_dynamite": {"rebond": _REBOND},
+    "fouet": {"coup_dans_le_vide": ("coup_dans_le_vide_fouet", 1.0, "A long leather whip lashed through the air without cracking, rising swish", "La lanière siffle."),
+              "impact_bois": ("impact_bois_fouet", 1.0, "A leather whip lash slapping against a wooden plank, sharp stinging smack", "La lanière cingle le bois.")},
 }
 COUPS = {
     "arme_blanche": {"coup_dans_le_vide": (1.0, "a blade swung fast through the air, quick thin whoosh", "la lame siffle"),
@@ -155,7 +232,8 @@ def sons_arme(nom, categorie, traits, evenements):
         sons["tir_lointain"] = _son(ident("tir_lointain", nom, canon), d + 2, f"{_majuscule(t)}, fired from {en}{canon_en}, heard from 400 metres away across a swamp, muffled and soft with a long natural echo",
                                     f"Tir de {fr_nom} entendu de loin, étouffé, avec écho{canon_fr}.")
     if categorie in ("arme_de_poing", "arme_d_epaule"):
-        sons["percussion_a_vide"] = _son(ident("vide", nom, etat), .8, f"A dry fire click of {en}, hammer falling on an empty chamber{etat_en}", f"{_majuscule(fr_nom)} : clic à vide{etat_fr}.")
+        t, f = VIDE.get(nom, (f"A dry fire click of {en}, hammer falling on an empty chamber", ""))
+        sons["percussion_a_vide"] = _son(ident("vide", nom, etat), .8, f"{t}{etat_en}", f"{_majuscule(fr_nom)} : {f or 'clic à vide'}{etat_fr}.")
     if nom in REMPLISSAGE:
         d, t, f = REMPLISSAGE[nom]
         sons["cartouches"] = _son(ident("cartouches", nom, etat), d, f"{_majuscule(t)}, on {en}{etat_en}", f"{_majuscule(fr_nom)} : {f}{etat_fr}.")
@@ -177,4 +255,12 @@ def sons_arme(nom, categorie, traits, evenements):
     sons["sortir"] = _son(ident("sortir", categorie, "bretelle" if bretelle else ""), 1.0, f"Drawing {poids[0]} from a belt or shoulder, leather and cloth rustle{', creaking leather sling' if bretelle else ''}", f"On sort {poids[1]}.")
     sons["ranger"] = _son(ident("ranger", categorie, "bretelle" if bretelle else ""), 1.0, f"Putting {poids[0]} away, leather sliding and a soft thump{', creaking leather sling' if bretelle else ''}", f"On range {poids[1]}.")
     sons["chute"] = _son(ident("chute", categorie), 1.2, f"Dropping {poids[0]} on a wooden floor, one solid impact and a short rattle", f"{_majuscule(poids[1])} tombe sur le plancher.")
+    famille = ARME_MANIPULATION.get(nom)
+    if famille:
+        for role, duree, texte in zip(("sortir", "ranger", "chute"), (1.0, 1.0, 1.2), MANIPULATIONS[famille]):
+            if texte:
+                sons[role] = _son(ident(role, famille), duree, *texte)
+    for role, (i, d, t, f) in AUTRES.get(nom, {}).items():
+        if role in sons:
+            sons[role] = _son(i, d, t, f)
     return sons

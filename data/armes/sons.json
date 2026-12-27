@@ -1,6 +1,6 @@
 {
  "modele": "MOSS-SoundEffect v2.0 (tools/armes_sons_ia.py)",
- "nombre": 903,
+ "nombre": 949,
  "sons": {
   "abattre_hache_abattage": {
    "duree_s": 1.5,
@@ -731,35 +731,35 @@
    "armes": 16
   },
   "cartouches_canardiere": {
-   "duree_s": 2.5,
+   "duree_s": 1.5,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an enormous market-hunting punt gun, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One enormous brass shotgun shell pushed by hand into a single wide breech, hollow metallic clunk, on an enormous market-hunting punt gun, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Canardière : on glisse les cartouches.",
+   "description_fr": "Canardière : on pousse un obus de chasse dans la culasse.",
    "armes": 5
   },
   "cartouches_canardiere_neuf": {
-   "duree_s": 2.5,
+   "duree_s": 1.5,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an enormous market-hunting punt gun, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One enormous brass shotgun shell pushed by hand into a single wide breech, hollow metallic clunk, on an enormous market-hunting punt gun, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Canardière : on glisse les cartouches, mécanique neuve et huilée.",
+   "description_fr": "Canardière : on pousse un obus de chasse dans la culasse, mécanique neuve et huilée.",
    "armes": 1
   },
   "cartouches_canardiere_rouille": {
-   "duree_s": 2.5,
+   "duree_s": 1.5,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an enormous market-hunting punt gun, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One enormous brass shotgun shell pushed by hand into a single wide breech, hollow metallic clunk, on an enormous market-hunting punt gun, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Canardière : on glisse les cartouches, mécanique rouillée qui accroche.",
+   "description_fr": "Canardière : on pousse un obus de chasse dans la culasse, mécanique rouillée qui accroche.",
    "armes": 1
   },
   "cartouches_canardiere_use": {
-   "duree_s": 2.5,
+   "duree_s": 1.5,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an enormous market-hunting punt gun, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One enormous brass shotgun shell pushed by hand into a single wide breech, hollow metallic clunk, on an enormous market-hunting punt gun, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Canardière : on glisse les cartouches, mécanique usée qui a du jeu.",
+   "description_fr": "Canardière : on pousse un obus de chasse dans la culasse, mécanique usée qui a du jeu.",
    "armes": 3
   },
   "cartouches_carabine_22": {
@@ -1003,35 +1003,35 @@
    "armes": 8
   },
   "cartouches_fusil_poudre_noire": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a long black powder muzzle-loading rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask down a long gun barrel, then a lead ball and cloth patch pushed into the muzzle, on a long black powder muzzle-loading rifle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : on glisse les cartouches.",
+   "description_fr": "Long fusil à poudre noire : on verse la poudre puis on engage la balle dans le canon.",
    "armes": 17
   },
   "cartouches_fusil_poudre_noire_neuf": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a long black powder muzzle-loading rifle, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask down a long gun barrel, then a lead ball and cloth patch pushed into the muzzle, on a long black powder muzzle-loading rifle, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : on glisse les cartouches, mécanique neuve et huilée.",
+   "description_fr": "Long fusil à poudre noire : on verse la poudre puis on engage la balle dans le canon, mécanique neuve et huilée.",
    "armes": 6
   },
   "cartouches_fusil_poudre_noire_rouille": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a long black powder muzzle-loading rifle, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask down a long gun barrel, then a lead ball and cloth patch pushed into the muzzle, on a long black powder muzzle-loading rifle, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : on glisse les cartouches, mécanique rouillée qui accroche.",
+   "description_fr": "Long fusil à poudre noire : on verse la poudre puis on engage la balle dans le canon, mécanique rouillée qui accroche.",
    "armes": 2
   },
   "cartouches_fusil_poudre_noire_use": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a long black powder muzzle-loading rifle, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask down a long gun barrel, then a lead ball and cloth patch pushed into the muzzle, on a long black powder muzzle-loading rifle, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : on glisse les cartouches, mécanique usée qui a du jeu.",
+   "description_fr": "Long fusil à poudre noire : on verse la poudre puis on engage la balle dans le canon, mécanique usée qui a du jeu.",
    "armes": 6
   },
   "cartouches_fusil_semi_auto": {
@@ -1163,35 +1163,35 @@
    "armes": 16
   },
   "cartouches_lance_fusee": {
-   "duree_s": 2.5,
+   "duree_s": 1.2,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a brass flare pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One fat flare cartridge dropped into the breech of a flare pistol, hollow brass click, on a brass flare pistol, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet lance-fusées : on glisse les cartouches.",
+   "description_fr": "Pistolet lance-fusées : on glisse la fusée dans le canon.",
    "armes": 22
   },
   "cartouches_lance_fusee_neuf": {
-   "duree_s": 2.5,
+   "duree_s": 1.2,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a brass flare pistol, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One fat flare cartridge dropped into the breech of a flare pistol, hollow brass click, on a brass flare pistol, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet lance-fusées : on glisse les cartouches, mécanique neuve et huilée.",
+   "description_fr": "Pistolet lance-fusées : on glisse la fusée dans le canon, mécanique neuve et huilée.",
    "armes": 9
   },
   "cartouches_lance_fusee_rouille": {
-   "duree_s": 2.5,
+   "duree_s": 1.2,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a brass flare pistol, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One fat flare cartridge dropped into the breech of a flare pistol, hollow brass click, on a brass flare pistol, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet lance-fusées : on glisse les cartouches, mécanique rouillée qui accroche.",
+   "description_fr": "Pistolet lance-fusées : on glisse la fusée dans le canon, mécanique rouillée qui accroche.",
    "armes": 3
   },
   "cartouches_lance_fusee_use": {
-   "duree_s": 2.5,
+   "duree_s": 1.2,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on a brass flare pistol, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "One fat flare cartridge dropped into the breech of a flare pistol, hollow brass click, on a brass flare pistol, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet lance-fusées : on glisse les cartouches, mécanique usée qui a du jeu.",
+   "description_fr": "Pistolet lance-fusées : on glisse la fusée dans le canon, mécanique usée qui a du jeu.",
    "armes": 6
   },
   "cartouches_mousqueton": {
@@ -1251,35 +1251,35 @@
    "armes": 5
   },
   "cartouches_pistolet_percussion": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an antique black powder percussion pistol, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask into a short pistol barrel, then a lead ball and cloth patch pushed into the muzzle, on an antique black powder percussion pistol, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : on glisse les cartouches.",
+   "description_fr": "Pistolet à percussion : on verse la poudre puis on engage la balle dans le canon.",
    "armes": 23
   },
   "cartouches_pistolet_percussion_neuf": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an antique black powder percussion pistol, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask into a short pistol barrel, then a lead ball and cloth patch pushed into the muzzle, on an antique black powder percussion pistol, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : on glisse les cartouches, mécanique neuve et huilée.",
+   "description_fr": "Pistolet à percussion : on verse la poudre puis on engage la balle dans le canon, mécanique neuve et huilée.",
    "armes": 10
   },
   "cartouches_pistolet_percussion_rouille": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an antique black powder percussion pistol, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask into a short pistol barrel, then a lead ball and cloth patch pushed into the muzzle, on an antique black powder percussion pistol, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : on glisse les cartouches, mécanique rouillée qui accroche.",
+   "description_fr": "Pistolet à percussion : on verse la poudre puis on engage la balle dans le canon, mécanique rouillée qui accroche.",
    "armes": 2
   },
   "cartouches_pistolet_percussion_use": {
-   "duree_s": 2.5,
+   "duree_s": 3.0,
    "boucle": false,
-   "prompt": "Cartridges being pushed one after another into metal chambers, small clicks, on an antique black powder percussion pistol, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Black powder trickling from a flask into a short pistol barrel, then a lead ball and cloth patch pushed into the muzzle, on an antique black powder percussion pistol, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : on glisse les cartouches, mécanique usée qui a du jeu.",
+   "description_fr": "Pistolet à percussion : on verse la poudre puis on engage la balle dans le canon, mécanique usée qui a du jeu.",
    "armes": 5
   },
   "cartouches_revolver": {
@@ -1914,13 +1914,29 @@
    "description_fr": "Vieux revolver .45 : le chien s'arme en deux déclics, mécanique usée qui a du jeu.",
    "armes": 8
   },
+  "chute_arbalete": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A heavy wooden crossbow falling on a wooden floor, solid wooden thud and string rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'arbalète tombe sur le plancher.",
+   "armes": 13
+  },
+  "chute_arc": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A wooden longbow falling on a wooden floor, light wooden clatter and string twang, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'arc tombe sur le plancher.",
+   "armes": 13
+  },
   "chute_arme_blanche": {
    "duree_s": 1.2,
    "boucle": false,
    "prompt": "Dropping a knife with a leather sheath on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "Une lame et son fourreau tombe sur le plancher.",
-   "armes": 589
+   "armes": 471
   },
   "chute_arme_contondante": {
    "duree_s": 1.2,
@@ -1928,7 +1944,7 @@
    "prompt": "Dropping a wooden handled tool on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "Un outil à manche de bois tombe sur le plancher.",
-   "armes": 330
+   "armes": 202
   },
   "chute_arme_d_epaule": {
    "duree_s": 1.2,
@@ -1936,7 +1952,7 @@
    "prompt": "Dropping a long wooden-stocked gun with a metal sling ring on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "Une arme longue tombe sur le plancher.",
-   "armes": 867
+   "armes": 797
   },
   "chute_arme_de_poing": {
    "duree_s": 1.2,
@@ -1954,13 +1970,117 @@
    "description_fr": "Un matériel d'acier très lourd tombe sur le plancher.",
    "armes": 67
   },
+  "chute_assommoir": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A leather bag filled with lead falling on a wooden floor, one heavy dead thud, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'assommoir tombe sur le plancher.",
+   "armes": 16
+  },
+  "chute_bouteille": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A full glass bottle dropping on a wooden floor without breaking, heavy clunk and slosh, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La bouteille tombe sans casser.",
+   "armes": 9
+  },
+  "chute_bouteille_cassee": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A broken glass bottle falling on a wooden floor, glass clattering and splintering, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le tesson tombe et s'ébrèche.",
+   "armes": 16
+  },
+  "chute_chaine": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A heavy iron chain dropping in a heap on a wooden floor, long metallic rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La chaîne s'écroule sur le plancher.",
+   "armes": 16
+  },
+  "chute_dynamite": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A bundle of paper-wrapped sticks falling on a wooden floor, dull soft knock and paper rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La dynamite tombe sur le plancher.",
+   "armes": 18
+  },
   "chute_explosif": {
    "duree_s": 1.2,
    "boucle": false,
    "prompt": "Dropping a small iron object in a canvas bag on a wooden floor, one solid impact and a short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "Un objet de fonte dans une sacoche tombe sur le plancher.",
-   "armes": 43
+   "armes": 16
+  },
+  "chute_fleche": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A single wooden arrow falling on a wooden floor, light clatter with a small steel tick, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La flèche tombe sur le plancher.",
+   "armes": 13
+  },
+  "chute_fouet": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A coiled leather whip falling on a wooden floor, soft flat slap, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le fouet tombe sur le plancher.",
+   "armes": 16
+  },
+  "chute_lance_flammes": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Heavy metal fuel tanks and a hose dropping on a wooden floor, loud hollow clang, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Les réservoirs tombent sur le plancher.",
+   "armes": 31
+  },
+  "chute_lance_pierre": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A small wooden slingshot falling on a wooden floor, one light wooden tap, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le lance-pierre tombe sur le plancher.",
+   "armes": 13
+  },
+  "chute_outil_fer": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A heavy solid iron bar falling on a wooden floor, ringing clank and bounce, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'outil de fer tombe sur le plancher.",
+   "armes": 32
+  },
+  "chute_outil_long": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A long wooden pole with an iron head falling on a wooden floor, hollow knock and metal clank, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un outil à long manche tombe sur le plancher.",
+   "armes": 105
+  },
+  "chute_poele": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "A heavy cast iron skillet falling on a wooden floor, loud ringing clang, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La poêle tombe sur le plancher.",
+   "armes": 16
+  },
+  "chute_poing_americain": {
+   "duree_s": 1.2,
+   "boucle": false,
+   "prompt": "Brass knuckles falling on a wooden floor, bright metal clink and short rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le coup-de-poing tombe sur le plancher.",
+   "armes": 16
   },
   "claquement_fouet_fouet": {
    "duree_s": 1.5,
@@ -2405,9 +2525,9 @@
   "coup_dans_le_vide_fouet": {
    "duree_s": 1.0,
    "boucle": false,
-   "prompt": "A heavy stick swung through the air, deep whoosh, made by a long plaited leather whip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A long leather whip lashed through the air without cracking, rising swish, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Fouet : l'arme fend l'air.",
+   "description_fr": "La lanière siffle.",
    "armes": 16
   },
   "coup_dans_le_vide_fourche": {
@@ -3757,9 +3877,9 @@
   "impact_bois_fouet": {
    "duree_s": 1.0,
    "boucle": false,
-   "prompt": "A heavy blow hitting a wooden crate, solid crack, made by a long plaited leather whip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A leather whip lash slapping against a wooden plank, sharp stinging smack, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Fouet : le bois résonne et craque.",
+   "description_fr": "La lanière cingle le bois.",
    "armes": 16
   },
   "impact_bois_fourche": {
@@ -4914,13 +5034,29 @@
    "description_fr": "Fusil de tranchée : la pompe avance, mécanique usée qui a du jeu.",
    "armes": 11
   },
+  "ranger_arbalete": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a heavy homemade wooden crossbow back on its strap, wood knock and leather rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range l'arbalète.",
+   "armes": 13
+  },
+  "ranger_arc": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Slinging a wooden longbow on the back, string brushing cloth and a soft wooden tap, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On passe l'arc dans le dos.",
+   "armes": 13
+  },
   "ranger_arme_blanche": {
    "duree_s": 1.0,
    "boucle": false,
    "prompt": "Putting a knife with a leather sheath away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On range une lame et son fourreau.",
-   "armes": 589
+   "armes": 471
   },
   "ranger_arme_contondante": {
    "duree_s": 1.0,
@@ -4928,7 +5064,7 @@
    "prompt": "Putting a wooden handled tool away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On range un outil à manche de bois.",
-   "armes": 330
+   "armes": 202
   },
   "ranger_arme_d_epaule": {
    "duree_s": 1.0,
@@ -4936,7 +5072,7 @@
    "prompt": "Putting a long wooden-stocked gun with a metal sling ring away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On range une arme longue.",
-   "armes": 481
+   "armes": 411
   },
   "ranger_arme_d_epaule_bretelle": {
    "duree_s": 1.0,
@@ -4954,13 +5090,45 @@
    "description_fr": "On range une arme de poing.",
    "armes": 517
   },
-  "ranger_arme_de_position": {
+  "ranger_assommoir": {
    "duree_s": 1.0,
    "boucle": false,
-   "prompt": "Putting heavy steel equipment away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Sliding a small leather sap filled with lead into a back pocket, leather creak, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "On range un matériel d'acier très lourd.",
-   "armes": 67
+   "description_fr": "On range l'assommoir.",
+   "armes": 16
+  },
+  "ranger_bouteille": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Sliding a full glass bottle back into a canvas bag, liquid sloshing and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range la bouteille.",
+   "armes": 9
+  },
+  "ranger_bouteille_cassee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Setting a broken glass bottle down, glass scraping lightly on wood, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On repose le tesson.",
+   "armes": 16
+  },
+  "ranger_chaine": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy iron chain being coiled up, links clinking and piling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On enroule la chaîne.",
+   "armes": 16
+  },
+  "ranger_dynamite": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a bundle of paper-wrapped dynamite sticks back into a canvas bag, paper and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range la dynamite.",
+   "armes": 18
   },
   "ranger_explosif": {
    "duree_s": 1.0,
@@ -4968,7 +5136,87 @@
    "prompt": "Putting a small iron object in a canvas bag away, leather sliding and a soft thump, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On range un objet de fonte dans une sacoche.",
-   "armes": 43
+   "armes": 16
+  },
+  "ranger_fleche": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Sliding a wooden arrow back into a leather quiver, dry rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On remet la flèche au carquois.",
+   "armes": 13
+  },
+  "ranger_fouet": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Coiling up a long plaited leather whip, leather creaking and rubbing, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On enroule le fouet.",
+   "armes": 16
+  },
+  "ranger_lance_flammes": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Taking two heavy metal fuel tanks off the back and setting them down, buckles and a dull metal thud, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On pose les réservoirs.",
+   "armes": 31
+  },
+  "ranger_lance_pierre": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Stuffing a small wooden slingshot into a trouser pocket, cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On remet le lance-pierre dans sa poche.",
+   "armes": 13
+  },
+  "ranger_outil_fer": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Putting a heavy solid iron hand tool back into a canvas tool bag, dull iron clink, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range l'outil de fer.",
+   "armes": 32
+  },
+  "ranger_outil_long": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Resting a long wooden-handled tool with an iron head back on the shoulder, wood rubbing on cloth and a light tap, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On range un outil à long manche.",
+   "armes": 105
+  },
+  "ranger_piece_lourde": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A very heavy steel weapon being dragged away, metal scraping and clanking, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On replie la pièce.",
+   "armes": 67
+  },
+  "ranger_poele": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Hanging a heavy cast iron skillet back on a hook, dull iron clank, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On raccroche la poêle.",
+   "armes": 16
+  },
+  "ranger_poing_americain": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Dropping heavy brass knuckles back into a coat pocket, small brass clink and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On remet le coup-de-poing en poche.",
+   "armes": 16
+  },
+  "rebond_dynamite": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A light bundle of paper-wrapped sticks landing on hard ground, two dull soft knocks and a short roll, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La dynamite retombe et roule.",
+   "armes": 18
   },
   "rebond_grenade": {
    "duree_s": 1.0,
@@ -4976,7 +5224,7 @@
    "prompt": "A small heavy cast-iron object bouncing twice on hard ground and rolling, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "La grenade rebondit et roule.",
-   "armes": 34
+   "armes": 16
   },
   "sifflement_canon_campagne": {
    "duree_s": 2.5,
@@ -5018,13 +5266,29 @@
    "description_fr": "Tomahawk : la hachette tournoie.",
    "armes": 21
   },
+  "sortir_arbalete": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Lifting a heavy homemade wooden crossbow off a strap, wood creak and leather rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort l'arbalète.",
+   "armes": 13
+  },
+  "sortir_arc": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Unslinging a wooden longbow from the back, soft wood creak and string brushing cloth, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On décroche l'arc de son dos.",
+   "armes": 13
+  },
   "sortir_arme_blanche": {
    "duree_s": 1.0,
    "boucle": false,
    "prompt": "Drawing a knife with a leather sheath from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On sort une lame et son fourreau.",
-   "armes": 589
+   "armes": 471
   },
   "sortir_arme_contondante": {
    "duree_s": 1.0,
@@ -5032,7 +5296,7 @@
    "prompt": "Drawing a wooden handled tool from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On sort un outil à manche de bois.",
-   "armes": 330
+   "armes": 202
   },
   "sortir_arme_d_epaule": {
    "duree_s": 1.0,
@@ -5040,7 +5304,7 @@
    "prompt": "Drawing a long wooden-stocked gun with a metal sling ring from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On sort une arme longue.",
-   "armes": 481
+   "armes": 411
   },
   "sortir_arme_d_epaule_bretelle": {
    "duree_s": 1.0,
@@ -5058,13 +5322,45 @@
    "description_fr": "On sort une arme de poing.",
    "armes": 517
   },
-  "sortir_arme_de_position": {
+  "sortir_assommoir": {
    "duree_s": 1.0,
    "boucle": false,
-   "prompt": "Drawing heavy steel equipment from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "Pulling a small leather sap filled with lead out of a back pocket, leather creak and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "On sort un matériel d'acier très lourd.",
-   "armes": 67
+   "description_fr": "On sort l'assommoir.",
+   "armes": 16
+  },
+  "sortir_bouteille": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Pulling a full glass bottle out of a canvas bag, liquid sloshing and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort la bouteille de la sacoche.",
+   "armes": 9
+  },
+  "sortir_bouteille_cassee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Picking up a broken glass bottle by the neck, small glass shards tinkling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On empoigne le tesson.",
+   "armes": 16
+  },
+  "sortir_chaine": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy iron chain being uncoiled and picked up, links clinking and dragging, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On déroule la chaîne.",
+   "armes": 16
+  },
+  "sortir_dynamite": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Pulling a bundle of paper-wrapped dynamite sticks out of a canvas bag, paper and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort la dynamite de la sacoche.",
+   "armes": 18
   },
   "sortir_explosif": {
    "duree_s": 1.0,
@@ -5072,7 +5368,79 @@
    "prompt": "Drawing a small iron object in a canvas bag from a belt or shoulder, leather and cloth rustle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
    "description_fr": "On sort un objet de fonte dans une sacoche.",
-   "armes": 43
+   "armes": 16
+  },
+  "sortir_fleche": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Drawing a wooden arrow out of a leather quiver, dry sliding and feathers brushing, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On tire une flèche du carquois.",
+   "armes": 13
+  },
+  "sortir_fouet": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Uncoiling a long plaited leather whip, leather creaking and sliding on the floor, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On déroule le fouet.",
+   "armes": 16
+  },
+  "sortir_lance_flammes": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Hoisting two heavy metal fuel tanks on the back, buckles and straps creaking, a hose dragging, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On endosse les réservoirs.",
+   "armes": 31
+  },
+  "sortir_lance_pierre": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Pulling a small wooden slingshot out of a trouser pocket, cloth rustle and a soft rubber flap, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort le lance-pierre de sa poche.",
+   "armes": 13
+  },
+  "sortir_outil_fer": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Pulling a heavy solid iron hand tool out of a canvas tool bag, iron scraping on iron, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort l'outil de fer.",
+   "armes": 32
+  },
+  "sortir_outil_long": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Taking a long wooden-handled tool with an iron head off the shoulder, wood rubbing on cloth, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On sort un outil à long manche.",
+   "armes": 105
+  },
+  "sortir_piece_lourde": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A very heavy steel weapon being hauled into position by hand, metal creaking and boots shuffling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On met la pièce en place.",
+   "armes": 67
+  },
+  "sortir_poele": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Lifting a heavy cast iron skillet off a hook, dull iron clank, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On décroche la poêle.",
+   "armes": 16
+  },
+  "sortir_poing_americain": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Slipping heavy brass knuckles out of a coat pocket, cloth rustle and a small brass clink, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On enfile le coup-de-poing.",
+   "armes": 16
   },
   "tir_arbalete": {
    "duree_s": 1.5,
@@ -6701,33 +7069,33 @@
   "vide_fusil_poudre_noire": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a long black powder muzzle-loading rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A gun hammer snapping down on a bare metal percussion nipple, one dry click, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : clic à vide.",
+   "description_fr": "Long fusil à poudre noire : le chien frappe la cheminée nue.",
    "armes": 17
   },
   "vide_fusil_poudre_noire_neuf": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a long black powder muzzle-loading rifle, hammer falling on an empty chamber, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A gun hammer snapping down on a bare metal percussion nipple, one dry click, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : clic à vide, mécanique neuve et huilée.",
+   "description_fr": "Long fusil à poudre noire : le chien frappe la cheminée nue, mécanique neuve et huilée.",
    "armes": 6
   },
   "vide_fusil_poudre_noire_rouille": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a long black powder muzzle-loading rifle, hammer falling on an empty chamber, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A gun hammer snapping down on a bare metal percussion nipple, one dry click, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : clic à vide, mécanique rouillée qui accroche.",
+   "description_fr": "Long fusil à poudre noire : le chien frappe la cheminée nue, mécanique rouillée qui accroche.",
    "armes": 2
   },
   "vide_fusil_poudre_noire_use": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a long black powder muzzle-loading rifle, hammer falling on an empty chamber, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A gun hammer snapping down on a bare metal percussion nipple, one dry click, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Long fusil à poudre noire : clic à vide, mécanique usée qui a du jeu.",
+   "description_fr": "Long fusil à poudre noire : le chien frappe la cheminée nue, mécanique usée qui a du jeu.",
    "armes": 6
   },
   "vide_fusil_semi_auto": {
@@ -6861,33 +7229,33 @@
   "vide_lance_flammes": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a military flamethrower, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "The trigger of an empty military flamethrower clicking, followed by a short weak hiss of leftover pressure, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Lance-flammes : clic à vide.",
+   "description_fr": "Lance-flammes : la détente claque, un reste de pression siffle.",
    "armes": 16
   },
   "vide_lance_flammes_neuf": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a military flamethrower, hammer falling on an empty chamber, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "The trigger of an empty military flamethrower clicking, followed by a short weak hiss of leftover pressure, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Lance-flammes : clic à vide, mécanique neuve et huilée.",
+   "description_fr": "Lance-flammes : la détente claque, un reste de pression siffle, mécanique neuve et huilée.",
    "armes": 5
   },
   "vide_lance_flammes_rouille": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a military flamethrower, hammer falling on an empty chamber, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "The trigger of an empty military flamethrower clicking, followed by a short weak hiss of leftover pressure, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Lance-flammes : clic à vide, mécanique rouillée qui accroche.",
+   "description_fr": "Lance-flammes : la détente claque, un reste de pression siffle, mécanique rouillée qui accroche.",
    "armes": 4
   },
   "vide_lance_flammes_use": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of a military flamethrower, hammer falling on an empty chamber, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "The trigger of an empty military flamethrower clicking, followed by a short weak hiss of leftover pressure, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Lance-flammes : clic à vide, mécanique usée qui a du jeu.",
+   "description_fr": "Lance-flammes : la détente claque, un reste de pression siffle, mécanique usée qui a du jeu.",
    "armes": 6
   },
   "vide_lance_fusee": {
@@ -7029,33 +7397,33 @@
   "vide_pistolet_percussion": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of an antique black powder percussion pistol, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A pistol hammer snapping down on a bare metal percussion nipple, one small dry click, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : clic à vide.",
+   "description_fr": "Pistolet à percussion : le chien frappe la cheminée nue.",
    "armes": 23
   },
   "vide_pistolet_percussion_neuf": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of an antique black powder percussion pistol, hammer falling on an empty chamber, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A pistol hammer snapping down on a bare metal percussion nipple, one small dry click, brand new well-oiled mechanism, crisp and clean, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : clic à vide, mécanique neuve et huilée.",
+   "description_fr": "Pistolet à percussion : le chien frappe la cheminée nue, mécanique neuve et huilée.",
    "armes": 10
   },
   "vide_pistolet_percussion_rouille": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of an antique black powder percussion pistol, hammer falling on an empty chamber, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A pistol hammer snapping down on a bare metal percussion nipple, one small dry click, rusty neglected mechanism, gritty scraping and stiff movement, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : clic à vide, mécanique rouillée qui accroche.",
+   "description_fr": "Pistolet à percussion : le chien frappe la cheminée nue, mécanique rouillée qui accroche.",
    "armes": 2
   },
   "vide_pistolet_percussion_use": {
    "duree_s": 0.8,
    "boucle": false,
-   "prompt": "A dry fire click of an antique black powder percussion pistol, hammer falling on an empty chamber, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "prompt": "A pistol hammer snapping down on a bare metal percussion nipple, one small dry click, old worn mechanism with a slight looseness and rattle, close microphone, natural field recording, high fidelity, no voices, no music",
    "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
-   "description_fr": "Pistolet à percussion : clic à vide, mécanique usée qui a du jeu.",
+   "description_fr": "Pistolet à percussion : le chien frappe la cheminée nue, mécanique usée qui a du jeu.",
    "armes": 5
   },
   "vide_pistolet_poche": {

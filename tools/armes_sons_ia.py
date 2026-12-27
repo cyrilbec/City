@@ -1,10 +1,11 @@
 """Sons des armes tirés du générateur local MOSS-SoundEffect v2.0, d'après les descriptions de `data/armes/sons.json` (produit par
 `tools/armes_generer.py`, textes dans `blender/armes_sons.py`).
 
-    assets/generateur_sons/venv/Scripts/python.exe tools/armes_sons_ia.py [id,id... | motif*] [--prises 3] [--pas 100] [--liste] [--cpu]
+    assets/generateur_sons/venv/Scripts/python.exe tools/armes_sons_ia.py [id,id... | motif*] [--prises 3] [--pas 100] [--liste] [--cpu] [--objets]
 
 Se sert de la carte graphique : ni pendant une session Unreal, ni pendant la fabrication des armes, sauf avec --cpu
-(processeur seul, plusieurs minutes par prise, environ 16 Go de mémoire vive). Écrit assets/sons/armes/<id>_<k>.wav (rien n'est refait)."""
+(processeur seul, plusieurs minutes par prise, environ 16 Go de mémoire vive). Écrit assets/sons/armes/<id>_<k>.wav (rien n'est refait).
+Avec --objets : les sons des objets (data/modeles/sons_objets.json, écrit par tools/objets_sons.py), vers assets/sons/objets/."""
 import argparse
 import contextlib
 import fnmatch
@@ -26,9 +27,11 @@ def main():
     ap.add_argument("--pas", type=int, default=100)
     ap.add_argument("--liste", dest="montrer", action="store_true", help="afficher les sons choisis sans rien générer")
     ap.add_argument("--cpu", action="store_true", help="processeur seul, sans toucher à la carte graphique")
+    ap.add_argument("--objets", action="store_true", help="les sons des objets au lieu de ceux des armes")
     o = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    sons = json.loads((ROOT / "data" / "armes" / "sons.json").read_text(encoding="utf-8"))["sons"]
+    catalogue, sortie = (("modeles/sons_objets.json", SORTIE.parent / "objets") if o.objets else ("armes/sons.json", SORTIE))
+    sons = json.loads((ROOT / "data" / catalogue).read_text(encoding="utf-8"))["sons"]
     motifs = o.liste.split(",") if o.liste else ["*"]
     noms = [n for n in sons if any(fnmatch.fnmatch(n, m) for m in motifs)]
     if o.montrer:
@@ -73,11 +76,11 @@ def main():
             if o.cpu and (i == 0 or (i + 1) % 5 == 0):
                 print(f"  étape {i + 1}/{o.pas}, {(time.time() - t) / (i + 1):.0f} s par étape", flush=True)
     print(f"modèle chargé en {time.time() - t0:.0f} s, {len(noms)} sons", flush=True)
-    SORTIE.mkdir(parents=True, exist_ok=True)
+    sortie.mkdir(parents=True, exist_ok=True)
     for nom in noms:
         s = sons[nom]
         for k in range(o.prises):
-            f = SORTIE / f"{nom}_{k}.wav"
+            f = sortie / f"{nom}_{k}.wav"
             if f.exists():
                 continue
             t = time.time()

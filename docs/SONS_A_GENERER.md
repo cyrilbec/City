@@ -4,63 +4,63 @@ Fichier produit par `python tools/liste_sons.py` (ne pas corriger à la main). T
 
 | Groupe | Sons | Sons de base | Avec description | Avec prise audio |
 |---|---|---|---|---|
-| Armes | 903 | 384 | 903 | 5 |
-| Objets | 39 | 39 | 0 | |
+| Armes | 949 | 430 | 949 | 5 |
+| Objets | 39 | 39 | 39 | 0 |
 
 Les « sons de base » ne comptent pas les variantes (neuf, usé, rouillé, canon court, long ou scié).
 
-## Objets : noms sans description
+## Objets
 
-Aucun texte pour le modèle n'est encore écrit pour ces sons.
+Textes dans `tools/objets_sons.py`.
 
 ### Objets du secteur d'essai
 
-| Son | Objets ou matières |
-|---|---|
-| `chaise_tiree` | chaise |
-| `bois_pose` | chaise, table |
-| `paille_craque` | chaise |
-| `bois_craque` | banc |
-| `chiffon` | table |
-| `anse_tinte` | seau, lanterne |
-| `seau_pose` | seau |
-| `eau_versee` | seau |
-| `couvercle_grince` | caisse |
-| `couvercle_claque` | caisse |
-| `caisse_posee` | caisse |
-| `tonneau_bascule` | tonneau |
-| `tonneau_roule` | tonneau |
-| `tonneau_pose` | tonneau |
-| `allumette` | lanterne |
-| `globe_verre` | lanterne |
-| `lanterne_posee` | lanterne |
-| `grillage_tinte` | nasse |
-| `eau_plouf` | nasse |
-| `eau_ruisselle` | nasse |
-| `coque_cogne` | pirogue |
-| `eau_clapot` | pirogue |
-| `coque_glisse` | pirogue |
-| `pagaie_plouf` | pagaie |
-| `pagaie_egoutte` | pagaie |
-| `pagaie_cogne` | pagaie |
-| `loquet_bois` | porte |
-| `porte_grince` | porte |
-| `porte_claque` | porte |
-| `toc_toc` | porte |
+| Son | Objets ou matières | Durée | Description |
+|---|---|---|---|
+| `chaise_tiree` | chaise | 1.5 s | On tire la chaise sur les planches. |
+| `bois_pose` | chaise, table | 1.0 s | Un meuble de bois se pose. |
+| `paille_craque` | chaise | 1.5 s | La paille du siège craque. |
+| `bois_craque` | banc | 1.5 s | Le banc de planches grince sous le poids. |
+| `chiffon` | table | 2.0 s | Un chiffon essuie la table. |
+| `anse_tinte` | seau, lanterne | 1.0 s | L'anse de fil de fer tinte. |
+| `seau_pose` | seau | 1.0 s | Le seau plein se pose, l'eau clapote. |
+| `eau_versee` | seau | 3.0 s | On vide le seau. |
+| `couvercle_grince` | caisse | 1.5 s | Le couvercle s'ouvre en grinçant. |
+| `couvercle_claque` | caisse | 1.0 s | Le couvercle retombe d'un coup. |
+| `caisse_posee` | caisse | 1.0 s | La caisse se pose lourdement. |
+| `tonneau_bascule` | tonneau | 1.5 s | Le tonneau bascule sur le flanc. |
+| `tonneau_roule` | tonneau | 3.0 s, en boucle | Le tonneau roule sur les planches. |
+| `tonneau_pose` | tonneau | 1.0 s | On redresse le tonneau. |
+| `allumette` | lanterne | 2.0 s | On craque une allumette. |
+| `globe_verre` | lanterne | 1.0 s | Le globe de verre redescend. |
+| `lanterne_posee` | lanterne | 1.0 s | La lanterne se pose. |
+| `grillage_tinte` | nasse | 1.5 s | Le grillage de la nasse tinte. |
+| `eau_plouf` | nasse | 1.5 s | La nasse tombe à l'eau. |
+| `eau_ruisselle` | nasse | 3.0 s | L'eau ruisselle de la nasse. |
+| `coque_cogne` | pirogue | 1.0 s | La coque heurte le ponton. |
+| `eau_clapot` | pirogue | 6.0 s, en boucle | L'eau clapote contre la coque. |
+| `coque_glisse` | pirogue | 2.5 s | La pirogue glisse à l'eau. |
+| `pagaie_plouf` | pagaie | 1.0 s | La pagaie entre dans l'eau. |
+| `pagaie_egoutte` | pagaie | 2.0 s | La pagaie s'égoutte. |
+| `pagaie_cogne` | pagaie | 1.0 s | La pagaie cogne le bordage. |
+| `loquet_bois` | porte | 1.0 s | Le loquet de bois se soulève. |
+| `porte_grince` | porte | 2.0 s | La porte s'ouvre en grinçant. |
+| `porte_claque` | porte | 1.0 s | La porte claque. |
+| `toc_toc` | porte | 0.8 s | Un coup frappé à la porte. |
 
 ### Casse des objets (par matière)
 
-| Son | Objets ou matières |
-|---|---|
-| `verre_brise` | verre |
-| `poterie` | ceramique |
-| `bois_qui_craque` | bois |
-| `choc_metal` | metal |
-| `tole_froissee` | tole |
-| `eclatement_pneu` | caoutchouc |
-| `dechirure` | tissu |
-| `choc_pierre` | brique, pierre |
-| `feuillage` | vegetal |
+| Son | Objets ou matières | Durée | Description |
+|---|---|---|---|
+| `verre_brise` | verre | 1.5 s | Du verre se brise. |
+| `poterie` | ceramique | 1.5 s | Une poterie éclate. |
+| `bois_qui_craque` | bois | 1.5 s | Du bois se fend et casse. |
+| `choc_metal` | metal | 1.0 s | Un choc sonne sur du fer. |
+| `tole_froissee` | tole | 1.5 s | La tôle se froisse. |
+| `eclatement_pneu` | caoutchouc | 1.5 s | Un pneu éclate. |
+| `dechirure` | tissu | 1.0 s | Du tissu se déchire. |
+| `choc_pierre` | brique, pierre | 1.0 s | Un choc sur la brique ou la pierre, des éclats tombent. |
+| `feuillage` | vegetal | 1.5 s | Le feuillage froisse et les brindilles cassent. |
 
 ## Armes
 
@@ -72,11 +72,11 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 |---|---|---|---|
 | `amorce_pistolet_percussion` | 1.0 s | Pistolet à percussion : on pose l'amorce. | neuf, rouillé, usé |
 | `baguette_pistolet_percussion` | 2.5 s | Pistolet à percussion : la baguette bourre le canon. | neuf, rouillé, usé |
-| `cartouches_pistolet_percussion` | 2.5 s | Pistolet à percussion : on glisse les cartouches. | neuf, rouillé, usé |
+| `cartouches_pistolet_percussion` | 3.0 s | Pistolet à percussion : on verse la poudre puis on engage la balle dans le canon. | neuf, rouillé, usé |
 | `chien_arme_pistolet_percussion` | 0.8 s | Pistolet à percussion : le chien s'arme en deux déclics. | neuf, rouillé, usé |
 | `tir_lointain_pistolet_percussion` | 5.0 s | Tir de pistolet à percussion entendu de loin, étouffé, avec écho. | canon court, canon long |
 | `tir_pistolet_percussion` | 3.0 s | Tir de pistolet à percussion : amorce puis détonation sourde. | canon court, canon long |
-| `vide_pistolet_percussion` | 0.8 s | Pistolet à percussion : clic à vide. | neuf, rouillé, usé |
+| `vide_pistolet_percussion` | 0.8 s | Pistolet à percussion : le chien frappe la cheminée nue. | neuf, rouillé, usé |
 
 #### Revolver de service
 
@@ -147,7 +147,7 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 |---|---|---|---|
 | `bascule_ferme_lance_fusee` | 1.5 s | Pistolet lance-fusées : l'arme se referme d'un coup sec. | neuf, rouillé, usé |
 | `bascule_ouvre_lance_fusee` | 1.5 s | Pistolet lance-fusées : l'arme se casse en deux. | neuf, rouillé, usé |
-| `cartouches_lance_fusee` | 2.5 s | Pistolet lance-fusées : on glisse les cartouches. | neuf, rouillé, usé |
+| `cartouches_lance_fusee` | 1.2 s | Pistolet lance-fusées : on glisse la fusée dans le canon. | neuf, rouillé, usé |
 | `tir_lance_fusee` | 3.5 s | Tir de pistolet lance-fusées : coup creux puis sifflement de la fusée. |  |
 | `tir_lointain_lance_fusee` | 5.5 s | Tir de pistolet lance-fusées entendu de loin, étouffé, avec écho. |  |
 | `vide_lance_fusee` | 0.8 s | Pistolet lance-fusées : clic à vide. | neuf, rouillé, usé |
@@ -196,11 +196,11 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 |---|---|---|---|
 | `amorce_fusil_poudre_noire` | 1.0 s | Long fusil à poudre noire : on pose l'amorce. | neuf, rouillé, usé |
 | `baguette_fusil_poudre_noire` | 2.5 s | Long fusil à poudre noire : la baguette bourre le canon. | neuf, rouillé, usé |
-| `cartouches_fusil_poudre_noire` | 2.5 s | Long fusil à poudre noire : on glisse les cartouches. | neuf, rouillé, usé |
+| `cartouches_fusil_poudre_noire` | 3.0 s | Long fusil à poudre noire : on verse la poudre puis on engage la balle dans le canon. | neuf, rouillé, usé |
 | `chien_arme_fusil_poudre_noire` | 0.8 s | Long fusil à poudre noire : le chien s'arme en deux déclics. | neuf, rouillé, usé |
 | `tir_fusil_poudre_noire` | 4.0 s | Tir de long fusil à poudre noire : amorce puis grondement profond. |  |
 | `tir_lointain_fusil_poudre_noire` | 6.0 s | Tir de long fusil à poudre noire entendu de loin, étouffé, avec écho. |  |
-| `vide_fusil_poudre_noire` | 0.8 s | Long fusil à poudre noire : clic à vide. | neuf, rouillé, usé |
+| `vide_fusil_poudre_noire` | 0.8 s | Long fusil à poudre noire : le chien frappe la cheminée nue. | neuf, rouillé, usé |
 
 #### Fusil de chasse à deux coups
 
@@ -390,9 +390,12 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_lance_flammes` | 1.2 s | Les réservoirs tombent sur le plancher. |  |
+| `ranger_lance_flammes` | 1.0 s | On pose les réservoirs. |  |
+| `sortir_lance_flammes` | 1.0 s | On endosse les réservoirs. |  |
 | `tir_lance_flammes` | 5.0 s | Tir de lance-flammes : jet qui rugit et s'embrase. |  |
 | `tir_lointain_lance_flammes` | 7.0 s | Tir de lance-flammes entendu de loin, étouffé, avec écho. |  |
-| `vide_lance_flammes` | 0.8 s | Lance-flammes : clic à vide. | neuf, rouillé, usé |
+| `vide_lance_flammes` | 0.8 s | Lance-flammes : la détente claque, un reste de pression siffle. | neuf, rouillé, usé |
 
 ### Armes blanches
 
@@ -545,35 +548,70 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
 | `brise_bouteille_cassee` | 1.5 s | Bouteille cassée : la bouteille se brise. |  |
+| `chute_bouteille_cassee` | 1.2 s | Le tesson tombe et s'ébrèche. |  |
 | `coup_dans_le_vide_bouteille_cassee` | 1.0 s | Bouteille cassée : l'arme fend l'air. |  |
 | `impact_bois_bouteille_cassee` | 1.0 s | Bouteille cassée : le verre crisse. |  |
 | `impact_corps_bouteille_cassee` | 1.0 s | Bouteille cassée : choc mat et retenu. |  |
+| `ranger_bouteille_cassee` | 1.0 s | On repose le tesson. |  |
+| `sortir_bouteille_cassee` | 1.0 s | On empoigne le tesson. |  |
 
 #### Chaîne lourde
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
 | `chaine_balance_chaine` | 2.0 s | Chaîne : la chaîne tournoie et tinte. | neuf, rouillé, usé |
+| `chute_chaine` | 1.2 s | La chaîne s'écroule sur le plancher. |  |
 | `coup_dans_le_vide_chaine` | 1.2 s | Chaîne : la chaîne fend l'air. |  |
 | `impact_bois_chaine` | 1.2 s | Chaîne : la chaîne claque sur le bois. |  |
 | `impact_corps_chaine` | 1.0 s | Chaîne : choc mat et retenu. |  |
-
-#### Fouet de charretier
-
-| Son | Durée | Description | Variantes |
-|---|---|---|---|
-| `claquement_fouet_fouet` | 1.5 s | Fouet : le fouet claque. | neuf, usé |
-| `coup_dans_le_vide_fouet` | 1.0 s | Fouet : l'arme fend l'air. |  |
-| `impact_bois_fouet` | 1.0 s | Fouet : le bois résonne et craque. |  |
-| `impact_corps_fouet` | 1.0 s | Fouet : choc mat et retenu. |  |
+| `ranger_chaine` | 1.0 s | On enroule la chaîne. |  |
+| `sortir_chaine` | 1.0 s | On déroule la chaîne. |  |
 
 #### Assommoir en cuir plombé
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_assommoir` | 1.2 s | L'assommoir tombe sur le plancher. |  |
 | `coup_dans_le_vide_assommoir` | 1.0 s | Assommoir : l'arme fend l'air. |  |
 | `impact_bois_assommoir` | 1.0 s | Assommoir : le bois résonne et craque. |  |
 | `impact_corps_assommoir` | 1.0 s | Assommoir : choc mat et retenu. |  |
+| `ranger_assommoir` | 1.0 s | On range l'assommoir. |  |
+| `sortir_assommoir` | 1.0 s | On sort l'assommoir. |  |
+
+#### Fouet de charretier
+
+| Son | Durée | Description | Variantes |
+|---|---|---|---|
+| `chute_fouet` | 1.2 s | Le fouet tombe sur le plancher. |  |
+| `claquement_fouet_fouet` | 1.5 s | Fouet : le fouet claque. | neuf, usé |
+| `coup_dans_le_vide_fouet` | 1.0 s | La lanière siffle. |  |
+| `impact_bois_fouet` | 1.0 s | La lanière cingle le bois. |  |
+| `impact_corps_fouet` | 1.0 s | Fouet : choc mat et retenu. |  |
+| `ranger_fouet` | 1.0 s | On enroule le fouet. |  |
+| `sortir_fouet` | 1.0 s | On déroule le fouet. |  |
+
+#### Poêle en fonte
+
+| Son | Durée | Description | Variantes |
+|---|---|---|---|
+| `chute_poele` | 1.2 s | La poêle tombe sur le plancher. |  |
+| `coup_dans_le_vide_poele` | 1.0 s | Poêle en fonte : l'arme fend l'air. |  |
+| `impact_bois_poele` | 1.5 s | Poêle en fonte : la poêle sonne. |  |
+| `impact_corps_poele` | 1.0 s | Poêle en fonte : choc mat et retenu. |  |
+| `impact_metal_poele` | 1.5 s | Poêle en fonte : gros coup de gong. |  |
+| `ranger_poele` | 1.0 s | On raccroche la poêle. |  |
+| `sortir_poele` | 1.0 s | On décroche la poêle. |  |
+
+#### Coup-de-poing américain
+
+| Son | Durée | Description | Variantes |
+|---|---|---|---|
+| `chute_poing_americain` | 1.2 s | Le coup-de-poing tombe sur le plancher. |  |
+| `coup_dans_le_vide_poing_americain` | 1.0 s | Coup-de-poing américain : l'arme fend l'air. |  |
+| `impact_bois_poing_americain` | 1.0 s | Coup-de-poing américain : le bois résonne et craque. |  |
+| `impact_corps_poing_americain` | 1.0 s | Coup-de-poing américain : choc mat et retenu. |  |
+| `ranger_poing_americain` | 1.0 s | On remet le coup-de-poing en poche. |  |
+| `sortir_poing_americain` | 1.0 s | On enfile le coup-de-poing. |  |
 
 #### Batte de baseball
 
@@ -646,23 +684,6 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 | `coup_dans_le_vide_pied_de_biche` | 1.0 s | Pied-de-biche : l'arme fend l'air. |  |
 | `impact_bois_pied_de_biche` | 1.0 s | Pied-de-biche : le bois résonne et craque. |  |
 | `impact_corps_pied_de_biche` | 1.0 s | Pied-de-biche : choc mat et retenu. |  |
-
-#### Poêle en fonte
-
-| Son | Durée | Description | Variantes |
-|---|---|---|---|
-| `coup_dans_le_vide_poele` | 1.0 s | Poêle en fonte : l'arme fend l'air. |  |
-| `impact_bois_poele` | 1.5 s | Poêle en fonte : la poêle sonne. |  |
-| `impact_corps_poele` | 1.0 s | Poêle en fonte : choc mat et retenu. |  |
-| `impact_metal_poele` | 1.5 s | Poêle en fonte : gros coup de gong. |  |
-
-#### Coup-de-poing américain
-
-| Son | Durée | Description | Variantes |
-|---|---|---|---|
-| `coup_dans_le_vide_poing_americain` | 1.0 s | Coup-de-poing américain : l'arme fend l'air. |  |
-| `impact_bois_poing_americain` | 1.0 s | Coup-de-poing américain : le bois résonne et craque. |  |
-| `impact_corps_poing_americain` | 1.0 s | Coup-de-poing américain : choc mat et retenu. |  |
 
 ### Armes d'hast et outils longs
 
@@ -768,48 +789,67 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_arbalete` | 1.2 s | L'arbalète tombe sur le plancher. |  |
 | `corde_arbalete_arbalete` | 2.0 s | Arbalète : la corde s'accroche. | neuf, rouillé, usé |
+| `ranger_arbalete` | 1.0 s | On range l'arbalète. |  |
+| `sortir_arbalete` | 1.0 s | On sort l'arbalète. |  |
 | `tir_arbalete` | 1.5 s | Tir de arbalète : claquement lourd de la corde. |  |
 
 #### Arc de chasse en if
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_arc` | 1.2 s | L'arc tombe sur le plancher. |  |
 | `corde_tendue_arc` | 1.5 s | Arc : le bois grince, la corde se tend. | neuf, rouillé, usé |
+| `ranger_arc` | 1.0 s | On passe l'arc dans le dos. |  |
+| `sortir_arc` | 1.0 s | On décroche l'arc de son dos. |  |
 | `tir_arc` | 1.5 s | Tir de arc : la corde claque, la flèche siffle. |  |
 
 #### Flèche de chasse
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_fleche` | 1.2 s | La flèche tombe sur le plancher. |  |
 | `coup_dans_le_vide_fleche` | 1.0 s | Flèche : la lame siffle. | rouillé |
 | `impact_bois_fleche` | 0.8 s | Flèche : la flèche se plante et vibre. |  |
 | `impact_corps_fleche` | 1.0 s | Flèche : choc sourd et retenu. | rouillé |
+| `ranger_fleche` | 1.0 s | On remet la flèche au carquois. |  |
 | `sifflement_fleche` | 1.0 s | Flèche : la flèche siffle. |  |
+| `sortir_fleche` | 1.0 s | On tire une flèche du carquois. |  |
 
 #### Lance-pierre
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_lance_pierre` | 1.2 s | Le lance-pierre tombe sur le plancher. |  |
 | `elastique_tendu_lance_pierre` | 1.0 s | Lance-pierre : l'élastique s'étire. | neuf, rouillé, usé |
+| `ranger_lance_pierre` | 1.0 s | On remet le lance-pierre dans sa poche. |  |
+| `sortir_lance_pierre` | 1.0 s | On sort le lance-pierre de sa poche. |  |
 | `tir_lance_pierre` | 1.0 s | Tir de lance-pierre : claquement d'élastique. |  |
 
 ### Explosifs
-
-#### Grenade
-
-| Son | Durée | Description | Variantes |
-|---|---|---|---|
-| `cuillere_grenade` | 1.0 s | Grenade : la cuillère saute. | neuf, rouillé, usé |
-| `explosion_grenade` | 4.0 s | Explosion de grenade, terre qui retombe. |  |
-| `goupille_grenade` | 1.0 s | Grenade : la goupille sort. | neuf, rouillé, usé |
 
 #### Bouteille incendiaire
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
+| `chute_bouteille` | 1.2 s | La bouteille tombe sans casser. |  |
 | `explosion_bouteille_incendiaire` | 4.0 s | Bouteille incendiaire : le verre casse, tout s'enflamme. |  |
 | `meche_bouteille_incendiaire` | 3.0 s | Bouteille incendiaire : le chiffon brûle. |  |
+| `ranger_bouteille` | 1.0 s | On range la bouteille. |  |
+| `sortir_bouteille` | 1.0 s | On sort la bouteille de la sacoche. |  |
+
+#### Grenade
+
+| Son | Durée | Description | Variantes |
+|---|---|---|---|
+| `chute_explosif` | 1.2 s | Un objet de fonte dans une sacoche tombe sur le plancher. |  |
+| `cuillere_grenade` | 1.0 s | Grenade : la cuillère saute. | neuf, rouillé, usé |
+| `explosion_grenade` | 4.0 s | Explosion de grenade, terre qui retombe. |  |
+| `goupille_grenade` | 1.0 s | Grenade : la goupille sort. | neuf, rouillé, usé |
+| `ranger_explosif` | 1.0 s | On range un objet de fonte dans une sacoche. |  |
+| `rebond_grenade` | 1.0 s | La grenade rebondit et roule. |  |
+| `sortir_explosif` | 1.0 s | On sort un objet de fonte dans une sacoche. |  |
 
 #### Bâton de dynamite
 
@@ -831,7 +871,7 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 
 | Son | Durée | Description | Variantes |
 |---|---|---|---|
-| `cartouches_canardiere` | 2.5 s | Canardière : on glisse les cartouches. | neuf, rouillé, usé |
+| `cartouches_canardiere` | 1.5 s | Canardière : on pousse un obus de chasse dans la culasse. | neuf, rouillé, usé |
 | `tir_canardiere` | 5.0 s | Tir de canardière : coup de canon sur l'eau, les oiseaux s'envolent. |  |
 | `tir_lointain_canardiere` | 7.0 s | Tir de canardière entendu de loin, étouffé, avec écho. |  |
 | `verrou_ferme_canardiere` | 1.5 s | Canardière : le verrou pousse et se ferme. | neuf, rouillé, usé |
@@ -878,21 +918,27 @@ Aucun texte pour le modèle n'est encore écrit pour ces sons.
 | `chute_arme_d_epaule` | 1.2 s | Une arme longue tombe sur le plancher. |  |
 | `chute_arme_de_poing` | 1.2 s | Une arme de poing tombe sur le plancher. |  |
 | `chute_arme_de_position` | 1.2 s | Un matériel d'acier très lourd tombe sur le plancher. |  |
-| `chute_explosif` | 1.2 s | Un objet de fonte dans une sacoche tombe sur le plancher. |  |
+| `chute_dynamite` | 1.2 s | La dynamite tombe sur le plancher. |  |
+| `chute_outil_fer` | 1.2 s | L'outil de fer tombe sur le plancher. |  |
+| `chute_outil_long` (canon long) | 1.2 s | Un outil à long manche tombe sur le plancher. |  |
 | `ranger_arme_blanche` | 1.0 s | On range une lame et son fourreau. |  |
 | `ranger_arme_contondante` | 1.0 s | On range un outil à manche de bois. |  |
 | `ranger_arme_d_epaule` | 1.0 s | On range une arme longue. |  |
 | `ranger_arme_d_epaule_bretelle` | 1.0 s | On range une arme longue. |  |
 | `ranger_arme_de_poing` | 1.0 s | On range une arme de poing. |  |
-| `ranger_arme_de_position` | 1.0 s | On range un matériel d'acier très lourd. |  |
-| `ranger_explosif` | 1.0 s | On range un objet de fonte dans une sacoche. |  |
-| `rebond_grenade` | 1.0 s | La grenade rebondit et roule. |  |
+| `ranger_dynamite` | 1.0 s | On range la dynamite. |  |
+| `ranger_outil_fer` | 1.0 s | On range l'outil de fer. |  |
+| `ranger_outil_long` (canon long) | 1.0 s | On range un outil à long manche. |  |
+| `ranger_piece_lourde` | 1.0 s | On replie la pièce. |  |
+| `rebond_dynamite` | 1.0 s | La dynamite retombe et roule. |  |
 | `sortir_arme_blanche` | 1.0 s | On sort une lame et son fourreau. |  |
 | `sortir_arme_contondante` | 1.0 s | On sort un outil à manche de bois. |  |
 | `sortir_arme_d_epaule` | 1.0 s | On sort une arme longue. |  |
 | `sortir_arme_d_epaule_bretelle` | 1.0 s | On sort une arme longue. |  |
 | `sortir_arme_de_poing` | 1.0 s | On sort une arme de poing. |  |
-| `sortir_arme_de_position` | 1.0 s | On sort un matériel d'acier très lourd. |  |
-| `sortir_explosif` | 1.0 s | On sort un objet de fonte dans une sacoche. |  |
+| `sortir_dynamite` | 1.0 s | On sort la dynamite de la sacoche. |  |
+| `sortir_outil_fer` | 1.0 s | On sort l'outil de fer. |  |
+| `sortir_outil_long` (canon long) | 1.0 s | On sort un outil à long manche. |  |
+| `sortir_piece_lourde` | 1.0 s | On met la pièce en place. |  |
 | `tir_lointain_revolver_court` (canon court) | 4.5 s | Tir de revolver à canon court entendu de loin, étouffé, avec écho. |  |
 | `tir_revolver_court` (canon court) | 2.5 s | Tir de revolver à canon court : claquement sec et agressif. |  |

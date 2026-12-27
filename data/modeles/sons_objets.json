@@ -1,0 +1,279 @@
+{
+ "modele": "MOSS-SoundEffect v2.0 (tools/armes_sons_ia.py --objets)",
+ "nombre": 39,
+ "sons": {
+  "allumette": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "A kitchen match struck on a rough surface, sharp scratch then a small flare and soft flame, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On craque une allumette."
+  },
+  "anse_tinte": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A thin wire bail handle swinging against a pail, one light metallic clink, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'anse de fil de fer tinte."
+  },
+  "bois_craque": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "An old plank bench creaking under the weight of someone sitting down, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le banc de planches grince sous le poids."
+  },
+  "bois_pose": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A piece of wooden furniture set down on a plank floor, one soft dry wooden knock, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un meuble de bois se pose."
+  },
+  "bois_qui_craque": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "Thick wooden planks splitting and breaking, loud cracks and splinters, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Du bois se fend et casse."
+  },
+  "caisse_posee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy pine wood crate set down on a plank floor, one deep wooden thump, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La caisse se pose lourdement."
+  },
+  "chaise_tiree": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A cypress wood chair dragged back on a wooden plank floor, short rough scrape of the legs, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On tire la chaise sur les planches."
+  },
+  "chiffon": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "A cloth rag wiping a rough wooden table top, three soft rubbing strokes, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un chiffon essuie la table."
+  },
+  "choc_metal": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy object striking a thick piece of iron, one hard ringing metallic clang, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un choc sonne sur du fer."
+  },
+  "choc_pierre": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy object striking brick and stone, one dull crack and gritty debris falling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un choc sur la brique ou la pierre, des éclats tombent."
+  },
+  "coque_cogne": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "The hull of a small cypress dugout boat bumping against a wooden dock, one hollow knock, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La coque heurte le ponton."
+  },
+  "coque_glisse": {
+   "duree_s": 2.5,
+   "boucle": false,
+   "prompt": "A wooden dugout boat sliding off a muddy bank into calm water, wood scraping then a soft splash, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La pirogue glisse à l'eau."
+  },
+  "couvercle_claque": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "The lid of a pine wood crate falling shut, one flat wooden slam, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le couvercle retombe d'un coup."
+  },
+  "couvercle_grince": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "The hinged lid of a pine wood crate slowly opened, dry rusty hinge creak, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le couvercle s'ouvre en grinçant."
+  },
+  "dechirure": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "Heavy cotton cloth being torn apart in one quick rip, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Du tissu se déchire."
+  },
+  "eau_clapot": {
+   "duree_s": 6.0,
+   "boucle": true,
+   "prompt": "Gentle swamp water lapping against the hull of a small wooden boat, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'eau clapote contre la coque."
+  },
+  "eau_plouf": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A wire crawfish trap tossed into still swamp water, one medium splash and bubbles, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La nasse tombe à l'eau."
+  },
+  "eau_ruisselle": {
+   "duree_s": 3.0,
+   "boucle": false,
+   "prompt": "A wire trap lifted out of swamp water, water streaming and dripping back down, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "L'eau ruisselle de la nasse."
+  },
+  "eau_versee": {
+   "duree_s": 3.0,
+   "boucle": false,
+   "prompt": "Water poured in a steady stream from a wooden bucket into a tub, splashing and gurgling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On vide le seau."
+  },
+  "eclatement_pneu": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "An old car tire bursting, loud pop followed by a fast rush of air, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un pneu éclate."
+  },
+  "feuillage": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "Leafy branches and bushes being pushed through and shaken, dense leaf rustle and small twigs snapping, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le feuillage froisse et les brindilles cassent."
+  },
+  "globe_verre": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "The glass globe of a kerosene hurricane lantern lowered back into its iron frame, light glass clink and squeak, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le globe de verre redescend."
+  },
+  "grillage_tinte": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A crawfish trap made of wire mesh being shaken, thin metallic rattling and tinkling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le grillage de la nasse tinte."
+  },
+  "lanterne_posee": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A rusty iron kerosene lantern set down on wood, small metal knock and a faint glass rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La lanterne se pose."
+  },
+  "loquet_bois": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A wooden latch lifted on a plank cabin door, small dry wooden clack, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le loquet de bois se soulève."
+  },
+  "pagaie_cogne": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A wooden paddle knocking against the side of a wooden boat, one dull wooden knock, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La pagaie cogne le bordage."
+  },
+  "pagaie_egoutte": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "Water dripping from a raised wooden paddle into calm water, separate small drops, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La pagaie s'égoutte."
+  },
+  "pagaie_plouf": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A wooden paddle blade dipping into calm swamp water, one soft splash, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La pagaie entre dans l'eau."
+  },
+  "paille_craque": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A woven straw chair seat crackling and creaking under the weight of someone sitting down, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La paille du siège craque."
+  },
+  "porte_claque": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A plank cabin door slamming shut in its frame, one sharp wooden bang and latch rattle, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La porte claque."
+  },
+  "porte_grince": {
+   "duree_s": 2.0,
+   "boucle": false,
+   "prompt": "An old plank cabin door swinging open slowly, long hinge creak, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La porte s'ouvre en grinçant."
+  },
+  "poterie": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A clay pot breaking on a hard floor, dull crack and fragments scattering, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Une poterie éclate."
+  },
+  "seau_pose": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A full wooden stave bucket with iron hoops set down on a plank floor, heavy thud and a slosh of water, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le seau plein se pose, l'eau clapote."
+  },
+  "toc_toc": {
+   "duree_s": 0.8,
+   "boucle": false,
+   "prompt": "One single knock of knuckles on a plank wooden door, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Un coup frappé à la porte."
+  },
+  "tole_froissee": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "Thin sheet metal being crumpled and dented by a violent impact, crunching and wobbling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "La tôle se froisse."
+  },
+  "tonneau_bascule": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A heavy oak barrel tipped over onto its side on a wooden floor, hollow booming thud, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le tonneau bascule sur le flanc."
+  },
+  "tonneau_pose": {
+   "duree_s": 1.0,
+   "boucle": false,
+   "prompt": "A heavy oak barrel stood back upright on a wooden floor, one hollow heavy knock, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "On redresse le tonneau."
+  },
+  "tonneau_roule": {
+   "duree_s": 3.0,
+   "boucle": true,
+   "prompt": "A heavy oak barrel with iron hoops rolling steadily on wooden planks, deep hollow rumble, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Le tonneau roule sur les planches."
+  },
+  "verre_brise": {
+   "duree_s": 1.5,
+   "boucle": false,
+   "prompt": "A pane of glass smashing, sharp crash and small shards falling, close microphone, natural field recording, high fidelity, no voices, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+   "description_fr": "Du verre se brise."
+  }
+ }
+}
