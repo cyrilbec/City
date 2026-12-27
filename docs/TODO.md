@@ -45,6 +45,10 @@ d’Unreal, `out/anim_generique/comparaison.png`.
 mains noires du passant d’essai ; cou tordu et haut du dos rond, corrigés **aussi dans le jeu actuel** (dos validé par l’utilisateur au village).
 Restent : jambes de Rémy (6 cm, bref), mollet au bord de la chaise, col de Camille (petit jour à la nuque, `blender/robe2_haut.py`), jeu non
 essayé au clavier, jeu empaqueté, armes (format seul). Carte d’essai rapide : `/Game/Essais/L_EssaiAnim`.
+**Extension aux autres objets du village : arrêtée en cours de route par l’utilisateur le 27/12.** Travail partiel non vérifié, hors de `main`, gardé dans la branche
+`wip/generique-objets-village`
+(`VCInteractions` : `VCGenerique`, `VCInteractionSousSysteme`, `VCGeneriqueUsage.inl` ; `data/anim_generique/` ; ajout `bRemplace` dans
+`VCObjets`). Ne pas le mettre dans `main` sans l’avoir compilé et jugé en images.
 
 ## 1. Route du fleuve
 

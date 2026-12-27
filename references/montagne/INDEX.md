@@ -1,0 +1,16 @@
+# Photos de référence (Wikimedia Commons), pour juger seulement : jamais intégrées au jeu ni commitées
+
+| Fichier | Titre | Auteur | Licence | Page |
+|---|---|---|---|---|
+| vallee_brouillard_1.jpg | View of Great Smoky Mountains from Crest of Newfound Gap Road, Great Smoky Mountains National Park at North Carolina-Tennessee Border (5810389499).jpg | Ken Lund from Reno, Nevada, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:View_of_Great_Smoky_Mountains_from_Crest_of_Newfound_Gap_Road,_Great_Smoky_Mountains_National_Park_at_North_Carolina-Tennessee_Border_(5810389499).jpg |
+| automne_blue_ridge_1.jpg | Autumn Colors Overlook View Graveyard Fields Blue Ridge Pkwy NC.jpg | bobistraveling | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Autumn_Colors_Overlook_View_Graveyard_Fields_Blue_Ridge_Pkwy_NC.jpg |
+| automne_blue_ridge_2.jpg | Autumn Colors Return to Overlook Graveyard Fields Blue Ridge Pkwy NC 0298.jpg | bobistraveling | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Autumn_Colors_Return_to_Overlook_Graveyard_Fields_Blue_Ridge_Pkwy_NC_0298.jpg |
+| cascade_1.jpg | Rocks-waterfalls-autumn-foliage - West Virginia - ForestWander.jpg | ForestWander | CC BY-SA 3.0 us | https://commons.wikimedia.org/wiki/File:Rocks-waterfalls-autumn-foliage_-_West_Virginia_-_ForestWander.jpg |
+| cabane_1.jpg | Carter Shields Log Cabin Path - Cades Cove, Great Smoky Mountains National Park - July 8, 2014.jpg | David Ratledge | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Carter_Shields_Log_Cabin_Path_-_Cades_Cove,_Great_Smoky_Mountains_National_Park_-_July_8,_2014.jpg |
+| cabane_2.jpg | Carter Shields Log Cabin Front - Cades Cove, Great Smoky Mountains National Park - July 8, 2014.jpg | David Ratledge | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Carter_Shields_Log_Cabin_Front_-_Cades_Cove,_Great_Smoky_Mountains_National_Park_-_July_8,_2014.jpg |
+| cabane_3.jpg | Carter Shields Log Cabin Rear & Side - Cades Cove, Great Smoky Mountains National Park - July 8, 2014.jpg | David Ratledge | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Carter_Shields_Log_Cabin_Rear_%26_Side_-_Cades_Cove,_Great_Smoky_Mountains_National_Park_-_July_8,_2014.jpg |
+| torrent_1.jpg | Rock-creek-gsmnp1.jpg | Brian Stansberry | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Rock-creek-gsmnp1.jpg |
+| torrent_2.jpg | Little River & boulders of Thunderhead Sandstone (Neoproterozoic; Great Smoky Mountains, Tennessee, USA) 1 (36865166581).jpg | James St. John | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Little_River_%26_boulders_of_Thunderhead_Sandstone_(Neoproterozoic;_Great_Smoky_Mountains,_Tennessee,_USA)_1_(36865166581).jpg |
+| torrent_3.jpg | Indian-camp-creek-gsmnp1.jpg | Brian Stansberry | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Indian-camp-creek-gsmnp1.jpg |
+| moulin_1.jpg | Great Smoky Mountain NP - Mingus Mill.jpg | P. Hughes | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Great_Smoky_Mountain_NP_-_Mingus_Mill.jpg |
+| moulin_2.jpg | Mingus Mill Great Smoky Mountains National Park.jpg | Bmcates72 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mingus_Mill_Great_Smoky_Mountains_National_Park.jpg |

@@ -2453,9 +2453,9 @@
   "manquant_jouets_de_1920": {
    "categorie": "a_classer",
    "dim": [
-    1.0,
-    1.0,
-    1.0
+    0.7,
+    0.108,
+    0.7
    ],
    "matiere": "vegetal",
    "collision": false,
@@ -2463,8 +2463,8 @@
    "cassable": false,
    "classe_destruction": null,
    "solidite": 1000,
-   "etat": "provisoire",
-   "fichier": null,
+   "etat": "atelier",
+   "fichier": "out/modeles/jouet_cerceau/jouet_cerceau.fbx",
    "pivot": "centre_au_sol",
    "emplois": 1,
    "priorite": 0,
@@ -2474,6 +2474,14 @@
    "libelle": "jouets de 1920",
    "zones": [
     17
+   ],
+   "variantes": [
+    "out/modeles/jouet_cerceau/jouet_cerceau.fbx",
+    "out/modeles/jouet_cerf_volant/jouet_cerf_volant.fbx",
+    "out/modeles/jouet_cheval_bascule/jouet_cheval_bascule.fbx",
+    "out/modeles/jouet_cubes/jouet_cubes.fbx",
+    "out/modeles/jouet_toupie/jouet_toupie.fbx",
+    "out/modeles/jouet_train_bois/jouet_train_bois.fbx"
    ]
   },
   "manquant_kalmia_persistant": {
