@@ -5,7 +5,10 @@ Résultat : /Game/Faune/<id>/SK_<id>/SkeletalMeshes/SK_<id> (et un clip SK_<id><
         -unattended -nosplash -stdout
     python unreal/scripts/faune_import.py --liste          # sans Unreal : ce qui serait importé
 
-Variables : VC_FAUNE=id[,id] (défaut : toutes les bêtes du référentiel ; « aucune » : les sons seuls), VC_FORCE=1 (réimporter).
+Modèles repris de fichiers CC BY (tools/faune/adapte_modele.py) : pris dans out/faune/<id>/photo/ quand ce dossier et le fichier source
+d'assets/ sont là, sinon la bête procédurale de out/faune/<id>/. Une bête déjà importée depuis l'autre origine est refaite.
+Variables : VC_FAUNE=id[,id] (défaut : toutes les bêtes du référentiel ; « aucune » : les sons seuls), VC_FORCE=1 (réimporter),
+VC_FAUNE_PROCEDURALE=1 (les bêtes procédurales même si les modèles sont là).
 Distinct de animaux.py (chiens, chats, pigeons et mouettes du Vieux Carré, greffon VCAnimaux), qui n'est pas touché et n'est pas dans la même arborescence.
 En jeu : VCFaune (greffon VCBayou) les place au village d'après Data/bayou/faune.json ; rien n'est posé dans le niveau.
 """
@@ -24,6 +27,7 @@ except ImportError:
     RACINE = Path(__file__).resolve().parents[2]
 
 REF = RACINE / "data" / "faune" / "referentiel.json"
+EXTERNES = RACINE / "data" / "faune" / "modeles_externes.json"
 SRC = RACINE / "out" / "faune"
 BASE = "/Game/Faune"
 FORCE = os.environ.get("VC_FORCE") == "1"
@@ -36,8 +40,21 @@ def log(*a):
 
 
 def fichiers(ident):
-    d = SRC / ident
-    return dict(maillage=d / f"SK_{ident}.glb", lods=[d / f"SK_{ident}_LOD{k}.glb" for k in (1, 2)], textures=sorted((d / "textures").glob("*.png")))
+    d, origine = SRC / ident, "procedurale"
+    cfg = json.loads(EXTERNES.read_text(encoding="utf-8")).get(ident) if EXTERNES.exists() else None
+    if (cfg and os.environ.get("VC_FAUNE_PROCEDURALE") != "1" and (RACINE / cfg["fichier"]).exists()
+            and all((d / "photo" / n).exists() for n in (f"SK_{ident}.glb", f"SK_{ident}_LOD1.glb", f"SK_{ident}_LOD2.glb", "textures"))):
+        d, origine = d / "photo", "photo"
+    return dict(origine=origine, maillage=d / f"SK_{ident}.glb", lods=[d / f"SK_{ident}_LOD{k}.glb" for k in (1, 2)],
+                textures=sorted((d / "textures").glob("*.png")))
+
+
+def origine_importee(ident):
+    """D'où vient la bête déjà dans le projet (étiquette posée à l'import ; les imports d'avant les modèles : procédurale)."""
+    m = f"{BASE}/{ident}/SK_{ident}/SkeletalMeshes/SK_{ident}"
+    if not unreal.EditorAssetLibrary.does_asset_exist(m):
+        return None
+    return str(unreal.EditorAssetLibrary.get_metadata_tag(unreal.load_asset(m), "faune_origine")) or "procedurale"
 
 
 def importe(fichier, dossier):
@@ -110,9 +127,12 @@ def une_bete(ident, a):
     EAL = unreal.EditorAssetLibrary
     dossier = f"{BASE}/{ident}"
     f = fichiers(ident)
-    if EAL.does_directory_exist(dossier) and EAL.list_assets(dossier) and not FORCE:
-        log(ident, "déjà importé (VC_FORCE=1 pour refaire)")
+    avant = origine_importee(ident)
+    if avant == f["origine"] and not FORCE:
+        log(ident, "déjà importé, modèle", avant, "(VC_FORCE=1 pour refaire)")
         return
+    if EAL.does_directory_exist(dossier):          # un réimport par-dessus garde d'anciennes textures et réglages
+        log(ident, "ancien import retiré (", avant, ") ->", f["origine"], "suppression :", EAL.delete_directory(dossier))
     objets = [unreal.load_asset(p) for p in importe(f["maillage"], dossier)]            # Interchange : maillage, squelette, matériau, textures, clips
     maillage = next((o for o in objets if isinstance(o, unreal.SkeletalMesh)), None)
     if maillage is None:
@@ -137,6 +157,10 @@ def une_bete(ident, a):
             sme.regenerate_lod(maillage, 3, False, False)
             log(ident, "niveaux de détail recalculés par Unreal à la place de ceux des fichiers")
             break
+    EAL.set_metadata_tag(maillage, "faune_origine", f["origine"])
+    mats = [s.get_editor_property("material_interface") for s in maillage.get_editor_property("materials")]
+    log(ident, "origine", f["origine"], "- matériaux", [m and m.get_name() for m in mats], "- niveaux de détail", sme.get_lod_count(maillage),
+        "sommets", [sme.get_num_verts(maillage, k) for k in range(sme.get_lod_count(maillage))])
     deux_faces(ident, maillage)            # avant les robes, qui copient le matériau de base
     robes(ident, dossier, f["textures"], maillage)
     # événements datés des clips : marqueurs (noms = événements des sons) et copie en métadonnée
@@ -188,7 +212,7 @@ def main():
     if unreal is None or "--liste" in sys.argv:
         for i in ids:
             f = fichiers(i)
-            log(i, f["maillage"], "présent" if f["maillage"].exists() else "ABSENT", "-", len(f["textures"]), "textures,", len(ref[i]["animations"]), "clips ->", f"{BASE}/{i}")
+            log(i, f["origine"], f["maillage"], "présent" if f["maillage"].exists() else "ABSENT", "-", len(f["textures"]), "textures,", len(ref[i]["animations"]), "clips ->", f"{BASE}/{i}")
         return
     for i in ids:
         une_bete(i, ref[i])

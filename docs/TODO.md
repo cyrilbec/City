@@ -23,11 +23,16 @@ Points 1 et 2 : faits dans la nuit (bêtes et objets en jeu au village, joués p
 
 Point 3 : corrigé le 27/12 (planches `out/faune/essai_jeu/avant_apres_betes_27_12.png` et `out/modeles/essai_jeu/avant_apres_gestes_27_12.png` ;
 restes dans `docs/ANIMAUX.md` et `docs/GESTES.md`) ; les 77 sons ont une prise, non écoutées. Non mesuré de nouveau avec `perf.py`.
-Bêtes, suite (27/12) : héron, poule et alligator photo-réalistes prêts côté Blender (`out/faune/<bête>/photo/`, modèles CC BY) ;
-reste à les importer dans Unreal (voir « Modèles téléchargés » dans `docs/ANIMAUX.md`).
+Bêtes, suite (27/12) : héron, poule et alligator (modèles CC BY) en jeu au village, au moins 4 passes en jeu chacun, coût GPU inchangé
+(`out/faune/essai_jeu/avant_apres_betes_photo.png`). **À vérifier** par l’utilisateur ; restes dans « Modèles téléchargés » de
+`docs/ANIMAUX.md` (surtout la silhouette de la poule, trop ronde).
 
 Point 3 mesuré le 27/12 avec `perf.py` : 42 / 38 / 52 images/s aux trois vues du village, comme avant les corrections.
 Point 4 : fait (`docs/OUTILS_MONDE.md`, « État dans Unreal »).
+
+Poignets des gestes des objets (l’utilisateur trouve qu’ils se tordent : tonneau et pirogue à 65-80°) : à passer par la règle commune des bras
+et le contrôle (`tools/controle_animations.py`, `docs/ANIMATIONS_GARDE_FOUS.md`). Le 27/12 au matin, la session « Animations » modifie le moteur
+de gestes (`gestes_animer.py`, `naturel.py`, `roulis.py`, non commités) : attendre son accord avant d’y toucher.
 
 ## 1. Route du fleuve
 

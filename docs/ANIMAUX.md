@@ -34,7 +34,8 @@ Graines fixes : même code, mêmes bêtes. Le chien part du labrador du projet (
 | `tools/faune/sons.py`, `sons_ia.py` | catalogue des sons ; script de génération (local, hors session Unreal : il prend la carte graphique) |
 | `tools/faune/gestes_faune.py` | gestes du personnage avec les bêtes, au format de `docs/GESTES.md` |
 | `tools/faune/referentiel.py`, `valider.py` | référentiel et contrôles |
-| `unreal/scripts/faune_import.py` | import dans `/Game/Faune` (avec `VC_FORCE=1`, les textures sont refaites aussi) |
+| `unreal/scripts/faune_import.py` | import dans `/Game/Faune` (avec `VC_FORCE=1`, les textures sont refaites aussi) ; prend le modèle téléchargé quand il est prêt, sinon la bête procédurale |
+| `tools/faune/adapte_modele.py`, `data/faune/modeles_externes.json` | héron, poule et alligator habillés d'un modèle CC BY (voir « Modèles téléchargés ») |
 | `data/faune/` | `referentiel.json`, `sons.json`, `gestes.json`, `etat.json` |
 | `out/faune/<id>/` | `SK_<id>.glb` (+ `_LOD1`, `_LOD2`), `textures/`, `fiche.json`, `passes.json`, `passe<N>/` (planches) |
 
@@ -62,7 +63,13 @@ sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, a
   (3 essais) puis abandonnée ; les variantes se lisent à la suite (`_0`, `_1`...), sans trou. Au 27/12 : les 77 événements ont au moins
   une prise (les pas, coups de bec, caquets et aboiements en ont plusieurs) ; **personne ne les a écoutées**. Volume : `faune.json`.
 - Images d'essai : `-VCFauneEssai=<dossier> [-VCFauneSeules=motif,motif]` (vues dans `Data/bayou/faune_vues.json`) ; les passes
-  sont dans `out/faune/essai_jeu/passe_N/`.
+  sont dans `out/faune/essai_jeu/passe_N/` (bêtes procédurales) et `photo_*/` (modèles téléchargés). Un motif sans `*` ne prend rien et
+  le jeu reste ouvert.
+- Animations en jeu : `-VCFauneVues=faune_vues_photo.json` (chaque clip principal de la poule, du héron et de l'alligator, de côté et de
+  trois quarts, 8 images). La bête est essayée sur la terre ferme : les clips d'eau de l'alligator y sont sous le sol, les juger avec les
+  vues `33` à `37` de `faune_vues.json`.
+- Quelle bête est importée : `python unreal/scripts/faune_import.py --liste`. `VC_FAUNE_PROCEDURALE=1` force les bêtes procédurales ;
+  c'est aussi le repli automatique sans `assets/` ou sans `out/faune/<bête>/photo/`.
 - Gestes du joueur avec les bêtes (`data/faune/gestes.json`, 8 gestes, pas encore animés) : quand ils seront écrits, les exporter
   comme ceux des objets (`blender/objets_gestes_animer.py --fbx --avec-maillage`) et les jouer par le même chemin que
   `VCObjets.cpp` (personnage source caché, recopié sur Camille), la bête tenant le rôle de l'objet.
@@ -76,14 +83,13 @@ sortaient de la tête des oiseaux quand elle tourne (peau restée sur le cou), t
 l'ancien import (plaques lisses sur la peau), matériaux à une seule face.
 
 - Poule : de près le plumage reste plus lisse et plus uni qu'une vraie poule, les tectrices se lisent en petites écailles.
-- Poule : à la toilette et au bain de poussière, le cou très replié traverse un peu la tête.
 - Poules la nuit : elles dorment au sol au pied des piliers, pas perchées.
 - Performances (27/12, `perf.py`, 3440x1440, préréglage Qualité, trois points de vue du village, avec puis sans bêtes ni objets) :
   temps GPU 23,0 / 25,8 / 18,4 ms avec, 23,0 / 25,8 / 19,0 ms sans (42, 38 et 52 images/s) : le coût des bêtes et des objets ne se
   voit pas (fil de jeu + 0,3 ms). Le décor lui-même donne 38 à 52 images/s. Sans le contenu neuf, la troisième vue a des images
   irrégulières (p95 87 à 89 ms, deux séries), non expliqué. Sorties : `out/vieux_carre/unreal/perf/bayou_essai_*/`.
 
-## Défauts connus (vus sur les dernières planches Blender)
+## Défauts connus (vus sur les dernières planches Blender, bêtes procédurales)
 
 - Aucune bête n'a été comparée à des photos de référence : le réalisme est jugé à l'œil sur les planches.
 - Héron : de près (en jeu aussi), l'aile repliée montre encore des rangs de plumes en écailles ; patte repliée, on devine le bout du pied sur le dos.
@@ -96,13 +102,28 @@ l'ancien import (plaques lisses sur la peau), matériaux à une seule face.
 `tools/faune/adapte_modele.py -- <bête> --passe N` habille le squelette et les clips de la bête procédurale avec un modèle
 CC BY de `assets/models/faune/` (auteurs dans `assets/CREDITS.md`, liste dans `data/faune/modeles_externes.json`).
 Sorties à part, dans `out/faune/<bête>/photo/` (`SK_*.glb`, LOD, textures, fiche) : la bête procédurale n'est pas touchée et
-reste le repli sans `assets/`. Options utiles : `--anims a,b`, `--sans-export`, `--sol`, `--planches modele,anims|gros`,
-`--gros clip:image,...`. Comparaison : `out/faune/essai_modeles/comparaison_avant_apres.png`.
+reste le repli sans `assets/`. Blender avec `--factory-startup --disable-autoexec` (fichiers tiers). Options utiles : `--anims a,b`,
+`--sans-export`, `--sol`, `--planches modele,anims|gros`, `--gros clip:image,...`.
+Comparaison Blender : `out/faune/essai_modeles/comparaison_avant_apres.png` ; en jeu, avec photos : `out/faune/essai_jeu/avant_apres_betes_photo.png`.
 
-- **Pas encore dans Unreal** : faire lire `out/faune/<bête>/photo/` à l'import, vérifier les clips (ils portent des clés
-  d'échelle sur les os d'aile), la matière découpée de la poule et la seconde matière du héron (ailes), puis mesurer.
-- Restes : héron, ailes ouvertes encore procédurales, bouts d'ailes sous le sol dans « mort » (24 cm) ; poule, silhouette
-  anguleuse (3 844 triangles) ; alligator, tête moins écailleuse de près que la procédurale.
+**En jeu dans `L_Bayou` depuis le 27/12** (les trois). Corrigé pendant les passes en jeu : écailles, mâchoire crème et peau de l'alligator ;
+alligator qui flottait en l'air dans les clips d'eau (le relèvement au-dessus du sol s'y appliquait) ; poule : aile repliée reculée
+(elle faisait des bras croisés sur le poitrail), ventre qui s'ouvrait en corbeille couchée ou morte, tête qui disparaissait dans le
+poitrail à la toilette (jusqu'à 92 % de ses points, 23 % au plus maintenant) ; héron au bec qui bâillait et trop pâle ; bouts d'ailes
+du héron sous le sol dans « mort » (24 cm, 1 cm maintenant). Les niveaux de détail 1 et 2 ont été regardés de près en les forçant
+(`-dpcvars=r.SkeletalMeshForceLOD=1` puis `2`) : pas d'écart visible à ces vues.
+
+Restes :
+- Héron : au loin, au soleil rasant devant le marais sombre, il paraît presque blanc (l'ancien héron aussi : exposition de la scène) ;
+  ailes ouvertes encore procédurales.
+- Poule : silhouette trop ronde et trop droite à côté des photos, cou peu dégagé, facettes visibles (3 844 triangles) ; morte, le corps
+  reste anguleux ; ailes en palettes courtes à la toilette et au bain de poussière ; bas du duvet dentelé ; robe barrée lisible de près
+  seulement.
+- Alligator : mort sur le dos, ventre très clair en plein soleil.
+
+Performances (27/12, `perf.py`, mêmes trois vues et réglages que ci-dessus, `out/vieux_carre/unreal/perf/bayou_photo_avec/`) : temps GPU
+23,0 / 25,8 / 18,6 ms (avant : 23,0 / 25,9 / 18,5) ; 42 / 38 / 52 images/s ; mémoire vidéo au plus 7 977 Mo (environ 100 Mo de plus).
+Un autre programme occupait le processeur : seuls les temps GPU comptent.
 
 ## Juger une passe
 

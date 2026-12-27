@@ -245,15 +245,48 @@ def positions_texels(o, taille, materiau):
     return P
 
 
+def premiere_uv(o):
+    """Unreal ne lit que la première couche d'UV : les cartes de normales qui en visent une autre, identique sur leurs faces, y sont ramenées."""
+    me = o.data
+    couches = []
+    for c in me.uv_layers:
+        a = np.empty(len(me.loops) * 2)
+        c.uv.foreach_get("vector", a)
+        couches.append(a.reshape(-1, 2))
+    if len(couches) < 2:
+        return
+    noms = [c.name for c in me.uv_layers]
+    for k, m in enumerate(me.materials):
+        t = m.node_tree
+        boucles = np.array([i for p in me.polygons if p.material_index == k for i in p.loop_indices])
+        for n in [n for n in t.nodes if n.type in ("UVMAP", "NORMAL_MAP") and n.uv_map in noms[1:]]:
+            ecart = float(np.abs(couches[noms.index(n.uv_map)][boucles] - couches[0][boucles]).max())
+            assert ecart < 1e-3, f"{m.name} : la couche {n.uv_map} diffère de la première ({ecart:.3f})"
+            if n.type == "UVMAP":
+                t.nodes.remove(n)
+            else:
+                n.uv_map = ""
+    for nom in noms[1:]:
+        me.uv_layers.remove(me.uv_layers[nom])
+
+
 def matieres(ident, o, dossier, taille, teinte=None, rugosite=.65, decoupe=False):
     """Renomme les textures, les limite à `taille`, les enregistre ; découpe alpha franche pour les plumes en cartes."""
     td = dossier / "textures"
     td.mkdir(parents=True, exist_ok=True)
+    premiere_uv(o)
     vues = {}
     for k, m in enumerate(o.data.materials):
         m.name = f"MI_{ident}" + (f"_{k}" if k else "")
         t = m.node_tree
         b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+        for e in b.inputs:                                        # texture de spéculaire de la source : écartée
+            if e.name.startswith("Specular"):
+                for l in list(e.links):
+                    source = l.from_node
+                    t.links.remove(l)
+                    if source.type == "TEX_IMAGE" and not any(s.links for s in source.outputs):
+                        t.nodes.remove(source)
         for n in [n for n in t.nodes if n.type == "TEX_IMAGE" and n.image]:
             im = n.image
             cibles = {l.to_node.type + ":" + l.to_socket.name for s in n.outputs for l in s.links}
@@ -272,6 +305,11 @@ def matieres(ident, o, dossier, taille, teinte=None, rugosite=.65, decoupe=False
                     assert w == h, "texture non carrée : la teinte par position suppose un carré"
                     a[..., :3] = np.clip(teinte(a[..., :3], positions_texels(o, w, k)), 0, 1)
                     im.pixels.foreach_set(a.ravel())
+                if genre == "orm":                        # une bête n'a rien de métallique (l'alligator source l'était à 65 %)
+                    a = np.empty(len(im.pixels), np.float32)
+                    im.pixels.foreach_get(a)
+                    a[2::4] = 0
+                    im.pixels.foreach_set(a)
                 nom = f"T_{ident}_{genre}" + (f"_{k}" if k else "")
                 chemin = td / f"{nom}.png"
                 im.filepath_raw = str(chemin)
@@ -299,8 +337,9 @@ def matieres(ident, o, dossier, taille, teinte=None, rugosite=.65, decoupe=False
                 m.surface_render_method = "DITHERED"
         if not b.inputs["Roughness"].links:
             b.inputs["Roughness"].default_value = rugosite
-        if not b.inputs["Metallic"].links:
-            b.inputs["Metallic"].default_value = 0
+        for l in list(b.inputs["Metallic"].links):
+            t.links.remove(l)
+        b.inputs["Metallic"].default_value = 0
         b.inputs["Specular IOR Level"].default_value = .3
         m.use_backface_culling = False
 
@@ -397,6 +436,17 @@ def poule(b, src):
     reste = np.clip(1 - total, 0, 1)
     ajoute(reste * (reste > 1e-3), bouge(V), {"bassin": 1})
     res /= np.maximum(total, 1e-9)[:, None]
+    # la source donne tout le bas-ventre aux os des pattes : couchée ou morte, la poule s'ouvrait en corbeille. Les pattes ne gardent que
+    # leur manchon (près du bas du tibia) ; le reste du ventre revient au bassin
+    for c in "LR":
+        bas, genou = sq.tete[sq.i[f"tarse_{c}"]], sq.tete[sq.i[f"jambe_{c}"]]
+        ab = (genou - bas) * .5
+        t = np.clip((res - bas) @ ab / max(ab @ ab, 1e-9), 0, 1)
+        garde = C.lisse(.042, .020, np.linalg.norm(res - bas - t[:, None] * ab, axis=1))
+        for n in (f"cuisse_{c}", f"jambe_{c}"):
+            if n in pds:
+                pds["bassin"] = pds.get("bassin", 0) + pds[n] * (1 - garde)
+                pds[n] = pds[n] * garde
     zmin = res[:, 2].min()
     log("points bas du maillage", round(float(zmin), 4))
     oi.pli.update(pli)                                          # ailes repliées : la pose pliée du modèle, pas celle de nos plumes
@@ -414,12 +464,12 @@ def teinte_poule(b, infos):
         sat = (v - rgb.min(-1)) / np.maximum(v, 1e-4)
         dx, dz = P[..., 0] - tete[0], P[..., 2] - tete[2]           # par rapport à l'articulation de la tête
         x, z = np.nan_to_num(dx, nan=-9) / g, np.nan_to_num(dz, nan=-9) / g        # en unités de la source
-        face = (x > -.040) & (z > -.060)
+        face = C.lisse(-.060, -.028, x) * C.lisse(-.085, -.040, z)        # fondu : un seuil net dessinait un rectangle au poitrail
         bec = (x > .036) & (z > -.035) & (z < .020)
         oeil = np.hypot(x - .017, z - .025) < .0125
         gris = C.lisse(.40, .22, sat) * C.lisse(.25, .40, v)
-        r = rgb * np.where(face[..., None], 1., (1.0, .93, .84))     # plumage un peu plus roux
-        duvet = (C.lisse(.45, .25, sat) * ~face * C.lisse(-.02, -.09, x))[..., None]   # duvet gris moucheté de l'arrière : beige, moins contrasté
+        r = rgb * (1 - (1 - face[..., None]) * (1 - np.array((1.0, .93, .84))))     # plumage un peu plus roux
+        duvet = (C.lisse(.45, .25, sat) * (1 - face) * C.lisse(-.02, -.09, x))[..., None]   # duvet gris moucheté de l'arrière : beige, moins contrasté
         beige = np.array((.66, .50, .33)) * (.55 + .7 * np.clip(v, .25, .8))[..., None]
         r = r * (1 - .72 * duvet) + beige * (.72 * duvet)
         r = r * (1 + (gris * bec)[..., None] * (np.array((1.12, .90, .50)) - 1))       # bec couleur corne
@@ -489,12 +539,31 @@ def ecrit_robes(ident, o, dossier, robes):
 
 
 def corrige_poule(b, p):
+    """Aile repliée : la pose du modèle la tient haute et courte, comme un bras sur le poitrail. On la recule, on la descend et on allonge la main
+    (les rémiges) le long du flanc jusque sous la queue ; déployée, on l'écarte du corps et on l'agrandit."""
     ech = {}
+    referme = {"mort": .97, "touche": .4, "toilette": .92, "bain_de_poussiere": .4}.get(getattr(b, "clip", ""), 0.)
     for c, s in (("L", 1), ("R", -1)):
+        if referme:                        # sous l'aile le corps du modèle est creux : à terre, on l'ouvre moins que la bête procédurale
+            for n in ("aile_bras", "aile_avant", "aile_main"):
+                i = p.sq.i[f"{n}_{c}"]
+                cible = p.monde(p.sq.noms[p.sq.parent[i]])[0].T @ p.monde("poitrine")[0] @ b.oi.pli[f"{n}_{c}"]
+                p.L[i] = C.slerp(p.L[i], cible, referme)
         o = ouverture(b, p, c)
+        w = 1 - o
         k = p.sq.i[f"aile_bras_{c}"]
-        p.t[k] = p.t[k] + (1 - o) * np.array([-.004, -s * .010, -.012]) + o * np.array([0, s * .016, .004])   # repliée : plaquée ; ouverte : hors du corps
+        p.t[k] = p.t[k] + w * np.array([-.050, -s * .006, -.022]) + o * np.array([0, s * .016, .004])
+        for nom, ry, rz, dt in ((f"aile_bras_{c}", -6, 0, None), (f"aile_main_{c}", -4, 6 * s, (-.016, s * .001, 0.))):
+            a, z = math.radians(ry * w), math.radians(rz * w)
+            R = (np.array([[math.cos(z), -math.sin(z), 0], [math.sin(z), math.cos(z), 0], [0, 0, 1]])
+                 @ np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]))
+            Rc = p.monde("poitrine")[0]
+            p.oriente(nom, Rc @ R @ Rc.T @ p.monde(nom)[0])
+            if dt:
+                i = p.sq.i[nom]
+                p.t[i] = p.t[i] + w * (p.monde(p.sq.noms[p.sq.parent[i]])[0].T @ Rc @ np.array(dt))
         ech[f"aile_bras_{c}"] = 1 + .38 * C.lisse(.15, .9, o)                    # déployée : envergure d'une poule (~60 cm)
+        ech[f"aile_main_{c}"] = 1 + .30 * w
     return ech
 
 
@@ -703,11 +772,11 @@ def teinte_heron(b, infos):
             m = np.clip(masque * force, 0, 1)[..., None]
             return r * (1 - m) + coul * m
         gris = C.lisse(.32, .18, sat)
-        corps = gris * C.lisse(.78, .66, v) * C.lisse(.12, .22, v) * C.lisse(.30, .40, z) * C.lisse(.72, .66, z)
-        r = vers_(corps, lum[..., None] * np.array((.79, .86, .97)), .9)                      # dos et ailes ardoise bleutée
+        corps = gris * C.lisse(.93, .82, v) * C.lisse(.12, .22, v) * C.lisse(.30, .40, z) * C.lisse(.72, .66, z)
+        r = vers_(corps, lum[..., None] * np.array((.56, .65, .80)), .92)                     # dos et ailes ardoise bleutée (pâle, il passait pour blanc de loin)
         devant = x - np.interp(z, cou[ordre, 2], cou[ordre, 0])
         cou_ = gris * C.lisse(.30, .45, v) * C.lisse(.62, .69, z) * C.lisse(.905, .880, z) * C.lisse(.05, .10, x) * C.lisse(.028, .004, devant)
-        r = vers_(cou_, lum[..., None] * np.array((.80, .66, .60)), .95)                        # côtés et arrière du cou brun rosé
+        r = vers_(cou_, lum[..., None] * np.array((.64, .52, .47)), .95)                        # côtés et arrière du cou brun rosé
         cuisse = C.lisse(.335, .36, z) * C.lisse(.475, .44, z) * C.lisse(-.095, -.055, x) * C.lisse(.07, .04, x) * C.lisse(.12, .09, np.abs(y))
         r = vers_(cuisse * C.lisse(.10, .2, v), (.22 + lum[..., None] * .80) * np.array((.62, .37, .24)), .9)   # cuisses rousses
         ep = np.sqrt((x - .125) ** 2 + (z - .655) ** 2)
@@ -724,6 +793,8 @@ def corrige_heron(b, p):
     for c, s in (("L", 1), ("R", -1)):
         o = ouverture(b, p, c)
         ech[f"aile_bras_{c}"] = .02 + .98 * float(C.lisse(.14, .45, o))
+    k = p.sq.i["bec_bas"]                                           # le bec du modèle est fendu plus loin : le même angle bâillait trop
+    p.L[k] = C.slerp(np.eye(3), p.L[k], .5)
     return ech
 
 
@@ -812,18 +883,128 @@ def teinte_alligator(b, infos):
         chair = C.lisse(1.09, 1.19, rgb[..., 0] / np.maximum(rgb[..., 1], .02)) * C.lisse(.54, .60, np.nan_to_num(P[..., 0], nan=0.))
         chair = (chair * C.lisse(.07, .13, lum))[..., None]
         r = rgb * .45 + lum[..., None] * .55
-        r = r * np.array((1.02, .99, .82)) * (.93 - .15 * C.lisse(.24, .36, z))[..., None]      # dos plus sombre
+        r = r * np.array((.96, .99, .86)) * (.80 - .14 * C.lisse(.24, .36, z))[..., None]      # olive presque noir, dos le plus sombre
         x = np.nan_to_num(P[..., 0], nan=0.)
         pale = np.maximum(C.lisse(.150, .095, z), C.lisse(.56, .68, x) * C.lisse(.232, .205, z))  # ventre et joues de la mâchoire
         pale = pale * C.lisse(.185, .15, np.abs(np.nan_to_num(P[..., 1], nan=0.)))          # pas les pattes ni les doigts
         pale = (pale * C.lisse(.04, .12, lum))[..., None]
         gris = (r @ np.array((.3, .55, .15)))[..., None]                                  # crème, pas jaune d'œuf
-        r = r + pale * (gris * np.array((1.20, 1.16, 1.02)) * .55 + r * .45 - r)
-        return r + chair * (lum[..., None] * np.array((2.05, 1.72, 1.45)) - r)
+        r = r + pale * (gris * np.array((1.12, 1.08, .90)) * .42 + r * .55 - r)             # ventre crème, pas blanc au soleil
+        return r + chair * (np.minimum(lum[..., None] * np.array((2.6, 2.25, 1.85)), .80) - r)     # gueule rose pâle
     return f
 
 
-BETES = {"alligator": dict(fn=alligator, avant=(0, .535, -.845), haut=(0, .845, .535), filtre="defaultMat", reduire=46000, rugosite=.5, teinte=teinte_alligator),
+def ecailles_alligator(b, ao, o, dossier, infos):
+    """La tête de la source est lisse : écailles en relief (normales), sillons et tirage par écaille (couleur), peau plus ou moins luisante
+    (rugosité), calculés dans l'espace de la bête. Plaques larges sur le dessus du museau, petites écailles sur les joues, rangs sur la
+    mâchoire du bas, crème à barres sombres comme sur les photos ; corps : normales renforcées et écailles des flancs marquées."""
+    from alligator import voronoi, bruit
+    me = o.data
+    noms = ("couleur", "normale", "orm")
+    ims = {n: bpy.data.images[f"T_alligator_{n}"] for n in noms}
+    w = ims["couleur"].size[0]
+    tex = {}
+    for n in noms:
+        assert tuple(ims[n].size) == (w, w)
+        a = np.empty(w * w * 4, np.float32)
+        ims[n].pixels.foreach_get(a)
+        tex[n] = a.reshape(w, w, 4)
+    uvl = np.empty(len(me.loops) * 2)
+    me.uv_layers[0].uv.foreach_get("vector", uvl)
+    uvl = uvl.reshape(-1, 2)
+    uv = [[tuple(uvl[i]) for i in p.loop_indices] for p in me.polygons]
+    r = O.raster(o, uv, range(len(me.polygons)), w)
+    j, P, N, T, B = r["j"], r["P"], r["N"], r["T"], r["B"]
+    ig = o.vertex_groups["machoire"].index
+    wm = np.array([sum(g.weight for g in v.groups if g.group == ig) for v in me.vertices])
+    bas = wm[r["v"]]                                                     # mâchoire du bas
+    rgb = tex["couleur"][j][:, :3].astype(float)
+    lum = rgb @ np.array((.3, .55, .15))
+    x, y = P[:, 0], P[:, 1]
+    tete = C.lisse(.43, .53, x)
+    # les yeux de la source : iris jaune, repéré sur la couleur (leur place n'est pas celle de la bête procédurale)
+    iris = (x > .5) & (x < .75) & (P[:, 2] > .33) & (rgb[:, 0] > rgb[:, 2] * 1.5) & (rgb[:, 1] > rgb[:, 2] * 1.35) & (lum > .2)
+    centre = np.median(np.stack([x, np.abs(y), P[:, 2]], 1)[iris], 0)
+    log("yeux : centre", centre.round(3).tolist(), int(iris.sum()), "texels")
+    # ni les yeux, ni l'intérieur rose de la gueule, ni les dents
+    yeux = np.linalg.norm(np.stack([x, np.abs(y), P[:, 2]], 1) - centre, axis=1)
+    chair = C.lisse(1.10, 1.17, rgb[:, 0] / np.maximum(rgb[:, 1], .02)) * C.lisse(.16, .24, lum) * C.lisse(.54, .60, x)
+    dents = C.lisse(.46, .56, lum) * C.lisse(.60, .66, x)
+    peau = (1 - chair) * (1 - dents) * C.lisse(.022, .036, yeux)
+    dessus = C.lisse(.35, .75, N[:, 2]) * (1 - bas)
+    joue = (1 - C.lisse(.35, .75, N[:, 2])) * (1 - bas)
+    zone = dict(dessus=tete * dessus * peau, joue=tete * joue * peau, bas=tete * bas * peau, corps=(1 - tete) * peau)
+    log("écailles :", len(P), "texels,", int((zone["dessus"] > .5).sum()), "dessus de tête,", int((zone["joue"] > .5).sum()), "joues,", int((zone["bas"] > .5).sum()), "mâchoire")
+
+    def relief(Q):
+        """-> (hauteur en m, sillons 0..1, tirage par écaille, sommet de l'écaille 0..1)."""
+        h, sil, tir, som = (np.zeros(len(Q)) for _ in range(4))
+        #        zone     étirement        1/taille  hauteur  largeur du sillon
+        for nom, k, f, amp, lg in (("dessus", (1, 1.2, 1), 44., .0027, .20), ("joue", (1, 1, 1.45), 80., .0021, .22), ("bas", (1.1, 1, 2.1), 72., .0022, .22), ("corps", (1, 1, 1.3), 62., .0016, .20)):
+            m = zone[nom] > .02
+            if not m.any():
+                continue
+            d, t = voronoi(Q[m] * k, f)
+            e = C.lisse(0., lg, d)
+            z = zone[nom][m]
+            h[m] += z * amp * (.8 * e + .2 * C.lisse(lg, .8, d))
+            sil[m] += z * (1 - e)
+            tir[m] += z * (t - .5)
+            som[m] += z * C.lisse(.3, .75, d)
+        # museau et front : bosses irrégulières et petites fosses
+        m = (zone["dessus"] + zone["joue"]) > .02
+        z = (zone["dessus"] + .5 * zone["joue"])[m]
+        h[m] += z * (.0024 * bruit(Q[m], 30) + .0006 * bruit(Q[m], 120, 3))
+        d, t = voronoi(Q[m] + 7.3, 125.)
+        fosse = C.lisse(.80, .92, t) * C.lisse(.15, .45, d)
+        h[m] -= z * .0014 * fosse
+        sil[m] = np.maximum(sil[m], z * fosse * .8)
+        return h, np.clip(sil, 0, 1), tir, np.clip(som, 0, 1)
+
+    h0, sillon, tirage, sommet = relief(P)
+    eps = .0016
+    hu, hv = relief(P + T * eps)[0], relief(P + B * eps)[0]
+    detail = C.unite(np.stack([-(hu - h0) / eps, -(hv - h0) / eps, np.ones_like(h0)], 1))
+    # normales : celles de la source (renforcées), plus les écailles
+    n0 = tex["normale"][j][:, :3].astype(float) * 2 - 1
+    n0[:, :2] *= (1 + .45 * (1 - chair))[:, None]
+    n0 = C.unite(n0)
+    n = C.unite(np.stack([n0[:, 0] + detail[:, 0], n0[:, 1] + detail[:, 1], n0[:, 2] * detail[:, 2]], 1))
+    # couleur : sillons sombres, teinte par écaille, crêtes à peine éclaircies
+    c = rgb * .90 * (1 + .30 * tirage * (1 - .5 * zone["corps"]))[:, None] * (1 - .44 * sillon)[:, None]
+    c += (.040 * sommet * (zone["dessus"] + .6 * zone["joue"]))[:, None] * np.array((1., .99, .88))
+    grain = bruit(P, 30, 5)
+    tache = C.lisse(.05, .45, bruit(P, 22, 2)) * zone["joue"]
+    c = c * (1 - .30 * tache)[:, None]
+    # mâchoire du bas : crème sur les côtés et dessous, barres sombres sous la lèvre (photos)
+    creme = zone["bas"] * C.lisse(.60, .70, x) * C.lisse(.80, .25, N[:, 2])
+    barres = C.lisse(.35, .9, np.sin(x * 2 * math.pi / .047 + 2.2 * bruit(P, 25, 4))) * C.lisse(-.30, .20, N[:, 2])
+    fond = np.array((.68, .63, .47)) * (1 + .5 * tirage + .25 * grain)[:, None] * (1 - .42 * sillon)[:, None] * (1 - .66 * barres)[:, None]
+    c = c + (.82 * creme)[:, None] * (fond - c)
+    # gorge et bas du cou : la crème se poursuit sous la mâchoire, comme on la voit de profil sur les photos
+    gorge = C.lisse(.28, .44, x) * (1 - C.lisse(.60, .70, x)) * C.lisse(.215, .135, P[:, 2]) * C.lisse(.20, .15, np.abs(y)) * peau
+    c = c + (.62 * gorge)[:, None] * (fond * (1 + .3 * barres)[:, None] - c)
+    # lèvre du haut : mouchetures pâles
+    levre = zone["joue"] * C.lisse(.66, .76, x) * C.lisse(.30, -.15, N[:, 2]) * C.lisse(.05, .35, bruit(P, 48, 6))
+    c = c + (.45 * levre)[:, None] * (np.array((.45, .41, .28)) - c)
+    orm = tex["orm"][j][:, :3].astype(float)
+    rug = orm[:, 1] * .82 * (1 + .1 * chair) - .1 * chair                                   # peau un peu mouillée
+    rt = .52 + .26 * sillon + .05 * tirage
+    m_tete = np.clip(zone["dessus"] + zone["joue"] + zone["bas"], 0, 1)
+    orm[:, 1] = np.clip(rug * (1 - m_tete) + rt * m_tete, .28, .85)
+    orm[:, 2] = 0
+    tex["couleur"][j[0], j[1], :3] = np.clip(c, 0, 1)
+    tex["normale"][j[0], j[1], :3] = n * .5 + .5
+    tex["orm"][j[0], j[1], :3] = orm
+    for nom in noms:
+        a = tex[nom]
+        a[..., :3] = O.dilate(a[..., :3], r["fait"], 8)
+        ims[nom].pixels.foreach_set(a.ravel())
+        ims[nom].save()
+    return o
+
+
+BETES = {"alligator": dict(fn=alligator, avant=(0, .535, -.845), haut=(0, .845, .535), filtre="defaultMat", reduire=46000, rugosite=.5, teinte=teinte_alligator, apres=ecailles_alligator),
          "grand_heron": dict(fn=heron, avant=(-1, 0, 0), haut=(0, 0, 1), rugosite=.7, reduire=42000, teinte=teinte_heron, apres=ailes_heron, corrige=corrige_heron),
          "poule": dict(fn=poule, avant=(0, -1, 0), haut=(1, 0, 0), decoupe=True, rugosite=.75, teinte=teinte_poule, corrige=corrige_poule, robes=robes_poule)}
 
@@ -854,35 +1035,165 @@ def releveur(o, sq, pattes=("cuisse", "jambe", "tarse", "pied", "doigts", "pouce
     V, W = V[i], W[i]
     os_ = np.nonzero(W.sum(0))[0]
 
-    def relever(pose, marge=-.004):
+    def relever(pose, marge=-.004, poids=1.):
         R, P = pose.tous()
         z = sum(W[:, k] * (P[k, 2] + (V - sq.tete[k]) @ R[k][2]) for k in os_)
         bas = float(z.min())
         if bas < marge:
-            pose.t[sq.i["bassin"]][2] += marge - bas
+            pose.t[sq.i["bassin"]][2] += poids * (marge - bas)
     return relever
 
 
-def action_corrigee(b, ao, a, corrige, relever=None):
-    """O.action, avec corrige(b, pose) -> {os: échelle} appliqué à chaque image et écrit en clés d'échelle."""
+def poids_par_os(o, sq):
+    noms = [g.name for g in o.vertex_groups]
+    W = np.zeros((len(o.data.vertices), len(sq)))
+    for v in o.data.vertices:
+        for g in v.groups:
+            W[v.index, sq.i[noms[g.group]]] = g.weight
+    V = np.empty(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("co", V)
+    return V.reshape(-1, 3), W
+
+
+class TeteHorsDuCorps:
+    """Le modèle est plus rond que la bête procédurale : la tête qui lissait le poitrail ou le dos y entrait. On relève à chaque image de combien
+    elle pénètre dans le plumage et on écarte d'autant sa cible (tx, ty, tz de anim_oiseau.pose), lissé d'une image à l'autre."""
+
+    def __init__(self, b, o, module, corrige):
+        from mathutils.bvhtree import BVHTree
+        self.sq, self.module, self.pose, self.L = b.sq, module, module.pose, b.fiche.L
+        self.ecart = np.zeros(3)
+        module.pose = lambda oi, **k: self.pose(oi, **self._ecarte(k))
+        sq = b.sq
+        V, W = poids_par_os(o, sq)
+        os_tete = [sq.i[n] for n in ("tete", "bec_bas", "huppe", "oeil_L", "oeil_R") if n in sq.i]
+        tete = W[:, os_tete].sum(1)
+        autre = W[:, [sq.i[n] for n in sq.noms if n.startswith(("cou", "cuisse", "jambe", "tarse", "pied", "doigts", "pouce"))]].sum(1)
+        # la boule de la tête, sans le bout du bec (il doit toucher les plumes)
+        pts = V[tete > .8]
+        pts = pts[pts[:, 0] < np.quantile(pts[:, 0], .72)]
+        self.pts = pts[::max(1, len(pts) // 160)]
+        # le corps et les ailes repliées, au repos debout, dans le repère de la poitrine
+        p = self.pose(b.oi)
+        b.clip = ""
+        ech = corrige(b, p)                                       # l'aile telle qu'elle est posée en jeu, pas celle de la bête procédurale
+        R, P = p.tous()
+        Q = np.zeros_like(V)
+        for k in np.nonzero(W.sum(0))[0]:
+            Q += W[:, k, None] * (P[k] + ech.get(sq.noms[k], 1.) * (V - sq.tete[k]) @ R[k].T)
+        R0, P0 = p.monde("poitrine")
+        Q = (Q - P0) @ R0
+        garde = (tete + autre) < .25
+        faces = [list(f.vertices) for f in o.data.polygons if all(garde[i] for i in f.vertices)]
+        self.arbre = BVHTree.FromPolygons(Q.tolist(), faces)
+
+    clip = ""
+
+    def _ecarte(self, k):
+        k = dict(k)
+        if self.clip == "toilette":
+            # le poitrail et le dos du modèle sont bien plus pleins : au geste entier la tête disparaissait dedans (jusqu'à 92 % de ses points)
+            for n, f in (("t_tangage", .45), ("t_lacet", .80), ("t_roulis", .8)):
+                k[n] = k.get(n, 0.) * f
+            if "formes" in k:
+                k["formes"] = {n: v * {"bas": .35, "dos": .55}.get(n, 1.) for n, v in k["formes"].items()}
+        for i, n in enumerate(("tx", "ty", "tz")):
+            k[n] = k.get(n, 0.) + self.ecart[i] / self.L
+        return k
+
+    def enfonce(self, p, marge):
+        """Vecteur (m, repère de la poitrine) qui sortirait la tête du corps."""
+        R, P = p.monde("tete")
+        R0, P0 = p.monde("poitrine")
+        Q = (P + (self.pts - self.sq.tete[self.sq.i["tete"]]) @ R.T - P0) @ R0
+        somme, poids, pire = np.zeros(3), 0., 0.
+        for q in Q:
+            loc, n, _, _ = self.arbre.find_nearest(q.tolist(), .09)
+            if loc is None:
+                continue
+            d = -float((q - np.array(loc)) @ np.array(n)) - marge
+            if d > 0:
+                somme += d * np.array(n)
+                poids += d
+                pire = max(pire, d)
+        return somme / max(np.linalg.norm(somme), 1e-9) * pire if pire else somme
+
+    def ecarts(self, a, marge):
+        """Écart à appliquer à chaque image du clip."""
+        res = []
+        for i in range(a.images + 1):
+            self.ecart = np.zeros(3)
+            for _ in range(7):
+                v = self.enfonce(a.f(i / a.images), marge)
+                if np.linalg.norm(v) < .002:
+                    break
+                self.ecart = self.ecart + v
+            res.append(self.ecart)
+        res = np.array(res)
+        for _ in range(3):                                        # à-coups effacés
+            av = np.concatenate([res[-2:-1] if a.boucle else res[:1], res[:-1]])
+            ap = np.concatenate([res[1:], res[1:2] if a.boucle else res[-1:]])
+            res = .5 * res + .25 * (av + ap)
+        self.ecart = np.zeros(3)
+        return res
+
+
+def ailes_au_dessus_du_sol(o, sq):
+    """À terre (mort, touché), l'aile de dessous passait à travers le sol : on la resserre contre le corps d'autant qu'il faut."""
+    V, W = poids_par_os(o, sq)
+    cotes = []
+    for c in "LR":
+        chaine = {sq.i[f"aile_bras_{c}"]}
+        for k in range(len(sq)):
+            if sq.parent[k] in chaine:
+                chaine.add(k)
+        i = np.nonzero(W[:, list(chaine)].sum(1) > .5)[0]
+        i = i[::max(1, len(i) // 900)]
+        cotes.append((f"aile_bras_{c}", sq.i[f"aile_bras_{c}"], V[i], W[i] / W[i].sum(1, keepdims=True)))
+
+    def serrer(p, ech, marge=-.008):
+        R, P = p.tous()
+        for nom, b0, Vi, Wi in cotes:
+            d = sum(Wi[:, k] * (P[k, 2] - P[b0, 2] + (Vi - sq.tete[k]) @ R[k][2]) for k in np.nonzero(Wi.sum(0))[0])
+            e = ech.get(nom, 1.)
+            bas = float((P[b0, 2] + e * d).min())
+            if bas < marge and float((e * d).min()) < 0:
+                ech[nom] = max(.02, float(np.min((P[b0, 2] - marge) / np.maximum(-d[d < 0], 1e-6))))
+    return serrer
+
+
+def action_corrigee(b, ao, a, corrige, relever=None, ecarts=None, serrer=None):
+    """O.action, avec corrige(b, pose) -> {os: échelle} appliqué à chaque image et écrit en clés d'échelle.
+    ecarts : (TeteHorsDuCorps, écart de chaque image) ; serrer : ailes au-dessus du sol."""
     f, ech = a.f, []
 
     def g(t):
+        if ecarts:
+            ecarts[0].ecart = ecarts[1][int(round(t * a.images))]
         p = f(t)
-        ech.append(corrige(b, p))
+        e = corrige(b, p)
+        ech.append(e)
         if relever:
-            relever(p)
+            # dans l'eau il n'y a pas de sol : relever le corps faisait flotter l'alligator en l'air, pattes pendantes
+            eau = getattr(a, "eau", None)
+            poids = 0. if eau is True else 1 - C.lisse(.18, .65, t) if eau == "sol_puis_eau" else C.lisse(.45, .9, t) if eau == "eau_puis_sol" else 1.
+            if poids > 0:
+                relever(p, poids=float(poids))
+        if serrer:
+            serrer(p, e)
         return p
     a.f = g
     act = O.action(ao, a)
     a.f = f
+    if ecarts:
+        ecarts[0].ecart = np.zeros(3)
     sac = act.layers[0].strips[0].channelbags[0]
     n = len(ech)
-    for nom in (ech[0] if ech else ()):
+    for nom in sorted({n for e in ech for n in e}):
         for c in range(3):
             fc = sac.fcurves.new(f'pose.bones["{nom}"].scale', index=c)
             fc.keyframe_points.add(n)
-            fc.keyframe_points.foreach_set("co", [x for i, e in enumerate(ech) for x in (float(i), float(e[nom]))])
+            fc.keyframe_points.foreach_set("co", [x for i, e in enumerate(ech) for x in (float(i), float(e.get(nom, 1.)))])
             fc.keyframe_points.foreach_set("interpolation", [1] * n)
             fc.update()
 
@@ -926,7 +1237,7 @@ def construit(ident, opt):
     r = BETES[ident]
     O.vide()
     b = familles.bete(ident)
-    b.ferme = 21.                                                  # fermeture de la gueule de l'alligator source (degrés)
+    b.ferme = 23.4                                                  # fermeture de la gueule de l'alligator source (degrés)
     dossier = C.SORTIE / ident / "photo"
     dossier.mkdir(parents=True, exist_ok=True)
     src = Source(chemin, r["avant"], r["haut"], r.get("filtre"), r.get("reduire"))
@@ -950,9 +1261,24 @@ def construit(ident, opt):
     if opt["anims"]:
         anims = [a for a in anims if a.nom in opt["anims"]]
     relever = releveur(o, b.sq)
+    hors = serrer = None
+    if ident == "poule":
+        import basse_cour
+        hors = TeteHorsDuCorps(b, o, basse_cour, r["corrige"])
+    if ident in ("poule", "grand_heron"):
+        serrer = ailes_au_dessus_du_sol(o, b.sq)
     for a in anims:
         en_vol = a.nom.startswith(("vol", "envol", "atterrissage", "parade_vol"))
-        action_corrigee(b, ao, a, r.get("corrige", lambda b, p: {}), None if en_vol else relever)
+        ecarts = None
+        if hors:
+            hors.clip = a.nom
+        if hors and not en_vol:
+            e = hors.ecarts(a, {"dormir": .030, "toilette": .024}.get(a.nom, .012))
+            if np.abs(e).max() > .002:
+                ecarts = (hors, e)
+                log(a.nom, ": tête écartée du corps de", round(float(np.linalg.norm(e, axis=1).max()) * 100, 1), "cm au plus")
+        b.clip = a.nom
+        action_corrigee(b, ao, a, r.get("corrige", lambda b, p: {}), None if en_vol else relever, ecarts, serrer if a.nom in ("mort", "touche") else None)
     repos(ao)
     log(ident, len(anims), "animations")
     if opt["sol"]:
