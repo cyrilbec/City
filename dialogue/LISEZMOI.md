@@ -1,7 +1,7 @@
 # Dialogues libres des personnages, hors ligne
 
 Moteur en Rust, partagé par un prototype en console et par Unreal (`dialogue.dll`).
-Aucun appel réseau : le texte vient d'un modèle de langage local, **Gemma 4 E4B** (`modeles/gemma4/gemma-4-E4B-it-Q3_K_S.gguf`, 3,86 Go, hors dépôt), calculé **sur le processeur seul** par llama.cpp déjà compilé (`llama/b13512/`, hors dépôt) : **rien sur la carte graphique**, pour ne pas toucher aux images du jeu. Mistral Nemo 12B (`modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf`, 7,48 Go, sur la carte : `--modele … --gpu 999`) reste utilisable. Sources dans `assets/CREDITS.md`.
+Aucun appel réseau : le texte vient d'un modèle de langage local, **Gemma 4 E4B** (`modeles/gemma4/gemma-4-E4B-it-Q3_K_S.gguf`, 3,86 Go, hors dépôt), calculé **sur le processeur seul** par llama.cpp déjà compilé (`llama/b13512/`, hors dépôt) : **rien sur la carte graphique**, pour ne pas toucher aux images du jeu. Mistral Nemo 12B (`modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf`, 7,48 Go, sur la carte : `--modele … --gpu 999`) a été supprimé du disque le 27/12/2026 (à retélécharger pour le réutiliser). Sources dans `assets/CREDITS.md`.
 Le modèle choisit les mots ; **le jeu garde les faits**.
 
 ## Principe
@@ -97,7 +97,7 @@ cargo run --release --bin console -- --passant 1234 --activite banc --lieu "squa
 cargo run --release --bin console -- --passant 77 --profil peintre --lieu "grille du square Jackson"
 cargo run --release --bin console -- --passant 3 --apparence '{"personnage": "Police_Female_01", "age_min": 30}' --fiche-seule   # fiche seule, sans modèle
 cargo run --release --bin console -- --fils 6           # Gemma sur processeur (défaut), 6 fils de calcul au lieu de 4
-cargo run --release --bin console -- --modele modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf --gpu 999   # Nemo, tout sur la carte
+cargo run --release --bin console -- --modele modeles/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf --gpu 999   # Nemo (à retélécharger d'abord), tout sur la carte
 cargo run --release --bin console -- --neuf             # efface la mémoire du personnage
 cargo run --release --bin console -- --jour mercredi --jour-de-jeu 3   # deux jours après la première rencontre
 ```
