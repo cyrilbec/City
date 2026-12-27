@@ -12,7 +12,6 @@ import math
 import random
 import struct
 import sys
-import types
 import zlib
 from pathlib import Path
 
@@ -23,17 +22,12 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(RACINE / "blender"), str(RACINE / "tools")]
 import commerce
 import commerces_meubles as CM
+import export_unreal                                        # réglages FBX, triangulation (sans lancer son export)
 import modules
 import objets_vie
 import ouvertures
 import quotidien                                            # enregistre les angles de volets de plus (modules.AJAR)
 from meshbuf import ID, Frame, MeshBuf, lin, shade
-
-# export_unreal.py lance main() dès l'import : on n'en prend que les définitions (réglages FBX, triangulation)
-_src = (RACINE / "blender" / "export_unreal.py").read_text(encoding="utf-8")
-export_unreal = types.ModuleType("export_unreal_defs")
-export_unreal.__file__ = str(RACINE / "blender" / "export_unreal.py")
-exec(compile(_src[:_src.rindex("\nmain()")], "export_unreal.py", "exec"), export_unreal.__dict__)
 
 TAU, R, MUR = 2 * math.pi, modules.R, .30                   # MUR : nu intérieur du mur de façade
 GENRES = {0: "curiosites", 1: "bar", 2: "galerie", 3: "chapelier", 5: "fleuriste", 6: "librairie", 7: "patisserie", 8: "disquaire", 9: "antiquaire"}

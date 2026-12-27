@@ -15,9 +15,11 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from commun.chemins import BLENDER     # noqa: E402
+
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "bayou" / "plan"
-BLENDER = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 LX, LY, PAS = 1000., 800., .5
 VILLAGE = (430., 130.)
 

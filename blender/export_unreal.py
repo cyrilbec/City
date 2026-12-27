@@ -17,7 +17,7 @@ Ouvre `ville.blend` (jamais enregistré) et écrit dans `<dossier>/unreal/` :
     meshes/<nom>.fbx      un fichier par maillage unique (Sol, Batiments, Monuments), transformation appliquée (repère de la ville)
     instances.bin         les copies de tous les modules (format : docs/UNREAL.md)
     manifest.json         modules, fichiers, matériaux de chaque maillage, nombre de copies, tous les matériaux Blender
-    cameras.json          points de vue (`shots` de build_city.py) : position, visée, focale, soleil, exposition
+    cameras.json          points de vue (`shots` de points_de_vue.py) : position, visée, focale, soleil, exposition
 
 --zone x0,y0,x1,y1 (mètres, repère de la ville) : n'exporte que les copies dont la position est dans le rectangle,
 les modules qui en ont, et les faces des maillages uniques dont le centre y est.
@@ -589,15 +589,10 @@ def module_de(ob, mods):
 # ---------------------------------------------------------------- caméras
 
 def lit_shots():
-    """Exécute la table `shots` de build_city.py (sans lancer la construction) : soleil, exposition, tailles d'image."""
-    src = (HERE / "build_city.py").read_text(encoding="utf-8")
-    a, b = src.index("HDR = "), src.index("def main():")
-    ns = {"math": math, "Vector": Vector}
+    """La table des points de vue (points_de_vue.py, sans lancer la construction) : soleil, exposition, tailles d'image."""
     sys.path.insert(0, str(HERE))
-    from meshbuf import Frame
-    ns["Frame"] = Frame
-    exec(compile(src[a:b], "build_city(shots)", "exec"), ns)
-    return ns
+    import points_de_vue
+    return vars(points_de_vue)
 
 
 def ue_pose(pos, avant, haut=(0, 0, 1)):
@@ -1328,4 +1323,5 @@ def main():
     log("manifest.json, cameras.json écrits :", man["stats"])
 
 
-main()
+if __name__ == "__main__":
+    main()

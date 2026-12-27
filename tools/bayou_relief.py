@@ -12,13 +12,11 @@ import numpy as np
 
 _ICI = Path(__file__).resolve().parent
 _arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-# noms avec « _ » : la maquette, exécutée dans ce même module, définit ses propres RACINE et SORTIE
 _DOSSIER = Path(_arg[_arg.index("--out") + 1]) if "--out" in _arg else _ICI.parent / "out" / "bayou" / "plan"
 
 sys.path.insert(0, str(_ICI))
-_src = open(_ICI / "bayou_blender.py", encoding="utf-8").read().replace("\r", "").rsplit("if __name__", 1)[0]
-exec(compile(_src, "bayou_blender", "exec"), sys.modules["__main__"].__dict__)          # comme bayou_export.py : le module se croit __main__
-import bayou_maison                                                                     # noqa: E402,F401  hauteur() lit ses terre-pleins
+from bayou_blender import berge, hauteur          # noqa: E402
+import bayou_maison                               # noqa: E402,F401  hauteur() lit ses terre-pleins
 
 _X, _Y = np.arange(-80, 170.01, .5), np.arange(-60, 70.01, .5)
 _DOSSIER.mkdir(parents=True, exist_ok=True)

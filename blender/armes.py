@@ -1950,4 +1950,5 @@ def main():
         planche(objets, os.path.join(args.out, "planche_lourdes.png"), -38, 16, True)
 
 
-main()
+if __name__ == "__main__":
+    main()

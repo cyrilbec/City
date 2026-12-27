@@ -2110,17 +2110,12 @@ def installer(ns):
 
 
 def lancer():
-    """armes.py tel quel, sans son appel final, complété par cette série."""
-    chemin = os.path.join(ICI, "armes.py")
-    with open(chemin, encoding="utf-8") as fh:
-        source = fh.read().rstrip()
-    assert source.endswith("main()")
-    ns = {"__name__": "armes", "__file__": chemin}
-    exec(compile(source[:-len("main()")], chemin, "exec"), ns)
-    installer(ns)
+    """armes.py importé (son main() ne part que s'il est le script lancé), complété par cette série."""
+    import armes
+    installer(vars(armes))
     if "--seules" not in sys.argv:
         sys.argv += ["--seules", ",".join(D.ARMES)]
-    ns["main"]()
+    armes.main()
 
 
 if __name__ == "__main__":

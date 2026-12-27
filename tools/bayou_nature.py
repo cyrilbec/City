@@ -1,15 +1,14 @@
 """Nature du bayou (M21) : sous-bois, lianes, plantes d'eau, et la faune de Louisiane, insectes compris. Tout est modelé ici, sans téléchargement. Appelé par bayou_blender.compose."""
 import math
 import random
-import sys
 
 import bpy
 import numpy as np
 from mathutils import Vector, noise
 
+import bayou_blender as B
 import bayou_maison as MA
 
-B = sys.modules["__main__"]
 OR_, NOIR = (.75, .38, .03), (.012, .011, .01)
 
 

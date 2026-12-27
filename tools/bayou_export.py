@@ -19,16 +19,13 @@ from mathutils import Matrix, Vector
 RACINE = Path(__file__).resolve().parent.parent
 PLAN, SORTIE = RACINE / "out" / "bayou" / "plan", RACINE / "out" / "bayou" / "ue"
 sys.path.insert(0, str(RACINE / "tools"))
+from bayou_blender import Maille              # noqa: E402
 arg = sys.argv[sys.argv.index("--") + 1:]
 lit = lambda n, d: arg[arg.index(n) + 1] if n in arg else d
 LOTS = lit("--lots", "arbres,plantes,betes,village,lieux,terrain").split(",")
 SEUL = lit("--seul", "")
 
 bpy.ops.wm.open_mainfile(filepath=lit("--maquette", ""))
-_src = open(RACINE / "tools" / "bayou_blender.py", encoding="utf-8").read().replace("\r", "").rsplit("if __name__", 1)[0]
-exec(compile(_src, "bayou_blender", "exec"), sys.modules["__main__"].__dict__)          # Maille, matériaux : le module se croit __main__
-RACINE = Path(__file__).resolve().parent.parent
-SORTIE = RACINE / "out" / "bayou" / "ue"
 (SORTIE / "fbx").mkdir(parents=True, exist_ok=True)
 VILLAGE = Vector((430., 130., 0.))
 MATIERES, FAITS = {}, {}

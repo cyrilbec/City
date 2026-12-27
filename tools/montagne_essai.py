@@ -12,8 +12,10 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from commun.chemins import EDITEUR      # noqa: E402
+
 RACINE = Path(__file__).resolve().parents[1]
-EDITEUR = Path("C:/Users/Cyril/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe")
 PROJET = RACINE / "unreal" / "VieuxCarre" / "VieuxCarre.uproject"
 VERROUS = RACINE / "out" / "verrous"
 

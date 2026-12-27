@@ -14,7 +14,6 @@ armature, et une bande NLA qui répète le clip de marche (phase aléatoire, vit
 La position et le cap sont animés par images clés le long du chemin."""
 import math
 import random
-import runpy
 import sys
 import types
 from pathlib import Path
@@ -301,4 +300,6 @@ def main(d, opt):
         if k not in ("vue", "agents", "instants", "graine", "blend"):
             argv += [f"--{k}"] + ([v] if v != "" else [])
     sys.argv = sys.argv[:sys.argv.index("--")] + argv
-    runpy.run_path(str(HERE / "build_city.py"), run_name="__main__")
+    sys.path.insert(0, str(HERE))
+    import build_city
+    build_city.main()

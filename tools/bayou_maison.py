@@ -4,14 +4,14 @@ Repère local : x le long de la façade (0 au milieu), y vers l'arrière (0 au b
 """
 import math
 import random
-import sys
 from pathlib import Path
 
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-B = sys.modules["__main__"]                 # bayou_blender : Maille, matériaux, copies
+import bayou_blender as B                   # Maille, matériaux, copies
+
 RACINE = Path(__file__).resolve().parent.parent
 # trois maisons d'après les photos de l'utilisateur ; angle : rotation (degrés) autour du milieu de la galerie avant ; bas : colonnes enduites, caisse de brique chaulée ou piles de brique
 MAISONS = [

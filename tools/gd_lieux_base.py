@@ -1,18 +1,16 @@
 """Socle des lieux du Garden District (chantier M40) : cimetière, café d'angle, maisons, hôtel.
-Reprend les pièces et les matières de tools/gd_export.py (exécuté jusqu'à son main), ajoute les matières et les objets communs.
+Reprend les pièces et les matières de tools/gd_socle.py, ajoute les matières et les objets communs.
 Repère d'un lot : façade sur la rue en y = 0, regard vers -y, x = 0 au milieu du lot, z = 0 au niveau du jardin."""
 import math
 import random
-import re
-from pathlib import Path
 
 import bpy
 import numpy as np
 
-_src = Path(__file__).resolve().parent / "gd_export.py"
-G = {"__file__": str(_src), "__name__": "gd_export_socle"}
-exec(compile(re.split(r"(?m)^(?:def main\(|import gd_)", _src.read_text(encoding="utf-8"))[0], str(_src), "exec"), G)   # tout ce qui précède main()
-globals().update({k: v for k, v in G.items() if not k.startswith("__")})
+import gd_socle
+from gd_socle import *          # noqa: F401,F403  pièces, matières et export FBX
+
+G = vars(gd_socle)              # noms d'origine du socle : ce module en redéfinit certains (mur, texte...), les manoirs veulent ceux des maisons
 
 
 def matiere(nom, dossier, c, zoom=.5, rug=-1., crasse=0.):

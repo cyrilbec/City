@@ -1,7 +1,6 @@
 """Intérieurs des maisons du bayou (M21) : meubles Poly Haven déjà téléchargés pour la ville et décoration louisianaise modelée ici. Appelé après bayou_maison.maison (repère local en cours)."""
 import math
 import random
-import sys
 from pathlib import Path
 
 import bpy
@@ -9,9 +8,9 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import bayou_blender as B
 import bayou_maison as MA
 
-B = sys.modules["__main__"]
 R = MA.RACINE
 CACHE, MT, ARBRES = {}, {}, {}
 

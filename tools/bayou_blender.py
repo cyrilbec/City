@@ -14,6 +14,9 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector, noise
 
+if __name__ == "__main__":                  # lancé par -P : les modules satellites, qui font « import bayou_blender », reçoivent ce même module
+    sys.modules.setdefault("bayou_blender", sys.modules[__name__])
+
 RACINE = Path(__file__).resolve().parent.parent
 ASSETS, SORTIE = RACINE / "assets" / "bayou", RACINE / "out" / "bayou"
 COTE = 60.

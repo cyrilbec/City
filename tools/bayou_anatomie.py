@@ -1397,8 +1397,6 @@ def essai(nom, image, ech=48):
     """Planche de contrôle : profil, trois quarts et tête."""
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).parent))
-    import bayou_blender as B
-    sys.modules["__main__"] = B
     import time
     t0 = time.time()
     for o in list(bpy.data.objects):
