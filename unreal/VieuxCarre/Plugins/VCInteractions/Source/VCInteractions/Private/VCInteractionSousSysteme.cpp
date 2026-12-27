@@ -731,6 +731,7 @@ void UVCInteractionSousSysteme::Finir(const TCHAR* Pourquoi)
 
 TFunction<bool(UWorld*)>& UVCInteractionSousSysteme::PriseExterne() { static TFunction<bool(UWorld*)> F; return F; }
 TFunction<bool(UWorld*)>& UVCInteractionSousSysteme::RetientExterne() { static TFunction<bool(UWorld*)> F; return F; }
+TFunction<FString(UWorld*)>& UVCInteractionSousSysteme::InviteExterne() { static TFunction<FString(UWorld*)> F; return F; }
 
 void UVCInteractionSousSysteme::Action()
 {
@@ -782,6 +783,7 @@ void UVCInteractionSousSysteme::Action()
 
 FString UVCInteractionSousSysteme::TexteInvite() const
 {
+	if (InviteExterne()) { const FString I = InviteExterne()(GetWorld()); if (!I.IsEmpty()) return I; }
 	if (RetientExterne() && RetientExterne()(GetWorld())) return FString();
 	if (const UVCRencontres* R = GetWorld() ? GetWorld()->GetSubsystem<UVCRencontres>() : nullptr; R && R->Retient()) return FString();
 	switch (Etat_)

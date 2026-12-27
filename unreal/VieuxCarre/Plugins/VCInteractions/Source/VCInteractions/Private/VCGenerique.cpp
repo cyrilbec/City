@@ -15,6 +15,9 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/PointLightComponent.h"
+#include "EngineUtils.h"
+#include "InputKeyEventArgs.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
@@ -67,6 +70,50 @@ namespace
 		TArray<FString> R;
 		if (O.IsValid()) O->TryGetStringArrayField(Cle, R);
 		return R;
+	}
+	FVCGAction LireAction(const TSharedPtr<FJsonObject>& X)
+	{
+		FVCGAction A;
+		const FString T = Texte(X, TEXT("type"));
+		A.Type = T == TEXT("usage") ? EVCGType::Usage : T == TEXT("usage_porte") ? EVCGType::UsagePorte : T == TEXT("haut") ? EVCGType::Haut
+			: T == TEXT("bas") ? EVCGType::Bas : T == TEXT("sans_geste") ? EVCGType::SansGeste : EVCGType::Tenue;
+		A.Clip = Texte(X, TEXT("clip"));
+		A.Reference = Texte(X, TEXT("reference"));
+		A.Neutre = Texte(X, TEXT("neutre"));
+		A.BoucleHaut = Texte(X, TEXT("boucle_haut"));
+		A.Contact = Nombre(X, TEXT("contact"));
+		A.Leve = Nombre(X, TEXT("leve"));
+		A.Pose = Nombre(X, TEXT("pose"));
+		A.Lache = Nombre(X, TEXT("lache"));
+		A.Assis = Nombre(X, TEXT("assis"), 1.2);
+		A.Debout = Nombre(X, TEXT("debout"), 0.9);
+		A.Duree = Nombre(X, TEXT("duree"));
+		X->TryGetBoolField(TEXT("boucle"), A.bBoucle);
+		X->TryGetBoolField(TEXT("sur_place"), A.bSurPlace);
+		X->TryGetBoolField(TEXT("garde"), A.bGarde);
+		X->TryGetBoolField(TEXT("sens_fixe"), A.bSensFixe);
+		A.bSuit = Texte(X, TEXT("objet")) == TEXT("suit");
+		const TSharedPtr<FJsonObject>* M = nullptr;
+		if (X->TryGetObjectField(TEXT("mains"), M))
+			for (int32 c = 0; c < 2; ++c)
+			{
+				const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
+				if (!(*M)->TryGetArrayField(COTES[c], L)) continue;
+				for (const TSharedPtr<FJsonValue>& V : *L)
+				{
+					const TArray<TSharedPtr<FJsonValue>>& E = V->AsArray();
+					FVCGFenetre Fe;
+					Fe.Prise = E[0]->AsString();
+					Fe.T0 = E[1]->AsNumber();
+					Fe.T1 = E[2]->AsNumber();
+					if (E.Num() > 3) Fe.Forme = VCBras::FormeDe(E[3]->AsString());
+					A.Mains[c].Add(Fe);
+				}
+			}
+		const TArray<TSharedPtr<FJsonValue>>* Ev = nullptr;
+		if (X->TryGetArrayField(TEXT("evenements"), Ev))
+			for (const TSharedPtr<FJsonValue>& V : *Ev) A.Ev.Emplace(V->AsArray()[0]->AsNumber(), V->AsArray()[1]->AsString());
+		return A;
 	}
 	/** Point du plan (m, x est, y nord) vers le monde. */
 	// -VCGeneriqueDecalage=<mètres> : toute la scène est posée d'autant plus loin en x (carte d'essai minimale, à l'écart de ce que le jeu pose seul)
@@ -139,6 +186,7 @@ bool UVCGeneriqueSousSysteme::Charger()
 {
 	const TSharedPtr<FJsonObject> F = LireJson(Dossier_() / TEXT("familles.json")), O = LireJson(Dossier_() / TEXT("objets.json"));
 	Essai = LireJson(Dossier_() / TEXT("essai.json"));
+	Modeles = LireJson(Dossier_() / TEXT("../modeles/secteur_bayou.json"));
 	if (!F || !O || !Essai) return false;
 	for (const auto& P : F->GetObjectField(TEXT("familles"))->Values)
 	{
@@ -147,23 +195,7 @@ bool UVCGeneriqueSousSysteme::Charger()
 		Fa.Mains = Liste(V, TEXT("mains"));
 		Fa.Reference = Texte(V, TEXT("objet_reference"));
 		Fa.bCourse = Texte(V, TEXT("allure")) == TEXT("course");
-		for (const auto& A : V->GetObjectField(TEXT("actions"))->Values)
-		{
-			const TSharedPtr<FJsonObject> X = A.Value->AsObject();
-			FVCGAction Ac;
-			Ac.Clip = Texte(X, TEXT("clip"));
-			Ac.Main = Texte(X, TEXT("main"));
-			Ac.Point = Texte(X, TEXT("point"));
-			Ac.Piece = Texte(X, TEXT("piece"));
-			Ac.Contact = Nombre(X, TEXT("contact"));
-			Ac.Leve = Nombre(X, TEXT("leve"));
-			Ac.Pose = Nombre(X, TEXT("pose"));
-			Ac.Lache = Nombre(X, TEXT("lache"));
-			Ac.Assis = Nombre(X, TEXT("assis"), 1.2);
-			Ac.Debout = Nombre(X, TEXT("debout"), 0.9);
-			X->TryGetBoolField(TEXT("boucle"), Ac.bBoucle);
-			Fa.Actions.Add(FString(*A.Key), Ac);
-		}
+		for (const auto& A : V->GetObjectField(TEXT("actions"))->Values) Fa.Actions.Add(FString(*A.Key), LireAction(A.Value->AsObject()));
 		Familles.Add(FString(*P.Key), Fa);
 	}
 	for (const auto& P : O->GetObjectField(TEXT("objets"))->Values)
@@ -204,15 +236,58 @@ bool UVCGeneriqueSousSysteme::Charger()
 				const TSharedPtr<FJsonObject> G = Q.Value->AsObject();
 				FVCGPiece Pi;
 				Pi.Maillage = Texte(G, TEXT("maillage"));
+				Pi.Parent = Texte(G, TEXT("parent"));
 				Pi.Pivot = Point(G, TEXT("pivot"));
-				Pi.Axe = Point(G, TEXT("axe"), FVector(0, 1, 0));
-				Pi.Angle = Nombre(G, TEXT("angle"));
-				const FVector T = Point(G, TEXT("temps"), FVector(0, 1, 0));
-				Pi.T0 = T.X; Pi.T1 = T.Y;
 				Fi.Pieces.Add(FString(*Q.Key), Pi);
 			}
 		if (V->TryGetObjectField(TEXT("gestes"), X))
-			for (const auto& Q : (*X)->Values) Fi.Gestes.Add(FString(*Q.Key), Q.Value->AsString());
+			for (const auto& Q : (*X)->Values) Fi.Gestes.Add(FString(*Q.Key), LireAction(Q.Value->AsObject()));
+		V->TryGetBoolField(TEXT("tournant"), Fi.bTournant);
+		V->TryGetBoolField(TEXT("couche"), Fi.bCouche);
+		V->TryGetBoolField(TEXT("fixe"), Fi.bFixe);
+		V->TryGetBoolField(TEXT("a_l_eau"), Fi.bALEau);
+		Fi.Reference = Texte(V, TEXT("reference"));
+		Fi.F = Texte(V, TEXT("f"));
+		Fi.R = Texte(V, TEXT("r"));
+		Fi.RPorte = Texte(V, TEXT("r_porte"));
+		if (V->TryGetObjectField(TEXT("libelles"), X))
+			for (const auto& Q : (*X)->Values) Fi.Libelles.Add(FString(*Q.Key), Q.Value->AsString());
+		if (V->TryGetObjectField(TEXT("lumiere"), X)) Fi.Lumiere = *X;
+		Fi.Routines = V->TryGetField(TEXT("routines"));
+		const TArray<TSharedPtr<FJsonValue>>* Vo = nullptr;
+		if (V->TryGetArrayField(TEXT("volumes"), Vo))
+			for (const TSharedPtr<FJsonValue>& Q : *Vo)
+			{
+				const TSharedPtr<FJsonObject> G = Q->AsObject();
+				Fi.Volumes.Emplace(FVCVolume{ Point(G, TEXT("min")), Point(G, TEXT("max")), false }, Texte(G, TEXT("piece")));
+			}
+		// les mouvements des pièces sont ceux des animations d'objet, lus tels quels
+		if (V->TryGetObjectField(TEXT("anims"), X) && Modeles)
+			for (const auto& Q : (*X)->Values)
+			{
+				const TSharedPtr<FJsonObject> G = Q.Value->AsObject(), *Obj = nullptr, *Anims_ = nullptr, *An = nullptr;
+				if (!Modeles->GetObjectField(TEXT("objets"))->TryGetObjectField(Texte(V, TEXT("modele")), Obj)
+					|| !(*Obj)->TryGetObjectField(TEXT("animations"), Anims_) || !(*Anims_)->TryGetObjectField(Texte(G, TEXT("nom")), An))
+				{
+					UE_LOG(LogVCGenerique, Warning, TEXT("animation d'objet absente : %s %s"), *FString(*P.Key), *Texte(G, TEXT("nom")));
+					continue;
+				}
+				FVCGAnim Anim;
+				Anim.Depart = Nombre(G, TEXT("depart"));
+				const double Parimage = Nombre(*An, TEXT("duree_s"), 1.0) / FMath::Max(1.0, double(Nombre(*An, TEXT("images"), 30)));
+				for (const TSharedPtr<FJsonValue>& W : (*An)->GetArrayField(TEXT("pistes")))
+				{
+					const TSharedPtr<FJsonObject> Pj = W->AsObject();
+					FVCGPiste Pt;
+					Pt.Piece = Texte(Pj, TEXT("os"));
+					Pt.bRotation = Texte(Pj, TEXT("type")) == TEXT("rotation");
+					const FString Axe = Texte(Pj, TEXT("axe"));
+					Pt.Axe = Axe == TEXT("x") ? 0 : (Axe == TEXT("y") ? 1 : 2);
+					for (const TSharedPtr<FJsonValue>& C : Pj->GetArrayField(TEXT("cles"))) Pt.Cles.Emplace(C->AsArray()[0]->AsNumber() * Parimage, C->AsArray()[1]->AsNumber());
+					Anim.Pistes.Add(MoveTemp(Pt));
+				}
+				Fi.Anims.Add(FString(*Q.Key), MoveTemp(Anim));
+			}
 		Fiches.Add(FString(*P.Key), Fi);
 	}
 	FActorSpawnParameters SP;
@@ -222,8 +297,10 @@ bool UVCGeneriqueSousSysteme::Charger()
 	Porteur->SetRootComponent(R);
 	R->RegisterComponent();
 	const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
-	if (Essai->TryGetArrayField(TEXT("objets"), L))
+	if (bVillage) Village();
+	else if (Essai->TryGetArrayField(TEXT("objets"), L))
 		for (const TSharedPtr<FJsonValue>& V : *L) CreerObjet(V->AsObject());
+	Brancher(true);
 	UE_LOG(LogVCGenerique, Display, TEXT("%d familles, %d fiches, %d objets posés"), Familles.Num(), Fiches.Num(), Objets.Num());
 	return true;
 }
@@ -268,10 +345,22 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 	UStaticMesh* S = F ? LoadObject<UStaticMesh>(nullptr, *F->Maillage) : nullptr;
 	if (!S) { UE_LOG(LogVCGenerique, Warning, TEXT("objet %s : fiche ou maillage absent"), *O.Nom); return false; }
 	const FVector P = Point(R, TEXT("pos"));
-	FVector Ou = Plan(FVector(P.X, P.Y, 1.0));
-	Ou.Z = Sol(Ou);
-	O.Monde = FTransform(FRotator(0.f, -Nombre(R, TEXT("cap")), 0.f), Ou, FVector(F->Echelle));
-	O.Pose0 = O.Monde;
+	// « depuis » : hauteur d'où chercher le sol (sous le toit de la remise du village)
+	FVector Ou = Plan(FVector(P.X, P.Y, Nombre(R, TEXT("depuis"), 1.0)));
+	const TArray<TSharedPtr<FJsonValue>>* Ailleurs = nullptr;
+	Ou.Z = R->TryGetArrayField(TEXT("sol"), Ailleurs)
+		? Sol(Plan(FVector((*Ailleurs)[0]->AsNumber(), (*Ailleurs)[1]->AsNumber(), Nombre(R, TEXT("depuis"), 1.0)))) : Sol(Ou);
+	if (F->bALEau) Ou.Z = FMath::Max(Ou.Z, -8.0);
+	const FQuat Cap(FRotator(0.f, -Nombre(R, TEXT("cap")), 0.f));
+	O.Monde = FTransform(Cap, Ou, FVector(F->Echelle));
+	if (F->bCouche)
+	{
+		// couché, son axe en travers : le centre à 31 cm du sol (le rayon du geste « pousser »)
+		const FQuat Q = Cap * FQuat(FVector(1, 0, 0), HALF_PI);
+		const FVCGPrise* Ce = F->Prises.Find(TEXT("centre"));
+		O.Monde = FTransform(Q, Ou + FVector(0, 0, 31.0) - Q.RotateVector(Ce ? Ce->P : FVector(0, 0, 45)), FVector(F->Echelle));
+	}
+	O.Pose0 = O.Repos = O.Monde;
 	FActorSpawnParameters SP;
 	SP.ObjectFlags |= RF_Transient;
 	AActor* A = GetWorld()->SpawnActor<AActor>(SP);
@@ -288,9 +377,13 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 		C->SetupAttachment(Racine);
 		C->RegisterComponent();
 		A->AddInstanceComponent(C);
+		// au village, le joueur bute contre les objets comme contre ceux d'avant
+		if (bVillage) C->SetCollisionProfileName(TEXT("BlockAll"));
+		O.Maillages.Add(C);
 		return C;
 	};
 	Maillage(S);
+	O.bCollision = bVillage;
 	// les parties et les pièces mobiles ont leur origine à leur pivot (comme VCObjets les pose)
 	for (const TPair<FString, FVector>& X : F->Parties) if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *X.Key)) Maillage(M)->SetRelativeLocation(X.Value);
 	for (const auto& X : F->Pieces) if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *X.Value.Maillage))
@@ -299,9 +392,29 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 		C->SetRelativeLocation(X.Value.Pivot);
 		O.Pieces.Emplace(X.Key, C);
 	}
+	if (F->Lumiere)
+	{
+		UPointLightComponent* La = NewObject<UPointLightComponent>(A);
+		La->SetMobility(EComponentMobility::Movable);
+		La->SetupAttachment(Racine);
+		La->SetRelativeLocation(Point(F->Lumiere, TEXT("p")));
+		La->SetIntensityUnits(ELightUnits::Candelas);
+		La->SetIntensity(Nombre(F->Lumiere, TEXT("candelas"), 9.0));
+		const FVector Co = Point(F->Lumiere, TEXT("couleur"), FVector(1.0, 0.56, 0.22));
+		La->SetLightColor(FLinearColor(Co.X, Co.Y, Co.Z));
+		La->SetAttenuationRadius(Nombre(F->Lumiere, TEXT("rayon"), 700.0));
+		La->SetSourceRadius(2.f);
+		La->SetVisibility(false);
+		La->RegisterComponent();
+		A->AddInstanceComponent(La);
+		O.Lumiere = La;
+	}
 	// le plein de l'objet : le maillage principal (boîte, ou cylindre s'il est rond) ; un siège est son assise, son dossier et ses pieds
 	const FBox Bo = S->GetBoundingBox();
-	if (F->Famille == TEXT("siege"))
+	O.Boite = Bo;
+	if (F->Volumes.Num())
+		for (const auto& V : F->Volumes) O.Volumes.Add(V.Key);
+	else if (F->Famille == TEXT("siege"))
 	{
 		const double Z = F->Assise.Z;
 		O.Volumes.Add({ FVector(Bo.Min.X, Bo.Min.Y, Z - 8.0), FVector(Bo.Max.X, Bo.Max.Y, Z), false });
@@ -320,6 +433,7 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 		O.Volumes[0].Min[a] = FMath::Max(O.Volumes[0].Min[a], FMath::Min(Gd->P[a], Gg->P[a]) + Marge);
 		O.Volumes[0].Max[a] = FMath::Min(O.Volumes[0].Max[a], FMath::Max(Gd->P[a], Gg->P[a]) - Marge);
 	}
+	for (int32 i = 0; i < O.Volumes.Num(); ++i) O.VolumePieces.Add(F->Volumes.IsValidIndex(i) ? F->Volumes[i].Value : FString());
 	UE_LOG(LogVCGenerique, Display, TEXT("objet %s : %s, plein %s à %s"), *O.Nom, *O.Fiche, *Bo.Min.ToCompactString(), *Bo.Max.ToCompactString());
 	// pour la robe : des boîtes invisibles que seul le tissu simulé voit (il ne lit que les formes simples des objets « statiques ») ;
 	// tout le reste les ignore. Le moteur leur ajoute 2 cm ; un siège est épaissi vers le bas pour repousser le tissu par-dessus.
@@ -342,6 +456,7 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 			A->AddInstanceComponent(B);
 		}
 	Racine->SetWorldTransform(O.Monde);
+	PoserPieces(O, *F);
 	O.Acteur = A;
 	Objets.Add(O);
 	return true;
@@ -445,7 +560,7 @@ int32 UVCGeneriqueSousSysteme::CreerPassant(const FString& Nom, const FVector& O
 	return Persos.Add(P);
 }
 
-int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou)
+int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou, bool bDeplacer)
 {
 	UWorld* W = GetWorld();
 	ACharacter* J = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(W, 0));
@@ -454,11 +569,14 @@ int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou)
 	FVCGPerso P;
 	P.Nom = Perso;
 	P.bJoueur = true;
-	FVector L = Ou;
-	L.Z = Sol(Ou) + J->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0;
-	J->SetActorHiddenInGame(false);                       // écarté et caché quand un passant le précédait dans l'essai
-	J->TeleportTo(L, J->GetActorRotation(), false, true);
-	J->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	if (bDeplacer)
+	{
+		FVector L = Ou;
+		L.Z = Sol(Ou) + J->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0;
+		J->SetActorHiddenInGame(false);                       // écarté et caché quand un passant le précédait dans l'essai
+		J->TeleportTo(L, J->GetActorRotation(), false, true);
+		J->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
 	P.Acteur = J;
 	P.Corps = const_cast<USkeletalMeshComponent*>(Inter->CorpsCamille());
 	// essai sans rendu : le corps du joueur continue d'être posé même s'il n'est pas dessiné
@@ -508,12 +626,16 @@ void UVCGeneriqueSousSysteme::Vider()
 	Persos.Reset();
 	for (FVCGObjet& O : Objets)
 	{
-		O.Monde = O.Pose0;
-		O.Ouverture = 0.f;
+		O.Monde = O.Repos = O.Pose0;
 		O.Porteur = INDEX_NONE;
+		O.bPose = true;
+		O.bOuvert = false;
+		O.AnimSeule.Reset();
+		O.Angles.Reset();
+		O.Depl.Reset();
 		if (O.Acteur.IsValid()) O.Acteur->GetRootComponent()->SetWorldTransform(O.Monde);
-		for (auto& Pi : O.Pieces)
-			if (const FVCGPiece* D = Pi.Value.IsValid() ? Fiches[O.Fiche].Pieces.Find(Pi.Key) : nullptr) Pi.Value->SetRelativeTransform(FTransform(D->Pivot));
+		PoserPieces(O, Fiches[O.Fiche]);
+		Evenement(O, TEXT("noir"));
 	}
 }
 
@@ -523,17 +645,26 @@ const FVCGAction* UVCGeneriqueSousSysteme::Act(const FVCGPerso& P, const FString
 {
 	if (!Objets.IsValidIndex(P.Objet)) return nullptr;
 	const FVCGFiche& F = Fiches[Objets[P.Objet].Fiche];
+	if (const FVCGAction* Propre = F.Gestes.Find(Action)) return Propre;        // geste propre à l'objet, sinon celui de la famille
 	const FVCGFamille* Fa = Familles.Find(F.Famille);
 	return Fa ? Fa->Actions.Find(Action) : nullptr;
+}
+
+const FVCGFiche* UVCGeneriqueSousSysteme::FicheRef(const FVCGPerso& P, const FString& Action) const
+{
+	if (!Objets.IsValidIndex(P.Objet)) return nullptr;
+	const FVCGFiche& F = Fiches[Objets[P.Objet].Fiche];
+	const FVCGAction* A = Act(P, Action);
+	const FVCGFamille* Fa = Familles.Find(F.Famille);
+	const FString Nom = A && !A->Reference.IsEmpty() ? A->Reference : (!F.Reference.IsEmpty() ? F.Reference : (Fa ? Fa->Reference : FString()));
+	return Fiches.Find(Nom);
 }
 
 UAnimSequence* UVCGeneriqueSousSysteme::Clip(const FVCGPerso& P, const FString& Action)
 {
 	const FVCGAction* A = Act(P, Action);
-	if (!A) return nullptr;
-	const FVCGFiche& F = Fiches[Objets[P.Objet].Fiche];
-	const FString* Propre = F.Gestes.Find(Action);                  // geste propre à l'objet, sinon celui de la famille
-	UAnimSequence* S = LoadObject<UAnimSequence>(nullptr, *(Propre ? *Propre : A->Clip));
+	if (!A || A->Clip.IsEmpty()) return nullptr;
+	UAnimSequence* S = LoadObject<UAnimSequence>(nullptr, *A->Clip);
 	if (S) Gardes.AddUnique(S);
 	return S;
 }
@@ -572,22 +703,21 @@ bool UVCGeneriqueSousSysteme::LireRef(int32 k, const FString& Action)
 	if (!A || !S) return false;
 	const FVCGFiche& F = Fiches[Objets[P.Objet].Fiche];
 	const FVCGFamille& Fa = Familles[F.Famille];
-	const FVCGFiche* R = Fiches.Find(Fa.Reference);
+	const FVCGFiche* R = FicheRef(P, Action);
 	if (!R) return false;
 	USkeletalMeshComponent* Src = P.Source.Get();
 	// l'instant où les mains tiennent : le contact de la prise, la fin de la pose ; pour s'asseoir, le début du geste
-	const float T = Action == TEXT("prendre") || Action == TEXT("ouvrir") ? A->Contact : (Action == TEXT("poser") ? A->Pose : 0.f);
+	const float T = Action == TEXT("prendre") ? A->Contact : (Action == TEXT("poser") ? A->Pose : 0.f);
 	Lire(Src, S, T);
 	FVCGRef& Ref = P.Ref;
 	Ref = FVCGRef();
 	Ref.Objet = ObjetSource(Src, R->Origine);
-	TArray<FString> Cotes = Action == TEXT("ouvrir") ? TArray<FString>{ A->Main } : Fa.Mains;
+	const TArray<FString>& Cotes = Fa.Mains;
 	int32 N = 0;
 	for (int32 c = 0; c < 2; ++c)
 	{
 		if (!Cotes.Contains(COTES[c])) continue;
-		const FString NomPrise = Action == TEXT("ouvrir") ? A->Point : FString(COTES[c]);
-		const FVCGPrise* G = R->Prises.Find(NomPrise);
+		const FVCGPrise* G = R->Prises.Find(COTES[c]);
 		if (!G) continue;
 		const FBrasOs O = BrasOs(Src, c);
 		const FVector Prise = Ref.Objet.TransformPosition(G->P);
@@ -627,19 +757,6 @@ bool UVCGeneriqueSousSysteme::LireRef(int32 k, const FString& Action)
 
 namespace
 {
-	/** Point du repère du maillage qui suit la pièce `Nom`, à l'ouverture `f`. */
-	FVector SurPiece(const FVCGFiche& F, const FString& Nom, float f, const FVector& P, FQuat* Q = nullptr)
-	{
-		const FVCGPiece* Pi = F.Pieces.Find(Nom);
-		if (!Pi) { if (Q) *Q = FQuat::Identity; return P; }
-		const FQuat R(Pi->Axe.GetSafeNormal(), FMath::DegreesToRadians(Pi->Angle * f));
-		if (Q) *Q = R;
-		return Pi->Pivot + R.RotateVector(P - Pi->Pivot);
-	}
-}
-
-namespace
-{
 	/** L'objet basculé de `Deg` degrés autour de `Pivot` : son haut s'éloigne dans le sens `Devant`. */
 	FTransform Basculer(const FTransform& Obj, const FVector& Pivot, const FVector& Devant, double Deg)
 	{
@@ -659,16 +776,13 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 	const FVCGFiche& F = Fiches[O.Fiche];
 	const FVCGFamille& Fa = Familles[F.Famille];
 	const FVCGAction* A = Act(P, P.Action);
-	const bool bOuvre = P.Action == TEXT("ouvrir");
 	const bool bPorte = P.Etat == FVCGPerso::EEtat::Porte || (P.Etat == FVCGPerso::EEtat::Aller && O.Porteur == k && P.Action == TEXT("porter"));
 	const FTransform Sc = P.Scene;
 	FVCBrasConsigne C;
 	for (int32 c = 0; c < 2; ++c)
 	{
 		FVCMain& H = C.Main[c];
-		const FString NomPrise = bOuvre && A ? A->Point : FString(COTES[c]);
-		const bool bMain = bOuvre ? (A && A->Main == COTES[c]) : Fa.Mains.Contains(COTES[c]);
-		const FVCGPrise* G = bMain ? F.Prises.Find(NomPrise) : nullptr;
+		const FVCGPrise* G = !P.bUsage && Fa.Mains.Contains(COTES[c]) ? F.Prises.Find(COTES[c]) : nullptr;
 		const FBrasOs Os_ = BrasOs(Src, c);
 		const FVector Ep = Comp(Src, Os_.Haut), Co = Comp(Src, Os_.Bas), Po = Comp(Src, Os_.Main), Do = Comp(Src, Os_.Majeur);
 		const FVector Ix = Comp(Src, Os_.Index), Pk = Comp(Src, Os_.Petit);
@@ -687,15 +801,26 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 		H.Poids = Poids;
 		H.Tient = G ? Tient : 0.f;
 		H.Coude = PoleGeste;
-		if (G)
+		if (P.bUsage)
 		{
-			FQuat Qp;
-			const FVector PriseObj = SurPiece(F, G->Piece, O.Ouverture, G->P, &Qp);
+			BrasUsage(k, c, H, Sc);
+			if (H.Tient > 0.f && P.Portee[c] <= 0.f)
+			{
+				const USkeletalMesh* M = Corps->GetSkeletalMeshAsset();
+				const FVector A_ = Repos(M, Affiche.Haut).GetLocation(), B_ = Repos(M, Affiche.Bas).GetLocation(), C_ = Repos(M, Affiche.Main).GetLocation();
+				P.Portee[c] = FVector::Dist(A_, B_) + FVector::Dist(B_, C_) + FVector::Dist(C_, Repos(M, Affiche.Majeur).GetLocation());
+			}
+			P.Tendu[c] = H.Tient > 0.f ? FVector::Dist(EpauleIci, H.Paume) / FMath::Max(1.f, P.Portee[c]) : 0.f;
+			// une pièce qui part hors de portée est lâchée : elle finit sa course seule
+			if (P.MainU[c].bPiece) H.Tient *= 1.f - Lisse(0.96f, 1.08f, P.Tendu[c]);
+		}
+		else if (G)
+		{
 			// la main autour de la prise comme sur le corps de référence autour de la sienne ; suit la pièce mobile
 			// un objet rond à anse se prend d'où l'on vient : la main garde sa pose par rapport au personnage
 			// (la bascule de la caisse, faite autour des prises, ne tourne pas les mains)
 			const FQuat Q = F.bRond ? Sc.GetRotation() * P.Ref.Objet.GetRotation() : Basculer(Obj, FVector::ZeroVector, Sc.TransformVectorNoScale(FVector(0, 1, 0)), Fa.Mains.Num() >= 2 ? -P.Incline : 0.f).GetRotation();
-			H.Paume = Obj.TransformPosition(PriseObj) + Q.RotateVector(Qp.RotateVector(P.Ref.Decalage[c]));
+			H.Paume = Obj.TransformPosition(G->P) + Q.RotateVector(P.Ref.Decalage[c]);
 			if (Epaisseur() && Corrige() && Fa.Mains.Num() >= 2 && O.Volumes.Num())
 			{
 				H.bGene = true;
@@ -703,10 +828,8 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 				H.GeneMin = O.Volumes[0].Min;
 				H.GeneMax = O.Volumes[0].Max;
 			}
-			// sur une pièce qui tourne (couvercle), le poignet ne suit qu'en partie
-			const FQuat Qm = FQuat::Slerp(FQuat::Identity, Qp, 0.35f);
-			H.Doigts = Q.RotateVector(Qm.RotateVector(P.Ref.Doigts[c]));
-			H.Pouce = Q.RotateVector(Qm.RotateVector(P.Ref.Pouce[c]));
+			H.Doigts = Q.RotateVector(P.Ref.Doigts[c]);
+			H.Pouce = Q.RotateVector(P.Ref.Pouce[c]);
 			H.bPoignee = G->Forme == VCBras::Poing || G->Forme == VCBras::Anse;
 			if (P.Portee[c] <= 0.f)
 			{
@@ -715,8 +838,6 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 				P.Portee[c] = FVector::Dist(A_, B_) + FVector::Dist(B_, C_) + FVector::Dist(C_, Repos(M, Affiche.Majeur).GetLocation());
 			}
 			P.Tendu[c] = FVector::Dist(EpauleIci, H.Paume) / FMath::Max(1.f, P.Portee[c]);
-			// une pièce qui part hors de portée est lâchée : elle finit sa course seule
-			if (!G->Piece.IsEmpty()) H.Tient *= 1.f - Lisse(0.96f, 1.08f, P.Tendu[c]);
 		}
 		else if (F.Famille == TEXT("siege"))
 		{
@@ -741,9 +862,8 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 		{
 			// en marchant, la tenue se superpose à la locomotion : la main libre reste à l'allure, la main qui tient a sa place par rapport au corps
 			if (!G) { H.Poids = 0.f; H.PoidsForme = 0.f; continue; }
-			const FVector Epaule = Corps->GetBoneLocation(c ? Os(Corps, TEXT("upperarm_r"), TEXT("R UpperArm")) : Os(Corps, TEXT("upperarm_l"), TEXT("L UpperArm")));
 			const FVector Cote = Sc.TransformVectorNoScale(FVector(c ? -1 : 1, 0, 0)), Devant = Sc.TransformVectorNoScale(FVector(0, 1, 0));
-			H.Coude = (Cote * 0.8 - Devant * 0.5 - FVector(0, 0, 0.2)).GetSafeNormal();
+			if (P.TLever <= 0.f) H.Coude = (Cote * 0.8 - Devant * 0.5 - FVector(0, 0, 0.2)).GetSafeNormal();     // levé : le coude du geste
 		}
 		if (H.Tient > 0.95f && H.Poids > 0.95f)
 		{
@@ -772,6 +892,7 @@ void UVCGeneriqueSousSysteme::Jouer(int32 k, const FString& Action)
 	FVCGPerso& P = Persos[k];
 	P.Action = Action;
 	P.T = 0.f;
+	P.bUsage = false;
 }
 
 bool UVCGeneriqueSousSysteme::Commencer(int32 k, const FString& Verbe, int32 Objet)
@@ -780,7 +901,7 @@ bool UVCGeneriqueSousSysteme::Commencer(int32 k, const FString& Verbe, int32 Obj
 	if (!Objets.IsValidIndex(Objet)) return false;
 	FVCGObjet& O = Objets[Objet];
 	const FVCGFiche& F = Fiches[O.Fiche];
-	if (!F.Qui.Contains(P.Age) || !F.Actions.Contains(Verbe == TEXT("asseoir") ? TEXT("asseoir") : Verbe))
+	if (!F.Qui.Contains(P.Age) || !F.Actions.Contains(Verbe))
 	{
 		UE_LOG(LogVCGenerique, Display, TEXT("%s ne peut pas %s %s"), *P.Nom, *Verbe, *O.Nom);
 		return false;
@@ -798,7 +919,7 @@ bool UVCGeneriqueSousSysteme::Commencer(int32 k, const FString& Verbe, int32 Obj
 	{
 		FVector S = FVector::ZeroVector;
 		int32 N = 0;
-		for (const FString& M : Verbe == TEXT("ouvrir") ? TArray<FString>{ A->Point } : Familles[F.Famille].Mains)
+		for (const FString& M : Familles[F.Famille].Mains)
 			if (const FVCGPrise* G = F.Prises.Find(M)) { S += O.Monde.TransformPosition(G->P); ++N; }
 		return N ? S / N : O.Monde.GetLocation();
 	}();
@@ -815,7 +936,7 @@ bool UVCGeneriqueSousSysteme::Commencer(int32 k, const FString& Verbe, int32 Obj
 	Pieds.Z = Sol(FVector(Pieds.X, Pieds.Y, CibleObj.Z));
 	// et si ses jambes, debout à cette place, sont dans l'objet (mollets, pieds ou cuisses plus forts), il s'en éloigne d'autant : en arrière
 	// d'un objet à prendre (2 cm de plus pour les genoux qui avancent en s'accroupissant), en avant d'un siège, devant lequel il se tourne
-	if (Epaisseur() && Corrige() && P.Corps.IsValid() && Verbe != TEXT("ouvrir"))
+	if (Epaisseur() && Corrige() && P.Corps.IsValid())
 	{
 		const FVector Devant = Qs.RotateVector(FVector(0, 1, 0));
 		const FVector Loin = Devant * (((Pieds - CibleObj) | Devant) > 0.f ? 1.f : -1.f);
@@ -886,14 +1007,20 @@ void UVCGeneriqueSousSysteme::Tracer(int32 k, const FVector& Depart, const FVect
 	for (const FVCGObjet& O : Objets)
 	{
 		if (O.Porteur == k && P.Etat == FVCGPerso::EEtat::Porte) continue;
-		const UStaticMeshComponent* M = O.Acteur.IsValid() ? O.Acteur->FindComponentByClass<UStaticMeshComponent>() : nullptr;
-		if (!M || !M->GetStaticMesh()) continue;
-		const FBox L = M->GetStaticMesh()->GetBoundingBox();
+		if (!O.Acteur.IsValid() || !O.Boite.IsValid) continue;
 		FBoite B;
-		B.C = FVector2D(O.Monde.TransformPosition(L.GetCenter()));
 		B.X = FVector2D(O.Monde.TransformVectorNoScale(FVector::XAxisVector)).GetSafeNormal();
-		B.Y = FVector2D(O.Monde.TransformVectorNoScale(FVector::YAxisVector)).GetSafeNormal();
-		B.D = FVector2D(L.GetExtent()) * O.Monde.GetScale3D().X;
+		if (B.X.IsNearlyZero()) B.X = FVector2D(1, 0);
+		B.Y = FVector2D(-B.X.Y, B.X.X);
+		B.C = FVector2D(O.Monde.TransformPosition(O.Boite.GetCenter()));
+		B.D = FVector2D::ZeroVector;
+		for (int32 c = 0; c < 8; ++c)
+		{
+			const FVector Coin(c & 1 ? O.Boite.Max.X : O.Boite.Min.X, c & 2 ? O.Boite.Max.Y : O.Boite.Min.Y, c & 4 ? O.Boite.Max.Z : O.Boite.Min.Z);
+			const FVector2D R = FVector2D(O.Monde.TransformPosition(Coin)) - B.C;
+			B.D.X = FMath::Max(B.D.X, FMath::Abs(FVector2D::DotProduct(R, B.X)));
+			B.D.Y = FMath::Max(B.D.Y, FMath::Abs(FVector2D::DotProduct(R, B.Y)));
+		}
 		// au départ ou à l'arrivée tout contre l'objet : la marge de celui-ci se réduit d'autant
 		B.Marge = FMath::Clamp(FMath::Min(Ecart(B, A0), Ecart(B, A1)) - 1.0, -8.0, 18.0);
 		Boites.Add(B);
@@ -977,10 +1104,30 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			P.Attente += Dt;
 			if (P.Attente >= FCString::Atof(*O[1])) { P.Attente = 0.f; Finir(k); }
 		}
-		else if (P.Etat == FVCGPerso::EEtat::Libre && (Verbe == TEXT("prendre") || Verbe == TEXT("asseoir") || Verbe == TEXT("ouvrir")))
+		else if (P.Etat == FVCGPerso::EEtat::Libre && (Verbe == TEXT("prendre") || Verbe == TEXT("asseoir")))
 		{
 			const int32 i = Objets.IndexOfByPredicate([&O](const FVCGObjet& X) { return X.Nom == O[1]; });
 			if (!Commencer(k, Verbe, i)) Finir(k);
+		}
+		else if (P.Etat == FVCGPerso::EEtat::Libre && O.Num() > 1)
+		{
+			// usage d'un objet à sa place, ou action sans geste
+			const int32 i = Objets.IndexOfByPredicate([&O](const FVCGObjet& X) { return X.Nom == O[1]; });
+			const int32 Avant = P.Objet;
+			P.Objet = i;
+			const FVCGAction* Ac = Act(P, Verbe);
+			if (Ac && Ac->Type == EVCGType::SansGeste) { SansGeste(Objets[i], Verbe); P.Objet = Avant; Finir(k); }
+			else if (!Ac || Ac->Type != EVCGType::Usage || !CommencerUsage(k, Verbe, i)) { P.Objet = Avant; Finir(k); }
+		}
+		else if (P.Etat == FVCGPerso::EEtat::Porte && (Verbe == TEXT("hausser") || Verbe == TEXT("baisser")))
+		{
+			P.bHaut = Verbe == TEXT("hausser");
+			if (P.bHaut ? P.TLever >= P.Duree && P.Duree > 0.f : P.TLever <= 0.f) Finir(k);
+		}
+		else if (P.Etat == FVCGPerso::EEtat::Porte && Act(P, Verbe) && Act(P, Verbe)->Type == EVCGType::UsagePorte)
+		{
+			if (P.TLever > 0.f) P.Ordres.Insert({ TEXT("baisser") }, 0);
+			else if (!CommencerUsage(k, Verbe, P.Objet)) Finir(k);
 		}
 		else if (P.Etat == FVCGPerso::EEtat::Porte && Verbe == TEXT("porter"))
 		{
@@ -994,6 +1141,10 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			P.AvantRel = P.Brut.GetRelativeTransform(P.bJoueur ? J->GetMesh()->GetComponentTransform() : Corps->GetComponentTransform());
 			P.TEtat = 0.f;
 		}
+		else if (P.Etat == FVCGPerso::EEtat::Porte && Verbe == TEXT("poser") && (P.bHaut || P.TLever > 0.f))
+		{
+			P.Ordres.Insert({ TEXT("baisser") }, 0);       // ce qu'on tient levé est d'abord redescendu
+		}
 		else if (P.Etat == FVCGPerso::EEtat::Porte && Verbe == TEXT("poser"))
 		{
 			Jouer(k, TEXT("poser"));
@@ -1004,7 +1155,8 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			P.Scene = FTransform(Base.GetRotation(), Base.GetLocation());
 			// l'objet ira à sa hauteur de repos sur le sol, devant le personnage
 			const FVector Devant = P.Scene.TransformPosition(P.Ref.Milieu * P.K);
-			const double Zsol = Sol(FVector(Devant.X, Devant.Y, P.Scene.GetLocation().Z + 100.0));
+			double Zsol = Sol(FVector(Devant.X, Devant.Y, P.Scene.GetLocation().Z + 100.0));
+			if (F.bALEau) Zsol = FMath::Max(Zsol, -8.0);     // la nasse se pose sur l'eau, pas au fond
 			double Hp = 0.0;
 			int32 N = 0;
 			for (const FString& M : Familles[F.Famille].Mains) if (const FVCGPrise* G = F.Prises.Find(M)) { Hp += G->P.Z * F.Echelle; ++N; }
@@ -1025,7 +1177,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			P.Etat = FVCGPerso::EEtat::Geste;
 			P.TEtat = 0.f;
 		}
-		else if (P.Etat == FVCGPerso::EEtat::Libre) Finir(k);
+		else Finir(k);      // ordre sans objet dans cet état
 	}
 
 	const bool bPorteQqch = Objets.IsValidIndex(P.Objet) && Objets[P.Objet].Porteur == k;
@@ -1112,7 +1264,8 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 		Porter(k, Dt);
 
 	// ---- le geste
-	if (P.Etat == FVCGPerso::EEtat::Geste || P.Etat == FVCGPerso::EEtat::Assis)
+	if (P.Etat == FVCGPerso::EEtat::Geste && P.bUsage) TickUsage(k, Dt);
+	else if (P.Etat == FVCGPerso::EEtat::Geste || P.Etat == FVCGPerso::EEtat::Assis)
 	{
 		const FVCGAction* A = Act(P, P.Action);
 		UAnimSequence* S = Clip(P, P.Action);
@@ -1137,10 +1290,10 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			Descente = FMath::Clamp(-P.Dz, -10.f, 35.f) * Lisse(0.05f, A->Contact, P.T) * (1.f - Monte);
 			if (P.T >= A->Leve)
 			{
-				const FTransform R = ObjetSource(Src, Fiches[Familles[F.Famille].Reference].Origine);
+				const FTransform R = ObjetSource(Src, FicheRef(P, P.Action)->Origine);
 				const FQuat Qr = F.bRond ? P.Avant.GetRotation() : P.Scene.GetRotation() * R.GetRotation();
 				// le milieu des prises suit celui du geste, à la taille du personnage
-				const FVCGFiche& Rf = Fiches[Familles[F.Famille].Reference];
+				const FVCGFiche& Rf = *FicheRef(P, P.Action);
 				FVector Mr = FVector::ZeroVector, Mn = FVector::ZeroVector;
 				int32 N = 0;
 				for (const FString& M : Familles[F.Famille].Mains)
@@ -1162,8 +1315,8 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			Descente = FMath::Clamp(-P.Dz, -10.f, 35.f) * Baisse * (1.f - Lisse(A->Lache, Duree, P.T));
 			if (P.T <= A->Pose)
 			{
-				const FTransform R = ObjetSource(Src, Fiches[Familles[F.Famille].Reference].Origine);
-				const FVCGFiche& Rf = Fiches[Familles[F.Famille].Reference];
+				const FVCGFiche& Rf = *FicheRef(P, P.Action);
+				const FTransform R = ObjetSource(Src, Rf.Origine);
 				const FQuat Q = F.bRond ? P.Avant.GetRotation() : P.Scene.GetRotation() * R.GetRotation();
 				FVector Mr = FVector::ZeroVector, Mn = FVector::ZeroVector;
 				int32 N = 0;
@@ -1179,17 +1332,6 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 				O.Monde.Blend(P.Avant, But, Lisse(0.f, 0.3f, P.T));
 				Ramener(k, O.Monde, 1.f - Baisse);
 				Degager(k, O.Monde, 1.f, Dt, 1.f - Baisse);      // posé, il revient à sa hauteur
-			}
-		}
-		else if (P.Action == TEXT("ouvrir"))
-		{
-			Tient = Lisse(A->Contact - 0.3f, A->Contact, P.T) * (1.f - Lisse(A->Lache, A->Lache + 0.3f, P.T));
-			Descente = FMath::Clamp(-P.Dz, -10.f, 35.f) * Lisse(0.05f, A->Contact, P.T) * (1.f - Lisse(A->Lache, Duree, P.T));
-			if (const FVCGPiece* Pi = F.Pieces.Find(A->Piece))
-			{
-				O.Ouverture = Lisse(Pi->T0, Pi->T1, P.T);
-				const FQuat Q(Pi->Axe.GetSafeNormal(), FMath::DegreesToRadians(Pi->Angle * O.Ouverture));
-				for (auto& X : O.Pieces) if (X.Key == A->Piece && X.Value.IsValid()) X.Value->SetRelativeTransform(FTransform(Q, Pi->Pivot));
 			}
 		}
 		else if (P.Action == TEXT("asseoir"))
@@ -1257,6 +1399,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 			{
 				P.Etat = FVCGPerso::EEtat::Libre;
 				O.Porteur = INDEX_NONE;
+				if (Faite == TEXT("poser")) O.Repos = O.Monde;
 				if (P.bJoueur)
 				{
 					if (Inter) Inter->GesteFin();
@@ -1282,13 +1425,33 @@ void UVCGeneriqueSousSysteme::Porter(int32 k, float Dt)
 	ACharacter* J = P.bJoueur ? Cast<ACharacter>(P.Acteur.Get()) : nullptr;
 	const FTransform Base = P.bJoueur ? J->GetMesh()->GetComponentTransform() : Corps->GetComponentTransform();
 	P.Scene = FTransform(Base.GetRotation(), Base.GetLocation());
+	// un objet qu'on peut lever (lanterne) : montée, tenue haute ou descente du geste propre
+	const FVCGAction* Ah = F.Actions.Contains(TEXT("hausser")) ? Act(P, TEXT("hausser")) : nullptr;
+	UAnimSequence* Sl = Ah ? Clip(P, TEXT("hausser")) : nullptr;
+	if (Sl)
+	{
+		P.Duree = Sl->GetPlayLength();
+		P.TLever = FMath::Clamp(P.TLever + (P.bHaut ? Dt : -Dt), 0.f, P.Duree);
+		P.THaut = P.TLever >= P.Duree ? P.THaut + Dt : 0.f;
+	}
 	UAnimSequence* S = Clip(P, TEXT("porter"));
-	const FString Avant = P.Action;
 	P.Action = TEXT("porter");
 	if (!S) return;
-	Lire(Src, S, 0.f);
+	float Temps = 0.f;
+	if (P.TLever > 0.f && Sl)
+	{
+		S = Sl;
+		Temps = P.TLever;
+		if (UAnimSequence* Sh = P.TLever >= P.Duree ? LoadObject<UAnimSequence>(nullptr, *Ah->BoucleHaut) : nullptr)
+		{
+			Gardes.AddUnique(Sh);
+			S = Sh;
+			Temps = FMath::Fmod(P.THaut, Sh->GetPlayLength());
+		}
+	}
+	Lire(Src, S, Temps);
 	Src->SetWorldTransform(P.Scene);
-	const FVCGFiche& Rf = Fiches[Fa.Reference];
+	const FVCGFiche& Rf = *FicheRef(P, P.TLever > 0.f ? TEXT("hausser") : TEXT("porter"));
 	const FTransform R = ObjetSource(Src, Rf.Origine);
 	P.Ref.Objet = R;
 	// mains du geste « porter » autour de leurs prises, comme au contact
@@ -1336,13 +1499,22 @@ void UVCGeneriqueSousSysteme::Porter(int32 k, float Dt)
 		const FVector W = P.Scene.TransformPosition(Main + Balance);
 		Milieu = W - (F.bRond ? Qm : Q).RotateVector(P.Ref.Decalage[c]);
 	}
-	const FTransform But(Q, Milieu - Q.RotateVector(Mn), FVector(F.Echelle));
+	FTransform But(Q, Milieu - Q.RotateVector(Mn), FVector(F.Echelle));
+	if (P.TLever > 0.f)
+	{
+		// levé : l'objet suit la piste du geste, à la taille du personnage
+		const FQuat Qt = P.Scene.GetRotation() * R.GetRotation();
+		const FVector Mt = P.Scene.TransformPosition(Mr * P.K + Balance);
+		FTransform Suivi(Qt, Mt - Qt.RotateVector(Mn), FVector(F.Echelle));
+		const FTransform Bas_ = But;
+		But.Blend(Bas_, Suivi, Lisse(0.f, 0.35f, P.TLever));
+	}
 	// en quittant le geste de prise, l'objet rejoint sa tenue en un tiers de seconde
 	FTransform T;
 	T.Blend(P.AvantRel * Base, But, Lisse(0.f, 0.35f, P.TEtat));
 	if (P.TEtat >= 0.35f) T = But;
 	O.Monde = T;
-	Degager(k, O.Monde, 1.f, Dt);      // le raccord part de la place non écartée : l'écart s'ajoute en entier
+	Degager(k, O.Monde, 1.f - Lisse(0.f, 0.5f, P.TLever), Dt);      // le raccord part de la place non écartée : l'écart s'ajoute en entier
 	O.Acteur->GetRootComponent()->SetWorldTransform(O.Monde);
 	Bras(k, O.Monde, 1.f, 1.f, 1.f);
 }
@@ -1383,7 +1555,7 @@ void UVCGeneriqueSousSysteme::Degager(int32 k, FTransform& Obj, float Poids, flo
 	P.Brut = Obj;
 	if (!Epaisseur() || !Corps || Fa.Mains.Num() < 1 || !O.Volumes.Num()) return;
 	VCChrono::FMesure Mesure(VCChrono::Epaisseur);
-	const bool bDeux = Fa.Mains.Num() >= 2;
+	const bool bDeux = Fa.Mains.Num() >= 2 || P.bUsage;
 	const double Cote = Fa.Mains[0] == TEXT("droite") ? -1.0 : 1.0;
 	const FVector D = P.Scene.TransformVectorNoScale(bDeux ? FVector(0, 1, 0) : FVector(Cote, 0, 0));
 	TArray<VCCorps::FPoint> Pts;
@@ -1491,14 +1663,14 @@ void UVCGeneriqueSousSysteme::Penetration(int32 k)
 		// la tête (un maillage à part chez Camille et Rémy) : une boule de 11 cm autour de son os
 		const FName OsTete = Os(Corps, TEXT("head"), TEXT("Head"));
 		if (!OsTete.IsNone())
-			for (const FVCVolume& V : O.Volumes)
-				Tete = FMath::Min(Tete, V.Distance(O.Monde.InverseTransformPosition(Corps->GetBoneLocation(OsTete) + FVector(0, 0, 6))) * Echelle - 11.0);
+			for (int32 v = 0; v < O.Volumes.Num(); ++v)
+				Tete = FMath::Min(Tete, O.Volumes[v].Distance(DansVolume(O, v, O.Monde.InverseTransformPosition(Corps->GetBoneLocation(OsTete) + FVector(0, 0, 6)))) * Echelle - 11.0);
 		for (const VCCorps::FPoint& X : Pts)
 		{
 			const FVector Q = O.Monde.InverseTransformPosition(X.P);
-			for (const FVCVolume& V : O.Volumes)
+			for (int32 v = 0; v < O.Volumes.Num(); ++v)
 			{
-				const double Prof = V.Profondeur(Q) * Echelle;
+				const double Prof = O.Volumes[v].Profondeur(DansVolume(O, v, Q)) * Echelle;
 				if (Prof <= 0.0) continue;
 				Max[X.Zone] = FMath::Max(Max[X.Zone], Prof);
 				if (X.Zone == VCCorps::Tissu) { if (Prof > 1.0) ++NTissu; }
@@ -1509,34 +1681,6 @@ void UVCGeneriqueSousSysteme::Penetration(int32 k)
 			*NomVue, TPlan, *O.Nom, i == P.Objet ? 1 : 0, Max[VCCorps::Tronc], Max[VCCorps::Jambes], Max[VCCorps::Bras], Max[VCCorps::Tete], N, Pts.Num(), P.Ecart, P.Levee, P.Releve, GetWorld()->GetDeltaSeconds(),
 			Max[VCCorps::Tissu], NTissu, Tete, P.Haut, P.Incline);
 	}
-}
-
-void UVCGeneriqueSousSysteme::Autonomie(int32 k)
-{
-	// le passant choisit seul un objet libre qu'il a le droit d'utiliser, s'en sert, puis flâne
-	FVCGPerso& P = Persos[k];
-	static FRandomStream Tirage(Nombre(Essai->GetObjectField(TEXT("seul")), TEXT("graine"), 7));
-	TArray<int32> Libres;
-	for (int32 i = 0; i < Objets.Num(); ++i)
-		if (Objets[i].Porteur == INDEX_NONE && Fiches[Objets[i].Fiche].Qui.Contains(P.Age)) Libres.Add(i);
-	if (!Libres.Num()) return;
-	const FVCGObjet& O = Objets[Libres[Tirage.RandRange(0, Libres.Num() - 1)]];
-	const FVCGFiche& F = Fiches[O.Fiche];
-	P.Ordres.Add({ TEXT("attendre"), TEXT("1.0") });
-	if (F.Famille == TEXT("siege"))
-	{
-		P.Ordres.Add({ TEXT("asseoir"), O.Nom });
-		P.Ordres.Add({ TEXT("attendre"), FString::SanitizeFloat(Tirage.FRandRange(2.f, 4.f)) });
-		P.Ordres.Add({ TEXT("lever") });
-	}
-	else
-	{
-		const FVector Ici = O.Pose0.GetLocation() / 100.0;
-		P.Ordres.Add({ TEXT("prendre"), O.Nom });
-		P.Ordres.Add({ TEXT("porter"), FString::SanitizeFloat(Ici.X + Tirage.FRandRange(-1.f, 1.f)), FString::SanitizeFloat(-Ici.Y + Tirage.FRandRange(1.5f, 2.5f)), TEXT("marche") });
-		P.Ordres.Add({ TEXT("poser") });
-	}
-	UE_LOG(LogVCGenerique, Display, TEXT("%s décide : %s"), *P.Nom, *O.Nom);
 }
 
 // ------------------------------------------------------------------ mesures et images d'essai
@@ -1606,7 +1750,9 @@ void UVCGeneriqueSousSysteme::ChoisirPlan(int32 i, int32 v)
 	const TSharedPtr<FJsonObject> Vue = bSeul ? Pl->GetObjectField(TEXT("vue")) : Vue_(v);
 	NomPlan = bSeul ? FString(TEXT("seul")) : Texte(Pl, TEXT("nom"));
 	NomVue = Texte(Vue, TEXT("nom"));
-	const FVector D = Point(Pl, TEXT("depart"));
+	FVector D = Point(Pl, TEXT("depart"));
+	bool bRel = false;
+	if (Pl->TryGetBoolField(TEXT("rel"), bRel) && bRel) D += PlaceDuPlan(Pl);
 	const FVector Depart = Plan(FVector(D.X, D.Y, 1.0));
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	ACharacter* J = Cast<ACharacter>(PC->GetPawn());
@@ -1661,7 +1807,13 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 		const TArray<TSharedPtr<FJsonValue>> L = Essai->GetArrayField(TEXT("plans"));
 		Plans.Reset();
 		for (int32 i = 0; i < (bSeul ? 1 : L.Num()); ++i)
-			if (bSeul || !Noms.Num() || Noms.Contains(Texte(L[i]->AsObject(), TEXT("nom")))) Plans.Add(i);
+		{
+			// sans liste demandée, les plans dont l'objet n'est pas posé (essai au village) sont passés
+			const FString Ob = bSeul ? FString() : Texte(L[i]->AsObject(), TEXT("objet"));
+			// les plans à « touches » sont ceux du personnage joué
+			if (!bSeul && L[i]->AsObject()->HasField(TEXT("touches")) && Perso != TEXT("Camille") && Perso != TEXT("Remy")) continue;
+			if (bSeul || ((!Noms.Num() || Noms.Contains(Texte(L[i]->AsObject(), TEXT("nom")))) && Objets.ContainsByPredicate([&Ob](const FVCGObjet& X) { return X.Nom == Ob; }))) Plans.Add(i);
+		}
 		if (!Plans.Num()) { FPlatformMisc::RequestExit(false, TEXT("VCGenerique")); return; }
 		ChoisirPlan(0, 0);
 		return;
@@ -1681,9 +1833,18 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 				else if (X->Type == EJson::Number) O.Add(FString::SanitizeFloat(X->AsNumber()));
 				else O.Add(X->AsString());
 			}
+			bool bRel = false;
+			if (O.Num() > 2 && O[0] == TEXT("porter") && Pl->TryGetBoolField(TEXT("rel"), bRel) && bRel)
+			{
+				const FVector Ob = PlaceDuPlan(Pl);
+				O[1] = FString::SanitizeFloat(FCString::Atof(*O[1]) + Ob.X);
+				O[2] = FString::SanitizeFloat(FCString::Atof(*O[2]) + Ob.Y);
+			}
 			Persos[0].Ordres.Add(O);
 		}
+	EssaiTouches(Pl, Avant);
 	for (int32 k = 0; k < Persos.Num(); ++k) Suivre(k, Dt);
+	SuivreObjets(Dt);
 	// la caméra autour du personnage, azimut compté depuis le devant de l'objet du plan
 	const FString NomObjet = Texte(Pl, TEXT("objet"));
 	const FVCGObjet* O = Objets.FindByPredicate([&NomObjet](const FVCGObjet& X) { return X.Nom == NomObjet; });
@@ -1693,7 +1854,7 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 		FVector L = P.bJoueur ? Cast<ACharacter>(P.Acteur.Get())->GetMesh()->GetComponentLocation() : P.Acteur->GetActorLocation();
 		CentreCam = FMath::VInterpTo(CentreCam, L, Dt, 4.f);
 	}
-	float Yaw = (O ? O->Pose0.Rotator().Yaw : -90.f) + Nombre(Vue, TEXT("az"), 45.0);
+	float Yaw = (O ? Lacet(O->Pose0.TransformVectorNoScale(FVector::XAxisVector)) : -90.f) + Nombre(Vue, TEXT("az"), 45.0);
 	FVector Centre = CentreCam;
 	FVector Vise = Centre + FVector(0, 0, Nombre(Vue, TEXT("cible"), 0.8) * 100.0);
 	// « vise » : « mains » (entre les deux mains) ou « droite » : la caméra les suit, « haut » se compte depuis elles
@@ -1711,7 +1872,7 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 		if (Suivi == TEXT("corps"))
 		{
 			const FVector Bassin = Corps->GetBoneLocation(Os(Corps, TEXT("pelvis"), TEXT("Pelvis")));
-			Vise = O ? (Bassin + O->Monde.TransformPosition(O->Volumes.Num() ? (O->Volumes[0].Min + O->Volumes[0].Max) * 0.5 : FVector::ZeroVector)) * 0.5 : Bassin;
+			Vise = O ? (Bassin + O->Monde.TransformPosition(O->Boite.GetCenter())) * 0.5 : Bassin;
 		}
 		Centre = Vise;
 		// l'azimut d'une vue rapprochée se compte depuis le devant du personnage (positif : vers sa droite)
@@ -1780,6 +1941,8 @@ void UVCGeneriqueSousSysteme::Tick(float Dt)
 	{
 		if (bActif)                                             // désactivé : tout ce qu'il a posé disparaît
 		{
+			Brancher(false);
+			Remplaces.Reset();
 			Vider();
 			for (FVCGObjet& O : Objets) if (O.Acteur.IsValid()) O.Acteur->Destroy();
 			Objets.Reset();
@@ -1803,15 +1966,28 @@ void UVCGeneriqueSousSysteme::Tick(float Dt)
 	if (!bPret)
 	{
 		bPret = true;
+		// au village, le système reprend les objets du village à leur place ; ailleurs, ceux de essai.json
+		bVillage = FParse::Param(FCommandLine::Get(), TEXT("VCGeneriqueVillage")) || (Dossier.IsEmpty() && GetWorld()->GetMapName().Contains(TEXT("L_Bayou")));
 		if (!Charger()) { UE_LOG(LogVCGenerique, Warning, TEXT("référentiel illisible")); return; }
-		if (Dossier.IsEmpty())
-		{
-			const TSharedPtr<FJsonObject> S = Essai->GetObjectField(TEXT("seul"));
-			const FVector D = Point(S, TEXT("depart"));
-			CreerPassant(Texte(S, TEXT("perso"), TEXT("passante")), Plan(FVector(D.X, D.Y, 1.0)), true);
-		}
+		const TArray<TSharedPtr<FJsonValue>>* L = nullptr;
+		if (Dossier.IsEmpty() && Essai->TryGetArrayField(bVillage ? TEXT("passants_village") : TEXT("passants_essai"), L))
+			for (const TSharedPtr<FJsonValue>& V : *L)
+			{
+				const FVector D = Point(V->AsObject(), TEXT("depart"));
+				CreerPassant(Texte(V->AsObject(), TEXT("perso"), TEXT("passante")), Plan(FVector(D.X, D.Y, 1.0)), true);
+			}
 	}
 	if (!Essai) return;
+	// la touche R est lue comme par les objets du village ; F vient par la prise d'interaction (Brancher)
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC && Joueur() != INDEX_NONE
+		&& (PC->WasInputKeyJustPressed(EKeys::R) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top))) Touche(true);
 	if (!Dossier.IsEmpty()) TickEssai(Dt);
-	else for (int32 k = 0; k < Persos.Num(); ++k) Suivre(k, Dt);
+	else
+	{
+		Jeu(Dt);
+		for (int32 k = 0; k < Persos.Num(); ++k) Suivre(k, Dt);
+		SuivreObjets(Dt);
+	}
 }
+
+#include "VCGeneriqueUsage.inl"

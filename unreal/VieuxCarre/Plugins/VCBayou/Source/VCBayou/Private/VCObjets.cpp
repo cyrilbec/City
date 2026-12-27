@@ -29,6 +29,7 @@
 #include "UnrealClient.h"
 #include "VCBras.h"
 #include "VCBayou.h"
+#include "VCGenerique.h"
 #include "VCGesteAnim.h"
 #include "VCInteractionSousSysteme.h"
 
@@ -372,7 +373,7 @@ void UVCObjetsSousSysteme::Activer(bool b)
 {
 	if (!b) { if (Etat != EEtat::Libre) Lacher(); Remettre(); }
 	for (FVCObjet& O : Objets)
-		if (AVCBayouPorteur* A = O.Acteur.Get()) { A->SetActorHiddenInGame(!b); A->SetActorEnableCollision(b); }
+		if (AVCBayouPorteur* A = O.Acteur.Get()) { A->SetActorHiddenInGame(!b || O.bRemplace); A->SetActorEnableCollision(b && !O.bRemplace); }
 	bActif = b;
 }
 
@@ -386,7 +387,7 @@ void UVCObjetsSousSysteme::Remettre()
 	for (FVCObjet& O : Objets)
 	{
 		if (USceneComponent* R = O.Racine.Get()) R->SetWorldTransform(O.Place);
-		if (AVCBayouPorteur* A = O.Acteur.Get()) A->SetActorEnableCollision(true);
+		if (AVCBayouPorteur* A = O.Acteur.Get()) A->SetActorEnableCollision(!O.bRemplace);
 		O.Etats.Reset();
 		PoserParties(O);
 		O.bOuvert = O.bAllume = false;
@@ -472,7 +473,7 @@ void UVCObjetsSousSysteme::Proposer()
 	for (int32 i = 0; i < Objets.Num(); ++i)
 	{
 		const FVCObjet& O = Objets[i];
-		if (O.Genre == TEXT("decor") || !O.Racine.IsValid()) continue;
+		if (O.Genre == TEXT("decor") || !O.Racine.IsValid() || O.bRemplace) continue;
 		FVector Centre, Demi;
 		O.Acteur->GetActorBounds(false, Centre, Demi);
 		const FVector V(Centre.X - P.X, Centre.Y - P.Y, 0);
@@ -978,6 +979,15 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 	}
 	const bool bVoulu = CVarObjets.GetValueOnGameThread() != 0;
 	if (bVoulu != bActif) Activer(bVoulu);
+	// le système générique, quand il est allumé, reprend des objets à leur place : les nôtres se retirent le temps qu'il les tient
+	for (int32 i = 0; i < Objets.Num(); ++i)
+	{
+		const bool bPris = UVCGeneriqueSousSysteme::Remplace(W, Objets[i].Nom);
+		if (bPris == Objets[i].bRemplace) continue;
+		if (bPris && Etat != EEtat::Libre && (Courant == i || Porte_ == i)) { Lacher(); Remettre(); }
+		Objets[i].bRemplace = bPris;
+		if (AVCBayouPorteur* A = Objets[i].Acteur.Get()) { A->SetActorHiddenInGame(bPris || !bActif); A->SetActorEnableCollision(!bPris && bActif); }
+	}
 	if (!PC || !P) return;
 	TickEssai(Dt);
 	if (!bActif) return;

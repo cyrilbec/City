@@ -73,6 +73,8 @@ public:
 	/** Qui passe avant les rencontres, les bancs et les portes (histoires) : vrai s'il a pris la touche ; Retient : l'invite ordinaire se tait. */
 	static TFunction<bool(UWorld*)>& PriseExterne();
 	static TFunction<bool(UWorld*)>& RetientExterne();
+	/** Invite d'un autre système, affichée à la place de la nôtre quand elle n'est pas vide. */
+	static TFunction<FString(UWorld*)>& InviteExterne();
 
 	/** Siège qui bouge (barque du bayou) : à rappeler à chaque image ; assied Camille au premier appel. Assise et Plancher : hauteurs du monde (cm). */
 	bool SiegeMobile(const FVector& Assise, float Lacet, float Plancher);

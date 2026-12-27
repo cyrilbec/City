@@ -57,6 +57,7 @@ struct FVCObjet
 	TWeakObjectPtr<UPointLightComponent> Lumiere;
 	FTransform Place;                                       // placement de départ
 	bool bOuvert = false, bAllume = false;
+	bool bRemplace = false;                                 // repris par le système générique (VCGenerique)
 };
 
 UCLASS()
