@@ -1,0 +1,427 @@
+"""Les vrais modèles des ateliers (FBX) ramenés à deux ou trois niveaux de détail pour la page. Une conversion par fichier, puis le cache.
+
+Un modèle = des niveaux, chacun fait d'une partie « solide » (bois, pierre, bâtiment) et d'une partie « cartes » (rameaux découpés par leur
+transparence, tirés des vraies feuilles et aiguilles du modèle, dessinés dans un atlas 4x4 propre à l'espèce).
+Bloc d'une partie : positions f32x3, uv f32x2, normales i8x4, couleur(racine)+genre u8x4, paramètre+texture u8x4, indices u32.
+Genres (partagés avec web/flore.js) : 0 solide, 1 feuillage, 2 aiguilles, 3 plante, 4 herbe, 5 arbre lointain, 6 feuille morte, 7 lumineux, 8 vitre."""
+import io
+import json
+from pathlib import Path
+
+import numpy as np
+
+import fbx
+
+RACINE = Path(__file__).resolve().parents[2]
+VERSION = 7
+_COULEURS = {}
+SANS_TEXTURE = 255
+
+# distances (m) où l'on passe au niveau suivant, puis où l'objet disparaît (None : jamais)
+DISTANCES = {
+    "arbre": (48.0, 150.0, None), "nu": (42.0, 140.0, None), "arbuste": (32.0, 95.0, 420.0), "fougere": (28.0, 75.0, 130.0),
+    "herbe": (20.0, 48.0, 95.0), "paroi": (90.0, 320.0, None), "roc": (55.0, 190.0, 900.0), "caillou": (22.0, 80.0, 160.0),
+    "bois": (35.0, 120.0, 420.0), "bati": (130.0, 450.0, None), "loin": (1e9, 1e9, None),
+}
+FEUILLES = (1, 2, 3, 4)
+
+
+def classe(nom):
+    c = nom[3:] if nom.startswith("mt_") else nom
+    if c.startswith("loin"):
+        return "loin"
+    if "nu" in c.split("_") or "chandelle" in c:
+        return "nu"
+    if "arbuste" in c:
+        return "arbuste"
+    if c.startswith(("sapin", "pin", "feuillu", "jeune")):
+        return "arbre"
+    if c.startswith(("fougere", "litiere")):
+        return "fougere"
+    if c.startswith(("herbe", "touffe", "jonc", "fleurs", "feuilles", "branches", "champignon")):
+        return "herbe"
+    if c.startswith("paroi"):
+        return "paroi"
+    if c.startswith(("roc", "parm", "bloc")):
+        return "roc"
+    if c.startswith(("caillou", "galet")):
+        return "caillou"
+    if c.startswith(("tronc", "souche", "racine")):
+        return "bois"
+    return "bati"
+
+
+def couleur_image(chemin):
+    """Couleur moyenne (linéaire) d'une image."""
+    if chemin not in _COULEURS:
+        from PIL import Image
+        try:
+            im = Image.open(chemin)
+            im.draft("RGB", (128, 128))
+            a = np.asarray(im.convert("RGB").resize((48, 48)), np.float32) / 255.0
+            _COULEURS[chemin] = (a ** 2.2).reshape(-1, 3).mean(0)
+        except OSError:
+            _COULEURS[chemin] = np.array((0.12, 0.10, 0.07), np.float32)
+    return _COULEURS[chemin]
+
+
+def texture_reduite(chemin, cote):
+    """L'image réduite, retournée (rang 0 = v = 0, comme l'attend une texture de données), en JPEG."""
+    from PIL import Image
+    im = Image.open(chemin)
+    im.draft("RGB", (cote, cote))
+    im = im.convert("RGB").resize((cote, cote), Image.LANCZOS).transpose(Image.FLIP_TOP_BOTTOM)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=88)
+    return b.getvalue()
+
+
+def matiere(nom, table, couche):
+    """(genre, facteur de couleur, paramètre 0..255, la couleur de sommet compte, couche de texture, échelle des UV)."""
+    q = table.get(nom.split(".")[0], {})
+    g = q.get("genre", "")
+    teinte = np.array(q.get("teinte", (1, 1, 1)), np.float32)
+    im = q.get("im", {}).get("C")
+    im = im if im and Path(im).exists() else None
+    base = teinte if im else np.array((0.14, 0.11, 0.07), np.float32)
+    if g == "feuillage":
+        return 1, np.ones(3), {"erable": 0, "bouleau": 1, "chene": 2}.get(q.get("espece"), 0), True, SANS_TEXTURE, 1.0
+    if g == "aiguille":
+        return 2, couleur_image(im) * teinte if im else base, 0, False, SANS_TEXTURE, 1.0
+    if g in ("fougere", "buisson", "plante"):
+        return 3, base, 0, False, couche(im), 1.0
+    if g == "herbe":
+        return 4, np.ones(3), 0, True, SANS_TEXTURE, 1.0
+    if g == "loin":
+        return 5, np.ones(3), {"feuillu": 0, "sapin": 1, "nu": 2}.get(q.get("espece"), 0), True, SANS_TEXTURE, 1.0
+    if g == "morte":
+        return 6, np.ones(3) * q.get("clair", 1.0), 0, True, SANS_TEXTURE, 1.0
+    if g == "flamme" or q.get("emis", 0) > 1:
+        return 7, np.array(q.get("c", (1.0, 0.45, 0.1)), np.float32), 0, False, SANS_TEXTURE, 1.0
+    if g == "vitre":
+        return 8, np.array((0.03, 0.04, 0.05)), 0, False, SANS_TEXTURE, 1.0
+    if g == "uni":
+        return 0, np.array(q.get("c", (0.2, 0.2, 0.2)), np.float32), 0, True, SANS_TEXTURE, 1.0
+    return 0, base, int(np.clip(q.get("mousse", 0.0), 0, 1) * 255), True, couche(im), float(q.get("zoom", 1.0))
+
+
+def _uniques(cles):
+    """Indices de regroupement de lignes entières."""
+    v = np.ascontiguousarray(cles).view(np.dtype((np.void, cles.dtype.itemsize * cles.shape[1]))).ravel()
+    _, premier, inverse = np.unique(v, return_index=True, return_inverse=True)
+    return premier, inverse.ravel()
+
+
+def _part(T, sel):
+    return {k: v[sel] for k, v in T.items()}
+
+
+def grappe(T, pas):
+    """Décimation par regroupement des sommets sur une grille de `pas` mètres."""
+    P = T["P"].reshape(-1, 3)
+    id_ = np.repeat(T["g"] * 65536 + T["tex"] * 256 + T["par"], 3)
+    cles = np.concatenate([np.floor(P / pas).astype(np.int32), id_[:, None].astype(np.int32)], 1)
+    premier, inv = _uniques(cles)
+    nv = len(premier)
+    nb = np.bincount(inv, minlength=nv)[:, None]
+    moy = lambda x, k: np.stack([np.bincount(inv, x.reshape(-1, k)[:, i], nv) for i in range(k)], 1) / nb
+    V, C, N = moy(T["P"], 3), moy(T["C"], 3), moy(T["N"], 3)
+    N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
+    U = T["U"].reshape(-1, 2)[premier]
+    F = inv.reshape(-1, 3)
+    bon = (F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])
+    idx = np.flatnonzero(bon)
+    if len(idx):
+        u, _ = _uniques(np.sort(F[idx], 1).astype(np.int32))
+        idx = idx[u]
+    F = F[idx]
+    return dict(P=V[F].astype(np.float32), N=N[F].astype(np.float32), C=C[F].astype(np.float32), U=U[F].astype(np.float32),
+                g=T["g"][idx], par=T["par"][idx], tex=T["tex"][idx])
+
+
+def decime(T, budget):
+    if len(T["P"]) <= budget:
+        return T
+    ext = np.ptp(T["P"].reshape(-1, 3), axis=0).max()
+    bas, haut = ext / 3000.0, ext / 3.0
+    mieux = None
+    for _ in range(10):
+        pas = (bas * haut) ** 0.5
+        q = grappe(T, pas)
+        if len(q["P"]) > budget:
+            bas = pas
+        else:
+            haut, mieux = pas, q
+    return mieux if mieux is not None else grappe(T, haut)
+
+
+class Feuillage:
+    """Les feuilles ou aiguilles d'un arbre, groupées en rameaux."""
+
+    def __init__(s, T):
+        s.T = T
+        P = T["P"]
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        s.aire = 0.5 * np.linalg.norm(n, axis=1) + 1e-9
+        s.nf = n / (2 * s.aire[:, None])
+        s.c = P.mean(1)
+        s.col = T["C"].mean(1)
+        s.centre = np.array((0.0, 0.0, float(np.percentile(s.c[:, 2], 45))))
+
+    def groupes(s, K):
+        """Environ K cases occupées : numéro de groupe de chaque triangle, côté de la case."""
+        bas, haut = 0.05, 6.0
+        for _ in range(12):
+            pas = (bas * haut) ** 0.5
+            _, inv = _uniques(np.floor(s.c / pas).astype(np.int32))
+            if inv.max() + 1 > K:
+                bas = pas
+            else:
+                haut = pas
+        _, inv = _uniques(np.floor(s.c / haut).astype(np.int32))
+        return inv, haut
+
+    def axes(s, inv, pas):
+        """Pour chaque groupe : centre, repère propre (du plus étalé au plus mince), demi-tailles."""
+        n = inv.max() + 1
+        W = np.bincount(inv, s.aire, n)
+        C = np.stack([np.bincount(inv, s.c[:, k] * s.aire, n) for k in range(3)], 1) / W[:, None]
+        d = s.c - C[inv]
+        M = np.zeros((n, 3, 3))
+        for i in range(3):
+            for j in range(i, 3):
+                M[:, i, j] = M[:, j, i] = np.bincount(inv, d[:, i] * d[:, j] * s.aire, n) / W
+        val, vec = np.linalg.eigh(M + np.eye(3) * 1e-7)
+        E = vec[:, :, ::-1].transpose(0, 2, 1)          # lignes : grand, moyen, mince
+        demi = np.clip(1.75 * np.sqrt(np.maximum(val[:, ::-1], 0)), pas * 0.42, pas * 1.05)
+        return C, E, demi, W
+
+    def cartes(s, K, rng):
+        inv, pas = s.groupes(K)
+        C, E, demi, W = s.axes(inv, pas)
+        n = len(C)
+        col = np.stack([np.bincount(inv, s.col[:, k] * s.aire, n) for k in range(3)], 1) / W[:, None]
+        rad = C - s.centre
+        rad /= np.linalg.norm(rad, axis=1)[:, None] + 1e-9
+        no = rad + (0, 0, 0.45)
+        no /= np.linalg.norm(no, axis=1)[:, None]
+        g = int(np.bincount(s.T["g"]).argmax())
+        par = int(np.bincount(s.T["par"]).argmax())
+        P, U = [], []
+        coins = np.array(((-1, -1), (1, -1), (1, 1), (-1, 1)), float)
+        for k, (a, b) in enumerate(((0, 1), (0, 2))):
+            h1 = demi[:, a] * 1.12
+            h2 = np.maximum(demi[:, b], demi[:, 1] * 0.8) * 1.12
+            V = C[:, None, :] + E[:, None, a, :] * (coins[None, :, 0:1] * h1[:, None, None]) + E[:, None, b, :] * (coins[None, :, 1:2] * h2[:, None, None])
+            tuile = rng.integers(0, 16, n)
+            uv = (np.stack([tuile % 4, tuile // 4], 1)[:, None, :] + 0.02 + 0.96 * (coins[None] + 1) / 2) / 4.0
+            P.append(np.concatenate([V[:, [0, 1, 2]], V[:, [0, 2, 3]]]))
+            U.append(np.concatenate([uv[:, [0, 1, 2]], uv[:, [0, 2, 3]]]))
+        P, U = np.concatenate(P), np.concatenate(U)
+        rep = lambda x: np.tile(x, (4,) + (1,) * (x.ndim - 1))
+        m = len(P)
+        return dict(P=P.astype(np.float32), U=U.astype(np.float32), N=np.repeat(rep(no)[:, None], 3, 1).astype(np.float32),
+                    C=np.repeat(rep(col)[:, None], 3, 1).astype(np.float32), g=np.full(m, g), par=np.full(m, par), tex=np.full(m, SANS_TEXTURE))
+
+    def atlas(s, K, rng):
+        """16 rameaux du modèle vus à plat : gris = modelé des feuilles, transparence = leur découpe. PNG 512x512."""
+        from PIL import Image, ImageDraw
+        inv, pas = s.groupes(K)
+        C, E, demi, _ = s.axes(inv, pas)
+        nb = np.bincount(inv)
+        bons = np.flatnonzero(nb >= np.percentile(nb, 55))
+        choix = rng.choice(bons, 16, replace=len(bons) < 16)
+        cote = 256
+        planche = Image.new("RGBA", (512, 512), (190, 190, 190, 0))
+        for t, k in enumerate(choix):
+            sel = np.flatnonzero(inv == k)
+            if len(sel) > 2600:
+                sel = rng.choice(sel, 2600, replace=False)
+            V = s.T["P"][sel] - C[k]
+            x, y, z = V @ E[k, 0], V @ E[k, 1], V @ E[k, 2]
+            h1, h2 = demi[k, 0] * 1.12, demi[k, 1] * 1.12
+            X = (x / h1 * 0.5 + 0.5) * cote
+            Y = (0.5 - y / h2 * 0.5) * cote
+            # les bords de la case sont adoucis : on écarte ce qui sortirait d'un ovale, pour que la carte n'ait pas de bord droit
+            dans = ((x / h1) ** 2 + (y / h2) ** 2).mean(1) < 1.0 + 0.25 * rng.random(len(sel))
+            vif = np.abs(s.nf[sel] @ E[k, 2])
+            var = s.col[sel, 0]
+            gris = np.clip(150 + 80 * vif + 70 * (var - 0.5) + 30 * np.clip(z.mean(1) / (demi[k, 2] + 0.05), -1, 1), 60, 255)
+            im = Image.new("L", (cote, cote), 190)
+            al = Image.new("L", (cote, cote), 0)
+            di, da = ImageDraw.Draw(im), ImageDraw.Draw(al)
+            for i in np.argsort(z.mean(1)):
+                if not dans[i]:
+                    continue
+                pts = [(float(X[i, j]), float(Y[i, j])) for j in range(3)]
+                di.polygon(pts, fill=int(gris[i]))
+                da.polygon(pts, fill=255, outline=255)          # le contour épaissit les aiguilles les plus fines
+            im, al = im.resize((128, 128), Image.LANCZOS), al.resize((128, 128), Image.LANCZOS)
+            planche.paste(Image.merge("RGBA", (im, im, im, al)), ((t % 4) * 128, (3 - t // 4) * 128))
+        b = io.BytesIO()
+        planche.save(b, "PNG", compress_level=6)
+        return b.getvalue()
+
+
+def triangles(chemin, table, couche):
+    d = fbx.lit(chemin)
+    n = len(d["P"])
+    g, par, tex = np.zeros(n, np.int64), np.zeros(n, np.int64), np.full(n, SANS_TEXTURE, np.int64)
+    C, U = d["C"].copy(), d["U"].copy()
+    for i, nom in enumerate(d["noms"]):
+        sel = d["mat"] == i
+        if not sel.any():
+            continue
+        genre, facteur, p, sommet, t, zoom = matiere(nom, table, couche)
+        g[sel], par[sel], tex[sel] = genre, p, t
+        C[sel] = (C[sel] if sommet else 1.0) * np.asarray(facteur, np.float32)
+        U[sel] *= zoom
+        if genre == 3:          # plante : la couleur de sommet R à 0 dit « roussie »
+            par[sel] = np.clip(d["C"][sel][:, :, 0].mean(1) * 255, 0, 255).astype(np.int64)
+    return dict(P=d["P"], N=d["N"], C=C, U=U, g=g, par=par, tex=tex)
+
+
+def emballe(T):
+    """Triangles -> (octets, nv, ni). Passe au repère de three (x, z, -y)."""
+    P = T["P"].reshape(-1, 3)
+    P = np.stack([P[:, 0], P[:, 2], -P[:, 1]], 1).astype(np.float32)
+    N = T["N"].reshape(-1, 3)
+    N = np.stack([N[:, 0], N[:, 2], -N[:, 1]], 1)
+    no = np.zeros((len(P), 4), np.int8)
+    no[:, :3] = np.clip(N * 127, -127, 127)
+    cg = np.zeros((len(P), 4), np.uint8)
+    cg[:, :3] = np.clip(np.sqrt(np.clip(T["C"].reshape(-1, 3), 0, 4) / 4.0) * 255, 0, 255)          # facteurs jusqu'à 4 (teintes)
+    cg[:, 3] = np.repeat(T["g"], 3)
+    pa = np.zeros((len(P), 4), np.uint8)
+    pa[:, 0], pa[:, 1] = np.repeat(T["par"], 3), np.repeat(T["tex"], 3)
+    U = T["U"].reshape(-1, 2).astype(np.float32)
+    cles = np.concatenate([np.round(P * 2000).astype(np.int32), np.round(U * 2048).astype(np.int32), (no[:, :3] // 8).astype(np.int32),
+                           cg.astype(np.int32), pa[:, :2].astype(np.int32)], 1)
+    premier, inv = _uniques(cles)
+    bloc = P[premier].tobytes() + U[premier].tobytes() + no[premier].tobytes() + cg[premier].tobytes() + pa[premier].tobytes() + inv.astype(np.uint32).tobytes()
+    return bloc, len(premier), len(inv)
+
+
+def cherche(nom, dossiers):
+    """Le FBX le plus récent de ce nom (les modèles sont en repère local : n'importe quelle passe convient)."""
+    f = [d / f"{nom}.fbx" for d in dossiers]
+    f = [p for p in f if p.exists()]
+    return max(f, key=lambda p: p.stat().st_mtime_ns) if f else None
+
+
+def table_matieres(dossiers):
+    T = {}
+    f = [d.parent / "matieres.json" for d in dossiers]
+    for p in sorted((p for p in f if p.exists()), key=lambda p: p.stat().st_mtime_ns):
+        try:
+            T.update(json.loads(p.read_text(encoding="utf-8"))["matieres"])
+        except (ValueError, KeyError, OSError):
+            pass
+    return T
+
+
+class Modeles:
+    """nom -> entrée du manifeste. `depot(octets)` range un bloc et rend son empreinte ; `existe(h)` dit s'il est encore là."""
+
+    def __init__(s, cache, dossiers, depot, existe):
+        s.f = Path(cache)
+        s.dossiers, s.depot, s.existe = dossiers, depot, existe
+        try:
+            d = json.loads(s.f.read_text(encoding="utf-8"))
+            assert d["version"] == VERSION
+        except (OSError, ValueError, KeyError, AssertionError):
+            d = dict(version=VERSION, modeles={}, textures=[])
+        s.cache, s.textures = d["modeles"], d["textures"]          # textures : [[chemin, empreinte]], l'ordre fait la couche
+        s.change = False
+        s.table = None
+
+    def couche(s, chemin):
+        if not chemin:
+            return SANS_TEXTURE
+        for i, (c, h) in enumerate(s.textures):
+            if c == chemin:
+                if not s.existe(h):
+                    s.textures[i][1] = s.depot(texture_reduite(chemin, 512))
+                return i
+        if len(s.textures) >= SANS_TEXTURE:
+            return SANS_TEXTURE
+        s.textures.append([chemin, s.depot(texture_reduite(chemin, 512))])
+        s.change = True
+        return len(s.textures) - 1
+
+    def cle(s, nom):
+        f = cherche(nom, s.dossiers())
+        if f is None:
+            return None, None
+        st = f.stat()
+        return f, f"{f}:{st.st_mtime_ns}:{st.st_size}"
+
+    def en_cache(s, nom):
+        f, cle = s.cle(nom)
+        q = s.cache.get(nom)
+        if f is None:
+            return None
+        return q if q and q["cle"] == cle and s.existe(q["h"]) and (not q["atlas"] or s.existe(q["atlas"])) else None
+
+    def donne(s, nom):
+        q = s.en_cache(nom)
+        if q:
+            return q
+        f, cle = s.cle(nom)
+        if f is None:
+            return None
+        if s.table is None:
+            s.table = table_matieres(s.dossiers())
+        T = triangles(f, s.table, s.couche)
+        if not len(T["P"]):
+            return None
+        cl = classe(nom)
+        rng = np.random.default_rng(7)
+        P = T["P"].reshape(-1, 3)
+        haut, rayon = float(P[:, 2].max()), float(np.hypot(P[:, 0], P[:, 1]).max())
+        atlas = None
+        niveaux = []          # (solide, cartes)
+        feu = np.isin(T["g"], (1, 2, 3))
+        if cl in ("arbre", "arbuste") and feu.sum() > 2000:
+            F, B = Feuillage(_part(T, feu)), _part(T, ~feu)
+            K, bois = ((750, 130), (2800, 420)) if cl == "arbre" else ((70, 18), (400, 80))
+            atlas = s.depot(F.atlas(K[0], rng))
+            for k, b in zip(K, bois):
+                niveaux.append((decime(B, b) if len(B["P"]) else None, F.cartes(k, rng)))
+        elif cl == "loin":
+            niveaux.append((T, None))
+        else:
+            budgets = {"arbre": (5000, 800), "arbuste": (1500, 300), "nu": (6000, 1000), "fougere": (2600, 420), "herbe": (460, 100), "paroi": (6000, 1100),
+                       "roc": (2600, 450), "caillou": (260, 60), "bois": (2400, 400), "bati": (220000, 40000)}[cl]
+            for b in budgets:
+                niveaux.append((decime(T, b), None))
+                T_ = niveaux[-1][0]
+        if cl in ("arbre", "nu"):          # au loin : les arbres lointains du jeu, mis à la taille de l'espèce
+            loin = cherche("mt_loin_nu" if cl == "nu" else "mt_loin_sapin_a" if ("sapin" in nom or "pin" in nom) else "mt_loin_feuillu_a", s.dossiers())
+            if loin:
+                L = triangles(loin, s.table, s.couche)
+                Q = L["P"].reshape(-1, 3)
+                k = np.array((rayon / max(np.hypot(Q[:, 0], Q[:, 1]).max(), 0.1),) * 2 + (haut / max(Q[:, 2].max(), 0.1),))
+                L["P"] = (L["P"] * k).astype(np.float32)
+                niveaux.append((L, None))
+        elif cl in ("paroi", "roc", "bati"):
+            niveaux.append((decime(niveaux[-1][0], {"paroi": 260, "roc": 100, "bati": 5000}[cl]), None))
+        bloc, desc = b"", []
+        for parts in niveaux:
+            d = {}
+            for cle_, q in zip(("solide", "cartes"), parts):
+                if q is None or not len(q["P"]):
+                    continue
+                b, nv, ni = emballe(q)
+                d[cle_] = dict(o=len(bloc), nv=nv, ni=ni)
+                bloc += b
+            desc.append(d)
+        q = dict(cle=cle, h=s.depot(bloc), niveaux=desc, atlas=atlas, classe=cl, dist=list(DISTANCES[cl]), rayon=round(rayon, 3), haut=round(haut, 3))
+        s.cache[nom] = q
+        s.change = True
+        return q
+
+    def enregistre(s):
+        if s.change:
+            s.f.write_text(json.dumps(dict(version=VERSION, modeles=s.cache, textures=s.textures)), encoding="utf-8")
+            s.change = False

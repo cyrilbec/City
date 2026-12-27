@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Visite en direct</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1114; color: #f3efe4; font: 14px/1.45 "Segoe UI", sans-serif; }
+  canvas { display: block; }
+  .boite { position: fixed; background: rgba(14, 18, 20, .62); border: 1px solid rgba(255, 255, 255, .12); border-radius: 8px; padding: 8px 12px; backdrop-filter: blur(4px); }
+  #coord { left: 10px; top: 10px; font-variant-numeric: tabular-nums; min-width: 230px; }
+  #barre { right: 10px; top: 10px; display: flex; gap: 6px; align-items: center; }
+  button, select { font: inherit; color: inherit; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); border-radius: 5px; padding: 3px 10px; cursor: pointer; }
+  button:hover { background: rgba(255, 255, 255, .22); }
+  button.actif { background: #a8501d; }
+  select option { color: #000; }
+  #message { left: 50%; bottom: 22px; transform: translateX(-50%); transition: opacity .6s; white-space: nowrap; }
+  #message.cache { opacity: 0; pointer-events: none; }
+  #aide { left: 10px; bottom: 10px; }
+  #aide b { display: inline-block; min-width: 110px; color: #ffcf8a; }
+  #lieux { right: 10px; top: 56px; max-height: calc(100vh - 90px); overflow: auto; min-width: 250px; }
+  #lieux div { padding: 2px 4px; cursor: pointer; border-radius: 4px; }
+  #lieux div:hover { background: rgba(255, 255, 255, .16); }
+  #lieux h4 { margin: 8px 0 2px; color: #ffcf8a; font-size: 12px; text-transform: uppercase; }
+  #viseur { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; position: fixed; background: rgba(255, 255, 255, .7); border-radius: 2px; }
+  .nu #coord, .nu #barre, .nu #aide, .nu #lieux, .nu #viseur, .nu #message { display: none; }
+  [hidden] { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/lib/three/build/three.module.js", "three/addons/": "/lib/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="viseur"></div>
+<div id="coord" class="boite">chargement…</div>
+<div id="barre" class="boite">
+  <select id="zone" title="Zone"></select>
+  <button id="b-lieux" title="L">Lieux</button>
+  <button id="b-surligne" title="X">Surligner</button>
+  <button id="b-avant" title="V">Avant / après</button>
+  <button id="b-qualite" title="G">Beau</button>
+</div>
+<div id="lieux" class="boite" hidden></div>
+<div id="message" class="boite cache"></div>
+<div id="aide" class="boite">
+  <div><b>Cliquer</b> capturer la souris (Échap pour la libérer)</div>
+  <div><b>Z Q S D</b> avancer, reculer, côtés (ou flèches)</div>
+  <div><b>Maj</b> courir &nbsp; <b style="min-width:0">molette</b> vitesse</div>
+  <div><b>F</b> voler / marcher</div>
+  <div><b>Espace / C</b> monter / descendre en vol</div>
+  <div><b>L</b> lieux et vues (téléport) ; <b style="min-width:0">1–9</b> premières vues</div>
+  <div><b>T</b> heure suivante &nbsp; <b style="min-width:0">G</b> léger / beau</div>
+  <div><b>X</b> surligner les changements &nbsp; <b style="min-width:0">V</b> avant / après</div>
+  <div><b>H</b> masquer cette aide</div>
+</div>
+<script type="module" src="/web/visite.js"></script>
+</body>
+</html>
