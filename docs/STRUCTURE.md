@@ -98,7 +98,8 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 | M8 Rangement | `ateliers/`, essais, `Content/Catalogue`, anciens greffons et doublons retirés, `CLAUDE.md` et docs à jour | `tools/structure.py` : 19 zones « faite » ; jeu empaqueté lancé |
 
 Points à surveiller :
-- **M4 et suivants demandent Unreal** ; M1 à M3 non.
+- **Aucun import dans Unreal pour l'instant** (demandé le 27/12 : « n'importe pas tout dans unreal encore »). M4 à M7 se préparent et se jugent hors d'Unreal : données,
+  plans, maquettes Blender. L'import viendra une fois, sur accord de l'utilisateur, et seulement pour ce qui a changé.
 - **Déplacer un asset dans Unreal** se fait dans l'éditeur, avec redirections, jamais dans l'explorateur : gardé pour M8.
 - Le Garden District détaillé est posé à côté de la route qui figure l'avenue : c'est le quartier qui ira sur la route (« Raccords », M4).
 - 79 points d'intérêt sur 628 changent de zone avec les rectangles, aucun haut lieu.
