@@ -23,6 +23,12 @@ Demandé par l'utilisateur le 26/12/2026. Tout élément 3D que l'on crée ou mo
 - **Les animations aussi** (personnages, animaux, objets qui bougent, tissus, végétation) : au moins 4 passes. Les juger en mouvement (suite d'images ou vidéo, sous au moins deux angles) : pieds qui glissent, mains mal placées, objets ou vêtements traversés, à-coups, poids et rythme, raccords entre gestes.
 - Qui délègue un travail 3D ou d'animation à un agent lui transmet cette règle.
 
+## Animations : garde-fous obligatoires
+
+Après tout export d'animation de personnage : `python tools/controle_animations.py <groupe>` (`docs/ANIMATIONS_GARDE_FOUS.md`).
+Un geste n'est pas fini tant que la commande échoue ; corriger le geste, jamais les seuils ni la dette (`data/anim/`) sans l'accord de
+l'utilisateur. Le script ne remplace pas le regard : voir le geste en mouvement avant de l'annoncer bon.
+
 ## Chaîne
 
 `generate.py` → `cityforge/` (plan, Python pur ; `cityforge/vie.py` : cheminements et activités pour Unreal) → `out/<ville>/city.json` → `blender/build_city.py` (Blender 5.3 sans interface) → `.blend` et rendus Cycles.

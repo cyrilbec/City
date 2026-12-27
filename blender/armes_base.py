@@ -80,6 +80,8 @@ PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.0
                       "ecart_marche": (.11, -.13, .012), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04),
                       # poignets (degrés au plus entre avant-bras et métacarpe) : à 80-100° la main faisait la griffe
                       "poignet_d": 65, "poignet_charge": 45, "poignet_fut": 55, "doigts_fut": (.75, -.66, .06),
+                      # main gauche tournée sur le côté du fût : à plat dessous, la supination dépassait 80° et la main glissait
+                      "roule_fut": 32,
                       # la pince qui pousse la cartouche, doigts souples (pouce, index, majeur, annulaire, auriculaire)
                       "pince": ((6, 14, 10), (18, 28, 20), (26, 36, 24), (32, 42, 28), (38, 46, 30)),
                       # marche (voir `allure`) : vitesse de marche du jeu (m/s) et images d'un tour de deux foulées (120 pas par minute) ;
@@ -629,7 +631,7 @@ class Atelier:
     def au_fut(self, arme, coude=.55, roule=0.0):
         """Main gauche en berceau sous le fût, paume vers le haut, doigts remontant sur le flanc droit. `roule` : degrés de roulis de l'arme
         que la main ne suit pas (l'arme tourne dans la paume, le poignet ne peut pas tout prendre)."""
-        arme = mat(arme.translation, arme.to_quaternion() @ Quaternion(X, math.radians(roule)))
+        arme = mat(arme.translation, arme.to_quaternion() @ Quaternion(X, math.radians(roule + self.rig.fiche.get("roule_fut", 0))))
         centre, q = self.main_sur("l", self.arme.fut + Vector((0, .008, -.030)), self.rig.fiche.get("doigts_fut", (.50, -.86, .06)),
                                   (-.05, -.12, 1.0))
         cible = arme @ centre, arme.to_quaternion() @ q, (v(.05, .25, -1.0), coude)
@@ -1185,6 +1187,13 @@ def main():
                 json.dump({"images": len(images), "ips": IPS, **attache, **allure_, "evenements": evenements,
                            "animations_arme": animations_arme, "mains": [[list(im["W"][n].translation) for n in ("hand_r", "hand_l")] + [list(im["arme"].translation)] for im in suite[::10]]}, fh)
         print("FBX", dossier)
+        # garde-fous (blender/controle_anim.py) : un clip refusé ne doit pas pouvoir être importé
+        import controle_anim
+        ecrits = [os.path.join(dossier, f"A_{ARME}_{nom}.fbx") for nom in suites]
+        if not controle_anim.controle(ecrits, repos=os.path.join(DOSSIER, fiche["base"], fiche["corps"])):
+            for f in ecrits:
+                os.replace(f, f + ".refuse")
+            raise SystemExit("REFUS des garde-fous : voir les lignes CONTROLE ci-dessus ; les clips sont mis de côté en .fbx.refuse")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,219 @@
+{
+ "source": "220 mouvements captés Rocketbox (passants F et M), 30 images par seconde",
+ "mesures": {
+  "pronation": {
+   "alerte": 90,
+   "seuil": 120,
+   "captes": {
+    "p90": 89.6,
+    "p98": 116.85,
+    "max": 143.12,
+    "clips_au_dela_du_seuil": 4
+   }
+  },
+  "poignet_pli": {
+   "alerte": 70,
+   "seuil": 85,
+   "captes": {
+    "p90": 55.42,
+    "p98": 67.05,
+    "max": 127.98,
+    "clips_au_dela_du_seuil": 2
+   }
+  },
+  "coude_pli": {
+   "alerte": 145,
+   "seuil": 160,
+   "captes": {
+    "p90": 140.84,
+    "p98": 156.48,
+    "max": 157.67,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "coude_travers": {
+   "alerte": 10,
+   "seuil": 25,
+   "captes": {
+    "p90": 0.0,
+    "p98": 0.0,
+    "max": 2.13,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "genou_pli": {
+   "alerte": 140,
+   "seuil": 155,
+   "captes": {
+    "p90": 81.07,
+    "p98": 87.42,
+    "max": 109.7,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "genou_travers": {
+   "alerte": 20,
+   "seuil": 35,
+   "captes": {
+    "p90": 16.0,
+    "p98": 16.0,
+    "max": 16.0,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "tete": {
+   "alerte": 60,
+   "seuil": 78,
+   "captes": {
+    "p90": 56.41,
+    "p98": 64.0,
+    "max": 75.73,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "colonne": {
+   "alerte": 60,
+   "seuil": 95,
+   "captes": {
+    "p90": 45.26,
+    "p98": 75.68,
+    "max": 92.75,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "epaule_arriere": {
+   "alerte": 25,
+   "seuil": 40,
+   "captes": {
+    "p90": 0.0,
+    "p98": 21.04,
+    "max": 25.44,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "epaule_morte": {
+   "alerte": 1,
+   "seuil": 20,
+   "captes": {
+    "p90": 0.0,
+    "p98": 0.0,
+    "max": 0.0,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "hanche_arriere": {
+   "alerte": 22,
+   "seuil": 35,
+   "captes": {
+    "p90": 8.65,
+    "p98": 20.54,
+    "max": 26.55,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "cheville": {
+   "alerte": 30,
+   "seuil": 45,
+   "captes": {
+    "p90": 20.85,
+    "p98": 27.56,
+    "max": 37.7,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "vitesse": {
+   "alerte": 30,
+   "seuil": 60,
+   "captes": {
+    "p90": 17.76,
+    "p98": 27.51,
+    "max": 56.75,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "a_coup": {
+   "alerte": 25,
+   "seuil": 48,
+   "captes": {
+    "p90": 13.61,
+    "p98": 23.65,
+    "max": 44.07,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "glisse": {
+   "alerte": 1.2,
+   "seuil": 2.2,
+   "captes": {
+    "p90": 0.5,
+    "p98": 1.19,
+    "max": 1.87,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "sous_sol": {
+   "alerte": 1,
+   "seuil": 3,
+   "captes": {
+    "p90": 0.0,
+    "p98": 0.0,
+    "max": 0.0,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "dans_le_corps": {
+   "alerte": 3,
+   "seuil": 7,
+   "captes": {
+    "p90": 0.0,
+    "p98": 0.0,
+    "max": 6.42,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "desequilibre": {
+   "alerte": 2,
+   "seuil": 6,
+   "captes": {
+    "p90": 0.0,
+    "p98": 0.0,
+    "max": 0.91,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "fige": {
+   "alerte": 1.5,
+   "seuil": 2.5,
+   "captes": {
+    "p90": 0.07,
+    "p98": 0.3,
+    "max": 1.33,
+    "clips_au_dela_du_seuil": 0
+   }
+  },
+  "membres_croises": {
+   "alerte": 2,
+   "seuil": 6,
+   "captes": {
+    "p90": 0,
+    "p98": 2.7,
+    "max": 6.5,
+    "clips_au_dela_du_seuil": 1
+   }
+  },
+  "objet_dans_le_corps": {
+   "alerte": 4,
+   "seuil": 8
+  },
+  "objet_sous_sol": {
+   "alerte": 1,
+   "seuil": 4
+  }
+ },
+ "tolerances_paires": {
+  "avant-bras d / avant-bras g": 0.3,
+  "avant-bras d / main g": 1.7,
+  "bras d / main g": 0.2,
+  "tibia d / tibia g": 0.9
+ }
+}

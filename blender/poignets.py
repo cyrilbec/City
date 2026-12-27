@@ -18,7 +18,7 @@ CONFORT, LIMITE = 65.0, 80.0      # pronation / supination : le coude se replace
 COUDE = 40.0                      # de combien le coude peut s'écarter de sa place voulue, autour de l'axe épaule-poignet
 # côté attendu de chaque main (crosse ou cartouche à droite, fût à gauche) : une prise demandée à près d'un demi-tour est ramenée de ce
 # côté-là, au lieu de sauter d'un bord à l'autre d'une image à la suivante
-ATTENDU = {"l": -40.0, "r": -20.0}
+ATTENDU = {"l": -63.0, "r": 3.0}
 # Os de vrille : les proportions de l'animation de post-traitement du MetaHuman (`ABP_Body_PostProcess`, relevées dans le moteur, exactes).
 # En jeu elle remplace ce que le clip contient ; les poser ici donne en aperçu la même peau qu'en jeu.
 VRILLE_AVANT = {"lowerarm_twist_02": .2, "lowerarm_twist_01": .8}       # part de la rotation de la main (du coude vers le poignet)
@@ -42,10 +42,11 @@ def _repos(rig, c):
 
 
 def neutre(rig, c):
-    """Angle de la paume au repos par rapport au neutre (paume tournée vers le corps)."""
-    axe = _repos(rig, c)[1]
+    """Angle de la paume au repos par rapport au neutre. Au neutre la paume est tournée vers le corps **dans le repère du coude** : sa normale
+    suit l'axe de la charnière (et non la gauche ou la droite du corps : bras écartés au repos, les deux diffèrent de 23°)."""
+    _, axe, charniere_ = _repos(rig, c)
     paume = rig.repos[f"hand_{c}"].to_quaternion() @ rig.paume[c][1]
-    dedans = Vector((-1 if rig.pos(f"lowerarm_{c}").x > 0 else 1, 0, 0))
+    dedans = charniere_ if charniere_.x * rig.pos(f"lowerarm_{c}").x < 0 else -charniere_
     a, b = (x - axe * x.dot(axe) for x in (dedans, paume))
     return math.degrees(a.angle(b)) * (1 if a.cross(b).dot(axe) > 0 else -1)
 

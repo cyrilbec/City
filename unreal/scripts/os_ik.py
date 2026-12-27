@@ -24,7 +24,8 @@ PROJET = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_di
 # mains et pieds selon la famille de squelette : (main droite, main gauche, pied droit, pied gauche)
 FAMILLES = (("hand_r", "hand_l", "foot_r", "foot_l"),
             ("Bip01 R Hand", "Bip01 L Hand", "Bip01 R Foot", "Bip01 L Foot"),
-            ("Bip01_R_Hand", "Bip01_L_Hand", "Bip01_R_Foot", "Bip01_L_Foot"))
+            ("Bip01_R_Hand", "Bip01_L_Hand", "Bip01_R_Foot", "Bip01_L_Foot"),
+            ("Bip01-R-Hand", "Bip01-L-Hand", "Bip01-R-Foot", "Bip01-L-Foot"))     # passants Rocketbox importés
 NEUFS = ("ik_foot_root", "ik_foot_l", "ik_foot_r", "ik_hand_root", "ik_hand_gun", "ik_hand_l", "ik_hand_r")
 
 

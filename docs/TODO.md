@@ -98,7 +98,20 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | A3 Les gens | On peut blesser et tuer les adultes ; témoins qui fuient et préviennent, police de 1926, recherche, conséquences. **Les enfants ne sont jamais des cibles.** |
 | A4 Monde | Armurerie, comptoirs de fourrures, cabanes et affûts dans les points d’intérêt |
 
-Modèles faits le 26/12 (`docs/ARMES.md`, à la demande de l’utilisateur) : 24 armes animées et leurs variantes à graine, en accessoires de jeu (extérieur seul), avec référentiel et descriptions des sons. Gestes des personnages scriptés (`docs/GESTES.md`, 3 025 gestes pour 83 armes ; arc, arbalète, lance-pierre et flèche faits le 27/12) et essai d'import dans Unreal réussi sur un projet à part. Restent : os `objet` sur le squelette des passants et intégration au jeu, sons à générer et trier, autres armes. Bras : la règle anti-torsion `blender/poignets.py` (27/12, `docs/GESTES_BASE_UNREAL.md`) ne vaut que pour la carabine de Camille ; à porter aux autres scripts de gestes.
+Modèles faits le 26/12 (`docs/ARMES.md`, à la demande de l’utilisateur) : 24 armes animées et leurs variantes à graine, en accessoires de jeu (extérieur seul), avec référentiel et descriptions des sons. Gestes des personnages scriptés (`docs/GESTES.md`, 3 025 gestes pour 83 armes ; arc, arbalète, lance-pierre et flèche faits le 27/12) et essai d'import dans Unreal réussi sur un projet à part. Restent : os `objet` sur le squelette des passants et intégration au jeu, sons à générer et trier, autres armes. Bras : la règle anti-torsion `blender/poignets.py` (27/12, `docs/GESTES_BASE_UNREAL.md`) ne vaut que pour la carabine de Camille ; à porter aux autres scripts de gestes. **Garde-fous** (27/12) : `python tools/controle_animations.py` sur toute animation (`docs/ANIMATIONS_GARDE_FOUS.md`) ; dette connue à résorber ; restent le branchement dans `gestes_animer.py`, les limites des IK en jeu et les os d'IK des passants Rocketbox (`os_ik.py`).
+
+## 3 quater. Chutes, blessures et mort en ragdoll (demandé le 27/12)
+
+État relevé le 27/12 : seule Camille a des chutes (animées) ; le ragdoll (`VCPhysique`) est coupé par défaut ; aucune santé, aucun tir, aucune mort.
+À faire, chaque étape jugée en images (4 passes) et mesurée avec `perf.py` (1, 4, 8 corps) :
+
+- [ ] santé et dégâts, une seule entrée `Blesser()` ; seuls les acteurs marqués « adulte » ou « animal » sont touchables (**les enfants jamais**) ;
+- [ ] Camille : corriger le buste qui se cambre (captures du 23/12, `vieux_carre/unreal/captures/physique`), activer chute et ragdoll, mort ;
+- [ ] passants : ragdoll, objets lâchés, puis les autres zones ;
+- [ ] chien et alligator, puis les autres bêtes (clips « touche » et « mort » déjà faits, jamais déclenchés) ;
+- [ ] brancher chocs, véhicules, attaques d'animaux, armes.
+
+Décisions attendues de l'utilisateur : Camille peut-elle mourir (reprise à un point sûr), sang ou non, durée des corps au sol.
 
 ## 4. Monde ouvert, sans histoire (décidé le 26/12)
 

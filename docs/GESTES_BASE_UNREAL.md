@@ -124,6 +124,10 @@ la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. J
   corrige pas une main demandée à 180° : c'est au geste de rester dans les limites. L'aperçu Blender pose les os de vrille aux mêmes parts.
 - Pas encore porté aux autres scripts de gestes (`gestes_animer.py`, `armes_gestes*.py`, `objets_gestes_animer.py`).
 
+53. et 54. Le zéro de la torsion était faux de 23° (mesuré par rapport au corps et non au coude : les « 80° » en valaient 99). Corrigé ; la
+    main gauche se tourne sur le côté du fût (`roule_fut` 32), sans quoi elle glissait de 4 cm. Garde-fous sur tous les clips :
+    `docs/ANIMATIONS_GARDE_FOUS.md`.
+
 ### Voir les gestes habillés dans le moteur
 
 `unreal/scripts/camille_vues.py`, dans la copie d'essai (commandes et pièges de l'éditeur en tête du script) : import avec contrôle des os, puis
@@ -137,4 +141,5 @@ De vrais os sans poids de peau : sommets, expressions, matériaux, physique et d
 À relancer après une reconstruction MetaHuman. `Content/` n'est pas versionné : les fichiers d'origine sont copiés dans `Saved/avant_os_ik/`.
 
 Fait sur le projet du jeu le 27/12/2026 : 41 personnages trouvés, 38 sans les os, tous passés de 342 à 349 os sans autre écart
-(les 3 mannequins les avaient déjà) ; bilan dans `Saved/os_ik.json`. Pas encore vérifié en jeu.
+(les 3 mannequins les avaient déjà) ; bilan dans `Saved/os_ik.json`. Pas encore vérifié en jeu. **Manquaient les passants** : en jeu ils gardent le corps Rocketbox (os « Bip01-… »), que le script sautait sans le dire ; les corps
+MetaHuman de `/Game/Passants/MH` n'en sont que les sources. Famille ajoutée le 27/12, **script pas encore relancé**.
