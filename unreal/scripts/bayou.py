@@ -539,7 +539,7 @@ TAPIS = ("cypres", "chene", "fe1", "palmetto", "roseaux", "iris", "gazon", "nenu
 def maillages():
     src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")      # importer.py s'exécute à l'import : on n'en prend que les options FBX
     esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def import_fbx_propre")], esp)
+    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     seuls = [q for q in ENV.get("VC_BAYOU_MAILLES", "").split(",") if q]
     sans = ENV.get("VC_BAYOU_SANS")                       # préfixe à laisser pour plus tard (chene : 3 min chacun)
     fs = [f for f in sorted((UE / "fbx").glob("*.fbx"), key=lambda f: f.stat().st_size) if (f.stem in seuls if seuls else not EAL.does_asset_exist(f"{SM}/SM_{f.stem}"))]
@@ -548,6 +548,8 @@ def maillages():
     for i in range(0, len(fs), 12):
         L = []
         for f in fs[i:i + 12]:
+            if EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
+                esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")     # réimport en place : sans cela les couleurs de sommet se perdent
             t = unreal.AssetImportTask()
             for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True, factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
                 setattr(t, k, v)

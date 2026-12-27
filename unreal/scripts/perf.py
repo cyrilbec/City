@@ -87,7 +87,7 @@ def plan(nom, a):
 
 class Verrous:
     def __init__(self):
-        self.d = Path(os.environ.get("VC_VERROUS") or "C:/Users/Cyril/AppData/Local/Temp/claude/s/126119070582/scratchpad")
+        self.d = Path(os.environ.get("VC_VERROUS") or RACINE / "out" / "verrous")
         self.pris = []
 
     def __enter__(self):

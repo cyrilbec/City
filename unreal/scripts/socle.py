@@ -717,7 +717,7 @@ def zones_posees():
             c = a.get_component_by_class(unreal.StaticMeshComponent)
             c.set_static_mesh(actif)
             c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
-            if court in m.get("sans_collision", []):
+            if court.startswith(tuple(m.get("sans_collision", []))):   # des débuts de noms (« mt_eau_ »), comme « debuts »
                 c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
                 c.set_editor_property("cast_shadow", False)
             n += 1
