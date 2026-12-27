@@ -29,6 +29,8 @@ Après tout export d'animation de personnage : `python tools/controle_animations
 Un geste n'est pas fini tant que la commande échoue ; corriger le geste, jamais les seuils ni la dette (`data/anim/`) sans l'accord de
 l'utilisateur. Le script ne remplace pas le regard : voir le geste en mouvement avant de l'annoncer bon.
 
+**Tester vite : `docs/TESTER_ANIMATIONS.md`** (chiffres, puis Blender, puis carte d'essai presque vide ; le décor réel une seule fois à la fin).
+
 ## Chaîne
 
 `generate.py` → `cityforge/` (plan, Python pur ; `cityforge/vie.py` : cheminements et activités pour Unreal) → `out/<ville>/city.json` → `blender/build_city.py` (Blender 5.3 sans interface) → `.blend` et rendus Cycles.
