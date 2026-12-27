@@ -102,7 +102,7 @@ def fond():
 
 
 def colore(base, z):
-    pal = np.zeros((19, 3), np.float32)
+    pal = np.zeros((32, 3), np.float32)
     for k, c in COULEURS.items():
         pal[k] = c
     a = np.where(z > 0, 0.44, 0.0)[..., None]

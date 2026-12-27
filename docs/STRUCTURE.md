@@ -12,6 +12,8 @@ python tools/carte_territoires.py rectangles     # out/carte/monde_rectangles.pn
 
 ## Les zones
 
+Une page et un plan par zone : [zones/README.md](zones/README.md), refaits par `python tools/zones_doc.py`.
+
 - 19 zones, faites de **blocs entiers de 500 m** (`tools/carte_blocs.py`). Une zone est un rectangle ; seules les Îles du large en ont trois. Chaque bloc
   du monde a une zone et une seule : ni trou, ni chevauchement.
 - **Le rectangle dit qui s'occupe de quoi, pas où change le paysage.** Sol, flore, sons et météo suivent toujours le milieu naturel (`monde.npz`) et ses

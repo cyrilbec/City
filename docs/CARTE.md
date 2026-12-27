@@ -4,6 +4,8 @@ Demandes du 26/12 : « il faut prévoir de lier les zones créées, le joueur do
 
 État : **carte version 5 validée le 26/12** (« oui, je valide la carte avec des saisons variées séparées. Prévois des transitions progressives entre les zones. Il faut que ce soit crédible »). Rien de construit dans Unreal. Les sections avant « Version 5 » sont l'historique des propositions ; en cas d'écart, la version 5 fait foi.
 
+Documentation complète des 19 zones, avec un plan par zone : [zones/README.md](zones/README.md).
+
 ## Disposition (nord en haut)
 
 Une seule région d'environ 6 km (est-ouest) sur 7,5 km (nord-sud), fermée au nord par des montagnes infranchissables et par l'eau à l'ouest, à l'est et au sud. Schéma : `out/carte/plan_grande_carte.png`.
