@@ -99,7 +99,7 @@ namespace
 bool UVCFauneSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"))
+	return VCBayouRepere::Ici(W)
 		&& !FParse::Param(FCommandLine::Get(), TEXT("VCFauneNon"));
 }
 
@@ -109,6 +109,12 @@ void UVCFauneSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
 	Bayou = W.GetSubsystem<UVCBayouSousSysteme>();
+	if (!VCBayouRepere::Zone.bMonde) Installer(W);          // ailleurs : au Tick
+}
+
+void UVCFauneSousSysteme::Installer(UWorld& W)
+{
+	bInstalle = true;
 	Hasard.Initialize(1920);
 	if (FParse::Value(FCommandLine::Get(), TEXT("VCFauneEssai="), Dossier))
 	{
@@ -289,7 +295,7 @@ float UVCFauneSousSysteme::Sol(const FVCIndividu& B, double X, double Y, double 
 	FHitResult H;
 	const float Fond = Bayou.IsValid() ? Bayou->Sol(X, Y) : 0.f;
 	if (!W->LineTraceSingleByChannel(H, Ue(FVector(X, Y, ZRef + 0.9)), Ue(FVector(X, Y, ZRef - 3.5)), ECC_Pawn, Q)) return Fond;
-	const float Z = H.ImpactPoint.Z / 100.0;
+	const float Z = Plan(H.ImpactPoint).Z;
 	// la nappe d'eau arrête le rayon : sous elle, c'est le fond qui porte (les pattes du héron sont dans l'eau)
 	return Fond < -0.02f && Z <= 0.04f && Z > Fond ? Fond : Z;
 }
@@ -1029,6 +1035,8 @@ void UVCFauneSousSysteme::Tick(float Dt)
 	Super::Tick(Dt);
 	UWorld* W = GetWorld();
 	if (!W->HasBegunPlay() || !Bayou.IsValid() || !Bayou->Pret()) return;
+	if (!bInstalle) Installer(*W);
+	if (!VCBayouRepere::Proche(W, 200.0)) return;
 	Dt = FMath::Min(Dt, 0.1f);
 	Horloge += Dt;
 	Heure = Bayou->LireHeure();

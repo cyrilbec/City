@@ -41,7 +41,7 @@ namespace
 bool UVCFuneraillesSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"));
+	return VCBayouRepere::Ici(W);
 }
 
 TStatId UVCFuneraillesSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCFuneraillesSousSysteme, STATGROUP_Tickables); }
@@ -61,6 +61,12 @@ FVector UVCFuneraillesSousSysteme::Point(float Metres) const
 void UVCFuneraillesSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
+	if (!VCBayouRepere::Zone.bMonde) Installer(W);          // ailleurs : au Tick
+}
+
+void UVCFuneraillesSousSysteme::Installer(UWorld& W)
+{
+	bInstalle = true;
 	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
 	Porteur = W.SpawnActor<AVCBayouPorteur>(SP);
 
@@ -191,6 +197,12 @@ void UVCFuneraillesSousSysteme::Montrer(bool bVisible)
 void UVCFuneraillesSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (!bInstalle)
+	{
+		const UVCBayouSousSysteme* Lui = GetWorld()->GetSubsystem<UVCBayouSousSysteme>();
+		if (!Lui || !Lui->Pret() || !GetWorld()->HasBegunPlay()) return;
+		Installer(*GetWorld());
+	}
 	UVCBayouSousSysteme* B = GetWorld()->GetSubsystem<UVCBayouSousSysteme>();
 	if (!B || !Barques.Num()) return;
 	Horloge += Dt;

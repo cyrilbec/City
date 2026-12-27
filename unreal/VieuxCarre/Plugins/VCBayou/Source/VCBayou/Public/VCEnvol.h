@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VCBayouRepere.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCEnvol.generated.h"
 
@@ -17,6 +18,9 @@ class VCBAYOU_API UVCEnvolSousSysteme : public UTickableWorldSubsystem
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void OnWorldBeginPlay(UWorld& W) override;
+
+	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
+	void Installer(UWorld& W);
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
 
@@ -45,8 +49,8 @@ private:
 	void Montrer(int32 i);
 	void Son(const TCHAR* Nom, const FVector& Ou, float Vol, float Ton);
 	FVector Meneur(int32 Bande) const;       // point que suit une bande
-	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
-	static FVector Plan(const FVector& U) { return FVector(U.X / 100.0, -U.Y / 100.0, U.Z / 100.0); }
+	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
+	static FVector Plan(const FVector& U) { return VCBayouRepere::Plan(U); }
 
 	UPROPERTY(Transient) TObjectPtr<AActor> Porteur;
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> IDort;

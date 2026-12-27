@@ -42,7 +42,7 @@ namespace
 bool UVCEnvolSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"));
+	return VCBayouRepere::Ici(W);
 }
 
 TStatId UVCEnvolSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCEnvolSousSysteme, STATGROUP_Tickables); }
@@ -69,6 +69,12 @@ UInstancedStaticMeshComponent* UVCEnvolSousSysteme::Copies(const TCHAR* Nom, int
 void UVCEnvolSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
+	if (!VCBayouRepere::Zone.bMonde) Installer(W);          // ailleurs : au Tick
+}
+
+void UVCEnvolSousSysteme::Installer(UWorld& W)
+{
+	bInstalle = true;
 	FString S; TSharedPtr<FJsonObject> J;
 	if (!FFileHelper::LoadFileToString(S, *(FPaths::ProjectDir() / TEXT("Data/bayou/envol.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), J) || !J.IsValid())
 	{
@@ -235,6 +241,12 @@ void UVCEnvolSousSysteme::Montrer(int32 i)
 void UVCEnvolSousSysteme::Tick(float DtR)
 {
 	Super::Tick(DtR);
+	if (!bInstalle)
+	{
+		const UVCBayouSousSysteme* Lui = GetWorld()->GetSubsystem<UVCBayouSousSysteme>();
+		if (!Lui || !Lui->Pret() || !GetWorld()->HasBegunPlay()) return;
+		Installer(*GetWorld());
+	}
 	if (!IDort || !IGuet || !IVol) return;
 	const float Dt = FMath::Min(DtR, 0.05f);
 	Horloge += Dt;

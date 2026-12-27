@@ -21,8 +21,8 @@ namespace
 
 bool UVCScenesGardenSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
-	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_GardenDistrict"));
+	FVCZone Z;
+	return VCZones::Ici(Cast<UWorld>(Outer), TEXT("garden"), TEXT("L_GardenDistrict"), Z);
 }
 
 TStatId UVCScenesGardenSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCScenesGardenSousSysteme, STATGROUP_Tickables); }
@@ -33,6 +33,9 @@ void UVCScenesGardenSousSysteme::Poser()
 	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
 	Defile = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
 	Bal = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
+	const FTransform Place = GetWorld()->GetSubsystem<UVCGardenSousSysteme>()->LaZone().T;
+	Defile->SetActorTransform(Place);
+	Bal->SetActorTransform(Place);
 	PoserDefile();
 	PoserBal();
 	bDefile = bBal = true;
@@ -143,10 +146,10 @@ void UVCScenesGardenSousSysteme::PoserBal()
 		for (int32 i = 0; i < 3; ++i) VCMagie::Guirlande(Fils, Ampoules, Ue(X0 + i * 6.0, Y, 3.5), Ue(X0 + (i + 1) * 6.0, Y, 3.5), 28.f, 50.f);
 	for (double X : { X0, -3.0, 3.0, X1 })
 		for (double Y : { -0.25, -6.5 }) VCMagie::Piece(Bal, MAGIE + TEXT("SM_poteau"), Ue(X, Y, Sol(Y)), FRotator::ZeroRotator, FVector(1, 1, 1.08));
-	if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, MAGIE + TEXT("SM_fil"), false)) C->AddInstances(Fils, false, true);
-	if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, MAGIE + TEXT("SM_ampoule"), false)) C->AddInstances(Ampoules, false, true);
+	if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, MAGIE + TEXT("SM_fil"), false)) C->AddInstances(Fils, false, false);
+	if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, MAGIE + TEXT("SM_ampoule"), false)) C->AddInstances(Ampoules, false, false);
 	for (int32 k = 0; k < 3; ++k)
-		if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, FString::Printf(TEXT("%sSM_lampion%d"), *MAGIE, k), false)) C->AddInstances(Lampions[k], false, true);
+		if (UInstancedStaticMeshComponent* C = VCMagie::Copies(Bal, FString::Printf(TEXT("%sSM_lampion%d"), *MAGIE, k), false)) C->AddInstances(Lampions[k], false, false);
 	for (double X : { -6.5, -2.0, 2.5, 7.0 }) LampesBal.Add(VCMagie::Lampe(Bal, Ue(X, -3.4, 3.0), 20.f, 2300.f, 800.f));
 
 	// l'orchestre sur le trottoir, à l'est, tourné vers l'ouest
@@ -185,6 +188,18 @@ void UVCScenesGardenSousSysteme::Tick(float Dt)
 	const APlayerController* PC = W->GetFirstPlayerController();
 	if (!G || !W->HasBegunPlay() || !PC || !PC->PlayerCameraManager) return;
 	Dt = FMath::Min(Dt, 0.1f);
+	if (!G->Posee())          // grande carte : le quartier a été retiré, les scènes aussi
+	{
+		if (bPose)
+		{
+			if (Defile) Defile->Destroy();
+			if (Bal) Bal->Destroy();
+			Defile = nullptr; Bal = nullptr;
+			Membres.Empty(); Danseurs.Empty(); SonsDefile.Empty(); SonsBal.Empty(); LampesBal.Empty();
+			bPose = bDefile = bBal = false; Horloge = 0.f;
+		}
+		return;
+	}
 	Horloge += Dt; Temps += Dt;
 	if (!bPose) { if (Horloge < 1.5f) return; Poser(); }
 	const float H = G->LireHeure();
@@ -199,7 +214,7 @@ void UVCScenesGardenSousSysteme::Tick(float Dt)
 	{
 		if (bJ && !bAnnonceDefile && Membres.Num() && Membres[0].Corps.IsValid() && FVector::Dist2D(Oeil, Membres[0].Corps->GetComponentLocation()) < 2500.0)
 		{ bAnnonceDefile = true; G->Annoncer(TEXT("Second line"), TEXT("La fanfare descend l'avenue : ombrelles, mouchoirs, qui veut suit.")); }
-		if (bS && !bAnnonceBal && FVector::Dist2D(Oeil, Ue(0, -3, 0)) < 3000.0)
+		if (bS && !bAnnonceBal && FVector::Dist2D(Oeil, G->LaZone().Monde(Ue(0, -3, 0))) < 3000.0)
 		{ bAnnonceBal = true; G->Annoncer(TEXT("Le bal sous les chênes"), TEXT("Ce soir la rue est aux danseurs.")); }
 	}
 

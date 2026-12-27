@@ -65,7 +65,7 @@ namespace
 bool UVCRituelSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"));
+	return VCBayouRepere::Ici(W);
 }
 
 TStatId UVCRituelSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCRituelSousSysteme, STATGROUP_Tickables); }
@@ -129,6 +129,12 @@ UPointLightComponent* UVCRituelSousSysteme::Lampe(const FVector& P, float Rayon,
 void UVCRituelSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
+	if (!VCBayouRepere::Zone.bMonde) Installer(W);          // ailleurs : au Tick
+}
+
+void UVCRituelSousSysteme::Installer(UWorld& W)
+{
+	bInstalle = true;
 	if (!Lire()) { UE_LOG(LogVCRite, Warning, TEXT("Data/bayou/rituel.json illisible : pas de rite")); return; }
 	const double D0 = FPlatformTime::Seconds();
 	Poser(W);
@@ -461,6 +467,12 @@ void UVCRituelSousSysteme::Finir(int32 Rang)
 void UVCRituelSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	if (!bInstalle)
+	{
+		const UVCBayouSousSysteme* Lui = GetWorld()->GetSubsystem<UVCBayouSousSysteme>();
+		if (!Lui || !Lui->Pret() || !GetWorld()->HasBegunPlay()) return;
+		Installer(*GetWorld());
+	}
 	UWorld* W = GetWorld();
 	if (!Porteur || !W->HasBegunPlay()) return;
 	const bool bCoupe = CVarRite.GetValueOnGameThread() == 0;
@@ -494,7 +506,7 @@ void UVCRituelSousSysteme::Tick(float Dt)
 	if (!bAlerte)
 	{
 		if (bAccepte && Dist > 19.0) bAccepte = false;
-		if (Nuit > 0.5f && Dist < (bAccepte ? 6.0 : 13.5) && FMath::Abs(PE.Z / 100.0 - Centre.Z) < 6.0) { bAlerte = true; Alerte = 0.f; Immobile = 0.f; bAccepte = false; UE_LOG(LogVCRite, Display, TEXT("elle approche (%.1f m) : les tambours se taisent"), Dist); }
+		if (Nuit > 0.5f && Dist < (bAccepte ? 6.0 : 13.5) && FMath::Abs(VCBayouRepere::Plan(PE).Z - Centre.Z) < 6.0) { bAlerte = true; Alerte = 0.f; Immobile = 0.f; bAccepte = false; UE_LOG(LogVCRite, Display, TEXT("elle approche (%.1f m) : les tambours se taisent"), Dist); }
 	}
 	else
 	{

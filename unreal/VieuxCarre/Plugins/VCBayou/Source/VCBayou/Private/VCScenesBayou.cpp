@@ -1,4 +1,5 @@
 #include "VCScenesBayou.h"
+#include "VCBayouRepere.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Engine/World.h"
@@ -13,14 +14,14 @@ namespace
 	const FVector2D PISTE(457.0, 134.0);          // la piste de bal, sur la terre ferme du village
 	constexpr float PERIODE = 75.f;               // vie d'une lanterne céleste, s
 
-	FVector Ue(double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); }
+	FVector Ue(double X, double Y, double Z) { return VCBayouRepere::Ue(FVector(X, Y, Z)); }
 	float Lacet(float CapDeg) { return -CapDeg; }          // cap du plan (degrés, 0 = est, sens direct) -> lacet Unreal
 }
 
 bool UVCScenesBayouSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"));
+	return VCBayouRepere::Ici(W);
 }
 
 TStatId UVCScenesBayouSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCScenesBayouSousSysteme, STATGROUP_Tickables); }

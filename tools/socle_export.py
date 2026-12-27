@@ -102,7 +102,9 @@ class Socle:
         s.catalogue = json.loads(cat.read_text(encoding="utf-8"))["modeles"]
         s._champs()
         s._ville()
+        s._zones()
         s._fiches(fiches)
+        s._raccords()
         s._lignes()
         s._bati()
         s._limites()
@@ -129,14 +131,17 @@ class Socle:
         """Terrain de la carte, lissé entre ses points (courbe cubique) : continu partout."""
         return s._lit(s.spline, x, y, 3)
 
-    def _champs(s):
-        s.spline = ndi.spline_filter(s.h.astype(np.float64), order=3, mode="nearest").astype(np.float32)
+    def _champs_eau(s):
         mouille = ~np.isnan(s.eau)
         s.mouille = mouille.astype(np.float32)
         d, (ni, nj) = ndi.distance_transform_edt(~mouille, return_indices=True)
         s.niveau = np.nan_to_num(s.eau)[ni, nj].astype(np.float32)          # niveau de l'eau la plus proche
         s.d_eau = (d * s.PAS).astype(np.float32)
         s.d_terre = (ndi.distance_transform_edt(mouille) * s.PAS).astype(np.float32)
+
+    def _champs(s):
+        s.spline = ndi.spline_filter(s.h.astype(np.float64), order=3, mode="nearest").astype(np.float32)
+        s._champs_eau()
         gy, gx = np.gradient(s.h, s.PAS)
         s.pente = np.hypot(gx, gy).astype(np.float32)
         noms = s.monde["milieux"]
@@ -164,6 +169,96 @@ class Socle:
         s.vc_theta = ang - v["cap_cathedrale_ville_rad"]
         s.vc_c_carte, s.vc_c_ville = np.array((cx, cy)), np.array(v["cathedrale_ville"])
 
+    # ------------------------------------------------------------- zones faites à part (Data/zones.json) : la carte se plie à elles
+    def _zones(s):
+        f = DONNEES.parents[1] / "unreal" / "VieuxCarre" / "Data" / "zones.json"
+        d = json.loads(f.read_text(encoding="utf-8"))["zones"] if f.exists() else {}
+        s.zones = [dict(v, id=k) for k, v in d.items() if v.get("actif")]
+        for Z in s.zones:
+            if Z.get("sol"):                                    # grille des hauteurs de la zone (cm, pas en cm)
+                b = (DONNEES.parents[1] / "unreal" / "VieuxCarre" / Z["sol"]).read_bytes()
+                nx, ny, pas = np.frombuffer(b, "<i4", 3)
+                Z["grille"] = (np.frombuffer(b, "<i2", int(nx) * int(ny), 12).reshape(int(ny), int(nx)).astype(np.float32) / 100.0, float(pas) / 100.0)
+        s._zones_eau()
+
+    def local_zone(s, Z, x, y):
+        """Points de la carte -> repère du plan de la zone."""
+        u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
+        c, sn = math.cos(math.radians(Z["cap"])), math.sin(math.radians(Z["cap"]))
+        du, dw = u - Z["u"], w - Z["v"]
+        return du * c + dw * sn, -du * sn + dw * c
+
+    def sol_zone(s, Z, x, y):
+        """Sol de la zone sous (x, y) ; hors de l'emprise, celui du bord le plus proche."""
+        if "grille" not in Z:
+            return np.full(np.shape(x), float(Z["z"]))
+        a, b = s.local_zone(Z, x, y)
+        x0, y0, x1, y1 = Z["emprise"]
+        g, pas = Z["grille"]
+        a, b = np.broadcast_arrays(np.clip(a, x0, x1), np.clip(b, y0, y1))
+        h = ndi.map_coordinates(g, [np.ravel(b) / pas, np.ravel(a) / pas], order=1, mode="nearest").reshape(a.shape)
+        return Z["z"] + h
+
+    def creux_zone(s, Z, x, y):
+        """De combien le terrain de la carte passe sous la zone. Zone à relief propre : presque rien au bord (on y passe à pied
+        sans marche), le plein creux à 6 m à l'intérieur."""
+        if "grille" not in Z:
+            return Z["creux"]
+        a, b = s.local_zone(Z, x, y)
+        x0, y0, x1, y1 = Z["emprise"]
+        dedans = np.clip(np.minimum(np.minimum(a - x0, x1 - a), np.minimum(b - y0, y1 - b)) / 6.0, 0, 1)
+        return 0.05 + (Z["creux"] - 0.05) * dedans
+
+    def _zones_eau(s):
+        """Autour d'une zone qui a ses eaux, celles de la carte rejoignent son niveau, et une bande d'eau prolonge ses bords noyés."""
+        change = False
+        for Z in s.zones:
+            if "grille" not in Z or not Z.get("eau"):
+                continue
+            X = s.X0 + np.arange(s.NX) * s.PAS
+            Y = s.Y0 + np.arange(s.NY) * s.PAS
+            X, Y = np.meshgrid(X, Y)
+            d = s.dist_zone(Z, X, Y)
+            f = d <= Z["fondu"]
+            bord = s.sol_zone(Z, X[f], Y[f]) - Z["z"]
+            e, df = s.eau[f].copy(), d[f]
+            k = np.clip(1.0 - df / Z["fondu"], 0, 1)
+            mouille = ~np.isnan(e)
+            e[mouille] = e[mouille] * (1 - k[mouille]) + Z["z"] * k[mouille]
+            e[~mouille & (bord < -0.05) & (df < 40)] = Z["z"]
+            s.eau = s.eau.copy()
+            s.eau[f] = e
+            change = True
+        if change:
+            s._champs_eau()
+
+    def dist_zone(s, Z, x, y):
+        """Distance (m) de points de la carte à l'emprise d'une zone ; 0 dedans."""
+        a, b = s.local_zone(Z, x, y)
+        x0, y0, x1, y1 = Z["emprise"]
+        return np.hypot(np.maximum(np.maximum(x0 - a, a - x1), 0), np.maximum(np.maximum(y0 - b, b - y1), 0))
+
+    def point_zone(s, Z, a, b):
+        """Point du plan d'une zone -> coordonnées de la carte."""
+        c, sn = math.cos(math.radians(Z["cap"])), math.sin(math.radians(Z["cap"]))
+        u, w = Z["u"] + a * c - b * sn, Z["v"] + a * sn + b * c
+        ca, sa = math.cos(s.vc_theta), math.sin(s.vc_theta)
+        du, dw = u - s.vc_c_ville[0], w - s.vc_c_ville[1]
+        return np.array((s.vc_c_carte[0] + ca * du - sa * dw, s.vc_c_carte[1] + sa * du + ca * dw))
+
+    def dans_zones(s, x, y, eau=False, marge=0.0):
+        m = np.zeros(np.shape(x), bool)
+        for Z in s.zones:
+            if not eau or Z.get("eau"):
+                m = m | (s.dist_zone(Z, x, y) <= marge)
+        return m
+
+    def _raccords(s):
+        """Chemins de terre des sorties de chaque zone vers le réseau de la carte."""
+        for Z in s.zones:
+            for a, b in Z.get("raccords", []):
+                s._relier({"xy": s.point_zone(Z, a, b).tolist(), "zone": Z.get("numero", 0)})
+
     def vers_ville(s, x, y):
         """Coordonnées de la carte -> repère de la ville (et d'Unreal, au signe de y près)."""
         ca, sa = math.cos(-s.vc_theta), math.sin(-s.vc_theta)
@@ -171,23 +266,32 @@ class Socle:
         return s.vc_c_ville[0] + ca * dx - sa * dy, s.vc_c_ville[1] + sa * dx + ca * dy
 
     def dans_emprise(s, x, y, cle="emprise_terre", marge=0.0):
+        """Dans l'emprise de la ville, ou d'une zone posée (rien de la carte n'y est construit)."""
         v = s.cfg["vieux_carre"]
+        zones = s.dans_zones(x, y, cle == "emprise_eau", marge)
         if not v["actif"]:
-            return np.zeros(np.shape(x), bool)
+            return zones
         u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
         x0, y0, x1, y1 = v[cle]
-        return (u > x0 - marge) & (u < x1 + marge) & (w > y0 - marge) & (w < y1 + marge)
+        return (u > x0 - marge) & (u < x1 + marge) & (w > y0 - marge) & (w < y1 + marge) | zones
 
     def abaisse(s, z, x, y):
         """Autour du Vieux Carré (au niveau du fleuve, derrière sa levée), tout descend en pente douce vers le sol de la ville."""
         v = s.cfg["vieux_carre"]
         if not v["actif"]:
-            return z
+            return s.abaisse_zones(z, x, y)
         u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
         x0, y0, x1, y1 = v["emprise_terre"]
         d = np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(np.maximum(y0 - w, w - y1), 0))
         k = lisse(v["fondu_m"], 0.0, d)
-        return z - np.maximum(z - v["altitude_sol_m"], 0) * k
+        return s.abaisse_zones(z - np.maximum(z - v["altitude_sol_m"], 0) * k, x, y)
+
+    def abaisse_zones(s, z, x, y):
+        """Autour de chaque zone posée, le terrain de la carte rejoint son sol (un peu dessous, pour passer sous ses maillages)."""
+        for Z in s.zones:
+            k = lisse(Z["fondu"], 0.0, s.dist_zone(Z, x, y))
+            z = z + (s.sol_zone(Z, x, y) - s.creux_zone(Z, x, y) - z) * k
+        return z
 
     # ------------------------------------------------------------- fiches pas encore dans la carte
     def _fiches(s, chemins):
@@ -257,6 +361,7 @@ class Socle:
         """Chemin de terre du centre du hameau au réseau le plus proche, par le terrain le plus facile."""
         reseau = [np.asarray(t["pts"], float)[:, :2] for t in s.monde["reseau"]] + [np.asarray(l, float)[:, :2] for l in s.monde["routes"]]
         pts = np.concatenate([resserre(l, 8.0) for l in reseau if len(l) > 1])
+        pts = pts[~s.dans_zones(pts[:, 0], pts[:, 1], marge=8.0)]          # pas un tronçon enfoui sous une zone
         c = np.array(v["xy"], float)
         d, k = cKDTree(pts).query(c)
         if d < 45:
@@ -640,6 +745,8 @@ class Socle:
         d_eau = s.lin(s.d_eau, X, Y)
         h = np.where(mouille, np.minimum(h, niv - 0.25), h)
         h = np.where(~mouille & (d_eau < 12), np.maximum(h, niv + 0.12), h)
+        for Z in s.zones:                                                      # sous une zone : son sol, eau comprise
+            h = np.where(s.dist_zone(Z, X, Y) <= 0, s.sol_zone(Z, X, Y) - s.creux_zone(Z, X, Y), h)
         if s.cfg["vieux_carre"]["actif"]:
             sous = s.dans_emprise(X, Y)
             h = np.where(sous, s.cfg["vieux_carre"]["altitude_sol_m"], h)

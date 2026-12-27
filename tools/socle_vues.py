@@ -42,6 +42,14 @@ VUES = {
     "plages": (5900, -1350, 7450, -1800, 12.0, -6),         # la mer et le phare
     "survol": (2200, -4600, 1800, -3200, 350.0, -20),       # la ville et ses abords vus de haut
     "panorama": (-550, -3200, -550, 1500, 600.0, -12),      # la carte vers le nord
+    # Garden District posé dans la grande carte (Data/zones.json) : sur l'avenue, et en arrivant de la campagne
+    "garden": (879.6, -3150.0, 919.2, -3155.7, 1.7, -2),
+    "garden_abord": (601.2, -3119.1, 700.1, -3133.4, 2.5, -4),
+    "garden_haut": (551.8, -3251.5, 899.8, -3149.9, 90.0, -16),
+    # bayou posé dans la grande carte : en arrivant par le sud, au village, vu de haut
+    "zbayou_abord": (3061.2, -2459.8, 3031.4, -2385.6, 2.0, -4),
+    "zbayou_village": (3189.2, -2236.2, 3200.3, -2183.3, 2.0, -6),
+    "zbayou_haut": (3391.8, -2553.7, 3187.3, -2043.1, 140.0, -18),
     # gros plans des matières
     "prairies_pres": (-750, -1760, -750, -1000, 1.2, -45),
     "esplanade_pres": (2072, -2609, 2072, -2000, 1.2, -45),

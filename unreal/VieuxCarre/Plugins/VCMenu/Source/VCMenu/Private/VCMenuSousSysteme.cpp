@@ -29,6 +29,7 @@
 #include "VCPerfSousSysteme.h"
 #include "VCProgression.h"
 #include "VCReglagesSousSysteme.h"
+#include "VCZones.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
 
 IMPLEMENT_MODULE(FDefaultModuleImpl, VCMenu)
@@ -506,7 +507,13 @@ void UVCMenuSousSysteme::Partir()
 		FermerMenu();
 		return;
 	}
-	const FLieu L = bLibre ? FLieu{ *NomLibre, TEXT(""), PLibre, CapLibre, CarteLibre } : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
+	FLieu L = bLibre ? FLieu{ *NomLibre, TEXT(""), PLibre, CapLibre, CarteLibre } : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
+	// grande carte : une zone qui y est posée se rejoint sans changer de carte
+	const TCHAR* ZONES[] = { TEXT(""), TEXT("bayou"), TEXT("garden"), TEXT("fleuve"), TEXT("montagne") };
+	if (FVCZone Z; L.Carte > 0 && VCZones::GrandeCarte(C->GetWorld()) && VCZones::Lire(ZONES[L.Carte], Z))
+	{
+		L.P = Z.Monde(L.P); L.Cap = Z.Lacet(L.Cap); L.Carte = 0;
+	}
 	if (L.Carte != CarteDe(C->GetWorld()))
 	{
 		// l'autre carte : le voile reste pendant l'ouverture, SurCarte reprend le trajet

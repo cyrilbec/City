@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VCBayouRepere.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCFunerailles.generated.h"
 
@@ -19,6 +20,9 @@ class VCBAYOU_API UVCFuneraillesSousSysteme : public UTickableWorldSubsystem
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void OnWorldBeginPlay(UWorld& W) override;
+
+	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
+	void Installer(UWorld& W);
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
 
@@ -28,7 +32,7 @@ public:
 private:
 	void Montrer(bool bVisible);
 	FVector Point(float Metres) const;
-	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
+	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
 
 	UPROPERTY(Transient) TArray<TObjectPtr<AActor>> Barques;
 	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lanternes;

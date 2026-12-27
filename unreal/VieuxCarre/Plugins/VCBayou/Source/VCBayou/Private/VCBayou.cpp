@@ -136,7 +136,7 @@ AVCBayouPorteur::AVCBayouPorteur()
 bool UVCBayouSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 {
 	const UWorld* W = Cast<UWorld>(Outer);
-	return W && (W->WorldType == EWorldType::Game || W->WorldType == EWorldType::PIE) && W->GetName().Contains(TEXT("L_Bayou"));
+	return VCBayouRepere::Ici(W);
 }
 
 TStatId UVCBayouSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCBayouSousSysteme, STATGROUP_Tickables); }
@@ -269,7 +269,7 @@ void UVCBayouSousSysteme::Semer()
 		{
 			// tangage et roulis du plan : symétrie en y, comme les positions
 			const FQuat Q = FQuat(FVector::UpVector, -L[3]) * FQuat(FVector::RightVector, L[6]) * FQuat(FVector::ForwardVector, -L[5]);
-			Ts[i] = FTransform(Q, FVector(L[0] * 100.0, -L[1] * 100.0, L[2] * 100.0), FVector(L[4]));
+			Ts[i] = FTransform(Q, Ue(FVector(L[0], L[1], L[2])), FVector(L[4]));
 			if (bTouffe && HautM * L[4] > 0.75f) Touffes.FindOrAdd(int32(L[1] * 0.5f) * 1000 + int32(L[0] * 0.5f)).Add({ FVector2f(L[0], L[1]), FMath::Min(RayM * L[4] * 0.8f, 1.6f) });
 			if (Nom.StartsWith(TEXT("chene"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4] * 0.85f));
 			else if (Nom.StartsWith(TEXT("fe1"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4]));
@@ -429,6 +429,12 @@ bool UVCBayouSousSysteme::LirePlan()
 void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
+	if (VCBayouRepere::Proche(&W)) Installer(W);          // ailleurs : au Tick
+}
+
+void UVCBayouSousSysteme::Installer(UWorld& W)
+{
+	bInstalle = true;
 	const double D0 = FPlatformTime::Seconds();
 	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
 	Porteur = W.SpawnActor<AVCBayouPorteur>(SP);
@@ -437,14 +443,20 @@ void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
 	LirePlan();
 	MpcBayou = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Bayou/Materiaux/MPC_Bayou.MPC_Bayou"));
 	MpcVille = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
-	for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
-	for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
-	for (TActorIterator<ASkyAtmosphere> It(&W); It; ++It) Voute = It->GetComponent();
-	for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
-	for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
+	if (!VCBayouRepere::Zone.bMonde)          // ailleurs qu'ici, le ciel est celui de la grande carte : on n'y touche pas
+	{
+		for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
+		for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
+		for (TActorIterator<ASkyAtmosphere> It(&W); It; ++It) Voute = It->GetComponent();
+		for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
+		for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
+	}
 	Etalon = W.SpawnActor<APostProcessVolume>(SP);
 	Etalon->bUnbound = true;
 	W.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; W.InsertPostProcessVolume(Etalon);          // sous l'étalonnage de la météo (0,8)
+	if (VCBayouRepere::Zone.bMonde) Etalon->BlendWeight = 0.f;
+	// l'eau lit sa carte des fonds dans le repère du bayou
+	if (MpcBayou) if (UMaterialParameterCollectionInstance* I = W.GetParameterCollectionInstance(MpcBayou)) I->SetVectorParameterValue(TEXT("Origine"), FLinearColor(VCBayouRepere::O().X, VCBayouRepere::O().Y, 0, 0));
 
 	// la barque : au plus près du ponton du village où l'eau est assez profonde
 	FVector2D C0(456, 150); double Mieux = 1e9;
@@ -553,7 +565,13 @@ void UVCBayouSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	UWorld* W = GetWorld();
+	if (!bInstalle) { if (W->HasBegunPlay() && VCBayouRepere::Proche(W)) Installer(*W); return; }
 	if (!Porteur || !NX || !W->HasBegunPlay()) return;
+	if (!VCBayouRepere::Proche(W, 200.0))          // grande carte, loin : rien ne tourne, les fonds sonores se taisent
+	{
+		for (const auto& P : Boucles) if (P.Value && P.Value->IsPlaying()) P.Value->Stop();
+		return;
+	}
 	Dt = FMath::Min(Dt, 0.1f);
 	Horloge += Dt;
 	PC = W->GetFirstPlayerController();
@@ -567,13 +585,17 @@ void UVCBayouSousSysteme::Tick(float Dt)
 	const double T1 = FPlatformTime::Seconds();
 	TickBetes(Dt);
 	const double T2 = FPlatformTime::Seconds();
-	TickInsectes(Dt);
-	TickHerbe();
+	if (SurPlace()) { TickInsectes(Dt); TickHerbe(); }          // herbe et insectes suivent la caméra : pas hors du bayou
 	TickVieChoses(Dt);
 	TickLieux(Dt);
 	TickSons(Dt);
 	const double T3 = FPlatformTime::Seconds();
 	SommeMs += FVector(T1 - T0, T2 - T1, T3 - T2) * 1000.0;          // coût du bayou, écrit par l'essai
+}
+
+bool UVCBayouSousSysteme::SurPlace() const
+{
+	return !VCBayouRepere::Zone.bMonde || (PC.IsValid() && PC->PlayerCameraManager && VCBayouRepere::Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) <= 0.0);
 }
 
 // ------------------------------------------------------------------ heure du jour
@@ -587,7 +609,8 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 	float Lue = 0.f;
 	if (IV) IV->GetScalarParameterValue(TEXT("Nuit"), Lue);
 	if (NuitEcrite >= 0.f && FMath::Abs(Lue - NuitEcrite) > 0.4f && IVue < 0) ReglerHeure(Lue > 0.5f ? 21.6f : 7.6f);
-	if (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))
+	if (VCBayouRepere::Zone.bMonde && IVue < 0) Heure = HeureVisee = Lue > 0.5f ? 21.6f : 9.5f;
+	if (!VCBayouRepere::Zone.bMonde && (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)))
 	{
 		const float PASSAGES[] = { 6.9f, 9.5f, 13.f, 17.6f, 18.7f, 21.6f };
 		float Suivante = 6.9f;
@@ -642,7 +665,7 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 	}
 	if (IV)
 	{
-		if (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f) { IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
+		if (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f) { if (!VCBayouRepere::Zone.bMonde) IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
 	}
 	if (UStaticMeshComponent* E = Etoiles.Get())
 	{
@@ -743,9 +766,9 @@ bool UVCBayouSousSysteme::Debarquer()
 		const FVector P = Ue(FVector(BP.X + D * FMath::Cos(A), BP.Y + D * FMath::Sin(A), 0));
 		FHitResult Hit;
 		if (!W->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 190), P - FVector(0, 0, 160), ECC_Pawn, Q)) continue;
-		const double Z = Hit.ImpactPoint.Z;
+		const double Z = Hit.ImpactPoint.Z - VCBayouRepere::O().Z;
 		if (Z < -62.0 || Hit.ImpactNormal.Z < 0.7) continue;
-		const FVector Centre = FVector(P.X, P.Y, Z + Hc + 6.0);
+		const FVector Centre = FVector(P.X, P.Y, Hit.ImpactPoint.Z + Hc + 6.0);
 		if (W->OverlapBlockingTestByChannel(Centre, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(R, Hc), Q)) continue;
 		const double N = D * 40.0 + FMath::Max(0.0, 8.0 - Z) * 2.5 + FMath::Max(0.0, Z - 70.0);          // de préférence un ponton ou la rive, tout près
 		if (N < Note) { Note = N; Mieux = Centre; }
@@ -864,8 +887,8 @@ void UVCBayouSousSysteme::TickMarche(float Dt)
 	const float Pied = P.Z - C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() / 100.f;
 	const float Eau = FMath::Clamp(-Pied, 0.f, 1.5f);
 	Remous = FMath::FInterpTo(Remous, (Eau > 0.03f && Eau < 1.3f) ? FMath::Clamp(float(M->Velocity.Size2D()) / 160.f, 0.12f, 1.f) : 0.f, Dt, 2.f);
-	const bool bBord = P.X < 3 || P.Y < 3 || P.X > (NX - 1) * Pas - 3 || P.Y > (NY - 1) * Pas - 3;
-	if (M->MovementMode == MOVE_Walking || M->MovementMode == MOVE_Falling)
+	const bool bBord = !VCBayouRepere::Zone.bMonde && (P.X < 3 || P.Y < 3 || P.X > (NX - 1) * Pas - 3 || P.Y > (NY - 1) * Pas - 3);
+	if (SurPlace() && (M->MovementMode == MOVE_Walking || M->MovementMode == MOVE_Falling))
 	{
 		if (Eau > 0.92f || bBord)
 		{
@@ -1211,11 +1234,13 @@ void UVCBayouSousSysteme::TickSons(float Dt)
 {
 	// les fonds suivent l'heure ; les fichiers sont déjà réglés entre eux (tools/bayou_sons.py), les volumes glissent d'une valeur à l'autre
 	const float Jour = Courbe({ { 6.f, 0.f }, { 7.5f, 1.f }, { 17.8f, 1.f }, { 19.f, 0.f } }, Heure);
+	const float Pres = VCBayouRepere::Zone.bMonde && PC.IsValid() && PC->PlayerCameraManager
+		? 1.f - FMath::Clamp(float(VCBayouRepere::Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) / 80.0), 0.f, 1.f) : 1.f;
 	auto Volume = [&](const TCHAR* N, float V, float Ton = 1.f)
 	{
 		UAudioComponent* C = Boucles.FindRef(N);
 		if (!C) return;
-		V *= CVarVolumeBayou.GetValueOnGameThread();
+		V *= CVarVolumeBayou.GetValueOnGameThread() * Pres;
 		if (V > 0.005f && !C->IsPlaying()) C->Play();
 		if (C->IsPlaying()) { C->SetVolumeMultiplier(FMath::Max(0.001f, FMath::FInterpTo(C->VolumeMultiplier, V, Dt, 1.2f))); C->SetPitchMultiplier(Ton); }
 	};
@@ -1233,7 +1258,7 @@ void UVCBayouSousSysteme::TickSons(float Dt)
 	Volume(TEXT("bayou_moteur_0"), bABord ? 0.45f + 0.15f * FMath::Abs(BV) : 0.f, 0.72f + 0.17f * FMath::Abs(BV));
 
 	// les cris : ceux de l'heure qu'il est, jamais deux fois le même de suite, plus serrés à l'aube qu'en plein jour
-	if ((ProchainCri -= Dt) > 0.f) return;
+	if ((ProchainCri -= Dt) > 0.f || Pres < 0.3f) return;
 	static const TCHAR* AUBE[] = { TEXT("bayou_tourterelle_0"), TEXT("bayou_cardinal_0"), TEXT("bayou_moqueur_0"), TEXT("bayou_cardinal_0"), TEXT("bayou_tourterelle_0"), TEXT("bayou_heron_0") };
 	static const TCHAR* MIDI[] = { TEXT("bayou_cigale_0"), TEXT("bayou_moqueur_0"), TEXT("bayou_pic_0"), TEXT("bayou_cardinal_0"), TEXT("bayou_heron_0"), TEXT("bayou_cigale_0") };
 	static const TCHAR* SOIR[] = { TEXT("bayou_tourterelle_0"), TEXT("bayou_ouaouaron_0"), TEXT("bayou_heron_0"), TEXT("bayou_plouf_0"), TEXT("bayou_moqueur_0"), TEXT("bayou_ouaouaron_1") };

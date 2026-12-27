@@ -415,7 +415,7 @@ void UVCCarteSousSysteme::Installer(UWorld* W)
 	Ecran.Reset();
 	Monde = W;
 	const FString N = W->GetName();
-	Courante = N.Contains(TEXT("L_Bayou")) ? 1 : N.Contains(TEXT("L_GardenDistrict")) ? 2 : N.Contains(TEXT("L_VieuxCarre")) ? 0 : -1;
+	Courante = N.Contains(TEXT("L_Bayou")) ? 1 : N.Contains(TEXT("L_GardenDistrict")) ? 2 : N.Contains(TEXT("L_VieuxCarre")) || N.Contains(TEXT("L_Monde")) ? 0 : -1;
 	Nom = Sous = Candidat = Present = FString();
 	TNom = 100.f;
 	Depuis = 0.0;

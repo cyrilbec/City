@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VCBayouRepere.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCRituel.generated.h"
 
@@ -43,6 +44,9 @@ class VCBAYOU_API UVCRituelSousSysteme : public UTickableWorldSubsystem
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void OnWorldBeginPlay(UWorld& W) override;
+
+	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
+	void Installer(UWorld& W);
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
 
@@ -58,7 +62,7 @@ private:
 	void Animer(float Dt);
 	void Flammes(float Dt, const FVector& Camera);
 	void Finir(int32 Rang);                       // pose finale d'une personne : mélange vers le calme, tête
-	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
+	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
 	UStaticMeshComponent* Piece(const TCHAR* Nom, USceneComponent* Parent, const FVector& Pos, bool bOmbre = true);
 	UInstancedStaticMeshComponent* Copies(const TCHAR* Nom, bool bOmbre, bool bRayons);
 	UPointLightComponent* Lampe(const FVector& PlanPos, float Rayon, float Kelvin, float Vol, bool bOmbre);

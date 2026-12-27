@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VCBayouRepere.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCBayou.generated.h"
 
@@ -46,6 +47,9 @@ class VCBAYOU_API UVCBayouSousSysteme : public UTickableWorldSubsystem
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void OnWorldBeginPlay(UWorld& W) override;
+
+	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
+	void Installer(UWorld& W);
 	virtual void Deinitialize() override;
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
@@ -85,12 +89,13 @@ private:
 	void Semer();
 	float Sol(double X, double Y) const;         // hauteur du sol, m
 	bool Tronc(double X, double Y) const;
-	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
-	static FVector Plan(const FVector& U) { return FVector(U.X / 100.0, -U.Y / 100.0, U.Z / 100.0); }
+	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
+	static FVector Plan(const FVector& U) { return VCBayouRepere::Plan(U); }
 	UStaticMeshComponent* Piece(const TCHAR* Nom, USceneComponent* Parent);
 	UInstancedStaticMeshComponent* Copies(const FString& Nom, float Loin, bool bOmbre, bool bRayons);
 
 	void TickHeure(float Dt);
+	bool SurPlace() const;              // dans l'emprise (toujours vrai sur sa carte)
 	void TickBarque(float Dt);
 	void TickMarche(float Dt);
 	void TickBetes(float Dt);

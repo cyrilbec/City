@@ -198,6 +198,23 @@ But : ajouter un hameau = remplir une fiche et lancer une commande, qui ne refai
 
 Preuve à la fin de C1 : un hameau d’essai ajouté par sa seule fiche, durée mesurée.
 
+### Zones faites à part et posées dans la grande carte (C2)
+
+Une zone garde son plan et son greffon ; `unreal/VieuxCarre/Data/zones.json` dit où elle se trouve dans `L_Monde` (`VCZones.h`).
+Sur sa propre carte, rien ne change. **La carte se plie à la zone**, comme au Vieux Carré :
+
+| Clé | Effet |
+|---|---|
+| `u`, `v`, `z`, `cap` | origine du plan de la zone, dans le repère de la ville (mètres, degrés en sens direct) |
+| `emprise`, `fondu`, `creux` | rien de la carte n'est construit dedans ; son terrain rejoint le sol de la zone sur `fondu` mètres et passe `creux` mètres dessous |
+| `sol`, `eau` | zone à relief propre (grille des hauteurs) : le terrain de la carte la suit, l'eau autour descend à son niveau |
+| `maillages` | maillages cuits de la zone, posés par `unreal/scripts/socle.py` |
+| `rayon` | distance à laquelle le greffon pose le contenu (retiré ou mis en sommeil au-delà) |
+| `raccords` | points d'où partent les chemins vers le réseau |
+
+Après un changement de la fiche : `python tools/socle.py --a-blanc`, puis `python tools/socle.py --unreal`. Le ciel, l'heure et la
+météo sont ceux de la ville ; une zone ne garde que ses lampes et ses scènes. Voyage rapide : le menu reste dans `L_Monde` pour les zones posées.
+
 ### Points d'intérêt
 
 Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt partout ». Des lieux à découvrir et des scènes de vie, sans histoire ni mission.

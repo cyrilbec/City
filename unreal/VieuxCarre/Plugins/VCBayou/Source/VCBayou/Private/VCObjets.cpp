@@ -1,5 +1,6 @@
 // Voir VCObjets.h.
 #include "VCObjets.h"
+#include "VCBayouRepere.h"
 
 #include "Animation/AnimSequence.h"
 #include "Camera/CameraActor.h"
@@ -40,7 +41,7 @@ namespace
 {
 	const TCHAR* JEU = TEXT("/Game/Modeles/Secteur");
 
-	FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
+	FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
 	/** Point du repère des fiches (x devant, y à gauche, z haut, mètres) vers le repère du maillage (cm). */
 	FVector Mm(const TArray<TSharedPtr<FJsonValue>>& A) { return A.Num() > 2 ? FVector(A[0]->AsNumber(), -A[1]->AsNumber(), A[2]->AsNumber()) * 100.0 : FVector::ZeroVector; }
 
@@ -96,7 +97,7 @@ bool UVCObjetsSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
 void UVCObjetsSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
-	if (!W.GetMapName().Contains(TEXT("L_Bayou"))) { bActif = false; return; }
+	if (!VCBayouRepere::Ici(&W)) { bActif = false; return; }
 	bMoi = true;
 	if (FParse::Value(FCommandLine::Get(), TEXT("VCObjetsEssai="), Dossier))
 	{
@@ -152,7 +153,7 @@ double UVCObjetsSousSysteme::Sol(double X, double Y) const
 	if (const ACharacter* C = Camille()) Q.AddIgnoredActor(C);
 	FHitResult H;
 	const FVector A = Ue(FVector(X, Y, 2.6));
-	if (GetWorld()->LineTraceSingleByObjectType(H, A, A - FVector(0, 0, 600), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) return H.ImpactPoint.Z / 100.0;
+	if (GetWorld()->LineTraceSingleByObjectType(H, A, A - FVector(0, 0, 600), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) return VCBayouRepere::Plan(H.ImpactPoint).Z;
 	const UVCBayouSousSysteme* B = GetWorld()->GetSubsystem<UVCBayouSousSysteme>();
 	return B ? B->Sol(X, Y) : 0.0;
 }
@@ -636,7 +637,7 @@ bool UVCObjetsSousSysteme::Lancer(int32 I, const FString& Geste, bool bAligner)
 		if (!Evaluer(*C, Geste, G->Duree)) return false;
 		const FTransform Comp = M->GetComponentTransform();
 		const FVector But = (ObjetRel(*C) * Comp).GetLocation();
-		const double Z = Sol(But.X / 100.0, -But.Y / 100.0);
+		const double Z = Sol(VCBayouRepere::Plan(But).X, VCBayouRepere::Plan(But).Y);
 		FCollisionQueryParams Q(SCENE_QUERY_STAT(VCObjetsPoser), false, P);
 		Q.AddIgnoredActor(O.Acteur.Get());
 		const bool bEncombre = GetWorld()->OverlapBlockingTestByChannel(FVector(But.X, But.Y, Z * 100.0 + 35.0), FQuat::Identity, ECC_WorldDynamic, FCollisionShape::MakeBox(FVector(18, 18, 14)), Q);
@@ -940,7 +941,7 @@ void UVCObjetsSousSysteme::Terminer()
 	{
 		// l'objet touche le sol là où il est arrivé
 		FVector L = O.Racine->GetComponentLocation();
-		const double Z = Sol(L.X / 100.0, -L.Y / 100.0);
+		const double Z = Sol(VCBayouRepere::Plan(L).X, VCBayouRepere::Plan(L).Y);
 		O.Racine->SetWorldLocationAndRotation(FVector(L.X, L.Y, Z * 100.0), FRotator(0.f, O.Racine->GetComponentRotation().Yaw, 0.f));
 		O.Acteur->SetActorEnableCollision(true);
 		Porte_ = INDEX_NONE;
@@ -1147,7 +1148,7 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 				const float Az = FMath::DegreesToRadians(Nombre(V, TEXT("joueur_az"), 90.0));
 				const FVector D = O.TransformVectorNoScale(FVector(FMath::Cos(Az), FMath::Sin(Az), 0)) * Nombre(V, TEXT("joueur_dist"), 1.0) * 100.0;
 				const FVector J = O.GetLocation() + D;
-				const double Z = Sol(J.X / 100.0, -J.Y / 100.0);
+				const double Z = Sol(VCBayouRepere::Plan(J).X, VCBayouRepere::Plan(J).Y);
 				P->TeleportTo(FVector(J.X, J.Y, Z * 100.0 + P->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0), FRotator(0.f, (-D).Rotation().Yaw, 0.f), false, true);
 				PC->SetControlRotation(FRotator(0.f, (-D).Rotation().Yaw, 0.f));
 			}

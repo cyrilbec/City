@@ -5,6 +5,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "VCBayouRepere.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "VCFaune.generated.h"
 
@@ -72,6 +73,9 @@ class VCBAYOU_API UVCFauneSousSysteme : public UTickableWorldSubsystem
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void OnWorldBeginPlay(UWorld& W) override;
+
+	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
+	void Installer(UWorld& W);
 	virtual void Deinitialize() override;
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
@@ -107,8 +111,8 @@ private:
 	float Sol(const FVCIndividu& B, double X, double Y, double ZRef) const;          // hauteur du sol (planches comprises), m
 	bool Permis(const FVCIndividu& B, const FVector& Ou, float& Z) const;
 	bool Barre(const FVCIndividu& B, const FVector& De, const FVector& A) const;
-	static FVector Ue(const FVector& P) { return FVector(P.X * 100.0, -P.Y * 100.0, P.Z * 100.0); }
-	static FVector Plan(const FVector& U) { return FVector(U.X / 100.0, -U.Y / 100.0, U.Z / 100.0); }
+	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
+	static FVector Plan(const FVector& U) { return VCBayouRepere::Plan(U); }
 
 	void Sonner(FVCIndividu& B, FName Evenement);
 	UAnimSequence* Sequence(int32 Esp, FName Clip);

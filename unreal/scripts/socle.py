@@ -684,6 +684,38 @@ def fixes():
             acteurs().spawn_actor_from_class(classe, unreal.Vector(0, 0, 0)).set_actor_label("socle_fixe_" + nom)
 
 
+def zones_posees():
+    """Maillages des zones faites à part (Data/zones.json), posés à leur place ; le reste d'une zone est posé en jeu par son greffon.
+    Les points (u, v) sont dans le repère de la ville, cap en degrés, sens direct."""
+    present = {str(d.get_editor_property("label")) for d in descs_du_niveau()}
+    for ident, z in lire(PROJET / "Data" / "zones.json", {"zones": {}})["zones"].items():
+        m = z.get("maillages")
+        if not z.get("actif") or not m:
+            continue
+        n = 0
+        for chemin in EAL.list_assets(m["dossier"], recursive=False):
+            nom = chemin.rsplit("/", 1)[-1].split(".")[0]
+            court = nom[3:] if nom.startswith("SM_") else nom
+            label = f"socle_fixe_zone_{ident}_{court}"
+            if not court.startswith(tuple(m["debuts"])) or court in m.get("sauf", []) or label in present:
+                continue
+            actif = unreal.load_asset(chemin)
+            if not isinstance(actif, unreal.StaticMesh):
+                continue
+            a = acteurs().spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(100 * z["u"], -100 * z["v"], 100 * z["z"]),
+                                                unreal.Rotator(roll=0, pitch=0, yaw=-z["cap"]))
+            a.set_actor_label(label)
+            a.set_folder_path("Zones/" + ident)
+            c = a.get_component_by_class(unreal.StaticMeshComponent)
+            c.set_static_mesh(actif)
+            c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+            if court in m.get("sans_collision", []):
+                c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+                c.set_editor_property("cast_shadow", False)
+            n += 1
+        log("zone", ident, ":", n, "maillages posés")
+
+
 def regle_lointains():
     """Vues lointaines (HLOD) : couche instanciée, cases de 512 m ; la couche « fusionnée » (parente) n'est pas construite."""
     for o in unreal.ObjectIterator(unreal.WorldPartitionRuntimeHashSet):
@@ -752,6 +784,7 @@ def niveau():
     log("blocs à poser :", len(a_faire), "sur", len(MAN["blocs"]))
     regle_lointains()
     fixes()
+    zones_posees()
     for k, ident in enumerate(a_faire, 1):
         pose_bloc(ident)
         ETAT["blocs"][ident] = empreintes_de(ident)

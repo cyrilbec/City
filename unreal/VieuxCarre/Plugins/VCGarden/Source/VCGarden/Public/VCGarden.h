@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "VCZones.h"
 #include "VCGarden.generated.h"
 
 class ACharacter;
@@ -108,6 +109,9 @@ public:
 	float LireHeure() const { return Heure; }
 	/** Aucun essai en cours, aucun titre à l'écran. */
 	bool Libre() const { return IVue < 0 && TTitre > 6.5f; }
+	/** Le quartier est-il posé ? Dans la grande carte, il ne l'est que près du joueur. */
+	bool Posee() const { return Porteur != nullptr; }
+	const FVCZone& LaZone() const { return Zone; }
 	void Annoncer(const FString& T, const FString& S) { Titre = T; SousTitre = S; TTitre = 0.f; }
 	/** Scènes animées : la calèche attend pendant une fête ; le bal occupe la chaussée et le trottoir devant les maisons. */
 	void Ceder(bool bCaleche, bool bBal);
@@ -115,8 +119,13 @@ public:
 	float TitreAlpha() const;
 
 private:
+	// Ue : repère de la zone (composants attachés au porteur) ; Monde : position dans le monde ; Plan : d'un point du monde au plan de la zone.
 	static FVector Ue(double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); }
-	static FVector Plan(const FVector& U) { return FVector(U.X / 100.0, -U.Y / 100.0, U.Z / 100.0); }
+	FVector Monde(double X, double Y, double Z) const { return Zone.Monde(Ue(X, Y, Z)); }
+	FVector Plan(const FVector& U) const { const FVector L = Zone.Local(U); return FVector(L.X / 100.0, -L.Y / 100.0, L.Z / 100.0); }
+	void Poser();
+	void Retirer();
+	FVCZone Zone;
 
 	UStaticMeshComponent* Piece(const FString& Nom, USceneComponent* Parent, const FTransform& T = FTransform::Identity);
 	UBoxComponent* Boite(const TArray<double>& Q, AActor* A);
@@ -133,6 +142,7 @@ private:
 	void PoserCycliste(AActor* Velo, const FString& Perso);
 
 	void TickHeure(float Dt);
+	void TickHeureMonde(float Nuit);
 	void TickTram(float Dt);
 	void TickPortes(float Dt);
 	void TickVie(float Dt);
@@ -176,6 +186,7 @@ private:
 	TArray<FVector2D> Transversales;                          // chaussées des rues transversales (x0, x1), m
 	struct FLieuG { FString Nom, Texte; FVector2D P; bool bVu = false; };
 	TArray<FLieuG> Lieux;
+	bool bLieuxLus = false;
 	int32 Trouves = 0;
 	float TTitre = 1e3f, Horloge = 0.f, Heure = 9.5f, ProchainCri = 2.f, Dedans = 0.f, NuitEcrite = -1.f;
 	int32 ABord = INDEX_NONE, Assis = INDEX_NONE;             // voiture occupée ; siège

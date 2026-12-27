@@ -1,0 +1,30 @@
+{
+ "note": "Zones faites à part et posées dans la grande carte (docs/CARTE.md, lot C2). u, v, z : place de l'origine du plan de la zone, en mètres dans le repère de la ville ; cap : degrés, sens direct vu de dessus ; emprise : x0, y0, x1, y1 dans le plan de la zone ; fondu : largeur où le terrain de la carte rejoint celui de la zone ; rayon : distance à laquelle le contenu est posé ; raccords : points du plan d'où partent les chemins vers le réseau de la carte. sol : grille des hauteurs de la zone ; maillages : ceux de sa carte à poser dans L_Monde. Lu par tools/socle_export.py et par les greffons (VCZones.h).",
+ "zones": {
+  "bayou": {
+   "actif": true,
+   "numero": 12,
+   "u": 902.0, "v": 1242.0, "z": 0.0, "cap": 0,
+   "emprise": [0, 0, 1000, 800],
+   "eau": true,
+   "sol": "Data/bayou/grille.bin",
+   "creux": 0.6,
+   "fondu": 90,
+   "rayon": 500,
+   "maillages": {"dossier": "/Game/Bayou/Maillages", "debuts": ["sol_", "eau", "village_", "pont", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane"],
+                 "sauf": ["sol_loin"], "sans_collision": ["eau"]},
+   "raccords": [[228, -12], [588, -12], [-12, 340]]
+  },
+  "garden": {
+   "actif": true,
+   "numero": 13,
+   "u": -1133.0, "v": 1365.0, "z": 5.4, "cap": -30.0,
+   "emprise": [-268, -136, 272, 125],
+   "eau": false,
+   "creux": 0.25,
+   "fondu": 70,
+   "rayon": 500,
+   "raccords": [[-214, -12], [214, -12], [0, 94], [0, -82]]
+  }
+ }
+}

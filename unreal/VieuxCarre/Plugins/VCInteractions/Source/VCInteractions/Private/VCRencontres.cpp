@@ -666,7 +666,8 @@ void UVCRencontres::Charger()
 	for (const auto& Paire : O->Values)
 	{
 		const FString Niveau(*Paire.Key);
-		if (!Carte.Contains(Niveau)) continue;
+		// la grande carte contient la ville à sa place d'origine : ses rencontres y valent
+		if (!Carte.Contains(Niveau) && !(Niveau.Contains(TEXT("L_VieuxCarre")) && Carte.Contains(TEXT("L_Monde")))) continue;
 		for (const TSharedPtr<FJsonValue>& V : Paire.Value->AsArray())
 		{
 			const TSharedPtr<FJsonObject> C = V->AsObject();
