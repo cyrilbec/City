@@ -690,6 +690,9 @@ def _corrige(arm, act, objet, roule, ferme):
         if ferme:                                  # au premier tour il y a trop à céder : la paume quitterait sa prise
             borne_torsion(poses, sq, c)
 
+    for c in "dg":
+        decroise(poses, sq, c)
+
     # ---- écriture
     touches = sorted({b for f in poses for b in f.touches})
     avant_q = {}
@@ -773,6 +776,31 @@ def borne_torsion(poses, sq, c, limite=math.radians(108)):
     for f, b, t in zip(poses, axes, cede):
         if abs(t) > 1e-3:
             f.place(N[f"main_{c}"], Quaternion(b, float(t)) @ f.rot(N[f"main_{c}"]))
+
+
+def decroise(poses, sq, c):
+    """La main passe à travers l'avant-bras d'en face : le poignet s'en écarte de ce qu'il faut (quelques millimètres à un
+    ou deux centimètres), sans à-coup. La main garde son orientation."""
+    N, o = sq.N, "g" if c == "d" else "d"
+    rayon = (C.RAYONS["main"] + C.RAYONS["avant-bras"]) * sq.h - .05           # le contrôle refuse à partir de 6 cm
+    pousse = []
+    for f in poses:
+        H, M, E, W = (f.pos(N[x]) for x in (f"main_{c}", f"majeur_{c}", f"avant_{o}", f"main_{o}"))
+        d = min((H.lerp(M, t / 4) - E.lerp(W, u / 12) for t in range(5) for u in range(13)), key=lambda v: v.length)
+        pousse.append(list(d.normalized() * (rayon - d.length)) if 1e-4 < d.length < rayon else [0.0, 0.0, 0.0])
+    if not np.any(pousse):
+        return
+    for f, v in zip(poses, lisse(np.array(pousse), 1.2) * 1.3):
+        v = Vector(v)
+        if v.length < .002:
+            continue
+        S, E, H = (f.pos(N[x]) for x in (f"bras_{c}", f"avant_{c}", f"main_{c}"))
+        E2, H2 = deux_os(S, H + v, (E - S).length, (H - E).length, perp(E - S, (H - S).normalized()))
+        garde = f.rot(N[f"main_{c}"])
+        f.place(N[f"bras_{c}"], (E - S).rotation_difference(E2 - S) @ f.rot(N[f"bras_{c}"]))
+        E, H = f.pos(N[f"avant_{c}"]), f.pos(N[f"main_{c}"])
+        f.place(N[f"avant_{c}"], (H - E).rotation_difference(H2 - E) @ f.rot(N[f"avant_{c}"]))
+        f.place(N[f"main_{c}"], garde)
 
 
 def charniere(poses, sq, c, jeu=math.radians(14)):
