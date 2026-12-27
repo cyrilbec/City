@@ -934,7 +934,7 @@ def main():
     dossier_fbx = os.path.join(o.out, "unreal")
     if o.fbx:
         fbx(os.path.join(dossier_fbx, f"SK_{o.personnage}.fbx"), [arm, *corps], False)
-    pire, total, bilans = [], 0, []
+    pire, total, bilans, ecrits = [], 0, [], []
     for nom in noms:
         fiche, modele = fiche_de(nom, base, variantes)
         liste = [g for g in gestes[modele] if any(fnmatch.fnmatch(g["id"], m) for m in motifs)]
@@ -1015,7 +1015,7 @@ def main():
                         for x in arme:                      # lancée : après le lâcher, c'est au jeu de la faire voler
                             x.hide_render = bool(g.get("sans_objet")) or (parti is not None and g["famille"] != "transport" and u * g["duree_s"] > parti + .05)
                         applique(rig, basis, loc)
-                        anime_arme(arme, fiche, g, u * g["duree_s"], sc)
+                        anime_arme(arme, fiche, g, u * g["duree_s"], *([sc] if g.get("souple") else []))
                         racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
                         montre_accessoire(sc, u * g["duree_s"], autres, racine_autre)
                         cadre(cam, rig, vue, g)
@@ -1029,7 +1029,7 @@ def main():
                 err = max([err, *e.values()])
                 mains_.update(k_ for k_, v_ in e.items() if v_ > .03)
                 applique(rig, basis, loc)
-                anime_arme(arme, fiche, g, moment, sc)
+                anime_arme(arme, fiche, g, moment, *([sc] if g.get("souple") else []))
                 racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
                 montre_accessoire(sc, moment, autres, racine_autre)
                 cadre(cam, rig, o.vue, g)
@@ -1052,6 +1052,7 @@ def main():
             bpy.context.view_layer.objects.active = arm
             bpy.ops.export_scene.gltf(filepath=os.path.join(o.out, f"A_{nom}.glb"), export_format="GLB", use_selection=True, export_animations=True,
                                       export_animation_mode="NLA_TRACKS", export_force_sampling=True, export_optimize_animation_size=True)
+            ecrits.append(os.path.join(o.out, f"A_{nom}.glb"))
             for piste, act in pistes:
                 arm.animation_data.nla_tracks.remove(piste)
                 bpy.data.actions.remove(act)
@@ -1070,6 +1071,10 @@ def main():
     print(f"TOTAL {total} gestes ; {len(pire)} avec une main à plus de 3 cm de sa prise")
     for e, nom, g in pire[:40]:
         print(f"HORS_PORTEE {e} cm {nom} {g}")
+    if ecrits:                                           # docs/ANIMATIONS_GARDE_FOUS.md : un geste refusé n'est pas fini
+        import controle_anim
+        if not controle_anim.controle(ecrits):
+            sys.exit("GARDE-FOU : des gestes sont refusés")
 
 
 if __name__ == "__main__":
