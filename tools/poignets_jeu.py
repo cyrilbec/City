@@ -5,7 +5,8 @@
 Mêmes définitions que `blender/controle_anim.py` (docs/ANIMATIONS_GARDE_FOUS.md) : poignet plié = angle avant-bras / doigts au-delà de celui du repos ;
 pronation = torsion de la paume depuis le neutre, zéro pris dans le repère du coude. En plus, pour la peau : « vrille » = torsion de la main par rapport
 à l'os de l'avant-bras, et part que les os de vrille en reprennent. Trois squelettes : S le personnage des gestes (Rocketbox), M le mannequin qui
-recopie sa pose, C Camille telle qu'affichée.
+recopie sa pose, C Camille telle qu'affichée. Essai du système générique (-VCGeneriqueEssai) : S le passant Rocketbox affiché, M la source du geste,
+C Camille ou Rémy affiché.
 """
 import json
 import math
@@ -133,7 +134,7 @@ def analyse(chemin):
     if chemin.is_dir():
         chemin = chemin / "os.txt"
     repos, images = lire(chemin)
-    refs = {(s, c): reference(repos, s, c) for s in range(3) for c in range(2)}
+    refs = {(s, c): reference(repos, s, c) for s in range(3) for c in range(2) if (s, c, AVANT) in repos}
     suite = []
     for im in images:
         m = {}
@@ -155,7 +156,7 @@ def resume(suite, apres_s=0.0):
             for c, m in enumerate(deux):
                 d = r.setdefault(cle, {}).setdefault(s, [dict(), dict()])[c]
                 for k, v in m.items():
-                    if abs(v) > abs(d.get(k, 0.0)):
+                    if k not in d or abs(v) > abs(d[k]):
                         d[k] = v
     return r
 

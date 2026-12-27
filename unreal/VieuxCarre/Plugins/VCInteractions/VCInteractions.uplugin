@@ -25,6 +25,7 @@
 	],
 	"Plugins": [
 		{ "Name": "VCAnimaux", "Enabled": true },
-		{ "Name": "VCReglages", "Enabled": true }
+		{ "Name": "VCReglages", "Enabled": true },
+		{ "Name": "IKRig", "Enabled": true }
 	]
 }

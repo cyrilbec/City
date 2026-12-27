@@ -38,7 +38,10 @@ encore à la borne ; doigts non fermés sur l’objet).
 
 Gestes rangés par famille de prise (fiche de l’objet : famille, points de prise, actions), faits une fois, adaptés à chaque personnage par le jeu ;
 un geste propre à un objet peut remplacer celui de la famille. Essai : caisse, seau, chaise sur Camille, Rémy et un passant, puis la carabine à
-levier (branchée par la session « Armes »). L’utilisateur juge en images avant toute migration. Doc prévue : `docs/ANIMATIONS_GENERIQUES.md`.
+levier (branchée par la session « Armes »). L’utilisateur juge en images avant toute migration. Doc : `docs/ANIMATIONS_GENERIQUES.md`.
+**Essai terminé le 27/12**, éteint sans `vc.generique 1`. **À juger par l’utilisateur** : `out/anim_generique/essai.png` et, face à la voie native
+d’Unreal, `out/anim_generique/comparaison.png`. Gestes actuels du village vérifiés inchangés. Restent : robe de Camille qui traverse le seau,
+avant-bras dans la caisse, jeu non essayé au clavier, jeu empaqueté, armes (format seul). Carte d’essai rapide : `/Game/Essais/L_EssaiAnim`.
 
 ## 1. Route du fleuve
 

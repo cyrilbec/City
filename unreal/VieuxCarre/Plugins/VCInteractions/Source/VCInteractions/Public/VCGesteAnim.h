@@ -8,6 +8,7 @@
 
 class UAnimSequence;
 class USkeletalMeshComponent;
+struct FVCNatif;
 
 /** Retouches demandées, dans le repère du composant (cm ; les personnages regardent +Y). */
 struct FVCGeste
@@ -47,6 +48,7 @@ public:
 	float T0 = 0.f, T1 = 0.f, Melange = 1.f, DureeFondu = 0.4f, V0 = 1.f, V1 = 1.f;
 	TWeakObjectPtr<USkeletalMeshComponent> Source;
 	float PoidsReport = 0.f;
+	TSharedPtr<FVCNatif> Natif;                 // comparaison seulement (VCNatif.h) : nul en jeu
 
 protected:
 	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;

@@ -1,0 +1,38 @@
+{
+ "_": "Fiches d'objets : famille de prise, points des mains et d'assise (cm, repere du maillage Unreal : x devant, y a droite, z en haut), poids, actions, qui. Format : docs/ANIMATIONS_GENERIQUES.md.",
+ "objets": {
+  "caisse": {
+   "famille": "caisse", "maillage": "/Game/Modeles/Secteur/secteur_caisse/SM_secteur_caisse", "origine": [0, 30.6, 16.9], "poids_kg": 14, "qui": ["adulte"],
+   "actions": ["prendre", "porter", "poser", "ouvrir"],
+   "prises": {"droite": {"p": [0, 30.6, 16.9], "forme": "poing"}, "gauche": {"p": [0, -30.6, 16.9], "forme": "poing"},
+              "moraillon": {"p": [-19.2, 0, 33], "forme": "pince", "piece": "couvercle"}},
+   "pieces": {"couvercle": {"maillage": "/Game/Modeles/Secteur/secteur_caisse/SM_secteur_caisse_couvercle", "pivot": [19, 0, 31.2], "axe": [0, 1, 0], "angle": 100, "temps": [0.9, 1.8]}}
+  },
+  "petite_caisse": {
+   "famille": "caisse", "maillage": "/Game/Modeles/Secteur/secteur_caisse/SM_secteur_caisse", "echelle": 0.65, "poids_kg": 4, "qui": ["adulte"],
+   "actions": ["prendre", "porter", "poser"],
+   "parties": [{"maillage": "/Game/Modeles/Secteur/secteur_caisse/SM_secteur_caisse_couvercle", "p": [19, 0, 31.2]}],
+   "prises": {"droite": {"p": [0, 30.6, 16.9], "forme": "poing"}, "gauche": {"p": [0, -30.6, 16.9], "forme": "poing"}}
+  },
+  "seau": {
+   "famille": "anse", "maillage": "/Game/Modeles/Secteur/secteur_seau/SM_secteur_seau", "origine": [0, 0, 44.5], "poids_kg": 8, "qui": ["adulte"], "rond": true,
+   "parties": [{"maillage": "/Game/Modeles/Secteur/secteur_seau/SM_secteur_seau_anse", "p": [0, 0, 30.3]}],
+   "actions": ["prendre", "porter", "poser"],
+   "prises": {"droite": {"p": [0, 0, 44.5], "forme": "anse"}}
+  },
+  "lanterne": {
+   "famille": "anse", "maillage": "/Game/Modeles/Secteur/secteur_lanterne/SM_secteur_lanterne", "poids_kg": 1.5, "qui": ["adulte"], "rond": true,
+   "actions": ["prendre", "porter", "poser"],
+   "parties": [{"maillage": "/Game/Modeles/Secteur/secteur_lanterne/SM_secteur_lanterne_anse", "p": [0, 0, 24.5]}, {"maillage": "/Game/Modeles/Secteur/secteur_lanterne/SM_secteur_lanterne_globe", "p": [0, 0, 11]}, {"maillage": "/Game/Modeles/Secteur/secteur_lanterne/SM_secteur_lanterne_molette", "p": [0, 11.4, 9.8]}],
+   "prises": {"droite": {"p": [0, 0, 40.2], "forme": "anse"}}
+  },
+  "banc": {
+   "famille": "siege", "maillage": "/Game/Modeles/Secteur/secteur_banc/SM_secteur_banc", "poids_kg": 25, "qui": ["adulte", "enfant"],
+   "actions": ["asseoir", "lever"], "assise": [0, 0, 46]
+  },
+  "chaise": {
+   "famille": "siege", "maillage": "/Game/Modeles/Secteur/secteur_chaise/SM_secteur_chaise", "poids_kg": 5, "qui": ["adulte", "enfant"],
+   "actions": ["asseoir", "lever"], "assise": [4.8, 0, 47.1]
+  }
+ }
+}

@@ -1,5 +1,8 @@
 // Voir VCGesteAnim.h.
 #include "VCGesteAnim.h"
+#include "VCBras.h"
+#include "VCNatif.h"
+#include "VCCorps.h"
 
 #include "Animation/AnimInstanceProxy.h"
 #include "Animation/AnimSequence.h"
@@ -79,6 +82,13 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 	const USkeletalMesh* Lu = nullptr;
 	const USkeletalMesh* LuSrc = nullptr;
 	TArray<FTransform> Src;
+	TSharedPtr<FVCNatif> Natif;                // comparaison : report par l'IK Retargeter
+	// bras et doigts posés d'après une consigne (VCBras), comme le nœud d'ABP_Camille : passants du système générique
+	FVCBrasSolveur Bras;
+	const USkeletalMesh* BrasLu = nullptr;
+	FVCBrasConsigne Consigne;
+	bool bConsigne = false;
+	float LimPli = 70.f, LimPron = 90.f, Pas = 0.f;
 
 	// pose de travail : locale et composant, indices du squelette du maillage
 	TArray<FTransform> L, C;
@@ -96,6 +106,14 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 			Lu = Moi->GetSkeletalMeshAsset();
 			if (Lu) Carte.Lire(Lu->GetRefSkeleton());
 		}
+		Pas = Dt;
+		bConsigne = VCBras::Lire(Moi, Consigne, LimPli, LimPron);
+		if (bConsigne && Lu && BrasLu != Lu)
+		{
+			BrasLu = Lu;
+			Bras.Preparer(Lu->GetRefSkeleton());
+		}
+		Natif = A->Natif;
 		PR = 0.f;
 		if (const USkeletalMeshComponent* S = A->Source.Get(); S && S->GetSkeletalMeshAsset() && A->PoidsReport > 0.f)
 		{
@@ -202,6 +220,22 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 	void Reports()
 	{
 		if (PR <= 0.001f || !Carte.bOk) return;
+		VCChrono::FMesure Mesure(Natif && Natif->SaitReporter() ? VCChrono::ReportNatif : VCChrono::ReportMaison);
+		if (Natif && Natif->SaitReporter())
+		{
+			TArray<FTransform> T;
+			if (!Natif->Reporter(Src, Pas, T) || T.Num() != C.Num()) return;
+			for (int32 i = 1; i < C.Num(); ++i)
+			{
+				FTransform M;
+				M.Blend(C[i], T[i], PR);
+				M.SetScale3D(C[i].GetScale3D());
+				C[i] = M;
+			}
+			for (int32 i = 1; i < C.Num(); ++i) L[i] = C[i].GetRelativeTransform(C[Carte.Parent[i]]);
+			Composer();
+			return;
+		}
 		auto Dir = [](const FCarte& K, int32 k, const TArray<FTransform>& T)
 		{
 			const int32 A = K.Os[k], B = SUIVANT[k] < 0 ? INDEX_NONE : K.Os[SUIVANT[k]];
@@ -247,7 +281,7 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 		const int32 Bt = Carte.Os[Bassin];
 		const FVector Pg = Pos(Carte.Os[PiedG]), Pd = Pos(Carte.Os[PiedD]);
 		const FQuat Qg = C[Carte.Os[PiedG]].GetRotation(), Qd = C[Carte.Os[PiedD]].GetRotation();
-		const bool bBas = G.Descente > 0.05f;
+		const bool bBas = FMath::Abs(G.Descente) > 0.05f;           // négative : bassin relevé (siège plus haut que celui du geste)
 		if (bBas)
 		{
 			const int32 Pa = Carte.Parent[Bt];
@@ -335,6 +369,31 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 		Composer();
 		Reports();
 		Retouches();
+		if (bConsigne && Consigne.Natif)
+		{
+			VCChrono::FMesure Mesure(VCChrono::MainsNatif);
+			TArray<int32> Changes;
+			Consigne.Natif->Tenir(Consigne, C, Changes);
+			for (int32 i = 1; i < N; ++i) L[i] = C[i].GetRelativeTransform(C[Carte.Parent[i]]);
+			Composer();
+		}
+		else if (bConsigne)
+		{
+			VCChrono::FMesure Mesure(VCChrono::MainsMaison);
+			auto Comp = [this](int32 I) { return C.IsValidIndex(I) ? C[I] : FTransform::Identity; };
+			for (int32 c = 0; c < 2; ++c)
+			{
+				TArray<TPair<int32, FTransform>> Changes;
+				Bras.Resoudre(c, Consigne.Main[c], Pas, LimPli, LimPron, Comp, Changes);
+				for (const TPair<int32, FTransform>& P_ : Changes)
+				{
+					const int32 I = P_.Key, Pa = Carte.Parent[I];
+					C[I] = P_.Value;
+					L[I] = Pa < 0 ? C[I] : C[I].GetRelativeTransform(C[Pa]);
+				}
+				Composer();
+			}
+		}
 		// os de cinématique inverse du mannequin : ils suivent les mains et les pieds (le retargeter de Camille les lit)
 		const FReferenceSkeleton& R = Lu->GetRefSkeleton();
 		auto Suivre = [&](const TCHAR* Ik, int32 Vrai)

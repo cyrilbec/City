@@ -8,6 +8,7 @@
 #include "CoreMinimal.h"
 #include "BoneContainer.h"
 #include "BoneControllers/AnimNode_SkeletalControlBase.h"
+#include "ReferenceSkeleton.h"
 #include "VCBras.generated.h"
 
 class USkeletalMeshComponent;
@@ -29,15 +30,31 @@ struct FVCMain
 	// le poignet du geste, que le coude et la prise cherchent à retrouver quand la main tient (VCBras::AnglesRel)
 	float PliVoulu = 0.f, PronVoulu = 0.f;
 	bool bPoignee = false;                      // poing fermé sur une barre : la main peut tourner autour (axe Pouce) sans lâcher
+	// doigts posés d'après la forme de la prise (VCBras::EForme), sur la pose de repos ; poids 0 : ceux de l'animation
+	int32 Forme = 0;
+	float PoidsForme = 0.f;
 };
+
+struct FVCNatif;
 
 struct FVCBrasConsigne
 {
 	FVCMain Main[2];                            // 0 gauche, 1 droite
+	// essai de comparaison seulement (VCNatif.h) : les mains sont alors placées par l'IK Rig d'Unreal et non par FVCBrasSolveur
+	TSharedPtr<FVCNatif> Natif;
 };
 
 namespace VCBras
 {
+	/** Formes de main d'une prise : au repos, poing sur une poignée, crochet sous une anse, main à plat, sur un arrondi, pince. */
+	enum EForme { Repos, Poing, Anse, Plat, Boule, Pince, NbFormes };
+	/** D'après le nom d'une fiche (« poing », « anse », « plat », « boule », « pince ») ; repos sinon. */
+	VCINTERACTIONS_API int32 FormeDe(const FString& Nom);
+	/** La consigne fraîche d'un maillage (deux images), dans le repère de son composant ; fil de jeu. */
+	VCINTERACTIONS_API bool Lire(const USkeletalMeshComponent* Maillage, FVCBrasConsigne& C, float& LimPli, float& LimPron);
+	/** La consigne n'attend pas l'image suivante : pour l'arrêter tout de suite. */
+	VCINTERACTIONS_API void Retirer(const USkeletalMeshComponent* Maillage);
+
 	/** Donne la consigne de l'image à un maillage (fil de jeu). Elle vaut deux images. */
 	VCINTERACTIONS_API void Poser(const USkeletalMeshComponent* Maillage, const FVCBrasConsigne& C);
 	/** Vrai si l'animation de ce maillage contient le nœud (sinon l'appelant garde son ancien réglage des bras). */
@@ -49,6 +66,39 @@ namespace VCBras
 	/** Charnière du coude d'après l'épaule, le coude et le poignet (normale du plan du bras). */
 	VCINTERACTIONS_API FVector Charniere(const FVector& Epaule, const FVector& Coude, const FVector& Poignet);
 }
+
+/** Le calcul des bras et des doigts, commun au nœud d'animation « VCBras » et à VCGesteAnim. Indices d'os du maillage. */
+struct VCINTERACTIONS_API FVCBrasSolveur
+{
+	struct FDoigt
+	{
+		TArray<int32> Chaine;                   // os de la main (exclue) au bout du doigt, dans l'ordre
+		int32 Os[3] = { INDEX_NONE, INDEX_NONE, INDEX_NONE };
+		FQuat Repos[3];                         // rotation locale de repos de chaque phalange
+		FVector Flexion[3];                     // axe de flexion, dans le repère de l'os parent
+		FVector Serre = FVector::ZeroVector;    // axe qui ramène la première phalange vers le majeur (repère du parent)
+		float Ecart = 0.f;                      // écart au repos avec le majeur (radians)
+		bool bOk = false;
+	};
+	struct FBras
+	{
+		int32 Haut = INDEX_NONE, Bas = INDEX_NONE, Main = INDEX_NONE, Majeur = INDEX_NONE;
+		// au repos, repère du composant
+		FQuat QHaut, QBas, QMain;
+		FVector A0, B0, N0, Doigts0, Pouce0, Neutre0;
+		float Poignet0 = 0.f;
+		float Pivot = 0.f;                      // coude tourné autour de l'axe épaule-poignet pour soulager le poignet (radians, lissé)
+		float Roule = 0.f;                      // prise tournée autour de sa barre, pour la même raison (radians, lissé)
+		FDoigt Doigts[5];                       // pouce, index, majeur, annulaire, auriculaire
+		bool bOk = false;
+	};
+	FBras Bras[2];
+	TArray<int32> Parent;
+
+	void Preparer(const FReferenceSkeleton& R);
+	/** Bras `c` (0 gauche) : `Comp(i)` rend la pose reçue (espace composant) ; les os changés sont ajoutés à `Sorties`, parents d'abord. */
+	void Resoudre(int32 c, const FVCMain& H, float Dt, float LimPli, float LimPron, TFunctionRef<FTransform(int32)> Comp, TArray<TPair<int32, FTransform>>& Sorties);
+};
 
 USTRUCT()
 struct VCINTERACTIONS_API FAnimNode_VCBras : public FAnimNode_SkeletalControlBase
@@ -64,18 +114,7 @@ struct VCINTERACTIONS_API FAnimNode_VCBras : public FAnimNode_SkeletalControlBas
 private:
 	virtual void InitializeBoneReferences(const FBoneContainer& Requis) override;
 
-	struct FBras
-	{
-		FBoneReference Haut, Bas, Main, Index, Majeur, Petit;
-		// au repos, repère du composant
-		FQuat QHaut, QBas, QMain;
-		FVector A0, B0, N0, Doigts0, Pouce0, Neutre0;
-		float Poignet0 = 0.f;
-		float Pivot = 0.f;                      // coude tourné autour de l'axe épaule-poignet pour soulager le poignet (radians, lissé)
-		float Roule = 0.f;                      // prise tournée autour de sa barre, pour la même raison (radians, lissé)
-		bool bOk = false;
-	};
-	FBras Bras[2];
+	FVCBrasSolveur Solveur;
 	FVCBrasConsigne Consigne;                   // dans le repère du composant
 	bool bConsigne = false;
 	float Dt = 0.f;

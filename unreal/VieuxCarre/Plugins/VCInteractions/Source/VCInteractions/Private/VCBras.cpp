@@ -1,5 +1,6 @@
 // Voir VCBras.h.
 #include "VCBras.h"
+#include "VCNatif.h"
 
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimInstanceProxy.h"
@@ -46,16 +47,29 @@ namespace
 	double Angle(const FVector& A, const FVector& B) { return FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(A.GetSafeNormal(), B.GetSafeNormal()), -1.0, 1.0))); }
 
 	/** Nom d'os du mannequin et du MetaHuman, sinon du Rocketbox (Bip01, espaces devenues « - » ou « _ » à l'import). */
-	FName Chercher(const FReferenceSkeleton& R, const FString& Ue, const FString& Bip)
+	int32 Chercher(const FReferenceSkeleton& R, const FString& Ue, const FString& Bip)
 	{
-		if (R.FindBoneIndex(FName(*Ue)) != INDEX_NONE) return FName(*Ue);
+		int32 I = R.FindBoneIndex(FName(*Ue));
+		if (I != INDEX_NONE) return I;
 		for (const TCHAR* Sep : { TEXT(" "), TEXT("-"), TEXT("_") })
 		{
 			const FString N = (TEXT("Bip01 ") + Bip).Replace(TEXT(" "), Sep);
-			if (R.FindBoneIndex(FName(*N)) != INDEX_NONE) return FName(*N);
+			I = R.FindBoneIndex(FName(*N));
+			if (I != INDEX_NONE) return I;
 		}
-		return NAME_None;
+		return INDEX_NONE;
 	}
+
+	// flexion des trois phalanges (degrés) des quatre doigts puis du pouce, et part de l'écart entre les doigts reprise
+	struct FForme { float Doigt[3], Pouce[3], Serre; };
+	const FForme FORMES[VCBras::NbFormes] = {
+		{ { 14, 22, 16 }, { 4, 10, 10 }, 0.35f },       // repos
+		{ { 62, 78, 48 }, { 12, 26, 30 }, 0.85f },      // poing
+		{ { 42, 80, 58 }, { 8, 14, 14 }, 0.8f },        // anse
+		{ { 8, 10, 8 }, { 0, 4, 4 }, 0.7f },            // plat
+		{ { 22, 30, 20 }, { 8, 12, 12 }, 0.4f },        // boule
+		{ { 42, 38, 24 }, { 20, 24, 16 }, 0.6f },       // pince
+	};
 }
 
 namespace VCBras
@@ -77,6 +91,24 @@ namespace VCBras
 
 	bool ALeNoeud(const USkeletalMeshComponent* Maillage) { return Maillage && Noeuds.Contains(FObjectKey(Maillage)); }
 
+	int32 FormeDe(const FString& Nom)
+	{
+		static const TCHAR* NOMS[NbFormes] = { TEXT("repos"), TEXT("poing"), TEXT("anse"), TEXT("plat"), TEXT("boule"), TEXT("pince") };
+		for (int32 i = 0; i < NbFormes; ++i) if (Nom == NOMS[i]) return i;
+		return Repos;
+	}
+
+	bool Lire(const USkeletalMeshComponent* Maillage, FVCBrasConsigne& C, float& LimPli, float& LimPron)
+	{
+		const FEntree* E = Maillage ? Consignes.Find(FObjectKey(Maillage)) : nullptr;
+		if (!E || GFrameCounter > E->Image + 2) return false;
+		LireLimites(LimPli, LimPron);
+		C = E->C;
+		return C.Main[0].Poids > 0.001f || C.Main[1].Poids > 0.001f || C.Main[0].PoidsForme > 0.001f || C.Main[1].PoidsForme > 0.001f;
+	}
+
+	void Retirer(const USkeletalMeshComponent* Maillage) { if (Maillage) Consignes.Remove(FObjectKey(Maillage)); }
+
 	FQuat Repere(const FVector& Axe, const FVector& Autre) { return FRotationMatrix::MakeFromXY(Axe, Autre).ToQuat(); }
 
 	void AnglesRel(const FVector& DoigtsRel, const FVector& PouceRel, float& Pli, float& Pron)
@@ -93,89 +125,95 @@ namespace VCBras
 	}
 }
 
-void FAnimNode_VCBras::PreUpdate(const UAnimInstance* I)
+void FVCBrasSolveur::Preparer(const FReferenceSkeleton& R)
 {
-	bConsigne = false;
-	const USkeletalMeshComponent* M = I ? I->GetSkelMeshComponent() : nullptr;
-	if (!M) return;
-	Noeuds.Add(FObjectKey(M));
-	const FEntree* E = Consignes.Find(FObjectKey(M));
-	if (!E || GFrameCounter > E->Image + 2) return;
-	LireLimites(LimPli, LimPron);
-	Consigne = E->C;                            // déjà dans le repère du composant
-	bConsigne = Consigne.Main[0].Poids > 0.001f || Consigne.Main[1].Poids > 0.001f;
-}
-
-void FAnimNode_VCBras::UpdateInternal(const FAnimationUpdateContext& Contexte)
-{
-	FAnimNode_SkeletalControlBase::UpdateInternal(Contexte);
-	Dt = Contexte.GetDeltaTime();
-}
-
-void FAnimNode_VCBras::InitializeBoneReferences(const FBoneContainer& Requis)
-{
-	const FReferenceSkeleton& R = Requis.GetReferenceSkeleton();
+	const int32 N = R.GetNum();
+	TArray<FTransform> Ref = R.GetRefBonePose();
 	const TArray<FTransform>& Locales = R.GetRefBonePose();
-	auto Repos = [&](int32 I)
+	Parent.SetNum(N);
+	for (int32 i = 0; i < N; ++i)
 	{
-		FTransform T = Locales[I];
-		for (I = R.GetParentIndex(I); I != INDEX_NONE; I = R.GetParentIndex(I)) T = T * Locales[I];
-		return T;
-	};
+		Parent[i] = R.GetParentIndex(i);
+		if (Parent[i] >= 0) Ref[i] = Ref[i] * Ref[Parent[i]];
+	}
+	static const TCHAR* DOIGT[5] = { TEXT("thumb"), TEXT("index"), TEXT("middle"), TEXT("ring"), TEXT("pinky") };
 	for (int32 c = 0; c < 2; ++c)
 	{
 		FBras& B = Bras[c];
+		const float Pivot = B.Pivot, Roule = B.Roule;          // lissés : gardés quand le niveau de détail change
+		B = FBras();
+		B.Pivot = Pivot;
+		B.Roule = Roule;
 		const TCHAR* Ue = c ? TEXT("_r") : TEXT("_l");
-		const TCHAR* Bip = c ? TEXT("R ") : TEXT("L ");
-		B.bOk = true;
-		auto Os = [&](FBoneReference& Ref, const TCHAR* NomUe, const TCHAR* NomBip, FTransform& T)
-		{
-			Ref.BoneName = Chercher(R, FString(NomUe) + Ue, FString(Bip) + NomBip);
-			Ref.Initialize(Requis);
-			const int32 I = R.FindBoneIndex(Ref.BoneName);
-			if (I == INDEX_NONE || !Ref.IsValidToEvaluate(Requis)) B.bOk = false;
-			else T = Repos(I);
-		};
-		FTransform H, L, M, Ix, Mj, P;
-		Os(B.Haut, TEXT("upperarm"), TEXT("UpperArm"), H);
-		Os(B.Bas, TEXT("lowerarm"), TEXT("Forearm"), L);
-		Os(B.Main, TEXT("hand"), TEXT("Hand"), M);
-		Os(B.Index, TEXT("index_01"), TEXT("Finger1"), Ix);
-		Os(B.Majeur, TEXT("middle_01"), TEXT("Finger2"), Mj);
-		Os(B.Petit, TEXT("pinky_01"), TEXT("Finger4"), P);
+		const TCHAR* Cote = c ? TEXT("R") : TEXT("L");
+		const FString Bip = FString(Cote) + TEXT(" ");
+		B.Haut = Chercher(R, FString(TEXT("upperarm")) + Ue, Bip + TEXT("UpperArm"));
+		B.Bas = Chercher(R, FString(TEXT("lowerarm")) + Ue, Bip + TEXT("Forearm"));
+		B.Main = Chercher(R, FString(TEXT("hand")) + Ue, Bip + TEXT("Hand"));
+		const int32 Index = Chercher(R, FString(TEXT("index_01")) + Ue, Bip + TEXT("Finger1"));
+		const int32 Petit = Chercher(R, FString(TEXT("pinky_01")) + Ue, Bip + TEXT("Finger4"));
+		B.Majeur = Chercher(R, FString(TEXT("middle_01")) + Ue, Bip + TEXT("Finger2"));
+		B.bOk = B.Haut >= 0 && B.Bas >= 0 && B.Main >= 0 && B.Majeur >= 0 && Index >= 0 && Petit >= 0;
 		if (!B.bOk) continue;
-		B.QHaut = H.GetRotation();
-		B.QBas = L.GetRotation();
-		B.QMain = M.GetRotation();
-		B.A0 = (L.GetLocation() - H.GetLocation()).GetSafeNormal();
-		B.B0 = (M.GetLocation() - L.GetLocation()).GetSafeNormal();
-		B.N0 = FVector::CrossProduct(B.A0, B.B0).GetSafeNormal();            // bras de référence un peu pliés : la charnière s'y lit
-		B.Doigts0 = (Mj.GetLocation() - M.GetLocation()).GetSafeNormal();
-		B.Pouce0 = Perp(Ix.GetLocation() - P.GetLocation(), B.B0);
+		const FVector PH = Ref[B.Haut].GetLocation(), PL = Ref[B.Bas].GetLocation(), PM = Ref[B.Main].GetLocation();
+		B.QHaut = Ref[B.Haut].GetRotation();
+		B.QBas = Ref[B.Bas].GetRotation();
+		B.QMain = Ref[B.Main].GetRotation();
+		B.A0 = (PL - PH).GetSafeNormal();
+		B.B0 = (PM - PL).GetSafeNormal();
+		B.N0 = FVector::CrossProduct(B.A0, B.B0).GetSafeNormal();                // bras de référence un peu pliés : la charnière s'y lit
+		B.Doigts0 = (Ref[B.Majeur].GetLocation() - PM).GetSafeNormal();
+		B.Pouce0 = Perp(Ref[Index].GetLocation() - Ref[Petit].GetLocation(), B.B0);
 		B.Neutre0 = Perp(FVector::CrossProduct(B.N0, B.B0), B.B0);
 		B.Poignet0 = Angle(B.B0, B.Doigts0);
+		// la paume au repos : vers le corps ou vers le bas
+		FVector Paume = FVector::CrossProduct(Ref[Index].GetLocation() - PM, Ref[Petit].GetLocation() - PM).GetSafeNormal();
+		if (c == 1) Paume = -Paume;
+		if (FVector::DotProduct(Paume, FVector(-FMath::Sign(PM.X), 0, -1)) < 0.0) Paume = -Paume;
+		const FVector VersMajeur = B.Doigts0;
+		for (int32 d = 0; d < 5; ++d)
+		{
+			FDoigt& F = B.Doigts[d];
+			for (int32 p = 0; p < 3; ++p)
+				F.Os[p] = Chercher(R, FString::Printf(TEXT("%s_0%d"), DOIGT[d], p + 1) + Ue,
+					Bip + FString::Printf(TEXT("Finger%d%s"), d, p == 0 ? TEXT("") : (p == 1 ? TEXT("1") : TEXT("2"))));
+			F.bOk = F.Os[0] >= 0 && F.Os[1] >= 0 && F.Os[2] >= 0;
+			if (!F.bOk) continue;
+			for (int32 i = F.Os[2]; i >= 0 && i != B.Main; i = Parent[i]) F.Chaine.Insert(i, 0);
+			const FVector Bout = Ref[F.Os[2]].GetLocation() - Ref[F.Os[1]].GetLocation();
+			for (int32 p = 0; p < 3; ++p)
+			{
+				const FVector Dir = (p < 2 ? Ref[F.Os[p + 1]].GetLocation() - Ref[F.Os[p]].GetLocation() : Bout).GetSafeNormal();
+				// le pouce se ferme vers la paume et vers l'auriculaire
+				const FVector Vers = d == 0 ? (Paume - B.Pouce0 * 0.8).GetSafeNormal() : Paume;
+				const FVector Axe = FVector::CrossProduct(Dir, Vers).GetSafeNormal();
+				const int32 Pa = Parent[F.Os[p]];
+				F.Flexion[p] = Ref[Pa].GetRotation().UnrotateVector(Axe);
+				F.Repos[p] = Locales[F.Os[p]].GetRotation();
+			}
+			const FVector D0 = (Ref[F.Os[1]].GetLocation() - Ref[F.Os[0]].GetLocation()).GetSafeNormal();
+			const FVector DP = Perp(D0, Paume), MP = Perp(VersMajeur, Paume);
+			const FVector Axe = FVector::CrossProduct(DP, MP);
+			F.Ecart = d == 0 || d == 2 ? 0.f : FMath::Acos(FMath::Clamp(FVector::DotProduct(DP, MP), -1.0, 1.0));
+			F.Serre = Ref[Parent[F.Os[0]]].GetRotation().UnrotateVector(Axe.GetSafeNormal());
+		}
 	}
 }
 
-bool FAnimNode_VCBras::IsValidToEvaluate(const USkeleton* Squelette, const FBoneContainer& Requis)
+void FVCBrasSolveur::Resoudre(int32 c, const FVCMain& H, float Dt, float LimPli, float LimPron, TFunctionRef<FTransform(int32)> Comp,
+	TArray<TPair<int32, FTransform>>& Sorties)
 {
-	return bConsigne && (Bras[0].bOk || Bras[1].bOk);
-}
-
-void FAnimNode_VCBras::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseContext& Sortie, TArray<FBoneTransform>& Os)
-{
-	const FBoneContainer& Requis = Sortie.Pose.GetPose().GetBoneContainer();
-	for (int32 c = 0; c < 2; ++c)
+	FBras& B = Bras[c];
+	if (!B.bOk) return;
+	const FTransform Tm = Comp(B.Main);
+	FTransform Fm = Tm;
+	if (H.Poids > 0.001f)
 	{
-		FBras& B = Bras[c];
-		const FVCMain& H = Consigne.Main[c];
-		if (!B.bOk || H.Poids <= 0.001f) continue;
-		const FCompactPoseBoneIndex Ih = B.Haut.GetCompactPoseIndex(Requis), Il = B.Bas.GetCompactPoseIndex(Requis), Im = B.Main.GetCompactPoseIndex(Requis);
-		const FTransform Th = Sortie.Pose.GetComponentSpaceTransform(Ih), Tl = Sortie.Pose.GetComponentSpaceTransform(Il), Tm = Sortie.Pose.GetComponentSpaceTransform(Im);
+		const FTransform Th = Comp(B.Haut), Tl = Comp(B.Bas);
 		const FVector S = Th.GetLocation();
 		const double La = FVector::Dist(S, Tl.GetLocation()), Lb = FVector::Dist(Tl.GetLocation(), Tm.GetLocation());
-		if (La < 1.0 || Lb < 1.0) continue;
-		const double Main_ = FVector::Dist(Tm.GetLocation(), Sortie.Pose.GetComponentSpaceTransform(B.Majeur.GetCompactPoseIndex(Requis)).GetLocation());
+		if (La < 1.0 || Lb < 1.0) return;
+		const double Main_ = FVector::Dist(Tm.GetLocation(), Comp(B.Majeur).GetLocation());
 
 		// ---- où va le poignet et de quel côté va le coude : libre (la forme du bras du geste) ou posé sur une prise
 		const FVector ELibre = S + H.DirBras.GetSafeNormal() * La;
@@ -251,18 +289,109 @@ void FAnimNode_VCBras::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseCont
 		const FEssai X = Essayer(B.Pivot, B.Roule);
 
 		// ---- mélange avec la pose reçue, en local
-		const FCompactPoseBoneIndex Ip = Requis.GetParentBoneIndex(Ih);
-		const FTransform Tp = Ip != INDEX_NONE ? Sortie.Pose.GetComponentSpaceTransform(Ip) : FTransform::Identity;
+		const int32 Ip = Parent[B.Haut];
+		const FTransform Tp = Ip >= 0 ? Comp(Ip) : FTransform::Identity;
 		FTransform Lh = Th.GetRelativeTransform(Tp), Ll = Tl.GetRelativeTransform(Th), Lm = Tm.GetRelativeTransform(Tl);
 		FTransform Nh(X.Haut, S, Th.GetScale3D()), Nl(X.Bas, X.E, Tl.GetScale3D()), Nm(X.Main, X.Wf, Tm.GetScale3D());
 		const FTransform NLh = Nh.GetRelativeTransform(Tp), NLl = Nl.GetRelativeTransform(Nh), NLm = Nm.GetRelativeTransform(Nl);
 		Lh.SetRotation(FQuat::Slerp(Lh.GetRotation(), NLh.GetRotation(), H.Poids));
 		Ll.SetRotation(FQuat::Slerp(Ll.GetRotation(), NLl.GetRotation(), H.Poids));
 		Lm.SetRotation(FQuat::Slerp(Lm.GetRotation(), NLm.GetRotation(), H.Poids));
-		const FTransform Fh = Lh * Tp, Fl = Ll * Fh, Fm = Lm * Fl;
-		Os.Add(FBoneTransform(Ih, Fh));
-		Os.Add(FBoneTransform(Il, Fl));
-		Os.Add(FBoneTransform(Im, Fm));
+		const FTransform Fh = Lh * Tp, Fl = Ll * Fh;
+		Fm = Lm * Fl;
+		Sorties.Emplace(B.Haut, Fh);
+		Sorties.Emplace(B.Bas, Fl);
+		Sorties.Emplace(B.Main, Fm);
 	}
+	if (H.PoidsForme <= 0.001f) return;
+	// ---- les doigts : la forme de la prise, posée sur le repos, les doigts resserrés
+	const FForme& Forme = FORMES[FMath::Clamp(H.Forme, 0, VCBras::NbFormes - 1)];
+	for (int32 d = 0; d < 5; ++d)
+	{
+		const FDoigt& F = B.Doigts[d];
+		if (!F.bOk) continue;
+		FTransform Recu = Tm, Neuf = Fm;                        // parent : pose reçue, pose rendue
+		for (int32 i : F.Chaine)
+		{
+			const FTransform Ici = Comp(i);
+			FTransform L = Ici.GetRelativeTransform(Recu);
+			for (int32 p = 0; p < 3; ++p)
+			{
+				if (F.Os[p] != i) continue;
+				const float Deg = FMath::Lerp(d == 0 ? FORMES[0].Pouce[p] : FORMES[0].Doigt[p], d == 0 ? Forme.Pouce[p] : Forme.Doigt[p], H.Tient)
+					* (d == 0 ? 1.f : 1.f + 0.05f * (d - 2));
+				FQuat Q = F.Repos[p];
+				if (p == 0 && F.Ecart > 0.02f && !F.Serre.IsNearlyZero()) Q = FQuat(F.Serre, F.Ecart * FMath::Lerp(FORMES[0].Serre, Forme.Serre, H.Tient)) * Q;
+				Q = FQuat(F.Flexion[p], FMath::DegreesToRadians(Deg)) * Q;
+				L.SetRotation(FQuat::Slerp(L.GetRotation(), Q, H.PoidsForme));
+			}
+			Recu = Ici;
+			Neuf = L * Neuf;
+			Sorties.Emplace(i, Neuf);
+		}
+	}
+}
+
+void FAnimNode_VCBras::PreUpdate(const UAnimInstance* I)
+{
+	bConsigne = false;
+	const USkeletalMeshComponent* M = I ? I->GetSkelMeshComponent() : nullptr;
+	if (!M) return;
+	Noeuds.Add(FObjectKey(M));
+	bConsigne = VCBras::Lire(M, Consigne, LimPli, LimPron);
+}
+
+void FAnimNode_VCBras::UpdateInternal(const FAnimationUpdateContext& Contexte)
+{
+	FAnimNode_SkeletalControlBase::UpdateInternal(Contexte);
+	Dt = Contexte.GetDeltaTime();
+}
+
+void FAnimNode_VCBras::InitializeBoneReferences(const FBoneContainer& Requis)
+{
+	Solveur.Preparer(Requis.GetReferenceSkeleton());
+}
+
+bool FAnimNode_VCBras::IsValidToEvaluate(const USkeleton* Squelette, const FBoneContainer& Requis)
+{
+	return bConsigne && (Solveur.Bras[0].bOk || Solveur.Bras[1].bOk);
+}
+
+void FAnimNode_VCBras::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseContext& Sortie, TArray<FBoneTransform>& Os)
+{
+	const FBoneContainer& Requis = Sortie.Pose.GetPose().GetBoneContainer();
+	auto Compact = [&Requis](int32 I) { return Requis.MakeCompactPoseIndex(FMeshPoseBoneIndex(I)); };
+	if (Consigne.Natif)
+	{
+		// comparaison (VCNatif) : pose entière en espace composant, les os absents de ce niveau de détail à leur repos
+		const FReferenceSkeleton& R = Requis.GetReferenceSkeleton();
+		TArray<FTransform> Pose;
+		Pose.SetNum(R.GetNum());
+		for (int32 i = 0; i < R.GetNum(); ++i)
+		{
+			const FCompactPoseBoneIndex I = Compact(i);
+			const int32 Pa = R.GetParentIndex(i);
+			Pose[i] = I != INDEX_NONE ? Sortie.Pose.GetComponentSpaceTransform(I) : R.GetRefBonePose()[i] * (Pa >= 0 ? Pose[Pa] : FTransform::Identity);
+		}
+		TArray<int32> Changes;
+		Consigne.Natif->Tenir(Consigne, Pose, Changes);
+		for (int32 i : Changes)
+			if (const FCompactPoseBoneIndex I = Compact(i); I != INDEX_NONE) Os.Emplace(I, Pose[i]);
+		return;
+	}
+	auto Comp = [&Sortie, &Compact](int32 I)
+	{
+		const FCompactPoseBoneIndex K = Compact(I);
+		return K != INDEX_NONE ? Sortie.Pose.GetComponentSpaceTransform(K) : FTransform::Identity;
+	};
+	TArray<TPair<int32, FTransform>> Sorties;
+	for (int32 c = 0; c < 2; ++c)
+	{
+		const FVCBrasSolveur::FBras& B = Solveur.Bras[c];
+		if (B.bOk && Compact(B.Haut) != INDEX_NONE && Compact(B.Bas) != INDEX_NONE && Compact(B.Main) != INDEX_NONE && Compact(B.Majeur) != INDEX_NONE)
+			Solveur.Resoudre(c, Consigne.Main[c], Dt, LimPli, LimPron, Comp, Sorties);
+	}
+	for (const TPair<int32, FTransform>& P : Sorties)
+		if (const FCompactPoseBoneIndex K = Compact(P.Key); K != INDEX_NONE) Os.Add(FBoneTransform(K, P.Value));
 	Os.Sort(FCompareBoneTransformIndex());
 }

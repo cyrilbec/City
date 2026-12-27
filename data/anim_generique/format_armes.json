@@ -1,0 +1,36 @@
+{
+ "_": "Modele de fiche pour une arme d'epaule, NON CHARGE par le jeu (le greffon ne lit que familles.json, objets.json et essai.json). Il montre comment decrire ce qu'exige la carabine a levier ; les valeurs viennent de data/armes/referentiel.json (entree carabine_levier, lecture seule), converties dans le repere du maillage Unreal (cm : x devant, y a droite, z en haut). Voir docs/ANIMATIONS_GENERIQUES.md, « Brancher une arme ».",
+ "objets": {
+  "carabine_levier": {
+   "famille": "arme_epaule",
+   "maillage": "SK_arme_carabine_levier",
+   "squelettique": true,
+   "poids_kg": 3.0,
+   "qui": ["adulte"],
+   "actions": ["epauler", "viser", "tirer", "rearmer", "charger", "porter", "ranger"],
+   "prises": {
+    "droite": {"p": [0, 0, 0], "os": "levier", "forme": "poing", "doigt_detente": [4.7, 0, -2.59]},
+    "gauche": {"p": [31.0, 0, 0.4], "os": "racine", "forme": "poing", "roulis_libre": true}
+   },
+   "epaule": {"appui": [-33.07, -0.07, -6.3], "cote": "droite"},
+   "visee": {"arriere": [29.2, 0, 5.3], "avant": [64.8, 0, 5.5], "oeil": "droit", "recul_oeil": 12.0, "joue_sur_la_crosse": true},
+   "bouche": [66.5, 0, 3.3],
+   "clips_objet": {"tirer": "tir", "rearmer": "rearmer"}
+  }
+ },
+ "familles": {
+  "arme_epaule": {
+   "mains": ["droite", "gauche"],
+   "objet_reference": "carabine_levier",
+   "allure": "course",
+   "actions": {
+    "epauler": {"clip": "a faire : crosse au creux de l'epaule, tete penchee", "contact": 0.3},
+    "viser": {"clip": "a faire", "boucle": true, "visee": true},
+    "tirer": {"clip": "a faire", "evenements": [{"t": 0.0, "nom": "coup", "objet": "tir"}]},
+    "rearmer": {"clip": "a faire", "evenements": [{"t": 0.0, "nom": "levier", "objet": "rearmer"}], "main_sur_os": "droite"},
+    "charger": {"sequence": {"entree": {"clip": "a faire"}, "boucle": {"clip": "a faire : une cartouche", "evenements": [{"t": 0.4, "nom": "cartouche"}], "jusqu_a": "magasin plein ou touche relachee"}, "sortie": {"clip": "a faire"}}, "main": "gauche", "point": "fenetre de chargement (a mesurer sur le modele)"},
+    "porter": {"clip": "a faire : canon vers le sol en travers du corps", "boucle": true}
+   }
+  }
+ }
+}
