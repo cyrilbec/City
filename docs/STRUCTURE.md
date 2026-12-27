@@ -58,6 +58,23 @@ Les fichiers lourds restent hors du dépôt (`assets/`, `out/`, `Content/`) ; le
 `correspondance.json` donne la section d'arrivée de chacune des clés de `garden.json`, `fleuve.json`, `montagne.json` et `bayou/plan.json` ; une clé oubliée est
 une erreur. Trois fiches d'exemple sont dans `monde/catalogue/` (fabriqué, calculé, externe).
 
+## Raccords : la grande carte s'adapte aux quartiers
+
+Décidé par l'utilisateur le 27/12/2026 : « adapte la grande carte autour des quartiers ». Un quartier construit n'est ni déformé ni retouché.
+
+- **Ne bougent pas** : blocs de 500 m, rectangles, origine, maille du relief (6,4 m), contenu et relief propres du quartier.
+- **S'adaptent autour** : hauteurs (fondu), berges et eau, tracé des routes et chemins, arbres, maisons et lieux provisoires qui tombent dedans.
+- **Une couche de raccord par secteur**, appliquée par-dessus la carte : la carte d'origine reste intacte, une couche se corrige ou se retire seule.
+- Contrôle : écart de hauteur sur tout le pourtour, routes et eau continues, puis captures en jeu.
+
+Écarts mesurés sur le plan le 27/12 (rien n'est encore modifié ; places proposées, à valider sur le plan et en captures) :
+
+| Secteur | Place | Écart avec la carte | À adapter |
+|---|---|---|---|
+| Avenue (13) | posée, inchangée | l'avenue est à 80 à 297 m au sud de la route de la carte (médiane 239 m) ; sol du pourtour entre 5,0 et 5,8 m pour un quartier à 5,4 m | dévier la route sur l'avenue |
+| Route du fleuve (12) | proposée : cap 180°, origine vers (-2200, -3883) | berge : 35 m d'écart moyen, 63 m au plus ; route de la carte 670 à 1160 m plus au nord ; sol de la carte plus haut de 7 m (médiane), 13 m au plus | berge, terrain, et une route le long de la digue ; dépasse de 143 m sur la Rive sud, dans le fleuve |
+| Lac aux Corbeaux (4) | proposée : cap 20°, lac sur le lac de la carte vers (1010, 2388) | lac de la carte presque deux fois plus grand (964 x 680 m contre 540 x 300 m) ; relief : 43 m d'écart moyen, de -78 à +62 m pour 90 % des points | lac, pentes sur une large bande, et le haut lieu « Bridal Veil Drop », dont la chute construite tomberait vers (1180, 2680) au lieu de (499, 2937) |
+
 ## Migration, lot par lot
 
 Règles : un lot à la fois, un commit par lot, une seule session sur le projet pendant ce temps. L'ancien n'est retiré qu'après comparaison. Aucun réimport complet des maillages.
@@ -69,7 +86,7 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 | M2 Catalogue | les 240 modèles de la carte, les 72 fiches fabriquées, armes, bêtes, voitures, objets et textures, avec source et licence | `CREDITS.md` engendré dit au moins autant que l'actuel ; `socle.py` lit le nouveau catalogue, blocs inchangés |
 | M3 Données des zones | ambiances, villages et points d'intérêt rangés par zone ; `data/carte/` vidé vers `monde/` | socle reconstruit à blanc : aucun bloc ne change |
 | M4 Garden District (pilote) | `avenue.json`, importeur commun, `VCMonde` | mêmes comptes de copies, captures équivalentes, images par seconde pas moins bonnes |
-| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
+| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle, couche de raccord et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
 | M6 Bayou | semis, village, rituel | captures équivalentes, garde-fous d'animation bons |
 | M7 Vieux Carré | reste une instance de niveau ; catalogue et importeur communs seulement | captures équivalentes |
 | M8 Rangement | `ateliers/`, essais, `Content/Catalogue`, anciens greffons et doublons retirés, `CLAUDE.md` et docs à jour | `tools/structure.py` : 19 zones « faite » ; jeu empaqueté lancé |
@@ -77,5 +94,5 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 Points à surveiller :
 - **M4 et suivants demandent Unreal** ; M1 à M3 non.
 - **Déplacer un asset dans Unreal** se fait dans l'éditeur, avec redirections, jamais dans l'explorateur : gardé pour M8.
-- Le Garden District détaillé est posé à côté de la route qui figure l'avenue, pas dessus : à trancher en M4.
+- Le Garden District détaillé est posé à côté de la route qui figure l'avenue : c'est la route qui bougera (« Raccords », M4).
 - 79 points d'intérêt sur 628 changent de zone avec les rectangles, aucun haut lieu.
