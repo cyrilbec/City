@@ -79319,14 +79319,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.125,
      "boucle": false,
      "haut_du_corps": true,
      "action": "chaine__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.413,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -79340,19 +79340,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.125,
      "boucle": false,
      "haut_du_corps": true,
      "action": "chaine__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.75,
        "nom": "arme_rangee",
        "son": null
       }
@@ -81697,14 +81697,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.125,
      "boucle": false,
      "haut_du_corps": true,
      "action": "fouet__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.413,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -81718,19 +81718,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.125,
      "boucle": false,
      "haut_du_corps": true,
      "action": "fouet__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.75,
        "nom": "arme_rangee",
        "son": null
       }
@@ -84278,14 +84278,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "pioche__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.495,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -84299,19 +84299,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "pioche__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.9,
        "nom": "arme_rangee",
        "son": null
       }
@@ -84741,19 +84741,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__parer_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.65,
+       "t_s": 0.9500000000000001,
        "nom": "parade_fermee",
        "son": null
       }
@@ -84767,19 +84767,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.8,
+     "duree_s": 1.2,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__parer_devant",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.55,
+       "t_s": 0.7999999999999999,
        "nom": "parade_fermee",
        "son": null
       }
@@ -85175,14 +85175,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "pelle__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.495,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -85196,19 +85196,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "pelle__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.9,
        "nom": "arme_rangee",
        "son": null
       }
@@ -85638,19 +85638,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__parer_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.65,
+       "t_s": 0.9500000000000001,
        "nom": "parade_fermee",
        "son": null
       }
@@ -85664,19 +85664,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.8,
+     "duree_s": 1.2,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__parer_devant",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.55,
+       "t_s": 0.7999999999999999,
        "nom": "parade_fermee",
        "son": null
       }
@@ -86931,14 +86931,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "faux__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.495,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -86952,19 +86952,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "faux__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.9,
        "nom": "arme_rangee",
        "son": null
       }
@@ -87368,19 +87368,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__parer_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.65,
+       "t_s": 0.9500000000000001,
        "nom": "parade_fermee",
        "son": null
       }
@@ -87394,19 +87394,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.8,
+     "duree_s": 1.2,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__parer_devant",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.55,
+       "t_s": 0.7999999999999999,
        "nom": "parade_fermee",
        "son": null
       }
@@ -88657,14 +88657,14 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "rame__sortir",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.33,
+       "t_s": 0.495,
        "nom": "main_saisit_l_arme",
        "son": "sortir"
       }
@@ -88678,19 +88678,19 @@
      },
      "famille": "transport",
      "posture": "debout",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": true,
      "action": "rame__ranger",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0,
+       "t_s": 0.0,
        "nom": "debut",
        "son": "ranger"
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.9,
        "nom": "arme_rangee",
        "son": null
       }
@@ -89120,19 +89120,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.9,
+     "duree_s": 1.35,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__parer_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.65,
+       "t_s": 0.9500000000000001,
        "nom": "parade_fermee",
        "son": null
       }
@@ -89146,19 +89146,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 0.8,
+     "duree_s": 1.2,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__parer_devant",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.18,
+       "t_s": 0.42,
        "nom": "parade_ouverte",
        "son": null
       },
       {
-       "t_s": 0.55,
+       "t_s": 0.7999999999999999,
        "nom": "parade_fermee",
        "son": null
       }

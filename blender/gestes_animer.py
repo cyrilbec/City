@@ -434,13 +434,15 @@ class Scene:
         # bras un peu court (posture tournée, autre gabarit) : l'arme tenue vient vers l'épaule, de 14 cm au plus
         u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g["droite"]], t)
         posee = self.g.get("arme_posee")                  # crosse au sol : l'arme ne bouge pas pour aider les mains
-        if "sur" in u and "sur" in v and self.fiche["categorie"] != "arme_de_position" and obj_p.z > .3 and not posee:
-            f_ = (obj_q @ Vector(G.PRISES[v["prise"]][0])).normalized()
-            vise = obj_p + obj_q @ self.point(v["sur"]) - f_ * (rig.main["d"][3] * .72)
+        part = (1 - w) * ("sur" in u) + w * ("sur" in v)    # en fondu quand la main prend ou lâche : sinon l'arme saute d'une image à l'autre
+        if part > 0 and self.fiche["categorie"] != "arme_de_position" and obj_p.z > .3 and not posee:
+            tient_ = v if "sur" in v else u
+            f_ = (obj_q @ Vector(G.PRISES[tient_["prise"]][0])).normalized()
+            vise = obj_p + obj_q @ self.point(tient_["sur"]) - f_ * (rig.main["d"][3] * .72)
             S_d = ep_d
             trop = (vise - S_d).length - (rig.L["d"][0] + rig.L["d"][1] - .015)
             if trop > 0:
-                obj_p = obj_p - (vise - S_d).normalized() * min(trop, .14)
+                obj_p = obj_p - (vise - S_d).normalized() * min(trop, .14) * part
         u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g["gauche"]], t)
         if "suit" in v and not posee and obj_p.z > .3 and post["bascule"] < 45 and self.fiche["categorie"] != "arme_de_position":       # la pièce manœuvrée par la main gauche
             vise = obj_p + obj_q @ self.deplace(self.point(v["sur"]), v["sur"], v["suit"], t)
@@ -525,14 +527,14 @@ class Scene:
                 pu, pv = (rot(post["lacet"]) @ Vector(k["coude"]) if "coude" in k else pole for k in (u, v))
                 pole = pu.lerp(pv, w)
             if self.roule:                                 # la main tourne autour du manche, le coude pivote (roulis.py)
-                prise = e0[4] + (e1[4] - e0[4]) * w if e0[3] and e1[3] else poignet
+                prise = e0[4] + (e1[4] - e0[4]) * w       # centre de rotation : le point tenu, glissé en continu jusqu'au poignet libre
                 if self._demandes is not None:
                     tronc = (P[R["bassin"]], P[R["colonne"][-1]] + Vector((0, 0, .12)), .13)
                     crane = (P[R["tete"]] + Vector((.01, 0, .05)), P[R["tete"]] + Vector((.01, 0, .09)), .105)
                     cuisses = [(P[R[f"cuisse_{k_}"]], P[R[f"jambe_{k_}"]], .075) for k_ in "dg"]
                     self._demandes[c] = (S.copy(), prise, poignet, q_main, pole, (tronc, crane, *cuisses), haut @ X, haut @ Z, not (e0[3] or e1[3]))
                 else:
-                    r_, b_, p_ = (v * tient for v in self.reglage(c, t))      # une main vide garde sa pose
+                    r_, b_, p_ = self.reglage(c, t)       # tel que calculé : le doser par la prise déroulait le poignet d'un coup
                     poignet, q_main = roulis.applique(rig, c, prise, poignet, q_main, r_, b_)
                     pole = roulis.pivote(pole, S, poignet, p_)
             coude, fin, pl = rig.deux_os(S, poignet, rig.L[c][0], rig.L[c][1], pole)
@@ -985,7 +987,8 @@ def main():
                     err = max([err, *e.values()])
                     mains_.update(k_ for k_, v_ in e.items() if v_ > .03)
                 act, slot = action(f"{modele}__{g['id']}", rig, images)
-                reste = naturel.naturalise(arm, act, modele, o.catalogue)          # docs/ANIMATIONS_GARDE_FOUS.md
+                # `dans_le_sol` : l'outil entre exprès dans l'eau ou la terre ; le correcteur l'en sortirait et décollerait une main
+                reste = [] if g.get("dans_le_sol") else naturel.naturalise(arm, act, modele, o.catalogue)   # docs/ANIMATIONS_GARDE_FOUS.md
                 if reste:
                     print(f"NATUREL {nom} {g['id']} : reste {reste}", flush=True)
                 piste = arm.animation_data_create().nla_tracks.new()

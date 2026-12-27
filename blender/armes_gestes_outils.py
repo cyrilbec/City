@@ -46,7 +46,7 @@ def _poses(fiche):
     dos = DOS[ident]
     garde = ("hanche_d", (.14, -.04, .08), (0, 28, 34))
     levee = 90 if ident == "faux" else 0                     # levé à droite de la tête, avant de passer dans le dos
-    return {"vise": garde, "hanche": garde, "bas": ("hanche_d", (.12, -.05, .03), (0, -22, 38)), "porte": ("epaule_d", (.24, -.02, -.20), (0, 24, 180)),
+    return {"vise": garde, "hanche": garde, "bas": ("hanche_d", (.17, -.03, .04), (0, -22, 48)), "porte": ("epaule_d", (.24, -.02, -.20), (0, 24, 180)),
             "manie": ("ventre", (.17, -.14, .04), (0, 22, 52)), "range": ("dos", *dos),
             "epaule": ("epaule_d", (.12, -.24, -.16), (levee, 78, 90))}
 
@@ -85,8 +85,8 @@ def _repos(fiche):
     ident = fiche["id"]
     # debout à côté du pied droit, une main en haut : (bout au sol, sa place, rotation, point et prise de la main, coude)
     bout, pos, rot, point, prise, coude = {
-        "pelle": ((1.07, 0, 0), (.16, -.30, .01), (90, -89, 0), "prise", "manche", None),
-        "pioche": ((.77, 0, 0), (.22, -.30, .05), (90, -89, 0), "prise", "manche", None),
+        "pelle": ((1.07, 0, 0), (.16, -.30, .01), (90, -89, 0), "prise", "pommeau", [-.2, -.5, -1.0]),     # paume posée sur la poignée
+        "pioche": ((.77, 0, 0), (.22, -.30, .05), (90, -89, 0), "prise", "pommeau", [-.2, -.5, -1.0]),
         "faux": ((-.06, 0, 0), (.20, -.30, .01), (0, 88, 180), [1.04, 0, .046], "manche", None),
         "rame": ((1.30, 0, 0), (.38, -.27, .01), (0, -84, 0), BEQUILLE, "pommeau", [-.2, -.5, -1.0]),
     }[ident]
@@ -155,12 +155,12 @@ def _combat(fiche):
             frappe("coup_de_bas", "Coup au ras du sol" if faux else "Coup remontant", "Low sweep" if faux else "Rising strike", bas_, .46, tour(-20, 16))]
     if not faux:
         out.append(frappe("estoc", "Coup de pointe", "Thrust", [(.24, "hanche_d", (-.04, -.07, .10), (0, 6, 22)), (.40, "ventre", (.28, -.10, .08), (0, 2, 14), "sec"), (.54, "ventre", (.20, -.10, .08), (0, 2, 16))], .40, [(0, 0, 0, 0), (.24, 0, -18, 0), (.40, 14, 16, 0), (.90, 0, 0, 0)]))
-    parades = ((("monde", (.50, -.24, 1.56), (0, 10, -55)), ("monde", (.54, -.22, 1.18), (0, 30, -55))) if faux else
-               (("tete", (.24, -.24, .06), (0, 6, 80)), ("poitrine", (.32, -.20, -.14), (0, 40, 70))))
-    for (ident, fr, en, d_), ou in zip((("parer_haut", "Parer au-dessus de la tête", "High block", .9), ("parer_devant", "Parer devant soi", "Mid block", .8)), parades):
+    parades = ((("monde", (.46, -.33, 1.55), (0, 6, -88)), ("monde", (.54, -.22, 1.18), (0, 30, -55))) if faux else
+               (("tete", (.22, -.24, .28), (0, 6, 80)), ("poitrine", (.32, -.20, -.14), (0, 40, 70))))
+    for (ident, fr, en, d_), ou in zip((("parer_haut", "Parer au-dessus de la tête", "High block", 1.35), ("parer_devant", "Parer devant soi", "Mid block", 1.2)), parades):
         dr, ga = _deux((0, d_), ident_ if faux else "pelle")
-        out.append(geste(ident, fr, en, "corps_a_corps", d_, posture="en_garde", objet_=[pose(0, garde), pose(.18, ou, "sec"), pose(d_ - .28, ou), pose(d_, garde)],
-                         droite=dr, gauche=ga, evenements=[(.18, "parade_ouverte", None), (d_ - .25, "parade_fermee", None)]))
+        out.append(geste(ident, fr, en, "corps_a_corps", d_, posture="en_garde", objet_=[pose(0, garde), pose(.42, ou), pose(d_ - .46, ou), pose(d_, garde)],
+                         droite=dr, gauche=ga, evenements=[(.42, "parade_ouverte", None), (d_ - .4, "parade_fermee", None)]))
     return out
 
 
@@ -176,6 +176,7 @@ def _pelle(fiche):
                        [(0, "outil_penche"), (.45, "outil_bas"), (1.15, "outil_bas"), (1.75, "outil_penche"), (2.35, "outil_penche"), (3.4, "outil_penche")],
                        [(.45, "coup_de_pelle", son(fiche, "creuser")), (2.05, "terre_jetee", None)],
                        buste=[(0, 0, 0, 0), (1.15, 0, 0, 0), (2.05, -4, 30, 0), (2.4, -4, 30, 0), (3.4, 0, 0, 0)], tete=[(0, 0, -20, 0), (2.05, 20, -8, 0), (3.4, 0, -20, 0)])
+    creuser["dans_le_sol"] = True                           # le fer entre dans la terre
     return [creuser]
 
 
@@ -218,6 +219,7 @@ def _rame(fiche):
                      buste=[(0, 16, -18, 0), (.95, 8, 4, 0), (1.30, 2, 16, 0), (1.75, 8, 0, 0), (2.4, 16, -18, 0)])
         for k in g["droite"]:
             k["coude"] = [.2, -.8, -.55]
+        g["dans_le_sol"] = True                             # la pale passe sous les pieds : elle est dans l'eau
         out.append(g)
     return out
 
@@ -238,7 +240,7 @@ def _en_bandouliere(fiche, transports):
             devant = {"t": .14 if g["id"] == "ranger" else .77, "ancre": "poitrine", "pos": [.24, -.22, -.06], "rot": [28, 40, roulis]}
             g["objet"] = sorted(g["objet"] + [devant], key=lambda k: k["t"])
             if g["id"] == "ranger":                   # la main revient par le côté, pas par le dos
-                ecart = dict(g["droite"][-1], t=.74, pos=[.06, -.18, .20])
+                ecart = dict(g["droite"][-1], t=.74, pos=[.16, -.24, .20])
                 g["droite"] = g["droite"][:-1] + [ecart, g["droite"][-1]]
     return transports
 
@@ -254,11 +256,35 @@ def _a_plat_ventre(transports):
     return transports
 
 
+def _posement(transports, lenteur):
+    """Un long manche ne se dégaine pas en moins d'une seconde (les mains claquaient), et se pose un peu à l'écart des tibias."""
+    for g in transports:
+        if g["id"] in ("sortir", "ranger"):
+            g["duree_s"] = round(g["duree_s"] * lenteur, 3)
+            for piste in ("objet", "droite", "gauche"):
+                g[piste] = [dict(k, t=round(k["t"] * lenteur, 3)) for k in g[piste]]
+            for k in g["objet"]:
+                if k.get("allure") == "rebond":       # l'élan d'arrivée d'une arme légère : un manche long claquait
+                    del k["allure"]
+            for piste in ("tete", "buste", "evenements"):
+                if g.get(piste):
+                    g[piste] = [(round(k[0] * lenteur, 3), *k[1:]) for k in g[piste]]
+        if g["id"] in ("se_coucher", "se_redresser"):      # à plat ventre, le manche passe un peu à l'écart du buste
+            for k in g["objet"]:
+                if k["ancre"] == "hanche_d":
+                    k["pos"] = [k["pos"][0] + .03, k["pos"][1] - .005, k["pos"][2]]
+        if g["id"] in ("ramasser", "poser"):
+            for k in g["objet"]:
+                if k["ancre"] == "sol":
+                    k["pos"] = [k["pos"][0] + .05, k["pos"][1] - .04, k["pos"][2]]
+    return transports
+
+
 def deux_mains(fiche, transports):
     """Pelle, pioche, faux, rame : transport (revu), coups à deux mains, travail de l'outil."""
     remplace = {"repos": _repos(fiche), "porter": _porter(fiche, "porter", "Porter sur l'épaule en marchant", "Carry on the shoulder", 1.2),
                 "courir": _porter(fiche, "courir", "Porter en courant", "Sprint carry", .7, [(0, 14, -8, 0), (.35, 14, 8, 0), (.7, 14, -8, 0)])}
-    transports = _a_plat_ventre(_en_bandouliere(fiche, transports))
+    transports = _posement(_a_plat_ventre(_en_bandouliere(fiche, transports)), 1.5)
     return [remplace.get(g["id"], g) for g in transports] + _combat(fiche) + TRAVAIL[fiche["id"]](fiche)
 
 
@@ -337,8 +363,8 @@ def _chaine(fiche, p):
                     ("poitrine", (.26, .10, -.10), (0, -10, 100)), [(0, 0, 0, 0), (.55, 0, -32, 0), (.9, 8, 22, 0), (1.9, 0, 0, 0)]),
            fouettee("revers", "Revers", "Backhand", ("poitrine", (.26, .08, -.18), (0, -14, 130)), ("poitrine", (.46, -.16, -.04), (0, 0, -15)),
                     ("poitrine", (.20, -.38, -.10), (0, -10, -95)), [(0, 0, 0, 0), (.55, 0, 26, 0), (.9, 8, -20, 0), (1.9, 0, 0, 0)]),
-           fouettee("coup_de_haut", "Coup de haut en bas", "Overhead", ("tete", (-.08, -.18, .12), (0, 150, 0)), ("poitrine", (.48, -.14, -.04), (0, -10, 0)),
-                    ("ventre", (.32, -.14, -.04), (0, -52, 0)), [(0, 0, 0, 0), (.55, -12, -10, 0), (.9, 26, 8, 0), (1.9, 0, 0, 0)]),
+           fouettee("coup_de_haut", "Coup de haut en bas", "Overhead", ("tete", (.02, -.27, .18), (0, 145, 0)), ("poitrine", (.48, -.14, -.04), (0, -10, 0)),
+                    ("ventre", (.34, -.24, .0), (0, -20, -14)), [(0, 0, 0, 0), (.55, -12, -10, 0), (.9, 26, 8, 0), (1.9, 0, 0, 0)]),
            fouettee("coup_de_bas", "Coup aux jambes", "Leg strike", ("cuisse_d", (-.04, -.22, .10), (0, -20, -120)), ("ventre", (.38, -.16, -.20), (0, -18, 20)),
                     ("ventre", (.22, .04, -.16), (0, -20, 95)), [(0, 0, 0, 0), (.55, 14, -28, 0), (.9, 30, 20, 0), (1.9, 0, 0, 0)])]
     return out
@@ -349,7 +375,7 @@ def souples(fiche, transports):
     p = _poses(fiche)
     garde = geste("garde", "En garde", "Guard", "combat", 2.4, posture="en_garde", boucle=True, respire=1.0, objet_=[_o(0, *p["vise"]), _o(2.4, *p["vise"])],
                   droite=_une((0, 2.4)), gauche=[_libre_g(0), _libre_g(2.4)])
-    liste = list(transports) + [garde] + (_fouet if fiche["id"] == "fouet" else _chaine)(fiche, p)
+    liste = _posement(list(transports), 1.25) + [garde] + (_fouet if fiche["id"] == "fouet" else _chaine)(fiche, p)
     for g in liste:
         s = dict(SOUPLE[fiche["id"]])
         if fiche["id"] == "fouet":                           # au repos à la ceinture, le fouet est lové

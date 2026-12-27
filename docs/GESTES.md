@@ -84,10 +84,15 @@ coude). Cinq passes, images dans `out/armes/passes_poudre/`.
 Pelle, pioche, faux et rame se portent en travers du dos. Fouet et chaîne : la pièce souple est simulée (`souple.py`) et exportée à part,
 un clip par geste, dans `out/armes/gestes/A_<arme>_arme.glb` (os `laniere_*` ou `maillon_*`), à jouer en même temps que le geste.
 
-**Passes (27/12), jugées en images** : faux 13, pelle 7, chaîne 6, pioche, rame et fouet 5 ; images et corrections dans
-`out/armes/passes_outils/`. Sur les 169 gestes : garde-fou `tools/controle_animations.py` sans refus, aucun pied qui glisse ; restent des
-mains à 5 cm au plus de leur prise et 6 cm de recouvrement avec le corps sur `coup_de_bas` (faux). Pas essayé dans Unreal ; doigts
-approximatifs.
+**Passes (27/12), jugées en images** : faux 17, pelle 9, chaîne et rame 8, pioche et fouet 6 ; images et corrections dans
+`out/armes/passes_outils/`. Sur les 169 gestes exportés (correcteur `naturel.py` compris), le garde-fou `tools/controle_animations.py` ne
+refuse rien ; trois restent en dette (pagayer debout et à genoux, creuser : l'outil passe sous le sol). 109 gardent une alerte (seuils de
+relecture, plus stricts) : 26 avec un avant-bras vrillé (62 avant reprise), 42 avec un à-coup (40), 29 avec un membre qui claque (66). Les
+coups sont rapides exprès.
+
+Ces trois gestes portent `dans_le_sol` : `naturel.py` ne les touche pas (il sortait la pale de l'eau et décollait la main gauche de 40 cm).
+Ailleurs il reprend beaucoup de gestes : à plat ventre, la main libre de la faux et de la pioche se place autrement que dans les images des
+passes (jusqu'à 48 cm). Pas essayé dans Unreal ; doigts approximatifs.
 
 `ramasser`, `poser`, `se_rendre`, `donner` et `lacher` ont aussi changé pour **toutes** les armes (tête penchée, talons levés, temps de
 tendre). Sur huit autres armes essayées, le garde-fou refuse encore 11 clips (18 auparavant) : poignet gauche à 98° en se baissant,
