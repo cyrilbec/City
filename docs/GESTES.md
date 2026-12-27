@@ -18,7 +18,7 @@ toute reconstruction du référentiel par `blender/armes.py`.
 
 Animations dans `out/armes/gestes/A_<arme>.glb` (un clip par geste). Options : `--gestes "viser*,tirer"`, `--personnage <nom ou .fbx>`,
 `--squelette rocketbox|mannequin_unreal`, `--planche` (une image par geste), `--film 8` (suite d'images sous deux angles),
-`--controle defauts.json`, `--sans-glb`, `--fbx` (aussi en FBX, voir « Dans le jeu »). Sans `--armes`, les 24 armes : une quinzaine de minutes, environ 60 Mo.
+`--controle defauts.json`, `--sans-glb`, `--fbx` (aussi en FBX, voir « Dans le jeu »). Sans `--armes`, les 83 armes (3000 gestes) : environ une heure ; les 24 premières seules, 15 minutes et 70 Mo.
 
 ## Fichiers
 
@@ -54,6 +54,15 @@ Une arme d'épaule en visée pose sa crosse sur l'ancre `creux` (catégorie `arm
 Quatre passes (26/12/2026), images et défauts de chacune dans `out/armes/passes_epaule/` (`p0` = avant). Crosse à 0 à 2 cm de la peau debout
 (elle était au cou), 2 à 5 cm à plat ventre ; œil à 2 cm de la ligne de visée. Restent : coude droit un peu anguleux, et main gauche qui
 n'atteint pas la pompe au réarmement couché ou accroupi.
+
+Le lance-flammes, sans crosse, n'est pas épaulé : il se tient et vise à la hanche (`armes_gestes.SANS_EPAULE`). Son réservoir fait partie
+du modèle et suit la lance dans les gestes : dans le jeu, attacher l'os `reservoir` au dos du personnage.
+
+## Armes de la seconde série (59, ajoutées le 27/12)
+
+Elles reprennent les gestes de leur famille. Neuf sont des armes d'épaule : le nouvel épaulé s'y applique (mesuré debout et couché).
+**Gestes faux à remplacer** : arc, arbalète, lance-pierre et flèche reçoivent des gestes de corps à corps (il faut encocher, bander,
+décocher). À revoir aussi : fouet, chaîne, faux, rame, pelle, pioche.
 
 ## Pour un objet qui n'est pas une arme
 
