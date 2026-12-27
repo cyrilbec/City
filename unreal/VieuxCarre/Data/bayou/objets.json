@@ -1,0 +1,21 @@
+{
+ "_": "Objets du village (greffon VCBayou, VCObjets) : mètres du plan (x est, y nord), cap en degrés du plan (devant de l'objet). Supprimer ce fichier les retire tous.",
+ "objets": [
+  {"nom": "remise_face", "maillage": "/Game/Modeles/kit_mur_porte/SM_kit_mur_porte", "pos": [468.0, 140.1], "cap": 180, "sol": [468.0, 139.2]},
+  {"nom": "remise_fond", "maillage": "/Game/Modeles/kit_mur_plein/SM_kit_mur_plein", "pos": [468.0, 138.3], "cap": 0, "sol": [468.0, 139.2]},
+  {"nom": "remise_est", "maillage": "/Game/Modeles/kit_mur_plein/SM_kit_mur_plein", "pos": [468.87, 139.2], "cap": 90, "sol": [468.0, 139.2]},
+  {"nom": "remise_ouest", "maillage": "/Game/Modeles/kit_mur_plein/SM_kit_mur_plein", "pos": [467.13, 139.2], "cap": 270, "sol": [468.0, 139.2]},
+  {"nom": "remise_toit", "maillage": "/Game/Modeles/kit_plancher/SM_kit_plancher", "pos": [468.0, 139.2], "cap": 0, "sol": [468.0, 139.2], "dz": 2.93, "roulis": 6, "echelle_x": 1.12, "echelle_y": 1.2},
+  {"nom": "porte", "objet": "secteur_porte", "genre": "porte", "pos": [468.0, 140.09], "cap": 270, "sol": [468.0, 139.2], "f_libelle": "Ouvrir la porte", "ouvrir": "ouvrir"},
+  {"nom": "tonneau", "objet": "secteur_tonneau", "genre": "usage", "pos": [469.8, 139.4], "cap": 90, "rond": true, "r": "basculer+redresser", "r_libelle": "Basculer le tonneau"},
+  {"nom": "chaise", "objet": "secteur_chaise", "genre": "siege", "pos": [475.0, 139.6], "cap": 90, "assise": "assise", "entrer": "s_asseoir", "boucle": "assis", "sortir": "se_lever", "f_libelle": "S'asseoir"},
+  {"nom": "table", "objet": "secteur_table", "genre": "usage", "pos": [475.0, 140.4], "cap": 90, "r": "s_appuyer", "r_libelle": "S'appuyer sur la table"},
+  {"nom": "banc", "objet": "secteur_banc", "genre": "siege", "pos": [478.2, 140.0], "cap": 90, "assise": "assise_2,assise_1,assise_3", "entrer": "s_asseoir", "boucle": "assis", "sortir": "se_lever", "f_libelle": "S'asseoir"},
+  {"nom": "lanterne", "objet": "secteur_lanterne", "genre": "porter", "pos": [477.0, 140.7], "cap": 90, "rond": true, "f_libelle": "Prendre la lanterne", "r": "allumer", "r_libelle": "Allumer", "r_porte": "lever", "r_porte_libelle": "Lever ou baisser"},
+  {"nom": "seau", "objet": "secteur_seau", "genre": "porter", "pos": [480.4, 141.6], "cap": 90, "rond": true, "f_libelle": "Prendre le seau", "r_porte": "verser", "r_porte_libelle": "Verser"},
+  {"nom": "caisse", "objet": "secteur_caisse", "genre": "porter", "pos": [472.6, 142.0], "cap": 90, "prendre": "soulever", "f_libelle": "Porter la caisse", "r": "ouvrir|fermer", "r_libelle": "Couvercle"},
+  {"nom": "nasse", "objet": "secteur_nasse", "genre": "porter", "pos": [483.6, 143.6], "cap": 90, "prendre": "relever", "poser": "poser_a_l_eau", "a_l_eau": true, "f_libelle": "Relever la nasse", "r_porte": "vider", "r_porte_libelle": "Vider la nasse"},
+  {"nom": "pirogue", "objet": "secteur_pirogue", "genre": "decor", "pos": [466.0, 145.8], "cap": 0, "flotte": true},
+  {"nom": "pagaie", "objet": "secteur_pagaie", "genre": "decor", "pos": [467.2, 144.7], "cap": 20, "tangage": 90, "dz": 0.05}
+ ]
+}

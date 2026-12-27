@@ -1,5 +1,6 @@
 // Vie du niveau L_Bayou : voir VCBayou.h et docs/BAYOU.md.
 #include "VCBayou.h"
+#include "VCObjets.h"
 #include "VCRituel.h"
 #include "VCEnvol.h"
 #include "VCFunerailles.h"
@@ -1182,6 +1183,7 @@ float UVCBayouSousSysteme::TitreAlpha() const { return Lisse(0.f, 1.f, TTitre) *
 FString UVCBayouSousSysteme::Invite() const
 {
 	if (IVue >= 0) return FString();
+	if (const UVCObjetsSousSysteme* O = GetWorld()->GetSubsystem<UVCObjetsSousSysteme>(); O && !O->Invite().IsEmpty() && !bPresBarque && !bABord) return O->Invite();
 	if (Refus > 0.f) return bABord ? TEXT("Rien où poser le pied ici : approche d'un ponton ou d'une rive") : TEXT("L'eau est trop profonde : il faut la barque");
 	if (bPresBarque) return TEXT("F  Monter dans la barque");
 	if (bABord && FMath::Abs(BV) < 0.4f) return TEXT("Z Q S D  Conduire      Maj  Plus vite      F  Descendre");

@@ -1,0 +1,20 @@
+{
+ "_": "Vues d'essai des objets (-VCObjetsEssai=<dossier>) : joueur posé à joueur_dist m de l'objet (azimut joueur_az depuis son devant), touches jouées à heures fixes (actions), caméra à azimut/dist/haut.",
+ "vues": [
+  {"nom": "00_ensemble", "objet": "table", "joueur_dist": 4.0, "joueur_az": 30, "azimut": 0, "dist": 8.5, "haut": 3.2, "cible": 0.3, "champ": 70, "attente": 4.0},
+  {"nom": "01_ensemble_ouest", "objet": "porte", "joueur_dist": 6.0, "joueur_az": 180, "azimut": 210, "dist": 6.0, "haut": 2.4, "cible": 0.9, "champ": 65, "attente": 2.0},
+  {"nom": "02_ensemble_eau", "objet": "pirogue", "joueur_dist": 5.0, "joueur_az": 300, "azimut": 250, "dist": 5.5, "haut": 2.2, "cible": 0.2, "champ": 65, "attente": 2.0},
+  {"nom": "10_chaise", "objet": "chaise", "joueur_dist": 1.0, "joueur_az": 150, "azimut": 70, "dist": 3.6, "haut": 1.3, "cible": 0.9, "actions": [[1.0, "F"], [6.5, "F"]], "images": 16, "pas": 0.55, "attente": 0.9},
+  {"nom": "11_banc", "objet": "banc", "joueur_dist": 1.1, "joueur_az": 20, "azimut": 60, "dist": 3.6, "haut": 1.3, "cible": 0.9, "actions": [[1.0, "F"], [6.0, "F"]], "images": 14, "pas": 0.6, "attente": 0.9},
+  {"nom": "12_porte", "objet": "porte", "joueur_dist": 1.0, "joueur_az": 180, "azimut": 140, "dist": 3.4, "haut": 1.6, "cible": 1.0, "actions": [[1.0, "F"], [5.5, "F"]], "images": 18, "pas": 0.45, "attente": 0.9},
+  {"nom": "13_seau", "objet": "seau", "joueur_dist": 0.9, "joueur_az": 150, "azimut": 40, "dist": 3.6, "haut": 1.3, "cible": 0.95, "suivre": true, "actions": [[1.0, "F"], [4.0, "R"], [8.5, "F"]], "marche": [481.8, 141.6], "marche_t": 3.0, "images": 22, "pas": 0.5, "attente": 0.9},
+  {"nom": "14_caisse", "objet": "caisse", "joueur_dist": 1.1, "joueur_az": 180, "azimut": 90, "dist": 3.8, "haut": 1.3, "cible": 0.95, "suivre": true, "actions": [[1.0, "F"], [7.0, "F"]], "marche": [474.0, 143.5], "marche_t": 3.8, "images": 20, "pas": 0.5, "attente": 0.9},
+  {"nom": "15_caisse_couvercle", "objet": "caisse", "joueur_dist": 1.0, "joueur_az": 180, "azimut": 120, "dist": 2.4, "haut": 1.5, "cible": 0.4, "actions": [[1.0, "R"], [5.0, "R"]], "images": 14, "pas": 0.6, "attente": 0.9},
+  {"nom": "16_lanterne", "objet": "lanterne", "joueur_dist": 0.9, "joueur_az": 30, "azimut": 110, "dist": 3.2, "haut": 1.3, "cible": 0.9, "suivre": true, "actions": [[1.0, "F"], [4.0, "R"], [6.5, "F"]], "images": 18, "pas": 0.5, "attente": 0.9, "heure": 18.5},
+  {"nom": "17_lanterne_allumer", "objet": "lanterne", "joueur_dist": 0.9, "joueur_az": 30, "azimut": 130, "dist": 2.2, "haut": 0.9, "cible": 0.4, "actions": [[1.0, "R"]], "images": 8, "pas": 0.55, "attente": 0.9, "heure": 20.0},
+  {"nom": "18_nasse", "objet": "nasse", "joueur_dist": 1.0, "joueur_az": 180, "azimut": 90, "dist": 3.4, "haut": 1.3, "cible": 0.9, "suivre": true, "actions": [[1.0, "F"], [4.0, "R"], [9.0, "F"]], "images": 22, "pas": 0.5, "attente": 0.9},
+  {"nom": "19_table", "objet": "table", "joueur_dist": 1.0, "joueur_az": 0, "azimut": 90, "dist": 2.8, "haut": 1.2, "cible": 0.8, "actions": [[0.8, "R"]], "images": 6, "pas": 0.6, "attente": 1.0},
+  {"nom": "20_tonneau", "objet": "tonneau", "joueur_dist": 0.9, "joueur_az": 20, "azimut": 100, "dist": 2.8, "haut": 1.2, "cible": 0.6, "actions": [[0.8, "R"]], "images": 10, "pas": 0.45, "attente": 1.0},
+  {"nom": "21_pirogue", "objet": "pirogue", "joueur_dist": 1.2, "joueur_az": 90, "azimut": 60, "dist": 4.5, "haut": 2.0, "cible": 0.4, "actions": [], "images": 1, "pas": 0.65, "attente": 1.0}
+ ]
+}

@@ -1,5 +1,5 @@
 """Génère les sons des bêtes avec le générateur local MOSS-SoundEffect v2.0, d'après data/faune/sons.json (écrit par sons.py).
-JAMAIS LANCÉ à ce jour. Même principe que tools/armes_sons_ia.py.
+Lancé le 26/12/2026. Même principe que tools/armes_sons_ia.py.
 
     assets/generateur_sons/venv/Scripts/python.exe tools/faune/sons_ia.py [motif,motif*] [--pas 100] [--prises N] [--liste]
 
@@ -27,7 +27,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sons = json.loads((RACINE / "data" / "faune" / "sons.json").read_text(encoding="utf-8"))["sons"]
     motifs = o.motifs.split(",")
-    noms = [n for n in sons if any(fnmatch.fnmatch(n, m) for m in motifs)]
+    noms = list(dict.fromkeys(n for m in motifs for n in sons if fnmatch.fnmatch(n, m)))          # dans l'ordre des motifs : les plus entendus d'abord
     if o.liste:
         for n in noms:
             print(f"{n:48s} {sons[n]['duree_s']:>4} s x{sons[n]['variantes']}  {sons[n]['prompt']}")

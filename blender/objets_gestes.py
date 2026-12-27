@@ -189,13 +189,14 @@ def une_main(r, portee, pliee=None, releve=None, ecart=-.30):
 def seau(r):
     r["_son"] = "seau_pose"
     p, g_ = V(r, "main_droite"), V(r, "main_gauche")
-    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.42, -.09, .06 + dz), (90, 0, -a), p)
+    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.38, -.09, .06 + dz), (90, 0, -a), p)
     tient = lambda t, a=0: sur(t, p, anse_(a), "poing")
     dessous = lambda t: sur(t, [.04, .1, g_[2]], "sous_g90", "boule")
     porte = lambda t: objet(t, "bassin", (.03, -.29, -.095), (0, 0, 0), p)
+    passe = lambda t: objet(t, "bassin", (.22, -.33, -.04), (45, 0, 0), p)          # le seau s'écarte de la cuisse avant de venir devant
     return une_main(r, (.03, -.29, -.095), pliee="rabattre_anse", releve="relever_anse") + [
         geste("verser", "Verser le seau", "Pour", "usage", 3.0, haut_du_corps=True,
-              objet_=[porte(0), devant(.8, 0), devant(1.5, -48), devant(2.1, -60), porte(3.0)],
+              objet_=[porte(0), passe(.4), devant(.8, 0), devant(1.5, -48), devant(2.1, -60), passe(2.55), porte(3.0)],
               droite=[tient(0), tient(.8), tient(1.5, 48), tient(2.1, 60), tient(3.0)], gauche=[ballant_g(0), dessous(1.3), dessous(2.1), ballant_g(2.8)],
               buste=[(0, 0, 0, 0), (.8, 10, 0, 0), (1.5, 20, 0, 0), (2.2, 22, 0, 0), (3.0, 0, 0, 0)], tete=[(0, 0, 0, 0), (1.0, 0, -22, 0), (2.4, 0, -22, 0), (3.0, 0, 0, 0)],
               evenements=[ev(1.4, "eau_coule", "eau_versee")]),
@@ -236,15 +237,15 @@ def nasse(r):
         if x["id"] == "prendre":
             x["id"], x["nom"] = "relever", {"fr": "Relever la nasse", "en": "Lift the trap"}
             x["evenements"] = [ev(.72, "saisie", "eau_ruisselle")]
-    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.385, -.11, -.04 + dz), (90, 0, -a), p)
-    biais = lambda t: objet(t, "ventre", (.41, -.29, .01), (45, 0, 8), p)
+    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.31, -.04, -.04 + dz), (90, 0, -a), p)
+    biais = lambda t: objet(t, "ventre", (.25,-.36,-.02), (45, 0, 8), p)
     cote = lambda t: objet(t, "bassin", (.03, -.36, -.03), (0, 0, 0), p)
     tient = lambda t, a=0: sur(t, p, anse_(a), "poing")
-    soutient = lambda t: sur(t, [-bout[0], bout[1], bout[2]], "bout_g", "boule")
+    soutient = lambda t: sur(t, [-bout[0] * 0.55, bout[1], bout[2]], "bout_g", "boule")
     return g + [
         geste("vider", "Ouvrir la trappe et vider", "Empty", "usage", 3.4, objet_=[cote(0), biais(.45), devant(.9, 0), devant(1.4, -28), devant(1.8, -38, .04), devant(2.0, -31), devant(2.2, -40, .03), devant(2.5, -28), biais(2.95), cote(3.4)],
               animation_objet=("ouvrir_trappe", .9), droite=[tient(0), tient(.9), tient(1.4, 28), tient(1.8, 38), tient(2.0, 31), tient(2.2, 40), tient(2.5, 28), tient(3.4)],
-              gauche=[ballant_g(0), soutient(1.3), soutient(2.45), ballant_g(3.1)], tete=[(0, 0, 0, 0), (1.2, 0, -24, 0), (2.5, 0, -24, 0), (3.4, 0, 0, 0)],
+              gauche=[ballant_g(0), soutient(1.65), soutient(2.2), ballant_g(3.1)], tete=[(0, 0, 0, 0), (1.2, 0, -24, 0), (2.5, 0, -24, 0), (3.4, 0, 0, 0)],
               buste=[(0, 0, 0, 0), (.8, 12, -12, 0), (2.5, 16, -12, 0), (3.4, 0, 0, 0)],
               evenements=[ev(1.0, "trappe_ouverte", "grillage_tinte"), ev(1.8, "vide", "eau_ruisselle")]),
     ]
@@ -254,8 +255,9 @@ def nasse(r):
 def caisse(r):
     d, gg, mor = V(r, "main_droite"), V(r, "main_gauche"), V(r, "moraillon")
     mil = [(a + b) / 2 for a, b in zip(d, gg)]
-    porte = lambda t, dz=0.0: objet(t, "ventre", (.27, 0, -.04 + dz), (0, 0, 0), mil)
-    pose = lambda t: au_sol(t, r, .53)
+    porte = lambda t, dz=0.0: objet(t, "ventre", (.255, 0, -.15 + dz), (0, 0, 0), mil)
+    pose = lambda t: au_sol(t, r, .55)
+    passe = lambda t: objet(t, "ventre", (.48, 0, -.12), (0, 0, 0), mil)          # entre le sol et le portage : devant les cuisses
     prend = lambda t: (sur(t, d, "poignee_verticale_d", "poing"), sur(t, gg, "poignee_verticale_g", "poing"))
     d1, g1 = mains((ballant_d(0), ballant_g(0)), prend(.8), prend(2.0))
     d2, g2 = mains(prend(0), prend(1.2))
@@ -264,11 +266,11 @@ def caisse(r):
     loin = lambda t: au_sol(t, r, .47)
     leve = lambda t, son: sur(t, "moraillon", "bouton", "pince", suit=son)
     return [
-        geste("soulever", "Soulever la caisse", "Lift", "transport", 2.0, objet_=[pose(0), pose(.9), porte(2.0)], droite=d1, gauche=g1, postures=bas(0, .75, 1.0, 2.0),
+        geste("soulever", "Soulever la caisse", "Lift", "transport", 2.0, objet_=[pose(0), pose(.9), passe(1.45), porte(2.0)], droite=d1, gauche=g1, postures=bas(0, .75, 1.0, 2.0),
               tete=[(0, 0, 0, 0), (.7, 0, -20, 0), (2.0, 0, 0, 0)], evenements=[ev(.9, "saisie", "caisse_posee")]),
         geste("porter", "Porter la caisse", "Carry", "transport", 1.2, boucle=True, haut_du_corps=True, respire=.6,
               objet_=[porte(0), porte(.3, -.012), porte(.6), porte(.9, -.012), porte(1.2)], droite=d2, gauche=g2, buste=[(0, -5, 0, 0), (1.2, -5, 0, 0)]),
-        geste("poser", "Poser la caisse", "Put down", "transport", 2.0, objet_=[porte(0), pose(1.2), pose(2.0)], droite=d3, gauche=g3, postures=bas(0, 1.1, 1.3, 2.0),
+        geste("poser", "Poser la caisse", "Put down", "transport", 2.0, objet_=[porte(0), passe(.6), pose(1.2), pose(2.0)], droite=d3, gauche=g3, postures=bas(0, 1.1, 1.3, 2.0),
               tete=[(0, 0, 0, 0), (1.0, 0, -20, 0), (2.0, 0, 0, 0)], evenements=[ev(1.2, "posee", "caisse_posee")]),
         geste("ouvrir", "Ouvrir le couvercle", "Open lid", "usage", 2.6, objet_=[au_sol(0, r, .55), au_sol(2.6, r, .55)], animation_objet=("ouvrir_couvercle", .7),
               droite=[ballant_d(0), leve(.7, "ouvrir_couvercle"), leve(1.25, "ouvrir_couvercle"), ballant_d(2.2)], gauche=[ballant_g(0), ballant_g(2.6)],

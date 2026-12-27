@@ -1,0 +1,23 @@
+{
+ "_": "Bêtes du secteur d'essai du village (docs/ANIMAUX.md). Repère du plan : mètres, x est, y nord ; cap en degrés (0 = est, 90 = nord). Retirer ce fichier retire les bêtes.",
+ "volume": 0.35,
+ "betes": [
+  {"nom": "chien_gris", "espece": "chien_catahoula", "p": [462, 142], "cap": 110, "rayon": 4.5},
+  {"nom": "chien_rouge", "espece": "chien_catahoula", "robe": "rouge", "p": [494, 141.5], "cap": 60, "rayon": 9},
+
+  {"nom": "poule_1", "espece": "poule", "p": [448.0, 139.0], "cap": 20, "rayon": 5, "nuit": [440.6, 132.4]},
+  {"nom": "poule_2", "espece": "poule", "p": [450.5, 140.2], "cap": 200, "rayon": 5, "nuit": [441.3, 132.8]},
+  {"nom": "poule_3", "espece": "poule", "robe": "barree", "p": [447.2, 141.1], "cap": 300, "rayon": 5, "nuit": [441.9, 132.2]},
+  {"nom": "poule_4", "espece": "poule", "robe": "barree", "p": [451.2, 137.8], "cap": 130, "rayon": 5, "nuit": [440.9, 133.4]},
+  {"nom": "poule_5", "espece": "poule", "robe": "noire", "p": [449.4, 137.4], "cap": 70, "rayon": 5, "nuit": [442.4, 132.9]},
+  {"nom": "poule_6", "espece": "poule", "robe": "blanche", "p": [446.6, 138.2], "cap": 250, "rayon": 5, "nuit": [441.6, 133.6]},
+  {"nom": "poule_7", "espece": "poule", "p": [452.3, 140.9], "cap": 340, "rayon": 5, "nuit": [442.8, 132.3]},
+
+  {"nom": "heron", "espece": "grand_heron", "p": [490, 150.35], "cap": 20, "rayon": 4,
+   "postes": [[432, 149.5], [490, 150.35], [536, 149.2], [400, 146.75]]},
+
+  {"nom": "alligator", "espece": "alligator", "p": [505, 141.8], "cap": 90, "rayon": 3,
+   "bord": [505, 144.9], "eau": [505, 148.8],
+   "nage": [[498, 153], [514, 154], [524, 152], [494, 156]]}
+ ]
+}

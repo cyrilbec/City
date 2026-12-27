@@ -101,7 +101,7 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
   et le personnage part à 80 m en jeu. Après un nouvel export du personnage : `VC_FORCE=1` sans `VC_SEULEMENT`.
 - Images d'essai : `-VCObjetsEssai=<dossier> [-VCObjetsSeules=motif]` (vues dans `Data/bayou/objets_vues.json`, mesures dans
   `objets.txt`) ; passes dans `out/modeles/essai_jeu/passe_N/`.
-- Défauts vus : assise, les mains entrent dans la jupe ; à la lanterne posée, « allumer » rejette un bras en arrière ; caisse portée
+- Défauts vus : assise, les mains entrent dans la jupe  ; caisse portée
   haut (du bassin à la poitrine) ; la pirogue et la pagaie ne sont que du décor ; petites normales retournées (caisse, nasse,
   pagaie, pirogue) non corrigées.
 

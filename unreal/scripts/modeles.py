@@ -1,4 +1,4 @@
-"""Importe dans Unreal les modèles des gabarits (out/modeles/<id>/) et le kit de maison. ÉCRIT MAIS PAS ENCORE ESSAYÉ DANS UNREAL.
+"""Importe dans Unreal les modèles des gabarits (out/modeles/<id>/) et le kit de maison. Objets du secteur d'essai essayés le 27/12 ; les gabarits et le kit, seulement les pièces de la remise.
 
 Préparer les fichiers : python tools/modele.py --tout
 Lancer (une seule session Unreal à la fois) :
@@ -364,12 +364,32 @@ def personnage_gestes():
     for f in sorted((RACINE / "out" / "modeles" / "gestes" / "unreal").glob("SK_*.fbx")):
         cible = f"{JEU}/Secteur/Personnage"
         mesh = unreal.load_asset(f"{cible}/{f.stem}")
-        if mesh is None or ENV.get("VC_FORCE") == "1":
+        # jamais de réimport sur place (la pose de référence y perd son échelle : personnage envoyé à 80 m en jeu) : on efface et on
+        # recrée, seulement quand tous les objets sont repris (leurs gestes pointent vers ce squelette)
+        if mesh is not None and ENV.get("VC_FORCE") == "1" and not ENV.get("VC_SEULEMENT"):
+            mesh = None
+            EAL.delete_asset(f"{cible}/{f.stem}")
+            EAL.delete_asset(f"{cible}/{f.stem}_Skeleton")
+        if mesh is None:
             mesh = next((o for o in importe_fbx_perso(f, cible) if isinstance(o, unreal.SkeletalMesh)), None)
         if mesh is not None:
-            return mesh.get_editor_property("skeleton")
+            squelette = mesh.get_editor_property("skeleton")
+            EAL.save_loaded_asset(squelette, only_if_is_dirty=False)          # sinon les gestes pointent vers un squelette non enregistré
+            return squelette
         log("ÉCHEC d'import du personnage des gestes :", f.name)
     return None
+
+
+def corrige_racine(a):
+    """Comme foule.py : l'os `root` du squelette porte l'échelle 100 et la piste des clips la remet à 1 (personnage de 1,7 cm)."""
+    AL = unreal.AnimationLibrary
+    n = max(2, AL.get_num_frames(a) + 1)
+    t_fin = a.get_editor_property("sequence_length")
+    poses = [AL.get_bone_pose_for_time(a, "root", t_fin * i / (n - 1), False) for i in range(n)]
+    if abs(poses[0].scale3d.x - 100.0) < 1.0:
+        return False
+    a.controller.set_bone_track_keys("root", [p.translation for p in poses], [p.rotation for p in poses], [unreal.Vector(100.0, 100.0, 100.0)] * n, False)
+    return True
 
 
 def secteur(etat):
@@ -378,6 +398,8 @@ def secteur(etat):
         return 0
     n = 0
     squelette = personnage_gestes()
+    nom_squelette = squelette.get_name() if squelette else "aucun"
+    log("squelette des gestes :", nom_squelette)
     for nom, obj in json.loads(f.read_text(encoding="utf-8"))["objets"].items():
         if ENV.get("VC_SEULEMENT") and not re.search(ENV["VC_SEULEMENT"], nom):
             continue
@@ -421,18 +443,26 @@ def secteur(etat):
             importe_glb(RACINE / obj["glb"], f"{cible}/SK")
         if gestes and squelette:
             for g in gestes:
-                if not any(isinstance(o, unreal.AnimSequence) for o in importe_fbx_perso(g, f"{cible}/Gestes", squelette, animation=True)):
+                if EAL.does_asset_exist(f"{cible}/Gestes/{g.stem}"):      # un réimport sur place casse l'échelle de la piste « root »
+                    EAL.delete_asset(f"{cible}/Gestes/{g.stem}")
+                clips = [o for o in importe_fbx_perso(g, f"{cible}/Gestes", squelette, animation=True) if isinstance(o, unreal.AnimSequence)]
+                if not clips:
                     log("ÉCHEC d'import du geste :", nom, g.name)
+                for a in clips:
+                    if corrige_racine(a):
+                        EAL.save_loaded_asset(a)
         etat[nom] = empreinte
         ETAT.parent.mkdir(parents=True, exist_ok=True)
         ETAT.write_text(json.dumps(etat, sort_keys=True, indent=1), encoding="utf-8")
         n += 1
         unreal.SystemLibrary.collect_garbage()
-    for source, dest in (("secteur_bayou.json", "secteur_bayou.json"), ("gestes_secteur.json", "gestes_secteur.json"), ("interactions.json", "interactions.json")):
-        s = RACINE / "data" / "modeles" / source
-        if s.exists():                                                    # lus par le jeu : prises, pivots, événements
-            (PROJET / "Data").mkdir(parents=True, exist_ok=True)
-            (PROJET / "Data" / dest).write_bytes(s.read_bytes())
+    # lus par le jeu (VCObjets) : prises, pivots, événements. Jamais à la racine de Data/ : Data/interactions.json y est celui de la ville.
+    dest = PROJET / "Data" / "bayou" / "objets"
+    for f in ("secteur_bayou.json", "gestes_secteur.json"):
+        s = RACINE / "data" / "modeles" / f
+        if s.exists():
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f).write_bytes(s.read_bytes())
     return n
 
 

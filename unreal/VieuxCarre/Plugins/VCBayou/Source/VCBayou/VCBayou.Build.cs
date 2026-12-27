@@ -7,6 +7,6 @@ public class VCBayou : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "Slate", "SlateCore", "RHI", "RenderCore", "VCInteractions", "VCMeteo", "VCChargement" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "Slate", "SlateCore", "RHI", "RenderCore", "VCInteractions", "VCMeteo", "VCChargement", "VCAnimaux" });
 	}
 }

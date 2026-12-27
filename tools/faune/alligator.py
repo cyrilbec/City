@@ -339,7 +339,7 @@ class Alligator:
         A("repos", 8.0, repos)
 
         def beant(t):
-            return au_sol(dz=VENTRE + souffle(t, 3), courbe=-2.5, machoire=34 + 1.5 * S(TAU * t * 3), leve_tete=17, paup=1 if t > .3 and t < .7 else 0)
+            return au_sol(dz=VENTRE + souffle(t, 3), courbe=-2.5, machoire=32 + 1.5 * S(TAU * t * 3), leve_tete=33, paup=1 if t > .3 and t < .7 else 0)
         A("chauffe_gueule_ouverte", 8.0, beant, ev=[(.25, "souffle_calme"), (.75, "souffle_calme")])
 
         def dormir(t):
@@ -444,7 +444,7 @@ class Alligator:
             """Menace : se gonfle, se dresse sur les pattes, gueule grande ouverte, souffle."""
             k = float(clef(t, [(0, 0), (.16, 1), (.86, 1), (1, 0)]))
             fr = S(TAU * t * 26) * k
-            return P(dz=VENTRE * (1 - k) + .03 * k, pattes=pattes_plat() if k < .3 else None, machoire=44 * k + .7 * fr, leve_tete=20 * k + .4 * fr, arque=4 * k, courbe=-6 * k,
+            return P(dz=VENTRE * (1 - k) + .03 * k, pattes=pattes_plat() if k < .3 else None, machoire=42 * k + .7 * fr, leve_tete=32 * k + .4 * fr, arque=4 * k, courbe=-6 * k,
                      queue_lat=4 * S(TAU * t * 1.5) * k, gorge=k)
         A("souffle_menace", 3.4, siffle, False, ev=[(.18, "sifflement"), (.55, "sifflement")], de="repos ou alerte", vers="attaque ou repos")
 
@@ -514,7 +514,7 @@ class Alligator:
 
         def baille(t):
             k = float(clef(t, [(0, 0), (.25, 1), (.65, 1), (.8, 0), (1, 0)]))
-            return au_sol(machoire=40 * k, leve_tete=20 * k, paup=1 if .3 < t < .7 else 0, dz=VENTRE + .02 * k, gorge=k)
+            return au_sol(machoire=36 * k, leve_tete=33 * k, paup=1 if .3 < t < .7 else 0, dz=VENTRE + .02 * k, gorge=k)
         A("baille", 3.6, baille, False, ev=[(.3, "souffle_calme"), (.82, "claquement_doux")], de="repos", vers="repos")
 
         def gratte(t):
@@ -660,7 +660,7 @@ class Peintre:
         x = (t - .5) * (u1 - u0) / ((v1 - v0) / 2)
         if case == K_IRIS:
             r = np.hypot(x, a * .92)
-            rgb = C.melange(np.tile((.55, .50, .10), (n, 1)), (.20, .17, .05), lisse(.35, .85, r))
+            rgb = C.melange(np.tile((.34, .31, .09), (n, 1)), (.12, .10, .035), lisse(.35, .85, r))
             rgb = rgb * (1 + .3 * np.sin(np.arctan2(a, x) * 37) * np.sin(r * 23))[:, None]
             rgb[(np.abs(x) < .09 * np.clip(1 - (a / .62) ** 2, 0, 1)) & (np.abs(a) < .62)] = (.01, .01, .008)
             rgb = C.melange(rgb, (.04, .035, .02), lisse(.80, .95, r))

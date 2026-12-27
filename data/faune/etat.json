@@ -9,9 +9,11 @@
     3,
     4,
     5,
-    6
+    6,
+    7,
+    8
    ],
-   "nombre_de_passes": 6,
+   "nombre_de_passes": 8,
    "regle_4_passes": true,
    "notes": [
     {
@@ -43,6 +45,16 @@
      "passe": 6,
      "note": "chute reprise : la hauteur descend d'un trait, les pattes se replient sur le sol pendant la roulade",
      "animations": 38
+    },
+    {
+     "passe": 7,
+     "note": "essai en jeu : collier ajuste au cou, gueule ouverte sans que la machoire entre dans le sol, iris moins vifs",
+     "animations": 38
+    },
+    {
+     "passe": 8,
+     "note": "collier ressorti de la gorge, poids sans les oreilles",
+     "animations": 38
     }
    ],
    "animations": 38,
@@ -57,7 +69,9 @@
     "out/faune/chien_catahoula/passe3",
     "out/faune/chien_catahoula/passe4",
     "out/faune/chien_catahoula/passe5",
-    "out/faune/chien_catahoula/passe6"
+    "out/faune/chien_catahoula/passe6",
+    "out/faune/chien_catahoula/passe7",
+    "out/faune/chien_catahoula/passe8"
    ]
   },
   "poule": {
@@ -177,9 +191,10 @@
     1,
     2,
     3,
-    4
+    4,
+    7
    ],
-   "nombre_de_passes": 4,
+   "nombre_de_passes": 5,
    "regle_4_passes": true,
    "notes": [
     {
@@ -201,6 +216,11 @@
      "passe": 4,
      "note": "pattes qui suivent le corps dans l'eau, sillons du ventre adoucis, langue plus marquee, dents inferieures",
      "animations": 32
+    },
+    {
+     "passe": 7,
+     "note": "essai en jeu : collier ajuste au cou, gueule ouverte sans que la machoire entre dans le sol, iris moins vifs",
+     "animations": 32
     }
    ],
    "animations": 32,
@@ -213,7 +233,8 @@
     "out/faune/alligator/passe1",
     "out/faune/alligator/passe2",
     "out/faune/alligator/passe3",
-    "out/faune/alligator/passe4"
+    "out/faune/alligator/passe4",
+    "out/faune/alligator/passe7"
    ]
   }
  },

@@ -16,6 +16,11 @@ Dans l’ordre, un lot commité avant le suivant ; au moins 4 passes partout ; a
 4. S’il reste du temps et qu’Unreal est libre : finir la construction de la grande carte (`python tools/socle.py --unreal`, environ 3 h), lointains compris.
 5. Au matin : captures, mesures, défauts, commande pour essayer.
 
+Points 1 et 2 : faits dans la nuit (bêtes et objets en jeu au village, joués par le mode d’essai, pas au clavier ; sons non écoutés, 18 événements sur 77 ; coût non visible à la mesure, 38 à 52 images/s aux trois vues, avec et sans). Point 3 en cours, défauts vus sur les captures :
+- Gestes : la caisse portée cache le visage ; en portant ou versant le seau l’autre bras part en arrière ; lanterne et nasse aux bras forcés ; les mains entrent dans la jupe à l’assise.
+- Bêtes : museau de l’alligator trop fin (gavial), gueule en deux planches sans dents ni chair ; ailes de la poule et du héron en bandes plates ; collier du chien en tuyau.
+- Sons manquants à générer.
+
 ## 1. Route du fleuve
 
 Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. Lieux et personnes inventés.

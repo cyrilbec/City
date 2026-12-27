@@ -1,0 +1,2587 @@
+{
+ "modele": "MOSS-SoundEffect v2.0 (tools/faune/sons_ia.py) : rien n'est encore généré",
+ "nombre": 77,
+ "sons": {
+  "faune_chien_catahoula_pas": {
+   "animal": "chien_catahoula",
+   "evenement": "pas",
+   "description_fr": "Patte sur les planches (variantes par sol : bois, herbe, boue, eau).",
+   "prompt": "A single soft footstep of a medium sized dog's paw with claws lightly tapping on wooden planks, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 6,
+   "portee_m": 8,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "marche",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "marche",
+     "image": 16,
+     "temps_s": 0.533
+    },
+    {
+     "animation": "trot",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "trot",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "trot",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "trot",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "marche_flaire",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche_flaire",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "marche_flaire",
+     "image": 13,
+     "temps_s": 0.433
+    },
+    {
+     "animation": "marche_flaire",
+     "image": 20,
+     "temps_s": 0.667
+    },
+    {
+     "animation": "galop",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "galop",
+     "image": 1,
+     "temps_s": 0.033
+    },
+    {
+     "animation": "galop",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "galop",
+     "image": 7,
+     "temps_s": 0.233
+    },
+    {
+     "animation": "fuite",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "fuite",
+     "image": 1,
+     "temps_s": 0.033
+    },
+    {
+     "animation": "fuite",
+     "image": 5,
+     "temps_s": 0.167
+    },
+    {
+     "animation": "fuite",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "debout_couche",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "couche_debout",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "attaque",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "joie",
+     "image": 14,
+     "temps_s": 0.467
+    },
+    {
+     "animation": "joie",
+     "image": 40,
+     "temps_s": 1.333
+    }
+   ]
+  },
+  "faune_chien_catahoula_halete": {
+   "animal": "chien_catahoula",
+   "evenement": "halete",
+   "description_fr": "Halètement calme.",
+   "prompt": "A dog panting softly and calmly with its mouth open, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 3.0,
+   "variantes": 3,
+   "portee_m": 6,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "debout",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "debout",
+     "image": 196,
+     "temps_s": 6.533
+    },
+    {
+     "animation": "assis",
+     "image": 20,
+     "temps_s": 0.667
+    },
+    {
+     "animation": "assis",
+     "image": 215,
+     "temps_s": 7.167
+    },
+    {
+     "animation": "couche",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "couche",
+     "image": 144,
+     "temps_s": 4.8
+    },
+    {
+     "animation": "caresse",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "caresse",
+     "image": 65,
+     "temps_s": 2.167
+    },
+    {
+     "animation": "caresse_assis",
+     "image": 22,
+     "temps_s": 0.733
+    }
+   ]
+  },
+  "faune_chien_catahoula_flaire": {
+   "animal": "chien_catahoula",
+   "evenement": "flaire",
+   "description_fr": "Flaire le sol.",
+   "prompt": "A dog sniffing the ground with several short quick sniffs, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 4,
+   "portee_m": 5,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche_flaire",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "marche_flaire",
+     "image": 20,
+     "temps_s": 0.667
+    },
+    {
+     "animation": "flaire",
+     "image": 12,
+     "temps_s": 0.4
+    },
+    {
+     "animation": "flaire",
+     "image": 42,
+     "temps_s": 1.4
+    },
+    {
+     "animation": "flaire",
+     "image": 72,
+     "temps_s": 2.4
+    },
+    {
+     "animation": "flaire",
+     "image": 102,
+     "temps_s": 3.4
+    },
+    {
+     "animation": "renifle",
+     "image": 7,
+     "temps_s": 0.233
+    },
+    {
+     "animation": "renifle",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "renifle",
+     "image": 54,
+     "temps_s": 1.8
+    },
+    {
+     "animation": "renifle",
+     "image": 77,
+     "temps_s": 2.567
+    }
+   ]
+  },
+  "faune_chien_catahoula_aboiement": {
+   "animal": "chien_catahoula",
+   "evenement": "aboiement",
+   "description_fr": "Un aboiement.",
+   "prompt": "A single deep bark of a medium large farm dog outdoors, slight echo over water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 6,
+   "portee_m": 120,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "aboie",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "aboie",
+     "image": 23,
+     "temps_s": 0.767
+    },
+    {
+     "animation": "joie",
+     "image": 3,
+     "temps_s": 0.1
+    }
+   ]
+  },
+  "faune_chien_catahoula_grognement": {
+   "animal": "chien_catahoula",
+   "evenement": "grognement",
+   "description_fr": "Grognement de menace.",
+   "prompt": "A medium large dog giving a low threatening growl, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.5,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "grogne",
+     "image": 15,
+     "temps_s": 0.5
+    },
+    {
+     "animation": "grogne",
+     "image": 50,
+     "temps_s": 1.667
+    },
+    {
+     "animation": "attaque",
+     "image": 1,
+     "temps_s": 0.033
+    }
+   ]
+  },
+  "faune_chien_catahoula_claquement": {
+   "animal": "chien_catahoula",
+   "evenement": "claquement",
+   "description_fr": "Coup de dents dans le vide.",
+   "prompt": "A dog snapping its jaws shut once, quick teeth clack, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 3,
+   "portee_m": 10,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "attaque",
+     "image": 19,
+     "temps_s": 0.633
+    }
+   ]
+  },
+  "faune_chien_catahoula_lape": {
+   "animal": "chien_catahoula",
+   "evenement": "lape",
+   "description_fr": "Un coup de langue dans l'eau.",
+   "prompt": "A dog lapping water once with its tongue from a bowl, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 5,
+   "portee_m": 6,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "boire",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "boire",
+     "image": 14,
+     "temps_s": 0.467
+    },
+    {
+     "animation": "boire",
+     "image": 20,
+     "temps_s": 0.667
+    },
+    {
+     "animation": "boire",
+     "image": 26,
+     "temps_s": 0.867
+    },
+    {
+     "animation": "boire",
+     "image": 32,
+     "temps_s": 1.067
+    },
+    {
+     "animation": "boire",
+     "image": 38,
+     "temps_s": 1.267
+    },
+    {
+     "animation": "boire",
+     "image": 44,
+     "temps_s": 1.467
+    },
+    {
+     "animation": "boire",
+     "image": 50,
+     "temps_s": 1.667
+    },
+    {
+     "animation": "boire",
+     "image": 56,
+     "temps_s": 1.867
+    },
+    {
+     "animation": "boire",
+     "image": 62,
+     "temps_s": 2.067
+    },
+    {
+     "animation": "boire",
+     "image": 68,
+     "temps_s": 2.267
+    }
+   ]
+  },
+  "faune_chien_catahoula_mache": {
+   "animal": "chien_catahoula",
+   "evenement": "mache",
+   "description_fr": "Mâche.",
+   "prompt": "A dog chewing food once, wet crunchy bite, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 4,
+   "portee_m": 6,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "manger",
+     "image": 3,
+     "temps_s": 0.1
+    },
+    {
+     "animation": "manger",
+     "image": 15,
+     "temps_s": 0.5
+    },
+    {
+     "animation": "manger",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "manger",
+     "image": 39,
+     "temps_s": 1.3
+    },
+    {
+     "animation": "manger",
+     "image": 51,
+     "temps_s": 1.7
+    },
+    {
+     "animation": "manger",
+     "image": 63,
+     "temps_s": 2.1
+    },
+    {
+     "animation": "manger",
+     "image": 75,
+     "temps_s": 2.5
+    },
+    {
+     "animation": "manger",
+     "image": 87,
+     "temps_s": 2.9
+    }
+   ]
+  },
+  "faune_chien_catahoula_deglutit": {
+   "animal": "chien_catahoula",
+   "evenement": "deglutit",
+   "description_fr": "Déglutit.",
+   "prompt": "A dog swallowing once, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 3,
+   "portee_m": 3,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "manger",
+     "image": 101,
+     "temps_s": 3.367
+    }
+   ]
+  },
+  "faune_chien_catahoula_grattage": {
+   "animal": "chien_catahoula",
+   "evenement": "grattage",
+   "description_fr": "Se gratte, la patte tape le plancher.",
+   "prompt": "A dog scratching its ear with its hind leg, rapid fur scratching and light thumps on wood, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 3,
+   "portee_m": 6,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "gratte",
+     "image": 25,
+     "temps_s": 0.833
+    },
+    {
+     "animation": "gratte",
+     "image": 31,
+     "temps_s": 1.033
+    },
+    {
+     "animation": "gratte",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "gratte",
+     "image": 42,
+     "temps_s": 1.4
+    },
+    {
+     "animation": "gratte",
+     "image": 48,
+     "temps_s": 1.6
+    },
+    {
+     "animation": "gratte",
+     "image": 54,
+     "temps_s": 1.8
+    },
+    {
+     "animation": "gratte",
+     "image": 60,
+     "temps_s": 2.0
+    },
+    {
+     "animation": "gratte",
+     "image": 65,
+     "temps_s": 2.167
+    },
+    {
+     "animation": "gratte",
+     "image": 71,
+     "temps_s": 2.367
+    }
+   ]
+  },
+  "faune_chien_catahoula_lechage": {
+   "animal": "chien_catahoula",
+   "evenement": "lechage",
+   "description_fr": "Se lèche la patte.",
+   "prompt": "A dog licking its paw, soft wet licks, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 3,
+   "portee_m": 3,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "leche_patte",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "leche_patte",
+     "image": 12,
+     "temps_s": 0.4
+    },
+    {
+     "animation": "leche_patte",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "leche_patte",
+     "image": 32,
+     "temps_s": 1.067
+    },
+    {
+     "animation": "leche_patte",
+     "image": 42,
+     "temps_s": 1.4
+    },
+    {
+     "animation": "leche_patte",
+     "image": 52,
+     "temps_s": 1.733
+    },
+    {
+     "animation": "leche_patte",
+     "image": 62,
+     "temps_s": 2.067
+    },
+    {
+     "animation": "leche_patte",
+     "image": 72,
+     "temps_s": 2.4
+    },
+    {
+     "animation": "leche_patte",
+     "image": 82,
+     "temps_s": 2.733
+    }
+   ]
+  },
+  "faune_chien_catahoula_ebrouement": {
+   "animal": "chien_catahoula",
+   "evenement": "ebrouement",
+   "description_fr": "S'ébroue (après la nage).",
+   "prompt": "A wet dog shaking itself vigorously, flapping ears and water spraying, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.8,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "ebroue",
+     "image": 7,
+     "temps_s": 0.233
+    }
+   ]
+  },
+  "faune_chien_catahoula_gouttes": {
+   "animal": "chien_catahoula",
+   "evenement": "gouttes",
+   "description_fr": "Gouttes après la sortie de l'eau.",
+   "prompt": "Water dripping from wet fur onto wooden planks, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 3,
+   "portee_m": 6,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "ebroue",
+     "image": 17,
+     "temps_s": 0.567
+    },
+    {
+     "animation": "ebroue",
+     "image": 31,
+     "temps_s": 1.033
+    }
+   ]
+  },
+  "faune_chien_catahoula_baillement": {
+   "animal": "chien_catahoula",
+   "evenement": "baillement",
+   "description_fr": "Bâillement.",
+   "prompt": "A dog yawning with a soft whining squeak at the end, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.8,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "etire",
+     "image": 46,
+     "temps_s": 1.533
+    }
+   ]
+  },
+  "faune_chien_catahoula_impulsion": {
+   "animal": "chien_catahoula",
+   "evenement": "impulsion",
+   "description_fr": "Appel du saut.",
+   "prompt": "Claws scraping wood as a dog pushes off to jump, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.5,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "saut_montee",
+     "image": 9,
+     "temps_s": 0.3
+    },
+    {
+     "animation": "saut_descente",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "saute_eau",
+     "image": 8,
+     "temps_s": 0.267
+    }
+   ]
+  },
+  "faune_chien_catahoula_reception": {
+   "animal": "chien_catahoula",
+   "evenement": "reception",
+   "description_fr": "Réception sur le ponton.",
+   "prompt": "A medium dog landing from a jump on a wooden dock, soft heavy thud of four paws, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.7,
+   "variantes": 4,
+   "portee_m": 12,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "saut_montee",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "saut_descente",
+     "image": 19,
+     "temps_s": 0.633
+    },
+    {
+     "animation": "sortie_eau",
+     "image": 39,
+     "temps_s": 1.3
+    }
+   ]
+  },
+  "faune_chien_catahoula_clapot": {
+   "animal": "chien_catahoula",
+   "evenement": "clapot",
+   "description_fr": "Un coup de patte en nageant.",
+   "prompt": "A dog swimming, one gentle paddling splash in calm water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 4,
+   "portee_m": 10,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "nage",
+     "image": 1,
+     "temps_s": 0.033
+    },
+    {
+     "animation": "nage",
+     "image": 12,
+     "temps_s": 0.4
+    },
+    {
+     "animation": "nage_sur_place",
+     "image": 3,
+     "temps_s": 0.1
+    },
+    {
+     "animation": "nage_sur_place",
+     "image": 17,
+     "temps_s": 0.567
+    }
+   ]
+  },
+  "faune_chien_catahoula_plouf": {
+   "animal": "chien_catahoula",
+   "evenement": "plouf",
+   "description_fr": "Saut dans l'eau.",
+   "prompt": "A medium dog jumping into still water, one big splash, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 3,
+   "portee_m": 40,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "saute_eau",
+     "image": 26,
+     "temps_s": 0.867
+    }
+   ]
+  },
+  "faune_chien_catahoula_griffes": {
+   "animal": "chien_catahoula",
+   "evenement": "griffes",
+   "description_fr": "Griffes sur le bois en sortant de l'eau.",
+   "prompt": "A wet dog scrambling with claws on a wooden dock to climb out of the water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "sortie_eau",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "sortie_eau",
+     "image": 23,
+     "temps_s": 0.767
+    }
+   ]
+  },
+  "faune_chien_catahoula_eclaboussure": {
+   "animal": "chien_catahoula",
+   "evenement": "eclaboussure",
+   "description_fr": "L'eau ruisselle à la sortie.",
+   "prompt": "Water splashing and streaming off as an animal climbs out of a pond, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "sortie_eau",
+     "image": 14,
+     "temps_s": 0.467
+    }
+   ]
+  },
+  "faune_chien_catahoula_couinement": {
+   "animal": "chien_catahoula",
+   "evenement": "couinement",
+   "description_fr": "Jappement de douleur (touché).",
+   "prompt": "A dog giving one short sharp pained yelp, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 4,
+   "portee_m": 40,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "fuite",
+     "image": 3,
+     "temps_s": 0.1
+    },
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 4,
+     "temps_s": 0.133
+    }
+   ]
+  },
+  "faune_chien_catahoula_chute": {
+   "animal": "chien_catahoula",
+   "evenement": "chute",
+   "description_fr": "S'effondre.",
+   "prompt": "A heavy soft body collapsing on wooden planks, one dull thud, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mort",
+     "image": 36,
+     "temps_s": 1.2
+    }
+   ]
+  },
+  "faune_chien_catahoula_impact_sol": {
+   "animal": "chien_catahoula",
+   "evenement": "impact_sol",
+   "description_fr": "Se laisse tomber couché.",
+   "prompt": "A dog lying down heavily on a wooden porch, soft thump and sigh of fur, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 3,
+   "portee_m": 10,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "debout_couche",
+     "image": 36,
+     "temps_s": 1.2
+    }
+   ]
+  },
+  "faune_chien_catahoula_ronflement": {
+   "animal": "chien_catahoula",
+   "evenement": "ronflement",
+   "description_fr": "Respiration du sommeil.",
+   "prompt": "A dog sleeping and breathing slowly with a light snore, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 4.0,
+   "variantes": 3,
+   "portee_m": 5,
+   "heures": "0-24",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "dort",
+     "image": 4,
+     "temps_s": 0.133
+    },
+    {
+     "animation": "dort",
+     "image": 109,
+     "temps_s": 3.633
+    }
+   ]
+  },
+  "faune_chien_catahoula_aboiement_lointain": {
+   "animal": "chien_catahoula",
+   "evenement": null,
+   "ambiance": true,
+   "description_fr": "Au loin, la nuit.",
+   "prompt": "A farm dog barking twice very far away across a swamp at night, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 6.0,
+   "variantes": 4,
+   "portee_m": 300,
+   "heures": "19-6",
+   "boucle": false,
+   "animations": []
+  },
+  "faune_poule_pas": {
+   "animal": "poule",
+   "evenement": "pas",
+   "description_fr": "Pas.",
+   "prompt": "A single tiny dry footstep of a chicken on dry dirt and planks, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.5,
+   "variantes": 6,
+   "portee_m": 4,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "course",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "course",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "fuite",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "fuite",
+     "image": 5,
+     "temps_s": 0.167
+    },
+    {
+     "animation": "atterrissage",
+     "image": 22,
+     "temps_s": 0.733
+    }
+   ]
+  },
+  "faune_poule_battement": {
+   "animal": "poule",
+   "evenement": "battement",
+   "description_fr": "Un battement d'ailes.",
+   "prompt": "One heavy flap of a chicken's wings, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 4,
+   "portee_m": 15,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "fuite",
+     "image": 1,
+     "temps_s": 0.033
+    },
+    {
+     "animation": "fuite",
+     "image": 6,
+     "temps_s": 0.2
+    },
+    {
+     "animation": "vol_court",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "vol_court",
+     "image": 5,
+     "temps_s": 0.167
+    },
+    {
+     "animation": "vol_court",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "envol",
+     "image": 7,
+     "temps_s": 0.233
+    },
+    {
+     "animation": "envol",
+     "image": 14,
+     "temps_s": 0.467
+    },
+    {
+     "animation": "envol",
+     "image": 20,
+     "temps_s": 0.667
+    },
+    {
+     "animation": "envol",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "atterrissage",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "atterrissage",
+     "image": 10,
+     "temps_s": 0.333
+    },
+    {
+     "animation": "atterrissage",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "porte",
+     "image": 78,
+     "temps_s": 2.6
+    }
+   ]
+  },
+  "faune_poule_envol": {
+   "animal": "poule",
+   "evenement": "envol",
+   "description_fr": "S'envole lourdement.",
+   "prompt": "A startled chicken jumping into a short flight with loud clumsy wing flapping, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.8,
+   "variantes": 3,
+   "portee_m": 30,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "envol",
+     "image": 5,
+     "temps_s": 0.167
+    }
+   ]
+  },
+  "faune_poule_cri_alarme": {
+   "animal": "poule",
+   "evenement": "cri_alarme",
+   "description_fr": "Cri d'alarme.",
+   "prompt": "A hen giving one loud alarmed squawk, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 4,
+   "portee_m": 60,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "fuite",
+     "image": 3,
+     "temps_s": 0.1
+    },
+    {
+     "animation": "vol_court",
+     "image": 3,
+     "temps_s": 0.1
+    },
+    {
+     "animation": "envol",
+     "image": 9,
+     "temps_s": 0.3
+    },
+    {
+     "animation": "cri_alarme",
+     "image": 9,
+     "temps_s": 0.3
+    },
+    {
+     "animation": "cri_alarme",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "cri_alarme",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 6,
+     "temps_s": 0.2
+    }
+   ]
+  },
+  "faune_poule_alarme_basse": {
+   "animal": "poule",
+   "evenement": "alarme_basse",
+   "description_fr": "Grommellement inquiet.",
+   "prompt": "A hen making a low drawn out worried growling cluck, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 3,
+   "portee_m": 20,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "alerte",
+     "image": 9,
+     "temps_s": 0.3
+    },
+    {
+     "animation": "alerte",
+     "image": 40,
+     "temps_s": 1.333
+    }
+   ]
+  },
+  "faune_poule_caquet": {
+   "animal": "poule",
+   "evenement": "caquet",
+   "description_fr": "Caquet.",
+   "prompt": "A single hen cluck, close, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 6,
+   "portee_m": 25,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "atterrissage",
+     "image": 28,
+     "temps_s": 0.933
+    },
+    {
+     "animation": "picorer",
+     "image": 68,
+     "temps_s": 2.267
+    },
+    {
+     "animation": "se_lever",
+     "image": 14,
+     "temps_s": 0.467
+    },
+    {
+     "animation": "caquet",
+     "image": 7,
+     "temps_s": 0.233
+    },
+    {
+     "animation": "caquet",
+     "image": 16,
+     "temps_s": 0.533
+    },
+    {
+     "animation": "caquet",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "caquet",
+     "image": 43,
+     "temps_s": 1.433
+    },
+    {
+     "animation": "chant_de_ponte",
+     "image": 9,
+     "temps_s": 0.3
+    },
+    {
+     "animation": "chant_de_ponte",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "chant_de_ponte",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "chant_de_ponte",
+     "image": 36,
+     "temps_s": 1.2
+    }
+   ]
+  },
+  "faune_poule_chant_ponte": {
+   "animal": "poule",
+   "evenement": "chant_ponte",
+   "description_fr": "Chant de ponte.",
+   "prompt": "A hen loudly cackling a repeated egg laying song, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 3.0,
+   "variantes": 3,
+   "portee_m": 80,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "chant_de_ponte",
+     "image": 56,
+     "temps_s": 1.867
+    }
+   ]
+  },
+  "faune_poule_roucoule": {
+   "animal": "poule",
+   "evenement": "roucoule",
+   "description_fr": "Ronron de contentement.",
+   "prompt": "A contented hen softly purring and cooing, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 4,
+   "portee_m": 6,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "bain_de_poussiere",
+     "image": 55,
+     "temps_s": 1.833
+    },
+    {
+     "animation": "couche",
+     "image": 45,
+     "temps_s": 1.5
+    },
+    {
+     "animation": "dormir",
+     "image": 60,
+     "temps_s": 2.0
+    },
+    {
+     "animation": "soumission",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "manger_dans_la_main",
+     "image": 77,
+     "temps_s": 2.567
+    },
+    {
+     "animation": "porte",
+     "image": 36,
+     "temps_s": 1.2
+    }
+   ]
+  },
+  "faune_poule_picore": {
+   "animal": "poule",
+   "evenement": "picore",
+   "description_fr": "Coup de bec.",
+   "prompt": "A chicken beak pecking once at dry ground with a tiny tap, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.4,
+   "variantes": 6,
+   "portee_m": 4,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "picorer",
+     "image": 15,
+     "temps_s": 0.5
+    },
+    {
+     "animation": "picorer",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "picorer",
+     "image": 37,
+     "temps_s": 1.233
+    },
+    {
+     "animation": "picorer",
+     "image": 48,
+     "temps_s": 1.6
+    },
+    {
+     "animation": "picorer",
+     "image": 84,
+     "temps_s": 2.8
+    },
+    {
+     "animation": "gratter",
+     "image": 69,
+     "temps_s": 2.3
+    },
+    {
+     "animation": "gratter",
+     "image": 79,
+     "temps_s": 2.633
+    },
+    {
+     "animation": "manger_dans_la_main",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "manger_dans_la_main",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "manger_dans_la_main",
+     "image": 50,
+     "temps_s": 1.667
+    },
+    {
+     "animation": "manger_dans_la_main",
+     "image": 65,
+     "temps_s": 2.167
+    }
+   ]
+  },
+  "faune_poule_gratte": {
+   "animal": "poule",
+   "evenement": "gratte",
+   "description_fr": "Gratte le sol.",
+   "prompt": "A chicken foot scratching dry leaves and dirt once, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 4,
+   "portee_m": 6,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "gratter",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "gratter",
+     "image": 34,
+     "temps_s": 1.133
+    },
+    {
+     "animation": "gratter",
+     "image": 49,
+     "temps_s": 1.633
+    }
+   ]
+  },
+  "faune_poule_gorgee": {
+   "animal": "poule",
+   "evenement": "gorgee",
+   "description_fr": "Boit.",
+   "prompt": "A small bird dipping its beak and sipping water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 3,
+   "portee_m": 2,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 16,
+     "temps_s": 0.533
+    }
+   ]
+  },
+  "faune_poule_deglutit": {
+   "animal": "poule",
+   "evenement": "deglutit",
+   "description_fr": "Avale.",
+   "prompt": "A tiny bird swallowing water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.5,
+   "variantes": 2,
+   "portee_m": 2,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 40,
+     "temps_s": 1.333
+    }
+   ]
+  },
+  "faune_poule_plumes": {
+   "animal": "poule",
+   "evenement": "plumes",
+   "description_fr": "Froissement de plumes.",
+   "prompt": "A bird ruffling and preening its feathers, soft rustle, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 4,
+   "portee_m": 6,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "toilette",
+     "image": 17,
+     "temps_s": 0.567
+    },
+    {
+     "animation": "toilette",
+     "image": 63,
+     "temps_s": 2.1
+    },
+    {
+     "animation": "toilette",
+     "image": 110,
+     "temps_s": 3.667
+    },
+    {
+     "animation": "ebroue",
+     "image": 10,
+     "temps_s": 0.333
+    },
+    {
+     "animation": "ebroue",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "ebroue",
+     "image": 31,
+     "temps_s": 1.033
+    },
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 30,
+     "temps_s": 1.0
+    }
+   ]
+  },
+  "faune_poule_poussiere": {
+   "animal": "poule",
+   "evenement": "poussiere",
+   "description_fr": "Bain de poussière.",
+   "prompt": "A chicken dust bathing, shaking wings in loose dry soil, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "bain_de_poussiere",
+     "image": 26,
+     "temps_s": 0.867
+    },
+    {
+     "animation": "bain_de_poussiere",
+     "image": 46,
+     "temps_s": 1.533
+    },
+    {
+     "animation": "bain_de_poussiere",
+     "image": 65,
+     "temps_s": 2.167
+    },
+    {
+     "animation": "bain_de_poussiere",
+     "image": 84,
+     "temps_s": 2.8
+    }
+   ]
+  },
+  "faune_poule_pose": {
+   "animal": "poule",
+   "evenement": "pose",
+   "description_fr": "S'installe.",
+   "prompt": "A hen settling down with a soft rustle and a small grunt, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 3,
+   "portee_m": 4,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "se_coucher",
+     "image": 23,
+     "temps_s": 0.767
+    }
+   ]
+  },
+  "faune_poule_chute": {
+   "animal": "poule",
+   "evenement": "chute",
+   "description_fr": "Tombe.",
+   "prompt": "A bird body falling on the ground with a soft feathery thud, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 3,
+   "portee_m": 10,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mort",
+     "image": 26,
+     "temps_s": 0.867
+    }
+   ]
+  },
+  "faune_grand_heron_pas": {
+   "animal": "grand_heron",
+   "evenement": "pas",
+   "description_fr": "Pas sur la vase.",
+   "prompt": "One careful light step of a large wading bird on mud, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 4,
+   "portee_m": 5,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche",
+     "image": 21,
+     "temps_s": 0.7
+    },
+    {
+     "animation": "atterrissage",
+     "image": 49,
+     "temps_s": 1.633
+    }
+   ]
+  },
+  "faune_grand_heron_pas_eau": {
+   "animal": "grand_heron",
+   "evenement": "pas_eau",
+   "description_fr": "Pas dans l'eau, presque muet.",
+   "prompt": "One very slow quiet step of a wading bird in shallow water, a small drip, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.9,
+   "variantes": 6,
+   "portee_m": 6,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche_guet",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche_guet",
+     "image": 39,
+     "temps_s": 1.3
+    }
+   ]
+  },
+  "faune_grand_heron_frappe": {
+   "animal": "grand_heron",
+   "evenement": "frappe",
+   "description_fr": "Le bec frappe l'eau.",
+   "prompt": "A very fast sharp stab of a beak into water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 4,
+   "portee_m": 15,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "peche",
+     "image": 58,
+     "temps_s": 1.933
+    }
+   ]
+  },
+  "faune_grand_heron_eclaboussure": {
+   "animal": "grand_heron",
+   "evenement": "eclaboussure",
+   "description_fr": "Éclaboussure.",
+   "prompt": "A small splash and water drops as a large bird pulls a fish from shallow water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.2,
+   "variantes": 4,
+   "portee_m": 20,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "peche",
+     "image": 64,
+     "temps_s": 2.133
+    },
+    {
+     "animation": "peche",
+     "image": 78,
+     "temps_s": 2.6
+    },
+    {
+     "animation": "envol",
+     "image": 12,
+     "temps_s": 0.4
+    },
+    {
+     "animation": "atterrissage",
+     "image": 50,
+     "temps_s": 1.667
+    }
+   ]
+  },
+  "faune_grand_heron_gobe": {
+   "animal": "grand_heron",
+   "evenement": "gobe",
+   "description_fr": "Avale le poisson.",
+   "prompt": "A large bird gulping down a small wet fish, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 6,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "peche",
+     "image": 116,
+     "temps_s": 3.867
+    }
+   ]
+  },
+  "faune_grand_heron_eau_bec": {
+   "animal": "grand_heron",
+   "evenement": "eau_bec",
+   "description_fr": "Puise de l'eau.",
+   "prompt": "A large bird scooping water with its bill, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.7,
+   "variantes": 3,
+   "portee_m": 4,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 26,
+     "temps_s": 0.867
+    }
+   ]
+  },
+  "faune_grand_heron_deglutit": {
+   "animal": "grand_heron",
+   "evenement": "deglutit",
+   "description_fr": "Avale.",
+   "prompt": "A bird swallowing water once, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.5,
+   "variantes": 2,
+   "portee_m": 3,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 67,
+     "temps_s": 2.233
+    }
+   ]
+  },
+  "faune_grand_heron_plumes": {
+   "animal": "grand_heron",
+   "evenement": "plumes",
+   "description_fr": "Plumes.",
+   "prompt": "A large bird preening and shaking its big feathers, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 4,
+   "portee_m": 8,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "toilette",
+     "image": 25,
+     "temps_s": 0.833
+    },
+    {
+     "animation": "toilette",
+     "image": 97,
+     "temps_s": 3.233
+    },
+    {
+     "animation": "toilette",
+     "image": 151,
+     "temps_s": 5.033
+    },
+    {
+     "animation": "ebroue",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "ebroue",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "ebroue",
+     "image": 35,
+     "temps_s": 1.167
+    },
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 43,
+     "temps_s": 1.433
+    }
+   ]
+  },
+  "faune_grand_heron_cri": {
+   "animal": "grand_heron",
+   "evenement": "cri",
+   "description_fr": "Frahnk rauque.",
+   "prompt": "A single great blue heron harsh hoarse frahnk croak across a swamp, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 5,
+   "portee_m": 150,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "cri",
+     "image": 16,
+     "temps_s": 0.533
+    },
+    {
+     "animation": "cri",
+     "image": 34,
+     "temps_s": 1.133
+    },
+    {
+     "animation": "cri",
+     "image": 53,
+     "temps_s": 1.767
+    },
+    {
+     "animation": "envol",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 6,
+     "temps_s": 0.2
+    }
+   ],
+   "deja_disponible": [
+    "assets/sons/bayou/bayou_heron_0.wav"
+   ]
+  },
+  "faune_grand_heron_parade": {
+   "animal": "grand_heron",
+   "evenement": "parade",
+   "description_fr": "Parade.",
+   "prompt": "A heron giving a low soft guttural courtship groan, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 3.0,
+   "variantes": 2,
+   "portee_m": 40,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "parade",
+     "image": 28,
+     "temps_s": 0.933
+    }
+   ]
+  },
+  "faune_grand_heron_claque_bec": {
+   "animal": "grand_heron",
+   "evenement": "claque_bec",
+   "description_fr": "Claquement de bec.",
+   "prompt": "A heron snapping its long bill shut, hollow clack, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.5,
+   "variantes": 4,
+   "portee_m": 25,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "parade",
+     "image": 91,
+     "temps_s": 3.033
+    },
+    {
+     "animation": "parade",
+     "image": 102,
+     "temps_s": 3.4
+    },
+    {
+     "animation": "parade",
+     "image": 113,
+     "temps_s": 3.767
+    }
+   ]
+  },
+  "faune_grand_heron_envol": {
+   "animal": "grand_heron",
+   "evenement": "envol",
+   "description_fr": "Envol.",
+   "prompt": "A great blue heron taking off from shallow water with slow powerful wingbeats and splashes, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.5,
+   "variantes": 3,
+   "portee_m": 40,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "envol",
+     "image": 8,
+     "temps_s": 0.267
+    }
+   ]
+  },
+  "faune_grand_heron_battement": {
+   "animal": "grand_heron",
+   "evenement": "battement",
+   "description_fr": "Un battement lent.",
+   "prompt": "One slow deep whoosh of a very large bird's wing, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 4,
+   "portee_m": 30,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "envol",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "envol",
+     "image": 26,
+     "temps_s": 0.867
+    },
+    {
+     "animation": "envol",
+     "image": 41,
+     "temps_s": 1.367
+    },
+    {
+     "animation": "vol_battu",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "vol_battu",
+     "image": 14,
+     "temps_s": 0.467
+    },
+    {
+     "animation": "atterrissage",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "atterrissage",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "atterrissage",
+     "image": 46,
+     "temps_s": 1.533
+    }
+   ]
+  },
+  "faune_grand_heron_chute": {
+   "animal": "grand_heron",
+   "evenement": "chute",
+   "description_fr": "Tombe.",
+   "prompt": "A large bird collapsing into wet mud with a soft thud of feathers, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "6-19",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mort",
+     "image": 41,
+     "temps_s": 1.367
+    }
+   ]
+  },
+  "faune_alligator_souffle_calme": {
+   "animal": "alligator",
+   "evenement": "souffle_calme",
+   "description_fr": "Respiration lente.",
+   "prompt": "A large reptile slowly exhaling through its nose, calm deep breath, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 3.0,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "chauffe_gueule_ouverte",
+     "image": 60,
+     "temps_s": 2.0
+    },
+    {
+     "animation": "chauffe_gueule_ouverte",
+     "image": 180,
+     "temps_s": 6.0
+    },
+    {
+     "animation": "dort",
+     "image": 105,
+     "temps_s": 3.5
+    },
+    {
+     "animation": "baille",
+     "image": 32,
+     "temps_s": 1.067
+    }
+   ]
+  },
+  "faune_alligator_pas_lourd": {
+   "animal": "alligator",
+   "evenement": "pas_lourd",
+   "description_fr": "Pas lourd.",
+   "prompt": "One heavy slow footstep of a huge reptile on wet mud and grass, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.9,
+   "variantes": 6,
+   "portee_m": 12,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "marche_haute",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "marche_haute",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "course",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "course",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "sort_de_l_eau",
+     "image": 56,
+     "temps_s": 1.867
+    },
+    {
+     "animation": "sort_de_l_eau",
+     "image": 80,
+     "temps_s": 2.667
+    }
+   ]
+  },
+  "faune_alligator_frottement": {
+   "animal": "alligator",
+   "evenement": "frottement",
+   "description_fr": "Le ventre traîne.",
+   "prompt": "A heavy scaly belly dragging over mud and dry grass once, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 4,
+   "portee_m": 12,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "rampe",
+     "image": 0,
+     "temps_s": 0.0
+    },
+    {
+     "animation": "rampe",
+     "image": 33,
+     "temps_s": 1.1
+    },
+    {
+     "animation": "course",
+     "image": 4,
+     "temps_s": 0.133
+    },
+    {
+     "animation": "se_dresse",
+     "image": 16,
+     "temps_s": 0.533
+    },
+    {
+     "animation": "glisse_a_l_eau",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "attaque",
+     "image": 28,
+     "temps_s": 0.933
+    },
+    {
+     "animation": "se_gratte",
+     "image": 27,
+     "temps_s": 0.9
+    },
+    {
+     "animation": "se_gratte",
+     "image": 40,
+     "temps_s": 1.333
+    },
+    {
+     "animation": "se_gratte",
+     "image": 54,
+     "temps_s": 1.8
+    },
+    {
+     "animation": "mort",
+     "image": 33,
+     "temps_s": 1.1
+    }
+   ]
+  },
+  "faune_alligator_impact_sol": {
+   "animal": "alligator",
+   "evenement": "impact_sol",
+   "description_fr": "Se laisse tomber.",
+   "prompt": "A very heavy body dropping onto muddy ground, deep dull thud, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 20,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "se_couche",
+     "image": 29,
+     "temps_s": 0.967
+    },
+    {
+     "animation": "sort_de_l_eau",
+     "image": 94,
+     "temps_s": 3.133
+    },
+    {
+     "animation": "mort",
+     "image": 54,
+     "temps_s": 1.8
+    }
+   ]
+  },
+  "faune_alligator_bulles_nez": {
+   "animal": "alligator",
+   "evenement": "bulles_nez",
+   "description_fr": "Bulles aux narines.",
+   "prompt": "A few small air bubbles popping at the surface of still water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 3,
+   "portee_m": 6,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "flotte",
+     "image": 81,
+     "temps_s": 2.7
+    }
+   ]
+  },
+  "faune_alligator_sillage": {
+   "animal": "alligator",
+   "evenement": "sillage",
+   "description_fr": "Sillage.",
+   "prompt": "Very quiet smooth water wake as something large glides just under the surface, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "nage",
+     "image": 4,
+     "temps_s": 0.133
+    },
+    {
+     "animation": "nage",
+     "image": 27,
+     "temps_s": 0.9
+    }
+   ]
+  },
+  "faune_alligator_eclaboussure": {
+   "animal": "alligator",
+   "evenement": "eclaboussure",
+   "description_fr": "Grande éclaboussure.",
+   "prompt": "A large powerful splash of a big reptile's tail hitting water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.8,
+   "variantes": 4,
+   "portee_m": 40,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "nage_rapide",
+     "image": 1,
+     "temps_s": 0.033
+    },
+    {
+     "animation": "nage_rapide",
+     "image": 12,
+     "temps_s": 0.4
+    },
+    {
+     "animation": "claque_tete",
+     "image": 57,
+     "temps_s": 1.9
+    },
+    {
+     "animation": "attaque_eau",
+     "image": 8,
+     "temps_s": 0.267
+    },
+    {
+     "animation": "roulade",
+     "image": 61,
+     "temps_s": 2.033
+    }
+   ]
+  },
+  "faune_alligator_eau_referme": {
+   "animal": "alligator",
+   "evenement": "eau_referme",
+   "description_fr": "La surface se referme.",
+   "prompt": "Water closing quietly over a large submerging body with a soft gurgle, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "plonge",
+     "image": 22,
+     "temps_s": 0.733
+    }
+   ]
+  },
+  "faune_alligator_bulles": {
+   "animal": "alligator",
+   "evenement": "bulles",
+   "description_fr": "Bulles.",
+   "prompt": "A stream of air bubbles rising from deep water, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "plonge",
+     "image": 40,
+     "temps_s": 1.333
+    },
+    {
+     "animation": "au_fond",
+     "image": 96,
+     "temps_s": 3.2
+    }
+   ]
+  },
+  "faune_alligator_eau_surface": {
+   "animal": "alligator",
+   "evenement": "eau_surface",
+   "description_fr": "Refait surface.",
+   "prompt": "A large animal quietly breaking the water surface, water trickling off, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.5,
+   "variantes": 3,
+   "portee_m": 12,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "remonte",
+     "image": 56,
+     "temps_s": 1.867
+    }
+   ]
+  },
+  "faune_alligator_plouf": {
+   "animal": "alligator",
+   "evenement": "plouf",
+   "description_fr": "Plonge depuis la berge.",
+   "prompt": "A very large heavy animal sliding fast from a muddy bank into water, big splash, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.5,
+   "variantes": 3,
+   "portee_m": 60,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "glisse_a_l_eau",
+     "image": 34,
+     "temps_s": 1.133
+    },
+    {
+     "animation": "attaque_eau",
+     "image": 33,
+     "temps_s": 1.1
+    }
+   ],
+   "deja_disponible": [
+    "assets/sons/bayou/bayou_plouf_0.wav",
+    "assets/sons/bayou/bayou_plouf_1.wav",
+    "assets/sons/bayou/bayou_plouf_2.wav"
+   ]
+  },
+  "faune_alligator_eau_ruisselle": {
+   "animal": "alligator",
+   "evenement": "eau_ruisselle",
+   "description_fr": "Sort de l'eau, ruisselle.",
+   "prompt": "Water streaming off a huge body crawling out of a swamp, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.5,
+   "variantes": 3,
+   "portee_m": 15,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "sort_de_l_eau",
+     "image": 31,
+     "temps_s": 1.033
+    }
+   ]
+  },
+  "faune_alligator_sifflement": {
+   "animal": "alligator",
+   "evenement": "sifflement",
+   "description_fr": "Sifflement de menace.",
+   "prompt": "A large alligator giving a loud long threatening hiss, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.5,
+   "variantes": 4,
+   "portee_m": 25,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "souffle_menace",
+     "image": 18,
+     "temps_s": 0.6
+    },
+    {
+     "animation": "souffle_menace",
+     "image": 56,
+     "temps_s": 1.867
+    },
+    {
+     "animation": "attaque",
+     "image": 10,
+     "temps_s": 0.333
+    }
+   ]
+  },
+  "faune_alligator_sifflement_bref": {
+   "animal": "alligator",
+   "evenement": "sifflement_bref",
+   "description_fr": "Sifflement bref (touché).",
+   "prompt": "An alligator giving one short sharp hiss, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 3,
+   "portee_m": 25,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "touche",
+     "image": 2,
+     "temps_s": 0.067
+    },
+    {
+     "animation": "mort",
+     "image": 10,
+     "temps_s": 0.333
+    }
+   ]
+  },
+  "faune_alligator_mugissement": {
+   "animal": "alligator",
+   "evenement": "mugissement",
+   "description_fr": "Mugissement du printemps.",
+   "prompt": "A male alligator bellowing, very deep rumbling roar in a swamp, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 4.0,
+   "variantes": 4,
+   "portee_m": 500,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mugit",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "mugit",
+     "image": 66,
+     "temps_s": 2.2
+    },
+    {
+     "animation": "mugit",
+     "image": 96,
+     "temps_s": 3.2
+    },
+    {
+     "animation": "mugit_dans_l_eau",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "mugit_dans_l_eau",
+     "image": 66,
+     "temps_s": 2.2
+    },
+    {
+     "animation": "mugit_dans_l_eau",
+     "image": 96,
+     "temps_s": 3.2
+    }
+   ]
+  },
+  "faune_alligator_eau_qui_danse": {
+   "animal": "alligator",
+   "evenement": "eau_qui_danse",
+   "description_fr": "L'eau vibre au-dessus du dos (avec l'effet de gouttelettes).",
+   "prompt": "Water droplets sizzling and dancing on the surface from a very deep low vibration, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 3.0,
+   "variantes": 2,
+   "portee_m": 30,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mugit_dans_l_eau",
+     "image": 45,
+     "temps_s": 1.5
+    }
+   ]
+  },
+  "faune_alligator_claquement_eau": {
+   "animal": "alligator",
+   "evenement": "claquement_eau",
+   "description_fr": "Claque la tête sur l'eau.",
+   "prompt": "An alligator slapping its jaws hard on the water surface, sharp loud smack, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 150,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "claque_tete",
+     "image": 55,
+     "temps_s": 1.833
+    }
+   ]
+  },
+  "faune_alligator_claquement_machoires": {
+   "animal": "alligator",
+   "evenement": "claquement_machoires",
+   "description_fr": "Les mâchoires claquent.",
+   "prompt": "Huge jaws snapping shut violently, loud hollow crack of teeth, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.8,
+   "variantes": 5,
+   "portee_m": 60,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "attaque",
+     "image": 24,
+     "temps_s": 0.8
+    },
+    {
+     "animation": "attaque_eau",
+     "image": 22,
+     "temps_s": 0.733
+    },
+    {
+     "animation": "mange",
+     "image": 36,
+     "temps_s": 1.2
+    },
+    {
+     "animation": "mange",
+     "image": 58,
+     "temps_s": 1.933
+    },
+    {
+     "animation": "mange",
+     "image": 79,
+     "temps_s": 2.633
+    }
+   ]
+  },
+  "faune_alligator_claquement_doux": {
+   "animal": "alligator",
+   "evenement": "claquement_doux",
+   "description_fr": "Referme la gueule.",
+   "prompt": "Large jaws closing with a soft hollow knock, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.6,
+   "variantes": 2,
+   "portee_m": 10,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "baille",
+     "image": 89,
+     "temps_s": 2.967
+    }
+   ]
+  },
+  "faune_alligator_remous": {
+   "animal": "alligator",
+   "evenement": "remous",
+   "description_fr": "Roulade.",
+   "prompt": "Violent thrashing and churning of water by a large rolling animal, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 2.0,
+   "variantes": 3,
+   "portee_m": 40,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "roulade",
+     "image": 11,
+     "temps_s": 0.367
+    },
+    {
+     "animation": "roulade",
+     "image": 29,
+     "temps_s": 0.967
+    },
+    {
+     "animation": "roulade",
+     "image": 47,
+     "temps_s": 1.567
+    }
+   ]
+  },
+  "faune_alligator_eau_bec": {
+   "animal": "alligator",
+   "evenement": "eau_bec",
+   "description_fr": "Boit.",
+   "prompt": "A large reptile scooping water with its jaws, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 0.9,
+   "variantes": 3,
+   "portee_m": 5,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "boire",
+     "image": 45,
+     "temps_s": 1.5
+    },
+    {
+     "animation": "boire",
+     "image": 68,
+     "temps_s": 2.267
+    }
+   ]
+  },
+  "faune_alligator_deglutit": {
+   "animal": "alligator",
+   "evenement": "deglutit",
+   "description_fr": "Avale.",
+   "prompt": "A very large animal swallowing with a deep throaty gulp, close microphone, natural field recording, high fidelity, no human voice, no music",
+   "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi, cartoon",
+   "duree_s": 1.0,
+   "variantes": 3,
+   "portee_m": 8,
+   "heures": "0-24 (au soleil 9-16)",
+   "boucle": false,
+   "animations": [
+    {
+     "animation": "mange",
+     "image": 96,
+     "temps_s": 3.2
+    },
+    {
+     "animation": "boire",
+     "image": 123,
+     "temps_s": 4.1
+    }
+   ]
+  }
+ }
+}

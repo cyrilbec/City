@@ -1,0 +1,48 @@
+{
+ "_": "Vues de l'essai des bêtes : -VCFauneEssai=<dossier> [-VCFauneSeules=poule*,chien*]. Voir docs/ANIMAUX.md. bete + ordre (activité, clip:<nom>, envol) ; caméra tournée vers la bête (dist, azimut : 90 = profil gauche, haut, cible) ou « fixe » [x, y, z, cap, tangage].",
+ "vues": [
+  {"nom": "01_poule_profil", "bete": "poule_1", "ordre": "clip:repos", "dist": 0.9, "azimut": 90, "haut": 0.3, "cible": 0.18, "champ": 40, "heure": 10},
+  {"nom": "02_poule_face", "bete": "poule_1", "ordre": "clip:picorer", "dist": 0.9, "azimut": 30, "haut": 0.35, "cible": 0.12, "champ": 40, "heure": 10, "images": 4, "pas": 0.25},
+  {"nom": "03_poule_marche", "bete": "poule_1", "ordre": "marche", "dist": 1.3, "azimut": 90, "haut": 0.3, "cible": 0.15, "champ": 40, "heure": 10, "images": 6, "pas": 0.13, "attente": 1.0},
+  {"nom": "04_poules_cour", "fixe": [449.5, 145.0, 2.4, 268, -18], "champ": 55, "heure": 10, "images": 3, "pas": 2.5},
+  {"nom": "05_poules_fuite", "bete": "poule_2", "fixe": [453.5, 142.5, 2.0, 222, -18], "champ": 55, "joueur": [450.9, 140.9], "heure": 10, "images": 6, "pas": 0.25, "attente": 0.2},
+
+  {"nom": "10_chien_profil", "bete": "chien_gris", "ordre": "clip:debout", "dist": 2.0, "azimut": 90, "haut": 0.5, "cible": 0.4, "champ": 40, "heure": 10},
+  {"nom": "11_chien_face", "bete": "chien_gris", "ordre": "clip:debout", "dist": 1.7, "azimut": 30, "haut": 0.6, "cible": 0.4, "champ": 40, "heure": 10},
+  {"nom": "12_chien_rouge_assis", "bete": "chien_rouge", "ordre": "clip:assis", "dist": 1.8, "azimut": 50, "haut": 0.6, "cible": 0.35, "champ": 40, "heure": 10},
+  {"nom": "13_chien_couche", "bete": "chien_gris", "ordre": "clip:couche", "dist": 1.8, "azimut": 75, "haut": 0.6, "cible": 0.2, "champ": 40, "heure": 14},
+  {"nom": "14_chien_trot", "bete": "chien_gris", "ordre": "trotte", "dist": 2.8, "azimut": 90, "haut": 0.6, "cible": 0.35, "champ": 45, "heure": 10, "images": 6, "pas": 0.13, "attente": 1.2},
+  {"nom": "15_chien_joueur", "bete": "chien_gris", "fixe": [464.5, 138.0, 2.3, 111, -14], "champ": 60, "joueur": [460.6, 145.0], "heure": 10, "images": 8, "pas": 0.7, "attente": 0.3},
+
+  {"nom": "20_heron_profil", "bete": "heron", "ordre": "clip:repos", "dist": 2.6, "azimut": 90, "haut": 0.9, "cible": 0.7, "champ": 40, "heure": 10},
+  {"nom": "21_heron_face", "bete": "heron", "ordre": "clip:guet", "dist": 2.2, "azimut": 30, "haut": 1.0, "cible": 0.7, "champ": 40, "heure": 10},
+  {"nom": "22_heron_marche", "bete": "heron", "ordre": "marche_guet", "dist": 2.8, "azimut": 90, "haut": 0.8, "cible": 0.6, "champ": 45, "heure": 10, "images": 5, "pas": 0.7, "attente": 1.0},
+  {"nom": "23_heron_decor", "bete": "heron", "ordre": "clip:guet", "fixe": [483.0, 144.0, 2.4, 49, -10], "champ": 55, "heure": 8},
+  {"nom": "24_heron_envol", "bete": "heron", "ordre": "envol", "dist": 7.0, "azimut": 100, "haut": 1.6, "cible": 1.0, "champ": 50, "heure": 10, "images": 16, "pas": 0.3, "attente": 0.1},
+  {"nom": "25_heron_pose", "bete": "heron", "ordre": "envol", "fixe": [437.0, 141.5, 3.0, 125, -8], "champ": 60, "heure": 10, "images": 12, "pas": 0.8, "attente": 5.0},
+
+  {"nom": "30_alligator_profil", "bete": "alligator", "ordre": "clip:repos", "dist": 3.6, "azimut": 90, "haut": 0.9, "cible": 0.2, "champ": 45, "heure": 12},
+  {"nom": "31_alligator_tete", "bete": "alligator", "ordre": "clip:chauffe_gueule_ouverte", "dist": 2.2, "azimut": 35, "haut": 0.7, "cible": 0.2, "avant": 1.0, "champ": 40, "heure": 12, "attente": 3.0},
+  {"nom": "32_alligator_marche", "bete": "alligator", "ordre": "clip:marche_haute", "dist": 3.8, "azimut": 90, "haut": 0.8, "cible": 0.2, "champ": 45, "heure": 12, "images": 4, "pas": 0.5},
+  {"nom": "33_alligator_eau", "bete": "alligator", "ordre": "flotte", "dist": 3.5, "azimut": 70, "haut": 1.6, "cible": 0.0, "champ": 45, "heure": 17, "images": 3, "pas": 1.0, "attente": 3.0},
+  {"nom": "34_alligator_fuite", "bete": "alligator", "fixe": [499.0, 140.0, 3.2, 35, -20], "champ": 60, "joueur": [505.0, 136.5], "heure": 12, "images": 14, "pas": 0.8, "attente": 0.2},
+
+  {"nom": "06_poule_envol", "bete": "poule_1", "ordre": "envol", "dist": 3.2, "azimut": 90, "haut": 0.7, "cible": 0.3, "champ": 45, "heure": 10, "images": 10, "pas": 0.2, "attente": 0.15, "suivre": false},
+  {"nom": "07_poules_bain", "bete": "poule_3", "ordre": "bain_de_poussiere", "dist": 1.2, "azimut": 60, "haut": 0.5, "cible": 0.1, "champ": 45, "heure": 11, "images": 4, "pas": 2.0, "attente": 2.0},
+  {"nom": "08_poules_nuit", "bete": "poule_1", "dist": 2.2, "azimut": 60, "haut": 0.7, "cible": 0.3, "champ": 50, "heure": 20.2, "images": 3, "pas": 4.0, "attente": 32.0},
+  {"nom": "16_chien_joue", "bete": "chien_gris", "ordre": "joue", "dist": 3.5, "azimut": 90, "haut": 0.8, "cible": 0.35, "champ": 50, "heure": 10, "images": 10, "pas": 0.45, "attente": 0.4},
+  {"nom": "17_chien_aboie", "bete": "chien_rouge", "ordre": "clip:alerte+aboie+grogne", "dist": 2.0, "azimut": 55, "haut": 0.6, "cible": 0.4, "champ": 45, "heure": 10, "images": 6, "pas": 1.0, "attente": 0.6},
+  {"nom": "19_chien_bouche", "bete": "chien_rouge", "ordre": "clip:aboie", "dist": 1.2, "azimut": 75, "haut": 0.55, "cible": 0.55, "avant": 0.45, "champ": 40, "heure": 10, "images": 10, "pas": 0.14, "attente": 0.1},
+  {"nom": "18_chien_nuit", "bete": "chien_gris", "ordre": "dort", "dist": 2.2, "azimut": 60, "haut": 0.9, "cible": 0.2, "champ": 45, "heure": 19.3, "attente": 12.0},
+  {"nom": "26_heron_peche", "bete": "heron", "ordre": "peche", "dist": 3.2, "azimut": 80, "haut": 0.8, "cible": 0.5, "champ": 45, "heure": 10, "images": 8, "pas": 0.6, "attente": 3.0},
+  {"nom": "35_alligator_sort", "bete": "alligator", "ordre": "repos", "fixe": [499.0, 141.0, 2.9, 33, -18], "champ": 62, "heure": 17, "images": 14, "pas": 1.1, "attente": 0.5},
+  {"nom": "36_alligator_nage", "bete": "alligator", "ordre": "nage", "dist": 4.5, "azimut": 90, "haut": 1.8, "cible": 0.0, "champ": 45, "heure": 17, "images": 6, "pas": 2.0, "attente": 3.0},
+  {"nom": "37_alligator_plonge", "bete": "alligator", "ordre": "au_fond", "dist": 3.8, "azimut": 90, "haut": 1.8, "cible": -0.2, "champ": 45, "heure": 17, "images": 6, "pas": 0.8, "attente": 0.3},
+  {"nom": "38_alligator_menace", "bete": "alligator", "fixe": [501.3, 139.6, 2.0, 35, -20], "champ": 60, "joueur": [505.0, 139.3], "heure": 12, "images": 8, "pas": 0.6, "attente": 0.4},
+  {"nom": "39_alligator_baille", "bete": "alligator", "ordre": "clip:baille", "dist": 2.6, "azimut": 80, "haut": 0.6, "cible": 0.2, "avant": 1.0, "champ": 40, "heure": 12, "attente": 1.6},
+
+  {"nom": "40_village_depart", "fixe": [458.0, 147.0, 2.8, 222, -12], "champ": 75, "heure": 10, "images": 2, "pas": 3.0},
+  {"nom": "41_village_eau", "fixe": [488.0, 162.0, 2.2, 250, -5], "champ": 70, "heure": 17},
+  {"nom": "42_village_cour", "fixe": [481.0, 149.5, 3.4, 218, -14], "champ": 70, "heure": 10, "images": 2, "pas": 3.0}
+ ]
+}

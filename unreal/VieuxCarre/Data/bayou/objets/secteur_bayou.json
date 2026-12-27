@@ -1,0 +1,4795 @@
+{
+ "note": "Écrit par tools/kit3d/pret.py. Ne pas corriger à la main.",
+ "objets": {
+  "secteur_chaise": {
+   "id": "secteur_chaise",
+   "objet": "chaise",
+   "fiche": "data/modeles/fiches/secteur_chaise.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_chaise/pret/secteur_chaise.glb",
+   "dossier": "out/modeles/secteur_chaise/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_chaise.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 4964,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_chaise_BC.png",
+    "ORM": "T_chaise_ORM.png",
+    "N": "T_chaise_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "main droite, sur le montant droit du dossier",
+   "origine_glb_dans_sm_m": [
+    -0.1983,
+    -0.188,
+    0.7511
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.0599,
+      -0.0352,
+      -0.7512
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.4579,
+      0.4108,
+      0.1839
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.5178,
+    0.446,
+    0.9351
+   ],
+   "triangles": 4964,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_chaise/pret/secteur_chaise.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "assis",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       0.0,
+       0.376,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -37.6,
+       0.0
+      ]
+     },
+     "assise": {
+      "m": [
+       0.246,
+       0.188,
+       -0.28
+      ],
+      "unreal_cm": [
+       24.6,
+       -18.8,
+       -28.0
+      ]
+     },
+     "dossier": {
+      "m": [
+       -0.014,
+       0.188,
+       0.11
+      ],
+      "unreal_cm": [
+       -1.4,
+       -18.8,
+       11.0
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": ""
+   },
+   "animations": {},
+   "sons": {
+    "chaise_tiree": {
+     "etat": "à créer"
+    },
+    "bois_pose": {
+     "etat": "à créer"
+    },
+    "paille_craque": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_banc": {
+   "id": "secteur_banc",
+   "objet": "banc",
+   "fiche": "data/modeles/fiches/secteur_banc.json",
+   "categorie": "arme_de_position",
+   "glb": "out/modeles/secteur_banc/pret/secteur_banc.glb",
+   "dossier": "out/modeles/secteur_banc/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_banc.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 1740,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_banc_BC.png",
+    "ORM": "T_banc_ORM.png",
+    "N": "T_banc_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "au sol, au milieu",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.1691,
+      -0.7625,
+      -0.0008
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.1688,
+      0.7628,
+      0.4637
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.3379,
+    1.5253,
+    0.4645
+   ],
+   "triangles": 1740,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_banc/pret/secteur_banc.glb"
+   },
+   "tenue": {
+    "mains": 0,
+    "posture": "assis",
+    "prises": {
+     "assise_1": {
+      "m": [
+       -0.0,
+       -0.45,
+       0.46
+      ],
+      "unreal_cm": [
+       -0.0,
+       45.0,
+       46.0
+      ]
+     },
+     "assise_2": {
+      "m": [
+       0.0,
+       0.0,
+       0.46
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       46.0
+      ]
+     },
+     "assise_3": {
+      "m": [
+       0.0,
+       0.45,
+       0.46
+      ],
+      "unreal_cm": [
+       0.0,
+       -45.0,
+       46.0
+      ]
+     }
+    },
+    "rangement": "fixe",
+    "note": "Trois places assises."
+   },
+   "animations": {},
+   "sons": {
+    "bois_craque": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_table": {
+   "id": "secteur_table",
+   "objet": "table",
+   "fiche": "data/modeles/fiches/secteur_table.json",
+   "categorie": "arme_de_position",
+   "glb": "out/modeles/secteur_table/pret/secteur_table.glb",
+   "dossier": "out/modeles/secteur_table/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_table.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 2084,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_table_BC.png",
+    "ORM": "T_table_ORM.png",
+    "N": "T_table_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "au sol, au milieu",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.4008,
+      -0.6992,
+      -0.0005
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.4008,
+      0.7008,
+      0.764
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.8015,
+    1.4,
+    0.7645
+   ],
+   "triangles": 2084,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.32,
+       0.252,
+       0.76
+      ],
+      "unreal_cm": [
+       32.0,
+       -25.2,
+       76.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_table/pret/secteur_table.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.32,
+       0.252,
+       0.76
+      ],
+      "unreal_cm": [
+       32.0,
+       -25.2,
+       76.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       0.32,
+       -0.252,
+       0.76
+      ],
+      "unreal_cm": [
+       32.0,
+       25.2,
+       76.0
+      ]
+     },
+     "milieu": {
+      "m": [
+       0.16,
+       -0.0,
+       0.76
+      ],
+      "unreal_cm": [
+       16.0,
+       0.0,
+       76.0
+      ]
+     }
+    },
+    "rangement": "fixe",
+    "note": ""
+   },
+   "animations": {},
+   "sons": {
+    "bois_pose": {
+     "etat": "à créer"
+    },
+    "chiffon": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_seau": {
+   "id": "secteur_seau",
+   "objet": "seau",
+   "fiche": "data/modeles/fiches/secteur_seau.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_seau/pret/secteur_seau.glb",
+   "dossier": "out/modeles/secteur_seau/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_seau.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 2148,
+     "collisions": 1
+    },
+    "anse": {
+     "fichier": "SM_secteur_seau_anse.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.303
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      30.3
+     ],
+     "triangles": 568,
+     "collisions": 0
+    }
+   },
+   "textures": {
+    "BC": "T_seau_BC.png",
+    "ORM": "T_seau_ORM.png",
+    "N": "T_seau_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "main droite, au milieu de l'anse levée",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.445
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.161,
+      -0.1419,
+      -0.4458
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.161,
+      0.1387,
+      0.0115
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.322,
+    0.2806,
+    0.4574
+   ],
+   "triangles": 2716,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "anse",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       -0.142
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -14.2
+      ]
+     },
+     "mobile": true,
+     "piece": {
+      "centre": {
+       "m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_seau/pret/secteur_seau.glb"
+   },
+   "tenue": {
+    "mains": 1,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       -0.1,
+       0.02,
+       -0.435
+      ],
+      "unreal_cm": [
+       -10.0,
+       -2.0,
+       -43.5
+      ]
+     },
+     "fond": {
+      "m": [
+       0.0,
+       0.0,
+       -0.445
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -44.5
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": ""
+   },
+   "animations": {
+    "rabattre_anse": {
+     "images": 18,
+     "duree_s": 0.6,
+     "pistes": [
+      {
+       "os": "anse",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         -1.1531
+        ],
+        [
+         2,
+         -4.25931
+        ],
+        [
+         3,
+         -8.78897
+        ],
+        [
+         4,
+         -14.21241
+        ],
+        [
+         5,
+         -20.0
+        ],
+        [
+         6,
+         -27.46364
+        ],
+        [
+         7,
+         -37.60993
+        ],
+        [
+         8,
+         -49.45125
+        ],
+        [
+         9,
+         -62.0
+        ],
+        [
+         10,
+         -79.7733
+        ],
+        [
+         11,
+         -99.60887
+        ],
+        [
+         12,
+         -109.0
+        ],
+        [
+         13,
+         -103.0
+        ],
+        [
+         14,
+         -97.0
+        ],
+        [
+         15,
+         -102.5
+        ],
+        [
+         16,
+         -108.0
+        ],
+        [
+         17,
+         -107.0
+        ],
+        [
+         18,
+         -106.0
+        ]
+       ]
+      }
+     ]
+    },
+    "relever_anse": {
+     "images": 12,
+     "duree_s": 0.4,
+     "pistes": [
+      {
+       "os": "anse",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         -106.0
+        ],
+        [
+         1,
+         -104.9418
+        ],
+        [
+         2,
+         -102.10582
+        ],
+        [
+         3,
+         -98.0
+        ],
+        [
+         4,
+         -88.07973
+        ],
+        [
+         5,
+         -70.78405
+        ],
+        [
+         6,
+         -51.09635
+        ],
+        [
+         7,
+         -34.0
+        ],
+        [
+         8,
+         -17.86391
+        ],
+        [
+         9,
+         -2.70973
+        ],
+        [
+         10,
+         4.0
+        ],
+        [
+         11,
+         2.0
+        ],
+        [
+         12,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "sons": {
+    "anse_tinte": {
+     "etat": "à créer"
+    },
+    "seau_pose": {
+     "etat": "à créer"
+    },
+    "eau_versee": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_caisse": {
+   "id": "secteur_caisse",
+   "objet": "caisse",
+   "fiche": "data/modeles/fiches/secteur_caisse.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_caisse/pret/secteur_caisse.glb",
+   "dossier": "out/modeles/secteur_caisse/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_caisse.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 7308,
+     "collisions": 1
+    },
+    "couvercle": {
+     "fichier": "SM_secteur_caisse_couvercle.fbx",
+     "position_m": [
+      0.24,
+      -0.0,
+      0.382
+     ],
+     "position_unreal_cm": [
+      24.0,
+      0.0,
+      38.2
+     ],
+     "triangles": 1448,
+     "collisions": 0
+    }
+   },
+   "textures": {
+    "BC": "T_caisse_BC.png",
+    "ORM": "T_caisse_ORM.png",
+    "N": "T_caisse_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "main droite, dans la poignée de corde droite",
+   "origine_glb_dans_sm_m": [
+    -0.0,
+    -0.376,
+    0.2071
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.2466,
+      -0.0219,
+      -0.2069
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.2473,
+      0.7745,
+      0.2154
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.4939,
+    0.7964,
+    0.4223
+   ],
+   "triangles": 8756,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "couvercle",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.24,
+       0.376,
+       0.1749
+      ],
+      "unreal_cm": [
+       24.0,
+       -37.6,
+       17.49
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "moraillon",
+     "parent": "couvercle",
+     "pivot": {
+      "m": [
+       -0.242,
+       0.376,
+       0.1929
+      ],
+      "unreal_cm": [
+       -24.2,
+       -37.6,
+       19.29
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_caisse/pret/secteur_caisse.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       0.0,
+       0.752,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -75.2,
+       0.0
+      ]
+     },
+     "moraillon": {
+      "m": [
+       -0.242,
+       0.376,
+       0.1929
+      ],
+      "unreal_cm": [
+       -24.2,
+       -37.6,
+       19.29
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": ""
+   },
+   "animations": {
+    "ouvrir_couvercle": {
+     "images": 48,
+     "duree_s": 1.6,
+     "pistes": [
+      {
+       "os": "couvercle",
+       "type": "rotation",
+       "axe": "y",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.14627
+        ],
+        [
+         7,
+         0.5588
+        ],
+        [
+         8,
+         1.1982
+        ],
+        [
+         9,
+         2.02507
+        ],
+        [
+         10,
+         3.0
+        ],
+        [
+         11,
+         4.41229
+        ],
+        [
+         12,
+         6.52212
+        ],
+        [
+         13,
+         9.24638
+        ],
+        [
+         14,
+         12.50197
+        ],
+        [
+         15,
+         16.2058
+        ],
+        [
+         16,
+         20.27477
+        ],
+        [
+         17,
+         24.62579
+        ],
+        [
+         18,
+         29.17575
+        ],
+        [
+         19,
+         33.84157
+        ],
+        [
+         20,
+         38.54013
+        ],
+        [
+         21,
+         43.18836
+        ],
+        [
+         22,
+         47.70314
+        ],
+        [
+         23,
+         52.00139
+        ],
+        [
+         24,
+         56.0
+        ],
+        [
+         25,
+         60.08189
+        ],
+        [
+         26,
+         64.60592
+        ],
+        [
+         27,
+         69.45292
+        ],
+        [
+         28,
+         74.50369
+        ],
+        [
+         29,
+         79.63907
+        ],
+        [
+         30,
+         84.73987
+        ],
+        [
+         31,
+         89.68692
+        ],
+        [
+         32,
+         94.36103
+        ],
+        [
+         33,
+         98.64302
+        ],
+        [
+         34,
+         102.41372
+        ],
+        [
+         35,
+         105.55395
+        ],
+        [
+         36,
+         107.94452
+        ],
+        [
+         37,
+         109.46627
+        ],
+        [
+         38,
+         110.0
+        ],
+        [
+         39,
+         108.59375
+        ],
+        [
+         40,
+         105.5
+        ],
+        [
+         41,
+         102.40625
+        ],
+        [
+         42,
+         101.0
+        ],
+        [
+         43,
+         101.9375
+        ],
+        [
+         44,
+         104.0
+        ],
+        [
+         45,
+         106.0625
+        ],
+        [
+         46,
+         107.0
+        ],
+        [
+         47,
+         106.5
+        ],
+        [
+         48,
+         106.0
+        ]
+       ]
+      }
+     ]
+    },
+    "fermer_couvercle": {
+     "images": 36,
+     "duree_s": 1.2,
+     "pistes": [
+      {
+       "os": "couvercle",
+       "type": "rotation",
+       "axe": "y",
+       "cles": [
+        [
+         0,
+         106.0
+        ],
+        [
+         1,
+         105.7526
+        ],
+        [
+         2,
+         105.0625
+        ],
+        [
+         3,
+         104.00781
+        ],
+        [
+         4,
+         102.66667
+        ],
+        [
+         5,
+         101.11719
+        ],
+        [
+         6,
+         99.4375
+        ],
+        [
+         7,
+         97.70573
+        ],
+        [
+         8,
+         96.0
+        ],
+        [
+         9,
+         94.28627
+        ],
+        [
+         10,
+         92.47029
+        ],
+        [
+         11,
+         90.53984
+        ],
+        [
+         12,
+         88.4827
+        ],
+        [
+         13,
+         86.28668
+        ],
+        [
+         14,
+         83.93956
+        ],
+        [
+         15,
+         81.42913
+        ],
+        [
+         16,
+         78.74318
+        ],
+        [
+         17,
+         75.86951
+        ],
+        [
+         18,
+         72.79589
+        ],
+        [
+         19,
+         69.51012
+        ],
+        [
+         20,
+         66.0
+        ],
+        [
+         21,
+         61.21464
+        ],
+        [
+         22,
+         54.49424
+        ],
+        [
+         23,
+         46.41323
+        ],
+        [
+         24,
+         37.54602
+        ],
+        [
+         25,
+         28.46703
+        ],
+        [
+         26,
+         19.75068
+        ],
+        [
+         27,
+         11.97138
+        ],
+        [
+         28,
+         5.70356
+        ],
+        [
+         29,
+         1.52163
+        ],
+        [
+         30,
+         0.0
+        ],
+        [
+         31,
+         2.25
+        ],
+        [
+         32,
+         4.5
+        ],
+        [
+         33,
+         2.25
+        ],
+        [
+         34,
+         0.0
+        ],
+        [
+         35,
+         0.0
+        ],
+        [
+         36,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "sons": {
+    "couvercle_grince": {
+     "etat": "à créer"
+    },
+    "couvercle_claque": {
+     "etat": "à créer"
+    },
+    "caisse_posee": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_tonneau": {
+   "id": "secteur_tonneau",
+   "objet": "tonneau",
+   "fiche": "data/modeles/fiches/secteur_tonneau.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_tonneau/pret/secteur_tonneau.glb",
+   "dossier": "out/modeles/secteur_tonneau/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_tonneau.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 9196,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_tonneau_BC.png",
+    "ORM": "T_tonneau_ORM.png",
+    "N": "T_tonneau_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "au sol, au milieu",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.3065,
+      -0.3157,
+      -0.0008
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.304,
+      0.3046,
+      0.9008
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.6105,
+    0.6203,
+    0.9017
+   ],
+   "triangles": 9196,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       -0.195,
+       -0.1612,
+       0.9
+      ],
+      "unreal_cm": [
+       -19.5,
+       16.12,
+       90.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_tonneau/pret/secteur_tonneau.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       -0.195,
+       -0.1612,
+       0.9
+      ],
+      "unreal_cm": [
+       -19.5,
+       16.12,
+       90.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       -0.195,
+       0.1612,
+       0.9
+      ],
+      "unreal_cm": [
+       -19.5,
+       -16.12,
+       90.0
+      ]
+     },
+     "centre": {
+      "m": [
+       0.0,
+       0.0,
+       0.45
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       45.0
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": "Se bascule sur le chant et se roule ; couché, il se pousse."
+   },
+   "animations": {},
+   "sons": {
+    "tonneau_bascule": {
+     "etat": "à créer"
+    },
+    "tonneau_roule": {
+     "etat": "à créer"
+    },
+    "tonneau_pose": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_lanterne": {
+   "id": "secteur_lanterne",
+   "objet": "lanterne",
+   "fiche": "data/modeles/fiches/secteur_lanterne.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_lanterne/pret/secteur_lanterne.glb",
+   "dossier": "out/modeles/secteur_lanterne/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_lanterne.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 4964,
+     "collisions": 1
+    },
+    "anse": {
+     "fichier": "SM_secteur_lanterne_anse.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.245
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      24.5
+     ],
+     "triangles": 292,
+     "collisions": 0
+    },
+    "globe": {
+     "fichier": "SM_secteur_lanterne_globe.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.11
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      11.0
+     ],
+     "triangles": 1892,
+     "collisions": 0
+    },
+    "molette": {
+     "fichier": "SM_secteur_lanterne_molette.fbx",
+     "position_m": [
+      0.0,
+      -0.114,
+      0.098
+     ],
+     "position_unreal_cm": [
+      0.0,
+      11.4,
+      9.8
+     ],
+     "triangles": 240,
+     "collisions": 0
+    }
+   },
+   "textures": {
+    "BC": "T_lanterne_BC.png",
+    "ORM": "T_lanterne_ORM.png",
+    "N": "T_lanterne_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": true,
+   "origine": "main droite, au milieu de l'anse levée",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.402
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.1118,
+      -0.1188,
+      -0.4026
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.1116,
+      0.1027,
+      0.0099
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.2234,
+    0.2215,
+    0.4125
+   ],
+   "triangles": 7388,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "anse",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       -0.157
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -15.7
+      ]
+     },
+     "mobile": true,
+     "piece": {
+      "centre": {
+       "m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "nom": "globe",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       -0.292
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -29.2
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "molette",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       -0.114,
+       -0.304
+      ],
+      "unreal_cm": [
+       0.0,
+       11.4,
+       -30.4
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_lanterne/pret/secteur_lanterne.glb"
+   },
+   "tenue": {
+    "mains": 1,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "molette": {
+      "m": [
+       0.0,
+       -0.122,
+       -0.304
+      ],
+      "unreal_cm": [
+       0.0,
+       12.2,
+       -30.4
+      ]
+     },
+     "fond": {
+      "m": [
+       0.0,
+       0.0,
+       -0.402
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -40.2
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": "Lumière à placer en (0, 0, 0.17) au-dessus du sol du SM."
+   },
+   "animations": {
+    "rabattre_anse": {
+     "images": 15,
+     "duree_s": 0.5,
+     "pistes": [
+      {
+       "os": "anse",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         -1.2425
+        ],
+        [
+         2,
+         -4.48
+        ],
+        [
+         3,
+         -8.9775
+        ],
+        [
+         4,
+         -14.0
+        ],
+        [
+         5,
+         -20.60375
+        ],
+        [
+         6,
+         -29.57
+        ],
+        [
+         7,
+         -39.75125
+        ],
+        [
+         8,
+         -50.0
+        ],
+        [
+         9,
+         -62.95556
+        ],
+        [
+         10,
+         -76.64444
+        ],
+        [
+         11,
+         -83.0
+        ],
+        [
+         12,
+         -73.0
+        ],
+        [
+         13,
+         -77.5
+        ],
+        [
+         14,
+         -82.0
+        ],
+        [
+         15,
+         -80.0
+        ]
+       ]
+      }
+     ]
+    },
+    "allumer": {
+     "images": 60,
+     "duree_s": 2.0,
+     "pistes": [
+      {
+       "os": "globe",
+       "type": "translation",
+       "axe": "z",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.00061
+        ],
+        [
+         9,
+         0.00227
+        ],
+        [
+         10,
+         0.00475
+        ],
+        [
+         11,
+         0.00781
+        ],
+        [
+         12,
+         0.01123
+        ],
+        [
+         13,
+         0.01477
+        ],
+        [
+         14,
+         0.01819
+        ],
+        [
+         15,
+         0.02125
+        ],
+        [
+         16,
+         0.02373
+        ],
+        [
+         17,
+         0.02539
+        ],
+        [
+         18,
+         0.026
+        ],
+        [
+         19,
+         0.02569
+        ],
+        [
+         20,
+         0.025
+        ],
+        [
+         21,
+         0.02431
+        ],
+        [
+         22,
+         0.024
+        ],
+        [
+         23,
+         0.024
+        ],
+        [
+         24,
+         0.024
+        ],
+        [
+         25,
+         0.024
+        ],
+        [
+         26,
+         0.024
+        ],
+        [
+         27,
+         0.024
+        ],
+        [
+         28,
+         0.024
+        ],
+        [
+         29,
+         0.024
+        ],
+        [
+         30,
+         0.024
+        ],
+        [
+         31,
+         0.024
+        ],
+        [
+         32,
+         0.024
+        ],
+        [
+         33,
+         0.024
+        ],
+        [
+         34,
+         0.024
+        ],
+        [
+         35,
+         0.024
+        ],
+        [
+         36,
+         0.024
+        ],
+        [
+         37,
+         0.024
+        ],
+        [
+         38,
+         0.024
+        ],
+        [
+         39,
+         0.024
+        ],
+        [
+         40,
+         0.024
+        ],
+        [
+         41,
+         0.02297
+        ],
+        [
+         42,
+         0.02025
+        ],
+        [
+         43,
+         0.01641
+        ],
+        [
+         44,
+         0.012
+        ],
+        [
+         45,
+         0.00759
+        ],
+        [
+         46,
+         0.00375
+        ],
+        [
+         47,
+         0.00103
+        ],
+        [
+         48,
+         0.0
+        ],
+        [
+         49,
+         0.00057
+        ],
+        [
+         50,
+         0.00163
+        ],
+        [
+         51,
+         0.0022
+        ],
+        [
+         52,
+         0.00163
+        ],
+        [
+         53,
+         0.00057
+        ],
+        [
+         54,
+         0.0
+        ],
+        [
+         55,
+         0.0
+        ],
+        [
+         56,
+         0.0
+        ],
+        [
+         57,
+         0.0
+        ],
+        [
+         58,
+         0.0
+        ],
+        [
+         59,
+         0.0
+        ],
+        [
+         60,
+         0.0
+        ]
+       ]
+      },
+      {
+       "os": "molette",
+       "type": "rotation",
+       "axe": "y",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.0
+        ],
+        [
+         9,
+         0.0
+        ],
+        [
+         10,
+         0.0
+        ],
+        [
+         11,
+         0.0
+        ],
+        [
+         12,
+         0.0
+        ],
+        [
+         13,
+         0.0
+        ],
+        [
+         14,
+         0.0
+        ],
+        [
+         15,
+         0.0
+        ],
+        [
+         16,
+         0.0
+        ],
+        [
+         17,
+         0.0
+        ],
+        [
+         18,
+         0.0
+        ],
+        [
+         19,
+         0.0
+        ],
+        [
+         20,
+         0.0
+        ],
+        [
+         21,
+         0.0
+        ],
+        [
+         22,
+         0.0
+        ],
+        [
+         23,
+         0.0
+        ],
+        [
+         24,
+         0.0
+        ],
+        [
+         25,
+         0.0
+        ],
+        [
+         26,
+         0.0
+        ],
+        [
+         27,
+         0.0
+        ],
+        [
+         28,
+         0.0
+        ],
+        [
+         29,
+         0.0
+        ],
+        [
+         30,
+         0.0
+        ],
+        [
+         31,
+         0.0
+        ],
+        [
+         32,
+         0.0
+        ],
+        [
+         33,
+         0.0
+        ],
+        [
+         34,
+         0.0
+        ],
+        [
+         35,
+         0.0
+        ],
+        [
+         36,
+         0.0
+        ],
+        [
+         37,
+         0.0
+        ],
+        [
+         38,
+         1.595
+        ],
+        [
+         39,
+         6.16
+        ],
+        [
+         40,
+         13.365
+        ],
+        [
+         41,
+         22.88
+        ],
+        [
+         42,
+         34.375
+        ],
+        [
+         43,
+         47.52
+        ],
+        [
+         44,
+         61.985
+        ],
+        [
+         45,
+         77.44
+        ],
+        [
+         46,
+         93.555
+        ],
+        [
+         47,
+         110.0
+        ],
+        [
+         48,
+         126.445
+        ],
+        [
+         49,
+         142.56
+        ],
+        [
+         50,
+         158.015
+        ],
+        [
+         51,
+         172.48
+        ],
+        [
+         52,
+         185.625
+        ],
+        [
+         53,
+         197.12
+        ],
+        [
+         54,
+         206.635
+        ],
+        [
+         55,
+         213.84
+        ],
+        [
+         56,
+         218.405
+        ],
+        [
+         57,
+         220.0
+        ],
+        [
+         58,
+         217.40741
+        ],
+        [
+         59,
+         212.59259
+        ],
+        [
+         60,
+         210.0
+        ]
+       ]
+      },
+      {
+       "os": "globe",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.0
+        ],
+        [
+         9,
+         0.0
+        ],
+        [
+         10,
+         0.0
+        ],
+        [
+         11,
+         0.0
+        ],
+        [
+         12,
+         0.0
+        ],
+        [
+         13,
+         0.0
+        ],
+        [
+         14,
+         0.0
+        ],
+        [
+         15,
+         0.0
+        ],
+        [
+         16,
+         0.0
+        ],
+        [
+         17,
+         0.0
+        ],
+        [
+         18,
+         0.11172
+        ],
+        [
+         19,
+         0.40625
+        ],
+        [
+         20,
+         0.82266
+        ],
+        [
+         21,
+         1.3
+        ],
+        [
+         22,
+         1.77734
+        ],
+        [
+         23,
+         2.19375
+        ],
+        [
+         24,
+         2.48828
+        ],
+        [
+         25,
+         2.6
+        ],
+        [
+         26,
+         2.41094
+        ],
+        [
+         27,
+         1.9125
+        ],
+        [
+         28,
+         1.20781
+        ],
+        [
+         29,
+         0.4
+        ],
+        [
+         30,
+         -0.40781
+        ],
+        [
+         31,
+         -1.1125
+        ],
+        [
+         32,
+         -1.61094
+        ],
+        [
+         33,
+         -1.8
+        ],
+        [
+         34,
+         -1.69687
+        ],
+        [
+         35,
+         -1.425
+        ],
+        [
+         36,
+         -1.04062
+        ],
+        [
+         37,
+         -0.6
+        ],
+        [
+         38,
+         -0.15937
+        ],
+        [
+         39,
+         0.225
+        ],
+        [
+         40,
+         0.49688
+        ],
+        [
+         41,
+         0.6
+        ],
+        [
+         42,
+         0.56676
+        ],
+        [
+         43,
+         0.48105
+        ],
+        [
+         44,
+         0.36385
+        ],
+        [
+         45,
+         0.23615
+        ],
+        [
+         46,
+         0.11895
+        ],
+        [
+         47,
+         0.03324
+        ],
+        [
+         48,
+         0.0
+        ],
+        [
+         49,
+         0.0
+        ],
+        [
+         50,
+         0.0
+        ],
+        [
+         51,
+         0.0
+        ],
+        [
+         52,
+         0.0
+        ],
+        [
+         53,
+         0.0
+        ],
+        [
+         54,
+         0.0
+        ],
+        [
+         55,
+         0.0
+        ],
+        [
+         56,
+         0.0
+        ],
+        [
+         57,
+         0.0
+        ],
+        [
+         58,
+         0.0
+        ],
+        [
+         59,
+         0.0
+        ],
+        [
+         60,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "sons": {
+    "anse_tinte": {
+     "etat": "à créer"
+    },
+    "allumette": {
+     "etat": "à créer"
+    },
+    "globe_verre": {
+     "etat": "à créer"
+    },
+    "lanterne_posee": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_nasse": {
+   "id": "secteur_nasse",
+   "objet": "nasse",
+   "fiche": "data/modeles/fiches/secteur_nasse.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_nasse/pret/secteur_nasse.glb",
+   "dossier": "out/modeles/secteur_nasse/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_nasse.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 32765,
+     "collisions": 1
+    },
+    "trappe": {
+     "fichier": "SM_secteur_nasse_trappe.fbx",
+     "position_m": [
+      -0.0429,
+      -0.0046,
+      0.3542
+     ],
+     "position_unreal_cm": [
+      -4.29,
+      0.46,
+      35.42
+     ],
+     "triangles": 1394,
+     "collisions": 0
+    }
+   },
+   "textures": {
+    "BC": "T_nasse_BC.png",
+    "ORM": "T_nasse_ORM.png",
+    "N": "T_nasse_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "main droite, au milieu de l'anse de corde",
+   "origine_glb_dans_sm_m": [
+    -0.1829,
+    0.0044,
+    0.4402
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.3392,
+      -0.1848,
+      -0.4409
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.7042,
+      0.176,
+      0.0085
+     ]
+    }
+   },
+   "dimensions_m": [
+    1.0434,
+    0.3609,
+    0.4494
+   ],
+   "triangles": 34159,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "trappe",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.14,
+       -0.009,
+       -0.086
+      ],
+      "unreal_cm": [
+       14.0,
+       0.9,
+       -8.6
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "crochet",
+     "parent": "trappe",
+     "pivot": {
+      "m": [
+       0.14,
+       -0.15,
+       -0.162
+      ],
+      "unreal_cm": [
+       14.0,
+       15.0,
+       -16.2
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_nasse/pret/secteur_nasse.glb"
+   },
+   "tenue": {
+    "mains": 1,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       -0.33,
+       0.0,
+       -0.322
+      ],
+      "unreal_cm": [
+       -33.0,
+       -0.0,
+       -32.2
+      ]
+     },
+     "trappe": {
+      "m": [
+       0.14,
+       -0.14,
+       -0.162
+      ],
+      "unreal_cm": [
+       14.0,
+       14.0,
+       -16.2
+      ]
+     }
+    },
+    "rangement": "pose_au_sol",
+    "note": ""
+   },
+   "animations": {
+    "ouvrir_trappe": {
+     "images": 24,
+     "duree_s": 0.8,
+     "pistes": [
+      {
+       "os": "trappe",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         -1.81481
+        ],
+        [
+         2,
+         -5.18519
+        ],
+        [
+         3,
+         -7.0
+        ],
+        [
+         4,
+         -6.0
+        ],
+        [
+         5,
+         -5.0
+        ],
+        [
+         6,
+         -6.57931
+        ],
+        [
+         7,
+         -10.92369
+        ],
+        [
+         8,
+         -17.44286
+        ],
+        [
+         9,
+         -25.54651
+        ],
+        [
+         10,
+         -34.64435
+        ],
+        [
+         11,
+         -44.14608
+        ],
+        [
+         12,
+         -53.46139
+        ],
+        [
+         13,
+         -62.0
+        ],
+        [
+         14,
+         -71.52326
+        ],
+        [
+         15,
+         -83.06977
+        ],
+        [
+         16,
+         -94.96512
+        ],
+        [
+         17,
+         -105.53488
+        ],
+        [
+         18,
+         -113.10465
+        ],
+        [
+         19,
+         -116.0
+        ],
+        [
+         20,
+         -111.85185
+        ],
+        [
+         21,
+         -104.14815
+        ],
+        [
+         22,
+         -100.0
+        ],
+        [
+         23,
+         -108.0
+        ],
+        [
+         24,
+         -106.0
+        ]
+       ]
+      }
+     ]
+    },
+    "fermer_trappe": {
+     "images": 18,
+     "duree_s": 0.6,
+     "pistes": [
+      {
+       "os": "trappe",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         -106.0
+        ],
+        [
+         1,
+         -105.24138
+        ],
+        [
+         2,
+         -103.17241
+        ],
+        [
+         3,
+         -100.10345
+        ],
+        [
+         4,
+         -96.34483
+        ],
+        [
+         5,
+         -92.2069
+        ],
+        [
+         6,
+         -88.0
+        ],
+        [
+         7,
+         -83.47066
+        ],
+        [
+         8,
+         -78.13448
+        ],
+        [
+         9,
+         -71.95538
+        ],
+        [
+         10,
+         -64.8973
+        ],
+        [
+         11,
+         -56.9242
+        ],
+        [
+         12,
+         -48.0
+        ],
+        [
+         13,
+         -31.37255
+        ],
+        [
+         14,
+         -10.35294
+        ],
+        [
+         15,
+         0.0
+        ],
+        [
+         16,
+         -9.0
+        ],
+        [
+         17,
+         0.0
+        ],
+        [
+         18,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "sons": {
+    "grillage_tinte": {
+     "etat": "à créer"
+    },
+    "eau_plouf": {
+     "etat": "à créer"
+    },
+    "eau_ruisselle": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_pirogue": {
+   "id": "secteur_pirogue",
+   "objet": "pirogue",
+   "fiche": "data/modeles/fiches/secteur_pirogue.json",
+   "categorie": "arme_de_position",
+   "glb": "out/modeles/secteur_pirogue/pret/secteur_pirogue.glb",
+   "dossier": "out/modeles/secteur_pirogue/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_pirogue.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 17512,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_pirogue_BC.png",
+    "ORM": "T_pirogue_ORM.png",
+    "N": "T_pirogue_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "au sol, au milieu",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -2.1208,
+      -0.4614,
+      -0.0009
+     ]
+    },
+    "boite_max": {
+     "m": [
+      2.1592,
+      0.4617,
+      0.4518
+     ]
+    }
+   },
+   "dimensions_m": [
+    4.28,
+    0.9232,
+    0.4527
+   ],
+   "triangles": 17512,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       -2.0,
+       -0.11,
+       0.41
+      ],
+      "unreal_cm": [
+       -200.0,
+       11.0,
+       41.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_pirogue/pret/secteur_pirogue.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "assis_pirogue",
+    "prises": {
+     "banc_arriere": {
+      "m": [
+       -0.7,
+       0.0,
+       0.2
+      ],
+      "unreal_cm": [
+       -70.0,
+       -0.0,
+       20.0
+      ]
+     },
+     "banc_avant": {
+      "m": [
+       0.7,
+       -0.0,
+       0.2
+      ],
+      "unreal_cm": [
+       70.0,
+       0.0,
+       20.0
+      ]
+     },
+     "main_droite": {
+      "m": [
+       -2.0,
+       -0.11,
+       0.41
+      ],
+      "unreal_cm": [
+       -200.0,
+       11.0,
+       41.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       -2.0,
+       0.11,
+       0.41
+      ],
+      "unreal_cm": [
+       -200.0,
+       -11.0,
+       41.0
+      ]
+     },
+     "poupe": {
+      "m": [
+       -2.08,
+       0.0,
+       0.42
+      ],
+      "unreal_cm": [
+       -208.0,
+       -0.0,
+       42.0
+      ]
+     }
+    },
+    "rangement": "a_flot_ou_tiree_sur_la_berge",
+    "note": "Ligne de flottaison vers z = 0,10 m. La pagaie est un objet à part (secteur_pagaie)."
+   },
+   "animations": {},
+   "sons": {
+    "coque_cogne": {
+     "etat": "à créer"
+    },
+    "eau_clapot": {
+     "etat": "à créer"
+    },
+    "coque_glisse": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_pagaie": {
+   "id": "secteur_pagaie",
+   "objet": "pagaie",
+   "fiche": "data/modeles/fiches/secteur_pagaie.json",
+   "categorie": "objet_porte",
+   "glb": "out/modeles/secteur_pagaie/pret/secteur_pagaie.glb",
+   "dossier": "out/modeles/secteur_pagaie/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_pagaie.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 4542,
+     "collisions": 1
+    }
+   },
+   "textures": {
+    "BC": "T_pagaie_BC.png",
+    "ORM": "T_pagaie_ORM.png",
+    "N": "T_pagaie_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "main basse, sur le manche (main droite à tribord)",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.83
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.0232,
+      -0.0946,
+      -0.8315
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.0237,
+      0.0931,
+      0.592
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.0469,
+    0.1877,
+    1.4235
+   ],
+   "triangles": 4542,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_pagaie/pret/secteur_pagaie.glb"
+   },
+   "tenue": {
+    "mains": 2,
+    "posture": "assis_pirogue",
+    "prises": {
+     "main_droite": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "main_gauche": {
+      "m": [
+       0.0,
+       0.0,
+       0.575
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       57.5
+      ]
+     },
+     "pelle": {
+      "m": [
+       0.0,
+       0.0,
+       -0.55
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       -55.0
+      ]
+     }
+    },
+    "rangement": "dans_la_pirogue",
+    "note": ""
+   },
+   "animations": {},
+   "sons": {
+    "pagaie_plouf": {
+     "etat": "à créer"
+    },
+    "pagaie_egoutte": {
+     "etat": "à créer"
+    },
+    "pagaie_cogne": {
+     "etat": "à créer"
+    }
+   }
+  },
+  "secteur_porte": {
+   "id": "secteur_porte",
+   "objet": "porte",
+   "fiche": "data/modeles/fiches/secteur_porte.json",
+   "categorie": "arme_de_position",
+   "glb": "out/modeles/secteur_porte/pret/secteur_porte.glb",
+   "dossier": "out/modeles/secteur_porte/pret",
+   "fbx": {
+    "corps": {
+     "fichier": "SM_secteur_porte.fbx",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "position_unreal_cm": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "triangles": 1332,
+     "collisions": 3
+    },
+    "vantail": {
+     "fichier": "SM_secteur_porte_vantail.fbx",
+     "position_m": [
+      0.0278,
+      0.459,
+      1.0
+     ],
+     "position_unreal_cm": [
+      2.78,
+      -45.9,
+      100.0
+     ],
+     "triangles": 4848,
+     "collisions": 1
+    },
+    "loquet": {
+     "fichier": "SM_secteur_porte_loquet.fbx",
+     "position_m": [
+      -0.0422,
+      -0.18,
+      1.143
+     ],
+     "position_unreal_cm": [
+      -4.22,
+      18.0,
+      114.3
+     ],
+     "triangles": 128,
+     "collisions": 0
+    }
+   },
+   "textures": {
+    "BC": "T_porte_BC.png",
+    "ORM": "T_porte_ORM.png",
+    "N": "T_porte_N.png"
+   },
+   "normale": "OpenGL (+Y) : inverser le vert dans Unreal",
+   "verre": false,
+   "origine": "au sol, au milieu",
+   "origine_glb_dans_sm_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
+   "maillage": {
+    "boite_min": {
+     "m": [
+      -0.1036,
+      -0.6047,
+      -0.0005
+     ]
+    },
+    "boite_max": {
+     "m": [
+      0.1025,
+      0.6047,
+      2.1827
+     ]
+    }
+   },
+   "dimensions_m": [
+    0.2061,
+    1.2095,
+    2.1833
+   ],
+   "triangles": 6308,
+   "os": [
+    {
+     "nom": "corps",
+     "parent": null,
+     "pivot": {
+      "m": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "vantail",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       0.0278,
+       0.459,
+       1.0
+      ],
+      "unreal_cm": [
+       2.78,
+       -45.9,
+       100.0
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "loquet",
+     "parent": "vantail",
+     "pivot": {
+      "m": [
+       -0.0422,
+       -0.18,
+       1.143
+      ],
+      "unreal_cm": [
+       -4.22,
+       18.0,
+       114.3
+      ]
+     },
+     "mobile": true
+    },
+    {
+     "nom": "poignee",
+     "parent": "vantail",
+     "pivot": {
+      "m": [
+       -0.0762,
+       -0.345,
+       0.995
+      ],
+      "unreal_cm": [
+       -7.62,
+       34.5,
+       99.5
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "bout_loquet",
+     "parent": "loquet",
+     "pivot": {
+      "m": [
+       -0.0342,
+       -0.405,
+       1.121
+      ],
+      "unreal_cm": [
+       -3.42,
+       40.5,
+       112.1
+      ]
+     },
+     "mobile": false
+    },
+    {
+     "nom": "main_droite",
+     "parent": "corps",
+     "pivot": {
+      "m": [
+       -0.0762,
+       -0.345,
+       0.995
+      ],
+      "unreal_cm": [
+       -7.62,
+       34.5,
+       99.5
+      ]
+     },
+     "mobile": false
+    }
+   ],
+   "tir_et_effets": {},
+   "fichiers": {
+    "glb": "out/modeles/secteur_porte/pret/secteur_porte.glb"
+   },
+   "tenue": {
+    "mains": 1,
+    "posture": "debout",
+    "prises": {
+     "main_droite": {
+      "m": [
+       -0.0762,
+       -0.345,
+       0.995
+      ],
+      "unreal_cm": [
+       -7.62,
+       34.5,
+       99.5
+      ]
+     },
+     "loquet": {
+      "m": [
+       -0.0342,
+       -0.405,
+       1.121
+      ],
+      "unreal_cm": [
+       -3.42,
+       40.5,
+       112.1
+      ]
+     }
+    },
+    "rangement": "fixe",
+    "note": "S'ouvre vers +x (dedans)."
+   },
+   "animations": {
+    "ouvrir": {
+     "images": 54,
+     "duree_s": 1.8,
+     "pistes": [
+      {
+       "os": "loquet",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         -1.30316
+        ],
+        [
+         2,
+         -4.79561
+        ],
+        [
+         3,
+         -9.85185
+        ],
+        [
+         4,
+         -15.84636
+        ],
+        [
+         5,
+         -22.15364
+        ],
+        [
+         6,
+         -28.14815
+        ],
+        [
+         7,
+         -33.20439
+        ],
+        [
+         8,
+         -36.69684
+        ],
+        [
+         9,
+         -38.0
+        ],
+        [
+         10,
+         -38.0
+        ],
+        [
+         11,
+         -38.0
+        ],
+        [
+         12,
+         -38.0
+        ],
+        [
+         13,
+         -38.0
+        ],
+        [
+         14,
+         -38.0
+        ],
+        [
+         15,
+         -38.0
+        ],
+        [
+         16,
+         -38.0
+        ],
+        [
+         17,
+         -38.0
+        ],
+        [
+         18,
+         -38.0
+        ],
+        [
+         19,
+         -38.0
+        ],
+        [
+         20,
+         -38.0
+        ],
+        [
+         21,
+         -38.0
+        ],
+        [
+         22,
+         -38.0
+        ],
+        [
+         23,
+         -38.0
+        ],
+        [
+         24,
+         -38.0
+        ],
+        [
+         25,
+         -38.0
+        ],
+        [
+         26,
+         -38.0
+        ],
+        [
+         27,
+         -38.0
+        ],
+        [
+         28,
+         -36.69684
+        ],
+        [
+         29,
+         -33.20439
+        ],
+        [
+         30,
+         -28.14815
+        ],
+        [
+         31,
+         -22.15364
+        ],
+        [
+         32,
+         -15.84636
+        ],
+        [
+         33,
+         -9.85185
+        ],
+        [
+         34,
+         -4.79561
+        ],
+        [
+         35,
+         -1.30316
+        ],
+        [
+         36,
+         0.0
+        ],
+        [
+         37,
+         0.0
+        ],
+        [
+         38,
+         0.0
+        ],
+        [
+         39,
+         0.0
+        ],
+        [
+         40,
+         0.0
+        ],
+        [
+         41,
+         0.0
+        ],
+        [
+         42,
+         0.0
+        ],
+        [
+         43,
+         0.0
+        ],
+        [
+         44,
+         0.0
+        ],
+        [
+         45,
+         0.0
+        ],
+        [
+         46,
+         0.0
+        ],
+        [
+         47,
+         0.0
+        ],
+        [
+         48,
+         0.0
+        ],
+        [
+         49,
+         0.0
+        ],
+        [
+         50,
+         0.0
+        ],
+        [
+         51,
+         0.0
+        ],
+        [
+         52,
+         0.0
+        ],
+        [
+         53,
+         0.0
+        ],
+        [
+         54,
+         0.0
+        ]
+       ]
+      },
+      {
+       "os": "vantail",
+       "type": "rotation",
+       "axe": "z",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.0
+        ],
+        [
+         9,
+         0.0
+        ],
+        [
+         10,
+         0.0
+        ],
+        [
+         11,
+         0.0
+        ],
+        [
+         12,
+         0.55779
+        ],
+        [
+         13,
+         1.91338
+        ],
+        [
+         14,
+         3.59007
+        ],
+        [
+         15,
+         5.11117
+        ],
+        [
+         16,
+         6.0
+        ],
+        [
+         17,
+         6.30112
+        ],
+        [
+         18,
+         6.47252
+        ],
+        [
+         19,
+         6.65766
+        ],
+        [
+         20,
+         7.0
+        ],
+        [
+         21,
+         8.02747
+        ],
+        [
+         22,
+         10.06862
+        ],
+        [
+         23,
+         12.96787
+        ],
+        [
+         24,
+         16.5696
+        ],
+        [
+         25,
+         20.7182
+        ],
+        [
+         26,
+         25.25807
+        ],
+        [
+         27,
+         30.0336
+        ],
+        [
+         28,
+         34.88919
+        ],
+        [
+         29,
+         39.66924
+        ],
+        [
+         30,
+         44.21812
+        ],
+        [
+         31,
+         48.38024
+        ],
+        [
+         32,
+         52.0
+        ],
+        [
+         33,
+         55.41894
+        ],
+        [
+         34,
+         59.04657
+        ],
+        [
+         35,
+         62.8292
+        ],
+        [
+         36,
+         66.71315
+        ],
+        [
+         37,
+         70.64475
+        ],
+        [
+         38,
+         74.57031
+        ],
+        [
+         39,
+         78.43614
+        ],
+        [
+         40,
+         82.18858
+        ],
+        [
+         41,
+         85.77393
+        ],
+        [
+         42,
+         89.13852
+        ],
+        [
+         43,
+         92.22866
+        ],
+        [
+         44,
+         94.99068
+        ],
+        [
+         45,
+         97.37088
+        ],
+        [
+         46,
+         99.3156
+        ],
+        [
+         47,
+         100.77115
+        ],
+        [
+         48,
+         101.68384
+        ],
+        [
+         49,
+         102.0
+        ],
+        [
+         50,
+         101.584
+        ],
+        [
+         51,
+         100.592
+        ],
+        [
+         52,
+         99.408
+        ],
+        [
+         53,
+         98.416
+        ],
+        [
+         54,
+         98.0
+        ]
+       ]
+      }
+     ]
+    },
+    "fermer": {
+     "images": 48,
+     "duree_s": 1.6,
+     "pistes": [
+      {
+       "os": "vantail",
+       "type": "rotation",
+       "axe": "z",
+       "cles": [
+        [
+         0,
+         98.0
+        ],
+        [
+         1,
+         97.85383
+        ],
+        [
+         2,
+         97.43203
+        ],
+        [
+         3,
+         96.75968
+        ],
+        [
+         4,
+         95.86186
+        ],
+        [
+         5,
+         94.76365
+        ],
+        [
+         6,
+         93.49013
+        ],
+        [
+         7,
+         92.06637
+        ],
+        [
+         8,
+         90.51745
+        ],
+        [
+         9,
+         88.86846
+        ],
+        [
+         10,
+         87.14446
+        ],
+        [
+         11,
+         85.37053
+        ],
+        [
+         12,
+         83.57176
+        ],
+        [
+         13,
+         81.77323
+        ],
+        [
+         14,
+         80.0
+        ],
+        [
+         15,
+         78.1568
+        ],
+        [
+         16,
+         76.13926
+        ],
+        [
+         17,
+         73.95883
+        ],
+        [
+         18,
+         71.62697
+        ],
+        [
+         19,
+         69.15511
+        ],
+        [
+         20,
+         66.55471
+        ],
+        [
+         21,
+         63.83722
+        ],
+        [
+         22,
+         61.01409
+        ],
+        [
+         23,
+         58.09677
+        ],
+        [
+         24,
+         55.09672
+        ],
+        [
+         25,
+         52.02537
+        ],
+        [
+         26,
+         48.89417
+        ],
+        [
+         27,
+         45.71459
+        ],
+        [
+         28,
+         42.49807
+        ],
+        [
+         29,
+         39.25606
+        ],
+        [
+         30,
+         36.0
+        ],
+        [
+         31,
+         32.19021
+        ],
+        [
+         32,
+         27.51349
+        ],
+        [
+         33,
+         22.32099
+        ],
+        [
+         34,
+         16.96388
+        ],
+        [
+         35,
+         11.79332
+        ],
+        [
+         36,
+         7.16049
+        ],
+        [
+         37,
+         3.41655
+        ],
+        [
+         38,
+         0.91267
+        ],
+        [
+         39,
+         0.0
+        ],
+        [
+         40,
+         0.67407
+        ],
+        [
+         41,
+         1.92593
+        ],
+        [
+         42,
+         2.6
+        ],
+        [
+         43,
+         1.92593
+        ],
+        [
+         44,
+         0.67407
+        ],
+        [
+         45,
+         0.0
+        ],
+        [
+         46,
+         0.0
+        ],
+        [
+         47,
+         0.0
+        ],
+        [
+         48,
+         0.0
+        ]
+       ]
+      },
+      {
+       "os": "loquet",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.0
+        ],
+        [
+         9,
+         0.0
+        ],
+        [
+         10,
+         0.0
+        ],
+        [
+         11,
+         0.0
+        ],
+        [
+         12,
+         0.0
+        ],
+        [
+         13,
+         0.0
+        ],
+        [
+         14,
+         0.0
+        ],
+        [
+         15,
+         0.0
+        ],
+        [
+         16,
+         0.0
+        ],
+        [
+         17,
+         0.0
+        ],
+        [
+         18,
+         0.0
+        ],
+        [
+         19,
+         0.0
+        ],
+        [
+         20,
+         0.0
+        ],
+        [
+         21,
+         0.0
+        ],
+        [
+         22,
+         0.0
+        ],
+        [
+         23,
+         0.0
+        ],
+        [
+         24,
+         0.0
+        ],
+        [
+         25,
+         0.0
+        ],
+        [
+         26,
+         0.0
+        ],
+        [
+         27,
+         0.0
+        ],
+        [
+         28,
+         0.0
+        ],
+        [
+         29,
+         0.0
+        ],
+        [
+         30,
+         0.0
+        ],
+        [
+         31,
+         0.0
+        ],
+        [
+         32,
+         0.0
+        ],
+        [
+         33,
+         0.0
+        ],
+        [
+         34,
+         0.0
+        ],
+        [
+         35,
+         0.0
+        ],
+        [
+         36,
+         0.0
+        ],
+        [
+         37,
+         -3.4375
+        ],
+        [
+         38,
+         -11.0
+        ],
+        [
+         39,
+         -18.5625
+        ],
+        [
+         40,
+         -22.0
+        ],
+        [
+         41,
+         -20.37037
+        ],
+        [
+         42,
+         -16.2963
+        ],
+        [
+         43,
+         -11.0
+        ],
+        [
+         44,
+         -5.7037
+        ],
+        [
+         45,
+         -1.62963
+        ],
+        [
+         46,
+         0.0
+        ],
+        [
+         47,
+         0.0
+        ],
+        [
+         48,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    "fermer_entrebaillee": {
+     "images": 30,
+     "duree_s": 1.0,
+     "pistes": [
+      {
+       "os": "vantail",
+       "type": "rotation",
+       "axe": "z",
+       "cles": [
+        [
+         0,
+         22.0
+        ],
+        [
+         1,
+         21.89722
+        ],
+        [
+         2,
+         21.60013
+        ],
+        [
+         3,
+         21.12563
+        ],
+        [
+         4,
+         20.49062
+        ],
+        [
+         5,
+         19.712
+        ],
+        [
+         6,
+         18.80666
+        ],
+        [
+         7,
+         17.79149
+        ],
+        [
+         8,
+         16.68339
+        ],
+        [
+         9,
+         15.49926
+        ],
+        [
+         10,
+         14.256
+        ],
+        [
+         11,
+         12.9705
+        ],
+        [
+         12,
+         11.65965
+        ],
+        [
+         13,
+         10.34035
+        ],
+        [
+         14,
+         9.0295
+        ],
+        [
+         15,
+         7.744
+        ],
+        [
+         16,
+         6.50074
+        ],
+        [
+         17,
+         5.31661
+        ],
+        [
+         18,
+         4.20851
+        ],
+        [
+         19,
+         3.19334
+        ],
+        [
+         20,
+         2.288
+        ],
+        [
+         21,
+         1.50938
+        ],
+        [
+         22,
+         0.87437
+        ],
+        [
+         23,
+         0.39987
+        ],
+        [
+         24,
+         0.10278
+        ],
+        [
+         25,
+         0.0
+        ],
+        [
+         26,
+         0.6
+        ],
+        [
+         27,
+         1.2
+        ],
+        [
+         28,
+         0.88889
+        ],
+        [
+         29,
+         0.31111
+        ],
+        [
+         30,
+         0.0
+        ]
+       ]
+      },
+      {
+       "os": "loquet",
+       "type": "rotation",
+       "axe": "x",
+       "cles": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1,
+         0.0
+        ],
+        [
+         2,
+         0.0
+        ],
+        [
+         3,
+         0.0
+        ],
+        [
+         4,
+         0.0
+        ],
+        [
+         5,
+         0.0
+        ],
+        [
+         6,
+         0.0
+        ],
+        [
+         7,
+         0.0
+        ],
+        [
+         8,
+         0.0
+        ],
+        [
+         9,
+         0.0
+        ],
+        [
+         10,
+         0.0
+        ],
+        [
+         11,
+         0.0
+        ],
+        [
+         12,
+         0.0
+        ],
+        [
+         13,
+         0.0
+        ],
+        [
+         14,
+         0.0
+        ],
+        [
+         15,
+         0.0
+        ],
+        [
+         16,
+         0.0
+        ],
+        [
+         17,
+         0.0
+        ],
+        [
+         18,
+         0.0
+        ],
+        [
+         19,
+         0.0
+        ],
+        [
+         20,
+         0.0
+        ],
+        [
+         21,
+         0.0
+        ],
+        [
+         22,
+         0.0
+        ],
+        [
+         23,
+         -5.18519
+        ],
+        [
+         24,
+         -14.81481
+        ],
+        [
+         25,
+         -20.0
+        ],
+        [
+         26,
+         -16.875
+        ],
+        [
+         27,
+         -10.0
+        ],
+        [
+         28,
+         -3.125
+        ],
+        [
+         29,
+         0.0
+        ],
+        [
+         30,
+         0.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "sons": {
+    "loquet_bois": {
+     "etat": "à créer"
+    },
+    "porte_grince": {
+     "etat": "à créer"
+    },
+    "porte_claque": {
+     "etat": "à créer"
+    },
+    "toc_toc": {
+     "etat": "à créer"
+    }
+   }
+  }
+ }
+}

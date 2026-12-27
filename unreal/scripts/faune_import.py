@@ -1,13 +1,13 @@
-"""Importe dans Unreal les bêtes de tools/faune (out/faune/<id>/*.glb) sous /Game/Faune. ÉCRIT MAIS JAMAIS EXÉCUTÉ : à essayer d'abord sur
-une seule bête (VC_FAUNE=poule), en vérifiant l'échelle, les axes, les clips et les textures avant de continuer.
+"""Importe dans Unreal les bêtes de tools/faune (out/faune/<id>/*.glb) sous /Game/Faune (essayé le 26/12/2026 sur la poule d'abord, VC_FAUNE=poule).
+Résultat : /Game/Faune/<id>/SK_<id>/SkeletalMeshes/SK_<id> (et un clip SK_<id><clip> par piste), Materials/MI_<id>, Textures ; robes MI_<id>_<robe> à la racine.
 
     UnrealEditor-Cmd.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject -run=pythonscript -script=E:/Cities/CityGame/unreal/scripts/faune_import.py
         -unattended -nosplash -stdout
     python unreal/scripts/faune_import.py --liste          # sans Unreal : ce qui serait importé
 
-Variables : VC_FAUNE=id[,id] (défaut : toutes les bêtes du référentiel), VC_FORCE=1 (réimporter).
+Variables : VC_FAUNE=id[,id] (défaut : toutes les bêtes du référentiel ; « aucune » : les sons seuls), VC_FORCE=1 (réimporter).
 Distinct de animaux.py (chiens, chats, pigeons et mouettes du Vieux Carré, greffon VCAnimaux), qui n'est pas touché et n'est pas dans la même arborescence.
-Ne fait PAS : placement dans le niveau, comportement, collisions fines (voir data/faune/referentiel.json, à faire lire par un greffon).
+En jeu : VCFaune (greffon VCBayou) les place au village d'après Data/bayou/faune.json ; rien n'est posé dans le niveau.
 """
 import json
 import os
@@ -48,6 +48,33 @@ def importe(fichier, dossier):
     return [str(p) for p in t.get_editor_property("imported_object_paths")]
 
 
+def robes(ident, dossier, textures, maillage):
+    """Robes : la texture de chaque variante à côté (les textures de base sont déjà dans SK_<id>/Textures), et une instance MI_<id>_<robe>."""
+    EAL, MEL = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+    base = next((s.get_editor_property("material_interface") for s in maillage.get_editor_property("materials")
+                 if s.get_editor_property("material_interface") and s.get_editor_property("material_interface").get_name() == f"MI_{ident}"), None)
+    for p in textures:
+        if EAL.does_asset_exist(f"{dossier}/SK_{ident}/Textures/{p.stem}"):
+            if EAL.does_asset_exist(f"{dossier}/{p.stem}"):          # doublon d'un ancien import
+                EAL.delete_asset(f"{dossier}/{p.stem}")
+            if FORCE and "couleur" in p.stem:                       # le réimport du GLB ne remplace pas ses textures
+                importe(p, f"{dossier}/SK_{ident}/Textures")
+            continue
+        if not EAL.does_asset_exist(f"{dossier}/{p.stem}") or FORCE:
+            importe(p, dossier)
+        debut = f"T_{ident}_couleur_"
+        if not (p.stem.startswith(debut) and base):
+            continue
+        nom = f"MI_{ident}_{p.stem[len(debut):]}"
+        if not EAL.does_asset_exist(f"{dossier}/{nom}"):
+            EAL.duplicate_asset(base.get_path_name().split(".")[0], f"{dossier}/{nom}")
+        mi = unreal.load_asset(f"{dossier}/{nom}")
+        MEL.set_material_instance_texture_parameter_value(mi, "BaseColorTexture", unreal.load_asset(f"{dossier}/{p.stem}"))
+        MEL.update_material_instance(mi)
+        EAL.save_loaded_asset(mi)
+        log(ident, "robe", nom)
+
+
 def une_bete(ident, a):
     EAL = unreal.EditorAssetLibrary
     dossier = f"{BASE}/{ident}"
@@ -79,26 +106,23 @@ def une_bete(ident, a):
             sme.regenerate_lod(maillage, 3, False, False)
             log(ident, "niveaux de détail recalculés par Unreal à la place de ceux des fichiers")
             break
-    # variantes de robe : textures importées à côté
-    for p in f["textures"]:
-        if not EAL.does_asset_exist(f"{dossier}/{p.stem}"):
-            importe(p, dossier)
+    robes(ident, dossier, f["textures"], maillage)
     # événements datés des clips : marqueurs (noms = événements des sons) et copie en métadonnée
     bib = unreal.AnimationLibrary
-    clips = {}
+    clips, prefixe = {}, f"SK_{ident}"                   # Interchange nomme un clip SK_<id><clip>, sans tiret bas
     for p in EAL.list_assets(dossier, recursive=True):
-        o = unreal.load_asset(p)
-        if isinstance(o, unreal.AnimSequence):
-            for nom in a["animations"]:
-                if o.get_name() == nom or o.get_name().endswith("_" + nom):
-                    if len(nom) > len(clips.get(o.get_name(), "")):
-                        clips[o.get_name()] = nom
+        nom_asset = p.split(".")[-1]
+        reste = nom_asset[len(prefixe):].lstrip("_") if nom_asset.startswith(prefixe) else nom_asset
+        if reste in a["animations"] and isinstance(unreal.load_asset(p), unreal.AnimSequence):
+            clips[nom_asset] = reste
     for nom_asset, nom in clips.items():
         seq = next(unreal.load_asset(p) for p in EAL.list_assets(dossier, recursive=True) if p.split(".")[-1] == nom_asset)
         c = a["animations"][nom]
         ev = c["evenements"]
         EAL.set_metadata_tag(seq, "faune_evenements", json.dumps(ev, ensure_ascii=False))
         EAL.set_metadata_tag(seq, "faune_vitesse_m_s", str(c["vitesse_m_s"]))
+        if "faune" in [str(x) for x in bib.get_animation_notify_track_names(seq)]:          # réimport : pas de marqueurs en double
+            bib.remove_animation_notify_track(seq, "faune")
         if ev:
             bib.add_animation_notify_track(seq, "faune")
             for e in ev:
@@ -109,9 +133,26 @@ def une_bete(ident, a):
     EAL.save_directory(dossier)
 
 
+def sons():
+    """Les prises déjà générées (assets/sons/faune/*.wav, tools/faune/sons_ia.py) sous /Game/Faune/Sons ; rien n'est refait sans VC_FORCE=1."""
+    wavs = sorted((RACINE / "assets" / "sons" / "faune").glob("*.wav"))
+    neufs = [f for f in wavs if FORCE or not unreal.EditorAssetLibrary.does_asset_exist(f"{BASE}/Sons/{f.stem}")]
+    for f in neufs:
+        importe(f, f"{BASE}/Sons")
+    log("sons :", len(neufs), "importés,", len(wavs), "disponibles")
+
+
+def donnees():
+    """Copie du référentiel et du catalogue des sons à côté des données du bayou : le jeu lit ceux de data/faune, ceux-ci pour un jeu empaqueté."""
+    d = Path(unreal.Paths.project_dir()) / "Data" / "bayou" / "faune"
+    d.mkdir(parents=True, exist_ok=True)
+    for nom in ("referentiel.json", "sons.json"):
+        (d / nom).write_bytes((RACINE / "data" / "faune" / nom).read_bytes())
+
+
 def main():
     ref = json.loads(REF.read_text(encoding="utf-8"))["animaux"]
-    ids = [i for i in (os.environ.get("VC_FAUNE") or ",".join(ref)).split(",") if i]
+    ids = [i for i in (os.environ.get("VC_FAUNE") or ",".join(ref)).split(",") if i and i != "aucune"]
     if unreal is None or "--liste" in sys.argv:
         for i in ids:
             f = fichiers(i)
@@ -119,6 +160,8 @@ def main():
         return
     for i in ids:
         une_bete(i, ref[i])
+    sons()
+    donnees()
 
 
 if __name__ == "__main__":

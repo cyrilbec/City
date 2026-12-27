@@ -43,6 +43,7 @@ class Chien:
         M, clips = A.prepare("labrador")             # charge le GLB, les poids, le collier, les clips de base
         self.M, self.base = M, {c.nom: c for c in clips}
         self._silhouette()
+        self._collier()
         self._paupieres()
         self.J = M.J
         self.sq = C.Squelette([(o, M.parent[o], tuple(Q @ M.J[o])) for o in M.os])
@@ -120,6 +121,65 @@ class Chien:
         V[:, 0] *= 1 - .07 * tronc                                                           # flancs plus plats
         ventre = C.lisse(.02, .30, V[:, 1]) * C.lisse(.40, .30, V[:, 2]) * tronc
         V[:, 2] += .025 * ventre                                                             # ventre remonté
+
+    # ------------------------------------------------------------- collier serré au cou
+    def _collier(self):
+        """animaux.py pose la sangle au rayon moyen du cou, oreilles comprises : ici elle flottait, un arceau devant le poitrail.
+        Chaque section est ramenée sur la peau par un rayon parti de l'axe du cou (sans les oreilles) ; l'anneau de laisse suit."""
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        M = self.M
+        idx = sorted({i for f in M.F if f[2] == "collier" for i in f[0]})
+        n = 40                                                   # sections de la sangle : 4 sommets chacune (voir animaux.collier)
+        if len(idx) < 4 * n:
+            return
+        bande = np.array(idx[:4 * n])
+        oreilles = M.W[:, [k for k, o in enumerate(M.os) if o.startswith("oreille")]].sum(1)
+        faces = [list(f[0]) for f in M.F if f[2] == "corps" and oreilles[list(f[0])].max() < .25]
+        arbre = BVHTree.FromPolygons([Vector(v) for v in M.V], faces)
+        C0 = M.V[bande].mean(0)
+        d = M.J["cou2"] - M.J["cou1"]
+        d = d / np.linalg.norm(d)
+        avant = M.V[bande].copy()
+        rayons = np.full((n, 2), np.nan)
+        for k in range(n):
+            for j, (dedans, dehors) in enumerate(((0, 1), (3, 2))):
+                p = M.V[bande[4 * k + dehors]]
+                A_ = C0 + d * float((p - C0) @ d)
+                u = (p - A_) / np.linalg.norm(p - A_)
+                lieu = arbre.ray_cast(Vector(A_), Vector(u), .3)[0]
+                r0 = float(np.linalg.norm(p - A_))
+                r1 = float((np.array(lieu) - A_) @ u) if lieu is not None else r0
+                rayons[k, j] = r1 if r1 < r0 + .03 else r0          # à la gorge la peau passait par-dessus la sangle
+        rayons = np.where(np.isnan(rayons), np.nanmedian(rayons, 0), rayons)
+        peau = rayons.copy()
+        for _ in range(3):                                       # un cuir ne fait pas de crans
+            rayons = .5 * rayons + .25 * (np.roll(rayons, 1, 0) + np.roll(rayons, -1, 0))
+        rayons = np.maximum(rayons, peau - .001)
+        for k in range(n):
+            for j, (dedans, dehors) in enumerate(((0, 1), (3, 2))):
+                for coin, ep in ((dedans, -.003), (dehors, .0062)):
+                    i = bande[4 * k + coin]
+                    p = M.V[i]
+                    A_ = C0 + d * float((p - C0) @ d)
+                    u = (p - A_) / np.linalg.norm(p - A_)
+                    M.V[i] = A_ + u * (rayons[k, j] + ep)
+        kn = n // 4                                              # nuque : l'anneau et le point d'attache suivent
+        ecart = (M.V[bande[4 * kn + 1]] + M.V[bande[4 * kn + 2]] - avant[4 * kn + 1] - avant[4 * kn + 2]) / 2
+        M.V[idx[4 * n:]] += ecart
+        if getattr(M, "attache", None):
+            M.attache = (M.attache[0], M.attache[1] + ecart)
+        # les poids venaient aussi des oreilles, qui pendent contre le cou : en mouvement la sangle les suivait et bâillait
+        orl = [k for k, o in enumerate(M.os) if o.startswith("oreille")]
+        src = np.array(sorted({i for f in faces for i in f}))
+        for i in idx:
+            q = M.V[i] if i in set(idx[:4 * n]) else M.V[bande[4 * kn + 1]]          # l'anneau suit la nuque d'un bloc
+            dd = ((M.V[src] - q) ** 2).sum(1)
+            vs = np.argsort(dd)[:8]
+            w = np.exp(-dd[vs] / .0006) + 1e-9
+            poids = (M.W[src[vs]] * w[:, None]).sum(0) / w.sum()
+            poids[orl] = 0
+            M.W[i] = poids / poids.sum()
 
     # ------------------------------------------------------------- objet, matières, textures
     def construit_objet(self, ao, dossier):

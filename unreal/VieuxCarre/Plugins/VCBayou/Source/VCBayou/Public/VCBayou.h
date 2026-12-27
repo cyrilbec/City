@@ -106,6 +106,8 @@ private:
 	void Dire(const FString& T, const FString& S = FString());
 	friend class UVCFuneraillesSousSysteme;          // son titre à l'écran
 	friend class UVCScenesBayouSousSysteme;          // le sol, les troncs, les titres
+	friend class UVCFauneSousSysteme;                // le sol, les troncs (bêtes du village)
+	friend class UVCObjetsSousSysteme;               // le sol, l'heure (objets à saisir du village)
 
 	TArray<int16> Haut;
 	TArray<uint8> Obst;

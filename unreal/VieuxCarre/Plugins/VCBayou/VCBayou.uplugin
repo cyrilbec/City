@@ -31,6 +31,10 @@
 		{
 			"Name": "VCReglages",
 			"Enabled": true
+		},
+		{
+			"Name": "VCAnimaux",
+			"Enabled": true
 		}
 	]
 }
