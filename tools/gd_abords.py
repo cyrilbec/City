@@ -7,6 +7,7 @@ import bmesh
 import bpy
 import numpy as np
 
+import gd_bords
 from commun import donnees
 
 # avenue : trottoir, chaussée, terre-plein (deux voies au milieu, chênes sur les bords), chaussée, trottoir
@@ -338,7 +339,6 @@ def rues(T):
     T.ecrit("gd_rue", B)
     T.touffes = tire
     loin(T)
-    bouts(T)
 
 
 def loin(T):
@@ -350,44 +350,16 @@ def loin(T):
     T.ecrit("gd_herbe_loin", B)                              # pas de touffes au loin (ecrit n'en sème que sur gd_rue et les jardins)
 
 
-def bouts(T):
-    """Les deux bouts de l'avenue dans L_Monde : le terrain y est à -0,25, les chaussées, trottoirs et rails s'arrêtaient en marche
-    ou en l'air. Pentes douces jusqu'au sol et lit de pavés sous les rails. Posé par unreal/scripts/socle.py (« maillages » de la fiche)."""
-    B = T.Bois()
-    sol = -.26
-
-    def pan(s, xa, xb, ya, yb, za, zb, mat):
-        """Dessus penché de |x| = xa (haut za) à xb (haut zb), et ses flancs jusqu'au sol."""
-        a, b = s * xa, s * xb
-        V = [(a, ya, za), (b, ya, zb), (b, yb, zb), (a, yb, za)]
-        faces = [V, [(a, ya, sol), (b, ya, sol), V[1], V[0]], [V[3], V[2], (b, yb, sol), (a, yb, sol)]]
-        for Q in faces:
-            if s < 0:
-                Q = Q[::-1]
-            B.faces(Q, [(0, 1, 2, 3)], [[(q[0], q[1] + q[2]) for q in Q]], mat)
-
-    for s in (-1, 1):
-        for ya, yb in (TS, TN):
-            pan(s, XB, XB + 5., ya, yb, -.01, sol, T.BETON)
-        for ya, yb in (CS, CN):
-            pan(s, XB, XB + 3., ya, yb, -.14, sol, T.BITUME)
-        pan(s, XB, 227., TP[0], TP[1], -.06, -.06, T.PAVE)
-        pan(s, 227., 232., TP[0], TP[1], -.06, sol, T.PAVE)
-    T.ecrit("gd_monde_bouts", B)
-
-
 def limites(T):
-    """Murs invisibles du quartier. Renvoie les rangs, dans BOITES, des bouchons en travers de l'avenue : dans L_Monde la route de
-    la carte y arrive aux deux bouts, VCGarden doit les sauter (« boites_hors_monde »)."""
-    hors = []
+    """Murs invisibles du quartier, pour sa carte à part. Renvoie leurs rangs dans BOITES : dans L_Monde, monde ouvert, VCGarden les
+    saute tous (« boites_hors_monde ») ; ce qui y arrête le marcheur se voit (tools/gd_bords.py)."""
+    debut = len(BOITES)
     for x in (-202, 201):
         for ya, yb in ((-66, TS[0]), (TS[0], TN[1]), (TN[1], 80)):
-            if (ya, yb) == (TS[0], TN[1]):
-                hors.append(len(BOITES))
             T.coll((x, ya, 0), (x + 1, yb, 3), BOITES)
     for y in (79, -66):
         T.coll((-202, y, 0), (202, y + 1, 3), BOITES)
-    return hors
+    return list(range(debut, len(BOITES)))
 
 
 def reverbere(T, B, x, y):
@@ -641,12 +613,13 @@ def quartier(T, interieurs, meubles):
     for x, y in ((-55.5, -5), (55.5, -20)):
         T.coll((x, y, 0), (x + .1, y + .1, .1), BOITES)
     hors = limites(T)
+    monde_ouvert = gd_bords.bords(T, [(q[0], q[1]) for n, l in COPIES.items() if n.startswith(gd_bords.ARBRES + ("gd_chene",)) for q in l])
     lieux = [dict(nom="Avenue des Chênes", texte="Les chênes verts font une voûte au-dessus du tramway.", p=[-2, -2], cap=math.pi),
              dict(nom="La maison à la fonte", texte="Deux galeries de fer forgé. La porte est ouverte.", p=[-13.6, 2.5], cap=math.pi / 2),
              dict(nom="La maison à colonnes", texte="On entend un piano.", p=[13, 3.5], cap=math.pi / 2),
              dict(nom="La tourelle", texte="Une maison d'angle à toit en poivrière.", p=[-33, 3], cap=math.pi / 2),
              dict(nom="Le cottage rose", texte="Volets turquoise et fauteuils à bascule.", p=[34, 2], cap=math.pi / 2)]
-    return dict(format=1, boites_hors_monde=hors, copies=COPIES, boites=BOITES, lampes=LAMPES, portes=PORTES, maisons=MAISONS_Q, vie=VIE, lieux=lieux, gabarit=dict(GABARIT, fautes=fautes, voies=list(VOIES)),
+    return dict(format=1, boites_hors_monde=hors, **monde_ouvert, copies=COPIES, boites=BOITES, lampes=LAMPES, portes=PORTES, maisons=MAISONS_Q, vie=VIE, lieux=lieux, gabarit=dict(GABARIT, fautes=fautes, voies=list(VOIES)),
                 transversales=[[a + 2.5, b - 2.5] for a, b in TRANS], vitesse_tram=7.5,
                 tram=dict(voies=list(VOIES), x=X_TRAM, arrets=list(ARRETS), boites=T.gd_tram.BOITES, sieges=T.gd_tram.SIEGES, perche=[3.2, 0, 4.06]),
                 depart=dict(p=[-13.6, -2.0, .1], cap=math.pi / 2))

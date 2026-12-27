@@ -6,6 +6,18 @@
 - Agents l'un après l'autre, sauf demande de l'utilisateur. Commit : `git commit -m "..." -- <ses fichiers>`.
 - Ancienne liste (retirée le 25/12/2026 à la demande de l'utilisateur) : `git show 0b1ff39:docs/TODO.md`.
 
+## Nuit du 27 au 28/12 (l'utilisateur dort : « avance au maximum pendant la nuit »)
+
+Ordre, un lot contrôlé et commité avant le suivant ; au moins 4 passes ; aucun téléchargement ; rien d'irréversible.
+
+1. Garden District (M4a) : fait hors d'Unreal, à voir en jeu.
+2. Route du fleuve (M5a), Monts de la Brume (M5b, **cascade et chapelle d'abord**, demandé par l'utilisateur), bords du bayou et du Vieux Carré (M6, M7).
+3. Visite en direct dans le navigateur avec three.js (`tools/apercu/`), rendu le plus proche possible du jeu, corrections visibles sans recharger.
+4. Import unique, incrémental, de tout ce qui est prêt ; sauvegarde de la grande carte juste avant. Les monts n'y entrent que si la cascade et la chapelle
+   sont au moins aussi belles qu'avant ; sinon ils attendent l'avis de l'utilisateur.
+5. Captures avant / après dans `L_Monde` et sur les cartes à part, défauts corrigés, `perf.py` quand la machine est calme.
+6. Au matin : ce qui est fait, ce qui est moins bien, images, commande pour essayer.
+
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 
 Dans l’ordre, un lot commité avant le suivant ; au moins 4 passes partout ; aucun téléchargement, aucune arme (la session « armes » s’en charge), pas de production en masse.

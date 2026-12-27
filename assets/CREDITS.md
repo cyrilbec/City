@@ -2,6 +2,7 @@
 
 | Ressource | Auteur ou source | Licence |
 |---|---|---|
+| Bibliothèque three.js 0.188.0 (`tools/apercu/lib/three/`, 26 fichiers, 2,6 Mo, téléchargés le 27/12/2026 avec l'accord de l'utilisateur ; visite en direct dans le navigateur, hors du jeu) | three.js authors, [paquet npm « three »](https://www.npmjs.com/package/three), par le miroir jsDelivr, empreintes contrôlées | MIT |
 | Textures, ciels, objets et plantes (`textures/`, `skies/`, `models/` ; le 20/12/2026, 20 textures de plus et les cartes de hauteur `disp.jpg` de toutes, 97 fichiers, 162 Mo, liste dans `tools/assets.py`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Générateur de voix (`generateur_voix/`, 9,1 Go, téléchargé le 23/12/2026, hors du jeu) : Qwen3-TTS-12Hz-1.7B VoiceDesign et Base, outil `qwen-tts` 0.1.1. Les voix de `voix/` sont entièrement synthétiques, inventées par description (`tools/generer_voix.py`) | [Qwen, Hugging Face](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | Apache 2.0 |
 | Générateur de sons (`generateur_sons/`, déjà sur le disque, hors du jeu) : MOSS-SoundEffect v2.0. Les sons de `sons/ia/` et les fonds, cris, pas et rame de `sons/bayou/`, et les voix des bêtes du village (`sons/faune/`), sont synthétisés par description (`tools/generer_sons.py`, `tools/bayou_sons_ia.py`, `tools/faune/sons_ia.py`) | OpenMOSS | Apache 2.0 |

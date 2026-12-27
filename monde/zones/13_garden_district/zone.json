@@ -20,7 +20,7 @@
    "cle_unreal": "garden",
    "place": {
     "u": -738.39, "v": 1489.10, "z": 8.3, "cap": -21.827,
-    "emprise": [-268, -136, 272, 125],
+    "emprise": [-268, -140, 272, 125],
     "eau": false,
     "creux": 0.25,
     "fondu": 100,

@@ -95,16 +95,24 @@ Les points d'intérêt du Garden District décrivent le quartier : dans `lieux.j
 transformés par la place de la fiche (marchande, porte de service et remise, pas construites, placées d'après leur description). La bretelle de la
 route du fleuve est le seul ajout prévu à la carte, à faire dans son générateur.
 
-Ce qui distingue la grande carte de la carte à part du quartier (`tools/gd_abords.py`, rien n'y change sur cette dernière) :
-- la dalle d'herbe de `gd_rue` s'arrête à l'emprise ; le pourtour jusqu'à l'horizon est `gd_herbe_loin` (copies « `_loin` » : sautées dans `L_Monde`) ;
-- les bouchons des murs invisibles en travers de l'avenue (x = ±201, y de -24,6 à -0,1) sont listés dans `boites_hors_monde` (rangs dans `boites`) et
-  sautés dans `L_Monde` ; les autres murs « limites du quartier » (nord, sud, reste des côtés) y restent ;
-- `gd_monde_bouts` (pentes aux deux bouts et lit de pavés sous les rails) n'est posé que dans `L_Monde`, par `unreal/scripts/socle.py`
-  (« maillages » de la fiche).
+Ce qui distingue la grande carte de la carte à part du quartier (`tools/gd_abords.py` et `tools/gd_bords.py`, rien n'y change sur cette dernière) :
+- la dalle d'herbe de `gd_rue` s'arrête à l'emprise (x -268 à 272, y -140 à 125 : sud élargi de 4 m pour écarter le manoir provisoire du sud-ouest) ; le pourtour
+  jusqu'à l'horizon est `gd_herbe_loin` (copies « `_loin` » : sautées dans `L_Monde`) ;
+- **plus aucun mur invisible** : les huit « limites du quartier » sont dans `boites_hors_monde` (rangs dans `boites`) ; ce qui arrête le joueur se voit
+  (grilles, haies, clôtures, butoirs, troncs) ;
+- les bords du quartier sont dans `gd_monde_sols`, `gd_monde_ferronnerie`, `gd_monde_jardins_{n,s,o,e}` (posés par « maillages » de la fiche, sans
+  collision propre ; `gd_monde_bouts` n'est plus produit) : chaussée pavés, gravier puis terre à la largeur de la route de la carte (4,5 m de demi-largeur),
+  terre-plein arrondi, butoirs et aiguillage du tramway, perrons et piliers au bout des trottoirs, talus au pourtour, rues de côté prolongées en chemins de
+  terre ou fermées par des grilles, anneau de promenades, potagers, bosquets de chênes et de cyprès, bancs et lanternes ;
+- `garden.json` reçoit `copies_monde` (végétation des bords, modèles existants), `boites_monde` (collisions) et `degage` (capsules x0, y0, x1, y1, rayon :
+  arbres du quartier ôtés de la route et des chemins neufs). `VCGarden` doit les lire : modification proposée dans `out/migration/m4/VCGarden_bords.patch`
+  (pas appliquée, pas compilée). Sans elle : maillages posés mais sans végétation des bords ni collisions.
 
-**À faire avant ou pendant l'import** : `VCGarden` est compilé avec sa modification (27/12 ; sans elle, rien ne casse, mais la grande carte
-garde la dalle qui dépasse et les murs en travers) ; `blender -b --factory-startup -P tools/gd_export.py` puis `python unreal/scripts/garden.py` ;
-importer les maillages `gd_rue`, `gd_herbe_loin`, `gd_monde_bouts` ; puis la carte, `zones-unreal` et le socle.
+**À faire avant ou pendant l'import** : appliquer le correctif et compiler `VCGarden` ; `blender -b --factory-startup -P tools/gd_export.py` puis
+`python unreal/scripts/garden.py` ; par `bayou.py`, les matières nouvelles (`VC_BAYOU=materiaux` : `gd_terre_chemin`, `gd_gravier`, `gd_orniere`,
+`gd_terre_potager`, `gd_caillou`) puis les maillages `gd_rue`, `gd_herbe_loin`, `gd_monde_sols`, `gd_monde_ferronnerie`, `gd_monde_jardins_{n,s,o,e}` ; puis la
+carte, `zones-unreal` et le socle. La terre des bouts a la teinte de la couche « terre » du sol de la carte, sans ses variations calculées : raccord à juger en
+jeu. Rien n'a été essayé dans Unreal ; vues sous Blender dans `out/migration/m4/bords/` (passes 2 à 6).
 
 ## Migration, lot par lot
 
