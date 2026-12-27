@@ -261,15 +261,17 @@ void UVCBayouSousSysteme::Semer()
 		const float* L = reinterpret_cast<const float*>(B.GetData());
 		UInstancedStaticMeshComponent* C = Copies(Nom, R->Loin, R->bOmbre, R->bRayons);
 		if (!C) continue;
-		TArray<FTransform> Ts; Ts.SetNumUninitialized(K);
+		TArray<FTransform> Ts; Ts.Reserve(K);
 		const bool bTouffe = Nom.StartsWith(TEXT("roseaux")) || Nom.StartsWith(TEXT("fougere")) || Nom.StartsWith(TEXT("palmetto")) || Nom.StartsWith(TEXT("fe1")) || Nom.StartsWith(TEXT("iris"));
 		const FBoxSphereBounds Bo = C->GetStaticMesh()->GetBounds();
 		const float HautM = float(Bo.Origin.Z + Bo.BoxExtent.Z) / 100.f, RayM = float(FMath::Min(Bo.BoxExtent.X, Bo.BoxExtent.Y)) / 100.f;
 		for (int32 i = 0; i < K; ++i, L += 7)
 		{
+			// grande carte : les arbres « lointains » des semis (hors de l'emprise) doublent ceux de la carte, et son terrain les enfouit
+			if (VCBayouRepere::Zone.bMonde && !VCBayouRepere::Zone.Emprise.IsInsideOrOn(FVector2D(L[0], L[1]))) continue;
 			// tangage et roulis du plan : symétrie en y, comme les positions
 			const FQuat Q = FQuat(FVector::UpVector, -L[3]) * FQuat(FVector::RightVector, L[6]) * FQuat(FVector::ForwardVector, -L[5]);
-			Ts[i] = FTransform(Q, Ue(FVector(L[0], L[1], L[2])), FVector(L[4]));
+			Ts.Emplace(Q, Ue(FVector(L[0], L[1], L[2])), FVector(L[4]));
 			if (bTouffe && HautM * L[4] > 0.75f) Touffes.FindOrAdd(int32(L[1] * 0.5f) * 1000 + int32(L[0] * 0.5f)).Add({ FVector2f(L[0], L[1]), FMath::Min(RayM * L[4] * 0.8f, 1.6f) });
 			if (Nom.StartsWith(TEXT("chene"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4] * 0.85f));
 			else if (Nom.StartsWith(TEXT("fe1"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4]));
@@ -280,7 +282,7 @@ void UVCBayouSousSysteme::Semer()
 			BranchesBasses(Nom, L[0], L[1], L[2], L[3], L[4]);
 		}
 		C->AddInstances(Ts, false, true);
-		N += K;
+		N += Ts.Num();
 	}
 	// racines au pied des arbres à terre, champignons près des troncs et du bois mort
 	TArray<FTransform> Rac[3], Cha[2];
@@ -295,6 +297,7 @@ void UVCBayouSousSysteme::Semer()
 			const uint32 G = uint32(L[0] * 977.f) ^ uint32(L[1] * 613.f);
 			const float S = Sol(L[0], L[1]);
 			if (S < 0.06f || UVCRituelSousSysteme::SansHerbe(L[0], L[1])) continue;
+			if (VCBayouRepere::Zone.bMonde && !VCBayouRepere::Zone.Emprise.IsInsideOrOn(FVector2D(L[0], L[1]))) continue;
 			if (bChene || (bCypres && Tire(G) < 0.6f)) Rac[G % 3].Add(FTransform(FRotator(0, Tire(G + 1) * 360.f, 0), Ue(FVector(L[0], L[1], S - 0.03)), FVector((bChene ? 1.25f : 0.9f) * L[4])));
 			if (Tire(G + 2) < (bMort ? 0.9f : 0.3f))
 			{

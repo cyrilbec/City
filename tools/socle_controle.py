@@ -42,11 +42,19 @@ def controler(socle, choix=None):
     ca, sa = math.cos(-repere["theta"]), math.sin(-repere["theta"])
     cv = cfg["vieux_carre"]
 
-    def pres_ville(x, y):
+    def vers_ville(x, y):
         dx, dy = x - repere["c_carte"][0], y - repere["c_carte"][1]
-        u, w = repere["c_ville"][0] + ca * dx - sa * dy, repere["c_ville"][1] + sa * dx + ca * dy
+        return repere["c_ville"][0] + ca * dx - sa * dy, repere["c_ville"][1] + sa * dx + ca * dy
+
+    def pres_ville(x, y):
+        u, w = vers_ville(x, y)
         x0, y0, x1, y1 = cv["emprise_terre"]
         return x0 - 15 < u < x1 + 15 and cv["emprise_eau"][1] - 15 < w < y1 + 15
+
+    def sur_eau_ville(x, y, z):                      # le fleuve de la ville (niveau 0) n'est pas dans le socle : ses barques y flottent
+        u, w = vers_ville(x, y)
+        x0, y0, x1, y1 = cv["emprise_eau"]
+        return x0 < u < x1 and y0 < w < y1 and abs(z) < 0.6
 
     # -------------------------------------------------- catalogue et règles
     autorises = {"vitre", "bouteille", "vaisselle", "bocal", "lanterne", "caisse", "tonneau", "pot", "cloture_planches", "petit_meuble",
@@ -96,7 +104,7 @@ def controler(socle, choix=None):
                     ei, ej = min(int(y // 10), eau["genre"].shape[0] - 1), min(int(x // 10), eau["genre"].shape[1] - 1)
                     if eau["genre"][ei, ej] and eau["z_cm"][ei, ej] / 100.0 > sol:       # sur l'eau : ça flotte, c'est voulu
                         continue
-                if pres_ville(p[0], p[1]):
+                if pres_ville(p[0], p[1]) or sur_eau_ville(p[0], p[1], p[2]):
                     continue
                 ecart = p[2] - sol
                 if ecart > cfg["controles"]["flottant_m"]:

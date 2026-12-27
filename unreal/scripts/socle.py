@@ -383,6 +383,7 @@ def maillages():
 
 # ------------------------------------------------------------------ le Vieux Carré sans son décor lointain
 VILLE_COPIE = JEU + "/L_VieuxCarre_Monde"
+RACCORDS = RACINE / "out" / "raccords" / "raccords.json"
 
 
 def empreinte_ville(source):
@@ -398,15 +399,20 @@ def ville():
     if not v["actif"]:
         return
     cle = empreinte_ville(v["niveau"])
+    # plaques de bord reposées coupées net (tools/raccords_fbx.py) : les originales sont retirées de la copie
+    remplaces = {"U_" + p["modele"] for p in lire(RACCORDS, {}).get("ceinture", [])}
+    if remplaces:
+        cle += "-" + hashlib.sha1(json.dumps(sorted(remplaces)).encode()).hexdigest()[:8]
     if ETAT.get("ville") == cle and EAL.does_asset_exist(VILLE_COPIE):
         log("Vieux Carré : copie à jour")
+        berge()
         return
     x0, y0, x1, y1 = v["emprise_terre"]
     E = (100 * x0, -100 * y1, 100 * x1, -100 * v["emprise_eau"][1])          # cm Unreal (y vers le sud)
 
     def garde(d):
         nom = str(d.get_editor_property("label"))
-        if nom.startswith("M_loin") or "HLODLayer" in nom:
+        if nom.startswith("M_loin") or "HLODLayer" in nom or nom in remplaces:
             return False
         b = d.get_editor_property("bounds")
         cx, cy = (b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2
@@ -435,6 +441,52 @@ def ville():
     log("Vieux Carré (copie) : acteurs retirés", n, "; restent", len(descs_du_niveau()))
     ETAT["ville"] = cle
     note_etat()
+    berge()
+
+
+def berge():
+    """Les bords de la ville dans la grande carte (tools/raccords_fbx.py) : la bande du fleuve (levée, promenade, quai, voie ferrée), partie
+    avec les plaques de plus de 5 km, et les plaques de ceinture coupées net. Reposées dans la copie de la ville, avec les matières des
+    plaques d'origine. Refaites quand leurs FBX changent."""
+    R = lire(RACCORDS, {})
+    pieces = [p for p in R.get("berge", []) + R.get("ceinture", []) if "fbx" in p]
+    if not R.get("berge"):
+        ECHECS.append("berge absente : lancer Blender sur tools/raccords_fbx.py")
+        return
+    cle = hashlib.sha1(json.dumps([(p["nom"], (RACINE / p["fbx"]).stat().st_mtime_ns) for p in pieces]).encode()).hexdigest()[:16]
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    les.load_level(VILLE_COPIE)
+    present = {str(d.get_editor_property("label")) for d in descs_du_niveau()}
+    neuf = ETAT.get("berge") != cle
+    if not neuf and all("U_" + p["nom"] in present for p in pieces):
+        return
+    for p in pieces:
+        chemin = f"{JEU}/Raccords/SM_{p['nom']}"
+        if (neuf or not EAL.does_asset_exist(chemin)) and not importe(RACINE / p["fbx"], JEU + "/Raccords", "SM_" + p["nom"], nanite=False, sol=True):
+            continue
+        maillage, origine = unreal.load_asset(chemin), unreal.load_asset("/Game/Ville/Meshes/SM_" + p["modele"])
+        matieres = {str(m.get_editor_property("imported_material_slot_name")): m.get_editor_property("material_interface")
+                    for m in origine.get_editor_property("static_materials")} if origine else {}
+        cases = maillage.get_editor_property("static_materials")
+        for k, m in enumerate(cases):
+            nom = str(m.get_editor_property("imported_material_slot_name"))
+            if matieres.get(nom):
+                m.set_editor_property("material_interface", matieres[nom])
+                cases[k] = m
+            else:
+                ECHECS.append(f"berge {p['nom']} : matière {nom} absente")
+        maillage.set_editor_property("static_materials", cases, unreal.PropertyAccessChangeNotifyMode.NEVER)
+        EAL.save_loaded_asset(maillage)
+        if "U_" + p["nom"] not in present:
+            a = acteurs().spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0))
+            a.set_actor_label("U_" + p["nom"])
+            c = a.get_component_by_class(unreal.StaticMeshComponent)
+            c.set_static_mesh(maillage)
+            c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+    les.save_current_level()
+    ETAT["berge"] = cle
+    note_etat()
+    log("Vieux Carré : berge et ceinture posées,", len(pieces), "pièces")
 
 
 def descs_du_niveau():

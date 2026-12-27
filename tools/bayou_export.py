@@ -711,6 +711,9 @@ def lot_terrain():
     grille("sol_loin", X, Y, Z, "sol")
     X, Y = np.arange(-260, 1261, 20.), np.arange(-260, 1061, 20.)
     grille("eau", X, Y, np.zeros((len(Y), len(X))), "eau")
+    # la même, arrêtée à l'emprise, pour la grande carte : au-delà, c'est l'eau de la carte (tools/raccords_fbx.py la refait sans la maquette)
+    X, Y = np.arange(0, 1001, 20.), np.arange(0, 801, 20.)
+    grille("nappe_carte", X, Y, np.zeros((len(Y), len(X))), "eau")
 
 
 T0 = time.time()

@@ -584,7 +584,7 @@ def regle_maillage(n):
         neufs.append(s)
     m.set_editor_property("static_materials", neufs, muet)
     ns = m.get_editor_property("nanite_settings")
-    ns.set_editor_property("enabled", not n.endswith("__verre") and n != "eau")
+    ns.set_editor_property("enabled", not n.endswith("__verre") and n not in ("eau", "nappe_carte"))   # translucides
     if n.startswith(TAPIS + ("gd_chene",)):
         try:
             ns.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.VOXELIZE if n.startswith(("cypres", "chene", "gd_chene", "fe1", "palmetto", "fougere", "roseaux")) else unreal.NaniteShapePreservation.PRESERVE_AREA)

@@ -102,6 +102,7 @@ class Socle:
         s._champs()
         s._ville()
         s._zones()
+        s._ville_eau()
         s._fiches(fiches)
         s._raccords()
         s._lignes()
@@ -175,7 +176,9 @@ class Socle:
             if Z.get("sol"):                                    # grille des hauteurs de la zone (cm, pas en cm)
                 b = (RACINE / "unreal" / "VieuxCarre" / Z["sol"]).read_bytes()
                 nx, ny, pas = np.frombuffer(b, "<i4", 3)
-                Z["grille"] = (np.frombuffer(b, "<i2", int(nx) * int(ny), 12).reshape(int(ny), int(nx)).astype(np.float32) / 100.0, float(pas) / 100.0)
+                Z["grille"] = (np.frombuffer(b, "<i2", int(nx) * int(ny), 12).reshape(int(ny), int(nx)).astype(np.float32) / 100.0 * Z.get("sol_echelle", 1), float(pas) / 100.0)
+                g, pas = Z["grille"]                            # le plus bas à 2 m à la ronde : le terrain de la carte (2 m) ne perce pas les fosses
+                Z["grille_bas"] = (ndi.minimum_filter(g, size=2 * int(round(2.0 / pas)) + 1, mode="nearest"), pas)
         s._zones_eau()
 
     def local_zone(s, Z, x, y):
@@ -185,16 +188,26 @@ class Socle:
         du, dw = u - Z["u"], w - Z["v"]
         return du * c + dw * sn, -du * sn + dw * c
 
-    def sol_zone(s, Z, x, y):
+    def sol_zone(s, Z, x, y, grille="grille"):
         """Sol de la zone sous (x, y) ; hors de l'emprise, celui du bord le plus proche."""
         if "grille" not in Z:
             return np.full(np.shape(x), float(Z["z"]))
         a, b = s.local_zone(Z, x, y)
         x0, y0, x1, y1 = Z["emprise"]
-        g, pas = Z["grille"]
+        g, pas = Z[grille]
         a, b = np.broadcast_arrays(np.clip(a, x0, x1), np.clip(b, y0, y1))
-        h = ndi.map_coordinates(g, [np.ravel(b) / pas, np.ravel(a) / pas], order=1, mode="nearest").reshape(a.shape)
+        h = ndi.map_coordinates(g, [np.ravel(b - y0) / pas, np.ravel(a - x0) / pas], order=1, mode="nearest").reshape(a.shape)   # la grille part du coin de l'emprise
         return Z["z"] + h
+
+    def dessous_zone(s, Z, x, y):
+        """Altitude du terrain de la carte sous la zone : un creux sous son sol ; loin du bord, sous le plus bas des environs."""
+        h = s.sol_zone(Z, x, y) - s.creux_zone(Z, x, y)
+        if "grille" not in Z:
+            return h
+        a, b = s.local_zone(Z, x, y)
+        x0, y0, x1, y1 = Z["emprise"]
+        loin = np.minimum(np.minimum(a - x0, x1 - a), np.minimum(b - y0, y1 - b)) > 2.0
+        return np.where(loin, s.sol_zone(Z, x, y, "grille_bas") - s.creux_zone(Z, x, y), h)
 
     def creux_zone(s, Z, x, y):
         """De combien le terrain de la carte passe sous la zone. Zone à relief propre : presque rien au bord (on y passe à pied
@@ -223,10 +236,24 @@ class Socle:
             mouille = ~np.isnan(e)
             e[mouille] = e[mouille] * (1 - k[mouille]) + Z["z"] * k[mouille]
             e[~mouille & (bord < -0.05) & (df < 40)] = Z["z"]
+            if "grille" in Z:                          # dedans, 2 cm sous la nappe de la zone : les deux ne se disputent pas l'image
+                e[(df <= 0) & ~np.isnan(e)] = Z["z"] - 0.02
             s.eau = s.eau.copy()
             s.eau[f] = e
             change = True
         if change:
+            s._champs_eau()
+
+    def _ville_eau(s):
+        """Tout contre le sol de la ville (niveau 0), l'eau de la carte passe 5 cm dessous : les deux nappes ne se disputent pas l'image."""
+        v = s.cfg["vieux_carre"]
+        if not v["actif"] or "raccord_sol_m" not in v:
+            return
+        X, Y = np.meshgrid(s.X0 + np.arange(s.NX) * s.PAS, s.Y0 + np.arange(s.NY) * s.PAS)
+        pres = (s.dans_ville(X, Y, marge=2 * s.PAS) | s.dans_ville(X, Y, "emprise_eau")) & ~np.isnan(s.eau)
+        if pres.any():
+            s.eau = s.eau.copy()
+            s.eau[pres] = np.minimum(s.eau[pres], v["raccord_sol_m"])
             s._champs_eau()
 
     def dist_zone(s, Z, x, y):
@@ -262,10 +289,11 @@ class Socle:
         dx, dy = x - s.vc_c_carte[0], y - s.vc_c_carte[1]
         return s.vc_c_ville[0] + ca * dx - sa * dy, s.vc_c_ville[1] + sa * dx + ca * dy
 
-    def dans_ville(s, x, y, cle="emprise_terre", marge=0.0):
-        """Dans l'emprise de la ville seule."""
+    def dans_ville(s, x, y, cle="emprise_terre", marge=0.0, sol=True):
+        """Dans l'emprise de la ville seule. « sol » : à terre, le sol réel (« emprise_sol ») plutôt que l'emprise des façades."""
         u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
-        x0, y0, x1, y1 = s.cfg["vieux_carre"][cle]
+        v = s.cfg["vieux_carre"]
+        x0, y0, x1, y1 = v.get("emprise_sol", v[cle]) if sol and cle == "emprise_terre" else v[cle]
         return (u > x0 - marge) & (u < x1 + marge) & (w > y0 - marge) & (w < y1 + marge)
 
     def dans_emprise(s, x, y, cle="emprise_terre", marge=0.0):
@@ -273,7 +301,13 @@ class Socle:
         zones = s.dans_zones(x, y, cle == "emprise_eau", marge)
         if not s.cfg["vieux_carre"]["actif"]:
             return zones
-        return s.dans_ville(x, y, cle, marge) | zones
+        ville = s.dans_ville(x, y, cle, marge)
+        v = s.cfg["vieux_carre"]
+        if cle == "emprise_terre" and "emprise_sol" in v:      # devant le quai, la rive de la carte est noyée : rien n'y est planté
+            u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
+            x0, y0, x1, y1 = v["emprise_sol"]
+            ville = ville | (s.dans_ville(x, y, "emprise_eau") & (np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(y0 - w, 0)) < 50.0))
+        return ville | zones
 
     def abaisse(s, z, x, y):
         """Autour du Vieux Carré (au niveau du fleuve, derrière sa levée), tout descend en pente douce vers le sol de la ville."""
@@ -281,10 +315,11 @@ class Socle:
         if not v["actif"]:
             return s.abaisse_zones(z, x, y)
         u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
-        x0, y0, x1, y1 = v["emprise_terre"]
+        x0, y0, x1, y1 = v.get("emprise_sol", v["emprise_terre"])
         d = np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(np.maximum(y0 - w, w - y1), 0))
         k = lisse(v["fondu_m"], 0.0, d)
-        return s.abaisse_zones(z - np.maximum(z - v["altitude_sol_m"], 0) * k, x, y)
+        bord = v.get("raccord_sol_m", v["altitude_sol_m"])          # au bord, à fleur du trottoir : on entre en ville à pied
+        return s.abaisse_zones(z + (bord - z) * k, x, y)
 
     def abaisse_zones(s, z, x, y):
         """Autour de chaque zone posée, le terrain de la carte rejoint son sol (un peu dessous, pour passer sous ses maillages)."""
@@ -433,6 +468,87 @@ class Socle:
             if not a:
                 larg.setdefault(d, []).append(resserre(p, 1.0)[:, :2])
         s.arbres_terre = [(d, cKDTree(np.concatenate(l))) for d, l in sorted(larg.items())]
+        s._routes_zones()
+
+    # ------------------------------------------------------------- routes déclarées par la place d'une zone (clé « routes »)
+    def _routes_zones(s):
+        """Traitées comme les routes de la carte (largeur, couleur, mise à plat), mais à part : ni les arbres des lignes de la
+        carte ni « tous_chemins » ne les voient, donc aucun tirage au hasard ne bouge ; ce qu'elles couvrent est retiré après coup."""
+        demi = s.cfg["terrain"]["route_demi_largeur_m"]
+        pts, hauts = [], []
+        for Z in s.zones:
+            for ligne in Z.get("routes", []):
+                q = resserre(np.asarray(ligne, float)[:, :2], 1.0)
+                if len(q) < 2:
+                    continue
+                absc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))])
+                z = ndi.gaussian_filter1d(s.brut(q[:, 0], q[:, 1]).astype(float), 90.0, mode="nearest")     # profil adouci de la carte
+                ecart = []
+                for bout in (0, -1):                             # aux deux bouts, à la hauteur de ce qu'on rejoint : sol d'une zone ou route de la carte
+                    x, y = q[bout]
+                    chez = [W for W in s.zones if "grille" in W and float(s.dist_zone(W, x, y)) < 2.0]
+                    d, i = s.arbres_l["dur"][0].query((x, y), distance_upper_bound=12.0)
+                    but = float(s.sol_zone(chez[0], x, y)) if chez else float(s.arbres_l["dur"][1][i]) if np.isfinite(d) else float(s.brut(x, y))
+                    ecart.append(but - z[bout])
+                z += ecart[0] + (ecart[1] - ecart[0]) * absc / absc[-1]
+                k = min(10, len(z) - 1)
+                pente = float(np.max(np.abs(z[k:] - z[:-k]) / (absc[k:] - absc[:-k])))
+                eau = int((s.lin(s.mouille, q[:, 0], q[:, 1]) > 0.5).sum())
+                note("route de la zone « %s » : %.0f m, pente au plus %.1f %%%s" % (Z["id"], absc[-1], 100 * pente, ", %d m dans l'eau (pas de pont)" % eau if eau else ""))
+                pts.append(q), hauts.append(z)
+                s.lignes.append(("route", demi, True, np.column_stack([q, z])))
+        s.route_demi, s.arbre_routes, s.z_routes = demi, None, None
+        if pts:
+            s.arbre_routes, s.z_routes = cKDTree(np.concatenate(pts)), np.concatenate(hauts)
+
+    def pres_route(s, x, y, rayon):
+        """Vrai pour les points à moins de « rayon » m d'une route déclarée par une zone."""
+        p = np.column_stack([np.ravel(x), np.ravel(y)])
+        if s.arbre_routes is None:
+            return np.zeros(len(p), bool)
+        return np.isfinite(s.arbre_routes.query(p, distance_upper_bound=rayon)[0])
+
+    def _ecarter(s, P):
+        """Ce que les routes déclarées recouvrent : maisons touchées (et leur replat), arbres et plantes à 16 m comme au bord
+        des routes de la carte, objets sur la chaussée. Les ouvrages (ponts, bacs, pontons) restent."""
+        s.ecartes, s.bati_ote = {}, set()
+        if s.arbre_routes is None:
+            return
+        demi, R = s.route_demi, s.arbre_routes.data
+
+        def touche(x, y, cap, lx, ly):
+            c, sn = math.cos(cap), math.sin(cap)
+            for i in s.arbre_routes.query_ball_point((x, y), math.hypot(lx, ly) / 2 + demi * 2 + 1):
+                du, dv = R[i][0] - x, R[i][1] - y
+                if abs(du * c + dv * sn) < lx / 2 + demi + 1 and abs(dv * c - du * sn) < ly / 2 + demi + 1:
+                    return True
+            return False
+
+        for k, b in enumerate(s.B):
+            if b[1] not in ("grue", "cheminee", "coque") and not b[10] and touche(b[2], b[3], b[6], b[7], b[8]):
+                s.bati_ote.add(k)
+        plantes = set(s.monde["especes"])
+        for bloc in P.values():
+            for modele in list(bloc):
+                cat = s.catalogue[modele]["categorie"]
+                if cat == "ouvrage" or modele in ("bac", "ponton", "wagon"):
+                    continue
+                l = bloc[modele]
+                if cat in ("bati", "public"):
+                    ote = [touche(p[0], p[1], p[3], p[4], p[5]) for p in l]
+                    genre = "maisons"
+                else:
+                    plante = modele in plantes or cat == "vegetation"
+                    ote = s.pres_route([p[0] for p in l], [p[1] for p in l], 16.0 if plante else demi + 1.0)
+                    genre = "arbres et plantes" if plante else "objets"
+                n = int(np.sum(ote))
+                if n:
+                    s.ecartes[genre] = s.ecartes.get(genre, 0) + n
+                    bloc[modele] = [p for p, o in zip(l, ote) if not o]
+                    if not bloc[modele]:
+                        del bloc[modele]
+        if s.ecartes:
+            note("routes des zones, écarté : %s" % ", ".join("%d %s" % (n, g) for g, n in sorted(s.ecartes.items())))
 
     # ------------------------------------------------------------- bâti, parcelles, replats
     def _bati(s):
@@ -445,6 +561,8 @@ class Socle:
                 zones[(round(b[1], 1), round(b[2], 1))] = (v.get("zone", 0), ident)
         tous = np.vstack([s.bati, np.array(s.bati_neuf, float)]) if s.bati_neuf else s.bati
         garde = ~s.dans_emprise(tous[:, 1], tous[:, 2])
+        if s.cfg["vieux_carre"]["actif"]:                       # une maison de la carte ne déborde pas non plus sur la rue de ceinture
+            garde &= ~s.dans_ville(tous[:, 1], tous[:, 2], marge=8.0)
         liste = []
         for b in tous[garde]:
             genre = s.types[int(b[0])]
@@ -502,6 +620,21 @@ class Socle:
         haut = np.where(sol > c["muraille_altitude_m"] - 60, sol + 40, niv + c["hauteur_limite_au_dessus_m"])
         bas = np.where(sol > c["muraille_altitude_m"] - 60, sol - 30, np.minimum(sol, niv) - 6)
         s.lim = np.column_stack([segs, bas, haut])
+        # à l'est et à l'ouest, la rue de ceinture de la ville donne sur le fleuve de la carte sans rive entre les deux : un mur (piétons
+        # seuls) là où l'eau est profonde ; au droit de la berge, au pied de son talus
+        v = s.cfg["vieux_carre"]
+        if v["actif"] and "emprise_sol" in v:
+            x0, y0, x1, y1 = v["emprise_sol"]
+            ca, sa = math.cos(s.vc_theta), math.sin(s.vc_theta)
+            quais = []
+            for cote, x_bord in ((-1, x0), (1, x1)):
+                for a, b, recul in [(y0, -335.0, 11.0)] + [(w, min(w + 24.0, y1), 1.0) for w in np.arange(-335.0, y1, 24.0)]:
+                    du, dw = x_bord + cote * recul - s.vc_c_ville[0], (a + b) / 2 - s.vc_c_ville[1]
+                    x, y = s.vc_c_carte[0] + ca * du - sa * dw, s.vc_c_carte[1] + sa * du + ca * dw
+                    if float(s.lin(s.mouille, x, y)) > 0.5 and float(s.lin(s.niveau, x, y) - s.brut(x, y)) > c["profondeur_limite_m"]:
+                        quais.append((x, y, s.vc_theta + math.pi / 2, b - a, -25.0, 6.0))
+            if quais:
+                s.lim = np.vstack([s.lim, np.array(quais)])
 
     # ------------------------------------------------------------- tout ce qui se pose
     def _objets(s):
@@ -577,6 +710,7 @@ class Socle:
             if not s.dans_emprise(w[0], w[1]):
                 pose("wagon", w[0], w[1], s.abaisse(float(s.brut(w[0], w[1])), w[0], w[1]), w[2], 1, 1, 1)
         s._kits(pose)
+        s._ecarter(P)
         s.P = P
 
     def _degage(s, x, y, veg):
@@ -718,13 +852,20 @@ class Socle:
         cible[ok] = zl[i[ok]]
         w = w.reshape(X.shape) * ~mouille
         h += (cible.reshape(X.shape) - h) * w
+        route = None                                                           # routes déclarées par les zones : même mise à plat
+        if s.arbre_routes is not None:
+            d, i = s.arbre_routes.query(pts, distance_upper_bound=16.0)
+            if np.isfinite(d).any():
+                route = d.reshape(X.shape)
+                k = lisse(s.route_demi + 8.0, s.route_demi, d).reshape(X.shape) * ~mouille
+                h += (s.z_routes[np.minimum(i, len(s.z_routes) - 1)].reshape(X.shape) - h) * k
         # replats sous les bâtiments
         fondu = t["replat_fondu_m"]
         somme, poids, fort = np.zeros_like(h), np.zeros_like(h), np.zeros_like(h)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         for k in sorted(s.arbre_bati.query_ball_point((cx, cy), (x1 - x0) * 0.75 + 80)):
             modele, genre, bx, by, zb, z, ang, lx, ly, ht, sur_eau, zone = s.B[k]
-            if sur_eau or genre in ("grue", "cheminee", "coque"):
+            if sur_eau or genre in ("grue", "cheminee", "coque") or k in s.bati_ote:
                 continue
             r = math.hypot(lx, ly) / 2 + fondu + 2
             j0, j1 = np.searchsorted(X[0], (bx - r, bx + r))
@@ -746,15 +887,23 @@ class Socle:
         h = np.where(mouille, np.minimum(h, niv - 0.25), h)
         h = np.where(~mouille & (d_eau < 12), np.maximum(h, niv + 0.12), h)
         for Z in s.zones:                                                      # sous une zone : son sol, eau comprise
-            h = np.where(s.dist_zone(Z, X, Y) <= 0, s.sol_zone(Z, X, Y) - s.creux_zone(Z, X, Y), h)
-        if s.cfg["vieux_carre"]["actif"]:
-            # la ville, et les zones à relief propre (le bayou, dont le sol reste comme avant : à revoir au lot M6). Une zone
-            # plate garde le sien, posé ci-dessus : au niveau de la ville, elle était au bord d'une fosse
-            sous = s.dans_ville(X, Y)
-            for Z in s.zones:
-                if "grille" in Z:
-                    sous = sous | (s.dist_zone(Z, X, Y) <= 0)
-            h = np.where(sous, s.cfg["vieux_carre"]["altitude_sol_m"], h)
+            d = s.dist_zone(Z, X, Y)
+            if "grille" in Z and Z.get("eau"):     # autour aussi, eau de la carte comprise : ni falaise ni fosse au pourtour
+                k = np.where(d > 0, lisse(Z["fondu"], 0.0, d), 0.0)
+                h = h + (s.sol_zone(Z, X, Y) - s.creux_zone(Z, X, Y) - h) * k
+            h = np.where(d <= 0, s.dessous_zone(Z, X, Y), h)
+        v = s.cfg["vieux_carre"]
+        if v["actif"]:
+            # la ville : le terrain passe sous ses maillages ; il remonte à fleur de son sol sur les 6 derniers mètres
+            u, w = s.vers_ville(X, Y)
+            x0, y0, x1, y1 = v.get("emprise_sol", v["emprise_terre"])
+            dedans = np.clip(np.minimum(np.minimum(u - x0, x1 - u), np.minimum(w - y0, y1 - w)) / 6.0, 0, 1)
+            bord = v.get("raccord_sol_m", v["altitude_sol_m"])
+            h = np.where(s.dans_ville(X, Y), bord + (v["altitude_sol_m"] - bord) * dedans, h)
+            # sous l'eau de la ville, la rive de la carte reste noyée le long du quai, puis remonte (l'autre rive) de 20 à 60 m
+            d = np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(np.maximum(y0 - w, w - y1), 0))
+            loin = v["altitude_sol_m"] + (h - v["altitude_sol_m"]) * np.clip((d - 20.0) / 40.0, 0, 1)
+            h = np.where(s.dans_ville(X, Y, "emprise_eau") & ~s.dans_ville(X, Y), np.minimum(h, loin), h)
         hz = h
         gy, gx = np.gradient(hz, pas)
         f = np.s_[M:-M, M:-M]
@@ -786,6 +935,12 @@ class Socle:
         pts = np.column_stack([X.ravel(), Y.ravel()])
         d = s.arbre_maisons.query(pts, distance_upper_bound=12.0)[0].reshape(X.shape)
         couche("terre", lisse(11.0, 6.0, d) * 0.85 * ~mouille)
+        v = s.cfg["vieux_carre"]
+        if v["actif"] and "raccord_sol_m" in v:                # accotement de terre battue : la rue de ceinture ne finit pas net dans l'herbe
+            u, w = s.vers_ville(X, Y)
+            x0, y0, x1, y1 = v.get("emprise_sol", v["emprise_terre"])
+            d_v = np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(np.maximum(y0 - w, w - y1), 0))
+            couche("terre", lisse(7.0, 2.5, d_v + bruit * 2.0) * 0.92 * ~mouille)
         couche("roche", lisse(0.75, 1.15, pente2 + bruit * 0.25))
         alt = hz + bruit * 40
         couche("neige", lisse(-60, 90, alt - s.lin(s.lim_neige, X, Y)) * lisse(2.4, 1.2, pente2))
@@ -800,6 +955,9 @@ class Socle:
         m = np.zeros(len(pts))
         m[ok] = lisse(demi[i[ok]] + max(pas * 0.6, 0.9), demi[i[ok]] * 0.6, d[ok])
         couche("terre", m.reshape(X.shape) * ~mouille)
+        if route is not None:
+            route = route[f]
+            couche("terre", lisse(s.route_demi + max(pas * 0.6, 0.9), s.route_demi * 0.6, route) * ~mouille)
         ville = s.lin((s.milieu == s.monde["milieux"].index("industrie")).astype(np.float32), X, Y)
         arbre, zl, demi, rail = s.arbres_l["terre"]
         d = arbre.query(pts, distance_upper_bound=12.0)[0].reshape(X.shape)
@@ -815,6 +973,8 @@ class Socle:
         P /= np.maximum(P.sum(axis=0), 1e-6)
         poids = np.round(P * 255).astype(np.uint8)
         teinte = np.dstack([s.lin(s.teinte[:, :, c], X, Y) for c in range(3)])
+        if route is not None:                                                  # la couleur que carte_monde peint sous ses routes
+            teinte += (np.array((222, 196, 148), np.float32) - teinte) * (lisse(14.5, 5.5, route) * ~mouille)[..., None]
         return (np.round(hz * 100).astype(np.int32), np.moveaxis(poids, 0, 2), np.round(np.clip(teinte, 0, 255)).astype(np.uint8))
 
     def eaux(s, boite):
@@ -825,7 +985,16 @@ class Socle:
         cases = np.maximum(np.maximum(m[:-1, :-1], m[1:, 1:]), np.maximum(m[1:, :-1], m[:-1, 1:])) > 0.02
         cases |= s.lin(s.mouille, Xc, Yc) > 0.02
         if s.cfg["vieux_carre"]["actif"]:                                       # la ville a son eau et sa berge
-            cases &= ~(s.dans_emprise(Xc, Yc, "emprise_eau") | s.dans_emprise(Xc, Yc))
+            # façades et non sol : sous la rue de ceinture, l'eau reste (5 cm dessous), sinon une bande à sec borde la ville
+            # (même raison au bord du rectangle d'eau de la ville : seules les cases entièrement dedans sont ôtées)
+            fleuve = s.dans_ville(X, Y, "emprise_eau")
+            hors = s.dans_ville(Xc, Yc, sol=False) | s.dans_zones(Xc, Yc) | s.dans_zones(Xc, Yc, True)
+            hors |= fleuve[:-1, :-1] & fleuve[1:, 1:] & fleuve[1:, :-1] & fleuve[:-1, 1:]
+            for Z in s.zones:                                   # zone à relief et eaux : n'ôter que les cases entièrement dedans, sinon
+                if "grille" in Z and Z.get("eau"):                       # des dents de scie à sec (cases de 10 m le long d'un bord en biais)
+                    d = s.dist_zone(Z, X, Y) <= 0
+                    hors &= ~((s.dist_zone(Z, Xc, Yc) <= 0) & ~(d[:-1, :-1] & d[1:, 1:] & d[1:, :-1] & d[:-1, 1:]))
+            cases &= ~hors
         if not cases.any():
             return None
         i, j = s.gi(Xc, Yc)
@@ -929,6 +1098,12 @@ class Socle:
 
         if cat != "mer":
             veg = s.vie.vegetation(ident, boite)
+            if s.arbre_routes is not None:                 # après les tirages : les plantes restantes ne bougent pas
+                for k in list(veg):
+                    ote = s.pres_route([p[0] for p in veg[k]], [p[1] for p in veg[k]], s.route_demi + 1.0)
+                    veg[k] = [p for p, o in zip(veg[k], ote) if not o]
+                    if not veg[k]:
+                        del veg[k]
             if sol is not None:
                 for k, l in veg.items():
                     a = np.array(l, float)

@@ -267,55 +267,80 @@ void UVCGardenSousSysteme::Sonner(const TCHAR* Nom, const FVector& P, float Volu
 // ------------------------------------------------------------------ le décor
 void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
 {
-	const TSharedPtr<FJsonObject>* Copies;
-	if (O.TryGetObjectField(TEXT("copies"), Copies))
+	// grande carte seulement : « degage » (capsules x0, y0, x1, y1, rayon) ôte les arbres du quartier tombés sur la route et les chemins
+	// neufs ; « copies_monde » et « boites_monde » ajoutent les bords du quartier (tools/gd_bords.py)
+	TArray<TArray<double>> Degage;
+	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("degage"))) Degage.Add(Nombres(V));
+	auto Degagee = [&Degage](const TArray<double>& Q)
+	{
+		const FVector2D P(Q[0], Q[1]);
+		for (const TArray<double>& D : Degage)
+			if (FVector2D::DistSquared(P, FMath::ClosestPointOnSegment2D(P, FVector2D(D[0], D[1]), FVector2D(D[2], D[3]))) < D[4] * D[4]) return true;
+		return false;
+	};
+	TMap<FString, TArray<TSharedPtr<FJsonValue>>> Toutes;
+	auto Ajoute = [&](const TCHAR* Cle)
+	{
+		const TSharedPtr<FJsonObject>* Copies;
+		if (!O.TryGetObjectField(Cle, Copies)) return;
 		for (const auto& Paire : (*Copies)->Values)
 		{
 			const FString Nom(*Paire.Key);
-			// « _loin » : décor de la seule carte du quartier (dans la grande carte, au-delà de l'emprise, c'est le terrain de la carte)
-			if (Zone.bMonde && Nom.EndsWith(TEXT("_loin"))) continue;
-			UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
-			if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("maillage absent : %s"), *Nom); continue; }
-			if (Nom == TEXT("gd_m_ceiling_fan"))          // ils tournent : composants à part
-			{
-				for (const auto& V : Paire.Value->AsArray())
-				{
-					const TArray<double> Q = Nombres(V);
-					if (UStaticMeshComponent* C = Piece(Nom, Porteur->GetRootComponent(), FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2])))) { C->LDMaxDrawDistance = 6000.f; C->MarkRenderStateDirty(); Ventilos.Add(C); }
-				}
-				continue;
-			}
-			UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-			C->SetMobility(EComponentMobility::Movable);
-			C->SetStaticMesh(M);
-			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			C->SetGenerateOverlapEvents(false);
-			C->SetCanEverAffectNavigation(false);
-			C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Static;
-			const bool bMeuble = Nom.StartsWith(TEXT("gd_m_")), bDedans = Nom.StartsWith(TEXT("gd_int_")) || Nom.StartsWith(TEXT("gd_meub_"));
-			const bool bArbre = Nom.Contains(TEXT("chene")) || Nom.Contains(TEXT("cypres"));
-			if (bArbre) C->WorldPositionOffsetDisableDistance = 6000;
-			if (Nom.Contains(TEXT("cypres"))) { C->bCastDynamicShadow = C->CastShadow = false; }
-			// les intérieurs et les meubles ne sont dessinés que de près
-			if (bMeuble) C->SetCullDistances(3800, 4500);
-			else if (bDedans) C->SetCullDistances(6000, 7000);
-			if (Nom.StartsWith(TEXT("gazon"))) { C->SetCullDistances(2200, 3200); C->bCastDynamicShadow = C->CastShadow = false; C->bAffectDistanceFieldLighting = false; C->bVisibleInRayTracing = false; }
-			C->SetupAttachment(Porteur->GetRootComponent());
-			C->RegisterComponent();
-			TArray<FTransform> T;
+			const bool bDegageable = FCString::Strcmp(Cle, TEXT("copies")) == 0 && (Nom.Contains(TEXT("chene")) || Nom.Contains(TEXT("cypres")));
 			for (const auto& V : Paire.Value->AsArray())
+				if (!(bDegageable && Degagee(Nombres(V)))) Toutes.FindOrAdd(Nom).Add(V);
+		}
+	};
+	Ajoute(TEXT("copies"));
+	if (Zone.bMonde) Ajoute(TEXT("copies_monde"));
+	for (const auto& Paire : Toutes)
+	{
+		const FString& Nom = Paire.Key;
+		// « _loin » : décor de la seule carte du quartier (dans la grande carte, au-delà de l'emprise, c'est le terrain de la carte)
+		if (Zone.bMonde && Nom.EndsWith(TEXT("_loin"))) continue;
+		UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
+		if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("maillage absent : %s"), *Nom); continue; }
+		if (Nom == TEXT("gd_m_ceiling_fan"))          // ils tournent : composants à part
+		{
+			for (const auto& V : Paire.Value)
 			{
 				const TArray<double> Q = Nombres(V);
-				T.Add(FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2]), FVector(Q.Num() > 4 ? Q[4] : 1.0)));
+				if (UStaticMeshComponent* C = Piece(Nom, Porteur->GetRootComponent(), FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2])))) { C->LDMaxDrawDistance = 6000.f; C->MarkRenderStateDirty(); Ventilos.Add(C); }
 			}
-			C->AddInstances(T, false, false);
-			Ism.Add(Nom, C);
+			continue;
 		}
+		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetStaticMesh(M);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetGenerateOverlapEvents(false);
+		C->SetCanEverAffectNavigation(false);
+		C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Static;
+		const bool bMeuble = Nom.StartsWith(TEXT("gd_m_")), bDedans = Nom.StartsWith(TEXT("gd_int_")) || Nom.StartsWith(TEXT("gd_meub_"));
+		const bool bArbre = Nom.Contains(TEXT("chene")) || Nom.Contains(TEXT("cypres"));
+		if (bArbre) C->WorldPositionOffsetDisableDistance = 6000;
+		if (Nom.Contains(TEXT("cypres"))) { C->bCastDynamicShadow = C->CastShadow = false; }
+		// les intérieurs et les meubles ne sont dessinés que de près
+		if (bMeuble) C->SetCullDistances(3800, 4500);
+		else if (bDedans) C->SetCullDistances(6000, 7000);
+		if (Nom.StartsWith(TEXT("gazon"))) { C->SetCullDistances(2200, 3200); C->bCastDynamicShadow = C->CastShadow = false; C->bAffectDistanceFieldLighting = false; C->bVisibleInRayTracing = false; }
+		C->SetupAttachment(Porteur->GetRootComponent());
+		C->RegisterComponent();
+		TArray<FTransform> T;
+		for (const auto& V : Paire.Value)
+		{
+			const TArray<double> Q = Nombres(V);
+			T.Add(FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2]), FVector(Q.Num() > 4 ? Q[4] : 1.0)));
+		}
+		C->AddInstances(T, false, false);
+		Ism.Add(Nom, C);
+	}
 	// dans la grande carte, pas de mur en travers de l'avenue : la route y arrive aux deux bouts
 	TSet<int32> Hors;
 	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("boites_hors_monde"))) Hors.Add(int32(V->AsNumber()));
 	int32 Rang = 0;
 	for (const auto& V : Liste(O, TEXT("boites"))) if (!Hors.Contains(Rang++)) Boite(Nombres(V), Porteur);
+	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("boites_monde"))) Boite(Nombres(V), Porteur);
 	for (const auto& V : Liste(O, TEXT("lampes")))
 	{
 		const auto Q = V->AsObject();

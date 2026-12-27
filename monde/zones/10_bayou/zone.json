@@ -26,8 +26,8 @@
     "creux": 0.6,
     "fondu": 90,
     "rayon": 500,
-    "maillages": {"dossier": "/Game/Bayou/Maillages", "debuts": ["sol_", "eau", "village_", "pont", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane"],
-                  "sauf": ["sol_loin"], "sans_collision": ["eau"]},
+    "maillages": {"dossier": "/Game/Bayou/Maillages", "debuts": ["sol_", "nappe_carte", "village_", "pont", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane"],
+                  "sauf": ["sol_loin"], "sans_collision": ["nappe_carte"]},
     "raccords": [[228, -12], [588, -12], [-12, 340]]
    },
    "debord_m": 10,

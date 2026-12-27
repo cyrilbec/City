@@ -19,6 +19,8 @@
   "cap_cathedrale_ville_rad": 0.000796,
   "emprise_terre": [-715, -414, 715, 335],
   "emprise_eau": [-1612, -1016, 1612, -414],
+  "emprise_sol": [-739, -414, 739, 358],
+  "raccord_sol_m": -0.05,
   "altitude_sol_m": -0.6,
   "fondu_m": 250
  },

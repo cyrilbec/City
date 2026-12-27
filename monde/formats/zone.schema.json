@@ -135,7 +135,13 @@
           "type": "array",
           "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
           "description": "Points du plan d'où partent les chemins de terre vers le réseau de la carte."
-         }
+         },
+         "routes": {
+          "type": "array",
+          "items": {"type": "array", "minItems": 2, "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}},
+          "description": "Routes de la carte propres à ce secteur, hors de son emprise : lignes de points [x, y] en mètres de la carte (pas du plan). Le socle les traite comme des routes de la carte, sans rien déplacer ailleurs."
+         },
+         "sol_echelle": {"type": "number", "exclusiveMinimum": 0, "description": "Pas vertical de la grille « sol » en cm (1 par défaut ; 2 si le relief dépasse 327 m)."}
         }
        }
       ]
