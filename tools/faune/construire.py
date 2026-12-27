@@ -33,7 +33,7 @@ def log(*a):
 
 def options():
     a = sys.argv[sys.argv.index("--") + 1:]
-    o = dict(ids=a[0].split(","), passe=None, planches=["modele", "anims"], anims=None, export=True, note="")
+    o = dict(ids=a[0].split(","), passe=None, planches=["modele", "anims"], anims=None, export=True, note="", robe=None)
     i = 1
     while i < len(a):
         if a[i] == "--passe":
@@ -46,6 +46,8 @@ def options():
             o["note"] = a[i + 1]; i += 1
         elif a[i] == "--sans-export":
             o["export"] = False
+        elif a[i] == "--robe":                                      # planches avec une autre robe (contrôle), sans rien exporter
+            o["robe"] = a[i + 1]; o["export"] = False; i += 1
         i += 1
     return o
 
@@ -74,7 +76,9 @@ def construit(ident, opt):
         o.data.materials.append(O.matiere(f"MI_{ident}", ia, inor, io_))
         for nom, robe in b.variantes_de_robe().items():
             av, _, _ = O.textures(o, uv, dep, b.texture, part, ma.parts, b.peintre(robe))
-            O.image(f"T_{ident}_couleur_{nom}", av, td)
+            iv = O.image(f"T_{ident}_couleur_{nom}", av, td)
+            if opt["robe"] == nom:
+                o.data.materials[0] = O.matiere(f"MI_{ident}", iv, inor, io_)
     log(ident, "objet et textures")
     anims = b.animations()
     if opt["anims"]:

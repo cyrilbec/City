@@ -98,57 +98,68 @@
  "secteur_chaise": {
   "passes_modele": 4,
   "passes_animations_objet": 0,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_banc": {
   "passes_modele": 4,
   "passes_animations_objet": 0,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_table": {
   "passes_modele": 4,
   "passes_animations_objet": 0,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 2
  },
  "secteur_seau": {
   "passes_modele": 4,
   "passes_animations_objet": 4,
-  "passes_gestes": 8
+  "passes_gestes": 13,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_caisse": {
   "passes_modele": 4,
   "passes_animations_objet": 4,
-  "passes_gestes": 6
+  "passes_gestes": 11,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_tonneau": {
   "passes_modele": 4,
   "passes_animations_objet": 0,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 2
  },
  "secteur_lanterne": {
   "passes_modele": 4,
   "passes_animations_objet": 4,
-  "passes_gestes": 5
+  "passes_gestes": 10,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_nasse": {
   "passes_modele": 4,
   "passes_animations_objet": 4,
-  "passes_gestes": 7
+  "passes_gestes": 12,
+  "passes_gestes_en_jeu": 4
  },
  "secteur_pirogue": {
   "passes_modele": 5,
   "passes_animations_objet": 0,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 2
  },
  "secteur_pagaie": {
   "passes_modele": 4,
   "passes_animations_objet": 0,
-  "passes_gestes": 7
+  "passes_gestes": 12,
+  "passes_gestes_en_jeu": 2
  },
  "secteur_porte": {
   "passes_modele": 4,
   "passes_animations_objet": 4,
-  "passes_gestes": 4
+  "passes_gestes": 9,
+  "passes_gestes_en_jeu": 2
  },
  "corrections_gestes": {
   "note": "Passes non numérotées de façon continue pour chaque objet : passes_gestes ne compte que les passes dont les images ont été regardées (passes 2, 5 et 10 : mesures seules). Passes 7 et 8 : gros plans des mains.",
@@ -200,6 +211,43 @@
    "caisse soulever et poser : environ 6 cm de la caisse dans les cuisses ; fermer : grande fente vers le couvercle ouvert",
    "pagayer : la main haute passe près du visage",
    "écarts de main de 5 à 8 cm et sauts de 5 à 8 cm par image sur les prises au sol, la porte et la caisse"
+  ],
+  "passes_12_a_16": {
+   "vu": [
+    "personnage des gestes différent de Camille (bras et taille)",
+    "caisse portée devant le visage",
+    "bras libre du seau rejeté en arrière",
+    "lanterne et nasse : bras forcés, main à côté de l'anse",
+    "assise : mains dans la jupe"
+   ],
+   "fait": [
+    "gestes calés sur Female_Adult_01, métriques des bras (coude, poignet, bras en arrière, traversées)",
+    "caisse plus petite, portée à la taille",
+    "nouvelles prises d'anse et de corde, posture de versement",
+    "mains assises posées au-dessus de la jupe"
+   ]
+  },
+  "jeu_6_a_9": {
+   "vu": [
+    "en jeu, l'objet posé sur le repère du geste oblige le coude à partir en arrière (bras de Camille plus courts)",
+    "main libre qui s'écarte puis rentre dans la jupe",
+    "saut de l'objet de 15 cm quand un geste commence l'objet en main"
+   ],
+   "fait": [
+    "VCObjets.cpp : l'objet porté suit l'épaule de Camille (décalage lissé, 30 cm au plus), bras libre recopié du mannequin à l'épaule de Camille, décalage résorbé au début du geste suivant"
+   ]
+  },
+  "reste_faible_27_12": [
+   "course en portant la caisse : Camille penche et trottine (locomotion du jeu)",
+   "à la première image d'un geste commencé l'objet en main, la main est à une dizaine de centimètres (une image)",
+   "seau versé : poignet très plié, la main d'appui soutient à peine",
+   "nasse posée : le casier frôle la jambe droite",
+   "tonneau et pirogue : poignets à 65-80 degrés",
+   "sauts de 5 à 8 cm par image sur les prises au sol",
+   "chaise : debout juste après s'être levée, la chaise traverse le bas de la jupe tant qu'on n'a pas fait un pas"
+  ],
+  "jeu_10_11": [
+   "chaise : après s'être levée, Camille restait hissée debout sur l'assise (bassin 138 cm) ; la collision du siège est coupée tant qu'elle le touche (bassin 91 cm, pieds au sol)"
   ]
  }
 }

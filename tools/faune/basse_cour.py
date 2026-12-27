@@ -26,13 +26,24 @@ def corps_poule(base, dos, camail, ventre, grain=None):
         rgb = zone(rgb, camail, t)
         flammes = L_(.35, .75, np.sin(c["y"] * 520 + 3 * np.sin(c["s"] * 90) + 2.6 * np.sin(c["s"] * 230 + c["y"] * 140))) * L_(-.6, .5, np.sin(c["s"] * 170 + c["y"] * 90)) * t * L_(.1, .6, c["fc"]) * L_(1.6, 2.3, c["dh"])
         flammes = flammes * L_(-.35, .55, np.sin(c["s"] * 520 + 4 * np.sin(c["y"] * 330)))          # mèches courtes, pas des rubans
-        rgb = zone(rgb, tuple(v * .60 for v in camail), flammes * .48)
+        rgb = zone(rgb, tuple(v * .60 for v in camail), flammes * (.48 if not grain or grain[2] < .6 else 0.))          # pas de flammes sur la barrée
         if grain:
             coul, pas, force = grain
             q = np.sin(c["s"] * pas + 3 * np.sin(c["th"] * .11))
             if force < .6:                                                        # moucheture : des mèches, pas des rayures continues
                 q = q - 1.2 * L_(.2, -.6, np.sin(c["s"] * 310 + c["th"] * .37) * np.sin(c["y"] * 290 + c["s"] * 70))
-            rgb = zone(rgb, coul, L_(.0, .5, q) * force * (1 - tete(c)) * L_(1.6, 2.4, c["dh"]))  if force < .6 else zone(rgb, coul, L_(.0, .5, q) * force * (1 - tete(c) * .5))
+            if force < .6:
+                rgb = zone(rgb, coul, L_(.0, .5, q) * force * (1 - tete(c)) * L_(1.6, 2.4, c["dh"]))
+            else:                                                 # plumage barré : des barres courtes, plume par plume (continues, elles font un zèbre)
+                rang = np.floor(c["th"] / 17.)
+                plume = np.floor(c["s"] * 42 + .5 * rang)
+                h = np.modf(np.abs(np.sin(plume * 12.9898 + rang * 78.233) * 43758.5453))[0]
+                q = np.sin(c["s"] * pas * .9 + 6.283 * h + .9 * np.sin(c["th"] * .41 + 9 * h)) + .35 * np.sin(c["s"] * 1330 + c["th"] * 1.7) * np.sin(c["y"] * 1210)
+                camail_ = np.maximum(tete(c), L_(.105, .085, c["dc"]))
+                rgb = zone(rgb, coul, L_(-.15, .75, q) * force * (.75 + .25 * h) * (1 - camail_))
+                kx, ky, kz = np.floor(c["hx"] * 6), np.floor(c["hy"] * 7), np.floor(c["hz"] * 13)          # tête et camail : petites taches courtes
+                h2 = np.modf(np.abs(np.sin(kx * 12.9898 + ky * 37.719 + kz * 78.233) * 43758.5453))[0]
+                rgb = zone(rgb, coul, L_(.45, .55, h2) * .55 * camail_)
         face = L_(.25, .55, c["hx"]) * L_(.52, .30, c["hz"]) * L_(-.75, -.45, c["hz"]) + L_(.55, .30, np.hypot(c["hx"] - .42, c["hz"] - .10))   # joue nue, rouge
         rgb = zone(rgb, (.72, .12, .09), np.clip(face, 0, 1) * L_(1.7, 1.45, c["dh"]))
         oreillon = L_(.24, .16, np.hypot(c["hx"] + .12, c["hz"] + .22)) * L_(.6, .8, c["hy"])
@@ -46,31 +57,32 @@ def robe_poule(base, dos, camail, ventre, aile, queue, grain=None, barres=None, 
         st["bord"] = lisere
     if barres:
         st["barres"] = barres
-    q = dict(base=queue, rachis=tuple(min(1., v * 1.9 + .03) for v in queue), bord=tuple(min(1., v * 1.7 + .05) for v in queue))
+    q = dict(base=queue, rachis=tuple(min(1., v * 1.9 + .03) for v in queue), bord=tuple(min(1., v * 2.3 + .08) for v in queue), force_bord=.8)
     if barres:
         q["barres"] = barres
     couv = dict(base=dos, bord=tuple(min(1., v * 1.25) for v in dos))
     if barres:
         couv["barres"] = barres
-    return Robe(corps_poule(base, dos, camail, ventre, grain), dict(prim=st, sec=st, tert=couv, couvg=couv, couvm=dict(base=dos), rectc=q, recte=q, sous=dict(base=ventre)),
-                (.82, .66, .38), (.66, .50, .28), (.80, .62, .24), iris=(.80, .36, .06), paupiere=(.70, .34, .28), tour_oeil=(.70, .20, .14))
+    return Robe(corps_poule(base, dos, camail, ventre, grain), dict(prim=st, sec=st, tert=couv, couvg=couv, couvm=dict(base=dos, **({"barres": barres} if barres else {})), rectc=q, recte=q, sous=dict(base=ventre)),
+                (.82, .66, .38), (.66, .50, .28), (.80, .62, .24), iris=(.80, .36, .06), paupiere=(.52, .40, .36), tour_oeil=(.70, .20, .14))
 
 
 ROUSSE = robe_poule((.50, .22, .07), (.44, .17, .05), (.74, .42, .13), (.60, .32, .13), (.40, .17, .06), (.07, .075, .06), grain=((.34, .13, .04), 430, .24), lisere=(.62, .30, .10))
 ROBES_POULE = {
-    "barree": robe_poule((.66, .66, .66), (.58, .58, .59), (.74, .74, .73), (.70, .70, .70), (.60, .60, .61), (.34, .34, .36), grain=((.09, .09, .11), 260, .85),
-                         barres=((.08, .08, .10), 6.5, .02)),
+    "barree": robe_poule((.45, .45, .47), (.38, .38, .41), (.46, .46, .48), (.52, .52, .53), (.42, .42, .45), (.20, .20, .23), grain=((.07, .07, .09), 390, .82),
+                         barres=((.10, .10, .12), 9.0, .02)),
     "blanche": robe_poule((.90, .87, .80), (.88, .84, .75), (.93, .89, .76), (.92, .90, .84), (.86, .83, .76), (.90, .88, .82)),
     "noire": robe_poule((.055, .06, .058), (.045, .055, .05), (.07, .085, .065), (.06, .06, .062), (.04, .05, .048), (.03, .05, .045), lisere=(.07, .12, .09)),
 }
 
 
 def corps_heron(c):
-    rgb = aplat(c, (.40, .46, .55))
-    rgb = zone(rgb, (.32, .39, .50), L_(70, 40, c["th"]))
+    rgb = aplat(c, (.35, .40, .49))
+    rgb = zone(rgb, (.27, .33, .43), L_(70, 40, c["th"]))
     rgb = zone(rgb, (.66, .66, .68), L_(100, 125, c["th"]))
     rayures = L_(.1, .6, np.sin(c["y"] * 380 + 2.5 * np.sin(c["s"] * 33))) * L_(115, 140, c["th"])
     rgb = zone(rgb, (.07, .07, .10), rayures * .85)
+    rgb = zone(rgb, (.45, .25, .15), L_(.075, .048, c["dcu"]) * L_(95, 120, c["th"]))          # culottes rousses, la marque du grand héron
     # cou : gris mauve, gorge blanche rayée de noir sur le devant
     cou = L_(.075, .055, c["dc"]) * L_(.04, .14, c["fc"])
     rgb = zone(rgb, (.55, .52, .57), cou)
@@ -95,19 +107,19 @@ def _st(base, **k):
 
 
 HERON = Robe(corps_heron, dict(
-    prim=_st((.14, .17, .24), rachis=(.04, .04, .07)), sec=_st((.20, .25, .34), bord=(.34, .40, .50)), tert=_st((.38, .45, .55), bord=(.50, .56, .64)),
-    couvg=_st((.36, .43, .54), bord=(.46, .52, .62)), couvm=_st((.40, .46, .56)), rectc=_st((.28, .34, .45)), recte=_st((.26, .32, .43)), sous=_st((.50, .54, .60))),
+    prim=_st((.11, .13, .19), rachis=(.04, .04, .07)), sec=_st((.17, .21, .30), bord=(.29, .34, .43)), tert=_st((.34, .40, .50), bord=(.52, .56, .63)),
+    couvg=_st((.30, .36, .47), bord=(.39, .45, .55)), couvm=_st((.32, .38, .49)), rectc=_st((.24, .30, .40)), recte=_st((.22, .28, .38)), sous=_st((.46, .50, .56))),
     (.93, .66, .20), (.78, .55, .22), (.20, .17, .12), iris=(.96, .80, .10), paupiere=(.62, .66, .66), tour_oeil=(.55, .60, .40))
 
 
 # ================================================================ fiches
 POULE = dict(
-    id="poule", L=.42, bec=(.072, .046, .026, .35), hauteur=.43, inc=10., tete=.66, tete_xz=(.215, .325), oeil=.86,
+    id="poule", L=.42, bec=(.072, .046, .026, .35), hauteur=.43, inc=10., tete=.66, tete_xz=(.215, .325), oeil=1.0,
     profil=[(-.21, .035, .055, .066), (-.15, .015, .114, .120), (-.05, -.015, .145, .150), (.05, -.020, .148, .155), (.13, .000, .112, .122), (.19, .035, .072, .080)],
     cou_xz=[(.145, .085), (.185, .205)], cou_rayons=[.110, .094, .068, .058], cou_poids=.10,
     patte_pts=((-.02, -.07), (.075, -.165), (-.015, .150), (.030, .016), .068), tarse_rayons=[.022, .017, .020, .015, .021], doigts=((-36, .095), (0, .118), (36, .095), (180, .055)),
-    grosseur_patte=1.05, cuisses=1.6, forme_queue="toit", queue=.27, queue_inc=-46., queue_pos=(-.19, .030), couv_queue=1.45,
-    aile=.93, epaule=(.095, .055, .128), repli=(1.05, 1.12), duvet=5100, duvet_corps=.035, duvet_tete=.0095, duvet_large=.19, finesse=150, crete=.76,
+    grosseur_patte=1.05, cuisses=1.6, forme_queue="toit", queue=.235, queue_inc=-38., queue_pos=(-.19, .030), couv_queue=1.75,
+    aile=.93, epaule=(.095, .055, .128), repli=(1.05, 1.12), plumage_lisse=True, queue_large=.040, prim_long=.78, couv_court=.55, duvet=3600, duvet_corps=.035, duvet_tete=.0095, duvet_large=.19, finesse=150, crete=.76,
     cou_formes=dict(
         bas=[(.145, .085), (.285, -.045), (.385, -.215)], haut=[(.145, .085), (.165, .235), (.185, .395)], rentre=[(.145, .085), (.165, .135), (.195, .185)],
         avant=[(.145, .085), (.280, .160), (.420, .185)], dos=[(.145, .085), (.095, .185), (.010, .160)]),
@@ -119,7 +131,7 @@ GRAND_HERON = dict(
     cou_xz=[(.135, .075), (.200, .135), (.180, .230), (.188, .322), (.232, .400)], cou_rayons=[.064, .041, .027, .022, .021, .022, .028], cou_poids=.055,
     patte_pts=((-.03, -.050), (.048, -.125), (-.030, .250), (.020, .012), .052), tarse_rayons=[.0115, .0088, .0112, .0078, .0102], doigts=((-30, .095), (0, .118), (30, .095), (180, .072)),
     grosseur_patte=.78, cuisses=.62, forme_queue="droite", queue=.19, queue_inc=20., queue_pos=(-.19, .015), couv_queue=1.0,
-    aile=1.22, epaule=(.10, .040, .062), repli=(1.0, .74), duvet=4000, duvet_corps=.030, duvet_tete=.0085, duvet_large=.16, finesse=200, aigrettes=True,
+    aile=1.22, epaule=(.10, .040, .062), repli=(1.0, .74), plumage_lisse=True, duvet=3500, scap_long=1.75, scap_large=.62, scap_forme="remige", duvet_corps=.030, duvet_tete=.0085, duvet_large=.16, finesse=200, aigrettes=True,
     replie=(-.50, .030, -.075),
     cou_formes=dict(
         tendu=[(.135, .075), (.158, .165), (.175, .258), (.192, .350), (.215, .440), (.275, .505)],
@@ -582,12 +594,12 @@ class BassCour(familles.BeteOiseau):
             return [("profil", "repos", 0, (0, -1, .08), c, D), ("trois quarts avant", "repos", 0, (.75, -.65, .28), c, D), ("face", "repos", 0, (1, -.02, .12), c, D),
                     ("trois quarts arriere", "repos", 0, (-.7, .6, .45), c, D), ("tete", "repos", 0, (.45, -.9, .08), H + np.array([.01 * L, 0, -.01 * L]), 1.0 * L),
                     ("picorer", "picorer", 16, (0, -1, .10), c, D), ("dessus ailes ouvertes", None, 0, (.05, -.15, 1), c, 6.0 * L), ("vol", "vol_court", 2, (.8, -.6, .3), c, 5.4 * L),
-                    ("pattes", "repos", 0, (.75, -.65, .25), np.array([.02 * L, 0, .10 * L]), 1.5 * L)]
+                    ("pattes", "repos", 0, (.75, -.65, .25), np.array([.02 * L, 0, .10 * L]), 1.5 * L), ("aile de pres", "repos", 0, (.12, -1, .22), oi.Ctr, 1.6 * L), ("queue de pres", "repos", 0, (-.62, -.72, .30), oi.p(-.26, .04), 1.6 * L), ("dos", "repos", 0, (-.35, -.25, 1), oi.Ctr, 2.0 * L)]
         c, D = np.array([.05 * L, 0, .52 * L]), 4.4 * L
         return [("profil", "repos", 0, (0, -1, .06), c, D), ("trois quarts avant", "repos", 0, (.75, -.65, .22), c, D), ("face", "repos", 0, (1, -.02, .10), c, D),
                 ("trois quarts arriere", "repos", 0, (-.7, .6, .35), c, D), ("tete", "repos", 0, (.30, -.95, .06), H + np.array([.05 * L, 0, -.02 * L]), 1.0 * L),
                 ("guet", "guet", 0, (0, -1, .06), c, D), ("dessus ailes ouvertes", None, 0, (.02, -.12, 1), oi.Ctr, 7.6 * L), ("vol", "vol_battu", 4, (.35, -.93, .10), oi.Ctr, 6.6 * L),
-                ("corps", "repos", 0, (.55, -.8, .2), oi.Ctr, 1.9 * L)]
+                ("corps", "repos", 0, (.55, -.8, .2), oi.Ctr, 1.9 * L), ("aile de pres", "repos", 0, (.06, -1, .16), oi.Ctr, 1.1 * L), ("queue de pres", "repos", 0, (-.62, -.72, .30), oi.p(-.24, .0), 1.0 * L), ("dos", "repos", 0, (-.35, -.25, 1), oi.Ctr, 1.3 * L)]
 
     def cadre_anim(self):
         oi, L = self.oi, self.fiche.L

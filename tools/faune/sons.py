@@ -18,7 +18,7 @@ ANIMAUX = {
         heures="0-24",
         sons={
             "pas": (1.0, 6, 8, "A single soft footstep of a medium sized dog's paw with claws lightly tapping on wooden planks", "Patte sur les planches (variantes par sol : bois, herbe, boue, eau)."),
-            "halete": (3.0, 3, 6, "A dog panting softly and calmly with its mouth open", "Halètement calme."),
+            "halete": (3.0, 3, 6, "A dog panting with its tongue out, clear rhythmic breathing, recorded very close", "Halètement calme."),
             "flaire": (1.5, 4, 5, "A dog sniffing the ground with several short quick sniffs", "Flaire le sol."),
             "aboiement": (1.2, 6, 120, "A single deep bark of a medium large farm dog outdoors, slight echo over water", "Un aboiement."),
             "grognement": (2.5, 3, 15, "A medium large dog giving a low threatening growl", "Grognement de menace."),
@@ -27,10 +27,10 @@ ANIMAUX = {
             "mache": (1.0, 4, 6, "A dog chewing food once, wet crunchy bite", "Mâche."),
             "deglutit": (0.6, 3, 3, "A dog swallowing once", "Déglutit."),
             "grattage": (1.2, 3, 6, "A dog scratching its ear with its hind leg, rapid fur scratching and light thumps on wood", "Se gratte, la patte tape le plancher."),
-            "lechage": (1.2, 3, 3, "A dog licking its paw, soft wet licks", "Se lèche la patte."),
+            "lechage": (1.2, 3, 3, "A dog licking and slurping, clear wet tongue smacks, recorded very close", "Se lèche la patte."),
             "ebrouement": (1.8, 3, 15, "A wet dog shaking itself vigorously, flapping ears and water spraying", "S'ébroue (après la nage)."),
             "gouttes": (2.0, 3, 6, "Water dripping from wet fur onto wooden planks", "Gouttes après la sortie de l'eau."),
-            "baillement": (1.8, 3, 8, "A dog yawning with a soft whining squeak at the end", "Bâillement."),
+            "baillement": (1.8, 3, 8, "A dog yawning loudly, ending with a high whining squeak, recorded very close", "Bâillement."),
             "impulsion": (0.5, 3, 8, "Claws scraping wood as a dog pushes off to jump", "Appel du saut."),
             "reception": (0.7, 4, 12, "A medium dog landing from a jump on a wooden dock, soft heavy thud of four paws", "Réception sur le ponton."),
             "clapot": (1.2, 4, 10, "A dog swimming, one gentle paddling splash in calm water", "Un coup de patte en nageant."),
@@ -40,13 +40,13 @@ ANIMAUX = {
             "couinement": (0.8, 4, 40, "A dog giving one short sharp pained yelp", "Jappement de douleur (touché)."),
             "chute": (1.0, 3, 15, "A heavy soft body collapsing on wooden planks, one dull thud", "S'effondre."),
             "impact_sol": (0.8, 3, 10, "A dog lying down heavily on a wooden porch, soft thump and sigh of fur", "Se laisse tomber couché."),
-            "ronflement": (4.0, 3, 5, "A dog sleeping and breathing slowly with a light snore", "Respiration du sommeil."),
+            "ronflement": (4.0, 3, 5, "Loud snoring of a big sleeping dog, snorts and deep wheezing breaths in and out", "Respiration du sommeil."),
         },
         ambiance={"aboiement_lointain": (6.0, 4, 300, "A farm dog barking twice very far away across a swamp at night", "Au loin, la nuit.", "19-6")}),
     "poule": dict(
         heures="6-19",
         sons={
-            "pas": (0.5, 6, 4, "A single tiny dry footstep of a chicken on dry dirt and planks", "Pas."),
+            "pas": (0.5, 6, 4, "Small claws tapping once on a wooden plank, one crisp click, recorded very close", "Pas."),
             "battement": (0.6, 4, 15, "One heavy flap of a chicken's wings", "Un battement d'ailes."),
             "envol": (1.8, 3, 30, "A startled chicken jumping into a short flight with loud clumsy wing flapping", "S'envole lourdement."),
             "cri_alarme": (1.0, 4, 60, "A hen giving one loud alarmed squawk", "Cri d'alarme."),
@@ -55,13 +55,13 @@ ANIMAUX = {
             "chant_ponte": (3.0, 3, 80, "A hen loudly cackling a repeated egg laying song", "Chant de ponte."),
             "roucoule": (2.0, 4, 6, "A contented hen softly purring and cooing", "Ronron de contentement."),
             "picore": (0.4, 6, 4, "A chicken beak pecking once at dry ground with a tiny tap", "Coup de bec."),
-            "gratte": (0.8, 4, 6, "A chicken foot scratching dry leaves and dirt once", "Gratte le sol."),
+            "gratte": (0.8, 4, 6, "Dry leaves and twigs raked hard once by a claw, loud crisp rustling, recorded very close", "Gratte le sol."),
             "gorgee": (0.6, 3, 2, "A small bird dipping its beak and sipping water", "Boit."),
             "deglutit": (0.5, 2, 2, "A tiny bird swallowing water", "Avale."),
             "plumes": (1.2, 4, 6, "A bird ruffling and preening its feathers, soft rustle", "Froissement de plumes."),
             "poussiere": (1.5, 3, 8, "A chicken dust bathing, shaking wings in loose dry soil", "Bain de poussière."),
-            "pose": (0.6, 3, 4, "A hen settling down with a soft rustle and a small grunt", "S'installe."),
-            "chute": (0.8, 3, 10, "A bird body falling on the ground with a soft feathery thud", "Tombe."),
+            "pose": (0.6, 3, 4, "A hen clucking once and ruffling its feathers loudly as it sits down, recorded very close", "S'installe."),
+            "chute": (0.8, 3, 10, "A heavy thud of a bundle of feathers dropped on a wooden floor, recorded very close", "Tombe."),
         }),
     "grand_heron": dict(
         heures="6-19",
@@ -149,7 +149,7 @@ def main():
                                                 variantes=variantes, portee_m=portee, heures=heures, boucle=False, animations=[])
     sortie = RACINE / "data" / "faune" / "sons.json"
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    sortie.write_text(json.dumps(dict(modele="MOSS-SoundEffect v2.0 (tools/faune/sons_ia.py) : rien n'est encore généré", nombre=len(sons), sons=sons),
+    sortie.write_text(json.dumps(dict(modele="MOSS-SoundEffect v2.0 (tools/faune/sons_ia.py), prises dans assets/sons/faune : personne ne les a écoutées", nombre=len(sons), sons=sons),
                                  ensure_ascii=False, indent=1), encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     print(len(sons), "sons ->", sortie)

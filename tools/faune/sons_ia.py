@@ -22,6 +22,7 @@ def main():
     ap.add_argument("motifs", nargs="?", default="*", help="motifs sur les identifiants, ex. faune_poule_*")
     ap.add_argument("--prises", type=int, default=0, help="0 : le nombre de variantes du catalogue")
     ap.add_argument("--pas", type=int, default=100)
+    ap.add_argument("--graine", type=int, default=0, help="décalage de la graine, pour refaire une prise ratée")
     ap.add_argument("--liste", action="store_true", help="afficher les sons choisis sans rien générer")
     o = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -61,12 +62,21 @@ def main():
             f = SORTIE / f"{nom}_{k}.wav"
             if f.exists():
                 continue
-            t = time.time()
-            x = pipe(prompt=s["prompt"], seconds=s["duree_s"], seed=1920 + 17 * k, num_inference_steps=o.pas, negative_prompt=s["negatif"], progress_bar_cmd=lambda i: i)
-            x = np.nan_to_num(x.float().cpu().numpy().reshape(-1))
-            x *= min(1.0, 0.89 / (abs(x).max() + 1e-9))
-            sf.write(f, x, pipe.sample_rate, subtype="PCM_16")
-            print(f.stem, f"{time.time() - t:.0f} s", flush=True)
+            for essai in range(o.graine, o.graine + 3):
+                t = time.time()
+                x = pipe(prompt=s["prompt"], seconds=s["duree_s"], seed=1920 + 17 * k + 1009 * essai, num_inference_steps=o.pas, negative_prompt=s["negatif"], progress_bar_cmd=lambda i: i)
+                x = np.nan_to_num(x.float().cpu().numpy().reshape(-1))
+                x *= min(1.0, 0.89 / (abs(x).max() + 1e-9))
+                n = int(pipe.sample_rate * .05)          # muette : crête < 0,02 ou 50 ms les plus forts < 0,006
+                fort = max(np.sqrt(np.mean(x[i:i + n] ** 2)) for i in range(0, max(1, len(x) - n + 1), n))
+                if abs(x).max() >= .02 and fort >= .006:
+                    sf.write(f, x, pipe.sample_rate, subtype="PCM_16")
+                    print(f.stem, f"{time.time() - t:.0f} s", flush=True)
+                    break
+                print(f.stem, "muette, rejetée (essai", essai - o.graine + 1, ")", flush=True)
+            else:
+                print(f.stem, "abandonnée après 3 essais", flush=True)
+                break          # le jeu lit les variantes à la suite : pas de trou dans les numéros
 
 
 if __name__ == "__main__":

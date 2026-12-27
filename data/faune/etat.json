@@ -11,9 +11,14 @@
     5,
     6,
     7,
-    8
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
    ],
-   "nombre_de_passes": 8,
+   "nombre_de_passes": 13,
    "regle_4_passes": true,
    "notes": [
     {
@@ -55,13 +60,38 @@
      "passe": 8,
      "note": "collier ressorti de la gorge, poids sans les oreilles",
      "animations": 38
+    },
+    {
+     "passe": 9,
+     "note": "collier : sangle plate de cuir avec coutures, haut sur le cou, boucle, passant, anneau et médaille",
+     "animations": 38
+    },
+    {
+     "passe": 10,
+     "note": "collier : rayons pris sur la peau, contour lissé",
+     "animations": 38
+    },
+    {
+     "passe": 11,
+     "note": "collier : enveloppe de la gorge sans encoches, boucle et médaille vérifiées de près",
+     "animations": 38
+    },
+    {
+     "passe": 12,
+     "note": "version finale du collier : planches d'animations",
+     "animations": 38
+    },
+    {
+     "passe": 13,
+     "note": "médaille du collier : faces tournées vers l'extérieur (invisibles d'un côté dans Unreal)",
+     "animations": 38
     }
    ],
    "animations": 38,
    "triangles": [
-    47754,
-    19100,
-    6208
+    48662,
+    19464,
+    6325
    ],
    "planches": [
     "out/faune/chien_catahoula/passe1",
@@ -71,7 +101,12 @@
     "out/faune/chien_catahoula/passe5",
     "out/faune/chien_catahoula/passe6",
     "out/faune/chien_catahoula/passe7",
-    "out/faune/chien_catahoula/passe8"
+    "out/faune/chien_catahoula/passe8",
+    "out/faune/chien_catahoula/passe9",
+    "out/faune/chien_catahoula/passe10",
+    "out/faune/chien_catahoula/passe11",
+    "out/faune/chien_catahoula/passe12",
+    "out/faune/chien_catahoula/passe13"
    ]
   },
   "poule": {
@@ -82,9 +117,24 @@
     3,
     4,
     5,
-    6
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
    ],
-   "nombre_de_passes": 6,
+   "nombre_de_passes": 21,
    "regle_4_passes": true,
    "notes": [
     {
@@ -116,13 +166,88 @@
      "passe": 6,
      "note": "rayures continues de la rousse remplacees par une moucheture legere, tete unie, duvet ramene sous le budget",
      "animations": 28
+    },
+    {
+     "passe": 7,
+     "note": "plumes d'aile repliées courbées sur le flanc (plus de lattes), tectrices rondes en deux rangs de plus, queue plus courte et étroite, textures adoucies, oeil plus gros, paupière moins rouge, barrée plus fine",
+     "animations": 28
+    },
+    {
+     "passe": 8,
+     "note": "gros plans aile, queue et dos ; duvet réduit pour rester sous le budget (69 000 -> 62 000 triangles)",
+     "animations": 28
+    },
+    {
+     "passe": 9,
+     "note": "tectrices posées irrégulièrement (plus de bourrelets), primaires raccourcies, couvertures rondes à la base de la queue",
+     "animations": 28
+    },
+    {
+     "passe": 10,
+     "note": "couvertures du dessus de la queue raccourcies et arrondies, liseré adouci",
+     "animations": 28
+    },
+    {
+     "passe": 11,
+     "note": "plumes sous la queue raccourcies (épines rousses au-dessus de l'éventail), couvertures de la queue à la couleur du dos",
+     "animations": 28
+    },
+    {
+     "passe": 12,
+     "note": "contrôle de la robe barrée : rayures continues en zèbre sur la tête et le poitrail",
+     "animations": 28
+    },
+    {
+     "passe": 13,
+     "note": "barrée : barres courtes plume par plume au lieu de rayures continues",
+     "animations": 28
+    },
+    {
+     "passe": 14,
+     "note": "barrée : grandes couvertures barrées aussi, tête plus unie",
+     "animations": 28
+    },
+    {
+     "passe": 15,
+     "note": "version finale : GLB, planches modèle et animations",
+     "animations": 28
+    },
+    {
+     "passe": 16,
+     "note": "globes des yeux tournés vers l'extérieur (Unreal supprimait l'oeil : creux rouge)",
+     "animations": 28
+    },
+    {
+     "passe": 17,
+     "note": "tête : la peau du crâne suit l'os de tête seul (oeil, bec et crête ne sortent plus quand elle se tourne)",
+     "animations": 28
+    },
+    {
+     "passe": 18,
+     "note": "barrée : robe plus sombre, tête barrée (elle avait une tête blanche en jeu)",
+     "animations": 28
+    },
+    {
+     "passe": 19,
+     "note": "barrée : tête et camail mouchetés au lieu de raies continues",
+     "animations": 28
+    },
+    {
+     "passe": 20,
+     "note": "barrée : taches courtes sur la tête, sans les flammes du camail",
+     "animations": 28
+    },
+    {
+     "passe": 21,
+     "note": "version finale : textures des quatre robes, tête qui suit son os",
+     "animations": 28
     }
    ],
    "animations": 28,
    "triangles": [
-    61380,
-    24552,
-    7979
+    61232,
+    24492,
+    7960
    ],
    "planches": [
     "out/faune/poule/passe1",
@@ -130,7 +255,22 @@
     "out/faune/poule/passe3",
     "out/faune/poule/passe4",
     "out/faune/poule/passe5",
-    "out/faune/poule/passe6"
+    "out/faune/poule/passe6",
+    "out/faune/poule/passe7",
+    "out/faune/poule/passe8",
+    "out/faune/poule/passe9",
+    "out/faune/poule/passe10",
+    "out/faune/poule/passe11",
+    "out/faune/poule/passe12",
+    "out/faune/poule/passe13",
+    "out/faune/poule/passe14",
+    "out/faune/poule/passe15",
+    "out/faune/poule/passe16",
+    "out/faune/poule/passe17",
+    "out/faune/poule/passe18",
+    "out/faune/poule/passe19",
+    "out/faune/poule/passe20",
+    "out/faune/poule/passe21"
    ]
   },
   "grand_heron": {
@@ -140,9 +280,15 @@
     2,
     3,
     4,
-    5
+    5,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
    ],
-   "nombre_de_passes": 5,
+   "nombre_de_passes": 11,
    "regle_4_passes": true,
    "notes": [
     {
@@ -169,20 +315,56 @@
      "passe": 5,
      "note": "patte repliee rentree sous le ventre, doigts fermes (elle se lisait comme un croisillon)",
      "animations": 19
+    },
+    {
+     "passe": 10,
+     "note": "plumes d'aile repliées courbées sur le flanc, tectrices rondes en plus",
+     "animations": 19
+    },
+    {
+     "passe": 11,
+     "note": "plus de plumes dressées au-dessus du dos (ramenées sous la ligne du dos), longues scapulaires en lancettes",
+     "animations": 19
+    },
+    {
+     "passe": 12,
+     "note": "gris-bleu ardoise plus soutenu, rémiges sombres, culottes rousses",
+     "animations": 19
+    },
+    {
+     "passe": 13,
+     "note": "version finale : GLB, planches modèle et animations",
+     "animations": 19
+    },
+    {
+     "passe": 14,
+     "note": "globes des yeux tournés vers l'extérieur (Unreal supprimait l'oeil : creux rouge)",
+     "animations": 19
+    },
+    {
+     "passe": 15,
+     "note": "tête : la peau du crâne suit l'os de tête seul (oeil et bec ne sortent plus quand il la tourne)",
+     "animations": 19
     }
    ],
    "animations": 19,
    "triangles": [
-    57540,
-    23016,
-    7480
+    60096,
+    24037,
+    7811
    ],
    "planches": [
     "out/faune/grand_heron/passe1",
     "out/faune/grand_heron/passe2",
     "out/faune/grand_heron/passe3",
     "out/faune/grand_heron/passe4",
-    "out/faune/grand_heron/passe5"
+    "out/faune/grand_heron/passe5",
+    "out/faune/grand_heron/passe10",
+    "out/faune/grand_heron/passe11",
+    "out/faune/grand_heron/passe12",
+    "out/faune/grand_heron/passe13",
+    "out/faune/grand_heron/passe14",
+    "out/faune/grand_heron/passe15"
    ]
   },
   "alligator": {
@@ -192,9 +374,14 @@
     2,
     3,
     4,
-    7
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
    ],
-   "nombre_de_passes": 5,
+   "nombre_de_passes": 10,
    "regle_4_passes": true,
    "notes": [
     {
@@ -221,20 +408,50 @@
      "passe": 7,
      "note": "essai en jeu : collier ajuste au cou, gueule ouverte sans que la machoire entre dans le sol, iris moins vifs",
      "animations": 32
+    },
+    {
+     "passe": 8,
+     "note": "tete courte, museau large en U, machoires epaisses, gueule creusee, langue, gencives, gorge, dents plus fortes",
+     "animations": 7
+    },
+    {
+     "passe": 9,
+     "note": "gencives rentrees, dents inegales et plus sombres a la racine, langue plus pale, vue de face",
+     "animations": 6
+    },
+    {
+     "passe": 10,
+     "note": "gencive de l'avant rentree, voile de gorge net, museau plus rond, bosse des narines",
+     "animations": 6
+    },
+    {
+     "passe": 11,
+     "note": "museau large et arrondi en U, gueule avec dents, gencives, langue, palais et gorge ; dents du bas cachées gueule fermée",
+     "animations": 32
+    },
+    {
+     "passe": 12,
+     "note": "globes des yeux tournés vers l'extérieur (Unreal supprimait l'oeil : creux rouge)",
+     "animations": 32
     }
    ],
    "animations": 32,
    "triangles": [
-    40270,
-    15302,
-    4832
+    45280,
+    17206,
+    5433
    ],
    "planches": [
     "out/faune/alligator/passe1",
     "out/faune/alligator/passe2",
     "out/faune/alligator/passe3",
     "out/faune/alligator/passe4",
-    "out/faune/alligator/passe7"
+    "out/faune/alligator/passe7",
+    "out/faune/alligator/passe8",
+    "out/faune/alligator/passe9",
+    "out/faune/alligator/passe10",
+    "out/faune/alligator/passe11",
+    "out/faune/alligator/passe12"
    ]
   }
  },

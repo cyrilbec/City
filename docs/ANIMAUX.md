@@ -31,10 +31,10 @@ Graines fixes : même code, mêmes bêtes. Le chien part du labrador du projet (
 | `tools/faune/oiseau.py`, `anim_oiseau.py`, `fiches_oiseaux.py`, `basse_cour.py` | famille des oiseaux ; poule et héron |
 | `tools/faune/alligator.py` | alligator (volumes et couleurs repris de `tools/bayou_anatomie.py`) |
 | `tools/faune/comportements.py` | horaires, automate, environnement, personnages |
-| `tools/faune/sons.py`, `sons_ia.py` | catalogue des sons ; script de génération (jamais lancé : carte graphique) |
+| `tools/faune/sons.py`, `sons_ia.py` | catalogue des sons ; script de génération (local, hors session Unreal : il prend la carte graphique) |
 | `tools/faune/gestes_faune.py` | gestes du personnage avec les bêtes, au format de `docs/GESTES.md` |
 | `tools/faune/referentiel.py`, `valider.py` | référentiel et contrôles |
-| `unreal/scripts/faune_import.py` | import dans `/Game/Faune` (**écrit, jamais exécuté**) |
+| `unreal/scripts/faune_import.py` | import dans `/Game/Faune` (avec `VC_FORCE=1`, les textures sont refaites aussi) |
 | `data/faune/` | `referentiel.json`, `sons.json`, `gestes.json`, `etat.json` |
 | `out/faune/<id>/` | `SK_<id>.glb` (+ `_LOD1`, `_LOD2`), `textures/`, `fiche.json`, `passes.json`, `passe<N>/` (planches) |
 
@@ -58,9 +58,9 @@ sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, a
   `vc.faune.volume`, `vc.faune.journal 1`, `vc.faune.ordre <bête> <envol|clip:nom|...>`.
 - Réimporter (session Unreal) : `VC_FAUNE=poule` (ou rien pour les quatre, `aucune` pour les seuls sons), `VC_FORCE=1`, puis
   `UnrealEditor-Cmd.exe <projet> -run=pythonscript -script=<racine>/unreal/scripts/faune_import.py`.
-- Sons : `tools/faune/sons_ia.py` hors session Unreal. Une partie des prises sort muette (retirées, sauvées nulle part) : les
-  événements sans son sont silencieux (compte « absents » du journal). Restent à produire ou refaire : les pas de poule et ses
-  picorements, le halètement et le second grognement du chien, le second pas du héron, le pas lourd de l'alligator.
+- Sons : `tools/faune/sons_ia.py` hors session Unreal (environ 30 s par prise). Une prise muette est refaite avec une autre graine
+  (3 essais) puis abandonnée ; les variantes se lisent à la suite (`_0`, `_1`...), sans trou. Au 27/12 : les 77 événements ont au moins
+  une prise (les pas, coups de bec, caquets et aboiements en ont plusieurs) ; **personne ne les a écoutées**. Volume : `faune.json`.
 - Images d'essai : `-VCFauneEssai=<dossier> [-VCFauneSeules=motif,motif]` (vues dans `Data/bayou/faune_vues.json`) ; les passes
   sont dans `out/faune/essai_jeu/passe_N/`.
 - Gestes du joueur avec les bêtes (`data/faune/gestes.json`, 8 gestes, pas encore animés) : quand ils seront écrits, les exporter
@@ -70,9 +70,13 @@ sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, a
 
 ## Défauts vus en jeu (27/12)
 
-- Alligator : museau et intérieur de la gueule à plat (les mâchoires ouvertes font deux planches).
-- Chien : le collier se lit comme un gros tuyau lâche, de près.
-- Poule barrée : allure de dindon ; ailes de la poule et du héron en bandes étagées.
+Corrigés le 27/12 : museau et gueule de l'alligator, collier du chien, ailes en bandes plates de la poule et du héron, robe barrée,
+yeux des oiseaux et de l'alligator (globes à l'envers : un creux rouge à la place de l'oeil dans Unreal), oeil, bec et crête qui
+sortaient de la tête des oiseaux quand elle tourne (peau restée sur le cou), textures qui restaient de
+l'ancien import (plaques lisses sur la peau), matériaux à une seule face.
+
+- Poule : de près le plumage reste plus lisse et plus uni qu'une vraie poule, les tectrices se lisent en petites écailles.
+- Poule : à la toilette et au bain de poussière, le cou très replié traverse un peu la tête.
 - Poules la nuit : elles dorment au sol au pied des piliers, pas perchées.
 - Performances (27/12, `perf.py`, 3440x1440, préréglage Qualité, trois points de vue du village, avec puis sans bêtes ni objets) :
   temps GPU 23,0 / 25,8 / 18,4 ms avec, 23,0 / 25,8 / 19,0 ms sans (42, 38 et 52 images/s) : le coût des bêtes et des objets ne se
@@ -82,7 +86,7 @@ sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, a
 ## Défauts connus (vus sur les dernières planches Blender)
 
 - Aucune bête n'a été comparée à des photos de référence : le réalisme est jugé à l'œil sur les planches.
-- Héron : les couvertures des ailes se lisent en bandes étagées de près ; patte repliée, on devine encore le bout du pied sur le dos.
+- Héron : de près (en jeu aussi), l'aile repliée montre encore des rangs de plumes en écailles ; patte repliée, on devine le bout du pied sur le dos.
 - Poule : duvet du cou en petits éclats plats de près ; au repos sur le perchoir le cou rentré dessine une boucle ; à la toilette il fait un anneau.
 - Chien : pendant la chute (« mort »), les pattes entrent d'environ 2 cm dans le sol le temps de la roulade.
 - Vues de trois quarts des clips d'eau du chien : la surface se voit à peine, il paraît marcher ; juger sur les vues de côté.

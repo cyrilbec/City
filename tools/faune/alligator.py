@@ -20,9 +20,11 @@ clef, pics, saccade, lisse = C.clef, C.pics, C.saccade, C.lisse
 # silhouette du bayou : (x, z, demi-largeur, demi-hauteur)
 X = [(-1.98, -.10, .006, .012), (-1.6, -.10, .016, .055), (-1.2, -.10, .040, .085), (-.85, -.10, .085, .105), (-.55, -.10, .135, .120), (-.25, -.10, .195, .135), (.05, -.10, .215, .140),
      (.30, -.095, .185, .125), (.48, -.075, .125, .095), (.62, -.060, .118, .078)]
-TETE = [(.56, -.045, .130, .070), (.70, -.030, .150, .062), (.84, -.035, .124, .046), (.98, -.040, .114, .037), (1.10, -.040, .106, .034), (1.165, -.042, .078, .025)]
-MACH = [(.54, -.085, .125, .040), (.72, -.085, .132, .034), (.90, -.080, .108, .025), (1.14, -.075, .086, .018)]
-BOUCHE = [(.56, .150, -.064), (.60, .148, -.064), (.70, .160, -.060), (.78, .138, -.064), (.88, .122, -.060), (.96, .120, -.064), (1.06, .114, -.059), (1.13, .098, -.060), (1.180, .048, -.060)]
+# la tête d'un alligator d'Amérique : courte, haute à l'arrière, museau large au bout arrondi en U (pas la tête fine d'un crocodile ou d'un gavial)
+TETE = [(.56, -.045, .150, .080), (.68, -.030, .170, .072), (.78, -.034, .146, .062), (.88, -.038, .134, .055), (.96, -.040, .134, .052), (1.01, -.042, .122, .046), (1.04, -.044, .098, .038)]
+MACH = [(.54, -.090, .144, .054), (.70, -.092, .154, .050), (.84, -.089, .130, .044), (.96, -.087, .128, .038), (1.015, -.085, .110, .032)]
+# le bord des lèvres : (x, demi-largeur, hauteur) ; l'étranglement derrière la narine est celui où loge la grande dent du bas
+BOUCHE = [(.56, .168, -.064), (.60, .166, -.064), (.68, .178, -.060), (.75, .154, -.064), (.84, .136, -.060), (.91, .140, -.063), (.98, .138, -.060), (1.035, .116, -.060), (1.067, .078, -.060), (1.082, .030, -.060)]
 QUEUE_X = [-.52, -.70, -.87, -1.04, -1.21, -1.37, -1.53, -1.69, -1.84]
 OEIL_P, OEIL_R = np.array((.742, .083, .034)), .0178
 
@@ -152,11 +154,13 @@ class Alligator:
         S_.tube([(x, 0, z, w, h) for x, z, w, h in TETE], .045, "tete", n=26)
         S_.oeuf((.655, 0, .018), (.085, .080, .022), .03, "tete")
         S_.oeuf((.735, .066, .030), (.046, .026, .030), .022, "arcade", True)
-        S_.oeuf((1.115, .032, -.012), (.034, .026, .017), .015, "narine", True)
-        S_.oeuf((1.122, .032, .004), (.010, .006, .010), .005, "x", True, creuse=True)
+        S_.oeuf((.985, .0, -.040), (.102, .124, .046), .022, "tete")                         # le bout du museau, rond
+        S_.oeuf((1.042, .028, -.002), (.034, .028, .028), .014, "narine", True)              # la bosse des narines
+        S_.oeuf((1.050, .030, .023), (.011, .008, .012), .005, "x", True, creuse=True)
         S_.oeuf((OEIL_P[0], OEIL_P[1] + .007, OEIL_P[2]), (OEIL_R * 1.02,) * 3, .006, "x", True, creuse=True)
         # la mâchoire est sculptée à part : on retire tout ce qui est sous le plan de la bouche
-        S_.tube([(x, 0, float(zm(x)) - .13, .24, .13) for x in (.585, .70, .84, .98, 1.10, 1.24)], .004, "x", creuse=True, n=30)
+        S_.tube([(x, 0, float(zm(x)) - .13, .24, .13) for x in (.585, .68, .80, .92, 1.04, 1.18)], .004, "x", creuse=True, n=30)
+        S_.tube([(x, 0, float(zm(x)) - .002, w, .024) for x, w in ((.63, .085), (.76, .086), (.90, .078), (1.00, .060))], .012, "x", creuse=True, n=20)  # la voûte du palais
         self.doigts = []
         for av in (1, -1):
             for s in (1, -1):
@@ -207,13 +211,14 @@ class Alligator:
         ma.ajoute("corps", V, F, W)
 
         # ---- mâchoire
-        J = M.Sculpture((.50, -.19, -.16), (1.22, .19, -.02), .0055)
+        J = M.Sculpture((.50, -.21, -.17), (1.16, .21, -.02), .0048)
         J.tube([(x, 0, z, w, h) for x, z, w, h in MACH], .02, "machoire", n=24)
         J.tube([(x, 0, z, w * .97, h) for x, z, w, h in TETE], .03, "machoire", n=24)
-        J.tube([(x, 0, float(zm(x)) + .122, .24, .12) for x in (.54, .70, .84, .98, 1.10, 1.24)], .004, "x", creuse=True, n=30)
-        J.tube([(x, 0, float(zm(x)) - .004, w, .011) for x, w in ((.61, .056), (.76, .054), (.90, .040), (1.02, .020))], .008, "machoire", n=18)
+        J.oeuf((.975, 0, -.084), (.100, .112, .034), .022, "machoire")                        # le menton, rond lui aussi
+        J.tube([(x, 0, float(zm(x)) + .122, .24, .12) for x in (.54, .68, .84, .98, 1.08, 1.18)], .004, "x", creuse=True, n=30)
+        J.tube([(x, 0, float(zm(x)) + .006, w, .028) for x, w in ((.62, .095), (.76, .100), (.90, .088), (1.00, .066))], .012, "x", creuse=True, n=20)  # le plancher creusé
         Q = J.maillage(2, 0)
-        Vj, Fj = decime(Q.V, Q.F, 5200)
+        Vj, Fj = decime(Q.V, Q.F, 6800)
         Vj = Vj + np.array((0, 0, Z0))
         Wj = np.zeros((len(Vj), len(sq)), np.float32)
         t = lisse(.555, .66, Vj[:, 0])
@@ -222,21 +227,37 @@ class Alligator:
         Wj[:, sq.i["tete"]] = (1 - t) * .4
         ma.ajoute("machoire", Vj, Fj, Wj)
 
+        # ---- langue (plate, soudée au plancher), bourrelets des gencives, voile qui ferme la gorge
+        lg = [np.array((x, 0, float(zm(x)) - .022 + Z0)) for x in (.615, .70, .80, .90, .99)]
+        Vl, Fl, _ = M.tube(lg, [.062, .074, .068, .050, .012], [.013, .016, .014, .011, .004], 14, n=16)
+        ma.ajoute("langue", Vl, Fl, "machoire")
+        Gc = M.courbe(np.array(BOUCHE), 30)[1:, :]
+        for haut_, os_n, k_y, dz in ((True, "tete", .83, .009), (False, "machoire", .80, -.008)):
+            cote = [np.array((min(x, 1.048), y * k_y, z + dz + Z0)) for x, y, z in Gc if x < 1.075]
+            tour = cote + [np.array((1.052, 0, Gc[-1][2] + dz + Z0))] + [c * [1, -1, 1] for c in cote[::-1]]
+            Vb, Fb, _ = M.tube(tour, [.0072] * len(tour), [.0058] * len(tour), 8, n=64)
+            ma.ajoute("gencive", Vb, Fb, os_n)
+        voile = [np.array((.632 + .02 * t * t, .118 * t, float(zm(.62)) - .012 + .030 * t * t + Z0)) for t in np.linspace(-1, 1, 9)]
+        Vv, Fv, _ = M.tube(voile, [.017] * 9, [.022] * 9, 10, n=20)
+        ma.ajoute("gorge", Vv, Fv, "machoire")
+
         # ---- dents : celles du haut débordent sur la mâchoire, celles du bas remontent à l'intérieur
         Cc = M.courbe(np.array([(x, y, z) for x, y, z in BOUCHE]), 34)[2:, :]
         for s in (1, -1):
             for k, q_ in enumerate(Cc):
                 base = q_ * [1, s, 1] + [0, -s * .006, Z0]
                 gros = k in (3, 9, 10, 21, 22)
-                l = (.008 + .012 * rng.random() ** 2) * (1.55 if gros else 1)
+                l = (.007 + .021 * rng.random() ** 2) * (1.7 if gros else 1)
                 haut_ = k % 2 == 0
                 sens = -1 if haut_ else 1
-                b = base + [0, (s * .003) if haut_ else (-s * .009), -sens * .0015]
+                # gueule fermée, un alligator ne montre que les dents du haut : celles du bas se logent à l'intérieur (le crocodile les montre toutes)
+                b = base + [0, (s * .003) if haut_ else (-s * .022), -sens * .0015]
                 if not haut_:
                     l *= 1.45
-                e = 1.25 if gros else 1.
-                pts = [b, b + [0, s * .002, sens * l * .6], b + [.001, s * .001, sens * l]]
-                Vd, Fd, _ = M.tube(pts, [.0046 * e, .0030 * e, .0004], None, 6, n=5, bouts=(False, False))
+                e = 1.35 if gros else .72 + .42 * rng.random()
+                b = b + [.0045 * (rng.random() - .5), 0, 0]
+                pts = [b, b + [0, s * .0025, sens * l * .6], b + [.0015, s * .001, sens * l]]
+                Vd, Fd, _ = M.tube(pts, [.0064 * e, .0044 * e, .0006], None, 7, n=5, bouts=(False, False))
                 ma.ajoute("dent", Vd, Fd, "tete" if haut_ else "machoire")
         for bout, e, os_n in self.doigts:                       # griffes
             Vg, Fg, _ = M.tube([bout - e * .006, bout + e * .012 + [0, 0, -.001], bout + e * .024 + [0, 0, -.009]], [.0058, .0040, .0005], None, 6, n=6)
@@ -559,8 +580,8 @@ class Alligator:
     # ------------------------------------------------------------- contacts et vues
     def points(self):
         r = lambda v: [round(float(x), 4) for x in v]
-        return dict(museau=dict(os="tete", m=r((1.15, 0, .30)), usage="morsure (portée), claquement"),
-                    bouche=dict(os="machoire", m=r((.92, 0, .24)), usage="prise en gueule d'une proie ou d'un appât (pêche à la ligne, piège)"),
+        return dict(museau=dict(os="tete", m=r((1.07, 0, .30)), usage="morsure (portée), claquement"),
+                    bouche=dict(os="machoire", m=r((.87, 0, .24)), usage="prise en gueule d'une proie ou d'un appât (pêche à la ligne, piège)"),
                     crane=dict(os="tete", m=r((.66, 0, .36)), usage="cible de chasse (derrière les yeux)"),
                     yeux=dict(os="tete", m=r((.742, 0, .36)), usage="reflet rouge à la lanterne : un matériau émissif faible sur l'iris, la nuit"),
                     dos=dict(os="lombes", m=r((0, 0, .37)), usage="corps : cible, capsule"),
@@ -570,11 +591,11 @@ class Alligator:
     def vues(self, ao):
         c, D = np.array((-.35, 0, .22)), 7.4
         return [("profil", "repos", 0, (0, -1, .08), c, D), ("trois quarts avant", "repos", 0, (.8, -.6, .35), c, D * .92), ("dessus", "repos", 0, (0, -.14, 1), c, D),
-                ("trois quarts arriere", "repos", 0, (-.75, -.55, .5), c, D), ("tete", "repos", 0, (.35, -.9, .25), np.array((.86, 0, .20)), 2.0),
-                ("gueule ouverte", "chauffe_gueule_ouverte", 0, (.6, -.75, .3), np.array((.86, 0, .24)), 2.0), ("face", "repos", 0, (1, -.08, .18), np.array((.6, 0, .2)), 3.2),
+                ("trois quarts arriere", "repos", 0, (-.75, -.55, .5), c, D), ("tete", "repos", 0, (.35, -.9, .25), np.array((.82, 0, .22)), 1.8),
+                ("gueule ouverte", "chauffe_gueule_ouverte", 0, (.75, -.6, .42), np.array((.82, 0, .28)), 1.9), ("face", "repos", 0, (1, -.08, .18), np.array((.6, 0, .2)), 3.2),
                 ("marche haute", "marche_haute", 8, (.6, -.8, .22), c, D * .9), ("flotte", "flotte", 0, (.75, -.65, .30), np.array((.55, 0, 0)), 3.6),
                 ("nage dessus", "nage", 5, (0, -.2, 1), np.array((-.1, 0, -.3)), D * .95), ("mort", "mort", 96, (.6, -.7, .45), c, D * .9),
-                ("dort", "dort", 0, (.5, -.8, .3), np.array((.8, 0, .14)), 2.2)]
+                ("gueule de face", "chauffe_gueule_ouverte", 0, (1, -.22, .34), np.array((.82, 0, .30)), 1.7)]
 
     def cadre_anim(self):
         def suivre(pose_, c):
@@ -624,20 +645,26 @@ class Peintre:
         c = C.melange(c, (.11, .17, .035), rampe(bruit(P, 7, 9), .22, .42) * lisse(.15, .55, N[:, 2]) * .4)
         rug = .52 - .14 * rampe(bruit(P, 11, 2), 0, .5) + .2 * (1 - creux)                      # peau mouillée, luisante par plaques
         # l'intérieur de la gueule : palais et plancher pâles
-        interieur = ((nom == "machoire") & (N[:, 2] > .75) | (nom == "corps") & (N[:, 2] < -.75) & (x > .60)) & (np.abs(z - zm(x)) < .016) & (x > .58)
-        bord_ = lisse(.70, .92, np.abs(y) / np.maximum(np.interp(x, [q[0] for q in BOUCHE], [q[1] for q in BOUCHE]), .02))
-        pale = C.melange((.63, .48, .40), (.69, .57, .43), rampe(bruit(P, 11, 5), -.2, .5)) * (1 + .07 * bruit(P, 90, 6))[:, None]
+        interieur = ((nom == "machoire") & (N[:, 2] > .25) | (nom == "corps") & (N[:, 2] < -.25) & (x > .60)) & (np.abs(z - zm(x)) < .040) & (x > .58)
+        bord_ = lisse(.80, .94, np.abs(y) / np.maximum(np.interp(x, [q[0] for q in BOUCHE], [q[1] for q in BOUCHE]), .02))
+        pale = C.melange((.66, .47, .36), (.74, .61, .44), rampe(bruit(P, 11, 5), -.2, .5)) * (1 + .09 * bruit(P, 90, 6))[:, None]
+        pale = pale * (1 - .16 * np.exp(-((np.sin(x * 165 + 2 * bruit(P, 30)) - 1) / .35) ** 2) * (np.abs(y) < .06))[:, None]      # les plis du palais
         pale = C.melange(pale, (.45, .27, .23), lisse(.80, .60, x) * .8)        # le fond de gorge, plus sombre
         k = interieur.astype(float) * (1 - bord_)
-        larg_ = np.interp(x, [q[0] for q in X], [q[2] for q in X]) * 0 + np.interp(x, [.61, .76, .90, 1.02], [.056, .054, .040, .020])
         sillon = np.exp(-(y / .0045) ** 2) * ((x > .64) & (x < .98))                        # le creux au milieu de la langue et du palais
-        bourrelet = np.exp(-((np.abs(y) - larg_ - .006) / .006) ** 2) * ((x > .62) & (x < 1.02))
-        pale = pale * (1 - .17 * sillon - .14 * bourrelet)[:, None]
-        pale = pale * (1 - .35 * np.exp(-((x - .635) / .012) ** 2))[:, None]                # le voile qui ferme la gorge
+        pale = pale * (1 - .17 * sillon)[:, None]
         c = C.melange(c, pale, k)
-        rug = rug * (1 - k) + .38 * k
+        rug = rug * (1 - k) + .34 * k
+        grain = (1 + .14 * bruit(P, 160, 7) + .10 * bruit(P, 45, 8))[:, None]
+        fond = lisse(.80, .62, x)[:, None]
+        for piece, teinte, r_ in (("langue", (.66, .48, .38), .32), ("gencive", (.45, .34, .27), .36), ("gorge", (.58, .42, .34), .36)):
+            q_ = nom == piece
+            c[q_] = (C.melange(np.tile(teinte, (n, 1)), (.30, .14, .11), fond[:, 0] * (.7 if piece == "langue" else .3)) * grain)[q_]
+            rug[q_] = r_
+        c[nom == "langue"] *= (1 - .2 * np.exp(-(y / .006) ** 2))[nom == "langue", None]
         d = nom == "dent"
-        c[d] = (np.array((.66, .58, .40)) * (1 + .30 * bruit(P[d], 140, 3))[:, None])
+        base_ = rampe(np.abs(z - zm(x)), .016, .002)[:, None]                                # la dent est plus sombre à sa racine
+        c[d] = (C.melange(np.tile((.68, .61, .43), (n, 1)), (.30, .22, .12), base_[:, 0] * .8) * (1 + .34 * bruit(P, 140, 3))[:, None])[d]
         rug[d] = .30
         g = nom == "griffe"
         c[g] = (.09, .07, .045)
@@ -651,7 +678,9 @@ class Peintre:
         dz = P[:, 2] - Z0 + .10
         n[:, 2] = np.clip(dz / .09, -1, 1)
         h = self._reliefs(P, n)[0]
-        h[np.isin(nom, ["dent", "griffe", "oeil"])] = 0
+        h[np.isin(nom, ["dent", "griffe", "oeil", "langue", "gencive", "gorge"])] = 0
+        dedans = (np.abs(P[:, 2] - Z0 - zm(P[:, 0])) < .03) & (P[:, 0] > .60) & (np.abs(P[:, 1]) < .82 * np.interp(P[:, 0], [q[0] for q in BOUCHE], [q[1] for q in BOUCHE]))
+        h[dedans] *= .12                                        # pas d'écailles en relief dans la gueule
         return h
 
     def atlas(self, t, a, case):

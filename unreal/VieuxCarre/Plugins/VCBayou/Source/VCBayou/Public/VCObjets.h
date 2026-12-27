@@ -122,6 +122,9 @@ private:
 	FTransform Scene;                                       // repère du personnage pendant le geste (monde)
 	float PoidsMain[2] = { 0.f, 0.f };
 	bool bLeve = false;                                     // lanterne tenue haut
+	TWeakObjectPtr<USkeletalMeshComponent> Mannequin;       // le mannequin qui joue le geste en cours
+	TWeakObjectPtr<AActor> SiegeIgnore;                     // siège que la capsule traverse encore
+	FVector Buste = FVector::ZeroVector;                    // écart du buste de Camille à son repos, suivi par l'objet porté
 	FTransform PorteCour = FTransform::Identity;            // objet porté par rapport au maillage de Camille
 
 	// essai automatique

@@ -48,6 +48,36 @@ def importe(fichier, dossier):
     return [str(p) for p in t.get_editor_property("imported_object_paths")]
 
 
+def deux_faces(ident, maillage):
+    """Matériaux à deux faces, comme dans Blender : les plumes sont des lames et la crête une bande, visibles des deux côtés."""
+    EAL, MEL = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+    for s in maillage.get_editor_property("materials"):
+        mi = s.get_editor_property("material_interface")
+        if not isinstance(mi, unreal.MaterialInstanceConstant):
+            log(ident, "matériau non réglable :", mi and mi.get_name())
+            continue
+        o = mi.get_editor_property("base_property_overrides")
+        avant = (o.get_editor_property("override_two_sided"), o.get_editor_property("two_sided"))
+        o.set_editor_property("override_two_sided", True)
+        o.set_editor_property("two_sided", True)
+        mi.set_editor_property("base_property_overrides", o)
+        MEL.update_material_instance(mi)
+        EAL.save_loaded_asset(mi)
+        log(ident, mi.get_name(), "deux faces (avant :", avant, ")")
+
+
+def reimporte(fichier, chemin):
+    """Réimporte une texture par-dessus celle du GLB en gardant ses réglages (sRGB, compression, vert des normales retourné)."""
+    noms = ("srgb", "compression_settings", "flip_green_channel", "lod_group")
+    reglages = {k: unreal.load_asset(chemin).get_editor_property(k) for k in noms}
+    importe(fichier, chemin.rsplit("/", 1)[0])
+    t = unreal.load_asset(chemin)
+    for k, v in reglages.items():
+        t.set_editor_property(k, v)
+    unreal.EditorAssetLibrary.save_loaded_asset(t)
+    log("texture refaite", t.get_name(), {k: str(v) for k, v in reglages.items()})
+
+
 def robes(ident, dossier, textures, maillage):
     """Robes : la texture de chaque variante à côté (les textures de base sont déjà dans SK_<id>/Textures), et une instance MI_<id>_<robe>."""
     EAL, MEL = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
@@ -57,8 +87,8 @@ def robes(ident, dossier, textures, maillage):
         if EAL.does_asset_exist(f"{dossier}/SK_{ident}/Textures/{p.stem}"):
             if EAL.does_asset_exist(f"{dossier}/{p.stem}"):          # doublon d'un ancien import
                 EAL.delete_asset(f"{dossier}/{p.stem}")
-            if FORCE and "couleur" in p.stem:                       # le réimport du GLB ne remplace pas ses textures
-                importe(p, f"{dossier}/SK_{ident}/Textures")
+            if FORCE:                       # le réimport du GLB ne remplace pas ses textures (normales et ORM comprises : les UV changent)
+                reimporte(p, f"{dossier}/SK_{ident}/Textures/{p.stem}")
             continue
         if not EAL.does_asset_exist(f"{dossier}/{p.stem}") or FORCE:
             importe(p, dossier)
@@ -69,6 +99,7 @@ def robes(ident, dossier, textures, maillage):
         if not EAL.does_asset_exist(f"{dossier}/{nom}"):
             EAL.duplicate_asset(base.get_path_name().split(".")[0], f"{dossier}/{nom}")
         mi = unreal.load_asset(f"{dossier}/{nom}")
+        mi.set_editor_property("base_property_overrides", base.get_editor_property("base_property_overrides"))
         MEL.set_material_instance_texture_parameter_value(mi, "BaseColorTexture", unreal.load_asset(f"{dossier}/{p.stem}"))
         MEL.update_material_instance(mi)
         EAL.save_loaded_asset(mi)
@@ -106,6 +137,7 @@ def une_bete(ident, a):
             sme.regenerate_lod(maillage, 3, False, False)
             log(ident, "niveaux de détail recalculés par Unreal à la place de ceux des fichiers")
             break
+    deux_faces(ident, maillage)            # avant les robes, qui copient le matériau de base
     robes(ident, dossier, f["textures"], maillage)
     # événements datés des clips : marqueurs (noms = événements des sons) et copie en métadonnée
     bib = unreal.AnimationLibrary

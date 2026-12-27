@@ -9,6 +9,7 @@ Animations : out/modeles/gestes/A_secteur_<objet>.glb, et avec --fbx --avec-mail
 (out/modeles/gestes/unreal/, personnage SK_<nom>.fbx à l'os « objet »). Ajouts pour les objets : pénétration mesurée sur des points du maillage
 (parties mobiles comprises) et décor dans les images (chaise à table, pirogue sous la pagaie)."""
 import json
+import math
 import os
 import sys
 
@@ -63,9 +64,38 @@ def anime():
             with open(os.path.join(RACINE, sc.fiche["dossier"], "points.json"), encoding="utf-8") as f:
                 self.points = [(p, Vector(v)) for p, v in json.load(f)]
             self.ou = ""
+            self.pose = {}
+
+        def bras(self, t):
+            """Posture des bras à cette image : angles du coude et du poignet, bras tiré derrière le dos, bras ou main dans le buste,
+            main dans la cuisse (donc dans la jupe). Garde le pire de chaque sur tout le geste."""
+            sc, R = self.sc, self.sc.rig.r
+            P = sc.dernier[0]
+            bas, haut = P[R["colonne"][0]], P[R["colonne"][-1]]
+            up = (haut - P[R["bassin"]]).normalized()
+            lat = P[R["bras_g"]] - P[R["bras_d"]]
+            lat = (lat - up * lat.dot(up)).normalized()
+            avant_t = lat.cross(up).normalized()
+            angle = lambda a, b: math.degrees(a.angle(b, 0.0))
+            for c, dehors in (("d", -lat), ("g", lat)):
+                S, E, W = P[R[f"bras_{c}"]], P[R[f"avant_{c}"]], P[R[f"main_{c}"]]
+                F = P[R[f"doigts_{c}"][2][0]]
+                u = (E - S).normalized()
+                valeurs = dict(
+                    coude=angle(E - S, W - E),                                             # 0 : bras tendu
+                    poignet=angle(W - E, F - W),                                           # cassure du poignet
+                    arriere=math.degrees(math.asin(max(-1, min(1, -u.dot(avant_t))))),     # bras derrière le plan du buste
+                    ecarte=math.degrees(math.asin(max(-1, min(1, u.dot(dehors))))),        # bras écarté sur le côté
+                    buste=100 * max(A.dans_capsule(x, bas, haut, .105) for x in (W, F, (E + W) / 2)),
+                    cuisse=100 * max(A.dans_capsule(x, P[R[f"cuisse_{k}"]], P[R[f"jambe_{k}"]], .068) for x in (W, F) for k in "dg"))
+                for nom, v in valeurs.items():
+                    cle = f"{nom}_{c}"
+                    if v > self.pose.get(cle, (-999, 0))[0]:
+                        self.pose[cle] = (v, round(t, 2))
 
         def image(self, t):
             super().image(t)
+            self.bras(t)
             sc, R = self.sc, self.sc.rig.r
             P, op, oq = sc.dernier
             assis = sc.g["famille"] in ("assise", "bateau")
@@ -87,7 +117,8 @@ def anime():
                         self.dedans, self.ou = d, nom
 
         def bilan(self):
-            return dict(super().bilan(), traverse_ou=self.ou, portee_main=self.sc.pire[1], portee_t=self.sc.pire[2])
+            return dict(super().bilan(), traverse_ou=self.ou, portee_main=self.sc.pire[1], portee_t=self.sc.pire[2],
+                        bras={k: (round(v), t) for k, (v, t) in self.pose.items()})
 
     class Scene(A.Scene):
         """Un objet posé ne bouge pas : sans l'aide du moteur qui rapproche une arme de l'épaule quand le bras est court
@@ -158,6 +189,8 @@ def anime():
 
     A.Rig, A.Scene, A.Mesures, A.anime_arme, A.cadre, A.studio = Rig, Scene, Mesures, anime_objet, cadre_objet, studio_objets
     sys.argv += (["--"] if "--" not in sys.argv else []) + ["--catalogue", "objets"]
+    if "--personnage" not in sys.argv:
+        sys.argv += ["--personnage", OG.PERSONNAGE]
     A.main()
 
 

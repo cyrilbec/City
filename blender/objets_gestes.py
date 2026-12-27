@@ -11,10 +11,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gestes as G  # noqa: E402
-from gestes import ballant_d, ballant_g, corps, geste, objet, sur  # noqa: E402
+from gestes import corps, geste, objet, sur  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(RACINE, "data", "modeles")
+# personnage source des gestes : carrure proche de celle de Camille (tête à 1,52 m, épaules à ±17 cm et 1,38 m) ; en jeu ses
+# mains sont reportées telles quelles, un homme de 1,82 m lui faisait tendre et écarter les bras
+PERSONNAGE = "Female_Adult_01"
 
 # postures et prises propres aux objets, ajoutées au vocabulaire du moteur (sans modifier gestes.py)
 G.POSTURES.update({
@@ -30,6 +33,8 @@ G.POSTURES.update({
     "souleve": {"bassin": (-.16, .49), "bascule": 37, "lacet": 0, "buste": 66, "pied_d": (-.08, -.19, None), "pied_g": (.08, .19, None), "genou": (1, 0, .2)},
     "a_genou_bas": {"bassin": (-.04, .42), "bascule": 10, "lacet": -18, "buste": 40, "pied_d": (-.44, -.13, .13), "pied_g": (.30, .17, None), "genou": (.6, 0, -.8)},
     "pousse_bas": {"bassin": (.08, .60), "bascule": 22, "lacet": 0, "buste": 58, "pied_d": (.22, -.16, None), "pied_g": (-.24, .14, None), "genou": (1, 0, .1)},
+    # verser : un pied en avant, bassin reculé, pour que le récipient passe entre les bras sans toucher les cuisses
+    "verse": {"bassin": (-.17, .73), "bascule": 22, "lacet": 0, "buste": 46, "pied_d": (-.30, -.17, None), "pied_g": (.20, .18, None), "genou": (1, 0, .2)},
     "tend_le_bras": {"bassin": (.15, .91), "bascule": 3, "lacet": 0, "buste": 15, "pied_d": (.36, -.14, None), "pied_g": (-.16, .14, None), "genou": (1, 0, 0)},
 })
 G.PRISES.update({
@@ -37,9 +42,22 @@ G.PRISES.update({
     "sous_d": ((.15, 1, 0), (1, 0, 0)), "sous_g": ((.15, -1, 0), (1, 0, 0)),
     "pommeau_d": ((0, 1, -.25), (-1, 0, 0)), "pommeau_g": ((0, -1, -.25), (-1, 0, 0)),
     "bouton": ((1, .2, -.1), (0, .2, 1)),
+    # poignées de corde au bout d'une caisse : doigts qui descendent sous la boucle, paume vers la caisse
+    "corde_d": ((.55, .15, -.82), (.8, 0, .55)), "corde_g": ((.55, -.15, -.82), (.8, 0, .55)),
+    # anse d'un objet tourné de 90 degrés tenu haut : main paume en bas, les doigts crochetés vers l'avant
+    "anse_haute": ((0, -1, .35), (1, 0, 0)),
     "bout_g": ((0, -1, 0), (1, 0, 0)),           # main sous le bout de la nasse tournée en travers
     "sous_g90": ((-1, -.15, 0), (0, -1, 0)),      # main gauche sous le fond d'un seau tourné en travers
 })
+
+
+def ballant_d(t):
+    """Main libre le long du corps, à peine écartée de la hanche (et de la jupe), coude presque tendu."""
+    return corps(t, "cuisse_d", (.03, .012, 0), (.03, .07, -1), (1, .25, 0))
+
+
+def ballant_g(t):
+    return corps(t, "cuisse_g", (.03, -.012, 0), (.03, -.07, -1), (1, -.25, 0))
 
 
 def V(r, nom):
@@ -47,7 +65,7 @@ def V(r, nom):
     return list(r["tenue"]["prises"][nom]["m"])
 
 
-BASCULES = (28, 31, 38, 40, 48, 60)        # les angles utilisés ; le moteur, qui relit le JSON, doit les connaître
+BASCULES = (22, 28, 31, 38, 40, 48, 60, 68, 80)        # les angles utilisés ; le moteur, qui relit le JSON, doit les connaître
 G.PRISES.update({f"manche_v{a}": ((0, -math.sin(math.radians(a)), -math.cos(math.radians(a))), (1, 0, 0)) for a in BASCULES})
 
 
@@ -71,10 +89,10 @@ def au_sol(t, r, x, y=0.0, z=0.0, rot=(0, 0, 0), allure="doux"):
     return objet(t, "monde", (x, y, z), rot, base(r), allure)
 
 
-def cuisses(t, buste_x=0.20, z=.10):
-    """Les deux mains posées sur les cuisses (assis)."""
-    return (corps(t, "bassin", (buste_x, -.14, z), (1, .12, -.25), (0, 1, 0), "repos"),
-            corps(t, "bassin", (buste_x, .14, z), (1, -.12, -.25), (0, -1, 0), "repos"))
+def cuisses(t, buste_x=0.24, z=.19):
+    """Les deux mains posées sur le dessus des cuisses (assis) : par-dessus la jupe, qui fait 5 cm d'épaisseur en jeu."""
+    return (corps(t, "bassin", (buste_x, -.10, z), (1, .18, -.14), (0, 1, 0), "repos"),
+            corps(t, "bassin", (buste_x, .10, z), (1, -.18, -.14), (0, -1, 0), "repos"))
 
 
 def mains(*cles):
@@ -91,9 +109,9 @@ def siege(r, assise, son):
     """S'asseoir, rester assis, se lever. `assise` : point du siège qui vient sous le bassin."""
     p = V(r, assise)
     pose = lambda t: objet(t, "monde", (-.27, 0, p[2] - base(r)[2]), (0, 0, 0), p)
-    d1, g1 = mains((ballant_d(0), ballant_g(0)), cuisses(.75, .26), cuisses(1.3), cuisses(1.8))
-    d2, g2 = mains(cuisses(0), cuisses(1.4, .22), cuisses(2.8, .19), cuisses(4.0))
-    d3, g3 = mains(cuisses(0), cuisses(.5, .28), (ballant_d(1.5), ballant_g(1.5)))
+    d1, g1 = mains((ballant_d(0), ballant_g(0)), cuisses(.75, .27), cuisses(1.3), cuisses(1.8))
+    d2, g2 = mains(cuisses(0), cuisses(1.4, .24), cuisses(2.8, .21), cuisses(4.0))
+    d3, g3 = mains(cuisses(0), cuisses(.5, .29), (ballant_d(1.5), ballant_g(1.5)))
     return [
         geste("s_asseoir", "S'asseoir", "Sit down", "assise", 1.8, objet_=[pose(0), pose(1.8)], droite=d1, gauche=g1,
               postures=[(0, "debout"), (.55, "plie"), (1.25, "assis"), (1.8, "assis")], tete=[(0, 0, 0, 0), (.4, 14, -12, 0), (1.2, 0, 0, 0)],
@@ -132,7 +150,7 @@ def banc(r):
 
 
 def table(r):
-    x_bord = .19
+    x_bord = .10
     pose = lambda t: au_sol(t, r, x_bord + .40)
     dy = abs(V(r, "main_droite")[1])
     haut = V(r, "milieu")[2]
@@ -140,7 +158,7 @@ def table(r):
     pd, pg = [bx, -dy, haut], [bx, dy, haut]
     appui = lambda t: (sur(t, pd, "a_plat_d", "plate"), sur(t, pg, "a_plat_g", "plate"))
     d1, g1 = mains((ballant_d(0), ballant_g(0)), appui(.7), appui(2.0), (ballant_d(2.6), ballant_g(2.6)))
-    cercle = [(0, 0, 0), (.11, -.08, 0), (.19, .03, 0), (.09, .15, 0), (0, 0, 0)]
+    cercle = [(0, 0, 0), (.08, -.06, 0), (.13, .03, 0), (.06, .11, 0), (0, 0, 0)]
     frotte = [sur(i * .5, plus([bx + .04, -dy, haut + .012], c), "a_plat_d", "plate") for i, c in enumerate(cercle)]
     assis = lambda t: au_sol(t, r, .03 + .40)
     accoude = lambda t: (sur(t, [-.33, -.19, haut], "a_plat_d", "repos"), sur(t, [-.33, .19, haut], "a_plat_g", "repos"))
@@ -153,34 +171,35 @@ def table(r):
               evenements=[ev(.7, "mains_posees", "bois_pose")]),
         geste("essuyer", "Essuyer la table", "Wipe table", "usage", 2.0, posture="incline", boucle=True, objet_=[pose(0), pose(2.0)], droite=frotte,
               gauche=[sur(0, pg, "a_plat_g", "plate"), sur(2.0, pg, "a_plat_g", "plate")], tete=[(0, -6, -16, 0), (1.0, 6, -16, 0), (2.0, -6, -16, 0)],
-              buste=[(0, 9, -8, 0), (1.0, 15, 8, 0), (2.0, 9, -8, 0)], evenements=[ev(0, "frotte", "chiffon")]),
+              buste=[(0, 13, -8, 0), (1.0, 19, 8, 0), (2.0, 13, -8, 0)], evenements=[ev(0, "frotte", "chiffon")]),
         geste("assis_a_table", "Assis à table", "Sitting at table", "assise", 4.0, posture="assis", boucle=True, respire=1.0, objet_=[assis(0), assis(4.0)],
               droite=d3, gauche=g3, buste=[(0, 6, 0, 0), (2.0, 10, 0, 0), (4.0, 6, 0, 0)], tete=[(0, 0, -12, 0), (1.5, 10, -6, 0), (3.0, -8, -14, 0), (4.0, 0, -12, 0)]),
     ]
 
 
 # ------------------------------------------------------------------ objets portés à une main
-def une_main(r, portee, pliee=None, releve=None, ecart=-.30):
+def une_main(r, portee, pliee=None, releve=None, ecart=-.24):
     """Prendre au sol, porter à côté, poser : `portee` = place de la poignée par rapport au bassin."""
     p = V(r, "main_droite")
     anse = next((o["nom"] for o in r["os"] if o["nom"] == "anse"), None)
     cible = anse if (anse and releve) else p
     prise = "manche"
     cote = lambda t, dz=0.0, dx=0.0: objet(t, "bassin", plus(portee, (dx, 0, dz)), (0, 0, 0), p)
-    pose = lambda t: au_sol(t, r, .36, ecart)
+    pose = lambda t: au_sol(t, r, .31, ecart)
+    genou = lambda t: corps(t, "bassin", (.27, .17, .03), (.45, -.3, -.85), (1, .1, .3), "repos")
     tient = lambda t, **kw: sur(t, cible, prise, "poing", **kw)
     baisse = lambda a, b, c, d: [(a, "debout"), (b, "ramasse"), (c, "ramasse"), (d, "debout")]
     out = [
         geste("prendre", "Prendre", "Pick up", "transport", 1.6, objet_=[pose(0), pose(.75), cote(1.6)],
               droite=[ballant_d(0), tient(.7, **({"suit": releve} if releve and anse else {})), tient(1.6, **({"suit": releve} if releve and anse else {}))],
-              gauche=[ballant_g(0), ballant_g(1.6)], postures=baisse(0, .65, .85, 1.6), tete=[(0, 0, 0, 0), (.6, -12, -25, 0), (1.6, 0, 0, 0)],
+              gauche=[ballant_g(0), genou(.7), genou(.9), ballant_g(1.6)], postures=baisse(0, .65, .85, 1.6), tete=[(0, 0, 0, 0), (.6, -12, -25, 0), (1.6, 0, 0, 0)],
               animation_objet=(releve, .72) if releve else None, evenements=[ev(.72, "saisi", r["_son"])]),
         geste("porter", "Porter", "Carry", "transport", 1.2, boucle=True, haut_du_corps=True, respire=.5,
               objet_=[cote(0), cote(.3, -.015, .012), cote(.6), cote(.9, -.015, -.012), cote(1.2)],
               droite=[sur(0, p, prise, "poing"), sur(1.2, p, prise, "poing")], gauche=[ballant_g(0), ballant_g(1.2)]),
         geste("poser", "Poser", "Put down", "transport", 1.7, objet_=[cote(0), pose(.9), pose(1.7)],
               droite=[sur(0, p, prise, "poing"), sur(.95, p, prise, "poing"), sur(1.05, p, prise, "ouverte"), ballant_d(1.6)],
-              gauche=[ballant_g(0), ballant_g(1.7)], postures=baisse(0, .85, 1.1, 1.7), tete=[(0, 0, 0, 0), (.8, -12, -25, 0), (1.7, 0, 0, 0)],
+              gauche=[ballant_g(0), genou(.9), genou(1.1), ballant_g(1.7)], postures=baisse(0, .85, 1.1, 1.7), tete=[(0, 0, 0, 0), (.8, -12, -25, 0), (1.7, 0, 0, 0)],
               animation_objet=(pliee, 1.08) if pliee else None, evenements=[ev(.9, "pose_au_sol", r["_son"])]),
     ]
     return out
@@ -189,39 +208,41 @@ def une_main(r, portee, pliee=None, releve=None, ecart=-.30):
 def seau(r):
     r["_son"] = "seau_pose"
     p, g_ = V(r, "main_droite"), V(r, "main_gauche")
-    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.38, -.09, .06 + dz), (90, 0, -a), p)
+    verse = lambda t, a, x=.47, z=.76: objet(t, "monde", (x, -.07, z), (90, 0, a), p)          # +a : la bouche part vers l'avant
     tient = lambda t, a=0: sur(t, p, anse_(a), "poing")
-    dessous = lambda t: sur(t, [.04, .1, g_[2]], "sous_g90", "boule")
-    porte = lambda t: objet(t, "bassin", (.03, -.29, -.095), (0, 0, 0), p)
-    passe = lambda t: objet(t, "bassin", (.22, -.33, -.04), (45, 0, 0), p)          # le seau s'écarte de la cuisse avant de venir devant
-    return une_main(r, (.03, -.29, -.095), pliee="rabattre_anse", releve="relever_anse") + [
-        geste("verser", "Verser le seau", "Pour", "usage", 3.0, haut_du_corps=True,
-              objet_=[porte(0), passe(.4), devant(.8, 0), devant(1.5, -48), devant(2.1, -60), passe(2.55), porte(3.0)],
-              droite=[tient(0), tient(.8), tient(1.5, 48), tient(2.1, 60), tient(3.0)], gauche=[ballant_g(0), dessous(1.3), dessous(2.1), ballant_g(2.8)],
-              buste=[(0, 0, 0, 0), (.8, 10, 0, 0), (1.5, 20, 0, 0), (2.2, 22, 0, 0), (3.0, 0, 0, 0)], tete=[(0, 0, 0, 0), (1.0, 0, -22, 0), (2.4, 0, -22, 0), (3.0, 0, 0, 0)],
-              evenements=[ev(1.4, "eau_coule", "eau_versee")]),
+    dessous = lambda t: sur(t, [.0, .09, g_[2] - .005], "sous_g90", "boule")
+    porte = lambda t: objet(t, "bassin", (.03, -.27, -.075), (0, 0, 0), p)
+    passe = lambda t: objet(t, "bassin", (.24, -.30, -.04), (45, 0, 0), p)          # le seau s'écarte de la cuisse avant de venir devant
+    return une_main(r, (.03, -.27, -.075), pliee="rabattre_anse", releve="relever_anse") + [
+        geste("verser", "Verser le seau", "Pour", "usage", 3.4,
+              objet_=[porte(0), passe(.45), verse(1.0, 0), verse(1.7, 46, .53, .88), verse(2.3, 62, .55, .90), verse(2.9, 0), porte(3.4)],
+              droite=[tient(0), tient(1.0, 22), tient(1.7, 68), tient(2.3, 80), tient(2.9, 22), tient(3.4)],
+              gauche=[ballant_g(0), ballant_g(.9), dessous(1.65), dessous(2.35), ballant_g(3.0), ballant_g(3.4)],
+              postures=[(0, "debout"), (.9, "verse"), (2.6, "verse"), (3.4, "debout")], tete=[(0, 0, 0, 0), (1.0, 0, -14, 0), (2.7, 0, -14, 0), (3.4, 0, 0, 0)],
+              evenements=[ev(1.55, "eau_coule", "eau_versee")]),
     ]
 
 
 def lanterne(r):
     r["_son"] = "lanterne_posee"
     p, mol, fond = V(r, "main_droite"), V(r, "molette"), V(r, "fond")
-    haut = lambda t, dz=0.0: objet(t, "epaule_d", (.40, -.03, .14 + dz), (90, 0, 0), p)
-    cote = lambda t: objet(t, "bassin", (.06, -.28, -.08), (0, 0, 0), p)
+    haut = lambda t, dz=0.0: objet(t, "epaule_d", (.34, -.13, .08 + dz), (90, 0, 0), p)
+    cote = lambda t: objet(t, "bassin", (.05, -.26, -.075), (0, 0, 0), p)
     tient = lambda t: sur(t, p, "manche", "poing")
-    pose = lambda t: au_sol(t, r, .35, -.04)
+    leve = lambda t: dict(sur(t, p, "anse_haute", "poing"), coude=[.15, -.45, -1.0])
+    pose = lambda t: au_sol(t, r, .24, .03)
     ferme = lambda t: sur(t, plus(fond, (0, .095, .045)), "a_plat_g", "boule")
     vis = lambda t: sur(t, "molette", "bouton", "pince", suit="allumer")
-    return une_main(r, (.06, -.28, -.08)) + [
+    return une_main(r, (.05, -.26, -.075)) + [
         geste("eclairer", "Lever la lanterne pour éclairer", "Hold high", "usage", 2.4, boucle=True, haut_du_corps=True, respire=1.0,
-              objet_=[haut(0), haut(1.2, .02), haut(2.4)], droite=[tient(0), tient(2.4)], gauche=[ballant_g(0), ballant_g(2.4)],
+              objet_=[haut(0), haut(1.2, .02), haut(2.4)], droite=[leve(0), leve(2.4)], gauche=[ballant_g(0), ballant_g(2.4)],
               tete=[(0, -8, 4, 0), (1.2, 16, 2, 0), (2.4, -8, 4, 0)]),
-        geste("lever_la_lanterne", "Lever la lanterne", "Raise", "usage", 1.0, haut_du_corps=True, objet_=[cote(0), objet(.45, "bassin", (.34, -.25, .14), (45, 0, 0), p), haut(1.0)],
-              droite=[tient(0), tient(.45), tient(1.0)], gauche=[ballant_g(0), ballant_g(1.0)]),
+        geste("lever_la_lanterne", "Lever la lanterne", "Raise", "usage", 1.0, haut_du_corps=True, objet_=[cote(0), objet(.5, "bassin", (.27, -.28, .13), (45, 0, 0), p), haut(1.0)],
+              droite=[tient(0), tient(.45), leve(1.0)], gauche=[ballant_g(0), ballant_g(1.0)]),
         geste("allumer", "Allumer la lanterne", "Light", "usage", 3.0, posture="a_genou_bas", objet_=[pose(0), pose(3.0)], animation_objet=("allumer", .4),
               droite=[corps(0, "ventre", (.14, -.16, -.05), (1, 0, -.3), (0, 1, 0), "repos"), vis(.6), vis(2.4), corps(3.0, "ventre", (.14, -.16, -.05), (1, 0, -.3), (0, 1, 0), "repos")],
               gauche=[ballant_g(0), ferme(.6), ferme(2.5), ballant_g(3.0)], tete=[(0, -6, -28, 0), (3.0, -6, -28, 0)],
-              buste=[(0, 4, 0, 0), (.6, 42, -20, 0), (2.5, 42, -20, 0), (3.0, 4, 0, 0)],
+              buste=[(0, 4, 0, 0), (.6, 50, -20, 0), (2.5, 50, -20, 0), (3.0, 4, 0, 0)],
               evenements=[ev(1.0, "allumette", "allumette"), ev(1.6, "flamme", "globe_verre")]),
     ]
 
@@ -229,7 +250,7 @@ def lanterne(r):
 def nasse(r):
     r["_son"] = "grillage_tinte"
     p, bout = V(r, "main_droite"), V(r, "main_gauche")
-    g = une_main(r, (.03, -.36, -.03), ecart=-.42)
+    g = une_main(r, (.03, -.33, -.05), ecart=-.34)
     for x in g:
         if x["id"] == "poser":
             x["id"], x["nom"] = "poser_a_l_eau", {"fr": "Poser la nasse (à l'eau)", "en": "Set the trap"}
@@ -237,17 +258,17 @@ def nasse(r):
         if x["id"] == "prendre":
             x["id"], x["nom"] = "relever", {"fr": "Relever la nasse", "en": "Lift the trap"}
             x["evenements"] = [ev(.72, "saisie", "eau_ruisselle")]
-    devant = lambda t, a, dz=0.0: objet(t, "ventre", (.31, -.04, -.04 + dz), (90, 0, -a), p)
-    biais = lambda t: objet(t, "ventre", (.25,-.36,-.02), (45, 0, 8), p)
-    cote = lambda t: objet(t, "bassin", (.03, -.36, -.03), (0, 0, 0), p)
+    devant = lambda t, a, dz=0.0: objet(t, "monde", (.44, -.09, .86 + dz), (90, 0, -a), p)
+    biais = lambda t: objet(t, "bassin", (.24, -.34, .0), (45, 0, 8), p)
+    cote = lambda t: objet(t, "bassin", (.03, -.33, -.05), (0, 0, 0), p)
     tient = lambda t, a=0: sur(t, p, anse_(a), "poing")
-    soutient = lambda t: sur(t, [-bout[0] * 0.55, bout[1], bout[2]], "bout_g", "boule")
+    soutient = lambda t: sur(t, [-bout[0] * 0.45, bout[1], bout[2]], "bout_g", "boule")
     return g + [
-        geste("vider", "Ouvrir la trappe et vider", "Empty", "usage", 3.4, objet_=[cote(0), biais(.45), devant(.9, 0), devant(1.4, -28), devant(1.8, -38, .04), devant(2.0, -31), devant(2.2, -40, .03), devant(2.5, -28), biais(2.95), cote(3.4)],
-              animation_objet=("ouvrir_trappe", .9), droite=[tient(0), tient(.9), tient(1.4, 28), tient(1.8, 38), tient(2.0, 31), tient(2.2, 40), tient(2.5, 28), tient(3.4)],
-              gauche=[ballant_g(0), soutient(1.65), soutient(2.2), ballant_g(3.1)], tete=[(0, 0, 0, 0), (1.2, 0, -24, 0), (2.5, 0, -24, 0), (3.4, 0, 0, 0)],
-              buste=[(0, 0, 0, 0), (.8, 12, -12, 0), (2.5, 16, -12, 0), (3.4, 0, 0, 0)],
-              evenements=[ev(1.0, "trappe_ouverte", "grillage_tinte"), ev(1.8, "vide", "eau_ruisselle")]),
+        geste("vider", "Ouvrir la trappe et vider", "Empty", "usage", 3.6, objet_=[cote(0), biais(.45), devant(1.0, 0), devant(1.5, -26), devant(1.9, -36, .03), devant(2.1, -28), devant(2.3, -38, .02), devant(2.6, -26), biais(3.1), cote(3.6)],
+              animation_objet=("ouvrir_trappe", 1.0), droite=[tient(0), tient(1.0, 22), tient(1.5, 48), tient(1.9, 60), tient(2.1, 48), tient(2.3, 60), tient(2.6, 48), tient(3.6)],
+              gauche=[ballant_g(0), soutient(1.2), soutient(2.6), ballant_g(3.4)], tete=[(0, 0, 0, 0), (1.3, 0, -16, 0), (2.6, 0, -16, 0), (3.6, 0, 0, 0)],
+              postures=[(0, "debout"), (.95, "verse"), (2.7, "verse"), (3.6, "debout")],
+              evenements=[ev(1.1, "trappe_ouverte", "grillage_tinte"), ev(1.9, "vide", "eau_ruisselle")]),
     ]
 
 
@@ -255,26 +276,26 @@ def nasse(r):
 def caisse(r):
     d, gg, mor = V(r, "main_droite"), V(r, "main_gauche"), V(r, "moraillon")
     mil = [(a + b) / 2 for a, b in zip(d, gg)]
-    porte = lambda t, dz=0.0: objet(t, "ventre", (.255, 0, -.15 + dz), (0, 0, 0), mil)
-    pose = lambda t: au_sol(t, r, .55)
-    passe = lambda t: objet(t, "ventre", (.48, 0, -.12), (0, 0, 0), mil)          # entre le sol et le portage : devant les cuisses
-    prend = lambda t: (sur(t, d, "poignee_verticale_d", "poing"), sur(t, gg, "poignee_verticale_g", "poing"))
+    porte = lambda t, dz=0.0: objet(t, "bassin", (.285, 0, .06 + dz), (0, 0, 0), mil)
+    pose = lambda t: au_sol(t, r, .44)
+    passe = lambda t: objet(t, "bassin", (.40, 0, -.04), (0, 0, 0), mil)          # entre le sol et le portage : devant les cuisses
+    prend = lambda t: (sur(t, d, "corde_d", "poing"), sur(t, gg, "corde_g", "poing"))
     d1, g1 = mains((ballant_d(0), ballant_g(0)), prend(.8), prend(2.0))
     d2, g2 = mains(prend(0), prend(1.2))
     d3, g3 = mains(prend(0), prend(1.2), (ballant_d(2.0), ballant_g(2.0)))
     bas = lambda a, b, c, e: [(a, "debout"), (b, "souleve"), (c, "souleve"), (e, "debout")]
-    loin = lambda t: au_sol(t, r, .47)
+    loin = lambda t: au_sol(t, r, .41)
     leve = lambda t, son: sur(t, "moraillon", "bouton", "pince", suit=son)
     return [
         geste("soulever", "Soulever la caisse", "Lift", "transport", 2.0, objet_=[pose(0), pose(.9), passe(1.45), porte(2.0)], droite=d1, gauche=g1, postures=bas(0, .75, 1.0, 2.0),
               tete=[(0, 0, 0, 0), (.7, 0, -20, 0), (2.0, 0, 0, 0)], evenements=[ev(.9, "saisie", "caisse_posee")]),
         geste("porter", "Porter la caisse", "Carry", "transport", 1.2, boucle=True, haut_du_corps=True, respire=.6,
-              objet_=[porte(0), porte(.3, -.012), porte(.6), porte(.9, -.012), porte(1.2)], droite=d2, gauche=g2, buste=[(0, -5, 0, 0), (1.2, -5, 0, 0)]),
+              objet_=[porte(0), porte(.3, -.012), porte(.6), porte(.9, -.012), porte(1.2)], droite=d2, gauche=g2, buste=[(0, -2, 0, 0), (1.2, -2, 0, 0)]),
         geste("poser", "Poser la caisse", "Put down", "transport", 2.0, objet_=[porte(0), passe(.6), pose(1.2), pose(2.0)], droite=d3, gauche=g3, postures=bas(0, 1.1, 1.3, 2.0),
               tete=[(0, 0, 0, 0), (1.0, 0, -20, 0), (2.0, 0, 0, 0)], evenements=[ev(1.2, "posee", "caisse_posee")]),
-        geste("ouvrir", "Ouvrir le couvercle", "Open lid", "usage", 2.6, objet_=[au_sol(0, r, .55), au_sol(2.6, r, .55)], animation_objet=("ouvrir_couvercle", .7),
+        geste("ouvrir", "Ouvrir le couvercle", "Open lid", "usage", 2.6, objet_=[au_sol(0, r, .42), au_sol(2.6, r, .42)], animation_objet=("ouvrir_couvercle", .7),
               droite=[ballant_d(0), leve(.7, "ouvrir_couvercle"), leve(1.25, "ouvrir_couvercle"), ballant_d(2.2)], gauche=[ballant_g(0), ballant_g(2.6)],
-              buste=[(0, 0, 0, 0), (.7, 12, 0, 0), (1.3, 14, 0, 0), (2.6, 0, 0, 0)],
+              buste=[(0, 0, 0, 0), (.7, 28, 0, 0), (1.3, 24, 0, 0), (2.6, 0, 0, 0)],
               postures=[(0, "debout"), (.65, "plie"), (1.9, "plie"), (2.6, "debout")], tete=[(0, 0, 0, 0), (.6, 0, -26, 0), (2.0, 0, -20, 0), (2.6, 0, 0, 0)],
               evenements=[ev(.9, "couvercle_ouvert", "couvercle_grince")]),
         geste("fermer", "Refermer le couvercle", "Close lid", "usage", 2.2, objet_=[loin(0), loin(2.2)], animation_objet=("fermer_couvercle", .7),
@@ -324,8 +345,8 @@ def pirogue(r):
     pd, pg = V(r, "main_droite"), V(r, "main_gauche")
     pose = lambda t: objet(t, "monde", (-.07, 0, banc_[2] - base(r)[2]), (0, 0, 0), banc_)
     tient = lambda t: (sur(t, [banc_[0] + .22, banc_[1] - .37, banc_[2] + .24], "a_plat_d", "poignee"), sur(t, [banc_[0] + .22, banc_[1] + .37, banc_[2] + .24], "a_plat_g", "poignee"))
-    d1, g1 = mains((ballant_d(0), ballant_g(0)), tient(.9), tient(1.5), cuisses(2.2, .32, .23))
-    d2, g2 = mains(cuisses(0, .32, .23), tient(.55), tient(1.0), (ballant_d(1.9), ballant_g(1.9)))
+    d1, g1 = mains((ballant_d(0), ballant_g(0)), tient(.9), tient(1.5), cuisses(2.2, .32, .28))
+    d2, g2 = mains(cuisses(0, .32, .28), tient(.55), tient(1.0), (ballant_d(1.9), ballant_g(1.9)))
     zp = poupe[2] - base(r)[2]
     pousse = lambda t, x, allure="doux": objet(t, "monde", (x, 0, zp), (0, 0, 0), poupe, allure)
     mp = lambda t: (sur(t, pd, "a_plat_d", "plate"), sur(t, pg, "a_plat_g", "plate"))
@@ -351,8 +372,8 @@ def pagaie(r):
 
     def coup(s):
         """s = -1 : à tribord (droite) ; +1 : à bâbord. Prise d'eau devant, tirage, sortie derrière, retour au-dessus de l'eau."""
-        return [P(0, .49, .45 * s, .46, 23, 27 * s), P(.55, .33, .45 * s, .43, 5, 28 * s, "lin"), P(1.1, .14, .47 * s, .46, -16, 28 * s, "lin"),
-                P(1.4, .20, .55 * s, .51, -5, 37 * s), P(1.8, .49, .45 * s, .46, 23, 27 * s)]
+        return [P(0, .43, .38 * s, .45, 23, 25 * s), P(.55, .29, .38 * s, .42, 5, 26 * s, "lin"), P(1.1, .12, .40 * s, .45, -16, 26 * s, "lin"),
+                P(1.4, .18, .47 * s, .50, -5, 34 * s), P(1.8, .43, .38 * s, .45, 23, 25 * s)]
     md = [sur(0, bas_, "poignee_verticale_d", "poing"), sur(1.8, bas_, "poignee_verticale_d", "poing")]
     mg = [sur(0, haut, "pommeau_g", "poignee"), sur(1.8, haut, "pommeau_g", "poignee")]
     buste = lambda s: [(0, 10, 16 * s, 0), (1.1, -2, -10 * s, 0), (1.45, 2, 0, 0), (1.8, 10, 16 * s, 0)]
@@ -372,7 +393,7 @@ def pagaie(r):
 
 # ------------------------------------------------------------------ porte
 def porte(r):
-    pose = lambda t: objet(t, "monde", (.47, -.10, 0), (0, 0, 0), base(r))
+    pose = lambda t: objet(t, "monde", (.38, -.10, 0), (0, 0, 0), base(r))
     face = base(r)[0] - .02                                          # parement du vantail côté personnage
     pg = lambda t, a: sur(t, "poignee", "poignee_verticale_d", "poignee", suit=a)
     loq = lambda t: sur(t, "bout_loquet", "bouton", "plate", suit="ouvrir")
@@ -384,7 +405,7 @@ def porte(r):
               evenements=[ev(.75, "loquet_leve", "loquet_bois"), ev(1.0, "porte_grince", "porte_grince")]),
         geste("fermer", "Tirer la porte entrebâillée", "Pull door shut", "porte", 2.2, objet_=[pose(0), pose(2.2)], animation_objet=("fermer_entrebaillee", .7),
               droite=[ballant_d(0), pg(.65, "fermer_entrebaillee"), pg(1.65, "fermer_entrebaillee"), ballant_d(2.2)], gauche=[ballant_g(0), ballant_g(2.2)],
-              postures=[(0, "debout"), (.65, "tend_le_bras"), (1.6, "debout"), (2.2, "debout")], tete=[(0, 0, -6, 0)], buste=[(0, 0, 0, 0), (.65, 2, -12, 0), (1.6, 0, 0, 0)],
+              postures=[(0, "debout"), (.65, "tend_le_bras"), (1.6, "debout"), (2.2, "debout")], tete=[(0, 0, -6, 0)], buste=[(0, 0, 0, 0), (.65, 8, -16, 0), (1.6, 0, 0, 0)],
               evenements=[ev(1.6, "porte_fermee", "porte_claque")]),
         geste("frapper", "Frapper à la porte", "Knock", "porte", 2.0, objet_=[pose(0), pose(2.0)],
               droite=[ballant_d(0), toc(.55, -.09), toc(.7, 0, "chute"), toc(.85, -.08), toc(1.0, 0, "chute"), toc(1.15, -.08), toc(1.3, 0, "chute"), toc(1.45, -.09), ballant_d(2.0)],

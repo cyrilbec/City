@@ -9588,22 +9588,22 @@
       -0.0,
       0.0
      ],
-     "triangles": 7308,
+     "triangles": 6384,
      "collisions": 1
     },
     "couvercle": {
      "fichier": "SM_secteur_caisse_couvercle.fbx",
      "position_m": [
-      0.24,
+      0.19,
       -0.0,
-      0.382
+      0.312
      ],
      "position_unreal_cm": [
-      24.0,
+      19.0,
       0.0,
-      38.2
+      31.2
      ],
-     "triangles": 1448,
+     "triangles": 1372,
      "collisions": 0
     }
    },
@@ -9615,17 +9615,17 @@
    "categorie": "objet_porte",
    "portable": true,
    "dimensions_m": [
-    0.4939,
-    0.7964,
-    0.4223
+    0.3939,
+    0.6563,
+    0.3524
    ],
-   "triangles": 8756,
+   "triangles": 7756,
    "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
    "origine": "main droite, dans la poignée de corde droite",
    "origine_glb_dans_sm_m": [
     -0.0,
-    -0.376,
-    0.2071
+    -0.306,
+    0.169
    ],
    "tenue": {
     "mains": 2,
@@ -9646,25 +9646,25 @@
      "main_gauche": {
       "m": [
        0.0,
-       0.752,
+       0.612,
        0.0
       ],
       "unreal_cm": [
        0.0,
-       -75.2,
+       -61.2,
        0.0
       ]
      },
      "moraillon": {
       "m": [
-       -0.242,
-       0.376,
-       0.1929
+       -0.192,
+       0.306,
+       0.1611
       ],
       "unreal_cm": [
-       -24.2,
-       -37.6,
-       19.29
+       -19.2,
+       -30.6,
+       16.11
       ]
      }
     },
@@ -9694,14 +9694,14 @@
      "parent": "corps",
      "pivot": {
       "m": [
-       0.24,
-       0.376,
-       0.1749
+       0.19,
+       0.306,
+       0.1431
       ],
       "unreal_cm": [
-       24.0,
-       -37.6,
-       17.49
+       19.0,
+       -30.6,
+       14.31
       ]
      },
      "mobile": true
@@ -9711,14 +9711,14 @@
      "parent": "couvercle",
      "pivot": {
       "m": [
-       -0.242,
-       0.376,
-       0.1929
+       -0.192,
+       0.306,
+       0.1611
       ],
       "unreal_cm": [
-       -24.2,
-       -37.6,
-       19.29
+       -19.2,
+       -30.6,
+       16.11
       ]
      },
      "mobile": false
@@ -12013,7 +12013,7 @@
       "fr": "Ouvrir la trappe et vider",
       "en": "Empty"
      },
-     "duree_s": 3.4,
+     "duree_s": 3.6,
      "boucle": false,
      "fbx": "out/modeles/gestes/unreal/secteur_nasse/vider.fbx",
      "etat": "verifiee_dans_blender",
@@ -14202,7 +14202,7 @@
       "fr": "Verser le seau",
       "en": "Pour"
      },
-     "duree_s": 3.0,
+     "duree_s": 3.4,
      "boucle": false,
      "fbx": "out/modeles/gestes/unreal/secteur_seau/verser.fbx",
      "etat": "verifiee_dans_blender",

@@ -21,6 +21,9 @@ Points 1 et 2 : faits dans la nuit (bêtes et objets en jeu au village, joués p
 - Bêtes : museau de l’alligator trop fin (gavial), gueule en deux planches sans dents ni chair ; ailes de la poule et du héron en bandes plates ; collier du chien en tuyau.
 - Sons manquants à générer.
 
+Point 3 : corrigé le 27/12 (planches `out/faune/essai_jeu/avant_apres_betes_27_12.png` et `out/modeles/essai_jeu/avant_apres_gestes_27_12.png` ;
+restes dans `docs/ANIMAUX.md` et `docs/GESTES.md`) ; les 77 sons ont une prise, non écoutées. Non mesuré de nouveau avec `perf.py`.
+
 ## 1. Route du fleuve
 
 Carte `/Game/Fleuve/L_RouteFleuve`, greffon `VCFleuve`, voir `docs/FLEUVE.md`. Lieux et personnes inventés.

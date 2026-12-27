@@ -98,6 +98,8 @@ FORMES = {   # profil de largeur le long de la plume (0 base -> 1 bout), largeur
     "secondaire": ([0, .08, .3, .6, .85, .95, 1], [.3, .75, 1., 1., .85, .55, .12], [.3, .8, 1., 1., .9, .6, .12]),
     "couverture": ([0, .2, .5, .8, 1], [.5, .95, 1., .7, .08], [.5, .95, 1., .7, .08]),
     "rectrice": ([0, .1, .4, .75, .92, 1], [.35, .7, .85, .95, .75, .08], [.35, .75, .95, 1.05, .8, .08]),
+    # tectrice au bout arrondi : la « couverture » finit en pointe et dentelle l'aile repliée en dents de scie
+    "ronde": ([0, .2, .5, .76, .91, 1], [.55, .95, 1., .88, .64, .22], [.55, .95, 1., .88, .64, .22]),
 }
 
 
@@ -137,7 +139,8 @@ def globe(c, r, regard, emplacement, n=14, m=10):
             V.append(c + r * (math.cos(a) * e + math.sin(a) * (math.cos(t) * w + math.sin(t) * u)))
             q = min(a / (math.pi * .55), 1.)
             uv.append((cu + ru * q * math.cos(t), cv + rv * q * math.sin(t)))
-    F = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(m - 1) for j in range(n)]
+    # faces tournées vers l'extérieur : à l'envers, Blender montre encore l'oeil mais Unreal le supprime (face arrière)
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m - 1) for j in range(n)]
     return np.array(V), F, np.array(uv)
 
 

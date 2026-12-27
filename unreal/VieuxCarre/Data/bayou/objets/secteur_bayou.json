@@ -836,22 +836,22 @@
       -0.0,
       0.0
      ],
-     "triangles": 7308,
+     "triangles": 6384,
      "collisions": 1
     },
     "couvercle": {
      "fichier": "SM_secteur_caisse_couvercle.fbx",
      "position_m": [
-      0.24,
+      0.19,
       -0.0,
-      0.382
+      0.312
      ],
      "position_unreal_cm": [
-      24.0,
+      19.0,
       0.0,
-      38.2
+      31.2
      ],
-     "triangles": 1448,
+     "triangles": 1372,
      "collisions": 0
     }
    },
@@ -865,32 +865,32 @@
    "origine": "main droite, dans la poignée de corde droite",
    "origine_glb_dans_sm_m": [
     -0.0,
-    -0.376,
-    0.2071
+    -0.306,
+    0.169
    ],
    "repere": "x devant le personnage, y à sa gauche, z en haut (objet tenu ou utilisé)",
    "maillage": {
     "boite_min": {
      "m": [
-      -0.2466,
-      -0.0219,
-      -0.2069
+      -0.1966,
+      -0.0218,
+      -0.1688
      ]
     },
     "boite_max": {
      "m": [
-      0.2473,
-      0.7745,
-      0.2154
+      0.1973,
+      0.6344,
+      0.1836
      ]
     }
    },
    "dimensions_m": [
-    0.4939,
-    0.7964,
-    0.4223
+    0.3939,
+    0.6563,
+    0.3524
    ],
-   "triangles": 8756,
+   "triangles": 7756,
    "os": [
     {
      "nom": "corps",
@@ -914,14 +914,14 @@
      "parent": "corps",
      "pivot": {
       "m": [
-       0.24,
-       0.376,
-       0.1749
+       0.19,
+       0.306,
+       0.1431
       ],
       "unreal_cm": [
-       24.0,
-       -37.6,
-       17.49
+       19.0,
+       -30.6,
+       14.31
       ]
      },
      "mobile": true
@@ -931,14 +931,14 @@
      "parent": "couvercle",
      "pivot": {
       "m": [
-       -0.242,
-       0.376,
-       0.1929
+       -0.192,
+       0.306,
+       0.1611
       ],
       "unreal_cm": [
-       -24.2,
-       -37.6,
-       19.29
+       -19.2,
+       -30.6,
+       16.11
       ]
      },
      "mobile": false
@@ -984,25 +984,25 @@
      "main_gauche": {
       "m": [
        0.0,
-       0.752,
+       0.612,
        0.0
       ],
       "unreal_cm": [
        0.0,
-       -75.2,
+       -61.2,
        0.0
       ]
      },
      "moraillon": {
       "m": [
-       -0.242,
-       0.376,
-       0.1929
+       -0.192,
+       0.306,
+       0.1611
       ],
       "unreal_cm": [
-       -24.2,
-       -37.6,
-       19.29
+       -19.2,
+       -30.6,
+       16.11
       ]
      }
     },

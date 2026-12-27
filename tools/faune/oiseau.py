@@ -77,6 +77,7 @@ class Oiseau:
     # ------------------------------------------------------------- ailes : positions déployées et repliées
     def _ailes(self):
         L, env = self.L, self.f.get("aile", 1.)
+        self.lisse = self.f.get("plumage_lisse", False)
         d, u = self.d, self.u
         dos = -d
         self.plumes = []          # dict(nom, os, cote, racine, axe, normale, long, large, forme, case)
@@ -94,11 +95,17 @@ class Oiseau:
             mil = lambda a, b, t: a + (b - a) * t
 
             def aj(nom, os_, racine, phi, long, large, forme, case, dn, envers=False):
+                if self.lisse and forme == "couverture":
+                    forme = "ronde"
+                    jeu = C.rng("tectrice", self.f["id"], nom)          # implantation irrégulière : alignées, les tectrices font des bourrelets
+                    racine = racine - dos * jeu.uniform(-.009, .009) * L
+                    phi = phi + jeu.uniform(-5, 5)
+                    long = long * jeu.uniform(.86, 1.16)
                 n = -u if envers else u
                 self.plumes.append(dict(nom=nom, os=os_, cote=s, racine=racine + u * dn * L, axe=dr(phi), normale=n, long=long * L * env, large=large * L, forme=forme, case=case, phi=phi))
 
             for i in range(9):
-                aj(f"p{c}{i}", f"p_{c}{i}", mil(po, bt, i / 8), 12 + 8.4 * i, PRIMAIRES[i], .033 - .0009 * i, "remige", K_PRIM, -.0011 * i)
+                aj(f"p{c}{i}", f"p_{c}{i}", mil(po, bt, i / 8), 12 + 8.4 * i, PRIMAIRES[i] * self.f.get("prim_long", 1.), .033 - .0009 * i, "remige", K_PRIM, -.0011 * i)
             for j in range(7):
                 aj(f"s{c}{j}", f"s_{c}{j}", mil(co, po, (j + .5) / 7), -9 + 2.6 * j, .225, .036, "secondaire", K_SEC, .0022 - .0004 * j)
             for k in range(3):
@@ -109,7 +116,12 @@ class Oiseau:
             for j in range(5):
                 aj(f"mg{c}{j}", f"cm_{c}", mil(po, bt, j / 5) - dos * .010 * L, 16 + 10 * j, .100 - .006 * j, .022, "couverture", K_COUVG, .0052)
                 aj(f"mm{c}{j}", f"cm_{c}", mil(po, bt, j / 5) - dos * .020 * L, 14 + 10 * j, .062, .018, "couverture", K_COUVM, .0088)
-                aj(f"bb{c}{j}", f"cb_{c}", mil(ep, co, (j + .2) / 5) - dos * .016 * L, -10, .110, .033, "couverture", K_COUVM, .0080)
+                aj(f"bb{c}{j}", f"cb_{c}", mil(ep, co, (j + .2) / 5) - dos * .016 * L, -10, .110 * self.f.get("scap_long", 1.), .033 * self.f.get("scap_large", 1.),
+                   self.f.get("scap_forme", "couverture"), K_COUVM, .0080)
+            if self.lisse:                  # deux rangs de petites tectrices de plus : l'épaule est faite d'écailles souples, pas de lattes
+                for j in range(9):
+                    aj(f"cp{c}{j}", f"ca_{c}", mil(co, po, j / 8) - dos * .034 * L, -2 + j, .058, .019, "couverture", K_COUVM, .0118)
+                    aj(f"cq{c}{j}", f"ca_{c}", mil(ep, po, (j + .5) / 9) - dos * .046 * L, -6 + j, .046, .018, "couverture", K_COUVM, .0132)
             for j in range(6):
                 aj(f"ua{c}{j}", f"ca_{c}", mil(co, po, (j + .3) / 6) - dos * .006 * L, -4, .10, .029, "couverture", K_SOUS, -.0075, True)
             for j in range(4):
@@ -129,7 +141,7 @@ class Oiseau:
                 self.pli[os_] = (racine, a, n)
 
             for i in range(9):
-                lg = PRIMAIRES[i] * L * env
+                lg = PRIMAIRES[i] * self.f.get("prim_long", 1.) * L * env
                 fold(f"p_{c}{i}", pt(-.02 - .004 * i, (-.052 + .005 * i), .014 - .0008 * i), pt(-.305 - .011 * i, (.062 - .0045 * i), .010 - .0007 * i), lg)
             for j in range(7):
                 fold(f"s_{c}{j}", pt(.045, (.068 - .019 * j), .019 - .001 * j), pt(-.195 - .008 * j, (.074 - .0155 * j), .017 - .001 * j), .225 * L * env)
@@ -240,6 +252,10 @@ class Oiseau:
             "huppe": {"huppe": (H + [-rt * .2, 0, rt * 1.0], H + [-rt * 1.2, 0, rt + huppe * L], .05 * L), "tete": (H, H + [rt * .3, 0, 0], .03 * L)},
         }
         W = M.poids_peau(sq, V, E, np.where(et == "cuisse", "corps", et), {k: v for k, v in regles.items()}, lisse=8)
+        # le crâne suit l'os de tête seul : l'oeil, le bec et la crête sont rigides, une peau restée en partie sur le cou les laisse sortir
+        a_tete = C.lisse(rt * 1.45, rt * 1.05, M.dist_segment(V, H, H + np.array([rt * .5, 0, -rt * .1])))[:, None]
+        W = W * (1 - a_tete)
+        W[:, sq.i["tete"]] += a_tete[:, 0]
         for c, s in (("L", 1), ("R", -1)):
             i = np.flatnonzero((et == "cuisse") & (V[:, 1] * s > 0))
             if not len(i):
@@ -354,8 +370,12 @@ class Oiseau:
             ma.ajoute("aile", Va, Fa, Wa)
 
         # ---- plumes des ailes
+        flanc = self.carte_flanc(V[et != "cuisse"]) if self.lisse else None
+        dessus_corps = self.carte_dos(V[et == "corps"]) if self.lisse else None
         for pl in self.plumes:
             Vp, Fp, uvp = M.plume(pl["racine"] - pl["axe"] * pl["long"] * .04, pl["axe"], pl["normale"], pl["long"] * 1.04, pl["large"], pl["forme"], pl["case"], courbure=.02, creux=.10)
+            if self.lisse and pl["case"] != K_SOUS:
+                Vp, Fp, uvp = self.epouse(pl, Vp, uvp, flanc, dessus_corps)
             ma.ajoute("plume", Vp, Fp, pl["os"], uvp)
         # ---- queue : douze rectrices, les centrales dessus
         lq = f.get("queue", .42) * L
@@ -372,8 +392,15 @@ class Oiseau:
                     ax = C.unite(np.array([-math.cos(ang), s * (.05 + .015 * k), -math.sin(ang)]))
                     nrm = C.unite(np.array([0, s * 1., .35]))
                     racine = base + np.array([-.004 * k * L, s * (.008 + .009 * k) * L, (-.004 - .009 * k) * L])
-                    Vp, Fp, uvp = M.plume(racine, ax, nrm, lq * (1. - .05 * k), .052 * L, "rectrice", K_RECTC if k < 3 else K_RECTE, courbure=.10, creux=.06)
+                    Vp, Fp, uvp = M.plume(racine, ax, nrm, lq * (1. - .05 * k), f.get("queue_large", .052) * L, "ronde" if self.lisse else "rectrice", K_RECTC if k < 3 else K_RECTE,
+                                          courbure=.10, creux=.06)
                     ma.ajoute("plume", Vp, Fp, "queue" if k == 0 else f"queue_{c}", uvp)
+                    if self.lisse and k < 5:            # couvertures de la queue : la base de l'éventail disparaît sous des plumes rondes du dos
+                        for r_, (lg, dk, ecart) in enumerate(((.62, .010, .016), (.44, -.022, .020))):
+                            a2 = C.unite(ax + np.array([0, s * .05, -.10 - .10 * r_]))
+                            q_ = racine + np.array([.012 * L, s * ecart * L * (1 - .10 * k), (dk - .006 * k) * L])
+                            Vp, Fp, uvp = M.plume(q_, a2, nrm, lq * lg * (1. - .06 * k), .030 * L, "ronde", K_COUVM, courbure=.16, creux=.10)
+                            ma.ajoute("plume", Vp, Fp, "queue" if k == 0 else f"queue_{c}", uvp)
                     continue
                 ax = C.unite(axe0 + np.array([0, s * .022 * k, 0]))
                 lg = lq * (1.0 - (.16 if forme_q == "ronde" else .02 if forme_q == "droite" else -.10) * q ** 2)
@@ -386,10 +413,74 @@ class Oiseau:
             q = (k - 3) / 3
             for n_, dk, lg in ((up0, .020, .17), (-up0, -.014, .13)):
                 ax = C.unite(axe0 + np.array([0, q * .10, 0]))
-                Vp, Fp, uvp = M.plume(base + p(.03, -.004 + dk * .8, q * .030) - self.Ctr, ax, n_, lg * L * f.get("couv_queue", 1.), .026 * L, "couverture", K_COUVM if dk > 0 else K_SOUS, courbure=.05, creux=.20)
+                long_ = lg * L * f.get("couv_queue", 1.) * f.get("couv_court", 1.)
+                Vp, Fp, uvp = M.plume(base + p(.03, -.004 + dk * .8, q * .030) - self.Ctr, ax, n_, long_, .026 * L, "ronde" if self.lisse else "couverture",
+                                      K_COUVM if dk > 0 else K_SOUS, courbure=.16 if self.lisse else .05, creux=.20)
                 ma.ajoute("plume", Vp, Fp, "queue", uvp)
         self.ornements(ma)
         return ma
+
+    def carte_flanc(self, Vb):
+        """Demi-largeur de la peau du corps vue de côté : grille (x, z) -> |y| maximal."""
+        pas = self.L * .012
+        x0, z0 = Vb[:, 0].min() - 2 * pas, Vb[:, 2].min() - 2 * pas
+        nx, nz = int((Vb[:, 0].max() - x0) / pas) + 4, int((Vb[:, 2].max() - z0) / pas) + 4
+        G = np.zeros((nx, nz))
+        np.maximum.at(G, (((Vb[:, 0] - x0) / pas).astype(int), ((Vb[:, 2] - z0) / pas).astype(int)), np.abs(Vb[:, 1]))
+        for _ in range(2):                                       # comble les trous et arrondit
+            G2 = G.copy()
+            for ax in (0, 1):
+                for dc in (-1, 1):
+                    G2 = np.maximum(G2, np.roll(G, dc, ax) * .93)
+            G = G2
+        return x0, z0, pas, G
+
+    def carte_dos(self, Vb):
+        """Hauteur du dos le long du corps (sans le cou) : aucune plume repliée ne doit se dresser au-dessus."""
+        pas = self.L * .025
+        x0 = Vb[:, 0].min()
+        H = np.full(int((Vb[:, 0].max() - x0) / pas) + 1, -1e9)
+        np.maximum.at(H, ((Vb[:, 0] - x0) / pas).astype(int), Vb[:, 2])
+        return x0 + pas / 2 + pas * np.arange(len(H)), H
+
+    def epouse(self, pl, Vp, uvp, flanc, dos_):
+        """Repliées, les plumes sont des lames rigides posées à des écartements différents : un escalier de lattes. Chaque lame est subdivisée
+        puis courbée pour coller au flanc une fois l'aile au repos (la pose repliée est rigide : on la prévoit et on revient en arrière)."""
+        L = self.L
+        n = len(Vp) // 3
+        A = np.asarray(Vp, float).reshape(n, 3, 3)
+        T = np.asarray(uvp, float).reshape(n, 3, 2)
+        fin = lambda X: np.stack([X[:, 0], (X[:, 0] + X[:, 1]) / 2, X[:, 1], (X[:, 1] + X[:, 2]) / 2, X[:, 2]], 1)
+        long_ = lambda X: np.concatenate([np.stack([X[:-1], (X[:-1] + X[1:]) / 2], 1).reshape(-1, *X.shape[1:]), X[-1:]])
+        A, T = fin(A), fin(T)                                      # en travers seulement : le long, la lame a déjà ses stations
+        m = len(A)
+        V = A.reshape(-1, 3)
+        pli = self.pli[pl["os"]]
+        R = pli[3] if len(pli) > 3 else C.aligne(pl["axe"], pl["normale"], pli[1], pli[2])
+        tete = self.sq.tete[self.sq.i[pl["os"]]]
+        W = pli[0] + (V - tete) @ R.T
+        x0, z0, pas, G = flanc
+        xd, Hd = dos_
+        haut = np.interp(W[:, 0], xd, Hd) + .012 * L
+        W[:, 2] = np.where((W[:, 0] > xd[0]) & (W[:, 0] < xd[-1]), np.minimum(W[:, 2], haut + (W[:, 2] - haut).clip(0) * .12), W[:, 2])
+        gx = np.clip((W[:, 0] - x0) / pas - .5, 0, G.shape[0] - 1.001)
+        gz = np.clip((W[:, 2] - z0) / pas - .5, 0, G.shape[1] - 1.001)
+        i, k = gx.astype(int), gz.astype(int)
+        fx, fz = gx - i, gz - k
+        surf = (G[i, k] * (1 - fx) * (1 - fz) + G[i + 1, k] * fx * (1 - fz) + G[i, k + 1] * (1 - fx) * fz + G[i + 1, k + 1] * fx * fz)
+        nom = pl["nom"][:-1]
+        couche = {"p": .005, "s": .0085, "t": .0105, "cg": .012, "mg": .012, "cm": .0135, "mm": .0135, "bb": .015, "cp": .0150, "cq": .0162}
+        ep = next(v for k_, v in sorted(couche.items(), key=lambda q: -len(q[0])) if nom.startswith(k_))
+        rang = int(pl["nom"][-1])
+        ep = (ep - .00025 * rang) * L
+        dessus = np.tile(np.array((0, .5, 1., .5, 0)), m) * .0009 * L                  # nervure à peine relevée
+        cote = pl["cote"]
+        y = cote * np.maximum(surf + ep + dessus, .004 * L)
+        sur_le_corps = np.clip(surf / (.035 * L), 0, 1)           # au-delà du corps (bout des rémiges), la lame garde sa place
+        W[:, 1] = W[:, 1] * (1 - sur_le_corps) + y * sur_le_corps
+        V = tete + (W - pli[0]) @ R
+        F = [(a * 5 + b, (a + 1) * 5 + b, (a + 1) * 5 + b + 1, a * 5 + b + 1) for a in range(m - 1) for b in range(4)]
+        return V, F, T.reshape(-1, 2)
 
     def ornements(self, ma):
         """Crête et barbillons (gallinacés), aigrettes et brins (échassiers)."""
@@ -470,7 +561,11 @@ class Peintre:
             m = d < dc
             devant = C.unite(np.array([ab[2], 0, -ab[0]]))
             dc[m], fc[m], av[m] = d[m], (i + t[m]) / (len(ch) - 1), (v[m] @ devant) / L
-        return dict(dc=dc, fc=fc, av=av, s=s, k=k, y=y, th=th, hx=h[:, 0], hy=np.abs(h[:, 1]), hz=h[:, 2], dh=np.linalg.norm(h, axis=1),
+        hanche, genou = o.patte_art["L"][:2]
+        M_ = np.stack([P[:, 0], np.abs(P[:, 1]), P[:, 2]], 1)          # distance à la cuisse (un côté suffit)
+        t = np.clip((M_ - hanche) @ (genou - hanche) / max((genou - hanche) @ (genou - hanche), 1e-12), 0, 1)
+        dcu = np.linalg.norm(M_ - (hanche + t[:, None] * (genou - hanche)), axis=1) / L
+        return dict(dcu=dcu, dc=dc, fc=fc, av=av, s=s, k=k, y=y, th=th, hx=h[:, 0], hy=np.abs(h[:, 1]), hz=h[:, 2], dh=np.linalg.norm(h, axis=1),
                     oeil=np.linalg.norm((np.abs(P) - np.abs(o.oe)) / o.r_oeil, axis=1), nz=N[:, 2], n=len(P))
 
     def plumage(self, P, part, noms):
@@ -501,7 +596,7 @@ class Peintre:
         nom = np.array(noms, dtype=object)[part]
         c = self.coords(P, N)
         rgb = np.zeros((n, 3))
-        rug = np.full(n, .62)
+        rug = np.full(n, .76 if o.lisse else .62)
         ombre, _ = self.plumage(P, part, noms)
         m = np.isin(nom, ["corps", "duvet", "aile", "plume"])
         rgb = R.corps(c) * ombre[:, None]
@@ -576,7 +671,7 @@ class Peintre:
         rgb = np.tile(np.asarray(st["base"], float), (n, 1))
         aa = np.abs(a)
         if "bord" in st:                                    # liseré clair sur la marge externe
-            rgb = C.melange(rgb, st["bord"], C.lisse(.45, .85, a) * st.get("force_bord", 1.) * C.lisse(.06, .3, t))
+            rgb = C.melange(rgb, st["bord"], C.lisse(.45, .85, a) * st.get("force_bord", 1.) * C.lisse(.06, .3, t) * (.55 if self.oi.lisse else 1.))
         if "barres" in st:
             coul, pas, depuis = st["barres"]
             b = C.lisse(.55, .75, np.sin((t - .02 * aa) * pas * math.pi * 2)) * C.lisse(depuis, depuis + .08, t)
@@ -587,10 +682,15 @@ class Peintre:
         rgb = C.melange(rgb, np.asarray(st.get("interne", st["base"])) * .82, C.lisse(-.2, -.8, a) * .6)
         barbes = np.sin((t * 46 - aa * 9) * math.pi)
         rachis = C.lisse(.11, .03, aa) * C.lisse(1.0, .75, t)
-        rgb = rgb * (1 + .09 * barbes * C.lisse(.08, .2, aa))[:, None] * (1 - .10 * C.lisse(.75, 1.0, aa))[:, None]
-        rgb = C.melange(rgb, np.asarray(st.get("rachis", np.asarray(st["base"]) * .45)), rachis * .85)
-        rug = np.full(n, .55)
+        doux = self.oi.lisse
+        rgb = rgb * (1 + (.05 if doux else .09) * barbes * C.lisse(.08, .2, aa))[:, None] * (1 - (.03 if doux else .10) * C.lisse(.75, 1.0, aa))[:, None]
+        if doux and case in (K_COUVG, K_COUVM, K_TERT, K_SEC):   # base à l'ombre, bout éclairé : des écailles souples, pas des raies
+            rgb = rgb * (.93 + .13 * C.lisse(.15, .85, t))[:, None]
+        rgb = C.melange(rgb, np.asarray(st.get("rachis", np.asarray(st["base"]) * .45)), rachis * (.40 if doux else .85))
+        rug = np.full(n, .74 if doux else .55)
         relief = .35 * barbes * C.lisse(.08, .2, aa) + 1.4 * rachis
+        if doux:
+            relief = relief * .35
         return rgb, rug, relief
 
 

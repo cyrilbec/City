@@ -101,9 +101,14 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
   et le personnage part à 80 m en jeu. Après un nouvel export du personnage : `VC_FORCE=1` sans `VC_SEULEMENT`.
 - Images d'essai : `-VCObjetsEssai=<dossier> [-VCObjetsSeules=motif]` (vues dans `Data/bayou/objets_vues.json`, mesures dans
   `objets.txt`) ; passes dans `out/modeles/essai_jeu/passe_N/`.
-- Défauts vus : assise, les mains entrent dans la jupe  ; caisse portée
-  haut (du bassin à la poitrine) ; la pirogue et la pagaie ne sont que du décor ; petites normales retournées (caisse, nasse,
-  pagaie, pirogue) non corrigées.
+- Les gestes sont calés sur `Female_Adult_01` (`objets_gestes.py`, `PERSONNAGE`). Camille (MetaHuman) a les bras plus courts : en jeu,
+  l'objet porté suit donc son épaule (30 cm au plus) au lieu de rester sur le repère du geste, et le bras libre est recopié du mannequin
+  à son épaule (`VCObjets.cpp`). La collision d'un siège est coupée tant que Camille le touche, sinon la pose des pieds la hisse dessus.
+- Défauts qui restent (27/12, après corrections) : en portant la caisse et en courant, Camille se penche et trottine (locomotion du jeu) ;
+  seau versé, poignet très plié et main d'appui à peine posée ; nasse posée, le casier frôle la jambe droite ; assise, le genou
+  perce un peu la jupe ; debout juste après s'être levée d'une chaise, celle-ci traverse le bas de la jupe ; tonneau et pirogue, poignets à 65-80 degrés ; au début d'un geste commencé l'objet en main, la main est à une
+  dizaine de centimètres le temps d'une image ; la pirogue et la pagaie ne sont que du décor ; petites normales retournées (caisse,
+  nasse, pagaie, pirogue) non corrigées.
 
 ## Essai dans Unreal (26/12/2026)
 

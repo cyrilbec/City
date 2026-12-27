@@ -62,6 +62,21 @@ namespace
 		double N;
 		return O.IsValid() && O->TryGetNumberField(Cle, N) ? N : Defaut;
 	}
+	/** Rotation d'un os au repos, par rapport à son parent. */
+	FQuat ReposLocal(const USkeletalMeshComponent* S, const FName Os)
+	{
+		const FReferenceSkeleton& R = S->GetSkeletalMeshAsset()->GetRefSkeleton();
+		const int32 I = R.FindBoneIndex(Os);
+		return I == INDEX_NONE ? FQuat::Identity : R.GetRefBonePose()[I].GetRotation();
+	}
+	/** Place d'un os au repos, repère du composant. */
+	FVector ReposComposant(const USkeletalMeshComponent* S, const FName Os)
+	{
+		const FReferenceSkeleton& R = S->GetSkeletalMeshAsset()->GetRefSkeleton();
+		FTransform T = FTransform::Identity;
+		for (int32 I = R.FindBoneIndex(Os); I != INDEX_NONE; I = R.GetParentIndex(I)) T = T * R.GetRefBonePose()[I];
+		return T.GetLocation();
+	}
 	bool Couple(const TSharedPtr<FJsonObject>& O, const TCHAR* Cle, FVector& Out)
 	{
 		const TArray<TSharedPtr<FJsonValue>>* A = nullptr;
@@ -147,7 +162,7 @@ bool UVCObjetsSousSysteme::Charger()
 	const TSharedPtr<FJsonObject> Sect = Lire(TEXT("objets/secteur_bayou.json"), TEXT("../../data/modeles"));
 	const TSharedPtr<FJsonObject> Gest = Lire(TEXT("objets/gestes_secteur.json"), TEXT("../../data/modeles"));
 	const TSharedPtr<FJsonObject> Plac = Lire(TEXT("objets.json"), nullptr);
-	USkeletalMesh* Perso = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("%s/Personnage/SK_Male_Adult_01"), JEU), nullptr, LOAD_NoWarn);
+	USkeletalMesh* Perso = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("%s/Personnage/SK_Female_Adult_01"), JEU), nullptr, LOAD_NoWarn);
 	if (!Sect || !Gest || !Plac || !Perso)
 	{
 		UE_LOG(LogVCObjets, Warning, TEXT("objets du secteur absents (catalogue %d, gestes %d, placement %d, personnage %d) : unreal/scripts/modeles.py"),
@@ -638,6 +653,12 @@ bool UVCObjetsSousSysteme::Lancer(int32 I, const FString& Geste, bool bAligner)
 		PoidsMain[0] = PoidsMain[1] = 0.f;
 		Inter->Bras(0.f, FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector, FRotator::ZeroRotator, FRotator::ZeroRotator);
 	}
+	if (O.Genre == TEXT("siege") && O.Acteur.IsValid())
+	{
+		// toute la collision, pas seulement celle de la capsule : sinon la pose des pieds de Camille voit l'assise et la hisse debout dessus
+		O.Acteur->SetActorEnableCollision(false);
+		SiegeIgnore = O.Acteur.Get();
+	}
 	P->GetCharacterMovement()->StopMovementImmediately();
 	P->GetCharacterMovement()->DisableMovement();
 	Etat = EEtat::Approche;
@@ -650,12 +671,33 @@ void UVCObjetsSousSysteme::Commencer()
 	UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	USkeletalMeshComponent* M = P && Inter ? Inter->GesteDebut(UVCGesteAnim::StaticClass()) : nullptr;
 	if (!M) { Noter(TEXT("mannequin occupé")); Lacher(); return; }
+	Mannequin = M;
 	M->AddTickPrerequisiteComponent(Source);
 	Scene = P->GetMesh()->GetComponentTransform();
 	Source->SetWorldTransform(Scene);
 	Etat = EEtat::Geste;
 	if (UVCGesteAnim* A = Cast<UVCGesteAnim>(M->GetAnimInstance())) A->Reporter(Source, 1.f);
 	Noter(TEXT("geste ") + GesteCourant);
+}
+
+namespace
+{
+	bool VCTient(const FVCCatalogue& C, const FTransform& Obj, const FVector& Paume)
+	{
+		for (const auto& Pr : C.Prises)
+			if (Pr.Key.StartsWith(TEXT("main_")) || Pr.Key == TEXT("moraillon") || Pr.Key == TEXT("molette") || Pr.Key == TEXT("loquet"))
+				if (FVector::Dist(Obj.TransformPosition(Pr.Value), Paume) < 17.0) return true;
+		return false;
+	}
+
+	// la main soutient l'objet par en dessous ou par un bord : elle n'a pas de prise nommée, mais elle est contre lui
+	bool VCSurObjet(const FVCObjet& O, const FVector& Paume, double Marge)
+	{
+		const AActor* A = O.Acteur.Get();
+		if (!A) return false;
+		const FBox B = A->CalculateComponentsBoundingBoxInLocalSpace(true);
+		return B.IsValid && B.ExpandBy(Marge / FMath::Max(A->GetActorScale3D().X, 0.01)).IsInside(A->GetActorTransform().InverseTransformPosition(Paume));
+	}
 }
 
 void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
@@ -676,12 +718,9 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 	for (int32 c = 0; c < 2; ++c)
 	{
 		const FVector Po = OsSource(MAIN[c]), Do = OsSource(DOIGT[c]), Co = OsSource(COUDE[c]), Br = OsSource(BRAS[c]);
-		const FVector Paume = FMath::Lerp(Po, Do, 0.85);
-		double D = 1e9;
-		if (C) for (const auto& Pr : C->Prises)
-			if (Pr.Key.StartsWith(TEXT("main_")) || Pr.Key == TEXT("moraillon") || Pr.Key == TEXT("molette") || Pr.Key == TEXT("loquet"))
-				D = FMath::Min(D, FVector::Dist(Scene.InverseTransformPosition(Obj.TransformPosition(Pr.Value)), Paume));
-		PoidsMain[c] = FMath::FInterpConstantTo(PoidsMain[c], D < 17.0 ? 1.f : 0.f, Dt, 6.f);
+		const bool bTient = C && VCTient(*C, Obj, Scene.TransformPosition(FMath::Lerp(Po, Do, 0.85)))
+			|| Objets[I].Genre == TEXT("porter") && !bPorte && VCSurObjet(Objets[I], Scene.TransformPosition(FMath::Lerp(Po, Do, 0.85)), 9.0);
+		PoidsMain[c] = FMath::FInterpConstantTo(PoidsMain[c], bTient ? 1.f : 0.f, Dt, 6.f);
 		Poids[c] = PoidsMain[c];
 		Poignet[c] = Base.TransformPosition(Po);
 		Coude[c] = Base.TransformPosition(Co);
@@ -701,28 +740,48 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 				}
 		// et les bras de Camille elle-même, dont les proportions diffèrent encore de celles du mannequin
 		const float W = FMath::Max(Poids[0], Poids[1]);
-		// la main libre suit le mannequin du geste (avant retouche) : viser sa propre place la ferait dériver
+		// Les deux bras sont menés ensemble : celui qui ne tient rien reprend la pose du geste, lue sur le mannequin et reportée à l'épaule de
+		// Camille. Viser la propre main de Camille (déjà retouchée à l'image précédente) la figeait en l'air : le bras partait en arrière, tordu.
 		const USkeletalMeshComponent* Corps = Inter->CorpsCamille();
-		const FVector LibreG = Corps ? Corps->GetBoneLocation(TEXT("hand_l")) : Poignet[0];
-		const FVector LibreD = Corps ? Corps->GetBoneLocation(TEXT("hand_r")) : Poignet[1];
-		const FVector Lg = FMath::Lerp(LibreG, Poignet[0], double(Poids[0]));
-		const FVector Ld = FMath::Lerp(LibreD, Poignet[1], double(Poids[1]));
-		const FVector Cg = FMath::Lerp(Corps ? Corps->GetBoneLocation(TEXT("lowerarm_l")) : Coude[0], Coude[0], double(Poids[0]));
-		const FVector Cd = FMath::Lerp(Corps ? Corps->GetBoneLocation(TEXT("lowerarm_r")) : Coude[1], Coude[1], double(Poids[1]));
-		Inter->Bras(W, Lg, Ld, Cg, Cd, FRotator::ZeroRotator, FRotator::ZeroRotator);
+		const USkeletalMeshComponent* Ma = Mannequin.Get();
+		FRotator Rp[2] = { FRotator::ZeroRotator, FRotator::ZeroRotator };
+		for (int32 c = 0; c < 2 && Corps; ++c)
+		{
+			const FName Epaule = c ? TEXT("upperarm_r") : TEXT("upperarm_l"), Avant = c ? TEXT("lowerarm_r") : TEXT("lowerarm_l"), Main = c ? TEXT("hand_r") : TEXT("hand_l");
+			// poignet : droit au repos, sinon la flexion qu'il a sur le mannequin
+			Rp[c] = ReposLocal(Corps, Main).Rotator();
+			if (!Ma) continue;
+			Rp[c] = (Ma->GetSocketQuaternion(Avant).Inverse() * Ma->GetSocketQuaternion(Main) * ReposLocal(Ma, Main).Inverse() * ReposLocal(Corps, Main)).Rotator();
+			const FVector Me = Ma->GetBoneLocation(Epaule), Mc = Ma->GetBoneLocation(Avant), Mp = Ma->GetBoneLocation(Main);
+			const FVector Ce = Corps->GetBoneLocation(Epaule);
+			const FVector Lc = Ce + (Mc - Me) * (FVector::Dist(Corps->GetBoneLocation(Avant), Ce) / FMath::Max(FVector::Dist(Mc, Me), 1.0));
+			const FVector Lp = Lc + (Mp - Mc) * (FVector::Dist(Corps->GetBoneLocation(Main), Corps->GetBoneLocation(Avant)) / FMath::Max(FVector::Dist(Mp, Mc), 1.0));
+			// La jupe et les hanches de Camille débordent celles du mannequin : la main libre passe un peu plus au large. Au premier tiers de seconde
+			// le mannequin n'a pas encore pris la pose (bras écartés) : la main part de sa place pendante.
+			const FVector Pend = Ce + P->GetActorRightVector() * (c ? 8.0 : -8.0) + P->GetActorForwardVector() * 3.0 - FVector(0, 0, 50.0);
+			const double Debut = Etat == EEtat::Geste ? FMath::SmoothStep(0.f, 0.35f, TGeste) : 1.f;
+			Poignet[c] = FMath::Lerp(FMath::Lerp(Pend, Lp + P->GetActorRightVector() * (c ? 3.0 : -3.0), Debut), Poignet[c], double(Poids[c]));
+			Coude[c] = FMath::Lerp(Lc, Coude[c], double(Poids[c]));
+		}
+		Inter->Bras(W, Poignet[0], Poignet[1], Coude[0], Coude[1], Rp[0], Rp[1]);
 		return;
 	}
-	// portage en marchant : seuls les bras suivent le geste, la marche reste celle du jeu ; la main libre pend sous son épaule
-	const USkeletalMeshComponent* M = P->GetMesh();
+	// portage en marchant : seuls les bras suivent le geste, la marche reste celle du jeu ; la main libre pend sous son épaule et balance un peu
+	const USkeletalMeshComponent* M = Inter->CorpsCamille() ? Inter->CorpsCamille() : P->GetMesh();
+	const FVector Av = P->GetActorForwardVector();
+	FRotator Rp[2];
 	for (int32 c = 0; c < 2; ++c)
 	{
+		Rp[c] = ReposLocal(M, c ? TEXT("hand_r") : TEXT("hand_l")).Rotator();
 		if (Poids[c] > 0.5f) continue;
-		const FVector Epaule = M->GetSocketLocation(c ? TEXT("upperarm_r") : TEXT("upperarm_l"));
-		const FVector Dehors = P->GetActorRightVector() * (c ? 9.0 : -9.0);
-		Coude[c] = Epaule + Dehors * 0.8 - P->GetActorForwardVector() * 3.0 - FVector(0, 0, 27.0);
-		Poignet[c] = Epaule + Dehors + P->GetActorForwardVector() * 2.0 - FVector(0, 0, 51.0);
+		const FVector Epaule = M->GetBoneLocation(c ? TEXT("upperarm_r") : TEXT("upperarm_l"));
+		const FVector Dehors = P->GetActorRightVector() * (c ? 8.0 : -8.0);
+		// à l'opposé du pied du même côté
+		const double Bal = FMath::Clamp(-0.3 * FVector::DotProduct(M->GetBoneLocation(c ? TEXT("foot_r") : TEXT("foot_l")) - M->GetBoneLocation(TEXT("pelvis")), Av), -12.0, 12.0);
+		Coude[c] = Epaule + Dehors * 0.6 + Av * (Bal * 0.5 - 2.0) - FVector(0, 0, 27.0);
+		Poignet[c] = Epaule + Dehors + Av * (Bal + 3.0) - FVector(0, 0, 50.0);
 	}
-	Inter->Bras(1.f, Poignet[0], Poignet[1], Coude[0], Coude[1], FRotator::ZeroRotator, FRotator::ZeroRotator);
+	Inter->Bras(1.f, Poignet[0], Poignet[1], Coude[0], Coude[1], Rp[0], Rp[1]);
 }
 
 void UVCObjetsSousSysteme::Lacher()
@@ -765,6 +824,7 @@ void UVCObjetsSousSysteme::Terminer()
 	{
 		Porte_ = Courant;
 		TPorte = 0.f;
+		Buste = FVector::ZeroVector;
 	}
 	if (bPoser)
 	{
@@ -811,6 +871,19 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 	TickEssai(Dt);
 	if (!bActif) return;
 	Proposer();
+	if (AActor* A = SiegeIgnore.Get(); A && Etat == EEtat::Libre)
+	{
+		// La collision du siège revient quand la capsule s'en est écartée, mesuré sur sa boîte (un siège sans collision ne se recouvre pas).
+		const UCapsuleComponent* Cap = P->GetCapsuleComponent();
+		const FBox B = A->CalculateComponentsBoundingBoxInLocalSpace(true);
+		const FTransform T = A->GetActorTransform();
+		const FVector Pres = T.TransformPosition(B.GetClosestPointTo(T.InverseTransformPosition(P->GetActorLocation())));
+		if (!B.IsValid || FVector::Dist2D(Pres, P->GetActorLocation()) > Cap->GetScaledCapsuleRadius() + 4.f)
+		{
+			A->SetActorEnableCollision(true);
+			SiegeIgnore.Reset();
+		}
+	}
 	if (PC->WasInputKeyJustPressed(EKeys::R) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) Action(true);
 
 	if (Etat == EEtat::Approche)
@@ -842,6 +915,9 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 		// boucle assise ; un objet sans geste de boucle (pirogue) garde la première pose du geste indiqué
 		if (Etat == EEtat::Boucle) TGeste = G->bBoucle ? FMath::Fmod(TGeste, G->Duree) : 0.f;
 		Evaluer(*C, GesteCourant, FMath::Min(TGeste, G->Duree));
+		// geste commencé l'objet en main : on repart du décalage d'épaule du portage et on le résorbe, sinon l'objet saute de 15 cm
+		const FTransform Scene0 = Scene;                  // rendu avant Terminer/Action, qui posent la scène du geste suivant
+		if (Porte_ == Courant) Scene.AddToTranslation(Buste * (1.0 - FMath::SmoothStep(0.f, 0.6f, TGeste)));
 		Source->SetWorldTransform(Scene);
 		const bool bMobile = O.Genre == TEXT("porter") || O.Genre == TEXT("usage") && Texte(O.Regle, TEXT("r")).Contains(TEXT("basculer"));
 		if (bMobile)
@@ -859,6 +935,7 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 			if (E == TEXT("flamme")) { O.bAllume = true; if (UPointLightComponent* L = O.Lumiere.Get()) L->SetVisibility(true); }
 		}
 		Mains(Scene, Dt, false);
+		Scene = Scene0;
 		if (Etat == EEtat::Boucle)
 		{
 			static const FKey MARCHE[] = { EKeys::Z, EKeys::W, EKeys::S, EKeys::Q, EKeys::A, EKeys::D, EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right };
@@ -884,6 +961,32 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 		TPorte = V > 10.f || bLeve ? FMath::Fmod(TPorte + Dt * (bLeve ? 1.f : FMath::Clamp(V / 120.f, 0.6f, 1.6f)), Ge->Duree) : FMath::FInterpTo(TPorte, 0.f, Dt, 3.f);
 		Evaluer(*C, G, TPorte);
 		Scene = P->GetMesh()->GetComponentTransform();
+		// L'objet suit l'épaule qui le porte, à la longueur du bras près : Camille n'a ni les épaules ni les bras du personnage du geste. Placé sur
+		// le repère du geste, il obligeait le coude à partir en arrière (lanterne, nasse) ou passait devant le visage au départ en fente (caisse).
+		if (const UVCInteractionSousSysteme* Inter = W->GetSubsystem<UVCInteractionSousSysteme>())
+			if (const USkeletalMeshComponent* Corps = Inter->CorpsCamille())
+			{
+				const FTransform Obj = ObjetRel(*C) * Scene;
+				FVector Somme = FVector::ZeroVector;
+				int32 n = 0;
+				for (int32 c = 0; c < 2; ++c)
+				{
+					const FVector Ep = OsSource(c ? TEXT("Bip01-R-UpperArm") : TEXT("Bip01-L-UpperArm")), Co = OsSource(c ? TEXT("Bip01-R-Forearm") : TEXT("Bip01-L-Forearm"));
+					const FVector Po = OsSource(c ? TEXT("Bip01-R-Hand") : TEXT("Bip01-L-Hand")), Do = OsSource(c ? TEXT("Bip01-R-Finger2") : TEXT("Bip01-L-Finger2"));
+					if (!VCTient(*C, Obj, Scene.TransformPosition(FMath::Lerp(Po, Do, 0.85)))) continue;
+					const FVector CEp = Corps->GetBoneLocation(c ? TEXT("upperarm_r") : TEXT("upperarm_l")), CCo = Corps->GetBoneLocation(c ? TEXT("lowerarm_r") : TEXT("lowerarm_l"));
+					const double Bras = FVector::Dist(CEp, CCo) + FVector::Dist(CCo, Corps->GetBoneLocation(c ? TEXT("hand_r") : TEXT("hand_l")));
+					const double Source_ = FVector::Dist(Ep, Co) + FVector::Dist(Co, Po);
+					const FVector PoW = Scene.TransformPosition(Po);
+					Somme += CEp + (PoW - Scene.TransformPosition(Ep)) * (Bras / FMath::Max(Source_, 1.0)) - PoW;
+					++n;
+				}
+				if (n)
+				{
+					Buste = FMath::VInterpTo(Buste, (Somme / n).GetClampedToMaxSize(30.0), Dt, 9.f);
+					Scene.AddToTranslation(Buste);
+				}
+			}
 		Source->SetWorldTransform(Scene);
 		FTransform T = ObjetRel(*C) * Scene;
 		T.SetScale3D(O.Place.GetScale3D());

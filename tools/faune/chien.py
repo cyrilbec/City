@@ -21,6 +21,7 @@ Q = C.rz(90)                     # -y -> +x
 TAU = 2 * math.pi
 rot, rx, rz, rad, mele, lisse, PATTES = A.rot, A.rx, A.rz, A.rad, A.mele, A.lisse, A.PATTES
 J_QUEUE = ("queue1", "queue2", "queue3", "queue4", "queue5")
+COLLIER_HAUT, COLLIER_BOUCLE = .012, -32.         # m au-dessus de cou2 le long du cou ; angle de la boucle (degrés, 90 = nuque)
 OEIL = (.0462, -.5510, .6298)                # centre de l'oeil gauche dans le repère du labrador (mesuré sur sa texture)
 
 
@@ -122,64 +123,160 @@ class Chien:
         ventre = C.lisse(.02, .30, V[:, 1]) * C.lisse(.40, .30, V[:, 2]) * tronc
         V[:, 2] += .025 * ventre                                                             # ventre remonté
 
-    # ------------------------------------------------------------- collier serré au cou
+    # ------------------------------------------------------------- collier de cuir
     def _collier(self):
-        """animaux.py pose la sangle au rayon moyen du cou, oreilles comprises : ici elle flottait, un arceau devant le poitrail.
-        Chaque section est ramenée sur la peau par un rayon parti de l'axe du cou (sans les oreilles) ; l'anneau de laisse suit."""
+        """La sangle d'animaux.py (bourrelet rond, bas sur le poitrail) se lisait comme un tuyau lâche : elle est refaite ici. Sangle plate
+        de 3 cm à arêtes franches, haut sur le cou, posée sur la peau par des rayons partis de l'axe du cou (sans les oreilles) ; coutures
+        dans la texture, boucle à ardillon et son passant, anneau de laisse sur la nuque, médaille sous la gorge."""
         from mathutils import Vector
         from mathutils.bvhtree import BVHTree
         M = self.M
-        idx = sorted({i for f in M.F if f[2] == "collier" for i in f[0]})
-        n = 40                                                   # sections de la sangle : 4 sommets chacune (voir animaux.collier)
-        if len(idx) < 4 * n:
-            return
-        bande = np.array(idx[:4 * n])
+        # l'ancienne sangle et ses sommets s'en vont
+        faces_g = [f for f in M.F if f[2] != "collier"]
+        util = sorted({i for f in faces_g for i in f[0]})
+        rang = {v: k for k, v in enumerate(util)}
+        M.V, M.W = M.V[util], M.W[util]
+        M.F = [([rang[i] for i in f[0]], f[1], f[2]) for f in faces_g]
         oreilles = M.W[:, [k for k, o in enumerate(M.os) if o.startswith("oreille")]].sum(1)
         faces = [list(f[0]) for f in M.F if f[2] == "corps" and oreilles[list(f[0])].max() < .25]
         arbre = BVHTree.FromPolygons([Vector(v) for v in M.V], faces)
-        C0 = M.V[bande].mean(0)
-        d = M.J["cou2"] - M.J["cou1"]
-        d = d / np.linalg.norm(d)
-        avant = M.V[bande].copy()
-        rayons = np.full((n, 2), np.nan)
-        for k in range(n):
-            for j, (dedans, dehors) in enumerate(((0, 1), (3, 2))):
-                p = M.V[bande[4 * k + dehors]]
-                A_ = C0 + d * float((p - C0) @ d)
-                u = (p - A_) / np.linalg.norm(p - A_)
-                lieu = arbre.ray_cast(Vector(A_), Vector(u), .3)[0]
-                r0 = float(np.linalg.norm(p - A_))
-                r1 = float((np.array(lieu) - A_) @ u) if lieu is not None else r0
-                rayons[k, j] = r1 if r1 < r0 + .03 else r0          # à la gorge la peau passait par-dessus la sangle
-        rayons = np.where(np.isnan(rayons), np.nanmedian(rayons, 0), rayons)
-        peau = rayons.copy()
-        for _ in range(3):                                       # un cuir ne fait pas de crans
-            rayons = .5 * rayons + .25 * (np.roll(rayons, 1, 0) + np.roll(rayons, -1, 0))
-        rayons = np.maximum(rayons, peau - .001)
-        for k in range(n):
-            for j, (dedans, dehors) in enumerate(((0, 1), (3, 2))):
-                for coin, ep in ((dedans, -.003), (dehors, .0062)):
-                    i = bande[4 * k + coin]
-                    p = M.V[i]
-                    A_ = C0 + d * float((p - C0) @ d)
-                    u = (p - A_) / np.linalg.norm(p - A_)
-                    M.V[i] = A_ + u * (rayons[k, j] + ep)
-        kn = n // 4                                              # nuque : l'anneau et le point d'attache suivent
-        ecart = (M.V[bande[4 * kn + 1]] + M.V[bande[4 * kn + 2]] - avant[4 * kn + 1] - avant[4 * kn + 2]) / 2
-        M.V[idx[4 * n:]] += ecart
-        if getattr(M, "attache", None):
-            M.attache = (M.attache[0], M.attache[1] + ecart)
-        # les poids venaient aussi des oreilles, qui pendent contre le cou : en mouvement la sangle les suivait et bâillait
-        orl = [k for k, o in enumerate(M.os) if o.startswith("oreille")]
         src = np.array(sorted({i for f in faces for i in f}))
-        for i in idx:
-            q = M.V[i] if i in set(idx[:4 * n]) else M.V[bande[4 * kn + 1]]          # l'anneau suit la nuque d'un bloc
+        orl = [k for k, o in enumerate(M.os) if o.startswith("oreille")]
+
+        d = M.J["tete"] - M.J["cou1"]
+        d = d / np.linalg.norm(d)
+        C0 = M.J["cou2"] + d * COLLIER_HAUT
+        e1 = np.array((1., 0, 0))
+        e2 = np.cross(d, e1)
+        e2 = e2 if e2[2] > 0 else -e2
+        larg, ep, n = .030, .0042, 72
+        radial = lambda a: e1 * math.cos(a) + e2 * math.sin(a)
+
+        def rayon(a, t):
+            lieu = arbre.ray_cast(Vector(C0 + d * t), Vector(radial(a)), .3)[0]
+            return float(np.linalg.norm(np.array(lieu) - (C0 + d * t))) if lieu is not None else np.nan
+
+        R = np.array([[rayon(TAU * k / n, t) for t in (-larg / 2, 0., larg / 2)] for k in range(n)])
+        R = np.where(np.isnan(R), np.nanmedian(R, 0), R)
+        # un cuir tendu passe sur les creux sans les suivre : enveloppe des bosses, puis lissage (sinon le bord du bas fait des dents à la gorge)
+        R = np.maximum(R, np.max([np.roll(R, k, 0) for k in (-2, -1, 1, 2)], 0) - .002)
+        brut = R.copy()
+        for _ in range(16):
+            R = .5 * R + .25 * (np.roll(R, 1, 0) + np.roll(R, -1, 0))
+            R = .7 * R + .3 * R.mean(1, keepdims=True)           # et reste plat en largeur
+        R = np.maximum(R, brut - .0015)
+        for _ in range(3):
+            R = .5 * R + .25 * (np.roll(R, 1, 0) + np.roll(R, -1, 0))
+
+        def pt(a, t, e):
+            x = (a % TAU) / TAU * n
+            k, f_ = int(x) % n, x - int(x)
+            r = R[k] * (1 - f_) + R[(k + 1) % n] * f_
+            return C0 + d * t + radial(a) * (np.interp(t, (-larg / 2, 0., larg / 2), r) + e)
+
+        V, F, anc = [], [], []                                   # anc : point dont chaque sommet prend les poids
+
+        def ajoute(Vs, Fs, mat, ancre=None):
+            base = len(V)
+            V.extend(Vs)
+            anc.extend([ancre] * len(Vs) if ancre is not None else Vs)
+            for q, uv in Fs:
+                F.append(([base + i for i in q], uv, mat))
+
+        # la sangle : quatre pans aux sommets propres (arêtes franches malgré le lissage)
+        pans = ([(-larg / 2, ep, .03), (0., ep + .0007, .5), (larg / 2, ep, .97)],          # dessus
+                [(larg / 2, ep, .97), (larg / 2, -.0015, .999)],
+                [(larg / 2, -.0015, .999), (-larg / 2, -.0015, .001)],
+                [(-larg / 2, -.0015, .001), (-larg / 2, ep, .03)])
+        for pan in pans:
+            m = len(pan)
+            Vs = [pt(TAU * k / n, t, e) for k in range(n + 1) for t, e, _ in pan]
+            Fs = []
+            for k in range(n):
+                for j in range(m - 1):
+                    q = [k * m + j, (k + 1) * m + j, (k + 1) * m + j + 1, k * m + j + 1]
+                    Fs.append((q, [(k / n, pan[j][2]), ((k + 1) / n, pan[j][2]), ((k + 1) / n, pan[j + 1][2]), (k / n, pan[j + 1][2])]))
+            ajoute(Vs, Fs, "collier")
+
+        def tige(chemin, r, mat, ancre, ferme=False, ns=6):
+            P_ = np.array(chemin)
+            m = len(P_)
+            Vs = []
+            for i in range(m):
+                t = P_[(i + 1) % m if ferme else min(i + 1, m - 1)] - P_[(i - 1) % m if ferme else max(i - 1, 0)]
+                t = t / np.linalg.norm(t)
+                u = np.cross(t, (.31, .53, .79))
+                u /= np.linalg.norm(u)
+                v_ = np.cross(t, u)
+                Vs += [P_[i] + (u * math.cos(TAU * j / ns) + v_ * math.sin(TAU * j / ns)) * r for j in range(ns)]
+            Fs = [([i * ns + j, i * ns + (j + 1) % ns, ((i + 1) % m) * ns + (j + 1) % ns, ((i + 1) % m) * ns + j], [(.5, .5)] * 4)
+                  for i in range(m if ferme else m - 1) for j in range(ns)]
+            ajoute(Vs, Fs, mat, ancre)
+
+        # boucle : cadre rectangulaire plus large que la sangle, ardillon, passant de cuir
+        ab = math.radians(COLLIER_BOUCLE)
+        r_ab = float(np.linalg.norm(pt(ab, 0, 0) - C0))
+        da = .017 / r_ab
+        ancre = pt(ab, 0, ep)
+        h = larg / 2 + .0045
+        cadre = []
+        for a_, t in ((-da, -h), (da, -h), (da, h), (-da, h)):
+            cadre.append((a_, t))
+        chemin = []
+        for i in range(4):
+            (a0, t0), (a1, t1) = cadre[i], cadre[(i + 1) % 4]
+            chemin += [pt(ab + a0 + (a1 - a0) * u, t0 + (t1 - t0) * u, 0) + radial(ab + a0 + (a1 - a0) * u) * (ep + .0030) for u in (0, .12, .5, .88)]
+        tige(chemin, .0024, "boucle", ancre, ferme=True)
+        tige([pt(ab - da, 0, ep + .0032), pt(ab, 0, ep + .0050), pt(ab + da * 1.25, 0, ep + .0034)], .0017, "boucle", ancre)
+        ap = ab + da + .016 / r_ab
+        for t0, t1, e0, e1_, uv in ((-larg / 2 - .0015, larg / 2 + .0015, ep + .0024, ep + .0024, .5),):
+            Vs, Fs = [], []
+            for k, a_ in enumerate((ap - .005 / r_ab, ap + .005 / r_ab)):
+                Vs += [pt(a_, t0, -.001), pt(a_, t0, e0), pt(a_, 0, e1_ + .0006), pt(a_, t1, e0), pt(a_, t1, -.001)]
+            for j in range(4):
+                Fs.append(([j, 5 + j, 6 + j, j + 1], [(.11, .5), (.13, .5), (.13, .55), (.11, .55)]))
+            Fs += [([0, 1, 2, 3], [(.1, .5)] * 4), ([8, 7, 6, 5], [(.1, .5)] * 4)]
+            ajoute(Vs, Fs, "collier", pt(ap, 0, ep))
+
+        # anneau de laisse sur la nuque
+        an = math.pi / 2
+        base = pt(an, 0, ep)
+        cen = base + radial(an) * .0105
+        tige([cen + (e1 * math.cos(TAU * i / 14) + radial(an) * math.sin(TAU * i / 14)) * .0115 for i in range(14)], .0021, "boucle", base, ferme=True)
+        M.attache = ("cou2", cen + radial(an) * .010)
+
+        # médaille : petit anneau et disque, sous la gorge ; elle pend à la verticale, face en avant
+        ag = -math.pi / 2
+        g = pt(ag, larg * .25, ep)
+        bas = np.array((0, 0, -1.))
+        avant = np.array((0, -1., 0))
+        tige([g + bas * .006 + (bas * math.cos(TAU * i / 10) + avant * math.sin(TAU * i / 10)) * .0065 for i in range(10)], .0012, "boucle", g, ferme=True, ns=5)
+        c = g + bas * .0225 + avant * .002
+        m = 18
+        Vs = [c + avant * .0014, c - avant * .0014]
+        Vs += [c + (e1 * math.cos(TAU * i / m) + bas * math.sin(TAU * i / m)) * .0125 + avant * s_ * .0010 for s_ in (1, -1) for i in range(m)]
+        Fs = []
+        for i in range(m):
+            j = (i + 1) % m
+            Fs += [([0, 2 + j, 2 + i], [(.5, .5)] * 3), ([1, 2 + m + i, 2 + m + j], [(.5, .5)] * 3), ([2 + i, 2 + j, 2 + m + j, 2 + m + i], [(.5, .5)] * 4)]
+        ajoute(Vs, Fs, "boucle", g)
+
+        # sens des faces : vers l'extérieur de chaque pièce
+        V = np.array(V)
+        anc = np.array(anc)
+        W = np.zeros((len(V), len(M.os)))
+        for i, q in enumerate(anc):
             dd = ((M.V[src] - q) ** 2).sum(1)
             vs = np.argsort(dd)[:8]
             w = np.exp(-dd[vs] / .0006) + 1e-9
             poids = (M.W[src[vs]] * w[:, None]).sum(0) / w.sum()
             poids[orl] = 0
-            M.W[i] = poids / poids.sum()
+            W[i] = poids / poids.sum()
+        base_i = len(M.V)
+        M.V = np.concatenate([M.V, V])
+        M.W = np.concatenate([M.W, W])
+        M.F += [([base_i + i for i in q], uv, mat) for q, uv, mat in F]
+        self.faces_collier = (base_i, len(M.F) - len(F), len(M.F))
 
     # ------------------------------------------------------------- objet, matières, textures
     def construit_objet(self, ao, dossier):
@@ -193,7 +290,7 @@ class Chien:
         ims = self._images()
         td = dossier / "textures"
         mats = self._textures(ims, td)
-        noms = sorted({f[2] for f in M.F}, key=lambda n: n != "corps")
+        noms = sorted({f[2] for f in M.F}, key=lambda n: (n != "corps", n != "collier", n))
         for n in noms:
             me.materials.append(mats[n])
         me.polygons.foreach_set("material_index", [noms.index(f[2]) for f in M.F])
@@ -257,20 +354,36 @@ class Chien:
         orm[..., 1] = .80 - .48 * (1 - poil) * fait
         io_ = O.image(f"T_{self.ident}_orm", orm[::-1], td, True)
         corps = O.matiere(f"MI_{self.ident}", couleurs["gris"], inor, io_)
-        cuir = np.zeros((64, 64, 3), "f")
+        # cuir fauve patiné : grain, bords assombris, deux coutures au fil clair (u : tour du cou, v : largeur de la sangle)
         r = np.random.default_rng(11)
-        cuir[:] = np.array((.20, .10, .05), "f") * (.8 + .4 * r.random((64, 64, 1)))
-        cuir[:6] = cuir[-6:] = (.45, .33, .20)
-        cuir[-1:, :] = (.55, .50, .42)
+        L_, H_ = 512, 64
+        grain = r.random((H_ // 4, L_ // 4)).repeat(4, 0).repeat(4, 1)
+        grain = .6 * grain + .4 * r.random((H_, L_))
+        cuir = np.empty((H_, L_, 3), "f")
+        cuir[:] = np.array((.27, .13, .055), "f")
+        cuir *= (.80 + .40 * grain)[:, :, None]
+        v_ = (np.arange(H_) + .5) / H_
+        cuir *= (1 - .55 * np.clip((np.abs(v_ - .5) - .40) / .07, 0, 1))[:, None, None]
+        for y in (int(.17 * H_), int(.83 * H_)):
+            cuir[y - 2:y + 3] *= .72                              # le sillon de la couture
+            for x in range(0, L_, 9):
+                cuir[y - 1:y + 1, x:x + 6] = (.66, .55, .36)
         ic = O.image(f"T_{self.ident}_collier", cuir, td)
-        mc = bpy.data.materials.new(f"MI_{self.ident}_collier")
-        mc.use_nodes = True
-        t = mc.node_tree.nodes.new("ShaderNodeTexImage")
-        t.image = ic
-        b = mc.node_tree.nodes["Principled BSDF"]
-        mc.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
-        b.inputs["Roughness"].default_value = .5
-        return {"corps": corps, "collier": mc}
+        mats = {"corps": corps}
+        for nom, coul, rug, metal in (("collier", None, .48, 0.), ("boucle", (.45, .30, .11, 1.), .36, 1.)):
+            mc = bpy.data.materials.new(f"MI_{self.ident}_{nom}")
+            mc.use_nodes = True
+            b = mc.node_tree.nodes["Principled BSDF"]
+            if coul is None:
+                t = mc.node_tree.nodes.new("ShaderNodeTexImage")
+                t.image = ic
+                mc.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
+            else:
+                b.inputs["Base Color"].default_value = coul
+            b.inputs["Roughness"].default_value = rug
+            b.inputs["Metallic"].default_value = metal
+            mats[nom] = mc
+        return mats
 
     def _catahoula(self, base, P, poil, robe):
         """Robe léopard, dessinée dans l'espace (repère du labrador : regarde -y) puis multipliée par le grain du poil d'origine."""
@@ -986,6 +1099,7 @@ class Chien:
         return [("profil", "debout", 0, (0, -1, .08), c, 4.0), ("trois quarts avant", "debout", 0, (.8, -.6, .28), c, 4.0), ("face", "debout", 0, (1, -.02, .12), c, 3.6),
                 ("trois quarts arriere", "debout", 0, (-.75, .6, .45), c, 4.0), ("tete", "debout", 0, (.55, -.83, .10), t + np.array((.07, 0, .02)), 1.1),
                 ("tete face", "debout", 0, (1, -.3, .10), t + np.array((.05, 0, .02)), 1.1), ("dessus", "debout", 0, (.05, -.2, 1), c, 3.8),
+                ("collier de cote", "debout", 0, (.12, -1, .12), t + np.array((-.09, 0, -.07)), .75), ("collier dessous", "debout", 0, (.9, -.45, -.12), t + np.array((-.07, 0, -.09)), .8), ("collier dessus", "debout", 0, (.1, -.45, 1), t + np.array((-.10, 0, -.02)), .8), ("collier boucle", "debout", 0, (.35, 1, .02), t + np.array((-.08, 0, -.07)), .7),
                 ("assis", "assis", 0, (.75, -.65, .2), c, 3.6), ("galop", "galop", 3, (0, -1, .06), c, 4.2),
                 ("couche", "couche", 0, (.75, -.65, .35), c * (1, 1, .5), 3.4), ("dort", "dort", 0, (.45, -.89, .25), c * (1, 1, .4) + np.array((.14, 0, 0)), 3.3), ("mort", "mort", 48, (.3, -.8, .55), c * (1, 1, .4), 3.6)]
 
