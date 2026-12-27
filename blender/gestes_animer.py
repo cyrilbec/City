@@ -22,6 +22,8 @@ RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 import gestes as G  # noqa: E402
 import passants  # noqa: E402
+import roulis
+import souple  # noqa: E402
 
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
@@ -210,6 +212,7 @@ class Scene:
 
     def __init__(self, rig, fiche, geste):
         self.rig, self.fiche, self.g = rig, fiche, geste
+        self.roule, self._reglages, self._demandes = roulis.concerne(fiche), None, None
         self.os = {o["nom"]: o for o in fiche["os"]}
         t = fiche["tir_et_effets"]
         bouche = Vector(t["bouche"]["m"]) if "bouche" in t else Vector((.2, 0, .04))
@@ -324,6 +327,24 @@ class Scene:
         a, b, w = entre([(k[0], Vector(k[1:1 + n]), "doux") for k in cles], t)
         return a + (b - a) * w
 
+    def reglage(self, c, t):
+        """Roulis de la main, biais et pivot du coude à l'instant t ; choisis une fois sur tout le geste."""
+        if self._reglages is None:
+            ref = roulis.repos(self.rig)
+            couts = {"d": [], "g": []}
+            self._demandes = {}
+            for k in range(max(2, round(self.g["duree_s"] * G.IPS) + 1)):
+                self.a_l_instant(k / G.IPS)
+                for c_, v in self._demandes.items():
+                    couts[c_].append(roulis.couts(self.rig, ref[c_], c_, *v))
+            self._demandes = None
+            self._reglages = {c_: roulis.chemin(v, self.g["boucle"]) for c_, v in couts.items()}
+        j = self._reglages[c]
+        u = min(max(t * G.IPS, 0), len(j) - 1)
+        i = int(u)
+        k = min(i + 1, len(j) - 1)
+        return [a + (b - a) * (u - i) for a, b in zip(j[i], j[k])]
+
     def a_l_instant(self, t):
         rig, g, R = self.rig, self.g, self.rig.r
         post = self.posture(t)
@@ -365,7 +386,7 @@ class Scene:
             elif n in jambes:
                 c = jambes[n]
                 place(n)
-                cible = Vector(post[f"pied_{c}"])
+                cible = Vector(post[f"pied_{c}"]) + Z * post.get("talon", 0)      # talon levé : la cheville monte, les orteils restent
                 S = P[n]
                 genou, cheville, pole = rig.deux_os(S, cible, rig.L[c][2], rig.L[c][3], Vector(post["genou"]).normalized())
                 rd = rig.P[R[f"jambe_{c}"]] - rig.P[n]
@@ -379,7 +400,7 @@ class Scene:
                 place(n, vers(rd, X, cheville - P[n], pole) @ rig.Q[n])
             elif n in pieds:
                 c = pieds[n]
-                pointe = 75 if post["bascule"] > 45 else min(75, max(0, (post[f"pied_{c}"][2] - rig.P[n].z - .012) * 2600))
+                pointe = max(75 * min(max((post["bascule"] - 40) / 30, 0), 1), min(75, max(0, (post[f"pied_{c}"][2] - rig.P[n].z - .012) * 2600)), post.get("pointe", 0))
                 place(n, Quaternion(Z, math.radians(post.get(f"tourne_{c}", 0))) @ Quaternion(Y, math.radians(pointe)) @ rig.Q[n])
             else:
                 place(n)
@@ -451,8 +472,9 @@ class Scene:
                 n = al.cross(f) if c == "d" else f.cross(al)
                 if cote:
                     avance, creux = G.PAUMES.get(k["forme"], (.72, .028))
-                    pt = obj_p + obj_q @ pt - f * (paume * avance) - n * creux
-                return pt, vers(f_r, a_r, f, al), G.MAINS[k["forme"]], cote
+                    tenu = obj_p + obj_q @ pt
+                    pt = tenu - f * (paume * avance) - n * creux
+                return pt, vers(f_r, a_r, f, al), G.MAINS[k["forme"]], cote, tenu if cote else pt
             u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g[nom_cles]], t)
             e0, e1 = etat(u), etat(v)
             S_ = P[rig.parent[R[f"bras_{c}"]]] + Q[rig.parent[R[f"bras_{c}"]]] @ rig.off[R[f"bras_{c}"]]
@@ -470,7 +492,7 @@ class Scene:
                 butee = .05 if poignee else self.points["prise"].x + self.point("main_gauche").x - (.13 - .05 * epaule)
                 while (e[0] - axe * recul - S_).length > porte and recul < butee:
                     recul += .01
-                return (e[0] - axe * recul,) + e[1:]
+                return (e[0] - axe * recul,) + e[1:4] + (e[4] - axe * recul,)
             e0, e1 = glisse(u, e0), glisse(v, e1)
             poignet, q_main = e0[0] + (e1[0] - e0[0]) * w, melange_q(e0[1], e1[1], w)
             forme = [[i + (j - i) * w for i, j in zip(x, y)] for x, y in zip(e0[2], e1[2])]
@@ -478,15 +500,40 @@ class Scene:
             signe = -1 if c == "d" else 1
             place(bras)
             S = P[bras]
+            if self.roule:                                 # main haute : la clavicule accompagne le bras
+                d_ = poignet - S
+                monte = min(max((math.degrees(d_.angle(-Z)) - 90) * .45, 0), 22)
+                if monte > .5:
+                    clav = rig.parent[bras]
+                    place(clav, Quaternion(haut @ X, math.radians(monte * signe)) @ Q[clav])
+                    place(bras)
+                    S = P[bras]
             bas_ = min(max((S.z - poignet.z) / .30, 0), 1)
             pole = Vector((-.15, signe * 1.0, -.15)).lerp(Vector((-.28, signe * .55, -.78)), bas_)
-            if post["bascule"] > 45:                       # à plat ventre, les coudes restent au sol
+            tient = e0[3] * (1 - w) + e1[3] * w             # main sur l'arme
+            if self.roule and tient > 0:                    # la place du coude tourne avec le bras : pas de bascule quand la main passe de côté
+                droit = 1 - min(max((post["bascule"] - 16) / 22, 0), 1)     # debout seulement : penché ou couché, la place habituelle
+                pole = pole.lerp(roulis.coude(S, poignet, signe), tient * droit)
+            if not self.roule and post["bascule"] > 45:    # à plat ventre, les coudes restent au sol
                 pole = Vector((-.1, signe * .8, -.6))
+            elif post["bascule"] > 55:                     # outils : on y vient sans saut
+                pole = pole.lerp(Vector((-.1, signe * .8, -.6)), min((post["bascule"] - 55) / 25, 1))
             if epaule and post["bascule"] <= 45:           # épaulé : coude droit bas et un peu écarté, coude gauche sous le fût
                 pole = pole.lerp(rot(post["lacet"]) @ Vector(EPAULE["coudes"][c]), epaule)
             if "coude" in u or "coude" in v:              # le geste dit où va le coude (main haute : le calcul par défaut le fait basculer)
                 pu, pv = (rot(post["lacet"]) @ Vector(k["coude"]) if "coude" in k else pole for k in (u, v))
                 pole = pu.lerp(pv, w)
+            if self.roule:                                 # la main tourne autour du manche, le coude pivote (roulis.py)
+                prise = e0[4] + (e1[4] - e0[4]) * w if e0[3] and e1[3] else poignet
+                if self._demandes is not None:
+                    tronc = (P[R["bassin"]], P[R["colonne"][-1]] + Vector((0, 0, .12)), .13)
+                    crane = (P[R["tete"]] + Vector((.01, 0, .05)), P[R["tete"]] + Vector((.01, 0, .09)), .105)
+                    cuisses = [(P[R[f"cuisse_{k_}"]], P[R[f"jambe_{k_}"]], .075) for k_ in "dg"]
+                    self._demandes[c] = (S.copy(), prise, poignet, q_main, pole, (tronc, crane, *cuisses), haut @ X, haut @ Z, not (e0[3] or e1[3]))
+                else:
+                    r_, b_, p_ = (v * tient for v in self.reglage(c, t))      # une main vide garde sa pose
+                    poignet, q_main = roulis.applique(rig, c, prise, poignet, q_main, r_, b_)
+                    pole = roulis.pivote(pole, S, poignet, p_)
             coude, fin, pl = rig.deux_os(S, poignet, rig.L[c][0], rig.L[c][1], pole)
             poignets[c] = (fin, q_main)
             if (fin - poignet).length > .001 and e0[3] and e1[3]:
@@ -500,6 +547,8 @@ class Scene:
             if epaule:                                  # sans os de torsion, l'avant-bras n'en prend qu'une part : le coude ne s'écrase pas
                 q_pli = (q_bras @ (rig.P[main] - rig.P[avant])).rotation_difference(fin - P[avant]) @ q_bras
                 q_av = q_av.slerp(q_pli, epaule * (1 - EPAULE["torsion"]))
+            if self.roule:                                 # la vrille de l'avant-bras suit la main : pas de bascule quand le pouce s'aligne avec lui
+                q_av = (q_main @ (rig.P[main] - rig.P[avant])).rotation_difference(fin - P[avant]) @ q_main
             place(avant, q_av @ rig.Q[avant])
             place(main, q_main @ rig.Q[main])
             for i, doigt in enumerate(R[f"doigts_{c}"]):
@@ -518,6 +567,27 @@ class Scene:
         self.poignets = poignets
         return basis, loc, (obj_p, obj_q), erreurs
 
+
+    def joints(self):
+        """Joints simulés des pièces souples, image par image (repère de l'arme) ; calculés une fois par geste."""
+        if getattr(self, "_joints", None) is None:
+            images = []
+            for k in range(max(2, round(self.g["duree_s"] * G.IPS) + 1)):
+                self.a_l_instant(k / G.IPS)
+                P, p, q = self.dernier
+                images.append((p.copy(), q.copy(), souple._capsules(P, self.rig.r)))
+            self._joints = souple.simule(self.fiche, self.g, images)
+        return self._joints
+
+    def joints_a(self, t):
+        j = self.joints()
+        u = min(max(t * G.IPS, 0), len(j) - 1)
+        i = int(u)
+        k = min(i + 1, len(j) - 1)
+        return [a.lerp(b, u - i) for a, b in zip(j[i], j[k])]
+
+    def souple_a(self, t):
+        return souple.rotations(self.fiche, self.g, self.joints_a(t), t)
 
     def accessoire(self, t):
         """Flèche (ou carreau) montrée avec le geste à l'instant t, après `a_l_instant(t)` : (position du talon, rotation), ou None.
@@ -571,7 +641,7 @@ class Mesures:
         tete = (P[R["tete"]] + Vector((.01, 0, .05)), P[R["tete"]] + Vector((.01, 0, .09)), .085)
         cuisses = [(P[R[f"cuisse_{c}"]], P[R[f"jambe_{c}"]], .065) for c in "dg"]
         if sc.fiche["categorie"] != "arme_de_position":
-            for x in self.axe:
+            for x in (sc.joints_a(t)[1:] if sc.g.get("souple") else self.axe):
                 m = op + oq @ x
                 for c in (tronc, tete, *cuisses):
                     self.dedans = max(self.dedans, dans_capsule(m, *c))
@@ -592,7 +662,7 @@ class Mesures:
         return {"saut_cm": round(self.saut * 100), "saut_de": self.saut_os, "traverse_cm": round(self.dedans * 100), "glisse_cm": round(self.glisse * 100, 1)}
 
 
-def anime_arme(arme, fiche, g, t):
+def anime_arme(arme, fiche, g, t, sc=None):
     """Pièces de l'arme à l'instant t du geste (ses os ont les axes du monde au repos)."""
     squelette = next((x for x in arme if x.type == "ARMATURE"), None)
     if not squelette:
@@ -600,6 +670,9 @@ def anime_arme(arme, fiche, g, t):
     for pb in squelette.pose.bones:
         pb.rotation_mode = "QUATERNION"
         pb.rotation_quaternion, pb.location, pb.scale = Quaternion(), Vector((0, 0, 0)), Vector((1, 1, 1))
+    if g.get("souple") and sc is not None:
+        souple.pose(squelette, sc.souple_a(t))
+        return
     anim = g.get("animation_objet")
     a = fiche["animations"].get(anim["nom"]) if anim else None
     if not a:
@@ -733,6 +806,54 @@ def fbx(chemin, objets, anim):
                              colors_type="LINEAR", primary_bone_axis="Y", secondary_bone_axis="X", mesh_smooth_type="FACE")
 
 
+def exporte_souple(glb, sortie, modele, gestes):
+    """Les pièces souples de l'arme, un clip par geste (mêmes noms et mêmes durées que ceux du personnage)."""
+    avant = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    neufs = [x for x in bpy.data.objects if x not in avant]
+    squelette = next(x for x in neufs if x.type == "ARMATURE")
+    squelette.animation_data_clear()
+    for pb in squelette.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    faites = []
+    for ident, suite in gestes:
+        images = []
+        for rot_ in suite:
+            souple.pose(squelette, rot_)
+            images.append(({n: squelette.pose.bones[n].rotation_quaternion.copy() for n in rot_}, {}))
+        act = bpy.data.actions.new(f"{modele}_arme__{ident}")
+        slot = act.slots.new(id_type="OBJECT", name="arme")
+        sac = act.layers.new("geste").strips.new(type="KEYFRAME").channelbag(slot, ensure=True)
+        for os_ in images[0][0]:
+            suite_q, prec = [], Quaternion()
+            for q, _ in images:
+                v = q[os_].copy()
+                v.make_compatible(prec)
+                suite_q.append(v)
+                prec = v
+            for i in range(4):
+                fc = sac.fcurves.new(f'pose.bones["{os_}"].rotation_quaternion', index=i)
+                fc.keyframe_points.add(len(suite_q))
+                fc.keyframe_points.foreach_set("co", [x for k, v in enumerate(suite_q) for x in (float(k), v[i])])
+                fc.update()
+        piste = squelette.animation_data_create().nla_tracks.new()
+        piste.name = ident
+        bande = piste.strips.new(ident, 0, act)
+        bande.action_slot = slot
+        faites.append(act)
+    for pb in squelette.pose.bones:
+        pb.rotation_quaternion = Quaternion()
+    bpy.ops.object.select_all(action="DESELECT")
+    squelette.select_set(True)
+    bpy.context.view_layer.objects.active = squelette
+    bpy.ops.export_scene.gltf(filepath=sortie, export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="NLA_TRACKS",
+                              export_force_sampling=True, export_optimize_animation_size=True)
+    for x in neufs:
+        bpy.data.objects.remove(x)
+    for act in faites:
+        bpy.data.actions.remove(act)
+
+
 def montre_accessoire(sc, t, objets, racine):
     """Place la flèche du geste pour le rendu, ou la cache."""
     if not objets:
@@ -836,7 +957,7 @@ def main():
                     x.animation_data_clear()
                     x.color = (.75, .55, .2, 1)
                 racine_autre = next((x for x in autres if x.type == "ARMATURE" and x.parent is None), autres[0])
-        pistes = []
+        pistes, souples_ = [], []
         for g in liste:
             sc = Scene(rig, fiche, g)
             mains_ = set()
@@ -851,6 +972,9 @@ def main():
                     for c_, v_ in e.items():
                         if round(v_ * 100) > par_main.get(c_, (0, 0))[0]:
                             par_main[c_] = (round(v_ * 100), round(k / G.IPS, 2))
+                    if g.get("souple"):
+                        sc.joints()
+                        sc.a_l_instant(k / G.IPS)
                     m.image(k / G.IPS)
                 bilans.append({"arme": nom, "geste": g["id"], "portee_cm": round(err * 100), "mains": par_main, **m.bilan()})
             if not o.sans_glb:
@@ -867,6 +991,8 @@ def main():
                 piste.mute = True
                 pistes.append((piste, act))
             total += 1
+            if g.get("souple") and not o.sans_glb:
+                souples_.append((g["id"], [souple.rotations(fiche, g, j, k / G.IPS) for k, j in enumerate(sc.joints())]))
             if o.fbx and not o.sans_glb:
                 arm.animation_data.action, arm.animation_data.action_slot = act, slot
                 sc_ = bpy.context.scene
@@ -882,12 +1008,14 @@ def main():
                 for vue in o.vues_film.split(","):
                     for k in range(o.film):
                         u = k / (o.film if g["boucle"] else o.film - 1)
+                        if g.get("souple"):
+                            sc.joints()                        # calculés avant : ils rejouent le geste entier
                         basis, loc, (p, q), _ = sc.a_l_instant(u * g["duree_s"])
                         parti = next((ev[0] for ev in g["evenements"] if ev[1] in ("arme_lachee", "grenade_lachee")), None)
                         for x in arme:                      # lancée : après le lâcher, c'est au jeu de la faire voler
                             x.hide_render = bool(g.get("sans_objet")) or (parti is not None and g["famille"] != "transport" and u * g["duree_s"] > parti + .05)
                         applique(rig, basis, loc)
-                        anime_arme(arme, fiche, g, u * g["duree_s"])
+                        anime_arme(arme, fiche, g, u * g["duree_s"], sc)
                         racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
                         montre_accessoire(sc, u * g["duree_s"], autres, racine_autre)
                         cadre(cam, rig, vue, g)
@@ -901,7 +1029,7 @@ def main():
                 err = max([err, *e.values()])
                 mains_.update(k_ for k_, v_ in e.items() if v_ > .03)
                 applique(rig, basis, loc)
-                anime_arme(arme, fiche, g, moment)
+                anime_arme(arme, fiche, g, moment, sc)
                 racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
                 montre_accessoire(sc, moment, autres, racine_autre)
                 cadre(cam, rig, o.vue, g)
@@ -932,6 +1060,8 @@ def main():
         for bloc in (bpy.data.meshes, bpy.data.materials, bpy.data.images, bpy.data.armatures, bpy.data.actions):
             for x in [x for x in bloc if not x.users]:
                 bloc.remove(x)
+        if souples_:
+            exporte_souple(os.path.join(RACINE, fiche["fichiers"]["glb"]), os.path.join(o.out, f"A_{nom}_arme.glb"), modele, souples_)
         print(f"GESTES {nom} : {len(liste)}", flush=True)
     if o.controle:
         with open(o.controle, "w", encoding="utf-8") as fh:

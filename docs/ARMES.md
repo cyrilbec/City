@@ -29,7 +29,7 @@ Les 59 modèles de la seconde série (mêmes options qu'`armes.py`), ajoutés au
 | `arme_de_trait` (4) | arc, flèche, arbalète, lance-pierre |
 | Explosifs (3) | dynamite, paquet de dynamite, bouteille incendiaire |
 
-Les gestes des personnages se déduisent de la catégorie. Arc, arbalète, lance-pierre et flèche reçoivent pour l'instant des gestes de corps à corps : ils en demandent de propres (encocher, bander, décocher). De même à revoir : fouet (claquer), chaîne, faux, rame, pelle et pioche (travail), lance-flammes.
+Les gestes des personnages se déduisent de la catégorie. Arc, arbalète, lance-pierre, flèche, fouet, chaîne, faux, rame, pelle et pioche ont en plus les leurs (`docs/GESTES.md`). Reste à revoir : le lance-flammes.
 
 ```powershell
 python tools/armes_generer.py --variantes 60

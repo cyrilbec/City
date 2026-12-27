@@ -27,6 +27,9 @@ Animations dans `out/armes/gestes/A_<arme>.glb` (un clip par geste). Options : `
 | `blender/gestes.py` | vocabulaire : repères du corps, postures, formes de main, prises, squelettes, fonctions pour écrire un geste |
 | `blender/gestes_animer.py` | cinématique inverse, export, images et mesures |
 | `blender/armes_gestes.py` | catalogue des armes, déduit de la catégorie et des animations de chaque arme |
+| `blender/armes_gestes_outils.py`, `armes_gestes_trait.py` | gestes propres aux outils, au fouet, à la chaîne ; aux armes de trait |
+| `blender/souple.py` | lanière du fouet et maillons de la chaîne simulés d'après le mouvement de la main |
+| `blender/roulis.py` | la main tourne autour du manche et le coude pivote, pour garder le poignet dans ses limites |
 
 ## Contenu d'un geste
 
@@ -61,11 +64,34 @@ du modèle et suit la lance dans les gestes : dans le jeu, attacher l'os `reserv
 ## Armes de la seconde série (59, ajoutées le 27/12)
 
 Elles reprennent les gestes de leur famille. Neuf sont des armes d'épaule : le nouvel épaulé s'y applique (mesuré debout et couché).
-Arc, arbalète, lance-pierre et flèche ont leurs gestes (voir « Armes de trait »). À revoir : fouet, chaîne, faux, rame, pelle, pioche.
+Arc, arbalète, lance-pierre et flèche ont leurs gestes (voir « Armes de trait »), comme les outils et les armes souples (ci-dessous).
 
 Le fusil à baguette (poudre noire) se recharge crosse au sol, canon dressé, à genoux quand on est couché (`armes_gestes.par_la_bouche`,
 `BOUCHE_AU_SOL`). Un geste `arme_posee` ne laisse pas le moteur tirer l'arme vers l'épaule ; une clé de main peut porter `coude` (où va le
 coude). Cinq passes, images dans `out/armes/passes_poudre/`.
+
+## Outils et armes souples
+
+| Arme | Gestes propres | Tenue |
+|---|---|---|
+| pelle | `creuser` (et rejeter) | deux mains sur le manche ; posée debout au repos, sur l'épaule en marchant |
+| pioche | `piocher` (par-dessus la tête) | idem |
+| faux (1,6 m) | `faucher`, coups en balayage, parades ; pas de coup de pointe | les deux poignées du manche ; plantée debout au repos |
+| rame | `pagayer`, `pagayer_genou` | main droite sur la béquille, gauche basse |
+| fouet | `claquer`, cinglages, `lover` | lové au repos et en marchant, déroulé au dégainé |
+| chaîne | `tournoyer` (au-dessus de la tête), cinglages | le maillon tenu pivote dans le poing pendant le tournoiement |
+
+Pelle, pioche, faux et rame se portent en travers du dos. Fouet et chaîne : la pièce souple est simulée (`souple.py`) et exportée à part,
+un clip par geste, dans `out/armes/gestes/A_<arme>_arme.glb` (os `laniere_*` ou `maillon_*`), à jouer en même temps que le geste.
+
+**Passes (27/12), jugées en images** : faux 13, pelle 7, chaîne 6, pioche, rame et fouet 5 ; images et corrections dans
+`out/armes/passes_outils/`. Sur les 169 gestes : garde-fou `tools/controle_animations.py` sans refus, aucun pied qui glisse ; restent des
+mains à 5 cm au plus de leur prise et 6 cm de recouvrement avec le corps sur `coup_de_bas` (faux). Pas essayé dans Unreal ; doigts
+approximatifs.
+
+`ramasser`, `poser`, `se_rendre`, `donner` et `lacher` ont aussi changé pour **toutes** les armes (tête penchée, talons levés, temps de
+tendre). Sur huit autres armes essayées, le garde-fou refuse encore 11 clips (18 auparavant) : poignet gauche à 98° en se baissant,
+avant-bras droit vrillé (pistolet), et la lance ou la hache qui s'enfoncent dans le sol quand on les pose.
 
 ## Armes de trait
 

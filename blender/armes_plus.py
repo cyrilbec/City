@@ -17,7 +17,7 @@ import armes_variantes as variantes  # noqa: E402
 
 OUTILS = ("V", "PIECES", "STOCK", "TRAITS", "mobile", "prisme", "boite", "loft", "tour", "canon", "tube", "lame", "vis", "panneau", "grenadiere", "goupille_flanc", "filet",
           "lisse", "_anneaux", "_crosse_longue", "R", "T", "coup", "matiere", "melange", "fbm", "normale", "MATS", "manche_entoure", "baionnette_en", "lunette",
-          "section", "collier", "ligature", "clou", "perle")
+          "section", "collier", "ligature", "clou", "perle", "_objet")
 
 
 def rebond(cles):
@@ -980,21 +980,22 @@ def fourche():
 
 
 def faux():
-    rond(-.060, .500, .0170, .0170, "hickory")
-    tube([(.480, 0, 0), (.700, 0, .012), (.900, 0, .050), (1.080, 0, .030), (1.160, 0, .000)], .0175, "hickory", n=16, k=8)
+    rond(-.060, .500, .0170, .0170, "hickory")                      # manche de 1,6 m, comme une vraie faux : la lame au sol, l'homme debout
+    tube([(.480, 0, 0), (.760, 0, .012), (1.120, 0, .052), (1.400, 0, .032), (1.520, 0, .000)], .0175, "hickory", n=16, k=8)
     for x, z in ((.250, .000), (.680, .010)):
         bande(x, x + .022, .022, .022, "acier_noirci", z)
         tube([(x + .011, 0, z + .020), (x + .011, .010, z + .070), (x + .011, .040, z + .100)], .0085, "acier_noirci", n=10)
         tour([(0, .016), (.110, .016), (.116, .010)], "hickory", (x - .040, .070, z + .108), (1, 0, 0), n=16)
         for dx in (-.034, .070):
             anneau(x + dx, .070, z + .108, .0164, .0012, "cuir", "yz")
-    bande(1.120, 1.175, .022, .026, "acier_noirci", .000)
-    boite(1.150, -.024, 0, .030, .008, .030, "acier_rouille", .002)
+    bande(1.480, 1.535, .022, .026, "acier_noirci", .000)
+    boite(1.510, -.024, 0, .030, .008, .030, "acier_rouille", .002)
     st = [(.000, 1.160, 1.096, .0046), (-.080, 1.172, 1.086, .0042), (-.200, 1.164, 1.072, .0038), (-.320, 1.138, 1.048, .0032), (-.440, 1.090, 1.014, .0026), (-.540, 1.018, .970, .0016), (-.600, .950, .946, .0005)]
+    st = [(z, dos + .36, fil + .36, e) for z, dos, fil, e in st]
     _anneaux([[(dos, e / 2, z), (dos, -e / 2, z), (fil, -.0002, z), (fil, .0002, z)] for z, dos, fil, e in st], "acier_parker", .0006, "lame")
     tube([(fil + .004, 0, z) for z, _, fil, _ in st], .0044, "acier_lame", n=6)
     tube([(dos - .002, 0, z) for z, dos, _, _ in st], .0052, "acier_noirci", n=8)
-    return (.950, 0, -.600)
+    return (1.310, 0, -.600)
 
 
 def masse():
@@ -1014,7 +1015,10 @@ def rame():
     rond(-.060, .720, .0165, .0165, "hickory")
     tube([(-.066, -.045, 0), (-.066, .045, 0)], .0150, "hickory", n=14)
     contour = [(.690, .018), (.800, .048), (.940, .074), (1.080, .083), (1.180, .080), (1.250, .064), (1.292, .034), (1.300, .000), (1.292, -.034), (1.250, -.064), (1.180, -.080), (1.080, -.083), (.940, -.074), (.800, -.048), (.690, -.018)]
-    prisme(contour, .014, "hickory", .0058, seg=3)
+    n = len(contour)                                                  # pale dans le plan (x, y), comme sa garniture : la face pousse l'eau
+    plat = [(x, y, -.007) for x, y in contour] + [(x, y, .007) for x, y in contour]
+    faces = [list(range(n))[::-1], list(range(n, 2 * n))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
+    _objet("pale", plat, faces, "hickory", .0058, 3)
     loft([(.680, .019, -.019, .017), (.900, .012, -.012, .013), (1.200, .006, -.006, .010)], "noyer", expo=2.2)
     tour([(0, .0182), (.100, .0182)], "cuir", (.430, 0, 0), n=20, biseau=.0008)
     for i in range(12):
@@ -1416,7 +1420,7 @@ def details_dynamite():
 
 
 def details_faux():
-    spire(1.060, 1.118, .0196, .0196, .0022, "acier_rouille", 6, .022)
+    spire(1.420, 1.478, .0196, .0196, .0022, "acier_rouille", 6, .022)
     for x in (.272, .702):
         boite(x + .006, 0, .019 + (.010 if x > .5 else 0), .020, .012, .006, "hickory", .001)
 
@@ -1978,9 +1982,9 @@ def _rigs():
         "canne_epee": {"os": {"fourreau": ((.060, 0, 0), "racine")}, "clips": {"degainer": {"fourreau": [R("x", (0, 0), (3, 35), (16, 35)), T("x", (0, 0), (3, 0), (16, .760))]},
                                  "rengainer": {"fourreau": [T("x", (0, .760), (13, 0), (16, 0)), R("x", (0, 35), (13, 35), (16, 0))]}}},
         "couteau_cran_arret": {"os": {"lame": ((.050, 0, -.001), "racine")}, "clips": lacher_lame(180)},
-        "chaine": {"os": {f"maillon_{i}": ((-.075 + .120 * (i - 1), 0, 0), "racine" if i == 3 else f"maillon_{i - 1}") for i in range(3, 9)},
+        "chaine": {"os": {f"maillon_{i}": ((-.075 + .120 * (i - 1), 0, 0), "racine" if i == 3 else f"maillon_{i - 1}") for i in range(3, 9)}, "porte_bouche": "maillon_8",
                    "clips": {"balancer": {f"maillon_{i}": [R("z", (0, 4 + i), (10, 13), (20, -(4 + i)), (30, -13), (40, 4 + i)), R("y", (0, 6), (10, -(3 + i)), (20, -6), (30, 3 + i), (40, 6))] for i in range(3, 9)}}},
-        "fouet": {"os": {f"laniere_{i}": ((.130 + .165 * (i - 1), 0, 0), "racine" if i == 1 else f"laniere_{i - 1}") for i in range(1, 13)},
+        "fouet": {"os": {f"laniere_{i}": ((.130 + .165 * (i - 1), 0, 0), "racine" if i == 1 else f"laniere_{i - 1}") for i in range(1, 13)}, "porte_bouche": "laniere_12",
                   "clips": {"lover": {f"laniere_{i}": [R("y", (0, 0), (18, 16 if i == 1 else 43)), R("x", (0, 0), (18, 3.5 if i % 2 else -1.5))] for i in range(1, 13)},
                             "claquer": {f"laniere_{i}": [R("y", (0, 0), (7, -12 - i), (8 + i, 30 if i > 1 else 6), (10 + i, -30 if i > 1 else -4), (13 + i, 6), (16 + i, 0), (32, 0))] for i in range(1, 13)}}},
         "dynamite": {"os": {"meche": ((.112, 0, 0), "racine")}, "clips": {"bruler": {"meche": [S("x", (0, 1), (150, .08)), S("z", (0, 1), (150, .10)), S("y", (0, 1), (150, .5))]}}},

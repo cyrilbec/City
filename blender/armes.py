@@ -1447,7 +1447,7 @@ RIGS.update({
 def squelette(nom, bout, suffixe=""):
     """Os tous parallèles à +y : au repos, leurs axes sont ceux du monde."""
     rig = RIGS.get(nom, {"os": {}, "clips": {}})
-    os_ = {"racine": ((0, 0, 0), None), **rig["os"], "main_droite": ((0, 0, 0), "racine"), "bouche": (bout, "canons" if "canons" in rig["os"] else "racine")}
+    os_ = {"racine": ((0, 0, 0), None), **rig["os"], "main_droite": ((0, 0, 0), "racine"), "bouche": (bout, rig.get("porte_bouche") or ("canons" if "canons" in rig["os"] else "racine"))}
     if "gauche" in rig:
         os_["main_gauche"] = rig["gauche"]
     os_ = {n: (variantes.deformer(TRAITS, p), parent) for n, (p, parent) in os_.items()}

@@ -919,7 +919,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "revolver__donner",
@@ -2690,7 +2690,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pistolet__donner",
@@ -4320,7 +4320,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "derringer__donner",
@@ -6059,7 +6059,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "carabine_levier__donner",
@@ -7720,7 +7720,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_verrou__donner",
@@ -9537,7 +9537,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_deux_coups__donner",
@@ -11370,7 +11370,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_pompe__donner",
@@ -13065,7 +13065,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "mitraillette__donner",
@@ -14361,7 +14361,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_chasse__donner",
@@ -15375,7 +15375,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "canif__donner",
@@ -16429,7 +16429,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rasoir__donner",
@@ -17318,7 +17318,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_tranchee__donner",
@@ -18234,7 +18234,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "coupe_canne__donner",
@@ -19150,7 +19150,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "hachette__donner",
@@ -20023,7 +20023,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "matraque__donner",
@@ -21207,7 +21207,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_enfield__donner",
@@ -22894,7 +22894,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_lunette__donner",
@@ -24760,7 +24760,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_tranchee__donner",
@@ -26559,7 +26559,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_mitrailleur__donner",
@@ -27881,7 +27881,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "baionnette__donner",
@@ -28940,7 +28940,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "grenade__donner",
@@ -32807,7 +32807,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "revolver_western__donner",
@@ -34563,7 +34563,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "revolver_court__donner",
@@ -36296,7 +36296,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "revolver_lourd__donner",
@@ -38054,7 +38054,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pistolet_poche__donner",
@@ -39681,7 +39681,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pistolet_long__donner",
@@ -41266,7 +41266,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "lance_fusee__donner",
@@ -42959,7 +42959,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pistolet_percussion__donner",
@@ -44607,7 +44607,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "carabine_22__donner",
@@ -46427,7 +46427,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_poudre_noire__donner",
@@ -48103,7 +48103,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_un_coup__donner",
@@ -49732,7 +49732,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "mousqueton__donner",
@@ -51386,7 +51386,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_semi_auto__donner",
@@ -53075,7 +53075,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "carabine_semi_auto__donner",
@@ -54803,7 +54803,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_antichar__donner",
@@ -56736,7 +56736,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fusil_mitrailleur_leger__donner",
@@ -58258,7 +58258,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "lance_flammes__donner",
@@ -60152,7 +60152,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "machette__donner",
@@ -61027,7 +61027,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_boucher__donner",
@@ -61902,7 +61902,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_depecer__donner",
@@ -62779,7 +62779,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couperet__donner",
@@ -63656,7 +63656,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pic_a_glace__donner",
@@ -64730,7 +64730,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "canne_epee__donner",
@@ -65605,7 +65605,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "sabre_cavalerie__donner",
@@ -66489,7 +66489,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_lancer__donner",
@@ -67511,7 +67511,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "couteau_cran_arret__donner",
@@ -68435,7 +68435,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "serpe__donner",
@@ -69320,7 +69320,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "tomahawk__donner",
@@ -70209,7 +70209,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "poing_americain__donner",
@@ -71056,7 +71056,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "assommoir__donner",
@@ -71905,7 +71905,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "batte_baseball__donner",
@@ -72753,7 +72753,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "canne__donner",
@@ -73610,7 +73610,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "bouteille_cassee__donner",
@@ -74465,7 +74465,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "poele__donner",
@@ -75314,7 +75314,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "marteau__donner",
@@ -76166,7 +76166,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "cle_a_molette__donner",
@@ -77017,7 +77017,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pied_de_biche__donner",
@@ -77866,7 +77866,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "masse_tranchee__donner",
@@ -78299,7 +78299,7 @@
     "glb": "out/armes/SK_arme_chaine.glb",
     "vignette": "out/armes/vignettes/chaine.png",
     "maillage": "SK_arme_chaine",
-    "ko": 3199
+    "ko": 3200
    },
    "maillage": {
     "dimensions_m": [
@@ -78784,6 +78784,27 @@
      ]
     },
     {
+     "nom": "bouche",
+     "parent": "maillon_8",
+     "role": {
+      "fr": "bouche du canon ou pointe : départ des effets et du tir",
+      "en": "muzzle or tip"
+     },
+     "pivot": {
+      "m": [
+       0.959,
+       0.0,
+       0.0
+      ],
+      "unreal_cm": [
+       95.9,
+       0.0,
+       0.0
+      ]
+     },
+     "mobile": false
+    },
+    {
      "nom": "main_droite",
      "parent": "racine",
      "role": {
@@ -78798,27 +78819,6 @@
       ],
       "unreal_cm": [
        0.0,
-       0.0,
-       0.0
-      ]
-     },
-     "mobile": false
-    },
-    {
-     "nom": "bouche",
-     "parent": "racine",
-     "role": {
-      "fr": "bouche du canon ou pointe : départ des effets et du tir",
-      "en": "muzzle or tip"
-     },
-     "pivot": {
-      "m": [
-       0.959,
-       0.0,
-       0.0
-      ],
-      "unreal_cm": [
-       95.9,
        0.0,
        0.0
       ]
@@ -79449,7 +79449,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "chaine__donner",
@@ -79645,26 +79645,47 @@
      "evenements": []
     },
     {
-     "id": "taille_droite",
+     "id": "tournoyer",
      "nom": {
-      "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "fr": "Faire tournoyer la chaîne",
+      "en": "Swirl the chain"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.368,
+     "duree_s": 0.8,
+     "boucle": true,
+     "haut_du_corps": false,
+     "action": "chaine__tournoyer",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.2,
+       "nom": "sifflement",
+       "son": "chaine_balance"
+      }
+     ]
+    },
+    {
+     "id": "taille_droite",
+     "nom": {
+      "fr": "Coup de droite à gauche",
+      "en": "Forehand swing"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 1.9,
      "boucle": false,
      "haut_du_corps": false,
      "action": "chaine__taille_droite",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.5847,
+       "t_s": 0.66,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_chaine"
       },
       {
-       "t_s": 0.7047,
+       "t_s": 0.9,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -79678,19 +79699,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.368,
+     "duree_s": 1.9,
      "boucle": false,
      "haut_du_corps": false,
      "action": "chaine__revers",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.5847,
+       "t_s": 0.66,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_chaine"
       },
       {
-       "t_s": 0.7047,
+       "t_s": 0.9,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -79704,19 +79725,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.446,
+     "duree_s": 1.9,
      "boucle": false,
      "haut_du_corps": false,
      "action": "chaine__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.70215,
+       "t_s": 0.66,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_chaine"
       },
       {
-       "t_s": 0.82215,
+       "t_s": 0.9,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -79725,128 +79746,24 @@
     {
      "id": "coup_de_bas",
      "nom": {
-      "fr": "Coup remontant",
-      "en": "Rising strike"
+      "fr": "Coup aux jambes",
+      "en": "Leg strike"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.368,
+     "duree_s": 1.9,
      "boucle": false,
      "haut_du_corps": false,
      "action": "chaine__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.62385,
+       "t_s": 0.66,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_chaine"
       },
       {
-       "t_s": 0.74385,
-       "nom": "fenetre_d_impact",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "parer_haut",
-     "nom": {
-      "fr": "Parer au-dessus de la tête",
-      "en": "High block"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 0.9,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "chaine__parer_haut",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.18,
-       "nom": "parade_ouverte",
-       "son": null
-      },
-      {
-       "t_s": 0.6,
-       "nom": "parade_fermee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "parer_devant",
-     "nom": {
-      "fr": "Parer devant soi",
-      "en": "Mid block"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 0.8,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "chaine__parer_devant",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.15,
-       "nom": "parade_ouverte",
-       "son": null
-      },
-      {
-       "t_s": 0.55,
-       "nom": "parade_fermee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "lancer",
-     "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "chaine__lancer",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.44,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "estoc",
-     "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "chaine__estoc",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
+       "t_s": 0.9,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -80749,6 +80666,27 @@
      ]
     },
     {
+     "nom": "bouche",
+     "parent": "laniere_12",
+     "role": {
+      "fr": "bouche du canon ou pointe : départ des effets et du tir",
+      "en": "muzzle or tip"
+     },
+     "pivot": {
+      "m": [
+       2.21,
+       0.0,
+       0.004
+      ],
+      "unreal_cm": [
+       221.0,
+       0.0,
+       0.4
+      ]
+     },
+     "mobile": false
+    },
+    {
      "nom": "main_droite",
      "parent": "racine",
      "role": {
@@ -80765,27 +80703,6 @@
        0.0,
        0.0,
        0.0
-      ]
-     },
-     "mobile": false
-    },
-    {
-     "nom": "bouche",
-     "parent": "racine",
-     "role": {
-      "fr": "bouche du canon ou pointe : départ des effets et du tir",
-      "en": "muzzle or tip"
-     },
-     "pivot": {
-      "m": [
-       2.21,
-       0.0,
-       0.004
-      ],
-      "unreal_cm": [
-       221.0,
-       0.0,
-       0.4
       ]
      },
      "mobile": false
@@ -81910,7 +81827,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fouet__donner",
@@ -82106,52 +82023,31 @@
      "evenements": []
     },
     {
-     "id": "taille_droite",
+     "id": "claquer",
      "nom": {
-      "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "fr": "Claquer le fouet",
+      "en": "Crack the whip"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.368,
+     "duree_s": 2.6,
      "boucle": false,
      "haut_du_corps": false,
-     "action": "fouet__taille_droite",
+     "action": "fouet__claquer",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.5847,
+       "t_s": 1.0,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_fouet"
       },
       {
-       "t_s": 0.7047,
-       "nom": "fenetre_d_impact",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "revers",
-     "nom": {
-      "fr": "Revers",
-      "en": "Backhand"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.368,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "fouet__revers",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.5847,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "t_s": 1.5,
+       "nom": "claquement",
+       "son": "claquement_fouet"
       },
       {
-       "t_s": 0.7047,
+       "t_s": 1.5,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -82161,23 +82057,90 @@
      "id": "coup_de_haut",
      "nom": {
       "fr": "Coup de haut en bas",
-      "en": "Overhead"
+      "en": "Overhead lash"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.446,
+     "duree_s": 2.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fouet__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.70215,
+       "t_s": 1.0,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_fouet"
       },
       {
-       "t_s": 0.82215,
+       "t_s": 1.5,
+       "nom": "claquement",
+       "son": "claquement_fouet"
+      },
+      {
+       "t_s": 1.5,
+       "nom": "fenetre_d_impact",
+       "son": null
+      }
+     ]
+    },
+    {
+     "id": "taille_droite",
+     "nom": {
+      "fr": "Cingler de droite à gauche",
+      "en": "Forehand lash"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 2.4,
+     "boucle": false,
+     "haut_du_corps": false,
+     "action": "fouet__taille_droite",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.95,
+       "nom": "elan",
+       "son": "coup_dans_le_vide_fouet"
+      },
+      {
+       "t_s": 1.3,
+       "nom": "claquement",
+       "son": "claquement_fouet"
+      },
+      {
+       "t_s": 1.3,
+       "nom": "fenetre_d_impact",
+       "son": null
+      }
+     ]
+    },
+    {
+     "id": "revers",
+     "nom": {
+      "fr": "Cingler à revers",
+      "en": "Backhand lash"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 2.4,
+     "boucle": false,
+     "haut_du_corps": false,
+     "action": "fouet__revers",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.95,
+       "nom": "elan",
+       "son": "coup_dans_le_vide_fouet"
+      },
+      {
+       "t_s": 1.3,
+       "nom": "claquement",
+       "son": "claquement_fouet"
+      },
+      {
+       "t_s": 1.3,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -82186,132 +82149,48 @@
     {
      "id": "coup_de_bas",
      "nom": {
-      "fr": "Coup remontant",
-      "en": "Rising strike"
+      "fr": "Cingler aux jambes",
+      "en": "Leg sweep"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.368,
+     "duree_s": 2.4,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fouet__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.62385,
+       "t_s": 0.95,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_fouet"
       },
       {
-       "t_s": 0.74385,
+       "t_s": 1.3,
+       "nom": "claquement",
+       "son": "claquement_fouet"
+      },
+      {
+       "t_s": 1.3,
        "nom": "fenetre_d_impact",
        "son": null
       }
      ]
     },
     {
-     "id": "parer_haut",
+     "id": "lover",
      "nom": {
-      "fr": "Parer au-dessus de la tête",
-      "en": "High block"
+      "fr": "Lover le fouet",
+      "en": "Coil the whip"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 0.9,
+     "famille": "entretien",
+     "posture": "debout",
+     "duree_s": 2.2,
      "boucle": false,
-     "haut_du_corps": false,
-     "action": "fouet__parer_haut",
+     "haut_du_corps": true,
+     "action": "fouet__lover",
      "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.18,
-       "nom": "parade_ouverte",
-       "son": null
-      },
-      {
-       "t_s": 0.6,
-       "nom": "parade_fermee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "parer_devant",
-     "nom": {
-      "fr": "Parer devant soi",
-      "en": "Mid block"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 0.8,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "fouet__parer_devant",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.15,
-       "nom": "parade_ouverte",
-       "son": null
-      },
-      {
-       "t_s": 0.55,
-       "nom": "parade_fermee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "lancer",
-     "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "fouet__lancer",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.44,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "estoc",
-     "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "fouet__estoc",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
-       "nom": "fenetre_d_impact",
-       "son": null
-      }
-     ]
+     "evenements": []
     }
    ]
   },
@@ -82762,7 +82641,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle_tranchee__donner",
@@ -83639,7 +83518,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "hache_abattage__donner",
@@ -84356,7 +84235,7 @@
      "posture": "debout",
      "duree_s": 4.0,
      "boucle": true,
-     "haut_du_corps": true,
+     "haut_du_corps": false,
      "action": "pioche__repos",
      "animation_arme": null,
      "evenements": []
@@ -84364,8 +84243,8 @@
     {
      "id": "porter",
      "nom": {
-      "fr": "Porter en marchant",
-      "en": "Carry"
+      "fr": "Porter sur l'épaule en marchant",
+      "en": "Carry on the shoulder"
      },
      "famille": "transport",
      "posture": "debout",
@@ -84394,7 +84273,7 @@
     {
      "id": "sortir",
      "nom": {
-      "fr": "Sortir (rangée à la ceinture)",
+      "fr": "Sortir (rangée dans le dos)",
       "en": "Draw"
      },
      "famille": "transport",
@@ -84415,7 +84294,7 @@
     {
      "id": "ranger",
      "nom": {
-      "fr": "Ranger à la ceinture",
+      "fr": "Ranger dans le dos",
       "en": "Holster"
      },
      "famille": "transport",
@@ -84437,6 +84316,21 @@
        "son": null
       }
      ]
+    },
+    {
+     "id": "porter_a_l_epaule",
+     "nom": {
+      "fr": "Porter sur l'épaule",
+      "en": "Shoulder carry"
+     },
+     "famille": "transport",
+     "posture": "debout",
+     "duree_s": 1.2,
+     "boucle": true,
+     "haut_du_corps": true,
+     "action": "pioche__porter_a_l_epaule",
+     "animation_arme": null,
+     "evenements": []
     },
     {
      "id": "ramasser",
@@ -84514,7 +84408,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__donner",
@@ -84713,23 +84607,23 @@
      "id": "taille_droite",
      "nom": {
       "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "en": "Forehand swing"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__taille_droite",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pioche"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -84743,19 +84637,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__revers",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pioche"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -84769,19 +84663,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.162,
+     "duree_s": 1.465,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.489,
+       "t_s": 0.634,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pioche"
       },
       {
-       "t_s": 0.609,
+       "t_s": 0.754,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -84795,19 +84689,45 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pioche__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.43099999999999994,
+       "t_s": 0.547,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pioche"
       },
       {
-       "t_s": 0.5509999999999999,
+       "t_s": 0.667,
+       "nom": "fenetre_d_impact",
+       "son": null
+      }
+     ]
+    },
+    {
+     "id": "estoc",
+     "nom": {
+      "fr": "Coup de pointe",
+      "en": "Thrust"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 1.233,
+     "boucle": false,
+     "haut_du_corps": false,
+     "action": "pioche__estoc",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.45999999999999996,
+       "nom": "elan",
+       "son": "coup_dans_le_vide_pioche"
+      },
+      {
+       "t_s": 0.58,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -84833,7 +84753,7 @@
        "son": null
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.65,
        "nom": "parade_fermee",
        "son": null
       }
@@ -84854,7 +84774,7 @@
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.15,
+       "t_s": 0.18,
        "nom": "parade_ouverte",
        "son": null
       },
@@ -84866,54 +84786,28 @@
      ]
     },
     {
-     "id": "lancer",
+     "id": "piocher",
      "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
+      "fr": "Piocher",
+      "en": "Swing the pick"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
+     "famille": "travail",
+     "posture": "outil_penche",
+     "duree_s": 2.4,
+     "boucle": true,
      "haut_du_corps": false,
-     "action": "pioche__lancer",
+     "action": "pioche__piocher",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.44,
+       "t_s": 0.9,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pioche"
       },
       {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "estoc",
-     "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "pioche__estoc",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
-       "nom": "fenetre_d_impact",
-       "son": null
+       "t_s": 1.14,
+       "nom": "coup_de_pioche",
+       "son": "creuser_pioche"
       }
      ]
     }
@@ -85238,7 +85132,7 @@
      "posture": "debout",
      "duree_s": 4.0,
      "boucle": true,
-     "haut_du_corps": true,
+     "haut_du_corps": false,
      "action": "pelle__repos",
      "animation_arme": null,
      "evenements": []
@@ -85246,8 +85140,8 @@
     {
      "id": "porter",
      "nom": {
-      "fr": "Porter en marchant",
-      "en": "Carry"
+      "fr": "Porter sur l'épaule en marchant",
+      "en": "Carry on the shoulder"
      },
      "famille": "transport",
      "posture": "debout",
@@ -85276,7 +85170,7 @@
     {
      "id": "sortir",
      "nom": {
-      "fr": "Sortir (rangée à la ceinture)",
+      "fr": "Sortir (rangée dans le dos)",
       "en": "Draw"
      },
      "famille": "transport",
@@ -85297,7 +85191,7 @@
     {
      "id": "ranger",
      "nom": {
-      "fr": "Ranger à la ceinture",
+      "fr": "Ranger dans le dos",
       "en": "Holster"
      },
      "famille": "transport",
@@ -85319,6 +85213,21 @@
        "son": null
       }
      ]
+    },
+    {
+     "id": "porter_a_l_epaule",
+     "nom": {
+      "fr": "Porter sur l'épaule",
+      "en": "Shoulder carry"
+     },
+     "famille": "transport",
+     "posture": "debout",
+     "duree_s": 1.2,
+     "boucle": true,
+     "haut_du_corps": true,
+     "action": "pelle__porter_a_l_epaule",
+     "animation_arme": null,
+     "evenements": []
     },
     {
      "id": "ramasser",
@@ -85396,7 +85305,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__donner",
@@ -85595,23 +85504,23 @@
      "id": "taille_droite",
      "nom": {
       "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "en": "Forehand swing"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__taille_droite",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pelle"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -85625,19 +85534,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__revers",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pelle"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -85651,19 +85560,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.162,
+     "duree_s": 1.465,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.489,
+       "t_s": 0.634,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pelle"
       },
       {
-       "t_s": 0.609,
+       "t_s": 0.754,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -85677,19 +85586,45 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "pelle__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.43099999999999994,
+       "t_s": 0.547,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_pelle"
       },
       {
-       "t_s": 0.5509999999999999,
+       "t_s": 0.667,
+       "nom": "fenetre_d_impact",
+       "son": null
+      }
+     ]
+    },
+    {
+     "id": "estoc",
+     "nom": {
+      "fr": "Coup de pointe",
+      "en": "Thrust"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 1.233,
+     "boucle": false,
+     "haut_du_corps": false,
+     "action": "pelle__estoc",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.45999999999999996,
+       "nom": "elan",
+       "son": "coup_dans_le_vide_pelle"
+      },
+      {
+       "t_s": 0.58,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -85715,7 +85650,7 @@
        "son": null
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.65,
        "nom": "parade_fermee",
        "son": null
       }
@@ -85736,7 +85671,7 @@
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.15,
+       "t_s": 0.18,
        "nom": "parade_ouverte",
        "son": null
       },
@@ -85748,53 +85683,27 @@
      ]
     },
     {
-     "id": "lancer",
+     "id": "creuser",
      "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
+      "fr": "Creuser et rejeter la terre",
+      "en": "Dig and throw"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
+     "famille": "travail",
+     "posture": "outil_penche",
+     "duree_s": 3.4,
+     "boucle": true,
      "haut_du_corps": false,
-     "action": "pelle__lancer",
+     "action": "pelle__creuser",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.44,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "t_s": 0.45,
+       "nom": "coup_de_pelle",
+       "son": "creuser_pelle"
       },
       {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "estoc",
-     "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "pelle__estoc",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
-       "nom": "fenetre_d_impact",
+       "t_s": 2.05,
+       "nom": "terre_jetee",
        "son": null
       }
      ]
@@ -86262,7 +86171,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fourche__donner",
@@ -86695,11 +86604,11 @@
     "glb": "out/armes/SK_arme_faux.glb",
     "vignette": "out/armes/vignettes/faux.png",
     "maillage": "SK_arme_faux",
-    "ko": 2361
+    "ko": 2110
    },
    "maillage": {
     "dimensions_m": [
-     1.2353,
+     1.5953,
      0.1156,
      0.7396
     ],
@@ -86717,12 +86626,12 @@
     },
     "boite_max": {
      "m": [
-      1.1753,
+      1.5353,
       0.0876,
       0.1356
      ],
      "unreal_cm": [
-      117.53,
+      153.53,
       -8.76,
       13.56
      ]
@@ -86779,12 +86688,12 @@
    "tir_et_effets": {
     "bouche": {
      "m": [
-      0.95,
+      1.31,
       0.0,
       -0.6
      ],
      "unreal_cm": [
-      95.0,
+      131.0,
       0.0,
       -60.0
      ]
@@ -86848,12 +86757,12 @@
      },
      "pivot": {
       "m": [
-       0.95,
+       1.31,
        0.0,
        -0.6
       ],
       "unreal_cm": [
-       95.0,
+       131.0,
        0.0,
        -60.0
       ]
@@ -86944,24 +86853,24 @@
    "coup": {
     "de": {
      "m": [
-      1.12,
+      1.48,
       0.0,
       -0.05
      ],
      "unreal_cm": [
-      112.0,
+      148.0,
       0.0,
       -5.0
      ]
     },
     "a": {
      "m": [
-      0.98,
+      1.34,
       0.0,
       -0.55
      ],
      "unreal_cm": [
-      98.0,
+      134.0,
       0.0,
       -55.0
      ]
@@ -86979,7 +86888,7 @@
      "posture": "debout",
      "duree_s": 4.0,
      "boucle": true,
-     "haut_du_corps": true,
+     "haut_du_corps": false,
      "action": "faux__repos",
      "animation_arme": null,
      "evenements": []
@@ -86987,8 +86896,8 @@
     {
      "id": "porter",
      "nom": {
-      "fr": "Porter en marchant",
-      "en": "Carry"
+      "fr": "Porter sur l'épaule en marchant",
+      "en": "Carry on the shoulder"
      },
      "famille": "transport",
      "posture": "debout",
@@ -87017,7 +86926,7 @@
     {
      "id": "sortir",
      "nom": {
-      "fr": "Sortir (rangée à la ceinture)",
+      "fr": "Sortir (rangée dans le dos)",
       "en": "Draw"
      },
      "famille": "transport",
@@ -87038,7 +86947,7 @@
     {
      "id": "ranger",
      "nom": {
-      "fr": "Ranger à la ceinture",
+      "fr": "Ranger dans le dos",
       "en": "Holster"
      },
      "famille": "transport",
@@ -87060,6 +86969,21 @@
        "son": null
       }
      ]
+    },
+    {
+     "id": "porter_a_l_epaule",
+     "nom": {
+      "fr": "Porter sur l'épaule",
+      "en": "Shoulder carry"
+     },
+     "famille": "transport",
+     "posture": "debout",
+     "duree_s": 1.2,
+     "boucle": true,
+     "haut_du_corps": true,
+     "action": "faux__porter_a_l_epaule",
+     "animation_arme": null,
+     "evenements": []
     },
     {
      "id": "ramasser",
@@ -87137,7 +87061,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__donner",
@@ -87336,23 +87260,23 @@
      "id": "taille_droite",
      "nom": {
       "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "en": "Forehand swing"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.668,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__taille_droite",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_faux"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -87366,19 +87290,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__revers",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_faux"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -87392,19 +87316,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.162,
+     "duree_s": 1.784,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.489,
+       "t_s": 0.634,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_faux"
       },
       {
-       "t_s": 0.609,
+       "t_s": 0.754,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -87413,24 +87337,24 @@
     {
      "id": "coup_de_bas",
      "nom": {
-      "fr": "Coup remontant",
-      "en": "Rising strike"
+      "fr": "Coup au ras du sol",
+      "en": "Low sweep"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.668,
      "boucle": false,
      "haut_du_corps": false,
      "action": "faux__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.43099999999999994,
+       "t_s": 0.547,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_faux"
       },
       {
-       "t_s": 0.5509999999999999,
+       "t_s": 0.667,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -87456,7 +87380,7 @@
        "son": null
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.65,
        "nom": "parade_fermee",
        "son": null
       }
@@ -87477,7 +87401,7 @@
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.15,
+       "t_s": 0.18,
        "nom": "parade_ouverte",
        "son": null
       },
@@ -87489,54 +87413,23 @@
      ]
     },
     {
-     "id": "lancer",
+     "id": "faucher",
      "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
+      "fr": "Faucher",
+      "en": "Mow"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
+     "famille": "travail",
+     "posture": "outil_fauche",
+     "duree_s": 2.6,
+     "boucle": true,
      "haut_du_corps": false,
-     "action": "faux__lancer",
+     "action": "faux__faucher",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.44,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
-      }
-     ]
-    },
-    {
-     "id": "estoc",
-     "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
-     },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
-     "haut_du_corps": false,
-     "action": "faux__estoc",
-     "animation_arme": null,
-     "evenements": [
-      {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
-       "nom": "fenetre_d_impact",
-       "son": null
+       "t_s": 0.55,
+       "nom": "coup_de_faux",
+       "son": "faucher_faux"
       }
      ]
     }
@@ -88003,7 +87896,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "masse__donner",
@@ -88436,36 +88329,36 @@
     "glb": "out/armes/SK_arme_rame.glb",
     "vignette": "out/armes/vignettes/rame.png",
     "maillage": "SK_arme_rame",
-    "ko": 3834
+    "ko": 3870
    },
    "maillage": {
     "dimensions_m": [
      1.3858,
-     0.1359,
-     0.166
+     0.166,
+     0.0416
     ],
     "boite_min": {
      "m": [
       -0.081,
-      -0.068,
-      -0.083
+      -0.083,
+      -0.0208
      ],
      "unreal_cm": [
       -8.1,
-      6.8,
-      -8.3
+      8.3,
+      -2.08
      ]
     },
     "boite_max": {
      "m": [
       1.3048,
-      0.068,
-      0.083
+      0.083,
+      0.0208
      ],
      "unreal_cm": [
       130.48,
-      -6.8,
-      8.3
+      -8.3,
+      2.08
      ]
     },
     "triangles": 16140,
@@ -88721,7 +88614,7 @@
      "posture": "debout",
      "duree_s": 4.0,
      "boucle": true,
-     "haut_du_corps": true,
+     "haut_du_corps": false,
      "action": "rame__repos",
      "animation_arme": null,
      "evenements": []
@@ -88729,8 +88622,8 @@
     {
      "id": "porter",
      "nom": {
-      "fr": "Porter en marchant",
-      "en": "Carry"
+      "fr": "Porter sur l'épaule en marchant",
+      "en": "Carry on the shoulder"
      },
      "famille": "transport",
      "posture": "debout",
@@ -88759,7 +88652,7 @@
     {
      "id": "sortir",
      "nom": {
-      "fr": "Sortir (rangée à la ceinture)",
+      "fr": "Sortir (rangée dans le dos)",
       "en": "Draw"
      },
      "famille": "transport",
@@ -88780,7 +88673,7 @@
     {
      "id": "ranger",
      "nom": {
-      "fr": "Ranger à la ceinture",
+      "fr": "Ranger dans le dos",
       "en": "Holster"
      },
      "famille": "transport",
@@ -88802,6 +88695,21 @@
        "son": null
       }
      ]
+    },
+    {
+     "id": "porter_a_l_epaule",
+     "nom": {
+      "fr": "Porter sur l'épaule",
+      "en": "Shoulder carry"
+     },
+     "famille": "transport",
+     "posture": "debout",
+     "duree_s": 1.2,
+     "boucle": true,
+     "haut_du_corps": true,
+     "action": "rame__porter_a_l_epaule",
+     "animation_arme": null,
+     "evenements": []
     },
     {
      "id": "ramasser",
@@ -88879,7 +88787,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__donner",
@@ -89078,23 +88986,23 @@
      "id": "taille_droite",
      "nom": {
       "fr": "Coup de droite à gauche",
-      "en": "Forehand slash"
+      "en": "Forehand swing"
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__taille_droite",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_rame"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -89108,19 +89016,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__revers",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.402,
+       "t_s": 0.518,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_rame"
       },
       {
-       "t_s": 0.522,
+       "t_s": 0.638,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -89134,19 +89042,19 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.162,
+     "duree_s": 1.465,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__coup_de_haut",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.489,
+       "t_s": 0.634,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_rame"
       },
       {
-       "t_s": 0.609,
+       "t_s": 0.754,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -89160,19 +89068,45 @@
      },
      "famille": "corps_a_corps",
      "posture": "en_garde",
-     "duree_s": 1.104,
+     "duree_s": 1.349,
      "boucle": false,
      "haut_du_corps": false,
      "action": "rame__coup_de_bas",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.43099999999999994,
+       "t_s": 0.547,
        "nom": "elan",
-       "son": "coup_dans_le_vide"
+       "son": "coup_dans_le_vide_rame"
       },
       {
-       "t_s": 0.5509999999999999,
+       "t_s": 0.667,
+       "nom": "fenetre_d_impact",
+       "son": null
+      }
+     ]
+    },
+    {
+     "id": "estoc",
+     "nom": {
+      "fr": "Coup de pointe",
+      "en": "Thrust"
+     },
+     "famille": "corps_a_corps",
+     "posture": "en_garde",
+     "duree_s": 1.233,
+     "boucle": false,
+     "haut_du_corps": false,
+     "action": "rame__estoc",
+     "animation_arme": null,
+     "evenements": [
+      {
+       "t_s": 0.45999999999999996,
+       "nom": "elan",
+       "son": "coup_dans_le_vide_rame"
+      },
+      {
+       "t_s": 0.58,
        "nom": "fenetre_d_impact",
        "son": null
       }
@@ -89198,7 +89132,7 @@
        "son": null
       },
       {
-       "t_s": 0.6,
+       "t_s": 0.65,
        "nom": "parade_fermee",
        "son": null
       }
@@ -89219,7 +89153,7 @@
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.15,
+       "t_s": 0.18,
        "nom": "parade_ouverte",
        "son": null
       },
@@ -89231,54 +89165,44 @@
      ]
     },
     {
-     "id": "lancer",
+     "id": "pagayer",
      "nom": {
-      "fr": "Lancer",
-      "en": "Throw"
+      "fr": "Pagayer debout",
+      "en": "Paddle standing"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.365,
-     "boucle": false,
+     "famille": "travail",
+     "posture": "outil_pagaie",
+     "duree_s": 2.4,
+     "boucle": true,
      "haut_du_corps": false,
-     "action": "rame__lancer",
+     "action": "rame__pagayer",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.44,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.65,
-       "nom": "arme_lachee",
-       "son": null
+       "t_s": 0.25,
+       "nom": "coup_de_rame",
+       "son": "pagayer_rame"
       }
      ]
     },
     {
-     "id": "estoc",
+     "id": "pagayer_genou",
      "nom": {
-      "fr": "Coup d'estoc",
-      "en": "Thrust"
+      "fr": "Pagayer à genoux",
+      "en": "Paddle kneeling"
      },
-     "famille": "corps_a_corps",
-     "posture": "en_garde",
-     "duree_s": 1.017,
-     "boucle": false,
+     "famille": "travail",
+     "posture": "genou",
+     "duree_s": 2.4,
+     "boucle": true,
      "haut_du_corps": false,
-     "action": "rame__estoc",
+     "action": "rame__pagayer_genou",
      "animation_arme": null,
      "evenements": [
       {
-       "t_s": 0.373,
-       "nom": "elan",
-       "son": "coup_dans_le_vide"
-      },
-      {
-       "t_s": 0.493,
-       "nom": "fenetre_d_impact",
-       "son": null
+       "t_s": 0.25,
+       "nom": "coup_de_rame",
+       "son": "pagayer_rame"
       }
      ]
     }
@@ -89746,7 +89670,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "gaffe__donner",
@@ -90615,7 +90539,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "lance__donner",
@@ -91489,7 +91413,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "harpon__donner",
@@ -92364,7 +92288,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "foene__donner",
@@ -95837,7 +95761,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "arc__donner",
@@ -96790,7 +96714,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "fleche__donner",
@@ -99913,7 +99837,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "arbalete__donner",
@@ -102521,7 +102445,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "lance_pierre__donner",
@@ -103573,7 +103497,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "dynamite__donner",
@@ -104456,7 +104380,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "paquet_dynamite__donner",
@@ -105195,7 +105119,7 @@
      },
      "famille": "social",
      "posture": "debout",
-     "duree_s": 1.4,
+     "duree_s": 1.6,
      "boucle": false,
      "haut_du_corps": false,
      "action": "bouteille_incendiaire__donner",

@@ -27,7 +27,7 @@ ANCRES = {
 POSTURES = {
     "debout": {"bassin": (0.0, .985), "bascule": 0, "lacet": 0, "buste": 0, "pied_d": (-.02, -.12, None), "pied_g": (.04, .12, None), "genou": (1, 0, 0)},
     "en_garde": {"bassin": (0.0, .95), "bascule": 0, "lacet": -36, "buste": 7, "pied_d": (-.20, -.17, None), "pied_g": (.22, .13, None), "genou": (1, 0, 0)},
-    "ramasse": {"bassin": (-.12, .36), "bascule": 54, "lacet": -10, "buste": 76, "pied_d": (-.14, -.17, None), "pied_g": (.16, .16, None), "genou": (1, 0, .2)},
+    "ramasse": {"bassin": (-.16, .40), "talon": .07, "pointe": 48, "bascule": 54, "lacet": -10, "buste": 76, "pied_d": (-.14, -.17, None), "pied_g": (.16, .16, None), "genou": (1, 0, .2)},
     "penche": {"bassin": (-.18, .43), "bascule": 40, "lacet": -10, "buste": 66, "pied_d": (-.14, -.17, None), "pied_g": (.16, .16, None), "genou": (1, 0, .2)},
     "fente": {"bassin": (.11, .90), "bascule": 0, "lacet": -22, "buste": 12, "pied_d": (-.20, -.17, None), "pied_g": (.22, .13, None), "genou": (1, 0, 0)},
     "arme_d_elan": {"bassin": (-.07, .94), "bascule": 0, "lacet": -46, "buste": 3, "pied_d": (-.20, -.17, None), "pied_g": (.22, .13, None), "genou": (1, 0, 0)},
@@ -45,7 +45,17 @@ POSTURES.update({
     "etrier_bas": {"bassin": (-.17, .52), "bascule": 40, "lacet": 0, "buste": 60, "pied_d": (.24, -.10, None), "pied_g": (-.08, .16, None), "genou": (1, 0, .15)},
     "etrier_haut": {"bassin": (-.15, .66), "bascule": 34, "lacet": 0, "buste": 50, "pied_d": (.24, -.10, None), "pied_g": (-.08, .16, None), "genou": (1, 0, .1)},
 })
-NOMS_POSTURES = {"debout": ("debout", "standing"), "en_garde": ("debout, en position", "standing, braced"), "accroupi": ("accroupi", "crouched"), "fente": ("en fente", "lunging"), "arme_d_elan": ("sur l'arrière", "wound up"),
+# au manche des outils
+POSTURES.update({
+    "outil_penche": {"bassin": (-.08, .88), "bascule": 14, "lacet": -18, "buste": 24, "pied_d": (-.22, -.17, None), "pied_g": (.26, .14, None), "genou": (1, 0, 0)},
+    "outil_bas": {"bassin": (-.06, .76), "bascule": 24, "lacet": -18, "buste": 40, "pied_d": (-.22, -.17, None), "pied_g": (.26, .14, None), "genou": (1, 0, .1)},
+    "outil_fauche": {"bassin": (-.05, .86), "bascule": 13, "lacet": 0, "buste": 24, "pied_d": (.02, -.24, None), "pied_g": (.10, .24, None), "genou": (1, 0, 0)},
+    "outil_pagaie": {"bassin": (-.06, .88), "bascule": 10, "lacet": 6, "buste": 14, "pied_d": (-.10, -.16, None), "pied_g": (.20, .15, None), "genou": (1, 0, 0)},
+})
+POSTURES["outil_fauche_garde"] = dict(POSTURES["outil_fauche"], pied_d=POSTURES["en_garde"]["pied_d"], pied_g=POSTURES["en_garde"]["pied_g"])   # sans bouger les pieds
+NOMS_POSTURES = {"outil_fauche_garde": ("campé, buste en avant", "braced, leaning in"), "outil_penche": ("penché sur l'outil", "leaning on the tool"), "outil_bas": ("bas sur l'outil", "low on the tool"),
+                 "outil_fauche": ("jambes écartées, buste en avant", "mowing stance"), "outil_pagaie": ("genoux souples", "paddling stance"),
+                 "debout": ("debout", "standing"), "en_garde": ("debout, en position", "standing, braced"), "accroupi": ("accroupi", "crouched"), "fente": ("en fente", "lunging"), "arme_d_elan": ("sur l'arrière", "wound up"),
                  "penche": ("penché vers le sol", "bent to the ground"),
                  "ramasse": ("courbé pour atteindre le sol", "bent down to reach the ground"),
                  "arc": ("de profil", "side on"), "arc_accroupi": ("accroupi", "crouched"), "arc_genou": ("un genou à terre", "kneeling"),
@@ -88,6 +98,10 @@ PRISES = {
     "tirette_d": ((.15, 0, -1), (0, 1, 0)),                 # arbalète debout sur le nez : les doigts passent sous la corde, de chaque côté
     "tirette_g": ((.15, 0, -1), (0, -1, 0)),
     "fut_debout_g": ((0, 1, 0), (-1, 0, 0)),                # main gauche autour du fût d'une arbalète debout
+    "faux": ((0, -1, 0), (1, 0, 0)),                        # poignées d'une faux, lame couchée
+    "faux_debout": ((0, 0, 1), (1, 0, 0)),                  # poignée d'une faux plantée debout
+    "pommeau": ((0, 0, 1), (0, 1, 0)),                      # main droite posée sur la béquille d'une rame
+    "rame_g": ((0, 1, 0), (-1, 0, 0)),                      # main gauche basse sur une rame : les doigts passent devant le manche
 }
 
 # décalage de la paume au point tenu : (le long des doigts, en parts de la paume ; vers la paume, mètres)
