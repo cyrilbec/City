@@ -1,0 +1,317 @@
+ressource;famille;fichiers;mo;nommee_dans_credits;listes;cite_par_code;exemples
+animaux/chat;animaux;1;5.52;oui;assets/CREDITS.md;38;blender/animaux.py blender/animaux_robes.py blender/objets_vie.py data/carte/faune.json
+animaux/labrador;animaux;1;19.31;oui;assets/CREDITS.md;28;blender/animaux.py blender/animaux_robes.py data/carte/faune_campagne.json data/carte/modeles_manquants.json
+animaux/mouette;animaux;1;0.52;oui;assets/CREDITS.md;41;blender/animaux.py blender/animaux_robes.py blender/nature.py blender/street.py
+animaux/pigeon;animaux;1;1.53;oui;assets/CREDITS.md;57;blender/animaux.py blender/animaux_robes.py blender/nature.py blender/street.py
+animaux/shiba;animaux;1;16.04;oui;assets/CREDITS.md;21;blender/animaux.py blender/animaux_robes.py data/carte/faune_campagne.json data/carte/modeles_manquants.json
+bayou/models/celandine_01;bayou;5;4.15;par dossier ou non;tools/bayou_assets.py;2;tools/bayou_blender.py tools/bayou_export.py
+bayou/models/dead_tree_trunk;bayou;5;11.29;par dossier ou non;tools/bayou_assets.py;15;data/carte/profils/02_fjords.json data/carte/profils/07_grand_lac.json data/carte/profils/10_bayou.json data/carte/profils/11_delta.json
+bayou/models/dead_tree_trunk_02;bayou;5;13.35;par dossier ou non;tools/bayou_assets.py;8;data/carte/profils/07_grand_lac.json tools/bayou_blender.py tools/bayou_export.py tools/bayou_plan.py
+bayou/models/dry_branches_medium_01;bayou;5;10.81;par dossier ou non;tools/bayou_assets.py;9;data/carte/profils/10_bayou.json data/carte/profils/11_delta.json data/carte/profils/15_plages.json tools/bayou_blender.py
+bayou/models/grass_bermuda_01;bayou;5;4.77;par dossier ou non;tools/bayou_assets.py;4;data/carte/profils/10_bayou.json data/carte/profils/12_route_du_fleuve.json data/carte/profils/13_garden_district.json data/carte/profils/17_faubourgs.json
+bayou/models/grass_medium_02;bayou;5;1.79;par dossier ou non;tools/bayou_assets.py;2;tools/bayou_blender.py tools/bayou_export.py
+bayou/models/modular_wooden_pier;bayou;8;23.06;par dossier ou non;tools/bayou_assets.py;1;tools/bayou_blender.py
+bayou/models/moss_01;bayou;5;3.27;par dossier ou non;tools/bayou_assets.py;4;data/carte/profils/02_fjords.json data/carte/profils/08_pinedes_et_tourbieres.json tools/bayou_blender.py tools/bayou_export.py
+bayou/models/nettle_plant;bayou;5;6.09;par dossier ou non;tools/bayou_assets.py;2;tools/bayou_blender.py tools/bayou_export.py
+bayou/models/pachira_aquatica_01;bayou;8;12.37;par dossier ou non;tools/bayou_assets.py;0;
+bayou/models/pine_roots;bayou;8;26.72;par dossier ou non;tools/bayou_assets.py;0;
+bayou/models/rock_moss_set_01;bayou;5;3.26;par dossier ou non;tools/bayou_assets.py;2;tools/montagne_batis.py tools/montagne_export.py
+bayou/models/root_cluster_01;bayou;5;18.2;par dossier ou non;tools/bayou_assets.py;6;data/carte/profils/07_grand_lac.json data/carte/profils/10_bayou.json tools/bayou_blender.py tools/bayou_export.py
+bayou/models/root_cluster_02;bayou;5;20.09;par dossier ou non;tools/bayou_assets.py;2;tools/bayou_blender.py tools/bayou_export.py
+bayou/models/searsia_lucida;bayou;5;24.77;par dossier ou non;tools/bayou_assets.py;0;
+bayou/models/shrub_02;bayou;5;4.79;par dossier ou non;tools/bayou_assets.py;7;data/carte/profils/05_gorges.json data/carte/profils/08_pinedes_et_tourbieres.json data/carte/profils/09_prairies_fleuries.json data/carte/profils/15_plages.json
+bayou/models/shrub_03;bayou;5;4.5;par dossier ou non;tools/bayou_assets.py;3;data/carte/profils/03_foret_des_geants.json data/carte/profils/08_pinedes_et_tourbieres.json data/carte/profils/15_plages.json
+bayou/models/shrub_sorrel_01;bayou;5;3.7;par dossier ou non;tools/bayou_assets.py;2;tools/bayou_blender.py tools/bayou_export.py
+bayou/models/single_root;bayou;5;9.26;oui;tools/bayou_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+bayou/models/tree_stump_01;bayou;5;11.38;par dossier ou non;tools/bayou_assets.py;10;data/carte/profils/03_foret_des_geants.json data/carte/profils/10_bayou.json tools/bayou_blender.py tools/bayou_degage.py
+bayou/models/tree_stump_02;bayou;5;13.03;par dossier ou non;tools/bayou_assets.py;0;
+bayou/textures/bark_willow;bayou;4;13.49;par dossier ou non;tools/bayou_assets.py;1;tools/bayou_blender.py
+bayou/textures/brown_mud_03;bayou;4;7.23;par dossier ou non;tools/bayou_assets.py;7;data/carte/profils/10_bayou.json data/carte/profils/11_delta.json data/carte/profils/12_route_du_fleuve.json data/carte/profils/17_faubourgs.json
+bayou/textures/brown_mud_leaves_01;bayou;4;15.75;par dossier ou non;tools/bayou_assets.py;4;data/carte/profils/07_grand_lac.json data/carte/profils/10_bayou.json tools/bayou_blender.py unreal/scripts/bayou.py
+bayou/textures/damp_sand;bayou;4;13.73;par dossier ou non;tools/bayou_assets.py;6;data/carte/modeles_manquants.json data/carte/profils/06_terres_rouges.json data/carte/profils/07_grand_lac.json data/carte/profils/08_pinedes_et_tourbieres.json
+bayou/textures/forest_leaves_03;bayou;4;13.43;par dossier ou non;tools/bayou_assets.py;5;data/carte/profils/10_bayou.json data/carte/profils/11_delta.json data/carte/profils/12_route_du_fleuve.json tools/bayou_blender.py
+bayou/textures/japanese_cedar_bark;bayou;4;20.27;par dossier ou non;tools/bayou_assets.py;0;
+bayou/textures/metasequoia_bark;bayou;4;11.63;par dossier ou non;tools/bayou_assets.py;1;tools/bayou_blender.py
+bayou/textures/moss_wood;bayou;4;8.34;par dossier ou non;tools/bayou_assets.py;2;data/carte/profils/10_bayou.json tools/bayou_blender.py
+bayou/textures/mud_forest;bayou;4;14.55;par dossier ou non;tools/bayou_assets.py;3;data/carte/profils/08_pinedes_et_tourbieres.json data/carte/profils/10_bayou.json unreal/scripts/bayou.py
+bayou/textures/park_dirt;bayou;4;16.76;par dossier ou non;tools/bayou_assets.py;7;data/carte/profils/09_prairies_fleuries.json data/carte/profils/10_bayou.json data/carte/profils/12_route_du_fleuve.json data/carte/profils/13_garden_district.json
+dress;dress;4;56.67;oui;assets/CREDITS.md;3;blender/passants.py blender/people.py blender/robe2_camille.py
+generateur_sons;generateur_sons;;;oui;assets/CREDITS.md;7;generate.py tools/armes_sons_ia.py tools/bayou_sons_ia.py tools/faune/sons_ia.py
+generateur_voix;generateur_voix;;;oui;assets/CREDITS.md;3;generate.py tools/generer_voix.py tools/histoires/voix.sh
+interieurs/models/antique_ceramic_vase_01;interieurs;5;0.53;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/commerces_meubles.py
+interieurs/models/ArmChair_01;interieurs;5;0.77;oui;tools/assets.py assets/CREDITS.md;6;blender/dur/gisants.py tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py
+interieurs/models/bar_chair_round_01;interieurs;5;2.81;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/book_encyclopedia_set_01;interieurs;8;3.26;oui;tools/assets.py assets/CREDITS.md;2;tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/boombox;interieurs;7;3.07;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/brass_candleholders;interieurs;15;9.5;oui;tools/assets.py assets/CREDITS.md;5;tools/commerces_meubles.py tools/gd_interieur.py tools/gd_salons.py tools/montagne_batis.py
+interieurs/models/brass_goblets;interieurs;11;4.78;oui;tools/assets.py assets/CREDITS.md;2;tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/brass_vase_01;interieurs;5;0.84;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/brass_vase_02;interieurs;5;1.83;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/brass_vase_03;interieurs;5;1.58;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/commerces_meubles.py
+interieurs/models/carrot_cake;interieurs;5;3.36;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/CashRegister_01;interieurs;8;1.04;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/ceiling_fan;interieurs;7;1.87;oui;tools/assets.py assets/CREDITS.md;7;tools/commerces_meubles.py tools/gd_abords.py tools/gd_controle.py tools/gd_extension.py
+interieurs/models/ceramic_vase_01;interieurs;5;0.42;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/ceramic_vase_02;interieurs;5;0.75;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/ceramic_vase_03;interieurs;5;0.77;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/Chandelier_01;interieurs;5;1.31;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/commerces_meubles.py
+interieurs/models/Chandelier_02;interieurs;5;1.18;oui;tools/assets.py assets/CREDITS.md;4;tools/commerces_meubles.py tools/gd_interieur.py tools/montagne_batis.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/Chandelier_03;interieurs;6;1.36;oui;tools/assets.py assets/CREDITS.md;4;tools/commerces_meubles.py tools/gd_interieur.py tools/gd_salons.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/chess_set;interieurs;11;6.98;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/chinese_cabinet;interieurs;5;2.34;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/chinese_commode;interieurs;5;1.91;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/ClassicConsole_01;interieurs;5;0.74;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_decor.py tools/fleuve_plan.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/ClassicNightstand_01;interieurs;5;0.44;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/CoffeeTable_01;interieurs;5;0.96;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/croissant;interieurs;5;2.1;oui;tools/assets.py assets/CREDITS.md;16;blender/armes_plus.py blender/dur/royal_corps.py blender/materials.py cityforge/vie.py
+interieurs/models/desk_lamp_arm_01;interieurs;5;2.88;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/dining_chair_02;interieurs;5;0.92;oui;tools/assets.py assets/CREDITS.md;6;blender/dur/table.py tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py
+interieurs/models/dining_table;interieurs;5;2.28;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/drawer_cabinet;interieurs;5;1.14;oui;tools/assets.py assets/CREDITS.md;1;tools/bayou_decor.py
+interieurs/models/electric_stove;interieurs;5;2.05;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/fancy_picture_frame_01;interieurs;8;0.74;oui;tools/assets.py assets/CREDITS.md;3;tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/fancy_picture_frame_02;interieurs;8;1.73;oui;tools/assets.py assets/CREDITS.md;3;tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/gallinera_chair;interieurs;5;2.36;oui;tools/assets.py assets/CREDITS.md;1;tools/bayou_decor.py
+interieurs/models/gallinera_table;interieurs;5;1.84;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/GothicBed_01;interieurs;5;1.16;oui;tools/assets.py assets/CREDITS.md;3;tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/GothicCabinet_01;interieurs;5;1.02;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/commerces_meubles.py
+interieurs/models/GothicCommode_01;interieurs;5;0.6;oui;tools/assets.py assets/CREDITS.md;5;tools/bayou_decor.py tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py
+interieurs/models/hanging_picture_frame_01;interieurs;8;0.4;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/hanging_picture_frame_02;interieurs;8;0.7;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/lantern_chandelier_01;interieurs;9;1.48;oui;tools/assets.py assets/CREDITS.md;5;tools/bayou_decor.py tools/bayou_export.py tools/commerces_meubles.py tools/gd_interieur.py
+interieurs/models/mantel_clock_01;interieurs;5;2.43;oui;tools/assets.py assets/CREDITS.md;5;tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py tools/montagne_batis.py
+interieurs/models/marble_bust_01;interieurs;5;0.9;oui;tools/assets.py assets/CREDITS.md;4;tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/mid_century_lounge_chair;interieurs;5;2.09;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/old_bed_frame;interieurs;5;4.04;oui;tools/assets.py assets/CREDITS.md;3;tools/commerces_meubles.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/ornate_mirror_01;interieurs;5;0.68;oui;tools/assets.py assets/CREDITS.md;6;tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py tools/gd_salons.py
+interieurs/models/Ottoman_01;interieurs;5;0.65;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/painted_wooden_cabinet;interieurs;5;1.86;oui;tools/assets.py assets/CREDITS.md;5;tools/bayou_decor.py tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py
+interieurs/models/painted_wooden_shelves;interieurs;5;2.11;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/potted_plant_04;interieurs;5;2.12;oui;tools/assets.py assets/CREDITS.md;6;tools/bayou_decor.py tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py
+interieurs/models/Rockingchair_01;interieurs;5;0.8;oui;tools/assets.py assets/CREDITS.md;7;tools/bayou_decor.py tools/bayou_maison.py tools/commerces_meubles.py tools/fleuve_plan.py
+interieurs/models/round_wooden_table_01;interieurs;5;0.55;oui;tools/assets.py assets/CREDITS.md;7;tools/bayou_decor.py tools/bayou_maison.py tools/commerces_meubles.py tools/fleuve_plan.py
+interieurs/models/side_table_01;interieurs;5;0.51;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/bayou_maison.py tools/commerces_meubles.py
+interieurs/models/Sofa_01;interieurs;5;0.52;oui;tools/assets.py assets/CREDITS.md;6;tools/bayou_decor.py tools/commerces_meubles.py tools/fleuve_plan.py tools/gd_interieur.py
+interieurs/models/sofa_02;interieurs;5;0.43;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/commerces_meubles.py
+interieurs/models/sofa_03;interieurs;5;0.67;oui;tools/assets.py assets/CREDITS.md;5;tools/bayou_decor.py tools/commerces_meubles.py tools/gd_interieur.py tools/gd_salons.py
+interieurs/models/strawberry_chocolate_cake;interieurs;5;3.33;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/throw_pillows_01;interieurs;5;1.19;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/treasure_chest;interieurs;5;5.48;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/vintage_cabinet_01;interieurs;9;2.87;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_decor.py tools/bayou_export.py
+interieurs/models/vintage_day_bed;interieurs;5;2.43;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/vintage_grandfather_clock_01;interieurs;5;2.36;oui;tools/assets.py assets/CREDITS.md;6;tools/bayou_decor.py tools/bayou_export.py tools/commerces_meubles.py tools/fleuve_plan.py
+interieurs/models/vintage_oil_lamp;interieurs;9;2.07;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_decor.py tools/bayou_export.py tools/bayou_maison.py tools/montagne_batis.py
+interieurs/models/vintage_suitcase;interieurs;8;4.29;oui;tools/assets.py assets/CREDITS.md;3;tools/bayou_decor.py tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/wall_clock;interieurs;6;1.56;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/wicker_basket_01;interieurs;5;2.73;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_decor.py tools/bayou_maison.py tools/commerces_meubles.py tools/montagne_batis.py
+interieurs/models/wine_bottles_01;interieurs;14;3.91;oui;tools/assets.py assets/CREDITS.md;1;tools/commerces_meubles.py
+interieurs/models/wooden_bookshelf_worn;interieurs;5;2.78;oui;tools/assets.py assets/CREDITS.md;3;tools/fleuve_plan.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json
+interieurs/models/wooden_candlestick;interieurs;5;8.43;oui;tools/assets.py assets/CREDITS.md;1;tools/montagne_batis.py
+interieurs/models/wooden_display_shelves_01;interieurs;5;0.47;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/models/wooden_stool_01;interieurs;5;0.96;oui;tools/assets.py assets/CREDITS.md;2;tools/bayou_maison.py tools/montagne_batis.py
+interieurs/models/WoodenChair_01;interieurs;5;1.08;oui;tools/assets.py assets/CREDITS.md;4;tools/bayou_maison.py tools/gd_interieur.py unreal/VieuxCarre/Data/garden/garden.json unreal/VieuxCarre/Plugins/VCInteractions/Source/VCInteractions/Private/VCRencontresScenes.cpp
+interieurs/models/WoodenTable_01;interieurs;5;0.55;oui;tools/assets.py assets/CREDITS.md;1;tools/montagne_batis.py
+interieurs/textures/brown_leather;interieurs;3;7.15;oui;tools/assets.py assets/CREDITS.md;5;blender/dur/betes.py blender/dur/images.py blender/dur/salles.py tools/gd_export.py
+interieurs/textures/herringbone_parquet;interieurs;3;7.84;oui;tools/assets.py assets/CREDITS.md;1;unreal/scripts/interieur_mat.py
+interieurs/textures/marble_tiles;interieurs;3;8.93;oui;tools/assets.py assets/CREDITS.md;1;tools/gd_export.py
+interieurs/textures/patterned_plaster_wall;interieurs;3;9.85;oui;tools/assets.py assets/CREDITS.md;0;
+interieurs/textures/quatrefoil_jacquard_fabric;interieurs;3;11.55;oui;tools/assets.py assets/CREDITS.md;2;tools/gd_export.py unreal/scripts/interieur_mat.py
+interieurs/textures/velour_velvet;interieurs;3;10.5;oui;tools/assets.py assets/CREDITS.md;7;blender/dur/betes.py blender/dur/gisants.py blender/dur/images.py blender/dur/salles.py
+interieurs/textures/wood_floor_worn;interieurs;3;8.37;oui;tools/assets.py assets/CREDITS.md;1;unreal/scripts/interieur_mat.py
+modeles.blend;modeles.blend;1;292.5;oui;assets/CREDITS.md;57;blender/armes.py blender/controle_anim.py blender/gestes_animer.py blender/naturel.py
+models/anthurium_botany_01;models;5;3.24;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/bark_debris_01;models;5;8.07;par dossier ou non;tools/assets.py;1;data/carte/profils/03_foret_des_geants.json
+models/calathea_orbifolia_01;models;5;1.88;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/cardboard_box_01;models;5;2.17;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/cheval_ogarigged;models;1;20.19;oui;assets/CREDITS.md;11;data/carte/faune_campagne.json data/carte/modeles_manquants.json data/carte/profils/04_monts_de_la_brume.json data/carte/profils/06_terres_rouges.json
+models/covered_car;models;5;2.35;par dossier ou non;tools/assets.py;3;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json unreal/scripts/foule.py
+models/exterior_aircon_unit;models;14;7.67;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/faune/alligator;models;1;138.7;oui;assets/CREDITS.md;50;blender/armes_plus_donnees.py blender/dur/betes.py data/armes/referentiel.json data/carte/faune.json
+models/faune/heron_gris;models;1;133.95;oui;assets/CREDITS.md;1;data/faune/modeles_externes.json
+models/faune/poule_ga;models;1;60.27;oui;assets/CREDITS.md;0;
+models/faune/poule_maxdesign;models;1;9.76;oui;assets/CREDITS.md;1;data/faune/modeles_externes.json
+models/fern_02;models;5;1.15;par dossier ou non;tools/assets.py;4;blender/photo.py data/carte/profils/14_vieux_carre.json tools/montagne_export.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/fire_hydrant;models;8;5.52;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/flower_heliophila;models;5;3.85;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/garden_hose_wall_mounted_01;models;5;2.58;par dossier ou non;tools/assets.py;0;
+models/grass_medium_01;models;5;3.07;par dossier ou non;tools/assets.py;0;
+models/hand_truck;models;5;3.18;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/island_tree_01;models;11;66.34;par dossier ou non;tools/assets.py;0;
+models/jacaranda_tree;models;11;214.61;par dossier ou non;tools/assets.py;3;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json unreal/scripts/vent_vegetal.py
+models/metal_trash_can;models;8;4.99;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/modular_metal_gutter;models;5;2.21;par dossier ou non;tools/assets.py;0;
+models/outdoor_table_chair_set_01;models;8;1.24;par dossier ou non;tools/assets.py;1;blender/photo.py
+models/periwinkle_plant;models;5;2.92;par dossier ou non;tools/assets.py;0;
+models/planter_box_01;models;5;2.34;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/planter_pot_clay;models;5;1.8;par dossier ou non;tools/assets.py;3;blender/photo.py data/carte/profils/14_vieux_carre.json unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/plastic_crate_01;models;5;3.19;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/potted_plant_01;models;8;6.33;par dossier ou non;tools/assets.py;3;blender/photo.py data/carte/profils/14_vieux_carre.json unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/potted_plant_02;models;8;2.63;par dossier ou non;tools/assets.py;3;blender/photo.py tools/bayou_maison.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/security_camera_01;models;5;1.76;par dossier ou non;tools/assets.py;0;
+models/shrub_01;models;5;6.88;par dossier ou non;tools/assets.py;0;
+models/shrub_04;models;5;1.91;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/standing_chalkboard_01;models;8;2.62;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/trashbag;models;5;1.7;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/tree_small_02;models;11;100.97;par dossier ou non;tools/assets.py;3;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json unreal/scripts/vent_vegetal.py
+models/utility_box_01;models;5;1.98;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/utility_box_02;models;5;2.03;par dossier ou non;tools/assets.py;0;
+models/water_manhole_cover;models;5;2.33;par dossier ou non;tools/assets.py;2;blender/photo.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/weed_plant_02;models;5;2.05;par dossier ou non;tools/assets.py;3;blender/photo.py data/carte/profils/14_vieux_carre.json unreal/VieuxCarre/Data/correspondance_materiaux.json
+models/wine_barrel_01;models;5;0.92;par dossier ou non;tools/assets.py;7;blender/photo.py data/carte/profils/14_vieux_carre.json data/carte/profils/16_zone_industrielle.json data/carte/profils/17_faubourgs.json
+montagne/models/boulder_01;montagne;5;13.54;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/montagne_batis.py tools/montagne_export.py
+montagne/models/fir_sapling;montagne;8;34.56;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/fir_sapling_medium;montagne;8;87.51;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/fir_tree_01;montagne;14;510.24;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/02_fjords.json data/carte/profils/03_foret_des_geants.json tools/montagne_export.py
+montagne/models/island_tree_02;montagne;11;59.19;oui;tools/montagne_assets.py assets/CREDITS.md;0;
+montagne/models/island_tree_03;montagne;11;97.6;oui;tools/montagne_assets.py assets/CREDITS.md;0;
+montagne/models/mountainside;montagne;5;15.37;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/pine_sapling_medium;montagne;8;278.58;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/rock_07;montagne;5;6.31;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/montagne_batis.py tools/montagne_export.py
+montagne/models/rock_09;montagne;5;5.82;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/rock_face_01;montagne;5;10.21;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/rock_face_02;montagne;5;11.1;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/models/rock_moss_set_02;montagne;5;3.58;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/montagne_batis.py tools/montagne_export.py
+montagne/textures/aerial_grass_rock;montagne;4;7.98;oui;tools/montagne_assets.py assets/CREDITS.md;9;data/carte/profils/01_hautes_montagnes.json data/carte/profils/02_fjords.json data/carte/profils/04_monts_de_la_brume.json data/carte/profils/07_grand_lac.json
+montagne/textures/bark_brown_02;montagne;4;7.5;oui;tools/montagne_assets.py assets/CREDITS.md;1;tools/montagne_export.py
+montagne/textures/cliff_side;montagne;4;9.74;oui;tools/montagne_assets.py assets/CREDITS.md;1;data/carte/profils/02_fjords.json
+montagne/textures/dry_river_pebbles;montagne;4;11.29;oui;tools/montagne_assets.py assets/CREDITS.md;4;data/carte/profils/04_monts_de_la_brume.json data/carte/profils/05_gorges.json data/carte/profils/07_grand_lac.json unreal/scripts/montagne.py
+montagne/textures/forest_leaves_02;montagne;4;5.39;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/04_monts_de_la_brume.json data/carte/profils/07_grand_lac.json unreal/scripts/montagne.py
+montagne/textures/forest_leaves_04;montagne;4;5.46;oui;tools/montagne_assets.py assets/CREDITS.md;1;data/carte/profils/03_foret_des_geants.json
+montagne/textures/forrest_ground_01;montagne;4;10.94;oui;tools/montagne_assets.py assets/CREDITS.md;6;data/carte/profils/02_fjords.json data/carte/profils/03_foret_des_geants.json data/carte/profils/04_monts_de_la_brume.json data/carte/profils/08_pinedes_et_tourbieres.json
+montagne/textures/gray_rocks;montagne;4;13.57;oui;tools/montagne_assets.py assets/CREDITS.md;1;data/carte/profils/01_hautes_montagnes.json
+montagne/textures/hessian_230;montagne;4;14.3;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/kit3d/matieres.py tools/montagne_batis.py
+montagne/textures/lichen_rock;montagne;4;12.81;oui;tools/montagne_assets.py assets/CREDITS.md;0;
+montagne/textures/mossy_rock;montagne;4;13.01;oui;tools/montagne_assets.py assets/CREDITS.md;5;data/carte/profils/02_fjords.json data/carte/profils/03_foret_des_geants.json data/carte/profils/04_monts_de_la_brume.json data/carte/profils/05_gorges.json
+montagne/textures/pine_bark;montagne;4;12.04;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/montagne_batis.py tools/montagne_export.py
+montagne/textures/river_small_rocks;montagne;4;13.07;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/02_fjords.json data/carte/profils/16_zone_industrielle.json unreal/scripts/montagne.py
+montagne/textures/rock_boulder_dry;montagne;4;10.7;oui;tools/montagne_assets.py assets/CREDITS.md;3;tools/kit3d/matieres.py tools/montagne_batis.py unreal/scripts/montagne.py
+montagne/textures/rock_face_03;montagne;4;12.29;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/01_hautes_montagnes.json data/carte/profils/05_gorges.json data/carte/profils/06_terres_rouges.json
+montagne/textures/rocky_trail_02;montagne;4;14.84;oui;tools/montagne_assets.py assets/CREDITS.md;6;data/carte/profils/03_foret_des_geants.json data/carte/profils/04_monts_de_la_brume.json data/carte/profils/05_gorges.json data/carte/profils/06_terres_rouges.json
+montagne/textures/rough_wood;montagne;4;5.65;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/kit3d/matieres.py tools/montagne_batis.py
+montagne/textures/rustic_stone_wall;montagne;4;12.19;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/07_grand_lac.json tools/kit3d/matieres.py tools/montagne_batis.py
+montagne/textures/rusty_corrugated_iron;montagne;4;8.21;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/kit3d/matieres.py tools/montagne_batis.py
+montagne/textures/weathered_brown_planks;montagne;4;3.14;oui;tools/montagne_assets.py assets/CREDITS.md;2;tools/montagne_batis.py unreal/scripts/montagne.py
+montagne/textures/wood_planks_grey;montagne;4;2.42;oui;tools/montagne_assets.py assets/CREDITS.md;3;data/carte/profils/08_pinedes_et_tourbieres.json data/carte/profils/16_zone_industrielle.json tools/montagne_batis.py
+passants_v2.blend;passants_v2.blend;1;224.42;par dossier ou non;;1;blender/people.py
+people/Business_Female_01;people;6;67.73;par dossier ou non;tools/assets.py;8;blender/tetes_repartition.json dialogue/personnages/apparences.json dialogue/src/bin/console.rs dialogue/src/ffi.rs
+people/Business_Male_01;people;6;55.05;par dossier ou non;tools/assets.py;6;blender/dur/royal_corps.py blender/dur/table.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Business_Male_02;people;6;67.63;par dossier ou non;tools/assets.py;4;blender/dur/table.py blender/tetes_repartition.json dialogue/personnages/apparences.json unreal/scripts/commerces.py
+people/Chef_Female_01;people;3;25.71;par dossier ou non;tools/assets.py;1;cityforge/vie.py
+people/Construction_Male_01;people;11;70.8;par dossier ou non;tools/assets.py;5;blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json unreal/VieuxCarre/Data/metiers.json
+people/Construction_Male_02;people;7;63.46;par dossier ou non;tools/assets.py;4;blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json unreal/scripts/foule.py
+people/Delivery_Male_01;people;5;50.84;par dossier ou non;tools/assets.py;9;blender/people.py blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json
+people/Female_Adult_01;people;6;67.72;par dossier ou non;tools/assets.py;22;blender/dur/betes.py blender/dur/gisants.py blender/objets_gestes.py blender/people.py
+people/Female_Adult_02;people;6;55.11;par dossier ou non;tools/assets.py;10;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py
+people/Female_Adult_03;people;6;67.9;par dossier ou non;tools/assets.py;9;blender/people.py blender/tetes_repartition.json data/anim_generique/essai.json dialogue/personnages/apparences.json
+people/Female_Adult_04;people;6;67.74;par dossier ou non;tools/assets.py;7;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py unreal/VieuxCarre/Data/bayou/rituel.json
+people/Female_Adult_05;people;6;67.7;par dossier ou non;tools/assets.py;7;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/fleuve_portraits.py
+people/Female_Adult_06;people;6;55.06;par dossier ou non;tools/assets.py;5;dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCBayou/Source/VCBayou/Private/VCScenesBayou.cpp unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCGarden.cpp unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCScenesGarden.cpp
+people/Female_Adult_07;people;6;67.7;par dossier ou non;tools/assets.py;10;blender/dur/betes.py blender/dur/salles.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Female_Adult_08;people;6;67.7;par dossier ou non;tools/assets.py;9;blender/dur/table.py blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Female_Adult_09;people;6;67.72;par dossier ou non;tools/assets.py;13;blender/dur/salles.py blender/dur/table.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Female_Adult_10;people;6;51.37;par dossier ou non;tools/assets.py;7;blender/passants.py blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Female_Adult_11;people;6;67.72;par dossier ou non;tools/assets.py;16;blender/dur/betes.py blender/dur/gisants.py blender/dur/salles.py blender/dur/table.py
+people/Female_Adult_12;people;6;67.72;par dossier ou non;tools/assets.py;7;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py unreal/VieuxCarre/Data/bayou/rituel.json
+people/Female_Adult_13;people;6;67.71;par dossier ou non;tools/assets.py;7;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCBayou/Source/VCBayou/Private/VCScenesBayou.cpp
+people/Female_Adult_14;people;6;67.72;par dossier ou non;tools/assets.py;7;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py unreal/VieuxCarre/Data/bayou/rituel.json
+people/Female_Adult_15;people;6;67.76;par dossier ou non;tools/assets.py;16;blender/dur/betes.py blender/dur/salles.py blender/tetes_repartition.json dialogue/personnages/apparences.json
+people/Female_Adult_16;people;3;25.54;par dossier ou non;tools/assets.py;0;
+people/Female_Adult_17;people;6;55.12;par dossier ou non;tools/assets.py;9;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/instruments.py
+people/Female_Party_01;people;6;67.79;par dossier ou non;tools/assets.py;4;blender/tetes_repartition.json dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCBayou/Source/VCBayou/Private/VCScenesBayou.cpp unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCScenesGarden.cpp
+people/Female_Party_02;people;6;67.77;par dossier ou non;tools/assets.py;5;blender/tetes_repartition.json dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCBayou/Source/VCBayou/Private/VCScenesBayou.cpp unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCScenesGarden.cpp
+people/Gardener_Male_01;people;6;67.63;par dossier ou non;tools/assets.py;11;blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json tools/fleuve_plan.py
+people/gestes;people;109;350.62;oui;tools/assets.py assets/CREDITS.md;74;blender/armes_base.py blender/armes_gestes.py blender/armes_gestes_outils.py blender/armes_gestes_trait.py
+people/jpg;people;230;182.97;oui;tools/assets.py tools/bayou_assets.py tools/montagne_assets.py assets/CREDITS.md;57;blender/dur/betes.py blender/dur/corps.py blender/dur/gisants.py blender/dur/lib.py
+people/Male_Adult_01;people;6;67.63;par dossier ou non;tools/assets.py;12;blender/dur/betes.py blender/dur/gisants.py blender/dur/salles.py blender/gestes_animer.py
+people/Male_Adult_02;people;6;67.65;par dossier ou non;tools/assets.py;8;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/export_passants.py
+people/Male_Adult_03;people;6;59.23;par dossier ou non;tools/assets.py;15;blender/dur/betes.py blender/dur/corps.py blender/dur/gisants.py blender/dur/table.py
+people/Male_Adult_04;people;6;67.68;par dossier ou non;tools/assets.py;9;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py
+people/Male_Adult_05;people;6;67.65;par dossier ou non;tools/assets.py;9;blender/dur/gisants.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/histoires/royal_cercueil.py
+people/Male_Adult_06;people;6;67.66;par dossier ou non;tools/assets.py;15;blender/dur/betes.py blender/dur/gisants.py blender/dur/salles.py blender/tetes_repartition.json
+people/Male_Adult_07;people;6;67.63;par dossier ou non;tools/assets.py;15;blender/dur/betes.py blender/dur/gisants.py blender/dur/salles.py blender/dur/table.py
+people/Male_Adult_08;people;6;67.62;par dossier ou non;tools/assets.py;13;blender/dur/table.py blender/people.py blender/tetes_repartition.json data/anim_generique/essai.json
+people/Male_Adult_09;people;6;59.24;par dossier ou non;tools/assets.py;9;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/gd_abords.py tools/instruments.py
+people/Male_Adult_10;people;6;55.07;par dossier ou non;tools/assets.py;9;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/instruments.py tools/sangles.json
+people/Male_Adult_11;people;5;50.82;par dossier ou non;tools/assets.py;11;blender/dur/gisants.py blender/dur/salles.py blender/people.py blender/tetes_repartition.json
+people/Male_Adult_12;people;5;50.82;par dossier ou non;tools/assets.py;12;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/fleuve_plan.py
+people/Male_Adult_13;people;5;50.83;par dossier ou non;tools/assets.py;14;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py tools/instruments.py
+people/Male_Adult_14;people;5;50.82;oui;tools/assets.py assets/CREDITS.md;19;blender/dur/betes.py blender/dur/gisants.py blender/dur/salles.py blender/people.py
+people/Male_Adult_15;people;5;50.86;par dossier ou non;tools/assets.py;11;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py tools/gd_extension.py
+people/Male_Adult_16;people;5;50.86;par dossier ou non;tools/assets.py;12;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json tools/export_tabliers.py
+people/Male_Adult_17;people;5;50.83;par dossier ou non;tools/assets.py;7;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/instruments.py unreal/VieuxCarre/Data/garden/garden.json
+people/Male_Adult_18;people;5;50.81;par dossier ou non;tools/assets.py;4;blender/passants.py dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCBayou/Source/VCBayou/Private/VCScenesBayou.cpp unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCScenesGarden.cpp
+people/Male_Adult_19;people;7;76.02;par dossier ou non;tools/assets.py;5;blender/people.py dialogue/personnages/apparences.json tools/montagne_vie.py unreal/VieuxCarre/Data/montagne/montagne.json
+people/Male_Adult_20;people;5;50.85;par dossier ou non;tools/assets.py;11;blender/tetes_repartition.json dialogue/personnages/apparences.json tools/bayou_rituel_plan.py tools/instruments.py
+people/Male_Adult_21;people;7;76.02;par dossier ou non;tools/assets.py;5;blender/passants.py blender/people.py dialogue/personnages/apparences.json unreal/VieuxCarre/Plugins/VCGarden/Source/VCGarden/Private/VCScenesGarden.cpp
+people/moves;people;65;211.22;par dossier ou non;tools/assets.py;5;blender/armes_plus_donnees.py blender/passants.py blender/people.py data/armes/referentiel.json
+people/Police_Female_01;people;17;159.95;par dossier ou non;tools/assets.py;4;blender/people.py blender/tetes_repartition.json dialogue/personnages/apparences.json dialogue/src/passant.rs
+people/Police_Male_01;people;9;60.37;par dossier ou non;tools/assets.py;6;blender/people.py blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json
+people/Security_Male_01;people;7;63.51;par dossier ou non;tools/assets.py;3;blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json
+people/Sports_Female_01;people;5;50.93;par dossier ou non;tools/assets.py;5;blender/people.py blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json
+people/Sports_Male_01;people;5;50.84;par dossier ou non;tools/assets.py;7;blender/people.py blender/tetes_repartition.json cityforge/vie.py dialogue/personnages/apparences.json
+references;references;9;3.53;oui;assets/CREDITS.md;46;blender/apercu_vie.py blender/armes.py blender/armes_cuisson.py blender/build_city.py
+skies;skies;1;20.67;oui;tools/assets.py assets/CREDITS.md;2;blender/photo.py tools/kit3d/atelier.py
+sons/armes;sons;14;3.14;par dossier ou non;;35;blender/armes.py blender/armes_base.py blender/armes_fiches.py blender/armes_gestes.py
+sons/bayou;sons;169;339.01;oui;tools/bayou_assets.py assets/CREDITS.md;151;blender/armes_fiches.py blender/armes_plus_donnees.py blender/dur/betes.py blender/materials.py
+sons/faune;sons;112;14.39;oui;assets/CREDITS.md;49;data/carte/faune.json data/carte/faune_campagne.json data/carte/iles_large.json data/carte/profils/01_hautes_montagnes.json
+sons/ia;sons;16;25.44;oui;assets/CREDITS.md;7;tools/bayou_sons.py tools/carte_monde.py tools/faune/construire.py tools/generer_sons.py
+sons/magie;sons;1;6.83;oui;assets/CREDITS.md;5;data/carte/profils/11_delta.json tools/faune/valider.py tools/magie_mesh.py tools/magie_sons.py
+sons/pas_tinyworlds;sons;9;0.17;oui;assets/CREDITS.md;4;data/carte/profils/03_foret_des_geants.json data/carte/profils/04_monts_de_la_brume.json tools/sons.py unreal/VieuxCarre/Data/sons.json
+sons/synthese;sons;272;476.69;oui;assets/CREDITS.md;29;data/carte/modeles_manquants.json data/carte/profils/01_hautes_montagnes.json data/carte/profils/02_fjords.json data/carte/profils/03_foret_des_geants.json
+statue;statue;1;9.26;oui;tools/assets.py assets/CREDITS.md;24;blender/build_city.py blender/export_unreal.py blender/night.py blender/square.py
+textures/aerial_asphalt_01;textures;4;7.49;par dossier ou non;tools/assets.py;4;blender/photo.py tools/gd_lieux_base.py unreal/scripts/fleuve.py unreal/scripts/materiaux_ue.py
+textures/asphalt_02;textures;4;11.38;par dossier ou non;tools/assets.py;7;blender/photo.py blender/usure.py data/carte/profils/14_vieux_carre.json tools/gd_export.py
+textures/beige_wall_001;textures;4;2.28;par dossier ou non;tools/assets.py;0;
+textures/brick_wall_02;textures;4;11.51;par dossier ou non;tools/assets.py;6;blender/photo.py tools/fleuve_export.py unreal/scripts/cuire_hauteurs.py unreal/scripts/cuire_usure.py
+textures/brick_wall_09;textures;4;10.66;par dossier ou non;tools/assets.py;3;blender/photo.py tools/fleuve_export.py unreal/scripts/materiaux_ue.py
+textures/checkered_pavement_tiles;textures;4;7.84;par dossier ou non;tools/assets.py;1;tools/gd_lieux_base.py
+textures/cobblestone_floor_08;textures;4;8.43;par dossier ou non;tools/assets.py;6;blender/photo.py data/carte/profils/12_route_du_fleuve.json data/carte/profils/13_garden_district.json data/carte/profils/14_vieux_carre.json
+textures/concrete_floor_worn_001;textures;4;2.75;par dossier ou non;tools/assets.py;5;blender/photo.py tools/fleuve_export.py unreal/scripts/cuire_hauteurs.py unreal/scripts/cuire_usure.py
+textures/concrete_pavement;textures;4;13.61;par dossier ou non;tools/assets.py;9;blender/photo.py blender/usure.py data/carte/profils/14_vieux_carre.json tools/gd_export.py
+textures/concrete_wall_003;textures;4;3.27;par dossier ou non;tools/assets.py;1;tools/fleuve_export.py
+textures/damaged_plaster;textures;4;9.42;par dossier ou non;tools/assets.py;7;blender/dur/images.py blender/photo.py tools/bayou_maison.py tools/fleuve_export.py
+textures/dark_wood;textures;4;9.25;par dossier ou non;tools/assets.py;16;blender/dur/betes.py blender/dur/gisants.py blender/dur/images.py blender/dur/peinture.py
+textures/distressed_painted_planks;textures;4;4.91;par dossier ou non;tools/assets.py;6;blender/dur/betes.py blender/dur/salles.py blender/photo.py tools/fleuve_export.py
+textures/factory_brick;textures;4;13.64;par dossier ou non;tools/assets.py;3;blender/photo.py tools/kit3d/matieres.py unreal/scripts/materiaux_ue.py
+textures/floor_tiles_02;textures;4;3.44;par dossier ou non;tools/assets.py;5;blender/photo.py tools/gd_lieux_base.py unreal/scripts/cuire_usure.py unreal/scripts/interieur_mat.py
+textures/green_metal_rust;textures;4;2.85;par dossier ou non;tools/assets.py;9;blender/dur/betes.py blender/photo.py tools/bayou_export.py tools/bayou_maison.py
+textures/grey_roof_tiles_02;textures;4;5.89;par dossier ou non;tools/assets.py;4;blender/photo.py tools/gd_lieux_base.py unreal/scripts/cuire_usure.py unreal/scripts/materiaux_ue.py
+textures/herringbone_brick;textures;4;10.77;par dossier ou non;tools/assets.py;10;blender/photo.py blender/usure.py data/carte/profils/13_garden_district.json data/carte/profils/14_vieux_carre.json
+textures/jolcham_oak_bark_01;textures;4;23.85;par dossier ou non;tools/assets.py;4;blender/photo.py tools/fleuve_export.py tools/gd_lieux_base.py unreal/scripts/materiaux_ue.py
+textures/lacquered_cherry_wood;textures;4;6.73;par dossier ou non;tools/assets.py;5;blender/photo.py tools/fleuve_salon.py tools/gd_lieux_base.py unreal/scripts/interieur.py
+textures/large_grey_tiles;textures;4;5.83;par dossier ou non;tools/assets.py;7;blender/photo.py blender/usure.py data/carte/profils/14_vieux_carre.json tools/gd_lieux_base.py
+textures/large_red_bricks;textures;4;6.43;par dossier ou non;tools/assets.py;6;blender/photo.py data/carte/profils/16_zone_industrielle.json tools/gd_lieux_base.py tools/gd_manoirs.py
+textures/leafy_grass;textures;4;15.63;par dossier ou non;tools/assets.py;6;blender/photo.py data/carte/profils/13_garden_district.json data/carte/profils/14_vieux_carre.json tools/gd_textures.py
+textures/megascans_white_marble;textures;10;13.58;oui;assets/CREDITS.md;2;tools/gd_lieux_base.py unreal/scripts/interieur.py
+textures/megascans_ziarat_white_marble;textures;7;39.25;oui;assets/CREDITS.md;2;tools/commerces_atlas.py unreal/scripts/interieur.py
+textures/metal_plate_02;textures;4;7.68;par dossier ou non;tools/assets.py;3;blender/photo.py tools/fleuve_export.py unreal/scripts/materiaux_ue.py
+textures/painted_plaster_wall;textures;4;10.34;par dossier ou non;tools/assets.py;11;blender/photo.py tools/bayou_maison.py tools/fleuve_export.py tools/fleuve_salon.py
+textures/palm_tree_bark;textures;4;22.09;par dossier ou non;tools/assets.py;3;blender/photo.py tools/gd_lieux_base.py unreal/scripts/materiaux_ue.py
+textures/patterned_slate_tiles;textures;4;8.52;par dossier ou non;tools/assets.py;0;
+textures/peeling_painted_wall;textures;4;7.19;par dossier ou non;tools/assets.py;5;blender/photo.py tools/bayou_lieux.py tools/fleuve_export.py tools/gd_lieux_base.py
+textures/plumes_heron_fws;textures;4;0.69;oui;assets/CREDITS.md;0;
+textures/red_brick_03;textures;4;8.58;par dossier ou non;tools/assets.py;8;blender/photo.py data/carte/profils/12_route_du_fleuve.json tools/bayou_maison.py tools/gd_export.py
+textures/roof_slates_03;textures;4;5.46;par dossier ou non;tools/assets.py;7;blender/photo.py tools/bayou_maison.py tools/fleuve_export.py tools/gd_export.py
+textures/rough_plaster_brick_04;textures;4;8.74;par dossier ou non;tools/assets.py;5;blender/photo.py tools/kit3d/matieres.py unreal/scripts/cuire_hauteurs.py unreal/scripts/cuire_usure.py
+textures/stone_pavers;textures;4;9.49;par dossier ou non;tools/assets.py;10;blender/photo.py blender/usure.py data/carte/profils/07_grand_lac.json data/carte/profils/13_garden_district.json
+textures/weathered_planks;textures;4;7.22;par dossier ou non;tools/assets.py;11;blender/photo.py data/carte/profils/14_vieux_carre.json data/carte/profils/16_zone_industrielle.json data/carte/profils/17_faubourgs.json
+textures/white_planks_clean;textures;4;6.56;par dossier ou non;tools/assets.py;10;blender/photo.py tools/bayou_decor.py tools/bayou_maison.py tools/fleuve_export.py
+textures/white_stucco;textures;4;9.76;par dossier ou non;tools/assets.py;5;blender/photo.py tools/fleuve_export.py tools/gd_export.py tools/gd_manoirs.py
+textures/wood_peeling_paint_weathered;textures;4;8.93;par dossier ou non;tools/assets.py;5;blender/photo.py tools/bayou_lieux.py tools/fleuve_export.py tools/gd_lieux_base.py
+textures/worn_plaster_wall;textures;4;7.43;par dossier ou non;tools/assets.py;5;blender/photo.py tools/bayou_maison.py tools/gd_export.py tools/gd_lieux_base.py
+voitures/camion_1917;voitures;1;18.15;oui;assets/CREDITS.md;0;
+voitures/camry;voitures;1;2.0;oui;assets/CREDITS.md;1;blender/autos.py
+voitures/crownvic;voitures;1;1.69;oui;assets/CREDITS.md;2;blender/autos.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+voitures/f150;voitures;1;18.83;oui;assets/CREDITS.md;0;
+voitures/ford_t_berline;voitures;1;2.63;oui;assets/CREDITS.md;0;
+voitures/ford_t_roadster;voitures;1;1.6;oui;assets/CREDITS.md;0;
+voitures/ford_t_torpedo;voitures;1;1.19;oui;assets/CREDITS.md;0;
+voitures/generiques;voitures;1;26.7;oui;assets/CREDITS.md;2;references/napoleon_house/modele/plan_salles.json references/napoleon_house/modele/textures_salles.py
+voitures/mustang65;voitures;1;23.61;oui;assets/CREDITS.md;2;blender/autos.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+voitures/ram3500;voitures;1;2.45;oui;assets/CREDITS.md;2;blender/autos.py unreal/VieuxCarre/Data/correspondance_materiaux.json
+voitures/silverado;voitures;1;3.76;oui;assets/CREDITS.md;0;
+voitures/tahoe;voitures;1;6.6;oui;assets/CREDITS.md;1;blender/autos.py
+voitures/taxi;voitures;1;1.71;oui;assets/CREDITS.md;2;blender/autos.py blender/vehicles.py
+voitures/tesla;voitures;1;8.43;oui;assets/CREDITS.md;1;blender/autos.py
+voitures/xt6;voitures;1;20.07;oui;assets/CREDITS.md;1;blender/autos.py
+voix;voix;51;19.44;oui;assets/CREDITS.md;46;data/carte/modeles_manquants.json data/carte/points_interet.json data/carte/profils/03_foret_des_geants.json data/carte/profils/12_route_du_fleuve.json
