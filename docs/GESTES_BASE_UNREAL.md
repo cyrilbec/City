@@ -99,3 +99,6 @@ le tir, le haut du corps reste raide à la marche.
 `unreal/scripts/os_ik.py` ajoute `ik_hand_root/gun/l/r` et `ik_foot_root/l/r` à tout maillage qui a des mains et pas ces os (MetaHumans, passants).
 De vrais os sans poids de peau : sommets, expressions, matériaux, physique et données MetaHuman inchangés (vérifié sur Camille : 342 → 349 os).
 À relancer après une reconstruction MetaHuman. `Content/` n'est pas versionné : les fichiers d'origine sont copiés dans `Saved/avant_os_ik/`.
+
+Fait sur le projet du jeu le 27/12/2026 : 41 personnages trouvés, 38 sans les os, tous passés de 342 à 349 os sans autre écart
+(les 3 mannequins les avaient déjà) ; bilan dans `Saved/os_ik.json`. Pas encore vérifié en jeu.
