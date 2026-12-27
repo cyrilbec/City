@@ -1,4 +1,4 @@
-"""Bourgs, hameaux et fermes de la grande carte (data/carte/villages.json), appelé par carte_monde.py.
+"""Bourgs, hameaux et fermes de la grande carte (monde/zones/*/lieux.json), appelé par carte_monde.py.
 
 Chaque lieu a un plan qui lui est propre (clé « forme ») : rue de gare, rangs le long d'une levée, port en
 amphithéâtre, place, cercle, cour, rangs de compagnie, longues bandes, file le long d'un bayou... Les maisons déjà
@@ -11,17 +11,17 @@ posées par carte_monde.py dans l'emprise comptent dans le nombre visé ; on ajo
 
 Graine propre à chaque lieu : le reste de la carte ne bouge pas.
 """
-import json
 import math
 import zlib
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 
-DONNEES = Path(__file__).resolve().parent.parent / "data" / "carte"
+from commun import donnees
+
+DONNEES = None          # essai d'une fiche : dossier d'un villages.json et d'un points_interet.json (tools/socle_export.py)
 MAISONS = ("maison", "cabane", "shotgun", "pilotis", "flottante", "tente")
 TAILLES = {"maison": (13, 9, 7.0), "cabane": (11, 8, 5.2), "shotgun": (17, 7, 5.8), "pilotis": (12, 9, 6.5),
            "flottante": (12, 8, 5.0), "brique": (13, 10, 9.0)}
@@ -74,7 +74,7 @@ class Villages:
         """c : X0, Y0, PAS, h, eau, routes, rail, rues, bati (accès à carte_monde).
         iles : seulement les lieux des îles (clé « ile »), posés par carte_iles.py ; sinon tous les autres."""
         s.c, s.T = c, types
-        s.lieux = [v for v in json.loads((DONNEES / "villages.json").read_text(encoding="utf-8")) if bool(v.get("ile")) == iles]
+        s.lieux = [v for v in donnees.villages(DONNEES) if bool(v.get("ile")) == iles]
         ny, nx = c.h.shape
         s.sec_g = np.isnan(c.eau)
         hs = ndi.gaussian_filter(c.h, 3)
@@ -88,8 +88,7 @@ class Villages:
         s.anciens = np.array(c.bati, float)
         s.anciens_nom = [types_nom[int(k)] for k in s.anciens[:, 0]]
         s.arbre_b = cKDTree(s.anciens[:, 1:3])
-        s.hauts = [np.array(p["xy"], float) for p in json.loads((DONNEES / "points_interet.json").read_text(encoding="utf-8"))
-                   if p["niveau"] == "haut_lieu"]
+        s.hauts = [np.array(p["xy"], float) for p in donnees.points_interet(DONNEES) if p["niveau"] == "haut_lieu"]
         s.cases = {}
         s.parcelles, s.cours, s.rues, s.arbres = [], [], [], []
         s.plans, s.habites = {}, []

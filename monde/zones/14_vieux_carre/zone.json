@@ -9,7 +9,7 @@
    "X24"
   ]
  ],
- "ambiance": "data/carte/profils/14_vieux_carre.json",
+ "ambiance": "monde/zones/14_vieux_carre/ambiance.json",
  "contenu": "ville",
  "migration": "à faire",
  "secteurs": [
@@ -17,7 +17,7 @@
    "id": "ville",
    "nom": "Vieux Carré et cathédrale",
    "etat": "posé",
-   "place": "data/carte/socle.json#vieux_carre",
+   "place": "monde/commun/socle.json#vieux_carre",
    "debord_m": 150,
    "origine": {
     "atelier": [

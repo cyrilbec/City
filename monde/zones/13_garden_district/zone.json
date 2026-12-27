@@ -9,7 +9,7 @@
    "T24"
   ]
  ],
- "ambiance": "data/carte/profils/13_garden_district.json",
+ "ambiance": "monde/zones/13_garden_district/ambiance.json",
  "contenu": "partiel",
  "migration": "à faire",
  "secteurs": [

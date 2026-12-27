@@ -18,10 +18,11 @@ RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "carte"
 sys.path.insert(0, str(RACINE / "tools"))
 from carte_villages import CULTURES, RAYURES  # noqa: E402
+from commun import donnees  # noqa: E402
 
 M = json.loads((SORTIE / "monde.json").read_text(encoding="utf-8"))
 G = np.load(SORTIE / "monde.npz")
-V = json.loads((RACINE / "data" / "carte" / "villages.json").read_text(encoding="utf-8"))
+V = donnees.villages()
 X0, Y0, PAS = M["boite"][0], M["boite"][1], M["pas"]
 H, EAU, SOL, VEG, BATI = G["h"], G["eau"], G["sol"], G["veg"], G["bati"]
 TYPES = {v: k for k, v in M["bati_types"].items()}

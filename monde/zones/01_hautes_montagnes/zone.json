@@ -9,7 +9,7 @@
    "X8"
   ]
  ],
- "ambiance": "data/carte/profils/01_hautes_montagnes.json",
+ "ambiance": "monde/zones/01_hautes_montagnes/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

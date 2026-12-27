@@ -1,6 +1,6 @@
 # Préparer la carte complète pour un monde de type RDR2
 
-Écrit le 27/12/2026, d'après la documentation, `data/carte/`, les scripts Unreal et les captures `monde_final2`. L'éditeur n'a pas été lancé :
+Écrit le 27/12/2026, d'après la documentation, `data/carte/` (devenu `monde/` le 27/12), les scripts Unreal et les captures `monde_final2`. L'éditeur n'a pas été lancé :
 les mesures citées sont celles déjà notées dans le projet. Rien n'a été téléchargé ni construit.
 
 ## En bref

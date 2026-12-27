@@ -1,4 +1,4 @@
-"""Liste lisible et carte des points d'intérêt (data/carte/points_interet.json).
+"""Liste lisible et carte des points d'intérêt (monde/zones/*/lieux.json, clé « points »).
 
     python tools/carte_poi.py      écrit docs/POINTS_INTERET.md et out/carte/points_interet.jpg
 """
@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+from commun import donnees
 
 R = Path(__file__).resolve().parent.parent
 NOMS = {0: "Campagne de liaison", 1: "Hautes montagnes", 2: "Fjords", 3: "Forêt des géants", 4: "Monts de la Brume",
@@ -20,7 +22,7 @@ STYLE = {"haut_lieu": ("#ffd23f", 13), "lieu": ("#ffffff", 9), "decouverte": ("#
 def liste(points):
     c = collections.Counter(p["niveau"] for p in points)
     t = ["# Points d'intérêt de la grande carte", "",
-         "Fait par `python tools/carte_poi.py` à partir de `data/carte/points_interet.json` (c'est ce fichier qu'on modifie).",
+         "Fait par `python tools/carte_poi.py` à partir de `monde/zones/*/lieux.json` (ce sont ces fichiers qu'on modifie).",
          "Lieux et noms inventés, sauf ceux déjà construits. Années 1920. Sans histoire ni mission.", "",
          f"**{c['haut_lieu']} hauts lieux, {c['lieu']} lieux, {c['decouverte']} découvertes.**", ""]
     for z in sorted(NOMS, key=lambda z: (z == 0, z)):
@@ -74,7 +76,7 @@ def carte(points):
 
 
 if __name__ == "__main__":
-    P = json.loads((R / "data/carte/points_interet.json").read_text(encoding="utf-8"))
+    P = donnees.points_interet()
     liste(P)
     carte(P)
     print(len(P), "points : docs/POINTS_INTERET.md, out/carte/points_interet.jpg")

@@ -1,14 +1,12 @@
-"""Îles au large (data/carte/iles_large.json), appelé par carte_monde.py juste avant d'enregistrer.
+"""Îles au large (monde/commun/iles_large.json), appelé par carte_monde.py juste avant d'enregistrer.
 
 La grande terre est calculée sur sa grille habituelle puis la grille est agrandie vers le large : les cases d'avant
 gardent leurs valeurs, seules la mer et les îles changent. Chaque île a son relief, son sol, sa végétation, son bâti,
-ses habitants (villages.json, clé « ile »), ses sentiers, son débarcadère et la route de la barque depuis la côte.
+ses habitants (lieux.json des zones, villages avec la clé « ile »), ses sentiers, son débarcadère et la route de la barque depuis la côte.
 Graines propres : le reste de la carte ne bouge pas.
 """
-import json
 import math
 import zlib
-from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -20,8 +18,8 @@ from scipy.spatial import cKDTree
 
 import carte_villages
 from carte_bruit import fbm
+from commun import donnees
 
-DONNEES = Path(__file__).resolve().parent.parent / "data" / "carte"
 ZONE = 18
 # couleurs du sol
 SABLE, DUNE, MARAIS, BOIS, ROCHE, TERRE, COQUILLE, LANDE = (
@@ -48,8 +46,8 @@ PLANTES = {
 
 def zone():
     """La zone « Îles du large » (profil, saison), lue par carte_monde.py et carte_blocs.py."""
-    f = DONNEES / "iles_large.json"
-    return json.loads(f.read_text(encoding="utf-8"))["zone"] if f.exists() else None
+    d = donnees.iles_large()
+    return d["zone"] if d else None
 
 
 def graine(t):
@@ -59,7 +57,7 @@ def graine(t):
 class Iles:
     def __init__(s, c):
         """c : X0, Y0, PAS, h, eau, genre, col, ceau, neige, milieu, lim_tex inclus dans neige."""
-        s.def_ = json.loads((DONNEES / "iles_large.json").read_text(encoding="utf-8"))
+        s.def_ = donnees.iles_large()
         cadre = s.def_["cadre"]
         P = s.PAS = c.PAS
         s.po, s.pe, s.ps, s.pn = (int(round(cadre[k] / P)) for k in ("ouest", "est", "sud", "nord"))

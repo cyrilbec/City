@@ -9,7 +9,7 @@
    "X22"
   ]
  ],
- "ambiance": "data/carte/profils/17_faubourgs.json",
+ "ambiance": "monde/zones/17_faubourgs/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

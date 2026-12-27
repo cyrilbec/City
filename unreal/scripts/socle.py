@@ -5,7 +5,7 @@
 À la main, sous verrou_ue et verrou :
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/socle.py -AllowCommandletRendering
     VC_SOCLE=materiaux,formes,maillages,niveau,controles (défaut : tout) ; VC_SOCLE_BLOCS=V21,W21 : seulement ces blocs.
-Captures aux points fixes de data/carte/socle.json (fenêtre) : UnrealEditor.exe VieuxCarre.uproject /Game/Monde/L_Monde "-ExecCmds=py .../socle.py" avec VC_SOCLE=captures.
+Captures aux points fixes de monde/commun/socle.json (fenêtre) : UnrealEditor.exe VieuxCarre.uproject /Game/Monde/L_Monde "-ExecCmds=py .../socle.py" avec VC_SOCLE=captures.
 
 JAMAIS ESSAYÉ DANS UNREAL au 26/12/2026 : écrit d'après importer.py et montagne.py, à essayer d'abord sur quelques blocs.
 
@@ -17,6 +17,7 @@ import json
 import math
 import os
 import shutil
+import sys
 import time
 from pathlib import Path
 
@@ -25,7 +26,9 @@ import unreal
 RACINE = Path(__file__).resolve().parents[2]
 PROJET = RACINE / "unreal" / "VieuxCarre"
 SOCLE = RACINE / "out" / "carte" / "socle"
-DONNEES = RACINE / "data" / "carte"
+CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
+sys.path.insert(0, str(RACINE / "tools"))
+from commun import donnees  # noqa: E402
 JEU, MAT, SM = "/Game/Monde", "/Game/Monde/Materiaux", "/Game/Monde/Maillages"
 NIVEAU = JEU + "/L_Monde"
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
@@ -50,8 +53,8 @@ def lire(f, defaut=None):
 
 
 MAN = lire(SOCLE / "manifeste.json")
-CAT = lire(DONNEES / "catalogue_modeles.json")["modeles"]
-CFG = lire(DONNEES / "socle.json")
+CAT = lire(CATALOGUE)["modeles"]
+CFG = donnees.socle()
 ETAT = lire(SOCLE / "ue_etat.json", {"maillages": {}, "formes": {}, "blocs": {}})
 R = MAN["repere"]
 
@@ -73,7 +76,7 @@ def cap_ue(cap):
 
 
 # ------------------------------------------------------------------ matériaux simples (aucune texture : aucun téléchargement)
-# couleurs des 9 couches du sol, dans l'ordre du manifeste ; les textures viendront par zone (data/carte/profils)
+# couleurs des 9 couches du sol, dans l'ordre du manifeste ; les textures viendront par zone (monde/zones/*/ambiance.json)
 SOL = [(0.055, 0.095, 0.022), (0.05, 0.038, 0.018), (0.12, 0.082, 0.047), (0.11, 0.10, 0.09), (0.30, 0.235, 0.125), (0.035, 0.035, 0.02),
        (0.70, 0.73, 0.78), (0.20, 0.155, 0.045), (0.09, 0.078, 0.07)]
 PROV = {"bois": (0.28, 0.17, 0.08), "brique": (0.32, 0.09, 0.05), "pierre": (0.3, 0.29, 0.27), "metal": (0.16, 0.17, 0.18),
@@ -617,7 +620,7 @@ def copie_donnees():
         if f.stem not in MAN["blocs"] and f.stem != "monde":
             f.unlink()
     (d / "monde.json").write_text(json.dumps({"repere": R, "meteo": MAN.get("meteo"), "limites": MAN.get("limites"),
-                                              "destruction": lire(DONNEES / "destruction.json")}, ensure_ascii=False), encoding="utf-8")
+                                              "destruction": donnees.destruction()}, ensure_ascii=False), encoding="utf-8")
 
 
 def fixes():

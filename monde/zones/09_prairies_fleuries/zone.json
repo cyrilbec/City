@@ -9,7 +9,7 @@
    "Q20"
   ]
  ],
- "ambiance": "data/carte/profils/09_prairies_fleuries.json",
+ "ambiance": "monde/zones/09_prairies_fleuries/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

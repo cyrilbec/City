@@ -1,6 +1,6 @@
 # Faune de la grande carte
 
-Demande du 26/12 : « ajoute les animaux locaux à chaque zone ». Époque : 1920-1926. Détail complet (nom latin, effectif, groupe, heures, saison, habitat, comportement, réaction au joueur, sons, chasse ou pêche, danger, modèle) : couche `comportements_faune` de `data/carte/profils/` ; campagne entre les zones : `data/carte/faune_campagne.json`. Modèles à obtenir : clé `animaux` de `data/carte/modeles_manquants.json`.
+Demande du 26/12 : « ajoute les animaux locaux à chaque zone ». Époque : 1920-1926. Détail complet (nom latin, effectif, groupe, heures, saison, habitat, comportement, réaction au joueur, sons, chasse ou pêche, danger, modèle) : couche `comportements_faune` de `monde/zones/*/ambiance.json` ; campagne entre les zones : `monde/commun/faune_campagne.json`. Modèles à obtenir : clé `animaux` de `monde/commun/modeles_manquants.json`.
 
 806 entrées, 336 espèces ou groupes d'espèces distincts.
 

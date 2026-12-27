@@ -9,6 +9,8 @@ import json
 import re
 from pathlib import Path
 
+from commun import donnees
+
 ROOT = Path(__file__).resolve().parent.parent
 CATEGORIES = {"arme_de_poing": "Armes de poing", "arme_d_epaule": "Armes d'épaule", "arme_blanche": "Armes blanches", "arme_contondante": "Armes contondantes",
               "arme_d_hast": "Armes d'hast et outils longs", "arme_de_trait": "Armes de trait", "explosif": "Explosifs", "arme_de_position": "Armes de position"}
@@ -63,7 +65,7 @@ def objets():
     for son, qui in noms.items():
         lignes.append({"id": son, "groupe": "objet", "categorie": "Objets du secteur d'essai", "objet": ", ".join(qui)})
     matieres = collections.defaultdict(list)
-    for matiere, m in lire("data/carte/destruction.json")["matieres"].items():
+    for matiere, m in donnees.destruction()["matieres"].items():
         matieres[m["son"]].append(matiere)
     for son, qui in matieres.items():
         lignes.append({"id": son, "groupe": "objet", "categorie": "Casse des objets (par matière)", "objet": ", ".join(qui)})

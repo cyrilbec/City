@@ -9,7 +9,7 @@
    "AB20"
   ]
  ],
- "ambiance": "data/carte/profils/10_bayou.json",
+ "ambiance": "monde/zones/10_bayou/ambiance.json",
  "contenu": "partiel",
  "migration": "à faire",
  "secteurs": [

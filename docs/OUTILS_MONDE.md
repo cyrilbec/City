@@ -10,7 +10,9 @@ python tools/socle.py --unreal         # + Unreal : /Game/Monde/L_Monde (prend l
 python tools/socle.py --unreal --blocs U20,V21    # essai sur quelques blocs
 ```
 
-Ajouter un hameau : une fiche au format de `data/carte/villages.json` dans `data/carte/fiches/`, puis `python tools/socle.py --unreal`. Seuls les blocs touchés sont refaits.
+Ajouter un hameau : une fiche au format des villages de `monde/zones/*/lieux.json` dans `monde/commun/fiches/`, puis `python tools/socle.py --unreal`. Seuls les blocs touchés sont refaits.
+
+Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/donnees.py` ; seul le catalogue des modèles reste dans `data/carte/`.
 
 ## Tous les éléments
 
@@ -20,22 +22,22 @@ Ajouter un hameau : une fiche au format de `data/carte/villages.json` dans `data
 |---|---|---|---|---|
 | Relief (2 m jouable, 10 m décor) | `out/carte/monde.npz` | `socle_export.py`, `socle_maillages.py` | raccords entre blocs (`socle_controle.py`) | posé ; matière par couleurs, sans texture |
 | Poids du sol (9 couches) | milieux, pente, neige, chemins, parcelles | `socle_export.py` (UV1-4) | captures | posé ; textures à écrire (profils de zone) |
-| Côtes et îles | `data/carte/iles_large.json` | `carte_iles.py` (carte), socle | aperçus de la carte | existe ; blocs des îles exportés |
+| Côtes et îles | `monde/commun/iles_large.json` | `carte_iles.py` (carte), socle | aperçus de la carte | existe ; blocs des îles exportés |
 | Eau (mer, fleuve, lacs, rivières, bayous) | `monde.npz` | `socle_export.py` | captures | posé (surface unie) ; matériau d'eau et courant à écrire |
 | Rochers et falaises | pente, rivage, `recettes.json` | `socle_vie.py` | flottants et enfouis | existe (formes provisoires) ; parois verticales à écrire |
 | Végétation : grands arbres | `monde.npz` (`veg`) | `carte_monde.py`, socle | flottants, budgets | posé en formes provisoires ; vrais arbres à écrire |
 | Végétation : sous-étage, fleurs, roseaux | `recettes.json` (par milieu) | `socle_vie.py` | budgets | posé en formes provisoires |
 | Herbe rase | poids du sol | herbe d'Unreal ou PCG | images par seconde | à écrire (attend Unreal) |
-| Végétation par saison | `profils/*.json` | matériaux | captures | à écrire |
+| Végétation par saison | `ambiance.json` des zones | matériaux | captures | à écrire |
 | Routes, chemins, sentiers | `monde.json` | `carte_sentiers.py`, socle (terrain aplani et peint) | chemins traversant un bâtiment | posé (peints) ; ornières et bords à écrire |
 | Ponts, passerelles, bacs, pontons, quais, rail | `monde.json` | `socle_export.py` (tronçons) | captures | posé en tabliers provisoires ; vrais ponts attendent des modèles |
-| Bâtiments des villages et fermes | `villages.json` | `carte_villages.py`, socle (replats) | chemins bouchés, flottants | posé en formes provisoires ; attend des modèles |
+| Bâtiments des villages et fermes | `lieux.json` des zones | `carte_villages.py`, socle (replats) | chemins bouchés, flottants | posé en formes provisoires ; attend des modèles |
 | Intérieurs | à définir par type de bâtiment | à écrire (assembleur d'intérieurs) | à écrire | à écrire ; attend des modèles creux |
-| Points d'intérêt | `points_interet.json` | `socle_export.py` (objets et petites constructions lus dans le texte) | flottants | posé ; les lieux naturels et les hauts lieux restent à composer à la main |
+| Points d'intérêt | `lieux.json` des zones | `socle_export.py` (objets et petites constructions lus dans le texte) | flottants | posé ; les lieux naturels et les hauts lieux restent à composer à la main |
 | Objets | catalogue | socle ; modèles par `tools/modele.py` | `modele.py` (contrôles), catalogue | formes provisoires ; la chaîne à fiches remplace au fur et à mesure |
 | Véhicules et barques | points d'intérêt, villages | socle | cassables listés | posés en formes provisoires ; roulage et casse attendent Unreal |
-| Animaux | `profils/*.json`, `faune_campagne.json`, `faune.json` | `socle_vie.py` (places, groupes, horaires) | comptes | données prêtes ; modèles et comportements attendent Unreal |
-| Habitants et passants | `villages.json`, réseau | `socle_vie.py` (foyers, métiers, lieux de travail) | enfants invulnérables | données prêtes ; apparition et routines attendent Unreal |
+| Animaux | `ambiance.json` des zones, `faune_campagne.json`, `faune.json` | `socle_vie.py` (places, groupes, horaires) | comptes | données prêtes ; modèles et comportements attendent Unreal |
+| Habitants et passants | `lieux.json` des zones, réseau | `socle_vie.py` (foyers, métiers, lieux de travail) | enfants invulnérables | données prêtes ; apparition et routines attendent Unreal |
 | Sons | `recettes.json` (fonds par milieu, sources) | `socle_vie.py` | à écrire | données prêtes ; fichiers sons à produire (`synthese_sons.py`), greffon à écrire |
 | Météo | `recettes.json` (par saison) | manifeste | à écrire | données prêtes ; transitions attendent Unreal |
 | Lumières (fenêtres, lanternes, feux, phares) | poses | `socle_vie.py` | captures de nuit | données prêtes ; pose dans Unreal à écrire |

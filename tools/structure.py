@@ -15,6 +15,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
 import carte_blocs as B  # noqa: E402
+from commun import donnees  # noqa: E402
 
 MONDE = RACINE / "monde"
 
@@ -85,7 +86,7 @@ def place(s):
 
 def ville_vers_carte(u, w):
     """Repère de la ville (et d'Unreal, au signe de y près) -> carte."""
-    cfg = lire("data/carte/socle.json")["vieux_carre"]
+    cfg = donnees.socle()["vieux_carre"]
     cx, cy, ang = lire("out/carte/monde.json")["ville"]["cathedrale"]
     t = ang - cfg["cap_cathedrale_ville_rad"]
     du, dw = u - cfg["cathedrale_ville"][0], w - cfg["cathedrale_ville"][1]
@@ -120,10 +121,15 @@ def controle_zones(Z):
         err += schema("zone.schema.json", json.loads(z["fichier"].read_text(encoding="utf-8")), ou)
         if ou != "%02d_%s" % (z["numero"], z["id"]):
             err.append("%s : le dossier ne correspond pas au numéro et à l'identifiant" % ou)
+        fiche = z["fichier"].parent / "ambiance.json"
         if z["ambiance"] is None:
             note.append("%s : ambiance à écrire" % ou)
+            if fiche.is_file():
+                err.append("%s : ambiance.json présent, mais « ambiance » vaut null" % ou)
         elif not (RACINE / z["ambiance"]).is_file():
             err.append("%s : ambiance absente, %s" % (ou, z["ambiance"]))
+        elif (RACINE / z["ambiance"]) != fiche:
+            err.append("%s : l'ambiance n'est pas rangée dans le dossier de la zone" % ou)
         elif lire(z["ambiance"])["zone"] != z["numero"]:
             err.append("%s : l'ambiance est celle d'une autre zone" % ou)
     numeros = [z["numero"] for z in Z]
@@ -132,14 +138,34 @@ def controle_zones(Z):
     err += e
     noms = {z["numero"]: z["nom"] for z in Z}
     ailleurs = 0
-    for p in lire("data/carte/points_interet.json"):
+    for p in donnees.points_interet():
         ici = g.get(B.case(*p["xy"]))
         if p.get("zone") and ici != p["zone"]:
             ailleurs += 1
             if p["niveau"] == "haut_lieu":
                 err.append("haut lieu %s : dans le rectangle de %s, pas dans celui de %s" % (p["id"], noms.get(ici), noms.get(p["zone"])))
-    note.append("%d points d'intérêt changent de zone (la position fait foi, leur champ « zone » disparaît à la migration)" % ailleurs)
-    return err, note
+    note.append("%d points d'intérêt ont pour milieu une autre zone que celle qui les contient (la position fait foi pour le rangement)" % ailleurs)
+    return err + controle_lieux(Z, g), note
+
+
+def controle_lieux(Z, g):
+    """Chaque village et chaque point est rangé dans la zone qui contient sa position ; identifiants et rangs uniques."""
+    err, vus = [], set()
+    for z in Z:
+        f, ou = z["fichier"].parent / "lieux.json", z["fichier"].parent.name
+        if not f.is_file():
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        err += ["%s : lieux.json, clé inconnue « %s »" % (ou, k) for k in d if k not in donnees.CLES]
+        for cle in donnees.CLES:
+            for e in d.get(cle, []):
+                if g.get(B.case(*e["xy"])) != z["numero"]:
+                    err.append("%s : « %s » est dans le rectangle d'une autre zone" % (ou, e["id"]))
+                for champ in ("id", "ordre"):
+                    if (cle, champ, e.get(champ)) in vus and e.get(champ) is not None:
+                        err.append("%s : %s, « %s » en double (%s)" % (ou, cle, champ, e[champ]))
+                    vus.add((cle, champ, e.get(champ)))
+    return err
 
 
 def controle_secteurs(Z):

@@ -9,7 +9,7 @@
    "AB24"
   ]
  ],
- "ambiance": "data/carte/profils/16_zone_industrielle.json",
+ "ambiance": "monde/zones/16_zone_industrielle/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

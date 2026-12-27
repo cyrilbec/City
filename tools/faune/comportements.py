@@ -1,5 +1,5 @@
 """Ce que le jeu doit savoir de chaque bête, en dehors du modèle : horaires, habitat, automate, environnement, personnages.
-Source des réactions : data/carte/profils/10_bayou.json, couche comportements_faune (lu, jamais modifié). Ajouter une bête = ajouter une entrée.
+Source des réactions : monde/zones/10_bayou/ambiance.json, couche comportements_faune (lu, jamais modifié). Ajouter une bête = ajouter une entrée.
 
 Distances en mètres, vitesses en m/s, heures du jeu 0-24. `clips` : noms exacts des animations de la fiche (contrôlés par valider.py).
 """

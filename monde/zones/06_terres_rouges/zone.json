@@ -9,7 +9,7 @@
    "L20"
   ]
  ],
- "ambiance": "data/carte/profils/06_terres_rouges.json",
+ "ambiance": "monde/zones/06_terres_rouges/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

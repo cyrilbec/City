@@ -17,7 +17,7 @@
    "AO36"
   ]
  ],
- "ambiance": "data/carte/profils/18_iles_du_large.json",
+ "ambiance": "monde/zones/18_iles_du_large/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

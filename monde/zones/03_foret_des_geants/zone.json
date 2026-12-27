@@ -9,7 +9,7 @@
    "L11"
   ]
  ],
- "ambiance": "data/carte/profils/03_foret_des_geants.json",
+ "ambiance": "monde/zones/03_foret_des_geants/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

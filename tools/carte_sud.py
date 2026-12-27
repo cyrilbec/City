@@ -1,6 +1,6 @@
 """Zones ajoutées au sud (16 zone industrielle, 17 faubourgs, années 1920) dans la grande carte.
 
-Appelé par carte_monde.py. Contours et fondus : data/carte/zones_ajoutees.json. Tirages avec leur propre graine, et le
+Appelé par carte_monde.py. Contours et fondus : monde/commun/zones_ajoutees.json. Tirages avec leur propre graine, et le
 reste de la carte est calculé comme avant : ce qui était hors des deux zones ne bouge pas.
 
 - `Sud.peindre(col)` : sol, rues, parcelles, voies de triage ;

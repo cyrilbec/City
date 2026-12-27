@@ -3,7 +3,7 @@
     python tools/objets_sons.py          # écrit data/modeles/sons_objets.json
     assets/generateur_sons/venv/Scripts/python.exe tools/armes_sons_ia.py --objets [motif] [--liste]
 
-Les noms viennent de data/modeles/secteur_bayou.json (objets du secteur d'essai) et data/carte/destruction.json (casse par matière) :
+Les noms viennent de data/modeles/secteur_bayou.json (objets du secteur d'essai) et monde/commun/destruction.json (casse par matière) :
 le script refuse d'écrire s'il en manque un."""
 import json
 import sys
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "blender"))
 import armes_sons  # noqa: E402  (mêmes consignes au modèle que pour les armes)
+from commun import donnees  # noqa: E402
 
 # nom : (durée en s, en boucle, anglais, français)
 SONS = {
@@ -66,7 +67,7 @@ SONS = {
 
 def noms_demandes():
     n = {s for o in json.loads((ROOT / "data" / "modeles" / "secteur_bayou.json").read_text(encoding="utf-8"))["objets"].values() for s in o.get("sons", {})}
-    return n | {m["son"] for m in json.loads((ROOT / "data" / "carte" / "destruction.json").read_text(encoding="utf-8"))["matieres"].values()}
+    return n | {m["son"] for m in donnees.destruction()["matieres"].values()}
 
 
 def main():

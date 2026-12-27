@@ -67,8 +67,7 @@ def sol(x, y, monde, boite, pas):
 
 def lieux():
     man = json.loads((CARTE / "socle" / "manifeste.json").read_text(encoding="utf-8"))
-    carte = next(f for f in (RACINE / "data" / "carte" / "monde.json", CARTE / "monde.json") if f.exists())
-    m = json.loads(carte.read_text(encoding="utf-8"))
+    m = json.loads((CARTE / "monde.json").read_text(encoding="utf-8"))
     monde = np.load(CARTE / "monde.npz")
     monde = {k: monde[k] for k in ("h", "eau", "genre")}
     R = man["repere"]

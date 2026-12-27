@@ -1,7 +1,7 @@
 # Structure cible et migration
 
 Demandé le 27/12/2026 : « définir des zones rectangulaires », « préparer la structure finale des zones et autres », « ensuite on va tout migrer ».
-État : **structure prête, rien n'est migré**. Les anciens fichiers font foi jusqu'à la migration de chaque lot. Point de départ : `docs/INVENTAIRE.md`.
+État (27/12) : **données de la carte migrées** (M3, `data/carte/` retiré sauf `catalogue_modeles.json`) et **480 fiches d'assets** (M2a). Le reste n'est pas migré : les anciens fichiers font foi jusqu'à la migration de chaque lot. Point de départ : `docs/INVENTAIRE.md`.
 
 ```bash
 python tools/structure.py                        # contrôle tout ; code 1 s'il y a une erreur
@@ -32,11 +32,11 @@ monde/                      tout ce qui décrit le monde : des données, pas de 
   formats/                  schémas des trois fiches, table de correspondance des anciennes clés
   zones/<NN_nom>/
     zone.json               rectangle, secteurs, état (fait)
-    ambiance.json           sol, flore, faune, sons, météo        <- data/carte/profils/
-    lieux.json              villages, fermes, points d'intérêt    <- data/carte/villages.json, points_interet.json
+    ambiance.json           sol, flore, faune, sons, météo (fait)
+    lieux.json              villages, fermes, points d'intérêt (fait)
     <secteur>.json          contenu posé, format commun           <- Data/<zone>/<zone>.json
   catalogue/<famille>/<id>.json      une fiche par asset : dimensions, matière, source, licence, fichiers, anciens noms
-  commun/                   relief, routes, recettes, casse, météo <- le reste de data/carte/
+  commun/                   relief, routes, recettes, casse, faune (fait) ; lecture par tools/commun/donnees.py
 ateliers/                   ce qui fabrique : ville (blender/, cityforge/), bayou, garden, fleuve, montagne, modeles, armes, faune, personnages, sons
 tools/                      ce qui assemble et contrôle ; tools/commun/ (FBX, matières, journal, état incrémental), tools/essais/
 unreal/scripts/             un importeur commun ; essais/ pour les jeu_*, planche_*, *_essai

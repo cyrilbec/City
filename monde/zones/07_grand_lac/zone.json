@@ -9,7 +9,7 @@
    "T16"
   ]
  ],
- "ambiance": "data/carte/profils/07_grand_lac.json",
+ "ambiance": "monde/zones/07_grand_lac/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

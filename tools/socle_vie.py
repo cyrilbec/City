@@ -1,6 +1,6 @@
 """Ce qui peuple le socle, bloc par bloc : sous-étage et rochers, animaux, habitants et passants, sons, lumières.
 
-Appelé par tools/socle_export.py ; recettes dans data/carte/recettes.json, espèces dans data/carte/faune.json.
+Appelé par tools/socle_export.py ; recettes dans monde/commun/recettes.json, espèces dans monde/commun/faune.json.
 
     python tools/socle_vie.py --faune     (re)dresse la table des espèces à partir des listes de zones (garde les retouches)
 
@@ -12,22 +12,17 @@ import math
 import re
 import sys
 import zlib
-from pathlib import Path
 
 import numpy as np
 from scipy.spatial import cKDTree
 
-RACINE = Path(__file__).resolve().parent.parent
-DONNEES = RACINE / "data" / "carte"
-FAUNE = DONNEES / "faune.json"
+from commun import donnees
+
+FAUNE = donnees.FAUNE
 
 
 def graine(t):
     return zlib.crc32(t.encode())
-
-
-def lire(n):
-    return json.loads((DONNEES / n).read_text(encoding="utf-8"))
 
 
 # ------------------------------------------------------------------ table des espèces (classement par mots, à retoucher)
@@ -60,12 +55,13 @@ def classer(nom):
 
 def table_faune():
     noms = set()
-    for f in (DONNEES / "profils").glob("*.json"):
-        noms |= set(json.loads(f.read_text(encoding="utf-8"))["faune"])
-    for z in lire("faune_campagne.json") if isinstance(lire("faune_campagne.json"), list) else [lire("faune_campagne.json")]:
+    for d in donnees.profils():
+        noms |= set(d["faune"])
+    campagne = donnees.faune_campagne()
+    for z in campagne if isinstance(campagne, list) else [campagne]:
         noms |= set(z["faune"])
-    noms |= set(lire("recettes.json")["faune_iles"])
-    ancien = json.loads(FAUNE.read_text(encoding="utf-8"))["especes"] if FAUNE.exists() else {}
+    noms |= set(donnees.recettes()["faune_iles"])
+    ancien = donnees.faune()["especes"] if FAUNE.exists() else {}
     res = {}
     for nom in sorted(noms):
         if nom in ancien and ancien[nom].get("retouche"):
@@ -88,16 +84,15 @@ class Vie:
 
     def __init__(self, s):
         self.s = s
-        self.R = lire("recettes.json")
+        self.R = donnees.recettes()
         if not FAUNE.exists():
             table_faune()
-        self.especes = json.loads(FAUNE.read_text(encoding="utf-8"))["especes"]
+        self.especes = donnees.faune()["especes"]
         self.milieux = s.monde["milieux"]
         self.zones = {}
-        for f in (DONNEES / "profils").glob("*.json"):
-            d = json.loads(f.read_text(encoding="utf-8"))
+        for d in donnees.profils():
             self.zones[d["zone"]] = d
-        fc = lire("faune_campagne.json")
+        fc = donnees.faune_campagne()
         self.campagne = fc["faune"] if isinstance(fc, dict) else fc[0]["faune"]
         self.arbre_bati = s.arbre_bati
         self._villages()

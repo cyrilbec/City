@@ -6,12 +6,12 @@
 Chaque objet posé porte un nom logique. Faute de modèle fini, le socle en fabrique une forme simple à la bonne taille
 (tools/socle_maillages.py). Remplacer un modèle (etat, fichier, dim) le change partout.
 
-Sources : data/carte/villages.json, points_interet.json, modeles_manquants.json, et les comptes de out/carte/monde.npz.
+Sources : villages et points d'intérêt (monde/zones/*/lieux.json), monde/commun/modeles_manquants.json, et les comptes de out/carte/monde.npz.
 Le fichier est engendré, mais ce qui est mis à la main ou par la chaîne 3D Builds est gardé pour toute entrée dont
 « etat » n'est plus « provisoire » : etat, fichier, dim, pivot, collision, parties, variantes, note.
 
 Cassable (décision de l'utilisateur) : seulement certains petits objets et les véhicules. Le bâti, les murs, les ponts,
-la végétation et le relief ne se cassent pas. Réglages par matière et réparation : data/carte/destruction.json.
+la végétation et le relief ne se cassent pas. Réglages par matière et réparation : monde/commun/destruction.json.
 """
 import json
 import re
@@ -19,6 +19,8 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+
+from commun import donnees
 
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data" / "carte"
@@ -169,11 +171,10 @@ def entree(categorie, dim, matiere, collision, forme, cassable=False, classe=Non
 
 
 def construire(villages=None, pois=None, monde=None, bati=None, veg=None):
-    lire = lambda n: json.loads((DONNEES / n).read_text(encoding="utf-8"))
-    villages = villages if villages is not None else lire("villages.json")
-    pois = pois if pois is not None else lire("points_interet.json")
-    manquants = lire("modeles_manquants.json")
-    matieres = json.loads((DONNEES / "destruction.json").read_text(encoding="utf-8"))["matieres"]
+    villages = villages if villages is not None else donnees.villages()
+    pois = pois if pois is not None else donnees.points_interet()
+    manquants = donnees.modeles_manquants()
+    matieres = donnees.destruction()["matieres"]
     if monde is None:
         import numpy as np
         monde = json.loads((RACINE / "out" / "carte" / "monde.json").read_text(encoding="utf-8"))

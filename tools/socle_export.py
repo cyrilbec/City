@@ -9,7 +9,7 @@ manifeste.json garde une empreinte par partie : un fichier n'est réécrit que s
 Tout se calcule en coordonnées de la carte à partir de champs continus : deux blocs voisins ont le même bord.
 Le terrain est retouché ici d'après les données (replats sous les bâtiments, chaussées, chemins, abords du Vieux Carré).
 
-Ajouter un hameau : une fiche au format de data/carte/villages.json, dans villages.json ou dans data/carte/fiches/.
+Ajouter un hameau : une fiche au format des villages de monde/zones/*/lieux.json, dans l'un d'eux ou dans monde/commun/fiches/.
 Une fiche absente de monde.json est posée ici (mêmes règles que tools/carte_villages.py, graine propre à la fiche),
 sans rejouer tools/carte_monde.py : seuls les blocs touchés changent.
 """
@@ -35,8 +35,9 @@ import carte_villages  # noqa: E402
 import catalogue_modeles as cm  # noqa: E402
 import socle_vie  # noqa: E402
 from carte_bruit import fbm, lisse  # noqa: E402
+from commun import donnees  # noqa: E402
 
-DONNEES = RACINE / "data" / "carte"
+CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
 CARTE = RACINE / "out" / "carte"
 SORTIE = CARTE / "socle"
 VERSION = 1
@@ -84,7 +85,7 @@ def rect_masque(X, Y, x, y, ang, lx, ly, fondu):
 
 class Socle:
     def __init__(s, fiches=(), carte=CARTE):
-        s.cfg = json.loads((DONNEES / "socle.json").read_text(encoding="utf-8"))
+        s.cfg = donnees.socle()
         s.monde = json.loads((Path(carte) / "monde.json").read_text(encoding="utf-8"))
         z = np.load(Path(carte) / "monde.npz")
         s.h, s.eau, s.genre = z["h"], z["eau"], z["genre"]
@@ -94,12 +95,11 @@ class Socle:
         s.PAS = s.monde["pas"]
         s.NY, s.NX = s.h.shape
         s.types = {v: k for k, v in s.monde["bati_types"].items()}
-        iles = DONNEES / "iles_large.json"                                    # seulement la marge de la limite : les îles sont dans la carte
-        s.bord = json.loads(iles.read_text(encoding="utf-8")).get("cadre", {}).get("marge_limite", 100) if iles.exists() else 100
-        s.villages = json.loads((DONNEES / "villages.json").read_text(encoding="utf-8"))
-        s.pois = json.loads((DONNEES / "points_interet.json").read_text(encoding="utf-8"))
-        cat = DONNEES / "catalogue_modeles.json"
-        s.catalogue = json.loads(cat.read_text(encoding="utf-8"))["modeles"]
+        iles = donnees.iles_large()                                           # seulement la marge de la limite : les îles sont dans la carte
+        s.bord = iles.get("cadre", {}).get("marge_limite", 100) if iles else 100
+        s.villages = donnees.villages()
+        s.pois = donnees.points_interet()
+        s.catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))["modeles"]
         s._champs()
         s._ville()
         s._zones()
@@ -171,12 +171,12 @@ class Socle:
 
     # ------------------------------------------------------------- zones faites à part (Data/zones.json) : la carte se plie à elles
     def _zones(s):
-        f = DONNEES.parents[1] / "unreal" / "VieuxCarre" / "Data" / "zones.json"
+        f = RACINE / "unreal" / "VieuxCarre" / "Data" / "zones.json"
         d = json.loads(f.read_text(encoding="utf-8"))["zones"] if f.exists() else {}
         s.zones = [dict(v, id=k) for k, v in d.items() if v.get("actif")]
         for Z in s.zones:
             if Z.get("sol"):                                    # grille des hauteurs de la zone (cm, pas en cm)
-                b = (DONNEES.parents[1] / "unreal" / "VieuxCarre" / Z["sol"]).read_bytes()
+                b = (RACINE / "unreal" / "VieuxCarre" / Z["sol"]).read_bytes()
                 nx, ny, pas = np.frombuffer(b, "<i4", 3)
                 Z["grille"] = (np.frombuffer(b, "<i2", int(nx) * int(ny), 12).reshape(int(ny), int(nx)).astype(np.float32) / 100.0, float(pas) / 100.0)
         s._zones_eau()
@@ -299,7 +299,7 @@ class Socle:
                   "carrefour", "rangees", "compagnie", "longs_lots", "cercle", "couronne", "bergerie")      # tools/carte_villages.py
         connus = set(s.monde["villages"])
         neuves = {v["id"]: v for v in s.villages if v["id"] not in connus}
-        dossier = DONNEES / "fiches"
+        dossier = donnees.FICHES
         fichiers = sorted(dossier.glob("*.json")) if dossier.exists() else []
         for c in chemins:
             c = Path(c)
@@ -1010,7 +1010,7 @@ def apercu(sortie, ids, fichier):
     """Vue de dessus de quelques blocs exportés (ombrage, sol, eau, bâti, objets) : pour regarder sans Unreal."""
     sortie = Path(sortie)
     man = json.loads((sortie / "manifeste.json").read_text(encoding="utf-8"))["blocs"]
-    cat = json.loads((DONNEES / "catalogue_modeles.json").read_text(encoding="utf-8"))["modeles"]
+    cat = json.loads(CATALOGUE.read_text(encoding="utf-8"))["modeles"]
     coul = np.array([(116, 146, 70), (104, 90, 52), (168, 138, 100), (128, 122, 116), (222, 204, 150), (92, 96, 66), (240, 244, 250), (196, 176, 80), (120, 110, 104)], float)
     boites = [man[i]["boite"] for i in ids]
     X0, Y0 = min(b[0] for b in boites), min(b[1] for b in boites)

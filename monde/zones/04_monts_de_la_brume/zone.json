@@ -9,7 +9,7 @@
    "X12"
   ]
  ],
- "ambiance": "data/carte/profils/04_monts_de_la_brume.json",
+ "ambiance": "monde/zones/04_monts_de_la_brume/ambiance.json",
  "contenu": "partiel",
  "migration": "à faire",
  "secteurs": [

@@ -28,6 +28,7 @@ import carte_sentiers  # noqa: E402
 import carte_iles
 import carte_villages  # noqa: E402
 from carte_blocs import ZONE_DE  # noqa: E402
+from commun import donnees  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "carte"
@@ -1638,11 +1639,10 @@ for num_, nom, (x, y) in ZONES:
 
 # chemins, sentiers et sentes sur toute la carte (tools/carte_sentiers.py)
 note("réseau de chemins")
-pois = SORTIE.parent.parent / "data" / "carte" / "points_interet.json"
 res = carte_sentiers.Reseau(SimpleNamespace(
     X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genre=genre, milieu=milieu, noms=MILIEUX, zone_de=ZONE_DE, bati=BATI,
     gd=[le_long(GD, GDs, s, 205)[0] for s in np.linspace(0, GDs[-1], 24)], lieux=LIEUX,
-    pois=[p_ for p_ in (json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else []) if p_.get("zone") != carte_iles.ZONE],
+    pois=[p_ for p_ in donnees.points_interet() if p_.get("zone") != carte_iles.ZONE],
     zones=zones, adoucir=adoucir,
     habites=villages.habites,
     existant=[c[:, :2] for c, s in ROUTES3] + [c[:, :2] for c, s in SENT3] + sud.rues + sud.chemins))
@@ -1709,7 +1709,7 @@ iles = carte_iles.Iles(SimpleNamespace(X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genr
 iles.relief()
 veg, BATI, habitants = iles.peupler(veg, BATI, TYPES, E, [c[:, :2] for c, s in ROUTES3], [c[:, :2] for c, s in RAIL3],
                                     sud.rues + sud.chemins)
-pois_ = json.loads(pois.read_text(encoding="utf-8")) if pois.exists() else []
+pois_ = donnees.points_interet()
 quais_i, sentiers_i, ouvrages_i, barques, fiches_i = iles.relier(pois_, habitants)
 veg = iles.degager(veg, sentiers_i)
 iles.milieux(MILIEUX)

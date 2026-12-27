@@ -35,10 +35,10 @@ Demandé le 26/12 : des sentiers « un peu partout ».
 
 | Niveau | Fichier | Contenu | Écrit par |
 |---|---|---|---|
-| Zone (17) | `data/carte/profils/NN_nom.json` | saison, haut lieu, flore, faune, moment, couches détaillées, photos de référence | à la main |
-| Bloc | `data/carte/blocs/<ID>.json` | ce qui est propre à cet endroit | à la main, seulement pour les blocs précisés |
-| Zone ajoutée | `data/carte/zones_ajoutees.json` | contour et fondu (jamais une liste de blocs), saison, haut lieu | à la main |
-| Point d'intérêt | `data/carte/points_interet.json` | un catalogue unique, chaque point avec sa position | à la main |
+| Zone (17) | `monde/zones/NN_nom/ambiance.json` | saison, haut lieu, flore, faune, moment, couches détaillées, photos de référence | à la main |
+| Bloc | `monde/commun/blocs/<ID>.json` | ce qui est propre à cet endroit | à la main, seulement pour les blocs précisés |
+| Zone ajoutée | `monde/commun/zones_ajoutees.json` | contour et fondu (jamais une liste de blocs), saison, haut lieu | à la main |
+| Point d'intérêt | `monde/zones/NN_nom/lieux.json`, clé `points` | un catalogue unique rangé par zone, chaque point avec sa position | à la main |
 | Mesures | `out/carte/blocs_mesures.json` | altitude, eau, zones, saisons, tracés, raccords, constructions, voisins | recalculé depuis la carte |
 
 Un bloc sans fichier a déjà sa fiche : les mesures et une phrase tirée d'elles. Les points d'intérêt ne sont pas recopiés dans les blocs : ils y apparaissent par leur position.
@@ -61,6 +61,9 @@ Toute autre clé est refusée. Positions en mètres, x vers l'est, y vers le nor
 ### Un point d'intérêt
 
 `id`, `nom`, `niveau` (`haut_lieu`, `lieu`, `decouverte`), `zone`, `xy`, `rayon`, `contenu` (ce qu'il y a), `vie` (ce qui s'y passe, sans histoire ni mission), `etat`.
+
+Dans `lieux.json`, le fichier est celui de la zone qui contient `xy` ; `zone` s'y écrit `milieu`, et `ordre` garde le rang (ne pas le changer ;
+une nouvelle entrée n'en a pas). Lecture : `tools/commun/donnees.py`.
 
 ## Barre de qualité
 

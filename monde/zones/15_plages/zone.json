@@ -9,7 +9,7 @@
    "AH24"
   ]
  ],
- "ambiance": "data/carte/profils/15_plages.json",
+ "ambiance": "monde/zones/15_plages/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

@@ -9,7 +9,7 @@
    "J28"
   ]
  ],
- "ambiance": "data/carte/profils/11_delta.json",
+ "ambiance": "monde/zones/11_delta/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

@@ -188,7 +188,7 @@ Risques à suivre : mémoire vidéo (16 Go), disque (89 Go libres sur E: le 26/1
 
 But : ajouter un hameau = remplir une fiche et lancer une commande, qui ne refait que les blocs touchés.
 
-1. **Les données commandent.** Le niveau Unreal sort entièrement des fichiers (`monde.npz`, `villages.json`, `points_interet.json`, profils) ; rien n’est posé à la main sans y être inscrit.
+1. **Les données commandent.** Le niveau Unreal sort entièrement des fichiers (`monde.npz`, `monde/zones/*/lieux.json` et `ambiance.json`) ; rien n’est posé à la main sans y être inscrit.
 2. **Blocs de 500 m** reconstruits un par un (World Partition, couches de données par zone).
 3. **Catalogue de modèles :** chaque objet a un nom logique et, faute de modèle fini, une forme simple à la bonne taille. Remplacer un modèle le change partout.
 4. **Couches continues** (sol, eau, climat, vent) lues à la position : les transitions ne dépendent d’aucun bloc.
@@ -228,14 +228,14 @@ Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt
 | Lieux | environ 60 | village, camp, ferme, ruine, ponton, point de vue | nécessaires réutilisables, puis retouche |
 | Découvertes | 400 à 500, une tous les 300 à 400 m | barque échouée, feu éteint, arbre foudroyé, tanière, ruches, tombe, source cachée | règles et petits nécessaires variés |
 
-- Un catalogue unique (`data/carte/points_interet.json`) : la carte du jeu, la construction et les vérifications le lisent.
+- Un catalogue unique, rangé par zone (`monde/zones/*/lieux.json`, clé `points`) : la carte du jeu, la construction et les vérifications le lisent.
 - La spécification bloc par bloc (500 m) et son format : `docs/CARTE_FORMAT.md`, outil `tools/carte_blocs.py`.
 - Depuis presque partout, quelque chose attire l'œil ou l'oreille : silhouette, fumée, lumière, bruit.
 - Jamais deux découvertes identiques à la suite.
 
 ### Bourgs, hameaux et fermes (demandés le 26/12 : « des villages typiques et très typés »)
 
-Données : `data/carte/villages.json` (6 bourgs, 16 hameaux, 88 fermes), posées par `tools/carte_villages.py`, appelé par `tools/carte_monde.py` (maisons, bâtiments publics, rues, champs, végétation ; `tools/carte_sentiers.py` les relie au réseau).
+Données : `monde/zones/*/lieux.json`, clé `villages` (6 bourgs, 16 hameaux, 88 fermes), posées par `tools/carte_villages.py`, appelé par `tools/carte_monde.py` (maisons, bâtiments publics, rues, champs, végétation ; `tools/carte_sentiers.py` les relie au réseau).
 
 - Aucun bourg ni hameau n'en copie un autre : plan (`forme`), style, matériaux, couleurs, repère visible de loin, activité, odeurs, sons, communauté, cuisine, musique, fête, marché. Un générateur 3D construit chacun d'après ces clés.
 - Les fermes ont le style de leur zone, leurs cultures, leurs bêtes et le statut de la famille (métayer, propriétaire, fermier, ouvrier logé, occupant sans titre).
@@ -245,7 +245,7 @@ Données : `data/carte/villages.json` (6 bourgs, 16 hameaux, 88 fermes), posées
 
 ### Îles du large (demandées le 26/12 : « le personnage pourra y aller à terme »)
 
-Zone 18. Données : `data/carte/iles_large.json` (contour, débarcadère, point de départ, bâti, faune) ; relief, sol, végétation, sentiers, débarcadères et route de la barque : `tools/carte_iles.py`, appelé par `tools/carte_monde.py` une fois la grande terre finie (la grille est agrandie, rien ne bouge à terre). Profil : `data/carte/profils/18_iles_du_large.json`. Villages et fermes : `villages.json` (clé `ile`).
+Zone 18. Données : `monde/commun/iles_large.json` (contour, débarcadère, point de départ, bâti, faune) ; relief, sol, végétation, sentiers, débarcadères et route de la barque : `tools/carte_iles.py`, appelé par `tools/carte_monde.py` une fois la grande terre finie (la grille est agrandie, rien ne bouge à terre). Profil : `monde/zones/18_iles_du_large/ambiance.json`. Villages et fermes : `lieux.json` des zones (clé `ile`).
 
 | Île | Caractère | On y trouve |
 |---|---|---|
@@ -265,11 +265,11 @@ Zone 18. Données : `data/carte/iles_large.json` (contour, débarcadère, point 
 
 ### Zones ajoutées au sud (demandées le 26/12 : « une zone industrielle et une zone périurbaine crédible »)
 
-Contours et fondus : `data/carte/zones_ajoutees.json`. Posées dans la géographie par `tools/carte_sud.py`, appelé par `tools/carte_monde.py` (sol, rues et chemins, voies de triage, quais, bâti, végétation ; graine à part). Les images rendues avec Blender (`monde_relief.png`, `monde_carte.png`, `monde_zones.png`) ne les montrent qu'après un nouveau rendu (commandes ci-dessus, avec z16 et z17).
+Contours et fondus : `monde/commun/zones_ajoutees.json`. Posées dans la géographie par `tools/carte_sud.py`, appelé par `tools/carte_monde.py` (sol, rues et chemins, voies de triage, quais, bâti, végétation ; graine à part). Les images rendues avec Blender (`monde_relief.png`, `monde_carte.png`, `monde_zones.png`) ne les montrent qu'après un nouveau rendu (commandes ci-dessus, avec z16 et z17).
 
 - Faubourgs : brique serrée contre le Vieux Carré (le coin vide entre la ville et le contour est rempli), maisons de bois à vérandas, puis, au nord de y = -2950, une rue sur deux en chemin de terre, maraîchers et cabanes.
 - Zone industrielle : appontements, grues, hangars, magasins de brique, six voies de triage avec wagons, raffinerie, cheminées, châteaux d'eau, chantier naval ; friches vers l'est.
-- Détail par zone (densités, sons, faune) : `data/carte/profils/16_zone_industrielle.json` et `17_faubourgs.json`.
+- Détail par zone (densités, sons, faune) : `monde/zones/16_zone_industrielle/ambiance.json` et `monde/zones/17_faubourgs/ambiance.json`.
 
 | | Zone | Place | Ce qu'on y trouve | Passage |
 |---|---|---|---|---|
@@ -280,7 +280,7 @@ Les quartiers des ouvriers touchent l'industrie ; les jardins s'agrandissent en 
 
 ### Chemins (demandés le 26/12 : des sentiers un peu partout)
 
-Tracés par `tools/carte_sentiers.py`, appelé par `tools/carte_monde.py` après la végétation : ils suivent le terrain, font des lacets dans le raide, sont peints sur le sol et écartent la végétation. Règle et contrôle : `docs/CARTE_FORMAT.md`. Matière et ouvrages de chaque zone : couche `chemins` de `data/carte/profils/`.
+Tracés par `tools/carte_sentiers.py`, appelé par `tools/carte_monde.py` après la végétation : ils suivent le terrain, font des lacets dans le raide, sont peints sur le sol et écartent la végétation. Règle et contrôle : `docs/CARTE_FORMAT.md`. Matière et ouvrages de chaque zone : couche `chemins` des `monde/zones/*/ambiance.json`.
 
 - Trois rangs : **chemin de terre** (entre les villages et les lieux habités), **sentier**, **sente** (vers les endroits sauvages et pour fermer les boucles).
 - On les prend à pied ; les routes et les cinq grands sentiers d'avant restent. Chaque lieu et point d'intérêt a un chemin à moins de 100 m (la cathédrale par les rues), les zones voisines sont reliées, la pirogue suit quatre chenaux du bayou.

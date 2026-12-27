@@ -5,7 +5,7 @@
 
 Étendue : le milieu de chaque case de out/carte/monde.npz et la correspondance ZONE_DE de carte_blocs.py ; le Garden District, qui n'a
 pas de milieu à lui, est le couloir de son avenue. Contours lissés : les vraies limites sont des fondus de 500 à 800 m.
-Cadres « posé » : emprises de unreal/VieuxCarre/Data/zones.json et du Vieux Carré (data/carte/socle.json).
+Cadres « posé » : emprises de unreal/VieuxCarre/Data/zones.json et du Vieux Carré (monde/commun/socle.json).
 AILLEURS se tient à la main : zones détaillées qui ont encore leur propre carte Unreal.
 """
 import json
@@ -21,6 +21,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
 from carte_blocs import ZONE_DE  # noqa: E402
 from carte_habillage import COULEURS, CREME, ENCRE, OR, police  # noqa: E402
+from commun import donnees  # noqa: E402
 
 SORTIE = RACINE / "out" / "carte"
 AILLEURS = {12: "L_RouteFleuve", 4: "L_Montagne"}
@@ -32,7 +33,7 @@ DECALE = {1: (1800, 500), 3: (0, 350), 5: (-100, 250), 11: (-600, 300), 10: (300
 
 M = json.loads((SORTIE / "monde.json").read_text(encoding="utf-8"))
 G = np.load(SORTIE / "monde.npz")
-CFG = json.loads((RACINE / "data" / "carte" / "socle.json").read_text(encoding="utf-8"))["vieux_carre"]
+CFG = donnees.socle()["vieux_carre"]
 POSEES = {k: v for k, v in json.loads((RACINE / "unreal/VieuxCarre/Data/zones.json").read_text(encoding="utf-8"))["zones"].items() if v.get("actif")}
 NUM_POSEE = {"bayou": 10, "garden": 13}            # par nom : le « numero » de zones.json n'est pas celui des profils
 NOMS = {z["num"]: z["nom"] for z in M["zones"]}

@@ -9,7 +9,7 @@
    "AH12"
   ]
  ],
- "ambiance": "data/carte/profils/02_fjords.json",
+ "ambiance": "monde/zones/02_fjords/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

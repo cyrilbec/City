@@ -1,6 +1,6 @@
 # Points d'intérêt de la grande carte
 
-Fait par `python tools/carte_poi.py` à partir de `data/carte/points_interet.json` (c'est ce fichier qu'on modifie).
+Fait par `python tools/carte_poi.py` à partir de `monde/zones/*/lieux.json` (ce sont ces fichiers qu'on modifie).
 Lieux et noms inventés, sauf ceux déjà construits. Années 1920. Sans histoire ni mission.
 
 **18 hauts lieux, 84 lieux, 526 découvertes.**

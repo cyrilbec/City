@@ -15,8 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
+from commun import donnees
+
 RACINE = Path(__file__).resolve().parent.parent
-DONNEES = RACINE / "data" / "carte"
+CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
 BATI = ("bati", "public")
 
 
@@ -30,9 +32,9 @@ def hauteur(z, pas, x, y):
 
 def controler(socle, choix=None):
     socle = Path(socle)
-    cfg = json.loads((DONNEES / "socle.json").read_text(encoding="utf-8"))
-    cat = json.loads((DONNEES / "catalogue_modeles.json").read_text(encoding="utf-8"))["modeles"]
-    dest = json.loads((DONNEES / "destruction.json").read_text(encoding="utf-8"))
+    cfg = donnees.socle()
+    cat = json.loads(CATALOGUE.read_text(encoding="utf-8"))["modeles"]
+    dest = donnees.destruction()
     man = json.loads((socle / "manifeste.json").read_text(encoding="utf-8"))
     blocs = man["blocs"]
     err, alerte = [], []

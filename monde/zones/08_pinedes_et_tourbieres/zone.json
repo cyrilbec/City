@@ -9,7 +9,7 @@
    "AB16"
   ]
  ],
- "ambiance": "data/carte/profils/08_pinedes_et_tourbieres.json",
+ "ambiance": "monde/zones/08_pinedes_et_tourbieres/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

@@ -1,7 +1,7 @@
 # Casse, réparation, êtres vivants
 
 Décisions de l'utilisateur (26/12) : casse limitée à certains objets et aux véhicules ; animaux et adultes peuvent être blessés ; ce qui est cassé revient après quelques jours ; les enfants sont invulnérables.
-Réglages : `data/carte/destruction.json`. Drapeau `cassable` : `data/carte/catalogue_modeles.json`. **Rien n'est encore codé dans le jeu** : seules les données sont prêtes.
+Réglages : `monde/commun/destruction.json`. Drapeau `cassable` : `data/carte/catalogue_modeles.json`. **Rien n'est encore codé dans le jeu** : seules les données sont prêtes.
 
 ## Ce qui se casse
 

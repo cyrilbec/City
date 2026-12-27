@@ -29,16 +29,11 @@ TITRES = {"sol": "Sol", "arbres": "Arbres", "arbustes": "Arbustes", "herbes": "H
 
 
 def donnees():
-    """Villages, points d'intérêt et ambiances {numéro: profil}, où qu'ils soient rangés."""
-    if (RACINE / "tools/commun/donnees.py").is_file():
-        from commun import donnees as d
-        villages, points, prof = d.villages(), d.points_interet(), d.profils()
-    else:
-        c = RACINE / "data" / "carte"
-        villages, points = B.lire(c / "villages.json"), B.lire(c / "points_interet.json")
-        prof = [B.lire(f) for f in sorted((c / "profils").glob("*.json"))]
+    """Villages, points d'intérêt et ambiances {numéro: profil}."""
+    from commun import donnees as d
+    prof = d.profils()
     prof = prof.values() if isinstance(prof, dict) else prof
-    return villages, points, {p["zone"]: p for p in prof}
+    return d.villages(), d.points_interet(), {p["zone"]: p for p in prof}
 
 
 def fr(x, n=1):

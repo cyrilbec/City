@@ -9,7 +9,7 @@
    "Q24"
   ]
  ],
- "ambiance": "data/carte/profils/12_route_du_fleuve.json",
+ "ambiance": "monde/zones/12_route_du_fleuve/ambiance.json",
  "contenu": "partiel",
  "migration": "à faire",
  "secteurs": [

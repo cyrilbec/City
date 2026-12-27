@@ -9,7 +9,7 @@
    "O16"
   ]
  ],
- "ambiance": "data/carte/profils/05_gorges.json",
+ "ambiance": "monde/zones/05_gorges/ambiance.json",
  "contenu": "maquette",
  "migration": "à faire",
  "secteurs": []

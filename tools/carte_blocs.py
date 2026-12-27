@@ -4,7 +4,7 @@ python tools/carte_blocs.py              # mesures de tous les blocs, fichiers m
 python tools/carte_blocs.py --fiche V21  # la fiche lisible d'un bloc
 
 Lit out/carte/monde.json et monde.npz (refaits par tools/carte_monde.py).
-out/carte/blocs_mesures.json est recalculé à chaque fois ; tout data/carte/ est écrit à la main
+out/carte/blocs_mesures.json est recalculé à chaque fois ; tout monde/ est écrit à la main
 et n'est jamais remplacé (les fichiers manquants sont créés).
 """
 import argparse
@@ -12,15 +12,15 @@ import ast
 import json
 import math
 import sys
-import unicodedata
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from commun import donnees
+
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "carte"
-DONNEES = RACINE / "data" / "carte"
 
 TAILLE = 500                      # côté d'un bloc, en mètres
 X0, Y0 = -8500, -7000             # coin sud-ouest de la grille d'origine (les noms des blocs en dépendent)
@@ -73,11 +73,6 @@ def boite(c, lig):
     return x, y, x + TAILLE, y + TAILLE
 
 
-def slug(t):
-    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
-    return "_".join(t.split())
-
-
 def ecrire(chemin, donnees):
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -98,14 +93,13 @@ def fiches_zones():
 
 def ajoutees():
     """Zones ajoutées après la carte v5 : un contour et un fondu, jamais une liste de blocs."""
-    f = DONNEES / "zones_ajoutees.json"
-    return lire(f) if f.exists() else []
+    return donnees.zones_ajoutees()
 
 
 def large():
-    """La zone des îles du large (data/carte/iles_large.json) : sans contour, c'est le milieu « iles » qui la trace."""
-    f = DONNEES / "iles_large.json"
-    return [lire(f)["zone"]] if f.exists() else []
+    """La zone des îles du large (monde/commun/iles_large.json) : sans contour, c'est le milieu « iles » qui la trace."""
+    d = donnees.iles_large()
+    return [d["zone"]] if d else []
 
 
 def poids_contour(points, contour, fondu):
@@ -131,7 +125,7 @@ def profils(monde):
     fiches = [(num, noms[num], SAISONS[num], z[1], z[2], z[3], z[4]) for num, z in enumerate(fiches_zones(), 1)]
     fiches += [(z["num"], z["nom"], z["saison"], z["haut_lieu"], z["flore"], z["faune"], z["moment"]) for z in ajoutees() + large()]
     for num, nom, saison, lieu, flore, faune, moment in fiches:
-        f = DONNEES / "profils" / ("%02d_%s.json" % (num, slug(nom)))
+        f = donnees.fichier_ambiance(num)
         if not f.exists():
             ecrire(f, {"zone": num, "nom": nom, "etat": "ébauche", "saison": saison, "haut_lieu": lieu,
                        "flore": [s.strip() for s in flore.split(",")], "faune": [s.strip() for s in faune.split(",")],
@@ -139,12 +133,13 @@ def profils(monde):
 
 
 def catalogue(monde):
-    f = DONNEES / "points_interet.json"
-    if not f.exists():
-        ecrire(f, [{"id": cle, "nom": v["nom"], "niveau": "haut_lieu" if v.get("haut") else "lieu",
+    pois = donnees.points_interet()
+    if not pois:
+        donnees.ecrire_lieux("points", [{"id": cle, "nom": v["nom"], "niveau": "haut_lieu" if v.get("haut") else "lieu",
                     "zone": v.get("zone"), "xy": [round(a) for a in v["xy"]], "rayon": 60, "contenu": "", "vie": "",
                     "etat": "ébauche"} for cle, v in monde["lieux"].items()])
-    return lire(f)
+        pois = donnees.points_interet()
+    return pois
 
 
 def traversees(lignes):
@@ -312,18 +307,17 @@ def verifier(blocs, pois):
             err.append("%s : niveau inconnu" % ou)
         if nom_bloc(*case(*p["xy"])) not in blocs:
             err.append("%s : hors de tout bloc spécifié" % ou)
-    prof = {d["zone"]: d for d in map(lire, sorted((DONNEES / "profils").glob("*.json")))}
-    for f in sorted((DONNEES / "blocs").glob("*.json")):
-        d = lire(f)
-        ou = "bloc %s" % f.stem
+    prof = {d["zone"]: d for d in donnees.profils()}
+    for nom, d in donnees.blocs().items():
+        ou = "bloc %s" % nom
         err += ["%s : clé « %s » interdite ou inconnue (sol, plantes, météo et saison vont dans le profil de zone)" % (ou, k)
                 for k in set(d) - CLES_BLOC]
-        if d.get("id") != f.stem or f.stem not in blocs:
+        if d.get("id") != nom or nom not in blocs:
             err.append("%s : identifiant sans bloc correspondant" % ou)
         if d.get("etat") not in ETATS:
             err.append("%s : état inconnu" % ou)
-        if d.get("etat") in ("validé", "construit") and f.stem in blocs:
-            for z, v in blocs[f.stem]["zones"].items():
+        if d.get("etat") in ("validé", "construit") and nom in blocs:
+            for z, v in blocs[nom]["zones"].items():
                 vides = [k for k in COUCHES if not prof[int(z)]["couches"].get(k)]
                 if v >= 0.15 and vides:
                     err.append("%s : « %s » alors que le profil de la zone %s est incomplet (%s)" % (
@@ -373,6 +367,7 @@ def plan(monde, grille, blocs):
     d = ImageDraw.Draw(toile, "RGBA")
     police = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 26)
     cote = TAILLE * ech
+    precises = donnees.blocs()
     for ident, b in blocs.items():
         x0, y0 = b["boite"][0], b["boite"][1]
         px, py = (x0 - ouest) * ech, (nord - y0 - TAILLE) * ech
@@ -380,7 +375,7 @@ def plan(monde, grille, blocs):
         d.rectangle((px, py, px + cote, py + cote), outline=(255, 255, 255, 190 if jouable else 70), width=1)
         if jouable:
             d.text((px + 6, py + 3), ident, font=police, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
-        if (DONNEES / "blocs" / (ident + ".json")).exists():
+        if ident in precises:
             d.rectangle((px + 2, py + 2, px + cote - 2, py + cote - 2), outline=(255, 208, 60, 255), width=4)
     coul = {16: (255, 120, 60), 17: (255, 214, 70)}
     en_px = lambda q: ((q[0] - ouest) * ech, (nord - q[1]) * ech)
@@ -399,8 +394,7 @@ def fiche(ident, monde, blocs, pois):
     if not b:
         sys.exit("bloc inconnu ou en pleine mer : %s" % ident)
     noms = noms_des_zones(monde)
-    f = DONNEES / "blocs" / (ident + ".json")
-    d = lire(f) if f.exists() else {}
+    d = donnees.blocs().get(ident, {})
     t = ["# Bloc %s%s" % (ident, " : " + d["nom"] if d.get("nom") else ""), "",
          "État : %s. %s, de x %d à %d et de y %d à %d (mètres)." % (
              d.get("etat", "non décrit"), b["categorie"].capitalize(), b["boite"][0], b["boite"][2], b["boite"][1], b["boite"][3]),
