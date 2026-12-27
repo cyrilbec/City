@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "hangar",
+ "nom": "Hangar",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  22.0,
+  11.0,
+  6.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "hangar"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "hangar",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "68952e2ad3511dce"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c3d4e2c003e7933c"
+ }
+}

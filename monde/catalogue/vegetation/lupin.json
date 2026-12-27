@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "lupin",
+ "nom": "Lupin",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  0.8,
+  0.8,
+  0.7
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "lupin"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "lupin",
+  "categorie": "vegetation",
+  "forme": "touffe",
+  "classe_destruction": null,
+  "empreinte": "dc03d5239bfd321a"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "2e4a9d6ed5f76949"
+ }
+}

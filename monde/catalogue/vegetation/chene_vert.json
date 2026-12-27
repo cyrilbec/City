@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "chene_vert",
+ "nom": "Chêne vert",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  18.0,
+  18.0,
+  14.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "chene_vert"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "chene_vert",
+  "categorie": "vegetation",
+  "forme": "arbre",
+  "classe_destruction": null,
+  "empreinte": "7559fa0226bde1f6"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "4f90082044936a6d"
+ }
+}

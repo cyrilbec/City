@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "chene",
+ "nom": "Chêne",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  12.0,
+  12.0,
+  14.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "chene"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "chene",
+  "categorie": "vegetation",
+  "forme": "arbre",
+  "classe_destruction": null,
+  "empreinte": "c8fbd6171182505f"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "09e28115dee3aa59"
+ }
+}

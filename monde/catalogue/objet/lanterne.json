@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "lanterne",
+ "nom": "Lanterne",
+ "famille": "objet",
+ "etat": "provisoire",
+ "dim": [
+  0.25,
+  0.25,
+  0.4
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "verre",
+ "collision": false,
+ "cassable": true,
+ "solidite": 5,
+ "alias": [
+  "lanterne"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "lanterne",
+  "categorie": "objet",
+  "forme": "cylindre",
+  "classe_destruction": "lanterne",
+  "empreinte": "438cfae50294d742"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "7ece870356bb0af9"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "cypres",
+ "nom": "Cyprès",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  8.0,
+  8.0,
+  22.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "cypres"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "cypres",
+  "categorie": "vegetation",
+  "forme": "cone",
+  "classe_destruction": null,
+  "empreinte": "3c28b078929d08e7"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "afd3fe71e62d926f"
+ }
+}

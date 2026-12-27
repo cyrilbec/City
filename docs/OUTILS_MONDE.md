@@ -12,7 +12,7 @@ python tools/socle.py --unreal --blocs U20,V21    # essai sur quelques blocs
 
 Ajouter un hameau : une fiche au format des villages de `monde/zones/*/lieux.json` dans `monde/commun/fiches/`, puis `python tools/socle.py --unreal`. Seuls les blocs touchés sont refaits.
 
-Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/donnees.py` ; seul le catalogue des modèles reste dans `data/carte/`.
+Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/donnees.py`. Les modèles sont des fiches de `monde/catalogue/` (section `carte`), lues par `tools/commun/catalogue.py` et écrites par `tools/catalogue_modeles.py` ; les comptes (emplois, priorité, sources, zones) sont dans `monde/catalogue/comptes_carte.json`.
 
 ## Tous les éléments
 
@@ -43,7 +43,7 @@ Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/don
 | Lumières (fenêtres, lanternes, feux, phares) | poses | `socle_vie.py` | captures de nuit | données prêtes ; pose dans Unreal à écrire |
 | Casse et réparation | `destruction.json`, catalogue | à écrire (greffon) | `socle_controle.py` (règles) | données prêtes ; voir `docs/DESTRUCTION.md` |
 | Collisions et limites | formes, eau profonde, bord du monde | socle | `controles_ue.json` | posé ; à parcourir en jeu |
-| Modèles 3D | `data/carte/catalogue_modeles.json`, `data/modeles/fiches/` | `tools/modele.py` (chaîne à fiches), 3D Builds | `modele.py` | existe (autre agent) ; repris par le catalogue dès qu'un modèle réussit |
+| Modèles 3D | `monde/catalogue/`, `data/modeles/fiches/` | `tools/modele.py` (chaîne à fiches), 3D Builds | `modele.py` | existe (autre agent) ; repris par le catalogue dès qu'un modèle réussit |
 
 ## Fichiers produits (`out/carte/socle/`, ignorés par git)
 

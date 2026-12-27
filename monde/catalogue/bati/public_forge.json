@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_forge",
+ "nom": "Forge",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  11.0,
+  8.0,
+  5.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_forge"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_forge",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "grange",
+  "empreinte": "7c945382471994a9"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "d3e53ba849a7468f"
+ }
+}

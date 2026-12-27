@@ -419,6 +419,8 @@ Provenance détaillée :
 - `tools/socle_maillages.py` (1) : Charrette à brancards.
 - `tools/synthese_sons.py` ; projet (synthèse originale) ; aucune licence tierce (1) : Sons et airs d'ambiance synthétisés.
 
+238 modèles de la grande carte sont encore des formes provisoires ou des demandes sans modèle (`monde/catalogue/`) : rien à créditer.
+
 ## À vérifier avant toute diffusion
 
 - S'asseoir sur les bancs et les chaises (14 séquences) (`animations_banc`) : CREDITS.md ne donne pas l'adresse Fab.

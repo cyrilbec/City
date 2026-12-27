@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_armurier",
+ "nom": "Armurier",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  9.0,
+  8.0,
+  6.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_armurier"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_armurier",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "commerce",
+  "empreinte": "7be280952b7aaf96"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "718f7c5c54fd0a40"
+ }
+}

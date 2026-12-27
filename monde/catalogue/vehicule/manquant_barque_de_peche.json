@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_barque_de_peche",
+ "nom": "Barque de pêche",
+ "famille": "vehicule",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_barque_de_peche"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_barque_de_peche",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "barque de pêche",
+  "empreinte": "4be43a339edd6259"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "65c3ab173429011e"
+ }
+}

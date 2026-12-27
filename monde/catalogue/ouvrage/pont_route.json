@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pont_route",
+ "nom": "Pont route",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  8.0,
+  7.0,
+  0.5
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "pierre",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1500,
+ "alias": [
+  "pont_route"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pont_route",
+  "categorie": "ouvrage",
+  "forme": "tablier",
+  "classe_destruction": null,
+  "empreinte": "0b3c18e21e7099c7"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "9d719b185cad431c"
+ }
+}

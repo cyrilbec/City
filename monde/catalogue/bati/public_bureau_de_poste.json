@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_bureau_de_poste",
+ "nom": "Bureau de poste",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  9.0,
+  7.0,
+  5.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_bureau_de_poste"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_bureau_de_poste",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "commerce",
+  "empreinte": "c453a75ff64f36f5"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "8c8894277b13747a"
+ }
+}

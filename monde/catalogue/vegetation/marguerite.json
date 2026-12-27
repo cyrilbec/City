@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "marguerite",
+ "nom": "Marguerite",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  0.8,
+  0.8,
+  0.5
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "marguerite"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "marguerite",
+  "categorie": "vegetation",
+  "forme": "touffe",
+  "classe_destruction": null,
+  "empreinte": "572841101f5ff4ee"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "aa40fcad5e1ae564"
+ }
+}

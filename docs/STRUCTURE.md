@@ -1,7 +1,7 @@
 # Structure cible et migration
 
 Demandé le 27/12/2026 : « définir des zones rectangulaires », « préparer la structure finale des zones et autres », « ensuite on va tout migrer ».
-État (27/12) : **données de la carte migrées** (M3, `data/carte/` retiré sauf `catalogue_modeles.json`) et **480 fiches d'assets** (M2a). Le reste n'est pas migré : les anciens fichiers font foi jusqu'à la migration de chaque lot. Point de départ : `docs/INVENTAIRE.md`.
+État (27/12) : **données de la carte migrées** (M3, `data/carte/` n'existe plus) et **catalogue unique** (M2 : 718 fiches dans `monde/catalogue/`, lues par `tools/commun/catalogue.py`). Le reste n'est pas migré : les anciens fichiers font foi jusqu'à la migration de chaque lot. Point de départ : `docs/INVENTAIRE.md`.
 
 ```bash
 python tools/structure.py                        # contrôle tout ; code 1 s'il y a une erreur

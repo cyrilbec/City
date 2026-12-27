@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "quai",
+ "nom": "Quai",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  8.0,
+  6.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "quai"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "quai",
+  "categorie": "ouvrage",
+  "forme": "boite",
+  "classe_destruction": null,
+  "empreinte": "d993120571d99a36"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "06ef672767bec246"
+ }
+}

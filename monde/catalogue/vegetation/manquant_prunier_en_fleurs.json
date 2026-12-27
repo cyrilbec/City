@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_prunier_en_fleurs",
+ "nom": "Prunier en fleurs",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_prunier_en_fleurs"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_prunier_en_fleurs",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "prunier en fleurs",
+  "empreinte": "d02252804b884dde"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "3f75553459c0b321"
+ }
+}

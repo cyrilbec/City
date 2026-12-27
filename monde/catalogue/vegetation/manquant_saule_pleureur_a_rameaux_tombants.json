@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_saule_pleureur_a_rameaux_tombants",
+ "nom": "Saule pleureur à rameaux tombants",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_saule_pleureur_a_rameaux_tombants"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_saule_pleureur_a_rameaux_tombants",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "saule pleureur à rameaux tombants",
+  "empreinte": "56a79c9e12927610"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c76d79652719e4b9"
+ }
+}

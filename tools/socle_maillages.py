@@ -22,6 +22,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.append(str(RACINE / "tools"))
+from commun import catalogue as fiches_catalogue  # noqa: E402
 OPTIONS_FBX = dict(use_selection=True, use_visible=False, use_active_collection=False, global_scale=1.0, apply_unit_scale=True,
                    apply_scale_options="FBX_SCALE_NONE", object_types={"MESH"}, use_mesh_modifiers=True, mesh_smooth_type="FACE",
                    use_mesh_edges=False, use_triangles=False, use_tspace=False, colors_type="LINEAR", prioritize_active_color=False,
@@ -308,7 +310,7 @@ def main():
     man = json.loads((socle / "manifeste.json").read_text(encoding="utf-8"))
     t0 = time.time()
     if o.formes:
-        cat = json.loads((RACINE / "data" / "carte" / "catalogue_modeles.json").read_text(encoding="utf-8"))["modeles"]
+        cat = fiches_catalogue.modeles()
         print("formes provisoires faites : %d (%.1f s)" % (len(formes(cat, socle, o.refaire)), time.time() - t0))
     ids = [b for b in o.blocs.split(",") if b] if o.blocs else (sorted(man["blocs"]) if o.tous else [])
     memoire = socle / "maillages.json"

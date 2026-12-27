@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_ecole",
+ "nom": "École",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  21.0,
+  11.0,
+  9.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_ecole"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_ecole",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "ecole",
+  "empreinte": "f96b39984868e526"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "949a625f0ed71633"
+ }
+}

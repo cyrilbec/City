@@ -1,5 +1,5 @@
 {
- "note": "Objets courants de 1920 absents de data/carte/catalogue_modeles.json : une fiche prête par objet. À ajouter au catalogue par qui le tient.",
+ "note": "Objets courants de 1920 absents de la carte (monde/catalogue/, section « carte ») : une fiche prête par objet. À ajouter au catalogue par qui le tient.",
  "objets": [
   {
    "id": "hc_poele",

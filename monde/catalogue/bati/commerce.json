@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "commerce",
+ "nom": "Commerce",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  14.0,
+  10.0,
+  7.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "commerce"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "commerce",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "05ac82d54d5d0e82"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "705b6de5bd9f118d"
+ }
+}

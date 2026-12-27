@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "cheminee",
+ "nom": "Cheminée",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  4.0,
+  4.0,
+  30.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "cheminee"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "cheminee",
+  "categorie": "bati",
+  "forme": "cylindre",
+  "classe_destruction": null,
+  "empreinte": "41c4e3ce3ae007aa"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c00c49afafaf639e"
+ }
+}

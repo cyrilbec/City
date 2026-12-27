@@ -26,9 +26,8 @@ import unreal
 RACINE = Path(__file__).resolve().parents[2]
 PROJET = RACINE / "unreal" / "VieuxCarre"
 SOCLE = RACINE / "out" / "carte" / "socle"
-CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
 sys.path.insert(0, str(RACINE / "tools"))
-from commun import donnees  # noqa: E402
+from commun import catalogue, donnees  # noqa: E402
 JEU, MAT, SM = "/Game/Monde", "/Game/Monde/Materiaux", "/Game/Monde/Maillages"
 NIVEAU = JEU + "/L_Monde"
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
@@ -53,7 +52,7 @@ def lire(f, defaut=None):
 
 
 MAN = lire(SOCLE / "manifeste.json")
-CAT = lire(CATALOGUE)["modeles"]
+CAT = catalogue.modeles()
 CFG = donnees.socle()
 ETAT = lire(SOCLE / "ue_etat.json", {"maillages": {}, "formes": {}, "blocs": {}})
 R = MAN["repere"]

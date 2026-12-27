@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "chateau_eau",
+ "nom": "Château eau",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  9.0,
+  9.0,
+  20.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "metal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 250,
+ "alias": [
+  "chateau_eau"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "chateau_eau",
+  "categorie": "bati",
+  "forme": "chateau_eau",
+  "classe_destruction": null,
+  "empreinte": "5769cf5bb804f351"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "76d937723158c249"
+ }
+}

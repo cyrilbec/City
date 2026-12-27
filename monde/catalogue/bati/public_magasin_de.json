@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_magasin_de",
+ "nom": "Magasin de",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  17.0,
+  12.0,
+  8.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_magasin_de"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_magasin_de",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "commerce",
+  "empreinte": "a18c8c1d56e26dee"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "e62cc96ac1ca4cd6"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_linaigrette",
+ "nom": "Linaigrette",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_linaigrette"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_linaigrette",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "linaigrette",
+  "empreinte": "127212d7bdd50fcb"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "d50fb0270d744b80"
+ }
+}

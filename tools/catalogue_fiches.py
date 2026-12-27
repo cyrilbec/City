@@ -9,11 +9,11 @@
 Une fiche engendrée porte « genere » : l'empreinte du reste de la fiche. Le script ne récrit une fiche que si cette empreinte correspond encore.
 Sans « genere » (fiche écrite à la main) ou avec une empreinte qui ne correspond plus (fiche corrigée), il n'y touche jamais ; il ne crée pas non plus
 de seconde fiche pour un ancien nom déjà pris dans « alias » par une telle fiche. Il ne supprime rien : les fiches orphelines sont signalées.
+La section « carte » d'une fiche appartient à tools/catalogue_modeles.py : elle est conservée telle quelle et ne compte pas dans l'empreinte.
 Quand un fichier à mesurer est absent de ce disque (assets/, out/), la fiche existante est gardée telle quelle.
 
 Licences, auteurs et adresses : assets/CREDITS.md (lu et vérifié) et les scripts de téléchargement. Une chaîne attendue qui n'y est plus arrête le script.
 """
-import hashlib
 import json
 import re
 import struct
@@ -27,6 +27,8 @@ sys.path.insert(0, str(RACINE / "tools"))
 import assets as PH                 # noqa: E402  (listes Poly Haven et Rocketbox, sans réseau à l'import)
 import bayou_assets as BA           # noqa: E402
 import montagne_assets as MA        # noqa: E402
+from commun import catalogue            # noqa: E402
+from commun.catalogue import ORDRE, ecrire, empreinte  # noqa: E402
 
 CATALOGUE = RACINE / "monde" / "catalogue"
 MESURES = CATALOGUE / "mesures.json"
@@ -35,8 +37,6 @@ CREDITS_SOURCE = RACINE / "assets" / "CREDITS.md"
 CREDITS = RACINE / "monde" / "CREDITS.md"
 SCHEMA = RACINE / "monde" / "formats" / "asset.schema.json"
 MOI = "tools/catalogue_fiches.py"
-ORDRE = ["format", "id", "nom", "famille", "etat", "dim", "pivot", "matiere", "collision", "cassable", "solidite", "parties", "variantes", "epoque", "alias",
-         "fichiers", "source", "note", "genere"]
 
 # ------------------------------------------------------------------ noms français : « ancien nom | famille | matière | nom » ; l'id est tiré du nom
 TEXTURES_NOMS = """
@@ -367,16 +367,6 @@ def slug(s):
 
 def lire(f):
     return json.loads((RACINE / f).read_text(encoding="utf-8"))
-
-
-def empreinte(a):
-    corps = {k: v for k, v in a.items() if k != "genere"}
-    return hashlib.sha1(json.dumps(corps, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-
-
-def ecrire(f, donnees):
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 # ------------------------------------------------------------------ assets/CREDITS.md
@@ -820,19 +810,24 @@ def a_la_main(a):
     return "genere" not in a or a["genere"].get("empreinte") != empreinte(a)
 
 
+def d_un_autre(a):
+    """Corrigée à la main, ou engendrée par un autre script (tools/catalogue_modeles.py) : ce script n'y touche pas."""
+    return a_la_main(a) or a["genere"]["par"] != MOI
+
+
 def range_cles(a):
     return {k: a[k] for k in ORDRE if k in a}
 
 
 def engendrer(blanc):
     avant = existantes()
-    couverts = {n: f for f, a in avant.items() if a_la_main(a) for n in {a["id"], *a.get("alias", [])}}
+    couverts = {n: f for f, a in avant.items() if d_un_autre(a) for n in {a["id"], *a.get("alias", [])}}
     bilan = dict(creees=[], recrites=[], inchangees=0, gardees_main=[], couvertes=[], gardees_absent=[], orphelines=[])
     voulus = set()
     for a, manque in Fiches().tout():
         f = CATALOGUE / a["famille"] / (a["id"] + ".json")
         deja = {couverts[n] for n in {a["id"], *a["alias"]} if n in couverts}
-        if f in avant and a_la_main(avant[f]):
+        if f in avant and d_un_autre(avant[f]):
             voulus.add(f)
             bilan["gardees_main"].append(f)
             continue
@@ -842,6 +837,8 @@ def engendrer(blanc):
         voulus.add(f)
         a = range_cles(a)
         a["genere"] = {"par": MOI, "empreinte": empreinte(a)}
+        if "carte" in avant.get(f, {}):
+            a = range_cles(a | {"carte": avant[f]["carte"]})
         if f in avant:
             if manque:
                 bilan["gardees_absent"].append(f)
@@ -854,7 +851,7 @@ def engendrer(blanc):
             bilan["creees"].append(f)
         if not blanc:
             ecrire(f, a)
-    bilan["orphelines"] = [f for f, a in avant.items() if f not in voulus and not a_la_main(a)]
+    bilan["orphelines"] = [f for f, a in avant.items() if f not in voulus and not d_un_autre(a)]
     bilan["gardees_main"] += [f for f, a in avant.items() if a_la_main(a) and f not in voulus]
     return bilan
 
@@ -886,7 +883,8 @@ def hors_catalogue(blanc):
 
 
 def credits_md(fiches, hors):
-    fiches = sorted(fiches, key=lambda a: (a["famille"], a["id"]))
+    formes = [a for a in fiches if a["etat"] == "provisoire" and a.get("genere", {}).get("par", MOI) != MOI]     # rien n'est fait : rien à créditer
+    fiches = sorted((a for a in fiches if a not in formes), key=lambda a: (a["famille"], a["id"]))
     L = ["# Crédits des ressources", "",
          "Engendré par `tools/catalogue_fiches.py` depuis `monde/catalogue/` : ne pas corriger ce fichier, corriger la fiche.", ""]
 
@@ -949,6 +947,8 @@ def credits_md(fiches, hors):
             if s.get("provenance"):
                 L.append("  - " + s["provenance"])
     a_verifier = [a for a in fiches if "inconnu" in (a["source"].get("licence"), a["source"].get("url"))]
+    if formes:
+        L += ["", "%d modèles de la grande carte sont encore des formes provisoires ou des demandes sans modèle (`monde/catalogue/`) : rien à créditer." % len(formes)]
     L += ["", "## À vérifier avant toute diffusion", ""]
     L += ["- %s (`%s`) : %s" % (a["nom"], a["id"], a.get("note", "")) for a in a_verifier]
     L += ["", "## Outils, lots et références (hors fiches)", ""] + hors["lignes"]
@@ -968,7 +968,7 @@ def verifier():
         err.append("jsonschema absent : schéma non contrôlé")
     noms, ids = {}, {a["id"] for a in fiches.values()}
     for f, a in fiches.items():
-        for n in {a["id"], *a.get("alias", [])}:
+        for n in catalogue.noms(a):
             if n in noms:
                 err.append("nom « %s » en double : %s et %s" % (n, noms[n], a["id"]))
             noms[n] = a["id"]

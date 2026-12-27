@@ -35,9 +35,8 @@ import carte_villages  # noqa: E402
 import catalogue_modeles as cm  # noqa: E402
 import socle_vie  # noqa: E402
 from carte_bruit import fbm, lisse  # noqa: E402
-from commun import donnees  # noqa: E402
+from commun import catalogue, donnees  # noqa: E402
 
-CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
 CARTE = RACINE / "out" / "carte"
 SORTIE = CARTE / "socle"
 VERSION = 1
@@ -99,7 +98,7 @@ class Socle:
         s.bord = iles.get("cadre", {}).get("marge_limite", 100) if iles else 100
         s.villages = donnees.villages()
         s.pois = donnees.points_interet()
-        s.catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))["modeles"]
+        s.catalogue = catalogue.modeles()
         s._champs()
         s._ville()
         s._zones()
@@ -1010,7 +1009,7 @@ def apercu(sortie, ids, fichier):
     """Vue de dessus de quelques blocs exportés (ombrage, sol, eau, bâti, objets) : pour regarder sans Unreal."""
     sortie = Path(sortie)
     man = json.loads((sortie / "manifeste.json").read_text(encoding="utf-8"))["blocs"]
-    cat = json.loads(CATALOGUE.read_text(encoding="utf-8"))["modeles"]
+    cat = catalogue.modeles()
     coul = np.array([(116, 146, 70), (104, 90, 52), (168, 138, 100), (128, 122, 116), (222, 204, 150), (92, 96, 66), (240, 244, 250), (196, 176, 80), (120, 110, 104)], float)
     boites = [man[i]["boite"] for i in ids]
     X0, Y0 = min(b[0] for b in boites), min(b[1] for b in boites)

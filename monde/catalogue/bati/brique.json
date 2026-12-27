@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "brique",
+ "nom": "Brique",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  13.0,
+  10.0,
+  9.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "brique"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "brique",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "10c5807e423b7d75"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "14e5faa2550ab9c3"
+ }
+}

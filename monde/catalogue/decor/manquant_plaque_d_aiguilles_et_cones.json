@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_plaque_d_aiguilles_et_cones",
+ "nom": "Plaque d'aiguilles et cônes",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_plaque_d_aiguilles_et_cones"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_plaque_d_aiguilles_et_cones",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "plaque d'aiguilles et cônes",
+  "empreinte": "2f656cd402c6b834"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "20f80c1453694da6"
+ }
+}

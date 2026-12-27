@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_four",
+ "nom": "Four",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  5.0,
+  5.0,
+  3.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_four"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_four",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "cabane",
+  "empreinte": "8e1c575dcfbd283d"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "a5e8675f95ae6cce"
+ }
+}

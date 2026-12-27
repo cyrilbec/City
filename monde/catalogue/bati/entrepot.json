@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "entrepot",
+ "nom": "Entrepôt",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  30.0,
+  14.0,
+  9.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "entrepot"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "entrepot",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "deeb4a690c27b841"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c4960ab7cb09014c"
+ }
+}

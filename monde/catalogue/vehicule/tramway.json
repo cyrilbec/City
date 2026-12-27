@@ -1,0 +1,44 @@
+{
+ "format": 1,
+ "id": "tramway",
+ "nom": "Tramway",
+ "famille": "vehicule",
+ "etat": "provisoire",
+ "dim": [
+  12.0,
+  2.6,
+  3.4
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "tole",
+ "collision": true,
+ "cassable": true,
+ "solidite": 80,
+ "parties": [
+  "vitres",
+  "phares",
+  "portiere_av",
+  "portiere_ar",
+  "carrosserie",
+  "moteur",
+  "perche"
+ ],
+ "alias": [
+  "tramway"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "tramway",
+  "categorie": "vehicule",
+  "forme": "vehicule",
+  "classe_destruction": "vehicule",
+  "empreinte": "67a5dad89bcdfaf7"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "b8009936fce16254"
+ }
+}

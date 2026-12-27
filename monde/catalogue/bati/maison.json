@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "maison",
+ "nom": "Maison",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  13.0,
+  9.0,
+  7.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "maison"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "maison",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "60ae73710ae4b7ea"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "2d6fa9e97635d504"
+ }
+}

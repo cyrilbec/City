@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_saule_rampant_rameaux_au_sol",
+ "nom": "Saule rampant (rameaux au sol)",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_saule_rampant_rameaux_au_sol"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_saule_rampant_rameaux_au_sol",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "saule rampant (rameaux au sol)",
+  "empreinte": "332c712dddb4666d"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "868269be9a862320"
+ }
+}

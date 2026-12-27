@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_chevalement",
+ "nom": "Chevalement",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  10.0,
+  10.0,
+  26.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "metal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 250,
+ "alias": [
+  "public_chevalement"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_chevalement",
+  "categorie": "public",
+  "forme": "pylone",
+  "classe_destruction": null,
+  "repli": "grue",
+  "empreinte": "529c23eda71755af"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "6766963565d0251b"
+ }
+}

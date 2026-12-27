@@ -22,11 +22,13 @@ from mathutils import Matrix, Vector, noise
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
 sys.path[:0] = [str(RACINE / "blender"), str(ICI)]
+sys.path.append(str(RACINE / "tools"))
 
 import materials                      # noqa: E402  (matières du projet : la classe N)
 import gabarits                       # noqa: E402
 import prises                         # noqa: E402
 from matieres import MATIERES         # noqa: E402
+from commun import catalogue as fiches_catalogue  # noqa: E402
 
 DOSSIERS_TEX = [RACINE / "assets" / a for a in ("textures", "montagne/textures", "bayou/textures")]
 SANS_ASSETS = "--sans-assets" in sys.argv
@@ -1042,11 +1044,7 @@ def principal(fiche_chemin, sortie):
     sortie = Path(sortie)
     sortie.mkdir(parents=True, exist_ok=True)
     gab = gabarits.GABARITS[fiche["famille"]]
-    catalogue = None
-    if fiche.get("catalogue"):
-        f = RACINE / "data" / "carte" / "catalogue_modeles.json"
-        if f.exists():
-            catalogue = json.loads(f.read_text(encoding="utf-8-sig"))["modeles"].get(fiche["catalogue"])
+    catalogue = fiches_catalogue.modeles().get(fiche["catalogue"]) if fiche.get("catalogue") else None
     scene_vide()
     m = Modele(fiche["id"], fiche.get("graine", 1))
     m.salissure = gab.salissure

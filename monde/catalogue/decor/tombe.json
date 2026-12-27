@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "tombe",
+ "nom": "Tombe",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  0.8,
+  0.2,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "pierre",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1500,
+ "alias": [
+  "tombe"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "tombe",
+  "categorie": "decor",
+  "forme": "boite",
+  "classe_destruction": null,
+  "empreinte": "0b05bc2f88c06e87"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "19c8322ced4d343a"
+ }
+}

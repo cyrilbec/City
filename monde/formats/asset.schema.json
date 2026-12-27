@@ -204,6 +204,108 @@
    "minLength": 1,
    "description": "Information manquante, à vérifier, ou remarque sur la mesure."
   },
+  "carte": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "nom"
+   ],
+   "properties": {
+    "nom": {
+     "type": "string",
+     "pattern": "^[a-z0-9_]+$",
+     "description": "Nom logique de l'objet posé sur la grande carte (maillage SM_<nom>)."
+    },
+    "categorie": {
+     "enum": [
+      "bati",
+      "public",
+      "vegetation",
+      "ouvrage",
+      "objet",
+      "vehicule",
+      "decor",
+      "a_classer"
+     ]
+    },
+    "forme": {
+     "type": "string",
+     "description": "Forme provisoire (tools/socle_maillages.py)."
+    },
+    "classe_destruction": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "dim": {
+     "$ref": "#/properties/dim"
+    },
+    "matiere": {
+     "type": "string"
+    },
+    "collision": {
+     "type": "boolean"
+    },
+    "cassable": {
+     "type": "boolean"
+    },
+    "solidite": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "etat": {
+     "enum": [
+      "provisoire",
+      "atelier",
+      "3d_builds",
+      "final"
+     ]
+    },
+    "fichier": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "pivot": {
+     "type": "string"
+    },
+    "parties": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "libelle": {
+     "type": "string"
+    },
+    "repli": {
+     "type": "string"
+    },
+    "variantes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "FBX de rechange."
+    },
+    "note": {
+     "type": "string"
+    },
+    "empreinte": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$",
+     "description": "Empreinte du reste de la section ; absente ou fausse : section corrigée à la main, plus touchée."
+    }
+   },
+   "description": "Propre à la grande carte (tools/catalogue_modeles.py). Les champs que la fiche porte aussi n'y sont que s'ils diffèrent ; ils l'emportent."
+  },
   "genere": {
    "type": "object",
    "additionalProperties": false,

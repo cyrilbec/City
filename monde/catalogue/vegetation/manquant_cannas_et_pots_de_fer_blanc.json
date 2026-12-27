@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_cannas_et_pots_de_fer_blanc",
+ "nom": "Cannas et pots de fer-blanc",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_cannas_et_pots_de_fer_blanc"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_cannas_et_pots_de_fer_blanc",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "cannas et pots de fer-blanc",
+  "empreinte": "58a7e17260560f87"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "d8173c87c2f2271f"
+ }
+}

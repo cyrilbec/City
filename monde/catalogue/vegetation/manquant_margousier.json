@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_margousier",
+ "nom": "Margousier",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_margousier"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_margousier",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "margousier",
+  "empreinte": "873f4e115cc93dd1"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "0e18ac5e86161376"
+ }
+}

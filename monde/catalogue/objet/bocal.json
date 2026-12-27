@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "bocal",
+ "nom": "Bocal",
+ "famille": "objet",
+ "etat": "provisoire",
+ "dim": [
+  0.18,
+  0.18,
+  0.28
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "verre",
+ "collision": false,
+ "cassable": true,
+ "solidite": 5,
+ "alias": [
+  "bocal"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "bocal",
+  "categorie": "objet",
+  "forme": "cylindre",
+  "classe_destruction": "bocal",
+  "empreinte": "facd5233fc82864d"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "3d6d94c75d4422cd"
+ }
+}

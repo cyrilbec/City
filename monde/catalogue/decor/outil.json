@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "outil",
+ "nom": "Outil",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  1.4,
+  0.2,
+  0.2
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": false,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "outil"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "outil",
+  "categorie": "decor",
+  "forme": "boite",
+  "classe_destruction": null,
+  "empreinte": "5f0af18194eac1f3"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "30a405c7c8a03603"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "cloture_planches",
+ "nom": "Clôture planches",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  2.4,
+  0.12,
+  1.2
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": true,
+ "solidite": 60,
+ "alias": [
+  "cloture_planches"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "cloture_planches",
+  "categorie": "objet",
+  "forme": "cloture",
+  "classe_destruction": "cloture_planches",
+  "empreinte": "4ff32a01ddc031a9"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "b96ea2469ad5e324"
+ }
+}

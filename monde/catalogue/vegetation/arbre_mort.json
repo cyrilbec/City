@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "arbre_mort",
+ "nom": "Arbre mort",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  4.0,
+  4.0,
+  12.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "arbre_mort"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "arbre_mort",
+  "categorie": "vegetation",
+  "forme": "cylindre",
+  "classe_destruction": null,
+  "empreinte": "60c22d4c08c157bb"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "914e89cb4bfa3757"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pont_sentier",
+ "nom": "Pont sentier",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  8.0,
+  2.5,
+  0.3
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "pont_sentier"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pont_sentier",
+  "categorie": "ouvrage",
+  "forme": "tablier",
+  "classe_destruction": null,
+  "empreinte": "93e824e2c2da407e"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "eb42be4e2cda1aa3"
+ }
+}

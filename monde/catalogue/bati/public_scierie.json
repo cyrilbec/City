@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_scierie",
+ "nom": "Scierie",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  46.0,
+  17.0,
+  9.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_scierie"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_scierie",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "hangar",
+  "empreinte": "b4a7952ea5f793e6"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "77520c4265f17ca8"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "petit_meuble",
+ "nom": "Petit meuble",
+ "famille": "mobilier",
+ "etat": "provisoire",
+ "dim": [
+  0.9,
+  0.5,
+  0.9
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": true,
+ "solidite": 60,
+ "alias": [
+  "petit_meuble"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "petit_meuble",
+  "categorie": "objet",
+  "forme": "table",
+  "classe_destruction": "petit_meuble",
+  "empreinte": "c79b5c184e32644c"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "2eff3a939b7690d5"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_rhododendron_en_fleurs",
+ "nom": "Rhododendron en fleurs",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_rhododendron_en_fleurs"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_rhododendron_en_fleurs",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "rhododendron en fleurs",
+  "empreinte": "08b846aaa28b9d86"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c9423ac21d49623c"
+ }
+}

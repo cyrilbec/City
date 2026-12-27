@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_moulin",
+ "nom": "Moulin",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  13.0,
+  10.0,
+  12.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_moulin"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_moulin",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "grange",
+  "empreinte": "48fdf231ef06ae21"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "a8d81ff3974aa8ac"
+ }
+}

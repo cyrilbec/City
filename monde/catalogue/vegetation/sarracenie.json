@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "sarracenie",
+ "nom": "Sarracenie",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  0.6,
+  0.6,
+  0.7
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "sarracenie"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "sarracenie",
+  "categorie": "vegetation",
+  "forme": "touffe",
+  "classe_destruction": null,
+  "empreinte": "72902bae1f3fcb41"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "95ec9e49725a6190"
+ }
+}

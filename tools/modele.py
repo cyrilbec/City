@@ -36,10 +36,10 @@ SORTIE = RACINE / "out" / "modeles"
 PASSES = DATA / "passes"
 IMAGES = RACINE / "out" / "modeles_passes"        # hors de out/modeles, que chaque construction vide
 MIN_PASSES = 4
-CATALOGUE = RACINE / "data" / "carte" / "catalogue_modeles.json"
-sys.path.insert(0, str(KIT))
+sys.path[:0] = [str(KIT), str(RACINE / "tools")]
 import gabarits  # noqa: E402
 import prises    # noqa: E402
+from commun import catalogue  # noqa: E402
 
 REFERENTIEL = DATA / "interactions.json"
 ENTETE = dict(note="Données d'entrée des gestes des objets manipulables, produites par tools/modele.py depuis les fiches. Ne pas modifier à la main.",
@@ -307,13 +307,11 @@ def etat_file():
 
 
 def preparer_file():
-    if not CATALOGUE.exists():
-        sys.exit(f"Catalogue absent : {CATALOGUE}")
     liste = taches()
     connus = {t["id"] for t in liste}
     servis = {t.get("catalogue") for t in liste}
     n = 0
-    for nom, m in lit(CATALOGUE)["modeles"].items():
+    for nom, m in catalogue.modeles().items():
         i = f"cat_{nom}"
         if nom not in DU_CATALOGUE or i in connus or nom in servis or m.get("etat", "provisoire") != "provisoire":
             continue

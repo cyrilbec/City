@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "yucca",
+ "nom": "Yucca",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.5,
+  1.5,
+  2.5
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "yucca"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "yucca",
+  "categorie": "vegetation",
+  "forme": "touffe",
+  "classe_destruction": null,
+  "empreinte": "d9ac259abd1970b8"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "05f875ee7cbb3ce6"
+ }
+}

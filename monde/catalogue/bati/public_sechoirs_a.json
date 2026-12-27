@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_sechoirs_a",
+ "nom": "Séchoirs à",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  16.0,
+  7.0,
+  4.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_sechoirs_a"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_sechoirs_a",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "hangar",
+  "empreinte": "f69987c6cbaf106c"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "aa6716a8a5bc97ce"
+ }
+}

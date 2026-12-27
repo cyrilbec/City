@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_debarcadere",
+ "nom": "Débarcadère",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  12.0,
+  7.0,
+  4.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_debarcadere"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_debarcadere",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "hangar",
+  "empreinte": "36e92973b82abee5"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "0bc0188249c30ce9"
+ }
+}

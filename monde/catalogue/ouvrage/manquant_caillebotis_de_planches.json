@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_caillebotis_de_planches",
+ "nom": "Caillebotis de planches",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_caillebotis_de_planches"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_caillebotis_de_planches",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "caillebotis de planches",
+  "empreinte": "438cca838ee9c06e"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "55f9d3379e602dc6"
+ }
+}

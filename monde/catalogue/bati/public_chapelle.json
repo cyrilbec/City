@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_chapelle",
+ "nom": "Chapelle",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  15.0,
+  8.0,
+  11.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_chapelle"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_chapelle",
+  "categorie": "public",
+  "forme": "eglise",
+  "classe_destruction": null,
+  "repli": "eglise_bois",
+  "empreinte": "88a49f60af703b21"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c441eb74c35cb031"
+ }
+}

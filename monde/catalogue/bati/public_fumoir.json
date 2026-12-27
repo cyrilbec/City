@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_fumoir",
+ "nom": "Fumoir",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  7.0,
+  6.0,
+  4.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_fumoir"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_fumoir",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "cabane",
+  "empreinte": "d87295a0c578dbef"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "c16837f0e02887cd"
+ }
+}

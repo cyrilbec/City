@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pin_haut",
+ "nom": "Pin haut",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  7.0,
+  7.0,
+  22.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "pin_haut"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pin_haut",
+  "categorie": "vegetation",
+  "forme": "cone",
+  "classe_destruction": null,
+  "empreinte": "ac9553cd95cf541d"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "5d3f93110299ce3c"
+ }
+}

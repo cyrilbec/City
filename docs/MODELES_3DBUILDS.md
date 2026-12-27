@@ -33,7 +33,7 @@ Voir `docs/MODELES_CONSIGNE_HAIKU.md`. `python tools/modele.py --gabarits <famil
 | `gab_engins.py` | bateau (bac, vapeur à roue, maison flottante, coque en chantier, épave), wagon, tramway, caleche |
 | `gab_objets.py` | recipient (cassable), tas, outil, poulailler, sechoir, tombe, foyer, indicateur |
 
-Les gabarits couvrent **105 des 240 entrées** de `data/carte/catalogue_modeles.json` (`PAR_FAMILLE` dans `tools/modele.py`). Restent : la végétation et la flore (32 + l'essentiel des « à classer »), les animaux et leurs traces, les formations rocheuses (terrain), `limite` (repère invisible) et `jouets_de_1920` (écarté).
+Les gabarits couvrent **105 des 240 modèles de la carte** (`monde/catalogue/`, section `carte` ; `PAR_FAMILLE` dans `tools/modele.py`). Restent : la végétation et la flore (32 + l'essentiel des « à classer »), les animaux et leurs traces, les formations rocheuses (terrain), `limite` (repère invisible) et `jouets_de_1920` (écarté).
 
 La file `data/modeles/file.json` porte une tâche par modèle à fabriquer (variantes comprises pour les bâtiments les plus posés), de la plus posée à la moins posée. `--preparer-file` n'ajoute que les entrées du catalogue couvertes qui n'ont encore aucune tâche.
 

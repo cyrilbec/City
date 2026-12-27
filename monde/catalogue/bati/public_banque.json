@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_banque",
+ "nom": "Banque",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  12.0,
+  10.0,
+  9.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "public_banque"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_banque",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "brique",
+  "empreinte": "e647ab2d176c933c"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "9d67d4102533b9c2"
+ }
+}

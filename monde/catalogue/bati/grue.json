@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "grue",
+ "nom": "Grue",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  10.0,
+  10.0,
+  26.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "metal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 250,
+ "alias": [
+  "grue"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "grue",
+  "categorie": "bati",
+  "forme": "pylone",
+  "classe_destruction": null,
+  "empreinte": "5a0d9de732406a7f"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "5ed9a27ea463da4b"
+ }
+}

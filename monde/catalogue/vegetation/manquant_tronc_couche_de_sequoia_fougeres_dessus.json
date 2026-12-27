@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_tronc_couche_de_sequoia_fougeres_dessus",
+ "nom": "Tronc couché de séquoia, fougères dessus",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_tronc_couche_de_sequoia_fougeres_dessus"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_tronc_couche_de_sequoia_fougeres_dessus",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "tronc couché de séquoia, fougères dessus",
+  "empreinte": "fd6065e40392cab3"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "fd05494aed32418d"
+ }
+}

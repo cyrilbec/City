@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "bananier",
+ "nom": "Bananier",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  3.0,
+  3.0,
+  4.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "bananier"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "bananier",
+  "categorie": "vegetation",
+  "forme": "touffe",
+  "classe_destruction": null,
+  "empreinte": "eba4b138b3d1c815"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "0995228a55b0f4a1"
+ }
+}

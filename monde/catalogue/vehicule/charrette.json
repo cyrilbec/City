@@ -27,5 +27,12 @@
  "source": {
   "genre": "calculé",
   "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "charrette",
+  "categorie": "vehicule",
+  "forme": "vehicule",
+  "classe_destruction": "vehicule",
+  "empreinte": "7a5781b4dd051637"
  }
 }

@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_pacanier_houppier_haut_et_large_noix",
+ "nom": "Pacanier (houppier haut et large, noix)",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_pacanier_houppier_haut_et_large_noix"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_pacanier_houppier_haut_et_large_noix",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "pacanier (houppier haut et large, noix)",
+  "empreinte": "48cb4d3eec2985d8"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "196bf3785086fbd1"
+ }
+}

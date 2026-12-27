@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "manoir",
+ "nom": "Manoir",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  27.0,
+  19.0,
+  12.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "manoir"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "manoir",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "0b6c07dac85b7589"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "f941d35a6cd4fa78"
+ }
+}

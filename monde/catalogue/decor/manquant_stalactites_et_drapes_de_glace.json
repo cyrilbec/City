@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_stalactites_et_drapes_de_glace",
+ "nom": "Stalactites et drapés de glace",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_stalactites_et_drapes_de_glace"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_stalactites_et_drapes_de_glace",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "stalactites et drapés de glace",
+  "empreinte": "202febb5028db355"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "cbc86c9c1a763194"
+ }
+}

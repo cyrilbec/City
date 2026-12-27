@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "eglise_bois",
+ "nom": "Église bois",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  20.0,
+  11.0,
+  14.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "eglise_bois"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "eglise_bois",
+  "categorie": "bati",
+  "forme": "eglise",
+  "classe_destruction": null,
+  "empreinte": "2d2fd9eab7187abc"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "6d69260f137a0320"
+ }
+}

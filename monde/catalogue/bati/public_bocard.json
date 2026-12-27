@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_bocard",
+ "nom": "Bocard",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  20.0,
+  15.0,
+  11.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_bocard"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_bocard",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "hangar",
+  "empreinte": "6697a29da89e3e6c"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "48940afe1894c122"
+ }
+}

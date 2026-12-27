@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pin_vent",
+ "nom": "Pin vent",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  7.0,
+  7.0,
+  8.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "pin_vent"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pin_vent",
+  "categorie": "vegetation",
+  "forme": "cone",
+  "classe_destruction": null,
+  "empreinte": "6f15226abde69c56"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "0e8746cac71f3327"
+ }
+}

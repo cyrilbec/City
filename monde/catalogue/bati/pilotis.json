@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pilotis",
+ "nom": "Pilotis",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  12.0,
+  9.0,
+  6.5
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "pilotis"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pilotis",
+  "categorie": "bati",
+  "forme": "pilotis",
+  "classe_destruction": null,
+  "empreinte": "4945623cc184b637"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "a49c3ed4829b0ebe"
+ }
+}

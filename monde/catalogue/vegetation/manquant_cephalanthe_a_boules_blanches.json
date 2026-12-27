@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_cephalanthe_a_boules_blanches",
+ "nom": "Céphalanthe à boules blanches",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_cephalanthe_a_boules_blanches"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_cephalanthe_a_boules_blanches",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "céphalanthe à boules blanches",
+  "empreinte": "5bb5e166d8507bd7"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "f54be1b12f0c7e59"
+ }
+}

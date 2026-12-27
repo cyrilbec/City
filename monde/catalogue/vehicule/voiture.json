@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "id": "voiture",
+ "nom": "Voiture",
+ "famille": "vehicule",
+ "etat": "provisoire",
+ "dim": [
+  3.9,
+  1.7,
+  1.8
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "tole",
+ "collision": true,
+ "cassable": true,
+ "solidite": 80,
+ "parties": [
+  "vitres",
+  "phares",
+  "portiere_g",
+  "portiere_d",
+  "carrosserie",
+  "moteur",
+  "pneu_avg",
+  "pneu_avd",
+  "pneu_arg",
+  "pneu_ard",
+  "roue_avg",
+  "roue_avd",
+  "roue_arg",
+  "roue_ard"
+ ],
+ "alias": [
+  "voiture"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "voiture",
+  "categorie": "vehicule",
+  "forme": "vehicule",
+  "classe_destruction": "vehicule",
+  "empreinte": "89a67dbbbcac288f"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "9a90b4d4fa6b669e"
+ }
+}

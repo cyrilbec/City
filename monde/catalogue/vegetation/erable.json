@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "erable",
+ "nom": "Érable",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  10.0,
+  10.0,
+  14.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "erable"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "erable",
+  "categorie": "vegetation",
+  "forme": "arbre",
+  "classe_destruction": null,
+  "empreinte": "fef8ee38ef98d52a"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "3a5518bf59dcc064"
+ }
+}

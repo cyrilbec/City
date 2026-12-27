@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pin_parasol",
+ "nom": "Pin parasol",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  10.0,
+  10.0,
+  13.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "pin_parasol"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pin_parasol",
+  "categorie": "vegetation",
+  "forme": "arbre",
+  "classe_destruction": null,
+  "empreinte": "ef5178fcb5cd62c9"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "aa5815891d5f9e0f"
+ }
+}

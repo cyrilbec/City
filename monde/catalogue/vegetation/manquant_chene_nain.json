@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_chene_nain",
+ "nom": "Chêne nain",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_chene_nain"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_chene_nain",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "chêne nain",
+  "empreinte": "7f2188ce8a2e2516"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "4f141646d56886b0"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "pont_rail",
+ "nom": "Pont rail",
+ "famille": "ouvrage",
+ "etat": "provisoire",
+ "dim": [
+  8.0,
+  4.0,
+  0.5
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "metal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 250,
+ "alias": [
+  "pont_rail"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "pont_rail",
+  "categorie": "ouvrage",
+  "forme": "tablier",
+  "classe_destruction": null,
+  "empreinte": "171588f492cc6780"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "f037c2bd1e55ce59"
+ }
+}

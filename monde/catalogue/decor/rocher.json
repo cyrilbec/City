@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "rocher",
+ "nom": "Rocher",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  3.0,
+  2.5,
+  1.8
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "pierre",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1500,
+ "alias": [
+  "rocher"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "rocher",
+  "categorie": "vegetation",
+  "forme": "rocher",
+  "classe_destruction": null,
+  "empreinte": "e23dc82165aed852"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "5c49353f1ce65af8"
+ }
+}

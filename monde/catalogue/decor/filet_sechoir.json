@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "filet_sechoir",
+ "nom": "Filet séchoir",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  4.0,
+  0.2,
+  2.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "filet_sechoir"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "filet_sechoir",
+  "categorie": "decor",
+  "forme": "cloture",
+  "classe_destruction": null,
+  "empreinte": "7943a9f3f01c2060"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "d261b5f8d2cfc539"
+ }
+}

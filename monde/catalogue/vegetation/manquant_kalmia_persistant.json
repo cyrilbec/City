@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_kalmia_persistant",
+ "nom": "Kalmia persistant",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_kalmia_persistant"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_kalmia_persistant",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "kalmia persistant",
+  "empreinte": "2a074e82fce4a7ee"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "575f8be2e2b6cbb8"
+ }
+}

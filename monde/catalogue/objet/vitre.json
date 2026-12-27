@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "vitre",
+ "nom": "Vitre",
+ "famille": "objet",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  0.02,
+  1.4
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "verre",
+ "collision": true,
+ "cassable": true,
+ "solidite": 5,
+ "alias": [
+  "vitre"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "vitre",
+  "categorie": "objet",
+  "forme": "plaque",
+  "classe_destruction": "vitre",
+  "empreinte": "820156f53663716f"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "8bce9549393e5d1d"
+ }
+}

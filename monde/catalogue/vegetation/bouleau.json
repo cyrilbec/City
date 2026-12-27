@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "bouleau",
+ "nom": "Bouleau",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  5.0,
+  5.0,
+  13.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "bouleau"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "bouleau",
+  "categorie": "vegetation",
+  "forme": "arbre",
+  "classe_destruction": null,
+  "empreinte": "80b2d02f44a600ef"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "f7e90688c34d3666"
+ }
+}

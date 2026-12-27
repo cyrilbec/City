@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "feu_de_camp",
+ "nom": "Feu de camp",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  1.2,
+  1.2,
+  0.4
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "pierre",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1500,
+ "alias": [
+  "feu_de_camp"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "feu_de_camp",
+  "categorie": "decor",
+  "forme": "cylindre",
+  "classe_destruction": null,
+  "empreinte": "6ea6f080ac9adc82"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "e7c60a05c5d38a93"
+ }
+}

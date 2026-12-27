@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "usine",
+ "nom": "Usine",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  40.0,
+  20.0,
+  12.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "usine"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "usine",
+  "categorie": "bati",
+  "forme": "maison",
+  "classe_destruction": null,
+  "empreinte": "a92bdb2a197b7589"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "1f1e5e38efc52b7c"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "id": "manquant_petales_au_sol",
+ "nom": "Pétales au sol",
+ "famille": "decor",
+ "etat": "provisoire",
+ "dim": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": false,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "manquant_petales_au_sol"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/catalogue_modeles.py"
+ },
+ "note": "Demandé par les profils de zone (monde/commun/modeles_manquants.json), sans modèle : dim et matière sont des valeurs par défaut, non mesurées ; famille attribuée d'après le libellé.",
+ "carte": {
+  "nom": "manquant_petales_au_sol",
+  "categorie": "a_classer",
+  "forme": "boite",
+  "classe_destruction": null,
+  "libelle": "pétales au sol",
+  "empreinte": "2c85c34752bd46a2"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "22cde3920d1c2cf0"
+ }
+}

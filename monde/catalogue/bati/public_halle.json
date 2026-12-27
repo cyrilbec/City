@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "id": "public_halle",
+ "nom": "Halle",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  26.0,
+  14.0,
+  6.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "bois",
+ "collision": true,
+ "cassable": false,
+ "solidite": 60,
+ "alias": [
+  "public_halle"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "public_halle",
+  "categorie": "public",
+  "forme": "maison",
+  "classe_destruction": null,
+  "repli": "hangar",
+  "empreinte": "45000dd818fdd756"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "1ae1536f95ec4827"
+ }
+}

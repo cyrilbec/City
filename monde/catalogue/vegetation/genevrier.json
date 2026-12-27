@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "genevrier",
+ "nom": "Genévrier",
+ "famille": "vegetation",
+ "etat": "provisoire",
+ "dim": [
+  3.0,
+  3.0,
+  4.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "vegetal",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "genevrier"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "genevrier",
+  "categorie": "vegetation",
+  "forme": "cone",
+  "classe_destruction": null,
+  "empreinte": "8a1d7e3c180ade47"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "0121b0d056888874"
+ }
+}

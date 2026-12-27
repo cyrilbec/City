@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "id": "phare",
+ "nom": "Phare",
+ "famille": "bati",
+ "etat": "provisoire",
+ "dim": [
+  7.0,
+  7.0,
+  22.0
+ ],
+ "pivot": "centre_au_sol",
+ "matiere": "brique",
+ "collision": true,
+ "cassable": false,
+ "solidite": 1000,
+ "alias": [
+  "phare"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/socle_maillages.py"
+ },
+ "carte": {
+  "nom": "phare",
+  "categorie": "bati",
+  "forme": "cylindre",
+  "classe_destruction": null,
+  "empreinte": "f83eb4870524354e"
+ },
+ "genere": {
+  "par": "tools/catalogue_modeles.py",
+  "empreinte": "706a47e1946cf6d0"
+ }
+}
