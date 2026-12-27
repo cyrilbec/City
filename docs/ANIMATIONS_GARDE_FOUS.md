@@ -53,6 +53,10 @@ prise). Un geste que le contrôle accepte n'est pas touché ; second tour, plus 
 - Essai sans rien écrire : `blender -b --factory-startup -P blender/naturel.py -- --rapport r.json fichiers.glb` (avant / après, et ce que les
   paumes s'écartent de l'objet).
 
+Les prises : la paume est mesurée dans le repère de l'objet, avant et après (la distance à l'objet ne voit pas une main qui glisse le long
+d'un manche). Au-delà de 10 cm, la correction est refaite sans basculer l'objet, puis abandonnée. Tenu d'une seule main, l'objet la suit.
+Le contrôle, lui, ne mesure pas les prises.
+
 Il corrige des mesures, pas un geste mal conçu : toujours regarder avant et après en mouvement. Deux défauts vus à l'image et pas à la
 mesure lors de sa mise au point : une main retournée par un calcul d'angle, et la pose couchée aux bras traînant en arrière (dessin du geste,
 à reprendre dans le générateur).

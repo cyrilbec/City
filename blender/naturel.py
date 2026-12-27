@@ -273,20 +273,78 @@ def naturalise(arm, act, nom, catalogue="armes"):
 
 
 # ---------------------------------------------------------------- le clip
+GLISSE_MAX = 10.0         # cm : de combien une correction a le droit de déplacer une paume sur ce qu’elle tient (réorientée, elle bouge de 5)
+
+
+def _courbes(act):
+    return act.layers[0].strips[0].channelbag(act.slots[0]).fcurves
+
+
+def _remet(act, copie):
+    """Rend à `act` les courbes de `copie` (l'appelant garde la même action)."""
+    courbes = _courbes(act)
+    courbes.clear()
+    for c in _courbes(copie):
+        n = courbes.new(c.data_path, index=c.array_index)
+        n.keyframe_points.add(len(c.keyframe_points))
+        co = np.empty(2 * len(c.keyframe_points), dtype=np.float32)
+        c.keyframe_points.foreach_get("co", co)
+        n.keyframe_points.foreach_set("co", co)
+        n.update()
+
+
+def places(arm, act, sq):
+    """Position de chaque paume dans le repère de l'objet tenu, image par image (mètres)."""
+    arm.animation_data.action, arm.animation_data.action_slot = act, act.slots[0]
+    out = []
+    for k in range(int(act.frame_range[0]), int(act.frame_range[1]) + 1):
+        bpy.context.scene.frame_set(k)
+        obj = arm.matrix_world @ arm.pose.bones["objet"].matrix
+        inverse, ligne = obj.inverted(), []
+        for c in "dg":
+            main_ = arm.matrix_world @ arm.pose.bones[sq.N[f"main_{c}"]].head
+            majeur = arm.matrix_world @ arm.pose.bones[sq.N[f"majeur_{c}"]].head
+            q = inverse @ main_.lerp(majeur, .8)
+            ligne.append([x * e for x, e in zip(q, obj.to_scale())])
+        out.append(ligne)
+    return np.array(out)
+
+
+def glisse_prise(tenait, avant, apres):
+    """De combien (cm) une main qui tenait l'objet a changé de place dessus. La distance à l'objet ne le dit pas : une main
+    peut glisser de 40 cm le long d'un manche sans le quitter."""
+    return float((np.linalg.norm(apres - avant, axis=2) * tenait).max()) * 100
+
+
 def corrige_action(arm, act, objet=None, roule=True):
     """Corrige `act` s'il est refusé (un geste que le contrôle accepte n'est pas touché) ; un second tour s'il l'est encore.
-    Rend la liste des défauts restants."""
-    if not C.verdict(C.mesure_action(arm, act, objet=objet)):
+    Si une main change de place sur l'objet, on recommence sans basculer celui-ci, puis on renonce. Rend les défauts restants."""
+    depart = C.verdict(C.mesure_action(arm, act, objet=objet))
+    if not depart:
         return []
-    for tour in range(2):
-        _corrige(arm, act, objet, roule, tour > 0)
-        reste = C.verdict(C.mesure_action(arm, act, objet=objet))
-        if not reste:
+    tient = objet is not None and "objet" in arm.data.bones
+    if tient:
+        sq = C.Squelette(arm)
+        tenait = prise(arm, act, sq, objet) < .08
+        avant = places(arm, act, sq)
+    copie = act.copy()
+    for bascule in (True, False):
+        for tour in range(2):
+            _corrige(arm, act, objet, roule, tour > 0, bascule)
+            reste = C.verdict(C.mesure_action(arm, act, objet=objet))
+            if not reste:
+                break
+        glisse = glisse_prise(tenait, avant, places(arm, act, sq)) if tient else 0.0
+        if glisse <= GLISSE_MAX:
             break
+        print(f"NATUREL {act.name} : une main glisse de {glisse:.0f} cm, {'repris sans basculer l’objet' if bascule else 'correction abandonnée'}", flush=True)
+        _remet(act, copie)
+        reste = depart
+    bpy.data.actions.remove(copie)
     return reste
 
 
-def _corrige(arm, act, objet, roule, ferme):
+def _corrige(arm, act, objet, roule, ferme, basculer=True):
     """Un tour de correction ; `ferme` (second tour) : la main cède plus tôt."""
     """Corrige `act` en place. `objet` : points de l'objet tenu dans son repère (controle_anim.points_objet) ; `roule` : la main peut
     tourner autour de l'axe x de l'objet (fût, manche) — faux pour les objets du quotidien, tenus par leurs faces."""
@@ -399,7 +457,7 @@ def _corrige(arm, act, objet, roule, ferme):
     # ---- 2. l'objet tenu : basculé autour de la main pour sortir du sol
     if a_objet:
         sous = [max(0.0, sq.sol + .01 - min(q.z for q in points_de(k))) for k in range(n)]
-        if max(sous) > .02:
+        if basculer and max(sous) > .02:
             bascule, leve = np.zeros(n), np.zeros(n)
             pivots = []
             for k in range(n):
@@ -693,6 +751,26 @@ def _corrige(arm, act, objet, roule, ferme):
     for c in "dg":
         decroise(poses, sq, c)
 
+    # ---- 9. tenu d'une seule main, l'objet la suit : les lissages la font traîner derrière lui dans les gestes vifs (lancer)
+    if a_objet:
+        ecart = np.zeros((n, 3))
+        seule = [None] * n
+        for k, f in enumerate(poses):
+            tenants = [c for c in "dg" if tient[c][k]]
+            if len(tenants) == 1:
+                c = seule[k] = tenants[0]
+                G = f.pos(N[f"main_{c}"]) + f.rot(N[f"main_{c}"]) @ paume_loc[c]
+                ecart[k] = list(G - (f.pos("objet") + (f.rot("objet") @ obj0q.inverted()) @ sur_objet[c][k]))
+        tenues = [k for k in range(n) if seule[k]]
+        if tenues and np.abs(ecart).max() > .015:
+            for k in range(n):
+                if not seule[k] and not any(tient[c][k] for c in "dg"):     # juste lâché : l'écart s'efface en quelques images
+                    proche = min(tenues, key=lambda i: abs(i - k))
+                    ecart[k] = ecart[proche] * max(0.0, 1 - abs(k - proche) / 6)
+            for f, d in zip(poses, lisse(ecart, .6)):
+                if np.linalg.norm(d) > .002:
+                    f.place("objet", f.rot("objet"), f.pos("objet") + Vector(d))
+
     # ---- écriture
     touches = sorted({b for f in poses for b in f.touches})
     avant_q = {}
@@ -903,15 +981,15 @@ def essai(fichiers, rapport=None):
                 pb.matrix_basis = Matrix()
             avant = C.mesure_action(arm, act, objet=objet)
             suit = objet is not None and "objet" in arm.data.bones
-            p0 = prise(arm, act, C.Squelette(arm), objet) if suit else None
+            if suit:
+                sq = C.Squelette(arm)
+                tenait, r0 = prise(arm, act, sq, objet) < .08, places(arm, act, sq)
             corrige_action(arm, act, objet=objet, roule=not base.startswith("A_secteur"))
             apres = C.mesure_action(arm, act, objet=objet)
             cle = f"{base}|{act.name}"
             bilan[cle] = {"avant": avant, "apres": apres}
             if suit:
-                p1 = prise(arm, act, C.Squelette(arm), objet)
-                tenait = p0 < .11
-                bilan[cle]["prise_cm"] = round(float((np.maximum(p1 - p0, 0) * tenait).max()) * 100, 1)
+                bilan[cle]["prise_cm"] = round(glisse_prise(tenait, r0, places(arm, act, C.Squelette(arm))), 1)
             for k, v, s, *_ in C.verdict(avant, seuils):
                 compte.setdefault(k, [0, 0])[0] += 1
             for k, v, s, *_ in C.verdict(apres, seuils):
@@ -922,7 +1000,7 @@ def essai(fichiers, rapport=None):
         print(f"NATUREL   {k:20s} {a:5d} -> {b:5d}")
     print(f"NATUREL {len(bilan)} clips, refusés : {refus[0]} -> {refus[1]}")
     prises = sorted(((x.get("prise_cm", 0), k) for k, x in bilan.items()), reverse=True)
-    print(f"NATUREL prise : {sum(1 for v, _ in prises if v > 4)} clips où une paume s'écarte de plus de 4 cm de l'objet ; pires {prises[:4]}")
+    print(f"NATUREL prise : {sum(1 for v, _ in prises if v > 4)} clips où une main change de plus de 4 cm sa place sur l'objet ; pires {prises[:4]}")
     if rapport:
         with open(rapport, "w", encoding="utf-8") as fh:
             json.dump(bilan, fh, ensure_ascii=False)
