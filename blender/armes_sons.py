@@ -77,6 +77,21 @@ MECANIQUES = {
     "obus_tube": (1.5, "a finned bomb dropped down a steel tube, sliding metallic rattle ending in a thud", "l'obus glisse dans le tube"),
     "clic_lame": (.8, "a folding blade snapping into position with a small dry click", "la lame claque en place"),
 }
+# remise de cartouches des fusils qui n'ont pas d'animation « recharger » (aucune ne cite ce son : il est ajouté d'office)
+_TUBE = (2.5, "shotgun shells pushed one after another into the tube magazine under the barrel, hollow clicks and a spring catch", "les cartouches entrent une à une dans le magasin tubulaire")
+_UNE_A_UNE = (2.5, "rifle cartridges pressed one by one down into an internal box magazine, small brass clicks against a spring", "les cartouches s'enfoncent une à une dans le magasin")
+_LAME = (2.0, "a stripper clip of five rifle cartridges pushed down into the magazine in one stroke, metal scrape and clicks, the empty steel clip flicked away", "la lame-chargeur pousse cinq cartouches d'un coup, puis saute")
+REMPLISSAGE = {
+    "carabine_levier": (2.5, "rifle cartridges pushed one by one through the side loading gate of a lever-action rifle, short metallic clicks against a spring", "les cartouches passent une à une par la portière latérale"),
+    "fusil_verrou": _UNE_A_UNE,
+    "fusil_lunette": _UNE_A_UNE,
+    "fusil_enfield": _LAME,
+    "mousqueton": _LAME,
+    "fusil_pompe": _TUBE,
+    "fusil_tranchee": _TUBE,
+    "carabine_22": (1.0, "one single tiny cartridge slipped by hand into the chamber, a light brass click", "on glisse une petite cartouche dans la chambre"),
+    "fusil_antichar": (1.5, "one huge heavy brass cartridge slid by hand into the chamber, deep metallic clunk", "on pousse une énorme cartouche dans la chambre"),
+}
 COUPS = {
     "arme_blanche": {"coup_dans_le_vide": (1.0, "a blade swung fast through the air, quick thin whoosh", "la lame siffle"),
                      "impact_bois": (1.0, "a blade striking and biting into a wooden plank, sharp chop", "la lame entame le bois"),
@@ -141,6 +156,9 @@ def sons_arme(nom, categorie, traits, evenements):
                                     f"Tir de {fr_nom} entendu de loin, étouffé, avec écho{canon_fr}.")
     if categorie in ("arme_de_poing", "arme_d_epaule"):
         sons["percussion_a_vide"] = _son(ident("vide", nom, etat), .8, f"A dry fire click of {en}, hammer falling on an empty chamber{etat_en}", f"{_majuscule(fr_nom)} : clic à vide{etat_fr}.")
+    if nom in REMPLISSAGE:
+        d, t, f = REMPLISSAGE[nom]
+        sons["cartouches"] = _son(ident("cartouches", nom, etat), d, f"{_majuscule(t)}, on {en}{etat_en}", f"{_majuscule(fr_nom)} : {f}{etat_fr}.")
     if categorie in COUPS:
         matiere_en = ", rusty dull blade" if categorie == "arme_blanche" and traits.get("usure", .45) > .8 else ""
         for e, (d, t, f) in COUPS[categorie].items():

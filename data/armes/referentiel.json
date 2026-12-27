@@ -5850,6 +5850,14 @@
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Carabine à levier .30-30 : clic à vide."
     },
+    "cartouches": {
+     "id": "cartouches_carabine_levier",
+     "duree_s": 2.5,
+     "boucle": false,
+     "prompt": "Rifle cartridges pushed one by one through the side loading gate of a lever-action rifle, short metallic clicks against a spring, on a .30-30 lever-action hunting carbine, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Carabine à levier .30-30 : les cartouches passent une à une par la portière latérale."
+    },
     "sortir": {
      "id": "sortir_arme_d_epaule",
      "duree_s": 1.0,
@@ -7510,6 +7518,14 @@
      "prompt": "A dry fire click of a .30-06 bolt-action rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil à verrou .30-06 : clic à vide."
+    },
+    "cartouches": {
+     "id": "cartouches_fusil_verrou",
+     "duree_s": 2.5,
+     "boucle": false,
+     "prompt": "Rifle cartridges pressed one by one down into an internal box magazine, small brass clicks against a spring, on a .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil à verrou .30-06 : les cartouches s'enfoncent une à une dans le magasin."
     },
     "sortir": {
      "id": "sortir_arme_d_epaule",
@@ -11160,6 +11176,14 @@
      "prompt": "A dry fire click of a 12 gauge pump-action shotgun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil à pompe calibre 12 : clic à vide."
+    },
+    "cartouches": {
+     "id": "cartouches_fusil_pompe",
+     "duree_s": 2.5,
+     "boucle": false,
+     "prompt": "Shotgun shells pushed one after another into the tube magazine under the barrel, hollow clicks and a spring catch, on a 12 gauge pump-action shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil à pompe calibre 12 : les cartouches entrent une à une dans le magasin tubulaire."
     },
     "sortir": {
      "id": "sortir_arme_d_epaule",
@@ -20998,6 +21022,14 @@
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil de guerre : clic à vide."
     },
+    "cartouches": {
+     "id": "cartouches_fusil_enfield",
+     "duree_s": 2.0,
+     "boucle": false,
+     "prompt": "A stripper clip of five rifle cartridges pushed down into the magazine in one stroke, metal scrape and clicks, the empty steel clip flicked away, on a military surplus .30-06 bolt-action rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil de guerre : la lame-chargeur pousse cinq cartouches d'un coup, puis saute."
+    },
     "sortir": {
      "id": "sortir_arme_d_epaule",
      "duree_s": 1.0,
@@ -22684,6 +22716,14 @@
      "prompt": "A dry fire click of a .30-06 scoped marksman rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil à lunette : clic à vide."
+    },
+    "cartouches": {
+     "id": "cartouches_fusil_lunette",
+     "duree_s": 2.5,
+     "boucle": false,
+     "prompt": "Rifle cartridges pressed one by one down into an internal box magazine, small brass clicks against a spring, on a .30-06 scoped marksman rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil à lunette : les cartouches s'enfoncent une à une dans le magasin."
     },
     "sortir": {
      "id": "sortir_arme_d_epaule",
@@ -24523,6 +24563,14 @@
      "prompt": "A dry fire click of a 12 gauge military trench shotgun, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil de tranchée : clic à vide."
+    },
+    "cartouches": {
+     "id": "cartouches_fusil_tranchee",
+     "duree_s": 2.5,
+     "boucle": false,
+     "prompt": "Shotgun shells pushed one after another into the tube magazine under the barrel, hollow clicks and a spring catch, on a 12 gauge military trench shotgun, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil de tranchée : les cartouches entrent une à une dans le magasin tubulaire."
     },
     "sortir": {
      "id": "sortir_arme_d_epaule",
@@ -44398,6 +44446,14 @@
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Carabine .22 : clic à vide."
     },
+    "cartouches": {
+     "id": "cartouches_carabine_22",
+     "duree_s": 1.0,
+     "boucle": false,
+     "prompt": "One single tiny cartridge slipped by hand into the chamber, a light brass click, on a light .22 small-game rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Carabine .22 : on glisse une petite cartouche dans la chambre."
+    },
     "sortir": {
      "id": "sortir_arme_d_epaule",
      "duree_s": 1.0,
@@ -49523,6 +49579,14 @@
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Mousqueton : clic à vide."
     },
+    "cartouches": {
+     "id": "cartouches_mousqueton",
+     "duree_s": 2.0,
+     "boucle": false,
+     "prompt": "A stripper clip of five rifle cartridges pushed down into the magazine in one stroke, metal scrape and clicks, the empty steel clip flicked away, on a short .30-06 cavalry carbine, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Mousqueton : la lame-chargeur pousse cinq cartouches d'un coup, puis saute."
+    },
     "sortir": {
      "id": "sortir_arme_d_epaule",
      "duree_s": 1.0,
@@ -54593,6 +54657,14 @@
      "prompt": "A dry fire click of a huge 13 mm anti-tank rifle, hammer falling on an empty chamber, close microphone, natural field recording, high fidelity, no voices, no music",
      "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
      "description_fr": "Fusil antichar : clic à vide."
+    },
+    "cartouches": {
+     "id": "cartouches_fusil_antichar",
+     "duree_s": 1.5,
+     "boucle": false,
+     "prompt": "One huge heavy brass cartridge slid by hand into the chamber, deep metallic clunk, on a huge 13 mm anti-tank rifle, close microphone, natural field recording, high fidelity, no voices, no music",
+     "negatif": "human voice, speech, talking, singing, music, melody, hiss, static, white noise, distortion, clipping, low quality, synthetic, electronic, video game, sci-fi",
+     "description_fr": "Fusil antichar : on pousse une énorme cartouche dans la chambre."
     },
     "sortir": {
      "id": "sortir_arme_d_epaule",

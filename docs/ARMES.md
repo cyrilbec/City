@@ -37,7 +37,7 @@ python tools/armes_generer.py --variantes 60
 
 Les variantes à graine des deux séries (`--seules` pour un choix ; même arme et même graine : même objet), en reprenant là où il s'est arrêté ; `out/armes/referentiel_variantes.json`, `out/armes/catalogue.csv`, `data/armes/sons.json`. Une seule arme ou quelques graines : `blender/armes.py -- --seules revolver --graines 7,12-15`.
 
-Fabriqué le 27/12 : 2330 variantes (1137 pour la première série avec `--variantes 60`, 1193 pour la seconde avec `--variantes 30`) et 870 sons décrits.
+Fabriqué le 27/12 : 2330 variantes (1137 pour la première série avec `--variantes 60`, 1193 pour la seconde avec `--variantes 30`) et 870 sons décrits (903 avec la remise de cartouches de 9 fusils : son `cartouches` ajouté d'office, `REMPLISSAGE` dans `blender/armes_sons.py`, sans animation « recharger »).
 Pour densifier la seconde série : `--variantes 60` avec `--seules` (le générateur reprend là où il s'est arrêté).
 
 Environ 2 Mo par arme (texture 2048 px pour les grandes, 1024 pour les petites).
