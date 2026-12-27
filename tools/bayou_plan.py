@@ -3,10 +3,12 @@
     python tools/bayou_plan.py            écrit out/bayou/plan/ : hauteur.npy, grille.bin, semis/*.bin, plan.json, apercu.png
 
 Repère : mètres, x vers l'est, y vers le nord, z = 0 à la surface de l'eau. Le village (maquette de bayou_blender.py) est posé avec son origine en VILLAGE :
-son relief vient de mock_h.npy (hauteur() de la maquette, échantillonnée dans Blender), pour que maisons, allées et débarcadères tombent juste.
+son relief vient de mock_h.npy (hauteur() de la maquette, échantillonnée par tools/bayou_relief.py, lancé au besoin : il faut alors Blender),
+pour que maisons, allées et débarcadères tombent juste.
 """
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ from scipy import ndimage as ndi
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "out" / "bayou" / "plan"
+BLENDER = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 LX, LY, PAS = 1000., 800., .5
 VILLAGE = (430., 130.)
 
@@ -100,8 +103,18 @@ def distance(P, forme):
 pente = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
+def relief_village():
+    """mock_h.npy et mock_b.npy, refaits par Blender (tools/bayou_relief.py) s'ils manquent ou si la maquette a changé depuis."""
+    faits = [SORTIE / "mock_h.npy", SORTIE / "mock_b.npy"]
+    sources = [RACINE / "tools" / n for n in ("bayou_blender.py", "bayou_maison.py", "bayou_relief.py")]
+    if all(f.exists() for f in faits) and min(f.stat().st_mtime for f in faits) >= max(s.stat().st_mtime for s in sources):
+        return
+    subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(sources[-1]), "--", "--out", str(SORTIE)], check=True)
+
+
 class Plan:
     def __init__(self):
+        relief_village()
         self.forme = f = (int(LY / PAS) + 1, int(LX / PAS) + 1)
         self.x, self.y = np.arange(f[1], dtype=np.float32) * PAS, np.arange(f[0], dtype=np.float32) * PAS
         self.X, self.Y = np.meshgrid(self.x, self.y)

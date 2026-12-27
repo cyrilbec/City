@@ -113,6 +113,8 @@ Niveau à part `/Game/Bayou/L_Bayou`, 1 000 × 800 m, ouvert depuis le menu (« 
 **Chaîne** (chaque étape se rejoue seule) :
 ```
 python tools/bayou_plan.py                       # relief, semis, bêtes, lieux -> out/bayou/plan (12 s ; code 1 si un lieu est inaccessible)
+                                                 # refait d'abord le relief du village (tools/bayou_relief.py, dans Blender) s'il manque ou date
+blender -b --factory-startup -P tools/bayou_blender.py -- --scene <bayou.blend>     # la maquette assemblée, sans rendu (à refaire après un changement)
 blender -b --factory-startup -P tools/bayou_export.py -- --maquette <bayou.blend> --lots arbres   # aussi plantes, betes, village, lieux, terrain ; --seul nom,nom
 python tools/bayou_sons.py                       # sons de synthèse -> assets/sons/bayou
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou.py -AllowCommandletRendering     # VC_BAYOU=donnees,sons,materiaux,maillages,niveau ; VC_BAYOU_MAILLES=nom,nom
