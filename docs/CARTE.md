@@ -222,6 +222,11 @@ reste à `z - creux`, au lieu de tomber à -0,6 m.
 Après un changement de la fiche : `python tools/socle.py --a-blanc`, puis, au moment de l'import, `python tools/structure.py zones-unreal` et `python tools/socle.py --unreal`.
 Le ciel, l'heure et la météo sont ceux de la ville ; une zone ne garde que ses lampes et ses scènes. Voyage rapide : le menu reste dans `L_Monde` pour les zones posées.
 
+**Ne pas ajouter de route ni retoucher une rive dans `tools/carte_monde.py` pour un seul quartier** (essayé le 27/12) : tout y partage le même tirage au
+hasard, une route de 279 m a redistribué 23 800 arbres et 238 maisons sur toute la carte. Passer par la place de la zone, lue par le socle. Pour
+retoucher la carte elle-même, donner d'abord son propre tirage à chaque famille d'objets. Défaut connu, laissé : marche de 57 m dans les deux rives
+du Mississippi à x = -2900 (correctif essayé et bon pour le relief, `out/migration/m5_fleuve/rive_carte_monde.diff`).
+
 ### Points d'intérêt
 
 Demande du 26/12 : « à terme il faudra prévoir de nombreux points d'intérêt partout ». Des lieux à découvrir et des scènes de vie, sans histoire ni mission.
