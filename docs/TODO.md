@@ -93,7 +93,7 @@ Nouvelle carte `/Game/Montagne/L_Montagne`, « magnifique », puis trois itérat
 | A3 Les gens | On peut blesser et tuer les adultes ; témoins qui fuient et préviennent, police de 1926, recherche, conséquences. **Les enfants ne sont jamais des cibles.** |
 | A4 Monde | Armurerie, comptoirs de fourrures, cabanes et affûts dans les points d’intérêt |
 
-Modèles faits le 26/12 (`docs/ARMES.md`, à la demande de l’utilisateur) : 24 armes animées et leurs variantes à graine, en accessoires de jeu (extérieur seul), avec référentiel et descriptions des sons. Gestes des personnages scriptés (`docs/GESTES.md`, 941 gestes, 4 passes) et essai d'import dans Unreal réussi sur un projet à part. Restent : os `objet` sur le squelette des passants et intégration au jeu, sons à générer et trier, autres armes. Bras : la règle anti-torsion `blender/poignets.py` (27/12, `docs/GESTES_BASE_UNREAL.md`) ne vaut que pour la carabine de Camille ; à porter aux autres scripts de gestes.
+Modèles faits le 26/12 (`docs/ARMES.md`, à la demande de l’utilisateur) : 24 armes animées et leurs variantes à graine, en accessoires de jeu (extérieur seul), avec référentiel et descriptions des sons. Gestes des personnages scriptés (`docs/GESTES.md`, 3 025 gestes pour 83 armes ; arc, arbalète, lance-pierre et flèche faits le 27/12) et essai d'import dans Unreal réussi sur un projet à part. Restent : os `objet` sur le squelette des passants et intégration au jeu, sons à générer et trier, autres armes. Bras : la règle anti-torsion `blender/poignets.py` (27/12, `docs/GESTES_BASE_UNREAL.md`) ne vaut que pour la carabine de Camille ; à porter aux autres scripts de gestes.
 
 ## 4. Monde ouvert, sans histoire (décidé le 26/12)
 

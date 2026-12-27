@@ -1091,12 +1091,13 @@ def arc():
     # main droite à la corde (origine), poignée à x = 0,17 ; branches rigides qui pivotent de part et d'autre
     loft_z = lambda pts, mat: _anneaux([[(x - e / 2, -w / 2, z), (x - e / 2, w / 2, z), (x + e / 2, w / 2, z), (x + e / 2, -w / 2, z)] for z, x, e, w in lisse(pts, 8)], mat, .004, "branche")
     loft_z([(-.100, .170, .030, .030), (-.050, .172, .034, .028), (0, .174, .036, .028), (.050, .172, .034, .028), (.100, .170, .028, .032)], "if")
-    tour([(0, .0185), (.004, .0208), (.116, .0208), (.120, .0185)], "cuir", (.173, 0, -.060), (0, 0, 1), n=24, biseau=.0006)
-    for z in [-.056 + i * .0052 for i in range(22)]:
+    # la poignée est sous l'encoche : la main tient l'arc sans que la flèche, qui part à z = 0, la traverse
+    tour([(0, .0185), (.004, .0208), (.096, .0208), (.100, .0185)], "cuir", (.173, 0, -.102), (0, 0, 1), n=24, biseau=.0006)
+    for z in [-.098 + i * .0052 for i in range(18)]:
         anneau(.173, 0, z, .0208, .0008, "cuir_rondelles", "xy")
-    for z in (-.062, .061):
+    for z in (-.104, .000):
         anneau(.173, 0, z, .0196, .0022, "corde", "xy")
-    boite(.173, .022, .066, .024, .010, .006, "corne", .002)
+    boite(.173, .022, -.008, .024, .010, .006, "corne", .002)
     for s, nom in ((1, "branche_haute"), (-1, "branche_basse")):
         with mobile(nom):
             st = [(s * z, x, e, w) for z, x, e, w in ((.095, .170, .026, .032), (.250, .146, .019, .032), (.420, .096, .014, .026), (.560, .046, .011, .018), (.650, .006, .010, .012), (.672, -.006, .006, .008))]
@@ -1107,7 +1108,7 @@ def arc():
             tube([(0, 0, s * .660), (0, 0, 0)], .0018, "corde", n=6)
     with mobile("encoche"):
         tube([(0, 0, -.030), (0, 0, .030)], .0028, "cuir", n=8)
-    return (.174, 0, .040)
+    return (.174, .020, 0)
 
 
 def fleche():
@@ -1136,7 +1137,8 @@ def arbalete():
     boite(.270, 0, .041, .480, .014, .004, "acier_noirci", .001)
     pontet(.020, .094, -.016, .034, "acier_rouille")
     detente(.056, -.014, "acier_rouille")
-    anneau(.545, 0, .010, .034, .0065, "acier_rouille", "xz")
+    tube([(.495, .020, .002), (.520, .042, .002), (.560, .066, .002), (.625, .066, .002), (.662, .040, .002), (.668, 0, .002), (.662, -.040, .002), (.625, -.066, .002),
+          (.560, -.066, .002), (.520, -.042, .002), (.495, -.020, .002)], .0065, "acier_rouille", n=10, k=6)                # les deux bouts pris dans la tête
     boite(.485, 0, .022, .050, .056, .050, "acier_rouille", .004)
     for s, nom in ((1, "branche_g"), (-1, "branche_d")):
         with mobile(nom):
@@ -1990,13 +1992,14 @@ def _rigs():
 
     # arc : les branches pivotent de 14 degrés et la corde suit jusqu'à la joue
     r["arc"] = {"os": {"branche_haute": ((.170, 0, .095), "racine"), "branche_basse": ((.170, 0, -.095), "racine"), "corde_haute": ((0, 0, .660), "racine"),
-                       "corde_basse": ((0, 0, -.660), "racine"), "encoche": ((0, 0, 0), "racine")}, "gauche": ((.174, 0, 0), "racine"), "clips": {}}
-    for clip, cles in (("bander", dense((0, 1), 24)), ("tirer", rebond(dense((1, 0), 2)))):
+                       "corde_basse": ((0, 0, -.660), "racine"), "encoche": ((0, 0, 0), "racine")}, "gauche": ((.174, 0, -.055), "racine"), "clips": {}}
+    # allonge de 48 cm sous la position de repos (65 cm de la poignée) : les branches plient de 18 degrés, la corde garde sa longueur
+    for clip, cles in (("bander", dense((0, 1), 24)), ("tirer", rebond(dense((1, 0), 2))), ("detendre", dense((1, 0), 24))):
         r["arc"]["clips"][clip] = {
-            "branche_haute": [R("y", *[(f, -14 * k) for f, k in cles])], "branche_basse": [R("y", *[(f, 14 * k) for f, k in cles])],
-            "corde_haute": [R("y", *[(f, 23.9 * k) for f, k in cles]), T("x", *[(f, -.133 * k) for f, k in cles]), T("z", *[(f, -.058 * k) for f, k in cles])],
-            "corde_basse": [R("y", *[(f, -23.9 * k) for f, k in cles]), T("x", *[(f, -.133 * k) for f, k in cles]), T("z", *[(f, .058 * k) for f, k in cles])],
-            "encoche": [T("x", *[(f, -.400 * k) for f, k in cles])]}
+            "branche_haute": [R("y", *[(f, -18 * k) for f, k in cles])], "branche_basse": [R("y", *[(f, 18 * k) for f, k in cles])],
+            "corde_haute": [R("y", *[(f, 28.4 * k) for f, k in cles]), T("x", *[(f, -.166 * k) for f, k in cles]), T("z", *[(f, -.080 * k) for f, k in cles])],
+            "corde_basse": [R("y", *[(f, -28.4 * k) for f, k in cles]), T("x", *[(f, -.166 * k) for f, k in cles]), T("z", *[(f, .080 * k) for f, k in cles])],
+            "encoche": [T("x", *[(f, -.480 * k) for f, k in cles])]}
 
     # arbalète : mêmes principes, dans le plan horizontal
     r["arbalete"] = {"os": {"branche_g": ((.492, .026, .030), "racine"), "branche_d": ((.492, -.026, .030), "racine"), "corde_g": ((.420, .320, .046), "racine"),
@@ -2015,15 +2018,19 @@ def _rigs():
             "encoche": [T("x", *[(f, -recul * k) for f, k in cles])]}
     disparait = [S(a_, (0, 1), (2, 1), (3, .001), (10, .001)) for a_ in "xyz"]
     r["arbalete"]["clips"]["tirer"]["carreau"] = [T("x", (0, -recul), (1, -recul * .5), (2, .20), (10, .20))] + disparait
-    r["arbalete"]["clips"]["armer"]["carreau"] = [T("x", (0, -recul), (30, -recul))] + [S(a_, (0, .001), (24, .001), (27, 1), (30, 1)) for a_ in "xyz"]
+    r["arbalete"]["clips"]["armer"]["carreau"] = [T("x", (0, -recul), (30, -recul))] + [S(a_, (0, .001), (30, .001)) for a_ in "xyz"]
+    # arbalète armée (branches et corde au bout de leur course) : le carreau paraît dans la rainure quand la main l'y pose
+    r["arbalete"]["clips"]["encocher"] = {os_: [(g, i, [(0, v[-1][1]), (20, v[-1][1])]) for g, i, v in pistes]
+                                          for os_, pistes in r["arbalete"]["clips"]["armer"].items() if os_ not in ("carreau", "detente")}
+    r["arbalete"]["clips"]["encocher"]["carreau"] = [T("x", (0, -recul), (20, -recul))] + [S(a_, (0, .001), (11, .001), (12, 1), (20, 1)) for a_ in "xyz"]
     r["arbalete"]["clips"]["tirer"]["detente"] = [R("y", *coup(16, 1, 6))]
     r["arbalete"]["clips"]["armer"]["detente"] = [R("y", (0, 0), (30, 0))]
 
     # lance-pierre : les élastiques s'allongent (échelle) et se replient vers la poche
     r["lance_pierre"] = {"os": {"elastique_g": ((.180, .042, .100), "racine"), "elastique_d": ((.180, -.042, .100), "racine"), "poche": ((.180, 0, .100), "racine")},
                          "gauche": ((.180, 0, -.040), "racine"), "clips": {}}
-    tire, demi = .180, .040
-    for clip, cles in (("bander", dense((0, 1), 20)), ("tirer", rebond(dense((1, 0), 2)))):
+    tire, demi = .600, .040                              # la poche vient à la joue, le bras gauche tendu
+    for clip, cles in (("bander", dense((0, 1), 20)), ("tirer", rebond(dense((1, 0), 2))), ("detendre", dense((1, 0), 20))):
         angles = [(f, math.degrees(math.atan2(tire * k, demi))) for f, k in cles]
         longs = [(f, math.hypot(tire * k, demi) / demi) for f, k in cles]
         r["lance_pierre"]["clips"][clip] = {

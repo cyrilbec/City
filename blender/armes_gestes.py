@@ -7,6 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import armes_gestes_trait as trait  # noqa: E402
 import gestes as G  # noqa: E402
 from gestes import IPS, ballant_d, ballant_g, corps, geste, objet, sur  # noqa: E402
 
@@ -25,12 +26,16 @@ def os_de(fiche):
 SANS_EPAULE = {"lance_flammes"}             # à deux mains mais sans crosse : se tient et vise à la hanche
 
 
-def poses(cat, ident=None):
+def poses(cat, ident=None, fiche=None):
+    if ident in trait.A_CORDE and fiche:
+        return trait.poses(fiche)
     if cat == "arme_d_epaule":
         p = {"vise": ("creux", (0, 0, 0), (0, 0, 0), "crosse"), "hanche": ("hanche_d", (.20, .06, .06), (3, 1, 0)),
                 "bas": ("ventre", (.06, -.10, .02), (26, -30, 0)), "porte": ("poitrine", (.10, -.10, -.18), (50, 36, 0)),
                 "manie": ("ventre", (.14, -.11, .12), (22, 14, 0)), "range": ("dos", (.02, -.14, -.22), (90, 66, 0)),
                 "epaule": ("epaule_d", (.18, -.01, -.14), (180, 34, 0))}
+        if ident == "arbalete":                 # l'arc à plat contre le dos, à hauteur d'épaules, sans le traverser
+            p["range"] = ("dos", (-.06, -.10, -.34), (0, 70, 0))
         if ident in SANS_EPAULE:
             p["vise"] = p["hanche"]
         return p
@@ -56,8 +61,11 @@ class Tenue:
     def __init__(self, fiche):
         self.cat = fiche["categorie"]
         self.deux = self.cat == "arme_d_epaule"
+        self.poignee = fiche["id"] in trait.A_CORDE          # arc, lance-pierre : la droite les porte par la poignée, pas par la corde
 
     def droite(self, t, forme=None, **kw):
+        if self.poignee:
+            return sur(t, "main_gauche", "poignee_verticale_d", "ouverte" if forme == "ouverte" else "poing", **kw)
         prise = {"arme_de_poing": "pistolet", "arme_d_epaule": "crosse", "explosif": "pistolet"}.get(self.cat, "manche")
         defaut = {"arme_de_poing": "pontet", "arme_d_epaule": "pontet", "explosif": "boule"}.get(self.cat, "poing")
         return sur(t, "prise", kw.pop("prise", prise), forme or defaut, **kw)
@@ -78,9 +86,18 @@ class Tenue:
 
 def transports(fiche):
     """Sortir, porter, ranger, poser, donner... : communs à tout ce qui se tient à la main."""
-    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"], fiche["id"])
+    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"], fiche["id"], fiche)
     long_ = cat == "arme_d_epaule"
-    rang = "dans le dos" if long_ else "à la ceinture"
+    en_dos = fiche["id"] == "arc"                                   # le lance-pierre, lui, va à la ceinture
+    rang = "dans le dos" if long_ or en_dos else "à la ceinture"
+    lent = 1.35 if en_dos else 1.0                                  # l'arc est grand : le passer par-dessus l'épaule prend plus de temps
+    degage, rentre = trait.sortie(fiche) if en_dos else (None, None)          # l'arc passe à côté du buste
+    if long_:
+        degage = [objet(.5, "epaule_d", (-.10, -.20, -.30), (60, 62, 0)), objet(.66, "epaule_d", (.16, -.17, -.26), (48, 45, 0))]
+        rentre = [objet(.24, "epaule_d", (.16, -.17, -.26), (48, 45, 0)), objet(.42, "epaule_d", (-.10, -.20, -.30), (60, 62, 0))]
+    if fiche["id"] == "arbalete":
+        degage = [objet(.5, "epaule_d", (-.12, -.24, -.36), (20, 62, 0)), objet(.66, "epaule_d", (.16, -.19, -.28), (30, 45, 0))]
+        rentre = [objet(.24, "epaule_d", (.16, -.19, -.28), (30, 45, 0)), objet(.42, "epaule_d", (-.12, -.24, -.36), (20, 62, 0))]
     out = [
         geste("repos", "Tenir au repos", "Idle", "transport", 4.0, boucle=True, haut_du_corps=True, respire=1.0, objet_=[P(0, p["bas"])], **T.les_deux(4.0)),
         geste("porter", "Porter en marchant", "Carry", "transport", 1.2, boucle=True, haut_du_corps=True, respire=.6,
@@ -89,11 +106,11 @@ def transports(fiche):
               objet_=[P(0, p["porte"], drot=(8, 0, 0)), P(.175, p["porte"], dpos=(.02, 0, -.04)), P(.35, p["porte"], drot=(-8, 0, 0)), P(.525, p["porte"], dpos=(.02, 0, -.04)), P(.7, p["porte"], drot=(8, 0, 0))],
               buste=[(0, 14, -8, 0), (.35, 14, 8, 0), (.7, 14, -8, 0)], **T.les_deux(.7)),
         geste("sortir", f"Sortir (rangée {rang})", "Draw", "transport", .9, haut_du_corps=True,
-              objet_=[P(0, p["range"]), P(.33, p["range"])] + ([objet(.5, "epaule_d", (-.10, -.20, -.30), (60, 62, 0)), objet(.66, "epaule_d", (.16, -.17, -.26), (48, 45, 0))] if long_ else [P(.62, p["porte"], dpos=(-.06, -.06, .04))]) + [P(.9, p["bas"], "rebond")],
+              objet_=[P(0, p["range"]), P(.33, p["range"])] + (degage or [P(.62, p["porte"], dpos=(-.06, -.06, .04))]) + [P(.9, p["bas"], "rebond")],
               droite=[ballant_d(0), T.droite(.33), T.droite(.9)], gauche=[ballant_g(0), ballant_g(.5), T.gauche(.85) if T.deux else ballant_g(.85)],
               tete=[(0, 0, 0, 0), (.25, -25, -12, 0), (.9, 0, 0, 0)], evenements=[(.33, "main_saisit_l_arme", son(fiche, "sortir"))]),
         geste("ranger", f"Ranger {rang}", "Holster", "transport", .9, haut_du_corps=True,
-              objet_=[P(0, p["bas"])] + ([objet(.24, "epaule_d", (.16, -.17, -.26), (48, 45, 0)), objet(.42, "epaule_d", (-.10, -.20, -.30), (60, 62, 0))] if long_ else [P(.28, p["porte"], dpos=(-.06, -.06, .04))]) + [P(.6, p["range"]), P(.9, p["range"])],
+              objet_=[P(0, p["bas"])] + (rentre or [P(.28, p["porte"], dpos=(-.06, -.06, .04))]) + [P(.6, p["range"]), P(.9, p["range"])],
               droite=[T.droite(0), T.droite(.6), ballant_d(.9)], gauche=[T.gauche(0) if T.deux else ballant_g(0), ballant_g(.4), ballant_g(.9)],
               evenements=[(0, "debut", son(fiche, "ranger")), (.6, "arme_rangee", None)]),
         geste("porter_a_l_epaule", "Porter sur l'épaule", "Shoulder carry", "transport", 1.2, boucle=True, haut_du_corps=True, respire=.5,
@@ -101,14 +118,31 @@ def transports(fiche):
     ]
     if not (long_ or fiche["id"] in ("hachette", "coupe_canne", "matraque") or (cat == "arme_contondante")):
         out.pop()                           # seules les armes longues et les outils se portent à l'épaule
+    if T.poignee:                           # main derrière l'épaule : sans indication, le coude bascule d'une image à l'autre
+        for g in out:
+            if g["id"] in ("sortir", "ranger"):
+                for k in g["droite"]:
+                    k["coude"] = [.15, -.6, -1.0]
+    if lent != 1.0:
+        for g in out:
+            if g["id"] in ("sortir", "ranger"):
+                g["duree_s"] = round(g["duree_s"] * lent, 3)
+                for c in ("objet", "droite", "gauche"):
+                    g[c] = [{**k, "t": round(k["t"] * lent, 3)} for k in g[c]]
+                for c in ("buste", "tete", "evenements"):
+                    g[c] = [[round(k[0] * lent, 3), *k[1:]] for k in g[c]]
     sol = ("sol", (-.04, -.10, .06), (20, 0, 90))
+    if T.poignee:                           # posé par la poignée, là où la main le prend
+        sol = ("sol", (-.15, -.04, .08), sol[2], trait.prise(fiche))
+    elif fiche["id"] == "fleche":
+        sol = ("sol", (-.14, -.05, .06), sol[2])
     out += [
         geste("ramasser", "Ramasser au sol", "Pick up", "transport", 1.6, objet_=[P(0, sol), P(.75, sol), P(1.6, p["bas"])],
-              postures=[(0, "debout"), (.65, "penche"), (.85, "penche"), (1.6, "debout")], droite=[ballant_d(0), T.droite(.72), T.droite(1.6)],
+              postures=[(0, "debout"), (.65, "ramasse"), (.85, "ramasse"), (1.6, "debout")], droite=[ballant_d(0), T.droite(.72), T.droite(1.6)],
               gauche=[ballant_g(0), ballant_g(.9), T.gauche(1.4) if T.deux else ballant_g(1.4)], tete=[(0, 0, 0, 0), (.6, -8, -25, 0), (1.6, 0, 0, 0)],
               evenements=[(.72, "main_saisit_l_arme", son(fiche, "sortir"))]),
         geste("poser", "Poser au sol", "Put down", "transport", 1.6, objet_=[P(0, p["bas"]), P(.85, sol), P(1.6, sol)],
-              postures=[(0, "debout"), (.75, "penche"), (.95, "penche"), (1.6, "debout")], droite=[T.droite(0), T.droite(.9), ballant_d(1.5)],
+              postures=[(0, "debout"), (.75, "ramasse"), (.95, "ramasse"), (1.6, "debout")], droite=[T.droite(0), T.droite(.9), ballant_d(1.5)],
               gauche=[T.gauche(0) if T.deux else ballant_g(0), ballant_g(.8), ballant_g(1.6)], tete=[(0, 0, 0, 0), (.7, -8, -25, 0), (1.6, 0, 0, 0)],
               evenements=[(.88, "arme_au_sol", son(fiche, "chute"))]),
         geste("lacher", "Laisser tomber", "Drop", "transport", .7, objet_=[P(0, p["bas"]), P(.15, p["bas"]), P(.6, sol, "chute")],
@@ -129,10 +163,10 @@ def transports(fiche):
               tete=[(0, 0, 0, 0), (.7, -8, -22, 8), (1.6, 4, -20, -6), (2.4, -8, -22, 6), (3.6, 0, 0, 0)], **T.les_deux(3.6, gauche=T.deux)),
         geste("essuyer", "Essuyer avec un chiffon", "Wipe down", "entretien", 2.8, objet_=[P(0, p["manie"] if T.deux or cat == "arme_de_poing" else ("poitrine", (.12, -.17, -.14), (82, 8, 0)))], respire=.3,
               droite=[T.droite(0), T.droite(2.8)],
-              gauche=[sur(t_, pt, "dessus", "pince") for t_, pt in zip((0, .7, 1.4, 2.1, 2.8), (("main_gauche", [.16, 0, .06]) * 3 if T.deux else ("bouche", "prise") * 3 if cat == "arme_de_poing" else ([.11, 0, .012], [.05, 0, .012]) * 3))],
+              gauche=[sur(t_, pt, "dessus", "pince") for t_, pt in zip((0, .7, 1.4, 2.1, 2.8), (("main_gauche", [.16, 0, .06]) * 3 if T.deux else ("bouche", "prise") * 3 if cat == "arme_de_poing" else ([.17, 0, .18], [.15, 0, .34]) * 3 if fiche["id"] == "arc" else ([.182, 0, .07], [.182, 0, .02]) * 3 if T.poignee else ([.11, 0, .012], [.05, 0, .012]) * 3))],
               tete=[(0, -10, -22, 0)]),
         geste("se_rendre", "Poser l'arme et lever les mains", "Surrender", "social", 2.4, objet_=[P(0, p["bas"]), P(.9, sol), P(2.4, sol)],
-              postures=[(0, "debout"), (.8, "penche"), (1.0, "penche"), (1.7, "debout")],
+              postures=[(0, "debout"), (.8, "ramasse"), (1.0, "ramasse"), (1.7, "debout")],
               droite=[T.droite(0), T.droite(.95), corps(2.0, "tete", (.06, -.24, .02), (0, -.1, 1), (0, 1, 0), "ouverte"), corps(2.4, "tete", (.06, -.24, .02), (0, -.1, 1), (0, 1, 0), "ouverte")],
               gauche=[T.gauche(0) if T.deux else ballant_g(0), ballant_g(.8), corps(2.0, "tete", (.06, .24, .02), (0, .1, 1), (0, -1, 0), "ouverte"), corps(2.4, "tete", (.06, .24, .02), (0, .1, 1), (0, -1, 0), "ouverte")],
               evenements=[(.92, "arme_au_sol", son(fiche, "chute")), (2.0, "mains_en_l_air", None)]),
@@ -502,7 +536,15 @@ def de_position(fiche):
 def gestes_arme(fiche):
     """Tous les gestes d'une arme (entrée du référentiel de base ou d'une variante reconstituée)."""
     cat = fiche["categorie"]
-    if cat == "arme_de_position":
+    if fiche["id"] in trait.A_CORDE:
+        liste = trait.a_corde(fiche, transports(fiche))
+    elif fiche["id"] == "arbalete":
+        # elle s'épaule comme une arme longue : ses gestes sont calculés comme tels, avec un recul faible
+        long_ = {**fiche, "categorie": "arme_d_epaule", "jeu": {**fiche["jeu"], "degats_0_100": 10}, "animations": {"tir": fiche["animations"]["tirer"]}}
+        liste = trait.arbalete(fiche, transports(long_), a_feu(long_), Tenue(long_), poses("arme_d_epaule", "arbalete"))
+    elif fiche["id"] == "fleche":
+        liste = transports(fiche)             # la munition : ses gestes de tir sont ceux de l'arc, qui la montre
+    elif cat == "arme_de_position":
         liste = de_position(fiche)
     elif cat in ("arme_de_poing", "arme_d_epaule"):
         liste = transports(fiche) + a_feu(fiche)

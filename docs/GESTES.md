@@ -61,12 +61,40 @@ du modèle et suit la lance dans les gestes : dans le jeu, attacher l'os `reserv
 ## Armes de la seconde série (59, ajoutées le 27/12)
 
 Elles reprennent les gestes de leur famille. Neuf sont des armes d'épaule : le nouvel épaulé s'y applique (mesuré debout et couché).
-**Gestes faux à remplacer** : arc, arbalète, lance-pierre et flèche reçoivent des gestes de corps à corps (il faut encocher, bander,
-décocher). À revoir aussi : fouet, chaîne, faux, rame, pelle, pioche.
+Arc, arbalète, lance-pierre et flèche ont leurs gestes (voir « Armes de trait »). À revoir : fouet, chaîne, faux, rame, pelle, pioche.
 
 Le fusil à baguette (poudre noire) se recharge crosse au sol, canon dressé, à genoux quand on est couché (`armes_gestes.par_la_bouche`,
 `BOUCHE_AU_SOL`). Un geste `arme_posee` ne laisse pas le moteur tirer l'arme vers l'épaule ; une clé de main peut porter `coude` (où va le
 coude). Cinq passes, images dans `out/armes/passes_poudre/`.
+
+## Armes de trait
+
+Catalogue : `blender/armes_gestes_trait.py`.
+
+| Arme | Gestes | Tenue |
+|---|---|---|
+| arc, lance-pierre | `encocher`, `bander`, `visee` (tenu tendu), `decocher`, `debander`, chacun debout, `_accroupi`, `_genou` | de profil (postures `arc*`), poignée à gauche, corde au menton (ancre `menton`, main `crochet`) ; au repos, portés à droite par la poignée |
+| arbalète | `bander` (au pied, dans l'étrier), `encocher` (carreau), `viser`, `visee`, `decocher` et le reste des armes longues | épaulée comme un fusil |
+| flèche | transport seulement | les gestes de tir sont ceux de l'arc |
+
+La munition tenue n'est pas dans les clips : le geste porte `accessoire` (`modele`, `echelle`, `suit` : à partir de quel instant elle est
+dans la main droite, sur la corde, ou plus là). En jeu, sur les événements :
+
+- `fleche_saisie` : attacher la flèche à la main droite, talon à 11 cm du poignet dans le sens des doigts, 1,4 cm vers la paume (`gestes.TALON_EN_MAIN`) ;
+- `fleche_encochee` : l'attacher à l'arc, talon sur l'os `encoche`, hampe posée sur `bouche` (le repose-flèche) ;
+- `decoche` : la retirer et lancer le projectile.
+
+Le carreau tenu en main est la flèche raccourcie (échelle 0,4) ; posé, c'est la pièce `carreau` de l'arbalète.
+
+Élastiques et corde qui s'allonge : la piste du clip est de type `echelle` (facteur sur l'axe de l'os), pas `translation`.
+
+**Passes (27/12), jugées en images sous deux angles au moins** : arc 11, arbalète 8, lance-pierre 10, flèche 4 ; images et liste des
+corrections dans `out/armes/passes_trait/`. Sur les 137 gestes des quatre armes : aucun pied qui glisse ; restent une main à 6 cm de sa
+prise quand on pose l'arbalète dans l'étrier, 5 cm sur `decocher_accroupi` (arc) et 4 cm de recouvrement avec la hanche quand on prend le
+caillou. Ni ces gestes ni la munition en main ne sont essayés dans Unreal ; doigts approximatifs.
+
+`ramasser`, `poser` et « se rendre » se courbent maintenant jusqu'au sol pour **toutes** les armes (posture `ramasse`) : sur les 9 armes
+mesurées, la main arrive à 3 cm au plus de sa prise au lieu de 12.
 
 ## Pour un objet qui n'est pas une arme
 

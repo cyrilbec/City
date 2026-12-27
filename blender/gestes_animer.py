@@ -247,7 +247,7 @@ class Scene:
                 axe = {"x": X, "y": Y, "z": Z}[piste["axe"]]
                 if piste["type"] == "rotation":
                     R = Quaternion(axe, math.radians(v)) @ R
-                else:
+                elif piste["type"] == "translation":
                     T += axe * v
             pivot = Vector(self.os[nom]["pivot"]["m"])
             if nom == "canons":
@@ -309,14 +309,14 @@ class Scene:
         a, b, w = entre(cles, t)
 
         def mele(k):
-            u, v = a[k], b[k]
+            u, v = a.get(k, 0), b.get(k, 0)
             if isinstance(u, (int, float)):
                 return u + (v - u) * w
             if k.startswith("pied"):                     # hauteur non précisée : celle du pied au repos
                 z = self.rig.P[self.rig.r[k]].z
                 u, v = (*u[:2], z if u[2] is None else u[2]), (*v[:2], z if v[2] is None else v[2])
             return tuple(i + (j - i) * w for i, j in zip(u, v))
-        return {k: mele(k) for k in a}
+        return {k: mele(k) for k in {**a, **b}}
 
     def cle_libre(self, cles, t, n, defaut):
         if not cles:
@@ -380,7 +380,7 @@ class Scene:
             elif n in pieds:
                 c = pieds[n]
                 pointe = 75 if post["bascule"] > 45 else min(75, max(0, (post[f"pied_{c}"][2] - rig.P[n].z - .012) * 2600))
-                place(n, Quaternion(Y, math.radians(pointe)) @ rig.Q[n])
+                place(n, Quaternion(Z, math.radians(post.get(f"tourne_{c}", 0))) @ Quaternion(Y, math.radians(pointe)) @ rig.Q[n])
             else:
                 place(n)
 
@@ -395,7 +395,7 @@ class Scene:
              "hanche_d": bassin + yaw @ Vector((.02, -.17, .07)), "hanche_g": bassin + yaw @ Vector((.02, .17, .07)),
              "cuisse_d": bassin + yaw @ Vector((0, -.23, -.05)), "cuisse_g": bassin + yaw @ Vector((0, .23, -.05)),
              "ventre": col0 + haut @ Vector((.13, 0, .02)), "poitrine": col1 + haut @ Vector((.14, 0, .04)), "dos": col1 + haut @ Vector((-.11, 0, .10)),
-             "epaule_d": ep_d, "epaule_g": ep_g, "creux": rig.creux_de(ep_d, haut), "tete": P[R["tete"]], "oeil": oeil, "joue": Vector((ep_d.x + .05, oeil.y - .012, oeil.z - .008))}
+             "epaule_d": ep_d, "epaule_g": ep_g, "creux": rig.creux_de(ep_d, haut), "tete": P[R["tete"]], "oeil": oeil, "menton": oeil + Vector((-.06, -.040, -.082)), "joue": Vector((ep_d.x + .05, oeil.y - .012, oeil.z - .008))}
 
         self.ancres = a
 
@@ -427,7 +427,7 @@ class Scene:
                 obj_p = obj_p - (vise - ep_g).normalized() * min(trop, .14)
 
         # mains
-        erreurs = {}
+        erreurs, poignets = {}, {}
         for c, nom_cles in (("d", "droite"), ("g", "gauche")):
             f_r, a_r, n_r, paume = rig.main[c]
 
@@ -450,8 +450,8 @@ class Scene:
                 al.normalize()
                 n = al.cross(f) if c == "d" else f.cross(al)
                 if cote:
-                    avance = 1.45 if k["forme"] == "pince" else .72
-                    pt = obj_p + obj_q @ pt - f * (paume * avance) - n * (.012 if k["forme"] == "pince" else .028)
+                    avance, creux = G.PAUMES.get(k["forme"], (.72, .028))
+                    pt = obj_p + obj_q @ pt - f * (paume * avance) - n * creux
                 return pt, vers(f_r, a_r, f, al), G.MAINS[k["forme"]], cote
             u, v, w = entre([(k["t"], k, k.get("allure", "doux")) for k in g[nom_cles]], t)
             e0, e1 = etat(u), etat(v)
@@ -462,7 +462,8 @@ class Scene:
                 """Trop loin du fût : la main recule le long de l'arme jusqu'à pouvoir le tenir."""
                 porte = portee * (1 - (1 - EPAULE["tendu"]) * epaule)      # épaulé : coude gauche plié, pas bras tendu
                 poignee = bool(epaule) and c == "g" and "suit" in k          # pompe, levier : la main tient l'arrière de la pièce
-                if not (k.get("sur") == "main_gauche" or poignee) or (e[0] - S_).length <= porte:
+                # arme de trait tendue : la main ne quitte pas la poignée, l'écart doit se voir
+                if g.get("arme_posee") or not (k.get("sur") == "main_gauche" or poignee) or (e[0] - S_).length <= porte:
                     return e
                 axe = obj_q @ X
                 recul = 0.0
@@ -487,6 +488,7 @@ class Scene:
                 pu, pv = (rot(post["lacet"]) @ Vector(k["coude"]) if "coude" in k else pole for k in (u, v))
                 pole = pu.lerp(pv, w)
             coude, fin, pl = rig.deux_os(S, poignet, rig.L[c][0], rig.L[c][1], pole)
+            poignets[c] = (fin, q_main)
             if (fin - poignet).length > .001 and e0[3] and e1[3]:
                 erreurs[c] = (fin - poignet).length
 
@@ -513,7 +515,30 @@ class Scene:
             if n not in P:
                 place(n)
         self.dernier = (P, obj_p, obj_q)
+        self.poignets = poignets
         return basis, loc, (obj_p, obj_q), erreurs
+
+
+    def accessoire(self, t):
+        """Flèche (ou carreau) montrée avec le geste à l'instant t, après `a_l_instant(t)` : (position du talon, rotation), ou None.
+        En main : le talon au bout des doigts, la pointe dans leur sens ; encochée : le talon sur la corde, la hampe sur le repose-flèche."""
+        acc = self.g.get("accessoire")
+        ou = None
+        for quand, lieu in (acc or {}).get("suit", []):
+            if t >= quand - 1e-6:
+                ou = lieu
+        if ou is None:
+            return None
+        _, obj_p, obj_q = self.dernier
+        if ou == "encoche":
+            talon = self.deplace(self.point("encoche"), "encoche", (self.g.get("animation_objet") or {}).get("nom"), t)
+            sens = self.point("bouche") - talon
+            return obj_p + obj_q @ talon, obj_q @ X.rotation_difference(sens.normalized())
+        fin, q_main = self.poignets["d"]
+        f_r, a_r, n_r, _ = self.rig.main["d"]
+        f, pouce = q_main @ f_r, q_main @ a_r
+        along, side = G.TALON_EN_MAIN
+        return fin + f * along + (q_main @ n_r) * side, vers(X, Z, f, pouce)
 
 
 def dans_capsule(p, a, b, rayon):
@@ -574,7 +599,7 @@ def anime_arme(arme, fiche, g, t):
         return
     for pb in squelette.pose.bones:
         pb.rotation_mode = "QUATERNION"
-        pb.rotation_quaternion, pb.location = Quaternion(), Vector((0, 0, 0))
+        pb.rotation_quaternion, pb.location, pb.scale = Quaternion(), Vector((0, 0, 0)), Vector((1, 1, 1))
     anim = g.get("animation_objet")
     a = fiche["animations"].get(anim["nom"]) if anim else None
     if not a:
@@ -590,6 +615,9 @@ def anime_arme(arme, fiche, g, t):
         repos = pb.bone.matrix_local.to_quaternion()
         if piste["type"] == "rotation":
             pb.rotation_quaternion = repos.inverted() @ Quaternion(axe, math.radians(v)) @ repos @ pb.rotation_quaternion
+        elif piste["type"] == "echelle":
+            local = repos.inverted() @ axe                      # axe du monde vu dans le repère de l'os
+            pb.scale[max(range(3), key=lambda i: abs(local[i]))] *= v
         else:
             pb.location = pb.location + repos.inverted() @ (axe * v)
 
@@ -705,10 +733,26 @@ def fbx(chemin, objets, anim):
                              colors_type="LINEAR", primary_bone_axis="Y", secondary_bone_axis="X", mesh_smooth_type="FACE")
 
 
+def montre_accessoire(sc, t, objets, racine):
+    """Place la flèche du geste pour le rendu, ou la cache."""
+    if not objets:
+        return
+    ou = sc.accessoire(t)
+    for x in objets:
+        x.hide_render = ou is None
+    if ou:
+        echelle = sc.g["accessoire"].get("echelle", (1, 1, 1))
+        racine.matrix_world = sc.rig.c2m @ Matrix.LocRotScale(ou[0], ou[1], Vector(echelle))
+
+
 def cadre(cam, rig, nom_vue, g):
-    vue = {"droite": Vector((2.4, -2.4, .9)), "gauche": Vector((2.4, 2.4, .9)), "face": Vector((3, -.01, .4)), "profil": Vector((0, -3, .3))}[nom_vue]
+    vue = None if nom_vue in ("pres", "dessus") else {"droite": Vector((2.4, -2.4, .9)), "gauche": Vector((2.4, 2.4, .9)), "face": Vector((3, -.01, .4)), "profil": Vector((0, -3, .3)), "cible": Vector((3, -.01, .1))}[nom_vue]
     centre = Vector((.2, 0, .95 if g["posture"] != "couche" else .45))
     cam.data.ortho_scale = 2.15
+    if nom_vue in ("pres", "dessus"):                      # tête et mains ; la ligne des épaules et des coudes vue d'en haut
+        centre = Vector((.2, -.05, 1.42 if g["posture"] not in ("arc_genou", "arc_accroupi", "accroupi", "genou") else 1.0))
+        cam.data.ortho_scale = .95 if nom_vue == "pres" else 1.5
+        vue = Vector((.5, -3, .35)) if nom_vue == "pres" else Vector((.001, -.01, 3))
     cam.location = rig.c2m @ (centre + vue)
     cam.rotation_euler = ((rig.c2m @ centre) - cam.location).to_track_quat("-Z", "Y").to_euler()
 
@@ -746,6 +790,8 @@ def main():
     ap.add_argument("--avec-maillage", action="store_true", help="joindre le personnage au GLB (nécessaire pour un premier import dans un moteur)")
     ap.add_argument("--fbx", action="store_true", help="aussi en FBX pour Unreal : un fichier par geste, et le personnage (avec l'os « objet »)")
     ap.add_argument("--film", type=int, default=0, help="nombre d'images par geste, sous deux angles (out/.../film/)")
+    ap.add_argument("--taille", type=int, default=300, help="côté des images, en pixels")
+    ap.add_argument("--vues-film", default="droite,profil", help="angles du film : droite, gauche, face, profil, cible, pres, dessus")
     ap.add_argument("--controle", default="", help="fichier JSON des défauts mesurés image par image")
     ap.add_argument("--vue", default="droite", choices=("droite", "gauche", "face", "profil"))
     ap.add_argument("--catalogue", default="armes", choices=("armes", "objets"), help="« objets » : ceux de data/modeles (--armes les nomme aussi)")
@@ -759,6 +805,8 @@ def main():
     arm, corps = charge_personnage(o.personnage)
     rig = Rig(arm, G.SQUELETTES[o.squelette])
     cam = studio() if o.planche or o.film else None
+    if cam:
+        bpy.context.scene.render.resolution_x = bpy.context.scene.render.resolution_y = o.taille
     for m in corps:
         m.color = (.72, .62, .55, 1)
     os.makedirs(o.out, exist_ok=True)
@@ -778,6 +826,16 @@ def main():
                 x.animation_data_clear()
                 x.color = (.16, .17, .2, 1)
             racine_arme = next((x for x in arme if x.type == "ARMATURE" and x.parent is None), arme[0])
+            autres, racine_autre = [], None
+            modele_acc = next((g["accessoire"]["modele"] for g in liste if g.get("accessoire")), None)
+            if modele_acc:
+                avant = set(bpy.data.objects)
+                bpy.ops.import_scene.gltf(filepath=os.path.join(RACINE, base[modele_acc]["fichiers"]["glb"]))
+                autres = [x for x in bpy.data.objects if x not in avant]
+                for x in autres:
+                    x.animation_data_clear()
+                    x.color = (.75, .55, .2, 1)
+                racine_autre = next((x for x in autres if x.type == "ARMATURE" and x.parent is None), autres[0])
         pistes = []
         for g in liste:
             sc = Scene(rig, fiche, g)
@@ -786,11 +844,15 @@ def main():
             images, err = [], 0.0
             if o.controle:
                 m = Mesures(sc)
+                par_main = {}
                 for k in range(n):
                     _, _, _, e = sc.a_l_instant(k / G.IPS)
                     err = max([err, *e.values()])
+                    for c_, v_ in e.items():
+                        if round(v_ * 100) > par_main.get(c_, (0, 0))[0]:
+                            par_main[c_] = (round(v_ * 100), round(k / G.IPS, 2))
                     m.image(k / G.IPS)
-                bilans.append({"arme": nom, "geste": g["id"], "portee_cm": round(err * 100), **m.bilan()})
+                bilans.append({"arme": nom, "geste": g["id"], "portee_cm": round(err * 100), "mains": par_main, **m.bilan()})
             if not o.sans_glb:
                 for k in range(n):
                     basis, loc, _, e = sc.a_l_instant(k / G.IPS)
@@ -817,7 +879,7 @@ def main():
             if o.film:
                 for x in arme:
                     x.hide_render = bool(g.get("sans_objet"))
-                for vue in ("droite", "profil"):
+                for vue in o.vues_film.split(","):
                     for k in range(o.film):
                         u = k / (o.film if g["boucle"] else o.film - 1)
                         basis, loc, (p, q), _ = sc.a_l_instant(u * g["duree_s"])
@@ -827,6 +889,7 @@ def main():
                         applique(rig, basis, loc)
                         anime_arme(arme, fiche, g, u * g["duree_s"])
                         racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
+                        montre_accessoire(sc, u * g["duree_s"], autres, racine_autre)
                         cadre(cam, rig, vue, g)
                         bpy.context.scene.render.filepath = os.path.join(o.out, "film", nom, f"{g['id']}__{vue}__{k:02d}.png")
                         bpy.ops.render.render(write_still=True)
@@ -840,6 +903,7 @@ def main():
                 applique(rig, basis, loc)
                 anime_arme(arme, fiche, g, moment)
                 racine_arme.matrix_world = rig.c2m @ Matrix.LocRotScale(p, q, None)
+                montre_accessoire(sc, moment, autres, racine_autre)
                 cadre(cam, rig, o.vue, g)
                 for x in arme:
                     x.hide_render = bool(g.get("sans_objet"))
@@ -863,7 +927,7 @@ def main():
             for piste, act in pistes:
                 arm.animation_data.nla_tracks.remove(piste)
                 bpy.data.actions.remove(act)
-        for x in arme:
+        for x in arme + (autres if o.planche or o.film else []):
             bpy.data.objects.remove(x)
         for bloc in (bpy.data.meshes, bpy.data.materials, bpy.data.images, bpy.data.armatures, bpy.data.actions):
             for x in [x for x in bloc if not x.users]:
