@@ -8,7 +8,9 @@
 
 ## Nuit du 27 au 28/12 (l'utilisateur dort : « avance au maximum pendant la nuit »)
 
-Ordre, un lot contrôlé et commité avant le suivant ; au moins 4 passes ; aucun téléchargement ; rien d'irréversible.
+Ordre, un lot contrôlé et commité avant le suivant ; au moins 4 passes ; rien d'irréversible.
+Ajouté ensuite par l'utilisateur : « au pire si tu as terminé implémente des zones. Tu peux télécharger s'il le faut » (cette nuit : licences libres,
+sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
 
 1. Garden District (M4a) : fait hors d'Unreal, à voir en jeu.
 2. Route du fleuve (M5a), Monts de la Brume (M5b, **cascade et chapelle d'abord**, demandé par l'utilisateur), bords du bayou et du Vieux Carré (M6, M7).
@@ -16,7 +18,9 @@ Ordre, un lot contrôlé et commité avant le suivant ; au moins 4 passes ; aucu
 4. Import unique, incrémental, de tout ce qui est prêt ; sauvegarde de la grande carte juste avant. Les monts n'y entrent que si la cascade et la chapelle
    sont au moins aussi belles qu'avant ; sinon ils attendent l'avis de l'utilisateur.
 5. Captures avant / après dans `L_Monde` et sur les cartes à part, défauts corrigés, `perf.py` quand la machine est calme.
-6. Au matin : ce qui est fait, ce qui est moins bien, images, commande pour essayer.
+6. Zones neuves, une à la fois : **Prairies fleuries (09)** d'abord (compacte, voisine de la route du fleuve et du bayou, chênes déjà faits), un secteur
+   autour du chêne aux monarques, hors d'Unreal, par un générateur commun aux futures zones ; importée après les quartiers existants.
+7. Au matin : ce qui est fait, ce qui est moins bien, images, commande pour essayer.
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 
