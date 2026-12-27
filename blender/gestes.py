@@ -41,9 +41,9 @@ POSTURES.update({
     "arc_accroupi": {"bassin": (-.02, .62), "bascule": 0, "lacet": -82, "buste": 6, "pied_d": (-.24, -.02, None), "pied_g": (.26, -.04, None), "genou": (.2, -1, .1), "tourne_d": -80, "tourne_g": -55},
     "arc_genou": {"bassin": (-.06, .55), "bascule": 0, "lacet": -82, "buste": 3, "pied_d": (-.40, .02, .12), "pied_g": (.30, -.10, None), "genou": (.3, -.8, -.5), "tourne_d": -20, "tourne_g": -45},
     # arbalète à étrier : le pied droit passe dans l'étrier posé au sol, le buste descend chercher la corde
-    "etrier": {"bassin": (-.09, .92), "bascule": 16, "lacet": 0, "buste": 24, "pied_d": (.24, -.10, None), "pied_g": (-.06, .14, None), "genou": (1, 0, 0)},
-    "etrier_bas": {"bassin": (-.17, .52), "bascule": 40, "lacet": 0, "buste": 60, "pied_d": (.24, -.10, None), "pied_g": (-.08, .16, None), "genou": (1, 0, .15)},
-    "etrier_haut": {"bassin": (-.15, .66), "bascule": 34, "lacet": 0, "buste": 50, "pied_d": (.24, -.10, None), "pied_g": (-.08, .16, None), "genou": (1, 0, .1)},
+    "etrier": {"bassin": (-.09, .92), "bascule": 16, "lacet": 0, "buste": 24, "pied_d": (.24, -.10, None), "pied_g": (-.06, .17, None), "genou": (1, 0, 0)},
+    "etrier_bas": {"bassin": (-.17, .52), "bascule": 40, "lacet": 0, "buste": 60, "pied_d": (.24, -.10, None), "pied_g": (-.08, .21, None), "genou": (1, 0, .15)},
+    "etrier_haut": {"bassin": (-.15, .66), "bascule": 34, "lacet": 0, "buste": 50, "pied_d": (.24, -.10, None), "pied_g": (-.08, .21, None), "genou": (1, 0, .1)},
 })
 # au manche des outils
 POSTURES.update({
@@ -95,9 +95,10 @@ PRISES = {
     "poignee_verticale_g": ((1, -.1, 0), (0, 0, 1)),
     "corde": ((1, .10, 0), (0, 0, 1)),                      # main droite à la corde d'un arc : doigts vers la cible, paume contre le visage
     "poignee_arc": ((.80, -.58, -.10), (0, 0, 1)),          # main gauche autour d'une poignée verticale tenue à bout de bras
-    "tirette_d": ((.15, 0, -1), (0, 1, 0)),                 # arbalète debout sur le nez : les doigts passent sous la corde, de chaque côté
-    "tirette_g": ((.15, 0, -1), (0, -1, 0)),
-    "fut_debout_g": ((0, 1, 0), (-1, 0, 0)),                # main gauche autour du fût d'une arbalète debout
+    "tirette_d": ((.15, 0, -1), (0, -1, 0)),                 # arbalète debout sur le nez : les doigts sous la corde, les pouces en dehors
+    "tirette_g": ((.15, .4, -.9), (0, 1, 0)),
+    "fut_debout_g": ((1, -.2, .1), (0, -1, .3)),                # main gauche autour du fût d'une arbalète debout
+    "culasse_g": ((1, -.2, -.25), (0, -1, 0)),              # main gauche à plat sur la culasse d'un canon, devant elle
     "faux": ((0, -1, 0), (1, 0, 0)),                        # poignées d'une faux, lame couchée
     "faux_debout": ((0, 0, 1), (1, 0, 0)),                  # poignée d'une faux plantée debout
     "pommeau": ((0, 0, 1), (0, 1, 0)),                      # main droite posée sur la béquille d'une rame

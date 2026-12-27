@@ -297,7 +297,8 @@ def a_feu(fiche):
         out += [
             geste("viser" + suffixe, "Mettre en joue" + quoi, "Aim" + what, "combat", .55, posture=posture, haut_du_corps=hd, objet_=[P(0, bas), P(.55, p["vise"], "rebond")],
                   droite=[T.droite(0, "pontet"), T.droite(.55, "detente")], gauche=[T.gauche(0) if long_ else G_(0) if post == "couche" else ballant_g(0), G_(.55)], tete=[(0, 0, 0, 0), (.4, *tete_vise)]),
-            geste("visee" + suffixe, "Tenir en joue" + quoi, "Aim idle" + what, "combat", 3.0, posture=posture, boucle=True, haut_du_corps=hd, respire=.5,
+            geste("visee" + suffixe, "Tenir en joue" + quoi, "Aim idle" + what, "combat", 3.0, posture=posture, boucle=True, haut_du_corps=hd,
+                  respire=1.4 if fiche["id"] == "fusil_antichar" and post == "genou" else .5,     # 16 kg à bout de bras : le tireur respire fort
                   objet_=[P(0, p["vise"])], droite=[T.droite(0, "detente"), T.droite(3, "detente")], gauche=[G_(0), G_(3)], tete=vise_tete(3)),
             geste("baisser" + suffixe, "Baisser l'arme" + quoi, "Lower" + what, "combat", .4, posture=posture, haut_du_corps=hd, objet_=[P(0, p["vise"]), P(.4, bas)],
                   droite=[T.droite(0, "detente"), T.droite(.4, "pontet")], gauche=[G_(0), T.gauche(.4) if long_ else G_(.4) if post == "couche" else ballant_g(.4)], tete=[(0, *tete_vise), (.4, 0, 0, 0)]),
@@ -514,12 +515,22 @@ def de_position(fiche):
                              evenements=[(round(av + e["temps_s"], 3), e["nom"], e["son"]) for e in a["evenements"]]))
             continue
         mains = {"droite": [d_(0)], "gauche": [g_(0)]}
+        obus = next((e["temps_s"] for e in a["evenements"] if e["son"] == "obus_entre"), None)     # un canon : culasse, obus, culasse
         for seg in a.get("mains_du_personnage", []):
             c = seg["main"]
+            if c == "gauche" and obus is not None:
+                culasse = lambda t: sur(t, seg["suit_os"], "culasse_g", "pince", suit=clip)
+                ouverte = next(e["temps_s"] for e in a["evenements"] if e["son"] == "culasse_canon_ouvre")
+                # l'obus est pris des mains du second servant, à hauteur de poitrine : pas d'aller-retour au sol en un sixième de seconde
+                mains[c] += [culasse(av), culasse(av + ouverte), corps(av + (ouverte + obus) / 2, "poitrine", (.16, .28, -.22), (1, -.15, .1), (0, -.3, 1), "boule"),
+                             sur(av + obus, [-.62, 0, .975], "culasse_g", "boule"), culasse(av + seg["a_image"] / IPS - .33), culasse(av + seg["a_image"] / IPS)]
+                for k in mains[c][1:]:                              # le coude gauche tombe, il ne part pas à l'horizontale
+                    k["coude"] = [-.3, .55, -.8]
+                continue
             for im in (seg["de_image"], seg["a_image"]):
                 mains[c].append(sur(av + im / IPS, seg["suit_os"], "cote_d" if c == "droite" else "dessus", "pince", suit=clip))
         besoin = [e["temps_s"] for e in a["evenements"] if e["son"] in ("cartouches", "chargeur_entre", "obus_entre", "obus_tube")]
-        for tb in besoin[:1]:
+        for tb in besoin[:1] if obus is None else []:
             mains["gauche"].append(corps(max(.15, av + tb - .5), "sol", (.10, .34, .14), (.3, -.3, -1), (1, 0, 0), "pince"))
             mains["gauche"].append(sur(av + tb, "bouche" if any(e["son"] == "obus_tube" for e in a["evenements"]) else pg, "dessus", "pince"))
         mains["droite"].append(d_(d))

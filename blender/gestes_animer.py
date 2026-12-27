@@ -870,7 +870,7 @@ def montre_accessoire(sc, t, objets, racine):
 
 
 def cadre(cam, rig, nom_vue, g):
-    vue = None if nom_vue in ("pres", "dessus") else {"droite": Vector((2.4, -2.4, .9)), "gauche": Vector((2.4, 2.4, .9)), "face": Vector((3, -.01, .4)), "profil": Vector((0, -3, .3)), "cible": Vector((3, -.01, .1))}[nom_vue]
+    vue = None if nom_vue in ("pres", "dessus") else {"droite": Vector((2.4, -2.4, .9)), "gauche": Vector((2.4, 2.4, .9)), "face": Vector((3, -.01, .4)), "profil": Vector((0, -3, .3)), "cible": Vector((3, -.01, .1)), "dos": Vector((-2.4, -1.6, 1.5))}[nom_vue]
     centre = Vector((.2, 0, .95 if g["posture"] != "couche" else .45))
     cam.data.ortho_scale = 2.15
     if nom_vue in ("pres", "dessus"):                      # tête et mains ; la ligne des épaules et des coudes vue d'en haut
@@ -915,7 +915,7 @@ def main():
     ap.add_argument("--fbx", action="store_true", help="aussi en FBX pour Unreal : un fichier par geste, et le personnage (avec l'os « objet »)")
     ap.add_argument("--film", type=int, default=0, help="nombre d'images par geste, sous deux angles (out/.../film/)")
     ap.add_argument("--taille", type=int, default=300, help="côté des images, en pixels")
-    ap.add_argument("--vues-film", default="droite,profil", help="angles du film : droite, gauche, face, profil, cible, pres, dessus")
+    ap.add_argument("--vues-film", default="droite,profil", help="angles du film : droite, gauche, face, profil, dos, cible, pres, dessus")
     ap.add_argument("--controle", default="", help="fichier JSON des défauts mesurés image par image")
     ap.add_argument("--vue", default="droite", choices=("droite", "gauche", "face", "profil"))
     ap.add_argument("--catalogue", default="armes", choices=("armes", "objets"), help="« objets » : ceux de data/modeles (--armes les nomme aussi)")

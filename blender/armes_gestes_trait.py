@@ -193,7 +193,7 @@ def arbalete(fiche, transports, a_feu, tenue, pose):
         return objet(t, ancre, pos, rot, p[3] if len(p) > 3 else None, allure)
 
     # ---- bander : arbalète debout sur le nez, pied droit dans l'étrier, les deux mains tirent la corde en se relevant ----
-    etrier = ("monde", (.33, -.10, .012), (0, -90, 180), [.668, 0, .002])
+    etrier = ("monde", (.33, -.10, .082), (0, -90, 180), [.668, 0, .002])
 
     def corde(t, cote):
         k = sur(t, "encoche", f"tirette_{cote}", "crochet", decalage=(0, .058 if cote == "d" else -.058, 0), suit="armer")
@@ -202,7 +202,7 @@ def arbalete(fiche, transports, a_feu, tenue, pose):
     d, tire0 = 3.9, 1.45
 
     def crosse(t):                                    # la gauche retient l'arbalète par la crosse, à hauteur de ceinture
-        return sur(t, [-.19, 0, -.035], "fut_debout_g", "poing")
+        return _coude(sur(t, [-.19, 0, -.035], "fut_debout_g", "poing"), (.1, 1.0, -.2))
 
     def cuisse(t):                                    # la droite lâche le pontet le temps de poser l'étrier
         return corps(t, "hanche_d", (.12, -.05, -.10), (.35, .05, -.94), (0, 1, 0), "repos")
