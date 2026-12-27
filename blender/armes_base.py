@@ -23,6 +23,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 import gestes_animer as GA  # noqa: E402
+import poignets as PO  # noqa: E402
 
 DOSSIER = os.path.join(RACINE, "out", "pilote_carabine")
 ARME = "carabine_levier"
@@ -390,8 +391,9 @@ class Atelier:
         return impose, mat(origine, C), ecart
 
     # ---- bras ----
-    def bras(self, W, c, poignet, q_main, coude_vers=None, chaine=("upperarm", "lowerarm", "hand"), vrille=.5):
-        """Deux os : amène la main `c` au point voulu avec l'orientation voulue ; le coude garde le côté qu'il avait chez Epic."""
+    def bras(self, W, c, poignet, q_main, coude_vers=None, chaine=("upperarm", "lowerarm", "hand")):
+        """Deux os : amène la main `c` au point voulu avec l'orientation voulue ; le coude garde le côté qu'il avait chez Epic.
+        Pour un bras, l'orientation des os et la place finale du coude suivent `poignets` (charnière, pronation limitée)."""
         rig = self.rig
         bras, avant, main = (f"{n}_{c}" for n in chaine)
         S, E, H = (W[n].translation.copy() for n in (bras, avant, main))
@@ -408,8 +410,12 @@ class Atelier:
         x = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist)
         h = math.sqrt(max(0.0, L1 * L1 - x * x))
         coude, fin = S + u * x + pole * h, S + u * dist
-        plan0, plan1 = pole0, pole
-        q1 = GA.vers(E - S, plan0, coude - S, plan1) @ W[bras].to_quaternion()
+        membre = chaine[0] == "upperarm"
+        if membre:
+            coude = PO.place_coude(rig, c, S, fin, coude, q_main)
+            q1, q_av = PO.charniere(rig, c, S, coude, fin)
+        else:
+            q1 = GA.vers(E - S, pole0, coude - S, pole) @ W[bras].to_quaternion()
         nouveau = {bras: mat(S, q1)}
 
         def descend(racine, sauf):
@@ -421,24 +427,18 @@ class Atelier:
                         nouveau[n] = nouveau[p] @ (W[p].inverted() @ W[n])
         descend(bras, {avant})
         av = nouveau[bras] @ (W[bras].inverted() @ W[avant])
-        dir_av = (av @ (W[avant].inverted() @ W[main])).translation - av.translation
-        q2 = dir_av.rotation_difference(fin - coude) @ av.to_quaternion()
-        # torsion : l'avant-bras prend la moitié de ce que la main tourne autour de lui
-        naturelle = q2 @ (W[avant].to_quaternion().inverted() @ W[main].to_quaternion())
-        ecart = q_main @ naturelle.inverted()
-        a_ = (fin - coude).normalized()
-        projete = a_ * Vector((ecart.x, ecart.y, ecart.z)).dot(a_)
-        torsion = Quaternion((ecart.w, projete.x, projete.y, projete.z))
-        if torsion.magnitude > 1e-6:
-            torsion.normalize()
-            if torsion.w < 0:
-                torsion.negate()
-            q2 = Quaternion().slerp(torsion, vrille) @ q2
+        if membre:
+            q2 = q_av
+        else:
+            dir_av = (av @ (W[avant].inverted() @ W[main])).translation - av.translation
+            q2 = dir_av.rotation_difference(fin - coude) @ av.to_quaternion()
         nouveau[avant] = mat(coude, q2)
         descend(avant, {main})
         nouveau[main] = mat(fin, q_main)
         descend(main, set())
         W.update(nouveau)
+        if membre:
+            PO.vrilles(rig, c, W)
         return (fin - poignet).length
 
     def doigts(self, W, c, formes):
@@ -577,7 +577,7 @@ class Atelier:
             creux, q, coude = cible[:3]
             limite = cible[3] if len(cible) > 3 else None       # angle de poignet à ne pas dépasser (radians)
             depart = dict(W)
-            for _ in range(5 if limite else 1):
+            for _ in range(8):
                 W.update(depart)
                 poignet = creux - q @ rig.paume[c][0]
                 if c == "l" and arme is not None and not porte:
@@ -588,14 +588,17 @@ class Atelier:
                         recul += .005
                     poignet = poignet - axe * recul
                 erreurs[c] = self.bras(W, c, poignet, q, coude)
-                if not limite:
+                # la main pivote autour du point de contact : d'abord la pronation, puis la pliure
+                tourne_ = PO.reste(rig, c, W)
+                if tourne_ is None and limite:
+                    avant_bras = W[f"hand_{c}"].translation - W[f"lowerarm_{c}"].translation
+                    paume_ = W[f"middle_01_{c}"].translation - W[f"hand_{c}"].translation
+                    trop = avant_bras.angle(paume_) - limite
+                    if trop > math.radians(1):
+                        tourne_ = Quaternion(paume_.cross(avant_bras).normalized(), trop)
+                if tourne_ is None:
                     break
-                avant_bras = W[f"hand_{c}"].translation - W[f"lowerarm_{c}"].translation
-                paume_ = W[f"middle_01_{c}"].translation - W[f"hand_{c}"].translation
-                trop = avant_bras.angle(paume_) - limite
-                if trop <= math.radians(1):
-                    break
-                q = Quaternion(paume_.cross(avant_bras).normalized(), trop) @ q       # la main pivote autour du point de contact
+                q = tourne_ @ q
         # les os d'IK suivent ce qu'ils désignent : l'arme, les mains et les pieds (le jeu y plante les pieds)
         for n, m in (("ik_hand_gun", arme), ("ik_hand_r", W["hand_r"]), ("ik_hand_l", W["hand_l"]),
                      ("ik_foot_l", W.get("foot_l")), ("ik_foot_r", W.get("foot_r"))):
@@ -623,8 +626,10 @@ class Atelier:
         limite = self.rig.fiche.get("poignet_d")
         return cible + (math.radians(limite),) if limite and coude else cible
 
-    def au_fut(self, arme, coude=.55):
-        """Main gauche en berceau sous le fût, paume vers le haut, doigts remontant sur le flanc droit."""
+    def au_fut(self, arme, coude=.55, roule=0.0):
+        """Main gauche en berceau sous le fût, paume vers le haut, doigts remontant sur le flanc droit. `roule` : degrés de roulis de l'arme
+        que la main ne suit pas (l'arme tourne dans la paume, le poignet ne peut pas tout prendre)."""
+        arme = mat(arme.translation, arme.to_quaternion() @ Quaternion(X, math.radians(roule)))
         centre, q = self.main_sur("l", self.arme.fut + Vector((0, .008, -.030)), self.rig.fiche.get("doigts_fut", (.50, -.86, .06)),
                                   (-.05, -.12, 1.0))
         cible = arme @ centre, arme.to_quaternion() @ q, (v(.05, .25, -1.0), coude)
@@ -728,8 +733,8 @@ class Atelier:
             fenetre = arme @ self.arme.fenetre
             dehors = qa @ Vector((0, -1, 0))
             ceinture = W["pelvis"].translation + v(.13, -.20, .10) * rig_t
-            q_pince = self.main_sur("r", Vector(), qa @ Vector(self.rig.fiche.get("doigts_charge", (.42, .80, -.20))),
-                                    qa @ Vector(self.rig.fiche.get("paume_charge", (.10, -.25, -1.0))))[1]
+            # la cartouche poussée la paume tournée vers l'intérieur : paume vers le bas, il faudrait 150° de pronation
+            q_pince = self.main_sur("r", Vector(), qa @ Vector((.83, .52, -.22)), qa @ Vector((-.48, .58, -.65)))[1]
             q_poche = Quaternion(AV, math.radians(18)) @ Quaternion(GAUCHE, math.radians(42)) @ W0["hand_r"].to_quaternion()
             n = (k - debut) / cycle
             u = n - math.floor(n)
@@ -756,7 +761,7 @@ class Atelier:
             droite = (pos, q, (v(*self.rig.fiche.get("coude_charge", (-.55, -.75, -.25))), .7 * hors))
             if "poignet_charge" in self.rig.fiche and hors > 0:      # la limite vient avec le geste, sinon la prise saute
                 droite += (math.radians(180 - (180 - self.rig.fiche["poignet_charge"]) * hors),)
-            Wf, e = self.image(L, None, arme, droite, self.au_fut(arme, coude=.55 + .25 * charge), poignee=False)
+            Wf, e = self.image(L, None, arme, droite, self.au_fut(arme, coude=.55 + .25 * charge, roule=30 * charge), poignee=False)
             if hors < 1:
                 self.forme_poignee(Wf, poids=1.0 - hors)
             if pince > 0:
@@ -885,7 +890,7 @@ class Atelier:
             W = rig.monde(locaux[k], corps[k])
             for c in "lr":
                 F, q_ = pieds[k][c]
-                self.bras(W, c, F, q_, None, ("thigh", "calf", "foot"), 0.0)
+                self.bras(W, c, F, q_, None, ("thigh", "calf", "foot"))
                 orteil = f"ball_{c}"
                 repos = rig.repos_local[orteil].to_quaternion()
                 pli = repos.slerp(locaux[k][orteil].to_quaternion(), reg["tangage"])
@@ -941,8 +946,9 @@ class Atelier:
                 @ Quaternion(Y, math.radians(17 + pique * pas)) @ Quaternion(X, math.radians(-14))
             arme = mat(torse + v(.200, -.098, -.248 + rebond * pas) * self.rig.fiche["taille"] + v(*self.rig.fiche.get("ecart_marche", (0, 0, 0))), q)
             coude = v(*self.rig.fiche.get("coude_marche", (-.35, -1.0, -.15))) + AV * .2 * cote
-            droite = self.a_la_poignee(arme)[:2] + ((coude, .85),)            # coude écarté : l'avant-bras passe hors de la crosse
-            W, e = self.image(L, releve, arme, droite, self.au_fut(arme, coude=.3))
+            droite = self.a_la_poignee(arme)[:2] + ((coude, 1.0),)            # coude écarté : l'avant-bras passe hors de la crosse
+            # coudes placés par nous : ceux de la marche d'Epic suivent un bras qui balance, et la prise n'en finit pas de tourner
+            W, e = self.image(L, releve, arme, droite, self.au_fut(arme, coude=1.0))
             yield {"W": W, "arme": arme, "erreurs": e, "levier": 0.0, "epaulee": False}
 
 
@@ -970,6 +976,8 @@ def mesures(atelier, suite):
         prec = [p.copy() for p in pts]
         # le poignet cassé : angle entre l'avant-bras et le métacarpe (au-delà de 60°, la main fait « griffe »)
         for c in "rl":
+            cle = f"pronation_{'d' if c == 'r' else 'g'}_deg"
+            r[cle] = max(r.get(cle, 0), round(abs(PO.pronation(rig, c, W))))
             avant_bras = W[f"hand_{c}"].translation - W[f"lowerarm_{c}"].translation
             angle = math.degrees(avant_bras.angle(W[f"middle_01_{c}"].translation - W[f"hand_{c}"].translation))
             cle = f"poignet_{'d' if c == 'r' else 'g'}_deg"
@@ -1135,6 +1143,13 @@ def main():
             json.dump(bilan, fh, indent=1)
 
     if o.fbx:
+        # aucun clip ne sort si un bras dépasse ce qu'un corps fait : c'est ce qui empêche le défaut de revenir
+        for nom, suite in suites.items():
+            for k, im in enumerate(suite):
+                for c in "rl":
+                    t = PO.pronation(rig, c, im["W"])
+                    if abs(t) > PO.LIMITE + 2:
+                        raise SystemExit(f"REFUS {nom} image {k} : pronation de la main {c} à {t:.0f}° (limite {PO.LIMITE:.0f}°)")
         arm = rig.arm
         for x in [x for x in bpy.data.objects if x != arm and x not in rig.maillages]:
             bpy.data.objects.remove(x)

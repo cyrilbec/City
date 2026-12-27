@@ -107,7 +107,9 @@ def controle():
 
 
 PLAN = [("visee", [0, 20]), ("tirer", [0, 4, 20, 27, 34]), ("recharger", [14, 40, 70, 100, 135]), ("marche", [0, 12, 24, 36])]
-VUES = {"profil": (-300, 40, 120), "trois_quarts": (-190, 250, 160), "gros_plan": (-120, 110, 175), "droite": (-60, -260, 150)}
+# "mains" suit les deux mains de près, pour juger les poignets
+VUES = {"profil": (-300, 40, 120), "trois_quarts": (-190, 250, 160), "gros_plan": (-120, 110, 175), "droite": (-60, -260, 150),
+        "mains": (-90, 85, 35)}
 
 
 def acteur(cls, lieu=(0, 0, 0), rot=None):
@@ -244,6 +246,11 @@ def images():
                 l = unreal.Vector(*lieu)
                 centre = unreal.Vector(0, 25, 135) if vue == "gros_plan" else unreal.Vector(0, 25, 92)
                 cc.set_editor_property("ortho_width", 100.0 if vue == "gros_plan" else 210.0)
+                if vue == "mains":
+                    d_, g_ = (corps.get_socket_transform(n, unreal.RelativeTransformSpace.RTS_WORLD).translation for n in ("hand_r", "hand_l"))
+                    centre = (d_ + g_) * .5
+                    l = centre + unreal.Vector(*lieu)
+                    cc.set_editor_property("ortho_width", 62.0)
                 cam.set_actor_location_and_rotation(l, unreal.MathLibrary.find_look_at_rotation(l, centre), False, False)
                 for _ in range(essais):
                     cc.capture_scene()

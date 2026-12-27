@@ -71,8 +71,8 @@ Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus ba
 ```powershell
 python tools/armes_camille_copie.py
 & "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
-& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 46 --controle --film 8 --fbx
-python tools/armes_base_planche.py 46 camille
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 52 --controle --film 8 --fbx
+python tools/armes_base_planche.py 52 camille
 ```
 
 Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
@@ -105,14 +105,29 @@ Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
 La vitesse du clip est dans son `.json` (`vitesse_cm_s`) : le personnage doit avancer à cette vitesse, ou le rythme de lecture suivre la sienne.
 
 Restes sur Camille : la pointe de la plaque de couche entre de 3 à 4 cm dans la poitrine (tir, visée, début du rechargement) et l'arme de 3 cm dans
-la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. **Torsion des poignets non contrôlée** (seule la pliure l'est) :
-jusqu'à 117° à gauche en visée et au tir, 179° à droite au rechargement, mesurée entre la main et l'avant-bras ; à régler avant d'aller en jeu.
-Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
+la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
+
+47. à 52. Torsion des poignets (`blender/poignets.py`, voir ci-dessous) : jusqu'à 117° à gauche en visée et 180° à droite au rechargement,
+    aujourd'hui 80° au plus (65° en visée et au tir, 72° au rechargement, 69° à la marche). La cartouche se pousse paume vers l'intérieur,
+    l'arme roule un peu dans la main gauche au rechargement, coudes placés par nous à la marche.
+
+### Les bras : la règle commune (`blender/poignets.py`)
+
+À utiliser par **tout geste** d'un personnage aux noms d'os du mannequin : ne pas reprendre l'orientation des bras d'une animation de départ.
+
+- Le coude est une charnière ; l'os `lowerarm` ne tourne pas sur lui-même, la main porte toute la pronation.
+- Pronation ou supination depuis le neutre (pouce en haut) : au-delà de 65° le coude se replace (40° au plus autour de l'axe épaule-poignet),
+  au-delà de 80° la main tourne autour de son point d'appui. `armes_base.py --fbx` **refuse d'exporter** un clip qui dépasse.
+- Une prise impossible se voit à `prise_g_varie_cm` (la main glisse) ou à `saut_cm` : changer l'orientation demandée, pas la limite.
+- En jeu, l'animation de post-traitement du MetaHuman répartit la torsion sur les os de vrille (20 % et 80 % de la rotation de la main sur
+  `lowerarm_twist_02` et `_01` ; -80 % et -20 % de celle du bras sur `upperarm_twist_01` et `_02`) et remplace ce que le clip contient. Elle ne
+  corrige pas une main demandée à 180° : c'est au geste de rester dans les limites. L'aperçu Blender pose les os de vrille aux mêmes parts.
+- Pas encore porté aux autres scripts de gestes (`gestes_animer.py`, `armes_gestes*.py`, `objets_gestes_animer.py`).
 
 ### Voir les gestes habillés dans le moteur
 
 `unreal/scripts/camille_vues.py`, dans la copie d'essai (commandes et pièges de l'éditeur en tête du script) : import avec contrôle des os, puis
-images des quatre gestes sous quatre angles, ou film (`VC_FILM=1`). La copie doit avoir reçu `os_ik.py` comme le jeu. Pour importer un clip dans
+images des quatre gestes sous cinq angles (dont les mains de près), ou film (`VC_FILM=1`, `VC_VUES=mains,trois_quarts`). La copie doit avoir reçu `os_ik.py` comme le jeu. Pour importer un clip dans
 le jeu : mettre le corps de Camille en `retarget_source_asset`.
 
 ## Os d'IK des personnages
