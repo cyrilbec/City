@@ -17,7 +17,19 @@
    "id": "village",
    "nom": "Village du bayou",
    "etat": "posé",
-   "place": "unreal/VieuxCarre/Data/zones.json#bayou",
+   "cle_unreal": "bayou",
+   "place": {
+    "u": 902.0, "v": 1242.0, "z": 0.0, "cap": 0,
+    "emprise": [0, 0, 1000, 800],
+    "eau": true,
+    "sol": "Data/bayou/grille.bin",
+    "creux": 0.6,
+    "fondu": 90,
+    "rayon": 500,
+    "maillages": {"dossier": "/Game/Bayou/Maillages", "debuts": ["sol_", "eau", "village_", "pont", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane"],
+                  "sauf": ["sol_loin"], "sans_collision": ["eau"]},
+    "raccords": [[228, -12], [588, -12], [-12, 340]]
+   },
    "debord_m": 10,
    "origine": {
     "atelier": [

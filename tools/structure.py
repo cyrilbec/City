@@ -3,8 +3,10 @@
     python tools/structure.py                contrôle tout ; code 1 s'il y a une erreur
     python tools/structure.py zones          tableau des zones : rectangle, surface, contenu, état
     python tools/structure.py ou 902 1242    zone, bloc et voisines d'un point de la carte (mètres)
+    python tools/structure.py zones-unreal [--sortie f.json]
+                                             engendre unreal/VieuxCarre/Data/zones.json depuis les fiches (au moment de l'import)
 
-Lecture seule. Un rectangle est fait de blocs entiers de 500 m (tools/carte_blocs.py) : chaque bloc du monde a une zone et une seule.
+Lecture seule, sauf « zones-unreal ». Un rectangle est fait de blocs entiers de 500 m (tools/carte_blocs.py) : chaque bloc du monde a une zone et une seule.
 """
 import json
 import math
@@ -18,6 +20,13 @@ import carte_blocs as B  # noqa: E402
 from commun import donnees  # noqa: E402
 
 MONDE = RACINE / "monde"
+ZONES_UNREAL = RACINE / "unreal/VieuxCarre/Data/zones.json"        # engendré : lu par le jeu (VCZones.h) et unreal/scripts/socle.py
+NOTE_UNREAL = ("ENGENDRÉ par « python tools/structure.py zones-unreal » depuis les fiches monde/zones/*/zone.json : ne pas corriger ici. "
+               "Zones faites à part et posées dans la grande carte (docs/CARTE.md, lot C2). u, v, z : place de l'origine du plan de la zone, "
+               "en mètres dans le repère de la ville ; cap : degrés, sens direct vu de dessus ; emprise : x0, y0, x1, y1 dans le plan de la zone ; "
+               "fondu : largeur où le terrain de la carte rejoint celui de la zone ; rayon : distance à laquelle le contenu est posé ; "
+               "raccords : points du plan d'où partent les chemins vers le réseau de la carte ; sol : grille des hauteurs de la zone ; "
+               "maillages : ceux de sa carte à poser dans L_Monde.")
 
 
 def lire(f):
@@ -72,16 +81,34 @@ def pavage(Z):
 
 
 def place(s):
-    """Place d'un secteur, lue dans l'ancien fichier tant qu'il fait foi : dict u, v, z, cap, emprise ; None si elle n'est pas choisie."""
+    """Place d'un secteur : dict u, v, z, cap, emprise (et le reste de la fiche) ; None si elle n'est pas choisie. La ville renvoie
+    à ses réglages (« fichier#clé ») : son repère est celui d'Unreal."""
     p = s["place"]
     if not isinstance(p, str):
         return p
     f, cle = p.split("#")
-    d = lire(f)
-    d = d["zones"][cle] if "zones" in d else d[cle]
-    if "emprise_terre" in d:                                         # la ville : son repère est celui d'Unreal
-        return {"u": 0.0, "v": 0.0, "z": d["altitude_sol_m"], "cap": 0.0, "emprise": d["emprise_terre"]}
-    return {k: d[k] for k in ("u", "v", "z", "cap", "emprise")}
+    d = lire(f)[cle]
+    return {"u": 0.0, "v": 0.0, "z": d["altitude_sol_m"], "cap": 0.0, "emprise": d["emprise_terre"]}
+
+
+def texte_zones_unreal():
+    """Le contenu de Data/zones.json, tiré des fiches."""
+    corps = ",\n".join('  %s: {\n%s\n  }' % (json.dumps(nom), ",\n".join(
+        "   %s: %s" % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in p.items())) for nom, p in donnees.places().items())
+    return '{\n "note": %s,\n "zones": {\n%s\n }\n}\n' % (json.dumps(NOTE_UNREAL, ensure_ascii=False), corps)
+
+
+def retard_unreal():
+    """Ce qui diffère entre le fichier lu par le jeu et les fiches : liste de phrases, vide s'il est à jour."""
+    ancien = json.loads(ZONES_UNREAL.read_text(encoding="utf-8"))["zones"] if ZONES_UNREAL.is_file() else {}
+    neuf = donnees.places()
+    res = []
+    for nom in sorted(set(ancien) | set(neuf)):
+        a, b = ancien.get(nom), neuf.get(nom)
+        if a != b:
+            res.append("%s (%s)" % (nom, "absent du fichier" if a is None else "absent des fiches" if b is None else
+                                    ", ".join(sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k)))))
+    return res
 
 
 def ville_vers_carte(u, w):
@@ -183,6 +210,12 @@ def controle_secteurs(Z):
                     err.append("%s : greffon absent, %s" % (ou, g))
             if (s["etat"] == "posé") != (s["place"] is not None):
                 err.append("%s : « posé » et « place » se contredisent" % ou)
+            if isinstance(s["place"], dict):
+                if not s.get("cle_unreal"):
+                    err.append("%s : « cle_unreal » manque, le secteur n'irait pas dans Data/zones.json" % ou)
+                sol = s["place"].get("sol")
+                if sol and not (RACINE / "unreal/VieuxCarre" / sol).is_file():
+                    err.append("%s : grille du sol absente, %s" % (ou, sol))
             if s["place"] is None:
                 x0, y0, x1, y1 = z["boites"][0]
                 a, b = s["taille_m"]
@@ -200,6 +233,11 @@ def controle_secteurs(Z):
                 err += schema("contenu.schema.json", json.loads(f.read_text(encoding="utf-8")), ou)
             elif z["migration"] == "faite":
                 err.append("%s : zone migrée sans son contenu %s" % (ou, f.name))
+    cles = [s["cle_unreal"] for z in Z for s in z["secteurs"] if s.get("cle_unreal")]
+    err += ["« cle_unreal » en double : %s" % c for c in set(cles) if cles.count(c) > 1]
+    retard = retard_unreal()
+    if retard:
+        note.append("Data/zones.json (lu par le jeu) est en retard sur les fiches : %s ; « zones-unreal » au moment de l'import" % " ; ".join(retard))
     if not monde:
         note.append("out/carte/monde.json absent : emprises non contrôlées (python tools/carte_monde.py)")
     return err, note
@@ -280,6 +318,10 @@ if __name__ == "__main__":
         ou(float(a[1]), float(a[2]))
     elif a[:1] == ["zones"]:
         tableau()
+    elif a[:1] == ["zones-unreal"] and (len(a) == 1 or len(a) == 3 and a[1] == "--sortie"):
+        f = Path(a[2]) if len(a) == 3 else ZONES_UNREAL
+        f.write_text(texte_zones_unreal(), encoding="utf-8", newline="\n")
+        print("%s : %s" % (f, ", ".join(donnees.places())))
     elif a:
         sys.exit(__doc__)
     else:

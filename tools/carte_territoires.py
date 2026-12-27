@@ -5,7 +5,7 @@
 
 Étendue : le milieu de chaque case de out/carte/monde.npz et la correspondance ZONE_DE de carte_blocs.py ; le Garden District, qui n'a
 pas de milieu à lui, est le couloir de son avenue. Contours lissés : les vraies limites sont des fondus de 500 à 800 m.
-Cadres « posé » : emprises de unreal/VieuxCarre/Data/zones.json et du Vieux Carré (monde/commun/socle.json).
+Cadres « posé » : emprises des fiches monde/zones/*/zone.json et du Vieux Carré (monde/commun/socle.json).
 AILLEURS se tient à la main : zones détaillées qui ont encore leur propre carte Unreal.
 """
 import json
@@ -34,8 +34,7 @@ DECALE = {1: (1800, 500), 3: (0, 350), 5: (-100, 250), 11: (-600, 300), 10: (300
 M = json.loads((SORTIE / "monde.json").read_text(encoding="utf-8"))
 G = np.load(SORTIE / "monde.npz")
 CFG = donnees.socle()["vieux_carre"]
-POSEES = {k: v for k, v in json.loads((RACINE / "unreal/VieuxCarre/Data/zones.json").read_text(encoding="utf-8"))["zones"].items() if v.get("actif")}
-NUM_POSEE = {"bayou": 10, "garden": 13}            # par nom : le « numero » de zones.json n'est pas celui des profils
+POSEES = [v for v in donnees.places().values() if v["actif"]]
 NOMS = {z["num"]: z["nom"] for z in M["zones"]}
 X0, Y0, X1, Y1 = M["boite"]
 PAS = M["pas"]
@@ -57,7 +56,7 @@ def emprise(Z):
 
 def cadres():
     """{numéro de zone: coins sur la carte} de ce qui est détaillé et posé dans L_Monde."""
-    res = {NUM_POSEE[k]: emprise(Z) for k, Z in POSEES.items()}
+    res = {Z["numero"]: emprise(Z) for Z in POSEES}
     x0, y0, x1, y1 = CFG["emprise_terre"]
     if CFG["actif"]:
         res[14] = [ville_vers_carte(*p) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]

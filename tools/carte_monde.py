@@ -3,6 +3,7 @@ lacs, mer, milieux fondus, routes et voie ferrée qui suivent le terrain, bâti 
 
     python tools/carte_monde.py                  écrit out/carte/monde.npz et out/carte/monde.json
     python tools/carte_monde.py --apercu x.png   et un aperçu ombré rapide (sans Blender)
+    python tools/carte_monde.py --sortie <dossier>   essai : écrit ailleurs, out/carte reste en place
 
 Repère : mètres, x vers l'est, y vers le nord, z vers le haut, mer à 0. Suite : tools/carte_rendu.py (Blender),
 puis tools/carte_habillage.py (noms, cartouche, légende). Graines fixes : même carte à chaque fois.
@@ -31,7 +32,7 @@ from carte_blocs import ZONE_DE  # noqa: E402
 from commun import donnees  # noqa: E402
 
 RACINE = Path(__file__).resolve().parent.parent
-SORTIE = RACINE / "out" / "carte"
+SORTIE = Path(sys.argv[sys.argv.index("--sortie") + 1]) if "--sortie" in sys.argv else RACINE / "out" / "carte"
 
 X0, X1, Y0, Y1 = -8300.0, 8500.0, -6900.0, 7400.0
 PAS = 6.4                                              # mètres par case
@@ -981,7 +982,8 @@ lieu("oiseaux", "Bird Island", oiseaux, 11, True)
 p, n = bord_fleuve(-1500)
 maison = p + n * 560
 lieu("allee", "The Long Oak Walk", maison, 12, True)
-lieu("voute", "Streetcar Arbor", le_long(GD, GDs, 420, 205)[0], 13, True)
+# la voûte est dans le quartier posé : sa place est celle de son point d'intérêt (monde/zones/13_garden_district/lieux.json)
+lieu("voute", "Streetcar Arbor", next(p["xy"] for p in donnees.points_interet() if p["id"] == "voute"), 13, True)
 lieu("cathedrale", "St. Louis Cathedral", CATHEDRALE, 14, True)
 phare = terre_proche(7.45, -1.8, 100)
 lieu("phare", "The Great Light", phare, 15, True)

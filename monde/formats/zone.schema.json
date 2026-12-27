@@ -91,8 +91,13 @@
        "posé"
       ]
      },
+     "cle_unreal": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Nom du secteur dans Data/zones.json et dans les greffons ; obligatoire si « place » est un objet."
+     },
      "place": {
-      "description": "Origine du secteur : {u, v, z, cap, emprise} dans le repère de la ville, ou « fichier#clé » tant que l'ancien fichier fait foi ; null : pas encore choisie.",
+      "description": "Où le plan du secteur se pose dans la grande carte, repère de la ville : la seule source de Data/zones.json (python tools/structure.py zones-unreal). « fichier#clé » : la ville, dont le repère est celui d'Unreal ; null : pas encore choisie.",
       "anyOf": [
        {
         "type": "null"
@@ -102,13 +107,36 @@
        },
        {
         "type": "object",
-        "required": [
-         "u",
-         "v",
-         "z",
-         "cap",
-         "emprise"
-        ]
+        "additionalProperties": false,
+        "required": ["u", "v", "z", "cap", "emprise", "creux", "fondu"],
+        "properties": {
+         "actif": {"type": "boolean", "description": "false : ni la carte ni le jeu ne tiennent compte du secteur. Absent : true."},
+         "u": {"type": "number"},
+         "v": {"type": "number"},
+         "z": {"type": "number"},
+         "cap": {"type": "number", "description": "Degrés, sens direct vu de dessus."},
+         "emprise": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "x0, y0, x1, y1 dans le plan du secteur."},
+         "eau": {"type": "boolean", "description": "Le secteur a ses eaux : celles de la carte rejoignent son niveau."},
+         "sol": {"type": "string", "description": "Grille des hauteurs, chemin depuis unreal/VieuxCarre."},
+         "creux": {"type": "number", "minimum": 0, "description": "De combien le terrain de la carte passe sous le secteur."},
+         "fondu": {"type": "number", "exclusiveMinimum": 0, "description": "Largeur où le terrain de la carte rejoint celui du secteur."},
+         "rayon": {"type": "number", "description": "Distance à l'emprise à laquelle le contenu est posé en jeu."},
+         "maillages": {
+          "type": "object",
+          "required": ["dossier", "debuts"],
+          "properties": {
+           "dossier": {"type": "string"},
+           "debuts": {"type": "array", "items": {"type": "string"}},
+           "sauf": {"type": "array", "items": {"type": "string"}},
+           "sans_collision": {"type": "array", "items": {"type": "string"}}
+          }
+         },
+         "raccords": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "description": "Points du plan d'où partent les chemins de terre vers le réseau de la carte."
+         }
+        }
        }
       ]
      },

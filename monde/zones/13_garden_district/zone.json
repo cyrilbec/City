@@ -17,7 +17,17 @@
    "id": "avenue",
    "nom": "Avenue, manoirs et tramway",
    "etat": "posé",
-   "place": "unreal/VieuxCarre/Data/zones.json#garden",
+   "cle_unreal": "garden",
+   "place": {
+    "u": -738.39, "v": 1489.10, "z": 8.3, "cap": -21.827,
+    "emprise": [-268, -136, 272, 125],
+    "eau": false,
+    "creux": 0.25,
+    "fondu": 100,
+    "rayon": 500,
+    "raccords": [],
+    "maillages": {"dossier": "/Game/Bayou/Maillages", "debuts": ["gd_monde_"]}
+   },
    "debord_m": 0,
    "origine": {
     "atelier": [

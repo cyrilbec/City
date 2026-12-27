@@ -203,8 +203,9 @@ Preuve à la fin de C1 : un hameau d’essai ajouté par sa seule fiche, durée 
 
 ### Zones faites à part et posées dans la grande carte (C2)
 
-Une zone garde son plan et son greffon ; `unreal/VieuxCarre/Data/zones.json` dit où elle se trouve dans `L_Monde` (`VCZones.h`).
-Sur sa propre carte, rien ne change. **La carte se plie à la zone**, comme au Vieux Carré :
+Une zone garde son plan et son greffon ; sa place dans `L_Monde` est dans sa fiche `monde/zones/<NN>/zone.json` (`secteurs[].place`, clé `cle_unreal`).
+`unreal/VieuxCarre/Data/zones.json`, lu par le jeu (`VCZones.h`), en est **engendré** (`python tools/structure.py zones-unreal`, au moment de l'import) :
+ne pas le corriger à la main. Sur sa propre carte, rien ne change. **La carte se plie à la zone**, comme au Vieux Carré :
 
 | Clé | Effet |
 |---|---|
@@ -215,8 +216,11 @@ Sur sa propre carte, rien ne change. **La carte se plie à la zone**, comme au V
 | `rayon` | distance à laquelle le greffon pose le contenu (retiré ou mis en sommeil au-delà) |
 | `raccords` | points d'où partent les chemins vers le réseau |
 
-Après un changement de la fiche : `python tools/socle.py --a-blanc`, puis `python tools/socle.py --unreal`. Le ciel, l'heure et la
-météo sont ceux de la ville ; une zone ne garde que ses lampes et ses scènes. Voyage rapide : le menu reste dans `L_Monde` pour les zones posées.
+Depuis le 27/12 (M4a), le terrain n'est mis au sol de la ville que sous la ville et sous les zones à grille (`sol`) ; sous une zone plate (l'avenue) il
+reste à `z - creux`, au lieu de tomber à -0,6 m.
+
+Après un changement de la fiche : `python tools/socle.py --a-blanc`, puis, au moment de l'import, `python tools/structure.py zones-unreal` et `python tools/socle.py --unreal`.
+Le ciel, l'heure et la météo sont ceux de la ville ; une zone ne garde que ses lampes et ses scènes. Voyage rapide : le menu reste dans `L_Monde` pour les zones posées.
 
 ### Points d'intérêt
 

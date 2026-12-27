@@ -16,6 +16,8 @@
   "depart": "depart"
  },
  "unreal/VieuxCarre/Data/fleuve/fleuve.json": {
+  "matiere_sol": "propre",
+  "voute": "propre",
   "copies": "poses",
   "regles": "poses",
   "boites": "collisions",
@@ -41,6 +43,9 @@
   "rive": "traces"
  },
  "unreal/VieuxCarre/Data/montagne/montagne.json": {
+  "matiere_sol": "propre",
+  "lac": "propre",
+  "recherche_sol": "propre",
   "copies": "poses",
   "boites": "collisions",
   "lampes": "lampes",

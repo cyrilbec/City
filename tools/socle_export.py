@@ -168,11 +168,9 @@ class Socle:
         s.vc_theta = ang - v["cap_cathedrale_ville_rad"]
         s.vc_c_carte, s.vc_c_ville = np.array((cx, cy)), np.array(v["cathedrale_ville"])
 
-    # ------------------------------------------------------------- zones faites à part (Data/zones.json) : la carte se plie à elles
+    # ------------------------------------------------------------- zones faites à part (monde/zones/*/zone.json) : la carte se plie à elles
     def _zones(s):
-        f = RACINE / "unreal" / "VieuxCarre" / "Data" / "zones.json"
-        d = json.loads(f.read_text(encoding="utf-8"))["zones"] if f.exists() else {}
-        s.zones = [dict(v, id=k) for k, v in d.items() if v.get("actif")]
+        s.zones = [dict(v, id=k) for k, v in donnees.places().items() if v["actif"]]
         for Z in s.zones:
             if Z.get("sol"):                                    # grille des hauteurs de la zone (cm, pas en cm)
                 b = (RACINE / "unreal" / "VieuxCarre" / Z["sol"]).read_bytes()
@@ -264,15 +262,18 @@ class Socle:
         dx, dy = x - s.vc_c_carte[0], y - s.vc_c_carte[1]
         return s.vc_c_ville[0] + ca * dx - sa * dy, s.vc_c_ville[1] + sa * dx + ca * dy
 
+    def dans_ville(s, x, y, cle="emprise_terre", marge=0.0):
+        """Dans l'emprise de la ville seule."""
+        u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
+        x0, y0, x1, y1 = s.cfg["vieux_carre"][cle]
+        return (u > x0 - marge) & (u < x1 + marge) & (w > y0 - marge) & (w < y1 + marge)
+
     def dans_emprise(s, x, y, cle="emprise_terre", marge=0.0):
         """Dans l'emprise de la ville, ou d'une zone posée (rien de la carte n'y est construit)."""
-        v = s.cfg["vieux_carre"]
         zones = s.dans_zones(x, y, cle == "emprise_eau", marge)
-        if not v["actif"]:
+        if not s.cfg["vieux_carre"]["actif"]:
             return zones
-        u, w = s.vers_ville(np.asarray(x, float), np.asarray(y, float))
-        x0, y0, x1, y1 = v[cle]
-        return (u > x0 - marge) & (u < x1 + marge) & (w > y0 - marge) & (w < y1 + marge) | zones
+        return s.dans_ville(x, y, cle, marge) | zones
 
     def abaisse(s, z, x, y):
         """Autour du Vieux Carré (au niveau du fleuve, derrière sa levée), tout descend en pente douce vers le sol de la ville."""
@@ -747,7 +748,12 @@ class Socle:
         for Z in s.zones:                                                      # sous une zone : son sol, eau comprise
             h = np.where(s.dist_zone(Z, X, Y) <= 0, s.sol_zone(Z, X, Y) - s.creux_zone(Z, X, Y), h)
         if s.cfg["vieux_carre"]["actif"]:
-            sous = s.dans_emprise(X, Y)
+            # la ville, et les zones à relief propre (le bayou, dont le sol reste comme avant : à revoir au lot M6). Une zone
+            # plate garde le sien, posé ci-dessus : au niveau de la ville, elle était au bord d'une fosse
+            sous = s.dans_ville(X, Y)
+            for Z in s.zones:
+                if "grille" in Z:
+                    sous = sous | (s.dist_zone(Z, X, Y) <= 0)
             h = np.where(sous, s.cfg["vieux_carre"]["altitude_sol_m"], h)
         hz = h
         gy, gx = np.gradient(hz, pas)

@@ -58,6 +58,19 @@ Les fichiers lourds restent hors du dépôt (`assets/`, `out/`, `Content/`) ; le
 `correspondance.json` donne la section d'arrivée de chacune des clés de `garden.json`, `fleuve.json`, `montagne.json` et `bayou/plan.json` ; une clé oubliée est
 une erreur. Trois fiches d'exemple sont dans `monde/catalogue/` (fabriqué, calculé, externe).
 
+### La place d'un secteur posé dans `L_Monde` (M4a, 27/12)
+
+**La fiche de zone fait foi** : `secteurs[].place` de `monde/zones/<NN>/zone.json` (origine `u`, `v`, `z`, `cap`, emprise, `fondu`, `creux`, maillages,
+raccords…) avec `cle_unreal` (`bayou`, `garden`). Les outils Python la lisent par `donnees.places()`, le numéro de zone vient de la fiche.
+`unreal/VieuxCarre/Data/zones.json`, lu en direct par le jeu et par `unreal/scripts/socle.py`, est **engendré** : ne plus le corriger à la main.
+
+```bash
+python tools/structure.py zones-unreal --sortie <fichier>   # essai : écrit ailleurs
+python tools/structure.py zones-unreal                      # écrit Data/zones.json : seulement au moment de l'import
+```
+
+Tant que l'import n'a pas eu lieu, `python tools/structure.py` signale par une note (pas une erreur) les champs en retard.
+
 ## Raccords : les quartiers s'adaptent à la grande carte
 
 Décidé par l'utilisateur le 27/12/2026, après la mesure des écarts : « adapte l'existant lors de la migration » (remplace la règle inverse, écrite plus tôt le même
@@ -74,12 +87,24 @@ Mesuré sur le plan le 27/12 (rien n'est encore modifié ; places à valider sur
 | Secteur | Adaptation du quartier | Mesures |
 |---|---|---|
 | Ville (14), village (10) | place inchangée ; bords à contrôler | |
-| Avenue (13) | **place validée par l'utilisateur le 27/12** : cap 0° sur la carte, origine du plan en (1220, -2876), soit u = -733,93, v = 1500,24, cap = -21,827°, z = 8,3 m dans le repère de la ville (`Data/zones.json`, à n'écrire qu'à l'import) | avenue à moins de 8 m de la route sur ses 540 m ; sol de la carte de 7,6 à 8,6 m sous l'avenue, de 5,7 à 8,9 m sur le pourtour ; le chemin du nord débouche au bout ouest ; à déplacer : « Watermelon Stand », 50 plantes provisoires |
+| Avenue (13) | **place validée par l'utilisateur le 27/12** (l'avenue sur la route) : cap 0° sur la carte, origine du plan en (1220, -2888), soit u = -738,39, v = 1489,10, cap = -21,827°, z = 8,3 m dans le repère de la ville ; inscrite dans la fiche de zone, pas encore importée (M4a) | route à +0,35 m de l'axe de x = -150 à +272 ; au bout ouest elle arrive en biais (4 à 7°) : 1,6 m au sud de l'axe au bout du pavé (x = -215), 6,9 m à la limite de l'emprise (x = -268) ; terrain continu sous la route et sur le pourtour ; chemin du nord au bout ouest |
 | Route du fleuve (12) | proposée : cap 180°, origine vers (-2200, -3883) ; `rive`, `digue`, `route` et `relief` de `fleuve_plan.py` lus sur la carte | berge à 35 m d'écart moyen, 63 m au plus ; sol de la carte 7 m plus haut (médiane) ; route de la carte 670 à 1160 m plus au nord : la route de la digue s'y relie par une bretelle |
 | Lac aux Corbeaux (4) | proposée : cap 20°, sur le lac de la carte vers (1010, 2388) ; `base`, `LAC`, cours d'eau, chute, sentiers et lieux de `montagne_plan.py` refaits sur le relief de la carte | lac de la carte de 964 x 680 m contre 540 x 300 m ; relief à 43 m d'écart moyen ; chute à amener au haut lieu de la carte (499, 2937) |
 
-Les points d'intérêt du Garden District décrivent le quartier : ils suivent sa nouvelle place. La bretelle de la route du fleuve est le seul ajout prévu à la carte,
-à faire dans son générateur.
+Les points d'intérêt du Garden District décrivent le quartier : dans `lieux.json`, ils sont sur leurs vrais emplacements de `garden.json`,
+transformés par la place de la fiche (marchande, porte de service et remise, pas construites, placées d'après leur description). La bretelle de la
+route du fleuve est le seul ajout prévu à la carte, à faire dans son générateur.
+
+Ce qui distingue la grande carte de la carte à part du quartier (`tools/gd_abords.py`, rien n'y change sur cette dernière) :
+- la dalle d'herbe de `gd_rue` s'arrête à l'emprise ; le pourtour jusqu'à l'horizon est `gd_herbe_loin` (copies « `_loin` » : sautées dans `L_Monde`) ;
+- les bouchons des murs invisibles en travers de l'avenue (x = ±201, y de -24,6 à -0,1) sont listés dans `boites_hors_monde` (rangs dans `boites`) et
+  sautés dans `L_Monde` ; les autres murs « limites du quartier » (nord, sud, reste des côtés) y restent ;
+- `gd_monde_bouts` (pentes aux deux bouts et lit de pavés sous les rails) n'est posé que dans `L_Monde`, par `unreal/scripts/socle.py`
+  (« maillages » de la fiche).
+
+**À faire avant ou pendant l'import** : compiler `VCGarden` (modification posée le 27/12, pas encore compilée ; sans elle, rien ne casse, mais la grande carte
+garde la dalle qui dépasse et les murs en travers) ; `blender -b --factory-startup -P tools/gd_export.py` puis `python unreal/scripts/garden.py` ;
+importer les maillages `gd_rue`, `gd_herbe_loin`, `gd_monde_bouts` ; puis la carte, `zones-unreal` et le socle.
 
 ## Migration, lot par lot
 

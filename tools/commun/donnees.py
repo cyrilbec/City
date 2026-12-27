@@ -1,8 +1,9 @@
 """Données du monde (monde/) : la seule porte d'accès. Pur Python, sert aussi au Python d'Unreal ; aucun effet à l'import.
 
     from commun import donnees
-    donnees.villages(), donnees.points_interet(), donnees.profils(), donnees.socle(), ...
+    donnees.villages(), donnees.points_interet(), donnees.profils(), donnees.places(), donnees.socle(), ...
 
+    monde/zones/<NN_nom>/zone.json       fiche de la zone ; la place de ses secteurs posés (docs/STRUCTURE.md)
     monde/zones/<NN_nom>/ambiance.json   profil de la zone
     monde/zones/<NN_nom>/lieux.json      {"villages": [...], "points": [...]} : ceux dont la position tombe dans la zone
     monde/commun/                        réglages communs, zones ajoutées, îles du large, blocs précisés (blocs/<ID>.json)
@@ -74,6 +75,20 @@ def ecrire_lieux(cle, liste):
             f.write_text("{\n" + blocs + "\n}\n", encoding="utf-8", newline="\n")
         elif f.exists():
             f.unlink()
+
+
+# ---------------------------------------------------------------- places des secteurs posés à part
+def places():
+    """{nom: place} des secteurs qui ont leur plan à eux et sont posés dans la grande carte, dans l'ordre des zones. Le nom est
+    « cle_unreal » (celui des greffons et de Data/zones.json), « numero » celui de la zone ; le reste vient de « place »."""
+    res = {}
+    for f in sorted(ZONES.glob("*/zone.json")):
+        z = _lire(f)
+        for s in z["secteurs"]:
+            p = s["place"]
+            if s.get("cle_unreal") and isinstance(p, dict):
+                res[s["cle_unreal"]] = {"actif": p.get("actif", True), "numero": z["numero"]} | p
+    return res
 
 
 # ---------------------------------------------------------------- ambiances et blocs

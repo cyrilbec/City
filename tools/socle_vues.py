@@ -25,7 +25,9 @@ import numpy as np
 RACINE = Path(__file__).resolve().parent.parent
 os.environ.setdefault("VC_VERROUS", str(RACINE / "out" / "verrous"))
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+sys.path.insert(0, str(RACINE / "tools"))
 import perf  # noqa: E402
+from commun import donnees  # noqa: E402
 
 CARTE = RACINE / "out" / "carte"
 # nom : (x, y, x regardé, y regardé, hauteur m, tangage)
@@ -42,10 +44,6 @@ VUES = {
     "plages": (5900, -1350, 7450, -1800, 12.0, -6),         # la mer et le phare
     "survol": (2200, -4600, 1800, -3200, 350.0, -20),       # la ville et ses abords vus de haut
     "panorama": (-550, -3200, -550, 1500, 600.0, -12),      # la carte vers le nord
-    # Garden District posé dans la grande carte (Data/zones.json) : sur l'avenue, et en arrivant de la campagne
-    "garden": (879.6, -3150.0, 919.2, -3155.7, 1.7, -2),
-    "garden_abord": (601.2, -3119.1, 700.1, -3133.4, 2.5, -4),
-    "garden_haut": (551.8, -3251.5, 899.8, -3149.9, 90.0, -16),
     # bayou posé dans la grande carte : en arrivant par le sud, au village, vu de haut
     "zbayou_abord": (3061.2, -2459.8, 3031.4, -2385.6, 2.0, -4),
     "zbayou_village": (3189.2, -2236.2, 3200.3, -2183.3, 2.0, -6),
@@ -56,6 +54,30 @@ VUES = {
     "neiges_pres": (77, 3288, -750, 5050, 1.7, -30),
     "bayou_pres": (2665, -1614, 2900, -1500, 1.7, -30),
 }
+
+# vues d'une zone posée, dans son plan : la place vient de sa fiche (monde/zones/*/zone.json), elles la suivent
+# nom : (zone, x, y, x regardé, y regardé, hauteur m, tangage)
+VUES_ZONES = {
+    # Garden District : sur l'avenue, en arrivant de la campagne par l'ouest, vu de haut
+    "garden": ("garden", -20, -3, 20, -3, 1.7, -2),
+    "garden_abord": ("garden", -300, -12, -200, -12, 2.5, -4),
+    "garden_haut": ("garden", -330, -150, 0, 0, 90.0, -16),
+}
+
+
+def vues_zones(theta, c_carte, c_ville):
+    """VUES_ZONES en coordonnées de la carte, avec en plus le sol de la zone."""
+    res = {}
+    for nom, (cle, x, y, tx, ty, haut, tangage) in VUES_ZONES.items():
+        P = donnees.places()[cle]
+        a = math.radians(P["cap"])
+        pts = []
+        for i, j in ((x, y), (tx, ty)):
+            u = P["u"] + i * math.cos(a) - j * math.sin(a) - c_ville[0]
+            v = P["v"] + i * math.sin(a) + j * math.cos(a) - c_ville[1]
+            pts += [c_carte[0] + u * math.cos(theta) - v * math.sin(theta), c_carte[1] + u * math.sin(theta) + v * math.cos(theta)]
+        res[nom] = (*pts, haut, tangage, P["z"])
+    return res
 
 
 def sol(x, y, monde, boite, pas):
@@ -73,11 +95,14 @@ def lieux():
     R = man["repere"]
     c, s = math.cos(-R["theta"]), math.sin(-R["theta"])
     res = {}
-    for nom, (x, y, tx, ty, haut, tangage) in VUES.items():
+    vues = {n: (*q, None) for n, q in VUES.items()}
+    vues.update(vues_zones(R["theta"], R["c_carte"], R["c_ville"]))
+    for nom, (x, y, tx, ty, haut, tangage, plancher) in vues.items():
         dx, dy = x - R["c_carte"][0], y - R["c_carte"][1]
         X, Y = 100 * (R["c_ville"][0] + c * dx - s * dy), -100 * (R["c_ville"][1] + s * dx + c * dy)
         lacet = math.degrees(R["theta"] - math.atan2(ty - y, tx - x))
-        z = 100 * sol(x, y, monde, m["boite"], m["pas"])
+        z = sol(x, y, monde, m["boite"], m["pas"])
+        z = 100 * (z if plancher is None else max(z, plancher))           # sous une zone, le sol du jeu est le sien, pas celui de la carte
         res[nom] = dict(lieu=(X, Y, z + 150, lacet), camera=[X, Y, z + 100 * haut, lacet, tangage, 80], tangage=tangage, tour=0)
     # dans la ville (repère d'Unreal du Vieux Carré) : mêmes points que les mesures de la ville
     for nom in ("bourbon", "jackson", "berge"):
