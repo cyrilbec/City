@@ -69,13 +69,18 @@ def scalaire(cles, t):
 PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.032, .068), "creux": (.078, -.006),
                     "taille": 1.0, "fut": 1.0, "tete": .082, "buste": .10, "sortie": "", "coude_d": (-.30, -.50, -.82),
                     "hausse_epaule": 5, "regard": None, "plaque": (0,)},
-          "camille": {"base": "base_camille", "corps": "corps.fbx", "oeil": (.0813, -.030, .0595), "creux": (.060, -.018),
+          "camille": {"base": "base_camille", "corps": "corps.fbx", "oeil": (.0813, -.030, .0595), "creux": (.052, -.035),
                       "taille": .87, "fut": .65, "tete": .076, "buste": .085, "sortie": "camille",
                       # coude droit plus écarté (poitrine) ; l'arme portée par la main gauche, qui ne glisse donc jamais dessus
                       "coude_d": (-.26, -.66, -.70), "porte_gauche": True, "visage": "visage.fbx",
-                      "hausse_epaule": 15, "regard": 12, "plaque": (-.05, -.025, 0, .025),
+                      "hausse_epaule": 6, "epaule_g": 9, "regard": 12,      # épaules ménagées : à 15° la clavicule montait à 41° et l'œil ratait la mire
+                       "plaque": (-.05, -.025, 0, .025),
                       # l'arme un peu écartée (devant, gauche, haut) : sinon la crosse entre dans la hanche et les côtes
-                      "ecart_marche": (.04, -.06, -.02), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04)}}
+                      "ecart_marche": (.04, -.06, -.02), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04),
+                      # poignets (degrés au plus entre avant-bras et métacarpe) : à 80-100° la main faisait la griffe
+                      "poignet_d": 65, "poignet_charge": 45, "poignet_fut": 55, "doigts_fut": (.75, -.66, .06),
+                      # la pince qui pousse la cartouche, doigts souples (pouce, index, majeur, annulaire, auriculaire)
+                      "pince": ((6, 14, 10), (18, 28, 20), (26, 36, 24), (32, 42, 28), (38, 46, 30))}}
 
 # ---------------------------------------------------------------- squelette et clips
 
@@ -542,10 +547,10 @@ class Atelier:
             portee = (W["lowerarm_l"].translation - S).length + (W["hand_l"].translation - W["lowerarm_l"].translation).length - .012
             bras_tendu = gauche[0] - gauche[1] @ rig.paume["l"][0] - S
             if bras_tendu.length > portee:
-                # bras trop court : l'épaule gauche s'avance d'abord (jusqu'à 16°), l'arme ne recule que pour le reste
+                # bras trop court : l'épaule gauche s'avance d'abord (`epaule_g` degrés au plus), l'arme ne recule que pour le reste
                 C_ = W["clavicle_l"].translation
                 levier = S - C_
-                angle = min((bras_tendu.length - portee) / max(levier.length, .05), math.radians(16))
+                angle = min((bras_tendu.length - portee) / max(levier.length, .05), math.radians(rig.fiche.get("epaule_g", 16)))
                 q_ = Quaternion(levier.cross(bras_tendu).normalized(), angle)
                 epaule_g = {"clavicle_l"}
                 for n_ in rig.ordre:
@@ -563,18 +568,32 @@ class Atelier:
         for c, cible in (("r", droite), ("l", gauche)):
             if cible is None:
                 continue
-            creux, q, coude = cible
-            poignet = creux - q @ rig.paume[c][0]
-            if c == "l" and arme is not None and not porte:
-                S = W["upperarm_l"].translation
-                portee = (W["lowerarm_l"].translation - S).length + (W["hand_l"].translation - W["lowerarm_l"].translation).length - .012
-                axe, recul = arme.to_quaternion() @ X, 0.0
-                while (poignet - axe * recul - S).length > portee and recul < .10:
-                    recul += .005
-                poignet = poignet - axe * recul
-            erreurs[c] = self.bras(W, c, poignet, q, coude)
-        for n, m in (("ik_hand_gun", arme), ("ik_hand_r", W["hand_r"]), ("ik_hand_l", W["hand_l"])):
-            if n in W:
+            creux, q, coude = cible[:3]
+            limite = cible[3] if len(cible) > 3 else None       # angle de poignet à ne pas dépasser (radians)
+            depart = dict(W)
+            for _ in range(5 if limite else 1):
+                W.update(depart)
+                poignet = creux - q @ rig.paume[c][0]
+                if c == "l" and arme is not None and not porte:
+                    S = W["upperarm_l"].translation
+                    portee = (W["lowerarm_l"].translation - S).length + (W["hand_l"].translation - W["lowerarm_l"].translation).length - .012
+                    axe, recul = arme.to_quaternion() @ X, 0.0
+                    while (poignet - axe * recul - S).length > portee and recul < .10:
+                        recul += .005
+                    poignet = poignet - axe * recul
+                erreurs[c] = self.bras(W, c, poignet, q, coude)
+                if not limite:
+                    break
+                avant_bras = W[f"hand_{c}"].translation - W[f"lowerarm_{c}"].translation
+                paume_ = W[f"middle_01_{c}"].translation - W[f"hand_{c}"].translation
+                trop = avant_bras.angle(paume_) - limite
+                if trop <= math.radians(1):
+                    break
+                q = Quaternion(paume_.cross(avant_bras).normalized(), trop) @ q       # la main pivote autour du point de contact
+        # les os d'IK suivent ce qu'ils désignent : l'arme, les mains et les pieds (le jeu y plante les pieds)
+        for n, m in (("ik_hand_gun", arme), ("ik_hand_r", W["hand_r"]), ("ik_hand_l", W["hand_l"]),
+                     ("ik_foot_l", W.get("foot_l")), ("ik_foot_r", W.get("foot_r"))):
+            if n in W and m is not None:
                 W[n] = m.copy()
         self.forme_fut(W, arme if gauche is not None else None)
         if droite is not None and poignee:
@@ -594,12 +613,17 @@ class Atelier:
         ql = Quaternion(Y, math.radians(angle))
         centre = a.levier_pivot + ql @ (centre - a.levier_pivot)
         q = Quaternion(Y, math.radians(angle * .72)) @ q
-        return arme @ centre, arme.to_quaternion() @ q, (v(*self.rig.fiche["coude_d"]), coude) if coude else None
+        cible = arme @ centre, arme.to_quaternion() @ q, (v(*self.rig.fiche["coude_d"]), coude) if coude else None
+        limite = self.rig.fiche.get("poignet_d")
+        return cible + (math.radians(limite),) if limite and coude else cible
 
     def au_fut(self, arme, coude=.55):
         """Main gauche en berceau sous le fût, paume vers le haut, doigts remontant sur le flanc droit."""
-        centre, q = self.main_sur("l", self.arme.fut + Vector((0, .008, -.030)), (.50, -.86, .06), (-.05, -.12, 1.0))
-        return arme @ centre, arme.to_quaternion() @ q, (v(.05, .25, -1.0), coude)
+        centre, q = self.main_sur("l", self.arme.fut + Vector((0, .008, -.030)), self.rig.fiche.get("doigts_fut", (.50, -.86, .06)),
+                                  (-.05, -.12, 1.0))
+        cible = arme @ centre, arme.to_quaternion() @ q, (v(.05, .25, -1.0), coude)
+        limite = self.rig.fiche.get("poignet_fut")
+        return cible + (math.radians(limite),) if limite else cible
 
     def forme_poignee(self, W, poids=1.0, index=True):
         d = [("middle", (52, 66, 42), poids), ("ring", (58, 70, 42), poids), ("pinky", (64, 72, 42), poids), ("thumb", (10, 22, 26), poids)]
@@ -698,7 +722,8 @@ class Atelier:
             fenetre = arme @ self.arme.fenetre
             dehors = qa @ Vector((0, -1, 0))
             ceinture = W["pelvis"].translation + v(.13, -.20, .10) * rig_t
-            q_pince = self.main_sur("r", Vector(), qa @ Vector((.42, .80, -.20)), qa @ Vector((.10, -.25, -1.0)))[1]
+            q_pince = self.main_sur("r", Vector(), qa @ Vector(self.rig.fiche.get("doigts_charge", (.42, .80, -.20))),
+                                    qa @ Vector(self.rig.fiche.get("paume_charge", (.10, -.25, -1.0))))[1]
             q_poche = Quaternion(AV, math.radians(18)) @ Quaternion(GAUCHE, math.radians(42)) @ W0["hand_r"].to_quaternion()
             n = (k - debut) / cycle
             u = n - math.floor(n)
@@ -722,13 +747,15 @@ class Atelier:
                 prend = 1.0 if u < .62 else 0.0
             else:
                 pince = 0.0
-            droite = (pos, q, (v(-.55, -.75, -.25), .7 * hors))
+            droite = (pos, q, (v(*self.rig.fiche.get("coude_charge", (-.55, -.75, -.25))), .7 * hors))
+            if "poignet_charge" in self.rig.fiche and hors > 0:      # la limite vient avec le geste, sinon la prise saute
+                droite += (math.radians(180 - (180 - self.rig.fiche["poignet_charge"]) * hors),)
             Wf, e = self.image(L, None, arme, droite, self.au_fut(arme, coude=.55 + .25 * charge), poignee=False)
             if hors < 1:
                 self.forme_poignee(Wf, poids=1.0 - hors)
             if pince > 0:
-                self.doigts(Wf, "r", [("thumb", (10, 22, 18), pince), ("index", (28, 42, 30), pince), ("middle", (45, 60, 35), pince),
-                                      ("ring", (55, 70, 40), pince), ("pinky", (60, 75, 45), pince)])
+                formes = self.rig.fiche.get("pince", ((10, 22, 18), (28, 42, 30), (45, 60, 35), (55, 70, 40), (60, 75, 45)))
+                self.doigts(Wf, "r", [(d, f, pince) for d, f in zip(("thumb", "index", "middle", "ring", "pinky"), formes)])
             yield {"W": Wf, "arme": arme, "erreurs": e, "levier": 0.0, "cartouche": prend, "epaulee": False, "insertion": k >= debut and k < debut + cartouches * cycle and abs(((k - debut) % cycle) - round(.62 * cycle)) == 0}
 
     # ---- marche, l'arme basse ----
@@ -777,6 +804,12 @@ def mesures(atelier, suite):
                 r["saut_cm"] = round(max(sauts) * 100, 1)
                 r["saut_de"] = f'{("main_d", "main_g", "arme")[sauts.index(max(sauts))]} image {k}'
         prec = [p.copy() for p in pts]
+        # le poignet cassé : angle entre l'avant-bras et le métacarpe (au-delà de 60°, la main fait « griffe »)
+        for c in "rl":
+            avant_bras = W[f"hand_{c}"].translation - W[f"lowerarm_{c}"].translation
+            angle = math.degrees(avant_bras.angle(W[f"middle_01_{c}"].translation - W[f"hand_{c}"].translation))
+            cle = f"poignet_{'d' if c == 'r' else 'g'}_deg"
+            r[cle] = max(r.get(cle, 0), round(angle))
         # l'arme dans le buste : points de la crosse au canon contre une capsule du tronc
         bas, haut = W["pelvis"].translation, W["spine_05"].translation
         for i in range(21):
@@ -801,7 +834,7 @@ def mesures(atelier, suite):
     return r
 
 
-def dans_la_peau(rig, suite, arme_objets, racine, peaux, pas=4):
+def dans_la_peau(rig, suite, arme_objets, racine, peaux, pas=4, au_dessus=None):
     """Profondeur (cm) dont l'arme entre dans le corps ou le visage, hors des deux mains qui la tiennent.
     Les deux peaux sont ouvertes (au cou) : un point est dedans si presque tous les rayons qui en partent touchent la peau."""
     directions = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
@@ -825,7 +858,7 @@ def dans_la_peau(rig, suite, arme_objets, racine, peaux, pas=4):
             e = x.evaluated_get(graphe)
             for s_ in list(e.data.vertices)[::5]:
                 p = e.matrix_world @ s_.co
-                if min((p - h).length for h in mains) < .11:
+                if min((p - h).length for h in mains) < .11 or au_dessus and p.z < W[au_dessus].translation.z:
                     continue
                 d = arbre.find_nearest(p, .09)[3]
                 if d is None or d <= pire or sum(arbre.ray_cast(p, r_, .5)[0] is not None for r_ in directions) < 5:
@@ -930,6 +963,8 @@ def main():
         if peau:
             for n, b in bilan.items():
                 b["peau_cm"], b["peau_ou"] = dans_la_peau(rig, suites[n], objets, racine, peaux)
+                # la joue contre la crosse : ce qui entre dans le visage, au-dessus du cou
+                b["joue_cm"] = dans_la_peau(rig, suites[n], objets, racine, {"corps": [], "visage": rig.visage}, au_dessus="neck_02")[0]
         for n, b in bilan.items():
             print("MESURE", n, len(suites[n]), "images", json.dumps(b))
         with open(os.path.join(sortie, "mesures.json"), "w", encoding="utf-8") as fh:

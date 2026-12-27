@@ -71,8 +71,8 @@ Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus ba
 ```powershell
 python tools/armes_camille_copie.py
 & "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
-& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 15 --controle --film 8 --fbx
-python tools/armes_base_planche.py 15 camille
+& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 39 --controle --film 8 --fbx
+python tools/armes_base_planche.py 39 camille
 ```
 
 Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
@@ -90,9 +90,21 @@ Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
 13. Export et import dans Unreal : mains à 5–10 cm de la valeur calculée. Unreal ré-étire les os des animations d'un squelette MetaHuman : chaque
     clip doit avoir le corps de Camille en `retarget_source_asset` (écart nul ensuite).
 14. et 15. Arme qui entrait dans la hanche à la marche (6,5 cm) et dans les côtes au rechargement : arme un peu écartée (0 et 3 cm), coude droit rabattu.
+16. Les os `ik_foot_l/r` suivent les pieds (ils restaient au repos).
+17. à 23. Première fois habillée dans le moteur : épaules ménagées (la clavicule droite montait à 41°), crosse plus bas. Œil à 1,2 cm de la
+    ligne de visée en visée et 2,4 au tir (5,7 avant) ; nouvelle mesure `joue_cm` (1 à 1,6 cm, la peau qui s'écrase).
+24. à 39. Poignets : 80 à 100° entre avant-bras et main, la main faisait la griffe (nouvelle mesure `poignet_d_deg` / `_g_deg`). La main pivote autour
+    de son point de contact jusqu'à la limite (`poignet_d`, `poignet_fut`, `poignet_charge`), doigts gauches en biais sur le fût, pince de la
+    cartouche assouplie : 65° au plus. Les limites ne valent que pour Camille ; le mannequin donne les mêmes mesures qu'avant.
 
-Restes sur Camille : la crosse entre de 3 à 5 cm dans la poitrine (tir, visée, début du rechargement), l'œil à 5,7 cm de la ligne de visée pendant
-le tir, le haut du corps reste raide à la marche.
+Restes sur Camille : la pointe de la plaque de couche entre de 3 à 4 cm dans la poitrine (tir, visée, début du rechargement) ; à la marche, grandes
+foulées et haut du corps raide ; un doigt gauche à 1 cm du fût sur certaines images. Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
+
+### Voir les gestes habillés dans le moteur
+
+`unreal/scripts/camille_vues.py`, dans la copie d'essai (commandes et pièges de l'éditeur en tête du script) : import avec contrôle des os, puis
+images des quatre gestes sous quatre angles, ou film (`VC_FILM=1`). La copie doit avoir reçu `os_ik.py` comme le jeu. Pour importer un clip dans
+le jeu : mettre le corps de Camille en `retarget_source_asset`.
 
 ## Os d'IK des personnages
 
