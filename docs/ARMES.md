@@ -75,7 +75,7 @@ Chaque son a un identifiant, une durée, un texte en anglais pour le modèle, un
 assets/generateur_sons/venv/Scripts/python.exe tools/armes_sons_ia.py "tir_*" --prises 3
 ```
 
-Carte graphique : ni pendant une session Unreal, ni pendant la fabrication des armes. Les prises sont des candidats à trier à l'oreille.
+Carte graphique : ni pendant une session Unreal, ni pendant la fabrication des armes. Sinon ajouter `--cpu` (processeur seul, bien plus lent). Les prises sont des candidats à trier à l'oreille.
 
 ## Dans Unreal
 
