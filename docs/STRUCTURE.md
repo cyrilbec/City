@@ -58,28 +58,28 @@ Les fichiers lourds restent hors du dépôt (`assets/`, `out/`, `Content/`) ; le
 `correspondance.json` donne la section d'arrivée de chacune des clés de `garden.json`, `fleuve.json`, `montagne.json` et `bayou/plan.json` ; une clé oubliée est
 une erreur. Trois fiches d'exemple sont dans `monde/catalogue/` (fabriqué, calculé, externe).
 
-## Raccords : la grande carte s'adapte aux quartiers
+## Raccords : les quartiers s'adaptent à la grande carte
 
-Décidé par l'utilisateur le 27/12/2026 : « adapte la grande carte autour des quartiers ». Un quartier construit n'est ni déformé ni retouché.
+Décidé par l'utilisateur le 27/12/2026, après la mesure des écarts : « adapte l'existant lors de la migration » (remplace la règle inverse, écrite plus tôt le même
+jour). **La carte validée fait foi** : relief, lac, fleuve, routes, lieux et graines de `tools/carte_monde.py` ne changent pas.
 
-- **Ne bougent pas** : blocs de 500 m, rectangles, origine, maille du relief (6,4 m), contenu et relief propres du quartier.
-- **S'adaptent autour** : hauteurs (fondu), berges et eau, tracé des routes et chemins, arbres, maisons et lieux provisoires qui tombent dedans.
-- **Pas de surcouche** (« je veux des modifications propres », 27/12) : les quartiers sont une **entrée du générateur** `tools/carte_monde.py`, qui produit
-  une seule carte. Aucune retouche après coup, ni sur `monde.npz`, ni dans Unreal.
-- Chaque secteur déclare dans sa fiche ses **ancrages** : place, emprise, hauteurs du bord, berges, points où ses routes et ses eaux sortent. Le générateur les
-  respecte à l'étape voulue : relief, puis lacs et rivières, routes (son calcul de chemin passe par les ancrages), bâti et végétation (rien dans l'emprise).
-- Les réglages de raccord déjà présents dans `Data/zones.json` (`creux`, `fondu`, `raccords`) deviennent ces ancrages : un seul endroit pour les écrire.
-- Avant d'ajouter un ancrage, prouver que le générateur actuel redonne la carte validée à l'identique. Ensuite, comparer avant et après : **rien ne doit changer
-  loin des quartiers** (relief, eau, villages, lieux) ; tout écart hors de la bande de raccord est une erreur ou s'explique (une route déviée).
-- Contrôle : écart de hauteur sur tout le pourtour, routes et eau continues, puis captures en jeu.
+- **Pas de surcouche** (« je veux des modifications propres ») : ni retouche de `monde.npz`, ni retouche dans Unreal. L'atelier de chaque quartier **lit la carte**
+  (hauteurs, berges, routes) au lieu de calculer son propre paysage, puis régénère son contenu.
+- **Gardés** : bâtiments, objets, végétation, personnages, sons, réglages. Ce sont leurs places et le sol qui sont recalculés.
+- Hauteurs sur le pourtour : celles de la carte. Routes et eau : continues avec celles de la carte.
+- Terrain et décor recalculés : au moins 4 passes jugées en images, comme tout élément 3D (`CLAUDE.md`).
 
-Écarts mesurés sur le plan le 27/12 (rien n'est encore modifié ; places proposées, à valider sur le plan et en captures) :
+Mesuré sur le plan le 27/12 (rien n'est encore modifié ; places à valider sur le plan, puis en captures) :
 
-| Secteur | Place | Écart avec la carte | À adapter |
-|---|---|---|---|
-| Avenue (13) | posée, inchangée | l'avenue est à 80 à 297 m au sud de la route de la carte (médiane 239 m) ; sol du pourtour entre 5,0 et 5,8 m pour un quartier à 5,4 m | dévier la route sur l'avenue |
-| Route du fleuve (12) | proposée : cap 180°, origine vers (-2200, -3883) | berge : 35 m d'écart moyen, 63 m au plus ; route de la carte 670 à 1160 m plus au nord ; sol de la carte plus haut de 7 m (médiane), 13 m au plus | berge, terrain, et une route le long de la digue ; dépasse de 143 m sur la Rive sud, dans le fleuve |
-| Lac aux Corbeaux (4) | proposée : cap 20°, lac sur le lac de la carte vers (1010, 2388) | lac de la carte presque deux fois plus grand (964 x 680 m contre 540 x 300 m) ; relief : 43 m d'écart moyen, de -78 à +62 m pour 90 % des points | lac, pentes sur une large bande, et le haut lieu « Bridal Veil Drop », dont la chute construite tomberait vers (1180, 2680) au lieu de (499, 2937) |
+| Secteur | Adaptation du quartier | Mesures |
+|---|---|---|
+| Ville (14), village (10) | place inchangée ; bords à contrôler | |
+| Avenue (13) | déplacer le quartier entier sur la route de la carte : cap 0°, centre de l'avenue vers (1220, -2888) | avenue à moins de 8 m de la route sur ses 540 m ; dans sa zone et au sec ; sol de la carte de 5,6 à 8,9 m, donc 3 m de pente à absorber |
+| Route du fleuve (12) | proposée : cap 180°, origine vers (-2200, -3883) ; `rive`, `digue`, `route` et `relief` de `fleuve_plan.py` lus sur la carte | berge à 35 m d'écart moyen, 63 m au plus ; sol de la carte 7 m plus haut (médiane) ; route de la carte 670 à 1160 m plus au nord : la route de la digue s'y relie par une bretelle |
+| Lac aux Corbeaux (4) | proposée : cap 20°, sur le lac de la carte vers (1010, 2388) ; `base`, `LAC`, cours d'eau, chute, sentiers et lieux de `montagne_plan.py` refaits sur le relief de la carte | lac de la carte de 964 x 680 m contre 540 x 300 m ; relief à 43 m d'écart moyen ; chute à amener au haut lieu de la carte (499, 2937) |
+
+Les points d'intérêt du Garden District décrivent le quartier : ils suivent sa nouvelle place. La bretelle de la route du fleuve est le seul ajout prévu à la carte,
+à faire dans son générateur.
 
 ## Migration, lot par lot
 
@@ -92,7 +92,7 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 | M2 Catalogue | les 240 modèles de la carte, les 72 fiches fabriquées, armes, bêtes, voitures, objets et textures, avec source et licence | `CREDITS.md` engendré dit au moins autant que l'actuel ; `socle.py` lit le nouveau catalogue, blocs inchangés |
 | M3 Données des zones | ambiances, villages et points d'intérêt rangés par zone ; `data/carte/` vidé vers `monde/` | socle reconstruit à blanc : aucun bloc ne change |
 | M4 Garden District (pilote) | `avenue.json`, importeur commun, `VCMonde` | mêmes comptes de copies, captures équivalentes, images par seconde pas moins bonnes |
-| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle, ancrages dans le générateur de la carte et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
+| M5 Route du fleuve, Monts de la Brume | même format, puis place choisie dans leur rectangle, atelier calé sur le relief de la carte et pose dans `L_Monde` | accord de l'utilisateur sur les captures |
 | M6 Bayou | semis, village, rituel | captures équivalentes, garde-fous d'animation bons |
 | M7 Vieux Carré | reste une instance de niveau ; catalogue et importeur communs seulement | captures équivalentes |
 | M8 Rangement | `ateliers/`, essais, `Content/Catalogue`, anciens greffons et doublons retirés, `CLAUDE.md` et docs à jour | `tools/structure.py` : 19 zones « faite » ; jeu empaqueté lancé |
@@ -100,5 +100,5 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 Points à surveiller :
 - **M4 et suivants demandent Unreal** ; M1 à M3 non.
 - **Déplacer un asset dans Unreal** se fait dans l'éditeur, avec redirections, jamais dans l'explorateur : gardé pour M8.
-- Le Garden District détaillé est posé à côté de la route qui figure l'avenue : c'est la route qui bougera (« Raccords », M4).
+- Le Garden District détaillé est posé à côté de la route qui figure l'avenue : c'est le quartier qui ira sur la route (« Raccords », M4).
 - 79 points d'intérêt sur 628 changent de zone avec les rectangles, aucun haut lieu.
