@@ -119,11 +119,12 @@ float c=s.n(p*.0057+41)*.6+s.n(p*.031+13)*.4;
 return float3(smoothstep(.56,.72,a), smoothstep(.58,.78,b), smoothstep(.70,.82,c));""", dict(WP=WP), 3, "vegetation")
     herbe = g.lerp(herbe, herbe * (.70, .84, .66), v.r)
     herbe = g.lerp(herbe, gris(T("HC", "color", 330.)) * (.50, .52, .20), v.g_ * .30)
-    # chemins et accotements : gravier gris-beige semé de coquilles ; en crête de digue, presque blanc
+    # chemins et accotements : gravier gris-beige semé de coquilles ; en crête de digue, presque blanc (alpha de la couleur de sommet : 1 sur la crête)
     terre = gris(T("DC", "color", 270.)) * g.lerp((1.02, .97, .86), (1.30, 1.25, 1.12), n.b) * g.lerp(.86, 1.12, v.r)
     coq = g.custom(BRUIT + """float2 p=WP.xy; float h=s.h(floor(p/3.1)); float proche=saturate(1-length(CP-WP)/2500.);
-return float2(step(.90,h)*proche + .08*(1-proche), saturate((WP.z-Z)/F));""",
-                   dict(WP=WP, CP=CP, Z=g.sp("CreteZ", SOL["crete_z"] * 100), F=g.sp("CreteFondu", SOL["crete_fondu"] * 100)), 2, "coquilles")
+return float2(step(.90,h)*proche + .08*(1-proche), saturate((WP.z-Z)/F)*A);""",
+                   dict(WP=WP, CP=CP, Z=g.sp("CreteZ", SOL["crete_z"] * 100), F=g.sp("CreteFondu", SOL["crete_fondu"] * 100),
+                        A=X(g, g.n("VertexColor"), "A")), 2, "coquilles")
     terre = g.lerp(terre, (.40, .37, .30), coq.r * .65)
     terre = g.lerp(terre, terre * 1.5 + (.09, .085, .07), coq.g_)
     herbe = g.lerp(herbe, terre * .85, v.b * .22)

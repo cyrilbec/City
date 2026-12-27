@@ -3,12 +3,12 @@ rideaux drapés à festons et franges, lustres à pampilles, tapis et marbres pe
 Repère de la maison (x le long de la façade, y vers le fond), ZP = dessus du parquet. F : maillage à facettes ; S : maillage lissé."""
 import math
 import random
-import sys
 
 import bpy
 import numpy as np
 
-E = sys.modules["__main__"]
+import fleuve_export as E
+
 ZP = E.ZP
 
 ACAJOU = E.tex("fv_acajou", "lacquered_cherry_wood", (.085, .026, .012), .9, .2, gris=1.)

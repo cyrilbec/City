@@ -3,7 +3,9 @@
     blender -b --factory-startup --python-exit-code 1 -P tools/fleuve_export.py -- [--lots terrain,plantes,abords,magasin,maison,sucrerie,cases,fleuve] [--seul nom,nom]
     ... -- --apercu nom image.png        # vue rapide d'un maillage (contrôle)
 
-Écrit out/fleuve/ue/fbx/fv_*.fbx et out/fleuve/ue/matieres.json (lus par unreal/scripts/fleuve.py). Mètres, z vers le haut.
+    ... -- --plan <dossier> --sortie <dossier>   # plan calé sur la carte lu là (calage.npz, fleuve.json de fleuve_plan.py), maillages écrits là
+    ... -- --ancien --sortie <dossier>           # les maillages du plan à part, comme avant le calage
+Écrit <sortie>/fbx/fv_*.fbx et <sortie>/matieres.json (sortie : out/fleuve/ue, lue par unreal/scripts/fleuve.py ; plan : out/fleuve/carte). Mètres, z vers le haut.
 Repère d'un bâtiment : façade côté -y, origine au sol au milieu. Lieux inventés ; rien n'est téléchargé (assets/textures et assets/bayou)."""
 import hashlib
 import json
@@ -20,13 +22,22 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
 from bayou_lieux import Bois          # noqa: E402  (boîtes, poutres, tubes, profils tournés)
 import fleuve_plan as PL              # noqa: E402
+from commun.maillage import facteur_photo as _facteur, feuillage, monde, troue          # noqa: E402
 
-SORTIE = RACINE / "out" / "fleuve" / "ue"
+if __name__ == "__main__":                      # fleuve_salon importe ce module : lui donner celui qui tourne
+    sys.modules.setdefault("fleuve_export", sys.modules[__name__])
+
+arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+lit = lambda n, d: arg[arg.index(n) + 1] if n in arg else d
+SORTIE = Path(lit("--sortie", str(RACINE / "out" / "fleuve" / "ue"))).resolve()
 (SORTIE / "fbx").mkdir(parents=True, exist_ok=True)
 TEX = RACINE / "assets" / "textures"
 TEXB = RACINE / "assets" / "bayou" / "textures"
-arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-lit = lambda n, d: arg[arg.index(n) + 1] if n in arg else d
+# le plan calé sur la grande carte (dossier de calage.npz et fleuve.json, voir tools/fleuve_plan.py) ; --ancien : le plan à part
+PLAN = Path(lit("--plan", str(RACINE / "out" / "fleuve" / "carte"))).resolve()
+CALE = "--ancien" not in arg
+if CALE:
+    PL.adapter(PLAN)
 LOTS = lit("--lots", "terrain,plantes,abords,magasin,maison,sucrerie,cases,chenes,fleuve").split(",")
 SEUL = lit("--seul", "")
 T0 = time.time()
@@ -39,16 +50,6 @@ def _ajoute(nom, d):
     MATIERES[nom] = d
     NOMS.append(nom)
     return len(NOMS) - 1
-
-
-def _facteur(f):
-    """Ce que M_BTexture applique à la teinte pour une photo en gris=1."""
-    im = bpy.data.images.load(str(f), check_existing=False)
-    im.scale(64, 64)
-    a = np.array(im.pixels[:], np.float32).reshape(-1, 4)[:, :3]
-    bpy.data.images.remove(im)
-    a = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
-    return .5 + .95 * float((a @ np.array((.35, .5, .15), np.float32)).mean())
 
 
 def tex(nom, dossier, c, zoom=.5, rug=-1., crasse=0., gris=1.):
@@ -236,17 +237,6 @@ def ecrit(nom, B, lisse=False, col=None, uv_libre=False):
 
 
 # ------------------------------------------------------------------ pièces communes
-def monde(B, a, b, mat):
-    """Boîte à UV en mètres projetées selon la face : les textures gardent leur échelle."""
-    x0, y0, z0 = a
-    x1, y1, z1 = b
-    F = (([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], 0, 2), ([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], 0, 2),
-         ([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], 1, 2), ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], 1, 2),
-         ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], 0, 1), ([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)], 0, 1))
-    for V, u, v in F:
-        B.faces(V, [(0, 1, 2, 3)], [[(p[u], p[v]) for p in V]], mat)
-
-
 def pan(B, P, mat, double=False):
     P = [np.asarray(p, float) for p in P]
     u = P[1] - P[0]
@@ -258,18 +248,6 @@ def pan(B, P, mat, double=False):
     B.faces(P, [tuple(range(len(P)))], [uv], mat)
     if double:
         B.faces(P[::-1], [tuple(range(len(P)))], [uv[::-1]], mat)
-
-
-def troue(a0, a1, z0, z1, trous):
-    coupes = sorted({a0, a1, *[v for c, w, _, _ in trous for v in (c - w / 2, c + w / 2) if a0 < v < a1]})
-    for u, v in zip(coupes[:-1], coupes[1:]):
-        m, z = (u + v) / 2, z0
-        for zb, zt in sorted((zb, zt) for c, w, zb, zt in trous if abs(m - c) < w / 2):
-            if zb > z + .005:
-                yield u, v, z, min(zb, z1)
-            z = max(z, zt)
-        if z1 > z + .005:
-            yield u, v, z, z1
 
 
 def mur(B, axe, fixe, ep, a0, a1, z0, z1, mat, trous=()):
@@ -293,18 +271,6 @@ def texte(B, chaine, c, n, h, mat):
     if F:
         B.faces(V, F, [[(0, 0)] * len(f) for f in F], mat)
     bpy.data.objects.remove(ob), bpy.data.curves.remove(cu), bpy.data.meshes.remove(me)
-
-
-def feuillage(B, g, centre, rayons, n, mats, taille):
-    for _ in range(n):
-        while True:
-            q = np.array([g.uniform(-1, 1) for _ in range(3)])
-            if q @ q <= 1:
-                break
-        p = np.asarray(centre, float) + q * rayons
-        a, l = g.uniform(0, 6.283), g.uniform(*taille)
-        u, v = np.array([math.cos(a), math.sin(a), g.uniform(-.8, .8)]) * l, np.array([-math.sin(a), math.cos(a), g.uniform(-.8, .8)]) * l * .42
-        B.faces([p, p + u * .5 + v, p + u, p + u * .5 - v], [(0, 1, 2, 3)], [((0, .5), (.5, 1), (1, .5), (.5, 0))], g.choice(mats))
 
 
 def lierre_mur(B, g, axe, fixe, sens, a0, a1, z0, hmax, n=2200, sauf=()):
@@ -373,18 +339,18 @@ def porte_fenetre(B, V, g, x, y, z, w=1.15, h=3.0, etat=0):
 
 
 # ------------------------------------------------------------------ terrain, route, eau
-def grille_terrain(nom, x0, y0, pas, n=100):
-    k = int(n / pas)
-    xs, ys = x0 + np.arange(k + 1) * pas, y0 + np.arange(k + 1) * pas
+def grille_terrain(nom, x0, y0, pas, n=100, ny=None):
+    k, kk = int(n / pas), int((ny or n) / pas)
+    xs, ys = x0 + np.arange(k + 1) * pas, y0 + np.arange(kk + 1) * pas
     GX, GY = np.meshgrid(xs, ys)
     Z, C, T, Bo = PL.relief(GX, GY)
     V = np.c_[GX.ravel(), GY.ravel(), Z.ravel()]
     M = np.c_[C.ravel(), T.ravel(), Bo.ravel()]
     m = k + 1
-    i = (np.arange(k)[:, None] * m + np.arange(k)[None]).ravel()
+    i = (np.arange(kk)[:, None] * m + np.arange(k)[None]).ravel()
     F = np.c_[i, i + 1, i + m + 1, i + m]
     # jupes au bord des carreaux : pas de jour entre deux finesses
-    bords = [np.arange(m), np.arange(m - 1, m * m, m), np.arange(m * m - 1, m * m - m - 1, -1), np.arange(m * (m - 1), -1, -m)]
+    bords = [np.arange(m), np.arange(m - 1, m * (kk + 1), m), np.arange(m * (kk + 1) - 1, m * (kk + 1) - m - 1, -1), np.arange(m * kk, -1, -m)]
     U = V[:, :2].copy()
     for b in bords:          # sommets à part pour la jupe : sinon le lissage couche les normales du bord (coutures visibles entre carreaux)
         n0, nb = len(V), len(b)
@@ -399,26 +365,96 @@ def grille_terrain(nom, x0, y0, pas, n=100):
     B.f = F.tolist()
     B.uv = U[F.ravel()].tolist()
     B.m = [SOL] * len(F)
-    col = np.c_[M[F.ravel()], np.ones(F.size)]
+    # alpha : 1 partout sur le plan à part ; calé, 1 sur la crête de la digue seulement (les chemins hauts ne doivent pas blanchir avec elle)
+    alpha = PL.crete(V[:, 0], V[:, 1])[F.ravel()] if CALE else np.ones(F.size)
+    col = np.c_[M[F.ravel()], alpha]
     ecrit(nom, B, True, col)
 
 
+def ruban(nom, pts, larg, v, leve=.028):
+    """Chaussée bombée posée sur le relief le long des points ; v : abscisse de texture de chaque point."""
+    B = Bois()
+    T = np.array((0., .06, .25, .5, .75, .94, 1.))
+    d = np.gradient(pts, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    xx, yy = pts[:, 0, None] - (T - .5) * larg * d[:, 1, None], pts[:, 1, None] + (T - .5) * larg * d[:, 0, None]
+    z = PL.relief(xx, yy)[0] + leve + .035 * np.sin(math.pi * T)          # tous les profils d'un coup
+    z[:, [0, -1]] -= .025
+    P = np.stack([xx, yy, z], 2)
+    m = len(T)
+    for i in range(len(pts) - 1):
+        for j in range(m - 1):
+            V = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]]
+            B.faces(V, [(0, 1, 2, 3)], [((float(T[j]), float(v[i])), (float(T[j]), float(v[i + 1])), (float(T[j + 1]), float(v[i + 1])), (float(T[j + 1]), float(v[i])))], ROUTE)
+    ecrit(nom, B, True)
+
+
+def nappes(B, xs, ys, garde, niveau):
+    """Carrés d'eau de la grille xs, ys là où garde(GX, GY) est vrai quelque part (échantillons 3x3), au niveau(x, y) de leurs coins."""
+    pas_x, pas_y = xs[1] - xs[0], ys[1] - ys[0]
+    for j in range(len(ys) - 1):
+        fx = np.concatenate([xs[:-1] + pas_x * f for f in (0, .5, 1)])
+        fy = np.array([ys[j], ys[j] + pas_y / 2, ys[j + 1]])
+        ok = garde(*np.meshgrid(fx, fy)).reshape(3, 3, len(xs) - 1).any((0, 1))
+        z0, z1 = niveau(xs, np.full(len(xs), ys[j])), niveau(xs, np.full(len(xs), ys[j + 1]))
+        for i in np.nonzero(ok)[0]:
+            V = [(xs[i], ys[j], z0[i]), (xs[i + 1], ys[j], z0[i + 1]), (xs[i + 1], ys[j + 1], z1[i + 1]), (xs[i], ys[j + 1], z1[i])]
+            B.faces(V, [(0, 1, 2, 3)], [[(v[0], v[1]) for v in V]], EAU)
+
+
+def eau_calee():
+    """L'eau du plan calé, d'un seul maillage : le fleuve et la lagune de la carte à 0, les fossés et l'arrière-marais 45 cm sous leur sol."""
+    B = Bois()
+    fleuve = lambda X, Y: (PL.CAL.mouille(X, Y) > .05) & (PL.relief(X, Y)[0] < PL.EAU + .2)
+    nappes(B, np.arange(PL.X0 - 10, PL.X1 + 11, 10.), np.arange(PL.Y0, PL.Y1 + 11, 10.), fleuve, lambda x, y: np.full(x.shape, PL.EAU - .01))
+    sec = lambda X, Y: PL.CAL.mouille(X, Y) < .3
+    fosse = lambda X, Y: PL.assise(X, Y) - .45
+    Q = []
+    for s_ in (-9.0, 9.0):                                              # les deux fossés suivent la route, au mètre en travers
+        xs = np.arange(PL.X0, PL.FC.X_FIN + 6.0, 2.0)
+        u = np.arange(-4.0, 4.01, 1.0)
+        for a, b in zip(u[:-1], u[1:]):
+            x = np.stack([xs[:-1], xs[1:], xs[1:], xs[:-1]], 1)
+            w = np.array([a, a, b, b])
+            Q.append(np.stack([x, PL.route(x) + (s_ + w) * PL.biais(x)], 2))
+    Q = np.concatenate(Q)                                                # tous les carrés d'un coup : le relief coûte cher point par point
+    m = Q.mean(1)
+    mx, my = np.c_[Q[..., 0], m[:, 0]], np.c_[Q[..., 1], m[:, 1]]
+    mouille_ = ((PL.relief(mx, my)[0] < fosse(mx, my) - .02).any(1)) & sec(mx, my).all(1)
+    Q = Q[mouille_]
+    for q, z in zip(Q, fosse(Q[..., 0], Q[..., 1])):
+        V = [(q[k, 0], q[k, 1], z[k]) for k in range(4)]
+        B.faces(V, [(0, 1, 2, 3)], [[(v[0], v[1]) for v in V]], EAU)
+    marais = lambda X, Y: (PL.relief(X, Y)[0] < fosse(X, Y) - .02) & sec(X, Y) & (Y < PL.bord_foret(X) + 6)
+    nappes(B, np.arange(PL.X0, PL.X1 + 1, 4.), np.arange(PL.Y0 + 4, PL.FOND[0] + 9, 4.), marais, fosse)
+    ecrit("fv_eau", B)
+
+
 def lot_terrain():
-    i = 0
-    for x0 in range(int(PL.X0), int(PL.X1), 100):
-        for j, y0 in enumerate(range(int(PL.Y0), int(PL.Y1), 100)):
+    X0, X1, Y0, Y1 = int(PL.X0), int(PL.X1), int(PL.Y0), int(PL.Y1)
+    for x0 in range(X0, X1, 100):
+        for j, y0 in enumerate(range(Y0, Y1, 100)):
             pres = y0 < 170 and y0 + 100 > -340
             au_bord = y0 <= float(PL.route(x0 + 50)) < y0 + 100          # la rangée de la route : fossés et talus au mètre
-            grille_terrain(f"fv_sol_{(x0 - int(PL.X0)) // 100}_{j}", x0, y0, 1.0 if au_bord else 2.0 if pres else 4.0)
-    # au-delà de la carte, derrière le mur de cyprès : un sol plat, sinon on voit le vide entre les troncs
-    B = Bois()
-    for x0, x1, y0, y1 in ((-40000, 40000, -40000, PL.Y0), (-40000, PL.X0, PL.Y0, -60), (PL.X1, 40000, PL.Y0, -60)):
-        B.faces([(x0, y0, -.55), (x1, y0, -.55), (x1, y1, -.55), (x0, y1, -.55)], [(0, 1, 2, 3)], [((x0, y0), (x1, y0), (x1, y1), (x0, y1))], SOL)
-    ecrit("fv_sol_loin", B, True, np.tile((0., 0., 0., 1.), (12, 1)))
-    # la route : ruban bombé, coupé en tronçons de 200 m
-    for k, xa in enumerate(range(int(PL.X0), int(PL.X1), 200)):
+            if CALE:
+                yr = PL.route(np.arange(x0, x0 + 101, 10.0))
+                au_bord = x0 < PL.FC.X_FIN + 20 and y0 - 20 < yr.max() and yr.min() < y0 + 115
+                pres = (y0 < 240 and y0 + 100 > -340) or any(x0 - 8 < q < x0 + 108 and y0 < w + 8 for q, w in PL.bretelle())
+            grille_terrain(f"fv_sol_{(x0 - X0) // 100}_{j}", x0, y0, 1.0 if au_bord else 2.0 if pres else 4.0, ny=min(100, Y1 - y0) if CALE else None)     # a part : des carreaux entiers, comme avant
+    if not CALE:
+        # au-delà de la carte, derrière le mur de cyprès : un sol plat, sinon on voit le vide entre les troncs
         B = Bois()
-        xs = np.arange(xa, xa + 200.1, 2.0)
+        for x0, x1, y0, y1 in ((-40000, 40000, -40000, PL.Y0), (-40000, PL.X0, PL.Y0, -60), (PL.X1, 40000, PL.Y0, -60)):
+            B.faces([(x0, y0, -.55), (x1, y0, -.55), (x1, y1, -.55), (x0, y1, -.55)], [(0, 1, 2, 3)], [((x0, y0), (x1, y0), (x1, y1), (x0, y1))], SOL)
+        ecrit("fv_sol_loin", B, True, np.tile((0., 0., 0., 1.), (12, 1)))
+    # la route : ruban bombé, coupé en tronçons de 200 m
+    bout = int(PL.FC.X_FIN) if CALE else X1
+    for k, xa in enumerate(range(X0, bout, 200)):
+        xs = np.arange(xa, min(xa + 200, bout) + .1, 2.0)
+        if CALE:
+            ruban(f"fv_route_{k}", np.c_[xs, PL.route(xs)], 7.2, xs)
+            continue
+        B = Bois()
         T = np.array((0., .06, .25, .5, .75, .94, 1.))
         larg = 7.2
         P = []
@@ -439,6 +475,17 @@ def lot_terrain():
                 V = [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]]
                 B.faces(V, [(0, 1, 2, 3)], [((float(T[j]), float(xs[i])), (float(T[j]), float(xs[i + 1])), (float(T[j + 1]), float(xs[i + 1])), (float(T[j + 1]), float(xs[i])))], ROUTE)
         ecrit(f"fv_route_{k}", B, True)
+    if CALE:
+        # la bretelle : de l'axe de la route au bord du quartier, où la route de la carte la reprend
+        P = np.asarray(PL.bretelle())
+        P = np.r_[P[P[:, 1] > PL.Y0], [[float(np.interp(PL.Y0, P[::-1, 1], P[::-1, 0])), float(PL.Y0)]]]
+        s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        u = np.r_[np.arange(3.0, s_[-1], 2.0), s_[-1]]
+        Q = np.c_[np.interp(u, s_, P[:, 0]), np.interp(u, s_, P[:, 1])]
+        for k, a in enumerate(range(0, len(Q) - 1, 100)):
+            ruban(f"fv_route_bretelle_{k}", Q[a:a + 101], 5.6, u[a:a + 101], .022)
+        eau_calee()
+        return
     B = Bois()
     xs, ys = np.arange(-1700, 1701, 40.), np.arange(-520, 921, 40.)
     for i in range(len(xs) - 1):
@@ -687,6 +734,14 @@ def lot_abords():
     for y, z in ((-.9, 8.45), (-.4, 8.45), (.9, 8.45), (.65, 7.9)):
         B.tube([(x, y, z - .55 * math.sin(math.pi * x / 42.0)) for x in np.linspace(0, 42, 29)], .009, NOIR, 3, False)
     ecrit("fv_fil", B)
+    if CALE:                                                           # les mêmes, penchés d'un dénivelé au décimètre (voir fleuve_plan)
+        for n in sorted(json.load(open(PLAN / "fleuve.json", encoding="utf-8"))["copies"]):
+            if n.startswith("fv_fil_"):
+                d = int(n[8:]) * (.1 if n[7] == "h" else -.1)
+                B = Bois()
+                for y, z in ((-.9, 8.45), (-.4, 8.45), (.9, 8.45), (.65, 7.9)):
+                    B.tube([(x, y, z + d * x / 42.0 - .55 * math.sin(math.pi * x / 42.0)) for x in np.linspace(0, 42, 29)], .009, NOIR, 3, False)
+                ecrit(n, B)
     for k, (m, pen) in enumerate(((TOLE_G, 0.0), (ROUILLE, .06), (VERT, -.04))):
         B = Bois()
         B.poutre((0, 0, -.3), (pen, 0, 1.05), .09, .09, GRIS, haut=(0, 1, 0))
@@ -2369,7 +2424,7 @@ def lot_chenes():
     for k in range(3):
         ecrit(f"fv_chene{k}", chene_vert(k))
     B = Bois()                                                         # l'allée de brique, de la route au perron
-    y0, y1 = -217.0, float(PL.route(0.0)) - 9.6
+    y0, y1 = PL.depl(0.0, -217.0), float(PL.route(0.0)) - 9.6 * PL.bk(0.0)
     ys = np.arange(y0, y1 + .01, 1.0)
     for a, b in zip(ys[:-1], ys[1:]):
         P = [(x, y, float(PL.relief(np.array([x]), np.array([y]))[0][0]) + .035) for x, y in ((-1.55, a), (1.55, a), (1.55, b), (-1.55, b))]

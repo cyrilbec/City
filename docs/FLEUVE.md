@@ -4,6 +4,13 @@ Carte à part, `/Game/Fleuve/L_RouteFleuve` : environ 2,5 km de route de campagn
 
 D'ouest en est : l'arrivée depuis la ville, l'épicerie Thibodeaux, le Mississippi derrière sa digue (bateau à aubes, rive opposée), les champs de canne, l'allée de chênes de l'habitation Bellerose (rez-de-chaussée visitable), le quartier des cases et sa stèle, la sucrerie abandonnée (halle visitable, cheminée), le ponton du passeur, le cimetière, la piste du bayou.
 
+## Le quartier dans la grande carte (27/12, lot M5a)
+
+`python tools/fleuve_plan.py` cale désormais le plan sur la carte (`tools/fleuve_carte.py` lit rive, digue, route et hauteurs dans `out/carte/`)
+et l'écrit dans `out/fleuve/carte` ; `--ancien` redonne le plan à part d'avant, identique. Une bretelle de 536 m relie la nationale à la route.
+Les copies vers `Data/fleuve/`, la fiche de la zone 12 et l'import se font ensemble, en une fois (`tools/import_monde.py`).
+Moins bien qu'avant, à revoir en jeu : route en courbes, rive d'en face et lisière moins fournies, bout ouest nu, canal sans eau.
+
 ## Y aller
 
 - **Depuis le quartier** : une camionnette vert d'eau est garée rue Decatur, côté berge, devant la place Jackson (repère « La camionnette du fleuve » sur la carte). À côté d'elle, **E** « Prendre la route du fleuve » : écran de chargement, arrivée à l'entrée ouest de la route.
