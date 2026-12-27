@@ -35,9 +35,18 @@ Les gestes des personnages se déduisent de la catégorie. Arc, arbalète, lance
 python tools/armes_generer.py --variantes 60
 ```
 
-Les variantes à graine (même arme et même graine : même objet), en reprenant là où il s'est arrêté ; `out/armes/referentiel_variantes.json`, `out/armes/catalogue.csv`, `data/armes/sons.json`. Une seule arme ou quelques graines : `blender/armes.py -- --seules revolver --graines 7,12-15`.
+Les variantes à graine des deux séries (`--seules` pour un choix ; même arme et même graine : même objet), en reprenant là où il s'est arrêté ; `out/armes/referentiel_variantes.json`, `out/armes/catalogue.csv`, `data/armes/sons.json`. Une seule arme ou quelques graines : `blender/armes.py -- --seules revolver --graines 7,12-15`.
+
+Fabriqué le 27/12 : 2330 variantes (1137 pour la première série avec `--variantes 60`, 1193 pour la seconde avec `--variantes 30`) et 870 sons décrits.
+Pour densifier la seconde série : `--variantes 60` avec `--seules` (le générateur reprend là où il s'est arrêté).
 
 Environ 2 Mo par arme (texture 2048 px pour les grandes, 1024 pour les petites).
+
+## Itérations
+
+Règle du projet : au moins 4 passes par élément. Les planches de chaque passe sont dans `out/armes/passes/pN/`, la liste des corrections dans `out/armes/passes/corrections.md`.
+Les 24 premières armes ont reçu leur 4e passe après la fabrication de leurs 1137 variantes : ces variantes gardent les modèles de la 3e passe.
+Pour les reprendre, supprimer `out/armes/fiches/<arme>_g*.json` puis relancer le générateur.
 
 ## Fichiers
 

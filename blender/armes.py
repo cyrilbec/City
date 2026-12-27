@@ -330,23 +330,83 @@ def vis(x, z, y, r=.0032, mat="acier_bronze"):
 
 
 def panneau(stations, x0, x1, mat="noyer_quadrille", expo=2.4, k=7, ouverture=52):
-    """Quadrillage posé sur les deux flancs d'un corps fait par `loft` avec les mêmes stations."""
+    """Quadrillage en losange à pointes, à la place de la pastille ovale."""
     P = np.array(lisse(stations, k))
     P = P[np.argsort(P[:, 0])]
-    nx, na = 14, 12
     for cote in (0.0, math.pi):
         anneaux = []
-        for i, x in enumerate(np.linspace(x0, x1, nx)):
+        for i, x in enumerate(np.linspace(x0, x1, 21)):
+            u = i / 10 - 1
             zh, zb, w = (float(np.interp(x, P[:, 0], P[:, j])) for j in (1, 2, 3))
-            bord = math.radians(ouverture) * (1 - (2 * i / (nx - 1) - 1) ** 4 * .75)
-            arc = [cote + a for a in np.linspace(-bord, bord, na)]
+            bord = math.radians(ouverture) * max(.04, 1 - abs(u) ** 1.25 * .96)
 
             def pt(t, d):
                 c, q = math.cos(t), math.sin(t)
                 return (x, (w + d) * math.copysign(abs(c) ** (2 / expo), c), (zh + zb) / 2 + ((zh - zb) / 2 + d) * math.copysign(abs(q) ** (2 / expo), q))
 
-            anneaux.append([pt(t, .00045) for t in arc] + [pt(t, -.0006) for t in arc[::-1]])
+            arc = [cote + a for a in np.linspace(-bord, bord, 12)]
+            anneaux.append([pt(t, .0005) for t in arc] + [pt(t, -.0006) for t in arc[::-1]])
         _anneaux(anneaux, mat, 0, "quadrillage")
+
+
+def section(x, z0=0.0):
+    """Coupe des pièces fixes par le plan x : (z du centre, demi-largeur, demi-hauteur) de la pièce la plus proche de (0, z0)."""
+    meilleur = None
+    for o, os_ in PIECES:
+        if os_ != "racine":
+            continue
+        V_ = [v.co for v in o.data.vertices]
+        pts = []
+        for e in o.data.edges:
+            a, b = V_[e.vertices[0]], V_[e.vertices[1]]
+            if (a.x - x) * (b.x - x) <= 0 and abs(b.x - a.x) > 1e-7:
+                t = (x - a.x) / (b.x - a.x)
+                pts.append((a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t))
+        if len(pts) < 6:
+            continue
+        ys, zs = [p[0] for p in pts], [p[1] for p in pts]
+        cy, cz = (max(ys) + min(ys)) / 2, (max(zs) + min(zs)) / 2
+        ry, rz = (max(ys) - min(ys)) / 2, (max(zs) - min(zs)) / 2
+        if abs(cy) > .004 or ry < .002:
+            continue
+        note = (abs(cz - z0), -ry * rz)
+        if meilleur is None or note < meilleur[0]:
+            meilleur = (note, (cz, ry, rz))
+    assert meilleur, f"aucune pièce à x={x}"
+    return meilleur[1]
+
+
+def _tour_de(x, cz, ry, rz, i, n=28, expo=2.4):
+    c, q = math.cos(math.tau * i / n), math.sin(math.tau * i / n)
+    return (x, ry * math.copysign(abs(c) ** (2 / expo), c), cz + rz * math.copysign(abs(q) ** (2 / expo), q))
+
+
+def collier(x, mat="laiton", ep=.0016, z0=0.0, double=0.0):
+    for x_ in ((x,) if not double else (x, x + double)):
+        cz, ry, rz = section(x_, z0)
+        tube([_tour_de(x_, cz, ry + ep * .3, rz + ep * .3, i) for i in range(29)], ep, mat, n=8, k=1)
+
+
+def ligature(x0, x1, mat="corde", ep=.0016, z0=0.0):
+    tours = max(3, int((x1 - x0) / (ep * 2.6)))
+    n = tours * 16
+    pts = []
+    for i in range(n + 1):
+        x = x0 + (x1 - x0) * i / n
+        cz, ry, rz = section(x, z0)
+        pts.append(_tour_de(x, cz, ry + ep * .5, rz + ep * .5, i, 16))
+    tube(pts, ep, mat, n=6, k=1)
+
+
+def clou(x, rayon, mat="laiton", z0=0.0, dz=0.0):
+    """Médaillon ou rivet à tête bombée sur les deux flancs."""
+    cz, ry, rz = section(x, z0)
+    for s in (1, -1):
+        tour([(0, rayon), (.0014, rayon * .85), (.0024, rayon * .35)], mat, (x, s * (ry - .0008), cz + dz), (0, s, 0), n=18)
+
+
+def perle(x, z, rayon=.0026, mat="laiton"):
+    tour([(0, rayon * .7), (rayon, rayon), (rayon * 2, rayon * .3)], mat, (x, 0, z), (0, 0, 1), n=12)
 
 
 def grenadiere(x, z, mat="acier_noirci"):
@@ -1049,6 +1109,127 @@ def matraque():
     return (.338, 0, 0)
 
 
+# ------------------------------------------------------------------ finitions de la quatrième passe
+def finir_revolver():
+    perle(.1635, .045 + .0162, .0020)
+    anneau_ = [(-.032 + .0062 * math.cos(a), 0, -.0715 + .0062 * math.sin(a)) for a in np.linspace(0, math.tau, 25)]
+    tube(anneau_, .0014, "acier_noirci", n=8, k=2)
+
+
+def finir_pistolet():
+    for s in (1, -1):
+        tour([(0, .0058), (.0012, .0048), (.0018, .0016)], "laiton", (-.022, s * .0140, -.020), (0, s, 0), n=18)
+
+
+def finir_derringer():
+    filet([(.000, .050), (-.012, .040), (-.018, .024), (-.010, .014), (.004, .016)], .0083, "laiton", .0006)
+
+
+def finir_carabine_levier():
+    clou(-.230, .010, "laiton", -.055)
+
+
+def finir_fusil_verrou():
+    clou(-.240, .011, "acier_parker", -.055)
+
+
+def finir_fusil_deux_coups():
+    clou(-.250, .012, "os", -.055)
+
+
+def finir_fusil_pompe():
+    clou(-.230, .010, "laiton", -.055)
+
+
+def finir_mitraillette():
+    for s in (1, -1):
+        tour([(0, .0060), (.0012, .0050), (.0018, .0018)], "laiton", (-.022, s * .0133, -.046), (0, s, 0), n=18)
+
+
+def finir_fusil_enfield():
+    clou(-.240, .012, "laiton", -.055)
+    collier(.520, "laiton", .0016, .02, .008)
+
+
+def finir_fusil_lunette():
+    ligature(-.235, -.155, "cuir", .0022, -.05)
+
+
+def finir_fusil_tranchee():
+    collier(-.150, "cuir", .0028, -.03, .010)
+
+
+def finir_fusil_mitrailleur():
+    clou(-.250, .012, "laiton", -.02)
+
+
+def finir_mitrailleuse():
+    with mobile("lacet"):
+        boite(-.015, .181, .56 - .100, .070, .0024, .040, "laiton", .0004)
+
+
+def finir_mortier():
+    d = V((math.cos(math.radians(55)), 0, math.sin(math.radians(55))))
+    with mobile("tube"):
+        for t in (.400, .440):
+            tour([(0, .0495), (.012, .0495)], "laiton", V((0, 0, .070)) + d * t, d, n=32, biseau=.001)
+
+
+def finir_canon_campagne():
+    for s in (1, -1):
+        for i in range(8):
+            tour([(0, .011), (.006, .008)], "acier_noirci", (.163, s * (.180 + i * .068), 1.425), (-1, 0, 0), n=10)
+
+
+def finir_grenade():
+    tube([(.0136 * math.cos(a), .0136 * math.sin(a), .0505) for a in np.linspace(0, math.tau, 33)], .0012, "laiton", n=8, k=2)
+
+
+def finir_couteau_chasse():
+    collier(-.044, "laiton", .0010, 0, .005)
+
+
+def finir_baionnette():
+    for x in (-.022, .022):
+        clou(x, .0042, "laiton")
+
+
+def finir_canif():
+    for s in (1, -1):
+        boite(-.008, s * .0061, 0, .018, .0008, .0060, "laiton", 0)
+
+
+def finir_rasoir():
+    for s in (1, -1):
+        tour([(0, .0036), (.0009, .0028)], "laiton", (-.048, s * .0040, -.032), (0, s, 0), n=16)
+
+
+def finir_couteau_tranchee():
+    tube([(-.070, .004, 0), (-.086, .016, -.020), (-.094, 0, -.052), (-.086, -.016, -.020), (-.070, -.004, 0)], .0026, "cuir", n=8, k=8)
+
+
+def finir_coupe_canne():
+    ligature(-.068, -.052, "cuir", .0016)
+
+
+def finir_hachette():
+    ligature(-.060, .010, "cuir", .0020)
+
+
+def finir_matraque():
+    collier(.296, "laiton", .0016, 0, .010)
+
+
+def finie(nom, fabriquer):
+    """L'arme puis ses finitions ; les armes dérivées appellent la fonction nue et gardent les leurs."""
+    def f():
+        bout = fabriquer()
+        globals()["finir_" + nom]()
+        return bout
+
+    return f
+
+
 ARMES = {
     "revolver": ("Revolver de service", revolver), "pistolet": ("Pistolet automatique", pistolet), "derringer": ("Pistolet de poche à deux canons", derringer),
     "carabine_levier": ("Carabine à levier", carabine_levier), "fusil_verrou": ("Fusil à verrou", fusil_verrou), "fusil_deux_coups": ("Fusil de chasse à deux coups", fusil_deux_coups),
@@ -1059,6 +1240,7 @@ ARMES = {
     "fusil_mitrailleur": ("Fusil-mitrailleur", fusil_mitrailleur), "baionnette": ("Baïonnette-sabre", baionnette), "grenade": ("Grenade", grenade),
     "mitrailleuse": ("Mitrailleuse sur trépied", mitrailleuse), "mortier": ("Mortier de tranchée", mortier), "canon_campagne": ("Canon de campagne de 75 mm", canon_campagne),
 }
+ARMES = {n: (titre, finie(n, f)) for n, (titre, f) in ARMES.items()}
 
 
 # ------------------------------------------------------------------ accessoires des variantes
