@@ -74,7 +74,7 @@ Mesuré sur le plan le 27/12 (rien n'est encore modifié ; places à valider sur
 | Secteur | Adaptation du quartier | Mesures |
 |---|---|---|
 | Ville (14), village (10) | place inchangée ; bords à contrôler | |
-| Avenue (13) | déplacer le quartier entier sur la route de la carte : cap 0°, centre de l'avenue vers (1220, -2888) | avenue à moins de 8 m de la route sur ses 540 m ; dans sa zone et au sec ; sol de la carte de 5,6 à 8,9 m, donc 3 m de pente à absorber |
+| Avenue (13) | **place validée par l'utilisateur le 27/12** : cap 0° sur la carte, origine du plan en (1220, -2876), soit u = -733,93, v = 1500,24, cap = -21,827°, z = 8,3 m dans le repère de la ville (`Data/zones.json`, à n'écrire qu'à l'import) | avenue à moins de 8 m de la route sur ses 540 m ; sol de la carte de 7,6 à 8,6 m sous l'avenue, de 5,7 à 8,9 m sur le pourtour ; le chemin du nord débouche au bout ouest ; à déplacer : « Watermelon Stand », 50 plantes provisoires |
 | Route du fleuve (12) | proposée : cap 180°, origine vers (-2200, -3883) ; `rive`, `digue`, `route` et `relief` de `fleuve_plan.py` lus sur la carte | berge à 35 m d'écart moyen, 63 m au plus ; sol de la carte 7 m plus haut (médiane) ; route de la carte 670 à 1160 m plus au nord : la route de la digue s'y relie par une bretelle |
 | Lac aux Corbeaux (4) | proposée : cap 20°, sur le lac de la carte vers (1010, 2388) ; `base`, `LAC`, cours d'eau, chute, sentiers et lieux de `montagne_plan.py` refaits sur le relief de la carte | lac de la carte de 964 x 680 m contre 540 x 300 m ; relief à 43 m d'écart moyen ; chute à amener au haut lieu de la carte (499, 2937) |
 
