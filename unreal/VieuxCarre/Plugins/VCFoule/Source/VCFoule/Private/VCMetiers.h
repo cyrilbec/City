@@ -21,6 +21,7 @@
 
 #include "CoreMinimal.h"
 #include "Math/RandomStream.h"
+#include "UObject/StrongObjectPtr.h"
 
 class AActor;
 class UWorld;
@@ -157,6 +158,10 @@ private:
 	FVector Camille = FVector::ZeroVector;
 	bool bCamille = false;
 	UWorld* Monde = nullptr;
+	// meubles et clips chargés par nom : sans référence forte, le ramasse-miettes les libère quand la ville se décharge (grande carte) et le
+	// métier qui revient lisait un pointeur mort (plantage dans Prepare)
+	TArray<TStrongObjectPtr<UObject>> Gardes;
+	void Garde(UObject* O) { if (O) Gardes.AddUnique(TStrongObjectPtr<UObject>(O)); }
 	UStaticMesh* SPlateau = nullptr, *SVerre = nullptr, *SDiable = nullptr, *SCartons = nullptr, *SBalai = nullptr, *SChariot = nullptr;
 	FRandomStream Hasard{ 6161 };
 	double TempsTotal = 0.0, TempsMax = 0.0;

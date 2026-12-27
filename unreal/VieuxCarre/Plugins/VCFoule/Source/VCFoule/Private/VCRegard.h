@@ -157,7 +157,7 @@ private:
 	bool bPointsLus = false;
 	TArray<FPoint> Points;
 	TMap<FIntPoint, TArray<int32>> GrillePoints;
-	UClass* ClassePigeon = nullptr;
+	TStrongObjectPtr<UClass> ClassePigeon;        // référence forte : sans pigeon chargé (grande carte) la classe était libérée
 	class FNumericProperty* PEtatPigeon = nullptr;
 	TArray<TWeakObjectPtr<AActor>> Pigeons;
 	TMap<TWeakObjectPtr<AActor>, double> PigeonEnVolDepuis;

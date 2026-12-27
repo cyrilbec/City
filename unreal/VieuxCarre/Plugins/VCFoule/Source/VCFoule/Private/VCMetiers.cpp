@@ -167,6 +167,7 @@ void FVCMetiers::Charger()
 	}
 	auto Sm = [](const TCHAR* N) { return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Passants/Metiers/SM_%s.SM_%s"), N, N)); };
 	SPlateau = Sm(TEXT("plateau")); SVerre = Sm(TEXT("verre")); SDiable = Sm(TEXT("diable")); SCartons = Sm(TEXT("cartons")); SBalai = Sm(TEXT("balai")); SChariot = Sm(TEXT("chariot"));
+	for (UStaticMesh* S : { SPlateau, SVerre, SDiable, SCartons, SBalai, SChariot }) Garde(S);
 	UE_LOG(LogVCMetiers, Log, TEXT("%d métiers lus ; accessoires plateau %d verre %d diable %d cartons %d balai %d chariot %d"), Ouvriers.Num(),
 		SPlateau != nullptr, SVerre != nullptr, SDiable != nullptr, SCartons != nullptr, SBalai != nullptr, SChariot != nullptr);
 }
@@ -224,6 +225,7 @@ void FVCMetiers::Prepare(FOuvrier& O, AActor* A)
 	O.ARepos = Clip(TEXT("idle_neutral_01"));
 	O.AParle = Clip(TEXT("gestic_talk_neutral_02"));
 	if (!O.AParle) O.AParle = O.ARepos;
+	for (UAnimSequenceBase* C : { O.AMarche, O.ALente, O.ARepos, O.AParle }) Garde(C);
 	auto Ajoute = [&](UStaticMesh* S)
 	{
 		FObjet Ob;

@@ -53,24 +53,33 @@ Repère d'Unreal : celui du Vieux Carré (rien à déplacer dans les `Data/*.jso
 
 `L_Monde` contient en instance de niveau une **copie** `L_VieuxCarre_Monde`, sans les lointains de la ville (sol et fleuve à 14 km, faubourgs, arbres) qui recouvraient la grande carte. L'original n'est ni modifié ni réimporté ; la copie (environ 1 Go d'acteurs) est refaite quand la ville change.
 
-## État dans Unreal (26/12/2026)
+## État dans Unreal (27/12/2026)
 
-`L_Monde` est **partiel** : 128 blocs posés sur 1120, 193 maillages importés sur 1710 (les blocs proches de la ville et des points de vue ne sont pas tous faits). Reprendre : `python tools/socle.py --unreal` ; seuls les maillages et blocs manquants sont faits. `VC_SOCLE_MINUTES=60` borne la durée des imports (ordre : ville et points de vue d'abord).
+`L_Monde` est **construit** : 1120 blocs sur 1120, 1710 maillages sur 1710 (868 tuiles de sol, 842 d'eau), 1768 acteurs de vues lointaines (cases de 512 m, portée 2500 m). `Content/Monde` 2,6 Go, plus 1 Go d'acteurs. Essai :
 
-- Durée d'import d'une tuile de sol à 2 m : environ 12 s sur machine peu chargée, 45 à 70 s processeur saturé. Pose des blocs : moins d'une minute pour 128.
+```
+"C:/Users/Cyril/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Monde/L_Monde -game -VCSansMenu -windowed -ResX=2560 -ResY=1080
+python tools/socle_vues.py <nom>          # captures, images/s et mémoire vidéo par vue (19 vues, dont 4 gros plans)
+```
+
+Mesures du 27/12 (3440x1440, préréglage Qualité, `out/vieux_carre/unreal/perf/monde_final2/`) : campagne **61 à 83 images/s**, carte graphique 11 à 16 ms, mémoire vidéo 7,2 à 13 Go ; dans la ville posée sur la carte, Bourbon 40 (35 à une autre série), Jackson 40, berge 52 images/s et jusqu'à **15,5 Go sur 16**. La ville seule, mêmes points (`ville_seule_27_12`) : 42, 41, 47 images/s et autant de mémoire : ce n'est pas la grande carte qui remplit la mémoire.
+
+- Durée d'import d'une tuile de sol à 2 m : environ 12 s sur machine peu chargée. Pour tout refaire, 4 projets jetables important en parallèle (`-nullrhi`) puis déplacement des `.uasset` : 1517 maillages en 27 min au lieu d'environ 3 h.
 - Collision : maillage de repli par défaut de Nanite (écart au relief sur 225 points : médiane 0,2 cm, au plus 6 cm).
-- Pièges du commandlet (réglés dans `unreal/scripts/socle.py`) : `spawn_actor_from_object` ne fait rien ; `destroy_actor` puis enregistrer ne supprime rien (on supprime les fichiers d'acteurs, niveau déchargé) ; un composant d'instances est recréé à chaque réglage de collision ; une instance de niveau « toujours chargée » charge toute la ville partout.
-- 2 m par point tient sur le disque (environ 3,4 Mo par tuile, environ 2 Go pour les 577 tuiles jouables), mais n'ajoute pas d'information au relief source (6,4 m) hors des replats, chemins et raccords avec la ville. Mémoire vidéo de la carte complète : à mesurer.
+- Pièges du commandlet (réglés dans `unreal/scripts/socle.py`) : `spawn_actor_from_object` ne fait rien ; `destroy_actor` puis enregistrer ne supprime rien (on supprime les fichiers d'acteurs, niveau déchargé) ; un composant d'instances est recréé à chaque réglage de collision ; une instance de niveau « toujours chargée » charge toute la ville partout ; un tableau Unreal de structures rend des copies (il faut réécrire l'élément, sinon la matière grise du moteur reste) ; un acteur modifié sans `modify()` n'est pas enregistré.
 
 ### Passes sur les éléments 3D (règle des 4 itérations : aucun n'est fini)
 
-| Élément | Passes vues en image | Défauts notés, à corriger |
+| Élément | Passes vues en image (27/12) | Défauts restants |
 |---|---|---|
-| Matière du sol | 2 (images dans `out/carte/socle/iterations/`) | trop claire (exposition héritée de la ville), sans herbe ni grain fin ; passe 3 écrite (touffes, grain, relief), pas appliquée : `VC_FORCER_MAT=1 VC_SOCLE=materiaux` |
-| Relief | 2 | pas de détail de près ; raccords à voir en jeu |
-| Formes provisoires (maisons, arbres, véhicules) | 1 | volumes unis, à remplacer par les modèles |
-| Eau | 0 | pas regardée en jeu |
+| Matière du sol | 7 (`monde_p2`, `monde_passe1` à `5`, `monde_final2`) : matière appliquée partout, hachage sans motifs au loin, touffes, champs en rangs, bancs de roche, cailloux ronds | pas de textures ni d'herbe en volume ; fond mou de près |
+| Matière de l'eau | 4 (`monde_p2`, `monde_passe2`, `3`, `6`) : couleur et vagues par genre d'eau, limon du fleuve, risées du vent | bord franc avec la rive, ni écume ni courant ni fond visible |
+| Relief | 2 | grandes faces lisses, stries verticales sur les falaises du lac |
+| Formes provisoires (maisons, arbres, ponts) | 1 | volumes unis, pins au bayou au lieu de cyprès, longue barre verte aux plages |
 
 ### Restent à faire
 
-Fin de la construction ; HLOD de `L_Monde` (au-delà de 384 m, les objets et la ville disparaissent ; seuls le relief et l'eau restent) ; vérifier en jeu que la ville instanciée se charge par distance et mesurer la mémoire vidéo ; exposition en rase campagne ; matières du sol et de l'eau ; images par seconde avec `perf.py` sur machine libre ; reconstruction partielle dans Unreal avec une fiche de hameau (essayée à blanc : 4 blocs sur 1120 changent).
+- **Berge du fleuve** : la copie de la ville retire les grandes plaques `U_sol` de plus de 5 km, dont la levée (y 335 à 384 m, jusqu'à 4,4 m) : sur la carte, la berge tombe sur le sable du socle devant un mur. Refaire la levée dans le terrain du socle, ou couper ces plaques à l'emprise.
+- Vues lointaines de la ville posée (calque HLOD d'origine refusé dans la copie) : de haut, la ville est incomplète.
+- Mémoire vidéo de la ville (déjà vrai sans la carte) : à réduire avant d'ajouter des habitants et des objets.
+- Remplacer les formes provisoires ; textures et végétation au sol ; reconstruction partielle avec une fiche de hameau (essayée à blanc : 4 blocs sur 1120 changent).

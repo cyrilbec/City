@@ -1,0 +1,155 @@
+"""Captures et mesures de la grande carte en jeu (/Game/Monde/L_Monde), avec le parcours de unreal/scripts/perf.py. Python ordinaire.
+
+    python tools/socle_vues.py essai                         # toutes les vues : image, images/s, mémoire vidéo par vue
+    python tools/socle_vues.py essai --vues lac,monts
+    python tools/socle_vues.py essai --cvar "r.X 1"
+    python tools/socle_vues.py seule --vues bourbon,jackson --carte /Game/Ville/L_VieuxCarre
+
+Les vues sont données dans le repère de la carte (mètres) : position, point regardé, hauteur au-dessus du sol ou de l'eau.
+Prend et rend les deux verrous (out/verrous). Sorties : out/vieux_carre/unreal/perf/<nom>/ (images, mesures.json, vram.json, planche.jpg).
+"""
+import argparse
+import datetime
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+import numpy as np
+
+RACINE = Path(__file__).resolve().parent.parent
+os.environ.setdefault("VC_VERROUS", str(RACINE / "out" / "verrous"))
+sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+import perf  # noqa: E402
+
+CARTE = RACINE / "out" / "carte"
+# nom : (x, y, x regardé, y regardé, hauteur m, tangage)
+VUES = {
+    "esplanade": (2072, -2609, 2072, -2000, 1.7, -2),       # transition ville -> bayou
+    "faubourg": (2750, -3050, 2850, -2900, 1.7, -2),
+    "bayou": (2665, -1614, 2900, -1500, 3.0, -6),
+    "delta_pineds": (1597, -762, 1700, -300, 8.0, -5),      # du bayou aux pinèdes
+    "prairies": (-750, -1760, -750, -1000, 1.7, -3),
+    "lac": (-550, -350, -180, 330, 25.0, -8),
+    "monts": (1375, 2074, 1900, 2800, 14.0, -4),
+    "neiges": (77, 3288, -750, 5050, 6.0, 8),               # montée vers les neiges, sommet White Tooth
+    "fleuve": (-1970, -3925, -1900, -4300, 5.0, -8),        # le fleuve en rase campagne
+    "plages": (5900, -1350, 7450, -1800, 12.0, -6),         # la mer et le phare
+    "survol": (2200, -4600, 1800, -3200, 350.0, -20),       # la ville et ses abords vus de haut
+    "panorama": (-550, -3200, -550, 1500, 600.0, -12),      # la carte vers le nord
+    # gros plans des matières
+    "prairies_pres": (-750, -1760, -750, -1000, 1.2, -45),
+    "esplanade_pres": (2072, -2609, 2072, -2000, 1.2, -45),
+    "neiges_pres": (77, 3288, -750, 5050, 1.7, -30),
+    "bayou_pres": (2665, -1614, 2900, -1500, 1.7, -30),
+}
+
+
+def sol(x, y, monde, boite, pas):
+    """Altitude du sol ou de l'eau (le plus haut) au point (x, y) de la carte."""
+    i, j = int(round((y - boite[1]) / pas)), int(round((x - boite[0]) / pas))
+    h = float(monde["h"][i, j])
+    return max(h, float(monde["eau"][i, j])) if monde["genre"][i, j] else h
+
+
+def lieux():
+    man = json.loads((CARTE / "socle" / "manifeste.json").read_text(encoding="utf-8"))
+    carte = next(f for f in (RACINE / "data" / "carte" / "monde.json", CARTE / "monde.json") if f.exists())
+    m = json.loads(carte.read_text(encoding="utf-8"))
+    monde = np.load(CARTE / "monde.npz")
+    monde = {k: monde[k] for k in ("h", "eau", "genre")}
+    R = man["repere"]
+    c, s = math.cos(-R["theta"]), math.sin(-R["theta"])
+    res = {}
+    for nom, (x, y, tx, ty, haut, tangage) in VUES.items():
+        dx, dy = x - R["c_carte"][0], y - R["c_carte"][1]
+        X, Y = 100 * (R["c_ville"][0] + c * dx - s * dy), -100 * (R["c_ville"][1] + s * dx + c * dy)
+        lacet = math.degrees(R["theta"] - math.atan2(ty - y, tx - x))
+        z = 100 * sol(x, y, monde, m["boite"], m["pas"])
+        res[nom] = dict(lieu=(X, Y, z + 150, lacet), camera=[X, Y, z + 100 * haut, lacet, tangage, 80], tangage=tangage, tour=0)
+    # dans la ville (repère d'Unreal du Vieux Carré) : mêmes points que les mesures de la ville
+    for nom in ("bourbon", "jackson", "berge"):
+        res[nom] = perf.LIEUX[nom]
+    return res
+
+
+def vram(releve, arret):
+    while not arret.is_set():
+        r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True)
+        if r.stdout.split():
+            releve.append((time.time(), int(r.stdout.split()[0])))
+        arret.wait(1.0)
+
+
+def par_vue(d, releve):
+    """Mémoire vidéo au plus pendant chaque étape, d'après les heures du journal du jeu (UTC)."""
+    debuts = []
+    for ligne in (d / "jeu.log").read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.match(r"\[(\d{4}\.\d\d\.\d\d-\d\d\.\d\d\.\d\d):\d+\].*étape \d+/\d+ : (\w+)", ligne)
+        if m:
+            t = datetime.datetime.strptime(m[1], "%Y.%m.%d-%H.%M.%S").replace(tzinfo=datetime.timezone.utc).timestamp()
+            debuts.append((t, m[2]))
+    res = {}
+    for k, (t, nom) in enumerate(debuts):
+        fin = debuts[k + 1][0] if k + 1 < len(debuts) else t + 60
+        v = [mo for tt, mo in releve if t + 1 <= tt < fin]
+        res[nom] = max(v) if v else None
+    return res
+
+
+def planche(d, noms, mesures, mem):
+    from PIL import Image, ImageDraw, ImageFont
+    L, H = 1146, 480
+    presentes = [n for n in noms if (d / f"{n}.png").exists()]
+    if not presentes:
+        return
+    img = Image.new("RGB", (2 * L, H * math.ceil(len(presentes) / 2)), "black")
+    try:
+        police = ImageFont.truetype("arial.ttf", 30)
+    except OSError:
+        police = ImageFont.load_default()
+    for k, n in enumerate(presentes):
+        x, y = (k % 2) * L, (k // 2) * H
+        img.paste(Image.open(d / f"{n}.png").convert("RGB").resize((L, H)), (x, y))
+        m = mesures.get(n, {})
+        ImageDraw.Draw(img).text((x + 10, y + 8), "%s   %.0f i/s   GPU %.1f ms   VRAM %.1f Go" % (n, m.get("ips", 0), m.get("gpu_ms", 0), (mem.get(n) or 0) / 1024),
+                                 fill="white", font=police, stroke_width=2, stroke_fill="black")
+    img.save(d / "planche.jpg", quality=86)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("nom")
+    a.add_argument("--vues")
+    a.add_argument("--cvar", action="append", default=[])
+    a.add_argument("--carte", default="/Game/Monde/L_Monde")     # /Game/Ville/L_VieuxCarre : la ville seule, pour comparer (bourbon, jackson, berge)
+    o = a.parse_args()
+    tous = lieux()
+    noms = o.vues.split(",") if o.vues else list(tous)
+    perf.LIEUX.update({n: tous[n] for n in noms})
+    args = argparse.Namespace(variantes=None, lieu=[], lieux=",".join(noms), duree=8.0, preset=1, regle=[], cvar=o.cvar, pose=10.0, capture=True, csv=False, trace=False,
+                              fin=[], exe=False, carte=o.carte, res="3440x1440", fenetre=False, arg=["-VCSansMenu"], limite=1500.0)
+    releve, arret = [], threading.Event()
+    fil = threading.Thread(target=vram, args=(releve, arret))
+    fil.start()
+    try:
+        perf.lance(o.nom, args)
+    finally:
+        arret.set()
+        fil.join()
+        d = perf.PERF / o.nom
+        if (d / "jeu.log").exists():
+            mem = par_vue(d, releve)
+            (d / "vram.json").write_text(json.dumps(mem, indent=1), encoding="utf-8")
+            print("mémoire vidéo au plus par vue (Mo) :", mem)
+            mesures = perf.lit(o.nom) if (d / "mesures.json").exists() else {}
+            planche(d, noms, mesures, mem)
+
+
+if __name__ == "__main__":
+    main()

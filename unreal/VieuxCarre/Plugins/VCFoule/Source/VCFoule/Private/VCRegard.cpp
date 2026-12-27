@@ -515,15 +515,15 @@ void FVCRegard::Tick(UWorld* W, float DtIn, const TArray<FVCRegardPersonne>& Mar
 		USkeletalMeshComponent* B = Corps.Get();
 		const FVector Ici = B->GetComponentLocation();
 		// pigeons : recensement toutes les secondes (à moins de 20 m), envol relevé à chaque image
-		if (!ClassePigeon) ClassePigeon = LoadClass<AActor>(nullptr, TEXT("/Game/Oiseaux/BP_Pigeon.BP_Pigeon_C"));
-		if (ClassePigeon && !PEtatPigeon) PEtatPigeon = FindFProperty<FNumericProperty>(ClassePigeon, TEXT("Etat"));
+		if (!ClassePigeon.IsValid()) ClassePigeon.Reset(LoadClass<AActor>(nullptr, TEXT("/Game/Oiseaux/BP_Pigeon.BP_Pigeon_C")));
+		if (ClassePigeon.IsValid() && !PEtatPigeon) PEtatPigeon = FindFProperty<FNumericProperty>(ClassePigeon.Get(), TEXT("Etat"));
 		if (Horloge >= ProchainsPigeons)
 		{
 			ProchainsPigeons = Horloge + 1.0;
 			Pigeons.Reset();
-			if (ClassePigeon && PEtatPigeon)
+			if (ClassePigeon.IsValid() && PEtatPigeon)
 			{
-				for (TActorIterator<AActor> It(W, ClassePigeon); It; ++It)
+				for (TActorIterator<AActor> It(W, ClassePigeon.Get()); It; ++It)
 				{
 					if (FVector::DistSquared2D((*It)->GetActorLocation(), Ici) < 2000.0 * 2000.0) Pigeons.Add(*It);
 				}
