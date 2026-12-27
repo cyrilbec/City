@@ -91,6 +91,19 @@ l'ancien import (plaques lisses sur la peau), matériaux à une seule face.
 - Chien : pendant la chute (« mort »), les pattes entrent d'environ 2 cm dans le sol le temps de la roulade.
 - Vues de trois quarts des clips d'eau du chien : la surface se voit à peine, il paraît marcher ; juger sur les vues de côté.
 
+## Modèles téléchargés (héron, poule, alligator)
+
+`tools/faune/adapte_modele.py -- <bête> --passe N` habille le squelette et les clips de la bête procédurale avec un modèle
+CC BY de `assets/models/faune/` (auteurs dans `assets/CREDITS.md`, liste dans `data/faune/modeles_externes.json`).
+Sorties à part, dans `out/faune/<bête>/photo/` (`SK_*.glb`, LOD, textures, fiche) : la bête procédurale n'est pas touchée et
+reste le repli sans `assets/`. Options utiles : `--anims a,b`, `--sans-export`, `--sol`, `--planches modele,anims|gros`,
+`--gros clip:image,...`. Comparaison : `out/faune/essai_modeles/comparaison_avant_apres.png`.
+
+- **Pas encore dans Unreal** : faire lire `out/faune/<bête>/photo/` à l'import, vérifier les clips (ils portent des clés
+  d'échelle sur les os d'aile), la matière découpée de la poule et la seconde matière du héron (ailes), puis mesurer.
+- Restes : héron, ailes ouvertes encore procédurales, bouts d'ailes sous le sol dans « mort » (24 cm) ; poule, silhouette
+  anguleuse (3 844 triangles) ; alligator, tête moins écailleuse de près que la procédurale.
+
 ## Juger une passe
 
 Chaque passe : `modele.png` (vues et gros plans), puis pour **chaque** clip une suite de 8 images sous deux angles

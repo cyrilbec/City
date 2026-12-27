@@ -1,0 +1,21 @@
+{
+ "_": "Modèles externes adaptés par tools/faune/adapte_modele.py (squelette, clips et points d'accroche des bêtes procédurales). Fichiers hors dépôt (assets/) : sans eux, les bêtes de tools/faune/construire.py restent le repli. Détail des sources dans assets/CREDITS.md.",
+ "poule": {
+  "fichier": "assets/models/faune/poule_maxdesign/chicken.glb",
+  "auteur": "MAXDESIGN-3D", "licence": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/chicken-4ab19d3a675343959815ae770f8b178e",
+  "triangles": [30000, 12000, 4000], "texture_px": 2048
+ },
+ "grand_heron": {
+  "fichier": "assets/models/faune/heron_gris/grey_heron__standing_rigged_bird.glb",
+  "auteur": "Pigcraft", "licence": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e",
+  "triangles": [60000, 24000, 8000], "texture_px": 2048
+ },
+ "alligator": {
+  "fichier": "assets/models/faune/alligator/mississippi_alligator_animated_downloadable.glb",
+  "auteur": "Andrey (andrey.)", "licence": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/mississippi-alligator-animated-downloadable-f0cc55fd5e4448e6bbd2ee65b2f1ea66",
+  "triangles": [45000, 17000, 5500], "texture_px": 2048
+ }
+}

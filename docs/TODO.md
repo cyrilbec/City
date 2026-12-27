@@ -23,6 +23,8 @@ Points 1 et 2 : faits dans la nuit (bêtes et objets en jeu au village, joués p
 
 Point 3 : corrigé le 27/12 (planches `out/faune/essai_jeu/avant_apres_betes_27_12.png` et `out/modeles/essai_jeu/avant_apres_gestes_27_12.png` ;
 restes dans `docs/ANIMAUX.md` et `docs/GESTES.md`) ; les 77 sons ont une prise, non écoutées. Non mesuré de nouveau avec `perf.py`.
+Bêtes, suite (27/12) : héron, poule et alligator photo-réalistes prêts côté Blender (`out/faune/<bête>/photo/`, modèles CC BY) ;
+reste à les importer dans Unreal (voir « Modèles téléchargés » dans `docs/ANIMAUX.md`).
 
 ## 1. Route du fleuve
 
