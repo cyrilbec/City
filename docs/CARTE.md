@@ -89,6 +89,7 @@ Demande : « améliore encore la carte, elle doit être grande comme celle de rd
 Demande : « affine encore, la carte n'a pas besoin d'être carrée, fais dans le magnifique ». Remplace le schéma v4 ; les anciennes images sont gardées.
 
 - Images : `out/carte/monde_relief.png` (vue en relief depuis le sud), `monde_carte.png` (vue de dessus, légende), `monde_zones.png` (les quinze paysages, chacun à son heure), `monde_vue_geants.png`, `_fjords.png`, `_rouges.png`, `_bayou.png` (quatre grandes vues).
+- Zones : `python tools/carte_territoires.py` dessine `out/carte/monde_territoires.png` (6 s, sans Blender ni Unreal) : l'étendue réelle des 18 zones, leur surface, et ce qui est détaillé ou encore provisoire dans `L_Monde`.
 - Ce qui change : contour naturel (baies, caps, fjords, delta, archipel) ; vraie chaîne en arc qui plonge dans la mer aux deux bouts ; relief calculé avec érosion ; rivières qui suivent les creux du lac gelé à la mer ; routes et voie ferrée qui suivent le terrain, avec ponts. Environ 75 km² à pied (sol sec, sous 900 m, pente sous 45°).
 - Ce sont des images de conception : arbres, maisons et hauts lieux y sont simplifiés, et grossis sur les vues d'ensemble.
 
