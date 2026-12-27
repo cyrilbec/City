@@ -3,14 +3,14 @@
  "kit_mur_porte": "bb2fbe87391156ba50a3e8bf3425337908bdf4e5",
  "kit_plancher": "4264a0e4e128a54b21cec492527c43ddf71ad959",
  "secteur_banc": "46bd638803f631eeb74007841dfaa4f53fa44912",
- "secteur_caisse": "a097056f83c61bf513ff8c54c5ee66804571a30a",
+ "secteur_caisse": "8006bd2c504aad01dc2c0604eea6bf61f1f5a074",
  "secteur_chaise": "fe0b74c8548493a04ecd90e3fd1d5dc567391baa",
- "secteur_lanterne": "8d42d60410b0a08a37091b9a2f400d1d7b70a136",
- "secteur_nasse": "586212db545aa3900a4ed654d28dce12d16f505c",
- "secteur_pagaie": "05dc2d587ae456f49d30892cc7eefc5547728be5",
- "secteur_pirogue": "ef5fe307ada407b21ddc60d7662d4933819af8c1",
- "secteur_porte": "10279789476056657952088197e40c1a0869dea2",
- "secteur_seau": "600ec54ea7f54cd9227571b83689caa9109fab89",
+ "secteur_lanterne": "c98beed50c92558e722870ad7b6e20bc5d432caf",
+ "secteur_nasse": "196c2858c3f86f6a48f0ad1154a2986de9ebf57e",
+ "secteur_pagaie": "10842f13789660bda0eb7f7b40b9dc9dee231df7",
+ "secteur_pirogue": "f0639d4e6cafc0ab1d4e7bf0c216af889af87dc0",
+ "secteur_porte": "54e16b0c20ac1f641d726cd9377f8899902c25ac",
+ "secteur_seau": "3dead6201014e68c78a14b71531776a572d7637f",
  "secteur_table": "af487ed4c3578a3382deef99baa1292ea3b2ea86",
- "secteur_tonneau": "7974e4abeb4196d80bc1e6c5f11e2dc41cba5aae"
+ "secteur_tonneau": "a924cc7c383bec9df1fc40ae556665a38ec67ed2"
 }

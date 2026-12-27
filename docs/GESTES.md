@@ -155,14 +155,25 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
   et le personnage part à 80 m en jeu. Après un nouvel export du personnage : `VC_FORCE=1` sans `VC_SEULEMENT`.
 - Images d'essai : `-VCObjetsEssai=<dossier> [-VCObjetsSeules=motif]` (vues dans `Data/bayou/objets_vues.json`, mesures dans
   `objets.txt`) ; passes dans `out/modeles/essai_jeu/passe_N/`.
-- Les gestes sont calés sur `Female_Adult_01` (`objets_gestes.py`, `PERSONNAGE`). Camille (MetaHuman) a les bras plus courts : en jeu,
-  l'objet porté suit donc son épaule (30 cm au plus) au lieu de rester sur le repère du geste, et le bras libre est recopié du mannequin
-  à son épaule (`VCObjets.cpp`). La collision d'un siège est coupée tant que Camille le touche, sinon la pose des pieds la hisse dessus.
-- Défauts qui restent (27/12, après corrections) : en portant la caisse et en courant, Camille se penche et trottine (locomotion du jeu) ;
-  seau versé, poignet très plié et main d'appui à peine posée ; nasse posée, le casier frôle la jambe droite ; assise, le genou
-  perce un peu la jupe ; debout juste après s'être levée d'une chaise, celle-ci traverse le bas de la jupe ; tonneau et pirogue, poignets à 65-80 degrés ; au début d'un geste commencé l'objet en main, la main est à une
-  dizaine de centimètres le temps d'une image ; la pirogue et la pagaie ne sont que du décor ; petites normales retournées (caisse,
-  nasse, pagaie, pirogue) non corrigées.
+- Les gestes sont calés sur `Female_Adult_01` (`objets_gestes.py`, `PERSONNAGE`). Camille (MetaHuman) a les bras plus longs et les
+  épaules plus basses. La collision d'un siège est coupée tant que Camille le touche, sinon la pose des pieds la hisse dessus.
+- **Bras de Camille (27/12)** : les poignets tordus venaient d'Unreal, pas des gestes ni de l'import (mesurés identiques aux fichiers).
+  L'ancienne retouche d'ABP_Camille (deux TwoBoneIK, puis la rotation locale de la main) faisait pivoter l'avant-bras sans règle de vrille
+  (basculer le tonneau : os de l'avant-bras à -30° contre +55° sur le geste), et en portant remettait la main à sa pose de repos.
+  Le nœud **VCBras** (greffon `VCInteractions`, `VCBras.cpp` ; module d'éditeur `VCInteractionsEd`) le remplace : coude en charnière,
+  main visée dans le repère du coude, poignet et pronation bornés aux « alerte » de `data/anim/limites.json` (lus, 70° et 90°), coude
+  replacé (40° au plus) et poignée roulée autour de sa barre (50° au plus) quand il le faut. En portant d'une main, le bras garde la forme
+  du geste et c'est l'objet qui suit la main. `vc.bras 0` : ancien calcul. `unreal/scripts/regard.py` pose le nœud dans le graphe
+  (`VC_INTER=abp`, `VC_BRAS=non` pour l'ôter) ; sans consigne il ne fait rien (rambarde, banc et portes de la ville inchangés).
+- Mesurer : les images d'essai écrivent `os.txt` ; `python tools/poignets_jeu.py <dossier>` (mêmes définitions que le garde-fou).
+  Vues `vise_main` ("l", "r", "2") : la caméra suit les mains, `azimut` compté depuis le devant de Camille. Action `geste:<nom>` :
+  lancer un geste non relié à une touche (`pousser_couche`, `rouler_sur_le_chant`).
+- Défauts qui restent (27/12) : poignets à 68-70° (à la borne) sur `verser`, `allumer`, `pousser_couche`, `rouler_sur_le_chant`,
+  `s_appuyer` et au début de `s_asseoir` sur une chaise ; doigts repris tels quels du geste (pas de fermeture sur la forme de l'objet),
+  écartés sur les mains à plat ; en portant la caisse et en courant, Camille se penche et trottine (locomotion du jeu) ; seau versé, main
+  d'appui à peine posée ; nasse posée, le casier frôle la jambe droite ; assise, le genou perce un peu la jupe ; debout juste après
+  s'être levée d'une chaise, celle-ci traverse le bas de la jupe ; la pirogue et la pagaie ne sont que du décor (leurs gestes ne sont
+  jamais joués en jeu) ; petites normales retournées (caisse, nasse, pagaie, pirogue) non corrigées.
 
 ## Essai dans Unreal (26/12/2026)
 

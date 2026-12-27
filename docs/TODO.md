@@ -30,9 +30,15 @@ Bêtes, suite (27/12) : héron, poule et alligator (modèles CC BY) en jeu au vi
 Point 3 mesuré le 27/12 avec `perf.py` : 42 / 38 / 52 images/s aux trois vues du village, comme avant les corrections.
 Point 4 : fait (`docs/OUTILS_MONDE.md`, « État dans Unreal »).
 
-Poignets des gestes des objets (l’utilisateur trouve qu’ils se tordent : tonneau et pirogue à 65-80°) : à passer par la règle commune des bras
-et le contrôle (`tools/controle_animations.py`, `docs/ANIMATIONS_GARDE_FOUS.md`). Le 27/12 au matin, la session « Animations » modifie le moteur
-de gestes (`gestes_animer.py`, `naturel.py`, `roulis.py`, non commités) : attendre son accord avant d’y toucher.
+Poignets des gestes des objets : corrigés en jeu le 27/12 (nœud `VCBras`, `vc.bras 0` pour l’ancien calcul ; 44 gestes réexportés, 0 refus).
+**À vérifier** par l’utilisateur (`out/modeles/essai_jeu/avant_apres_poignets.png`) ; restes dans `docs/GESTES.md` (verser, allumer, pousser, rouler
+encore à la borne ; doigts non fermés sur l’objet).
+
+## Essai : animations génériques (lancé le 27/12, demandé par l’utilisateur)
+
+Gestes rangés par famille de prise (fiche de l’objet : famille, points de prise, actions), faits une fois, adaptés à chaque personnage par le jeu ;
+un geste propre à un objet peut remplacer celui de la famille. Essai : caisse, seau, chaise sur Camille, Rémy et un passant, puis la carabine à
+levier (branchée par la session « Armes »). L’utilisateur juge en images avant toute migration. Doc prévue : `docs/ANIMATIONS_GENERIQUES.md`.
 
 ## 1. Route du fleuve
 

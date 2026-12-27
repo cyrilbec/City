@@ -10,6 +10,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "VCBras.h"
 #include "VCObjets.generated.h"
 
 class ACameraActor;
@@ -95,6 +96,9 @@ private:
 	void Animer(FVCObjet& O, const FString& Anim, float T);
 	void PoserParties(FVCObjet& O);
 	void Mains(const FTransform& Base, float Dt, bool bPorte);
+	void Bras(const USkeletalMeshComponent* Corps, bool bPorte);     // consigne du nœud VCBras
+	void SuivreBras(float Dt);
+	void Suivre(const FVCCatalogue& C, const USkeletalMeshComponent* Corps, float Dt);   // en portant : l'objet va dans la main (déplace Scene)
 	void Proposer();
 	int32 Trouver(const FString& Nom) const;
 	void Remettre();
@@ -121,6 +125,9 @@ private:
 	float DepartLacet = 0.f, CibleLacet = 0.f;
 	FTransform Scene;                                       // repère du personnage pendant le geste (monde)
 	float PoidsMain[2] = { 0.f, 0.f };
+	float PoidsBras = 0.f;                                  // poids du nœud VCBras
+	float Entree = 0.f;                                     // début d'un portage
+	FVCBrasConsigne Consigne;                               // dernière consigne donnée au nœud
 	bool bLeve = false;                                     // lanterne tenue haut
 	TWeakObjectPtr<USkeletalMeshComponent> Mannequin;       // le mannequin qui joue le geste en cours
 	TWeakObjectPtr<AActor> SiegeIgnore;                     // siège que la capsule traverse encore
@@ -128,7 +135,8 @@ private:
 	FTransform PorteCour = FTransform::Identity;            // objet porté par rapport au maillage de Camille
 
 	// essai automatique
-	FString Dossier, Journal;
+	FString Dossier, Journal, JournalOs;
+	int32 RefsEcrites = 0;                                  // squelettes dont la pose de référence est dans os.txt
 	TArray<TSharedPtr<FJsonObject>> Vues;
 	int32 IVue = -1, NbPris = 0, IAction = 0;
 	float TVue = 0.f, Prochaine = 0.f, Horloge = 0.f;

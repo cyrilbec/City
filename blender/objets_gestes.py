@@ -213,7 +213,8 @@ def seau(r):
     dessous = lambda t: sur(t, [.0, .09, g_[2] - .005], "sous_g90", "boule")
     porte = lambda t: objet(t, "bassin", (.03, -.27, -.075), (0, 0, 0), p)
     passe = lambda t: objet(t, "bassin", (.24, -.30, -.04), (45, 0, 0), p)          # le seau s'écarte de la cuisse avant de venir devant
-    return une_main(r, (.03, -.27, -.075), pliee="rabattre_anse", releve="relever_anse") + [
+    # posé à 27 cm sur la droite (24 pour les autres) : en le prenant, la main ne traverse plus le tibia
+    return une_main(r, (.03, -.27, -.075), pliee="rabattre_anse", releve="relever_anse", ecart=-.27) + [
         geste("verser", "Verser le seau", "Pour", "usage", 3.4,
               objet_=[porte(0), passe(.45), verse(1.0, 0), verse(1.7, 46, .53, .88), verse(2.3, 62, .55, .90), verse(2.9, 0), porte(3.4)],
               droite=[tient(0), tient(1.0, 22), tient(1.7, 68), tient(2.3, 80), tient(2.9, 22), tient(3.4)],
@@ -323,8 +324,14 @@ def tonneau(r):
     def couche(t, avance, allure="doux"):
         """Couché, axe en travers, roulé de `avance` mètres."""
         return objet(t, "monde", (x0 + .03 + avance, 0, R), (0, -math.degrees(avance / R), 90), centre, allure)
-    pousse = lambda t, x, z, f="plate": (corps(t, "monde", (x, -.20, z), (1, 0, .35), (0, 1, 0), f), corps(t, "monde", (x, .20, z), (1, 0, .35), (0, -1, 0), f))
-    d4, g4 = mains((ballant_d(0), ballant_g(0)), pousse(.65, .35, .59), pousse(1.0, .50, .53), pousse(1.35, .63, .51), (ballant_d(2.2), ballant_g(2.2)))
+    def pousse(t, theta, avance):
+        """Les deux paumes posées sur le flanc du tonneau couché : `theta` = hauteur du contact autour de l'axe (0 : plein arrière, 90 : dessus),
+        `avance` = chemin roulé à cet instant. La cible d'une main libre est son poignet : on recule de la paume (6,5 cm) et de son épaisseur."""
+        c, s, rp = math.cos(math.radians(theta)), math.sin(math.radians(theta)), .30          # rayon du flanc à 20 cm du milieu
+        x = x0 + .03 + avance - rp * c - .065 * s - .028 * c
+        z = R + rp * s - .065 * c + .028 * s
+        return (corps(t, "monde", (x, -.20, z), (s, 0, c), (0, 1, 0), "boule"), corps(t, "monde", (x, .20, z), (s, 0, c), (0, -1, 0), "boule"))
+    d4, g4 = mains((ballant_d(0), ballant_g(0)), pousse(.65, 50, 0), pousse(1.0, 45, .13), pousse(1.35, 40, .26), (ballant_d(2.2), ballant_g(2.2)))
     return [
         geste("basculer", "Basculer le tonneau sur le chant", "Tilt", "usage", 1.8, objet_=[droit(0, 0), droit(.7, 0), droit(1.8, 14)], droite=d1, gauche=g1,
               postures=[(0, "debout"), (.6, "incline"), (1.8, "incline")], tete=[(0, 0, -15, 0), (1.8, 0, -15, 0)], evenements=[ev(.9, "bascule", "tonneau_bascule")]),

@@ -15,6 +15,12 @@
 			"Type": "Runtime",
 			"LoadingPhase": "Default",
 			"PlatformAllowList": [ "Win64" ]
+		},
+		{
+			"Name": "VCInteractionsEd",
+			"Type": "UncookedOnly",
+			"LoadingPhase": "PreDefault",
+			"PlatformAllowList": [ "Win64" ]
 		}
 	],
 	"Plugins": [

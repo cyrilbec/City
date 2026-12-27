@@ -107,6 +107,11 @@ def dsl_graphe(h, pieds=None, m6=None):
     if fin not in base:
         raise RuntimeError("graphe de heros.dsl_abp() inattendu : " + base)
 
+    # dernier nœud, sur la pose complète : les bras des gestes (greffon VCInteractions, VCBras.h) ; sans consigne du jeu il ne change rien
+    bras, dernier = "", "M3Tete"
+    if a_noeud_bras():
+        bras, dernier = "  (bind VCBrasFin (`VCBras` :`ComponentPose` M3Tete))\n", "VCBrasFin"
+
     def mb(nom, src, os_, var):
         return (f"  (bind {nom} (`ModifyBone` :`ComponentPose` {src} :`BoneToModify` (struct :`BoneName` {os_}) :`RotationMode` BMM_Additive "
                 f":`RotationSpace` BCS_ComponentSpace :`TranslationMode` BMM_Ignore :`ScaleMode` BMM_Ignore :`Rotation` (`self.{var}`)))\n")
@@ -118,9 +123,18 @@ def dsl_graphe(h, pieds=None, m6=None):
               + mb("M3Buste2", "M3Buste1", OS_BUSTE[1], "RegardBuste")
               + mb("M3Cou", "M3Buste2", "neck_01", "RegardCou")
               + mb("M3Tete", "M3Cou", "head", "RegardTete")
-              + "  (bind M3Local (`ComponentToLocalSpace` :`ComponentPose` M3Tete))\n"
+              + bras
+              + f"  (bind M3Local (`ComponentToLocalSpace` :`ComponentPose` {dernier}))\n"
               + "  (bind Root_0 (`Root` :`Result` M3Local)))")
     return base.replace(fin, chaine)
+
+
+def a_noeud_bras():
+    """Vrai si le nœud « VCBras » existe (module éditeur VCInteractionsEd compilé) ; VC_BRAS=non le retire du graphe."""
+    if (os.environ.get("VC_BRAS") or "") == "non":
+        return False
+    import unreal
+    return unreal.load_class(None, "/Script/VCInteractionsEd.AnimGraphNode_VCBras") is not None
 
 
 def type_rotateur(L, unreal):
