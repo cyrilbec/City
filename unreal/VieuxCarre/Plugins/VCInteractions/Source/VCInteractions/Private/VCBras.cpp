@@ -6,6 +6,8 @@
 #include "Animation/AnimInstanceProxy.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Dom/JsonObject.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -86,6 +88,7 @@ namespace VCBras
 		{
 			H.Paume = T.InverseTransformPosition(H.Paume);
 			for (FVector* D : { &H.Doigts, &H.Pouce, &H.Coude, &H.DirBras, &H.DirAvant, &H.Ecart }) *D = T.InverseTransformVectorNoScale(*D);
+			if (H.bGene) H.Gene = H.Gene.GetRelativeTransform(T);
 		}
 	}
 
@@ -270,17 +273,37 @@ void FVCBrasSolveur::Resoudre(int32 c, const FVCMain& H, float Dt, float LimPli,
 		};
 		// main posée : le coude se replace (40° au plus) et la poignée roule (50° au plus) pour retrouver le poignet du geste ; libre, la forme
 		// du geste est gardée et le coude ne bouge que si le poignet sort de ses bornes
+		// ce que l'avant-bras enfonce dans le plein de l'objet tenu (cm, cumulés sur quatre points, l'avant-bras ayant 4 cm de rayon)
+		auto Gene = [&H](const FEssai& E)
+		{
+			if (!H.bGene) return 0.0;
+			const FBox Plein(H.GeneMin, H.GeneMax);
+			const double Ech = H.Gene.GetScale3D().X;
+			double Somme = 0.0;
+			for (const double T : { 0.0, 0.25, 0.5, 0.72 })
+			{
+				const FVector Q = H.Gene.InverseTransformPosition(FMath::Lerp(E.E, E.Wf, T));
+				if (Plein.IsInsideOrOn(Q))
+				{
+					const FVector A = Q - Plein.Min, B_ = Plein.Max - Q;
+					Somme += 4.0 + Ech * FMath::Min(FMath::Min3(A.X, A.Y, A.Z), FMath::Min3(B_.X, B_.Y, B_.Z));
+				}
+				else Somme += FMath::Max(0.0, 4.0 - Ech * FMath::Sqrt(Plein.ComputeSquaredDistanceToPoint(Q)));
+			}
+			return Somme;
+		};
 		double VouluP = 0.0, VouluR = 0.0;
 		const bool bCherche = H.Tient > 0.05f || Essayer(0.0, 0.0).Exces > 0.5;
 		if (bCherche)
 		{
 			double Mieux = TNumericLimits<double>::Max();
 			const int32 Nr = H.bPoignee && H.Tient > 0.05f ? 10 : 0;
-			for (int32 k = -8; k <= 8; ++k) for (int32 j = -Nr; j <= Nr; ++j)
+			const int32 Np = H.bGene ? 16 : 8;                 // autour d'un objet, le coude peut s'écarter davantage
+			for (int32 k = -Np; k <= Np; ++k) for (int32 j = -Nr; j <= Nr; ++j)
 			{
 				const double P = FMath::DegreesToRadians(5.0 * k), R = FMath::DegreesToRadians(5.0 * j);
 				const FEssai E = Essayer(P, R);
-				const double Cout = 4.0 * E.Exces + H.Tient * E.Ecart + 1.2 * FMath::Abs(k) + 1.0 * FMath::Abs(j);
+				const double Cout = 4.0 * E.Exces + H.Tient * E.Ecart + 1.2 * FMath::Abs(k) + 1.0 * FMath::Abs(j) + H.Tient * 6.0 * Gene(E);
 				if (Cout < Mieux) { Mieux = Cout; VouluP = P; VouluR = R; }
 			}
 		}
@@ -347,14 +370,29 @@ void FAnimNode_VCBras::UpdateInternal(const FAnimationUpdateContext& Contexte)
 	Dt = Contexte.GetDeltaTime();
 }
 
+namespace
+{
+	/** Inclinaison vers l'avant (degrés depuis la verticale) d'un segment, les personnages regardant +Y. */
+	float Incline(const FVector& De, const FVector& A) { return float(FMath::RadiansToDegrees(FMath::Atan2(A.Y - De.Y, A.Z - De.Z))); }
+}
+
 void FAnimNode_VCBras::InitializeBoneReferences(const FBoneContainer& Requis)
 {
-	Solveur.Preparer(Requis.GetReferenceSkeleton());
+	const FReferenceSkeleton& R = Requis.GetReferenceSkeleton();
+	Solveur.Preparer(R);
+	static const TCHAR* NOMS[6] = { TEXT("pelvis"), TEXT("spine_03"), TEXT("spine_04"), TEXT("spine_05"), TEXT("neck_01"), TEXT("head") };
+	for (int32 i = 0; i < 6; ++i) Dos[i] = R.FindBoneIndex(NOMS[i]);
+	if (Dos[0] < 0 || Dos[1] < 0 || Dos[4] < 0) return;
+	auto Repos = [&R](int32 I) { FTransform T = R.GetRefBonePose()[I]; for (I = R.GetParentIndex(I); I >= 0; I = R.GetParentIndex(I)) T = T * R.GetRefBonePose()[I]; return T.GetLocation(); };
+	Bas0 = Incline(Repos(Dos[0]), Repos(Dos[1]));
+	Courbe0 = Incline(Repos(Dos[1]), Repos(Dos[4])) - Bas0;
 }
 
 bool FAnimNode_VCBras::IsValidToEvaluate(const USkeleton* Squelette, const FBoneContainer& Requis)
 {
-	return bConsigne && (Solveur.Bras[0].bOk || Solveur.Bras[1].bOk);
+	static const bool bCourbe = FParse::Param(FCommandLine::Get(), TEXT("VCTenueAvant"));
+	const bool bDos = !bCourbe && Dos[0] >= 0 && Dos[1] >= 0 && Dos[2] >= 0 && Dos[3] >= 0 && Dos[4] >= 0 && Dos[5] >= 0;
+	return bDos || (bConsigne && (Solveur.Bras[0].bOk || Solveur.Bras[1].bOk));
 }
 
 void FAnimNode_VCBras::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseContext& Sortie, TArray<FBoneTransform>& Os)
@@ -379,19 +417,67 @@ void FAnimNode_VCBras::EvaluateSkeletalControl_AnyThread(FComponentSpacePoseCont
 			if (const FCompactPoseBoneIndex I = Compact(i); I != INDEX_NONE) Os.Emplace(I, Pose[i]);
 		return;
 	}
-	auto Comp = [&Sortie, &Compact](int32 I)
+	auto Recu = [&Sortie, &Compact](int32 I)
 	{
 		const FCompactPoseBoneIndex K = Compact(I);
 		return K != INDEX_NONE ? Sortie.Pose.GetComponentSpaceTransform(K) : FTransform::Identity;
 	};
 	TArray<TPair<int32, FTransform>> Sorties;
-	for (int32 c = 0; c < 2; ++c)
+	// ---- la tenue : la locomotion reportée sur un MetaHuman lui arrondit le haut du dos (le mannequin a le dos plat, lui non) : au-delà de
+	// 8° de plus qu'au repos, le haut se redresse, sauf buste très penché (le geste le veut). La tête garde son regard.
+	TMap<int32, FTransform> Change;
+	const FReferenceSkeleton& Sq = Requis.GetReferenceSkeleton();
+	TFunction<FTransform(int32)> Comp = [&](int32 I) -> FTransform
+	{
+		if (const FTransform* T = Change.Find(I)) return *T;
+		const int32 Pa = Sq.GetParentIndex(I);
+		if (!Change.Num() || Pa < 0 || I < Dos[1]) return Recu(I);
+		const FTransform T = Recu(I).GetRelativeTransform(Recu(Pa)) * Comp(Pa);
+		return Change.Add(I, T);
+	};
+	static const bool bCourbe = FParse::Param(FCommandLine::Get(), TEXT("VCTenueAvant"));
+	if (!bCourbe && Dos[5] >= 0 && Compact(Dos[1]) != INDEX_NONE && Compact(Dos[5]) != INDEX_NONE)
+	{
+		const float Bas = Incline(Recu(Dos[0]).GetLocation(), Recu(Dos[1]).GetLocation());
+		const float Trop = Incline(Recu(Dos[1]).GetLocation(), Recu(Dos[4]).GetLocation()) - Bas - Courbe0;
+		const float Voulu = FMath::Clamp(Trop - 8.f, 0.f, 16.f) * (1.f - FMath::SmoothStep(15.f, 35.f, FMath::Abs(Bas - Bas0)));
+		Redresse = FMath::FInterpTo(Redresse, Voulu, Dt, 5.f);
+		if (Redresse > 0.3f)
+		{
+			auto Tourner = [&](int32 I, float Deg)
+			{
+				const int32 Pa = Sq.GetParentIndex(I);
+				FTransform T = Recu(I).GetRelativeTransform(Recu(Pa)) * (Change.Contains(Pa) ? Change[Pa] : Recu(Pa));
+				T.SetRotation(FQuat(FVector(1, 0, 0), FMath::DegreesToRadians(Deg)) * T.GetRotation());
+				Change.Add(I, T);
+			};
+			for (int32 i = 1; i <= 3; ++i) Tourner(Dos[i], Redresse * 0.5f);
+			Tourner(Dos[4], -Redresse * 0.75f);
+			FTransform Tete = Comp(Dos[5]);
+			Tete.SetRotation(Recu(Dos[5]).GetRotation());
+			Change.Add(Dos[5], Tete);
+			for (int32 i = 1; i < 6; ++i) Sorties.Emplace(Dos[i], Change[Dos[i]]);
+			// les bras pendent comme avant (sans cela le buste relevé les balancerait devant le corps) ; l'épaule, elle, recule avec le buste
+			for (const FVCBrasSolveur::FBras& Br : Solveur.Bras)
+				if (Br.bOk && Compact(Br.Haut) != INDEX_NONE)
+				{
+					FTransform T = Comp(Br.Haut);
+					T.SetRotation(Recu(Br.Haut).GetRotation());
+					Change.Add(Br.Haut, T);
+					Sorties.Emplace(Br.Haut, T);
+				}
+		}
+	}
+	for (int32 c = 0; c < 2 && bConsigne; ++c)
 	{
 		const FVCBrasSolveur::FBras& B = Solveur.Bras[c];
 		if (B.bOk && Compact(B.Haut) != INDEX_NONE && Compact(B.Bas) != INDEX_NONE && Compact(B.Main) != INDEX_NONE && Compact(B.Majeur) != INDEX_NONE)
 			Solveur.Resoudre(c, Consigne.Main[c], Dt, LimPli, LimPron, Comp, Sorties);
 	}
-	for (const TPair<int32, FTransform>& P : Sorties)
+	// un os une seule fois : ce que la main calcule l'emporte sur la tenue
+	TMap<int32, FTransform> Rendus;
+	for (const TPair<int32, FTransform>& P : Sorties) Rendus.Add(P.Key, P.Value);
+	for (const TPair<int32, FTransform>& P : Rendus)
 		if (const FCompactPoseBoneIndex K = Compact(P.Key); K != INDEX_NONE) Os.Add(FBoneTransform(K, P.Value));
 	Os.Sort(FCompareBoneTransformIndex());
 }

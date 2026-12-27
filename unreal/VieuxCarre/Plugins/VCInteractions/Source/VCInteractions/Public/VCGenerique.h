@@ -120,9 +120,12 @@ struct FVCGPerso
 	float Tendu[2] = { 0.f, 0.f };                      // mesure : épaule - prise demandée, en part de la portée
 	// épaisseur du corps (VCCorps)
 	float Ecart = 0.f;                                  // objet porté écarté du corps (cm)
-	float Haut = 0.f;                                   // et relevé (cm)
+	float Haut = 0.f;                                   // et relevé (ou baissé) (cm)
+	float Incline = 0.f, HautVise = 0.f, DegVise = 0.f;  // caisse basculée autour de ses prises (degrés)
 	float Releve = 0.f;                                 // relevé de plus pour rester à portée des mains (cm)
 	float Levee = 0.f;                                  // corps assis soulevé hors du siège (cm)
+	bool bRobe = false;             // la robe touche l'environnement (allumé par ce système)
+	FVector Degage = FVector::ZeroVector, LargeAvant = FVector::ZeroVector;   // devant un siège : sens « loin de lui », détour du demi-tour
 	float Retrait = 0.f;                                // recul à la prise d'un corps plus avancé que celui du geste (cm)
 	// mesures
 	FVector Vise[2];                // consigne précédente, repère composant
@@ -142,6 +145,8 @@ public:
 private:
 	bool Charger();
 	bool CreerObjet(const TSharedPtr<FJsonObject>& R);
+	void Robe(int32 k, bool bVoulu);
+	void Suivre(int32 k, float Dt);
 	void Degager(int32 k, FTransform& Obj, float Poids, float Dt, float Vertical = 1.f);
 	void Penetration(int32 k);
 	FString Penetrations;

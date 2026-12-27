@@ -31,7 +31,10 @@
   {"nom": "a", "az": 40, "dist": 4.2, "haut": 1.3, "cible": 0.85, "champ": 45},
     {"nom": "p", "az": 90, "dist": 1.9, "haut": 0.25, "vise": "corps", "champ": 48},
     {"nom": "f", "az": 8, "dist": 1.9, "haut": 0.25, "vise": "corps", "champ": 48},
-    {"nom": "g", "az": 70, "dist": 1.25, "haut": 0.45, "vise": "droite", "champ": 42}
+    {"nom": "g", "az": 70, "dist": 1.25, "haut": 0.45, "vise": "droite", "champ": 42},
+    {"nom": "c", "az": 90, "dist": 1.4, "haut": 0.05, "vise": "cou", "champ": 34},
+    {"nom": "k", "az": 25, "dist": 1.6, "haut": 0.3, "vise": "cou", "champ": 34},
+    {"nom": "d", "az": 90, "dist": 3.4, "haut": 0.3, "vise": "dos", "champ": 52}
  ],
  "pas": 0.35,
  "seul": {"perso": "passante", "depart": [476.0, 143.5], "graine": 7, "duree": 45, "pas": 1.0,

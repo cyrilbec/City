@@ -10,6 +10,8 @@
 #include "AnimationRuntime.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "ReferenceSkeleton.h"
 
 namespace
@@ -241,10 +243,10 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 			const int32 A = K.Os[k], B = SUIVANT[k] < 0 ? INDEX_NONE : K.Os[SUIVANT[k]];
 			return A >= 0 && B >= 0 ? (T[B].GetLocation() - T[A].GetLocation()).GetSafeNormal() : FVector::ZeroVector;
 		};
-		auto Rot = [this, &Dir](int32 I, int32 J, const FVector& Ds, const FVector& Dt)
+		auto Rot = [this, &Dir](int32 I, int32 J, const FVector& Ds, const FVector& Dt, const FQuat* Autre = nullptr)
 		{
 			if (I < 0 || J < 0) return;
-			const FQuat Delta = Src[J].GetRotation() * CarteSrc.Ref[J].GetRotation().Inverse();
+			const FQuat Delta = (Autre ? *Autre : Src[J].GetRotation()) * CarteSrc.Ref[J].GetRotation().Inverse();
 			const FQuat Aligne = Ds.IsZero() || Dt.IsZero() ? FQuat::Identity : FQuat::FindBetweenNormals(Dt, Ds);
 			const FQuat Voulu = Delta * Aligne * Carte.Ref[I].GetRotation();
 			Orienter(I, FQuat::Slerp(C[I].GetRotation(), Voulu, PR));
@@ -260,12 +262,37 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 			L[Bt].SetLocation(Pa < 0 ? Neuf : C[Pa].InverseTransformPosition(Neuf));
 			Composer(Bt);
 		}
-		// parents avant enfants
-		static const int32 ORDRE[] = { Bassin, Dos0, Dos1, Dos2, ClavG, ClavD, Cou, Tete, BrasG, AvantG, MainG, BrasD, AvantD, MainD, CuisseG, TibiaG, PiedG, CuisseD, TibiaD, PiedD };
-		for (int32 k : ORDRE)
+		// le dos droit : les gestes faits sur le corps de référence arrondissent le haut du dos en se penchant (30° de plus en haut qu'en bas) ;
+		// les trois segments du buste et un peu le bassin se rapprochent d'une même inclinaison : on se plie aux hanches
+		static const bool bCourbe = FParse::Param(FCommandLine::Get(), TEXT("VCTenueAvant"));
+		auto Delta = [this](int32 k) { const int32 J = CarteSrc.Os[k]; return J < 0 ? FQuat::Identity : Src[J].GetRotation() * CarteSrc.Ref[J].GetRotation().Inverse(); };
+		const FQuat Moyen = FQuat::Slerp(Delta(Dos0), Delta(Dos2), 0.55f);
+		auto Droit = [&](int32 k) { return bCourbe ? Delta(k) : FQuat::Slerp(Delta(k), Moyen, k == Bassin ? 0.25f : 0.75f); };
+		// parents avant enfants ; le cou et la tête avant les clavicules, que les Rocketbox accrochent au cou (les tourner après le cou
+		// ferait pivoter les épaules avec lui : le cou s'étirait et se tordait quand le personnage se penchait)
+		static const int32 ORDRE[] = { Bassin, Dos0, Dos1, Dos2, Cou, Tete, ClavG, ClavD, BrasG, AvantG, MainG, BrasD, AvantD, MainD, CuisseG, TibiaG, PiedG, CuisseD, TibiaD, PiedD };
+		// -VCCouAvant : comme avant ces deux corrections, pour comparer
+		static const bool bAvant = FParse::Param(FCommandLine::Get(), TEXT("VCCouAvant"));
+		static const int32 AVANT[] = { Bassin, Dos0, Dos1, Dos2, ClavG, ClavD, Cou, Tete, BrasG, AvantG, MainG, BrasD, AvantD, MainD, CuisseG, TibiaG, PiedG, CuisseD, TibiaD, PiedD };
+		for (int32 k : bAvant ? AVANT : ORDRE)
 		{
 			const bool bSans = k == Bassin || k == Dos0 || k == Dos1 || k == Dos2 || k == Cou || k == Tete;
-			Rot(Carte.Os[k], CarteSrc.Os[k], bSans ? FVector::ZeroVector : Dir(CarteSrc, k, CarteSrc.Ref), bSans ? FVector::ZeroVector : Dir(Carte, k, Carte.Ref));
+			FQuat Tronc;
+			const bool bTronc = (k == Bassin || k == Dos0 || k == Dos1 || k == Dos2) && CarteSrc.Os[k] >= 0 && !bCourbe;
+			if (bTronc) Tronc = Droit(k) * CarteSrc.Ref[CarteSrc.Os[k]].GetRotation();
+			// une clavicule de Rocketbox est portée par le cou : ce qu'elle fait est lu par rapport au cou et reporté sur le buste, sans quoi les
+			// épaules suivent la tête qui se relève (elles montaient jusqu'au menton quand le personnage se penchait)
+			FQuat SansCou;
+			const FQuat* Autre = nullptr;
+			const int32 J = CarteSrc.Os[k], Nc = CarteSrc.Os[Cou], Bu = CarteSrc.Os[Dos2];
+			if ((k == ClavG || k == ClavD) && !bAvant && J >= 0 && Nc >= 0 && Bu >= 0 && CarteSrc.Parent[J] == Nc)
+			{
+				SansCou = Droit(Dos2) * CarteSrc.Ref[Bu].GetRotation() * (CarteSrc.Ref[Bu].GetRotation().Inverse() * CarteSrc.Ref[Nc].GetRotation()) * (Src[Nc].GetRotation().Inverse() * Src[J].GetRotation());
+				Autre = &SansCou;
+			}
+			if (bTronc) Autre = &Tronc;
+			Rot(Carte.Os[k], J, bSans ? FVector::ZeroVector : Dir(CarteSrc, k, CarteSrc.Ref), bSans ? FVector::ZeroVector : Dir(Carte, k, Carte.Ref), Autre);
+			if (k == Tete && !bAvant) LimiterCou(PR);
 		}
 		for (int32 c = 0; c < 2; ++c) for (int32 d = 0; d < 5; ++d) for (int32 p = 0; p < 2; ++p)
 		{
@@ -273,6 +300,27 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 			if (I < 0 || J < 0 || I2 < 0 || J2 < 0) continue;
 			Rot(I, J, (CarteSrc.Ref[J2].GetLocation() - CarteSrc.Ref[J].GetLocation()).GetSafeNormal(), (Carte.Ref[I2].GetLocation() - Carte.Ref[I].GetLocation()).GetSafeNormal());
 		}
+	}
+
+	/** La tête ne se renverse pas sur le buste : au-delà de 28° avec lui, le reste est amorti (44° au plus), à moitié par le cou. Les gestes
+	 *  du corps de référence gardent la tête levée, buste couché (68° entre les deux), ce qui étirait et vrillait le cou à l'écran. */
+	void LimiterCou(float Poids)
+	{
+		const int32 B = Carte.Os[Dos2], N = Carte.Os[Cou], H = Carte.Os[Tete];
+		if (B < 0 || N < 0 || H < 0) return;
+		const FQuat Qb = C[B].GetRotation(), Rb = Carte.Ref[B].GetRotation();
+		// ce que la tête ajoute au repos, dans le repère du buste
+		const FQuat Rh = Rb.Inverse() * Carte.Ref[H].GetRotation();
+		FQuat Dh = (Qb.Inverse() * C[H].GetRotation()) * Rh.Inverse();
+		Dh.Normalize();
+		if (Dh.W < 0.f) Dh *= -1.f;
+		const double A = FMath::RadiansToDegrees(Dh.GetAngle());
+		if (A <= 28.0) return;
+		const double Vise = 28.0 + 16.0 * FMath::Tanh((A - 28.0) / 16.0);
+		const FQuat Dv = FQuat::Slerp(FQuat::Identity, Dh, float(Vise / A));
+		const FQuat Tete_ = Qb * Dv * Rh, Cou_ = Qb * FQuat::Slerp(FQuat::Identity, Dv, 0.5f) * (Rb.Inverse() * Carte.Ref[N].GetRotation());
+		Orienter(N, FQuat::Slerp(C[N].GetRotation(), Cou_, Poids));
+		Orienter(H, FQuat::Slerp(C[H].GetRotation(), Tete_, Poids));
 	}
 
 	void Retouches()

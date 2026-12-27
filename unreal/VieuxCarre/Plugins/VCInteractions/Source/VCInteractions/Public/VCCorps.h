@@ -11,13 +11,20 @@ class USkinnedMeshComponent;
 
 namespace VCCorps
 {
-	enum EZone : uint8 { Tronc, Jambes, Bras, Mains, Tete };
+	enum EZone : uint8 { Tronc, Jambes, Bras, Mains, Tete, Tissu, NbZones };
 
 	struct FPoint { FVector P; uint8 Zone; };
 
 	/** Points du personnage (le maillage `Corps` et les vêtements qui le suivent) dans sa pose affichée, repère du monde ; un sur `Pas`,
-	 *  ou avec Pas = 0 environ 4000 par maillage (ce qu'il faut pour écarter un objet : un point tous les 2 cm de peau). */
-	VCINTERACTIONS_API void Points(const USkeletalMeshComponent* Corps, int32 Pas, TArray<FPoint>& Sortie);
+	 *  ou avec Pas = 0 environ 4000 par maillage (ce qu'il faut pour écarter un objet : un point tous les 2 cm de peau). `bRepos` : le corps
+	 *  debout au repos à la place du composant, quoi qu'il fasse en ce moment (pour choisir à l'avance où se tenir). */
+	VCINTERACTIONS_API void Points(const USkeletalMeshComponent* Corps, int32 Pas, TArray<FPoint>& Sortie, bool bRepos = false);
+	/** Ajoute les points des vêtements simulés (tissu Chaos accroché au corps), à leur place simulée du moment. */
+	VCINTERACTIONS_API void Tissus(const USkeletalMeshComponent* Corps, TArray<FPoint>& Sortie);
+	/** Mesure du cou (-VCCou=<fichier>) : une ligne par maillage à tête visible près du joueur. Colonnes : temps, acteur, composant, longueur
+	 *  du cou et au repos, buste-tête et au repos, épaules-tête et au repos, flexion et vrille du cou et de la tête depuis le repos (degrés),
+	 *  écart au corps qui le porte (cm, visage à part). */
+	VCINTERACTIONS_API void Cou(const UWorld* Monde, float Temps, FString& Journal, const FString& Etat);
 	/** Avance du corps au repos (cm) : ce dont le ventre, les hanches et les cuisses dépassent le bassin vers l'avant ; `Devant` : repère du composant. */
 	VCINTERACTIONS_API float Avance(const USkeletalMeshComponent* Corps);
 }
@@ -44,6 +51,8 @@ struct VCINTERACTIONS_API FVCVolume
 	bool bCylindre = false;
 
 	bool Dedans(const FVector& P) const;
+	/** Distance d'un point au volume (0 dedans), repère du maillage. */
+	double Distance(const FVector& P) const;
 	/** Depuis un point intérieur, longueur du trajet `P + t U` jusqu'à la sortie (t) ; négatif si le point est dehors. */
 	double Sortie(const FVector& P, const FVector& U) const;
 	/** Profondeur d'un point intérieur : distance à la paroi la plus proche (repère du maillage). */

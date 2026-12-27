@@ -33,6 +33,10 @@ struct FVCMain
 	// doigts posés d'après la forme de la prise (VCBras::EForme), sur la pose de repos ; poids 0 : ceux de l'animation
 	int32 Forme = 0;
 	float PoidsForme = 0.f;
+	// plein de l'objet tenu (boîte dans son repère) : le coude se place pour que l'avant-bras n'y entre pas. Sans lui, rien ne change.
+	bool bGene = false;
+	FTransform Gene = FTransform::Identity;
+	FVector GeneMin = FVector::ZeroVector, GeneMax = FVector::ZeroVector;
 };
 
 struct FVCNatif;
@@ -117,6 +121,9 @@ private:
 	FVCBrasSolveur Solveur;
 	FVCBrasConsigne Consigne;                   // dans le repère du composant
 	bool bConsigne = false;
+	// tenue du dos : bassin, spine_03, spine_04, spine_05, neck_01, head ; inclinaisons du repos (degrés) et redressement du moment
+	int32 Dos[6] = { INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE };
+	float Bas0 = 0.f, Courbe0 = 0.f, Redresse = 0.f;
 	float Dt = 0.f;
 	float LimPli = 70.f, LimPron = 90.f;
 };

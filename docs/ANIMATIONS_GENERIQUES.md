@@ -6,7 +6,7 @@ Aucun clip par personnage, aucun export Blender pour ajouter un personnage.
 
 ## L'allumer, l'éteindre
 
-Éteint par défaut : rien du jeu actuel n'en dépend.
+Éteint par défaut : aucun objet ni geste du jeu actuel n'en dépend (la tenue du cou et du dos, elle, s'applique partout : voir plus bas).
 
 | Commande | Effet |
 |---|---|
@@ -18,6 +18,9 @@ Aucun clip par personnage, aucun export Blender pour ajouter un personnage.
 | `-VCGeneriqueNatif=1` ou `2` | voie native d'Unreal, pour la comparaison (voir « Comparaison ») |
 | `-VCGeneriqueNatifRtgJeu`, `-VCGeneriqueNatifActif=<passant>` | voie native : garder le reciblage du jeu pour Camille et Rémy ; employer pour ce passant l'actif d'un autre |
 | `-VCGeneriqueVues=a,p` ; `-VCGeneriqueDecalage=2000` | vues à sortir ; décale la scène d'essai (m), pour la carte d'essai |
+| `-VCGeneriqueCorrections=0` | sans les corrections de la robe, des avant-bras, de la distance et de la chaise (pour comparer) |
+| `-VCCouAvant`, `-VCTenueAvant` | l'ancien cou, l'ancien dos (pour comparer ; valent aussi système éteint) |
+| `-VCCou=<fichier>` | mesure à chaque image du cou et du dos de tous les corps proches, système allumé ou non |
 
 `<p>` peut être une liste (`passant,Camille,Remy`) : les personnages sont essayés l'un après l'autre dans le même lancement.
 
@@ -71,10 +74,27 @@ La correction ne contient aucun réglage par personnage :
   écarté sur le côté, en comptant les jambes 35 cm devant et derrière (le balancement de la marche), 30 cm au plus ;
 - si l'écart met la prise hors de portée, l'objet remonte (25 cm au plus) au lieu de laisser la main lâcher ;
 - un corps plus avancé que celui du geste (ventre, hanches, cuisses, mesurés au repos) prend l'objet d'un peu plus loin ;
-- assis, le corps est soulevé de ce qui entrerait dans l'assise, au-delà de 3 cm de chair qui s'écrase.
+- assis, le corps est soulevé de ce qui entrerait dans l'assise, au-delà de 1 cm de chair qui s'écrase ;
+- l'objet porté à deux mains se place au mieux en hauteur (-8 à +12 cm) et bascule au besoin autour de ses prises (16° au plus), au lieu
+  d'être seulement poussé devant ; les avant-bras évitent son volume (coude qui pivote) ;
+- la place où se tenir est choisie avec les jambes **au repos** (mesurées en marche, la jambe avancée reculait le corps de 9 cm et il se
+  couchait sur l'objet) ; devant un siège, on passe par un point en face et on contourne le bord de l'assise ;
+- **robe simulée** : chaque objet porté, proche ou occupé reçoit des boîtes invisibles (objets « WorldStatic », sans effet sur le reste) que
+  le tissu Chaos évite (collision d'environnement allumée le temps du geste seulement).
 
 Les points sont lus sur les données d'éditeur du maillage : pour un jeu empaqueté, il faudra garder ce nuage (quelques milliers de points par
-corps) dans un actif. Les vêtements simulés (robe de tissu Chaos) ne sont ni pris en compte ni mesurés.
+corps) dans un actif. Les points simulés de la robe sont mesurés (colonnes `tissu` de `penetration.txt`) ; **sans rendu (`-nullrhi`), le
+tissu se comporte autrement** : ne juger la robe que sur un passage avec images.
+
+## Cou et dos (valent aussi pour le jeu actuel, système éteint)
+
+- **Cou tordu en se penchant** : les longueurs d'os ne changeaient pas (0 mm) ; les gestes gardaient la tête relevée sur un buste couché (68°
+  entre buste et tête sur le corps de référence, 77° sur Camille au village) et les clavicules de Rocketbox, enfants du cou, emportaient les
+  épaules vers le menton (45°). `UVCGesteAnim::Reports` : clavicules rapportées au buste ; au-delà de 28° entre buste et tête, amorti (44°).
+- **Haut du dos rond** : au repos et en marche, la locomotion reportée sur les MetaHumans arrondissait le haut du dos (haut - bas : +23 à
+  +26°, +7° pour le mannequin, +1° pour un passant) ; le nœud `VCBras` le ramène à la pose d'origine (+8°), tête et bras inchangés. Les
+  gestes arrondissaient aussi le dos en se penchant (+29° sur le corps de référence) : au report, les trois segments du buste partagent une
+  même inclinaison (on plie aux hanches).
 
 ## Format des fiches
 
@@ -132,36 +152,33 @@ Rien à produire. Un passant : son maillage et ses clips de marche dans `essai.j
 Il n'y a pas non plus encore de gestes d'arme sur le corps de référence : les gestes actuels des armes (`blender/armes_gestes.py`) restent ceux du
 jeu.
 
-## Mesures (27/12, caisse, seau, chaise)
+## Mesures (27/12, caisse, seau, chaise ; carte d'essai)
 
-**Mains à la prise** : médiane 0 cm, 95 % sous 1 cm, au pire 2,5 cm (passant), 1,0 (Camille), 2,3 (Rémy).
+« Avant » : la version de l'essai (commit 27cbcbe), avec la mesure actuelle du volume de la caisse (sans les poignées, qui gonflaient les
+chiffres des avant-bras). Au pire sur toutes les images, en cm.
 
-**Corps dans l'objet** (tronc et jambes), au pire en cm sur toutes les images calculées, avant → après la prise en compte de l'épaisseur :
-
-| | caisse | seau | chaise |
+| | passant | Camille | Rémy |
 |---|---|---|---|
-| passant | 16 → 4 | 13 → 4 | 4 → 4 |
-| Camille | 16 → 2 | 8 → 1 | 3 → 3 |
-| Rémy | 16 → 7 | 16 → 6 | 4 → 4 |
+| jambes et tronc dans la caisse | 4,0 → 3,3 | 2,3 → 2,3 | 6,9 → 6,0 |
+| jambes et tronc dans le seau | 4,3 → 2,1 | 1,4 → 1,4 | 6,0 → 5,7 |
+| sur la chaise | 4,0 → 3,5 | 2,8 → 2 à 2,6 | 4,0 → 3,0 |
+| avant-bras dans la caisse | 5,5 → 2,5 | 6,6 → 4,2 | 5,9 → 4,5 |
+| caisse portée, écartée de | 18,0 → 13,3 | 14,7 → 9,4 | 18,3 → 15,1 |
 
-En portant et en marchant : au pire 2 cm. Les pointes qui restent : la jambe qui touche l'objet encore au sol pendant 0,4 s en s'accroupissant
-(Rémy) ; sur la chaise, 3 à 4 cm de chair écrasée, voulus. Les **avant-bras** entrent encore jusqu'à 10 cm dans le volume de la caisse (ils la
-serrent). La mesure se fait une fois l'objet placé pour l'image (prise avant, elle ajoutait jusqu'à 16 cm d'écart qui n'existait pas à l'écran).
+Robe de Camille (95 % / au pire ; points de tissu dans l'objet au pire) : seau 8,3 / 11,5 (163) → 1,4 / 3,3 (78) ; chaise 4,0 / 4,0 (295) →
+0 / 3,9 (26) ; caisse 2,9 / 8,5 (69) → 5,4 / 6,8 (120) : la caisse est tenue plus près, le ventre de la robe entre par l'arrière, caché.
 
-Images : `out/anim_generique/essai.png` (au village), `out/anim_generique/avant_apres_traversees.png` (gros plans avant / après).
+Mains à la prise : médiane 0 cm, 95 % sous 2,1 cm, au pire 3,0. Poignets de Camille en portant la caisse : pli 56° → 45-49°.
 
-**Poignets** (`tools/poignets_jeu.py`) : pli au pire 70° (la borne), pronation au pire 80 à 87° (borne 90).
+Planche : `out/anim_generique/avant_apres_defauts.png`. Coût (mesuré avant ces corrections, non repris) : report 0,04 ms, mains 0,26 ms,
+épaisseur 0,2 à 0,45 ms par personnage occupé ; au village en 2560×1440 : 16,2 ms sans, 16,4 ms avec (dans le bruit).
 
-**Coût** (processeur, jeu lancé depuis l'éditeur, par personnage occupé à un geste et par image) : report 0,04 ms ; mains 0,26 ms (passant ; non
-mesuré pour Camille et Rémy, dont les mains passent par leur graphe d'animation) ; épaisseur 0,2 ms (passant) à 0,45 ms (Camille), seulement quand
-il tient ou s'assied. Graphique, au village en 2560×1440 (`perf.py`, un point de vue, 6 objets et un passant) : 16,2 ms sans, 16,4 ms avec, soit
-dans le bruit de la mesure.
+## Le jeu actuel
 
-## Le jeu actuel n'a pas bougé
-
-`VCBras` et `VCGesteAnim`, communs aux objets du village, ont été retouchés pour ce système (le calcul des bras est passé tel quel dans
-`FVCBrasSolveur`). Vérifié le 27/12, système éteint : images d'essai des objets du village (`-VCObjetsEssai`, `out/anim_generique/regression`)
-identiques à la référence des poignets ; sur 390 angles comparés à la dernière passe validée, 379 à moins de 1°, 10 à moins de 5°, 1 à 6°.
+`VCBras` et `VCGesteAnim` sont communs aux objets du village. Ce qui a changé **système éteint** : le cou et le dos (ci-dessus), rien d'autre.
+Vérifié le 27/12 (`-VCObjetsEssai`, 289 images, avec et sans ces deux corrections) : sur 930 angles de poignets, 812 à moins de 1°, 102 à
+moins de 5°, 16 au-delà (la nasse vidée par le mannequin : pronation 117° → 83-85° ; Camille portant la caisse : pli 53° → 40°) ; aucun
+maximum en hausse.
 
 ## Comparaison avec la voie native d'Unreal 5.9
 
@@ -199,8 +216,12 @@ contournements d'une version d'Unreal à l'autre.
 
 ## Ce qui ne marche pas encore
 
-- Vêtements simulés (robe de Camille) : ils traversent le seau à l'accroupi, touchent la caisse et se trouent sur la chaise ; non mesuré.
-- Avant-bras jusqu'à 10 cm dans la caisse ; jambes jusqu'à 7 cm dans l'objet encore au sol en s'accroupissant.
+- Jambes de Rémy : 6 cm dans la caisse ou le seau au sol pendant moins d'une demi-seconde en s'accroupissant.
+- Chaise : le mollet touche encore le bord de l'assise (2 à 3,5 cm) en s'asseyant et en se levant.
+- Robe : jusqu'à 4 à 7 cm de tissu dans l'objet par moments ; le tissu n'évite pas les mains (la main peut entrer dans la jupe au lâcher).
+- Col montant de Camille : un petit jour à la nuque quand elle se penche (présent avant ; maillage du haut, à reprendre dans
+  `blender/robe2_haut.py`).
+- La tête passe près de la caisse à la prise (Camille : 11 cm entre la tête et le couvercle au plus près).
 - Jeu empaqueté : `VCCorps` lit des données d'éditeur du maillage (nuage de points à enregistrer dans un actif).
 - Non joué au clavier (essais automatiques seulement) ; coût graphique mesuré à un seul point de vue.
 - Armes : format prévu, rien de chargé ni de fait.

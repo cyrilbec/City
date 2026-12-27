@@ -3,6 +3,8 @@
 #include "VCGesteAnim.h"
 #include "VCNatif.h"
 #include "VCCorps.h"
+#include "ChaosClothAsset/ClothComponent.h"
+#include "Components/BoxComponent.h"
 #include "AnimNodes/AnimNode_RetargetPoseFromMesh.h"
 #include "Retargeter/IKRetargeter.h"
 #include "Rig/IKRigDefinition.h"
@@ -119,6 +121,12 @@ namespace
 		static const bool b = [] { int32 V = 1; FParse::Value(FCommandLine::Get(), TEXT("VCGeneriqueEpaisseur="), V); return V != 0; }();
 		return b;
 	}
+	/** -VCGeneriqueCorrections=0 : sans les corrections des défauts (robe, avant-bras, caisse près du corps, jambes, assise), pour comparer. */
+	bool Corrige()
+	{
+		static const bool b = [] { int32 V = 1; FParse::Value(FCommandLine::Get(), TEXT("VCGeneriqueCorrections="), V); return V != 0; }();
+		return b;
+	}
 }
 
 bool UVCGeneriqueSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
@@ -220,6 +228,24 @@ bool UVCGeneriqueSousSysteme::Charger()
 	return true;
 }
 
+// la robe (tissu Chaos) d'un personnage proche d'un objet ou qui le tient touche les formes simples autour de lui, comme à l'assise du jeu
+void UVCGeneriqueSousSysteme::Robe(int32 k, bool bVoulu)
+{
+	FVCGPerso& P = Persos[k];
+	const USkeletalMeshComponent* Corps = P.Corps.Get();
+	if (!Corps) return;
+	bVoulu &= Corrige();
+	if (bVoulu == P.bRobe) return;
+	TArray<USceneComponent*> Enfants;
+	Corps->GetChildrenComponents(true, Enfants);
+	for (USceneComponent* E : Enfants)
+		if (UChaosClothComponent* C = Cast<UChaosClothComponent>(E))
+		{
+			C->SetCollideWithEnvironment(bVoulu);
+			P.bRobe = bVoulu;
+		}
+}
+
 double UVCGeneriqueSousSysteme::Sol(const FVector& Ou) const
 {
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCGenerique), true);
@@ -285,7 +311,36 @@ bool UVCGeneriqueSousSysteme::CreerObjet(const TSharedPtr<FJsonObject>& R)
 				O.Volumes.Add({ FVector(X, Y, Bo.Min.Z), FVector(X + 6.0, Y + 6.0, Z - 8.0), false });
 	}
 	else O.Volumes.Add({ Bo.Min, Bo.Max, F->bRond });
+	// les poignées d'un objet tenu à deux mains dépassent de son corps : le plein s'arrête 3 cm avant les prises, sur la ligne qui les joint
+	if (const FVCGPrise* Gd = F->Prises.Find(COTES[1]), * Gg = F->Prises.Find(COTES[0]); Gd && Gg && F->Famille != TEXT("siege"))
+	{
+		const FVector L = (Gd->P - Gg->P).GetAbs();
+		const int32 a = L.X > L.Y ? (L.X > L.Z ? 0 : 2) : (L.Y > L.Z ? 1 : 2);
+		const double Marge = 3.0 / F->Echelle;
+		O.Volumes[0].Min[a] = FMath::Max(O.Volumes[0].Min[a], FMath::Min(Gd->P[a], Gg->P[a]) + Marge);
+		O.Volumes[0].Max[a] = FMath::Min(O.Volumes[0].Max[a], FMath::Max(Gd->P[a], Gg->P[a]) - Marge);
+	}
 	UE_LOG(LogVCGenerique, Display, TEXT("objet %s : %s, plein %s à %s"), *O.Nom, *O.Fiche, *Bo.Min.ToCompactString(), *Bo.Max.ToCompactString());
+	// pour la robe : des boîtes invisibles que seul le tissu simulé voit (il ne lit que les formes simples des objets « statiques ») ;
+	// tout le reste les ignore. Le moteur leur ajoute 2 cm ; un siège est épaissi vers le bas pour repousser le tissu par-dessus.
+	if (Corrige())
+		for (int32 i = 0; i < O.Volumes.Num(); ++i)
+		{
+			const FVCVolume& V = O.Volumes[i];
+			FVector Min = V.Min, Max = V.Max;
+			if (F->Famille == TEXT("siege") && i == 0) Min.Z -= 8.0;
+			const FVector R2 = (Max - Min) * 0.5 * FVector(V.bCylindre ? 0.9 : 1.0, V.bCylindre ? 0.9 : 1.0, 1.0);
+			UBoxComponent* B = NewObject<UBoxComponent>(A);
+			B->SetMobility(EComponentMobility::Movable);
+			B->SetBoxExtent(FVector(FMath::Max(1.0, R2.X - 1.0), FMath::Max(1.0, R2.Y - 1.0), FMath::Max(1.0, R2.Z - 1.0)), false);
+			B->SetCollisionObjectType(ECC_WorldStatic);
+			B->SetCollisionResponseToAllChannels(ECR_Ignore);
+			B->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+			B->SetupAttachment(Racine);
+			B->SetRelativeLocation((Min + Max) * 0.5);
+			B->RegisterComponent();
+			A->AddInstanceComponent(B);
+		}
 	Racine->SetWorldTransform(O.Monde);
 	O.Acteur = A;
 	Objets.Add(O);
@@ -362,6 +417,8 @@ int32 UVCGeneriqueSousSysteme::CreerPassant(const FString& Nom, const FVector& O
 	C->bEnableUpdateRateOptimizations = false;
 	C->SetAnimInstanceClass(UVCGesteAnim::StaticClass());
 	C->RegisterComponent();
+	// M_Passant lit sa tenue et son teint dans les données primitives : vides, tout est noir (les mains aussi) ; 1 = tenue et peau d'origine
+	for (int32 i = 0; i < 9; ++i) C->SetCustomPrimitiveDataFloat(i, 1.f);
 	FVector L = Ou;
 	L.Z = Sol(Ou);
 	A->SetActorLocationAndRotation(L, FRotator(0.f, -90.f, 0.f));
@@ -439,6 +496,7 @@ void UVCGeneriqueSousSysteme::Vider()
 	for (FVCGPerso& P : Persos)
 	{
 		if (P.Corps.IsValid()) VCBras::Retirer(P.Corps.Get());
+		if (P.bRobe) Robe(int32(&P - Persos.GetData()), false);
 		if (P.Source.IsValid()) P.Source->DestroyComponent();
 		if (P.bJoueur)
 		{
@@ -580,6 +638,16 @@ namespace
 	}
 }
 
+namespace
+{
+	/** L'objet basculé de `Deg` degrés autour de `Pivot` : son haut s'éloigne dans le sens `Devant`. */
+	FTransform Basculer(const FTransform& Obj, const FVector& Pivot, const FVector& Devant, double Deg)
+	{
+		const FQuat R(FVector::CrossProduct(FVector::UpVector, Devant).GetSafeNormal(), FMath::DegreesToRadians(Deg));
+		return FTransform(R * Obj.GetRotation(), Pivot + R.RotateVector(Obj.GetLocation() - Pivot), Obj.GetScale3D());
+	}
+}
+
 // la consigne des deux mains : libres comme dans le geste, ou collées aux prises de l'objet `Obj` (Tient 0..1)
 void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, float Poids, float Forme)
 {
@@ -625,8 +693,16 @@ void UVCGeneriqueSousSysteme::Bras(int32 k, const FTransform& Obj, float Tient, 
 			const FVector PriseObj = SurPiece(F, G->Piece, O.Ouverture, G->P, &Qp);
 			// la main autour de la prise comme sur le corps de référence autour de la sienne ; suit la pièce mobile
 			// un objet rond à anse se prend d'où l'on vient : la main garde sa pose par rapport au personnage
-			const FQuat Q = F.bRond ? Sc.GetRotation() * P.Ref.Objet.GetRotation() : Obj.GetRotation();
+			// (la bascule de la caisse, faite autour des prises, ne tourne pas les mains)
+			const FQuat Q = F.bRond ? Sc.GetRotation() * P.Ref.Objet.GetRotation() : Basculer(Obj, FVector::ZeroVector, Sc.TransformVectorNoScale(FVector(0, 1, 0)), Fa.Mains.Num() >= 2 ? -P.Incline : 0.f).GetRotation();
 			H.Paume = Obj.TransformPosition(PriseObj) + Q.RotateVector(Qp.RotateVector(P.Ref.Decalage[c]));
+			if (Epaisseur() && Corrige() && Fa.Mains.Num() >= 2 && O.Volumes.Num())
+			{
+				H.bGene = true;
+				H.Gene = Obj;
+				H.GeneMin = O.Volumes[0].Min;
+				H.GeneMax = O.Volumes[0].Max;
+			}
 			// sur une pièce qui tourne (couvercle), le poignet ne suit qu'en partie
 			const FQuat Qm = FQuat::Slerp(FQuat::Identity, Qp, 0.35f);
 			H.Doigts = Q.RotateVector(Qm.RotateVector(P.Ref.Doigts[c]));
@@ -733,15 +809,53 @@ bool UVCGeneriqueSousSysteme::Commencer(int32 k, const FString& Verbe, int32 Obj
 	const FQuat Qs = FRotator(0.f, Yaw, 0.f).Quaternion();
 	FVector Pieds = CibleObj - Qs.RotateVector(FVector(P.Ref.Milieu.X, P.Ref.Milieu.Y, 0) * P.K);
 	// un corps plus avancé (ventre, hanches, cuisses) que celui du geste se tient d'autant plus en arrière pour prendre
-	P.Ecart = P.Haut = P.Levee = P.Releve = 0.f;
+	P.Ecart = P.Haut = P.Levee = P.Releve = P.Extra = P.Incline = P.HautVise = P.DegVise = 0.f;   // rien du geste d'avant
 	P.Retrait = Epaisseur() && !bSiege ? FMath::Clamp(VCCorps::Avance(P.Corps.Get()) - VCCorps::Avance(P.Source.Get()) * P.K, 0.f, 15.f) : 0.f;
 	Pieds -= Qs.RotateVector(FVector(0, 1, 0)) * P.Retrait;
 	Pieds.Z = Sol(FVector(Pieds.X, Pieds.Y, CibleObj.Z));
+	// et si ses jambes, debout à cette place, sont dans l'objet (mollets, pieds ou cuisses plus forts), il s'en éloigne d'autant : en arrière
+	// d'un objet à prendre (2 cm de plus pour les genoux qui avancent en s'accroupissant), en avant d'un siège, devant lequel il se tourne
+	if (Epaisseur() && Corrige() && P.Corps.IsValid() && Verbe != TEXT("ouvrir"))
+	{
+		const FVector Devant = Qs.RotateVector(FVector(0, 1, 0));
+		const FVector Loin = Devant * (((Pieds - CibleObj) | Devant) > 0.f ? 1.f : -1.f);
+		const FVector U = O.Monde.InverseTransformVector(Loin);
+		const FTransform Ici_ = P.Corps->GetComponentTransform(), La(Qs, Pieds);
+		TArray<VCCorps::FPoint> Pts;
+		VCCorps::Points(P.Corps.Get(), 0, Pts, true);      // au repos : en marche, la jambe avancée le faisait reculer de 9 cm et se coucher sur l'objet
+		double Faut = 0.0;
+		for (const VCCorps::FPoint& X : Pts)
+		{
+			if (X.Zone != VCCorps::Jambes && X.Zone != VCCorps::Tronc) continue;
+			const FVector Q = O.Monde.InverseTransformPosition(La.TransformPositionNoScale(Ici_.InverseTransformPositionNoScale(X.P)));
+			for (const FVCVolume& V : O.Volumes) Faut = FMath::Max(Faut, V.Sortie(Q, U) + 1.0);
+		}
+		// un objet posé bas se prend accroupi : les genoux avancent davantage
+		const float Marge = bSiege ? 1.5f : (CibleObj.Z - Pieds.Z < 50.f ? 4.5f : 2.f);
+		const float Recul = FMath::Min(bSiege ? 7.f : 12.f, float(Faut) + Marge);      // devant un siège, pas plus : il finit assis là
+		Pieds += Loin * Recul;
+		Pieds.Z = Sol(FVector(Pieds.X, Pieds.Y, CibleObj.Z));
+		UE_LOG(LogVCGenerique, Display, TEXT("%s %s %s : recul %.1f cm (ventre %.1f, jambes %.1f)"), *P.Nom, *Verbe, *O.Nom, P.Retrait + Recul, P.Retrait, Faut);
+	}
 	P.Scene = FTransform(Qs, Pieds);
 	P.LacetObjet = O.Monde.Rotator().Yaw - Yaw;
 	P.Dz = CibleObj.Z - (Pieds.Z + P.Ref.Milieu.Z * P.K);
 	P.But = Pieds;
-	Tracer(k, Ici, Pieds);
+	// un siège s'aborde de face : on passe par un point devant lui, sans frôler ses pieds en arrivant, et on se tourne un peu à l'écart
+	P.Degage = FVector::ZeroVector;
+	if (bSiege && Epaisseur() && Corrige())
+	{
+		const FVector Devant = Qs.RotateVector(FVector(0, 1, 0));
+		P.Degage = Devant * (((Pieds - CibleObj) | Devant) > 0.f ? 1.f : -1.f);
+		const FVector Face = Pieds + P.Degage * 35.f;
+		if (FVector::Dist2D(Ici, Face) > 20.f && ((Ici - Pieds) | P.Degage) < 30.f)
+		{
+			Tracer(k, Ici, Face);
+			P.Chemin.Add(Face);
+		}
+		else Tracer(k, Ici, Pieds);
+	}
+	else Tracer(k, Ici, Pieds);
 	P.Lacet = Yaw;
 	P.Etat = FVCGPerso::EEtat::Aller;
 	P.TEtat = 0.f;
@@ -830,6 +944,15 @@ void UVCGeneriqueSousSysteme::Tracer(int32 k, const FVector& Depart, const FVect
 
 // ------------------------------------------------------------------ déroulé
 
+void UVCGeneriqueSousSysteme::Suivre(int32 k, float Dt)
+{
+	TickPerso(k, Dt);
+	const USkeletalMeshComponent* Corps = Persos[k].Corps.Get();
+	const bool bProche = Corps && Objets.ContainsByPredicate([&](const FVCGObjet& O) { return O.Porteur == k || FVector::Dist2D(O.Monde.GetLocation(), Corps->Bounds.Origin) < 130.0; });
+	Robe(k, bProche);
+	Penetration(k);     // mesuré une fois l'objet placé pour cette image
+}
+
 void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 {
 	FVCGPerso& P = Persos[k];
@@ -917,7 +1040,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 		D.Z = 0;
 		const bool bPorte = P.Action == TEXT("porter");
 		const float Vitesse = P.Allure > 0.5f ? 220.f : (bPorte && Fiches[Objets[P.Objet].Fiche].Poids > 10.f ? 95.f : 125.f);
-		if (P.Etat == FVCGPerso::EEtat::Aller && (bPassage || D.Size() > (P.bJoueur ? (bPorte ? 40.f : 45.f) : 6.f)))
+		if (P.Etat == FVCGPerso::EEtat::Aller && (bPassage || D.Size() > (P.bJoueur ? (bPorte ? 40.f : 45.f) : (P.Degage.IsZero() || P.Action != TEXT("asseoir") ? 6.f : 22.f))))
 		{
 			if (P.bJoueur)
 			{
@@ -953,19 +1076,23 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 				else if (Anim) Anim->Jouer(P.Repos.Get(), 0.3f);
 			}
 			const float W = FMath::Clamp(Dt / FMath::Max(0.02f, 0.55f - P.TEtat), 0.f, 1.f);
+			// devant un siège, le demi-tour se fait 9 cm plus loin (les hanches et les pieds pivotent au large de l'assise)
+			const FVector Large = P.Degage * 9.f * FMath::Sin(PI * FMath::Clamp(P.TEtat / 0.55f, 0.f, 1.f));
 			if (P.bJoueur)
 			{
 				const FTransform Rel = J->GetMesh()->GetRelativeTransform();
 				const FTransform Voulu = Rel.Inverse() * P.Scene;
 				FVector L = FMath::Lerp(J->GetActorLocation(), Voulu.GetLocation(), W);
 				L.Z = J->GetActorLocation().Z;
+				L += Large - P.LargeAvant;
 				J->SetActorLocationAndRotation(L, FQuat::Slerp(J->GetActorQuat(), Voulu.GetRotation(), W));
 			}
 			else
 			{
-				const FTransform T(FQuat::Slerp(P.Acteur->GetActorQuat(), P.Scene.GetRotation(), W), FMath::Lerp(P.Acteur->GetActorLocation(), P.Scene.GetLocation(), double(W)));
+				const FTransform T(FQuat::Slerp(P.Acteur->GetActorQuat(), P.Scene.GetRotation(), W), FMath::Lerp(P.Acteur->GetActorLocation() - P.LargeAvant, P.Scene.GetLocation(), double(W)) + Large);
 				P.Acteur->SetActorTransform(T);
 			}
+			P.LargeAvant = P.TEtat >= 0.55f ? FVector::ZeroVector : Large;
 			if (P.TEtat >= 0.55f)
 			{
 				P.Etat = FVCGPerso::EEtat::Geste;
@@ -1025,7 +1152,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 				const FVector Milieu = P.Scene.TransformPosition(Mr * P.K) + FVector(0, 0, P.Dz * (1.f - Monte));
 				O.Monde = FTransform(Qr, Milieu - Qr.RotateVector(Mn), FVector(F.Echelle));
 				Ramener(k, O.Monde, Lisse(A->Leve, A->Leve + 0.25f, P.T));
-				Degager(k, O.Monde, Lisse(A->Leve, A->Leve + 0.25f, P.T), Dt);
+				Degager(k, O.Monde, Lisse(A->Leve, A->Leve + (Corrige() && Familles[F.Famille].Mains.Num() < 2 ? 0.1f : 0.25f), P.T), Dt);     // à une main, il quitte vite les jambes
 			}
 		}
 		else if (P.Action == TEXT("poser"))
@@ -1086,7 +1213,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 				if ((X.Zone == VCCorps::Tronc || X.Zone == VCCorps::Jambes) && O.Volumes.Num())
 				{
 					const double T = O.Volumes[0].Sortie(O.Monde.InverseTransformPosition(X.P), U);
-					if (T >= 0.0) Faut = FMath::Max(Faut, T - 3.0);
+					if (T >= 0.0) Faut = FMath::Max(Faut, T - (Corrige() ? 1.0 : 3.0));
 				}
 			const bool bDebout = (P.Action == TEXT("lever") && P.T > A->Debout) || (P.Action == TEXT("asseoir") && P.T < 0.35f);
 			if (bDebout) P.Levee = FMath::FInterpTo(P.Levee, 0.f, Dt, 4.f);
@@ -1095,7 +1222,7 @@ void UVCGeneriqueSousSysteme::TickPerso(int32 k, float Dt)
 		}
 		if (G)
 		{
-			G->G.Descente = Descente + P.Extra * 0.7f;
+						G->G.Descente = Descente + P.Extra * 0.7f;
 			G->G.Penche = P.Extra * 0.9f;
 		}
 		O.Acteur->GetRootComponent()->SetWorldTransform(O.Monde);
@@ -1264,25 +1391,45 @@ void UVCGeneriqueSousSysteme::Degager(int32 k, FTransform& Obj, float Poids, flo
 	double Faut = 0.0, Haut = 0.0;
 	if (bDeux)
 	{
-		// la caisse monte un peu quand cela évite de la pousser loin devant (les cuisses qui avancent passent dessous)
-		const FVector U = Obj.InverseTransformVector(-D);      // un cm de monde, à rebours, dans le repère du maillage
-		double Cout = 1e9;
-		for (const double H : { 0.0, 4.0, 8.0, 12.0 })
+		// Avant d'être poussée devant (bras tendus), la caisse cherche à passer : un peu plus bas (sous la poitrine), un peu plus haut, ou
+		// basculée autour de la ligne de ses prises (le haut s'éloigne, les mains ne bougent pas).
+		const FVCGFiche& F = Fiches[O.Fiche];
+		const FVCGPrise* Gd = F.Prises.Find(COTES[1]);
+		const FVCGPrise* Gg = F.Prises.Find(COTES[0]);
+		const FVector Pivot = Gd && Gg ? Obj.TransformPosition((Gd->P + Gg->P) * 0.5) : Obj.GetLocation();
+		auto Poussee = [&](double H, double Deg)
 		{
+			const FTransform T = Basculer(Obj, Pivot, D, Deg * Vertical);
+			const FVector U = T.InverseTransformVector(-D);      // un cm de monde, à rebours, dans le repère du maillage
 			const FVector Monte = FVector::UpVector * (H + P.Releve) * Vertical;
 			double F_ = 0.0;
 			for (const VCCorps::FPoint& X : Pts)
 			{
 				if (X.Zone == VCCorps::Bras || X.Zone == VCCorps::Mains) continue;
-				const FVector Q = Obj.InverseTransformPosition(X.P - Monte);
+				const FVector Q = T.InverseTransformPosition(X.P - Monte);
 				for (const FVCVolume& V : O.Volumes)
 				{
-					const double T = V.Sortie(Q, U);
-					if (T >= 0.0) F_ = FMath::Max(F_, T + 1.0);
+					const double S = V.Sortie(Q, U);
+					if (S >= 0.0) F_ = FMath::Max(F_, S + 1.0);
 				}
 			}
-			if (F_ + 0.8 * H < Cout) { Cout = F_ + 0.8 * H; Faut = F_; Haut = H; }
-		}
+			return F_;
+		};
+		double Cout = 1e9, Deg = 0.0;
+		for (const double H : { -8.0, -4.0, 0.0, 4.0, 8.0, 12.0 })
+			for (const double A : { 0.0, 8.0, 16.0 })
+			{
+				if (!Corrige() && (A != 0.0 || H < 0.0)) continue;
+				// la position du moment est gardée tant qu'une autre ne fait pas nettement mieux
+				const double C = Poussee(H, A) + (Corrige() ? 0.5 * FMath::Abs(H) + 0.12 * A - (H == P.HautVise && A == P.DegVise ? 1.5 : 0.0) : 0.8 * H);
+				if (C < Cout) { Cout = C; Haut = H; Deg = A; }
+			}
+		P.HautVise = float(Haut);
+		P.DegVise = float(Deg);
+		P.Haut = FMath::FInterpTo(P.Haut, P.HautVise, Dt, 4.f);
+		P.Incline = FMath::FInterpTo(P.Incline, P.DegVise, Dt, 4.f);
+		Faut = Poussee(P.Haut, P.Incline);
+		Obj = Basculer(Obj, Pivot, D, P.Incline * Vertical * Poids);
 	}
 	else
 	{
@@ -1303,8 +1450,8 @@ void UVCGeneriqueSousSysteme::Degager(int32 k, FTransform& Obj, float Poids, flo
 	}
 	Faut = FMath::Min(Faut, 30.0);
 	// l'écart monte d'un coup et redescend lentement : ni retard sur le buste qui se penche, ni battement à chaque pas
-	P.Ecart = Faut > P.Ecart ? float(Faut) : FMath::FInterpTo(P.Ecart, float(Faut), Dt, 0.8f);
-	P.Haut = FMath::FInterpTo(P.Haut, float(Haut), Dt, Haut > P.Haut ? 12.f : 0.8f);
+	P.Ecart = Faut > P.Ecart ? float(Faut) : FMath::FInterpTo(P.Ecart, float(Faut), Dt, Corrige() && bDeux ? 3.f : 0.8f);
+	if (!bDeux) P.Haut = 0.f;
 	FTransform Ecarte = Obj;
 	Ecarte.AddToTranslation(D * P.Ecart + FVector::UpVector * (P.Haut * Vertical));
 	// écarté, l'objet peut sortir de la portée d'un bras : on le relève (la main se rapproche de l'épaule) au lieu de le ramener dans le corps
@@ -1331,14 +1478,21 @@ void UVCGeneriqueSousSysteme::Penetration(int32 k)
 	if (Dossier.IsEmpty() || !Plans.IsValidIndex(IPlan) || TPlan < 0.f || !Corps) return;
 	TArray<VCCorps::FPoint> Pts;
 	VCCorps::Points(Corps, 1, Pts);
+	VCCorps::Tissus(Corps, Pts);
 	static const TCHAR* ETATS[] = { TEXT("libre"), TEXT("aller"), TEXT("tourner"), TEXT("geste"), TEXT("porte"), TEXT("assis") };
 	for (int32 i = 0; i < Objets.Num(); ++i)
 	{
 		const FVCGObjet& O = Objets[i];
 		if (i != P.Objet && FVector::Dist2D(O.Monde.GetLocation(), Corps->Bounds.Origin) > 150.0) continue;
-		double Max[5] = { 0, 0, 0, 0, 0 };
-		int32 N = 0;
+		double Max[VCCorps::NbZones] = {};
+		double Tete = 100.0;       // écart de la tête au plein de l'objet (cm)
+		int32 N = 0, NTissu = 0;
 		const double Echelle = O.Monde.GetScale3D().X;
+		// la tête (un maillage à part chez Camille et Rémy) : une boule de 11 cm autour de son os
+		const FName OsTete = Os(Corps, TEXT("head"), TEXT("Head"));
+		if (!OsTete.IsNone())
+			for (const FVCVolume& V : O.Volumes)
+				Tete = FMath::Min(Tete, V.Distance(O.Monde.InverseTransformPosition(Corps->GetBoneLocation(OsTete) + FVector(0, 0, 6))) * Echelle - 11.0);
 		for (const VCCorps::FPoint& X : Pts)
 		{
 			const FVector Q = O.Monde.InverseTransformPosition(X.P);
@@ -1347,11 +1501,13 @@ void UVCGeneriqueSousSysteme::Penetration(int32 k)
 				const double Prof = V.Profondeur(Q) * Echelle;
 				if (Prof <= 0.0) continue;
 				Max[X.Zone] = FMath::Max(Max[X.Zone], Prof);
-				if (X.Zone != VCCorps::Mains && Prof > 1.0) ++N;
+				if (X.Zone == VCCorps::Tissu) { if (Prof > 1.0) ++NTissu; }
+				else if (X.Zone != VCCorps::Mains && Prof > 1.0) ++N;
 			}
 		}
-		Penetrations += FString::Printf(TEXT("%s\t%s\t%s\t%s\t%s\t%.3f\t%s\t%d\t%.1f\t%.1f\t%.1f\t%.1f\t%d\t%d\t%.1f\t%.1f\t%.1f\t%.3f\n"), *P.Nom, *NomPlan, ETATS[int32(P.Etat)], *P.Action,
-			*NomVue, TPlan, *O.Nom, i == P.Objet ? 1 : 0, Max[VCCorps::Tronc], Max[VCCorps::Jambes], Max[VCCorps::Bras], Max[VCCorps::Tete], N, Pts.Num(), P.Ecart, P.Levee, P.Releve, GetWorld()->GetDeltaSeconds());
+		Penetrations += FString::Printf(TEXT("%s\t%s\t%s\t%s\t%s\t%.3f\t%s\t%d\t%.1f\t%.1f\t%.1f\t%.1f\t%d\t%d\t%.1f\t%.1f\t%.1f\t%.3f\t%.1f\t%d\t%.1f\t%.1f\t%.1f\n"), *P.Nom, *NomPlan, ETATS[int32(P.Etat)], *P.Action,
+			*NomVue, TPlan, *O.Nom, i == P.Objet ? 1 : 0, Max[VCCorps::Tronc], Max[VCCorps::Jambes], Max[VCCorps::Bras], Max[VCCorps::Tete], N, Pts.Num(), P.Ecart, P.Levee, P.Releve, GetWorld()->GetDeltaSeconds(),
+			Max[VCCorps::Tissu], NTissu, Tete, P.Haut, P.Incline);
 	}
 }
 
@@ -1527,7 +1683,7 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 			}
 			Persos[0].Ordres.Add(O);
 		}
-	for (int32 k = 0; k < Persos.Num(); ++k) { TickPerso(k, Dt); Penetration(k); }     // mesuré une fois l'objet placé pour cette image
+	for (int32 k = 0; k < Persos.Num(); ++k) Suivre(k, Dt);
 	// la caméra autour du personnage, azimut compté depuis le devant de l'objet du plan
 	const FString NomObjet = Texte(Pl, TEXT("objet"));
 	const FVCGObjet* O = Objets.FindByPredicate([&NomObjet](const FVCGObjet& X) { return X.Nom == NomObjet; });
@@ -1547,6 +1703,10 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 		const USkeletalMeshComponent* Corps = Persos[0].Corps.Get();
 		const FVector Droite = Corps->GetBoneLocation(BrasOs(Corps, 1).Majeur);
 		Vise = Suivi == TEXT("droite") ? Droite : (Droite + Corps->GetBoneLocation(BrasOs(Corps, 0).Majeur)) * 0.5;
+		// « dos » : le milieu du corps, pour juger de profil la tenue du buste
+		if (Suivi == TEXT("dos")) Vise = Corps->GetBoneLocation(Os(Corps, TEXT("pelvis"), TEXT("Pelvis"))) + FVector(0, 0, 12.0);
+		// « cou » : la tête, pour juger le cou de près
+		if (Suivi == TEXT("cou")) Vise = Corps->GetBoneLocation(Os(Corps, TEXT("head"), TEXT("Head")));
 		// « corps » : entre le bassin et l'objet, pour voir de profil s'ils se traversent
 		if (Suivi == TEXT("corps"))
 		{
@@ -1594,6 +1754,25 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 void UVCGeneriqueSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
+	// -VCCou=<fichier> : le cou de tous les personnages proches, à chaque image (aussi système éteint, pour les gestes du village)
+	static FString FichierCou, JournalCou;
+	static const bool bCou = FParse::Value(FCommandLine::Get(), TEXT("VCCou="), FichierCou);
+	if (bCou)
+	{
+		static float Temps = 0.f;
+		static int32 Images = 0;
+		Temps += Dt;
+		static const TCHAR* ETATS_[] = { TEXT("libre"), TEXT("aller"), TEXT("tourner"), TEXT("geste"), TEXT("porte"), TEXT("assis") };
+		FString Etat = TEXT("-");
+		for (const FVCGPerso& P : Persos)
+			if (P.Acteur.IsValid() && !P.bSeul) Etat = P.Nom + TEXT(":") + ETATS_[FMath::Clamp(int32(P.Etat), 0, 5)] + TEXT(":") + P.Action;
+		VCCorps::Cou(GetWorld(), Temps, JournalCou, Etat);
+		if (++Images % 60 == 0)
+		{
+			FFileHelper::SaveStringToFile(JournalCou, *FichierCou, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &IFileManager::Get(), FILEWRITE_Append);
+			JournalCou.Reset();
+		}
+	}
 	const bool bLigne = FParse::Param(FCommandLine::Get(), TEXT("VCGenerique")) || !Dossier.IsEmpty()
 		|| (!bActif && FParse::Value(FCommandLine::Get(), TEXT("VCGeneriqueEssai="), Dossier));
 	const bool bVoulu = bLigne || CVarGenerique.GetValueOnGameThread() != 0;
@@ -1634,5 +1813,5 @@ void UVCGeneriqueSousSysteme::Tick(float Dt)
 	}
 	if (!Essai) return;
 	if (!Dossier.IsEmpty()) TickEssai(Dt);
-	else for (int32 k = 0; k < Persos.Num(); ++k) { TickPerso(k, Dt); Penetration(k); }     // mesuré une fois l'objet placé pour cette image
+	else for (int32 k = 0; k < Persos.Num(); ++k) Suivre(k, Dt);
 }

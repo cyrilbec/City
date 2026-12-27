@@ -26,6 +26,7 @@
 	"Plugins": [
 		{ "Name": "VCAnimaux", "Enabled": true },
 		{ "Name": "VCReglages", "Enabled": true },
-		{ "Name": "IKRig", "Enabled": true }
+		{ "Name": "IKRig", "Enabled": true },
+		{ "Name": "ChaosClothAsset", "Enabled": true }
 	]
 }
