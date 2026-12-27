@@ -22,12 +22,18 @@ def os_de(fiche):
 
 
 # ---------- poses de l'objet selon la famille ----------
-def poses(cat):
+SANS_EPAULE = {"lance_flammes"}             # à deux mains mais sans crosse : se tient et vise à la hanche
+
+
+def poses(cat, ident=None):
     if cat == "arme_d_epaule":
-        return {"vise": ("creux", (0, 0, 0), (0, 0, 0), "crosse"), "hanche": ("hanche_d", (.20, .06, .06), (3, 1, 0)),
+        p = {"vise": ("creux", (0, 0, 0), (0, 0, 0), "crosse"), "hanche": ("hanche_d", (.20, .06, .06), (3, 1, 0)),
                 "bas": ("ventre", (.06, -.10, .02), (26, -30, 0)), "porte": ("poitrine", (.10, -.10, -.18), (50, 36, 0)),
                 "manie": ("ventre", (.14, -.11, .12), (22, 14, 0)), "range": ("dos", (.02, -.14, -.22), (90, 66, 0)),
                 "epaule": ("epaule_d", (.18, -.01, -.14), (180, 34, 0))}
+        if ident in SANS_EPAULE:
+            p["vise"] = p["hanche"]
+        return p
     if cat == "arme_de_poing":
         return {"vise": ("oeil", (.42, -.02, 0), (0, 0, 0), "visee"), "hanche": ("hanche_d", (.27, .04, .09), (4, 2, 0)),
                 "bas": ("hanche_d", (.24, .03, -.02), (8, -55, 0)), "porte": ("poitrine", (.20, -.10, -.08), (15, 55, 0)),
@@ -72,7 +78,7 @@ class Tenue:
 
 def transports(fiche):
     """Sortir, porter, ranger, poser, donner... : communs à tout ce qui se tient à la main."""
-    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"])
+    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"], fiche["id"])
     long_ = cat == "arme_d_epaule"
     rang = "dans le dos" if long_ else "à la ceinture"
     out = [
@@ -183,12 +189,12 @@ def pose_de_rechargement(fiche, p, post):
 
 
 def a_feu(fiche):
-    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"])
+    cat, T, p = fiche["categorie"], Tenue(fiche), poses(fiche["categorie"], fiche["id"])
     long_ = cat == "arme_d_epaule"
     recul = min(1.0, fiche["jeu"].get("degats_0_100", 40) / 100.0 + (.25 if long_ else 0))
     clips = fiche["animations"]
     out = []
-    tete_vise = (0, -6, 13) if long_ else (0, 0, 0)               # joue sur la crosse
+    tete_vise = (0, -6, 13) if long_ and fiche["id"] not in SANS_EPAULE else (0, 0, 0)     # joue sur la crosse
     t_tir = f"tir_{fiche['id']}" if False else None
     for suffixe, post in POSTURES_TIR:
         posture = post or ("en_garde" if long_ else "debout")
@@ -289,7 +295,7 @@ def a_feu(fiche):
 # ---------- lames et outils ----------
 def _frappe(fiche, ident, fr, en, cles, t_coup, buste=(), famille="corps_a_corps", posture="en_garde", prise="manche", retour=None):
     """Une frappe : garde -> clés (t, ancre, pos, rot, allure) -> garde."""
-    p = poses(fiche["categorie"])
+    p = poses(fiche["categorie"], fiche["id"])
     lent = 1.45
     cles = [(c[0] * lent, *c[1:]) for c in cles]
     buste = [(b[0] * lent, *b[1:]) for b in buste]
@@ -306,7 +312,7 @@ def _frappe(fiche, ident, fr, en, cles, t_coup, buste=(), famille="corps_a_corps
 
 
 def au_contact(fiche):
-    p = poses(fiche["categorie"])
+    p = poses(fiche["categorie"], fiche["id"])
     T = Tenue(fiche)
     ident = fiche["id"]
     lourd = fiche["categorie"] == "arme_contondante" or ident in ("coupe_canne",)
