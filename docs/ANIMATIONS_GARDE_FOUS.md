@@ -41,6 +41,22 @@ ajoute un défaut qu'avec l'accord de l'utilisateur.
   Pour brancher : `import controle_anim` puis `controle_anim.controle(fichiers, repos=...)`, qui rend False en cas de refus.
 - **Pas encore en jeu** : les IK de `VCGesteAnim` (Camille) et `VCMetiers` (métiers) orientent la main sans aucune limite de poignet.
 
+## Corriger : `blender/naturel.py`
+
+Reprend une action image par image en gardant le geste : bassin relevé, objet long basculé hors du sol, pieds (glissade, cheville, orteils),
+tête, mains trop brusques adoucies, puis les bras (tour du coude et roulis de la main choisis sur tout le clip, paumes remises sur leur
+prise). Un geste que le contrôle accepte n'est pas touché ; second tour, plus ferme, seulement s'il refuse encore.
+
+- Branché dans `gestes_animer.py` (donc aussi `objets_gestes_animer.py`) : GLB et FBX sortent corrigés. `--film` et `--planche` rejouent la
+  scène d'origine, sans correction : juger le résultat sur le GLB exporté.
+- Autre export : juste après la création de l'action, `naturel.naturalise(arm, act, nom, catalogue)` (rend les défauts restants).
+- Essai sans rien écrire : `blender -b --factory-startup -P blender/naturel.py -- --rapport r.json fichiers.glb` (avant / après, et ce que les
+  paumes s'écartent de l'objet).
+
+Il corrige des mesures, pas un geste mal conçu : toujours regarder avant et après en mouvement. Deux défauts vus à l'image et pas à la
+mesure lors de sa mise au point : une main retournée par un calcul d'angle, et la pose couchée aux bras traînant en arrière (dessin du geste,
+à reprendre dans le générateur).
+
 ## Ce que le script ne juge pas
 
 Poids, élégance, intention, rythme, regard, doigts sur l'objet. Il reste obligatoire de regarder le geste en mouvement, sous deux angles,

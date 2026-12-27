@@ -21,6 +21,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 import gestes as G  # noqa: E402
+import naturel  # noqa: E402
 import passants  # noqa: E402
 import roulis
 import souple  # noqa: E402
@@ -984,6 +985,9 @@ def main():
                     err = max([err, *e.values()])
                     mains_.update(k_ for k_, v_ in e.items() if v_ > .03)
                 act, slot = action(f"{modele}__{g['id']}", rig, images)
+                reste = naturel.naturalise(arm, act, modele, o.catalogue)          # docs/ANIMATIONS_GARDE_FOUS.md
+                if reste:
+                    print(f"NATUREL {nom} {g['id']} : reste {reste}", flush=True)
                 piste = arm.animation_data_create().nla_tracks.new()
                 piste.name = g["id"]
                 bande = piste.strips.new(g["id"], 0, act)
