@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "plaque_d_egout",
+ "nom": "Plaque d'égout",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.691,
+  0.691,
+  0.068
+ ],
+ "matiere": "metal",
+ "alias": [
+  "water_manhole_cover"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/water_manhole_cover",
+  "licence": "CC0",
+  "dossier": "assets/models/water_manhole_cover",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "72e68067007795bf"
+ }
+}

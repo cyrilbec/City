@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "id": "tetes_metahuman",
+ "nom": "Têtes MetaHuman des passants (27 préréglages)",
+ "famille": "personnage",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "out/vieux_carre/mh"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Epic Games",
+  "url": "inconnu",
+  "licence": "Licence d'Epic Games pour les MetaHumans",
+  "dossier": "out/vieux_carre/mh",
+  "reprise": "à la main",
+  "mention": "À relire avant toute diffusion ; fichiers sources à ne pas redistribuer.",
+  "provenance": "Depuis le 22/12/2026, la plupart des passants portent une tête MetaHuman d'Epic Games : 27 des 29 préréglages de « MetaHuman Creator Core Data » (personnages inventés par Epic ; sans Celeste ni Vivian), visage, peau, yeux et cheveux en cartes. Textures de peau demandées au service MetaHuman d'Epic avec le compte de l'utilisateur et son accord (22/12/2026), écrites dans `out/vieux_carre/mh/` (hors dépôt). Licence d'Epic Games pour les MetaHumans : à relire avant toute diffusion, fichiers sources à ne pas redistribuer."
+ },
+ "note": "CREDITS.md ne donne pas d'adresse pour ce contenu d'Epic. Dimensions omises : têtes assemblées dans Unreal.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "49c1e3b74fb0a5e9"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "bidon_a_lait",
+ "nom": "Bidon à lait",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.373,
+  0.354,
+  0.678
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_bidon_lait"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_bidon_lait/hc_bidon_lait.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_bidon_lait.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d77b5ab658b79890"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "planches_brunes_patinees",
+ "nom": "Matière planches brunes patinées",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "weathered_brown_planks"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/weathered_brown_planks",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/weathered_brown_planks",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "50f8908a4e659d39"
+ }
+}

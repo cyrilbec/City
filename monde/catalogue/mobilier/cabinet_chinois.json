@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "cabinet_chinois",
+ "nom": "Cabinet chinois",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.262,
+  0.545,
+  2.872
+ ],
+ "matiere": "bois",
+ "alias": [
+  "chinese_cabinet"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_cabinet",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/chinese_cabinet",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d257b0f231c0de75"
+ }
+}

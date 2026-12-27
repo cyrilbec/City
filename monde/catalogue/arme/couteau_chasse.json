@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couteau_chasse",
+ "nom": "Couteau de chasse",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.272,
+  0.025,
+  0.046
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couteau_chasse",
+  "SK_arme_couteau_chasse"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couteau_chasse.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "138501f45d451e12"
+ }
+}

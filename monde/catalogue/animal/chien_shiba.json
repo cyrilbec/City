@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "chien_shiba",
+ "nom": "Chien shiba",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.735,
+  0.22,
+  0.532
+ ],
+ "matiere": "chair",
+ "alias": [
+  "shiba",
+  "animaux/shiba"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "quander",
+  "url": "https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474",
+  "licence": "CC BY 4.0",
+  "titre": "Animated Dog, Shiba Inu",
+  "dossier": "assets/animaux/shiba",
+  "reprise": "à la main",
+  "provenance": "| Chien Shiba (`animaux/shiba/`, 16 Mo) | « Animated Dog, Shiba Inu », quander, [Sketchfab](https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474) | CC BY 4.0 |",
+  "modifications": "Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat."
+ },
+ "note": "Mesuré au repos à l'échelle de blender/animaux.py, avant les ajouts (ailes, collier).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8d2bc8bf57f92e47"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cubes_a_lettres",
+ "nom": "Cubes à lettres",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.369,
+  0.201,
+  0.257
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_cubes"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_cubes/jouet_cubes.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_cubes.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ce041a83b7ae6b80"
+ }
+}

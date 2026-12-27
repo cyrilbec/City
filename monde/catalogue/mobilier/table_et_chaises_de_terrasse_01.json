@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "table_et_chaises_de_terrasse_01",
+ "nom": "Table et chaises de terrasse 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.776,
+  1.831,
+  0.859
+ ],
+ "matiere": "metal",
+ "alias": [
+  "outdoor_table_chair_set_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "licence": "CC0",
+  "dossier": "assets/models/outdoor_table_chair_set_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fd8096f0380aad30"
+ }
+}

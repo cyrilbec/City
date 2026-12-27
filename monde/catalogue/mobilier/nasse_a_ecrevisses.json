@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "nasse_a_ecrevisses",
+ "nom": "Nasse à écrevisses",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.043,
+  0.36,
+  0.448
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_nasse"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_nasse/secteur_nasse.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_nasse.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1b4e541ca5dd3ffd"
+ }
+}

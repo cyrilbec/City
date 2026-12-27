@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "bois_a_peinture_ecaillee",
+ "nom": "Matière bois à peinture écaillée",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "wood_peeling_paint_weathered"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+  "licence": "CC0",
+  "dossier": "assets/textures/wood_peeling_paint_weathered",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "264e8d4c71d05886"
+ }
+}

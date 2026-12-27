@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pistolet",
+ "nom": "Pistolet automatique",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.222,
+  0.032,
+  0.14
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pistolet",
+  "SK_arme_pistolet"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pistolet.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5046c8fcb5123c00"
+ }
+}

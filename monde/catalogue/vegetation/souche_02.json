@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "souche_02",
+ "nom": "Souche 02",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.522,
+  1.393,
+  0.522
+ ],
+ "matiere": "bois",
+ "alias": [
+  "tree_stump_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/tree_stump_02",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/tree_stump_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4f7b1c34d02af481"
+ }
+}

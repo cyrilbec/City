@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "releve_sur_le_dos",
+ "nom": "Se relever du dos",
+ "famille": "animation",
+ "etat": "atelier",
+ "alias": [
+  "M_ragdoll_getup_stand_B",
+  "PA_CamillePhysique"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Epic Games (Game Animation Sample)",
+  "url": "inconnu",
+  "licence": "Fab, licence standard",
+  "reprise": "à la main",
+  "mention": "Contenu réservé à Unreal Engine.",
+  "provenance": "Animation de relevé sur le dos du « Game Animation Sample » d'Epic Games (`Animations/Ragdoll/M_ragdoll_getup_stand_B.uasset`, 2 Mo), copiée le 23/12/2026 depuis l'installation locale (rien de téléchargé) pour le ragdoll actif (`Plugins/VCPhysique`) ; `/Game/Physique/PA_CamillePhysique` est une copie du `PA_UEFN_Mannequin` du même échantillon."
+ },
+ "note": "CREDITS.md ne donne pas l'adresse Fab.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e03cc47defa81a9b"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "id": "sons_ambiance_synthese",
+ "nom": "Sons et airs d'ambiance synthétisés",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/synthese"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/synthese_sons.py",
+  "dossier": "assets/sons/synthese",
+  "auteur": "projet (synthèse originale)",
+  "licence": "aucune licence tierce"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "db6e82f131dcef91"
+ }
+}

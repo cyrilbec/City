@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "balai_de_paille",
+ "nom": "Balai de paille",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.274,
+  0.099,
+  1.421
+ ],
+ "matiere": "vegetal",
+ "epoque": "1920",
+ "alias": [
+  "hc_balai"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_balai/hc_balai.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_balai.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9fb8ccdf6a024524"
+ }
+}

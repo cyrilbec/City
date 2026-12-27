@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mouvements_passants",
+ "nom": "Mouvements des passants (65)",
+ "famille": "animation",
+ "etat": "atelier",
+ "alias": [
+  "people/moves"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/moves",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b94fe960b27d2fdc"
+ }
+}

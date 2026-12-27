@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "reverbere_en_fonte",
+ "nom": "Réverbère en fonte",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.56,
+  0.438,
+  3.84
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_reverbere"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_reverbere/hc_reverbere.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_reverbere.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c68c955b1d3fe446"
+ }
+}

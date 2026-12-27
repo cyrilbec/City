@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "id": "sons_magie",
+ "nom": "Two-step cadien du fais-do-do",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/magie"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/magie_sons.py",
+  "dossier": "assets/sons/magie",
+  "auteur": "projet (synthèse originale)",
+  "licence": "aucune licence tierce"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9ab2135b8ee6410f"
+ }
+}

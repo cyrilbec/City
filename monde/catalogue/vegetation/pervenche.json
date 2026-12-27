@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pervenche",
+ "nom": "Pervenche",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.235,
+  0.321,
+  0.411
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "periwinkle_plant"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/periwinkle_plant",
+  "licence": "CC0",
+  "dossier": "assets/models/periwinkle_plant",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 6 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "92e0b1586ee132f3"
+ }
+}

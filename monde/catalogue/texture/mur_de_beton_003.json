@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mur_de_beton_003",
+ "nom": "Matière mur de béton 003",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "beton",
+ "alias": [
+  "concrete_wall_003"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_wall_003",
+  "licence": "CC0",
+  "dossier": "assets/textures/concrete_wall_003",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0c83138e707dcb16"
+ }
+}

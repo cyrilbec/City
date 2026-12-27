@@ -9,8 +9,6 @@
   "nom",
   "famille",
   "etat",
-  "dim",
-  "matiere",
   "source"
  ],
  "properties": {
@@ -22,7 +20,8 @@
    "pattern": "^[a-z0-9_]+$"
   },
   "nom": {
-   "type": "string"
+   "type": "string",
+   "minLength": 1
   },
   "famille": {
    "enum": [
@@ -62,7 +61,8 @@
    "type": "string"
   },
   "matiere": {
-   "type": "string"
+   "type": "string",
+   "description": "Matière principale. Sans objet pour un son ou une animation."
   },
   "collision": {
    "type": "boolean"
@@ -108,6 +108,9 @@
     },
     "unreal": {
      "type": "string"
+    },
+    "glb": {
+     "type": "string"
     }
    }
   },
@@ -132,10 +135,13 @@
      "type": "string"
     },
     "url": {
-     "type": "string"
+     "type": "string",
+     "pattern": "^(https?://\\S+|inconnu)$"
     },
     "licence": {
-     "type": "string"
+     "type": "string",
+     "minLength": 1,
+     "description": "« inconnu » si elle n'est pas connue (la fiche doit alors avoir une note)."
     },
     "dossier": {
      "type": "string"
@@ -145,6 +151,29 @@
       "script",
       "à la main"
      ]
+    },
+    "titre": {
+     "type": "string",
+     "description": "Titre de l'œuvre chez l'auteur (à citer pour CC BY)."
+    },
+    "mention": {
+     "type": "string",
+     "description": "Obligation ou réserve liée à la licence."
+    },
+    "modifications": {
+     "type": "string"
+    },
+    "provenance": {
+     "type": "string",
+     "description": "Ligne d'origine des crédits : date, archive, accord."
+    },
+    "derive_de": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "description": "Fiches dont cet asset est tiré."
     }
    },
    "if": {
@@ -167,7 +196,145 @@
      "genre",
      "fabrique"
     ]
+   },
+   "additionalProperties": false
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Information manquante, à vérifier, ou remarque sur la mesure."
+  },
+  "genere": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "par",
+    "empreinte"
+   ],
+   "properties": {
+    "par": {
+     "type": "string"
+    },
+    "empreinte": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$"
+    }
+   },
+   "description": "Fiche engendrée : empreinte du reste de la fiche. Si elle ne correspond plus (ou si la clé manque), la fiche est tenue pour corrigée à la main et n'est plus touchée."
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "famille": {
+      "enum": [
+       "texture",
+       "son",
+       "animation"
+      ]
+     }
+    },
+    "required": [
+     "famille"
+    ]
+   },
+   "else": {
+    "if": {
+     "required": [
+      "source"
+     ],
+     "properties": {
+      "source": {
+       "required": [
+        "genre"
+       ],
+       "properties": {
+        "genre": {
+         "const": "externe"
+        }
+       }
+      }
+     }
+    },
+    "then": {
+     "anyOf": [
+      {
+       "required": [
+        "dim"
+       ]
+      },
+      {
+       "required": [
+        "note"
+       ]
+      }
+     ]
+    },
+    "else": {
+     "required": [
+      "dim"
+     ]
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "famille": {
+      "enum": [
+       "son",
+       "animation"
+      ]
+     }
+    },
+    "required": [
+     "famille"
+    ]
+   },
+   "else": {
+    "required": [
+     "matiere"
+    ]
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "source"
+    ],
+    "properties": {
+     "source": {
+      "anyOf": [
+       {
+        "required": [
+         "licence"
+        ],
+        "properties": {
+         "licence": {
+          "const": "inconnu"
+         }
+        }
+       },
+       {
+        "required": [
+         "url"
+        ],
+        "properties": {
+         "url": {
+          "const": "inconnu"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "note"
+    ]
    }
   }
- }
+ ]
 }

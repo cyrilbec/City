@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ventilateur_de_plafond",
+ "nom": "Ventilateur de plafond",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.463,
+  1.463,
+  0.516
+ ],
+ "matiere": "metal",
+ "alias": [
+  "ceiling_fan"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceiling_fan",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/ceiling_fan",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "425cea665e85579c"
+ }
+}

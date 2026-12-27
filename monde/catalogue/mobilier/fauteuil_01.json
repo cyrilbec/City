@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fauteuil_01",
+ "nom": "Fauteuil 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.848,
+  0.766,
+  1.065
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "ArmChair_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/ArmChair_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/ArmChair_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "20d277ab8775ea81"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cheval_avec_squelette",
+ "nom": "Cheval avec squelette",
+ "famille": "animal",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "cheval_ogarigged",
+  "riggedHorse"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Lyndon Daniels (squelette ajouté par ChadM)",
+  "url": "https://opengameart.org/content/rigged-horse",
+  "licence": "CC0",
+  "titre": "Rigged Horse",
+  "dossier": "assets/models/cheval_ogarigged",
+  "reprise": "à la main",
+  "provenance": "| Cheval avec squelette (`models/cheval_ogarigged/riggedHorse.blend`, 20,2 Mo, téléchargé le 18/12/2026 ; base de la mule, déformé en mule par `tools/mule_vraie.py` ; son pelage reprend des détails des textures du modèle) : modèle de Lyndon Daniels, squelette ajouté par ChadM | [OpenGameArt, « Rigged Horse »](https://opengameart.org/content/rigged-horse) | CC0 |",
+  "modifications": "Base de la mule, déformé en mule par tools/mule_vraie.py."
+ },
+ "note": "Dimensions omises : fichier .blend, non mesuré.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "55e65d41a99329c2"
+ }
+}

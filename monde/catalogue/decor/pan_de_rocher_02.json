@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pan_de_rocher_02",
+ "nom": "Pan de rocher 02",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.711,
+  2.127,
+  2.472
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "rock_face_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rock_face_02",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/rock_face_02",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0b6266075e0e6576"
+ }
+}

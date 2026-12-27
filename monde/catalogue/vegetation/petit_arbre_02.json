@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "petit_arbre_02",
+ "nom": "Petit arbre 02",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.917,
+  4.292,
+  4.557
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "tree_small_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/tree_small_02",
+  "licence": "CC0",
+  "dossier": "assets/models/tree_small_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f03dd5ffdf118375"
+ }
+}

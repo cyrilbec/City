@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "taxi_ford_crown_victoria",
+ "nom": "Taxi Ford Crown Victoria",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "taxi"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "haoliu95",
+  "url": "https://sketchfab.com/3d-models/2429a825ff1646568e8e6e1453f9c501",
+  "licence": "CC BY 4.0",
+  "titre": "2001 Crown Victoria Taxi Game Prop",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/taxi",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Crown Victoria taxi (`voitures/taxi/`) | « 2001 Crown Victoria Taxi Game Prop », haoliu95, [Sketchfab](https://sketchfab.com/3d-models/2429a825ff1646568e8e6e1453f9c501) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "070dee7ba5bc9be4"
+ }
+}

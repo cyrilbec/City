@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "grenade",
+ "nom": "Grenade",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.067,
+  0.059,
+  0.131
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "grenade",
+  "SK_arme_grenade"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_grenade.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "57f1f28a9e067a00"
+ }
+}

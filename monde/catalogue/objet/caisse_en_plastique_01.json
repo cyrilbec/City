@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "caisse_en_plastique_01",
+ "nom": "Caisse en plastique 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.298,
+  0.408,
+  0.264
+ ],
+ "matiere": "plastique",
+ "alias": [
+  "plastic_crate_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastic_crate_01",
+  "licence": "CC0",
+  "dossier": "assets/models/plastic_crate_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b2c74027e1076b47"
+ }
+}

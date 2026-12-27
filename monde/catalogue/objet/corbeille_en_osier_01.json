@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "corbeille_en_osier_01",
+ "nom": "Corbeille en osier 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.383,
+  0.295,
+  0.117
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "wicker_basket_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wicker_basket_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/wicker_basket_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "df4733b6ab068377"
+ }
+}

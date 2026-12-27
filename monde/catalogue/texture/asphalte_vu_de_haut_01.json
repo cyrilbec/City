@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "asphalte_vu_de_haut_01",
+ "nom": "Matière asphalte vu de haut 01",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "asphalte",
+ "alias": [
+  "aerial_asphalt_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/aerial_asphalt_01",
+  "licence": "CC0",
+  "dossier": "assets/textures/aerial_asphalt_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "573c00912fc7feff"
+ }
+}

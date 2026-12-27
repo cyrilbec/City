@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "masse_tranchee",
+ "nom": "Masse de tranchée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.539,
+  0.106,
+  0.129
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "masse_tranchee",
+  "SK_arme_masse_tranchee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_masse_tranchee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0867f1b5472c1b19"
+ }
+}

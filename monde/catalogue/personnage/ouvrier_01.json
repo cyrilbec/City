@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ouvrier_01",
+ "nom": "Ouvrier 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.372,
+  1.348,
+  1.849
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Construction_Male_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Construction_Male_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "26e91f24b1ff7a3a"
+ }
+}

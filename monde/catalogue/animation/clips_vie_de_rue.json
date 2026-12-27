@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "clips_vie_de_rue",
+ "nom": "Clips de vie de rue et objets tenus",
+ "famille": "animation",
+ "etat": "atelier",
+ "alias": [
+  "pose_vie"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/pose_vie.py",
+  "derive_de": [
+   "mouvements_passants"
+  ],
+  "licence": "MIT",
+  "auteur": "projet, d'après Microsoft Rocketbox"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "05daf07bcbbe6268"
+ }
+}

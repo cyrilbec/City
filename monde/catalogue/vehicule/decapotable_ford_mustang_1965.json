@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "decapotable_ford_mustang_1965",
+ "nom": "Décapotable Ford Mustang 1965",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  4.613,
+  1.814,
+  1.229
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "mustang65",
+  "car_sedan_c"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "kristian123",
+  "url": "https://sketchfab.com/3d-models/05f2a294087541ab82f681136d134344",
+  "licence": "CC BY 4.0",
+  "titre": "1965 Ford Mustang Convertible",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/mustang65",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Ford Mustang 1965 décapotable (`voitures/mustang65/`) | « 1965 Ford Mustang Convertible », kristian123, [Sketchfab](https://sketchfab.com/3d-models/05f2a294087541ab82f681136d134344) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8048a6d12a47048b"
+ }
+}

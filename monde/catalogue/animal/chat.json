@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "chat",
+ "nom": "Chat animé",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.686,
+  0.122,
+  0.33
+ ],
+ "matiere": "chair",
+ "alias": [
+  "chat",
+  "animaux/chat"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Evil_Katz",
+  "url": "https://sketchfab.com/3d-models/an-animated-cat-aec25699660043a29595f9572149d1e8",
+  "licence": "CC BY 4.0",
+  "titre": "An Animated Cat",
+  "dossier": "assets/animaux/chat",
+  "reprise": "à la main",
+  "provenance": "| Chat animé (`animaux/chat/`, 5,5 Mo) | « An Animated Cat », Evil_Katz, [Sketchfab](https://sketchfab.com/3d-models/an-animated-cat-aec25699660043a29595f9572149d1e8) | CC BY 4.0 |",
+  "modifications": "Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat."
+ },
+ "note": "Mesuré au repos à l'échelle de blender/animaux.py, avant les ajouts (ailes, collier).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "203ffa1aa314f53b"
+ }
+}

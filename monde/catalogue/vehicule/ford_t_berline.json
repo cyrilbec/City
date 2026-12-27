@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ford_t_berline",
+ "nom": "Ford T berline",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "ford_t_berline"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Libau Media",
+  "url": "https://sketchfab.com/3d-models/028ff3c03a284216801eb05623c5b2a3",
+  "licence": "CC BY 4.0",
+  "titre": "Ford Model T v2 Downloadable",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/ford_t_berline",
+  "reprise": "à la main",
+  "provenance": "| Voiture 1920 : Ford T berline (`voitures/ford_t_berline/`, 2,6 Mo, 26/12/2026) | « Ford Model T v2 Downloadable », Libau Media, [Sketchfab](https://sketchfab.com/3d-models/028ff3c03a284216801eb05623c5b2a3) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "cfc205db22835cd6"
+ }
+}

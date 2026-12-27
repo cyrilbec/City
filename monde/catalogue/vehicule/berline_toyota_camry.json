@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "berline_toyota_camry",
+ "nom": "Berline Toyota Camry",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  4.825,
+  2.051,
+  1.477
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "camry",
+  "car_sedan"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "tnikita",
+  "url": "https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
+  "licence": "CC BY 4.0",
+  "titre": "Toyota Camry 40",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/camry",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Toyota Camry (`voitures/camry/`) | « Toyota Camry 40 », tnikita, [Sketchfab](https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3e9e0c36e860583a"
+ }
+}

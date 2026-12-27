@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fauteuil_a_bascule_01",
+ "nom": "Fauteuil à bascule 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.708,
+  0.833,
+  0.995
+ ],
+ "matiere": "bois",
+ "alias": [
+  "Rockingchair_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/Rockingchair_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/Rockingchair_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "187dbfc419ccd966"
+ }
+}

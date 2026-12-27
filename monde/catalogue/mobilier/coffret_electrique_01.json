@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "coffret_electrique_01",
+ "nom": "Coffret électrique 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.52,
+  0.432,
+  1.12
+ ],
+ "matiere": "metal",
+ "alias": [
+  "utility_box_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/utility_box_01",
+  "licence": "CC0",
+  "dossier": "assets/models/utility_box_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "23f4b72e5363049c"
+ }
+}

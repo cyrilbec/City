@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "matraque",
+ "nom": "Matraque",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.448,
+  0.078,
+  0.123
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "matraque",
+  "SK_arme_matraque"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_matraque.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e6892d3a70353f99"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pic_a_glace",
+ "nom": "Pic à glace",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.304,
+  0.034,
+  0.067
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pic_a_glace",
+  "SK_arme_pic_a_glace"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pic_a_glace.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8649ce0e7087cf21"
+ }
+}

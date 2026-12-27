@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "rame",
+ "nom": "Rame de pirogue",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.386,
+  0.166,
+  0.042
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "rame",
+  "SK_arme_rame"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_rame.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d21fa2c841206cb5"
+ }
+}

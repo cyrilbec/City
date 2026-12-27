@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "gouttiere_modulaire_en_metal",
+ "nom": "Gouttière modulaire en métal",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  2.268,
+  1.515,
+  1.843
+ ],
+ "matiere": "metal",
+ "alias": [
+  "modular_metal_gutter"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/modular_metal_gutter",
+  "licence": "CC0",
+  "dossier": "assets/models/modular_metal_gutter",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 12 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8d2f53ed0c753ec0"
+ }
+}

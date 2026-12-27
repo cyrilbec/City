@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "alligator",
+ "nom": "Alligator d'Amérique du village",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  3.07,
+  0.867,
+  0.387
+ ],
+ "matiere": "chair",
+ "alias": [
+  "alligator"
+ ],
+ "fichiers": {
+  "glb": "out/faune/alligator/SK_alligator.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/faune/construire.py",
+  "derive_de": [
+   "alligator_telecharge"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "La variante photo adapte le modèle de Andrey (andrey.) (tools/faune/adapte_modele.py)."
+ },
+ "note": "dim : encombrement au repos (data/faune/referentiel.json), x vers l'avant. Sans le fichier source, la bête procédurale sert de repli.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "263892c5ba1bf0c5"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "berline_noire_1920",
+ "nom": "Berline noire 1920",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  3.551,
+  1.656,
+  2.032
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "essai10_berline"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai10_berline/essai10_berline.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai10_berline.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "aae8101757c04a20"
+ }
+}

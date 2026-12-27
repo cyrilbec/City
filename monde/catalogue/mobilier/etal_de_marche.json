@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "etal_de_marche",
+ "nom": "Étal de marché",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.2,
+  1.178,
+  2.34
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_etal"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_etal/hc_etal.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_etal.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "40424a2642064210"
+ }
+}

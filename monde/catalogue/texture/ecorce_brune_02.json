@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_brune_02",
+ "nom": "Matière écorce brune 02",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "bark_brown_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/bark_brown_02",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/bark_brown_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "59038375b1af733e"
+ }
+}

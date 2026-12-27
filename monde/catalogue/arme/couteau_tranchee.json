@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couteau_tranchee",
+ "nom": "Couteau de tranchée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.332,
+  0.037,
+  0.08
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couteau_tranchee",
+  "SK_arme_couteau_tranchee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couteau_tranchee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1391fc3666fc423b"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "metahuman_core_data",
+ "nom": "MetaHuman Creator Core Data",
+ "famille": "personnage",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "MetaHumanCharacter/Content/Optional"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Epic Games",
+  "url": "inconnu",
+  "licence": "Licence MetaHuman d'Epic Games",
+  "reprise": "à la main",
+  "mention": "Contenu réservé à Unreal Engine.",
+  "provenance": "« MetaHuman Creator Core Data » d'Epic Games (contenu facultatif du plugin MetaHumanCharacter : vêtements, cheveux, textures de corps, synthèse de textures, préréglages ; 5,8 Go, 1 816 fichiers, installé par l'utilisateur via le lanceur Epic le 19/12/2026 dans `C:\\Users\\Cyril\\Epic Games\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional`, hors dépôt). Licence MetaHuman d'Epic Games, contenu réservé à Unreal Engine ; sert à créer l'héroïne Camille Arceneaux (`unreal/scripts/heros.py`)."
+ },
+ "note": "CREDITS.md ne donne pas d'adresse pour ce contenu d'Epic. Dimensions omises : lot de vêtements, cheveux, textures et préréglages.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2d4411db583785c7"
+ }
+}

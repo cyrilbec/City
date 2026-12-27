@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fauteuil_moderniste",
+ "nom": "Fauteuil moderniste",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.009,
+  1.19,
+  1.169
+ ],
+ "matiere": "bois",
+ "alias": [
+  "mid_century_lounge_chair"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/mid_century_lounge_chair",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e625e0314f0d457f"
+ }
+}

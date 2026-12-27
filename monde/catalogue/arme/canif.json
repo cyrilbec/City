@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canif",
+ "nom": "Canif en os",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.174,
+  0.014,
+  0.019
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "canif",
+  "SK_arme_canif"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_canif.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1f82fcee8d4ec88e"
+ }
+}

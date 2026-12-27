@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pick_up_chevrolet_silverado_2018",
+ "nom": "Pick-up Chevrolet Silverado 2018",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "silverado"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "amogusstrikesback2",
+  "url": "https://sketchfab.com/3d-models/10c645c6477e4052b4ea91563ea539ce",
+  "licence": "CC BY 4.0",
+  "titre": "2018 chevrolet silverado centennial edition",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/silverado",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Chevrolet Silverado 2018 (`voitures/silverado/`) | « 2018 chevrolet silverado centennial edition », amogusstrikesback2, [Sketchfab](https://sketchfab.com/3d-models/10c645c6477e4052b4ea91563ea539ce) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8e73926054c4f283"
+ }
+}

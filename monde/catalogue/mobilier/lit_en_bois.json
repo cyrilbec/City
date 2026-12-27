@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "lit_en_bois",
+ "nom": "Lit en bois",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.39,
+  2.04,
+  1.235
+ ],
+ "matiere": "tissu",
+ "epoque": "1920",
+ "alias": [
+  "hc_lit"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_lit/hc_lit.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_lit.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a87e21a1f7fbb8dc"
+ }
+}

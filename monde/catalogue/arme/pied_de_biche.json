@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pied_de_biche",
+ "nom": "Pied-de-biche",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.755,
+  0.028,
+  0.119
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pied_de_biche",
+  "SK_arme_pied_de_biche"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pied_de_biche.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b917d53dc94a2713"
+ }
+}

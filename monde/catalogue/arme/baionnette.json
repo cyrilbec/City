@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "baionnette",
+ "nom": "Baïonnette-sabre",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.555,
+  0.025,
+  0.05
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "baionnette",
+  "SK_arme_baionnette"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_baionnette.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9849c8d2cc34394d"
+ }
+}

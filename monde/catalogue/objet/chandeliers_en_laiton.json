@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "chandeliers_en_laiton",
+ "nom": "Chandeliers en laiton",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.053,
+  0.365,
+  0.835
+ ],
+ "matiere": "metal",
+ "alias": [
+  "brass_candleholders"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/brass_candleholders",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/brass_candleholders",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "835448a089b533b5"
+ }
+}

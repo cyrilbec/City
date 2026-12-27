@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "carreaux_de_marbre",
+ "nom": "Matière carreaux de marbre",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "marble_tiles"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/marble_tiles",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/marble_tiles",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "29702e28e5f4352c"
+ }
+}

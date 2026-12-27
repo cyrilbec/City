@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canape_03",
+ "nom": "Canapé 03",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.731,
+  0.925,
+  1.118
+ ],
+ "matiere": "cuir",
+ "alias": [
+  "sofa_03"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/sofa_03",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/sofa_03",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0ced5136e76fa2a4"
+ }
+}

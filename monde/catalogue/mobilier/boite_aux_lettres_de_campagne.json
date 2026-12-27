@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "boite_aux_lettres_de_campagne",
+ "nom": "Boîte aux lettres de campagne",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.242,
+  0.575,
+  1.42
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_boite_aux_lettres"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_boite_aux_lettres/hc_boite_aux_lettres.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_boite_aux_lettres.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d9f75f6683f12bc5"
+ }
+}

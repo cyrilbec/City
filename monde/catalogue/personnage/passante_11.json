@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "passante_11",
+ "nom": "Passante 11",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.374,
+  1.217,
+  1.736
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Female_Adult_11"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Female_Adult_11",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "96c806f2fad7b7b0"
+ }
+}

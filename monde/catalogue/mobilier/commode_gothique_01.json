@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "commode_gothique_01",
+ "nom": "Commode gothique 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.201,
+  0.581,
+  1.212
+ ],
+ "matiere": "bois",
+ "alias": [
+  "GothicCommode_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/GothicCommode_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/GothicCommode_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9f33750dc6d6fb95"
+ }
+}

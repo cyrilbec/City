@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "terre_de_parc",
+ "nom": "Matière terre de parc",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "terre",
+ "alias": [
+  "park_dirt"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/park_dirt",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/park_dirt",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "abc3e12af28424df"
+ }
+}

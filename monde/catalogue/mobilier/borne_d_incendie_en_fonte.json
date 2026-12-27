@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "borne_d_incendie_en_fonte",
+ "nom": "Borne d'incendie en fonte",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.44,
+  0.41,
+  0.865
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_borne_incendie"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_borne_incendie/hc_borne_incendie.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_borne_incendie.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "65ff6578b7c448d1"
+ }
+}

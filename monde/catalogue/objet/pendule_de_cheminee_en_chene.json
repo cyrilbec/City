@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pendule_de_cheminee_en_chene",
+ "nom": "Pendule de cheminée en chêne",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.336,
+  0.177,
+  0.42
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_horloge"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_horloge/hc_horloge.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_horloge.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1dc4bfa8e3ccd209"
+ }
+}

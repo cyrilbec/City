@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "piano_droit",
+ "nom": "Piano droit",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.59,
+  0.63,
+  1.325
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_piano"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_piano/hc_piano.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_piano.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e6b51465fd4cda73"
+ }
+}

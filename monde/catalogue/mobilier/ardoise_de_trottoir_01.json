@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ardoise_de_trottoir_01",
+ "nom": "Ardoise de trottoir 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.92,
+  0.759,
+  1.509
+ ],
+ "matiere": "bois",
+ "alias": [
+  "standing_chalkboard_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/standing_chalkboard_01",
+  "licence": "CC0",
+  "dossier": "assets/models/standing_chalkboard_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f224e03fb0e78570"
+ }
+}

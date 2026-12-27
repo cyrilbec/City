@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "bois_sombre",
+ "nom": "Matière bois sombre",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "dark_wood"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/dark_wood",
+  "licence": "CC0",
+  "dossier": "assets/textures/dark_wood",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "54de6f49af1279d1"
+ }
+}

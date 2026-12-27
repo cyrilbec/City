@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "telephone_mural",
+ "nom": "Téléphone mural",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.335,
+  0.278,
+  0.74
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_telephone"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_telephone/hc_telephone.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_telephone.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "cf5bc7d13d4b8c19"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fouet",
+ "nom": "Fouet de charretier",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  2.31,
+  0.047,
+  0.094
+ ],
+ "matiere": "cuir",
+ "epoque": "1920",
+ "alias": [
+  "fouet",
+  "SK_arme_fouet"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fouet.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5c7ba8be2b2b3d5c"
+ }
+}

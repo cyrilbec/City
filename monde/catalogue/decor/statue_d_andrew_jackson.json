@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "statue_d_andrew_jackson",
+ "nom": "Statue d'Andrew Jackson",
+ "famille": "decor",
+ "etat": "atelier",
+ "matiere": "metal",
+ "alias": [
+  "statue",
+  "andrew-jackson"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Smithsonian, National Portrait Gallery (d'après Clark Mills)",
+  "url": "https://3d.si.edu",
+  "licence": "CC0",
+  "titre": "NPG.85.8",
+  "dossier": "assets/statue",
+  "reprise": "script",
+  "provenance": "| Statue d'Andrew Jackson (`statue/`) : numérisation NPG.85.8, d'après Clark Mills | [Smithsonian, National Portrait Gallery](https://3d.si.edu) | CC0 |"
+ },
+ "note": "Dimensions omises : l'unité du fichier n'est pas le mètre, la taille est fixée par blender/statue.py.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2692bac93e20aae2"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "maison_de_pecheur",
+ "nom": "Maison de pêcheur",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  8.066,
+  8.147,
+  6.556
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai01_maison_pecheur"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai01_maison_pecheur/essai01_maison_pecheur.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai01_maison_pecheur.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "679a0c3e0de943ed"
+ }
+}

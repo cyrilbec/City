@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "chaise_a_bascule_paillee",
+ "nom": "Chaise à bascule paillée",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.471,
+  0.856,
+  1.029
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_chaise_bascule"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_chaise_bascule/hc_chaise_bascule.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_chaise_bascule.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fdbea83c748c78d9"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "baratte_a_beurre",
+ "nom": "Baratte à beurre",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.335,
+  0.333,
+  1.14
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_baratte"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_baratte/hc_baratte.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_baratte.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "63f3bd2ed4d99616"
+ }
+}

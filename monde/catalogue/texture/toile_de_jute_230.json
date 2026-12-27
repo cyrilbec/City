@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "toile_de_jute_230",
+ "nom": "Matière toile de jute 230",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "tissu",
+ "alias": [
+  "hessian_230"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/hessian_230",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/hessian_230",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "47e3832c73175426"
+ }
+}

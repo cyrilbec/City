@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "poing_americain",
+ "nom": "Coup-de-poing américain",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.06,
+  0.021,
+  0.107
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "poing_americain",
+  "SK_arme_poing_americain"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_poing_americain.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0cd4034280ee7935"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mousse_01",
+ "nom": "Mousse 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.215,
+  0.029,
+  0.04
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "moss_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/moss_01",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/moss_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 12 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a945b80cd11eff4e"
+ }
+}

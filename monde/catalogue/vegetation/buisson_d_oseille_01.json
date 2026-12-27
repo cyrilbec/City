@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "buisson_d_oseille_01",
+ "nom": "Buisson d'oseille 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.352,
+  0.146,
+  0.058
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "shrub_sorrel_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/shrub_sorrel_01",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/shrub_sorrel_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 11 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a24b80d2f8c7b463"
+ }
+}

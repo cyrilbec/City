@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "jardiniere_01",
+ "nom": "Jardinière 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.913,
+  0.414,
+  0.425
+ ],
+ "matiere": "bois",
+ "alias": [
+  "planter_box_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/planter_box_01",
+  "licence": "CC0",
+  "dossier": "assets/models/planter_box_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1057350cfa00527e"
+ }
+}

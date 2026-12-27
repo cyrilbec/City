@@ -1,0 +1,22 @@
+{
+ "format": 1,
+ "id": "sons_bayou",
+ "nom": "Sons du bayou",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/bayou"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/bayou_sons_ia.py",
+  "dossier": "assets/sons/bayou",
+  "auteur": "généré localement par MOSS-SoundEffect v2.0 (OpenMOSS)",
+  "licence": "Apache 2.0"
+ },
+ "note": "Lot mêlé : synthèse originale (tools/bayou_sons.py, rite de tools/bayou_rituel_sons.py) ; sous-dossiers avant/ et synthese_douce/ : anciennes versions gardées.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "df49c4a36259a351"
+ }
+}

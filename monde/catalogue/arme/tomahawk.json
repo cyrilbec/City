@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "tomahawk",
+ "nom": "Tomahawk de chasse",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.42,
+  0.036,
+  0.224
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "tomahawk",
+  "SK_arme_tomahawk"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_tomahawk.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "29456b2c0a14105a"
+ }
+}

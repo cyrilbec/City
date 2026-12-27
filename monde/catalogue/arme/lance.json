@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lance",
+ "nom": "Épieu de chasse",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.6,
+  0.039,
+  0.188
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "lance",
+  "SK_arme_lance"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_lance.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d6cacce94aab4650"
+ }
+}

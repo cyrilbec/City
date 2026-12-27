@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "sentier_rocailleux_02",
+ "nom": "Matière sentier rocailleux 02",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "rocky_trail_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rocky_trail_02",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/rocky_trail_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2cab938409bc37c4"
+ }
+}

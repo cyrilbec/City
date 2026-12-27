@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lance_pierre",
+ "nom": "Lance-pierre",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.036,
+  0.108,
+  0.205
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "lance_pierre",
+  "SK_arme_lance_pierre"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_lance_pierre.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2b371b690c4e2061"
+ }
+}

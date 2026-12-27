@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lit_gothique_01",
+ "nom": "Lit gothique 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.494,
+  2.04,
+  1.534
+ ],
+ "matiere": "bois",
+ "alias": [
+  "GothicBed_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/GothicBed_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/GothicBed_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "48c378b0f7297df4"
+ }
+}

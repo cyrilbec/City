@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "presentoir_en_bois_01",
+ "nom": "Présentoir en bois 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.372,
+  1.078,
+  1.556
+ ],
+ "matiere": "bois",
+ "alias": [
+  "wooden_display_shelves_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wooden_display_shelves_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/wooden_display_shelves_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f037e13026b46088"
+ }
+}

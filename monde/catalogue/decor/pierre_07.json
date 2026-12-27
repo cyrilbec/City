@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pierre_07",
+ "nom": "Pierre 07",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.169,
+  0.32,
+  0.144
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "rock_07"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rock_07",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/rock_07",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c02c6fd7cc2e76bd"
+ }
+}

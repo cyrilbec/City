@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "bouteille_incendiaire",
+ "nom": "Bouteille incendiaire",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.097,
+  0.076,
+  0.295
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "bouteille_incendiaire",
+  "SK_arme_bouteille_incendiaire"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_bouteille_incendiaire.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1e30058dea5e50e3"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "tuyau_d_arrosage_mural",
+ "nom": "Tuyau d'arrosage mural",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.467,
+  0.25,
+  0.557
+ ],
+ "matiere": "caoutchouc",
+ "alias": [
+  "garden_hose_wall_mounted_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/garden_hose_wall_mounted_01",
+  "licence": "CC0",
+  "dossier": "assets/models/garden_hose_wall_mounted_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c5501a17a20a1558"
+ }
+}

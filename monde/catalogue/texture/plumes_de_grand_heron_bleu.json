@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "plumes_de_grand_heron_bleu",
+ "nom": "Plumes de grand héron bleu",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "plume",
+ "alias": [
+  "plumes_heron_fws"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "The Feather Atlas, U.S. Fish and Wildlife Service",
+  "url": "https://www.fws.gov/lab/featheratlas/",
+  "licence": "domaine public",
+  "dossier": "assets/textures/plumes_heron_fws",
+  "reprise": "à la main",
+  "provenance": "Scans de plumes de grand héron bleu (`textures/plumes_heron_fws/`, 4 images JPEG 800 px : couvertures, primaires, secondaires, queue d'une femelle juvénile ; 0,7 Mo) : [The Feather Atlas, U.S. Fish and Wildlife Service](https://www.fws.gov/lab/featheratlas/), images libres d'accès, « no special permission is required » (FAQ du site) ; œuvre du gouvernement des États-Unis, domaine public."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2324a3371463f5b6"
+ }
+}

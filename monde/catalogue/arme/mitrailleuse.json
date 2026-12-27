@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mitrailleuse",
+ "nom": "Mitrailleuse sur trépied",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.181,
+  0.721,
+  0.7
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "mitrailleuse",
+  "SK_arme_mitrailleuse"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_mitrailleuse.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7a2c6b48ab9ecebb"
+ }
+}

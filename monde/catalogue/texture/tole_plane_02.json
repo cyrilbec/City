@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "tole_plane_02",
+ "nom": "Matière tôle plane 02",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "metal",
+ "alias": [
+  "metal_plate_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/metal_plate_02",
+  "licence": "CC0",
+  "dossier": "assets/textures/metal_plate_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f62b2b4d21daa3ba"
+ }
+}

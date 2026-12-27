@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cerf_volant",
+ "nom": "Cerf-volant",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.6,
+  1.64,
+  0.015
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_cerf_volant"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_cerf_volant/jouet_cerf_volant.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_cerf_volant.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "493c1a8a17394031"
+ }
+}

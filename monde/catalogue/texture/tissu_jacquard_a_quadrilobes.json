@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "tissu_jacquard_a_quadrilobes",
+ "nom": "Matière tissu jacquard à quadrilobes",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "tissu",
+ "alias": [
+  "quatrefoil_jacquard_fabric"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/quatrefoil_jacquard_fabric",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "587d7bd0c1d979cd"
+ }
+}

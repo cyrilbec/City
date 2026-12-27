@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "sol_de_beton_use_001",
+ "nom": "Matière sol de béton usé 001",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "beton",
+ "alias": [
+  "concrete_floor_worn_001"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+  "licence": "CC0",
+  "dossier": "assets/textures/concrete_floor_worn_001",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fbca305ae565b51a"
+ }
+}

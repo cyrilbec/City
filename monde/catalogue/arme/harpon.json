@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "harpon",
+ "nom": "Harpon à alligator",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.68,
+  0.055,
+  0.089
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "harpon",
+  "SK_arme_harpon"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_harpon.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f25f62b59bc65ca2"
+ }
+}

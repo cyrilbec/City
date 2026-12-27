@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "casier_a_crabes",
+ "nom": "Casier à crabes",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.049,
+  0.362,
+  0.448
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_nasse"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_nasse/hc_nasse.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_nasse.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ef3aa446696e0d01"
+ }
+}

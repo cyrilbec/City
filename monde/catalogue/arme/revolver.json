@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "revolver",
+ "nom": "Revolver de service",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.222,
+  0.038,
+  0.15
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "revolver",
+  "SK_arme_revolver"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_revolver.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ac8cf0d636142150"
+ }
+}

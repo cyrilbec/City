@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "tabouret_en_chene",
+ "nom": "Tabouret en chêne",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.424,
+  0.422,
+  0.494
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_tabouret"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_tabouret/hc_tabouret.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_tabouret.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b632c474333fb793"
+ }
+}

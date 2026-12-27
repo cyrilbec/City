@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "armoire_en_bois_peint",
+ "nom": "Armoire en bois peint",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.195,
+  0.617,
+  1.182
+ ],
+ "matiere": "bois",
+ "alias": [
+  "painted_wooden_cabinet"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/painted_wooden_cabinet",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/painted_wooden_cabinet",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "526831aaa1523e84"
+ }
+}

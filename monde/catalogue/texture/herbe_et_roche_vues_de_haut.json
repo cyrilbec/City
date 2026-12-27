@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "herbe_et_roche_vues_de_haut",
+ "nom": "Matière herbe et roche vues de haut",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "aerial_grass_rock"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/aerial_grass_rock",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/aerial_grass_rock",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d75f9b7d1530fd05"
+ }
+}

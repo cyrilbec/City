@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "voiture_bachee",
+ "nom": "Voiture bâchée",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.789,
+  4.38,
+  1.411
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "covered_car"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/covered_car",
+  "licence": "CC0",
+  "dossier": "assets/models/covered_car",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "643edb82225abd44"
+ }
+}

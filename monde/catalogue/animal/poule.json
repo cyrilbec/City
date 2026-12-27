@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "poule",
+ "nom": "Poule du village",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.31,
+  0.525,
+  0.35
+ ],
+ "matiere": "chair",
+ "alias": [
+  "poule"
+ ],
+ "fichiers": {
+  "glb": "out/faune/poule/SK_poule.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/faune/construire.py",
+  "derive_de": [
+   "poule_maxdesign_telecharge"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "La variante photo adapte le modèle de MAXDESIGN-3D (tools/faune/adapte_modele.py)."
+ },
+ "note": "dim : encombrement au repos (data/faune/referentiel.json), x vers l'avant. Sans le fichier source, la bête procédurale sert de repli.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "bb936ee634f1885b"
+ }
+}

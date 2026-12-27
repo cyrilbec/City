@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ruche_blanche",
+ "nom": "Ruche blanche",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.6,
+  0.56,
+  0.977
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_ruche"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_ruche/hc_ruche.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_ruche.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2d4b2d63beb0aa23"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "valise_en_cuir",
+ "nom": "Valise en cuir",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.694,
+  0.234,
+  0.47
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_valise"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_valise/hc_valise.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_valise.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "df4909a3131c63a5"
+ }
+}

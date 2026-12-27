@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "id": "robe_portefeuille_de_camille",
+ "nom": "Robe portefeuille de Camille",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.532,
+  0.343,
+  1.258
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "dress/dress.glb"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Andrew Lebedev",
+  "url": "https://sketchfab.com/3d-models/dress-e91b8bff85094f7cb0aa564e4df01a39",
+  "licence": "CC BY 4.0",
+  "titre": "Dress",
+  "dossier": "assets/dress",
+  "reprise": "à la main",
+  "modifications": "Ajustée et simulée en tissu ; couleur et émission d'origine modifiées.",
+  "provenance": "« Dress » (robe portefeuille mi-longue, manches au coude, ceinture nouée) d'Andrew Lebedev (https://sketchfab.com/Andrew_Lebedev_CGI), Sketchfab, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), source https://sketchfab.com/3d-models/dress-e91b8bff85094f7cb0aa564e4df01a39 ; fichier `assets/dress/dress.glb` (16,7 Mo) fourni par l'utilisateur le 20/12/2026. Robe de l'héroïne Camille (ajustée et simulée en tissu ; couleur et émission d'origine modifiées)."
+ },
+ "note": "Le fichier contient 9 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "57ef7efd74f7a825"
+ }
+}

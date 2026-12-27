@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "puits_en_pierre",
+ "nom": "Puits en pierre",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  2.1,
+  1.602,
+  2.272
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai08_puits_pierre"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai08_puits_pierre/essai08_puits_pierre.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai08_puits_pierre.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "66974b3cb8677c0b"
+ }
+}

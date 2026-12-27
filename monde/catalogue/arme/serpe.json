@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "serpe",
+ "nom": "Serpe",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.439,
+  0.035,
+  0.092
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "serpe",
+  "SK_arme_serpe"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_serpe.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "659afbcff3321086"
+ }
+}

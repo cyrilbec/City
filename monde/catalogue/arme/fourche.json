@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fourche",
+ "nom": "Fourche à foin",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.386,
+  0.209,
+  0.07
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fourche",
+  "SK_arme_fourche"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fourche.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b5f3c9623741d9f7"
+ }
+}

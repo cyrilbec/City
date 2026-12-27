@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ford_t_roadster",
+ "nom": "Ford T roadster",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "ford_t_roadster"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "BeArt",
+  "url": "https://sketchfab.com/3d-models/905f055d1d994ad782a607dc39cbf83d",
+  "licence": "CC BY 4.0",
+  "titre": "Ford Model T roadster",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/ford_t_roadster",
+  "reprise": "à la main",
+  "provenance": "| Voiture 1920 : Ford T roadster (`voitures/ford_t_roadster/`, 1,6 Mo, 26/12/2026) | « Ford Model T roadster », BeArt, [Sketchfab](https://sketchfab.com/3d-models/905f055d1d994ad782a607dc39cbf83d) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e6c629ccbefca38b"
+ }
+}

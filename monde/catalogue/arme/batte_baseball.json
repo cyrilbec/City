@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "batte_baseball",
+ "nom": "Batte de baseball",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.849,
+  0.068,
+  0.068
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "batte_baseball",
+  "SK_arme_batte_baseball"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_batte_baseball.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d5aa2d97974db6ca"
+ }
+}

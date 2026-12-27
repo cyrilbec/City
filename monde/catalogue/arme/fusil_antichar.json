@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_antichar",
+ "nom": "Fusil antichar",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.783,
+  0.133,
+  0.309
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_antichar",
+  "SK_arme_fusil_antichar"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_antichar.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "733e66e98d92bc54"
+ }
+}

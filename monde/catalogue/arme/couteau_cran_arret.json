@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couteau_cran_arret",
+ "nom": "Couteau à cran d'arrêt",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.25,
+  0.021,
+  0.038
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couteau_cran_arret",
+  "SK_arme_couteau_cran_arret"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couteau_cran_arret.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ac5e773d5d9e9f0a"
+ }
+}

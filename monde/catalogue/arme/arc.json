@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "arc",
+ "nom": "Arc de chasse en if",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.205,
+  0.049,
+  1.381
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "arc",
+  "SK_arme_arc"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_arc.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2f45091b11b94188"
+ }
+}

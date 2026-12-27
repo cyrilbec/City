@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "id": "heron_gris_telecharge",
+ "nom": "Héron cendré (modèle téléchargé)",
+ "famille": "animal",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "faune/heron_gris"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Pigcraft",
+  "url": "https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e",
+  "licence": "CC BY 4.0",
+  "titre": "Grey Heron – Standing Rigged Bird",
+  "dossier": "assets/models/faune/heron_gris",
+  "reprise": "à la main",
+  "provenance": "Héron (`models/faune/heron_gris/grey_heron__standing_rigged_bird.glb`, 134,0 Mo ; enregistré par l'utilisateur) : « Grey Heron – Standing Rigged Bird » de Pigcraft (https://sketchfab.com/s8819296), [Sketchfab](https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e), CC BY 4.0. Maillage produit avec l'aide d'une IA selon la page ; sans squelette malgré le titre ; héron cendré, à teinter pour le grand héron bleu."
+ },
+ "note": "Dimensions omises : échelle du fichier d'origine arbitraire ; la taille finale est celle de notre squelette.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d414466ee5b64be5"
+ }
+}

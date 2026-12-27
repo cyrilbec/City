@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canne",
+ "nom": "Canne de marche",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.966,
+  0.042,
+  0.111
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "canne",
+  "SK_arme_canne"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_canne.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c740328ab4ad7ddc"
+ }
+}

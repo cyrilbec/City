@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "marbre_blanc_de_ziarat_scanne",
+ "nom": "Matière marbre blanc de Ziarat scanné",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "megascans_ziarat_white_marble"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Quixel Megascans",
+  "url": "https://www.fab.com/sellers/Quixel%20Megascans",
+  "licence": "Fab, licence standard",
+  "dossier": "assets/textures/megascans_ziarat_white_marble",
+  "reprise": "à la main",
+  "mention": "À ne pas redistribuer hors d'un projet Unreal.",
+  "provenance": "| Marbres scannés « White Marble » (`textures/megascans_white_marble/`, `white_marble_qkrl1kp0_4k.zip`, 13,6 Mo) et « Ziarat White Marble » (`textures/megascans_ziarat_white_marble/`, `ziarat_white_marble_tgzkdehv_8k.zip`, 39,3 Mo), téléchargés le 20/12/2026 par l'utilisateur avec son compte ; à ne pas redistribuer hors d'un projet Unreal | [Quixel Megascans sur Fab](https://www.fab.com/sellers/Quixel%20Megascans) | Fab, licence standard (gratuite) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e32fdc5fb84be59a"
+ }
+}

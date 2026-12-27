@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "enduit_a_motif",
+ "nom": "Matière enduit à motif",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "platre",
+ "alias": [
+  "patterned_plaster_wall"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/patterned_plaster_wall",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/patterned_plaster_wall",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4e8439a9826e8bbc"
+ }
+}

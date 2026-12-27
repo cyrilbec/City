@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "paquet_dynamite",
+ "nom": "Paquet de dynamite",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.285,
+  0.102,
+  0.128
+ ],
+ "matiere": "papier",
+ "epoque": "1920",
+ "alias": [
+  "paquet_dynamite",
+  "SK_arme_paquet_dynamite"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_paquet_dynamite.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4be55991f349ff40"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "camera_de_surveillance_01",
+ "nom": "Caméra de surveillance 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.17,
+  0.554,
+  0.286
+ ],
+ "matiere": "metal",
+ "alias": [
+  "security_camera_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/security_camera_01",
+  "licence": "CC0",
+  "dossier": "assets/models/security_camera_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4e8bb2a17e6ef315"
+ }
+}

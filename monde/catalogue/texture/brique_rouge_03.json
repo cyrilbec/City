@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "brique_rouge_03",
+ "nom": "Matière brique rouge 03",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "brique",
+ "alias": [
+  "red_brick_03"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/red_brick_03",
+  "licence": "CC0",
+  "dossier": "assets/textures/red_brick_03",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5445a2dde687d7e7"
+ }
+}

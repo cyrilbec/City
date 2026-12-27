@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "tonneau_de_vin_01",
+ "nom": "Tonneau de vin 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.742,
+  0.756,
+  0.871
+ ],
+ "matiere": "bois",
+ "alias": [
+  "wine_barrel_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wine_barrel_01",
+  "licence": "CC0",
+  "dossier": "assets/models/wine_barrel_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0e149251a2d0375c"
+ }
+}

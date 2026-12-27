@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_lunette",
+ "nom": "Fusil à lunette",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.108,
+  0.085,
+  0.248
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_lunette",
+  "SK_arme_fusil_lunette"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_lunette.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "19578ed4809fcdaa"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "caisse_de_pin_du_bayou",
+ "nom": "Caisse de pin du bayou",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.796,
+  0.493,
+  0.422
+ ],
+ "matiere": "metal",
+ "alias": [
+  "secteur_caisse"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_caisse/secteur_caisse.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_caisse.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "6f8dbee94ea01aba"
+ }
+}

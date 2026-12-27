@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_semi_auto",
+ "nom": "Fusil semi-automatique à dos bossu",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.093,
+  0.063,
+  0.256
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_semi_auto",
+  "SK_arme_fusil_semi_auto"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_semi_auto.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "12cf0f7d117d504b"
+ }
+}

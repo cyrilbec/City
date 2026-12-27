@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "chelidoine_01",
+ "nom": "Chélidoine 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.239,
+  0.307,
+  0.186
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "celandine_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/celandine_01",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/celandine_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d05f8cdfcf4c7032"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "hache_abattage",
+ "nom": "Hache d'abattage",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.87,
+  0.049,
+  0.214
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hache_abattage",
+  "SK_arme_hache_abattage"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_hache_abattage.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1578a215d5cee2bf"
+ }
+}

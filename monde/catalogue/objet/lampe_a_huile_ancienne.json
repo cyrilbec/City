@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "lampe_a_huile_ancienne",
+ "nom": "Lampe à huile ancienne",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.22,
+  0.22,
+  0.802
+ ],
+ "matiere": "verre",
+ "alias": [
+  "vintage_oil_lamp"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_oil_lamp",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/vintage_oil_lamp",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "34a9f148e8c6ab50"
+ }
+}

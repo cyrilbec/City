@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "chaise_paillee_en_pin",
+ "nom": "Chaise paillée en pin",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.445,
+  0.518,
+  0.935
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_chaise"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_chaise/hc_chaise.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_chaise.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d3223ff1aade27e2"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "barre_d_attache",
+ "nom": "Barre d'attache",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.641,
+  0.182,
+  1.147
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_barre_attache"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_barre_attache/hc_barre_attache.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_barre_attache.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "95d2bc66e883c079"
+ }
+}

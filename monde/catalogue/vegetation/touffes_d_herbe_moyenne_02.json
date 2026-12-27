@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "touffes_d_herbe_moyenne_02",
+ "nom": "Touffes d'herbe moyenne 02",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.311,
+  0.433,
+  0.405
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "grass_medium_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/grass_medium_02",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/grass_medium_02",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "002092330b98ff66"
+ }
+}

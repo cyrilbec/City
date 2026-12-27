@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "sac_poubelle",
+ "nom": "Sac poubelle",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.528,
+  0.463,
+  0.575
+ ],
+ "matiere": "plastique",
+ "alias": [
+  "trashbag"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/trashbag",
+  "licence": "CC0",
+  "dossier": "assets/models/trashbag",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4747fabcb2518bc7"
+ }
+}

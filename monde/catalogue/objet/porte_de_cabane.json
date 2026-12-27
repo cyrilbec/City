@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "porte_de_cabane",
+ "nom": "Porte de cabane",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.21,
+  0.206,
+  2.183
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_porte"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_porte/secteur_porte.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_porte.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8a9053176452241c"
+ }
+}

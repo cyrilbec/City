@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "abreuvoir",
+ "nom": "Abreuvoir",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.95,
+  0.67,
+  0.53
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_abreuvoir"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_abreuvoir/hc_abreuvoir.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_abreuvoir.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9baddbc77c26e271"
+ }
+}

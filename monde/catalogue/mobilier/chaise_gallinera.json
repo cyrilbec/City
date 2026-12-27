@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "chaise_gallinera",
+ "nom": "Chaise gallinera",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.581,
+  0.604,
+  1.034
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gallinera_chair"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/gallinera_chair",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/gallinera_chair",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a540ec50dfc985ff"
+ }
+}

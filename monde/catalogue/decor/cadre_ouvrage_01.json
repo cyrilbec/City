@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "cadre_ouvrage_01",
+ "nom": "Cadre ouvragé 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.603,
+  0.02,
+  0.464
+ ],
+ "matiere": "bois",
+ "alias": [
+  "fancy_picture_frame_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/fancy_picture_frame_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/fancy_picture_frame_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "6f38ef1e6e86761f"
+ }
+}

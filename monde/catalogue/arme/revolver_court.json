@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "revolver_court",
+ "nom": "Revolver à canon court",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.165,
+  0.038,
+  0.141
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "revolver_court",
+  "SK_arme_revolver_court"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_revolver_court.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "77b4fb22206d3e94"
+ }
+}

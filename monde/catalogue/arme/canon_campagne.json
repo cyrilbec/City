@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canon_campagne",
+ "nom": "Canon de campagne de 75 mm",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  3.927,
+  1.85,
+  1.451
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "canon_campagne",
+  "SK_arme_canon_campagne"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_canon_campagne.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "adeec3762f6780de"
+ }
+}

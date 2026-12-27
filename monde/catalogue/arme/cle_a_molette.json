@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "cle_a_molette",
+ "nom": "Clé à molette",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.386,
+  0.036,
+  0.1
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "cle_a_molette",
+  "SK_arme_cle_a_molette"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_cle_a_molette.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f57cdade81443546"
+ }
+}

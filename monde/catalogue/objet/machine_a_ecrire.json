@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "machine_a_ecrire",
+ "nom": "Machine à écrire",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.53,
+  0.332,
+  0.356
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_machine_a_ecrire"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_machine_a_ecrire/hc_machine_a_ecrire.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_machine_a_ecrire.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "bbc3327d751fc246"
+ }
+}

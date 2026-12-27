@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "charrue",
+ "nom": "Charrue",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.253,
+  0.613,
+  0.889
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_charrue"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_charrue/hc_charrue.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_charrue.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "634925cec5fafa09"
+ }
+}

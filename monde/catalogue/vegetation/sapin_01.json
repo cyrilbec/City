@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "sapin_01",
+ "nom": "Sapin 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  18.778,
+  6.511,
+  18.939
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "fir_tree_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/fir_tree_01",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/fir_tree_01",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f715f8541afad0c3"
+ }
+}

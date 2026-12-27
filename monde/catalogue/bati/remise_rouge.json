@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "remise_rouge",
+ "nom": "Remise rouge",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  4.694,
+  6.675,
+  5.694
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai02_remise_rouge"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai02_remise_rouge/essai02_remise_rouge.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai02_remise_rouge.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "01f6f3e7c6e17d58"
+ }
+}

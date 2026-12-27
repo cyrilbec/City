@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "rochers_moussus_01",
+ "nom": "Rochers moussus 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  8.005,
+  6.949,
+  1.768
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "rock_moss_set_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rock_moss_set_01",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/rock_moss_set_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 6 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2f9507165e26ecc1"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mousqueton",
+ "nom": "Mousqueton de cavalerie",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.945,
+  0.083,
+  0.248
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "mousqueton",
+  "SK_arme_mousqueton"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_mousqueton.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "03d9c7d5f0f99549"
+ }
+}

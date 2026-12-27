@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "carabine_semi_auto",
+ "nom": "Carabine de chasse semi-automatique",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.003,
+  0.062,
+  0.237
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "carabine_semi_auto",
+  "SK_arme_carabine_semi_auto"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_carabine_semi_auto.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8af16b74a077265c"
+ }
+}

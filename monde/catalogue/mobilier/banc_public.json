@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "banc_public",
+ "nom": "Banc public",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.728,
+  0.541,
+  0.906
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_banc_public"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_banc_public/hc_banc_public.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_banc_public.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "95aba13dc904b849"
+ }
+}

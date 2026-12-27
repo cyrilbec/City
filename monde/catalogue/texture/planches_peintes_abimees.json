@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "planches_peintes_abimees",
+ "nom": "Matière planches peintes abîmées",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "distressed_painted_planks"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/distressed_painted_planks",
+  "licence": "CC0",
+  "dossier": "assets/textures/distressed_painted_planks",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5f940a1350a905e8"
+ }
+}

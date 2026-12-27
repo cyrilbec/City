@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "debris_d_ecorce_01",
+ "nom": "Débris d'écorce 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.21,
+  0.675,
+  0.112
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "bark_debris_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/bark_debris_01",
+  "licence": "CC0",
+  "dossier": "assets/models/bark_debris_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "05b3ba8cba982f3e"
+ }
+}

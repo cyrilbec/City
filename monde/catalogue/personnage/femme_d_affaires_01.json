@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "femme_d_affaires_01",
+ "nom": "Femme d'affaires 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.305,
+  1.217,
+  1.74
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Business_Female_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Business_Female_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7ea8f0dff327471f"
+ }
+}

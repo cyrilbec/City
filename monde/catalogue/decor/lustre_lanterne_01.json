@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lustre_lanterne_01",
+ "nom": "Lustre lanterne 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.579,
+  0.575,
+  0.878
+ ],
+ "matiere": "metal",
+ "alias": [
+  "lantern_chandelier_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/lantern_chandelier_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/lantern_chandelier_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e0755dde6a1c6269"
+ }
+}

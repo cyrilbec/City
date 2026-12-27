@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "table_d_appoint_01",
+ "nom": "Table d'appoint 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.55,
+  0.45,
+  0.551
+ ],
+ "matiere": "bois",
+ "alias": [
+  "side_table_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/side_table_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/side_table_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "82b1000e0b1abd20"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "derringer",
+ "nom": "Pistolet de poche à deux canons",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.125,
+  0.022,
+  0.108
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "derringer",
+  "SK_arme_derringer"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_derringer.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4b142e5559c67a7c"
+ }
+}

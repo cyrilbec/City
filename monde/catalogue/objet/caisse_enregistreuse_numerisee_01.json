@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "caisse_enregistreuse_numerisee_01",
+ "nom": "Caisse enregistreuse numérisée 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.6,
+  0.624,
+  0.621
+ ],
+ "matiere": "metal",
+ "alias": [
+  "CashRegister_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/CashRegister_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/CashRegister_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b5f6abcc955f82cb"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "climatiseur_exterieur",
+ "nom": "Climatiseur extérieur",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.8,
+  0.374,
+  0.928
+ ],
+ "matiere": "metal",
+ "alias": [
+  "exterior_aircon_unit"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/exterior_aircon_unit",
+  "licence": "CC0",
+  "dossier": "assets/models/exterior_aircon_unit",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8f546d9e66e355ec"
+ }
+}

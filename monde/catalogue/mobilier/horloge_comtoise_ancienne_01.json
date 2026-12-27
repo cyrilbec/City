@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "horloge_comtoise_ancienne_01",
+ "nom": "Horloge comtoise ancienne 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.626,
+  0.427,
+  2.191
+ ],
+ "matiere": "bois",
+ "alias": [
+  "vintage_grandfather_clock_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/vintage_grandfather_clock_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "70834b1a455a5a9d"
+ }
+}

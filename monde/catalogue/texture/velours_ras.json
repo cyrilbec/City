@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "velours_ras",
+ "nom": "Matière velours ras",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "tissu",
+ "alias": [
+  "velour_velvet"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/velour_velvet",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/velour_velvet",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "36cf817b51a5a6a4"
+ }
+}

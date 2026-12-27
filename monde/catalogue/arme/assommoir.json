@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "assommoir",
+ "nom": "Assommoir en cuir plombé",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.316,
+  0.07,
+  0.108
+ ],
+ "matiere": "cuir",
+ "epoque": "1920",
+ "alias": [
+  "assommoir",
+  "SK_arme_assommoir"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_assommoir.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4fe7f52a8972fcb1"
+ }
+}

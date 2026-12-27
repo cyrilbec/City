@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_pin",
+ "nom": "Matière écorce de pin",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "pine_bark"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/pine_bark",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/pine_bark",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c9a15e65e8cdd7bc"
+ }
+}

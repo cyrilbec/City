@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "roches_grises",
+ "nom": "Matière roches grises",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "gray_rocks"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/gray_rocks",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/gray_rocks",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ecc39967440f9e09"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couteau_boucher",
+ "nom": "Couteau de boucher",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.363,
+  0.029,
+  0.056
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couteau_boucher",
+  "SK_arme_couteau_boucher"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couteau_boucher.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "cb1e2801db563d87"
+ }
+}

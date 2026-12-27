@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "bicyclette_1920",
+ "nom": "Bicyclette 1920",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.82,
+  0.531,
+  1.04
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_bicyclette"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_bicyclette/hc_bicyclette.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_bicyclette.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b624448b19bc4fd4"
+ }
+}

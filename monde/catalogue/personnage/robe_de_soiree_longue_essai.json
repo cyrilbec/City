@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "robe_de_soiree_longue_essai",
+ "nom": "Robe de soirée longue (essai)",
+ "famille": "personnage",
+ "etat": "provisoire",
+ "dim": [
+  0.499,
+  0.378,
+  1.46
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "dress/long_evening_dress.glb"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "inconnu",
+  "url": "inconnu",
+  "licence": "inconnu",
+  "dossier": "assets/dress",
+  "reprise": "à la main"
+ },
+ "note": "Absent de CREDITS.md et cité par aucun script : auteur, licence et adresse à retrouver (ou fichier à écarter).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a0b4a4e32d584837"
+ }
+}

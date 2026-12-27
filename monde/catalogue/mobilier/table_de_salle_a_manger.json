@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "table_de_salle_a_manger",
+ "nom": "Table de salle à manger",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.256,
+  1.39,
+  0.877
+ ],
+ "matiere": "bois",
+ "alias": [
+  "dining_table"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/dining_table",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/dining_table",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "81f873e7f60b2e3c"
+ }
+}

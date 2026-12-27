@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_enfield",
+ "nom": "Fusil de guerre Enfield",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.108,
+  0.083,
+  0.22
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_enfield",
+  "SK_arme_fusil_enfield"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_enfield.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1d86013dd355d1dd"
+ }
+}

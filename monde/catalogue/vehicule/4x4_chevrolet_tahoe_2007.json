@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "4x4_chevrolet_tahoe_2007",
+ "nom": "4x4 Chevrolet Tahoe 2007",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  5.13,
+  2.464,
+  1.997
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "tahoe",
+  "car_suv"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "David_Holiday",
+  "url": "https://sketchfab.com/3d-models/a11d407e141b4a88b2a424060075e357",
+  "licence": "CC BY 4.0",
+  "titre": "Chevrolet Tahoe 2007",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/tahoe",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Chevrolet Tahoe 2007 (`voitures/tahoe/`) | « Chevrolet Tahoe 2007 », David_Holiday, [Sketchfab](https://sketchfab.com/3d-models/a11d407e141b4a88b2a424060075e357) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "affbd2e40389e5a6"
+ }
+}

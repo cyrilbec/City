@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lampe_de_bureau_a_bras_01",
+ "nom": "Lampe de bureau à bras 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.202,
+  0.614,
+  0.893
+ ],
+ "matiere": "metal",
+ "alias": [
+  "desk_lamp_arm_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/desk_lamp_arm_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b41856196f8201ca"
+ }
+}

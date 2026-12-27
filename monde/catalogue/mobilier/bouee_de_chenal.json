@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "bouee_de_chenal",
+ "nom": "Bouée de chenal",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.912,
+  0.907,
+  1.76
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_bouee"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_bouee/hc_bouee.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_bouee.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f1337b9d1a40ffca"
+ }
+}

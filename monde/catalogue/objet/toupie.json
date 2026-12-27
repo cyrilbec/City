@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "toupie",
+ "nom": "Toupie",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.164,
+  0.114,
+  0.072
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_toupie"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_toupie/jouet_toupie.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_toupie.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ff525f98f1bebde8"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "petits_cailloux_de_riviere",
+ "nom": "Matière petits cailloux de rivière",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "river_small_rocks"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/river_small_rocks",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/river_small_rocks",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fe4b754897351848"
+ }
+}

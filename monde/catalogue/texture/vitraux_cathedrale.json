@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "vitraux_cathedrale",
+ "nom": "Vitraux de la cathédrale (photos)",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "verre",
+ "alias": [
+  "cathedrale_st_louis/vitraux"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "photos fournies par l'utilisateur",
+  "url": "inconnu",
+  "licence": "inconnu",
+  "dossier": "references/cathedrale_st_louis/vitraux",
+  "reprise": "à la main",
+  "modifications": "Redressées pour servir de textures aux vitraux."
+ },
+ "note": "CREDITS.md : « source non précisée ». Licence et adresse à demander à l'utilisateur avant toute diffusion.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0a7b92113cacae62"
+ }
+}

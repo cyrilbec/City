@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "pavage_de_galets_08",
+ "nom": "Matière pavage de galets 08",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "cobblestone_floor_08"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/cobblestone_floor_08",
+  "licence": "CC0",
+  "dossier": "assets/textures/cobblestone_floor_08",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f875aecfd6a62a49"
+ }
+}

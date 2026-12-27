@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mur_peint_qui_s_ecaille",
+ "nom": "Matière mur peint qui s'écaille",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "platre",
+ "alias": [
+  "peeling_painted_wall"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/peeling_painted_wall",
+  "licence": "CC0",
+  "dossier": "assets/textures/peeling_painted_wall",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d99b056c2ed1fca4"
+ }
+}

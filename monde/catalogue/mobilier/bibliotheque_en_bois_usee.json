@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "bibliotheque_en_bois_usee",
+ "nom": "Bibliothèque en bois usée",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.374,
+  0.581,
+  2.063
+ ],
+ "matiere": "bois",
+ "alias": [
+  "wooden_bookshelf_worn"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/wooden_bookshelf_worn",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f884e8ea9f65bbe5"
+ }
+}

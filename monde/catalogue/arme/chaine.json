@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "chaine",
+ "nom": "Chaîne lourde",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.063,
+  0.048,
+  0.1
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "chaine",
+  "SK_arme_chaine"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_chaine.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8c779ed0b87123f7"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "cuir_brun",
+ "nom": "Matière cuir brun",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "cuir",
+ "alias": [
+  "brown_leather"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/brown_leather",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/brown_leather",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c233978a4fd82611"
+ }
+}

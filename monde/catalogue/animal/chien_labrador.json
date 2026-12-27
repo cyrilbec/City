@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "chien_labrador",
+ "nom": "Chien labrador",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.398,
+  0.346,
+  0.714
+ ],
+ "matiere": "chair",
+ "alias": [
+  "labrador",
+  "animaux/labrador"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "kenchoo",
+  "url": "https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a",
+  "licence": "CC BY 4.0",
+  "titre": "Labrador Dog",
+  "dossier": "assets/animaux/labrador",
+  "reprise": "à la main",
+  "provenance": "| Chien Labrador (`animaux/labrador/`, 19 Mo) | « Labrador Dog », kenchoo, [Sketchfab](https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a) | CC BY 4.0 |",
+  "modifications": "Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat."
+ },
+ "note": "Mesuré au repos à l'échelle de blender/animaux.py, avant les ajouts (ailes, collier).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7617b45e436242a0"
+ }
+}

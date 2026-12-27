@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "flanc_de_montagne",
+ "nom": "Flanc de montagne",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  10.209,
+  5.247,
+  10.522
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "mountainside"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/mountainside",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/mountainside",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8f8e46ea75553986"
+ }
+}

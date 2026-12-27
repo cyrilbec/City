@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "planches_patinees",
+ "nom": "Matière planches patinées",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "weathered_planks"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/weathered_planks",
+  "licence": "CC0",
+  "dossier": "assets/textures/weathered_planks",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1119e19a6b2647fc"
+ }
+}

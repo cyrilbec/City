@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "brique_en_chevrons",
+ "nom": "Matière brique en chevrons",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "brique",
+ "alias": [
+  "herringbone_brick"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/herringbone_brick",
+  "licence": "CC0",
+  "dossier": "assets/textures/herringbone_brick",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "0029396360fd34dd"
+ }
+}

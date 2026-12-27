@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "id": "sons_ia_ville",
+ "nom": "Sons de ville générés",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/ia"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/generer_sons.py",
+  "dossier": "assets/sons/ia",
+  "auteur": "généré localement par MOSS-SoundEffect v2.0 (OpenMOSS)",
+  "licence": "Apache 2.0"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5bbb5fac23fc11ac"
+ }
+}

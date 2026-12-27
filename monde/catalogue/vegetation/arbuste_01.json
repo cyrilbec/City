@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "arbuste_01",
+ "nom": "Arbuste 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.587,
+  0.219,
+  0.396
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "shrub_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/shrub_01",
+  "licence": "CC0",
+  "dossier": "assets/models/shrub_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "31bc2d0ad248f84b"
+ }
+}

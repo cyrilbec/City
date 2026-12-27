@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_palmier",
+ "nom": "Matière écorce de palmier",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "palm_tree_bark"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/palm_tree_bark",
+  "licence": "CC0",
+  "dossier": "assets/textures/palm_tree_bark",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "63888555de71e067"
+ }
+}

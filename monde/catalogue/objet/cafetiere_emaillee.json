@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cafetiere_emaillee",
+ "nom": "Cafetière émaillée",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.32,
+  0.19,
+  0.307
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_cafetiere"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_cafetiere/hc_cafetiere.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_cafetiere.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "cba74ce7389b9838"
+ }
+}

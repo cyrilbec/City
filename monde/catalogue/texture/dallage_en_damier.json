@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "dallage_en_damier",
+ "nom": "Matière dallage en damier",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "checkered_pavement_tiles"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/checkered_pavement_tiles",
+  "licence": "CC0",
+  "dossier": "assets/textures/checkered_pavement_tiles",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "af15b4faf7720a49"
+ }
+}

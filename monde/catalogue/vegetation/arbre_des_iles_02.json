@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "arbre_des_iles_02",
+ "nom": "Arbre des îles 02",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  4.208,
+  4.071,
+  3.407
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "island_tree_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/island_tree_02",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/island_tree_02",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "bedf9104d4d73b84"
+ }
+}

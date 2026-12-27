@@ -1,0 +1,22 @@
+{
+ "format": 1,
+ "id": "sons_armes",
+ "nom": "Sons des armes",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/armes"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/armes_sons_ia.py",
+  "dossier": "assets/sons/armes",
+  "auteur": "généré localement par MOSS-SoundEffect v2.0 (OpenMOSS)",
+  "licence": "Apache 2.0"
+ },
+ "note": "sons/armes n'est pas nommé dans CREDITS.md : générateur d'après tools/armes_sons_ia.py et data/armes/sons.json. Les fichiers *_jeu.wav sont des versions retouchées dont le script n'a pas été trouvé.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4695cda09f1c4b33"
+ }
+}

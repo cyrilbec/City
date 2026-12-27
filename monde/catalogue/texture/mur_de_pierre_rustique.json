@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mur_de_pierre_rustique",
+ "nom": "Matière mur de pierre rustique",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "rustic_stone_wall"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rustic_stone_wall",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/rustic_stone_wall",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4cd6be56276b1607"
+ }
+}

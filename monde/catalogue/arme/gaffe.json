@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "gaffe",
+ "nom": "Gaffe de batelier",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.69,
+  0.045,
+  0.13
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "gaffe",
+  "SK_arme_gaffe"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_gaffe.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4ab67be45a9b954d"
+ }
+}

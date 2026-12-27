@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "carreaux_de_sol_02",
+ "nom": "Matière carreaux de sol 02",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "ceramique",
+ "alias": [
+  "floor_tiles_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/floor_tiles_02",
+  "licence": "CC0",
+  "dossier": "assets/textures/floor_tiles_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "67a362c76e22a393"
+ }
+}

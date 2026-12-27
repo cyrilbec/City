@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "balance_de_comptoir",
+ "nom": "Balance de comptoir",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.6,
+  0.249,
+  0.37
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_balance"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_balance/hc_balance.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_balance.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ed4abece55351777"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ancre_rouillee",
+ "nom": "Ancre rouillée",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.484,
+  1.24,
+  0.181
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_ancre"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_ancre/hc_ancre.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_ancre.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "aab2117cf0b7907d"
+ }
+}

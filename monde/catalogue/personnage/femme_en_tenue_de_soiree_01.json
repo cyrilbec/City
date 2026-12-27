@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "femme_en_tenue_de_soiree_01",
+ "nom": "Femme en tenue de soirée 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.318,
+  1.217,
+  1.753
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Female_Party_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Female_Party_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3d3a1cbf3817f75b"
+ }
+}

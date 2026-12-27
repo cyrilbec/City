@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "carabine_levier",
+ "nom": "Carabine à levier",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.0,
+  0.052,
+  0.188
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "carabine_levier",
+  "SK_arme_carabine_levier"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_carabine_levier.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "987e979eb651ba25"
+ }
+}

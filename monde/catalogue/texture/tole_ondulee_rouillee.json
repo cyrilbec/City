@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "tole_ondulee_rouillee",
+ "nom": "Matière tôle ondulée rouillée",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "tole",
+ "alias": [
+  "rusty_corrugated_iron"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/rusty_corrugated_iron",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d3b2c76d869bca9b"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "lampe_a_petrole",
+ "nom": "Lampe à pétrole",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.17,
+  0.169,
+  0.46
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_lampe"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_lampe/hc_lampe.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_lampe.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8e9377ed454aba0c"
+ }
+}

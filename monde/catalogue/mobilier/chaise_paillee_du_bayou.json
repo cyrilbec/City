@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "chaise_paillee_du_bayou",
+ "nom": "Chaise paillée du bayou",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.445,
+  0.518,
+  0.935
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_chaise"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_chaise/secteur_chaise.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_chaise.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c243393b88783a3c"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pot_de_terre_cuite",
+ "nom": "Pot de terre cuite",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.266,
+  0.263,
+  0.222
+ ],
+ "matiere": "ceramique",
+ "alias": [
+  "planter_pot_clay"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/planter_pot_clay",
+  "licence": "CC0",
+  "dossier": "assets/models/planter_pot_clay",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "6b783e06332f4768"
+ }
+}

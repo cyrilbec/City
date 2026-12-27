@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "enduit_abime",
+ "nom": "Matière enduit abîmé",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "platre",
+ "alias": [
+  "damaged_plaster"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/damaged_plaster",
+  "licence": "CC0",
+  "dossier": "assets/textures/damaged_plaster",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "93f3d92b3dc88e72"
+ }
+}

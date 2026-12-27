@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "marteau",
+ "nom": "Marteau de charpentier",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.318,
+  0.035,
+  0.142
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "marteau",
+  "SK_arme_marteau"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_marteau.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d0e31075bab27680"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_chene_01",
+ "nom": "Matière écorce de chêne 01",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "jolcham_oak_bark_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/jolcham_oak_bark_01",
+  "licence": "CC0",
+  "dossier": "assets/textures/jolcham_oak_bark_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9cf7be2a789fb7bf"
+ }
+}

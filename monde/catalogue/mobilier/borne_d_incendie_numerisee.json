@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "borne_d_incendie_numerisee",
+ "nom": "Borne d'incendie numérisée",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.875,
+  0.318,
+  0.799
+ ],
+ "matiere": "metal",
+ "alias": [
+  "fire_hydrant"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/fire_hydrant",
+  "licence": "CC0",
+  "dossier": "assets/models/fire_hydrant",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 10 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3ec467c133c6b0cd"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "planches_grises",
+ "nom": "Matière planches grises",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "wood_planks_grey"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_planks_grey",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/wood_planks_grey",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7ee5fc9638f6427d"
+ }
+}

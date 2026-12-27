@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "revolver_western",
+ "nom": "Revolver à simple action",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.325,
+  0.038,
+  0.184
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "revolver_western",
+  "SK_arme_revolver_western"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_revolver_western.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "025f50253c132e39"
+ }
+}

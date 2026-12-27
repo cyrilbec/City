@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pelle",
+ "nom": "Pelle",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.224,
+  0.224,
+  0.051
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pelle",
+  "SK_arme_pelle"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pelle.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "000afcf05e2cc546"
+ }
+}

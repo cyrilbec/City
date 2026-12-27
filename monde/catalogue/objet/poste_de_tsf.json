@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "poste_de_tsf",
+ "nom": "Poste de TSF",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.778,
+  0.268,
+  0.405
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_radio"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_radio/hc_radio.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_radio.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f7dc81bd1d5ae8e6"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "tonneau_de_chene",
+ "nom": "Tonneau de chêne",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.61,
+  0.621,
+  0.9
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_tonneau"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_tonneau/secteur_tonneau.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_tonneau.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d9b443633468fbe0"
+ }
+}

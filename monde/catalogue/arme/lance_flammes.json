@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lance_flammes",
+ "nom": "Lance-flammes",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.185,
+  0.335,
+  0.602
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "lance_flammes",
+  "SK_arme_lance_flammes"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_lance_flammes.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f01bf939157f5915"
+ }
+}

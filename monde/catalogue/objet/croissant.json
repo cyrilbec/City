@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "croissant",
+ "nom": "Croissant",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.2,
+  0.076,
+  0.062
+ ],
+ "matiere": "aliment",
+ "alias": [
+  "croissant"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/croissant",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/croissant",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4a093e6bc3218541"
+ }
+}

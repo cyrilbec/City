@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "pirogue_de_cypres",
+ "nom": "Pirogue de cyprès",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  4.281,
+  0.924,
+  0.452
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_pirogue"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_pirogue/secteur_pirogue.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_pirogue.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fc275deb0b358b42"
+ }
+}

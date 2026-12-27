@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "plante_en_pot_04",
+ "nom": "Plante en pot 04",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.168,
+  0.185,
+  0.267
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "potted_plant_04"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/potted_plant_04",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/potted_plant_04",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a07ce53adc0e59bb"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "grand_heron",
+ "nom": "Grand héron du village",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.838,
+  1.552,
+  1.0
+ ],
+ "matiere": "chair",
+ "alias": [
+  "grand_heron"
+ ],
+ "fichiers": {
+  "glb": "out/faune/grand_heron/SK_grand_heron.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/faune/construire.py",
+  "derive_de": [
+   "heron_gris_telecharge"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "La variante photo adapte le modèle de Pigcraft (tools/faune/adapte_modele.py)."
+ },
+ "note": "dim : encombrement au repos (data/faune/referentiel.json), x vers l'avant. Sans le fichier source, la bête procédurale sert de repli.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a90976e06f45c530"
+ }
+}

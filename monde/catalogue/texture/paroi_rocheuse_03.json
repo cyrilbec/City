@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "paroi_rocheuse_03",
+ "nom": "Matière paroi rocheuse 03",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "rock_face_03"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rock_face_03",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/rock_face_03",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "97771348927e7fcb"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "baril_de_melasse",
+ "nom": "Baril de mélasse",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.4,
+  0.406,
+  0.55
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai05_baril_melasse"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai05_baril_melasse/essai05_baril_melasse.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai05_baril_melasse.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "48e5772a0e98da18"
+ }
+}

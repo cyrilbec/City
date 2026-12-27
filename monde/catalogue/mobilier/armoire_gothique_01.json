@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "armoire_gothique_01",
+ "nom": "Armoire gothique 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.719,
+  1.129,
+  2.361
+ ],
+ "matiere": "bois",
+ "alias": [
+  "GothicCabinet_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/GothicCabinet_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/GothicCabinet_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "13960b139a496506"
+ }
+}

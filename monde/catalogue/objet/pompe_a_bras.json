@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pompe_a_bras",
+ "nom": "Pompe à bras",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.72,
+  0.926,
+  1.137
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_pompe"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_pompe/hc_pompe.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_pompe.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "afa85b92dc4d855d"
+ }
+}

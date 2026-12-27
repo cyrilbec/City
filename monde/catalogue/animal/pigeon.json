@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "pigeon",
+ "nom": "Pigeon",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.335,
+  0.088,
+  0.243
+ ],
+ "matiere": "chair",
+ "alias": [
+  "pigeon",
+  "animaux/pigeon"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "kenchoo",
+  "url": "https://sketchfab.com/3d-models/pigeon-ddd5ef4a94eb4159937a9de25c45697c",
+  "licence": "CC BY 4.0",
+  "titre": "Pigeon",
+  "dossier": "assets/animaux/pigeon",
+  "reprise": "à la main",
+  "provenance": "| Pigeon (`animaux/pigeon/`, 1,5 Mo) | « Pigeon », kenchoo, [Sketchfab](https://sketchfab.com/3d-models/pigeon-ddd5ef4a94eb4159937a9de25c45697c) | CC BY 4.0 |",
+  "modifications": "Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat."
+ },
+ "note": "Mesuré au repos à l'échelle de blender/animaux.py, avant les ajouts (ailes, collier).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e838eed5ceb21b1a"
+ }
+}

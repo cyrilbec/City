@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "glaciere_de_menage",
+ "nom": "Glacière de ménage",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.796,
+  0.596,
+  1.248
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_glaciere"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_glaciere/hc_glaciere.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_glaciere.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "b0fdc8e72bb09a27"
+ }
+}

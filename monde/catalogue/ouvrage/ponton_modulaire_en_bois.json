@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "ponton_modulaire_en_bois",
+ "nom": "Ponton modulaire en bois",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.102,
+  19.026,
+  7.516
+ ],
+ "matiere": "bois",
+ "alias": [
+  "modular_wooden_pier"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/modular_wooden_pier",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/modular_wooden_pier",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 7 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7c0dfb0ab63b0065"
+ }
+}

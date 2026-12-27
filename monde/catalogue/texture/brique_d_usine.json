@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "brique_d_usine",
+ "nom": "Matière brique d'usine",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "brique",
+ "alias": [
+  "factory_brick"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/factory_brick",
+  "licence": "CC0",
+  "dossier": "assets/textures/factory_brick",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3c1a276e1e12307d"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "brique_sous_enduit_grossier_04",
+ "nom": "Matière brique sous enduit grossier 04",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "brique",
+ "alias": [
+  "rough_plaster_brick_04"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rough_plaster_brick_04",
+  "licence": "CC0",
+  "dossier": "assets/textures/rough_plaster_brick_04",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2c8987746a37e2bb"
+ }
+}

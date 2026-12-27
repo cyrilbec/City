@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "pick_up_dodge_ram_3500",
+ "nom": "Pick-up Dodge Ram 3500",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  5.75,
+  2.414,
+  1.749
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "ram3500",
+  "car_pickup"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "David_Holiday",
+  "url": "https://sketchfab.com/3d-models/6cd63c21d1bc46dc84ab09bb67483b8e",
+  "licence": "CC BY 4.0",
+  "titre": "Dodge Ram 3500",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/ram3500",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Dodge Ram 3500 (`voitures/ram3500/`) | « Dodge Ram 3500 », David_Holiday, [Sketchfab](https://sketchfab.com/3d-models/6cd63c21d1bc46dc84ab09bb67483b8e) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5a8289311f6d6e1e"
+ }
+}

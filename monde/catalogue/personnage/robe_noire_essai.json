@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "robe_noire_essai",
+ "nom": "Robe noire (essai)",
+ "famille": "personnage",
+ "etat": "provisoire",
+ "matiere": "tissu",
+ "alias": [
+  "dress/black_dress.glb"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "inconnu",
+  "url": "inconnu",
+  "licence": "inconnu",
+  "dossier": "assets/dress",
+  "reprise": "à la main"
+ },
+ "note": "Absent de CREDITS.md et cité par aucun script : auteur, licence et adresse à retrouver (ou fichier à écarter). Dimensions omises : unité du fichier non métrique ou non mesurée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4c9ccef62611751b"
+ }
+}

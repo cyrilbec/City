@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "coussins_01",
+ "nom": "Coussins 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.022,
+  0.627,
+  0.45
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "throw_pillows_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/throw_pillows_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/throw_pillows_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "76e22062f4631e71"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "pendule_murale",
+ "nom": "Pendule murale",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.32,
+  0.047,
+  0.32
+ ],
+ "matiere": "bois",
+ "alias": [
+  "wall_clock"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wall_clock",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/wall_clock",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ea7e5ba71add51db"
+ }
+}

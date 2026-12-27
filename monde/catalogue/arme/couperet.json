@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couperet",
+ "nom": "Couperet",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.376,
+  0.077,
+  0.116
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couperet",
+  "SK_arme_couperet"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couperet.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "75a1ad86ba9c3667"
+ }
+}

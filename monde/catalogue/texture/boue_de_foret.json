@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "boue_de_foret",
+ "nom": "Matière boue de forêt",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "terre",
+ "alias": [
+  "mud_forest"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/mud_forest",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/mud_forest",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9e5f7deebd1ca1c8"
+ }
+}

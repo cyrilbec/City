@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "animations_banc",
+ "nom": "S'asseoir sur les bancs et les chaises (14 séquences)",
+ "famille": "animation",
+ "etat": "atelier",
+ "alias": [
+  "Characters/UEFN_Mannequin/Animations/Interactions/Bench"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Epic Games (Game Animation Sample)",
+  "url": "inconnu",
+  "licence": "Fab, licence standard",
+  "dossier": "unreal/VieuxCarre/Content/Characters/UEFN_Mannequin/Animations/Interactions/Bench",
+  "reprise": "à la main",
+  "mention": "Contenu réservé à Unreal Engine.",
+  "provenance": "Animations de banc du « Game Animation Sample » d'Epic Games, copiées depuis l'installation locale (rien de téléchargé) dans `unreal/VieuxCarre/Content/Characters/UEFN_Mannequin/Animations/Interactions/Bench` (14 séquences `M_interaction_bench_*` : arrivées de face, de côté et de trois quarts, boucle assise, se relever ; 51 Mo, le 21/12/2026, hors dépôt) : Camille s'assoit sur les bancs et les chaises (chantier M6, `unreal/scripts/interactions.py`). Même licence (standard de Fab / Epic, contenu réservé à Unreal Engine)."
+ },
+ "note": "CREDITS.md ne donne pas l'adresse Fab.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "99e4bc185dc78eda"
+ }
+}

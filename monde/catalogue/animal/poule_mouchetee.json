@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "id": "poule_mouchetee",
+ "nom": "Poule mouchetée (modèle téléchargé)",
+ "famille": "animal",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "faune/poule_ga"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Galaxy Abundant",
+  "url": "https://sketchfab.com/3d-models/ga-free-201-village-hen-speckled-farm-chicken-0fc6e7dce1e1453c8811a93082fd1d61",
+  "licence": "CC BY 4.0",
+  "titre": "GA Free_201_Village Hen – Speckled Farm Chicken",
+  "dossier": "assets/models/faune/poule_ga",
+  "reprise": "à la main",
+  "provenance": "Poule mouchetée (`models/faune/poule_ga/ga_free_201_village_hen__speckled_farm_chicken.glb`, 60,3 Mo ; enregistré par l'utilisateur) : « GA Free_201_Village Hen – Speckled Farm Chicken » de Galaxy Abundant (https://sketchfab.com/galaxyabundant), [Sketchfab](https://sketchfab.com/3d-models/ga-free-201-village-hen-speckled-farm-chicken-0fc6e7dce1e1453c8811a93082fd1d61), CC BY 4.0. Sans squelette."
+ },
+ "note": "Dimensions omises : échelle du fichier d'origine arbitraire ; la taille finale est celle de notre squelette.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "865516144e0407fa"
+ }
+}

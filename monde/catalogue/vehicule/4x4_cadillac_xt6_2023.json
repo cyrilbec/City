@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "4x4_cadillac_xt6_2023",
+ "nom": "4x4 Cadillac XT6 2023",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  5.04,
+  2.203,
+  1.802
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "xt6",
+  "car_suv_b"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "3dshowroom",
+  "url": "https://sketchfab.com/3d-models/b6a0be0c32e343b4812ec47660142824",
+  "licence": "CC BY 4.0",
+  "titre": "Cadillac XT6 Luxury 2023 (free)",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/xt6",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Cadillac XT6 2023 (`voitures/xt6/`) | « Cadillac XT6 Luxury 2023 (free) », 3dshowroom, [Sketchfab](https://sketchfab.com/3d-models/b6a0be0c32e343b4812ec47660142824) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a7974af9d7ddbeeb"
+ }
+}

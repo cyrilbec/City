@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "rasoir",
+ "nom": "Rasoir coupe-chou",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.2,
+  0.01,
+  0.11
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "rasoir",
+  "SK_arme_rasoir"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_rasoir.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9aa306909a8db4c6"
+ }
+}

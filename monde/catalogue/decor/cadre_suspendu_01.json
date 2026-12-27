@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "cadre_suspendu_01",
+ "nom": "Cadre suspendu 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.594,
+  0.016,
+  0.841
+ ],
+ "matiere": "bois",
+ "alias": [
+  "hanging_picture_frame_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/hanging_picture_frame_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/hanging_picture_frame_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "025d619267dded05"
+ }
+}

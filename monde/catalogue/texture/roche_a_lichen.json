@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "roche_a_lichen",
+ "nom": "Matière roche à lichen",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "lichen_rock"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/lichen_rock",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/lichen_rock",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "48e45206c899e0ff"
+ }
+}

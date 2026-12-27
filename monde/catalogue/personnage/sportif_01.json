@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "sportif_01",
+ "nom": "Sportif 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.316,
+  1.348,
+  1.804
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Sports_Male_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Sports_Male_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fb24b7dab7dc058a"
+ }
+}

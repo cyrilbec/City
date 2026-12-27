@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "cloture_blanche_a_pieux",
+ "nom": "Clôture blanche à pieux",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.127,
+  0.136,
+  1.092
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai03_cloture_blanche"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai03_cloture_blanche/essai03_cloture_blanche.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai03_cloture_blanche.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "767dd9207bac8686"
+ }
+}

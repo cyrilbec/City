@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "foene",
+ "nom": "Foëne à grenouilles",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.6,
+  0.139,
+  0.061
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "foene",
+  "SK_arme_foene"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_foene.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ea985959cb2e32c3"
+ }
+}

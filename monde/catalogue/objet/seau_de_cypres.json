@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "seau_de_cypres",
+ "nom": "Seau de cyprès",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.322,
+  0.282,
+  0.457
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_seau"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_seau/secteur_seau.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_seau.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "72578459b29e4d03"
+ }
+}

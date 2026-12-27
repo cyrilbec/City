@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "ford_t_torpedo",
+ "nom": "Ford T torpédo",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "ford_t_torpedo"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Libau Media",
+  "url": "https://sketchfab.com/3d-models/8cb1c1243c394144837a15f4722a2867",
+  "licence": "CC BY 4.0",
+  "titre": "Ford Model T Downloadable",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/ford_t_torpedo",
+  "reprise": "à la main",
+  "provenance": "| Voiture 1920 : Ford T torpédo (`voitures/ford_t_torpedo/`, 1,2 Mo, téléchargé le 26/12/2026) | « Ford Model T Downloadable », Libau Media, [Sketchfab](https://sketchfab.com/3d-models/8cb1c1243c394144837a15f4722a2867) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e606f00674f53822"
+ }
+}

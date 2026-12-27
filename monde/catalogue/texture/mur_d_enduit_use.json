@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mur_d_enduit_use",
+ "nom": "Matière mur d'enduit usé",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "platre",
+ "alias": [
+  "worn_plaster_wall"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/worn_plaster_wall",
+  "licence": "CC0",
+  "dossier": "assets/textures/worn_plaster_wall",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ec064fa068a7aec1"
+ }
+}

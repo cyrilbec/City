@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "id": "poule_maxdesign_telecharge",
+ "nom": "Poule animée (modèle téléchargé)",
+ "famille": "animal",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "faune/poule_maxdesign"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "MAXDESIGN-3D",
+  "url": "https://sketchfab.com/3d-models/chicken-4ab19d3a675343959815ae770f8b178e",
+  "licence": "CC BY 4.0",
+  "titre": "Chicken",
+  "dossier": "assets/models/faune/poule_maxdesign",
+  "reprise": "à la main",
+  "provenance": "Poule animée (`models/faune/poule_maxdesign/chicken.glb`, 9,8 Mo ; enregistré par l'utilisateur) : « Chicken » de MAXDESIGN-3D (https://sketchfab.com/MAXDESIGN), [Sketchfab](https://sketchfab.com/3d-models/chicken-4ab19d3a675343959815ae770f8b178e), CC BY 4.0."
+ },
+ "note": "Dimensions omises : échelle du fichier d'origine arbitraire ; la taille finale est celle de notre squelette.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3ebaeb29c9c8330d"
+ }
+}

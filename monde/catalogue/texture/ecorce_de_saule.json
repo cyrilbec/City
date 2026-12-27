@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_saule",
+ "nom": "Matière écorce de saule",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "bark_willow"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/bark_willow",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/bark_willow",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "30d263d03b675f53"
+ }
+}

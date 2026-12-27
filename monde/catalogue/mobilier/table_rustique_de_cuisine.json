@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "table_rustique_de_cuisine",
+ "nom": "Table rustique de cuisine",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.4,
+  0.8,
+  0.763
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_table"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_table/secteur_table.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_table.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "00fe020ae787a10e"
+ }
+}

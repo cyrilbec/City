@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "vase_en_ceramique_02",
+ "nom": "Vase en céramique 02",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.218,
+  0.218,
+  0.309
+ ],
+ "matiere": "ceramique",
+ "alias": [
+  "ceramic_vase_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceramic_vase_02",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/ceramic_vase_02",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8b4df6fdfbeaa500"
+ }
+}

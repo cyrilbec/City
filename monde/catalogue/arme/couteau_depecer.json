@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "couteau_depecer",
+ "nom": "Couteau à dépecer",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.259,
+  0.058,
+  0.108
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "couteau_depecer",
+  "SK_arme_couteau_depecer"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_couteau_depecer.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "97735bcf20a9391c"
+ }
+}

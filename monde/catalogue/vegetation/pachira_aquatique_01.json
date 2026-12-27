@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pachira_aquatique_01",
+ "nom": "Pachira aquatique 01",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  6.869,
+  0.997,
+  1.904
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "pachira_aquatica_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/pachira_aquatica_01",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/pachira_aquatica_01",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 8 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c1b319853db33bc2"
+ }
+}

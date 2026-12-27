@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "train_en_bois",
+ "nom": "Train en bois",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.66,
+  0.146,
+  0.166
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_train_bois"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_train_bois/jouet_train_bois.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_train_bois.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "90fd5bee4fe88dcd"
+ }
+}

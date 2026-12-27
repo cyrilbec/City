@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "caisse_enregistreuse_en_laiton",
+ "nom": "Caisse enregistreuse en laiton",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.568,
+  0.476,
+  0.53
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_caisse_enregistreuse"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_caisse_enregistreuse/hc_caisse_enregistreuse.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_caisse_enregistreuse.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5b8895aca8d5f1c1"
+ }
+}

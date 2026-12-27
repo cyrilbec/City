@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "table_gallinera",
+ "nom": "Table gallinera",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.83,
+  0.518,
+  0.488
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gallinera_table"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/gallinera_table",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/gallinera_table",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "eb11c31a359866f9"
+ }
+}

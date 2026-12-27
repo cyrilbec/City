@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "gateau_aux_carottes",
+ "nom": "Gâteau aux carottes",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.225,
+  0.225,
+  0.098
+ ],
+ "matiere": "aliment",
+ "alias": [
+  "carrot_cake"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/carrot_cake",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/carrot_cake",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f69cd977aba0bda1"
+ }
+}

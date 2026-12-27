@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "canape_02",
+ "nom": "Canapé 02",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.807,
+  0.818,
+  0.709
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "sofa_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/sofa_02",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/sofa_02",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 2 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a6230130aa5ecd20"
+ }
+}

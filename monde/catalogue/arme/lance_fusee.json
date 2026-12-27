@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lance_fusee",
+ "nom": "Pistolet lance-fusées",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.247,
+  0.041,
+  0.172
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "lance_fusee",
+  "SK_arme_lance_fusee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_lance_fusee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9bd9b1cf153f3340"
+ }
+}

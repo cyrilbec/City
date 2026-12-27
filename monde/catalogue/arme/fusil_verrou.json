@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_verrou",
+ "nom": "Fusil à verrou",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.108,
+  0.083,
+  0.216
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_verrou",
+  "SK_arme_fusil_verrou"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_verrou.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "aaf97fa76fd08049"
+ }
+}

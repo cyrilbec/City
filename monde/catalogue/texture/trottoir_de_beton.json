@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "trottoir_de_beton",
+ "nom": "Matière trottoir de béton",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "beton",
+ "alias": [
+  "concrete_pavement"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_pavement",
+  "licence": "CC0",
+  "dossier": "assets/textures/concrete_pavement",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2740b777cdfd4c31"
+ }
+}

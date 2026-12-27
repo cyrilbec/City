@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pistolet_long",
+ "nom": "Pistolet à crosse-étui",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.295,
+  0.029,
+  0.17
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pistolet_long",
+  "SK_arme_pistolet_long"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pistolet_long.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "56808122b97fde25"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "jardinier_01",
+ "nom": "Jardinier 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.36,
+  1.348,
+  1.812
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Gardener_Male_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Gardener_Male_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "20eb40037658ac44"
+ }
+}

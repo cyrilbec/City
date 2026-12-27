@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "encyclopedie_en_volumes_01",
+ "nom": "Encyclopédie en volumes 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.551,
+  0.163,
+  0.237
+ ],
+ "matiere": "papier",
+ "alias": [
+  "book_encyclopedia_set_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/book_encyclopedia_set_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 20 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "18f0ce2291c04f33"
+ }
+}

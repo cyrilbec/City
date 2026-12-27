@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "malle_de_voyage",
+ "nom": "Malle de voyage",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.073,
+  0.554,
+  0.548
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_malle"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_malle/hc_malle.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_malle.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9c21a68e0fef0231"
+ }
+}

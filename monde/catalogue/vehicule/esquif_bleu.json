@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "esquif_bleu",
+ "nom": "Esquif bleu",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  3.54,
+  1.364,
+  0.431
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai09_esquif"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai09_esquif/essai09_esquif.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai09_esquif.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1f5062f1821daceb"
+ }
+}

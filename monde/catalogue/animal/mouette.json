@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "mouette",
+ "nom": "Mouette",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.515,
+  1.133,
+  0.099
+ ],
+ "matiere": "chair",
+ "alias": [
+  "mouette",
+  "animaux/mouette"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Dayvable",
+  "url": "https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174",
+  "licence": "CC BY 4.0",
+  "titre": "Seagull",
+  "dossier": "assets/animaux/mouette",
+  "reprise": "à la main",
+  "provenance": "| Mouette (`animaux/mouette/`, 0,5 Mo) | « Seagull », Dayvable, [Sketchfab](https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174) | CC BY 4.0 |",
+  "modifications": "Mis à l'échelle, squelettes réduits et animations ajoutées, robes recolorées ; collier ajouté aux chiens, labrador simplifié, ailes ouvertes ajoutées au pigeon, ailes repliées et pattes à la mouette, touffes de poil retirées au chat."
+ },
+ "note": "Mesuré au repos à l'échelle de blender/animaux.py, avant les ajouts (ailes, collier).",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e4f98d2a28763eca"
+ }
+}

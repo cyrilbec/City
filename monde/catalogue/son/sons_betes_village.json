@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "id": "sons_betes_village",
+ "nom": "Voix des bêtes du village",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "sons/faune"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/faune/sons_ia.py",
+  "dossier": "assets/sons/faune",
+  "auteur": "généré localement par MOSS-SoundEffect v2.0 (OpenMOSS)",
+  "licence": "Apache 2.0"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ce5c951fef136bad"
+ }
+}

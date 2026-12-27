@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "machine_a_coudre_a_pedale",
+ "nom": "Machine à coudre à pédale",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.9,
+  0.46,
+  1.027
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_machine_a_coudre"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_machine_a_coudre/hc_machine_a_coudre.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_machine_a_coudre.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8e81bfa2eb8f4442"
+ }
+}

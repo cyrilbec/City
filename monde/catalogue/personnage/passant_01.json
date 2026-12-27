@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "passant_01",
+ "nom": "Passant 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.34,
+  1.348,
+  1.824
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Male_Adult_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Male_Adult_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7529fc482531c6bd"
+ }
+}

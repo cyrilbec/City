@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cheval_a_bascule",
+ "nom": "Cheval à bascule",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.128,
+  0.341,
+  0.97
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_cheval_bascule"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_cheval_bascule/jouet_cheval_bascule.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_cheval_bascule.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "be72d98b705e3373"
+ }
+}

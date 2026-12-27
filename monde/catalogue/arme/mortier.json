@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mortier",
+ "nom": "Mortier de tranchée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.02,
+  0.684,
+  1.124
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "mortier",
+  "SK_arme_mortier"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_mortier.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ff6ffd0c562d75e0"
+ }
+}

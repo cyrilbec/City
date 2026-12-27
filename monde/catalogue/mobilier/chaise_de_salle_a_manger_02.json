@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "chaise_de_salle_a_manger_02",
+ "nom": "Chaise de salle à manger 02",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.434,
+  0.576,
+  0.973
+ ],
+ "matiere": "bois",
+ "alias": [
+  "dining_chair_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/dining_chair_02",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/dining_chair_02",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f6445325f4656fbe"
+ }
+}

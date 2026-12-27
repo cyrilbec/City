@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "banc_de_cypres_du_bayou",
+ "nom": "Banc de cyprès du bayou",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.524,
+  0.337,
+  0.463
+ ],
+ "matiere": "bois",
+ "alias": [
+  "secteur_banc"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_banc/secteur_banc.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_banc.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "39e4361efc251fed"
+ }
+}

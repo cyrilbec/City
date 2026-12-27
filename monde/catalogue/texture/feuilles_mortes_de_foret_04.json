@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "feuilles_mortes_de_foret_04",
+ "nom": "Matière feuilles mortes de forêt 04",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "forest_leaves_04"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/forest_leaves_04",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/forest_leaves_04",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fb00a3c98a07eb7c"
+ }
+}

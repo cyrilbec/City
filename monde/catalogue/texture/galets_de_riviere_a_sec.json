@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "galets_de_riviere_a_sec",
+ "nom": "Matière galets de rivière à sec",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "dry_river_pebbles"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/dry_river_pebbles",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/dry_river_pebbles",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fa5b694cd3ade005"
+ }
+}

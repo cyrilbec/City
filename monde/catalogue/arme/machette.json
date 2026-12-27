@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "machette",
+ "nom": "Machette",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.661,
+  0.067,
+  0.105
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "machette",
+  "SK_arme_machette"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_machette.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7f06addcc078eef3"
+ }
+}

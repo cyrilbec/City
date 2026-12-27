@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "berline_tesla_model_3",
+ "nom": "Berline Tesla Model 3",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  4.69,
+  2.094,
+  1.455
+ ],
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "tesla",
+  "car_compact"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "wintrez",
+  "url": "https://sketchfab.com/3d-models/3a602469d7874d1397efa67182198705",
+  "licence": "CC BY 4.0",
+  "titre": "Tesla M3 model",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/tesla",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Tesla Model 3 (`voitures/tesla/`) | « Tesla M3 model », wintrez, [Sketchfab](https://sketchfab.com/3d-models/3a602469d7874d1397efa67182198705) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "22812c67f603d419"
+ }
+}

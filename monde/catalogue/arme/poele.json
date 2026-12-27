@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "poele",
+ "nom": "Poêle en fonte",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.549,
+  0.041,
+  0.309
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "poele",
+  "SK_arme_poele"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_poele.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "03a267339e7f80c7"
+ }
+}

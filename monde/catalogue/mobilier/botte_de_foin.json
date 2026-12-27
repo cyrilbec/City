@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "botte_de_foin",
+ "nom": "Botte de foin",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.233,
+  0.708,
+  0.53
+ ],
+ "matiere": "vegetal",
+ "epoque": "1920",
+ "alias": [
+  "hc_botte_foin"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_botte_foin/hc_botte_foin.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_botte_foin.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "69d22619d7acd77c"
+ }
+}

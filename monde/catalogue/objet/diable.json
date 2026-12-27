@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "diable",
+ "nom": "Diable",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.593,
+  0.693,
+  1.403
+ ],
+ "matiere": "metal",
+ "alias": [
+  "hand_truck"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/hand_truck",
+  "licence": "CC0",
+  "dossier": "assets/models/hand_truck",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "655800203279c360"
+ }
+}

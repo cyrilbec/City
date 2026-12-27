@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pouf_ottomane_01",
+ "nom": "Pouf ottomane 01",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.885,
+  0.621,
+  0.624
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "Ottoman_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/Ottoman_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/Ottoman_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d8ec2a4345db61ce"
+ }
+}

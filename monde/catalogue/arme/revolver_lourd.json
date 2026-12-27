@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "revolver_lourd",
+ "nom": "Revolver d'ordonnance .45",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.253,
+  0.043,
+  0.238
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "revolver_lourd",
+  "SK_arme_revolver_lourd"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_revolver_lourd.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9ab04e422cbeaafc"
+ }
+}

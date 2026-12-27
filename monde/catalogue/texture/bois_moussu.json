@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "bois_moussu",
+ "nom": "Matière bois moussu",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "moss_wood"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/moss_wood",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/moss_wood",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5e91d09c34a8420c"
+ }
+}

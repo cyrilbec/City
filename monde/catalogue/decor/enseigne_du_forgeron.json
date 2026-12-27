@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "enseigne_du_forgeron",
+ "nom": "Enseigne du forgeron",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.092,
+  0.1,
+  0.836
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai07_forgeron"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai07_forgeron/essai07_forgeron.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai07_forgeron.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "70274b5d156974ed"
+ }
+}

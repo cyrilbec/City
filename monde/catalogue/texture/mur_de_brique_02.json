@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "mur_de_brique_02",
+ "nom": "Matière mur de brique 02",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "brique",
+ "alias": [
+  "brick_wall_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/brick_wall_02",
+  "licence": "CC0",
+  "dossier": "assets/textures/brick_wall_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4c2054649dbcdf8c"
+ }
+}

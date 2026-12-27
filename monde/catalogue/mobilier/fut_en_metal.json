@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "fut_en_metal",
+ "nom": "Fût en métal",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.613,
+  0.62,
+  0.899
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_fut_metal"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_fut_metal/hc_fut_metal.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_fut_metal.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e6d56261d5dbd809"
+ }
+}

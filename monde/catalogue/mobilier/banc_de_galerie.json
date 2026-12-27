@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "banc_de_galerie",
+ "nom": "Banc de galerie",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.524,
+  0.348,
+  0.453
+ ],
+ "matiere": "bois",
+ "alias": [
+  "essai06_banc"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/essai06_banc/essai06_banc.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/essai06_banc.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f4d4027fe491f1eb"
+ }
+}

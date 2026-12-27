@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "commode_chinoise",
+ "nom": "Commode chinoise",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  4.49,
+  1.17,
+  2.02
+ ],
+ "matiere": "bois",
+ "alias": [
+  "chinese_commode"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_commode",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/chinese_commode",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 4 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "37c9e1bb5868079d"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "poubelle_en_metal",
+ "nom": "Poubelle en métal",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.847,
+  0.556,
+  0.906
+ ],
+ "matiere": "metal",
+ "alias": [
+  "metal_trash_can"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/metal_trash_can",
+  "licence": "CC0",
+  "dossier": "assets/models/metal_trash_can",
+  "reprise": "script"
+ },
+ "note": "Le fichier contient 8 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "656840bd9278c09b"
+ }
+}

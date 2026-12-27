@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "tronc_mort_02",
+ "nom": "Tronc mort 02",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  4.051,
+  1.056,
+  1.055
+ ],
+ "matiere": "bois",
+ "alias": [
+  "dead_tree_trunk_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/dead_tree_trunk_02",
+  "licence": "CC0",
+  "dossier": "assets/bayou/models/dead_tree_trunk_02",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e2b08cc77415bb52"
+ }
+}

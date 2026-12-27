@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "carton_01",
+ "nom": "Carton 01",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.387,
+  0.516,
+  0.342
+ ],
+ "matiere": "carton",
+ "alias": [
+  "cardboard_box_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/cardboard_box_01",
+  "licence": "CC0",
+  "dossier": "assets/models/cardboard_box_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e61690db57380311"
+ }
+}

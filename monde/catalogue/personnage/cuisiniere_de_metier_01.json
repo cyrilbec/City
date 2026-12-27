@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "cuisiniere_de_metier_01",
+ "nom": "Cuisinière de métier 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.327,
+  1.217,
+  1.733
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Chef_Female_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Chef_Female_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "dff31bf9bffb3c58"
+ }
+}

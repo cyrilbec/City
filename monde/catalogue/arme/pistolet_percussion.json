@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pistolet_percussion",
+ "nom": "Pistolet à percussion ancien",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.406,
+  0.039,
+  0.192
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pistolet_percussion",
+  "SK_arme_pistolet_percussion"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pistolet_percussion.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "46b4f799819394ff"
+ }
+}

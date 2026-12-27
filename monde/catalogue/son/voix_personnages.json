@@ -1,0 +1,22 @@
+{
+ "format": 1,
+ "id": "voix_personnages",
+ "nom": "Voix synthétiques des personnages",
+ "famille": "son",
+ "etat": "atelier",
+ "alias": [
+  "voix"
+ ],
+ "source": {
+  "genre": "calculé",
+  "fabrique": "tools/generer_voix.py",
+  "dossier": "assets/voix",
+  "auteur": "généré localement par Qwen3-TTS (Qwen)",
+  "licence": "Apache 2.0",
+  "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "195cb864c61f7722"
+ }
+}

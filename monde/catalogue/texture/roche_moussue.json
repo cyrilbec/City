@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "roche_moussue",
+ "nom": "Matière roche moussue",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "mossy_rock"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/mossy_rock",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/mossy_rock",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7088ecf371f61cbe"
+ }
+}

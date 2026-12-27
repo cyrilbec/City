@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "bouilloire_en_zinc",
+ "nom": "Bouilloire en zinc",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.334,
+  0.249,
+  0.262
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_bouilloire"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_bouilloire/hc_bouilloire.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_bouilloire.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a8d147d7bac53345"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "sable_humide",
+ "nom": "Matière sable humide",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "terre",
+ "alias": [
+  "damp_sand"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/damp_sand",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/damp_sand",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1e363d88e45a813a"
+ }
+}

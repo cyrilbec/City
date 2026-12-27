@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "arbalete",
+ "nom": "Arbalète artisanale",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.095,
+  0.663,
+  0.178
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "arbalete",
+  "SK_arme_arbalete"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_arbalete.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "fe7b381a5f11c472"
+ }
+}

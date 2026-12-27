@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_mitrailleur_leger",
+ "nom": "Mitrailleuse légère à disque",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.202,
+  0.228,
+  0.289
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_mitrailleur_leger",
+  "SK_arme_fusil_mitrailleur_leger"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_mitrailleur_leger.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ff0c4ed1aab3c767"
+ }
+}

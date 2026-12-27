@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "poteau_telegraphique",
+ "nom": "Poteau télégraphique",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.9,
+  0.311,
+  8.601
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_poteau_telegraphique"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_poteau_telegraphique/hc_poteau_telegraphique.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_poteau_telegraphique.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1dddb0e2dd948829"
+ }
+}

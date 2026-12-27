@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "buste_en_marbre_01",
+ "nom": "Buste en marbre 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.272,
+  0.3,
+  0.515
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "marble_bust_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/marble_bust_01",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/marble_bust_01",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a190379568ef4268"
+ }
+}

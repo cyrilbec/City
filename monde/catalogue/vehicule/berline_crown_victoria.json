@@ -13,6 +13,7 @@
  "collision": true,
  "epoque": "moderne",
  "alias": [
+  "crownvic",
   "car_sedan_b",
   "car_taxi"
  ],
@@ -22,6 +23,9 @@
   "url": "https://sketchfab.com/3d-models/91b2d4d7fe5b4197928c2f0315e24a67",
   "licence": "CC BY 4.0",
   "dossier": "assets/voitures/crownvic",
-  "reprise": "à la main"
+  "reprise": "à la main",
+  "titre": "[FREE] Ford Crown Victoria 2005",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "provenance": "| Voiture : Ford Crown Victoria 2005 (`voitures/crownvic/`) | « [FREE] Ford Crown Victoria 2005 », Velrifea, [Sketchfab](https://sketchfab.com/3d-models/91b2d4d7fe5b4197928c2f0315e24a67) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
  }
 }

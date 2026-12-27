@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_metasequoia",
+ "nom": "Matière écorce de métaséquoia",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "metasequoia_bark"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/metasequoia_bark",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/metasequoia_bark",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "82c83140038bd801"
+ }
+}

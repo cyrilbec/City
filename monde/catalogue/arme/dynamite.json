@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "dynamite",
+ "nom": "Bâton de dynamite",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.263,
+  0.037,
+  0.075
+ ],
+ "matiere": "papier",
+ "epoque": "1920",
+ "alias": [
+  "dynamite",
+  "SK_arme_dynamite"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_dynamite.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1395c0030bd443e9"
+ }
+}

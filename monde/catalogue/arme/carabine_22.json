@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "carabine_22",
+ "nom": "Carabine de petite chasse .22",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.953,
+  0.067,
+  0.211
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "carabine_22",
+  "SK_arme_carabine_22"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_carabine_22.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2523b8b5ea485923"
+ }
+}

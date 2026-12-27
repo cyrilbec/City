@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_poudre_noire",
+ "nom": "Long fusil à poudre noire",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.501,
+  0.049,
+  0.257
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_poudre_noire",
+  "SK_arme_fusil_poudre_noire"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_poudre_noire.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3e1780d46fb20194"
+ }
+}

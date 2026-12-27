@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "lot_de_voitures_generiques",
+ "nom": "Lot de voitures génériques",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "alias": [
+  "generiques"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "comrade1280",
+  "url": "https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5",
+  "licence": "CC BY 4.0",
+  "titre": "Generic passenger car pack",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/generiques",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Voitures génériques (`voitures/generiques/`) | « Generic passenger car pack », comrade1280, [Sketchfab](https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d043af0a3bdec8b7"
+ }
+}

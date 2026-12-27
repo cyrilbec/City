@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mitraillette",
+ "nom": "Mitraillette à tambour",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.853,
+  0.083,
+  0.228
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "mitraillette",
+  "SK_arme_mitraillette"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_mitraillette.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "061d1575647b25ae"
+ }
+}

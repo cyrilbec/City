@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "paves_de_pierre",
+ "nom": "Matière pavés de pierre",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "stone_pavers"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/stone_pavers",
+  "licence": "CC0",
+  "dossier": "assets/textures/stone_pavers",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d6a7231d8127e9b8"
+ }
+}

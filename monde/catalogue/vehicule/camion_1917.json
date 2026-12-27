@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "camion_1917",
+ "nom": "Camion 1917",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "camion_1917"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "zhe_kan",
+  "url": "https://sketchfab.com/3d-models/17dc42689eb541bab425b967208f8514",
+  "licence": "CC BY 4.0",
+  "titre": "Old Truck 1917",
+  "mention": "inspiré de modèles réels : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/camion_1917",
+  "reprise": "à la main",
+  "provenance": "| Camion 1920 (`voitures/camion_1917/`, 18 Mo, 26/12/2026) | « Old Truck 1917 », zhe_kan, [Sketchfab](https://sketchfab.com/3d-models/17dc42689eb541bab425b967208f8514) | CC BY 4.0 (inspiré de modèles réels : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2b54e3b5b0fd34bb"
+ }
+}

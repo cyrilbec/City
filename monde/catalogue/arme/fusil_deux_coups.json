@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_deux_coups",
+ "nom": "Fusil de chasse à deux coups",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.223,
+  0.049,
+  0.182
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_deux_coups",
+  "SK_arme_fusil_deux_coups"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_deux_coups.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e96a0baf9e5f74b2"
+ }
+}

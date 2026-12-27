@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "parquet_en_chevrons",
+ "nom": "Matière parquet en chevrons",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "herringbone_parquet"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/herringbone_parquet",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/herringbone_parquet",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a3fb714de293ace2"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canardiere",
+ "nom": "Canardière de chasse au marché",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  3.17,
+  0.253,
+  0.403
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "canardiere",
+  "SK_arme_canardiere"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_canardiere.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "83631fdb78610078"
+ }
+}

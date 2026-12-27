@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "canne_epee",
+ "nom": "Canne-épée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.916,
+  0.045,
+  0.045
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "canne_epee",
+  "SK_arme_canne_epee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_canne_epee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "7abbd2bf0504a954"
+ }
+}

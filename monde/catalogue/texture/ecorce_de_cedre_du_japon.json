@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ecorce_de_cedre_du_japon",
+ "nom": "Matière écorce de cèdre du Japon",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "vegetal",
+ "alias": [
+  "japanese_cedar_bark"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/japanese_cedar_bark",
+  "licence": "CC0",
+  "dossier": "assets/bayou/textures/japanese_cedar_bark",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "9c74a94c554ada60"
+ }
+}

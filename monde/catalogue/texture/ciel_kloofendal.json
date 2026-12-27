@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ciel_kloofendal",
+ "nom": "Ciel dégagé à nuages épars (Kloofendal)",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "aucune",
+ "alias": [
+  "kloofendal_48d_partly_cloudy_puresky"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "licence": "CC0",
+  "dossier": "assets/skies",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "552cb2bf261b1356"
+ }
+}

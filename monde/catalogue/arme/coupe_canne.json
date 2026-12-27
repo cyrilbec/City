@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "coupe_canne",
+ "nom": "Coupe-coupe à canne",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.487,
+  0.037,
+  0.125
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "coupe_canne",
+  "SK_arme_coupe_canne"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_coupe_canne.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "4ebfbb4cdc49e1c2"
+ }
+}

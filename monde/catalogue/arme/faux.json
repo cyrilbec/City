@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "faux",
+ "nom": "Faux",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.595,
+  0.116,
+  0.74
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "faux",
+  "SK_arme_faux"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_faux.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "e123c41a9aec3b2b"
+ }
+}

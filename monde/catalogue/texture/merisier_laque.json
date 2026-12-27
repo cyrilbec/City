@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "merisier_laque",
+ "nom": "Matière merisier laqué",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "lacquered_cherry_wood"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/lacquered_cherry_wood",
+  "licence": "CC0",
+  "dossier": "assets/textures/lacquered_cherry_wood",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "012862c9601eed89"
+ }
+}

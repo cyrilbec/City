@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "lit_de_repos_ancien",
+ "nom": "Lit de repos ancien",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.973,
+  0.855,
+  1.127
+ ],
+ "matiere": "bois",
+ "alias": [
+  "vintage_day_bed"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_day_bed",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/vintage_day_bed",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f062ec6a65e2347a"
+ }
+}

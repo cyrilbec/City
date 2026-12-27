@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "stuc_blanc",
+ "nom": "Matière stuc blanc",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "platre",
+ "alias": [
+  "white_stucco"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/white_stucco",
+  "licence": "CC0",
+  "dossier": "assets/textures/white_stucco",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3a150263a30fdf9c"
+ }
+}

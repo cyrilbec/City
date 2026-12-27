@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "id": "alligator_telecharge",
+ "nom": "Alligator du Mississippi (modèle téléchargé)",
+ "famille": "animal",
+ "etat": "atelier",
+ "matiere": "chair",
+ "alias": [
+  "faune/alligator"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Andrey (andrey.)",
+  "url": "https://sketchfab.com/3d-models/mississippi-alligator-animated-downloadable-f0cc55fd5e4448e6bbd2ee65b2f1ea66",
+  "licence": "CC BY 4.0",
+  "titre": "Mississippi Alligator (Animated, downloadable)",
+  "dossier": "assets/models/faune/alligator",
+  "reprise": "à la main",
+  "provenance": "Alligator (`models/faune/alligator/mississippi_alligator_animated_downloadable.glb`, 138,7 Mo ; format GLB converti par le site, textures 4k ; enregistré par l'utilisateur) : « Mississippi Alligator (Animated, downloadable) » d'Andrey (https://sketchfab.com/andrey.), [Sketchfab](https://sketchfab.com/3d-models/mississippi-alligator-animated-downloadable-f0cc55fd5e4448e6bbd2ee65b2f1ea66), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+ },
+ "note": "Dimensions omises : échelle du fichier d'origine arbitraire ; la taille finale est celle de notre squelette.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "69f184af93c9bd9e"
+ }
+}

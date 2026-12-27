@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "gros_rocher_01",
+ "nom": "Gros rocher 01",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.272,
+  1.83,
+  1.004
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "boulder_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/boulder_01",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/boulder_01",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2de9ec39ebcfa319"
+ }
+}

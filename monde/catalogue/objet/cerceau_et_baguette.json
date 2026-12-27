@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cerceau_et_baguette",
+ "nom": "Cerceau et baguette",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.7,
+  0.108,
+  0.7
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "jouet_cerceau"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/jouet_cerceau/jouet_cerceau.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/jouet_cerceau.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5c6c84430149aaf6"
+ }
+}

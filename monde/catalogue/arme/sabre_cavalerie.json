@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "sabre_cavalerie",
+ "nom": "Sabre de cavalerie",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.041,
+  0.054,
+  0.213
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "sabre_cavalerie",
+  "SK_arme_sabre_cavalerie"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_sabre_cavalerie.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8325fe73395343de"
+ }
+}

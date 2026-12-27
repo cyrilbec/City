@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "vase_en_laiton_02",
+ "nom": "Vase en laiton 02",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.21,
+  0.21,
+  0.529
+ ],
+ "matiere": "metal",
+ "alias": [
+  "brass_vase_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/brass_vase_02",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/brass_vase_02",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5ac9584e93325917"
+ }
+}

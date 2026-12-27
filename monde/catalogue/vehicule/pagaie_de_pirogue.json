@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "pagaie_de_pirogue",
+ "nom": "Pagaie de pirogue",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  0.19,
+  0.048,
+  1.424
+ ],
+ "matiere": "metal",
+ "alias": [
+  "secteur_pagaie"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_pagaie/secteur_pagaie.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_pagaie.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f0c8ed4669514e84"
+ }
+}

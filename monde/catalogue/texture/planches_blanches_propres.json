@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "planches_blanches_propres",
+ "nom": "Matière planches blanches propres",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "white_planks_clean"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/white_planks_clean",
+  "licence": "CC0",
+  "dossier": "assets/textures/white_planks_clean",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2945b1bbe2a50449"
+ }
+}

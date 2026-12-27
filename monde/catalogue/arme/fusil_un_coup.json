@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fusil_un_coup",
+ "nom": "Fusil à un coup",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  1.228,
+  0.048,
+  0.247
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fusil_un_coup",
+  "SK_arme_fusil_un_coup"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fusil_un_coup.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "3fc050cb354875e4"
+ }
+}

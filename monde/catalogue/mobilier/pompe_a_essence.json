@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pompe_a_essence",
+ "nom": "Pompe à essence",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.662,
+  0.56,
+  2.535
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_pompe_essence"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_pompe_essence/hc_pompe_essence.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_pompe_essence.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "ee7d689340fcc201"
+ }
+}

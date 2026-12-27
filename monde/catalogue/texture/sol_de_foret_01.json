@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "sol_de_foret_01",
+ "nom": "Matière sol de forêt 01",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "terre",
+ "alias": [
+  "forrest_ground_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/forrest_ground_01",
+  "licence": "CC0",
+  "dossier": "assets/montagne/textures/forrest_ground_01",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "c284bbace267b146"
+ }
+}

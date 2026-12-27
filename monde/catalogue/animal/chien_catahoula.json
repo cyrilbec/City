@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "id": "chien_catahoula",
+ "nom": "Chien catahoula du village",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.396,
+  0.346,
+  0.714
+ ],
+ "matiere": "chair",
+ "alias": [
+  "chien_catahoula"
+ ],
+ "fichiers": {
+  "glb": "out/faune/chien_catahoula/SK_chien_catahoula.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/faune/construire.py",
+  "derive_de": [
+   "chien_labrador"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "Modèle d'origine « Labrador Dog » de kenchoo : la mention reste obligatoire."
+ },
+ "note": "dim : encombrement au repos (data/faune/referentiel.json), x vers l'avant.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a1b09fbbb6863e6d"
+ }
+}

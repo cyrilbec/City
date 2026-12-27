@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "plancher_use",
+ "nom": "Matière plancher usé",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "bois",
+ "alias": [
+  "wood_floor_worn"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_floor_worn",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/textures/wood_floor_worn",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "2d8ea8501025afaf"
+ }
+}

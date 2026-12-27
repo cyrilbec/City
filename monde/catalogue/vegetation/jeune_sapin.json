@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "jeune_sapin",
+ "nom": "Jeune sapin",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.743,
+  0.826,
+  1.301
+ ],
+ "matiere": "vegetal",
+ "alias": [
+  "fir_sapling"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/fir_sapling",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/fir_sapling",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "note": "Le fichier contient 3 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "02304e6c11ab07f3"
+ }
+}

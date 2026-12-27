@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pick_up_ford_f_150_king_ranch_2015",
+ "nom": "Pick-up Ford F-150 King Ranch 2015",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "matiere": "metal",
+ "epoque": "moderne",
+ "alias": [
+  "f150"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "David_Holiday",
+  "url": "https://sketchfab.com/3d-models/79ebd5caaf414ab08debc36157dbc878",
+  "licence": "CC BY 4.0",
+  "titre": "2015 Ford F150 King Ranch Edition",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion",
+  "dossier": "assets/voitures/f150",
+  "reprise": "à la main",
+  "provenance": "| Voiture : Ford F-150 King Ranch 2015 (`voitures/f150/`) | « 2015 Ford F150 King Ranch Edition », David_Holiday, [Sketchfab](https://sketchfab.com/3d-models/79ebd5caaf414ab08debc36157dbc878) | CC BY 4.0 (marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion) |"
+ },
+ "note": "Dimensions omises : pas encore branchée dans le jeu, échelle du fichier arbitraire et longueur finale non fixée.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "d4c555d5a36807b5"
+ }
+}

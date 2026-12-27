@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "fleche",
+ "nom": "Flèche de chasse",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.78,
+  0.035,
+  0.048
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "fleche",
+  "SK_arme_fleche"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_fleche.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "80e72ff144d24699"
+ }
+}

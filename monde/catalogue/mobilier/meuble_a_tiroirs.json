@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "meuble_a_tiroirs",
+ "nom": "Meuble à tiroirs",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.141,
+  0.488,
+  1.881
+ ],
+ "matiere": "bois",
+ "alias": [
+  "drawer_cabinet"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/drawer_cabinet",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/drawer_cabinet",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "note": "Le fichier contient 5 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "8b6729c68f59e52d"
+ }
+}

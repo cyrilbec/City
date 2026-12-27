@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "lanterne_tempete",
+ "nom": "Lanterne tempête",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.223,
+  0.221,
+  0.413
+ ],
+ "matiere": "metal",
+ "alias": [
+  "secteur_lanterne"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/secteur_lanterne/secteur_lanterne.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/secteur_lanterne.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "95dc72f69ea60d7e"
+ }
+}

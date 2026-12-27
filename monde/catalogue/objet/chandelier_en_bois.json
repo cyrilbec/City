@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "chandelier_en_bois",
+ "nom": "Chandelier en bois",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.097,
+  0.099,
+  0.22
+ ],
+ "matiere": "bois",
+ "alias": [
+  "wooden_candlestick"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/wooden_candlestick",
+  "licence": "CC0",
+  "dossier": "assets/interieurs/models/wooden_candlestick",
+  "reprise": "script",
+  "modifications": "Pièces assemblées, mises à l'échelle, certaines décimées ou retouchées (tools/commerces_meubles.py) : dim est celle du fichier d'origine."
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "1f8e64ae601b4341"
+ }
+}

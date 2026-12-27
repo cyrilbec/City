@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "poele_a_frire",
+ "nom": "Poêle à frire",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.565,
+  0.33,
+  0.052
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "hc_poele_a_frire"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_poele_a_frire/hc_poele_a_frire.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_poele_a_frire.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "16f41066109a5e92"
+ }
+}

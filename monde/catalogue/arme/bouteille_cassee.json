@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "bouteille_cassee",
+ "nom": "Bouteille cassée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.301,
+  0.07,
+  0.071
+ ],
+ "matiere": "verre",
+ "epoque": "1920",
+ "alias": [
+  "bouteille_cassee",
+  "SK_arme_bouteille_cassee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_bouteille_cassee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "af32e3191b70a6da"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "phonographe_a_pavillon",
+ "nom": "Phonographe à pavillon",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.649,
+  0.481,
+  0.812
+ ],
+ "matiere": "bois",
+ "epoque": "1920",
+ "alias": [
+  "hc_phonographe"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_phonographe/hc_phonographe.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_phonographe.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "51c691ab2a1a3734"
+ }
+}

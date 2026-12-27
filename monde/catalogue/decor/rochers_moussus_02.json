@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "rochers_moussus_02",
+ "nom": "Rochers moussus 02",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  8.278,
+  3.41,
+  1.368
+ ],
+ "matiere": "pierre",
+ "alias": [
+  "rock_moss_set_02"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/rock_moss_set_02",
+  "licence": "CC0",
+  "dossier": "assets/montagne/models/rock_moss_set_02",
+  "reprise": "script",
+  "modifications": "Conifères éclaircis et décimés, rochers et bois mort mis à l'échelle (tools/montagne_export.py)."
+ },
+ "note": "Le fichier contient 7 maillages : dim est l'encombrement de l'ensemble.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "42a847ff1c142f97"
+ }
+}

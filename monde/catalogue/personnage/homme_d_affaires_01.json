@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "homme_d_affaires_01",
+ "nom": "Homme d'affaires 01",
+ "famille": "personnage",
+ "etat": "atelier",
+ "dim": [
+  0.351,
+  1.348,
+  1.806
+ ],
+ "matiere": "chair",
+ "alias": [
+  "Business_Male_01"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Microsoft (Rocketbox)",
+  "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "licence": "MIT",
+  "mention": "Mention du copyright Microsoft à conserver.",
+  "dossier": "assets/people/Business_Male_01",
+  "reprise": "script"
+ },
+ "note": "Pose en T : la largeur est l'envergure des bras.",
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "5b5ebef1c03c2e3a"
+ }
+}

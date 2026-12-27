@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "pelle_tranchee",
+ "nom": "Pelle-bêche de tranchée",
+ "famille": "arme",
+ "etat": "atelier",
+ "dim": [
+  0.574,
+  0.04,
+  0.154
+ ],
+ "matiere": "metal",
+ "epoque": "1920",
+ "alias": [
+  "pelle_tranchee",
+  "SK_arme_pelle_tranchee"
+ ],
+ "fichiers": {
+  "glb": "out/armes/SK_arme_pelle_tranchee.glb"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/armes.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "f2a6726812586af7"
+ }
+}

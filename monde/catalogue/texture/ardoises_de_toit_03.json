@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "id": "ardoises_de_toit_03",
+ "nom": "Matière ardoises de toit 03",
+ "famille": "texture",
+ "etat": "atelier",
+ "matiere": "pierre",
+ "alias": [
+  "roof_slates_03"
+ ],
+ "source": {
+  "genre": "externe",
+  "auteur": "Poly Haven",
+  "url": "https://polyhaven.com/a/roof_slates_03",
+  "licence": "CC0",
+  "dossier": "assets/textures/roof_slates_03",
+  "reprise": "script"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "316a62d6b4823b7e"
+ }
+}

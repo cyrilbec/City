@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "panier_d_osier",
+ "nom": "Panier d'osier",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.536,
+  0.536,
+  0.485
+ ],
+ "matiere": "vegetal",
+ "epoque": "1920",
+ "alias": [
+  "hc_panier"
+ ],
+ "fichiers": {
+  "fbx": "out/modeles/hc_panier/hc_panier.fbx"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "data/modeles/fiches/hc_panier.json"
+ },
+ "genere": {
+  "par": "tools/catalogue_fiches.py",
+  "empreinte": "a55fd874600f133c"
+ }
+}
