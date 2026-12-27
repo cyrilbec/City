@@ -272,6 +272,8 @@ void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
 		for (const auto& Paire : (*Copies)->Values)
 		{
 			const FString Nom(*Paire.Key);
+			// « _loin » : décor de la seule carte du quartier (dans la grande carte, au-delà de l'emprise, c'est le terrain de la carte)
+			if (Zone.bMonde && Nom.EndsWith(TEXT("_loin"))) continue;
 			UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
 			if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("maillage absent : %s"), *Nom); continue; }
 			if (Nom == TEXT("gd_m_ceiling_fan"))          // ils tournent : composants à part
@@ -309,7 +311,11 @@ void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
 			C->AddInstances(T, false, false);
 			Ism.Add(Nom, C);
 		}
-	for (const auto& V : Liste(O, TEXT("boites"))) Boite(Nombres(V), Porteur);
+	// dans la grande carte, pas de mur en travers de l'avenue : la route y arrive aux deux bouts
+	TSet<int32> Hors;
+	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("boites_hors_monde"))) Hors.Add(int32(V->AsNumber()));
+	int32 Rang = 0;
+	for (const auto& V : Liste(O, TEXT("boites"))) if (!Hors.Contains(Rang++)) Boite(Nombres(V), Porteur);
 	for (const auto& V : Liste(O, TEXT("lampes")))
 	{
 		const auto Q = V->AsObject();

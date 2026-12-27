@@ -536,9 +536,9 @@ def supprime_acteurs(niveau, garder):
     return len(paquets)
 
 
-def efface_blocs(ids):
-    """Retire les acteurs des blocs à refaire."""
-    voulus = tuple(f"socle_{i}_" for i in ids)
+def efface_blocs(ids, zones=()):
+    """Retire les acteurs des blocs à refaire et les maillages des zones qui ont changé de place."""
+    voulus = tuple(f"socle_{i}_" for i in ids) + tuple(f"socle_fixe_zone_{z}_" for z in zones)
     return supprime_acteurs(NIVEAU, lambda d: not str(d.get_editor_property("label")).startswith(voulus))
 
 
@@ -686,6 +686,12 @@ def fixes():
             acteurs().spawn_actor_from_class(classe, unreal.Vector(0, 0, 0)).set_actor_label("socle_fixe_" + nom)
 
 
+def places_des_zones():
+    """{zone: ce qui décide de la pose de ses maillages}, à comparer au dernier état posé."""
+    return {i: json.dumps([z.get(k) for k in ("u", "v", "z", "cap", "maillages")], sort_keys=True)
+            for i, z in lire(PROJET / "Data" / "zones.json", {"zones": {}})["zones"].items() if z.get("actif") and z.get("maillages")}
+
+
 def zones_posees():
     """Maillages des zones faites à part (Data/zones.json), posés à leur place ; le reste d'une zone est posé en jeu par son greffon.
     Les points (u, v) sont dans le repère de la ville, cap en degrés, sens direct."""
@@ -716,6 +722,7 @@ def zones_posees():
                 c.set_editor_property("cast_shadow", False)
             n += 1
         log("zone", ident, ":", n, "maillages posés")
+    ETAT["zones"] = places_des_zones()
 
 
 def regle_lointains():
@@ -777,8 +784,10 @@ def niveau():
     a_faire = [i for i in a_faire if i not in set(attente)]
     partis = [i for i in ETAT["blocs"] if i not in MAN["blocs"]]
     refaits = [] if neuf else partis + a_faire          # y compris les restes d'une pose interrompue
-    if refaits:
-        log("acteurs retirés :", efface_blocs(refaits))
+    places, avant = places_des_zones(), ETAT.get("zones", {})
+    changees = [] if neuf else [i for i in sorted(set(places) | set(avant)) if places.get(i) != avant.get(i)]
+    if refaits or changees:                            # une zone déplacée ou retirée : ses anciens maillages partent aussi
+        log("acteurs retirés :", efface_blocs(refaits, changees), "; zones à reposer :", changees)
     elif not neuf:
         les.load_level(NIVEAU)
     for i in partis:

@@ -1,12 +1,16 @@
 // Zone montagneuse (carte L_Montagne) : le niveau ne porte que le terrain, les eaux et le ciel ; la forêt, les rochers, les bâtiments,
 // la vie, les sons et l'heure du jour sont posés au démarrage d'après Data/montagne (tools/montagne_plan.py). Voir docs/MONTAGNE.md.
+// Dans la grande carte L_Monde (zone « montagne » de Data/zones.json) : mêmes données posées à la place dite, étalées sur plusieurs images
+// à l'approche et retirées au loin ; le soleil, le ciel, l'heure, l'exposition et les réglages de console restent ceux de la ville ; pas de passages.
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
 #include "GameFramework/Actor.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "Templates/Function.h"
 #include "VCVehicule.h"
+#include "VCZones.h"
 #include "VCMontagne.generated.h"
 
 class ACameraActor;
@@ -24,6 +28,7 @@ class USkeletalMeshComponent;
 class USkyLightComponent;
 class UStaticMeshComponent;
 class SWidget;
+struct FStreamableHandle;
 
 /** Acteur vide qui porte des composants posés à l'exécution. */
 UCLASS()
@@ -63,6 +68,11 @@ struct FVCMontTronc { FVector P; float R; };
 /** Une feuille qui tombe (autour de la caméra, sous les arbres). */
 struct FVCMontFeuille { FVector P = FVector::ZeroVector; float Sol = 0.f, V = 70.f, Phase = 0.f, Taille = 1.f, Age = 0.f; bool bVive = false; };
 struct FVCMontFumee { FVector P; int32 N = 0; };
+/** Le lac, dans le plan (m) : « lac » de montagne.json. Une ellipse (x, y, cap en degrés, demi-axes a et b), ou le contour s'il est donné ;
+    z est le niveau de l'eau. Par défaut, le lac de la carte à part (tools/montagne_plan.py, LAC), un peu élargi. */
+struct FVCMontLac { double X = 170.0, Y = -20.0, Cap = 12.0, A = 300.0, B = 180.0, Z = 0.0; TArray<FVector2D> Contour; };
+/** D'où l'on cherche le sol (altitudes du plan, m) : « recherche_sol » de montagne.json. */
+struct FVCMontRecherche { double Arrivee = 66.0, Haut = 130.0, Bas = -20.0; };
 
 UCLASS()
 class VCMONTAGNE_API UVCMontagneSousSysteme : public UTickableWorldSubsystem
@@ -88,9 +98,29 @@ public:
 
 private:
 	static FVector Ue(double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); }
-	static FVector Plan(const FVector& P) { return FVector(P.X / 100.0, -P.Y / 100.0, P.Z / 100.0); }
+	/** Plan de la zone (m) -> monde (cm) ; Ue reste le repère du porteur, où sont posés les composants. */
+	FVector Monde(double X, double Y, double Z) const { return Zone.Monde(Ue(X, Y, Z)); }
+	/** Monde (cm) -> plan de la zone (m). */
+	FVector Plan(const FVector& P) const { const FVector L = Zone.Local(P); return FVector(L.X / 100.0, -L.Y / 100.0, L.Z / 100.0); }
+
+	// pose et retrait : tout de suite sur sa carte, étalés sur plusieurs images dans la grande carte
+	void Poser();
+	void Retirer();
+	void Precharger(const FJsonObject& O);
+	void Etaler(TFunction<void()> F);
+	void ParElement(const FJsonObject& O, const TCHAR* Nom, TFunction<void(const TSharedPtr<FJsonValue>&)> F);
+	void Avancer(double Budget);
+	void Vider(double Budget);
+	void TickHeureMonde(float Nuit);
+	void Ombrer(float IL);
+	void TickNappes(bool bMeteo);
+	void TickLampes(float Nuit, float Soir);
+	void TickDedans();
+	void TickCouvert();
 
 	void PoserForet();
+	void PoserLot(const FString& Fichier, const FString& Nom);
+	void PoserBoites(const FJsonObject& O);
 	void PoserDecor(const FJsonObject& O);
 	void PoserVie(const FJsonObject& O);
 	UStaticMeshComponent* Piece(const FString& Nom, USceneComponent* Parent, const FTransform& T);
@@ -116,6 +146,7 @@ private:
 	UPROPERTY() TObjectPtr<AVCMontagnePorteur> Porteur;
 	UPROPERTY() TObjectPtr<ACameraActor> Cam;
 	UPROPERTY() TObjectPtr<APostProcessVolume> Etalon;
+	UPROPERTY() TObjectPtr<APostProcessVolume> Ombrage;          // grande carte : sous les arbres, sans toucher à l'exposition du monde
 	UPROPERTY() TObjectPtr<UMaterialParameterCollection> MpcVille;
 	UPROPERTY() TArray<TObjectPtr<UBoxComponent>> Troncs;
 	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Embrun;
@@ -153,7 +184,18 @@ private:
 	float Couvert = 0.f, RoueA = 0.f, Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f, TTronc = 0.f;
 	int32 NbCopies = 0;
 	FVector Sur = FVector::ZeroVector;          // dernière position au sec
+	FVCMontLac Lac;
+	FVCMontRecherche Recherche;
 	FString InviteF;
+
+	FVCZone Zone;                                       // sur sa carte : identité ; dans la grande carte : la place de Data/zones.json
+	TSharedPtr<FJsonObject> Donnees;                    // montagne.json, gardé tant que la zone est posée
+	TArray<TFunction<void()>> AFaire;                   // les étapes de pose qui restent
+	int32 Rang = 0;
+	TSharedPtr<FStreamableHandle> Prepare;              // maillages, personnages et sons chargés en tâche de fond
+	TArray<TWeakObjectPtr<AActor>> ARetirer;            // acteurs qu'on vide image après image
+	TSet<FString> Decouverts;                           // lieux déjà nommés, gardés quand la zone est retirée
+	bool bEtale = false, bIllisible = false, bReglages = false, bAnnonce = false;
 
 	// essai automatique (-VCMontagneEssai=dossier)
 	struct FVue { FString Nom, Action, Cmd; FVector P; float Cap = 0, Tangage = 0, Heure = 10, Champ = 70, Duree = 4, Pluie = -1; };

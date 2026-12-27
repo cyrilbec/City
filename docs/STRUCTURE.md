@@ -102,7 +102,7 @@ Ce qui distingue la grande carte de la carte à part du quartier (`tools/gd_abor
 - `gd_monde_bouts` (pentes aux deux bouts et lit de pavés sous les rails) n'est posé que dans `L_Monde`, par `unreal/scripts/socle.py`
   (« maillages » de la fiche).
 
-**À faire avant ou pendant l'import** : compiler `VCGarden` (modification posée le 27/12, pas encore compilée ; sans elle, rien ne casse, mais la grande carte
+**À faire avant ou pendant l'import** : `VCGarden` est compilé avec sa modification (27/12 ; sans elle, rien ne casse, mais la grande carte
 garde la dalle qui dépasse et les murs en travers) ; `blender -b --factory-startup -P tools/gd_export.py` puis `python unreal/scripts/garden.py` ;
 importer les maillages `gd_rue`, `gd_herbe_loin`, `gd_monde_bouts` ; puis la carte, `zones-unreal` et le socle.
 

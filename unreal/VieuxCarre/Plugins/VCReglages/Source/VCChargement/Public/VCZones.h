@@ -6,6 +6,8 @@
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
@@ -56,6 +58,20 @@ namespace VCZones
 			Z.Emprise = FBox2D(FVector2D((*E)[0]->AsNumber(), (*E)[1]->AsNumber()), FVector2D((*E)[2]->AsNumber(), (*E)[3]->AsNumber()));
 		(*Q)->TryGetNumberField(TEXT("rayon"), Z.Rayon);
 		return true;
+	}
+
+	/** Donne aux matières d'une zone sa place (collection « Origine » et « Axe », unreal/scripts/repere_zone.py). Sur sa carte, rien à écrire :
+	 *  les valeurs par défaut de la collection sont l'identité. Chaque monde a ses propres valeurs : la carte à part n'est pas touchée. */
+	inline void Placer(UWorld& W, const TCHAR* Collection, const FVCZone& Z)
+	{
+		if (!Z.bMonde) return;
+		const UMaterialParameterCollection* C = LoadObject<UMaterialParameterCollection>(nullptr, Collection, nullptr, LOAD_NoWarn | LOAD_Quiet);
+		UMaterialParameterCollectionInstance* I = C ? W.GetParameterCollectionInstance(C) : nullptr;
+		if (!I) { UE_LOG(LogTemp, Warning, TEXT("zone : collection de matières absente, %s (voir repere_zone.py)"), Collection); return; }
+		const FVector O = Z.T.GetLocation();
+		const double A = FMath::DegreesToRadians(Z.T.Rotator().Yaw);
+		I->SetVectorParameterValue(TEXT("Origine"), FLinearColor(float(O.X), float(O.Y), float(O.Z), 0.f));
+		I->SetVectorParameterValue(TEXT("Axe"), FLinearColor(float(FMath::Cos(A)), float(FMath::Sin(A)), 0.f, 0.f));
 	}
 
 	/** Ce monde concerne-t-il la zone ? Sa propre carte (`Carte`, place d'origine) ou la grande carte (place de Data/zones.json). */

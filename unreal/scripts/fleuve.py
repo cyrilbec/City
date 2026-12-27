@@ -5,7 +5,9 @@
 
 Incrémental : un maillage n'est réimporté que si son FBX a changé (out/fleuve/ue/importes.json), un maître que s'il manque.
 Ne touche à rien hors de /Game/Fleuve : les maîtres et les matières du bayou sont lus, jamais refaits.
-Le décor, la vie et les collisions ne sont pas dans le niveau : le plugin VCFleuve les pose d'après Data/fleuve/fleuve.json."""
+Le décor, la vie et les collisions ne sont pas dans le niveau : le plugin VCFleuve les pose d'après Data/fleuve/fleuve.json.
+Les matières lisent la position « dans le plan du quartier » (repere_zone.py, collection MPC_Fleuve) : le quartier peut être déplacé et tourné.
+« matiere_sol » de fleuve.json (facultatif) : crete_z, crete_fondu (crête de digue blanchie, m) eau_z (niveau de l'eau, m, lu par VCFleuve) et courant (+1 : vers +x du plan ; -1 : vers -x)."""
 import json
 import os
 import sys
@@ -17,6 +19,7 @@ import unreal
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
 from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+from repere_zone import Repere  # noqa: E402
 
 UE = RACINE / "out" / "fleuve" / "ue"
 DATA = RACINE / "unreal" / "VieuxCarre" / "Data" / "fleuve"
@@ -27,6 +30,8 @@ SMO = unreal.MaterialShadingModel
 ENV = os.environ
 FORCER = ENV.get("VC_FORCER_MAT") == "1"
 PLUIE = "/Game/Meteo/MPC_Meteo"
+MPC = f"{MAT}/MPC_Fleuve"                                   # place du quartier (identité sur sa carte ; VCFleuve l'écrit dans la grande carte)
+SOL = dict(crete_z=3.3, crete_fondu=.9, courant=1.)         # valeurs de « matiere_sol » quand fleuve.json n'en dit rien
 T0 = time.time()
 
 
@@ -96,7 +101,8 @@ def maitre_sol():
     """Herbe, terre battue, terre de labour et boue, mêlées d'après la couleur de sommet (R champ, G terre, B boue) ; flaques à la pluie."""
     t = photos(dict(H="leafy_grass", D="park_dirt", B="brown_mud_03"))
     m, g = nouveau("M_FSol")
-    WP = g.poswm()
+    R = Repere(g, MPC)
+    WP, CP = R.position(), R.camera()
     uv = g.app(WP.x, WP.y * -1.0)
     M = g.colsommet()
     n = g.custom(BRUIT + "float2 p=WP.xy; return float4(s.n(p*.0006)*.6+s.n(p*.0043)*.4, s.n(p*.011+7)*.6+s.n(p*.063)*.4, s.n(p*.0021+31)*.65+s.n(p*.019)*.35, s.n(p*.21));", dict(WP=WP), 4, "taches")
@@ -116,7 +122,8 @@ return float3(smoothstep(.56,.72,a), smoothstep(.58,.78,b), smoothstep(.70,.82,c
     # chemins et accotements : gravier gris-beige semé de coquilles ; en crête de digue, presque blanc
     terre = gris(T("DC", "color", 270.)) * g.lerp((1.02, .97, .86), (1.30, 1.25, 1.12), n.b) * g.lerp(.86, 1.12, v.r)
     coq = g.custom(BRUIT + """float2 p=WP.xy; float h=s.h(floor(p/3.1)); float proche=saturate(1-length(CP-WP)/2500.);
-return float2(step(.90,h)*proche + .08*(1-proche), saturate((WP.z-330)/90.));""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 2, "coquilles")
+return float2(step(.90,h)*proche + .08*(1-proche), saturate((WP.z-Z)/F));""",
+                   dict(WP=WP, CP=CP, Z=g.sp("CreteZ", SOL["crete_z"] * 100), F=g.sp("CreteFondu", SOL["crete_fondu"] * 100)), 2, "coquilles")
     terre = g.lerp(terre, (.40, .37, .30), coq.r * .65)
     terre = g.lerp(terre, terre * 1.5 + (.09, .085, .07), coq.g_)
     herbe = g.lerp(herbe, terre * .85, v.b * .22)
@@ -128,7 +135,7 @@ float loin=saturate(1-length(CP-WP)/45000.);
 float paille=smoothstep(.55,.75,s.n(float2(p.x*.0011,p.y*.0093)+7)*.65+s.n(p*.011)*.35);
 float herbes=smoothstep(.58,.74,s.n(p*.0019+23)*.6+s.n(p*.013)*.4);
 float parcelle=s.h(floor(float2(p.x*.00012+.5,p.y*.000065)));
-return float4(lerp(1.0, lerp(.66,1.22,smoothstep(.15,.85,r)), .35+.65*loin), paille, herbes, parcelle);""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 4, "sillons")
+return float4(lerp(1.0, lerp(.66,1.22,smoothstep(.15,.85,r)), .35+.65*loin), paille, herbes, parcelle);""", dict(WP=WP, CP=CP), 4, "sillons")
     champ = gris(T("BC", "color", 290.)) * g.lerp((.62, .54, .43), (.98, .88, .72), n.r) * g.lerp(.80, 1.20, s_.a)          # limon gris-beige
     champ = g.lerp(champ, gris(T("HC", "color", 250.)) * (.66, .52, .22), s_.g_ * .65)
     champ = g.lerp(champ, herbe * .85, s_.b * .8)
@@ -153,7 +160,7 @@ float e=min(min(fc.x,1-fc.x)*14000., min(fc.y,1-fc.y)*23000.);
 t=lerp(t, float3(.060,.095,.025), 1-smoothstep(550,750,e));
 t=lerp(t, float3(.030,.034,.022), 1-smoothstep(180,300,e));
 float loin=saturate(smoothstep(57000,59500,p.y)+smoothstep(124500,127000,abs(p.x))*step(-6000,p.y));
-return float4(t, loin);""", dict(WP=WP, CP=X(g, g.n(unreal.MaterialExpressionCameraPositionWS))), 4, "damier")
+return float4(t, loin);""", dict(WP=WP, CP=CP), 4, "damier")
     champ = g.lerp(champ, pc.rgb, g.lerp(0.0, .35, s_.b))
     boue = T("BC", "color", 410.) * (.50, .40, .28)
     kc = g.sat(M.r * 1.15 + (n.g_ - .5) * .5)
@@ -180,7 +187,7 @@ def maitre_route():
     """Vieux bitume rapiécé, ligne médiane effacée, accotements de coquilles et de terre. UV : u en travers (0 à 1), v le long (m)."""
     t = photos(dict(A="asphalt_02", L="aerial_asphalt_01", D="park_dirt"))
     m, g = nouveau("M_FRoute")
-    WP = g.poswm()
+    WP = Repere(g, MPC).position()
     uv = g.app(WP.x, WP.y * -1.0)
     U = g.uv()
     a = g.tex("Asphalte", t["AC"], "color", uv / 290.)
@@ -220,12 +227,15 @@ return float4(acc, ligne, roues*(1-acc), saturate(piece*.85+fis)) ;""", dict(U=U
 
 
 def maitre_fleuve():
-    """Le Mississippi : eau brune chargée, courant vers l'est, remous, traînées d'écume et de débris, reflets."""
+    """Le Mississippi : eau brune chargée, courant vers l'est (du monde), remous, traînées d'écume et de débris, reflets."""
     m, g = nouveau("M_FFleuve", tangent_space_normal=False)
-    WP = g.poswm()
+    R = Repere(g, MPC)                                       # le courant suit le plan : il tourne avec le quartier
+    WP, CP = R.position(), R.camera()
     T = X(g, g.n("Time"))
-    CP = X(g, g.n(unreal.MaterialExpressionCameraPositionWS))
-    c = g.custom(BRUIT + """float2 p=WP.xy*.01; float2 q=p-float2(T*.85,0);
+    # « Courant » : +1, l'eau va vers +x du plan (carte à part) ; -1, vers -x (plan calé, tourné de 180°). Toute l'eau est alors
+    # retournée d'un demi-tour (position, puis normale) : dérive, remous, clapot, écume et zones ventées
+    Sens = g.sp("Courant", 1.)
+    c = g.custom(BRUIT + """float2 p=WP.xy*.01*Sens; float2 q=p-float2(T*.85,0);
 float w=s.n(q*.021)*.6+s.n(q*.057)*.4;
 float2 q2=q+float2(s.n(q*.035+3),s.n(q*.035+9))*14;
 float a=s.n(q2*float2(.018,.075))*.65+s.n(q2*float2(.05,.21))*.35;
@@ -237,8 +247,8 @@ float tr=smoothstep(.71,.79,s.n(q2*float2(.022,.33)))*smoothstep(.55,.75,s.n(q*.
 float gr=smoothstep(.55,.8,s.n(q*2.1)*.6+s.n(q*5.3)*.4);
 float e=tr*gr*saturate(1-length(CP-WP)/22000.);
 col=lerp(col, float3(.30,.24,.15), e*.8);
-return float4(col, e);""", dict(WP=WP, T=T, CP=CP), 4, "eau brune")
-    n = g.custom(BRUIT + """float2 p=WP.xy*.01; float d=length(CP-WP);
+return float4(col, e);""", dict(WP=WP, T=T, CP=CP, Sens=Sens), 4, "eau brune")
+    n = g.custom(BRUIT + """float2 p=WP.xy*.01*Sens; float d=length(CP-WP);
 float2 q=p-float2(T*.85,0);
 float2 n=s.g(q*.11+float2(0,T*.04))*.022 + s.g(q*.31+float2(T*.11,-T*.07))*.020*saturate(1-d/30000.)
  + s.g(q*.93+float2(-T*.35,T*.22))*.014*saturate(1-d/9000.) + s.g(q*2.9+float2(T*.8,T*.5))*.007*saturate(1-d/2500.);
@@ -246,10 +256,10 @@ float2 t=q*.043; float r=s.n(t+s.n(t*2.3)*1.3); n+=s.g(q*.55)*smoothstep(.55,.85
 n*=(1.0+2.4*P)*(.55+.9*s.n(q*.006+T*.02));
 n*=lerp(.35,2.2,smoothstep(.35,.75,s.n(q*float2(.0022,.0093)+11)*.6+s.n(q*float2(.008,.031))*.4));
 if(P>.01){ float2 c=floor(p/.3); float2 o=frac(p/.3)-.5; float h=s.h(c); float f=frac(T*1.4+h); float dd=length(o)-f*.5; n+=normalize(o+1e-4)*sin(dd*40)*exp(-abs(dd)*22)*(1-f)*.3*P*saturate(1-d/3000.); }
-return normalize(float3(-n,1));""", dict(WP=WP, T=T, CP=CP, P=pluie(g)), 3, "courant")
+return normalize(float3(-n*Sens,1));""", dict(WP=WP, T=T, CP=CP, Sens=Sens, P=pluie(g)), 3, "courant")
     g.sortie("base", c.rgb)
-    g.sortie("normal", n)
-    ventee = g.custom(BRUIT + "float2 q=WP.xy*.01-float2(T*.85,0); return smoothstep(.45,.72,s.n(q*float2(.0022,.0093)+11)*.6+s.n(q*float2(.008,.031))*.4);", dict(WP=WP, T=T), 1, "risees")
+    g.sortie("normal", R.vers_monde(n))
+    ventee = g.custom(BRUIT + "float2 q=WP.xy*.01*Sens-float2(T*.85,0); return smoothstep(.45,.72,s.n(q*float2(.0022,.0093)+11)*.6+s.n(q*float2(.008,.031))*.4);", dict(WP=WP, T=T, Sens=Sens), 1, "risees")
     g.sortie("rug", g.lerp(g.lerp(g.sp("Rugosite", .10), .34, ventee), .7, c.a))
     g.sortie("specular", g.lerp(.34, .22, ventee))
     g.sortie("metal", 0.)
@@ -270,7 +280,8 @@ return o*A;"""
 def maitre_canne():
     """Canne à sucre : deux verts tirés par pied, base jaunie et assombrie (le champ a de la profondeur), nervure claire, vagues de vent."""
     m, g = nouveau("M_FCanne", shading_model=SMO.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
-    WP = g.poswm()
+    R = Repere(g, MPC)
+    WP = R.position()
     T = X(g, g.n("Time"))
     r = X(g, g.n(unreal.MaterialExpressionPerInstanceRandom))
     lp = X(g, g.n(unreal.MaterialExpressionLocalPosition, local_origin=unreal.LocalPositionOrigin.INSTANCE))
@@ -286,7 +297,7 @@ def maitre_canne():
     g.sortie("sss", g.vp("Lum", (.35, .45, .08)) * c * g.sp("Travers", 1.2) * 2.2)
     g.sortie("rug", g.lerp(g.sp("Rugosite", .45), .2, pl))
     g.sortie("specular", .28)
-    g.sortie("wpo", g.custom(VENT, dict(LP=lp, WP=WP, T=T, R=r, P=pl, A=g.sp("Balance", 1.0)), 3, "vent"))
+    g.sortie("wpo", R.vers_monde(g.custom(VENT, dict(LP=lp, WP=WP, T=T, R=r, P=pl, A=g.sp("Balance", 1.0)), 3, "vent")))
     fini(m)
     return m
 
@@ -301,7 +312,7 @@ def maitre_couchant():
     S = scene(unreal.SceneTextureId.PPI_POST_PROCESS_INPUT0)
     code = """float3 c=S.rgb; const float3 Y=float3(.3,.59,.11);
 if(Z > 1.5e6) return c;                                         // le ciel
-float eau=1-smoothstep(-43.0, -40.0, WP.z);                     // le fleuve et les fossés sont à -45 cm
+float eau=1-smoothstep(Eau+2.0, Eau+5.0, WP.z);                 // le fleuve et les fossés sont au niveau « Eau » (cm)
 float l=dot(c,Y); float3 b=max(Base.rgb, .006); float3 t=b/max(dot(b,Y), .02);
 float3 sombre=l*Ombre*lerp(float3(1,1,1), t, Teinte)*float3(.93,.97,1.12) + c*Reste;
 float loin=smoothstep(25000.0, 250000.0, Z);                    // au loin, la brume garde un peu de la couleur du ciel
@@ -309,7 +320,7 @@ sombre*=lerp(1.0, .62, smoothstep(1500.0, 12000.0, Z));          // en silhouett
 sombre=lerp(sombre, c*.45, loin*.6);
 sombre=lerp(sombre, c, smoothstep(.9, 2.6, l));                 // lampes, fenêtres éclairées, éclats
 return lerp(c, sombre, Force*(1-eau));"""
-    g.sortie("emis", g.custom(code, dict(S=S, Base=scene(unreal.SceneTextureId.PPI_BASE_COLOR), Z=scene(unreal.SceneTextureId.PPI_SCENE_DEPTH).r, WP=g.poswm(),
+    g.sortie("emis", g.custom(code, dict(S=S, Base=scene(unreal.SceneTextureId.PPI_BASE_COLOR), Z=scene(unreal.SceneTextureId.PPI_SCENE_DEPTH).r, WP=g.poswm(), Eau=g.sp("NiveauEau", -45.),
                                          Force=g.sp("Force", 0.), Ombre=g.sp("Ombre", .27), Teinte=g.sp("Teinte", .85), Reste=g.sp("Reste", .06)), 3, "couchant"))
     MEL.recompile_material(m)
     EAL.save_loaded_asset(m)
@@ -329,6 +340,7 @@ def materiaux():
         log("échecs du graphe :", ECHECS[-12:])
     R.update(tex=unreal.load_asset(f"{BAYOU}/M_BTexture"), uni=unreal.load_asset(f"{BAYOU}/M_BUni"), feuille=unreal.load_asset(f"{BAYOU}/M_BFeuille"))
     L = json.load(open(UE / "matieres.json", encoding="utf-8"))["matieres"]
+    sol = dict(SOL, **json.load(open(DATA / "fleuve.json", encoding="utf-8")).get("matiere_sol", {}))
     for n, d in L.items():
         ch = f"{MAT}/MI_{n}"
         mi = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(f"MI_{n}", MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
@@ -354,6 +366,10 @@ def materiaux():
                     a = importe(f, f.parent.name, q)
                     a and MEL.set_material_instance_texture_parameter_value(mi, "Tex" + q, unreal.load_asset(a))
             V("Teinte", d["teinte"]), S("Zoom", d["zoom"]), S("Crasse", d["crasse"]), S("Gris", d["gris"]), S("Rugosite", d["rug"] if d["rug"] > 0 else 1.), V("Canal", (1, 0, 0))
+        elif ge == "sol":
+            S("CreteZ", sol["crete_z"] * 100), S("CreteFondu", sol["crete_fondu"] * 100)
+        elif ge == "fleuve":
+            S("Courant", sol["courant"])
         elif ge == "uni":
             V("Couleur", d["c"]), S("Rugosite", d["rug"]), S("Metal", d["metal"]), S("Eclat", d["emis"] * .25)
         MEL.update_material_instance(mi)
