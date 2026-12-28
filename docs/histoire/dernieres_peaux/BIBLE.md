@@ -681,34 +681,42 @@ Une nuit dehors, quatre gestes au choix, dans l'ordre qu'on veut : **aérer** le
 
 ## 12. Deux scènes écrites en entier
 
+Elles donnent le ton de tout ce qui sera écrit ensuite. Chacune dit d'abord où elle se place, ce qu'Abel porte à ce moment, qui sait quoi, et ce qui est filmé.
+
 ### Scène 1, presque sans paroles : « Le plancher » (6.10)
 
-**Lieu** : Last Waltz Island, de Gull Stilts aux ruines du grand hôtel. **Heure** : une heure avant le coucher du soleil, jusqu'à la nuit. **Temps** : chaud, grand vent de mer tombant, ciel lavé par un grain passé.
+**Place dans le déroulé** : chapitre 6, pendant les quinze jours de l'apprêteur, quand le lougre de Celestino livre sa pêche à Gull Stilts ; avant ou après « Le sel » (6.9). **Lieu** : Last Waltz Island, de Gull Stilts aux ruines du grand hôtel. **Heure** : une heure avant le coucher du soleil, jusqu'à la nuit. **Temps** : chaleur d'été, vent de mer qui tombe, ciel lavé par un grain passé.
 
-*Ce qu'on voit.* Le lougre de Celestino touche le débarcadère de Gull Stilts. Le joueur porte les paniers de crevettes sur la passerelle. Les cabanes sont perchées à trois mètres sur des pieux ; les murs sont de planches brutes, mais les portes sont vitrées, à petits carreaux, et les rampes des escaliers sont des balustres tournés, peints en blanc.
+**Ce qu'il porte** : rien sur le dos, pour la première fois du jeu. Les années qu'Odile a retenues sont chez l'apprêteur, les autres sous la toile à Decima Point, le courant est resté sur le comptoir de Clovis. Il a la carabine, la boîte à tabac, son chapeau, les brodequins de Redjack.
 
-*Ce que fait le joueur.* Il pose le panier à la bascule. Mayeux pèse, paie Celestino, plaisante ; son regard passe sur le vieux qui porte les paniers, y revient une fois, et il ne dit rien. Le joueur n'a rien à faire là et le jeu le laisse libre. S'il s'approche d'un balustre, Abel pose la main dessus et la laisse une seconde de trop. Aucune réplique.
+**Qui sait quoi** : Celestino connaît son nom depuis 6.8, et rien de sa vie d'avant. Mayeux le reconnaît au débarcadère et se tait ; son offre viendra par un gamin (6.11). Abel ne sait pas que l'hôtel est tombé, ni que l'île a changé de nom.
 
-La cloche du village sonne l'heure, au bout de son mât. Abel tourne la tête avant le premier coup, comme quelqu'un qui sait qu'elle va sonner. C'était la cloche du dîner.
+**Ce qui est filmé** : un seul échange, à la fin, entre Celestino et Abel au bord du plancher, moins d'une minute. Tout le reste se joue manette en main, sans une réplique.
+
+*Le débarcadère.* Le lougre touche Gull Stilts. Le joueur porte les paniers de crevettes sur la passerelle. Les cabanes sont perchées à trois mètres sur des pieux ; les murs sont de planches brutes, mais les portes sont vitrées, à petits carreaux, et les rampes des escaliers sont des balustres tournés, peints en blanc.
+
+Le joueur pose le panier à la bascule. Mayeux pèse, paie Celestino comptant, pousse vers lui une bouteille que Celestino ne prend pas. Son regard passe sur le vieux qui porte les paniers, y revient une fois. Il ne dit rien. Le joueur n'a plus rien à faire là et le jeu le laisse aller. S'il s'approche d'un balustre, Abel pose la main dessus.
+
+La cloche du village sonne l'heure, au bout de son mât. Abel tourne la tête avant le premier coup.
 
 Un sentier de sable part vers l'est entre les oyats. Rien n'y invite, sauf deux cheminées de brique debout sur le ciel, à dix minutes, et un son : une note grave, tenue, qui vient et s'en va avec le vent.
 
-*En chemin.* Trois chevaux de bois sortent du sable jusqu'au poitrail. Le joueur peut s'arrêter ; Abel regarde, ne touche pas. Si le joueur insiste près d'un cheval, il lui retire un bernard-l'ermite du naseau et le pose par terre. La note vient de plus loin que les cheminées : dans la dune, au-delà, le cadre de fonte d'un piano de concert, planté de travers ; le vent passe dans ce qui reste des cordes.
+*En chemin.* Trois chevaux de bois sortent du sable jusqu'au poitrail ; un bernard-l'ermite loge dans un naseau. Le joueur peut s'arrêter. Abel regarde et ne touche pas. La note vient de plus loin que les cheminées : dans la dune, au-delà, le cadre de fonte d'un piano de concert, planté de travers ; le vent passe dans ce qui reste des cordes.
 
 *Le plancher.* Entre les deux cheminées, un parquet à ciel ouvert, à demi ensablé, grand comme une place de village. La mer l'a mouillé ; il renvoie tout le ciel, orange, puis rose. Des colonnes sont couchées dans l'eau, côté large. Des sternes sur les cheminées.
 
-Abel s'arrête au bord. Il ôte son chapeau. Le joueur a la main.
+Abel s'arrête au bord. Il ôte son chapeau. Il décroche la carabine de son épaule et l'appuie contre la brique, canon en l'air. Le joueur a la main.
 
 - S'il avance, le bois sonne creux sous les brodequins. Il marche jusqu'au milieu. Il regarde la cheminée de gauche, puis une place précise à côté, où il n'y a rien.
-- La touche qui sert à siffler est disponible. Si le joueur l'emploie, Abel siffle la valse, quatre mesures, et se tait net à la cinquième.
-- Si le joueur déplace le manche pendant qu'il siffle, Abel fait trois pas de valse, seul, raides, les bras à moitié levés autour de personne, et s'arrête, le pied en l'air, parce qu'un crabe lui passe dessous. Il le laisse passer. Il ne reprend pas.
+- La touche qui sert à siffler est disponible. Si le joueur l'emploie, Abel siffle la valse, quatre mesures, et se tait à la cinquième.
+- Si le joueur pousse le manche pendant qu'il siffle, Abel fait trois pas de valse, seul, raides, les bras à moitié levés. Au quatrième le souffle lui manque. Il s'arrête, les poings aux hanches, tourné vers la mer, comme il s'arrête dans les côtes. Il ne reprend pas.
 - Si le joueur ne fait rien, il reste au bord, chapeau à la main, jusqu'à ce que la couleur s'en aille.
 
 Il n'y a rien à ramasser. Le jeu ne propose aucun objet.
 
 Au crépuscule, loin à la pointe ouest, une petite lumière s'allume au ras de l'eau : une femme hisse un fanal sur un poteau. Abel la regarde faire, remet son chapeau.
 
-Celestino est venu le chercher. Il est au bord du plancher, il ne monte pas dessus. Il attend un moment.
+*L'échange filmé.* Celestino est venu le chercher. Il est au bord du plancher, il ne monte pas dessus. Il voit la carabine contre la cheminée. Il attend.
 
 CELESTINO. — Tu connaissais ?
 
@@ -720,17 +728,23 @@ ABEL. — Quel nom ?
 
 CELESTINO. — L'île. Last Waltz.
 
-Abel regarde ses pieds, le plancher, la place à côté de la cheminée.
+Abel regarde le plancher, la place à côté de la cheminée.
 
 ABEL. — Non. La dernière, c'était en quatre-vingt-dix-huit.
 
-Il descend du plancher. Celestino ne demande rien. Ils rentrent par la plage ; le piano tient sa note derrière eux. Au camp de ce soir-là, le geste « siffler » a disparu de la liste, et il ne revient pas avant l'épilogue.
+Il descend du plancher et reprend la carabine. Celestino ne demande rien. Ils rentrent par la plage ; le piano tient sa note derrière eux. À partir de ce soir, la touche qui sert à siffler ne répond plus. Elle revient dans l'épilogue.
 
 ### Scène 2, une rencontre : « La boutique » (6.3)
 
-**Lieu** : un atelier de pelleterie dans une rue du Vieux Carré, à l'étage sur cour ; une pièce longue, deux fenêtres, une table de coupe, des formes de carton pendues, une machine à fourrure, des sacs de camphre. **Heure** : dix heures du matin. **Temps** : chaleur de plomb, volets mi-clos, un ventilateur qui tourne lentement.
+**Place dans le déroulé** : chapitre 6, après le premier ban (6.1), dans l'ordre que le joueur veut avec le cimetière (6.2) et le perron (6.4). **Lieu** : un atelier de pelleterie dans une rue du Vieux Carré, à l'étage sur cour ; une pièce longue, deux fenêtres, une table de coupe, des formes de carton pendues, une machine à fourrure, des sacs de camphre. **Heure** : dix heures du matin. **Temps** : chaleur de plomb, volets mi-clos, un ventilateur qui tourne lentement.
 
-*Ce qu'on voit d'abord.* De dos, une jeune femme en tablier gris, debout à la table, qui épingle une peau de rat musqué sur une planche. Elle sifflote entre ses dents. Le joueur reconnaît l'air avant de la voir de face ; Abel s'est arrêté dans la porte et ne respire plus.
+**Ce qu'il porte** : la toile cirée, et dedans plus que des années, entre cinq et quinze selon la route, l'hermine de 1925 comprise ; plusieurs sont trouées par les mites du chêne (5.5). Plus une seule peau courante. La chemise d'Azélie, le foulard bleu, la carabine, et le feutre s'il n'est pas encore passé par Bayou Oldbank (le chapeau de latanier sinon).
+
+**Qui sait quoi** : Odile ne sait ni qui il est ni ce qu'il a été. Philomène, que le joueur l'ait vue avant ou non, ne lui a rien dit. Lui a lu le télégramme au bac : il sait qu'elle ne veut ni de lui ni de ses peaux.
+
+**Ce qui est filmé** : trois échanges courts, à deux. L'entrée, jusqu'à « Mettez-les là ». Le verdict, de « Vous les avez tannées vous-même » à « Non ». Le nom, de « Elle fait quelle taille » au reçu. Entre eux le joueur a la main : il pose les années une à une, puis, pendant qu'elle trie, il peut marcher dans l'atelier. La fin, dans la cour, se joue manette en main.
+
+*L'entrée.* Dans l'escalier, avant la porte, Abel décroche la carabine et l'appuie contre le mur du palier. De dos, une jeune femme en tablier gris, debout à la table, épingle une peau de rat musqué sur une planche. Elle sifflote entre ses dents. Le joueur reconnaît l'air avant de la voir de face. Abel s'est arrêté dans la porte.
 
 ODILE, *sans se retourner, en anglais*. — C'est fermé aux livraisons le matin, il faut passer par la cour.
 
@@ -742,9 +756,11 @@ ODILE. — Pardon. Monsieur ?
 
 ODILE. — Mettez-les là. Pas sur le drap, il est propre.
 
-*Ce que fait le joueur.* Il défait la toile cirée et pose les années sur la table, une par une, dans l'ordre qu'il veut. Elle ne regarde pas les étiquettes ; elle regarde le cuir. Elle prend la première, la retourne, la plie près de son oreille pour l'entendre craquer. Puis elle la porte à sa bouche et souffle dans le poil, un coup sec, en écartant du pouce.
+*Le joueur a la main.* Il défait la toile cirée et pose les années sur la table, une par une, dans l'ordre qu'il veut. Elle ne regarde pas les étiquettes ; elle regarde le cuir. Elle prend la première, la retourne, la plie près de son oreille pour l'entendre craquer. Puis elle la porte à sa bouche et souffle dans le poil, un coup sec, en écartant du pouce.
 
-Abel regarde ailleurs. La fenêtre.
+Abel regarde la fenêtre.
+
+*Le verdict.*
 
 ODILE. — Vous les avez tannées vous-même.
 
@@ -754,7 +770,7 @@ ODILE. — Ça se voit. C'est bien fait. *(Elle en prend une autre.)* C'est vieu
 
 ABEL. — Il y en a de vieilles.
 
-ODILE. — Celle-ci a vingt ans, je dirais. Le cuir est brûlé. Si je la mouille pour la tendre, elle part en dentelle. *(Elle la repose avec douceur, comme on repose quelque chose à quelqu'un.)* On vous l'a déjà dit ?
+ODILE. — Celle-ci a vingt ans, je dirais. Le cuir est brûlé. Si je la mouille pour la tendre, elle part en dentelle. *(Elle la repose à plat, le poil dessus.)* On vous l'a déjà dit ?
 
 ABEL. — Tout le long.
 
@@ -770,31 +786,37 @@ ODILE. — Elle a de la chance.
 
 ABEL. — Non.
 
-Elle lève les yeux, attend une suite. Il n'y en a pas. Elle retourne aux peaux et les trie en deux tas, vite, du bout des doigts.
+Elle lève les yeux, attend une suite. Il n'y en a pas.
 
-ODILE. — Celles-ci tiendront, si on les fait apprêter. Celles-là, je n'en ferai rien. Gardez-les si vous y tenez, mais salez-les, ou elles tourneront avant la fin du mois. Avec les bonnes… *(Elle compte ; le résultat dépend du ballot : un liseré, un col, une étole, une pèlerine.)* Il faudra doubler. Vous n'auriez pas du frais ? Du rat, du vison, n'importe quoi de cette année ?
+*Le joueur a la main.* Elle trie en deux tas, vite, du bout des doigts. Il peut rester devant la table ou marcher : le mannequin, la machine, les formes pendues. Où qu'il soit, Abel revient se placer à la fenêtre quand elle parle.
+
+ODILE. — Celles-ci tiendront, si on les fait apprêter. Celles-là, je n'en ferai rien : le cuir, et puis les mites. Gardez-les si vous y tenez, mais salez-les, ou elles tourneront avant la fin du mois. L'apprêteur est au port, à la maison de fourrures. Il garde une peau sur cinq, c'est l'usage ; pour dix dollars il vous les rend toutes. Quinze jours. Avec ce qui reviendra… *(Elle compte ; le résultat dépend du ballot : un liseré, un col, une étole, une pèlerine s'il paie l'apprêt en dollars.)* Il faudra doubler. Vous n'auriez pas du frais ? Du rat, du vison, n'importe quoi de cette année ?
 
 ABEL. — J'en trouverai.
 
-ODILE. — Et des boutons, je n'en ai que d'os. Pour un mariage, de la nacre, ce serait mieux. Les Dalmates d'en face en taillent. *(Elle écrit sur un carnet.)* L'apprêteur est au port, derrière la gare. Dites que c'est pour l'atelier, il vous fera le prix. Quinze jours. C'est pour quand, la noce ?
+ODILE. — Et des boutons, je n'en ai que d'os. Pour un mariage, de la nacre, ce serait mieux. Les Dalmates d'en face en taillent. *(Elle écrit sur un carnet.)* C'est pour quand, la noce ?
 
 ABEL. — La fin de l'été.
 
-ODILE, *souriant pour la première fois*. — Comme moi. On sera deux à courir. Elle fait quelle taille, votre fille ?
+ODILE. — Comme moi. On sera deux à courir.
 
-Silence. Le ventilateur.
+*Le nom.*
+
+ODILE. — Elle fait quelle taille, votre fille ?
+
+Le ventilateur.
 
 ABEL. — Je sais pas.
 
 ODILE. — À peu près. Grande ? Petite ?
 
-Il la regarde. C'est la seule fois de la scène où il la regarde en face, et le joueur n'a pas la main.
+Il la regarde. C'est la seule fois de la scène où il la regarde en face.
 
 ABEL. — Comme vous. À peu près.
 
 ODILE. — Alors je la couperai sur moi. C'est plus simple. *(Elle note.)* Votre nom ?
 
-*Le joueur n'a pas de choix.* Un temps.
+*Le joueur n'a pas de choix.*
 
 ABEL. — Rudd. Jonas Rudd.
 
@@ -802,7 +824,7 @@ ODILE. — Vous venez du Nord, monsieur Rudd.
 
 ABEL. — De la montagne.
 
-ODILE, *en écrivant, d'une voix égale*. — J'ai connu quelqu'un qui y est allé.
+ODILE, *en écrivant*. — J'ai connu quelqu'un qui y est allé.
 
 *Le joueur choisit* : « Il en est revenu ? » / se taire.
 S'il demande :
@@ -811,56 +833,68 @@ ODILE. — Non. *(Elle déchire le reçu, le lui tend.)* Quinze jours, monsieur 
 
 S'il se tait, elle tend le reçu sans rien ajouter, et c'est lui qui dit : « Je ferai attention. »
 
-Il prend le reçu, le range dans la boîte à tabac, contre les lettres. Il rassemble les deux tas sans les mêler. Il sort. Dans l'escalier, on entend qu'elle a repris l'air, entre ses dents, à l'endroit exact où elle l'avait laissé.
+*La sortie, manette en main.* Il range le reçu dans la boîte à tabac, contre les lettres. Il rassemble les deux tas sans les mêler. Sur le palier il reprend la carabine. Dans l'escalier, on entend qu'elle a repris l'air, entre ses dents, à l'endroit où elle l'avait laissé.
 
 Il est dans la cour quand la fenêtre s'ouvre.
 
 ODILE. — Monsieur Rudd ! Votre chapeau.
 
-Elle le lui lance. Il l'attrape de la main gauche, celle où il manque deux bouts de doigts ; il manque de le lâcher, le rattrape contre lui. Elle rit, pas méchamment, et referme les volets.
+Elle le lance. Il l'attrape de la main gauche, celle où il manque deux bouts de doigts ; le chapeau lui échappe, il le rattrape contre lui. Elle referme les volets.
 
-*Après la scène.* Le carnet d'objectifs ne dit rien de ce qui vient de se passer. Il dit : « Du frais pour la doublure. De la nacre. Du sel. » C'est ce qui ouvre le sud-est de la carte, et le joueur y part avec trois courses à faire pour sa fille, données par elle.
+*Après la scène.* Le carnet d'objectifs ne dit rien de ce qui vient de se passer. Il dit : « L'apprêteur, au port. Du frais pour la doublure. De la nacre. Du sel. » C'est ce qui ouvre le sud-est de la carte : le joueur y part avec quatre courses à faire pour sa fille, données par elle.
 
 ## 13. Les contenus à multiplier
 
-Cinq genres que des agents peuvent écrire en série, à partir de cette bible et des fiches de zones.
+Cinq genres que des agents peuvent écrire en série. Le rappel qui suit et les rubriques de chaque genre doivent suffire, avec la fiche de la zone ; en cas de doute, la section citée fait foi.
+
+### Ce qu'il faut savoir avant d'en écrire un
+
+- **L'homme.** Abel Thibodeaux, 58 ans, cadien, bel homme âgé, bourru et poli. Il parle peu, court, de choses concrètes (le temps, le poil, les distances, les prix d'avant) et ne dit jamais ce qu'il sent. Il paie trop et explique ensuite qu'il a fait une affaire. Il ne mendie pas, ne ment pas sur une peau, ne lève pas la main sur les siens. Il a été chasseur de plumes et a un mort sur la conscience : il se bat mieux qu'un trappeur ne devrait, s'en garde, et n'en dit rien. Personne ne l'explique à sa place.
+- **Ce qu'il a dans le ballot, selon le chapitre.** Chapitres 1 et 2 : du courant et les vingt années. Chapitres 3 et 4 : du courant qui baisse, quinze années dont aucune ne se vend, et les quatre bonnes manquent (volées) jusqu'à l'Arche. Chapitre 5 : après l'épicerie, plus de courant, un castor pour le bac. Chapitre 6 : rien sur le dos ; les années retenues sont chez l'apprêteur, il ne dispose que des refusées, salées.
+- **Ce qui a cours.** Nord (Hautes montagnes, Monts, Fjords) : une courante paie presque tout. Passé le lac (chapitre 3) : il faut trouver preneur. À partir des Terres rouges : plus personne ne prend une courante, sauf les passeurs, le magasin de la mine et les maisons de fourrures du port. Le travail : une journée par lieu, pas davantage, et jamais pour ce qui s'achète au comptoir.
+- **Les prix.** Sac de vivres : deux courantes au Nord, trois autour du lac, une année plus bas. Un toit en pays mouillé, un péage, un bac : une courante ou une journée. Une courante vaut environ six dollars au Nord. Une année brûlée ne se vend pas (deux dollars au Nord, cinquante cents au Sud) : elle se donne, avec son étiquette, pour un sac, un toit ou un passage ; elle se coupe en doublure ; elle se sacrifie en emballage. L'hermine de 1925 ne se dépense jamais.
+- **Tuer.** Tout adulte créé ici peut mourir, sans remplaçant. Personne ne poursuit Abel : il n'y a ni shérif ni prime. La nouvelle le précède de bouche à oreille et le pays se ferme (on ne vend plus, on ne loge plus, le passeur tire sa barque). Dire chaque fois qui porte la nouvelle et quelle porte se ferme.
+- **Les enfants.** Jamais visés, jamais témoins d'une violence. Ce qui les menace est dit par un adulte, pas montré.
+- **Les liens.** Aucun nouveau lien avec Mayeux, Grice, Cobb ni la famille d'Odile : le pays est déjà petit. Après l'Arche, on ne revoit jamais Cobb ; on entend seulement ses histoires. Le whisky des Tull ne va pas plus loin que Mullet Harbor.
+- **La carte.** Lieu, communauté, métier, bêtes et saison viennent de la fiche de la zone (`docs/zones/`, `monde/zones/*/lieux.json`), sans rien y ajouter. Noms de personnes de la communauté du lieu.
+- **La forme.** Rien n'est filmé au-delà d'un échange à deux. Pas plus de six répliques, aucune de plus de deux phrases.
 
 ### Les trocs de route (une centaine)
 
-Quelqu'un a besoin d'une peau, ou Abel a besoin de quelque chose ; cela se règle en peaux, en travail ou pas du tout. **Rubriques** : zone et lieu ; qui (nom de sa communauté, métier, ce qu'il veut) ; ce qu'il demande ou offre ; les deux ou trois issues et leur prix ; la phrase d'Abel après coup ; ce que la zone en retient.
+Quelqu'un a besoin d'une peau, ou Abel a besoin de quelque chose ; cela se règle en peaux, en travail ou pas du tout. **Rubriques** : chapitre, zone et lieu ; qui (nom, communauté, métier, ce qu'il veut sans rapport avec Abel) ; ce qu'il demande ou offre ; ce qui a cours ici (courant, journée de travail du lieu, année donnée) et le prix au barème ; les deux ou trois issues, avec ce que chacune ôte au ballot ; la phrase d'Abel après coup ; ce que la zone en retient ; ce qui change si la nouvelle d'une mort l'a précédé.
 
-- *Monts de la Brume, gué sous Lakehead Forge.* Mrs. Opal Greer, veuve, voudrait une hermine pour border le bonnet de baptême d'un petit-fils. Elle offre un pot de sorgho. Donner (il explique un kilomètre durant qu'un pot de sorgho vaut bien une hermine), refuser, ou lui montrer à en piéger une. À Fiddler's Mill, on sait que le vieux Abe fait crédit aux grands-mères.
-- *Bayou, passerelle de Waltz Pilings.* Télesphore Boudreaux loue sa pirogue à la journée et ne veut pas de fourrure : « Qu'est-ce que tu veux que j'en fasse, je sue déjà. » Il veut un homme pour relever ses nasses. Travailler une matinée, ou payer en dollars au double.
+- *Chapitre 1, Monts de la Brume, gué sous Lakehead Forge.* Mrs. Opal Greer, veuve, voudrait une hermine pour border un bonnet de baptême. Elle offre un pot de sorgho. Le courant a cours. Donner l'hermine (une courante de moins ; il explique un kilomètre durant qu'un pot de sorgho vaut bien une hermine), refuser, ou lui montrer à en piéger une (une demi-journée, rien ne sort du ballot). À Fiddler's Mill, on sait que le vieux Abe fait crédit aux grands-mères. Si la nouvelle d'une mort l'a précédé : elle garde son pot et rentre.
+- *Chapitre 6, Bayou, passerelle de Waltz Pilings.* Télesphore Boudreaux loue sa pirogue à la journée. Le courant n'a pas cours : « Qu'est-ce que tu veux que j'en fasse, je sue déjà. » Il veut un homme pour relever ses nasses. Travailler une matinée (la journée du lieu), ou donner une des années qu'Odile a refusées : sa femme la prend pour le pied du lit, étiquette comprise. Après coup : « Une loutre de 1908 pour un tour de bayou. On m'a déjà volé plus cher. » Waltz Pilings retient que le vieux paie en vieilleries. Si la nouvelle l'a précédé : la pirogue est « prise jusqu'à dimanche ».
 
 ### Les feux de 1906 (une quarantaine)
 
-Sur la vieille route, de la route du fleuve à Mossback, les traces de sa montée : ses propres restes, et ce qui a changé autour. **Rubriques** : zone et lieu ; ce qu'il y avait en 1906 ; ce qu'on trouve en 1926 ; l'objet ou la marque ; ce qu'il dit, ou ne dit pas ; le feu de 1911 s'il y a lieu.
+Sur la vieille route, de la route du fleuve à Mossback, les traces de sa montée : ses propres restes, et ce qui a changé autour. Il montait à pied, derrière une mule, six mois après la nuit de Feather Island : ce qu'il a laissé peut venir de sa vie d'en bas, et il ne le commente pas. On les trouve aux chapitres 3 (Forêt des géants), 4 (Terres rouges, Delta) et 5 (Prairies, Route du fleuve). **Rubriques** : chapitre, zone et lieu ; ce qu'il y avait en 1906 ; ce qu'on trouve en 1926 ; l'objet ou la marque ; ce qu'il fait, et ce qu'il dit ou ne dit pas ; s'il s'agit du feu de 1911, celui du demi-tour, le dire (un seul existe, dans les Terres rouges, et il est déjà écrit : n'en pas créer d'autre).
 
-- *Terres rouges, sous un genévrier près de la piste.* En 1906 : un abreuvoir de diligence. En 1926 : l'abreuvoir sec, plein de sable, et un bidon d'essence vide. Un rond de pierres noires. Il s'accroupit, retrouve dans la cendre un bouton de corne. « Je l'ai cherché une heure, ce bouton. »
-- *Forêt des géants, replat au-dessus de Big Stump Camp.* En 1906 : sept séquoias en cercle. En 1926 : sept souches, et sur la plus large un plancher de bal de bûcherons. Rien de lui ici. Il compte les souches, se trompe, recompte.
+- *Chapitre 4, Terres rouges, sous un genévrier près de la piste.* En 1906 : un abreuvoir de diligence. En 1926 : l'abreuvoir sec, plein de sable, et un bidon d'essence vide. Un rond de pierres noires. Il s'accroupit, retrouve dans la cendre un bouton de corne. « Je l'ai cherché une heure, ce bouton. »
+- *Chapitre 3, Forêt des géants, replat au-dessus de Big Stump Camp.* En 1906 : sept séquoias en cercle. En 1926 : sept souches. Sous une racine, une boîte de cartouches de douze, pleine, soudée par la rouille : il a vidé ses poches ici. Il la retourne du pied et la laisse. Il compte les souches, se trompe, recompte.
 
 ### Les lettres (dix-sept) et les phrases de la sienne (une soixantaine)
 
-**Rubriques d'une lettre** : année, auteur, âge d'Odile, langue ; le texte (moins de cent vingt mots) ; ce qu'elle ne dit pas ; après quelle séquence le camp la propose ; ce qu'Abel fait en la repliant.
+Dix-sept lettres en vingt ans : celles de Philomène, en français, sèches, de 1906 à janvier 1926 ; celles d'Odile, en anglais d'école, de 1912 à 1917, la dernière disant « Ne vous dérangez plus ». Philomène sait ce qu'il faisait aux îles et ne l'écrit jamais en clair ; Odile ne sait rien. Aucune ne dit « papa ». **Rubriques d'une lettre** : année, auteur, âge d'Odile, langue ; le texte (moins de cent vingt mots) ; ce qu'elle ne dit pas ; ce que l'auteur sait à cette date ; après quelle séquence le camp la propose (c'est le jeu qui choisit, selon ce qui vient d'arriver ; celle de 1914 est lue en 2.5 sans être comprise, et ne s'explique qu'en 5.3) ; ce qu'Abel fait en la repliant.
 
-- *1912, Odile, dix ans, en anglais.* « Cher Monsieur, ma tante dit de vous remercier pour les cinq dollars. J'ai eu des souliers. Mon oncle Ernest dit que les ours dorment tout l'hiver et que vous aussi probablement. Est-ce vrai ? Je sais écrire en attaché. Odile Thibodeaux. » Ne dit pas : « papa ». Proposée après 1.6. Il la replie dans les plis d'origine.
-- *1921, Philomène, en français.* « Elle a dix-neuf ans, elle gagne, garde ton argent pour tes vieux jours si tu en as. Elle ne demande pas après toi. Je ne te le cache pas. Ph. » Proposée après 3.12. Il la range sans la replier.
+- *1912, Odile, dix ans, en anglais.* « Cher Monsieur, ma tante dit de vous remercier pour les cinq dollars. J'ai eu des souliers. Mon oncle Ernest dit que les ours dorment tout l'hiver et que vous aussi probablement. Est-ce vrai ? Je sais écrire en attaché. Odile Thibodeaux. » Ne dit pas : « papa ». Elle sait qu'il est dans la montagne, rien d'autre. Proposée à partir de 1.6, lue au plus tard en 2.5. Il la replie dans les plis d'origine.
+- *1921, Philomène, en français.* « Elle a dix-neuf ans, elle gagne, garde ton argent pour tes vieux jours si tu en as. Elle ne demande pas après toi. Je ne te le cache pas. Ph. » Ne dit pas : pourquoi il vaut mieux qu'elle ne demande pas. Proposée après 3.12. Il la range sans la replier.
 
-**Rubriques d'une phrase** : la journée qui la propose ; trois versions (une qui s'excuse, une qui raconte, une qui ne dit rien) ; laquelle il raturera si l'on choisit mal. Exemple, après 3.12 : « J'ai vu une petite avoir peur de son père. » / « Il a neigé à Mossback. » / « Je ne sais pas comment on commence une lettre. »
+**Rubriques d'une phrase** : le chapitre et la journée qui la proposent ; trois versions (une qui s'excuse, une qui raconte, une qui ne dit rien) ; laquelle il raturera le lendemain si on la choisit. Aucune version ne parle de 1903 ni de 1905 ; à partir du chapitre 5, une sur trois peut s'en approcher sans rien nommer (« Il y a des endroits où je ne suis pas retourné. »). Le soir d'une violence, le camp ne propose pas d'écrire. Exemple, après 3.12 : « J'ai vu une petite avoir peur de son père. » / « Il a neigé à Mossback. » / « Je ne sais pas comment on commence une lettre. » Il rature la première.
 
 ### Les mauvaises rencontres (une cinquantaine)
 
-Sur le modèle de la galerie de la section 6 : un danger humain de second rang, propre à sa zone, trouvé surtout pendant les périodes de liberté. **Rubriques** : zone et lieu ; qui, et de quelle sorte (bande, famille, équipe, hommes d'une compagnie, isolé) ; ce qu'il veut et comment il s'y prend ; ce qu'il prend ou menace (les peaux, le passage, une bête, un tiers) ; le signe qui le fait reconnaître de loin, pour que le joueur choisisse d'approcher ou de passer au large ; le dilemme et ses deux ou trois issues, chacune avec son prix ; le lien éventuel avec une figure de la bible ; ce qui change s'il est tué ; la phrase de celui qui a vu Abel se battre. Règle d'écriture : un sur trois seulement a des raisons ; les autres sont dangereux, pressés ou bêtes, et jamais deux de la même sorte à la suite.
+Sur le modèle de la galerie de la section 6 : un danger humain de second rang, propre à sa zone, trouvé surtout pendant les périodes de liberté. **Rubriques** : chapitre, zone et lieu ; qui, et de quelle sorte (bande, famille, équipe, hommes d'une compagnie, isolé) ; ce qu'il veut et comment il s'y prend ; ce qu'il prend ou menace, selon ce qu'Abel a sur lui à ce chapitre (le courant, une année, le passage, une bête, un tiers) ; le signe qui le fait reconnaître de loin, pour que le joueur choisisse d'approcher ou de passer au large ; le dilemme et ses deux ou trois issues, chacune avec son prix ; le lien éventuel avec un méchant secondaire de la section 6 ; s'il est tué, qui porte la nouvelle et quelle porte se ferme ; la phrase, une seule, de celui qui a vu Abel se battre. Règles d'écriture : un sur trois seulement a des raisons, les autres sont dangereux, pressés ou bêtes ; jamais deux de la même sorte à la suite ; s'il a des enfants, on en parle et on ne les voit pas.
 
-- *Fjords, bac de Graypass.* Ole Brekke, passeur, isolé. Il arrête le bac au milieu du chenal et double le prix : « L'eau est froide, tu sais. » Il menace le passage, et le ballot qui prendrait l'eau. De loin : un bac immobile à mi-course, des voyageurs debout. Payer ; le jeter à l'eau et haler soi-même, sous les yeux de sa femme qui tient l'autre rive ; ou attendre la marée basse et passer à gué plus haut. Tué : plus de bac à Graypass, et le fumoir manque de bras. Un voyageur : « Vous avez fait ça souvent. »
-- *Zone industrielle, derrière la gare de triage.* Les « peseurs », trois faux commis d'une maison de fourrures qui n'existe pas : une table, une balance faussée, un reçu imprimé. Ils prennent les peaux des trappeurs qui arrivent de la campagne. De loin : une file d'hommes à ballots devant une porte sans enseigne. Les laisser faire ; prévenir la file, qui ne le croit pas ; ou les dénoncer à Pence, dont la compagnie récupère alors les vendeurs. Lien : c'est par eux que Garsaud se fournit en poil.
+- *Chapitre 2, Fjords, bac de Graypass.* Ole Brekke, passeur, isolé. Il arrête le bac au milieu du chenal et double le prix, deux courantes au lieu d'une : « L'eau est froide, tu sais. » Il menace le passage, et le ballot plein qui prendrait l'eau. De loin : un bac immobile à mi-course, des voyageurs debout. Payer ; le jeter à l'eau et haler soi-même, sous les yeux de sa femme qui tient l'autre rive ; ou attendre la marée basse et passer à gué plus haut. Tué : la femme le dit au fumoir, le fumoir à Lindqvist ; plus de bac à Graypass, et le morutier ne prend plus Abel contre du travail, seulement contre les quatre peaux. Un voyageur : « Vous avez fait ça souvent. »
+- *Chapitre 6, Zone industrielle, derrière la gare de triage.* Les « peseurs », trois faux commis d'une maison de fourrures qui n'existe pas : une table, une balance faussée, un reçu imprimé. Ils prennent les peaux des trappeurs qui arrivent de la campagne ; à Abel, ils offrent de « reprendre » les années refusées. De loin : une file d'hommes à ballots devant une porte sans enseigne. Les laisser faire ; prévenir la file, qui ne le croit pas ; ou les dénoncer à Pence, dont la compagnie récupère alors les vendeurs. Lien : c'est par eux que Garsaud se fournit en poil. Tués : la file se disperse et le dit aux quais ; l'apprêteur demande à être payé d'avance. Un homme de la file : « C'est pas un trappeur, celui-là. »
 
 ### Les nouvelles (une centaine)
 
-Ce qu'on dit sur la route, entendu en passant, jamais adressé au joueur. Elles servent d'appâts (où vendre, quel passage est coupé, qui a vu qui) et de mémoire (ce qu'il a fait en amont). **Rubriques** : zone ; qui parle à qui ; la phrase ; vers quel lieu elle pousse, ou quel nœud elle rappelle ; la seconde bouche qui la confirme.
+Ce qu'on dit sur la route, entendu en passant, jamais adressé au joueur. Trois sortes : l'**appât** (où vendre, quel passage est coupé, qui a vu qui), la **mémoire** (ce qu'il a fait en amont), la **porte fermée** (ce que la nouvelle d'une mort change ici). **Rubriques** : sorte ; chapitre et zone ; qui parle à qui ; la phrase ; par où elle est venue (le fleuve, le morutier, le camion du courrier, le téléphone des tours) et en combien de temps (quelques heures dans la zone, un chapitre plus bas) ; vers quel lieu elle pousse, quel nœud elle rappelle, ou ce qu'elle ôte à Abel ici (un prix, un toit, un passage) ; la seconde bouche qui la confirme, car une nouvelle ne compte qu'entendue deux fois.
 
-- *Pinèdes, quai de Mullet Harbor, deux mareyeurs.* « Le magasin du Capitaine a de la farine, lui. Faut juste pas y laisser ta chemise. » Pousse vers Blond Rosin Still. Confirmée par un charretier à Yellow Row.
-- *Route du fleuve, galerie de l'épicerie, après N4 (Cobb tué).* « Il paraît qu'on a trouvé un homme sous la grande arche, là-haut. Sa fille l'avait enterré avec une cuiller. » Rappelle le nœud. Confirmée au marché de Jubilee Oaks.
+- *Appât. Chapitre 2, Pinèdes, quai de Mullet Harbor, deux mareyeurs.* « Le magasin du Capitaine a de la farine, lui. Faut juste pas y laisser ta chemise. » Venue par la route du camp, le jour même. Pousse vers Blond Rosin Still. Confirmée par la logeuse de la pension.
+- *Porte fermée. Chapitre 5, Route du fleuve, galerie de l'épicerie, après N4 (Cobb tué).* « Il paraît qu'on a trouvé un homme sous la grande arche, là-haut. Sa fille l'avait enterré avec une cuiller. » Venue par le camion du courrier, un chapitre après. Rappelle le nœud ; à Long Lot Gardens, on lui répond en anglais et on ne le garde pas à souper. Confirmée au marché de Jubilee Oaks.
 
 ## 14. Ce qui reste à faire
 
@@ -894,7 +928,7 @@ Ce qu'on dit sur la route, entendu en passant, jamais adressé au joueur. Elles 
 - **Vie courante** : dernière épidémie de fièvre jaune à La Nouvelle-Orléans (1905) ; publication de trois bans ; usage de la dot chez les Créoles et les Cadiens vers 1900 ; prix d'un télégramme au mot ; mandats postaux ; français et anglais à l'école.
 - **Tenue** : coupe du mackinaw, shoepacs, claie de portage, drap de pantalon, modèle de carabine et de pièges vers 1920.
 - **Carte** : que l'on voit bien les fanions de Decima Point depuis la Surfmen's Station, et que le bayou en crue ferme la route du sud au-delà, y compris par la côte des Plages ; que la piste de Mullet Harbor à Mossback passe bien par le lac et les sources ; que la brèche de Roustabout Landing coupe la route de l'est sans autre passage que les deux bacs ; qu'une pirogue va de Shantyboat Bend à Feather Island (la barque de la carte part de la côte des Terres rouges). Bird Island existe, mais dans le Delta, à cinq kilomètres de Feather Island, avec un poste de garde à côté (Egret Warden's Post).
-- **Lieux à ajouter ou à modifier sur la carte** : la cabane d'Abel (près de Smoking Spring) et la combe aux renards (Hautes montagnes, côté est) ; le creux des Tull au-dessus de Crow Lake (ou le rattacher à Cold Still) ; la pension et le bureau du port à Mullet Harbor ; la cabane de la haute ligne de Toby, au-dessus de Mossback ; le parc de Yoder (Wing Corral ou Mustang Waterhole peuvent servir) ; le cimetière de Two-Step Crossing avec la croix d'Abel ; l'atelier du fourreur (Vieux Carré) et la maison de fourrures du port (dans Port and Switchyard) ; le marais loué de Decima Point et ses piquets rouges. Picture-Show Street reste le décor abandonné de la carte : il faut seulement y loger Kranz et ses malles. Graypass Smokehouse sale du hareng, pas de la morue. Tank Sheep Camp reçoit les bergers du nœud N4.
+- **Lieux à ajouter ou à modifier sur la carte** : la cabane d'Abel (près de Smoking Spring) et la combe aux renards (Hautes montagnes, côté est) ; le creux des Tull au-dessus de Crow Lake (ou le rattacher à Cold Still) ; la pension et le bureau du port à Mullet Harbor ; la cabane de la haute ligne de Toby, au-dessus de Mossback ; le parc de Yoder (Wing Corral ou Mustang Waterhole peuvent servir) ; le cimetière de Two-Step Crossing avec la croix d'Abel ; l'atelier du fourreur (Vieux Carré) et la maison de fourrures du port (dans Port and Switchyard) ; le marais loué de Decima Point et ses piquets rouges ; le gué de la vieille route où Nell retrouve son père après le Géant (Dry Wash Crossing, dans les Terres rouges, peut servir : à vérifier sur la carte). Picture-Show Street reste le décor abandonné de la carte : il faut seulement y loger Kranz et ses malles. Graypass Smokehouse sale du hareng, pas de la morue. Tank Sheep Camp reçoit les bergers du nœud N4.
 
 ## Annexe. Quatre constructions écartées
 
