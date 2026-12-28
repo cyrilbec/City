@@ -21,7 +21,7 @@ Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/don
 | Élément | Donnée source | Fabrique | Contrôle | État |
 |---|---|---|---|---|
 | Relief (2 m jouable, 10 m décor) | `out/carte/monde.npz` | `socle_export.py`, `socle_maillages.py` | raccords entre blocs (`socle_controle.py`) | posé ; matière par couleurs, sans texture |
-| Poids du sol (9 couches) | milieux, pente, neige, chemins, parcelles | `socle_export.py` (UV1-4) | captures | posé ; textures à écrire (profils de zone) |
+| Poids du sol (9 couches) | milieux, pente, neige, chemins, parcelles | `socle_export.py` (UV0-3) | captures | posé ; textures à écrire (profils de zone) |
 | Côtes et îles | `monde/commun/iles_large.json` | `carte_iles.py` (carte), socle | aperçus de la carte | existe ; blocs des îles exportés |
 | Eau (mer, fleuve, lacs, rivières, bayous) | `monde.npz` | `socle_export.py` | captures | posé (surface unie) ; matériau d'eau et courant à écrire |
 | Rochers et falaises | pente, rivage, `recettes.json` | `socle_vie.py` | flottants et enfouis | existe (formes provisoires) ; parois verticales à écrire |
@@ -147,3 +147,14 @@ Le menu « Se déplacer » a quatre départs sur la grande carte : Prairies fleu
 
 - Soleil et brume arrivent avec la ville, après le début de partie : `VCMeteo` les cherche chaque seconde jusqu'à les trouver (avant, aucun temps ne marchait dans `L_Monde`). Un temps choisi trop tôt est gardé puis appliqué.
 - La nuit, une lune éclaire la campagne (`vc.lune`, 2,6 lux, avec une lueur sans ombre à 38 % ; 0 l'éteint). Elle s'efface entre 1100 et 600 m du centre de la ville, dont la nuit est réglée pour ses lampes. Vu en jeu en 3 passes (`nuit_1` à `nuit_3`) ; coût de 1 à 2 ms.
+
+## Eaux, berges des lacs et lumière des ombres (28/12, défauts vus en jeu)
+
+- **Eau** : `monde/commun/eaux.json` + `tools/socle_eaux.py` (lancé par `tools/socle.py`) écrivent `out/carte/socle/eau_couleur.png` et `eau_ondes.png` ; les matières `M_SocleEau*` les lisent à la position du monde : les genres d'eau se fondent, le delta est boueux. Les nappes n'ont plus de collision (le personnage marchait dessus) ; la mer lointaine la garde, à -1,5 m.
+- **Berges des lacs** (`rive_lac` de `monde/commun/socle.json`, `_rive_lac()` de `socle_export.py`) : près des maisons et des sentiers, la paroi de la carte est retaillée en grève puis talus ; les passerelles de sentier la suivent. Appliqué avant les replats.
+- **Replats** (`replat_adouci`) : le talus s'élargit avec la hauteur à rattraper, sans remblayer le bord de l'eau. **Pas suffisant dans le village en pente au nord-est du lac aux corbeaux** (50 m de dénivelé sur 90 m : terrasses à parois raides).
+- **Ouvrages** (ponts, passerelles, quais) : on les heurte par leurs triangles (avant : aucune collision, on passait à travers les tabliers). Pontons des bacs bordés de murs invisibles.
+- **Lumière** : fuite de ciel de Lumen 0,15 sur le volume d'exposition de campagne, 0 sur la ville (`FUITE_CIEL`, `VC_FUITE_CIEL`).
+- **Jupe des tuiles** (`socle_maillages.py`) : à plat, sinon un trait droit à chaque limite de bloc. Les FBX déjà importés le gardent ; `socle.py` ne les réimporte que si les données changent (ou en ôtant leur ligne de `maillages` dans `ue_etat.json`).
+- **Poids du sol** : Nanite n'a que 4 jeux d'UV (`NANITE_MAX_UVS`) et la tuile en écrivait 5 : cultures et pavés étaient perdus (rangs de labour sur les berges). Depuis le 28/12 les huit poids tiennent dans UV0 à UV3 (`socle_maillages.py`, `M_SocleSol`). **Maillages et matière vont ensemble : à l'import complet, refaire `M_SocleSol` (`VC_FORCER_MAT=M_SocleSol`) avec toutes les tuiles, jamais l'un sans l'autre.** Pas encore vu en jeu.
+- **Après ces imports ciblés, les vues lointaines (HLOD) n'ont pas été reconstruites.**

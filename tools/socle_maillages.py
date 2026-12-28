@@ -99,15 +99,17 @@ def terrain(dossier, jupe, chemin, nom):
     me = ob.data
     source = np.concatenate([np.arange(n * n), tour])                     # point d'origine de chaque sommet
     boucle = F.ravel()
-    uv0 = V[boucle, :2] / (pas * (n - 1))
     P = poids.reshape(n * n, -1)[source][boucle]
-    couches = [uv0] + [np.column_stack([P[:, 1 + 2 * k], 1.0 - P[:, 2 + 2 * k]]) for k in range(4)]
+    # quatre jeux d'UV, pas un de plus : Nanite s'arrête là (NANITE_MAX_UVS) ; la matière lit la position du monde, pas des UV
+    couches = [np.column_stack([P[:, 1 + 2 * k], 1.0 - P[:, 2 + 2 * k]]) for k in range(4)]
     for k, uv in enumerate(couches):
         me.uv_layers.new(name="UV%d" % k).data.foreach_set("uv", np.asarray(uv, np.float32).ravel())
     col = np.ones((len(V), 4), np.float32)
     col[:, :3] = teinte.reshape(n * n, 3)[source]
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.ravel())
-    me.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
+    lisse = np.ones(len(F), bool)
+    lisse[(n - 1) * (n - 1):] = False              # jupe à plat : lissée avec le dessus, elle penchait les normales du bord (un trait droit à chaque limite de bloc)
+    me.polygons.foreach_set("use_smooth", lisse)
     exporter([ob], chemin)
     return int(len(F) * 2)
 

@@ -12,6 +12,7 @@ JAMAIS ESSAYÉ DANS UNREAL au 26/12/2026 : écrit d'après importer.py et montag
 Incrémental : out/carte/socle/ue_etat.json garde l'empreinte de chaque maillage importé et de chaque bloc posé.
 Le niveau Vieux Carré n'est pas modifié : il est inséré comme niveau instancié, à l'origine. Ne touche à rien hors de /Game/Monde.
 """
+import fnmatch
 import hashlib
 import json
 import math
@@ -40,6 +41,9 @@ CASE_CM, PORTEE_CM = 12800.0, 38400.0            # grille de streaming de la vil
 HLOD_CASE_CM, HLOD_PORTEE_CM = 51200.0, float(ENV.get("VC_HLOD_PORTEE") or 250000.0)     # vues lointaines : cases et distance
 POSE_VERSION = 3            # à augmenter quand la pose d'un bloc change (tous les blocs sont alors reposés). 2 : copies statiques (HLOD), petits objets hors HLOD, eau par genre. 3 : plantes et bâtiments des quartiers (maillages_unreal.json)
 EXPO_CAMPAGNE = float(ENV.get("VC_EXPO_CAMPAGNE") or 10.2)  # exposition manuelle en rase campagne (la ville : 11,05, réglée pour des rues étroites)
+# Part du ciel qui « fuit » dans les ombres en rase campagne (Lumen) : sans elle, sous un pont ou sur un talus de la forêt, le sol est noir.
+# Les quartiers ont la leur dans leurs greffons (0,05 à 0,06) ; la ville reste à 0.
+FUITE_CIEL = float(ENV.get("VC_FUITE_CIEL") or 0.15)
 CHOIX = [b for b in (ENV.get("VC_SOCLE_BLOCS") or "").split(",") if b]
 ECHECS = []
 
@@ -129,7 +133,8 @@ def expr(m, classe, x, y, **props):
 
 def maitre(nom, **props):
     ch = f"{MAT}/{nom}"
-    if EAL.does_asset_exist(ch) and not ENV.get("VC_FORCER_MAT"):
+    force = ENV.get("VC_FORCER_MAT", "")                  # « 1 » : toutes ; sinon des noms séparés par des virgules (« M_SocleEau*,M_SocleSol »)
+    if EAL.does_asset_exist(ch) and not (force == "1" or any(fnmatch.fnmatchcase(nom, f) for f in force.split(",") if f)):
         return None
     m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
     MEL.delete_all_material_expressions(m)
@@ -162,51 +167,81 @@ def bruit(nom, echelle):
     return "float %s; { %s %s=n; }\n" % (nom, BRUIT.replace("(E)", "%.3f" % echelle), nom)
 
 
-# eau par genre : couleur, rugosité, vaguelettes (longueur m, hauteur m, vitesse m/s) des deux trains d'ondes
-EAUX = {"mer": ((0.006, 0.030, 0.050), 0.10, ((11.0, 0.22, 1.6), (2.4, 0.05, 0.9)), 0.26),     # 0,26 : reflet de l'eau (F0 de 2 %)
-        "fleuve": ((0.150, 0.098, 0.040), 0.22, ((6.0, 0.10, 1.1), (1.3, 0.030, 0.7)), 0.18),       # limon du Mississippi
-        "lac": ((0.006, 0.011, 0.012), 0.03, ((5.0, 0.012, 0.5), (1.1, 0.004, 0.35)), 0.50),       # sombre et calme, comme M_MLac : les deux eaux se touchent au lac aux Corbeaux
-        "riviere": ((0.026, 0.027, 0.012), 0.08, ((2.5, 0.05, 1.4), (0.7, 0.015, 0.9)), 0.18),
-        "bayou": ((0.014, 0.010, 0.003), 0.04, ((4.0, 0.010, 0.15), (0.8, 0.003, 0.1)), 0.13),     # eau dormante, noire de tanin
-        "gele": ((0.36, 0.46, 0.53), 0.22, ((9.0, 0.03, 0.0), (0.6, 0.004, 0.0)), 0.26)}
+# Eau : une seule matière pour tous les genres. Couleur, rugosité, reflet et vaguelettes viennent de deux textures couvrant la carte (tools/socle_eaux.py,
+# monde/commun/eaux.json), lues selon la position : les genres voisins (mer, fleuve, delta...) se fondent au lieu de se toucher par un bord droit.
+GENRES_EAU = ("mer", "fleuve", "lac", "riviere", "bayou", "gele")
+# trains d'ondes : longueur (m), hauteur (m), vitesse (m/s), voie de la texture « ondes » qui les dose
+ONDES = ((11.0, 0.22, 1.6, "o.g"), (4.8, 0.10, 1.0, "o.b"), (1.3, 0.035, 0.75, "o.a"))
 
 
-def eau(nom, couleur, rugosite, ondes, reflet):
-    """Surface d'eau opaque : vaguelettes qui défilent (deux trains d'ondes de bruit, éteints quand ils passent sous le pixel), grandes plaques de teinte."""
-    m = maitre("M_SocleEau" + ("_" + nom if nom else ""), used_with_nanite=True)
+def textures_eau():
+    t = []
+    for nom in ("eau_couleur", "eau_ondes"):
+        f = SOCLE / (nom + ".png")
+        if not f.exists():
+            raise RuntimeError("texture absente : python tools/socle_eaux.py d'abord (" + str(f) + ")")
+        tache = unreal.AssetImportTask()
+        for k, v in dict(filename=str(f), destination_path=MAT, destination_name="T_Socle_" + nom, automated=True, save=False, replace_existing=True).items():
+            tache.set_editor_property(k, v)
+        AT.import_asset_tasks([tache])
+        tx = unreal.load_asset(f"{MAT}/T_Socle_{nom}")
+        for k, v in (("srgb", False), ("compression_settings", unreal.TextureCompressionSettings.TC_VECTOR_DISPLACEMENTMAP),
+                     ("address_x", unreal.TextureAddress.TA_CLAMP), ("address_y", unreal.TextureAddress.TA_CLAMP),
+                     ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)):
+            tx.set_editor_property(k, v)
+        EAL.save_loaded_asset(tx)
+        t.append(tx)
+    return t
+
+
+def eau(nom, textures):
+    """Surface d'eau opaque : trois trains d'ondes de bruit qui défilent (éteints quand ils passent sous le pixel), grandes plaques de teinte."""
+    m = maitre(nom, used_with_nanite=True)
     if m is None:
         return
 
-    def noeud(code, sortie, y, entrees):
-        n = expr(m, unreal.MaterialExpressionCustom, -700, y, code=code, output_type=sortie)
+    def noeud(code, sortie, x, y, entrees):
+        n = expr(m, unreal.MaterialExpressionCustom, x, y, code=code, output_type=sortie)
         l = []
-        for k, _ in entrees:
+        for k, _, _ in entrees:
             e = unreal.CustomInput()
             e.set_editor_property("input_name", k)
             l.append(e)
         n.set_editor_property("inputs", l)
-        for k, src in entrees:
-            MEL.connect_material_expressions(src, "", n, k)
+        for k, src, voie in entrees:
+            MEL.connect_material_expressions(src, voie, n, k)
         return n
 
-    wp = expr(m, unreal.MaterialExpressionWorldPosition, -1400, 200)
-    tps = expr(m, unreal.MaterialExpressionTime, -1400, 400)
-    code = "float2 q0=pos.xy*0.01; float2 pente=0;\n"
-    for k, (lon, haut, vit) in enumerate(ondes):
+    wp = expr(m, unreal.MaterialExpressionWorldPosition, -1800, 200)
+    tps = expr(m, unreal.MaterialExpressionTime, -1800, 500)
+    # monde Unreal -> point (x, y) de la carte, l'inverse de ue()
+    x0, y0, x1, y1 = lire(SOCLE / "eaux_carte.json")["boite"]
+    c, s = math.cos(-R["theta"]), math.sin(-R["theta"])
+    uv = ("float du=pos.x*0.01-(%.4f), dv=-pos.y*0.01-(%.4f);\n" % tuple(R["c_ville"]) +
+          "float x=%.4f+(%.7f)*du+(%.7f)*dv, y=%.4f-(%.7f)*du+(%.7f)*dv;\n" % (R["c_carte"][0], c, s, R["c_carte"][1], s, c) +
+          "return float2((x-(%.2f))/%.2f, (%.2f-y)/%.2f);" % (x0, x1 - x0, y1, y1 - y0))
+    nuv = noeud(uv, unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1500, 0, (("pos", wp, ""),))
+    lus = []
+    for k, tx in enumerate(textures):
+        e = expr(m, unreal.MaterialExpressionTextureSample, -1150, 260 * k - 260, texture=tx, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        MEL.connect_material_expressions(nuv, "", e, "UVs")
+        lus.append(e)
+    coul, ondes = lus
+    code = "float2 q0=pos.xy*0.01; float2 pente=0; float4 o=float4(r, g, b, a);\n"
+    for lon, haut, vit, dose in ONDES:
         for sens, dx, dy in ((1, 0.87, 0.5), (-1, 0.34, -0.94)):            # deux directions croisées : pas de motif qui glisse d'un bloc
-            code += ("{ float c[3]; float2 dec[3]={float2(0,0),float2(%.4f,0),float2(0,%.4f)};\n for(int i=0;i<3;i++){ float2 q=q0+dec[i]+float2(%.3f,%.3f)*t*%.3f; "
-                     % (lon / 8, lon / 8, dx, dy, vit * (1.0 if sens > 0 else 0.73))) + BRUIT.replace("(E)", "%.3f" % (lon * (1.0 if sens > 0 else 0.61))) + \
-                    " c[i]=n; }\n pente+=float2(c[1]-c[0],c[2]-c[0])*%.5f; }\n" % (0.5 * haut / (lon / 8))
+            code += ("if (%s>0.01) { float c[3]; float2 dec[3]={float2(0,0),float2(%.4f,0),float2(0,%.4f)};\n for(int i=0;i<3;i++){ float2 q=q0+dec[i]+float2(%.3f,%.3f)*t*%.3f; "
+                     % (dose, lon / 8, lon / 8, dx, dy, vit * (1.0 if sens > 0 else 0.73))) + BRUIT.replace("(E)", "%.3f" % (lon * (1.0 if sens > 0 else 0.61))) + \
+                    " c[i]=n; }\n pente+=float2(c[1]-c[0],c[2]-c[0])*%.5f*%s; }\n" % (0.5 * haut / (lon / 8), dose)
     code += "return normalize(float3(-pente.x,-pente.y,1));"
-    nn = noeud(code, unreal.CustomMaterialOutputType.CMOT_FLOAT3, 300, (("pos", wp), ("t", tps)))
-    code = "float2 q=pos.xy*0.01;\n" + bruit("a", 180.0) + bruit("b", 45.0) + "return float3(%.4f,%.4f,%.4f)*(1+0.3*a+0.2*b);" % couleur
-    nc = noeud(code, unreal.CustomMaterialOutputType.CMOT_FLOAT3, 0, (("pos", wp),))
-    r = expr(m, unreal.MaterialExpressionConstant, -400, 500, r=rugosite)
-    sp = expr(m, unreal.MaterialExpressionConstant, -400, 600, r=reflet)
+    nn = noeud(code, unreal.CustomMaterialOutputType.CMOT_FLOAT3, -600, 450,
+               (("pos", wp, ""), ("t", tps, ""), ("r", ondes, "R"), ("g", ondes, "G"), ("b", ondes, "B"), ("a", ondes, "A")))
+    code = "float2 q=pos.xy*0.01;\n" + bruit("g1", 180.0) + bruit("g2", 45.0) + "return col*col*(1+0.3*g1+0.2*g2);"        # la texture porte la racine
+    nc = noeud(code, unreal.CustomMaterialOutputType.CMOT_FLOAT3, -600, 0, (("pos", wp, ""), ("col", coul, "RGB")))
     MEL.connect_material_property(nc, "", unreal.MaterialProperty.MP_BASE_COLOR)
     MEL.connect_material_property(nn, "", unreal.MaterialProperty.MP_NORMAL)
-    MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
-    MEL.connect_material_property(sp, "", unreal.MaterialProperty.MP_SPECULAR)
+    MEL.connect_material_property(coul, "A", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.connect_material_property(ondes, "R", unreal.MaterialProperty.MP_SPECULAR)
     MEL.recompile_material(m)
     EAL.save_loaded_asset(m)
 
@@ -214,7 +249,7 @@ def eau(nom, couleur, rugosite, ondes, reflet):
 def materiaux():
     m = maitre("M_SocleSol", used_with_nanite=True)
     if m is not None:
-        uvs = [expr(m, unreal.MaterialExpressionTextureCoordinate, -1800, 200 * k, coordinate_index=k + 1) for k in range(4)]
+        uvs = [expr(m, unreal.MaterialExpressionTextureCoordinate, -1800, 200 * k, coordinate_index=k) for k in range(4)]
         code = "float w[9]; w[1]=a.x; w[2]=a.y; w[3]=b.x; w[4]=b.y; w[5]=c.x; w[6]=c.y; w[7]=d.x; w[8]=d.y;\n"
         code += "w[0]=saturate(1-(w[1]+w[2]+w[3]+w[4]+w[5]+w[6]+w[7]+w[8]));\n"
         code += "float3 k[9]={" + ",".join("float3(%.3f,%.3f,%.3f)" % c for c in SOL) + "};\n"
@@ -255,12 +290,22 @@ def materiaux():
         code += "banc*=saturate(0.65+1.1*n8+0.5*n2);\n"
         code += "r*=1+w[3]*(0.34*banc+0.28*coulee+0.24*n8+0.14*n2+0.12*n05);\n"
         code += "r=lerp(r, r*float3(1.10,1.01,0.91), w[3]*saturate(banc*2));\n"
+        # sous 600 m, la roche raide n'est pas une dalle : touffes et buissons accrochés aux ressauts, fissures sombres
+        code += "float basse=saturate((60000-pos.z)/8000);\n"
+        code += "float accroche=saturate((n8*0.8+n40*0.9+n2*0.4-0.2)*2.2)*saturate((nz-0.30)*4)*saturate(w[3])*basse;\n"
+        code += "float fis=saturate(1-abs(n2*1.5+n05*0.6)*6);\n"
+        code += "r*=1-0.32*fis*saturate(w[3])*basse;\n"
+        code += "r=lerp(r, float3(0.050,0.068,0.020)*(1+0.55*n05+0.35*n2+0.3*n01), accroche*0.85);\n"
         code += "r*=1-0.55*w[3]*saturate(haut*3);\n"                                                  # roche d'altitude, sombre entre les névés
         code += "r-=w[6]*float3(0.20,0.15,0.09)*saturate(0.45+0.6*n40+0.5*n200+0.3*couloir);\n"       # creux bleutés de la neige
         code += "r=lerp(r, r*saturate(teinte*2.2), 0.3*(1-w[6]));\n"
         code += "float v=0.16*n200+0.18*n40+0.14*n8+0.14*n2+0.14*n05+0.16*n01;\n"
         code += "r=lerp(r, r*float3(1.14,1.02,0.80), saturate(n200*1.5)*(1-w[6]-w[8]));\n"
-        code += "return max(r*(1+v*(1-0.85*w[6])),0);"
+        code += "r*=1+v*(1-0.85*w[6]);\n"
+        # au ras de la mer et du fleuve (cote 0) : vase mouillée, à bord déchiqueté ; la berge se lit, au lieu d'un sable ou d'une herbe jusque dans l'eau
+        code += "float vase=saturate((0.62+0.20*n8+0.14*n2+0.08*n05-pos.z*0.01)/0.24);\n"
+        code += "r=lerp(r, float3(0.066,0.046,0.027)*(1+0.45*n05+0.30*n01+0.35*n2), vase*0.93);\n"
+        code += "return max(r,0);"
         noms = ("a", "b", "c", "d", "teinte", "pos", "nz")
 
         def noeud(code, y, entrees):
@@ -300,7 +345,9 @@ def materiaux():
         nn = noeud(relief, 500, ("pos", "nz"))
         MEL.connect_material_expressions(wp, "", nn, "pos")
         MEL.connect_material_expressions(pente_z, "", nn, "nz")
-        r = expr(m, unreal.MaterialExpressionConstant, -400, 300, r=0.95)
+        r = noeud("return lerp(0.95, 0.38, saturate((0.30-pos.z*0.01)/0.20));", 900, ("pos",))      # la vase luit au bord de l'eau
+        r.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+        MEL.connect_material_expressions(wp, "", r, "pos")
         sp = expr(m, unreal.MaterialExpressionConstant, -400, 420, r=0.15)     # le sol nu ne brille pas
         MEL.connect_material_property(n, "", unreal.MaterialProperty.MP_BASE_COLOR)
         MEL.connect_material_property(nn, "", unreal.MaterialProperty.MP_NORMAL)
@@ -308,9 +355,13 @@ def materiaux():
         MEL.connect_material_property(sp, "", unreal.MaterialProperty.MP_SPECULAR)
         MEL.recompile_material(m)
         EAL.save_loaded_asset(m)
-    eau("", *EAUX["lac"])                                  # la mer lointaine et, avant reposage, les blocs
-    for nom, v in EAUX.items():
-        eau(nom, *v)
+    noms = ["M_SocleEau"] + ["M_SocleEau_" + g for g in GENRES_EAU]        # M_SocleEau : la matière d'un maillage d'eau avant sa pose
+    force = ENV.get("VC_FORCER_MAT", "")
+    a_batir = [n for n in noms if not EAL.does_asset_exist(f"{MAT}/{n}") or force == "1" or any(fnmatch.fnmatchcase(n, f) for f in force.split(",") if f)]
+    if a_batir:
+        textures = textures_eau()
+        for nom in a_batir:
+            eau(nom, textures)
     for nom, c in PROV.items():
         if nom not in PROV_PHOTOS or not photo_prov(nom, *PROV_PHOTOS[nom]):
             uni("M_prov_" + nom, c)
@@ -329,6 +380,7 @@ def materiau_de(emplacement):
 
 # ------------------------------------------------------------------ import
 def importe(fichier, dossier, nom, nanite=True, sol=False):
+    """sol : se heurte par ses triangles (terrain, et ouvrages : sans cela un tablier de pont n'a aucune collision, les UCX ne sont pas repris)."""
     IM.import_fbx_propre(f"{dossier}/{nom}")
     t = unreal.AssetImportTask()
     ui = IM.options_fbx()
@@ -352,7 +404,7 @@ def importe(fichier, dossier, nom, nanite=True, sol=False):
             emplacements[k] = sm
     mesh.set_editor_property("static_materials", emplacements, muet)
     corps = mesh.get_editor_property("body_setup")
-    if corps and sol:                                      # le terrain se heurte par ses triangles
+    if corps and sol:                                      # le terrain et les ouvrages se heurtent par leurs triangles
         corps.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE, muet)
     nan = mesh.get_editor_property("nanite_settings")
     if nan.get_editor_property("enabled") != nanite:       # normalement déjà réglé par les options d'import
@@ -377,9 +429,11 @@ def formes():
         if not f.exists():
             ECHECS.append("forme absente : " + nom)
             continue
+        heurte = e["categorie"] == "ouvrage"
+        cle += ":triangles" if heurte else ""
         if ETAT["formes"].get(nom) == cle and EAL.does_asset_exist(f"{SM}/Modeles/SM_{nom}"):
             continue
-        if importe(f, SM + "/Modeles", "SM_" + nom, nanite=e["categorie"] != "vegetation" or bool(e.get("fichier"))):
+        if importe(f, SM + "/Modeles", "SM_" + nom, nanite=e["categorie"] != "vegetation" or bool(e.get("fichier")), sol=heurte):
             ETAT["formes"][nom] = cle
             n += 1
     note_etat()
@@ -805,6 +859,13 @@ def batiments(ident, nom, modele, grp, loin):
     return len(lots) + bool(murs)
 
 
+def sans_collision(comp):
+    """Une eau ne se heurte pas. Sans « use_default_collision » à faux, le réglage est perdu à l'enregistrement (la collision du maillage revient) et les
+    pieds de la marcheuse, posés par un tir sur les triangles, se tenaient sur la nappe."""
+    comp.set_editor_property("use_default_collision", False)
+    comp.set_collision_profile_name("NoCollision")
+
+
 def pose_bloc(ident):
     b = MAN["blocs"][ident]
     nature = nature_du_bloc(ident)
@@ -823,7 +884,7 @@ def pose_bloc(ident):
             a.static_mesh_component.set_material(0, unreal.load_asset(nature[0]["sol"] if nature else MAT + "/M_SocleSol"))
         if partie == "eau":
             comp = a.static_mesh_component
-            comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+            sans_collision(comp)
             for k, nom_slot in enumerate(comp.get_material_slot_names()):   # une matière par genre d'eau, sur l'acteur (le maillage n'est pas réimporté)
                 mm = unreal.load_asset(MAT + "/M_SocleEau_" + str(nom_slot).split(".")[0].replace("socle_eau_", ""))
                 if mm:
@@ -941,7 +1002,7 @@ def fixes():
         a = objet(plan, ue((x0 + x1) / 2, (y0 + y1) / 2, -1.5), cap_ue(0.0))
         a.set_actor_scale3d(unreal.Vector((x1 - x0) * 1.5, (y1 - y0) * 1.5, 1))
         a.static_mesh_component.set_material(0, unreal.load_asset(MAT + "/M_SocleEau_mer"))
-        a.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        # elle garde sa collision : à -1,5 m sous la surface, c'est le plancher de secours là où le fond de la carte plonge
         a.set_editor_property("is_spatially_loaded", False)
         a.set_actor_label("socle_fixe_mer")
     if v["actif"]:
@@ -1003,7 +1064,7 @@ def zones_posees():
             c.set_static_mesh(actif)
             c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
             if court.startswith(tuple(m.get("sans_collision", []))):   # des débuts de noms (« mt_eau_ »), comme « debuts »
-                c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+                sans_collision(c)
                 c.set_editor_property("cast_shadow", False)
             n += 1
         log("zone", ident, ":", n, "maillages posés")
@@ -1034,6 +1095,59 @@ def regle_lointains():
                         EAL.save_loaded_asset(c)
                 except Exception as e:
                     log("HLOD : couche parente non retirée :", str(e)[:120])
+
+
+def eaux_inertes():
+    """Reprise, une fois, des eaux posées avant que « sans collision » ne soit enregistré."""
+    if ETAT.get("eaux_inertes"):
+        return
+    W = unreal.WorldPartitionBlueprintLibrary
+    zones = [(i, tuple(z["maillages"].get("sans_collision", []))) for i, z in lire(PROJET / "Data" / "zones.json", {"zones": {}})["zones"].items()
+             if z.get("maillages")]
+
+    def est_eau(label):
+        if label.startswith("socle_fixe_zone_"):
+            return any(label.startswith(f"socle_fixe_zone_{i}_{d}") for i, debuts in zones for d in debuts)
+        return label.startswith("socle_") and not label.startswith("socle_fixe") and label.endswith("_eau")
+
+    voulus = {str(d.get_editor_property("label")): d.get_editor_property("guid") for d in descs_du_niveau()}
+    voulus = {n: g for n, g in voulus.items() if est_eau(n)}
+    W.load_actors(list(voulus.values()))
+    n = 0
+    for a in acteurs().get_all_level_actors():
+        if a.get_actor_label() in voulus and isinstance(a, unreal.StaticMeshActor):
+            c = a.static_mesh_component
+            if c.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+                a.modify()
+                sans_collision(c)
+                n += 1
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    ETAT["eaux_inertes"] = True
+    note_etat()
+    log("eaux rendues sans collision :", n, "sur", len(voulus))
+
+
+def fuite_ciel():
+    """Règle la fuite de ciel des deux volumes d'exposition, y compris déjà posés (VC_FUITE_CIEL pour essayer une autre valeur)."""
+    voulu = {"socle_fixe_expo_campagne": FUITE_CIEL, "socle_fixe_expo_ville": 0.0}
+    W = unreal.WorldPartitionBlueprintLibrary
+    guids = [d.get_editor_property("guid") for d in descs_du_niveau() if str(d.get_editor_property("label")) in voulu]
+    W.load_actors(guids)
+    n = 0
+    for a in acteurs().get_all_level_actors():
+        if a.get_actor_label() not in voulu or not isinstance(a, unreal.PostProcessVolume):
+            continue
+        v, st = voulu[a.get_actor_label()], a.get_editor_property("settings")
+        if st.get_editor_property("override_lumen_skylight_leaking") and abs(st.get_editor_property("lumen_skylight_leaking") - v) < 1e-4:
+            continue
+        a.modify()
+        st.set_editor_property("override_lumen_skylight_leaking", True)
+        st.set_editor_property("lumen_skylight_leaking", v)
+        a.set_editor_property("settings", st)
+        n += 1
+    if n:
+        unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log("fuite de ciel en campagne :", FUITE_CIEL, "-", n, "volume(s) réglé(s)")
 
 
 def niveau():
@@ -1082,6 +1196,8 @@ def niveau():
     regle_lointains()
     fixes()
     zones_posees()
+    eaux_inertes()
+    fuite_ciel()
     for k, ident in enumerate(a_faire, 1):
         pose_bloc(ident)
         ETAT["blocs"][ident] = empreintes_de(ident)

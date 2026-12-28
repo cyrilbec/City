@@ -68,7 +68,8 @@
    {"debut": ["roseaux"], "cull": [208, 260]},
    {"debut": ["dry_"], "cull": [72, 90]},
    {"debut": ["racine"], "cull": [96, 120]},
-   {"debut": ["champi"], "cull": [28, 35], "ombre": false}
+   {"debut": ["champi"], "cull": [28, 35], "ombre": false},
+   {"nom": ["mt_garde"], "cull": 0, "solide": true}
   ],
   "lampes": {
    "tous": {"t": 2150, "r": 14, "source": 3, "loin": 140, "fondu": 30, "halo": 1.6}

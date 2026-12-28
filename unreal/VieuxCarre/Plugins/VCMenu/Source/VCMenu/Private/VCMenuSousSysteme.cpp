@@ -47,7 +47,7 @@ namespace
 		{ TEXT("Nef de Saint-Louis"), TEXT("Les vitraux, les bancs et le silence."), FVector(485, 19300, 260), -90.f },
 		{ TEXT("Bord du Mississippi"), TEXT("La promenade de la berge."), FVector(465, 38146, 540), -90.f },
 		// autre carte : L_Bayou (docs/BAYOU.md)
-		{ TEXT("Bayou : le village sur pilotis"), TEXT("Trois maisons créoles au bord de l'eau noire, et une barque."), FVector(45800, -14300, 400), -90.f, 1 },
+		{ TEXT("Bayou : le village sur pilotis"), TEXT("Trois maisons créoles au bord de l'eau noire, et une barque."), FVector(46050, -13700, 400), -90.f, 1 },
 		{ TEXT("Bayou : l'allée des chênes"), TEXT("Des chênes centenaires chargés de mousse espagnole."), FVector(31800, -23200, 320), -110.f, 1 },
 		{ TEXT("Bayou : la chapelle oubliée"), TEXT("Une chapelle de bois blanc que l'eau gagne."), FVector(28500, -37600, 300), 90.f, 1 },
 		{ TEXT("Bayou : la sucrerie en ruine"), TEXT("Des murs de brique ouverts sur le ciel."), FVector(62600, -33000, 300), 180.f, 1 },

@@ -71,6 +71,8 @@ def main():
         m, b = a_refaire(choix)
         print("à blanc : rien n'est écrit. D'après le dernier export écrit : %d maillages et %d blocs Unreal à refaire." % (m, b))
         return 0
+    if lance(py + ["tools/socle_eaux.py"]):      # les textures d'eau (genres fondus, delta), lues par les matières
+        return 1
     change = lire(SOCLE / "dernier_changement.json", {})
     print("   blocs changés : %d%s" % (len(change), " (%s...)" % ", ".join(sorted(change)[:12]) if change else ""))
     print("3. contrôles")

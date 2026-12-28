@@ -110,6 +110,7 @@ class Socle:
         s._raccords()
         s._lignes()
         s._bati()
+        s._rive_lac()
         s._limites()
         s._objets()
         s.vie = socle_vie.Vie(s)
@@ -603,6 +604,38 @@ class Socle:
         s.maisons = [(b[1], b[2]) for p in s.plans.values() for b in p["maisons"]]
         s.arbre_maisons = cKDTree(np.array(s.maisons))
 
+    # ------------------------------------------------------------- berges des lacs
+    def _rive_lac(s):
+        """s.k_rive : où la paroi du lac est retaillée (0 à 1) : près d'un lac, à portée d'une maison ou d'un sentier, hors des zones au sol propre."""
+        R = s.cfg["terrain"]["rive_lac"]
+        lieux = [np.array([(b[2], b[3]) for b in s.B], float)] + [resserre(np.asarray(l, float)[:, :2], 10.0) for l in s.monde["sentiers"]]
+        arbre = cKDTree(np.concatenate(lieux))
+        i, j = np.nonzero((s.genre_pres == 3) & (s.d_eau < R["portee_m"] + 10))
+        x, y = s.X0 + j * s.PAS, s.Y0 + i * s.PAS
+        d = arbre.query(np.column_stack([x, y]), distance_upper_bound=R["autour_m"] * 1.5)[0]
+        v = lisse(R["autour_m"] * 1.5, R["autour_m"], np.minimum(d, 1e6))
+        for Z in s.zones:
+            if "grille" in Z:
+                v = v * np.clip(s.dist_zone(Z, x, y) / 40.0, 0, 1)
+        k = np.zeros(s.h.shape, np.float32)
+        k[i, j] = v
+        s.k_rive = ndi.gaussian_filter(k, 1.0)
+        for n, b in enumerate(s.B):                      # une maison prise dans la berge descend avec elle
+            x, y, zb, sur_eau = b[2], b[3], b[4], b[10]
+            if not sur_eau and float(s.lin(s.k_rive, x, y)) > 0.5:
+                ang, lx, ly = b[6], b[7], b[8]                      # assise à mi-pente : creusée côté talus, remblayée côté eau
+                c, sn = math.cos(ang), math.sin(ang)
+                bas = min(float(s.plafond_rive(x + c * i * lx / 2 - sn * j * ly / 2, y + sn * i * lx / 2 + c * j * ly / 2)) for i in (-1, 1) for j in (-1, 1))
+                h = min(zb, (float(s.plafond_rive(x, y)) + bas) / 2 + 0.3)
+                if h < zb:
+                    s.B[n] = b[:4] + (h, float(s.abaisse(h, x, y))) + b[6:]
+
+    def plafond_rive(s, x, y):
+        """Hauteur à laquelle la berge retaillée s'arrête, d'après la distance à l'eau : grève sur 4 m, puis talus qui se redresse et rejoint le flanc."""
+        R = s.cfg["terrain"]["rive_lac"]
+        d = np.maximum(s.lin(s.rive, x, y), 0)
+        return s.lin(s.niveau, x, y) + 0.15 + R["greve"] * np.minimum(d, 4.0) + R["pente"] * np.maximum(d - 4.0, 0) + R["courbe"] * np.maximum(d - R["courbe_des_m"], 0) ** 2
+
     # ------------------------------------------------------------- limites invisibles
     def _limites(s):
         c = s.cfg["eau"]
@@ -626,9 +659,17 @@ class Socle:
                         x, y, ang = s.X0 + mil * s.PAS, s.Y0 + (j + 0.5) * s.PAS, 0.0
                     segs.append((x, y, ang, lon))
         segs = np.array(segs)
-        # couper aux ponts, bacs, passerelles, gués et quais : on passe
+        # couper aux ponts, pontons, passerelles, gués et quais : on passe. D'un bac, seuls les deux pontons de 6 m s'avancent dans l'eau (pas toute la ligne de traversée).
         passages = [np.asarray(p["pts"], float)[:, :2] for p in s.monde["ponts"]]
-        passages += [np.asarray(o.get("bouts") or [o["xy"], o["xy"]], float) for o in s.monde["ouvrages"]]
+        pontons = []                                        # (pied sur la rive, direction vers l'eau)
+        for o in s.monde["ouvrages"]:
+            if o["type"] == "bac" and o.get("bouts"):
+                a, b = np.asarray(o["bouts"][0], float)[:2], np.asarray(o["bouts"][1], float)[:2]
+                u = (b - a) / max(np.linalg.norm(b - a), 1e-6)
+                pontons += [(a, u, o["xy"]), (b, -u, o["xy"])]
+                passages += [np.array([a, a + u * 6]), np.array([b, b - u * 6])]
+            else:
+                passages.append(np.asarray(o.get("bouts") or [o["xy"], o["xy"]], float))
         passages += [np.asarray(q, float) for q in s.monde["quais"]]
         libre = cKDTree(np.concatenate([resserre(p, 2.0) for p in passages if len(p) > 1]))
         u = np.column_stack([np.cos(segs[:, 2]), np.sin(segs[:, 2])])
@@ -642,6 +683,18 @@ class Socle:
         haut = np.where(sol > c["muraille_altitude_m"] - 60, sol + 40, niv + c["hauteur_limite_au_dessus_m"])
         bas = np.where(sol > c["muraille_altitude_m"] - 60, sol - 30, np.minimum(sol, niv) - 6)
         s.lim = np.column_stack([segs, bas, haut])
+        # au bout et sur les côtés de chaque ponton de bac, un mur (piétons seuls) : sans lui on entrait dans le fleuve au droit du passage
+        garde = []
+        for q, u, xy in pontons:
+            if s.dans_emprise(*q):
+                continue
+            niv_q = float(s.lin(s.niveau, *xy))
+            ang, v_ = math.atan2(u[1], u[0]), np.array([-u[1], u[0]])
+            haut_q = niv_q + c["hauteur_limite_au_dessus_m"]
+            garde.append((*(q + u * 6.15), ang + math.pi / 2, 3.6, niv_q - 6, haut_q))
+            garde += [(*(q + u * 2.85 + v_ * k * 1.7), ang, 6.7, niv_q - 6, haut_q) for k in (-1, 1)]
+        if garde:
+            s.lim = np.vstack([s.lim, np.array(garde)])
         # à l'est et à l'ouest, la rue de ceinture de la ville donne sur le fleuve de la carte sans rive entre les deux : un mur (piétons
         # seuls) là où l'eau est profonde ; au droit de la berge, au pied de son talus
         v = s.cfg["vieux_carre"]
@@ -709,7 +762,18 @@ class Socle:
         for p in s.monde["ponts"]:
             genre = {"route": "pont_route", "rail": "pont_rail"}.get(p["genre"], "pont_sentier")
             d = cat[genre]["dim"]
-            rubans(genre, p["pts"], 8.0, d[1], d[2], lambda a, b: (a[2] + b[2]) / 2)
+            ligne, pas_r = np.asarray(p["pts"], float), 8.0
+            q = resserre(ligne, 2.0)
+            k_q = s.lin(s.k_rive, q[:, 0], q[:, 1])
+            if genre == "pont_sentier" and k_q.max() > 0.3:        # sur la berge retaillée : une passerelle au ras de l'eau et du talus, pas un pont en l'air
+                but = np.maximum(s.lin(s.niveau, q[:, 0], q[:, 1]) + 0.7, s.plafond_rive(q[:, 0], q[:, 1]) + 0.1)
+                z_q = q[:, 2] - (q[:, 2] - np.minimum(q[:, 2], but)) * np.clip(k_q * 1.5, 0, 1)
+                for i in range(1, len(z_q)):                       # pas plus de 35 cm de marche d'un tronçon à l'autre
+                    z_q[i] = min(z_q[i], z_q[i - 1] + 0.35)
+                for i in range(len(z_q) - 2, -1, -1):
+                    z_q[i] = min(z_q[i], z_q[i + 1] + 0.35)
+                ligne, pas_r = np.column_stack([q[:, :2], z_q]), 2.0
+            rubans(genre, ligne, pas_r, d[1], d[2], lambda a, b: (a[2] + b[2]) / 2)
         for o in s.monde["ouvrages"]:
             if o["type"] in ("passerelle", "bac") and o.get("bouts"):
                 a, b = np.array(o["bouts"][0], float), np.array(o["bouts"][1], float)
@@ -721,7 +785,8 @@ class Socle:
                     pose("bac", o["xy"][0], o["xy"][1], niv - 0.6, ang, 14, 6, 2.5)
                     for q, sens in ((a, 1), (b, -1)):
                         u = (b - a) / max(np.linalg.norm(b - a), 1e-6) * sens
-                        pose("ponton", q[0] + u[0] * 3, q[1] + u[1] * 3, niv - 0.4, ang, 6, 3, 0.8)
+                        # 4 m sur la rive et 6 m sur l'eau : parti du bord seul, on butait sur sa tranche et on glissait dans le fleuve
+                        pose("ponton", q[0] + u[0], q[1] + u[1], niv - 0.4, ang, 10, 3, 0.8)
         for q in s.monde["quais"]:
             rubans("quai", np.array(q, float), 8.0, 6.0, 1.0, lambda a, b: float(s.lin(s.niveau, *a[:2])) + 1.0)
         for l in s.monde["rail"] + s.monde["gare"]:
@@ -881,22 +946,46 @@ class Socle:
                 route = d.reshape(X.shape)
                 k = lisse(s.route_demi + 8.0, s.route_demi, d).reshape(X.shape) * ~mouille
                 h += (s.z_routes[np.minimum(i, len(s.z_routes) - 1)].reshape(X.shape) - h) * k
+        # berges des lacs : la paroi de la carte retaillée en grève et talus, bosselés (avant les replats : une maison garde son assise)
+        krive = s.lin(s.k_rive, X, Y)
+        if krive.max() > 0.01:
+            R = t["rive_lac"]
+            de = np.maximum(s.lin(s.rive, X, Y), 0)
+            plafond = s.plafond_rive(X, Y) + fbm(X.astype(np.float32), Y.astype(np.float32), 11.0, 3, 0.55, 905) * np.clip(de * 0.1, 0.05, R["bosses_m"])
+            poids_r = krive * lisse(R["portee_m"], R["portee_m"] * R["fondu_des"],
+                                     de + 30 * fbm(X.astype(np.float32), Y.astype(np.float32), 55.0, 2, 0.5, 906))                    * ~mouille    # raccord irrégulier : pas un ruban
+            h = np.where(h > plafond, h - (h - plafond) * poids_r, h)
         # replats sous les bâtiments
         fondu = t["replat_fondu_m"]
+        A = t["replat_adouci"]
+        autour = np.linspace(0, 2 * math.pi, 12, endpoint=False)
         somme, poids, fort = np.zeros_like(h), np.zeros_like(h), np.zeros_like(h)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         for k in sorted(s.arbre_bati.query_ball_point((cx, cy), (x1 - x0) * 0.75 + 80)):
             modele, genre, bx, by, zb, z, ang, lx, ly, ht, sur_eau, zone = s.B[k]
             if sur_eau or genre in ("grue", "cheminee", "coque") or k in s.bati_ote:
                 continue
-            r = math.hypot(lx, ly) / 2 + fondu + 2
+            # sur une pente, un replat au talus court fait un socle de terre à pic : le fondu s'élargit avec la hauteur à rattraper
+            ra = max(lx, ly) / 2 + fondu
+            ax, ay = bx + ra * np.cos(autour), by + ra * np.sin(autour)
+            sol = s.brut(ax, ay)
+            sol = np.where(s.lin(s.k_rive, ax, ay) > 0.5, np.minimum(sol, s.plafond_rive(ax, ay)), sol)
+            ecart = float(np.max(np.abs(zb - sol)))
+            large = min(max(ecart * A["par_metre"], fondu), A["fondu_max_m"]) if ecart > A["seuil_m"] else fondu
+            r = math.hypot(lx, ly) / 2 + large + 2
             j0, j1 = np.searchsorted(X[0], (bx - r, bx + r))
             i0, i1 = np.searchsorted(Y[:, 0], (by - r, by + r))
             if j0 >= j1 or i0 >= i1:
                 continue
             f = np.s_[i0:i1, j0:j1]
-            m = rect_masque(X[f], Y[f], bx, by, ang, lx + 1.0, ly + 1.0, fondu)
+            m = rect_masque(X[f], Y[f], bx, by, ang, lx + 1.0, ly + 1.0, large)
+            if large > fondu:                                  # le long talus ne bossèle pas la chaussée voisine et ne remblaie pas le bord de l'eau
+                loin_eau = (1 - w[f]) * np.clip(s.lin(s.rive, X[f], Y[f]) / 30.0, 0, 1)
+                court = rect_masque(X[f], Y[f], bx, by, ang, lx + 1.0, ly + 1.0, fondu)
+                m = np.where(m < 1, np.maximum(court, m * loin_eau), m)
             p = m ** 4                                                      # au coeur, le bâtiment l'emporte sur ses voisins
+            if large > fondu:                                               # un long talus cède devant l'assise et les abords des autres maisons
+                p = np.where(m >= 0.999, p, 0.001 * p)
             somme[f] += p * zb
             poids[f] += p
             fort[f] = np.maximum(fort[f], m)
@@ -1061,7 +1150,7 @@ class Socle:
             pas = s.cfg["terrain"]["pas_jouable_m" if cat == "jouable" else "pas_decor_m"]
             z, poids, teinte = s.terrain(boite, pas, voisins if cat == "jouable" else ())
             sol = (z, pas)
-            parties["terrain"] = (empreinte(z, poids, teinte, pas, cat), "terrain.npz",
+            parties["terrain"] = (empreinte(z, poids, teinte, pas, cat, "4 UV"), "terrain.npz",
                                   lambda f, z=z, p=poids, t=teinte, q=pas: np.savez_compressed(f, z_cm=z, poids=p, teinte=t, pas=q))
             comptes["triangles_terrain"] = int(2 * (z.shape[0] - 1) * (z.shape[1] - 1) + 8 * (z.shape[0] - 1))
             comptes["altitude"] = [int(z.min() // 100), int(z.max() // 100)]

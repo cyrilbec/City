@@ -6,11 +6,14 @@
   "detail_amplitude_m": {"plat": 0.12, "pente": 1.2},
   "jupe_m": 6.0,
   "replat_fondu_m": 6.0,
+  "replat_adouci": {"seuil_m": 3.0, "par_metre": 2.5, "fondu_max_m": 32.0},
+  "rive_lac": {"note": "Au bord des lacs, près des maisons et des sentiers : la paroi de la carte (11 m en une maille) est retaillée en grève puis talus. Le contour et le niveau de l'eau sont ceux de la carte.",
+    "autour_m": 120, "portee_m": 110, "fondu_des": 0.4, "greve": 0.2, "pente": 0.5, "courbe_des_m": 16, "courbe": 0.005, "bosses_m": 1.6},
   "route_demi_largeur_m": 4.5,
   "rail_demi_largeur_m": 3.0,
   "chemin_demi_largeur_m": {"chemin": 1.8, "sentier": 0.9, "sente": 0.45}
  },
- "eau": {"pas_m": 10.0, "profondeur_limite_m": 1.2, "hauteur_limite_au_dessus_m": 1.2, "passage_libre_m": 9.0, "muraille_altitude_m": 1150},
+ "eau": {"pas_m": 10.0, "profondeur_limite_m": 1.2, "hauteur_limite_au_dessus_m": 1.2, "passage_libre_m": 9.0, "muraille_altitude_m": 1950},
  "vieux_carre": {
   "actif": true,
   "niveau": "/Game/Ville/L_VieuxCarre",

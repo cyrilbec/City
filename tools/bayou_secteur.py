@@ -22,6 +22,9 @@ BRANCHES = RACINE / "tools" / "bayou_branches.json"          # tools/bayou_branc
 MESURES = RACINE / "monde" / "catalogue" / "mesures_quartiers.json"
 MAILLAGES = "/Game/Bayou/Maillages/SM_"
 CLAIRIERE = (562., 546., 13.)                                 # terre battue du rite : ni racine ni champignon (VCRituel.h)
+# posés à la main, hors du semis : {maillage: [[x, y, z, angle, échelle], ...]} dans le plan du bayou. Le garde-corps au bout du ponton du village :
+# au-delà, le platelage descend puis manque, et marcher droit depuis le départ du menu menait à l'eau.
+DECOR = {"/Game/Montagne/Maillages/SM_mt_garde": [[460.5, 148.4, .55, 0., .85]]}
 # rayon du tronc à hauteur d'homme (m, échelle 1), et écart des trois disques le long d'un arbre à terre ; le premier début qui convient
 TRONCS = [(n, r, 0.) for n, r in bayou_degage.TRONCS.items() if n[:6] in ("cypres", "chene5", "chene6", "chene9")]
 TRONCS += [("fe1", .12, 0.), ("tree_", .6, 0.), ("dead_tree_trunk_02", .45, 1.4), ("root_", .85, .9)]
@@ -155,6 +158,7 @@ def prepare(dossier):
     plat = {k: v for k, v in plan.items() if k not in ("lieux", "compte")}
     plat["lieux"] = [{"nom": q["nom"], "texte": q["texte"], "p": [q["x"], q["y"]], "cap": q["cap"], "acces": q["acces"]} for q in plan["lieux"]]
     plat.update(copies=nom(parts[""]), copies_carte=nom(parts["hors_carte"]), lampes=ajouts["lampes"], cloche=ajouts["cloche"], fumees=ajouts["fumees"], port=ajouts["port"])
+    plat["copies"].update(DECOR)
     plat["perchoirs"] = json.loads((dossier / "envol.json").read_text(encoding="utf-8"))["perchoirs"]
     plat["rituel"] = json.loads((dossier / "rituel.json").read_text(encoding="utf-8"))
     (dossier / "plat.json").write_text(json.dumps(plat, ensure_ascii=False), encoding="utf-8")

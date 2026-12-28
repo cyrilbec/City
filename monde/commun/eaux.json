@@ -1,0 +1,14 @@
+{
+ "note": "Aspect des eaux de la grande carte. tools/socle_eaux.py en tire deux textures (couleur, vaguelettes) lues par les matières M_SocleEau* selon la position : les genres voisins se fondent, aucun bord géométrique. Couleurs linéaires. houle, clapot, rides : part (0 à 1) des trois trains d'ondes de 11, 4,5 et 1,2 m.",
+ "fondu_m": 90,
+ "genres": {
+  "mer": {"code": 1, "couleur": [0.006, 0.030, 0.050], "rugosite": 0.10, "reflet": 0.26, "houle": 1.0, "clapot": 0.0, "rides": 1.0},
+  "fleuve": {"code": 2, "couleur": [0.150, 0.098, 0.040], "rugosite": 0.22, "reflet": 0.18, "houle": 0.0, "clapot": 1.0, "rides": 0.85},
+  "lac": {"code": 3, "couleur": [0.006, 0.011, 0.012], "rugosite": 0.03, "reflet": 0.50, "houle": 0.0, "clapot": 0.12, "rides": 0.11},
+  "riviere": {"code": 4, "couleur": [0.026, 0.027, 0.012], "rugosite": 0.08, "reflet": 0.18, "houle": 0.0, "clapot": 0.3, "rides": 0.6},
+  "bayou": {"code": 5, "couleur": [0.014, 0.010, 0.003], "rugosite": 0.04, "reflet": 0.13, "houle": 0.0, "clapot": 0.1, "rides": 0.08},
+  "gele": {"code": 6, "couleur": [0.36, 0.46, 0.53], "rugosite": 0.22, "reflet": 0.26, "houle": 0.0, "clapot": 0.0, "rides": 0.0}
+ },
+ "delta": {"note": "Bras du delta et panache au large : eau chargée de limon, lisse et brillante (mate, elle passait pour du sable).", "milieu": "delta", "panache_m": 260,
+  "couleur": [0.085, 0.052, 0.020], "rugosite": 0.07, "reflet": 0.34, "houle": 0.0, "clapot": 0.45, "rides": 0.55}
+}
