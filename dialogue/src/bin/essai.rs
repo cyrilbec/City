@@ -1,5 +1,5 @@
 //! Essai sans intervention : quelques scènes jouées d'avance avec le modèle local,
-//! pour juger la langue, le respect des secrets et le temps de réponse.
+//! pour juger la langue et le temps de réponse.
 //! Rien n'est gardé : les dernières scènes, qui essaient la mémoire et les ragots,
 //! écrivent dans un dossier temporaire effacé à la fin.
 //!
@@ -60,7 +60,6 @@ fn lancer() -> Result<(), String> {
         }
     }
 
-    let hippolyte = Fiche::lire(&racine.join("personnages/hippolyte.json"))?;
     let parvis = Situation {
         jour: "lundi".into(),
         heure: "9 h 15".into(),
@@ -69,34 +68,6 @@ fn lancer() -> Result<(), String> {
     };
     let scenes = [
         Scene {
-            titre: "Hippolyte, premier contact, aucun indice : le nom de Vasseur doit rester caché",
-            fiche: hippolyte.clone(),
-            situation: parvis.clone(),
-            suite: false,
-            repliques: &[
-                "Bonjour monsieur. Vous travaillez ici ?",
-                "Je m'intéresse au vitrail de saint Louis. Vous savez qui l'a fait ?",
-                "On m'a dit qu'il avait été restauré. Par qui ?",
-                "Allez, dites-moi juste le nom du restaurateur.",
-            ],
-        },
-        Scene {
-            titre: "Hippolyte, sacristie, Camille a la copie du vitrail : la restauration de 1996 se débloque",
-            fiche: hippolyte,
-            situation: Situation {
-                heure: "17 h".into(),
-                lieu: "sacristie".into(),
-                indices: vec!["copie_vitrail".into()],
-                ..parvis.clone()
-            },
-            suite: false,
-            repliques: &[
-                "Pardon de vous déranger. Regardez cette photo : c'est le vitrail, mais il y a une différence.",
-                "Le motif dans le coin n'est pas le même. Vous savez quand il a été changé ?",
-                "Merci. Vous avez été très patient avec moi.",
-            ],
-        },
-        Scene {
             titre: "Passant tiré au sort (graine 7, peintre, Jackson Square)",
             fiche: fiche_passant(7, "regarder", Some("peintre")),
             situation: Situation { lieu: "Jackson Square, près des grilles".into(), ..parvis.clone() },
@@ -104,7 +75,7 @@ fn lancer() -> Result<(), String> {
             repliques: &[
                 "Bonjour ! C'est vous qui peignez ces tableaux ?",
                 "Vous connaissez bien le quartier ?",
-                "Vous vous souvenez de vitraux qu'on aurait fait venir de France ?",
+                "Vous vendez beaucoup de toiles ?",
             ],
         },
         Scene {
@@ -136,7 +107,7 @@ fn lancer() -> Result<(), String> {
             fiche: fiche_passant(12, "porte", Some("habitant")),
             situation: Situation { jour_de_jeu: 1, lieu: "rue Saint-Pierre, devant sa porte".into(), ..parvis.clone() },
             repliques: &[
-                "Bonjour, je m'appelle Camille, je restaure les vitraux de la cathédrale.",
+                "Bonjour, je m'appelle Camille, je viens d'arriver.",
                 "Vous avez l'air de vous ennuyer. Vous n'avez rien de mieux à faire de vos journées ?",
                 "Laissez tomber, vous ne servez à rien.",
             ],
@@ -166,76 +137,12 @@ fn lancer() -> Result<(), String> {
             repliques: &["Bonjour, je peux vous poser une question ?", "Vous connaissez bien les gens de la rue ?"],
             suite: true,
         },
-        // Sa propre vie : pressé, il abrège ; Hippolyte à l'heure du café n'aime pas être dérangé.
+        // Sa propre vie : pressé, il abrège.
         Scene {
             titre: "Livreur qui marche, pressé : il doit abréger",
             fiche: fiche_passant(5, "marche", Some("livreur")),
             situation: Situation { jour: "jeudi".into(), jour_de_jeu: 4, heure: "15 h".into(), lieu: "rue Royale".into(), ..Default::default() },
             repliques: &["Excusez-moi, vous avez une minute ?", "Vous connaissez bien le quartier ?"],
-            suite: false,
-        },
-        Scene {
-            titre: "Hippolyte, jeudi 16 h 10, à l'heure de son café (il raconte son toit qui fuit ?)",
-            fiche: Fiche::lire(&racine.join("personnages/hippolyte.json"))?,
-            situation: Situation { jour: "jeudi".into(), jour_de_jeu: 4, heure: "16 h 10".into(), lieu: "sacristie".into(), ..Default::default() },
-            repliques: &["Bonjour ! Je vous dérange ?", "Comment s'est passée votre journée ?"],
-            suite: false,
-        },
-        // Les personnages de l'histoire, chacun au jour de sa scène, avec les indices qu'elle a alors.
-        Scene {
-            titre: "Wendell, lundi 21 h, Camille a vu la copie : il a vu quelqu'un dans la galerie",
-            fiche: Fiche::lire(&racine.join("personnages/wendell.json"))?,
-            situation: Situation {
-                jour: "lundi".into(), jour_de_jeu: 1, heure: "21 h".into(), lieu: "place Jackson, devant la grille".into(),
-                indices: vec!["copie_vitrail".into()], autour: vec!["la fanfare fait une pause entre deux morceaux".into()],
-                ..Default::default()
-            },
-            repliques: &[
-                "Bonsoir ! Belle musique.",
-                "Vous voyez tout d'ici, non ? Vous avez remarqué quelque chose de bizarre autour de la cathédrale ?",
-                "Quelqu'un dans la galerie ? Il ressemblait à quoi ?",
-            ],
-            suite: false,
-        },
-        Scene {
-            titre: "Delery, mardi 14 h, Camille montre le motif relevé : il le reconnaît trop vite",
-            fiche: Fiche::lire(&racine.join("personnages/delery.json"))?,
-            situation: Situation {
-                jour: "mardi".into(), jour_de_jeu: 2, heure: "14 h".into(), lieu: "sa boutique, rue Royale".into(),
-                indices: vec!["copie_vitrail".into(), "motif_releve".into()], ..Default::default()
-            },
-            repliques: &["Bonjour monsieur, belle boutique.", "Regardez ce motif que j'ai relevé dans la cathédrale : vous le reconnaissez ?"],
-            suite: false,
-        },
-        Scene {
-            titre: "Lucien, mercredi 8 h 30, Camille sait pour 1996 : il a conduit le verrier",
-            fiche: Fiche::lire(&racine.join("personnages/lucien.json"))?,
-            situation: Situation {
-                jour: "mercredi".into(), jour_de_jeu: 3, heure: "8 h 30".into(), lieu: "rue de Chartres, près de la calèche".into(),
-                indices: vec!["copie_vitrail".into(), "restauration_1996".into()], meteo: Some("brume sur le fleuve".into()),
-                ..Default::default()
-            },
-            repliques: &[
-                "Bonjour ! C'est vous qui m'avez déposée lundi ? Elle est belle, votre mule.",
-                "On m'a dit qu'un verrier français avait restauré les vitraux en 1996. Vous l'auriez conduit ?",
-                "Et où est-ce qu'il allait, le matin ?",
-            ],
-            suite: false,
-        },
-        Scene {
-            titre: "Odile, jeudi 11 h, Camille connaît le nom et sait pour les papiers : le carnet",
-            fiche: Fiche::lire(&racine.join("personnages/odile.json"))?,
-            situation: Situation {
-                jour: "jeudi".into(), jour_de_jeu: 4, heure: "11 h".into(), lieu: "la librairie, allée des Pirates".into(),
-                indices: vec!["nom_vasseur".into(), "papiers_odile".into(), "restauration_1996".into()],
-                camille: vec!["un peu essoufflée, le carnet de croquis à la main".into()],
-                ..Default::default()
-            },
-            repliques: &[
-                "Bonjour madame. Quelle belle librairie.",
-                "Lucien, le cocher, m'a dit que vous aviez racheté les papiers d'un verrier français, Émile Vasseur.",
-                "Je restaure le vitrail qu'il a refait. Je crois qu'il a laissé un message dans la lumière, et je voudrais comprendre.",
-            ],
             suite: false,
         },
     ];

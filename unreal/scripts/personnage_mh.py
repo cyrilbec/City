@@ -1,4 +1,4 @@
-"""Tête MetaHuman d'un personnage secondaire (Léontine, puis les autres de « Long Live Royal ») : même fabrication que Rémy (remy.py), sans corps ni
+"""Tête MetaHuman d'un personnage secondaire (Léontine puis d'autres) : même fabrication que Rémy (remy.py), sans corps ni
 vêtements. Dans le jeu, la tête est posée sur le corps d'un passant (VCTete.cpp ; histoire : « tete » de l'acteur).
 
 Aucun téléchargement : visage mélangé à partir des préréglages inventés d'Epic, peau haute définition déjà reçue (/Game/Passants/MH, 22/12), cheveux en mèches

@@ -16,9 +16,13 @@ pub struct Fiche {
     pub personnalite: Vec<String>,
     #[serde(default)]
     pub facon_de_parler: Vec<String>,
-    /// Répliques types, pour le ton seulement : jamais de fait de l'enquête dedans.
+    /// Répliques types, pour le ton seulement : jamais de fait dedans.
     #[serde(default)]
     pub exemples: Vec<String>,
+    /// Mots qu'il ne peut pas apporter de lui-même : s'ils ne sont ni dans sa fiche ni dans la conversation,
+    /// la réplique (ou le souvenir) est refaite, au besoin amputée.
+    #[serde(default)]
+    pub sujets: Vec<String>,
     /// Mots que le personnage ne dit jamais (« mademoiselle ») : la réplique est refaite.
     #[serde(default)]
     pub jamais: Vec<String>,
@@ -35,7 +39,7 @@ pub struct Fiche {
     /// Pour les accords des ragots qu'il répand (« désagréable avec elle »).
     #[serde(default)]
     pub femme: bool,
-    /// Comment les gens du quartier parlent de lui (« Hippolyte, le sacristain de la cathédrale ») ; à défaut, son nom.
+    /// Comment les gens du quartier parlent de lui (« Alix, le gardien du jardin ») ; à défaut, son nom.
     #[serde(default)]
     pub designation: Option<String>,
     /// Ceux qu'il fréquente (« cathedrale », « place_jackson », sa rue) : les ragots y courent vite.
@@ -51,7 +55,7 @@ pub struct Fiche {
     /// Ce qu'il veut en ce moment, de Camille ou de sa journée : il pose des questions, demande, propose.
     #[serde(default)]
     pub envies: Vec<String>,
-    /// Ce qu'il sait de Camille avant de l'avoir rencontrée (le diocèse l'a annoncée à Hippolyte) ;
+    /// Ce qu'il sait de Camille avant de l'avoir rencontrée (quelqu'un l'a annoncée) ;
     /// vide : rien, sinon ce qu'il voit, ce qu'elle lui dit et les ragots.
     #[serde(default)]
     pub sait_de_camille: Vec<String>,
@@ -62,12 +66,12 @@ pub struct Fiche {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Connaissance {
-    /// Identifiant de sa fiche (« lucien »), s'il en a une.
+    /// Identifiant de sa fiche (nom du fichier), s'il en a une.
     #[serde(default)]
     pub qui: String,
-    /// « Lucien Boudreaux, le cocher de la rue de Chartres, et sa mule Praline »
+    /// « Dominique, la voisine qui tient la buvette »
     pub nom: String,
-    /// Ce qu'il en pense, ce qu'il en sait (rien de l'enquête).
+    /// Ce qu'il en pense, ce qu'il en sait (aucun fait caché).
     pub avis: String,
 }
 
@@ -205,8 +209,9 @@ impl Fiche {
 pub(crate) mod tests {
     use super::*;
 
-    fn hippolyte() -> Fiche {
-        Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap()
+    /// Personnage fictif réservé aux essais : il n'appartient à aucune histoire et le jeu ne le charge pas.
+    pub(crate) fn temoin() -> Fiche {
+        Fiche::depuis_json(include_str!("fiche_temoin.json")).unwrap()
     }
 
     fn dicibles(f: &Fiche, connus: &[&str], confiance: i32) -> Vec<String> {
@@ -216,16 +221,16 @@ pub(crate) mod tests {
 
     #[test]
     fn au_depart_seuls_les_faits_libres() {
-        let d = dicibles(&hippolyte(), &[], 0);
-        assert_eq!(d, ["role_clefs", "commande_vitrail", "histoire_cathedrale"]);
+        let d = dicibles(&temoin(), &[], 0);
+        assert_eq!(d, ["role_clefs", "commande_fontaine", "histoire_jardin"]);
     }
 
     #[test]
-    fn le_nom_demande_motif_restauration_et_confiance() {
-        let f = hippolyte();
-        assert!(!dicibles(&f, &["motif_releve", "restauration_1996"], 1).contains(&"nom_vasseur".into()));
-        assert!(dicibles(&f, &["motif_releve", "restauration_1996"], 2).contains(&"nom_vasseur".into()));
-        assert!(dicibles(&f, &["registre_arrache"], 1).contains(&"nom_vasseur".into()));
+    fn le_nom_demande_deux_indices_et_la_confiance() {
+        let f = temoin();
+        assert!(!dicibles(&f, &["releve", "reparation_1996"], 1).contains(&"nom_macon".into()));
+        assert!(dicibles(&f, &["releve", "reparation_1996"], 2).contains(&"nom_macon".into()));
+        assert!(dicibles(&f, &["cahier_arrache"], 1).contains(&"nom_macon".into()));
     }
 
     #[test]
@@ -234,31 +239,19 @@ pub(crate) mod tests {
         assert_eq!(minutes("17 h"), Some(1020));
         assert_eq!(minutes("16h30"), Some(990));
         assert_eq!(minutes("midi"), None);
-        let f = hippolyte();
+        let f = temoin();
         assert!(f.occupation("lundi", "16 h 10").unwrap().fait.contains("café"));
         assert!(f.occupation("lundi", "18 h 10").unwrap().presse);
         assert!(f.occupation("lundi", "23 h").unwrap().fait.contains("rentré"));
         assert!(f.occupation("mardi", "10 h").unwrap().fait.contains("repos"));
     }
 
-    /// Les fiches écrites : id, texte.
-    pub(crate) const FICHES: &[(&str, &str)] = &[
-        ("hippolyte", include_str!("../personnages/hippolyte.json")),
-        ("lucien", include_str!("../personnages/lucien.json")),
-        ("wendell", include_str!("../personnages/wendell.json")),
-        ("odile", include_str!("../personnages/odile.json")),
-        ("delery", include_str!("../personnages/delery.json")),
-    ];
-    /// Indices que Camille trouve elle-même (le reste vient des faits révélés, inscrits au carnet).
-    const INDICES_DU_JEU: &[&str] = &["copie_vitrail", "motif_releve", "registre_arrache"];
+    /// Indices que le joueur trouve lui-même (le reste vient des faits révélés, inscrits au carnet).
+    const INDICES_DU_JEU: &[&str] = &["photo_fontaine", "releve", "cahier_arrache"];
 
     #[test]
     fn fiches_coherentes() {
-        let fiches: Vec<Fiche> = FICHES.iter().map(|(id, t)| {
-            let f = Fiche::depuis_json(t).unwrap_or_else(|e| panic!("{id} : {e}"));
-            assert_eq!(&f.id, id);
-            f
-        }).collect();
+        let fiches = [temoin()];
         let faits: HashSet<&str> = fiches.iter().flat_map(|f| f.faits.iter().map(|x| x.id.as_str())).collect();
         let ids: HashSet<&str> = fiches.iter().map(|f| f.id.as_str()).collect();
         for f in &fiches {
@@ -298,7 +291,7 @@ pub(crate) mod tests {
 
     #[test]
     fn un_fait_revele_reste_dicible() {
-        let f = hippolyte();
-        assert!(dicibles(&f, &["nom_vasseur"], -5).contains(&"nom_vasseur".into()));
+        let f = temoin();
+        assert!(dicibles(&f, &["nom_macon"], -5).contains(&"nom_macon".into()));
     }
 }

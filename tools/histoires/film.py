@@ -1,4 +1,4 @@
-"""Plans de film prêts à l'emploi pour une étape `film` (docs/HISTOIRES.md), avec les réglages appris sur la scène du cercueil.
+"""Plans de film prêts à l'emploi pour une action filmée, avec des réglages appris sur une scène jouée.
 
 Il évite les fautes déjà commises : la focale se calcule d'après la distance, le visage visé est la vraie tête, la lampe
 tenue n'éblouit pas celui qui la porte. À importer depuis le script de la scène :
@@ -72,7 +72,7 @@ def lampe_tenue(mesh, vers=(-45, 0, 42), candelas=15, **k):
             dict(base, p=[0, 0, -17], candelas=1.2, rayon=160, ombres=False)]
 
 
-# ---- mouvements (docs/royal/DECOUPAGE.md : quand s'en servir)
+# ---- mouvements
 def _avec(action, **k):
     action["plan"].update(k)
     return action

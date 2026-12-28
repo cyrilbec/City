@@ -1,4 +1,4 @@
-// Dialogues écrits à choix (« Ceux qui restent ») : Data/recit/*.json, écrits et contrôlés par tools/ecrit_recit.py. Aucun modèle de langage.
+// Dialogues écrits à choix (répliques d'ambiance de la rue) : Data/recit/*.json, écrits et contrôlés par tools/ecrit_recit.py. Aucun modèle de langage.
 // Une conversation = des nœuds ; un nœud = des répliques (toujours sous-titrées ; voix /Game/Recit/Voix/<identifiant> si elle existe), puis des choix, une suite, ou la fin.
 // La mise en scène (caméras, gestes, regards) est celle de VCScene ; les souvenirs des choix sont gardés dans Saved/Recit/souvenirs.json.
 #pragma once

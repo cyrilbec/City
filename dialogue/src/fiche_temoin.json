@@ -1,0 +1,172 @@
+{
+  "id": "temoin",
+  "nom": "Alix Martin",
+  "age": 70,
+  "role": "Gardien d'un jardin fictif, pour les essais du moteur seulement.",
+  "designation": "Alix, le gardien du jardin",
+  "cercles": [
+    "place_jackson"
+  ],
+  "biographie": [
+    "Garde le jardin depuis 1981."
+  ],
+  "exemples": [
+    "(bougon) « Vous espérez quoi ? »"
+  ],
+  "sujets": [
+    "fontaine",
+    "maçon",
+    "réparation",
+    "cahier",
+    "archives"
+  ],
+  "envies": [
+    "Que personne n'abîme sa fontaine."
+  ],
+  "journee": [
+    {
+      "de": "0 h",
+      "a": "24 h",
+      "fait": "C'est son jour de repos.",
+      "jours": [
+        "mardi"
+      ],
+      "lieu": "absent"
+    },
+    {
+      "de": "9 h",
+      "a": "12 h",
+      "fait": "Fait le tour du jardin.",
+      "lieu": "nef"
+    },
+    {
+      "de": "12 h",
+      "a": "13 h 30",
+      "fait": "Mange sur un banc.",
+      "lieu": "nef"
+    },
+    {
+      "de": "13 h 30",
+      "a": "16 h",
+      "fait": "Taille les haies.",
+      "lieu": "en_caleche"
+    },
+    {
+      "de": "16 h",
+      "a": "16 h 30",
+      "fait": "Boit son café, porte fermée.",
+      "attitude": "On le dérange : « C'est l'heure de mon café ».",
+      "lieu": "sacristie"
+    },
+    {
+      "de": "16 h 30",
+      "a": "18 h",
+      "fait": "Range ses outils.",
+      "lieu": "nef"
+    },
+    {
+      "de": "18 h",
+      "a": "18 h 30",
+      "fait": "Ferme le jardin.",
+      "presse": true,
+      "lieu": "portail_cathedrale"
+    },
+    {
+      "de": "18 h 30",
+      "a": "19 h 30",
+      "fait": "Traîne sur la place.",
+      "lieu": "place_jackson"
+    },
+    {
+      "de": "19 h 30",
+      "a": "9 h",
+      "fait": "Il est rentré chez lui.",
+      "lieu": "absent"
+    }
+  ],
+  "jours": [
+    {
+      "jour": 1,
+      "texte": "Une visiteuse est annoncée ce matin."
+    },
+    {
+      "jour": 2,
+      "texte": "Jour de repos : il a fait son marché."
+    },
+    {
+      "jour": 3,
+      "texte": "Il a passé la matinée à astiquer les arrosoirs."
+    },
+    {
+      "jour": 4,
+      "texte": "Le premier orage a inondé les allées."
+    }
+  ],
+  "connaissances": [
+    {
+      "qui": "",
+      "nom": "Dominique, la voisine qui tient la buvette",
+      "avis": "bavarde, mais honnête."
+    }
+  ],
+  "faits": [
+    {
+      "id": "role_clefs",
+      "texte": "Il est gardien depuis 1981 et a toutes les clés du jardin."
+    },
+    {
+      "id": "commande_fontaine",
+      "texte": "La ville a demandé la remise en eau de la fontaine pour dimanche."
+    },
+    {
+      "id": "histoire_jardin",
+      "texte": "La fontaine date de 1850 ; il en connaît chaque fuite."
+    },
+    {
+      "id": "reparation_1996",
+      "texte": "La fontaine a été refaite pendant l'été 1996 par un maçon venu de France. Alix lui ouvrait le jardin tous les matins.",
+      "conditions": [
+        {
+          "indices": [
+            "photo_fontaine"
+          ]
+        },
+        {
+          "confiance_min": 2
+        }
+      ],
+      "quand_cache": "Il dit qu'il y a eu plusieurs travaux et qu'il ne tient pas les comptes."
+    },
+    {
+      "id": "nom_macon",
+      "texte": "Le maçon de 1996 s'appelait Émile Vasseur.",
+      "conditions": [
+        {
+          "indices": [
+            "releve",
+            "reparation_1996"
+          ],
+          "confiance_min": 2
+        },
+        {
+          "indices": [
+            "cahier_arrache"
+          ],
+          "confiance_min": 1
+        }
+      ],
+      "quand_cache": "Il dit ne pas s'en souvenir et parle d'autre chose."
+    },
+    {
+      "id": "reconnait_marque",
+      "texte": "Devant la marque relevée, il dit trop vite qu'elle ressemble au travail d'un atelier français des années 1990.",
+      "conditions": [
+        {
+          "indices": [
+            "releve"
+          ]
+        }
+      ]
+    }
+  ]
+}

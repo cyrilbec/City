@@ -5,9 +5,8 @@
 //! chacune à part (caractère sur cinq axes, histoire et famille, souci du moment,
 //! opinions, tic de langage, humeur). L'apparence du personnage de la foule
 //! (sexe, âge, tenue) s'impose à la fiche.
-//! Certains habitants de longue date se souviennent du verrier de 1996.
 
-use crate::fiche::{Connaissance, Creneau, Fait, Fiche, JourDeVie, Reactions};
+use crate::fiche::{Creneau, Fait, Fiche, JourDeVie, Reactions};
 use serde::Deserialize;
 
 /// Petit générateur déterministe (splitmix64), sans dépendance.
@@ -117,7 +116,7 @@ const VILLES_TOURISTES: &[&str] = &[
     "le Minnesota", "Denver", "Seattle", "Lyon", "Genève", "New York", "Memphis",
 ];
 /// Répliques types selon la façon de parler et le métier (sans tirage : la graine
-/// donne toujours la même personne). Aucune ne touche à l'enquête.
+/// donne toujours la même personne). Elles n'apprennent aucun fait.
 fn exemples(profil: Profil, ville: Option<&str>) -> Vec<String> {
     use Profil::*;
     let louisiane = [
@@ -379,7 +378,7 @@ const OPINIONS: &[Trait] = &[
     local("Aime la rue Bourbon le samedi soir et ne s'en cache pas.", 18, 45),
     local("Croit dur comme fer aux fantômes du quartier.", 0, 200),
     local("Trouve que la ville répare tout trop tard, à commencer par les trottoirs.", 0, 200),
-    local("Connaît de vue le vieil Hippolyte de la cathédrale : bougon, mais brave.", 30, 200),
+    local("Connaît de vue le sacristain de la cathédrale : bougon, mais brave.", 30, 200),
     touriste("Trouve la chaleur insupportable, mais la musique merveilleuse.", 0, 200),
     touriste("Trouve la ville plus belle encore que sur les photos.", 0, 200),
     touriste("Est déçu[|e] par la rue Bourbon, trop bruyante à son goût.", 0, 200),
@@ -683,27 +682,12 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
     let mut vus: Vec<&str> = apparence.objets.iter().filter_map(|o| objet_vu(o)).collect();
     vus.dedup();
 
-    // Rumeur de l'enquête : ceux qui étaient là en 1996 et fréquentent la place.
-    let ancien = age >= 50 && !matches!(profil, Touriste | Etudiant | Livreur);
-    let temoin = match profil {
-        Peintre => ancien,
-        Cocher | Retraite | Musicien | Habitant | Commercant => ancien && t.chance(0.25),
-        _ => false,
-    };
-    let mut faits = vec![Fait {
+    let faits = vec![Fait {
         id: "quartier".into(),
-        texte: format!("{} peut parler du quartier, de sa vie, de la chaleur et de l'orage qui menace, sans rien savoir de l'enquête.", if femme { "Elle" } else { "Il" }),
+        texte: format!("{} peut parler du quartier, de sa vie, de la chaleur et de l'orage qui menace.", if femme { "Elle" } else { "Il" }),
         conditions: Vec::new(),
         quand_cache: None,
     }];
-    if temoin {
-        faits.push(Fait {
-            id: "verrier_francais".into(),
-            texte: "Se souvient vaguement qu'il y a une trentaine d'années, un verrier français a travaillé tout un été à la cathédrale ; il prenait son café au marché le matin. Ne connaît pas son nom.".into(),
-            conditions: Vec::new(),
-            quand_cache: None,
-        });
-    }
 
     let mut personnalite = c.caractere;
     personnalite.extend(c.opinions.iter().cloned());
@@ -723,11 +707,6 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
         "Son souci au début de la semaine : {} (la suite, jour après jour, est dans « Aujourd'hui » et « Depuis votre dernière rencontre »).",
         minuscule(&c.souci)
     ));
-    let mut ne_sait_pas =
-        vec!["Rien de ce que cherche Camille sur la cathédrale et ses vitraux, au-delà de ce que sait tout passant.".to_string()];
-    if personnalite.iter().any(|o| o.contains("Hippolyte")) {
-        ne_sait_pas.push("D'Hippolyte, ne connaît que sa tête et sa mauvaise humeur : rien de sa vie ni de son travail.".into());
-    }
     let mut monte = vec![format!("Camille est aimable, s'intéresse à {}.", if femme { "elle" } else { "lui" })];
     monte.extend(c.monte);
     let mut baisse = vec!["Camille est insistante ou impolie.".to_string()];
@@ -764,7 +743,8 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
         exemples: exemples(profil, ville_touriste),
         jamais: Vec::new(),
         quotidien,
-        ne_sait_pas,
+        ne_sait_pas: Vec::new(),
+        sujets: Vec::new(),
         reactions: Reactions { confiance_monte: monte, confiance_baisse: baisse },
         confiance_initiale: 0,
         faits,
@@ -774,45 +754,9 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
         journee,
         jours,
         envies,
-        connaissances: connaissances(graine, &cercles_fiche(profil)),
+        connaissances: Vec::new(),
         sait_de_camille: Vec::new(),
     }
-}
-
-fn cercles_fiche(profil: Profil) -> Vec<&'static str> {
-    use Profil::*;
-    match profil {
-        Touriste => vec![],
-        Musicien | Peintre | Cocher => vec!["place_jackson"],
-        Serveur | Livreur | Commercant => vec!["commerces"],
-        Etudiant => vec!["etudiants"],
-        Habitant | Retraite => vec!["voisinage"],
-    }
-}
-
-/// Qui, parmi les personnages de l'histoire, un passant connaît de vue ou de nom (sans rien de l'enquête).
-const CONNUS: &[(&str, &str, &[&str], &[&str])] = &[
-    ("hippolyte", "Hippolyte, le vieux bougon qui garde les clés de la cathédrale", &["place_jackson", "voisinage", "commerces"],
-        &["il ne sourit jamais, mais il dépanne toujours.", "il chasse les touristes bruyants comme des pigeons.", "il veille sur la cathédrale comme sur sa propre maison."]),
-    ("wendell", "Wendell, le trompettiste de la fanfare de la place", &["place_jackson", "voisinage", "etudiants"],
-        &["le meilleur souffle du quartier.", "il voit tout ce qui se passe sur la place, le soir.", "il joue trop fort, mais on l'aime bien."]),
-    ("lucien", "Lucien, le vieux cocher, et sa mule Praline", &["place_jackson", "voisinage"],
-        &["il connaît toutes les histoires du quartier, vraies ou pas.", "il parle à sa mule comme à une personne."]),
-    ("odile", "Odile, la libraire de l'allée des Pirates", &["commerces", "etudiants"],
-        &["une drôle de dame, qui lit tout le temps.", "elle a toujours le livre qu'on cherche, mais prend son temps pour le trouver."]),
-    ("delery", "Augustin Delery, l'antiquaire chic de la rue Royale", &["commerces"],
-        &["toujours aimable, un peu trop.", "tiré à quatre épingles, même en plein mois d'août."]),
-];
-
-fn connaissances(graine: u64, cercles: &[&str]) -> Vec<Connaissance> {
-    let mut t = Tirage(graine ^ 0x434F_4E4E_5553_0000); // « CONNUS »
-    let mut v = Vec::new();
-    for (qui, nom, ou, avis) in CONNUS {
-        if v.len() < 2 && ou.iter().any(|c| cercles.contains(c)) && t.chance(0.5) {
-            v.push(Connaissance { qui: qui.to_string(), nom: nom.to_string(), avis: t.un(avis).to_string() });
-        }
-    }
-    v
 }
 
 /// Ce que devient un souci au fil de la semaine : trois étapes, deux jours d'écart.
@@ -902,12 +846,7 @@ mod tests {
     }
 
     #[test]
-    fn les_vieux_peintres_se_souviennent() {
-        let temoins = (0..200)
-            .map(|g| fiche_passant(g, "regarder", Some("peintre")))
-            .filter(|f| f.age >= 50)
-            .all(|f| f.faits.iter().any(|x| x.id == "verrier_francais"));
-        assert!(temoins);
+    fn le_role_suit_le_profil() {
         assert!(fiche_passant(7, "musicien", None).role.contains("Musicien"));
     }
 
@@ -923,20 +862,16 @@ mod tests {
     }
 
     #[test]
-    fn le_souci_avance_et_les_connaissances() {
+    fn le_souci_avance() {
         let mut suivis = 0;
-        let mut connait = 0;
         for g in 0..300 {
             let f = fiche_passant(g, "porte", Some("habitant"));
             if f.quotidien.iter().any(|q| q.contains("mère est à l'hôpital")) {
                 suivis += 1;
                 assert!(f.jours.iter().any(|j| j.texte.contains("sortie de l'hôpital")), "{} : la mère ne sort jamais", f.nom);
             }
-            connait += !f.connaissances.is_empty() as u32;
         }
         assert!(suivis > 0);
-        assert!(connait > 100, "{connait} habitants sur 300 connaissent quelqu'un");
-        assert!(fiche_passant(1, "regarder", Some("touriste")).connaissances.is_empty());
     }
 
     #[test]
@@ -991,7 +926,7 @@ mod tests {
             let bio = f.biographie.join(" ") + &f.personnalite.join(" ") + &f.quotidien.join(" ");
             let touriste = f.role.starts_with("Touriste");
             if touriste {
-                for local in ["Katrina", "Hippolyte", "loyer", "krewe", "« Ben… »"] {
+                for local in ["Katrina", "sacristain", "loyer", "krewe", "« Ben… »"] {
                     assert!(!bio.contains(local) && !f.facon_de_parler.join(" ").contains(local), "{} (touriste) : {local}", f.nom);
                 }
             }
@@ -1041,22 +976,10 @@ mod tests {
         assert!(f.role.starts_with("Livreur"), "{}", f.role);
     }
 
-    /// Les exemples donnent le ton ; ils ne doivent rien souffler de l'enquête.
     #[test]
-    fn exemples_sans_enquete() {
-        const INTERDITS: &[&str] = &["vitra", "verrier", "Vasseur", "1996", "Delery", "registre", "sacristain"];
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        for f in std::iter::once(hippolyte).chain(passants()) {
-            assert!(f.exemples.len() >= 4, "{} : trop peu d'exemples", f.nom);
-            for e in &f.exemples {
-                assert!(!INTERDITS.iter().any(|m| e.contains(m)), "{} : « {e} » touche à l'enquête", f.nom);
-            }
-        }
-        // Les couches non plus (seuls les faits peuvent en parler).
+    fn assez_d_exemples() {
         for f in passants() {
-            for t in textes(&f) {
-                assert!(!INTERDITS.iter().any(|m| t.contains(m)), "{} : « {t} » touche à l'enquête", f.nom);
-            }
+            assert!(f.exemples.len() >= 4, "{} : trop peu d'exemples", f.nom);
         }
     }
 }

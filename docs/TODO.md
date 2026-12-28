@@ -208,8 +208,10 @@ Modèles faits le 26/12 (`docs/ARMES.md`, à la demande de l’utilisateur) : 24
 
 Décisions attendues de l'utilisateur : Camille peut-elle mourir (reprise à un point sûr), sang ou non, durée des corps au sol.
 
-## 4. Monde ouvert, sans histoire (décidé le 26/12)
+## 4. Anciennes histoires (clos le 28/12)
 
-« Long Live Royal » est abandonné. Zones et éléments graphiques gardés.
+« Les Dernières Peaux » est l'unique histoire du jeu. Zones et éléments graphiques gardés.
 
-- [x] moteur d'histoires (`VCHistoires`) retiré le 26/12, avec l'entrée « Histoires » du menu, le carnet et l'étape « course » ; menu et cinq zones rouverts sans plantage. Dernier état : branche locale `archive/long-live-royal`
+- [x] moteur d'histoires (`VCHistoires`) retiré le 26/12, avec l'entrée « Histoires » du menu, le carnet et l'étape « course » ; menu et cinq zones rouverts sans plantage.
+- [x] textes, outils, dialogues écrits et personnages des anciennes histoires supprimés le 28/12.
+- [ ] dialogue libre (`dialogue/`, `consignes` de `moteur.rs` et envies des passants) : le cadre est encore contemporain (une Française, Camille, fin août) ; à refaire pour l'époque d'Abel avant de s'en servir dans l'histoire.

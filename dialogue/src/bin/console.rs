@@ -1,6 +1,6 @@
 //! Prototype en console : parler à un personnage sans lancer Unreal, hors ligne.
 //!
-//!   cargo run --release --bin console -- [--fiche F|lucien | --passant GRAINE [--activite A] [--profil P] [--apparence JSON]]
+//!   cargo run --release --bin console -- [--fiche F|nom | --passant GRAINE [--activite A] [--profil P] [--apparence JSON]]
 //!       [--jour lundi] [--jour-de-jeu 1] [--heure "17 h"] [--lieu sacristie] [--meteo "..."] [--indices a,b]
 //!       [--camille "trempée par l'orage"] [--modele fichier.gguf] [--gpu 999] [--fils 4] [--neuf] [--fiche-seule]
 //!
@@ -27,7 +27,7 @@ fn main() {
 
 fn lancer() -> Result<(), String> {
     let racine = PathBuf::from(RACINE);
-    let mut fiche = racine.join("personnages/hippolyte.json");
+    let mut fiche: Option<PathBuf> = None;
     let mut passant: Option<u64> = None;
     let mut activite = String::from("regarder");
     let mut profil = None;
@@ -38,7 +38,7 @@ fn lancer() -> Result<(), String> {
         jour: "lundi".into(),
         jour_de_jeu: 1,
         heure: "9 h 15".into(),
-        lieu: "parvis de la cathédrale, devant le portail".into(),
+        lieu: "place Jackson".into(),
         ..Default::default()
     };
     let mut neuf = false;
@@ -50,9 +50,9 @@ fn lancer() -> Result<(), String> {
         let mut valeur = || args.next().ok_or(format!("valeur manquante après {a}"));
         match a.as_str() {
             "--fiche" => {
-                // « --fiche lucien » : personnages/lucien.json
+                // « --fiche nom » : personnages/nom.json
                 let v = valeur()?;
-                fiche = if v.contains(['/', '\\', '.']) { PathBuf::from(v) } else { racine.join(format!("personnages/{v}.json")) };
+                fiche = Some(if v.contains(['/', '\\', '.']) { PathBuf::from(v) } else { racine.join(format!("personnages/{v}.json")) });
             }
             "--camille" => situation.camille.push(valeur()?),
             "--passant" => passant = Some(valeur()?.parse().map_err(|_| "graine invalide")?),
@@ -74,9 +74,10 @@ fn lancer() -> Result<(), String> {
         }
     }
 
-    let fiche = match passant {
-        Some(g) => fiche_passant_vu(g, &activite, profil.as_deref(), &apparence),
-        None => Fiche::lire(&fiche)?,
+    // Sans « --fiche » : un passant (graine 1 par défaut).
+    let fiche = match &fiche {
+        Some(f) if passant.is_none() => Fiche::lire(f)?,
+        _ => fiche_passant_vu(passant.unwrap_or(1), &activite, profil.as_deref(), &apparence),
     };
     if fiche_seule {
         println!("{}", serde_json::to_string_pretty(&fiche).map_err(|e| e.to_string())?);

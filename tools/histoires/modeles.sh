@@ -1,8 +1,8 @@
 #!/bin/bash
-# tools/histoires/modeles.sh construire|images|importer <noms…> : modèles des images dures (appelé par fabrique.py).
+# tools/histoires/modeles.sh construire|images|importer <noms…> : modèles des images dures.
 #   construire  blender/dur/build.py → out/dur/<nom>/ (carte graphique : « verrou »)
 #   images      blender/dur/images.py : images d'examen rendues (noms : ses fonctions ; « verrou »)
-#   importer    unreal/scripts/dur.py avec VC_DUR → /Game/Histoires/Dur (« verrou_ue ») ; journal : out/dur/import_fabrique.log
+#   importer    unreal/scripts/dur.py avec VC_DUR → /Game/Histoires/Dur (« verrou_ue ») ; journal : out/dur/import.log
 . "$(dirname "$0")/commun.sh"
 export MSYS_NO_PATHCONV=1
 cd "$RACINE" || exit 1
@@ -20,7 +20,7 @@ case $QUOI in
     exit $CODE ;;
   importer)
     export VC_DUR=$(IFS=,; echo "$*")
-    LOG=$RACINE/out/dur/import_fabrique.log
+    LOG=$RACINE/out/dur/import.log
     rm -f "$LOG"
     prendre verrou_ue
     "$UE/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PROJET/VieuxCarre.uproject" -run=pythonscript -script="$RACINE/unreal/scripts/dur.py" \

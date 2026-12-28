@@ -79,7 +79,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	bool ParlerA(AActor* Acteur);
 
-	/** Personnage écrit (dialogue/personnages/<Id>.json : hippolyte, lucien, wendell, odile, delery). Acteur facultatif (il s'arrête et se tourne). */
+	/** Personnage écrit (dialogue/personnages/<Id>.json). Acteur facultatif (il s'arrête et se tourne). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	bool ParlerPersonnage(const FString& Id, AActor* Acteur = nullptr);
 

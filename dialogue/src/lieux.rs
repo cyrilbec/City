@@ -24,7 +24,7 @@ pub struct Lieu {
     pub interieur: bool,
     /// Faux : pas dans le quartier, ou chez lui : le jeu ne le place pas.
     pub present: bool,
-    /// Il suit ce véhicule (« caleche_lucien »).
+    /// Il suit ce véhicule (« caleche »).
     #[serde(default)]
     pub mobile: Option<String>,
     #[serde(default)]
@@ -131,13 +131,17 @@ pub fn lire_dossier(dossier: &Path) -> Result<(Vec<Fiche>, Lieux, Vec<String>), 
 mod tests {
     use super::*;
     use crate::fiche::minutes;
+    use crate::fiche::tests::temoin;
 
     fn lieux() -> Lieux {
         Lieux::depuis_json(include_str!("../personnages/lieux.json")).unwrap()
     }
 
     fn fiches() -> Vec<Fiche> {
-        crate::fiche::tests::FICHES.iter().map(|(_, t)| Fiche::depuis_json(t).unwrap()).collect()
+        let mut absent = temoin();
+        absent.id = "absent".into();
+        absent.journee.iter_mut().for_each(|c| c.lieu = Some("absent".into()));
+        vec![absent, temoin()]
     }
 
     #[test]
@@ -174,26 +178,22 @@ mod tests {
     #[test]
     fn qui_est_ou() {
         let (f, l) = (fiches(), lieux());
-        let p = |jour: &str, h: &str, id: &str| presences(&f, &l, jour, h).into_iter().find(|p| p.id == id).unwrap();
-        assert_eq!(p("lundi", "16 h 10", "hippolyte").lieu, "sacristie");
-        assert!(!p("mardi", "10 h", "hippolyte").present);
-        assert_eq!(p("lundi", "21 h", "wendell").lieu, "grille_place");
-        assert!(p("lundi", "9 h", "wendell").presse);
-        assert_eq!(p("3", "15 h", "lucien").mobile.as_deref(), Some("caleche_lucien"));
-        assert!(!p("lundi", "3 h", "lucien").present);
-        assert_eq!(p("lundi", "19 h", "hippolyte").lieu, "place_jackson");
-        assert_eq!(p("lundi", "13 h 30", "odile").lieu, "cour_librairie");
-        let v = presences(&f, &l, "lundi", "21 h");
-        let ici: Vec<&str> = v.iter().filter(|p| p.present).map(|p| p.id.as_str()).collect();
-        assert!(ici.contains(&"wendell") && ici.contains(&"lucien") && ici.contains(&"delery") && !ici.contains(&"odile"), "{ici:?}");
-        assert!(v.iter().position(|p| !p.present).unwrap() >= ici.len(), "présents d'abord");
+        let p = |jour: &str, h: &str| presences(&f, &l, jour, h).into_iter().find(|p| p.id == "temoin").unwrap();
+        assert_eq!(p("lundi", "16 h 10").lieu, "sacristie");
+        assert!(!p("mardi", "10 h").present);
+        assert!(p("lundi", "18 h 10").presse);
+        assert_eq!(p("lundi", "19 h").lieu, "place_jackson");
+        assert_eq!(p("3", "15 h").mobile.as_deref(), Some("caleche"));
+        let v = presences(&f, &l, "lundi", "19 h");
+        assert!(v[0].present && !v[1].present, "présents d'abord");
     }
 
+    /// Aucun personnage écrit pour l'instant : le dossier ne donne que les lieux.
     #[test]
     fn dossier_des_personnages() {
         let (f, l, err) = lire_dossier(&Path::new(env!("CARGO_MANIFEST_DIR")).join("personnages")).unwrap();
         assert!(err.is_empty(), "{err:?}");
-        assert_eq!(f.len(), crate::fiche::tests::FICHES.len());
+        assert!(f.is_empty());
         assert!(l.lieux.contains_key("nef"));
     }
 }

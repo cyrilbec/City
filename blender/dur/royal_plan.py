@@ -1,5 +1,5 @@
 """Plan du tombeau de Jack Royal (scène 3.3, « Le cercueil ») : les mesures communes aux modèles (blender/dur/royal.py et
-royal_corps.py) et à l'histoire jouée (tools/histoires/royal_cercueil.py). Python pur : ni bpy ni Unreal.
+royal_corps.py). Python pur : ni bpy ni Unreal.
 
 Repère du tombeau : mètres, z en haut, **façade vers -y**, origine au sol au milieu de la façade. +y entre dans le tombeau.
 Quand on regarde le tombeau, +x est à droite. Le mort est couché sur le dos, la tête vers la façade : sa gauche est du côté -x.

@@ -180,7 +180,7 @@ namespace
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Fermer(); } }));
 	FAutoConsoleCommandWithWorldAndArgs CmdRecit(TEXT("vc.Recit"), TEXT("vc.Recit [conversation] : dialogue écrit avec la personne la plus proche (chapitre1.json)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->OuvrirRecit(S->PersonneProche(), A.Num() ? A[0] : FString()); } }));
-	FAutoConsoleCommandWithWorldAndArgs CmdPerso(TEXT("vc.ParlerA"), TEXT("vc.ParlerA <id> : personnage écrit (hippolyte, lucien, wendell, odile, delery)."),
+	FAutoConsoleCommandWithWorldAndArgs CmdPerso(TEXT("vc.ParlerA"), TEXT("vc.ParlerA <id> : personnage écrit (dialogue/personnages)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { if (A.Num()) { S->ParlerPersonnage(A[0]); } } }));
 }
 

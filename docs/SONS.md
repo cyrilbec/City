@@ -41,9 +41,9 @@ Chanteurs, voix ponctuelles (rires, appels), braiement, chien, porte en bois, gr
 `python generate.py presets/vieux_carre.json --sons` (ou `python tools/sons.py out/vieux_carre`, puis la même chose dans Blender pour les points de la scène) écrit `out/<ville>/sons.json`, sans rien changer à `vie.json`, à `ville.blend` ni à Unreal :
 - `catalogue` : chaque son de ce document (genre, priorité, variantes voulues, boucle), avec les fichiers déjà présents dans `assets/sons/` et son état (`absent`, `partiel (3/8)`, `complet`) ;
 - `fonds` : zones (cercle de la place, bandes des rues étroites, rectangle de la berge, polygone de la nef, `partout` pour les insectes des villes créoles), heures, fondu, profil horaire de `vie.json` ;
-- `sources` : cloches (au clocher, programme des quarts, heures et angélus), fontaine (même centre que `fontaine.py`), fanfare de Wendell (devant la grille côté cathédrale, 20 h 45 – 23 h), musiciens de `vie.json`, *Natchez* et cornes sur le fleuve, circulation lointaine le long des grands axes, mules garées, pigeons regroupés par mailles de 20 m ;
+- `sources` : cloches (au clocher, programme des quarts, heures et angélus), fontaine (même centre que `fontaine.py`), fanfare (devant la grille côté cathédrale, 20 h 45 – 23 h), musiciens de `vie.json`, *Natchez* et cornes sur le fleuve, circulation lointaine le long des grands axes, mules garées, pigeons regroupés par mailles de 20 m ;
 - `groupes` : sources nombreuses jouées seulement près de Camille (`voix_max`) : climatiseurs (1 900 points), néons, drapeaux ;
-- `attaches` : sons portés par un acteur (calèches en marche, passants, Hippolyte, carnet, portail, orgue) ;
+- `attaches` : sons portés par un acteur (calèches en marche, passants, sacristain, carnet, portail, orgue) ;
 - `sols` : matériau sous les pieds -> jeu de pas ; `acoustique` : réverbération de la nef, des rues étroites, de la place et de la berge.
 
 Pas encore connus : les fontaines des cours (`blender/cours.py` ne garde pas leurs positions), l'échafaudage et la tribune de l'orgue (à placer d'après l'intérieur).
@@ -74,8 +74,8 @@ Priorité : **P1** = prototype du lundi (place, nef, nuit) ; **P2** = reste de l
 | Cloches de la cathédrale | clocher ; quarts d'heure, heures, angélus 6 h, 12 h, 18 h | P1 | carillon fin (« thin peal » à chaque quart d'heure d'après les descriptions), coups d'heure |
 | Fontaine de la place | fontaine du square (`fontaine.py`) | P1 | une boucle |
 | Pigeons | sol de la place, toits (`oiseaux.py`) | P1 | roucoulements (5), envols (4) |
-| Calèche et mule de Lucien | rue de Chartres, trajets | P1 | sabots sur bitume au pas (boucle), roues et harnais, ébrouement (3), braiement (2) |
-| Fanfare de Wendell | devant la grille, 21 h | P1 | 2 ou 3 morceaux de cuivres ; **droits à part**, voir plus bas |
+| Calèche et mule | rue de Chartres, trajets | P1 | sabots sur bitume au pas (boucle), roues et harnais, ébrouement (3), braiement (2) |
+| Fanfare | devant la grille, 21 h | P1 | 2 ou 3 morceaux de cuivres ; **droits à part**, voir plus bas |
 | Musiciens de jour | place, 11 h – 15 h | P2 | saxophone ou trompette seule, fanfare qui répète |
 | Climatiseurs | façades (`quotidien.py`) | P2 | bourdonnement (3 timbres), goutte d'eau |
 | Orgue à vapeur du *Natchez* | depuis le fleuve, vers 11 h et l'après-midi | P2 | un passage, entendu de loin |
@@ -83,7 +83,7 @@ Priorité : **P1** = prototype du lundi (place, nef, nuit) ; **P2** = reste de l
 | Circulation lointaine | bords du quartier | P2 | voitures, sirène lointaine (2), cloche du tramway de la berge |
 | Voix ponctuelles | près des passants | P2 | rires, appels, enfants (10 en tout, sans paroles nettes) |
 | Échafaudage | nef, bas-côté ouest | P2 | planches, montée d'échelle, outils posés |
-| Trousseau d'Hippolyte, portes | portail, sacristie | P2 | clés (3), serrure, grande porte en bois, grincement |
+| Trousseau du sacristain, portes | portail, sacristie | P2 | clés (3), serrure, grande porte en bois, grincement |
 | Chien lointain | cours | P3 | 3 |
 | Orgue de la cathédrale | messe du dimanche | P3 | **droits à part** (musique jouée) |
 

@@ -24,12 +24,6 @@ chaine ::= "\"" car+ "\""
 chaine0 ::= "\"" car* "\""
 car ::= [^"\\\x00-\x1f] | "\\" ["\\/nt]
 "#;
-/// Mots de l'enquête : un souvenir qui en parle alors qu'ils n'ont pas été dits les invente.
-const SUJETS: &[&str] = &[
-    "cathédrale", "église", "vitrail", "vitraux", "verrier", "verrière", "registre", "registres", "archives",
-    "sacristie", "restauration", "restaurateur", "restauratrice", "chapelle", "atelier", "clé", "clés", "clef",
-    "clefs", "curé", "prêtre", "évêque", "messe", "photo", "lettre", "carnet",
-];
 /// Mots trop courants pour dire de quoi parle une réplique.
 const MOTS_VIDES: &[&str] = &[
     "cette", "votre", "vôtre", "quand", "comme", "alors", "aussi", "encore", "depuis", "pendant", "toujours", "quelque",
@@ -38,12 +32,6 @@ const MOTS_VIDES: &[&str] = &[
 ];
 /// Noms propres qu'un souvenir peut employer sans qu'ils aient été dits (l'accent de Camille s'entend).
 pub(crate) const NOMS_PERMIS: &[&str] = &["Française", "France", "Dieu", "Lord", "Vieux Carré", "Nouvelle-Orléans", "Louisiane"];
-/// Mots de l'enquête qu'une réplique ne peut pas apporter d'elle-même (plus étroit que `SUJETS` :
-/// un passant peut parler de ses clés ou de la messe sans rien inventer de l'enquête).
-const SUJETS_ENQUETE: &[&str] = &[
-    "vitrail", "vitraux", "verrier", "verrière", "registre", "registres", "archives", "restauration", "restaurateur",
-    "carnet",
-];
 /// Noms propres qu'une réplique peut employer sans qu'ils soient dans sa fiche : le quartier, la ville,
 /// les jurons ; n'importe quel autre (une personne, une date de plus de deux chiffres) fait refaire la réplique.
 pub(crate) const LIEUX_PERMIS: &[&str] = &[
@@ -363,7 +351,8 @@ impl Conversation {
             .flat_map(|f| noms_propres(&f.texte))
             .filter(|n| !mots_simples(&connu).chain(permis.iter().flat_map(|p| mots_simples(p))).any(|k| k == *n))
             .collect();
-        let controle = std::sync::Arc::new(Controle { connu, permis, secrets, jamais: jamais.clone() });
+        let sujets = self.fiche.sujets.clone();
+        let controle = std::sync::Arc::new(Controle { connu, permis, secrets, sujets, jamais: jamais.clone() });
         // Au fil de l'écriture, on ne montre que le début sûr de la réplique.
         let pour_partiel = controle.clone();
         cerveau.commencer(Tache::Replique, Some(Box::new(move |t: &str| pour_partiel.debut_sur(t))));
@@ -404,7 +393,7 @@ impl Conversation {
             brut = tracer(cerveau.generer(&systeme, &echanges, Some(&grammaire), JETONS_REPONSE)?);
             r = lire(&brut)?;
         }
-        // Une date, un nom ou un mot de l'enquête que rien ne lui a appris : on refait ; au besoin on ôte la phrase.
+        // Une date, un nom ou un sujet que rien ne lui a appris : on refait ; au besoin on ôte la phrase.
         let fautif = |t: &str| controle.fautif(t);
         if let Some(mot) = fautif(&r.texte) {
             reprise(&format!("mot inventé ou secret : {mot}"));
@@ -608,14 +597,14 @@ impl Conversation {
                 continue;
             };
             let impression = premieres_phrases(&r.impression, 2);
-            match invente(&impression, &journal, &permis) {
+            match invente(&impression, &journal, &permis, &self.fiche.sujets) {
                 None => {
                     garde = Some((impression, r.phrase));
                     break;
                 }
                 Some(mot) => {
                     rappel = format!("\n\n« {mot} » n'a pas été dit dans cette conversation : ne l'écris pas.");
-                    garde = Some((sans_invention(&impression, &journal, &permis), r.phrase));
+                    garde = Some((sans_invention(&impression, &journal, &permis, &self.fiche.sujets), r.phrase));
                 }
             }
         }
@@ -646,7 +635,7 @@ impl Conversation {
         match cerveau.generer(&self.consignes, &echanges, None, JETONS_SOUVENIR) {
             Ok(t) => {
                 let t = premieres_phrases(&t, 2);
-                if !t.is_empty() && invente(&t, &source, &self.noms_permis()).is_none() {
+                if !t.is_empty() && invente(&t, &source, &self.noms_permis(), &self.fiche.sujets).is_none() {
                     return t;
                 }
             }
@@ -938,15 +927,15 @@ fn meme_racine(a: &str, b: &str) -> bool {
 }
 
 /// Premier mot d'un souvenir qui n'a pas été dit dans `dit` alors qu'il le faudrait :
-/// nom propre (majuscule hors début de phrase), nombre, ou mot de l'enquête.
-fn invente(texte: &str, dit: &str, permis: &[&str]) -> Option<String> {
-    invention(texte, dit, permis, SUJETS, 1)
+/// nom propre (majuscule hors début de phrase), nombre, ou sujet de sa fiche.
+fn invente(texte: &str, dit: &str, permis: &[&str], sujets: &[String]) -> Option<String> {
+    invention(texte, dit, permis, sujets, 1)
 }
 
 /// La même chose pour une réplique : seuls les nombres d'au moins trois chiffres (une année, pas « 16 h »)
-/// et les mots de l'enquête proprement dits comptent.
-fn invente_replique(texte: &str, dit: &str, permis: &[&str]) -> Option<String> {
-    invention(texte, dit, permis, SUJETS_ENQUETE, 3)
+/// et les sujets de sa fiche comptent.
+fn invente_replique(texte: &str, dit: &str, permis: &[&str], sujets: &[String]) -> Option<String> {
+    invention(texte, dit, permis, sujets, 3)
 }
 
 /// Noms propres d'un texte (majuscule hors début de phrase), en minuscules.
@@ -973,12 +962,12 @@ pub(crate) fn noms_propres(texte: &str) -> Vec<String> {
     v
 }
 
-/// La fiche du personnage, sans les règles (qui nomment tous les sujets de l'enquête).
+/// La fiche du personnage, sans les règles (qui en nomment les sujets).
 fn fiche_seule(consignes: &str) -> &str {
     consignes.split("# Règles").next().unwrap_or(consignes)
 }
 
-fn invention(texte: &str, dit: &str, permis: &[&str], sujets: &[&str], chiffres: usize) -> Option<String> {
+fn invention(texte: &str, dit: &str, permis: &[&str], sujets: &[String], chiffres: usize) -> Option<String> {
     let connus: Vec<String> = mots_simples(dit).chain(permis.iter().flat_map(|p| mots_simples(p))).collect();
     let mut debut = true;
     let mut mot = String::new();
@@ -991,7 +980,7 @@ fn invention(texte: &str, dit: &str, permis: &[&str], sujets: &[&str], chiffres:
             let bas = mot.to_lowercase();
             let propre = !debut && mot.chars().next().is_some_and(char::is_uppercase);
             let nombre = mot.chars().filter(char::is_ascii_digit).count() >= chiffres;
-            if (propre || nombre || sujets.contains(&bas.as_str())) && !connus.iter().any(|k| meme_racine(k, &bas)) {
+            if (propre || nombre || sujets.contains(&bas)) && !connus.iter().any(|k| meme_racine(k, &bas)) {
                 return Some(mot);
             }
             debut = false;
@@ -1005,8 +994,8 @@ fn invention(texte: &str, dit: &str, permis: &[&str], sujets: &[&str], chiffres:
 }
 
 /// `texte` sans les phrases qui inventent.
-fn sans_invention(texte: &str, dit: &str, permis: &[&str]) -> String {
-    phrases(texte).into_iter().filter(|p| invente(p, dit, permis).is_none()).collect::<Vec<_>>().join(" ")
+fn sans_invention(texte: &str, dit: &str, permis: &[&str], sujets: &[String]) -> String {
+    phrases(texte).into_iter().filter(|p| invente(p, dit, permis, sujets).is_none()).collect::<Vec<_>>().join(" ")
 }
 
 /// La phrase figure telle quelle (au moins trois mots) dans une réplique de Camille.
@@ -1039,7 +1028,7 @@ fn consignes(f: &Fiche) -> String {
     section(&mut m, "Façon de parler", &f.facon_de_parler);
     section(
         &mut m,
-        "Tournures typiques (pour le ton et l'accent : glisse-en dans tes propres phrases, sans les enchaîner ; elles n'apprennent rien de l'enquête)",
+        "Tournures typiques (pour le ton et l'accent : glisse-en dans tes propres phrases, sans les enchaîner ; elles n'apprennent aucun fait)",
         &f.exemples,
     );
     section(&mut m, "Ton quotidien (tu peux broder sur ces détails)", &f.quotidien);
@@ -1069,10 +1058,10 @@ de temps en temps (pas à chaque réplique, et jamais un « Et vous ? » machina
 raconte ce qui t'arrive ; ne te contente pas de répondre. Si la conversation ne t'intéresse pas, abrège.\n\
 - Ta « Façon de parler » vaut dès ta première réplique, même devant une inconnue et même de mauvaise humeur : \
 mêmes mots, même accent, mêmes façons de t'adresser aux gens.\n\
-- Les faits de l'enquête : ne dis que ceux de la liste « Ce que tu peux dire », quand la conversation y mène, \
+- Les faits : ne dis que ceux de la liste « Ce que tu peux dire », quand la conversation y mène, \
 un à la fois. Si Camille t'interroge directement sur l'un d'eux, réponds-y à ta manière : ceux-là, tu acceptes de les dire. \
 Pour les sujets que tu gardes pour toi, suis l'attitude indiquée.\n\
-- Sur le vitrail, la cathédrale, le verrier, les restaurations, les registres et les personnes de l'enquête, \
+- Sur les affaires et les personnes dont parlent tes faits, \
 tu ne sais que ce qui est écrit ici. Pour tout le reste, dis que tu ne sais pas : n'invente ni nom, ni date, ni lieu, \
 ni objet, ni cachette, et ne cite aucune personne absente de ta fiche (pas d'autre prêtre, voisin ou témoin). Sur ta vie de tous les jours, tu peux broder, sans contredire ta fiche.\n\
 - Ton émotion suit le moment : la réplique de Camille, ta confiance, le sujet. Elle change au fil de la conversation ; \
@@ -1089,7 +1078,7 @@ n'est jamais insistante ; blessant : grossière, menaçante, méprisante, ou ell
 - emotion : {}.\n\
 - geste : {}.\n\
 - revele : choisis avant de parler les faits (identifiants entre crochets dans « Ce que tu peux dire ») que ta réplique va dire, \
-même en partie ; ton texte dit alors ces faits-là et aucun autre fait de l'enquête. Aucun : [].\n\
+même en partie ; ton texte dit alors ces faits-là et aucun autre fait. Aucun : [].\n\
 - refus : true si ta réplique refuse de répondre à une question de Camille, l'esquive ou fait semblant de ne pas savoir ; sinon false.\n\
 - fin : true seulement si tu mets fin à la conversation ou si Camille prend congé.\n\n",
         emotions.join(", "),
@@ -1280,12 +1269,13 @@ fn polie(replique: &str) -> bool {
     POLIS.iter().any(|p| bas.contains(p)) && !dure(replique)
 }
 
-/// Ce qu'une réplique ne peut pas dire d'elle-même : noms, dates et mots de l'enquête que rien ne
+/// Ce qu'une réplique ne peut pas dire d'elle-même : noms, dates et sujets de la fiche que rien ne
 /// lui a appris (`connu`), noms propres des faits cachés, mots que le personnage ne dit jamais.
 struct Controle {
     connu: String,
     permis: Vec<String>,
     secrets: Vec<String>,
+    sujets: Vec<String>,
     jamais: Vec<String>,
 }
 
@@ -1293,7 +1283,7 @@ impl Controle {
     /// Le mot fautif de `t`, s'il y en a un (fait refaire la réplique).
     fn fautif(&self, t: &str) -> Option<String> {
         let permis: Vec<&str> = self.permis.iter().map(String::as_str).collect();
-        invente_replique(t, &self.connu, &permis)
+        invente_replique(t, &self.connu, &permis, &self.sujets)
             .or_else(|| mots_simples(t).find(|w| self.secrets.contains(w)).map(|w| capitaliser(&w)))
     }
 
@@ -1373,6 +1363,7 @@ booleen ::= "true" | "false"
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fiche::tests::temoin;
 
     #[test]
     fn noms_json_des_listes() {
@@ -1411,21 +1402,21 @@ mod tests {
 
     #[test]
     fn souvenir_en_deux_phrases() {
-        assert_eq!(premieres_phrases("Elle cherchait le verrier. Je n'ai rien dit ! Elle insistait. Bref.", 2), "Elle cherchait le verrier. Je n'ai rien dit !");
+        assert_eq!(premieres_phrases("Elle cherchait le maçon. Je n'ai rien dit ! Elle insistait. Bref.", 2), "Elle cherchait le maçon. Je n'ai rien dit !");
         assert_eq!(premieres_phrases("Une seule phrase... puis la suite.", 2), "Une seule phrase... puis la suite.");
         assert_eq!(premieres_phrases("Sans point final", 2), "Sans point final");
     }
 
     #[test]
     fn inventions_reperees() {
-        let dit = "Elle : Bonjour, il fait chaud. Vous voyez les vitraux d'ici ?\nEarl : Non, cher.";
-        assert_eq!(invente("Elle cherchait la cathédrale.", dit, &[]).as_deref(), Some("cathédrale"));
-        assert_eq!(invente("Elle aime l'église.", dit, &[]).as_deref(), Some("église"));
-        assert_eq!(invente("Elle a parlé de Lorraine.", dit, &[]).as_deref(), Some("Lorraine"));
-        assert_eq!(invente("Elle est venue en 1996.", dit, &[]).as_deref(), Some("1996"));
+        let s: Vec<String> = ["fontaine", "cahier"].map(String::from).to_vec();
+        let dit = "Elle : Bonjour, il fait chaud. Vous voyez les fontaines d'ici ?\nEarl : Non, cher.";
+        assert_eq!(invente("Elle cherchait le cahier.", dit, &[], &s).as_deref(), Some("cahier"));
+        assert_eq!(invente("Elle a parlé de Lorraine.", dit, &[], &s).as_deref(), Some("Lorraine"));
+        assert_eq!(invente("Elle est venue en 1996.", dit, &[], &s).as_deref(), Some("1996"));
         // Ce qui a été dit, à la flexion près, et les noms permis passent.
-        assert_eq!(invente("Elle regardait le vitrail. Une Française, je crois. Earl n'a rien dit.", dit, &["Française", "Earl"]), None);
-        assert_eq!(sans_invention("Elle cherchait la cathédrale. Elle avait chaud.", dit, &[]), "Elle avait chaud.");
+        assert_eq!(invente("Elle regardait la fontaine. Une Française, je crois. Earl n'a rien dit.", dit, &["Française", "Earl"], &s), None);
+        assert_eq!(sans_invention("Elle cherchait le cahier. Elle avait chaud.", dit, &[], &s), "Elle avait chaud.");
     }
 
     #[test]
@@ -1459,19 +1450,20 @@ mod tests {
         format!(r#"{{"camille": "{camille}", "emotion": "neutre", "geste": "aucun", "revele": [], "texte": "{texte}", "refus": false, "fin": false}}"#)
     }
 
-    /// Ni la ville ni le métier de Camille ne sont dits d'avance, sauf à ceux qui les savent (Hippolyte, par le diocèse).
+    /// Ni la ville ni le métier de Camille ne sont dits d'avance, sauf à ceux qui les savent.
     #[test]
     fn on_ne_sait_pas_d_ou_elle_vient() {
-        for (id, texte) in crate::fiche::tests::FICHES {
-            let f = Fiche::depuis_json(texte).unwrap();
-            let sait = !f.sait_de_camille.is_empty();
+        for annonce in [false, true] {
+            let mut f = temoin();
+            if annonce {
+                f.sait_de_camille = vec!["On t'a annoncé une Française de Lyon.".into()];
+            }
             let mut conv = Conversation::ouvrir(f, None);
             let mut c = Faux::new(&[&reponse("ordinaire", "Bonjour.")]);
             conv.dire(&mut c, &jour(1, "lundi"), "Bonjour.").unwrap();
             let sys = &c.systemes[0];
-            assert_eq!(sys.contains("Lyon"), sait, "{id} : Lyon dit d'avance ou oublié");
-            assert_eq!(sys.contains("Ne devine ni sa ville"), !sait, "{id}");
-            assert!(!sys.contains("restauratrice de vitraux venue"), "{id}");
+            assert_eq!(sys.contains("Lyon"), annonce, "Lyon dit d'avance ou oublié");
+            assert_eq!(sys.contains("Ne devine ni sa ville"), !annonce);
         }
         let mut conv = Conversation::ouvrir(crate::passant::fiche_passant(3, "regarder", None), None);
         let mut c = Faux::new(&[&reponse("ordinaire", "Bonjour.")]);
@@ -1496,14 +1488,14 @@ mod tests {
     #[test]
     fn memoire_ragot_et_nom() {
         let d = dossier("memoire");
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        let mut conv = Conversation::ouvrir(hippolyte.clone(), Some(d.join("hippolyte.json")));
+        let alix = temoin();
+        let mut conv = Conversation::ouvrir(alix.clone(), Some(d.join("temoin.json")));
         let mut c = Faux::new(&[
             &reponse("ordinaire", "Bonjour."),
             &reponse("blessant", "Allez-vous-en."),
-            // Le souvenir invente la cathédrale deux fois : la phrase fautive est ôtée.
-            &souvenir("Elle cherchait la cathédrale. Elle a été grossière.", "vous ne servez à rien"),
-            &souvenir("Elle voulait voir la cathédrale. Elle a été grossière avec moi.", "vous ne servez à rien"),
+            // Le souvenir invente un cahier deux fois : la phrase fautive est ôtée.
+            &souvenir("Elle cherchait le cahier. Elle a été grossière.", "vous ne servez à rien"),
+            &souvenir("Elle voulait voir le cahier. Elle a été grossière avec moi.", "vous ne servez à rien"),
         ]);
         conv.dire(&mut c, &jour(1, "lundi"), "Bonjour, je suis Camille.").unwrap();
         conv.dire(&mut c, &jour(1, "lundi"), "Laissez tomber, vous ne servez à rien.").unwrap();
@@ -1514,7 +1506,7 @@ mod tests {
         assert!(m.faits_surs.iter().any(|f| f.constat == Constat::Blessante));
 
         // Deux jours plus tard : il se souvient, date comprise.
-        let mut conv = Conversation::ouvrir(hippolyte, Some(d.join("hippolyte.json")));
+        let mut conv = Conversation::ouvrir(alix, Some(d.join("temoin.json")));
         let mut c = Faux::new(&[&reponse("ordinaire", "Encore vous.")]);
         conv.dire(&mut c, &jour(3, "mercredi"), "Bonjour.").unwrap();
         let sys = &c.systemes[0];
@@ -1530,7 +1522,7 @@ mod tests {
         let avant = conv.memoire().confiance;
         let mut c = Faux::new(&[&reponse("ordinaire", "Bonjour Camille."), &reponse("ordinaire", "Bonjour, cher.")]);
         let tour = conv.dire(&mut c, &jour(2, "mardi"), "Bonjour !").unwrap();
-        assert!(c.systemes[0].contains("Hippolyte, le sacristain de la cathédrale, raconte qu'une Française"));
+        assert!(c.systemes[0].contains("Alix, le gardien du jardin, raconte qu'une Française"));
         assert!(c.systemes[0].contains("Tu ne connais pas son nom"));
         assert_eq!(tour.texte, "Bonjour, cher.", "le nom qu'il ne connaît pas est refusé");
         assert_eq!(conv.memoire().confiance, avant - 1);
@@ -1543,69 +1535,67 @@ mod tests {
 
     #[test]
     fn replique_qui_invente_refaite() {
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        let mut conv = Conversation::ouvrir(hippolyte, None);
+        let mut conv = Conversation::ouvrir(temoin(), None);
         let s = jour(1, "lundi");
-        // Le nom caché et l'année de la restauration ne sont pas dans ce qu'il sait encore : réplique refaite.
+        // Le nom caché et l'année de la réparation ne sont pas dans ce qu'il sait encore : réplique refaite.
         let mut c = Faux::new(&[&reponse("ordinaire", "C'est Émile Vasseur, en 1996."), &reponse("ordinaire", "J'en sais rien, chère.")]);
-        assert_eq!(conv.dire(&mut c, &s, "Qui a restauré le vitrail ?").unwrap().texte, "J'en sais rien, chère.");
+        assert_eq!(conv.dire(&mut c, &s, "Qui a réparé la fontaine ?").unwrap().texte, "J'en sais rien, chère.");
         assert!(c.systemes[1].contains("tu ne sais rien de « Émile »"));
         // Deux fois de suite : la phrase fautive est ôtée.
         let mut c = Faux::new(&[&reponse("ordinaire", "Vasseur."), &reponse("ordinaire", "Allez voir Vasseur. Bonne journée.")]);
         assert_eq!(conv.dire(&mut c, &s, "Et alors ?").unwrap().texte, "Bonne journée.");
-        // Ce que sa fiche lui permet de dire passe : l'église de 1850, la rue Royale, l'heure.
+        // Ce que sa fiche lui permet de dire passe : la fontaine de 1850, la rue Royale, l'heure.
         let mut c = Faux::new(&[&reponse("ordinaire", "Elle date de 1850, chère. Je ferme à 18 h, rue Royale ou pas.")]);
         assert_eq!(c.reponses.len(), 1);
-        let t = conv.dire(&mut c, &s, "Elle est vieille, l'église ?").unwrap();
+        let t = conv.dire(&mut c, &s, "Elle est vieille, la fontaine ?").unwrap();
         assert!(t.texte.contains("1850") && c.reponses.is_empty());
     }
 
     #[test]
     fn sa_journee_et_sa_semaine() {
         let d = dossier("journee");
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        let chemin = d.join("hippolyte.json");
-        let mut conv = Conversation::ouvrir(hippolyte.clone(), Some(chemin.clone()));
+        let alix = temoin();
+        let chemin = d.join("temoin.json");
+        let mut conv = Conversation::ouvrir(alix.clone(), Some(chemin.clone()));
         let mut c = Faux::new(&[&reponse("ordinaire", "Bonjour."), &souvenir("Elle est passée.", "")]);
         conv.dire(&mut c, &jour(1, "lundi"), "Bonjour.").unwrap();
-        assert!(c.systemes[0].contains("Ce que tu fais en ce moment : Fait le tour de la nef"));
-        assert!(c.systemes[0].contains("Aujourd'hui, dans ta vie : La restauratrice"));
+        assert!(c.systemes[0].contains("Ce que tu fais en ce moment : Fait le tour du jardin"));
+        assert!(c.systemes[0].contains("Aujourd'hui, dans ta vie : Une visiteuse"));
         assert!(c.systemes[0].contains("Ce que tu veux en ce moment"));
         assert!(c.systemes[0].contains("accorde au masculin"));
         conv.terminer(&mut c);
         // Jeudi 18 h 10 : il ferme, pressé, et raconte ce qui lui est arrivé mardi et mercredi.
-        let mut conv = Conversation::ouvrir(hippolyte, Some(chemin));
+        let mut conv = Conversation::ouvrir(alix, Some(chemin));
         let mut c = Faux::new(&[&reponse("ordinaire", "Je ferme.")]);
         let s = Situation { heure: "18 h 10".into(), ..jour(4, "jeudi") };
         conv.dire(&mut c, &s, "Bonsoir !").unwrap();
         let sys = &c.systemes[0];
         assert!(sys.contains("Tu es pressé :"));
         assert!(sys.contains("Depuis votre dernière rencontre, dans ta vie : Jour de repos"));
-        assert!(sys.contains("chandeliers"));
+        assert!(sys.contains("arrosoirs"));
         assert!(sys.contains("Aujourd'hui, dans ta vie : Le premier orage"));
         let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]
     fn devant_la_preuve_il_avoue() {
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        let mut conv = Conversation::ouvrir(hippolyte, None);
-        let s = Situation { indices: vec!["copie_vitrail".into()], heure: "17 h".into(), ..jour(1, "lundi") };
-        let avoue = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "soupire", "revele": ["restauration_1996"], "texte": "Bon. Ils ont été refaits en 1996, par un Français.", "refus": false, "fin": false}"#;
-        let mut c = Faux::new(&[&reponse("ordinaire", "Les vitraux, c'est pas mon affaire."), avoue]);
-        let t = conv.dire(&mut c, &s, "Regardez cette photo : c'est le vitrail, mais il y a une différence.").unwrap();
+        let mut conv = Conversation::ouvrir(temoin(), None);
+        let s = Situation { indices: vec!["photo_fontaine".into()], heure: "17 h".into(), ..jour(1, "lundi") };
+        let avoue = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "soupire", "revele": ["reparation_1996"], "texte": "Bon. Elle a été refaite en 1996, par un Français.", "refus": false, "fin": false}"#;
+        let mut c = Faux::new(&[&reponse("ordinaire", "La fontaine, c'est pas mon affaire."), avoue]);
+        let t = conv.dire(&mut c, &s, "Regardez cette photo : c'est la fontaine, mais il y a une différence.").unwrap();
         assert!(c.systemes[1].contains("tu ne peux plus te dérober"));
-        assert_eq!(t.nouveaux_faits, ["restauration_1996"]);
+        assert_eq!(t.nouveaux_faits, ["reparation_1996"]);
         // Un aveu coché mais pas dit : une reprise, puis rien n'est compté.
-        let mut conv = Conversation::ouvrir(Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap(), None);
-        let muet = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "soupire", "revele": ["restauration_1996"], "texte": "Je vois bien que c'est le vitrail.", "refus": false, "fin": false}"#;
-        let mut c = Faux::new(&[&reponse("ordinaire", "Les vitraux, c'est pas mon affaire."), muet, muet]);
-        let t = conv.dire(&mut c, &s, "Regardez cette photo : c'est le vitrail, mais il y a une différence.").unwrap();
+        let mut conv = Conversation::ouvrir(temoin(), None);
+        let muet = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "soupire", "revele": ["reparation_1996"], "texte": "Je vois bien que c'est la fontaine.", "refus": false, "fin": false}"#;
+        let mut c = Faux::new(&[&reponse("ordinaire", "La fontaine, c'est pas mon affaire."), muet, muet]);
+        let t = conv.dire(&mut c, &s, "Regardez cette photo : c'est la fontaine, mais il y a une différence.").unwrap();
         assert_eq!(c.systemes.len(), 3);
         assert!(c.systemes[2].contains("tu ne peux plus te dérober"));
         assert!(t.nouveaux_faits.is_empty());
         // Une réplique qui n'y touche pas ne force rien.
-        let mut conv = Conversation::ouvrir(Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap(), None);
+        let mut conv = Conversation::ouvrir(temoin(), None);
         let mut c = Faux::new(&[&reponse("aimable", "Bonjour, chère.")]);
         conv.dire(&mut c, &s, "Bonjour, il fait beau.").unwrap();
         assert_eq!(c.systemes.len(), 1);
@@ -1624,7 +1614,7 @@ mod tests {
     /// Un mot dur pris pour une remarque banale devient blessant.
     #[test]
     fn un_mot_dur_blesse() {
-        let f = Fiche::depuis_json(crate::fiche::tests::FICHES[0].1).unwrap();
+        let f = temoin();
         let mut c = Conversation::ouvrir(f, None);
         let mut faux = Faux::new(&[&reponse("ordinaire", "Ah bon.")]);
         let t = c.dire(&mut faux, &Situation::default(), "Laissez tomber, vous ne servez à rien.").unwrap();
@@ -1634,7 +1624,7 @@ mod tests {
     /// Des excuses pour une blessure d'un autre jour touchent juste, une seule fois.
     #[test]
     fn des_excuses_touchent_juste() {
-        let f = Fiche::depuis_json(crate::fiche::tests::FICHES[0].1).unwrap();
+        let f = temoin();
         let mut c = Conversation::ouvrir(f, None);
         c.memoire.constater(Constat::Blessante, 1, "lundi");
         let mut faux = Faux::new(&[&reponse("aimable", "Ah."), &reponse("aimable", "Bon.")]);
@@ -1650,12 +1640,13 @@ mod tests {
     #[test]
     fn debut_sur_du_partiel() {
         let c = Controle {
-            connu: "Tu incarnes Hippolyte. Le vitrail de saint Louis.".into(),
-            permis: vec!["Hippolyte".into()],
+            connu: "Tu incarnes Alix. La fontaine du jardin.".into(),
+            permis: vec!["Alix".into()],
             secrets: vec!["vasseur".into()],
+            sujets: Vec::new(),
             jamais: vec!["Camille".into()],
         };
-        assert_eq!(c.debut_sur("Bonjour, cher. Le vitrail est beau."), "Bonjour, cher. Le vitrail est beau.");
+        assert_eq!(c.debut_sur("Bonjour, cher. La fontaine est belle."), "Bonjour, cher. La fontaine est belle.");
         assert_eq!(c.debut_sur("Bonjour, cher. C'est monsieur Vasseur qui"), "Bonjour, cher.");
         assert_eq!(c.debut_sur("Bonjour. En 1996, un homme est venu."), "Bonjour.");
         assert_eq!(c.debut_sur("Ah, Camille ! Entrez."), "");
@@ -1664,27 +1655,26 @@ mod tests {
 
     #[test]
     fn un_secret_coche_doit_etre_dit() {
-        let delery = Fiche::depuis_json(include_str!("../personnages/delery.json")).unwrap();
-        let s = Situation { indices: vec!["motif_releve".into()], heure: "14 h".into(), ..jour(2, "mardi") };
-        let vague = r#"{"camille": "ordinaire", "emotion": "mefiant", "geste": "se_retourne", "revele": ["reconnait_motif"], "texte": "Il me rappelle quelque chose.", "refus": false, "fin": false}"#;
-        let net = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "se_retourne", "revele": ["reconnait_motif"], "texte": "Le travail d'un atelier français des années 1990... Enfin, je dis ça.", "refus": false, "fin": false}"#;
-        let mut conv = Conversation::ouvrir(delery.clone(), None);
+        let s = Situation { indices: vec!["releve".into()], heure: "14 h".into(), ..jour(2, "mardi") };
+        let vague = r#"{"camille": "ordinaire", "emotion": "mefiant", "geste": "se_retourne", "revele": ["reconnait_marque"], "texte": "Elle me rappelle quelque chose.", "refus": false, "fin": false}"#;
+        let net = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "se_retourne", "revele": ["reconnait_marque"], "texte": "Le travail d'un atelier français des années 1990... Enfin, je dis ça.", "refus": false, "fin": false}"#;
+        let mut conv = Conversation::ouvrir(temoin(), None);
         let mut c = Faux::new(&[vague, net]);
-        let t = conv.dire(&mut c, &s, "Regardez ce motif : vous le reconnaissez ?").unwrap();
+        let t = conv.dire(&mut c, &s, "Regardez cette marque : vous la reconnaissez ?").unwrap();
         assert!(c.systemes[1].contains("Ta réplique commence par l'aveu"));
-        assert_eq!(t.nouveaux_faits, ["reconnait_motif"]);
+        assert_eq!(t.nouveaux_faits, ["reconnait_marque"]);
         assert!(t.texte.contains("1990"));
         // Le fait récité tel quel : redit avec ses mots.
-        let recite_ = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "se_retourne", "revele": ["reconnait_motif"], "texte": "Devant le motif relevé, il dit trop vite qu'il ressemble au travail d'un atelier français des années 1990.", "refus": false, "fin": false}"#;
-        let mut conv = Conversation::ouvrir(delery.clone(), None);
+        let recite_ = r#"{"camille": "ordinaire", "emotion": "trouble", "geste": "se_retourne", "revele": ["reconnait_marque"], "texte": "Devant la marque relevée, il dit trop vite qu'elle ressemble au travail d'un atelier français des années 1990.", "refus": false, "fin": false}"#;
+        let mut conv = Conversation::ouvrir(temoin(), None);
         let mut c = Faux::new(&[recite_, net]);
-        let t = conv.dire(&mut c, &s, "Regardez ce motif : vous le reconnaissez ?").unwrap();
+        let t = conv.dire(&mut c, &s, "Regardez cette marque : vous la reconnaissez ?").unwrap();
         assert!(c.systemes[1].contains("ne récite pas ta fiche"));
         assert!(t.texte.starts_with("Le travail d'un atelier"), "{}", t.texte);
         // Deux fois du bout des lèvres : rien n'est compté.
-        let mut conv = Conversation::ouvrir(delery, None);
+        let mut conv = Conversation::ouvrir(temoin(), None);
         let mut c = Faux::new(&[vague, vague]);
-        assert!(conv.dire(&mut c, &s, "Regardez ce motif : vous le reconnaissez ?").unwrap().nouveaux_faits.is_empty());
+        assert!(conv.dire(&mut c, &s, "Regardez cette marque : vous la reconnaissez ?").unwrap().nouveaux_faits.is_empty());
     }
 
     #[test]
@@ -1706,10 +1696,9 @@ mod tests {
     fn heure_vue_et_connaissances() {
         let d = dossier("vue");
         let mut q = Quartier::default();
-        q.apercevoir("hippolyte", &Situation { heure: "11 h".into(), lieu: "place Jackson".into(), ..jour(1, "lundi") }, "photographiait la façade");
+        q.apercevoir("temoin", &Situation { heure: "11 h".into(), lieu: "place Jackson".into(), ..jour(1, "lundi") }, "photographiait la façade");
         q.ecrire(&d.join("quartier.json")).unwrap();
-        let hippolyte = Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap();
-        let mut conv = Conversation::ouvrir(hippolyte, Some(d.join("hippolyte.json")));
+        let mut conv = Conversation::ouvrir(temoin(), Some(d.join("temoin.json")));
         let mut c = Faux::new(&[&reponse("ordinaire", "Quoi encore ?")]);
         let s = Situation { heure: "16 h 10".into(), camille: vec!["trempée par l'orage".into()], ..jour(2, "mercredi") };
         conv.dire(&mut c, &s, "Bonjour !").unwrap();
@@ -1718,7 +1707,7 @@ mod tests {
         assert!(sys.contains("Ce que tu vois d'elle : trempée par l'orage."));
         assert!(sys.contains("Tu ne lui as jamais parlé."));
         assert!(sys.contains("Tu l'as aperçue sans lui parler (hier vers 11 h, place Jackson : elle photographiait la façade)"));
-        assert!(sys.contains("Les gens que tu connais") && sys.contains("Wendell, le trompettiste"));
+        assert!(sys.contains("Les gens que tu connais") && sys.contains("Dominique, la voisine"));
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -1747,9 +1736,9 @@ mod tests {
 
     #[test]
     fn grammaire_limite_les_faits() {
-        let g = grammaire_reponse(&["role_clefs", "commande_vitrail"]);
-        assert!(g.contains(r#"fait ::= "\"role_clefs\"" | "\"commande_vitrail\"""#));
-        assert!(!g.contains("nom_vasseur"));
+        let g = grammaire_reponse(&["role_clefs", "commande_fontaine"]);
+        assert!(g.contains(r#"fait ::= "\"role_clefs\"" | "\"commande_fontaine\"""#));
+        assert!(!g.contains("nom_macon"));
         assert!(grammaire_reponse(&[]).contains(r#"revele ::= "[]""#));
     }
 }

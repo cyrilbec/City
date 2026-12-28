@@ -5,7 +5,7 @@ assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --essai    
 assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py [--ids L1_01,..] [--refaire]
 Sorties : assets/voix/references/<personnage>.wav, assets/voix/<identifiant>.wav. Ne pas lancer pendant une session Unreal (carte graphique).
 
-Histoires (docs/HISTOIRES.md) : chaque réplique est jouée directement par VoiceDesign (description du personnage et jeu de la réplique),
+Scènes jouées (Data/histoires/<id>/histoire.json) : chaque réplique est jouée directement par VoiceDesign (description du personnage et jeu de la réplique),
 même graine par personnage ; chaque prise est mesurée (hauteur médiane selon le sexe, durée selon le texte, empreinte vocale du modèle Base)
 et les prises hors norme sont refaites avec d'autres graines.
 assets/generateur_voix/venv/Scripts/python.exe tools/generer_voix.py --histoires [<id> ...] [--refaire] [--liste]
@@ -29,16 +29,9 @@ PERSONNAGES = {
     "camille": ("A French woman of thirty-three, native Parisian-neutral French accent. Warm, clear mezzo voice, natural and restrained, slightly husky at the end of sentences. "
                 "Film acting, intimate, never like an announcer.",
                 "Je répare des vitraux. On regarde la lumière, et puis un jour on regarde le plomb. C'est là que les gens cachent des choses.", 11),
-    "lucien": ("A seventy-four year old man, old carriage driver, native French speaker with a light Cajun Louisiana lilt. Gravelly, sing-song, warm, a smile in the voice, unhurried. Film acting.",
-               "Praline et moi, ça fait dix-neuf ans qu'on fait le tour de cette place. Elle connaît le chemin. Moi, je connais les histoires.", 12),
-    "hippolyte": ("A seventy year old man, church sexton, native French speaker. Deep, worn, dry voice, slow pace, short gruff sentences, hidden sadness. Film acting.",
-                  "Je ferme à six heures. Pas à six heures cinq. Il y a trente ans que je ferme, et la porte n'a jamais discuté.", 13),
-    "wendell": ("A thirty-four year old man, New Orleans trumpet player, speaking fluent French with a soft southern warmth. Bright, playful, rhythmic baritone, breathy laugh. Film acting.",
-                "Ma grand-mère disait : si tu ne sais pas quoi dire, joue. Alors moi, je joue tous les soirs.", 14),
     "peintre": ("A sixty year old street painter, native French speaker. Drawling, ironic, slightly nasal voice, deadpan humour. Film acting.",
                 "Je peins cette cathédrale depuis quarante ans. Elle ne s'est jamais plainte. Les touristes, si.", 15)}
-ESSAI = {"camille": ("essai_camille", "Il me manque depuis trente ans. J'ai le droit de savoir."), "lucien": ("essai_lucien", "Mademoiselle… Il n'y a pas eu de cloche."),
-         "hippolyte": ("essai_hippolyte", "Il a laissé quelque chose. Dans le plomb. Je n'ai jamais osé regarder."), "wendell": ("essai_wendell", "Avant dix heures du matin ? Oui, cher.")}
+ESSAI = {"camille": ("essai_camille", "J'ai le droit de savoir."), "peintre": ("essai_peintre", "Les touristes, si.")}
 
 
 def charge(nom):
@@ -125,7 +118,7 @@ def repliques(dossier):
     voix = {a: (v.get("voix_en"), v.get("graine", 1)) for a, v in h.get("acteurs", {}).items()}
     off = h.get("voix_off", {})
     voix["narrateur"] = (off.get("voix_en"), off.get("graine", 1))
-    # le personnage joué n'a de voix que si l'histoire la décrit (« voix_joueur ») : Jack Royal, pas Camille ni Rémy
+    # le personnage joué n'a de voix que si la scène la décrit (« voix_joueur »)
     jr = h.get("voix_joueur", {})
     voix["joueur"] = voix["camille"] = (jr.get("voix_en"), jr.get("graine", 1))
     return sortie, voix

@@ -1,8 +1,8 @@
 //! Dialogues libres avec les personnages du jeu, entièrement hors ligne.
 //!
 //! Le modèle de langage local choisit les mots ; le jeu garde les faits.
-//! Chaque personnage a une fiche (`personnages/<id>.json`, ou tirée au sort pour
-//! les passants) : biographie, personnalité, façon de parler, et des faits
+//! Chaque personnage a une fiche (tirée au sort pour les passants, ou écrite dans
+//! `personnages/<id>.json` ; aucune n'est écrite pour l'instant) : biographie, personnalité, façon de parler, et des faits
 //! débloqués par des conditions (indices trouvés, confiance). Le modèle ne reçoit
 //! que les faits débloqués, et sa grammaire de réponse n'en autorise pas d'autres.
 //! Chacun se souvient de Camille (constats sûrs, impressions vérifiées, portrait)

@@ -5,8 +5,7 @@ pion;9;5;36;unreal/scripts/jeu_deplacement.py:71 unreal/scripts/jeu_interieur.py
 tick;9;5;36;unreal/scripts/jeu_interieur.py:87 unreal/scripts/jeu_napoleon_int.py:185 unreal/scripts/jeu_oiseaux.py:83 unreal/scripts/jeu_v3b.py:103 unreal/scripts/jeu_vitraux.py:167
 csv_lit;15;3;30;unreal/scripts/jeu_evitement.py:188 unreal/scripts/jeu_m7.py:542 unreal/scripts/jeu_regard.py:497
 regle;10;3;20;unreal/scripts/jeu_heros.py:123 unreal/scripts/jeu_m2.py:181 unreal/scripts/jeu_m5.py:193
-import_fbx_propre;18;2;18;unreal/scripts/importer.py:171 unreal/scripts/interieur.py:304
-lit_instances;16;2;16;unreal/scripts/ambiance.py:73 unreal/scripts/importer.py:352
+lit_instances;16;2;16;unreal/scripts/ambiance.py:73 unreal/scripts/importer.py:305
 sur;8;3;16;unreal/scripts/foule_poses.py:125 unreal/scripts/foule_pres.py:324 unreal/scripts/foule_vue.py:111
 composants;8;3;16;unreal/scripts/heros.py:614 unreal/scripts/mouvement.py:332 unreal/scripts/robe.py:671
 csv_lit;14;2;14;unreal/scripts/jeu_lot3.py:745 unreal/scripts/jeu_m7_metiers.py:321
@@ -15,25 +14,20 @@ instances;13;2;13;unreal/scripts/jeu_tissus.py:75 unreal/scripts/jeu_vegetation.
 regle;6;3;12;unreal/scripts/ambiance.py:614 unreal/scripts/mule.py:202 unreal/scripts/tissus.py:90
 etiq;6;3;12;unreal/scripts/jeu_dialogue.py:91 unreal/scripts/jeu_dialogue_perf.py:85 unreal/scripts/jeu_scene.py:69
 capture;6;3;12;unreal/scripts/jeu_mule.py:158 unreal/scripts/jeu_tissus.py:120 unreal/scripts/jeu_vegetation.py:117
-troue;10;2;10;tools/fleuve_export.py:263 tools/gd_export.py:525
-feuillage;10;2;10;tools/fleuve_export.py:298 tools/gd_export.py:278
 joue;9;2;9;tools/armes_base_essai.py:105 tools/armes_unreal_vues.py:47
-monde;9;2;9;tools/fleuve_export.py:239 tools/gd_export.py:256
 regle;9;2;9;unreal/scripts/jeu_berge_portes.py:82 unreal/scripts/jeu_m6.py:71
 tick;9;2;9;unreal/scripts/jeu_berge_portes.py:471 unreal/scripts/jeu_lot1.py:293
 place;8;2;8;tools/armes_sons_ia.py:62 tools/faune/sons_ia.py:48
 place;8;2;8;tools/bayou_sons_ia.py:64 tools/generer_sons.py:91
-_facteur;8;2;8;tools/fleuve_export.py:44 tools/gd_export.py:29
-fini;8;2;8;unreal/scripts/bayou.py:117 unreal/scripts/fleuve.py:53
 droit;8;2;8;unreal/scripts/jeu_lot3.py:262 unreal/scripts/jeu_m7.py:179
 capture;8;2;8;unreal/scripts/jeu_napoleon_int.py:175 unreal/scripts/jeu_vitraux.py:157
 regle_vent;8;2;8;unreal/scripts/jeu_tissus.py:135 unreal/scripts/jeu_vegetation.py:132
-nouveau;7;2;7;unreal/scripts/fleuve.py:44 unreal/scripts/montagne.py:63
 police;7;2;7;unreal/scripts/planche_lot2.py:29 unreal/scripts/planche_lot3.py:28
 clear;6;2;6;tools/export_passants.py:84 tools/export_tabliers.py:44
 ajoute;6;2;6;tools/faune/adapte_modele.py:593 tools/faune/adapte_modele.py:821
+sol_z;6;2;6;tools/nature/export_ouvrages.py:51 tools/nature/rendu.py:584
 fin;6;2;6;unreal/scripts/fontaine.py:275 unreal/scripts/materiaux_ue.py:212
-pin;6;2;6;unreal/scripts/graphisme.py:66 unreal/scripts/importer.py:419
+pin;6;2;6;unreal/scripts/graphisme.py:66 unreal/scripts/importer.py:372
 trace_libre;6;2;6;unreal/scripts/jeu_lot3.py:138 unreal/scripts/jeu_m7.py:122
 libre;6;2;6;unreal/scripts/jeu_m7_metiers.py:103 unreal/scripts/jeu_regard.py:145
 image;6;2;6;unreal/scripts/planche_m7.py:27 unreal/scripts/planche_m7_metiers.py:25

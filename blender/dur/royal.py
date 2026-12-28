@@ -1,4 +1,4 @@
-"""« Long Live Royal », scène 3.3, « Le cercueil » : le tombeau de Jack Royal, ce qui le ferme, le cercueil et les objets de la nuit.
+"""Scène « Le cercueil » : le tombeau de Jack Royal, ce qui le ferme, le cercueil et les objets de la nuit.
 
 Les mesures et le repère viennent de royal_plan.py : façade vers -y, origine au sol au milieu de la façade. Sauf pivot annoncé,
 chaque modèle est construit à sa place de départ dans ce repère. Tout est vieux et terne : on le verra à la lampe à pétrole.

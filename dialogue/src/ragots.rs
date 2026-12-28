@@ -7,7 +7,7 @@
 //! tard une fois sur trois sinon. Les touristes, sans cercle, n'en racontent ni n'en entendent.
 //!
 //! Le même fichier garde les **aperçus** : le jeu signale qu'un personnage a vu Camille passer
-//! sans lui parler (`apercevoir`) ; il pourra le lui dire (« je vous ai vue ce matin devant la cathédrale »).
+//! sans lui parler (`apercevoir`) ; il pourra le lui dire (« je vous ai vue ce matin sur la place »).
 
 use crate::fiche::Fiche;
 use serde::{Deserialize, Serialize};
@@ -50,7 +50,7 @@ pub struct Ragot {
     pub source: String,
     #[serde(default)]
     pub cercles: Vec<String>,
-    /// « Hippolyte, le sacristain de la cathédrale, raconte qu'une Française… »
+    /// « Alix, le gardien du jardin, raconte qu'une Française… »
     pub texte: String,
     /// Effet sur la confiance de qui l'apprend (une fois).
     #[serde(default)]
@@ -110,7 +110,7 @@ pub fn ragot(fiche: &Fiche, sorte: Sorte, jour: u32, libelle: &str) -> Option<Ra
     if fiche.cercles.is_empty() || jour == 0 {
         return None;
     }
-    // « Hippolyte, le sacristain de la cathédrale, raconte… » : l'apposition se referme.
+    // « Alix, le gardien du jardin, raconte… » : l'apposition se referme.
     let qui = match &fiche.designation {
         Some(d) if d.contains(',') => format!("{d},"),
         Some(d) => d.clone(),
@@ -152,17 +152,14 @@ fn hache(s: &str) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fiche::tests::temoin;
     use crate::passant::fiche_passant;
-
-    fn hippolyte() -> Fiche {
-        Fiche::depuis_json(include_str!("../personnages/hippolyte.json")).unwrap()
-    }
 
     #[test]
     fn le_ragot_court_dans_le_cercle() {
-        let h = hippolyte();
+        let h = temoin();
         let r = ragot(&h, Sorte::Blessante, 2, "mardi").unwrap();
-        assert!(r.texte.starts_with("Hippolyte, le sacristain"));
+        assert!(r.texte.starts_with("Alix, le gardien"));
         let mut voisin = fiche_passant(7, "regarder", Some("peintre"));
         voisin.cercles = vec!["place_jackson".into()];
         assert!(!entendu(&voisin, &r, 2), "pas le jour même");
@@ -172,15 +169,15 @@ mod tests {
 
     #[test]
     fn hors_du_cercle_plus_tard_et_pas_partout() {
-        let r = ragot(&hippolyte(), Sorte::Blessante, 1, "lundi").unwrap();
+        let r = ragot(&temoin(), Sorte::Blessante, 1, "lundi").unwrap();
         let mut ont_su = 0;
-        for g in 0..90 {
+        for g in 0..900 {
             let mut f = fiche_passant(g, "porte", Some("habitant"));
             f.cercles = vec!["ailleurs".into()];
             assert!(!entendu(&f, &r, 3));
             ont_su += entendu(&f, &r, 4) as u32;
         }
-        assert!((15..=45).contains(&ont_su), "{ont_su} sur 90");
+        assert!((225..=375).contains(&ont_su), "{ont_su} sur 900");
     }
 
     #[test]
@@ -188,7 +185,7 @@ mod tests {
         let t = fiche_passant(42, "regarder", Some("touriste"));
         assert!(t.cercles.is_empty());
         assert!(ragot(&t, Sorte::Blessante, 1, "lundi").is_none());
-        let r = ragot(&hippolyte(), Sorte::Blessante, 1, "lundi").unwrap();
+        let r = ragot(&temoin(), Sorte::Blessante, 1, "lundi").unwrap();
         assert!(!entendu(&t, &r, 10));
     }
 
@@ -197,15 +194,15 @@ mod tests {
         let mut q = Quartier::default();
         for n in 1..=5 {
             let s = crate::Situation { jour_de_jeu: n, lieu: "parvis".into(), ..Default::default() };
-            q.apercevoir("hippolyte", &s, "");
+            q.apercevoir("temoin", &s, "");
         }
-        assert_eq!(q.vues["hippolyte"].len(), APERCUS_GARDES);
-        assert_eq!(q.vues["hippolyte"][0].jour, 3);
+        assert_eq!(q.vues["temoin"].len(), APERCUS_GARDES);
+        assert_eq!(q.vues["temoin"][0].jour, 3);
     }
 
     #[test]
     fn un_seul_ragot_de_chaque_sorte() {
-        let h = hippolyte();
+        let h = temoin();
         let mut q = Quartier::default();
         q.ajouter(ragot(&h, Sorte::Questions, 1, "lundi").unwrap());
         q.ajouter(ragot(&h, Sorte::Questions, 2, "mardi").unwrap());

@@ -1541,7 +1541,7 @@ def cravate():
 
 
 # ------------------------------------------------------------------ tout ensemble, sous les cadres de la scène
-# Les plans de tools/histoires/royal_cercueil.py qui regardent le mort : (caméra, point visé, champ horizontal en degrés, ce qu'on montre en plus).
+# Les plans de la scène qui regardent le mort : (caméra, point visé, champ horizontal en degrés, ce qu'on montre en plus).
 # À refaire à chaque changement de modèle : ce qui passe à deux mètres ne passe pas à soixante centimètres.
 PLANS = {
     "couvercle_a": ((-.50, .92, 1.96), (-.02, 1.05, 1.27), 46, ()), "couvercle_b": ((-.50, .58, 1.92), (0, .55, 1.27), 46, ()),
