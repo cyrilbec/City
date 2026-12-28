@@ -130,6 +130,7 @@ private:
 	UAudioComponent* Son(const FString& Nom, const FVector& P, float Volume, float Rayon, float Portee);
 	void Sonner(const FString& Nom, const FVector& P, float Volume, float Portee);
 	float Sol(double X, double Y, double Haut) const;
+	void Recaler(float Dt);
 
 	void TickHeure(float Dt);
 	void TickVie(float Dt);
@@ -170,6 +171,8 @@ private:
 	TArray<float> BrumesK;
 	TArray<FVCMontGens> Fixes;
 	TArray<FVCMontMarcheur> Marcheurs;
+	TWeakObjectPtr<UBoxComponent> AutoBoite;
+	bool bAutoCalee = false;
 	TArray<FVCMontVol> Vautours;
 	TArray<FVCMontBete> Betes;
 	TArray<FVCMontEmbrun> Embruns;
@@ -181,7 +184,7 @@ private:
 	TMap<FIntPoint, TArray<FVCMontTronc>> Grille;
 
 	FQuat RoueQ = FQuat::Identity;
-	float Couvert = 0.f, RoueA = 0.f, Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f, TTronc = 0.f;
+	float Couvert = 0.f, RoueA = 0.f, Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f, TTronc = 0.f, TRecale = 0.f;
 	int32 NbCopies = 0;
 	FVector Sur = FVector::ZeroVector;          // dernière position au sec
 	FVCMontLac Lac;

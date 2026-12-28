@@ -4,7 +4,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Components/StaticMeshComponent.h"
+#include "CollisionQueryParams.h"
 #include "Dom/JsonObject.h"
+#include "Engine/HitResult.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
@@ -72,6 +76,22 @@ namespace VCZones
 		const double A = FMath::DegreesToRadians(Z.T.Rotator().Yaw);
 		I->SetVectorParameterValue(TEXT("Origine"), FLinearColor(float(O.X), float(O.Y), float(O.Z), 0.f));
 		I->SetVectorParameterValue(TEXT("Axe"), FLinearColor(float(FMath::Cos(A)), float(FMath::Sin(A)), 0.f, 0.f));
+	}
+
+	/** Hauteur (cm, monde) du sol propre à la zone (un maillage rangé dans `Dossier`) à moins de `Portee` cm de P. Faux tant que ses pièces
+	 *  ne sont pas chargées : dans la grande carte elles arrivent après la pose, et l'on trouve alors le terrain de la carte, un mètre plus bas. */
+	inline bool SolCharge(const UWorld* W, const FVector& P, const TCHAR* Dossier, const AActor* Perso, const AActor* Porteur, double Portee, double& Z)
+	{
+		FHitResult H;
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(VCZoneSol), true);
+		if (Perso) Q.AddIgnoredActor(Perso);
+		if (Porteur) Q.AddIgnoredActor(Porteur);          // ses boîtes, ses arbres et ses voitures
+		const FVector D(0, 0, Portee);
+		if (!W || !W->LineTraceSingleByObjectType(H, P + D, P - D, FCollisionObjectQueryParams(ECC_WorldStatic), Q)) return false;
+		const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(H.GetComponent());
+		if (!C || !C->GetStaticMesh() || !C->GetStaticMesh()->GetPathName().StartsWith(Dossier)) return false;
+		Z = H.ImpactPoint.Z;
+		return true;
 	}
 
 	/** Ce monde concerne-t-il la zone ? Sa propre carte (`Carte`, place d'origine) ou la grande carte (place de Data/zones.json). */

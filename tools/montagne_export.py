@@ -3,7 +3,8 @@
     blender -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py -- [--lots sol,eau,arbres,couvert,rochers,batis] [--apercu nom image.png]
     (défaut : tous les lots ; après tools/montagne_plan.py)
 
-Sortie : out/montagne/ue/fbx/*.fbx et matieres.json. Les arbres, fougères et rochers viennent de Poly Haven (assets/, CC0), les feuillus, herbes et
+Sortie : out/montagne/ue/fbx/*.fbx et matieres.json (--sortie, --a-part, --pose : comme montagne_plan.py).
+Quartier posé sur la grande carte : seul le sol du quartier est exporté (mt_sol_a*), le socle fait le reste. Les arbres, fougères et rochers viennent de Poly Haven (assets/, CC0), les feuillus, herbes et
 bâtiments sont modelés ici. Graine fixe."""
 import hashlib
 import json
@@ -18,8 +19,8 @@ from mathutils import Matrix, Vector
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
-PLAN = RACINE / "out" / "montagne" / "plan"
-SORTIE = RACINE / "out" / "montagne" / "ue"
+from montagne_plan import CARTE, PLAN, T, Ti, Z, Zi          # noqa: E402  (à part ou posé sur la carte : mêmes options)
+from montagne_plan import UE as SORTIE          # noqa: E402
 A = RACINE / "assets"
 T0 = time.time()
 MATIERES = {}
@@ -274,13 +275,23 @@ def zones_fines(d):
     bx, by = BELVEDERE
     levre = (np.abs(cx - bx) < 56) & (cy > by - 30) & (cy < by - 10)
     lx, ly = CHUTE["levre"]
-    chute = (np.abs(cx - lx) < 44) & (cy > ly - 46) & (cy < ly + 12) & raide
+    xc, yc = Ti("chute", cx, cy)
+    chute = (np.abs(xc - lx) < 44) & (yc > ly - 46) & (yc < ly + 12) & raide
     C = d["torrent"]
     D, (W,) = distance_ligne(g, C, 14.0, (C[:, 3],))
     Dc = 0.25 * (D[:-1, :-1] + D[:-1, 1:] + D[1:, :-1] + D[1:, 1:])
     Wc = np.maximum.reduce([W[:-1, :-1], W[:-1, 1:], W[1:, :-1], W[1:, 1:]])
-    rives = (Dc < Wc + 2.6) & (cx > -1150) & (cx < 30) & ~levre
-    return dict(levre=(levre, 8), chute=(chute, 8), rives=(rives, 4))
+    xm = Ti("moulin", cx, cy)[0]
+    rives = (Dc < Wc + 2.6) & (xm > -1150) & (xm < 30) & ~levre
+    res = dict(levre=(levre, 8), chute=(chute, 8), rives=(rives, 4))
+    if CARTE:          # la falaise de la chute en entier, et les talus raides qu'on longe : une maille plus fine que celle de la carte
+        res["chute"] = ((np.abs(xc - lx) < 68) & (yc > ly - 72) & (yc < ly + 14) & raide, 8)
+        N = np.load(PLAN / "sentiers_noms.npz")
+        S = np.concatenate([N[k] for k in N.files])
+        Ds, _ = distance_ligne(g, S, 16.0, (S[:, 2],))
+        Dm = 0.25 * (Ds[:-1, :-1] + Ds[:-1, 1:] + Ds[1:, :-1] + Ds[1:, 1:])
+        res["abords"] = (raide & (Dm < 12.0) & (Dm > 2.0) & ~res["chute"][0] & ~levre & ~rives, 3)
+    return res
 
 
 def deplace(nom, X, Y, Z, gx, gy, w):
@@ -422,6 +433,8 @@ def lot_sol():
         poids[zone] = (plein[:-1, :-1] & plein[:-1, 1:] & plein[1:, :-1] & plein[1:, 1:]).astype(np.float64)
         log("cases fines", zone, int(masque.sum()))
     grille("mt_sol_a", pres, x0, y0, pas, None, (152, 160), masques={k: d[k] for k in ("sentier", "pre", "humide")}, fines=fines)
+    if CARTE:          # autour, c'est le socle de la grande carte
+        return
     x0, y0, pas = d["milieu_g"]
     mil = d["milieu"].astype(np.float64)
     grille("mt_sol_b", mil, x0, y0, pas, r1, (100, 100))
@@ -462,15 +475,17 @@ def torrent(d, riv):
     """Le torrent en tronçons de 60 m (élimination hors champ) ; l'écume attendue vient des ressauts et du sillage des blocs qui affleurent."""
     C0 = d["torrent"]
     ds0 = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C0[:, :2], axis=0), axis=1))])
-    proche = (C0[:, 0] > -1200) & (C0[:, 0] < 60)
+    x0_ = Ti("moulin", C0[:, 0], C0[:, 1])[0]
+    proche = (x0_ > -1200) & (x0_ < 60)
     s0 = float(ds0[proche][0])
     loin_ = np.arange(0, s0, 2.0)
     ds = np.concatenate([loin_, np.arange(s0, ds0[-1], 0.33)])
     C = np.stack([np.interp(ds, ds0, C0[:, j]) for j in range(4)], 1)
     from montagne_plan import BARRAGE as B
-    pres_seuil = np.abs(C[:, 0] - B["x"]) < 5.0
-    C[pres_seuil, 2] = np.where(C[pres_seuil, 0] < B["x"], B["amont"], B["aval"])
-    seuil = int(np.argmax(pres_seuil & (C[:, 0] >= B["x"])))          # premier point en aval
+    xl = Ti("moulin", C[:, 0], C[:, 1])[0]
+    pres_seuil = np.abs(xl - B["x"]) < 5.0
+    C[pres_seuil, 2] = np.where(xl[pres_seuil] < B["x"], Z("moulin", B["amont"]), Z("moulin", B["aval"]))
+    seuil = int(np.argmax(pres_seuil & (xl >= B["x"])))          # premier point en aval
     k = 21
     uu = np.linspace(-1, 1, k)
     pot = np.zeros((len(ds), k))
@@ -505,13 +520,14 @@ def torrent(d, riv):
     pot = np.maximum(pot, 0.30 * traine)          # des traînées d'écume qui s'en vont : en pleine ombre, l'eau garde du relief et un sens
     pot[:seuil] *= (ds[:seuil] < ds[seuil] - 60)[:, None]          # la retenue dort
     from montagne_plan import LIEUX
-    lg = C[:, 0] - LIEUX["moulin"][0]
-    pot = np.maximum(pot, (np.where((lg > -0.5) & (lg < 14), 0.75 * np.exp(-np.maximum(lg, 0) / 4.0), 0.0))[:, None] * np.exp(-((XY[..., 1] - LIEUX["moulin"][1] - 5.2) / 1.1) ** 2))
+    mx_, my_ = Ti("moulin", *LIEUX["moulin"])
+    lg = xl - mx_
+    pot = np.maximum(pot, (np.where((lg > -0.5) & (lg < 14), 0.75 * np.exp(-np.maximum(lg, 0) / 4.0), 0.0))[:, None] * np.exp(-((Ti("moulin", XY[..., 0], XY[..., 1])[1] - my_ - 5.2) / 1.1) ** 2))
     from montagne_plan import lisse          # devant le moulin l'eau est profonde et sombre : une rivière, même en plein soleil
-    fond = lisse(-640.0, -590.0, C[:, 0]) * lisse(-470.0, -505.0, C[:, 0])
+    fond = lisse(-640.0, -590.0, xl) * lisse(-470.0, -505.0, xl)
     pas = int(60 / 0.33)
     n0 = len(loin_)
-    bouts = sorted([0, seuil, len(ds) - 1] + [i for i in range(n0, len(ds) - 20, pas) if abs(i - seuil) > 40])
+    bouts = sorted({0, seuil, len(ds) - 1} | {i for i in range(n0, len(ds) - 20, pas) if abs(i - seuil) > 40})
     for q, (i0, i1) in enumerate(zip(bouts, bouts[1:])):
         fin_ = i1 if i1 == seuil else i1 + 1          # pas de raccord par-dessus le seuil
         ruban(C[i0:fin_], ds[i0:fin_], pot[i0:fin_], f"mt_eau_torrent_{q:02d}", riv, fond=fond[i0:fin_])
@@ -531,12 +547,13 @@ def bouillons(d, graine=29):
     morceaux = {}
     for i, h in d["marches"]:
         i = int(i)
-        if h < 0.13 or not (-1180 < P[i, 0] < 40) or i + 5 >= len(C):
+        xl_ = float(Ti("moulin", P[i, 0], P[i, 1])[0])
+        if h < 0.13 or not (-1180 < xl_ < 40) or i + 5 >= len(C):
             continue
         W = C[i, 3]
         za = float(C[max(i - 1, 0), 2]) + 0.015
         zb = float(C[min(i + 3, len(C) - 1), 2]) + 0.01
-        m = morceaux.setdefault(int((P[i, 0] + 1200) // 200), M())
+        m = morceaux.setdefault(int((xl_ + 1200) // 200), M())
         for _ in range(int(r.integers(2, 4 + int(min(h, 0.8) * 3)))):
             u = r.uniform(-0.8, 0.8) * W
             larg = r.uniform(0.22, 0.75)
@@ -598,11 +615,24 @@ def lot_eau():
     X, Y = np.meshgrid(x0 + pas * np.arange(nx), y0 + pas * np.arange(ny))
     DL = lac_dist(X, Y)
     bas = (H < 0.5) & (DL < 30)
+    zl = 0.0
+    if CARTE:          # tout le lac de la carte, même hors du quartier : une seule eau, posée 3 cm au-dessus de celle du socle
+        L = np.load(PLAN / "lac.npz")
+        gx0, gy0, p_ = L["g"]
+        nx, ny = int((L["d"].shape[1] - 1) * p_ / pas) + 1, int((L["d"].shape[0] - 1) * p_ / pas) + 1
+        X, Y = np.meshgrid(gx0 + pas * np.arange(nx), gy0 + pas * np.arange(ny))
+        DL = lac_dist(X, Y)
+        dedans = (X >= x0) & (X <= x0 + pas * (H.shape[1] - 1)) & (Y >= y0) & (Y <= y0 + pas * (H.shape[0] - 1))
+        i_ = np.clip(np.round((X - x0) / pas).astype(int), 0, H.shape[1] - 1)
+        j_ = np.clip(np.round((Y - y0) / pas).astype(int), 0, H.shape[0] - 1)
+        H = np.where(dedans, H[j_, i_], np.minimum(-DL * 0.2, 0.0))
+        bas = (H < 0.5) & (DL < 3.0)
+        zl = 0.03
     idx = np.arange(ny * nx).reshape(ny, nx)
     q = bas[:-1, :-1] | bas[:-1, 1:] | bas[1:, :-1] | bas[1:, 1:]
     a, b, c, e = idx[:-1, :-1][q], idx[:-1, 1:][q], idx[1:, 1:][q], idx[1:, :-1][q]
     F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, e], 1)])
-    V = np.stack([X.ravel(), Y.ravel(), np.zeros(nx * ny)], 1)
+    V = np.stack([X.ravel(), Y.ravel(), np.full(nx * ny, zl)], 1)
     col = np.zeros((nx * ny, 3))
     col[:, 0] = np.clip(-H.ravel() / 8.0, 0, 1)
     col[:, 1] = np.clip(1 - np.abs(DL.ravel()) / 6.0, 0, 1)
@@ -613,7 +643,7 @@ def lot_eau():
     m.ajoute(V[u], inv[F], V[F][:, :, :2] / 10.0, lac, col[F])
     fait(m, "mt_eau_lac")
 
-    for nom in ("emissaire", "ruisseau_bas", "ruisseau_haut"):
+    for nom in (() if CARTE else ("emissaire",)) + ("ruisseau_bas", "ruisseau_haut"):
         C = d[nom]
         ds = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(C[:, :2], axis=0), axis=1))])
         pente = np.clip(-np.gradient(C[:, 2]) / np.maximum(np.gradient(ds), 0.1) * 6, 0, 0.68 if nom == "ruisseau_bas" else 1)
@@ -630,7 +660,7 @@ def lot_eau():
         for j in range(na):
             a_, k_ = j / na * 2 * math.pi, i / nr
             x_, y_ = lx + 15.0 * k_ * math.cos(a_), min(ly - 16 + 19.0 * k_ * math.sin(a_), ly - 0.6)
-            V.append((x_, y_, 13.55))
+            V.append((*T("chute", x_, y_), Z("chute", 13.55)))
             col.append((0.55 * max(0.0, 1 - math.hypot(x_ - lx, y_ - (ly - 4)) / 9.0), 0.0, 0))          # l'écume au point de chute
             uv.append((x_ - lx, y_ - ly))
     F = []
@@ -650,7 +680,7 @@ def chute_eau(d, mat):
     UV en mètres (en travers, le long depuis le haut du voile) ; couleur R : cœur du filet (0 au bord), V : écume, B : coulée sur un banc."""
     from montagne_plan import CHUTE
     lx, ly = CHUTE["levre"]
-    haut = float(d["ruisseau_haut"][-1, 2]) + 0.05
+    haut = float(Zi("chute", d["ruisseau_haut"][-1, 2])) + 0.05
     prof = [(dy, haut if z is None else (haut + z if z < 0 else z)) for dy, z in CHUTE["profil"]]
     m = M()
     r = np.random.default_rng(3)
@@ -681,7 +711,7 @@ def chute_eau(d, mat):
             poids = V_ ** 2 if q % 2 == 0 else (1 - V_) ** 2
             Ys = Ys + poids * (0.45 * np.sin(1.9 * Xs) + 0.24 * np.sin(4.3 * Xs + 1.3))
             Zs = Zs + poids * (0.24 * np.sin(2.7 * Xs + 0.7) + 0.11 * np.sin(6.1 * Xs))
-            V = np.stack([Xs.ravel(), Ys.ravel(), Zs.ravel()], 1)
+            V = np.stack([*T("chute", Xs.ravel(), Ys.ravel()), Z("chute", Zs.ravel())], 1)
             idx = np.arange(nu * nv).reshape(nv, nu)
             a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
             F = np.concatenate([np.stack([a, e, c], 1), np.stack([a, c, b], 1)])

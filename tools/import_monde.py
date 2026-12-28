@@ -247,6 +247,9 @@ def lot_donnees(zone):
         neufs = {f.name for f in (LOT_MONTS / "sortie/Data/inst").glob("*.bin")}
         copier, r["ecarter"], fusion = copies_meshes(src, ue, ("mt_sol_", "mt_eau"))
         r["ecarter"] += [f for f in (data / "inst").glob("*.bin") if neufs and f.name not in neufs]
+        restent = set(lire(src / "empreintes.json", {}))        # le socle pose tout SM_mt_sol_* et SM_mt_eau_* présent : les périmés s'en vont aussi
+        r["ecarter"] += [f for f in sorted((CONTENU / "Montagne/Maillages").glob("SM_mt_*.uasset"))
+                         if restent and f.stem[3:].startswith(("mt_sol_", "mt_eau")) and f.stem[3:] not in restent]
     else:
         return r
     r["copier"] += copier + differents(src / "toiles", ue / "toiles") + differents(src / "sons", ue / "sons")

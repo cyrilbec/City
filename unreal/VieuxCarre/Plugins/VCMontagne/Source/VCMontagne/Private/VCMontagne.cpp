@@ -328,6 +328,38 @@ float UVCMontagneSousSysteme::Sol(double X, double Y, double Haut) const
 	return GetWorld()->LineTraceSingleByObjectType(H, Monde(X, Y, Haut), Monde(X, Y, Haut - 12.0), FCollisionObjectQueryParams(ECC_WorldStatic), Q) ? float(Plan(H.ImpactPoint).Z) : float(Haut - 1.0);
 }
 
+/** Grande carte : les pièces du sol se chargent après la pose, à l'approche. Voiture et marcheurs posés trop tôt (sur le terrain de la
+ *  carte, plus bas) sont remis sur le sol du quartier, une fois par seconde, autour du joueur. */
+void UVCMontagneSousSysteme::Recaler(float Dt)
+{
+	if (!Zone.bMonde || !Perso.IsValid() || (TRecale -= Dt) > 0.f) return;
+	TRecale = 1.f;
+	const FVector Ici = Perso->GetActorLocation();
+	auto Cherche = [&](const FVector& P, double& Z)
+	{
+		return FVector::Dist2D(P, Ici) < 30000.0 && VCZones::SolCharge(GetWorld(), P, TEXT("/Game/Montagne/"), Perso.Get(), Porteur, 5000.0, Z);
+	};
+	double Z = 0.0;
+	if (Auto && !bAutoCalee && Cherche(Auto->Position(), Z))
+	{
+		bAutoCalee = true;
+		const FVector P = Auto->Position();
+		if (FMath::Abs(Z - P.Z) > 3.0)
+		{
+			if (AutoBoite.IsValid()) AutoBoite->SetCollisionEnabled(ECollisionEnabled::NoCollision);          // sinon la voiture se poserait sur sa boîte
+			Auto->Placer(FVector(P.X, P.Y, Z), Auto->Cap());
+			if (AutoBoite.IsValid())
+			{
+				AutoBoite->SetWorldLocation(Auto->Position() + FVector(0, 0, 100));
+				AutoBoite->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+			}
+		}
+	}
+	for (FVCMontMarcheur& M : Marcheurs)
+		if (Cherche(Monde(M.P.X, M.P.Y, M.Z), Z))
+			if (const float Zp = float(Plan(FVector(0, 0, Z)).Z); FMath::Abs(Zp - M.Z) > 1.5f) M.Z = Zp;
+}
+
 void UVCMontagneSousSysteme::ReglerLot(const FString& Prefixe, const FString& Quoi, bool bOui)
 {
 	if (!Porteur) return;
@@ -473,7 +505,7 @@ void UVCMontagneSousSysteme::PoserDecor(const FJsonObject& O)
 		{
 			Auto = A;
 			// la boîte est posée dans le repère du porteur
-			Boite(Zone.Local(A->Position()) + FVector(0, 0, 100), FVector(A->DemiLongueur(), A->DemiLargeur(), 90), FRotator(0, Cap, 0));
+			AutoBoite = Boite(Zone.Local(A->Position()) + FVector(0, 0, 100), FVector(A->DemiLongueur(), A->DemiLargeur(), 90), FRotator(0, Cap, 0));
 		}
 	});
 	Etaler([this, Tout]
@@ -1236,7 +1268,7 @@ void UVCMontagneSousSysteme::Retirer()
 	}
 	AFaire.Empty(); Rang = 0; Donnees.Reset();
 	for (FVCMontSon& S : Sons) if (S.C.IsValid()) S.C->Stop();
-	Auto.Reset();
+	Auto.Reset(); bAutoCalee = false;
 	if (Etalon) Etalon->Destroy();
 	if (Ombrage) Ombrage->Destroy();
 	if (Porteur) ARetirer.Emplace(Porteur.Get());
@@ -1296,6 +1328,7 @@ void UVCMontagneSousSysteme::Tick(float Dt)
 	TickHeure(Dt);
 	Actionner();
 	TickProche(Dt);
+	Recaler(Dt);
 	TickVie(Dt);
 	TickFeuilles(Dt);
 	TickFumees(Dt);

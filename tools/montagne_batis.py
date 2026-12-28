@@ -687,8 +687,13 @@ def barrage(R):
 def eau_du_barrage():
     """L'eau qui franchit le seuil : elle glisse dans les échancrures, épouse le talus, se casse sur les ressauts, mousse au pied ; quelques filets ailleurs.
     UV (en travers, le long) ; couleur R : cœur, V : écume, B : à plat."""
-    from montagne_plan import BARRAGE as B
-    O = np.array((B["x"], B["y"], B["aval"]), np.float32)
+    from montagne_plan import BARRAGE as B, CAP, T, Z
+    O = np.array((*T("moulin", B["x"], B["y"]), Z("moulin", B["aval"])), np.float32)
+    cap_ = CAP("moulin", 0.0)
+    tour = np.array(((math.cos(cap_), -math.sin(cap_), 0.0), (math.sin(cap_), math.cos(cap_), 0.0), (0.0, 0.0, 1.0)))
+
+    def monde(V):          # du repère du seuil (x vers l'aval) au plan
+        return V + O if cap_ == 0.0 else V @ tour.T + O
     r = np.random.default_rng(37)
     nappe_mat = E.matiere("mt_seuil", "chute", opacite=0.78, lueur=0.03, trous=0.62)
     goutte_mat = E.matiere("mt_seuil_gouttes", "chute", opacite=0.65, lueur=0.03, trous=0.9)
@@ -701,7 +706,7 @@ def eau_du_barrage():
         a, b, c, d = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
         F = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
         uv = UV.reshape(-1, 2)
-        m.ajoute(P.reshape(-1, 3) + O, F, uv[F], mat, C.reshape(-1, 3)[F])
+        m.ajoute(monde(P.reshape(-1, 3)), F, uv[F], mat, C.reshape(-1, 3)[F])
 
     from mathutils.bvhtree import BVHTree
     sommets, faces, n_ = [], [], 0
@@ -784,7 +789,7 @@ def eau_du_barrage():
         for _ in range(7):
             c = np.array((x_ + float(abs(r.normal(0.03, 0.07))), y_ + float(r.normal(0, 0.09)), z_ + float(r.normal(0.02, 0.07))))
             s_ = float(r.uniform(0.003, 0.008))
-            m.ajoute(c + np.array(((0, -s_, 0), (0, s_, 0), (0, 0, s_ * 4.0))) + O, ((0, 1, 2),), np.array(((0, 0), (s_, 0), (0, s_)))[None] + r.random(2) * 4, goutte_mat,
+            m.ajoute(monde(c + np.array(((0, -s_, 0), (0, s_, 0), (0, 0, s_ * 4.0)))), ((0, 1, 2),), np.array(((0, 0), (s_, 0), (0, s_)))[None] + r.random(2) * 4, goutte_mat,
                      np.array(((1.0, 0.9, 1.0),) * 3))
     for e, le in ECHANCRURES:
         for _ in range(int(14 * le)):
@@ -792,12 +797,12 @@ def eau_du_barrage():
             c = np.array((face(0) + 0.12 + float(abs(r.normal(0, 0.28))), e + float(r.normal(0, le * 0.33)), float(r.uniform(-0.02, 0.05))))
             V = V0 * np.array((d, d * 1.2, d * float(r.uniform(0.22, 0.4)))) * (1 + 0.25 * (r.random((len(V0), 1)) - 0.5)) + c
             col = np.array((float(r.uniform(0.55, 0.95)), 0.4, 0.0), np.float32)
-            m.ajoute(V + O, F0, (V[:, :2])[F0], mousse_mat, col)
+            m.ajoute(monde(V), F0, (V[:, :2])[F0], mousse_mat, col)
         for _ in range(int(70 * le)):          # les gouttes : de petits éclats
             c = np.array((face(0) + 0.05 + float(abs(r.normal(0, 0.3))), e + float(r.normal(0, le * 0.35)), float(r.random() ** 2.2 * 0.6)))
             s = float(r.uniform(0.003, 0.009))
             V = c + np.array(((0, -s, 0), (0, s, 0), (0, 0, s * 4.5)))
-            m.ajoute(V + O, ((0, 1, 2),), np.array(((0, 0), (s, 0), (0, s)))[None] + r.random(2) * 4, goutte_mat, np.array(((1.0, 0.9, 1.0),) * 3))
+            m.ajoute(monde(V), ((0, 1, 2),), np.array(((0, 0), (s, 0), (0, s)))[None] + r.random(2) * 4, goutte_mat, np.array(((1.0, 0.9, 1.0),) * 3))
     E.fait(m, "mt_eau_barrage", lisse=True)
 
 

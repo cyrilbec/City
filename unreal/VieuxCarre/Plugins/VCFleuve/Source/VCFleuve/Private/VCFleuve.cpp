@@ -637,6 +637,43 @@ void UVCFleuveSousSysteme::PoserAutos(const FJsonObject& O)
 	});
 }
 
+/** Grande carte : les pièces du sol se chargent après la pose, à l'approche. Ce qui a été posé trop tôt (sur le terrain de la carte, plus
+ *  bas) est remis sur le sol du quartier, une fois par seconde, autour du joueur. */
+void UVCFleuveSousSysteme::Recaler(float Dt)
+{
+	if (!Zone.bMonde || !Perso.IsValid() || (TRecale -= Dt) > 0.f) return;
+	TRecale = 1.f;
+	const FVector Ici = Perso->GetActorLocation();
+	auto Cherche = [&](const FVector& P, double& Z)
+	{
+		return FVector::Dist2D(P, Ici) < 30000.0 && VCZones::SolCharge(GetWorld(), P, TEXT("/Game/Fleuve/"), Perso.Get(), Porteur, 600.0, Z);
+	};
+	double Z = 0.0;
+	for (int32 i = 0; i < Autos.Num(); ++i)
+	{
+		FVCFleuveAuto& A = Autos[i];
+		if (A.bCalee || i == AuVolant || !A.V || !Cherche(A.V->Position(), Z)) continue;
+		A.bCalee = true;
+		const FVector P = A.V->Position();
+		if (FMath::Abs(Z - P.Z) < 3.0) continue;
+		if (A.Boite.IsValid()) A.Boite->SetCollisionEnabled(ECollisionEnabled::NoCollision);          // sinon la voiture se poserait sur sa boîte
+		A.V->Placer(FVector(P.X, P.Y, Z), A.V->Cap());
+		if (A.Boite.IsValid())
+		{
+			A.Boite->SetWorldLocation(A.V->Position() + FVector(0, 0, 100));
+			A.Boite->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		}
+	}
+	if (Trafic.V && Cherche(Trafic.V->Position(), Z) && FMath::Abs(Z - Trafic.V->Position().Z) > 60.0)
+	{
+		const FVector P = Trafic.V->Position();
+		Trafic.V->Placer(FVector(P.X, P.Y, Z), Trafic.V->Cap());
+	}
+	for (FVCFleuveMarcheur& M : Marcheurs)
+		if (Cherche(Monde(M.P.X, M.P.Y, M.Z), Z))
+			if (const float Zp = float(Plan(FVector(0, 0, Z)).Z); FMath::Abs(Zp - M.Z) > 1.f) M.Z = Zp;
+}
+
 void UVCFleuveSousSysteme::TickTrafic(float Dt)
 {
 	if (!Trafic.V || Dt <= 0.f) return;
@@ -1395,6 +1432,7 @@ void UVCFleuveSousSysteme::Tick(float Dt)
 	TickHeure(Dt);
 	Actionner();
 	TickConduite(Dt);
+	Recaler(Dt);
 	TickTrafic(Dt);
 	TickVie(Dt);
 	TickVapeur(Dt, Perso.IsValid() ? Plan(Perso->GetActorLocation()) : FVector::ZeroVector);

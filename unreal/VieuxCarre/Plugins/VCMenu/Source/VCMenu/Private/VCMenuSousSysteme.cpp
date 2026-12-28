@@ -59,14 +59,14 @@ namespace
 		{ TEXT("Garden District : les manoirs"), TEXT("Dentelle rose, salon bleu nuit et grandes colonnes."), FVector(14950, 250, 120), 180.f, 2 },
 		{ TEXT("Garden District : le jardin des Camélias"), TEXT("Un long miroir d'eau et un pavillon blanc."), FVector(-16200, -3950, 120), -90.f, 2 },
 		// autre carte : L_RouteFleuve (docs/FLEUVE.md)
-		{ TEXT("Route du fleuve : la digue"), TEXT("La canne d'un côté, le Mississippi de l'autre ; une camionnette attend au bord."), FVector(-112400, -3991, 105), 0.f, 3 },
-		{ TEXT("Route du fleuve : Habitation Bellerose"), TEXT("Au bout de l'allée des chênes, une maison qu'on ne repeint plus."), FVector(0, -2385, 100), 90.f, 3 },
-		{ TEXT("Route du fleuve : la sucrerie"), TEXT("La cheminée de brique au-dessus des champs."), FVector(52000, 8000, 100), 90.f, 3 },
-		{ TEXT("Route du fleuve : le ponton"), TEXT("Une cabane de pêche et le fleuve à perte de vue."), FVector(77900, -11073, 105), -90.f, 3 },
+		{ TEXT("Route du fleuve : la digue"), TEXT("La canne d'un côté, le Mississippi de l'autre ; une camionnette attend au bord."), FVector(-112400, -8444, 345), 0.f, 3 },
+		{ TEXT("Route du fleuve : Habitation Bellerose"), TEXT("Au bout de l'allée des chênes, une maison qu'on ne repeint plus."), FVector(0, 2960, 423), 90.f, 3 },
+		{ TEXT("Route du fleuve : la sucrerie"), TEXT("La cheminée de brique au-dessus des champs."), FVector(52000, 7040, 822), 90.f, 3 },
+		{ TEXT("Route du fleuve : le ponton"), TEXT("Une cabane de pêche et le fleuve à perte de vue."), FVector(77900, -11150, 234), -90.f, 3 },
 		// autre carte : L_Montagne (docs/MONTAGNE.md)
-		{ TEXT("Monts de la Brume : le départ"), TEXT("Les sentiers partent d'ici, dans les couleurs d'automne."), FVector(-92900, 9500, 5875), 0.f, 4 },
-		{ TEXT("Monts de la Brume : le lac aux Corbeaux"), TEXT("Un ponton, et les crêtes à l'envers."), FVector(500, 16600, 245), -55.f, 4 },
-		{ TEXT("Monts de la Brume : le Rocher du Guetteur"), TEXT("Cinq crêtes l'une derrière l'autre."), FVector(-23500, -50200, 15120), 70.f, 4 },
+		{ TEXT("Monts de la Brume : le départ"), TEXT("Les sentiers partent d'ici, dans les couleurs d'automne."), FVector(46091, -30842, 11559), -25.f, 4 },
+		{ TEXT("Monts de la Brume : le lac aux Corbeaux"), TEXT("Un ponton, et les crêtes à l'envers."), FVector(121905, -45895, 165), -144.f, 4 },
+		{ TEXT("Monts de la Brume : le Rocher du Guetteur"), TEXT("Le lac tout en bas, la forêt rousse autour."), FVector(106150, -72860, 14025), 94.f, 4 },
 	};
 	const TCHAR* CARTES[5] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne") };
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }

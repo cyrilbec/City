@@ -72,7 +72,7 @@ struct FVCFleuveAuto
 	TSharedPtr<FJsonObject> Def;
 	TUniquePtr<FVCVehicule> V;
 	TWeakObjectPtr<UBoxComponent> Boite;
-	bool bPhares = false;
+	bool bPhares = false, bCalee = false;          // bCalee : posée sur le sol du quartier (grande carte)
 };
 struct FVCFleuvePassage { FVector2D P; float R = 8.f; FString Nom, Carte; int32 Lieu = 0; };
 struct FVCFleuveSon { TWeakObjectPtr<UAudioComponent> C; float Vol = 1.f; FString Quand; };
@@ -134,6 +134,7 @@ private:
 	void TickBetes(float Dt, const FVector& J);
 	void TickVapeur(float Dt, const FVector& J);
 	void TickTrafic(float Dt);
+	void Recaler(float Dt);
 	void TickConduite(float Dt);
 	void TickLieux(float Dt);
 	void TickSons(float Dt);
@@ -190,7 +191,7 @@ private:
 	double EauZ = -0.45;                                // niveau du fleuve dans le plan (m) : « matiere_sol » / « eau_z »
 	FVCFleuveAllee Allee;
 
-	float Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Voute = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f;
+	float Heure = 10.f, NuitEcrite = -1.f, Dedans = 0.f, Voute = 0.f, Horloge = 0.f, TTitre = 100.f, ProchainCri = 3.f, TRecale = 0.f;
 	int32 Trouves = 0, AuVolant = INDEX_NONE;
 	float OeilCap = 0.f, OeilZ = 0.f, TVol = 0.f;
 	bool bArriereVue = false;
