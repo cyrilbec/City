@@ -177,7 +177,7 @@ def mesurer(monde, grille, pois):
     gy, gx = np.gradient(h, pas)
     pente = np.hypot(gx, gy)
     sec = np.isnan(eau)
-    a_pied = sec & (h < 900) & (pente < 1.0)
+    a_pied = sec & (pente < 1.0)                       # sans limite d'altitude : on marche sur le plateau et dans la neige (28/12)
     bati = grille["bati"]
     types = {v: k for k, v in monde["bati_types"].items()}
     lignes = [("route", "route", p) for p in monde["routes"]] + [("rail", "voie ferrée", p) for p in monde["rail"]]

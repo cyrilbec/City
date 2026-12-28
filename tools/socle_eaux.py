@@ -7,6 +7,7 @@ fondus sur « fondu_m » : la mer et le fleuve ne se touchent plus par un bord d
 Couleur : racine de la couleur linéaire en RVB (les eaux sombres n'ont que deux niveaux sur 8 bits en linéaire), rugosité en alpha.
 Ondes : reflet, houle, clapot, rides.
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -15,12 +16,16 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 RACINE = Path(__file__).resolve().parent.parent
-CARTE = RACINE / "out" / "carte"
 COTE = 1024                                        # pixels : 23 m par pixel en x, 17 m en y ; le fondu fait 90 m
 CLES = ("rugosite", "reflet", "houle", "clapot", "rides")
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--carte", type=Path, default=RACINE / "out" / "carte")
+    ap.add_argument("--sortie", type=Path)                      # défaut : <carte>/socle
+    o = ap.parse_args()
+    CARTE, sortie = o.carte, o.sortie or o.carte / "socle"
     cfg = json.loads((RACINE / "monde" / "commun" / "eaux.json").read_text(encoding="utf-8"))
     m = json.loads((CARTE / "monde.json").read_text(encoding="utf-8"))
     z = np.load(CARTE / "monde.npz")
@@ -38,10 +43,14 @@ def main():
     G = G[tuple(proche)]
 
     genres = list(cfg["genres"].values())
+    # torrents : une rivière de montagne est claire et froide, celle de la plaine est chargée
+    haut = np.clip((flou(np.where(mouille, np.nan_to_num(z["eau"])[i, j], z["h"][i, j]), 60.0) - cfg["torrent"]["altitude_m"][0]) / (cfg["torrent"]["altitude_m"][1] - cfg["torrent"]["altitude_m"][0]), 0, 1)
+    torrent = haut * flou(G == cfg["genres"]["riviere"]["code"], cfg["fondu_m"])
     W = np.stack([flou((G == g["code"]), cfg["fondu_m"] if g["code"] != 6 else 25.0) for g in genres])
     W /= np.maximum(W.sum(axis=0), 1e-6)
     V = np.array([g["couleur"] + [g[k] for k in CLES] for g in genres], np.float32)          # genre x 8
     P = np.tensordot(W, V, axes=([0], [0]))                                                  # y, x, 8
+    P += (np.array(cfg["torrent"]["couleur"] + [cfg["torrent"][c] for c in CLES], np.float32) - P) * torrent[..., None]
     d = cfg["delta"]
     k = m["milieux"].index(d["milieu"])
     part = np.clip(flou((mil == k), d["panache_m"]) * 1.7, 0, 1)                             # le panache déborde du delta, puis s'éteint
@@ -49,11 +58,10 @@ def main():
     part = flou(part, cfg["fondu_m"])
     P += (np.array(d["couleur"] + [d[c] for c in CLES], np.float32) - P) * part[..., None]
 
-    sortie = CARTE / "socle"
     sortie.mkdir(parents=True, exist_ok=True)
-    o = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)                        # noqa: E731
-    Image.fromarray(np.dstack([o(np.sqrt(P[..., :3])), o(P[..., 3])]), "RGBA").save(sortie / "eau_couleur.png")
-    Image.fromarray(o(P[..., 4:]), "RGBA").save(sortie / "eau_ondes.png")
+    octets = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)                        # noqa: E731
+    Image.fromarray(np.dstack([octets(np.sqrt(P[..., :3])), octets(P[..., 3])]), "RGBA").save(sortie / "eau_couleur.png")
+    Image.fromarray(octets(P[..., 4:]), "RGBA").save(sortie / "eau_ondes.png")
     (sortie / "eaux_carte.json").write_text(json.dumps({"boite": [x0, y0, x1, y1]}), encoding="utf-8")
     print("eaux : textures de %d pixels, delta sur %.1f %% de la carte" % (COTE, 100 * float((part > 0.5).mean())))
 

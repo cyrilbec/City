@@ -34,7 +34,9 @@ import carte_blocs  # noqa: E402
 import carte_villages  # noqa: E402
 import catalogue_modeles as cm  # noqa: E402
 import socle_vie  # noqa: E402
+import socle_voie  # noqa: E402
 from carte_bruit import fbm, lisse  # noqa: E402
+import relief_fin  # noqa: E402
 from commun import catalogue, donnees  # noqa: E402
 
 CARTE = RACINE / "out" / "carte"
@@ -92,6 +94,7 @@ class Socle:
         s.h, s.eau, s.genre = z["h"], z["eau"], z["genre"]
         s.genre_pres = s.genre[tuple(ndi.distance_transform_edt(s.genre == 0, return_distances=False, return_indices=True))]
         s.sol_rgb, s.milieu, s.neige = z["sol"], z["milieu"], z["neige"]
+        s.fin = z["fin"].astype(np.float32) / 255 if "fin" in z.files else None
         s.veg, s.bati = z["veg"].astype(np.float64), z["bati"].astype(np.float64)
         s.X0, s.Y0 = s.monde["boite"][:2]
         s.PAS = s.monde["pas"]
@@ -102,6 +105,9 @@ class Socle:
         s.villages = donnees.villages()
         s.pois = donnees.points_interet()
         s.catalogue = catalogue.modeles()
+        s.voie = socle_voie.charger(carte) if s.monde.get("trains") else None      # la voie détaillée ; une carte d'avant le train garde ses rubans
+        s.blocs_voie = s.voie.blocs() if s.voie else {}
+        s.formes_voie = b"".join((RACINE / f).read_bytes() for f in ("tools/voie_maillages.py", "tools/voie_geom.py", "tools/voie_gares.py", "tools/voie_gare_ville.py", "monde/commun/voie.json") if (RACINE / f).exists()) if s.voie else b""   # le dessin change : tout est refait
         s._champs()
         s._ville()
         s._zones()
@@ -137,6 +143,8 @@ class Socle:
         h, r = s._lit(s.spline, x, y, 3), np.abs(s.lin(s.rive, x, y))
         droit = np.clip((26.0 - r) / 10.0, 0, 1)
         h = h + (s.lin(s.h, x, y) - h) * droit
+        if s.fin is not None:                                  # bosses et bancs de roche (tools/relief_fin.py), nuls près de l'eau et des ouvrages
+            h = h + relief_fin.ajout(x, y, h, s.lin(s.fin, x, y), s.lin(s.pente, x, y))
         niv, k = s.lin(s.niveau, x, y), np.clip(r / s.RIVE_M, 0, 1)
         return niv + (h - niv) * np.where(r < s.RIVE_M, k * k * (3 - 2 * k), 1.0)
 
@@ -319,6 +327,18 @@ class Socle:
             ville = ville | (s.dans_ville(x, y, "emprise_eau") & (np.hypot(np.maximum(np.maximum(x0 - u, u - x1), 0), np.maximum(y0 - w, 0)) < 50.0))
         return ville | zones
 
+    def sol_pose(s, z, x, y):
+        """Hauteur où poser un objet : le terrain de la carte, avec les remblais, tranchées et replats de la voie, puis le raccord aux quartiers."""
+        if s.voie:
+            x_, y_ = np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float))
+            z_ = np.array(np.broadcast_to(np.asarray(z, float), x_.shape))
+            s.pres_voie(0, 0, 0)                               # l'arbre des voies
+            k = np.flatnonzero(s.arbre_voie.query(np.column_stack([x_, y_]), distance_upper_bound=90.0)[0] < 90.0)
+            if len(k):
+                z_[k] = s.voie.modeler(x_[k], y_[k], z_[k])
+                z = z_ if np.ndim(x) else float(z_[0])
+        return s.abaisse(z, x, y)
+
     def abaisse(s, z, x, y):
         """Autour du Vieux Carré (au niveau du fleuve, derrière sa levée), tout descend en pente douce vers le sol de la ville."""
         v = s.cfg["vieux_carre"]
@@ -441,6 +461,18 @@ class Socle:
         l[-1] = but
         s.chemins_neufs.append({"rang": "chemin", "zone": v.get("zone", 0), "pts": np.column_stack([l, s.brut(l[:, 0], l[:, 1])]).round(2).tolist()})
 
+    def pres_voie(s, x, y, rayon):
+        """La voie ou une gare passe-t-elle à moins de « rayon » (plus 70 m) de ce point ?"""
+        if not hasattr(s, "arbre_voie"):
+            s.arbre_voie = cKDTree(np.vstack([l.p[::4, :2] for l in s.voie.lignes]))
+        return s.arbre_voie.query((x, y))[0] < rayon + 70
+
+    def _rails(s):
+        """Les voies à l'air libre. Au-dessus d'un tunnel la forêt continue, sous un viaduc le sol n'est pas aplani (tools/socle_voie.py)."""
+        if not s.voie:
+            return [np.asarray(l, float) for l in s.monde["rail"]]
+        return [np.asarray(t["pts"], float) for t in s.voie.troncons() if t["type"] != "tunnel" and len(t["pts"]) > 1]
+
     # ------------------------------------------------------------- lignes : routes, rail, chemins, rues
     def _lignes(s):
         t, m = s.cfg["terrain"], s.monde
@@ -448,8 +480,8 @@ class Socle:
         z3 = lambda l: np.column_stack([np.asarray(l, float)[:, :2], s.brut(np.asarray(l, float)[:, 0], np.asarray(l, float)[:, 1])])
         for l in m["routes"]:
             L.append(("route", t["route_demi_largeur_m"], True, np.asarray(l, float)))
-        for l in m["rail"]:
-            L.append(("rail", t["rail_demi_largeur_m"], True, np.asarray(l, float)))
+        for l in s._rails():
+            L.append(("rail", t["rail_demi_largeur_m"], True, l))
         for l in m["sentiers"]:
             L.append(("sentier", t["chemin_demi_largeur_m"]["sentier"], False, np.asarray(l, float)))
         for c in m["reseau"] + s.chemins_neufs:
@@ -462,7 +494,7 @@ class Socle:
                     L.append(("rue", 2.6, False, z3(l)))
         s.lignes = [(g, d, a, p) for g, d, a, p in L if len(p) > 1]
         s.arbres_l = {}
-        for nom, choix in (("dur", lambda g, a: a), ("terre", lambda g, a: not a)):
+        for nom, choix in (("dur", lambda g, a: a), ("plat", lambda g, a: a and not (s.voie and g == "rail")), ("terre", lambda g, a: not a)):
             pts, dz, demi, genre = [], [], [], []
             for g, d, a, p in s.lignes:
                 if not choix(g, a):
@@ -470,7 +502,7 @@ class Socle:
                 q = resserre(p, 1.0)
                 pts.append(q[:, :2]), dz.append(q[:, 2]), demi.append(np.full(len(q), d)), genre.append(np.full(len(q), g == "rail"))
             arbre, dz = cKDTree(np.concatenate(pts)), np.concatenate(dz)
-            s.arbres_l[nom] = (arbre, s._accorde(arbre, dz) if nom == "dur" else dz, np.concatenate(demi), np.concatenate(genre))
+            s.arbres_l[nom] = (arbre, s._accorde(arbre, dz) if nom in ("dur", "plat") else dz, np.concatenate(demi), np.concatenate(genre))
         s.tous_chemins = cKDTree(np.concatenate([resserre(p, 2.0)[:, :2] for g, d, a, p in s.lignes]))
         # chemins de terre : un arbre par largeur. Avec un seul, deux chemins à égale distance étaient départagés au gré
         # de l'arbre : ajouter un hameau changeait le sol de blocs à l'autre bout de la carte
@@ -574,18 +606,78 @@ class Socle:
             note("routes des zones, écarté : %s" % ", ".join("%d %s" % (n, g) for g, n in sorted(s.ecartes.items())))
 
     # ------------------------------------------------------------- bâti, parcelles, replats
+    def _hors_chemin(s, tous, garde):
+        """Une maison posée sur une route, un chemin ou une rue est poussée de côté (12 m au plus) ; sans place libre, elle est ôtée.
+        Modifie « tous » et les plans des villages (habitants, portes et enseignes suivent) -> buts gardés."""
+        L = [(resserre(p, 1.5)[:, :2], d) for g, d, _, p in s.lignes if g in ("route", "chemin", "rue") and len(p) > 1]
+        Q, D = np.concatenate([q for q, _ in L]), np.concatenate([np.full(len(q), float(d)) for q, d in L])
+        voies, centres = cKDTree(Q), cKDTree(tous[:, 1:3])
+        fixe = np.isin(tous[:, 0], [k for k, n in s.types.items() if n in ("grue", "cheminee", "coque", "flottante")])
+
+        def gene(b, x, y):
+            """Combien il manque (m) entre les murs et la chaussée la plus gênante ; négatif : libre."""
+            k = voies.query_ball_point((x, y), math.hypot(b[5], b[6]) / 2 + 7.0)
+            if not k:
+                return -9.0
+            dx, dy, c, si = Q[k, 0] - x, Q[k, 1] - y, math.cos(b[4]), math.sin(b[4])
+            u, v = np.abs(dx * c + dy * si) - b[5] / 2, np.abs(dy * c - dx * si) - b[6] / 2
+            dehors = np.hypot(np.maximum(u, 0), np.maximum(v, 0)) + np.minimum(np.maximum(u, v), 0)
+            return float(np.max(D[k] + 0.4 - dehors))
+
+        def place(i, x, y):
+            for j in centres.query_ball_point((x, y), 45.0):
+                if j != i and garde[j] and math.hypot(tous[j, 1] - x, tous[j, 2] - y) < (min(tous[i, 5], tous[i, 6]) + min(tous[j, 5], tous[j, 6])) / 2 + 1.0:
+                    return False
+            return (float(s.lin(s.mouille, x, y)) > 0.5) == (float(s.lin(s.mouille, tous[i, 1], tous[i, 2])) > 0.5)
+
+        deplace, poussees, otees = {}, 0, 0
+        for i in np.flatnonzero(garde & ~fixe):
+            b = tous[i]
+            if gene(b, b[1], b[2]) <= 0:
+                continue
+            for r in np.arange(1.0, 12.5, 1.0):
+                essais = [(gene(b, b[1] + r * math.cos(a), b[2] + r * math.sin(a)), a) for a in b[4] + np.arange(8) * math.pi / 4]
+                bons = [a for g, a in sorted(essais) if g <= 0 and place(i, b[1] + r * math.cos(a), b[2] + r * math.sin(a))]
+                if bons:
+                    x, y = b[1] + r * math.cos(bons[0]), b[2] + r * math.sin(bons[0])
+                    deplace[(round(float(b[1]), 1), round(float(b[2]), 1))] = (float(x), float(y))
+                    tous[i, 1:3] = x, y
+                    poussees += 1
+                    break
+            else:
+                garde[i] = False
+                otees += 1
+        for plan in s.plans.values():
+            for liste, k in ((plan["maisons"], 1), (plan["publics"], 2)):
+                for n, b in enumerate(liste):
+                    xy = deplace.get((round(float(b[k]), 1), round(float(b[k + 1]), 1)))
+                    if xy:
+                        liste[n] = type(b)([*b[:k], *xy, *b[k + 2:]])
+        note("bâtiments sur un chemin : %d poussés de côté, %d ôtés" % (poussees, otees))
+
     def _bati(s):
         noms, zones = {}, {}
+        tous = np.vstack([s.bati, np.array(s.bati_neuf, float)]) if s.bati_neuf else s.bati
+        garde = ~s.dans_emprise(tous[:, 1], tous[:, 2])
+        if s.cfg["vieux_carre"]["actif"]:                       # une maison de la carte ne déborde pas non plus sur la rue de ceinture
+            garde &= ~s.dans_ville(tous[:, 1], tous[:, 2], marge=8.0)
+        if s.voie:                                              # ni sous le remblai de la voie, ni dans une gare : le centre et les quatre coins
+            for sx, sy in ((0, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)):
+                c, si, lx, ly = np.cos(tous[:, 4]), np.sin(tous[:, 4]), sx * (tous[:, 5] / 2 + 1), sy * (tous[:, 6] / 2 + 1)
+                garde &= s.voie.degage(tous[:, 1] + c * lx - si * ly, tous[:, 2] + si * lx + c * ly)
+            for sx, sy in ((0, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)):          # ni au bord d'un remblai ou d'une tranchée qui l'enterrerait
+                c, si, lx, ly = np.cos(tous[:, 4]), np.sin(tous[:, 4]), sx * tous[:, 5] / 2, sy * tous[:, 6] / 2
+                X, Y = tous[:, 1] + c * lx - si * ly, tous[:, 2] + si * lx + c * ly
+                h = s.brut(X, Y)
+                garde &= np.abs(s.voie.modeler(X, Y, h) - h) < 1.2
+            note("bâtiments : %d gardés sur %d (quartiers, voie, gares)" % (garde.sum(), len(garde)))
+        s._hors_chemin(tous, garde)
         for ident, plan in s.plans.items():
             v = s.fiches.get(ident, {})
             for p in plan["publics"]:
                 noms[(round(p[2], 1), round(p[3], 1))] = cm.nom_public(p[0])[0]
             for b in plan["maisons"] + [p[1:] for p in plan["publics"]]:
                 zones[(round(b[1], 1), round(b[2], 1))] = (v.get("zone", 0), ident)
-        tous = np.vstack([s.bati, np.array(s.bati_neuf, float)]) if s.bati_neuf else s.bati
-        garde = ~s.dans_emprise(tous[:, 1], tous[:, 2])
-        if s.cfg["vieux_carre"]["actif"]:                       # une maison de la carte ne déborde pas non plus sur la rue de ceinture
-            garde &= ~s.dans_ville(tous[:, 1], tous[:, 2], marge=8.0)
         liste = []
         for b in tous[garde]:
             genre = s.types[int(b[0])]
@@ -596,7 +688,7 @@ class Socle:
             x, y, ang, lx, ly, ht = float(b[1]), float(b[2]), float(b[4]), float(b[5]), float(b[6]), float(b[7])
             sur_eau = float(s.lin(s.mouille, x, y)) > 0.5 or genre in ("pilotis", "flottante")
             zb = float(s.lin(s.niveau, x, y)) if sur_eau else float(s.brut(x, y))
-            z = float(s.abaisse(zb, x, y)) if not sur_eau else zb
+            z = float(s.sol_pose(zb, x, y)) if not sur_eau else zb
             liste.append((modele, genre, x, y, zb, z, ang, lx, ly, ht, sur_eau, zones.get(cle, (0, ""))[0]))
         s.B = liste
         s.arbre_bati = cKDTree(np.array([(b[2], b[3]) for b in liste]))
@@ -628,7 +720,7 @@ class Socle:
                 bas = min(float(s.plafond_rive(x + c * i * lx / 2 - sn * j * ly / 2, y + sn * i * lx / 2 + c * j * ly / 2)) for i in (-1, 1) for j in (-1, 1))
                 h = min(zb, (float(s.plafond_rive(x, y)) + bas) / 2 + 0.3)
                 if h < zb:
-                    s.B[n] = b[:4] + (h, float(s.abaisse(h, x, y))) + b[6:]
+                    s.B[n] = b[:4] + (h, float(s.sol_pose(h, x, y))) + b[6:]
 
     def plafond_rive(s, x, y):
         """Hauteur à laquelle la berge retaillée s'arrête, d'après la distance à l'eau : grève sur 4 m, puis talus qui se redresse et rejoint le flanc."""
@@ -640,7 +732,7 @@ class Socle:
     def _limites(s):
         c = s.cfg["eau"]
         prof = np.where(np.isnan(s.eau), 0, np.nan_to_num(s.eau) - s.h)
-        fond = (~np.isnan(s.eau)) & (prof > c["profondeur_limite_m"])
+        fond = (~np.isnan(s.eau)) & (prof > c["profondeur_limite_m"]) & (s.genre != 6)         # la glace porte
         mur = s.h > c["muraille_altitude_m"]
         interdit = fond | mur
         segs = []
@@ -732,16 +824,23 @@ class Socle:
         garde = ~s.dans_emprise(x, y)
         if s.neuves:
             garde &= s._degage(x, y, veg)
+        if s.voie:                                             # ni plante ni rocher sur la voie, devant les tunnels, dans les gares
+            garde &= s.voie.degage(x, y)
         esp = s.monde["especes"]
+        if "rocher" in esp:                                    # un bloc ne tient pas sur une paroi
+            garde &= (veg[:, 0].astype(int) != esp.index("rocher")) | (s.lin(s.pente, x, y) < 1.1)
+        gi, gj = s.gi(x, y)                                    # rien ne pousse à travers la glace d'un lac gelé
+        gele = ndi.map_coordinates(s.genre_pres, [gi, gj], order=0, mode="nearest") == 6
+        garde &= ~(gele & (s.lin(s.mouille, x, y) > 0.05))
         z = veg[:, 3].copy()
         mouille = s.lin(s.mouille, x, y) > 0.5
         sec = ~mouille
-        z[sec] = s.abaisse(s.brut(x[sec], y[sec]), x[sec], y[sec])
+        z[sec] = s.sol_pose(s.brut(x[sec], y[sec]), x[sec], y[sec])
         for k in np.flatnonzero(garde):
             pose(esp[int(veg[k, 0])], x[k], y[k], z[k], veg[k, 5], veg[k, 4], veg[k, 4], veg[k, 4])
         E = {n: i for i, n in enumerate(esp)}
         for espece, ax, ay, ech in s.arbres_neufs:
-            pose(espece, ax, ay, s.abaisse(float(s.brut(ax, ay)), ax, ay), 0.0, ech, ech, ech)
+            pose(espece, ax, ay, s.sol_pose(float(s.brut(ax, ay)), ax, ay), 0.0, ech, ech, ech)
         for ident in [p["id"] for p in s.neuves]:                      # quelques arbres d'ombre autour des maisons neuves
             rng = np.random.default_rng(carte_villages.graine("ombre " + ident))
             for b in s.plans[ident]["maisons"][::2]:
@@ -760,6 +859,8 @@ class Socle:
                 pose(modele, mil[0], mil[1], zf(a, b) - epaisseur, math.atan2(d[1], d[0]), np.linalg.norm(d), largeur, epaisseur)
 
         for p in s.monde["ponts"]:
+            if s.voie and p["genre"] == "rail":                    # le pont fait partie de la voie détaillée
+                continue
             genre = {"route": "pont_route", "rail": "pont_rail"}.get(p["genre"], "pont_sentier")
             d = cat[genre]["dim"]
             ligne, pas_r = np.asarray(p["pts"], float), 8.0
@@ -789,13 +890,13 @@ class Socle:
                         pose("ponton", q[0] + u[0], q[1] + u[1], niv - 0.4, ang, 10, 3, 0.8)
         for q in s.monde["quais"]:
             rubans("quai", np.array(q, float), 8.0, 6.0, 1.0, lambda a, b: float(s.lin(s.niveau, *a[:2])) + 1.0)
-        for l in s.monde["rail"] + s.monde["gare"]:
+        for l in ([] if s.voie else s.monde["rail"]) + s.monde["gare"]:
             l3 = np.asarray(l, float)
             if l3.ndim == 2 and l3.shape[1] >= 3:
-                rubans("voie_ferree", l3, 12.0, 2.4, 0.25, lambda a, b: float(s.abaisse((a[2] + b[2]) / 2, *a[:2])) + 0.25)
+                rubans("voie_ferree", l3, 12.0, 2.4, 0.25, lambda a, b: float(s.sol_pose((a[2] + b[2]) / 2, *a[:2])) + 0.25)
         for w in s.monde["wagons"]:
             if not s.dans_emprise(w[0], w[1]):
-                pose("wagon", w[0], w[1], s.abaisse(float(s.brut(w[0], w[1])), w[0], w[1]), w[2], 1, 1, 1)
+                pose("wagon", w[0], w[1], s.sol_pose(float(s.brut(w[0], w[1])), w[0], w[1]), w[2], 1, 1, 1)
         s._kits(pose)
         s._ecarter(P)
         s.P = P
@@ -852,7 +953,7 @@ class Socle:
                             continue
                         if any(np.hypot(*(q - w)) < (max(lx, ly) + t) * 0.6 for w, t in pris):
                             continue
-                        z = float(s.lin(s.niveau, *q)) if eau else float(s.abaisse(float(s.brut(*q)), *q))
+                        z = float(s.lin(s.niveau, *q)) if eau else float(s.sol_pose(float(s.brut(*q)), *q))
                         pose(nom, q[0], q[1], z, rng.uniform(0, 6.283), lx, ly, ht)
                         pris.append((q, max(lx, ly)))
                         break
@@ -882,13 +983,13 @@ class Socle:
                         continue
                     q, eau = choisi
                     pris.append((q, taille))
-                    z = float(s.lin(s.niveau, *q)) - 0.25 if eau else s.abaisse(float(s.brut(*q)), *q)
+                    z = float(s.lin(s.niveau, *q)) - 0.25 if eau else s.sol_pose(float(s.brut(*q)), *q)
                     cap = cap0 + i * 0.0 if nom == "cloture_planches" else rng.uniform(0, 6.283)
                     if nom == "cloture_planches" and i:
                         q = pris[-1 - i][0] + np.array((math.cos(cap0), math.sin(cap0))) * 2.4 * i
                         if float(s.lin(s.mouille, *q)) > 0.5:
                             continue
-                        z = s.abaisse(float(s.brut(*q)), *q)
+                        z = s.sol_pose(float(s.brut(*q)), *q)
                     pose(nom, q[0], q[1], z, cap, 1, 1, 1)
 
     # ------------------------------------------------------------- un bloc
@@ -928,8 +1029,8 @@ class Socle:
         # détail fin : bruit lié à la position, plus fort dans la pente
         a = t["detail_amplitude_m"]
         h += (~mouille) * fbm(X.astype(np.float32), Y.astype(np.float32), 17.0, 3, 0.55, 901) * (a["plat"] + (a["pente"] - a["plat"]) * lisse(0.3, 1.1, pente))
-        # chaussées et voies : à plat à leur altitude
-        arbre, zl, demi, _ = s.arbres_l["dur"]
+        # chaussées (et voies d'une carte sans train) : à plat à leur altitude
+        arbre, zl, demi, _ = s.arbres_l["plat"]
         pts = np.column_stack([X.ravel(), Y.ravel()])
         d, i = arbre.query(pts, distance_upper_bound=14.0)
         ok = np.isfinite(d)
@@ -991,6 +1092,10 @@ class Socle:
             fort[f] = np.maximum(fort[f], m)
         ou = poids > 1e-9
         h[ou] += (somme[ou] / poids[ou] - h[ou]) * (fort * ~mouille)[ou]
+        if s.voie:                                                             # plate-forme, tranchées, bouches de tunnel, replats des gares
+            pres = s.pres_voie((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.71)
+            if pres:
+                h = np.where(mouille, h, s.voie.modeler(X, Y, h))
         # Vieux Carré : la carte descend jusqu'à la ville, et passe sous ses maillages
         h = np.where(mouille, h, s.abaisse(h, X, Y))
         niv = s.lin(s.niveau, X, Y)
@@ -1019,6 +1124,7 @@ class Socle:
         gy, gx = np.gradient(hz, pas)
         f = np.s_[M:-M, M:-M]
         X, Y, hz, mouille = X[f], Y[f], hz[f], mouille[f]
+        s.trou = s.voie.trou(X, Y, hz) if s.voie and pres else None
         pente2 = np.hypot(gx, gy)[f]
         # ------------------------------------------- poids du sol
         W = {k: s.lin(v, X, Y) for k, v in s.W.items()}
@@ -1095,6 +1201,23 @@ class Socle:
         Xc, Yc = (X[:-1, :-1] + X[1:, 1:]) / 2, (Y[:-1, :-1] + Y[1:, 1:]) / 2
         cases = np.maximum(np.maximum(m[:-1, :-1], m[1:, 1:]), np.maximum(m[1:, :-1], m[:-1, 1:])) > 0.02
         cases |= s.lin(s.mouille, Xc, Yc) > 0.02
+        # au bord, la nappe passe sous la berge jusqu'à ce que le terrain ressorte : c'est le terrain qui dessine la rive, pas les cases de 10 m.
+        # Recherche tous les 2,5 m, de proche en proche depuis l'eau : par cases de 10 m, la nappe franchissait une crête étroite et
+        # ressortait en l'air de l'autre côté (lac gelé, 30 m au-dessus du versant)
+        niv = s.lin(s.niveau, X, Y)
+        coins = np.stack([niv[:-1, :-1], niv[1:, 1:], niv[1:, :-1], niv[:-1, 1:]])
+        pentu = np.ptp(coins, axis=0) > 0.5                     # pas le long d'un torrent : son niveau, pris plus haut, noierait la berge et la voie
+        q = 4
+        marge = 3 * q
+        Xf, Yf = s.grille([boite[0] - 3 * pas, boite[1] - 3 * pas, boite[2] + 3 * pas, boite[3] + 3 * pas], pas / q)
+        eau_f = s.lin(s.mouille, Xf, Yf) > 0.5
+        bas = s.brut(Xf, Yf) < s.lin(s.niveau, Xf, Yf) + 0.1
+        noye = (ndi.binary_propagation(eau_f, mask=bas | eau_f) & ndi.binary_dilation(eau_f, np.ones((3, 3), bool), iterations=marge))[marge:-marge, marge:-marge]
+        dans = np.zeros_like(cases)
+        for a in range(q + 1):
+            for b in range(q + 1):
+                dans |= noye[a:a + noye.shape[0] - q:q, b:b + noye.shape[1] - q:q]
+        cases |= dans & ~pentu
         if s.cfg["vieux_carre"]["actif"]:                                       # la ville a son eau et sa berge
             # façades et non sol : sous la rue de ceinture, l'eau reste (5 cm dessous), sinon une bande à sec borde la ville
             # (même raison au bord du rectangle d'eau de la ville : seules les cases entièrement dedans sont ôtées)
@@ -1150,14 +1273,19 @@ class Socle:
             pas = s.cfg["terrain"]["pas_jouable_m" if cat == "jouable" else "pas_decor_m"]
             z, poids, teinte = s.terrain(boite, pas, voisins if cat == "jouable" else ())
             sol = (z, pas)
-            parties["terrain"] = (empreinte(z, poids, teinte, pas, cat, "4 UV"), "terrain.npz",
-                                  lambda f, z=z, p=poids, t=teinte, q=pas: np.savez_compressed(f, z_cm=z, poids=p, teinte=t, pas=q))
+            trou = {"trou": s.trou} if s.trou is not None and s.trou.any() else {}
+            parties["terrain"] = (empreinte(z, poids, teinte, pas, cat, "4 UV", *trou.values()), "terrain.npz",
+                                  lambda f, z=z, p=poids, t=teinte, q=pas, o=trou: np.savez_compressed(f, z_cm=z, poids=p, teinte=t, pas=q, **o))
             comptes["triangles_terrain"] = int(2 * (z.shape[0] - 1) * (z.shape[1] - 1) + 8 * (z.shape[0] - 1))
             comptes["altitude"] = [int(z.min() // 100), int(z.max() // 100)]
         eau = s.eaux(boite)
         if eau is not None:
             parties["eau"] = (empreinte(*eau), "eau.npz", lambda f, e=eau: np.savez_compressed(f, z_cm=e[0], genre=e[1]))
             comptes["triangles_eau"] = int(2 * (eau[1] > 0).sum())
+        if ident in s.blocs_voie and cat != "mer":
+            meta, tab = s.blocs_voie[ident]
+            parties["voie"] = (empreinte(meta, *(q for k in sorted(tab) for q in (k, np.asarray(tab[k]))), s.formes_voie), "voie.npz",
+                               lambda f, m=meta, q=tab: socle_voie.ecrire_npz(f, m, q))
         poses = s.P.get(ident)
         if poses:
             data = {}
@@ -1238,7 +1366,7 @@ class Socle:
 
 
 def fichier_de(nom):
-    return nom + (".npz" if nom in ("terrain", "eau") else ".json")
+    return nom + (".npz" if nom in ("terrain", "eau", "voie") else ".json")
 
 
 def exporter(sortie=SORTIE, fiches=(), a_blanc=False, carte=CARTE):

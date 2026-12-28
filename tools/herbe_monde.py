@@ -19,6 +19,7 @@ RACINE = Path(__file__).resolve().parent.parent
 SOCLE = RACINE / "out" / "carte" / "socle"
 DATA = RACINE / "unreal" / "VieuxCarre" / "Data"
 SORTIE = DATA / "monde" / "herbe"
+VOIE = None                                       # la voie ferrée de la carte (tools/socle_voie.py), lue par main()
 DEMI_ROUTE = {"route": 3.6, "rue": 3.6, "rail": 2.6, "chemin": 1.5, "sentier": 0.7, "sente": 0.5}
 
 
@@ -102,6 +103,8 @@ def terrain(ident, fiche, M, Z, zones):
         for x, y, _, cap, a, b, *_ in g["poses"]:
             if a * b > 6:
                 libre *= np.clip(loin_du_rectangle(X, Y, x, y, cap, a / 2, b / 2) / 1.0 - 0.3, 0, 1)
+    if VOIE is not None and (d / "voie.npz").exists():       # ni herbe ni fleurs dans le ballast, les gares et les bouches de tunnel
+        libre *= VOIE.degage(X.ravel(), Y.ravel()).reshape(X.shape)
     return dict(X=X, Y=Y, z=z, P=P, libre=libre, milieu=milieu, pas=pas, n=n, x0=x0, y0=y0)
 
 
@@ -123,9 +126,13 @@ def bloc(ident, fiche, M, Z, zones):
 
 
 def main():
+    global VOIE
     voulus = sys.argv[1].split(",") if len(sys.argv) > 1 else None
     man, M, Z = lire(SOCLE / "manifeste.json"), lire(RACINE / "out" / "carte" / "monde.json"), np.load(RACINE / "out" / "carte" / "monde.npz")
     Z = {k: Z[k] for k in ("milieu", "eau")}
+    if M.get("trains"):
+        import socle_voie
+        VOIE = socle_voie.charger(RACINE / "out" / "carte")
     T = lire(RACINE / "monde" / "commun" / "herbe.json")
     inconnus = {t for l in T["milieux"].values() for t in l} - set(T["tapis"]) | set(T["milieux"]) - set(M["milieux"])
     if inconnus:

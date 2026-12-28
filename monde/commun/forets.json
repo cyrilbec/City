@@ -1,0 +1,20 @@
+{
+ "note": "Forêts de la grande carte, semées par tools/carte_forets.py à la toute fin du générateur (après le relief). part : fraction du milieu couverte ; pas_m : écart moyen des arbres (9 m = 120 par hectare) ; essences : poids. Les essences sont groupées par taches, pas mélangées au hasard. Les arbres suivent les creux, quittent les pentes fortes et la neige, s'écartent des chemins, des maisons, de la voie et des points de vue.",
+ "graine": 5150,
+ "clairieres_m": [420, 110],
+ "milieux": {
+  "alpin": {"part": 0.60, "pas_m": 9.5, "essences": {"epicea": 7, "bouleau": 1.2, "pin_haut": 1.2}, "limite_m": [1120, 1240]},
+  "fjords": {"part": 0.60, "pas_m": 9.5, "essences": {"epicea": 6, "pin_haut": 2, "bouleau": 1}},
+  "geants": {"part": 0.80, "pas_m": 13.0, "essences": {"epicea": 4, "sequoia": 2.2, "erable": 1}},
+  "monts": {"part": 0.72, "pas_m": 9.5, "essences": {"epicea": 3, "erable": 2, "chene_dore": 2, "bouleau": 1.4, "pin_haut": 1.5}},
+  "gorges": {"part": 0.42, "pas_m": 11.0, "essences": {"pin_haut": 3, "genevrier": 2, "chene_dore": 1}},
+  "lac": {"part": 0.34, "pas_m": 11.0, "essences": {"chene": 2, "saule": 1, "erable": 1.4, "bouleau": 1}},
+  "pins": {"part": 0.62, "pas_m": 11.0, "essences": {"pin_haut": 6, "chene_vert": 1}},
+  "campagne": {"part": 0.16, "pas_m": 11.0, "essences": {"chene": 4, "erable": 1.5, "chene_dore": 1, "pin_haut": 1}, "clairieres_m": [260, 80]},
+  "sec": {"part": 0.10, "pas_m": 14.0, "essences": {"genevrier": 4, "pin_haut": 1}}
+ },
+ "ecarts_m": {"rail": 8.0, "route": 7.5, "chemin": 4.0, "sentier": 3.2, "maison": 13.0, "arbre": 4.5, "eau": 4.0, "lieu": 30.0},
+ "vue_train": {"note": "Côté aval de la voie, la forêt s'ouvre pour laisser voir le paysage.", "portee_m": 55, "reste": 0.30},
+ "vues": {"portee_m": 170, "demi_angle_deg": 38, "reste": 0.10},
+ "relief_fin": {"note": "Bosses, ressauts et bancs de roche plus petits que la grille de la carte (tools/relief_fin.py) : hauteurs en m sur une pente soutenue.", "ondes": [[46, 1.5], [19, 0.75], [8.5, 0.28]], "plat": 0.16, "bancs": {"pente": [0.62, 0.95], "haut_m": 7.5, "force": 0.62}}
+}

@@ -86,6 +86,9 @@ def terrain(dossier, jupe, chemin, nom):
     V = np.column_stack([X.ravel(), Y.ravel(), z.ravel()])
     base = np.arange(n * n).reshape(n, n)
     F = np.stack([base[:-1, :-1], base[:-1, 1:], base[1:, 1:], base[1:, :-1]], -1).reshape(-1, 4)
+    if "trou" in d:                                # bouches de tunnel : la maçonnerie du portail cache le bord
+        F = F[~d["trou"].ravel()]
+    dessus = len(F)
     # jupe : le tour, recopié plus bas, face tournée vers l'extérieur
     tour = np.concatenate([base[0, :], base[1:, -1], base[-1, -2::-1], base[-2:0:-1, 0]])
     bas = V[tour].copy()
@@ -108,18 +111,19 @@ def terrain(dossier, jupe, chemin, nom):
     col[:, :3] = teinte.reshape(n * n, 3)[source]
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.ravel())
     lisse = np.ones(len(F), bool)
-    lisse[(n - 1) * (n - 1):] = False              # jupe à plat : lissée avec le dessus, elle penchait les normales du bord (un trait droit à chaque limite de bloc)
+    lisse[dessus:] = False              # jupe à plat : lissée avec le dessus, elle penchait les normales du bord (un trait droit à chaque limite de bloc)
     me.polygons.foreach_set("use_smooth", lisse)
     exporter([ob], chemin)
     return int(len(F) * 2)
 
 
-def eau(dossier, pas, chemin, nom):
+def eau(dossier, pas, chemin, nom, glace=False):
+    """glace : la seule nappe gelée, maillage de collision invisible (on marche sur la glace, pas sur l'eau)."""
     d = np.load(dossier / "eau.npz")
     z, genre = d["z_cm"] / 100.0, d["genre"]
     n = z.shape[0]
     base = np.arange(n * n).reshape(n, n)
-    i, j = np.nonzero(genre)
+    i, j = np.nonzero(genre == 6 if glace else genre)
     if not len(i):
         return 0
     F = np.column_stack([base[i, j], base[i, j + 1], base[i + 1, j + 1], base[i + 1, j]])
@@ -320,8 +324,10 @@ def main():
     refaits, t0 = 0, time.time()
     for n, ident in enumerate(ids, 1):
         b = man["blocs"][ident]
-        for partie in ("terrain", "eau"):
-            e = b["empreintes"].get(partie)
+        for partie in ("terrain", "eau", "glace"):
+            e = b["empreintes"].get("eau" if partie == "glace" else partie)
+            if partie == "glace" and e is not None and not (np.load(socle / "blocs" / ident / "eau.npz")["genre"] == 6).any():
+                e = None
             cle = "%s/%s" % (ident, partie)
             f = socle / "fbx" / ("SM_%s_%s.fbx" % (partie, ident.replace("-", "m")))
             if e is None:
@@ -332,7 +338,7 @@ def main():
                 continue
             vider()
             d = socle / "blocs" / ident
-            tri = (terrain(d, man["jupe_m"], f, f.stem) if partie == "terrain" else eau(d, 10.0, f, f.stem))
+            tri = (terrain(d, man["jupe_m"], f, f.stem) if partie == "terrain" else eau(d, 10.0, f, f.stem, partie == "glace"))
             fait[cle] = {"empreinte": e, "triangles": tri, "octets": f.stat().st_size if f.exists() else 0}
             refaits += 1
         if n % 50 == 0:

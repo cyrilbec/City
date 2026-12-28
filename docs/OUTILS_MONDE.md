@@ -30,7 +30,8 @@ Les données sont dans `monde/` (zones et `commun/`), lues par `tools/commun/don
 | Herbe rase | poids du sol | herbe d'Unreal ou PCG | images par seconde | à écrire (attend Unreal) |
 | Végétation par saison | `ambiance.json` des zones | matériaux | captures | à écrire |
 | Routes, chemins, sentiers | `monde.json` | `carte_sentiers.py`, socle (terrain aplani et peint) | chemins traversant un bâtiment | posé (peints) ; ornières et bords à écrire |
-| Ponts, passerelles, bacs, pontons, quais, rail | `monde.json` | `socle_export.py` (tronçons) | captures | posé en tabliers provisoires ; vrais ponts attendent des modèles |
+| Voie ferrée, viaducs, tunnels, gares | `monde.json` (`rail`, `trains`), `voie.json` | `socle_voie.py`, `voie_maillages.py` | `voie_controle.py` | vu dans Unreal sur 30 blocs d'essai ; pas encore dans `L_Monde` |
+| Ponts, passerelles, bacs, pontons, quais | `monde.json` | `socle_export.py` (tronçons) | captures | posé en tabliers provisoires ; vrais ponts attendent des modèles |
 | Bâtiments des villages et fermes | `lieux.json` des zones | `carte_villages.py`, socle (replats) | chemins bouchés, flottants | posé en formes provisoires ; attend des modèles |
 | Intérieurs | à définir par type de bâtiment | à écrire (assembleur d'intérieurs) | à écrire | à écrire ; attend des modèles creux |
 | Points d'intérêt | `lieux.json` des zones | `socle_export.py` (objets et petites constructions lus dans le texte) | flottants | posé ; les lieux naturels et les hauts lieux restent à composer à la main |
@@ -98,6 +99,27 @@ Ni nouveau maillage, ni téléchargement ; un modèle absent de la table garde s
 
 Restent provisoires : voie ferrée, wagons, ponts et quais, véhicules, phare, grues, petits objets. 
 - **`facades`** : neuf paires de teintes (mur, volets) tirées d'après la position ; elles remplacent sur le maillage les matières `clin_*` et `volet_*` du Garden District. Les formes, elles, restent peu nombreuses.
+
+## Voie ferrée : rails, viaducs, tunnels, gares (28/12)
+
+- `tools/socle_voie.py` lit la carte (`rail`, `trains`) et décide des tunnels, viaducs, portails, gares et piles, puis **retouche le terrain** : remblais, tranchées,
+  replats, cases ôtées aux bouches. `socle_export.py` l'appelle : chaque bloc traversé reçoit `voie.npz` ; maisons, plantes et objets s'écartent de la voie et suivent
+  ses remblais (`sol_pose`).
+- `tools/voie_maillages.py` (Blender ; `voie_geom.py`, `voie_gares.py`) en fait `SM_voie_<bloc>`, `SM_gare_<nom>`, leurs collisions invisibles et la crémaillère (un module
+  répété). Dessin réglable dans `monde/commun/voie.json`. Lancé par `tools/socle.py --maillages`.
+- Matières dans Unreal : `unreal/scripts/voie_mat.py` (couleur des sommets, grain d'une photo d'`assets/` s'il y en a). Glace des lacs gelés : `unreal/scripts/glace.py`.
+- Contrôle (environ une minute) : `python -X utf8 tools/voie_controle.py --carte <carte> --voie <dossier>` : pente, rayon, gabarit, piles ancrées, budgets.
+- Pas d'aiguillages ; les voies de garage (`gare` de la carte) gardent leurs rubans provisoires.
+
+## Essayer un morceau du socle sans toucher à la grande carte
+
+```bash
+python -X utf8 tools/socle_export.py --carte <carte> --sortie out/relief/socle32        # tous les blocs, 5 à 7 min
+python -X utf8 tools/socle_essai.py --socle out/relief/socle32 --carte <carte> --blocs K6:P10 --mailles --unreal --vues v1
+```
+
+Les blocs vont dans `/Game/MondeEssai/L_Essai` (30 blocs : 5 min), avec leur soleil, sans la ville, les zones ni l'herbe (greffons réservés à `L_Monde`).
+`--vues` prend les points de vue de la voie (viaducs, tunnels, gares). `--neuf` efface l'essai précédent, et lui seul.
 
 ## Herbe, fleurs et feuilles mortes (greffon `VCHerbe`, 28/12)
 

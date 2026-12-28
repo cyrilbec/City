@@ -11,8 +11,8 @@
 | Lot | État |
 |---|---|
 | Relief de toute la carte (`docs/CARTE.md`, « Relief travaillé ») : montagnes où l'on marche, plateau, collines du sud, sites | 28 passes en images (`out/relief`, `corrections.txt`) ; **montrer avant / après et obtenir l'accord avant de refaire `out/carte` et l'import (environ 95 min)** |
-| Voie, viaducs, tunnels, gares (`tools/socle_voie.py`, `tools/voie_maillages.py`) | en cours (agent) |
-| Train à vapeur (`tools/train/`) : modèles ; circulation dans Unreal ensuite | modèles en cours (agent) ; circulation à faire |
+| Voie, viaducs, tunnels, gares (`tools/socle_voie.py`, `tools/voie_maillages.py`, `tools/voie_gare_ville.py`) | circuit fermé de 37 km, sept gares, jusqu'à La Nouvelle-Orléans ; montagne vue dans Unreal (carte à part `/Game/MondeEssai/L_Essai`) ; **reste** : voir la gare de ville dans Unreal |
+| Train à vapeur (`tools/train/`, greffon `VCTrain`) | modèle (12 passes) et marche (13 passes) faits ; roule, s'arrête, on y monte dans Unreal ; **en cours** : tout animer (poste de conduite, feu, charbon, cargaisons), dernier modèle à réimporter. Mécanicien et chauffeur : lot à part |
 | Bourg minier de Lantern Meadow et 14 lieux : fiches écrites (`lieux.json`, `"relief": true`) | à construire avec le socle |
 | Grande arche des Terres rouges (`monde/zones/06_terres_rouges/nature`) | 5 passes dans Unreal, posée dans L_Monde le 28/12, départ au menu, marche de 106 m sous l'arche sans blocage ; reste : genévrier un peu ajouré, falaises voisines encore lisses de forme jusqu'à l'import du nouveau relief |
 | Défauts vus en jeu | corrigés et vus en jeu : eau du delta, marche sur l'eau, village sur pilotis, collision des ponts. **Restent** : village en pente au bord du lac (fosses, grand talus gris), rive en dents de scie, dessous de pont et pente des géants encore sombres, magasin enfoui de 5,7 m en Z10, chapelle qui arrête la marche à 9 m, fluidité à remesurer au calme, vues lointaines à reconstruire |

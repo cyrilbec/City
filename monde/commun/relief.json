@@ -82,11 +82,11 @@
   ],
   "train": {
    "nom": "Lantern Peak Railway",
-   "note": "Ligne à crémaillère des années 1890, payée par le fret : elle descend la glace du lac gelé (glacières de la ville, poisson du port), l'argent du plateau et le bois des géants jusqu'au port ; elle remonte charbon, vivres et voyageurs. Elle quitte la boucle de la plaine au fort, sert la forge, et la retrouve près du ranch après le relais des Terres rouges.",
-   "par": [[1450, -190], [1560, 900], [1500, 1950], [2050, 2560], [2230, 2960, 484], [1660, 3480, 592], [1180, 3440, 640], [760, 3440, 712], [270, 3310, 768], [-90, 3440, 796], [-400, 3690, 834], [-780, 3738, 839], [-1080, 3900, 842], [-1190, 4040], [-1850, 4720], [-2300, 4590], [-2760, 4690], [-3350, 4570], [-3950, 4400, 960], [-3750, 4190, 880], [-3200, 4180, 800], [-2440, 4040, 758], [-2130, 3690, 676], [-1560, 3560, 580], [-2150, 3240, 440], [-3080, 2850, 320], [-3780, 2720], [-4300, 2790], [-3980, 1950], [-3420, 820], [-2650, 60], [-1530, -830]],
+   "note": "Ligne à crémaillère des années 1890, payée par le fret : elle descend la glace du lac gelé (glacières de la ville, poisson du port), l'argent du plateau et le bois des géants jusqu'au port ; elle remonte charbon, vivres et voyageurs. Le train fait un seul grand circuit fermé, toujours dans le même sens : La Nouvelle-Orléans, le port, les pinèdes, la montagne, les Terres rouges, les prairies, la ville. La voie directe entre les deux jonctions reste un raccourci de service.",
+   "par": [[1450, -190], [1560, 900], [1885, 1560, 200], [2050, 2560], [2230, 2960, 484], [1660, 3480, 592], [1180, 3440, 640], [760, 3440, 712], [270, 3310, 768], [-90, 3440, 796], [-400, 3690, 834], [-780, 3738, 839], [-1080, 3900, 842], [-1190, 4040], [-1850, 4720], [-2300, 4590], [-2760, 4690], [-3350, 4570], [-3950, 4400, 960], [-3750, 4190, 880], [-3200, 4180, 800], [-2440, 4040, 758], [-2130, 3690, 676], [-1560, 3560, 580], [-2150, 3240, 440], [-3080, 2850, 320], [-3780, 2720], [-4300, 2790], [-3980, 1950], [-3420, 820], [-2650, 60], [-1530, -830]],
    "pente_max": 0.16, "pente_voie": 0.18, "viaduc_max": 56, "tunnel_max": 110, "marge": 650, "palier_m": 90,
    "gares": [
-    {"nom": "Lakehead Forge", "xy": [1500, 1950], "role": "charbon et fonte ; la forge répare les machines de la ligne"},
+    {"nom": "Fiddler's Mill", "xy": [1885, 1560], "role": "bourg de 36 maisons et son moulin : farine, planches, voyageurs ; charbon qui monte et fonte qui descend de Lakehead Forge, par chariots"},
     {"nom": "Frozen Lake Ice Works", "xy": [-600, 3725], "role": "blocs de glace sciés l'hiver, gardés dans la sciure, pour la ville et les pêcheries ; refuge Graystone à pied"},
     {"nom": "Lantern Meadow", "xy": [-2760, 4690], "role": "bourg minier du plateau : argent et plomb, câble à minerai ; voyageurs à la belle saison"},
     {"nom": "Giants Landing", "xy": [-4300, 2790], "role": "bois de la forêt des géants, fourrures du camp de trappeurs"},
@@ -128,7 +128,13 @@
  },
  "terres_rouges": {"note": "Parois des mesas : gradins de grès au lieu d'un rideau lisse, et éboulis au pied.", "banc": 21, "part": 0.8, "talus": 1.9},
  "adouci": {"note": "Pente au-delà de laquelle la roche s'éboule, hors terres rouges (dents de scie de l'ancienne carte).", "talus": 1.25},
- "routes": {"pente_max": 0.095, "lissage": 70}, "rail": {"pente_max": 0.026, "lissage": 260},
+ "routes": {"pente_max": 0.095, "lissage": 70}, "rail": {"pente_plaine": 0.04,
+  "ville": {"note": "La boucle de plaine longe le Vieux Carré à l'est au lieu d'y finir en pointe. Points dans le repère de la ville ; les « depart » premiers vont vers le nord, les autres arrivent par le fleuve.",
+   "par_uv": [[775, 330], [775, 800], [765, 1077], [1197, -67], [775, -247], [775, 330]], "depart": 3, "rayon_m": 110,
+   "rues": [{"croise": [775, 28], "vers": [738, 30]}]},
+  "gares": [
+   {"nom": "New Orleans", "uv": [775, -22], "cote": -1, "genre": "ville", "role": "ville : terminus du fret de la montagne au bord du fleuve ; glace, argent, bois et bétail pour les quais, voyageurs et courrier pour toute la ligne"},
+   {"nom": "Hatcher's Switch", "xy": [-750, -1850], "role": "bourg des prairies : bétail du Lazy Spur Ranch, grain, courrier"}]},
  "sites": [
   {"nom": "The Pulpit", "genre": "belvedere", "xy": [4690, 4170], "cap": 8, "z": 212, "dalle": 34, "rayon": 620, "note": "dalle nue à pic au-dessus du bras de mer ; on y vient par une croupe facile"},
   {"nom": "The White Brow", "genre": "falaise_blanche", "xy": [2330, -5420], "cap": -90, "z": 58, "rayon": 360, "long": 1.35, "vague": 300, "note": "falaises blanches en vagues au sud du fleuve, prairie en haut, la ville et ses flèches au nord"},

@@ -207,11 +207,15 @@ class Vie:
             if "pente" in o:
                 p = s.lin(s.pente, x, y)
                 garde &= (p >= o["pente"][0]) & (p <= o["pente"][1])
+            elif espece == "rocher":                                     # un bloc ne tient pas sur une paroi
+                garde &= s.lin(s.pente, x, y) < 1.1
             h = s.brut(x, y)
             if "alt" in o:
                 garde &= (h >= o["alt"][0]) & (h <= o["alt"][1])
             q = np.column_stack([x, y])
             garde &= ~s.dans_emprise(x, y)
+            if s.voie:                                                   # ni la voie, ni les gares, ni les bouches de tunnel
+                garde &= s.voie.degage(x, y)
             garde &= s.tous_chemins.query(q)[0] > 3.0
             garde &= self.arbre_bati.query(q)[0] > 9.0
             for _, culture, coins in s.parcelles:
@@ -225,7 +229,7 @@ class Vie:
             if not garde.any():
                 continue
             x, y, h, mouille, ech, cap = x[garde], y[garde], h[garde], mouille[garde], ech[garde], cap[garde]
-            z = np.where(mouille, s.lin(s.niveau, x, y), s.abaisse(h, x, y))
+            z = np.where(mouille, s.lin(s.niveau, x, y), s.sol_pose(h, x, y))
             res.setdefault(espece, []).extend(np.round(np.column_stack([x, y, z, cap, ech]), 2).tolist())
         return {k: sorted(v) for k, v in sorted(res.items())}
 

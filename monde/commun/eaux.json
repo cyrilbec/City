@@ -9,6 +9,8 @@
   "bayou": {"code": 5, "couleur": [0.014, 0.010, 0.003], "rugosite": 0.04, "reflet": 0.13, "houle": 0.0, "clapot": 0.1, "rides": 0.08},
   "gele": {"code": 6, "couleur": [0.36, 0.46, 0.53], "rugosite": 0.22, "reflet": 0.26, "houle": 0.0, "clapot": 0.0, "rides": 0.0}
  },
+ "torrent": {"note": "Rivières de montagne : eau de fonte, bleu-vert et claire ; passage progressif entre les deux altitudes.", "altitude_m": [90, 260],
+  "couleur": [0.010, 0.036, 0.036], "rugosite": 0.06, "reflet": 0.30, "houle": 0.0, "clapot": 0.55, "rides": 0.9},
  "delta": {"note": "Bras du delta et panache au large : eau chargée de limon, lisse et brillante (mate, elle passait pour du sable).", "milieu": "delta", "panache_m": 260,
   "couleur": [0.085, 0.052, 0.020], "rugosite": 0.07, "reflet": 0.34, "houle": 0.0, "clapot": 0.45, "rides": 0.55}
 }

@@ -9,6 +9,9 @@ Captures aux points fixes de monde/commun/socle.json (fenêtre) : UnrealEditor.e
 
 JAMAIS ESSAYÉ DANS UNREAL au 26/12/2026 : écrit d'après importer.py et montagne.py, à essayer d'abord sur quelques blocs.
 
+Essai sans toucher à la grande carte : VC_SOCLE_ESSAI=out/relief/socle32 et VC_SOCLE_BLOCS=... ; maillages, matières et niveau vont dans /Game/MondeEssai
+(L_Essai, avec son soleil, sans la ville ni les zones). Les formes sont celles de /Game/Monde ; Data/monde n'est pas touché.
+
 Incrémental : out/carte/socle/ue_etat.json garde l'empreinte de chaque maillage importé et de chaque bloc posé.
 Le niveau Vieux Carré n'est pas modifié : il est inséré comme niveau instancié, à l'origine. Ne touche à rien hors de /Game/Monde.
 """
@@ -26,20 +29,22 @@ import unreal
 
 RACINE = Path(__file__).resolve().parents[2]
 PROJET = RACINE / "unreal" / "VieuxCarre"
-SOCLE = RACINE / "out" / "carte" / "socle"
+ESSAI = os.environ.get("VC_SOCLE_ESSAI")                      # dossier d'un socle d'essai : tout va alors dans /Game/MondeEssai
+SOCLE = RACINE / ESSAI if ESSAI else RACINE / "out" / "carte" / "socle"
 sys.path.insert(0, str(RACINE / "tools"))
 sys.path.append(str(RACINE / "unreal" / "scripts"))         # append : des noms y sont aussi dans tools/
 import import_maillage as IM  # noqa: E402
 from commun import catalogue, donnees  # noqa: E402
-JEU, MAT, SM = "/Game/Monde", "/Game/Monde/Materiaux", "/Game/Monde/Maillages"
-NIVEAU = JEU + "/L_Monde"
+JEU = "/Game/MondeEssai" if ESSAI else "/Game/Monde"
+MAT, SM, NIVEAU = JEU + "/Materiaux", JEU + "/Maillages", JEU + ("/L_Essai" if ESSAI else "/L_Monde")
+MODELES = "/Game/Monde/Maillages/Modeles"                     # les formes sont communes : un essai lit celles de la grande carte
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
 ENV = os.environ
 T0 = time.time()
 ETAPES = [e for e in (ENV.get("VC_SOCLE") or "materiaux,formes,maillages,ville,niveau,controles").split(",") if e]
 CASE_CM, PORTEE_CM = 12800.0, 38400.0            # grille de streaming de la ville (le Vieux Carré instancié la garde telle quelle)
 HLOD_CASE_CM, HLOD_PORTEE_CM = 51200.0, float(ENV.get("VC_HLOD_PORTEE") or 250000.0)     # vues lointaines : cases et distance
-POSE_VERSION = 3            # à augmenter quand la pose d'un bloc change (tous les blocs sont alors reposés). 2 : copies statiques (HLOD), petits objets hors HLOD, eau par genre. 3 : plantes et bâtiments des quartiers (maillages_unreal.json)
+POSE_VERSION = 4            # à augmenter quand la pose d'un bloc change (tous les blocs sont alors reposés). 2 : copies statiques (HLOD), petits objets hors HLOD, eau par genre. 3 : plantes et bâtiments des quartiers. 4 : voie ferrée (maillages_unreal.json)
 EXPO_CAMPAGNE = float(ENV.get("VC_EXPO_CAMPAGNE") or 10.2)  # exposition manuelle en rase campagne (la ville : 11,05, réglée pour des rues étroites)
 # Part du ciel qui « fuit » dans les ombres en rase campagne (Lumen) : sans elle, sous un pont ou sur un talus de la forêt, le sol est noir.
 # Les quartiers ont la leur dans leurs greffons (0,05 à 0,06) ; la ville reste à 0.
@@ -60,6 +65,8 @@ def lire(f, defaut=None):
 MAN = lire(SOCLE / "manifeste.json")
 CAT = catalogue.modeles()
 CFG = donnees.socle()
+if ESSAI:
+    CFG = {**CFG, "vieux_carre": {**CFG["vieux_carre"], "actif": False}}
 REMPLACE = lire(RACINE / "monde" / "commun" / "maillages_unreal.json", {})            # maillages des quartiers à la place des formes provisoires
 PLANTES, BATIS = REMPLACE.get("plantes", {}), REMPLACE.get("batiments", {})
 ETAT = lire(SOCLE / "ue_etat.json", {"maillages": {}, "formes": {}, "blocs": {}})
@@ -198,6 +205,12 @@ def eau(nom, textures):
     """Surface d'eau opaque : trois trains d'ondes de bruit qui défilent (éteints quand ils passent sous le pixel), grandes plaques de teinte."""
     m = maitre(nom, used_with_nanite=True)
     if m is None:
+        return
+    if nom.endswith("_gele"):                                  # un lac gelé n'est pas une eau : fissures, bulles, neige soufflée
+        import glace
+        glace.construit(m)
+        MEL.recompile_material(m)
+        EAL.save_loaded_asset(m)
         return
 
     def noeud(code, sortie, x, y, entrees):
@@ -389,6 +402,13 @@ def materiaux():
     for nom, c in PROV.items():
         if nom not in PROV_PHOTOS or not photo_prov(nom, *PROV_PHOTOS[nom]):
             uni("M_prov_" + nom, c)
+    import voie_mat
+    for nom in voie_mat.MATIERES if VOIE else ():
+        m = maitre("M_Socle_voie_" + nom, used_with_nanite=True, used_with_instanced_static_meshes=True)
+        if m is not None:
+            voie_mat.construit(m, nom, AT, MAT)
+            MEL.recompile_material(m)
+            EAL.save_loaded_asset(m)
     log("matériaux prêts")
 
 
@@ -397,6 +417,8 @@ def materiau_de(emplacement):
         return unreal.load_asset(MAT + "/M_SocleSol")
     if emplacement.startswith("socle_eau"):
         return unreal.load_asset(MAT + "/M_SocleEau")
+    if emplacement.startswith("voie_"):
+        return unreal.load_asset(MAT + "/M_Socle_" + emplacement.split(".")[0])
     if emplacement.startswith("prov_"):
         return unreal.load_asset(MAT + "/M_" + emplacement.split(".")[0])
     return None
@@ -474,11 +496,15 @@ def priorite(ident):
 
 
 MEMO_M = lire(SOCLE / "maillages.json", {})
+VOIE = lire(SOCLE / "maillages_voie.json", {})                                       # rails, viaducs, tunnels, gares (tools/voie_maillages.py)
+COL_VOIE = ("SM_voiecol_", "SM_garecol_")                                            # maillages de collision, invisibles
 
 
 def maillages_prets(ident):
+    if ident in VOIE and ETAT["maillages"].get(ident + "/voie") != VOIE[ident]["empreinte"]:
+        return False
     return all(ETAT["maillages"].get(f"{ident}/{p}") == MEMO_M[f"{ident}/{p}"]["empreinte"]
-               for p in ("terrain", "eau") if f"{ident}/{p}" in MEMO_M)
+               for p in ("terrain", "eau", "glace") if f"{ident}/{p}" in MEMO_M)
 
 
 def maillages():
@@ -495,15 +521,60 @@ def maillages():
         nom = "SM_%s_%s" % (partie, ident.replace("-", "m"))
         if ETAT["maillages"].get(cle) == info["empreinte"] and EAL.does_asset_exist(f"{SM}/Blocs/{nom}"):
             continue
-        if importe(SOCLE / "fbx" / f"{nom}.fbx", SM + "/Blocs", nom, nanite=partie == "terrain", sol=partie == "terrain"):
+        if importe(SOCLE / "fbx" / f"{nom}.fbx", SM + "/Blocs", nom, nanite=partie == "terrain", sol=partie != "eau"):
             ETAT["maillages"][cle] = info["empreinte"]
             n += 1
         if n and n % 40 == 0:
             note_etat()
             unreal.SystemLibrary.collect_garbage()
             log("maillages importés :", n)
+    n += voie_maillages(limite)
     note_etat()
     log("maillages importés :", n)
+
+
+def voie_maillages(limite):
+    n = 0
+    module = SOCLE / "fbx" / "SM_voie_cremaillere.fbx"
+    cle = str(module.stat().st_size) if module.exists() else None
+    if cle and (ETAT["maillages"].get("cremaillere") != cle or not EAL.does_asset_exist(SM + "/Voie/SM_voie_cremaillere")):
+        if importe(module, SM + "/Voie", "SM_voie_cremaillere"):
+            ETAT["maillages"]["cremaillere"] = cle
+    for ident, info in sorted(VOIE.items(), key=lambda c: (priorite(c[0]), c[0])):
+        if (CHOIX and ident not in CHOIX) or ETAT["maillages"].get(ident + "/voie") == info["empreinte"]:
+            continue
+        if time.time() > limite:
+            break
+        faits = [importe(SOCLE / "fbx" / f, SM + "/Voie", f[:-4], nanite=not f.startswith(COL_VOIE), sol=f.startswith(COL_VOIE)) for f in info["fichiers"]]
+        if all(faits):
+            ETAT["maillages"][ident + "/voie"] = info["empreinte"]
+            n += 1
+    return n
+
+
+def voie_posee(ident, x0, y0):
+    """Voie d'un bloc : maillages visibles sans collision, maillages de collision invisibles, crémaillère en copies de 1,2 m."""
+    V, n = VOIE.get(ident), 0
+    for f in V["fichiers"] if V else ():
+        mesh = unreal.load_asset(f"{SM}/Voie/{f[:-4]}")
+        if mesh is None:
+            ECHECS.append(f"{ident} : pas de maillage {f}")
+            continue
+        a = objet(mesh, ue(x0, y0, 0), cap_ue(0.0))
+        comp = a.static_mesh_component
+        if f.startswith(COL_VOIE):
+            a.set_actor_hidden_in_game(True)
+            comp.set_visibility(False)
+            a.set_editor_property("enable_auto_lod_generation", False)
+        else:
+            sans_collision(comp)
+        etiquette(a, ident, f[3:-4])
+        n += 1
+    if V and V["crem"]:
+        T = [(ue(x0 + x, y0 + y, z), unreal.Rotator(roll=0, pitch=math.degrees(t), yaw=math.degrees(R["theta"] - c)), unreal.Vector(1, 1, 1)) for x, y, z, c, t in V["crem"]]
+        instances(ident, "cremaillere", unreal.load_asset(SM + "/Voie/SM_voie_cremaillere"), T, collision=False, loin_cm=30000)
+        n += 1
+    return n
 
 
 # ------------------------------------------------------------------ le Vieux Carré sans son décor lointain
@@ -715,10 +786,10 @@ def supprime_acteurs(niveau, garder):
         les.load_level("/Engine/Maps/Entry")
         unreal.SystemLibrary.collect_garbage()
         for p in paquets:
-            if not p.startswith("/Game/__ExternalActors__/Monde/"):
+            if not p.startswith(JEU.replace("/Game/", "/Game/__ExternalActors__/") + "/"):
                 raise RuntimeError("suppression refusée hors de la grande carte : " + p)
             (PROJET / "Content" / (p.replace("/Game/", "") + ".uasset")).unlink(missing_ok=True)
-        unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(["/Game/__ExternalActors__/Monde"], True)
+        unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous([JEU.replace("/Game/", "/Game/__ExternalActors__/")], True)
         les.load_level(niveau)
     return len(paquets)
 
@@ -896,8 +967,8 @@ def pose_bloc(ident):
     d = SOCLE / "blocs" / ident
     x0, y0, x1, y1 = b["boite"]
     n = 0
-    for partie in ("terrain", "eau"):
-        if partie not in b["empreintes"]:
+    for partie in ("terrain", "eau", "glace"):
+        if (f"{ident}/glace" not in MEMO_M) if partie == "glace" else partie not in b["empreintes"]:
             continue
         mesh = unreal.load_asset(f"{SM}/Blocs/SM_{partie}_{ident.replace('-', 'm')}")
         if mesh is None:
@@ -906,6 +977,10 @@ def pose_bloc(ident):
         toujours_charge(a)                             # le relief et l'eau se voient de loin ; Nanite en fait les niveaux de détail
         if partie == "terrain":
             a.static_mesh_component.set_material(0, unreal.load_asset(nature[0]["sol"] if nature else MAT + "/M_SocleSol"))
+        if partie == "glace":                          # le sol du lac gelé : invisible, seulement pour marcher dessus
+            a.set_actor_hidden_in_game(True)
+            a.static_mesh_component.set_visibility(False)
+            a.set_editor_property("enable_auto_lod_generation", False)
         if partie == "eau":
             comp = a.static_mesh_component
             sans_collision(comp)
@@ -915,6 +990,7 @@ def pose_bloc(ident):
                     comp.set_material(k, mm)
         etiquette(a, ident, partie)
         n += 1
+    n += voie_posee(ident, x0, y0)
     poses = lire(d / "poses.json", {})
     for modele, l in lire(d / "vegetation.json", {}).items():
         poses["sous_etage_" + modele] = {"mode": "echelle", "modele": modele, "poses": [[x, y, z, cap, e, e, e] for x, y, z, cap, e in l]}
@@ -934,7 +1010,7 @@ def pose_bloc(ident):
             if faits is not None:
                 n += faits
                 continue
-        mesh = unreal.load_asset(f"{SM}/Modeles/SM_{modele}")
+        mesh = unreal.load_asset(f"{MODELES}/SM_{modele}")
         if e is None or mesh is None:
             ECHECS.append(f"{ident} : pas de maillage pour {modele}")
             continue
@@ -1098,7 +1174,7 @@ def zones_posees():
 def regle_lointains():
     """Vues lointaines (HLOD) : couche instanciée, cases de 512 m ; la couche « fusionnée » (parente) n'est pas construite."""
     for o in unreal.ObjectIterator(unreal.WorldPartitionRuntimeHashSet):
-        if "L_Monde.L_Monde" not in o.get_path_name():
+        if "{0}.{0}".format(NIVEAU.rsplit("/", 1)[-1]) not in o.get_path_name():
             continue
         partition = o.get_editor_property("runtime_partitions")[0]
         for st in partition.get_editor_property("hlod_setups"):
@@ -1180,13 +1256,13 @@ def niveau():
         (PROJET / "Content" / (NIVEAU.replace("/Game/", "") + ".umap")).unlink(missing_ok=True)
         for d in ("__ExternalActors__", "__ExternalObjects__"):
             shutil.rmtree(PROJET / "Content" / d / NIVEAU.replace("/Game/", ""), ignore_errors=True)
-        unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(["/Game/Monde"], True)
+        unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous([JEU], True)
     neuf = not EAL.does_asset_exist(NIVEAU)
     if neuf:
         les.new_level(NIVEAU, True)
         ETAT["blocs"] = {}
         for o in unreal.ObjectIterator(unreal.WorldPartitionRuntimeHashSet):
-            if "L_Monde.L_Monde" not in o.get_path_name():
+            if "{0}.{0}".format(NIVEAU.rsplit("/", 1)[-1]) not in o.get_path_name():
                 continue
             g = o.get_editor_property("runtime_partitions")[0].get_editor_property("main_layer")
             g.set_editor_property("cell_size", int(CASE_CM))
@@ -1219,8 +1295,9 @@ def niveau():
     log("blocs à poser :", len(a_faire), "sur", len(MAN["blocs"]))
     regle_lointains()
     fixes()
-    zones_posees()
-    eaux_inertes()
+    if not ESSAI:
+        zones_posees()
+        eaux_inertes()
     fuite_ciel()
     for k, ident in enumerate(a_faire, 1):
         pose_bloc(ident)
@@ -1233,7 +1310,8 @@ def niveau():
             log("blocs posés :", k)
     les.save_current_level()
     note_etat()
-    copie_donnees()
+    if not ESSAI:
+        copie_donnees()
 
 
 # ------------------------------------------------------------------ contrôles dans le moteur
@@ -1303,6 +1381,8 @@ def captures():
 def main():
     if MAN is None:
         raise RuntimeError("pas de manifeste : lancer python tools/socle.py d'abord")
+    if ESSAI and (not CHOIX or "formes" in ETAPES or "ville" in ETAPES):
+        raise RuntimeError("essai : donner VC_SOCLE_BLOCS et VC_SOCLE=materiaux,maillages,niveau (les formes et la ville sont celles de la grande carte)")
     for nom, f in (("materiaux", materiaux), ("formes", formes), ("maillages", maillages), ("ville", ville), ("niveau", niveau), ("controles", controles),
                    ("captures", captures)):
         if nom in ETAPES:

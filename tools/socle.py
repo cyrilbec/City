@@ -34,6 +34,13 @@ def blender(*args):
     return lance([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tools/socle_maillages.py", "--", "--socle", str(SOCLE), *args])
 
 
+def voie(*args):
+    """Rails, viaducs, tunnels et gares des blocs traversés (rien si la carte n'a pas de train)."""
+    if not any((SOCLE / "blocs").glob("*/voie.npz")):
+        return 0
+    return lance([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tools/voie_maillages.py", "--", "--voie", str(SOCLE), *args])
+
+
 def lire(f, defaut=None):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else defaut
 
@@ -85,7 +92,8 @@ def main():
         return 1
     if o.maillages or o.unreal:
         print("5. maillages de terrain et d'eau")
-        if blender(*(["--blocs", ",".join(choix)] if choix else ["--tous"])):
+        quoi = ["--blocs", ",".join(choix)] if choix else ["--tous"]
+        if blender(*quoi) or voie(*quoi):
             return 1
     m, b = a_refaire(choix)
     print("reste : %d maillages à refaire, %d blocs à poser dans Unreal" % (m, b))

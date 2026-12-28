@@ -222,6 +222,7 @@ def vue(v):
     sc.render.engine = "BLENDER_EEVEE"
     sc.eevee.taa_render_samples = 16
     sc.eevee.use_shadows = True
+    sc.eevee.shadow_pool_size = "1024"                                     # réserve trop petite : des pans entiers sortaient noirs
     cx, cy = v["xy"]
     cap, champ = math.radians(v["cap"]), math.radians(v.get("champ", 75))
     portee = v.get("portee", 6000)
@@ -234,10 +235,7 @@ def vue(v):
         i = np.arange(max(0, int(ci - R) // 4 * 4), min(NY, int(ci + R)), pas)
         j = np.arange(max(0, int(cj - R) // 4 * 4), min(NX, int(cj + R)), pas)
         X, Y = np.meshgrid(X0 + j * P, Y0 + i * P)
-        an = np.abs((np.arctan2(Y - cy, X - cx) - cap + np.pi) % (2 * np.pi) - np.pi)
-        d = np.maximum(np.abs(X - cx), np.abs(Y - cy))
-        m = (an < champ * .8) | (np.hypot(X - cx, Y - cy) < 160)
-        m &= d >= trou
+        m = np.maximum(np.abs(X - cx), np.abs(Y - cy)) >= trou                # tout le tour : un terrain coupé au bord du champ portait une ombre droite
         f = np.ix_(i, j)
         h = H[f].astype(np.float32).copy()
         if pas == 4:
@@ -266,6 +264,7 @@ def vue(v):
                     bpy.context.object.data.materials.append(bois)
     s = bpy.data.lights.new("soleil", "SUN")
     s.energy, s.angle, s.color = 3.6, .009, (1, .90, .76)
+    s.shadow_maximum_resolution = .5
     so = bpy.data.objects.new("soleil", s)
     az, el = math.radians(v.get("soleil", [215, 28])[0]), math.radians(v.get("soleil", [215, 28])[1])
     from mathutils import Vector
