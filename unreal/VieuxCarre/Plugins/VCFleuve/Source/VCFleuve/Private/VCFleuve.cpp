@@ -9,34 +9,22 @@
 #endif
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
-#include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/LocalFogVolumeComponent.h"
-#include "Components/SkyAtmosphereComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "DynamicRHI.h"
-#include "Engine/AssetManager.h"
-#include "Engine/DirectionalLight.h"
-#include "Engine/ExponentialHeightFog.h"
 #include "Engine/GameInstance.h"
-#include "Engine/GameViewportClient.h"
 #include "Engine/PostProcessVolume.h"
-#include "Engine/SkeletalMesh.h"
-#include "Engine/SkyLight.h"
-#include "Engine/StaticMesh.h"
-#include "Engine/StaticMeshActor.h"
-#include "Engine/StreamableManager.h"
-#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
@@ -44,24 +32,10 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
-#include "Misc/App.h"
-#include "Misc/CommandLine.h"
-#include "Misc/FileHelper.h"
-#include "Misc/Parse.h"
-#include "Misc/Paths.h"
 #include "Modules/ModuleManager.h"
-#include "RHIStats.h"
-#include "RenderTimer.h"
-#include "Serialization/JsonReader.h"
-#include "Serialization/JsonSerializer.h"
-#include "Sound/SoundAttenuation.h"
-#include "Sound/SoundBase.h"
-#include "Sound/SoundWave.h"
 #include "UnrealClient.h"
-#include "VCHabillage.h"
 #include "VCMenuSousSysteme.h"
 #include "VCMeteo.h"
-#include "Widgets/SLeafWidget.h"
 
 IMPLEMENT_MODULE(FDefaultModuleImpl, VCFleuve)
 DEFINE_LOG_CATEGORY_STATIC(LogVCFleuve, Log, All);
@@ -72,50 +46,15 @@ static FAutoConsoleCommandWithWorldAndArgs CmdHeure(TEXT("vc.fleuve.heure"), TEX
 	if (UVCFleuveSousSysteme* S = W ? W->GetSubsystem<UVCFleuveSousSysteme>() : nullptr; S && A.Num()) S->ReglerHeure(FCString::Atof(*A[0]));
 }));
 
+using namespace VCOutils;
+
 namespace
 {
-	float Courbe(std::initializer_list<FVector2f> K, float H)
-	{
-		const FVector2f* A = K.end() - 1; float HA = A->X - 24.f;
-		for (const FVector2f& B : K)
-		{
-			if (H <= B.X) return FMath::Lerp(A->Y, B.Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, B.X - HA)));
-			A = &B; HA = B.X;
-		}
-		return FMath::Lerp(A->Y, K.begin()->Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, K.begin()->X + 24.f - HA)));
-	}
-	TSharedPtr<FJsonObject> Json(const FString& F)
-	{
-		FString S; TSharedPtr<FJsonObject> O;
-		if (FFileHelper::LoadFileToString(S, *F)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), O);
-		return O;
-	}
-	using FVals = TArray<TSharedPtr<FJsonValue>>;
-	TArray<double> Nombres(const TSharedPtr<FJsonValue>& V) { TArray<double> R; for (const auto& Q : V->AsArray()) R.Add(Q->AsNumber()); return R; }
-	FVector V3(const FVals& A) { return FVector(A[0]->AsNumber(), A[1]->AsNumber(), A.Num() > 2 ? A[2]->AsNumber() : 0.0); }
-	const FVals& Liste(const FJsonObject& O, const TCHAR* N)
-	{
-		static const FVals Vide;
-		const FVals* A;
-		return O.TryGetArrayField(N, A) ? *A : Vide;
-	}
-	FString Texte(const FJsonObject& O, const TCHAR* N) { FString S; O.TryGetStringField(N, S); return S; }
-	double Nombre(const FJsonObject& O, const TCHAR* N, double D = 0.0) { O.TryGetNumberField(N, D); return D; }
 	/** 1 sous la voûte de l'allée (point du plan, m), 0 dehors. */
 	float SousLAllee(const FVCFleuveAllee& A, const FVector& P)
 	{
 		return (1.f - FMath::SmoothStep(float(A.Demi), float(A.Bord), float(FMath::Abs(P.X - A.X)))) * float(P.Y > A.Y0 && P.Y < A.Y1 && P.Z < A.Z);
 	}
-	template <class T> T* Actif(const FString& Chemin) { return LoadObject<T>(nullptr, *Chemin, nullptr, LOAD_NoWarn | LOAD_Quiet); }
-	/** « fv_xxx » (la route du fleuve), « xxx » (le bayou) ou chemin complet /Game/... */
-	FString Ressource(const FString& Nom)
-	{
-		if (Nom.StartsWith(TEXT("/Game/"))) return Nom + TEXT(".") + FPaths::GetBaseFilename(Nom);
-		return FString::Printf(TEXT("/Game/%s/Maillages/SM_%s.SM_%s"), Nom.StartsWith(TEXT("fv_")) ? TEXT("Fleuve") : TEXT("Bayou"), *Nom, *Nom);
-	}
-	/** Lacet Unreal d'un personnage (qui regarde +Y) pour un cap du plan (radians, 0 vers l'est). */
-	float Regarde(double CapPlan) { return float(-FMath::RadiansToDegrees(CapPlan) - 90.0); }
-	float Deg(double CapPlan) { return float(-FMath::RadiansToDegrees(CapPlan)); }
 	/** La définition d'une voiture pour FVCVehicule. */
 	TSharedPtr<FJsonObject> DefAuto(const FJsonObject& Q)
 	{
@@ -126,319 +65,123 @@ namespace
 		D->SetBoolField(TEXT("phares"), false);
 		return D;
 	}
-
-	class SVCFleuveEcran : public SLeafWidget
-	{
-	public:
-		SLATE_BEGIN_ARGS(SVCFleuveEcran) {}
-		SLATE_END_ARGS()
-		void Construct(const FArguments&, UVCFleuveSousSysteme* S) { Moi = S; SetVisibility(EVisibility::HitTestInvisible); FVCHabillage::Obtenir().Charger(); }
-		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
-		virtual bool ComputeVolatility() const override { return true; }
-		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& L, int32 C, const FWidgetStyle&, bool) const override
-		{
-			const UVCFleuveSousSysteme* S = Moi.Get();
-			if (!S) return C;
-			if (const float A = S->TitreAlpha(); A > 0.01f)
-			{
-				FVCToile T(G, L, C, A);
-				const float X = T.Largeur() * 0.5f;
-				T.Texte(S->Titre, X + 2, 212, 52, FLinearColor(0, 0, 0, 0.75f), 0.5f); T.Suivante();
-				T.Texte(S->Titre, X, 210, 52, VCCouleur::Creme, 0.5f);
-				T.Texte(S->SousTitre, X + 1.5f, 285.5f, 24, FLinearColor(0, 0, 0, 0.8f), 0.5f, true); T.Suivante();
-				T.Texte(S->SousTitre, X, 284, 24, VCCouleur::Creme, 0.5f, true);
-			}
-			if (const FString& I = S->Invite(); !I.IsEmpty())
-			{
-				FVCToile T(G, L, C, 1.f);
-				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 931.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
-				T.Texte(I, T.Largeur() * 0.5f, 930, 25, VCCouleur::Creme, 0.5f);
-			}
-			if (const FString V = S->Compteur(); !V.IsEmpty())
-			{
-				FVCToile T(G, L, C, 1.f);
-				T.Texte(V, T.Largeur() - 118.5f, 971.5f, 34, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
-				T.Texte(V, T.Largeur() - 120.f, 970, 34, VCCouleur::Creme, 0.5f);
-			}
-			return C + 4;
-		}
-		TWeakObjectPtr<UVCFleuveSousSysteme> Moi;
-	};
-}
-
-AVCFleuvePorteur::AVCFleuvePorteur()
-{
-	PrimaryActorTick.bCanEverTick = false;
-	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
-	RootComponent->SetMobility(EComponentMobility::Movable);
-}
-
-bool UVCFleuveSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
-{
-	FVCZone Z;          // sa carte, ou la grande carte si Data/zones.json place la zone « fleuve »
-	return VCZones::Ici(Cast<UWorld>(Outer), TEXT("fleuve"), TEXT("L_RouteFleuve"), Z);
 }
 
 TStatId UVCFleuveSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCFleuveSousSysteme, STATGROUP_Tickables); }
 
-// ------------------------------------------------------------------ briques
-UStaticMeshComponent* UVCFleuveSousSysteme::Piece(const FString& Nom, USceneComponent* Parent, const FTransform& T)
+// ------------------------------------------------------------------ pose
+void UVCFleuveSousSysteme::Preparer(const FJsonObject& O)
 {
-	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
-	if (!M) { UE_LOG(LogVCFleuve, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
-	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetStaticMesh(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->SetCanEverAffectNavigation(false);
-	C->SetupAttachment(Parent);
-	C->SetRelativeTransform(T);
-	C->RegisterComponent();
-	return C;
+	// niveau du fleuve et voûte de l'allée, dans le plan ; sans ces champs, les valeurs de la carte à part
+	const FJsonObject& Propre = Section(O, TEXT("propre"));
+	EauZ = Nombre(Section(Propre, TEXT("matiere_sol")), TEXT("eau_z"), -0.45);
+	const FJsonObject& Voutes = Section(Propre, TEXT("voute"));
+	Allee = FVCFleuveAllee();
+	Allee.X = Nombre(Voutes, TEXT("x"), Allee.X); Allee.Y0 = Nombre(Voutes, TEXT("y0"), Allee.Y0); Allee.Y1 = Nombre(Voutes, TEXT("y1"), Allee.Y1);
+	Allee.Demi = Nombre(Voutes, TEXT("demi"), Allee.Demi); Allee.Bord = Nombre(Voutes, TEXT("bord"), Allee.Bord); Allee.Z = Nombre(Voutes, TEXT("z"), Allee.Z);
+	for (const auto& V : Liste(O, TEXT("batiments"))) Maisons.Add(FBox(V3(Liste(*V->AsObject(), TEXT("min"))), V3(Liste(*V->AsObject(), TEXT("max")))));
+	for (const auto& V : Liste(Section(O, TEXT("traces")), TEXT("route"))) { const TArray<double> Q = Nombres(V); Route.Add(FVector2D(Q[0], Q[1])); }
 }
 
-UInstancedStaticMeshComponent* UVCFleuveSousSysteme::Copies(const FString& Nom, int32 NbPerso)
+void UVCFleuveSousSysteme::LampePosee(UPointLightComponent* L, const FJsonObject& Q)
 {
-	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
-	if (!M) { UE_LOG(LogVCFleuve, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
-	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetStaticMesh(M);
-	C->NumCustomDataFloats = NbPerso;
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->SetCanEverAffectNavigation(false);
-	C->SetupAttachment(Porteur->GetRootComponent());
-	C->RegisterComponent();
-	return C;
+	// « jour » : la lumière du dehors renvoyée par les murs et le sol, que les pièces profondes ne reçoivent pas assez
+	const FString G = Texte(Q, TEXT("g"));
+	Lampes.Add({ L, float(Nombre(Q, TEXT("w"), 10.0)), G == TEXT("toujours"), G == TEXT("jour") });
 }
 
-UBoxComponent* UVCFleuveSousSysteme::Boite(const FVector& Centre, const FVector& Demi, const FRotator& R)
+void UVCFleuveSousSysteme::SonPose(UAudioComponent* C, const FJsonObject& Q)
 {
-	UBoxComponent* B = NewObject<UBoxComponent>(Porteur, NAME_None, RF_Transient);
-	B->SetMobility(EComponentMobility::Movable);
-	B->InitBoxExtent(Demi);
-	B->SetCollisionProfileName(TEXT("BlockAll"));
-	B->SetGenerateOverlapEvents(false);
-	B->SetCanEverAffectNavigation(false);
-	B->CanCharacterStepUpOn = ECB_Yes;
-	B->SetupAttachment(Porteur->GetRootComponent());
-	B->SetRelativeLocationAndRotation(Centre, R);
-	B->RegisterComponent();
-	return B;
+	Sons.Add({ C, float(Nombre(Q, TEXT("vol"), 0.5)), Texte(Q, TEXT("quand")) });
 }
 
-USkeletalMeshComponent* UVCFleuveSousSysteme::Gens(const FString& Nom, USceneComponent* Parent, const FVector& P, float Lacet)
+void UVCFleuveSousSysteme::PoserPropre(const FJsonObject& O)
 {
-	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Passants/Personnages/%s/SKM_%s_v0.SKM_%s_v0"), *Nom, *Nom, *Nom));
-	if (!M) { UE_LOG(LogVCFleuve, Warning, TEXT("personnage absent : %s"), *Nom); return nullptr; }
-	USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetSkeletalMeshAsset(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-	C->bEnableUpdateRateOptimizations = true;
-	C->LDMaxDrawDistance = 9000.f;
-	C->SetupAttachment(Parent);
-	C->SetRelativeLocationAndRotation(P, FRotator(0, Lacet, 0));
-	C->RegisterComponent();
-	for (int32 i = 0; i < 9; ++i) C->SetCustomPrimitiveDataFloat(i, 1.f);          // teintes d'origine
-	return C;
+	PoserVie(O);
+	PoserAutos(Section(O, TEXT("vehicules")));
 }
 
-USkeletalMeshComponent* UVCFleuveSousSysteme::Animal(const FString& E, const FString& Robe, const FVector& P, float Lacet)
+void UVCFleuveSousSysteme::Fini()
 {
-	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Animaux/%s/SK_%s.SK_%s"), *E, *E, *E));
-	if (!M) return nullptr;
-	USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(Porteur, NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetSkeletalMeshAsset(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-	C->LDMaxDrawDistance = 14000.f;
-	C->SetupAttachment(Porteur->GetRootComponent());
-	C->SetRelativeLocationAndRotation(P, FRotator(0, Lacet, 0));
-	C->RegisterComponent();
-	const FString N = FString::Printf(TEXT("MI_%s_%s"), *E, *Robe);
-	if (UMaterialInterface* Mi = Actif<UMaterialInterface>(FString::Printf(TEXT("/Game/Animaux/Materiaux/%s.%s"), *N, *N))) C->SetMaterial(0, Mi);
-	return C;
-}
-
-UAudioComponent* UVCFleuveSousSysteme::Son(const FString& Nom, const FVector& P, float Volume, float Rayon, float Portee, USceneComponent* Parent)
-{
-	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("/Game/Sons/%s.%s"), *Nom, *Nom));
-	if (!S) { UE_LOG(LogVCFleuve, Warning, TEXT("son absent : %s"), *Nom); return nullptr; }
-	if (USoundWave* W = Cast<USoundWave>(S)) W->bLooping = true;          // en mémoire seulement
-	USceneComponent* R = Parent ? Parent : Porteur->GetRootComponent();
-	UAudioComponent* C = NewObject<UAudioComponent>(R->GetOwner(), NAME_None, RF_Transient);
-	C->SetSound(S);
-	C->SetupAttachment(R);
-	C->SetRelativeLocation(P);
-	C->SetVolumeMultiplier(Volume);
-	C->bAllowSpatialization = Portee > 0.f;
-	if (Portee > 0.f)
+	UWorld& W = *GetWorld();
+	if (!Zone.bMonde)
 	{
-		C->bOverrideAttenuation = true;
-		FSoundAttenuationSettings& A = C->AttenuationOverrides;
-		A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(Rayon * 100.f, 0, 0); A.FalloffDistance = Portee * 100.f;
+		if (UMaterialInterface* M = Actif<UMaterialInterface>(TEXT("/Game/Fleuve/Materiaux/M_FCouchant.M_FCouchant"))) Couchant = UMaterialInstanceDynamic::Create(M, this);
+		// le niveau de l'eau que le couchant laisse rouge
+		if (Couchant) Couchant->SetScalarParameterValue(TEXT("NiveauEau"), float(EauZ * 100.0));
 	}
-	C->bAutoActivate = false;
-	C->RegisterComponent();
-	C->Play(FMath::FRand() * 2.f);
-	return C;
-}
-
-void UVCFleuveSousSysteme::Sonner(const FString& Nom, const FVector& P, float Volume, float Portee, float Grave)
-{
-	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("/Game/Sons/%s.%s"), *Nom, *Nom));
-	if (!S) return;
-	USoundAttenuation* At = NewObject<USoundAttenuation>(Porteur);
-	FSoundAttenuationSettings& R = At->Attenuation;
-	R.bAttenuate = R.bSpatialize = true; R.AttenuationShapeExtents = FVector(800.f, 0, 0); R.FalloffDistance = Portee * 100.f;
-	UGameplayStatics::PlaySoundAtLocation(this, S, P, Volume, Grave * FMath::FRandRange(0.95f, 1.05f), 0.f, At);
-}
-
-/** Dessus du sol (ou d'un plancher) sous le point du plan, cherché depuis Haut (m). */
-float UVCFleuveSousSysteme::Sol(double X, double Y, double Haut) const
-{
-	FHitResult H;
-	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCFleuveSol), true);
-	if (Perso.IsValid()) Q.AddIgnoredActor(Perso.Get());
-	return GetWorld()->LineTraceSingleByObjectType(H, Monde(X, Y, Haut), Monde(X, Y, Haut - 12.0), FCollisionObjectQueryParams(ECC_WorldStatic), Q) ? float(Plan(H.ImpactPoint).Z) : float(Haut - 1.0);
-}
-
-// ------------------------------------------------------------------ le décor
-void UVCFleuveSousSysteme::PoserBoites(const FJsonObject& O)
-{
-	for (const auto& V : Liste(O, TEXT("boites")))
+	else
 	{
-		const TArray<double> Q = Nombres(V);
-		Boite(Ue(Q[0], Q[1], Q[2]), FVector(Q[3], Q[4], Q[5]) * 100.0, FRotator(Q.Num() > 7 ? FMath::RadiansToDegrees(Q[7]) : 0.0, Deg(Q.Num() > 6 ? Q[6] : 0.0), 0));
+		FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
+		Ombrage = W.SpawnActor<APostProcessVolume>(SP);
+		Ombrage->bUnbound = true;
+		W.RemovePostProcessVolume(Ombrage); Ombrage->Priority = 0.69f; W.InsertPostProcessVolume(Ombrage);
 	}
+	UE_LOG(LogVCFleuve, Display, TEXT("route du fleuve : %d bêtes, %d lampes, %d voitures"), Betes.Num(), Lampes.Num(), Autos.Num());
 }
 
-void UVCFleuveSousSysteme::PoserDecor(const FJsonObject& O)
+/** Ce que la base ne précharge pas d'elle-même (grande carte). */
+void UVCFleuveSousSysteme::ACharger(const FJsonObject& O, TFunctionRef<void(const FString&)> Ajoute)
 {
-	const FJsonObject* Tout = &O;          // Donnees le garde tant que la pose dure
-	const TSharedPtr<FJsonObject>* C;
-	if (O.TryGetObjectField(TEXT("copies"), C))
-		for (const auto& Paire : (*C)->Values)
-			Etaler([this, Tout, Nom = FString(*Paire.Key), Poses = Paire.Value]
-			{
-				UInstancedStaticMeshComponent* I = Copies(Nom);
-				if (!I) return;
-				// la règle au plus long préfixe
-				const TSharedPtr<FJsonObject>* Regles = nullptr;
-				Tout->TryGetObjectField(TEXT("regles"), Regles);
-				TSharedPtr<FJsonObject> R;
-				int32 Long = 0;
-				const FString Court = Nom.StartsWith(TEXT("/Game/")) ? FPaths::GetBaseFilename(Nom) : Nom;
-				if (Regles)
-					for (const auto& P : (*Regles)->Values)
-					{
-						const FString K(*P.Key);
-						if (K.Len() > Long && (Court.StartsWith(K) || Court.StartsWith(TEXT("fv_") + K))) { Long = K.Len(); R = P.Value->AsObject(); }
-					}
-				bool bSolide = Court.StartsWith(TEXT("fv_")) || Court == TEXT("ponton_cabane") || Court.StartsWith(TEXT("SM_car"));
-				bool bOmbre = true, bLumen = true;
-				double Cull = 0.0, Wpo = 0.0;
-				if (R)
-				{
-					R->TryGetBoolField(TEXT("col"), bSolide); R->TryGetBoolField(TEXT("ombre"), bOmbre); R->TryGetBoolField(TEXT("lumen"), bLumen);
-					R->TryGetNumberField(TEXT("cull"), Cull); R->TryGetNumberField(TEXT("wpo"), Wpo);
-				}
-				if (Court.EndsWith(TEXT("__verre"))) bSolide = false;
-				I->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Static;
-				if (Cull > 0.0) I->SetCullDistances(int32(Cull * 85.0), int32(Cull * 100.0));
-				if (Wpo > 0.0) I->WorldPositionOffsetDisableDistance = int32(Wpo * 100.0);
-				if (!bOmbre) { I->bCastDynamicShadow = false; I->CastShadow = false; }
-				if (!bLumen) { I->bAffectDistanceFieldLighting = false; I->bVisibleInRayTracing = false; I->bAffectDynamicIndirectLighting = false; }
-				TArray<FTransform> T;
-				for (const auto& V : Poses->AsArray())
-				{
-					const TArray<double> Q = Nombres(V);
-					const double E = Q.Num() > 4 ? Q[4] : 1.0;
-					T.Add(FTransform(FRotator(0, Deg(Q[3]), 0), Ue(Q[0], Q[1], Q[2]), FVector(E * (Q.Num() > 5 ? Q[5] : 1.0), E, E)));
-				}
-				constexpr int32 ParLot = 8000;
-				if (bEtale && !bSolide && T.Num() > ParLot)          // grande carte : un champ de canne est posé en plusieurs fois, juste après cette étape
-					for (int32 i = 0, k = 0; i < T.Num(); i += ParLot, ++k)
-						AFaire.Insert(TFunction<void()>([Cible = TWeakObjectPtr<UInstancedStaticMeshComponent>(I), Part = TArray<FTransform>(T.GetData() + i, FMath::Min(ParLot, T.Num() - i))]
-							{ if (Cible.IsValid()) Cible->AddInstances(Part, false, false); }), Rang + k);
-				else I->AddInstances(T, false, false);          // repère du porteur
-				if (bSolide) I->SetCollisionProfileName(TEXT("BlockAll"));
-				I->MarkRenderStateDirty();
-				Ism.Add(Nom, I);
-			});
-	Etaler([this, Tout]
-	{
-		for (const auto& V : Liste(*Tout, TEXT("lampes")))
-		{
-			const auto Q = V->AsObject();
-			const FVector P = V3(Q->GetArrayField(TEXT("p")));
-			UPointLightComponent* L = NewObject<UPointLightComponent>(Porteur, NAME_None, RF_Transient);
-			L->SetMobility(EComponentMobility::Movable);
-			L->SetupAttachment(Porteur->GetRootComponent());
-			L->SetRelativeLocation(Ue(P.X, P.Y, P.Z));
-			L->IntensityUnits = ELightUnits::Candelas; L->Intensity = 0.f; L->bUseTemperature = true;
-			L->Temperature = float(Nombre(*Q, TEXT("t"), 2200));
-			L->AttenuationRadius = float(Nombre(*Q, TEXT("r"), 14.0)) * 100.f;
-			L->SourceRadius = 5.f;
-			L->MaxDrawDistance = 30000.f; L->MaxDistanceFadeRange = 2000.f;
-			L->bAllowMegaLights = true;
-			L->RegisterComponent();
-			// « jour » : la lumière du dehors renvoyée par les murs et le sol, que les pièces profondes ne reçoivent pas assez ; sans ombre
-			const bool bJour = Texte(*Q, TEXT("g")) == TEXT("jour");
-			if (bJour) { L->SetCastShadows(false); L->SourceRadius = 60.f; L->SpecularScale = 0.f; }   // pas de lampe fantôme dans les miroirs
-			Lampes.Add({ L, float(Nombre(*Q, TEXT("w"), 10.0)), Texte(*Q, TEXT("g")) == TEXT("toujours"), bJour });
-		}
-		for (const auto& V : Liste(*Tout, TEXT("maisons")))
-		{
-			const auto Q = V->AsObject();
-			Maisons.Add(FBox(V3(Q->GetArrayField(TEXT("min"))), V3(Q->GetArrayField(TEXT("max")))));
-		}
-		for (const auto& V : Liste(*Tout, TEXT("lieux")))
-		{
-			const auto Q = V->AsObject();
-			const FVector P = V3(Q->GetArrayField(TEXT("p")));
-			const FString Nom = Texte(*Q, TEXT("nom"));
-			Lieux.Add({ Nom, Texte(*Q, TEXT("texte")), FVector2D(P.X, P.Y), Decouverts.Contains(Nom) });
-		}
-		for (const auto& V : Liste(*Tout, TEXT("route"))) { const TArray<double> Q = Nombres(V); Route.Add(FVector2D(Q[0], Q[1])); }
-		if (!Zone.bMonde)          // dans la grande carte, on va à pied ou en voiture : pas de passages
-			for (const auto& V : Liste(*Tout, TEXT("passages")))
-			{
-				const auto Q = V->AsObject();
-				const FVector P = V3(Q->GetArrayField(TEXT("p")));
-				Passages.Add({ FVector2D(P.X, P.Y), float(Nombre(*Q, TEXT("rayon"), 8)), Texte(*Q, TEXT("nom")), Texte(*Q, TEXT("carte")), int32(Nombre(*Q, TEXT("lieu"))) });
-			}
-	});
+	for (const TCHAR* N : { TEXT("aigrette_vol"), TEXT("luciole"), TEXT("vautour"), TEXT("fv_vapeur"), TEXT("fv_vapeur_roue") }) Ajoute(Ressource(N));
+	const FJsonObject& Vie = Section(O, TEXT("vie"));
+	auto Bete = [&Ajoute](const FString& E) { if (!E.IsEmpty()) Ajoute(CheminAnimal(E)); };
+	for (const auto& E : Liste(Vie, TEXT("gens"))) if (const FString Chaise = Texte(*E->AsObject(), TEXT("chaise")); !Chaise.IsEmpty()) Ajoute(Ressource(Chaise));
+	for (const auto& E : Liste(Vie, TEXT("marcheurs"))) Bete(Texte(*E->AsObject(), TEXT("chien")));
+	for (const auto& E : Liste(Vie, TEXT("chiens"))) Bete(Texte(*E->AsObject(), TEXT("espece")));
+	Bete(TEXT("mouette"));
+}
+
+void UVCFleuveSousSysteme::Vide()
+{
+	for (TArray<FVCFleuveSon>* L : { &Sons, &Fonds })
+		for (FVCFleuveSon& S : *L)
+			if (S.C.IsValid()) S.C->Stop();
+	for (FVCFleuveAuto& A : Autos) A.V.Reset();
+	Trafic.V.Reset();
+	if (Ombrage) Ombrage->Destroy();
+	if (Vapeur) ARetirer.Emplace(Vapeur.Get());
+	if (Nappes) ARetirer.Emplace(Nappes.Get());
+	Vapeur = nullptr; Nappes = nullptr; Ombrage = nullptr;
+	Lampes.Empty(); Maisons.Empty(); Brumes.Empty(); Fixes.Empty(); Marcheurs.Empty(); Mouettes.Empty(); Vautours.Empty();
+	Bandes.Empty(); Betes.Empty(); Lucioles.Empty(); Autos.Empty(); Sons.Empty(); Fonds.Empty(); Route.Empty();
+	Trafic = FVCFleuveAuto(); TraficS = 0.0; TraficSens = 1; TraficV = 0.f;
+	Voute = 0.f;
+}
+
+// une voiture d'ici emmenée ailleurs reste tant qu'on est auprès d'elle
+bool UVCFleuveSousSysteme::PeutSeRetirer(const FVector& Joueur) const
+{
+	return AuVolant == INDEX_NONE && !Autos.ContainsByPredicate([&Joueur](const FVCFleuveAuto& A) { return A.V && FVector::Dist2D(A.V->Position(), Joueur) < 30000.0; });
+}
+
+void UVCFleuveSousSysteme::Deinitialize()
+{
+	for (FVCFleuveAuto& A : Autos) A.V.Reset();
+	Trafic.V.Reset();
+	Super::Deinitialize();
 }
 
 // ------------------------------------------------------------------ la vie
 void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 {
-	const FJsonObject* Tout = &O;
-	ParElement(O, TEXT("gens"), [this](const TSharedPtr<FJsonValue>& E)
+	const FJsonObject& Vie = Section(O, TEXT("vie"));          // Donnees la garde tant que la pose dure
+	const FJsonObject* Tout = &Vie;
+	ParElement(Vie, TEXT("gens"), [this](const TSharedPtr<FJsonValue>& E)
 	{
-		USceneComponent* R = Porteur->GetRootComponent();
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
 		const float Lacet = Regarde(Nombre(*Q, TEXT("cap")));
 		const FString Chaise = Texte(*Q, TEXT("chaise"));
 		if (!Chaise.IsEmpty())
-			if (UStaticMeshComponent* C = Piece(Chaise, R, FTransform(FRotator(0, Lacet, 0), Ue(P.X, P.Y, P.Z)))) C->LDMaxDrawDistance = 9000.f;
-		bool bAssis = false; Q->TryGetBoolField(TEXT("assis"), bAssis);
-		if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("perso")), R, Ue(P.X, P.Y, P.Z) + (Chaise.IsEmpty() ? FVector::ZeroVector : FRotator(0, Lacet, 0).RotateVector(FVector(0, -4, 2))), Lacet))
+			if (UStaticMeshComponent* C = Piece(Chaise, nullptr, FTransform(FRotator(0, Lacet, 0), Ue(P.X, P.Y, P.Z)))) C->LDMaxDrawDistance = 9000.f;
+		if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("perso")), Ue(P.X, P.Y, P.Z) + (Chaise.IsEmpty() ? FVector::ZeroVector : FRotator(0, Lacet, 0).RotateVector(FVector(0, -4, 2))), Lacet))
 		{
-			const FString Nom = FString::Printf(TEXT("A_%s_%s"), *Texte(*Q, TEXT("sexe")), *Texte(*Q, TEXT("clip")));
-			if (UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Passants/Animations/%s/%s.%s"), *Texte(*Q, TEXT("sexe")), *Nom, *Nom))) { G->PlayAnimation(A, true); G->SetPosition(FMath::FRand() * A->GetPlayLength(), false); }
+			Jouer(G, Clip(Texte(*Q, TEXT("sexe")), Texte(*Q, TEXT("clip"))));
 			Fixes.Add({ G, Texte(*Q, TEXT("quand")) });
 		}
 	});
-	ParElement(O, TEXT("marcheurs"), [this](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("marcheurs"), [this](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		FVCFleuveMarcheur M;
@@ -447,12 +190,10 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 		M.V = float(Nombre(*Q, TEXT("v"), 1.0));
 		M.P = M.Pts[M.Pts.Num() / 2]; M.Vers = M.Pts.Num() / 2 + 1; M.Quand = Texte(*Q, TEXT("quand"));
 		M.Z = 7.f;
-		M.Corps = Gens(Texte(*Q, TEXT("perso")), Porteur->GetRootComponent(), Ue(M.P.X, M.P.Y, M.Z), 0.f);
+		M.Corps = Gens(Texte(*Q, TEXT("perso")), Ue(M.P.X, M.P.Y, M.Z), 0.f);
 		if (!M.Corps.IsValid()) return;
 		const FString Sexe = Texte(*Q, TEXT("sexe")), Chien = Texte(*Q, TEXT("chien"));
-		const FString Nom = FString::Printf(TEXT("A_%s_%s"), *Sexe, Chien.IsEmpty() ? TEXT("marche") : TEXT("promene_chien"));
-		UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Passants/Animations/%s/%s.%s"), *Sexe, *Nom, *Nom));
-		if (A) M.Corps->PlayAnimation(A, true);
+		if (UAnimSequence* A = Clip(Sexe, Chien.IsEmpty() ? TEXT("marche") : TEXT("promene_chien"))) M.Corps->PlayAnimation(A, true);
 		if (!Chien.IsEmpty())
 		{
 			M.Chien = Animal(Chien, TEXT("sable"), Ue(M.P.X, M.P.Y, M.Z), 0.f);
@@ -460,15 +201,15 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 		}
 		Marcheurs.Add(M);
 	});
-	ParElement(O, TEXT("chiens"), [this](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("chiens"), [this](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		const FString Esp = Texte(*Q, TEXT("espece")), Clip = Texte(*Q, TEXT("clip"));
+		const FString Esp = Texte(*Q, TEXT("espece")), Geste = Texte(*Q, TEXT("clip"));
 		if (USkeletalMeshComponent* C = Animal(Esp, Texte(*Q, TEXT("robe")), Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap")))))
-			if (UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Animaux/%s/A_%s_%s.A_%s_%s"), *Esp, *Esp, *Clip, *Esp, *Clip))) C->PlayAnimation(A, true);
+			if (UAnimSequence* A = Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Animaux/%s/A_%s_%s.A_%s_%s"), *Esp, *Esp, *Geste, *Esp, *Geste))) C->PlayAnimation(A, true);
 	});
-	ParElement(O, TEXT("mouettes"), [this](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("mouettes"), [this](const TSharedPtr<FJsonValue>& E)
 	{
 		UAnimSequence* Battre = Actif<UAnimSequence>(TEXT("/Game/Animaux/mouette/A_mouette_battement.A_mouette_battement"));
 		UAnimSequence* Planer = Actif<UAnimSequence>(TEXT("/Game/Animaux/mouette/A_mouette_plane.A_mouette_plane"));
@@ -480,18 +221,18 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 			V.Q = C; Mouettes.Add(V);
 		}
 	});
-	ParElement(O, TEXT("vautours"), [this](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("vautours"), [this](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector C = V3(Q->GetArrayField(TEXT("c")));
 		for (int32 i = 0; i < int32(Nombre(*Q, TEXT("n"), 2)); ++i)
 		{
 			FVCFleuveVol V; V.C = C + FVector(0, 0, i * 3.0); V.R = float(Nombre(*Q, TEXT("r"), 30)) * (1.f + 0.15f * i); V.V = float(Nombre(*Q, TEXT("v"), 0.12)); V.Phase = i * 2.1f;
-			if (UStaticMeshComponent* M = Piece(TEXT("vautour"), Porteur->GetRootComponent(), FTransform(Ue(C.X, C.Y, C.Z)))) { M->bCastDynamicShadow = false; M->CastShadow = false; V.Q = M; Vautours.Add(V); }
+			if (UStaticMeshComponent* M = Piece(TEXT("vautour"), nullptr, FTransform(Ue(C.X, C.Y, C.Z)))) { M->bCastDynamicShadow = false; M->CastShadow = false; V.Q = M; Vautours.Add(V); }
 		}
 	});
 	const TSharedRef<FRandomStream> Hasard = MakeShared<FRandomStream>(11);          // le même tirage de bout en bout
-	ParElement(O, TEXT("vols"), [this, Hasard](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("vols"), [this, Hasard](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		FVCFleuveBande B; B.A = V3(Q->GetArrayField(TEXT("a"))); B.B = V3(Q->GetArrayField(TEXT("b"))); B.V = float(Nombre(*Q, TEXT("v"), 9)); B.T = float(Nombre(*Q, TEXT("t")));
@@ -507,17 +248,16 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 		}
 		Bandes.Add(B);
 	});
-	ParElement(O, TEXT("betes"), [this, Hasard](const TSharedPtr<FJsonValue>& E)
+	ParElement(Vie, TEXT("betes"), [this, Hasard](const TSharedPtr<FJsonValue>& E)
 	{
-		USceneComponent* R = Porteur->GetRootComponent();
 		const auto Q = E->AsObject();
 		FVCFleuveBete B; B.M = Texte(*Q, TEXT("m")); B.P0 = B.P = V3(Q->GetArrayField(TEXT("p")));
 		B.Cap0 = B.Cap = float(Nombre(*Q, TEXT("cap"))); B.Fuit = float(Nombre(*Q, TEXT("fuit"), 9)); B.E = float(Nombre(*Q, TEXT("e"), 1)); B.Quand = Texte(*Q, TEXT("quand"));
 		Q->TryGetBoolField(TEXT("envol"), B.bEnvol); B.Phase = Hasard->FRandRange(0.f, 30.f);
-		B.Corps = Piece(B.M, R, FTransform(FRotator(0, Deg(B.Cap), 0), Ue(B.P.X, B.P.Y, B.P.Z), FVector(B.E)));
+		B.Corps = Piece(B.M, nullptr, FTransform(FRotator(0, Deg(B.Cap), 0), Ue(B.P.X, B.P.Y, B.P.Z), FVector(B.E)));
 		if (!B.Corps.IsValid()) return;
 		B.Corps->LDMaxDrawDistance = 16000.f;
-		if (B.bEnvol) { B.Vol = Piece(TEXT("aigrette_vol"), R, FTransform(Ue(B.P.X, B.P.Y, B.P.Z))); if (B.Vol.IsValid()) B.Vol->SetVisibility(false); }
+		if (B.bEnvol) { B.Vol = Piece(TEXT("aigrette_vol"), nullptr, FTransform(Ue(B.P.X, B.P.Y, B.P.Z))); if (B.Vol.IsValid()) B.Vol->SetVisibility(false); }
 		Betes.Add(B);
 	});
 	// lucioles : des nuées autour de quelques points
@@ -537,15 +277,7 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 			}
 		}
 		L->SetVisibility(false);
-		Ism.Add(TEXT("luciole"), L);
-	});
-	ParElement(O, TEXT("sons"), [this](const TSharedPtr<FJsonValue>& E)
-	{
-		const auto Q = E->AsObject();
-		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		const float Vol = float(Nombre(*Q, TEXT("vol"), 1));
-		if (UAudioComponent* C = Son(Texte(*Q, TEXT("nom")), Ue(P.X, P.Y, P.Z), Vol, float(Nombre(*Q, TEXT("rayon"), 4)), float(Nombre(*Q, TEXT("portee"), 20))))
-			Sons.Add({ C, Vol, Texte(*Q, TEXT("quand")) });
+		Nuee = L;
 	});
 	// fonds à plat : vent dans la canne, insectes du jour, de la nuit
 	Etaler([this]
@@ -553,9 +285,10 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 		for (const TPair<const TCHAR*, const TCHAR*>& F : { TPair<const TCHAR*, const TCHAR*>(TEXT("bayou_feuillage_0"), TEXT("")), { TEXT("bayou_insectes_jour_0"), TEXT("jour") }, { TEXT("bayou_insectes_nuit_0"), TEXT("nuit") } })
 			if (UAudioComponent* C = Son(F.Key, FVector::ZeroVector, 0.35f, 0.f, 0.f)) Fonds.Add({ C, 0.35f, F.Value });
 		// les nappes de brume du matin sur le fleuve
-		Nappes = GetWorld()->SpawnActor<AVCFleuvePorteur>();
+		FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
+		Nappes = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
 	});
-	ParElement(O, TEXT("brumes"), [this](const TSharedPtr<FJsonValue>& V)
+	ParElement(Section(O, TEXT("effets")), TEXT("brumes"), [this](const TSharedPtr<FJsonValue>& V)
 	{
 		const TArray<TSharedPtr<FJsonValue>>& Q = V->AsArray();
 		if (!Nappes || Q.Num() < 4) return;
@@ -572,14 +305,15 @@ void UVCFleuveSousSysteme::PoserVie(const FJsonObject& O)
 		Brumes.Add(C);
 	});
 	// le bateau à aubes
-	Etaler([this, Tout]
+	const FJsonObject* Machines = &Section(O, TEXT("vehicules"));
+	Etaler([this, Machines]
 	{
 		const TSharedPtr<FJsonObject>* Bt;
-		if (!Tout->TryGetObjectField(TEXT("vapeur"), Bt)) return;
+		if (!Machines->TryGetObjectField(TEXT("vapeur"), Bt)) return;
 		VapeurY = Nombre(**Bt, TEXT("y"), 260); VapeurX0 = Nombre(**Bt, TEXT("x0"), -1500); VapeurX1 = Nombre(**Bt, TEXT("x1"), 1500);
 		VapeurV = float(Nombre(**Bt, TEXT("v"), 2.6)); VapeurX = Nombre(**Bt, TEXT("depart"), 0);
 		FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-		Vapeur = GetWorld()->SpawnActor<AVCFleuvePorteur>(SP);
+		Vapeur = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
 		if (Zone.bMonde) Vapeur->SetActorLocationAndRotation(Monde(VapeurX, VapeurY, EauZ), FRotator(0, Zone.Lacet(0.f), 0));
 		USceneComponent* Rv = Vapeur->GetRootComponent();
 		Piece(TEXT("fv_vapeur"), Rv, FTransform::Identity);
@@ -817,7 +551,7 @@ FString UVCFleuveSousSysteme::Compteur() const
 	return FString::Printf(TEXT("%d km/h"), int32(FMath::Abs(Autos[AuVolant].V->Allure()) * 0.036f));
 }
 
-void UVCFleuveSousSysteme::Voyager(const FVCFleuvePassage& P)
+void UVCFleuveSousSysteme::Voyager(const FVCPassage& P)
 {
 	if (UGameInstance* G = GetWorld()->GetGameInstance())
 		if (UVCMenuSousSysteme* M = G->GetSubsystem<UVCMenuSousSysteme>())
@@ -835,7 +569,7 @@ void UVCFleuveSousSysteme::Actionner()
 	const bool bF = PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left);
 	const bool bE = PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right);
 	const FVector J = Plan(AuVolant != INDEX_NONE ? Autos[AuVolant].V->Position() : Perso->GetActorLocation());
-	for (const FVCFleuvePassage& P : Passages)
+	for (const FVCPassage& P : Passages)
 		if (FVector2D::Distance(FVector2D(J), P.P) < P.R)
 		{
 			InviteF = FString::Printf(TEXT("E  %s"), *P.Nom);
@@ -970,7 +704,7 @@ void UVCFleuveSousSysteme::TickVie(float Dt)
 		B.Ism->BatchUpdateInstancesTransforms(0, T, false, true, false);
 	}
 	TickBetes(Dt, J);
-	if (UInstancedStaticMeshComponent* L = Ism.FindRef(TEXT("luciole")))
+	if (UInstancedStaticMeshComponent* L = Nuee.Get())
 	{
 		const bool bVu = NuitEcrite > 0.25f;
 		L->SetVisibility(bVu);
@@ -989,7 +723,7 @@ void UVCFleuveSousSysteme::TickVie(float Dt)
 	}
 }
 
-void UVCFleuveSousSysteme::TickVapeur(float Dt, const FVector& J)
+void UVCFleuveSousSysteme::TickVapeur(float Dt)
 {
 	if (!Vapeur) return;
 	VapeurX += VapeurV * Dt;
@@ -1001,23 +735,6 @@ void UVCFleuveSousSysteme::TickVapeur(float Dt, const FVector& J)
 		Corne = FMath::FRandRange(55.f, 140.f);
 		Sonner(TEXT("corne_bateau_1"), Monde(VapeurX, VapeurY, EauZ + 12.45), 1.f, 900.f);
 	}
-}
-
-// ------------------------------------------------------------------ titres, sons
-float UVCFleuveSousSysteme::TitreAlpha() const { return FMath::SmoothStep(0.f, 1.f, TTitre) * (1.f - FMath::SmoothStep(5.f, 6.5f, TTitre)); }
-
-void UVCFleuveSousSysteme::TickLieux(float Dt)
-{
-	TTitre += Dt;
-	if (IVue >= 0 || !Perso.IsValid() || TTitre < 6.5f || Horloge < 3.f) return;
-	const FVector2D J = FVector2D(Plan(Perso->GetActorLocation()));
-	for (FVCFleuveLieu& L : Lieux)
-		if (!L.bVu && FVector2D::Distance(J, L.P) < 14.0)
-		{
-			L.bVu = true; ++Trouves; Decouverts.Add(L.Nom);
-			Titre = L.Nom; SousTitre = FString::Printf(TEXT("%s   (%d / %d)"), *L.Texte, Trouves, Lieux.Num()); TTitre = 0.f;
-			break;
-		}
 }
 
 void UVCFleuveSousSysteme::TickSons(float Dt)
@@ -1058,7 +775,7 @@ void UVCFleuveSousSysteme::TickHeure(float Dt)
 		float S = 6.8f;
 		for (float P : Passages_) if (P > Heure + 0.2f) { S = P; break; }
 		ReglerHeure(S);
-		Titre = FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)); SousTitre = TEXT("Le temps passe sur le fleuve."); TTitre = 0.f;
+		Annoncer(FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)), TEXT("Le temps passe sur le fleuve."));
 	}
 	// le soleil se lève à l'est (+x) et passe du côté du fleuve : les façades qui le regardent sont éclairées
 	const float A = (Heure - 6.25f) / 12.5f * PI;
@@ -1183,250 +900,12 @@ void UVCFleuveSousSysteme::Ombrer(float IL)
 	S.ColorGain = FVector4(G, G, G, 1.f);
 }
 
-// ------------------------------------------------------------------ départ et boucle
-void UVCFleuveSousSysteme::OnWorldBeginPlay(UWorld& W)
-{
-	Super::OnWorldBeginPlay(W);
-	if (!VCZones::Ici(&W, TEXT("fleuve"), TEXT("L_RouteFleuve"), Zone)) return;
-	// tout de suite : le sol et l'eau de la grande carte se voient de loin, avant la pose du décor
-	VCZones::Placer(W, TEXT("/Game/Fleuve/Materiaux/MPC_Fleuve.MPC_Fleuve"), Zone);
-	float H = 0.f;
-	if (FParse::Value(FCommandLine::Get(), TEXT("VCFleuveHeure="), H)) Heure = H;
-	FParse::Value(FCommandLine::Get(), TEXT("VCFleuveEssai="), Dossier);
-	if (!Zone.bMonde || !Dossier.IsEmpty()) Poser();          // grande carte : à l'approche (Tick)
-}
-
-void UVCFleuveSousSysteme::Poser()
-{
-	UWorld& W = *GetWorld();
-	const double D0 = FPlatformTime::Seconds();
-	bEtale = Zone.bMonde && Dossier.IsEmpty();
-	Donnees = Json(FPaths::ProjectDir() / TEXT("Data/fleuve/fleuve.json"));
-	if (!Donnees.IsValid() && Zone.bMonde)
-	{
-		bIllisible = true;          // la zone ne se pose pas, sans plus
-		UE_LOG(LogVCFleuve, Warning, TEXT("Data/fleuve/fleuve.json illisible : zone non posée"));
-		return;
-	}
-	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-	Porteur = W.SpawnActor<AVCFleuvePorteur>(SP);
-	Porteur->SetActorTransform(Zone.T);
-	if (!Donnees.IsValid()) { UE_LOG(LogVCFleuve, Error, TEXT("Data/fleuve/fleuve.json illisible")); return; }
-	// niveau du fleuve et voûte de l'allée, dans le plan ; sans ces champs, les valeurs de la carte à part
-	EauZ = -0.45; Allee = FVCFleuveAllee();
-	const TSharedPtr<FJsonObject>* Bloc;
-	if (Donnees->TryGetObjectField(TEXT("matiere_sol"), Bloc)) EauZ = Nombre(**Bloc, TEXT("eau_z"), EauZ);
-	if (Donnees->TryGetObjectField(TEXT("voute"), Bloc))
-	{
-		Allee.X = Nombre(**Bloc, TEXT("x"), Allee.X); Allee.Y0 = Nombre(**Bloc, TEXT("y0"), Allee.Y0); Allee.Y1 = Nombre(**Bloc, TEXT("y1"), Allee.Y1);
-		Allee.Demi = Nombre(**Bloc, TEXT("demi"), Allee.Demi); Allee.Bord = Nombre(**Bloc, TEXT("bord"), Allee.Bord); Allee.Z = Nombre(**Bloc, TEXT("z"), Allee.Z);
-	}
-	PoserBoites(*Donnees);          // tout de suite : le menu peut poser le joueur sur un ponton ou un plancher
-	if (bEtale) Precharger(*Donnees);
-	PoserDecor(*Donnees);
-	PoserVie(*Donnees);
-	PoserAutos(*Donnees);
-	Etaler([this, D0]
-	{
-		UWorld& Carte = *GetWorld();
-		FActorSpawnParameters Jetable; Jetable.ObjectFlags |= RF_Transient;
-		MpcVille = Actif<UMaterialParameterCollection>(TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
-		if (!Zone.bMonde)          // sur sa carte, le ciel de la zone ; dans la grande carte, on n'y touche pas
-		{
-			for (TActorIterator<ADirectionalLight> It(&Carte); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
-			for (TActorIterator<ASkyLight> It(&Carte); It; ++It) Ciel = It->GetLightComponent();
-			for (TActorIterator<AExponentialHeightFog> It(&Carte); It; ++It) Brume = It->GetComponent();
-			for (TActorIterator<ASkyAtmosphere> It(&Carte); It; ++It) Atmo = It->GetComponent();
-			for (TActorIterator<AStaticMeshActor> It(&Carte); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
-		}
-		Etalon = Carte.SpawnActor<APostProcessVolume>(Jetable);
-		Etalon->bUnbound = true;
-		if (Zone.bMonde) Etalon->BlendWeight = 0.f;
-		if (!Zone.bMonde)
-			if (UMaterialInterface* M = Actif<UMaterialInterface>(TEXT("/Game/Fleuve/Materiaux/M_FCouchant.M_FCouchant"))) Couchant = UMaterialInstanceDynamic::Create(M, this);
-		// le niveau de l'eau que le couchant laisse rouge
-		if (Couchant) Couchant->SetScalarParameterValue(TEXT("NiveauEau"), float(EauZ * 100.0));
-		Carte.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; Carte.InsertPostProcessVolume(Etalon);
-		if (Zone.bMonde)
-		{
-			Ombrage = Carte.SpawnActor<APostProcessVolume>(Jetable);
-			Ombrage->bUnbound = true;
-			Carte.RemovePostProcessVolume(Ombrage); Ombrage->Priority = 0.69f; Carte.InsertPostProcessVolume(Ombrage);
-		}
-		if (UGameViewportClient* V = Carte.GetGameViewport())
-		{
-			SAssignNew(Ecran, SVCFleuveEcran, this);
-			V->AddViewportWidgetContent(Ecran.ToSharedRef(), 25);
-		}
-		if (!Dossier.IsEmpty())
-		{
-			if (TSharedPtr<FJsonObject> Vj = Json(FPaths::ProjectDir() / TEXT("Data/fleuve/vues.json")); Vj.IsValid())
-				for (const auto& E : Vj->GetArrayField(TEXT("vues")))
-				{
-					const auto Q = E->AsObject();
-					FVue& X = Vues.AddDefaulted_GetRef();
-					X.Nom = Texte(*Q, TEXT("nom")); X.P = V3(Q->GetArrayField(TEXT("p"))); X.Action = Texte(*Q, TEXT("action"));
-					X.Cap = float(Nombre(*Q, TEXT("cap"))); X.Tangage = float(Nombre(*Q, TEXT("tangage"))); X.Heure = float(Nombre(*Q, TEXT("heure"), 10));
-					X.Champ = float(Nombre(*Q, TEXT("champ"), 75)); X.Duree = float(Nombre(*Q, TEXT("duree"), 5)); X.Pluie = float(Nombre(*Q, TEXT("pluie"), -1)); X.Bateau = Nombre(*Q, TEXT("bateau"), -1e9);
-				}
-			FString Seules;
-			if (FParse::Value(FCommandLine::Get(), TEXT("VCFleuveVues="), Seules, false))
-			{
-				TArray<FString> N; Seules.ParseIntoArray(N, TEXT(","));
-				Vues.RemoveAll([&](const FVue& X) { return !N.Contains(X.Nom); });
-			}
-		}
-		int32 NbCopies = 0;
-		for (const auto& P : Ism) NbCopies += P.Value->GetInstanceCount();
-		UE_LOG(LogVCFleuve, Display, TEXT("route du fleuve posée en %.2f s : %d lots, %d copies, %d bêtes, %d lampes, %d voitures"), FPlatformTime::Seconds() - D0, Ism.Num(), NbCopies, Betes.Num(), Lampes.Num(), Autos.Num());
-	});
-}
-
-// les maillages, personnages et sons de la zone, chargés en tâche de fond avant la pose (grande carte)
-void UVCFleuveSousSysteme::Precharger(const FJsonObject& O)
-{
-	TArray<FSoftObjectPath> L;
-	auto Ajoute = [&L](const FString& Chemin) { L.AddUnique(FSoftObjectPath(Chemin)); };
-	auto Personne = [&Ajoute](const FString& N) { if (!N.IsEmpty()) Ajoute(FString::Printf(TEXT("/Game/Passants/Personnages/%s/SKM_%s_v0.SKM_%s_v0"), *N, *N, *N)); };
-	auto Bete = [&Ajoute](const FString& E) { if (!E.IsEmpty()) Ajoute(FString::Printf(TEXT("/Game/Animaux/%s/SK_%s.SK_%s"), *E, *E, *E)); };
-	const TSharedPtr<FJsonObject>* C;
-	if (O.TryGetObjectField(TEXT("copies"), C))
-		for (const auto& Paire : (*C)->Values) Ajoute(Ressource(FString(*Paire.Key)));
-	for (const TCHAR* N : { TEXT("aigrette_vol"), TEXT("luciole"), TEXT("vautour"), TEXT("fv_vapeur"), TEXT("fv_vapeur_roue") }) Ajoute(Ressource(N));
-	for (const auto& E : Liste(O, TEXT("gens")))
-	{
-		const auto Q = E->AsObject();
-		Personne(Texte(*Q, TEXT("perso")));
-		if (const FString Chaise = Texte(*Q, TEXT("chaise")); !Chaise.IsEmpty()) Ajoute(Ressource(Chaise));
-	}
-	for (const auto& E : Liste(O, TEXT("marcheurs"))) { const auto Q = E->AsObject(); Personne(Texte(*Q, TEXT("perso"))); Bete(Texte(*Q, TEXT("chien"))); }
-	for (const auto& E : Liste(O, TEXT("chiens"))) Bete(Texte(*E->AsObject(), TEXT("espece")));
-	Bete(TEXT("mouette"));
-	for (const auto& E : Liste(O, TEXT("betes"))) Ajoute(Ressource(Texte(*E->AsObject(), TEXT("m"))));
-	for (const auto& E : Liste(O, TEXT("sons")))
-	{
-		const FString N = Texte(*E->AsObject(), TEXT("nom"));
-		Ajoute(FString::Printf(TEXT("/Game/Sons/%s.%s"), *N, *N));
-	}
-	Prepare = UAssetManager::GetStreamableManager().RequestAsyncLoad(MoveTemp(L));
-}
-
-void UVCFleuveSousSysteme::Etaler(TFunction<void()> F)
-{
-	if (bEtale) AFaire.Add(MoveTemp(F));
-	else F();
-}
-
-void UVCFleuveSousSysteme::ParElement(const FJsonObject& O, const TCHAR* Nom, TFunction<void(const TSharedPtr<FJsonValue>&)> F)
-{
-	for (const TSharedPtr<FJsonValue>& E : Liste(O, Nom)) Etaler([F, E] { F(E); });
-}
-
-// les étapes de pose qui tiennent dans le budget de l'image (une au moins)
-void UVCFleuveSousSysteme::Avancer(double Budget)
-{
-	if (Prepare.IsValid() && Prepare->IsLoadingInProgress()) return;
-	const double Fin = FPlatformTime::Seconds() + Budget;
-	do
-	{
-		const TFunction<void()> F = MoveTemp(AFaire[Rang++]);
-		F();
-	}
-	while (Rang < AFaire.Num() && FPlatformTime::Seconds() < Fin);
-	if (Rang >= AFaire.Num()) { AFaire.Empty(); Rang = 0; }
-}
-
-// les porteurs d'une zone retirée sont vidés composant par composant, puis détruits
-void UVCFleuveSousSysteme::Vider(double Budget)
-{
-	const double Fin = FPlatformTime::Seconds() + Budget;
-	while (ARetirer.Num() && FPlatformTime::Seconds() < Fin)
-	{
-		if (AActor* A = ARetirer.Last().Get())
-		{
-			TArray<UActorComponent*> Morceaux;
-			A->GetComponents(Morceaux);
-			for (UActorComponent* C : Morceaux)
-				if (C != A->GetRootComponent())
-				{
-					C->DestroyComponent();
-					if (FPlatformTime::Seconds() >= Fin) return;
-				}
-			A->Destroy();
-		}
-		ARetirer.Pop();
-	}
-}
-
-void UVCFleuveSousSysteme::Retirer()
-{
-	UWorld* W = GetWorld();
-	if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
-	Ecran.Reset();
-	if (Prepare.IsValid())
-	{
-		if (Prepare->IsLoadingInProgress()) Prepare->CancelHandle(); else Prepare->ReleaseHandle();
-		Prepare.Reset();
-	}
-	AFaire.Empty(); Rang = 0; Donnees.Reset();
-	for (TArray<FVCFleuveSon>* L : { &Sons, &Fonds })
-		for (FVCFleuveSon& S : *L)
-			if (S.C.IsValid()) S.C->Stop();
-	for (FVCFleuveAuto& A : Autos) A.V.Reset();
-	Trafic.V.Reset();
-	if (Etalon) Etalon->Destroy();
-	if (Ombrage) Ombrage->Destroy();
-	if (Porteur) ARetirer.Emplace(Porteur.Get());
-	if (Vapeur) ARetirer.Emplace(Vapeur.Get());
-	if (Nappes) ARetirer.Emplace(Nappes.Get());
-	Porteur = nullptr; Vapeur = nullptr; Nappes = nullptr; Etalon = nullptr; Ombrage = nullptr;
-	Ism.Empty(); Lampes.Empty(); Lieux.Empty(); Maisons.Empty(); Brumes.Empty(); Fixes.Empty(); Marcheurs.Empty(); Mouettes.Empty(); Vautours.Empty();
-	Bandes.Empty(); Betes.Empty(); Lucioles.Empty(); Autos.Empty(); Passages.Empty(); Sons.Empty(); Fonds.Empty(); Route.Empty();
-	Trafic = FVCFleuveAuto(); TraficS = 0.0; TraficSens = 1; TraficV = 0.f;
-	NuitEcrite = -1.f; Dedans = 0.f; Voute = 0.f; InviteF.Reset();
-	UE_LOG(LogVCFleuve, Display, TEXT("route du fleuve retirée (le joueur est loin)"));
-}
-
-void UVCFleuveSousSysteme::Deinitialize()
-{
-	if (UWorld* W = GetWorld()) if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
-	Ecran.Reset();
-	AFaire.Empty();
-	if (Prepare.IsValid())
-	{
-		if (Prepare->IsLoadingInProgress()) Prepare->CancelHandle(); else Prepare->ReleaseHandle();
-		Prepare.Reset();
-	}
-	for (FVCFleuveAuto& A : Autos) A.V.Reset();
-	Trafic.V.Reset();
-	Super::Deinitialize();
-}
-
+// ------------------------------------------------------------------ boucle
 void UVCFleuveSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	UWorld* W = GetWorld();
-	if (!W->HasBegunPlay()) return;
-	if (Zone.bMonde)          // posée à l'approche, retirée au loin, le tout sur plusieurs images
-	{
-		Vider(0.002);
-		const APlayerController* Qui = W->GetFirstPlayerController();
-		const APawn* Pion = Qui ? Qui->GetPawn() : nullptr;
-		if (!Pion) return;
-		const FVector Ou = Pion->GetActorLocation();
-		const double D = Zone.Distance(Ou);
-		if (!Porteur && !bIllisible && D < Zone.Rayon) Poser();
-		// une voiture d'ici emmenée ailleurs reste tant qu'on est auprès d'elle
-		else if (Porteur && D > Zone.Rayon + 200.0 && AuVolant == INDEX_NONE && Dossier.IsEmpty()
-			&& !Autos.ContainsByPredicate([&Ou](const FVCFleuveAuto& A) { return A.V && FVector::Dist2D(A.V->Position(), Ou) < 30000.0; })) Retirer();
-		if (AFaire.Num()) { Avancer(D < 150.0 ? 0.03 : 0.004); return; }
-	}
-	if (!Porteur) return;
+	if (!Suivre(Dt)) return;
 	Dt = FMath::Min(Dt, 0.1f);
-	Horloge += Dt;
-	PC = W->GetFirstPlayerController();
-	Perso = PC.IsValid() ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
-	if (!PC.IsValid() || !PC->PlayerCameraManager) return;
 	TickEssai(Dt);
 	TickEssaiDepart(Dt);
 	TickHeure(Dt);
@@ -1435,7 +914,7 @@ void UVCFleuveSousSysteme::Tick(float Dt)
 	Recaler(Dt);
 	TickTrafic(Dt);
 	TickVie(Dt);
-	TickVapeur(Dt, Perso.IsValid() ? Plan(Perso->GetActorLocation()) : FVector::ZeroVector);
+	TickVapeur(Dt);
 	TickLieux(Dt);
 	TickSons(Dt);
 }
@@ -1462,7 +941,7 @@ void UVCFleuveSousSysteme::TickEssaiDepart(float Dt)
 	if (Etape == 2 && TDepart >= 12.f)
 	{
 		Etape = 3; TDepart = 0.f;
-		const FVCFleuvePassage& P = Passages[0];
+		const FVCPassage& P = Passages[0];
 		Perso->TeleportTo(Ue(P.P.X, P.P.Y, Sol(P.P.X, P.P.Y, 8.0) + 1.1), FRotator(0, 180, 0), false, true);
 		PC->SetControlRotation(FRotator(-8.f, 180, 0));
 	}
@@ -1474,79 +953,20 @@ void UVCFleuveSousSysteme::TickEssaiDepart(float Dt)
 	else if (Etape == 3 && TDepart >= 6.f) { Etape = 4; Voyager(Passages[0]); }
 }
 
-// ------------------------------------------------------------------ essai automatique : captures et mesures
-void UVCFleuveSousSysteme::TickEssai(float Dt)
+// ------------------------------------------------------------------ essai automatique : vues propres à la route
+bool UVCFleuveSousSysteme::PoserVue(const FVCVue& X)
 {
-	if (Dossier.IsEmpty() || Horloge < 16.0 || !Vues.Num() || !Perso.IsValid()) return;
-#if WITH_EDITOR
-	// en « -game » sur le contenu non cuit : pas de capture tant que des matières ou des maillages se préparent (5 minutes au plus)
-	if (IVue < 0 && Horloge < 300.f && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) return;
-#endif
-	TVue += Dt;
-	TPose += Dt;
-	auto Pose = [&](int32 k)
+	if (AuVolant != INDEX_NONE) Descendre();
+	if (X.Bateau > -1e8) VapeurX = X.Bateau;
+	if (X.Action.IsEmpty()) return false;          // caméra libre
+	VueJoueur(X);
+	if (X.Action == TEXT("conduit"))
 	{
-		if (AuVolant != INDEX_NONE) Descendre();
-		IVue = k; TVue = 0.f; TPose = 0.f; SommeDt = SommeGpu = 0.f; NbDt = 0; bPris = false;
-		const FVue& X = Vues[k];
-		if (X.Bateau > -1e8) VapeurX = X.Bateau;
-		ReglerHeure(X.Heure);
-		if (X.Pluie >= 0.f)          // indice dans Data/meteo.json ; pas enregistré comme choix du joueur
-			if (UVCMeteoSousSysteme* M = UVCMeteoSousSysteme::Obtenir(this)) M->Choisir(int32(X.Pluie), true, false);
-		if (X.Action.IsEmpty())          // caméra libre ; le promeneur, caché, attend derrière pour que l'ombre et le chargement suivent
-		{
-			if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
-			Cam->GetCameraComponent()->SetFieldOfView(X.Champ); Cam->GetCameraComponent()->bConstrainAspectRatio = false;
-			Cam->SetActorLocationAndRotation(Monde(X.P.X, X.P.Y, X.P.Z), FRotator(X.Tangage, Zone.Lacet(-X.Cap), 0));
-			Perso->SetActorHiddenInGame(true);
-			TArray<AActor*> Enfants; Perso->GetAttachedActors(Enfants, true, true);
-			for (AActor* E : Enfants) E->SetActorHiddenInGame(true);
-			Perso->GetCharacterMovement()->DisableMovement();
-			Perso->SetActorEnableCollision(false);
-			Perso->SetActorLocation(Monde(X.P.X, X.P.Y, X.P.Z) - FRotator(0, Zone.Lacet(-X.Cap), 0).Vector() * 300.0);
-			PC->SetViewTarget(Cam);
-			return;
-		}
-		Perso->SetActorHiddenInGame(false);
-		TArray<AActor*> Enfants; Perso->GetAttachedActors(Enfants, true, true);
-		for (AActor* E : Enfants) E->SetActorHiddenInGame(false);
-		Perso->SetActorEnableCollision(true);
-		Perso->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-		PC->SetViewTarget(Perso.Get());
-		PC->SetControlRotation(FRotator(X.Tangage ? X.Tangage : -9.f, Zone.Lacet(-X.Cap), 0));
-		Perso->TeleportTo(Monde(X.P.X, X.P.Y, X.P.Z + 0.95), FRotator(0, Zone.Lacet(-X.Cap), 0), false, true);
-		if (X.Action == TEXT("conduit"))
-		{
-			double Mieux = 1e12; int32 q = INDEX_NONE;
-			for (int32 i = 0; i < Autos.Num(); ++i) if (const double D = FVector::Dist2D(Autos[i].V->Position(), Monde(X.P.X, X.P.Y, 0)); D < Mieux) { Mieux = D; q = i; }
-			if (q != INDEX_NONE) Monter(q);
-		}
-	};
-	if (IVue < 0) { PC->ConsoleCommand(TEXT("DisableAllScreenMessages")); Pose(0); return; }
-	const FVue& X = Vues[IVue];
-	if (X.Action == TEXT("marche"))
-	{
-		Perso->AddMovementInput(FRotator(0, Zone.Lacet(-X.Cap), 0).Vector(), 1.f);
-		if (int32(TPose) != int32(TPose - Dt))
-		{
-			const FVector P = Plan(Perso->GetActorLocation());
-			UE_LOG(LogVCFleuve, Display, TEXT("essai %s %.0f s : joueur %.2f %.2f %.2f"), *X.Nom, TPose, P.X, P.Y, P.Z);
-		}
+		double Mieux = 1e12; int32 q = INDEX_NONE;
+		for (int32 i = 0; i < Autos.Num(); ++i) if (const double D = FVector::Dist2D(Autos[i].V->Position(), Monde(X.P.X, X.P.Y, 0)); D < Mieux) { Mieux = D; q = i; }
+		if (q != INDEX_NONE) Monter(q);
 	}
-	if (TVue > X.Duree * 0.5f && !bPris) { SommeDt += FApp::GetDeltaTime(); SommeGpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()); ++NbDt; }
-	if (TVue > X.Duree && !bPris)
-	{
-		bPris = true;
-		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + TEXT(".png")), true, false);
-		const FVector P = Plan(AuVolant != INDEX_NONE ? Autos[AuVolant].V->Position() : Perso->GetActorLocation());
-		Mesures += FString::Printf(TEXT("%s\t%.1f ms\tGPU %.1f ms\tjoueur %.2f %.2f %.2f\n"), *X.Nom, 1000.f * SommeDt / FMath::Max(1, NbDt), SommeGpu / FMath::Max(1, NbDt), P.X, P.Y, P.Z);
-		FFileHelper::SaveStringToFile(Mesures, *(Dossier / TEXT("mesures.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
-		return;
-	}
-	if (bPris && TVue > X.Duree + 0.6f)
-	{
-		if (IVue + 1 < Vues.Num()) { Pose(IVue + 1); return; }
-		UE_LOG(LogVCFleuve, Display, TEXT("essai fini"));
-		FPlatformMisc::RequestExit(false, TEXT("VCFleuve"));
-	}
+	return true;
 }
+
+FVector UVCFleuveSousSysteme::PositionEssai() const { return AuVolant != INDEX_NONE ? Autos[AuVolant].V->Position() : Super::PositionEssai(); }
