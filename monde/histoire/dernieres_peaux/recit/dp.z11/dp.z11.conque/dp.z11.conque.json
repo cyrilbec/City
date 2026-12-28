@@ -1,0 +1,197 @@
+{
+ "format": 1,
+ "id": "dp.z11.conque",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z11",
+ "enfants": [],
+ "titre": "Trois coups longs",
+ "resume": "À la passerelle de la lagune, on hèle les barques à la conque. {abel} souffle ce qu'il croit avoir entendu, et la lagune arrive.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_11",
+ "lieux": [
+  "z11_passerelle_conque",
+  "z11_boutique_barque"
+ ],
+ "personnages": [
+  "abel",
+  "femme_conque",
+  "epicier_barque"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c4.7"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "à pied sur la passerelle et les planches, sans barque à soi"
+ },
+ "sources": [
+  "bible, section 3 (sa maladresse hors des eaux qu'il a connues ; il ne sait pas se servir d'un téléphone) ; section 11 (le courant n'a plus cours : une année donnée ou une journée)",
+  "carte : z11_passerelle_conque (on y hèle les cabanes flottantes, quelqu'un attend avec un sac de farine), z11_boutique_barque"
+ ],
+ "a_verifier": [
+  "Signaux à la conque dans les passes : leur existence comme code ; les sonneries proposées ici sont inventées."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La femme au sac de farine (assise, patiente), l'épicier à la barque, voisins avec seaux et gaffes, une accoucheuse et son panier.",
+   "fait_quand": "Chaque équipage se reconnaît de loin à ce qu'il apporte."
+  },
+  {
+   "metier": "son",
+   "quoi": "Conque : coup court, coup long, et quatre sonneries complètes entendues au loin.",
+   "fait_quand": "Le testeur reproduit une sonnerie après l'avoir entendue deux fois."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Entrée d'un code par pressions courtes et longues ; arrivées selon ce qui a été soufflé ; chaque équipage reste jusqu'à ce qu'il soit satisfait.",
+   "fait_quand": "Aucune combinaison ne reste sans réponse ni ne bloque."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} souffle, les joues pleines, recommence ; barques à la perche qui se gênent au ponton ; la femme ne bouge pas.",
+   "fait_quand": "Quatre passes."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Héler une barque.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z11_passerelle_conque",
+   "rayon_m": 30,
+   "detail": "Une conque sur un poteau, un banc, une femme assise avec un sac de farine qui ne regarde que l'eau."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "À midi, des coups de conque qui se répondent d'un bord à l'autre de la lagune, jamais pareils.",
+    "depuis": "toute la lagune",
+    "portee_m": 900
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Un sac de farine tout blanc sur un banc, au bout des planches.",
+    "depuis": "le sentier",
+    "portee_m": 100
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Il faut de quoi manger et personne ne vient à pied jusqu'ici.",
+    "depuis": "le bord"
+   }
+  ],
+  "ce_qui_se_passe": "1. Demander à la femme comment on appelle ; elle montre la conque et dit « comme tout le monde ».\n2. Écouter les réponses au loin et souffler à son tour : un long, on vient chercher ; deux courts, on achète ; trois longs, un sinistre.\n3. Recevoir ce qu'on a demandé : l'épicier qui veut vendre, les voisins avec leurs seaux, l'accoucheuse.\n4. Devant chacun, payer ce que son signal promettait (une journée à décharger, un café à faire) ou dire la chose telle qu'elle est.\n5. Apprendre la sonnerie qui renvoie les gens : la femme ne la donne qu'à celui qui porte son sac chez elle.\n6. Sonner la fin, ou les laisser s'installer.",
+  "issues": [
+   {
+    "id": "renvoyes",
+    "titre": "La bonne sonnerie",
+    "comment": "Porter la farine, apprendre la fin d'alerte et la souffler juste.",
+    "effets": [
+     {
+      "ecrit": "dt_conque",
+      "valeur": "renvoyes"
+     }
+    ],
+    "prix": "Une heure de sac sur l'épaule au soleil. L'épicier retient le visage.",
+    "suites": [
+     {
+      "ou": "dp.z12",
+      "quoi": "Sur la levée, deux charretiers : un vieux, dans les passes, a fait sortir toute la lagune pour un kilo de rien ; l'autre assure qu'il en a fait sortir deux."
+     }
+    ],
+    "phrase_abel": "J'ai appelé. Ils sont venus. Ça marche."
+   },
+   {
+    "id": "souper",
+    "titre": "Tout le monde reste",
+    "comment": "Ne rien renvoyer et nourrir la compagnie.",
+    "effets": [
+     {
+      "ecrit": "dt_conque",
+      "valeur": "souper"
+     }
+    ],
+    "prix": "Une année donnée à l'épicier, avec son étiquette, ou la journée du lieu à couper le bois pour la soupe.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au port, l'épicier de la barque le reconnaît et le présente comme « la conque » ; il lui fait un prix, plus cher."
+     }
+    ],
+    "phrase_abel": "Puisque vous êtes là."
+   },
+   {
+    "id": "parti",
+    "titre": "Il s'en va le long des planches",
+    "comment": "Quitter la passerelle pendant que les barques accostent.",
+    "effets": [
+     {
+      "ecrit": "dt_conque",
+      "valeur": "parti"
+     }
+    ],
+    "prix": "La femme porte son sac seule et explique à huit personnes à quoi il ressemblait.",
+    "suites": [
+     {
+      "ou": "dp.z12",
+      "quoi": "Sur la levée, on parle d'un vieux qui sonne au feu dans les passes et s'en va à pied."
+     }
+    ],
+    "phrase_abel": "Je regarde le pays."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne touche pas à la conque",
+    "comment": "Passer sans souffler.",
+    "effets": [],
+    "prix": "La femme attend le coup de midi."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "avant_les_cabanes",
+    "si": {
+     "pas_fait": "dp.c4.10"
+    },
+    "quoi": "La sonnerie n'amène que l'épicier et des gens des séchoirs et des vergers ; personne de {lieu:cabanes} ne paraît. La vieille du fil ne répond à la conque dans aucun cas."
+   }
+  ],
+  "echec": "Une sonnerie ratée amène un équipage de plus ; il n'y a pas d'autre échec.",
+  "recompense": "Un repas et une histoire. Aucune pirogue n'est prêtée ni louée : le passage reste celui du fil.",
+  "ce_que_le_monde_retient": [
+   "La variable dt_conque ; le surnom que les barques lui donnent."
+  ],
+  "sauvegarde": "Reprise à la conque.",
+  "a_transmettre": [
+   {
+    "a": "dp.z12",
+    "quoi": "Selon dt_conque : la nouvelle des charretiers, entendue deux fois."
+   },
+   {
+    "a": "dp.z16",
+    "quoi": "Si dt_conque vaut « souper » : l'épicier au port."
+   }
+  ]
+ }
+}

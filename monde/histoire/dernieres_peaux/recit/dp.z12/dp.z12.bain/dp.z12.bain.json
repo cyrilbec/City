@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "id": "dp.z12.bain",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z12",
+ "enfants": [],
+ "titre": "Le jour du bain",
+ "resume": "Toutes les vaches de la côte passent à la fosse contre la tique. Celle d'une famille propriétaire d'un seul arpent est près de son terme, et la femme demande à {abel} s'il sait faire marcher une bête sans qu'on l'entende.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_12",
+ "lieux": [
+  "z12_bac_tiques",
+  "f12_11",
+  "z12_batture_saules"
+ ],
+ "personnages": [
+  "abel",
+  "proprietaire_arpent",
+  "gardien_bain"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c5.3"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_de_poursuite"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "à pied de la fosse à l'arpent, puis de nuit, la vache au licol, jusqu'aux saules de la batture"
+ },
+ "sources": [
+  "bible, section 2 (lire et effacer une trace) ; section 7, chapitre 5 (les peaux ne servent à rien ici)",
+  "carte : z12_bac_tiques (les bêtes doivent y passer : la fièvre du bétail l'exige), f12_11 (famille noire propriétaire d'un étroit arpent entre deux grandes plantations), z12_batture_saules"
+ ],
+ "a_verifier": [
+  "Campagne contre la tique du bétail en Louisiane : bains à l'arsenic obligatoires, fréquence, amendes, quarantaines, état en 1926 dans les paroisses du fleuve.",
+  "Risque réel du bain pour une vache près de son terme ou affaiblie."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La propriétaire (chapeau de paille, licol de corde), le gardien du bain (liste, pot de peinture, homme du pays sans uniforme).",
+   "fait_quand": "Le gardien n'a rien d'un méchant : il fait son compte."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La fosse et ses couloirs, l'arpent entre deux murs de canne, l'abri de saules.",
+   "fait_quand": "On voit la fosse du champ voisin."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Vache qui refuse, plonge, sort en tremblant ; {abel} dans la fosse la tête de la bête contre l'épaule ; marche au licol, traces effacées à la branche.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Bruit et empreintes d'une bête menée ; aucun poursuivant, seul le compte du matin.",
+   "fait_quand": "La cache réussit ou échoue sur les traces laissées, jamais sur un tirage."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Voir pour la vache.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z12_bac_tiques",
+   "rayon_m": 60,
+   "detail": "Dans la file, une femme demande qu'on passe sa vache après qu'elle aura vêlé ; le gardien montre sa liste."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des meuglements en série et une voix qui compte.",
+    "depuis": "la route",
+    "portee_m": 500
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des vaches tachées d'un trait de peinture, et une seule qui repart sans.",
+    "depuis": "le chemin",
+    "portee_m": 80
+   },
+   {
+    "moyen": "vient_au_joueur",
+    "quoi": "La femme le rattrape au bout du couloir et demande son pas, pas son nom."
+   }
+  ],
+  "ce_qui_se_passe": "1. Regarder la bête : le flanc lourd, les jambes faibles.\n2. Entendre le gardien : une seule bête non passée et toute la côte peut être mise en quarantaine, les bêtes des autres comprises.\n3. Choisir avec la femme, qui veut la cacher et demande ce qu'il ferait ; il ne sait pas dire ce qu'il veut à quelqu'un qui le regarde.\n4. Selon le choix : descendre dans la fosse avec la vache, ou la mener de nuit aux saules et effacer le chemin.\n5. Au matin, être là ou non quand le gardien vient recompter.",
+  "issues": [
+   {
+    "id": "bain",
+    "titre": "À la fosse",
+    "comment": "La convaincre et passer la vache en lui tenant la tête.",
+    "effets": [
+     {
+      "ecrit": "rf_bain",
+      "valeur": "bain"
+     }
+    ],
+    "prix": "La vache sort debout, avorte dans la semaine et ne donne plus de lait : c'était le lait de la maison et le veau qu'on devait vendre. La côte reste libre.",
+    "suites": [
+     {
+      "ou": "dp.z10",
+      "quoi": "Au marché de {lieu:b_trois_chenes}, la femme achète du lait à une autre ; elle ne le salue pas."
+     }
+    ],
+    "phrase_abel": "Elle est debout."
+   },
+   {
+    "id": "cachee",
+    "titre": "Aux saules",
+    "comment": "La mener sur la batture, effacer les traces et dire au gardien qu'il n'a rien vu.",
+    "effets": [
+     {
+      "ecrit": "rf_bain",
+      "valeur": "cachee"
+     }
+    ],
+    "prix": "La vache vêle dans les saules. La semaine d'après le voisin trouve des tiques : la côte est close, plus une bête ne sort, les laitières de dix familles comprises.",
+    "suites": [
+     {
+      "ou": "dp.c5.10",
+      "quoi": "Sur le ponton du bac, on refoule un attelage de vaches : « toute la côte est en quarantaine, pour une bête qu'on a pas trouvée »."
+     }
+    ],
+    "phrase_abel": "J'ai rien entendu passer."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Ce n'est pas sa vache",
+    "comment": "Passer son chemin.",
+    "effets": [],
+    "prix": "La femme repart avec la bête et le gardien note son nom."
+   }
+  ],
+  "variantes": [],
+  "echec": "Des traces oubliées mènent le gardien aux saules : la vache passe au bain le matin, devant {abel}, avec une amende pour la femme en plus.",
+  "recompense": "Un pot de figues ou un souper. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_bain ; la vache dans le pré ou non ; la quarantaine."
+  ],
+  "sauvegarde": "Reprise à la fosse, puis à la tombée du jour.",
+  "a_transmettre": [
+   {
+    "a": "dp.c5.10",
+    "quoi": "Si rf_bain vaut « cachee » : le bétail refoulé au bac ; rien ne change au passage {de abel}."
+   },
+   {
+    "a": "dp.z10",
+    "quoi": "Si rf_bain vaut « bain » : la femme au marché."
+   }
+  ]
+ }
+}

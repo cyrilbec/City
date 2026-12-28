@@ -4,20 +4,35 @@
  "niveau": "chapitre",
  "sorte": "zone_libre",
  "parent": "dp",
- "enfants": [],
+ "enfants": [
+  "dp.z10.mousse",
+  "dp.z10.tortues",
+  "dp.z10.bois"
+ ],
  "titre": "Hors du fil : Bayou",
  "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
-  "Écrire les 3 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_10",
- "lieux": [],
+ "lieux": [
+  "z10_ramasseurs_mousse",
+  "z10_magasin_flottant",
+  "z10_parc_tortues",
+  "pilotis",
+  "h_vieille_rive",
+  "z10_chemins_grumes"
+ ],
  "personnages": [
-  "abel"
+  "abel",
+  "ramasseuse_mousse",
+  "patron_chaland",
+  "pecheur_tortues",
+  "constructeur_pirogues"
  ],
  "conditions": [],
  "effets": [],

@@ -1,0 +1,211 @@
+{
+ "format": 1,
+ "id": "dp.z10.mousse",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z10",
+ "enfants": [],
+ "titre": "Le poids de la mousse",
+ "resume": "Au séchoir à mousse, la bascule du chaland-magasin donne les quatre cinquièmes du poids, et les balles de la famille sont mouillées au cœur. Le patron demande à l'étranger si sa bascule est juste.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_10",
+ "lieux": [
+  "z10_ramasseurs_mousse",
+  "z10_magasin_flottant"
+ ],
+ "personnages": [
+  "abel",
+  "ramasseuse_mousse",
+  "patron_chaland"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c6.5"
+  },
+  {
+   "pas_fait": "dp.c6.13"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 25,
+  "trajet": "à pied par le bourrelet jusqu'au séchoir, puis en barque à la perche jusqu'au chaland"
+ },
+ "sources": [
+  "bible, section 2 (il sait porter au collier, il ne ment pas sur une peau) ; section 3 (le troc est le système de parole) ; section 13 (rien n'est ajouté à la carte)",
+  "carte : z10_ramasseurs_mousse (familles noires et créoles qui vendent au poids), z10_magasin_flottant (mardi et vendredi, une trompe)"
+ ],
+ "a_verifier": [
+  "Prix de la mousse au poids, durée du rouissage et du séchage, achat par les épiciers en barque en 1926.",
+  "Forme des bascules de chaland et façon de les fausser."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La cheffe de la famille (fourche, manches retroussées) et le patron du chaland (tablier, carnet à couverture noire).",
+   "fait_quand": "On les voit travailler avant de les entendre."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Tas de mousse à trois états, presse à balles, chaland à auvent avec sa bascule et ses sacs marqués de leur poids.",
+   "fait_quand": "Le poids imprimé sur un sac et le chiffre de la bascule se lisent dans le même plan."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} charge une balle au collier, la soupèse, la pose sur la bascule ; femmes à la perche à crochet.",
+   "fait_quand": "Quatre passes, vues sous deux angles ; une balle lestée se porte visiblement autrement."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Poids des balles perceptible à la marche (souffle, pas) sans chiffre à l'écran.",
+   "fait_quand": "Le testeur désigne la balle mouillée sans indication."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Charger la mousse.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z10_ramasseurs_mousse",
+   "rayon_m": 40,
+   "detail": "Le chaland est amarré au séchoir ; une femme et le patron regardent la même aiguille sans rien dire."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "La trompe du chaland, puis des voix qui montent sur des chiffres.",
+    "depuis": "les chenaux voisins",
+    "portee_m": 400
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Des écheveaux de mousse noire à la dérive, de plus en plus serrés.",
+    "depuis": "le chenal",
+    "portee_m": 80
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Du tabac : dans le marais, le chaland est seul à en vendre."
+   }
+  ],
+  "ce_qui_se_passe": "1. Prendre la journée qu'offre la famille et descendre les balles dans le chaland.\n2. Sentir au collier qu'une balle pèse comme du bois vert : le cœur est mouillé et lesté de vase.\n3. Au bord, voir passer sur la bascule un sac du patron, dont le poids est imprimé : il en manque un cinquième.\n4. Le patron, à qui ce vieux a l'air d'un homme qui ne triche pas, lui demande de dire si la bascule est juste ; la femme le regarde.\n5. Répondre avant que la balle suivante soit au crochet.",
+  "issues": [
+   {
+    "id": "bascule",
+    "titre": "La bascule ment",
+    "comment": "Dire le poids du sac et ce que l'aiguille en fait.",
+    "effets": [
+     {
+      "ecrit": "by_mousse",
+      "valeur": "bascule"
+     }
+    ],
+    "prix": "Le patron ouvre les balles devant tout le monde, trouve la vase, vire de bord et dit qu'il ne remontera plus : les camps du fond n'ont plus de magasin ni de crédit, la famille plus d'acheteur.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Chez un matelassier, une nouvelle entendue deux fois : le chaland du marais vend son fonds au marché et ne fait plus sa tournée."
+     }
+    ],
+    "phrase_abel": "Cinquante, c'est écrit dessus."
+   },
+   {
+    "id": "mouillee",
+    "titre": "La mousse est mouillée",
+    "comment": "Fendre une balle devant le patron, sans un mot sur la bascule.",
+    "effets": [
+     {
+      "ecrit": "by_mousse",
+      "valeur": "mouillee"
+     }
+    ],
+    "prix": "Le patron rabat un quart sur toute la saison et continue de venir avec la même bascule. La femme reprend sa fourche et ne paie pas la journée.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Une charretière dit que les familles de la mousse vendent cette année au rabais, « depuis qu'un vieux a mis le couteau dans une balle »."
+     }
+    ],
+    "phrase_abel": "Elle est verte dedans."
+   },
+   {
+    "id": "les_deux",
+    "titre": "Les deux, tout haut",
+    "comment": "Dire la bascule et la vase dans la même phrase.",
+    "effets": [
+     {
+      "ecrit": "by_mousse",
+      "valeur": "les_deux"
+     }
+    ],
+    "prix": "Le marché casse. Le patron reviendra avec un peson juste et ouvrira désormais toutes les balles de tous les camps, une matinée perdue à chaque passage ; il réclame à la femme, tout de suite, ce qu'elle a à son cahier.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, on dit que le chaland pèse juste maintenant, et qu'il y a au marais une famille à qui plus personne ne prête un sac."
+     }
+    ],
+    "phrase_abel": "Votre bascule triche. Sa mousse aussi."
+   },
+   {
+    "id": "juste",
+    "titre": "« Elle est juste. »",
+    "comment": "Mentir sur le poids.",
+    "effets": [
+     {
+      "ecrit": "by_mousse",
+      "valeur": "juste"
+     }
+    ],
+    "prix": "Rien ne change : elle continue de mouiller, il continue de rogner. La femme a vu qu'il avait vu.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au port, une balle de mousse moisie est jetée à l'eau par un commis qui maudit les gens du marais."
+     }
+    ],
+    "phrase_abel": "Elle pèse ce qu'elle pèse."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'a pas d'avis",
+    "comment": "Poser la balle et partir avant de répondre.",
+    "effets": [],
+    "prix": "La femme charge seule, au prix de l'aiguille."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si une balle tombe à l'eau en la descendant, elle est à sécher de nouveau : la pesée attend. Au troisième ban, le chaland est parti et la quête se ferme.",
+  "recompense": "Du tabac, ou le repas de midi avec la famille, selon l'issue. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable by_mousse ; la tournée du chaland ; la façon dont le séchoir salue le vieux."
+  ],
+  "sauvegarde": "Reprise au séchoir, puis à la bascule.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Selon by_mousse : une nouvelle entendue deux fois au marché ou chez un matelassier."
+   },
+   {
+    "a": "dp.z16",
+    "quoi": "Si by_mousse vaut « juste » : la balle moisie jetée au port."
+   }
+  ]
+ }
+}

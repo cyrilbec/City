@@ -1,0 +1,191 @@
+{
+ "format": 1,
+ "id": "dp.z11.maison",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z11",
+ "enfants": [],
+ "titre": "La maison dans les roseaux",
+ "resume": "Une marée de tempête a déposé la maison d'une veuve dans les roseaux. Elle veut la ravoir ; un sécheur de crevettes et sa femme l'ont trouvée vide, ont refait le toit et y dorment.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_11",
+ "lieux": [
+  "z11_maison_echouee",
+  "z11_citerne_cypres"
+ ],
+ "personnages": [
+  "abel",
+  "veuve_citerne",
+  "secheur_maison",
+  "femme_secheur"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c4.7"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "en barque et à la perche entre le camp brûlé, la maison et le chenal"
+ },
+ "sources": [
+  "bible, section 2 (il tient une barque, il nage mal) ; section 4 (ses mains d'en bas, par touches seulement) ; section 11 (une année donnée là où le courant n'a plus cours)",
+  "carte : z11_maison_echouee (maison entière posée de travers, rideaux aux fenêtres), z11_citerne_cypres (citerne intacte parmi des pieux calcinés), z11_sechoirs_crevettes"
+ ],
+ "a_verifier": [
+  "Maisons emportées entières par les marées de tempête du delta, et droit de reprise de qui les trouve.",
+  "Mariages et ménages chez les sécheurs de crevettes philippins ; logement aux plates-formes."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La veuve (bâche, chaise, citerne), le sécheur et sa femme (linge, marmite, outils de toiture).",
+   "fait_quand": "Chacun a chez soi dans le cadre : aucun n'a l'air d'un intrus."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La maison à quatre états (dans les roseaux, à flot, devant la citerne, sciée en deux).",
+   "fait_quand": "Le toit refait à neuf se voit avant d'entrer."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Barriques sous le plancher, halage à la cordelle, sciage à deux, déménagement d'une horloge.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Flottaison et remorquage d'un objet grand comme une maison ; l'eau monte quand tout est arrimé, sans minuterie.",
+   "fait_quand": "La maison ne traverse ni berge ni barque."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Ramener la maison.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z11_citerne_cypres",
+   "rayon_m": 40,
+   "detail": "Sous une bâche, à côté d'une grande citerne, une femme demande sans se lever s'il sait mener une barque."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un toit de travers au milieu des roseaux, avec une lampe allumée dessous.",
+    "depuis": "les lagunes",
+    "portee_m": 600
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des coups de marteau là où il n'y a ni chemin ni ponton.",
+    "depuis": "le chenal",
+    "portee_m": 300
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Aux séchoirs : « Il y en a un qui a trouvé une maison. »",
+    "depuis": "{lieu:z11_sechoirs_crevettes}"
+   }
+  ],
+  "ce_qui_se_passe": "1. Écouter la veuve décrire sa maison par l'horloge et les rideaux.\n2. La retrouver habitée ; l'homme montre le toit refait, la femme son fourneau.\n3. En menant la perche, s'entendre dire par l'un d'eux qu'il conduit comme quelqu'un qui ne veut pas être entendu.\n4. Lire la laisse sur les roseaux : la prochaine grande eau peut la lever, avec des barriques et de la corde.\n5. Choisir : la tirer, la laisser ou la scier ; puis le faire.",
+  "issues": [
+   {
+    "id": "rendue",
+    "titre": "La maison rentre",
+    "comment": "La mettre à flot et la haler jusqu'à la citerne.",
+    "effets": [
+     {
+      "ecrit": "dt_maison",
+      "valeur": "rendue"
+     }
+    ],
+    "prix": "La corde coûte une année au chaland, ou deux nuits à tresser ; le couple se retrouve sur la vase avec son fourneau, lui au dortoir des plates-formes, elle chez une cousine.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, la femme du sécheur vend seule des crevettes sèches ; elle le voit, et range son étal."
+     }
+    ],
+    "phrase_abel": "C'est ses rideaux."
+   },
+   {
+    "id": "laissee",
+    "titre": "Elle reste où elle est",
+    "comment": "Dire à la veuve ce qu'il a trouvé et ne pas tirer.",
+    "effets": [
+     {
+      "ecrit": "dt_maison",
+      "valeur": "laissee"
+     }
+    ],
+    "prix": "Il ne rapporte que l'horloge et un cadre. La veuve reste sous sa bâche à la saison des grandes eaux.",
+    "suites": [
+     {
+      "ou": "dp.z12",
+      "quoi": "Sur la levée, un homme des passes : la veuve de la citerne a passé la dernière pluie dans sa citerne vide."
+     }
+    ],
+    "phrase_abel": "Ils ont fait le toit."
+   },
+   {
+    "id": "sciee",
+    "titre": "Deux moitiés",
+    "comment": "Scier entre les deux pièces, haler une moitié, caler l'autre.",
+    "effets": [
+     {
+      "ecrit": "dt_maison",
+      "valeur": "sciee"
+     }
+    ],
+    "prix": "Deux maisons à trois murs. La galerie part d'un côté, le fourneau de l'autre, et les trois vous en veulent.",
+    "suites": [
+     {
+      "ou": "dp.z12",
+      "quoi": "Sur la levée, on rit d'un vieux qui partage les maisons à la scie, « une chacun et la pluie pour tous »."
+     }
+    ],
+    "phrase_abel": "Ça fait deux."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'a pas de barque pour ça",
+    "comment": "Refuser.",
+    "effets": [],
+    "prix": "La veuve regarde le toit au loin."
+   }
+  ],
+  "variantes": [],
+  "echec": "Une barrique qui lâche et la maison se recouche : on recommence à l'eau suivante.",
+  "recompense": "Un café à la citerne ou au fourneau, selon qui le remercie. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable dt_maison ; la place de la maison, visible des lagunes."
+  ],
+  "sauvegarde": "Reprise à la citerne, puis la maison à flot.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Si dt_maison vaut « rendue » : la femme du sécheur à la halle."
+   },
+   {
+    "a": "dp.z12",
+    "quoi": "Si dt_maison vaut « laissee » ou « sciee » : la nouvelle sur la levée."
+   }
+  ]
+ }
+}

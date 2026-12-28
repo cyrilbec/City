@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "id": "dp.z12.etal",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z12",
+ "enfants": [],
+ "titre": "Le compte n'y est pas",
+ "resume": "Sur un étal sans personne, {abel} prend un melon et laisse quelque chose pour ne rien devoir. À son retour il y a davantage sur la planche, et le voilà en dette.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_12",
+ "lieux": [
+  "z12_etal_figues"
+ ],
+ "personnages": [
+  "abel",
+  "veuve_etal"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c5.3"
+  },
+  {
+   "pas_fait": "dp.c5.8"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "hermine_1925",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 15,
+  "trajet": "quelques dizaines de pas entre l'étal et l'ombre d'où l'on guette"
+ },
+ "sources": [
+  "bible, section 2 (sa limite : il ne supporte pas de devoir ; il paie trop et explique) ; section 3 (le rire vient de ses comptes) ; section 7, chapitre 5 (on le nourrit, les peaux ne servent à rien ici)",
+  "carte : z12_etal_figues (pastèques, figues, boîte à pièces sans personne)"
+ ],
+ "a_verifier": [
+  "Étals de bord de route à paiement libre sur la côte du fleuve."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La veuve : petite, tablier, savates, qui ne sort que lorsqu'il a le dos tourné.",
+   "fait_quand": "On ne la voit pas sans s'être posté."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Melon, pots de figues, jambon, chaussettes reprisées, papiers au crayon ; les objets des poches {de abel}.",
+   "fait_quand": "Chaque contre-don est visiblement plus gros que le précédent."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Échelle de valeur des dépôts et des réponses ; poches qui se vident ; une réparation possible autour de la maison.",
+   "fait_quand": "La suite monte d'un cran à chaque tour et s'arrête toujours."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "La veuve ne sort que hors du champ de vue ; affût à la manière d'un trappeur.",
+   "fait_quand": "Posté sous le vent et immobile, le joueur la surprend une fois."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Payer le melon.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z12_etal_figues",
+   "rayon_m": 15,
+   "detail": "Une planche sur deux barils, des melons, une boîte à pièces, personne."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des melons fendus, rouges, à l'ombre d'une toile.",
+    "depuis": "la levée",
+    "portee_m": 200
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "La chaleur et la soif."
+   }
+  ],
+  "ce_qui_se_passe": "1. Prendre un melon et laisser, faute de pièces, ce qu'on a en poche : une cartouche, un bouton de corne, une boîte d'allumettes.\n2. S'éloigner ; au retour l'objet a disparu et un pot de figues attend, avec un papier : « Pour la monnaie. »\n3. Recommencer plus haut ; chaque fois la réponse est plus grosse que le dépôt.\n4. Guetter comme à l'affût et la surprendre une fois : « Vous partez jamais, vous ? »\n5. S'il pose une année avec son étiquette, la retrouver au tour suivant : « Y a une date dessus. C'est à quelqu'un. »\n6. Trouver comment finir.",
+  "issues": [
+   {
+    "id": "doit",
+    "titre": "Il doit",
+    "comment": "Prendre le dernier pot et s'en aller sans rien laisser.",
+    "effets": [
+     {
+      "ecrit": "rf_etal",
+      "valeur": "doit"
+     }
+    ],
+    "prix": "Il part en devant à quelqu'un, et le dit pendant un kilomètre : ce n'est pas une dette, c'est une avance.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle des maraîchers, une charretière lui met une figue dans la main : « D'une dame de la route. Elle dit que vous lui devez. »"
+     }
+    ],
+    "phrase_abel": "J'ai fait une affaire."
+   },
+   {
+    "id": "marche",
+    "titre": "Ce qui ne se rend pas",
+    "comment": "Refaire en une journée la marche pourrie de sa galerie ou le bras de sa pompe.",
+    "effets": [
+     {
+      "ecrit": "rf_etal",
+      "valeur": "marche"
+     }
+    ],
+    "prix": "La journée. Elle sort une assiette et s'assied à côté de lui sans parler ; il ne peut pas la payer non plus.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Une charretière du fleuve dit que la veuve de l'étal montre sa marche neuve à tout le monde et raconte qu'elle a eu un charpentier pour le prix d'une assiette."
+     }
+    ],
+    "phrase_abel": "Rends ça, asteur."
+   },
+   {
+    "id": "poches",
+    "titre": "Les poches vides",
+    "comment": "Continuer jusqu'à n'avoir plus rien à poser.",
+    "effets": [
+     {
+      "ecrit": "rf_etal",
+      "valeur": "poches"
+     }
+    ],
+    "prix": "Ses allumettes, ses boutons, ses cartouches de reste ; il repart les bras chargés d'un jambon qui pèse.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Une charretière dit que la veuve de l'étal a maintenant une boîte d'allumettes en laiton et ne sait pas à qui la rendre."
+     }
+    ],
+    "phrase_abel": "On est quittes. Presque."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'a pas soif",
+    "comment": "Passer sans toucher à l'étal.",
+    "effets": [],
+    "prix": "Les guêpes gardent les melons."
+   }
+  ],
+  "variantes": [],
+  "echec": "S'il la suit jusqu'à sa porte, elle la ferme ; l'étal est vide au tour suivant et la quête se termine sur ce qu'il doit.",
+  "recompense": "Ce qu'il a dans les bras. Rien n'entre au ballot et rien n'en sort.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_etal ; les objets restés chez la veuve."
+  ],
+  "sauvegarde": "Reprise à l'étal.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Selon rf_etal : la figue, la marche neuve ou la boîte d'allumettes, à la halle des maraîchers."
+   }
+  ]
+ }
+}

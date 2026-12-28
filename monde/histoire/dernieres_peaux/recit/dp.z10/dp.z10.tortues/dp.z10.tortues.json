@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "id": "dp.z10.tortues",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z10",
+ "enfants": [],
+ "titre": "Treize à la douzaine",
+ "resume": "La trappe du parc a cédé et douze tortues happantes se promènent chez un pêcheur qui attend son acheteur. Une tortue qui mord ne lâche qu'à l'eau, et {abel} n'a pas tant d'objets à lui donner à mordre.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_10",
+ "lieux": [
+  "z10_parc_tortues",
+  "pilotis"
+ ],
+ "personnages": [
+  "abel",
+  "pecheur_tortues"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c6.5"
+  },
+  {
+   "pas_fait": "dp.c6.13"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "en barque de {lieu:pilotis} au parc, puis à pied dans la vase, à cent pas à la ronde"
+ },
+ "sources": [
+  "bible, section 2 (il compte tout à voix basse et se trompe quand on le regarde ; il ne sait pas marchander)",
+  "carte : z10_parc_tortues (tortues happantes vendues aux restaurants pour la soupe, nourries de têtes de poisson), pilotis"
+ ],
+ "a_verifier": [
+  "Élevage en parc et vente de tortues happantes aux restaurants de la ville dans les années 1920 ; prix à la pièce.",
+  "Le mot « caouane » chez les Cadiens et l'espèce qu'il désigne."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le pêcheur (pieds nus, pantalon roulé, ne prête pas ses bottes).",
+   "fait_quand": "On devine qu'il ne descendra pas dans la vase."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Tortues qui marchent, happent, se laissent traîner accrochées ; {abel} à reculons qui tire ; la très vieille.",
+   "fait_quand": "Quatre passes, vues sous deux angles ; le poids d'une bête accrochée se lit dans le dos."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Perche, pagaie, botte, chapeau de paille, poêle, seau de têtes de poisson.",
+   "fait_quand": "Chaque objet se reconnaît dans la gueule à dix pas."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Morsure qui garde l'objet jusqu'à l'eau, inventaire qui rétrécit, trappe à caler, compte à voix haute qui se perd sous un regard.",
+   "fait_quand": "Le testeur peut rentrer les douze de deux façons différentes."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Remettre les tortues au parc.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z10_parc_tortues",
+   "rayon_m": 50,
+   "detail": "Un homme est monté sur une caisse et tient un balai ; la trappe bat."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des jurons réguliers, chacun suivi d'un plouf qui ne vient pas.",
+    "depuis": "le chenal",
+    "portee_m": 150
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Sur la berge, des traînées larges à griffes qui partent toutes du même enclos.",
+    "depuis": "le sentier",
+    "portee_m": 25
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une tortue grosse comme une bassine au milieu du chemin, qui ne se pousse pas.",
+    "depuis": "le chemin",
+    "portee_m": 40
+   }
+  ],
+  "ce_qui_se_passe": "1. Entendre le marché : tant la pièce, et l'acheteur vient quand on sonne.\n2. Tendre à chaque tortue de quoi mordre et la traîner jusqu'au parc : elle ne lâche qu'à l'eau.\n3. Récupérer son bien en jetant une tête de poisson ; il n'y a que six têtes, après quoi l'objet reste dans le parc.\n4. Caler la trappe avec ce qui reste : sans cale, les premières rentrées ressortent derrière lui.\n5. Compter à voix haute ; si le pêcheur le regarde, recommencer le compte le dos tourné.\n6. Voir arriver au seau une très vieille bête à carapace moussue qui n'a jamais été du parc, et choisir.",
+  "issues": [
+   {
+    "id": "treize",
+    "titre": "Treize",
+    "comment": "Mener la vieille au parc avec les autres.",
+    "effets": [
+     {
+      "ecrit": "by_tortues",
+      "valeur": "treize"
+     }
+    ],
+    "prix": "L'acheteur la prend pour la vitrine. Elle garde jusqu'en ville ce qu'elle avait dans la gueule.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Devant un restaurant, un attroupement : dans un baquet, la vieille tortue du marais, et dans son bec l'objet {de abel} qui lui manque."
+     }
+    ],
+    "phrase_abel": "Treize. J'ai compté."
+   },
+   {
+    "id": "douze",
+    "titre": "Le compte juste",
+    "comment": "Détourner la vieille vers le chenal avec la dernière tête de poisson.",
+    "effets": [
+     {
+      "ecrit": "by_tortues",
+      "valeur": "douze"
+     }
+    ],
+    "prix": "Le pêcheur voit partir la plus grosse somme de sa semaine et paie le reste sans un mot de trop.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Au marché, un homme raconte qu'un étranger a nourri une caouane et l'a laissée s'en aller ; son voisin demande quel genre d'imbécile."
+     }
+    ],
+    "phrase_abel": "Douze. C'est ce que vous aviez."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Elles ne sont pas à lui",
+    "comment": "Passer au large.",
+    "effets": [],
+    "prix": "L'homme reste sur sa caisse."
+   }
+  ],
+  "variantes": [],
+  "echec": "Des tortues échappées dans le chenal ne se reprennent pas : le compte est plus court et la paye aussi. Aucune ne blesse gravement : une morsure à la botte, c'est la botte qu'il perd.",
+  "recompense": "Un dollar et un bol de soupe, qui n'est pas de tortue. Demande de mouvement au registre de l'économie.",
+  "ce_que_le_monde_retient": [
+   "La variable by_tortues ; la trappe réparée ou non ; l'objet resté dans le parc."
+  ],
+  "sauvegarde": "Reprise au parc, puis à l'arrivée de la vieille.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Selon by_tortues : la tortue en vitrine avec l'objet perdu, ou l'histoire racontée au marché."
+   }
+  ]
+ }
+}

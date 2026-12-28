@@ -1,0 +1,185 @@
+{
+ "format": 1,
+ "id": "dp.z11.rats",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z11",
+ "enfants": [],
+ "titre": "Les rats d'été",
+ "resume": "Les rats musqués minent la levée qui tient un verger. En été leur peau ne vaut rien : les prendre maintenant, c'est manger l'hiver de la famille qui les piège.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_11",
+ "lieux": [
+  "f11_01",
+  "z11_monticule_coquilles"
+ ],
+ "personnages": [
+  "abel",
+  "maraichere_verger"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c4.7"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "à pied sur la levée, et une charge de coquilles à porter depuis le tertre si l'on choisit cela"
+ },
+ "sources": [
+  "bible, section 2 (le métier : lire une coulée, poser un piège ; il ne ment pas sur une peau) ; section 11 (un toit en pays mouillé : une journée)",
+  "carte : f11_01 (famille immigrée qui cultive les levées et piège le rat musqué), z11_monticule_coquilles (élevé par les premiers peuples, dont des descendants vivent alentour ; une pancarte demande de ne rien prendre)"
+ ],
+ "a_verifier": [
+  "Saison du rat musqué en Louisiane en 1926 (fermeture d'été) et valeur d'une peau d'été.",
+  "Dégâts des terriers dans les levées de vergers ; agrumes sur les levées du bas fleuve.",
+  "Prise de coquilles aux tertres anciens pour les chaussées et les digues."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La mère qui tient le verger (tablier de toile, jambes dans le fossé) ; une famille du pays venue s'asseoir au tertre au soir.",
+   "fait_quand": "Les seconds sont des voisins en habits de tous les jours."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Levée à terriers, à trois états (minée, rebouchée de coquilles, affaissée), rangs d'orangers verts, tertre et pancarte.",
+   "fait_quand": "La fuite se voit de l'autre côté de la levée."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Poser des pièges, prendre un rat vivant au sac, porter des coquilles à la hotte, damer.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Compte des terriers et des bêtes ; trois travaux de durées différentes, sans minuterie.",
+   "fait_quand": "Aucun des trois n'est le plus payant."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Garder la levée debout.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "f11_01",
+   "rayon_m": 70,
+   "detail": "Une femme dans le fossé bourre un trou avec un sac, et l'eau sort par le suivant."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des orangers en rangs au-dessus de la vase, seuls arbres taillés à des lieues.",
+    "depuis": "les lagunes",
+    "portee_m": 700
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Des coulées fraîches, de la terre remuée au pied de la levée, des bulles.",
+    "depuis": "le sentier de la levée",
+    "portee_m": 15
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Un toit pour la nuit en pays mouillé."
+   }
+  ],
+  "ce_qui_se_passe": "1. Demander à coucher ; elle offre le hangar contre une journée à la levée.\n2. Compter les terriers et les bêtes, avec des jeunes dedans.\n3. Entendre ce que l'hiver rapporte : les peaux de ces rats-là paient la farine de l'année.\n4. Aller voir le tertre d'à côté : des coquilles par tombereaux, et une pancarte.\n5. Choisir le travail et le faire jusqu'au soir.",
+  "issues": [
+   {
+    "id": "pieges",
+    "titre": "Tout prendre maintenant",
+    "comment": "Tendre la ligne le long de la levée et relever à l'aube.",
+    "effets": [
+     {
+      "ecrit": "dt_rats",
+      "valeur": "pieges"
+     }
+    ],
+    "prix": "Des peaux qui ne valent rien, des petits au fond des trous, et rien à vendre cet hiver. Le verger est sauf.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle des maraîchers, la femme demande à voix basse qui achèterait des peaux d'été ; personne."
+     }
+    ],
+    "phrase_abel": "C'est pas de la peau, ça."
+   },
+   {
+    "id": "ecartes",
+    "titre": "Les porter au large",
+    "comment": "Les prendre vivants au sac et les lâcher loin, trois nuits de suite.",
+    "effets": [
+     {
+      "ecrit": "dt_rats",
+      "valeur": "ecartes"
+     }
+    ],
+    "prix": "Une seule journée est payée ; les deux autres nuits sont pour rien, et la moitié des bêtes reviendra avant l'automne.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, elle a les mains en sang : la levée a cédé sur la longueur d'un rang, elle la remonte la nuit."
+     }
+    ],
+    "phrase_abel": "Ils connaissent le chemin."
+   },
+   {
+    "id": "coquilles",
+    "titre": "Les coquilles du tertre",
+    "comment": "Remplir les hottes au tertre et cuirasser la levée.",
+    "effets": [
+     {
+      "ecrit": "dt_rats",
+      "valeur": "coquilles"
+     }
+    ],
+    "prix": "La levée tient pour des années. Au soir, une famille du pays vient s'asseoir au tertre, voit le trou, voit les coquilles sur la levée, et s'en va sans s'asseoir.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Au marché, la femme vend bien, et dit que ses voisins d'à côté ne lui prennent plus rien ni ne lui passent leur bateau."
+     }
+    ],
+    "phrase_abel": "Il en reste beaucoup, là-bas."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il couche ailleurs",
+    "comment": "Repartir.",
+    "effets": [],
+    "prix": "Elle continue de bourrer des sacs."
+   }
+  ],
+  "variantes": [],
+  "echec": "Un piège mal posé ne prend rien ; une coulée oubliée perce la levée le lendemain, à reprendre. Jamais d'écran d'échec.",
+  "recompense": "Le hangar, la soupe et des oranges vertes pour la route. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable dt_rats ; l'état de la levée et du tertre."
+  ],
+  "sauvegarde": "Reprise à la ferme, puis au matin.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Selon dt_rats : la maraîchère à la halle, entendue ou rencontrée."
+   }
+  ]
+ }
+}

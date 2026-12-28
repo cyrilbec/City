@@ -1,0 +1,377 @@
+{
+ "format": 1,
+ "lot": "zone_11",
+ "demandes": [
+  {
+   "id": "perso_femme_conque",
+   "registre": "personnages",
+   "pour": "dp.z11.conque",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "femme_conque",
+    "nom": "Philonise Guidry",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Femme des passes qui attend son passeur à la conque avec un sac de farine.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.conque",
+    "premiere": "dp.z11.conque",
+    "prenom": "Philonise",
+    "famille": "Guidry"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_epicier_barque",
+   "registre": "personnages",
+   "pour": "dp.z11.conque",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "epicier_barque",
+    "nom": "Onésime Theriot",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Épicier en barque qui fait la tournée des camps sans route.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.conque",
+    "premiere": "dp.z11.conque",
+    "prenom": "Onésime",
+    "famille": "Theriot"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_maraichere_verger",
+   "registre": "personnages",
+   "pour": "dp.z11.rats",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "maraichere_verger",
+    "nom": "Rosalia Lo Bianco",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Sicilienne ; tient avec les siens un verger sur levée et piège le rat musqué l'hiver.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.rats",
+    "premiere": "dp.z11.rats",
+    "prenom": "Rosalia",
+    "famille": "Lo Bianco"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_veuve_citerne",
+   "registre": "personnages",
+   "pour": "dp.z11.maison",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "veuve_citerne",
+    "nom": "Eulalie Chauvin",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Veuve cadienne du camp brûlé ; sa maison a été emportée par la marée.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Eulalie",
+    "famille": "Chauvin"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_secheur_maison",
+   "registre": "personnages",
+   "pour": "dp.z11.maison",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "secheur_maison",
+    "nom": "Benigno Abad",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Sécheur de crevettes venu des Philippines ; a trouvé la maison vide et refait le toit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Benigno",
+    "famille": "Abad"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_femme_secheur",
+   "registre": "personnages",
+   "pour": "dp.z11.maison",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "femme_secheur",
+    "nom": "Noémie Abad",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Femme du sécheur, née dans le pays.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Noémie",
+    "famille": "Abad"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z11_passerelle_conque",
+   "registre": "lieux",
+   "pour": "dp.z11.conque",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z11_passerelle_conque",
+    "nom": "Conch Walkway",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z11_boutique_barque",
+   "registre": "lieux",
+   "pour": "dp.z11.conque",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z11_boutique_barque",
+    "nom": "Grocery Boat",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f11_01",
+   "registre": "lieux",
+   "pour": "dp.z11.rats",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f11_01",
+    "nom": "Salt Orange Grove",
+    "zone": 11,
+    "carte": "villages",
+    "sequences": [
+     "dp.z11.rats"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z11_monticule_coquilles",
+   "registre": "lieux",
+   "pour": "dp.z11.rats",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z11_monticule_coquilles",
+    "nom": "Ancients' Mound",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.rats"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z11_maison_echouee",
+   "registre": "lieux",
+   "pour": "dp.z11.maison",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z11_maison_echouee",
+    "nom": "Storm-Carried House",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z11_citerne_cypres",
+   "registre": "lieux",
+   "pour": "dp.z11.maison",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z11_citerne_cypres",
+    "nom": "Burnt Camp Cistern",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_dt_conque",
+   "registre": "variables",
+   "pour": "dp.z11.conque",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "dt_conque",
+    "sorte": "choix",
+    "quoi": "Quête « Trois coups longs » : comment il s'est tiré de la conque",
+    "valeurs": [
+     "non_fait",
+     "renvoyes",
+     "souper",
+     "parti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_dt_rats",
+   "registre": "variables",
+   "pour": "dp.z11.rats",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "dt_rats",
+    "sorte": "choix",
+    "quoi": "Quête « Les rats d'été » : comment la levée a été gardée",
+    "valeurs": [
+     "non_fait",
+     "pieges",
+     "ecartes",
+     "coquilles"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_dt_maison",
+   "registre": "variables",
+   "pour": "dp.z11.maison",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "dt_maison",
+    "sorte": "choix",
+    "quoi": "Quête « La maison dans les roseaux » : à qui reste la maison",
+    "valeurs": [
+     "non_fait",
+     "rendue",
+     "laissee",
+     "sciee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_conque",
+   "registre": "economie",
+   "pour": "dp.z11.conque",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z11.conque",
+    "mouvements": [
+     {
+      "id": "souper_annee",
+      "quoi": "une année donnée à l'épicier de la barque pour nourrir la compagnie, au choix du joueur",
+      "courantes": 0,
+      "annees": -1
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_maison",
+   "registre": "economie",
+   "pour": "dp.z11.maison",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z11.maison",
+    "mouvements": [
+     {
+      "id": "corde_annee",
+      "quoi": "la corde au chaland, payée d'une année au choix du joueur (ou deux nuits à tresser)",
+      "courantes": 0,
+      "annees": -1
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_dt_conque_z12",
+   "registre": "suite",
+   "pour": "dp.z11.conque",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z12",
+    "quoi": "Si dt_conque vaut « renvoyes » ou « parti » : sur la levée, deux charretiers parlent d'un vieux qui a fait sortir toute la lagune."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_dt_conque_z16",
+   "registre": "suite",
+   "pour": "dp.z11.conque",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z16",
+    "quoi": "Si dt_conque vaut « souper » : au port, l'épicier de la barque, s'il vit, le reconnaît et le présente comme « la conque »."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_dt_rats_z14",
+   "registre": "suite",
+   "pour": "dp.z11.rats",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "Selon dt_rats : la maraîchère du verger, si elle vit, à la halle des maraîchers (voir les issues)."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_dt_maison_z14",
+   "registre": "suite",
+   "pour": "dp.z11.maison",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "Si dt_maison vaut « rendue » : la femme du sécheur, seule, vend des crevettes sèches à la halle."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_dt_maison_z12",
+   "registre": "suite",
+   "pour": "dp.z11.maison",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z12",
+    "quoi": "Si dt_maison vaut « laissee » ou « sciee » : sur la levée, on raconte la veuve dans sa citerne ou la maison sciée."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

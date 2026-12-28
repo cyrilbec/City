@@ -1,0 +1,193 @@
+{
+ "format": 1,
+ "id": "dp.z10.bois",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z10",
+ "enfants": [],
+ "titre": "La marque du marteau",
+ "resume": "Un constructeur de pirogues de {lieu:h_vieille_rive} n'a plus de cyprès sain : tout a été coupé, sauf ce qui a coulé. {abel} l'aide à sonder le fond, et le tronc qu'ils remontent porte au bout la marque d'une compagnie.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_10",
+ "lieux": [
+  "h_vieille_rive",
+  "z10_chemins_grumes"
+ ],
+ "personnages": [
+  "abel",
+  "constructeur_pirogues"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c6.5"
+  },
+  {
+   "pas_fait": "dp.c6.13"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "en pirogue, à la perche, du hameau aux souches entaillées et retour avec le tronc à la remorque"
+ },
+ "sources": [
+  "bible, section 2 (il tient une barque sans bruit, il sait le travail du bois d'un camp) ; section 13 (communauté de la carte, rien d'ajouté)",
+  "carte : h_vieille_rive (atelier de pirogues, familles houmas de langue française, à montrer au travail, sans costume), z10_chemins_grumes (souches entaillées, saignée droite)"
+ ],
+ "a_verifier": [
+  "Repêchage des cyprès coulés pendant l'exploitation et droit de propriété sur ces billes (marques au marteau des compagnies).",
+  "Façon de creuser une pirogue houma dans un tronc et de la mettre à tremper ; outils.",
+  "Faire relire la représentation des Houmas de 1926 par une source de la communauté."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le constructeur : un homme d'âge mûr en vêtements de travail, herminette, lunettes rafistolées.",
+   "fait_quand": "Rien ne le distingue d'un artisan de la paroisse, sauf ses coques."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Atelier sous palmes, coques à trois états, tronc immergé, deux barriques et cordages.",
+   "fait_quand": "On comprend comment les barriques soulèvent le tronc."
+  },
+  {
+   "metier": "son",
+   "quoi": "Trois réponses de la perche sur le bois : sain, fendu, pourri.",
+   "fait_quand": "Le testeur les distingue les yeux fermés après trois essais."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Sonder, plonger un bras, arrimer les barriques, haler à deux, scier un bout à la passe-partout.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver un tronc.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "h_vieille_rive",
+   "rayon_m": 170,
+   "detail": "À l'écart de l'atelier vide, un homme debout dans sa pirogue frappe le fond avec une perche, écoute, avance d'une longueur."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des coups sourds sous l'eau, réguliers, qui changent de place.",
+    "depuis": "le bayou",
+    "portee_m": 250
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Un atelier avec des tréteaux vides et une herminette plantée, en pleine matinée.",
+    "depuis": "le chemin du bourrelet",
+    "portee_m": 120
+   },
+   {
+    "moyen": "parole",
+    "quoi": "À la piste de danse : « {constructeur_pirogues.famille}, il sonde. Trois semaines qu'il sonde. »",
+    "depuis": "{lieu:pilotis}"
+   }
+  ],
+  "ce_qui_se_passe": "1. Demander ce qu'il cherche ; on lui tend une seconde perche.\n2. Lire le terrain : les souches entaillées rayonnent vers la saignée, et les billes perdues sont le long des traînes, pas au milieu.\n3. Sonder à l'oreille jusqu'au son plein.\n4. Passer les cordes sous la bille, amarrer deux barriques pleines, les vider à l'écope : le tronc monte.\n5. Au bout, deux lettres frappées au marteau : la compagnie qui a coupé, et qui existe toujours.\n6. Choisir, sur l'eau, avant de rentrer.",
+  "issues": [
+   {
+    "id": "scie",
+    "titre": "Une longueur de moins",
+    "comment": "Scier soi-même le bout marqué et le laisser couler.",
+    "effets": [
+     {
+      "ecrit": "by_bois",
+      "valeur": "scie"
+     }
+    ],
+    "prix": "La pirogue sera plus courte ; et un bout scié de frais ne ment pas à qui sait regarder. Si la compagnie vient, c'est au hameau qu'elle demandera.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au port, un contremaître demande à la cantonade qui scie des bouts de billes du côté du bayou ; il a un nom de hameau, pas de personne."
+     }
+    ],
+    "phrase_abel": "Il est à personne, asteur."
+   },
+   {
+    "id": "fond",
+    "titre": "« On a rien trouvé. »",
+    "comment": "Vider les barriques à l'envers et le rendre au fond.",
+    "effets": [
+     {
+      "ecrit": "by_bois",
+      "valeur": "fond"
+     }
+    ],
+    "prix": "L'homme n'a pas de bois, donc pas de pirogue à vendre cette saison. Il ne remercie pas pour le conseil.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "À la scierie, on voit passer une bille repêchée, marquée de la compagnie, ressortie par d'autres et payée à d'autres."
+     }
+    ],
+    "phrase_abel": "On l'a mal entendu. Il est creux."
+   },
+   {
+    "id": "entier",
+    "titre": "Tel quel",
+    "comment": "Haler le tronc entier à l'atelier, marque comprise, et le couvrir de palmes.",
+    "effets": [
+     {
+      "ecrit": "by_bois",
+      "valeur": "entier"
+     }
+    ],
+    "prix": "La plus belle coque de sa vie, sous des palmes, avec la preuve à l'avant ; il la creusera en guettant.",
+    "suites": [
+     {
+      "ou": "dp.e",
+      "quoi": "Sur le marais loué, une pirogue d'une seule pièce passe au large, longue, la proue enveloppée de toile ; {abel} connaît ce bois."
+     }
+    ],
+    "phrase_abel": "Couvre le nez."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne sonde pas",
+    "comment": "Repartir.",
+    "effets": [],
+    "prix": "L'homme reprend sa perche."
+   }
+  ],
+  "variantes": [],
+  "echec": "Une barrique mal arrimée lâche : le tronc retombe, à sonder de nouveau, au même endroit.",
+  "recompense": "Du poisson séché et un coin de galerie pour la nuit. Aucun passage n'est donné vers ailleurs : la traversée reste celle du fil.",
+  "ce_que_le_monde_retient": [
+   "La variable by_bois ; la coque sur les tréteaux, sous les palmes, ou l'atelier vide."
+  ],
+  "sauvegarde": "Reprise à l'atelier, puis le tronc à la surface.",
+  "a_transmettre": [
+   {
+    "a": "dp.z16",
+    "quoi": "Selon by_bois : le contremaître qui interroge, ou la bille passée par d'autres."
+   },
+   {
+    "a": "dp.e",
+    "quoi": "Si by_bois vaut « entier » : une pirogue longue au large du marais loué."
+   }
+  ]
+ }
+}
