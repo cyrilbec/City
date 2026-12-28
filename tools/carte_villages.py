@@ -74,7 +74,8 @@ class Villages:
         """c : X0, Y0, PAS, h, eau, routes, rail, rues, bati (accès à carte_monde).
         iles : seulement les lieux des îles (clé « ile »), posés par carte_iles.py ; sinon tous les autres."""
         s.c, s.T = c, types
-        s.lieux = [v for v in donnees.villages(DONNEES) if bool(v.get("ile")) == iles]
+        s.lieux = [v for v in donnees.villages(DONNEES) if bool(v.get("ile")) == iles
+                   and not (DONNEES is None and v.get("relief"))]          # né du relief travaillé : posé par socle_export.py, une fois le sol sculpté
         ny, nx = c.h.shape
         s.sec_g = np.isnan(c.eau)
         hs = ndi.gaussian_filter(c.h, 3)
@@ -88,7 +89,7 @@ class Villages:
         s.anciens = np.array(c.bati, float)
         s.anciens_nom = [types_nom[int(k)] for k in s.anciens[:, 0]]
         s.arbre_b = cKDTree(s.anciens[:, 1:3])
-        s.hauts = [np.array(p["xy"], float) for p in donnees.points_interet(DONNEES) if p["niveau"] == "haut_lieu"]
+        s.hauts = [np.array(p["xy"], float) for p in donnees.points_interet(DONNEES) if p["niveau"] == "haut_lieu" and not p.get("relief")]
         s.cases = {}
         s.parcelles, s.cours, s.rues, s.arbres = [], [], [], []
         s.plans, s.habites = {}, []

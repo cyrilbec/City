@@ -660,7 +660,7 @@ def legende(plan, meta, monde, k):
     y = sy + int(6 * 84 * k) + int(20 * k)
     d.text((W / 2, y + 20 * k), "Environ %d km² à parcourir, la mesure de RDR2 (environ 75 km² d'après les joueurs)"
            % (round((s["parcourable"]) / 5) * 5), font=police(60 * k, "g"), fill=rouge, anchor="mm")
-    d.text((W / 2, y + 104 * k), "Au nord, la muraille infranchissable ; à l'ouest, à l'est et au sud, l'eau jusqu'à l'horizon.",
+    d.text((W / 2, y + 104 * k), "Au nord, les hautes montagnes, puis la mer ; à l'ouest, à l'est et au sud, l'eau jusqu'à l'horizon.",
            font=police(52 * k, "i"), fill=brun, anchor="mm")
     d.text((W / 2, y + 176 * k), "Climats fondus sur 500 à 800 m : pluie sur la côte ouest, sécheresse à l'abri de la crête, "
            "neige en altitude, brume au bayou.", font=police(50 * k, "i"), fill=(44, 82, 36), anchor="mm")

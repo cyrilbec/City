@@ -6,6 +6,17 @@
 - Agents l'un après l'autre, sauf demande de l'utilisateur. Commit : `git commit -m "..." -- <ses fichiers>`.
 - Ancienne liste (retirée le 25/12/2026 à la demande de l'utilisateur) : `git show 0b1ff39:docs/TODO.md`.
 
+## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)
+
+| Lot | État |
+|---|---|
+| Relief de toute la carte (`docs/CARTE.md`, « Relief travaillé ») : montagnes où l'on marche, plateau, collines du sud, sites | en cours, passes en images dans `out/relief` ; **montrer avant / après et obtenir l'accord avant de refaire `out/carte` et l'import (environ 95 min)** |
+| Voie, viaducs, tunnels, gares (`tools/socle_voie.py`, `tools/voie_maillages.py`) | en cours (agent) |
+| Train à vapeur (`tools/train/`) : modèles ; circulation dans Unreal ensuite | modèles en cours (agent) ; circulation à faire |
+| Bourg minier de Lantern Meadow et 14 lieux : fiches écrites (`lieux.json`, `"relief": true`) | à construire avec le socle |
+| Grande arche des Terres rouges (`monde/zones/06_terres_rouges/nature`) | passe 1 Unreal faite ; dalles à épaissir, plantes à intégrer, passes 2 à 4 |
+| Défauts vus en jeu | corrigés et vus en jeu : eau du delta, marche sur l'eau, village sur pilotis, collision des ponts. **Restent** : village en pente au bord du lac (fosses, grand talus gris), rive en dents de scie, dessous de pont et pente des géants encore sombres, magasin enfoui de 5,7 m en Z10, chapelle qui arrête la marche à 9 m, fluidité à remesurer au calme, vues lointaines à reconstruire |
+
 ## Nuit du 27 au 28/12 (l'utilisateur dort : « avance au maximum pendant la nuit »)
 
 Ordre, un lot contrôlé et commité avant le suivant ; au moins 4 passes ; rien d'irréversible.

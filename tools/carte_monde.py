@@ -27,6 +27,7 @@ from carte_bruit import cretes, fbm, lisse  # noqa: E402
 import carte_sud  # noqa: E402
 import carte_sentiers  # noqa: E402
 import carte_iles
+import carte_relief
 import carte_villages  # noqa: E402
 from carte_blocs import ZONE_DE  # noqa: E402
 from commun import donnees  # noqa: E402
@@ -1644,7 +1645,7 @@ note("réseau de chemins")
 res = carte_sentiers.Reseau(SimpleNamespace(
     X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genre=genre, milieu=milieu, noms=MILIEUX, zone_de=ZONE_DE, bati=BATI,
     gd=[le_long(GD, GDs, s, 205)[0] for s in np.linspace(0, GDs[-1], 24)], lieux=LIEUX,
-    pois=[p_ for p_ in donnees.points_interet() if p_.get("zone") != carte_iles.ZONE],
+    pois=[p_ for p_ in donnees.points_interet() if p_.get("zone") != carte_iles.ZONE and not p_.get("relief")],       # « relief » : lieu né du relief travaillé (section 16)
     zones=zones, adoucir=adoucir,
     habites=villages.habites,
     existant=[c[:, :2] for c, s in ROUTES3] + [c[:, :2] for c, s in SENT3] + sud.rues + sud.chemins))
@@ -1711,7 +1712,7 @@ iles = carte_iles.Iles(SimpleNamespace(X0=X0, Y0=Y0, PAS=PAS, h=h, eau=eau, genr
 iles.relief()
 veg, BATI, habitants = iles.peupler(veg, BATI, TYPES, E, [c[:, :2] for c, s in ROUTES3], [c[:, :2] for c, s in RAIL3],
                                     sud.rues + sud.chemins)
-pois_ = donnees.points_interet()
+pois_ = [p_ for p_ in donnees.points_interet() if not p_.get("relief")]
 quais_i, sentiers_i, ouvrages_i, barques, fiches_i = iles.relier(pois_, habitants)
 veg = iles.degager(veg, sentiers_i)
 iles.milieux(MILIEUX)
@@ -1729,10 +1730,19 @@ data["villages"].update(habitants.export())
 h, eau, genre, col, ceau, neige, milieu = iles.h, iles.eau, iles.genre, iles.col, iles.ceau, iles.neige, iles.milieu
 note("%d îles, carte agrandie à %d x %d" % (len(fiches_i), NX, NY))
 
+champs = {"h": h.astype(np.float32), "eau": eau.astype(np.float32), "genre": genre, "sol": col, "ceau": ceau, "neige": neige,
+          "veg": veg.astype(np.float32), "bati": np.array(BATI, np.float32), "milieu": milieu}
+# ------------------------------------------------------------------ 16. le relief travaillé et le train de montagne (tools/carte_relief.py)
+# La carte est placée ; le terrain est maintenant sculpté dessous, et tout ce qui est posé suit. « --sans-relief » écrit la carte d'avant
+# cette étape : la base sur laquelle régler le relief seul, en une minute, avec tools/carte_relief.py.
+data = json.loads(json.dumps(data, ensure_ascii=False))
+if "--sans-relief" not in sys.argv:
+    data, champs = carte_relief.modeler(data, champs)
+    h, eau, col, ceau = (champs[k] for k in ("h", "eau", "sol", "ceau"))
+    note("relief")
+
 (SORTIE / "monde.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-np.savez_compressed(SORTIE / "monde.npz", h=h.astype(np.float32), eau=eau.astype(np.float32), genre=genre,
-                    sol=col, ceau=ceau, neige=neige, veg=veg.astype(np.float32),
-                    bati=np.array(BATI, np.float32), milieu=milieu)
+np.savez_compressed(SORTIE / "monde.npz", **champs)
 note("monde.npz écrit")
 
 if "--apercu" in sys.argv:

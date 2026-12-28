@@ -1,0 +1,14 @@
+{
+ "note": "La voie de montagne (Lantern Peak Railway) : ce que la voie, les ouvrages et les trains ont en commun. Le tracé est calculé par tools/carte_relief.py ; rien ici ne le déplace.",
+ "ecartement_m": 1.067,
+ "rail_dessus_m": 0.45,
+ "note_rail": "Hauteur du dessus du rail au-dessus de l'altitude des points de « rail » (la plate-forme).",
+ "plateforme_demi_largeur_m": 2.2,
+ "traverses_pas_m": 0.62,
+ "cremaillere": {"pente_min": 0.07, "note": "Au-dessus de cette pente, une crémaillère entre les rails : une machine à simple adhérence n'y monterait pas."},
+ "gabarit": {"largeur_m": 2.6, "hauteur_m": 3.9, "note": "Largeur et hauteur au-dessus du rail d'un véhicule, cheminée comprise."},
+ "tunnel": {"largeur_m": 4.6, "hauteur_m": 5.4, "note": "Vide intérieur, mesuré depuis la plate-forme."},
+ "vehicule_long_max_m": 9.5,
+ "pente_max": 0.18,
+ "rayon_min_m": 45
+}

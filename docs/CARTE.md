@@ -51,7 +51,7 @@ Le centre de la région est une campagne de prés et de bois.
 
 Demandé le 26/12 : « le haut de la carte est une zone montagneuse, des montagnes très hautes inaccessibles empêcheront le joueur de sortir de la carte et sur les côtés et le sud, il faut de l'eau ».
 
-- **Nord** : une muraille de très hautes montagnes (parois trop raides, neige), d'une rive à l'autre, derrière les hautes montagnes que l'on visite. Elle plonge dans l'eau aux deux bouts : on ne la contourne pas.
+- **Nord** : de très hautes montagnes d'une rive à l'autre. Depuis le 28/12 on s'y promène (section « Relief travaillé ») ; leur versant nord tombe dans la mer, que l'on voit du Seaward Balcony. C'est la mer, et non un mur, qui ferme la carte.
 - **Ouest, est, sud** : de l'eau jusqu'à l'horizon (le Mississippi au sud), rives lointaines dans la brume, sans détail ; au large, les îles (« Îles du large »), la limite passant au-delà.
 - On entre dans l'eau jusqu'à la taille environ, pas plus loin. Les barques font demi-tour avec le courant.
 - Une limite invisible double le tout par sécurité, au pied des parois comme dans l'eau.
@@ -183,6 +183,17 @@ Principe : ce qui est étendu (relief, eau, végétation, routes) sort de règle
 | C6 Finitions | Carte, boussole, lieux découverts, sons, fluidité, essais longs | |
 
 Risques à suivre : mémoire vidéo (16 Go), disque (89 Go libres sur E: le 26/12, dont `out/` prend 53 Go), qualité des grandes étendues (en dessous des lieux faits à la main), modèles d'animaux et de plantes à obtenir (accord avant tout téléchargement).
+
+### Relief travaillé et train de montagne (demandés les 27 et 28/12)
+
+Demandes : « que les montagnes en haut de la carte permettent au joueur de se balader avec des sites remarquables, et un plateau en haute montagne pour y mettre un village », « du relief à ma carte globalement », « la montée doit être progressive et réaliste », « fais passer le train dans la zone montagneuse », « le tracé doit être justifié économiquement ».
+
+- **Dernière étape du générateur** : `tools/carte_relief.py` (réglages : `monde/commun/relief.json` ; érosion : `tools/carte_erosion.py`), appelée à la fin de `tools/carte_monde.py`. Rien ne bouge en plan (quartiers, routes, rives, maisons) : seules les hauteurs changent, et tout ce qui est posé suit.
+- **Régler sans tout refaire** (deux minutes) : écrire une fois la base avec `python tools/carte_monde.py --sans-relief --sortie <base>`, puis `python tools/carte_relief.py --base <base> --sortie <essai>` ; images avec `tools/carte_vues.py` (points de vue : clé `vues`).
+- **Ordre** : quartiers tenus, montagnes soulevées puis creusées par l'eau, vallées en U, pics, lacs, chute, glacier, collines, terrasses sous les lieux, train, sentiers, sols, neige, plantes.
+- **Ligne « Lantern Peak Railway »** : le tracé est cherché par calcul entre cinq arrêts qui ont chacun une raison d'être (fonte et charbon, glace, minerai d'argent, bois et fourrures, bétail) ; pente, rayon, viaducs et tunnels en sortent. Voie à crémaillère dans les fortes pentes : `monde/commun/voie.json`.
+- **Lieux nés du relief** : clé `"relief": true` dans `lieux.json` ; la carte de base les ignore, sinon ses chemins et ses villages changeraient de place.
+- **Ouverture au joueur** : `muraille_altitude_m` (`monde/commun/socle.json`) passe de 1150 à 1950 m ; au-delà de 45° environ, la pente seule arrête.
 
 ### Exigences du socle (C1), pour accélérer les ajouts
 

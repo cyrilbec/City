@@ -1,0 +1,161 @@
+{
+ "note": "Relief ajouté à la grande carte (tools/carte_relief.py), en mètres de la carte (x est, y nord). Rien ne change de place en plan : ni quartiers, ni routes, ni rives, ni maisons ; seules les hauteurs changent, et ce qui est posé dessus suit. Changer une valeur puis : python tools/carte_relief.py --essai, regarder, et seulement ensuite refaire la carte.",
+ "tenus": {
+  "note": "Hauteurs d'origine gardées : emprise des quartiers posés et des secteurs naturels déjà semés, plus ce fondu.",
+  "fondu_quartier": 450, "fondu_mont": 220, "fondu_secteur": 220, "fondu_ville": 700
+ },
+ "terrasses": {
+  "note": "Lieux et maisons que le nouveau relief mettrait en pente : une terrasse naturelle dessous. « perches » : ceux dont la falaise fait le charme, une vire suffit.",
+  "pente_max": 0.5, "inclinaison": 0.14, "rayon_m": {"haut_lieu": 26, "lieu": 18, "decouverte": 14, "maison": 13},
+  "perches": ["Eagle Eyrie", "Goat Ledge", "Cliff Granaries", "Scratched Ledges", "Honey Streak", "Quartz Ribbon", "Weeping Garden Alcove", "Slide Alley", "Big Bone Dig", "Under-Rock Cabin", "Cloudtop Slab", "The Pulpit", "The White Brow", "Lantern Falls", "Seaward Balcony", "Sidestep Slot"]
+ },
+ "montagne": {
+  "boite": [-7700, 3050, 4700, 7050],
+  "large": [-7900, 1500, 8460, 7300],
+  "neige": {"note": "Altitude où la neige commence : haute à l'ouest (alpages verts, village), basse à l'est (vallée enneigée, lac gelé).", "ouest": 1235, "est": 905, "de": -1900, "a": -900, "eboulis": 0.25},
+  "vallees": [
+   {"nom": "Vallée des Lanternes", "pts": [[-1180, 4120, 846], [-1420, 4420, 892], [-1850, 4660, 964], [-2300, 4800, 1013], [-2800, 4850, 1031]], "fond": [60, 70, 90, 150, 230]},
+   {"nom": "Descente du Vent", "pts": [[-2800, 4850, 1031], [-3300, 4760, 1033], [-3640, 4600, 1049], [-3960, 4380, 958], [-4260, 4130, 848], [-4520, 3860, 690], [-4590, 3560, 560]], "fond": [230, 110, 45, 55, 70, 70, 60]},
+   {"nom": "Cirque du Miroir", "pts": [[-2800, 4850, 1031], [-2760, 5150, 1075], [-2640, 5420, 1153], [-2560, 5600, 1167]], "fond": [230, 70, 110, 190]},
+   {"nom": "Combe du Glacier", "pts": [[-2900, 5000, 1033], [-3230, 5120, 1112], [-3480, 5330, 1217], [-3620, 5560, 1310]], "fond": [90, 60, 80, 120]},
+   {"nom": "Haute traverse", "pts": [[-2300, 4800, 1013], [-1900, 5080, 1090], [-1520, 5330, 1189], [-1180, 5420, 1239], [-760, 5480, 1195], [-300, 5290, 1090], [80, 5020, 975], [330, 4680, 878], [200, 4480, 848]], "fond": [120, 70, 55, 45, 60, 90, 80, 80, 90]},
+   {"nom": "Vallée des Corbeaux", "pts": [[80, 5020, 975], [560, 5150, 1060], [1050, 5230, 1145], [1420, 5130, 1167], [1830, 4960, 1079], [2230, 4720, 980], [2650, 4500, 870], [3020, 4330, 700], [3260, 4180, 560]], "fond": [90, 80, 60, 40, 70, 90, 80, 60, 50]},
+   {"nom": "Balcon de la mer", "pts": [[1050, 5230, 1145], [1010, 5560, 1186], [900, 5870, 1200], [840, 6120, 1167]], "fond": [60, 45, 60, 110]},
+   {"nom": "Combe des Mélèzes", "pts": [[-2050, 3780, 700], [-2200, 4080, 830], [-2330, 4330, 909]], "fond": [70, 90, 80]},
+   {"nom": "Vallon de la Chute", "pts": [[-2420, 4300, 854], [-2380, 4020, 735], [-2480, 3650, 590], [-2700, 3250, 440], [-2940, 2800, 300], [-3090, 2420, 214]], "fond": [60, 60, 50, 50, 50, 60]}
+  ],
+  "plateaux": [
+   {"nom": "Lantern Meadow", "centre": [-2780, 4830], "rayons": [520, 270], "cap": 8, "z": 1031, "pente": [0.012, 0.03], "bosses": 5.0, "falaise_sud": true}
+  ],
+  "sommets": [
+   {"nom": "White Tooth", "xy": [-880, 5010], "rayon": 760},
+   {"nom": "Three Sisters", "xy": [-3390, 5790], "rayon": 640},
+   {"nom": "", "xy": [-3060, 5960], "rayon": 520},
+   {"nom": "", "xy": [-3870, 5480], "rayon": 560},
+   {"nom": "Crow Needle", "xy": [1750, 5480], "rayon": 640},
+   {"nom": "", "xy": [640, 5560], "rayon": 460},
+   {"nom": "", "xy": [-1700, 5800], "rayon": 640},
+   {"nom": "", "xy": [-200, 5860], "rayon": 660},
+   {"nom": "", "xy": [2650, 5250], "rayon": 640},
+   {"nom": "The Big Watchman", "xy": [-5350, 4500], "rayon": 760},
+   {"nom": "", "xy": [-1950, 4330], "rayon": 300},
+   {"nom": "", "xy": [3500, 5200], "rayon": 560},
+   {"nom": "", "xy": [-4500, 4800], "rayon": 640}
+  ],
+  "pics": [
+   {"nom": "White Tooth", "xy": [-880, 5020], "z": 1710, "rayon": 640, "aretes": 4, "note": "la corne qui domine le lac gelé et le plateau"},
+   {"nom": "Lantern Horn", "xy": [-2470, 6090], "z": 1690, "rayon": 470, "aretes": 3, "note": "se reflète dans le lac miroir"},
+   {"nom": "First Sister", "xy": [-3390, 5830], "z": 1790, "rayon": 520, "aretes": 4},
+   {"nom": "Second Sister", "xy": [-3020, 6000], "z": 1700, "rayon": 420, "aretes": 3},
+   {"nom": "Third Sister", "xy": [-3890, 5560], "z": 1660, "rayon": 470, "aretes": 4},
+   {"nom": "The Big Watchman", "xy": [-5300, 4560], "z": 1560, "rayon": 800, "aretes": 5, "creux": 1.5, "note": "vu de tout l'ouest"},
+   {"nom": "Windbreak", "xy": [-4480, 4860], "z": 1420, "rayon": 520, "aretes": 4},
+   {"nom": "Little Lantern", "xy": [-1960, 4360], "z": 1250, "rayon": 270, "aretes": 3},
+   {"nom": "", "xy": [-1650, 5860], "z": 1700, "rayon": 520, "aretes": 4},
+   {"nom": "", "xy": [-250, 5830], "z": 1690, "rayon": 560, "aretes": 4},
+   {"nom": "Crow Needle", "xy": [1520, 5400], "z": 1500, "rayon": 250, "aretes": 3, "creux": 2.0},
+   {"nom": "", "xy": [1330, 5370], "z": 1380, "rayon": 130, "aretes": 3, "creux": 1.5},
+   {"nom": "", "xy": [1700, 5290], "z": 1400, "rayon": 150, "aretes": 3, "creux": 1.5},
+   {"nom": "", "xy": [1450, 4900], "z": 1370, "rayon": 190, "aretes": 3, "creux": 1.7},
+   {"nom": "", "xy": [1230, 4960], "z": 1310, "rayon": 120, "aretes": 3, "creux": 1.5},
+   {"nom": "", "xy": [2350, 5420], "z": 1620, "rayon": 620, "aretes": 4},
+   {"nom": "", "xy": [3150, 5150], "z": 1430, "rayon": 560, "aretes": 4}
+  ],
+  "cirques": [
+   {"nom": "Lantern Falls", "xy": [-2462, 4448], "rayon": 92, "epaisseur": 80, "cap": 95, "ouverture": 118, "haut": 1022, "bas": 873}
+  ],
+  "glaciers": [
+   {"nom": "Three Sisters Glacier", "pts": [[-3650, 5640, 1330], [-3600, 5510, 1290], [-3480, 5330, 1217], [-3330, 5190, 1150], [-3190, 5090, 1096]], "large": [110, 105, 82, 66, 52], "epais": 22}
+  ],
+  "lacs": [
+   {"nom": "Mirror Tarn", "centre": [-2590, 5530], "rayons": [150, 105], "cap": 25, "niveau": 1166, "fond": 9},
+   {"nom": "Raven Pool", "centre": [640, 5160], "rayons": [85, 48], "cap": 12, "niveau": 1070, "fond": 5},
+   {"nom": "Lantern Pool", "centre": [-2462, 4452], "rayons": [48, 38], "cap": 80, "niveau": 872.5, "fond": 6}
+  ],
+  "ruisseaux": [
+   {"nom": "Lantern Brook", "pts": [[-2660, 5440, 1165.8], [-2740, 5250, 1105.6], [-2770, 5080, 1060.5], [-2700, 4880, 1030.2], [-2570, 4680, 1027.0], [-2490, 4585, 1023.1], [-2472, 4556, 1021.5], [-2468, 4538, 873.5], [-2462, 4470, 872.5], [-2445, 4390, 871.0], [-2420, 4300, 851.0], [-2380, 4020, 730], [-2480, 3650, 584], [-2700, 3250, 434], [-2940, 2800, 294], [-3090, 2420, 208], [-3140, 2180, 189]], "largeur": [3, 6]}
+  ],
+  "train": {
+   "nom": "Lantern Peak Railway",
+   "note": "Ligne à crémaillère des années 1890, payée par le fret : elle descend la glace du lac gelé (glacières de la ville, poisson du port), l'argent du plateau et le bois des géants jusqu'au port ; elle remonte charbon, vivres et voyageurs. Elle quitte la boucle de la plaine au fort, sert la forge, et la retrouve près du ranch après le relais des Terres rouges.",
+   "par": [[1450, -190], [1560, 900], [1500, 1950], [2050, 2560], [2230, 2960, 484], [1660, 3480, 592], [1180, 3440, 640], [760, 3440, 712], [270, 3310, 768], [-90, 3440, 796], [-400, 3690, 834], [-780, 3738, 839], [-1080, 3900, 842], [-1190, 4040], [-1850, 4720], [-2300, 4590], [-2760, 4690], [-3350, 4570], [-3950, 4400, 960], [-3750, 4190, 880], [-3200, 4180, 800], [-2440, 4040, 758], [-2130, 3690, 676], [-1560, 3560, 580], [-2150, 3240, 440], [-3080, 2850, 320], [-3780, 2720], [-4300, 2790], [-3980, 1950], [-3420, 820], [-2650, 60], [-1530, -830]],
+   "pente_max": 0.16, "pente_voie": 0.18, "viaduc_max": 56, "tunnel_max": 110, "marge": 650, "palier_m": 90,
+   "gares": [
+    {"nom": "Lakehead Forge", "xy": [1500, 1950], "role": "charbon et fonte ; la forge répare les machines de la ligne"},
+    {"nom": "Frozen Lake Ice Works", "xy": [-600, 3725], "role": "blocs de glace sciés l'hiver, gardés dans la sciure, pour la ville et les pêcheries ; refuge Graystone à pied"},
+    {"nom": "Lantern Meadow", "xy": [-2760, 4690], "role": "bourg minier du plateau : argent et plomb, câble à minerai ; voyageurs à la belle saison"},
+    {"nom": "Giants Landing", "xy": [-4300, 2790], "role": "bois de la forêt des géants, fourrures du camp de trappeurs"},
+    {"nom": "Old Stage Stand", "xy": [-3420, 820], "role": "relais des Terres rouges : bétail, courrier, voyageurs de la grande arche"}
+   ]
+  },
+  "sentiers": [
+   {"nom": "Sentier des Lanternes", "par": [[-1110, 3900], [-1180, 4120], [-1850, 4660], [-2300, 4800], [-2700, 4830]]},
+   {"nom": "Descente du Vent", "par": [[-2700, 4830], [-3300, 4760], [-3640, 4600], [-4260, 4130], [-4600, 3750]]},
+   {"nom": "Sentier du Miroir", "par": [[-2700, 4830], [-2820, 5150], [-2700, 5400], [-2450, 5470]]},
+   {"nom": "Sentier du Glacier", "par": [[-2820, 5000], [-3230, 5120], [-3480, 5330]]},
+   {"nom": "Haute traverse", "par": [[-2300, 4800], [-1520, 5330], [-1180, 5420], [-760, 5480], [-300, 5290], [80, 5020]]},
+   {"nom": "Retour au lac gelé", "par": [[80, 5020], [330, 4680], [420, 4400], [380, 3900]]},
+   {"nom": "Vallée des Corbeaux", "par": [[80, 5020], [560, 5110], [1050, 5230], [1420, 5130], [1830, 4960], [2650, 4500], [3140, 4260]]},
+   {"nom": "Balcon de la mer", "par": [[1050, 5230], [1010, 5560], [860, 6060], [900, 6380], [860, 6596]]},
+   {"nom": "Épaule de la Dent", "par": [[-1180, 5420], [-1090, 5230]]},
+   {"nom": "Sentier de la Chute", "par": [[-2400, 3950], [-2370, 4180], [-2380, 4400]]}
+  ]
+ },
+ "collines": {
+  "note": "Soulèvement ajouté puis creusé par l'eau. « ampl » : hauteur visée des croupes ; « rayons » et « cap » : emprise ; « rive » : distance à l'eau (m) où la montée commence et finit.",
+  "massifs": [
+   {"nom": "Hauteurs de l'ouest", "centre": [-4750, -2250], "rayons": [1050, 1250], "cap": 10, "ampl": 105, "rive": [60, 420]},
+   {"nom": "Collines des prairies", "centre": [-1750, -2150], "rayons": [1250, 700], "cap": 12, "ampl": 74, "rive": [50, 300]},
+   {"nom": "Croupes du ranch", "centre": [-2650, -650], "rayons": [650, 650], "cap": 0, "ampl": 40, "rive": [50, 300]},
+   {"nom": "Coteaux derrière la ville", "centre": [250, -2250], "rayons": [1150, 420], "cap": 4, "ampl": 42, "rive": [60, 300]},
+   {"nom": "Buttes du lac", "centre": [450, -850], "rayons": [900, 420], "cap": -8, "ampl": 38, "rive": [60, 260]},
+   {"nom": "Pinèdes", "centre": [3300, 850], "rayons": [1800, 1050], "cap": 8, "ampl": 34, "rive": [40, 220]},
+   {"nom": "Landes de l'est", "centre": [5450, -1150], "rayons": [1300, 620], "cap": -14, "ampl": 38, "rive": [150, 420]},
+   {"nom": "Cap du phare", "centre": [7330, -1720], "rayons": [430, 330], "cap": -20, "ampl": 36, "rive": [18, 90]},
+   {"nom": "Rive sud, ouest", "centre": [-1550, -4950], "rayons": [1450, 420], "cap": 8, "ampl": 98, "rive": [45, 260]},
+   {"nom": "Rive sud, face au Garden District", "centre": [350, -4650], "rayons": [900, 420], "cap": 2, "ampl": 92, "rive": [45, 260]},
+   {"nom": "Rive sud, face à la ville", "centre": [2450, -5450], "rayons": [1500, 500], "cap": 6, "ampl": 96, "rive": [70, 330]},
+   {"nom": "Bras de mer, rive est", "centre": [5950, 4750], "rayons": [1300, 620], "cap": -48, "ampl": 120, "rive": [25, 260]},
+   {"nom": "Grande île des fjords", "centre": [6500, 2950], "rayons": [1300, 480], "cap": -8, "ampl": 110, "rive": [25, 260]},
+   {"nom": "Falaises du sud", "centre": [5300, -5250], "rayons": [2100, 560], "cap": -16, "ampl": 112, "rive": [35, 240]}
+  ],
+  "iles": {"dome": 85, "phare": 45, "roches": 30, "coquilles": 18, "fort": 14, "rive": [30, 260]}
+ },
+ "terres_rouges": {"note": "Parois des mesas : gradins de grès au lieu d'un rideau lisse, et éboulis au pied.", "banc": 21, "part": 0.8, "talus": 1.9},
+ "adouci": {"note": "Pente au-delà de laquelle la roche s'éboule, hors terres rouges (dents de scie de l'ancienne carte).", "talus": 1.25},
+ "routes": {"pente_max": 0.095, "lissage": 70}, "rail": {"pente_max": 0.026, "lissage": 260},
+ "sites": [
+  {"nom": "The Pulpit", "genre": "belvedere", "xy": [4690, 4170], "cap": 8, "z": 212, "dalle": 34, "rayon": 620, "note": "dalle nue à pic au-dessus du bras de mer ; on y vient par une croupe facile"},
+  {"nom": "The White Brow", "genre": "falaise_blanche", "xy": [2330, -5420], "cap": -90, "z": 58, "rayon": 360, "long": 1.35, "vague": 300, "note": "falaises blanches en vagues au sud du fleuve, prairie en haut, la ville et ses flèches au nord"},
+  {"nom": "Sidestep Slot", "genre": "fente", "xy": [-4800, 940], "rayon": 340, "large": 9, "pts": [[-4800, 660, 118], [-4810, 760, 96], [-4775, 880, 84], [-4800, 1000, 76], [-4805, 1130, 64], [-4790, 1230, 63]], "note": "fente étroite et sinueuse au travers de la grande mesa, lumière rouge à midi"}
+ ],
+ "vues": [
+  {"id": "train_chute", "xy": [-2340, 3880], "cap": 106, "hauteur": 24, "plongee": 4, "soleil": [215, 45]},
+  {"id": "train_gorge", "xy": [-190, 3250], "cap": 62, "hauteur": 12, "plongee": 6, "soleil": [215, 35]},
+  {"id": "fjord", "xy": [5230, 3700], "cap": 118, "hauteur": 5, "soleil": [250, 32]},
+  {"id": "train_lac", "xy": [-1010, 3770], "cap": 12, "hauteur": 14, "soleil": [215, 30]},
+  {"id": "train_face", "xy": [-3150, 3300], "cap": 84, "hauteur": 160, "soleil": [215, 35]},
+  {"id": "plateau", "xy": [-2950, 4640], "cap": 62, "hauteur": 3, "soleil": [250, 34]},
+  {"id": "plateau_sud", "xy": [-2700, 4600], "cap": 262, "hauteur": 6},
+  {"id": "miroir", "xy": [-2575, 5395], "cap": 92, "hauteur": 2.5, "soleil": [205, 30], "plongee": 5},
+  {"id": "glacier", "xy": [-3080, 4870], "cap": 131, "hauteur": 40, "soleil": [215, 35]},
+  {"id": "traverse", "xy": [-1520, 5330], "cap": 65, "hauteur": 6, "soleil": [250, 30]},
+  {"id": "aiguilles", "xy": [980, 5215], "cap": 6, "hauteur": 5, "soleil": [230, 32], "plongee": 5},
+  {"id": "dent", "xy": [-430, 3715], "cap": 106, "hauteur": 10, "soleil": [215, 30], "plongee": 5},
+  {"id": "mer", "xy": [840, 6585], "cap": 58, "hauteur": 5, "plongee": -13, "soleil": [215, 40]},
+  {"id": "chute", "xy": [-2440, 4330], "cap": 98, "hauteur": 3, "soleil": [215, 45], "plongee": 8},
+  {"id": "melezes", "xy": [-2130, 3850], "cap": 118, "hauteur": 12, "soleil": [230, 35]},
+  {"id": "chaire", "xy": [4640, 4180], "cap": 20, "hauteur": 14, "soleil": [215, 35]},
+  {"id": "chaire_eau", "xy": [4990, 4330], "cap": 213, "hauteur": 4, "soleil": [300, 35]},
+  {"id": "blanches", "xy": [2150, -5830], "cap": 62, "hauteur": 3, "soleil": [250, 35]},
+  {"id": "blanches_haut", "xy": [2480, -5560], "cap": 100, "hauteur": 3},
+  {"id": "fente", "xy": [-4803, 1120], "cap": 272, "hauteur": 3, "soleil": [250, 70], "champ": 80},
+  {"id": "ouest", "xy": [-3900, -1500], "cap": 215, "hauteur": 8},
+  {"id": "prairies", "xy": [-1500, -2350], "cap": 150, "hauteur": 6},
+  {"id": "mesas", "xy": [-5300, 60], "cap": 60, "hauteur": 3},
+  {"id": "rive", "xy": [2150, -3990], "cap": 205, "hauteur": 6, "soleil": [215, 35]},
+  {"id": "geants", "xy": [-3300, 2350], "cap": 80, "hauteur": 12},
+  {"id": "phare", "xy": [6500, -1500], "cap": 342, "hauteur": 6},
+  {"id": "haut", "xy": [-1500, -900], "cap": 88, "hauteur": 900, "portee": 9000, "plongee": -8}
+ ]
+}
