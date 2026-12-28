@@ -30,7 +30,7 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
 - Fluidité dans `L_Monde` (3440x1440) : 42 à 71 images/s ; les plus lentes : monts vus de haut (42), cascade et lac (44).
 - Restent, vus dans `L_Monde` : arbres et maisons provisoires à facettes entre les quartiers (lisière du bayou, rive opposée du lac), bord trop net de
   la route du fleuve, paroi derrière la cabane, `SM_fv_sol_loin` inutilisé, deux mannequins gris sur la berge de la ville.
-- **Prairies fleuries (09)** : modélisées (12 passes, `docs/NATURE_UNREAL.md`) ; mise en place dans Unreal en cours sur une carte d'essai.
+- **Prairies fleuries (09)** : modélisées (12 passes, `docs/NATURE_UNREAL.md`) ; dans Unreal sur la carte d'essai `/Game/Nature/L_Prairies` (5 passes, 46 à 55 images/s) ; reste la pose dans `L_Monde` (préparée, non faite).
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 

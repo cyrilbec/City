@@ -647,4 +647,5 @@ def main():
             bpy.data.meshes.remove(me)
 
 
-main()
+if __name__ == "__main__":
+    main()

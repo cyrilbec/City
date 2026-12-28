@@ -1,0 +1,9 @@
+{
+ "_": "Retouches propres à la zone pour unreal/scripts/nature.py (tout est facultatif). lumiere : soleil_hauteur, soleil_azimut_carte, exposition, brume, nuages {base_km, epaisseur_km, parametres} ; matieres {emplacement : {paramètre : valeur}} ; modeles {nom : {ez, grossir_loin}} ; accotement {de, a, pas, terre_min, echelle, modeles}.",
+ "lumiere": {
+  "brume": 0.0038,
+  "soleil_hauteur": 46.0,
+  "soleil_azimut_carte": 232.0,
+  "nuages": {"base_km": 1.3, "epaisseur_km": 2.2, "parametres": {"Cloud_GlobalCoverage": -0.06, "Cloud_GlobalDensity": 0.03, "Layout_CloudGlobalScale": 150.0}}
+ }
+}
