@@ -8,8 +8,9 @@
  "titre": "Le patin qui grince",
  "resume": "Le joueur lit trois traces et un traîneau, entend le patin, voit la tuque rouge.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -145,6 +146,13 @@
   ],
   "paroles": [
    {
+    "id": "trace_fraiche",
+    "qui": "abel",
+    "texte": "Fraîche.",
+    "quand": "il met un doigt dans le bord d'une empreinte du jour, avant « Trois. »",
+    "ton": "bas"
+   },
+   {
     "id": "trois",
     "qui": "abel",
     "texte": "Trois.",
@@ -201,7 +209,7 @@
    "On peut entendre avant de voir : s'arrêter, c'est écouter."
   ],
   "autres": [
-   "{toby_harlan} marche dix pas devant jusqu'au huitième piège, puis derrière {abel}. Il ôte sa carabine de l'épaule au neuvième.",
+   "{toby_harlan} marche dix pas devant jusqu'au huitième piège, puis derrière {abel}. Il ôte sa carabine de l'épaule au neuvième. Attente, demi-tour, arme levée, coup : moment m2.",
    "Les {virgil_sligh.famille} tirent le traîneau vers l'est sans se retourner ; ils sont trop loin pour voir la rive."
   ],
   "affichage": [

@@ -12,8 +12,9 @@
  "titre": "{lieu:z01_pins_couches}",
  "resume": "Dans les pins couchés, un jeune homme retend un piège {de abel}. Il se retourne, la carabine à mi-hauteur.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch3 ({toby_harlan} revient en 3.9 à 3.13)."
  ],
  "relu_par": [],
@@ -108,7 +109,7 @@
    {
     "id": "toby_tue",
     "titre": "{toby_harlan} est mort",
-    "comment": "Après la séquence, lever la carabine sur lui et tirer. Rien n'y invite.",
+    "comment": "Lever la carabine sur lui et tirer, ou le frapper deux fois : à tout moment à partir des pins, avant ou après la séquence filmée. Rien n'y invite.",
     "violente": true,
     "prix": "Personne ne dit qui sont les {virgil_sligh.famille} ; P3 se joue dans une cabane chaude et vide (question Q02) ; {ruth_harlan} tient {lieu:trappeurs.court} avec {dale_harlan}.",
     "effets": [
@@ -217,13 +218,23 @@
    {
     "id": "retourne",
     "quand": {
-     "sorte": "distance",
-     "qui": "abel",
-     "op": "<",
-     "m": 6,
-     "cible": "toby_harlan"
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 6,
+       "cible": "toby_harlan"
+      },
+      {
+       "sorte": "mort",
+       "qui": "toby_harlan",
+       "inverse": true
+      }
+     ]
     },
-    "fait": "Il se retourne ; la séquence filmée commence.",
+    "fait": "Il se retourne ; la séquence filmée commence. S'il est déjà mort, elle ne se joue pas.",
     "lance": "dp.p.2.e3.m3"
    },
    {
@@ -240,7 +251,7 @@
      "sorte": "mort",
      "qui": "toby_harlan"
     },
-    "fait": "Issue « toby_tue », à tout moment après la séquence."
+    "fait": "Issue « toby_tue », à tout moment : avant la séquence, après elle, et jusqu'à la fin de la quête."
    }
   ]
  }

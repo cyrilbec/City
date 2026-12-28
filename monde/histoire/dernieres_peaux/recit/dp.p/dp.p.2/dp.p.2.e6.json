@@ -11,8 +11,9 @@
  "titre": "« En bas »",
  "resume": "Près du traîneau, {toby_harlan} pose une question. {abel} répond deux mots.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch3 : {toby_harlan} se souvient de cette réponse en 3.12."
  ],
  "relu_par": [],
@@ -116,7 +117,7 @@
    "points": [
     {
      "id": "traineau",
-     "quoi": "le traîneau là où il s'est arrêté (position de départ, faute de mieux)",
+     "quoi": "le traîneau là où il est resté : ce point suit le traîneau ; la position écrite est celle de départ",
      "xy": [
       -137,
       3813

@@ -8,8 +8,9 @@
  "titre": "« Où t'as appris ça ? »",
  "resume": "{toby_harlan} demande. {abel} répond « En bas. », puis « Si tu veux. »",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -56,7 +57,7 @@
   "mise_en_place": "Le traîneau entre eux. {toby_harlan} a les paquets dans les mains.",
   "debut": [
    "fusil_rendu",
-   "douze",
+   "douze_reprises",
    "ou"
   ],
   "repliques": [
@@ -87,7 +88,7 @@
     ]
    },
    {
-    "id": "douze",
+    "id": "douze_reprises",
     "qui": "toby_harlan",
     "texte": "Douze. Elles y sont toutes.",
     "si": {

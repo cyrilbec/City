@@ -10,8 +10,9 @@
  "titre": "La première boîte",
  "resume": "{abel} reprend sa carabine au clou, chausse les raquettes et relève ses trois premiers pièges. Ils ont été retendus par un autre.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -60,7 +61,7 @@
    "detail": "{abel} a posé la hache. La porte du refuge est ouverte sur le lac."
   },
   "deroule": [
-   "Dans le refuge : la carabine au clou, les raquettes sous le banc. Le joueur les prend ; sans elles, {abel} s'arrête à la porte.",
+   "Dans le refuge : la carabine au clou, les raquettes sous le banc. Le joueur les prend ; tant qu'il n'a pas les deux, {abel} s'arrête à la porte.",
    "Dehors, pas une trace de lui : six semaines de neige par-dessus.",
    "Premier piège, à cent cinquante pas : la niche est refaite, le piège tendu, une martre prise et raide. Le joueur la relève et retend.",
    "Le lien qui tient le piège à sa perche n'est pas noué comme les siens.",
@@ -159,7 +160,7 @@
      "sorte": "fin_de",
      "noeud": "dp.p.1"
     },
-    "fait": "Prendre la carabine et les raquettes ; sans raquettes, la porte arrête {abel}."
+    "fait": "Prendre la carabine et les raquettes ; sans l'une ou les autres, {abel} s'arrête à la porte."
    },
    {
     "id": "piege_1",
@@ -171,7 +172,7 @@
     "fait": "Premier piège relevé puis retendu ; « C'est pas mon nœud. »",
     "paroles": [
      "pas_mon_noeud",
-     "compte"
+     "compte_une"
     ]
    },
    {

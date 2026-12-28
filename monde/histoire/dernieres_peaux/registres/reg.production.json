@@ -8,7 +8,7 @@
  "titre": "Les besoins de production",
  "resume": "Tout ce que l'histoire demande de fabriquer : modèles, tenues, accessoires, animations, voix, sons, musique, effets, décors, interface, code. Un besoin est défini ici une fois et cité partout par son identifiant.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
   "Ajouter les besoins de chaque lot par demande.",
   "Rapprocher du catalogue de monde/ à mesure qu'il se remplit."
@@ -1154,7 +1154,7 @@
    {
     "id": "anim_sligh_contourne",
     "sorte": "animation",
-    "quoi": "Un garçon de dix-neuf ans crie et passe derrière le traîneau ; y reste, une main sur les paquets",
+    "quoi": "Un jeune homme crie et passe derrière le traîneau ; y reste, une main sur les paquets",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1245,7 +1245,8 @@
     "quoi": "{toby_harlan} immobile, le regard à hauteur de mains",
     "metier": "animation",
     "pour": [
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "dp.p.2.e4.m2"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2003,6 +2004,212 @@
     "etat": "à faire",
     "iterations": 0,
     "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "acc_bete_martre",
+    "sorte": "accessoire",
+    "quoi": "Martre prise, raide, qui se porte à la ceinture",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_bete_hermine",
+    "sorte": "accessoire",
+    "quoi": "Hermine prise, qui se porte à la ceinture",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_bete_lievre",
+    "sorte": "accessoire",
+    "quoi": "Lièvre pris, qui se porte à la ceinture",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_carabine_toby",
+    "sorte": "accessoire",
+    "quoi": "Carabine {de toby_harlan}, à l'épaule ou posée",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e4.m2",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "anim_mort_balle",
+    "sorte": "animation",
+    "quoi": "Un homme touché d'une balle tombe et ne bouge plus",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.8,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout, marche ou genou en terre",
+     "fin": "couché, immobile"
+    }
+   },
+   {
+    "id": "anim_sligh_marche_paquet",
+    "sorte": "animation",
+    "quoi": "Un homme marche sur la glace, un paquet de peaux sur le dos, sans se retourner",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.1,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle",
+     "accessoires": [
+      "paquet de peaux"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_raquettes",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} marche en raquettes avec sa claie, s'arrête, se retourne",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e4",
+     "dp.p.2.e4.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.2,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle ; arrêt et regard en arrière",
+     "accessoires": [
+      "raquettes",
+      "claie"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_pose_carabine",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} pose sa carabine et ouvre les mains",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e4",
+     "dp.p.2.e4.m2",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout, arme en main",
+     "fin": "debout, mains ouvertes, arme au sol",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_releve_coup",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} frappé tombe, puis se relève sans rendre le coup",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e4",
+     "dp.p.2.e4.m2",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout, une main au visage"
+    }
+   },
+   {
+    "id": "anim_abel_recharge_carabine",
+    "sorte": "animation",
+    "quoi": "{abel} glisse les cartouches une à une dans la carabine",
+    "metier": "animation",
+    "pour": [
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout ou marche, arme en main",
+     "fin": "cycle par cartouche",
+     "accessoires": [
+      "carabine",
+      "cartouches"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_remet_raquettes",
+    "sorte": "animation",
+    "quoi": "{abel} rechausse ses raquettes debout",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout, raquettes plantées",
+     "fin": "debout, chaussé",
+     "accessoires": [
+      "raquettes",
+      "lanières"
+     ]
+    }
    }
   ]
  }

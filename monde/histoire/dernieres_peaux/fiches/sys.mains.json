@@ -8,8 +8,9 @@
  "titre": "Les mains d'en bas",
  "resume": "Ce que le joueur peut faire de violent, comment cela réussit, et ce que cela change le soir et dans le pays.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par un autre lot, puis validation de l'auteur.",
   "Fixer avec l'auteur le seuil du pays qui se ferme.",
   "Écrire la fiche du système « la nouvelle »."
@@ -35,7 +36,8 @@
  "production": [
   "anim_abel_desarme",
   "anim_abel_coup_crosse",
-  "code_mains"
+  "code_mains",
+  "anim_abel_recharge_carabine"
  ],
  "marques": [
   "violence_possible"
@@ -46,19 +48,20 @@
  "a_produire": [
   {
    "metier": "programmation",
-   "quoi": "Les neuf règles.",
-   "fait_quand": "Les cinq cas de test passent.",
+   "quoi": "Les onze règles.",
+   "fait_quand": "Les six cas de test passent.",
    "production": [
     "code_mains"
    ]
   },
   {
    "metier": "animation",
-   "quoi": "La prise et le coup, pour un adversaire debout armé d'un fusil.",
+   "quoi": "La prise et le coup, pour un adversaire debout armé d'un fusil. Le rechargement de la carabine.",
    "fait_quand": "Voir dp.p.2.e5.m4.",
    "production": [
     "anim_abel_desarme",
-    "anim_abel_coup_crosse"
+    "anim_abel_coup_crosse",
+    "anim_abel_recharge_carabine"
    ]
   },
   {
@@ -99,6 +102,11 @@
    "id": "tomber",
    "cas": "Se faire toucher.",
    "attendu": "Reprise au dernier point ; aucune variable de la tentative n'est gardée."
+  },
+  {
+   "id": "recharge",
+   "cas": "Tirer six fois puis une septième, recharger trois cartouches, tirer.",
+   "attendu": "Claquement au septième ; trois coups de nouveau ; rien à l'écran."
   }
  ],
  "contenu": {
@@ -155,6 +163,14 @@
    {
     "id": "tomber",
     "regle": "{abel} ne meurt pas : touché, il tombe, et le jeu reprend au dernier point ; ce qui s'était passé dans la tentative est défait."
+   },
+   {
+    "id": "blessures",
+    "regle": "Pas de blessure ni de barre de vie. Une balle ou la gaffe qui atteint {abel} le fait tomber (règle tomber). Une balle qui touche un autre le tue ; un coup le met à terre."
+   },
+   {
+    "id": "recharger",
+    "regle": "La carabine se recharge cartouche par cartouche, immobile ou en marchant, sur la touche « recharger » ; vide, « tirer » ne fait qu'un claquement. Aucun compteur à l'écran."
    }
   ],
   "etats": [
@@ -226,6 +242,18 @@
     "choix_parole": {
      "clavier": "1, 2, 3",
      "manette": "croix gauche, haut, droite"
+    },
+    "se_demander": {
+     "clavier": "T",
+     "manette": "croix bas"
+    },
+    "siffler": {
+     "clavier": "G",
+     "manette": "X (gauche)"
+    },
+    "recharger": {
+     "clavier": "C",
+     "manette": "RB"
     }
    },
    "armes": {
@@ -238,7 +266,9 @@
       "essouffle": 2.5
      },
      "cartouches_chargees": 6,
-     "delai_entre_tirs_s": 1.2
+     "delai_entre_tirs_s": 1.2,
+     "cartouches_reserve": 14,
+     "rechargement_s_par_cartouche": 1.0
     },
     "fusil_sligh": {
      "portee_utile_m": 80,
@@ -246,6 +276,11 @@
      "cartouches_chargees": 1,
      "rechargement_s": 20
     }
+   },
+   "deplacement": {
+    "vitesse_raquettes_m_s": 2.0,
+    "vitesse_neige_sans_raquettes_m_s": 0.65,
+    "vitesse_glace_m_s": 1.2
    }
   },
   "affichage": [

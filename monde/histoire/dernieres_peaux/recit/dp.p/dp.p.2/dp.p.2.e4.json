@@ -5,13 +5,15 @@
  "sorte": "etape",
  "parent": "dp.p.2",
  "enfants": [
-  "dp.p.2.e4.m1"
+  "dp.p.2.e4.m1",
+  "dp.p.2.e4.m2"
  ],
  "titre": "Trois traces",
  "resume": "Passé la halte de la glacière, les pièges sont vidés et laissés ouverts. Trois hommes sont passés là dans la même foulée, avec un traîneau.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1."
  ],
  "relu_par": [],
@@ -28,19 +30,33 @@
   "orrin_sligh",
   "dewey_sligh"
  ],
- "conditions": [],
+ "conditions": [
+  {
+   "un": [
+    {
+     "fait": "dp.p.2.e3"
+    },
+    {
+     "mort": "toby_harlan"
+    }
+   ]
+  }
+ ],
  "effets": [],
  "contraintes": [],
  "prepare": [],
  "paie": [],
  "production": [
   "dec_ligne_pieges",
-  "fx_traces_neige"
+  "fx_traces_neige",
+  "anim_toby_raquettes",
+  "anim_toby_pose_carabine",
+  "anim_toby_releve_coup"
  ],
  "duree": {
-  "min": 6,
-  "max": 9,
-  "trajet_pct": 70,
+  "min": 8,
+  "max": 11,
+  "trajet_pct": 80,
   "trajet": "à pied, en raquettes, le long de la rive"
  },
  "a_verifier": [
@@ -61,6 +77,7 @@
    "detail": "Le huitième piège, premier après la remise de la glacière : mâchoires fermées à vide, niche défoncée."
   },
   "deroule": [
+   "{toby_harlan}, s'il vit, marche avec {abel} depuis les pins (moment m2).",
    "{De lieu:z01_pins_couches} à la halte : trois pièges, tous retendus du nœud {de toby_harlan} ; le joueur relève ce qui est pris.",
    "La halte est vide : le quai, la glissière, la remise fermée. De la sciure sur la neige.",
    "Huitième piège : fermé à vide, du poil dans les mâchoires, la niche défoncée à coups de pied. Personne n'a retendu.",
@@ -127,8 +144,8 @@
     {
      "n": 5,
      "xy": [
-      -1134,
-      3748
+      -1128,
+      3795
      ],
      "etat": "tendu",
      "niche": "sapin_penche"
@@ -243,6 +260,7 @@
     },
     "fait": "Trois traces et un traîneau.",
     "paroles": [
+     "trace_fraiche",
      "trois",
      "les_sligh"
     ]
@@ -288,5 +306,8 @@
     "lance": "dp.p.2.e5.m1"
    }
   ]
- }
+ },
+ "marques": [
+  "violence_possible"
+ ]
 }

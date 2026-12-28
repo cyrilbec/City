@@ -1,0 +1,312 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e4.m2",
+ "niveau": "moment",
+ "sorte": "comportement",
+ "parent": "dp.p.2.e4",
+ "enfants": [],
+ "titre": "{toby_harlan} marche avec {abel}",
+ "resume": "Des pins à l'avancée, environ un kilomètre : il mène, attend, suit ; il ne force jamais le joueur.",
+ "etat": "complète",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Régler les distances en jeu."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches",
+  "rail_glaciere",
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [
+  {
+   "vivant": "toby_harlan"
+  }
+ ],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_toby_raquettes",
+  "anim_toby_fige",
+  "anim_toby_pose_carabine",
+  "anim_toby_releve_coup",
+  "acc_carabine_toby"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "L'automate, tel qu'écrit.",
+   "fait_quand": "Sur le kilomètre : le joueur court devant, s'arrête, fait demi-tour, le met en joue, le frappe ; {toby_harlan} n'est jamais bloqué ni téléporté à l'image.",
+   "production": []
+  },
+  {
+   "metier": "animation",
+   "quoi": "La marche en raquettes avec la claie, l'arrêt et le regard en arrière.",
+   "fait_quand": "Jugée en mouvement sous deux angles : pieds qui ne glissent pas, claie et carabine qui ne traversent rien. Quatre passes, garde-fous passés.",
+   "production": [
+    "anim_toby_raquettes",
+    "anim_toby_pose_carabine",
+    "anim_toby_releve_coup"
+   ]
+  }
+ ],
+ "contenu": {
+  "acteurs": [
+   {
+    "qui": "toby_harlan",
+    "but": "Montrer au vieux les pièges ouverts.",
+    "percoit": "Il entend {abel} derrière lui et se retourne tous les vingt pas.",
+    "etats": [
+     {
+      "id": "devant",
+      "fait": "Marche huit mètres devant, vers l'est, au pas {de abel} ; se retourne tous les vingt pas.",
+      "anim": [
+       "anim_toby_raquettes"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "au huitième piège, {abel} le lit",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "lire_piege_vide"
+        }
+       },
+       {
+        "etat": "attend",
+        "quand": "{abel} est à plus de 20 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 20,
+         "cible": "toby_harlan"
+        }
+       }
+      ]
+     },
+     {
+      "id": "attend",
+      "fait": "S'arrête, se retourne, la claie à l'épaule. Ne dit rien et attend aussi longtemps qu'il faut.",
+      "anim": [
+       "anim_toby_fige"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
+        "etat": "devant",
+        "quand": "{abel} est revenu à moins de 10 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": "<",
+         "m": 10,
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "rejoint",
+        "quand": "{abel} s'en va : plus de 40 m, demi-tour ou autre chemin",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 40,
+         "cible": "toby_harlan"
+        }
+       }
+      ]
+     },
+     {
+      "id": "rejoint",
+      "fait": "Marche vers {abel} sans courir, où qu'il aille, et ne le rappelle pas.",
+      "anim": [
+       "anim_toby_raquettes"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "il est à moins de 10 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": "<",
+         "m": 10,
+         "cible": "toby_harlan"
+        }
+       }
+      ]
+     },
+     {
+      "id": "derriere",
+      "fait": "Marche dix mètres derrière {abel}, à sa gauche ; s'arrête quand il s'arrête.",
+      "anim": [
+       "anim_toby_raquettes"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
+        "etat": "rejoint",
+        "quand": "{abel} est à plus de 40 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 40,
+         "cible": "toby_harlan"
+        }
+       }
+      ]
+     },
+     {
+      "id": "vise",
+      "fait": "Pose sa carabine dans la neige, les mains ouvertes, et attend.",
+      "anim": [
+       "anim_toby_pose_carabine"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "{abel} baisse son arme",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40,
+         "inverse": true
+        }
+       }
+      ]
+     },
+     {
+      "id": "a_terre",
+      "fait": "Tombe, se relève au bout de cinq secondes, ne rend pas le coup, et ne marche plus devant. Un second coup à terre le tue.",
+      "anim": [
+       "anim_toby_releve_coup"
+      ],
+      "passe_a": [
+       {
+        "etat": "derriere",
+        "quand": "il s'est relevé",
+        "signal": {
+         "sorte": "attente",
+         "s": 5
+        }
+       }
+      ]
+     }
+    ],
+    "ne_fait_jamais": [
+     "rendre un coup",
+     "tirer le premier",
+     "retenir {abel} par le bras ou lui barrer le chemin",
+     "le rappeler à la ligne"
+    ],
+    "si_blesse": "Voir l'état « a_terre ».",
+    "fuite": "Aucune."
+   }
+  ],
+  "regles_communes": [
+   "Allure : celle {de abel} en raquettes (fiche sys.mains), jamais plus vite ; il ne court pas.",
+   "Discrétion : il n'y a pas de système de discrétion. Rien de ce qu'il fait ne fait repérer {abel} ; il parle bas et reste à couvert des arbres sur la rive.",
+   "S'il est hors de l'image depuis longtemps et loin derrière, il reparaît à vingt mètres, hors champ : jamais sous les yeux du joueur.",
+   "Si {toby_harlan} meurt, l'acteur n'existe plus : issue « toby_tue » de dp.p.2.e3, les étapes continuent sans lui."
+  ],
+  "sortie": "Les {virgil_sligh.famille} sont en vue (pas « vue » de l'étape) : il passe à l'état « rive » de dp.p.2.e5.m2."
+ }
+}

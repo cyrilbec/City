@@ -8,8 +8,9 @@
  "titre": "La phrase {de abel}",
  "resume": "La seule indication d'objectif du jeu : une phrase qu'il dit quand le joueur la lui demande.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par un autre lot, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -62,7 +63,7 @@
    {
     "id": "phrase",
     "quoi": "La phrase courante {de abel}, dite à voix basse et écrite une ligne au bas de l'écran pendant qu'il la dit.",
-    "quand_visible": "Quand le joueur presse la touche « se demander », immobile. Quatre secondes.",
+    "quand_visible": "Quand le joueur presse la touche « se demander » (fiche sys.mains, commandes), immobile. Quatre secondes.",
     "contenu": "Le champ « objectif_joueur » de l'étape en cours ; à défaut celui de la quête ; hors de toute quête : « Descendre. »",
     "place": "bas de l'écran, centré",
     "production": "ihm_phrase"

@@ -8,8 +8,9 @@
  "titre": "Le fusil",
  "resume": "Le canon est sur sa poitrine ; l'instant d'après, le fusil est dans ses mains. Le joueur n'a pas vu comment.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -41,7 +42,9 @@
   "acc_fusil_sligh",
   "acc_paquets_peaux",
   "dec_glace_lac",
-  "son_glace_chante"
+  "son_glace_chante",
+  "anim_abel_remet_raquettes",
+  "anim_mort_balle"
  ],
  "marques": [
   "violence_possible"
@@ -63,7 +66,8 @@
     "anim_abel_marche_glace",
     "anim_abel_ote_raquettes",
     "anim_abel_epaule_tire",
-    "anim_abel_charge_paquet"
+    "anim_abel_charge_paquet",
+    "anim_abel_remet_raquettes"
    ]
   },
   {
@@ -151,7 +155,7 @@
    },
    {
     "id": "frapper",
-    "geste": "frapper {orrin_sligh} qui vient avec la gaffe",
+    "geste": "frapper un des frères : {orrin_sligh} qui vient avec la gaffe, ou un autre",
     "commande": "frapper",
     "ce_que_fait_abel": "Un pas de côté, la crosse du fusil dans la figure, une fois. Il ne regarde pas l'homme tomber.",
     "violent": true,
@@ -211,6 +215,20 @@
      "action": "tirer",
      "mode": "appui",
      "portee_m": 250
+    }
+   },
+   {
+    "id": "remettre_raquettes",
+    "geste": "reprendre ses raquettes plantées au bord de la glace",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il les arrache de la neige et les rechausse debout. Sans elles, hors de la glace, il enfonce et avance au tiers de son pas. Elles restent plantées là tant qu'il ne les reprend pas, sauf si {toby_harlan} les rapporte (étape 6).",
+    "anim": [
+     "anim_abel_remet_raquettes"
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 1.5
     }
    },
    {

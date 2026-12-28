@@ -8,8 +8,9 @@
  "titre": "L'appât",
  "resume": "Deux chiens morts sans blessure près d'une carcasse saupoudrée. {abel} la recouvre.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -135,6 +136,14 @@
    "Rien d'autre : le creux coupe le vent."
   ],
   "paroles": [
+   {
+    "id": "trace_vieille",
+    "qui": "abel",
+    "texte": "Vieille.",
+    "quand": "il regarde la trace de bottes",
+    "ton": "bas",
+    "une_fois": true
+   },
    {
     "id": "pas_a_moi",
     "qui": "abel",

@@ -8,8 +8,9 @@
  "titre": "Le jeune homme se retourne",
  "resume": "Huit plans, quarante-quatre secondes : {toby_harlan} de dos, le nœud, la carabine à mi-hauteur, le vieux qui essaie le piège.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -240,7 +241,7 @@
     "son": "La palette du piège sous le pouce.",
     "gestes": "{abel} essaie le piège du pouce. {toby_harlan} regarde le pouce.",
     "repliques": [
-     "a3"
+     "a3_piege"
     ],
     "focale": "35 mm",
     "appareil": {
@@ -305,7 +306,7 @@
     "son": "Son genou. Son souffle.",
     "gestes": "Une main sur le genou pour se relever.",
     "repliques": [
-     "a5"
+     "a5_montre"
     ],
     "focale": "50 mm",
     "appareil": {
@@ -335,9 +336,9 @@
    }
   ],
   "reprise_main": {
-   "ou": "Au centre de la voûte, debout, tourné vers l'est.",
+   "ou": "Au centre de la voûte, debout, tourné vers le nord, vers {toby_harlan} ; la sortie est à l'est.",
    "comment": "L'appareil finit le plan 8 derrière l'épaule {de abel} : c'est déjà la vue du jeu.",
-   "etat_joueur": "Carabine en bandoulière, libre de tous ses gestes ; {toby_harlan} charge sa claie à trois pas."
+   "etat_joueur": "Carabine en bandoulière, libre de tous ses gestes ; {toby_harlan} charge sa claie devant lui, puis sort vers l'est."
   },
   "variantes": [
    {

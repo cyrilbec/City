@@ -8,7 +8,7 @@
  "titre": "Questions pour l'auteur",
  "resume": "Ce que la mise en données a trouvé de troué ou de contradictoire dans la bible, et les questions que la bible posait déjà. Personne ne tranche à la place de l'auteur.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
   "Ajouter toute question qu'un lot fait remonter par une demande."
  ],
@@ -446,6 +446,56 @@
     "etat": "ouverte",
     "en_attendant": "Gardé.",
     "origine": "mise en données"
+   },
+   {
+    "id": "Q35",
+    "sujet": "Le traîneau après « La moitié. »",
+    "constat": "La bible dit que le joueur marchande la moitié ; elle ne dit pas qui garde le traîneau, et l'étape 6 se joue autour de lui.",
+    "ou": [
+     "dp.p.2.e5",
+     "dp.p.2.e6"
+    ],
+    "etat": "ouverte",
+    "origine": "mise en données",
+    "en_attendant": "Les frères emportent leurs six peaux sur le dos et laissent le traîneau.",
+    "options": [
+     "Ils le laissent.",
+     "Ils l'emmènent, et l'étape 6 se joue autour des paquets."
+    ]
+   },
+   {
+    "id": "Q36",
+    "sujet": "La glace avant les pins, la porte sans la carabine, l'eau noire",
+    "constat": "La bible ne dit pas ce qui arrive si le joueur va au lac avant {toby_harlan}, sort sans sa carabine ou marche dans la découpe.",
+    "ou": [
+     "dp.p.2.e1",
+     "dp.p.2.e4",
+     "dp.p.2.e5"
+    ],
+    "etat": "ouverte",
+    "origine": "mise en données",
+    "en_attendant": "La glace reste vide jusqu'à la rencontre ; {abel} ne sort pas sans carabine ni raquettes ; il s'arrête au bord de l'eau.",
+    "options": [
+     "Garder.",
+     "Jouer la glace sans {toby_harlan}, et les pins après.",
+     "Laisser sortir sans carabine."
+    ]
+   },
+   {
+    "id": "Q37",
+    "sujet": "Les gestes que la bible ne prévoit pas sur la glace",
+    "constat": "Un coup à l'aîné ou au plus jeune, un tir qui ne touche personne, une arme levée sur un frère, un départ avec le fusil.",
+    "ou": [
+     "dp.p.2.e5"
+    ],
+    "etat": "ouverte",
+    "origine": "mise en données",
+    "en_attendant": "Un coup sur n'importe lequel vaut « reprendre » ; un tir manqué met les frères à couvert ; l'élan à la gaffe ne s'arrête pas devant une arme ; le plus jeune part après avoir crié ; {abel} laisse le fusil sur la glace en s'en allant ; « Les douze. » sans coup porté n'écrit rien.",
+    "options": [
+     "Garder.",
+     "Un tir manqué fait fuir les trois en laissant le traîneau.",
+     "{abel} emporte le fusil."
+    ]
    }
   ]
  }

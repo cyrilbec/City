@@ -13,8 +13,9 @@
  "titre": "La glace",
  "resume": "Les trois frères {virgil_sligh.famille} tirent un traîneau sur le lac, douze peaux dessus, un fusil pour trois. Le joueur les laisse, marchande, ou se bat.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Régler les nombres du script en jeu.",
   "Relecture par le lot ch1 (P27, P31)."
  ],
@@ -31,7 +32,18 @@
   "orrin_sligh",
   "dewey_sligh"
  ],
- "conditions": [],
+ "conditions": [
+  {
+   "un": [
+    {
+     "fait": "dp.p.2.e3"
+    },
+    {
+     "mort": "toby_harlan"
+    }
+   ]
+  }
+ ],
  "effets": [],
  "contraintes": [
   "filme_a_deux",
@@ -75,12 +87,13 @@
    "detail": "Les {virgil_sligh.famille} sont en vue depuis l'avancée du dixième piège."
   },
   "deroule": [
+   "Tant que {abel} n'a pas passé les pins (ou que {toby_harlan} n'est pas mort), la glace est vide : les trois frères n'y sont pas encore.",
    "Sur la rive : {toby_harlan} ôte sa moufle droite. Il dit qu'il peut en avoir un d'ici. Il le dit deux fois, puis attend.",
    "Le joueur reste, recule, tire de la rive, ou descend sur la glace.",
    "Sur la glace, à trente pas : l'aîné lâche la corde et prend le fusil. Il parle.",
    "À deux pas : le canon est sur la poitrine {de abel}. Si le joueur fait le geste, {abel} a le fusil dans les mains avant que personne ait compris, et il jure en français.",
    "Fusil en main : « La moitié. » ou « Les douze. » Pour les douze, il faut frapper : {orrin_sligh} vient avec la gaffe.",
-   "Quoi qu'il arrive, les survivants repartent vers l'est. Sur la glace restent les paquets repris, liés du nœud {de toby_harlan}."
+   "Quoi qu'il arrive, les survivants repartent vers l'est. Sur la glace restent les paquets repris, liés du nœud {de toby_harlan} ; le traîneau reste aussi, sauf si le joueur les a laissés partir."
   ],
   "issues": [
    {
@@ -98,7 +111,14 @@
      },
      {
       "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_cede"
+      "valeur": "a_cede",
+      "si": {
+       "non": {
+        "var": "pays.hautes_montagnes",
+        "op": "=",
+        "valeur": "a_tue"
+       }
+      }
      }
     ],
     "prix": "Douze peaux de sa ligne partent chez un acheteur qui ne demande rien ; {toby_harlan} ne dit rien jusqu'à la cabane.",
@@ -129,10 +149,17 @@
      },
      {
       "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tenu_tete"
+      "valeur": "a_tenu_tete",
+      "si": {
+       "non": {
+        "var": "pays.hautes_montagnes",
+        "op": "=",
+        "valeur": "a_tue"
+       }
+      }
      }
     ],
-    "prix": "Six peaux restent aux {virgil_sligh.famille}, et ils reviendront sur la ligne.",
+    "prix": "Six peaux restent aux {virgil_sligh.famille}, qui les emportent sur le dos en laissant le traîneau, et ils reviendront sur la ligne.",
     "phrase_abel": "La moitié.",
     "suites": [
      {
@@ -144,7 +171,7 @@
    {
     "id": "repris",
     "titre": "Reprendre les douze",
-    "comment": "Prendre le fusil, dire « Les douze. », frapper {orrin_sligh} une fois quand il vient avec la gaffe.",
+    "comment": "Prendre le fusil, dire « Les douze. », frapper {orrin_sligh} quand il vient avec la gaffe ; ou frapper l'un des trois, à tout moment, sans qu'aucun meure.",
     "violente": true,
     "effets": [
      {
@@ -157,7 +184,14 @@
      },
      {
       "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tenu_tete"
+      "valeur": "a_tenu_tete",
+      "si": {
+       "non": {
+        "var": "pays.hautes_montagnes",
+        "op": "=",
+        "valeur": "a_tue"
+       }
+      }
      },
      {
       "ecrit": "violence.premiere_faite",
@@ -262,7 +296,8 @@
    ],
    "obstacles": [
     "glace vive : {abel} en raquettes n'y court pas ; il les ôte en posant le pied sur la glace et marche à pas courts",
-    "une fissure qui chante quand on la longe : sans danger, elle ne cède pas"
+    "une fissure qui chante quand on la longe : sans danger, elle ne cède pas",
+    "la découpe d'eau noire {de lieu:z01_scie_glace} (rayon 15 m, sciure et blocs autour) : {abel} s'arrête au bord de lui-même ; il n'y tombe pas, les autres la contournent"
    ],
    "poses": [
     "traîneau des {virgil_sligh.famille} : deux paquets de six peaux liés du nœud {de toby_harlan}, une gaffe à glace, une scie, un sac",
@@ -440,23 +475,9 @@
    {
     "id": "sortie",
     "quand": {
-     "sorte": "un",
-     "de": [
-      {
-       "sorte": "issue",
-       "issues": [
-        "laisse",
-        "moitie",
-        "repris",
-        "tues"
-       ]
-      },
-      {
-       "sorte": "partis"
-      }
-     ]
+     "sorte": "partis"
     },
-    "fait": "Les effets de la plus haute issue atteinte s'écrivent une fois."
+    "fait": "La confrontation est finie, plus personne ne peut être atteint : les effets de la plus haute issue atteinte s'écrivent une fois."
    }
   ]
  }

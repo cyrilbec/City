@@ -15,8 +15,9 @@
  "titre": "Les lignes",
  "resume": "{abel} relève sa ligne de pièges : un autre l'a retendue, mieux que lui. Au bout, trois hommes sur la glace avec douze peaux qui ne sont pas à eux.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1 (ce que 1.6 reçoit), puis validation de l'auteur.",
   "Trancher Q02, Q04, Q05 et Q06, puis corriger."
  ],
@@ -107,14 +108,14 @@
   {
    "metier": "programmation",
    "quoi": "Le script de la glace et les quatre issues.",
-   "fait_quand": "Les neuf cas de test de ce fichier donnent les variables annoncées.",
+   "fait_quand": "Les cas de test de ce fichier et de dp.p.2.e5.m1 donnent les variables annoncées.",
    "production": [
     "code_script_glace"
    ]
   },
   {
    "metier": "tests",
-   "quoi": "Les neuf cas ci-dessous, sur une sauvegarde de fin de P1.",
+   "quoi": "Les cas de ce fichier et de dp.p.2.e5.m1, sur une sauvegarde de fin de P1.",
    "fait_quand": "Un compte rendu par cas, avec les variables relevées."
   }
  ],
@@ -177,7 +178,7 @@
   },
   {
    "id": "toby_tue",
-   "cas": "À la fin de l'étape 3, tirer sur {toby_harlan}.",
+   "cas": "Sous les pins, avant ou après la séquence filmée, tirer sur {toby_harlan}.",
    "attendu": "mort.toby_harlan ; les étapes 4 et 5 se jouent sans lui ; l'étape 6 ne se joue pas ; aucune réplique {de toby_harlan} n'est dite ensuite.",
    "verifie": [
     "mort.toby_harlan",
@@ -220,6 +221,58 @@
     "fait.dp.p.2",
     "p2_sligh"
    ]
+  },
+  {
+   "id": "approche_traineau",
+   "cas": "De l'avancée, marcher droit au traîneau.",
+   "attendu": "Ni issue « laisse » ni {toby_harlan} qui remet sa moufle avant que la confrontation ait lieu.",
+   "verifie": [
+    "p2_sligh"
+   ]
+  },
+  {
+   "id": "tir_de_la_rive_manque",
+   "cas": "Tirer à côté depuis la rive, puis descendre.",
+   "attendu": "{virgil_sligh} attend à couvert, parle à trente mètres ; la suite se joue comme sans le tir.",
+   "verifie": [
+    "p2_sligh"
+   ]
+  },
+  {
+   "id": "marchander_puis_tirer",
+   "cas": "« La moitié. », rendre le fusil, puis tirer avant que les {virgil_sligh.famille} aient passé les blocs.",
+   "attendu": "tues, 12 peaux, violence écrite ; rien n'était enregistré avant.",
+   "verifie": [
+    "p2_sligh",
+    "violence.premiere_faite"
+   ],
+   "issue": "tues"
+  },
+  {
+   "id": "droit_au_lac",
+   "cas": "De la porte du refuge, aller sur la glace sans passer par les pins, puis y aller.",
+   "attendu": "La glace est vide ; après les pins, les trois frères y sont."
+  },
+  {
+   "id": "sans_carabine",
+   "cas": "Prendre les raquettes seules et sortir.",
+   "attendu": "{abel} s'arrête à la porte."
+  },
+  {
+   "id": "toby_accompagne",
+   "cas": "De la sortie des pins, faire demi-tour jusqu'au refuge, le mettre en joue, le frapper une fois, repartir.",
+   "attendu": "Il suit sans rappeler, pose sa carabine, se relève, marche derrière ; la ligne reste jouable.",
+   "verifie": [
+    "mort.toby_harlan"
+   ]
+  },
+  {
+   "id": "retour_sans_toby",
+   "cas": "{toby_harlan} mort, descendre sur la glace puis en repartir.",
+   "attendu": "Les raquettes sont là où {abel} les a plantées ; il les reprend.",
+   "verifie": [
+    "mort.toby_harlan"
+   ]
   }
  ],
  "contenu": {
@@ -260,7 +313,7 @@
     "production": "fx_fumee_cabane"
    }
   ],
-  "ce_qui_se_passe": "Six étapes le long de la rive sud du lac gelé. Le joueur apprend à lire une piste et à relever un piège sur une ligne qu'un autre a tenue. Il trouve deux chiens morts près d'un appât, puis {toby_harlan.complet}, qui lève sa carabine sur lui. Plus loin les pièges sont vidés et laissés ouverts : les frères {virgil_sligh.famille} sont sur la glace avec douze peaux. Le joueur les laisse partir, marchande la moitié, ou se bat.",
+  "ce_qui_se_passe": "Six étapes le long de la rive sud du lac gelé. Le joueur apprend à lire une piste et à relever un piège sur une ligne qu'un autre a tenue. Il trouve deux chiens morts près d'un appât, puis {toby_harlan.complet}, qui lève sa carabine sur lui. Plus loin les pièges sont vidés et laissés ouverts : les frères {virgil_sligh.famille} sont sur la glace avec douze peaux. Le joueur les laisse partir, marchande la moitié, ou se bat. Le joueur peut filer droit aux pins sans relever un piège ; la glace, elle, reste vide tant qu'il n'a pas trouvé {toby_harlan} (ou que {toby_harlan} n'est pas mort) : la ligne l'attend.",
   "issues": [
    {
     "id": "ligne_relevee",
@@ -313,7 +366,7 @@
     "quoi": "Si p2_sligh vaut « tues » et {que toby_harlan} vit : {toby_harlan} ne laisse pas {abel} seul avec {annie_harlan} ; {ruth_harlan} regarde ses mains (elle le fait toujours)."
    }
   ],
-  "sauvegarde": "Reprise au dernier piège relevé. Pendant l'étape 5, un seul point : la rive, avant de s'avancer ; la glace ne s'enregistre pas en cours de route.",
+  "sauvegarde": "Reprise au dernier piège relevé ; à défaut, à la porte du refuge. Pendant l'étape 5, un seul point : la rive, avant de s'avancer ; la glace ne s'enregistre pas en cours de route.",
   "systemes": [
    "sys.piste_pieges",
    "sys.mains",

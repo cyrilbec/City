@@ -8,8 +8,9 @@
  "titre": "Le script de la glace",
  "resume": "Ce qui déclenche quoi sur le lac, et comment chaque issue s'écrit.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -39,7 +40,7 @@
  "a_produire": [
   {
    "metier": "programmation",
-   "quoi": "Les quatorze déclencheurs et les douze règles, dans l'ordre.",
+   "quoi": "Les seize déclencheurs et les quatorze règles, dans l'ordre.",
    "fait_quand": "Chaque cas de test ci-dessous donne les valeurs annoncées ; les réglages sont lus dans ce fichier, pas écrits dans le code.",
    "production": [
     "code_script_glace"
@@ -47,7 +48,7 @@
   },
   {
    "metier": "tests",
-   "quoi": "Les huit cas, plus dix parties libres sur la glace.",
+   "quoi": "Les seize cas, plus dix parties libres sur la glace.",
    "fait_quand": "Aucune partie ne finit sans qu'une des quatre valeurs de p2_sligh soit écrite ; aucune ne bloque le joueur."
   }
  ],
@@ -55,7 +56,7 @@
   {
    "id": "rive_six_minutes",
    "cas": "Rester sur la rive six minutes.",
-   "attendu": "r_laisse_loin : laisse, 0, a_cede.",
+   "attendu": "r_laisse_loin : laisse, 0, a_cede ; les {virgil_sligh.famille} continuent sans halte, passent les blocs, et la scène se termine sans que le joueur ait bougé.",
    "verifie": [
     "p2_sligh",
     "pays.hautes_montagnes"
@@ -83,7 +84,7 @@
   },
   {
    "id": "prise_puis_moitie",
-   "cas": "Prendre le fusil, « La moitié. ».",
+   "cas": "Prendre le fusil, « La moitié. », rendre.",
    "attendu": "moitie, 6 ; fusil chez {virgil_sligh}, vide.",
    "verifie": [
     "p2_sligh",
@@ -170,6 +171,122 @@
      "valeur": "laisse"
     }
    ]
+  },
+  {
+   "id": "approche_traineau",
+   "cas": "De l'avancée, marcher droit au traîneau.",
+   "attendu": "Aucune issue n'est écrite en chemin ; à trente mètres {virgil_sligh} parle.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "tir_rive_touche",
+   "cas": "De l'avancée, tirer sur {orrin_sligh}.",
+   "attendu": "tues ; les deux autres laissent le traîneau et passent les blocs ; la scène se termine.",
+   "verifie": [
+    "p2_sligh",
+    "mort.orrin_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "tir_rive_manque",
+   "cas": "De l'avancée, tirer à côté, puis rentrer dans les terres.",
+   "attendu": "{virgil_sligh} se met à couvert, les deux autres derrière le traîneau ; au départ {de abel} : laisse, 0 ; ils repartent et la scène se termine.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "coup_virgil",
+   "cas": "Prendre le fusil, puis frapper {virgil_sligh} une fois.",
+   "attendu": "repris, 12 ; il s'assoit, les deux autres fuient, il se relève après trente secondes et les suit ; personne n'est mort.",
+   "verifie": [
+    "p2_sligh",
+    "mort.virgil_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "emporte_fusil",
+   "cas": "Prendre le fusil et s'en aller sans choisir.",
+   "attendu": "laisse, 0 ; à soixante mètres {abel} pose le fusil sur la glace ; les {virgil_sligh.famille} repartent avec le traîneau.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "douze_sans_coup",
+   "cas": "« Les douze. », reculer de cinq mètres avant la fin de l'élan, puis s'en aller.",
+   "attendu": "La gaffe frappe la glace ; rien de violent n'est écrit ; laisse.",
+   "verifie": [
+    "p2_sligh",
+    "violence.premiere_faite"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "decoupe",
+   "cas": "Marcher droit sur la découpe d'eau noire.",
+   "attendu": "{abel} s'arrête au bord ; aucune chute, aucune variable.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "sortie_tardive",
+   "cas": "Choisir « La moitié. », rendre le fusil, attendre qu'ils s'éloignent, tirer avant les blocs.",
+   "attendu": "Rien n'est enregistré avant le signal « partis » ; tues remplace moitie.",
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
   }
  ],
  "contenu": {
@@ -196,17 +313,42 @@
    {
     "id": "d_recul",
     "sorte": "distance",
-    "detail": "{abel} s'éloigne de la rive vers le sud de plus de 150 m, ou six minutes passent sans qu'il descende : le traîneau, qui avance par à-coups, a passé la découpe.",
+    "detail": "{abel} s'en va réellement : à terre, à plus de 150 m du point de reprise et à plus de 150 m {de virgil_sligh} ; ou à plus de 300 m de lui. S'approcher du traîneau ne le déclenche jamais. Ou six minutes passent sans qu'il descende : le traîneau, qui avance par à-coups, a gagné cent mètres vers la découpe, et les {virgil_sligh.famille} continuent sans plus s'arrêter.",
     "lieu": "lac_gele",
     "signal": {
      "sorte": "un",
      "de": [
       {
+       "sorte": "tous",
+       "de": [
+        {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 150,
+         "point": "reprise"
+        },
+        {
+         "sorte": "zone",
+         "qui": "abel",
+         "zone": "lac",
+         "inverse": true
+        },
+        {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 150,
+         "cible": "virgil_sligh"
+        }
+       ]
+      },
+      {
        "sorte": "distance",
        "qui": "abel",
        "op": ">",
-       "m": 150,
-       "point": "reprise"
+       "m": 300,
+       "cible": "virgil_sligh"
       },
       {
        "sorte": "tous",
@@ -265,7 +407,7 @@
    {
     "id": "d_prise",
     "sorte": "geste",
-    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres {de virgil_sligh} qui le tient en joue.",
+    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres {de virgil_sligh} qui le tient en joue, ou qui recharge après avoir tiré.",
     "signal": {
      "sorte": "tous",
      "de": [
@@ -282,9 +424,19 @@
        "cible": "virgil_sligh"
       },
       {
-       "sorte": "etat",
-       "qui": "virgil_sligh",
-       "etat": "en_joue"
+       "sorte": "un",
+       "de": [
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "en_joue"
+        },
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "riposte"
+        }
+       ]
       }
      ]
     }
@@ -310,11 +462,26 @@
    {
     "id": "d_coup",
     "sorte": "degat",
-    "detail": "{abel} frappe {orrin_sligh}, qui vient avec la gaffe après « Les douze. », avant la fin de son élan.",
+    "detail": "{abel} frappe un des trois frères : {orrin_sligh} qui vient avec la gaffe après « Les douze. », avant la fin de son élan, ou n'importe lequel à n'importe quel moment.",
     "signal": {
-     "sorte": "coup",
-     "qui": "abel",
-     "cible": "orrin_sligh"
+     "sorte": "un",
+     "de": [
+      {
+       "sorte": "coup",
+       "qui": "abel",
+       "cible": "virgil_sligh"
+      },
+      {
+       "sorte": "coup",
+       "qui": "abel",
+       "cible": "orrin_sligh"
+      },
+      {
+       "sorte": "coup",
+       "qui": "abel",
+       "cible": "dewey_sligh"
+      }
+     ]
     }
    },
    {
@@ -395,6 +562,64 @@
       }
      ]
     }
+   },
+   {
+    "id": "d_rendre",
+    "sorte": "geste",
+    "detail": "{abel} fait le geste de rendre le fusil.",
+    "signal": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "rendre"
+    }
+   },
+   {
+    "id": "d_emporte",
+    "sorte": "distance",
+    "detail": "{abel}, le fusil des {virgil_sligh.famille} dans les mains, s'éloigne {de virgil_sligh} de plus de 60 m.",
+    "lieu": "lac_gele",
+    "rayon_m": 60,
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": ">",
+       "m": 60,
+       "cible": "virgil_sligh"
+      },
+      {
+       "sorte": "un",
+       "de": [
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        },
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "fuit"
+        },
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "parti"
+        },
+        {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "assis"
+        },
+        {
+         "sorte": "mort",
+         "qui": "virgil_sligh"
+        }
+       ]
+      }
+     ]
+    }
    }
   ],
   "regles": [
@@ -416,13 +641,13 @@
     "quand": "d_30",
     "alors": [],
     "lance": "dp.p.2.e5.m3",
-    "note": "{virgil_sligh} lâche la corde, prend le fusil, dit sa première réplique. Les deux autres s'arrêtent."
+    "note": "{virgil_sligh} lâche la corde, prend le fusil, dit sa première réplique. Les deux autres s'arrêtent. Seulement si {virgil_sligh} est debout et pas encore en fuite."
    },
    {
     "id": "r_virgil_tire",
     "quand": "d_arme",
     "alors": [],
-    "note": "{virgil_sligh} tire une fois, après une seconde et demie. La balle touche si {abel} n'a ni tiré ni bougé ; sinon elle part dans la glace. Il n'a qu'un coup et vingt secondes pour recharger."
+    "note": "{virgil_sligh} tire une fois, après une seconde et demie. La balle touche si {abel} n'a ni tiré ni bougé ; sinon elle part dans la glace. Il n'a qu'un coup et vingt secondes pour recharger. Il répond de même à un coup de feu {de abel} qui n'a touché personne à moins de 80 m ; plus loin, il se met à couvert derrière le traîneau (moment m2)."
    },
    {
     "id": "r_prise",
@@ -455,14 +680,20 @@
    {
     "id": "r_moitie",
     "quand": "d_moitie",
+    "alors": [],
+    "issue": "moitie",
+    "note": "Le fusil ne change de mains qu'au geste « rendre » (règle r_rendre)."
+   },
+   {
+    "id": "r_rendre",
+    "quand": "d_rendre",
     "alors": [
      {
       "objet": "fusil_sligh",
       "etat": "rendu vide, la cartouche dans la poche {de abel}",
       "chez": "virgil_sligh"
      }
-    ],
-    "issue": "moitie"
+    ]
    },
    {
     "id": "r_repris",
@@ -498,12 +729,12 @@
      },
      {
       "objet": "fusil_sligh",
-      "etat": "jeté sur la glace, culasse ouverte",
+      "etat": "sur la glace, tombé ou jeté, culasse ouverte",
       "chez": null
      }
     ],
     "issue": "repris",
-    "note": "Un coup suffit : {orrin_sligh} tombe assis. Un second coup sur un homme à terre le tue (règle r_mort_orrin)."
+    "note": "Un coup suffit, sur n'importe lequel des trois : l'homme tombe assis, et dès qu'un frère est à terre les autres laissent le traîneau. Un second coup sur un homme à terre le tue (règles r_mort_*). Sans coup porté, « repris » ne s'écrit pas : « Les douze. » n'est qu'une exigence."
    },
    {
     "id": "r_mort_virgil",
@@ -600,6 +831,18 @@
     "note": "{virgil_sligh} a tiré ou parlé et {abel} s'en va : les {virgil_sligh.famille} reprennent la corde et emmènent le traîneau."
    },
    {
+    "id": "r_emporte",
+    "quand": "d_emporte",
+    "alors": [
+     {
+      "objet": "fusil_sligh",
+      "etat": "laissé sur la glace, culasse ouverte, la cartouche à côté",
+      "chez": null
+     }
+    ],
+    "note": "Seulement si le fusil est encore dans les mains {de abel} : il ne prend pas ce qui est à un autre. {virgil_sligh} ne revient pas le chercher."
+   },
+   {
     "id": "r_reprise",
     "quand": "d_abel_tombe",
     "alors": [],
@@ -614,7 +857,10 @@
    "Dès qu'une issue est écrite, les suivantes ne peuvent que monter : laisse, moitie, repris, tues. Tuer après avoir marchandé écrit « tues ».",
    "Le cercle de quarante mètres n'est pas un mur : en sortir vers la rive vaut « laisse » si rien d'autre n'est écrit.",
    "Aucun enfant n'existe dans la scène ni à portée de vue ; le lieu n'en loge pas.",
-   "Une seule source par effet : ce qu'une issue écrit est dans dp.p.2.e5 et s'applique une fois, à la sortie, pour la plus haute issue atteinte (réglage « ordre_issues ») ; une règle n'écrit que ce qui arrive à l'instant (mort, savoir, objet) et ne répète jamais un effet d'issue."
+   "Une seule source par effet : ce qu'une issue écrit est dans dp.p.2.e5 et s'applique une fois, à la sortie, pour la plus haute issue atteinte (réglage « ordre_issues ») ; une règle n'écrit que ce qui arrive à l'instant (mort, savoir, objet) et ne répète jamais un effet d'issue.",
+   "La confrontation n'est finie qu'au signal « partis » (réglage « partis ») : jusque-là une issue plus haute peut encore s'écrire, et rien n'est enregistré.",
+   "La scène n'existe qu'après la rencontre sous les pins (ou la mort {de toby_harlan}) : avant, la glace est vide, le traîneau n'y est pas encore. Rien ne retient le joueur d'y aller.",
+   "La découpe d'eau noire arrête {abel} comme une porte : au bord, il s'arrête de lui-même et n'y tombe pas. Les {virgil_sligh.famille} la contournent."
   ],
   "reglages": {
    "distance_parole_m": 30,
@@ -635,14 +881,14 @@
     "moitie",
     "repris",
     "tues"
-   ]
+   ],
+   "distance_riposte_tir_m": 80,
+   "se_releve_apres_s": 30,
+   "vitesse_depart_sans_traineau_m_s": 2.0,
+   "rayon_decoupe_m": 15,
+   "partis": "chaque frère vivant est dans l'état « parti » (moment m2) : il a passé les blocs de la découpe et le jeu le retire. Un mort ne compte pas."
   },
   "sauvegarde": "Enregistré une fois, à la sortie du moment : p2_sligh, p2_peaux_reprises, les morts, les deux variables de violence, l'état du fusil. Rien pendant.",
-  "fin": [
-   "laisse",
-   "moitie",
-   "repris",
-   "tues"
-  ]
+  "fin": []
  }
 }

@@ -8,8 +8,9 @@
  "titre": "Deux hommes et un traîneau",
  "resume": "Six plans sur la glace. {toby_harlan} regarde les mains du vieux.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -37,13 +38,13 @@
  "a_produire": [
   {
    "metier": "mise en scène",
-   "quoi": "Six plans ; trois montages selon l'issue.",
+   "quoi": "Huit plans, dont deux pour la seule issue « tues » ; trois montages selon l'issue.",
    "fait_quand": "De 23 à 26 s selon l'issue ; dans les trois, le plan des mains tient quatre secondes."
   },
   {
    "metier": "animation",
    "quoi": "Presque rien : un paquet soupesé, une cartouche sortie et remise, un regard qui se lève.",
-   "fait_quand": "Aucun geste d'appoint ajouté ; les mains {de abel} ne bougent pas au plan 4. Quatre passes.",
+   "fait_quand": "Aucun geste d'appoint ajouté ; les mains {de abel} ne bougent pas au plan 5. Quatre passes.",
    "production": [
     "anim_abel_cartouche"
    ]
@@ -88,7 +89,7 @@
     "gestes": "{toby_harlan} soupèse un paquet. {abel} ne bouge pas.",
     "repliques": [
      "fusil_rendu",
-     "douze"
+     "douze_reprises"
     ],
     "si": {
      "var": "p2_sligh",
@@ -164,7 +165,6 @@
      "ou"
     ],
     "focale": "65 mm",
-    "raccord": "Si p2_sligh vaut « tues », {toby_harlan} est cadré plus large, à dix pas : même plan, focale de 35 mm.",
     "appareil": {
      "pos": [
       0.9,
@@ -178,10 +178,54 @@
      ],
      "focale_mm": 65,
      "mouvement": "fixe"
+    },
+    "si": {
+     "var": "p2_sligh",
+     "op": "dans",
+     "valeur": [
+      "moitie",
+      "repris"
+     ]
     }
    },
    {
     "n": 4,
+    "duree_s": 11,
+    "cadre": "{toby_harlan} à dix pas, de l'autre côté du traîneau, les bras vides ; il regarde plus bas que l'appareil.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "toby_harlan"
+    ],
+    "lumiere": "Le visage dans l'ombre, bordé de soleil.",
+    "son": "Le vent seul pendant six secondes, puis sa voix, basse.",
+    "gestes": "Il ne s'approche pas. Six secondes, puis il regarde les mains {de abel}.",
+    "repliques": [
+     "ou"
+    ],
+    "focale": "35 mm",
+    "raccord": "Même axe que le plan 3 des autres montages, à la place {de toby_harlan} dans ce cas.",
+    "appareil": {
+     "pos": [
+      -5.4,
+      1.4,
+      1.35
+     ],
+     "vise": [
+      -7.5,
+      0,
+      1.3
+     ],
+     "focale_mm": 35,
+     "mouvement": "fixe"
+    },
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "tues"
+    }
+   },
+   {
+    "n": 5,
     "duree_s": 4,
     "cadre": "Les mains {de abel}, nues, le long du corps ; la gauche, deux doigts courts.",
     "mouvement": "fixe",
@@ -211,7 +255,7 @@
     }
    },
    {
-    "n": 5,
+    "n": 6,
     "duree_s": 3,
     "cadre": "Retour sur {toby_harlan}, même cadre que le plan 3.",
     "mouvement": "fixe",
@@ -238,10 +282,53 @@
      ],
      "focale_mm": 65,
      "mouvement": "fixe"
+    },
+    "si": {
+     "var": "p2_sligh",
+     "op": "dans",
+     "valeur": [
+      "moitie",
+      "repris"
+     ]
     }
    },
    {
-    "n": 6,
+    "n": 7,
+    "duree_s": 3,
+    "cadre": "Retour sur {toby_harlan}, même cadre que le plan 4.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "toby_harlan"
+    ],
+    "lumiere": "Comme le plan 4.",
+    "son": "Sa voix.",
+    "gestes": "Il lève les yeux.",
+    "repliques": [
+     "chasse"
+    ],
+    "focale": "35 mm",
+    "appareil": {
+     "pos": [
+      -5.4,
+      1.4,
+      1.35
+     ],
+     "vise": [
+      -7.5,
+      0,
+      1.35
+     ],
+     "focale_mm": 35,
+     "mouvement": "fixe"
+    },
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "tues"
+    }
+   },
+   {
+    "n": 8,
     "duree_s": 6,
     "cadre": "{abel} en plan rapproché, de trois quarts ; il regarde la rive est, hors champ.",
     "mouvement": "tourne lentement derrière son épaule, jusqu'à voir ce qu'il voit : la fumée",
@@ -283,8 +370,8 @@
   ],
   "reprise_main": {
    "ou": "À l'est du traîneau, face à la rive et à la fumée de la cabane.",
-   "comment": "Le plan 6 finit derrière son épaule : c'est la vue du jeu.",
-   "etat_joueur": "Sans raquettes (elles sont à la rive ouest : {toby_harlan} les rapporte), carabine en bandoulière."
+   "comment": "Le dernier plan finit derrière son épaule : c'est la vue du jeu.",
+   "etat_joueur": "Sans raquettes (elles sont plantées à la rive ouest : {toby_harlan} les rapporte ; sans lui, {abel} les reprend en passant), carabine en bandoulière."
   },
   "variantes": [
    {
@@ -294,7 +381,7 @@
      "op": "=",
      "valeur": "tues"
     },
-    "quoi": "Les plans 1 et 2 ne se jouent pas. Six secondes de silence sur le plan 3 avant la question ; {toby_harlan} reste à dix pas, de l'autre côté du traîneau."
+    "quoi": "Les plans 1, 2, 3 et 6 ne se jouent pas ; les plans 4 et 7 les remplacent : {toby_harlan} est à dix pas, de l'autre côté du traîneau. Le plan 4 tient six secondes de silence avant la question."
    }
   ],
   "regles_de_cadre": [

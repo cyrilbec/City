@@ -8,8 +8,9 @@
  "titre": "La piste et le piège",
  "resume": "Lire une trace, relever et retendre un piège : les deux gestes de son métier, appris en P2 et utiles jusqu'au marais.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par un autre lot, puis validation de l'auteur.",
   "Régler la chance de prise en jeu.",
   "Étendre au castor ({lieu:lac_aux_corbeaux}) et au rat musqué (épilogue)."
@@ -90,7 +91,7 @@
   "regles": [
    {
     "id": "trace_age",
-    "regle": "Une trace a un âge, lu à son bord : il s'effrite (du jour), il est croûté (plus de trois jours), il est sous une croûte (d'avant le dernier redoux). {abel} le dit d'un mot quand le joueur la regarde."
+    "regle": "Une trace a un âge, lu à son bord : il s'effrite (du jour), il est croûté (plus de trois jours), il est sous une croûte (d'avant le dernier redoux). {abel} le dit d'un mot quand le joueur la regarde. Les trois mots sont les répliques trace_fraiche, trace_croute et trace_vieille (dp.p.2)."
    },
    {
     "id": "trace_qui",
@@ -139,8 +140,8 @@
    "distance_avant_prise_m": 300,
    "pieges_de_la_ligne_du_lac": 10,
    "espacement_m": [
-    110,
-    150
+    80,
+    230
    ]
   },
   "affichage": [

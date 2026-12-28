@@ -8,8 +8,9 @@
  "titre": "Les trois frères et {toby_harlan}",
  "resume": "Ce que fait chacun des quatre autres sur la glace, état par état.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -49,7 +50,12 @@
   "anim_toby_fige",
   "anim_toby_remet_moufle",
   "anim_toby_suit_glace",
-  "anim_toby_tire_haut"
+  "anim_toby_tire_haut",
+  "anim_sligh_marche_paquet",
+  "anim_toby_pose_carabine",
+  "anim_toby_releve_coup",
+  "anim_mort_balle",
+  "acc_carabine_toby"
  ],
  "marques": [
   "violence_possible"
@@ -70,7 +76,7 @@
   },
   {
    "metier": "animation",
-   "quoi": "Tirer et pousser le traîneau par à-coups ; mise en joue à deux mains ; le recul mains ouvertes ; la charge à la gaffe, un seul élan ; la chute assise ; la fuite sur glace avec glissades.",
+   "quoi": "Tirer et pousser le traîneau par à-coups ; mise en joue à deux mains ; le recul mains ouvertes ; la charge à la gaffe, un seul élan ; la chute assise ; la fuite sur glace avec glissades. La mort par balle ; la marche avec un paquet sur le dos ; {toby_harlan} qui pose sa carabine, et frappé, qui se relève.",
    "fait_quand": "Jugées en mouvement sous deux angles sur la carte d'essai : pieds qui ne patinent pas hors des glissades voulues, gaffe qui ne traverse personne, corde tendue entre les mains et le traîneau. Quatre passes chacune, garde-fous passés.",
    "production": [
     "anim_sligh_traineau",
@@ -79,7 +85,11 @@
     "anim_sligh_charge_gaffe",
     "anim_sligh_fuite_glace",
     "anim_chute_glace",
-    "anim_toby_epaule"
+    "anim_toby_epaule",
+    "anim_sligh_marche_paquet",
+    "anim_mort_balle",
+    "anim_toby_pose_carabine",
+    "anim_toby_releve_coup"
    ]
   },
   {
@@ -108,6 +118,80 @@
       ],
       "vitesse": "pas chargé",
       "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} tire à moins de 80 m sans toucher personne",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": "<",
+           "m": 80,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "couvert",
+        "quand": "{abel} tire de plus loin sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} épaule à moins de 40 m",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "virgil_sligh",
+         "m": 40
+        }
+       },
        {
         "etat": "guette",
         "quand": "{dewey_sligh} crie, ou {abel} est à moins de 300 m sur la glace",
@@ -138,6 +222,16 @@
           }
          ]
         }
+       },
+       {
+        "etat": "repart",
+        "quand": "l'issue « laisse » est écrite : {abel} s'en va, ou les six minutes sont passées",
+        "signal": {
+         "sorte": "issue",
+         "issues": [
+          "laisse"
+         ]
+        }
        }
       ]
      },
@@ -145,6 +239,42 @@
       "id": "guette",
       "fait": "S'arrête, se retourne, la corde à la main.",
       "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
        {
         "etat": "en_joue",
         "quand": "{abel} à moins de 30 m",
@@ -157,14 +287,31 @@
         }
        },
        {
-        "etat": "tire",
-        "quand": "{abel} s'éloigne",
+        "etat": "riposte",
+        "quand": "{abel} tire à moins de 80 m sans toucher personne",
         "signal": {
-         "sorte": "distance",
-         "qui": "abel",
-         "op": ">",
-         "m": 300,
-         "cible": "virgil_sligh"
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": "<",
+           "m": 80,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "couvert",
+        "quand": "{abel} tire de plus loin sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
         }
        },
        {
@@ -175,6 +322,16 @@
          "qui": "abel",
          "cible": "virgil_sligh",
          "m": 40
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "l'issue « laisse » est écrite : {abel} s'en va, ou les six minutes sont passées",
+        "signal": {
+         "sorte": "issue",
+         "issues": [
+          "laisse"
+         ]
         }
        }
       ],
@@ -190,6 +347,42 @@
        "anim_sligh_en_joue"
       ],
       "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
        {
         "etat": "desarme",
         "quand": "le joueur fait le geste de prise",
@@ -213,16 +406,25 @@
        },
        {
         "etat": "riposte",
-        "quand": "{abel} épaule",
+        "quand": "{abel} épaule ou tire",
         "signal": {
-         "sorte": "arme_levee",
-         "qui": "abel",
-         "cible": "virgil_sligh",
-         "m": 40
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "arme_levee",
+           "qui": "abel",
+           "cible": "virgil_sligh",
+           "m": 40
+          },
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          }
+         ]
         }
        },
        {
-        "etat": "tire",
+        "etat": "repart",
         "quand": "« Gardez-les. », ou {abel} s'éloigne de plus de 60 m",
         "signal": {
          "sorte": "un",
@@ -252,7 +454,64 @@
       ],
       "passe_a": [
        {
-        "etat": "tire",
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "desarme",
+        "quand": "le joueur fait le geste de prise pendant qu'il recharge",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "geste",
+           "qui": "abel",
+           "geste": "prise"
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": "<",
+           "m": 2,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
         "quand": "il a tiré et {abel} s'éloigne",
         "signal": {
          "sorte": "tous",
@@ -290,6 +549,16 @@
           }
          ]
         }
+       },
+       {
+        "etat": "repart",
+        "quand": "l'issue « laisse » est écrite : {abel} s'en va, ou les six minutes sont passées",
+        "signal": {
+         "sorte": "issue",
+         "issues": [
+          "laisse"
+         ]
+        }
        }
       ]
      },
@@ -300,6 +569,42 @@
        "anim_sligh_recul"
       ],
       "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
        {
         "etat": "cede",
         "quand": "« La moitié. »",
@@ -315,6 +620,25 @@
          "sorte": "choix",
          "choix": "c_douze"
         }
+       },
+       {
+        "etat": "repart",
+        "quand": "{abel} s'éloigne de plus de 60 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 60,
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{abel} tire un coup de feu",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
        }
       ]
      },
@@ -323,12 +647,67 @@
       "fait": "Défait un paquet du traîneau du pied, le pousse vers {abel}. Tend la main pour le fusil.",
       "passe_a": [
        {
-        "etat": "tire",
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
         "quand": "le fusil lui est rendu",
         "signal": {
          "sorte": "geste",
          "qui": "abel",
          "geste": "rendre"
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{abel} s'éloigne de plus de 60 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 60,
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{abel} tire un coup de feu",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
         }
        }
       ],
@@ -341,12 +720,58 @@
       "fait": "Ne bouge pas pendant {que orrin_sligh} vient. Si {orrin_sligh} tombe, il lève les mains à hauteur des épaules.",
       "passe_a": [
        {
-        "etat": "fuit",
-        "quand": "{orrin_sligh} est à terre",
+        "etat": "assis",
+        "quand": "{abel} le frappe",
         "signal": {
-         "sorte": "etat",
-         "qui": "orrin_sligh",
-         "etat": "assis"
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{abel} s'éloigne de plus de 60 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": ">",
+         "m": 60,
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{abel} tire un coup de feu",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
         }
        }
       ],
@@ -358,6 +783,236 @@
       "id": "fuit",
       "fait": "Court vers la rive est, glisse, se relève. Laisse le traîneau. Relève {orrin_sligh} au passage s'il est vivant.",
       "vitesse": "course sur glace, avec chutes",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "virgil_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "couvert",
+      "fait": "Lâche la corde, prend le fusil, met un genou en terre derrière le traîneau et attend, le canon vers le tireur. À cette distance il ne tire pas.",
+      "arme": "fusil à un coup, chargé",
+      "anim": [
+       "anim_sligh_en_joue"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "en_joue",
+        "quand": "{abel} à moins de 30 m",
+        "signal": {
+         "sorte": "distance",
+         "qui": "abel",
+         "op": "<",
+         "m": 30,
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} tire à moins de 80 m sans toucher personne",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": "<",
+           "m": 80,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} épaule à moins de 40 m",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "virgil_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "l'issue « laisse » est écrite : {abel} s'en va, ou les six minutes sont passées",
+        "signal": {
+         "sorte": "issue",
+         "issues": [
+          "laisse"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "assis",
+      "fait": "Assis sur la glace, le fusil lâché à côté de lui. Il se relève au bout de trente secondes et s'en va sans le reprendre.",
+      "anim": [
+       "anim_chute_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "trente secondes sont passées",
+        "signal": {
+         "sorte": "attente",
+         "s": 30
+        }
+       }
+      ]
+     },
+     {
+      "id": "repart",
+      "fait": "Repart vers l'est sans plus s'arrêter : à la corde avec le traîneau après « laisse » ; sans lui, un paquet sur le dos, après « La moitié. ».",
+      "anim": [
+       "anim_sligh_traineau",
+       "anim_sligh_marche_paquet"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "virgil_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} tire à moins de 80 m sans toucher personne",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": "<",
+           "m": 80,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "riposte",
+        "quand": "{abel} épaule à moins de 40 m",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "virgil_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "virgil_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "parti",
+      "fait": "Derrière les blocs, hors de vue : le jeu le retire, on ne peut plus le viser.",
       "anim": [
        "anim_sligh_fuite_glace"
       ],
@@ -386,6 +1041,42 @@
       ],
       "passe_a": [
        {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
         "etat": "attend",
         "quand": "{virgil_sligh} s'arrête",
         "signal": {
@@ -400,6 +1091,62 @@
            "sorte": "etat",
            "qui": "virgil_sligh",
            "etat": "en_joue"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "couvert"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "riposte"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "abri",
+        "quand": "{abel} tire sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "orrin_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
           }
          ]
         }
@@ -412,6 +1159,42 @@
       "parole": "donne_lui",
       "passe_a": [
        {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
         "etat": "gaffe",
         "quand": "« Les douze. »",
         "signal": {
@@ -420,20 +1203,49 @@
         }
        },
        {
-        "etat": "tire",
-        "quand": "{virgil_sligh} reprend la corde",
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
         "signal": {
          "sorte": "etat",
          "qui": "virgil_sligh",
-         "etat": "tire"
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "abri",
+        "quand": "{abel} tire sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "orrin_sligh",
+         "m": 40
         }
        },
        {
         "etat": "fuit",
-        "quand": "{abel} tire un coup de feu",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
         "signal": {
-         "sorte": "tir",
-         "qui": "abel"
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
         }
        }
       ],
@@ -443,7 +1255,7 @@
      },
      {
       "id": "gaffe",
-      "fait": "Prend la gaffe à glace sur le traîneau et vient sur {abel}, lourdement, la gaffe haute. Un seul élan, deux secondes : non frappé avant la fin, il abat la gaffe une fois et {abel} tombe.",
+      "fait": "Prend la gaffe à glace sur le traîneau et vient sur {abel}, lourdement, la gaffe haute. Un seul élan, deux secondes, sans se reprendre : une arme levée ne l'arrête pas. Non frappé avant la fin, il abat la gaffe une fois ; {abel} tombe s'il est à moins de trois mètres, sinon elle frappe la glace.",
       "arme": "gaffe à glace",
       "anim": [
        "anim_sligh_charge_gaffe"
@@ -460,30 +1272,113 @@
        },
        {
         "etat": "fuit",
-        "quand": "{abel} épaule",
+        "quand": "un de ses frères est à terre ou mort",
         "signal": {
-         "sorte": "arme_levee",
-         "qui": "abel",
-         "cible": "orrin_sligh",
-         "m": 40
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "attend",
+        "quand": "l'élan est fini et {abel} n'était plus à portée",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "attente",
+           "s": 2
+          },
+          {
+           "sorte": "distance",
+           "qui": "abel",
+           "op": ">",
+           "m": 3,
+           "cible": "orrin_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
         }
        }
       ]
      },
      {
       "id": "assis",
-      "fait": "Assis sur la glace, les deux mains sur le nez. Ne se relève pas seul.",
+      "fait": "Assis sur la glace, les deux mains sur le nez. {virgil_sligh} le relève au passage ; sans lui, il se relève seul au bout de trente secondes.",
       "anim": [
        "anim_chute_glace"
       ],
       "passe_a": [
        {
         "etat": "fuit",
-        "quand": "{virgil_sligh} le relève",
+        "quand": "{virgil_sligh} le relève au passage (cinq secondes), ou trente secondes sont passées",
         "signal": {
-         "sorte": "etat",
-         "qui": "virgil_sligh",
-         "etat": "fuit"
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "tous",
+           "de": [
+            {
+             "sorte": "etat",
+             "qui": "virgil_sligh",
+             "etat": "fuit"
+            },
+            {
+             "sorte": "attente",
+             "s": 5
+            }
+           ]
+          },
+          {
+           "sorte": "attente",
+           "s": 30
+          }
+         ]
         }
        }
       ]
@@ -491,6 +1386,284 @@
      {
       "id": "fuit",
       "fait": "Court derrière {virgil_sligh}.",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "orrin_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "abri",
+      "fait": "S'accroupit derrière le traîneau, la corde à la main.",
+      "anim": [
+       "anim_sligh_attend"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "attend",
+        "quand": "{virgil_sligh} n'a plus le fusil",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "desarme"
+        }
+       },
+       {
+        "etat": "gaffe",
+        "quand": "« Les douze. »",
+        "signal": {
+         "sorte": "choix",
+         "choix": "c_douze"
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "orrin_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "mains_levees",
+      "fait": "Immobile, les mains à hauteur des épaules tant que l'arme est sur lui.",
+      "anim": [
+       "anim_sligh_mains_levees"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "attend",
+        "quand": "{abel} baisse son arme",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "orrin_sligh",
+         "m": 40,
+         "inverse": true
+        }
+       },
+       {
+        "etat": "gaffe",
+        "quand": "« Les douze. »",
+        "signal": {
+         "sorte": "choix",
+         "choix": "c_douze"
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "repart",
+      "fait": "Marche derrière {virgil_sligh}, à la corde si le traîneau les suit, sinon un paquet sur le dos.",
+      "anim": [
+       "anim_sligh_traineau",
+       "anim_sligh_marche_paquet"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "orrin_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "dewey_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "orrin_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "parti",
+      "fait": "Derrière les blocs, hors de vue : le jeu le retire, on ne peut plus le viser.",
       "anim": [
        "anim_sligh_fuite_glace"
       ],
@@ -517,6 +1690,42 @@
       ],
       "passe_a": [
        {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
         "etat": "crie",
         "quand": "{abel} à moins de 300 m sur la glace",
         "signal": {
@@ -536,6 +1745,52 @@
           }
          ]
         }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "{abel} tire sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "dewey_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
+        }
        }
       ]
      },
@@ -545,12 +1800,114 @@
       "parole": "virgil",
       "passe_a": [
        {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
         "etat": "derriere",
         "quand": "{virgil_sligh} s'est retourné",
         "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "guette"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "en_joue"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "couvert"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "riposte"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
          "sorte": "etat",
          "qui": "virgil_sligh",
-         "etat": "guette"
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "{abel} tire sans toucher personne",
+        "signal": {
+         "sorte": "tir",
+         "qui": "abel"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "dewey_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
         }
        }
       ],
@@ -560,38 +1917,89 @@
      },
      {
       "id": "derriere",
-      "fait": "Reste derrière le traîneau, une main sur les paquets.",
+      "fait": "Reste derrière le traîneau, une main sur les paquets. Il y reste quand le fusil change de mains.",
       "parole": "a_personne",
       "passe_a": [
        {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
         "etat": "fuit",
-        "quand": "le fusil change de mains, un coup, ou un coup de feu {de abel}",
+        "quand": "un de ses frères est à terre ou mort",
         "signal": {
          "sorte": "un",
          "de": [
           {
-           "sorte": "geste",
-           "qui": "abel",
-           "geste": "prise"
+           "sorte": "mort",
+           "qui": "virgil_sligh"
           },
           {
-           "sorte": "coup",
-           "qui": "abel"
+           "sorte": "mort",
+           "qui": "orrin_sligh"
           },
           {
-           "sorte": "tir",
-           "qui": "abel"
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
           }
          ]
         }
        },
        {
-        "etat": "pousse",
-        "quand": "{virgil_sligh} reprend la corde",
+        "etat": "fuit",
+        "quand": "il a crié « C'était à personne ! »",
+        "signal": {
+         "sorte": "replique",
+         "replique": "a_personne"
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
         "signal": {
          "sorte": "etat",
          "qui": "virgil_sligh",
-         "etat": "tire"
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "mains_levees",
+        "quand": "{abel} épaule sur lui",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "dewey_sligh",
+         "m": 40
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
         }
        }
       ],
@@ -602,6 +2010,220 @@
      {
       "id": "fuit",
       "fait": "Part le premier, vers la rive est, sans se retourner. Sa tuque tombe ; il ne la ramasse pas.",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "dewey_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "mains_levees",
+      "fait": "Les mains à hauteur des épaules tant que l'arme est sur lui.",
+      "anim": [
+       "anim_sligh_mains_levees"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "derriere",
+        "quand": "{abel} baisse son arme",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "dewey_sligh",
+         "m": 40,
+         "inverse": true
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "il a crié « C'était à personne ! »",
+        "signal": {
+         "sorte": "replique",
+         "replique": "a_personne"
+        }
+       },
+       {
+        "etat": "repart",
+        "quand": "{virgil_sligh} repart",
+        "signal": {
+         "sorte": "etat",
+         "qui": "virgil_sligh",
+         "etat": "repart"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "assis",
+      "fait": "Assis sur la glace, les mains au visage. Se relève au bout de trente secondes.",
+      "anim": [
+       "anim_chute_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "trente secondes sont passées",
+        "signal": {
+         "sorte": "attente",
+         "s": 30
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "{virgil_sligh} fuit, ou il est déjà derrière les blocs",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "fuit"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "parti"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "repart",
+      "fait": "Marche derrière ses frères, en poussant le traîneau s'il les suit.",
+      "anim": [
+       "anim_sligh_traineau",
+       "anim_sligh_marche_paquet"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "dewey_sligh"
+        }
+       },
+       {
+        "etat": "fuit",
+        "quand": "un de ses frères est à terre ou mort",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "etat",
+           "qui": "virgil_sligh",
+           "etat": "assis"
+          },
+          {
+           "sorte": "etat",
+           "qui": "orrin_sligh",
+           "etat": "assis"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "parti",
+        "quand": "il a passé les blocs de la découpe",
+        "signal": {
+         "sorte": "distance",
+         "qui": "dewey_sligh",
+         "op": "<",
+         "m": 20,
+         "point": "blocs"
+        }
+       }
+      ]
+     },
+     {
+      "id": "parti",
+      "fait": "Derrière les blocs, hors de vue : le jeu le retire, on ne peut plus le viser.",
       "anim": [
        "anim_sligh_fuite_glace"
       ],
@@ -628,6 +2250,25 @@
       ],
       "passe_a": [
        {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
         "etat": "epaule",
         "quand": "dix secondes sans {que abel} bouge",
         "signal": {
@@ -646,7 +2287,7 @@
        },
        {
         "etat": "baisse",
-        "quand": "{abel} recule ou choisit « Non. »",
+        "quand": "{abel} choisit « Non. » ou s'en va réellement (le même signal que d_recul, sans les six minutes)",
         "signal": {
          "sorte": "un",
          "de": [
@@ -655,11 +2296,66 @@
            "choix": "c_non"
           },
           {
+           "sorte": "tous",
+           "de": [
+            {
+             "sorte": "distance",
+             "qui": "abel",
+             "op": ">",
+             "m": 150,
+             "point": "reprise"
+            },
+            {
+             "sorte": "zone",
+             "qui": "abel",
+             "zone": "lac",
+             "inverse": true
+            },
+            {
+             "sorte": "distance",
+             "qui": "abel",
+             "op": ">",
+             "m": 150,
+             "cible": "virgil_sligh"
+            }
+           ]
+          },
+          {
            "sorte": "distance",
            "qui": "abel",
            "op": ">",
-           "m": 150,
-           "point": "reprise"
+           "m": 300,
+           "cible": "virgil_sligh"
+          }
+         ]
+        }
+       },
+       {
+        "etat": "fige",
+        "quand": "{abel} tire, ou un {virgil_sligh.famille} meurt",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "un",
+           "de": [
+            {
+             "sorte": "mort",
+             "qui": "virgil_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "orrin_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "dewey_sligh"
+            }
+           ]
           }
          ]
         }
@@ -675,6 +2371,25 @@
       ],
       "passe_a": [
        {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
         "etat": "suit",
         "quand": "{abel} descend",
         "signal": {
@@ -685,7 +2400,7 @@
        },
        {
         "etat": "baisse",
-        "quand": "{abel} recule ou choisit « Non. »",
+        "quand": "{abel} choisit « Non. » ou s'en va réellement (le même signal que d_recul, sans les six minutes)",
         "signal": {
          "sorte": "un",
          "de": [
@@ -694,11 +2409,36 @@
            "choix": "c_non"
           },
           {
+           "sorte": "tous",
+           "de": [
+            {
+             "sorte": "distance",
+             "qui": "abel",
+             "op": ">",
+             "m": 150,
+             "point": "reprise"
+            },
+            {
+             "sorte": "zone",
+             "qui": "abel",
+             "zone": "lac",
+             "inverse": true
+            },
+            {
+             "sorte": "distance",
+             "qui": "abel",
+             "op": ">",
+             "m": 150,
+             "cible": "virgil_sligh"
+            }
+           ]
+          },
+          {
            "sorte": "distance",
            "qui": "abel",
            "op": ">",
-           "m": 150,
-           "point": "reprise"
+           "m": 300,
+           "cible": "virgil_sligh"
           }
          ]
         }
@@ -719,6 +2459,27 @@
           }
          ]
         }
+       },
+       {
+        "etat": "fige",
+        "quand": "un {virgil_sligh.famille} meurt",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "mort",
+           "qui": "virgil_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "orrin_sligh"
+          },
+          {
+           "sorte": "mort",
+           "qui": "dewey_sligh"
+          }
+         ]
+        }
        }
       ]
      },
@@ -726,6 +2487,25 @@
       "id": "suit",
       "fait": "Suit {abel} sur la glace, dix pas derrière et à sa gauche, la carabine basse. S'arrête quand il s'arrête.",
       "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
        {
         "etat": "fige",
         "quand": "le fusil change de mains",
@@ -742,6 +2522,66 @@
          "sorte": "tir",
          "qui": "virgil_sligh"
         }
+       },
+       {
+        "etat": "fige",
+        "quand": "{abel} tire, ou un {virgil_sligh.famille} meurt",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "un",
+           "de": [
+            {
+             "sorte": "mort",
+             "qui": "virgil_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "orrin_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "dewey_sligh"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "etat": "baisse",
+        "quand": "l'issue « laisse » est écrite",
+        "signal": {
+         "sorte": "issue",
+         "issues": [
+          "laisse"
+         ]
+        }
+       },
+       {
+        "etat": "ramasse",
+        "quand": "les {virgil_sligh.famille} sont partis en laissant des peaux",
+        "signal": {
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "partis"
+          },
+          {
+           "sorte": "issue",
+           "issues": [
+            "moitie",
+            "repris",
+            "tues"
+           ]
+          }
+         ]
+        }
        }
       ],
       "anim": [
@@ -751,7 +2591,66 @@
      {
       "id": "baisse",
       "fait": "Remet sa moufle. Regarde le traîneau jusqu'à ce qu'il ait disparu.",
-      "passe_a": [],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
+        "etat": "suit",
+        "quand": "{abel} descend sur la glace",
+        "signal": {
+         "sorte": "zone",
+         "qui": "abel",
+         "zone": "lac"
+        }
+       },
+       {
+        "etat": "fige",
+        "quand": "{abel} tire, ou un {virgil_sligh.famille} meurt",
+        "signal": {
+         "sorte": "un",
+         "de": [
+          {
+           "sorte": "tir",
+           "qui": "abel"
+          },
+          {
+           "sorte": "un",
+           "de": [
+            {
+             "sorte": "mort",
+             "qui": "virgil_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "orrin_sligh"
+            },
+            {
+             "sorte": "mort",
+             "qui": "dewey_sligh"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
       "anim": [
        "anim_toby_remet_moufle"
       ]
@@ -760,6 +2659,25 @@
       "id": "tire_manque",
       "fait": "Tire une fois, trop haut. Reste à genoux.",
       "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
        {
         "etat": "fige",
         "quand": "aussitôt",
@@ -779,14 +2697,41 @@
       "fait": "Ne bouge plus. Regarde les mains {de abel} jusqu'à la fin.",
       "passe_a": [
        {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       },
+       {
         "etat": "ramasse",
         "quand": "les {virgil_sligh.famille} sont partis en laissant le traîneau",
         "signal": {
-         "sorte": "issue",
-         "issues": [
-          "moitie",
-          "repris",
-          "tues"
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "partis"
+          },
+          {
+           "sorte": "issue",
+           "issues": [
+            "moitie",
+            "repris",
+            "tues"
+           ]
+          }
          ]
         }
        },
@@ -794,9 +2739,17 @@
         "etat": "baisse",
         "quand": "ils sont repartis avec le traîneau",
         "signal": {
-         "sorte": "issue",
-         "issues": [
-          "laisse"
+         "sorte": "tous",
+         "de": [
+          {
+           "sorte": "partis"
+          },
+          {
+           "sorte": "issue",
+           "issues": [
+            "laisse"
+           ]
+          }
          ]
         }
        }
@@ -808,10 +2761,76 @@
      {
       "id": "ramasse",
       "fait": "Va au traîneau, compte les peaux à voix haute, regarde ses nœuds.",
-      "parole": "compte",
-      "passe_a": [],
+      "parole": "compte_noeuds",
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "vise",
+        "quand": "{abel} le met en joue",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40
+        }
+       }
+      ],
       "anim": [
        "anim_toby_compte_peaux"
+      ]
+     },
+     {
+      "id": "vise",
+      "fait": "Pose sa carabine sur la glace, les mains ouvertes, et attend. La reprend quand {abel} baisse la sienne.",
+      "anim": [
+       "anim_toby_pose_carabine"
+      ],
+      "passe_a": [
+       {
+        "etat": "a_terre",
+        "quand": "{abel} le frappe",
+        "signal": {
+         "sorte": "coup",
+         "qui": "abel",
+         "cible": "toby_harlan"
+        }
+       },
+       {
+        "etat": "suit",
+        "quand": "{abel} baisse son arme",
+        "signal": {
+         "sorte": "arme_levee",
+         "qui": "abel",
+         "cible": "toby_harlan",
+         "m": 40,
+         "inverse": true
+        }
+       }
+      ]
+     },
+     {
+      "id": "a_terre",
+      "fait": "Tombe, se relève au bout de cinq secondes, ne rend pas le coup. Un second coup pendant qu'il est à terre le tue (fiche sys.mains).",
+      "anim": [
+       "anim_toby_releve_coup"
+      ],
+      "passe_a": [
+       {
+        "etat": "suit",
+        "quand": "il s'est relevé",
+        "signal": {
+         "sorte": "attente",
+         "s": 5
+        }
+       }
       ]
      }
     ],
@@ -829,9 +2848,14 @@
    "Chaque parole citée (clé « parole ») est dans le dialogue m3.",
    "Le traîneau reste où on le lâche.",
    "Si {toby_harlan} est mort, l'acteur toby_harlan n'existe pas ; rien d'autre ne change.",
-   "Chaque passage porte un « signal » : c'est lui que le programme lit ; « quand » le redit pour un lecteur."
+   "Chaque passage porte un « signal » : c'est lui que le programme lit ; « quand » le redit pour un lecteur.",
+   "Un frère mort n'a plus d'état : son automate s'arrête, son corps reste.",
+   "Un événement sans passage depuis un état ne change rien : l'homme fait déjà ce que l'événement demande (il fuit, il est à terre, il a les mains vides, son élan est lancé).",
+   "Un coup de feu qui tue se lit d'abord comme une mort : le passage sur la mort passe avant celui sur le tir.",
+   "Aucune blessure intermédiaire : une balle qui touche tue ; un coup met à terre ; un second coup à terre tue (fiche sys.mains).",
+   "Après « La moitié. », le traîneau reste sur la glace : les {virgil_sligh.famille} emportent leurs six peaux sur le dos (question Q35)."
   ],
-  "sortie": "Les {virgil_sligh.famille} vivants ont disparu derrière les blocs {de lieu:z01_scie_glace}, ou sont à terre.",
+  "sortie": "Chaque {virgil_sligh.famille} vivant a passé les blocs {de lieu:z01_scie_glace} (état « parti ») : signal « partis ». Tous les chemins y mènent.",
   "reglages": {
    "vue_virgil_glace_m": 300,
    "vue_virgil_rive_m": 150,

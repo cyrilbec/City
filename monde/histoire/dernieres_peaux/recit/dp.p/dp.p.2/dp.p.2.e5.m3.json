@@ -8,8 +8,9 @@
  "titre": "« T'étais mort »",
  "resume": "Ce qui se dit sur la glace, manette en main : {toby_harlan} sur la rive, {virgil_sligh} à trente pas, puis fusil en main.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -103,7 +104,7 @@
      {
       "id": "c_non",
       "texte": "Non.",
-      "vers": "douze"
+      "vers": "douze_rive"
      },
      {
       "id": "c_descendre",
@@ -127,7 +128,7 @@
      {
       "id": "c_non_2",
       "texte": "Non.",
-      "vers": "douze"
+      "vers": "douze_rive"
      },
      {
       "id": "c_descendre_3",
@@ -138,7 +139,7 @@
     ]
    },
    {
-    "id": "douze",
+    "id": "douze_rive",
     "qui": "toby_harlan",
     "texte": "C'est douze peaux. C'est les tiennes.",
     "si": {
@@ -248,8 +249,7 @@
      {
       "id": "c_douze",
       "texte": "Les douze.",
-      "vers": "a_personne",
-      "issue": "repris"
+      "vers": "a_personne"
      }
     ],
     "signal": {
@@ -290,11 +290,11 @@
     "texte": "C'était à personne ! On a rien volé, c'était à personne !",
     "ton": "aigu, de derrière le traîneau",
     "vers": [
-     "compte"
+     "compte_noeuds"
     ]
    },
    {
-    "id": "compte",
+    "id": "compte_noeuds",
     "qui": "toby_harlan",
     "texte": "Quatre. Huit. Douze.",
     "si": {
@@ -303,7 +303,20 @@
     "ton": "bas, il compte ses nœuds",
     "jeu": "Au traîneau, quand les {virgil_sligh.famille} sont partis. Il ne regarde pas {abel}.",
     "signal": {
-     "sorte": "partis"
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "partis"
+      },
+      {
+       "sorte": "issue",
+       "issues": [
+        "moitie",
+        "repris",
+        "tues"
+       ]
+      }
+     ]
     }
    }
   ],

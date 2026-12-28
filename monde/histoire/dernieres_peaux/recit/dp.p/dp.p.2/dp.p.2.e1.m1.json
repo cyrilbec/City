@@ -8,8 +8,9 @@
  "titre": "Le nœud",
  "resume": "Le joueur apprend à relever et à retendre un piège. Le nœud qui tient le piège n'est pas celui {de abel}.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -37,7 +38,10 @@
   "fx_traces_neige",
   "son_ressort_piege",
   "son_glace_chante",
-  "son_raquettes_neige"
+  "son_raquettes_neige",
+  "acc_bete_martre",
+  "acc_bete_hermine",
+  "acc_bete_lievre"
  ],
  "a_produire": [
   {
@@ -55,11 +59,14 @@
   },
   {
    "metier": "accessoires",
-   "quoi": "Le piège à martre et sa niche ; les deux nœuds.",
+   "quoi": "Le piège à martre et sa niche ; les deux nœuds. La martre, l'hermine et le lièvre pris.",
    "fait_quand": "À un mètre, on distingue le nœud {de toby_harlan} (deux tours, une boucle) de celui {de abel} (un tour, deux demi-clefs) sans que rien ne le souligne.",
    "production": [
     "acc_piege_martre",
-    "acc_noeud_toby"
+    "acc_noeud_toby",
+    "acc_bete_martre",
+    "acc_bete_hermine",
+    "acc_bete_lievre"
    ]
   },
   {
@@ -171,6 +178,20 @@
     }
    },
    {
+    "id": "lire_piste",
+    "geste": "regarder la piste de raquettes étroites",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il s'accroupit, passe le pouce sur le bord d'une empreinte.",
+    "anim": [
+     "anim_abel_lit_trace"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 2
+    }
+   },
+   {
     "id": "regarder_noeud",
     "geste": "regarder le lien du piège",
     "commande": "regarder",
@@ -228,11 +249,28 @@
     "une_fois": true
    },
    {
-    "id": "compte",
+    "id": "compte_une",
     "qui": "abel",
     "texte": "Une.",
-    "quand": "il passe la première bête à sa ceinture ; puis « Deux. » à la suivante",
-    "ton": "à voix basse, il compte"
+    "quand": "il passe la première bête à sa ceinture",
+    "ton": "à voix basse, il compte",
+    "une_fois": true
+   },
+   {
+    "id": "compte_deux",
+    "qui": "abel",
+    "texte": "Deux.",
+    "quand": "il passe la deuxième bête à sa ceinture",
+    "ton": "à voix basse, il compte",
+    "une_fois": true
+   },
+   {
+    "id": "trace_croute",
+    "qui": "abel",
+    "texte": "Croûtée.",
+    "quand": "il regarde la vieille piste de raquettes étroites",
+    "ton": "bas",
+    "une_fois": true
    },
    {
     "id": "pays",

@@ -8,8 +8,9 @@
  "titre": "« C'est compté »",
  "resume": "{toby_harlan} a cru {abel} mort et a relevé ses lignes. Il s'excuse trop vite, de tout.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
+  "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par le lot ch1, puis validation de l'auteur."
  ],
  "relu_par": [],
@@ -124,7 +125,7 @@
     "jeu": "Il pose la carabine contre le tronc en parlant, sans la regarder.",
     "duree_s": 5,
     "vers": [
-     "a3"
+     "a3_piege"
     ]
    },
    {
@@ -135,7 +136,7 @@
     "jeu": "Il la pose contre le tronc et s'essuie la main sur la cuisse.",
     "duree_s": 4,
     "vers": [
-     "a3"
+     "a3_piege"
     ]
    },
    {
@@ -146,11 +147,11 @@
     "jeu": "Il suit le regard {de abel} jusqu'au piège et pose la carabine.",
     "duree_s": 5,
     "vers": [
-     "a3"
+     "a3_piege"
     ]
    },
    {
-    "id": "a3",
+    "id": "a3_piege",
     "qui": "abel",
     "texte": "Ton piège est mieux posé que les miens. Ne le répète pas.",
     "ton": "plat",
@@ -175,11 +176,11 @@
      }
     ],
     "vers": [
-     "a5"
+     "a5_montre"
     ]
    },
    {
-    "id": "a5",
+    "id": "a5_montre",
     "qui": "abel",
     "texte": "Montre.",
     "ton": "sans hausser la voix",
