@@ -35,6 +35,9 @@ ZONES["fleuve"] = dict(titre="Route du fleuve (quartier calé sur la carte)", ge
 ZONES["garden"] = dict(titre="Garden District et ses bords", genre="plate", copies=GARDEN / "garden.json", vues=GARDEN / "vues.json",
                        fbx=[BAYOU_UE / "fbx"], matieres=[BAYOU_UE], bords=BORDS,
                        sol=dict(bas=-60.0, pre=[0.70, 1.02, 0.62]), lumiere=2.6, plat=dict(z=-0.55, emprise=(-440, -300, 440, 300)))
+# Les zones naturelles (tools/nature) : ce que l'import d'Unreal lit, out/zones/<nn>/ue ; sol du socle de la grande carte.
+for _n, _t, _s in (("09", "Prairies fleuries", dict(bas=-60.0, pre=[0.80, 0.98, 0.62], frais=0.85)), ("03", "Forêt des géants : la clairière des anciens", None)):
+    ZONES[{"09": "prairies", "03": "geants"}[_n]] = dict(titre=_t, genre="nature", ue=RACINE / "out" / "zones" / _n / "ue", sol=_s)
 # premiers de la liste des lieux (demande : la cascade et la chapelle)
 PRIORITE = ("07_cascade", "12_pre_chapelle", "22_chapelle_dedans", "01_belvedere_matin", "04_lac_reflet")
 SOL = (("forest_leaves_02", "litiere"), ("aerial_grass_rock", "pre"), ("rocky_trail_02", "sentier"), ("dry_river_pebbles", "galets"),
@@ -60,13 +63,15 @@ def existe(h):
 
 def disponible(nom):
     d = ZONES[nom]
+    if d.get("genre") == "nature":
+        return (d["ue"] / "pose" / "pose.bin").exists() and (d["ue"] / "manifeste.json").exists()
     if d.get("genre") == "plate":
         return d["copies"].exists() and all(d[k].exists() for k in ("terrain",) if k in d)
     return (d["plan"] / "terrain.npz").exists() and (d["data"] / "montagne.json").exists()
 
 
 def creer(nom):
-    return (ZonePlate if ZONES[nom].get("genre") == "plate" else Zone)(nom)
+    return dict(plate=ZonePlate, nature=ZoneNature).get(ZONES[nom].get("genre"), Zone)(nom)
 
 
 def dossiers_fbx():
@@ -577,3 +582,114 @@ class ZonePlate(Zone):
             col = np.stack([np.clip(fond / 8.0, 0, 1), np.clip(1 - fond / 0.8, 0, 1), np.zeros(len(V))], 1).astype(np.float32)
             s.couches[cle] = dict(h=depot(V.tobytes() + col.tobytes() + F.tobytes()), nv=len(V), ni=F.size)
         return s.couches[cle]
+
+
+def matieres_nature():
+    """Les matières des modèles naturels (unreal/scripts/nature.py) dans la forme que lit modeles.py ; écrites dans le cache."""
+    t = RACINE / "assets" / "montagne" / "textures"
+    im = lambda n: dict(C=str(t / n / "diff.jpg"), N=str(t / n / "nor_dx.jpg"))
+    M = dict(UE_vegetal=dict(genre="vert"), UE_feuille_chene=dict(genre="vert"), UE_petale=dict(genre="vert"),
+             UE_aile=dict(genre="vert"), UE_herbe_seche=dict(genre="vert"), UE_terre=dict(genre="col"), UE_fil=dict(genre="col"), UE_or=dict(genre="col"),
+             UE_ecorce=dict(im=im("bark_brown_02"), teinte=[1.0, 1.0, 1.0]), UE_ecorce_chene=dict(im=im("bark_brown_02"), teinte=[1.0, 1.0, 1.0], mousse=0.5),
+             UE_bois_gris=dict(im=im("wood_planks_grey"), teinte=[1.0, 1.0, 1.0]), UE_piste=dict(im=im("rocky_trail_02"), teinte=[2.2, 2.2, 2.2], zoom=0.4))
+    d = CACHE / "matieres_nature"
+    d.mkdir(parents=True, exist_ok=True)
+    texte = json.dumps(dict(matieres=M))
+    f = d / "matieres.json"
+    if not f.exists() or f.read_text(encoding="utf-8") != texte:
+        f.write_text(texte, encoding="utf-8")
+    return d
+
+
+class ZoneNature(ZonePlate):
+    """Prairies, Forêt des géants : les poses calculées pour Unreal, ramenées au repère de la carte autour du centre du secteur."""
+    MARGE = 260.0                                              # m de sol autour du secteur
+
+    def dossiers(s):
+        return [s.def_["ue"] / "fbx", s.def_["ue"] / "ouvrages"]
+
+    def tables(s):
+        return [matieres_nature()]
+
+    def fichiers(s):
+        u = s.def_["ue"]
+        return [p for p in (u / "pose" / "pose.bin", u / "pose" / "pose.json", u / "manifeste.json") if p.exists()]
+
+    def cohérent(s):
+        u = s.def_["ue"] / "pose"
+        return (u / "pose.json").stat().st_mtime >= (u / "pose.bin").stat().st_mtime - 5
+
+    def sol(s, x0, y0, x1, y1):
+        """Hauteurs et poids du sol (blocs du socle, 2 m) dans la boîte, coordonnées de la carte."""
+        socle = RACINE / "out" / "carte" / "socle"
+        nx, ny = int((x1 - x0) / 2) + 1, int((y1 - y0) / 2) + 1
+        H, P = np.zeros((ny, nx), np.float32), np.zeros((ny, nx, 9), np.float32)
+        for k, b in lit_json(socle / "manifeste.json")["blocs"].items():
+            a, c, e, g = b["boite"]
+            f = socle / "blocs" / k / "terrain.npz"
+            if e < x0 or a > x1 or g < y0 or c > y1 or not f.exists():
+                continue
+            d = lit_npz(f)
+            pas, z, w = float(d["pas"]), d["z_cm"] / 100.0, d["poids"].astype(np.float32)
+            if d["poids"].dtype == np.uint8:
+                w /= 255.0
+            r = int(round(pas / 2))
+            if r > 1:
+                z, w = np.repeat(np.repeat(z, r, 0), r, 1), np.repeat(np.repeat(w, r, 0), r, 1)
+            i0, j0 = int(round((c - y0) / 2)), int(round((a - x0) / 2))
+            i, j = slice(max(i0, 0), min(i0 + z.shape[0], ny)), slice(max(j0, 0), min(j0 + z.shape[1], nx))
+            H[i, j] = z[i.start - i0:i.stop - i0, j.start - j0:j.stop - j0]
+            P[i, j] = w[i.start - i0:i.stop - i0, j.start - j0:j.stop - j0]
+        return H, P
+
+    def lit(s):
+        u = s.def_["ue"]
+        p, man = lit_json(u / "pose" / "pose.json"), lit_json(u / "manifeste.json")["modeles"]
+        D = np.frombuffer((u / "pose" / "pose.bin").read_bytes(), np.float32).reshape(-1, 8)
+        if len(D) < max(l["debut"] + l["n"] for l in p["lots"]):
+            raise ValueError("pose.bin : écriture en cours")
+        cx, cy = p["centre"]
+        x0, y0, x1, y1 = p["emprise_sol"]
+        x0, y0, x1, y1 = (round((v + m) / 2) * 2.0 for v, m in zip((x0, y0, x1, y1), (-s.MARGE, -s.MARGE, s.MARGE, s.MARGE)))
+        H, P = s.sol(x0, y0, x1, y1)
+        z0 = float(H[int((cy - y0) / 2), int((cx - x0) / 2)])
+        H = np.ascontiguousarray(H - z0, np.float32)
+        R = p["repere"]
+        c, sn, deg = math.cos(R["theta"]), math.sin(R["theta"]), math.degrees(R["theta"])
+
+        def carte(X, Y):
+            du, dv = X / 100 - R["c_ville"][0], -Y / 100 - R["c_ville"][1]
+            return R["c_carte"][0] + c * du - sn * dv - cx, R["c_carte"][1] + sn * du + c * dv - cy
+
+        coupes = {l["modele"].replace("rameau_", "") for l in p["lots"] if l["genre"] == "rameaux"}
+        E = {}
+        for l in p["lots"]:
+            if l["genre"] == "rameaux":                        # un arbre en morceaux dans Unreal : ici son modèle entier (_loin)
+                continue
+            nom, q = l["modele"], man.get(l["modele"], {})
+            entier = bool(coupes) and nom.startswith(("nat_chene", "nat_peuplier"))
+            if q.get("fbx_loin") and (entier or l["genre"].startswith("fond")):
+                nom = q["fbx_loin"]
+            d = D[l["debut"]:l["debut"] + l["n"]]
+            a = np.ones((len(d), 8), np.float32)
+            a[:, 0], a[:, 1] = carte(d[:, 0].astype(np.float64), d[:, 1].astype(np.float64))
+            a[:, 2], a[:, 3], a[:, 4], a[:, 6] = d[:, 2] / 100 - z0, np.radians(deg - d[:, 4]), d[:, 6], 0.0
+            a[:, 5], a[:, 7] = np.mod(np.abs(a[:, 0] * 12.9898 + a[:, 1] * 78.233), 1.0), d[:, 7] / np.maximum(d[:, 6], 1e-6)
+            dessus = (a[:, 0] + cx > x0) & (a[:, 0] + cx < x1) & (a[:, 1] + cy > y0) & (a[:, 1] + cy < y1)          # pas d'arbre hors du sol dessiné
+            if dessus.any():
+                E.setdefault("d:" + nom, []).append(a[dessus])
+        E = {k: np.concatenate(v) for k, v in E.items()}
+        for f in sorted((u / "ouvrages").glob("*.fbx")):
+            E["d:" + f.stem] = np.array([[0, 0, -z0, 0, 1, 0.5, 0, 1]], np.float32)
+        octet = lambda k, f=1.0: (np.clip(P[..., k] * f, 0, 1) * 255).astype(np.uint8)
+        masques = np.ascontiguousarray(np.stack([octet(2), octet(0), octet(5), octet(3)], -1))          # sentier, pré, humide, roche
+        ny, nx = H.shape
+        G = [dict(nx=nx, ny=ny, x0=x0 - cx, y0=y0 - cy, pas=2.0, trou=None, h=depot(H.tobytes()), masques=depot(masques.tobytes()))]
+        vues = []
+        for nom, v in p["vues"].items():
+            x, y = carte(v["lieu_cm"][0], v["lieu_cm"][1])
+            vues.append(dict(nom=nom, p=[x, y, v["lieu_cm"][2] / 100 - z0], cap=deg - v["lacet"], tangage=v.get("tangage", 0), champ=v.get("champ", 75), heure=15.0))
+        reste = dict(vues=vues, boites=[], lieux=[], depart=None, embruns=[], lampes=[], lumiere=1.6)
+        if s.def_["sol"]:
+            reste["regles_sol"] = s.def_["sol"]
+        return dict(pres=H, pres_g=(x0 - cx, y0 - cy, 2.0)), G, dict(lac=None, rivieres=None, chute=None), E, reste

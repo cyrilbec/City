@@ -12,6 +12,7 @@ import { Terrain } from './terrain.js';
 import { Flore, COUCHE_HERBE } from './flore.js';
 import { Eau } from './eau.js';
 import { Marche } from './marche.js';
+import { Souris } from './souris.js';
 import { ciel as fabriqueCiel } from './ciel.js';
 import { Notes } from './notes.js';
 
@@ -430,11 +431,22 @@ addEventListener('keydown', (e) => {
   else if (c === 'KeyT') { const h = HEURES.find((x) => x > heure + 0.2) ?? HEURES[0]; regleHeure(h); message(`${Math.floor(h)} h ${String(Math.round(h % 1 * 60)).padStart(2, '0')}`, 2000); }
   else if (c === 'KeyG') { qualiteRegle(qualite === 'beau' ? 'leger' : 'beau'); message(qualite === 'beau' ? 'Rendu beau' : 'Rendu léger', 2000); }
   else if (c === 'KeyX') surligne();
+  else if (c === 'NumpadAdd' || c === 'NumpadSubtract' || c === 'PageUp' || c === 'PageDown') {
+    e.preventDefault(); souris.regle(souris.sens * (c === 'NumpadAdd' || c === 'PageUp' ? 1.15 : 1 / 1.15) + (c === 'NumpadAdd' || c === 'PageUp' ? 0.02 : -0.02));
+    message(`Sensibilité de la souris × ${souris.sens.toFixed(2).replace('.', ',')}`, 1500);
+  }
   else if (c === 'KeyV') compareSuivant();
   else if (c === 'KeyN') { e.preventDefault(); if (montre === 'courant') notes.ouvre(); else message('Les notes se posent sur l\'état actuel.'); }
   else if (/^Digit[1-9]$/.test(c) && courant) { const v = courant.vues[+c[5] - 1]; if (v) { vaVue(v); message(nomVue(v.nom), 2000); } }
 });
-renderer.domElement.addEventListener('click', () => { $('#lieux').hidden = true; renderer.domElement.requestPointerLock(); });
+const souris = new Souris(renderer.domElement, marche, message);
+souris.avantClic = () => { $('#lieux').hidden = true; };
+souris.surReglage = () => { $('#sens').value = souris.sens; $('#sens-valeur').textContent = '× ' + souris.sens.toFixed(2).replace('.', ','); $('#inverse').checked = souris.inverse; };
+souris.surReglage();
+$('#sens').oninput = () => souris.regle(+$('#sens').value);
+$('#sens').onchange = () => $('#sens').blur();
+$('#inverse').onchange = () => { souris.regle(souris.sens, $('#inverse').checked); $('#inverse').blur(); };
+document.addEventListener('pointerlockchange', () => document.body.classList.toggle('capture', souris.capturee));
 $('#b-lieux').onclick = () => { $('#lieux').hidden = !$('#lieux').hidden; if (courant) panneauLieux(courant); };
 $('#b-surligne').onclick = surligne;
 $('#compare').onchange = () => compare($('#compare').value).catch((e) => message('Comparaison impossible : ' + e.message));
@@ -513,5 +525,5 @@ async function demarre() {
   renderer.setAnimationLoop(boucle);
   direct();
 }
-window.__visite = { notes, marche, camera, scene, renderer, flore, terrain, vaVue, regleHeure, etat: () => courant };
+window.__visite = { notes, marche, souris, camera, scene, renderer, flore, terrain, vaVue, regleHeure, etat: () => courant };
 demarre().catch((e) => { console.error(e); message('Impossible de démarrer : ' + e.message, 0); });

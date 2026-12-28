@@ -22,13 +22,21 @@ DISTANCES = {
     "arbre": (34.0, 92.0, None), "nu": (34.0, 92.0, None), "arbuste": (24.0, 70.0, 420.0), "fougere": (28.0, 75.0, 130.0),
     "herbe": (20.0, 48.0, 95.0), "paroi": (70.0, 260.0, None), "roc": (45.0, 160.0, 900.0), "caillou": (22.0, 80.0, 160.0),
     "bois": (35.0, 120.0, 420.0), "bati": (130.0, 450.0, None), "loin": (1e9, 1e9, None),
-    "canne": (18.0, 70.0, 520.0), "interieur": (18.0, 40.0, 70.0), "billon": (60.0, 150.0, 320.0), "fixe": (1e9, 1e9, None),
+    "geant": (60.0, 170.0, None), "canne": (18.0, 70.0, 520.0), "interieur": (18.0, 40.0, 70.0), "billon": (60.0, 150.0, 320.0), "fixe": (1e9, 1e9, None),
 }
 FEUILLES = (1, 2, 3, 4)
 
 
 def classe(nom):
     c = nom[3:] if nom.startswith("mt_") else nom
+    if c.startswith("nat_"):          # zones naturelles (tools/nature)
+        c = c[4:]
+        for debuts, cl in ((("piste", "fils", "mare"), "fixe"), (("sequoia_geant", "sequoia_moyen"), "geant"), (("tronc_creux",), "bati"),
+                           (("chene", "peuplier", "sequoia", "cepee", "erable", "aubepine"), "arbre"), (("sumac", "eglantier", "rhodo", "myrtillier"), "arbuste"),
+                           (("fougere",), "fougere"), (("souche", "grume", "piquet", "poteau"), "bois"), (("roc", "butte"), "roc"), (("caillou",), "caillou")):
+            if c.startswith(debuts):
+                return cl
+        return "herbe"
     # les maillages étendus posés à l'origine : toujours entiers (leur distance à l'origine n'a pas de sens)
     if c.startswith(("fv_route_", "gd_monde_", "gd_rue")):
         return "fixe"
@@ -122,6 +130,8 @@ def matiere(nom, table, couche_):
     if g in ("feuille", "canne"):
         a, b = np.array(q.get("clair", (0.06, 0.1, 0.03)), np.float32), np.array(q.get("sombre", (0.1, 0.13, 0.04)), np.float32)
         return 2, np.stack([a, b]), 1, False, SANS_TEXTURE, 1.0
+    if g == "vert":          # zones naturelles : feuilles et aiguilles à la couleur du sommet, sans les teintes d'automne des Monts
+        return 2, np.ones(3), 1, True, SANS_TEXTURE, 1.0
     if g == "col":
         return 0, np.ones(3), 0, True, SANS_TEXTURE, 1.0
     if g == "route":
@@ -345,6 +355,39 @@ def triangles(chemin, table, couche):
     return T
 
 
+def eclaircit(T, budget, rng):
+    """Brins, feuilles et pétales ne se décimentent pas : on en garde une partie, entiers, un peu agrandis pour couvrir autant."""
+    nt = len(T["P"])
+    if nt <= budget:
+        return T
+    _, v = np.unique(np.round(T["P"].reshape(-1, 3) * 5000).astype(np.int64), axis=0, return_inverse=True)
+    v = v.reshape(-1, 3)
+    parent = np.arange(v.max() + 1)
+    while True:          # pièces d'un seul tenant : la plus petite étiquette gagne de proche en proche
+        m = parent[v].min(1)
+        avant = parent.copy()
+        for k in range(3):
+            np.minimum.at(parent, v[:, k], m)
+        parent = parent[parent]
+        if (parent == avant).all():
+            break
+    _, piece = np.unique(parent[v[:, 0]], return_inverse=True)
+    n = np.bincount(piece)
+    aire = np.bincount(piece, np.linalg.norm(np.cross(T["P"][:, 1] - T["P"][:, 0], T["P"][:, 2] - T["P"][:, 0]), axis=1))
+    ordre = np.argsort(-np.log(rng.random(len(n)) + 1e-12) / (aire / n + 1e-12))          # au hasard, les grandes pièces peu coûteuses d'abord
+    pris = np.zeros(len(n), bool)
+    pris[ordre[np.cumsum(n[ordre]) <= budget]] = True
+    if not pris.any():
+        return decime(T, budget)
+    sel = pris[piece]
+    q = {k: x[sel].copy() for k, x in T.items()}
+    k = min(1.7, (aire.sum() / max(aire[pris].sum(), 1e-9)) ** 0.5)
+    p = piece[sel]
+    c = np.stack([np.bincount(p, q["P"][..., a].mean(1), len(n)) / np.maximum(np.bincount(p, minlength=len(n)), 1) for a in range(3)], 1)[p][:, None]
+    q["P"] = (c + (q["P"] - c) * np.array([k, k, 1.0])).astype(np.float32)
+    return q
+
+
 def touffe(T, n, rng):
     """Au loin, une canne n'est plus qu'une gerbe de lames : n triangles de la hauteur et de la couleur moyennes de la plante."""
     P = T["P"].reshape(-1, 3)
@@ -458,13 +501,17 @@ class Modeles:
         if not len(T["P"]):
             return None
         cl = classe(nom)
+        mince = nom.startswith("nat_") and cl in ("herbe", "arbuste", "fougere")
         rng = np.random.default_rng(7)
         P = T["P"].reshape(-1, 3)
         haut, rayon = float(P[:, 2].max()), float(np.hypot(P[:, 0], P[:, 1]).max())
         atlas = None
         niveaux = []          # (solide, cartes)
         feu = np.isin(T["g"], (1, 2, 3))
-        if cl in ("arbre", "arbuste") and feu.sum() > 2000:
+        if mince:          # entier de près, puis de moins en moins de brins
+            K = {"herbe": (4000, 420, 70), "fougere": (4000, 700, 160), "arbuste": (9000, 1600)}[cl]
+            niveaux += [(eclaircit(T, k, rng), None) for k in K]
+        elif cl in ("arbre", "arbuste", "geant") and feu.sum() > 2000:
             Tf = _part(T, feu)
             for t_ in np.unique(Tf["tex"]):
                 if t_ != SANS_TEXTURE:
@@ -473,6 +520,8 @@ class Modeles:
             F, B = Feuillage(Tf), _part(T, ~feu)
             # feuillus des autres ateliers (genre 2 avec leur couleur) : des rameaux ajourés comme des feuilles, pas des aiguilles pleines
             K, bois = ((2300, 260), (3200, 520)) if cl == "arbre" else ((220, 36), (500, 90))
+            if cl == "geant":          # des troncs de 5 à 8 m vus de près
+                K, bois = (3600, 420), (26000, 3000)
             if cl == "arbre" and len(B["P"]) > 100000:          # chênes verts : les grosses branches font l'arbre
                 bois = (16000, 1800)
             atlas = s.depot(F.atlas(K[0], rng))
@@ -484,7 +533,7 @@ class Modeles:
             # des feuilles minces ne se décimentent pas : entière de près, puis des gerbes de lames
             niveaux += [(decime(T, 11000), None), (touffe(T, 70, rng), None), (touffe(T, 10, rng), None)]
         else:
-            budgets = {"interieur": (3000, 700), "billon": (400, 80), "fixe": (500000,), "arbre": (5000, 800), "arbuste": (1500, 300), "nu": (6000, 1000), "fougere": (2600, 420), "herbe": (460, 100), "paroi": (20000, 4000),
+            budgets = {"interieur": (3000, 700), "billon": (400, 80), "fixe": (500000,), "arbre": (5000, 800), "geant": (26000, 3000), "arbuste": (1500, 300), "nu": (6000, 1000), "fougere": (2600, 420), "herbe": (460, 100), "paroi": (20000, 4000),
                        "roc": (5000, 700), "caillou": (260, 60), "bois": (2400, 400), "bati": (220000, 40000)}[cl]
             if cl == "herbe" and int(np.bincount(T["par"][T["g"] == 2], minlength=2)[1]) > 0:
                 budgets = (3000, 320)

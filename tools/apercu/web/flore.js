@@ -8,7 +8,7 @@ const CASE = 32, DEMI = CASE * 0.71, MARGE = 6;
 export const COUCHE_HERBE = 1;          // le couvert bas n'est pas rendu dans le reflet du lac
 const BAS = new Set(['herbe', 'fougere', 'caillou', 'canne', 'interieur', 'billon']);
 // arbres : [distance, demi-largeur du fondu] entre modèle fin, modèle allégé et image à plat
-const ARBRES = { arbre: [[34, 4], [92, 9]], nu: [[34, 4], [92, 9]], arbuste: [[24, 3], [70, 7]] };
+const ARBRES = { arbre: [[34, 4], [92, 9]], nu: [[34, 4], [92, 9]], arbuste: [[24, 3], [70, 7]], geant: [[60, 6], [170, 14]] };
 
 function geometrie(tampon, p) {
   const { o, nv, ni } = p;

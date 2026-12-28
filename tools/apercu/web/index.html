@@ -23,6 +23,10 @@
   #lieux div { padding: 2px 4px; cursor: pointer; border-radius: 4px; }
   #lieux div:hover { background: rgba(255, 255, 255, .16); }
   #lieux h4 { margin: 8px 0 2px; color: #ffcf8a; font-size: 12px; text-transform: uppercase; }
+  .reglage { display: flex; align-items: center; gap: 6px; }
+  .reglage input[type=range] { width: 150px; accent-color: #ffcf8a; }
+  #viseur { opacity: .45; }
+  .capture #viseur { opacity: 1; }
   #viseur { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; position: fixed; background: rgba(255, 255, 255, .7); border-radius: 2px; }
   .nu #coord, .nu #barre, .nu #aide, .nu #lieux, .nu #viseur, .nu #message { display: none; }
   #note { left: 50%; top: 58%; transform: translateX(-50%); width: min(720px, 90vw); }
@@ -53,6 +57,7 @@
 <div id="note" class="boite" hidden><div></div><input type="text" maxlength="1000" autocomplete="off" placeholder="Ce qui ne va pas, en une phrase"></div>
 <div id="aide" class="boite">
   <div><b>Cliquer</b> capturer la souris (Échap pour la libérer)</div>
+  <div><b>Glisser</b> bouton enfoncé : regarder sans capturer</div>
   <div><b>Z Q S D</b> avancer, reculer, côtés (ou flèches)</div>
   <div><b>Maj</b> courir &nbsp; <b style="min-width:0">molette</b> vitesse</div>
   <div><b>F</b> voler / marcher</div>
@@ -62,6 +67,8 @@
   <div><b>N</b> poser une note sur ce qu'on vise</div>
   <div><b>X</b> surligner les changements &nbsp; <b style="min-width:0">V</b> comparer (avant, ancien)</div>
   <div><b>H</b> masquer cette aide</div>
+  <div class="reglage"><b>Souris</b> <input id="sens" type="range" min="0.2" max="4" step="0.05"> <span id="sens-valeur"></span></div>
+  <div class="reglage"><b></b> <label><input id="inverse" type="checkbox"> haut et bas inversés</label></div>
 </div>
 <script type="module" src="/web/visite.js"></script>
 </body>

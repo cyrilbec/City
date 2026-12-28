@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 
 const OEIL = 1.7;
+const LISSAGE = 0.02;          // s : efface les à-coups de la souris sans retard sensible
 
 export class Marche {
   constructor(camera, terrain) {
@@ -12,11 +13,19 @@ export class Marche {
     addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && e.target.tagName !== 'INPUT') { this.touches.add(e.code); if (e.code === 'Space') e.preventDefault(); } });
     addEventListener('keyup', (e) => this.touches.delete(e.code));
     addEventListener('blur', () => this.touches.clear());
-    addEventListener('wheel', (e) => { if (document.pointerLockElement) this.facteur = Math.min(8, Math.max(0.2, this.facteur * (e.deltaY < 0 ? 1.2 : 1 / 1.2))); });
-    addEventListener('mousemove', (e) => {
-      if (!document.pointerLockElement) return;
-      this.cap -= e.movementX * 0.11; this.tangage = Math.max(-89, Math.min(89, this.tangage - e.movementY * 0.11));
-    });
+    this.resteCap = 0; this.resteTangage = 0;
+  }
+
+  // tourner la tête (degrés) : le mouvement est gardé, puis rendu en douceur par avance()
+  regarde(dcap, dtangage) {
+    this.resteCap += dcap;
+    this.resteTangage = Math.max(-89, Math.min(89, this.tangage + this.resteTangage + dtangage)) - this.tangage;
+  }
+
+  tourne(dt) {
+    const k = 1 - Math.exp(-dt / LISSAGE), c = this.resteCap * k, t = this.resteTangage * k;
+    this.cap += c; this.resteCap -= c;
+    this.tangage += t; this.resteTangage -= t;
   }
 
   // position dans le plan (x, y, z des yeux)
@@ -24,6 +33,7 @@ export class Marche {
 
   place(x, y, z, cap, tangage) {
     this.camera.position.set(x, z, -y);
+    this.resteCap = this.resteTangage = 0;
     if (cap !== undefined) this.cap = cap;
     if (tangage !== undefined) this.tangage = tangage;
     const sol = this.sol(x, y, z - OEIL);
@@ -78,6 +88,7 @@ export class Marche {
   }
 
   avance(dt) {
+    this.tourne(dt);
     const t = this.touches, p = this.camera.position;
     const a = (t.has('KeyW') || t.has('ArrowUp') ? 1 : 0) - (t.has('KeyS') || t.has('ArrowDown') ? 1 : 0);
     const c = (t.has('KeyD') || t.has('ArrowRight') ? 1 : 0) - (t.has('KeyA') || t.has('ArrowLeft') ? 1 : 0);

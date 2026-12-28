@@ -271,6 +271,7 @@ export function sol(csm, g) {
       uGrille: { value: new THREE.Vector4(g.x0, g.y0, 1 / (g.pas * (g.nx - 1)), 1 / (g.pas * (g.ny - 1))) }, uTaille: { value: new THREE.Vector2(g.nx, g.ny) },
       uTrou: { value: new THREE.Vector4(...trou) }, uAltitudes: { value: new THREE.Vector2(g.resineux, g.denude) },
       uBas: { value: (g.regles && g.regles.bas || 0) * 100 }, uTeintePre: { value: new THREE.Vector3(...(g.regles && g.regles.pre || [1.32, 1.14, .82])) },
+      uFrais: { value: g.regles && g.regles.frais || 0 },
     });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vMonde; varying vec3 vNm;')
@@ -279,7 +280,7 @@ export function sol(csm, g) {
       .replace('#include <common>', `#include <common>
         precision highp sampler2DArray;
         uniform sampler2DArray tSol, tSolN; uniform sampler2D tMasques, tModif; uniform float uSurligne;
-        uniform vec4 uGrille, uTrou; uniform vec2 uAltitudes, uTaille; uniform float uBas; uniform vec3 uTeintePre;
+        uniform vec4 uGrille, uTrou; uniform vec2 uAltitudes, uTaille; uniform float uBas, uFrais; uniform vec3 uTeintePre;
         varying vec3 vMonde; varying vec3 vNm;
         ${BRUIT}
         float rugSol = .93;
@@ -312,6 +313,7 @@ export function sol(csm, g) {
         float ta = bn(wp*.00115)*.6+bn(wp*.0067+3.)*.4, tb = bn(wp*.0031+9.)*.65+bn(wp*.022)*.35;
         vec3 tc = mix(vec3(.72,.76,.46), vec3(1.22,1.00,.62), smoothstep(.34,.66,ta));
         tc = mix(tc, vec3(.82,.56,.38), smoothstep(.52,.72,tb));
+        tc = mix(tc, vec3(.62,.80,.40)*(.85+.3*tb), uFrais);          // un pré vert, sans les plaques rousses de l'automne
         pre *= tc*(.80+.40*bn(wp*.011+5.))*uTeintePre;
         vec3 terre = T(2, 330.) * vec3(.42,.34,.27);
         pre = mix(pre, terre, smoothstep(.62,.80, bn(wp*.0042+17.)*.6+bn(wp*.019)*.4));

@@ -22,7 +22,9 @@ le cache sert.
 
 | Touche | Action |
 |---|---|
-| clic / Échap | prendre / lâcher la souris |
+| clic / Échap | capturer / libérer la souris (mouvement brut, sans l'accélération de Windows) |
+| glisser, bouton gauche ou droit enfoncé | regarder sans capturer la souris (seul moyen dans le volet de l'application Claude) |
+| réglette « Souris », Page haut / Page bas, + / − du pavé | sensibilité, gardée d'une fois sur l'autre ; case « haut et bas inversés » |
 | Z Q S D (ou W A S D), flèches | avancer, reculer, côtés |
 | Maj, molette | courir ; vitesse |
 | F ; Espace / C | voler ou marcher ; monter / descendre |
@@ -47,6 +49,7 @@ position et cap de la caméra, objet visé, texte). Un piquet orange la montre ;
 | `monts_jeu` | `out/montagne/plan`, `unreal/VieuxCarre/Data/montagne` |
 | `fleuve` | `out/migration/m5_fleuve/{fleuve.json,terrain.npz,ue}`, modèles du bayou `out/bayou/ue` |
 | `garden` | `unreal/VieuxCarre/Data/garden`, `out/bayou/ue`, dernière passe de `out/migration/m4/bords/p*` |
+| `prairies`, `geants` | `out/zones/09/ue` et `out/zones/03/ue` (poses et modèles calculés pour Unreal), sol de `out/carte/socle` |
 
 Modèles : les FBX des ateliers sont lus directement (`fbx.py`, sans Blender). Une zone se met à jour quand un de ses fichiers de données
 ou de ses FBX change, après 1,2 s de calme.
@@ -57,11 +60,11 @@ Personnages, animaux, véhicules en mouvement, sons, météo, pluie, intérieurs
 (sol et rochers surtout). Les objets du Vieux Carré cités par les zones (`/Game/Ville/...` : voiture, bananiers, pots) manquent. Les vitres
 sont opaques. Au loin, les arbres sont des images à plat tirées des modèles.
 
-Les Prairies (`out/zones/09`) ne sont pas encore dans la visite : leurs modèles n'existent que sous forme de code Blender
-(`tools/nature/modeles.py`), il reste à les exporter.
+Zones naturelles (Prairies, Forêt des géants) : les arbres coupés en rameaux pour Unreal sont montrés entiers, l'herbe et les fleurs perdent
+des brins avec la distance, le sol s'arrête à 260 m du secteur et les monarques sont posés mais immobiles.
 
 ## Fichiers
 
 `tools/apercu/` : `serveur.py` (serveur, surveillance), `zones.py` (sources vers blocs binaires), `modeles.py` et `fbx.py` (modèles),
-`web/` (page). Cache dans `out/apercu/` (`blocs/`, `modeles_<zone>.json`), purgé seul : on garde l'état courant, le précédent et les modèles.
+`web/` (page ; `souris.js` pour le regard, `marche.js` pour les pas). Cache dans `out/apercu/` (`blocs/`, `modeles_<zone>.json`), purgé seul : on garde l'état courant, le précédent et les modèles.
 On peut effacer tout `out/apercu/` sauf `notes.jsonl`.
