@@ -182,6 +182,7 @@
    "loin_m": 300
   }
  },
+ "facades": {"note": "teintes tirées pour chaque maison : [mur, volets] ; remplacent sur le maillage les matières de même famille (clin_*, volet_*)", "dossier": "/Game/Bayou/Materiaux/MI_gd_", "paires": [["clin_jaune", "volet_turquoise"], ["clin_bleu_pale", "volet_ardoise"], ["clin_rose", "volet_sapin"], ["clin_ivoire", "volet_vert"], ["clin_sauge", "volet_grenat"], ["clin_menthe", "volet_rouge"], ["clin_beurre", "volet_bleu"], ["clin_gris_perle", "volet_noir"], ["clin_bleu", "volet_ardoise"]]},
  "batiments": {
   "shotgun": {
    "variantes": [

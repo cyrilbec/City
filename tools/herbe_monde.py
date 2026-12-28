@@ -4,7 +4,7 @@
   python tools/herbe_monde.py P18,Q18      quelques blocs
 
 Lit monde/commun/herbe.json, out/carte/monde.npz et out/carte/socle/blocs/*. Écrit unreal/VieuxCarre/Data/monde/herbe/ : herbe.json (tapis,
-milieux, repère, place des blocs) et <bloc>.bin (zlib) : n x n points tous les 2 m, hauteur (cm au-dessus du plus bas, uint16), herbe, litière, milieu (octets).
+milieux, repère, place des blocs) et <bloc>.bin (zlib) : n x n points tous les 2 m, hauteur (cm au-dessus du plus bas, uint16), herbe, litière, culture, milieu (octets).
 Pas d'herbe sur les routes, sous l'eau, sous les maisons, dans les zones faites à part (elles ont la leur) ni sur la roche raide.
 """
 import json
@@ -112,11 +112,12 @@ def bloc(ident, fiche, M, Z, zones):
     P, z, libre, milieu, n, pas, x0, y0 = (t[k] for k in ("P", "z", "libre", "milieu", "n", "pas", "x0", "y0"))
     # le sol peint déjà de l'herbe par plaques sur la terre nue ; la vase au sec en porte aussi
     herbe, litiere = np.clip(P[..., 0] + 0.55 * P[..., 2] + 0.55 * P[..., 5], 0, 1) * libre, np.clip(P[..., 1], 0, 1) * libre
-    if herbe.max() < 0.05 and litiere.max() < 0.05:
+    culture = np.clip(P[..., 7], 0, 1) * libre
+    if max(herbe.max(), litiere.max(), culture.max()) < 0.05:
         return None
     bas = int(z.min())
     haut = np.clip(z - bas, 0, 65535).astype("<u2")
-    octets = b"".join([haut.tobytes(), *((np.round(q * 255).astype(np.uint8)).tobytes() for q in (herbe, litiere)), milieu.astype(np.uint8).tobytes()])
+    octets = b"".join([haut.tobytes(), *((np.round(q * 255).astype(np.uint8)).tobytes() for q in (herbe, litiere, culture)), milieu.astype(np.uint8).tobytes()])
     (SORTIE / f"{ident}.bin").write_bytes(zlib.compress(octets, 6))
     return dict(x=x0, y=y0, bas=bas, n=n, pas=pas)
 

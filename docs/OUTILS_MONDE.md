@@ -96,7 +96,8 @@ Ni nouveau maillage, ni téléchargement ; un modèle absent de la table garde s
 - La table entre dans la version de pose : la changer repose tous les blocs (environ 3 min 30), puis il faut **reconstruire les vues lointaines** (sinon les anciennes formes restent à l'horizon,
   et même de près) : `WorldPartitionHLODsBuilder` sur `/Game/Monde/L_Monde`, comme pour la ville (`docs/UNREAL.md`, « HLOD »).
 
-Restent provisoires : voie ferrée, wagons, ponts et quais, véhicules, phare, grues, petits objets. Les maisons d'un faubourg se répètent (trois modèles, une couleur chacun).
+Restent provisoires : voie ferrée, wagons, ponts et quais, véhicules, phare, grues, petits objets. 
+- **`facades`** : neuf paires de teintes (mur, volets) tirées d'après la position ; elles remplacent sur le maillage les matières `clin_*` et `volet_*` du Garden District. Les formes, elles, restent peu nombreuses.
 
 ## Herbe, fleurs et feuilles mortes (greffon `VCHerbe`, 28/12)
 
@@ -104,6 +105,8 @@ Rien n'est posé dans le niveau : le greffon sème autour de la caméra, par cas
 - **Réglages** : `monde/commun/herbe.json` (tapis : maillages, densité, taille, plaques, teinte ; liste des tapis de chaque milieu de la carte). Après un changement, ou après un nouvel export du socle :
   `python tools/herbe_monde.py` (20 s, 720 blocs, 74 Mo dans `Data/monde/herbe`, hors dépôt). Aucun import ni reconstruction.
 - **Pas d'herbe** sur les routes et sentiers, sous l'eau, sous les maisons, sur la roche raide, ni dans les zones faites à part (elles ont la leur).
+- **Champs** (`sur: culture`, milieux de plaine) : canne haute, jeune canne et chaume, une culture par parcelle de 110 x 190 m, en rangs de 1,8 m qui suivent ceux peints par `M_SocleSol`
+  (même angle et même écart dans `VCHerbe.cpp`, `herbe.json` et `socle.py` : changer les trois ensemble).
 - Console : `vc.Herbe 0` l'ôte, `vc.HerbeDensite 0.5` l'éclaircit. Au-delà de 150 m au-dessus du sol, elle n'est pas posée.
 - Compiler : `Build.bat VieuxCarreEditor ... -Module=VCHerbe` ; la première fois, copier `UnrealEditor.modules` d'un autre greffon en changeant le nom.
   **Piège** : un greffon dont les sources existent sans être compilé empêche tout lancement d'Unreal ; le compiler avant de lancer un calcul en arrière-plan.
@@ -119,3 +122,28 @@ Rien n'est posé dans le niveau : le greffon sème autour de la caméra, par cas
 - `tools/socle_vues.py --cvar "r.X 1"` : une espace, pas de signe égal ; avec `=`, le réglage est ignoré sans message.
 
 Mesuré le 28/12 (3440x1440, images/s) : faubourg 66, prairies 64, monts 57, esplanade 61, delta 64, lac 66, neiges 69, plages 58, fleuve 52, abord du bayou 46, cascade 44.
+
+## Essai de marche (`tools/marche_monde.py`, 28/12)
+
+Le personnage est posé à un endroit, attend le chargement, puis marche vraiment droit devant lui (collisions, pentes, chutes) ; l'outil signale « sous le terrain », « en l'air », « n'avance pas » et range une image par point.
+`python tools/marche_monde.py <nom>` : les départs du menu « Se déplacer » lus dans `VCMenuSousSysteme.cpp`, et un point par milieu sur un chemin (`--menu`, `--campagne`, `--seuls prairies,plage`, `--nuit`).
+Une demi-minute par point ; résultat dans `out/vieux_carre/unreal/perf/<nom>/` (`marche.json`, `planche.jpg`). Le plan de `-VCPerf` accepte pour cela `"marche": 1` (`VCPerfSousSysteme`).
+Il ne juge ni la voiture ni les bateaux, et un arrêt contre un mur est signalé aussi : regarder l'image.
+
+## Rives et routes du terrain (28/12)
+
+`tools/socle_export.py` : deux routes superposées à des hauteurs différentes sont ramenées l'une à l'autre (`_accorde()`, sur 14 m ; 3,3 km de tracé concernés, visible aux monts sous forme de marches en damier) ;
+près de l'eau, la courbe qui affine le relief ne dépasse plus (ni bourrelet ni fossé le long des rives) et la berge descend en pente sur 9 m (`RIVE_M`) jusqu'au niveau de l'eau.
+
+Refaire le terrain après un tel changement : `python tools/socle.py --maillages`, puis `python tools/socle_import.py` (4 projets jetables, `--a-blanc` d'abord, `--sauvegarde <dossier>`), puis `unreal/scripts/socle.py` étapes `niveau,controles`, puis les vues lointaines.
+Compter 20 minutes pour les vues lointaines quand 628 terrains changent (Unreal recalcule leurs champs de distance), 7 sinon.
+
+## Vues : options ajoutées à `tools/socle_vues.py` (28/12)
+
+`--nuit` ; `--temps Pluie|Orage|Couvert|Brume|Brouillard` ; `--nature 03:clairiere,sentier` (vues d'une zone naturelle posée, noms dans `out/zones/<nn>/ue/pose/pose.json`) ; vues `champs` et `champs_haut`.
+Le menu « Se déplacer » a quatre départs sur la grande carte : Prairies fleuries (la piste, les monarques), Forêt des géants (le sentier, la clairière des anciens).
+
+## Nuit et météo dans la grande carte (28/12, greffon `VCMeteo`)
+
+- Soleil et brume arrivent avec la ville, après le début de partie : `VCMeteo` les cherche chaque seconde jusqu'à les trouver (avant, aucun temps ne marchait dans `L_Monde`). Un temps choisi trop tôt est gardé puis appliqué.
+- La nuit, une lune éclaire la campagne (`vc.lune`, 2,6 lux, avec une lueur sans ombre à 38 % ; 0 l'éteint). Elle s'efface entre 1100 et 600 m du centre de la ville, dont la nuit est réglée pour ses lampes. Vu en jeu en 3 passes (`nuit_1` à `nuit_3`) ; coût de 1 à 2 ms.

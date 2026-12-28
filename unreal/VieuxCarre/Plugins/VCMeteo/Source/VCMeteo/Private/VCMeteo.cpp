@@ -127,14 +127,57 @@ void UVCMeteoSousSysteme::OnWorldBeginPlay(UWorld& W)
 {
 	Super::OnWorldBeginPlay(W);
 	if (!Charger()) return;
-	Trouver();
+	bMonde = W.GetName().Contains(TEXT("L_Monde"));
 	Cible = Depart = Valeur = Temps[0].V;
+	Pret(W);
+}
+
+// Dans la grande carte, le soleil et la brume arrivent avec la ville, un peu après le départ : on les cherche jusqu'à les trouver.
+void UVCMeteoSousSysteme::Pret(UWorld& W)
+{
+	Trouver();
 	bPret = Brume.IsValid();
+	if (!bPret && bMonde) return;
 	UE_LOG(LogVCMeteo, Display, TEXT("brume %d, soleil %d, ciel %d, voûte %d, étoiles %d, abri %d"), Brume.IsValid(), LumiereSoleil.IsValid(), LumiereCiel.IsValid(), Voute.IsValid(), Etoiles != nullptr, Toits != nullptr);
 	FString Lu0;
 	const bool bMesure = FString(FCommandLine::Get()).Contains(TEXT("-VCPerf=")) || FString(FCommandLine::Get()).Contains(TEXT("-ExecutePythonScript"));
 	const bool bBayou = W.GetName().Contains(TEXT("L_Bayou")) || W.GetName().Contains(TEXT("L_GardenDistrict")) || W.GetName().Contains(TEXT("L_RouteFleuve"));          // le bayou a ses ambiances selon l'heure : on y arrive par temps dégagé
 	if (bPret && !bMesure && !bBayou && FFileHelper::LoadFileToString(Lu0, *(FPaths::ProjectSavedDir() / CHOIX_ENREGISTRE))) ChoisirNom(Lu0.TrimStartAndEnd(), true);
+	if (bPret && Attendu != INDEX_NONE) Choisir(Attendu, true, false);
+	Attendu = INDEX_NONE;
+}
+
+static TAutoConsoleVariable<float> CVarLune(TEXT("vc.lune"), 2.6f, TEXT("Clair de lune de la grande carte, hors de la ville (lux) ; 0 : aucun"));
+
+// La nuit de la ville est réglée pour ses lampes ; en campagne il n'y en a pas : la lune y prend le relais, et s'éteint en approchant de la ville.
+void UVCMeteoSousSysteme::Lune(const FVector& Cam)
+{
+	const float Loin = FMath::SmoothStep(60000.f, 110000.f, float(FVector::Dist2D(Cam, FVector(485.0, 21236.0, 0.0))));
+	const float K = CVarLune.GetValueOnGameThread() * FMath::SmoothStep(0.4f, 1.f, Nuit) * Loin * (bActif ? FMath::Max(0.15f, Lu(TEXT("soleil"), 1.f)) : 1.f);
+	if (K > 1e-4f && !ClairDeLune)
+	{
+		auto Cree = [this](const FRotator& R, bool bOmbre)
+		{
+			FActorSpawnParameters P;
+			P.ObjectFlags |= RF_Transient;
+			ADirectionalLight* L = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, R, P);
+			L->SetMobility(EComponentMobility::Movable);
+			UDirectionalLightComponent* C = CastChecked<UDirectionalLightComponent>(L->GetLightComponent());
+			C->SetAtmosphereSunLight(false);
+			C->SetCastShadows(bOmbre);
+			C->SetLightColor(FLinearColor(0.62f, 0.76f, 1.f));
+			C->SetForwardShadingPriority(bOmbre ? 1 : -1);
+			C->SetSpecularScale(bOmbre ? 1.f : 0.f);
+			return L;
+		};
+		ClairDeLune = Cree((-FRotator(FMath::Max(32.0, LuneSite), LuneCap, 0.0).Vector()).Rotation(), true);
+		LueurNuit = Cree(FRotator(-75.0, LuneCap + 160.0, 0.0), false);          // ce que rend le ciel dans les ombres
+	}
+	if (!ClairDeLune) return;
+	ClairDeLune->GetLightComponent()->SetIntensity(K);
+	ClairDeLune->GetLightComponent()->SetVisibility(K > 1e-4f);
+	LueurNuit->GetLightComponent()->SetIntensity(K * 0.38f);
+	LueurNuit->GetLightComponent()->SetVisibility(K > 1e-4f);
 }
 
 void UVCMeteoSousSysteme::Deinitialize()
@@ -190,7 +233,8 @@ bool UVCMeteoSousSysteme::ChoisirNom(const FString& N, bool bImmediat)
 
 void UVCMeteoSousSysteme::Choisir(int32 i, bool bImmediat, bool bEnregistre)
 {
-	if (!bPret || i < 0 || i >= Nombre()) return;
+	if (i < 0 || i >= Nombre()) return;
+	if (!bPret) { if (bMonde) { Attendu = Choix = i; } return; }
 	Choix = i;
 	Changer = FMath::FRandRange(240.f, 480.f);
 	Vise(Temps.IsValidIndex(i) ? i : FMath::RandRange(0, Temps.Num() - 1), bImmediat);
@@ -221,10 +265,21 @@ bool UVCMeteoSousSysteme::Dedans(const FVector& P) const
 
 void UVCMeteoSousSysteme::Tick(float Dt)
 {
-	if (!bPret || !bActif) return;                      // temps dégagé depuis le départ : rien n'est touché, coût nul
+	if (!bPret && bMonde && Temps.Num() && GetWorld()->GetTimeSeconds() > ProchaineRecherche)
+	{
+		ProchaineRecherche = GetWorld()->GetTimeSeconds() + 1.0;
+		Pret(*GetWorld());
+	}
+	if (!bPret || (!bActif && !bMonde)) return;          // temps dégagé depuis le départ : rien n'est touché, coût nul
 	const APlayerCameraManager* C = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	if (!C) return;
 	const FVector Cam = C->GetCameraLocation();
+	if (bMonde)
+	{
+		if (UMaterialParameterCollectionInstance* I = Ville ? GetWorld()->GetParameterCollectionInstance(Ville) : nullptr) I->GetScalarParameterValue(TEXT("Nuit"), Nuit);
+		Lune(Cam);
+		if (!bActif) return;
+	}
 	if (Choix == Temps.Num() && (Changer -= Dt) <= 0.f)
 	{
 		Changer = FMath::FRandRange(240.f, 480.f);

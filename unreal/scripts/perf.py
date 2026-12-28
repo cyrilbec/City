@@ -72,6 +72,8 @@ def plan(nom, a):
             et.append({"nom": li + ("_" + v["nom"] if v["nom"] else ""), "lieu": d["lieu"], "nuit": d.get("nuit", 0), "preset": v.get("preset", a.preset),
                        "reglages": {**{r.split("=")[0]: float(r.split("=")[1]) for r in a.regle}, **v.get("reglages", {})}, "commandes": champ(d) + d.get("commandes", []) + a.cvar + v.get("commandes", []),
                        "pose": a.pose, "duree": duree, "tour": d.get("tour", 360 / duree), "vitesse": d.get("vitesse", 0), "cap": d.get("cap", 0), "tangage": d.get("tangage", -6), "capture": int(a.capture), "csv": int(a.csv)})
+            if d.get("marche"):
+                et[-1]["marche"] = 1
             if d.get("camera"):
                 et[-1]["camera"] = d["camera"]
             if v.get("fin") or a.fin:

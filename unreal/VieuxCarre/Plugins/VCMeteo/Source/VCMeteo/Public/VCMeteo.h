@@ -61,13 +61,17 @@ private:
 	void Halos(float K);
 	void Abri(const FVector& Cam);
 	void Precipitations(const FVector& Cam);
+	void Pret(UWorld& W);
+	void Lune(const FVector& Cam);
 	bool Dedans(const FVector& P) const;
 
 	TArray<FVCTemps> Temps;
 	TMap<FName, FVector2f> Depart, Cible, Valeur;
 	int32 Choix = 0, Courant = 0;
 	float Fondu = 1.f, Duree = 12.f, Changer = 0.f, Nuit = 0.f, Interieur = 0.f;
-	bool bPret = false, bActif = false, bAbriPret = false;
+	bool bPret = false, bActif = false, bAbriPret = false, bMonde = false;
+	double ProchaineRecherche = 0.0;
+	int32 Attendu = INDEX_NONE;                     // temps choisi avant l'arrivée de la ville (grande carte)
 	double ProchainVolume = 0.0, ProchainesLampes = 0.0, ProchainEclair = 0.0, Eclair = -10.0;
 	float HaloPose = -1.f;
 	FVector CentreAbri = FVector(1e9);
@@ -80,6 +84,8 @@ private:
 	double LuneCap = -110.0, LuneSite = 22.0, LunePhase = 0.7, LuneRayon = 0.014;
 
 	UPROPERTY() TObjectPtr<AActor> Porteur;
+	UPROPERTY() TObjectPtr<class ADirectionalLight> ClairDeLune;
+	UPROPERTY() TObjectPtr<class ADirectionalLight> LueurNuit;
 	UPROPERTY() TObjectPtr<APostProcessVolume> Etalonnage;
 	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Traits;
 	UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Eclats;

@@ -214,6 +214,7 @@ bool UVCPerfSousSysteme::Tick(float Dt)
 	case EPhase::Repos:
 		if (Passe > Nombre(E, TEXT("pose"), 6.0))
 		{
+			Pas.Reset();
 			Images.Reset(); Jeu.Reset(); Rendu.Reset(); Rhi.Reset(); Gpu.Reset();
 #if CSV_PROFILER
 			bCsv = Nombre(E, TEXT("csv"), 0.0) > 0.5;
@@ -240,6 +241,16 @@ bool UVCPerfSousSysteme::Tick(float Dt)
 		if (PC)
 		{
 			PC->SetControlRotation(FRotator(float(Nombre(E, TEXT("tangage"), -6.0)), Lacet, 0.f));
+		}
+		if (C && Nombre(E, TEXT("marche"), 0.0) > 0.5)          // la vraie marche : collisions, pentes, chutes
+		{
+			C->AddMovementInput(FRotator(0.f, Lacet, 0.f).Vector(), 1.f);
+			if (Pas.Num() == 0 || Passe - Pas.Last()[0] >= 0.25)
+			{
+				const UCharacterMovementComponent* Mv = C->GetCharacterMovement();
+				const FVector P = C->GetActorLocation() - FVector(0, 0, C->GetSimpleCollisionHalfHeight());
+				Pas.Add({ Passe, P.X, P.Y, P.Z, double(Mv->MovementMode.GetValue()), C->GetVelocity().Size2D() });
+			}
 		}
 		const double Vitesse = Nombre(E, TEXT("vitesse"), 0.0);
 		if (Vitesse > 0.0 && C)
@@ -342,6 +353,17 @@ void UVCPerfSousSysteme::FinMesure()
 	R->SetNumberField(TEXT("memoire_mo"), double(FPlatformMemory::GetStats().UsedPhysical) / 1048576.0);
 	const FIntPoint Taille = GEngine->GameViewport && GEngine->GameViewport->Viewport ? GEngine->GameViewport->Viewport->GetSizeXY() : FIntPoint::ZeroValue;
 	R->SetStringField(TEXT("taille"), FString::Printf(TEXT("%dx%d"), Taille.X, Taille.Y));
+	if (Pas.Num())
+	{
+		TArray<TSharedPtr<FJsonValue>> L;
+		for (const TArray<double>& Q : Pas)
+		{
+			TArray<TSharedPtr<FJsonValue>> V;
+			for (double X : Q) V.Add(MakeShared<FJsonValueNumber>(X));
+			L.Add(MakeShared<FJsonValueArray>(V));
+		}
+		R->SetArrayField(TEXT("pas"), L);
+	}
 	Resultats.Add(R);
 	Ecrire();
 	UE_LOG(LogVCPerf, Display, TEXT("%s : %.1f images/s, médiane %.1f, p95 %.1f, max %.0f ; jeu %.1f, rendu %.1f, RHI %.1f, GPU %.1f ms"), *E->GetStringField(TEXT("nom")),

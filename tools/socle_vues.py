@@ -44,6 +44,8 @@ VUES = {
     "plages": (5900, -1350, 7450, -1800, 12.0, -6),         # la mer et le phare
     "survol": (2200, -4600, 1800, -3200, 350.0, -20),       # la ville et ses abords vus de haut
     "panorama": (-550, -3200, -550, 1500, 600.0, -12),      # la carte vers le nord
+    "champs": (-2250, -3480, -2000, -3100, 1.7, -3),        # canne à sucre et chaume
+    "champs_haut": (-2400, -3700, -1900, -3000, 45.0, -14),
     # bayou posé dans la grande carte : en arrivant par le sud, au village, vu de haut
     "zbayou_abord": (3061.2, -2459.8, 3031.4, -2385.6, 2.0, -4),
     "zbayou_village": (3189.2, -2236.2, 3200.3, -2183.3, 2.0, -6),
@@ -176,10 +178,13 @@ def main():
     a.add_argument("--zone-vues", action="append", default=[], help="montagne:07_cascade,09_moulin : vues du quartier (Data/<zone>/vues.json) à leur place ici")
     a.add_argument("--essais", default="", help="0,1,2 : les vues de --zone-vues marquées d'une étoile sont reprises avec chaque valeur du réglage --essai")
     a.add_argument("--essai", default="")
+    a.add_argument("--nuit", action="store_true")
+    a.add_argument("--temps", default="", help="Couvert, Brume, Brouillard, Pluie, Orage (Data/meteo.json)")
+    a.add_argument("--nature", action="append", default=[], help="03:clairiere,sentier : vues d'une zone naturelle (out/zones/<nn>/ue/pose/pose.json)")
     a.add_argument("--carte", default="/Game/Monde/L_Monde")     # /Game/Ville/L_VieuxCarre : la ville seule, pour comparer (bourbon, jackson, berge)
     o = a.parse_args()
     tous = lieux()
-    noms = [n for n in o.vues.split(",") if n] if o.vues is not None else [] if o.zone_vues else list(tous)
+    noms = [n for n in o.vues.split(",") if n] if o.vues is not None else [] if o.zone_vues or o.nature else list(tous)
     for q in o.zone_vues:
         cle, _, v = q.partition(":")
         for nom, lieu in vues_du_quartier(cle, v.replace("*", "").split(",")).items():
@@ -187,6 +192,18 @@ def main():
                 n = "%s_%s%s" % (cle, nom, "_e" + x.replace(".", "p") if x else "")
                 tous[n] = dict(lieu, commandes=["%s %s" % (o.essai, x)]) if x else lieu
                 noms.append(n)
+    for q in o.nature:
+        num, _, v = q.partition(":")
+        vues = json.loads((CARTE.parent / "zones" / num / "ue/pose/pose.json").read_text(encoding="utf-8"))["vues"]
+        for nom in v.split(",") if v else vues:
+            f = vues[nom]
+            n = "z%s_%s" % (num, nom)
+            tous[n] = dict(lieu=(f["lieu_cm"][0], f["lieu_cm"][1], f["sol_cm"] + 130, f["lacet"]), camera=[*f["lieu_cm"], f["lacet"], f.get("tangage", 0), f.get("champ", 80)], tangage=0, tour=0)
+            noms.append(n)
+    for n in noms:
+        tous[n] = dict(tous[n], nuit=int(o.nuit or tous[n].get("nuit", 0)))
+        if o.temps:
+            tous[n]["commandes"] = ["vc.meteo %s immediat" % o.temps] + list(tous[n].get("commandes", []))
     perf.LIEUX.update({n: tous[n] for n in noms})
     args = argparse.Namespace(variantes=None, lieu=[], lieux=",".join(noms), duree=8.0, preset=1, regle=[], cvar=o.cvar, pose=10.0, capture=True, csv=False, trace=False,
                               fin=[], exe=False, carte=o.carte, res="3440x1440", fenetre=False, arg=["-VCSansMenu"], limite=1500.0)

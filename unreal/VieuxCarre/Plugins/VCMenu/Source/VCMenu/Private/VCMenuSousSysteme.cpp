@@ -37,7 +37,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCMenu, Log, All);
 
 namespace
 {
-	struct FLieu { const TCHAR* Nom; const TCHAR* Aide; FVector P; float Cap; int32 Carte = 0; };          // 0 la ville, 1 le bayou, 2 le Garden District
+	struct FLieu { const TCHAR* Nom; const TCHAR* Aide; FVector P; float Cap; int32 Carte = 0; };          // 0 la ville, 1 le bayou, 2 le Garden District, 3 la route du fleuve, 4 les monts, 5 la grande carte (coordonnées du monde)
 	// x, y, z en cm et cap : les lieux de perf.py, contrôlés en jeu
 	const FLieu LIEUX[] = {
 		{ TEXT("Place Jackson"), TEXT("Sous les palmiers, face à la cathédrale."), FVector(518, 30000, 190), -90.f },
@@ -67,10 +67,16 @@ namespace
 		{ TEXT("Monts de la Brume : le départ"), TEXT("Les sentiers partent d'ici, dans les couleurs d'automne."), FVector(46091, -30842, 11559), -25.f, 4 },
 		{ TEXT("Monts de la Brume : le lac aux Corbeaux"), TEXT("Un ponton, et les crêtes à l'envers."), FVector(121905, -45895, 165), -144.f, 4 },
 		{ TEXT("Monts de la Brume : le Rocher du Guetteur"), TEXT("Le lac tout en bas, la forêt rousse autour."), FVector(106150, -72860, 14025), 94.f, 4 },
+		// zones qui n'existent que dans la grande carte, L_Monde (docs/NATURE_UNREAL.md) : vues de out/zones/<nn>/ue/pose/pose.json, sol + 130
+		{ TEXT("Prairies fleuries : la piste"), TEXT("Coréopsis et lupins jusqu'aux collines."), FVector(-324996, -458343, 4186), 16.7f, 5 },
+		{ TEXT("Prairies fleuries : les monarques"), TEXT("Des milliers de papillons orange sur un vieux chêne."), FVector(-313462, -454489, 3876), -18.5f, 5 },
+		{ TEXT("Forêt des géants : le sentier"), TEXT("Des séquoias de quatre-vingts mètres, et un tronc couché que l'on traverse."), FVector(-333117, -799683, 24202), -14.9f, 5 },
+		{ TEXT("Forêt des géants : la clairière des anciens"), TEXT("Un peu de soleil au pied des plus vieux arbres."), FVector(-329003, -797852, 24524), -116.f, 5 },
 	};
-	const TCHAR* CARTES[5] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne") };
+	const TCHAR* CARTES[6] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne"), TEXT("/Game/Monde/L_Monde") };
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }
 	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : W && W->GetName().Contains(TEXT("L_RouteFleuve")) ? 3 : W && W->GetName().Contains(TEXT("L_Montagne")) ? 4 : 0; }
+	bool SurLaCarte(const UWorld* W, int32 Carte) { return Carte == 5 ? VCZones::GrandeCarte(W) : Carte == CarteDe(W); }
 	bool HerosHomme()
 	{
 		const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"));
@@ -509,12 +515,12 @@ void UVCMenuSousSysteme::Partir()
 	}
 	FLieu L = bLibre ? FLieu{ *NomLibre, TEXT(""), PLibre, CapLibre, CarteLibre } : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
 	// grande carte : une zone qui y est posée se rejoint sans changer de carte
-	const TCHAR* ZONES[] = { TEXT(""), TEXT("bayou"), TEXT("garden"), TEXT("fleuve"), TEXT("montagne") };
+	const TCHAR* ZONES[] = { TEXT(""), TEXT("bayou"), TEXT("garden"), TEXT("fleuve"), TEXT("montagne"), TEXT("") };
 	if (FVCZone Z; L.Carte > 0 && VCZones::GrandeCarte(C->GetWorld()) && VCZones::Lire(ZONES[L.Carte], Z))
 	{
 		L.P = Z.Monde(L.P); L.Cap = Z.Lacet(L.Cap); L.Carte = 0;
 	}
-	if (L.Carte != CarteDe(C->GetWorld()))
+	if (!SurLaCarte(C->GetWorld(), L.Carte))
 	{
 		// l'autre carte : le voile reste pendant l'ouverture, SurCarte reprend le trajet
 		FVCProgression::Trajet(FString::Printf(TEXT("En route : %s"), L.Nom), 25.f);
@@ -560,7 +566,7 @@ bool UVCMenuSousSysteme::Tick(float Dt)
 	switch (Etat)
 	{
 	case EEtat::Ouverture:
-		if (PC->GetPawn() && CarteDe(W) == (bLibre ? CarteLibre : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)].Carte) && T - Depuis > 0.5)
+		if (PC->GetPawn() && SurLaCarte(W, bLibre ? CarteLibre : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)].Carte) && T - Depuis > 0.5)
 		{
 			bAutreCarte = false;
 			Partir();

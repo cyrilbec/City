@@ -83,6 +83,8 @@ def rect_masque(X, Y, x, y, ang, lx, ly, fondu):
 
 
 class Socle:
+    RIVE_M = 9.0                                                                # largeur de la berge en pente, de chaque côté de l'eau
+
     def __init__(s, fiches=(), carte=CARTE):
         s.cfg = donnees.socle()
         s.monde = json.loads((Path(carte) / "monde.json").read_text(encoding="utf-8"))
@@ -129,8 +131,13 @@ class Socle:
         return s._lit(champ, x, y, 1)
 
     def brut(s, x, y):
-        """Terrain de la carte, lissé entre ses points (courbe cubique) : continu partout."""
-        return s._lit(s.spline, x, y, 3)
+        """Terrain de la carte, lissé entre ses points (courbe cubique) : continu partout. Au bord de l'eau, où le relief tombe d'un coup, la
+        courbe dépassait (fossé et bourrelet) et finissait en mur : droites entre les points, et berge en pente jusqu'au niveau de l'eau."""
+        h, r = s._lit(s.spline, x, y, 3), np.abs(s.lin(s.rive, x, y))
+        droit = np.clip((26.0 - r) / 10.0, 0, 1)
+        h = h + (s.lin(s.h, x, y) - h) * droit
+        niv, k = s.lin(s.niveau, x, y), np.clip(r / s.RIVE_M, 0, 1)
+        return niv + (h - niv) * np.where(r < s.RIVE_M, k * k * (3 - 2 * k), 1.0)
 
     def _champs_eau(s):
         mouille = ~np.isnan(s.eau)
@@ -139,10 +146,11 @@ class Socle:
         s.niveau = np.nan_to_num(s.eau)[ni, nj].astype(np.float32)          # niveau de l'eau la plus proche
         s.d_eau = (d * s.PAS).astype(np.float32)
         s.d_terre = (ndi.distance_transform_edt(mouille) * s.PAS).astype(np.float32)
+        s.rive = np.where(s.mouille > 0.5, s.PAS / 2 - s.d_terre, s.d_eau - s.PAS / 2).astype(np.float32)          # distance à la rive, négative dans l'eau
 
     def _champs(s):
-        s.spline = ndi.spline_filter(s.h.astype(np.float64), order=3, mode="nearest").astype(np.float32)
         s._champs_eau()
+        s.spline = ndi.spline_filter(s.h.astype(np.float64), order=3, mode="nearest").astype(np.float32)
         gy, gx = np.gradient(s.h, s.PAS)
         s.pente = np.hypot(gx, gy).astype(np.float32)
         noms = s.monde["milieux"]
@@ -460,7 +468,8 @@ class Socle:
                     continue
                 q = resserre(p, 1.0)
                 pts.append(q[:, :2]), dz.append(q[:, 2]), demi.append(np.full(len(q), d)), genre.append(np.full(len(q), g == "rail"))
-            s.arbres_l[nom] = (cKDTree(np.concatenate(pts)), np.concatenate(dz), np.concatenate(demi), np.concatenate(genre))
+            arbre, dz = cKDTree(np.concatenate(pts)), np.concatenate(dz)
+            s.arbres_l[nom] = (arbre, s._accorde(arbre, dz) if nom == "dur" else dz, np.concatenate(demi), np.concatenate(genre))
         s.tous_chemins = cKDTree(np.concatenate([resserre(p, 2.0)[:, :2] for g, d, a, p in s.lignes]))
         # chemins de terre : un arbre par largeur. Avec un seul, deux chemins à égale distance étaient départagés au gré
         # de l'arbre : ajouter un hameau changeait le sol de blocs à l'autre bout de la carte
@@ -470,6 +479,18 @@ class Socle:
                 larg.setdefault(d, []).append(resserre(p, 1.0)[:, :2])
         s.arbres_terre = [(d, cKDTree(np.concatenate(l))) for d, l in sorted(larg.items())]
         s._routes_zones()
+
+    def _accorde(s, arbre, z):
+        """Deux routes qui se touchent à des hauteurs différentes : la même hauteur là où elles se couvrent, chacune la sienne à 14 m
+        l'une de l'autre. Sans cela, chaque point du sol suit la plus proche des deux : un damier de marches de plusieurs mètres."""
+        P, neuf, n = arbre.data, z.copy(), 0
+        for i, v in enumerate(arbre.query_ball_point(P, 14.0)):
+            d = np.hypot(*(P[v] - P[i]).T)
+            if np.any(np.abs(z[v] - z[i]) > 0.6 + 0.35 * d):
+                w = np.exp(-(d / 5.0) ** 2 / 2)
+                neuf[i], n = (w * z[v]).sum() / w.sum(), n + 1
+        print("  routes superposées à des hauteurs différentes : %d m accordés" % n)
+        return neuf
 
     # ------------------------------------------------------------- routes déclarées par la place d'une zone (clé « routes »)
     def _routes_zones(s):

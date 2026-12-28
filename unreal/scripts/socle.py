@@ -234,7 +234,7 @@ def materiaux():
         code += "herbe=lerp(herbe, float3(0.19,0.17,0.07), saturate((n003+n01*0.6-0.62)*2.5)*0.4);\n"            # pointes sèches
         code += "herbe*=1+0.35*n003+0.25*n01;\n"
         code += "r+=w[0]*(herbe-k[0]);\n"
-        code += "float sens=step(0.0, n40+0.4*n200)*1.5708+0.38; float rang=dot(q, float2(cos(sens),sin(sens)))/1.3+n2*0.12;\n"
+        code += "float rang=dot(q, float2(cos(0.38),sin(0.38)))/1.8+n2*0.12;\n"
         code += "float net=saturate(1.6-fwidth(rang)*4.0); float pousse=smoothstep(0.35,0.95,0.5+0.5*cos(rang*6.28318)+0.45*n05)*net+0.45*(1-net);\n"
         code += "float3 champ=lerp(float3(0.085,0.055,0.028), float3(0.115,0.150,0.030), pousse); champ=lerp(champ, float3(0.21,0.16,0.055), saturate(n200*2.0+n40));\n"
         code += "r+=w[7]*(champ-k[7]);\n"
@@ -581,9 +581,9 @@ def etiquette(a, ident, nom):
     a.set_folder_path(f"Socle/{ident}")
 
 
-def instances(ident, nom, mesh, transforms, collision=True, visible=True, pietons_seuls=False, lointain=False, donnees=None, loin_cm=0):
+def instances(ident, nom, mesh, transforms, collision=True, visible=True, pietons_seuls=False, lointain=False, donnees=None, loin_cm=0, matieres=None):
     """transforms : liste de (position Unreal, rotation, échelle). lointain : entre dans les vues lointaines (HLOD).
-    donnees : une valeur par copie (donnée n° 0) ; loin_cm : non affiché au-delà."""
+    donnees : une valeur par copie (donnée n° 0) ; loin_cm : non affiché au-delà ; matieres : {rang de l'emplacement: matière}."""
     cx = sum(t[0].x for t in transforms) / len(transforms)
     cy = sum(t[0].y for t in transforms) / len(transforms)
     cz = sum(t[0].z for t in transforms) / len(transforms)
@@ -616,6 +616,8 @@ def instances(ident, nom, mesh, transforms, collision=True, visible=True, pieton
         a.get_component_by_class(classe).set_editor_property("world_position_offset_disable_distance", 6000)
     if donnees:
         a.get_component_by_class(classe).set_editor_property("num_custom_data_floats", 1)
+    for k, mat in (matieres or {}).items():
+        a.get_component_by_class(classe).set_material(k, mat)
     c = a.get_component_by_class(classe)
     c.add_instances([unreal.Transform(location=unreal.Vector(p.x - cx, p.y - cy, p.z - cz), rotation=r, scale=s) for p, r, s in transforms], False, False)
     for k, v in enumerate(donnees or []):
@@ -745,6 +747,22 @@ def rue_proche(x, y):
     return math.atan2(py - y, px - x)
 
 
+TEINTES = {}
+
+
+def teintes(mesh, k):
+    """Matières à mettre pour la paire de façade k : {rang: matière}, vide si le maillage n'a ni mur ni volet à teinter."""
+    if (mesh, k) not in TEINTES:
+        F, d = REMPLACE.get("facades", {}), {}
+        for rang, sm in enumerate(mesh.get_editor_property("static_materials")):
+            mi = sm.get_editor_property("material_interface")
+            for n in F["paires"][k] if F and mi else ():
+                if mi.get_name().startswith("MI_gd_" + n.split("_")[0] + "_"):
+                    d[rang] = unreal.load_asset(F["dossier"] + n)
+        TEINTES[mesh, k] = {r: m for r, m in d.items() if m}
+    return TEINTES[mesh, k]
+
+
 def batiments(ident, nom, modele, grp, loin):
     """Les bâtiments provisoires d'un modèle, remplacés par ceux des quartiers, la façade vers la rue. -> nombre d'acteurs, ou None s'il manque un maillage."""
     B, lots, murs = BATIS[modele], {}, []
@@ -775,12 +793,14 @@ def batiments(ident, nom, modele, grp, loin):
         mx, my = mir * ech * (boite.max.x + boite.min.x) / 200, -ech * (boite.max.y + boite.min.y) / 200
         px, py = x - (mx * math.cos(c) - my * math.sin(c)), y - (mx * math.sin(c) + my * math.cos(c))
         T = (ue(px, py, z + q.get("hausse", 0.0)), cap_ue(c), unreal.Vector(mir * ech, ech, ech))
+        paires = REMPLACE.get("facades", {}).get("paires", [])
+        t = min(int(hasard(x, y, 7) * len(paires)), len(paires) - 1) if paires else -1
         for m in ms:
-            lots.setdefault(m, []).append(T)
+            lots.setdefault((m, t if t >= 0 and teintes(m, t) else -1), []).append(T)
         haut = boite.max.z / 100 * ech
         murs.append((ue(x, y, z + haut / 2), cap_ue(c), unreal.Vector(0.94 * large, 0.94 * creux, haut)))
-    for k, (m, T) in enumerate(lots.items()):
-        instances(ident, f"{nom}_{m.get_name()[3:]}", m, T, collision=False,
+    for (m, t), T in lots.items():
+        instances(ident, f"{nom}_{m.get_name()[3:]}" + (f"_f{t}" if t >= 0 else ""), m, T, collision=False, matieres=teintes(m, t) if t >= 0 else None,
                   lointain=loin and not any(q in m.get_name() for q in ("__verre", "_int", "vegetation")))        # de loin : les murs et les toits seulement
     if murs:
         instances(ident, nom + "_murs", unreal.load_asset("/Engine/BasicShapes/Cube"), murs, visible=False)

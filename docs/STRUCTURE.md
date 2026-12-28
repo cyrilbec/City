@@ -1,7 +1,10 @@
 # Structure cible et migration
 
 Demandé le 27/12/2026 : « définir des zones rectangulaires », « préparer la structure finale des zones et autres », « ensuite on va tout migrer ».
-État (27/12) : **données de la carte migrées** (M3, `data/carte/` n'existe plus) et **catalogue unique** (M2 : 718 fiches dans `monde/catalogue/`, lues par `tools/commun/catalogue.py`). Le reste n'est pas migré : les anciens fichiers font foi jusqu'à la migration de chaque lot. Point de départ : `docs/INVENTAIRE.md`.
+État (28/12) :
+- **Dans le nouveau format** : données de la carte (M3, `data/carte/` n'existe plus), catalogue unique (M2 : 718 fiches dans `monde/catalogue/`, lues par `tools/commun/catalogue.py`), fiches des 19 zones, et les deux zones neuves (Prairies fleuries, Forêt des géants : `monde/zones/<nn>/nature/`, générateur et importeur communs).
+- **Posés dans `L_Monde`, mais encore dans leur ancien format** : Garden District, route du fleuve, Monts de la Brume, bayou et Vieux Carré. Leurs scripts (`blender/`, `tools/*_export.py`), leurs données (`unreal/VieuxCarre/Data/{garden,fleuve,montagne,bayou}`) et leurs greffons font toujours foi : c'est la mise en place qui est faite (M4 à M7), pas la conversion des fichiers.
+- **À faire** : M1b (importeur commun aux quartiers, fin des scripts exécutés par morceaux), conversion des cinq quartiers, contenu détaillé des douze autres zones, M8 (rangement).
 
 ```bash
 python tools/structure.py                        # contrôle tout ; code 1 s'il y a une erreur
@@ -131,7 +134,7 @@ Règles : un lot à la fois, un commit par lot, une seule session sur le projet 
 | M8 Rangement | `ateliers/`, essais, `Content/Catalogue`, anciens greffons et doublons retirés, `CLAUDE.md` et docs à jour | `tools/structure.py` : 19 zones « faite » ; jeu empaqueté lancé |
 
 Points à surveiller :
-- **Aucun import dans Unreal pour l'instant** (demandé le 27/12 : « n'importe pas tout dans unreal encore »). M4 à M7 se préparent et se jugent hors d'Unreal : données,
+- Import dans Unreal : fait dans la nuit du 27 au 28/12, après avoir été retenu (« n'importe pas tout dans unreal encore »). M4 à M7 se préparent et se jugent hors d'Unreal : données,
   plans, maquettes Blender. L'import viendra une fois, sur accord de l'utilisateur, et seulement pour ce qui a changé.
 - **Déplacer un asset dans Unreal** se fait dans l'éditeur, avec redirections, jamais dans l'explorateur : gardé pour M8.
 - Le Garden District détaillé est posé à côté de la route qui figure l'avenue : c'est le quartier qui ira sur la route (« Raccords », M4).

@@ -42,8 +42,9 @@ struct FVCHerbeBloc
 struct FVCHerbeTapis
 {
 	TArray<FString> Pres, Loin;
-	int32 Couche = 0;                    // 0 herbe, 1 litière
+	int32 Couche = 0;                    // 0 herbe, 1 litière, 2 culture
 	float Densite = 1.f, Emin = 1.f, Emax = 1.f, Taches = 0.f;
+	float Rang = 0.f, Part0 = 0.f, Part1 = 1.f;          // culture : écart des rangs (m, 0 sans) et part des parcelles
 	bool bMatiere = false;
 	FLinearColor Teinte = FLinearColor::White;
 	float Clair = 1.f, Saturation = 1.f;

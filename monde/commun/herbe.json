@@ -1,6 +1,7 @@
 {
  "_": ["Herbe, fleurs et feuilles mortes semées autour du promeneur dans la grande carte (greffon VCHerbe, données tools/herbe_monde.py).",
-  "tapis : pres et loin = maillages (de près, au-delà de `pres_m`) ; sur = couche du sol (herbe ou litiere) ; densite = pieds par m2 là où la couche vaut 1 ; taches = 0 partout, 1 en plaques.",
+  "tapis : pres et loin = maillages (de près, au-delà de `pres_m`) ; sur = couche du sol (herbe, litiere ou culture) ; densite = pieds par m2 là où la couche vaut 1 ; taches = 0 partout, 1 en plaques.",
+  "rang_m : écart entre les rangs (ceux que peint M_SocleSol) ; parcelles : part des champs qui porte ce tapis, de 0 à 1.",
   "matiere : teinte, clair et saturation de M_NatPlante ; sans matiere, celle du maillage. milieux : tapis de chaque milieu de out/carte/monde.json."],
  "pres_m": 38, "loin_m": 150, "ombre_m": 18,
  "tapis": {
@@ -17,13 +18,17 @@
   "mortes": {"pres": ["/Game/Montagne/Maillages/SM_mt_feuilles_mortes"], "loin": [], "sur": "litiere", "densite": 0.9, "echelle": [0.8, 1.4], "taches": 0.2},
   "sous_bois": {"pres": ["/Game/Montagne/Maillages/SM_mt_litiere_fougere"], "loin": [], "sur": "litiere", "densite": 0.20, "echelle": [0.9, 1.7], "taches": 0.8},
   "clairsemee": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b", "/Game/Nature/Maillages/SM_nat_herbe_moy_c"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b_loin", "/Game/Nature/Maillages/SM_nat_herbe_moy_c_loin"],
-   "sur": "litiere", "densite": 0.7, "echelle": [0.5, 0.9], "taches": 0.8, "matiere": {"teinte": [0.95, 1.0, 0.62], "clair": 0.75, "saturation": 0.9}}
+   "sur": "litiere", "densite": 0.7, "echelle": [0.5, 0.9], "taches": 0.8, "matiere": {"teinte": [0.95, 1.0, 0.62], "clair": 0.75, "saturation": 0.9}},
+  "canne": {"pres": ["/Game/Fleuve/Maillages/SM_fv_canne0", "/Game/Fleuve/Maillages/SM_fv_canne1", "/Game/Fleuve/Maillages/SM_fv_canne2"], "loin": ["/Game/Fleuve/Maillages/SM_fv_canne0", "/Game/Fleuve/Maillages/SM_fv_canne1", "/Game/Fleuve/Maillages/SM_fv_canne2"],
+   "sur": "culture", "densite": 0.28, "echelle": [0.7, 0.9], "taches": 0.0, "rang_m": 1.8, "parcelles": [0.0, 0.4]},
+  "canne_jeune": {"pres": ["/Game/Fleuve/Maillages/SM_fv_canne_jeune"], "loin": ["/Game/Fleuve/Maillages/SM_fv_canne_jeune"], "sur": "culture", "densite": 0.3, "echelle": [0.5, 0.75], "taches": 0.0, "rang_m": 1.8, "parcelles": [0.4, 0.75]},
+  "chaume": {"pres": ["/Game/Fleuve/Maillages/SM_fv_chaume"], "loin": [], "sur": "culture", "densite": 0.4, "echelle": [0.8, 1.1], "taches": 0.3, "rang_m": 1.8, "parcelles": [0.75, 1.0]}
  },
  "milieux": {
-  "campagne": ["pre_vert", "hautes", "marguerites"], "prairies": ["pre_vert", "hautes", "marguerites", "lupins"], "lac": ["pre_vert", "hautes", "lupins", "mortes", "clairsemee"],
-  "bayou": ["pre_vert", "hautes"], "delta": ["pre_vert", "hautes"], "mouille": ["pre_vert", "hautes", "mortes", "clairsemee"], "iles": ["pre_vert", "hautes"],
-  "faubourgs": ["ras_vert", "marguerites"], "industrie": ["ras_vert"], "champs": ["pre_vert", "hautes"], "plage": ["pre_sec"], "sec": ["pre_sec"], "rouges": ["pre_sec"], "gorges": ["pre_sec"],
-  "pins": ["pre_vert", "lupins", "mortes", "sous_bois", "clairsemee"], "monts": ["pre_sec", "mortes", "sous_bois", "clairsemee"], "geants": ["pre_vert", "mortes", "sous_bois", "clairsemee"],
+  "campagne": ["pre_vert", "hautes", "marguerites", "canne", "canne_jeune", "chaume"], "prairies": ["pre_vert", "hautes", "marguerites", "lupins", "canne", "canne_jeune", "chaume"], "lac": ["pre_vert", "hautes", "lupins", "mortes", "clairsemee", "chaume"],
+  "bayou": ["pre_vert", "hautes", "canne", "canne_jeune", "chaume"], "delta": ["pre_vert", "hautes", "canne", "canne_jeune", "chaume"], "mouille": ["pre_vert", "hautes", "mortes", "clairsemee", "canne", "canne_jeune", "chaume"], "iles": ["pre_vert", "hautes"],
+  "faubourgs": ["ras_vert", "marguerites", "canne", "canne_jeune", "chaume"], "industrie": ["ras_vert", "canne", "canne_jeune", "chaume"], "champs": ["pre_vert", "hautes", "canne", "canne_jeune", "chaume"], "plage": ["pre_sec", "canne", "canne_jeune", "chaume"], "sec": ["pre_sec", "chaume"], "rouges": ["pre_sec"], "gorges": ["pre_sec"],
+  "pins": ["pre_vert", "lupins", "mortes", "sous_bois", "clairsemee", "chaume"], "monts": ["pre_sec", "mortes", "sous_bois", "clairsemee"], "geants": ["pre_vert", "mortes", "sous_bois", "clairsemee"],
   "fjords": ["pre_vert", "mortes", "sous_bois"], "alpin": ["ras_vert"], "ville": []
  }
 }

@@ -35,9 +35,17 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
 État le 28/12 à 6 h (`docs/OUTILS_MONDE.md`, dernières sections) :
 - **Campagne de `L_Monde`** : plantes, rochers et bâtiments provisoires remplacés par les maillages des quartiers ; herbe, fleurs et feuilles mortes autour du promeneur (greffon `VCHerbe`) ;
   arbres de fond des monts replantés et détaillés de près ; neige, roche et ombres du relief corrigées ; vues lointaines (2693) refaites. Vu en jeu sur onze vues fixes, 44 à 69 images/s.
-- **À vérifier** : marche, voiture, nuit et pluie dans cette campagne (vues fixes de jour seulement).
-- **À faire** : varier les maisons des faubourgs (mêmes modèles, mêmes couleurs), voie ferrée, ponts, wagons et quais encore provisoires, champs cultivés sans plantes, bord net de la route du fleuve.
-- **Forêt des géants (03)** : `en cours`, un agent, hors d'Unreal (`out/zones/03`).
+- **À faire** : voie ferrée, ponts, wagons et quais encore provisoires, bord net de la route du fleuve, peu de formes de maisons.
+- **Forêt des géants (03)** : la clairière des anciens, 11 passes hors d'Unreal, puis posée.
+
+État le 28/12 à 8 h (planches `out/vieux_carre/unreal/perf/{terrain_1,marche_2,nuit_3,pluie_2}/planche.jpg`) :
+- **Fait et vu en jeu** : Forêt des géants dans `L_Monde` (39 à 51 images/s), champs de canne et labours, façades des faubourgs variées, routes superposées des monts,
+  quatre départs de la grande carte dans le menu, essai de marche (34 points, aucune chute sous le terrain ; les arrêts sont des grilles, un garde-corps, une camionnette, des tombes, le tronc du chêne).
+- **Nuit et pluie** : la météo ne marchait pas dans `L_Monde` et la campagne était noire la nuit ; corrigé et vu en jeu (`nuit_3`, `pluie_2`). Nuit en ville non revue depuis.
+- **Visite dans le navigateur** : Prairies et Forêt des géants ajoutées, souris refaite (`docs/APERCU.md`). Capture de la souris à essayer dans un vrai navigateur.
+- **Défauts vus** : au delta, on entre dans le fleuve et l'eau est un polygone gris à bord net ; au lac des monts, paroi grise trop nette et quais collés dessus, maisons sur des socles de terre à pic ;
+  au village du bayou, marcher droit fait tomber à l'eau ; un point du bayou est sous un pont noir ; ombres de la Forêt des géants très noires et talus nus.
+- **Non essayés** : voiture, bateaux. **Migration des fichiers des cinq quartiers : à faire** (`docs/STRUCTURE.md`).
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 

@@ -25,6 +25,7 @@ static TAutoConsoleVariable<float> CVarDensite(TEXT("vc.HerbeDensite"), 1.f, TEX
 namespace
 {
 	constexpr double COTE = 50.0;                    // m, côté d'une case
+	constexpr double RANG = 0.38;                    // rad, sens des rangs des champs dans le monde (M_SocleSol)
 
 	uint32 Melange(uint32 X) { X ^= X >> 16; X *= 0x7feb352dU; X ^= X >> 15; X *= 0x846ca68bU; return X ^ (X >> 16); }
 	float Tire(uint32& G) { G = Melange(G + 0x9e3779b9U); return float(G >> 8) / 16777216.f; }
@@ -68,12 +69,26 @@ namespace
 			for (int32 j = 0; j < Nb; ++j) for (int32 i = 0; i < Nb; ++i)
 			{
 				uint32 G = Melange(uint32(C.X * Nb + i) * 73856093U ^ uint32(C.Y * Nb + j) * 19349663U ^ uint32(k + 1) * 83492791U);
-				const double X = X0 + (i + Tire(G)) * Q, Y = Y0 + (j + Tire(G)) * Q;
+				double X = X0 + (i + Tire(G)) * Q, Y = Y0 + (j + Tire(G)) * Q;
+				if (T.Rang > 0.f)
+				{
+					// rangs de M_SocleSol (unreal/scripts/socle.py) : droites du monde, tous les Rang m ; parcelles de 110 x 190 m, un passage de 4 m entre elles
+					const FVector W0 = P.Monde(X, Y, 0) / 100.0;
+					const double Cr = FMath::Cos(RANG), Sr = FMath::Sin(RANG), A = W0.X * Cr + W0.Y * Sr, B1 = -W0.X * Sr + W0.Y * Cr;
+					const double Pa = A / 110.0, Pb = B1 / 190.0;
+					if (FMath::Abs(FMath::Frac(Pa) - 0.5) * 110.0 > 53.0 || FMath::Abs(FMath::Frac(Pb) - 0.5) * 190.0 > 93.0) continue;
+					uint32 Gp = Melange(uint32(FMath::FloorToInt(Pa)) * 2654435761U ^ uint32(FMath::FloorToInt(Pb)) * 1597334677U);
+					const float Part = Tire(Gp);
+					if (Part < T.Part0 || Part >= T.Part1) continue;
+					const double D = (FMath::RoundToDouble(A / T.Rang) - A / T.Rang) * T.Rang;
+					const FVector2D V = P.Carte(FVector((W0.X + D * Cr) * 100.0, (W0.Y + D * Sr) * 100.0, 0));
+					X = V.X; Y = V.Y;
+				}
 				const float W = B->Poids(T.Couche, X, Y);
 				if (W < 0.03f) { continue; }
 				// le milieu, lu à quelques mètres près : les frontières se mêlent
 				const double Mx = FMath::Clamp(X + (Tire(G) - 0.5) * 24, B->X, B->X + P.Taille), My = FMath::Clamp(Y + (Tire(G) - 0.5) * 24, B->Y, B->Y + P.Taille);
-				const int32 M = B->Octet(2, FMath::Clamp(FMath::RoundToInt((Mx - B->X) / B->Pas), 0, B->N - 1), FMath::Clamp(FMath::RoundToInt((My - B->Y) / B->Pas), 0, B->N - 1));
+				const int32 M = B->Octet(3, FMath::Clamp(FMath::RoundToInt((Mx - B->X) / B->Pas), 0, B->N - 1), FMath::Clamp(FMath::RoundToInt((My - B->Y) / B->Pas), 0, B->N - 1));
 				if (!P.Milieux.IsValidIndex(M) || !P.Milieux[M].Contains(k)) continue;
 				const float D1 = 17.3f * k;
 				const float Bruit = FMath::PerlinNoise2D(FVector2D(X / 23.0 + D1, Y / 23.0)) + 0.6f * FMath::PerlinNoise2D(FVector2D(X / 6.1, Y / 6.1 + D1));
@@ -86,7 +101,7 @@ namespace
 				const double Cs = FMath::Cos(-Cap), Sn = FMath::Sin(-Cap);
 				const FVector Nm = FVector(-(Cs * Px - Sn * Py), (Sn * Px + Cs * Py), 1.0).GetSafeNormal();
 				const float Couche = T.Couche == 1 && T.Loin.Num() == 0 ? 1.f : 0.6f;          // les feuilles mortes épousent la pente, l'herbe se redresse
-				const FQuat Rot = FQuat::FindBetweenNormals(FVector::UpVector, FMath::Lerp(FVector::UpVector, Nm, Couche).GetSafeNormal()) * FQuat(FVector::UpVector, Tire(G) * TWO_PI);
+				const FQuat Rot = FQuat::FindBetweenNormals(FVector::UpVector, FMath::Lerp(FVector::UpVector, Nm, Couche).GetSafeNormal()) * FQuat(FVector::UpVector, T.Rang > 0.f ? RANG + (Tire(G) > 0.5f ? UE_PI : 0.f) : Tire(G) * TWO_PI);
 				const float Ech = FMath::Lerp(T.Emin, T.Emax, Tire(G)) * FMath::Lerp(0.75f, 1.1f, FMath::Clamp(0.5f + 0.8f * Bruit, 0.f, 1.f));
 				const int32 V = FMath::Min(int32(Tire(G) * Lots.Num()), Lots.Num() - 1);
 				Lots[V].T.Emplace(Rot, P.Monde(X, Y, Zs - 0.02) - R->Centre, FVector(Ech));
@@ -110,7 +125,7 @@ void FVCHerbeBloc::Charger()
 	bLu = true;
 	TArray<uint8> Z;
 	TArray<uint8> Clair;
-	Clair.SetNumUninitialized(5 * N * N);
+	Clair.SetNumUninitialized(6 * N * N);
 	if (FFileHelper::LoadFileToArray(Z, *Fichier) && FCompression::UncompressMemory(NAME_Zlib, Clair.GetData(), Clair.Num(), Z.GetData(), Z.Num())) D = MoveTemp(Clair);
 	else { UE_LOG(LogVCHerbe, Warning, TEXT("illisible : %s"), *Fichier); }
 }
@@ -182,7 +197,10 @@ bool UVCHerbeSousSysteme::LirePlan()
 		FVCHerbeTapis T;
 		for (const TSharedPtr<FJsonValue>& V : Q->GetArrayField(TEXT("pres"))) T.Pres.Add(V->AsString());
 		for (const TSharedPtr<FJsonValue>& V : Q->GetArrayField(TEXT("loin"))) T.Loin.Add(V->AsString());
-		T.Couche = Q->GetStringField(TEXT("sur")) == TEXT("litiere") ? 1 : 0;
+		T.Couche = Q->GetStringField(TEXT("sur")) == TEXT("litiere") ? 1 : Q->GetStringField(TEXT("sur")) == TEXT("culture") ? 2 : 0;
+		double Rm = 0.0; const TArray<TSharedPtr<FJsonValue>>* Pc;
+		if (Q->TryGetNumberField(TEXT("rang_m"), Rm)) T.Rang = float(Rm);
+		if (Q->TryGetArrayField(TEXT("parcelles"), Pc) && Pc->Num() == 2) { T.Part0 = float((*Pc)[0]->AsNumber()); T.Part1 = float((*Pc)[1]->AsNumber()); }
 		T.Densite = float(Q->GetNumberField(TEXT("densite"))); T.Taches = float(Q->GetNumberField(TEXT("taches")));
 		T.Emin = float(Q->GetArrayField(TEXT("echelle"))[0]->AsNumber()); T.Emax = float(Q->GetArrayField(TEXT("echelle"))[1]->AsNumber());
 		const TSharedPtr<FJsonObject>* M;
