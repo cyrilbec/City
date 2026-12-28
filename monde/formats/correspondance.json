@@ -13,7 +13,11 @@
   "transversales": "traces",
   "vitesse_tram": "vehicules",
   "tram": "vehicules",
-  "depart": "depart"
+  "depart": "depart",
+  "copies_monde": "poses",
+  "boites_monde": "collisions",
+  "boites_hors_monde": "propre",
+  "degage": "propre"
  },
  "unreal/VieuxCarre/Data/fleuve/fleuve.json": {
   "matiere_sol": "propre",

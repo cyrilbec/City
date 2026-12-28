@@ -88,6 +88,7 @@ class Socle:
         s.monde = json.loads((Path(carte) / "monde.json").read_text(encoding="utf-8"))
         z = np.load(Path(carte) / "monde.npz")
         s.h, s.eau, s.genre = z["h"], z["eau"], z["genre"]
+        s.genre_pres = s.genre[tuple(ndi.distance_transform_edt(s.genre == 0, return_distances=False, return_indices=True))]
         s.sol_rgb, s.milieu, s.neige = z["sol"], z["milieu"], z["neige"]
         s.veg, s.bati = z["veg"].astype(np.float64), z["bati"].astype(np.float64)
         s.X0, s.Y0 = s.monde["boite"][:2]
@@ -998,9 +999,8 @@ class Socle:
         if not cases.any():
             return None
         i, j = s.gi(Xc, Yc)
-        genre = ndi.map_coordinates(s.genre, [i, j], order=0, mode="nearest")
-        pres = ndi.grey_dilation(ndi.map_coordinates(s.genre, [i, j], order=0, mode="nearest"), size=3)
-        genre = np.where(genre == 0, np.maximum(pres, 1), genre).astype(np.uint8)
+        # le genre de l'eau la plus proche : là où un quartier a élargi l'eau, la carte n'en donne pas (0), et l'on prenait celui des lacs
+        genre = ndi.map_coordinates(s.genre_pres, [i, j], order=0, mode="nearest").astype(np.uint8)
         return np.round(s.lin(s.niveau, X, Y) * 100).astype(np.int32), np.where(cases, genre, 0).astype(np.uint8)
 
     def categories(s):
