@@ -1,7 +1,7 @@
 # Zones naturelles dans Unreal
 
 Importeur commun à toutes les zones naturelles, en Python d'éditeur, sans C++. La zone est un paramètre (`VC_NATURE_ZONE`, `--zone`) : aucun code propre à une zone.
-Fait pour la zone 09 « Prairies fleuries » : carte d'essai `/Game/Nature/L_Prairies`. **Rien n'est posé dans `L_Monde`** (voir la dernière section).
+Fait pour la zone 09 « Prairies fleuries » : carte d'essai `/Game/Nature/L_Prairies`. Posée dans `L_Monde` le 28/12 (voir la dernière section).
 
 ## Chaîne
 
@@ -64,32 +64,19 @@ Coût mesuré avant réglage : ombres portées 6 à 7 ms (le premier poste). Car
 - Grappes de monarques : aplats orange vus de loin ; ni vol ni battement d'ailes. Pas de chiens de prairie, de bisons ni d'oiseaux, pas de sons.
 - De près : brins très fins, feuilles mortes en petits carrés (géométrie des modèles, la même que dans Blender).
 
-## Pose dans `L_Monde` (préparée, NON exécutée, aucun code écrit pour elle)
+## Pose dans `L_Monde` (faite le 28/12 pour la zone 09, 3 min)
 
-La carte d'essai a les mêmes coordonnées que `L_Monde` : positions et acteurs sont les mêmes.
+```bash
+python tools/nature/poser.py 09 --a-blanc     # ce qui sera fait
+python tools/nature/poser.py 09               # sauvegarde, socle (6 blocs), puis plantes et ouvrages
+MSYS_NO_PATHCONV=1 python unreal/scripts/nature_vues.py monde_1 --mesure --carte /Game/Monde/L_Monde     # images et mesures (Git Bash : garder la variable)
+```
 
-**1. Copies provisoires du socle à retirer** dans la boîte du secteur (zone 09 : x -2430 à -1830, y -1220 à -720 ; blocs M17, M18, N17, N18, comptage du 28/12) :
+- La fiche `nature/unreal.json` porte `monde` : `actif`, et `remplace`, les modèles du socle que la zone remplace dans sa boîte. `socle.py` la lit (`zones_naturelles`) :
+  il ne pose pas ces modèles et met `MI_NatSol` sur les blocs touchés. L'empreinte de ces blocs contient la fiche : une mise à jour du socle garde donc la zone.
+- L'étape `monde` de `nature.py` retire les acteurs `nature_<nn>_*` puis les repose (tous les lots sauf `fond_essai`). Les versions lointaines des arbres restent toujours chargées.
+- `M_NatSol` est une copie de `M_SocleSol` : après un changement de celle-ci, `VC_NATURE=materiaux VC_FORCER_MAT=M_NatSol`.
+- Si le relief change sous le secteur, refaire `nature_zone.py` puis toute la chaîne (les copies ont leur hauteur en dur).
 
-| Modèle | copies de `poses.json` | de `vegetation.json` (`sous_etage_*`) |
-|---|---|---|
-| coreopsis, rudbeckie, lupin, marguerite | 322, 339, 326, 338 | 258, 239, 162, 113 |
-| sauge, rose (conseillé : arbustes en doublon) | 45, 0 | 71, 23 |
-
-À garder : rochers (9), arbres morts (3), et les arbres du socle (4 chênes, 7 genévriers, 1 pin, 1 bouleau) sauf s'ils chevauchent un arbre du secteur (à regarder après la pose).
-
-**2. Acteurs à ajouter**, étiquetés `nature_<bloc>_<genre>_<modèle>` (le préfixe `socle_<bloc>_` est à éviter : `efface_blocs` les retirerait) :
-les lots de `pose.json` de genre `copies`, `rameaux`, `bande`, `accotement`, `monarques`, `fond` (**pas `fond_essai`**, le paysage hors zone de la carte d'essai) ;
-les trois ouvrages de `ue/ouvrages/` ; `MI_NatSol` sur les `socle_<bloc>_terrain` dont la boîte touche `emprise_sol` (L17, L18, M17, M18, N17, N18).
-Pas de ciel, de lumière ni de terrain : ceux de `L_Monde` restent. En World Partition : `enable_auto_lod_generation` faux pour l'herbe et les fleurs, vrai pour les arbres ;
-`is_spatially_loaded` laissé vrai.
-
-Code à écrire (étape `monde` de `nature.py`) : charger `/Game/Monde/L_Monde` et la région autour du secteur, retirer les anciens acteurs `nature_*` (comme `socle.supprime_acteurs`),
-retirer des HISM `socle_<bloc>_<modèle>` les copies du tableau qui sont dans la boîte (vider puis remettre les autres), puis `pose_ouvrages` et `pose_lots` tels quels.
-
-**3. Après une mise à jour du socle** : `socle.py` ne repose que les blocs dont l'empreinte a changé ; il remet alors les copies provisoires et `M_SocleSol`, et ne touche pas
-aux acteurs `nature_*`. Relancer l'étape `monde` après chaque `socle.py` (elle doit être idempotente). Pour que le socle le fasse seul, il faudrait un filtre dans
-`socle.pose_bloc` (boîtes des zones naturelles et modèles à ne pas poser) : modification de `socle.py`, à décider.
-
-Si le relief change sous le secteur, refaire d'abord `nature_zone.py` puis toute la chaîne (les copies ont leur hauteur en dur).
-
-À vérifier à la première pose : images/s en jeu avec la foule et le reste du monde, temps de chargement des blocs (environ 1,7 million de copies, carte d'essai de 260 Mo).
+Mesures dans `L_Monde` (3440x1440, préréglage 1) : arrivée 46, sous le chêne 44, fleurs 50, mare 49, piste 51, vue haute 48, sentier 47 images/s ; mémoire vidéo 8,7 Go au plus.
+Le trait sombre entre deux blocs se voit aussi dans `L_Monde`, de haut seulement.

@@ -42,7 +42,7 @@ def main():
     perf.PERF = d / "unreal" / "perf"
     args = argparse.Namespace(variantes=a.variantes, lieu=[], lieux=",".join(noms), preset=a.preset, cvar=a.cvar, regle=[], fin=[], duree=10 if a.mesure else 1.5,
                               pose=8 if a.mesure else 10, capture=True, csv=False, trace=False, exe=False, carte=carte, fenetre=False,
-                              res="3440x1440" if a.mesure else "1600x900", arg=[], limite=900)
+                              res="3440x1440" if a.mesure else "1600x900", arg=["-VCSansMenu"], limite=900)
     perf.lance(a.nom, args)
     dossier = d / "unreal" / a.nom
     dossier.mkdir(parents=True, exist_ok=True)

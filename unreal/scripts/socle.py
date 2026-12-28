@@ -594,8 +594,38 @@ def efface_blocs(ids, zones=()):
     return supprime_acteurs(NIVEAU, lambda d: not str(d.get_editor_property("label")).startswith(voulus))
 
 
+def zones_naturelles():
+    """Zones naturelles posées par nature.py : ce que chacune remplace dans le socle (« monde » de monde/zones/<nn>_*/nature/unreal.json).
+    -> [dict(zone, boite, emprise, modeles, sol)] ; boîtes en mètres de la carte."""
+    if ZONES_NAT:
+        return ZONES_NAT[0]
+    L = []
+    for f in sorted((RACINE / "monde" / "zones").glob("*/nature/unreal.json")):
+        m, num = lire(f).get("monde", {}), f.parent.parent.name[:2]
+        pose = lire(RACINE / "out" / "zones" / num / "ue" / "pose" / "pose.json")
+        sol = f"/Game/Nature/Z{num}/MI_NatSol"
+        if m.get("actif") and pose and EAL.does_asset_exist(sol):
+            L.append(dict(zone=num, boite=pose["boite"], emprise=pose["emprise_sol"], modeles=sorted(m.get("remplace", [])), sol=sol))
+    ZONES_NAT.append(L)
+    return L
+
+
+ZONES_NAT = []
+
+
+def nature_du_bloc(ident):
+    """Zones naturelles qui touchent ce bloc."""
+    x0, y0, x1, y1 = MAN["blocs"][ident]["boite"]
+    return [z for z in zones_naturelles() if x1 > z["emprise"][0] and x0 < z["emprise"][2] and y1 > z["emprise"][1] and y0 < z["emprise"][3]]
+
+
+def remplace(zones, modele, x, y):
+    return any(modele in z["modeles"] and z["boite"][0] <= x <= z["boite"][2] and z["boite"][1] <= y <= z["boite"][3] for z in zones)
+
+
 def pose_bloc(ident):
     b = MAN["blocs"][ident]
+    nature = nature_du_bloc(ident)
     d = SOCLE / "blocs" / ident
     x0, y0, x1, y1 = b["boite"]
     n = 0
@@ -608,7 +638,7 @@ def pose_bloc(ident):
         a = objet(mesh, ue(x0, y0, 0), cap_ue(0.0))
         toujours_charge(a)                             # le relief et l'eau se voient de loin ; Nanite en fait les niveaux de détail
         if partie == "terrain":
-            a.static_mesh_component.set_material(0, unreal.load_asset(MAT + "/M_SocleSol"))
+            a.static_mesh_component.set_material(0, unreal.load_asset(nature[0]["sol"] if nature else MAT + "/M_SocleSol"))
         if partie == "eau":
             comp = a.static_mesh_component
             comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
@@ -630,11 +660,15 @@ def pose_bloc(ident):
             continue
         T = []
         for x, y, z, cap, a_, b_, c_ in grp["poses"]:
+            if remplace(nature, modele, x, y):
+                continue
             if grp["mode"] == "dim":
                 ech = unreal.Vector(a_ / e["dim"][0], b_ / e["dim"][1], c_ / e["dim"][2])
             else:
                 ech = unreal.Vector(a_, a_, a_)
             T.append((ue(x, y, z), cap_ue(cap), ech))
+        if not T:
+            continue
         # vues lointaines : bâtiments, ouvrages et arbres d'au moins 6 m ; le reste disparaît à la distance de chargement
         loin = e["categorie"] in ("bati", "ouvrage", "public") and e["dim"][2] >= 2.0 or e["categorie"] == "vegetation" and e["dim"][2] >= 6.0
         instances(ident, nom, mesh, T, collision=e["collision"] and not nom.startswith("sous_etage"), lointain=loin)
@@ -652,6 +686,9 @@ def empreintes_de(ident):
     e = dict(MAN["blocs"][ident]["empreintes"])
     for k in ("vie", "sons", "lumieres", "lignes"):                 # données seules : pas d'acteur à refaire
         e.pop(k, None)
+    nature = nature_du_bloc(ident)
+    if nature:                                                      # la zone change ce qu'elle remplace : le bloc est reposé
+        e["nature"] = json.dumps(nature, sort_keys=True)
     return e
 
 
@@ -938,4 +975,5 @@ def main():
     log("fini,", len(ECHECS), "échecs")
 
 
-main()
+if __name__ == "__main__":
+    main()

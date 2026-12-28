@@ -1,5 +1,9 @@
 {
- "_": "Retouches propres à la zone pour unreal/scripts/nature.py (tout est facultatif). lumiere : soleil_hauteur, soleil_azimut_carte, exposition, brume, nuages {base_km, epaisseur_km, parametres} ; matieres {emplacement : {paramètre : valeur}} ; modeles {nom : {ez, grossir_loin}} ; accotement {de, a, pas, terre_min, echelle, modeles}.",
+ "_": "Retouches propres à la zone pour unreal/scripts/nature.py (tout est facultatif). monde : zone posée dans la grande carte, et modèles du socle qu'elle remplace dans sa boîte. lumiere : soleil_hauteur, soleil_azimut_carte, exposition, brume, nuages {base_km, epaisseur_km, parametres} ; matieres {emplacement : {paramètre : valeur}} ; modeles {nom : {ez, grossir_loin}} ; accotement {de, a, pas, terre_min, echelle, modeles}.",
+ "monde": {
+  "actif": true,
+  "remplace": ["coreopsis", "rudbeckie", "lupin", "marguerite", "sauge", "rose", "genevrier", "pin_haut", "chene", "bouleau", "arbre_mort"]
+ },
  "lumiere": {
   "brume": 0.0038,
   "soleil_hauteur": 46.0,

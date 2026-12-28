@@ -3,10 +3,10 @@
     python tools/nature/pour_unreal.py <secteur.json>                       (copies et sol, Python ordinaire)
     blender -b --factory-startup -P tools/nature/export_ouvrages.py -- <secteur.json>     (piste, fils, mare)
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/nature.py -AllowCommandletRendering
-    VC_NATURE=materiaux,maillages,niveau (défaut : tout) ; VC_NATURE_ZONE=09 ; VC_FORCER_MAT=1 (ou M_NatPlante,...) : refaire les maîtres.
+    VC_NATURE=materiaux,maillages,niveau (défaut) ou monde (grande carte, après socle.py) ; VC_NATURE_ZONE=09 ; VC_FORCER_MAT=1 (ou M_NatPlante,...) : refaire les maîtres.
 
 Sous out/verrous/verrou_ue. Incrémental : un maillage n'est réimporté que si son FBX a changé (<sortie>/ue/importes.json).
-N'écrit que dans /Game/Nature ; lit /Game/Monde (terrain, eaux, matières du socle) sans le modifier.
+N'écrit que dans /Game/Nature (sauf l'étape monde : acteurs nature_* de L_Monde) ; lit /Game/Monde (terrain, eaux, matières du socle) sans le modifier.
 Le niveau d'essai est dans les mêmes coordonnées que L_Monde : les mêmes acteurs s'y poseront (docs/NATURE_UNREAL.md)."""
 import json
 import math
@@ -470,7 +470,7 @@ def bp_instances():
     return bp
 
 
-def groupe(etiquette, dossier, mesh, transforms, debut=0, fin=0, ombre=True, couvert=False, solide=False, vent_loin=VENT_LOIN, rayons=True):
+def groupe(etiquette, dossier, mesh, transforms, debut=0, fin=0, ombre=True, couvert=False, solide=False, vent_loin=VENT_LOIN, rayons=True, toujours=False):
     """Un acteur à copies : mesh visible entre debut et fin cm (fin 0 : sans limite). transforms : (x, y, z, rotation, échelle)."""
     n = len(transforms)
     cx, cy, cz = (sum(t[0][k] for t in transforms) / n for k in range(3))
@@ -480,6 +480,8 @@ def groupe(etiquette, dossier, mesh, transforms, debut=0, fin=0, ombre=True, cou
     a.root_component.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     comp().set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     a.set_editor_property("enable_auto_lod_generation", False)
+    if toujours:                                 # grande carte : reste chargé au-delà de la portée des blocs (384 m)
+        a.set_editor_property("is_spatially_loaded", False)
     comp().set_static_mesh(mesh)
     if solide:
         comp().set_collision_profile_name("BlockAll")
@@ -550,7 +552,7 @@ def pose_lots(genres, prefixe):
         dossier = f"{prefixe}/{bloc}"
         L = []
         if genre.startswith("fond"):
-            L.append((et, loin_mesh or m, dict(ombre=True, vent_loin=0)))
+            L.append((et, loin_mesh or m, dict(ombre=True, vent_loin=0, toujours=True)))
         elif genre == "rameaux":
             L.append((et, m, dict(fin=proche, couvert=False, rayons=False)))
         elif couvert:
@@ -565,7 +567,7 @@ def pose_lots(genres, prefixe):
         else:
             L.append((et, m, dict(fin=proche, solide=solide)))
         if not genre.startswith("fond") and genre != "rameaux" and loin_mesh and fin > proche:
-            L.append((et + "_loin", loin_mesh, dict(debut=proche, fin=fin, ombre=not couvert, couvert=couvert, vent_loin=0)))
+            L.append((et + "_loin", loin_mesh, dict(debut=proche, fin=fin, ombre=not couvert, couvert=couvert, vent_loin=0, toujours=nom.startswith(ARBRES))))
         for etq, me, kw in L:
             Te = T
             if etq.endswith("_loin") and couvert and fleur:          # de loin, des corolles d'un pixel disparaissent dans l'herbe
@@ -604,11 +606,11 @@ def pose_ouvrages(prefixe):
 
 
 def socle_fonctions(R):
-    """ue() et cap_ue() de socle.py, sans importer ce module (qui lance main())."""
-    src = (RACINE / "unreal" / "scripts" / "socle.py").read_text(encoding="utf-8")
-    esp = {"unreal": unreal, "math": math, "R": R}
-    exec(src[src.index("def ue(x, y, z)"):src.index("# ------------------------------------------------------------------ matériaux simples")], esp)
-    return esp
+    """ue() et cap_ue() de socle.py, après avoir vérifié que le secteur a été calculé dans le même repère."""
+    import socle
+    if any(abs(a - b) > 1e-6 for k in ("c_carte", "c_ville") for a, b in zip(socle.R[k], R[k])) or abs(socle.R["theta"] - R["theta"]) > 1e-9:
+        raise RuntimeError("le repère de la grande carte a changé : relancer tools/nature/pour_unreal.py")
+    return dict(ue=socle.ue, cap_ue=socle.cap_ue)
 
 
 def pose_terrain():
@@ -714,6 +716,20 @@ def niveau():
     w.get_world_settings().set_editor_property("kill_z", -100000.0)
     les.save_current_level()
     log("niveau", CARTE, "enregistré")
+
+
+def monde():
+    """La zone dans la grande carte : ses acteurs (nature_<nn>_*) sont retirés puis reposés. Le sol et le retrait des plantes provisoires
+    sont faits par socle.py, qui lit « monde » dans la fiche de la zone : le lancer d'abord (VC_SOCLE=niveau)."""
+    import socle
+    prefixe = "nature_" + ZONE
+    n = socle.supprime_acteurs(socle.NIVEAU, lambda d: not str(d.get_editor_property("label")).startswith(prefixe + "_"))
+    log("anciens acteurs retirés :", n)
+    pose_ouvrages(prefixe)
+    na, nc = pose_lots(("copies", "rameaux", "bande", "accotement", "monarques", "fond"), prefixe)
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
+    unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    log("grande carte :", nc, "copies en", na, "acteurs")
 
 
 if __name__ == "__main__":
