@@ -219,6 +219,13 @@ ne pas le corriger à la main. Sur sa propre carte, rien ne change. **La carte s
 Depuis le 27/12 (M4a), le terrain n'est mis au sol de la ville que sous la ville et sous les zones à grille (`sol`) ; sous une zone plate (l'avenue) il
 reste à `z - creux`, au lieu de tomber à -0,6 m.
 
+**Sol chargé après la pose** : dans `L_Monde`, les pièces du sol d'un quartier arrivent à l'approche, après que le greffon a posé voitures et marcheurs ;
+un rayon lancé à la pose touche alors le terrain de la carte, `creux` mètres plus bas. `VCZones::SolCharge` dit si le vrai sol est là, et `Recaler`
+(`VCFleuve`, `VCMontagne`) remet le tout dessus une fois par seconde. À reprendre dans tout nouveau greffon qui cherche le sol par un rayon.
+
+**Import dans Unreal** : `python tools/import_monde.py --zones <zones> --a-blanc`, puis sans `--a-blanc` (sauvegarde, étapes reprises après un arrêt,
+captures avant et après).
+
 Après un changement de la fiche : `python tools/socle.py --a-blanc`, puis, au moment de l'import, `python tools/structure.py zones-unreal` et `python tools/socle.py --unreal`.
 Le ciel, l'heure et la météo sont ceux de la ville ; une zone ne garde que ses lampes et ses scènes. Voyage rapide : le menu reste dans `L_Monde` pour les zones posées.
 

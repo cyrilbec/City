@@ -22,6 +22,16 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
    autour du chêne aux monarques, hors d'Unreal, par un générateur commun aux futures zones ; importée après les quartiers existants.
 7. Au matin : ce qui est fait, ce qui est moins bien, images, commande pour essayer.
 
+État le 28/12 à 2 h :
+- **Points 1, 2 (sauf les monts) et 3 : faits.** Garden District, route du fleuve et village du bayou sont dans `L_Monde`, vus en jeu
+  (`out/migration/import/avant_apres.jpg`), sans régression vue sur leurs cartes à part. Visite dans le navigateur : `docs/APERCU.md`.
+- **Monts** : recomposés, cascade, chapelle et lac acceptés sur images ; import en cours. Moins bien qu'avant : torrent en marches au lieu du ruisseau
+  en sous-bois, panorama de la crête fermé par les arbres, berge rocheuse derrière la cabane. Pas de route carrossable jusqu'au quartier.
+- Corrigé dans le code, **à revoir en jeu** : eau bleue au bord du bayou, voitures et marcheurs enfoncés, départs du menu (fleuve et monts).
+- Restent, vus dans `L_Monde` : arbres et maisons provisoires à facettes entre les quartiers (certains touchent la lisière du bayou), bord trop net
+  de la route du fleuve, `SM_fv_sol_loin` inutilisé, deux mannequins gris sur la berge de la ville.
+- **Prairies fleuries (09)** : en cours, hors d'Unreal.
+
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 
 Dans l’ordre, un lot commité avant le suivant ; au moins 4 passes partout ; aucun téléchargement, aucune arme (la session « armes » s’en charge), pas de production en masse.
