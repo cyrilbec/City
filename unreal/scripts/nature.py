@@ -23,6 +23,7 @@ RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
 import import_maillage as IM  # noqa: E402
 import graphe_mat  # noqa: E402
+import parois  # noqa: E402
 from graphe_mat import ECHECS, Graphe, X, fini  # noqa: E402
 
 ENV = os.environ
@@ -49,8 +50,10 @@ MODELES = {"nat_couchee_a": dict(ez=.4)}
 FIN = 100_000_000               # « toujours affiché » (une distance de fin est nécessaire pour qu'une distance de début agisse)
 # arbres et objets qu'on heurte (le reste se traverse)
 SOLIDES = ("nat_chene", "nat_peuplier", "nat_piquet", "nat_poteau", "nat_caillou", "nat_butte",
-           "nat_sequoia", "nat_cepee", "nat_tronc_creux", "nat_souche", "nat_grume", "nat_roc")
-ARBRES = ("nat_chene", "nat_peuplier", "nat_aubepine", "nat_sumac", "nat_sequoia", "nat_cepee", "nat_erable")
+           "nat_sequoia", "nat_cepee", "nat_tronc_creux", "nat_souche", "nat_grume", "nat_roc", "nat_gres", "nat_genevrier", "nat_josue")
+ARBRES = ("nat_chene", "nat_peuplier", "nat_aubepine", "nat_sumac", "nat_sequoia", "nat_cepee", "nat_erable",
+          "nat_genevrier", "nat_josue")
+REPERES = ("nat_gres_arche", "nat_gres_cheminee")      # vus de très loin : toujours chargés, maillage de repli plus fin
 
 
 def log(*a):
@@ -96,7 +99,9 @@ def photos():
                             solC="montagne/textures/aerial_grass_rock/diff.jpg",
                             terreC="montagne/textures/rocky_trail_02/diff.jpg", terreN="montagne/textures/rocky_trail_02/nor_dx.jpg",
                             ecorceC="montagne/textures/bark_brown_02/diff.jpg", ecorceN="montagne/textures/bark_brown_02/nor_dx.jpg",
-                            boisC="montagne/textures/wood_planks_grey/diff.jpg", boisN="montagne/textures/wood_planks_grey/nor_dx.jpg").items():
+                            boisC="montagne/textures/wood_planks_grey/diff.jpg", boisN="montagne/textures/wood_planks_grey/nor_dx.jpg",
+                            rocheC="montagne/textures/rock_face_03/diff.jpg", rocheN="montagne/textures/rock_face_03/nor_dx.jpg",
+                            sableC="bayou/textures/damp_sand/diff.jpg", sableN="bayou/textures/damp_sand/nor_dx.jpg").items():
         f = RACINE / "assets" / chemin
         if not f.exists():
             res[cle] = "/Engine/EngineMaterials/DefaultNormal" if cle.endswith("N") else "/Engine/EngineResources/WhiteSquareTexture"
@@ -162,6 +167,45 @@ def maitre_terre():
     g.sortie("base", g.colsommet() * k)
     g.sortie("rug", .95)
     g.sortie("specular", .1)
+    return fini(m)
+
+
+PROJETE = """float3 w=pow(abs(N), 4); w/=dot(w, 1);
+const float3 L=float3(.2126,.7152,.0722);
+float a=dot(float3(dot(AX,L),dot(AY,L),dot(AZ,L)), w)/Moy, b=dot(float3(dot(BX,L),dot(BY,L),dot(BZ,L)), w)/Moy;
+float lit=s.n(float2((P.x+P.y*.7)*.004, P.z*.11))*.6+s.n(float2((P.x-P.y)*.006, P.z*.27))*.4;
+return C*lerp(1, a, K.x)*lerp(1, b, K.y)*lerp(1, lerp(.70, 1.18, smoothstep(.25,.75,lit)), K.z)*Clair;"""
+PROJETE_N = """float3 w=pow(abs(N), 4); w/=dot(w, 1);
+float3 d=w.x*float3(0,AX.xy)+w.y*float3(AY.x,0,AY.y)+w.z*float3(AZ.xy,0);
+float3 e=w.x*float3(0,BX.xy)+w.y*float3(BY.x,0,BY.y)+w.z*float3(BZ.xy,0);
+float h=P.z*.11, c=(P.x+P.y*.7)*.004;                       // lits du grès : le relief suit la même ondulation que la couleur
+float g=(s.n(float2(c, h+.12))-s.n(float2(c, h-.12)))*Lits*(1-abs(N.z));
+return normalize(N+d*Fa+e*Fb+float3(0,0,-g));"""
+
+
+def maitre_projete():
+    """Roche, sable : la couleur du sommet, modulée par une photo projetée selon les trois axes du monde, à deux échelles (sans UV)."""
+    t = photos()
+    m, g = nouveau("M_NatProjete", tangent_space_normal=False)
+    WP = g.poswm()
+    N = X(g, g.n(unreal.MaterialExpressionVertexNormalWS))
+    plans = dict(X=g.app(WP.y, WP.z), Y=g.app(WP.x, WP.z), Z=g.app(WP.x, WP.y))
+    ta, tb = g.sp("TailleA", 460.0), g.sp("TailleB", 130.0)
+
+    def six(nom, defaut, genre):
+        r = {}
+        for e, taille in (("A", ta), ("B", tb)):
+            for k, uv in plans.items():
+                r[e + k] = g.tex(nom, defaut, genre, uv / taille)
+                r[e + k].e.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+        return r
+
+    lits = g.sp("Lits", 1.0)
+    k = g.app(g.app(g.sp("ForceA", .8), g.sp("ForceB", .75)), lits)
+    g.sortie("base", g.custom(BRUIT + PROJETE, dict(six("TexC", t["rocheC"], "color"), N=N, P=WP, C=g.colsommet(), Moy=g.sp("Moyenne", .158), K=k, Clair=g.sp("Clair", 1.0)), 3, "projete"))
+    g.sortie("rug", g.sp("Rugosite", .92))
+    g.sortie("specular", .15)
+    g.sortie("normal", g.custom(BRUIT + PROJETE_N, dict(six("TexN", t["rocheN"], "normal"), N=N, P=WP, Lits=lits, Fa=g.sp("ReliefA", 1.0), Fb=g.sp("ReliefB", .9)), 3, "projete_n"))
     return fini(m)
 
 
@@ -232,10 +276,10 @@ float caillou=smoothstep(.34,.66, s.n(P.xy*.155))*.6+smoothstep(.36,.64, s.n(P.x
 c*=lerp(1.0, .66+.70*caillou, terre*pres);                  // gravillons clairs et creux sombres sur la terre
 c=lerp(c, dot(c,LUM).xxx, .12*terre)*lerp(1.0, .88, terre);
 float2 bord=min(UV.zw-E.xy, E.zw-UV.zw);
-return lerp(Base, c*Clair, saturate(min(bord.x,bord.y)/40));"""
+return lerp(Base, c*Clair, saturate(min(bord.x,bord.y)/40)*smoothstep(.62,.80,VN.z));       // sur une paroi, la roche du socle reste"""
 
 SOL_RELIEF = """float2 bord=min(UV.zw-E.xy, E.zw-UV.zw);
-float k=saturate(min(bord.x,bord.y)/40)*(1-saturate((length(CP-P)-800)/3200));
+float k=saturate(min(bord.x,bord.y)/40)*(1-saturate((length(CP-P)-800)/3200))*smoothstep(.62,.80,VN.z);
 float2 n=lerp(NH.xy*.9, NT.xy*1.8, Terre)*k;
 return normalize(float3(N.xy+n, N.z));"""
 
@@ -248,11 +292,14 @@ def maitre_sol():
     if not EAL.duplicate_asset(f"{MONDE}/Materiaux/M_SocleSol", ch):
         raise RuntimeError("M_SocleSol introuvable : la grande carte n'est pas importée")
     m = unreal.load_asset(ch)
+    t = photos()
+    if not parois.deja(m):                                           # grande carte importée avant que ses falaises n'aient leur roche
+        parois.habille(m, t["rocheC"], t["rocheN"])
     base = MEL.get_material_property_input_node(m, unreal.MaterialProperty.MP_BASE_COLOR)
     sortie_base = MEL.get_material_property_input_node_output_name(m, unreal.MaterialProperty.MP_BASE_COLOR)
     g = Graphe(m)
-    g.k = 400                                                        # à droite des nœuds d'origine
-    t = photos()
+    g.k = 1600                                                       # à droite des nœuds d'origine
+    VN = X(g, g.n(unreal.MaterialExpressionVertexNormalWS))
     blanc = "/Engine/EngineResources/WhiteSquareTexture"
     WP = g.poswm()
     CP = X(g, g.n(unreal.MaterialExpressionCameraPositionWS))
@@ -264,16 +311,15 @@ def maitre_sol():
     ech = lambda nom, ch_, taille: g.tex(nom, ch_, "color", g.app(WP.x, WP.y) / (taille * 100.0))
     c = g.custom(SOL_COULEUR, dict(Base=X(g, base, sortie_base), A=A, B=B, Terre=ta, G=ech("G", t["solC"], 3.1), T=ech("T", t["terreC"], 2.4),
                                    H1=ech("H1", t["herbeC"], 1.9), H2=ech("H2", t["herbeC"], 3.7), T2=ech("T2", t["terreC"], 1.7),
-                                   P=WP, CP=CP, UV=uv, E=E, Grain=g.sp("Grain", 1.0), Clair=g.sp("Clair", 1.0)), 3, "sol_zone")
+                                   P=WP, CP=CP, UV=uv, E=E, VN=VN, Grain=g.sp("Grain", 1.0), Clair=g.sp("Clair", 1.0)), 3, "sol_zone")
     g.sortie("base", c)
     avant = MEL.get_material_property_input_node(m, unreal.MaterialProperty.MP_NORMAL)
     nom_sortie = MEL.get_material_property_input_node_output_name(m, unreal.MaterialProperty.MP_NORMAL) if avant else ""
     log("sol du socle : normale", "présente" if avant else "absente", "; en espace tangent :", m.get_editor_property("tangent_space_normal"))
-    N0 = X(g, avant, nom_sortie) if avant else g.k_((0.0, 0.0, 1.0))
-    if m.get_editor_property("tangent_space_normal"):
-        ech_n = lambda nom, ch_, taille: g.tex(nom, ch_, "normal", g.app(WP.x, WP.y) / (taille * 100.0))
-        g.sortie("normal", g.custom(SOL_RELIEF, dict(P=WP, CP=CP, UV=uv, E=E, N=N0, NH=ech_n("NH", t["herbeN"], 1.9),
-                                                     NT=ech_n("NT", t["terreN"], 1.7), Terre=ta), 3, "sol_relief"))
+    N0 = X(g, avant, nom_sortie) if avant else VN
+    ech_n = lambda nom, ch_, taille: g.tex(nom, ch_, "normal", g.app(WP.x, WP.y) / (taille * 100.0))
+    g.sortie("normal", g.custom(SOL_RELIEF, dict(P=WP, CP=CP, UV=uv, E=E, VN=VN, N=N0, NH=ech_n("NH", t["herbeN"], 1.9),
+                                                 NT=ech_n("NT", t["terreN"], 1.7), Terre=ta), 3, "sol_relief"))
     for e in (A.e, B.e):
         e.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_CLAMP_WORLD_GROUP_SETTINGS)
     MEL.recompile_material(m)
@@ -289,7 +335,7 @@ def vp4(g, nom, val):
 
 Graphe.vp4 = vp4
 
-MAITRES = dict(M_NatPlante=maitre_plante, M_NatTerre=maitre_terre, M_NatBois=maitre_bois, M_NatPiste=maitre_piste, M_NatFil=maitre_fil)
+MAITRES = dict(M_NatPlante=maitre_plante, M_NatTerre=maitre_terre, M_NatBois=maitre_bois, M_NatPiste=maitre_piste, M_NatFil=maitre_fil, M_NatProjete=maitre_projete)
 
 # emplacement de matière des FBX -> (maître, scalaires, vecteurs, textures)
 INSTANCES = {
@@ -302,6 +348,8 @@ INSTANCES = {
     "UE_ecorce_chene": ("M_NatBois", dict(Mousse=.8, Relief=1.6), {}, dict(TexC="ecorceC", TexN="ecorceN")),
     "UE_ecorce": ("M_NatBois", dict(Relief=1.6), {}, dict(TexC="ecorceC", TexN="ecorceN")),
     "UE_bois_gris": ("M_NatBois", dict(Relief=1.0), {}, dict(TexC="boisC", TexN="boisN")),
+    "UE_roche": ("M_NatProjete", dict(Moyenne=.158, TailleA=460.0, TailleB=130.0, Lits=.6), {}, dict(TexC="rocheC", TexN="rocheN")),
+    "UE_sable": ("M_NatProjete", dict(Moyenne=.127, TailleA=160.0, TailleB=55.0, ForceA=.5, ForceB=.4, Lits=0.0, ReliefA=.6, ReliefB=.5), {}, dict(TexC="sableC", TexN="sableN")),
     "UE_piste": ("M_NatPiste", {}, {}, {}),
     "UE_fil": ("M_NatFil", {}, {}, {}),
 }
@@ -421,7 +469,7 @@ def regle_maillage(ch):
         log("forme non gardée", nom, str(e)[:60])
     t = m.get_num_triangles(0)
     ns.set_editor_property("fallback_target", unreal.NaniteFallbackTarget.PERCENT_TRIANGLES)
-    ns.set_editor_property("fallback_percent_triangles", min(1.0, (24000 if nom.startswith(SOLIDES) else 3000) / max(1, t)))
+    ns.set_editor_property("fallback_percent_triangles", min(1.0, (80000 if nom.startswith(REPERES) else 24000 if nom.startswith(SOLIDES) else 3000) / max(1, t)))
     m.set_editor_property("nanite_settings", ns)
     EAL.save_loaded_asset(m)
     return True
@@ -544,7 +592,7 @@ def pose_lots(genres, prefixe):
             if proche > ombre:
                 L.append((et + "_sans_ombre", m, dict(debut=ombre, fin=proche, ombre=False, couvert=True)))
         else:
-            L.append((et, m, dict(fin=proche, solide=solide)))
+            L.append((et, m, dict(fin=proche, solide=solide, toujours=nom.startswith(REPERES))))
         if not genre.startswith("fond") and genre != "rameaux" and loin_mesh and fin > proche:
             L.append((et + "_loin", loin_mesh, dict(debut=proche, fin=fin, ombre=not couvert, couvert=couvert, vent_loin=0, toujours=nom.startswith(ARBRES))))
         for etq, me, kw in L:

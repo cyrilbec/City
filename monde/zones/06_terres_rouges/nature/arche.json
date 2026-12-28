@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "zone": 6,
+ "secteur": "arche",
+ "nom": "La grande arche",
+ "note": "Haut lieu H1. Coordonnées de la grande carte (x est, y nord, mètres). L'arche (nat_gres_arche_a) est posée sur la terrasse plate au nord du ravin, sa portée tournée de 20° : la face nord prend le soleil du couchant et l'on voit le ciel au travers en venant de la route ; le sentier de la carte passe dessous. Le relief de la carte n'est pas modifié.",
+ "graine": 6011,
+ "boite": [-5560, -40, -5300, 360],
+ "bord_fondu_m": 40,
+ "marge_fond_m": 80,
+ "controle_au_centre": true,
+ "sortie": "out/zones/06",
+ "modeles": "monde/commun/nature_modeles.json",
+
+ "arbres": [
+  {"modele": "nat_gres_arche_a", "xy": [-5408, 104], "echelle": 1.0, "cap_deg": 20, "tronc_m": 0.2, "enfonce": 0.35, "z_de": [[-5436, 94], [-5426, 97], [-5381, 114], [-5374, 116]]},
+  {"modele": "nat_gres_cheminee_a", "xy": [-5492, 128], "echelle": 1.0, "cap_deg": 40, "tronc_m": 7.0, "enfonce": 0.4},
+  {"modele": "nat_gres_cheminee_b", "xy": [-5503, 137], "echelle": 1.0, "cap_deg": 150, "tronc_m": 5.4, "enfonce": 0.4},
+  {"modele": "nat_gres_cheminee_b", "xy": [-5352, 150], "echelle": 0.75, "cap_deg": 260, "tronc_m": 4.2, "enfonce": 0.4},
+  {"modele": "nat_gres_bloc_a", "xy": [-5421, 114], "echelle": 1.0, "cap_deg": 70, "tronc_m": 5.0, "enfonce": 0.5},
+  {"modele": "nat_gres_bloc_a", "xy": [-5415, 92], "echelle": 0.8, "cap_deg": 200, "tronc_m": 4.2, "enfonce": 0.4},
+  {"modele": "nat_gres_bloc_b", "xy": [-5426, 121], "echelle": 1.0, "cap_deg": 10, "tronc_m": 3.0, "enfonce": 0.3},
+  {"modele": "nat_gres_bloc_b", "xy": [-5383, 128], "echelle": 1.1, "cap_deg": 130, "tronc_m": 3.2, "enfonce": 0.3},
+  {"modele": "nat_gres_bloc_b", "xy": [-5427, 87], "echelle": 0.9, "cap_deg": 300, "tronc_m": 2.8, "enfonce": 0.3},
+  {"modele": "nat_genevrier_mort_a", "xy": [-5424, 138], "echelle": 1.0, "cap_deg": 30, "tronc_m": 0.7, "enfonce": 0.15},
+  {"modele": "nat_genevrier_a", "xy": [-5374, 134], "echelle": 1.05, "cap_deg": 10, "tronc_m": 0.9, "enfonce": 0.15},
+  {"modele": "nat_genevrier_a", "xy": [-5451, 116], "echelle": 1.0, "cap_deg": 210, "tronc_m": 0.9, "enfonce": 0.15},
+  {"modele": "nat_genevrier_b", "xy": [-5440, 158], "echelle": 1.0, "cap_deg": 90, "tronc_m": 0.6, "enfonce": 0.12},
+  {"modele": "nat_josue_a", "xy": [-5372, 164], "echelle": 1.0, "cap_deg": 0, "tronc_m": 0.6, "enfonce": 0.15},
+  {"modele": "nat_josue_a", "xy": [-5476, 176], "echelle": 0.85, "cap_deg": 120, "tronc_m": 0.6, "enfonce": 0.15},
+  {"modele": "nat_yucca_a", "xy": [-5414.5, 141], "echelle": 1.1, "cap_deg": 0, "tronc_m": 0.6},
+  {"modele": "nat_figuier_a", "xy": [-5418.5, 139.5], "echelle": 1.0, "cap_deg": 70, "tronc_m": 0.8},
+  {"modele": "nat_crane_a", "xy": [-5400, 130], "echelle": 1.0, "cap_deg": 215, "tronc_m": 0.4, "enfonce": 0.03}
+ ],
+ "obstacles": [
+  {"de": [-5460.0, 85.0], "vers": [-5433.0, 95.0], "rayon": 9.5, "sauf": ["gravier", "rides", "grama_basse"]},
+  {"de": [-5384.0, 112.7], "vers": [-5374.0, 116.4], "rayon": 9.0, "sauf": ["gravier", "rides", "grama_basse"]}
+ ],
+
+ "aires": {
+  "eboulis": [{"xy": [-5423, 104], "rayon": 12, "fondu": 9, "ondule": 4}, {"xy": [-5381, 120], "rayon": 14, "fondu": 9, "ondule": 4}, {"xy": [-5452, 97], "rayon": 13, "fondu": 9, "ondule": 4}, {"xy": [-5492, 130], "rayon": 9, "fondu": 7, "ondule": 3}],
+  "sous_arche": [{"pts": [[-5425, 92], [-5387, 106], [-5392, 124], [-5431, 110]], "fondu": 5, "ondule": 3}],
+  "dalles": [{"xy": [-5426, 172], "rayon": 16, "fondu": 9, "ondule": 7}, {"xy": [-5385, 205], "rayon": 20, "fondu": 10, "ondule": 8}, {"xy": [-5482, 215], "rayon": 24, "fondu": 10, "ondule": 9}, {"xy": [-5440, 62], "rayon": 18, "fondu": 8, "ondule": 7}]
+ },
+ "couches": [
+  {"id": "genevriers", "pas": 17.0, "proba": 0.55, "fond": true, "bruit": [60, 0.0, 0.3], "rayon": 1.9, "assise": 0.8, "obstacle": 0.9, "enfonce": 0.15, "pente_max": 0.7, "echelle": [0.65, 1.2], "bas_au_bord": 1.0, "aires": {"sous_arche": 0.0}, "modeles": [["nat_genevrier_a", 3], ["nat_genevrier_b", 4]]},
+  {"id": "morts", "pas": 42.0, "proba": 0.6, "rayon": 1.4, "assise": 0.5, "obstacle": 0.5, "enfonce": 0.12, "pente_max": 0.6, "echelle": [0.7, 1.15], "bas_au_bord": 1.0, "aires": {"sous_arche": 0.0}, "modeles": [["nat_genevrier_mort_a", 1]]},
+  {"id": "josues", "pas": 46.0, "proba": 0.4, "rayon": 1.5, "assise": 0.5, "obstacle": 0.5, "enfonce": 0.12, "pente_max": 0.4, "echelle": [0.6, 1.1], "bas_au_bord": 1.0, "aires": {"sous_arche": 0.0}, "modeles": [["nat_josue_a", 1]]},
+  {"id": "dalles", "pas": 6.2, "proba": 0.10, "rayon": 2.8, "assise": 1.2, "obstacle": 2.2, "enfonce": 0.22, "pente_max": 0.4, "echelle": [0.7, 1.25], "bas_au_bord": 1.0, "aires": {"dalles": 8.0, "sous_arche": 0.0}, "modeles": [["nat_gres_dalle_a", 2], ["nat_gres_dalle_b", 3]]},
+  {"id": "eboulis", "pas": 3.6, "proba": 0.9, "rayon": 1.5, "assise": 1.0, "obstacle": 1.2, "enfonce": 0.18, "pente_max": 0.9, "echelle": [0.6, 1.15], "bas_au_bord": 1.0, "seulement": ["eboulis"], "aires": {}, "modeles": [["nat_gres_bloc_b", 2], ["nat_gres_bloc_c", 6]]},
+  {"id": "blocs", "pas": 15.0, "proba": 0.55, "bruit": [38, 0.05, 0.25], "rayon": 1.6, "assise": 1.0, "obstacle": 1.2, "enfonce": 0.25, "pente_max": 1.2, "echelle": [0.6, 1.2], "bas_au_bord": 1.0, "aires": {"sous_arche": 0.0}, "modeles": [["nat_gres_bloc_a", 1], ["nat_gres_bloc_b", 3], ["nat_gres_bloc_c", 5]]},
+  {"id": "pierres", "pas": 3.0, "proba": 0.55, "bruit": [17, 0.12, 0.2], "rayon": 0.5, "enfonce": 0.07, "pente_max": 1.2, "echelle": [0.45, 1.2], "bas_au_bord": 1.0, "aires": {"eboulis": 5.0}, "modeles": [["nat_gres_bloc_d", 1]]},
+  {"id": "yuccas", "pas": 9.0, "proba": 0.75, "bruit": [30, 0.0, 0.3], "rayon": 0.7, "assise": 0.3, "enfonce": 0.04, "pente_max": 0.6, "echelle": [0.7, 1.25], "aires": {"sous_arche": 0.0}, "modeles": [["nat_yucca_a", 2], ["nat_yucca_b", 3]]},
+  {"id": "figuiers", "pas": 9.5, "proba": 0.75, "bruit": [24, 0.05, 0.3], "rayon": 0.8, "assise": 0.4, "enfonce": 0.05, "pente_max": 0.6, "echelle": [0.65, 1.2], "aires": {"sous_arche": 0.0}, "modeles": [["nat_figuier_a", 2], ["nat_figuier_b", 3]]},
+  {"id": "armoises", "pas": 3.3, "proba": 0.8, "bruit": [26, -0.02, 0.28], "rayon": 0.6, "assise": 0.3, "enfonce": 0.05, "pente_max": 0.8, "echelle": [0.6, 1.25], "aires": {"sous_arche": 0.06, "dalles": 0.4}, "modeles": [["nat_armoise_a", 2], ["nat_armoise_b", 3]]},
+  {"id": "ephedras", "pas": 7.0, "proba": 0.6, "bruit": [22, 0.02, 0.3], "rayon": 0.55, "assise": 0.3, "enfonce": 0.05, "pente_max": 0.8, "echelle": [0.65, 1.2], "aires": {"sous_arche": 0.0}, "modeles": [["nat_ephedra_a", 1]]},
+  {"id": "grama", "pas": 0.92, "proba": 0.85, "bruit": [13, 0.10, 0.22], "rayon": 0.22, "assise": 0.1, "enfonce": 0.02, "pente_max": 0.9, "echelle": [0.6, 1.3], "aires": {"sous_arche": 0.12, "dalles": 0.5}, "modeles": [["nat_grama_a", 3], ["nat_grama_b", 2]]},
+  {"id": "grama_basse", "pas": 1.7, "proba": 0.5, "rayon": 0.15, "enfonce": 0.02, "pente_max": 0.9, "echelle": [0.5, 1.1], "aires": {"sous_arche": 0.3}, "modeles": [["nat_grama_b", 1]]},
+  {"id": "fleurs", "pas": 3.2, "proba": 0.75, "bruit": [15, 0.18, 0.2], "rayon": 0.2, "enfonce": 0.02, "pente_max": 0.7, "echelle": [0.75, 1.25], "aires": {"sous_arche": 0.1}, "modeles": [["nat_fleur_desert_a", 1], ["nat_fleur_desert_b", 1]]},
+  {"id": "rides", "pas": 7.5, "proba": 0.6, "bruit": [28, 0.12, 0.2], "rayon": 2.2, "assise": 0.4, "enfonce": 0.0, "pente_max": 0.22, "echelle": [0.7, 1.4], "bas_au_bord": 1.0, "aires": {"sous_arche": 2.0, "dalles": 0.2}, "modeles": [["nat_sable_rides_a", 1]]},
+  {"id": "gravier", "pas": 1.9, "proba": 0.75, "bruit": [11, 0.0, 0.3], "rayon": 0.4, "assise": 0.1, "enfonce": 0.0, "part_chemin": 0.3, "pente_max": 1.3, "echelle": [0.7, 1.4], "bas_au_bord": 1.0, "aires": {"eboulis": 2.0}, "modeles": [["nat_gravier_rouge_a", 1]]},
+  {"id": "virevoltants", "pas": 21.0, "proba": 0.6, "rayon": 0.4, "enfonce": 0.03, "pente_max": 0.4, "echelle": [0.8, 1.25], "bas_au_bord": 1.0, "modeles": [["nat_virevoltant_a", 1]]},
+  {"id": "bois_mort", "pas": 14.0, "proba": 0.6, "rayon": 0.8, "enfonce": 0.02, "pente_max": 0.6, "echelle": [0.6, 1.25], "bas_au_bord": 1.0, "modeles": [["nat_branche_blanche_a", 1]]}
+ ],
+
+ "sol_rendu": {
+  "base": [[0.36, 0.150, 0.060], [0.46, 0.215, 0.090]],
+  "taches": [
+   {"couleur": [0.30, 0.105, 0.040], "echelle": 17, "seuil": 0.16, "part": 0.8, "terre": 1.0},
+   {"couleur": [0.52, 0.270, 0.125], "echelle": 9, "seuil": 0.22, "part": 0.7, "terre": 0.0},
+   {"couleur": [0.17, 0.075, 0.042], "echelle": 6, "seuil": 0.34, "part": 0.55, "terre": 1.0}
+  ],
+  "aires": {"dalles": {"couleur": [0.42, 0.165, 0.068], "part": 0.7, "terre": 1.0}, "eboulis": {"couleur": [0.33, 0.120, 0.046], "part": 0.75, "terre": 1.0}},
+  "chemins": {"route": {"couleur": [0.50, 0.255, 0.120], "terre": 1.0}, "chemin": {"couleur": [0.50, 0.255, 0.120], "terre": 1.0}, "sentier": {"couleur": [0.52, 0.27, 0.125], "terre": 1.0}, "sente": {"couleur": [0.50, 0.255, 0.120], "terre": 1.0}},
+  "lointains": {"bois": [[0.24, 0.095, 0.042], [0.36, 0.165, 0.075]], "roche": [0.34, 0.115, 0.046], "pente_roche": 0.8}
+ },
+
+ "rendu": {
+  "textures_sol": {"herbe": ["bayou/textures/damp_sand", 2.3, 0.127], "nue": ["montagne/textures/rocky_trail_02", 2.4, 0.165], "grain": ["bayou/textures/damp_sand", 1.7, [4.9, 8.8, 25.0]]},
+  "ciel_azimut": 160,
+  "ciel_force": 0.75,
+  "soleil": {"azimut": 158, "hauteur": 21, "force": 4.2, "couleur": [1.0, 0.80, 0.58]},
+  "exposition": -0.25
+ },
+
+ "vues": {
+  "arrivee": {"de": [-5387, 206], "vers": [-5409, 104, 11.0], "focale": 30},
+  "face": {"de": [-5427, 158], "vers": [-5408, 104, 12.0], "focale": 24},
+  "sous_arche": {"de": [-5402, 118], "vers": [-5420, 98, 14.0], "focale": 18},
+  "pilier": {"de": [-5417, 124], "vers": [-5432, 97, 6.5], "focale": 28},
+  "roche": {"de": [-5426.5, 111.5], "h": 1.65, "vers": [-5432, 99, 2.6], "focale": 38},
+  "revers": {"de": [-5398, 52], "vers": [-5408, 104, 10.0], "focale": 24, "exposition": 0.5},
+  "contre_jour": {"de": [-5366, 82], "vers": [-5415, 106, 10.0], "focale": 24, "exposition": -0.4},
+  "plantes": {"de": [-5412, 147], "h": 1.6, "vers": [-5418, 138, 0.6], "focale": 30},
+  "cheminees": {"de": [-5466, 150], "vers": [-5496, 131, 5.0], "focale": 30},
+  "haute": {"de": [-5373, 235], "h": 62, "vers": [-5411, 105, 5.0], "focale": 28}
+ },
+ "budget_vues": {"arrivee": [-5387, 206], "face": [-5427, 158], "sous_arche": [-5402, 118], "haute": [-5373, 235]},
+ "apercu": {
+  "couleurs": {"genevrier": [60, 90, 50], "armoise": [130, 145, 110], "ephedra": [120, 150, 70], "gres": [180, 90, 50], "yucca": [170, 190, 110], "figuier": [90, 140, 70], "josue": [60, 120, 60], "rides": [225, 160, 100]},
+  "rayons": {"nat_gres_arche_a": 6},
+  "etiquettes": [["arche", [-5408, 104]], ["cheminées", [-5497, 132]]]
+ },
+ "zone_boite": [-6500, -1500, -4500, 1500],
+ "fond": {"rayon_m": 520, "retrait_m": 40, "pente_max": 0.8,
+  "grilles": [
+   {"pas_m": 19.0, "proba": 0.5, "bruit": [70, 0.0], "chemin_m": 5.0, "enfonce": 0.2, "assise": 0.8, "echelle": [0.7, 1.3], "modeles": [["nat_genevrier_a", 3], ["nat_genevrier_b", 2]]}
+  ]},
+ "animaux": [
+  {"espece": "martinet", "nombre": 14, "xy": [-5408, 104], "rayon": 40, "hauteur": [10, 35], "heures": "7-20", "comportement": "tournent sous la voûte", "modele": "M:martinet"},
+  {"espece": "grand corbeau", "nombre": 1, "xy": [-5408, 104], "rayon": 8, "hauteur": [29, 32], "heures": "6-20", "comportement": "perché sur la clé", "modele": "M:corbeau"},
+  {"espece": "lièvre", "nombre": 3, "xy": [-5430, 190], "rayon": 60, "heures": "aube et soir", "modele": "M:lièvre"},
+  {"espece": "lézard", "nombre": 8, "xy": [-5426, 116], "rayon": 25, "heures": "9-18", "modele": "M:lézard"},
+  {"espece": "coyote", "nombre": 1, "xy": [-5500, 250], "rayon": 80, "heures": "19-6", "modele": "M:coyote"}
+ ],
+ "sons": [
+  {"son": "vent sec qui siffle sous la voûte", "genre": "localisé", "xy": [-5408, 104], "portee": 90, "heures": "13-19"},
+  {"son": "corbeau", "genre": "ponctuel", "xy": [-5408, 104], "portee": 250, "heures": "6-20"},
+  {"son": "coyotes au loin", "genre": "ponctuel", "xy": [-5500, 250], "portee": 500, "heures": "20-5"}
+ ]
+}

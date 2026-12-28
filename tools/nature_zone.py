@@ -28,7 +28,8 @@ ACCOTEMENT = {"nat_tapis_a": 3.0, "nat_litiere_a": 3.0, "nat_tapis_b": 3.0, "nat
 BORDURE = ("nat_bordure_a", "nat_couchee_a", "nat_gravier_a")          # semées exprès à cheval sur le bord des chemins
 UNIQUES = 400          # au-delà, les copies d'un modèle vont dans un fichier binaire
 # modèles faits pour entrer dans le sol (racines, empattement, pierres) : ni « flottants » ni « enterrés » à leur centre
-ENFOUIS = ("sequoia", "cepee", "souche", "grume", "tronc_creux", "roc")
+ENFOUIS = ("sequoia", "cepee", "souche", "grume", "tronc_creux", "roc", "gres_arche", "gres_bloc", "gres_dalle", "gres_cheminee",
+           "genevrier", "genevrier_mort", "josue")
 
 
 def lire(f):

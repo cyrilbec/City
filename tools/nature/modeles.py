@@ -267,6 +267,64 @@ def granuleux(nom, ech, relief):
     return m
 
 
+def projete(nom, dossier, moyenne, tailles, force, bosse, rug=0.92, lamines=0.0):
+    """Roche, sable : la couleur du sommet, modulée par une photo projetée selon les trois axes (sans UV), à deux échelles.
+    lamines : fins lits horizontaux du grès (force), en couleur et en relief."""
+    m, t, b = _neuf(nom)
+    pos = t.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
+
+    def photo(fichier, taille, couleur):
+        mp = t.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / taille,) * 3
+        t.links.new(pos, mp.inputs[0])
+        n = t.nodes.new("ShaderNodeTexImage")
+        n.image = bpy.data.images.load(str(dossier / fichier), check_existing=True)
+        n.image.colorspace_settings.name = "sRGB" if couleur else "Non-Color"
+        n.projection, n.projection_blend = "BOX", 0.35
+        t.links.new(mp.outputs[0], n.inputs["Vector"])
+        return n.outputs["Color"]
+
+    c = _attr(t)
+    for k, taille in enumerate(tailles):
+        lum = t.nodes.new("ShaderNodeRGBToBW")
+        t.links.new(photo("diff.jpg", taille, True), lum.inputs[0])
+        d = t.nodes.new("ShaderNodeMath")
+        d.operation = "DIVIDE"
+        t.links.new(lum.outputs[0], d.inputs[0])
+        d.inputs[1].default_value = moyenne
+        c = _mel(t, force[k], c, _mel(t, 1.0, c, d.outputs[0], "MULTIPLY"))
+    normale = None
+    if lamines:
+        mp = t.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (0.30, 0.30, 11.0)
+        t.links.new(pos, mp.inputs[0])
+        n = t.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 1.0, 3.0
+        t.links.new(mp.outputs[0], n.inputs["Vector"])
+        r = t.nodes.new("ShaderNodeMapRange")
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 0.35, 0.65
+        r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = 1 - 0.30 * lamines, 1 + 0.18 * lamines
+        t.links.new(n.outputs["Fac"], r.inputs["Value"])
+        c = _mel(t, 1.0, c, r.outputs[0], "MULTIPLY")
+        bu = t.nodes.new("ShaderNodeBump")
+        bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 1.0, 0.035 * lamines
+        t.links.new(n.outputs["Fac"], bu.inputs["Height"])
+        normale = bu.outputs[0]
+    t.links.new(c, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rug
+    b.inputs["Specular IOR Level"].default_value = 0.15
+    for k, taille in enumerate(tailles):
+        bu = t.nodes.new("ShaderNodeBump")
+        bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 1.0, bosse[k]
+        t.links.new(photo("disp.jpg", taille, False), bu.inputs["Height"])
+        if normale is not None:
+            t.links.new(normale, bu.inputs["Normal"])
+        normale = bu.outputs[0]
+    t.links.new(normale, b.inputs["Normal"])
+    brume(t, b.outputs[0])
+    return m
+
+
 def mats():
     if MATS:
         return MATS
@@ -279,6 +337,8 @@ def mats():
     MATS["ecorce_chene"] = ramure.mat_ecorce(__import__(__name__))
     MATS["ecorce"] = scanne("nat_ecorce", ASSETS / "montagne" / "textures" / "bark_brown_02", zoom=1.0, relief=1.6)
     MATS["bois"] = scanne("nat_bois_gris", ASSETS / "montagne" / "textures" / "wood_planks_grey", zoom=1.0)
+    MATS["roche"] = projete("nat_roche", ASSETS / "montagne" / "textures" / "rock_face_03", 0.158, (4.6, 1.3), (0.80, 0.75), (0.13, 0.035), lamines=0.6)
+    MATS["sable"] = projete("nat_sable", ASSETS / "bayou" / "textures" / "damp_sand", 0.127, (1.6, 0.55), (0.5, 0.4), (0.006, 0.003))
     return MATS
 
 
@@ -1154,7 +1214,7 @@ def build(nom, fiche):
         ms = [mats()["feuille"], mats()["petale"], mats()["ecorce"]]
     res = f(nom, fiche, rngd(nom))
     x, pts = res if isinstance(res, tuple) else (res, {})
-    plat = fiche["fab"] in ("piquet", "caillou", "gravier")
+    plat = fiche["fab"] in ("piquet", "caillou", "gravier", "gravier_rouge")
 
     def finir(x_, pts_, nom_, l):
         ob_ = x_.objet(nom_, ms, not plat)
@@ -1177,3 +1237,11 @@ import foret  # noqa: E402
 
 FABRIQUES.update(foret.FABRIQUES)
 AVEC_LOIN |= foret.AVEC_LOIN
+
+# ------------------------------------------------------------------ désert : grès, puis plantes
+import desert  # noqa: E402
+import desert_plantes  # noqa: E402
+
+for _m in (desert, desert_plantes):
+    FABRIQUES.update(_m.FABRIQUES)
+    AVEC_LOIN |= _m.AVEC_LOIN

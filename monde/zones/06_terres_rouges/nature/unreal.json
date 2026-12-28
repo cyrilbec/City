@@ -1,0 +1,40 @@
+{
+ "_": "Retouches propres à la zone pour unreal/scripts/nature.py. monde actif : vrai une fois le secteur importé et jugé ; « remplace » nomme les modèles du socle à retirer dans la boîte.",
+ "monde": {
+  "actif": true,
+  "remplace": [
+   "genevrier",
+   "cactus",
+   "sauge",
+   "arbre_mort",
+   "rocher",
+   "yucca",
+   "rose",
+   "pin_haut",
+   "chene",
+   "bouleau"
+  ]
+ },
+ "lumiere": {
+  "brume": 0.004,
+  "soleil_hauteur": 21.0,
+  "soleil_azimut_carte": 158.0,
+  "nuages": {
+   "base_km": 2.2,
+   "epaisseur_km": 1.6,
+   "parametres": {
+    "Cloud_GlobalCoverage": -0.1,
+    "Cloud_GlobalDensity": 0.03,
+    "Layout_CloudGlobalScale": 150.0
+   }
+  }
+ },
+ "matieres": {
+  "sol_photos": {
+   "G": "bayou/textures/damp_sand",
+   "H1": "bayou/textures/damp_sand",
+   "H2": "montagne/textures/rocky_trail_02",
+   "NH": "bayou/textures/damp_sand"
+  }
+ }
+}

@@ -72,6 +72,7 @@ namespace
 		{ TEXT("Prairies fleuries : les monarques"), TEXT("Des milliers de papillons orange sur un vieux chêne."), FVector(-313462, -454489, 3876), -18.5f, 5 },
 		{ TEXT("Forêt des géants : le sentier"), TEXT("Des séquoias de quatre-vingts mètres, et un tronc couché que l'on traverse."), FVector(-333117, -799683, 24202), -14.9f, 5 },
 		{ TEXT("Forêt des géants : la clairière des anciens"), TEXT("Un peu de soleil au pied des plus vieux arbres."), FVector(-329003, -797852, 24524), -116.f, 5 },
+		{ TEXT("Terres rouges : la grande arche"), TEXT("Quarante-cinq mètres de grès jetés au-dessus de la piste."), FVector(-572139, -681779, 6260), 121.5f, 5 },
 	};
 	const TCHAR* CARTES[6] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne"), TEXT("/Game/Monde/L_Monde") };
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }

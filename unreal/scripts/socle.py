@@ -246,6 +246,29 @@ def eau(nom, textures):
     EAL.save_loaded_asset(m)
 
 
+def parois(m):
+    """La roche des falaises (unreal/scripts/parois.py), d'après une photo d'assets/ ; sans elle, une texture unie : les bancs restent."""
+    sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+    import parois as PA
+    ch = []
+    for fichier, nom, defaut, props in (("diff.jpg", "T_Socle_roche", "/Engine/EngineResources/WhiteSquareTexture", dict(srgb=True)),
+                                        ("nor_dx.jpg", "T_Socle_roche_n", "/Engine/EngineMaterials/DefaultNormal", dict(srgb=False, compression_settings=unreal.TextureCompressionSettings.TC_NORMALMAP))):
+        f = RACINE / "assets" / "montagne" / "textures" / "rock_face_03" / fichier
+        if not f.exists():
+            ch.append(defaut)
+            continue
+        tache = unreal.AssetImportTask()
+        for k, v in dict(filename=str(f), destination_path=MAT, destination_name=nom, automated=True, save=False, replace_existing=True).items():
+            tache.set_editor_property(k, v)
+        AT.import_asset_tasks([tache])
+        tx = unreal.load_asset(f"{MAT}/{nom}")
+        for k, v in props.items():
+            tx.set_editor_property(k, v)
+        EAL.save_loaded_asset(tx)
+        ch.append(f"{MAT}/{nom}")
+    PA.habille(m, *ch)
+
+
 def materiaux():
     m = maitre("M_SocleSol", used_with_nanite=True)
     if m is not None:
@@ -353,6 +376,7 @@ def materiaux():
         MEL.connect_material_property(nn, "", unreal.MaterialProperty.MP_NORMAL)
         MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
         MEL.connect_material_property(sp, "", unreal.MaterialProperty.MP_SPECULAR)
+        parois(m)
         MEL.recompile_material(m)
         EAL.save_loaded_asset(m)
     noms = ["M_SocleEau"] + ["M_SocleEau_" + g for g in GENRES_EAU]        # M_SocleEau : la matière d'un maillage d'eau avant sa pose

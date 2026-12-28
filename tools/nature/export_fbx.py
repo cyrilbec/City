@@ -14,6 +14,7 @@ import sys
 import time
 from pathlib import Path
 
+import bmesh
 import bpy
 
 ICI = Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ T0 = time.time()
 REALISE_AU_PLUS = 650_000          # triangles : au-delà, le bois et les rameaux sont livrés séparément
 MATIERES = {"nat_feuille": "UE_vegetal", "nat_petale": "UE_petale", "nat_aile": "UE_aile", "nat_mat": "UE_herbe_seche",
             "nat_terre": "UE_terre", "nat_feuille_chene": "UE_feuille_chene", "nat_ecorce_chene": "UE_ecorce_chene",
-            "nat_ecorce": "UE_ecorce", "nat_bois_gris": "UE_bois_gris"}
+            "nat_ecorce": "UE_ecorce", "nat_bois_gris": "UE_bois_gris", "nat_roche": "UE_roche", "nat_sable": "UE_sable"}
 PAPILLONS = {"nat_monarques_grappe0": lambda r: MD.grappe_monarques("nat_monarques_grappe0", r),
              "nat_monarques_grappe1": lambda r: MD.grappe_monarques("nat_monarques_grappe1", r),
              "nat_monarques_grappe2": lambda r: MD.grappe_monarques("nat_monarques_grappe2", r),
@@ -34,7 +35,19 @@ PAPILLONS = {"nat_monarques_grappe0": lambda r: MD.grappe_monarques("nat_monarqu
              "nat_monarque_vol": lambda r: MD.volant("nat_monarque_vol", r)}
 
 
+def a_l_envers(ob):
+    """Un maillage fermé dont le volume est négatif a ses faces tournées vers le dedans : invisible dans Blender, il est creux dans Unreal."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    ferme = len(bm.faces) > 0 and sum(not e.is_manifold for e in bm.edges) < 0.001 * len(bm.edges)
+    v = bm.calc_volume(signed=True) if ferme else 1.0
+    bm.free()
+    return v < 0
+
+
 def exporter(ob, chemin):
+    if a_l_envers(ob):
+        raise RuntimeError("%s : faces tournées vers le dedans, le modèle serait creux dans Unreal" % ob.name)
     sc = bpy.context.scene
     sc.collection.objects.link(ob)
     for o in sc.collection.objects:
@@ -101,7 +114,7 @@ def main():
         noms = sorted(n for n in catalogue if '"%s"' % n in json.dumps(semes))
         if any(catalogue[n]["fab"] == "chene_monarques" for n in noms):      # les papillons n'accompagnent que leur chêne
             noms += list(PAPILLONS)
-    age = max(p.stat().st_mtime for p in (ICI / "modeles.py", ICI / "foret.py", ICI / "ramure.py", catalogue_chemin, ICI / "export_fbx.py"))
+    age = max(p.stat().st_mtime for p in (ICI / "modeles.py", ICI / "foret.py", ICI / "desert.py", ICI / "desert_plantes.py", ICI / "ramure.py", catalogue_chemin, ICI / "export_fbx.py"))
     manifeste_chemin = ue / "manifeste.json"
     manifeste = json.loads(manifeste_chemin.read_text(encoding="utf-8")) if manifeste_chemin.exists() else {"modeles": {}}
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -111,7 +124,8 @@ def main():
     manifeste["matieres"] = {"UE_ecorce_chene": "assets/montagne/textures/bark_brown_02 x couleur de sommet, mousse sur le dessus et au nord",
                              "UE_ecorce": "assets/montagne/textures/bark_brown_02 x couleur de sommet", "UE_bois_gris": "assets/montagne/textures/wood_planks_grey x couleur de sommet",
                              "UE_vegetal, UE_feuille_chene, UE_petale, UE_aile, UE_herbe_seche": "couleur de sommet, deux faces, translucidité 0,3 à 0,4 (herbe sèche : aucune)",
-                             "UE_terre": "couleur de sommet, mouchetée"}
+                             "UE_terre": "couleur de sommet, mouchetée",
+                             "UE_roche, UE_sable": "couleur de sommet x photo projetée selon les trois axes (rock_face_03 ; bayou damp_sand)"}
     reste = []
     delai = float(opt("--duree", "150"))
     for nom in noms:

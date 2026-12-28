@@ -41,7 +41,7 @@ def main():
                            I.DATA / "monde", I.SOCLE / "ue_etat.json"], cible, I.RACINE)
             print("sauvegarde :", cible, flush=True)
         if not o.sans_socle:
-            I.unreal("socle_niveau", "socle.py", ["[socle] fini, 0 échecs"], VC_SOCLE="niveau,controles")
+            I.unreal("socle_niveau", "socle.py", ["[socle] fini, 0 échecs"], VC_SOCLE="niveau,controles", VC_SOCLE_BLOCS=",".join(blocs))      # ces blocs seuls : d'autres, exportés depuis, n'ont pas encore leur maillage
             print("socle posé", flush=True)
         I.unreal("nature_" + num, "nature.py", ["[nature] étape finie : monde", "[nature] fini, 0 échecs"], VC_NATURE="monde", VC_NATURE_ZONE=num)
     print("zone posée")
