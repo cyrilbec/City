@@ -1,0 +1,832 @@
+# Les Dernières Peaux
+
+Bible d'histoire de *Deep South*. Canon de préparation : les séquences, les dialogues et les personnages secondaires en sortiront. Les noms inventés sont provisoires. Les faits d'époque donnés de mémoire portent « à vérifier » et sont regroupés en section 14.
+
+## 1. Le jeu en bref
+
+**Titre** : *Les Dernières Peaux*.
+
+**Accroche** : il a mis vingt ans de côté pour sa fille. Il lui reste un été pour les lui porter, et tout ce qu'on garde pour plus tard s'abîme.
+
+**L'histoire en une phrase** : après un hiver qui a failli le tuer, un vieux trappeur des hautes montagnes descend à pied jusqu'à La Nouvelle-Orléans avec son dernier ballot de fourrures, pour l'offrir en dot à la fille qu'il a laissée là-bas il y a vingt ans et qui se marie à la fin de l'été.
+
+**Ce que le joueur comprend en une minute** : un homme, un ballot sur le dos, une ville tout en bas de la carte, une date. Chaque fois qu'il mange, passe l'eau ou aide quelqu'un, il paie avec une peau, et le ballot maigrit sous ses yeux.
+
+**Le thème** : ce qu'on met de côté pour plus tard ne vaut plus rien plus tard. Alcide a gardé ses plus belles peaux, son argent, ses mots et sa présence pour « quand il descendrait ». Les peaux ont brûlé dans leur boîte, la mode a changé, le manchon est trop petit, la petite a grandi. Il n'y a qu'une chose qu'il puisse encore donner sans retard : ce qu'il fait aujourd'hui pour celui qui est devant lui. Le jeu oblige le joueur à choisir entre les deux à chaque étape.
+
+**Le sentiment visé** : la fin d'un métier et d'un monde, vue par un homme meilleur que sa vie, qui arrive trop tard pour être un père et juste à temps pour être quelqu'un. De la nostalgie, de l'humour sec, aucun adversaire commode : les proches qui lui font tort ont raison, et les vrais salauds de la route ont une histoire et parfois un geste droit qui dérange.
+
+**Ce que fait le joueur** : il marche, de la neige au fleuve, par tous les coins de la carte. Il porte, soigne et dépense le ballot. Il piège, chasse et pêche pour ne pas le dépenser. Il travaille à la journée (saumure, bardeaux, sacs de sable, crevettes) pour épargner une peau. Il campe : il aère les peaux, relit une lettre, ajoute une phrase à celle qu'il n'arrive pas à écrire. Il tranche huit nœuds sans bonne réponse, dont plusieurs face à des hommes mauvais. Il arrive, ou non, à la table du mariage avec ce qui reste.
+
+**Durée** : une trentaine d'heures de fil principal. Un prologue, six chapitres, un épilogue, 79 séquences.
+
+## 2. L'homme
+
+### Identité
+
+**Alcide Thibodeaux**, 58 ans, né en 1868 à ce qui n'était pas encore Two-Step Crossing, dans les Prairies fleuries. Cadien, de langue française. Là-haut, les anglophones disent « Al », « Old Al », ou « Tibbadoe » ; personne n'a prononcé son nom correctement depuis vingt ans, et il a cessé de corriger vers 1909.
+
+### Le corps
+
+Un bel homme âgé, et c'est la première chose que les gens voient. Grand, sec, le dos droit par habitude du portage, les épaules encore larges. Cheveux blancs épais, coupés par lui-même mais nets ; barbe blanche courte, taillée chaque dimanche aux ciseaux devant un morceau de miroir (c'est un geste du camp, voir section 11). Peau cuite par la réverbération, yeux clairs plissés, un nez cassé jadis par un manche de hache. Il marche d'un pas long et égal, pose le pied à plat, ne se retourne pas quand on le regarde. Les femmes le regardent ; il croit qu'elles regardent le ballot.
+
+L'hiver a laissé trois marques que le jeu montre sans les commenter : le bout de deux doigts de la main gauche, perdu au gel ; un souffle court dans les montées, qui le fait s'arrêter « pour regarder le pays » ; un trou de six semaines dans sa mémoire. Il ne meurt pas pendant l'histoire et n'est pas malade : il est vieux, et il le sait depuis cet hiver.
+
+### La tenue au départ
+
+Trappeur de montagne des années 1920, ni Davy Crockett ni clochard : des vêtements de travail achetés au comptoir, usés et entretenus.
+
+| Pièce | Description | Remarque |
+|---|---|---|
+| Chapeau | feutre gris à larges bords, calotte bosselée, galon noirci par la sueur, brossé | par grand froid, casquette de rat musqué à rabats, qu'il a cousue |
+| Veste | mackinaw : veste croisée de gros drap de laine à carreaux rouges et noirs, col châle, ceinture, coudes reprisés au fil gris | le vêtement qu'on reconnaît de loin (à vérifier : coupe exacte vers 1920) |
+| Dessous | combinaison de laine d'une pièce dont le col boutonné dépasse ; chemise de flanelle grise | |
+| Cou | foulard de coton bleu passé, propre | le seul vêtement qu'il garde du début à la fin |
+| Pantalon | gros drap de laine gris, bretelles, bas serrés dans les chaussettes | à vérifier : drap dit « Malone » |
+| Pieds | shoepacs (pied de caoutchouc, tige de cuir lacée), chaussons de feutre, deux paires de chaussettes de laine ; raquettes « pattes d'ours » sur le ballot | à vérifier : diffusion des shoepacs avant 1926 |
+| Mains | moufles de peau d'orignal doublées de laine, pendues au cou par un cordon | |
+| Ceinture | couteau à écorcher dans un étui graissé, hachette à long manche, boîte d'allumettes en laiton, blague et pipe de bruyère | |
+| Portage | claie de bois et de toile, sangles d'épaules et collier de front ; le ballot ficelé en croix dessus, roulé dans une toile | à vérifier : modèle de claie |
+| Arme | carabine à levier en .30-30, bois sombre, acier blanchi au pontet | une vingtaine de cartouches |
+| Cuisine | gamelle à thé noircie, tasse de fer-blanc, sel, thé, farine, lard | |
+
+**Ce que les vêtements racontent.** Il se déshabille de la montagne à mesure qu'il descend, et chaque pièce quittée est un pas qu'il ne refera pas.
+
+| Où | Ce qui change | Ce que cela dit |
+|---|---|---|
+| Mossback (ch. 3) | il accroche les raquettes et la casquette de fourrure au mur de la cabane | il ne remontera pas |
+| Redjack Diggings (ch. 4) | pantalon de toile de mineur, brodequins cloutés ; le drap de laine sert à emballer les peaux | la chaleur ; le ballot passe avant lui |
+| Picture-Show Street (ch. 4) | le mackinaw : vendu aux gens du cinéma, ou gardé roulé sur le ballot (choix libre, voir 7) | son image vaut plus cher que ses peaux |
+| Two-Step Crossing (ch. 5) | une chemise de cotonnade bleue donnée par une cousine | il est habillé comme son père |
+| Bayou Oldbank (ch. 6) | un chapeau de latanier tressé, échangé contre le feutre | le Sud l'a repris |
+| Vieux Carré (ch. 6) | le costume de confection, ou non (choix, voir 9) | ne pas lui faire honte, à quel prix |
+| Épilogue | cotonnade, cuissardes, chapeau de latanier, foulard bleu | un trappeur de marais à gages |
+
+### Le métier, les mains
+
+Il sait lire une neige de trois jours, poser un piège à martre sous un sapin penché, écorcher une hermine sans une entaille, tendre une peau sur sa planche, la juger en soufflant dans le poil pour voir le duvet (geste récurrent, voir section 8). Il sait faire du feu sous la pluie, un abri en vingt minutes, du pain dans la cendre, recoudre une botte, réparer une raquette, redresser un ressort de piège, pêcher au trou, porter cinquante kilos au collier. Il sait dépouiller, tanner à la cervelle, fumer une viande.
+
+Il ne sait pas : marchander (il croit que si), parler à une femme, parler à un enfant, attendre son tour, lire l'anglais autrement que lettre à lettre, nager correctement, se servir d'un téléphone, dire ce qu'il veut à quelqu'un qui le regarde.
+
+### Ce qu'il veut, ce dont il a besoin
+
+- **Il veut** : arriver avant le mariage et poser le ballot devant sa fille. Une dot, comme son propre beau-père en avait posé une.
+- **Il a besoin** : d'être là sans rien dans les mains. Il ne le saura qu'à la table.
+- **Le mensonge qu'il se raconte** : « Je suis monté pour une saison. Chaque année il a manqué quelque chose pour redescendre correctement. » Et son corollaire : « Je n'ai rien dépensé, tout est pour elle. » Il prend l'épargne pour de l'amour.
+- **Sa limite** : il ne supporte pas de devoir. Il paie tout, tout de suite, trop cher, pour ne rien devoir à personne ; c'est ce qui vide le ballot, et c'est la même raison pour laquelle il n'est jamais redescendu les mains vides.
+- **Ce qu'il ne fera pas** : mendier ; mentir sur une peau ; lever la main sur les siens.
+
+### Son humour
+
+Sec, tardif, pince-sans-rire. Il compte tout à voix basse (les peaux, les pas jusqu'au bac, les marches de Codfish Steps) et se trompe quand on le regarde. Le rire vient de l'écart entre ce qu'il croit être, un marchandeur dur et un homme qui n'a besoin de personne, et ce qu'il est : un homme qui donne une martre pour un bol de soupe parce que la soupe était bonne, puis explique pendant un kilomètre qu'il a fait une affaire.
+
+### Ce qu'il porte
+
+Le ballot (section 11). Le paquet de lettres, dans une boîte à tabac en fer, contre la poitrine. Un crayon de charpentier et un cahier d'écolier acheté au poste, pour la lettre qu'il n'écrit pas. Le morceau de miroir. La carabine. Rien de Céleste : il a tout laissé à Philomène en 1906, « pour la petite ».
+
+### Sa façon de parler
+
+Peu, court, concret. Jamais un mot sur ce qu'il sent ; il parle du temps, du poil, des distances, des prix d'avant. Convention d'écriture : l'anglais qu'on lui parle et qu'il parle est rendu en français neutre et raide ; son français cadien revient par mots à partir du chapitre 4 (« asteur », « mais là », « cher », « pas du tout ») et tout à fait au chapitre 5. Dans le Nord, il cherche ses mots ; chez lui, il les retrouve et s'en étonne.
+
+Répliques d'exemple :
+
+1. (À Stroud, qui lui offre deux dollars d'une martre de 1909.) « Deux. Bon. Elle a mis trois jours à me venir, celle-là. » Un temps. « Je dis ça comme ça. »
+2. (Au télégraphiste, qui compte les mots.) « Enlevez "pour le mariage". Elle sait pourquoi. Enlevez "je". Qui d'autre. »
+3. (À un gamin qui demande si le ballot est lourd.) « Moins qu'hier. »
+4. (Seul, devant une côte.) « Je regarde le pays. C'est tout. Je regarde. »
+5. (À Toby, sur ses propres lignes.) « Ton piège est mieux posé que les miens. Ne le répète pas. »
+6. (À une femme du Pale Moon Pavilion qui l'invite à danser.) « Je vous marcherais dessus, madame. Et vous seriez polie. »
+7. (À Cobb, qui dit n'avoir jamais quitté sa fille un seul jour.) « Ça se voit. »
+8. (Au passeur d'Artichoke Landing, en posant sa dernière peau courante.) « C'est un castor. Il a traversé plus d'eau que ta barque. »
+9. (À Philomène, qui lui dit d'arriver propre.) « J'ai toujours été propre. C'est là que j'ai manqué ? »
+10. (À Odile, qui ne sait pas qui il est et demande pour qui est la commande.) « Pour ma fille. » — « Elle a de la chance. » — « Non. »
+11. (À Celestino, qui a compris son nom.) « Tu diras rien. » — « Je dis jamais rien. J'ai neuf enfants. »
+
+### De son passé, ce qui sert
+
+Le joueur sait dès le prologue : il est monté en 1906 à la mort de sa femme, la petite est restée chez une tante, il n'est jamais redescendu, il a envoyé de l'argent. Le reste est en section 4, avec le moment où le joueur l'apprend.
+
+## 3. La solitude
+
+Alcide voyage seul du premier au dernier pas. Personne ne le suit ; ceux qui marchent un moment avec lui le quittent à la limite de leur pays. Voici ce qui tient lieu de bande, de carnet et de contradicteur.
+
+**Avec qui parle-t-il ? Avec les années.** Les vingt peaux du fond du ballot portent chacune une étiquette de bois avec une année, de 1906 à 1925 : la plus belle prise de chaque hiver, mise de côté « pour elle ». Au camp, le joueur peut en sortir une. Alcide la retourne, souffle dans le poil, et dit deux phrases : où il était cet hiver-là, et l'âge qu'elle avait (« 1912. Le lynx de la combe. Elle avait dix ans. Dix ans, ça court partout, j'imagine. »). C'est son carnet, sauf qu'il se dépense. Une année vendue ne parle plus : le joueur qui vide le ballot fait taire l'homme, et le silence du camp devient plus lourd d'un chapitre à l'autre. La solitude est donc une quantité que le joueur voit et dont il décide.
+
+**Qui lui répond ? Les lettres.** Dix-sept lettres en vingt ans, relues une par soir, dans l'ordre que le jeu choisit : celles de Philomène, sèches, en français ; celles d'Odile enfant puis adolescente, en anglais d'école, qu'il déchiffre mal. On entend les voix des deux femmes. Elles le contredisent, lui font des reproches vieux de quinze ans, le font rire malgré lui (« Mon oncle Ernest dit que les ours dorment tout l'hiver et que vous aussi probablement. »). Et il y a la lettre qu'il écrit : une phrase par camp, choisie par le joueur, souvent raturée le lendemain.
+
+**Qui le contredit en face ? Ceux à qui il doit payer.** Il n'a presque pas de pièces : pour manger, dormir sous un toit, passer l'eau, il faut qu'une personne accepte une peau ou une journée de travail. Chaque besoin passe donc par quelqu'un qui discute, refuse, s'étonne, donne son avis sur la dot et sur les pères. Le troc est le système de dialogue du jeu. Dans le Nord on prend ses peaux sans discuter ; dans le Sud personne n'en veut, et il doit parler de plus en plus pour obtenir de moins en moins.
+
+**D'où viennent la chaleur et le rire ?** Des gens d'un seul soir (une famille qui presse le sorgho, un équipage de morutier, une salle de bal sur le lac), qui l'accueillent parce qu'il est beau, poli et qu'il paie trop ; de son incompétence complète hors de la neige (le mal de mer, le tramway, le téléphone, la danse des crevettes) ; de ses comptes à voix haute.
+
+**Qu'est-ce qui l'empêche de rester seul ?** Le ballot et la date. **De cesser de l'être ?** La honte. Plusieurs fois on lui offre de rester (une place au bassin de Yellow Row, une valse au Pale Moon, une maison chez les siens à Two-Step Crossing, une part de marais chez Celestino). Il répond chaque fois la même phrase, « la petite se marie », jusqu'au jour où ce n'est plus une raison de partir mais une raison de rester.
+
+**Contre la monotonie : un régime de solitude par chapitre.** Elle change de nature à chaque étape.
+
+| Chapitre | Régime | Ce que cela change en jeu |
+|---|---|---|
+| Prologue | seul chez lui : silence, neige, gestes sûrs | il sait tout faire, il ne parle qu'aux années |
+| 1 | l'homme connu : on le salue par son nom au poste | premières voix, premier troc, il est encore quelqu'un |
+| 2 | le passager : équipage, travail en commun | il est le moins utile du bord ; on rit |
+| 3 | celui qui fuit : il évite les gens, dort dans les ruines | camps sans lettre ; la solitude est une punition qu'il se donne |
+| 4 | celui qui croise ses propres traces : la vieille route | il parle à l'homme qu'il était ; un autre père, mauvais, marche avec lui un moment |
+| 5 | l'homme reconnu : son pays, sa langue | trop de voix, trop de cousins ; il est seul au milieu des siens |
+| 6 | l'inconnu : la ville, sa fille qui ne sait pas | la pire : assis en face d'elle sous un faux nom |
+| Épilogue | seul à nouveau, à une journée de marche d'elle | le même métier, sans le silence |
+
+## 4. La vérité cachée
+
+Ce qui s'est vraiment passé, et quand le joueur l'apprend.
+
+**Il n'est pas « jamais redescendu ».** Au printemps 1911, avec un manchon d'hermine cousu de ses mains pour une enfant de neuf ans, il est descendu par la vieille route jusqu'à l'Old Stage Stand, a déposé le paquet au relais pour prendre la diligence du sud le lendemain, a regardé la diligence partir, et il est remonté. Il n'a pas réclamé le paquet. Il n'en a jamais parlé, pas même à lui. *Le joueur l'apprend au chapitre 4, quand la tenancière du relais lui tend un colis « en souffrance depuis 1911 ».* Le chapitre 3, où il fait demi-tour une seconde fois, prend alors son sens après coup.
+
+**La lettre de 1914.** À douze ans, Odile lui a écrit en anglais qu'elle passerait Pâques chez l'oncle Théodule, à l'épicerie de la route du fleuve, et qu'elle l'attendrait là, sur le banc de la galerie, le dimanche de sa première communion : « c'est sur votre chemin ». Il a lu « communion », n'a pas compris la date ni qu'on l'attendait, n'a demandé à personne de lui lire la lettre parce qu'il avait honte, et a répondu par un mandat et trois lignes. Elle a attendu sur le banc jusqu'à la nuit, en robe blanche. C'est de là que vient la lettre de 1917, la dernière de sa main : « Ne vous dérangez plus. » *Le joueur relit la lettre de 1914 plusieurs fois au camp sans que rien ne la signale ; il comprend au chapitre 5, quand Clovis, le neveu, raconte l'histoire du banc comme une vieille anecdote de famille. Alcide, lui, ressort la lettre le soir même et la relit du doigt, mot à mot : le joueur voit le texte anglais se traduire.*
+
+**Elle ne l'a pas invité.** La lettre de Philomène lue au prologue dit seulement : « Odile se marie le dernier samedi de l'été, à la cathédrale. J'ai pensé que tu devais le savoir. » Il en fait une invitation. *Le télégramme de Mullet Harbor (chapitre 2) dit la suite : « NE VIENS PAS. ELLE NE VEUT NI TOI NI TES PEAUX. » La moitié du jeu se joue en le sachant.*
+
+**Ce que valent les vingt peaux.** Il les croit une fortune. Gardées jusqu'à vingt ans dans une boîte de fer-blanc sous un lit, séchées à la cabane, graissées à la main, elles ont le cuir brûlé, le poil qui casse. *Quatre personnes honnêtes le lui disent, chacune de plus près : Stroud au chapitre 1, Edith Garrow au chapitre 2, puis sa propre fille et son futur gendre au chapitre 6.* Ce n'est pas le marché qui les a tuées (les fourrures se vendent bien en 1926, à vérifier) : c'est de les avoir gardées.
+
+**Ce qu'il faisait avant.** Il n'a pas toujours été l'homme droit des montagnes. De quinze à trente-sept ans il a chassé pour le marché de la ville, et surtout tué des aigrettes au nid sur Feather Island pour les chapeaux, avec un associé, Augustin Fontenot. Il a enterré là-bas un coffre de plumes « pour les mauvais jours ». *Le joueur l'apprend au chapitre 4 : le coffre est pourri, les plumes sont interdites, et l'associé est devenu le gardien de la colonie.* Alcide a donc déjà vu finir un métier, le sien, et il sait que c'était juste.
+
+**Ce que le joueur ne saura jamais** : pourquoi il a laissé partir la diligence en 1911. La tenancière a sa théorie, Augustin la sienne, Philomène la sienne. Alcide dit : « Il faisait beau. »
+
+## 5. La chronologie
+
+### Avant le jeu
+
+| Année | Fait |
+|---|---|
+| 1868 | naissance d'Alcide, fils d'Ovide Thibodeaux, petit habitant de la prairie |
+| 1883-1905 | chasse pour le marché, rat musqué, loutre, plumes d'aigrette sur Feather Island avec Augustin Fontenot |
+| 1898 | il livre du gibier au grand hôtel de l'île qu'on n'appelle pas encore Last Waltz ; Céleste Aubert y est lingère ; ils dansent le dernier soir de la saison, sur le plancher du personnel |
+| 1900 | mariage ; ils vivent dans les Faubourgs, près de la sœur de Céleste, Philomène, et de son mari Ernest Doucet |
+| 1902 | naissance d'Odile |
+| 1905 | fièvre jaune en ville (à vérifier : dernière épidémie) ; Céleste meurt en septembre |
+| 1906 | au printemps, il laisse Odile, quatre ans, à Philomène « pour une saison », remonte à pied, derrière une mule, la route du fleuve, la prairie et la piste des diligences des Terres rouges, vend la mule à Redjack, traverse la Forêt des géants et arrive à Mossback, où le vieux Jonas Rudd le prend comme associé |
+| 1907 | premier mandat ; première peau mise de côté avec son étiquette |
+| 1909 | l'ouragan emporte l'hôtel une nuit de bal ; il ne l'apprend pas |
+| 1910 | il prend un renard argenté sauvage, une fortune à l'époque (à vérifier), et le garde |
+| 1911 | il descend avec le manchon jusqu'à l'Old Stage Stand et remonte |
+| 1912 | il quitte Mossback pour la combe sous le lac gelé, côté est ; il vend désormais à Fiddler's Mill, chez Stroud |
+| 1912-1917 | lettres d'Odile ; 1914, le banc de l'épicerie ; 1917, « Ne vous dérangez plus » |
+| 1914 | mort de Jonas Rudd, enterré à Meadow Chapel |
+| 1918 | Odile entre en apprentissage chez un fourreur du Vieux Carré, payée par les mandats ; la chasse pour le marché est interdite |
+| 1919 | son frère Théodule, l'épicier de la route du fleuve, meurt de la grippe |
+| 1920-1925 | les marais à rat musqué du Sud passent sous bail des compagnies (à vérifier) |
+| hiver 1925-1926 | fluxion de poitrine ; le gardien du Graystone Refuge le trouve et le descend en traîneau ; Toby Harlan relève ses lignes |
+| janvier 1926 | la lettre de Philomène monte au refuge avec le ravitaillement |
+
+### Pendant le jeu : un calendrier qui avance avec l'histoire, jamais avec l'horloge
+
+La carte fixe une saison par zone et le joueur peut revenir sur ses pas : le jeu ne compte donc ni les jours ni les mois. Trois règles tiennent le compte à rebours.
+
+1. **La date est un fait, pas une horloge.** Le mariage a lieu « le dernier samedi de l'été ». Le temps de l'histoire n'avance qu'aux fins de chapitre et aux séquences marquées ; entre deux, le joueur peut errer, remonter voir la neige, pêcher trois nuits. Personne ne dit jamais « on est en mai ». Là-haut c'est l'hiver parce que c'est haut, la prairie est en fleurs parce que c'est la prairie.
+2. **Flâner ne coûte rien.** Le joueur qui chasse trois jours, remonte voir la neige ou fait le tour d'une île n'est jamais puni : le mariage ne peut pas être manqué, et aucune peau ne s'abîme parce que du temps a passé. Les peaux ne s'abîment que par négligence ou par accident (une traversée sans la toile, des nuits humides sans les aérer, voir section 11) : c'est un soin à donner, pas une course. La hâte est dans la tête d'Alcide, qui la dit (« la petite se marie ») ; le joueur la partage s'il veut.
+3. **Le monde marque les étapes.** La crue de la débâcle descend avec lui (torrents au chapitre 1, lac au 3, prairie et voie ferrée au 4, levée au 5, fleuve haut contre la ville au 6) et ne remonte pas. Le chapitre 6 est scandé par les trois bans lus à la cathédrale, trois dimanches de suite : chaque ban est déclenché par l'avancée du joueur, et le troisième ferme les quêtes ouvertes.
+
+| Chapitre | Repère d'histoire | État de la crue |
+|---|---|---|
+| Prologue | la débâcle là-haut ; il se lève | la glace du lac chante |
+| 1 | « elle se marie à la fin de l'été » | torrents gros, moulin menacé, route basse coupée |
+| 2 | le télégramme part, la réponse arrive | les rivières brunes se jettent dans le fjord |
+| 3 | il fait demi-tour | le Grand lac haut et brun, débarcadère noyé |
+| 4 | il redescend par la vieille route | la prairie inondée par plaques, la voie ferrée coupée |
+| 5 | « c'est dans trois semaines » | la levée gardée, une brèche colmatée |
+| 6 | premier, deuxième, troisième ban ; le mariage | le fleuve au ras de la levée devant la ville |
+| Épilogue | « quelques mois après » | l'eau a baissé, la marque reste sur les murs |
+
+## 6. Ceux qu'il croise
+
+### La règle : le joueur qui tue
+
+Le joueur est libre, et l'histoire tient avec un Alcide qui tire. Quatre règles, valables dans tout le document.
+
+1. **Tout le monde peut mourir, sauf trois personnes.** Odile, Philomène et Ernest n'apparaissent que dans des séquences où le jeu ne propose aucun geste violent : Alcide ne lève pas la main sur les siens, c'est sa limite (section 2), et le jeu la tient pour lui. Les enfants sont invulnérables et ne peuvent pas être visés, comme partout dans le jeu.
+2. **Une mort est définitive et le monde la sait.** La nouvelle descend plus vite que lui (section 11, « La nouvelle ») : dans la zone, puis dans les zones en aval, on ferme des portes, on refuse ses peaux ou on les prend en baissant les yeux. Elle arrive toujours jusqu'à Philomène avant lui.
+3. **Chaque figure a un remplaçant.** Sa fonction dans l'histoire passe à quelqu'un de nommé dans sa fiche, qui fait le nécessaire sans la chaleur. Aucune séquence du fil principal n'est bloquée par une mort, sauf deux cas : tuer Rafael ou Celestino supprime le mariage et mène droit à la fin « Le sang » (section 9).
+4. **Le jeu ne juge pas, les gens si.** Il n'y a ni jauge d'honneur ni fin « mauvaise » décidée par un compteur. Tuer l'un des quatre salauds est une issue prévue de leurs nœuds, avec son prix. À la table, Philomène pose une question, une seule, sur chaque mort qu'on lui a rapportée, et le joueur répond la vérité ou non. Un Alcide qui tue sans raison des gens sans nom finit recherché : on l'arrête à l'entrée de la ville, et le ballot passe à Clovis à travers une grille (variante de « Le sang »).
+
+### Les proches : ceux qui ont de bonnes raisons
+
+**Abel Kittredge**, 50 ans, gardien du Graystone Refuge (Hautes montagnes), avec son chien Major. Ancien muletier. Il veut finir l'appentis avant la saison des marcheurs et qu'on lui fiche la paix. C'est lui qui a trouvé Alcide et l'a descendu en traîneau ; il n'en parle pas et n'aime pas qu'on en parle. Parle par constats (« Tu tiens debout. Bon. Fends-moi ça. »). Ne change pas : c'est le dernier homme du monde d'Alcide. Dernière apparition : au col, il regarde le ballot s'éloigner et rentre le chien. Dans l'épilogue, une carte postale du lac gelé arrive à Decima Point, signée d'une patte de chien à l'encre. *Si tué* : le refuge reste froid, le chien suit Alcide jusqu'au col puis remonte ; pas de carte postale dans l'épilogue.
+
+**Toby Harlan**, 27 ans, trappeur, et sa femme **Ruth**, 25 ans ; deux enfants, dont Annie, quatre ans. Mossback Trappers' Camp (Forêt des géants). Il veut une maison à lui avant ses trente ans et ne plus fendre de bardeau l'été. Il a relevé les lignes d'Alcide en le croyant perdu, a tenu sa cabane chaude, a compté chaque peau prise sur ses pièges. Il piège mieux que lui et le sait sans le dire. Parle vite, s'excuse trop ; Ruth parle peu et regarde les mains des gens. Il change selon le premier nœud : associé reconnaissant, fermier d'un vieux qui prend sa part, ou bûcheron amer à Shingle Ring. Dernière apparition : chapitre 3, quand il redescend de la haute ligne et que sa fille se cache de lui. Épilogue : une peau de martre, la plus belle de son hiver, arrive par la poste pour « la demoiselle ». *Si tué* : Ruth tient le camp avec le frère de Toby, Dale ; les scènes de Mossback se jouent sans homme qui rentre, et c'est Ruth qui dit à Alcide qu'il n'a plus de maison là-haut.
+
+**Hiram Stroud**, 63 ans, acheteur de fourrures et marchand à Fiddler's Mill (Monts de la Brume). Il veut vendre le comptoir à son gendre et aller voir la mer une fois. Il achète les peaux d'Alcide depuis 1912 et lui a fait ses mandats chaque automne ; il sait donc mieux que personne ce qui est parti vers la ville et ce qui n'est pas parti. Honnête au cent, et c'est lui qui porte le premier coup : les vingt peaux ne valent presque rien. Parle en prix, tourne les peaux à la lumière de la fenêtre, appelle Alcide « Al » depuis quatorze ans. Change peu : après le verdict, il fait la seule chose qu'il sache faire, il donne une toile cirée pour le ballot. Dernière apparition : chapitre 1 ; épilogue, un relevé de compte arrive, soldé, avec un dollar de trop « pour le timbre ». *Si tué* : son gendre, Wesley Pruitt, achète au poids et ne donne pas de toile.
+
+**Edith Garrow**, 44 ans, éleveuse à la Silver Fox Farm (Fjords), avec son mari Malcolm, qui a une jambe raide. Ancienne institutrice. Elle veut du sang neuf pour ses renards, dont les portées s'affaiblissent, et rembourser la banque avant l'hiver. Elle est l'avenir de la fourrure : quarante argentés identiques en cage. Elle regarde le renard de 1910 comme une relique et pose la question du deuxième nœud. Parle net, par phrases complètes, corrige les fautes des autres sans y penser. Dernière apparition : chapitre 2 ; au chapitre 6, ses peaux numérotées sont sur la table de tri où travaille Rafael. *Si tuée* : Malcolm vend les bêtes ; la ferme est vide au retour.
+
+**Encarnación Baca**, dite doña Chona, 67 ans, tenancière de l'Old Stage Stand (Terres rouges). Elle veut que le camion du courrier arrive à l'heure et que son petit-neveu apprenne à lire. Elle tenait déjà le relais en 1906 et en 1911 : elle a vu Alcide monter, redescendre, remonter. Elle garde les colis en souffrance comme d'autres gardent des chats. Parle peu, en espagnol aux poules et en anglais aux clients, n'oublie aucun visage. Dernière apparition : chapitre 4 ; elle remplit sa gourde sans rien demander. *Si tuée* : le garçon d'écurie, Manuel, donne le colis sans savoir ce que c'est.
+
+**Augustin Fontenot**, 59 ans, gardien de la colonie de Feather Island (Îles du large), ancien associé d'Alcide dans la chasse aux plumes. Il veut que les aigrettes tiennent encore dix ans et que le Bureau lui envoie enfin une barque qui ne prenne pas l'eau. Il a tué plus d'oiseaux qu'Alcide et il est resté ; il a changé de côté quand son prédécesseur a été abattu par des chasseurs qu'il connaissait. Il est ce qu'Alcide aurait pu devenir en ne partant pas. Parle cadien, rit fort, note tout dans un registre. Dernière apparition : chapitre 4 ; épilogue, il passe à Decima Point compter les hérons et ne dit pas bonjour le premier. *Si tué* : la colonie n'a plus de gardien et se vide au fil des chapitres ; la tour du guet reste, registre ouvert.
+
+**Clovis Thibodeaux**, 35 ans, neveu d'Alcide, épicier à Thibodeaux's Grocery (Route du fleuve), cinq enfants. Il veut la pompe à essence neuve et que les clients paient leur cahier. Il parle sans arrêt, sait tout sur tout le monde, a vu Odile chaque été de son enfance. Il est invité au mariage ; Alcide non. Il tient, dans le cahier de crédit de son père, une page « Alcide » : ce que la famille a avancé à Philomène les années où le mandat était en retard. Il ne la réclame pas. Il change : bavard gêné, puis le seul parent du côté du père à la table. Dernière apparition : la table. *Si tué* : sa femme, Azélie, tient le magasin ; personne du côté Thibodeaux n'est au mariage.
+
+**Zénon Dardar**, 61 ans, trappeur et pêcheur houma de Bayou Oldbank (Bayou). Il veut retrouver le papier que son père a signé d'une croix et qui dirait que le marais est à eux. Il passe Alcide en pirogue à travers le bayou en crue. Il connaît les baux mieux que quiconque : on a fait signer les siens en anglais (à vérifier). Parle un français ancien, lent, ne pose pas de questions, tresse en parlant. Dernière apparition : chapitre 6 ; il échange le feutre contre un chapeau de latanier et dit que le feutre est trop chaud « pour un homme qui reste ». *Si tué* : son fils Ovile fait le passage, payant.
+
+**Celestino Morales**, 60 ans, pêcheur de crevettes et trappeur isleño de Decima Point (Plages), père de Rafael, neuf enfants. Il veut garder une saison de plus le marais que son grand-père piégeait, et que son fils ne finisse pas en employé. La compagnie lui demande le prix du bail ou la place. Il est le miroir d'Alcide : même métier à l'autre bout de la carte, et lui n'a quitté personne. Parle espagnol chez lui, français au marché, par proverbes qu'il invente. Il change : méfiant, puis complice dès qu'il entend le nom, puis celui qui offre la place. Dernière apparition : épilogue, il relève la ligne avec Alcide. *Si tué* : pas de mariage (règle 3).
+
+**Rafael Morales**, 27 ans, classeur de peaux à la maison de fourrures du port (Zone industrielle), fiancé d'Odile. Il veut louer l'atelier du vieux fourreur avec elle et ne plus sentir le marais sur ses mains. Il travaille pour la compagnie qui étrangle son père, et le sait. Il classe les peaux d'Alcide sans savoir qui il est : dernier des quatre verdicts. Parle poliment, vite, en chiffres ; se tait dès que son père entre. Dernière apparition : la table, où il apporte une chaise. *Si tué* : pas de mariage.
+
+**Philomène Doucet**, née Aubert, 55 ans, couturière, et son mari **Ernest**, 60 ans, mécanicien au dépôt des tramways (Faubourgs). Elle veut que le mariage se passe sans histoire et que personne ne fasse pleurer la petite ce jour-là. Elle a élevé Odile avec l'argent du Nord et sans le père. Elle n'est pas cruelle : elle a tenu les comptes de vingt ans d'absence. Parle sec, en français, ne s'assied pas quand il est là. Ernest ne dit presque rien et répare des choses ; c'est lui qui mène Odile à l'autel et c'est lui le père, tout le monde le sait, lui compris. Elle change d'un cran : de « ne viens pas » à « reste dans le fond », puis à une assiette au bout de la table. Dernière apparition : épilogue, à la fenêtre.
+
+**Odile Thibodeaux**, 24 ans, finisseuse en pelleterie dans un atelier du Vieux Carré. Elle veut l'atelier, Rafael, et qu'on cesse de lui parler de son père. Elle a les mains d'Alcide, souffle dans le poil comme lui et sifflote, sans savoir d'où il vient, l'air qu'il sifflote. Elle parle anglais au travail, français chez sa tante, dit « vous » à tout le monde. Elle le reçoit comme un client sous le nom de Jonas Rudd et coupe sur elle-même le cadeau de « sa fille ». Elle change peu, et c'est la justesse de la fin : elle ne dit jamais « papa ». Dernière apparition : la dernière image.
+
+### Les salauds : ceux qui savent ce qu'ils font
+
+Quatre hommes qui font du mal en le sachant. Chacun vient de quelque part, aucun n'est excusé, et chacun a un geste droit qui empêche de le ranger.
+
+**Dell Rainey**, 48 ans, « le Capitaine », chef du camp de térébenthine de Blond Rosin Still (Pinèdes). *Ce qu'il fait* : il tient cent hommes par la dette. Paie en jetons du magasin, compte le lard au double, reprend aux chiens ceux qui partent, et casse une main quand il faut un exemple. *D'où il vient* : fils d'un boutiquier ruiné par ses clients, gemmeur à douze ans dans un camp pareil ; il a conclu que la dette est la seule chose qui fait tenir un homme debout. *Ce qu'il veut* : son quota de barils, et qu'on ne dise pas qu'il vole. *Ce qui dérange* : il ne triche jamais d'un cent sur un compte, paie Alcide exactement, et pendant la grippe de 1918 il a soigné le camp seul et enterré onze hommes dont il sait encore les noms. *Voix* : douce, patiente, il explique. *Dernière apparition* : chapitre 3 ; ses suites sont à Jubilee Oaks (chapitre 6). *Si tué* : la compagnie envoie le shérif et un chef pire ; Alcide est recherché dans les Pinèdes ; les hommes du camp ne sont pas libres pour autant.
+
+**Earl Cobb**, 52 ans, ancien « louvetier » à primes, et sa fille **Nell**, 19 ans. Sur la route : traces aux Monts de la Brume et à la Bell Fold, rencontre à Fire Lookout Perch, dénouement à la Great Arch (Terres rouges). *Ce qu'il fait* : il empoisonne des carcasses à la strychnine pour toucher la prime (à vérifier), tue ainsi chiens, aigles et tout ce qui mange ; depuis que les loups manquent, il vide les cabanes de ligne et vole les vieux sur les routes. Il vole quatre années à Alcide après avoir marché deux jours avec lui. *D'où il vient* : le même métier qu'Alcide, payé par les éleveurs pour finir les loups, puis remercié quand il n'y en a plus eu. *Ce qu'il veut* : une paire de bottes pour Nell et qu'elle n'ait jamais à savoir. *Ce qui dérange* : il n'a pas quitté sa fille un seul jour depuis qu'elle a six ans, et il le dit à Alcide. En volant, il a sorti du sac la boîte aux lettres et l'a posée bien en vue, fermée : on ne vend pas ça. *Voix* : drôle, chaleureux, il s'y connaît en poil ; le premier homme avec qui Alcide a aimé marcher. Nell cuisine, ne sait pas lire, l'aime sans réserve et commence à compter ce qui disparaît derrière eux. *Suites* : section 9, nœud 4.
+
+**Harlow Grice**, 45 ans, chef des gardes de la levée (Route du fleuve), puis chef des gardes de la compagnie des marais à Decima Point (Plages). *Ce qu'il fait* : pendant la crue, il rafle dockers noirs et vagabonds et les fait remplir des sacs sous les fusils (à vérifier) ; il a tiré sur un homme qui voulait rejoindre sa famille. Plus tard il brûle les cabanes des trappeurs sans bail et tire sur les pirogues. *D'où il vient* : né dans un camp de levée, briseur de grève sur les quais, « adjoint spécial » ; il a vu deux fois une digue céder parce que des hommes étaient partis dormir. *Ce qu'il veut* : que ça tienne. *Ce qui dérange* : il passe la nuit dans la brèche, de l'eau à la poitrine, le dernier à sortir ; la ville basse est sauvée par lui ; il tient parole, y compris envers ceux qu'il méprise. *Voix* : égale, sans colère, appelle tout le monde « mon ami ». *Dernière apparition* : chapitre 6, le bail. *Si tué sur la levée* : personne ne tient la brèche, Roustabout Landing prend l'eau ; au chapitre 6 les gardes sont menés par son second, Roy Stubbs, qui boit et tire plus vite.
+
+**Théophile Mayeux**, 54 ans, marchand de la côte, armateur de toutes les barques de Gull Stilts (Last Waltz Island), trafiquant d'alcool par Powder Key et Pelican Bar. *Ce qu'il fait* : il fixe le prix de la crevette et tient le compte de chaque famille ; personne n'en sort. Il débarque le rhum la nuit et a fait noyer l'homme qui allait parler. *D'où il vient* : petit mareyeur qui a perdu sa femme et ses deux frères la nuit où l'ouragan emporta l'hôtel, il a rebâti le village avec les planches de la salle de bal et nourri tout le monde un an sans intérêt ; il estime que l'île lui doit sa vie, ce qui est vrai. *Ce qu'il veut* : le marais de Decima Point pour ses débarquements, donc Celestino dans son cahier. *Ce qui dérange* : il paie l'huile du fanal que la veuve du noyé rallume chaque soir, sans qu'elle le sache ; il est le seul à offrir à Celestino de quoi payer le bail. *Voix* : cordiale, généreuse, tutoie, offre à boire. *Dernière apparition* : chapitre 6. *Si tué* : les barques vont à ses créanciers de la ville, qui les retirent ; Gull Stilts se vide avant l'épilogue.
+
+Autour d'eux, des figures d'un seul nœud : **Isaiah Moss**, 26 ans, gemmeur endetté, et son frère **Amos** (Blond Rosin Still) ; **Lucius Tate**, 31 ans, docker raflé sur la levée, dont la femme est de l'autre côté de l'eau ; **Walter Pence**, 38 ans, agent de la compagnie des marais, raisonnable, qui a des chiffres et pas de fusil ; **Honorine Lasseigne**, la veuve du fanal ; **Anders Lindqvist**, patron du morutier de Codfish Steps (famille venue des côtes du Nord) ; **Sidney Kranz**, costumier du film.
+
+## 7. Le déroulé
+
+Les renvois « P » désignent les préparations de la section 8, les renvois « N » les nœuds de la section 9. « Camp » : une nuit dehors avec les gestes de la section 11.
+
+**Comment le joueur est mené.** Aucune flèche, aucun couloir : le principe (« l'appât, pas la flèche ») est en section 11 et les appâts sont détaillés en section 10. Chaque chapitre indique ici ce qui attire vers ses lieux, ce qui se joue dans un ordre libre, ce qui est un passage obligé, et où se trouve sa période de liberté. Une séquence « à l'arrivée » se déclenche quand le joueur atteint le lieu, par quelque chemin et à quelque moment que ce soit ; s'il n'y passe pas, elle n'a pas lieu et l'histoire tient. Un nœud devant lequel le joueur ne passe jamais compte comme « il a passé son chemin sans savoir », et sa suite le lui apprend plus loin.
+
+### Prologue. La débâcle
+
+**Zones** : Hautes montagnes. **Ce qui change dans l'homme** : il se croyait chez lui pour toujours ; il découvre qu'on l'a déjà remplacé, et bien. Il part en croyant qu'il est invité. **État du monde à la fin** : la glace du lac chante, les torrents se réveillent ; ses lignes sont à un autre, selon son choix.
+
+**Ce qui attire** : sa propre ligne de pièges, un piège tous les deux cents pas, qui mène le joueur sans qu'on lui dise rien ; puis une fumée au-dessus de sa cabane, où personne ne devrait faire de feu. **Ordre** : linéaire, c'est l'apprentissage. **Liberté** : entre P4 et P5, le haut pays est ouvert (grotte de glace, pêche au trou, mouflons) aussi longtemps que le joueur veut dire adieu ; c'est son geste, écrire au cahier du cairn, qui referme.
+
+| N° | Titre | Lieu | Objectif du joueur | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| P1 | Debout | Graystone Refuge | Se lever, fendre le bois de Kittredge | Six semaines de lit. Il paie sa soupe en bûches, compte ses doigts. Kittredge lui tend une lettre montée avec le ravitaillement : Philomène, quatre lignes. Il sifflote en fendant. | pose P3, P16 |
+| P2 | Les lignes | lac gelé, Krummholz Den | Relever sa ligne de pièges | Apprentissage de la piste et du piège. Ses pièges ont été retendus par un autre, mieux. Deux chiens morts près d'un appât qui n'est pas à lui. Il trouve Toby, qui a peur de lui. | pose P14, P24 |
+| P3 | La cabane | sa cabane, sous Smoking Spring | Rentrer chez soi | Le poêle est chaud, les peaux de l'hiver sont sur les planches : celles de Toby, comptées à part de celles prises sur ses pièges. Toby parle de sa petite de quatre ans. **N1.** | pose P17 |
+| P4 | Le ballot | sa cabane | Faire le ballot | La boîte de fer-blanc sous le lit : vingt peaux, vingt étiquettes. Il souffle dans chacune. Trente peaux courantes par-dessus. Barbe, miroir, mackinaw, raquettes. | pose P1, P2, P7, P12, P13 |
+| P5 | Le col | Logbook Cairn, Windbreak Wall | Passer le col | Il écrit un mot au cahier du cairn (« Descendu. »). Kittredge demande où il va. « La petite se marie. » Le titre. | pose P4, P26 |
+
+### Chapitre 1. Le poste
+
+**Zones** : Hautes montagnes (versant sud), Monts de la Brume. **Ce qui change** : il descend en homme riche et connu ; il repart en sachant que sa fortune tient dans une main, et il décide de ne pas le croire. **État du monde** : les torrents sont gros, le moulin a failli partir, la route basse et la chaloupe du lac sont coupées ; le télégramme est parti.
+
+**Ce qui attire** : la pente (descendre est le seul chemin facile), le grondement de Bridal Veil Drop qu'on entend avant de le voir, puis, depuis Watcher's Ledge, tout le pays d'un regard : le clocher blanc et la roue de Fiddler's Mill, la fumée du sorgho, la cloche de la chapelle. Le ballot plein donne envie de vendre : c'est le joueur qui cherche le comptoir. **Ordre** : 1.2 à 1.5 à l'arrivée, dans n'importe quel ordre ou pas du tout ; 1.6 et 1.7 obligés (on ne passe pas plus bas sans apprendre que la route est coupée, et quiconque le dit nomme Stroud). **Liberté** : après le verdict, les Monts sont ouverts. Stroud a dit que les peaux fraîches, elles, se vendent : le joueur peut piéger le castor à Crow Lake et refaire son lot courant. La toile cirée l'attend au comptoir quand il se décide pour la côte ; rien ne le presse que lui.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 1.1 | La descente | Frozen Falls, Bridal Veil Drop | Descendre jusqu'aux érables | La neige en plaques, puis le roux. Premier arrêt « pour regarder le pays ». Premier camp : aérer, une lettre, une année. | pose P20 |
+| 1.2 | Le type | Watcher's Ledge | (à l'arrivée) | Un photographe de cartes postales le paie dix cents pour poser en « vrai trappeur ». Il pose mal, trop droit. | pose P13 |
+| 1.3 | Jonas | Meadow Chapel | (à l'arrivée) Nettoyer une tombe | La tombe de Jonas Rudd, son vieil associé. Il arrache l'herbe, redresse la croix et lui donne des nouvelles des martres. | pose P5 |
+| 1.4 | L'eau | Haze Gristmill | (à l'arrivée) Aider le meunier à sauver ses sacs | Le bief déborde. Portage contre un sac de farine. Le chien du meunier est mort la veille d'avoir mangé « quelque chose dans le bois ». | P16, P14 |
+| 1.5 | Le sorgho | The Syrup Place | (à l'arrivée) Passer une nuit sous un toit | Une famille presse le sorgho. On lui demande pour qui sont les peaux. « Une dot ? Ça se fait encore ? » Il parle d'un hôtel sur une île où l'on dansait. Il paie trop. | pose P15, P25 |
+| 1.6 | Le compte | Fiddler's Mill, comptoir de Stroud | Vendre les peaux courantes, montrer les vingt | Apprentissage du troc. Stroud souffle dans le poil, tourne le cuir à la fenêtre, et donne son prix pour les vingt : presque rien. Alcide dit qu'il a « autre chose de côté, en bas ». | P1, P7 ; pose P18 |
+| 1.7 | Dix mots | Fiddler's Mill, magasin | Envoyer un télégramme | Le mot coûte ; il rature pour sauver un rat musqué. Le joueur choisit ce qui reste. Route basse coupée : Stroud conseille le bateau de morue de Codfish Steps. | pose P8 |
+| 1.8 | La toile | Fiddler's Mill, Iron Fire Tower | Prendre le chemin de la côte | Stroud lui donne une toile cirée : « En bas, ça pourrit. » Au loin, le bal du moulin ; il n'entre pas. | pose P6 |
+
+### Chapitre 2. La côte froide
+
+**Zones** : Fjords, la mer, Pinèdes (Mullet Harbor). **Ce qui change** : il apprend que le monde fabrique maintenant ce qu'il allait chercher, puis qu'on ne veut pas de lui. Il cesse de descendre. **État du monde** : selon N2, la combe aux renards est vendue ou non ; une première peau est abîmée par la mer.
+
+**Ce qui attire** : la cloche de brume et les maisons rouges de Codfish Steps au bout du sentier ; l'odeur du fumoir ; les glapissements des renards au crépuscule, qu'un trappeur ne peut pas entendre sans aller voir ; l'aurore. **Ordre** : 2.1 obligé ; 2.2 à 2.5 libres. Trois façons de payer le passage : quatre peaux, une semaine de saumure, ou de l'huile de phoque et du poisson de ligne que le joueur va chercher seul (Lindqvist prend les trois). La ferme aux renards se trouve en livrant pour le fumoir, en suivant les cris, ou parce que Stroud en a parlé. 2.6 à 2.9 obligés et d'un trait. **Liberté** : l'attente des barils. Les fjords sont ouverts (pêche, phoques, Sea Veil Falls par la vire). La corne du morutier, trois coups portés par l'eau, annonce la marée ; si le joueur ne vient pas, le bateau part à la suivante, autant de fois qu'il faut.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 2.1 | Les marches | Codfish Steps | Trouver un passage vers le sud | Il compte les marches. Lindqvist dit son prix et attend ses barils. | |
+| 2.2 | La saumure | Graypass Smokehouse | (libre) Gagner son passage | Cuves, barils, treuil. Ses doigts gelés dans le sel. On rit de lui gentiment ; il est lent et il finit tout. | |
+| 2.3 | Quarante pareils | Silver Fox Farm | (à l'arrivée) | Quarante renards argentés en cage. Edith Garrow regarde celui de 1910, souffle dedans : « Il était beau. » Elle dit ce qu'il valait, ce qu'il vaut. | P1, P7 |
+| 2.4 | Le terrier | Silver Fox Farm | Répondre à Edith Garrow | **N2.** Elle ne veut pas la peau : elle veut savoir où il l'a pris. | |
+| 2.5 | L'aurore | le fjord, la nuit | (libre) Camper | Aurore boréale, orques dans le chenal. Il lit la lettre des dix ans et celle des douze ans, qui parle d'une communion. | pose P10 |
+| 2.6 | Appareiller | Graypass, Sea Veil Falls | Charger et partir | La chute tombe dans la mer à côté du bateau. Il ne sait où se mettre. | |
+| 2.7 | Le grain | au large, Cormorant Point Light | Garder le ballot au sec | Coup de vent. Le joueur arrime, couvre, écope. Mal de mer. Une peau prend l'eau : première tache. | paie P6 |
+| 2.8 | La réponse | Mullet Harbor | Débarquer, passer au bureau du port | Glacière, criée. On parle d'une île, Last Waltz. Un télégramme l'attend : « NE VIENS PAS. » | paie P8 ; P15 |
+| 2.9 | Le carrefour | sortie de Mullet Harbor | Choisir une route | Le poteau dit Decima Point et la ville, deux jours. Il s'assoit. L'objectif change à l'écran : « Rentrer. » | pose P11 |
+| 2.10 | Sawdust City | Sawdust City Chimneys | Camper | Un bourg de scierie dont il reste deux cheminées. Ce soir, le camp refuse les lettres. | |
+
+*Le carrefour, seul endroit où le jeu retient le joueur.* S'il prend quand même la route du sud, Alcide marche, ralentit, s'arrête au premier pont et dit : « Pas comme ça. » Il ne va pas plus loin que la Surfmen's Station, d'où l'on voit les fanions de Decima Point. Le joueur a touché du doigt la fin et sait qu'elle est à deux jours ; c'est voulu.
+
+### Chapitre 3. Rentrer
+
+**Zones** : Pinèdes et tourbières, Grand lac, Gorges (nord), Forêt des géants, pied des Hautes montagnes. **Ce qui change** : il fuit vers une maison qu'il a cédée, pour la reprendre. Il arrive, voit une enfant qui ne reconnaît pas son père après un seul hiver, et n'a plus d'endroit où rentrer. Il redescend, cette fois sans croire qu'on l'attend. **État du monde** : le lac est haut ; le camp de térébenthine garde la trace de N3 ; Mossback est le foyer d'un autre.
+
+**Ce qui attire** : la neige des sommets, visible à l'ouest-nord-ouest de partout, est le seul cap ; entre elle et lui, tout est au choix. La colonne de fumée noire de l'alambic et le seul magasin entre le port et le lac (le joueur sort du bateau sans farine) ; la cloche du parc à moutons ; les guirlandes d'ampoules du pavillon sur l'eau, la nuit ; la vapeur des sources dans la gorge ; puis les géants, qu'on voit dépasser de la forêt à une heure de marche. **Ordre** : tout est à l'arrivée de 3.1 à 3.10. Trois chemins vers l'ouest : la rive nord du lac (le pavillon), la rive sud (le fort, le débarcadère noyé), ou une barque louée par l'île. Seuls 3.11 à 3.13 sont obligés. **Liberté** : c'est la grande respiration du milieu du jeu. Un homme qui rentre chez lui n'a pas de date : lac, gorges, sources, géants sont à lui. Ce qui referme : le joueur monte de lui-même vers la neige, parce que c'est ce qu'il a dit qu'il ferait.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 3.1 | La sciure | Yellow Row | (à l'arrivée) | On lui offre une place au bassin à grumes. « Un homme de votre âge ne devrait pas être sur la route. » | |
+| 3.2 | Les jetons | Blond Rosin Still | (à l'arrivée) Acheter de la farine | Le magasin ne prend ni peaux ni dollars : des jetons. Il travaille une journée aux barils. Rainey le paie au cent près. Isaiah lui parle derrière les cases. | |
+| 3.3 | La dette d'Isaiah | Blond Rosin Still, tourbières | Partir, ou non | **N3.** Racheter, emmener de nuit par la tourbière, ou passer. | |
+| 3.4 | Les chiens | The Bell Fold | (à l'arrivée) Dormir chez les bergers | Bergers basques. Trois chiens morts au printemps près d'une carcasse. On lui montre l'appât. Il reconnaît le travail d'un louvetier. | P14 |
+| 3.5 | La lune pâle | Pale Moon Pavilion | (à l'arrivée) | Soir de bal sur pilotis. Une femme de son âge l'invite. Il siffle l'air sans y penser quand l'orchestre le joue. | P3 |
+| 3.6 | L'île | Island of Ruins, Fort Desolation | (à l'arrivée) | Les ruines d'un hôtel d'eaux brûlé en 1880. « Un hôtel, ça dure pas. » Three Birches Landing est sous l'eau. | P15, P16 |
+| 3.7 | L'eau chaude | Curtain Falls and Hot Springs | (à l'arrivée) Se laver | Il se baigne ; on voit le corps, les cicatrices, la toux. Dans la vasque voisine, un arpenteur : tout ceci sera sous un lac de barrage. | |
+| 3.8 | La mire | Damsite Survey Camp | (à l'arrivée) Porter la mire une journée | Travail payé en vrais dollars. Il tient droit le bâton qui mesure la fin de la vallée. | |
+| 3.9 | Le bardeau | Shingle Ring | (à l'arrivée) | Selon N1, Toby y fend du bardeau, ou l'épicier montre l'ardoise des Harlan. Alcide peut la payer. | suite N1 |
+| 3.10 | Le géant | The Hollow Giant, Big Stump Camp | (à l'arrivée) Camper dans l'arbre | Il y a dormi en 1906 : « A.T. » gravé dans le charbon. Autour, des souches larges comme des cabanes. | |
+| 3.11 | Mossback | Mossback Trappers' Camp | Reprendre ses lignes | Ruth, les enfants, ses propres planches à peaux au mur. Toby est sur la haute ligne. Il attend pour le lui dire en face. | |
+| 3.12 | Le retour de Toby | Mossback | Attendre | Toby rentre après des semaines, barbe gelée. Annie se cache derrière sa mère et pleure. Alcide regarde. Il ne dit pas ce qu'il était venu dire. | paie P17 |
+| 3.13 | Les raquettes | Mossback, à l'aube | Partir | Il accroche les raquettes et la casquette de fourrure au mur. L'objectif : « Descendre. » | paie P12 |
+
+*Selon N1.* Lignes données ou louées : il vient les reprendre, comme écrit. Lignes reprises au prologue : il monte retrouver sa cabane et passe la nuit à Mossback ; Toby rentre de six semaines au bardeau, et la scène d'Annie est la même. Dans les trois cas, les raquettes laissées au mur sont pour Toby : c'est sa façon de rendre la montagne sans le dire.
+
+### Chapitre 4. La vieille route
+
+**Zones** : Forêt des géants (sud), Gorges (Redjack Diggings), Terres rouges, Delta, Feather Island (Îles du large). **Ce qui change** : il refait à l'envers la route de 1906 et croise l'homme qu'il était : celui qui a vendu sa mule, celui qui a laissé un colis, celui qui tuait des oiseaux. Il marche deux jours avec un père qui n'a jamais quitté sa fille et qui le vole. Ses trois trésors de réserve (le renard, le manchon, les plumes) sont morts tous les trois. **État du monde** : la suite de N4 court devant lui ; la prairie est inondée par plaques, la voie ferrée coupée ; la colonie de Feather Island porte la trace de N5.
+
+**Ce qui attire** : la vieille route elle-même, seule trace droite dans la roche rouge, jalonnée par l'éolienne du relais (le seul point d'eau sûr), le feu tournant de l'Air Mail Arrow la nuit, les réflecteurs du cinéma qui brillent au soleil, l'Arche qu'on voit de partout. Après le vol, des traces de mule et de deux marcheurs, que le joueur lit comme il lit celles d'un lynx. Dans le delta, le vol du soir : toutes les aigrettes passent vers l'ouest, vers le même point. **Ordre** : Cobb vient au joueur, sur quelque sentier qu'il descende (4.1) ; 4.2 et 4.3 dans l'ordre qu'on veut, et le vol a lieu la deuxième nuit passée en leur compagnie, où que ce soit ; 4.4 est obligé par la soif (le relais est le seul point d'eau de la piste, et son éolienne se voit de loin) ; si le joueur l'évite malgré tout, doña Chona fait suivre le colis par le camion du courrier jusqu'à l'épicerie Thibodeaux, où il l'attend en 5.3. 4.5 et 4.6 sont deux autres façons de retrouver la piste (le gardien du feu les a vus, le costumier a acheté une des peaux) ; 4.7 obligé. De 4.8 à 4.11, à l'arrivée. 4.12 à 4.14 se déclenchent si le joueur va à l'île, et il y va de lui-même : Alcide a parlé du coffre depuis le chapitre 1. **Liberté** : après l'Arche. Les Terres rouges du sud et le delta n'ont aucune échéance : mustangs, tonte, pêche, lagunes. Ce qui referme : rien avant que le joueur prenne la levée vers l'est.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 4.1 | Du café | Fire Lookout Perch, ou tout sentier du sud | (Cobb vient au joueur) | Une odeur de café, une mule, un homme qui rit et sa fille. Cobb souffle dans une martre : il s'y connaît. Ils vont du même côté. | P1, P14 |
+| 4.2 | La mule | Redjack Diggings | (à l'arrivée) S'habiller pour la chaleur | En 1906, des tentes ; il y a vendu sa mule. Aujourd'hui un bocard et un magasin. Pantalon de toile. Cobb : « Moi, la mienne, je l'ai pas laissée. » | pose P21 |
+| 4.3 | Le canal | Acequia Plaza | (à l'arrivée) Curer le canal avec le village | Jour de curage, repas commun, piments. La première soirée où il rit. À l'aube, Cobb, Nell, la mule et quatre années ont disparu. La boîte aux lettres est posée bien en vue. | |
+| 4.4 | En souffrance | Old Stage Stand | (à l'arrivée) Boire, demander | Doña Chona les a vus passer. Puis elle le regarde mieux et sort un colis de 1911. Le manchon. | paie P11 ; pose P9 |
+| 4.5 | Le feu tournant | Air Mail Arrow | (à l'arrivée) Camper | Un avion passe dans la nuit avec le courrier. « Une lettre met une nuit, asteur. » Il écrit une phrase. | |
+| 4.6 | La fausse rue | Picture-Show Street | (à l'arrivée) | Sept façades sans rien derrière, là où il y avait un vrai relais. Kranz a acheté une année à Cobb ; il la revend au prix du cinéma. Il veut aussi le mackinaw : le leur « fait faux ». | paie P13 |
+| 4.7 | L'Arche | The Great Arch | Reprendre ses peaux | **N4.** Leur feu sous l'arche, la nuit. Nell dort contre son père. | paie P14, P21 |
+| 4.8 | La tonte | Shearing Camp | (à l'arrivée) | Selon N4 : les bergers racontent ce qu'ils ont fait, ou demandent s'il a vu l'homme à la mule. | suite N4 |
+| 4.9 | L'eau qui monte | Sheafwater Pumping Plant | (à l'arrivée) | La pompe à vapeur, le canal vers les rizières : la prairie des bêtes est devenue du riz. On dit la voie ferrée coupée à Hatcher's Switch. | P16 |
+| 4.10 | Ceux qui suivent l'eau | Shantyboat Bend | (à l'arrivée) Louer une pirogue | Hameau flottant. On lui parle de Last Waltz, où un cousin pêche. Au soir, les aigrettes passent toutes vers l'ouest. Il dit : « Elles sont revenues. » | P15, P18 |
+| 4.11 | Danser la crevette | Pink Platforms | (à l'arrivée) Payer la pirogue en travail | Il foule les crevettes sèches en chaussons de toile, très droit, parmi des gens qui dansent mieux. Isidro Bautista le paie et lui donne à manger. | |
+| 4.12 | Le coffre | Feather Island, Plume Hunters' Camp | Déterrer le coffre | Des plumes moisies, collées. Un fusil dans son dos : Augustin. « T'es en retard de vingt ans pour celles-là. » | paie P18 |
+| 4.13 | La nuit des nids | Egret Rookery, Warden's Blind | Passer la nuit sur l'île | **N5.** Des garçons de Shantyboat Bend viennent tirer au nid. Alcide sait par où : il venait par là. | |
+| 4.14 | La barre | Bar Pilots' Lookout | Repartir vers l'est | Les pilotes disent le fleuve très haut, la levée gardée. Augustin, en le quittant : « Céleste t'aurait dit d'y aller plus vite. » | P16 |
+
+### Chapitre 5. Le pays
+
+**Zones** : Route du fleuve, Prairies fleuries, Rive sud. **Ce qui change** : sa langue lui revient, et avec elle ce qu'on sait de lui ici. Il apprend ce que disait la lettre de 1914. Sur la levée, il travaille une nuit sous les ordres d'un homme mauvais qui a raison. Il voit la ville de l'autre rive et paie le bac avec sa dernière peau courante : il ne reste que des années. **État du monde** : selon N6, la brèche a tenu ou les jardins sont sous l'eau ; les siens savent qu'il est descendu.
+
+**Ce qui attire** : la levée, route surélevée d'où l'on voit tout ; la haute cheminée froide de la sucrerie ; puis une enseigne, que le joueur lit avant Alcide : THIBODEAUX'S GROCERY. Le samedi soir, l'accordéon de Two-Step Crossing porte sur toute la prairie ; de jour, le nuage orange du chêne aux papillons. Vers l'est, à la nuit, une ligne de lanternes sur la levée. **Ordre** : 5.1, 5.2, 5.4, 5.5 et 5.6 à l'arrivée, ordre libre. 5.3 est obligé sans en avoir l'air : l'épicerie est sur la route, son nom fait le reste, et si le joueur passe au large, Clovis, prévenu par la vieille de Cold Chimney ou par un cousin, le rattrape en charrette sur la levée. 5.7 à 5.10 obligés : la route de l'est est coupée par la brèche, il n'y a pas d'autre passage que la levée, puis le bac. **Liberté** : la prairie, entre l'épicerie et les lanternes. Il est chez lui, on le nourrit, les peaux ne servent à rien ici. Ce qui referme : le joueur marche vers les lanternes.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 5.1 | Au cordeau | Long Lot Gardens | (à l'arrivée) | Des rangs de choux tirés au cordeau, une charrette qui le prend sur la levée. On lui parle français sans y penser ; il répond. | |
+| 5.2 | La cheminée froide | Cold Chimney Quarters, Sour Gas Derricks | (à l'arrivée) | Il vendait des canards ici. Le moulin est mort, trois derricks hochent la tête, les mares font des bulles. Une vieille le reconnaît à sa façon de marcher. | |
+| 5.3 | Le banc | Thibodeaux's Grocery | S'asseoir, entrer | Il s'assoit sur le banc de la galerie pour souffler. Clovis sort, parle sans arrêt : Théodule est mort, lui est invité au mariage, et la petite a attendu sur ce banc en robe blanche, en 14. Le cahier, la page « Alcide ». | paie P10 ; pose P19 |
+| 5.4 | Le samedi | Two-Step Crossing | (à l'arrivée) | Le bal. « Alcide à Ovide ! On t'a fait dire une messe ! » La tombe de sa mère. Une cousine lui donne une chemise de cotonnade. On joue la valse ; il sort. | P3 |
+| 5.5 | Les mites | Monarch Oak | (à l'arrivée) Camper sous le chêne | Les papillons se posent sur lui. Quand il ouvre le ballot, autre chose s'envole : des mites. Il étale tout au soleil, année par année. | P6 |
+| 5.6 | Cinquante cents | Hatcher's Switch | (à l'arrivée) | La voie est coupée, le bétail attend. Un voyageur de commerce offre cinquante cents d'un lynx : « Pour un tapis d'auto. » Selon N4, Nell sert à l'hôtel. | suite N4 |
+| 5.7 | Les lanternes | The Long Oak Walk, Bellefontaine Manor | Suivre la levée vers l'est | L'allée de chênes, la maison aux volets clos. Des gardes, des fusils, des hommes noirs qui portent des sacs. Grice : « Tu as des bras, mon ami. » | P16 |
+| 5.8 | La brèche | levée de Roustabout Landing | Tenir la nuit | **N6.** Lucius Tate veut filer rejoindre sa femme. Grice est dans l'eau jusqu'à la poitrine. | paie P16 |
+| 5.9 | Le pavillon jaune | Two Shores Quarantine | (rive sud, à l'arrivée) | L'étuve à hardes. En 1905 on y a passé leur linge ; elle est morte quand même. Un infirmier lui demande s'il a de la fièvre. « Plus depuis vingt ans. » | |
+| 5.10 | En face | Artichoke Landing | Passer le fleuve | Le banc des voyageurs, les flèches de la cathédrale de l'autre côté de l'eau. Salvatore Greco, le passeur, prend le dernier castor. Il change de chemise avant d'embarquer. | |
+
+### Chapitre 6. Les bans
+
+**Zones** : Vieux Carré, Garden District, Faubourgs, Zone industrielle, Bayou, Plages, Îles du large (Lantern Island, Salt Hill Island, Powder Key, Last Waltz Island), Rive sud (Whiteshell Camp). **Ce qui change** : il s'assoit devant sa fille sous un faux nom et lui commande son propre cadeau. Pendant qu'on apprête les peaux, il travaille pour le père du fiancé et découvre où finit son métier. Il doit décider à qui vont les dernières années, puis s'il dit son nom. **État du monde** : le fleuve est au ras de la levée ; selon N7, le marais des Morales est payé, vendu à Mayeux ou brûlé ; les trois bans sont lus.
+
+**Ce qui attire** : les cloches de la cathédrale, entendues depuis le bac, puis de partout en ville ; le tramway sous les chênes, qui mène au cimetière ; l'odeur de camphre et de poil d'une rue de fourreurs. Hors de la ville : les fanions du mât de Decima Point, le grand phare la nuit, la cloche de l'hôtel montée sur un mât à Gull Stilts, le fanal de la veuve. Et un besoin simple, donné par Odile elle-même : il faut des peaux fraîches pour doubler, du sel pour celles qui tournent, des boutons de nacre. **Ordre** : 6.1 obligé (les cloches du premier dimanche) ; 6.2 à 6.4 dans l'ordre qu'on veut, les scènes s'ajustent d'une réplique ; 6.5 ouvre l'attente. De 6.6 à 6.11, tout est à l'arrivée et rien n'est obligé sauf 6.8, que le besoin de peaux fraîches amène ; 6.12 se déclenche au retour à Decima Point ; 6.13 à 6.16 obligés. **Liberté** : la plus longue du jeu. L'apprêteur dit : « Revenez dans quinze jours. » Tout le sud-est est ouvert, à pied et en barque, y compris les îles où l'histoire ne va pas (Shell Mound, Seal Stacks, Pelican Bar). Le deuxième ban est annoncé par quelqu'un qui revient de la messe, où que soit le joueur. Ce qui referme : le joueur retourne chercher ses peaux ; alors seulement le troisième ban est lu.
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| 6.1 | Premier ban | St. Louis Cathedral | Entrer | Dans le fond, debout. Le prêtre lit : « …et Odile Thibodeaux, fille de feu Céleste Aubert et d'Alcide Thibodeaux, absent. » Personne ne se retourne. | paie P8 |
+| 6.2 | Le four | St. Roseline Cemetery (Garden District) | Trouver la tombe | Le tramway, qu'il prend mal. Un four dans le mur, des fleurs fraîches. Il frotte le marbre avec son foulard. | P5 |
+| 6.3 | La boutique | atelier du fourreur, Vieux Carré | Faire apprêter les peaux | Scène écrite (section 12). Elle souffle dans le poil, sifflote, prend la commande au nom de Jonas Rudd et la coupera « sur elle ». | paie P1, P3, P5 ; pose P23 |
+| 6.4 | Le perron | maison des Doucet, Pecan Shade Porches | Se présenter à Philomène | Elle ne s'assied pas. « Une dot. On est en 1926. » Puis : « Reste dans le fond. Et arrive propre. » Ernest, derrière la moustiquaire, répare une lampe. | paie P25 |
+| 6.5 | Le tri | maison de fourrures du port, Port and Switchyard | Porter les peaux à l'apprêteur | Des ballots de dix mille rats musqués. Rafael classe les années, poliment : dernier verdict. Il pose le renard de 1910 à côté d'un argenté numéroté de la ferme Garrow. Pence passe, parle baux. | paie P7 |
+| 6.6 | Les trois chênes | Jubilee Oaks | (à l'arrivée) | Jour de marché. Selon N3 : Isaiah plâtre un mur, ou sa mère demande si quelqu'un est passé par le camp. | suite N3 |
+| 6.7 | Par l'eau | Cypress Cathedral, Bayou Oldbank | (à l'arrivée) Traverser le bayou en crue | Zénon le passe en pirogue sous la voûte. Il parle du papier signé d'une croix. Il prend le feutre, donne un chapeau de latanier. | |
+| 6.8 | Le nom | Decima Point | Trouver des rats musqués frais | L'été, Celestino pêche la crevette ; il lui reste des rats de l'hiver, promis à la compagnie, et un bail à payer. Il en donnera quatre contre une semaine sur son lougre. Il demande le nom. Un temps. « Comme la petite. » | |
+| 6.9 | Le tour des îles | Lantern Island, Salt Hill Island, Powder Key | (lougre, ordre libre) | Huile pour le gardien du phare ; sel de la mine, pour les années qu'Odile n'a pas retenues ; à Powder Key, un grain, les casemates, et des caisses qui ne sont pas de la crevette. | pose N7 |
+| 6.10 | Le plancher | Last Waltz Island, Gull Stilts | Livrer la pêche | Scène écrite (section 12). Mayeux pèse, paie, offre à boire. Au soir, la veuve rallume le fanal. | paie P15, P3 ; pose P22 |
+| 6.11 | La nacre | Whiteshell Camp | (à l'arrivée) | Les ostréiculteurs dalmates ; Ante Jurišić lui taille six boutons dans une coquille. Quelqu'un revient de la messe : le deuxième ban est lu. L'offre de Mayeux arrive par un gamin. | |
+| 6.12 | Le bail | Decima Point, le marais | Décider pour les dernières années | **N7.** Pence vient avec le papier, Grice avec les bidons. | paie P22 |
+| 6.13 | Le costume | Vieux Carré | Arriver propre | Il porte à l'atelier les peaux apprêtées, le frais et la nacre. Barbier. Un costume de confection coûte une année ; le joueur choisit. Clovis est en ville : Alcide lui laisse la carabine. « On n'entre pas chez sa fille avec un fusil. » | paie P24 |
+| 6.14 | La veille | atelier du fourreur | Prendre la commande | Troisième ban le matin. Elle a fini ; elle a cousu les boutons de nacre. Elle demande si sa fille sera contente. **N8.** | |
+| 6.15 | Le fond de l'église | St. Louis Cathedral | Assister | Ernest la mène. En sortant au bras de Rafael, elle voit le vieux client dans le fond et lui sourit, aimable, étonnée. | paie P17 |
+| 6.16 | La table | Pecan Shade Porches | Poser le ballot | Selon N8. Fin principale : Philomène l'amène au bout de la table. Odile déplie la toile cirée, reconnaît son travail, puis lit les étiquettes. | paie P2, P6, P9, P19, P23 |
+
+### Épilogue. Le marais loué
+
+**Zones** : Plages (marais de Decima Point), puis tout le monde, librement. **Ce qui change** : rien ne se répare ; quelque chose commence. **État du monde** : l'eau a baissé, sa marque reste sur les murs ; chaque nœud a laissé sa trace (section 9).
+
+| N° | Titre | Lieu | Objectif | Ce qui se passe | Prépare / paie |
+|---|---|---|---|---|---|
+| E1 | La ligne | marais de Decima Point | Relever une ligne de pièges | Le même geste qu'au prologue, à plat, dans la chaleur, pour un rat musqué à un dollar, sur un marais qui est à une compagnie (ou à Mayeux, ou brûlé). Celestino relève l'autre rive. | paie P24 |
+| E2 | Dimanche | de Decima Point aux Faubourgs, à pied | Aller en ville | La marche d'un dimanche. Il s'arrête une fois. Le perron des Doucet : il s'assoit sur la marche, pas dedans. Odile apporte deux tasses. | paie P4, P20, P26 |
+| E3 | Après | toute la carte | (libre) | Le monde reste ouvert, avec les traces de ce qu'il a fait. Tous les dimanches, le perron. | |
+
+## 8. Préparations et paiements
+
+| N° | Élément | Posé | Payé | Ce qu'il veut dire alors |
+|---|---|---|---|---|
+| P1 | Souffler dans le poil pour juger une peau | P4, 1.6 (Stroud), 2.3 (Garrow), 4.1 (Cobb) | 6.3 : Odile fait le geste | Elle est sa fille par les mains ; elle n'en saura rien ce jour-là |
+| P2 | Les étiquettes d'années | P4, chaque camp | 6.16 : elle les lit à voix haute | Le ballot n'était pas une fortune, c'était le compte de son absence |
+| P3 | L'air qu'il sifflote | P1, camps, 3.5, 5.4 | 6.3 (elle le sifflote), 6.10 (le plancher) | La seule chose de lui qu'elle ait gardée, sans savoir de qui |
+| P4 | « La petite se marie » | P5, puis à chaque offre de rester | E2 | Raison de partir pendant trente heures, raison de rester à la fin |
+| P5 | Le nom de Jonas Rudd | 1.3 (la tombe) | 6.3 (faux nom), 6.16 (« Rudd, c'était qui ? ») | Il emprunte le nom d'un mort pour approcher une vivante |
+| P6 | La toile cirée de Stroud | 1.8 | 2.7, 5.5, 6.16 (elle la déplie) | Le seul conseil qu'il ait suivi ; l'emballage du cadeau |
+| P7 | Le renard argenté de 1910 | P4, 1.6, 2.3 | 6.5 : posé à côté d'un renard d'élevage | Ce qu'il a refusé de vendre quand il valait une vie nouvelle |
+| P8 | Compter les mots du télégramme | 1.7 | 2.8 (la réponse, aussi courte), 6.1 (« absent ») | On lui répond dans sa propre langue : le moins de mots possible |
+| P9 | Le manchon de 1911 | 4.4 | 6.16 : sa main n'y entre pas | Un cadeau a un âge ; plus tard, il servira à un autre enfant |
+| P10 | La lettre de 1914 | 2.5 (lue sans comprendre) | 5.3 (le banc) | Il n'a pas ignoré sa fille : il n'a pas osé se faire lire sa lettre |
+| P11 | Le demi-tour | 2.9 | 4.4 (il l'avait déjà fait) | Le joueur a rejoué 1911 sans le savoir |
+| P12 | Les raquettes sur le ballot | P4 | 3.13 (au mur de Mossback) | Il ne remontera pas |
+| P13 | Le mackinaw, « vrai trappeur » | P4, 1.2 (carte postale) | 4.6 (le cinéma), 6.13 | Son image se vend mieux que son travail |
+| P14 | Les bêtes empoisonnées | P2, 1.4, 3.4 | 4.1 à 4.7 (Cobb) | Le mal avait marché devant lui tout du long, et il a un visage aimable |
+| P15 | « L'hôtel de l'île » | 1.5, 2.8, 3.6, 4.10 | 6.10 | L'endroit où tout a commencé n'a plus de toit ; il était le seul à ne pas le savoir |
+| P16 | La crue | P1, 1.4, 3.6, 4.9, 5.7 | 5.8, épilogue (la marque sur les murs) | Ce qui l'a libéré là-haut noie des gens en bas |
+| P17 | L'enfant qui ne reconnaît pas son père | P3 (Toby en parle) | 3.12 (Annie), 6.15 (le sourire au client) | Un hiver suffit ; il en a laissé passer vingt |
+| P18 | « Autre chose de côté, en bas » | 1.6, 4.10 | 4.12 (le coffre pourri) | Son premier métier a fini aussi, et c'était juste |
+| P19 | La page « Alcide » du cahier | 5.3 | 6.16 (Clovis l'a apportée, pliée, et ne la sort pas) | Les siens ont payé pour lui sans le lui dire |
+| P20 | « Je regarde le pays » | 1.1, toutes les côtes | E2 : Odile demande ce qu'il regarde | Elle a vu qu'il s'essouffle ; elle fait semblant que non, comme lui |
+| P21 | « Moi, la mienne, je l'ai pas laissée » | 4.2 | 4.7, et 6.16 si Nell vient | Le reproche le plus juste du jeu vient du pire des pères |
+| P22 | Le fanal de la veuve | 6.10 | 6.12, épilogue | Qui paie l'huile, et ce qu'il advient de la lumière selon N7 |
+| P23 | « Je la couperai sur moi » | 6.3 | 6.16 | Elle a cousu son propre cadeau en plaignant un peu la fille de cet homme |
+| P24 | La carabine | P2 | 6.13 (laissée à Clovis), E1 (il n'en a plus) | Il arrive chez sa fille désarmé, quoi qu'il ait fait en route |
+| P25 | « Une dot, ça se fait encore ? » | 1.5 | 6.4 | Même son idée du cadeau est d'un autre temps |
+| P26 | « Descendu. » au cahier du cairn | P5 | E2 : la carte postale de Kittredge | Quelqu'un a écrit dessous : « Pas remonté. Tant mieux. » |
+
+Quinze de ces éléments franchissent plus de la moitié de l'histoire (P1 à P8, P13, P15, P16, P20, P24, P25, P26).
+
+## 9. Les choix et les fins
+
+Huit nœuds. Aucun n'a de bonne réponse, le jeu ne commente pas, et chaque issue se retrouve plus loin. Un nœud manqué (le joueur n'est pas passé) vaut « il a passé son chemin ».
+
+### N1. Les lignes (prologue, Hautes montagnes)
+
+Toby a relevé ses lignes tout l'hiver et attend qu'il parle. **Donner** : Toby a une maison, Alcide n'en a plus. **Louer** : six peaux courantes tout de suite et une part chaque printemps, déposée chez Stroud ; c'est le prix de souliers d'enfants. **Reprendre** : Toby lève ses pièges ; Alcide s'en va quand même, et personne ne piège la combe.
+*Le monde retient* : à Mossback (3.11), une famille chez elle, une famille qui compte devant lui ce qu'elle lui doit, ou un camp à moitié vide et Toby au bardeau (3.9). Dans l'épilogue : la martre envoyée pour la demoiselle, un mandat de onze dollars, ou rien.
+
+### N2. Le terrier (chapitre 2, Fjords)
+
+Edith Garrow offre deux cents dollars, la plus grosse somme du jeu, pour savoir où vivent les derniers argentés sauvages : elle a besoin de sang neuf. **Dire** : des hommes à caisses montent creuser les terriers sur ce qui est maintenant la terre de Toby ; les derniers renards libres descendent en cage ; Alcide tient de quoi payer la moitié de l'atelier d'Odile. **Refuser** : la ferme s'affaiblit ; au chapitre 6, Rafael dit que les Garrow vendent. **Renvoyer à Toby** : ce n'est plus à lui de décider ; Toby, selon N1, vend moins cher ou chasse les creuseurs à coups de fusil.
+*Le monde retient* : la combe (visible si le joueur remonte), les peaux Garrow sur la table de tri, ce que Toby dit de lui.
+
+### N3. La dette d'Isaiah (chapitre 3, Pinèdes)
+
+Isaiah Moss doit trente-huit dollars au magasin de Rainey et ne peut pas partir. Sa mère est à Jubilee Oaks. **Passer** : rien ne change au camp. **Racheter** : Rainey accepte, compte les peaux à son prix (deux années, ou six courantes), signe un reçu exact, libère Isaiah sur-le-champ, puis reporte la somme sur le compte du frère, Amos : « Le camp doit garder ses bras. » **L'emmener de nuit** par la tourbière, les chiens derrière : s'ils passent, Rainey casse la main d'Amos ; s'ils sont repris, Isaiah est fouetté et Alcide chassé des Pinèdes. **Tuer Rainey** : règle de la section 6 ; un chef pire arrive, et le shérif.
+*Le monde retient* : à Jubilee Oaks (6.6), Isaiah plâtre un mur et ne remercie pas, parce qu'Amos est resté ; ou sa mère demande à cet homme qui vient du Nord s'il a vu son fils, et le joueur répond ce qu'il veut.
+
+### N4. L'Arche (chapitre 4, Terres rouges)
+
+Cobb dort sous l'arche, Nell contre lui, les quatre années dans le bât de la mule. C'est le nœud le plus dur du jeu.
+
+- **Tirer le premier.** Il reprend tout. Nell se réveille contre un mort. Elle enterre son père seule et refuse l'aide. Elle sait où il va : il l'a dit deux jours durant, la cathédrale, la fin de l'été. Elle sera sur la levée (5.8) à cuire pour les gardes, puis, le jour du mariage, à la barrière des Doucet : « C'est lui qui a tué mon père. » Odile, les peaux dans les mains : « Il vous avait fait quoi ? » — « Volé des peaux. » — « Celles-là ? »
+- **Attendre l'aube et parler.** Cobb rit, rend deux années, garde les deux autres « pour les bottes de la petite », la main sur son fusil. C'est tout ce qu'on obtient sans sang. Nell comprend ce matin-là ce que fait son père ; elle le quitte à Hatcher's Switch (5.6). Cobb, seul, se loue à Grice : il est parmi les gardes qui viennent brûler le camp de Celestino (6.12), et il salue Alcide par son nom.
+- **Reprendre sans bruit.** Possible, difficile (la mule). Cobb se réveille sans rien, et dévalise l'Old Stage Stand la semaine suivante : doña Chona a le bras cassé quand le joueur repasse, et ne lui reproche rien.
+- **Aller chercher les bergers**, qui ont perdu leurs chiens par lui. Ils rendent les peaux, donnent cinq dollars à Nell et une place dans le camion du courrier, et jettent Cobb dans le puits de la Played-Out Mine. À Hatcher's Switch, Nell sert à l'hôtel : « Vous auriez dû le faire vous-même. »
+
+*Le moment de droiture* : quelle que soit l'issue, la boîte aux lettres n'a pas été touchée. *Si le joueur tue Cobb avant le vol*, pendant les deux jours de marche : même suite que « tirer le premier », et à la question d'Odile la seule réponse vraie est « Rien encore ».
+
+### N5. La nuit des nids (chapitre 4, Feather Island)
+
+Des garçons de Shantyboat Bend, dont les pères ont perdu leur marais, viennent tirer les aigrettes pour un acheteur de la ville. Alcide sait par quel chenal : c'était le sien. **Aider Augustin** : l'embuscade réussit ; un garçon prend du plomb dans les jambes, un autre deux ans de ferme pénitentiaire. **Prévenir les garçons** : ils vont tirer à Bird Island, que personne ne garde ; Augustin le comprend et ne lui parle plus. **Ne rien faire** : la colonie perd un quart de ses nids. **Tirer avec eux** : cent cinquante dollars de plumes fraîches, son ancien métier, une nuit.
+*Le monde retient* : le vacarme ou le silence de la colonie, l'état de Bird Island, l'accueil de Shantyboat Bend, Augustin dans l'épilogue.
+
+### N6. La brèche (chapitre 5, Route du fleuve)
+
+Grice fait tenir la levée par des hommes raflés. Lucius Tate veut rejoindre sa femme, de l'autre côté de la brèche, où l'eau monte. **Tenir la nuit** : la levée tient, Roustabout Landing est sauvé ; la case des Tate est emportée, sa femme a passé la nuit sur un toit. Grice offre le passage sur la vedette des gardes : l'aide d'un salaud, qui épargne une peau. **Faire filer Lucius** : il sauve les siens ; il manque deux bras au mauvais endroit, la brèche s'élargit, les jardins de Long Lot sont noyés (on le voit de la rive sud) ; Grice fait fouetter un autre homme pour l'exemple. **Braquer Grice** et libérer tout le monde : la levée cède, le bourg prend l'eau. **Le tuer** : même suite, et Stubbs au chapitre 6.
+*Le monde retient* : l'état de Roustabout Landing et de Long Lot Gardens jusqu'à l'épilogue ; Lucius, croisé au port (6.5), qui dit merci ou regarde ailleurs ; la façon dont Grice l'accueille à Decima Point.
+
+### N7. Le bail (chapitre 6, Plages et îles)
+
+Celestino doit cent vingt dollars de bail ou quitte le marais de son grand-père. Il reste à Alcide ses dernières années : celles de la commande, chez l'apprêteur.
+
+- **Payer avec les années.** Il retire de chez l'apprêteur les peaux de la commande, qui valent enfin quelque chose maintenant qu'elles sont apprêtées, et Rafael, à la table de tri, les achète au prix juste : presque toutes y passent. Le marais tient une saison. Odile reçoit de M. Rudd une commande réduite à presque rien et demande seulement : « Elle comprendra, votre fille ? »
+- **Prendre l'argent de Mayeux.** En échange, Alcide pilote une nuit une barque chargée à travers les passes jusqu'à Powder Key, et le lougre de Celestino fera un voyage par mois. Les Morales entrent dans le cahier. Les années sont sauves.
+- **Refuser les deux.** Grice vient avec des bidons. Dans les roseaux, carabine en main : **tirer le premier** (la compagnie expulse tout le village, Alcide est recherché sur la côte), **attendre** (le camp brûle, la saison est perdue), ou **courir chercher Pence**, qui arrête tout s'il arrive à temps et offre à Celestino des gages sur son propre marais.
+- **Dénoncer Mayeux**, comme le demande Honorine, la veuve : les agents saisissent et brûlent ses barques, c'est-à-dire toutes celles de Gull Stilts. Le noyé est vengé, le village est fini.
+
+*Le monde retient* : à qui est le marais où Alcide relève sa ligne dans l'épilogue ; si le fanal brûle encore ; si Gull Stilts a ses barques ; si Cobb, épargné à l'Arche, était là avec un bidon.
+
+### N8. Le seuil (chapitre 6, Vieux Carré)
+
+La veille, Odile lui remet la commande et demande si sa fille sera contente. **Se taire**, payer, sortir, obéir à Philomène : fin A. **Dire son nom** : fin B. **Laisser le paquet** chez Philomène avec la lettre et partir avant la noce : fin C.
+
+### Les fins
+
+**A. La table (fin principale).** Il se tait. Le lendemain, il est debout dans le fond de la cathédrale, propre. Ernest mène Odile. En sortant, elle reconnaît son vieux client et lui sourit, sans plus. Le soir, sous les pacaniers, Philomène vient le chercher à la barrière et dit seulement : « C'est lui. » Odile déplie la toile cirée, trouve son propre travail, comprend, ne dit rien pendant longtemps. Puis elle sort les étiquettes, celles des peaux présentes et celles des peaux dépensées, et les lit. « 1909. C'est quoi ? » — « Une martre. Des géants, au-dessus de Mossback. » — « Non. 1909, c'est quoi ? » Il ne sait pas répondre, et il n'y a pas de réponse. Elle essaie le manchon ; sa main n'entre pas. Elle dit : « C'est mon oncle qui m'a menée. » — « C'est ce qu'il fallait. » Elle ne pardonne pas, ne pleure pas, ne dit pas papa. Elle dit à Rafael d'apporter une chaise, au bout. Il mange. Épilogue : il piège le rat musqué à gages à une journée de marche, et le dimanche il s'assoit sur la marche du perron. Elle dit « monsieur Thibodeaux ». La dernière image : deux tasses, ce qu'elle a fait de ses années sur le mannequin derrière la fenêtre, le tramway qui passe. Sa dernière réplique à elle : « Dimanche, venez plus tôt. Ernest veut vous montrer son moteur. »
+
+*Pourquoi c'est la principale* : c'est la seule où il fait ce que les trente heures lui ont appris, se présenter sans rien exiger, et la seule où le titre se paie devant le joueur : les dernières peaux sont dépensées à table, sous les yeux de celle pour qui il les a gardées. Elle est triste (il a perdu sa montagne, son métier et le nom de père) et juste (il obtient exactement ce qu'un homme absent vingt ans peut obtenir : une marche, le dimanche). Les nœuds la teintent sans la changer : qui est à la table, ce que Philomène demande, ce que Nell vient dire.
+
+**B. Le nom.** Il le dit dans la boutique. Elle finit de plier le papier, lui rend sa monnaie et dit : « Sortez. » Le lendemain, Ernest l'attend à la porte de la cathédrale, sans colère : « Pas aujourd'hui. » Il laisse le paquet à Clovis. Épilogue au marais, sans dimanches ; un jour Rafael vient seul, s'assoit, parle de prix. C'est la fin de l'homme qui n'a pas pu attendre un jour de plus après vingt ans.
+
+**C. Le seuil.** Il pose le paquet et la lettre sur le perron et s'en va avant la noce. On entend la lettre, celle que le joueur a composée phrase à phrase, lue par Odile, pendant qu'il remonte la route du fleuve. Épilogue à Mossback : il répare les planches à peaux de Toby, sur ce qui fut ses lignes. Une enveloppe arrive chez Stroud ; on ne voit pas ce qu'elle contient. C'est la fin de 1911, rejouée en mieux : cette fois, le colis est arrivé.
+
+**D. Le sang.** Si Rafael ou Celestino est mort de sa main, il n'y a pas de noce. Il pose le ballot contre le four de Céleste et attend qu'on vienne le chercher. Si c'est une tuerie sans raison, on l'arrête à l'entrée de la ville et le ballot passe à Clovis à travers une grille. Odile vend les peaux le lundi, au poids.
+
+**Ce que le ballot décide.** Le nombre d'années qui restent ne change pas la fin, il change l'objet. Odile ne retient pour la commande que les peaux qui tiennent (au plus les deux tiers de ce qu'il apporte) ; les autres restent dans la toile, avec leurs étiquettes. La peau de 1925, une hermine seule prise avant la maladie, ne peut pas être dépensée (« Celle-là, non. ») et elle est toujours du bon tas.
+
+| Années dans la commande | Ce qu'Odile a pu en faire | À la table |
+|---|---|---|
+| 1 | un liseré d'hermine sur un col de drap | vingt étiquettes, dont dix-neuf sans peau |
+| 2 à 5 | un col | elle le retourne pour voir ses propres points |
+| 6 à 11 | une étole | Philomène dit qu'il fait trop chaud ici pour ça ; Odile la garde sur ses genoux |
+| 12 et plus | une pèlerine | il a peu aidé en route ; les gens croisés au port le saluent moins |
+
+Les dollars gagnés ou tirés des années (N2, N5, N7) vont dans la boîte à tabac ; s'il y a de quoi, c'est le premier loyer de l'atelier, et Odile compte l'argent deux fois avant de l'accepter.
+
+## 10. Ce que le monde raconte seul
+
+Le héros ne parle pas de lui et les scènes sont rares : le paysage porte donc trois charges. Il **attire** le joueur vers les lieux de l'histoire sans le lui dire ; il **montre** la montée de 1906, que personne ne raconte ; il **garde** la trace de ce que le joueur a fait.
+
+### Quinze exemples
+
+| N° | Zone | Ce qu'on trouve, voit ou entend | Ce que cela fait |
+|---|---|---|---|
+| 1 | Hautes montagnes | Ses pièges, un tous les deux cents pas, retendus avec un nœud qui n'est pas le sien | mène le joueur jusqu'à Toby ; dit qu'il est remplacé avant qu'on le lui dise |
+| 2 | Hautes montagnes | Caved-In Cabin : sa première cabane de 1907, le toit crevé, une planche à peaux à sa taille de main | il a déjà laissé tomber une maison |
+| 3 | Monts de la Brume | Un aigle mort près d'une carcasse de cerf intacte, puis un renard, puis le chien du meunier | la piste de Cobb, trois chapitres avant Cobb |
+| 4 | Monts de la Brume | Depuis Watcher's Ledge, le clocher blanc, la roue, une fumée : tout le chapitre tient dans le regard | le joueur choisit sa route ; elles mènent toutes au comptoir |
+| 5 | Fjords | Les glapissements de quarante renards au crépuscule, portés par l'eau | un trappeur va voir ; le joueur aussi |
+| 6 | Pinèdes | Des pins entaillés en V, un godet sous chaque blessure, sur des kilomètres ; puis un chien de chasse au bout d'une corde | on entre dans le camp de Rainey par ses arbres |
+| 7 | Grand lac | Three Birches Landing : le tableau des départs sous trente centimètres d'eau brune | la crue est arrivée ici ; la route basse est bien coupée |
+| 8 | Forêt des géants | « A.T. » dans le charbon de l'arbre creux, et dessous « J.R. », plus ancien | il n'est pas monté seul ; Jonas avait dormi là avant lui |
+| 9 | Terres rouges | Sur la vieille route, des ronds de pierres noircies tous les six ou sept kilomètres : les feux de 1906, et un de 1911 où la piste fait demi-tour | le joueur campe dans ses propres cendres, puis trouve le feu de trop |
+| 10 | Terres rouges | Traces fraîches : une mule ferrée de trois pieds, des bottes d'homme, des souliers de femme qui s'écartent pour cueillir | la poursuite se lit ; Nell existe déjà dans ses pas |
+| 11 | Delta | Le vol du soir : toutes les aigrettes vers le même point de l'ouest | montre Feather Island sans carte |
+| 12 | Route du fleuve | L'enseigne THIBODEAUX'S GROCERY, lisible de la levée | le joueur y court avant que l'homme ait rien dit |
+| 13 | Prairies fleuries | Au cimetière de Two-Step Crossing, une croix « Alcide Thibodeaux, 1868 – », sans seconde date, la peinture refaite | on l'a cru mort, puis on a hésité |
+| 14 | Faubourgs | Sur une galerie, une couverture de peaux de lapin d'enfant, mitée, qui sèche : son premier envoi, 1907 | une chose de lui a servi ; il passe devant sans la reconnaître |
+| 15 | Plages | Dans le marais de Decima Point, des piquets peints en rouge tous les cent pas, numérotés, et une pancarte en anglais | le bail, avant que personne en parle |
+
+À cela s'ajoutent les repères que la carte donne déjà (cloches de brume, sifflets de vapeur, phares, fanions, fumées) : chacun est l'appât d'une séquence, comme indiqué chapitre par chapitre en section 7.
+
+### Les îles hors du fil
+
+Trois îles ne reçoivent aucune séquence obligée et portent pourtant de l'histoire pour qui y va pendant la liberté du chapitre 6 (ou avant, en barque louée). **Seal Stacks** : dans la cabane des chasseurs de phoques, un calendrier de 1911 et une paire de moufles à sa taille ; c'est là qu'il a passé l'été du demi-tour, à ne pas rentrer. **Shell Mound Island** : les gardiens sans titre de Hollow Horn Camp échangent volontiers une peau contre des huîtres ; le bétail redevenu libre est ce qu'il aurait voulu être. **Pelican Bar** : le vapeur échoué sert de dépôt à Mayeux ; le joueur qui le trouve avant 6.9 sait avant Alcide à qui il a affaire.
+
+### Ce qui change d'un chapitre à l'autre
+
+| Après | Ce qui a changé et ne revient pas |
+|---|---|
+| Prologue | les nœuds de Toby sur toute la ligne ; la cabane habitée |
+| 1 | le bief du moulin réparé de neuf ; la route basse sous l'eau |
+| 2 | selon N2, des caisses à claire-voie et des terriers ouverts dans la combe |
+| 3 | les raquettes au mur de Mossback ; le débarcadère du lac noyé |
+| 4 | selon N4, une tombe sous l'Arche, le relais pillé, ou un puits qu'on évite ; selon N5, la colonie pleine ou clairsemée |
+| 5 | Roustabout Landing sec ou boueux jusqu'aux fenêtres ; les jardins de Long Lot verts ou noyés |
+| 6 | les piquets rouges du marais, arrachés, repeints ou noircis ; le fanal allumé ou non ; les barques de Gull Stilts |
+| Épilogue | la marque de l'eau sur tous les murs du Sud ; le col de fourrure derrière une fenêtre des Faubourgs |
+
+## 11. Les systèmes
+
+Trois règles. Chacune fait sentir le thème par le jeu lui-même.
+
+### Le ballot
+
+Tout ce qu'il possède est sur son dos, visible, et le modèle maigrit à mesure.
+
+- **Deux étages.** Dessus, une trentaine de **peaux courantes** (castors, rats musqués, hermines, lièvres) : la monnaie du voyage. On en refait en piégeant, et fraîches elles se vendent bien. Dessous, **les vingt années**, uniques, étiquetées, qu'on ne refait pas.
+- **Tout se paie en peaux ou en travail.** Les prix sont dits en dollars ; Alcide n'en a presque jamais. Une journée de travail épargne une peau et coûte une journée, qui ne coûte rien d'autre (section 5).
+- **Le cours baisse avec la latitude.** Dans le Nord, une peau paie une semaine de vivres chez n'importe qui. Passé le lac, il faut trouver quelqu'un qui en veuille. Dans le Sud, seules les maisons de fourrures en prennent, au poids. La même martre vaut un mois à Fiddler's Mill et un passage de bac à Artichoke Landing.
+- **Le soin, pas la course.** Les peaux craignent l'eau, la moiteur et les mites. La toile cirée, l'aération au camp et le sel les gardent ; une traversée sans toile ou trois camps humides sans soin en tachent une. Le temps qui passe n'abîme rien.
+- **Le poids.** Un ballot plein le ralentit dans les côtes et l'essouffle plus vite. Vendre soulage. C'est voulu.
+- **Les années parlent.** Sortie au camp, chacune donne deux phrases. Vendue, elle se tait ; son étiquette reste dans la boîte à tabac.
+
+| Année | Peau | Âge d'Odile | Ce qu'il en dit (premier jet) |
+|---|---|---|---|
+| 1906 | castor, mal écharné | 4 | « Mon premier. Jonas a ri. » |
+| 1907 | martre | 5 | « J'ai envoyé des lapins, cette année-là. Pour une couverture. » |
+| 1908 | loutre | 6 | « Six ans. Ça va à l'école, à six ans ? » |
+| 1909 | martre sombre | 7 | « Trois jours à me venir. » |
+| 1910 | renard argenté | 8 | « Avec ça je redescendais riche. Je l'ai gardé. » |
+| 1911 | trois hermines | 9 | « Il y en avait six. Les trois autres ont fait un manchon. » |
+| 1912 | lynx de la combe | 10 | « Ma première année seul, côté est. » |
+| 1913 | loup | 11 | « Le dernier que j'ai vu. » |
+| 1914 | vison | 12 | « Elle a écrit pour une communion. J'ai envoyé cinq dollars. » |
+| 1915 | renard croisé | 13 | « Jonas était mort l'année d'avant. » |
+| 1916 | martre | 14 | « Rien, cette année. Une martre. » |
+| 1917 | castor noir | 15 | « C'est l'année où elle a arrêté d'écrire. » |
+| 1918 | lynx | 16 | « Elle est entrée chez un fourreur. Philomène l'a dit. » |
+| 1919 | loutre | 17 | « Mon frère est mort en bas. Je l'ai su au printemps. » |
+| 1920 | renard roux | 18 | « Dix-huit ans. J'étais marié, à ça près. » |
+| 1921 | carcajou | 19 | « Il me volait depuis six hivers. » |
+| 1922 | martre pâle | 20 | « Les prix montaient. J'ai gardé quand même. » |
+| 1923 | lynx | 21 | « Majeure. » |
+| 1924 | renard roux | 22 | « Le genou a commencé là. » |
+| 1925 | une hermine | 23 | « Celle-là, non. » |
+
+### Le camp du soir
+
+Une nuit dehors, quatre gestes au choix, dans l'ordre qu'on veut : **aérer** le ballot ; **sortir une année** ; **lire une lettre** (dix-sept, voix de Philomène et d'Odile ; le jeu choisit laquelle, selon ce qui vient d'arriver) ; **écrire** une phrase de la lettre à Odile, parmi trois que la journée propose, et parfois en raturer une d'hier. Le dimanche, il se taille la barbe. La lettre composée par le joueur existe à la fin : elle est lue en entier dans la fin C, glissée sous la toile dans les autres. Ce que le camp fait sentir : la seule compagnie d'Alcide est ce qu'il a gardé, et elle diminue.
+
+### L'appât, pas la flèche ; la nouvelle qui descend
+
+**Mener sans montrer.** Le jeu n'affiche ni marqueur ni itinéraire. L'objectif est une phrase d'Alcide (« Vendre le courant. », « Trouver un passage. », « Rentrer. », « Descendre. ») et le monde fait le reste, par six moyens :
+
+1. **Ce qu'on voit et entend de loin.** Chaque lieu du fil a un signal que la carte fournit déjà (fumée, clocher, cloche de brume, corne de bateau, feu tournant, fanions, vol d'oiseaux, accordéon). La règle de production : depuis la sortie d'une séquence, le signal de la suivante est perceptible.
+2. **Le relief et les chemins.** La pente, les cols, les levées et les vieilles routes font converger. Là où il faut un passage obligé, c'est la géographie qui l'impose (un col, un bac, une brèche), jamais un mur.
+3. **Les besoins.** La farine baisse, les semelles s'usent, la chaleur pèse sur la laine, il faut du sel : le joueur cherche de lui-même un magasin, un cordonnier, un pantalon de toile, et le magasin le plus proche est celui où l'histoire attend.
+4. **Ce que disent les gens.** Trois sortes de phrases, écrites en série (section 13) : où les peaux se vendent, quel passage est coupé, qui a vu quoi. Une rumeur utile est toujours entendue deux fois, de deux bouches, avant de compter.
+5. **Les traces.** Alcide lit le sol. Une piste de mule, un piège retendu, une carcasse intacte sont des invitations que seul ce héros peut recevoir.
+6. **Les séquences viennent au joueur.** Certaines figures (Cobb, le photographe, celui qui annonce le deuxième ban) se trouvent là où le joueur passe, et non l'inverse.
+
+**Trois degrés d'obligation**, notés en section 7 : *à l'arrivée* (la majorité : se joue si l'on y passe), *libre* (plusieurs façons d'obtenir la même chose), *obligé* (une vingtaine de séquences, toujours amenées par la géographie ou par un geste du joueur). **Les périodes de liberté** s'ouvrent toujours sur une attente qui a une cause (des barils, un apprêteur, un adieu, un pays où l'on est chez soi) et se referment toujours par un geste du joueur, jamais par une minuterie.
+
+**La nouvelle.** Ce qu'Alcide fait en amont arrive en aval, par le fleuve, le morutier, le camion du courrier, le téléphone des tours de guet. Quelques heures après un nœud, la zone le sait ; un chapitre plus tard, les zones d'en bas. On le lui dit rarement en face : on change de prix, on se tait quand il entre, on lui garde une assiette. Tout arrive chez Philomène avant lui. C'est la mémoire du monde, et la règle du joueur qui tue (section 6) n'en est qu'un cas.
+
+## 12. Deux scènes écrites en entier
+
+### Scène 1, presque sans paroles : « Le plancher » (6.10)
+
+**Lieu** : Last Waltz Island, de Gull Stilts aux ruines du grand hôtel. **Heure** : une heure avant le coucher du soleil, jusqu'à la nuit. **Temps** : chaud, grand vent de mer tombant, ciel lavé par un grain passé.
+
+*Ce qu'on voit.* Le lougre de Celestino touche le débarcadère de Gull Stilts. Le joueur porte les paniers de crevettes sur la passerelle. Les cabanes sont perchées à trois mètres sur des pieux ; les murs sont de planches brutes, mais les portes sont vitrées, à petits carreaux, et les rampes des escaliers sont des balustres tournés, peints en blanc.
+
+*Ce que fait le joueur.* Il pose le panier à la bascule. Mayeux pèse, paie Celestino, plaisante ; le joueur n'a rien à faire là et le jeu le laisse libre. S'il s'approche d'un balustre, Alcide pose la main dessus et la laisse une seconde de trop. Aucune réplique.
+
+La cloche du village sonne l'heure, au bout de son mât. Alcide tourne la tête avant le premier coup, comme quelqu'un qui sait qu'elle va sonner. C'était la cloche du dîner.
+
+Un sentier de sable part vers l'est entre les oyats. Rien n'y invite, sauf deux cheminées de brique debout sur le ciel, à dix minutes, et un son : une note grave, tenue, qui vient et s'en va avec le vent.
+
+*En chemin.* Dans la dune, le cadre de fonte d'un piano de concert, planté de travers ; le vent passe dans ce qui reste des cordes. Plus loin, trois chevaux de bois sortent du sable jusqu'au poitrail. Le joueur peut s'arrêter ; Alcide regarde, ne touche pas. Si le joueur insiste près d'un cheval, il lui retire un bernard-l'ermite du naseau et le pose par terre.
+
+*Le plancher.* Entre les deux cheminées, un parquet à ciel ouvert, à demi ensablé, grand comme une place de village. La mer l'a mouillé ; il renvoie tout le ciel, orange, puis rose. Des colonnes sont couchées dans l'eau, côté large. Des sternes sur les cheminées.
+
+Alcide s'arrête au bord. Il ôte son chapeau. Le joueur a la main.
+
+- S'il avance, le bois sonne creux sous les brodequins. Il marche jusqu'au milieu. Il regarde la cheminée de gauche, puis une place précise à côté, où il n'y a rien.
+- La touche qui sert à siffler est disponible. Si le joueur l'emploie, Alcide siffle la valse, quatre mesures, et se tait net à la cinquième.
+- Si le joueur déplace le manche pendant qu'il siffle, Alcide fait trois pas de valse, seul, raides, les bras à moitié levés autour de personne, et s'arrête, le pied en l'air, parce qu'un crabe lui passe dessous. Il le laisse passer. Il ne reprend pas.
+- Si le joueur ne fait rien, il reste au bord, chapeau à la main, jusqu'à ce que la couleur s'en aille.
+
+Il n'y a rien à ramasser. Le jeu ne propose aucun objet.
+
+Au crépuscule, loin à la pointe ouest, une petite lumière s'allume au ras de l'eau : une femme hisse un fanal sur un poteau. Alcide la regarde faire, remet son chapeau.
+
+Celestino est venu le chercher. Il est au bord du plancher, il ne monte pas dessus. Il attend un moment.
+
+CELESTINO. — Tu connaissais ?
+
+ALCIDE. — J'ai livré des canards, ici.
+
+CELESTINO. — C'est l'ouragan de neuf. Une nuit de bal. Ils dansaient encore quand l'eau est entrée, à ce qu'on dit. C'est pour ça, le nom.
+
+ALCIDE. — Quel nom ?
+
+CELESTINO. — L'île. Last Waltz.
+
+Alcide regarde ses pieds, le plancher, la place à côté de la cheminée.
+
+ALCIDE. — Non. La dernière, c'était en quatre-vingt-dix-huit.
+
+Il descend du plancher. Celestino ne demande rien. Ils rentrent par la plage ; le piano tient sa note derrière eux. Au camp de ce soir-là, le geste « siffler » a disparu de la liste, et il ne revient pas avant l'épilogue.
+
+### Scène 2, une rencontre : « La boutique » (6.3)
+
+**Lieu** : un atelier de pelleterie dans une rue du Vieux Carré, à l'étage sur cour ; une pièce longue, deux fenêtres, une table de coupe, des formes de carton pendues, une machine à fourrure, des sacs de camphre. **Heure** : dix heures du matin. **Temps** : chaleur de plomb, volets mi-clos, un ventilateur qui tourne lentement.
+
+*Ce qu'on voit d'abord.* De dos, une jeune femme en tablier gris, debout à la table, qui épingle une peau de rat musqué sur une planche. Elle sifflote entre ses dents. Le joueur reconnaît l'air avant de la voir de face ; Alcide s'est arrêté dans la porte et ne respire plus.
+
+ODILE, *sans se retourner, en anglais*. — C'est fermé aux livraisons le matin, il faut passer par la cour.
+
+Elle se retourne. Elle voit un vieil homme très droit, un chapeau à la main, un ballot. Elle passe au français sans y penser, à cause du foulard, ou de la figure.
+
+ODILE. — Pardon. Monsieur ?
+
+*Le joueur choisit* : « J'ai des peaux. » / « On m'a dit que vous faisiez du bon travail. » / ne rien dire et poser le ballot. Dans les trois cas, elle montre la table.
+
+ODILE. — Mettez-les là. Pas sur le drap, il est propre.
+
+*Ce que fait le joueur.* Il défait la toile cirée et pose les années sur la table, une par une, dans l'ordre qu'il veut. Elle ne regarde pas les étiquettes ; elle regarde le cuir. Elle prend la première, la retourne, la plie près de son oreille pour l'entendre craquer. Puis elle la porte à sa bouche et souffle dans le poil, un coup sec, en écartant du pouce.
+
+Alcide regarde ailleurs. La fenêtre.
+
+ODILE. — Vous les avez tannées vous-même.
+
+ALCIDE. — À la cervelle.
+
+ODILE. — Ça se voit. C'est bien fait. *(Elle en prend une autre.)* C'est vieux.
+
+ALCIDE. — Il y en a de vieilles.
+
+ODILE. — Celle-ci a vingt ans, je dirais. Le cuir est brûlé. Si je la mouille pour la tendre, elle part en dentelle. *(Elle la repose avec douceur, comme on repose quelque chose à quelqu'un.)* On vous l'a déjà dit ?
+
+ALCIDE. — Tout le long.
+
+ODILE. — Alors je ne vous apprends rien. Qu'est-ce que vous voulez en faire ?
+
+*Le joueur choisit* : « Quelque chose qu'une femme porte. » / « Ce que vous pouvez. » / « C'est pour un mariage. »
+
+ODILE. — Pour qui ?
+
+ALCIDE. — Pour ma fille.
+
+ODILE. — Elle a de la chance.
+
+ALCIDE. — Non.
+
+Elle lève les yeux, attend une suite. Il n'y en a pas. Elle retourne aux peaux et les trie en deux tas, vite, du bout des doigts.
+
+ODILE. — Celles-ci tiendront, si on les fait apprêter. Celles-là, je n'en ferai rien. Gardez-les si vous y tenez, mais salez-les, ou elles tourneront avant la fin du mois. Avec les bonnes… *(Elle compte ; le résultat dépend du ballot : un liseré, un col, une étole, une pèlerine.)* Il faudra doubler. Vous n'auriez pas du frais ? Du rat, du vison, n'importe quoi de cette année ?
+
+ALCIDE. — J'en trouverai.
+
+ODILE. — Et des boutons, je n'en ai que d'os. Pour un mariage, de la nacre, ce serait mieux. Les Dalmates d'en face en taillent. *(Elle écrit sur un carnet.)* L'apprêteur est au port, derrière la gare. Dites que c'est pour l'atelier, il vous fera le prix. Quinze jours. C'est pour quand, la noce ?
+
+ALCIDE. — La fin de l'été.
+
+ODILE, *souriant pour la première fois*. — Comme moi. On sera deux à courir. Elle fait quelle taille, votre fille ?
+
+Silence. Le ventilateur.
+
+ALCIDE. — Je sais pas.
+
+ODILE. — À peu près. Grande ? Petite ?
+
+Il la regarde. C'est la seule fois de la scène où il la regarde en face, et le joueur n'a pas la main.
+
+ALCIDE. — Comme vous. À peu près.
+
+ODILE. — Alors je la couperai sur moi. C'est plus simple. *(Elle note.)* Votre nom ?
+
+*Le joueur n'a pas de choix.* Un temps.
+
+ALCIDE. — Rudd. Jonas Rudd.
+
+ODILE. — Vous venez du Nord, monsieur Rudd.
+
+ALCIDE. — De la montagne.
+
+ODILE, *en écrivant, d'une voix égale*. — J'ai connu quelqu'un qui y est allé.
+
+*Le joueur choisit* : « Il en est revenu ? » / se taire.
+S'il demande :
+
+ODILE. — Non. *(Elle déchire le reçu, le lui tend.)* Quinze jours, monsieur Rudd. Ne les laissez pas à l'humidité d'ici là.
+
+S'il se tait, elle tend le reçu sans rien ajouter, et c'est lui qui dit : « Je ferai attention. »
+
+Il prend le reçu, le range dans la boîte à tabac, contre les lettres. Il rassemble les deux tas sans les mêler. Il sort. Dans l'escalier, on entend qu'elle a repris l'air, entre ses dents, à l'endroit exact où elle l'avait laissé.
+
+Il est dans la cour quand la fenêtre s'ouvre.
+
+ODILE. — Monsieur Rudd ! Votre chapeau.
+
+Elle le lui lance. Il l'attrape de la main gauche, celle où il manque deux bouts de doigts ; il manque de le lâcher, le rattrape contre lui. Elle rit, pas méchamment, et referme les volets.
+
+*Après la scène.* Le carnet d'objectifs ne dit rien de ce qui vient de se passer. Il dit : « Du frais pour la doublure. De la nacre. Du sel. » C'est ce qui ouvre le sud-est de la carte, et le joueur y part avec trois courses à faire pour sa fille, données par elle.
+
+## 13. Les contenus à multiplier
+
+Quatre genres que des agents peuvent écrire en série, à partir de cette bible et des fiches de zones.
+
+### Les trocs de route (une centaine)
+
+Quelqu'un a besoin d'une peau, ou Alcide a besoin de quelque chose ; cela se règle en peaux, en travail ou pas du tout. **Rubriques** : zone et lieu ; qui (nom de sa communauté, métier, ce qu'il veut) ; ce qu'il demande ou offre ; les deux ou trois issues et leur prix ; la phrase d'Alcide après coup ; ce que la zone en retient.
+
+- *Monts de la Brume, gué sous Lakehead Forge.* Mrs. Opal Greer, veuve, voudrait une hermine pour border le bonnet de baptême d'un petit-fils. Elle offre un pot de sorgho. Donner (il explique un kilomètre durant qu'un pot de sorgho vaut bien une hermine), refuser, ou lui montrer à en piéger une. À Fiddler's Mill, on sait que le vieux Al fait crédit aux grands-mères.
+- *Bayou, passerelle de Waltz Pilings.* Télesphore Boudreaux loue sa pirogue à la journée et ne veut pas de fourrure : « Qu'est-ce que tu veux que j'en fasse, je sue déjà. » Il veut un homme pour relever ses nasses. Travailler une matinée, ou payer en dollars au double.
+
+### Les feux de 1906 (une quarantaine)
+
+Sur la vieille route, de la route du fleuve à Mossback, les traces de sa montée : ses propres restes, et ce qui a changé autour. **Rubriques** : zone et lieu ; ce qu'il y avait en 1906 ; ce qu'on trouve en 1926 ; l'objet ou la marque ; ce qu'il dit, ou ne dit pas ; le feu de 1911 s'il y a lieu.
+
+- *Terres rouges, sous un genévrier près de la piste.* En 1906 : un abreuvoir de diligence. En 1926 : l'abreuvoir sec, plein de sable, et un bidon d'essence vide. Un rond de pierres noires. Il s'accroupit, retrouve dans la cendre un bouton de corne. « Je l'ai cherché une heure, ce bouton. »
+- *Forêt des géants, replat au-dessus de Big Stump Camp.* En 1906 : sept séquoias en cercle. En 1926 : sept souches, et sur la plus large un plancher de bal de bûcherons. Rien de lui ici. Il compte les souches, se trompe, recompte.
+
+### Les lettres (dix-sept) et les phrases de la sienne (une soixantaine)
+
+**Rubriques d'une lettre** : année, auteur, âge d'Odile, langue ; le texte (moins de cent vingt mots) ; ce qu'elle ne dit pas ; après quelle séquence le camp la propose ; ce qu'Alcide fait en la repliant.
+
+- *1912, Odile, dix ans, en anglais.* « Cher Monsieur, ma tante dit de vous remercier pour les cinq dollars. J'ai eu des souliers. Mon oncle Ernest dit que les ours dorment tout l'hiver et que vous aussi probablement. Est-ce vrai ? Je sais écrire en attaché. Odile Thibodeaux. » Ne dit pas : « papa ». Proposée après 1.6. Il la replie dans les plis d'origine.
+- *1921, Philomène, en français.* « Elle a dix-neuf ans, elle gagne, garde ton argent pour tes vieux jours si tu en as. Elle ne demande pas après toi. Je ne te le cache pas. Ph. » Proposée après 2.8. Il la range sans la replier.
+
+**Rubriques d'une phrase** : la journée qui la propose ; trois versions (une qui s'excuse, une qui raconte, une qui ne dit rien) ; laquelle il raturera si l'on choisit mal. Exemple, après 3.12 : « J'ai vu une petite avoir peur de son père. » / « Il a neigé à Mossback. » / « Je ne sais pas comment on commence une lettre. »
+
+### Les nouvelles (une centaine)
+
+Ce qu'on dit sur la route, entendu en passant, jamais adressé au joueur. Elles servent d'appâts (où vendre, quel passage est coupé, qui a vu qui) et de mémoire (ce qu'il a fait en amont). **Rubriques** : zone ; qui parle à qui ; la phrase ; vers quel lieu elle pousse, ou quel nœud elle rappelle ; la seconde bouche qui la confirme.
+
+- *Pinèdes, quai de Mullet Harbor, deux mareyeurs.* « Le magasin du Capitaine a de la farine, lui. Faut juste pas y laisser ta chemise. » Pousse vers Blond Rosin Still. Confirmée par un charretier à Yellow Row.
+- *Route du fleuve, galerie de l'épicerie, après N4 (Cobb tué).* « Il paraît qu'on a trouvé un homme sous la grande arche, là-haut. Sa fille l'avait enterré avec une cuiller. » Rappelle le nœud. Confirmée au marché de Jubilee Oaks.
+
+## 14. Ce qui reste à faire
+
+### À confier aux agents
+
+1. Découper chaque séquence de la section 7 en fiche : déclencheur, appât, lieux, gestes du joueur, répliques, variantes selon les nœuds et selon les morts.
+2. Écrire les dix-sept lettres et les soixante phrases, puis les vingt paires de phrases des années, à partir des premiers jets de la section 11.
+3. Écrire les quatre séries de la section 13, zone par zone.
+4. Dresser le tableau complet des suites : pour chaque nœud et chaque figure tuée, ce qui change dans chaque séquence d'aval et dans l'épilogue.
+5. Vérifier sur la carte que le signal de chaque séquence est perceptible depuis la sortie de la précédente, et corriger les lieux ou les signaux.
+6. Régler l'économie du ballot : prix par zone, nombre de peaux qu'un joueur moyen dépense par chapitre, pour que la fin se joue le plus souvent avec deux à cinq années.
+7. Dessiner Alcide (visage, port, tenue et ses sept états) et les seize figures, avec la règle des quatre itérations.
+
+### Questions pour l'auteur
+
+1. Alcide est cadien, de langue française, et son français lui revient en descendant : cela te convient-il, ou le veux-tu anglophone ?
+2. Odile ne dit jamais « papa », même dans la fin principale. Est-ce la bonne dureté ?
+3. Le carrefour de Mullet Harbor (2.9) est le seul endroit où le jeu retient le joueur. L'acceptes-tu, ou faut-il laisser le joueur descendre et trouver porte close ?
+4. La noce à la cathédrale et la table dans les Faubourgs : est-ce tenable avec les moyens (une dizaine de personnages assis, peu de gros plans) ?
+5. Cobb tué devant sa fille, Cobb jeté dans un puits : est-ce dans les limites que tu veux pour la violence ? Rien n'est montré de près dans cette bible.
+6. Faut-il un cinquième salaud dans le Nord (rien avant les Pinèdes, sinon les traces de Cobb) ?
+7. Seal Stacks, Shell Mound Island et Pelican Bar restent hors du fil obligé. Veux-tu une séquence sur chacune ?
+
+### Faits à vérifier
+
+- **Fourrures** : niveau des prix en 1926 (réputé haut) ; prix d'un renard argenté sauvage vers 1910 et d'un renard d'élevage en 1926 ; essor des fermes à renards sur les côtes froides ; ce que devient réellement une peau tannée à la cervelle gardée vingt ans au sec ; mode des fourrures rases et teintes (rat musqué « Hudson seal »).
+- **Louisiane** : part de la Louisiane dans la production de rat musqué des années 1920 ; date et forme des premiers baux de marais par des compagnies foncières ; le conflit des trappeurs isleños de 1926 ; la dépossession des Houmas par des actes signés en anglais.
+- **Lois** : protection des oiseaux migrateurs (1918), fin de la chasse pour le marché, commerce des plumes d'aigrette et gardiens de colonies tués vers 1905 ; primes au loup et au coyote, usage de la strychnine ; saisons fermées du castor.
+- **Travail** : dette et jetons dans les camps de térébenthine ; travail forcé sur les levées pendant les crues (attesté en 1927, à vérifier pour une crue de 1926) ; gardes armés des levées.
+- **Vie courante** : dernière épidémie de fièvre jaune à La Nouvelle-Orléans (1905) ; publication de trois bans ; usage de la dot chez les Créoles et les Cadiens vers 1900 ; prix d'un télégramme au mot ; mandats postaux ; français et anglais à l'école.
+- **Tenue** : coupe du mackinaw, shoepacs, claie de portage, drap de pantalon, modèle de carabine et de pièges vers 1920.
+- **Carte** : que l'on voit bien les fanions de Decima Point depuis la Surfmen's Station ; que la brèche peut couper la route de l'est sans autre passage ; emplacement de la cabane d'Alcide (lieu à ajouter près de Smoking Spring) et de l'atelier du fourreur (à ajouter au Vieux Carré).
+
+## Annexe. Trois constructions écartées
+
+La prémisse était donnée ; voici trois façons de la bâtir que j'ai laissées, au cas où celle-ci ne convaincrait pas.
+
+1. **La ligne droite, avec la crue pour seul obstacle.** Du lac gelé à la ville par le milieu de la carte, chaque détour causé par l'eau. Plus simple, mais l'homme ne décide jamais rien et la moitié des zones ne tient que par des ponts coupés.
+2. **Odile introuvable.** Il arrive en ville au milieu du jeu, elle n'y est plus, et il suit sa trace autour de la carte. Donne de bonnes raisons d'aller partout, mais fait d'elle une énigme et transforme le voyage en enquête ; on perd la scène de la boutique.
+3. **Il meurt en route, les peaux arrivent sans lui.** La fin la plus proche de la référence, donc écartée : un homme qui meurt n'a pas à s'asseoir au bout de la table, et c'est cette chaise qui coûte.
