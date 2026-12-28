@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "id": "perso.dewey_sligh",
+ "niveau": "fiche",
+ "sorte": "personnage",
+ "parent": null,
+ "enfants": [],
+ "titre": "{dewey_sligh.complet}",
+ "resume": "Le plus jeune {virgil_sligh.famille} : il pousse le traîneau, voit le premier et part le premier.",
+ "etat": "détaillée",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture par un autre lot ; fixer l'âge et l'apparence avec l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "personnages",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_freres_sligh",
+  "ten_sligh",
+  "voix_sligh"
+ ],
+ "sources": [
+  "bible, sections 6 et 7 (P2)"
+ ],
+ "contenu": {
+  "identite": {
+   "nom": "{dewey_sligh.complet}",
+   "age": 21,
+   "communaute": "coureurs de bois du haut pays",
+   "langue": "anglais",
+   "metier": "pilleur de lignes",
+   "famille": "{virgil_sligh.famille}"
+  },
+  "role": "Un des trois frères de la glace.",
+  "apparence": {
+   "corps": "Petit, sec, vif.",
+   "visage": "Visage étroit d'homme jeune, duvet roux.",
+   "marques": [
+    "tuque rouge"
+   ],
+   "de_loin": "Plus petit, la tuque rouge."
+  },
+  "tenues": [
+   {
+    "quand": "P2, hiver",
+    "pieces": [
+     "veste de toile à carreaux",
+     "tuque rouge",
+     "raquettes étroites sur le traîneau"
+    ],
+    "noeud": "dp.p.2"
+   }
+  ],
+  "voix": {
+   "timbre": "Aiguë, qui casse.",
+   "debit": "Vite, haché.",
+   "langue": "anglais, fins de phrases mangées",
+   "facon": "Il crie ou il se justifie.",
+   "exemples": [
+    "{virgil_sligh} !",
+    "C'était à personne !"
+   ]
+  },
+  "demarche_gestes": [
+   "pousse par l'arrière",
+   "se retourne tous les trente pas",
+   "se met derrière le traîneau"
+  ],
+  "veut": "Ne pas être là.",
+  "limites": [
+   "Ne tire pas, ne frappe pas sur un homme qui s'en va."
+  ],
+  "sait": [
+   {
+    "quoi": "sligh_pillent",
+    "depuis": "toujours"
+   }
+  ],
+  "ou": [
+   {
+    "quand": "P2, début d'après-midi",
+    "lieu": "lac_gele",
+    "fait": "Emmène le traîneau et les douze peaux vers la rive est."
+   }
+  ],
+  "interactions": [
+   {
+    "stade": "sur la glace (dp.p.2.e5)",
+    "parler": {
+     "possible": true,
+     "suite": "Les répliques de dp.p.2.e5.m3."
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "La moitié des peaux contre le fusil."
+    },
+    "aider": {
+     "possible": false,
+     "suite": "Rien à aider."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Voir son automate (dp.p.2.e5.m2)."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Un coup le met à terre."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "Issue « tues » de dp.p.2.e5."
+    },
+    "voler": {
+     "possible": true,
+     "suite": "Reprendre les paquets du traîneau."
+    }
+   }
+  ],
+  "arc": "Il court avant que rien soit décidé et laisse sa tuque.",
+  "derniere_apparition": "Sur le lac gelé, en P2."
+ }
+}

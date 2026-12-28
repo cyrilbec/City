@@ -57,6 +57,9 @@
      },
      "noeud": {
       "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
      }
     }
    }

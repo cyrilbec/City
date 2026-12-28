@@ -116,6 +116,9 @@
         },
         "issue": {
          "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "signal": {
+         "$ref": "enveloppe.schema.json#/definitions/signal"
         }
        }
       }
@@ -144,6 +147,15 @@
       "type": "string",
       "minLength": 1,
       "description": "geste d'animation attendu pendant la réplique"
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
+     },
+     "delai_s": {
+      "type": "number"
+     },
+     "defaut": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
      }
     }
    },

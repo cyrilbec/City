@@ -137,7 +137,7 @@
   "reglages": {
    "chance_de_prise": 0.33,
    "distance_avant_prise_m": 300,
-   "pieges_de_la_ligne_du_lac": 14,
+   "pieges_de_la_ligne_du_lac": 10,
    "espacement_m": [
     110,
     150

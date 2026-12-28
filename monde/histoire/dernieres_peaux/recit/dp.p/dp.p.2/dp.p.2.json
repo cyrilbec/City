@@ -93,7 +93,7 @@
   },
   {
    "metier": "conception des niveaux",
-   "quoi": "La ligne : quatorze pièges de la porte du refuge à {lieu:z01_scie_glace}, par {lieu:z01_pins_couches} et la rive sud.",
+   "quoi": "La ligne : dix pièges de la porte du refuge à l'avancée de la rive, par {lieu:z01_pins_couches} et la rive sud.",
    "fait_quand": "De chaque piège, le suivant ou son entaille se voit sans tourner l'appareil de plus d'un quart de tour ; aucun mur invisible sur le parcours.",
    "production": [
     "dec_ligne_pieges"
@@ -241,7 +241,7 @@
    {
     "moyen": "vue",
     "quoi": "Un fil de fumée au-dessus des pins couchés {de lieu:z01_pins_couches}, où personne ne campe.",
-    "depuis": "le deuxième piège",
+    "depuis": "le troisième piège",
     "portee_m": 400,
     "production": "fx_fumee_bivouac"
    },

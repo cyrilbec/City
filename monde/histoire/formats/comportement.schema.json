@@ -64,6 +64,9 @@
            },
            "si": {
             "$ref": "enveloppe.schema.json#/definitions/condition"
+           },
+           "signal": {
+            "$ref": "enveloppe.schema.json#/definitions/signal"
            }
           }
          }

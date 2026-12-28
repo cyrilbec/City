@@ -71,7 +71,7 @@
   "declencheur": {
    "sorte": "arrivee",
    "lieu": "lac_gele",
-   "rayon_m": 600,
+   "rayon_m": 250,
    "detail": "Les {virgil_sligh.famille} sont en vue depuis l'avancée du dixième piège."
   },
   "deroule": [
@@ -86,7 +86,7 @@
    {
     "id": "laisse",
     "titre": "Céder",
-    "comment": "Rester sur la rive, ou dire « Gardez-les. », ou s'en aller.",
+    "comment": "Rester sur la rive, ou dire « Gardez-les. », ou s'en aller, même après que {virgil_sligh} a tiré et manqué.",
     "effets": [
      {
       "ecrit": "p2_sligh",
@@ -130,26 +130,6 @@
      {
       "ecrit": "pays.hautes_montagnes",
       "valeur": "a_tenu_tete"
-     },
-     {
-      "apprend": {
-       "qui": "joueur",
-       "quoi": "mains_d_en_bas"
-      }
-     },
-     {
-      "apprend": {
-       "qui": "toby_harlan",
-       "quoi": "mains_d_en_bas"
-      },
-      "si": {
-       "vivant": "toby_harlan"
-      }
-     },
-     {
-      "objet": "fusil_sligh",
-      "etat": "rendu vide, la cartouche dans la poche {de abel}",
-      "chez": "virgil_sligh"
      }
     ],
     "prix": "Six peaux restent aux {virgil_sligh.famille}, et ils reviendront sur la ligne.",
@@ -178,26 +158,6 @@
      {
       "ecrit": "pays.hautes_montagnes",
       "valeur": "a_tenu_tete"
-     },
-     {
-      "apprend": {
-       "qui": "joueur",
-       "quoi": "mains_d_en_bas"
-      }
-     },
-     {
-      "apprend": {
-       "qui": "toby_harlan",
-       "quoi": "mains_d_en_bas"
-      },
-      "si": {
-       "vivant": "toby_harlan"
-      }
-     },
-     {
-      "objet": "fusil_sligh",
-      "etat": "jeté sur la glace, culasse ouverte",
-      "chez": null
      },
      {
       "ecrit": "violence.premiere_faite",
@@ -234,21 +194,6 @@
      {
       "ecrit": "pays.hautes_montagnes",
       "valeur": "a_tue"
-     },
-     {
-      "apprend": {
-       "qui": "joueur",
-       "quoi": "mains_d_en_bas"
-      }
-     },
-     {
-      "apprend": {
-       "qui": "toby_harlan",
-       "quoi": "mains_d_en_bas"
-      },
-      "si": {
-       "vivant": "toby_harlan"
-      }
      },
      {
       "ecrit": "violence.premiere_faite",
@@ -291,7 +236,7 @@
      "op": "=",
      "valeur": "tues"
     },
-    "quoi": "S'il tire de la rive, le désarmement n'a pas lieu : le joueur n'apprend pas « mains_d_en_bas » ici par le geste, seulement par la justesse du tir à six cents mètres.",
+    "quoi": "S'il tire de la rive, le désarmement n'a pas lieu : ce qu'on voit de ses mains, c'est la justesse du tir à deux cents mètres. {toby_harlan}, s'il vit, l'apprend comme à la prise ; l'étape 6 commence quand {abel} arrive au traîneau.",
     "noeuds": [
      "dp.p.2.e5.m1"
     ]
@@ -304,15 +249,15 @@
     "depuis": "la rive"
    }
   ],
-  "reprise": "Sur la rive, au dixième piège, les {virgil_sligh.famille} à six cents mètres.",
+  "reprise": "Sur la rive, au dixième piège, les {virgil_sligh.famille} à deux cents mètres.",
   "niveau": {
    "depart": "l'avancée du dixième piège",
-   "arrivee": "le milieu du lac, entre l'avancée et la découpe {de lieu:z01_scie_glace} (carte : z01_scie_glace)",
-   "distance_m": 450,
-   "parcours": "De la rive, une pente de neige de vingt mètres, puis la glace nue, balayée, sur quatre cents mètres. Aucun abri. Les {virgil_sligh.famille} marchent vers l'est à un pas d'homme chargé ; le joueur les rattrape en quatre minutes de marche.",
+   "arrivee": "le traîneau arrêté, à moins de deux cents mètres de la rive, avant la découpe {de lieu:z01_scie_glace} (carte : z01_scie_glace)",
+   "distance_m": 200,
+   "parcours": "De la rive, une pente de neige de vingt mètres, puis la glace nue, balayée. Aucun abri. Les {virgil_sligh.famille} avancent vers l'est par à-coups ; dès que le joueur pose le pied sur la glace, {dewey_sligh} le voit et ils s'arrêtent : il est à trente pas d'eux en moins de trois minutes.",
    "reperes": [
     "le traîneau",
-    "les blocs dressés {de lieu:z01_scie_glace}, à trois cents mètres derrière les {virgil_sligh.famille}",
+    "les blocs dressés {de lieu:z01_scie_glace}, à deux cent vingt mètres derrière les {virgil_sligh.famille}",
     "la rive est et sa fumée"
    ],
    "obstacles": [
@@ -333,19 +278,19 @@
      ],
      "source": "proposé",
      "lieu": "lac_gele",
-     "note": "rive sud du lac ; à confirmer quand le lac sera posé (question Q06)"
+     "note": "sur la rive sud, au-dessus du contour du lac"
     },
     {
      "id": "traineau_depart",
      "quoi": "le traîneau des {virgil_sligh.famille} quand le joueur arrive sur l'avancée",
      "xy": [
-      -200,
-      3810
+      -137,
+      3813
      ],
      "source": "proposé",
      "lieu": "lac_gele",
      "rayon_m": 40,
-     "note": "centre du cercle de jeu"
+     "note": "centre du cercle de jeu au départ, à 200 m de l'avancée ; le cercle suit le traîneau"
     },
     {
      "id": "blocs",
@@ -367,7 +312,152 @@
      "source": "proposé",
      "lieu": "lac_gele"
     }
+   ],
+   "contours": [
+    {
+     "id": "lac",
+     "quoi": "le bord de la glace",
+     "lieu": "lac_gele",
+     "source": "proposé",
+     "xy": [
+      [
+       -1180,
+       3860
+      ],
+      [
+       -1050,
+       3760
+      ],
+      [
+       -880,
+       3690
+      ],
+      [
+       -700,
+       3705
+      ],
+      [
+       -600,
+       3718
+      ],
+      [
+       -460,
+       3735
+      ],
+      [
+       -320,
+       3774
+      ],
+      [
+       -180,
+       3762
+      ],
+      [
+       0,
+       3740
+      ],
+      [
+       200,
+       3760
+      ],
+      [
+       380,
+       3800
+      ],
+      [
+       420,
+       3900
+      ],
+      [
+       350,
+       4000
+      ],
+      [
+       100,
+       4060
+      ],
+      [
+       -300,
+       4080
+      ],
+      [
+       -700,
+       4050
+      ],
+      [
+       -1000,
+       3980
+      ],
+      [
+       -1110,
+       3915
+      ]
+     ],
+     "note": "polygone fermé, mètres de la carte, x vers l'est, y vers le nord ; à caler sur le relief (question Q06)"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "rive",
+    "quand": {
+     "sorte": "arrivee",
+     "point": "avancee",
+     "m": 10
+    },
+    "fait": "{toby_harlan} met un genou en terre et parle.",
+    "lance": "dp.p.2.e5.m3"
+   },
+   {
+    "id": "glace",
+    "quand": {
+     "sorte": "zone",
+     "qui": "abel",
+     "zone": "lac"
+    },
+    "fait": "Raquettes ôtées ; {dewey_sligh} voit {abel}, le traîneau s'arrête."
+   },
+   {
+    "id": "parole",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 30,
+     "cible": "virgil_sligh"
+    },
+    "fait": "{virgil_sligh} prend le fusil et parle."
+   },
+   {
+    "id": "prise",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "prise"
+    },
+    "fait": "Le fusil change de mains ; le juron ; le choix."
+   },
+   {
+    "id": "sortie",
+    "quand": {
+     "sorte": "un",
+     "de": [
+      {
+       "sorte": "issue",
+       "issues": [
+        "laisse",
+        "moitie",
+        "repris",
+        "tues"
+       ]
+      },
+      {
+       "sorte": "partis"
+      }
+     ]
+    },
+    "fait": "Les effets de la plus haute issue atteinte s'écrivent une fois."
+   }
+  ]
  }
 }

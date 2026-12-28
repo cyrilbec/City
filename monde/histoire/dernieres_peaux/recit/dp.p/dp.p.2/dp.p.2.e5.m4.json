@@ -112,7 +112,11 @@
     "ce_que_fait_abel": "Il défait les raquettes sans s'asseoir et les plante dans la neige du bord.",
     "anim": [
      "anim_abel_ote_raquettes"
-    ]
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
    },
    {
     "id": "avancer",
@@ -121,7 +125,11 @@
     "ce_que_fait_abel": "À pas courts, le pied à plat, les bras un peu écartés. Il ne court pas.",
     "anim": [
      "anim_abel_marche_glace"
-    ]
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
    },
    {
     "id": "prise",
@@ -132,17 +140,14 @@
      "vivant": "virgil_sligh"
     },
     "apprend_au_joueur": "Rien n'est expliqué. La touche est celle qui sert à relever un piège.",
-    "effets": [
-     {
-      "apprend": {
-       "qui": "joueur",
-       "quoi": "mains_d_en_bas"
-      }
-     }
-    ],
     "anim": [
      "anim_abel_desarme"
-    ]
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 2
+    }
    },
    {
     "id": "frapper",
@@ -152,7 +157,12 @@
     "violent": true,
     "anim": [
      "anim_abel_coup_crosse"
-    ]
+    ],
+    "entree": {
+     "action": "frapper",
+     "mode": "appui",
+     "portee_m": 1.8
+    }
    },
    {
     "id": "rendre",
@@ -161,24 +171,32 @@
     "ce_que_fait_abel": "Il ouvre la culasse, empoche la cartouche, rend l'arme par le canon.",
     "anim": [
      "anim_abel_vide_fusil"
-    ]
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "appui",
+     "portee_m": 2
+    }
    },
    {
     "id": "jeter",
     "geste": "jeter le fusil",
     "commande": "poser",
     "ce_que_fait_abel": "Il ouvre la culasse, laisse tomber la cartouche et lance le fusil à plat sur la glace, loin.",
-    "si": {
-     "var": "p2_sligh",
-     "op": "dans",
-     "valeur": [
+    "anim": [
+     "anim_abel_vide_fusil"
+    ],
+    "signal": {
+     "sorte": "issue",
+     "issues": [
       "repris",
       "tues"
      ]
     },
-    "anim": [
-     "anim_abel_vide_fusil"
-    ]
+    "entree": {
+     "action": "poser",
+     "mode": "appui"
+    }
    },
    {
     "id": "tirer",
@@ -188,7 +206,12 @@
     "violent": true,
     "anim": [
      "anim_abel_epaule_tire"
-    ]
+    ],
+    "entree": {
+     "action": "tirer",
+     "mode": "appui",
+     "portee_m": 250
+    }
    },
    {
     "id": "ramasser",
@@ -204,7 +227,12 @@
     ],
     "anim": [
      "anim_abel_charge_paquet"
-    ]
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
    }
   ],
   "ce_qu_on_voit": [

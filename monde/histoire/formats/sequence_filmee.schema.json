@@ -115,6 +115,61 @@
       "type": "string",
       "minLength": 1,
       "description": "ce qui doit raccorder avec le plan ou le jeu d'avant"
+     },
+     "appareil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pos",
+       "vise",
+       "focale_mm"
+      ],
+      "properties": {
+       "pos": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "vise": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "focale_mm": {
+        "type": "number"
+       },
+       "pos_fin": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "vise_fin": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "mouvement": {
+        "enum": [
+         "fixe",
+         "recul",
+         "descend",
+         "monte",
+         "tourne"
+        ]
+       }
+      }
      }
     }
    },
@@ -169,6 +224,9 @@
       "items": {
        "$ref": "enveloppe.schema.json#/definitions/noeud"
       }
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
      }
     }
    }
@@ -187,6 +245,76 @@
     "minLength": 1
    },
    "description": "marques au sol des deux personnages et de l'appareil"
+  },
+  "repere": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "origine",
+    "axes"
+   ],
+   "properties": {
+    "origine": {
+     "type": "string",
+     "minLength": 1
+    },
+    "xy": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "axes": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "marques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "qui",
+     "pos",
+     "posture"
+    ],
+    "properties": {
+     "qui": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "pos": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "posture": {
+      "enum": [
+       "debout",
+       "genou",
+       "accroupi"
+      ]
+     },
+     "plans": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     }
+    }
+   }
+  },
+  "durees_par_issue": {
+   "type": "object"
   }
  }
 }

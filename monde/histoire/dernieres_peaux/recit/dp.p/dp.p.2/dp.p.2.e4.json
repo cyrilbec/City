@@ -61,7 +61,7 @@
    "detail": "Le huitième piège, premier après la remise de la glacière : mâchoires fermées à vide, niche défoncée."
   },
   "deroule": [
-   "{De lieu:z01_pins_couches} à la halte : quatre pièges, tous retendus du nœud {de toby_harlan} ; le joueur relève ce qui est pris.",
+   "{De lieu:z01_pins_couches} à la halte : trois pièges, tous retendus du nœud {de toby_harlan} ; le joueur relève ce qui est pris.",
    "La halte est vide : le quai, la glissière, la remise fermée. De la sciure sur la neige.",
    "Huitième piège : fermé à vide, du poil dans les mâchoires, la niche défoncée à coups de pied. Personne n'a retendu.",
    "Autour : trois traces de bottes qui marchent l'une dans l'autre, et deux rails de traîneau dont l'un mord plus que l'autre.",
@@ -98,7 +98,7 @@
     "moyen": "vue",
     "quoi": "Une tuque rouge sur la glace.",
     "depuis": "le dixième piège",
-    "portee_m": 600,
+    "portee_m": 350,
     "production": "acc_tuque_rouge"
    }
   ],
@@ -107,7 +107,7 @@
    "depart": "{lieu:z01_pins_couches}",
    "arrivee": "le dixième piège, sur une avancée de la rive à l'est de la halte, d'où l'on voit tout le lac",
    "distance_m": 1050,
-   "parcours": "La rive sud du lac, d'ouest en est : sept cents mètres jusqu'à la halte de la glacière (carte : rail_glaciere), puis trois cent cinquante jusqu'à l'avancée. Le chemin tient la rive, dix à trente mètres au-dessus de la glace.",
+   "parcours": "La rive sud du lac, d'ouest en est : sept cent cinquante mètres jusqu'à la halte de la glacière (carte : rail_glaciere), puis trois cents jusqu'à l'avancée. Le chemin tient la rive, dix à trente mètres au-dessus de la glace.",
    "reperes": [
     "le quai et la remise de la glacière",
     "la découpe sombre {de lieu:z01_scie_glace}, au nord-est, sur la glace",
@@ -122,7 +122,171 @@
     "pièges 9 et 10 : fermés à vide",
     "trois traces de bottes superposées et deux rails de traîneau, du piège 8 au piège 10, puis qui descendent sur la glace",
     "à la descente sur la glace : un mégot, une lanière de cuir cassée"
+   ],
+   "pieges": [
+    {
+     "n": 5,
+     "xy": [
+      -1134,
+      3748
+     ],
+     "etat": "tendu",
+     "niche": "sapin_penche"
+    },
+    {
+     "n": 6,
+     "xy": [
+      -962,
+      3672
+     ],
+     "etat": "pris",
+     "prise": "lievre",
+     "niche": "bloc"
+    },
+    {
+     "n": 7,
+     "xy": [
+      -768,
+      3676
+     ],
+     "etat": "tendu",
+     "niche": "sapin_penche"
+    },
+    {
+     "n": 8,
+     "xy": [
+      -540,
+      3700
+     ],
+     "etat": "vide_ferme",
+     "niche": "sapin_penche"
+    },
+    {
+     "n": 9,
+     "xy": [
+      -435,
+      3722
+     ],
+     "etat": "vide_ferme",
+     "niche": "bloc"
+    },
+    {
+     "n": 10,
+     "xy": [
+      -330,
+      3760
+     ],
+     "etat": "vide_ferme",
+     "niche": "sapin_penche"
+    }
+   ],
+   "points": [
+    {
+     "id": "halte",
+     "quoi": "le quai de la halte",
+     "xy": [
+      -600,
+      3700
+     ],
+     "source": "carte",
+     "lieu": "rail_glaciere"
+    },
+    {
+     "id": "piege_9",
+     "quoi": "le neuvième piège",
+     "xy": [
+      -435,
+      3722
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele"
+    },
+    {
+     "id": "avancee",
+     "quoi": "l'avancée du dixième piège",
+     "xy": [
+      -330,
+      3760
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "halte",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 60,
+     "point": "halte"
+    },
+    "fait": "La halte vide ; pièges 5 à 7 tendus avant elle."
+   },
+   {
+    "id": "huitieme",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "lire_piege_vide"
+    },
+    "fait": "Le huitième piège, fermé à vide."
+   },
+   {
+    "id": "traces",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "lire_traces"
+    },
+    "fait": "Trois traces et un traîneau.",
+    "paroles": [
+     "trois",
+     "les_sligh"
+    ]
+   },
+   {
+    "id": "neuvieme",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 5,
+     "point": "piege_9"
+    },
+    "fait": "{toby_harlan} ôte sa carabine de l'épaule.",
+    "paroles": [
+     "dix_jours"
+    ]
+   },
+   {
+    "id": "patin",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 20,
+     "point": "piege_9"
+    },
+    "fait": "Le patin s'entend.",
+    "paroles": [
+     "patin"
+    ]
+   },
+   {
+    "id": "vue",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 10,
+     "point": "avancee"
+    },
+    "fait": "La tuque rouge et le traîneau : l'étape 5 commence.",
+    "lance": "dp.p.2.e5.m1"
+   }
+  ]
  }
 }

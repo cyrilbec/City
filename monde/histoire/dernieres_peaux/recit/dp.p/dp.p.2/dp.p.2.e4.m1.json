@@ -57,7 +57,7 @@
   {
    "metier": "animation",
    "quoi": "Les {virgil_sligh.famille} au loin : deux qui tirent, un qui pousse, à-coups du traîneau.",
-   "fait_quand": "Lisible à 600 m comme trois hommes et un traîneau, sans saccade d'affichage ; quatre passes.",
+   "fait_quand": "Lisible à 200 m comme trois hommes et un traîneau, sans saccade d'affichage ; quatre passes.",
    "production": [
     "anim_sligh_traineau"
    ]
@@ -82,7 +82,12 @@
     "ce_que_fait_abel": "Il ramasse le poil pris dans les mâchoires, le roule entre deux doigts, le laisse au vent.",
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 2
+    }
    },
    {
     "id": "lire_traces",
@@ -92,7 +97,12 @@
     "apprend_au_joueur": "Bord qui s'effrite : la trace est du jour. Bord croûté : elle est vieille.",
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 2
+    }
    },
    {
     "id": "retendre_quand_meme",
@@ -101,7 +111,12 @@
     "ce_que_fait_abel": "Il refait la niche, vite, moins bien {que toby_harlan}.",
     "anim": [
      "anim_abel_retend_piege"
-    ]
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "maintien",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "ecouter",
@@ -110,14 +125,18 @@
     "ce_que_fait_abel": "Il ôte un rabat de son oreille.",
     "anim": [
      "anim_abel_ecoute"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "maintien"
+    }
    }
   ],
   "ce_qu_on_voit": [
    "Les mâchoires fermées sur trois poils. La niche ouverte à coups de pied, les branches jetées.",
    "Trois empreintes l'une dans l'autre : la première large, la deuxième qui traîne le talon gauche, la troisième petite, qui sort de la file aux tournants.",
    "Les deux rails du traîneau : celui de droite mord d'un doigt de plus.",
-   "Du dixième piège : trois silhouettes et un traîneau au milieu du lac, à six cents mètres, vers la découpe {de lieu:z01_scie_glace}. Une tuque rouge, derrière."
+   "Du dixième piège : trois silhouettes et un traîneau sur le lac, à deux cents mètres, vers la découpe {de lieu:z01_scie_glace}. Une tuque rouge, derrière."
   ],
   "ce_qu_on_entend": [
    "Le vent, qui se lève.",

@@ -88,7 +88,12 @@
     ],
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 3
+    }
    },
    {
     "id": "lire_bottes",
@@ -98,7 +103,12 @@
     "apprend_au_joueur": "Une trace se lit : sa taille, son âge à la croûte, d'où elle vient.",
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 2
+    }
    },
    {
     "id": "recouvrir",
@@ -107,7 +117,12 @@
     "ce_que_fait_abel": "Il pousse la neige dessus du bord de la raquette, trois fois, et tasse.",
     "anim": [
      "anim_abel_recouvre_neige"
-    ]
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "appui",
+     "portee_m": 2
+    }
    }
   ],
   "ce_qu_on_voit": [

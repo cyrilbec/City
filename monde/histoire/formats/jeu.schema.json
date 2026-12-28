@@ -87,6 +87,41 @@
        "$ref": "enveloppe.schema.json#/definitions/prod"
       },
       "description": "animations du registre de production"
+     },
+     "entree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "action",
+       "mode"
+      ],
+      "properties": {
+       "action": {
+        "enum": [
+         "prendre",
+         "poser",
+         "regarder",
+         "marcher",
+         "viser",
+         "tirer",
+         "frapper"
+        ]
+       },
+       "mode": {
+        "enum": [
+         "appui",
+         "maintien",
+         "maintien_relache",
+         "continu"
+        ]
+       },
+       "portee_m": {
+        "type": "number"
+       }
+      }
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
      }
     }
    }

@@ -131,6 +131,9 @@
      },
      "violente": {
       "type": "boolean"
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
      }
     }
    }
@@ -161,6 +164,9 @@
       "items": {
        "$ref": "enveloppe.schema.json#/definitions/noeud"
       }
+     },
+     "signal": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
      }
     }
    }
@@ -308,9 +314,143 @@
       }
      },
      "description": "positions chiffrées, pour qui pose le niveau sans autre document"
+    },
+    "pieges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "n",
+       "xy",
+       "etat"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "xy": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "etat": {
+        "enum": [
+         "pris",
+         "tendu",
+         "vide_ferme"
+        ]
+       },
+       "prise": {
+        "enum": [
+         "martre",
+         "hermine",
+         "lievre"
+        ]
+       },
+       "niche": {
+        "enum": [
+         "sapin_penche",
+         "bloc",
+         "pin_couche",
+         "litiere"
+        ]
+       }
+      }
+     }
+    },
+    "contours": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "quoi",
+       "xy",
+       "source"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "enveloppe.schema.json#/definitions/cle"
+       },
+       "quoi": {
+        "type": "string",
+        "minLength": 1
+       },
+       "lieu": {
+        "$ref": "enveloppe.schema.json#/definitions/lieu"
+       },
+       "source": {
+        "enum": [
+         "carte",
+         "proposé"
+        ]
+       },
+       "xy": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 3
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
     }
    },
    "description": "ce que la conception des niveaux doit poser"
+  },
+  "pas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "quand",
+     "fait"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "quand": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
+     },
+     "fait": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lance": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "pose": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "paroles": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/cle"
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     }
+    }
+   },
+   "minItems": 1
   }
  }
 }

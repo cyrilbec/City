@@ -99,7 +99,11 @@
        "quoi": "sligh_pillent"
       }
      }
-    ]
+    ],
+    "signal": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.2.e3.m3"
+    }
    },
    {
     "id": "toby_tue",
@@ -133,10 +137,30 @@
       "ou": "dp.c3.11",
       "quoi": "{lieu:trappeurs.court} sans homme qui rentre : {ruth_harlan} et {dale_harlan}."
      }
+    ],
+    "signal": {
+     "sorte": "mort",
+     "qui": "toby_harlan"
+    }
+   }
+  ],
+  "variantes": [
+   {
+    "id": "carabine_levee",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "arme_a_l_entree"
+    },
+    "quoi": "Le joueur est entré carabine levée : {toby_harlan} a la sienne épaulée et « Baisse ça. » devient le geste de baisser la sienne.",
+    "noeuds": [
+     "dp.p.2.e3.m2",
+     "dp.p.2.e3.m3"
     ]
    }
   ],
-  "variantes": [],
   "appats": [
    {
     "moyen": "vue",
@@ -158,14 +182,66 @@
    "distance_m": 30,
    "parcours": "Une voûte de pins d'un mètre et demi ; {abel} s'y tient courbé. Une seule entrée praticable, par la trace.",
    "reperes": [
-    "le feu {de toby_harlan}, à gauche de l'entrée",
+    "le feu {de toby_harlan}, à droite de l'entrée",
     "le quatrième piège, au pied du plus gros tronc"
    ],
    "poses": [
     "bivouac : feu, gamelle, claie {de toby_harlan} avec neuf peaux liées en deux paquets, carabine {de toby_harlan} appuyée à portée de sa main droite",
     "quatrième piège, dans la litière d'aiguilles",
     "marques de mise en scène : {toby_harlan} à genoux face au nord ; {abel} s'arrête à huit pas au sud ; l'appareil à l'est, dos au lac"
+   ],
+   "pieges": [
+    {
+     "n": 4,
+     "xy": [
+      -1298,
+      3826
+     ],
+     "etat": "tendu",
+     "niche": "litiere"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "arme",
+    "quand": {
+     "sorte": "arme_levee",
+     "qui": "abel",
+     "cible": "toby_harlan",
+     "m": 15
+    },
+    "fait": "Carabine levée à vingt pas : {toby_harlan} épaulera.",
+    "pose": "arme_a_l_entree"
+   },
+   {
+    "id": "retourne",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 6,
+     "cible": "toby_harlan"
+    },
+    "fait": "Il se retourne ; la séquence filmée commence.",
+    "lance": "dp.p.2.e3.m3"
+   },
+   {
+    "id": "marche",
+    "quand": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.2.e3.m3"
+    },
+    "fait": "{toby_harlan} charge sa claie et marche devant."
+   },
+   {
+    "id": "tirer_toby",
+    "quand": {
+     "sorte": "mort",
+     "qui": "toby_harlan"
+    },
+    "fait": "Issue « toby_tue », à tout moment après la séquence."
+   }
+  ]
  }
 }

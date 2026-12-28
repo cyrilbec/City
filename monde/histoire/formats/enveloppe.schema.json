@@ -811,6 +811,98 @@
     "rendue"
    ],
    "description": "État d'une année étiquetée. « au_ballot » au départ ; « rendue » : revenue au ballot après en être sortie ; les cinq autres : sortie du ballot."
+  },
+  "signal": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sorte"
+   ],
+   "properties": {
+    "sorte": {
+     "enum": [
+      "distance",
+      "zone",
+      "arme_levee",
+      "tir",
+      "coup",
+      "geste",
+      "choix",
+      "etat",
+      "mort",
+      "replique",
+      "attente",
+      "issue",
+      "drapeau",
+      "regard",
+      "fin_de",
+      "arrivee",
+      "partis",
+      "relache",
+      "un",
+      "tous"
+     ]
+    },
+    "qui": {
+     "$ref": "enveloppe.schema.json#/definitions/perso"
+    },
+    "cible": {
+     "$ref": "enveloppe.schema.json#/definitions/perso"
+    },
+    "op": {
+     "enum": [
+      "<",
+      ">"
+     ]
+    },
+    "m": {
+     "type": "number"
+    },
+    "s": {
+     "type": "number"
+    },
+    "point": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "zone": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "geste": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "choix": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "etat": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "replique": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "drapeau": {
+     "$ref": "enveloppe.schema.json#/definitions/cle"
+    },
+    "noeud": {
+     "$ref": "enveloppe.schema.json#/definitions/noeud"
+    },
+    "issues": {
+     "type": "array",
+     "items": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "minItems": 1
+    },
+    "de": {
+     "type": "array",
+     "items": {
+      "$ref": "enveloppe.schema.json#/definitions/signal"
+     },
+     "minItems": 1
+    },
+    "inverse": {
+     "type": "boolean"
+    }
+   }
   }
  }
 }

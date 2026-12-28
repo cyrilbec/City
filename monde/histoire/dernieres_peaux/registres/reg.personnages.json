@@ -956,7 +956,8 @@
      "dp.p.2"
     ],
     "prenom": "Virgil",
-    "famille": "Sligh"
+    "famille": "Sligh",
+    "fiche": "perso.virgil_sligh"
    },
    {
     "id": "orrin_sligh",
@@ -973,7 +974,8 @@
      "dp.p.2"
     ],
     "prenom": "Orrin",
-    "famille": "{virgil_sligh.famille}"
+    "famille": "{virgil_sligh.famille}",
+    "fiche": "perso.orrin_sligh"
    },
    {
     "id": "dewey_sligh",
@@ -990,7 +992,8 @@
      "dp.p.2"
     ],
     "prenom": "Dewey",
-    "famille": "{virgil_sligh.famille}"
+    "famille": "{virgil_sligh.famille}",
+    "fiche": "perso.dewey_sligh"
    },
    {
     "id": "silas_crane",

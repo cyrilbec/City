@@ -188,7 +188,65 @@
   "reglages": {
    "distance_prise_m": 2,
    "duree_prise_s": 0.5,
-   "seuil_pays_ferme": "à fixer par l'auteur : la bible dit « une tuerie sans raison »"
+   "seuil_pays_ferme": "à fixer par l'auteur : la bible dit « une tuerie sans raison »",
+   "commandes": {
+    "note": "touches physiques (disposition AZERTY) et manette ; les gestes les citent par « entree.action »",
+    "marcher": {
+     "clavier": "ZQSD",
+     "manette": "stick gauche"
+    },
+    "camera": {
+     "clavier": "souris",
+     "manette": "stick droit"
+    },
+    "prendre": {
+     "clavier": "E",
+     "manette": "A (bas)"
+    },
+    "poser": {
+     "clavier": "F",
+     "manette": "B (droite)"
+    },
+    "regarder": {
+     "clavier": "R",
+     "manette": "Y (haut)"
+    },
+    "viser": {
+     "clavier": "clic droit",
+     "manette": "LT"
+    },
+    "tirer": {
+     "clavier": "clic gauche en visant",
+     "manette": "RT en visant"
+    },
+    "frapper": {
+     "clavier": "clic gauche sans viser",
+     "manette": "RT sans viser"
+    },
+    "choix_parole": {
+     "clavier": "1, 2, 3",
+     "manette": "croix gauche, haut, droite"
+    }
+   },
+   "armes": {
+    "carabine": {
+     "portee_sans_manquer_immobile_m": 250,
+     "portee_max_m": 400,
+     "dispersion_deg": {
+      "immobile": 0.05,
+      "en_marchant": 1.5,
+      "essouffle": 2.5
+     },
+     "cartouches_chargees": 6,
+     "delai_entre_tirs_s": 1.2
+    },
+    "fusil_sligh": {
+     "portee_utile_m": 80,
+     "dispersion_deg": 1.0,
+     "cartouches_chargees": 1,
+     "rechargement_s": 20
+    }
+   }
   },
   "affichage": [
    "Aucune barre de vie, aucune jauge d'honneur, aucun réticule hors de la visée.",

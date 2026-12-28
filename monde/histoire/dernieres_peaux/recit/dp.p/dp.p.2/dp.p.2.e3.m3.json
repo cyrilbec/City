@@ -78,7 +78,7 @@
    {
     "n": 1,
     "duree_s": 6,
-    "cadre": "Plan large, appareil à cinquante centimètres du sol derrière le feu : {toby_harlan} de dos au premier plan, {abel} en pied au fond, entre deux troncs.",
+    "cadre": "Plan large, appareil à cinquante centimètres du sol derrière le feu : {toby_harlan} de profil au premier plan, {abel} en pied au fond, entre deux troncs.",
     "mouvement": "fixe",
     "a_l_image": [
      "toby_harlan",
@@ -88,7 +88,21 @@
     "son": "Le feu ; le sifflement dans les branches.",
     "gestes": "{toby_harlan} noue. {abel} s'arrête.",
     "focale": "35 mm",
-    "raccord": "La place {de abel} est celle où le joueur l'a arrêté, ramenée sur la marque à huit pas."
+    "raccord": "La place {de abel} est celle où le joueur l'a arrêté, ramenée sur la marque à huit pas.",
+    "appareil": {
+     "pos": [
+      2.8,
+      0.2,
+      0.5
+     ],
+     "vise": [
+      -0.3,
+      -3,
+      0.8
+     ],
+     "focale_mm": 35,
+     "mouvement": "fixe"
+    }
    },
    {
     "n": 2,
@@ -101,7 +115,21 @@
     "lumiere": "Une tache de soleil sur les mains.",
     "son": "Le lien qui se serre. Un craquement de neige, derrière.",
     "gestes": "Deux tours, une boucle. Les mains s'arrêtent avant de serrer.",
-    "focale": "85 mm"
+    "focale": "85 mm",
+    "appareil": {
+     "pos": [
+      0.7,
+      0.9,
+      0.9
+     ],
+     "vise": [
+      0,
+      0.35,
+      0.4
+     ],
+     "focale_mm": 85,
+     "mouvement": "fixe"
+    }
    },
    {
     "n": 3,
@@ -118,7 +146,26 @@
     "repliques": [
      "t1"
     ],
-    "focale": "50 mm"
+    "focale": "50 mm",
+    "appareil": {
+     "pos": [
+      0.6,
+      -6.8,
+      1.4
+     ],
+     "vise": [
+      0,
+      0,
+      1.0
+     ],
+     "focale_mm": 50,
+     "mouvement": "recul",
+     "pos_fin": [
+      0.7,
+      -7.2,
+      1.4
+     ]
+    }
    },
    {
     "n": 4,
@@ -132,7 +179,21 @@
     "son": "Le sifflement dans les branches. Le temps du choix.",
     "gestes": "Il ne bouge pas. S'il parle, il parle sans bouger.",
     "focale": "50 mm",
-    "raccord": "Le plan dure jusqu'au choix du joueur, six secondes au plus."
+    "raccord": "Le plan dure jusqu'au choix du joueur, six secondes au plus.",
+    "appareil": {
+     "pos": [
+      0.6,
+      -1.2,
+      1.0
+     ],
+     "vise": [
+      0,
+      -6,
+      1.2
+     ],
+     "focale_mm": 50,
+     "mouvement": "fixe"
+    }
    },
    {
     "n": 5,
@@ -150,7 +211,21 @@
      "t2_baisse",
      "t2_rien"
     ],
-    "focale": "65 mm"
+    "focale": "65 mm",
+    "appareil": {
+     "pos": [
+      0.5,
+      -2.2,
+      1.1
+     ],
+     "vise": [
+      0,
+      0,
+      1.0
+     ],
+     "focale_mm": 65,
+     "mouvement": "fixe"
+    }
    },
    {
     "n": 6,
@@ -167,7 +242,26 @@
     "repliques": [
      "a3"
     ],
-    "focale": "35 mm"
+    "focale": "35 mm",
+    "appareil": {
+     "pos": [
+      3.0,
+      -0.8,
+      0.9
+     ],
+     "vise": [
+      0,
+      -0.8,
+      0.7
+     ],
+     "focale_mm": 35,
+     "mouvement": "descend",
+     "pos_fin": [
+      3.0,
+      -0.8,
+      0.7
+     ]
+    }
    },
    {
     "n": 7,
@@ -183,7 +277,21 @@
     "repliques": [
      "t4"
     ],
-    "focale": "50 mm"
+    "focale": "50 mm",
+    "appareil": {
+     "pos": [
+      0.6,
+      -2.4,
+      1.2
+     ],
+     "vise": [
+      0,
+      0,
+      1.0
+     ],
+     "focale_mm": 50,
+     "mouvement": "fixe"
+    }
    },
    {
     "n": 8,
@@ -199,7 +307,31 @@
     "repliques": [
      "a5"
     ],
-    "focale": "50 mm"
+    "focale": "50 mm",
+    "appareil": {
+     "pos": [
+      1.2,
+      0.2,
+      1.0
+     ],
+     "vise": [
+      0,
+      -1.6,
+      1.3
+     ],
+     "focale_mm": 50,
+     "mouvement": "monte",
+     "pos_fin": [
+      0.5,
+      -2.4,
+      1.7
+     ],
+     "vise_fin": [
+      0,
+      4,
+      1.2
+     ]
+    }
    }
   ],
   "reprise_main": {
@@ -213,7 +345,11 @@
     "si": {
      "vivant": "toby_harlan"
     },
-    "quoi": "Si le joueur avait la carabine levée en entrant, {toby_harlan} a la sienne épaulée au plan 3 et le choix « Baisse ça. » est remplacé par le geste de baisser la sienne ; le reste est inchangé."
+    "quoi": "Si le joueur avait la carabine levée en entrant, {toby_harlan} a la sienne épaulée au plan 3 et le choix « Baisse ça. » est remplacé par le geste de baisser la sienne ; le reste est inchangé.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "arme_a_l_entree"
+    }
    }
   ],
   "regles_de_cadre": [
@@ -225,6 +361,66 @@
    "{toby_harlan} : à genoux, au pied du gros tronc, face au nord puis retourné vers le sud.",
    "{abel} : debout à huit pas au sud, puis accroupi à un pas du piège (plan 6).",
    "Appareil : derrière le feu (1), au-dessus des mains (2), côté est pour les plans 3 à 8, sans jamais franchir la ligne qui joint les deux hommes."
+  ],
+  "repere": {
+   "origine": "le quatrième piège, sous la voûte ; {toby_harlan} à genoux",
+   "xy": [
+    -1298,
+    3826
+   ],
+   "axes": "x vers l'est, y vers le nord, z vers le haut, en mètres depuis le sol ; l'appareil reste à x > 0"
+  },
+  "marques": [
+   {
+    "qui": "toby_harlan",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "posture": "genou"
+   },
+   {
+    "qui": "abel",
+    "pos": [
+     0,
+     -6,
+     0
+    ],
+    "posture": "debout",
+    "plans": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "qui": "abel",
+    "pos": [
+     0,
+     -1.6,
+     0
+    ],
+    "posture": "accroupi",
+    "plans": [
+     6,
+     7
+    ]
+   },
+   {
+    "qui": "abel",
+    "pos": [
+     0,
+     -1.6,
+     0
+    ],
+    "posture": "debout",
+    "plans": [
+     8
+    ]
+   }
   ]
  }
 }

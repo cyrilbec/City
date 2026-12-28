@@ -77,13 +77,80 @@
   "niveau": {
    "depart": "troisième piège",
    "arrivee": "le creux aux chiens, 40 m à gauche de la ligne, à mi-chemin des pins",
-   "distance_m": 120,
+   "distance_m": 60,
    "parcours": "Un creux abrité du vent, à l'écart ; la ligne continue tout droit vers les pins.",
    "poses": [
     "carcasse de lièvre ouverte, poudre blanche dessus, au fond du creux",
     "deux chiens de traîneau morts, l'un à 2 m de la carcasse, l'autre à 15 m, sur la trace qui s'en éloigne",
     "une trace de bottes d'homme, vieille de plus de dix jours, croûtée, qui arrive du sud et repart"
+   ],
+   "points": [
+    {
+     "id": "creux",
+     "quoi": "le creux et la carcasse",
+     "xy": [
+      -1282,
+      3771
+     ],
+     "source": "proposé",
+     "lieu": "z01_pins_couches"
+    },
+    {
+     "id": "chien_1",
+     "quoi": "le premier chien",
+     "xy": [
+      -1284,
+      3771
+     ],
+     "source": "proposé",
+     "lieu": "z01_pins_couches"
+    },
+    {
+     "id": "chien_2",
+     "quoi": "le second chien, sur la trace",
+     "xy": [
+      -1282,
+      3756
+     ],
+     "source": "proposé",
+     "lieu": "z01_pins_couches"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "corbeaux",
+    "quand": {
+     "sorte": "arrivee",
+     "point": "creux",
+     "m": 80
+    },
+    "fait": "Les corbeaux tournent sans se poser."
+   },
+   {
+    "id": "lire",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "lire_creux"
+    },
+    "fait": "La carcasse et les chiens.",
+    "paroles": [
+     "pas_a_moi"
+    ]
+   },
+   {
+    "id": "recouvrir",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "recouvrir"
+    },
+    "fait": "La carcasse est recouverte.",
+    "paroles": [
+     "louvetier"
+    ]
+   }
+  ]
  }
 }

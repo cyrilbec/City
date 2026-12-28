@@ -119,7 +119,12 @@
     ],
     "anim": [
      "anim_abel_prend_carabine"
-    ]
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "chausser",
@@ -128,7 +133,12 @@
     "ce_que_fait_abel": "Il s'assoit sur le banc du mur sud, serre les lanières avec les dents à gauche, là où il manque deux bouts de doigt.",
     "anim": [
      "anim_abel_chausse_raquettes"
-    ]
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "relever",
@@ -138,7 +148,12 @@
     "apprend_au_joueur": "Relever : un appui long. La bête va à la ceinture, pas au ballot.",
     "anim": [
      "anim_abel_releve_piege"
-    ]
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "maintien",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "retendre",
@@ -148,7 +163,12 @@
     "apprend_au_joueur": "Retendre : relâcher au claquement. Trop tôt, le piège se referme à vide et il recommence.",
     "anim": [
      "anim_abel_retend_piege"
-    ]
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "maintien_relache",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "regarder_noeud",
@@ -164,7 +184,12 @@
     ],
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
    },
    {
     "id": "souffler",
@@ -174,7 +199,11 @@
     "apprend_au_joueur": "Dans les montées, il s'arrête. Ce n'est pas une jauge : cela arrive, et cela passe.",
     "anim": [
      "anim_abel_souffle_court"
-    ]
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
    }
   ],
   "ce_qu_on_voit": [

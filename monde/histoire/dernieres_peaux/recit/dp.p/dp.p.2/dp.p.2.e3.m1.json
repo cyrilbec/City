@@ -68,7 +68,11 @@
     "ce_que_fait_abel": "Il se courbe sous les branches. Sur les aiguilles, les raquettes ne font presque pas de bruit.",
     "anim": [
      "anim_abel_marche_courbe"
-    ]
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
    },
    {
     "id": "regarder_claie",
@@ -77,7 +81,12 @@
     "ce_que_fait_abel": "Il compte les paquets des yeux. Deux paquets : quatre peaux, cinq peaux. Même nœud.",
     "anim": [
      "anim_abel_lit_trace"
-    ]
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 3
+    }
    }
   ],
   "ce_qu_on_voit": [

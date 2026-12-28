@@ -201,6 +201,24 @@ python tools/histoire_texte.py convertir   # doit répondre « 0 chaînes à con
 
    Un commit ne touche que les fichiers de son lot (et `demandes/<lot>.json`).
 
+## Ce qu'un programme lit (champs structurés)
+
+La prose reste pour les gens ; à côté d'elle, ces champs, facultatifs ailleurs, remplis pour la séquence P2.
+Les schémas sont dans `formats/` ; le contrôle vérifie leur forme, pas leur sens.
+
+| Champ | Où | Contenu |
+|---|---|---|
+| `signal` | passages d'automate, déclencheurs de script, répliques, choix, variantes, issues, gestes, `pas` | `{"sorte", ...}` : `distance` (`qui`, `op`, `m`, vers `cible` ou `point`), `zone`, `arrivee` (`point`, `m`), `arme_levee`, `tir`, `coup` (`qui`, `cible`), `geste` (`geste`), `choix`, `replique`, `etat` (d'un automate), `mort`, `attente` (`s`), `issue` (issue en cours ou finale : `issues`), `partis` (les adversaires ont quitté la scène ou sont à terre), `drapeau`, `regard`, `fin_de` ; `un` / `tous` combinent (`de`) ; `inverse` nie |
+| `pas` | contenu d'une étape | déroulé dans l'ordre : `id`, `quand` (signal), `fait`, `lance` (moment), `paroles`, `pose` (drapeau local à la scène, effacé à la reprise, jamais sauvegardé) |
+| `niveau.pieges`, `niveau.points`, `niveau.contours` | étapes | mètres de la carte (x est, y nord) ; `pieges` : `n`, `xy`, `etat` (`pris`, `tendu`, `vide_ferme`), `prise`, `niche` |
+| `entree` | geste d'un moment `jeu` | `action` et `mode` (`appui`, `maintien`, `maintien_relache`, `continu`), `portee_m` ; les touches et la manette sont dans `sys.mains`, `reglages.commandes` ; les armes dans `reglages.armes` |
+| `appareil`, `repere`, `marques` | séquence filmée | par plan : `pos`, `vise` (x, y, z en mètres dans `repere`), `focale_mm`, `mouvement`, `pos_fin` / `vise_fin` ; `marques` : où se tient chacun |
+| `delai_s`, `defaut` | réplique | priorité : une réplique à `signal` l'attend ; un choix fait l'emporte ; sans choix après `delai_s`, `defaut`, sinon `vers` ; sinon le geste décide |
+
+**Une seule source par effet.** Dans un moment `script`, ce qu'une issue écrit est dans l'étape (`issues[].effets`),
+appliqué une fois à la sortie pour la plus haute issue atteinte (`reglages.ordre_issues`) ; une règle n'écrit que ce qui
+arrive à l'instant (mort, savoir, objet). Pendant la scène, on lit le signal `issue`, pas la variable.
+
 ## Ce que le contrôle garantit
 
 Chaque défaut porte une lettre.

@@ -81,7 +81,7 @@
   "niveau": {
    "depart": "porte du refuge (carte : refuge)",
    "arrivee": "troisième piège, sur la bosse au nord-ouest du refuge, en vue {de lieu:z01_pins_couches}",
-   "distance_m": 300,
+   "distance_m": 330,
    "parcours": "Du refuge vers le nord-ouest, en montant un peu, entre des blocs et des sapins isolés ; la rive du lac reste à main droite.",
    "reperes": [
     "le toit de tôle du refuge, derrière",
@@ -94,10 +94,119 @@
    ],
    "poses": [
     "piège 1 : niche de branches sous un sapin penché, 110 m au nord-ouest de la porte ; une martre prise",
-    "piège 2 : contre un bloc, 130 m plus loin ; vide, tendu",
-    "piège 3 : sous un sapin, au sommet de la bosse ; une hermine prise",
+    "piège 2 : contre un bloc, 110 m plus loin ; vide, tendu",
+    "piège 3 : sous un sapin, au sommet de la bosse, 110 m plus loin ; une hermine prise",
     "entaille à 1,50 m sur chaque arbre ou une pierre plate dressée, côté d'où l'on vient"
+   ],
+   "pieges": [
+    {
+     "n": 1,
+     "xy": [
+      -1035,
+      3675
+     ],
+     "etat": "pris",
+     "prise": "martre",
+     "niche": "sapin_penche"
+    },
+    {
+     "n": 2,
+     "xy": [
+      -1131,
+      3730
+     ],
+     "etat": "tendu",
+     "niche": "bloc"
+    },
+    {
+     "n": 3,
+     "xy": [
+      -1226,
+      3785
+     ],
+     "etat": "pris",
+     "prise": "hermine",
+     "niche": "sapin_penche"
+    }
+   ],
+   "points": [
+    {
+     "id": "fumee",
+     "quoi": "le bivouac qui fume",
+     "xy": [
+      -1298,
+      3826
+     ],
+     "source": "carte",
+     "lieu": "z01_pins_couches"
+    },
+    {
+     "id": "bosse",
+     "quoi": "la mi-pente avant le troisième piège",
+     "xy": [
+      -1200,
+      3770
+     ],
+     "source": "proposé",
+     "lieu": "z01_pins_couches"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "equiper",
+    "quand": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.1"
+    },
+    "fait": "Prendre la carabine et les raquettes ; sans raquettes, la porte arrête {abel}."
+   },
+   {
+    "id": "piege_1",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "relever"
+    },
+    "fait": "Premier piège relevé puis retendu ; « C'est pas mon nœud. »",
+    "paroles": [
+     "pas_mon_noeud",
+     "compte"
+    ]
+   },
+   {
+    "id": "montee",
+    "quand": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 10,
+     "point": "bosse"
+    },
+    "fait": "Six secondes sans courir.",
+    "paroles": [
+     "pays"
+    ]
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "un",
+     "de": [
+      {
+       "sorte": "geste",
+       "qui": "abel",
+       "geste": "retendre"
+      },
+      {
+       "sorte": "regard",
+       "qui": "abel",
+       "point": "fumee"
+      }
+     ]
+    },
+    "fait": "Troisième piège fait ou fumée vue : l'étape 2 est ouverte."
+   }
+  ]
  }
 }

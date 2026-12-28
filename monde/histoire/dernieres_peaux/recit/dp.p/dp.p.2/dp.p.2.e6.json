@@ -112,7 +112,49 @@
    "parcours": "Sur place.",
    "poses": [
     "marques de mise en scène : {toby_harlan} côté ouest du traîneau, {abel} côté est ; l'appareil au nord, le soleil dans le dos {de toby_harlan}"
+   ],
+   "points": [
+    {
+     "id": "traineau",
+     "quoi": "le traîneau là où il s'est arrêté (position de départ, faute de mieux)",
+     "xy": [
+      -137,
+      3813
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele"
+    }
    ]
-  }
+  },
+  "pas": [
+   {
+    "id": "approche",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "partis"
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 5,
+       "point": "traineau"
+      }
+     ]
+    },
+    "fait": "{abel} est au traîneau (il y marche s'il a tiré de la rive).",
+    "lance": "dp.p.2.e6.m2"
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.2.e6.m2"
+    },
+    "fait": "La main revient, face à la rive est."
+   }
+  ]
  }
 }

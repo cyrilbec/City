@@ -1529,7 +1529,7 @@
    {
     "id": "dec_ligne_pieges",
     "sorte": "decor",
-    "quoi": "Pose des quatorze pièges de la ligne du lac et de leurs entailles",
+    "quoi": "Pose des dix pièges de la ligne du lac et de leurs entailles",
     "metier": "décors",
     "pour": [
      "dp.p.2",
@@ -1731,7 +1731,7 @@
    {
     "id": "mod_freres_sligh",
     "sorte": "modele",
-    "quoi": "{virgil_sligh}, {orrin_sligh} et {dewey_sligh.complet} : trois silhouettes distinctes à six cents mètres",
+    "quoi": "{virgil_sligh}, {orrin_sligh} et {dewey_sligh.complet} : trois silhouettes distinctes à deux cents mètres",
     "metier": "personnages",
     "pour": [
      "dp.p.2",

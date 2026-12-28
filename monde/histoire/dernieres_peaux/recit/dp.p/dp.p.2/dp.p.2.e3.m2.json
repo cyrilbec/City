@@ -89,7 +89,22 @@
      {
       "id": "c_baisse",
       "texte": "Baisse ça.",
-      "vers": "t2_baisse"
+      "vers": "t2_baisse",
+      "signal": {
+       "sorte": "drapeau",
+       "drapeau": "arme_a_l_entree",
+       "inverse": true
+      }
+     },
+     {
+      "id": "c_baisse_geste",
+      "texte": "",
+      "geste": "Il baisse la sienne.",
+      "vers": "t2_baisse",
+      "signal": {
+       "sorte": "drapeau",
+       "drapeau": "arme_a_l_entree"
+      }
      },
      {
       "id": "c_rien",
@@ -97,7 +112,9 @@
       "geste": "Il ne dit rien. Il regarde le piège.",
       "vers": "t2_rien"
      }
-    ]
+    ],
+    "delai_s": 6,
+    "defaut": "c_rien"
    },
    {
     "id": "t2_noeud",

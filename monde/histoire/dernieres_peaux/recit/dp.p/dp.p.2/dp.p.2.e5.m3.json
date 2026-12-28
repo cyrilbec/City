@@ -81,9 +81,10 @@
    "{toby_harlan} sait compter les peaux et à qui elles sont.",
    "Personne ici ne sait d'où viennent les mains {de abel}."
   ],
-  "mise_en_place": "Rien n'arrête le joueur : il marche, vise ou s'en va pendant que les autres parlent. Les répliques de la rive se disent à trois pas ; celles de la glace se crient à trente.",
+  "mise_en_place": "Rien n'arrête le joueur : il marche, vise ou s'en va pendant que les autres parlent. Les répliques de la rive se disent à trois pas ; celles de la glace se crient à trente. Ordre de priorité : une réplique qui a un « signal » attend ce signal ; un choix fait l'emporte sur « vers » ; sans choix après « delai_s », on suit « defaut » s'il y en a un, sinon « vers » ; sinon, c'est le geste du joueur qui décide.",
   "debut": [
-   "d_ici"
+   "d_ici",
+   "virgil"
   ],
   "repliques": [
    {
@@ -110,7 +111,8 @@
       "geste": "Il descend sur la glace.",
       "vers": "virgil"
      }
-    ]
+    ],
+    "delai_s": 10
    },
    {
     "id": "d_ici_2",
@@ -121,8 +123,18 @@
     },
     "ton": "plus bas",
     "jeu": "Épaulé. Le canon bouge.",
-    "vers": [
-     "virgil"
+    "choix": [
+     {
+      "id": "c_non_2",
+      "texte": "Non.",
+      "vers": "douze"
+     },
+     {
+      "id": "c_descendre_3",
+      "texte": "",
+      "geste": "Il descend sur la glace.",
+      "vers": "virgil"
+     }
     ]
    },
    {
@@ -164,7 +176,12 @@
     "ton": "crié, voix qui casse",
     "vers": [
      "mort"
-    ]
+    ],
+    "signal": {
+     "sorte": "etat",
+     "qui": "dewey_sligh",
+     "etat": "crie"
+    }
    },
    {
     "id": "mort",
@@ -190,7 +207,12 @@
       "geste": "Il continue d'avancer.",
       "vers": "reste"
      }
-    ]
+    ],
+    "signal": {
+     "sorte": "etat",
+     "qui": "virgil_sligh",
+     "etat": "en_joue"
+    }
    },
    {
     "id": "garde",
@@ -216,15 +238,6 @@
     "langue": "français",
     "ton": "entre ses dents, pendant le geste",
     "jeu": "Dit au moment où le fusil change de mains ; c'est la seule phrase en français de la séquence.",
-    "si": {
-     "var": "p2_sligh",
-     "op": "dans",
-     "valeur": [
-      "moitie",
-      "repris",
-      "tues"
-     ]
-    },
     "choix": [
      {
       "id": "c_moitie",
@@ -238,7 +251,12 @@
       "vers": "a_personne",
       "issue": "repris"
      }
-    ]
+    ],
+    "signal": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "prise"
+    }
    },
    {
     "id": "donne_lui",
@@ -283,7 +301,10 @@
      "vivant": "toby_harlan"
     },
     "ton": "bas, il compte ses nœuds",
-    "jeu": "Au traîneau, quand les {virgil_sligh.famille} sont partis. Il ne regarde pas {abel}."
+    "jeu": "Au traîneau, quand les {virgil_sligh.famille} sont partis. Il ne regarde pas {abel}.",
+    "signal": {
+     "sorte": "partis"
+    }
    }
   ],
   "apres": "Le silence revient avec la note de la glace. Sur la rive est, la fumée de la cabane."

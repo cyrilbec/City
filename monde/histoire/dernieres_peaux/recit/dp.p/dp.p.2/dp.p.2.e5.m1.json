@@ -39,7 +39,7 @@
  "a_produire": [
   {
    "metier": "programmation",
-   "quoi": "Les treize déclencheurs et les onze règles, dans l'ordre.",
+   "quoi": "Les quatorze déclencheurs et les douze règles, dans l'ordre.",
    "fait_quand": "Chaque cas de test ci-dessous donne les valeurs annoncées ; les réglages sont lus dans ce fichier, pas écrits dans le code.",
    "production": [
     "code_script_glace"
@@ -47,7 +47,7 @@
   },
   {
    "metier": "tests",
-   "quoi": "Les sept cas, plus dix parties libres sur la glace.",
+   "quoi": "Les huit cas, plus dix parties libres sur la glace.",
    "fait_quand": "Aucune partie ne finit sans qu'une des quatre valeurs de p2_sligh soit écrite ; aucune ne bloque le joueur."
   }
  ],
@@ -155,6 +155,21 @@
      "valeur": "laisse"
     }
    ]
+  },
+  {
+   "id": "manque_puis_fuite",
+   "cas": "Épauler à trente mètres, bouger avant le coup, puis repartir vers la rive.",
+   "attendu": "laisse, 0 ; le traîneau part avec les trois {virgil_sligh.famille} ; aucun mort.",
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
   }
  ],
  "contenu": {
@@ -169,116 +184,231 @@
    {
     "id": "d_vue",
     "sorte": "entree_scene",
-    "detail": "{abel} est sur l'avancée ou la rive, les {virgil_sligh.famille} visibles."
+    "detail": "{abel} est sur l'avancée ou la rive, les {virgil_sligh.famille} visibles.",
+    "signal": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 250,
+     "cible": "virgil_sligh"
+    }
    },
    {
     "id": "d_recul",
     "sorte": "distance",
-    "detail": "{abel} s'éloigne de la rive vers le sud de plus de 150 m, ou les {virgil_sligh.famille} ont atteint la rive est (six minutes sans qu'il descende).",
-    "lieu": "lac_gele"
+    "detail": "{abel} s'éloigne de la rive vers le sud de plus de 150 m, ou six minutes passent sans qu'il descende : le traîneau, qui avance par à-coups, a passé la découpe.",
+    "lieu": "lac_gele",
+    "signal": {
+     "sorte": "un",
+     "de": [
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": ">",
+       "m": 150,
+       "point": "reprise"
+      },
+      {
+       "sorte": "tous",
+       "de": [
+        {
+         "sorte": "attente",
+         "s": 360
+        },
+        {
+         "sorte": "zone",
+         "qui": "abel",
+         "zone": "lac",
+         "inverse": true
+        }
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "d_glace",
     "sorte": "zone",
     "detail": "{abel} pose le pied sur la glace.",
-    "lieu": "lac_gele"
+    "lieu": "lac_gele",
+    "signal": {
+     "sorte": "zone",
+     "qui": "abel",
+     "zone": "lac"
+    }
    },
    {
     "id": "d_30",
     "sorte": "distance",
     "detail": "{abel} est à moins de trente mètres {de virgil_sligh}.",
-    "rayon_m": 30
+    "rayon_m": 30,
+    "signal": {
+     "sorte": "distance",
+     "qui": "abel",
+     "op": "<",
+     "m": 30,
+     "cible": "virgil_sligh"
+    }
    },
    {
     "id": "d_arme",
     "sorte": "arme_levee",
     "detail": "{abel} épaule la carabine à moins de quarante mètres {de virgil_sligh} vivant et armé.",
-    "rayon_m": 40
+    "rayon_m": 40,
+    "signal": {
+     "sorte": "arme_levee",
+     "qui": "abel",
+     "cible": "virgil_sligh",
+     "m": 40
+    }
    },
    {
     "id": "d_prise",
     "sorte": "geste",
-    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres {de virgil_sligh} qui le tient en joue."
+    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres {de virgil_sligh} qui le tient en joue.",
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "geste",
+       "qui": "abel",
+       "geste": "prise"
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 2,
+       "cible": "virgil_sligh"
+      },
+      {
+       "sorte": "etat",
+       "qui": "virgil_sligh",
+       "etat": "en_joue"
+      }
+     ]
+    }
    },
    {
     "id": "d_gardez",
     "sorte": "geste",
-    "detail": "Le joueur choisit « Gardez-les. » dans le dialogue m3."
+    "detail": "Le joueur choisit « Gardez-les. » dans le dialogue m3.",
+    "signal": {
+     "sorte": "choix",
+     "choix": "c_gardez"
+    }
    },
    {
     "id": "d_moitie",
     "sorte": "geste",
-    "detail": "Fusil en main, le joueur choisit « La moitié. »."
+    "detail": "Fusil en main, le joueur choisit « La moitié. ».",
+    "signal": {
+     "sorte": "choix",
+     "choix": "c_moitie"
+    }
    },
    {
     "id": "d_coup",
     "sorte": "degat",
-    "detail": "{abel} frappe {orrin_sligh}, qui vient avec la gaffe après « Les douze. »."
+    "detail": "{abel} frappe {orrin_sligh}, qui vient avec la gaffe après « Les douze. », avant la fin de son élan.",
+    "signal": {
+     "sorte": "coup",
+     "qui": "abel",
+     "cible": "orrin_sligh"
+    }
    },
    {
     "id": "d_mort_virgil",
     "sorte": "mort",
-    "detail": "{virgil_sligh.complet} meurt."
+    "detail": "{virgil_sligh.complet} meurt.",
+    "signal": {
+     "sorte": "mort",
+     "qui": "virgil_sligh"
+    }
    },
    {
     "id": "d_mort_orrin",
     "sorte": "mort",
-    "detail": "{orrin_sligh.complet} meurt."
+    "detail": "{orrin_sligh.complet} meurt.",
+    "signal": {
+     "sorte": "mort",
+     "qui": "orrin_sligh"
+    }
    },
    {
     "id": "d_mort_dewey",
     "sorte": "mort",
-    "detail": "{dewey_sligh.complet} meurt."
+    "detail": "{dewey_sligh.complet} meurt.",
+    "signal": {
+     "sorte": "mort",
+     "qui": "dewey_sligh"
+    }
    },
    {
     "id": "d_abel_tombe",
     "sorte": "degat",
-    "detail": "{abel} reçoit la balle {de virgil_sligh} ou trois coups de gaffe."
+    "detail": "{abel} reçoit la balle {de virgil_sligh}, ou l'unique coup de gaffe {de orrin_sligh}.",
+    "signal": {
+     "sorte": "un",
+     "de": [
+      {
+       "sorte": "tir",
+       "qui": "virgil_sligh",
+       "cible": "abel"
+      },
+      {
+       "sorte": "coup",
+       "qui": "orrin_sligh",
+       "cible": "abel"
+      }
+     ]
+    }
+   },
+   {
+    "id": "d_fuite",
+    "sorte": "distance",
+    "lieu": "lac_gele",
+    "detail": "Après la première réplique {de virgil_sligh} ou son coup de feu, {abel} s'éloigne de lui de plus de 60 m.",
+    "rayon_m": 60,
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "un",
+       "de": [
+        {
+         "sorte": "replique",
+         "replique": "mort"
+        },
+        {
+         "sorte": "tir",
+         "qui": "virgil_sligh"
+        }
+       ]
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": ">",
+       "m": 60,
+       "cible": "virgil_sligh"
+      }
+     ]
+    }
    }
   ],
   "regles": [
    {
     "id": "r_laisse_loin",
     "quand": "d_recul",
-    "si": {
-     "var": "p2_sligh",
-     "op": "=",
-     "valeur": "laisse"
-    },
-    "alors": [
-     {
-      "ecrit": "p2_sligh",
-      "valeur": "laisse"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 0
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_cede"
-     }
-    ],
+    "alors": [],
     "issue": "laisse",
-    "note": "p2_sligh vaut « laisse » par défaut : la règle confirme et écrit ce que le pays en retient."
+    "note": "Les effets sont ceux de l'issue, dans dp.p.2.e5."
    },
    {
     "id": "r_gardez",
     "quand": "d_gardez",
-    "alors": [
-     {
-      "ecrit": "p2_sligh",
-      "valeur": "laisse"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 0
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_cede"
-     }
-    ],
+    "alors": [],
     "issue": "laisse"
    },
    {
@@ -327,18 +457,6 @@
     "quand": "d_moitie",
     "alors": [
      {
-      "ecrit": "p2_sligh",
-      "valeur": "moitie"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 6
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tenu_tete"
-     },
-     {
       "objet": "fusil_sligh",
       "etat": "rendu vide, la cartouche dans la poche {de abel}",
       "chez": "virgil_sligh"
@@ -364,24 +482,24 @@
     },
     "alors": [
      {
-      "ecrit": "p2_sligh",
-      "valeur": "repris"
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
      },
      {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 12
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
      },
      {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tenu_tete"
-     },
-     {
-      "ecrit": "violence.premiere_faite",
-      "valeur": true
-     },
-     {
-      "ecrit": "camp.soir_de_violence",
-      "valeur": true
+      "objet": "fusil_sligh",
+      "etat": "jeté sur la glace, culasse ouverte",
+      "chez": null
      }
     ],
     "issue": "repris",
@@ -395,28 +513,23 @@
       "tue": "virgil_sligh"
      },
      {
-      "ecrit": "p2_sligh",
-      "valeur": "tues"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 12
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tue"
-     },
-     {
       "ajoute": "pays.morts_connues",
       "de": 1
      },
      {
-      "ecrit": "violence.premiere_faite",
-      "valeur": true
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
      },
      {
-      "ecrit": "camp.soir_de_violence",
-      "valeur": true
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
      }
     ],
     "issue": "tues"
@@ -429,28 +542,23 @@
       "tue": "orrin_sligh"
      },
      {
-      "ecrit": "p2_sligh",
-      "valeur": "tues"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 12
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tue"
-     },
-     {
       "ajoute": "pays.morts_connues",
       "de": 1
      },
      {
-      "ecrit": "violence.premiere_faite",
-      "valeur": true
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
      },
      {
-      "ecrit": "camp.soir_de_violence",
-      "valeur": true
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
      }
     ],
     "issue": "tues"
@@ -463,31 +571,33 @@
       "tue": "dewey_sligh"
      },
      {
-      "ecrit": "p2_sligh",
-      "valeur": "tues"
-     },
-     {
-      "ecrit": "p2_peaux_reprises",
-      "valeur": 12
-     },
-     {
-      "ecrit": "pays.hautes_montagnes",
-      "valeur": "a_tue"
-     },
-     {
       "ajoute": "pays.morts_connues",
       "de": 1
      },
      {
-      "ecrit": "violence.premiere_faite",
-      "valeur": true
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
      },
      {
-      "ecrit": "camp.soir_de_violence",
-      "valeur": true
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
      }
     ],
     "issue": "tues"
+   },
+   {
+    "id": "r_fuite",
+    "quand": "d_fuite",
+    "alors": [],
+    "issue": "laisse",
+    "note": "{virgil_sligh} a tiré ou parlé et {abel} s'en va : les {virgil_sligh.famille} reprennent la corde et emmènent le traîneau."
    },
    {
     "id": "r_reprise",
@@ -503,7 +613,8 @@
    "Si le joueur reste sur la glace sans rien faire, fusil en joue sur lui, pendant vingt secondes, {virgil_sligh} dit « Reste où t'es. » une seconde fois et recule vers le traîneau : le joueur n'est jamais forcé d'agir.",
    "Dès qu'une issue est écrite, les suivantes ne peuvent que monter : laisse, moitie, repris, tues. Tuer après avoir marchandé écrit « tues ».",
    "Le cercle de quarante mètres n'est pas un mur : en sortir vers la rive vaut « laisse » si rien d'autre n'est écrit.",
-   "Aucun enfant n'existe dans la scène ni à portée de vue ; le lieu n'en loge pas."
+   "Aucun enfant n'existe dans la scène ni à portée de vue ; le lieu n'en loge pas.",
+   "Une seule source par effet : ce qu'une issue écrit est dans dp.p.2.e5 et s'applique une fois, à la sortie, pour la plus haute issue atteinte (réglage « ordre_issues ») ; une règle n'écrit que ce qui arrive à l'instant (mort, savoir, objet) et ne répète jamais un effet d'issue."
   ],
   "reglages": {
    "distance_parole_m": 30,
@@ -512,8 +623,19 @@
    "delai_riposte_s": 1.5,
    "rechargement_virgil_s": 20,
    "attente_rive_s": 360,
-   "coups_de_gaffe_pour_tomber": 3,
-   "vitesse_traineau_m_s": 1.1
+   "coups_de_gaffe_pour_tomber": 1,
+   "elan_gaffe_s": 2.0,
+   "distance_fuite_m": 60,
+   "recul_de_la_rive_m": 150,
+   "vitesse_traineau_m_s": 1.1,
+   "vitesse_traineau_moyenne_avec_haltes_m_s": 0.3,
+   "vitesse_abel_glace_m_s": 1.2,
+   "ordre_issues": [
+    "laisse",
+    "moitie",
+    "repris",
+    "tues"
+   ]
   },
   "sauvegarde": "Enregistré une fois, à la sortie du moment : p2_sligh, p2_peaux_reprises, les morts, les deux variables de violence, l'état du fusil. Rien pendant.",
   "fin": [
