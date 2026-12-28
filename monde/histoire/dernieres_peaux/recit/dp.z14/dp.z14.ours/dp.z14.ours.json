@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "id": "dp.z14.ours",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z14",
+ "enfants": [],
+ "titre": "La tête d'ours",
+ "resume": "À l'atelier des masques, deux artisans finissent une tête d'ours pour le défilé. Le vieux trouve les oreilles fausses et le dit. On lui fait enfiler la tête pour la porter jusqu'à la place.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_14",
+ "lieux": [
+  "z14_atelier_masques",
+  "z14_place_jackson"
+ ],
+ "personnages": [
+  "abel",
+  "masquier"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "de l'atelier à la place, à pied, la tête sur les épaules"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il sait faire, et il le dit trop vite)",
+  "carte : z14_atelier_masques, z14_place_jackson"
+ ],
+ "a_verifier": [
+  "Ateliers de têtes en papier mâché pour le carnaval de La Nouvelle-Orléans hors saison, en 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La tête d'ours en papier mâché et crin, mâchoire ouvrante, oreilles démontables ; le pot de colle.",
+   "fait_quand": "On voit que les oreilles sont posées trop haut avant que le vieux le dise."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "La vue est limitée à la fente de la gueule. Le masquier marche à reculons devant et crie gauche et droite : une fois sur trois il donne la sienne.",
+   "fait_quand": "Le joueur apprend à regarder les pieds du masquier plutôt qu'à l'écouter."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Un homme de cinquante-huit ans qui marche sous une tête trop lourde ; les réactions d'une mule, des passants, d'un chien.",
+   "fait_quand": "Quatre passes, vues sous deux angles, sans pied qui glisse."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Porter la tête jusqu'à la place sans l'abîmer.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z14_atelier_masques",
+   "rayon_m": 15,
+   "detail": "Par la porte de l'atelier, une tête d'ours sèche sur un tréteau, les oreilles en l'air comme celles d'un lapin."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une tête d'ours plus grosse qu'un tonneau, qui sèche sur le trottoir.",
+    "depuis": "la rue",
+    "portee_m": 60
+   },
+   {
+    "moyen": "son",
+    "quoi": "Deux hommes qui se disputent sur la couleur d'une langue.",
+    "depuis": "la porte de l'atelier",
+    "portee_m": 20
+   }
+  ],
+  "ce_qui_se_passe": "{masquier.complet} doit montrer la tête au comité avant midi. Son aide est parti manger. Le vieux a regardé les oreilles trop longtemps et dit qu'un ours ne les porte pas là.",
+  "etapes_prevues": [
+   {
+    "titre": "Les oreilles",
+    "quoi": "Dire ce qui ne va pas. On peut recoller les oreilles à leur place (colle chaude, couteau, ficelle) ou laisser.",
+    "lieu": "z14_atelier_masques",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "La gueule",
+    "quoi": "Enfiler la tête : on ne voit plus que par la gueule, le sol sur deux mètres.",
+    "lieu": "z14_atelier_masques"
+   },
+   {
+    "titre": "La rue",
+    "quoi": "Suivre la voix jusqu'à la place entre la mule de la glace, le rémouleur et les pigeons. Un grognement bien placé arrête la mule.",
+    "lieu": "z14_atelier_masques",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "La place",
+    "quoi": "Poser la tête devant le comité, qui juge l'ours.",
+    "lieu": "z14_place_jackson"
+   }
+  ],
+  "issues": [
+   {
+    "id": "entier",
+    "titre": "La tête arrive entière",
+    "comment": "Arriver sans heurt, avec les oreilles d'origine.",
+    "effets": [
+     {
+      "ecrit": "rf_ours",
+      "valeur": "entier"
+     }
+    ],
+    "prix": "Une heure sous le papier collé : il garde de la colle dans les cheveux jusqu'au soir.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Au camp, en se rasant, il retrouve un morceau de crin brun derrière son oreille et le garde un moment dans la main."
+     }
+    ],
+    "phrase_abel": "C'est toujours pas un ours."
+   },
+   {
+    "id": "oreilles",
+    "titre": "L'ours juste",
+    "comment": "Recoller les oreilles basses et arriver entier.",
+    "effets": [
+     {
+      "ecrit": "rf_ours",
+      "valeur": "oreilles"
+     }
+    ],
+    "prix": "Le comité trouve que cet ours a l'air triste. Le masquier n'est payé qu'à moitié et ne paie pas le vieux.",
+    "suites": [
+     {
+      "ou": "dp.e",
+      "quoi": "À l'épilogue, une affiche de carnaval montre l'ours aux oreilles basses."
+     }
+    ],
+    "phrase_abel": "Un ours, ça a l'air de ça."
+   },
+   {
+    "id": "cabosse",
+    "titre": "Le museau dans la fontaine",
+    "comment": "Heurter un mur, la charrette de glace ou la fontaine.",
+    "effets": [
+     {
+      "ecrit": "rf_ours",
+      "valeur": "cabosse"
+     }
+    ],
+    "prix": "Le museau est écrasé ; le vieux le refait à la colle pendant que le masquier parle.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "En ville, deux passants parlent d'un ours qui a juré en français devant la cathédrale."
+     }
+    ],
+    "phrase_abel": "Il m'a dit gauche."
+   }
+  ],
+  "variantes": [],
+  "echec": "Ôter la tête en route : les passants voient le vieux, le masquier recommence depuis l'atelier.",
+  "recompense": "Un dollar et un café, ou rien avec les oreilles refaites. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_ours ; les oreilles de la tête, hautes ou basses."
+  ],
+  "sauvegarde": "Reprise à l'atelier et au coin de la place."
+ }
+}

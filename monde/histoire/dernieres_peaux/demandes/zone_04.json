@@ -3,22 +3,26 @@
  "lot": "zone_04",
  "demandes": [
   {
-   "id": "perso_fille_rudd",
+   "id": "perso_soeur_rudd",
    "registre": "personnages",
    "pour": "dp.z04.rudd",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "motif": "Personnage de la quête : la sœur remplace la fille (décision de l'auteur, question Q28).",
    "entree": {
-    "id": "fille_rudd",
-    "nom": "{fille_rudd} {fille_rudd.famille}",
+    "id": "soeur_rudd",
+    "nom": "{soeur_rudd} {soeur_rudd.famille}",
     "sorte": "figurant",
     "zone": 4,
-    "role": "Fille {de jonas_rudd.complet}, laissée en bas en {g:annee-33} avec la promesse d'un printemps.",
+    "role": "Sœur {de jonas_rudd.complet} ; a soigné leur mère jusqu'au bout, commande la pierre de famille.",
     "enfant": false,
     "mortel": true,
-    "tuable_des": "dp.z04.rudd",
     "premiere": "dp.z04.rudd",
-    "prenom": "{fille_rudd}",
-    "famille": "{fille_rudd.famille}"
+    "prenom": "{soeur_rudd}",
+    "famille": "{jonas_rudd.famille}",
+    "tuable_des": "dp.z04.rudd",
+    "sequences": [
+     "dp.z04.rudd"
+    ],
+    "age": 70
    },
    "etat": "intégrée"
   },
@@ -167,7 +171,7 @@
    "entree": {
     "id": "mb_rudd",
     "sorte": "choix",
-    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la fille {de jonas_rudd.famille}",
+    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la sœur {de jonas_rudd.famille}",
     "valeurs": [
      "non_fait",
      "mandat",
@@ -233,7 +237,7 @@
     "mouvements": [
      {
       "id": "castor_donne",
-      "quoi": "l'année {g:annee_montee} donnée à la fille {de jonas_rudd.famille}",
+      "quoi": "l'année {g:annee_montee} donnée à la sœur {de jonas_rudd.famille}",
       "courantes": 0,
       "annees": -1
      }

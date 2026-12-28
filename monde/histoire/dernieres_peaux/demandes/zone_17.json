@@ -61,25 +61,6 @@
    "etat": "intégrée"
   },
   {
-   "id": "perso_meneuse_billes",
-   "registre": "personnages",
-   "pour": "dp.z17.billes",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "meneuse_billes",
-    "nom": "{meneuse_billes} {meneuse_billes.famille}",
-    "sorte": "figurant",
-    "zone": 17,
-    "role": "Fillette de dix ans qui tient le compte du rond ; ne rit pas des adultes qui se trompent.",
-    "enfant": true,
-    "mortel": false,
-    "premiere": "dp.z17.billes",
-    "prenom": "{meneuse_billes}",
-    "famille": "{meneuse_billes.famille}"
-   },
-   "etat": "intégrée"
-  },
-  {
    "id": "var_rf_veillee",
    "registre": "variables",
    "pour": "dp.z17.veillee",
@@ -99,39 +80,6 @@
     "initiale": true
    },
    "etat": "intégrée"
-  },
-  {
-   "id": "var_rf_billes",
-   "registre": "variables",
-   "pour": "dp.z17.billes",
-   "motif": "La suite de la quête doit se retrouver.",
-   "entree": {
-    "id": "rf_billes",
-    "sorte": "choix",
-    "quoi": "Quête « Le rond des billes » : à qui va la bille fêlée",
-    "valeurs": [
-     "non_fait",
-     "gagne",
-     "perd",
-     "triche"
-    ],
-    "defaut": "non_fait",
-    "sauvegardee": true,
-    "initiale": true
-   },
-   "etat": "intégrée"
-  },
-  {
-   "id": "suite_billes_gagne",
-   "registre": "suite",
-   "pour": "dp.z17.billes",
-   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
-   "entree": {
-    "a": "dp.z14",
-    "quoi": "À la halle, la fillette du rond vend des billes de verre au cabas ; elle en a une qui a une fêlure, et elle la vend au prix d'une neuve."
-   },
-   "etat": "refusée",
-   "reponse": "la fillette vient de donner la bille fêlée à {abel} : elle ne peut pas la revendre. Suite retirée de la quête."
   },
   {
    "id": "suite_veillee_paye",
@@ -156,22 +104,6 @@
    },
    "etat": "intégrée",
    "reponse": "Portée à « passe_suivante » de dp.z14."
-  },
-  {
-   "id": "lieu_z17_jeu_billes",
-   "registre": "lieux",
-   "pour": "dp.z17.billes",
-   "motif": "Lieu de la carte absent du registre.",
-   "entree": {
-    "id": "z17_jeu_billes",
-    "nom": "{lieu:z17_jeu_billes}",
-    "zone": 17,
-    "carte": "points",
-    "sequences": [
-     "dp.z17.billes"
-    ]
-   },
-   "etat": "intégrée"
   },
   {
    "id": "lieu_z17_veillee_funebre",
@@ -218,6 +150,88 @@
     "sequences": [
      "dp.z17.veillee"
     ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_vieille_perron",
+   "registre": "personnages",
+   "pour": "dp.z17.francais",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "vieille_perron",
+    "nom": "{vieille_perron} {vieille_perron.famille}",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Très vieille Cadienne du bayou, qui ne parle que français et fait des verveux.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z17.francais",
+    "prenom": "{vieille_perron}",
+    "famille": "{vieille_perron.famille}",
+    "tuable_des": "dp.z17.francais",
+    "sequences": [
+     "dp.z17.francais"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_fils_perron",
+   "registre": "personnages",
+   "pour": "dp.z17.francais",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "fils_perron",
+    "nom": "{fils_perron} {fils_perron.famille}",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Son fils, employé au dépôt des tramways ; a défendu le français à la maison.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z17.francais",
+    "prenom": "{fils_perron}",
+    "famille": "{vieille_perron.famille}",
+    "tuable_des": "dp.z17.francais",
+    "sequences": [
+     "dp.z17.francais"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z17_perron_bavardage",
+   "registre": "lieux",
+   "pour": "dp.z17.francais",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z17_perron_bavardage",
+    "nom": "{lieu:z17_perron_bavardage}",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.francais"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_rf_grandmere",
+   "registre": "variables",
+   "pour": "dp.z17.francais",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_grandmere",
+    "sorte": "choix",
+    "quoi": "Quête « Celle qui ne répond plus » : ce que devient la vieille femme",
+    "valeurs": [
+     "non_fait",
+     "menee",
+     "dite"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }

@@ -640,7 +640,7 @@
     "mouvements": [
      {
       "id": "castor_donne",
-      "quoi": "l'année {g:annee_montee} donnée à la fille {de jonas_rudd.famille}",
+      "quoi": "l'année {g:annee_montee} donnée à la sœur {de jonas_rudd.famille}",
       "courantes": 0,
       "annees": -1,
       "sort": "donnee",

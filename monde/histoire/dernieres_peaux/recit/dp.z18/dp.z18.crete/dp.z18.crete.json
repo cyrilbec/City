@@ -1,0 +1,168 @@
+{
+ "format": 1,
+ "id": "dp.z18.crete",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z18",
+ "enfants": [],
+ "titre": "Sur la crête",
+ "resume": "Des vautours tournent sur le grand chêne. Dessous, le vieux vacher de l'île est couché la hanche cassée. Il veut un feu et de l'eau, pas un bateau.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_18",
+ "lieux": [
+  "ile_chene_crete",
+  "ile_bouge_betes"
+ ],
+ "personnages": [
+  "abel",
+  "ouvrier_betail"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "en barque jusqu'à l'île, puis la piste des bêtes jusqu'à la crête"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il a soixante ans bientôt et vit seul)",
+  "carte : ile_chene_crete, ile_bouge_betes"
+ ],
+ "a_verifier": [
+  "Ce qu'un hôpital public de La Nouvelle-Orléans faisait d'une hanche cassée chez un homme âgé et sans argent en 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Poser une attelle, puis choisir : monter un brancard à traîner jusqu'à la barque, ou dresser un camp qui dure (bois, eau de pluie, toile).",
+   "fait_quand": "Les deux travaux sont des gestes de trappeur, aussi longs l'un que l'autre."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Traîner un brancard sur la pente ; l'homme qui serre les dents ; le vieux qui souffle.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La corne du vacher, le brancard de bois flotté, la toile.",
+   "fait_quand": "La corne s'entend d'un bout à l'autre de l'île."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Secourir l'homme couché sous le chêne.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "ile_chene_crete",
+   "rayon_m": 250,
+   "detail": "Trois vautours au-dessus d'un chêne, et des vaches à longues cornes arrêtées en rond."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des vautours qui tournent bas sur la crête.",
+    "depuis": "la barque",
+    "portee_m": 900
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un coup de corne, faible, puis rien.",
+    "depuis": "la piste",
+    "portee_m": 300
+   }
+  ],
+  "ce_qui_se_passe": "{ouvrier_betail.complet} garde seul depuis neuf ans un troupeau que la compagnie a oublié. Il dit que la ville l'enverra mourir dans une salle de cent lits et vendra les bêtes dans la semaine. Il a vu son père finir comme cela. Il a sa corne, sa crête, et il demande qu'on fasse le feu.",
+  "etapes_prevues": [
+   {
+    "titre": "Sous le chêne",
+    "quoi": "Lire la chute dans la boue et la jambe tournée.",
+    "lieu": "ile_chene_crete",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "L'attelle",
+    "quoi": "Deux bois, la ceinture, une secousse.",
+    "lieu": "ile_chene_crete",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Ce qu'il veut",
+    "quoi": "Il le dit une fois, puis il parle des vaches par leur nom.",
+    "lieu": "ile_chene_crete"
+   },
+   {
+    "titre": "Le brancard ou le camp",
+    "quoi": "Faire l'un ou l'autre avant la nuit.",
+    "lieu": "ile_chene_crete",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   }
+  ],
+  "dilemme": "Le descendre et le porter à la côte contre sa volonté : il vit probablement, dans un lit de salle, et ne reverra pas sa crête ni son troupeau. Lui laisser le feu, l'eau et la corne : il finit où il veut, seul, et cela peut être long.",
+  "issues": [
+   {
+    "id": "porte",
+    "titre": "Jusqu'à la barque",
+    "comment": "Monter le brancard et le traîner, sans répondre à ce qu'il dit.",
+    "effets": [
+     {
+      "ecrit": "il_crete",
+      "valeur": "porte"
+     }
+    ],
+    "prix": "Il ne parle plus après la moitié de la pente. La compagnie envoie un chaland pour les bêtes.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au port, on débarque à la grue des vaches à longues cornes. L'une refuse de poser le pied, et personne ne sait son nom."
+     }
+    ],
+    "phrase_abel": "Tiens-toi à la barre."
+   },
+   {
+    "id": "laisse",
+    "titre": "Le feu et la corne",
+    "comment": "Dresser la toile, couper du bois à portée de main, remplir ce qui tient l'eau.",
+    "effets": [
+     {
+      "ecrit": "il_crete",
+      "valeur": "laisse"
+     }
+    ],
+    "prix": "{abel} s'en va en laissant un homme qui ne peut pas se lever. Il ne saura pas combien de jours cela a pris.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur la levée, un pêcheur dit que la corne de l'île a sonné cinq soirs, et plus le sixième."
+     }
+    ],
+    "phrase_abel": "Le bois sec est à ta droite."
+   }
+  ],
+  "variantes": [],
+  "echec": "Repartir sans rien faire : les pêcheurs le trouvent deux jours après et le portent à la côte.",
+  "recompense": "Rien. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable il_crete ; le feu sous le chêne ou le troupeau parti."
+  ],
+  "sauvegarde": "Reprise sous le chêne, puis avant le choix."
+ }
+}

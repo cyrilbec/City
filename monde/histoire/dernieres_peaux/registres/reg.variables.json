@@ -567,7 +567,7 @@
    {
     "id": "mb_rudd",
     "sorte": "choix",
-    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la fille {de jonas_rudd.famille}",
+    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la sœur {de jonas_rudd.famille}",
     "valeurs": [
      "non_fait",
      "mandat",
@@ -987,14 +987,14 @@
     "initiale": true
    },
    {
-    "id": "rf_bouree",
+    "id": "rf_ours",
     "sorte": "choix",
-    "quoi": "Quête « La porte du fond » : comment la partie de bouré s'est finie",
+    "quoi": "Quête « La tête d'ours » : comment la tête est arrivée",
     "valeurs": [
      "non_fait",
-     "gagne",
-     "perd",
-     "triche"
+     "entier",
+     "oreilles",
+     "cabosse"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
@@ -1015,14 +1015,14 @@
     "initiale": true
    },
    {
-    "id": "rf_diables",
+    "id": "rf_tour",
     "sorte": "choix",
-    "quoi": "Quête « Le pari des diables » : comment le diable a tenu",
+    "quoi": "Quête « Trois coups, voie sept » : où sont allés les trains",
     "valeurs": [
      "non_fait",
-     "reussi",
-     "perdu",
-     "refuse"
+     "juste",
+     "sucre",
+     "rouge"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
@@ -1043,111 +1043,109 @@
     "initiale": true
    },
    {
-    "id": "rf_billes",
+    "id": "rf_grandmere",
     "sorte": "choix",
-    "quoi": "Quête « Le rond des billes » : à qui va la bille fêlée",
+    "quoi": "Quête « Celle qui ne répond plus » : ce que devient la vieille femme",
     "valeurs": [
      "non_fait",
-     "gagne",
-     "perd",
-     "triche"
+     "menee",
+     "dite"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "pl_mortier",
+    "id": "pl_patron",
     "sorte": "choix",
-    "quoi": "Quête « Le mortier de la station » : ce qui a été choisi",
+    "quoi": "Quête « Le patron ne descend pas » : ce qui est arrivé au patron",
     "valeurs": [
      "non_fait",
-     "ligne",
-     "barque",
-     "recul"
+     "laisse",
+     "force",
+     "ancre"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "pl_nids",
+    "id": "pl_pose",
     "sorte": "choix",
-    "quoi": "Quête « Les nids du clair de lune » : ce qui a été choisi",
+    "quoi": "Quête « Ne bougez plus » : la pose",
     "valeurs": [
      "non_fait",
-     "vendre",
-     "remettre",
-     "enclos"
+     "tenu",
+     "remue",
+     "parti"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "il_betail",
+    "id": "il_crete",
     "sorte": "choix",
-    "quoi": "Quête « Le bétail des tertres » : ce qui a été choisi",
+    "quoi": "Quête « Sur la crête » : ce que devient le vacher",
     "valeurs": [
      "non_fait",
-     "tout",
-     "laisser",
-     "vendre"
+     "porte",
+     "laisse"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "il_bois",
+    "id": "il_gateau",
     "sorte": "choix",
-    "quoi": "Quête « Le bois blanchi » : ce qui a été choisi",
+    "quoi": "Quête « Le gâteau de la passe » : comment il est arrivé",
     "valeurs": [
      "non_fait",
-     "plein",
-     "doux"
+     "entier",
+     "penche",
+     "mulet"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "il_huile",
+    "id": "il_piment",
     "sorte": "choix",
-    "quoi": "Quête « L'huile du phare » : ce qui a été choisi",
+    "quoi": "Quête « J'ai senti pire » : comment les tonneaux ont tenu",
     "valeurs": [
      "non_fait",
-     "garder",
-     "vendre",
-     "moitie"
+     "sauves",
+     "saute",
+     "sorti"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    },
    {
-    "id": "rs_mule",
+    "id": "rs_cale",
     "sorte": "choix",
-    "quoi": "Quête « La mule du bac » : ce qui a été choisi",
+    "quoi": "Quête « La dernière coque » : comment la coque est partie",
+    "valeurs": [
+     "non_fait",
+     "suivi",
+     "pris",
+     "sournois"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rs_lazaret",
+    "sorte": "choix",
+    "quoi": "Quête « Une nuit sans pavillon » : si le matelot a passé le fleuve",
     "valeurs": [
      "non_fait",
      "passe",
-     "charrette",
-     "attendre"
-    ],
-    "defaut": "non_fait",
-    "sauvegardee": true,
-    "initiale": true
-   },
-   {
-    "id": "rs_parc",
-    "sorte": "choix",
-    "quoi": "Quête « Le parc du camp » : ce qui a été choisi",
-    "valeurs": [
-     "non_fait",
-     "payer",
-     "papier",
-     "rien"
+     "refuse"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,

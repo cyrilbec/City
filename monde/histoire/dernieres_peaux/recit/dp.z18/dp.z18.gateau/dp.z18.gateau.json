@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "id": "dp.z18.gateau",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z18",
+ "enfants": [],
+ "titre": "Le gâteau de la passe",
+ "resume": "La passe a emporté la barque et il reste un câble entre les deux rives. Un gâteau à trois étages doit traverser avant le souper. Le vieux, qui a pendu sa viande entre deux arbres toute sa vie, dit que c'est la même chose.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_18",
+ "lieux": [
+  "ile_passe_ouragan"
+ ],
+ "personnages": [
+  "abel",
+  "femme_gateau"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 14,
+  "max": 20,
+  "trajet_pct": 30,
+  "trajet": "en barque jusqu'à la passe, puis à pied d'un poteau à l'autre"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il sait faire ; il a fait une affaire)",
+  "carte : ile_passe_ouragan"
+ ],
+ "a_verifier": [
+  "Va-et-vient sur câble pour passer des charges au-dessus d'un bras de mer."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Deux brins à haler, un par main : à la même allure la nacelle reste à plat. Les rafales la balancent, les mulets sautent au plus bas du câble et il faut la remonter au bon moment.",
+   "fait_quand": "La pente du gâteau se lit sur le gâteau lui-même."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La nacelle d'osier, le gâteau à trois étages en quatre états.",
+   "fait_quand": "On voit d'une rive à l'autre dans quel état il arrive."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Haler à deux mains, le dos qui tire ; la femme qui suit la nacelle en se penchant avec elle.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Faire traverser le gâteau.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "ile_passe_ouragan",
+   "rayon_m": 120,
+   "detail": "Une femme tient un grand gâteau blanc au bord d'un courant, et crie des insultes polies à une autre femme en face."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une tache blanche à étages, abritée sous un parapluie.",
+    "depuis": "la barque",
+    "portee_m": 400
+   },
+   {
+    "moyen": "son",
+    "quoi": "Deux femmes qui se répondent d'une rive à l'autre.",
+    "depuis": "la grève",
+    "portee_m": 200
+   }
+  ],
+  "ce_qui_se_passe": "{femme_gateau.complet} a promis le gâteau des quatre-vingts ans de sa belle-mère, qui habite en face et dit depuis le matin qu'il ne viendra pas. Il reste un câble et une nacelle à poissons.",
+  "etapes_prevues": [
+   {
+    "titre": "La charge",
+    "quoi": "Caler le gâteau, attacher la nacelle, doubler le nœud.",
+    "lieu": "ile_passe_ouragan"
+   },
+   {
+    "titre": "La passe",
+    "quoi": "Haler à deux mains entre les rafales.",
+    "lieu": "ile_passe_ouragan",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le creux",
+    "quoi": "Franchir le milieu du câble, où les mulets sautent.",
+    "lieu": "ile_passe_ouragan",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "L'autre rive",
+    "quoi": "Entendre ce qu'en dit la belle-mère.",
+    "lieu": "ile_passe_ouragan"
+   }
+  ],
+  "issues": [
+   {
+    "id": "entier",
+    "titre": "Trois étages droits",
+    "comment": "Haler à la même allure et lever au passage des mulets.",
+    "effets": [
+     {
+      "ecrit": "il_gateau",
+      "valeur": "entier"
+     }
+    ],
+    "prix": "La belle-mère le trouve sec, et le vieux doit manger une part sur les deux rives pour les départager.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur le bac, on parle d'un gâteau qui a traversé la mer par les airs."
+     }
+    ],
+    "phrase_abel": "Il est pas sec. Je l'ai mangé deux fois."
+   },
+   {
+    "id": "penche",
+    "titre": "Il penche",
+    "comment": "Haler trop d'une main.",
+    "effets": [
+     {
+      "ecrit": "il_gateau",
+      "valeur": "penche"
+     }
+    ],
+    "prix": "Le gâteau arrive couché sur le flanc, et la femme dit que c'est la faute de l'homme.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "En ville, devant une boulangerie, il regarde un gâteau et dit à personne qu'on les fait trop hauts."
+     }
+    ],
+    "phrase_abel": "Il est parti droit."
+   },
+   {
+    "id": "mulet",
+    "titre": "Un mulet dans la crème",
+    "comment": "Laisser la nacelle traîner au creux du câble.",
+    "effets": [
+     {
+      "ecrit": "il_gateau",
+      "valeur": "mulet"
+     }
+    ],
+    "prix": "La belle-mère garde le mulet pour le souper et renvoie le gâteau.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Un pêcheur raconte au port qu'aux îles on prend le mulet à la crème."
+     }
+    ],
+    "phrase_abel": "Ça fait deux plats."
+   }
+  ],
+  "variantes": [],
+  "echec": "La nacelle à l'eau : la femme rentre faire cuire un autre gâteau, à reprendre le lendemain.",
+  "recompense": "Du gâteau, dans l'état où il est. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable il_gateau."
+  ],
+  "sauvegarde": "Reprise au nœud de la nacelle."
+ }
+}

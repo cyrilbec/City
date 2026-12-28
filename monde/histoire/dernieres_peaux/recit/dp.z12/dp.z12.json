@@ -10,11 +10,11 @@
   "dp.z12.roue"
  ],
  "titre": "Hors du fil : Route du fleuve",
- "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, une mauvaise rencontre, 2 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "fiche courte",
  "passe": 2,
  "passe_suivante": [
-  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
+  "Écrire la mauvaise rencontre, les découvertes du budget et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
   "Suite de dp.z09.aviateur à placer : Si pf_aviateur vaut « vol_sans » : le biplan jaune passe bas sur la levée et bat des ailes.",
   "Suite de dp.z11.conque à placer : Si dt_conque vaut « renvoyes » ou « parti » : sur la levée, deux charretiers parlent d'un vieux qui a fait sortir toute la lagune.",

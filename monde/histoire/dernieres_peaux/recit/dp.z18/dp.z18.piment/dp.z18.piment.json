@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "id": "dp.z18.piment",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z18",
+ "enfants": [],
+ "titre": "J'ai senti pire",
+ "resume": "Dans la chaleur, les tonneaux de piment gonflent et menacent de sauter. Le vieux, qui a passé sa vie à préparer des appâts, dit qu'une odeur ne lui a jamais fait peur et entre dans la remise.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_18",
+ "lieux": [
+  "ile_tonneaux"
+ ],
+ "personnages": [
+  "abel",
+  "femme_piment"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 18,
+  "max": 26,
+  "trajet_pct": 35,
+  "trajet": "en barque jusqu'à l'île, puis le chemin de la remise"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (le rire vient de l'écart entre ce qu'il croit être et ce qu'il est)",
+  "carte : ile_tonneaux"
+ ],
+ "a_verifier": [
+  "Purée de piment fermentée en tonneaux sur une île du golfe : bondes, sel, ce qui les fait sauter par forte chaleur."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Six tonneaux à soulager d'un quart de tour. On y voit de moins en moins : le joueur choisit au sifflement, et doit ressortir respirer avant de tousser.",
+   "fait_quand": "Fermer les yeux est la meilleure façon de jouer."
+  },
+  {
+   "metier": "son",
+   "quoi": "Sifflement de chaque bonde, bois qui craque, toux, la femme qui rit à la porte.",
+   "fait_quand": "Le tonneau le plus pressé s'entend entre tous."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Un homme digne qui pleure, se frotte l'œil avec le mauvais doigt et ressort à tâtons.",
+   "fait_quand": "Quatre passes, en gros plan et de loin."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Soulager les tonneaux avant qu'ils sautent.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "ile_tonneaux",
+   "rayon_m": 60,
+   "detail": "Une détonation dans une remise, une porte qui bat, et une femme rouge des cheveux aux chevilles qui en sort."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un coup sourd, puis un sifflement long.",
+    "depuis": "le sentier",
+    "portee_m": 150
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Du linge étendu entièrement taché de rouge.",
+    "depuis": "la grève",
+    "portee_m": 200
+   }
+  ],
+  "ce_qui_se_passe": "{femme_piment.complet} a toute son année dans six tonneaux, et le bateau passe la semaine prochaine. Elle en a déjà perdu un. Elle propose un mouchoir mouillé ; le vieux dit qu'il a débouché du castoréum plus vieux qu'elle et le refuse.",
+  "etapes_prevues": [
+   {
+    "titre": "Le mouchoir",
+    "quoi": "Le prendre ou non.",
+    "lieu": "ile_tonneaux"
+   },
+   {
+    "titre": "La remise",
+    "quoi": "Soulager les bondes, la plus pressée d'abord.",
+    "lieu": "ile_tonneaux",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "L'air",
+    "quoi": "Sortir respirer pendant que les autres sifflent.",
+    "lieu": "ile_tonneaux",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le seuil",
+    "quoi": "S'asseoir, les yeux dans un seau.",
+    "lieu": "ile_tonneaux"
+   }
+  ],
+  "issues": [
+   {
+    "id": "sauves",
+    "titre": "Six sur six",
+    "comment": "Soulager tous les tonneaux sans en laisser sauter.",
+    "effets": [
+     {
+      "ecrit": "il_piment",
+      "valeur": "sauves"
+     }
+    ],
+    "prix": "Deux heures les yeux dans un seau, et il ne sent plus le goût de rien jusqu'au soir.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Au premier repas en ville, il dit que la cuisine n'a pas de goût et se ressert de sauce, puis le regrette."
+     }
+    ],
+    "phrase_abel": "J'ai senti pire."
+   },
+   {
+    "id": "saute",
+    "titre": "Rouge jusqu'aux sourcils",
+    "comment": "En laisser sauter un.",
+    "effets": [
+     {
+      "ecrit": "il_piment",
+      "valeur": "saute"
+     }
+    ],
+    "prix": "Une chemise perdue et un sixième de l'année de la femme au plafond. Elle ne paie pas le souper.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur le bac, un passager demande au vieux s'il s'est blessé, à cause du rouge resté au col."
+     }
+    ],
+    "phrase_abel": "C'est pas du sang."
+   },
+   {
+    "id": "sorti",
+    "titre": "Le mouchoir",
+    "comment": "Ressortir après la première bonde et accepter le mouchoir pour finir.",
+    "effets": [
+     {
+      "ecrit": "il_piment",
+      "valeur": "sorti"
+     }
+    ],
+    "prix": "Il a fallu qu'elle le lui noue, et elle le raconte au patron du bateau.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Au port, un marin qu'il n'a jamais vu l'appelle « le mouchoir »."
+     }
+    ],
+    "phrase_abel": "Donnez-le, votre chiffon."
+   }
+  ],
+  "variantes": [],
+  "echec": "Ne pas entrer : deux tonneaux sautent et la remise est rouge au passage suivant.",
+  "recompense": "Une bouteille de sauce et un souper, selon l'issue. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable il_piment ; la remise."
+  ],
+  "sauvegarde": "Reprise à la porte de la remise."
+ }
+}

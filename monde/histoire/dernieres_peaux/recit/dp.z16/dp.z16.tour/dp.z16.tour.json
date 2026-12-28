@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "id": "dp.z16.tour",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z16",
+ "enfants": [],
+ "titre": "Trois coups, voie sept",
+ "resume": "L'aiguilleur ne peut pas quitter sa tour et il ne tient plus. Il apprend ses leviers au vieux en deux minutes et descend. La cloche sonne avant qu'il soit en bas.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_16",
+ "lieux": [
+  "z16_aiguilleur"
+ ],
+ "personnages": [
+  "abel",
+  "aiguilleur"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 5,
+  "trajet": "l'escalier de la tour"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il sait faire, il compte à voix basse et se trompe quand on le regarde)",
+  "carte : z16_aiguilleur, gare_triage"
+ ],
+ "a_verifier": [
+  "Cabine d'aiguillage à leviers enclenchés et codes de cloche dans un triage américain en 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Six leviers enclenchés : l'un ne bouge que si un autre est revenu. Le nombre de coups dit la voie. Une craie permet de nommer les leviers ; le vieux leur donne les noms de ses pièges.",
+   "fait_quand": "On peut tout réussir en comprenant l'enclenchement ; au hasard, le levier résiste."
+  },
+  {
+   "metier": "son",
+   "quoi": "La cloche, les sifflets, chaque levier avec son propre claquement, l'aiguilleur qui crie d'en bas.",
+   "fait_quand": "On joue la voie à l'oreille."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Tirer un levier à deux mains, le dos, la main au rein.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Envoyer chaque train sur sa voie jusqu'au retour de l'homme.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z16_aiguilleur",
+   "rayon_m": 30,
+   "detail": "En haut de la tour, un homme danse d'un pied sur l'autre derrière la vitre et fait signe de monter."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un homme à sa vitre qui agite les deux bras.",
+    "depuis": "les voies",
+    "portee_m": 120
+   },
+   {
+    "moyen": "son",
+    "quoi": "Une cloche qui insiste et personne qui répond.",
+    "depuis": "le pied de la tour",
+    "portee_m": 100
+   }
+  ],
+  "ce_qui_se_passe": "{aiguilleur.complet} attend sa relève depuis deux heures et le repas de la veille ne passe pas. Qu'il quitte la tour et il perd sa place ; qu'il reste et c'est pire. Un vieux qui a l'air posé fera l'affaire.",
+  "etapes_prevues": [
+   {
+    "titre": "La leçon",
+    "quoi": "Il montre les leviers trop vite et dévale l'escalier.",
+    "lieu": "z16_aiguilleur"
+   },
+   {
+    "titre": "Les noms",
+    "quoi": "Marquer les leviers à la craie : la combe, le gros sapin, le ruisseau.",
+    "lieu": "z16_aiguilleur",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Les trains",
+    "quoi": "Cinq convois, les bananes, le sucre, des wagons de voyageurs sans billet, puis le chef de gare au téléphone.",
+    "lieu": "z16_aiguilleur",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le retour",
+    "quoi": "L'aiguilleur remonte et regarde ses leviers couverts de craie.",
+    "lieu": "z16_aiguilleur"
+   }
+  ],
+  "issues": [
+   {
+    "id": "juste",
+    "titre": "Tout est passé",
+    "comment": "Envoyer les cinq convois sur leur voie.",
+    "effets": [
+     {
+      "ecrit": "rf_tour",
+      "valeur": "juste"
+     }
+    ],
+    "prix": "L'aiguilleur garde sa place et ne veut pas qu'on efface la craie.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "En traversant les voies au port, on entend un homme crier à un autre de tirer « le gros sapin »."
+     }
+    ],
+    "phrase_abel": "Le ruisseau coince."
+   },
+   {
+    "id": "sucre",
+    "titre": "Le sucre au bac",
+    "comment": "Laisser un wagon de sucre finir sur la voie du bac.",
+    "effets": [
+     {
+      "ecrit": "rf_tour",
+      "valeur": "sucre"
+     }
+    ],
+    "prix": "Le wagon s'arrête à un pas de l'eau. L'aiguilleur dit que c'est le vieux ; le vieux est déjà en bas.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur la levée, un charretier raconte qu'un wagon de sucre a failli prendre le bac sans payer."
+     }
+    ],
+    "phrase_abel": "Il voulait traverser."
+   },
+   {
+    "id": "rouge",
+    "titre": "Tout au rouge",
+    "comment": "Mettre tous les signaux à l'arrêt et attendre.",
+    "effets": [
+     {
+      "ecrit": "rf_tour",
+      "valeur": "rouge"
+     }
+    ],
+    "prix": "Le triage entier siffle pendant dix minutes. L'aiguilleur remonte sans avoir fini.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Un serre-frein reconnaît le vieux en ville : « C'est le grand-père qui a arrêté tout le port. »"
+     }
+    ],
+    "phrase_abel": "Comme ça, personne se cogne."
+   }
+  ],
+  "variantes": [],
+  "echec": "Descendre de la tour avant le retour : l'aiguilleur remonte en tenant son pantalon, les trains attendent.",
+  "recompense": "Une part de son dîner, qu'il vaut mieux refuser. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_tour ; la craie sur les leviers."
+  ],
+  "sauvegarde": "Reprise au premier convoi."
+ }
+}

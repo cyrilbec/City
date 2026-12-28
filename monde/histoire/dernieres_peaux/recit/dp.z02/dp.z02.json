@@ -10,12 +10,12 @@
   "dp.z02.cloche"
  ],
  "titre": "Hors du fil : Fjords",
- "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 2 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
+  "Écrire les découvertes du budget et les nouvelles.",
   "Faire relire par l'auteur les trois quêtes secondaires.",
-  "Écrire les 3 mauvaises rencontres du budget.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],

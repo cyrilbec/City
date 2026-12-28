@@ -42,43 +42,6 @@
    "reponse": "renommé {docker_age.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
-   "id": "perso_meneur_diables",
-   "registre": "personnages",
-   "pour": "dp.z16.diables",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "meneur_diables",
-    "nom": "{meneur_diables} {meneur_diables.famille}",
-    "sorte": "figurant",
-    "zone": 16,
-    "role": "Meneur des diables au hangar du café ; crie les mises en trois langues.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z16.diables",
-    "prenom": "{meneur_diables}",
-    "famille": "{meneur_diables.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {meneur_diables.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
-   "id": "perso_parieurs_docks",
-   "registre": "personnages",
-   "pour": "dp.z16.diables",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "parieurs_docks",
-    "nom": "Les parieurs du hangar",
-    "sorte": "groupe",
-    "zone": 16,
-    "role": "Dockers et manutentionnaires du hangar, en casquette ; certains misent leur paie du jour.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z16.diables"
-   },
-   "etat": "intégrée"
-  },
-  {
    "id": "var_rf_embauche",
    "registre": "variables",
    "pour": "dp.z16.pourboire",
@@ -100,59 +63,6 @@
    "etat": "intégrée"
   },
   {
-   "id": "var_rf_diables",
-   "registre": "variables",
-   "pour": "dp.z16.diables",
-   "motif": "La suite de la quête doit se retrouver.",
-   "entree": {
-    "id": "rf_diables",
-    "sorte": "choix",
-    "quoi": "Quête « Le pari des diables » : comment le diable a tenu",
-    "valeurs": [
-     "non_fait",
-     "reussi",
-     "perdu",
-     "refuse"
-    ],
-    "defaut": "non_fait",
-    "sauvegardee": true,
-    "initiale": true
-   },
-   "etat": "intégrée"
-  },
-  {
-   "id": "lieu_z16_sacs_cafe",
-   "registre": "lieux",
-   "pour": "dp.z16.diables",
-   "motif": "Lieu de la carte absent du registre.",
-   "entree": {
-    "id": "z16_sacs_cafe",
-    "nom": "{lieu:z16_sacs_cafe}",
-    "zone": 16,
-    "carte": "points",
-    "sequences": [
-     "dp.z16.diables"
-    ]
-   },
-   "etat": "intégrée"
-  },
-  {
-   "id": "lieu_z16_cantine_docks",
-   "registre": "lieux",
-   "pour": "dp.z16.diables",
-   "motif": "Lieu de la carte absent du registre.",
-   "entree": {
-    "id": "z16_cantine_docks",
-    "nom": "{lieu:z16_cantine_docks}",
-    "zone": 16,
-    "carte": "points",
-    "sequences": [
-     "dp.z16.diables"
-    ]
-   },
-   "etat": "intégrée"
-  },
-  {
    "id": "lieu_z16_embauche_quai",
    "registre": "lieux",
    "pour": "dp.z16.pourboire",
@@ -165,6 +75,66 @@
     "sequences": [
      "dp.z16.pourboire"
     ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_aiguilleur",
+   "registre": "personnages",
+   "pour": "dp.z16.tour",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "aiguilleur",
+    "nom": "{aiguilleur} {aiguilleur.famille}",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Seul dans sa tour du triage ; attend sa relève.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z16.tour",
+    "prenom": "{aiguilleur}",
+    "famille": "{aiguilleur.famille}",
+    "tuable_des": "dp.z16.tour",
+    "sequences": [
+     "dp.z16.tour"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z16_aiguilleur",
+   "registre": "lieux",
+   "pour": "dp.z16.tour",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z16_aiguilleur",
+    "nom": "{lieu:z16_aiguilleur}",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.tour"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_rf_tour",
+   "registre": "variables",
+   "pour": "dp.z16.tour",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_tour",
+    "sorte": "choix",
+    "quoi": "Quête « Trois coups, voie sept » : où sont allés les trains",
+    "valeurs": [
+     "non_fait",
+     "juste",
+     "sucre",
+     "rouge"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }

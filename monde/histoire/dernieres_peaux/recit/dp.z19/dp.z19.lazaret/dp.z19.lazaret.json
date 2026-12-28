@@ -1,0 +1,160 @@
+{
+ "format": 1,
+ "id": "dp.z19.lazaret",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z19",
+ "enfants": [],
+ "titre": "Une nuit sans pavillon",
+ "resume": "Au lazaret, un matelot en quarantaine a sa mère mourante sur l'autre rive. Il lui reste six jours à attendre, elle n'en a pas deux. Le vieux sait mener une barque sans qu'on l'entende.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_19",
+ "lieux": [
+  "z15_lazaret"
+ ],
+ "personnages": [
+  "abel",
+  "matelot_quarantaine"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c5.9"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 20,
+  "max": 28,
+  "trajet_pct": 45,
+  "trajet": "de nuit, du quai du lazaret à la levée d'en face et retour, contre le courant"
+ },
+ "sources": [
+  "bible, section 7, 5.9 (le pavillon jaune, sans le rejouer) et section 13",
+  "carte : z15_lazaret"
+ ],
+ "a_verifier": [
+  "Règles de quarantaine du fleuve en 1926 : durée, maladies visées, peine pour qui s'évade ou passe un évadé.",
+  "Fièvre jaune disparue depuis 1905 : la maladie n'est pas nommée, à vérifier ce qu'on craignait alors."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Ramer de nuit sans lanterne : lire le courant, graisser les tolets, se laisser porter devant la lampe du gardien.",
+   "fait_quand": "Le bruit et le courant se lisent sans jauge."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le matelot : trente ans, une chemise propre pour aller voir sa mère, et il tousse une fois.",
+   "fait_quand": "On ne peut pas dire s'il est malade."
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Sa demande, dite une seule fois ; rien sur la femme du vieux.",
+   "fait_quand": "Le joueur qui sait fait le rapprochement seul."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Écouter l'homme derrière la grille.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z15_lazaret",
+   "rayon_m": 80,
+   "detail": "Derrière la grille du quai, un homme demande à voix basse si la barque amarrée là est à quelqu'un."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une chemise blanche qui sèche seule, et un homme qui regarde les lumières d'en face.",
+    "depuis": "le quai",
+    "portee_m": 150
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Le gardien, à sa femme : « Le Créole a redemandé la barque. »",
+    "depuis": "la cour"
+   }
+  ],
+  "ce_qui_se_passe": "{matelot_quarantaine.complet} est retenu dix jours parce qu'un autre du bord a eu la fièvre. Une lettre passée au vinaigre dit que sa mère ne finira pas la semaine, dans une rue du faubourg. Il dit qu'il se sent bien. Il tousse. Il promet d'être revenu avant l'appel.",
+  "etapes_prevues": [
+   {
+    "titre": "La grille",
+    "quoi": "La lettre, qu'il tend sans la lâcher.",
+    "lieu": "z15_lazaret"
+   },
+   {
+    "titre": "Le gardien",
+    "quoi": "Voir qu'il serait puni, lui, si l'homme manquait à l'appel.",
+    "lieu": "z15_lazaret"
+   },
+   {
+    "titre": "La nuit",
+    "quoi": "Passer le fleuve et revenir, ou aller se coucher.",
+    "lieu": "z15_lazaret",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   }
+  ],
+  "dilemme": "Le passer : il voit sa mère vivante, et ce qu'il porte peut-être entre en ville avec lui, où il y a du monde. Refuser : la ville ne risque rien de lui, et elle meurt en demandant pourquoi il ne vient pas.",
+  "issues": [
+   {
+    "id": "passe",
+    "titre": "Les tolets graissés",
+    "comment": "Le mener en face et le ramener avant l'appel.",
+    "effets": [
+     {
+      "ecrit": "rs_lazaret",
+      "valeur": "passe"
+     }
+    ],
+    "prix": "Il rentre à temps. Rien ne dira s'il a laissé quelque chose là-bas.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "En ville, un carton jaune est cloué à une porte du faubourg et le lavoir de la cour est fermé pour huit jours. Personne ne sait d'où c'est venu."
+     }
+    ],
+    "phrase_abel": "Embrasse-la sur le front."
+   },
+   {
+    "id": "refuse",
+    "titre": "Non",
+    "comment": "Lui rendre la lettre à travers la grille.",
+    "effets": [
+     {
+      "ecrit": "rs_lazaret",
+      "valeur": "refuse"
+     }
+    ],
+    "prix": "Il ne proteste pas. Il range la lettre dans la chemise propre.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur le bac, un homme à brassard noir reconnaît le vieux, change de banc et regarde l'eau jusqu'à l'autre rive."
+     }
+    ],
+    "phrase_abel": "Il y a trop de monde en face."
+   }
+  ],
+  "variantes": [],
+  "echec": "S'endormir ou partir : il prend la barque seul, chavire au bord, et le gardien le repêche à l'aube.",
+  "recompense": "Rien. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rs_lazaret ; une porte du faubourg."
+  ],
+  "sauvegarde": "Reprise à la grille, puis au milieu du fleuve."
+ }
+}

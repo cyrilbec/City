@@ -11,10 +11,11 @@
   "dp.z01.carcajou"
  ],
  "titre": "Hors du fil : Hautes montagnes",
- "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 2 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, une mauvaise rencontre, 2 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "détaillée",
  "passe": 2,
  "passe_suivante": [
+  "Écrire les découvertes du budget et les nouvelles.",
   "Faire relire par l'auteur les trois quêtes secondaires.",
   "Écrire la seconde mauvaise rencontre, les cinq trocs et les nouvelles de la zone."
  ],

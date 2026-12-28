@@ -10,11 +10,11 @@
   "dp.z06.courrier"
  ],
  "titre": "Hors du fil : Terres rouges",
- "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, une mauvaise rencontre, 2 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "fiche courte",
  "passe": 2,
  "passe_suivante": [
-  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
+  "Écrire la mauvaise rencontre, les découvertes du budget et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],

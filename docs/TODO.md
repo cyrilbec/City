@@ -6,6 +6,17 @@
 - Agents l'un après l'autre, sauf demande de l'utilisateur. Commit : `git commit -m "..." -- <ses fichiers>`.
 - Ancienne liste (retirée le 25/12/2026 à la demande de l'utilisateur) : `git show 0b1ff39:docs/TODO.md`.
 
+## Histoire « Les Dernières Peaux » (relancée par l'auteur le 27/12)
+
+Données dans `monde/histoire/` (voir son `LISEZMOI.md`), contrôle `python tools/histoire_controle.py`.
+
+| Lot | État |
+|---|---|
+| Bible (`docs/histoire/dernieres_peaux/BIBLE.md`), formats, registres, 81 séquences du fil | fait |
+| 51 quêtes secondaires en fiches courtes, dont onze refaites le 28/12 (la sœur de Jonas Rudd, les dix faibles) | à vérifier (relecture de l'auteur) |
+| Budget : soixante heures visées, cinquante au moins ; rencontres et découvertes réduites | fait ; la section 13 de la bible garde les anciens nombres |
+| Tranche verticale dans Unreal d'une séquence du prologue, **avant** de détailler les 80 autres | à faire |
+
 ## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)
 
 | Lot | État |

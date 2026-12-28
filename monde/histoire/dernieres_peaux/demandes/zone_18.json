@@ -3,81 +3,197 @@
  "lot": "zone_18",
  "demandes": [
   {
-   "id": "perso_gardien_phare",
-   "registre": "personnages",
-   "pour": "dp.z18.phare",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "gardien_phare",
-    "nom": "{gardien_phare} {gardien_phare.famille}",
-    "sorte": "figurant",
-    "zone": 18,
-    "role": "Gardien du phare {de lieu:ile_lanterne} ; compte les barriques d'huile.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z18.phare",
-    "prenom": "{gardien_phare}",
-    "famille": "{gardien_phare.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {gardien_phare.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
-   "id": "perso_patron_passage",
-   "registre": "personnages",
-   "pour": "dp.z18.phare",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "patron_passage",
-    "nom": "{patron_passage} {patron_passage.famille}",
-    "sorte": "figurant",
-    "zone": 18,
-    "role": "Patron d'un bateau de passage qui achète l'huile du phare au double.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z18.phare",
-    "prenom": "{patron_passage}",
-    "famille": "{patron_passage.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {patron_passage.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
    "id": "perso_ouvrier_betail",
    "registre": "personnages",
-   "pour": "dp.z18.coquilles",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "pour": "dp.z18.crete",
+   "motif": "Personnage de la quête réécrite.",
    "entree": {
     "id": "ouvrier_betail",
     "nom": "{ouvrier_betail} {ouvrier_betail.famille}",
     "sorte": "figurant",
     "zone": 18,
-    "role": "Ouvrier de la compagnie resté sur l'île avec le bétail ; vend une vache maigre.",
+    "role": "Vieux vacher de la compagnie, seul sur l'île avec un troupeau oublié.",
     "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z18.coquilles",
+    "mortel": true,
+    "premiere": "dp.z18.crete",
     "prenom": "{ouvrier_betail}",
-    "famille": "{ouvrier_betail.famille}"
+    "famille": "{ouvrier_betail.famille}",
+    "tuable_des": "dp.z18.crete",
+    "sequences": [
+     "dp.z18.crete"
+    ]
    },
-   "etat": "intégrée",
-   "reponse": "renommé {ouvrier_betail.complet} pour éviter une confusion de noms avec un autre personnage"
+   "etat": "intégrée"
   },
   {
-   "id": "perso_charpentier_rive",
-   "registre": "personnages",
-   "pour": "dp.z18.pelicans",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "id": "lieu_ile_chene_crete",
+   "registre": "lieux",
+   "pour": "dp.z18.crete",
+   "motif": "Lieu de la carte.",
    "entree": {
-    "id": "charpentier_rive",
-    "nom": "{charpentier_rive} {charpentier_rive.famille}",
+    "id": "ile_chene_crete",
+    "nom": "{lieu:ile_chene_crete}",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.crete"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_ile_bouge_betes",
+   "registre": "lieux",
+   "pour": "dp.z18.crete",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "ile_bouge_betes",
+    "nom": "{lieu:ile_bouge_betes}",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.crete"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_il_crete",
+   "registre": "variables",
+   "pour": "dp.z18.crete",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "il_crete",
+    "sorte": "choix",
+    "quoi": "Quête « Sur la crête » : ce que devient le vacher",
+    "valeurs": [
+     "non_fait",
+     "porte",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_femme_piment",
+   "registre": "personnages",
+   "pour": "dp.z18.piment",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "femme_piment",
+    "nom": "{femme_piment} {femme_piment.famille}",
     "sorte": "figurant",
     "zone": 18,
-    "role": "Charpentier de bateaux de la rive sud ; achète le bois blanchi au poids.",
+    "role": "Fait de la sauce de piment sur l'île ; toute son année est dans six tonneaux.",
     "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z18.pelicans",
-    "prenom": "{charpentier_rive}",
-    "famille": "{charpentier_rive.famille}"
+    "mortel": true,
+    "premiere": "dp.z18.piment",
+    "prenom": "{femme_piment}",
+    "famille": "{femme_piment.famille}",
+    "tuable_des": "dp.z18.piment",
+    "sequences": [
+     "dp.z18.piment"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_ile_tonneaux",
+   "registre": "lieux",
+   "pour": "dp.z18.piment",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "ile_tonneaux",
+    "nom": "{lieu:ile_tonneaux}",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.piment"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_il_piment",
+   "registre": "variables",
+   "pour": "dp.z18.piment",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "il_piment",
+    "sorte": "choix",
+    "quoi": "Quête « J'ai senti pire » : comment les tonneaux ont tenu",
+    "valeurs": [
+     "non_fait",
+     "sauves",
+     "saute",
+     "sorti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_femme_gateau",
+   "registre": "personnages",
+   "pour": "dp.z18.gateau",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "femme_gateau",
+    "nom": "{femme_gateau} {femme_gateau.famille}",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "A promis un gâteau à sa belle-mère, de l'autre côté de la passe.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z18.gateau",
+    "prenom": "{femme_gateau}",
+    "famille": "{femme_gateau.famille}",
+    "tuable_des": "dp.z18.gateau",
+    "sequences": [
+     "dp.z18.gateau"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_ile_passe_ouragan",
+   "registre": "lieux",
+   "pour": "dp.z18.gateau",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "ile_passe_ouragan",
+    "nom": "{lieu:ile_passe_ouragan}",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.gateau"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_il_gateau",
+   "registre": "variables",
+   "pour": "dp.z18.gateau",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "il_gateau",
+    "sorte": "choix",
+    "quoi": "Quête « Le gâteau de la passe » : comment il est arrivé",
+    "valeurs": [
+     "non_fait",
+     "entier",
+     "penche",
+     "mulet"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }

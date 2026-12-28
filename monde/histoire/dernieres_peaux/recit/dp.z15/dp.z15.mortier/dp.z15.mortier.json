@@ -5,8 +5,8 @@
  "sorte": "quete_secondaire",
  "parent": "dp.z15",
  "enfants": [],
- "titre": "Le mortier de la station",
- "resume": "Un lougre est échoué sur la barre, à quatre cents mètres. La station n'a qu'un mortier pour lancer la ligne, et un vent de travers qui pousse tout vers la plage.",
+ "titre": "Le patron ne descend pas",
+ "resume": "Un lougre est sur la barre et l'eau monte. La station peut passer une ligne et sauver trois hommes, mais le patron refuse de quitter le bateau qu'il n'a pas fini de payer.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -24,7 +24,9 @@
  ],
  "conditions": [],
  "effets": [],
- "contraintes": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
  "prepare": [],
  "paie": [],
  "production": [],
@@ -32,117 +34,158 @@
   "min": 15,
   "max": 24,
   "trajet_pct": 20,
-  "trajet": "de la station à la dune, puis dans la barque sur le ressac"
+  "trajet": "de la station à la dune, puis en canot dans le ressac"
  },
  "sources": [
-  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+  "bible, sections 2 et 13 (il se bat mieux qu'un trappeur ne devrait, et s'en garde)",
+  "carte : z15_station_sauvetage"
  ],
  "a_verifier": [
-  "Mortier lance-ligne et câble de sauvetage en 1926 : à vérifier."
+  "Canon lance-amarre et bouée-culotte des stations de sauvetage du golfe en 1926.",
+  "Droit d'épave : ce que perd un patron qui abandonne son bateau (à vérifier avant d'écrire la réplique)."
  ],
  "a_produire": [
   {
    "metier": "décors",
-   "quoi": "Lougre couché sur la barre, mâts en travers, drap et câble, barque de la station sur sa cale.",
-   "fait_quand": "Le navire se lit de la dune sans voir les marins en détail."
+   "quoi": "Lougre couché sur la barre, câble de sauvetage, canot de la station sur ses rails.",
+   "fait_quand": "Depuis la dune, on voit un homme qui reste à la barre quand les deux autres agitent les bras."
   },
   {
-   "metier": "programmation",
-   "quoi": "Le vent et la dérive changent la trajectoire de la ligne ; trois tirs au plus avant la marée qui couvre le pont.",
-   "fait_quand": "Un tir mal réglé ne réussit pas par chance."
+   "metier": "conception de jeu",
+   "quoi": "Tirer l'amarre avec le vent de travers (trois coups), puis monter à bord par le câble. Trois conduites, chacune avec ses gestes : haler les deux matelots, ceinturer le patron, ou porter l'ancre au large et pomper jusqu'au flot.",
+   "fait_quand": "Aucune des trois ne se présente comme la bonne."
+  },
+  {
+   "metier": "animation",
+   "quoi": "La bouée qui glisse sur le câble ; deux hommes qui luttent sur un pont incliné ; la pompe à bras la nuit.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
   }
  ],
  "contenu": {
   "numero": "—",
   "obligation": "libre",
-  "objectif_joueur": "Mettre une ligne à bord du lougre, ou aller la chercher à la rame.",
+  "objectif_joueur": "Faire descendre les hommes du lougre.",
   "declencheur": {
    "sorte": "arrivee",
    "lieu": "z15_station_sauvetage",
    "rayon_m": 200,
-   "detail": "Un lougre sur la barre, trois hommes sur le pont, la station qui sort ses hommes et son mortier."
+   "detail": "Deux coups de sifflet, le canon qu'on roule sur la dune, et sur la barre un homme qui fait non de la tête."
   },
   "appats": [
    {
     "moyen": "vue",
-    "quoi": "Un lougre couché sur la barre, un drap agité par deux hommes sur le pont.",
-    "depuis": "la dune de la station",
+    "quoi": "Un lougre couché, deux hommes qui agitent une chemise, un troisième assis à la barre.",
+    "depuis": "la dune",
     "portee_m": 800
    },
    {
     "moyen": "son",
-    "quoi": "Le sifflet de la station : deux longs coups, puis le craquement du bois.",
+    "quoi": "Le sifflet de la station, deux longs coups.",
     "depuis": "la station",
     "portee_m": 900
    }
   ],
-  "ce_qui_se_passe": "Le lougre de crevettes a touché la barre à marée descendante. L'eau monte ; le chef de la station n'a ni assez de rameurs pour la barque, ni assez de temps pour trois tentatives au mortier.",
+  "ce_qui_se_passe": "{marin_lougre.complet} est patron de ce lougre depuis deux saisons et le doit encore presque tout à une glacière. S'il le quitte, il n'a plus rien à donner aux siens. {chef_station.complet} n'a que ses rameurs de garde et l'amarre à lancer. Les deux matelots veulent descendre.",
   "etapes_prevues": [
    {
-    "titre": "Le mortier",
-    "quoi": "Régler l'angle et la charge, viser en tenant compte du vent de travers, tirer la ligne par-dessus le mât."
+    "titre": "L'amarre",
+    "quoi": "Régler l'angle contre le vent et tirer par-dessus le mât.",
+    "lieu": "z15_station_sauvetage",
+    "sorte_de_moment": [
+     "jeu"
+    ]
    },
    {
-    "titre": "La ligne",
-    "quoi": "Le marin prend la ligne, la frappe au mât, et hale le câble de sauvetage à bord."
+    "titre": "À bord",
+    "quoi": "Passer par le câble avec le second coup de ressac.",
+    "lieu": "z15_station_sauvetage",
+    "sorte_de_moment": [
+     "jeu"
+    ]
    },
    {
-    "titre": "La barque",
-    "quoi": "Le chef demande un homme de plus pour ramer : {abel} sait tenir une barque dans le ressac."
+    "titre": "Le patron",
+    "quoi": "Il montre la coque qui tient encore et la marée qui peut la relever. Les nuages disent autre chose.",
+    "lieu": "z15_station_sauvetage"
    },
    {
-    "titre": "Le retour",
-    "quoi": "Les marins sont ramenés à la plage par le câble ou dans la barque ; la cargaison reste sur le pont."
+    "titre": "La nuit",
+    "quoi": "Faire ce qu'on a choisi avant que le câble casse.",
+    "lieu": "z15_station_sauvetage",
+    "sorte_de_moment": [
+     "jeu"
+    ]
    }
   ],
-  "dilemme": "Tirer la ligne depuis la dune (sûr, mais la cargaison est perdue), ramer dans le ressac (le joueur paie en fatigue et en réputation de la station), ou rester à regarder (pas de dégât direct, mais le chef s'en souvient).",
+  "dilemme": "Ramener les deux matelots et laisser le patron à son choix : il a de bonnes chances d'y rester. Le ceinturer et le descendre de force : il vit et perd tout, et il faut lever la main sur un homme. Rester porter l'ancre avec lui : le bateau peut être sauvé, la cargaison qui paie les deux matelots passe par-dessus bord.",
   "issues": [
    {
-    "id": "ligne",
-    "titre": "Tirer depuis la dune",
-    "comment": "Rester au mortier et tirer la ligne au premier passage du vent.",
+    "id": "laisse",
+    "titre": "C'est son bateau",
+    "comment": "Haler les deux matelots et revenir sans le patron.",
     "effets": [
      {
-      "ecrit": "pl_mortier",
-      "valeur": "ligne"
+      "ecrit": "pl_patron",
+      "valeur": "laisse"
      }
     ],
-    "prix": "Le second marin reste sur le pont plus longtemps, et la cargaison de crevettes est perdue.",
-    "suites": []
+    "prix": "Le lougre s'ouvre dans la nuit. On retrouve le patron au matin, au pied de la dune.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Sur le quai des bananes, un des deux matelots porte des régimes ; il raconte qu'un vieux des montagnes a entendu son patron dire non, et a repris le câble sans lui."
+     }
+    ],
+    "phrase_abel": "Il a dit non deux fois."
    },
    {
-    "id": "barque",
-    "titre": "Ramer dans le ressac",
-    "comment": "Monter dans la barque de la station et ramer jusqu'au lougre.",
+    "id": "force",
+    "titre": "De force",
+    "comment": "Passer le bras autour de lui, serrer jusqu'à ce qu'il lâche la barre, l'attacher dans la bouée.",
     "effets": [
      {
-      "ecrit": "pl_mortier",
-      "valeur": "barque"
+      "ecrit": "pl_patron",
+      "valeur": "force"
      }
     ],
-    "prix": "Trempé jusqu'aux os, un bras raide pendant trois jours ; la station compte sur lui au prochain coup de vent.",
-    "suites": []
+    "prix": "Il perd le lougre et la glacière le poursuit pour le reste. Sur la plage, le vieux serre encore la bouée longtemps après qu'on n'en a plus besoin.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au port, le patron décharge à la journée. Il voit le vieux, pose son régime et lui tourne le dos."
+     }
+    ],
+    "phrase_abel": "Tu m'en voudras debout."
    },
    {
-    "id": "recul",
-    "titre": "Laisser la station faire",
-    "comment": "Rester sur la dune, à regarder la station travailler.",
+    "id": "ancre",
+    "titre": "Au flot",
+    "comment": "Porter l'ancre au large avec lui, jeter la cargaison, pomper jusqu'à la marée.",
     "effets": [
      {
-      "ecrit": "pl_mortier",
-      "valeur": "recul"
+      "ecrit": "pl_patron",
+      "valeur": "ancre"
      }
     ],
-    "prix": "La station ramène les hommes sans lui, mais le chef ne lui demande plus jamais rien.",
-    "suites": []
+    "prix": "Le lougre flotte au jour. Les deux matelots n'ont pas une caisse à toucher pour leur saison, et l'un d'eux ne rembarque pas.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au feu des vagabonds, un matelot sans embarquement raconte qu'un vieux a jeté sa saison à la mer pour garder le bateau d'un autre."
+     }
+    ],
+    "phrase_abel": "Pompe."
    }
   ],
   "variantes": [],
-  "echec": "Si le joueur part avant le deuxième tir, la barque ne sort pas et le lougre se couche sur le côté.",
-  "recompense": "Trois dollars de la compagnie ou une part de la cargaison, selon l'issue.",
+  "echec": "S'il quitte la dune avant la marée, la station ramène les deux matelots et le patron reste ; rien ne s'écrit au compte du vieux. Se noyer renvoie à la reprise.",
+  "recompense": "Du café à la station. Rien n'entre au ballot.",
   "ce_que_le_monde_retient": [
-   "Le lougre et son équipage : sauvés par la ligne, par la barque, ou par la station seule."
+   "La variable pl_patron ; le lougre, épave ou à flot."
   ],
-  "sauvegarde": "Reprise avant le premier tir, puis avant la barque."
- }
+  "sauvegarde": "Reprise avant le premier coup et à bord."
+ },
+ "marques": [
+  "violence_possible"
+ ]
 }

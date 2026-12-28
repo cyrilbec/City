@@ -40,7 +40,11 @@
      "dp.p.1",
      "dp.p.2",
      "dp.z01.releve",
-     "dp.z01.crane"
+     "dp.z01.crane",
+     "dp.z01.crane.e2",
+     "dp.z01.crane.e2.m2",
+     "dp.z01.releve.e1",
+     "dp.z01.releve.e1.m1"
     ],
     "fiche": "lieu.refuge"
    },
@@ -50,7 +54,8 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.p.2"
+     "dp.p.2",
+     "dp.z01.carcajou"
     ]
    },
    {
@@ -69,7 +74,11 @@
     "carte": "points",
     "sequences": [
      "dp.p.5",
-     "dp.z01.releve"
+     "dp.z01.releve",
+     "dp.z01.releve.e1",
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1"
     ]
    },
    {
@@ -87,7 +96,12 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.z01.crane"
+     "dp.z01.crane",
+     "dp.z01.crane.e1",
+     "dp.z01.crane.e1.m1",
+     "dp.z01.crane.e2",
+     "dp.z01.crane.e2.m1",
+     "dp.z01.crane.e2.m2"
     ],
     "histoire": "La concession morte {de silas_crane.complet} ; une mule {de enoch_kittredge.famille} y est « saisie »."
    },
@@ -97,7 +111,9 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.z01.releve"
+     "dp.z01.releve",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1"
     ],
     "histoire": "Sa première cabane du côté est, celle de {g:annee-14} : le toit crevé, une planche à peaux à sa taille de main (section 10, n° 2)."
    },
@@ -107,7 +123,11 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.z01.releve"
+     "dp.z01.releve",
+     "dp.z01.releve.e1",
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1"
     ],
     "histoire": "Rien dans la bible : deuxième perche du relevé de neige."
    },
@@ -119,7 +139,9 @@
     "sequences": [
      "dp.p.2",
      "dp.z01.releve",
-     "dp.p.2"
+     "dp.p.2",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1"
     ],
     "histoire": "Rien dans la bible : la ligne de pièges longe la halte ; l'hiver on y scie de l'aube à midi, et P2 y passe l'après-midi."
    },
@@ -145,7 +167,8 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.p.2"
+     "dp.p.2",
+     "dp.z01.carcajou"
     ],
     "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des {virgil_sligh.famille}."
    },
@@ -164,7 +187,14 @@
     "zone": 1,
     "carte": "points",
     "sequences": [
-     "dp.z01.releve"
+     "dp.z01.releve",
+     "dp.z01.releve.e1",
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e2",
+     "dp.z01.releve.e2.m1",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1",
+     "dp.z01.releve.e3.m2"
     ],
     "histoire": "Rien dans la bible ; lieu de la quête secondaire d'échantillon « Le relevé »."
    },
@@ -192,7 +222,8 @@
     "zone": 4,
     "carte": "points",
     "sequences": [
-     "dp.c1.3"
+     "dp.c1.3",
+     "dp.z04.rudd"
     ]
    },
    {
@@ -222,7 +253,8 @@
     "sequences": [
      "dp.c1.6",
      "dp.c1.7",
-     "dp.c1.8"
+     "dp.c1.8",
+     "dp.z04.rudd"
     ]
    },
    {
@@ -248,7 +280,9 @@
     "nom": "Lakehead Forge",
     "zone": 4,
     "carte": "points",
-    "sequences": [],
+    "sequences": [
+     "dp.z04.passerelle"
+    ],
     "histoire": "Lakehead Forge : troc d'exemple de la section 13 (Mrs. {opal_greer.famille})."
    },
    {
@@ -256,7 +290,9 @@
     "nom": "Crow Lake",
     "zone": 4,
     "carte": "secteurs",
-    "sequences": [],
+    "sequences": [
+     "dp.z04.sanglier"
+    ],
     "histoire": "Crow Lake : castors à piéger après le verdict (liberté du chapitre 1), canoë vert {de lyle_tackett.famille}."
    },
    {
@@ -265,7 +301,10 @@
     "zone": 2,
     "carte": "points",
     "sequences": [
-     "dp.c2.1"
+     "dp.c2.1",
+     "dp.z02.affaire",
+     "dp.z02.cloche",
+     "dp.z02.roue"
     ]
    },
    {
@@ -332,7 +371,9 @@
     "nom": "Surfmen's Station",
     "zone": 15,
     "carte": "points",
-    "sequences": [],
+    "sequences": [
+     "dp.z15.mortier"
+    ],
     "histoire": "D'ici l'on voit les fanions {de lieu:h_pointe_decima} ; au-delà, le bayou en crue ferme le sud tant que les quatre manquent."
    },
    {
@@ -369,7 +410,9 @@
     "zone": 7,
     "carte": "points",
     "sequences": [
-     "dp.c3.5"
+     "dp.c3.5",
+     "dp.z07.filets",
+     "dp.z07.tete"
     ]
    },
    {
@@ -378,7 +421,8 @@
     "zone": 7,
     "carte": "points",
     "sequences": [
-     "dp.c3.6"
+     "dp.c3.6",
+     "dp.z07.filets"
     ]
    },
    {
@@ -387,7 +431,8 @@
     "zone": 7,
     "carte": "points",
     "sequences": [
-     "dp.c3.6"
+     "dp.c3.6",
+     "dp.z07.chevres"
     ]
    },
    {
@@ -414,7 +459,8 @@
     "zone": 5,
     "carte": "points",
     "sequences": [
-     "dp.c3.8"
+     "dp.c3.8",
+     "dp.z05.piquets"
     ]
    },
    {
@@ -423,7 +469,8 @@
     "zone": 3,
     "carte": "points",
     "sequences": [
-     "dp.c3.9"
+     "dp.c3.9",
+     "dp.z03.dette"
     ]
    },
    {
@@ -441,7 +488,9 @@
     "zone": 3,
     "carte": "points",
     "sequences": [
-     "dp.c3.10"
+     "dp.c3.10",
+     "dp.z03.manches",
+     "dp.z03.nid"
     ]
    },
    {
@@ -472,7 +521,9 @@
     "zone": 5,
     "carte": "points",
     "sequences": [
-     "dp.c4.2"
+     "dp.c4.2",
+     "dp.z05.bons",
+     "dp.z05.longe"
     ],
     "court": "Redjack"
    },
@@ -482,7 +533,8 @@
     "zone": 6,
     "carte": "points",
     "sequences": [
-     "dp.c4.3"
+     "dp.c4.3",
+     "dp.z06.jarres"
     ]
    },
    {
@@ -769,7 +821,8 @@
     "zone": 19,
     "carte": "points",
     "sequences": [
-     "dp.c5.9"
+     "dp.c5.9",
+     "dp.z19.lazaret"
     ]
    },
    {
@@ -843,7 +896,8 @@
     "zone": 10,
     "carte": "points",
     "sequences": [
-     "dp.c6.7"
+     "dp.c6.7",
+     "dp.z10.bois"
     ]
    },
    {
@@ -983,7 +1037,9 @@
     "nom": "Waltz Pilings",
     "zone": 10,
     "carte": "points",
-    "sequences": [],
+    "sequences": [
+     "dp.z10.tortues"
+    ],
     "histoire": "Waltz Pilings : troc d'exemple de la section 13 ({telesphore_boudreaux.complet})."
    },
    {
@@ -1714,9 +1770,7 @@
     "nom": "Back Door Soda Parlor",
     "zone": 14,
     "carte": "points",
-    "sequences": [
-     "dp.z14.bouree"
-    ]
+    "sequences": []
    },
    {
     "id": "z14_levee_coton",
@@ -1732,18 +1786,14 @@
     "nom": "Coffee Shed",
     "zone": 16,
     "carte": "points",
-    "sequences": [
-     "dp.z16.diables"
-    ]
+    "sequences": []
    },
    {
     "id": "z16_cantine_docks",
     "nom": "Stevedores' Pot",
     "zone": 16,
     "carte": "points",
-    "sequences": [
-     "dp.z16.diables"
-    ]
+    "sequences": []
    },
    {
     "id": "z16_embauche_quai",
@@ -1759,9 +1809,7 @@
     "nom": "Marble Ring",
     "zone": 17,
     "carte": "points",
-    "sequences": [
-     "dp.z17.billes"
-    ]
+    "sequences": []
    },
    {
     "id": "z17_veillee_funebre",
@@ -1788,6 +1836,96 @@
     "carte": "points",
     "sequences": [
      "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "ile_bouge_betes",
+    "nom": "Cattle Wallow",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.crete"
+    ]
+   },
+   {
+    "id": "ile_chene_crete",
+    "nom": "Crest Oak",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.crete"
+    ]
+   },
+   {
+    "id": "z00_cale_seche",
+    "nom": "Lugger Ways",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.z19.cale"
+    ]
+   },
+   {
+    "id": "z14_atelier_masques",
+    "nom": "Carnival Den",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.ours"
+    ]
+   },
+   {
+    "id": "z14_place_jackson",
+    "nom": "Jackson Square",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.ours"
+    ]
+   },
+   {
+    "id": "z15_chevalet_peintre",
+    "nom": "Painter's Parasol",
+    "zone": 15,
+    "carte": "points",
+    "sequences": [
+     "dp.z15.pose"
+    ]
+   },
+   {
+    "id": "z16_aiguilleur",
+    "nom": "Switch Tower",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.tour"
+    ]
+   },
+   {
+    "id": "z17_perron_bavardage",
+    "nom": "Evening Stoops",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.francais"
+    ]
+   },
+   {
+    "id": "ile_tonneaux",
+    "nom": "Pepper Mash Shed",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.piment"
+    ]
+   },
+   {
+    "id": "ile_passe_ouragan",
+    "nom": "Hurricane Cut",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.z18.gateau"
     ]
    }
   ]

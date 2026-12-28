@@ -1,0 +1,186 @@
+{
+ "format": 1,
+ "id": "dp.z19.cale",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z19",
+ "enfants": [],
+ "titre": "La dernière coque",
+ "resume": "Un lougre neuf va glisser à l'eau. Le vieux calfat, devenu sourd, commande les cales dans un ordre qui va fendre la coque, et personne n'ose le lui dire devant le quai.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_19",
+ "lieux": [
+  "z00_cale_seche"
+ ],
+ "personnages": [
+  "abel",
+  "calfat"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 22,
+  "trajet_pct": 10,
+  "trajet": "autour de la coque"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il sait faire)",
+  "carte : z00_cale_seche"
+ ],
+ "a_verifier": [
+  "Mise à l'eau d'un lougre sur des coulisses suiffées, et bénédiction des bateaux sur la rive sud."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Huit cales à chasser à la masse. Le bois gémit du côté qu'il faut soulager ; le calfat crie toujours l'autre. Frapper dans son dos demande d'attendre sa toux.",
+   "fait_quand": "On suit le danger à l'oreille, sans jauge."
+  },
+  {
+   "metier": "son",
+   "quoi": "Gémissements du bois, suif, coups de masse, le curé qui tousse.",
+   "fait_quand": "La cale à frapper s'entend les yeux fermés."
+  },
+  {
+   "metier": "animation",
+   "quoi": "La masse, la coque qui part, les hommes qui sautent.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Mettre la coque à l'eau.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z00_cale_seche",
+   "rayon_m": 60,
+   "detail": "Une coque neuve sur ses bois, un curé qui regarde le ciel et un très vieil homme qui hurle qu'on ne touche à rien."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des coups de maillet, puis des cris que la moitié du quai reprend.",
+    "depuis": "la levée",
+    "portee_m": 400
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une coque blanche pavoisée, plus haute que les toits.",
+    "depuis": "le chemin",
+    "portee_m": 500
+   }
+  ],
+  "ce_qui_se_passe": "{calfat.complet} a lancé trente coques et n'en a pas perdu une ; il n'entend plus le bois se plaindre. Le lougre est la saison d'un équipage et ses économies. Si on lui ôte la masse devant tout le monde, plus personne ne lui confiera une planche, et il n'a que cela pour manger.",
+  "etapes_prevues": [
+   {
+    "titre": "Le bois",
+    "quoi": "Entendre la coque gémir du côté que le calfat ne regarde pas.",
+    "lieu": "z00_cale_seche",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le vieux",
+    "quoi": "Il n'entend pas ce qu'on lui dit à voix basse, et à voix haute le quai entend.",
+    "lieu": "z00_cale_seche"
+   },
+   {
+    "titre": "Les cales",
+    "quoi": "Obéir, prendre la masse, ou frapper l'autre cale pendant qu'il tousse.",
+    "lieu": "z00_cale_seche",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le départ",
+    "quoi": "Sauter de côté quand elle part.",
+    "lieu": "z00_cale_seche",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   }
+  ],
+  "issues": [
+   {
+    "id": "suivi",
+    "titre": "À vos ordres",
+    "comment": "Chasser les cales dans l'ordre qu'il crie.",
+    "effets": [
+     {
+      "ecrit": "rs_cale",
+      "valeur": "suivi"
+     }
+    ],
+    "prix": "La coque touche de travers et s'ouvre. L'équipage reste à terre.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Au port, trois hommes d'un lougre qui n'a jamais flotté cherchent un embarquement."
+     }
+    ],
+    "phrase_abel": "C'est votre bateau."
+   },
+   {
+    "id": "pris",
+    "titre": "La masse",
+    "comment": "Lui ôter la masse des mains et lancer à l'oreille.",
+    "effets": [
+     {
+      "ecrit": "rs_cale",
+      "valeur": "pris"
+     }
+    ],
+    "prix": "La coque part droite. Le calfat ramasse ses outils pendant que le quai acclame, et ne parle à personne.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Sur le bac, on raconte que le vieux calfat vend ses ciseaux un par un."
+     }
+    ],
+    "phrase_abel": "Donnez. Vous n'entendez plus."
+   },
+   {
+    "id": "sournois",
+    "titre": "Pendant qu'il tousse",
+    "comment": "Frapper la bonne cale chaque fois qu'il a le dos tourné, sans se faire voir.",
+    "effets": [
+     {
+      "ecrit": "rs_cale",
+      "valeur": "sournois"
+     }
+    ],
+    "prix": "La coque part droite et il s'en croit l'auteur. Il annonce la suivante pour l'automne.",
+    "suites": [
+     {
+      "ou": "dp.e",
+      "quoi": "À l'épilogue, on parle d'une coque qui s'est ouverte à la cale de la rive sud, un homme dessous la jambe prise."
+     }
+    ],
+    "phrase_abel": "Belle mise à l'eau."
+   }
+  ],
+  "variantes": [],
+  "echec": "S'en aller avant la dernière cale : les fils du calfat rentrent et la lancent comme il dit.",
+  "recompense": "Une assiette au repas, s'il reste une table. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rs_cale ; le lougre, à flot ou fendu."
+  ],
+  "sauvegarde": "Reprise avant la première cale.",
+  "dilemme": "Obéir : le calfat reste un maître et l'équipage perd sa saison sur une coque fendue. Lui prendre la masse devant le quai : le bateau est sauf et l'homme est fini. Rattraper ses coups dans son dos : bateau sauf et honneur sauf, mais il se croit toujours juste et lancera seul le suivant."
+ }
+}

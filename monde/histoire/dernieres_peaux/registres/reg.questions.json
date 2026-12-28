@@ -173,18 +173,14 @@
    },
    {
     "id": "Q10",
-    "sujet": "Le budget de cinquante heures",
-    "constat": "Les 81 séquences donnent environ 24,7 heures de jeu, et 30 avec les trajets de liaison et les camps. Le reste vient du hors-fil : 45 quêtes secondaires, 50 mauvaises rencontres, découvertes, trocs, et les activités libres.",
+    "sujet": "Le budget de soixante heures",
+    "constat": "Le budget entier menait à près de quatre-vingts heures pour cinquante demandées au départ.",
     "ou": [
      "reg.budget"
     ],
-    "etat": "ouverte",
-    "en_attendant": "Le registre du budget porte la proposition ; le contrôle signale ce qui est sous le budget.",
+    "etat": "tranchée",
     "origine": "mise en données",
-    "options": [
-     "Valider la répartition du registre du budget.",
-     "Déplacer des heures vers les zones que le fil traverse peu."
-    ]
+    "reponse": "L'auteur : viser soixante heures (cinquante au moins), en réduisant les mauvaises rencontres et les découvertes, sans toucher au fil ni aux quêtes secondaires écrites. La section 13 de la bible parle encore d'une cinquantaine de rencontres."
    },
    {
     "id": "Q11",
@@ -361,14 +357,14 @@
    },
    {
     "id": "Q28",
-    "sujet": "La fille {de jonas_rudd.complet}",
+    "sujet": "La sœur {de jonas_rudd.complet}",
     "constat": "La quête « La meule fendue » donne à {jonas_rudd} une fille quittée sur la même promesse que celle {de abel} : elle change la figure du maître et annonce le thème avant le chapitre 4.",
     "ou": [
      "dp.z04.rudd"
     ],
-    "etat": "ouverte",
-    "en_attendant": "La fiche courte est gardée.",
-    "origine": "mise en données"
+    "etat": "tranchée",
+    "origine": "mise en données",
+    "reponse": "L'auteur : la fille devient sa sœur, âgée, avec ses propres raisons, sans écho père-fille. La fiche courte est refaite."
    },
    {
     "id": "Q29",

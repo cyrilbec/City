@@ -6,7 +6,7 @@
  "parent": "dp.z04",
  "enfants": [],
  "titre": "La meule fendue",
- "resume": "Quelqu'un a recouché la croix {de jonas_rudd.famille} à {lieu:z04_chapelle_pre}. C'est sa fille, venue avec une seule lettre, datée de {g:annee-33} : « Je redescends au printemps. »",
+ "resume": "Quelqu'un a couché la croix {de jonas_rudd.famille} à {lieu:z04_chapelle_pre}. C'est sa sœur, vieille, qui n'a pas eu la force de l'emporter. Elle commande la pierre de famille et le graveur fait payer à la lettre.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -21,7 +21,7 @@
  ],
  "personnages": [
   "abel",
-  "fille_rudd"
+  "soeur_rudd"
  ],
  "conditions": [
   {
@@ -47,14 +47,15 @@
   "carte : z04_chapelle_pre ; z04_meules_carriere (« meules à demi détachées, l'une fendue, coins de fer abandonnés »)"
  ],
  "a_verifier": [
-  "Mandats postaux en 1893 et 1911 : forme du talon, durée de validité (un mandat jamais touché).",
+  "Mandats postaux en 1911 : forme du talon, durée de validité (un mandat jamais touché).",
+  "Gravure payée à la lettre chez un marbrier en 1926.",
   "La carte place la zone en automne alors que le chapitre 1 se joue au printemps de l'histoire."
  ],
  "a_produire": [
   {
    "metier": "personnages",
-   "quoi": "La fille {de jonas_rudd.famille} : une quarantaine d'années, tailleur de ville usé, souliers abîmés .",
-   "fait_quand": "On voit à trente mètres qu'elle n'est pas d'ici."
+   "quoi": "La sœur {de jonas_rudd} : soixante-dix ans, manteau du dimanche brossé, souliers de ville, sac à fermoir tenu à deux mains.",
+   "fait_quand": "On voit à trente mètres qu'elle a monté trop haut pour son âge et qu'elle n'est pas d'ici."
   },
   {
    "metier": "décors",
@@ -88,7 +89,7 @@
   "appats": [
    {
     "moyen": "trace",
-    "quoi": "La croix couchée avec soin ; autour, des talons étroits de souliers de ville.",
+    "quoi": "La croix couchée avec soin au bout de trois pas de traînée ; autour, des talons étroits de souliers de ville.",
     "depuis": "le sentier de la chapelle",
     "portee_m": 40
    },
@@ -100,11 +101,11 @@
    },
    {
     "moyen": "parole",
-    "quoi": "Au magasin : une femme de la ville a demandé où l'on met les gens qui n'ont pas de famille.",
+    "quoi": "Au magasin : une vieille dame de la ville a demandé ce que coûte le port d'une croix par le car.",
     "depuis": "{lieu:b_clairebrume}"
    }
   ],
-  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
+  "ce_qui_se_passe": "{soeur_rudd.complet} a soigné leur mère jusqu'au bout et l'a enterrée sans lui. Elle fait graver une pierre : il reste une ligne et de quoi payer les lettres d'un seul nom, le sien à elle plus tard ou celui de son frère. Elle veut savoir lequel. Elle a voulu emporter la croix pour la poser sur la tombe en bas, et n'a pas pu la porter.",
   "issues": [
    {
     "id": "mandat",
@@ -116,11 +117,15 @@
       "valeur": "mandat"
      }
     ],
-    "prix": "Elle apprend en même temps qu'il a pensé à elle et qu'il ne l'a pas envoyé.",
+    "prix": "Elle apprend en même temps qu'il a lu sa lettre, rempli le papier, et qu'il ne l'a pas envoyé. Elle ne peut plus dire qu'il n'a rien su.",
     "suites": [
      {
       "ou": "dp.z04.rudd",
       "quoi": "Elle part sans redresser la croix. Au passage suivant, la croix est debout ; rien ne dit par qui."
+     },
+     {
+      "ou": "dp.z17",
+      "quoi": "Dans la cour du marbrier, une pierre attend avec le nom de la mère ; dessous, la place d'une ligne est restée brute."
      }
     ],
     "phrase_abel": "C'est à ton nom."
@@ -128,7 +133,7 @@
    {
     "id": "castor",
     "titre": "La première peau",
-    "comment": "Sortir du ballot l'année {g:annee_montee}, le castor dont {jonas_rudd.famille} a ri, et la lui donner, avec ou sans la boîte.",
+    "comment": "Sortir du ballot l'année {g:annee_montee}, le castor dont {jonas_rudd} a ri, et la lui donner, avec ou sans la boîte.",
     "effets": [
      {
       "ecrit": "mb_rudd",
@@ -142,15 +147,19 @@
      {
       "peau": "peau_1906",
       "devient": "donnee",
-      "a": "fille_rudd",
+      "a": "soeur_rudd",
       "mouvement": "castor_donne"
      }
     ],
-    "prix": "Une année de la dot passe à la fille d'un autre ; le camp ne la propose plus.",
+    "prix": "Une année de la dot paie les lettres d'un mort ; le camp ne la propose plus.",
     "suites": [
      {
       "ou": "dp.z04.rudd",
-      "quoi": "Au passage suivant à {lieu:b_clairebrume}, le castor est cloué à la porte du magasin, sans étiquette : elle l'a vendu deux dollars pour payer le car."
+      "quoi": "Au passage suivant à {lieu:b_clairebrume}, le castor est cloué à la porte du magasin, sans étiquette : elle l'a laissé pour deux dollars."
+     },
+     {
+      "ou": "dp.z17",
+      "quoi": "Dans la cour du marbrier, une pierre porte le nom de la mère et, dessous, {jonas_rudd.complet}."
      }
     ],
     "phrase_abel": "Il a ri, en la voyant.",
@@ -161,29 +170,33 @@
    },
    {
     "id": "tu",
-    "titre": "« Il t'a pas nommée. »",
-    "comment": "Garder le mandat dans la boîte à tabac, avec ses propres lettres, et ne rien montrer.",
+    "titre": "« Y avait des cartouches. »",
+    "comment": "Garder le mandat dans la boîte à tabac, avec ses propres lettres, et ne rapporter que les cartouches.",
     "effets": [
      {
       "ecrit": "mb_rudd",
       "valeur": "tu"
      }
     ],
-    "prix": "Elle redescend en croyant qu'elle n'a jamais compté. {abel} porte avec ses lettres un papier qu'il ne relit pas.",
+    "prix": "Elle redescend en croyant qu'il n'a jamais lu sa lettre, et garde la ligne pour elle. {abel} porte avec ses lettres un papier qui n'est pas à lui.",
     "suites": [
      {
       "ou": "dp.z04.rudd",
       "quoi": "La croix reste couchée. Au camp, en ouvrant la boîte à tabac, le mandat est sur le dessus, une fois."
+     },
+     {
+      "ou": "dp.z17",
+      "quoi": "Dans la cour du marbrier, la pierre porte le nom de la mère, puis un prénom de femme et une année, sans la seconde."
      }
     ],
-    "phrase_abel": "Il t'a pas nommée."
+    "phrase_abel": "Y avait des cartouches."
    },
    {
     "id": "non_fait",
     "titre": "Il ne va pas voir",
-    "comment": "Passer devant la croix couchée, ou quitter la femme avant la carrière.",
+    "comment": "Passer devant la croix couchée, ou quitter la vieille femme avant la carrière.",
     "effets": [],
-    "prix": "Elle attend deux jours et s'en va.",
+    "prix": "Elle attend deux jours sous le perron et redescend sans savoir.",
     "suites": [
      {
       "ou": "dp.z04.rudd",
@@ -219,15 +232,15 @@
   "etapes_prevues": [
    {
     "titre": "Les talons mènent au perron",
-    "quoi": "Les talons mènent au perron, où une femme d'une quarantaine d'années chauffe du café dans une boîte de conserve."
+    "quoi": "Les talons mènent au perron, où une vieille femme en manteau du dimanche chauffe du café dans une boîte de conserve."
    },
    {
-    "titre": "Elle montre la lettre et demande ce que son père a fait",
-    "quoi": "Elle montre la lettre et demande ce que son père a fait de ses printemps. {abel} répond en parlant de martres."
+    "titre": "Elle montre la lettre et demande ce que son frère a fait",
+    "quoi": "Elle montre la lettre et le devis du marbrier, et demande ce que son frère a fait de ses printemps. {abel} répond en parlant de martres."
    },
    {
     "titre": "Elle demande où il gardait ses affaires",
-    "quoi": "Elle demande où il gardait ses affaires. {abel} se rappelle « sous la meule fendue ». Elle a les pieds en sang dans ses souliers : il y va seul."
+    "quoi": "Elle demande où il gardait ses affaires. {abel} se rappelle « sous la meule fendue ». Elle ne peut plus poser un pied devant l'autre : il y va seul."
    },
    {
     "titre": "À la carrière",
@@ -235,7 +248,7 @@
    },
    {
     "titre": "Dans une boîte rouillée",
-    "quoi": "Dans une boîte rouillée : douze cartouches, un bouton de corne et un mandat de cinq dollars à son nom à elle, daté de {g:annee-15}, jamais posté."
+    "quoi": "Dans une boîte rouillée : douze cartouches, un bouton de corne et un mandat de cinq dollars à son nom à elle, daté de {g:annee-15}, l'année où elle a écrit qu'il manquait cinq dollars pour la fosse de leur mère. Jamais posté."
    },
    {
     "titre": "Au retour",

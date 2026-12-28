@@ -5,14 +5,15 @@
  "sorte": "zone_libre",
  "parent": "dp",
  "enfants": [
-  "dp.z17.billes",
+  "dp.z17.francais",
   "dp.z17.veillee"
  ],
  "titre": "Hors du fil : Faubourgs",
- "resume": "Ce que la zone offre hors du fil principal : 2 quêtes secondaires, 2 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 2 quêtes secondaires, 3 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "fiche courte",
  "passe": 2,
  "passe_suivante": [
+  "Écrire les découvertes du budget et les nouvelles.",
   "Les 2 quêtes secondaires sont en fiches courtes ; découper leurs étapes et écrire les répliques.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
   "Suite de dp.z13.paon à placer : Un barbier du faubourg lui prête un miroir de comptoir ; il ne demande pas pourquoi."
@@ -20,14 +21,15 @@
  "relu_par": [],
  "auteur": "zone_17",
  "lieux": [
-  "z17_jeu_billes",
+  "z17_perron_bavardage",
   "z17_veillee_funebre",
   "z17_societe_secours",
   "z17_assurance_quartier"
  ],
  "personnages": [
   "abel",
-  "meneuse_billes",
+  "vieille_perron",
+  "fils_perron",
   "veuve_faubourg",
   "tresorier_societe",
   "defunt_faubourg"

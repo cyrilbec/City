@@ -5,33 +5,31 @@
  "sorte": "zone_libre",
  "parent": "dp",
  "enfants": [
-  "dp.z18.phare",
-  "dp.z18.coquilles",
-  "dp.z18.pelicans"
+  "dp.z18.piment",
+  "dp.z18.crete",
+  "dp.z18.gateau"
  ],
  "titre": "Hors du fil : Îles du large",
- "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 2 découvertes (trocs et feux compris) et les nouvelles.",
  "etat": "fiche courte",
  "passe": 2,
  "passe_suivante": [
-  "Écrire les mauvaises rencontres du budget et les trocs.",
+  "Écrire les découvertes du budget et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_18",
  "lieux": [
-  "ile_lanterne",
-  "ile_phare",
-  "ile_coquilles",
-  "ile_tertres",
-  "ile_pelicans"
+  "ile_tonneaux",
+  "ile_chene_crete",
+  "ile_bouge_betes",
+  "ile_passe_ouragan"
  ],
  "personnages": [
   "abel",
-  "gardien_phare",
-  "patron_passage",
+  "femme_piment",
   "ouvrier_betail",
-  "charpentier_rive"
+  "femme_gateau"
  ],
  "conditions": [],
  "effets": [],
@@ -51,7 +49,7 @@
    "dp.c4",
    "dp.c6"
   ],
-  "ce_qui_retient": "Les îles : {lieu:ile_plumes}, Last Waltz, le sel, {lieu:ile_poudre}, et les quatre îles hors du fil.",
+  "ce_qui_retient": "Les îles : {lieu:ile_plumes}, Last Waltz, le sel, {lieu:ile_poudre}, et hors du fil la remise au piment, le câble de la passe et la crête au vacher.",
   "activites": []
  }
 }

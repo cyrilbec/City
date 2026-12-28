@@ -3,30 +3,10 @@
  "lot": "zone_15",
  "demandes": [
   {
-   "id": "perso_acheteur_oeufs",
-   "registre": "personnages",
-   "pour": "dp.z15.tortues",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "acheteur_oeufs",
-    "nom": "{acheteur_oeufs} {acheteur_oeufs.famille}",
-    "sorte": "figurant",
-    "zone": 15,
-    "role": "Acheteur de la ville ; achète les œufs de tortue aux pêcheurs de la pointe pour le marché.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z15.tortues",
-    "prenom": "{acheteur_oeufs}",
-    "famille": "{acheteur_oeufs.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {acheteur_oeufs.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
    "id": "perso_chef_station",
    "registre": "personnages",
    "pour": "dp.z15.mortier",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "motif": "Personnage de la quête réécrite.",
    "entree": {
     "id": "chef_station",
     "nom": "{chef_station} {chef_station.famille}",
@@ -34,30 +14,135 @@
     "zone": 15,
     "role": "Chef de la station de sauvetage ; tire le mortier et commande les rameurs.",
     "enfant": false,
-    "mortel": false,
+    "mortel": true,
     "premiere": "dp.z15.mortier",
     "prenom": "{chef_station}",
-    "famille": "{chef_station.famille}"
+    "famille": "{chef_station.famille}",
+    "tuable_des": "dp.z15.mortier",
+    "sequences": [
+     "dp.z15.mortier"
+    ]
    },
-   "etat": "intégrée",
-   "reponse": "renommé {chef_station.complet} pour éviter une confusion de noms avec un autre personnage"
+   "etat": "intégrée"
   },
   {
    "id": "perso_marin_lougre",
    "registre": "personnages",
    "pour": "dp.z15.mortier",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "motif": "Personnage de la quête réécrite.",
    "entree": {
     "id": "marin_lougre",
     "nom": "{marin_lougre} {marin_lougre.famille}",
     "sorte": "figurant",
     "zone": 15,
-    "role": "Un des trois marins du lougre échoué sur la barre.",
+    "role": "Patron du lougre échoué sur la barre ; le bateau n'est pas payé.",
     "enfant": false,
-    "mortel": false,
+    "mortel": true,
     "premiere": "dp.z15.mortier",
     "prenom": "{marin_lougre}",
-    "famille": "{marin_lougre.famille}"
+    "famille": "{marin_lougre.famille}",
+    "tuable_des": "dp.z15.mortier",
+    "sequences": [
+     "dp.z15.mortier"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z15_station_sauvetage",
+   "registre": "lieux",
+   "pour": "dp.z15.mortier",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z15_station_sauvetage",
+    "nom": "Surfmen's Station",
+    "zone": 15,
+    "carte": "points",
+    "sequences": [
+     "dp.z15.mortier"
+    ],
+    "histoire": "D'ici l'on voit les fanions {de lieu:h_pointe_decima} ; au-delà, le bayou en crue ferme le sud tant que les quatre manquent."
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_pl_patron",
+   "registre": "variables",
+   "pour": "dp.z15.mortier",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pl_patron",
+    "sorte": "choix",
+    "quoi": "Quête « Le patron ne descend pas » : ce qui est arrivé au patron",
+    "valeurs": [
+     "non_fait",
+     "laisse",
+     "force",
+     "ancre"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_peintre_greve",
+   "registre": "personnages",
+   "pour": "dp.z15.pose",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "peintre_greve",
+    "nom": "{peintre_greve} {peintre_greve.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Femme venue peindre sur la plage ; doit une toile à un marchand.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z15.pose",
+    "prenom": "{peintre_greve}",
+    "famille": "{peintre_greve.famille}",
+    "tuable_des": "dp.z15.pose",
+    "sequences": [
+     "dp.z15.pose"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z15_chevalet_peintre",
+   "registre": "lieux",
+   "pour": "dp.z15.pose",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z15_chevalet_peintre",
+    "nom": "{lieu:z15_chevalet_peintre}",
+    "zone": 15,
+    "carte": "points",
+    "sequences": [
+     "dp.z15.pose"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_pl_pose",
+   "registre": "variables",
+   "pour": "dp.z15.pose",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pl_pose",
+    "sorte": "choix",
+    "quoi": "Quête « Ne bougez plus » : la pose",
+    "valeurs": [
+     "non_fait",
+     "tenu",
+     "remue",
+     "parti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }

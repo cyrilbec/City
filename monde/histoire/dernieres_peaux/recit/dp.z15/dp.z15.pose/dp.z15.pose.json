@@ -1,0 +1,173 @@
+{
+ "format": 1,
+ "id": "dp.z15.pose",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z15",
+ "enfants": [],
+ "titre": "Ne bougez plus",
+ "resume": "Une femme qui peint sur la plage veut un vieux pêcheur dans son tableau. Il tient l'affût depuis toujours, il peut bien tenir une heure. La marée, les crabes et une mouette ne sont pas de cet avis.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_15",
+ "lieux": [
+  "z15_chevalet_peintre"
+ ],
+ "personnages": [
+  "abel",
+  "peintre_greve"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 22,
+  "trajet_pct": 15,
+  "trajet": "de la station au parasol, par la grève"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (il a fait une affaire)",
+  "carte : z15_chevalet_peintre"
+ ],
+ "a_verifier": [
+  "Peintres de passage sur les côtes du golfe dans les années vingt."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "La pose tient tant que le joueur ne touche à rien. Il ne peut bouger que quand elle baisse les yeux sur sa palette. Chasser le crabe, rattraper le chapeau ou reculer devant l'eau fait gratter la toile d'autant.",
+   "fait_quand": "Le joueur guette ses yeux et la vague, pas un compteur."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Un homme qui se retient de bouger : la paupière, les orteils, le genou ; le crabe sur la botte, la mouette et le feutre.",
+   "fait_quand": "Quatre passes, en gros plan et de loin."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La toile à trois états, le parasol, la palette.",
+   "fait_quand": "Le dernier état montre un homme qu'on reconnaît à peine."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Tenir la pose jusqu'à la fin du tableau.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z15_chevalet_peintre",
+   "rayon_m": 40,
+   "detail": "Sous un parasol, une femme lève son pinceau, ferme un œil et demande à l'homme qui passe de rester exactement comme ça."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un grand parasol clair seul sur la grève, et une blouse couverte de couleurs.",
+    "depuis": "la station",
+    "portee_m": 300
+   },
+   {
+    "moyen": "vient_au_joueur",
+    "quoi": "Elle l'appelle sans se lever : « Ne bougez plus. »",
+    "depuis": "le parasol"
+   }
+  ],
+  "ce_qui_se_passe": "{peintre_greve.complet} doit envoyer une toile à un marchand avant la fin de la semaine et n'a pas un modèle. Elle offre un dollar l'heure. Le vieux dit qu'il resterait bien toute la journée pour ce prix.",
+  "etapes_prevues": [
+   {
+    "titre": "La pose",
+    "quoi": "Choisir comment se tenir, le ballot sur l'épaule ou posé. Le ballot pèse, posé il fait « moins pêcheur ».",
+    "lieu": "z15_chevalet_peintre"
+   },
+   {
+    "titre": "L'heure",
+    "quoi": "Ne bouger que quand elle regarde sa palette, pendant que la mer monte.",
+    "lieu": "z15_chevalet_peintre",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "La toile",
+    "quoi": "Regarder ce qu'elle a peint.",
+    "lieu": "z15_chevalet_peintre"
+   }
+  ],
+  "issues": [
+   {
+    "id": "tenu",
+    "titre": "L'eau aux genoux",
+    "comment": "Tenir jusqu'au dernier coup de pinceau.",
+    "effets": [
+     {
+      "ecrit": "pl_pose",
+      "valeur": "tenu"
+     }
+    ],
+    "prix": "Les bottes pleines et une crampe qui le fait marcher de travers.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Dans la vitrine de l'antiquaire de la rue Royale, la toile est à vendre : « Vieux pêcheur espagnol ». Il lit le carton deux fois."
+     }
+    ],
+    "phrase_abel": "Espagnol."
+   },
+   {
+    "id": "remue",
+    "titre": "Grattée trois fois",
+    "comment": "Bouger trois fois pendant qu'elle regarde.",
+    "effets": [
+     {
+      "ecrit": "pl_pose",
+      "valeur": "remue"
+     }
+    ],
+    "prix": "Elle gratte le visage et peint le dos. Elle ne paie que la moitié, pour un dos.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "Dans la vitrine de l'antiquaire, un vieil homme vu de dos dans la mer. Un passant dit qu'il a l'air d'attendre ; le vieux dit qu'il avait un crabe."
+     }
+    ],
+    "phrase_abel": "C'était un crabe."
+   },
+   {
+    "id": "parti",
+    "titre": "La mouette et le chapeau",
+    "comment": "Courir après le chapeau.",
+    "effets": [
+     {
+      "ecrit": "pl_pose",
+      "valeur": "parti"
+     }
+    ],
+    "prix": "Pas un sou. Il revient avec un chapeau mouillé et mordu.",
+    "suites": [
+     {
+      "ou": "dp.e",
+      "quoi": "À l'épilogue, le feutre porte encore la marque d'un bec."
+     }
+    ],
+    "phrase_abel": "Un chapeau vaut plus qu'un dollar."
+   }
+  ],
+  "variantes": [],
+  "echec": "Partir avant la fin : la toile reste sous le parasol, sans visage, et l'on peut revenir le lendemain.",
+  "recompense": "Un dollar, la moitié, ou rien. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable pl_pose ; la toile."
+  ],
+  "sauvegarde": "Reprise au début de la pose."
+ }
+}

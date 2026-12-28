@@ -1,0 +1,163 @@
+{
+ "format": 1,
+ "id": "dp.z17.francais",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z17",
+ "enfants": [],
+ "titre": "Celle qui ne répond plus",
+ "resume": "Sur un perron du faubourg, une vieille Cadienne ne dit plus un mot depuis l'hiver et son fils parle de l'asile. Elle répond en français au vieux, et lui demande de la ramener chez elle, sur le bayou.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_17",
+ "lieux": [
+  "z17_perron_bavardage"
+ ],
+ "personnages": [
+  "abel",
+  "vieille_perron",
+  "fils_perron"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "du perron à la route du bayou, avant le jour"
+ },
+ "sources": [
+  "bible, sections 2 et 13 (français et anglais à l'école)",
+  "carte : z17_perron_bavardage"
+ ],
+ "a_verifier": [
+  "Interdit du français à l'école et à la maison chez les Cadiens venus en ville dans les années vingt.",
+  "Asiles publics de Louisiane : qui pouvait y placer un parent, et sur quel avis."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La mère : très vieille, chaise paillée, mains qui font encore des mailles sans fil. Le fils : chemise de travail du dépôt, fatigué, pas méchant.",
+   "fait_quand": "On comprend sans paroles qu'elle n'est pas absente."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Un verveux à moitié troué roulé sous le perron, la navette de bois, un ballot de linge noué.",
+   "fait_quand": "Le trou du filet se répare sous les yeux."
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Les répliques en français cadien de la mère, et l'anglais du fils.",
+   "fait_quand": "Deux personnes du même sang ne s'entendent pas, sans qu'aucune le dise."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Entendre ce que la vieille femme veut.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z17_perron_bavardage",
+   "rayon_m": 20,
+   "detail": "Des voisines parlent devant une vieille femme comme si elle n'était pas là. Le vieux dit bonsoir en français ; elle lève la tête."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Deux voisines : « Pas un mot depuis février. Il va la placer. »",
+    "depuis": "le trottoir",
+    "portee_m": 25
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des mains qui font des nœuds de filet dans le vide.",
+    "depuis": "la rue",
+    "portee_m": 20
+   }
+  ],
+  "ce_qui_se_passe": "{vieille_perron.complet} a suivi son fils en ville après le toit emporté. {fils_perron.complet} a défendu le français à la maison pour que les petits réussissent à l'école ; elle n'a pas d'autre langue. Sa cabane tient encore sur un côté. Elle a fait son paquet. Elle demande au vieux de la mener avant le jour, et de refaire son verveux.",
+  "etapes_prevues": [
+   {
+    "titre": "Bonsoir",
+    "quoi": "Lui parler. Elle dit le prix du poisson d'une année lointaine et demande d'où il est.",
+    "lieu": "z17_perron_bavardage"
+   },
+   {
+    "titre": "Le verveux",
+    "quoi": "Refaire les mailles avec la navette pendant qu'elle corrige les nœuds.",
+    "lieu": "z17_perron_bavardage",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "Le fils",
+    "quoi": "Il rentre du dépôt et demande en anglais ce qu'elle a pu raconter à un inconnu.",
+    "lieu": "z17_perron_bavardage"
+   },
+   {
+    "titre": "Avant le jour",
+    "quoi": "La conduire jusqu'à la route du bayou, ou monter les marches pour parler au fils.",
+    "lieu": "z17_perron_bavardage"
+   }
+  ],
+  "dilemme": "La mener chez elle : elle retrouve sa langue et ses nasses, seule, à son âge, avec l'hiver devant, et son fils trouve le lit vide. Dire au fils ce qu'elle prépare : elle reste au chaud et nourrie, sait que le seul qui l'a comprise l'a donnée, et l'asile reste sur la table.",
+  "issues": [
+   {
+    "id": "menee",
+    "titre": "Le paquet noué",
+    "comment": "La conduire à la route avant le réveil de la maison, le verveux sur l'épaule.",
+    "effets": [
+     {
+      "ecrit": "rf_grandmere",
+      "valeur": "menee"
+     }
+    ],
+    "prix": "Le fils la cherche dans les fossés jusqu'au soir. Personne dans le faubourg ne sait dire où elle est, sauf un homme qui ne le dit pas.",
+    "suites": [
+     {
+      "ou": "dp.e",
+      "quoi": "À l'épilogue, un marchand du bayou montre un verveux neuf au nœud cadien et dit que la vieille qui l'a fait tousse."
+     }
+    ],
+    "phrase_abel": "Levez le pied, il y a une planche."
+   },
+   {
+    "id": "dite",
+    "titre": "Les marches",
+    "comment": "Monter dire au fils, en anglais, ce qu'elle a préparé.",
+    "effets": [
+     {
+      "ecrit": "rf_grandmere",
+      "valeur": "dite"
+     }
+    ],
+    "prix": "Le fils pleure, défait le paquet et met un crochet à la porte. Elle regarde le vieux et ne lui répond plus, même en français.",
+    "suites": [
+     {
+      "ou": "dp.c6",
+      "quoi": "En repassant rue des pacaniers, la chaise est tournée contre le mur de la maison."
+     }
+    ],
+    "phrase_abel": "Elle veut son filet."
+   }
+  ],
+  "variantes": [],
+  "echec": "Partir sans revenir avant le jour : elle prend la route seule, on la ramène à midi et le fils pose le crochet.",
+  "recompense": "La navette de bois, si on l'a menée ; rien sinon. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_grandmere ; la chaise du perron."
+  ],
+  "sauvegarde": "Reprise au perron, puis avant le jour."
+ }
+}

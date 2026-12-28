@@ -42,45 +42,6 @@
    "reponse": "renommé {docker_piquet.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
-   "id": "perso_tenancier_soda",
-   "registre": "personnages",
-   "pour": "dp.z14.bouree",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "tenancier_soda",
-    "nom": "{tenancier_soda} {tenancier_soda.famille}",
-    "sorte": "figurant",
-    "zone": 14,
-    "role": "Tenancier du soda-fontaine de la rue Bourbon ; compte les tasses et ne sourit jamais.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z14.bouree",
-    "prenom": "{tenancier_soda}",
-    "famille": "{tenancier_soda.famille}"
-   },
-   "etat": "intégrée"
-  },
-  {
-   "id": "perso_joueur_bouree",
-   "registre": "personnages",
-   "pour": "dp.z14.bouree",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "joueur_bouree",
-    "nom": "{joueur_bouree} {joueur_bouree.famille}",
-    "sorte": "figurant",
-    "zone": 14,
-    "role": "Ancien marin, joueur de bouré de la pièce du fond depuis trente ans ; ne parle que pour annoncer une carte.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z14.bouree",
-    "prenom": "{joueur_bouree}",
-    "famille": "{joueur_bouree.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {joueur_bouree.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
    "id": "var_rf_quai",
    "registre": "variables",
    "pour": "dp.z14.quai",
@@ -94,27 +55,6 @@
      "passe",
      "reste",
      "paye"
-    ],
-    "defaut": "non_fait",
-    "sauvegardee": true,
-    "initiale": true
-   },
-   "etat": "intégrée"
-  },
-  {
-   "id": "var_rf_bouree",
-   "registre": "variables",
-   "pour": "dp.z14.bouree",
-   "motif": "La suite de la quête doit se retrouver.",
-   "entree": {
-    "id": "rf_bouree",
-    "sorte": "choix",
-    "quoi": "Quête « La porte du fond » : comment la partie de bouré s'est finie",
-    "valeurs": [
-     "non_fait",
-     "gagne",
-     "perd",
-     "triche"
     ],
     "defaut": "non_fait",
     "sauvegardee": true,
@@ -147,22 +87,6 @@
    "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
-   "id": "lieu_z14_soft_drinks_bourbon",
-   "registre": "lieux",
-   "pour": "dp.z14.bouree",
-   "motif": "Lieu de la carte absent du registre.",
-   "entree": {
-    "id": "z14_soft_drinks_bourbon",
-    "nom": "{lieu:z14_soft_drinks_bourbon}",
-    "zone": 14,
-    "carte": "points",
-    "sequences": [
-     "dp.z14.bouree"
-    ]
-   },
-   "etat": "intégrée"
-  },
-  {
    "id": "lieu_z14_levee_coton",
    "registre": "lieux",
    "pour": "dp.z14.quai",
@@ -175,6 +99,82 @@
     "sequences": [
      "dp.z14.quai"
     ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_masquier",
+   "registre": "personnages",
+   "pour": "dp.z14.ours",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "masquier",
+    "nom": "{masquier} {masquier.famille}",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Artisan des têtes de carnaval ; pressé, susceptible sur la couleur des langues.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z14.ours",
+    "prenom": "{masquier}",
+    "famille": "{masquier.famille}",
+    "tuable_des": "dp.z14.ours",
+    "sequences": [
+     "dp.z14.ours"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z14_atelier_masques",
+   "registre": "lieux",
+   "pour": "dp.z14.ours",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z14_atelier_masques",
+    "nom": "{lieu:z14_atelier_masques}",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.ours"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z14_place_jackson",
+   "registre": "lieux",
+   "pour": "dp.z14.ours",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z14_place_jackson",
+    "nom": "{lieu:z14_place_jackson}",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.ours"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_rf_ours",
+   "registre": "variables",
+   "pour": "dp.z14.ours",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_ours",
+    "sorte": "choix",
+    "quoi": "Quête « La tête d'ours » : comment la tête est arrivée",
+    "valeurs": [
+     "non_fait",
+     "entier",
+     "oreilles",
+     "cabosse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }

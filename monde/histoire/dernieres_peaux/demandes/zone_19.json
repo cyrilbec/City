@@ -3,60 +3,122 @@
  "lot": "zone_19",
  "demandes": [
   {
-   "id": "perso_chef_camp",
+   "id": "perso_calfat",
    "registre": "personnages",
-   "pour": "dp.z19.huitres",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "pour": "dp.z19.cale",
+   "motif": "Personnage de la quête réécrite.",
    "entree": {
-    "id": "chef_camp",
-    "nom": "{chef_camp} {chef_camp.famille}",
+    "id": "calfat",
+    "nom": "{calfat} {calfat.famille}",
     "sorte": "figurant",
     "zone": 19,
-    "role": "Chef du camp d'ostréiculteurs ; parle peu français, tient le bail du parc.",
+    "role": "Très vieux calfat de la cale des lougres ; sourd et sûr de lui.",
     "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z19.huitres",
-    "prenom": "{chef_camp}",
-    "famille": "{chef_camp.famille}"
-   },
-   "etat": "intégrée",
-   "reponse": "renommé {chef_camp.complet} pour éviter une confusion de noms avec un autre personnage"
-  },
-  {
-   "id": "perso_inspecteur_parcs",
-   "registre": "personnages",
-   "pour": "dp.z19.huitres",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
-   "entree": {
-    "id": "inspecteur_parcs",
-    "nom": "{inspecteur_parcs} {inspecteur_parcs.famille}",
-    "sorte": "figurant",
-    "zone": 19,
-    "role": "Inspecteur de la compagnie des parcs ; carnet, col dur, des piquets à compter.",
-    "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z19.huitres",
-    "prenom": "{inspecteur_parcs}",
-    "famille": "{inspecteur_parcs.famille}"
+    "mortel": true,
+    "premiere": "dp.z19.cale",
+    "prenom": "{calfat}",
+    "famille": "{calfat.famille}",
+    "tuable_des": "dp.z19.cale",
+    "sequences": [
+     "dp.z19.cale"
+    ]
    },
    "etat": "intégrée"
   },
   {
-   "id": "perso_maraicher_mule",
-   "registre": "personnages",
-   "pour": "dp.z19.bac",
-   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "id": "lieu_z00_cale_seche",
+   "registre": "lieux",
+   "pour": "dp.z19.cale",
+   "motif": "Lieu de la carte.",
    "entree": {
-    "id": "maraicher_mule",
-    "nom": "{maraicher_mule} {maraicher_mule.famille}",
+    "id": "z00_cale_seche",
+    "nom": "{lieu:z00_cale_seche}",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.z19.cale"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_rs_cale",
+   "registre": "variables",
+   "pour": "dp.z19.cale",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rs_cale",
+    "sorte": "choix",
+    "quoi": "Quête « La dernière coque » : comment la coque est partie",
+    "valeurs": [
+     "non_fait",
+     "suivi",
+     "pris",
+     "sournois"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "perso_matelot_quarantaine",
+   "registre": "personnages",
+   "pour": "dp.z19.lazaret",
+   "motif": "Personnage de la quête réécrite.",
+   "entree": {
+    "id": "matelot_quarantaine",
+    "nom": "{matelot_quarantaine} {matelot_quarantaine.famille}",
     "sorte": "figurant",
     "zone": 19,
-    "role": "Maraîcher italien dont la mule refuse le bac.",
+    "role": "Matelot créole retenu au lazaret ; sa mère se meurt au faubourg.",
     "enfant": false,
-    "mortel": false,
-    "premiere": "dp.z19.bac",
-    "prenom": "{maraicher_mule}",
-    "famille": "{maraicher_mule.famille}"
+    "mortel": true,
+    "premiere": "dp.z19.lazaret",
+    "prenom": "{matelot_quarantaine}",
+    "famille": "{matelot_quarantaine.famille}",
+    "tuable_des": "dp.z19.lazaret",
+    "sequences": [
+     "dp.z19.lazaret"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "lieu_z15_lazaret",
+   "registre": "lieux",
+   "pour": "dp.z19.lazaret",
+   "motif": "Lieu de la carte.",
+   "entree": {
+    "id": "z15_lazaret",
+    "nom": "Two Shores Quarantine",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.9",
+     "dp.z19.lazaret"
+    ]
+   },
+   "etat": "intégrée"
+  },
+  {
+   "id": "var_rs_lazaret",
+   "registre": "variables",
+   "pour": "dp.z19.lazaret",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rs_lazaret",
+    "sorte": "choix",
+    "quoi": "Quête « Une nuit sans pavillon » : si le matelot a passé le fleuve",
+    "valeurs": [
+     "non_fait",
+     "passe",
+     "refuse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
    },
    "etat": "intégrée"
   }
