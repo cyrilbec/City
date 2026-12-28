@@ -1,0 +1,208 @@
+{
+ "format": 1,
+ "id": "dp.z05.longe",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z05",
+ "enfants": [],
+ "titre": "La longe",
+ "resume": "Une vieille mule grise est attachée avec un nœud qui est le sien. L'homme à qui il l'a vendue en {g:annee_montee} lui présente la note de {g:absence_ans:lettres} ans de foin.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_05",
+ "lieux": [
+  "z06_corral_marquage",
+  "z05_marmites",
+  "f09_09",
+  "b_pierrerousse"
+ ],
+ "personnages": [
+  "abel",
+  "vieux_muletier",
+  "mule_grise"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c4.2"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "à pied, la mule à la longe quand elle veut bien : de l'enclos aux marmites puis à la ferme du bas"
+ },
+ "sources": [
+  "bible, section 5 (il vend la mule à Redjack en {g:annee_montee}) ; section 7, 4.2 ; section 2 (il ne supporte pas de devoir, et paie trop)",
+  "carte : z06_corral_marquage, z05_marmites (les mouflons y boivent), f09_09"
+ ],
+ "a_verifier": [
+  "Durée de vie et travail d'une mule de plus de vingt-cinq ans.",
+  "Vente au poids des bêtes de somme remplacées par le camion vers 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Un vieux muletier mexicain ; une mule grise très âgée, dos creux, museau blanc.",
+   "fait_quand": "Son âge se lit à la démarche."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La longe au nœud identique à acc_noeud_toby, côté {abel} ; la porte aux chiffres.",
+   "fait_quand": "Le nœud se reconnaît en gros plan."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Mule qui refuse, s'arrête, mord ; {abel} tire, renonce, attend.",
+   "fait_quand": "Quatre passes, aucun glissement de sabot."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Régler le foin.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z06_corral_marquage",
+   "rayon_m": 60,
+   "detail": "Le joueur voit la longe : un tour, deux demi-clefs, le nœud de ses propres paquets.",
+   "si": {
+    "fait": "dp.c4.2"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un braiment enroué, au soir, toujours à la même heure.",
+    "depuis": "la route {de lieu:b_pierrerousse}",
+    "portee_m": 500
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Au magasin : le vieux de l'enclos cherche à vendre sa grise, et ne veut pas du camion.",
+    "depuis": "le comptoir {de lieu:b_pierrerousse}"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une porte de grange couverte de colonnes de chiffres à la craie.",
+    "depuis": "le chemin des pâtures",
+    "portee_m": 80
+   }
+  ],
+  "ce_qui_se_passe": "1. Regarder la longe. La corde a été changée dix fois, pas le nœud : le muletier l'a appris sur la première.\n2. L'homme le reconnaît avant qu'il parle : « T'avais dit au printemps. » La porte de grange porte une ligne de foin par hiver. {abel} recompte à voix haute et se trompe.\n3. La mule ne le reconnaît pas, et le mord.\n4. Vendredi, la compagnie enlève les bêtes au poids et le vieux n'a plus de quoi la nourrir : la payer, la prendre, ou « fais ça proprement, toi tu sais ».\n5. Si on l'emmène : la mener jusqu'à la ferme du bas ; elle s'arrête aux marmites où elle a bu la première fois et ne repart que lorsqu'elle veut.",
+  "issues": [
+   {
+    "id": "paye",
+    "titre": "Il paie le foin",
+    "comment": "Poser trois peaux dans les bras du vieux, puisque plus aucun magasin n'en veut, et effacer la porte.",
+    "effets": [
+     {
+      "ecrit": "go_longe",
+      "valeur": "paye"
+     }
+    ],
+    "prix": "Trois courantes pour une bête qui mord et qu'il ne gardera pas ; sous ce soleil le vieux n'en fera rien.",
+    "suites": [
+     {
+      "ou": "dp.z05.longe",
+      "quoi": "Au passage suivant, elle est à l'enclos, la porte est lavée ; le vieux ne demande plus rien."
+     }
+    ],
+    "phrase_abel": "Je dois rien à personne."
+   },
+   {
+    "id": "menee",
+    "titre": "Il la place",
+    "comment": "La mener à la ferme du bas et donner là une journée de travail pour qu'on la garde avec les chèvres.",
+    "effets": [
+     {
+      "ecrit": "go_longe",
+      "valeur": "menee"
+     }
+    ],
+    "prix": "La journée de travail du lieu, sans un cent ; le muletier reste avec sa porte écrite.",
+    "suites": [
+     {
+      "ou": "dp.z05.longe",
+      "quoi": "À la ferme, elle est debout au milieu du potager, et personne n'arrive à l'en sortir."
+     }
+    ],
+    "phrase_abel": "Elle mange peu. Je crois."
+   },
+   {
+    "id": "abattue",
+    "titre": "Proprement",
+    "comment": "Faire ce que le muletier demande, d'un coup.",
+    "effets": [
+     {
+      "tue": "mule_grise"
+     },
+     {
+      "ecrit": "go_longe",
+      "valeur": "abattue"
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "violente": true,
+    "prix": "Une cartouche. Le vieux ne remercie pas. Ce soir-là il ne siffle pas.",
+    "suites": [
+     {
+      "ou": "dp.z05.longe",
+      "quoi": "Le licou est pendu à la porte de grange, noué comme avant."
+     }
+    ]
+   },
+   {
+    "id": "refusee",
+    "titre": "« Je l'ai vendue. »",
+    "comment": "S'en aller.",
+    "effets": [
+     {
+      "ecrit": "go_longe",
+      "valeur": "refusee"
+     }
+    ],
+    "prix": "C'est vrai, et le camion passe vendredi.",
+    "suites": [
+     {
+      "ou": "dp.z05.longe",
+      "quoi": "L'enclos est vide ; les chiffres sont toujours sur la porte."
+     }
+    ],
+    "phrase_abel": "Je l'ai vendue."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'approche pas",
+    "comment": "Ne pas entrer dans l'enclos.",
+    "effets": []
+   }
+  ],
+  "variantes": [],
+  "echec": "La mule échappée en route rentre seule à l'enclos ; on recommence ou on choisit autre chose.",
+  "recompense": "Rien. Le vieux offre une galette et raconte comment {abel} avait l'air, à trente-huit ans.",
+  "ce_que_le_monde_retient": [
+   "La variable go_longe ; l'enclos et la porte de grange."
+  ],
+  "sauvegarde": "Reprise à l'enclos, puis aux marmites."
+ }
+}

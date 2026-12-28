@@ -1,0 +1,158 @@
+{
+ "format": 1,
+ "id": "dp.z05.bons",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z05",
+ "enfants": [],
+ "titre": "Les bons",
+ "resume": "Un mineur paie une peau ordinaire le double de son prix, en bons de la compagnie. {abel} trouve l'affaire excellente jusqu'au comptoir, où les bons ne valent que pour qui a un numéro de fond.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_05",
+ "lieux": [
+  "b_pierrerousse"
+ ],
+ "personnages": [
+  "abel",
+  "mineur_bons",
+  "commis_magasin"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 25,
+  "trajet": "à pied dans le bourg : la paie, le magasin, la lessive, les rangées de logements"
+ },
+ "sources": [
+  "bible, section 2 (il croit qu'il sait marchander) ; section 11 (tout se paie en peaux ; plus bas, on ne veut plus du courant)",
+  "carte : b_pierrerousse (logés par la compagnie et payés en partie en bons ; la Sainte-Barbe des mineurs ; étals le soir de paie)"
+ ],
+ "a_verifier": [
+  "Bons de compagnie dans les mines de cuivre vers 1926 : validité, numéro, revente à décote.",
+  "La Sainte-Barbe tombe en décembre ; la carte est en été."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le mineur, le commis, et trois gens du bourg pris parmi les habitants de la fiche de village.",
+   "fait_quand": "Chacun a une envie qu'on entend avant de lui parler."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Bons de carton, col de fourrure, saucisson, bretelles.",
+   "fait_quand": "Le nom de la compagnie se lit sur le bon."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Une chaîne de quatre trocs sans liste à l'écran.",
+   "fait_quand": "Un testeur la finit sans aide en moins d'un quart d'heure."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Dépenser les bons avant la sirène.",
+  "declencheur": {
+   "sorte": "parole",
+   "lieu": "b_pierrerousse",
+   "rayon_m": 40,
+   "detail": "Le soir de paie, un mineur arrête le ballot et offre six dollars ; {abel} dit oui avant la fin de la phrase."
+  },
+  "appats": [
+   {
+    "moyen": "vient_au_joueur",
+    "quoi": "Un mineur encore blanc de poussière qui veut un col pour sa femme avant la Sainte-Barbe.",
+    "depuis": "la grande rue, un soir de paie"
+   },
+   {
+    "moyen": "son",
+    "quoi": "La sirène du puits et les étals qu'on monte devant le magasin.",
+    "depuis": "tout le bourg",
+    "portee_m": 800
+   }
+  ],
+  "ce_qui_se_passe": "1. Vendre la peau : six dollars en petits cartons frappés au nom de la compagnie.\n2. Le commis refuse : pas de numéro, pas d'achat ; et les bons de la quinzaine tombent à la sirène de samedi.\n3. Chercher qui en prend, en écoutant : la blanchisseuse à moitié prix, un boiseur contre du savon, les Italiens contre une place à table ; chacun veut autre chose, qu'un autre a.\n4. Au bout de la chaîne, avoir quelque chose d'utile, ou un saucisson et une paire de bretelles.\n5. La sirène sonne.",
+  "issues": [
+   {
+    "id": "troque",
+    "titre": "Une affaire",
+    "comment": "Finir la chaîne avant la sirène.",
+    "effets": [
+     {
+      "ecrit": "go_bons",
+      "valeur": "troque"
+     }
+    ],
+    "prix": "Une peau et une soirée contre des semelles, un saucisson et des bretelles.",
+    "phrase_abel": "J'ai fait une affaire."
+   },
+   {
+    "id": "rendu",
+    "titre": "Il rend les bons",
+    "comment": "Retrouver le mineur et défaire le marché.",
+    "effets": [
+     {
+      "ecrit": "go_bons",
+      "valeur": "rendu"
+     }
+    ],
+    "prix": "Le col est déjà cousu : il reprend ses cartons, pas sa peau, s'il veut la paix.",
+    "suites": [
+     {
+      "ou": "dp.z05.bons",
+      "quoi": "La femme porte le col à la procession et le salue de loin, comme un bienfaiteur."
+     }
+    ],
+    "phrase_abel": "Garde. Les deux."
+   },
+   {
+    "id": "garde",
+    "titre": "« C'est de l'argent. »",
+    "comment": "Laisser passer la sirène et ranger les cartons dans la boîte à tabac.",
+    "effets": [
+     {
+      "ecrit": "go_bons",
+      "valeur": "garde"
+     }
+    ],
+    "prix": "Six dollars qui ne valent plus rien, rangés avec les lettres.",
+    "suites": [
+     {
+      "ou": "dp.z05.bons",
+      "quoi": "Au camp, en comptant la boîte, il les compte encore."
+     }
+    ],
+    "phrase_abel": "C'est de l'argent."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne vend pas",
+    "comment": "Dire non.",
+    "effets": [],
+    "prix": "Le mineur hausse les épaules."
+   }
+  ],
+  "variantes": [],
+  "echec": "Aucun : la sirène mène à l'issue « garde ».",
+  "recompense": "Selon la chaîne : des semelles, un repas, un saucisson.",
+  "ce_que_le_monde_retient": [
+   "La variable go_bons ; au magasin on sait que le vieux prend les cartons."
+  ],
+  "sauvegarde": "Reprise à chaque troc."
+ }
+}

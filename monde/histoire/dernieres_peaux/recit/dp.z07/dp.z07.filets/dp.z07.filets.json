@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "id": "dp.z07.filets",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z07",
+ "enfants": [],
+ "titre": "Les filets",
+ "resume": "Un pêcheur a ramené un mort dans son filet et ne veut plus y toucher. Noir devant un noyé blanc, il sait à qui l'on posera des questions.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_07",
+ "lieux": [
+  "z07_filets_de_rive",
+  "ile_ruines",
+  "z07_echelle_des_eaux",
+  "z07_pavillon_lune"
+ ],
+ "personnages": [
+  "abel",
+  "pecheur_filets",
+  "releveur_lac"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "marques": [
+  "mort_montree"
+ ],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "en barque, de nuit : des séchoirs à filets à l'île ou à l'échelle des eaux"
+ },
+ "sources": [
+  "bible, section 4 (il tient une barque sans bruit ; un mort pour lequel personne n'est allé voir la loi, une nuit où il s'est tu) ; section 11 (la nouvelle qui descend)",
+  "carte : z07_filets_de_rive, z07_echelle_des_eaux (le releveur à huit heures et à dix-sept), ile_ruines"
+ ],
+ "a_verifier": [
+  "Ce que risquait un homme noir trouvé avec un Blanc mort, et qui instruisait un noyé en campagne.",
+  "Paye en enveloppe dans les scieries."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le pêcheur (chapeau de paille), le releveur à bicyclette, un mort montré de dos, sous la toile ou dans l'eau sombre.",
+   "fait_quand": "Le mort n'est jamais montré de près."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Cabane et perches à deux états (filets pendus, filets coupés), tertre et planche sur l'île.",
+   "fait_quand": "L'état « coupés » se lit depuis le lac."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} rame sans bruit, tire un corps à la gaffe à deux, creuse.",
+   "fait_quand": "Quatre passes."
+  },
+  {
+   "metier": "son",
+   "quoi": "Nuit de lac : plongeons de huard, rames étouffées.",
+   "fait_quand": "La rame discrète s'entend différente."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Sortir cet homme de l'eau.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z07_filets_de_rive",
+   "rayon_m": 40,
+   "detail": "Au soir, les perches sont vides, la barque à demi tirée, l'homme assis sans lanterne."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des perches à filets sans filet et un homme assis dans le noir, à l'heure où il devrait vider ses nasses.",
+    "depuis": "la rive et le lac",
+    "portee_m": 150
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Acheter du poisson pour le soir : il refuse sans se lever."
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un chat qui réclame, sans arrêt.",
+    "depuis": "le chemin",
+    "portee_m": 60
+   }
+  ],
+  "ce_qui_se_passe": "1. Demander du poisson ; obtenir un non, puis voir ce que tient la corde.\n2. Le pêcheur dit en une phrase ce qu'on lui fera avouer si on trouve cet homme chez lui.\n3. Ramener le corps à la gaffe, sans lanterne et sans bruit : le joueur découvre que ces mains savent le faire.\n4. Dans la veste, une enveloppe de paye : lire le nom lettre à lettre. La somme y est toute.\n5. Choisir avant le jour : l'île, l'échelle des eaux, ou le prendre à son compte.",
+  "issues": [
+   {
+    "id": "ile",
+    "titre": "Sur l'île",
+    "comment": "Ramer jusqu'aux ruines et l'enterrer sous les colonnes, la paye avec lui.",
+    "effets": [
+     {
+      "ecrit": "gl_filets",
+      "valeur": "ile"
+     }
+    ],
+    "prix": "Personne ne saura jamais où est cet homme.",
+    "suites": [
+     {
+      "ou": "dp.z07.filets",
+      "quoi": "Au passage suivant, le releveur demande si quelqu'un n'aurait pas vu un scieur du nord : sa sœur écrit."
+     }
+    ],
+    "phrase_abel": "On a rien pêché."
+   },
+   {
+    "id": "echelle",
+    "titre": "À l'échelle des eaux",
+    "comment": "Laisser le pêcheur le porter au releveur, à huit heures, avec le nom.",
+    "effets": [
+     {
+      "ecrit": "gl_filets",
+      "valeur": "echelle"
+     }
+    ],
+    "prix": "La famille saura ; des hommes de l'autre rive viendront demander au pêcheur.",
+    "suites": [
+     {
+      "ou": "dp.z07.filets",
+      "quoi": "Les filets sont coupés sur les perches, la cabane fermée : la famille est chez un cousin."
+     }
+    ],
+    "phrase_abel": "Il a un nom. Donne-le."
+   },
+   {
+    "id": "a_son_compte",
+    "titre": "« Je l'ai trouvé. »",
+    "comment": "Le charger dans la barque, le mener soi-même au releveur et ne pas parler des filets.",
+    "effets": [
+     {
+      "ecrit": "gl_filets",
+      "valeur": "a_son_compte"
+     }
+    ],
+    "prix": "La journée, et la question sur le vieux étranger qui ramène des morts : au {lieu:z07_pavillon_lune} on écarte les chaises.",
+    "suites": [
+     {
+      "ou": "dp.z07.filets",
+      "quoi": "Le pêcheur pose chaque soir un poisson-chat fumé au bout de son ponton et ne dit jamais pour qui."
+     }
+    ],
+    "phrase_abel": "Je l'ai trouvé."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'en veut pas",
+    "comment": "Repartir.",
+    "effets": [],
+    "prix": "Le pêcheur repousse seul le mort au large."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si la barque est vue avec une lanterne, l'issue « Sur l'île » se ferme pour cette nuit.",
+  "recompense": "Du poisson fumé. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable gl_filets ; l'état de la cabane aux filets."
+  ],
+  "sauvegarde": "Reprise à la cabane, puis le corps à bord."
+ }
+}
