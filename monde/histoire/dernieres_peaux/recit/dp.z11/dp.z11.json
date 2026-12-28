@@ -4,20 +4,37 @@
  "niveau": "chapitre",
  "sorte": "zone_libre",
  "parent": "dp",
- "enfants": [],
+ "enfants": [
+  "dp.z11.conque",
+  "dp.z11.rats",
+  "dp.z11.maison"
+ ],
  "titre": "Hors du fil : Delta",
- "resume": "Ce que la zone offre hors du fil principal : 2 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
-  "Écrire les 2 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_11",
- "lieux": [],
+ "lieux": [
+  "z11_passerelle_conque",
+  "z11_boutique_barque",
+  "f11_01",
+  "z11_monticule_coquilles",
+  "z11_maison_echouee",
+  "z11_citerne_cypres"
+ ],
  "personnages": [
-  "abel"
+  "abel",
+  "femme_conque",
+  "epicier_barque",
+  "maraichere_verger",
+  "veuve_citerne",
+  "secheur_maison",
+  "femme_secheur"
  ],
  "conditions": [],
  "effets": [],

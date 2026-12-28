@@ -1,0 +1,356 @@
+{
+ "format": 1,
+ "lot": "zone_12",
+ "demandes": [
+  {
+   "id": "perso_proprietaire_arpent",
+   "registre": "personnages",
+   "pour": "dp.z12.bain",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "proprietaire_arpent",
+    "nom": "Alberta Jarreau",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Femme noire propriétaire avec les siens d'un étroit arpent entre deux plantations.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.bain",
+    "premiere": "dp.z12.bain",
+    "prenom": "Alberta",
+    "famille": "Jarreau"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_gardien_bain",
+   "registre": "personnages",
+   "pour": "dp.z12.bain",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "gardien_bain",
+    "nom": "Numa Ory",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Homme du pays payé par la paroisse pour compter les bêtes au bain contre la tique.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.bain",
+    "premiere": "dp.z12.bain",
+    "prenom": "Numa",
+    "famille": "Ory"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_veuve_etal",
+   "registre": "personnages",
+   "pour": "dp.z12.etal",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "veuve_etal",
+    "nom": "Philippina Haydel",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Veuve de la côte des Allemands ; tient un étal sans s'y tenir.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.etal",
+    "premiere": "dp.z12.etal",
+    "prenom": "Philippina",
+    "famille": "Haydel"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_charron",
+   "registre": "personnages",
+   "pour": "dp.z12.roue",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "charron",
+    "nom": "Ulger Toussaint",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Charron noir à son compte ; son père forgeait sur l'habitation.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Ulger",
+    "famille": "Toussaint"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_metayere_arpent",
+   "registre": "personnages",
+   "pour": "dp.z12.roue",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "metayere_arpent",
+    "nom": "Zulma Trahan",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Métayère cadienne qui porte le vendredi sa récolte au marché de la ville.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Zulma",
+    "famille": "Trahan"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_diacre_chapelle",
+   "registre": "personnages",
+   "pour": "dp.z12.roue",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "diacre_chapelle",
+    "nom": "Mose Rideau",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Diacre de la chapelle des champs ; tient la caisse d'entraide.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Mose",
+    "famille": "Rideau"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z12_bac_tiques",
+   "registre": "lieux",
+   "pour": "dp.z12.bain",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z12_bac_tiques",
+    "nom": "Tick Dip",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f12_11",
+   "registre": "lieux",
+   "pour": "dp.z12.bain",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f12_11",
+    "nom": "Back Row Place",
+    "zone": 12,
+    "carte": "villages",
+    "sequences": [
+     "dp.z12.bain"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z12_batture_saules",
+   "registre": "lieux",
+   "pour": "dp.z12.bain",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z12_batture_saules",
+    "nom": "Willow Batture",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z12_etal_figues",
+   "registre": "lieux",
+   "pour": "dp.z12.etal",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z12_etal_figues",
+    "nom": "Fig and Melon Stand",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.etal"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z12_forge_route",
+   "registre": "lieux",
+   "pour": "dp.z12.roue",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z12_forge_route",
+    "nom": "Wheelwright's Forge",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f12_08",
+   "registre": "lieux",
+   "pour": "dp.z12.roue",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f12_08",
+    "nom": "Narrow Arpent Farm",
+    "zone": 12,
+    "carte": "villages",
+    "sequences": [
+     "dp.z12.roue"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z12_eglise_champs",
+   "registre": "lieux",
+   "pour": "dp.z12.roue",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z12_eglise_champs",
+    "nom": "Cane Cutters' Chapel",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_bain",
+   "registre": "variables",
+   "pour": "dp.z12.bain",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_bain",
+    "sorte": "choix",
+    "quoi": "Quête « Le jour du bain » : ce qu'est devenue la vache",
+    "valeurs": [
+     "non_fait",
+     "bain",
+     "cachee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_etal",
+   "registre": "variables",
+   "pour": "dp.z12.etal",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_etal",
+    "sorte": "choix",
+    "quoi": "Quête « Le compte n'y est pas » : comment le compte s'est arrêté",
+    "valeurs": [
+     "non_fait",
+     "doit",
+     "marche",
+     "poches"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_roue",
+   "registre": "variables",
+   "pour": "dp.z12.roue",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_roue",
+    "sorte": "choix",
+    "quoi": "Quête « Une roue pour deux » : quelle charrette a eu la roue",
+    "valeurs": [
+     "non_fait",
+     "chapelle",
+     "metayere"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_rf_bain_bac",
+   "registre": "suite",
+   "pour": "dp.z12.bain",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.c5.10",
+    "quoi": "Si rf_bain vaut « cachee » : sur le ponton, on refoule des vaches, la côte est en quarantaine. Ambiance seulement : le passage {de abel} ne change pas."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_rf_bain_z10",
+   "registre": "suite",
+   "pour": "dp.z12.bain",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z10",
+    "quoi": "Si rf_bain vaut « bain » : la propriétaire, si elle vit, achète du lait au marché de {lieu:b_trois_chenes} et ne le salue pas."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_rf_etal_z14",
+   "registre": "suite",
+   "pour": "dp.z12.etal",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "Selon rf_etal : une charretière du fleuve, à la halle, donne la figue ou les nouvelles de la veuve."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_rf_roue_z14",
+   "registre": "suite",
+   "pour": "dp.z12.roue",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "Si rf_roue vaut « chapelle » : la place de la métayère est vide à la halle."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_rf_roue_z10",
+   "registre": "suite",
+   "pour": "dp.z12.roue",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z10",
+    "quoi": "Si rf_roue vaut « metayere » : à {lieu:b_trois_chenes}, on dit que sur la côte on porte encore les morts à bras."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

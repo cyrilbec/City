@@ -1,0 +1,168 @@
+{
+ "format": 1,
+ "id": "dp.z12.roue",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z12",
+ "enfants": [],
+ "titre": "Une roue pour deux",
+ "resume": "Le charron de la côte n'a de fer que pour cercler une roue et deux charrettes l'attendent : celle qui doit porter un mort à la chapelle, celle qui doit porter en ville la récolte d'une métayère. Il reconnaît un client qui payait trop.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_12",
+ "lieux": [
+  "z12_forge_route",
+  "f12_08",
+  "z12_eglise_champs"
+ ],
+ "personnages": [
+  "abel",
+  "charron",
+  "metayere_arpent",
+  "diacre_chapelle"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c5.3"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "à pied de la forge à la chapelle, au pas d'un porteur"
+ },
+ "sources": [
+  "bible, section 5 (il est remonté en {g:annee_montee} derrière une mule, par la route du fleuve) ; section 2 (porter au collier, le souffle court) ; section 11 (une journée par lieu)",
+  "carte : z12_forge_route (charron noir à son compte, dont le père forgeait déjà sur l'habitation), f12_08, z12_eglise_champs (caisse d'entraide qui paie le médecin et le cercueil)"
+ ],
+ "a_verifier": [
+  "Cerclage à chaud d'une roue de charrette : nombre d'hommes, gestes, eau.",
+  "Délai d'enterrement en été et rôle des sociétés d'entraide."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le charron (tablier de cuir), la métayère cadienne, le diacre en habit repassé ; porteurs de la société.",
+   "fait_quand": "Chacun attend avec sa raison visible : des paniers, un brancard."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Chauffe du cercle, pose à deux aux tenailles, eau jetée, marteaux en cadence ; portage d'un cercueil à six, {abel} à un coin, arrêt « pour regarder le pays ».",
+   "fait_quand": "Quatre passes, vues sous deux angles ; personne ne traverse le brancard."
+  },
+  {
+   "metier": "son",
+   "quoi": "Fer qui siffle, bois qui craque, cantique au pas des porteurs.",
+   "fait_quand": "Le moment de verser l'eau s'entend."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Cadence à plusieurs mains appelée par le charron.",
+   "fait_quand": "Une pose ratée se recommence sans rien perdre du fer."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Tenir le cercle.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z12_forge_route",
+   "rayon_m": 30,
+   "detail": "Le marteau s'est arrêté ; deux charrettes sur cales, et deux personnes qui ne se regardent pas."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un marteau, puis deux voix polies et têtues, puis plus de marteau.",
+    "depuis": "la route",
+    "portee_m": 200
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Deux charrettes à qui il manque une roue, l'une chargée de paniers, l'autre d'un brancard vide.",
+    "depuis": "la route",
+    "portee_m": 120
+   }
+  ],
+  "ce_qui_se_passe": "1. Le charron demande une paire de bras : son aide s'est brûlé la main.\n2. Apprendre qu'il n'y a de fer que pour une roue, et que les deux ont raison.\n3. Le charron le regarde tenir la mule et demande s'il n'a pas fait ferrer ici, une fois : son père avait été payé deux fois.\n4. Dire à qui va la roue, puisque les deux s'en remettent à l'étranger.\n5. Cercler à deux, eau comprise.\n6. Faire avec l'autre le chemin à bras : un coin du cercueil, ou la claie chargée de paniers.",
+  "issues": [
+   {
+    "id": "chapelle",
+    "titre": "La roue à la chapelle",
+    "comment": "Cercler pour la société d'entraide et porter les paniers.",
+    "effets": [
+     {
+      "ecrit": "rf_roue",
+      "valeur": "chapelle"
+     }
+    ],
+    "prix": "La claie ne prend qu'un quart de la récolte ; le reste fermente avant vendredi, et avec lui l'échéance du magasin.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, une place de métayère est vide ; la voisine dit qu'elle doit maintenant sa charrette avec le reste."
+     }
+    ],
+    "phrase_abel": "Les morts attendent mal."
+   },
+   {
+    "id": "metayere",
+    "titre": "La roue au marché",
+    "comment": "Cercler pour la métayère et prendre un coin du cercueil.",
+    "effets": [
+     {
+      "ecrit": "rf_roue",
+      "valeur": "metayere"
+     }
+    ],
+    "prix": "Le mort fait la levée à bras, en plein soleil, avec un porteur de {g:heros.age:lettres} ans qui s'arrête deux fois ; la société paie la charrette qu'elle n'a pas eue.",
+    "suites": [
+     {
+      "ou": "dp.z10",
+      "quoi": "À {lieu:b_trois_chenes}, on dit que sur la côte on porte encore les gens à bras, rapport à une charrette de gombos."
+     }
+    ],
+    "phrase_abel": "Les vivants aussi."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne tranche pas",
+    "comment": "Partir ; le charron prend le premier arrivé.",
+    "effets": [],
+    "prix": "La métayère était là avant."
+   }
+  ],
+  "variantes": [],
+  "echec": "Le cercle refroidit avant d'être posé : on le remet au feu ; seul le souffle {de abel} s'en ressent.",
+  "recompense": "Un souper à la forge et une semelle ferrée. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_roue ; la charrette roulante et celle qui reste sur ses cales."
+  ],
+  "sauvegarde": "Reprise à la forge, puis au départ à bras.",
+  "a_transmettre": [
+   {
+    "a": "dp.z14",
+    "quoi": "Si rf_roue vaut « chapelle » : la place vide à la halle."
+   },
+   {
+    "a": "dp.z10",
+    "quoi": "Si rf_roue vaut « metayere » : ce qu'on dit au marché."
+   }
+  ]
+ }
+}

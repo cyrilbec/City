@@ -386,6 +386,12 @@ ARTICLES = ("Le ", "La ", "Les ", "L'", "Un ", "Une ", "Des ")
 ANNEE = re.compile(r"(?<![\w.:{+\-])(1[89]\d\d)(?!\w)")
 
 
+def nom_de_carte(v, k):
+    """Le nom d'un lieu qui vient de la carte (`monde/`) : il ne nous appartient pas, on n'y cherche pas de nom de personnage
+    (« Moss Curing Yard » n'est pas le séchoir d'Isaiah Moss)."""
+    return k == "nom" and "zone" in v and v.get("carte") not in (None, "à créer")
+
+
 def nom_propre(nom):
     return isinstance(nom, str) and nom[:1].isupper() and not nom.startswith(ARTICLES)
 
@@ -511,7 +517,7 @@ def textes(ident, d):
             if ident.startswith("reg.") and "id" in v and chemin.count("[") == 1:
                 entree = v.get("id")
             for k, x in v.items():
-                if k in HORS_NOMS or k in definitions or k == "id" or (chemin == "" and k in ENVELOPPE_FIXE):
+                if k in HORS_NOMS or k in definitions or k == "id" or (chemin == "" and k in ENVELOPPE_FIXE) or nom_de_carte(v, k):
                     continue
                 yield from va(x, chemin + "." + k, "a_verifier" if cle in EPOQUE or k in EPOQUE else k, entree)
     yield from va(d, "", None, None)
@@ -535,7 +541,7 @@ def convertir(h, ident, d):
         if isinstance(v, dict):
             if ident.startswith("reg.") and "id" in v and not racine:
                 entree = v.get("id")
-            return {k: (x if k in HORS_NOMS or k in definitions or k == "id" or (racine and k in ENVELOPPE_FIXE)
+            return {k: (x if k in HORS_NOMS or k in definitions or k == "id" or (racine and k in ENVELOPPE_FIXE) or nom_de_carte(v, k)
                         else va(x, "a_verifier" if cle in EPOQUE or k in EPOQUE else k, entree, False)) for k, x in v.items()}
         if isinstance(v, int) and not isinstance(v, bool) and cle in ("annee", "naissance") and 1800 <= v <= 1999:
             compte[0] += 1
