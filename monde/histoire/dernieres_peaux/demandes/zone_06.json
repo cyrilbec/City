@@ -1,0 +1,291 @@
+{
+ "format": 1,
+ "lot": "zone_06",
+ "demandes": [
+  {
+   "id": "perso_berger_greniers",
+   "registre": "personnages",
+   "pour": "dp.z06.jarres",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "berger_greniers",
+    "nom": "Wade Satterfield",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Éleveur anglophone de Pepper Patch, hypothéqué à la banque ; veut vendre les jarres de la falaise.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.jarres",
+    "premiere": "dp.z06.jarres",
+    "prenom": "Wade",
+    "famille": "Satterfield"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_vieux_du_canal",
+   "registre": "personnages",
+   "pour": "dp.z06.jarres",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "vieux_du_canal",
+    "nom": "Ysidro Montoya",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Vieux du bourg d'adobe ; ses grand-mères ont gardé le maïs du grenier.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.jarres",
+    "premiere": "dp.z06.jarres",
+    "prenom": "Ysidro",
+    "famille": "Montoya"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_professeur_fouilles",
+   "registre": "personnages",
+   "pour": "dp.z06.os",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "professeur_fouilles",
+    "nom": "Lionel Ashby",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Professeur d'un musée de l'Est à la fouille ; commande sans savoir faire.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.os",
+    "premiere": "dp.z06.os",
+    "prenom": "Lionel",
+    "famille": "Ashby"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_ouvrier_fouilles",
+   "registre": "personnages",
+   "pour": "dp.z06.os",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "ouvrier_fouilles",
+    "nom": "Tiburcio Ruiz",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Ouvrier de la fouille ; ne parle qu'espagnol, sait manier les charges.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.os",
+    "premiere": "dp.z06.os",
+    "prenom": "Tiburcio",
+    "famille": "Ruiz"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_aviateur_poste",
+   "registre": "personnages",
+   "pour": "dp.z06.courrier",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "aviateur_poste",
+    "nom": "Wendell Pruett",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Jeune aviateur de la poste, plus tard baptêmes de l'air sur la prairie (dp.z09.aviateur).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.courrier",
+    "premiere": "dp.z06.courrier",
+    "prenom": "Wendell",
+    "famille": "Pruett"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_berger_ecluse",
+   "registre": "personnages",
+   "pour": "dp.z06.courrier",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "berger_ecluse",
+    "nom": "Josip Marić",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Berger venu des montagnes d'Europe, seul avec ses chiens à la ferme de l'écluse ; ne lit pas l'anglais.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.courrier",
+    "premiere": "dp.z06.courrier",
+    "prenom": "Josip",
+    "famille": "Marić"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z06_greniers_anciens",
+   "registre": "lieux",
+   "pour": "dp.z06.jarres",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z06_greniers_anciens",
+    "nom": "Cliff Granaries",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f06_05",
+   "registre": "lieux",
+   "pour": "dp.z06.jarres",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f06_05",
+    "nom": "Pepper Patch Farm",
+    "zone": 6,
+    "carte": "villages",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z06_fouille_os",
+   "registre": "lieux",
+   "pour": "dp.z06.os",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z06_fouille_os",
+    "nom": "Big Bone Dig",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.os"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z06_champ_secours",
+   "registre": "lieux",
+   "pour": "dp.z06.courrier",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z06_champ_secours",
+    "nom": "White Rock Landing Strip",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.courrier"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f06_08",
+   "registre": "lieux",
+   "pour": "dp.z06.courrier",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f06_08",
+    "nom": "Sluice Gate Farm",
+    "zone": 6,
+    "carte": "villages",
+    "sequences": [
+     "dp.z06.courrier"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_tr_jarres",
+   "registre": "variables",
+   "pour": "dp.z06.jarres",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "tr_jarres",
+    "sorte": "choix",
+    "quoi": "Quête « Les jarres de la falaise » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "vendues",
+     "scellees",
+     "partagee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_tr_os",
+   "registre": "variables",
+   "pour": "dp.z06.os",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "tr_os",
+    "sorte": "choix",
+    "quoi": "Quête « Le mauvais bout » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "entier",
+     "le_bout",
+     "casse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_tr_courrier",
+   "registre": "variables",
+   "pour": "dp.z06.courrier",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "tr_courrier",
+    "sorte": "choix",
+    "quoi": "Quête « Le sac de la poste » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "rendu",
+     "en_main",
+     "gardee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_jarres_gare",
+   "registre": "suite",
+   "pour": "dp.z06.jarres",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.c5.6",
+    "quoi": "Si tr_jarres vaut « vendues » : une caisse au pochoir d'un musée de l'Est sur le quai. Sinon : rien."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_os_gare",
+   "registre": "suite",
+   "pour": "dp.z06.os",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.c5.6",
+    "quoi": "Un journal punaisé, ou le jeune savant sur sa malle, selon tr_os (entier, le_bout, casse)."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

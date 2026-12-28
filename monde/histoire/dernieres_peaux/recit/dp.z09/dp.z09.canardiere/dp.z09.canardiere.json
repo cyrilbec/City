@@ -1,0 +1,274 @@
+{
+ "format": 1,
+ "id": "dp.z09.canardiere",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z09",
+ "enfants": [],
+ "titre": "Le gros fusil",
+ "resume": "Les oiseaux vident le riz à peine semé d'une famille cadienne. Le grand-père reconnaît {abel} : il a sous le foin la canardière qu'on lui a vu servir, au temps où l'on tuait au cent.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_09",
+ "lieux": [
+  "f09_02",
+  "z09_platin_canards"
+ ],
+ "personnages": [
+  "abel",
+  "vieux_canardiere"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas",
+  "enfants",
+  "pas_de_poursuite"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "enfants_ecartes": "Le vieux a envoyé les enfants chez la voisine la veille ; aucun enfant au champ à l'aube, ni au platin.",
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "de la ferme au platin rond, à pied puis en barque à la perche"
+ },
+ "sources": [
+  "bible, section 2 (le passé de chasseur) ; section 5 (chasse pour le marché ; le fusil de l'équipe) ; section 6 (« Pas ce soir »)",
+  "carte : f09_02 (famille cadienne propriétaire, riz, canards) ; z09_platin_canards"
+ ],
+ "a_verifier": [
+  "Canardières montées sur barque sur la côte ; interdites (convention et loi sur les oiseaux migrateurs, 1916-1918), et chasse de printemps fermée.",
+  "Carouges et canards mangeant le riz semé dans les rizières de prairie.",
+  "La bible dit qu'il était « le fusil de l'équipe » ; qu'il ait servi une canardière est un ajout de cette quête, à faire confirmer."
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Canardière de trois mètres, poire à poudre, bourre, sac de grenaille, barque plate.",
+   "fait_quand": "Elle paraît trop lourde pour un homme seul."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Ferme à fenil, rizière en damier, platin rond dans les joncs à l'aube.",
+   "fait_quand": "Le champ montre les places vidées par les oiseaux."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Nuées qui se lèvent et se reposent ; charger la pièce ; la glisser à l'eau.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "son",
+   "quoi": "Un seul coup, énorme ; puis plus un oiseau, plus une grenouille.",
+   "fait_quand": "Le silence d'après dure assez pour gêner."
+  },
+  {
+   "metier": "mise en scène",
+   "quoi": "Le tir vu des joncs : la fumée, les plumes qui retombent, pas de corps en gros plan ; l'échange avec le vieux, à deux.",
+   "fait_quand": "Rien n'explique ce que l'homme pense."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Ôter les oiseaux du riz.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "f09_02",
+   "rayon_m": 200,
+   "detail": "À l'aube, un vieil homme tire au fusil de chasse sur un nuage d'oiseaux qui se repose aussitôt derrière lui."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des coups de fusil espacés et des jurons en français.",
+    "depuis": "la prairie",
+    "portee_m": 1500
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Un nuage noir qui se lève et retombe toujours sur le même damier.",
+    "depuis": "la route",
+    "portee_m": 800
+   }
+  ],
+  "ce_qui_se_passe": "{vieux_canardiere.complet} regarde longtemps {abel}, puis : « T'es le garçon à {ovide_thibodeaux}. Le gros fusil. » Sans récolte, la famille ne fera pas l'année. Il sait où est la poudre, pas la charge.",
+  "etapes_prevues": [
+   {
+    "titre": "Le champ",
+    "quoi": "Les oiseaux vident le semis ; la famille n'a plus de graine pour recommencer.",
+    "lieu": "f09_02"
+   },
+   {
+    "titre": "Le nom",
+    "quoi": "Le vieux le reconnaît à sa façon de porter la carabine et monte au fenil.",
+    "lieu": "f09_02"
+   },
+   {
+    "titre": "Sous le foin",
+    "quoi": "La canardière, graissée chaque printemps depuis qu'elle est interdite.",
+    "lieu": "f09_02"
+   },
+   {
+    "titre": "Le platin",
+    "quoi": "La barque dans les joncs, les canards posés par centaines ; la charge dans la main.",
+    "lieu": "z09_platin_canards"
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "Tirer, tenir le champ au bruit, payer la semence, ou rendre la pièce à l'eau.",
+    "lieu": "z09_platin_canards"
+   }
+  ],
+  "dilemme": "Un seul coup sauve le riz et refait {de abel} le fusil de l'équipe, devant un homme qui s'en souvient. Tout autre choix se paie : sur la famille, sur le vieux ou sur le ballot.",
+  "issues": [
+   {
+    "id": "tiree",
+    "titre": "Un seul coup",
+    "comment": "Charger, pousser la barque dans les joncs, tirer.",
+    "effets": [
+     {
+      "ecrit": "pf_canardiere",
+      "valeur": "tiree"
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "prix": "Le coup s'entend jusqu'au carrefour : la prairie sait qui est revenu. Au camp, il ne siffle pas.",
+    "suites": [
+     {
+      "ou": "dp.c5.4",
+      "quoi": "Au bal, un homme demande à voix basse combien il en faisait tomber d'un coup."
+     }
+    ],
+    "phrase_abel": "Ça fait le compte."
+   },
+   {
+    "id": "bruit",
+    "titre": "Trois matins de marmites",
+    "comment": "Laisser la pièce au fenil et tenir le champ à la marmite et aux épouvantails.",
+    "effets": [
+     {
+      "ecrit": "pf_canardiere",
+      "valeur": "bruit"
+     }
+    ],
+    "prix": "Trois aubes debout ; le tiers du riz est mangé quand même et la famille vend une jument.",
+    "suites": [
+     {
+      "ou": "dp.z09.canardiere",
+      "quoi": "Au passage suivant, le champ a des trous et l'enclos de la jument est ouvert et vide."
+     }
+    ],
+    "phrase_abel": "Pas avec ça."
+   },
+   {
+    "id": "semence",
+    "titre": "Une année pour la semence",
+    "comment": "Céder l'année {g:annee-6} au marchand de {lieu:gare} pour racheter de la graine, à semer quand les vols seront passés.",
+    "si": {
+     "peau": "peau_1920",
+     "est": "au_ballot"
+    },
+    "effets": [
+     {
+      "ecrit": "pf_canardiere",
+      "valeur": "semence"
+     },
+     {
+      "ajoute": "ballot.annees",
+      "de": -1,
+      "quoi": "semence_riz"
+     },
+     {
+      "peau": "peau_1920",
+      "devient": "vendue",
+      "mouvement": "semence_riz"
+     }
+    ],
+    "prix": "Un renard roux de moins dans la dot.",
+    "suites": [
+     {
+      "ou": "dp.z09.canardiere",
+      "quoi": "Au passage suivant, le champ reverdit ; on pose un bol de riz sur la marche sans rien dire."
+     }
+    ],
+    "phrase_abel": "C'est pour la graine."
+   },
+   {
+    "id": "noyee",
+    "titre": "Au fond du platin",
+    "comment": "Pousser la barque au milieu et laisser glisser la canardière.",
+    "effets": [
+     {
+      "ecrit": "pf_canardiere",
+      "valeur": "noyee"
+     }
+    ],
+    "prix": "La famille perd le riz comme elle peut ; le vieux ne lui adressera plus la parole.",
+    "suites": [
+     {
+      "ou": "dp.c5.4",
+      "quoi": "Au bal, le vieux le voit, prend son verre et va s'asseoir de l'autre côté."
+     }
+    ],
+    "phrase_abel": "Elle a assez tiré."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne s'arrête pas",
+    "comment": "Passer.",
+    "effets": [],
+    "prix": "Le vieux tire ses deux coups jusqu'au soir."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "augustin_vivant",
+    "si": {
+     "tous": [
+      {
+       "fait": "dp.c4.12"
+      },
+      {
+       "vivant": "augustin_fontenot"
+      }
+     ]
+    },
+    "quoi": "Le vieux demande des nouvelles {de augustin_fontenot}. {abel} dit : « Il compte ses aigrettes. »"
+   },
+   {
+    "id": "augustin_mort",
+    "si": {
+     "tous": [
+      {
+       "fait": "dp.c4.12"
+      },
+      {
+       "mort": "augustin_fontenot"
+      }
+     ]
+    },
+    "quoi": "Le vieux demande des nouvelles {de augustin_fontenot}. {abel} ne répond pas et reprend la poire à poudre."
+   }
+  ],
+  "echec": "Aucun. Une charge manquée fait long feu et les oiseaux reviennent : on recommence à l'aube suivante.",
+  "recompense": "Du café, du riz au lait, ou rien.",
+  "ce_que_le_monde_retient": [
+   "La variable pf_canardiere ; le champ, plein ou troué."
+  ],
+  "sauvegarde": "Reprise au champ, puis dans la barque."
+ }
+}

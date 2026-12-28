@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "id": "dp.z08.godets",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z08",
+ "enfants": [],
+ "titre": "Les godets vides",
+ "resume": "Un gemmeur paie au magasin chaque baril qui manque, et on lui vole sa résine la nuit. Les traces mènent à un vieux scieur qui n'a plus qu'une main et plus d'ouvrage.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_08",
+ "lieux": [
+  "z08_pins_a_godets",
+  "f08_02"
+ ],
+ "personnages": [
+  "abel",
+  "gemmeur",
+  "vieux_manchot",
+  "chef_gemme"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas",
+  "enfants",
+  "pas_de_poursuite"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "enfants_ecartes": "La femme du gemmeur garde les enfants à la maison pendant le guet et quand le vieux est emmené ; aucun n'y assiste.",
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "dans les pins, de l'entaille à la cabane du voleur, sur des traces collantes"
+ },
+ "sources": [
+  "bible, section 2 (un pisteur qui ne ment pas) ; section 6 (le pays se ferme ; ni shérif ni prime) ; section 11 (les peaux courantes)",
+  "carte : z08_pins_a_godets (godets de gomme, ouvrier qui chante pour signaler sa place) ; f08_02 (famille noire : gemmage et métayage) ; z08_barils_gomme"
+ ],
+ "a_verifier": [
+  "Gemmage des pins en 1926 : paie au baril, avances et retenues au magasin de l'exploitant, contremaître à cheval qui compte.",
+  "Forçats des comtés du Sud transportés et employés aux routes : forme exacte du wagon-cage.",
+  "Une gomme fraîche garde une empreinte et colle aux semelles."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Pins entaillés en chevrons, godets pleins ou raclés, baril caché, cabane d'un homme seul.",
+   "fait_quand": "Un godet vidé à la main se distingue d'un godet plein à dix mètres."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Empreintes collantes à suivre, qui s'effacent sur les aiguilles sèches ; guet de nuit.",
+   "fait_quand": "La piste se perd et se reprend sans indication."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Vider un godet d'une seule main, contre la poitrine ; entailler à la rainette.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le gemmeur, le vieux scieur à une main, le contremaître à cheval.",
+   "fait_quand": "La manche cousue se voit avant le visage."
+  },
+  {
+   "metier": "son",
+   "quoi": "Chant du gemmeur, raclement dans la nuit, silence du chant interrompu.",
+   "fait_quand": "Le chant situe l'homme sans le voir."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver qui vide les godets.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z08_pins_a_godets",
+   "rayon_m": 80,
+   "detail": "Le gemmeur ne chante pas : assis contre un pin, il compte sur ses doigts devant des godets raclés."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un chant d'ouvrier qui s'arrête au milieu et ne reprend pas.",
+    "depuis": "le sentier des pins",
+    "portee_m": 200
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Une semelle imprimée dans une coulure de résine, à côté d'un godet vide.",
+    "depuis": "le pied d'un pin",
+    "portee_m": 6
+   }
+  ],
+  "ce_qui_se_passe": "{gemmeur.complet} doit à l'exploitant ce que {chef_gemme} ne retrouve pas dans ses barils. {abel} suit la résine jusqu'à la cabane {de vieux_manchot.complet}, que la scierie a renvoyé avec une main en moins.",
+  "etapes_prevues": [
+   {
+    "titre": "Le compte",
+    "quoi": "Le contremaître passe, compte les barils et inscrit la différence sur la page du gemmeur.",
+    "lieu": "z08_pins_a_godets"
+   },
+   {
+    "titre": "La résine",
+    "quoi": "Suivre les empreintes collantes d'arbre en arbre, jusqu'où les aiguilles sèches les mangent.",
+    "lieu": "z08_pins_a_godets"
+   },
+   {
+    "titre": "Le guet",
+    "quoi": "À la nuit, attendre ; un homme vide les godets d'une seule main, contre sa poitrine.",
+    "lieu": "z08_pins_a_godets"
+   },
+   {
+    "titre": "La cabane",
+    "quoi": "Le vieux ne nie pas. Il montre le baril à moitié plein : de quoi manger deux mois."
+   },
+   {
+    "titre": "La page",
+    "quoi": "Au matin, le contremaître repasse et demande au passant s'il a vu quelqu'un.",
+    "lieu": "f08_02"
+   }
+  ],
+  "dilemme": "Nommer le voleur : la page du gemmeur est effacée, et un vieux d'une seule main part aux routes avec les forçats. Se taire : l'homme volé paie et s'enfonce d'une saison chez l'exploitant. Payer soi-même ne règle qu'un mois.",
+  "issues": [
+   {
+    "id": "nomme",
+    "titre": "Le nom",
+    "comment": "Répondre au contremaître.",
+    "effets": [
+     {
+      "ecrit": "pt_godets",
+      "valeur": "nomme"
+     }
+    ],
+    "prix": "La page est effacée. Le vieux est emmené ; la famille {de gemmeur.famille} dit merci sans regarder {abel}.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "À {lieu:gare}, un fourgon grillagé de forçats attend au passage à niveau ; une manche cousue dépasse entre les barreaux."
+     }
+    ],
+    "phrase_abel": "La cabane après le ruisseau."
+   },
+   {
+    "id": "tu",
+    "titre": "« J'ai vu des pins. »",
+    "comment": "Ne pas répondre à la question, ou répondre à côté.",
+    "effets": [
+     {
+      "ecrit": "pt_godets",
+      "valeur": "tu"
+     }
+    ],
+    "prix": "La différence reste sur la page du gemmeur, qui a vu {abel} revenir de la cabane et ne demande rien de plus.",
+    "suites": [
+     {
+      "ou": "dp.z08.godets",
+      "quoi": "Au passage suivant, {gemmeur} entaille toujours les mêmes pins ; il a signé pour une saison de plus."
+     }
+    ],
+    "phrase_abel": "J'ai vu des pins."
+   },
+   {
+    "id": "paye",
+    "titre": "Trois peaux au magasin",
+    "comment": "Solder la page au comptoir de l'exploitant, sans nommer personne.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 3
+    },
+    "effets": [
+     {
+      "ecrit": "pt_godets",
+      "valeur": "paye"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -3,
+      "quoi": "page_gemme"
+     }
+    ],
+    "prix": "Trois peaux courantes. Le mois est payé ; le suivant viendra.",
+    "suites": [
+     {
+      "ou": "dp.z08.godets",
+      "quoi": "Au passage suivant, des godets sont de nouveau raclés."
+     }
+    ],
+    "phrase_abel": "Pour sa page."
+   },
+   {
+    "id": "averti",
+    "titre": "Vu",
+    "comment": "Dire au vieux, à lui seul, qu'il a été vu.",
+    "effets": [
+     {
+      "ecrit": "pt_godets",
+      "valeur": "averti"
+     }
+    ],
+    "prix": "Il arrête et n'a plus rien à manger ; la dette de ce mois reste à l'autre.",
+    "suites": [
+     {
+      "ou": "dp.z08.godets",
+      "quoi": "Au passage suivant, les godets sont pleins et la cheminée de la cabane ne fume pas."
+     }
+    ],
+    "phrase_abel": "Je t'ai vu. C'est tout."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il n'a rien suivi",
+    "comment": "Laisser le gemmeur à son compte.",
+    "effets": [],
+    "prix": "La résine continue de partir."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le voleur entend venir, il s'enfuit sans son baril : la piste repart de là la nuit suivante.",
+  "recompense": "Une poche de patates douces chez le gemmeur, pour qui le décharge ; rien pour qui se tait.",
+  "ce_que_le_monde_retient": [
+   "La variable pt_godets ; les godets pleins ou raclés ; la cabane habitée ou vide."
+  ],
+  "sauvegarde": "Reprise aux pins, puis avant la question du contremaître."
+ }
+}

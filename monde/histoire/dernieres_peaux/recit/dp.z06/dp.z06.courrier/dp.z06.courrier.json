@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "id": "dp.z06.courrier",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z06",
+ "enfants": [],
+ "titre": "Le sac de la poste",
+ "resume": "L'avion de la poste s'est posé avec un sac mal fermé, et le courrier s'en va avec le vent. Une des lettres, déchirée, vient d'une banque.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_06",
+ "lieux": [
+  "z06_champ_secours",
+  "f06_08"
+ ],
+ "personnages": [
+  "abel",
+  "aviateur_poste",
+  "berger_ecluse"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 50,
+  "trajet": "à pied, sous le vent de la bande, puis jusqu'à la ferme de l'écluse"
+ },
+ "sources": [
+  "bible, section 2 (pister : le vent, les corbeaux) ; section 3 (les lettres qu'on garde)",
+  "carte : z06_champ_secours (terrain de secours des aviateurs de la poste) ; f06_08 (berger venu des montagnes d'Europe, seul avec ses chiens)"
+ ],
+ "a_verifier": [
+  "Poste aérienne sous contrat et terrains de secours balisés dans le Sud-Ouest vers 1926.",
+  "Délai d'une mise en demeure d'une banque à un éleveur ; mode de remise."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Biplan postal posé de travers, sac de toile ouvert, lettres accrochées aux buissons et aux cactus.",
+   "fait_quand": "Les lettres se voient à cinquante mètres sans briller."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Papiers poussés par le vent, qui s'arrêtent aux obstacles ; un corbeau qui en emporte une.",
+   "fait_quand": "On les retrouve en suivant le vent, pas au hasard."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Ramasser, lisser une feuille sur la cuisse, la tendre à un homme qui ne peut pas la lire.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le jeune aviateur en serre-tête ; le berger et deux chiens.",
+   "fait_quand": "Le berger se tait en trois langues."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Enveloppes, feuille à en-tête de banque déchirée.",
+   "fait_quand": "La somme et le délai se lisent en gros plan."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Ramasser le courrier avant que le vent l'emporte.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z06_champ_secours",
+   "rayon_m": 80,
+   "detail": "Un biplan posé de travers sur la bande blanche ; un jeune homme en serre-tête court après des papiers."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des carrés blancs qui roulent sur la terre rouge, loin de toute maison.",
+    "depuis": "la vieille route",
+    "portee_m": 600
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un moteur qui tousse et se tait, puis des jurons.",
+    "depuis": "la vieille route",
+    "portee_m": 900
+   }
+  ],
+  "ce_qui_se_passe": "{aviateur_poste.complet} a rouvert le sac pour y reprendre son casse-croûte. Une pièce perdue, et la compagnie retient sur sa paie. La dernière lettre donne trente jours à {berger_ecluse} pour payer la banque.",
+  "etapes_prevues": [
+   {
+    "titre": "La bande",
+    "quoi": "L'aviateur, qui ne sait pas chercher par terre, dit combien de lettres il avait.",
+    "lieu": "z06_champ_secours"
+   },
+   {
+    "titre": "Sous le vent",
+    "quoi": "Les lettres s'arrêtent où s'arrête le sable : au pied des buissons, derrière un rocher, dans un terrier."
+   },
+   {
+    "titre": "La déchirée",
+    "quoi": "La dernière s'est ouverte sur les épines d'une raquette : la banque, une somme, trente jours à compter de la réception."
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "La rendre avec les autres, la porter à l'écluse, ou la mettre dans la boîte à tabac."
+   },
+   {
+    "titre": "À l'écluse",
+    "quoi": "Si on la porte : le berger, qui ne lit pas l'anglais, la tend à {abel}.",
+    "lieu": "f06_08"
+   }
+  ],
+  "issues": [
+   {
+    "id": "rendu",
+    "titre": "Le sac complet",
+    "comment": "Tout rendre à l'aviateur, la lettre ouverte avec le reste.",
+    "effets": [
+     {
+      "ecrit": "tr_courrier",
+      "valeur": "rendu"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 3
+     }
+    ],
+    "prix": "La lettre arrivera par la poste, un jour où il n'y aura personne pour la lire au berger.",
+    "suites": [
+     {
+      "ou": "dp.z06.courrier",
+      "quoi": "Au passage suivant à l'écluse, la feuille est clouée à la porte, à l'envers."
+     }
+    ]
+   },
+   {
+    "id": "en_main",
+    "titre": "En main propre",
+    "comment": "La porter au berger et la lui lire.",
+    "effets": [
+     {
+      "ecrit": "tr_courrier",
+      "valeur": "en_main"
+     }
+    ],
+    "prix": "Une demi-journée ; l'aviateur est reparti sans payer. Les trente jours courent de ce soir.",
+    "suites": [
+     {
+      "ou": "dp.z06.courrier",
+      "quoi": "Au passage suivant, la moitié du troupeau est vendue et la banque payée ; un fromage attend sur la borne."
+     }
+    ],
+    "phrase_abel": "Trente jours. C'est écrit trente."
+   },
+   {
+    "id": "gardee",
+    "titre": "Dans la boîte à tabac",
+    "comment": "Garder la lettre et rendre le sac.",
+    "effets": [
+     {
+      "ecrit": "tr_courrier",
+      "valeur": "gardee"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 2
+     }
+    ],
+    "prix": "Le berger a du temps sans le savoir ; la banque récrira. L'aviateur perd sa tournée pour une pièce manquante.",
+    "suites": [
+     {
+      "ou": "dp.z09.aviateur",
+      "quoi": "Sur la prairie, l'homme vend des baptêmes de l'air : la compagnie ne l'a pas repris."
+     }
+    ]
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il regarde de loin",
+    "comment": "Ne pas descendre jusqu'à la bande.",
+    "effets": [],
+    "prix": "Le courrier reste aux cactus.",
+    "suites": [
+     {
+      "ou": "dp.z06.courrier",
+      "quoi": "Longtemps après, des enveloppes délavées traînent encore le long de la vieille route."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "Le corbeau garde sa lettre si on le poursuit : il faut attendre qu'il la pose.",
+  "recompense": "Deux ou trois dollars, ou un fromage.",
+  "ce_que_le_monde_retient": [
+   "La variable tr_courrier ; pour « gardée », la lettre est sur le dessus de la boîte à tabac."
+  ],
+  "sauvegarde": "Reprise à la bande, puis avant le choix."
+ }
+}

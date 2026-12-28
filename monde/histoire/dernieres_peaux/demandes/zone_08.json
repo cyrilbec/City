@@ -1,0 +1,284 @@
+{
+ "format": 1,
+ "lot": "zone_08",
+ "demandes": [
+  {
+   "id": "perso_voisine_chant",
+   "registre": "personnages",
+   "pour": "dp.z08.truie",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "voisine_chant",
+    "nom": "Ola Tarver",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Fermière des pins ; appelle ses porcs en chantant.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.truie",
+    "premiere": "dp.z08.truie",
+    "prenom": "Ola",
+    "famille": "Tarver"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_voisine_marmite",
+   "registre": "personnages",
+   "pour": "dp.z08.truie",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "voisine_marmite",
+    "nom": "Ludie Gaskins",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Sa voisine ; appelle les siens en frappant une marmite.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.truie",
+    "premiere": "dp.z08.truie",
+    "prenom": "Ludie",
+    "famille": "Gaskins"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_colporteur_marais",
+   "registre": "personnages",
+   "pour": "dp.z08.perches",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "colporteur_marais",
+    "nom": "Elias Haddad",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Colporteur à pied, casseroles et coupons pris à crédit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.perches",
+    "premiere": "dp.z08.perches",
+    "prenom": "Elias",
+    "famille": "Haddad"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_gemmeur",
+   "registre": "personnages",
+   "pour": "dp.z08.godets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "gemmeur",
+    "nom": "Cyrus Pettway",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Résinier et métayer noir de Graysand ; paie au magasin de l'exploitant les barils qui manquent.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Cyrus",
+    "famille": "Pettway"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_vieux_manchot",
+   "registre": "personnages",
+   "pour": "dp.z08.godets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "vieux_manchot",
+    "nom": "Dub Stringer",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Ancien scieur blanc, une main laissée à la scierie ; vide les godets la nuit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Dub",
+    "famille": "Stringer"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_chef_gemme",
+   "registre": "personnages",
+   "pour": "dp.z08.godets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chef_gemme",
+    "nom": "Floyd Abney",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Contremaître à cheval de l'exploitant de térébenthine ; compte les barils.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Floyd",
+    "famille": "Abney"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z08_parc_porcs",
+   "registre": "lieux",
+   "pour": "dp.z08.truie",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z08_parc_porcs",
+    "nom": "Split-Ear Hog Pen",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.truie"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z08_perches_sphaigne",
+   "registre": "lieux",
+   "pour": "dp.z08.perches",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z08_perches_sphaigne",
+    "nom": "White Bog Stakes",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.perches"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z08_pins_a_godets",
+   "registre": "lieux",
+   "pour": "dp.z08.godets",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z08_pins_a_godets",
+    "nom": "Catface Pines",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.godets"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f08_02",
+   "registre": "lieux",
+   "pour": "dp.z08.godets",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f08_02",
+    "nom": "The Graysand Place",
+    "zone": 8,
+    "carte": "villages",
+    "sequences": [
+     "dp.z08.godets"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pt_truie",
+   "registre": "variables",
+   "pour": "dp.z08.truie",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pt_truie",
+    "sorte": "choix",
+    "quoi": "Quête « La truie aux deux marques » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "chant",
+     "marmite",
+     "suit",
+     "a_personne"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pt_perches",
+   "registre": "variables",
+   "pour": "dp.z08.perches",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pt_perches",
+    "sorte": "choix",
+    "quoi": "Quête « Les perches blanches » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "sauve",
+     "sac_perdu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pt_godets",
+   "registre": "variables",
+   "pour": "dp.z08.godets",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pt_godets",
+    "sorte": "choix",
+    "quoi": "Quête « Les godets vides » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "nomme",
+     "tu",
+     "paye",
+     "averti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_page_gemme",
+   "registre": "economie",
+   "pour": "dp.z08.godets",
+   "motif": "Coût facultatif de la quête, gardé par la condition sur les peaux courantes.",
+   "entree": {
+    "sequence": "dp.z08.godets",
+    "mouvements": [
+     {
+      "id": "page_gemme",
+      "quoi": "la page du gemmeur soldée au magasin de l'exploitant",
+      "courantes": -3,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_godets_gare",
+   "registre": "suite",
+   "pour": "dp.z08.godets",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.c5.6",
+    "quoi": "Si pt_godets vaut « nomme » : un fourgon grillagé de forçats au passage à niveau, une manche cousue entre les barreaux."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

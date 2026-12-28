@@ -1,0 +1,188 @@
+{
+ "format": 1,
+ "id": "dp.z08.perches",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z08",
+ "enfants": [],
+ "titre": "Les perches blanches",
+ "resume": "Au brouillard, un colporteur suit les perches blanches qui marquent le passage de la tourbière. Trois d'entre elles ont bougé, et le sol avec elles.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_08",
+ "lieux": [
+  "z08_perches_sphaigne"
+ ],
+ "personnages": [
+  "abel",
+  "colporteur_marais"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "à pied dans la tourbière, sur un sol qu'il faut sonder"
+ },
+ "sources": [
+  "bible, section 2 (lire un terrain) ; section 11 (le soin du ballot)",
+  "carte : z08_perches_sphaigne (perches blanchies à la chaux, une lanterne, des gens qui les suivent au brouillard)"
+ ],
+ "a_verifier": [
+  "Colporteurs syriens et libanais dans les campagnes du Sud vers 1926.",
+  "Radeaux de sphaigne détachés après les pluies ; place des droséras et des sarracénies."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Perches blanches, tapis flottant, eau noire, droséras au bord.",
+   "fait_quand": "Le sol qui porte se distingue du sol qui flotte sans surbrillance."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Sondage à la gaule, sol qui s'enfonce sous le poids, branchages qui portent.",
+   "fait_quand": "Deux hommes et un sac au même endroit s'enfoncent."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Homme pris aux cuisses, gaule, traction à plat ventre.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le colporteur et son ballot de casseroles et de coupons.",
+   "fait_quand": "Le ballot se voit plus gros que l'homme."
+  },
+  {
+   "metier": "son",
+   "quoi": "Casseroles, succion de la tourbe, grenouilles qui se taisent.",
+   "fait_quand": "On trouve l'homme à l'oreille."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Sortir l'homme à la lanterne.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z08_perches_sphaigne",
+   "rayon_m": 150,
+   "detail": "À la brune, une lanterne avance entre les perches, puis descend et ne remonte pas."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une lanterne dans le brouillard, plus basse qu'un homme debout.",
+    "depuis": "le bord de la tourbière",
+    "portee_m": 200
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des casseroles de fer-blanc qui s'entrechoquent, et quelqu'un qui appelle sans crier.",
+    "depuis": "le bord de la tourbière",
+    "portee_m": 150
+   }
+  ],
+  "ce_qui_se_passe": "{colporteur_marais.complet} est pris jusqu'aux cuisses, son fonds sur le dos. Il n'a fait que suivre les perches : trois d'entre elles sont plantées dans un radeau de mousse que les pluies ont détaché.",
+  "etapes_prevues": [
+   {
+    "titre": "La lanterne",
+    "quoi": "Trouver l'homme, qui demande poliment qu'on ne marche pas où il a marché.",
+    "lieu": "z08_perches_sphaigne"
+   },
+   {
+    "titre": "Le sol qui flotte",
+    "quoi": "Lire les plantes : droséras au bord qui bouge, herbe raide sur le dur."
+   },
+   {
+    "titre": "La gaule",
+    "quoi": "Arracher une perche, sonder chaque pas, coucher des branches."
+   },
+   {
+    "titre": "Le ballot",
+    "quoi": "Il ne lâche pas le sien ; à deux avec le sac, ils s'enfoncent. Deux voyages, ou couper les bretelles."
+   },
+   {
+    "titre": "Les perches",
+    "quoi": "Replanter les trois sur le dur, à la lanterne."
+   }
+  ],
+  "issues": [
+   {
+    "id": "sauve",
+    "titre": "L'homme, puis le sac",
+    "comment": "Sortir l'homme, retourner chercher le sac, replanter les perches.",
+    "effets": [
+     {
+      "ecrit": "pt_perches",
+      "valeur": "sauve"
+     },
+     {
+      "ecrit": "ballot.soin",
+      "valeur": "soigne"
+     }
+    ],
+    "prix": "Une seconde traversée dans le noir sur un sol qui s'ouvre. En échange, du gros sel et une aiguille courbe, de quoi soigner le ballot.",
+    "suites": [
+     {
+      "ou": "dp.z06",
+      "quoi": "En pays rouge, la charrette du colporteur est à l'ombre : {colporteur_marais} reconnaît le vieux de loin et sort la bouilloire."
+     }
+    ],
+    "phrase_abel": "Le sac après."
+   },
+   {
+    "id": "sac_perdu",
+    "titre": "Les bretelles",
+    "comment": "Couper les bretelles et tirer l'homme seul.",
+    "effets": [
+     {
+      "ecrit": "pt_perches",
+      "valeur": "sac_perdu"
+     }
+    ],
+    "prix": "Tout son fonds, pris à crédit, reste dans la tourbe.",
+    "suites": [
+     {
+      "ou": "dp.z06",
+      "quoi": "À {lieu:relais}, {colporteur_marais} charge des sacs à la journée ; il a la marque du couteau sur une bretelle qui ne porte plus rien."
+     }
+    ],
+    "phrase_abel": "Lâche."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne descend pas",
+    "comment": "Regarder la lanterne du bord.",
+    "effets": [],
+    "prix": "La lanterne s'éteint.",
+    "suites": [
+     {
+      "ou": "dp.z08.perches",
+      "quoi": "Au jour, des empreintes remontent vers la route, sans le poids d'un ballot : il s'en est tiré seul."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "S'enfoncer soi-même : on se couche à plat, on lâche ce qu'on tient, on revient au bord ; le colporteur attend. {abel} ne meurt pas là.",
+  "recompense": "Du sel et une aiguille, pour qui retourne chercher le sac.",
+  "ce_que_le_monde_retient": [
+   "La variable pt_perches ; les perches droites ou de travers."
+  ],
+  "sauvegarde": "Reprise au bord de la tourbière."
+ }
+}

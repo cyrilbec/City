@@ -1,0 +1,231 @@
+{
+ "format": 1,
+ "id": "dp.z06.os",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z06",
+ "enfants": [],
+ "titre": "Le mauvais bout",
+ "resume": "Des savants se disputent un fémur long comme un homme, et personne ne sait le descendre jusqu'au chariot. Le vieux sait amarrer une charge. Il ne sait pas faire tenir un professeur tranquille.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_06",
+ "lieux": [
+  "z06_fouille_os"
+ ],
+ "personnages": [
+  "abel",
+  "professeur_fouilles",
+  "ouvrier_fouilles"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 15,
+  "trajet": "autour de la fouille, du gradin au chariot"
+ },
+ "sources": [
+  "bible, section 2 (un trappeur lit un os et amarre au cuir) ; section 11 (les dollars)",
+  "carte : z06_fouille_os (fémur de 1,8 m, plâtre et toile, trois savants et deux ouvriers)"
+ ],
+ "a_verifier": [
+  "Équipes des musées de l'Est dans ces couches vers 1926 ; maillot de toile et de plâtre pour le transport des fossiles.",
+  "Le cuir cru mouillé se rétracte en séchant."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Gradins d'argile, fémur, maillot de toile et de plâtre, perches de genévrier, souche à frein, chariot.",
+   "fait_quand": "Chaque état de la charge (nue, emmaillotée, brisée) se reconnaît de loin."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Trois savants dont un seul commande, deux ouvriers.",
+   "fait_quand": "Le professeur se reconnaît à son chapeau de toile."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Ligature au cuir, corde tournée autour de la souche, savant qui empoigne la corde.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Frein par nombre de tours, séchage du cuir, savant à occuper.",
+   "fait_quand": "La charge file, vient ou bloque sans jauge affichée."
+  },
+  {
+   "metier": "voix",
+   "quoi": "Ordres qui se coupent et se contredisent ; l'ouvrier en espagnol, sans sous-titre.",
+   "fait_quand": "On comprend l'ouvrier à ses mains."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Descendre l'os au chariot.",
+  "declencheur": {
+   "sorte": "parole",
+   "lieu": "z06_fouille_os",
+   "rayon_m": 40,
+   "detail": "Un homme en casque de toile sort de la tente et demande au passant s'il sait faire des nœuds."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des petits marteaux, puis trois voix qui crient des mots latins en même temps.",
+    "depuis": "le haut de la butte",
+    "portee_m": 150
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une longue chose blanche sur un gradin d'argile violette, et cinq hommes qui tournent autour.",
+    "depuis": "la piste",
+    "portee_m": 400
+   }
+  ],
+  "ce_qui_se_passe": "{professeur_fouilles.complet} paie pour que l'os arrive entier au chariot. {ouvrier_fouilles} sait comment faire et ne parle pas anglais ; le professeur ne sait pas et parle sans arrêt.",
+  "etapes_prevues": [
+   {
+    "titre": "L'embauche",
+    "quoi": "Six dollars la descente ; {ouvrier_fouilles} montre la toile, le plâtre et le cuir cru.",
+    "lieu": "z06_fouille_os"
+   },
+   {
+    "titre": "Le maillot",
+    "quoi": "Emmailloter entre deux perches et ligaturer au cuir mouillé, qui serre au soleil : sec, il flotte ; trop serré, le plâtre éclate.",
+    "lieu": "z06_fouille_os"
+   },
+   {
+    "titre": "La souche",
+    "quoi": "Freiner la corde sur une souche : sans tour, la charge file ; à trois tours elle bloque ; à deux, elle vient.",
+    "lieu": "z06_fouille_os"
+   },
+   {
+    "titre": "Le professeur",
+    "quoi": "À chaque gradin il ordonne le contraire et saisit la corde. Il faut lui donner à tenir : son chapeau, le niveau, le compte à voix haute.",
+    "lieu": "z06_fouille_os"
+   },
+   {
+    "titre": "Au chariot",
+    "quoi": "L'os est arrivé ; ce que le professeur appelle la hanche est le genou.",
+    "lieu": "z06_fouille_os"
+   }
+  ],
+  "issues": [
+   {
+    "id": "entier",
+    "titre": "D'une pièce",
+    "comment": "Amener la charge et ne rien dire du bout.",
+    "effets": [
+     {
+      "ecrit": "tr_os",
+      "valeur": "entier"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 6
+     }
+    ],
+    "prix": "Une demi-journée à entendre trois savants.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "À {lieu:gare}, un journal punaisé montre le professeur, un pied sur la caisse ; au bord de la photo, un feutre et deux mains sur une corde."
+     }
+    ],
+    "phrase_abel": "Tenez votre chapeau. À deux mains."
+   },
+   {
+    "id": "le_bout",
+    "titre": "Le bon bout",
+    "comment": "Montrer sur sa propre jambe quel bout de l'os est le genou.",
+    "effets": [
+     {
+      "ecrit": "tr_os",
+      "valeur": "le_bout"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 4
+     }
+    ],
+    "prix": "Deux dollars de moins, et le professeur ne lui adresse plus la parole ; les deux autres savants, si.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "Au quai, le plus jeune des savants, remercié, attend le train assis sur sa malle ; il tend son tabac au vieux."
+     }
+    ],
+    "phrase_abel": "Ça, c'est le genou. J'en ai dépouillé."
+   },
+   {
+    "id": "casse",
+    "titre": "En deux",
+    "comment": "Laisser filer la corde, ou ligaturer à sec.",
+    "effets": [
+     {
+      "ecrit": "tr_os",
+      "valeur": "casse"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 1
+     }
+    ],
+    "prix": "Un dollar pour la peine.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "Le journal annonce deux animaux nouveaux, découverts l'un à côté de l'autre."
+     }
+    ],
+    "phrase_abel": "Il était déjà vieux."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Pas son affaire",
+    "comment": "Refuser.",
+    "effets": [],
+    "prix": "Les savants s'y mettront eux-mêmes.",
+    "suites": [
+     {
+      "ou": "dp.z06.os",
+      "quoi": "Au passage suivant, l'os est toujours sur son gradin, sous une bâche ; on se parle par-dessus sans se regarder."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "jarres_vendues",
+    "si": {
+     "var": "tr_jarres",
+     "op": "=",
+     "valeur": "vendues"
+    },
+    "quoi": "Une des jarres de la falaise est sur la table pliante ; le professeur y tient ses crayons."
+   }
+  ],
+  "echec": "Une charge qui file se rattrape tant qu'une main reste sur la corde ; au pire, l'issue « En deux ».",
+  "recompense": "Des dollars, selon l'état de l'os.",
+  "ce_que_le_monde_retient": [
+   "La variable tr_os ; l'os au gradin ou parti."
+  ],
+  "sauvegarde": "Reprise à l'embauche, puis à chaque gradin."
+ }
+}

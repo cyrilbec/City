@@ -1,0 +1,202 @@
+{
+ "format": 1,
+ "id": "dp.z09.juge",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z09",
+ "enfants": [],
+ "titre": "Le juge du dimanche",
+ "resume": "Aux courses du dimanche, les deux camps ne s'entendent que sur un juge : un vieux qui ne connaît personne. L'un a maquillé sa jument, l'autre a truqué le portillon d'en face.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_09",
+ "lieux": [
+  "z09_piste_courses"
+ ],
+ "personnages": [
+  "abel",
+  "proprietaire_jument",
+  "cavalier_ranch"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 10,
+  "trajet": "sur la piste, des enclos à l'estrade"
+ },
+ "sources": [
+  "bible, section 2 (il ne ment pas sur une peau ; il se tait volontiers)",
+  "carte : z09_piste_courses (deux couloirs de 300 m, portillon, estrade du juge, ardoise des mises) ; ranch Lazy Spur (vachers noirs et mexicains payés au mois)"
+ ],
+ "a_verifier": [
+  "Courses de chevaux à deux couloirs dans les prairies cadiennes et créoles.",
+  "Maquillage d'un cheval au cirage pour le faire passer pour un autre."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Lisses blanches, portillons de planches, estrade, fil d'arrivée, ardoise, chariots.",
+   "fait_quand": "Le fil se voit de l'estrade et d'elle seule."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Deux chevaux au galop montés par des adultes, départ décalé, foule debout sur les chariots ; la marque qui coule avec la sueur.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "La propriétaire de la jument, le cavalier du ranch, la foule.",
+   "fait_quand": "Deux camps se distinguent sans couleurs d'équipe."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Garder l'œil sur le fil ; toucher le chanfrein laisse du noir sur le pouce ; comparer les empreintes.",
+   "fait_quand": "On peut voir chaque triche, ou aucune."
+  },
+  {
+   "metier": "voix",
+   "quoi": "Mises criées, disputes en trois langues.",
+   "fait_quand": "La foule change de ton à chaque révélation."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Dire qui a passé le premier.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z09_piste_courses",
+   "rayon_m": 120,
+   "detail": "Chariots en rond, mises à l'ardoise ; on se dispute sur qui jugera, puis on regarde arriver un inconnu."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Une foule, des sabots, et une voix qui crie les mises.",
+    "depuis": "la prairie",
+    "portee_m": 900
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Deux couloirs de terre battue entre des lisses blanches et une estrade vide.",
+    "depuis": "la route",
+    "portee_m": 500
+   }
+  ],
+  "ce_qui_se_passe": "{proprietaire_jument.complet} et {cavalier_ranch.complet}, qui a sa paie du mois sur l'ardoise, veulent un juge qui ne soit d'aucune paroisse. Trois dollars après la course.",
+  "etapes_prevues": [
+   {
+    "titre": "L'estrade",
+    "quoi": "Accepter de juger : on le désigne parce que personne ne le connaît.",
+    "lieu": "z09_piste_courses"
+   },
+   {
+    "titre": "Les bêtes",
+    "quoi": "Avant le départ, voir les chevaux de près : une liste au front qui sent le cirage ; au bord de la piste, des empreintes d'entraînement qui ne sont pas celles de cette jument-là."
+   },
+   {
+    "titre": "Le portillon",
+    "quoi": "Une ficelle retient un des deux battants le temps d'un souffle : la voir, la défaire, ou la laisser."
+   },
+   {
+    "titre": "Le fil",
+    "quoi": "Garder l'œil sur le fil tendu : les deux têtes passent à un doigt."
+   },
+   {
+    "titre": "La sueur",
+    "quoi": "Le cirage coule sur le chanfrein. Dire quoi, à qui, et quand."
+   }
+  ],
+  "issues": [
+   {
+    "id": "premier",
+    "titre": "Le nez qui a passé",
+    "comment": "Nommer la tête qui a franchi le fil, et rien d'autre.",
+    "effets": [
+     {
+      "ecrit": "pf_juge",
+      "valeur": "premier"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 3
+     }
+    ],
+    "prix": "Une heure plus tard le cirage a coulé, et le camp perdant se rappelle la figure du juge.",
+    "suites": [
+     {
+      "ou": "dp.z09.juge",
+      "quoi": "Au passage suivant on court toujours, et on lui tourne le dos."
+     }
+    ],
+    "phrase_abel": "Le nez qu'a passé, il a passé."
+   },
+   {
+    "id": "denonce",
+    "titre": "Le pouce noir",
+    "comment": "Montrer son pouce à la foule.",
+    "effets": [
+     {
+      "ecrit": "pf_juge",
+      "valeur": "denonce"
+     }
+    ],
+    "prix": "Les deux camps lui courent après, le perdant parce qu'il a perdu, le gagnant parce qu'il n'a plus gagné. Le juge s'en va sans ses trois dollars.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "Au quai, un homme le montre à un autre en levant un pouce, et les deux rient."
+     }
+    ],
+    "phrase_abel": "Elle déteint."
+   },
+   {
+    "id": "les_deux",
+    "titre": "Les deux",
+    "comment": "Montrer le cirage, puis la ficelle.",
+    "effets": [
+     {
+      "ecrit": "pf_juge",
+      "valeur": "les_deux"
+     }
+    ],
+    "prix": "Les mises sont rendues et personne ne le remercie. Le cavalier retrouve sa paie ; il ne le dira pas.",
+    "suites": [
+     {
+      "ou": "dp.z09.juge",
+      "quoi": "Au passage suivant, le juge est le barbier, qui se fait payer d'avance."
+     }
+    ],
+    "phrase_abel": "Rendez à chacun."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Qu'ils jugent entre eux",
+    "comment": "Refuser l'estrade.",
+    "effets": [],
+    "prix": "La course se court, se dispute et se recourt."
+   }
+  ],
+  "variantes": [],
+  "echec": "Un fil qu'on n'a pas regardé : on demande de recourir, et les deux camps trichent encore, autrement.",
+  "recompense": "Trois dollars, si le juge reste assez longtemps pour les toucher.",
+  "ce_que_le_monde_retient": [
+   "La variable pf_juge."
+  ],
+  "sauvegarde": "Reprise à l'estrade."
+ }
+}

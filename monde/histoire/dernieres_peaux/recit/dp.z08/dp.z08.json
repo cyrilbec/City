@@ -4,20 +4,35 @@
  "niveau": "chapitre",
  "sorte": "zone_libre",
  "parent": "dp",
- "enfants": [],
+ "enfants": [
+  "dp.z08.truie",
+  "dp.z08.godets",
+  "dp.z08.perches"
+ ],
  "titre": "Hors du fil : Pinèdes et tourbières",
- "resume": "Ce que la zone offre hors du fil principal : 2 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
-  "Écrire les 2 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_08",
- "lieux": [],
+ "lieux": [
+  "z08_parc_porcs",
+  "z08_pins_a_godets",
+  "f08_02",
+  "z08_perches_sphaigne"
+ ],
  "personnages": [
-  "abel"
+  "abel",
+  "voisine_chant",
+  "voisine_marmite",
+  "gemmeur",
+  "vieux_manchot",
+  "chef_gemme",
+  "colporteur_marais"
  ],
  "conditions": [],
  "effets": [],

@@ -1,0 +1,232 @@
+{
+ "format": 1,
+ "id": "dp.z09.aviateur",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z09",
+ "enfants": [],
+ "titre": "L'aile recousue",
+ "resume": "Une grue a crevé la toile du biplan d'un aviateur qui vend des baptêmes de l'air. Le vieux sait coudre pour que cela tienne ; on lui offre le ciel, à condition de laisser quelque chose à terre.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence.",
+  "Une fois aviateur_poste au registre : ajouter la condition « vivant » (tué au courrier des Terres rouges, la quête ne se joue pas)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_09",
+ "lieux": [
+  "z09_champ_aviateur"
+ ],
+ "personnages": [
+  "abel",
+  "aviateur_poste"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "une_journee_par_lieu",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 15,
+  "trajet": "au pré ; le vol se regarde, il ne se pilote pas"
+ },
+ "sources": [
+  "bible, section 2 (le travail des mains) ; section 3 (le ballot qu'on ne quitte pas)",
+  "carte : z09_champ_aviateur (biplan entoilé, pancarte des baptêmes de l'air) ; z09_danse_grues"
+ ],
+ "a_verifier": [
+  "Aviateurs ambulants et baptêmes de l'air au milieu des années 1920 ; prix d'un vol.",
+  "Réparation d'un entoilage : point de couture croisé et enduit ; ce qu'un biplan de l'époque emporte en plus d'un passager."
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Biplan jaune entoilé, accroc, bidon servant d'escabeau, aiguille courbe, pot d'enduit.",
+   "fait_quand": "L'accroc et la reprise se lisent en gros plan ; biplan en quatre passes."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Coudre à points serrés, tendre, taper de l'ongle ; décollage, virage.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Tension de la couture ; vol court sur trajet fixe, regard libre.",
+   "fait_quand": "Trop tendu, la toile se fend à côté."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La zone vue de haut : damier des rizières, fleuve, fumées de la ville au loin.",
+   "fait_quand": "Rien ne manque ni ne clignote vu d'en haut ; c'est le poste le plus cher."
+  },
+  {
+   "metier": "son",
+   "quoi": "Moteur, vent, toile qui bat puis sonne.",
+   "fait_quand": "La bonne couture s'entend."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Recoudre l'aile.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z09_champ_aviateur",
+   "rayon_m": 150,
+   "detail": "Un homme debout sur un bidon, sous l'aile basse, se pique les doigts et perd son fil."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un moteur qui tourne, puis s'arrête net.",
+    "depuis": "la prairie",
+    "portee_m": 1200
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Du jaune vif au milieu de l'herbe et une manche à air.",
+    "depuis": "la route",
+    "portee_m": 900
+   }
+  ],
+  "ce_qui_se_passe": "{aviateur_poste.complet} coud mal et le sait. Il n'a pas un sou et propose un baptême de l'air contre l'ouvrage. Le ballot pèse autant qu'un second passager.",
+  "etapes_prevues": [
+   {
+    "titre": "La toile",
+    "quoi": "Voir l'accroc et la couture d'avant, qui bâille.",
+    "lieu": "z09_champ_aviateur"
+   },
+   {
+    "titre": "Le point",
+    "quoi": "Coudre croisé, serré juste : trop tendu la toile se fend à côté, trop lâche elle bat."
+   },
+   {
+    "titre": "L'enduit",
+    "quoi": "Passer l'enduit, attendre, taper de l'ongle : la toile doit sonner."
+   },
+   {
+    "titre": "Le poids",
+    "quoi": "Laisser le ballot dans l'herbe, ou le garder et voler court, ou prendre l'argent."
+   },
+   {
+    "titre": "Là-haut",
+    "quoi": "Le damier des champs, le fleuve et, selon le choix, la fumée de la ville au sud."
+   }
+  ],
+  "issues": [
+   {
+    "id": "vol_sans",
+    "titre": "Le ballot dans l'herbe",
+    "comment": "Le nouer à sa façon sous la tente et monter.",
+    "effets": [
+     {
+      "ecrit": "pf_aviateur",
+      "valeur": "vol_sans"
+     }
+    ],
+    "prix": "Tout le temps du vol, il cherche le point sombre dans l'herbe. Il voit le fleuve et les fumées de la ville.",
+    "suites": [
+     {
+      "ou": "dp.z12",
+      "quoi": "Sur la levée, le biplan jaune passe bas et bat des ailes."
+     }
+    ],
+    "phrase_abel": "Touche à rien."
+   },
+   {
+    "id": "vol_avec",
+    "titre": "Sur les genoux",
+    "comment": "Monter avec le ballot.",
+    "effets": [
+     {
+      "ecrit": "pf_aviateur",
+      "valeur": "vol_avec"
+     }
+    ],
+    "prix": "Trop lourd : l'avion rase la haie, fait un tour et se pose. On ne voit que la prairie.",
+    "suites": [
+     {
+      "ou": "dp.z09.aviateur",
+      "quoi": "Au passage suivant, l'aviateur fait semblant de vérifier son moteur."
+     }
+    ],
+    "phrase_abel": "Où je vais, elles vont."
+   },
+   {
+    "id": "dollars",
+    "titre": "En argent",
+    "comment": "Demander des dollars et attendre les premiers clients.",
+    "effets": [
+     {
+      "ecrit": "pf_aviateur",
+      "valeur": "dollars"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 5
+     }
+    ],
+    "prix": "Il ne quittera jamais le sol.",
+    "suites": [
+     {
+      "ou": "dp.z09.aviateur",
+      "quoi": "Au passage suivant, la pièce neuve tient et la file est longue."
+     }
+    ],
+    "phrase_abel": "J'ai des pieds."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il regarde",
+    "comment": "Ne pas offrir son fil.",
+    "effets": [],
+    "prix": "L'aviateur recoud lui-même.",
+    "suites": [
+     {
+      "ou": "dp.z09.aviateur",
+      "quoi": "Au passage suivant, la toile bat toujours et la pancarte annonce un prix plus bas."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "lettre_gardee",
+    "si": {
+     "var": "tr_courrier",
+     "op": "=",
+     "valeur": "gardee"
+    },
+    "quoi": "C'est l'aviateur de la poste. Il a perdu sa tournée pour une lettre manquante et le dit sans savoir qui l'a. {abel} enfile son aiguille."
+   },
+   {
+    "id": "retrouve",
+    "si": {
+     "var": "tr_courrier",
+     "op": "dans",
+     "valeur": [
+      "rendu",
+      "en_main"
+     ]
+    },
+    "quoi": "C'est l'aviateur de la poste. Il lui serre la main : la compagnie l'a gardé, et ceci est son congé."
+   }
+  ],
+  "echec": "Une couture trop lâche se découd au point fixe : on recommence.",
+  "recompense": "Un vol, long ou court, ou cinq dollars.",
+  "ce_que_le_monde_retient": [
+   "La variable pf_aviateur ; après « Le ballot dans l'herbe », les lieux vus d'en haut sont connus."
+  ],
+  "sauvegarde": "Reprise à la toile, puis avant le vol."
+ }
+}

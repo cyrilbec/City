@@ -1,0 +1,246 @@
+{
+ "format": 1,
+ "id": "dp.z08.truie",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z08",
+ "enfants": [],
+ "titre": "La truie aux deux marques",
+ "resume": "Deux voisines se disputent une truie dont l'oreille porte leurs deux marques, l'une taillée sur l'autre. On demande à l'étranger de trancher : il ne connaît personne, et il sait appeler les bêtes.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_08",
+ "lieux": [
+  "z08_parc_porcs"
+ ],
+ "personnages": [
+  "abel",
+  "voisine_chant",
+  "voisine_marmite"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas",
+  "soir_de_violence"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "du parc à la lisière, sur les deux sentiers"
+ },
+ "sources": [
+  "bible, section 2 (l'homme connaît les bêtes et ne ment pas sur une peau) ; section 6 (le sifflet, « Pas ce soir »)",
+  "carte : z08_parc_porcs (panneau des marques d'oreille, appel chanté et maïs, porcs en liberté)"
+ ],
+ "a_verifier": [
+  "Porcs en liberté dans les pinèdes et marques d'oreille déclarées au greffe du comté.",
+  "Appels de porcs propres à chaque famille."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Parc de perches, auge en tronc, panneau des marques.",
+   "fait_quand": "Les deux marques du panneau se retrouvent sur l'oreille en gros plan."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Truie qui hume, hésite, tourne, puis suit un homme ; porcelets.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Deux femmes d'âge, tablier et bottes ; la truie et son oreille en trois plaies d'époques différentes.",
+   "fait_quand": "On lit la vieille déchirure sous les deux encoches."
+  },
+  {
+   "metier": "son",
+   "quoi": "Appel chanté, marmite à la louche, sifflement de gorge, grognements.",
+   "fait_quand": "Chaque appel se reconnaît à cent mètres."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "L'odeur du maïs portée par le vent l'emporte sur le son ; la truie qui suit jusqu'au camp.",
+   "fait_quand": "Le joueur gagne en choisissant sa place, pas en appuyant plus fort."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Dire à qui est la truie.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z08_parc_porcs",
+   "rayon_m": 60,
+   "detail": "Au matin, deux femmes tiennent la même truie, chacune par une oreille."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un appel chanté, puis une marmite frappée, puis les deux en même temps.",
+    "depuis": "le chemin sableux",
+    "portee_m": 500
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Deux femmes qui montrent du doigt le panneau des marques, puis l'oreille.",
+    "depuis": "la clôture",
+    "portee_m": 80
+   }
+  ],
+  "ce_qui_se_passe": "{voisine_chant.complet} et {voisine_marmite.complet} ont chacune retaillé la marque par-dessus celle de l'autre. Sous les deux, une vieille déchirure de chien. Elles ne veulent pas d'un juge du comté : elles veulent un homme qui n'est d'ici pour personne.",
+  "etapes_prevues": [
+   {
+    "titre": "Le panneau",
+    "quoi": "Une fourche pour l'une, une demi-lune pour l'autre ; sur la bête, les deux se mordent.",
+    "lieu": "z08_parc_porcs"
+   },
+   {
+    "titre": "L'oreille",
+    "quoi": "Gratter la boue : dessous, une déchirure cicatrisée avant les deux encoches."
+   },
+   {
+    "titre": "Les appels",
+    "quoi": "Se faire montrer chaque appel : l'une chante, l'autre frappe sa marmite. Le sien est un sifflement de gorge."
+   },
+   {
+    "titre": "Le jugement",
+    "quoi": "Une femme au bout de chaque sentier. Choisir où se tenir par rapport au vent et ce qu'on a dans la main : la truie va au maïs qu'elle sent avant l'appel qu'elle entend."
+   },
+   {
+    "titre": "Après",
+    "quoi": "Rendre, garder ou dire ce qu'on a vu."
+   }
+  ],
+  "issues": [
+   {
+    "id": "chant",
+    "titre": "À celle qui chante",
+    "comment": "Se placer pour que le vent porte le maïs de la chanteuse.",
+    "effets": [
+     {
+      "ecrit": "pt_truie",
+      "valeur": "chant"
+     }
+    ],
+    "prix": "L'autre dit qu'on a choisi son côté du vent. Elle a raison. Un morceau de lard salé pour la peine.",
+    "suites": [
+     {
+      "ou": "dp.z08.truie",
+      "quoi": "Au passage suivant, la marmite sonne toujours à l'aube, du côté de la forêt."
+     }
+    ],
+    "phrase_abel": "Elle est venue."
+   },
+   {
+    "id": "marmite",
+    "titre": "À celle qui frappe",
+    "comment": "Se placer pour que le vent porte le maïs de l'autre.",
+    "effets": [
+     {
+      "ecrit": "pt_truie",
+      "valeur": "marmite"
+     }
+    ],
+    "prix": "La chanteuse ne chante plus devant lui. Une poche de grain grillé pour la peine.",
+    "suites": [
+     {
+      "ou": "dp.z08.truie",
+      "quoi": "Au passage suivant, on chante à la lisière, longtemps, et rien ne vient."
+     }
+    ],
+    "phrase_abel": "Elle aime la marmite."
+   },
+   {
+    "id": "suit",
+    "titre": "Elle le suit",
+    "comment": "Siffler.",
+    "si": {
+     "tous": [
+      {
+       "var": "camp.siffle",
+       "op": "=",
+       "valeur": true
+      },
+      {
+       "var": "camp.soir_de_violence",
+       "op": "=",
+       "valeur": false
+      }
+     ]
+    },
+    "effets": [
+     {
+      "ecrit": "pt_truie",
+      "valeur": "suit"
+     },
+     {
+      "ecrit": "ballot.soin",
+      "valeur": "neglige"
+     }
+    ],
+    "prix": "Elle le suit jusqu'au camp et mâche un coin de la toile du ballot. Il faut la ramener, et recoudre.",
+    "suites": [
+     {
+      "ou": "dp.z09",
+      "quoi": "Sur la prairie, au four à pain, on raconte qu'un vieux des montagnes a volé une truie en sifflant, et qu'elle ne s'en est pas plainte."
+     }
+    ],
+    "phrase_abel": "Va-t'en."
+   },
+   {
+    "id": "a_personne",
+    "titre": "À personne",
+    "comment": "Montrer la déchirure sous les deux marques.",
+    "effets": [
+     {
+      "ecrit": "pt_truie",
+      "valeur": "a_personne"
+     }
+    ],
+    "prix": "Pour la première fois depuis des années les deux femmes sont d'accord : c'est un imbécile.",
+    "suites": [
+     {
+      "ou": "dp.z08.truie",
+      "quoi": "Au passage suivant, la truie passe d'un enclos à l'autre et les deux voisines ne se parlent toujours pas."
+     }
+    ],
+    "phrase_abel": "C'est un chien qui l'a marquée le premier."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne s'en mêle pas",
+    "comment": "Refuser.",
+    "effets": [],
+    "prix": "Elles tirent toujours chacune sur une oreille."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "soir_sans_sifflet",
+    "si": {
+     "var": "camp.soir_de_violence",
+     "op": "=",
+     "valeur": true
+    },
+    "quoi": "Il ne siffle pas : l'issue « Elle le suit » n'est pas offerte."
+   }
+  ],
+  "echec": "Aucun. Une truie qui s'enfuit revient au maïs le lendemain.",
+  "recompense": "Un peu de lard ou de grain, selon la gagnante.",
+  "ce_que_le_monde_retient": [
+   "La variable pt_truie ; la toile mâchée se voit sur le ballot jusqu'au prochain soin."
+  ],
+  "sauvegarde": "Reprise au parc, puis avant le jugement."
+ }
+}

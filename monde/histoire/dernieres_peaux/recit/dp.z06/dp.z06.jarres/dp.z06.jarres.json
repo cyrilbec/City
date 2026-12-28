@@ -1,0 +1,229 @@
+{
+ "format": 1,
+ "id": "dp.z06.jarres",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z06",
+ "enfants": [],
+ "titre": "Les jarres de la falaise",
+ "resume": "Un éleveur endetté veut descendre les jarres d'un grenier ancien, dans la falaise, pour les vendre à la fouille. Un vieux du bourg est venu à pied lui demander de les laisser.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence.",
+  "Une fois professeur_fouilles au registre : variante si le professeur est mort (la fouille a plié ; le chef de gare achète pour elle, au même prix)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_06",
+ "lieux": [
+  "z06_greniers_anciens",
+  "f06_05",
+  "z06_bourg_adobe"
+ ],
+ "personnages": [
+  "abel",
+  "berger_greniers",
+  "vieux_du_canal"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "à pied, de la piste au pied de la falaise, puis l'escalade jusqu'à la niche"
+ },
+ "sources": [
+  "bible, section 2 (chasseur de plumes : il a pris dans des nids) ; section 11 (les dollars vont à la boîte à tabac)",
+  "carte : z06_greniers_anciens ; f06_05 (éleveurs anglophones hypothéqués) ; z06_bourg_adobe ; z06_fouille_os"
+ ],
+ "a_verifier": [
+  "Fouille et vente d'objets anciens en 1926 : permis exigé sur les terres fédérales (Antiquities Act de 1906) ; statut des terres à cet endroit.",
+  "Greniers maçonnés à la boue dans les falaises du Sud-Ouest : jarres scellées, épis conservés.",
+  "Ce qu'une équipe de musée payait une jarre ancienne à un paysan."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "La niche du grenier : enduit de boue avec des empreintes de doigts, quatre jarres, épis secs ; la corde râpée et le seau.",
+   "fait_quand": "La niche se lit d'en bas et l'enduit se referme sans couture visible."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Escalade par prises tâtées, jarre descendue au bout de la corde, enduit refait à la main.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "L'éleveur, lourd, les paumes brûlées ; le vieux du bourg, venu à pied.",
+   "fait_quand": "Aucun des deux n'a l'air d'avoir tort."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "La corde : tenir, laisser filer, reprendre ; jarre qui cogne la paroi.",
+   "fait_quand": "Une jarre lâchée trop vite se fêle."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Décider de ce qui descend de la falaise.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z06_greniers_anciens",
+   "rayon_m": 60,
+   "detail": "Au pied de la falaise, un homme descend le long d'une corde en jurant contre le rocher."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une corde neuve pend d'une niche à mi-falaise ; un seau vide s'y balance.",
+    "depuis": "la piste sous la falaise",
+    "portee_m": 300
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un homme parle tout seul, très fort, à un rocher.",
+    "depuis": "le fond du vallon",
+    "portee_m": 80
+   }
+  ],
+  "ce_qui_se_passe": "{berger_greniers.complet} doit à la banque et a trouvé de quoi payer au fond d'une niche. Il est trop lourd pour la corde ; {abel} monte à sa place. {vieux_du_canal} arrive quand la première jarre est au bord.",
+  "etapes_prevues": [
+   {
+    "titre": "La corde",
+    "quoi": "Au pied : la corde s'use sur l'arête, l'homme a les paumes à vif et demande qu'on monte pour lui.",
+    "lieu": "z06_greniers_anciens"
+   },
+   {
+    "titre": "La paroi",
+    "quoi": "Monter en tâtant les prises, glisser une toile sous la corde à l'arête.",
+    "lieu": "z06_greniers_anciens"
+   },
+   {
+    "titre": "Le grenier",
+    "quoi": "Des épis durs comme du bois, quatre jarres scellées, des doigts dans l'enduit. Pas un os.",
+    "lieu": "z06_greniers_anciens"
+   },
+   {
+    "titre": "Le vieux",
+    "quoi": "{vieux_du_canal} est venu à pied {de lieu:z06_bourg_adobe} : ce maïs a été gardé pour une année sans eau. Il ne menace pas, il s'assoit."
+   },
+   {
+    "titre": "La corde en main",
+    "quoi": "En haut, avec les deux hommes en bas : descendre tout, une seule, ou refermer.",
+    "lieu": "z06_greniers_anciens"
+   }
+  ],
+  "dilemme": "Descendre les jarres : la ferme {de berger_greniers.famille} tient une saison de plus et le grenier que le vieux gardait est vide. Les laisser : l'éleveur vend ses bêtes et s'en va.",
+  "issues": [
+   {
+    "id": "vendues",
+    "titre": "Les jarres descendent",
+    "comment": "Descendre les quatre jarres, une par une.",
+    "effets": [
+     {
+      "ecrit": "tr_jarres",
+      "valeur": "vendues"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 8
+     }
+    ],
+    "prix": "Le vieux se lève et repart sans saluer ; au bourg, plus personne ne tend la louche à {abel}.",
+    "suites": [
+     {
+      "ou": "dp.c5.6",
+      "quoi": "Au quai de {lieu:gare}, une caisse marquée au pochoir pour un musée de l'Est attend le train ; de la paille sort entre les planches."
+     },
+     {
+      "ou": "dp.z06.jarres",
+      "quoi": "Au passage suivant, la niche est vide et {berger_greniers} refait sa clôture."
+     }
+    ],
+    "phrase_abel": "Tiens la corde."
+   },
+   {
+    "id": "scellees",
+    "titre": "Le grenier refermé",
+    "comment": "Refaire l'enduit de boue sur la niche et redescendre les mains vides.",
+    "effets": [
+     {
+      "ecrit": "tr_jarres",
+      "valeur": "scellees"
+     }
+    ],
+    "prix": "Pas un dollar. L'éleveur vend ses bêtes pour la banque. Le vieux met dans la poche {de abel} une poignée de grains bleus, sans un mot.",
+    "suites": [
+     {
+      "ou": "dp.z09",
+      "quoi": "Sur la prairie, un chariot chargé d'un poêle et d'un lit de fer descend la route ; {berger_greniers} fait un signe de tête sans s'arrêter."
+     }
+    ],
+    "phrase_abel": "C'est pas à moi."
+   },
+   {
+    "id": "partagee",
+    "titre": "Une seule",
+    "comment": "Demander au vieux laquelle peut partir, et ne descendre que celle-là.",
+    "effets": [
+     {
+      "ecrit": "tr_jarres",
+      "valeur": "partagee"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 2
+     }
+    ],
+    "prix": "Le vieux désigne la fêlée. La somme ne couvre pas la banque, et une jarre est partie.",
+    "suites": [
+     {
+      "ou": "dp.z06.jarres",
+      "quoi": "Au bourg, {vieux_du_canal} rend le salut, pas davantage ; chez l'éleveur, une pancarte « à vendre » est clouée à l'éolienne."
+     }
+    ],
+    "phrase_abel": "Une. C'est lui qui dit."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne monte pas",
+    "comment": "Passer son chemin.",
+    "effets": [],
+    "prix": "L'éleveur montera seul, sur la même corde.",
+    "suites": [
+     {
+      "ou": "dp.z06.jarres",
+      "quoi": "Au passage suivant, la corde pend, rompue à mi-hauteur ; l'homme a le bras en écharpe et une seule jarre, cassée."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "os_descendu",
+    "si": {
+     "var": "tr_os",
+     "op": "!=",
+     "valeur": "non_fait"
+    },
+    "quoi": "L'acheteur de la fouille est déjà connu : l'éleveur dit que « le professeur au chapeau » paie comptant."
+   }
+  ],
+  "echec": "Aucun. Une jarre lâchée se brise et ne compte plus ; le reste demeure possible.",
+  "recompense": "Des dollars dans la boîte à tabac, ou une poignée de maïs.",
+  "ce_que_le_monde_retient": [
+   "La variable tr_jarres ; la niche vide, rebouchée ou intacte."
+  ],
+  "sauvegarde": "Reprise au pied de la falaise, puis en haut, avant le choix."
+ }
+}

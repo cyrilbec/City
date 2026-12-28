@@ -1,0 +1,251 @@
+{
+ "format": 1,
+ "lot": "zone_09",
+ "demandes": [
+  {
+   "id": "perso_vieux_canardiere",
+   "registre": "personnages",
+   "pour": "dp.z09.canardiere",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "vieux_canardiere",
+    "nom": "Alcide Hébert",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Vieux fermier cadien qui a connu le père {de abel} et l'a vu chasser pour le marché.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.canardiere",
+    "premiere": "dp.z09.canardiere",
+    "prenom": "Alcide",
+    "famille": "Hébert"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_proprietaire_jument",
+   "registre": "personnages",
+   "pour": "dp.z09.juge",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "proprietaire_jument",
+    "nom": "Vernice Arceneaux",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Créole noire francophone ; fait courir sa jument le dimanche.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.juge",
+    "premiere": "dp.z09.juge",
+    "prenom": "Vernice",
+    "famille": "Arceneaux"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_cavalier_ranch",
+   "registre": "personnages",
+   "pour": "dp.z09.juge",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "cavalier_ranch",
+    "nom": "Refugio Cantú",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Vacher mexicain du ranch Lazy Spur ; monte et parie sa paie.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.juge",
+    "premiere": "dp.z09.juge",
+    "prenom": "Refugio",
+    "famille": "Cantú"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f09_02",
+   "registre": "lieux",
+   "pour": "dp.z09.canardiere",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f09_02",
+    "nom": "Windpump Place",
+    "zone": 9,
+    "carte": "villages",
+    "sequences": [
+     "dp.z09.canardiere"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z09_platin_canards",
+   "registre": "lieux",
+   "pour": "dp.z09.canardiere",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z09_platin_canards",
+    "nom": "Round Duck Slough",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.canardiere"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z09_piste_courses",
+   "registre": "lieux",
+   "pour": "dp.z09.juge",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z09_piste_courses",
+    "nom": "Sunday Straightaway",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.juge"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z09_champ_aviateur",
+   "registre": "lieux",
+   "pour": "dp.z09.aviateur",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z09_champ_aviateur",
+    "nom": "Canvas Bird Field",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.aviateur"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pf_canardiere",
+   "registre": "variables",
+   "pour": "dp.z09.canardiere",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pf_canardiere",
+    "sorte": "choix",
+    "quoi": "Quête « Le gros fusil » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "tiree",
+     "bruit",
+     "semence",
+     "noyee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pf_juge",
+   "registre": "variables",
+   "pour": "dp.z09.juge",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pf_juge",
+    "sorte": "choix",
+    "quoi": "Quête « Le juge du dimanche » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "premier",
+     "denonce",
+     "les_deux"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_pf_aviateur",
+   "registre": "variables",
+   "pour": "dp.z09.aviateur",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "pf_aviateur",
+    "sorte": "choix",
+    "quoi": "Quête « L'aile recousue » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "vol_sans",
+     "vol_avec",
+     "dollars"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_semence_riz",
+   "registre": "economie",
+   "pour": "dp.z09.canardiere",
+   "motif": "Coût facultatif : offert seulement si l'année est au ballot (condition sur l'issue).",
+   "entree": {
+    "sequence": "dp.z09.canardiere",
+    "mouvements": [
+     {
+      "id": "semence_riz",
+      "quoi": "l'année de {g:annee-6} cédée pour la graine de riz",
+      "courantes": 0,
+      "annees": -1,
+      "peaux": [
+       "peau_1920"
+      ],
+      "sort": "vendue",
+      "si_peau_sortie": "L'issue « Une année pour la semence » n'est pas offerte."
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_canardiere_bal",
+   "registre": "suite",
+   "pour": "dp.z09.canardiere",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.c5.4",
+    "quoi": "Si pf_canardiere vaut « tiree » : une question à voix basse sur ce qu'il faisait tomber d'un coup. « noyee » : le vieux change de table."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_juge_gare",
+   "registre": "suite",
+   "pour": "dp.z09.juge",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.c5.6",
+    "quoi": "Si pf_juge vaut « denonce » : un homme lève un pouce en le montrant, et rit."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_aviateur_levee",
+   "registre": "suite",
+   "pour": "dp.z09.aviateur",
+   "motif": "Ce lot ne peut pas écrire dans ce nœud ; la suite de la quête s'y voit.",
+   "entree": {
+    "a": "dp.z12",
+    "quoi": "Si pf_aviateur vaut « vol_sans » : le biplan jaune passe bas sur la levée et bat des ailes."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}
