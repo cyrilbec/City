@@ -303,18 +303,49 @@ class Relief:
             R = p["rayon"]
             x, y = p["xy"]
             f, X, Y = s.boite(x - R * 1.7, y - R * 1.7, x + R * 1.7, y + R * 1.7)
-            gx, gy = X + fbm(X, Y, R * 0.7, 4, 0.55, 800 + n) * R * 0.16 - x, Y + fbm(X, Y, R * 0.7, 4, 0.55, 840 + n) * R * 0.16 - y
-            th, d = np.arctan2(gy, gx), np.hypot(gx, gy)
-            na, ph = p.get("aretes", 4), n * 1.7
-            ar = 1 - np.abs(np.sin(na * th / 2 + ph + np.sin(th * 2 + n) * 0.35 + d / R * 0.6))              # 1 sur l'arête, vive
-            q = np.clip(d / (R * (0.78 + 0.72 * ar ** 1.3)), 0, 1)
             z0 = ndi.gaussian_filter(s.h[f], R / s.P * 0.28)
+            d = np.hypot(X - x, Y - y)
             anneau = lisse(1.35, 1.0, d / R) * lisse(0.55, 0.9, d / R)
             zb = float((z0 * anneau).sum() / anneau.sum()) * 0.5 + 0.5 * z0                                     # le pied suit les alentours, pas la bosse
             H = p["z"] - zb
-            c = zb + H * (1 - q) ** p.get("creux", 2.0)
+            # un massif, pas un cône : la cime, puis des épaules et des sommets secondaires échelonnés sur ses arêtes
+            grand = R >= 420
+            r_ = np.random.default_rng(4100 + n)
+            cap = r_.uniform(0, math.pi)
+            cimes = [(x, y, R, 1.0, n)]
+            if grand:
+                for k, (loin, haut) in enumerate(((0.46, 0.60), (0.58, 0.50), (0.74, 0.40), (0.64, 0.33))):
+                    a_ = cap + (0, math.pi, 0.25, 1.65)[k] + r_.normal(0, 0.22)
+                    cimes.append((x + math.cos(a_) * R * loin, y + math.sin(a_) * R * loin, R * r_.uniform(0.50, 0.66), haut * r_.uniform(0.93, 1.05), n + 31 * (k + 1)))
+            c, q = None, None
+            for x_, y_, R_, part, g_ in cimes:
+                gx, gy = X + fbm(X, Y, R_ * 0.7, 4, 0.55, 800 + g_) * R_ * 0.16 - x_, Y + fbm(X, Y, R_ * 0.7, 4, 0.55, 840 + g_) * R_ * 0.16 - y_
+                if grand:                                                      # allongé dans le sens du massif ; une face tombe, l'autre s'étale
+                    u, v = gx * math.cos(cap) + gy * math.sin(cap), -gx * math.sin(cap) + gy * math.cos(cap)
+                    gx, gy = u / 1.16, v * np.where(v > 0, 1.12, 0.88)
+                th, d = np.arctan2(gy, gx), np.hypot(gx, gy)
+                na, ph = p.get("aretes", 4), g_ * 1.7
+                ar = 1 - np.abs(np.sin(na * th / 2 + ph + np.sin(th * 2 + g_) * 0.35 + d / R_ * 0.6))          # 1 sur l'arête, vive
+                q_ = np.clip(d / (R_ * (0.78 + 0.72 * ar ** 1.3)), 0, 1)
+                c_ = H * part * (1 - q_) ** p.get("creux", 2.0)
+                if grand:                                                      # l'arête monte par ressauts : brèches et gendarmes
+                    c_ = c_ + np.maximum(H, 0) * part * 0.05 * ar ** 3 * fbm(X, Y, R_ * 0.17, 3, 0.55, 860 + g_) * lisse(0.03, 0.15, q_) * lisse(0.9, 0.5, q_)
+                k_ = 0.07 * np.maximum(H, 1.0)
+                if c is None:
+                    c, q = c_, q_
+                else:                                                          # réunion adoucie : des cols, pas des plis
+                    e = np.clip(0.5 + (c_ - c) / (2 * k_), 0, 1)
+                    c, q = c + (c_ - c) * e + k_ * e * (1 - e) * lisse(0.02, 0.2, np.minimum(q, 1.0)), np.minimum(q, q_)
+            c = zb + c
             c += (cretes(X, Y, R * 0.22, 5, 880 + n, 1.3) - 0.45) * 0.085 * np.maximum(H, 0) * lisse(1.0, 0.6, q) * lisse(0.02, 0.2, q)
             neuf = s.h[f] + (c - s.h[f]) * np.where(c > s.h[f], lisse(1.0, 0.75, q), lisse(0.95, 0.35, q))
+            eau_ = ~s.sec[f] & (s.c.genre[f] != 1)
+            if grand and eau_.any():                                           # au bord d'un lac : une grève, un éboulis, puis la face ; jamais un mur dans l'eau
+                dl, (ii, jj) = ndi.distance_transform_edt(~eau_, return_indices=True)
+                dl = np.maximum(ndi.gaussian_filter((dl * s.P).astype(np.float32), 2) + fbm(X, Y, 180, 3, 0.5, 745) * 30 * lisse(20, 120, dl * s.P), 0)
+                lim = np.nan_to_num(s.c.eau[f])[ii, jj] + 1 + 0.12 * np.minimum(dl, 30) + 0.62 * np.clip(dl - 30, 0, 110) + 1.35 * np.maximum(dl - 140, 0)
+                lim += (cretes(X, Y, 190, 4, 746, 1.2) - 0.45) * np.minimum(dl * 0.3, 70)
+                neuf = np.where(dl < 700, np.minimum(neuf, np.maximum(lim, np.minimum(s.h[f], lim + 20))), neuf)
             libre = lisse(15, 130, ndi.distance_transform_edt(s.fond[f] < 0.4) * s.P)
             s.site(f, neuf, libre * lisse(1.0, 0.94, q))
         note("pics")
@@ -498,6 +529,30 @@ class Relief:
         s.h[f] = np.where(s.sec[f], h + (neuf - h) * r * lisse(0.12, 0.4, ndi.maximum_filter(g, 11)), h)
         note("parois des terres rouges")
 
+    def cote_haute(s):
+        """Versant de la mer sous les hautes montagnes : une grève, un talus, puis un flanc à éperons et ravins, au lieu d'une muraille qui sort de l'eau."""
+        C, D = s.d["cote_haute"], s.d["montagne"]
+        f, X, Y = s.boite(*D["large"])
+        h, sec = s.h[f], s.sec[f]
+        d = ndi.gaussian_filter((ndi.distance_transform_edt(s.c.genre[f] != 1) * s.P).astype(np.float32), 2.0)      # la rive est un escalier de cases
+        d = np.maximum(d + fbm(X, Y, 260, 4, 0.55, 740) * 42 * np.clip(d / 160, 0, 1), 0)
+        pente = C["pente"] + 0.30 * fbm(X, Y, 620, 3, 0.5, 741)
+        for p in D["pics"]:                                                   # une cime au bord de l'eau garde sa face
+            pente = np.maximum(pente, pente + C["pic"] * lisse(p["rayon"] * 1.0, p["rayon"] * 0.2, np.hypot(X - p["xy"][0], Y - p["xy"][1])))
+        for b in C["belvederes"]:
+            pente = pente + (b["pente"] - pente) * lisse(b["rayon"], b["rayon"] * 0.45, np.hypot(X - b["xy"][0], Y - b["xy"][1]))
+        ravin = cretes(X, Y, 300, 4, 742, 1.2) * 0.65 + cretes(X, Y, 110, 3, 743, 1.2) * 0.35
+        lim = 3 + 0.16 * np.minimum(d, C["greve_m"]) + 0.55 * np.clip(d - C["greve_m"], 0, 70) + pente * np.maximum(d - C["greve_m"] - 70, 0)
+        lim += (ravin - 0.42) * np.minimum(np.maximum(d - C["greve_m"], 0) * 0.55, 130)
+        lim += np.sin(lim / 34.0 + fbm(X, Y, 500, 3, 0.5, 744) * 5) * 5 * lisse(60, 200, d)                        # bancs de roche
+        w = lisse(C["portee_m"], C["portee_m"] * 0.7, d) * lisse(3600, 4200, Y + np.maximum(-X - 3600, 0) * 0.75) * sec * s.k[f]
+        e = np.clip(0.5 + (h - lim) / 90, 0, 1)                               # raccord arrondi
+        bas = h + (lim - h) * e - 22 * e * (1 - e)
+        s.h[f] = np.where(h > lim - 45, h + (np.maximum(np.minimum(bas, h), 0.6) - h) * w, h).astype(np.float32)
+        g = np.hypot(*np.gradient(s.h[f], s.P))[(w > 0.5) & (d < 700)]
+        s.mesures["pentes_cote_nord_%"] = {"plus de 120": round(100 * float((g > 1.2).mean())), "plus de 200": round(100 * float((g > 2).mean())), "plus de 300": round(100 * float((g > 3).mean()), 1)}
+        note("versant de la mer")
+
     def adoucir_dents(s):
         """Hors terres rouges et haute montagne : les pentes trop raides s'éboulent (fini les dents de scie)."""
         t = s.d["adouci"]["talus"]
@@ -515,7 +570,8 @@ class Relief:
             if p["rayon"] < 420:
                 w *= lisse(p["rayon"] * 0.75, p["rayon"] * 1.05, np.hypot(s.X - p["xy"][0], s.Y - p["xy"][1]))
         fondu = ndi.gaussian_filter(s.h, 2.4)
-        roche = (cretes(s.X, s.Y, 150, 3, 760, 1.2) - 0.45) * 9 + fbm(s.X, s.Y, 60, 3, 0.55, 761) * 5
+        # faces : grands dièdres et contreforts en montagne, simple rugosité ailleurs
+        roche = (cretes(s.X, s.Y, 150, 3, 760, 1.2) - 0.45) * (9 + 22 * s.haut) + (cretes(s.X, s.Y, 62, 3, 763, 1.2) - 0.45) * 13 * s.haut + fbm(s.X, s.Y, 60, 3, 0.55, 761) * 5
         vires = np.sin(fondu / 13.0 + fbm(s.X, s.Y, 420, 3, 0.5, 762) * 6) * 2.6                              # bancs de roche, presque horizontaux
         s.h = (s.h + (fondu + roche + vires - s.h) * w).astype(np.float32)
         note("pentes adoucies")
@@ -1039,6 +1095,30 @@ class Relief:
         note("plantes : %d" % len(c.veg))
 
     # ------------------------------------------------------------- tout reposer
+    def degager_voie(s, b, libre=4.0):
+        """Une maison dont un angle mord sur la voie ferrée s'en écarte, perpendiculairement (10 m au plus ; au-delà, c'est la ville, que le vrai quartier remplace)."""
+        n = 0
+        for r in s.m["rail"]:
+            r = np.asarray(r, float)[:, :2]
+            for k in range(len(b)):
+                p, (ca, sa) = b[k, 1:3].astype(float), (math.cos(b[k, 4]), math.sin(b[k, 4]))
+                d = r - p
+                i = int(np.argmin(np.hypot(*d.T)))
+                if not 1.0 < math.hypot(*d[i]) < 40:
+                    continue
+                t = r[min(i + 2, len(r) - 1)] - r[max(i - 2, 0)]
+                no = np.array((-t[1], t[0])) / max(math.hypot(*t), 1e-6)
+                ecart = float(-d[i] @ no)                                  # de quel côté de la voie, et à quelle distance
+                no *= math.copysign(1, ecart)
+                emprise = abs(no @ (ca, sa)) * b[k, 5] / 2 + abs(no @ (-sa, ca)) * b[k, 6] / 2
+                manque = emprise + libre - abs(ecart)
+                if 0 < manque < 10:
+                    b[k, 1:3] = p + no * manque
+                    b[k, 3] += float(s.lit(*b[k, 1:3].astype(float), s.h)) - float(s.lit(*p, s.h))
+                    n += 1
+        note("maisons écartées de la voie : %d" % n)
+        return b
+
     def reposer(s):
         m, c = s.m, s.c
         dz = s.h - s.h0
@@ -1049,7 +1129,7 @@ class Relief:
         b = np.array(c.bati, np.float32)
         i, j = s.ij(b[:, 1], b[:, 2])
         b[:, 3] += np.where(s.sec[i, j], dec(b[:, 1], b[:, 2]), 0)
-        c.bati = b
+        c.bati = s.degager_voie(b)
         for l in m["lieux"].values():
             i, j = s.ij(*l["xy"])
             l["z"] = round(l["z"] + float(dec(*l["xy"])) * bool(s.sec[i, j]), 1)
@@ -1107,6 +1187,7 @@ class Relief:
             s.rouges()
             s.glaces = []
             s.cornes()
+            s.cote_haute()
             s.eaux_hautes()
             s.cirques()
             s.adoucir_dents()

@@ -9,6 +9,11 @@
   "pente_max": 0.5, "inclinaison": 0.14, "rayon_m": {"haut_lieu": 26, "lieu": 18, "decouverte": 14, "maison": 13},
   "perches": ["Eagle Eyrie", "Goat Ledge", "Cliff Granaries", "Scratched Ledges", "Honey Streak", "Quartz Ribbon", "Weeping Garden Alcove", "Slide Alley", "Big Bone Dig", "Under-Rock Cabin", "Cloudtop Slab", "The Pulpit", "The White Brow", "Lantern Falls", "Seaward Balcony", "Sidestep Slot"]
  },
+ "cote_haute": {
+  "note": "Versant de la mer sous les hautes montagnes : grève, talus, puis flanc de cette pente moyenne ; « pic » : pente en plus sous une cime proche de l'eau ; belvederes : là où la falaise fait le site.",
+  "greve_m": 45, "pente": 1.15, "pic": 2.2, "portee_m": 1000,
+  "belvederes": [{"nom": "Seaward Balcony", "xy": [850, 6330], "rayon": 420, "pente": 2.1}]
+ },
  "montagne": {
   "boite": [-7700, 3050, 4700, 7050],
   "large": [-7900, 1500, 8460, 7300],
@@ -43,7 +48,7 @@
    {"nom": "", "xy": [-4500, 4800], "rayon": 640}
   ],
   "pics": [
-   {"nom": "White Tooth", "xy": [-880, 5020], "z": 1710, "rayon": 640, "aretes": 4, "note": "la corne qui domine le lac gelé et le plateau"},
+   {"nom": "White Tooth", "xy": [-880, 5020], "z": 1790, "rayon": 640, "aretes": 4, "note": "la corne qui domine le lac gelé et le plateau"},
    {"nom": "Lantern Horn", "xy": [-2470, 6090], "z": 1690, "rayon": 470, "aretes": 3, "note": "se reflète dans le lac miroir"},
    {"nom": "First Sister", "xy": [-3390, 5830], "z": 1790, "rayon": 520, "aretes": 4},
    {"nom": "Second Sister", "xy": [-3020, 6000], "z": 1700, "rayon": 420, "aretes": 3},
@@ -96,7 +101,7 @@
    {"nom": "Haute traverse", "par": [[-2300, 4800], [-1520, 5330], [-1180, 5420], [-760, 5480], [-300, 5290], [80, 5020]]},
    {"nom": "Retour au lac gelé", "par": [[80, 5020], [330, 4680], [420, 4400], [380, 3900]]},
    {"nom": "Vallée des Corbeaux", "par": [[80, 5020], [560, 5110], [1050, 5230], [1420, 5130], [1830, 4960], [2650, 4500], [3140, 4260]]},
-   {"nom": "Balcon de la mer", "par": [[1050, 5230], [1010, 5560], [860, 6060], [900, 6380], [860, 6596]]},
+   {"nom": "Balcon de la mer", "par": [[1050, 5230], [1010, 5560], [859, 6098]]},
    {"nom": "Épaule de la Dent", "par": [[-1180, 5420], [-1090, 5230]]},
    {"nom": "Sentier de la Chute", "par": [[-2400, 3950], [-2370, 4180], [-2380, 4400]]}
   ]
@@ -142,7 +147,9 @@
   {"id": "traverse", "xy": [-1520, 5330], "cap": 65, "hauteur": 6, "soleil": [250, 30]},
   {"id": "aiguilles", "xy": [980, 5215], "cap": 6, "hauteur": 5, "soleil": [230, 32], "plongee": 5},
   {"id": "dent", "xy": [-430, 3715], "cap": 106, "hauteur": 10, "soleil": [215, 30], "plongee": 5},
-  {"id": "mer", "xy": [840, 6585], "cap": 58, "hauteur": 5, "plongee": -13, "soleil": [215, 40]},
+  {"id": "cote_nord", "xy": [-900, 7250], "cap": 246, "hauteur": 6, "plongee": 6, "soleil": [285, 32]},
+  {"id": "cote_soeurs", "xy": [-3300, 7100], "cap": 262, "hauteur": 6, "plongee": 8, "soleil": [285, 32]},
+  {"id": "mer", "xy": [862, 6112], "cap": 92, "hauteur": 4, "plongee": -24, "soleil": [215, 40]},
   {"id": "chute", "xy": [-2440, 4330], "cap": 98, "hauteur": 3, "soleil": [215, 45], "plongee": 8},
   {"id": "melezes", "xy": [-2130, 3850], "cap": 118, "hauteur": 12, "soleil": [230, 35]},
   {"id": "chaire", "xy": [4640, 4180], "cap": 20, "hauteur": 14, "soleil": [215, 35]},
