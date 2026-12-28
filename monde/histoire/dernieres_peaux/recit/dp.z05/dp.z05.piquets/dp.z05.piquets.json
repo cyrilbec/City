@@ -1,0 +1,196 @@
+{
+ "format": 1,
+ "id": "dp.z05.piquets",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z05",
+ "enfants": [],
+ "titre": "Les piquets",
+ "resume": "Les piquets du barrage se déplacent la nuit et l'arpenteur retient la paye de son porte-chaîne. C'est le fermier du fumoir qui les remonte, pour que son champ soit noyé, donc acheté.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_05",
+ "lieux": [
+  "z05_camp_arpenteurs",
+  "z05_dames_coiffees",
+  "f04_03"
+ ],
+ "personnages": [
+  "abel",
+  "arpenteur",
+  "porte_chaine",
+  "fermier_fumoir"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 40,
+  "trajet": "à pied : de la butte des colonnes au camp, puis au fumoir, à un kilomètre et demi"
+ },
+ "sources": [
+  "bible, section 7, 3.7 et 3.8 (tout ceci sera sous un lac ; la mire) ; section 2 (il lit un terrain, pas un plan)",
+  "carte : z05_camp_arpenteurs (marques de peinture blanche sur les parois d'en face), z05_dames_coiffees, f04_03"
+ ],
+ "a_verifier": [
+  "Études de barrage dans des gorges vers 1926 ; rachat des terres noyées et qui le payait.",
+  "Le rôle et la paye d'un porte-chaîne."
+ ],
+ "si_mort": {
+  "arpenteur": {
+   "sans": "Le plus ancien de l'équipe tient son rôle, sans nom."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le porte-chaîne (jeune homme, chaîne d'arpenteur à l'épaule) et le fermier (tablier, avant-bras noircis).",
+   "fait_quand": "Les deux se distinguent à cent mètres."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Une file d'une quarantaine de piquets à deux tracés, les trous, la peinture sur la paroi d'en face.",
+   "fait_quand": "Le coude se voit à l'œil nu depuis la butte, sans interface."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} arrache, porte en brassée et replante des piquets à la masse.",
+   "fait_quand": "Quatre passes."
+  },
+  {
+   "metier": "son",
+   "quoi": "Voix portée par l'écho de la gorge.",
+   "fait_quand": "On comprend la menace sans voir qui parle."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Voir qui promène ces piquets.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z05_dames_coiffees",
+   "rayon_m": 120,
+   "detail": "De la butte, la ligne des fanions rouges fait un coude autour d'un champ, alors que la peinture blanche d'en face court droit."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un coude dans la file des fanions, à côté d'une ligne de peinture qui n'en a pas.",
+    "depuis": "{lieu:z05_camp_arpenteurs} et la butte des colonnes",
+    "portee_m": 600
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le soir, l'écho porte une voix : « Ta paye, tu la toucheras quand ils tiendront. »",
+    "depuis": "le sentier au-dessus du camp",
+    "portee_m": 300
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Des trous rebouchés au talon à côté de piquets fraîchement plantés.",
+    "depuis": "la ligne elle-même",
+    "portee_m": 10
+   }
+  ],
+  "ce_qui_se_passe": "1. Comparer de haut la file des piquets et la peinture de la paroi d'en face.\n2. Au camp : dix dollars à qui trouve ; sinon le porte-chaîne part vendredi sans sa saison.\n3. Suivre les vieux trous jusqu'au coude ; lire un talon usé d'un bord et une odeur de fumée de noyer sur le bois.\n4. De nuit, trouver le fermier des piquets plein les bras. Il dit seulement que sous l'eau sa terre vaut quelque chose et que dessus elle est à la banque.\n5. À l'aube, devant la table à dessin, répondre ou non.",
+  "issues": [
+   {
+    "id": "nomme",
+    "titre": "Il dit qui",
+    "comment": "Nommer le fermier à l'arpenteur et prendre les dix dollars.",
+    "effets": [
+     {
+      "ecrit": "go_piquets",
+      "valeur": "nomme"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 10
+     }
+    ],
+    "prix": "Le porte-chaîne est payé ; on ne rachète pas la terre d'un homme qui a triché sur la ligne.",
+    "suites": [
+     {
+      "ou": "dp.z05.piquets",
+      "quoi": "Au passage suivant, le fumoir ne fume plus ; une charrette chargée attend devant."
+     }
+    ],
+    "phrase_abel": "Celui qui fume des jambons."
+   },
+   {
+    "id": "tait",
+    "titre": "Il ne dit rien",
+    "comment": "Hausser les épaules devant la table à dessin.",
+    "effets": [
+     {
+      "ecrit": "go_piquets",
+      "valeur": "tait"
+     }
+    ],
+    "prix": "Le porte-chaîne s'en va sans sa paye. La ligne fausse tiendra peut-être.",
+    "suites": [
+     {
+      "ou": "dp.z05.piquets",
+      "quoi": "À {lieu:b_pierrerousse}, le porte-chaîne casse du minerai au bocard, au poste le moins payé ; il ne regarde pas {abel}."
+     }
+    ],
+    "phrase_abel": "J'ai rien vu qui marche."
+   },
+   {
+    "id": "replante",
+    "titre": "Il replante",
+    "comment": "Remettre de nuit chaque piquet dans son premier trou et, au matin, les montrer sans raconter la nuit.",
+    "effets": [
+     {
+      "ecrit": "go_piquets",
+      "valeur": "replante"
+     }
+    ],
+    "prix": "Une nuit de travail ; le garçon est lavé, le fermier perd sa dernière chance et sait qui l'a fait.",
+    "suites": [
+     {
+      "ou": "dp.z05.piquets",
+      "quoi": "Le fumoir lui ferme sa porte : plus de viande fumée ni de feu à partager dans la gorge."
+     }
+    ],
+    "phrase_abel": "Ils sont à leur place."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Affaire d'arpenteurs",
+    "comment": "Voir le coude et passer.",
+    "effets": [],
+    "prix": "Le porte-chaîne part vendredi."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "sans_arpenteur",
+    "si": {
+     "mort": "arpenteur"
+    },
+    "quoi": "Le plus ancien de l'équipe tient la table à dessin, avec les mêmes dix dollars et la même menace sur la paye."
+   }
+  ],
+  "echec": "Si le fermier entend {abel} de loin, il laisse tomber ses piquets et rentre ; il recommence la nuit suivante.",
+  "recompense": "Dix dollars dans la boîte à tabac, pour la seule issue « nomme ».",
+  "ce_que_le_monde_retient": [
+   "La variable go_piquets ; l'état du fumoir et la place du porte-chaîne."
+  ],
+  "sauvegarde": "Reprise à la ligne, puis le fermier trouvé."
+ }
+}

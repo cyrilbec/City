@@ -1,0 +1,179 @@
+{
+ "format": 1,
+ "lot": "zone_03",
+ "demandes": [
+  {
+   "id": "lieu_z03_echelle_botaniste",
+   "registre": "lieux",
+   "pour": "dp.z03.nid",
+   "motif": "Les chevilles, la plate-forme et l'abri.",
+   "entree": {
+    "id": "z03_echelle_botaniste",
+    "nom": "Botanist's Stair",
+    "zone": 3,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z03_souche_maison",
+   "registre": "lieux",
+   "pour": "dp.z03.dette",
+   "motif": "La maison du fendeur.",
+   "entree": {
+    "id": "z03_souche_maison",
+    "nom": "Stump House",
+    "zone": 3,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_adela_whitcomb",
+   "registre": "personnages",
+   "pour": "dp.z03.nid",
+   "motif": "La naturaliste.",
+   "entree": {
+    "id": "adela_whitcomb",
+    "nom": "Adela Whitcomb",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Naturaliste payée par une bourse de musée ; cherche le nid du guillemot marbré.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.nid",
+    "premiere": "dp.z03.nid",
+    "lieu": "z03_echelle_botaniste",
+    "prenom": "Adela",
+    "famille": "Whitcomb",
+    "age": 34,
+    "veut": "Une pièce à montrer avant la fin de l'été."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_obed_pettigrew",
+   "registre": "personnages",
+   "pour": "dp.z03.dette",
+   "motif": "Le créancier.",
+   "entree": {
+    "id": "obed_pettigrew",
+    "nom": "Obed Pettigrew",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Fendeur de bardeaux logé dans une souche ; a connu {jonas_rudd} et son élève.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.dette",
+    "premiere": "dp.z03.dette",
+    "lieu": "z03_souche_maison",
+    "prenom": "Obed",
+    "famille": "Pettigrew",
+    "age": 70
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_bucherons_big_stump",
+   "registre": "personnages",
+   "pour": "dp.z03.manches",
+   "motif": "Le camp de la querelle.",
+   "entree": {
+    "id": "bucherons_big_stump",
+    "nom": "Les bûcherons de Big Stump",
+    "sorte": "groupe",
+    "zone": 3,
+    "role": "Une quinzaine d'hommes, dont un Suédois, un nouveau et un cuisinier.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.manches",
+    "premiere": "dp.z03.manches",
+    "lieu": "z03_camp_bucherons"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fg_nid",
+   "registre": "variables",
+   "pour": "dp.z03.nid",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fg_nid",
+    "sorte": "choix",
+    "quoi": "Quête « Le nid que personne n'a vu » : ce qu'il a fait du nid",
+    "valeurs": [
+     "non_fait",
+     "pris",
+     "montre",
+     "tu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fg_dette",
+   "registre": "variables",
+   "pour": "dp.z03.dette",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fg_dette",
+    "sorte": "choix",
+    "quoi": "Quête « La corde {de jonas_rudd} » : la dette",
+    "valeurs": [
+     "non_fait",
+     "fendue",
+     "payee",
+     "refusee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fg_porc",
+   "registre": "variables",
+   "pour": "dp.z03.manches",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fg_porc",
+    "sorte": "choix",
+    "quoi": "Quête « Les manches » : le sort du porc-épic",
+    "valeurs": [
+     "non_fait",
+     "eloigne",
+     "tue",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_dette",
+   "registre": "economie",
+   "pour": "dp.z03.dette",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : la fiche ne l'écrit pas encore en effet. À intégrer, puis ajouter les effets « ajoute » (quoi = l'identifiant du mouvement).",
+   "entree": {
+    "sequence": "dp.z03.dette",
+    "mouvements": [
+     {
+      "id": "dette_en_peaux",
+      "quoi": "issue « payee » : la corde payée en peaux",
+      "courantes": -3,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "format": 1,
+ "lot": "zone_04",
+ "demandes": [
+  {
+   "id": "perso_fille_rudd",
+   "registre": "personnages",
+   "pour": "dp.z04.rudd",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "fille_rudd",
+    "nom": "Nettie {jonas_rudd.famille}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Fille {de jonas_rudd.complet}, laissée en bas en {g:annee-33} avec la promesse d'un printemps.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.rudd",
+    "premiere": "dp.z04.rudd",
+    "prenom": "Nettie",
+    "famille": "{jonas_rudd.famille}"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_veuve_passerelle",
+   "registre": "personnages",
+   "pour": "dp.z04.passerelle",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "veuve_passerelle",
+    "nom": "Dorcas Yeary",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Vieille femme seule de l'autre côté de la gorge ; a ôté elle-même les planches de sa passerelle.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.passerelle",
+    "premiere": "dp.z04.passerelle",
+    "prenom": "Dorcas",
+    "famille": "Yeary"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_mere_broadaxe",
+   "registre": "personnages",
+   "pour": "dp.z04.sanglier",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "mere_broadaxe",
+    "nom": "Lula Gaines",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Mère de la ferme en pente ; famille noire propriétaire à crédit depuis deux générations.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.sanglier",
+    "premiere": "dp.z04.sanglier",
+    "prenom": "Lula",
+    "famille": "Gaines"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z04_meules_carriere",
+   "registre": "lieux",
+   "pour": "dp.z04.rudd",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z04_meules_carriere",
+    "nom": "Millstone Quarry",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.rudd"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z04_passerelle_balancee",
+   "registre": "lieux",
+   "pour": "dp.z04.passerelle",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z04_passerelle_balancee",
+    "nom": "Swinging Bridge",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z04_boites_lettres",
+   "registre": "lieux",
+   "pour": "dp.z04.passerelle",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z04_boites_lettres",
+    "nom": "Mailbox Row",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z04_chataignier_gris",
+   "registre": "lieux",
+   "pour": "dp.z04.passerelle",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z04_chataignier_gris",
+    "nom": "Gray Chestnut",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f04_07",
+   "registre": "lieux",
+   "pour": "dp.z04.sanglier",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f04_07",
+    "nom": "Broadaxe Farm",
+    "zone": 4,
+    "carte": "villages",
+    "sequences": [
+     "dp.z04.sanglier"
+    ],
+    "enfants_y_vivent": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z04_perchoir_dindons",
+   "registre": "lieux",
+   "pour": "dp.z04.sanglier",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z04_perchoir_dindons",
+    "nom": "Turkey Roost Oak",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.sanglier"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_mb_rudd",
+   "registre": "variables",
+   "pour": "dp.z04.rudd",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "mb_rudd",
+    "sorte": "choix",
+    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la fille {de jonas_rudd.famille}",
+    "valeurs": [
+     "non_fait",
+     "mandat",
+     "castor",
+     "tu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_mb_passerelle",
+   "registre": "variables",
+   "pour": "dp.z04.passerelle",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "mb_passerelle",
+    "sorte": "choix",
+    "quoi": "Quête « Les planches » : ce que devient la passerelle",
+    "valeurs": [
+     "non_fait",
+     "remise",
+     "otee",
+     "volante"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_mb_sanglier",
+   "registre": "variables",
+   "pour": "dp.z04.sanglier",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "mb_sanglier",
+    "sorte": "choix",
+    "quoi": "Quête « Le cochon du club » : à qui va la bête",
+    "valeurs": [
+     "non_fait",
+     "rendu",
+     "paye",
+     "cache",
+     "garde_tue"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_rudd",
+   "registre": "economie",
+   "pour": "dp.z04.rudd",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z04.rudd",
+    "mouvements": [
+     {
+      "id": "castor_donne",
+      "quoi": "l'année {g:annee_montee} donnée à la fille {de jonas_rudd.famille}",
+      "courantes": 0,
+      "annees": -1
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_passerelle",
+   "registre": "economie",
+   "pour": "dp.z04.passerelle",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z04.passerelle",
+    "mouvements": [
+     {
+      "id": "corde",
+      "quoi": "le rouleau de corde à la forge",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_sanglier",
+   "registre": "economie",
+   "pour": "dp.z04.sanglier",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z04.sanglier",
+    "mouvements": [
+     {
+      "id": "garde",
+      "quoi": "de la main à la main, pour la bête des autres",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_castor",
+   "registre": "suite",
+   "pour": "dp.z04.rudd",
+   "motif": "Le castor de {g:annee_montee} peut être donné avant le grain, qui le propose par défaut.",
+   "entree": {
+    "a": "dp.c2.7",
+    "quoi": "Si mb_rudd vaut « castor », peau_1906 n'est plus au ballot : grain_annee doit prendre par défaut la plus ancienne année restante."
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

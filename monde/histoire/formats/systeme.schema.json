@@ -1,0 +1,126 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « systeme »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "but",
+  "regles",
+  "etats",
+  "boucle",
+  "reglages",
+  "affichage",
+  "sauvegarde",
+  "limites"
+ ],
+ "properties": {
+  "but": {
+   "type": "string",
+   "minLength": 1,
+   "description": "ce que le système fait sentir"
+  },
+  "regles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "regle"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "regle": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "effets": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/effet"
+      }
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "les règles, une par ligne, assez précises pour être codées"
+  },
+  "etats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "variable",
+     "role"
+    ],
+    "properties": {
+     "variable": {
+      "$ref": "enveloppe.schema.json#/definitions/variable"
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "variables du registre que le système lit ou écrit"
+  },
+  "boucle": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que fait le joueur, pas à pas"
+  },
+  "reglages": {
+   "type": "object",
+   "description": "nombres à régler en jeu, avec leur valeur de départ"
+  },
+  "affichage": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que le joueur voit du système ; renvoi aux fiches d'interface"
+  },
+  "sauvegarde": {
+   "type": "string",
+   "minLength": 1,
+   "description": "ce qui en est enregistré"
+  },
+  "limites": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que le système ne fait pas, exprès"
+  },
+  "appris_dans": {
+   "$ref": "enveloppe.schema.json#/definitions/noeud"
+  },
+  "interfaces": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/identifiant"
+   }
+  },
+  "utilise_par": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/noeud"
+   }
+  }
+ }
+}

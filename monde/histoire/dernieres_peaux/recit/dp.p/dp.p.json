@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "id": "dp.p",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.p.1",
+  "dp.p.2",
+  "dp.p.3",
+  "dp.p.4",
+  "dp.p.5"
+ ],
+ "titre": "Prologue. La débâcle",
+ "resume": "{abel} se relève de six semaines de lit, retrouve ses lignes tenues par un autre, fait son ballot et passe le col. Il part en croyant qu'il est invité.",
+ "etat": "détaillée",
+ "passe": 2,
+ "passe_suivante": [
+  "Détailler P1, P3, P4 et P5 au niveau de P2.",
+  "Faire relire le prologue par le lot ch1 (ce que le chapitre 1 reçoit)."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "cabane_abel",
+  "lac_gele",
+  "rail_glaciere",
+  "refuge",
+  "z01_cairn_registre",
+  "z01_mur_coupe_vent",
+  "z01_pins_couches",
+  "z01_scie_glace",
+  "z01_source_fumante"
+ ],
+ "personnages": [
+  "abel",
+  "dewey_sligh",
+  "enoch_kittredge",
+  "major",
+  "orrin_sligh",
+  "toby_harlan",
+  "virgil_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_les_mains_vides"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "P",
+  "zones": [
+   1
+  ],
+  "ce_qui_change": "Il se croyait chez lui pour toujours ; il découvre qu'on l'a déjà remplacé, et bien. Il part en croyant qu'il est invité.",
+  "etat_du_monde_fin": "La glace du lac chante, les torrents se réveillent ; ses lignes sont à un autre, selon son choix.",
+  "ce_qui_attire": [
+   {
+    "moyen": "trace",
+    "quoi": "Sa propre ligne de pièges, un piège tous les deux cents pas, qui mène le joueur sans qu'on lui dise rien.",
+    "depuis": "la porte du refuge"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une fumée au-dessus de sa cabane, où personne ne devrait faire de feu.",
+    "depuis": "la glace du lac, à la fin de P2"
+   }
+  ],
+  "ordre_de_jeu": "Linéaire : c'est l'apprentissage. P1, P2, P3, P4, puis la liberté, puis P5.",
+  "liberte": {
+   "ouvre": "Le ballot est fait (P4) : il peut dire adieu aussi longtemps qu'il veut.",
+   "contenu": "Le haut pays : la grotte de glace, la pêche au trou, les mouflons de la pierre à sel ; du côté de l'{lieu:z01_telepherique_minerai}, une benne se balance sans vent ({silas_crane.complet}) ; à la {lieu:z01_station_neiges}, un jeune observateur qui ne sort plus (« Le relevé »).",
+   "ferme": "Son geste : écrire au cahier du cairn (P5)."
+  },
+  "regime_solitude": "Seul chez lui : silence, neige, gestes sûrs. Il sait tout faire, il ne parle qu'aux années.",
+  "repere_histoire": "La débâcle là-haut ; il se lève.",
+  "etat_crue": "La glace du lac chante.",
+  "ce_qui_ne_revient_pas": "Les nœuds {de toby_harlan} sur toute la ligne ; la cabane habitée.",
+  "tenue_abel": "Tenue de départ complète : feutre gris (casquette de rat musqué par grand froid), mackinaw, foulard bleu, drap de laine, shoepacs, moufles au cordon.",
+  "ballot": "Fait en P4 : {g:absence_ans:lettres} années, trente courantes (trente-six si N1 « louer »).",
+  "da": "da.p",
+  "son": "son.p"
+ }
+}

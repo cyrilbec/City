@@ -1,0 +1,58 @@
+{
+ "format": 1,
+ "id": "dp.z07",
+ "niveau": "chapitre",
+ "sorte": "zone_libre",
+ "parent": "dp",
+ "enfants": [
+  "dp.z07.filets",
+  "dp.z07.chevres",
+  "dp.z07.tete"
+ ],
+ "titre": "Hors du fil : Grand lac",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "etat": "fiche courte",
+ "passe": 2,
+ "passe_suivante": [
+  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_07",
+ "lieux": [
+  "z07_filets_de_rive",
+  "ile_ruines",
+  "z07_echelle_des_eaux",
+  "z07_pavillon_lune",
+  "fort",
+  "f08_06",
+  "z07_anse_nenuphars"
+ ],
+ "personnages": [
+  "abel",
+  "pecheur_filets",
+  "releveur_lac",
+  "chevrier",
+  "monsieur_ville"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 13"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "zone": 7,
+  "ouverte_pendant": [
+   "dp.c3"
+  ],
+  "ce_qui_retient": "Le lac haut : il faut y vivre un peu pour retrouver la piste ; pêcheurs du pavillon, île des ruines, {harvey_stokes.famille} et sa dynamite.",
+  "activites": []
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e1.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.2.e1",
+ "enfants": [],
+ "titre": "Le nœud",
+ "resume": "Le joueur apprend à relever et à retendre un piège. Le nœud qui tient le piège n'est pas celui {de abel}.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge",
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P24",
+  "P27"
+ ],
+ "paie": [],
+ "production": [
+  "acc_piege_martre",
+  "acc_noeud_toby",
+  "acc_carabine",
+  "acc_raquettes",
+  "fx_traces_neige",
+  "son_ressort_piege",
+  "son_glace_chante",
+  "son_raquettes_neige"
+ ],
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Relever et retendre un piège, à genoux dans la neige ; lanières serrées aux dents ; arrêt du souffle court.",
+   "fait_quand": "Les mains touchent le piège sans le traverser sous deux angles ; le genou écrase le ressort ; la bête pend à la ceinture sans passer dans la cuisse en marche. Quatre passes, garde-fous d'animation passés.",
+   "production": [
+    "anim_abel_releve_piege",
+    "anim_abel_retend_piege",
+    "anim_abel_chausse_raquettes",
+    "anim_abel_souffle_court",
+    "anim_abel_prend_carabine",
+    "anim_abel_lit_trace"
+   ]
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Le piège à martre et sa niche ; les deux nœuds.",
+   "fait_quand": "À un mètre, on distingue le nœud {de toby_harlan} (deux tours, une boucle) de celui {de abel} (un tour, deux demi-clefs) sans que rien ne le souligne.",
+   "production": [
+    "acc_piege_martre",
+    "acc_noeud_toby"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Raquettes sur croûte, ressort, glace qui chante.",
+   "fait_quand": "La note de la glace s'entend à chaque arrêt de plus de quatre secondes face au lac, jamais deux fois la même.",
+   "production": [
+    "son_ressort_piege",
+    "son_glace_chante",
+    "son_raquettes_neige"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "Traces dans la neige : celles {de abel} se creusent et restent ; la vieille piste {de toby_harlan} est posée.",
+   "fait_quand": "La piste {de toby_harlan} se suit du premier piège jusqu'à {lieu:z01_pins_couches} ; les traces {de abel} faites dans la séquence sont encore là quand il revient.",
+   "production": [
+    "fx_traces_neige"
+   ]
+  },
+  {
+   "metier": "interface",
+   "quoi": "L'invite du piège, une fois.",
+   "fait_quand": "Elle ne reparaît pas au deuxième piège ; aucun autre élément à l'écran.",
+   "production": [
+    "ihm_invite_geste"
+   ]
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le geste « retendre » et son raté.",
+   "fait_quand": "Relâcher avant le claquement referme le piège à vide et relance le geste ; trois ratés de suite ne bloquent rien.",
+   "production": [
+    "code_piste"
+   ]
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "milieu de matinée",
+  "meteo": "ciel dégagé, vent faible de l'ouest, moins douze",
+  "lumiere": "soleil bas dans le dos, ombres longues et bleues ; la neige éblouit vers le lac",
+  "camera": "à l'épaule droite, à deux mètres ; elle descend à hauteur des mains quand il s'agenouille devant un piège, sans coupe",
+  "gestes": [
+   {
+    "id": "prendre_carabine",
+    "geste": "prendre la carabine au clou",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il la décroche, ouvre le levier à moitié, voit le laiton, referme, la passe en bandoulière.",
+    "apprend_au_joueur": "Il est armé à partir d'ici.",
+    "effets": [
+     {
+      "objet": "carabine",
+      "etat": "en bandoulière",
+      "chez": "abel"
+     }
+    ],
+    "anim": [
+     "anim_abel_prend_carabine"
+    ]
+   },
+   {
+    "id": "chausser",
+    "geste": "prendre les raquettes sous le banc",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il s'assoit sur le banc du mur sud, serre les lanières avec les dents à gauche, là où il manque deux bouts de doigt.",
+    "anim": [
+     "anim_abel_chausse_raquettes"
+    ]
+   },
+   {
+    "id": "relever",
+    "geste": "s'agenouiller devant un piège pris et le relever",
+    "commande": "prendre, maintenu",
+    "ce_que_fait_abel": "Il écrase le ressort du genou, dégage la bête, la tourne une fois dans ses mains et la passe à sa ceinture.",
+    "apprend_au_joueur": "Relever : un appui long. La bête va à la ceinture, pas au ballot.",
+    "anim": [
+     "anim_abel_releve_piege"
+    ]
+   },
+   {
+    "id": "retendre",
+    "geste": "retendre le piège",
+    "commande": "poser, maintenu, puis relâcher quand le ressort claque",
+    "ce_que_fait_abel": "Il ouvre les mâchoires, cale la palette, repose le piège au fond de la niche et ramène trois branches devant.",
+    "apprend_au_joueur": "Retendre : relâcher au claquement. Trop tôt, le piège se referme à vide et il recommence.",
+    "anim": [
+     "anim_abel_retend_piege"
+    ]
+   },
+   {
+    "id": "regarder_noeud",
+    "geste": "regarder le lien du piège",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il prend le lien entre deux doigts, le suit jusqu'à la perche.",
+    "effets": [
+     {
+      "objet": "ligne_pieges",
+      "etat": "reconnue : retendue par un autre",
+      "chez": "abel"
+     }
+    ],
+    "anim": [
+     "anim_abel_lit_trace"
+    ]
+   },
+   {
+    "id": "souffler",
+    "geste": "monter la bosse du troisième piège",
+    "commande": "marcher",
+    "ce_que_fait_abel": "À mi-pente il s'arrête, une main sur la cuisse, et regarde le lac. Le joueur ne peut pas courir pendant six secondes.",
+    "apprend_au_joueur": "Dans les montées, il s'arrête. Ce n'est pas une jauge : cela arrive, et cela passe.",
+    "anim": [
+     "anim_abel_souffle_court"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La neige vierge devant la porte : aucune trace d'homme entre le refuge et le premier piège, sauf une piste de raquettes plus étroites que les siennes, vieille de quatre ou cinq jours, qui vient de l'ouest.",
+   "La niche du premier piège : des branches coupées de frais, posées en éventail, mieux serrées qu'il ne les pose.",
+   "Le lien : deux tours et une boucle passée dessous. Les siens, visibles sur un vieux piège rouillé pendu à la perche, font un seul tour et deux demi-clefs.",
+   "Du troisième piège : un fil de fumée droit au-dessus des pins couchés."
+  ],
+  "ce_qu_on_entend": [
+   "Les raquettes sur la croûte : un craquement, puis un enfoncement sourd.",
+   "Le ressort du piège qui claque.",
+   "La glace du lac, loin : une note basse, longue, qui file d'une rive à l'autre.",
+   "Son souffle, dans la montée."
+  ],
+  "paroles": [
+   {
+    "id": "pas_mon_noeud",
+    "qui": "abel",
+    "texte": "C'est pas mon nœud.",
+    "quand": "il regarde le lien du premier piège",
+    "ton": "plat, pour lui-même",
+    "une_fois": true
+   },
+   {
+    "id": "compte",
+    "qui": "abel",
+    "texte": "Une.",
+    "quand": "il passe la première bête à sa ceinture ; puis « Deux. » à la suivante",
+    "ton": "à voix basse, il compte"
+   },
+   {
+    "id": "pays",
+    "qui": "abel",
+    "texte": "Je regarde le lac.",
+    "quand": "il s'arrête dans la montée",
+    "ton": "essoufflé, sans se plaindre",
+    "une_fois": true
+   }
+  ],
+  "sortie": "Le troisième piège est retendu et le joueur a vu la fumée ; ou il marche vers elle sans avoir retendu.",
+  "apprentissage": [
+   "Relever un piège (appui long).",
+   "Retendre (relâcher au claquement).",
+   "Regarder de près ce qu'on a sous la main (le nœud).",
+   "Les entailles mènent d'un piège au suivant."
+  ],
+  "affichage": [
+   "L'invite de commande du piège, la première fois seulement : le pictogramme de la touche, sans mot.",
+   "Rien d'autre. Ni compteur de bêtes, ni distance jusqu'au piège suivant."
+  ]
+ }
+}

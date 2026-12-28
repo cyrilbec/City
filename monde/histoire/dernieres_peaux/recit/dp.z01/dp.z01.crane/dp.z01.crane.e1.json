@@ -1,0 +1,146 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane.e1",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.z01.crane",
+ "enfants": [
+  "dp.z01.crane.e1.m1"
+ ],
+ "titre": "Sans vent",
+ "resume": "Une benne qui bouge par temps calme, des manteaux sur les pylônes, une balle dans la neige.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_benne_balance",
+  "acc_epouvantails"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 3,
+  "max": 5,
+  "trajet_pct": 50,
+  "trajet": "à pied, dans la pente"
+ },
+ "tient_au_nom": [
+  {
+   "ref": "lieu:refuge",
+   "passage": "deux initiales au fer, celles du refuge",
+   "pourquoi": "Les initiales marquées sur le bât sont celles du nom du refuge : à refaire sur l'accessoire si le lieu change de nom."
+  }
+ ],
+ "contenu": {
+  "objectif_joueur": "(à l'arrivée)",
+  "obligation": "libre",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_telepherique_minerai",
+   "rayon_m": 400,
+   "detail": "Le bas du versant, au pied du premier pylône."
+  },
+  "deroule": [
+   "Du bas : cinq pylônes en A, une benne pendue qui se balance. L'air est immobile.",
+   "Sur les traverses, des hommes debout qui ne bougent pas : des manteaux bourrés de paille, un chapeau cloué.",
+   "Au deuxième pylône, une balle dans la neige, trois pas devant. Puis une voix, d'en haut.",
+   "Au troisième, la mule brait. On voit le bât : deux initiales au fer, celles du refuge."
+  ],
+  "issues": [
+   {
+    "id": "evite",
+    "titre": "Demi-tour",
+    "comment": "Redescendre.",
+    "effets": [
+     {
+      "ecrit": "hm_crane",
+      "valeur": "evite"
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "reprise": "Au pied du premier pylône.",
+  "niveau": {
+   "depart": "pied du premier pylône",
+   "arrivee": "troisième pylône, à soixante mètres sous la station haute",
+   "distance_m": 180,
+   "parcours": "La ligne des pylônes, droit dans la pente (carte : z01_telepherique_minerai). À gauche, un couloir de blocs monte à couvert jusqu'à l'arrière de la station.",
+   "reperes": [
+    "la benne",
+    "la grande poulie sous le toit crevé"
+   ],
+   "obstacles": [
+    "pente nue entre les pylônes 2 et 4 : à découvert",
+    "le couloir de blocs : à couvert, deux fois plus long"
+   ],
+   "poses": [
+    "trois manteaux bourrés de paille : pylônes 2, 3 et 4, sur la traverse",
+    "la mule : attachée à un anneau sous le plancher de la station, côté aval, bâtée",
+    "la manivelle : dans la station, à huit mètres de la fenêtre d'où il tire, dos à la pente",
+    "piquets de concession peints en blanc, tous les vingt mètres autour de la station"
+   ],
+   "points": [
+    {
+     "id": "station_haute",
+     "quoi": "la station haute et sa grande poulie",
+     "xy": [
+      3054,
+      3538
+     ],
+     "source": "carte",
+     "lieu": "z01_telepherique_minerai"
+    },
+    {
+     "id": "pylone_1",
+     "quoi": "pied du premier pylône : reprise",
+     "xy": [
+      3054,
+      3298
+     ],
+     "source": "proposé",
+     "lieu": "z01_telepherique_minerai",
+     "note": "la ligne descend vers le sud : à confirmer sur le relief"
+    },
+    {
+     "id": "pylone_3",
+     "quoi": "troisième pylône, d'où l'on voit la mule",
+     "xy": [
+      3054,
+      3478
+     ],
+     "source": "proposé",
+     "lieu": "z01_telepherique_minerai"
+    },
+    {
+     "id": "couloir",
+     "quoi": "bas du couloir de blocs, à couvert",
+     "xy": [
+      3010,
+      3330
+     ],
+     "source": "proposé",
+     "lieu": "z01_telepherique_minerai"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "format": 1,
+ "id": "da.p",
+ "niveau": "fiche",
+ "sorte": "direction_artistique",
+ "parent": null,
+ "enfants": [],
+ "titre": "Direction artistique du prologue",
+ "resume": "Ce que l'image du prologue doit faire sentir, et les consignes par métier. Les matières, la saison et les bêtes du lieu sont dans monde/.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Compléter quand P1, P3, P4 et P5 seront détaillés."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge",
+  "lac_gele",
+  "z01_pins_couches",
+  "cabane_abel"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 2, 3 et 7"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Une planche de couleurs du prologue, tirée de trois vues du jeu.",
+   "fait_quand": "Sur chaque vue, le mackinaw est la seule tache rouge, sauf la tuque sur la glace."
+  },
+  {
+   "metier": "tenues",
+   "quoi": "Les tenues du prologue.",
+   "fait_quand": "Conformes aux fiches de personnages."
+  },
+  {
+   "metier": "mise en scène",
+   "quoi": "Les règles de cadre.",
+   "fait_quand": "Aucun plan des séquences filmées du prologue ne s'élève au-dessus des arbres."
+  }
+ ],
+ "contenu": {
+  "portee": {
+   "chapitres": [
+    "dp.p"
+   ],
+   "zones": [
+    1
+   ]
+  },
+  "ce_que_l_image_doit_faire_sentir": "Un homme chez lui dans un pays qui n'a besoin de personne. Tout est propre, froid, à sa place ; les seules choses neuves sont celles qu'un autre a faites.",
+  "palette": [
+   {
+    "nom": "rouge du mackinaw",
+    "couleur": "#9B2D25",
+    "usage": "La seule couleur chaude du cadre : {abel}. Rien d'autre n'est rouge, sauf la tuque {de dewey_sligh.complet}."
+   },
+   {
+    "nom": "noir du carreau",
+    "couleur": "#1F1C1A",
+    "usage": "Le mackinaw, les troncs, la carabine."
+   },
+   {
+    "nom": "bleu passé",
+    "couleur": "#6F8FA8",
+    "usage": "Le foulard ; les ombres sur la neige en sont la reprise."
+   },
+   {
+    "nom": "rouge de la tuque",
+    "couleur": "#C43A2B",
+    "usage": "Plus vif que le mackinaw : se lit à six cents mètres sur la glace."
+   },
+   {
+    "nom": "fer-blanc",
+    "couleur": "#A9ABA6",
+    "usage": "La boîte sous le lit, la tasse, la tôle du refuge."
+   },
+   {
+    "nom": "feu",
+    "couleur": "#E08A3C",
+    "usage": "Poêle, feu {de toby_harlan}, lampe : toujours petit dans le cadre."
+   },
+   {
+    "nom": "bois frais",
+    "couleur": "#D9C39A",
+    "usage": "Les entailles, les niches refaites par {toby_harlan}, l'appentis : ce qui est neuf."
+   }
+  ],
+  "lumiere": [
+   {
+    "moment": "matin",
+    "description": "Soleil bas, ombres longues et bleues, neige éblouissante vers le lac.",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.2"
+    ]
+   },
+   {
+    "moment": "sous les pins couchés",
+    "description": "Taches dures de soleil sur une ombre verte ; un feu de trois branches.",
+    "sequences": [
+     "dp.p.2"
+    ]
+   },
+   {
+    "moment": "après-midi sur la glace",
+    "description": "Soleil de côté, rasant : chaque trace a son ombre, les hommes des ombres de dix mètres.",
+    "sequences": [
+     "dp.p.2"
+    ]
+   },
+   {
+    "moment": "intérieurs",
+    "description": "Sombres ; une seule source chaude (poêle ou lampe), le jour par une petite fenêtre.",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.3",
+     "dp.p.4"
+    ]
+   },
+   {
+    "moment": "aube au col",
+    "description": "Les sommets virent au rose (carte : c'est le moment de la zone).",
+    "sequences": [
+     "dp.p.5"
+    ]
+   }
+  ],
+  "meteo": "Froid sec, ciel dégagé, vent d'ouest qui se lève vers onze heures. Pas de tempête dans le prologue : la débâcle s'entend (glace, torrents sous la neige) avant de se voir.",
+  "cadre": [
+   "L'appareil à son épaule, à hauteur d'homme ; il ne s'élève jamais au-dessus des arbres.",
+   "Les mains sont souvent le sujet : pièges, nœuds, peaux.",
+   "Le visage {de abel} de face est rare, et jamais pendant qu'il parle de sa fille.",
+   "Les autres sont vus de loin avant d'être vus de près."
+  ],
+  "references_epoque": [
+   {
+    "quoi": "Vêtements de travail de comptoir des années 1920 : mackinaw, shoepacs, drap de laine.",
+    "a_verifier": true
+   },
+   {
+    "quoi": "Pièges à mâchoires à ressort, petits numéros, en niche de branches.",
+    "a_verifier": true
+   },
+   {
+    "quoi": "Carabine à levier en .30-30.",
+    "a_verifier": false
+   },
+   {
+    "quoi": "Perches à neige graduées, abri météo à persiennes.",
+    "a_verifier": true
+   }
+  ],
+  "consignes": {
+   "modeles": [
+    "Tout objet {de abel} est usé et entretenu : reprisé, graissé, affûté.",
+    "Ce {que toby_harlan} a refait est en bois clair.",
+    "Règle des quatre passes pour tout modèle, images gardées."
+   ],
+   "textures": [
+    "Laine feutrée, cuir graissé, fer bleui aux arêtes blanchies.",
+    "Neige : les matières sont celles de monde/zones/01_hautes_montagnes/ambiance.json, sans ajout."
+   ],
+   "tenues": [
+    "Voir perso.abel et perso.toby_harlan.",
+    "Les {dewey_sligh.famille} : dépareillés, trop minces pour la saison ; une seule tache de couleur, la tuque."
+   ],
+   "animations": [
+    "{abel} est économe : aucun geste d'appoint, aucun balancement d'attente.",
+    "Les jeunes bougent plus que lui.",
+    "Toute animation est jugée en mouvement sous deux angles, quatre passes."
+   ],
+   "interface": [
+    "Écran nu. Voir ihm.phrase et ihm.choix_parole.",
+    "Aucune couleur d'interface ne reprend le rouge du mackinaw."
+   ]
+  },
+  "a_eviter": [
+   "Le trappeur de légende : franges, bonnet de raton, barbe de prophète.",
+   "La montagne de carte postale à chaque plan : elle est son lieu de travail.",
+   "Le sang sur la neige en gros plan.",
+   "Les ralentis."
+  ],
+  "ce_qui_vient_de_la_carte": "Saison, moment du jour, flore, faune, matières du sol et leurs couleurs : monde/zones/01_hautes_montagnes/ambiance.json. Les lieux : lieux.json de la même zone.",
+  "evolution": "Du refuge au col, l'image perd une chose : à la fin, la cabane a une fumée qui n'est pas la sienne."
+ }
+}

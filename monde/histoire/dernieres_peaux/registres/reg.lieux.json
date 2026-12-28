@@ -1,0 +1,1184 @@
+{
+ "format": 1,
+ "id": "reg.lieux",
+ "niveau": "registre",
+ "sorte": "registre_lieux",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les lieux de l'histoire",
+ "resume": "Tout lieu cité par l'histoire : son identifiant dans monde/, ou ce qu'il faut créer. La description du lieu reste dans monde/ ; ici, seulement ce que l'histoire en fait.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 14"
+ ],
+ "questions": [
+  "Q06"
+ ],
+ "contenu": {
+  "note": "« carte » dit où monde/ décrit le lieu (points et villages : monde/zones/<NN>/lieux.json ; iles : monde/commun/iles_large.json ; secteurs : zone.json). « à créer » : le lieu manque à la carte, « a_creer » dit quoi et près de quoi. « sequences » est calculé d'après le registre des séquences.",
+  "entrees": [
+   {
+    "id": "refuge",
+    "nom": "Graystone Refuge",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.2",
+     "dp.z01.releve",
+     "dp.z01.crane"
+    ],
+    "fiche": "lieu.refuge"
+   },
+   {
+    "id": "z01_pins_couches",
+    "nom": "Krummholz Den",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.2"
+    ]
+   },
+   {
+    "id": "z01_source_fumante",
+    "nom": "Smoking Spring",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.3"
+    ]
+   },
+   {
+    "id": "z01_cairn_registre",
+    "nom": "Logbook Cairn",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.5",
+     "dp.z01.releve"
+    ]
+   },
+   {
+    "id": "z01_mur_coupe_vent",
+    "nom": "Windbreak Wall",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.5"
+    ]
+   },
+   {
+    "id": "z01_telepherique_minerai",
+    "nom": "Ore Tramway",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.crane"
+    ],
+    "histoire": "La concession morte {de silas_crane.complet} ; une mule {de enoch_kittredge.famille} y est « saisie »."
+   },
+   {
+    "id": "z01_cabane_ecrasee",
+    "nom": "Caved-In Cabin",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.releve"
+    ],
+    "histoire": "Sa première cabane du côté est, celle de {g:annee-14} : le toit crevé, une planche à peaux à sa taille de main (section 10, n° 2)."
+   },
+   {
+    "id": "z01_bloc_perche",
+    "nom": "Perched Rock",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.releve"
+    ],
+    "histoire": "Rien dans la bible : deuxième perche du relevé de neige."
+   },
+   {
+    "id": "rail_glaciere",
+    "nom": "Frozen Lake Ice Works",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.2",
+     "dp.z01.releve",
+     "dp.p.2"
+    ],
+    "histoire": "Rien dans la bible : la ligne de pièges longe la halte ; l'hiver on y scie de l'aube à midi, et P2 y passe l'après-midi."
+   },
+   {
+    "id": "grotte_glace",
+    "nom": "Blue Ice Cave",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Liberté du prologue."
+   },
+   {
+    "id": "z01_pierre_sel",
+    "nom": "Bighorn Lick",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Liberté du prologue : les mouflons."
+   },
+   {
+    "id": "z01_scie_glace",
+    "nom": "Lake Ice Cut",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.p.2"
+    ],
+    "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des {virgil_sligh.famille}."
+   },
+   {
+    "id": "z01_cascade_prise",
+    "nom": "Frozen Falls",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.1"
+    ]
+   },
+   {
+    "id": "z01_station_neiges",
+    "nom": "Snow Station",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.releve"
+    ],
+    "histoire": "Rien dans la bible ; lieu de la quête secondaire d'échantillon « Le relevé »."
+   },
+   {
+    "id": "chute_voile",
+    "nom": "Bridal Veil Drop",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.1"
+    ]
+   },
+   {
+    "id": "z04_corniche_guetteur",
+    "nom": "Watcher's Ledge",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.2"
+    ]
+   },
+   {
+    "id": "z04_chapelle_pre",
+    "nom": "Meadow Chapel",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.3"
+    ]
+   },
+   {
+    "id": "z04_moulin_brume",
+    "nom": "Haze Gristmill",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.4"
+    ]
+   },
+   {
+    "id": "z04_ferme_sorgho",
+    "nom": "The Syrup Place",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.5"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "b_clairebrume",
+    "nom": "Fiddler's Mill",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.6",
+     "dp.c1.7",
+     "dp.c1.8"
+    ]
+   },
+   {
+    "id": "z08_tour_feu",
+    "nom": "Iron Fire Tower",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.c1.8"
+    ],
+    "histoire": "Citée avec {lieu:b_clairebrume} en 1.8 ; la carte la place dans les Pinèdes (question Q06)."
+   },
+   {
+    "id": "z04_alambic",
+    "nom": "Cold Still",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Cold Still : peut servir de creux des {hester_tull.famille} (section 14)."
+   },
+   {
+    "id": "hameau",
+    "nom": "Lakehead Forge",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Lakehead Forge : troc d'exemple de la section 13 (Mrs. {opal_greer.famille})."
+   },
+   {
+    "id": "lac_aux_corbeaux",
+    "nom": "Crow Lake",
+    "zone": 4,
+    "carte": "secteurs",
+    "sequences": [],
+    "histoire": "Crow Lake : castors à piéger après le verdict (liberté du chapitre 1), canoë vert {de lyle_tackett.famille}."
+   },
+   {
+    "id": "village_fjords",
+    "nom": "Codfish Steps",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.1"
+    ]
+   },
+   {
+    "id": "z02_saurisserie",
+    "nom": "Graypass Smokehouse",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.2",
+     "dp.c2.6"
+    ],
+    "court": "Graypass"
+   },
+   {
+    "id": "z02_ferme_renards",
+    "nom": "Silver Fox Farm",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.3",
+     "dp.c2.4",
+     "dp.c2.4b"
+    ]
+   },
+   {
+    "id": "cascade_fjord",
+    "nom": "Sea Veil Falls",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.6"
+    ]
+   },
+   {
+    "id": "z02_fanal_cormorans",
+    "nom": "Cormorant Point Light",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.7"
+    ]
+   },
+   {
+    "id": "port",
+    "nom": "Mullet Harbor",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.8",
+     "dp.c2.9"
+    ]
+   },
+   {
+    "id": "z08_ville_scierie_morte",
+    "nom": "Sawdust City Chimneys",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.c2.10"
+    ]
+   },
+   {
+    "id": "z15_station_sauvetage",
+    "nom": "Surfmen's Station",
+    "zone": 15,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "D'ici l'on voit les fanions {de lieu:h_pointe_decima} ; au-delà, le bayou en crue ferme le sud tant que les quatre manquent."
+   },
+   {
+    "id": "scierie",
+    "nom": "Yellow Row",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.1"
+    ]
+   },
+   {
+    "id": "z08_camp_resiniers",
+    "nom": "Blond Rosin Still",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.2",
+     "dp.c3.3"
+    ]
+   },
+   {
+    "id": "h_bergers",
+    "nom": "The Bell Fold",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.4"
+    ]
+   },
+   {
+    "id": "z07_pavillon_lune",
+    "nom": "Pale Moon Pavilion",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.5"
+    ]
+   },
+   {
+    "id": "ile_ruines",
+    "nom": "Island of Ruins",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.6"
+    ]
+   },
+   {
+    "id": "fort",
+    "nom": "Fort Desolation",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.6"
+    ]
+   },
+   {
+    "id": "z07_debarcadere_bouleaux",
+    "nom": "Three Birches Landing",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.6"
+    ]
+   },
+   {
+    "id": "sources",
+    "nom": "Curtain Falls and Hot Springs",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.7"
+    ]
+   },
+   {
+    "id": "z05_camp_arpenteurs",
+    "nom": "Damsite Survey Camp",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.8"
+    ]
+   },
+   {
+    "id": "h_bardeaux",
+    "nom": "Shingle Ring",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.9"
+    ]
+   },
+   {
+    "id": "arbre_creux",
+    "nom": "The Hollow Giant",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.10"
+    ]
+   },
+   {
+    "id": "z03_camp_bucherons",
+    "nom": "Big Stump Camp",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.10"
+    ]
+   },
+   {
+    "id": "trappeurs",
+    "nom": "Mossback Trappers' Camp",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.c3.11",
+     "dp.c3.12",
+     "dp.c3.13"
+    ],
+    "enfants_y_vivent": true,
+    "court": "Mossback"
+   },
+   {
+    "id": "z03_tour_guet",
+    "nom": "Fire Lookout Perch",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.1"
+    ]
+   },
+   {
+    "id": "b_pierrerousse",
+    "nom": "Redjack Diggings",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.2"
+    ],
+    "court": "Redjack"
+   },
+   {
+    "id": "z06_bourg_adobe",
+    "nom": "Acequia Plaza",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.3"
+    ]
+   },
+   {
+    "id": "relais",
+    "nom": "Old Stage Stand",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.4"
+    ]
+   },
+   {
+    "id": "z06_fleche_courrier",
+    "nom": "Air Mail Arrow",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.5"
+    ]
+   },
+   {
+    "id": "z06_decor_cinema",
+    "nom": "Picture-Show Street",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.6"
+    ]
+   },
+   {
+    "id": "arche",
+    "nom": "The Great Arch",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.7"
+    ]
+   },
+   {
+    "id": "mine",
+    "nom": "Played-Out Mine",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.7"
+    ],
+    "histoire": "Played-Out Mine : le puits où les bergers jettent {earl_cobb.famille} (N4)."
+   },
+   {
+    "id": "f06_04",
+    "nom": "Tank Sheep Camp",
+    "zone": 6,
+    "carte": "villages",
+    "sequences": [
+     "dp.c4.7"
+    ],
+    "histoire": "Tank Sheep Camp : les bergers du nœud N4."
+   },
+   {
+    "id": "z06_camp_moutonniers",
+    "nom": "Shearing Camp",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.8"
+    ]
+   },
+   {
+    "id": "z06_piege_mustangs",
+    "nom": "Wing Corral",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Peut servir de parc à {dutch_yoder.complet} (section 14)."
+   },
+   {
+    "id": "z06_mare_mustangs",
+    "nom": "Mustang Waterhole",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Le point d'eau que tiennent les rabatteurs {de dutch_yoder.famille}."
+   },
+   {
+    "id": "z06_gue_sable",
+    "nom": "Dry Wash Crossing",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Peut servir de gué où {nell_cobb} retrouve son père après le Géant (section 14, à vérifier sur la carte)."
+   },
+   {
+    "id": "z09_pompes_riz",
+    "nom": "Sheafwater Pumping Plant",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.9"
+    ]
+   },
+   {
+    "id": "cabanes",
+    "nom": "Shantyboat Bend",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.10"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z11_sechoirs_crevettes",
+    "nom": "Pink Platforms",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.11"
+    ]
+   },
+   {
+    "id": "ile_plumes",
+    "nom": "Feather Island",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [
+     "dp.c4.12"
+    ]
+   },
+   {
+    "id": "ile_plumassiers",
+    "nom": "Plume Hunters' Camp",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.12"
+    ]
+   },
+   {
+    "id": "ile_heronniere",
+    "nom": "Egret Rookery",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.13"
+    ]
+   },
+   {
+    "id": "ile_gardien",
+    "nom": "Warden's Blind",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.13"
+    ]
+   },
+   {
+    "id": "z11_station_pilotes",
+    "nom": "Bar Pilots' Lookout",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.c4.14"
+    ]
+   },
+   {
+    "id": "oiseaux",
+    "nom": "Bird Island",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Bird Island : en {g:annee-23}, {abel} y a tué {ulysse_verret.complet}. Dans le Delta, à cinq kilomètres {de lieu:ile_plumes}."
+   },
+   {
+    "id": "z11_gloriette_gardien",
+    "nom": "Egret Warden's Post",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Egret Warden's Post : le garde du delta ne veille que de jour (N5)."
+   },
+   {
+    "id": "h_longs_jardins",
+    "nom": "Long Lot Gardens",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.1"
+    ]
+   },
+   {
+    "id": "sucrerie",
+    "nom": "Cold Chimney Quarters",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.2"
+    ]
+   },
+   {
+    "id": "z09_derricks",
+    "nom": "Sour Gas Derricks",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.2"
+    ]
+   },
+   {
+    "id": "z12_epicerie_thibodeaux",
+    "nom": "Thibodeaux's Grocery",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.3"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z09_carrefour_bal",
+    "nom": "Two-Step Crossing",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.4"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "monarques",
+    "nom": "Monarch Oak",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.5"
+    ]
+   },
+   {
+    "id": "gare",
+    "nom": "Hatcher's Switch",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.6"
+    ]
+   },
+   {
+    "id": "allee",
+    "nom": "The Long Oak Walk",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.7"
+    ]
+   },
+   {
+    "id": "plantation",
+    "nom": "Bellefontaine Manor",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.7"
+    ]
+   },
+   {
+    "id": "hameau_levee",
+    "nom": "Roustabout Landing",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.8"
+    ]
+   },
+   {
+    "id": "z12_ponton_passeur",
+    "nom": "Skiff Ferry Stage",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Skiff Ferry Stage : le premier bac, vers la rive sud."
+   },
+   {
+    "id": "z15_lazaret",
+    "nom": "Two Shores Quarantine",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.9"
+    ]
+   },
+   {
+    "id": "z00_bourg_du_bac",
+    "nom": "Artichoke Landing",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.c5.10"
+    ]
+   },
+   {
+    "id": "cathedrale",
+    "nom": "St. Louis Cathedral",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.1",
+     "dp.c6.15"
+    ]
+   },
+   {
+    "id": "z13_cimetiere_roseline",
+    "nom": "St. Roseline Cemetery",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.2"
+    ]
+   },
+   {
+    "id": "faubourg",
+    "nom": "Pecan Shade Porches",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.4",
+     "dp.c6.16"
+    ]
+   },
+   {
+    "id": "gare_triage",
+    "nom": "Port and Switchyard",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.5"
+    ]
+   },
+   {
+    "id": "b_trois_chenes",
+    "nom": "Jubilee Oaks",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.6"
+    ]
+   },
+   {
+    "id": "cypres",
+    "nom": "Cypress Cathedral",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.7"
+    ]
+   },
+   {
+    "id": "h_vieille_rive",
+    "nom": "Bayou Oldbank",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.7"
+    ]
+   },
+   {
+    "id": "h_pointe_decima",
+    "nom": "Decima Point",
+    "zone": 15,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.8",
+     "dp.c6.12",
+     "dp.e.2"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "ile_sel",
+    "nom": "Salt Hill Island",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [
+     "dp.c6.9"
+    ]
+   },
+   {
+    "id": "ile_poudre",
+    "nom": "Powder Key",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [
+     "dp.c6.9"
+    ]
+   },
+   {
+    "id": "ile_batterie",
+    "nom": "Powder Key Battery",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.9"
+    ],
+    "histoire": "Les casemates {de lieu:ile_poudre}, où le grain jette le lougre (6.9)."
+   },
+   {
+    "id": "ile_valse",
+    "nom": "Last Waltz Island",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [
+     "dp.c6.10"
+    ]
+   },
+   {
+    "id": "h_pilotis_houle",
+    "nom": "Gull Stilts",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.10"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z15_camp_ecaillers",
+    "nom": "Whiteshell Camp",
+    "zone": 19,
+    "carte": "points",
+    "sequences": [
+     "dp.c6.11"
+    ]
+   },
+   {
+    "id": "ile_lanterne",
+    "nom": "Lantern Island",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [],
+    "histoire": "Hors du fil : le gardien du phare note les barques sans feu."
+   },
+   {
+    "id": "ile_phare",
+    "nom": "Lantern Island Light",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Le phare {de lieu:ile_lanterne}."
+   },
+   {
+    "id": "ile_coquilles",
+    "nom": "Shell Mound Island",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [],
+    "histoire": "Hors du fil : les gardiens sans titre {de lieu:f18_03}."
+   },
+   {
+    "id": "ile_tertres",
+    "nom": "The Old Shell Mounds",
+    "zone": 18,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Les tertres {de lieu:ile_coquilles}."
+   },
+   {
+    "id": "f18_03",
+    "nom": "Hollow Horn Camp",
+    "zone": 18,
+    "carte": "villages",
+    "sequences": [],
+    "histoire": "Hollow Horn Camp : une peau contre des huîtres."
+   },
+   {
+    "id": "ile_phoques",
+    "nom": "Seal Stacks",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [],
+    "histoire": "Hors du fil : c'est là qu'il a passé l'été de {g:annee-15}, à ne pas rentrer (calendrier de {g:annee-15}, moufles à sa taille)."
+   },
+   {
+    "id": "ile_pelicans",
+    "nom": "Pelican Bar",
+    "zone": 18,
+    "carte": "iles",
+    "sequences": [],
+    "histoire": "Hors du fil : le vapeur échoué, dépôt {de theophile_mayeux.famille}."
+   },
+   {
+    "id": "z14_halle_maraichers",
+    "nom": "Truck Farmers' Shed",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Truck Farmers' Shed : {lucien_garsaud.complet} y achète poil et plume."
+   },
+   {
+    "id": "pilotis",
+    "nom": "Waltz Pilings",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [],
+    "histoire": "Waltz Pilings : troc d'exemple de la section 13 ({telesphore_boudreaux.complet})."
+   },
+   {
+    "id": "cabane_abel",
+    "nom": "La cabane {de abel}",
+    "zone": 1,
+    "carte": "à créer",
+    "sequences": [
+     "dp.p.3",
+     "dp.p.4"
+    ],
+    "a_creer": {
+     "quoi": "Cabane de rondins d'une pièce, sous la source fumante, côté est du lac : poêle, lit, boîte de fer-blanc sous le lit, planches à peaux.",
+     "pres_de": "z01_source_fumante"
+    }
+   },
+   {
+    "id": "combe_renards",
+    "nom": "La combe aux renards",
+    "zone": 1,
+    "carte": "à créer",
+    "sequences": [],
+    "a_creer": {
+     "quoi": "Combe du côté est où vivent les derniers renards argentés sauvages ; terriers, puis caisses à claire-voie selon N2.",
+     "pres_de": "z01_source_fumante"
+    }
+   },
+   {
+    "id": "lac_gele",
+    "nom": "Le lac gelé",
+    "zone": 1,
+    "carte": "à créer",
+    "sequences": [
+     "dp.p.2"
+    ],
+    "a_creer": {
+     "quoi": "Le lac existe dans le relief de la carte et plusieurs lieux le citent ; il lui manque un point à son nom, avec la ligne de pièges de la rive sud.",
+     "pres_de": "z01_scie_glace"
+    }
+   },
+   {
+    "id": "creux_tull",
+    "nom": "Le creux des {hester_tull.famille}",
+    "zone": 4,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c1.9"
+    ],
+    "a_creer": {
+     "quoi": "Ferme et séchoir dans un creux au-dessus {de lieu:lac_aux_corbeaux} ; clochettes à vache en travers du sentier. Ou rattacher à {lieu:z04_alambic}.",
+     "pres_de": "z04_alambic"
+    },
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "comptoir_stroud",
+    "nom": "Le comptoir {de hiram_stroud.famille}",
+    "zone": 4,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c1.6"
+    ],
+    "a_creer": {
+     "quoi": "Magasin et comptoir de fourrures {de lieu:b_clairebrume} : la fenêtre où il tourne les peaux, l'arrière-boutique et la balance du gendre, le guichet du télégraphe.",
+     "pres_de": "b_clairebrume"
+    },
+    "dans": "b_clairebrume"
+   },
+   {
+    "id": "fjord_camp",
+    "nom": "Le camp de l'aurore",
+    "zone": 2,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c2.5"
+    ],
+    "a_creer": {
+     "quoi": "Replat de camp au-dessus du chenal, vue au nord : aurore et orques.",
+     "pres_de": "village_fjords"
+    }
+   },
+   {
+    "id": "pension_mullet",
+    "nom": "La pension {de lieu:port}",
+    "zone": 8,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c2.8",
+     "dp.c2.9"
+    ],
+    "a_creer": {
+     "quoi": "Pension de port où {earl_cobb.famille} mène {abel} : la salle, la table, la chambre du vol.",
+     "pres_de": "port"
+    },
+    "dans": "port"
+   },
+   {
+    "id": "bureau_port_mullet",
+    "nom": "Le bureau du port",
+    "zone": 8,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c2.8"
+    ],
+    "a_creer": {
+     "quoi": "Guichet du télégraphe et de la poste {de lieu:port}.",
+     "pres_de": "port"
+    },
+    "dans": "port"
+   },
+   {
+    "id": "cabane_haute_ligne",
+    "nom": "La cabane de la haute ligne",
+    "zone": 3,
+    "carte": "à créer",
+    "sequences": [],
+    "a_creer": {
+     "quoi": "Cabane de ligne {de toby_harlan.complet} au-dessus {de lieu:trappeurs.court}, vidée par {earl_cobb.famille}.",
+     "pres_de": "trappeurs"
+    }
+   },
+   {
+    "id": "cimetiere_two_step",
+    "nom": "Le cimetière {de lieu:z09_carrefour_bal}",
+    "zone": 9,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c5.4"
+    ],
+    "a_creer": {
+     "quoi": "La tombe de sa mère et une croix « {abel.complet}, {g:annee-58} – », peinture refaite.",
+     "pres_de": "z09_carrefour_bal"
+    },
+    "dans": "z09_carrefour_bal"
+   },
+   {
+    "id": "atelier_fourreur",
+    "nom": "L'atelier du fourreur",
+    "zone": 14,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c6.3",
+     "dp.c6.13",
+     "dp.c6.14"
+    ],
+    "a_creer": {
+     "quoi": "Atelier de pelleterie à l'étage sur cour, rue du Vieux Carré (décrit en section 12).",
+     "pres_de": "cathedrale"
+    }
+   },
+   {
+    "id": "maison_fourrures_port",
+    "nom": "La maison de fourrures du port",
+    "zone": 16,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c6.5"
+    ],
+    "a_creer": {
+     "quoi": "Table de tri, ballots de rats musqués, apprêteur.",
+     "pres_de": "gare_triage"
+    },
+    "dans": "gare_triage"
+   },
+   {
+    "id": "marais_decima",
+    "nom": "Le marais loué {de lieu:h_pointe_decima}",
+    "zone": 15,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c6.12",
+     "dp.e.1"
+    ],
+    "a_creer": {
+     "quoi": "Marais à rat musqué, piquets rouges numérotés tous les cent pas, pancarte en anglais.",
+     "pres_de": "h_pointe_decima"
+    }
+   },
+   {
+    "id": "maison_doucet",
+    "nom": "La maison des {philomene_doucet.famille}",
+    "zone": 17,
+    "carte": "à créer",
+    "sequences": [
+     "dp.c6.4",
+     "dp.c6.16",
+     "dp.e.2",
+     "dp.e.3"
+    ],
+    "a_creer": {
+     "quoi": "Maison à galerie {de lieu:faubourg} : le perron, la barrière, la table sous les pacaniers, la fenêtre au mannequin.",
+     "pres_de": "faubourg"
+    },
+    "dans": "faubourg"
+   }
+  ]
+ }
+}

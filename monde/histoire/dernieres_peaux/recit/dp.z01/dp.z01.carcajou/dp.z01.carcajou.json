@@ -1,0 +1,164 @@
+{
+ "format": 1,
+ "id": "dp.z01.carcajou",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z01",
+ "enfants": [],
+ "titre": "Le garde-manger de sciure",
+ "resume": "Les deux scieurs de glace gardent leur viande sous la sciure. Elle disparaît, et ils s'accusent l'un l'autre. {abel} reconnaît la façon de faire : il a déjà perdu six hivers contre un voleur de cette sorte.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_scie_glace",
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "scieurs_glace"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.p.4"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 25,
+  "trajet_pct": 30,
+  "trajet": "à pied ; de la découpe aux pins couchés, un kilomètre et demi"
+ },
+ "sources": [
+  "monde/zones/01_hautes_montagnes (découpe de glace, pins couchés)",
+  "bible, section 9 (les années : le carcajou)"
+ ],
+ "a_verifier": [
+  "Carcajou avec des petits en fin d'hiver : saison à accorder avec le moment de la neige (à vérifier)."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Les deux scieurs, distincts à la silhouette.",
+   "fait_quand": "On sait lequel parle sans voir sa bouche."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Le carcajou : bonds, fouille, grognement ; la scie à deux ; le montage d'une cache.",
+   "fait_quand": "Quatre passes au moins, pattes sans glissement dans la neige."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Assommoir à armer, appât qui disparaît sans déclencher.",
+   "fait_quand": "Le joueur voit à quoi le piège a manqué."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver qui mange la viande des scieurs.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_scie_glace",
+   "rayon_m": 120,
+   "detail": "Le joueur arrive à la découpe pendant que les deux hommes s'engueulent.",
+   "si": {
+    "fait": "dp.p.4"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "La scie qui grince sur le lac, s'arrête, et deux voix qui montent à sa place.",
+    "depuis": "la rive et la crête",
+    "portee_m": 700
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Une traînée dans la neige, de la sciure retournée vers les pins couchés.",
+    "depuis": "le traîneau de glace",
+    "portee_m": 40
+   }
+  ],
+  "ce_qui_se_passe": "1. Trois matins que la viande manque sous la sciure ; chacun des deux scieurs a sa théorie sur l'autre.\n2. {abel} lit la neige : cinq doigts larges, une allure en bonds, la viande traînée. « Carcajou. » Ils n'en ont jamais vu et ne le croient pas.\n3. Il tend trois assommoirs ; la bête prend trois fois l'appât et jamais le coup. Il compte ses échecs à voix haute.\n4. Au camp, il sort la peau de {g:annee-5}, regarde son étiquette et la range.\n5. Il choisit : bâtir une cache en rondins qu'elle n'ouvrira pas, ou l'attendre à la carabine devant son trou, sous les pins couchés.\n6. Les scieurs le paient d'un bloc de glace, en plein hiver.",
+  "issues": [
+   {
+    "id": "cache",
+    "titre": "Bâtir la cache",
+    "comment": "Monter avec les scieurs une cache de rondins chargée de pierres.",
+    "effets": [
+     {
+      "ecrit": "hm_carcajou",
+      "valeur": "cache"
+     }
+    ],
+    "prix": "Une journée à charrier des rondins, pas une peau, et un bloc de glace dont il ne sait que faire.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Quand il repasse, des dents sont plantées dans la cache, qui a tenu. Cette nuit-là, au camp le plus proche, c'est son lard qui disparaît."
+     }
+    ]
+   },
+   {
+    "id": "pris",
+    "titre": "La tirer",
+    "comment": "Attendre sans bouger devant le trou et tirer.",
+    "effets": [
+     {
+      "ecrit": "hm_carcajou",
+      "valeur": "pris"
+     }
+    ],
+    "prix": "La peau entre au ballot et vaut deux ordinaires. C'était une femelle : sous les racines, deux petits grognent.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Les scieurs ont cloué une patte à leur traîneau et racontent que c'était un ours."
+     }
+    ],
+    "phrase_abel": "Il me volait aussi, l'autre."
+   },
+   {
+    "id": "laisse",
+    "titre": "Les laisser à leur affaire",
+    "comment": "S'en aller.",
+    "effets": [
+     {
+      "ecrit": "hm_carcajou",
+      "valeur": "laisse"
+     }
+    ],
+    "prix": "Rien pour lui : les deux hommes ne se parlent plus, et une scie de long se tient à un seul à grand-peine.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Un seul homme scie ; le rectangle d'eau noire a repris la moitié de sa glace."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "peau_volee",
+    "si": {
+     "fait": "dp.c2.9"
+    },
+    "quoi": "La peau de {g:annee-5} est partie avec {earl_cobb.famille} : au camp, il ouvre le ballot à sa place, ne trouve rien et ne dit pas le nombre."
+   }
+  ],
+  "echec": "Un coup manqué fait fuir la bête jusqu'au lendemain ; on peut attendre autant de nuits qu'on veut. S'il s'en va, c'est l'issue « laisse »."
+ }
+}

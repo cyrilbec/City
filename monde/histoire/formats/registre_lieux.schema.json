@@ -1,0 +1,103 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « lieux »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "nom",
+     "zone",
+     "carte",
+     "sequences"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "nom": {
+      "type": "string",
+      "minLength": 1
+     },
+     "zone": {
+      "type": "integer"
+     },
+     "carte": {
+      "enum": [
+       "points",
+       "villages",
+       "iles",
+       "secteurs",
+       "à créer"
+      ],
+      "description": "où monde/ le décrit"
+     },
+     "sequences": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     },
+     "a_creer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "quoi",
+       "pres_de"
+      ],
+      "properties": {
+       "quoi": {
+        "type": "string",
+        "minLength": 1
+       },
+       "pres_de": {
+        "type": "string",
+        "minLength": 1
+       },
+       "xy": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "dans": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "enfants_y_vivent": {
+      "type": "boolean"
+     },
+     "histoire": {
+      "type": "string",
+      "minLength": 1
+     },
+     "fiche": {
+      "$ref": "enveloppe.schema.json#/definitions/identifiant"
+     },
+     "court": {
+      "type": "string",
+      "minLength": 1,
+      "description": "forme abrégée en usage dans les textes ; citée par {lieu:<id>.court}"
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

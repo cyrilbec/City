@@ -1,0 +1,1876 @@
+{
+ "format": 1,
+ "id": "reg.personnages",
+ "niveau": "registre",
+ "sorte": "registre_personnages",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les personnages",
+ "resume": "Tous les personnages nommés de la bible, et ceux que l'échantillon ajoute : fiche courte, qui peut mourir et depuis quand, qui le remplace.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 2, 6 et 7"
+ ],
+ "questions": [
+  "Q08"
+ ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.surnom",
+   "passage": "le vieux {abel.surnom}",
+   "pourquoi": "« le vieux » + diminutif : la rumeur parle de lui comme les anglophones l'appellent."
+  },
+  {
+   "ref": "dell_rainey.surnom",
+   "passage": "« le {dell_rainey.surnom} »",
+   "pourquoi": "L'article « le » s'accorde avec le surnom."
+  },
+  {
+   "ref": "celeste_aubert.famille",
+   "passage": "née {celeste_aubert.famille}",
+   "pourquoi": "Le nom de jeune fille de la tante est celui de la femme du héros : elles sont sœurs."
+  }
+ ],
+ "contenu": {
+  "note": "« tuable_des » : premier nœud où le joueur peut le tuer ; null avec « protege » : le jeu ne propose aucun geste violent face à lui. Un enfant n'est jamais mortel. Les figurants des séries (trocs, rencontres) s'ajoutent par demande.",
+  "entrees": [
+   {
+    "id": "abel",
+    "nom": "{abel} {abel.famille}",
+    "sorte": "principal",
+    "zone": 1,
+    "role": "Le héros : vieux trappeur cadien qui descend porter {g:absence_ans:lettres} ans de peaux à sa fille.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.p.1",
+    "lieu": "cabane_abel",
+    "age": "{g:heros.age}",
+    "veut": "Arriver avant le mariage et poser le ballot devant sa fille.",
+    "protege": "C'est le joueur : s'il tombe, le jeu reprend à son dernier camp ; il ne meurt pas pendant l'histoire.",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.2",
+     "dp.p.3",
+     "dp.p.4",
+     "dp.p.5",
+     "dp.c1.1",
+     "dp.c1.2",
+     "dp.c1.3",
+     "dp.c1.4",
+     "dp.c1.5",
+     "dp.c1.6",
+     "dp.c1.7",
+     "dp.c1.8",
+     "dp.c1.9",
+     "dp.c2.1",
+     "dp.c2.2",
+     "dp.c2.3",
+     "dp.c2.4",
+     "dp.c2.4b",
+     "dp.c2.5",
+     "dp.c2.6",
+     "dp.c2.7",
+     "dp.c2.8",
+     "dp.c2.9",
+     "dp.c2.10",
+     "dp.c3.1",
+     "dp.c3.2",
+     "dp.c3.3",
+     "dp.c3.4",
+     "dp.c3.5",
+     "dp.c3.6",
+     "dp.c3.7",
+     "dp.c3.8",
+     "dp.c3.9",
+     "dp.c3.10",
+     "dp.c3.11",
+     "dp.c3.12",
+     "dp.c3.13",
+     "dp.c4.1",
+     "dp.c4.2",
+     "dp.c4.3",
+     "dp.c4.4",
+     "dp.c4.5",
+     "dp.c4.6",
+     "dp.c4.7",
+     "dp.c4.8",
+     "dp.c4.9",
+     "dp.c4.10",
+     "dp.c4.11",
+     "dp.c4.12",
+     "dp.c4.13",
+     "dp.c4.14",
+     "dp.c5.1",
+     "dp.c5.2",
+     "dp.c5.3",
+     "dp.c5.4",
+     "dp.c5.5",
+     "dp.c5.6",
+     "dp.c5.7",
+     "dp.c5.8",
+     "dp.c5.9",
+     "dp.c5.10",
+     "dp.c6.1",
+     "dp.c6.2",
+     "dp.c6.3",
+     "dp.c6.4",
+     "dp.c6.5",
+     "dp.c6.6",
+     "dp.c6.7",
+     "dp.c6.8",
+     "dp.c6.9",
+     "dp.c6.10",
+     "dp.c6.11",
+     "dp.c6.12",
+     "dp.c6.13",
+     "dp.c6.14",
+     "dp.c6.15",
+     "dp.c6.16",
+     "dp.e.1",
+     "dp.e.2",
+     "dp.e.3"
+    ],
+    "fiche": "perso.abel",
+    "surnoms": [
+     "{g:heros.surnoms.1}",
+     "{g:heros.surnoms.2}",
+     "{g:heros.surnoms.3}"
+    ],
+    "prenom": "{g:heros.prenom}",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "enoch_kittredge",
+    "nom": "{enoch_kittredge} {enoch_kittredge.famille}",
+    "sorte": "proche",
+    "zone": 1,
+    "role": "Gardien du {lieu:refuge}, ancien muletier ; il a trouvé {abel} et l'a descendu en traîneau. Le dernier homme du monde {de abel}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2",
+    "premiere": "dp.p.1",
+    "lieu": "refuge",
+    "age": 50,
+    "si_tue": "Le refuge reste froid, le chien suit {abel} jusqu'au col puis remonte ; pas de carte postale dans l'épilogue.",
+    "veut": "Finir l'appentis avant la saison des marcheurs et qu'on lui fiche la paix.",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.5",
+     "dp.z01.releve",
+     "dp.z01.crane"
+    ],
+    "prenom": "Enoch",
+    "famille": "Kittredge"
+   },
+   {
+    "id": "major",
+    "nom": "Major",
+    "sorte": "bete",
+    "zone": 1,
+    "role": "Le chien {de enoch_kittredge.famille}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.p.1",
+    "lieu": "refuge",
+    "sequences": [
+     "dp.p.1",
+     "dp.p.5"
+    ]
+   },
+   {
+    "id": "toby_harlan",
+    "nom": "{toby_harlan} {toby_harlan.famille}",
+    "sorte": "proche",
+    "zone": 3,
+    "role": "Jeune trappeur {de lieu:trappeurs.court} ; il a relevé les lignes {de abel} en le croyant perdu. Il piège mieux que lui.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2.e3",
+    "premiere": "dp.p.2",
+    "lieu": "trappeurs",
+    "age": 27,
+    "remplacant": "ruth_harlan",
+    "si_tue": "{ruth_harlan} tient le camp avec le frère de Toby, {dale_harlan} ; les scènes {de lieu:trappeurs.court} se jouent sans homme qui rentre.",
+    "veut": "Une maison à lui avant ses trente ans, et ne plus fendre de bardeau l'été.",
+    "sequences": [
+     "dp.p.2",
+     "dp.p.3",
+     "dp.c3.9",
+     "dp.c3.12",
+     "dp.c3.13"
+    ],
+    "fiche": "perso.toby_harlan",
+    "prenom": "Toby",
+    "famille": "Harlan"
+   },
+   {
+    "id": "ruth_harlan",
+    "nom": "{ruth_harlan} {ruth_harlan.famille}",
+    "sorte": "proche",
+    "zone": 3,
+    "role": "Femme {de toby_harlan} ; parle peu, regarde les mains des gens.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.11",
+    "premiere": "dp.c3.11",
+    "lieu": "trappeurs",
+    "age": 25,
+    "remplacant": "dale_harlan",
+    "si_tue": "{dale_harlan} tient le camp ; personne ne fait de lit près du poêle.",
+    "sequences": [
+     "dp.c3.11",
+     "dp.c3.12",
+     "dp.c3.13"
+    ],
+    "prenom": "Ruth",
+    "famille": "{toby_harlan.famille}"
+   },
+   {
+    "id": "annie_harlan",
+    "nom": "{annie_harlan} {annie_harlan.famille}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Fille des {toby_harlan.famille}, quatre ans ; ne reconnaît pas son père après un hiver.",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c3.11",
+    "lieu": "trappeurs",
+    "age": 4,
+    "sequences": [
+     "dp.c3.11",
+     "dp.c3.12"
+    ],
+    "prenom": "Annie",
+    "famille": "{toby_harlan.famille}"
+   },
+   {
+    "id": "enfant_harlan",
+    "nom": "Le second enfant des {toby_harlan.famille}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "L'autre enfant {de toby_harlan} et {ruth_harlan}.",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c3.11",
+    "lieu": "trappeurs",
+    "sequences": [
+     "dp.c3.11"
+    ]
+   },
+   {
+    "id": "dale_harlan",
+    "nom": "{dale_harlan} {dale_harlan.famille}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Frère {de toby_harlan} ; ne paraît que si {toby_harlan} est mort.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.11",
+    "premiere": "dp.c3.11",
+    "lieu": "trappeurs",
+    "sequences": [],
+    "prenom": "Dale",
+    "famille": "{toby_harlan.famille}"
+   },
+   {
+    "id": "hiram_stroud",
+    "nom": "{hiram_stroud} {hiram_stroud.famille}",
+    "sorte": "proche",
+    "zone": 4,
+    "role": "Acheteur de fourrures {de lieu:b_clairebrume} ; honnête au cent, il porte le premier verdict et donne la toile cirée.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.6",
+    "premiere": "dp.c1.6",
+    "lieu": "comptoir_stroud",
+    "age": 63,
+    "remplacant": "wesley_pruitt",
+    "si_tue": "Son gendre achète au poids et ne donne pas de toile.",
+    "veut": "Vendre le comptoir à son gendre et voir la mer une fois.",
+    "sequences": [
+     "dp.c1.6",
+     "dp.c1.7",
+     "dp.c1.8"
+    ],
+    "prenom": "Hiram",
+    "famille": "Stroud"
+   },
+   {
+    "id": "wesley_pruitt",
+    "nom": "{wesley_pruitt} {wesley_pruitt.famille}",
+    "sorte": "figure",
+    "zone": 4,
+    "role": "Gendre {de hiram_stroud.famille} ; achète au poids, sans regarder, les peaux des {virgil_sligh.famille} et {de lyle_tackett.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.6",
+    "premiere": "dp.c1.6",
+    "lieu": "comptoir_stroud",
+    "sequences": [
+     "dp.c1.6"
+    ],
+    "prenom": "Wesley",
+    "famille": "Pruitt"
+   },
+   {
+    "id": "edith_garrow",
+    "nom": "{edith_garrow} {edith_garrow.famille}",
+    "sorte": "proche",
+    "zone": 2,
+    "role": "Éleveuse de renards argentés, ancienne institutrice : l'avenir de la fourrure. Deuxième verdict, nœud N2.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.3",
+    "premiere": "dp.c2.3",
+    "lieu": "z02_ferme_renards",
+    "age": 44,
+    "remplacant": "malcolm_garrow",
+    "si_tue": "{malcolm_garrow} vend les bêtes ; la ferme est vide au retour.",
+    "veut": "Du sang neuf pour ses renards et rembourser la banque avant l'hiver.",
+    "sequences": [
+     "dp.c2.3",
+     "dp.c2.4"
+    ],
+    "prenom": "Edith",
+    "famille": "Garrow"
+   },
+   {
+    "id": "malcolm_garrow",
+    "nom": "{malcolm_garrow} {malcolm_garrow.famille}",
+    "sorte": "figure",
+    "zone": 2,
+    "role": "Mari {de edith_garrow}, une jambe raide ; veille seul au fusil la nuit de la barque noire.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.3",
+    "premiere": "dp.c2.3",
+    "lieu": "z02_ferme_renards",
+    "sequences": [
+     "dp.c2.4b"
+    ],
+    "prenom": "Malcolm",
+    "famille": "{edith_garrow.famille}"
+   },
+   {
+    "id": "encarnacion_baca",
+    "nom": "{encarnacion_baca} {encarnacion_baca.famille}, {encarnacion_baca.surnom}",
+    "sorte": "proche",
+    "zone": 6,
+    "role": "Tenancière de l'{lieu:relais} ; elle a vu {abel} monter, redescendre, remonter. Elle garde le colis de {g:annee-15}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.4",
+    "premiere": "dp.c4.4",
+    "lieu": "relais",
+    "age": 67,
+    "remplacant": "manuel",
+    "si_tue": "{manuel} donne le colis sans savoir ce que c'est.",
+    "veut": "Que le camion du courrier arrive à l'heure et que son petit-neveu apprenne à lire.",
+    "sequences": [
+     "dp.c4.4"
+    ],
+    "prenom": "Encarnación",
+    "famille": "Baca",
+    "surnoms": [
+     "doña Chona"
+    ]
+   },
+   {
+    "id": "manuel",
+    "nom": "Manuel",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Garçon d'écurie du relais (adulte tant que la question Q08 n'est pas tranchée).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.4",
+    "premiere": "dp.c4.4",
+    "lieu": "relais",
+    "sequences": []
+   },
+   {
+    "id": "petit_neveu_chona",
+    "nom": "Le petit-neveu {de encarnacion_baca.surnom}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "L'enfant qui doit apprendre à lire.",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c4.4",
+    "lieu": "relais",
+    "sequences": []
+   },
+   {
+    "id": "augustin_fontenot",
+    "nom": "{augustin_fontenot} {augustin_fontenot.famille}",
+    "sorte": "proche",
+    "zone": 18,
+    "role": "Gardien de la colonie {de lieu:ile_plumes}, ancien associé {de abel} dans la chasse aux plumes : ce {que abel} aurait pu devenir en restant.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.12",
+    "premiere": "dp.c4.12",
+    "lieu": "ile_gardien",
+    "age": 59,
+    "si_tue": "La colonie n'a plus de gardien et se vide ; la tour du guet reste, registre ouvert.",
+    "veut": "Que les aigrettes tiennent dix ans et une barque qui ne prenne pas l'eau.",
+    "sequences": [
+     "dp.c4.12",
+     "dp.c4.13",
+     "dp.c4.14"
+    ],
+    "prenom": "Augustin",
+    "famille": "Fontenot"
+   },
+   {
+    "id": "clovis_thibodeaux",
+    "nom": "{clovis_thibodeaux} {clovis_thibodeaux.famille}",
+    "sorte": "proche",
+    "zone": 12,
+    "role": "Neveu {de abel}, épicier ; il parle sans arrêt, tient la page « {abel} » et le télégramme qu'il n'ose pas remettre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.3",
+    "premiere": "dp.c5.3",
+    "lieu": "z12_epicerie_thibodeaux",
+    "age": 35,
+    "remplacant": "azelie_thibodeaux",
+    "si_tue": "{azelie_thibodeaux} tient le magasin, donne la chemise, compte le courant, garde la carabine et porte le paquet.",
+    "veut": "La pompe à essence neuve et que les clients paient leur cahier.",
+    "sequences": [
+     "dp.c5.3",
+     "dp.c6.13",
+     "dp.c6.16"
+    ],
+    "prenom": "Clovis",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "azelie_thibodeaux",
+    "nom": "{azelie_thibodeaux} {azelie_thibodeaux.famille}",
+    "sorte": "figure",
+    "zone": 12,
+    "role": "Femme {de clovis_thibodeaux} ; donne la chemise « pour arriver propre ».",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.3",
+    "premiere": "dp.c5.3",
+    "lieu": "z12_epicerie_thibodeaux",
+    "sequences": [
+     "dp.c5.3"
+    ],
+    "prenom": "Azélie",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "enfants_clovis",
+    "nom": "Les cinq enfants {de clovis_thibodeaux}",
+    "sorte": "groupe",
+    "zone": 12,
+    "role": "Cinq enfants à l'épicerie.",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c5.3",
+    "lieu": "z12_epicerie_thibodeaux",
+    "sequences": []
+   },
+   {
+    "id": "zenon_dardar",
+    "nom": "{zenon_dardar} {zenon_dardar.famille}",
+    "sorte": "proche",
+    "zone": 10,
+    "role": "Trappeur et pêcheur houma ; passe {abel} en pirogue et échange le feutre contre un chapeau de latanier.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.7",
+    "premiere": "dp.c6.7",
+    "lieu": "h_vieille_rive",
+    "age": 61,
+    "remplacant": "ovile_dardar",
+    "si_tue": "Son fils {ovile_dardar} fait le passage, payant.",
+    "veut": "Retrouver le papier que son père a signé d'une croix.",
+    "sequences": [
+     "dp.c6.7"
+    ],
+    "prenom": "Zénon",
+    "famille": "Dardar"
+   },
+   {
+    "id": "ovile_dardar",
+    "nom": "{ovile_dardar} {ovile_dardar.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Fils {de zenon_dardar}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.7",
+    "premiere": "dp.c6.7",
+    "lieu": "h_vieille_rive",
+    "sequences": [],
+    "prenom": "Ovile",
+    "famille": "{zenon_dardar.famille}"
+   },
+   {
+    "id": "celestino_morales",
+    "nom": "{celestino_morales} {celestino_morales.famille}",
+    "sorte": "proche",
+    "zone": 15,
+    "role": "Pêcheur et trappeur isleño, père {de rafael_morales} : le miroir {de abel}, qui n'a quitté personne.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.8",
+    "premiere": "dp.c6.8",
+    "lieu": "h_pointe_decima",
+    "age": 60,
+    "si_tue": "Pas de mariage : fin « Le sang ».",
+    "veut": "Garder une saison de plus le marais de son grand-père.",
+    "sequences": [
+     "dp.c6.8",
+     "dp.c6.9",
+     "dp.c6.10",
+     "dp.c6.12",
+     "dp.c6.16",
+     "dp.e.1"
+    ],
+    "prenom": "Celestino",
+    "famille": "Morales"
+   },
+   {
+    "id": "rafael_morales",
+    "nom": "{rafael_morales} {rafael_morales.famille}",
+    "sorte": "proche",
+    "zone": 16,
+    "role": "Classeur de peaux, fiancé {de odile_thibodeaux} ; dernier des quatre verdicts.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.5",
+    "premiere": "dp.c6.5",
+    "lieu": "maison_fourrures_port",
+    "age": 27,
+    "si_tue": "Pas de mariage : fin « Le sang ».",
+    "veut": "Louer l'atelier du vieux fourreur avec elle.",
+    "sequences": [
+     "dp.c6.5",
+     "dp.c6.15",
+     "dp.c6.16"
+    ],
+    "prenom": "Rafael",
+    "famille": "{celestino_morales.famille}"
+   },
+   {
+    "id": "philomene_doucet",
+    "nom": "{philomene_doucet} {philomene_doucet.famille}, née {celeste_aubert.famille}",
+    "sorte": "proche",
+    "zone": 17,
+    "role": "Tante {de odile_thibodeaux}, couturière ; elle l'a élevée, elle a envoyé {abel} là-haut et sait pourquoi.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c6.4",
+    "lieu": "maison_doucet",
+    "age": 55,
+    "veut": "Que le mariage se passe sans histoire.",
+    "protege": "{abel} ne lève pas la main sur les siens : elle ne paraît que là où le jeu ne propose aucun geste violent.",
+    "sequences": [
+     "dp.c6.4",
+     "dp.c6.15",
+     "dp.c6.16"
+    ],
+    "prenom": "Philomène",
+    "famille": "Doucet"
+   },
+   {
+    "id": "ernest_doucet",
+    "nom": "{ernest_doucet} {ernest_doucet.famille}",
+    "sorte": "proche",
+    "zone": 17,
+    "role": "Mari {de philomene_doucet}, mécanicien des tramways ; c'est lui le père, et il mène {odile_thibodeaux} à l'autel.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c6.4",
+    "lieu": "maison_doucet",
+    "age": 60,
+    "protege": "{abel} ne lève pas la main sur les siens.",
+    "sequences": [
+     "dp.c6.4",
+     "dp.c6.15",
+     "dp.c6.16"
+    ],
+    "prenom": "Ernest",
+    "famille": "{philomene_doucet.famille}"
+   },
+   {
+    "id": "odile_thibodeaux",
+    "nom": "{odile_thibodeaux} {odile_thibodeaux.famille}",
+    "sorte": "proche",
+    "zone": 14,
+    "role": "Sa fille, finisseuse en pelleterie ; elle a ses mains et son air, et ne dit jamais « papa ».",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c6.3",
+    "lieu": "atelier_fourreur",
+    "age": 24,
+    "veut": "L'atelier, {rafael_morales}, et qu'on cesse de lui parler de son père.",
+    "protege": "{abel} ne lève pas la main sur les siens.",
+    "sequences": [
+     "dp.c6.3",
+     "dp.c6.13",
+     "dp.c6.14",
+     "dp.c6.15",
+     "dp.c6.16",
+     "dp.e.2"
+    ],
+    "prenom": "Odile",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "dell_rainey",
+    "nom": "{dell_rainey} {dell_rainey.famille}, « le {dell_rainey.surnom} »",
+    "sorte": "salaud",
+    "zone": 8,
+    "role": "Chef du camp de térébenthine ; tient cent hommes par la dette, et ne triche jamais d'un cent.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.2",
+    "premiere": "dp.c3.2",
+    "lieu": "z08_camp_resiniers",
+    "age": 48,
+    "si_tue": "La compagnie envoie un chef pire ; les magasins de compagnie ne servent plus {abel}, les cavaliers le suivent.",
+    "veut": "Son quota de barils, et qu'on ne dise pas qu'il vole.",
+    "sequences": [
+     "dp.c3.2",
+     "dp.c3.3"
+    ],
+    "prenom": "Dell",
+    "famille": "Rainey",
+    "surnoms": [
+     "Capitaine"
+    ]
+   },
+   {
+    "id": "earl_cobb",
+    "nom": "{earl_cobb} {earl_cobb.famille}",
+    "sorte": "salaud",
+    "zone": 2,
+    "role": "Ancien louvetier à primes ; le premier homme avec qui {abel} a aimé voyager, et celui qui lui prend les quatre années qui tiennent.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.7",
+    "premiere": "dp.c2.1",
+    "lieu": "village_fjords",
+    "age": 52,
+    "si_tue": "{nell_cobb} l'enterre seule et vient le dire à la barrière des {philomene_doucet.famille}.",
+    "veut": "Des bottes à la pointure {de nell_cobb}, et qu'elle n'ait jamais à savoir.",
+    "sequences": [
+     "dp.c2.1",
+     "dp.c2.6",
+     "dp.c2.7",
+     "dp.c2.8",
+     "dp.c4.7"
+    ],
+    "signe_de_loin": "Une mule ferrée de trois pieds, des bottes d'homme, des souliers trop grands qui s'écartent pour cueillir ; des feux noyés et recouverts.",
+    "prenom": "Earl",
+    "famille": "Cobb"
+   },
+   {
+    "id": "nell_cobb",
+    "nom": "{nell_cobb} {nell_cobb.famille}",
+    "sorte": "figure",
+    "zone": 2,
+    "role": "Fille {de earl_cobb.famille} ; efface leurs feux, puis sème les étiquettes pour que le vieux reprenne ses peaux.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.10",
+    "premiere": "dp.c2.1",
+    "lieu": "village_fjords",
+    "age": 19,
+    "si_tue": "Plus de plaquettes sur la route ; {earl_cobb.famille} attend sous l'Arche, seul et éveillé.",
+    "sequences": [
+     "dp.c2.1",
+     "dp.c2.6",
+     "dp.c2.7",
+     "dp.c2.8",
+     "dp.c3.10",
+     "dp.c4.7",
+     "dp.c5.6",
+     "dp.c6.16"
+    ],
+    "prenom": "Nell",
+    "famille": "{earl_cobb.famille}"
+   },
+   {
+    "id": "harlow_grice",
+    "nom": "{harlow_grice} {harlow_grice.famille}",
+    "sorte": "salaud",
+    "zone": 12,
+    "role": "Chef des gardes de la levée, puis de la compagnie des marais ; il rafle des hommes, et la ville basse est sauvée par lui.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.7",
+    "premiere": "dp.c5.7",
+    "lieu": "hameau_levee",
+    "age": 45,
+    "remplacant": "roy_stubbs",
+    "si_tue": "Personne ne tient la brèche ; au chapitre 6 les gardes sont menés par {roy_stubbs.famille}.",
+    "veut": "Que ça tienne.",
+    "sequences": [
+     "dp.c5.7",
+     "dp.c5.8",
+     "dp.c6.12"
+    ],
+    "prenom": "Harlow",
+    "famille": "Grice"
+   },
+   {
+    "id": "roy_stubbs",
+    "nom": "{roy_stubbs} {roy_stubbs.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Second {de harlow_grice.famille} ; boit et tire plus vite.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.7",
+    "premiere": "dp.c5.7",
+    "lieu": "hameau_levee",
+    "sequences": [],
+    "prenom": "Roy",
+    "famille": "Stubbs"
+   },
+   {
+    "id": "theophile_mayeux",
+    "nom": "{theophile_mayeux} {theophile_mayeux.famille}",
+    "sorte": "salaud",
+    "zone": 18,
+    "role": "Marchand et armateur {de lieu:h_pilotis_houle}, trafiquant d'alcool ; il achetait le gibier {de abel} vers {g:annee-26}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.10",
+    "premiere": "dp.c6.10",
+    "lieu": "h_pilotis_houle",
+    "age": 54,
+    "si_tue": "Les barques vont à ses créanciers ; {lieu:h_pilotis_houle} se vide avant l'épilogue.",
+    "veut": "Le marais {de lieu:h_pointe_decima} pour ses débarquements.",
+    "sequences": [
+     "dp.c6.10"
+    ],
+    "prenom": "Théophile",
+    "famille": "Mayeux"
+   },
+   {
+    "id": "isaiah_moss",
+    "nom": "{isaiah_moss} {isaiah_moss.famille}",
+    "sorte": "figure",
+    "zone": 8,
+    "role": "Gemmeur endetté de trente-huit dollars (N3).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.2",
+    "premiere": "dp.c3.2",
+    "lieu": "z08_camp_resiniers",
+    "age": 26,
+    "sequences": [
+     "dp.c3.2",
+     "dp.c3.3",
+     "dp.c6.6"
+    ],
+    "prenom": "Isaiah",
+    "famille": "Moss"
+   },
+   {
+    "id": "amos_moss",
+    "nom": "{amos_moss} {amos_moss.famille}",
+    "sorte": "figure",
+    "zone": 8,
+    "role": "Frère {de isaiah_moss} ; la dette lui retombe dessus.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.3",
+    "premiere": "dp.c3.3",
+    "lieu": "z08_camp_resiniers",
+    "sequences": [
+     "dp.c3.3"
+    ],
+    "prenom": "Amos",
+    "famille": "{isaiah_moss.famille}"
+   },
+   {
+    "id": "mere_moss",
+    "nom": "La mère des {isaiah_moss.famille}",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "À {lieu:b_trois_chenes}, demande si quelqu'un est passé par le camp.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.6",
+    "premiere": "dp.c6.6",
+    "lieu": "b_trois_chenes",
+    "sequences": [
+     "dp.c6.6"
+    ]
+   },
+   {
+    "id": "lucius_tate",
+    "nom": "{lucius_tate} {lucius_tate.famille}",
+    "sorte": "figure",
+    "zone": 12,
+    "role": "Docker raflé sur la levée ; sa femme est de l'autre côté de l'eau (N6).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.8",
+    "premiere": "dp.c5.8",
+    "lieu": "hameau_levee",
+    "age": 31,
+    "sequences": [
+     "dp.c5.8"
+    ],
+    "prenom": "Lucius",
+    "famille": "Tate"
+   },
+   {
+    "id": "aurelien_verret",
+    "nom": "{aurelien_verret} {aurelien_verret.famille}",
+    "sorte": "figure",
+    "zone": 11,
+    "role": "Fils de l'homme tué à {lieu:oiseaux} en {g:annee-23} ; ne sait pas qui est ce vieux (N5).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.13",
+    "premiere": "dp.c4.13",
+    "lieu": "cabanes",
+    "age": 24,
+    "sequences": [
+     "dp.c4.13"
+    ],
+    "prenom": "Aurélien",
+    "famille": "Verret"
+   },
+   {
+    "id": "walter_pence",
+    "nom": "{walter_pence} {walter_pence.famille}",
+    "sorte": "figure",
+    "zone": 15,
+    "role": "Agent de la compagnie des marais : des chiffres et pas de fusil.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.5",
+    "premiere": "dp.c6.5",
+    "lieu": "h_pointe_decima",
+    "age": 38,
+    "sequences": [
+     "dp.c6.5",
+     "dp.c6.12"
+    ],
+    "prenom": "Walter",
+    "famille": "Pence"
+   },
+   {
+    "id": "honorine_lasseigne",
+    "nom": "{honorine_lasseigne} {honorine_lasseigne.famille}",
+    "sorte": "figure",
+    "zone": 18,
+    "role": "La veuve du fanal ; demande de dénoncer {theophile_mayeux.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.10",
+    "premiere": "dp.c6.10",
+    "lieu": "h_pilotis_houle",
+    "sequences": [
+     "dp.c6.10"
+    ],
+    "prenom": "Honorine",
+    "famille": "Lasseigne"
+   },
+   {
+    "id": "anders_lindqvist",
+    "nom": "{anders_lindqvist} {anders_lindqvist.famille}",
+    "sorte": "figure",
+    "zone": 2,
+    "role": "Patron du morutier {de lieu:village_fjords} ; prend quatre peaux, une semaine de saumure, ou de l'huile et du poisson.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.1",
+    "premiere": "dp.c2.1",
+    "lieu": "village_fjords",
+    "sequences": [
+     "dp.c2.1",
+     "dp.c2.2",
+     "dp.c2.6",
+     "dp.c2.7"
+    ],
+    "prenom": "Anders",
+    "famille": "Lindqvist"
+   },
+   {
+    "id": "sidney_kranz",
+    "nom": "{sidney_kranz} {sidney_kranz.famille}",
+    "sorte": "figure",
+    "zone": 6,
+    "role": "Costumier resté seul à garder le décor ; a acheté le lynx de {g:annee-3} pour avoir à qui parler.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.6",
+    "premiere": "dp.c4.6",
+    "lieu": "z06_decor_cinema",
+    "sequences": [
+     "dp.c4.6"
+    ],
+    "prenom": "Sidney",
+    "famille": "Kranz"
+   },
+   {
+    "id": "virgil_sligh",
+    "nom": "{virgil_sligh} {virgil_sligh.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 1,
+    "role": "L'aîné des frères {orrin_sligh.famille}, pilleurs de pièges ; c'est lui qui porte le seul fusil.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2.e5",
+    "premiere": "dp.p.2",
+    "lieu": "lac_gele",
+    "si_tue": "{wesley_pruitt.famille} cherche ses fournisseurs ; {toby_harlan} dort mal.",
+    "veut": "Des peaux sans poser un piège.",
+    "sequences": [
+     "dp.p.2"
+    ],
+    "prenom": "Virgil",
+    "famille": "Sligh"
+   },
+   {
+    "id": "orrin_sligh",
+    "nom": "{orrin_sligh} {orrin_sligh.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 1,
+    "role": "Le cadet ; tire le traîneau.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2.e5",
+    "premiere": "dp.p.2",
+    "lieu": "lac_gele",
+    "sequences": [
+     "dp.p.2"
+    ],
+    "prenom": "Orrin",
+    "famille": "{virgil_sligh.famille}"
+   },
+   {
+    "id": "dewey_sligh",
+    "nom": "{dewey_sligh} {dewey_sligh.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 1,
+    "role": "Le plus jeune ; la tuque rouge.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2.e5",
+    "premiere": "dp.p.2",
+    "lieu": "lac_gele",
+    "sequences": [
+     "dp.p.2"
+    ],
+    "prenom": "Dewey",
+    "famille": "{virgil_sligh.famille}"
+   },
+   {
+    "id": "silas_crane",
+    "nom": "{silas_crane} {silas_crane.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 1,
+    "role": "Prospecteur dérangé de l'{lieu:z01_telepherique_minerai} ; tire sur ce qui approche, a « saisi » une mule {de enoch_kittredge.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.crane",
+    "premiere": "dp.z01.crane",
+    "lieu": "z01_telepherique_minerai",
+    "si_tue": "Personne ne le réclame ; {enoch_kittredge.famille} l'enterre : « Il m'a rendu la mule, alors. »",
+    "veut": "Garder une concession morte.",
+    "sequences": [
+     "dp.z01.crane"
+    ],
+    "signe_de_loin": "La benne qui se balance sans vent ; des manteaux bourrés de paille sur les pylônes.",
+    "prenom": "Silas",
+    "famille": "Crane"
+   },
+   {
+    "id": "mule_kittredge",
+    "nom": "La mule {de enoch_kittredge.famille}",
+    "sorte": "bete",
+    "zone": 1,
+    "role": "Mule de bât du refuge, « saisie » par {silas_crane.famille}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.z01.crane",
+    "lieu": "z01_telepherique_minerai",
+    "sequences": [
+     "dp.z01.crane"
+    ]
+   },
+   {
+    "id": "lowell_finch",
+    "nom": "{lowell_finch} {lowell_finch.famille}",
+    "sorte": "figurant",
+    "zone": 1,
+    "role": "Observateur de la {lieu:z01_station_neiges}, premier hiver ; inventé pour la quête d'échantillon « Le relevé ».",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.releve.e2",
+    "premiere": "dp.z01.releve",
+    "lieu": "z01_station_neiges",
+    "age": 22,
+    "veut": "Que personne ne sache qu'il n'est pas sorti pendant trois semaines.",
+    "sequences": [
+     "dp.z01.releve"
+    ],
+    "invente_pour": "dp.z01.releve",
+    "prenom": "Lowell",
+    "famille": "Finch"
+   },
+   {
+    "id": "hester_tull",
+    "nom": "{hester_tull} {hester_tull.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 4,
+    "role": "Bouilleuse de whisky ; c'est elle qui décide au péage.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.9",
+    "premiere": "dp.c1.9",
+    "lieu": "creux_tull",
+    "age": 66,
+    "si_tue": "Plus de whisky de montagne sur la côte ; {anders_lindqvist.famille} monte le prix du passage.",
+    "veut": "Qu'aucun inconnu ne passe.",
+    "sequences": [
+     "dp.c1.9"
+    ],
+    "signe_de_loin": "Une fumée bleue sans cheminée à l'aube, l'odeur du moût, des clochettes à vache en travers du sentier.",
+    "prenom": "Hester",
+    "famille": "Tull"
+   },
+   {
+    "id": "fils_tull",
+    "nom": "Les trois fils {hester_tull.famille}",
+    "sorte": "groupe",
+    "zone": 4,
+    "role": "Trois fusils au péage.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.9",
+    "premiere": "dp.c1.9",
+    "lieu": "creux_tull",
+    "sequences": [
+     "dp.c1.9"
+    ]
+   },
+   {
+    "id": "agent_fisc",
+    "nom": "Le jeune agent du fisc",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Attaché dans le séchoir des {hester_tull.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.9",
+    "premiere": "dp.c1.9",
+    "lieu": "creux_tull",
+    "sequences": [
+     "dp.c1.9"
+    ]
+   },
+   {
+    "id": "lyle_tackett",
+    "nom": "{lyle_tackett} {lyle_tackett.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 4,
+    "role": "Garde-chasse vénal {de lieu:lac_aux_corbeaux} ; saisit les castors et les revend à {wesley_pruitt.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.6",
+    "premiere": "dp.c1.6",
+    "lieu": "lac_aux_corbeaux",
+    "si_tue": "Dans les Monts on se tait quand {abel} entre, et {hiram_stroud.famille} ferme sa porte.",
+    "sequences": [],
+    "signe_de_loin": "Un canoë vert, une plaque de laiton qui brille, une pipe.",
+    "prenom": "Lyle",
+    "famille": "Tackett"
+   },
+   {
+    "id": "luther_pike",
+    "nom": "Le révérend {luther_pike} {luther_pike.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 4,
+    "role": "Prêcheur escroc ; seul à enterrer les morts de la vallée. Revient en 5.6.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.5",
+    "premiere": "dp.c1.5",
+    "lieu": "z04_ferme_sorgho",
+    "si_tue": "La vallée enterre sans prières ; on dit que le vieux {abel.surnom} a tué un pasteur.",
+    "sequences": [
+     "dp.c1.5",
+     "dp.c5.6"
+    ],
+    "signe_de_loin": "Un boghei noir à croix blanche, un harmonium sanglé derrière ; on l'entend chanter avant de le voir.",
+    "prenom": "Luther",
+    "famille": "Pike"
+   },
+   {
+    "id": "gus_ritter",
+    "nom": "{gus_ritter} {gus_ritter.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 2,
+    "role": "Chef de la barque noire, voleurs de renards.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.4b",
+    "premiere": "dp.c2.4b",
+    "lieu": "z02_ferme_renards",
+    "si_tue": "{edith_garrow.complet} doit une nuit à un homme, et elle n'aime pas devoir.",
+    "sequences": [
+     "dp.c2.4b"
+    ],
+    "signe_de_loin": "Une barque goudronnée sans feu, des avirons emmaillotés, des glapissements qui se déplacent sur l'eau.",
+    "prenom": "Gus",
+    "famille": "Ritter"
+   },
+   {
+    "id": "hommes_ritter",
+    "nom": "Les quatre hommes {de gus_ritter.famille}",
+    "sorte": "groupe",
+    "zone": 2,
+    "role": "L'équipage de la barque noire.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.4b",
+    "premiere": "dp.c2.4b",
+    "lieu": "z02_ferme_renards",
+    "sequences": [
+     "dp.c2.4b"
+    ]
+   },
+   {
+    "id": "clyde_purvis",
+    "nom": "{clyde_purvis} {clyde_purvis.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 8,
+    "role": "Cavalier {de dell_rainey.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.10",
+    "premiere": "dp.c2.10",
+    "lieu": "z08_ville_scierie_morte",
+    "si_tue": "{dell_rainey.famille} l'attend, et N3 commence fusils sortis.",
+    "sequences": [
+     "dp.c2.10"
+    ],
+    "signe_de_loin": "Deux cavaliers au pas, deux chiens à la chaîne, un fouet roulé à la selle.",
+    "prenom": "Clyde",
+    "famille": "Purvis"
+   },
+   {
+    "id": "boone_haskell",
+    "nom": "{boone_haskell} {boone_haskell.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 8,
+    "role": "Cavalier {de dell_rainey.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.10",
+    "premiere": "dp.c2.10",
+    "lieu": "z08_ville_scierie_morte",
+    "sequences": [
+     "dp.c2.10"
+    ],
+    "prenom": "Boone",
+    "famille": "Haskell"
+   },
+   {
+    "id": "fuyard_camp",
+    "nom": "Le fuyard des chaudières",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Homme du camp caché dans le massif des chaudières.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.10",
+    "premiere": "dp.c2.10",
+    "lieu": "z08_ville_scierie_morte",
+    "sequences": [
+     "dp.c2.10"
+    ]
+   },
+   {
+    "id": "harvey_stokes",
+    "nom": "{harvey_stokes} {harvey_stokes.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 7,
+    "role": "Pêcheur à la dynamite, seule barque à moteur du lac.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.1",
+    "premiere": "dp.c3.1",
+    "lieu": "z07_debarcadere_bouleaux",
+    "si_tue": "Les pêcheurs du pavillon reprennent le lac ; sa femme vient demander qui.",
+    "sequences": [],
+    "signe_de_loin": "Un coup sourd, puis des poissons blancs à la dérive ; la seule barque à moteur du lac.",
+    "prenom": "Harvey",
+    "famille": "Stokes"
+   },
+   {
+    "id": "dutch_yoder",
+    "nom": "{dutch_yoder} {dutch_yoder.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 6,
+    "role": "Preneur de mustangs ; tient un point d'eau.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.1",
+    "premiere": "dp.c4.1",
+    "lieu": "z06_mare_mustangs",
+    "si_tue": "Les mustangs reviennent à l'eau ; un wagon vide attend à {lieu:gare}.",
+    "sequences": [],
+    "signe_de_loin": "Un nuage de poussière qui tourne en rond ; des corbeaux.",
+    "prenom": "Dutch",
+    "famille": "Yoder"
+   },
+   {
+    "id": "rabatteurs_yoder",
+    "nom": "Les rabatteurs {de dutch_yoder.famille}",
+    "sorte": "groupe",
+    "zone": 6,
+    "role": "L'équipe {de dutch_yoder.famille}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.1",
+    "premiere": "dp.c4.1",
+    "lieu": "z06_mare_mustangs",
+    "sequences": []
+   },
+   {
+    "id": "jody_fitch",
+    "nom": "{jody_fitch} {jody_fitch.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 12,
+    "role": "Pilleur de la crue, avec ses cousins.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.1",
+    "premiere": "dp.c5.1",
+    "lieu": "h_longs_jardins",
+    "si_tue": "Rien ; les maisons restent vides.",
+    "sequences": [],
+    "signe_de_loin": "Une barque trop chargée ; une pendule qui sonne sur l'eau.",
+    "prenom": "Jody",
+    "famille": "Fitch"
+   },
+   {
+    "id": "cousins_fitch",
+    "nom": "Les cousins {de jody_fitch.famille}",
+    "sorte": "groupe",
+    "zone": 12,
+    "role": "Les barques pleines.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.1",
+    "premiere": "dp.c5.1",
+    "lieu": "h_longs_jardins",
+    "sequences": []
+   },
+   {
+    "id": "octave_leblanc",
+    "nom": "{octave_leblanc} {octave_leblanc.famille}, dit {octave_leblanc.surnom}",
+    "sorte": "mechant_secondaire",
+    "zone": 10,
+    "role": "Détrousseur du bayou ; fils de la sœur {de zenon_dardar}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.7",
+    "premiere": "dp.c6.7",
+    "lieu": "cypres",
+    "si_tue": "{zenon_dardar} passe {abel} quand même, et ne lui adresse plus la parole.",
+    "sequences": [
+     "dp.c6.7"
+    ],
+    "signe_de_loin": "Une pirogue immobile, sans ligne à l'eau.",
+    "prenom": "Octave",
+    "famille": "Leblanc",
+    "surnoms": [
+     "Caïman"
+    ]
+   },
+   {
+    "id": "lucien_garsaud",
+    "nom": "{lucien_garsaud} {lucien_garsaud.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 14,
+    "role": "Marchand de plumes ; équipe les garçons {de lieu:cabanes}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.1",
+    "premiere": "dp.c6.1",
+    "lieu": "z14_halle_maraichers",
+    "si_tue": "La nouvelle fait le tour du marché en une matinée ; variante de la fin D.",
+    "sequences": [],
+    "signe_de_loin": "Un costume de lin blanc, un gamin derrière lui qui porte un carton à chapeau.",
+    "prenom": "Lucien",
+    "famille": "Garsaud"
+   },
+   {
+    "id": "photographe",
+    "nom": "Le photographe de cartes postales",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Le paie dix cents pour poser en « vrai trappeur ».",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.2",
+    "premiere": "dp.c1.2",
+    "lieu": "z04_corniche_guetteur",
+    "sequences": [
+     "dp.c1.2"
+    ]
+   },
+   {
+    "id": "meunier",
+    "nom": "Le meunier {de lieu:z04_moulin_brume}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Son bief déborde ; son chien est mort la veille.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.4",
+    "premiere": "dp.c1.4",
+    "lieu": "z04_moulin_brume",
+    "sequences": [
+     "dp.c1.4"
+    ]
+   },
+   {
+    "id": "famille_sorgho",
+    "nom": "La famille du sorgho",
+    "sorte": "groupe",
+    "zone": 4,
+    "role": "Presse le sorgho ; demande pour qui sont les peaux.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.5",
+    "premiere": "dp.c1.5",
+    "lieu": "z04_ferme_sorgho",
+    "sequences": [
+     "dp.c1.5"
+    ]
+   },
+   {
+    "id": "telegraphiste",
+    "nom": "Le télégraphiste {de lieu:b_clairebrume}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Compte les mots.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.7",
+    "premiere": "dp.c1.7",
+    "lieu": "comptoir_stroud",
+    "sequences": [
+     "dp.c1.7"
+    ]
+   },
+   {
+    "id": "logeuse_pension",
+    "nom": "La logeuse de la pension",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Tient la pension {de lieu:port}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.8",
+    "premiere": "dp.c2.8",
+    "lieu": "pension_mullet",
+    "sequences": [
+     "dp.c2.8"
+    ]
+   },
+   {
+    "id": "bergers_bell_fold",
+    "nom": "Les bergers basques {de lieu:h_bergers}",
+    "sorte": "groupe",
+    "zone": 8,
+    "role": "Ont perdu quatre chiens ; montrent l'appât.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.4",
+    "premiere": "dp.c3.4",
+    "lieu": "h_bergers",
+    "sequences": [
+     "dp.c3.4"
+    ]
+   },
+   {
+    "id": "femme_pale_moon",
+    "nom": "La femme du {lieu:z07_pavillon_lune}",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Une femme de son âge qui l'invite à danser.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.5",
+    "premiere": "dp.c3.5",
+    "lieu": "z07_pavillon_lune",
+    "sequences": [
+     "dp.c3.5"
+    ]
+   },
+   {
+    "id": "arpenteur",
+    "nom": "L'arpenteur du barrage",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Dit que tout ceci sera sous un lac ; embauche pour la mire.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.7",
+    "premiere": "dp.c3.7",
+    "lieu": "sources",
+    "sequences": [
+     "dp.c3.7",
+     "dp.c3.8"
+    ]
+   },
+   {
+    "id": "epicier_shingle_ring",
+    "nom": "L'épicier {de lieu:h_bardeaux}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Montre l'ardoise des {toby_harlan.famille} ; a reconnu le tannage.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c3.9",
+    "premiere": "dp.c3.9",
+    "lieu": "h_bardeaux",
+    "sequences": [
+     "dp.c3.9"
+    ]
+   },
+   {
+    "id": "guetteur",
+    "nom": "Le guetteur {de lieu:z03_tour_guet}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "A suivi la mule à la lunette.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.1",
+    "premiere": "dp.c4.1",
+    "lieu": "z03_tour_guet",
+    "sequences": [
+     "dp.c4.1"
+    ]
+   },
+   {
+    "id": "gardien_fleche",
+    "nom": "Le gardien de l'{lieu:z06_fleche_courrier}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Montre le feu sous l'Arche.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.5",
+    "premiere": "dp.c4.5",
+    "lieu": "z06_fleche_courrier",
+    "sequences": [
+     "dp.c4.5"
+    ]
+   },
+   {
+    "id": "bergers_tank",
+    "nom": "Les bergers {de lieu:f06_04}",
+    "sorte": "groupe",
+    "zone": 6,
+    "role": "Ont perdu leurs chiens par {earl_cobb.famille} ; quatrième issue de N4.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.7",
+    "premiere": "dp.c4.7",
+    "lieu": "f06_04",
+    "sequences": [
+     "dp.c4.7"
+    ]
+   },
+   {
+    "id": "vieille_shantyboat",
+    "nom": "La vieille {de lieu:cabanes}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Le regarde descendre de la levée et rentre ses petits-enfants.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.10",
+    "premiere": "dp.c4.10",
+    "lieu": "cabanes",
+    "sequences": [
+     "dp.c4.10"
+    ]
+   },
+   {
+    "id": "petits_enfants_shantyboat",
+    "nom": "Les petits-enfants de la vieille",
+    "sorte": "groupe",
+    "zone": 11,
+    "role": "Rentrés avant qu'il arrive.",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c4.10",
+    "lieu": "cabanes",
+    "sequences": []
+   },
+   {
+    "id": "isidro_bautista",
+    "nom": "{isidro_bautista} {isidro_bautista.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Patron des séchoirs à crevettes ; le paie et lui donne à manger.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.11",
+    "premiere": "dp.c4.11",
+    "lieu": "z11_sechoirs_crevettes",
+    "sequences": [
+     "dp.c4.11"
+    ],
+    "prenom": "Isidro",
+    "famille": "Bautista"
+   },
+   {
+    "id": "pilotes_barre",
+    "nom": "Les pilotes de la barre",
+    "sorte": "groupe",
+    "zone": 11,
+    "role": "Disent le fleuve très haut, la levée gardée.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c4.14",
+    "premiere": "dp.c4.14",
+    "lieu": "z11_station_pilotes",
+    "sequences": [
+     "dp.c4.14"
+    ]
+   },
+   {
+    "id": "vieille_cold_chimney",
+    "nom": "La vieille de Cold Chimney",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Le reconnaît à sa façon de marcher ; prévient {clovis_thibodeaux}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.2",
+    "premiere": "dp.c5.2",
+    "lieu": "sucrerie",
+    "sequences": [
+     "dp.c5.2"
+    ]
+   },
+   {
+    "id": "voyageur_commerce",
+    "nom": "Le voyageur de commerce",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Offre cinquante cents d'un lynx, « pour un tapis d'auto ».",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.6",
+    "premiere": "dp.c5.6",
+    "lieu": "gare",
+    "sequences": [
+     "dp.c5.6"
+    ]
+   },
+   {
+    "id": "infirmier_lazaret",
+    "nom": "L'infirmier du lazaret",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Lui demande s'il a de la fièvre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.9",
+    "premiere": "dp.c5.9",
+    "lieu": "z15_lazaret",
+    "sequences": [
+     "dp.c5.9"
+    ]
+   },
+   {
+    "id": "salvatore_greco",
+    "nom": "{salvatore_greco} {salvatore_greco.famille}",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Passeur {de lieu:z00_bourg_du_bac} ; prend le dernier castor, ou refuse de le passer.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c5.10",
+    "premiere": "dp.c5.10",
+    "lieu": "z00_bourg_du_bac",
+    "sequences": [
+     "dp.c5.10"
+    ],
+    "prenom": "Salvatore",
+    "famille": "Greco"
+   },
+   {
+    "id": "pretre_cathedrale",
+    "nom": "Le prêtre de la cathédrale",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Lit les bans.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c6.1",
+    "lieu": "cathedrale",
+    "protege": "Il ne paraît que dans la cathédrale, où {abel} entre sans arme et où le jeu ne propose aucun geste violent.",
+    "sequences": [
+     "dp.c6.1"
+    ]
+   },
+   {
+    "id": "appreteur",
+    "nom": "L'apprêteur",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Garde une peau sur cinq, ou dix dollars.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.5",
+    "premiere": "dp.c6.5",
+    "lieu": "maison_fourrures_port",
+    "sequences": [
+     "dp.c6.5"
+    ]
+   },
+   {
+    "id": "ante_jurisic",
+    "nom": "{ante_jurisic} {ante_jurisic.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Ostréiculteur dalmate ; taille six boutons de nacre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.11",
+    "premiere": "dp.c6.11",
+    "lieu": "z15_camp_ecaillers",
+    "sequences": [
+     "dp.c6.11"
+    ],
+    "prenom": "Ante",
+    "famille": "Jurišić"
+   },
+   {
+    "id": "gamin_mayeux",
+    "nom": "Le gamin {de theophile_mayeux.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Porte l'offre « pour celui {de lieu:oiseaux} ».",
+    "enfant": true,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c6.11",
+    "lieu": "z15_camp_ecaillers",
+    "sequences": [
+     "dp.c6.11"
+    ]
+   },
+   {
+    "id": "opal_greer",
+    "nom": "Mrs. {opal_greer} {opal_greer.famille}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Veuve du gué sous {lieu:hameau} (troc d'exemple, section 13).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c1.1",
+    "premiere": "dp.c1.1",
+    "lieu": "hameau",
+    "sequences": [],
+    "prenom": "Opal",
+    "famille": "Greer"
+   },
+   {
+    "id": "telesphore_boudreaux",
+    "nom": "{telesphore_boudreaux} {telesphore_boudreaux.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Loueur de pirogue {de lieu:pilotis} (troc d'exemple, section 13).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c6.1",
+    "premiere": "dp.c6.1",
+    "lieu": "pilotis",
+    "sequences": [],
+    "prenom": "Télesphore",
+    "famille": "Boudreaux"
+   },
+   {
+    "id": "ole_brekke",
+    "nom": "{ole_brekke} {ole_brekke.famille}",
+    "sorte": "mechant_secondaire",
+    "zone": 2,
+    "role": "Passeur du bac {de lieu:z02_saurisserie.court} (mauvaise rencontre d'exemple, section 13).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.c2.1",
+    "premiere": "dp.c2.1",
+    "lieu": "z02_saurisserie",
+    "sequences": [],
+    "prenom": "Ole",
+    "famille": "Brekke"
+   },
+   {
+    "id": "mule_glacier",
+    "nom": "La mule du glacier",
+    "sorte": "bete",
+    "zone": 8,
+    "role": "Mule de la glacière {de lieu:port}, ferrée de trois pieds, volée par {earl_cobb.famille}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.c2.9",
+    "lieu": "port",
+    "sequences": []
+   },
+   {
+    "id": "celeste_aubert",
+    "nom": "{celeste_aubert} {celeste_aubert.famille}",
+    "sorte": "mort_avant",
+    "zone": 17,
+    "role": "Sa femme, lingère du grand hôtel, morte de la fièvre en septembre {g:annee-21}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "z13_cimetiere_roseline",
+    "sequences": [],
+    "prenom": "Céleste",
+    "famille": "Aubert"
+   },
+   {
+    "id": "jonas_rudd",
+    "nom": "{jonas_rudd} {jonas_rudd.famille}",
+    "sorte": "mort_avant",
+    "zone": 3,
+    "role": "Le vieux trappeur {de lieu:trappeurs.court} qui lui a appris la neige ; mort en {g:annee-12}, enterré à {lieu:z04_chapelle_pre}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "z04_chapelle_pre",
+    "sequences": [],
+    "prenom": "Jonas",
+    "famille": "Rudd"
+   },
+   {
+    "id": "theodule_thibodeaux",
+    "nom": "{theodule_thibodeaux} {theodule_thibodeaux.famille}",
+    "sorte": "mort_avant",
+    "zone": 12,
+    "role": "Son frère, l'épicier, mort de la grippe en {g:annee-7}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "z12_epicerie_thibodeaux",
+    "sequences": [],
+    "prenom": "Théodule",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "ovide_thibodeaux",
+    "nom": "{ovide_thibodeaux} {ovide_thibodeaux.famille}",
+    "sorte": "mort_avant",
+    "zone": 9,
+    "role": "Son père, petit habitant de la prairie.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "z09_carrefour_bal",
+    "sequences": [],
+    "prenom": "Ovide",
+    "famille": "{g:heros.famille}"
+   },
+   {
+    "id": "ulysse_verret",
+    "nom": "{ulysse_verret} {ulysse_verret.famille}",
+    "sorte": "mort_avant",
+    "zone": 11,
+    "role": "L'homme {que abel} a tué à {lieu:oiseaux} en {g:annee-23}.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "oiseaux",
+    "sequences": [],
+    "prenom": "Ulysse",
+    "famille": "{aurelien_verret.famille}"
+   },
+   {
+    "id": "prosper_naquin",
+    "nom": "{prosper_naquin} {prosper_naquin.famille}",
+    "sorte": "mort_avant",
+    "zone": 18,
+    "role": "Gardien {de lieu:ile_plumes} abattu en septembre {g:annee-21} ; {abel} tenait la barque.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": null,
+    "lieu": "ile_gardien",
+    "sequences": [],
+    "prenom": "Prosper",
+    "famille": "Naquin"
+   },
+   {
+    "id": "freres_sligh",
+    "nom": "Les frères {virgil_sligh.famille}",
+    "sorte": "groupe",
+    "zone": 1,
+    "role": "Trois pilleurs de pièges, un seul fusil, peu de tête : le premier danger du jeu.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.p.2",
+    "premiere": "dp.p.2",
+    "lieu": "lac_gele",
+    "membres": [
+     "virgil_sligh",
+     "orrin_sligh",
+     "dewey_sligh"
+    ],
+    "signe_de_loin": "Trois traces dans la même foulée, un traîneau dont un patin grince, une tuque rouge.",
+    "sequences": [
+     "dp.p.2"
+    ]
+   }
+  ]
+ }
+}

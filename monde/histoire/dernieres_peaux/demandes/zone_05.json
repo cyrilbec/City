@@ -1,0 +1,302 @@
+{
+ "format": 1,
+ "lot": "zone_05",
+ "demandes": [
+  {
+   "id": "perso_porte_chaine",
+   "registre": "personnages",
+   "pour": "dp.z05.piquets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "porte_chaine",
+    "nom": "Elmer Bynum",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Porte-chaîne des arpenteurs, payé à la saison ; on le croit coupable.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.piquets",
+    "premiere": "dp.z05.piquets",
+    "prenom": "Elmer",
+    "famille": "Bynum"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_fermier_fumoir",
+   "registre": "personnages",
+   "pour": "dp.z05.piquets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "fermier_fumoir",
+    "nom": "Homer Ledbetter",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Tient le fumoir ; endetté à la banque, veut que sa terre soit noyée pour qu'on la lui paie.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.piquets",
+    "premiere": "dp.z05.piquets",
+    "prenom": "Homer",
+    "famille": "Ledbetter"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_vieux_muletier",
+   "registre": "personnages",
+   "pour": "dp.z05.longe",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "vieux_muletier",
+    "nom": "Teodoro Salas",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Muletier à la retraite ; a acheté la mule {de abel} en {g:annee_montee}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.longe",
+    "premiere": "dp.z05.longe",
+    "prenom": "Teodoro",
+    "famille": "Salas"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_mule_grise",
+   "registre": "personnages",
+   "pour": "dp.z05.longe",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "mule_grise",
+    "nom": "La mule grise",
+    "sorte": "bete",
+    "zone": 5,
+    "role": "La mule vendue à {lieu:b_pierrerousse.court} en {g:annee_montee}, très vieille. Mortelle : une issue la fait abattre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.longe",
+    "premiere": "dp.z05.longe"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_mineur_bons",
+   "registre": "personnages",
+   "pour": "dp.z05.bons",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "mineur_bons",
+    "nom": "Nunzio Ferri",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Mineur ; paie en bons de la compagnie un col pour sa femme.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.bons",
+    "premiere": "dp.z05.bons",
+    "prenom": "Nunzio",
+    "famille": "Ferri"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_commis_magasin",
+   "registre": "personnages",
+   "pour": "dp.z05.bons",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "commis_magasin",
+    "nom": "Le commis du magasin de la compagnie",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Tient le comptoir et les numéros de fond.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.bons",
+    "premiere": "dp.z05.bons"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z05_dames_coiffees",
+   "registre": "lieux",
+   "pour": "dp.z05.piquets",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z05_dames_coiffees",
+    "nom": "The Hatted Ladies",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f04_03",
+   "registre": "lieux",
+   "pour": "dp.z05.piquets",
+   "motif": "Ferme de la carte ; son nom porte celui du fermier demandé.",
+   "entree": {
+    "id": "f04_03",
+    "nom": "The Ledbetter Smokehouse",
+    "zone": 5,
+    "carte": "villages",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z06_corral_marquage",
+   "registre": "lieux",
+   "pour": "dp.z05.longe",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z06_corral_marquage",
+    "nom": "Red Dust Branding Pen",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z05_marmites",
+   "registre": "lieux",
+   "pour": "dp.z05.longe",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z05_marmites",
+    "nom": "Round Potholes",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f09_09",
+   "registre": "lieux",
+   "pour": "dp.z05.longe",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f09_09",
+    "nom": "Rusty Share Farm",
+    "zone": 5,
+    "carte": "villages",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_go_piquets",
+   "registre": "variables",
+   "pour": "dp.z05.piquets",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "go_piquets",
+    "sorte": "choix",
+    "quoi": "Quête « Les piquets » : ce qu'il a dit à l'arpenteur",
+    "valeurs": [
+     "non_fait",
+     "nomme",
+     "tait",
+     "replante"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_go_longe",
+   "registre": "variables",
+   "pour": "dp.z05.longe",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "go_longe",
+    "sorte": "choix",
+    "quoi": "Quête « La longe » : ce que devient la mule de {g:annee_montee}",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "menee",
+     "abattue",
+     "refusee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_go_bons",
+   "registre": "variables",
+   "pour": "dp.z05.bons",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "go_bons",
+    "sorte": "choix",
+    "quoi": "Quête « Les bons » : ce que deviennent les bons",
+    "valeurs": [
+     "non_fait",
+     "troque",
+     "rendu",
+     "garde"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_longe",
+   "registre": "economie",
+   "pour": "dp.z05.longe",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z05.longe",
+    "mouvements": [
+     {
+      "id": "foin",
+      "quoi": "le foin, payé en peaux au muletier",
+      "courantes": -3,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_bons",
+   "registre": "economie",
+   "pour": "dp.z05.bons",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z05.bons",
+    "mouvements": [
+     {
+      "id": "peau_au_mineur",
+      "quoi": "une peau ordinaire contre des bons",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

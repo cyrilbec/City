@@ -1,0 +1,107 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « interface »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "but",
+  "elements",
+  "jamais",
+  "textes",
+  "accessibilite"
+ ],
+ "properties": {
+  "but": {
+   "type": "string",
+   "minLength": 1
+  },
+  "elements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "quoi",
+     "quand_visible",
+     "contenu"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "quand_visible": {
+      "type": "string",
+      "minLength": 1
+     },
+     "contenu": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "place": {
+      "type": "string",
+      "minLength": 1
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    }
+   }
+  },
+  "jamais": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que l'écran ne montre jamais"
+  },
+  "textes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "texte"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "texte": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "noeud": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     }
+    }
+   },
+   "description": "textes affichés, tels quels"
+  },
+  "accessibilite": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "systemes": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/identifiant"
+   }
+  }
+ }
+}

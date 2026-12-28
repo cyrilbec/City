@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "id": "dp.z03.manches",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z03",
+ "enfants": [],
+ "titre": "Les manches",
+ "resume": "Au camp de Big Stump, les manches d'outils sont rongés chaque nuit. Les hommes se soupçonnent. Avant que quelqu'un en prenne un sur la tête, {abel} lit les dents.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_03",
+ "lieux": [
+  "z03_camp_bucherons"
+ ],
+ "personnages": [
+  "abel",
+  "bucherons_big_stump"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.10"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 20,
+  "trajet_pct": 15,
+  "trajet": "à pied, autour du camp"
+ },
+ "sources": [
+  "monde/zones/03_foret_des_geants (camp des bûcherons)"
+ ],
+ "a_verifier": [
+  "Porc-épic dans la forêt des géants (absent de la liste des bêtes de la zone) et goût du sel de sueur sur les manches : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Le porc-épic : marche lente, piquants dressés, rongement ; des hommes qui se prennent par le col.",
+   "fait_quand": "Quatre passes au moins."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Les manches entamés, le chicot creux, la cantine de nuit à la lanterne.",
+   "fait_quand": "Les traces de dents se lisent en gros plan."
+  },
+  {
+   "metier": "son",
+   "quoi": "Dents qui claquent et bois rongé dans le noir.",
+   "fait_quand": "On l'entend avant de la voir."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Voir qui mange les manches.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z03_camp_bucherons",
+   "rayon_m": 80,
+   "detail": "Le joueur arrive au gong, pendant qu'on jette des manches de hache sur la table.",
+   "si": {
+    "fait": "dp.c2.10"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Après le gong, pas de scies : des voix.",
+    "depuis": "la route de rondins",
+    "portee_m": 300
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une brassée de manches entamés au milieu, posée devant la cantine.",
+    "depuis": "l'entrée du camp",
+    "portee_m": 40
+   }
+  ],
+  "ce_qui_se_passe": "1. Quinze hommes et pas un manche entier : le Suédois accuse le nouveau, le nouveau accuse le cuisinier.\n2. {abel} passe le pouce sur les marques, deux larges incisives. Il demande qui sue le plus. Personne ne rit.\n3. La nuit, il s'assied dans le noir avec un manche qui a servi posé devant lui. Le porc-épic arrive sans se presser, en claquant des dents.\n4. Il choisit : le tuer, lui donner son sel ailleurs, ou laisser les hommes régler ça.",
+  "issues": [
+   {
+    "id": "eloigne",
+    "titre": "Lui donner du sel ailleurs",
+    "comment": "Porter de la saumure et deux vieux manches dans un chicot creux, loin du camp, et y mener la bête à la lanterne.",
+    "effets": [
+     {
+      "ecrit": "fg_porc",
+      "valeur": "eloigne"
+     }
+    ],
+    "prix": "Une nuit à marcher au pas d'un porc-épic, et le cuisinier qui réclame son sel.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Le chicot est rongé jusqu'au cœur et les manches sont entiers. On lui garde une assiette."
+     }
+    ]
+   },
+   {
+    "id": "tue",
+    "titre": "Le tuer",
+    "comment": "Un coup de hachette ; les piquants restent dans le bois du manche et dans la manche.",
+    "effets": [
+     {
+      "ecrit": "fg_porc",
+      "valeur": "tue"
+     }
+    ],
+    "prix": "Une nuit sans dormir et des piquants à retirer un par un.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Un manche est rongé : il y en avait un autre. Le cuisinier le regarde."
+     }
+    ]
+   },
+   {
+    "id": "laisse",
+    "titre": "Les laisser faire",
+    "comment": "Dormir, ou partir.",
+    "effets": [
+     {
+      "ecrit": "fg_porc",
+      "valeur": "laisse"
+     }
+    ],
+    "prix": "Rien pour lui.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Le Suédois a le nez de travers, le nouveau n'est plus là, les manches sont toujours rongés."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "pays_ferme",
+    "si": {
+     "var": "pays.ferme",
+     "op": "=",
+     "valeur": true
+    },
+    "quoi": "Les hommes rangent leurs haches quand il approche ; on le laisse veiller parce que personne ne veut le faire, et personne ne lui garde d'assiette."
+   }
+  ],
+  "echec": "S'il bouge trop tôt, la bête grimpe et revient la nuit suivante."
+ }
+}

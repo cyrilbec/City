@@ -1,0 +1,217 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e6.m2",
+ "niveau": "moment",
+ "sorte": "sequence_filmee",
+ "parent": "dp.p.2.e6",
+ "enfants": [],
+ "titre": "Deux hommes et un traîneau",
+ "resume": "Six plans sur la glace. {toby_harlan} regarde les mains du vieux.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mus_air_siffle"
+ ],
+ "marques": [
+  "filme"
+ ],
+ "a_produire": [
+  {
+   "metier": "mise en scène",
+   "quoi": "Six plans ; trois montages selon l'issue.",
+   "fait_quand": "De 17 à 26 s selon l'issue ; dans les trois, le plan des mains tient quatre secondes."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Presque rien : un paquet soupesé, une cartouche sortie et remise, un regard qui se lève.",
+   "fait_quand": "Aucun geste d'appoint ajouté ; les mains {de abel} ne bougent pas au plan 4. Quatre passes.",
+   "production": [
+    "anim_abel_cartouche"
+   ]
+  },
+  {
+   "metier": "musique",
+   "quoi": "Quatre notes sifflées qui s'arrêtent, pour la seule issue « moitie ».",
+   "fait_quand": "Les notes sont le début de l'air de P1 ; elles s'arrêtent avant la cinquième.",
+   "production": [
+    "mus_air_siffle"
+   ]
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Les mains {de abel} en gros plan.",
+   "fait_quand": "Deux bouts de doigt manquants à la gauche, la peau cuite, des ongles courts ; tenue du plan à 85 mm.",
+   "production": [
+    "mod_abel"
+   ]
+  }
+ ],
+ "contenu": {
+  "dialogue": "dp.p.2.e6.m1",
+  "duree_s": 26,
+  "heure": "milieu d'après-midi",
+  "meteo": "vent d'ouest ; la neige court au ras de la glace",
+  "lumiere": "Soleil bas derrière {toby_harlan} : {abel} est éclairé de face, les yeux plissés ; {toby_harlan} est une silhouette bordée de lumière.",
+  "musique": "Aucune pendant les répliques. Sur le dernier plan, quatre notes sifflées qui s'arrêtent : seulement si p2_sligh vaut « moitie ».",
+  "entree": "Sans coupe : l'appareil quitte l'épaule {de abel} quand {toby_harlan} lève les yeux du traîneau, et recule au nord.",
+  "plans": [
+   {
+    "n": 1,
+    "duree_s": 5,
+    "cadre": "Plan large de profil : le traîneau au centre, {toby_harlan} à gauche, {abel} à droite, le lac vide derrière.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "toby_harlan",
+     "abel"
+    ],
+    "lumiere": "Contre-jour sur {toby_harlan}.",
+    "son": "Le vent. La glace.",
+    "gestes": "{toby_harlan} soupèse un paquet. {abel} ne bouge pas.",
+    "repliques": [
+     "fusil_rendu",
+     "douze"
+    ],
+    "si": {
+     "var": "p2_sligh",
+     "op": "dans",
+     "valeur": [
+      "moitie",
+      "repris"
+     ]
+    },
+    "focale": "35 mm"
+   },
+   {
+    "n": 2,
+    "duree_s": 3,
+    "cadre": "Gros plan de la main {de abel} qui sort la cartouche de sa poche.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "abel"
+    ],
+    "lumiere": "Le laiton au soleil.",
+    "son": "Le vent.",
+    "gestes": "Il la regarde, la remet.",
+    "repliques": [
+     "vide"
+    ],
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "moitie"
+    },
+    "focale": "85 mm"
+   },
+   {
+    "n": 3,
+    "duree_s": 5,
+    "cadre": "Plan rapproché {de toby_harlan}, les paquets contre lui ; il regarde plus bas que l'appareil.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "toby_harlan"
+    ],
+    "lumiere": "Le visage dans l'ombre, bordé de soleil.",
+    "son": "Sa voix, basse.",
+    "gestes": "Il regarde les mains {de abel}.",
+    "repliques": [
+     "ou"
+    ],
+    "focale": "65 mm",
+    "raccord": "Si p2_sligh vaut « tues », {toby_harlan} est cadré plus large, à dix pas : même plan, focale de 35 mm."
+   },
+   {
+    "n": 4,
+    "duree_s": 4,
+    "cadre": "Les mains {de abel}, nues, le long du corps ; la gauche, deux doigts courts.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "abel"
+    ],
+    "lumiere": "Plein soleil.",
+    "son": "Le vent.",
+    "gestes": "Les mains ne bougent pas.",
+    "repliques": [
+     "en_bas"
+    ],
+    "focale": "85 mm"
+   },
+   {
+    "n": 5,
+    "duree_s": 3,
+    "cadre": "Retour sur {toby_harlan}, même cadre que le plan 3.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "toby_harlan"
+    ],
+    "lumiere": "Comme le plan 3.",
+    "son": "Sa voix.",
+    "gestes": "Il lève les yeux.",
+    "repliques": [
+     "chasse"
+    ],
+    "focale": "65 mm"
+   },
+   {
+    "n": 6,
+    "duree_s": 6,
+    "cadre": "{abel} en plan rapproché, de trois quarts ; il regarde la rive est, hors champ.",
+    "mouvement": "tourne lentement derrière son épaule, jusqu'à voir ce qu'il voit : la fumée",
+    "a_l_image": [
+     "abel"
+    ],
+    "lumiere": "De face, yeux plissés.",
+    "son": "La glace, une note longue.",
+    "gestes": "Il répond sans regarder {toby_harlan}, puis se met en marche.",
+    "repliques": [
+     "si_tu_veux"
+    ],
+    "focale": "50 mm"
+   }
+  ],
+  "reprise_main": {
+   "ou": "À l'est du traîneau, face à la rive et à la fumée de la cabane.",
+   "comment": "Le plan 6 finit derrière son épaule : c'est la vue du jeu.",
+   "etat_joueur": "Sans raquettes (elles sont à la rive ouest : {toby_harlan} les rapporte), carabine en bandoulière."
+  },
+  "variantes": [
+   {
+    "id": "tues",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "tues"
+    },
+    "quoi": "Les plans 1 et 2 ne se jouent pas. Six secondes de silence sur le plan 3 avant la question ; {toby_harlan} reste à dix pas, de l'autre côté du traîneau."
+   }
+  ],
+  "regles_de_cadre": [
+   "Les mains {de abel} sont dans le cadre ou sont le cadre.",
+   "Aucun mort à l'image, à aucune distance.",
+   "Jamais les deux visages de face en même temps."
+  ],
+  "places": [
+   "{toby_harlan} : côté ouest du traîneau, à un pas (dix pas si « tues »).",
+   "{abel} : côté est, à deux pas.",
+   "Appareil : au nord, à hauteur de poitrine ; il ne passe au sud à aucun moment."
+  ]
+ }
+}

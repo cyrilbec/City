@@ -1,0 +1,415 @@
+{
+ "format": 1,
+ "id": "reg.savoirs",
+ "niveau": "registre",
+ "sorte": "registre_savoirs",
+ "parent": null,
+ "enfants": [],
+ "titre": "Qui sait quoi, et depuis quand",
+ "resume": "Les faits cachés de l'histoire : qui les sait avant le jeu, qui les apprend et où. Le joueur compte comme quelqu'un.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, section 4"
+ ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.famille",
+   "passage": "Le vieux s'appelle {abel.famille}, comme la fiancée",
+   "pourquoi": "Le savoir tient à ce que le père et la fille portent le même nom de famille."
+  }
+ ],
+ "contenu": {
+  "note": "Une réplique qui suppose un savoir (« suppose ») n'est permise que si celui qui parle le sait au départ, l'apprend à coup sûr avant, ou si la réplique est gardée par une condition « sait ».",
+  "entrees": [
+   {
+    "id": "abel_debout",
+    "quoi": "{abel} est vivant et debout",
+    "sus_au_depart": [
+     "abel",
+     "enoch_kittredge"
+    ],
+    "appris": [
+     {
+      "qui": "toby_harlan",
+      "noeud": "dp.p.2.e3"
+     }
+    ]
+   },
+   {
+    "id": "toby_releve_lignes",
+    "quoi": "{toby_harlan} a relevé les lignes {de abel} tout l'hiver",
+    "sus_au_depart": [
+     "toby_harlan",
+     "ruth_harlan",
+     "enoch_kittredge"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.p.2.e3"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.p.2.e3"
+     }
+    ]
+   },
+   {
+    "id": "sligh_pillent",
+    "quoi": "Les frères {virgil_sligh.famille} vident les lignes des autres",
+    "sus_au_depart": [
+     "virgil_sligh",
+     "orrin_sligh",
+     "dewey_sligh",
+     "toby_harlan",
+     "wesley_pruitt"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.p.2.e3"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.p.2.e3"
+     }
+    ]
+   },
+   {
+    "id": "mains_d_en_bas",
+    "quoi": "{abel} se bat trop bien pour un trappeur",
+    "sus_au_depart": [
+     "abel",
+     "philomene_doucet",
+     "augustin_fontenot",
+     "theophile_mayeux"
+    ],
+    "appris": [
+     {
+      "qui": "joueur",
+      "noeud": "dp.p.2.e5",
+      "si": "s'il s'en mêle"
+     },
+     {
+      "qui": "toby_harlan",
+      "noeud": "dp.p.2.e5",
+      "si": "s'il s'en mêle et {que toby_harlan} vit"
+     },
+     {
+      "qui": "enoch_kittredge",
+      "noeud": "dp.z01.crane.e2",
+      "si": "s'il ramène la mule"
+     }
+    ]
+   },
+   {
+    "id": "appat_strychnine",
+    "quoi": "Quelqu'un empoisonne des carcasses dans la montagne",
+    "sus_au_depart": [
+     "earl_cobb"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.p.2.e2"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.p.2.e2"
+     }
+    ]
+   },
+   {
+    "id": "cobb_louvetier",
+    "quoi": "C'est {earl_cobb.famille} qui empoisonne",
+    "sus_au_depart": [
+     "earl_cobb",
+     "nell_cobb"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.c3.4"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.c3.4"
+     }
+    ]
+   },
+   {
+    "id": "ou_va_abel",
+    "quoi": "{abel} descend à la cathédrale pour le mariage de sa fille, à la fin de l'été",
+    "sus_au_depart": [
+     "abel"
+    ],
+    "appris": [
+     {
+      "qui": "enoch_kittredge",
+      "noeud": "dp.p.5"
+     },
+     {
+      "qui": "hiram_stroud",
+      "noeud": "dp.c1.6"
+     },
+     {
+      "qui": "earl_cobb",
+      "noeud": "dp.c2.7"
+     },
+     {
+      "qui": "nell_cobb",
+      "noeud": "dp.c2.7"
+     }
+    ]
+   },
+   {
+    "id": "haute_ligne",
+    "quoi": "Où sont {lieu:trappeurs.court} et la cabane de la haute ligne {de toby_harlan}",
+    "sus_au_depart": [
+     "abel",
+     "toby_harlan",
+     "ruth_harlan"
+    ],
+    "appris": [
+     {
+      "qui": "earl_cobb",
+      "noeud": "dp.c2.7"
+     }
+    ]
+   },
+   {
+    "id": "peaux_brulees",
+    "quoi": "Seize des {g:absence_ans:lettres} années ne valent presque rien",
+    "sus_au_depart": [
+     "earl_cobb"
+    ],
+    "appris": [
+     {
+      "qui": "hiram_stroud",
+      "noeud": "dp.c1.6"
+     },
+     {
+      "qui": "abel",
+      "noeud": "dp.c1.6"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.c1.6"
+     },
+     {
+      "qui": "edith_garrow",
+      "noeud": "dp.c2.3"
+     },
+     {
+      "qui": "odile_thibodeaux",
+      "noeud": "dp.c6.3"
+     },
+     {
+      "qui": "rafael_morales",
+      "noeud": "dp.c6.5"
+     }
+    ]
+   },
+   {
+    "id": "pas_invite",
+    "quoi": "Elle ne l'a pas invité : « Ne viens pas »",
+    "sus_au_depart": [
+     "philomene_doucet",
+     "clovis_thibodeaux",
+     "azelie_thibodeaux",
+     "odile_thibodeaux"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.c5.10"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.c5.10"
+     }
+    ]
+   },
+   {
+    "id": "descente_1911",
+    "quoi": "Il est descendu en {g:annee-15} jusqu'à l'{lieu:relais}, et il est remonté",
+    "sus_au_depart": [
+     "abel",
+     "encarnacion_baca"
+    ],
+    "appris": [
+     {
+      "qui": "joueur",
+      "noeud": "dp.c4.4"
+     }
+    ]
+   },
+   {
+    "id": "pourquoi_1911",
+    "quoi": "Pourquoi il a laissé partir la diligence",
+    "sus_au_depart": [
+     "abel"
+    ],
+    "appris": [],
+    "jamais": [
+     "joueur"
+    ]
+   },
+   {
+    "id": "banc_1914",
+    "quoi": "{odile_thibodeaux} l'a attendu sur le banc de l'épicerie en {g:annee-12}",
+    "sus_au_depart": [
+     "odile_thibodeaux",
+     "philomene_doucet",
+     "clovis_thibodeaux",
+     "azelie_thibodeaux"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.c5.3"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.c5.3"
+     }
+    ]
+   },
+   {
+    "id": "passe_plumes",
+    "quoi": "Il chassait les plumes, il était le fusil de l'équipe, il tenait la barque la nuit où {prosper_naquin.famille} a été abattu",
+    "sus_au_depart": [
+     "abel",
+     "philomene_doucet",
+     "augustin_fontenot",
+     "theophile_mayeux"
+    ],
+    "appris": [
+     {
+      "qui": "joueur",
+      "noeud": "dp.c4.12"
+     },
+     {
+      "qui": "rafael_morales",
+      "noeud": "dp.c6.12",
+      "si": "si {theophile_mayeux.famille} parle"
+     },
+     {
+      "qui": "odile_thibodeaux",
+      "noeud": "dp.c6.16",
+      "si": "selon N7 et N8 et la réponse du joueur"
+     }
+    ]
+   },
+   {
+    "id": "mort_verret",
+    "quoi": "Il a tué {ulysse_verret.complet} à {lieu:oiseaux} en {g:annee-23}",
+    "sus_au_depart": [
+     "abel",
+     "augustin_fontenot"
+    ],
+    "appris": [
+     {
+      "qui": "joueur",
+      "noeud": "dp.c4.13"
+     }
+    ]
+   },
+   {
+    "id": "hotel_tombe",
+    "quoi": "L'hôtel de l'île est tombé en {g:annee-17}",
+    "sus_au_depart": [
+     "celestino_morales",
+     "theophile_mayeux",
+     "honorine_lasseigne"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.c6.10"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.c6.10"
+     }
+    ]
+   },
+   {
+    "id": "nom_abel",
+    "quoi": "Le vieux s'appelle {abel.famille}, comme la fiancée",
+    "sus_au_depart": [
+     "abel",
+     "philomene_doucet",
+     "ernest_doucet",
+     "clovis_thibodeaux",
+     "azelie_thibodeaux"
+    ],
+    "appris": [
+     {
+      "qui": "celestino_morales",
+      "noeud": "dp.c6.8"
+     },
+     {
+      "qui": "odile_thibodeaux",
+      "noeud": "dp.c6.16",
+      "si": "fin A ; en 6.14 dans la fin B"
+     }
+    ]
+   },
+   {
+    "id": "releve_invente",
+    "quoi": "{lowell_finch.famille} n'est pas sorti lire les perches pendant trois semaines et a inventé ses chiffres",
+    "sus_au_depart": [
+     "lowell_finch"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.z01.releve.e2"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.z01.releve.e2"
+     },
+     {
+      "qui": "enoch_kittredge",
+      "noeud": "dp.z01.releve.e3",
+      "si": "si {abel} a écrit les chiffres de sa main"
+     }
+    ]
+   },
+   {
+    "id": "mule_chez_crane",
+    "quoi": "La mule {de enoch_kittredge.famille} est chez {silas_crane.complet}",
+    "sus_au_depart": [
+     "enoch_kittredge",
+     "silas_crane"
+    ],
+    "appris": [
+     {
+      "qui": "abel",
+      "noeud": "dp.z01.crane.e1"
+     },
+     {
+      "qui": "joueur",
+      "noeud": "dp.z01.crane.e1"
+     }
+    ]
+   }
+  ]
+ }
+}

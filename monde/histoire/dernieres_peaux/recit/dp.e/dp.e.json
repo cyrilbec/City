@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "id": "dp.e",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.e.1",
+  "dp.e.2",
+  "dp.e.3"
+ ],
+ "titre": "Épilogue. Le marais loué",
+ "resume": "Quelques mois après, il piège le rat musqué à gages à une journée de marche d'elle. Chaque nœud a laissé sa trace.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "epilogue",
+ "lieux": [
+  "h_pointe_decima",
+  "maison_doucet",
+  "marais_decima"
+ ],
+ "personnages": [
+  "abel",
+  "celestino_morales",
+  "odile_thibodeaux"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "E",
+  "zones": [
+   15
+  ],
+  "ce_qui_change": "Rien ne se répare ; quelque chose commence.",
+  "etat_du_monde_fin": "L'eau a baissé, sa marque reste sur les murs ; chaque nœud a laissé sa trace.",
+  "ce_qui_attire": [
+   {
+    "moyen": "vue",
+    "quoi": "Les piquets rouges du marais ; le dimanche, la route des Faubourgs."
+   }
+  ],
+  "ordre_de_jeu": "E1 à E3 dans l'ordre, puis tout le monde, librement.",
+  "liberte": {
+   "ouvre": "La fin.",
+   "contenu": "Tout le monde, librement : le joueur revoit ce que ses choix ont laissé.",
+   "ferme": "Rien."
+  },
+  "regime_solitude": "Seul à nouveau, à une journée de marche d'elle. Le même métier, sans le silence.",
+  "repere_histoire": "« Quelques mois après. »",
+  "etat_crue": "L'eau a baissé, la marque reste sur les murs.",
+  "ce_qui_ne_revient_pas": "La marque de l'eau sur tous les murs du Sud ; le col de fourrure derrière une fenêtre des Faubourgs.",
+  "tenue_abel": "Cotonnade, cuissardes, chapeau de latanier, foulard bleu."
+ }
+}

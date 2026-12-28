@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e6",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e6.m1",
+  "dp.p.2.e6.m2"
+ ],
+ "titre": "« En bas »",
+ "resume": "Près du traîneau, {toby_harlan} pose une question. {abel} répond deux mots.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch3 : {toby_harlan} se souvient de cette réponse en 3.12."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [
+  {
+   "vivant": "toby_harlan"
+  },
+  {
+   "var": "p2_sligh",
+   "op": "dans",
+   "valeur": [
+    "moitie",
+    "repris",
+    "tues"
+   ]
+  },
+  {
+   "sait": {
+    "qui": "toby_harlan",
+    "quoi": "mains_d_en_bas"
+   }
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [
+  "P31"
+ ],
+ "paie": [],
+ "production": [],
+ "marques": [
+  "filme"
+ ],
+ "duree": {
+  "min": 2,
+  "max": 3
+ },
+ "contenu": {
+  "objectif_joueur": "Rentrer.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.p.2.e5",
+   "detail": "Les {virgil_sligh.famille} sont partis ; {toby_harlan} a fini de compter."
+  },
+  "deroule": [
+   "{toby_harlan} est au traîneau. {abel} a un paquet sur l'épaule, ou les mains vides.",
+   "Séquence filmée (m2) sur le dialogue m1 : quatre répliques, précédées d'une ou deux selon ce qui s'est passé.",
+   "Le joueur reprend la main face à la rive est. La fumée de sa cabane."
+  ],
+  "issues": [],
+  "variantes": [
+   {
+    "id": "apres_moitie",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "moitie"
+    },
+    "quoi": "{toby_harlan} commence par le fusil rendu."
+   },
+   {
+    "id": "apres_repris",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "repris"
+    },
+    "quoi": "{toby_harlan} commence par le compte : douze."
+   },
+   {
+    "id": "apres_tues",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "tues"
+    },
+    "quoi": "Aucune réplique avant la question. {toby_harlan} la pose de plus loin et ne s'approche pas."
+   }
+  ],
+  "reprise": "Au traîneau, après la séquence.",
+  "niveau": {
+   "depart": "le traîneau, au milieu du lac",
+   "arrivee": "le même endroit",
+   "distance_m": 0,
+   "parcours": "Sur place.",
+   "poses": [
+    "marques de mise en scène : {toby_harlan} côté ouest du traîneau, {abel} côté est ; l'appareil au nord, le soleil dans le dos {de toby_harlan}"
+   ]
+  }
+ }
+}

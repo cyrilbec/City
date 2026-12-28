@@ -1,0 +1,214 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane.e2.m2",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.z01.crane.e2",
+ "enfants": [],
+ "titre": "La longe",
+ "resume": "Le joueur détache la mule, ou monte l'échelle. Au refuge, {enoch_kittredge.famille} a une phrase.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_mule_batee",
+  "anim_abel_detache_mule",
+  "anim_mule_menee",
+  "anim_abel_desarme"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Détacher la mule d'une main ; la claque sur la croupe.",
+   "fait_quand": "La main est sur le nœud, pas à côté ; quatre passes.",
+   "production": [
+    "anim_abel_detache_mule"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Cinq répliques.",
+   "fait_quand": "{enoch_kittredge.famille} dit les siennes sans regarder {abel}.",
+   "production": [
+    "voix_crane",
+    "voix_kittredge",
+    "voix_abel"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "L'intérieur de la station haute : la paillasse, la carte aux croix, les échantillons.",
+   "fait_quand": "Tout se voit depuis l'échelle sans entrer.",
+   "production": [
+    "dec_station_haute"
+   ]
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "matin",
+  "meteo": "calme plat",
+  "lumiere": "sous le plancher, l'ombre ; des raies de jour entre les planches",
+  "camera": "à l'épaule ; sous le plancher elle se serre contre lui",
+  "gestes": [
+   {
+    "id": "detacher",
+    "geste": "défaire la longe",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Une main sur le chanfrein, l'autre sur le nœud. La mule souffle.",
+    "anim": [
+     "anim_abel_detache_mule"
+    ]
+   },
+   {
+    "id": "mener",
+    "geste": "marcher en tenant la longe",
+    "commande": "marcher",
+    "ce_que_fait_abel": "Il marche à sa tête, sans tirer.",
+    "anim": [
+     "anim_mule_menee"
+    ]
+   },
+   {
+    "id": "lacher",
+    "geste": "lâcher la longe",
+    "commande": "poser",
+    "ce_que_fait_abel": "Il la jette sur le bât et donne une claque sur la croupe.",
+    "anim": [
+     "anim_abel_detache_mule"
+    ]
+   },
+   {
+    "id": "prise",
+    "geste": "dans la station, à deux pas {de silas_crane.famille}, faire le geste de prendre",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Le même geste que sur la glace. Il jure.",
+    "si": {
+     "vivant": "silas_crane"
+    },
+    "anim": [
+     "anim_abel_desarme"
+    ]
+   },
+   {
+    "id": "tirer",
+    "geste": "épauler et tirer",
+    "commande": "viser, tirer",
+    "ce_que_fait_abel": "Il vise le chapeau à la fenêtre.",
+    "violent": true,
+    "si": {
+     "vivant": "silas_crane"
+    },
+    "anim": [
+     "anim_abel_epaule_tire"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "Sous le plancher : la mule, l'anneau, une échelle, des boîtes de conserve vides rangées par taille.",
+   "Dans la station : une paillasse, la manivelle, des échantillons de roche étiquetés à la main, une carte de la concession clouée, couverte de croix.",
+   "Au refuge : la barre d'attache, {enoch_kittredge.famille} qui sort."
+  ],
+  "ce_qu_on_entend": [
+   "Au-dessus, les pas {de silas_crane.famille} sur le plancher : vingt-cinq secondes immobile, puis huit pas vers le fond.",
+   "La manivelle. Le câble.",
+   "Sa voix, qui parle aux pylônes."
+  ],
+  "paroles": [
+   {
+    "id": "tenez_bon",
+    "qui": "silas_crane",
+    "texte": "Tenez bon, là-bas. Tenez bon, j'arrive.",
+    "quand": "à la manivelle",
+    "ton": "à mi-voix, aux manteaux"
+   },
+   {
+    "id": "ils_montent",
+    "qui": "silas_crane",
+    "texte": "Ils montent tous les ans. Tous les ans ils montent.",
+    "quand": "désarmé, assis contre la poulie",
+    "ton": "à la benne",
+    "une_fois": true
+   },
+   {
+    "id": "juron",
+    "qui": "abel",
+    "texte": "Tonnerre m'écrase.",
+    "quand": "pendant la prise",
+    "ton": "entre ses dents",
+    "une_fois": true
+   },
+   {
+    "id": "boite_pas",
+    "qui": "enoch_kittredge",
+    "texte": "Elle boite pas.",
+    "quand": "{abel} arrive au refuge avec la mule, ou après elle ; {silas_crane.famille} vivant",
+    "si": {
+     "tous": [
+      {
+       "vivant": "enoch_kittredge"
+      },
+      {
+       "vivant": "silas_crane"
+      }
+     ]
+    },
+    "ton": "un constat ; il lui lève un pied",
+    "une_fois": true
+   },
+   {
+    "id": "rendu",
+    "qui": "enoch_kittredge",
+    "texte": "Il m'a rendu la mule, alors.",
+    "quand": "{abel} revient au refuge ; {silas_crane.famille} mort",
+    "si": {
+     "tous": [
+      {
+       "vivant": "enoch_kittredge"
+      },
+      {
+       "mort": "silas_crane"
+      }
+     ]
+    },
+    "ton": "un constat ; il prend une pelle",
+    "une_fois": true
+   }
+  ],
+  "sortie": "La mule est à la barre du refuge, ou partie ; ou le joueur a renoncé.",
+  "autres": [
+   "Voir le moment m1.",
+   "{enoch_kittredge.famille} ne remercie pas. Le soir, il y a deux bols sur la table."
+  ],
+  "affichage": [
+   "Rien."
+  ]
+ }
+}

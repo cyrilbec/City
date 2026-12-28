@@ -1,0 +1,211 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e3",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.z01.releve",
+ "enfants": [
+  "dp.z01.releve.e3.m1",
+  "dp.z01.releve.e3.m2"
+ ],
+ "titre": "Les cinq perches",
+ "resume": "{abel} lit les cinq perches et taille chaque chiffre au couteau sur une latte. La dernière est plantée contre sa cabane de {g:annee-14}. Au retour, il donne la latte ou écrit lui-même.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges",
+  "z01_bloc_perche",
+  "z01_cairn_registre",
+  "rail_glaciere",
+  "z01_cabane_ecrasee"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch"
+ ],
+ "conditions": [
+  {
+   "vivant": "lowell_finch"
+  }
+ ],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "PZ01_1"
+ ],
+ "paie": [],
+ "production": [
+  "acc_perche_neige",
+  "acc_latte_encoches"
+ ],
+ "duree": {
+  "min": 8,
+  "max": 13,
+  "trajet_pct": 75,
+  "trajet": "à pied, en raquettes"
+ },
+ "sources": [
+  "bible, section 10, n° 2 : la cabane de 1912 et la planche à sa taille de main"
+ ],
+ "contenu": {
+  "objectif_joueur": "Lire les cinq.",
+  "obligation": "libre",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.z01.releve.e2",
+   "detail": "{abel} sort de la station, une latte à la main.",
+   "si": {
+    "non": {
+     "var": "hm_releve",
+     "op": "=",
+     "valeur": "refuse"
+    }
+   }
+  },
+  "deroule": [
+   "Perche 1, devant la station : vingt-neuf pouces. Une encoche longue, neuf courtes : sa façon de compter.",
+   "Perche 2, au bloc perché ; perche 3, au cairn ; perche 4, à la halte de la glacière.",
+   "Perche 5 : il faut la chercher. Elle est contre un mur de rondins, sous un toit crevé.",
+   "Sur le mur, à un clou, une planche à peaux. Il la décroche, y pose la main, la raccroche. Il lit la perche : quarante et un.",
+   "Retour à la station. Il pose la latte sur la table.",
+   "Le joueur donne la latte, ou prend le crayon."
+  ],
+  "issues": [
+   {
+    "id": "lu",
+    "titre": "« Tes chiffres. »",
+    "comment": "Laisser la latte sur la table.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "lu"
+     }
+    ],
+    "phrase_abel": "Tes chiffres."
+   },
+   {
+    "id": "ecrit_de_sa_main",
+    "titre": "Le crayon",
+    "comment": "Prendre le crayon sur la table et écrire dans le registre.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "ecrit_de_sa_main"
+     },
+     {
+      "apprend": {
+       "qui": "enoch_kittredge",
+       "quoi": "releve_invente"
+      },
+      "si": {
+       "vivant": "enoch_kittredge"
+      }
+     },
+     {
+      "objet": "cahier_releves",
+      "etat": "deux écritures : cinq chiffres au crayon gras sous trois semaines à l'encre",
+      "chez": "lowell_finch"
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "incomplet",
+    "si": {
+     "var": "hm_releve",
+     "op": "=",
+     "valeur": "non_fait"
+    },
+    "quoi": "S'il revient avec moins de cinq encoches, {lowell_finch.famille} les compte et dit qu'il en manque une ; rien ne s'écrit, les perches attendent."
+   }
+  ],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Chaque perche se voit de la précédente, sauf la cinquième : un tuyau de poêle coudé qui dépasse de la neige.",
+    "depuis": "la halte de la glacière",
+    "portee_m": 600
+   }
+  ],
+  "reprise": "À la dernière perche lue.",
+  "niveau": {
+   "depart": "la {lieu:z01_station_neiges}",
+   "arrivee": "la {lieu:z01_station_neiges}, après un aller et retour",
+   "distance_m": 4100,
+   "parcours": "D'ouest en est : la station, {lieu:z01_bloc_perche} (600 m), {lieu:z01_cairn_registre} (300 m), la halte de la glacière (500 m), {lieu:z01_cabane_ecrasee} (600 m). Retour par le même chemin, ou par le refuge.",
+   "reperes": [
+    "le bloc clair",
+    "le cairn",
+    "la remise de la glacière",
+    "un tuyau de poêle coudé"
+   ],
+   "obstacles": [
+    "entre la glacière et la cabane, une pente au vent : la croûte ne porte pas, souffle court"
+   ],
+   "poses": [
+    "perche 4 : au bout du quai de la glacière, côté lac",
+    "perche 5 : contre le mur ouest de la cabane écrasée, à demi cachée par la congère",
+    "planche à peaux pendue à un clou, mur ouest, à hauteur de poitrine : 55 cm, une martre ; la forme d'une main plus large que celle {de abel} aujourd'hui, usée dans le bois"
+   ],
+   "points": [
+    {
+     "id": "perche_1",
+     "quoi": "devant la station",
+     "xy": [
+      -1985,
+      3520
+     ],
+     "source": "carte",
+     "lieu": "z01_station_neiges"
+    },
+    {
+     "id": "perche_2",
+     "quoi": "au bloc perché",
+     "xy": [
+      -1395,
+      3679
+     ],
+     "source": "carte",
+     "lieu": "z01_bloc_perche"
+    },
+    {
+     "id": "perche_3",
+     "quoi": "au cairn",
+     "xy": [
+      -1100,
+      3674
+     ],
+     "source": "carte",
+     "lieu": "z01_cairn_registre"
+    },
+    {
+     "id": "perche_4",
+     "quoi": "au bout du quai de la glacière, côté lac",
+     "xy": [
+      -600,
+      3708
+     ],
+     "source": "carte",
+     "lieu": "rail_glaciere"
+    },
+    {
+     "id": "perche_5",
+     "quoi": "contre le mur ouest de la cabane écrasée",
+     "xy": [
+      -4,
+      3641
+     ],
+     "source": "carte",
+     "lieu": "z01_cabane_ecrasee",
+     "note": "cachée par la congère jusqu'à dix mètres"
+    }
+   ]
+  }
+ }
+}

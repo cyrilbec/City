@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "id": "dp.z02.cloche",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z02",
+ "enfants": [],
+ "titre": "La cloche du caboteur",
+ "resume": "La cloche de brume du village est fêlée. Celle du caboteur échoué est restée dans sa cale, à découvert aux plus basses mers. Un vieux charpentier qui a connu {abel} du temps de {jonas_rudd} l'accueille en demandant s'il flotte mieux qu'avant.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_02",
+ "lieux": [
+  "village_fjords",
+  "z02_echelle_marees",
+  "z02_epave_caboteur"
+ ],
+ "personnages": [
+  "abel",
+  "charpentier_marches"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.1"
+  },
+  {
+   "pas_fait": "dp.c2.6"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 20,
+  "max": 25,
+  "trajet_pct": 50,
+  "trajet": "à pied jusqu'à l'échelle des marées, puis deux kilomètres de rive ou la barque du charpentier"
+ },
+ "sources": [
+  "monde/zones/02_fjords (village, épave, échelle des marées)",
+  "bible, section 2 (il ne sait pas nager comme il faut)"
+ ],
+ "a_verifier": [
+  "Une cloche de navire laissée sur une épave « dépouillée de tout ce qui se vendait », et assez forte pour servir de cloche de brume : à vérifier.",
+  "Une venue {de abel} et {de jonas_rudd} aux fjords n'est pas dans la bible : à confirmer par l'auteur."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "L'épave ouverte (cale, passerelle, brèche), le portique et ses deux cloches, l'échelle graduée lisible.",
+   "fait_quand": "Les chiffres se lisent depuis une barque."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "L'eau à deux hauteurs choisies au camp, sans compte à rebours ; le palan à manœuvrer.",
+   "fait_quand": "Aucune mort par noyade ni échec au temps."
+  },
+  {
+   "metier": "son",
+   "quoi": "La cloche fêlée et la saine, portées dans la brume.",
+   "fait_quand": "Un testeur les distingue les yeux fermés."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Sortir la cloche de la cale.",
+  "declencheur": {
+   "sorte": "parole",
+   "lieu": "village_fjords",
+   "detail": "Le charpentier le reconnaît sur l'escalier : « Toi. Le gars {de jonas_rudd}. Tu flottes, maintenant ? »",
+   "si": {
+    "fait": "dp.c2.1"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Par brume, une cloche qui sonne un coup clair et un coup mat.",
+    "depuis": "tout le bras de mer",
+    "portee_m": 1500
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Le charpentier qui l'interpelle depuis sa barque retournée.",
+    "depuis": "le bas de l'escalier",
+    "portee_m": 20
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des chiffres blancs peints sur la roche, et une règle de bois plantée dans l'eau.",
+    "depuis": "le ponton",
+    "portee_m": 390
+   }
+  ],
+  "ce_qui_se_passe": "1. Le charpentier raconte : en {g:annee-18}, un sac de sel sur le dos, {abel} est passé entre deux planches du ponton, et {jonas_rudd} l'a repêché à la gaffe. {abel} dit que la planche était pourrie.\n2. La cloche est fêlée. Celle du caboteur n'a pas été prise : trop lourde, trop bas.\n3. À l'échelle, lire les chiffres et la ligne noire ; attendre au camp que l'eau soit à la marque.\n4. Dans la cale, palan et câble, comme pour lever un piège d'ours ; la cloche monte sur le pont. L'eau revient : qui traîne attend la marée suivante sur la passerelle, sans rien perdre.\n5. Sur le quai, le village la regarde, et l'acheteur du bateau aussi.",
+  "issues": [
+   {
+    "id": "village",
+    "titre": "La donner au village",
+    "comment": "La hisser au portique à la place de la fêlée.",
+    "effets": [
+     {
+      "ecrit": "fj_cloche",
+      "valeur": "village"
+     }
+    ],
+    "prix": "Une demi-journée dans l'eau glacée jusqu'aux cuisses, pour un lit chez le charpentier et une soupe.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "Par brume, la cloche neuve porte jusqu'à la saurisserie. Les femmes du village ne le font plus payer pour sécher ses affaires."
+     }
+    ]
+   },
+   {
+    "id": "vendue",
+    "titre": "La vendre au poids",
+    "comment": "La céder à l'acheteur du bateau.",
+    "effets": [
+     {
+      "ecrit": "fj_cloche",
+      "valeur": "vendue"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 12,
+      "quoi": "le bronze de la cloche"
+     }
+    ],
+    "prix": "Le charpentier ne le salue plus, et la cloche fêlée continue de sonner faux pour les barques du village.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "À la chapelle, on se tait quand il entre."
+     }
+    ]
+   },
+   {
+    "id": "cale",
+    "titre": "La laisser",
+    "comment": "Renoncer devant le palan.",
+    "effets": [
+     {
+      "ecrit": "fj_cloche",
+      "valeur": "cale"
+     }
+    ],
+    "prix": "Rien.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "Le charpentier : « Toujours pas l'eau, hein. »"
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "Tombé à l'eau, {abel} se raccroche aux membrures et ressort par la brèche, trempé, sans blessure : le ballot est resté sur la passerelle."
+ }
+}

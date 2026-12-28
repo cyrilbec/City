@@ -1,0 +1,90 @@
+{
+ "format": 1,
+ "id": "reg.globales",
+ "niveau": "registre",
+ "sorte": "registre_globales",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les données globales",
+ "resume": "Ce dont le reste dépend et qui peut changer : titres, année, durée de l'absence, prénom, nom, surnoms et âge du héros. Chaque valeur est écrite ici une seule fois et citée partout par une référence « g: » (voir le LISEZMOI).",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Ajouter par demande toute donnée dont plusieurs fichiers dépendent."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "contenu": {
+  "note": "Changer une valeur ici la change partout. Les noms des autres personnages sont au registre des personnages, ceux des lieux au registre des lieux. Après un changement : python tools/histoire_controle.py, puis python tools/histoire_texte.py noms pour les passages à relire à la main.",
+  "entrees": [
+   {
+    "id": "jeu.titre",
+    "quoi": "Titre du jeu",
+    "valeur": "Deep South"
+   },
+   {
+    "id": "histoire.titre",
+    "quoi": "Titre de l'histoire",
+    "valeur": "Les Dernières Peaux",
+    "relire": "Le titre tient aux peaux et au fait qu'elles sont les dernières."
+   },
+   {
+    "id": "annee",
+    "quoi": "Année où l'histoire se joue",
+    "valeur": 1926,
+    "relire": "Les faits d'époque sous « a_verifier » et « references_epoque » ne suivent pas : ils sont à revoir."
+   },
+   {
+    "id": "absence_ans",
+    "quoi": "Nombre d'hivers passés là-haut : autant de peaux gardées, une par année",
+    "valeur": 20,
+    "relire": "Le registre des objets porte une peau par année et le compte du ballot en part : le contrôle refuse tout autre nombre tant qu'ils ne sont pas refaits. Les « vingt ans » écrits en toutes lettres dans les répliques sont à chercher."
+   },
+   {
+    "id": "annee_montee",
+    "quoi": "Année où il est monté ; première des peaux gardées",
+    "calcul": "annee - absence_ans"
+   },
+   {
+    "id": "heros.prenom",
+    "quoi": "Prénom du héros",
+    "valeur": "Abel",
+    "relire": "Les surnoms en dérivent. L'élision devant voyelle est faite par les formes « de » et « que » des références."
+   },
+   {
+    "id": "heros.famille",
+    "quoi": "Nom de famille du héros, et des siens",
+    "valeur": "Thibodeaux",
+    "relire": "Nom cadien : la communauté du héros en dépend. Le troisième surnom en est la déformation."
+   },
+   {
+    "id": "heros.surnoms",
+    "quoi": "Diminutifs et déformations que les anglophones lui donnent",
+    "valeur": [
+     "Abe",
+     "Old Abe",
+     "Tibbadoe"
+    ],
+    "relire": "Les deux premiers sont tirés du prénom, le troisième est le nom de famille écorché : à refaire à la main si l'un ou l'autre change."
+   },
+   {
+    "id": "heros.age",
+    "quoi": "Âge du héros l'année de l'histoire",
+    "valeur": 58
+   },
+   {
+    "id": "heros.naissance",
+    "quoi": "Année de naissance du héros",
+    "calcul": "annee - heros.age"
+   }
+  ]
+ }
+}

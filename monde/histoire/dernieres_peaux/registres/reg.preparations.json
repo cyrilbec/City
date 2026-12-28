@@ -1,0 +1,447 @@
+{
+ "format": 1,
+ "id": "reg.preparations",
+ "niveau": "registre",
+ "sorte": "registre_preparations",
+ "parent": null,
+ "enfants": [],
+ "titre": "Préparations et paiements",
+ "resume": "Les 31 éléments de la section 8 de la bible, avec les séquences qui les posent et les paient, et ceux que les quêtes hors du fil ajoutent.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, section 8"
+ ],
+ "questions": [
+  "Q01"
+ ],
+ "contenu": {
+  "note": "Ce registre suit la section 8. Le registre des séquences suit la colonne « prépare / paie » de la section 7. Là où les deux tableaux de la bible ne disent pas la même chose, l'écart est gardé ici et renvoyé à l'auteur : personne ne tranche à sa place.",
+  "entrees": [
+   {
+    "id": "P1",
+    "element": "Souffler dans le poil pour juger une peau",
+    "pose": [
+     "dp.p.4",
+     "dp.c1.6",
+     "dp.c2.1",
+     "dp.c2.3"
+    ],
+    "paie": [
+     "dp.c6.3"
+    ],
+    "sens": "Elle est sa fille par les mains ; elle n'en saura rien ce jour-là"
+   },
+   {
+    "id": "P2",
+    "element": "Les étiquettes d'années",
+    "pose": [
+     "dp.p.4"
+    ],
+    "paie": [
+     "dp.c6.16"
+    ],
+    "sens": "Le ballot n'était pas une fortune, c'était le compte de son absence",
+    "pose_aussi": "chaque camp"
+   },
+   {
+    "id": "P3",
+    "element": "L'air qu'il sifflote",
+    "pose": [
+     "dp.p.1",
+     "dp.c3.5",
+     "dp.c5.4"
+    ],
+    "paie": [
+     "dp.c6.3",
+     "dp.c6.10"
+    ],
+    "sens": "La seule chose de lui qu'elle ait gardée, sans savoir de qui",
+    "pose_aussi": "les camps"
+   },
+   {
+    "id": "P4",
+    "element": "« La petite se marie »",
+    "pose": [
+     "dp.p.5"
+    ],
+    "paie": [
+     "dp.e.2"
+    ],
+    "sens": "Raison de partir pendant trente heures, raison de rester à la fin",
+    "pose_aussi": "chaque offre de rester"
+   },
+   {
+    "id": "P5",
+    "element": "Le nom {de jonas_rudd.complet}",
+    "pose": [
+     "dp.c1.3"
+    ],
+    "paie": [
+     "dp.c6.3",
+     "dp.c6.16"
+    ],
+    "sens": "Il emprunte le nom d'un mort pour approcher une vivante"
+   },
+   {
+    "id": "P6",
+    "element": "La toile cirée {de hiram_stroud.famille}",
+    "pose": [
+     "dp.c1.8"
+    ],
+    "paie": [
+     "dp.c2.7",
+     "dp.c5.5",
+     "dp.c6.16"
+    ],
+    "sens": "Le seul conseil qu'il ait suivi ; l'emballage du cadeau"
+   },
+   {
+    "id": "P7",
+    "element": "Le renard argenté de {g:annee-16}",
+    "pose": [
+     "dp.p.4",
+     "dp.c1.6",
+     "dp.c2.3"
+    ],
+    "paie": [
+     "dp.c6.5"
+    ],
+    "sens": "Ce qu'il a refusé de vendre quand il valait une vie nouvelle"
+   },
+   {
+    "id": "P8",
+    "element": "Compter les mots du télégramme",
+    "pose": [
+     "dp.c1.7",
+     "dp.c2.8"
+    ],
+    "paie": [
+     "dp.c5.10",
+     "dp.c6.1"
+    ],
+    "sens": "On lui répond dans sa propre langue : le moins de mots possible, et il a marché tout le jeu sans l'avoir lue"
+   },
+   {
+    "id": "P9",
+    "element": "Le manchon de {g:annee-15}",
+    "pose": [
+     "dp.c4.4"
+    ],
+    "paie": [
+     "dp.c6.16"
+    ],
+    "sens": "Un cadeau a un âge ; plus tard, il servira à un autre enfant"
+   },
+   {
+    "id": "P10",
+    "element": "La lettre de {g:annee-12}",
+    "pose": [
+     "dp.c2.5"
+    ],
+    "paie": [
+     "dp.c5.3"
+    ],
+    "sens": "Il n'a pas ignoré sa fille : il n'a pas osé se faire lire sa lettre"
+   },
+   {
+    "id": "P11",
+    "element": "Les quatre qui tiennent",
+    "pose": [
+     "dp.c1.6",
+     "dp.c2.3"
+    ],
+    "paie": [
+     "dp.c2.9",
+     "dp.c4.7"
+    ],
+    "sens": "Ce qu'il avait de bon, un voleur l'a vu avant sa fille"
+   },
+   {
+    "id": "P12",
+    "element": "Les raquettes sur le ballot",
+    "pose": [
+     "dp.p.4"
+    ],
+    "paie": [
+     "dp.c3.13"
+    ],
+    "sens": "Il ne remontera pas"
+   },
+   {
+    "id": "P13",
+    "element": "Le mackinaw, « vrai trappeur »",
+    "pose": [
+     "dp.p.4",
+     "dp.c1.2"
+    ],
+    "paie": [
+     "dp.c4.6",
+     "dp.c6.13"
+    ],
+    "sens": "Son image se vend mieux que son travail"
+   },
+   {
+    "id": "P14",
+    "element": "Les bêtes empoisonnées",
+    "pose": [
+     "dp.p.2",
+     "dp.c1.4"
+    ],
+    "paie": [
+     "dp.c2.1",
+     "dp.c3.4",
+     "dp.c4.7"
+    ],
+    "sens": "Le mal avait marché devant lui dès la montagne, et il a un visage aimable"
+   },
+   {
+    "id": "P15",
+    "element": "« L'hôtel de l'île »",
+    "pose": [
+     "dp.c1.5",
+     "dp.c2.8",
+     "dp.c3.6",
+     "dp.c4.10"
+    ],
+    "paie": [
+     "dp.c6.10"
+    ],
+    "sens": "L'endroit où tout a commencé n'a plus de toit ; il était le seul à ne pas le savoir"
+   },
+   {
+    "id": "P16",
+    "element": "La crue",
+    "pose": [
+     "dp.p.1",
+     "dp.c1.4",
+     "dp.c3.6",
+     "dp.c4.9",
+     "dp.c4.14",
+     "dp.c5.7"
+    ],
+    "paie": [
+     "dp.c5.8"
+    ],
+    "sens": "Ce qui l'a libéré là-haut noie des gens en bas",
+    "paie_aussi": "l'épilogue : la marque sur les murs"
+   },
+   {
+    "id": "P17",
+    "element": "L'enfant qui ne reconnaît pas son père",
+    "pose": [
+     "dp.p.3"
+    ],
+    "paie": [
+     "dp.c3.12",
+     "dp.c6.15"
+    ],
+    "sens": "Un hiver suffit ; il en a laissé passer vingt"
+   },
+   {
+    "id": "P18",
+    "element": "« Autre chose de côté, en bas »",
+    "pose": [
+     "dp.c1.6",
+     "dp.c4.10"
+    ],
+    "paie": [
+     "dp.c4.12"
+    ],
+    "sens": "Son premier métier a fini aussi, et c'était juste"
+   },
+   {
+    "id": "P19",
+    "element": "La page « {abel} » du cahier",
+    "pose": [
+     "dp.c5.3"
+    ],
+    "paie": [
+     "dp.c6.16"
+    ],
+    "sens": "Les siens ont payé pour lui sans le lui dire ; il a rendu d'un coup, trop tard, ce qu'on ne lui demandait pas"
+   },
+   {
+    "id": "P20",
+    "element": "« Je regarde le pays »",
+    "pose": [
+     "dp.c1.1"
+    ],
+    "paie": [
+     "dp.e.2"
+    ],
+    "sens": "Elle a vu qu'il s'essouffle ; elle fait semblant que non, comme lui",
+    "pose_aussi": "toutes les côtes"
+   },
+   {
+    "id": "P21",
+    "element": "« Moi, la mienne, je l'ai pas laissée »",
+    "pose": [
+     "dp.c2.7"
+    ],
+    "paie": [
+     "dp.c4.2",
+     "dp.c4.7",
+     "dp.c6.16"
+    ],
+    "sens": "Le reproche le plus juste du jeu vient du pire des pères"
+   },
+   {
+    "id": "P22",
+    "element": "Le fanal de la veuve",
+    "pose": [
+     "dp.c6.10"
+    ],
+    "paie": [
+     "dp.c6.12"
+    ],
+    "sens": "Qui paie l'huile, et ce qu'il advient de la lumière selon N7",
+    "paie_aussi": "l'épilogue"
+   },
+   {
+    "id": "P23",
+    "element": "« Je la couperai sur moi »",
+    "pose": [
+     "dp.c6.3"
+    ],
+    "paie": [
+     "dp.c6.16"
+    ],
+    "sens": "Elle a cousu son propre cadeau en plaignant un peu la fille de cet homme"
+   },
+   {
+    "id": "P24",
+    "element": "La carabine",
+    "pose": [
+     "dp.p.2"
+    ],
+    "paie": [
+     "dp.c6.13",
+     "dp.e.1"
+    ],
+    "sens": "Il arrive chez sa fille désarmé, quoi qu'il ait fait en route"
+   },
+   {
+    "id": "P25",
+    "element": "« Une dot, ça se fait encore ? »",
+    "pose": [
+     "dp.c1.5"
+    ],
+    "paie": [
+     "dp.c6.4"
+    ],
+    "sens": "Même son idée du cadeau est d'un autre temps"
+   },
+   {
+    "id": "P26",
+    "element": "« Descendu. » au cahier du cairn",
+    "pose": [
+     "dp.p.5"
+    ],
+    "paie": [
+     "dp.e.2"
+    ],
+    "sens": "Quelqu'un a écrit dessous : « Pas remonté. Tant mieux. »"
+   },
+   {
+    "id": "P27",
+    "element": "Le nœud {de toby_harlan} sur des peaux volées",
+    "pose": [
+     "dp.p.2"
+    ],
+    "paie": [
+     "dp.c1.6"
+    ],
+    "sens": "Le vol a un débouché d'apparence honnête, dans la maison de l'homme le plus droit du pays"
+   },
+   {
+    "id": "P28",
+    "element": "Les barils qui ne sonnent pas comme du poisson",
+    "pose": [
+     "dp.c1.9",
+     "dp.c2.2"
+    ],
+    "paie": [
+     "dp.c2.8"
+    ],
+    "sens": "Le premier soir où il rit, il boit ce qu'il a roulé sans le savoir, à la table de celui qui va le voler"
+   },
+   {
+    "id": "P29",
+    "element": "Ce qu'il a répondu aux cavaliers",
+    "pose": [
+     "dp.c2.10"
+    ],
+    "paie": [
+     "dp.c3.2"
+    ],
+    "sens": "On l'a jugé avant qu'il arrive"
+   },
+   {
+    "id": "P30",
+    "element": "Les étiquettes semées par {nell_cobb}",
+    "pose": [
+     "dp.c3.10"
+    ],
+    "paie": [
+     "dp.c4.2",
+     "dp.c4.3",
+     "dp.c4.7",
+     "dp.c6.16"
+    ],
+    "sens": "La fille d'un autre a ramassé le compte de son absence et le lui a rendu année par année"
+   },
+   {
+    "id": "P31",
+    "element": "Les mains d'en bas",
+    "pose": [
+     "dp.p.2",
+     "dp.c3.7"
+    ],
+    "paie": [
+     "dp.c4.12",
+     "dp.c4.13",
+     "dp.c6.4",
+     "dp.c6.11",
+     "dp.c6.16"
+    ],
+    "sens": "Il se défend trop bien pour un trappeur, et quelqu'un, en bas, se rappelle pourquoi",
+    "pose_aussi": "chaque violence"
+   },
+   {
+    "id": "PZ01_1",
+    "element": "Les chiffres de neige : « Ça fait de l'eau, tout ça »",
+    "pose": [
+     "dp.z01.releve"
+    ],
+    "paie": [
+     "dp.c1.4"
+    ],
+    "sens": "La crue que tout le monde subit en bas a été mesurée là-haut, et quelqu'un a choisi de le dire à temps ou non",
+    "locale": true
+   }
+  ],
+  "ecarts_connus": [
+   {
+    "prep": "P20",
+    "sequence": "dp.c3.11",
+    "sens": "pose",
+    "dit_par": "section 7",
+    "question": "Q01"
+   }
+  ]
+ }
+}

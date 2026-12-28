@@ -1,0 +1,277 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « lieu »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "carte",
+  "ce_que_l_histoire_ajoute",
+  "decor_ajoute",
+  "signaux_de_loin",
+  "etats",
+  "acces",
+  "sequences"
+ ],
+ "properties": {
+  "carte": {
+   "type": "string",
+   "minLength": 1,
+   "description": "identifiant dans monde/ ; ce que la carte en dit n'est pas recopié ici"
+  },
+  "ce_que_l_histoire_ajoute": {
+   "type": "string",
+   "minLength": 1
+  },
+  "decor_ajoute": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi",
+     "ou"
+    ],
+    "properties": {
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ou": {
+      "type": "string",
+      "minLength": 1
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     },
+     "objet": {
+      "$ref": "enveloppe.schema.json#/definitions/objet"
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "dimensions": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "signaux_de_loin": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "moyen",
+     "quoi"
+    ],
+    "properties": {
+     "moyen": {
+      "enum": [
+       "vue",
+       "son",
+       "relief",
+       "besoin",
+       "parole",
+       "trace",
+       "vient_au_joueur"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "depuis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "d'où il se perçoit"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "portee_m": {
+      "type": "integer"
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    },
+    "description": "Ce qui attire le joueur sans marqueur : un des six moyens de la bible (section 11)."
+   }
+  },
+  "etats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "quand",
+     "si",
+     "decor",
+     "lumiere",
+     "sons",
+     "presents",
+     "actions"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "quand": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/condition"
+      }
+     },
+     "decor": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "lumiere": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sons": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "presents": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "qui",
+        "fait"
+       ],
+       "properties": {
+        "qui": {
+         "$ref": "enveloppe.schema.json#/definitions/perso"
+        },
+        "fait": {
+         "type": "string",
+         "minLength": 1
+        },
+        "heures": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "actions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "quoi"
+       ],
+       "properties": {
+        "quoi": {
+         "type": "string",
+         "minLength": 1
+        },
+        "si": {
+         "$ref": "enveloppe.schema.json#/definitions/condition"
+        },
+        "cout": {
+         "type": "string",
+         "minLength": 1
+        },
+        "noeud": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        }
+       }
+      }
+     },
+     "odeurs_dites": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "qui",
+        "phrase"
+       ],
+       "properties": {
+        "qui": {
+         "$ref": "enveloppe.schema.json#/definitions/perso"
+        },
+        "phrase": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "ce_qui_a_change": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 1,
+   "description": "le premier dont toutes les conditions sont vraies, de haut en bas ; le dernier est sans condition"
+  },
+  "acces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi"
+    ],
+    "properties": {
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "contrainte": {
+      "$ref": "enveloppe.schema.json#/definitions/contrainte"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     }
+    }
+   }
+  },
+  "sequences": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/noeud"
+   }
+  },
+  "interieur": {
+   "type": "string",
+   "minLength": 1
+  },
+  "betes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "plan": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "disposition : ce qui est où, distances, orientations"
+  }
+ }
+}

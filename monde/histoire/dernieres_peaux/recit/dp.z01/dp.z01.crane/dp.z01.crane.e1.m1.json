@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane.e1.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.z01.crane.e1",
+ "enfants": [],
+ "titre": "Trois pas devant",
+ "resume": "Le joueur monte sous les pylônes. Une balle dans la neige, puis une voix.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_benne_balance",
+  "acc_epouvantails",
+  "son_balle_neige",
+  "mod_mule_batee"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "La benne mue par le câble ; trois épouvantails.",
+   "fait_quand": "Par calme plat la benne bouge par à-coups irréguliers ; à quatre cents mètres on prend les manteaux pour des hommes, à cent on voit la paille.",
+   "production": [
+    "anim_benne_balance",
+    "acc_epouvantails"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Le coup de feu en montagne, avec deux échos ; la balle dans la neige.",
+   "fait_quand": "La gerbe se voit avant que le coup s'entende, d'un quart de seconde à deux cents mètres.",
+   "production": [
+    "son_balle_neige"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Deux cris {de silas_crane.famille}, une phrase {de abel}.",
+   "fait_quand": "On ne voit jamais {silas_crane.famille} pendant qu'il crie.",
+   "production": [
+    "voix_crane",
+    "voix_abel"
+   ]
+  }
+ ],
+ "tient_au_nom": [
+  {
+   "ref": "lieu:refuge",
+   "passage": "Il lit les initiales du bât en remuant les lèvres.",
+   "pourquoi": "Mêmes initiales que dans l'étape : celles du nom du refuge."
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "avant onze heures : après, le vent se lève et la benne grince toute seule (carte)",
+  "meteo": "calme plat",
+  "lumiere": "versant à l'ombre le matin ; la station haute au soleil, à contre-jour",
+  "camera": "à l'épaule ; elle lève un peu vers la station dès la première balle",
+  "gestes": [
+   {
+    "id": "regarder_manteau",
+    "geste": "regarder un manteau sur un pylône",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il s'arrête, plisse les yeux, repart.",
+    "anim": [
+     "anim_abel_ecoute"
+    ]
+   },
+   {
+    "id": "regarder_bat",
+    "geste": "regarder la mule",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il lit les initiales du bât en remuant les lèvres.",
+    "effets": [
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "mule_chez_crane"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mule_chez_crane"
+      }
+     }
+    ],
+    "anim": [
+     "anim_abel_ecoute"
+    ]
+   },
+   {
+    "id": "couloir",
+    "geste": "prendre le couloir de blocs",
+    "commande": "marcher",
+    "ce_que_fait_abel": "Il monte courbé, une main sur la roche.",
+    "anim": [
+     "anim_abel_marche_courbe"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La benne, qui part d'un côté, s'arrête, repart : quelqu'un tire sur le câble.",
+   "Un manteau de drap sur une traverse, les manches pleines, de la paille qui sort du col.",
+   "La gerbe de neige de la balle. Le bruit arrive après.",
+   "La mule sous le plancher, les oreilles vers lui."
+  ],
+  "ce_qu_on_entend": [
+   "Le câble qui frotte dans la poulie.",
+   "Le coup de feu, qui revient deux fois du versant d'en face.",
+   "La mule."
+  ],
+  "paroles": [
+   {
+    "id": "depose",
+    "qui": "silas_crane",
+    "texte": "C'est déposé ! C'est déposé à mon nom !",
+    "quand": "après la première balle",
+    "ton": "crié, d'en haut, on ne le voit pas",
+    "portee_m": 200,
+    "une_fois": true
+   },
+   {
+    "id": "combien",
+    "qui": "silas_crane",
+    "texte": "Vous êtes combien, en bas ? Je vous vois tous !",
+    "quand": "le joueur passe le deuxième pylône",
+    "ton": "crié",
+    "portee_m": 200,
+    "une_fois": true
+   },
+   {
+    "id": "a_kittredge",
+    "qui": "abel",
+    "texte": "C'est le bât {de enoch_kittredge.famille}.",
+    "quand": "il a regardé la mule",
+    "ton": "bas",
+    "une_fois": true
+   }
+  ],
+  "sortie": "Le joueur redescend, ou il atteint le troisième pylône ou le haut du couloir.",
+  "autres": [
+   "Voir dp.z01.crane.e2.m1 : l'automate {de silas_crane.famille} commence dès cette étape."
+  ],
+  "affichage": [
+   "Rien."
+  ]
+ }
+}

@@ -1,0 +1,917 @@
+{
+ "format": 1,
+ "id": "reg.economie",
+ "niveau": "registre",
+ "sorte": "registre_economie",
+ "parent": null,
+ "enfants": [],
+ "titre": "L'économie du ballot",
+ "resume": "Trente peaux courantes et {g:absence_ans:lettres} années au départ ; les prix par zone ; tout ce qui peut entrer ou sortir, par séquence ; les deux chemins de la bible, que le contrôle rejoue.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, section 11"
+ ],
+ "questions": [
+  "Q05"
+ ],
+ "contenu": {
+  "note": "Un mouvement rattaché à un chapitre (dp.c1) est une dépense de pays : sac de vivres, toit, rencontre hors du fil. Les chemins nomment les années qui sortent : le contrôle refuse qu'une année sorte deux fois ou que l'hermine de {g:annee-1} soit dépensée.",
+  "depart": {
+   "courantes": 30,
+   "annees": 20
+  },
+  "prix": [
+   {
+    "quoi": "sac de vivres, une fois par pays",
+    "zones": [
+     1,
+     4,
+     2
+    ],
+    "cout": "deux courantes"
+   },
+   {
+    "quoi": "sac de vivres",
+    "zones": [
+     8,
+     7,
+     5,
+     3
+    ],
+    "cout": "trois courantes"
+   },
+   {
+    "quoi": "sac de vivres",
+    "zones": [
+     6,
+     11,
+     18
+    ],
+    "cout": "une année donnée : le courant n'a plus cours"
+   },
+   {
+    "quoi": "sac de vivres",
+    "zones": [
+     12,
+     9,
+     19
+    ],
+    "cout": "rien : les siens le nourrissent"
+   },
+   {
+    "quoi": "sac de vivres",
+    "zones": [
+     14,
+     13,
+     17,
+     16,
+     10,
+     15
+    ],
+    "cout": "une année, ou la semaine sur le lougre"
+   },
+   {
+    "quoi": "une nuit à l'abri en pays mouillé",
+    "zones": [
+     2,
+     8,
+     11,
+     10
+    ],
+    "cout": "une courante ou une journée ; s'en passer trois nuits tache une peau"
+   },
+   {
+    "quoi": "un péage, un bac",
+    "zones": [
+     4,
+     12,
+     19
+    ],
+    "cout": "une peau"
+   },
+   {
+    "quoi": "le passage sur le morutier",
+    "zones": [
+     2
+    ],
+    "cout": "quatre courantes, une semaine de saumure, ou de l'huile de phoque et du poisson de ligne"
+   },
+   {
+    "quoi": "télégramme",
+    "zones": [
+     4
+    ],
+    "cout": "une courante les dix mots, deux au-delà"
+   },
+   {
+    "quoi": "pantalon et brodequins {de lieu:b_pierrerousse.court}",
+    "zones": [
+     5
+    ],
+    "cout": "trois courantes ou une année"
+   },
+   {
+    "quoi": "ardoise des {toby_harlan.famille}",
+    "zones": [
+     3
+    ],
+    "cout": "onze dollars : deux courantes ou une année"
+   },
+   {
+    "quoi": "apprêt",
+    "zones": [
+     16
+    ],
+    "cout": "une peau sur cinq de celles {que odile_thibodeaux} a retenues, ou dix dollars"
+   },
+   {
+    "quoi": "costume de confection",
+    "zones": [
+     14
+    ],
+    "cout": "une année apprêtée"
+   },
+   {
+    "quoi": "rançon chez {dutch_yoder.famille}",
+    "zones": [
+     6
+    ],
+    "cout": "une année"
+   },
+   {
+    "quoi": "une courante",
+    "zones": [
+     1,
+     2,
+     4
+    ],
+    "cout": "vaut environ six dollars au Nord"
+   },
+   {
+    "quoi": "une année brûlée",
+    "zones": [
+     1,
+     4
+    ],
+    "cout": "ne se vend pas : deux dollars chez {hiram_stroud.famille}"
+   },
+   {
+    "quoi": "une année brûlée",
+    "zones": [
+     9
+    ],
+    "cout": "cinquante cents à {lieu:gare}"
+   },
+   {
+    "quoi": "la dette {de isaiah_moss}",
+    "zones": [
+     8
+    ],
+    "cout": "trente-huit dollars : six courantes au prix {de dell_rainey.famille}"
+   },
+   {
+    "quoi": "le bail {de celestino_morales}",
+    "zones": [
+     15
+    ],
+    "cout": "cent vingt dollars"
+   },
+   {
+    "quoi": "le terrier (N2)",
+    "zones": [
+     2
+    ],
+    "cout": "deux cents dollars, la plus grosse somme du jeu"
+   },
+   {
+    "quoi": "les plumes d'une nuit (N5)",
+    "zones": [
+     18
+    ],
+    "cout": "cent cinquante dollars"
+   }
+  ],
+  "mouvements": [
+   {
+    "sequence": "dp.p.3",
+    "mouvements": [
+     {
+      "id": "n1_louer",
+      "quoi": "N1 « louer » : six peaux courantes tout de suite",
+      "courantes": 6,
+      "annees": 0
+     },
+     {
+      "id": "n1_autre",
+      "quoi": "N1 « donner » ou « reprendre » : rien n'entre",
+      "courantes": 0,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c1",
+    "mouvements": [
+     {
+      "id": "sac_nord",
+      "quoi": "le sac de vivres du pays",
+      "courantes": -2,
+      "annees": 0
+     },
+     {
+      "id": "tackett",
+      "quoi": "{lyle_tackett.famille}, « de la main à la main »",
+      "courantes": -1,
+      "annees": 0
+     },
+     {
+      "id": "castor_crow_lake",
+      "quoi": "un castor piégé à {lieu:lac_aux_corbeaux}",
+      "courantes": 1,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c1.5",
+    "mouvements": [
+     {
+      "id": "nuit_sorgho",
+      "quoi": "la nuit sous le toit du sorgho ; il paie trop",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c1.7",
+    "mouvements": [
+     {
+      "id": "telegramme_dix",
+      "quoi": "dix mots",
+      "courantes": -1,
+      "annees": 0
+     },
+     {
+      "id": "telegramme_plus",
+      "quoi": "au-delà de dix mots",
+      "courantes": -2,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c1.9",
+    "mouvements": [
+     {
+      "id": "peage_tull",
+      "quoi": "le péage des {hester_tull.famille}",
+      "courantes": -1,
+      "annees": 0
+     },
+     {
+      "id": "detour_tull",
+      "quoi": "le détour d'une demi-journée",
+      "courantes": 0,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2",
+    "mouvements": [
+     {
+      "id": "sac_nord",
+      "quoi": "le sac de vivres du pays",
+      "courantes": -2,
+      "annees": 0
+     },
+     {
+      "id": "toit",
+      "quoi": "une nuit à l'abri en pays mouillé",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2.1",
+    "mouvements": [
+     {
+      "id": "passage_peaux",
+      "quoi": "le passage sur le morutier, en peaux",
+      "courantes": -4,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2.2",
+    "mouvements": [
+     {
+      "id": "saumure",
+      "quoi": "une semaine de saumure : le passage est payé",
+      "courantes": 0,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2.4",
+    "mouvements": [
+     {
+      "id": "terrier_dit",
+      "quoi": "N2 « dire » : deux cents dollars",
+      "courantes": 0,
+      "annees": 0,
+      "dollars": 200
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2.7",
+    "mouvements": [
+     {
+      "id": "grain",
+      "quoi": "l'année du dessus prend l'eau de mer",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "perdue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c2.9",
+    "mouvements": [
+     {
+      "id": "vol",
+      "quoi": "{earl_cobb.famille} emporte les quatre qui tiennent",
+      "courantes": 0,
+      "annees": -4,
+      "sort": "volee"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c3",
+    "mouvements": [
+     {
+      "id": "sac_lac",
+      "quoi": "le sac de vivres autour du lac",
+      "courantes": -3,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c3.3",
+    "mouvements": [
+     {
+      "id": "n3_racheter",
+      "quoi": "N3 « racheter » : six courantes au prix {de dell_rainey.famille}",
+      "courantes": -6,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c3.9",
+    "mouvements": [
+     {
+      "id": "ardoise_courantes",
+      "quoi": "l'ardoise des {toby_harlan.famille}, onze dollars",
+      "courantes": -2,
+      "annees": 0
+     },
+     {
+      "id": "ardoise_annee",
+      "quoi": "l'ardoise des {toby_harlan.famille}, payée d'une année",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "vendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c4",
+    "mouvements": [
+     {
+      "id": "sac_annee",
+      "quoi": "le sac de vivres : une année donnée",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "donnee"
+     },
+     {
+      "id": "yoder_rancon",
+      "quoi": "la rançon des chevaux chez {dutch_yoder.famille}",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "donnee"
+     },
+     {
+      "id": "doublure",
+      "quoi": "une année coupée en doublure",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "perdue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c4.2",
+    "mouvements": [
+     {
+      "id": "redjack_courantes",
+      "quoi": "pantalon et brodequins",
+      "courantes": -3,
+      "annees": 0
+     },
+     {
+      "id": "redjack_annee",
+      "quoi": "pantalon et brodequins, faute de courant",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "vendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c4.6",
+    "mouvements": [
+     {
+      "id": "kranz_mackinaw",
+      "quoi": "le lynx de {g:annee-3} rendu contre le mackinaw",
+      "courantes": 0,
+      "annees": 1,
+      "sort": "rendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c4.7",
+    "mouvements": [
+     {
+      "id": "arche_tout",
+      "quoi": "N4 : il reprend les trois années du bât",
+      "courantes": 0,
+      "annees": 3,
+      "sort": "rendue"
+     },
+     {
+      "id": "arche_parler",
+      "quoi": "N4 « parler » : {earl_cobb.famille} en rend deux",
+      "courantes": 0,
+      "annees": 2,
+      "sort": "rendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c5",
+    "mouvements": [
+     {
+      "id": "bac_skiff_annee",
+      "quoi": "le premier bac, payé d'une année",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "vendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c5.3",
+    "mouvements": [
+     {
+      "id": "epicerie",
+      "quoi": "tout le courant qui reste, moins un castor",
+      "courantes": 0,
+      "annees": 0,
+      "reste_courantes": 1
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c5.5",
+    "mouvements": [
+     {
+      "id": "mites_3",
+      "quoi": "trois années mangées, ballot soigné",
+      "courantes": 0,
+      "annees": -3,
+      "sort": "perdue"
+     },
+     {
+      "id": "mites_6",
+      "quoi": "six années mangées, ballot négligé",
+      "courantes": 0,
+      "annees": -6,
+      "sort": "perdue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c5.8",
+    "mouvements": [
+     {
+      "id": "vedette_grice",
+      "quoi": "N6 « tenir » : le passage sur la vedette des gardes",
+      "courantes": 0,
+      "annees": 0
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c5.10",
+    "mouvements": [
+     {
+      "id": "bac_castor",
+      "quoi": "le bac {de lieu:z00_bourg_du_bac} : le dernier castor",
+      "courantes": -1,
+      "annees": 0
+     },
+     {
+      "id": "bac_annee",
+      "quoi": "le bac {de lieu:z00_bourg_du_bac}, payé d'une année",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "vendue"
+     }
+    ]
+   },
+   {
+    "sequence": "dp.c6",
+    "mouvements": [
+     {
+      "id": "ville_annee",
+      "quoi": "la ville : une année",
+      "courantes": 0,
+      "annees": -1,
+      "sort": "vendue"
+     },
+     {
+      "id": "lougre",
+      "quoi": "la ville : une semaine sur le lougre",
+      "courantes": 0,
+      "annees": 0
+     }
+    ]
+   }
+  ],
+  "chemins": [
+   {
+    "id": "econome",
+    "titre": "Le chemin économe : loue ses lignes, travaille partout, soigne le ballot, ne rachète personne, reprend tout à l'Arche",
+    "pas": [
+     {
+      "sequence": "dp.p.3",
+      "mouvement": "n1_louer"
+     },
+     {
+      "sequence": "dp.c1",
+      "mouvement": "sac_nord"
+     },
+     {
+      "sequence": "dp.c1.7",
+      "mouvement": "telegramme_dix"
+     },
+     {
+      "sequence": "dp.c1.9",
+      "mouvement": "detour_tull"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "sac_nord"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "toit"
+     },
+     {
+      "sequence": "dp.c2.2",
+      "mouvement": "saumure"
+     },
+     {
+      "sequence": "dp.c2.7",
+      "mouvement": "grain",
+      "peaux": [
+       "peau_1906"
+      ]
+     },
+     {
+      "sequence": "dp.c2.9",
+      "mouvement": "vol",
+      "peaux": [
+       "peau_1921",
+       "peau_1922",
+       "peau_1923",
+       "peau_1924"
+      ]
+     },
+     {
+      "sequence": "dp.c3",
+      "mouvement": "sac_lac"
+     },
+     {
+      "sequence": "dp.c4",
+      "mouvement": "sac_annee",
+      "peaux": [
+       "peau_1907"
+      ]
+     },
+     {
+      "sequence": "dp.c4.2",
+      "mouvement": "redjack_courantes"
+     },
+     {
+      "sequence": "dp.c4.6",
+      "mouvement": "kranz_mackinaw",
+      "peaux": [
+       "peau_1923"
+      ]
+     },
+     {
+      "sequence": "dp.c4.7",
+      "mouvement": "arche_tout",
+      "peaux": [
+       "peau_1921",
+       "peau_1922",
+       "peau_1924"
+      ]
+     },
+     {
+      "sequence": "dp.c5.3",
+      "mouvement": "epicerie"
+     },
+     {
+      "sequence": "dp.c5.5",
+      "mouvement": "mites_3",
+      "peaux": [
+       "peau_1908",
+       "peau_1909",
+       "peau_1911"
+      ]
+     },
+     {
+      "sequence": "dp.c5.8",
+      "mouvement": "vedette_grice"
+     },
+     {
+      "sequence": "dp.c5.10",
+      "mouvement": "bac_castor"
+     },
+     {
+      "sequence": "dp.c6",
+      "mouvement": "lougre"
+     }
+    ],
+    "attendu": [
+     {
+      "fin_de": "dp.p",
+      "courantes": 36,
+      "annees": 20
+     },
+     {
+      "fin_de": "dp.c1",
+      "courantes": 33,
+      "annees": 20
+     },
+     {
+      "fin_de": "dp.c2",
+      "courantes": 30,
+      "annees": 15
+     },
+     {
+      "fin_de": "dp.c3",
+      "courantes": 27,
+      "annees": 15
+     },
+     {
+      "fin_de": "dp.c4",
+      "courantes": 24,
+      "annees": 18
+     },
+     {
+      "fin_de": "dp.c5",
+      "courantes": 0,
+      "annees": 15
+     }
+    ],
+    "commande": {
+     "apportees": 15,
+     "retenues": 10,
+     "commande": 8,
+     "note": "une étole ; l'apprêteur a gardé deux peaux"
+    }
+   },
+   {
+    "id": "depensier",
+    "titre": "Le chemin dépensier : paie tout en peaux, aide chaque fois, néglige le soin",
+    "pas": [
+     {
+      "sequence": "dp.p.3",
+      "mouvement": "n1_autre"
+     },
+     {
+      "sequence": "dp.c1",
+      "mouvement": "sac_nord"
+     },
+     {
+      "sequence": "dp.c1",
+      "mouvement": "tackett"
+     },
+     {
+      "sequence": "dp.c1.5",
+      "mouvement": "nuit_sorgho"
+     },
+     {
+      "sequence": "dp.c1.7",
+      "mouvement": "telegramme_plus"
+     },
+     {
+      "sequence": "dp.c1.9",
+      "mouvement": "peage_tull"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "sac_nord"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "toit"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "toit"
+     },
+     {
+      "sequence": "dp.c2",
+      "mouvement": "toit"
+     },
+     {
+      "sequence": "dp.c2.1",
+      "mouvement": "passage_peaux"
+     },
+     {
+      "sequence": "dp.c2.7",
+      "mouvement": "grain",
+      "peaux": [
+       "peau_1906"
+      ]
+     },
+     {
+      "sequence": "dp.c2.9",
+      "mouvement": "vol",
+      "peaux": [
+       "peau_1921",
+       "peau_1922",
+       "peau_1923",
+       "peau_1924"
+      ]
+     },
+     {
+      "sequence": "dp.c3",
+      "mouvement": "sac_lac"
+     },
+     {
+      "sequence": "dp.c3.3",
+      "mouvement": "n3_racheter"
+     },
+     {
+      "sequence": "dp.c3.9",
+      "mouvement": "ardoise_courantes"
+     },
+     {
+      "sequence": "dp.c4",
+      "mouvement": "sac_annee",
+      "peaux": [
+       "peau_1907"
+      ]
+     },
+     {
+      "sequence": "dp.c4",
+      "mouvement": "yoder_rancon",
+      "peaux": [
+       "peau_1908"
+      ]
+     },
+     {
+      "sequence": "dp.c4",
+      "mouvement": "doublure",
+      "peaux": [
+       "peau_1909"
+      ]
+     },
+     {
+      "sequence": "dp.c4.2",
+      "mouvement": "redjack_annee",
+      "peaux": [
+       "peau_1912"
+      ]
+     },
+     {
+      "sequence": "dp.c4.7",
+      "mouvement": "arche_parler",
+      "peaux": [
+       "peau_1921",
+       "peau_1922"
+      ]
+     },
+     {
+      "sequence": "dp.c5",
+      "mouvement": "bac_skiff_annee",
+      "peaux": [
+       "peau_1913"
+      ]
+     },
+     {
+      "sequence": "dp.c5.3",
+      "mouvement": "epicerie"
+     },
+     {
+      "sequence": "dp.c5.5",
+      "mouvement": "mites_6",
+      "peaux": [
+       "peau_1911",
+       "peau_1914",
+       "peau_1915",
+       "peau_1916",
+       "peau_1917",
+       "peau_1918"
+      ]
+     },
+     {
+      "sequence": "dp.c5.10",
+      "mouvement": "bac_castor"
+     },
+     {
+      "sequence": "dp.c6",
+      "mouvement": "ville_annee",
+      "peaux": [
+       "peau_1919"
+      ]
+     }
+    ],
+    "attendu": [
+     {
+      "fin_de": "dp.p",
+      "courantes": 30,
+      "annees": 20
+     },
+     {
+      "fin_de": "dp.c1",
+      "courantes": 23,
+      "annees": 20
+     },
+     {
+      "fin_de": "dp.c2",
+      "courantes": 14,
+      "annees": 15
+     },
+     {
+      "fin_de": "dp.c3",
+      "courantes": 3,
+      "annees": 15
+     },
+     {
+      "fin_de": "dp.c4",
+      "courantes": 3,
+      "annees": 13
+     },
+     {
+      "fin_de": "dp.c5",
+      "courantes": 0,
+      "annees": 6
+     }
+    ],
+    "commande": {
+     "apportees": 5,
+     "retenues": 3,
+     "commande": 1,
+     "note": "l'hermine seule : l'apprêteur en a gardé une, le costume une"
+    }
+   }
+  ],
+  "regles": [
+   "Tout se paie en peaux ou en travail ; les prix sont dits en dollars, {que abel} n'a presque jamais.",
+   "Le cours baisse avec la latitude : à partir des Terres rouges, plus personne ne prend une courante, sauf les passeurs, le magasin de la mine et les maisons de fourrures du port.",
+   "Une année brûlée ne se vend pas : elle se donne, se coupe ou se sacrifie, et dans les trois cas elle est perdue pour {odile_thibodeaux}.",
+   "{odile_thibodeaux} ne retient que les deux tiers au plus de ce qu'il apporte ; l'apprêteur garde une peau sur cinq, à moins d'être payé dix dollars.",
+   "Le chemin dépensier paie {lieu:b_pierrerousse.court} d'une année et obtient deux années à l'Arche : c'est la seule lecture du tableau de la section 11 qui donne 3 courantes et 13 années à la fin du chapitre 4."
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e3.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.2.e3",
+ "enfants": [],
+ "titre": "Sous les pins",
+ "resume": "Le joueur entre sous la voûte et approche d'un homme de dos.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_camp_toby",
+  "anim_toby_noue"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Le bivouac {de toby_harlan} sous la voûte.",
+   "fait_quand": "{abel} passe courbé partout sans traverser une branche ; le feu éclaire le dessous des pins dans un rayon de trois mètres.",
+   "production": [
+    "dec_camp_toby"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "{toby_harlan} qui noue, de dos, mains nues ; {abel} qui marche courbé en raquettes.",
+   "fait_quand": "Le nœud fini est celui de l'accessoire ; la boucle tient vingt secondes sans saut ; quatre passes.",
+   "production": [
+    "anim_toby_noue",
+    "anim_abel_marche_courbe"
+   ]
+  },
+  {
+   "metier": "mise en scène",
+   "quoi": "Le passage du jeu au film à huit pas.",
+   "fait_quand": "L'appareil va de l'épaule {de abel} à la place du plan 1 en moins d'une seconde et demie, sans coupe ni fondu, d'où que le joueur arrive dans le demi-cercle sud."
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "midi",
+  "meteo": "ciel dégagé ; sous les pins, pas de vent",
+  "lumiere": "taches de soleil sur la litière d'aiguilles, le reste dans une ombre verte",
+  "camera": "à l'épaule, très basse sous la voûte ; l'homme de dos reste au centre du cadre dès qu'il est visible",
+  "gestes": [
+   {
+    "id": "approcher",
+    "geste": "marcher vers l'homme",
+    "commande": "marcher",
+    "ce_que_fait_abel": "Il se courbe sous les branches. Sur les aiguilles, les raquettes ne font presque pas de bruit.",
+    "anim": [
+     "anim_abel_marche_courbe"
+    ]
+   },
+   {
+    "id": "regarder_claie",
+    "geste": "regarder la claie posée près du feu",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il compte les paquets des yeux. Deux paquets : quatre peaux, cinq peaux. Même nœud.",
+    "anim": [
+     "anim_abel_lit_trace"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "Un homme jeune, à genoux, de dos : une veste de toile doublée, un bonnet de laine, des raquettes étroites plantées dans la neige à côté de lui.",
+   "Ses mains, nues, qui font le nœud : deux tours, une boucle.",
+   "Sa carabine contre le tronc, à portée de sa main droite."
+  ],
+  "ce_qu_on_entend": [
+   "Le feu, trois branches.",
+   "Un sifflement aigu dans les branches hautes, par bouffées.",
+   "L'homme, qui parle bas à son nœud : on ne distingue pas les mots."
+  ],
+  "paroles": [],
+  "sortie": "{abel} est à huit pas {de toby_harlan} : la séquence filmée commence sans coupe, l'appareil passe de son épaule à la place du premier plan.",
+  "autres": [
+   "{toby_harlan} noue. Il se retourne à huit pas, ou plus tôt si le joueur fait craquer une branche, ou à vingt pas si le joueur lève la carabine : dans ce dernier cas il a la sienne à l'épaule au premier plan de la séquence."
+  ],
+  "affichage": [
+   "Rien."
+  ]
+ }
+}

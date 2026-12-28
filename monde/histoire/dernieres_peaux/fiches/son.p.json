@@ -1,0 +1,173 @@
+{
+ "format": 1,
+ "id": "son.p",
+ "niveau": "fiche",
+ "sorte": "son",
+ "parent": null,
+ "enfants": [],
+ "titre": "Son et musique du prologue",
+ "resume": "Ce qu'on entend là-haut, les signaux qui mènent le joueur, et la musique : presque aucune.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Écrire l'air sifflé (P3) avec le lot ch6, qui le paie en 6.3 et 6.10."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge",
+  "z01_pins_couches",
+  "lac_gele",
+  "z01_station_neiges",
+  "z01_telepherique_minerai"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "son_glace_chante",
+  "son_patin_grince",
+  "son_anemometre",
+  "son_ressort_piege",
+  "son_balle_neige",
+  "mus_air_siffle"
+ ],
+ "sources": [
+  "bible, sections 7 et 8 (P3)"
+ ],
+ "a_produire": [
+  {
+   "metier": "son",
+   "quoi": "Les cinq signaux et les cinq ambiances.",
+   "fait_quand": "Chaque signal s'entend à la portée dite, joueur immobile, et indique sa direction.",
+   "production": [
+    "son_glace_chante",
+    "son_patin_grince",
+    "son_anemometre",
+    "son_ressort_piege",
+    "son_balle_neige"
+   ]
+  },
+  {
+   "metier": "musique",
+   "quoi": "L'air sifflé : seize mesures, qu'une voix de femme pourra reprendre au chapitre 6.",
+   "fait_quand": "Reconnaissable à ses quatre premières notes.",
+   "production": [
+    "mus_air_siffle"
+   ]
+  }
+ ],
+ "contenu": {
+  "portee": {
+   "chapitres": [
+    "dp.p"
+   ],
+   "zones": [
+    1
+   ]
+  },
+  "principe": "Le silence est le décor. Chaque son a une cause qu'on peut aller voir, et plusieurs servent de guide. La débâcle s'entend avant de se voir.",
+  "ambiances": [
+   {
+    "lieu": "refuge",
+    "couches": [
+     "poêle",
+     "hache dehors",
+     "câbles du toit dans le vent",
+     "la glace du lac, loin"
+    ]
+   },
+   {
+    "lieu": "z01_pins_couches",
+    "couches": [
+     "pas de vent au sol",
+     "sifflement aigu dans les branches hautes",
+     "feu de trois branches"
+    ],
+    "si": {
+     "vivant": "toby_harlan"
+    }
+   },
+   {
+    "lieu": "lac_gele",
+    "couches": [
+     "vent au ras de la glace",
+     "la glace qui chante : notes longues et basses, jamais deux pareilles",
+     "sous la neige des rives, un torrent"
+    ]
+   },
+   {
+    "lieu": "z01_station_neiges",
+    "couches": [
+     "anémomètre",
+     "corbeau sur le mât",
+     "haubans givrés"
+    ]
+   },
+   {
+    "lieu": "z01_telepherique_minerai",
+    "couches": [
+     "câble dans la poulie",
+     "benne",
+     "par calme plat : rien d'autre"
+    ]
+   }
+  ],
+  "signaux": [
+   {
+    "quoi": "La glace qui chante",
+    "portee_m": 2000,
+    "role": "Dit où est le lac ; répond quand un poids s'y déplace.",
+    "production": "son_glace_chante"
+   },
+   {
+    "quoi": "Le patin qui grince",
+    "portee_m": 500,
+    "role": "Mène aux {virgil_sligh.famille} avant qu'on les voie.",
+    "production": "son_patin_grince"
+   },
+   {
+    "quoi": "L'anémomètre de la station",
+    "portee_m": 500,
+    "role": "Mène à la {lieu:z01_station_neiges} par vent d'ouest.",
+    "production": "son_anemometre"
+   },
+   {
+    "quoi": "Le ressort d'un piège",
+    "portee_m": 15,
+    "role": "Dit au joueur quand relâcher.",
+    "production": "son_ressort_piege"
+   },
+   {
+    "quoi": "Un coup de feu en montagne, deux échos",
+    "portee_m": 3000,
+    "role": "Dit qu'on n'est pas seul.",
+    "production": "son_balle_neige"
+   }
+  ],
+  "musique": {
+   "principe": "Aucune musique d'accompagnement dans le prologue. La seule musique est celle qu'il fait : il sifflote quand ses mains travaillent.",
+   "themes": [
+    {
+     "id": "air_siffle",
+     "instrument": "sifflé par {abel}, sans accompagnement",
+     "quand": "En fendant le bois (P1), en retendant un piège s'il n'y a eu aucune violence ; jamais au camp le soir d'une violence. C'est l'air de la préparation P3.",
+     "production": "mus_air_siffle"
+    }
+   ],
+   "silences": "Deux secondes sans rien d'autre que le vent après la prise du fusil. Aucun son d'interface."
+  },
+  "voix": [
+   "Les répliques criées sur la glace sont enregistrées criées, à distance.",
+   "{abel} ne monte jamais la voix.",
+   "L'anglais des autres est rendu en français neutre et raide : aucune voix ne prend d'accent de convention."
+  ],
+  "ce_qui_vient_de_la_carte": "Les sons de vie de chaque lieu (colonne « vie » de monde/zones/01_hautes_montagnes/lieux.json) : hache à sept heures, cliquetis de l'anémomètre, benne qui grince vers onze heures."
+ }
+}

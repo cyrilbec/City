@@ -1,0 +1,148 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « production »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "sorte",
+     "quoi",
+     "metier",
+     "pour",
+     "etat"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "sorte": {
+      "enum": [
+       "modele",
+       "tenue",
+       "accessoire",
+       "animation",
+       "voix",
+       "son",
+       "musique",
+       "texture",
+       "decor",
+       "effet",
+       "interface",
+       "code"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "metier": {
+      "enum": [
+       "écriture",
+       "conception de jeu",
+       "conception des niveaux",
+       "décors",
+       "personnages",
+       "tenues",
+       "accessoires",
+       "animation",
+       "mise en scène",
+       "son",
+       "musique",
+       "voix",
+       "interface",
+       "programmation",
+       "tests"
+      ]
+     },
+     "pour": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "etat": {
+      "enum": [
+       "à faire",
+       "existe",
+       "en cours"
+      ]
+     },
+     "catalogue": {
+      "type": "string",
+      "minLength": 1,
+      "description": "fiche de monde/catalogue/ si elle existe"
+     },
+     "iterations": {
+      "type": "integer",
+      "description": "passes faites (règle des 4 itérations)"
+     },
+     "fait_quand": {
+      "type": "string",
+      "minLength": 1
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     },
+     "anim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "duree_s",
+       "boucle",
+       "acteurs"
+      ],
+      "properties": {
+       "duree_s": {
+        "type": "number"
+       },
+       "boucle": {
+        "type": "boolean"
+       },
+       "acteurs": {
+        "type": "integer",
+        "description": "nombre de corps animés ensemble"
+       },
+       "accessoires": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "depart": {
+        "type": "string",
+        "minLength": 1,
+        "description": "pose de départ"
+       },
+       "fin": {
+        "type": "string",
+        "minLength": 1,
+        "description": "pose de fin"
+       },
+       "raccord": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "description": "pour une animation : ce qu'il faut savoir avant de l'ouvrir"
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

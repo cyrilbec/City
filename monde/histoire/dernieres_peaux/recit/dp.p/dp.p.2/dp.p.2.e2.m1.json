@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e2.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.2.e2",
+ "enfants": [],
+ "titre": "L'appât",
+ "resume": "Deux chiens morts sans blessure près d'une carcasse saupoudrée. {abel} la recouvre.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P14"
+ ],
+ "paie": [],
+ "production": [
+  "acc_appat_carcasse",
+  "mod_chiens_morts",
+  "fx_corbeaux"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La carcasse et sa poudre ; deux chiens morts.",
+   "fait_quand": "Les chiens n'ont ni sang ni plaie ; à quatre mètres on comprend qu'ils sont morts d'avoir mangé, sans gros plan.",
+   "production": [
+    "acc_appat_carcasse",
+    "mod_chiens_morts"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "S'accroupir sans toucher ; recouvrir du bord de la raquette.",
+   "fait_quand": "La raquette pousse la neige sans traverser la carcasse ; quatre passes.",
+   "production": [
+    "anim_abel_lit_trace",
+    "anim_abel_recouvre_neige"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "Des corbeaux qui tournent au-dessus du creux et ne se posent jamais.",
+   "fait_quand": "Visibles du troisième piège ; ils s'écartent de trente mètres quand {abel} entre dans le creux et reviennent quand il sort.",
+   "production": [
+    "fx_corbeaux"
+   ]
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "fin de matinée",
+  "meteo": "ciel dégagé, vent faible",
+  "lumiere": "le creux est à l'ombre, bleu ; la crête au-dessus est blanche de soleil",
+  "camera": "à l'épaule ; elle reste haute, on ne montre pas les chiens de près",
+  "gestes": [
+   {
+    "id": "lire_creux",
+    "geste": "regarder la carcasse",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il s'accroupit à un pas, ne touche pas. Il regarde ses moufles, puis les chiens.",
+    "effets": [
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "appat_strychnine"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "appat_strychnine"
+      }
+     }
+    ],
+    "anim": [
+     "anim_abel_lit_trace"
+    ]
+   },
+   {
+    "id": "lire_bottes",
+    "geste": "regarder la trace de bottes",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il pose sa raquette à côté de l'empreinte. Elle est plus courte que son pied, et croûtée.",
+    "apprend_au_joueur": "Une trace se lit : sa taille, son âge à la croûte, d'où elle vient.",
+    "anim": [
+     "anim_abel_lit_trace"
+    ]
+   },
+   {
+    "id": "recouvrir",
+    "geste": "recouvrir la carcasse",
+    "commande": "poser",
+    "ce_que_fait_abel": "Il pousse la neige dessus du bord de la raquette, trois fois, et tasse.",
+    "anim": [
+     "anim_abel_recouvre_neige"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La carcasse : un lièvre ouvert du menton au ventre, rien de mangé autour, une poudre blanche qui n'est pas du givre.",
+   "Le premier chien, sur le flanc, pattes tendues, la gueule ouverte ; un collier de cuir sans plaque. Le second plus loin, sur la trace.",
+   "Aucune empreinte de renard ni de corbeau à moins de trois mètres."
+  ],
+  "ce_qu_on_entend": [
+   "Les corbeaux, au-dessus, qui crient et ne descendent pas.",
+   "Rien d'autre : le creux coupe le vent."
+  ],
+  "paroles": [
+   {
+    "id": "pas_a_moi",
+    "qui": "abel",
+    "texte": "C'est pas à moi, ça.",
+    "quand": "il regarde la carcasse",
+    "ton": "bas",
+    "une_fois": true
+   },
+   {
+    "id": "louvetier",
+    "qui": "abel",
+    "texte": "Ça tue tout ce qui passe. Même les corbeaux le savent.",
+    "quand": "il a recouvert la carcasse",
+    "ton": "sec",
+    "une_fois": true
+   }
+  ],
+  "sortie": "Le joueur retourne à la ligne.",
+  "apprentissage": [
+   "Lire une trace : taille, âge, sens."
+  ],
+  "affichage": [
+   "Rien."
+  ]
+ }
+}

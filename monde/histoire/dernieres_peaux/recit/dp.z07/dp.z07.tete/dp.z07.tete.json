@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "id": "dp.z07.tete",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z07",
+ "enfants": [],
+ "titre": "La tête",
+ "resume": "Un monsieur de la ville paie quinze dollars à qui le mènera devant un orignal. Il n'y a dans l'anse qu'une femelle et son petit.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_07",
+ "lieux": [
+  "z07_pavillon_lune",
+  "z07_anse_nenuphars"
+ ],
+ "personnages": [
+  "abel",
+  "monsieur_ville"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "à pied dans la boue et les saules, à l'aube, du ponton à l'anse"
+ },
+ "sources": [
+  "bible, section 2 (l'homme sait lire une piste et ne ment pas sur une peau) ; section 11 (les dollars vont à la boîte à tabac et paient l'apprêt)",
+  "carte : z07_anse_nenuphars (empreintes, bois de chute contre une souche, une femelle et son petit), z07_pavillon_lune"
+ ],
+ "a_verifier": [
+  "Présence d'orignaux et saison de chasse en 1926 autour d'un lac du Sud : la carte en met, la géographie réelle non.",
+  "Ce qu'un citadin payait un guide à la journée."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le monsieur de la ville (bottes neuves, fusil cher) ; un orignal femelle et un petit.",
+   "fait_quand": "Il fait trop de bruit et cela se voit autant que cela s'entend."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Orignal qui broute sous l'eau, lève la tête, s'en va ; petit qui reste.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Bois de chute, bouteilles flottantes.",
+   "fait_quand": "Le bois se reconnaît contre la souche."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Sens du vent perceptible (brume, herbes) et bête qui sent.",
+   "fait_quand": "Le testeur place l'homme sans indicateur."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Mener le monsieur à l'anse.",
+  "declencheur": {
+   "sorte": "parole",
+   "lieu": "z07_pavillon_lune",
+   "rayon_m": 40,
+   "detail": "Sur le ponton, un homme en bottes neuves demande au vieux s'il est d'ici et s'il sait trouver les grosses bêtes."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Au matin, des coups de fusil sur des bouteilles flottantes.",
+    "depuis": "tout le bord nord du lac",
+    "portee_m": 1500
+   },
+   {
+    "moyen": "trace",
+    "quoi": "De larges empreintes fendues dans la boue du sentier.",
+    "depuis": "le chemin de l'anse",
+    "portee_m": 20
+   }
+  ],
+  "ce_qui_se_passe": "1. Au ponton, entendre le prix.\n2. Reconnaître l'anse : les traces, les nénuphars broutés, un vieux bois de chute contre une souche, une petite empreinte à côté de la grande.\n3. À l'aube, approcher sous le vent avec un homme qui parle.\n4. La femelle sort la tête de l'eau, des tiges à la bouche ; il épaule.\n5. Choisir, sans un mot ou avec un seul.",
+  "issues": [
+   {
+    "id": "tiree",
+    "titre": "Il le laisse tirer",
+    "comment": "Ne rien faire.",
+    "effets": [
+     {
+      "ecrit": "gl_tete",
+      "valeur": "tiree"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 15
+     }
+    ],
+    "prix": "Quinze dollars ; le petit reste seul.",
+    "suites": [
+     {
+      "ou": "dp.z07.tete",
+      "quoi": "À l'aube, à l'anse, le petit est là, seul, et ne s'en va pas quand on approche."
+     }
+    ],
+    "phrase_abel": "Quinze."
+   },
+   {
+    "id": "detournee",
+    "titre": "La branche",
+    "comment": "Casser une branche, ou passer au vent de la bête.",
+    "effets": [
+     {
+      "ecrit": "gl_tete",
+      "valeur": "detournee"
+     }
+    ],
+    "prix": "Pas un cent, et au pavillon on dira que le vieux ne sait pas mener un homme.",
+    "suites": [
+     {
+      "ou": "dp.z07.tete",
+      "quoi": "La femelle et son petit sont à l'anse à chaque aube."
+     }
+    ],
+    "phrase_abel": "Le vent a tourné."
+   },
+   {
+    "id": "bois",
+    "titre": "Le bois de chute",
+    "comment": "Ramasser le bois contre la souche et le lui vendre pour ce qu'il est.",
+    "effets": [
+     {
+      "ecrit": "gl_tete",
+      "valeur": "bois"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 5
+     }
+    ],
+    "prix": "Cinq dollars au lieu de quinze. Le monsieur dira qu'il a tué la bête ; {abel} n'aura rien dit de tel.",
+    "suites": [
+     {
+      "ou": "dp.z07.tete",
+      "quoi": "Au {lieu:z07_pavillon_lune}, le bois est cloué au-dessus du comptoir avec une histoire très longue."
+     }
+    ],
+    "phrase_abel": "Celui-là, je l'ai pas tué."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne mène personne",
+    "comment": "Refuser au ponton.",
+    "effets": [],
+    "prix": "Le monsieur trouve quelqu'un d'autre, ou personne."
+   }
+  ],
+  "variantes": [],
+  "echec": "Une approche au vent : la bête part, ce qui vaut l'issue « La branche ».",
+  "recompense": "Des dollars dans la boîte à tabac, selon l'issue.",
+  "ce_que_le_monde_retient": [
+   "La variable gl_tete ; la femelle à l'anse, ou le petit seul."
+  ],
+  "sauvegarde": "Reprise au ponton, puis à l'affût."
+ }
+}

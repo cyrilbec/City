@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e4",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e4.m1"
+ ],
+ "titre": "Trois traces",
+ "resume": "Passé la halte de la glacière, les pièges sont vidés et laissés ouverts. Trois hommes sont passés là dans la même foulée, avec un traîneau.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches",
+  "rail_glaciere",
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_ligne_pieges",
+  "fx_traces_neige"
+ ],
+ "duree": {
+  "min": 6,
+  "max": 9,
+  "trajet_pct": 70,
+  "trajet": "à pied, en raquettes, le long de la rive"
+ },
+ "a_verifier": [
+  "La halte de la glacière est vide l'après-midi d'après la carte (on y scie de l'aube à midi) : garder P2 après midi."
+ ],
+ "si_mort": {
+  "toby_harlan": {
+   "sans": "{abel} est seul. Personne ne nomme les {virgil_sligh.famille} ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+  }
+ },
+ "contenu": {
+  "objectif_joueur": "Relever ma ligne.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "rail_glaciere",
+   "rayon_m": 120,
+   "detail": "Le huitième piège, premier après la remise de la glacière : mâchoires fermées à vide, niche défoncée."
+  },
+  "deroule": [
+   "{De lieu:z01_pins_couches} à la halte : quatre pièges, tous retendus du nœud {de toby_harlan} ; le joueur relève ce qui est pris.",
+   "La halte est vide : le quai, la glissière, la remise fermée. De la sciure sur la neige.",
+   "Huitième piège : fermé à vide, du poil dans les mâchoires, la niche défoncée à coups de pied. Personne n'a retendu.",
+   "Autour : trois traces de bottes qui marchent l'une dans l'autre, et deux rails de traîneau dont l'un mord plus que l'autre.",
+   "Neuvième et dixième pièges : pareil. Les traces sont de ce matin : les bords ne sont pas encore croûtés.",
+   "On l'entend avant de voir : un grincement par à-coups, sur la glace. Puis, loin, une tache rouge qui bouge."
+  ],
+  "issues": [],
+  "variantes": [
+   {
+    "id": "sans_toby",
+    "si": {
+     "mort": "toby_harlan"
+    },
+    "quoi": "{abel} est seul. Aucune parole {de toby_harlan} ; il lit les traces et dit seulement « Trois. »",
+    "noeuds": [
+     "dp.p.2.e4.m1"
+    ]
+   }
+  ],
+  "appats": [
+   {
+    "moyen": "trace",
+    "quoi": "Trois traces dans la même foulée et un traîneau.",
+    "depuis": "le huitième piège"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le patin qui grince.",
+    "depuis": "le neuvième piège",
+    "portee_m": 500,
+    "production": "son_patin_grince"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une tuque rouge sur la glace.",
+    "depuis": "le dixième piège",
+    "portee_m": 600,
+    "production": "acc_tuque_rouge"
+   }
+  ],
+  "reprise": "Au dernier piège atteint.",
+  "niveau": {
+   "depart": "{lieu:z01_pins_couches}",
+   "arrivee": "le dixième piège, sur une avancée de la rive à l'est de la halte, d'où l'on voit tout le lac",
+   "distance_m": 1050,
+   "parcours": "La rive sud du lac, d'ouest en est : sept cents mètres jusqu'à la halte de la glacière (carte : rail_glaciere), puis trois cent cinquante jusqu'à l'avancée. Le chemin tient la rive, dix à trente mètres au-dessus de la glace.",
+   "reperes": [
+    "le quai et la remise de la glacière",
+    "la découpe sombre {de lieu:z01_scie_glace}, au nord-est, sur la glace",
+    "au-delà, la rive est et une fumée"
+   ],
+   "obstacles": [
+    "deux ravines à passer ; dans la seconde, un torrent s'entend sous la neige"
+   ],
+   "poses": [
+    "pièges 5, 6, 7 : entre les pins et la halte, tous tendus (un lièvre au 6)",
+    "piège 8 : 60 m à l'est de la remise, fermé à vide, niche défoncée, poil de martre dans les mâchoires",
+    "pièges 9 et 10 : fermés à vide",
+    "trois traces de bottes superposées et deux rails de traîneau, du piège 8 au piège 10, puis qui descendent sur la glace",
+    "à la descente sur la glace : un mégot, une lanière de cuir cassée"
+   ]
+  }
+ }
+}

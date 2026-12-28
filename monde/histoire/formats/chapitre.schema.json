@@ -1,0 +1,138 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « chapitre »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "numero",
+  "zones",
+  "ce_qui_change",
+  "etat_du_monde_fin",
+  "ce_qui_attire",
+  "ordre_de_jeu",
+  "liberte",
+  "regime_solitude",
+  "repere_histoire",
+  "etat_crue"
+ ],
+ "properties": {
+  "numero": {
+   "type": "string",
+   "minLength": 1
+  },
+  "zones": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "ce_qui_change": {
+   "type": "string",
+   "minLength": 1
+  },
+  "etat_du_monde_fin": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ce_qui_attire": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "moyen",
+     "quoi"
+    ],
+    "properties": {
+     "moyen": {
+      "enum": [
+       "vue",
+       "son",
+       "relief",
+       "besoin",
+       "parole",
+       "trace",
+       "vient_au_joueur"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "depuis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "d'où il se perçoit"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "portee_m": {
+      "type": "integer"
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    },
+    "description": "Ce qui attire le joueur sans marqueur : un des six moyens de la bible (section 11)."
+   }
+  },
+  "ordre_de_jeu": {
+   "type": "string",
+   "minLength": 1
+  },
+  "liberte": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ouvre",
+    "contenu",
+    "ferme"
+   ],
+   "properties": {
+    "ouvre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "contenu": {
+     "type": "string",
+     "minLength": 1
+    },
+    "ferme": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "regime_solitude": {
+   "type": "string",
+   "minLength": 1
+  },
+  "repere_histoire": {
+   "type": "string",
+   "minLength": 1
+  },
+  "etat_crue": {
+   "type": "string",
+   "minLength": 1
+  },
+  "tenue_abel": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ballot": {
+   "type": "string",
+   "minLength": 1
+  },
+  "da": {
+   "$ref": "enveloppe.schema.json#/definitions/identifiant"
+  },
+  "son": {
+   "$ref": "enveloppe.schema.json#/definitions/identifiant"
+  },
+  "ce_qui_ne_revient_pas": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

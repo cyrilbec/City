@@ -1,0 +1,243 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « comportement »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "acteurs",
+  "regles_communes",
+  "sortie"
+ ],
+ "properties": {
+  "acteurs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "qui",
+     "but",
+     "etats"
+    ],
+    "properties": {
+     "qui": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "but": {
+      "type": "string",
+      "minLength": 1
+     },
+     "etats": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "fait",
+        "passe_a"
+       ],
+       "properties": {
+        "id": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "fait": {
+         "type": "string",
+         "minLength": 1
+        },
+        "passe_a": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "etat",
+           "quand"
+          ],
+          "properties": {
+           "etat": {
+            "$ref": "enveloppe.schema.json#/definitions/cle"
+           },
+           "quand": {
+            "type": "string",
+            "minLength": 1
+           },
+           "si": {
+            "$ref": "enveloppe.schema.json#/definitions/condition"
+           }
+          }
+         }
+        },
+        "anim": {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/prod"
+         }
+        },
+        "parole": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "vitesse": {
+         "type": "string",
+         "minLength": 1
+        },
+        "arme": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "description": "automate : le premier état est celui de départ"
+     },
+     "percoit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce qu'il voit et entend, à quelle distance"
+     },
+     "ne_fait_jamais": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "si_abel_arme": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si_blesse": {
+      "type": "string",
+      "minLength": 1
+     },
+     "fuite": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "regles_communes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "sortie": {
+   "type": "string",
+   "minLength": 1
+  },
+  "reglages": {
+   "type": "object"
+  },
+  "betes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "qui",
+     "but",
+     "etats"
+    ],
+    "properties": {
+     "qui": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "but": {
+      "type": "string",
+      "minLength": 1
+     },
+     "etats": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "fait",
+        "passe_a"
+       ],
+       "properties": {
+        "id": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "fait": {
+         "type": "string",
+         "minLength": 1
+        },
+        "passe_a": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "etat",
+           "quand"
+          ],
+          "properties": {
+           "etat": {
+            "$ref": "enveloppe.schema.json#/definitions/cle"
+           },
+           "quand": {
+            "type": "string",
+            "minLength": 1
+           },
+           "si": {
+            "$ref": "enveloppe.schema.json#/definitions/condition"
+           }
+          }
+         }
+        },
+        "anim": {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/prod"
+         }
+        },
+        "parole": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "vitesse": {
+         "type": "string",
+         "minLength": 1
+        },
+        "arme": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "description": "automate : le premier état est celui de départ"
+     },
+     "percoit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce qu'il voit et entend, à quelle distance"
+     },
+     "ne_fait_jamais": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "si_abel_arme": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si_blesse": {
+      "type": "string",
+      "minLength": 1
+     },
+     "fuite": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "bêtes : même forme"
+  }
+ }
+}

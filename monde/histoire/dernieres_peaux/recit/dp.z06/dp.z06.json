@@ -1,0 +1,42 @@
+{
+ "format": 1,
+ "id": "dp.z06",
+ "niveau": "chapitre",
+ "sorte": "zone_libre",
+ "parent": "dp",
+ "enfants": [],
+ "titre": "Hors du fil : Terres rouges",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Écrire les 3 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_06",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 13"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "zone": 6,
+  "ouverte_pendant": [
+   "dp.c4"
+  ],
+  "ce_qui_retient": "La vieille route : feux de {g:annee_montee}, relais, mustangs, bergers, le décor de cinéma, le feu de {g:annee-15}.",
+  "activites": []
+ }
+}

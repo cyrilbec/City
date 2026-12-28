@@ -1,0 +1,277 @@
+{
+ "format": 1,
+ "id": "reg.contraintes",
+ "niveau": "registre",
+ "sorte": "registre_contraintes",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les contraintes du joueur",
+ "resume": "Ce que le jeu interdit ou impose au joueur, sur quelle portée, comment la fiction le fait passer sans mur invisible, et ce qui le lève.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 5, 6, 7 et 11"
+ ],
+ "questions": [
+  "Q03"
+ ],
+ "contenu": {
+  "note": "Un nœud cite les contraintes qui pèsent sur lui en plus de celles de son parent ; le contrôle vérifie que la portée couvre le nœud.",
+  "entrees": [
+   {
+    "id": "pas_de_marqueur",
+    "titre": "L'appât, pas la flèche",
+    "sorte": "interdit",
+    "regle": "Le jeu n'affiche ni marqueur, ni itinéraire, ni boussole de quête. L'objectif est une phrase {de abel} (fiche ihm.phrase).",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Chaque lieu du fil a un signal perceptible depuis la sortie de la séquence d'avant ; six moyens d'attirer (vue, son, relief, besoin, parole, trace).",
+    "levee": "Jamais.",
+    "source": "bible, section 11"
+   },
+   {
+    "id": "pas_de_mur_invisible",
+    "titre": "La géographie arrête, pas le jeu",
+    "sorte": "interdit",
+    "regle": "Aucun mur invisible, aucun retour forcé. Un passage obligé est un col, un bac, une brèche.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Ce qui arrête se voit : eau, neige, pente, porte fermée ; ou bien c'est {abel} qui refuse, d'une phrase.",
+    "levee": "Jamais.",
+    "source": "bible, section 11"
+   },
+   {
+    "id": "pas_d_horloge",
+    "titre": "La date est un fait, pas une horloge",
+    "sorte": "interdit",
+    "regle": "Le temps de l'histoire n'avance qu'aux fins de chapitre et aux séquences marquées. Flâner ne coûte rien : le mariage ne se manque pas, aucune peau ne s'abîme parce que du temps a passé.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Personne ne dit le mois. La hâte est dans la bouche {de abel} : « la petite se marie ».",
+    "levee": "Jamais.",
+    "source": "bible, section 5"
+   },
+   {
+    "id": "les_siens",
+    "titre": "Il ne lève pas la main sur les siens",
+    "sorte": "interdit",
+    "regle": "Devant {odile_thibodeaux}, {philomene_doucet} et {ernest_doucet}, le jeu ne propose aucun geste violent : ni viser, ni frapper, ni menacer.",
+    "portee": {
+     "personnages": [
+      "odile_thibodeaux",
+      "philomene_doucet",
+      "ernest_doucet"
+     ]
+    },
+    "dans_la_fiction": "Il pose la carabine avant d'entrer (le palier, {clovis_thibodeaux}) ; ses mains sont prises (le chapeau, le ballot).",
+    "levee": "Jamais.",
+    "source": "bible, sections 2 et 6",
+    "controle": "aucun nœud marqué violent ne contient ces personnages ; ils ne sont pas mortels"
+   },
+   {
+    "id": "cobb_avant_le_vol",
+    "titre": "{earl_cobb.famille} n'a encore rien fait",
+    "sorte": "interdit",
+    "regle": "Aucun geste violent face à {earl_cobb} et {nell_cobb.complet} avant le matin du vol.",
+    "portee": {
+     "noeuds": [
+      "dp.c2.1",
+      "dp.c2.6",
+      "dp.c2.7",
+      "dp.c2.8"
+     ]
+    },
+    "dans_la_fiction": "Sur le quai il offre du café ; à bord {anders_lindqvist.famille} met les fusils sous clef dans la cale ; à la pension {abel} mange à sa table.",
+    "levee": "Le matin du vol (2.9) ; ensuite {earl_cobb.famille} meurt comme les autres.",
+    "source": "bible, section 6, règle 1"
+   },
+   {
+    "id": "enfants",
+    "titre": "Les enfants",
+    "sorte": "interdit",
+    "regle": "Un enfant n'est jamais victime, cible ni témoin d'une violence ; il ne peut pas être visé. Aucune scène de sexe.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Là où une violence est possible, un adulte les a fait rentrer ou partir avant ; ce qui les menace est dit, jamais montré.",
+    "levee": "Jamais.",
+    "source": "limites du jeu ; bible, section 6",
+    "controle": "aucun enfant dans un nœud marqué violent ; « enfants_ecartes » exigé dans les lieux où ils vivent ; un enfant n'est jamais mortel"
+   },
+   {
+    "id": "viol",
+    "titre": "Ni jouable ni montré",
+    "sorte": "interdit",
+    "regle": "Le viol n'est ni jouable ni montré.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Rien ne l'approche.",
+    "levee": "Jamais.",
+    "source": "limites du jeu",
+    "controle": "alarme sur le mot"
+   },
+   {
+    "id": "ni_magie_ni_creatures",
+    "titre": "Le monde est réel",
+    "sorte": "interdit",
+    "regle": "Ni magie ni créatures ; rien de surnaturel, pas même suggéré comme vrai.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Les gens croient ce qu'ils veulent ; le jeu ne leur donne pas raison.",
+    "levee": "Jamais.",
+    "source": "limites du jeu",
+    "controle": "alarme sur une liste de mots"
+   },
+   {
+    "id": "filme_a_deux",
+    "titre": "Seuls les échanges à deux sont filmés",
+    "sorte": "impose",
+    "regle": "Une séquence filmée montre deux personnes au plus, et elle est courte. Au-delà de deux, la séquence se joue manette en main : les autres sont de dos, loin ou hors champ.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "On entend plus qu'on ne voit.",
+    "levee": "Jamais.",
+    "source": "bible, section 7",
+    "controle": "deux personnages au plus dans une séquence filmée et dans son dialogue"
+   },
+   {
+    "id": "hermine_1925",
+    "titre": "« Celle-là, non. »",
+    "sorte": "interdit",
+    "regle": "L'hermine de {g:annee-1} ne peut être ni vendue, ni donnée, ni coupée, ni sacrifiée.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "{abel} la reprend des mains de qui la touche : « Celle-là, non. »",
+    "levee": "Jamais.",
+    "source": "bible, sections 9 et 11",
+    "controle": "aucun chemin du ballot ne la dépense"
+   },
+   {
+    "id": "une_journee_par_lieu",
+    "titre": "Le travail",
+    "sorte": "impose",
+    "regle": "Chaque lieu n'offre qu'une journée de travail, et jamais pour ce qui s'achète au comptoir.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "« J'ai personne d'autre à payer cette semaine. »",
+    "levee": "Jamais.",
+    "source": "bible, section 11"
+   },
+   {
+    "id": "pas_sans_elles",
+    "titre": "« Pas sans elles. »",
+    "sorte": "interdit",
+    "regle": "Tant que les quatre années volées manquent, {abel} ne loue pas de pirogue pour passer le bayou vers la ville.",
+    "portee": {
+     "noeuds": [
+      "dp.c3",
+      "dp.c4"
+     ]
+    },
+    "dans_la_fiction": "La route du sud est ouverte jusqu'à la {lieu:z15_station_sauvetage} ; au-delà le bayou en crue ne se passe qu'en pirogue, et il refuse : « Pas sans elles. »",
+    "levee": "L'Arche (4.7), quelle qu'en soit l'issue.",
+    "source": "bible, section 7, « Le carrefour »"
+   },
+   {
+    "id": "pas_les_mains_vides",
+    "titre": "« Pas les mains vides. »",
+    "sorte": "interdit",
+    "regle": "Dans le prologue, {abel} ne passe pas le col ni ne descend sous les érables tant que le ballot n'est pas fait.",
+    "portee": {
+     "noeuds": [
+      "dp.p",
+      "dp.z01"
+     ]
+    },
+    "dans_la_fiction": "Au mur coupe-vent et au bas des pentes il s'arrête et se retourne vers la combe : « Pas les mains vides. » Le joueur garde la main et peut repartir d'où il veut.",
+    "levee": "Le ballot fait (P4).",
+    "source": "mise en données : la bible dit le prologue linéaire sans dire ce qui retient (question Q03)"
+   },
+   {
+    "id": "soir_de_violence",
+    "titre": "Pas ce soir",
+    "sorte": "impose",
+    "regle": "Le soir d'une violence, au camp, il ne siffle pas, ne sort pas d'année, et le camp ne propose pas d'écrire.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "« Pas ce soir. »",
+    "levee": "Le camp suivant.",
+    "source": "bible, sections 6 et 11"
+   },
+   {
+    "id": "pas_de_poursuite",
+    "titre": "Ni shérif ni prime",
+    "sorte": "interdit",
+    "regle": "Personne ne poursuit {abel} pour une mort ; aucune jauge d'honneur. Le pays se ferme : on ne vend plus, on ne loge plus, les passeurs tirent leur barque.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "La nouvelle le précède de bouche à oreille ; une rumeur compte entendue deux fois.",
+    "levee": "Jamais.",
+    "source": "bible, section 6, règles 2 et 4"
+   },
+   {
+    "id": "ce_qu_il_ne_fera_pas",
+    "titre": "Ce qu'il ne fera pas",
+    "sorte": "interdit",
+    "regle": "Aucun choix de dialogue ne fait mendier {abel} ni mentir sur une peau. Il ne dit jamais ce qu'il sent.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "Les choix offerts sont courts et concrets ; se taire est toujours possible.",
+    "levee": "Jamais.",
+    "source": "bible, section 2"
+   },
+   {
+    "id": "piste_deux_jours",
+    "titre": "La piste ne refroidit pas",
+    "sorte": "impose",
+    "regle": "La piste {de earl_cobb.famille} garde deux jours d'avance, jamais plus, quoi que fasse le joueur.",
+    "portee": {
+     "noeuds": [
+      "dp.c3",
+      "dp.c4"
+     ]
+    },
+    "dans_la_fiction": "{earl_cobb.famille} va au pas d'une mule et s'arrête pour voler ; partout on l'a vu « avant-hier ».",
+    "levee": "L'Arche (4.7).",
+    "source": "bible, sections 5 et 7"
+   },
+   {
+    "id": "mort_definitive",
+    "titre": "Une mort est définitive",
+    "sorte": "impose",
+    "regle": "Tout adulte peut mourir, sauf les siens ; une mort ne se défait pas, et le monde la sait. Chaque figure a un remplaçant, ou la scène dit comment elle tient sans elle.",
+    "portee": {
+     "tout": true
+    },
+    "dans_la_fiction": "La nouvelle descend plus vite que lui et arrive toujours chez {philomene_doucet} avant lui.",
+    "levee": "Jamais.",
+    "source": "bible, section 6",
+    "controle": "tout nœud où paraît quelqu'un qui peut être mort porte « si_mort » ou une condition « vivant »"
+   }
+  ]
+ }
+}

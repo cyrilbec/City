@@ -1,0 +1,231 @@
+{
+ "format": 1,
+ "id": "dp.z04.sanglier",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z04",
+ "enfants": [],
+ "titre": "Le cochon du club",
+ "resume": "Un sanglier échappé d'une chasse privée laboure le champ d'une famille noire qui doit payer sa terre après la récolte. Il porte à l'oreille la plaque du club, et le garde-chasse a entendu le coup de feu.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_04",
+ "lieux": [
+  "f04_07",
+  "z04_perchoir_dindons",
+  "lac_aux_corbeaux"
+ ],
+ "personnages": [
+  "abel",
+  "mere_broadaxe",
+  "lyle_tackett"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c1.6"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_de_poursuite",
+  "mort_definitive"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "marques": [
+  "violence_possible"
+ ],
+ "enfants_ecartes": "La mère a envoyé les petits dormir chez la voisine tant que le cochon rôde ; elle le dit d'entrée.",
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 30,
+  "trajet": "à pied, de la ferme au chêne des dindons, avec la bête à traîner au retour"
+ },
+ "sources": [
+  "bible, section 6 (le garde-chasse de Crow Lake, qui saisit et revend ; la règle du joueur qui tue) ; section 7, liberté du chapitre 1",
+  "carte : f04_07 (famille noire établie depuis deux générations sur une terre achetée à crédit), z04_perchoir_dindons ; ambiance : sanglier échappé de chasse privée"
+ ],
+ "a_verifier": [
+  "Sangliers de chasse privée échappés dans les montagnes dans les années 1920.",
+  "Ce qu'un garde pouvait réclamer d'une bête marquée par un club."
+ ],
+ "si_mort": {
+  "lyle_tackett": {
+   "sans": "La variante « sans_garde » se joue : la traque seule, et la viande reste à la famille."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La mère de la ferme en pente, et le sanglier (grand mâle à demi domestique, plaque à l'oreille).",
+   "fait_quand": "On reconnaît une bête qui n'a pas peur assez."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Champ retourné à trois états, assommoir de lisses, chêne perchoir.",
+   "fait_quand": "La traque se fait au sol, sans indication à l'écran."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Charge et esquive ; dindons qui montent ; {abel} traîne une carcasse.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Débarrasser le champ.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "f04_07",
+   "rayon_m": 80,
+   "detail": "De nuit, une femme frappe une bassine au bord d'un champ retourné.",
+   "si": {
+    "fait": "dp.c1.6"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Une bassine de fer frappée à coups réguliers après la tombée du jour.",
+    "depuis": "la route haute",
+    "portee_m": 400
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Terre labourée au groin, onglons larges, soies sur un piquet.",
+    "depuis": "le sentier qui longe le champ",
+    "portee_m": 30
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Chez l'armurier : ceux de la ferme en pente ont acheté deux cartouches, deux.",
+    "depuis": "{lieu:b_clairebrume}"
+   }
+  ],
+  "ce_qui_se_passe": "1. La femme dit ce qui reste à payer après la récolte, et montre les deux cartouches.\n2. Suivre le labour jusqu'au vieux chêne : la bête vient au gland quand les dindons montent se percher.\n3. Se placer sous le vent, ou monter un assommoir avec des lisses ; le sanglier charge une fois.\n4. À l'oreille, une plaque de laiton. Le canoë vert est déjà sur le lac ; le garde arrive avec sa pipe et réclame la bête pour le club.\n5. Choisir avant qu'il ait posé la main dessus.",
+  "issues": [
+   {
+    "id": "rendu",
+    "titre": "La bête au club",
+    "comment": "Laisser le garde charger la carcasse.",
+    "effets": [
+     {
+      "ecrit": "mb_sanglier",
+      "valeur": "rendu"
+     }
+    ],
+    "prix": "La famille n'a ni son maïs ni la viande de l'hiver.",
+    "suites": [
+     {
+      "ou": "dp.z04.sanglier",
+      "quoi": "Au passage suivant, une des deux mules de la ferme n'est plus à la barre : vendue pour l'échéance."
+     }
+    ],
+    "phrase_abel": "C'est sa plaque."
+   },
+   {
+    "id": "paye",
+    "titre": "De la main à la main",
+    "comment": "Donner au garde une peau du dessus pour qu'il n'ait rien vu.",
+    "effets": [
+     {
+      "ecrit": "mb_sanglier",
+      "valeur": "paye"
+     }
+    ],
+    "prix": "Une courante, payée pour d'autres ; le garde sait maintenant que le vieux paie.",
+    "suites": [
+     {
+      "ou": "dp.z04.sanglier",
+      "quoi": "À {lieu:lac_aux_corbeaux}, il le salue de loin et demande « comme la dernière fois »."
+     }
+    ],
+    "phrase_abel": "Tu l'as pas vu, ton cochon."
+   },
+   {
+    "id": "cache",
+    "titre": "« C'est un cochon. »",
+    "comment": "Couper l'oreille avant l'arrivée du canoë et la jeter dans le ruisseau.",
+    "effets": [
+     {
+      "ecrit": "mb_sanglier",
+      "valeur": "cache"
+     }
+    ],
+    "prix": "Le garde ne le croit pas ; il reviendra compter les peaux {de abel} et les bêtes de la ferme.",
+    "suites": [
+     {
+      "ou": "dp.z04.sanglier",
+      "quoi": "La femme a salé la viande et ne la laisse voir à personne ; elle ne raccompagne plus {abel} jusqu'à la route."
+     }
+    ],
+    "phrase_abel": "C'est un cochon."
+   },
+   {
+    "id": "garde_tue",
+    "titre": "Il tire sur le garde",
+    "comment": "Viser l'homme.",
+    "effets": [
+     {
+      "tue": "lyle_tackett"
+     },
+     {
+      "ecrit": "mb_sanglier",
+      "valeur": "garde_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "violente": true,
+    "prix": "Un garde mort à côté d'une ferme noire : c'est chez eux qu'on viendra demander, pas chez lui. Et dans les Monts on se tait quand il entre.",
+    "suites": [
+     {
+      "ou": "dp.z04.sanglier",
+      "quoi": "La ferme est fermée, le champ pas rentré. Personne ne dit où ils sont allés."
+     }
+    ]
+   },
+   {
+    "id": "non_fait",
+    "titre": "Deux cartouches",
+    "comment": "Passer son chemin.",
+    "effets": [],
+    "prix": "La femme refait sa nuit de bassine."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "sans_garde",
+    "si": {
+     "mort": "lyle_tackett"
+    },
+    "quoi": "Personne ne vient : la viande reste à la ferme, la plaque au fond d'une poche. La quête se réduit à la traque."
+   }
+  ],
+  "echec": "Une charge mal évitée : {abel} est à terre, la bête repart ; elle revient le lendemain au gland.",
+  "recompense": "Un souper et un jambonneau, qui ne pèsent rien au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable mb_sanglier ; la mule de la ferme, présente ou non."
+  ],
+  "sauvegarde": "Reprise au champ, puis bête abattue."
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "format": 1,
+ "id": "sys.piste_pieges",
+ "niveau": "fiche",
+ "sorte": "systeme",
+ "parent": null,
+ "enfants": [],
+ "titre": "La piste et le piège",
+ "resume": "Lire une trace, relever et retendre un piège : les deux gestes de son métier, appris en P2 et utiles jusqu'au marais.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Régler la chance de prise en jeu.",
+  "Étendre au castor ({lieu:lac_aux_corbeaux}) et au rat musqué (épilogue)."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_d_horloge",
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "code_piste",
+  "fx_traces_neige"
+ ],
+ "sources": [
+  "bible, sections 1, 2 et 11"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "Les sept règles.",
+   "fait_quand": "Les quatre cas de test passent.",
+   "production": [
+    "code_piste"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "Les traces posées et celles que le joueur laisse.",
+   "fait_quand": "Trois âges de trace distincts à l'œil, sans surbrillance.",
+   "production": [
+    "fx_traces_neige"
+   ]
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Le réglage.",
+   "fait_quand": "En une heure de piégeage libre là-haut, un testeur gagne de deux à quatre peaux courantes."
+  }
+ ],
+ "tests": [
+  {
+   "id": "rate",
+   "cas": "Relâcher trop tôt trois fois, puis au claquement.",
+   "attendu": "Trois fermetures à vide, puis le piège est tendu."
+  },
+  {
+   "id": "ceinture",
+   "cas": "Relever trois bêtes et camper.",
+   "attendu": "ballot.courantes augmente de trois au camp, pas avant.",
+   "verifie": [
+    "ballot.courantes"
+   ]
+  },
+  {
+   "id": "ages",
+   "cas": "Regarder une trace du jour, une de quatre jours, une sous la croûte.",
+   "attendu": "Trois mots différents {de abel}."
+  },
+  {
+   "id": "pas_de_gachis",
+   "cas": "Laisser une bête prise pendant trois camps.",
+   "attendu": "Elle est toujours bonne."
+  }
+ ],
+ "contenu": {
+  "but": "Faire sentir que cet homme lit le sol comme d'autres lisent un journal, et que piéger est ce qui lui évite de dépenser le ballot.",
+  "regles": [
+   {
+    "id": "trace_age",
+    "regle": "Une trace a un âge, lu à son bord : il s'effrite (du jour), il est croûté (plus de trois jours), il est sous une croûte (d'avant le dernier redoux). {abel} le dit d'un mot quand le joueur la regarde."
+   },
+   {
+    "id": "trace_qui",
+    "regle": "Une trace dit qui : pointure, raquettes larges ou étroites, fers d'une bête, talon qui traîne. Les traces d'histoire sont posées à la main ; elles ne s'effacent pas."
+   },
+   {
+    "id": "relever",
+    "regle": "Relever un piège pris : appui long ; la bête va à la ceinture, puis au ballot comme peau courante au prochain camp (une bête, une peau)."
+   },
+   {
+    "id": "retendre",
+    "regle": "Retendre : appui maintenu, relâché au claquement du ressort. Trop tôt : à vide, on recommence. Il n'y a pas d'échec définitif."
+   },
+   {
+    "id": "prise",
+    "regle": "Un piège retendu a une chance sur trois d'être pris au retour du joueur, pas avant qu'il se soit éloigné de trois cents mètres et qu'un camp ait passé.",
+    "source": "à régler ; la bible dit seulement qu'il piège pour ne pas dépenser"
+   },
+   {
+    "id": "pas_d_horloge",
+    "regle": "Aucune peau ne se gâte parce que du temps a passé (contrainte pas_d_horloge)."
+   },
+   {
+    "id": "lignes_des_autres",
+    "regle": "Relever le piège d'un autre est possible ; c'est ce que font les {virgil_sligh.famille}. Le monde le sait comme il sait le reste."
+   }
+  ],
+  "etats": [
+   {
+    "variable": "ballot.courantes",
+    "role": "Reçoit les peaux prises, au camp."
+   },
+   {
+    "variable": "n1_lignes",
+    "role": "Dit à qui est la ligne du lac après P3."
+   }
+  ],
+  "boucle": [
+   "Voir une entaille ou une niche.",
+   "S'agenouiller, relever, retendre.",
+   "Chercher la suivante des yeux.",
+   "Au camp : les bêtes de la ceinture deviennent des peaux courantes."
+  ],
+  "reglages": {
+   "chance_de_prise": 0.33,
+   "distance_avant_prise_m": 300,
+   "pieges_de_la_ligne_du_lac": 14,
+   "espacement_m": [
+    110,
+    150
+   ]
+  },
+  "affichage": [
+   "Une invite la première fois (ihm.phrase, élément « invite »).",
+   "Aucun compteur : les bêtes se voient à sa ceinture."
+  ],
+  "sauvegarde": "État de chaque piège de la ligne (tendu, pris, fermé à vide), bêtes à la ceinture.",
+  "limites": [
+   "Pas d'artisanat : on ne fabrique pas de piège.",
+   "Pas de dépeçage joué : il se fait au camp, hors champ.",
+   "Pas de vue spéciale qui fasse briller les traces."
+  ],
+  "appris_dans": "dp.p.2.e1",
+  "interfaces": [
+   "ihm.phrase"
+  ],
+  "utilise_par": [
+   "dp.p.2",
+   "dp.z01.releve",
+   "dp.c1.9",
+   "dp.c3.4"
+  ]
+ }
+}

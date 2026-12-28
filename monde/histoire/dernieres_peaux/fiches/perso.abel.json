@@ -1,0 +1,441 @@
+{
+ "format": 1,
+ "id": "perso.abel",
+ "niveau": "fiche",
+ "sorte": "personnage",
+ "parent": null,
+ "enfants": [],
+ "titre": "{abel.complet}",
+ "resume": "Le héros : un vieux trappeur cadien, bel homme, bourru et poli, qui descend porter {g:absence_ans:lettres} ans de peaux à sa fille. Il se bat mieux qu'un trappeur ne devrait.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Ajouter les tenues en production à mesure que les chapitres sont détaillés."
+ ],
+ "relu_par": [],
+ "auteur": "personnages",
+ "lieux": [
+  "refuge",
+  "cabane_abel",
+  "marais_decima"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "les_siens",
+  "ce_qu_il_ne_fera_pas",
+  "hermine_1925"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_abel",
+  "ten_abel_depart",
+  "voix_abel"
+ ],
+ "sources": [
+  "bible, sections 2, 4 et 6"
+ ],
+ "a_verifier": [
+  "Coupe du mackinaw vers 1920 ; drap dit « Malone » ; diffusion des shoepacs avant 1926 ; modèle de claie (bible, section 2)."
+ ],
+ "questions": [
+  "Q20",
+  "Q26"
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le corps et le visage.",
+   "fait_quand": "Posé à côté d'un homme de trente ans, il est plus grand et plus droit ; de face, à trois mètres, on voit le nez cassé et les yeux plissés ; la main gauche a deux doigts courts. Quatre passes, images gardées.",
+   "production": [
+    "mod_abel"
+   ]
+  },
+  {
+   "metier": "tenues",
+   "quoi": "La tenue de départ, pièce par pièce, et ses états suivants.",
+   "fait_quand": "Chaque pièce de la liste se reconnaît à cinq mètres ; le mackinaw se reconnaît à deux cents ; les moufles pendent et bougent sans traverser le corps. Quatre passes.",
+   "production": [
+    "ten_abel_depart"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Le jeu de base : marche au pas long, raquettes, arrêt du souffle court, compte sur les doigts, souffle dans le poil.",
+   "fait_quand": "Garde-fous d'animation passés ; jugé en mouvement sous deux angles avec le ballot sur le dos : rien ne traverse la claie.",
+   "production": [
+    "anim_abel_raquettes",
+    "anim_abel_souffle_court"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "La voix {de abel}, deux registres : l'anglais raide du Nord, le français retrouvé du Sud.",
+   "fait_quand": "Sur les sept exemples de la fiche, aucun n'est joué triste ni menaçant.",
+   "production": [
+    "voix_abel"
+   ]
+  }
+ ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.famille",
+   "passage": "cadien",
+   "pourquoi": "La communauté et la langue du héros vont avec un nom de famille cadien."
+  },
+  {
+   "ref": "abel.surnom",
+   "passage": "{abel.surnom}",
+   "pourquoi": "Les trois surnoms de la fiche sont ceux des données globales : deux diminutifs du prénom, une déformation du nom."
+  }
+ ],
+ "contenu": {
+  "identite": {
+   "nom": "{abel.complet}",
+   "age": "{abel.age}",
+   "ne": "{abel.naissance}, à ce qui n'était pas encore {lieu:z09_carrefour_bal}, Prairies fleuries",
+   "communaute": "cadien",
+   "langue": "français cadien ; un anglais appris tard, qu'il lit lettre à lettre",
+   "metier": "trappeur de montagne depuis {g:annee_montee} ; avant, chasseur pour le marché et chasseur de plumes",
+   "surnoms": [
+    "{abel.surnom}",
+    "{abel.surnom.2}",
+    "{abel.surnom.3}"
+   ],
+   "famille": "Veuf {de celeste_aubert.complet} (morte en {g:annee-21}). Une fille, {odile_thibodeaux}, {odile_thibodeaux.age} ans, élevée par {philomene_doucet} et {ernest_doucet.complet}. Un neveu, {clovis_thibodeaux}."
+  },
+  "role": "Le joueur. Tout se voit de son épaule ; il ne dit jamais ce qu'il sent, et personne ne le dit pour lui.",
+  "apparence": {
+   "corps": "Grand, sec, le dos droit par habitude du portage, les épaules encore larges. Marche d'un pas long et égal, le pied à plat.",
+   "visage": "Cheveux blancs épais, coupés par lui, nets ; barbe blanche courte ; peau cuite par la réverbération ; yeux clairs plissés ; nez cassé.",
+   "marques": [
+    "le bout de deux doigts de la main gauche, perdu au gel : l'annulaire et le petit doigt (à confirmer par l'auteur : la bible ne dit pas lesquels)",
+    "une vieille estafilade en travers de l'avant-bras droit",
+    "un souffle court dans les montées"
+   ],
+   "de_loin": "Le mackinaw à carreaux rouges et noirs, le ballot plus haut que la tête, le pas égal."
+  },
+  "tenues": [
+   {
+    "quand": "prologue, chapitres 1 et 2",
+    "pieces": [
+     "feutre gris à larges bords, calotte bosselée (par grand froid : casquette de rat musqué à rabats)",
+     "mackinaw croisé à carreaux rouges et noirs, col châle, ceinture, coudes reprisés au fil gris",
+     "combinaison de laine dont le col boutonné dépasse ; chemise de flanelle grise",
+     "foulard de coton bleu passé",
+     "pantalon de gros drap gris, bretelles, bas serrés dans les chaussettes",
+     "shoepacs, chaussons de feutre ; raquettes « pattes d'ours »",
+     "moufles de peau d'orignal pendues au cou par un cordon",
+     "à la ceinture : couteau à écorcher, hachette, boîte d'allumettes en laiton, blague et pipe"
+    ],
+    "ce_que_cela_dit": "Des vêtements de travail achetés au comptoir, usés et entretenus : ni coureur des bois de légende, ni vagabond.",
+    "production": "ten_abel_depart"
+   },
+   {
+    "quand": "après {lieu:trappeurs.court} (3.13)",
+    "pieces": [
+     "la même, sans les raquettes ni la casquette de fourrure"
+    ],
+    "ce_que_cela_dit": "Il ne remontera pas.",
+    "noeud": "dp.c3.13",
+    "si": {
+     "fait": "dp.c3.13"
+    }
+   },
+   {
+    "quand": "après {lieu:b_pierrerousse.court} (4.2)",
+    "pieces": [
+     "pantalon de toile de mineur, brodequins cloutés ; le drap de laine emballe les peaux"
+    ],
+    "ce_que_cela_dit": "La chaleur ; le ballot passe avant lui.",
+    "noeud": "dp.c4.2",
+    "si": {
+     "fait": "dp.c4.2"
+    }
+   },
+   {
+    "quand": "après {lieu:z06_decor_cinema} (4.6), s'il l'a échangé",
+    "pieces": [
+     "sans le mackinaw : en chemise de flanelle et bretelles"
+    ],
+    "ce_que_cela_dit": "Son image vaut plus cher que ses peaux.",
+    "noeud": "dp.c4.6",
+    "si": {
+     "var": "mackinaw",
+     "op": "=",
+     "valeur": "echange"
+    }
+   },
+   {
+    "quand": "au bac {de lieu:z00_bourg_du_bac} (5.10)",
+    "pieces": [
+     "chemise de cotonnade bleue {de azelie_thibodeaux}"
+    ],
+    "ce_que_cela_dit": "Il est habillé comme son père, et la poche n'est pas vide.",
+    "noeud": "dp.c5.10",
+    "si": {
+     "fait": "dp.c5.10"
+    }
+   },
+   {
+    "quand": "après {lieu:h_vieille_rive} (6.7)",
+    "pieces": [
+     "chapeau de latanier tressé à la place du feutre"
+    ],
+    "ce_que_cela_dit": "Le Sud l'a repris.",
+    "noeud": "dp.c6.7",
+    "si": {
+     "var": "chapeau",
+     "op": "=",
+     "valeur": "latanier"
+    }
+   },
+   {
+    "quand": "la veille et le jour du mariage, s'il l'a acheté",
+    "pieces": [
+     "costume de confection"
+    ],
+    "ce_que_cela_dit": "Ne pas lui faire honte, à quel prix.",
+    "noeud": "dp.c6.13",
+    "si": {
+     "var": "costume",
+     "op": "=",
+     "valeur": true
+    }
+   },
+   {
+    "quand": "épilogue",
+    "pieces": [
+     "cotonnade, cuissardes, chapeau de latanier, foulard bleu"
+    ],
+    "ce_que_cela_dit": "Un trappeur de marais à gages.",
+    "noeud": "dp.e.1",
+    "si": {
+     "fait": "dp.e.1"
+    }
+   }
+  ],
+  "voix": {
+   "timbre": "grave, un peu voilé, posé bas",
+   "debit": "lent ; il cherche ses mots dans le Nord, les retrouve chez lui",
+   "langue": "L'anglais qu'il parle et qu'on lui parle est rendu en français neutre et raide. Son français cadien revient par mots à partir du chapitre 4 (« asteur », « mais là », « cher », « pas du tout ») et tout à fait au chapitre 5.",
+   "facon": "Peu, court, concret : le temps, le poil, les distances, les prix d'avant. Il compte tout à voix basse et se trompe quand on le regarde. Il jure en français, même dans le Nord, quand ses mains font ce qu'elles savaient.",
+   "exemples": [
+    "Deux. Bon. Elle a mis trois jours à me venir, celle-là. Je dis ça comme ça.",
+    "Moins qu'hier.",
+    "Je regarde le pays. C'est tout. Je regarde.",
+    "Ton piège est mieux posé que les miens. Ne le répète pas.",
+    "En bas.",
+    "Si tu veux.",
+    "Celle-là, non."
+   ],
+   "ne_dit_jamais": [
+    "ce qu'il sent",
+    "merci autrement qu'en payant",
+    "une excuse",
+    "le prénom de sa femme avant le chapitre 6"
+   ],
+   "distribution": "Une voix de soixante ans, sans accent de théâtre ni rocaille. Aucune réplique n'est jouée triste : il parle de peaux."
+  },
+  "demarche_gestes": [
+   "Pose le pied à plat ; ne se retourne pas quand on le regarde.",
+   "Juge une peau en soufflant dans le poil pour voir le duvet.",
+   "S'arrête dans les montées, une main sur la cuisse, « pour regarder le pays ».",
+   "Compte du pouce sur les autres doigts ; à la main gauche, il lui en manque pour finir.",
+   "Taille sa barbe le dimanche devant un morceau de miroir (on le voit faire, ce n'est pas un geste du joueur).",
+   "Sifflote quand ses mains travaillent, jamais le soir d'une violence.",
+   "Devant quelqu'un qui lève une arme : immobile, les mains visibles, puis une demi-seconde."
+  ],
+  "veut": "Arriver avant le mariage et poser le ballot devant sa fille : une dot, comme son beau-père en avait posé une.",
+  "besoin": "Être là sans rien dans les mains. Il ne le saura qu'à la table.",
+  "mensonge": "« Je suis monté pour une saison. Chaque année il a manqué quelque chose pour redescendre correctement. » Et : « Je n'ai rien dépensé, tout est pour elle. »",
+  "humour": "Sec, tardif, pince-sans-rire. Il donne une martre pour un bol de soupe parce que la soupe était bonne, puis explique pendant un kilomètre qu'il a fait une affaire.",
+  "limites": [
+   "Il ne mendie pas.",
+   "Il ne ment pas sur une peau.",
+   "Il ne lève pas la main sur les siens.",
+   "Il ne supporte pas de devoir : il paie tout, tout de suite, trop cher.",
+   "Il ne meurt pas pendant l'histoire : s'il tombe, le jeu reprend."
+  ],
+  "sait": [
+   {
+    "quoi": "abel_debout",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "toby_releve_lignes",
+    "depuis": "dp.p.2.e3"
+   },
+   {
+    "quoi": "sligh_pillent",
+    "depuis": "dp.p.2.e3"
+   },
+   {
+    "quoi": "mains_d_en_bas",
+    "depuis": "toujours",
+    "note": "Il s'en garde et n'en dit rien."
+   },
+   {
+    "quoi": "appat_strychnine",
+    "depuis": "dp.p.2.e2"
+   },
+   {
+    "quoi": "cobb_louvetier",
+    "depuis": "dp.c3.4"
+   },
+   {
+    "quoi": "ou_va_abel",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "haute_ligne",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "peaux_brulees",
+    "depuis": "dp.c1.6"
+   },
+   {
+    "quoi": "pas_invite",
+    "depuis": "dp.c5.10"
+   },
+   {
+    "quoi": "descente_1911",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "pourquoi_1911",
+    "depuis": "toujours",
+    "note": "Il dit : « Il faisait beau. » Le joueur ne le saura jamais."
+   },
+   {
+    "quoi": "banc_1914",
+    "depuis": "dp.c5.3"
+   },
+   {
+    "quoi": "passe_plumes",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "mort_verret",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "hotel_tombe",
+    "depuis": "dp.c6.10"
+   },
+   {
+    "quoi": "nom_abel",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "releve_invente",
+    "depuis": "dp.z01.releve.e2"
+   },
+   {
+    "quoi": "mule_chez_crane",
+    "depuis": "dp.z01.crane.e1"
+   }
+  ],
+  "sait_faire": [
+   "lire une neige de trois jours",
+   "poser un piège à martre sous un sapin penché",
+   "écorcher une hermine sans une entaille",
+   "du feu sous la pluie, un abri en vingt minutes, du pain dans la cendre",
+   "porter cinquante kilos au collier",
+   "prendre un fusil des mains d'un homme",
+   "frapper le premier et une seule fois",
+   "tenir une barque sans bruit dans un chenal"
+  ],
+  "ne_sait_pas": [
+   "marchander (il croit que si)",
+   "parler à une femme",
+   "parler à un enfant",
+   "attendre son tour",
+   "lire l'anglais autrement que lettre à lettre",
+   "nager correctement",
+   "se servir d'un téléphone",
+   "dire ce qu'il veut à quelqu'un qui le regarde"
+  ],
+  "porte": [
+   "le ballot, sur la claie",
+   "la boîte à tabac en fer, contre la poitrine : les lettres",
+   "la carabine",
+   "le morceau de miroir",
+   "à partir du poste : un cahier d'écolier et un crayon de charpentier"
+  ],
+  "combat": "Il se défend mieux que des hommes de trente ans. Désarmer réussit toujours ; un coup suffit ; à portée de carabine il ne manque pas. Aucune jauge : le soir, il ne siffle pas et ne sort pas d'année (fiche sys.mains).",
+  "ou": [
+   {
+    "quand": "prologue",
+    "lieu": "refuge",
+    "fait": "Il se relève de six semaines de lit."
+   },
+   {
+    "quand": "prologue, après P3",
+    "lieu": "cabane_abel",
+    "fait": "Chez lui, pour la dernière fois."
+   },
+   {
+    "quand": "épilogue",
+    "lieu": "marais_decima",
+    "fait": "Il piège le rat musqué à gages."
+   }
+  ],
+  "interactions": [
+   {
+    "stade": "Ce bloc dit ce que le jeu laisse le joueur faire aux autres, par défaut ; chaque fiche de personnage le précise.",
+    "parler": {
+     "possible": true,
+     "suite": "Toujours. Se taire est toujours un des choix."
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "En peaux ou en travail ; les prix sont au registre de l'économie."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "Une journée de travail par lieu ; ou ce que la scène propose."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Lever la carabine suffit : les gens réagissent (fiche sys.mains). Jamais devant les siens, ni {earl_cobb.famille} avant le vol : la touche ne répond pas, et la scène dit pourquoi ses mains sont prises."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Une fois suffit. Marque la soirée."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "Tout adulte, sauf les siens. Définitif ; la nouvelle descend."
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Le jeu ne propose pas de prendre ce qui est à un autre. Reprendre ce qui est à lui, ou à quelqu'un qu'on a volé, n'est pas voler."
+    }
+   }
+  ],
+  "arc": "Il part en croyant qu'il est invité et riche. Il apprend que ses peaux sont brûlées, qu'on l'a remplacé là-haut, qu'on ne l'attend pas en bas. Il arrive à la table avec ce qui reste, et il obtient ce qu'un homme absent {g:absence_ans:lettres} ans peut obtenir : une marche, le dimanche.",
+  "derniere_apparition": "Sur la marche du perron des {philomene_doucet.famille}, le dimanche (fin A) ; ou sa ligne du marais, sans dimanches (fins B et C) ; ou le banc {de lieu:z00_bourg_du_bac} (fin D).",
+  "consignes_modele": [
+   "Un bel homme âgé : c'est la première chose que les gens voient.",
+   "Les mains comptent autant que le visage : larges, cuites, ongles courts, deux doigts courts à gauche.",
+   "Le ballot est un modèle à part, qui maigrit (fiche du système du ballot, à écrire).",
+   "Chaque tenue garde le foulard bleu."
+  ],
+  "animations": [
+   "anim_abel_raquettes",
+   "anim_abel_releve_piege",
+   "anim_abel_retend_piege",
+   "anim_abel_lit_trace",
+   "anim_abel_souffle_court",
+   "anim_abel_desarme",
+   "anim_abel_coup_crosse"
+  ]
+ }
+}

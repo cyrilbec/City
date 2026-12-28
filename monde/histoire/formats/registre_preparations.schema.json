@@ -1,0 +1,106 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « preparations »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees",
+  "ecarts_connus"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "element",
+     "pose",
+     "paie",
+     "sens"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/prep"
+     },
+     "element": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pose": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      },
+      "minItems": 1
+     },
+     "paie": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      },
+      "minItems": 1
+     },
+     "sens": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pose_aussi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "paie_aussi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "locale": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "ecarts_connus": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "prep",
+     "sequence",
+     "sens",
+     "dit_par",
+     "question"
+    ],
+    "properties": {
+     "prep": {
+      "$ref": "enveloppe.schema.json#/definitions/prep"
+     },
+     "sequence": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "sens": {
+      "enum": [
+       "pose",
+       "paie"
+      ]
+     },
+     "dit_par": {
+      "enum": [
+       "section 7",
+       "section 8"
+      ]
+     },
+     "question": {
+      "$ref": "enveloppe.schema.json#/definitions/question"
+     }
+    }
+   },
+   "description": "désaccords entre les deux tableaux de la bible, laissés à l'auteur"
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

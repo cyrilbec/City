@@ -1,0 +1,100 @@
+{
+ "format": 1,
+ "id": "dp.c1",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.c1.1",
+  "dp.c1.2",
+  "dp.c1.3",
+  "dp.c1.4",
+  "dp.c1.5",
+  "dp.c1.6",
+  "dp.c1.7",
+  "dp.c1.8",
+  "dp.c1.9"
+ ],
+ "titre": "Chapitre 1. Le poste",
+ "resume": "Il descend en homme riche et connu jusqu'au comptoir {de hiram_stroud.famille}, qui lui dit ce que valent les {g:absence_ans:lettres} années. Il envoie dix mots et prend le chemin de la côte.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "ch1",
+ "lieux": [
+  "b_clairebrume",
+  "chute_voile",
+  "comptoir_stroud",
+  "creux_tull",
+  "z01_cascade_prise",
+  "z04_chapelle_pre",
+  "z04_corniche_guetteur",
+  "z04_ferme_sorgho",
+  "z04_moulin_brume",
+  "z08_tour_feu"
+ ],
+ "personnages": [
+  "abel",
+  "agent_fisc",
+  "famille_sorgho",
+  "fils_tull",
+  "hester_tull",
+  "hiram_stroud",
+  "luther_pike",
+  "meunier",
+  "photographe",
+  "telegraphiste",
+  "wesley_pruitt"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "1",
+  "zones": [
+   1,
+   4
+  ],
+  "ce_qui_change": "Il descend en homme riche et connu ; il repart en sachant que sa fortune tient dans une main, et il décide de ne pas le croire.",
+  "etat_du_monde_fin": "Les torrents sont gros, le moulin a failli partir, la route basse et la chaloupe du lac sont coupées ; le télégramme est parti.",
+  "ce_qui_attire": [
+   {
+    "moyen": "relief",
+    "quoi": "La pente : descendre est le seul chemin facile."
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le grondement {de lieu:chute_voile}, qu'on entend avant de le voir."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Depuis {lieu:z04_corniche_guetteur}, tout le pays d'un regard : le clocher blanc et la roue {de lieu:b_clairebrume}, la fumée du sorgho, la cloche de la chapelle."
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Le ballot plein donne envie de vendre : c'est le joueur qui cherche le comptoir."
+   }
+  ],
+  "ordre_de_jeu": "1.2 à 1.5 et 1.9 à l'arrivée, dans n'importe quel ordre ou pas du tout ; 1.6 et 1.7 obligés : on ne passe pas plus bas sans apprendre que la route est coupée, et quiconque le dit nomme {hiram_stroud.famille}.",
+  "liberte": {
+   "ouvre": "Le verdict {de hiram_stroud.famille} : les peaux fraîches, elles, se vendent.",
+   "contenu": "Les Monts sont ouverts : piéger le castor à {lieu:lac_aux_corbeaux} pour refaire le courant, à ses risques (le canoë vert {de lyle_tackett.famille}, la fumée bleue des {hester_tull.famille}).",
+   "ferme": "Il prend la toile cirée au comptoir et le chemin de la côte ; rien ne le presse que lui."
+  },
+  "regime_solitude": "L'homme connu : on le salue par son nom au poste. Premières voix, premier troc, il est encore quelqu'un.",
+  "repere_histoire": "« Elle se marie à la fin de l'été. »",
+  "etat_crue": "Torrents gros, moulin menacé, route basse coupée.",
+  "ce_qui_ne_revient_pas": "Le bief du moulin réparé de neuf ; la route basse sous l'eau."
+ }
+}

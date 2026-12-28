@@ -1,0 +1,400 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « quete »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "numero",
+  "obligation",
+  "objectif_joueur",
+  "declencheur",
+  "appats",
+  "ce_qui_se_passe",
+  "issues",
+  "variantes",
+  "echec"
+ ],
+ "properties": {
+  "numero": {
+   "type": "string",
+   "minLength": 1,
+   "description": "« P2 », « 3.12 », ou « — » hors du fil"
+  },
+  "obligation": {
+   "enum": [
+    "obligé",
+    "à l'arrivée",
+    "libre"
+   ]
+  },
+  "objectif_joueur": {
+   "type": "string",
+   "minLength": 1,
+   "description": "la phrase d'Abel (fiche ihm.phrase), ou « (à l'arrivée) »"
+  },
+  "declencheur": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sorte",
+    "detail"
+   ],
+   "properties": {
+    "sorte": {
+     "enum": [
+      "arrivee",
+      "geste",
+      "fin_de",
+      "besoin",
+      "parole",
+      "debut_de_partie"
+     ]
+    },
+    "detail": {
+     "type": "string",
+     "minLength": 1
+    },
+    "noeud": {
+     "$ref": "enveloppe.schema.json#/definitions/noeud"
+    },
+    "lieu": {
+     "$ref": "enveloppe.schema.json#/definitions/lieu"
+    },
+    "rayon_m": {
+     "type": "integer"
+    },
+    "si": {
+     "$ref": "enveloppe.schema.json#/definitions/condition"
+    }
+   }
+  },
+  "appats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "moyen",
+     "quoi"
+    ],
+    "properties": {
+     "moyen": {
+      "enum": [
+       "vue",
+       "son",
+       "relief",
+       "besoin",
+       "parole",
+       "trace",
+       "vient_au_joueur"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "depuis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "d'où il se perçoit"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "portee_m": {
+      "type": "integer"
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    },
+    "description": "Ce qui attire le joueur sans marqueur : un des six moyens de la bible (section 11)."
+   },
+   "minItems": 1
+  },
+  "ce_qui_se_passe": {
+   "type": "string",
+   "minLength": 1
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "titre",
+     "comment",
+     "effets"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "comment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que fait le joueur pour l'obtenir"
+     },
+     "effets": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/effet"
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "prix": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que cela coûte, dit en clair"
+     },
+     "suites": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "ou",
+        "quoi"
+       ],
+       "properties": {
+        "ou": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        },
+        "quoi": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "phrase_abel": {
+      "type": "string",
+      "minLength": 1
+     },
+     "violente": {
+      "type": "boolean"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "variantes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "si",
+     "quoi"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "noeuds": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     }
+    }
+   }
+  },
+  "echec": {
+   "type": "string",
+   "minLength": 1,
+   "description": "ce qui arrive si le joueur échoue ou s'en va ; jamais un écran d'échec"
+  },
+  "noeud": {
+   "type": "string",
+   "pattern": "^N[1-8]$",
+   "description": "nœud de la section 9 tranché ici"
+  },
+  "recompense": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rencontre": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sorte_de_danger",
+    "veut",
+    "comment",
+    "prend_ou_menace",
+    "signe_de_loin",
+    "a_des_raisons",
+    "lien",
+    "si_tue",
+    "phrase_du_temoin"
+   ],
+   "properties": {
+    "sorte_de_danger": {
+     "enum": [
+      "bande",
+      "famille",
+      "équipe",
+      "hommes de compagnie",
+      "isolé"
+     ]
+    },
+    "veut": {
+     "type": "string",
+     "minLength": 1
+    },
+    "comment": {
+     "type": "string",
+     "minLength": 1
+    },
+    "prend_ou_menace": {
+     "type": "string",
+     "minLength": 1
+    },
+    "signe_de_loin": {
+     "type": "string",
+     "minLength": 1
+    },
+    "a_des_raisons": {
+     "type": "boolean"
+    },
+    "lien": {
+     "type": "string",
+     "minLength": 1
+    },
+    "si_tue": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "porte_la_nouvelle",
+      "porte_fermee"
+     ],
+     "properties": {
+      "porte_la_nouvelle": {
+       "type": "string",
+       "minLength": 1
+      },
+      "porte_fermee": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "phrase_du_temoin": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "temoin",
+      "texte"
+     ],
+     "properties": {
+      "temoin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "texte": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   }
+  },
+  "ce_que_le_monde_retient": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "a_transmettre": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "a",
+     "quoi"
+    ],
+    "properties": {
+     "a": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "ce que les auteurs d'aval doivent prendre en compte"
+  },
+  "sauvegarde": {
+   "type": "string",
+   "minLength": 1,
+   "description": "points de reprise de la quête"
+  },
+  "systemes": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/identifiant"
+   },
+   "description": "fiches de système dont la quête se sert"
+  },
+  "etapes_prevues": {
+   "type": "array",
+   "description": "fiche courte : les étapes prévues, dans l'ordre, avant qu'elles aient leurs fichiers ; à retirer quand « enfants » les porte",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "titre",
+     "quoi"
+    ],
+    "properties": {
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "sorte_de_moment": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "jeu",
+        "script",
+        "sequence_filmee",
+        "dialogue",
+        "comportement"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "dilemme": {
+   "type": "string",
+   "minLength": 1,
+   "description": "en une ou deux phrases : ce que le joueur doit choisir, et ce que chaque côté lui coûte"
+  }
+ }
+}

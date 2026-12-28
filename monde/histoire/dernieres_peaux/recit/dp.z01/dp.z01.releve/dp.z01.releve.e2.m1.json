@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e2.m1",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.z01.releve.e2",
+ "enfants": [],
+ "titre": "« Je les ai faits d'après l'an dernier »",
+ "resume": "{lowell_finch.famille} dit ce qu'il a fait, le dos tourné, et propose à {abel} de lire les perches pour lui.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_station_interieur",
+  "acc_cahier_releves"
+ ],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Huit répliques.",
+   "fait_quand": "{lowell_finch.famille} dit f4 sans une hésitation, comme une chose répétée ; il ne s'excuse dans aucune prise.",
+   "production": [
+    "voix_finch",
+    "voix_abel"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "L'intérieur de la station.",
+   "fait_quand": "Le cahier ouvert se lit en s'approchant : sept colonnes, trois semaines de chiffres de la même encre et de la même pente.",
+   "production": [
+    "dec_station_interieur",
+    "acc_cahier_releves"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "{lowell_finch.famille} au poêle, de dos, qui s'occupe les mains ; il se retourne une fois.",
+   "fait_quand": "Il ne regarde jamais {abel} avant f5 ; la bûche entre dans le poêle sans traverser la porte. Quatre passes.",
+   "production": [
+    "anim_finch_poele"
+   ]
+  },
+  {
+   "metier": "interface",
+   "quoi": "Deux choix, deux fois.",
+   "fait_quand": "Sortir de la pièce sans choisir vaut le refus, sans message.",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": false,
+  "langue": "anglais, rendu en français neutre et raide ; {lowell_finch.famille} a de l'école et fait des phrases entières",
+  "qui_sait_quoi": [
+   "{lowell_finch.famille} sait que son cahier est faux depuis trois semaines ; personne d'autre.",
+   "{abel} a lu la neige : il sait que personne n'est allé aux perches.",
+   "{lowell_finch.famille} ne sait pas qui est ce vieux ; il le prend pour un homme du refuge."
+  ],
+  "mise_en_place": "Manette en main : le joueur peut marcher dans la pièce, regarder le cahier, sortir. {lowell_finch.famille} reste au poêle et ne se retourne qu'à la dernière réplique.",
+  "debut": [
+   "f1"
+  ],
+  "repliques": [
+   {
+    "id": "f1",
+    "qui": "lowell_finch",
+    "texte": "Fermez derrière vous. C'est le refuge qui vous envoie ?",
+    "ton": "poli, sans se retourner",
+    "jeu": "Il enfourne une bûche qui n'était pas nécessaire.",
+    "choix": [
+     {
+      "id": "c_givre",
+      "texte": "Tes perches ont du givre jusqu'en haut.",
+      "vers": "f2_lunette"
+     },
+     {
+      "id": "c_cahier",
+      "texte": "",
+      "geste": "Il va à la table et regarde le cahier.",
+      "vers": "f2_cahier"
+     }
+    ]
+   },
+   {
+    "id": "f2_lunette",
+    "qui": "lowell_finch",
+    "texte": "Je les lis à la lunette. D'ici.",
+    "ton": "trop vite",
+    "vers": [
+     "a3"
+    ]
+   },
+   {
+    "id": "a3",
+    "qui": "abel",
+    "texte": "La dernière est derrière le lac.",
+    "ton": "plat",
+    "vers": [
+     "f4"
+    ]
+   },
+   {
+    "id": "f2_cahier",
+    "qui": "lowell_finch",
+    "texte": "N'y touchez pas, s'il vous plaît.",
+    "ton": "bas",
+    "jeu": "Il ne se retourne pas pour autant.",
+    "vers": [
+     "f4"
+    ]
+   },
+   {
+    "id": "f4",
+    "qui": "lowell_finch",
+    "texte": "Il y a eu trois jours de tempête. Après, la neige avait changé, je ne retrouvais pas la deuxième. Les chiffres, je les ai faits d'après l'an dernier.",
+    "ton": "égal, comme on dicte",
+    "jeu": "Il referme la porte du poêle avec le tisonnier.",
+    "vers": [
+     "f5"
+    ]
+   },
+   {
+    "id": "f5",
+    "qui": "lowell_finch",
+    "texte": "Si vous me lisiez les cinq, je recopierais. Personne n'y verrait rien.",
+    "ton": "plus bas",
+    "jeu": "Il se retourne enfin. Il a {lowell_finch.age:lettres} ans et une barbe qui ne vient pas.",
+    "choix": [
+     {
+      "id": "c_baguette",
+      "texte": "Donne une baguette.",
+      "vers": "f6_oui",
+      "issue": "accepte"
+     },
+     {
+      "id": "c_refus",
+      "texte": "C'est ton cahier.",
+      "vers": "f6_non",
+      "issue": "refuse"
+     }
+    ]
+   },
+   {
+    "id": "f6_oui",
+    "qui": "lowell_finch",
+    "texte": "Une baguette ?",
+    "ton": "il ne comprend pas",
+    "jeu": "{abel} prend une latte dans la caisse à petit bois et sort son couteau."
+   },
+   {
+    "id": "f6_non",
+    "qui": "lowell_finch",
+    "texte": "Oui.",
+    "ton": "sans voix",
+    "jeu": "Il retourne au poêle."
+   }
+  ],
+  "apres": "Si {abel} a accepté, il sort avec la latte. {lowell_finch.famille} reste à la fenêtre, dans le rond essuyé."
+ }
+}

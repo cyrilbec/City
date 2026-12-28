@@ -1,0 +1,235 @@
+{
+ "format": 1,
+ "lot": "zone_07",
+ "demandes": [
+  {
+   "id": "perso_pecheur_filets",
+   "registre": "personnages",
+   "pour": "dp.z07.filets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "pecheur_filets",
+    "nom": "Cato Brumfield",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Pêcheur noir de la rive ; fume ses poissons-chats et les vend au hameau.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.filets",
+    "premiere": "dp.z07.filets",
+    "prenom": "Cato",
+    "famille": "Brumfield"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_releveur_lac",
+   "registre": "personnages",
+   "pour": "dp.z07.filets",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "releveur_lac",
+    "nom": "Le releveur de l'échelle des eaux",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Vient à bicyclette à huit heures et à dix-sept noter le niveau du lac.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.filets",
+    "premiere": "dp.z07.filets"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_chevrier",
+   "registre": "personnages",
+   "pour": "dp.z07.chevres",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chevrier",
+    "nom": "Ambrose Keel",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Garde les chèvres du fort ; joue de l'harmonica, ne sait pas nager.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.chevres",
+    "premiere": "dp.z07.chevres",
+    "prenom": "Ambrose",
+    "famille": "Keel"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_monsieur_ville",
+   "registre": "personnages",
+   "pour": "dp.z07.tete",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "monsieur_ville",
+    "nom": "Clifford Sayre",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Citadin descendu au pavillon, qui veut une tête d'orignal.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.tete",
+    "premiere": "dp.z07.tete",
+    "prenom": "Clifford",
+    "famille": "Sayre"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z07_filets_de_rive",
+   "registre": "lieux",
+   "pour": "dp.z07.filets",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z07_filets_de_rive",
+    "nom": "Net Racks",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z07_echelle_des_eaux",
+   "registre": "lieux",
+   "pour": "dp.z07.filets",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z07_echelle_des_eaux",
+    "nom": "Lake Stage Gauge",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_f08_06",
+   "registre": "lieux",
+   "pour": "dp.z07.chevres",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "f08_06",
+    "nom": "Tar Kiln Place",
+    "zone": 7,
+    "carte": "villages",
+    "sequences": [
+     "dp.z07.chevres"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z07_anse_nenuphars",
+   "registre": "lieux",
+   "pour": "dp.z07.tete",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z07_anse_nenuphars",
+    "nom": "Moose Cove",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.tete"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_gl_filets",
+   "registre": "variables",
+   "pour": "dp.z07.filets",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "gl_filets",
+    "sorte": "choix",
+    "quoi": "Quête « Les filets » : ce qu'est devenu le noyé",
+    "valeurs": [
+     "non_fait",
+     "ile",
+     "echelle",
+     "a_son_compte"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_gl_chevres",
+   "registre": "variables",
+   "pour": "dp.z07.chevres",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "gl_chevres",
+    "sorte": "choix",
+    "quoi": "Quête « Neuf chèvres » : le troupeau du fort",
+    "valeurs": [
+     "non_fait",
+     "toutes",
+     "une_a_l_ile",
+     "abandon"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_gl_tete",
+   "registre": "variables",
+   "pour": "dp.z07.tete",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "gl_tete",
+    "sorte": "choix",
+    "quoi": "Quête « La tête » : ce qu'il a laissé faire à l'anse",
+    "valeurs": [
+     "non_fait",
+     "tiree",
+     "detournee",
+     "bois"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_chevres",
+   "registre": "economie",
+   "pour": "dp.z07.chevres",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : les fiches ne l'écrivent pas encore en effet. À ajouter avec les effets « ajoute » une fois intégré.",
+   "entree": {
+    "sequence": "dp.z07.chevres",
+    "mouvements": [
+     {
+      "id": "goudron",
+      "quoi": "le seau de goudron, s'il ne fend pas le bois",
+      "courantes": -1,
+      "annees": 0
+     },
+     {
+      "id": "peau_mangee",
+      "quoi": "une peau mangée sur la berge",
+      "courantes": -1,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

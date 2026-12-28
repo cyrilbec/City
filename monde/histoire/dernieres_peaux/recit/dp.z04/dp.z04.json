@@ -1,0 +1,62 @@
+{
+ "format": 1,
+ "id": "dp.z04",
+ "niveau": "chapitre",
+ "sorte": "zone_libre",
+ "parent": "dp",
+ "enfants": [
+  "dp.z04.rudd",
+  "dp.z04.passerelle",
+  "dp.z04.sanglier"
+ ],
+ "titre": "Hors du fil : Monts de la Brume",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "etat": "fiche courte",
+ "passe": 2,
+ "passe_suivante": [
+  "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_04",
+ "lieux": [
+  "z04_chapelle_pre",
+  "z04_meules_carriere",
+  "b_clairebrume",
+  "z04_passerelle_balancee",
+  "z04_boites_lettres",
+  "z04_chataignier_gris",
+  "hameau",
+  "f04_07",
+  "z04_perchoir_dindons",
+  "lac_aux_corbeaux"
+ ],
+ "personnages": [
+  "abel",
+  "fille_rudd",
+  "veuve_passerelle",
+  "luther_pike",
+  "mere_broadaxe",
+  "lyle_tackett"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 13"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "zone": 4,
+  "ouverte_pendant": [
+   "dp.c1"
+  ],
+  "ce_qui_retient": "Le pays où il est connu : castors {de lieu:lac_aux_corbeaux}, sorgho, moulin, chapelle, les {hester_tull.famille}, {lyle_tackett.famille}, le bal du moulin où il n'entre pas.",
+  "activites": []
+ }
+}

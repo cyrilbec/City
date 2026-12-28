@@ -1,0 +1,136 @@
+{
+ "format": 1,
+ "id": "ihm.phrase",
+ "niveau": "fiche",
+ "sorte": "interface",
+ "parent": null,
+ "enfants": [],
+ "titre": "La phrase {de abel}",
+ "resume": "La seule indication d'objectif du jeu : une phrase qu'il dit quand le joueur la lui demande.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "ihm_phrase",
+  "ihm_invite_geste"
+ ],
+ "sources": [
+  "bible, section 11 : « L'objectif est une phrase d'Abel »"
+ ],
+ "a_produire": [
+  {
+   "metier": "interface",
+   "quoi": "La ligne de texte, l'invite, la pause.",
+   "fait_quand": "Sur une capture prise au hasard pendant le jeu, l'écran est vide neuf fois sur dix.",
+   "production": [
+    "ihm_phrase",
+    "ihm_invite_geste"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Chaque phrase d'objectif, dite.",
+   "fait_quand": "Dite à voix basse, pour lui ; une prise par phrase du registre des séquences.",
+   "production": [
+    "voix_abel"
+   ]
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le choix de la phrase.",
+   "fait_quand": "Étape, sinon quête, sinon « Descendre. » ; la condition « mains_vides » passe devant au mur coupe-vent."
+  }
+ ],
+ "contenu": {
+  "but": "Remplacer le journal de quêtes, les marqueurs et la boussole par une phrase dans sa bouche.",
+  "elements": [
+   {
+    "id": "phrase",
+    "quoi": "La phrase courante {de abel}, dite à voix basse et écrite une ligne au bas de l'écran pendant qu'il la dit.",
+    "quand_visible": "Quand le joueur presse la touche « se demander », immobile. Quatre secondes.",
+    "contenu": "Le champ « objectif_joueur » de l'étape en cours ; à défaut celui de la quête ; hors de toute quête : « Descendre. »",
+    "place": "bas de l'écran, centré",
+    "production": "ihm_phrase"
+   },
+   {
+    "id": "invite",
+    "quoi": "Le pictogramme d'une touche, sans mot.",
+    "quand_visible": "La première fois qu'un geste nouveau est possible (relever un piège, retendre, regarder de près). Jamais pour la prise d'une arme.",
+    "contenu": "La touche.",
+    "place": "près de l'objet",
+    "production": "ihm_invite_geste"
+   },
+   {
+    "id": "pause",
+    "quoi": "L'écran de pause.",
+    "quand_visible": "En pause.",
+    "contenu": "La phrase courante, le chapitre, et rien sur les quêtes hors du fil : elles n'ont pas de liste.",
+    "production": "ihm_phrase"
+   }
+  ],
+  "jamais": [
+   "un marqueur dans le monde ou sur une carte",
+   "une boussole de quête",
+   "une distance",
+   "une liste de quêtes",
+   "une jauge d'honneur ou de réputation",
+   "un compteur de peaux hors de l'écran du ballot"
+  ],
+  "textes": [
+   {
+    "id": "defaut",
+    "texte": "Descendre."
+   },
+   {
+    "id": "p2",
+    "texte": "Relever ma ligne.",
+    "noeud": "dp.p.2"
+   },
+   {
+    "id": "p2_fin",
+    "texte": "Rentrer.",
+    "noeud": "dp.p.2.e6"
+   },
+   {
+    "id": "releve",
+    "texte": "Voir qui lit ces perches.",
+    "noeud": "dp.z01.releve"
+   },
+   {
+    "id": "releve_3",
+    "texte": "Lire les cinq.",
+    "noeud": "dp.z01.releve.e3"
+   },
+   {
+    "id": "mains_vides",
+    "texte": "Pas les mains vides.",
+    "si": {
+     "pas_fait": "dp.p.4"
+    }
+   }
+  ],
+  "accessibilite": [
+   "La phrase écrite reste à l'écran tant que la touche est tenue.",
+   "Taille du texte réglable ; contraste sur fond de neige assuré par un liseré, pas par un bandeau.",
+   "Chaque signal sonore qui guide a un double visible dans le monde (fumée, benne, tuque)."
+  ],
+  "systemes": [
+   "sys.piste_pieges"
+  ]
+ }
+}

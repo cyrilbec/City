@@ -1,0 +1,572 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « personnage »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "identite",
+  "role",
+  "apparence",
+  "tenues",
+  "voix",
+  "demarche_gestes",
+  "veut",
+  "limites",
+  "sait",
+  "ou",
+  "interactions",
+  "arc",
+  "derniere_apparition"
+ ],
+ "properties": {
+  "identite": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "nom",
+    "age",
+    "communaute",
+    "langue",
+    "metier"
+   ],
+   "properties": {
+    "nom": {
+     "type": "string",
+     "minLength": 1
+    },
+    "age": {
+     "type": "integer"
+    },
+    "communaute": {
+     "type": "string",
+     "minLength": 1
+    },
+    "langue": {
+     "type": "string",
+     "minLength": 1
+    },
+    "metier": {
+     "type": "string",
+     "minLength": 1
+    },
+    "ne": {
+     "type": "string",
+     "minLength": 1
+    },
+    "surnoms": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "famille": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "role": {
+   "type": "string",
+   "minLength": 1
+  },
+  "apparence": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "corps",
+    "visage",
+    "marques"
+   ],
+   "properties": {
+    "corps": {
+     "type": "string",
+     "minLength": 1
+    },
+    "visage": {
+     "type": "string",
+     "minLength": 1
+    },
+    "marques": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "de_loin": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "tenues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quand",
+     "pieces"
+    ],
+    "properties": {
+     "quand": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pieces": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "ce_que_cela_dit": {
+      "type": "string",
+      "minLength": 1
+     },
+     "noeud": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "voix": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "timbre",
+    "debit",
+    "langue",
+    "facon",
+    "exemples"
+   ],
+   "properties": {
+    "timbre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "debit": {
+     "type": "string",
+     "minLength": 1
+    },
+    "langue": {
+     "type": "string",
+     "minLength": 1
+    },
+    "facon": {
+     "type": "string",
+     "minLength": 1
+    },
+    "exemples": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "ne_dit_jamais": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "distribution": {
+     "type": "string",
+     "minLength": 1,
+     "description": "consigne pour choisir et diriger la voix"
+    }
+   }
+  },
+  "demarche_gestes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "veut": {
+   "type": "string",
+   "minLength": 1
+  },
+  "limites": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "sait": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi",
+     "depuis"
+    ],
+    "properties": {
+     "quoi": {
+      "$ref": "enveloppe.schema.json#/definitions/savoir"
+     },
+     "depuis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "« toujours » ou l'identifiant du nœud où il l'apprend"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "doit répéter le registre des savoirs"
+  },
+  "ou": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quand",
+     "lieu",
+     "fait"
+    ],
+    "properties": {
+     "quand": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "fait": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "heures": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "interactions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stade",
+     "parler",
+     "troquer",
+     "aider",
+     "menacer",
+     "frapper",
+     "tuer",
+     "voler"
+    ],
+    "properties": {
+     "stade": {
+      "type": "string",
+      "minLength": 1
+     },
+     "parler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "troquer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "aider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "menacer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "frapper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "tuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "voler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "possible",
+       "suite"
+      ],
+      "properties": {
+       "possible": {
+        "type": "boolean"
+       },
+       "suite": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ce qui se passe, et ce que le monde en retient"
+       },
+       "effets": {
+        "type": "array",
+        "items": {
+         "$ref": "enveloppe.schema.json#/definitions/effet"
+        }
+       },
+       "si": {
+        "$ref": "enveloppe.schema.json#/definitions/condition"
+       }
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "de": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "a": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "arc": {
+   "type": "string",
+   "minLength": 1
+  },
+  "derniere_apparition": {
+   "type": "string",
+   "minLength": 1
+  },
+  "besoin": {
+   "type": "string",
+   "minLength": 1
+  },
+  "mensonge": {
+   "type": "string",
+   "minLength": 1
+  },
+  "humour": {
+   "type": "string",
+   "minLength": 1
+  },
+  "sait_faire": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ne_sait_pas": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "porte": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "combat": {
+   "type": "string",
+   "minLength": 1
+  },
+  "bete": {
+   "type": "string",
+   "minLength": 1
+  },
+  "si_tue": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "quoi"
+   ],
+   "properties": {
+    "quoi": {
+     "type": "string",
+     "minLength": 1
+    },
+    "remplacant": {
+     "$ref": "enveloppe.schema.json#/definitions/perso"
+    },
+    "nouvelle": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "consignes_modele": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "animations": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/prod"
+   },
+   "description": "animations propres, au registre de production"
+  }
+ }
+}

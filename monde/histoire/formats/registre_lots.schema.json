@@ -1,0 +1,70 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « lots »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "titre",
+     "possede",
+     "etat"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "possede": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "description": "identifiants ou débuts d'identifiants (« dp.c1 » possède dp.c1 et tout ce qui est dessous)"
+     },
+     "etat": {
+      "enum": [
+       "libre",
+       "pris",
+       "rendu"
+      ]
+     },
+     "lit": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "ce que le lot doit lire avant d'écrire"
+     },
+     "taille": {
+      "type": "string",
+      "minLength": 1,
+      "description": "nombre de fichiers attendus"
+     },
+     "tenu_par": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "format": 1,
+ "id": "dp.z04.passerelle",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z04",
+ "enfants": [],
+ "titre": "Les planches",
+ "resume": "La passerelle au-dessus de la gorge a perdu la moitié de ses planches. {abel} les remet pour porter son sel à la vieille femme d'en face, qui avait mis deux hivers à les ôter.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_04",
+ "lieux": [
+  "z04_passerelle_balancee",
+  "z04_boites_lettres",
+  "z04_chataignier_gris",
+  "hameau"
+ ],
+ "personnages": [
+  "abel",
+  "veuve_passerelle",
+  "luther_pike"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_de_mur_invisible"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "à pied, du carrefour des boîtes aux lettres à la passerelle, puis des aller-retours au châtaignier mort avec des planches sur l'épaule"
+ },
+ "sources": [
+  "bible, section 6 (le révérend vend des assurances d'enterrement et il est le seul à enterrer les morts de la vallée) ; section 11 (le poids du ballot)",
+  "carte : z04_passerelle_balancee, z04_boites_lettres, z04_chataignier_gris (châtaignier mort de la maladie venue du nord)"
+ ],
+ "a_verifier": [
+  "Châtaignier : bois mort encore bon à fendre quelques années après la maladie.",
+  "Vente de parts d'enterrement en campagne dans les années 1920."
+ ],
+ "si_mort": {
+  "luther_pike": {
+   "sans": "Personne ne traverse ; la variante « pike_mort » se joue et le reste ne change pas."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Une très vieille femme, bottes d'homme, balai.",
+   "fait_quand": "Sa silhouette se lit de l'autre rive."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Tablier à planches posables une par une, châtaignier à fendre, maison et potager de l'autre versant.",
+   "fait_quand": "Le tablier se voit changer depuis la route."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} traverse aux câbles ; fend une planche au coin ; marche chargé sur une passerelle qui balance.",
+   "fait_quand": "Quatre passes ; les pieds ne glissent pas sur un support mobile."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Passerelle qui balance sous la charge et planches persistantes.",
+   "fait_quand": "Recharger garde les planches."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Rendre le pont.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z04_passerelle_balancee",
+   "rayon_m": 40,
+   "detail": "Le joueur voit une fumée de l'autre côté, là où aucun chemin ne va, et un tablier aux trois quarts nu."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une fumée de cuisine sur l'autre versant et deux câbles qui se détachent sur la brume.",
+    "depuis": "le chemin de la gorge",
+    "portee_m": 500
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Aux boîtes aux lettres, un sac de sel et un paquet d'aiguilles qui attendent depuis la dernière tournée, mouillés.",
+    "depuis": "le carrefour"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le grincement des câbles au vent.",
+    "depuis": "le sous-bois",
+    "portee_m": 150
+   }
+  ],
+  "ce_qui_se_passe": "1. Trouver le sel qui attend, ou seulement la passerelle.\n2. Le ballot est trop lourd pour ce qui reste de planches : le poser sur la rive, pour la première fois, et traverser une fois aux câbles.\n3. Fendre des planches dans le châtaignier mort, les porter deux par deux, les poser et les ligaturer de l'aller vers l'autre rive.\n4. À la dernière, la femme sort : elle les avait ôtées une à une pour que le révérend ne puisse plus venir lui vendre sa tombe.\n5. Rester sur le pont et choisir ce qu'il devient.",
+  "issues": [
+   {
+    "id": "remise",
+    "titre": "Le pont reste",
+    "comment": "Poser la dernière planche et s'en aller.",
+    "effets": [
+     {
+      "ecrit": "mb_passerelle",
+      "valeur": "remise"
+     }
+    ],
+    "prix": "Le révérend passe. Elle lui donne son pot de pièces.",
+    "suites": [
+     {
+      "ou": "dp.z04.passerelle",
+      "quoi": "Au passage suivant, un papier cloué à sa porte : une part d'enterrement, payée. Elle dit qu'il chante bien."
+     }
+    ],
+    "phrase_abel": "Un pont, c'est fait pour passer."
+   },
+   {
+    "id": "otee",
+    "titre": "Il les ôte",
+    "comment": "Refaire tout le travail à l'envers, depuis sa rive.",
+    "effets": [
+     {
+      "ecrit": "mb_passerelle",
+      "valeur": "otee"
+     }
+    ],
+    "prix": "Une demi-journée pour rien, et plus personne ne peut venir si elle tombe.",
+    "suites": [
+     {
+      "ou": "dp.z04.passerelle",
+      "quoi": "Le sel attend de nouveau aux boîtes aux lettres à chaque tournée ; le porter veut dire traverser aux câbles."
+     }
+    ],
+    "phrase_abel": "Je les enlève."
+   },
+   {
+    "id": "volante",
+    "titre": "Trois planches à corde",
+    "comment": "Aller chercher une corde à la forge {de lieu:hameau} et faire trois planches qu'elle tire elle-même de chez elle.",
+    "effets": [
+     {
+      "ecrit": "mb_passerelle",
+      "valeur": "volante"
+     }
+    ],
+    "prix": "Une courante pour la corde, et un trajet de plus.",
+    "suites": [
+     {
+      "ou": "dp.z04.passerelle",
+      "quoi": "Les trois planches sont relevées. Un coup de cloche, et elle décide si elle les descend."
+     }
+    ],
+    "phrase_abel": "C'est toi qui ouvres."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne traverse pas",
+    "comment": "Laisser le sel et la fumée.",
+    "effets": [],
+    "prix": "Rien."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "pike_mort",
+    "si": {
+     "mort": "luther_pike"
+    },
+    "quoi": "Elle ne le sait pas. {abel} peut le dire (« Il viendra plus. ») ou se taire ; s'il le dit, elle demande qui l'enterrera, elle."
+   }
+  ],
+  "echec": "Une planche qui cède : {abel} se rattrape au câble et perd la planche ; pas de chute mortelle.",
+  "recompense": "Un pot de beurre de pomme. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable mb_passerelle et l'état du tablier."
+  ],
+  "sauvegarde": "Les planches posées sont gardées."
+ }
+}

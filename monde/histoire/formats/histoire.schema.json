@@ -1,0 +1,90 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « histoire »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "accroche",
+  "phrase",
+  "theme",
+  "sentiment_vise",
+  "ce_que_fait_le_joueur",
+  "duree_visee_h",
+  "fins",
+  "regles_du_recit",
+  "bible"
+ ],
+ "properties": {
+  "accroche": {
+   "type": "string",
+   "minLength": 1
+  },
+  "phrase": {
+   "type": "string",
+   "minLength": 1
+  },
+  "theme": {
+   "type": "string",
+   "minLength": 1
+  },
+  "sentiment_vise": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ce_que_fait_le_joueur": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "duree_visee_h": {
+   "type": "integer"
+  },
+  "fins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "titre",
+     "si",
+     "resume"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "type": "string",
+      "minLength": 1
+     },
+     "resume": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "regles_du_recit": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "bible": {
+   "type": "string",
+   "minLength": 1
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

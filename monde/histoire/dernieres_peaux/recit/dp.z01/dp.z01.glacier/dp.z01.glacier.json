@@ -1,0 +1,192 @@
+{
+ "format": 1,
+ "id": "dp.z01.glacier",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z01",
+ "enfants": [],
+ "titre": "Ce que la glace rend",
+ "resume": "Au front du glacier aux piquets, la glace rend un trappeur disparu depuis seize ans, et son ballot. À quatre cents mètres de là, au bourg minier, sa femme croit qu'il a filé avec l'argent des peaux.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_glacier",
+  "z01_crocs_dent",
+  "b_lantern_meadow"
+ ],
+ "personnages": [
+  "abel",
+  "aili_koskinen",
+  "matti_koskinen"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.p.4"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 20,
+  "max": 25,
+  "trajet_pct": 50,
+  "trajet": "à pied ; du lac gelé au glacier près de trois kilomètres, puis quatre cents mètres jusqu'au bourg"
+ },
+ "sources": [
+  "monde/zones/01_hautes_montagnes (glacier, croix, bourg)",
+  "bible, section 2 (le ballot)"
+ ],
+ "a_verifier": [
+  "Un corps rendu par un petit glacier après seize ans : plausible, durée à vérifier.",
+  "Des peaux sorties de la glace restées vendables après seize ans : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La veuve (une buandière d'une cinquantaine d'années) et le corps gelé.",
+   "fait_quand": "La veuve se reconnaît à sa silhouette depuis la rue ; le corps ne montre ni plaie ni visage défait."
+  },
+  {
+   "metier": "décors",
+   "quoi": "Le front de glace avec sa loge dégageable, les piquets, l'arrière de la buanderie, la quatrième croix.",
+   "fait_quand": "La sangle se voit à trente mètres sans marqueur."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Dégager la glace à la hachette ; porter un ballot qui n'est pas le sien.",
+   "fait_quand": "Quatre passes au moins, mains justes sur le manche."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver qui attendait ce ballot.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_glacier",
+   "rayon_m": 150,
+   "detail": "Le joueur arrive aux piquets numérotés.",
+   "si": {
+    "fait": "dp.p.4"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des corbeaux qui se disputent quelque chose sur la glace sale, sous les piquets.",
+    "depuis": "la grande rue du bourg et le plateau",
+    "portee_m": 500
+   },
+   {
+    "moyen": "relief",
+    "quoi": "Une ligne de piquets numérotés, droite, dans une montagne où rien ne l'est.",
+    "depuis": "la moraine",
+    "portee_m": 300
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Une sangle de cuir qui pend de la glace, à hauteur d'homme.",
+    "depuis": "le dernier piquet",
+    "portee_m": 30
+   }
+  ],
+  "ce_qui_se_passe": "1. Au front du glacier, {abel} voit dans la glace une sangle et un coude de drap ; les corbeaux l'ont vu avant lui.\n2. Il dégage à la hachette un homme gelé et son ballot : des peaux liées, un couteau, une casquette avec un nom qu'il épelle lettre par lettre.\n3. Les peaux du milieu, roulées dans leur toile, sont encore bonnes. À l'air, elles ne le resteront pas.\n4. Au bourg, à la buanderie, on lui répond : « Le Finlandais qui a filé avec les peaux ? Sa femme est là-derrière. »\n5. La veuve a refait sa vie. Elle dit qu'il est parti quand la petite avait quatre ans, et qu'elle a fait ce qu'il fallait. {abel} ne relève pas le chiffre.\n6. Il choisit : porter, garder les peaux, enterrer sans rien dire, ou ne plus y toucher.",
+  "issues": [
+   {
+    "id": "porte",
+    "titre": "Lui porter le ballot",
+    "comment": "Retourner la trouver avec les peaux, la casquette et le couteau, et dire où il est.",
+    "effets": [
+     {
+      "ecrit": "hm_glace",
+      "valeur": "porte"
+     }
+    ],
+    "prix": "Des peaux qui auraient pu être les siennes, et la paix d'une femme qui s'était arrangée avec sa colère : seize ans de mots contre un mort, et un autre homme à table.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Quand il repasse, une quatrième croix, au pied de la Dent Blanche, porte un nom. Le second mari ne le salue pas."
+     }
+    ],
+    "phrase_abel": "Il descendait."
+   },
+   {
+    "id": "garde",
+    "titre": "Garder les peaux",
+    "comment": "Mettre les peaux bonnes dans son ballot, enterrer l'homme auprès des croix sans nom.",
+    "effets": [
+     {
+      "ecrit": "hm_glace",
+      "valeur": "garde"
+     }
+    ],
+    "prix": "Quatre peaux de plus, prises à un homme qui les portait aux siens.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Au comptoir du bourg, quelqu'un raconte encore le Finlandais qui a filé. {abel} pose ses pièces et sort sans attendre la monnaie."
+     }
+    ]
+   },
+   {
+    "id": "enterre",
+    "titre": "L'enterrer avec son ballot",
+    "comment": "Le porter jusqu'aux croix, mettre le ballot avec lui, ne le dire à personne.",
+    "effets": [
+     {
+      "ecrit": "hm_glace",
+      "valeur": "enterre"
+     }
+    ],
+    "prix": "Une journée de pioche dans la neige tassée ; rien au ballot. Elle continuera de le croire parti.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "La quatrième croix reste sans nom. Il ôte sa casquette en passant."
+     }
+    ]
+   },
+   {
+    "id": "laisse",
+    "titre": "Laisser à la glace",
+    "comment": "S'en aller sans rien emporter.",
+    "effets": [
+     {
+      "ecrit": "hm_glace",
+      "valeur": "laisse"
+     }
+    ],
+    "prix": "Rien, ce jour-là.",
+    "suites": [
+     {
+      "ou": "dp.z01",
+      "quoi": "Au chapitre où il remonte, il ne reste dans la moraine qu'une sangle et des poils de martre."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "apres_le_vol",
+    "si": {
+     "fait": "dp.c2.9"
+    },
+    "quoi": "Il lui manque quatre années : au front du glacier, il compte deux fois les peaux du mort avant de refermer la toile."
+   }
+  ],
+  "echec": "S'il s'en va avant d'avoir choisi, le corps reste dégagé et le ballot à côté ; rien ne presse et rien ne s'abîme tant qu'il est là."
+ }
+}

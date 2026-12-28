@@ -1,0 +1,161 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « dialogue »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "filme",
+  "langue",
+  "qui_sait_quoi",
+  "debut",
+  "repliques"
+ ],
+ "properties": {
+  "filme": {
+   "type": "boolean",
+   "description": "vrai : filmé par une séquence sœur, deux personnes au plus ; faux : manette en main"
+  },
+  "langue": {
+   "type": "string",
+   "minLength": 1
+  },
+  "qui_sait_quoi": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "debut": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/cle"
+   },
+   "minItems": 1,
+   "description": "premières répliques possibles, la première dont la condition est vraie"
+  },
+  "repliques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "qui",
+     "texte"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "qui": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "texte": {
+      "type": "string",
+      "minLength": 1,
+      "description": "la réplique complète, en français ; « … » pour un silence joué"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "ton": {
+      "type": "string",
+      "minLength": 1
+     },
+     "jeu": {
+      "type": "string",
+      "minLength": 1,
+      "description": "indication de jeu : geste, regard, silence"
+     },
+     "langue": {
+      "type": "string",
+      "minLength": 1,
+      "description": "langue parlée dans la fiction, si ce n'est pas celle du lieu"
+     },
+     "vers": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/cle"
+      },
+      "description": "répliques suivantes possibles, la première dont la condition est vraie ; absente : fin"
+     },
+     "choix": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "texte",
+        "vers"
+       ],
+       "properties": {
+        "id": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "texte": {
+         "type": "string",
+         "description": "ce que le joueur choisit ; vide : se taire"
+        },
+        "vers": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "si": {
+         "$ref": "enveloppe.schema.json#/definitions/condition"
+        },
+        "effets": {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/effet"
+         }
+        },
+        "geste": {
+         "type": "string",
+         "minLength": 1
+        },
+        "issue": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        }
+       }
+      }
+     },
+     "effets": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/effet"
+      }
+     },
+     "suppose": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/savoir_de"
+      },
+      "description": "ce que celui qui parle doit déjà savoir pour dire cela"
+     },
+     "hors_champ": {
+      "type": "boolean"
+     },
+     "duree_s": {
+      "type": "number",
+      "description": "durée dite, pour le montage et la voix"
+     },
+     "anim": {
+      "type": "string",
+      "minLength": 1,
+      "description": "geste d'animation attendu pendant la réplique"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "mise_en_place": {
+   "type": "string",
+   "minLength": 1
+  },
+  "apres": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

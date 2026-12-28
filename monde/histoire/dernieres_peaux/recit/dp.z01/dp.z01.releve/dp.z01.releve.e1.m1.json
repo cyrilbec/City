@@ -1,0 +1,151 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e1.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.z01.releve.e1",
+ "enfants": [],
+ "titre": "Sous la croûte",
+ "resume": "Le joueur lit la neige autour de trois perches : personne n'y est venu depuis le redoux.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_cairn_registre",
+  "z01_bloc_perche",
+  "z01_station_neiges",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_perche_neige",
+  "son_anemometre",
+  "fx_traces_neige"
+ ],
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La perche à neige, givrée d'un côté.",
+   "fait_quand": "Les chiffres se lisent à deux mètres une fois le givre cassé, pas avant.",
+   "production": [
+    "acc_perche_neige"
+   ]
+  },
+  {
+   "metier": "décors",
+   "quoi": "L'empreinte sous la croûte ; les sentiers tassés de la station.",
+   "fait_quand": "Gratter découvre l'empreinte en une seconde ; aucun sentier ne mène à la perche 1.",
+   "production": [
+    "fx_traces_neige"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Casser le givre du pouce ; briser la croûte du talon de la main.",
+   "fait_quand": "La main touche la perche et la neige sans les traverser ; quatre passes.",
+   "production": [
+    "anim_abel_lit_perche",
+    "anim_abel_lit_trace",
+    "anim_abel_frappe_porte"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Deux répliques.",
+   "fait_quand": "{enoch_kittredge.famille} ne lève pas la voix et ne regarde pas {abel}.",
+   "production": [
+    "voix_kittredge",
+    "voix_abel"
+   ]
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "à toute heure du jour",
+  "meteo": "celle du moment ; par vent d'ouest l'anémomètre s'entend de loin",
+  "lumiere": "celle du moment",
+  "camera": "à l'épaule ; à hauteur de main quand il gratte la croûte",
+  "gestes": [
+   {
+    "id": "regarder_perche",
+    "geste": "regarder la perche",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il casse le givre du pouce sur une graduation, lit, laisse.",
+    "anim": [
+     "anim_abel_lit_perche"
+    ]
+   },
+   {
+    "id": "gratter",
+    "geste": "regarder la neige au pied",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il brise la croûte du talon de la main et trouve dessous une empreinte de botte, pleine de grésil.",
+    "apprend_au_joueur": "Une trace sous une croûte est plus vieille que la croûte.",
+    "anim": [
+     "anim_abel_lit_trace"
+    ]
+   },
+   {
+    "id": "frapper_porte",
+    "geste": "frapper à la porte de la station",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Deux coups du plat de la main. Il ôte ses raquettes en attendant.",
+    "anim": [
+     "anim_abel_frappe_porte"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La perche : dix pieds de haut, des bandes noires et blanches d'un pied, des chiffres au pochoir ; du givre en plumes du côté du vent.",
+   "Sous la croûte : une empreinte de botte à talon, une seule série, qui va et revient.",
+   "La station : la fumée, le tas de bois entamé du même côté, une vitre essuyée en rond à hauteur d'œil."
+  ],
+  "ce_qu_on_entend": [
+   "L'anémomètre, qui cliquette plus ou moins vite.",
+   "Un corbeau sur le mât.",
+   "Dans la station, un poêle qu'on charge."
+  ],
+  "paroles": [
+   {
+    "id": "lard",
+    "qui": "enoch_kittredge",
+    "texte": "Le petit de la station est pas venu chercher son lard. Trois semaines.",
+    "quand": "{abel} est dans le refuge, pendant la liberté du prologue",
+    "si": {
+     "vivant": "enoch_kittredge"
+    },
+    "ton": "un constat, sans lever la tête",
+    "une_fois": true
+   },
+   {
+    "id": "redoux",
+    "qui": "abel",
+    "texte": "C'est d'avant le redoux.",
+    "quand": "il a trouvé l'empreinte sous la croûte",
+    "ton": "bas",
+    "une_fois": true
+   }
+  ],
+  "sortie": "La porte s'ouvre d'une main, de l'intérieur.",
+  "affichage": [
+   "Rien."
+  ]
+ }
+}

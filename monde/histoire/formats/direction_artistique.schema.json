@@ -1,0 +1,195 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « direction_artistique »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "portee",
+  "ce_que_l_image_doit_faire_sentir",
+  "palette",
+  "lumiere",
+  "meteo",
+  "cadre",
+  "references_epoque",
+  "consignes",
+  "a_eviter",
+  "ce_qui_vient_de_la_carte"
+ ],
+ "properties": {
+  "portee": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "chapitres",
+    "zones"
+   ],
+   "properties": {
+    "chapitres": {
+     "type": "array",
+     "items": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     }
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "ce_que_l_image_doit_faire_sentir": {
+   "type": "string",
+   "minLength": 1
+  },
+  "palette": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nom",
+     "couleur",
+     "usage"
+    ],
+    "properties": {
+     "nom": {
+      "type": "string",
+      "minLength": 1
+     },
+     "couleur": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+     },
+     "usage": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "minItems": 3
+  },
+  "lumiere": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "moment",
+     "description"
+    ],
+    "properties": {
+     "moment": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sequences": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     }
+    }
+   }
+  },
+  "meteo": {
+   "type": "string",
+   "minLength": 1
+  },
+  "cadre": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "references_epoque": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi",
+     "a_verifier"
+    ],
+    "properties": {
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "a_verifier": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "consignes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "modeles",
+    "textures",
+    "tenues",
+    "animations",
+    "interface"
+   ],
+   "properties": {
+    "modeles": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "textures": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "tenues": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "animations": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "interface": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "a_eviter": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ce_qui_vient_de_la_carte": {
+   "type": "string",
+   "minLength": 1,
+   "description": "renvoi à l'ambiance de la zone : ce qui n'est pas recopié"
+  },
+  "evolution": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

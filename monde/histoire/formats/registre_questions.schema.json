@@ -1,0 +1,78 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « questions »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "sujet",
+     "constat",
+     "ou",
+     "etat"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^Q[0-9]{2,3}$"
+     },
+     "sujet": {
+      "type": "string",
+      "minLength": 1
+     },
+     "constat": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ou": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "etat": {
+      "enum": [
+       "ouverte",
+       "tranchée"
+      ]
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "en_attendant": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que les données font tant que l'auteur n'a pas répondu"
+     },
+     "reponse": {
+      "type": "string",
+      "minLength": 1
+     },
+     "origine": {
+      "enum": [
+       "bible",
+       "mise en données"
+      ]
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

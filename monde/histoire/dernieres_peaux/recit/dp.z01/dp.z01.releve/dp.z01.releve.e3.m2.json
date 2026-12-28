@@ -1,0 +1,155 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e3.m2",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.z01.releve.e3",
+ "enfants": [],
+ "titre": "« Ça fait de l'eau, tout ça »",
+ "resume": "{abel} pose la latte sur la table. Il la laisse, ou il prend le crayon.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "PZ01_1"
+ ],
+ "paie": [],
+ "production": [
+  "acc_cahier_releves",
+  "acc_latte_encoches"
+ ],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Sept répliques.",
+   "fait_quand": "« Ça fait de l'eau, tout ça. » est dit comme on parle du temps.",
+   "production": [
+    "voix_finch",
+    "voix_abel"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} écrit cinq chiffres au crayon, lentement, en appuyant ; il boit debout.",
+   "fait_quand": "Les chiffres apparaissent sur la page au rythme du crayon ; la main ne traverse pas la table. Quatre passes.",
+   "production": [
+    "anim_abel_ecrit_crayon"
+   ]
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Le cahier à deux écritures.",
+   "fait_quand": "Après le geste, la page montre cinq chiffres gras au crayon sous la ligne d'encre {de lowell_finch.famille}, dans la même colonne.",
+   "production": [
+    "acc_cahier_releves"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": false,
+  "langue": "anglais, rendu en français neutre et raide",
+  "qui_sait_quoi": [
+   "{lowell_finch.famille} a écrit vingt-six pouces à la perche 5 ; il y en a quarante et un.",
+   "{abel} sait ce que quarante et un pouces font au printemps.",
+   "Ni l'un ni l'autre ne sait ce qui se passera en bas."
+  ],
+  "mise_en_place": "Manette en main. La latte est sur la table, à côté du cahier ouvert et du crayon.",
+  "debut": [
+   "a1"
+  ],
+  "repliques": [
+   {
+    "id": "a1",
+    "qui": "abel",
+    "texte": "Quarante et un à la dernière.",
+    "ton": "plat",
+    "jeu": "Il pose la latte.",
+    "vers": [
+     "f2"
+    ]
+   },
+   {
+    "id": "f2",
+    "qui": "lowell_finch",
+    "texte": "J'avais mis vingt-six.",
+    "ton": "bas",
+    "jeu": "Il compte les encoches du doigt, deux fois.",
+    "vers": [
+     "a3"
+    ]
+   },
+   {
+    "id": "a3",
+    "qui": "abel",
+    "texte": "Ça fait de l'eau, tout ça.",
+    "ton": "sec, sans le regarder",
+    "jeu": "Il regarde par le rond essuyé de la vitre, vers le bas.",
+    "choix": [
+     {
+      "id": "c_tes_chiffres",
+      "texte": "Tes chiffres.",
+      "vers": "f4_lu",
+      "issue": "lu"
+     },
+     {
+      "id": "c_crayon",
+      "texte": "",
+      "geste": "Il prend le crayon et tire le cahier vers lui.",
+      "vers": "f4_ecrit",
+      "issue": "ecrit_de_sa_main"
+     }
+    ]
+   },
+   {
+    "id": "f4_lu",
+    "qui": "lowell_finch",
+    "texte": "Je recopie ce soir. Je vous dois quelque chose.",
+    "ton": "vite",
+    "vers": [
+     "a5"
+    ]
+   },
+   {
+    "id": "f4_ecrit",
+    "qui": "lowell_finch",
+    "texte": "Pas dans la colonne. On verra que c'est une autre main.",
+    "ton": "sans bouger",
+    "jeu": "{abel} écrit, chiffre après chiffre, en appuyant.",
+    "vers": [
+     "a4_oui"
+    ]
+   },
+   {
+    "id": "a4_oui",
+    "qui": "abel",
+    "texte": "Oui.",
+    "ton": "sans lever le crayon",
+    "vers": [
+     "a5"
+    ]
+   },
+   {
+    "id": "a5",
+    "qui": "abel",
+    "texte": "Du thé.",
+    "ton": "plat",
+    "jeu": "Il le boit debout, près de la porte, et repose la tasse sur la caisse de lard."
+   }
+  ],
+  "apres": "Il sort. {lowell_finch.famille} reste devant le cahier, la latte dans une main."
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "dp.z01",
+ "niveau": "chapitre",
+ "sorte": "zone_libre",
+ "parent": "dp",
+ "enfants": [
+  "dp.z01.releve",
+  "dp.z01.crane",
+  "dp.z01.glacier",
+  "dp.z01.carcajou"
+ ],
+ "titre": "Hors du fil : Hautes montagnes",
+ "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 2 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "etat": "détaillée",
+ "passe": 2,
+ "passe_suivante": [
+  "Faire relire par l'auteur les trois quêtes secondaires (le budget en prévoit deux).",
+  "Écrire la seconde mauvaise rencontre, les cinq trocs et les nouvelles de la zone."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "lac_gele",
+  "z01_scie_glace",
+  "z01_pierre_sel",
+  "grotte_glace",
+  "z01_cabane_ecrasee",
+  "z01_mur_coupe_vent",
+  "z01_station_neiges",
+  "z01_telepherique_minerai",
+  "refuge",
+  "z01_bloc_perche",
+  "z01_cairn_registre",
+  "rail_glaciere",
+  "z01_glacier",
+  "z01_crocs_dent",
+  "b_lantern_meadow",
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch",
+  "silas_crane",
+  "mule_kittredge",
+  "enoch_kittredge",
+  "major",
+  "aili_koskinen",
+  "matti_koskinen",
+  "scieurs_glace"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 13"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "zone": 1,
+  "ouverte_pendant": [
+   "dp.p",
+   "dp.c1",
+   "dp.c3"
+  ],
+  "ce_qui_retient": "Sa montagne : la ligne à relever, la pêche au trou, les mouflons, la grotte de glace, la station des neiges, le fou du téléphérique. On y dit adieu aussi longtemps qu'on veut.",
+  "activites": [
+   {
+    "sorte": "piegeage",
+    "quoi": "Relever et retendre sa propre ligne : martre, hermine, lièvre. Ce qu'il prend va au courant.",
+    "lieu": "lac_gele",
+    "minutes": 20,
+    "systeme": "sys.piste_pieges"
+   },
+   {
+    "sorte": "peche",
+    "quoi": "La pêche au trou sur le lac : touladi, lotte.",
+    "lieu": "z01_scie_glace",
+    "minutes": 10
+   },
+   {
+    "sorte": "chasse",
+    "quoi": "Les mouflons de la pierre à sel : approcher sous le vent.",
+    "lieu": "z01_pierre_sel",
+    "minutes": 15
+   },
+   {
+    "sorte": "decouverte",
+    "quoi": "La grotte de glace bleue, au bord du lac.",
+    "lieu": "grotte_glace",
+    "minutes": 8
+   },
+   {
+    "sorte": "decouverte",
+    "quoi": "Sa première cabane, celle de {g:annee-14} : le toit crevé, une planche à peaux à sa taille de main.",
+    "lieu": "z01_cabane_ecrasee",
+    "minutes": 5
+   },
+   {
+    "sorte": "camp",
+    "quoi": "Un camp au mur coupe-vent, face au col.",
+    "lieu": "z01_mur_coupe_vent",
+    "minutes": 8
+   }
+  ]
+ }
+}

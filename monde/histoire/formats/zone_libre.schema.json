@@ -1,0 +1,72 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « zone_libre »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "zone",
+  "ouverte_pendant",
+  "ce_qui_retient",
+  "activites"
+ ],
+ "properties": {
+  "zone": {
+   "type": "integer"
+  },
+  "ouverte_pendant": {
+   "type": "array",
+   "items": {
+    "$ref": "enveloppe.schema.json#/definitions/noeud"
+   },
+   "description": "chapitres où l'histoire y amène le joueur"
+  },
+  "ce_qui_retient": {
+   "type": "string",
+   "minLength": 1,
+   "description": "pourquoi le joueur y reste : gens, métiers, bêtes"
+  },
+  "activites": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sorte",
+     "quoi"
+    ],
+    "properties": {
+     "sorte": {
+      "enum": [
+       "piegeage",
+       "chasse",
+       "peche",
+       "troc",
+       "travail",
+       "decouverte",
+       "camp"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "minutes": {
+      "type": "integer"
+     },
+     "systeme": {
+      "$ref": "enveloppe.schema.json#/definitions/identifiant"
+     }
+    }
+   }
+  },
+  "da": {
+   "$ref": "enveloppe.schema.json#/definitions/identifiant"
+  },
+  "son": {
+   "$ref": "enveloppe.schema.json#/definitions/identifiant"
+  }
+ }
+}

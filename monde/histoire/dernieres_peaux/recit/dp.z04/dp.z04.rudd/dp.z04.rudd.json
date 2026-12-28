@@ -1,0 +1,209 @@
+{
+ "format": 1,
+ "id": "dp.z04.rudd",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z04",
+ "enfants": [],
+ "titre": "La meule fendue",
+ "resume": "Quelqu'un a recouché la croix {de jonas_rudd.famille} à {lieu:z04_chapelle_pre}. C'est sa fille, venue avec une seule lettre, datée de {g:annee-33} : « Je redescends au printemps. »",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_04",
+ "lieux": [
+  "z04_chapelle_pre",
+  "z04_meules_carriere",
+  "b_clairebrume"
+ ],
+ "personnages": [
+  "abel",
+  "fille_rudd"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c1.3"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 45,
+  "trajet": "à pied, de la chapelle à la carrière et retour, un peu plus d'un kilomètre de pente boisée"
+ },
+ "sources": [
+  "bible, section 7, 1.3 (la tombe nettoyée) et préparation P5 (il empruntera ce nom en ville) ; section 3 (les années parlent, et se dépensent) ; section 2 (« tu m'as jamais demandé d'où je venais »)",
+  "carte : z04_chapelle_pre ; z04_meules_carriere (« meules à demi détachées, l'une fendue, coins de fer abandonnés »)"
+ ],
+ "a_verifier": [
+  "Mandats postaux en 1893 et 1911 : forme du talon, durée de validité (un mandat jamais touché).",
+  "La carte place la zone en automne alors que le chapitre 1 se joue au printemps de l'histoire."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La fille {de jonas_rudd.famille} : une quarantaine d'années, tailleur de ville usé, souliers abîmés .",
+   "fait_quand": "On voit à trente mètres qu'elle n'est pas d'ici."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La meule fendue soulevable à la carrière, la croix à deux états, le bivouac sous le perron.",
+   "fait_quand": "La meule se reconnaît sans indication parmi les autres."
+  },
+  {
+   "metier": "animation",
+   "quoi": "{abel} fait levier sous une meule (deux essais, une main au genou) ; redresse une croix.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La lettre, le mandat rempli, la boîte rouillée.",
+   "fait_quand": "Le nom et la date se lisent en gros plan."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Voir qui a couché la croix.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z04_chapelle_pre",
+   "rayon_m": 60,
+   "detail": "Le joueur revient à la chapelle après avoir redressé la croix : elle est dans l'herbe, posée à plat, pas cassée.",
+   "si": {
+    "fait": "dp.c1.3"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "trace",
+    "quoi": "La croix couchée avec soin ; autour, des talons étroits de souliers de ville.",
+    "depuis": "le sentier de la chapelle",
+    "portee_m": 40
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Un petit feu au soir sous le perron de la chapelle.",
+    "depuis": "{lieu:z04_corniche_guetteur}",
+    "portee_m": 900
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Au magasin : une femme de la ville a demandé où l'on met les gens qui n'ont pas de famille.",
+    "depuis": "{lieu:b_clairebrume}"
+   }
+  ],
+  "ce_qui_se_passe": "1. Les talons mènent au perron, où une femme d'une quarantaine d'années chauffe du café dans une boîte de conserve.\n2. Elle montre la lettre et demande ce que son père a fait de ses printemps. {abel} répond en parlant de martres.\n3. Elle demande où il gardait ses affaires. {abel} se rappelle « sous la meule fendue ». Elle a les pieds en sang dans ses souliers : il y va seul.\n4. À la carrière, trouver la bonne meule (une seule est fendue et ses coins de fer sont limés) et la soulever au levier.\n5. Dans une boîte rouillée : douze cartouches, un bouton de corne et un mandat de cinq dollars à son nom à elle, daté de {g:annee-15}, jamais posté.\n6. Au retour, choisir ce qu'on lui met dans la main.",
+  "issues": [
+   {
+    "id": "mandat",
+    "titre": "Le mandat",
+    "comment": "Lui donner la boîte telle qu'on l'a trouvée.",
+    "effets": [
+     {
+      "ecrit": "mb_rudd",
+      "valeur": "mandat"
+     }
+    ],
+    "prix": "Elle apprend en même temps qu'il a pensé à elle et qu'il ne l'a pas envoyé.",
+    "suites": [
+     {
+      "ou": "dp.z04.rudd",
+      "quoi": "Elle part sans redresser la croix. Au passage suivant, la croix est debout ; rien ne dit par qui."
+     }
+    ],
+    "phrase_abel": "C'est à ton nom."
+   },
+   {
+    "id": "castor",
+    "titre": "La première peau",
+    "comment": "Sortir du ballot l'année {g:annee_montee}, le castor dont {jonas_rudd.famille} a ri, et la lui donner, avec ou sans la boîte.",
+    "effets": [
+     {
+      "ecrit": "mb_rudd",
+      "valeur": "castor"
+     },
+     {
+      "objet": "peau_1906",
+      "etat": "donnée",
+      "chez": "fille_rudd"
+     }
+    ],
+    "prix": "Une année de la dot passe à la fille d'un autre ; le camp ne la propose plus.",
+    "suites": [
+     {
+      "ou": "dp.z04.rudd",
+      "quoi": "Au passage suivant à {lieu:b_clairebrume}, le castor est cloué à la porte du magasin, sans étiquette : elle l'a vendu deux dollars pour payer le car."
+     }
+    ],
+    "phrase_abel": "Il a ri, en la voyant."
+   },
+   {
+    "id": "tu",
+    "titre": "« Il t'a pas nommée. »",
+    "comment": "Garder le mandat dans la boîte à tabac, avec ses propres lettres, et ne rien montrer.",
+    "effets": [
+     {
+      "ecrit": "mb_rudd",
+      "valeur": "tu"
+     }
+    ],
+    "prix": "Elle redescend en croyant qu'elle n'a jamais compté. {abel} porte avec ses lettres un papier qu'il ne relit pas.",
+    "suites": [
+     {
+      "ou": "dp.z04.rudd",
+      "quoi": "La croix reste couchée. Au camp, en ouvrant la boîte à tabac, le mandat est sur le dessus, une fois."
+     }
+    ],
+    "phrase_abel": "Il t'a pas nommée."
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne va pas voir",
+    "comment": "Passer devant la croix couchée, ou quitter la femme avant la carrière.",
+    "effets": [],
+    "prix": "Elle attend deux jours et s'en va.",
+    "suites": [
+     {
+      "ou": "dp.z04.rudd",
+      "quoi": "La croix est dans l'herbe ; le joueur peut la redresser, sans rien de plus."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "castor_parti",
+    "si": {
+     "fait": "dp.c2.7"
+    },
+    "quoi": "Après le grain, si le castor est sorti du ballot ou a pris l'eau : l'issue « La première peau » n'est offerte que s'il est encore là, abîmé ou non. Aucune autre année ne le remplace : c'est celle-là ou rien (le format ne sait pas tester la présence d'une peau : à faire en programme)."
+   }
+  ],
+  "echec": "Aucun. La boîte reste sous la meule tant qu'on ne l'a pas prise.",
+  "recompense": "Du café sans sucre. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable mb_rudd et l'état de la croix.",
+   "Demande ouverte au lot ch2 : si le castor a été donné, le grain (2.7) ne peut plus le proposer."
+  ],
+  "a_transmettre": [
+   {
+    "a": "dp.c2.7",
+    "quoi": "Si mb_rudd vaut « castor », peau_1906 n'est plus au ballot : la valeur par défaut de grain_annee est à revoir."
+   }
+  ],
+  "sauvegarde": "Deux reprises : au perron, et la boîte en main."
+ }
+}

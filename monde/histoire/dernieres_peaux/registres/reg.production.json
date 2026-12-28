@@ -1,0 +1,2009 @@
+{
+ "format": 1,
+ "id": "reg.production",
+ "niveau": "registre",
+ "sorte": "registre_production",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les besoins de production",
+ "resume": "Tout ce que l'histoire demande de fabriquer : modèles, tenues, accessoires, animations, voix, sons, musique, effets, décors, interface, code. Un besoin est défini ici une fois et cité partout par son identifiant.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Ajouter les besoins de chaque lot par demande.",
+  "Rapprocher du catalogue de monde/ à mesure qu'il se remplit."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "contenu": {
+  "note": "« pour » : les fichiers qui citent le besoin. « catalogue » : la fiche de monde/catalogue/ dont on part, quand elle existe ; rien n'est recopié de monde/. « iterations » : passes faites (règle des quatre passes du projet). Ce registre ne couvre encore que l'échantillon.",
+  "entrees": [
+   {
+    "id": "acc_appat_carcasse",
+    "sorte": "accessoire",
+    "quoi": "Carcasse de lièvre ouverte, saupoudrée de blanc",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e2",
+     "dp.p.2.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_cahier_releves",
+    "sorte": "accessoire",
+    "quoi": "Cahier des relevés de la {lieu:z01_station_neiges} : sept colonnes, trois semaines de la même encre ; état à deux écritures",
+    "metier": "accessoires",
+    "pour": [
+     "dp.z01.releve",
+     "dp.z01.releve.e2.m1",
+     "dp.z01.releve.e3.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_carabine",
+    "sorte": "accessoire",
+    "quoi": "Carabine à levier .30-30 {de abel}, acier blanchi au pontet",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts.",
+    "catalogue": "monde/catalogue/arme/carabine_levier.json",
+    "note": "Un modèle de base existe au catalogue : partir de lui."
+   },
+   {
+    "id": "acc_epouvantails",
+    "sorte": "accessoire",
+    "quoi": "Trois manteaux bourrés de paille, à clouer sur des traverses de pylône",
+    "metier": "accessoires",
+    "pour": [
+     "dp.z01.crane",
+     "dp.z01.crane.e1",
+     "dp.z01.crane.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_fusil_sligh",
+    "sorte": "accessoire",
+    "quoi": "Fusil à un coup des {virgil_sligh.famille}, fût fendu cerclé de fil de fer",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts.",
+    "catalogue": "monde/catalogue/arme/fusil_un_coup.json",
+    "note": "Un modèle de base existe au catalogue : partir de lui."
+   },
+   {
+    "id": "acc_gaffe_glace",
+    "sorte": "accessoire",
+    "quoi": "Gaffe à glace, deux mètres, croc de fer",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_latte_encoches",
+    "sorte": "accessoire",
+    "quoi": "Latte de petit bois à six états d'encoches",
+    "metier": "accessoires",
+    "pour": [
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1",
+     "dp.z01.releve.e3.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_noeud_toby",
+    "sorte": "accessoire",
+    "quoi": "Deux nœuds de lien de piège : celui {de toby_harlan} (deux tours, une boucle), celui {de abel} (un tour, deux demi-clefs)",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_paquets_peaux",
+    "sorte": "accessoire",
+    "quoi": "Paquet de six peaux fraîches liées ; deux exemplaires",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_perche_neige",
+    "sorte": "accessoire",
+    "quoi": "Perche à neige de dix pieds, bandes noires et blanches, chiffres au pochoir ; avec et sans givre",
+    "metier": "accessoires",
+    "pour": [
+     "dp.z01.releve",
+     "dp.z01.releve.e1",
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e3",
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_piege_martre",
+    "sorte": "accessoire",
+    "quoi": "Piège à mâchoires n° 1, chaîne, perche ; niche de branches (deux factures : {abel}, {toby_harlan}) ; états tendu, pris, fermé à vide",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1",
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_planche_peaux",
+    "sorte": "accessoire",
+    "quoi": "Planche à peaux de martre, grise, creux de paume usé dans le bois",
+    "metier": "accessoires",
+    "pour": [
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_raquettes",
+    "sorte": "accessoire",
+    "quoi": "Raquettes « pattes d'ours » {de abel} ; raquettes étroites {de toby_harlan}",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_traineau_kittredge",
+    "sorte": "accessoire",
+    "quoi": "Traîneau à bras et sangle d'homme",
+    "metier": "accessoires",
+    "pour": [
+     "lieu.refuge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_traineau_sligh",
+    "sorte": "accessoire",
+    "quoi": "Traîneau de bois des {virgil_sligh.famille}, corde de trait, patin droit usé",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e4.m1",
+     "dp.p.2.e5"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "acc_tuque_rouge",
+    "sorte": "accessoire",
+    "quoi": "Tuque de laine rouge {de dewey_sligh.complet}, qui peut tomber",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.2.e4",
+     "dp.p.2.e4.m1",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+   },
+   {
+    "id": "anim_abel_cartouche",
+    "sorte": "animation",
+    "quoi": "{abel} sort une cartouche de sa poche, la regarde, la remet",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e6.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "une cartouche"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_charge_paquet",
+    "sorte": "animation",
+    "quoi": "{abel} soulève un paquet de peaux par son lien et le pose sur l'épaule",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "accroupi",
+     "fin": "debout, paquet sur l'épaule",
+     "accessoires": [
+      "un paquet de peaux"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_chausse_raquettes",
+    "sorte": "animation",
+    "quoi": "{abel} chausse ses raquettes assis, serre une lanière aux dents",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 9.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis sur un banc",
+     "fin": "debout",
+     "accessoires": [
+      "raquettes",
+      "lanières"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_coup_crosse",
+    "sorte": "animation",
+    "quoi": "{abel} : un pas de côté, un coup de crosse, une fois",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "perso.abel",
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 0.8,
+     "boucle": false,
+     "acteurs": 2,
+     "depart": "debout, arme basse",
+     "fin": "debout, arme basse ; l'autre assis au sol",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_desarme",
+    "sorte": "animation",
+    "quoi": "{abel} prend un fusil à un homme qui le tient en joue (animation à deux, une demi-seconde)",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "dp.z01.crane.e2.m2",
+     "perso.abel",
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 0.5,
+     "boucle": false,
+     "acteurs": 2,
+     "depart": "debout, mains visibles",
+     "fin": "debout, fusil contre la hanche ; l'autre mains ouvertes",
+     "accessoires": [
+      "fusil de l'autre"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_detache_mule",
+    "sorte": "animation",
+    "quoi": "{abel} défait une longe d'une main ; claque sur la croupe",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 2,
+     "depart": "debout près de la mule",
+     "fin": "debout, longe en main",
+     "accessoires": [
+      "longe",
+      "anneau"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_ecoute",
+    "sorte": "animation",
+    "quoi": "{abel} s'arrête, ôte un rabat, plisse les yeux",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e4.m1",
+     "dp.z01.crane.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "marche ou arrêt",
+     "fin": "arrêt"
+    }
+   },
+   {
+    "id": "anim_abel_ecrit_crayon",
+    "sorte": "animation",
+    "quoi": "{abel} écrit des chiffres au crayon, lentement, debout penché sur une table",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e3.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 14.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout penché",
+     "fin": "debout",
+     "accessoires": [
+      "crayon",
+      "cahier",
+      "table"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_epaule_tire",
+    "sorte": "animation",
+    "quoi": "{abel} épaule la carabine et tire, sans hâte",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.6,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout, arme en bandoulière ou en main",
+     "fin": "debout, arme épaulée puis basse",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_essaie_piege",
+    "sorte": "animation",
+    "quoi": "{abel} accroupi essaie la palette d'un piège du pouce ; se relève une main au genou",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e3.m3"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout, une main au genou pour se relever",
+     "accessoires": [
+      "piège"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_frappe_porte",
+    "sorte": "animation",
+    "quoi": "{abel} frappe du plat de la main, attend",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "porte"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_lit_perche",
+    "sorte": "animation",
+    "quoi": "{abel} casse le givre du pouce et lit une graduation",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "perche"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_lit_trace",
+    "sorte": "animation",
+    "quoi": "{abel} s'accroupit sur une trace, la touche, regarde le long de la piste",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e2.m1",
+     "dp.p.2.e3.m1",
+     "dp.p.2.e4.m1",
+     "dp.z01.releve.e1.m1",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "accroupi puis debout"
+    }
+   },
+   {
+    "id": "anim_abel_main_planche",
+    "sorte": "animation",
+    "quoi": "{abel} décroche une planche, y pose la main gauche à plat, la raccroche",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 7.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout face au mur",
+     "fin": "debout face au mur",
+     "accessoires": [
+      "planche à peaux",
+      "clou"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_marche_courbe",
+    "sorte": "animation",
+    "quoi": "{abel} marche courbé, une main en avant",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e3.m1",
+     "dp.z01.crane.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.2,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle"
+    }
+   },
+   {
+    "id": "anim_abel_marche_glace",
+    "sorte": "animation",
+    "quoi": "{abel} marche à pas courts sur la glace vive, bras un peu écartés",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.1,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle"
+    }
+   },
+   {
+    "id": "anim_abel_ote_raquettes",
+    "sorte": "animation",
+    "quoi": "{abel} défait ses raquettes debout et les plante dans la neige",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout, raquettes plantées",
+     "accessoires": [
+      "raquettes"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_prend_carabine",
+    "sorte": "animation",
+    "quoi": "{abel} décroche la carabine, entrouvre le levier, la passe en bandoulière",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout face au mur",
+     "fin": "debout, arme en bandoulière",
+     "accessoires": [
+      "carabine",
+      "clou"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_raquettes",
+    "sorte": "animation",
+    "quoi": "{abel} marche en raquettes, ballot ou non, sur neige profonde et sur croûte",
+    "metier": "animation",
+    "pour": [
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.3,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle",
+     "accessoires": [
+      "raquettes ; avec ou sans ballot"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_recouvre_neige",
+    "sorte": "animation",
+    "quoi": "{abel} pousse la neige du bord de la raquette et tasse",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "raquettes"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_releve_piege",
+    "sorte": "animation",
+    "quoi": "{abel} à genoux relève un piège pris et passe la bête à sa ceinture",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "à genoux",
+     "fin": "à genoux, bête à la ceinture",
+     "accessoires": [
+      "piège",
+      "bête"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_retend_piege",
+    "sorte": "animation",
+    "quoi": "{abel} à genoux retend un piège et refait la niche",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e4.m1",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "à genoux",
+     "fin": "à genoux ; se tient le temps que le joueur maintient",
+     "accessoires": [
+      "piège",
+      "branches"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_souffle_court",
+    "sorte": "animation",
+    "quoi": "{abel} s'arrête dans une montée, une main sur la cuisse",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "marche en montée",
+     "fin": "arrêt, main sur la cuisse ; reprend au gré du joueur"
+    }
+   },
+   {
+    "id": "anim_abel_taille_latte",
+    "sorte": "animation",
+    "quoi": "{abel} taille une encoche au couteau dans une latte",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout ou assis",
+     "fin": "le même ; se répète par encoche",
+     "accessoires": [
+      "couteau",
+      "latte"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_vide_fusil",
+    "sorte": "animation",
+    "quoi": "{abel} ouvre la culasse d'un fusil à un coup, ôte la cartouche ; rend l'arme par le canon, ou la lance à plat",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout, fusil contre la hanche",
+     "fin": "debout, fusil tendu par le canon ou lancé à plat",
+     "accessoires": [
+      "fusil à un coup",
+      "cartouche"
+     ]
+    }
+   },
+   {
+    "id": "anim_benne_balance",
+    "sorte": "animation",
+    "quoi": "Benne de fer mue par à-coups par son câble",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane",
+     "dp.z01.crane.e1",
+     "dp.z01.crane.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": true,
+     "acteurs": 0,
+     "depart": "—",
+     "fin": "— ; à-coups irréguliers, trois variantes",
+     "accessoires": [
+      "benne",
+      "câble"
+     ]
+    }
+   },
+   {
+    "id": "anim_chute_glace",
+    "sorte": "animation",
+    "quoi": "Un homme tombe assis sur la glace, les mains au visage",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "assis, mains au visage"
+    }
+   },
+   {
+    "id": "anim_crane_assis",
+    "sorte": "animation",
+    "quoi": "{silas_crane.famille} assis contre la poulie, qui parle à la benne",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 8.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "assis contre la poulie",
+     "fin": "le même"
+    }
+   },
+   {
+    "id": "anim_crane_fenetre",
+    "sorte": "animation",
+    "quoi": "{silas_crane.famille} au guet à la fenêtre, fusil sur un sac de sable ; tire",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 25.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout à la fenêtre",
+     "fin": "le même ; variante tir de 2 s",
+     "accessoires": [
+      "fusil",
+      "sac de sable"
+     ]
+    }
+   },
+   {
+    "id": "anim_crane_manivelle",
+    "sorte": "animation",
+    "quoi": "{silas_crane.famille} tourne une manivelle à deux mains, de dos",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 12.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout de dos",
+     "fin": "le même",
+     "accessoires": [
+      "manivelle"
+     ]
+    }
+   },
+   {
+    "id": "anim_finch_poele",
+    "sorte": "animation",
+    "quoi": "{lowell_finch.famille} charge et tisonne un poêle, de dos ; se retourne une fois",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.releve.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 20.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "accroupi de dos",
+     "fin": "le même ; variante : se retourne en 2 s",
+     "accessoires": [
+      "bûche",
+      "tisonnier",
+      "poêle"
+     ]
+    }
+   },
+   {
+    "id": "anim_mule_menee",
+    "sorte": "animation",
+    "quoi": "Mule bâtée menée à la longe, en descente ; au petit trot, seule",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1",
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.1,
+     "boucle": true,
+     "acteurs": 2,
+     "depart": "cycle au pas en descente",
+     "fin": "cycle ; variante petit trot seule",
+     "accessoires": [
+      "longe",
+      "bât"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_charge_gaffe",
+    "sorte": "animation",
+    "quoi": "Un homme lourd charge, la gaffe haute : un seul élan",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.8,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "élan fini, gaffe basse",
+     "accessoires": [
+      "gaffe"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_en_joue",
+    "sorte": "animation",
+    "quoi": "Un homme lâche une corde, prend son fusil à deux mains, met en joue ; tire, recharge",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "tire à la corde",
+     "fin": "en joue ; variantes tir et rechargement (20 s)",
+     "accessoires": [
+      "corde",
+      "fusil"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_fuite_glace",
+    "sorte": "animation",
+    "quoi": "Course sur glace avec glissades et une chute",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle ; une chute de 1,5 s"
+    }
+   },
+   {
+    "id": "anim_sligh_recul",
+    "sorte": "animation",
+    "quoi": "Un homme désarmé : mains ouvertes, un pas en arrière",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.2,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "en joue, sans arme",
+     "fin": "un pas en arrière, mains ouvertes"
+    }
+   },
+   {
+    "id": "anim_sligh_traineau",
+    "sorte": "animation",
+    "quoi": "Deux hommes tirent un traîneau à la corde, un troisième pousse ; à-coups",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e4.m1",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.4,
+     "boucle": true,
+     "acteurs": 3,
+     "depart": "cycle",
+     "fin": "cycle ; un à-coup par cycle",
+     "accessoires": [
+      "traîneau",
+      "corde"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_guette",
+    "sorte": "animation",
+    "quoi": "Un homme s'arrête de tirer, se retourne, la corde à la main",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "tire à la corde",
+     "fin": "arrêté, tourné, corde en main",
+     "accessoires": [
+      "corde"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_cede",
+    "sorte": "animation",
+    "quoi": "Un homme défait un paquet du traîneau du pied, le pousse, tend la main",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout mains ouvertes",
+     "fin": "debout, main tendue",
+     "accessoires": [
+      "paquet de peaux",
+      "traîneau"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_mains_levees",
+    "sorte": "animation",
+    "quoi": "Un homme immobile, puis les mains à hauteur des épaules",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout immobile (attente en boucle)",
+     "fin": "mains à hauteur des épaules"
+    }
+   },
+   {
+    "id": "anim_sligh_attend",
+    "sorte": "animation",
+    "quoi": "Un homme garde la corde et souffle dans ses mains",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "le même",
+     "accessoires": [
+      "corde"
+     ]
+    }
+   },
+   {
+    "id": "anim_sligh_contourne",
+    "sorte": "animation",
+    "quoi": "Un garçon de dix-neuf ans crie et passe derrière le traîneau ; y reste, une main sur les paquets",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "pousse le traîneau",
+     "fin": "derrière le traîneau, une main sur les paquets (attente en boucle)",
+     "accessoires": [
+      "traîneau"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_suit_glace",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} marche sur la glace, carabine basse, et s'arrête net",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.1,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle ; arrêt net en 0,5 s",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_remet_moufle",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} remet sa moufle, regarde au loin",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "un genou en terre",
+     "fin": "debout",
+     "accessoires": [
+      "moufle"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_tire_haut",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} tire une fois, trop haut, et reste à genoux",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.2,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "un genou en terre, épaulé",
+     "fin": "le même, arme basse",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_fige",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} immobile, le regard à hauteur de mains",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "le même",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_compte_peaux",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} penché sur le traîneau compte les peaux du doigt et regarde ses nœuds",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "penché",
+     "fin": "le même",
+     "accessoires": [
+      "traîneau",
+      "paquets"
+     ]
+    }
+   },
+   {
+    "id": "anim_crane_court_fusil",
+    "sorte": "animation",
+    "quoi": "{silas_crane.famille} lâche la manivelle et court à son fusil",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.8,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "de dos à la manivelle",
+     "fin": "debout, fusil en main, tourné vers l'échelle",
+     "accessoires": [
+      "fusil"
+     ]
+    }
+   },
+   {
+    "id": "anim_mule_attachee",
+    "sorte": "animation",
+    "quoi": "Mule attachée qui tire sur sa longe, oreilles mobiles ; brait",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "le même ; variante : brait",
+     "accessoires": [
+      "longe",
+      "anneau",
+      "bât"
+     ]
+    }
+   },
+   {
+    "id": "anim_mule_barre",
+    "sorte": "animation",
+    "quoi": "Mule débâtée à la barre d'attache",
+    "metier": "animation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 8.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "le même",
+     "accessoires": [
+      "barre d'attache"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_epaule",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} ôte une moufle, met un genou en terre, épaule ; ses mains ne sont pas sûres",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 2.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "un genou en terre, épaulé",
+     "accessoires": [
+      "moufle",
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_noue",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} noue un lien de piège mains nues, de dos",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e3.m1",
+     "dp.p.2.e3.m3",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "à genoux de dos",
+     "fin": "le même",
+     "accessoires": [
+      "lien",
+      "piège"
+     ]
+    }
+   },
+   {
+    "id": "anim_toby_sursaut",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} se retourne sur un genou, carabine à mi-hauteur ; la pose contre un tronc en parlant",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e3.m3",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "anim": {
+     "duree_s": 1.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "à genoux de dos",
+     "fin": "sur un genou, tourné, arme à mi-hauteur",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "code_automates",
+    "sorte": "code",
+    "quoi": "Moteur d'automates de personnages et de bêtes (moments de sorte « comportement »)",
+    "metier": "programmation",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "code_etats_lieux",
+    "sorte": "code",
+    "quoi": "Choix de l'état d'un lieu et de la place d'un personnage d'après les variables",
+    "metier": "programmation",
+    "pour": [
+     "lieu.refuge",
+     "sys.sauvegarde"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "code_mains",
+    "sorte": "code",
+    "quoi": "Système « les mains d'en bas »",
+    "metier": "programmation",
+    "pour": [
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "code_piste",
+    "sorte": "code",
+    "quoi": "Système « la piste et le piège »",
+    "metier": "programmation",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "sys.piste_pieges"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "code_sauvegarde",
+    "sorte": "code",
+    "quoi": "Sauvegarde et reprise",
+    "metier": "programmation",
+    "pour": [
+     "sys.sauvegarde"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "code_script_glace",
+    "sorte": "code",
+    "quoi": "Script de dp.p.2.e5",
+    "metier": "programmation",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e5.m1",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas de test des fiches qui le citent passent."
+   },
+   {
+    "id": "dec_camp_toby",
+    "sorte": "decor",
+    "quoi": "Bivouac sous les pins couchés : feu, gamelle, claie",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e3",
+     "dp.p.2.e3.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "dec_glace_lac",
+    "sorte": "decor",
+    "quoi": "Zone de jeu sur la glace du lac : glace vive, neige soufflée, fissure",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e5",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "dec_ligne_pieges",
+    "sorte": "decor",
+    "quoi": "Pose des quatorze pièges de la ligne du lac et de leurs entailles",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e1",
+     "dp.p.2.e4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "dec_lit_refuge",
+    "sorte": "decor",
+    "quoi": "Lit de camp défait, couvertures, cuvette ; état replié",
+    "metier": "décors",
+    "pour": [
+     "lieu.refuge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "dec_station_haute",
+    "sorte": "decor",
+    "quoi": "Intérieur de la station haute de l'{lieu:z01_telepherique_minerai} : paillasse, manivelle, carte aux croix",
+    "metier": "décors",
+    "pour": [
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "dec_station_interieur",
+    "sorte": "decor",
+    "quoi": "Intérieur de la {lieu:z01_station_neiges} : poêle, table, baromètre, calendrier barré",
+    "metier": "décors",
+    "pour": [
+     "dp.z01.releve.e2",
+     "dp.z01.releve.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+   },
+   {
+    "id": "fx_corbeaux",
+    "sorte": "effet",
+    "quoi": "Vol de corbeaux qui tournent sans se poser",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e2",
+     "dp.p.2.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+   },
+   {
+    "id": "fx_fumee_bivouac",
+    "sorte": "effet",
+    "quoi": "Fil de fumée d'un petit feu, visible à quatre cents mètres",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e3"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+   },
+   {
+    "id": "fx_fumee_cabane",
+    "sorte": "effet",
+    "quoi": "Fumée de poêle au-dessus de la cabane {de abel}, visible à neuf cents mètres",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+   },
+   {
+    "id": "fx_traces_neige",
+    "sorte": "effet",
+    "quoi": "Traces dans la neige : celles du joueur, qui restent pendant la séquence ; traces d'histoire posées, à trois âges",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e4",
+     "dp.p.2.e4.m1",
+     "dp.z01.releve.e1.m1",
+     "sys.piste_pieges"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+   },
+   {
+    "id": "ihm_choix_parole",
+    "sorte": "interface",
+    "quoi": "Lignes de choix de parole",
+    "metier": "interface",
+    "pour": [
+     "dp.p.2.e3.m2",
+     "dp.p.2.e5.m3",
+     "dp.z01.releve.e2.m1",
+     "ihm.choix_parole"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche d'interface."
+   },
+   {
+    "id": "ihm_invite_geste",
+    "sorte": "interface",
+    "quoi": "Pictogramme de touche, sans mot",
+    "metier": "interface",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "ihm.phrase"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche d'interface."
+   },
+   {
+    "id": "ihm_phrase",
+    "sorte": "interface",
+    "quoi": "Ligne de la phrase {de abel} ; écran de pause",
+    "metier": "interface",
+    "pour": [
+     "ihm.phrase"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche d'interface."
+   },
+   {
+    "id": "mod_abel",
+    "sorte": "modele",
+    "quoi": "{abel} : corps, visage, mains",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e3.m3",
+     "dp.p.2.e6.m2",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+   },
+   {
+    "id": "mod_chiens_morts",
+    "sorte": "modele",
+    "quoi": "Deux chiens de traîneau morts, raides, sans blessure",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.2.e2",
+     "dp.p.2.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles.",
+    "catalogue": "monde/catalogue/animal/chien.json",
+    "note": "Un modèle de base existe au catalogue : partir de lui."
+   },
+   {
+    "id": "mod_crane",
+    "sorte": "modele",
+    "quoi": "{silas_crane.complet} : soixante ans, maigre, barbe jaune",
+    "metier": "personnages",
+    "pour": [
+     "dp.z01.crane",
+     "dp.z01.crane.e2",
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+   },
+   {
+    "id": "mod_finch",
+    "sorte": "modele",
+    "quoi": "{lowell_finch.complet} : {lowell_finch.age:lettres} ans, une barbe qui ne vient pas",
+    "metier": "personnages",
+    "pour": [
+     "dp.z01.releve",
+     "dp.z01.releve.e2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+   },
+   {
+    "id": "mod_freres_sligh",
+    "sorte": "modele",
+    "quoi": "{virgil_sligh}, {orrin_sligh} et {dewey_sligh.complet} : trois silhouettes distinctes à six cents mètres",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e5",
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+   },
+   {
+    "id": "mod_mule_batee",
+    "sorte": "modele",
+    "quoi": "Mule de bât du refuge, bât marqué au fer",
+    "metier": "personnages",
+    "pour": [
+     "dp.z01.crane.e1.m1",
+     "dp.z01.crane.e2",
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles.",
+    "catalogue": "monde/catalogue/animal/mule.json",
+    "note": "Un modèle de base existe au catalogue : partir de lui."
+   },
+   {
+    "id": "mod_toby",
+    "sorte": "modele",
+    "quoi": "{toby_harlan.complet} : corps, visage, mains gercées",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e3",
+     "dp.p.2.e3.m3",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+   },
+   {
+    "id": "mus_air_siffle",
+    "sorte": "musique",
+    "quoi": "L'air {que abel} sifflote : seize mesures, sifflées (préparation P3)",
+    "metier": "musique",
+    "pour": [
+     "dp.p.2.e6.m2",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Validée par l'auteur."
+   },
+   {
+    "id": "son_anemometre",
+    "sorte": "son",
+    "quoi": "Cliquetis d'anémomètre à coupelles, selon le vent",
+    "metier": "son",
+    "pour": [
+     "dp.z01.releve",
+     "dp.z01.releve.e1.m1",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "son_balle_neige",
+    "sorte": "son",
+    "quoi": "Coup de feu en montagne à deux échos ; balle dans la neige",
+    "metier": "son",
+    "pour": [
+     "dp.z01.crane.e1.m1",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "son_glace_chante",
+    "sorte": "son",
+    "quoi": "La glace du lac qui chante : notes longues, variées",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e5.m4",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "son_patin_grince",
+    "sorte": "son",
+    "quoi": "Patin de traîneau qui grince sur la glace, par à-coups",
+    "metier": "son",
+    "pour": [
+     "dp.p.2",
+     "dp.p.2.e4",
+     "dp.p.2.e4.m1",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "son_raquettes_neige",
+    "sorte": "son",
+    "quoi": "Raquettes sur croûte et sur neige profonde",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "son_ressort_piege",
+    "sorte": "son",
+    "quoi": "Ressort de piège : tension, claquement, fermeture à vide",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Audible à la portée dite, joueur immobile."
+   },
+   {
+    "id": "ten_abel_depart",
+    "sorte": "tenue",
+    "quoi": "Tenue de départ {de abel} (fiche perso.abel)",
+    "metier": "tenues",
+    "pour": [
+     "dp.p.2",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+   },
+   {
+    "id": "ten_crane",
+    "sorte": "tenue",
+    "quoi": "Trois vestes l'une sur l'autre, chapeau",
+    "metier": "tenues",
+    "pour": [
+     "dp.z01.crane.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+   },
+   {
+    "id": "ten_sligh",
+    "sorte": "tenue",
+    "quoi": "Tenues dépareillées des trois frères, trop minces pour la saison",
+    "metier": "tenues",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+   },
+   {
+    "id": "ten_toby_hiver",
+    "sorte": "tenue",
+    "quoi": "Tenue d'hiver {de toby_harlan} (fiche perso.toby_harlan)",
+    "metier": "tenues",
+    "pour": [
+     "dp.p.2.e3",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+   },
+   {
+    "id": "voix_abel",
+    "sorte": "voix",
+    "quoi": "Voix {de abel}",
+    "metier": "voix",
+    "pour": [
+     "dp.p.2.e3.m2",
+     "dp.p.2.e5.m3",
+     "dp.p.2.e6.m1",
+     "dp.z01.crane.e1.m1",
+     "dp.z01.crane.e2.m2",
+     "dp.z01.releve.e1.m1",
+     "dp.z01.releve.e2.m1",
+     "dp.z01.releve.e3.m2",
+     "ihm.phrase",
+     "perso.abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "voix_crane",
+    "sorte": "voix",
+    "quoi": "Voix {de silas_crane.complet}",
+    "metier": "voix",
+    "pour": [
+     "dp.z01.crane.e1.m1",
+     "dp.z01.crane.e2.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "voix_finch",
+    "sorte": "voix",
+    "quoi": "Voix {de lowell_finch.complet}",
+    "metier": "voix",
+    "pour": [
+     "dp.z01.releve.e2.m1",
+     "dp.z01.releve.e3.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "voix_kittredge",
+    "sorte": "voix",
+    "quoi": "Voix {de enoch_kittredge.complet}",
+    "metier": "voix",
+    "pour": [
+     "dp.z01.crane.e2.m2",
+     "dp.z01.releve.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "voix_sligh",
+    "sorte": "voix",
+    "quoi": "Voix des trois frères {virgil_sligh.famille}",
+    "metier": "voix",
+    "pour": [
+     "dp.p.2.e5.m3"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   },
+   {
+    "id": "voix_toby",
+    "sorte": "voix",
+    "quoi": "Voix {de toby_harlan.complet}",
+    "metier": "voix",
+    "pour": [
+     "dp.p.2.e3.m2",
+     "dp.p.2.e5.m3",
+     "dp.p.2.e6.m1",
+     "perso.toby_harlan"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+   }
+  ]
+ }
+}

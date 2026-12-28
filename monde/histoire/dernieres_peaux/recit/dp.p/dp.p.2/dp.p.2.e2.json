@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e2",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e2.m1"
+ ],
+ "titre": "Les chiens",
+ "resume": "Entre le troisième piège et les pins, deux chiens morts près d'une carcasse qui n'est pas un de ses appâts.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1 (P14 se repose en 1.4)."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P14"
+ ],
+ "paie": [],
+ "production": [
+  "acc_appat_carcasse",
+  "mod_chiens_morts"
+ ],
+ "duree": {
+  "min": 4,
+  "max": 6,
+  "trajet_pct": 30,
+  "trajet": "à pied, en raquettes"
+ },
+ "contenu": {
+  "objectif_joueur": "Relever ma ligne.",
+  "obligation": "à l'arrivée",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_pins_couches",
+   "rayon_m": 160,
+   "detail": "Des corbeaux tournent et ne se posent pas, à gauche de la ligne."
+  },
+  "deroule": [
+   "À quarante pas de la ligne, des corbeaux en l'air au-dessus d'un creux.",
+   "Dans le creux : une carcasse de lièvre ouverte, intacte, saupoudrée de blanc. À côté, deux chiens raides, gueule ouverte, sans blessure.",
+   "Aucune trace de bête ne repart de la carcasse.",
+   "{abel} ne touche à rien et recouvre la carcasse de neige du pied."
+  ],
+  "issues": [],
+  "variantes": [
+   {
+    "id": "passe_au_large",
+    "si": {
+     "pas_fait": "dp.p.2.e2.m1"
+    },
+    "quoi": "Si le joueur ne quitte pas la ligne, il ne voit que les corbeaux. La préparation P14 est alors posée au chapitre 1 seulement (1.4)."
+   }
+  ],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des corbeaux qui tournent sans se poser.",
+    "depuis": "le troisième piège",
+    "portee_m": 200,
+    "production": "fx_corbeaux"
+   }
+  ],
+  "reprise": "Au troisième piège.",
+  "niveau": {
+   "depart": "troisième piège",
+   "arrivee": "le creux aux chiens, 40 m à gauche de la ligne, à mi-chemin des pins",
+   "distance_m": 120,
+   "parcours": "Un creux abrité du vent, à l'écart ; la ligne continue tout droit vers les pins.",
+   "poses": [
+    "carcasse de lièvre ouverte, poudre blanche dessus, au fond du creux",
+    "deux chiens de traîneau morts, l'un à 2 m de la carcasse, l'autre à 15 m, sur la trace qui s'en éloigne",
+    "une trace de bottes d'homme, vieille de plus de dix jours, croûtée, qui arrive du sud et repart"
+   ]
+  }
+ }
+}

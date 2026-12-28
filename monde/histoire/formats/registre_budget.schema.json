@@ -1,0 +1,162 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « budget »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "total_vise_h",
+  "durees_types_min",
+  "par_chapitre",
+  "par_zone",
+  "methode"
+ ],
+ "properties": {
+  "total_vise_h": {
+   "type": "integer"
+  },
+  "durees_types_min": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "quete_secondaire",
+    "rencontre",
+    "decouverte",
+    "troc",
+    "feu_1906"
+   ],
+   "properties": {
+    "quete_secondaire": {
+     "type": "integer"
+    },
+    "rencontre": {
+     "type": "integer"
+    },
+    "decouverte": {
+     "type": "integer"
+    },
+    "troc": {
+     "type": "integer"
+    },
+    "feu_1906": {
+     "type": "integer"
+    }
+   }
+  },
+  "par_chapitre": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "chapitre",
+     "fil_principal_h",
+     "liaisons_h"
+    ],
+    "properties": {
+     "chapitre": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "fil_principal_h": {
+      "type": "number",
+      "description": "heures visées, liaisons comprises"
+     },
+     "liaisons_h": {
+      "type": "number",
+      "description": "trajets entre séquences et camps du soir : estimation, hors des durées des séquences"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "par_zone": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "zone",
+     "nom",
+     "heures",
+     "nombre"
+    ],
+    "properties": {
+     "zone": {
+      "type": "integer"
+     },
+     "nom": {
+      "type": "string",
+      "minLength": 1
+     },
+     "heures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fil_principal",
+       "quetes_secondaires",
+       "rencontres",
+       "decouvertes",
+       "activites_libres"
+      ],
+      "properties": {
+       "fil_principal": {
+        "type": "number"
+       },
+       "quetes_secondaires": {
+        "type": "number"
+       },
+       "rencontres": {
+        "type": "number"
+       },
+       "decouvertes": {
+        "type": "number"
+       },
+       "activites_libres": {
+        "type": "number"
+       }
+      },
+      "description": "heures visées par sorte de contenu"
+     },
+     "nombre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "quetes_secondaires",
+       "rencontres",
+       "decouvertes"
+      ],
+      "properties": {
+       "quetes_secondaires": {
+        "type": "integer"
+       },
+       "rencontres": {
+        "type": "integer"
+       },
+       "decouvertes": {
+        "type": "integer"
+       }
+      }
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "description": "Ce qui retient le joueur dans la zone est dit une seule fois, dans le fichier dp.zNN de la zone."
+   }
+  },
+  "methode": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

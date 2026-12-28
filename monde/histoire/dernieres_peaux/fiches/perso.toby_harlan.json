@@ -1,0 +1,394 @@
+{
+ "format": 1,
+ "id": "perso.toby_harlan",
+ "niveau": "fiche",
+ "sorte": "personnage",
+ "parent": null,
+ "enfants": [],
+ "titre": "{toby_harlan.complet}",
+ "resume": "Jeune trappeur {de lieu:trappeurs.court} qui a relevé les lignes {de abel} en le croyant perdu. Il piège mieux que lui, parle vite et s'excuse trop.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Le lot ch3 complète les stades {de lieu:trappeurs.court}."
+ ],
+ "relu_par": [],
+ "auteur": "personnages",
+ "lieux": [
+  "z01_pins_couches",
+  "lac_gele",
+  "cabane_abel",
+  "h_bardeaux",
+  "cabane_haute_ligne",
+  "trappeurs"
+ ],
+ "personnages": [
+  "toby_harlan",
+  "ruth_harlan",
+  "dale_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_toby",
+  "ten_toby_hiver",
+  "voix_toby"
+ ],
+ "sources": [
+  "bible, sections 6, 7 (P2, P3, 3.9 à 3.13) et 9 (N1)"
+ ],
+ "questions": [
+  "Q02"
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Corps, visage, mains.",
+   "fait_quand": "À côté {de abel} : plus petit, plus vif ; mains gercées lisibles à 65 mm. Quatre passes.",
+   "production": [
+    "mod_toby"
+   ]
+  },
+  {
+   "metier": "tenues",
+   "quoi": "La tenue d'hiver.",
+   "fait_quand": "Les raquettes étroites laissent une trace plus étroite que celles {de abel}, mesurable au sol.",
+   "production": [
+    "ten_toby_hiver"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "La voix {de toby_harlan}.",
+   "fait_quand": "Les quatre exemples sont dits plus vite que n'importe quelle réplique {de abel}.",
+   "production": [
+    "voix_toby"
+   ]
+  }
+ ],
+ "contenu": {
+  "identite": {
+   "nom": "{toby_harlan.complet}",
+   "age": "{toby_harlan.age}",
+   "communaute": "montagnard anglophone {de lieu:trappeurs}",
+   "langue": "anglais",
+   "metier": "trappeur l'hiver, fendeur de bardeaux l'été",
+   "famille": "Sa femme {ruth_harlan}, 25 ans ; deux enfants, dont {annie_harlan}, quatre ans ; un frère, {dale_harlan}."
+  },
+  "role": "Celui qui l'a déjà remplacé, et bien. Le maître {que abel} a eu en {jonas_rudd}, à l'envers : le jeune sait mieux.",
+  "apparence": {
+   "corps": "Moyen, sec, vif ; il ne tient pas en place.",
+   "visage": "Blond roux, barbe de dix jours, les pommettes brûlées par la neige.",
+   "marques": [
+    "les mains gercées : il noue sans moufles"
+   ],
+   "de_loin": "Des raquettes étroites, une claie haute, un pas plus court et plus rapide que celui {de abel}."
+  },
+  "tenues": [
+   {
+    "quand": "prologue",
+    "pieces": [
+     "veste de toile doublée de couverture",
+     "bonnet de laine",
+     "pantalon de drap, guêtres de toile",
+     "raquettes étroites, longues",
+     "moufles de laine, souvent dans la poche"
+    ],
+    "ce_que_cela_dit": "Moins bien équipé {que abel}, et plus vite.",
+    "production": "ten_toby_hiver"
+   },
+   {
+    "quand": "chapitre 3, à {lieu:h_bardeaux}",
+    "pieces": [
+     "chemise, bretelles, tablier de cuir de fendeur"
+    ],
+    "ce_que_cela_dit": "Il fend du bardeau.",
+    "noeud": "dp.c3.9",
+    "si": {
+     "var": "n1_lignes",
+     "op": "=",
+     "valeur": "reprendre"
+    }
+   }
+  ],
+  "voix": {
+   "timbre": "clair, un peu haut",
+   "debit": "vite ; les phrases se marchent dessus",
+   "langue": "anglais, rendu en français neutre et raide",
+   "facon": "Il s'excuse avant qu'on lui reproche. Il dit les comptes : tant de peaux, tant de jours.",
+   "exemples": [
+    "J'ai tout compté. Tes pièges, les miens, c'est à part. C'est écrit, je peux te montrer.",
+    "Je peux avoir {virgil_sligh} d'ici.",
+    "Où t'as appris ça ?",
+    "À la chasse ?"
+   ],
+   "ne_dit_jamais": [
+    "qu'il piège mieux {que abel}"
+   ],
+   "distribution": "Une voix jeune qui va plus vite que sa pensée. Jamais geignarde."
+  },
+  "demarche_gestes": [
+   "Noue mains nues : deux tours, une boucle.",
+   "Se retourne tous les vingt pas quand il marche devant.",
+   "Ôte sa moufle droite avant de dire qu'il peut tirer.",
+   "Regarde les mains {de abel} après la glace, plus jamais sa figure quand il lui parle de ça."
+  ],
+  "veut": "Une maison à lui avant ses trente ans, et ne plus fendre de bardeau l'été.",
+  "limites": [
+   "Il ne vole pas : il a compté chaque peau prise sur les pièges {de abel}.",
+   "Sur la glace, il ne tire pas le premier et ne touche personne."
+  ],
+  "sait": [
+   {
+    "quoi": "abel_debout",
+    "depuis": "dp.p.2.e3"
+   },
+   {
+    "quoi": "toby_releve_lignes",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "sligh_pillent",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "mains_d_en_bas",
+    "depuis": "dp.p.2.e5"
+   },
+   {
+    "quoi": "haute_ligne",
+    "depuis": "toujours",
+    "note": "C'est sa ligne."
+   }
+  ],
+  "sait_faire": [
+   "piéger mieux {que abel}",
+   "tenir deux comptes",
+   "fendre le bardeau"
+  ],
+  "ne_sait_pas": [
+   "se taire quand il a peur",
+   "tirer sur un homme"
+  ],
+  "porte": [
+   "sa carabine",
+   "une claie, les peaux liées par paquets",
+   "un carnet de comptes dans sa poche de poitrine"
+  ],
+  "combat": "Il épaule et ses mains ne sont pas sûres. S'il tire, il manque.",
+  "ou": [
+   {
+    "quand": "P2, avant {lieu:z01_pins_couches}",
+    "lieu": "z01_pins_couches",
+    "fait": "Bivouaque sous les pins et retend la ligne."
+   },
+   {
+    "quand": "P2, après",
+    "lieu": "lac_gele",
+    "fait": "Marche avec {abel} le long de la rive.",
+    "si": {
+     "vivant": "toby_harlan"
+    }
+   },
+   {
+    "quand": "P3",
+    "lieu": "cabane_abel",
+    "fait": "Attend {que abel} parle (N1).",
+    "si": {
+     "vivant": "toby_harlan"
+    }
+   },
+   {
+    "quand": "chapitre 3, si les lignes sont reprises",
+    "lieu": "h_bardeaux",
+    "fait": "Fend du bardeau.",
+    "si": {
+     "var": "n1_lignes",
+     "op": "=",
+     "valeur": "reprendre"
+    }
+   },
+   {
+    "quand": "chapitre 3",
+    "lieu": "cabane_haute_ligne",
+    "fait": "Redescend de la haute ligne, volé de son hiver (3.12).",
+    "si": {
+     "vivant": "toby_harlan"
+    }
+   },
+   {
+    "quand": "chapitre 3 et après",
+    "lieu": "trappeurs",
+    "fait": "Chez lui, à {lieu:trappeurs.court}."
+   }
+  ],
+  "interactions": [
+   {
+    "stade": "P2, à {lieu:z01_pins_couches} (dp.p.2.e3)",
+    "de": "dp.p.2.e3",
+    "a": "dp.p.2.e3",
+    "parler": {
+     "possible": true,
+     "suite": "Le dialogue filmé dp.p.2.e3.m2."
+    },
+    "troquer": {
+     "possible": false,
+     "suite": "Rien à troquer : il rend des comptes."
+    },
+    "aider": {
+     "possible": false,
+     "suite": "Rien encore."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Carabine levée en entrant sous les pins : il épaule la sienne ; la scène se joue quand même."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Il tombe, se relève, ne rend pas le coup. Marque la soirée ; en P3 il se tient près de la porte."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "Issue « toby_tue » de dp.p.2.e3 : définitive ; question Q02 pour P3.",
+     "effets": [
+      {
+       "tue": "toby_harlan"
+      }
+     ]
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Le jeu ne le propose pas."
+    }
+   },
+   {
+    "stade": "P2, de la rive à la glace (dp.p.2.e4 à e6)",
+    "de": "dp.p.2.e4",
+    "a": "dp.p.2.e6",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "parler": {
+     "possible": true,
+     "suite": "Il nomme les {virgil_sligh.famille} ; sur la rive, il propose de tirer, et « Non. » le fait baisser."
+    },
+    "troquer": {
+     "possible": false,
+     "suite": "Non."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "Reprendre les peaux qu'il a comptées : c'est l'étape 5."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Il recule et pose sa carabine."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Comme plus haut."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "Définitif ; l'étape 6 ne se joue pas."
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Le jeu ne le propose pas."
+    }
+   },
+   {
+    "stade": "P3, à la cabane (N1)",
+    "de": "dp.p.3",
+    "a": "dp.p.3",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "parler": {
+     "possible": true,
+     "suite": "Le nœud N1 : donner, louer, reprendre."
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "« Louer » : six peaux courantes tout de suite."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "« Donner »."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Il sort ; N1 vaut « reprendre »."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Il sort ; N1 vaut « reprendre »."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "N1 vaut « reprendre » ; {ruth_harlan} et {dale_harlan} tiennent {lieu:trappeurs.court}."
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Les peaux {de toby_harlan} sont à part : le jeu ne propose pas de les prendre."
+    }
+   },
+   {
+    "stade": "chapitre 3, {lieu:h_bardeaux} et {lieu:trappeurs.court}",
+    "de": "dp.c3.9",
+    "a": "dp.c3.13",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "parler": {
+     "possible": true,
+     "suite": "Selon N1 : associé reconnaissant, fermier d'un vieux qui prend sa part, ou bûcheron amer."
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "L'ardoise de l'épicier : onze dollars."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "Dire ou taire qui a parlé de la haute ligne (3.12)."
+    },
+    "menacer": {
+     "possible": false,
+     "suite": "À {lieu:trappeurs.court}, devant les enfants, la touche ne répond pas."
+    },
+    "frapper": {
+     "possible": false,
+     "suite": "À {lieu:trappeurs.court}, non : les enfants sont là. Ailleurs, à écrire par le lot ch3."
+    },
+    "tuer": {
+     "possible": false,
+     "suite": "À {lieu:trappeurs.court}, non. Ailleurs, à écrire par le lot ch3."
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Non."
+    }
+   }
+  ],
+  "arc": "Selon N1 : associé reconnaissant, fermier d'un vieux qui prend sa part, ou bûcheron amer à {lieu:h_bardeaux}. Au chapitre 3 il redescend de la haute ligne, volé de son hiver par un homme à qui {abel} a décrit le chemin.",
+  "derniere_apparition": "Chapitre 3, quand il redescend de la haute ligne et que sa fille se cache de lui. Épilogue : une peau de martre arrive par la poste pour « la demoiselle », ou un mandat de onze dollars, ou rien.",
+  "si_tue": {
+   "quoi": "{ruth_harlan} tient le camp avec {dale_harlan} ; les scènes {de lieu:trappeurs.court} se jouent sans homme qui rentre, et c'est {ruth_harlan} qui dit à {abel} qu'il n'a plus de maison là-haut.",
+   "remplacant": "ruth_harlan",
+   "nouvelle": "{enoch_kittredge.famille} le trouve ; {ruth_harlan} l'apprend par lui."
+  },
+  "consignes_modele": [
+   "Plus petit {que abel} d'une demi-tête.",
+   "Les mains nues et gercées, visibles en gros plan."
+  ],
+  "animations": [
+   "anim_toby_noue",
+   "anim_toby_sursaut",
+   "anim_toby_epaule"
+  ]
+ }
+}

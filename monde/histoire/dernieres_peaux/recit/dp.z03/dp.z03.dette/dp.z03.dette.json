@@ -1,0 +1,172 @@
+{
+ "format": 1,
+ "id": "dp.z03.dette",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z03",
+ "enfants": [],
+ "titre": "La corde {de jonas_rudd}",
+ "resume": "Le fendeur de la souche reconnaît « le Français {de jonas_rudd} ». {jonas_rudd} lui devait une corde de bardeaux pour un départoir cassé. {abel} ne peut pas entendre ça et passer son chemin.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_03",
+ "lieux": [
+  "z03_souche_maison",
+  "h_bardeaux"
+ ],
+ "personnages": [
+  "abel",
+  "obed_pettigrew",
+  "jonas_rudd"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.10"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 18,
+  "max": 22,
+  "trajet_pct": 20,
+  "trajet": "à pied, cinq cents mètres depuis le camp des fendeurs"
+ },
+ "sources": [
+  "monde/zones/03_foret_des_geants (maison-souche, piles de bardeaux)",
+  "bible, section 2 (il ne supporte pas de devoir) et séquence 3.9 (« son Français »)"
+ ],
+ "a_verifier": [
+  "Un bois de séquoia qu'on fend au départoir en bardeaux : technique et gestes à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le fendeur, soixante-dix ans, et son chat.",
+   "fait_quand": "Il se lit comme un homme qui parle peu avant d'avoir ouvert la bouche."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La souche habitée, le billot, les cordes de bardeaux, l'intérieur à une tasse de trop.",
+   "fait_quand": "La porte et le carreau se voient du chemin."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Fendre au départoir et au maillet, mal puis mieux, avec la main abîmée.",
+   "fait_quand": "Quatre passes au moins ; les deux doigts raccourcis se voient."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Ne pas rester devoir.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z03_souche_maison",
+   "rayon_m": 60,
+   "detail": "Le fendeur, sans lever les yeux : « Tu marches toujours comme lui. »",
+   "si": {
+    "fait": "dp.c2.10"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une souche large comme une pièce, avec une porte, un carreau et un tuyau qui fume.",
+    "depuis": "le chemin du camp",
+    "portee_m": 80
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des coups de maillet réguliers, un bois qui s'ouvre droit.",
+    "depuis": "le camp des fendeurs",
+    "portee_m": 500
+   }
+  ],
+  "ce_qui_se_passe": "1. Une porte dans une souche, un chat, un vieux qui fend. Il sait qui est là : le Français {de jonas_rudd}.\n2. En {g:annee-14}, {jonas_rudd} a cassé son départoir et promis une corde de bardeaux au printemps. Des printemps ont passé, puis {jonas_rudd}.\n3. {abel} demande où est la bille. Il fend mal : la lame part de travers. Il compte ses bardeaux à voix haute, les ratés aussi.\n4. Au café, le vieux parle {de jonas_rudd} sans qu'on le lui demande : il ne demandait jamais aux gens d'où ils venaient.\n5. La corde finie, payée ou refusée.",
+  "issues": [
+   {
+    "id": "fendue",
+    "titre": "Fendre la corde",
+    "comment": "Aller au bout du tas ; la lame obéit vers la fin si le joueur suit le fil du bois.",
+    "effets": [
+     {
+      "ecrit": "fg_dette",
+      "valeur": "fendue"
+     }
+    ],
+    "prix": "Une journée entière, avec une main dont deux doigts n'ont plus de bout.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Quand il repasse, un rang de bardeaux neufs sur la souche est posé de travers : les siens. Le vieux les a gardés."
+     }
+    ],
+    "phrase_abel": "Il fendait mieux que ça."
+   },
+   {
+    "id": "payee",
+    "titre": "Payer en peaux",
+    "comment": "Poser les peaux sur le billot et ne pas reprendre.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 3
+    },
+    "effets": [
+     {
+      "ecrit": "fg_dette",
+      "valeur": "payee"
+     }
+    ],
+    "prix": "Trois peaux, le triple de la corde. « {jonas_rudd} payait pas. Toi, tu paies trop. »",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Le vieux a fait un col de martre à son chat, ou à peu près."
+     }
+    ]
+   },
+   {
+    "id": "refusee",
+    "titre": "Ce n'est pas sa dette",
+    "comment": "Le dire et s'en aller.",
+    "effets": [
+     {
+      "ecrit": "fg_dette",
+      "valeur": "refusee"
+     }
+    ],
+    "prix": "Il s'en va en devant quelque chose. Au camp suivant, il se relève deux fois.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "La porte de la souche reste fermée, le chat seul dehors."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "croix_redressee",
+    "si": {
+     "fait": "dp.c1.3"
+    },
+    "quoi": "Au café, {abel} dit seulement : « J'ai redressé sa croix. » Le vieux boit, et remplit les deux tasses."
+   }
+  ],
+  "recompense": "L'alêne à lacer {de jonas_rudd}, gardée sur une planche : « Il l'avait laissée. Elle est à toi ou à personne. »",
+  "echec": "Un bardeau raté ne coûte que du bois ; le tas se finit à la vitesse qu'il faut."
+ }
+}

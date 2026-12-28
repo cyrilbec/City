@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "id": "dp.z02.roue",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z02",
+ "enfants": [],
+ "titre": "La roue et le fumoir",
+ "resume": "Une roue à poissons prend le saumon à l'embouchure ; au fumoir, plus haut, la vieille n'a plus rien à pendre, ni pour elle ni pour les veuves qu'elle nourrit. La roue est la première chose qui fait baisser la dette d'une famille au magasin.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_02",
+ "lieux": [
+  "z02_roue_poissons",
+  "z02_fumoir",
+  "village_fjords"
+ ],
+ "personnages": [
+  "abel",
+  "gudrun_aasen",
+  "arne_mellum"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.1"
+  },
+  {
+   "pas_fait": "dp.c2.6"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 18,
+  "max": 25,
+  "trajet_pct": 35,
+  "trajet": "à pied ; six cents mètres entre la roue et le fumoir, par la rive"
+ },
+ "sources": [
+  "monde/zones/02_fjords (roue à poissons, fumoir, village)"
+ ],
+ "a_verifier": [
+  "Roues à poissons et droits de pêche sur les côtes froides dans les années 1920 : usage et légalité à vérifier.",
+  "Époque de la remonte du saumon à accorder avec la saison de la zone (fin d'automne) : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La vieille au fumoir et l'homme de la roue, sa femme de loin.",
+   "fait_quand": "Aucun des deux n'a l'air d'avoir tort."
+  },
+  {
+   "metier": "décors",
+   "quoi": "La roue en état de marche, relevée ou calée ; le fumoir plein, maigre ou froid ; le ru avec et sans saumon.",
+   "fait_quand": "L'issue se lit sans un mot depuis le sentier."
+  },
+  {
+   "metier": "animation",
+   "quoi": "La roue qui puise, les saumons qui remontent, caler une bille, vider la caisse.",
+   "fait_quand": "Quatre passes au moins."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Savoir pourquoi le fumoir n'a rien à fumer.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z02_fumoir",
+   "rayon_m": 100,
+   "detail": "Le joueur sent l'aulne et ne voit presque pas de saumon.",
+   "si": {
+    "fait": "dp.c2.1"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une fumée bleue et maigre au faîte d'une cabane noire, à l'écart des maisons ; des corbeaux sur des claies presque vides.",
+    "depuis": "le sentier de la rive",
+    "portee_m": 200
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un grincement de bois qui ne s'arrête ni le jour ni la nuit.",
+    "depuis": "les marches du village",
+    "portee_m": 350
+   }
+  ],
+  "ce_qui_se_passe": "1. Trois saumons pendus là où il en faudrait cinquante. La vieille ne demande rien ; elle lui tend un morceau et regarde le ru.\n2. En bas, la roue tourne seule et vide tout ce qui monte. L'homme passe à la caisse matin et soir.\n3. Il montre son carnet : sel, lignes, farine, tout est dû au magasin ; c'est la première saison où la colonne descend.\n4. La vieille : « Les aigles, les ours et moi, chacun a son bout du ru. Lui, il a tout. »\n5. {abel} choisit : caler la roue, payer des jours d'arrêt, ou laisser tourner.",
+  "issues": [
+   {
+    "id": "calee",
+    "titre": "Caler la roue",
+    "comment": "Glisser une bille en travers des paniers, de nuit ou sous les yeux de l'homme. Si on lui demande, {abel} dit que c'est lui.",
+    "effets": [
+     {
+      "ecrit": "fj_roue",
+      "valeur": "calee"
+     }
+    ],
+    "prix": "Le saumon remonte. La famille de l'homme ne paiera pas son sel, et il le sait.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "Le fumoir fume épais. L'homme sale le hareng à la journée à la saurisserie et lui tourne le dos."
+     },
+     {
+      "ou": "dp.c2.6",
+      "quoi": "Au départ, un paquet de saumon fumé attend sur le quai. La vieille n'est pas venue."
+     }
+    ]
+   },
+   {
+    "id": "partagee",
+    "titre": "Payer deux jours d'arrêt par semaine",
+    "comment": "Offrir des peaux contre les jours où la roue sera relevée, à un prix qu'il croit avoir bien mené.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 4
+    },
+    "effets": [
+     {
+      "ecrit": "fj_roue",
+      "valeur": "partagee"
+     }
+    ],
+    "prix": "Quatre peaux, le double de ce que cela valait. La vieille aura moins qu'avant et ne dit pas merci ; l'accord tient ce que tiennent les peaux.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "Deux jours par semaine la roue est relevée ; la femme de l'homme demande s'il lui reste des peaux pour les deux suivants."
+     }
+    ],
+    "phrase_abel": "Je l'ai eu à quatre."
+   },
+   {
+    "id": "tourne",
+    "titre": "Laisser tourner",
+    "comment": "S'en aller, ou accepter le saumon que l'homme lui offre.",
+    "effets": [
+     {
+      "ecrit": "fj_roue",
+      "valeur": "tourne"
+     }
+    ],
+    "prix": "Rien pour lui. La vieille passera l'hiver sur la charité de la chapelle, ce qu'elle refusait.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "La porte du fumoir bat, les claies sont nues. Au village on dit que l'homme a payé son compte."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "La roue calée de travers repart au premier courant fort : on recommence, ou on laisse."
+ }
+}

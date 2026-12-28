@@ -1,0 +1,169 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « personnages »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "nom",
+     "sorte",
+     "zone",
+     "role",
+     "enfant",
+     "mortel",
+     "tuable_des",
+     "premiere"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "nom": {
+      "type": "string",
+      "minLength": 1,
+      "description": "nom complet affiché ; s'il y a prénom et famille : « {<id>} {<id>.famille} »"
+     },
+     "sorte": {
+      "enum": [
+       "principal",
+       "proche",
+       "salaud",
+       "figure",
+       "mechant_secondaire",
+       "figurant",
+       "groupe",
+       "bete",
+       "mort_avant"
+      ]
+     },
+     "zone": {
+      "type": "integer"
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "enfant": {
+      "type": "boolean"
+     },
+     "mortel": {
+      "type": "boolean",
+      "description": "le joueur peut le tuer"
+     },
+     "tuable_des": {
+      "anyOf": [
+       {
+        "$ref": "enveloppe.schema.json#/definitions/noeud"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "nœud à partir duquel il peut mourir ; null : jamais"
+     },
+     "premiere": {
+      "anyOf": [
+       {
+        "$ref": "enveloppe.schema.json#/definitions/noeud"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "première séquence où il paraît"
+     },
+     "age": {
+      "type": "integer",
+      "description": "âge l'année de l'histoire ; {<id>.age}, {<id>.naissance}"
+     },
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "veut": {
+      "type": "string",
+      "minLength": 1
+     },
+     "derniere": {
+      "type": "string",
+      "minLength": 1
+     },
+     "remplacant": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "si_tue": {
+      "type": "string",
+      "minLength": 1
+     },
+     "protege": {
+      "type": "string",
+      "minLength": 1,
+      "description": "pourquoi le jeu ne propose aucun geste violent face à lui"
+     },
+     "membres": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/perso"
+      }
+     },
+     "fiche": {
+      "$ref": "enveloppe.schema.json#/definitions/identifiant"
+     },
+     "invente_pour": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "signe_de_loin": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sequences": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     },
+     "voix": {
+      "type": "string",
+      "minLength": 1,
+      "description": "langue et façon, en une ligne"
+     },
+     "prenom": {
+      "type": "string",
+      "minLength": 1,
+      "description": "seule écriture du prénom ; cité par {<id>}"
+     },
+     "famille": {
+      "type": "string",
+      "minLength": 1,
+      "description": "seule écriture du nom de famille, ou référence à celui d'un parent ; cité par {<id>.famille}"
+     },
+     "court": {
+      "type": "string",
+      "minLength": 1,
+      "description": "forme d'usage si ce n'est pas le prénom ; cité par {<id>}"
+     },
+     "surnoms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "cités par {<id>.surnom}, {<id>.surnom.2}"
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

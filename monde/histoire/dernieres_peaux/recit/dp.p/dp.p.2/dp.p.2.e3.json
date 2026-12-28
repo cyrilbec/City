@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e3",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e3.m1",
+  "dp.p.2.e3.m2",
+  "dp.p.2.e3.m3"
+ ],
+ "titre": "{lieu:z01_pins_couches}",
+ "resume": "Dans les pins couchés, un jeune homme retend un piège {de abel}. Il se retourne, la carabine à mi-hauteur.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch3 ({toby_harlan} revient en 3.9 à 3.13)."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_camp_toby",
+  "mod_toby",
+  "ten_toby_hiver"
+ ],
+ "marques": [
+  "filme",
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 5,
+  "max": 7
+ },
+ "questions": [
+  "Q02"
+ ],
+ "contenu": {
+  "objectif_joueur": "Relever ma ligne.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_pins_couches",
+   "rayon_m": 25,
+   "detail": "{abel} entre sous la voûte des pins par la trace de raquettes étroites."
+  },
+  "deroule": [
+   "La trace étroite entre sous les pins. Un feu de trois branches, une gamelle, une claie posée : un bivouac d'une nuit.",
+   "Un homme à genoux, de dos, noue le lien d'un piège. Le joueur peut approcher, s'arrêter, ou faire craquer la neige.",
+   "À huit pas, l'homme se retourne : séquence filmée (m3), sur le dialogue m2.",
+   "Le joueur reprend la main. {toby_harlan} ramasse sa claie et marche devant, vers l'est."
+  ],
+  "issues": [
+   {
+    "id": "avec_toby",
+    "titre": "{toby_harlan} marche devant",
+    "comment": "Laisser la séquence aller à son terme.",
+    "effets": [
+     {
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "abel_debout"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "toby_releve_lignes"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "toby_releve_lignes"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "sligh_pillent"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "sligh_pillent"
+      }
+     }
+    ]
+   },
+   {
+    "id": "toby_tue",
+    "titre": "{toby_harlan} est mort",
+    "comment": "Après la séquence, lever la carabine sur lui et tirer. Rien n'y invite.",
+    "violente": true,
+    "prix": "Personne ne dit qui sont les {virgil_sligh.famille} ; P3 se joue dans une cabane chaude et vide (question Q02) ; {ruth_harlan} tient {lieu:trappeurs.court} avec {dale_harlan}.",
+    "effets": [
+     {
+      "tue": "toby_harlan"
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     }
+    ],
+    "suites": [
+     {
+      "ou": "dp.c3.11",
+      "quoi": "{lieu:trappeurs.court} sans homme qui rentre : {ruth_harlan} et {dale_harlan}."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Le fil de fumée du bivouac.",
+    "depuis": "le troisième piège",
+    "portee_m": 400,
+    "production": "fx_fumee_bivouac"
+   },
+   {
+    "moyen": "trace",
+    "quoi": "La piste de raquettes étroites, fraîche du matin à partir d'ici.",
+    "depuis": "la lisière des pins"
+   }
+  ],
+  "reprise": "À la lisière des pins, avant d'entrer.",
+  "niveau": {
+   "depart": "lisière sud des pins couchés",
+   "arrivee": "le quatrième piège, au centre de la voûte",
+   "distance_m": 30,
+   "parcours": "Une voûte de pins d'un mètre et demi ; {abel} s'y tient courbé. Une seule entrée praticable, par la trace.",
+   "reperes": [
+    "le feu {de toby_harlan}, à gauche de l'entrée",
+    "le quatrième piège, au pied du plus gros tronc"
+   ],
+   "poses": [
+    "bivouac : feu, gamelle, claie {de toby_harlan} avec neuf peaux liées en deux paquets, carabine {de toby_harlan} appuyée à portée de sa main droite",
+    "quatrième piège, dans la litière d'aiguilles",
+    "marques de mise en scène : {toby_harlan} à genoux face au nord ; {abel} s'arrête à huit pas au sud ; l'appareil à l'est, dos au lac"
+   ]
+  }
+ }
+}

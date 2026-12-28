@@ -1,0 +1,152 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane.e2",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.z01.crane",
+ "enfants": [
+  "dp.z01.crane.e2.m1",
+  "dp.z01.crane.e2.m2"
+ ],
+ "titre": "La mule",
+ "resume": "{silas_crane.famille} va de sa fenêtre à sa manivelle. La mule est sous le plancher. Le joueur la reprend, ou non.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Régler en jeu les durées de l'automate."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge",
+  "enoch_kittredge"
+ ],
+ "conditions": [
+  {
+   "vivant": "silas_crane"
+  }
+ ],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_crane",
+  "mod_mule_batee"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 5,
+  "max": 7,
+  "trajet_pct": 20,
+  "trajet": "à pied"
+ },
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "contenu": {
+  "objectif_joueur": "(à l'arrivée)",
+  "obligation": "libre",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_telepherique_minerai",
+   "rayon_m": 60,
+   "detail": "Le troisième pylône, ou le haut du couloir de blocs.",
+   "si": {
+    "vivant": "silas_crane"
+   }
+  },
+  "deroule": [
+   "{silas_crane.famille} tire de la fenêtre, puis va à la manivelle faire bouger la benne, puis revient. À la manivelle il tourne le dos à la pente.",
+   "Par le couloir, le joueur arrive sous le plancher sans être vu. Par la pente, il lui faut courir entre deux retours à la fenêtre.",
+   "La longe se défait d'une main. La mule suit si on la tient ; lâchée, elle descend seule et rentre.",
+   "Ou bien le joueur monte dans la station : {silas_crane.famille} a son fusil sur lui. Le geste est le même que sur la glace.",
+   "Au refuge, {enoch_kittredge.famille} regarde la mule, pas {abel}."
+  ],
+  "issues": [
+   {
+    "id": "mule_reprise",
+    "titre": "La mule redescend",
+    "comment": "La détacher, par ruse ou après avoir pris le fusil.",
+    "effets": [
+     {
+      "ecrit": "hm_crane",
+      "valeur": "mule_reprise"
+     },
+     {
+      "apprend": {
+       "qui": "enoch_kittredge",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "enoch_kittredge"
+      }
+     }
+    ]
+   },
+   {
+    "id": "tue",
+    "titre": "{silas_crane.famille} est mort",
+    "comment": "Tirer, ou frapper un homme à terre.",
+    "violente": true,
+    "effets": [
+     {
+      "tue": "silas_crane"
+     },
+     {
+      "ecrit": "hm_crane",
+      "valeur": "tue"
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "kittredge_mort",
+    "si": {
+     "mort": "enoch_kittredge"
+    },
+    "quoi": "Personne au refuge ; la mule, lâchée, descend vers les Monts."
+   }
+  ],
+  "reprise": "Au bas du versant.",
+  "niveau": {
+   "depart": "troisième pylône ou haut du couloir",
+   "arrivee": "sous le plancher de la station haute, puis le refuge si le joueur ramène la mule",
+   "distance_m": 60,
+   "parcours": "Soixante mètres de pente nue, ou vingt mètres à couvert depuis le haut du couloir.",
+   "poses": [
+    "fenêtre de tir : côté aval de la station, un sac de sable sur l'appui",
+    "manivelle : au fond, près de la grande poulie",
+    "anneau de la mule : sous le plancher, à l'aplomb de la fenêtre, hors de sa vue",
+    "une échelle de meunier monte du dessous du plancher à la station"
+   ]
+  }
+ }
+}

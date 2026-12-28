@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e2",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.z01.releve",
+ "enfants": [
+  "dp.z01.releve.e2.m1"
+ ],
+ "titre": "Le cahier",
+ "resume": "Dans la station, {lowell_finch.famille} charge le poêle et ne se retourne pas. Le cahier est ouvert sur la table, rempli jusqu'à hier.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_station_interieur",
+  "mod_finch"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 3,
+  "max": 5
+ },
+ "contenu": {
+  "objectif_joueur": "Voir qui lit ces perches.",
+  "obligation": "libre",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.z01.releve.e1",
+   "detail": "La porte s'ouvre."
+  },
+  "deroule": [
+   "Une pièce : un poêle, une table, un lit de camp, un baromètre, le cahier ouvert.",
+   "{lowell_finch.famille} parle le dos tourné. Le joueur peut regarder le cahier pendant ce temps.",
+   "{lowell_finch.famille} dit ce qu'il a fait, et demande.",
+   "Le joueur accepte ou refuse."
+  ],
+  "issues": [
+   {
+    "id": "accepte",
+    "titre": "Il prend la baguette",
+    "comment": "Choisir « Donne une baguette. ».",
+    "effets": [
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "releve_invente"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "releve_invente"
+      }
+     }
+    ]
+   },
+   {
+    "id": "refuse",
+    "titre": "« C'est ton cahier. »",
+    "comment": "Choisir de refuser, ou sortir sans répondre.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "refuse"
+     },
+     {
+      "apprend": {
+       "qui": "abel",
+       "quoi": "releve_invente"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "releve_invente"
+      }
+     }
+    ],
+    "phrase_abel": "C'est ton cahier."
+   },
+   {
+    "id": "finch_tue",
+    "titre": "{lowell_finch.famille} est mort",
+    "comment": "Le frapper ou tirer. Rien n'y invite : il n'a pas d'arme et ne se défend pas.",
+    "violente": true,
+    "prix": "La station reste froide. {enoch_kittredge.famille} la trouve au ravitaillement ; dans les Monts, on se tait quand {abel} entre.",
+    "effets": [
+     {
+      "tue": "lowell_finch"
+     },
+     {
+      "ecrit": "hm_releve",
+      "valeur": "refuse"
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "reprise": "À la porte de la station.",
+  "niveau": {
+   "depart": "la porte",
+   "arrivee": "la table",
+   "distance_m": 4,
+   "parcours": "Une pièce de six mètres sur quatre (carte : z01_station_neiges).",
+   "poses": [
+    "le poêle au fond à gauche, {lowell_finch.famille} devant, de dos",
+    "la table sous la fenêtre essuyée ; le cahier ouvert, un crayon, une règle",
+    "au mur : un baromètre, un calendrier barré jusqu'à hier, une peau de mouton pendue",
+    "près de la porte : une caisse de lard entamée, presque vide"
+   ]
+  }
+ }
+}

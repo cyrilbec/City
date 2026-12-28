@@ -1,0 +1,138 @@
+{
+ "format": 1,
+ "id": "dp.c6",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.c6.1",
+  "dp.c6.2",
+  "dp.c6.3",
+  "dp.c6.4",
+  "dp.c6.5",
+  "dp.c6.6",
+  "dp.c6.7",
+  "dp.c6.8",
+  "dp.c6.9",
+  "dp.c6.10",
+  "dp.c6.11",
+  "dp.c6.12",
+  "dp.c6.13",
+  "dp.c6.14",
+  "dp.c6.15",
+  "dp.c6.16"
+ ],
+ "titre": "Chapitre 6. Les bans",
+ "resume": "Il s'assoit devant sa fille sous un faux nom et lui commande son propre cadeau. Pendant qu'on apprête les peaux il travaille pour le père du fiancé, puis décide à qui vont les dernières années et s'il dit son nom.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "ch6",
+ "lieux": [
+  "atelier_fourreur",
+  "b_trois_chenes",
+  "cathedrale",
+  "cypres",
+  "faubourg",
+  "gare_triage",
+  "h_pilotis_houle",
+  "h_pointe_decima",
+  "h_vieille_rive",
+  "ile_batterie",
+  "ile_poudre",
+  "ile_sel",
+  "ile_valse",
+  "maison_doucet",
+  "maison_fourrures_port",
+  "marais_decima",
+  "z13_cimetiere_roseline",
+  "z15_camp_ecaillers"
+ ],
+ "personnages": [
+  "abel",
+  "ante_jurisic",
+  "appreteur",
+  "celestino_morales",
+  "clovis_thibodeaux",
+  "ernest_doucet",
+  "gamin_mayeux",
+  "harlow_grice",
+  "honorine_lasseigne",
+  "isaiah_moss",
+  "mere_moss",
+  "nell_cobb",
+  "octave_leblanc",
+  "odile_thibodeaux",
+  "philomene_doucet",
+  "pretre_cathedrale",
+  "rafael_morales",
+  "theophile_mayeux",
+  "walter_pence",
+  "zenon_dardar"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "6",
+  "zones": [
+   14,
+   13,
+   17,
+   16,
+   10,
+   15,
+   18,
+   19
+  ],
+  "ce_qui_change": "Il découvre où finit son métier. Il doit décider à qui vont les dernières années, puis s'il dit son nom.",
+  "etat_du_monde_fin": "Le fleuve est au ras de la levée ; selon N7, le marais des {celestino_morales.famille} est payé, vendu à {theophile_mayeux.famille} ou brûlé ; les trois bans sont lus.",
+  "ce_qui_attire": [
+   {
+    "moyen": "son",
+    "quoi": "Les cloches de la cathédrale, entendues depuis le bac, puis de partout en ville."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Le tramway sous les chênes, qui mène au cimetière."
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Donné par {odile_thibodeaux} elle-même : des peaux fraîches pour doubler, du sel pour celles qui tournent, des boutons de nacre."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Hors de la ville : les fanions du mât {de lieu:h_pointe_decima}, le grand phare la nuit, le fanal de la veuve."
+   },
+   {
+    "moyen": "son",
+    "quoi": "La cloche de l'hôtel, montée sur un mât à {lieu:h_pilotis_houle}."
+   },
+   {
+    "moyen": "vient_au_joueur",
+    "quoi": "Le deuxième ban est annoncé par quelqu'un qui revient de la messe, où que soit le joueur."
+   }
+  ],
+  "ordre_de_jeu": "6.1 obligé ; 6.2 à 6.4 dans l'ordre qu'on veut ; 6.5 ouvre l'attente ; de 6.6 à 6.11 tout est à l'arrivée, sauf 6.8 que le besoin de peaux fraîches amène ; 6.12 au retour à {lieu:h_pointe_decima} ; 6.13 à 6.16 obligés.",
+  "liberte": {
+   "ouvre": "L'apprêteur dit : « Revenez dans quinze jours. »",
+   "contenu": "La plus longue du jeu : tout le sud-est est ouvert, à pied et en barque, y compris les îles où l'histoire ne va pas.",
+   "ferme": "Le joueur retourne chercher ses peaux ; alors seulement le troisième ban est lu."
+  },
+  "regime_solitude": "L'inconnu : la ville, sa fille qui ne sait pas. La pire : assis en face d'elle sous un faux nom.",
+  "repere_histoire": "Premier, deuxième, troisième ban ; le mariage.",
+  "etat_crue": "Le fleuve au ras de la levée devant la ville.",
+  "ce_qui_ne_revient_pas": "Les piquets rouges du marais, arrachés, repeints ou noircis ; le fanal allumé ou non ; les barques {de lieu:h_pilotis_houle}."
+ }
+}

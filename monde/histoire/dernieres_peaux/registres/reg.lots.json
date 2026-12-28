@@ -1,0 +1,346 @@
+{
+ "format": 1,
+ "id": "reg.lots",
+ "niveau": "registre",
+ "sorte": "registre_lots",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les lots de travail",
+ "resume": "Qui écrit quoi : un fichier, un seul lot. Un lot possède les identifiants qui commencent par ce qu'il déclare ; le plus précis l'emporte.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "contenu": {
+  "note": "« pris » : un agent y travaille ; « libre » : à prendre ; « rendu » : relu et intégré. L'intégrateur possède « dp » pour dp.json seulement : tout ce qui est plus bas a un lot plus précis.",
+  "entrees": [
+   {
+    "id": "integrateur",
+    "titre": "Registres et tête de l'histoire",
+    "possede": [
+     "reg",
+     "dp"
+    ],
+    "etat": "pris",
+    "taille": "Seul à écrire les registres ; intègre les demandes ; tient dp.json."
+   },
+   {
+    "id": "prologue",
+    "titre": "Prologue : la débâcle",
+    "possede": [
+     "dp.p",
+     "da.p",
+     "son.p"
+    ],
+    "etat": "pris",
+    "taille": "5 séquences"
+   },
+   {
+    "id": "ch1",
+    "titre": "Chapitre 1 : le poste",
+    "possede": [
+     "dp.c1",
+     "da.c1",
+     "son.c1"
+    ],
+    "etat": "libre",
+    "taille": "9 séquences"
+   },
+   {
+    "id": "ch2",
+    "titre": "Chapitre 2 : la côte froide",
+    "possede": [
+     "dp.c2",
+     "da.c2",
+     "son.c2"
+    ],
+    "etat": "libre",
+    "taille": "11 séquences"
+   },
+   {
+    "id": "ch3",
+    "titre": "Chapitre 3 : la piste",
+    "possede": [
+     "dp.c3",
+     "da.c3",
+     "son.c3"
+    ],
+    "etat": "libre",
+    "taille": "13 séquences"
+   },
+   {
+    "id": "ch4",
+    "titre": "Chapitre 4 : la vieille route",
+    "possede": [
+     "dp.c4",
+     "da.c4",
+     "son.c4"
+    ],
+    "etat": "libre",
+    "taille": "14 séquences"
+   },
+   {
+    "id": "ch5",
+    "titre": "Chapitre 5 : le pays",
+    "possede": [
+     "dp.c5",
+     "da.c5",
+     "son.c5"
+    ],
+    "etat": "libre",
+    "taille": "10 séquences"
+   },
+   {
+    "id": "ch6",
+    "titre": "Chapitre 6 : les bans",
+    "possede": [
+     "dp.c6",
+     "da.c6",
+     "son.c6"
+    ],
+    "etat": "libre",
+    "taille": "16 séquences, à couper en deux lots (6.1 à 6.8, 6.9 à 6.16) si un agent n'y suffit pas"
+   },
+   {
+    "id": "epilogue",
+    "titre": "Épilogue : le marais loué",
+    "possede": [
+     "dp.e",
+     "da.e",
+     "son.e"
+    ],
+    "etat": "libre",
+    "taille": "3 séquences"
+   },
+   {
+    "id": "zone_01",
+    "titre": "Hors du fil : Hautes montagnes",
+    "possede": [
+     "dp.z01"
+    ],
+    "etat": "pris",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_02",
+    "titre": "Hors du fil : Fjords",
+    "possede": [
+     "dp.z02"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_03",
+    "titre": "Hors du fil : Forêt des géants",
+    "possede": [
+     "dp.z03"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_04",
+    "titre": "Hors du fil : Monts de la Brume",
+    "possede": [
+     "dp.z04"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_05",
+    "titre": "Hors du fil : Gorges",
+    "possede": [
+     "dp.z05"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_06",
+    "titre": "Hors du fil : Terres rouges",
+    "possede": [
+     "dp.z06"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_07",
+    "titre": "Hors du fil : Grand lac",
+    "possede": [
+     "dp.z07"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_08",
+    "titre": "Hors du fil : Pinèdes et tourbières",
+    "possede": [
+     "dp.z08"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_09",
+    "titre": "Hors du fil : Prairies fleuries",
+    "possede": [
+     "dp.z09"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_10",
+    "titre": "Hors du fil : Bayou",
+    "possede": [
+     "dp.z10"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_11",
+    "titre": "Hors du fil : Delta",
+    "possede": [
+     "dp.z11"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_12",
+    "titre": "Hors du fil : Route du fleuve",
+    "possede": [
+     "dp.z12"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_13",
+    "titre": "Hors du fil : Garden District",
+    "possede": [
+     "dp.z13"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_14",
+    "titre": "Hors du fil : Vieux Carré",
+    "possede": [
+     "dp.z14"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_15",
+    "titre": "Hors du fil : Plages",
+    "possede": [
+     "dp.z15"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_16",
+    "titre": "Hors du fil : Zone industrielle",
+    "possede": [
+     "dp.z16"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_17",
+    "titre": "Hors du fil : Faubourgs",
+    "possede": [
+     "dp.z17"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_18",
+    "titre": "Hors du fil : Îles du large",
+    "possede": [
+     "dp.z18"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "zone_19",
+    "titre": "Hors du fil : Rive sud",
+    "possede": [
+     "dp.z19"
+    ],
+    "etat": "libre",
+    "taille": "quêtes secondaires, mauvaises rencontres, trocs, feux et nouvelles de la zone"
+   },
+   {
+    "id": "personnages",
+    "titre": "Fiches des personnages",
+    "possede": [
+     "perso"
+    ],
+    "etat": "pris",
+    "taille": "une fiche par personnage qui parle dans plus d'une séquence"
+   },
+   {
+    "id": "lieux",
+    "titre": "Fiches des lieux",
+    "possede": [
+     "lieu"
+    ],
+    "etat": "pris",
+    "taille": "une fiche par lieu du fil principal"
+   },
+   {
+    "id": "objets",
+    "titre": "Fiches des objets",
+    "possede": [
+     "objet"
+    ],
+    "etat": "libre",
+    "taille": "les {g:absence_ans:lettres} années, les dix-sept lettres, le télégramme, les objets qui changent de mains"
+   },
+   {
+    "id": "systemes",
+    "titre": "Systèmes de jeu et interface",
+    "possede": [
+     "sys",
+     "ihm"
+    ],
+    "etat": "pris",
+    "taille": "ballot, camp, piste et pièges, troc, travail, combat, nouvelle, sauvegarde ; phrase {de abel}, choix de parole, écran du ballot, lettres"
+   },
+   {
+    "id": "direction",
+    "titre": "Direction artistique et son hors chapitres",
+    "possede": [
+     "da",
+     "son"
+    ],
+    "etat": "libre",
+    "taille": "une fiche par zone libre, quand celle du chapitre ne suffit pas"
+   }
+  ]
+ }
+}

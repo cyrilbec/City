@@ -1,0 +1,161 @@
+{
+ "format": 1,
+ "id": "dp.z07.chevres",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z07",
+ "enfants": [],
+ "titre": "Neuf chèvres",
+ "resume": "La crue a fait {de lieu:fort} une île. Il reste neuf chèvres, un bouc, un gardien qui ne sait pas nager et une barque qui prend l'eau.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_07",
+ "lieux": [
+  "fort",
+  "f08_06"
+ ],
+ "personnages": [
+  "abel",
+  "chevrier"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "à pied jusqu'à la ferme au goudron, puis des traversées courtes entre le fort et la berge"
+ },
+ "sources": [
+  "bible, section 11 (le ballot ne se quitte pas, et il est la monnaie) ; section 2 (il ne sait pas nager correctement) ; section 7, 3.6",
+  "carte : fort (chèvres sur les talus, un gardien joue de l'harmonica), f08_06"
+ ],
+ "a_verifier": [
+  "Goudron de pin pour calfater une petite barque."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le gardien à l'harmonica ; neuf chèvres et un bouc, trois tempéraments lisibles.",
+   "fait_quand": "On devine qui se battra avant de l'embarquer."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Chèvres qui embarquent, se poussent, mâchent une peau ; {abel} godille et écope.",
+   "fait_quand": "Quatre passes, vues sous deux angles."
+  },
+  {
+   "metier": "musique",
+   "quoi": "Un air d'harmonica en boucle, qui n'est pas l'air {que abel} sifflote.",
+   "fait_quand": "On ne les confond pas."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Barque qui prend l'eau et charge qui la fait pencher ; ballot posable.",
+   "fait_quand": "L'ordre des passages change le résultat."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Sortir les chèvres de là.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "fort",
+   "rayon_m": 150,
+   "detail": "Le pont de planches est sous l'eau ; des cornes dépassent du rempart."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Un harmonica, puis neuf chèvres qui lui répondent.",
+    "depuis": "la rive du lac",
+    "portee_m": 500
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des silhouettes à cornes sur le rempart, au milieu de l'eau brune.",
+    "depuis": "le chemin",
+    "portee_m": 600
+   }
+  ],
+  "ce_qui_se_passe": "1. Passer au fort dans la barque du gardien, en écopant.\n2. Aller chercher un seau de goudron à la ferme des résineux, contre du bois fendu ou une courante, et calfater.\n3. Passer les bêtes par deux : deux d'entre elles se battent sans le bouc, le bouc seul fait chavirer. L'ordre se trouve à les regarder.\n4. Décider où reste le ballot : sur la berge les premières arrivées le mangent, dans la barque il se mouille.\n5. Le dernier voyage est pour le bouc, le gardien et l'harmonica.",
+  "issues": [
+   {
+    "id": "toutes",
+    "titre": "Au complet",
+    "comment": "Trouver l'ordre et passer les dix bêtes.",
+    "effets": [
+     {
+      "ecrit": "gl_chevres",
+      "valeur": "toutes"
+     }
+    ],
+    "prix": "Une après-midi, le goudron, et une peau du dessus si le ballot est resté sur la berge.",
+    "phrase_abel": "J'ai eu le meilleur sur le bouc."
+   },
+   {
+    "id": "une_a_l_ile",
+    "titre": "Une de moins",
+    "comment": "Laisser sauter la plus vieille en route.",
+    "effets": [
+     {
+      "ecrit": "gl_chevres",
+      "valeur": "une_a_l_ile"
+     }
+    ],
+    "prix": "Le gardien compte ses chèvres, en trouve huit, et recommence.",
+    "suites": [
+     {
+      "ou": "dp.z07.chevres",
+      "quoi": "Plus tard, on la retrouve grasse entre les colonnes {de lieu:ile_ruines} ; elle ne se laisse pas prendre."
+     }
+    ],
+    "phrase_abel": "Elle nageait très bien."
+   },
+   {
+    "id": "abandon",
+    "titre": "Il les laisse",
+    "comment": "S'en aller au milieu des traversées.",
+    "effets": [
+     {
+      "ecrit": "gl_chevres",
+      "valeur": "abandon"
+     }
+    ],
+    "prix": "La moitié du troupeau d'un côté, la moitié de l'autre.",
+    "suites": [
+     {
+      "ou": "dp.z07.chevres",
+      "quoi": "Le gardien est resté au fort avec les dernières ; il joue et ne salue pas."
+     }
+    ]
+   },
+   {
+    "id": "non_fait",
+    "titre": "Il ne passe pas",
+    "comment": "Regarder de la berge et repartir.",
+    "effets": []
+   }
+  ],
+  "variantes": [],
+  "echec": "La barque pleine chavire près du bord : tout le monde sort à gué, à recommencer ; le ballot à bord prend l'eau.",
+  "recompense": "Un fromage et le feu du soir. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable gl_chevres ; les bêtes sur la berge, au fort ou à l'île."
+  ],
+  "sauvegarde": "Reprise à chaque traversée."
+ }
+}
