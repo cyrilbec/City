@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_05",
@@ -106,7 +105,7 @@
     "portee_m": 10
    }
   ],
-  "ce_qui_se_passe": "1. Comparer de haut la file des piquets et la peinture de la paroi d'en face.\n2. Au camp : dix dollars à qui trouve ; sinon le porte-chaîne part vendredi sans sa saison.\n3. Suivre les vieux trous jusqu'au coude ; lire un talon usé d'un bord et une odeur de fumée de noyer sur le bois.\n4. De nuit, trouver le fermier des piquets plein les bras. Il dit seulement que sous l'eau sa terre vaut quelque chose et que dessus elle est à la banque.\n5. À l'aube, devant la table à dessin, répondre ou non.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "nomme",
@@ -191,6 +190,28 @@
   "ce_que_le_monde_retient": [
    "La variable go_piquets ; l'état du fumoir et la place du porte-chaîne."
   ],
-  "sauvegarde": "Reprise à la ligne, puis le fermier trouvé."
+  "sauvegarde": "Reprise à la ligne, puis le fermier trouvé.",
+  "etapes_prevues": [
+   {
+    "titre": "Comparer de haut la file des piquets et la peinture",
+    "quoi": "Comparer de haut la file des piquets et la peinture de la paroi d'en face."
+   },
+   {
+    "titre": "Au camp",
+    "quoi": "Au camp : dix dollars à qui trouve ; sinon le porte-chaîne part vendredi sans sa saison."
+   },
+   {
+    "titre": "Suivre les vieux trous jusqu'au coude ; lire un talon",
+    "quoi": "Suivre les vieux trous jusqu'au coude ; lire un talon usé d'un bord et une odeur de fumée de noyer sur le bois."
+   },
+   {
+    "titre": "De nuit",
+    "quoi": "De nuit, trouver le fermier des piquets plein les bras. Il dit seulement que sous l'eau sa terre vaut quelque chose et que dessus elle est à la banque."
+   },
+   {
+    "titre": "À l'aube",
+    "quoi": "À l'aube, devant la table à dessin, répondre ou non."
+   }
+  ]
  }
 }

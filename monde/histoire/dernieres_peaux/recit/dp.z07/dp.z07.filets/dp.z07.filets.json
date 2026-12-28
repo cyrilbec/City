@@ -6,12 +6,11 @@
  "parent": "dp.z07",
  "enfants": [],
  "titre": "Les filets",
- "resume": "Un pêcheur a ramené un mort dans son filet et ne veut plus y toucher. Noir devant un noyé blanc, il sait à qui l'on posera des questions.",
+ "resume": "{pecheur_filets.complet} a ramené un mort dans son filet et ne veut plus y toucher. Noir devant un noyé blanc, il sait à qui l'on posera des questions.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_07",
@@ -102,7 +101,7 @@
     "portee_m": 60
    }
   ],
-  "ce_qui_se_passe": "1. Demander du poisson ; obtenir un non, puis voir ce que tient la corde.\n2. Le pêcheur dit en une phrase ce qu'on lui fera avouer si on trouve cet homme chez lui.\n3. Ramener le corps à la gaffe, sans lanterne et sans bruit : le joueur découvre que ces mains savent le faire.\n4. Dans la veste, une enveloppe de paye : lire le nom lettre à lettre. La somme y est toute.\n5. Choisir avant le jour : l'île, l'échelle des eaux, ou le prendre à son compte.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "ile",
@@ -175,6 +174,28 @@
   "ce_que_le_monde_retient": [
    "La variable gl_filets ; l'état de la cabane aux filets."
   ],
-  "sauvegarde": "Reprise à la cabane, puis le corps à bord."
+  "sauvegarde": "Reprise à la cabane, puis le corps à bord.",
+  "etapes_prevues": [
+   {
+    "titre": "Demander du poisson ; obtenir un non",
+    "quoi": "Demander du poisson ; obtenir un non, puis voir ce que tient la corde."
+   },
+   {
+    "titre": "Le pêcheur dit en une phrase ce qu'on lui fera avouer",
+    "quoi": "Le pêcheur dit en une phrase ce qu'on lui fera avouer si on trouve cet homme chez lui."
+   },
+   {
+    "titre": "Ramener le corps à la gaffe",
+    "quoi": "Ramener le corps à la gaffe, sans lanterne et sans bruit : le joueur découvre que ces mains savent le faire."
+   },
+   {
+    "titre": "Dans la veste",
+    "quoi": "Dans la veste, une enveloppe de paye : lire le nom lettre à lettre. La somme y est toute."
+   },
+   {
+    "titre": "Choisir avant le jour",
+    "quoi": "Choisir avant le jour : l'île, l'échelle des eaux, ou le prendre à son compte."
+   }
+  ]
  }
 }

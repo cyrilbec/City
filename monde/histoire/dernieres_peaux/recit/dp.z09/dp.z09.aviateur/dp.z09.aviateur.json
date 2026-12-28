@@ -10,9 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence.",
-  "Une fois aviateur_poste au registre : ajouter la condition « vivant » (tué au courrier des Terres rouges, la quête ne se joue pas)."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_09",
@@ -23,7 +21,11 @@
   "abel",
   "aviateur_poste"
  ],
- "conditions": [],
+ "conditions": [
+  {
+   "vivant": "aviateur_poste"
+  }
+ ],
  "effets": [],
  "contraintes": [
   "pas_de_marqueur",

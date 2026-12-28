@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_15",
@@ -19,7 +18,9 @@
   "z15_station_sauvetage"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "chef_station",
+  "marin_lougre"
  ],
  "conditions": [],
  "effets": [],
@@ -100,7 +101,12 @@
     "id": "ligne",
     "titre": "Tirer depuis la dune",
     "comment": "Rester au mortier et tirer la ligne au premier passage du vent.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_mortier",
+      "valeur": "ligne"
+     }
+    ],
     "prix": "Le second marin reste sur le pont plus longtemps, et la cargaison de crevettes est perdue.",
     "suites": []
    },
@@ -108,7 +114,12 @@
     "id": "barque",
     "titre": "Ramer dans le ressac",
     "comment": "Monter dans la barque de la station et ramer jusqu'au lougre.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_mortier",
+      "valeur": "barque"
+     }
+    ],
     "prix": "Trempé jusqu'aux os, un bras raide pendant trois jours ; la station compte sur lui au prochain coup de vent.",
     "suites": []
    },
@@ -116,7 +127,12 @@
     "id": "recul",
     "titre": "Laisser la station faire",
     "comment": "Rester sur la dune, à regarder la station travailler.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_mortier",
+      "valeur": "recul"
+     }
+    ],
     "prix": "La station ramène les hommes sans lui, mais le chef ne lui demande plus jamais rien.",
     "suites": []
    }

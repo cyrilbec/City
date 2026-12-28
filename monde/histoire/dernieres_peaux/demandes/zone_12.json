@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "proprietaire_arpent",
-    "nom": "Alberta Jarreau",
+    "nom": "{proprietaire_arpent} {proprietaire_arpent.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Femme noire propriétaire avec les siens d'un étroit arpent entre deux plantations.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z12.bain",
     "premiere": "dp.z12.bain",
-    "prenom": "Alberta",
-    "famille": "Jarreau"
+    "prenom": "{proprietaire_arpent}",
+    "famille": "{proprietaire_arpent.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_gardien_bain",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "gardien_bain",
-    "nom": "Numa Ory",
+    "nom": "{gardien_bain} {gardien_bain.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Homme du pays payé par la paroisse pour compter les bêtes au bain contre la tique.",
@@ -37,10 +37,10 @@
     "mortel": true,
     "tuable_des": "dp.z12.bain",
     "premiere": "dp.z12.bain",
-    "prenom": "Numa",
-    "famille": "Ory"
+    "prenom": "{gardien_bain}",
+    "famille": "{gardien_bain.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_veuve_etal",
@@ -49,7 +49,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "veuve_etal",
-    "nom": "Philippina Haydel",
+    "nom": "{veuve_etal} {veuve_etal.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Veuve de la côte des Allemands ; tient un étal sans s'y tenir.",
@@ -57,10 +57,11 @@
     "mortel": true,
     "tuable_des": "dp.z12.etal",
     "premiere": "dp.z12.etal",
-    "prenom": "Philippina",
-    "famille": "Haydel"
+    "prenom": "{veuve_etal}",
+    "famille": "{veuve_etal.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {veuve_etal.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_charron",
@@ -69,7 +70,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "charron",
-    "nom": "Ulger Toussaint",
+    "nom": "{charron} {charron.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Charron noir à son compte ; son père forgeait sur l'habitation.",
@@ -77,10 +78,10 @@
     "mortel": true,
     "tuable_des": "dp.z12.roue",
     "premiere": "dp.z12.roue",
-    "prenom": "Ulger",
-    "famille": "Toussaint"
+    "prenom": "{charron}",
+    "famille": "{charron.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_metayere_arpent",
@@ -89,7 +90,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "metayere_arpent",
-    "nom": "Zulma Trahan",
+    "nom": "{metayere_arpent} {metayere_arpent.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Métayère cadienne qui porte le vendredi sa récolte au marché de la ville.",
@@ -97,10 +98,10 @@
     "mortel": true,
     "tuable_des": "dp.z12.roue",
     "premiere": "dp.z12.roue",
-    "prenom": "Zulma",
-    "famille": "Trahan"
+    "prenom": "{metayere_arpent}",
+    "famille": "{metayere_arpent.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_diacre_chapelle",
@@ -109,7 +110,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "diacre_chapelle",
-    "nom": "Mose Rideau",
+    "nom": "{diacre_chapelle} {diacre_chapelle.famille}",
     "sorte": "figurant",
     "zone": 12,
     "role": "Diacre de la chapelle des champs ; tient la caisse d'entraide.",
@@ -117,10 +118,11 @@
     "mortel": true,
     "tuable_des": "dp.z12.roue",
     "premiere": "dp.z12.roue",
-    "prenom": "Mose",
-    "famille": "Rideau"
+    "prenom": "{diacre_chapelle}",
+    "famille": "{diacre_chapelle.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {diacre_chapelle.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "lieu_z12_bac_tiques",
@@ -129,14 +131,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z12_bac_tiques",
-    "nom": "Tick Dip",
+    "nom": "{lieu:z12_bac_tiques}",
     "zone": 12,
     "carte": "points",
     "sequences": [
      "dp.z12.bain"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f12_11",
@@ -145,7 +147,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f12_11",
-    "nom": "Back Row Place",
+    "nom": "{lieu:f12_11}",
     "zone": 12,
     "carte": "villages",
     "sequences": [
@@ -153,7 +155,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z12_batture_saules",
@@ -162,14 +164,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z12_batture_saules",
-    "nom": "Willow Batture",
+    "nom": "{lieu:z12_batture_saules}",
     "zone": 12,
     "carte": "points",
     "sequences": [
      "dp.z12.bain"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z12_etal_figues",
@@ -178,14 +180,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z12_etal_figues",
-    "nom": "Fig and Melon Stand",
+    "nom": "{lieu:z12_etal_figues}",
     "zone": 12,
     "carte": "points",
     "sequences": [
      "dp.z12.etal"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z12_forge_route",
@@ -194,14 +196,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z12_forge_route",
-    "nom": "Wheelwright's Forge",
+    "nom": "{lieu:z12_forge_route}",
     "zone": 12,
     "carte": "points",
     "sequences": [
      "dp.z12.roue"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f12_08",
@@ -210,7 +212,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f12_08",
-    "nom": "Narrow Arpent Farm",
+    "nom": "{lieu:f12_08}",
     "zone": 12,
     "carte": "villages",
     "sequences": [
@@ -218,7 +220,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z12_eglise_champs",
@@ -227,14 +229,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z12_eglise_champs",
-    "nom": "Cane Cutters' Chapel",
+    "nom": "{lieu:z12_eglise_champs}",
     "zone": 12,
     "carte": "points",
     "sequences": [
      "dp.z12.roue"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_bain",
@@ -254,7 +256,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_etal",
@@ -275,7 +277,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_roue",
@@ -295,7 +297,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_rf_bain_bac",
@@ -306,7 +308,8 @@
     "a": "dp.c5.10",
     "quoi": "Si rf_bain vaut « cachee » : sur le ponton, on refoule des vaches, la côte est en quarantaine. Ambiance seulement : le passage {de abel} ne change pas."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   },
   {
    "id": "suite_rf_bain_z10",
@@ -317,7 +320,8 @@
     "a": "dp.z10",
     "quoi": "Si rf_bain vaut « bain » : la propriétaire, si elle vit, achète du lait au marché de {lieu:b_trois_chenes} et ne le salue pas."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z10."
   },
   {
    "id": "suite_rf_etal_z14",
@@ -328,7 +332,8 @@
     "a": "dp.z14",
     "quoi": "Selon rf_etal : une charretière du fleuve, à la halle, donne la figue ou les nouvelles de la veuve."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_rf_roue_z14",
@@ -339,7 +344,8 @@
     "a": "dp.z14",
     "quoi": "Si rf_roue vaut « chapelle » : la place de la métayère est vide à la halle."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_rf_roue_z10",
@@ -350,7 +356,8 @@
     "a": "dp.z10",
     "quoi": "Si rf_roue vaut « metayere » : à {lieu:b_trois_chenes}, on dit que sur la côte on porte encore les morts à bras."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z10."
   }
  ]
 }

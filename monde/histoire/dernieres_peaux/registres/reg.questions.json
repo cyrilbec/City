@@ -344,6 +344,112 @@
     "etat": "ouverte",
     "en_attendant": "Suit la bible : un mort en {g:annee-23}, la barque en {g:annee-21}.",
     "origine": "bible"
+   },
+   {
+    "id": "Q27",
+    "sujet": "Une année désignée qui n'est plus au ballot",
+    "constat": "Une quête hors du fil peut avoir sorti l'année que le grain ou les mites désignent ; les deux chemins de référence ne nomment pas non plus les mêmes années.",
+    "ou": [
+     "reg.economie",
+     "dp.c2.7",
+     "dp.c5.5",
+     "dp.z04.rudd"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Choix provisoire : la plus ancienne année restante est prise.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q28",
+    "sujet": "La fille {de jonas_rudd.complet}",
+    "constat": "La quête « La meule fendue » donne à {jonas_rudd} une fille quittée sur la même promesse que celle {de abel} : elle change la figure du maître et annonce le thème avant le chapitre 4.",
+    "ou": [
+     "dp.z04.rudd"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "La fiche courte est gardée.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q29",
+    "sujet": "Les pièces {de abel} hors du Nord",
+    "constat": "La bible dit qu'il n'a presque jamais de dollars ; plusieurs quêtes en ville lui font payer une pièce (embauche, veillée), et ballot.dollars ne compte pas les centimes.",
+    "ou": [
+     "dp.z16.pourboire",
+     "dp.z17.veillee"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Aucun effet sur ballot.dollars pour ces deux paiements.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q30",
+    "sujet": "Une année brûlée vendue pour de la graine",
+    "constat": "Le renard roux de {g:annee-6} est au cuir brûlé (cinquante cents au Sud) : il ne paie pas la semence d'un champ de riz.",
+    "ou": [
+     "dp.z09.canardiere"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "L'issue est gardée.",
+    "origine": "mise en données",
+    "options": [
+     "La donner au grainetier, qui accepte par égard",
+     "Ajouter sa journée de travail au prix"
+    ]
+   },
+   {
+    "id": "Q31",
+    "sujet": "Des quêtes sans dilemme ni suite",
+    "constat": "Les quêtes des Plages, des Îles du large et de la Rive sud, et plusieurs en ville, ne laissent aucune trace dans le monde et opposent des choix sans personne.",
+    "ou": [
+     "dp.z15",
+     "dp.z18",
+     "dp.z19",
+     "dp.z16.diables"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Gardées telles quelles, une variable de choix ajoutée.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q32",
+    "sujet": "La halle des maraîchers reçoit trop de nouvelles",
+    "constat": "Plus de dix suites de quêtes tombent à la halle du Vieux Carré ; le joueur n'y entendra qu'une longue liste.",
+    "ou": [
+     "dp.z14"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Toutes portées à la zone 14 ; à trier à son écriture.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q33",
+    "sujet": "Quêtes de même forme",
+    "constat": "Chercher qui abîme ou vole (viande, manches, résine, piquets, cuillère, paon) ; une mule ou une bête à déplacer ; des tortues au bayou et aux plages ; deux dettes à la banque côte à côte dans les Terres rouges.",
+    "ou": [
+     "dp.z01.carcajou",
+     "dp.z03.manches",
+     "dp.z08.godets",
+     "dp.z05.piquets",
+     "dp.z10.tortues",
+     "dp.z15.tortues"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Aucune quête retirée.",
+    "origine": "mise en données"
+   },
+   {
+    "id": "Q34",
+    "sujet": "Faits de carte à accorder",
+    "constat": "Des suites « quand il repasse » dans les Fjords, que le fil quitte par la mer ; {jonas_rudd} présent aux Fjords en {g:annee-18} ; des orignaux autour d'un lac du Sud.",
+    "ou": [
+     "dp.z02",
+     "dp.z02.cloche",
+     "dp.z07.tete"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Gardé.",
+    "origine": "mise en données"
    }
   ]
  }

@@ -1870,6 +1870,1336 @@
     "sequences": [
      "dp.p.2"
     ]
+   },
+   {
+    "id": "muletier_ravitaillement",
+    "nom": "Le muletier du ravitaillement",
+    "sorte": "figurant",
+    "zone": 1,
+    "role": "Monte le ravitaillement du refuge et redescend le courrier et les relevés de la station.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.releve",
+    "premiere": "dp.z01.releve",
+    "sequences": []
+   },
+   {
+    "id": "aili_koskinen",
+    "nom": "{aili_koskinen} {aili_koskinen.famille}",
+    "sorte": "figurant",
+    "zone": 1,
+    "role": "Buandière au bourg minier ; croit depuis seize ans que son mari a filé avec l'argent des peaux.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.glacier",
+    "premiere": "dp.z01.glacier",
+    "lieu": "b_lantern_meadow",
+    "prenom": "Aili",
+    "famille": "Koskinen",
+    "age": 50,
+    "veut": "Qu'on ne rouvre pas ce qu'elle a fermé.",
+    "sequences": [
+     "dp.z01.glacier"
+    ]
+   },
+   {
+    "id": "matti_koskinen",
+    "nom": "{matti_koskinen} {matti_koskinen.famille}",
+    "sorte": "mort_avant",
+    "zone": 1,
+    "role": "Trappeur finlandais tombé dans une crevasse il y a seize ans en redescendant vendre.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.z01.glacier",
+    "lieu": "z01_glacier",
+    "prenom": "Matti",
+    "famille": "{aili_koskinen.famille}",
+    "sequences": [
+     "dp.z01.glacier"
+    ]
+   },
+   {
+    "id": "scieurs_glace",
+    "nom": "Les deux scieurs de glace",
+    "sorte": "groupe",
+    "zone": 1,
+    "role": "Scient et halent la glace du lac pour le refuge et les maisons d'en bas.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.carcajou",
+    "premiere": "dp.z01.carcajou",
+    "lieu": "z01_scie_glace",
+    "sequences": [
+     "dp.z01.carcajou"
+    ]
+   },
+   {
+    "id": "gudrun_aasen",
+    "nom": "{gudrun_aasen} {gudrun_aasen.famille}",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "La vieille qui tient le fumoir et nourrit les veuves.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.roue",
+    "premiere": "dp.z02.roue",
+    "lieu": "z02_fumoir",
+    "prenom": "Gudrun",
+    "famille": "Aasen",
+    "age": 71,
+    "veut": "Passer l'hiver sans rien demander.",
+    "sequences": [
+     "dp.z02.roue"
+    ]
+   },
+   {
+    "id": "arne_mellum",
+    "nom": "{arne_mellum} {arne_mellum.famille}",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Pêcheur endetté au magasin ; a monté la roue.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.roue",
+    "premiere": "dp.z02.roue",
+    "lieu": "z02_roue_poissons",
+    "prenom": "Arne",
+    "famille": "Mellum",
+    "age": 36,
+    "veut": "Voir la colonne de son compte descendre à zéro.",
+    "sequences": [
+     "dp.z02.roue"
+    ]
+   },
+   {
+    "id": "saleuse_marches",
+    "nom": "La saleuse",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Saleuse au village ; a un sac de sel de côté et une rancune contre une chèvre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.affaire",
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords",
+    "sequences": [
+     "dp.z02.affaire"
+    ]
+   },
+   {
+    "id": "vieux_chevre",
+    "nom": "Le voisin aux chèvres",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Vend une chèvre, puis la corde.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.affaire",
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords",
+    "sequences": [
+     "dp.z02.affaire"
+    ]
+   },
+   {
+    "id": "chevre_marches",
+    "nom": "La chèvre",
+    "sorte": "bete",
+    "zone": 2,
+    "role": "Ne monte pas les marches.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords",
+    "sequences": [
+     "dp.z02.affaire"
+    ]
+   },
+   {
+    "id": "charpentier_marches",
+    "nom": "{charpentier_marches} {charpentier_marches.famille}",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Charpentier de barques ; a vu {jonas_rudd} repêcher {abel} il y a dix-huit ans.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.cloche",
+    "premiere": "dp.z02.cloche",
+    "lieu": "village_fjords",
+    "prenom": "Ivar",
+    "famille": "Solbakken",
+    "age": 64,
+    "sequences": [
+     "dp.z02.cloche"
+    ]
+   },
+   {
+    "id": "adela_whitcomb",
+    "nom": "{adela_whitcomb} {adela_whitcomb.famille}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Naturaliste payée par une bourse de musée ; cherche le nid du guillemot marbré.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.nid",
+    "premiere": "dp.z03.nid",
+    "lieu": "z03_echelle_botaniste",
+    "prenom": "Adela",
+    "famille": "Whitcomb",
+    "age": 34,
+    "veut": "Une pièce à montrer avant la fin de l'été.",
+    "sequences": [
+     "dp.z03.nid"
+    ]
+   },
+   {
+    "id": "obed_pettigrew",
+    "nom": "{obed_pettigrew} {obed_pettigrew.famille}",
+    "sorte": "figurant",
+    "zone": 3,
+    "role": "Fendeur de bardeaux logé dans une souche ; a connu {jonas_rudd} et son élève.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.dette",
+    "premiere": "dp.z03.dette",
+    "lieu": "z03_souche_maison",
+    "prenom": "Obed",
+    "famille": "Pettigrew",
+    "age": 70,
+    "sequences": [
+     "dp.z03.dette"
+    ]
+   },
+   {
+    "id": "bucherons_big_stump",
+    "nom": "Les bûcherons de Big Stump",
+    "sorte": "groupe",
+    "zone": 3,
+    "role": "Une quinzaine d'hommes, dont un Suédois, un nouveau et un cuisinier.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z03.manches",
+    "premiere": "dp.z03.manches",
+    "lieu": "z03_camp_bucherons",
+    "sequences": [
+     "dp.z03.manches"
+    ]
+   },
+   {
+    "id": "fille_rudd",
+    "nom": "{fille_rudd} {fille_rudd.famille}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Fille {de jonas_rudd.complet}, laissée en bas en {g:annee-33} avec la promesse d'un printemps.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.rudd",
+    "premiere": "dp.z04.rudd",
+    "prenom": "Nettie",
+    "famille": "{jonas_rudd.famille}",
+    "sequences": [
+     "dp.z04.rudd"
+    ]
+   },
+   {
+    "id": "veuve_passerelle",
+    "nom": "{veuve_passerelle} {veuve_passerelle.famille}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Vieille femme seule de l'autre côté de la gorge ; a ôté elle-même les planches de sa passerelle.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.passerelle",
+    "premiere": "dp.z04.passerelle",
+    "prenom": "Dorcas",
+    "famille": "Yeary",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   {
+    "id": "mere_broadaxe",
+    "nom": "{mere_broadaxe} {mere_broadaxe.famille}",
+    "sorte": "figurant",
+    "zone": 4,
+    "role": "Mère de la ferme en pente ; famille noire propriétaire à crédit depuis deux générations.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z04.sanglier",
+    "premiere": "dp.z04.sanglier",
+    "prenom": "Lula",
+    "famille": "Gaines",
+    "sequences": [
+     "dp.z04.sanglier"
+    ]
+   },
+   {
+    "id": "porte_chaine",
+    "nom": "{porte_chaine} {porte_chaine.famille}",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Porte-chaîne des arpenteurs, payé à la saison ; on le croit coupable.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.piquets",
+    "premiere": "dp.z05.piquets",
+    "prenom": "Elmer",
+    "famille": "Bynum",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   {
+    "id": "fermier_fumoir",
+    "nom": "{fermier_fumoir} {fermier_fumoir.famille}",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Tient le fumoir ; endetté à la banque, veut que sa terre soit noyée pour qu'on la lui paie.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.piquets",
+    "premiere": "dp.z05.piquets",
+    "prenom": "Homer",
+    "famille": "Ledbetter",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   {
+    "id": "vieux_muletier",
+    "nom": "{vieux_muletier} {vieux_muletier.famille}",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Muletier à la retraite ; a acheté la mule {de abel} en {g:annee_montee}.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.longe",
+    "premiere": "dp.z05.longe",
+    "prenom": "Teodoro",
+    "famille": "Salas",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   {
+    "id": "mule_grise",
+    "nom": "La mule grise",
+    "sorte": "bete",
+    "zone": 5,
+    "role": "La mule vendue à {lieu:b_pierrerousse.court} en {g:annee_montee}, très vieille. Mortelle : une issue la fait abattre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.longe",
+    "premiere": "dp.z05.longe",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   {
+    "id": "mineur_bons",
+    "nom": "{mineur_bons} {mineur_bons.famille}",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Mineur ; paie en bons de la compagnie un col pour sa femme.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.bons",
+    "premiere": "dp.z05.bons",
+    "prenom": "Nunzio",
+    "famille": "Ferri",
+    "sequences": [
+     "dp.z05.bons"
+    ]
+   },
+   {
+    "id": "commis_magasin",
+    "nom": "Le commis du magasin de la compagnie",
+    "sorte": "figurant",
+    "zone": 5,
+    "role": "Tient le comptoir et les numéros de fond.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z05.bons",
+    "premiere": "dp.z05.bons",
+    "sequences": [
+     "dp.z05.bons"
+    ]
+   },
+   {
+    "id": "berger_greniers",
+    "nom": "{berger_greniers} {berger_greniers.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Éleveur anglophone de Pepper Patch, hypothéqué à la banque ; veut vendre les jarres de la falaise.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.jarres",
+    "premiere": "dp.z06.jarres",
+    "prenom": "Wade",
+    "famille": "Satterfield",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   {
+    "id": "vieux_du_canal",
+    "nom": "{vieux_du_canal} {vieux_du_canal.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Vieux du bourg d'adobe ; ses grand-mères ont gardé le maïs du grenier.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.jarres",
+    "premiere": "dp.z06.jarres",
+    "prenom": "Abundio",
+    "famille": "Montoya",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   {
+    "id": "professeur_fouilles",
+    "nom": "{professeur_fouilles} {professeur_fouilles.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Professeur d'un musée de l'Est à la fouille ; commande sans savoir faire.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.os",
+    "premiere": "dp.z06.os",
+    "prenom": "Lionel",
+    "famille": "Ashby",
+    "sequences": [
+     "dp.z06.os"
+    ]
+   },
+   {
+    "id": "ouvrier_fouilles",
+    "nom": "{ouvrier_fouilles} {ouvrier_fouilles.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Ouvrier de la fouille ; ne parle qu'espagnol, sait manier les charges.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.os",
+    "premiere": "dp.z06.os",
+    "prenom": "Tiburcio",
+    "famille": "Ruiz",
+    "sequences": [
+     "dp.z06.os"
+    ]
+   },
+   {
+    "id": "aviateur_poste",
+    "nom": "{aviateur_poste} {aviateur_poste.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Jeune aviateur de la poste, plus tard baptêmes de l'air sur la prairie (dp.z09.aviateur).",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.courrier",
+    "premiere": "dp.z06.courrier",
+    "prenom": "Wendell",
+    "famille": "Kimsey",
+    "sequences": [
+     "dp.z06.courrier",
+     "dp.z09.aviateur"
+    ]
+   },
+   {
+    "id": "berger_ecluse",
+    "nom": "{berger_ecluse} {berger_ecluse.famille}",
+    "sorte": "figurant",
+    "zone": 6,
+    "role": "Berger venu des montagnes d'Europe, seul avec ses chiens à la ferme de l'écluse ; ne lit pas l'anglais.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z06.courrier",
+    "premiere": "dp.z06.courrier",
+    "prenom": "Josip",
+    "famille": "Babić",
+    "sequences": [
+     "dp.z06.courrier"
+    ]
+   },
+   {
+    "id": "pecheur_filets",
+    "nom": "{pecheur_filets} {pecheur_filets.famille}",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Pêcheur noir de la rive ; fume ses poissons-chats et les vend au hameau.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.filets",
+    "premiere": "dp.z07.filets",
+    "prenom": "Cato",
+    "famille": "Brumfield",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   {
+    "id": "releveur_lac",
+    "nom": "Le releveur de l'échelle des eaux",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Vient à bicyclette à huit heures et à dix-sept noter le niveau du lac.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.filets",
+    "premiere": "dp.z07.filets",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   {
+    "id": "chevrier",
+    "nom": "{chevrier} {chevrier.famille}",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Garde les chèvres du fort ; joue de l'harmonica, ne sait pas nager.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.chevres",
+    "premiere": "dp.z07.chevres",
+    "prenom": "Ambrose",
+    "famille": "Keel",
+    "sequences": [
+     "dp.z07.chevres"
+    ]
+   },
+   {
+    "id": "monsieur_ville",
+    "nom": "{monsieur_ville} {monsieur_ville.famille}",
+    "sorte": "figurant",
+    "zone": 7,
+    "role": "Citadin descendu au pavillon, qui veut une tête d'orignal.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z07.tete",
+    "premiere": "dp.z07.tete",
+    "prenom": "Clifford",
+    "famille": "Sayre",
+    "sequences": [
+     "dp.z07.tete"
+    ]
+   },
+   {
+    "id": "voisine_chant",
+    "nom": "{voisine_chant} {voisine_chant.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Fermière des pins ; appelle ses porcs en chantant.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.truie",
+    "premiere": "dp.z08.truie",
+    "prenom": "Ola",
+    "famille": "Tarver",
+    "sequences": [
+     "dp.z08.truie"
+    ]
+   },
+   {
+    "id": "voisine_marmite",
+    "nom": "{voisine_marmite} {voisine_marmite.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Sa voisine ; appelle les siens en frappant une marmite.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.truie",
+    "premiere": "dp.z08.truie",
+    "prenom": "Vesta",
+    "famille": "Sills",
+    "sequences": [
+     "dp.z08.truie"
+    ]
+   },
+   {
+    "id": "colporteur_marais",
+    "nom": "{colporteur_marais} {colporteur_marais.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Colporteur à pied, casseroles et coupons pris à crédit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.perches",
+    "premiere": "dp.z08.perches",
+    "prenom": "Elias",
+    "famille": "Haddad",
+    "sequences": [
+     "dp.z08.perches"
+    ]
+   },
+   {
+    "id": "gemmeur",
+    "nom": "{gemmeur} {gemmeur.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Résinier et métayer noir de Graysand ; paie au magasin de l'exploitant les barils qui manquent.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Cyrus",
+    "famille": "Mabry",
+    "sequences": [
+     "dp.z08.godets"
+    ]
+   },
+   {
+    "id": "vieux_manchot",
+    "nom": "{vieux_manchot} {vieux_manchot.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Ancien scieur blanc, une main laissée à la scierie ; vide les godets la nuit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Dub",
+    "famille": "Stringer",
+    "sequences": [
+     "dp.z08.godets"
+    ]
+   },
+   {
+    "id": "chef_gemme",
+    "nom": "{chef_gemme} {chef_gemme.famille}",
+    "sorte": "figurant",
+    "zone": 8,
+    "role": "Contremaître à cheval de l'exploitant de térébenthine ; compte les barils.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z08.godets",
+    "premiere": "dp.z08.godets",
+    "prenom": "Floyd",
+    "famille": "Abney",
+    "sequences": [
+     "dp.z08.godets"
+    ]
+   },
+   {
+    "id": "vieux_canardiere",
+    "nom": "{vieux_canardiere} {vieux_canardiere.famille}",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Vieux fermier cadien qui a connu le père {de abel} et l'a vu chasser pour le marché.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.canardiere",
+    "premiere": "dp.z09.canardiere",
+    "prenom": "Alcide",
+    "famille": "Hébert",
+    "sequences": [
+     "dp.z09.canardiere"
+    ]
+   },
+   {
+    "id": "proprietaire_jument",
+    "nom": "{proprietaire_jument} {proprietaire_jument.famille}",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Créole noire francophone ; fait courir sa jument le dimanche.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.juge",
+    "premiere": "dp.z09.juge",
+    "prenom": "Vernice",
+    "famille": "Arceneaux",
+    "sequences": [
+     "dp.z09.juge"
+    ]
+   },
+   {
+    "id": "cavalier_ranch",
+    "nom": "{cavalier_ranch} {cavalier_ranch.famille}",
+    "sorte": "figurant",
+    "zone": 9,
+    "role": "Vacher mexicain du ranch Lazy Spur ; monte et parie sa paie.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z09.juge",
+    "premiere": "dp.z09.juge",
+    "prenom": "Refugio",
+    "famille": "Cantú",
+    "sequences": [
+     "dp.z09.juge"
+    ]
+   },
+   {
+    "id": "ramasseuse_mousse",
+    "nom": "{ramasseuse_mousse} {ramasseuse_mousse.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Femme créole noire, mène le travail de sa famille au séchoir à mousse ; vend au poids au chaland.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z10.mousse",
+    "premiere": "dp.z10.mousse",
+    "prenom": "Delphine",
+    "famille": "Batiste",
+    "sequences": [
+     "dp.z10.mousse"
+    ]
+   },
+   {
+    "id": "patron_chaland",
+    "nom": "{patron_chaland} {patron_chaland.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Patron du chaland-magasin ; vend à crédit aux camps du fond et achète leur mousse.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z10.mousse",
+    "premiere": "dp.z10.mousse",
+    "prenom": "Anatole",
+    "famille": "Gautreaux",
+    "sequences": [
+     "dp.z10.mousse"
+    ]
+   },
+   {
+    "id": "pecheur_tortues",
+    "nom": "{pecheur_tortues} {pecheur_tortues.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Pêcheur cadien de {lieu:pilotis} ; garde en parc des tortues happantes pour les restaurants.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z10.tortues",
+    "premiere": "dp.z10.tortues",
+    "prenom": "Clébert",
+    "famille": "Ledet",
+    "sequences": [
+     "dp.z10.tortues"
+    ]
+   },
+   {
+    "id": "constructeur_pirogues",
+    "nom": "{constructeur_pirogues} {constructeur_pirogues.famille}",
+    "sorte": "figurant",
+    "zone": 10,
+    "role": "Constructeur de pirogues houma de {lieu:h_vieille_rive}, de langue française.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z10.bois",
+    "premiere": "dp.z10.bois",
+    "prenom": "Sosthène",
+    "famille": "Billiot",
+    "sequences": [
+     "dp.z10.bois"
+    ]
+   },
+   {
+    "id": "femme_conque",
+    "nom": "{femme_conque} {femme_conque.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Femme des passes qui attend son passeur à la conque avec un sac de farine.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.conque",
+    "premiere": "dp.z11.conque",
+    "prenom": "Ursule",
+    "famille": "Guidry",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   {
+    "id": "epicier_barque",
+    "nom": "{epicier_barque} {epicier_barque.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Épicier en barque qui fait la tournée des camps sans route.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.conque",
+    "premiere": "dp.z11.conque",
+    "prenom": "Onésime",
+    "famille": "Theriot",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   {
+    "id": "maraichere_verger",
+    "nom": "{maraichere_verger} {maraichere_verger.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Sicilienne ; tient avec les siens un verger sur levée et piège le rat musqué l'hiver.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.rats",
+    "premiere": "dp.z11.rats",
+    "prenom": "Rosalia",
+    "famille": "Lo Bianco",
+    "sequences": [
+     "dp.z11.rats"
+    ]
+   },
+   {
+    "id": "veuve_citerne",
+    "nom": "{veuve_citerne} {veuve_citerne.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Veuve cadienne du camp brûlé ; sa maison a été emportée par la marée.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Eulalie",
+    "famille": "Chauvin",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   {
+    "id": "secheur_maison",
+    "nom": "{secheur_maison} {secheur_maison.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Sécheur de crevettes venu des Philippines ; a trouvé la maison vide et refait le toit.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Benigno",
+    "famille": "Abad",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   {
+    "id": "femme_secheur",
+    "nom": "{femme_secheur} {femme_secheur.famille}",
+    "sorte": "figurant",
+    "zone": 11,
+    "role": "Femme du sécheur, née dans le pays.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z11.maison",
+    "premiere": "dp.z11.maison",
+    "prenom": "Noémie",
+    "famille": "{secheur_maison.famille}",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   {
+    "id": "proprietaire_arpent",
+    "nom": "{proprietaire_arpent} {proprietaire_arpent.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Femme noire propriétaire avec les siens d'un étroit arpent entre deux plantations.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.bain",
+    "premiere": "dp.z12.bain",
+    "prenom": "Alberta",
+    "famille": "Jarreau",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   {
+    "id": "gardien_bain",
+    "nom": "{gardien_bain} {gardien_bain.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Homme du pays payé par la paroisse pour compter les bêtes au bain contre la tique.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.bain",
+    "premiere": "dp.z12.bain",
+    "prenom": "Numa",
+    "famille": "Ory",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   {
+    "id": "veuve_etal",
+    "nom": "{veuve_etal} {veuve_etal.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Veuve de la côte des Allemands ; tient un étal sans s'y tenir.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.etal",
+    "premiere": "dp.z12.etal",
+    "prenom": "Barbara",
+    "famille": "Haydel",
+    "sequences": [
+     "dp.z12.etal"
+    ]
+   },
+   {
+    "id": "charron",
+    "nom": "{charron} {charron.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Charron noir à son compte ; son père forgeait sur l'habitation.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Ulger",
+    "famille": "Toussaint",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   {
+    "id": "metayere_arpent",
+    "nom": "{metayere_arpent} {metayere_arpent.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Métayère cadienne qui porte le vendredi sa récolte au marché de la ville.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Zulma",
+    "famille": "Trahan",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   {
+    "id": "diacre_chapelle",
+    "nom": "{diacre_chapelle} {diacre_chapelle.famille}",
+    "sorte": "figurant",
+    "zone": 12,
+    "role": "Diacre de la chapelle des champs ; tient la caisse d'entraide.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z12.roue",
+    "premiere": "dp.z12.roue",
+    "prenom": "Ezra",
+    "famille": "Rideau",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   {
+    "id": "cuisiniere_paon",
+    "nom": "{cuisiniere_paon} {cuisiniere_paon.famille}",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Cuisinière de la maison du paon depuis douze ans ; loge au toit ; veuve.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Clarisse",
+    "famille": "Prudhomme",
+    "tuable_des": "dp.z13.argenterie",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   {
+    "id": "chauffeur_coupe",
+    "nom": "{chauffeur_coupe} {chauffeur_coupe.famille}",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Chauffeur de l'auto électrique ; dort à la remise ; doit de l'argent à un bookmaker du port.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Patrick",
+    "famille": "Mulcahy",
+    "tuable_des": "dp.z13.argenterie",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   {
+    "id": "maitresse_paon",
+    "nom": "{maitresse_paon} {maitresse_paon.famille}",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Maîtresse de la maison du paon ; compte l'argenterie et tient les gens à distance.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Caroline",
+    "famille": "Ravenel",
+    "tuable_des": "dp.z13.argenterie",
+    "sequences": [
+     "dp.z13.argenterie",
+     "dp.z13.paon"
+    ]
+   },
+   {
+    "id": "jardinier_paon",
+    "nom": "{jardinier_paon} {jardinier_paon.famille}",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Jardinier de la maison du paon ; tient la grille du jardin et n'a jamais gardé le paon.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z13.paon",
+    "prenom": "Émile",
+    "famille": "Bouligny",
+    "tuable_des": "dp.z13.paon",
+    "sequences": [
+     "dp.z13.paon"
+    ]
+   },
+   {
+    "id": "contremaitre_quai",
+    "nom": "{contremaitre_quai} {contremaitre_quai.famille}",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Contremaître du quai du coton ; tient le carnet d'embauche ; a tenu la liste pendant la grève de {g:annee-3}.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z14.quai",
+    "prenom": "Dennis",
+    "famille": "Kearney",
+    "tuable_des": "dp.z14.quai",
+    "sequences": [
+     "dp.z14.quai"
+    ]
+   },
+   {
+    "id": "docker_piquet",
+    "nom": "{docker_piquet} {docker_piquet.famille}",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Docker du piquet, plus de cinquante ans ; tient la porte depuis l'aube ; sa famille vit de sa paie du coton.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z14.quai",
+    "prenom": "Alphonse",
+    "famille": "Honoré",
+    "tuable_des": "dp.z14.quai",
+    "sequences": [
+     "dp.z14.quai"
+    ]
+   },
+   {
+    "id": "tenancier_soda",
+    "nom": "{tenancier_soda} {tenancier_soda.famille}",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Tenancier du soda-fontaine de la rue Bourbon ; compte les tasses et ne sourit jamais.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z14.bouree",
+    "prenom": "Vincent",
+    "famille": "Lamarca",
+    "tuable_des": "dp.z14.bouree",
+    "sequences": [
+     "dp.z14.bouree"
+    ]
+   },
+   {
+    "id": "joueur_bouree",
+    "nom": "{joueur_bouree} {joueur_bouree.famille}",
+    "sorte": "figurant",
+    "zone": 14,
+    "role": "Ancien marin, joueur de bouré de la pièce du fond depuis trente ans ; ne parle que pour annoncer une carte.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z14.bouree",
+    "prenom": "Nestor",
+    "famille": "Fortier",
+    "tuable_des": "dp.z14.bouree",
+    "sequences": [
+     "dp.z14.bouree"
+    ]
+   },
+   {
+    "id": "acheteur_oeufs",
+    "nom": "{acheteur_oeufs} {acheteur_oeufs.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Acheteur de la ville ; achète les œufs de tortue aux pêcheurs de la pointe pour le marché.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z15.tortues",
+    "prenom": "Aristide",
+    "famille": "Fabre",
+    "tuable_des": "dp.z15.tortues",
+    "sequences": [
+     "dp.z15.tortues"
+    ]
+   },
+   {
+    "id": "chef_station",
+    "nom": "{chef_station} {chef_station.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Chef de la station de sauvetage ; tire le mortier et commande les rameurs.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z15.mortier",
+    "prenom": "Ferdinand",
+    "famille": "Gaudet",
+    "tuable_des": "dp.z15.mortier",
+    "sequences": [
+     "dp.z15.mortier"
+    ]
+   },
+   {
+    "id": "marin_lougre",
+    "nom": "{marin_lougre} {marin_lougre.famille}",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Un des trois marins du lougre échoué sur la barre.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z15.mortier",
+    "prenom": "Joseph",
+    "famille": "Bilodeau",
+    "tuable_des": "dp.z15.mortier",
+    "sequences": [
+     "dp.z15.mortier"
+    ]
+   },
+   {
+    "id": "chef_embauche",
+    "nom": "{chef_embauche} {chef_embauche.famille}",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Chef d'équipe de l'embauche du matin ; tient la liste à la craie et perçoit la part de chacun.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z16.pourboire",
+    "prenom": "Frank",
+    "famille": "Dolan",
+    "tuable_des": "dp.z16.pourboire",
+    "sequences": [
+     "dp.z16.pourboire"
+    ]
+   },
+   {
+    "id": "docker_age",
+    "nom": "{docker_age} {docker_age.famille}",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Docker de soixante ans, trente ans de quai, jambe raide ; reste au bout de la file.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z16.pourboire",
+    "prenom": "Pietro",
+    "famille": "Lanza",
+    "tuable_des": "dp.z16.pourboire",
+    "sequences": [
+     "dp.z16.pourboire"
+    ]
+   },
+   {
+    "id": "meneur_diables",
+    "nom": "{meneur_diables} {meneur_diables.famille}",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Meneur des diables au hangar du café ; crie les mises en trois langues.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z16.diables",
+    "prenom": "Florent",
+    "famille": "Arcement",
+    "tuable_des": "dp.z16.diables",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   {
+    "id": "parieurs_docks",
+    "nom": "Les parieurs du hangar",
+    "sorte": "groupe",
+    "zone": 16,
+    "role": "Dockers et manutentionnaires du hangar, en casquette ; certains misent leur paie du jour.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z16.diables",
+    "tuable_des": "dp.z16.diables",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   {
+    "id": "veuve_faubourg",
+    "nom": "{veuve_faubourg} {veuve_faubourg.famille}",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Veuve de la rue du faubourg, lessiveuse ; fait la veillée à la porte.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Armantine",
+    "famille": "Lacour",
+    "tuable_des": "dp.z17.veillee",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "tresorier_societe",
+    "nom": "{tresorier_societe} {tresorier_societe.famille}",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Trésorier de la société d'entraide ; tient le cahier des cotisations, correct et sans pitié.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Oscar",
+    "famille": "Mercadel",
+    "tuable_des": "dp.z17.veillee",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "defunt_faubourg",
+    "nom": "{defunt_faubourg} {defunt_faubourg.famille}",
+    "sorte": "mort_avant",
+    "zone": 17,
+    "role": "Docker, mort de la fièvre trois jours avant la quête ; cotisations en retard de trois mois.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Eugène",
+    "famille": "{veuve_faubourg.famille}",
+    "tuable_des": null,
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "meneuse_billes",
+    "nom": "{meneuse_billes} {meneuse_billes.famille}",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Fillette de dix ans qui tient le compte du rond ; ne rit pas des adultes qui se trompent.",
+    "enfant": true,
+    "mortel": false,
+    "premiere": "dp.z17.billes",
+    "prenom": "Irma",
+    "famille": "Simien",
+    "tuable_des": null,
+    "sequences": [
+     "dp.z17.billes"
+    ]
+   },
+   {
+    "id": "gardien_phare",
+    "nom": "{gardien_phare} {gardien_phare.famille}",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Gardien du phare {de lieu:ile_lanterne} ; compte les barriques d'huile.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z18.phare",
+    "prenom": "Edmond",
+    "famille": "Pitre",
+    "tuable_des": "dp.z18.phare",
+    "sequences": [
+     "dp.z18.phare"
+    ]
+   },
+   {
+    "id": "patron_passage",
+    "nom": "{patron_passage} {patron_passage.famille}",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Patron d'un bateau de passage qui achète l'huile du phare au double.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z18.phare",
+    "prenom": "Hilaire",
+    "famille": "Chiasson",
+    "tuable_des": "dp.z18.phare",
+    "sequences": [
+     "dp.z18.phare"
+    ]
+   },
+   {
+    "id": "ouvrier_betail",
+    "nom": "{ouvrier_betail} {ouvrier_betail.famille}",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Ouvrier de la compagnie resté sur l'île avec le bétail ; vend une vache maigre.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z18.coquilles",
+    "prenom": "Wilfrid",
+    "famille": "Trosclair",
+    "tuable_des": "dp.z18.coquilles",
+    "sequences": [
+     "dp.z18.coquilles"
+    ]
+   },
+   {
+    "id": "charpentier_rive",
+    "nom": "{charpentier_rive} {charpentier_rive.famille}",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Charpentier de bateaux de la rive sud ; achète le bois blanchi au poids.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z18.pelicans",
+    "prenom": "Louis",
+    "famille": "Serpas",
+    "tuable_des": "dp.z18.pelicans",
+    "sequences": [
+     "dp.z18.pelicans"
+    ]
+   },
+   {
+    "id": "chef_camp",
+    "nom": "{chef_camp} {chef_camp.famille}",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Chef du camp d'ostréiculteurs ; parle peu français, tient le bail du parc.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z19.huitres",
+    "prenom": "Stipe",
+    "famille": "Matić",
+    "tuable_des": "dp.z19.huitres",
+    "sequences": [
+     "dp.z19.huitres"
+    ]
+   },
+   {
+    "id": "inspecteur_parcs",
+    "nom": "{inspecteur_parcs} {inspecteur_parcs.famille}",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Inspecteur de la compagnie des parcs ; carnet, col dur, des piquets à compter.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z19.huitres",
+    "prenom": "Ruffin",
+    "famille": "Dubreuil",
+    "tuable_des": "dp.z19.huitres",
+    "sequences": [
+     "dp.z19.huitres"
+    ]
+   },
+   {
+    "id": "maraicher_mule",
+    "nom": "{maraicher_mule} {maraicher_mule.famille}",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Maraîcher italien dont la mule refuse le bac.",
+    "enfant": false,
+    "mortel": true,
+    "premiere": "dp.z19.bac",
+    "prenom": "Gaetano",
+    "famille": "Russo",
+    "tuable_des": "dp.z19.bac",
+    "sequences": [
+     "dp.z19.bac"
+    ]
    }
   ]
  }

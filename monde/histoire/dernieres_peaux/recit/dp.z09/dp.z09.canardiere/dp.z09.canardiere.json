@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_09",
@@ -23,7 +22,11 @@
   "abel",
   "vieux_canardiere"
  ],
- "conditions": [],
+ "conditions": [
+  {
+   "fait": "dp.c4.7"
+  }
+ ],
  "effets": [],
  "contraintes": [
   "pas_de_marqueur",

@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "ramasseuse_mousse",
-    "nom": "Célestine Batiste",
+    "nom": "{ramasseuse_mousse} {ramasseuse_mousse.famille}",
     "sorte": "figurant",
     "zone": 10,
     "role": "Femme créole noire, mène le travail de sa famille au séchoir à mousse ; vend au poids au chaland.",
@@ -17,10 +17,11 @@
     "mortel": true,
     "tuable_des": "dp.z10.mousse",
     "premiere": "dp.z10.mousse",
-    "prenom": "Célestine",
-    "famille": "Batiste"
+    "prenom": "{ramasseuse_mousse}",
+    "famille": "{ramasseuse_mousse.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {ramasseuse_mousse.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_patron_chaland",
@@ -29,7 +30,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "patron_chaland",
-    "nom": "Anatole Gautreaux",
+    "nom": "{patron_chaland} {patron_chaland.famille}",
     "sorte": "figurant",
     "zone": 10,
     "role": "Patron du chaland-magasin ; vend à crédit aux camps du fond et achète leur mousse.",
@@ -37,10 +38,10 @@
     "mortel": true,
     "tuable_des": "dp.z10.mousse",
     "premiere": "dp.z10.mousse",
-    "prenom": "Anatole",
-    "famille": "Gautreaux"
+    "prenom": "{patron_chaland}",
+    "famille": "{patron_chaland.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_pecheur_tortues",
@@ -49,7 +50,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "pecheur_tortues",
-    "nom": "Clébert Ledet",
+    "nom": "{pecheur_tortues} {pecheur_tortues.famille}",
     "sorte": "figurant",
     "zone": 10,
     "role": "Pêcheur cadien de {lieu:pilotis} ; garde en parc des tortues happantes pour les restaurants.",
@@ -57,10 +58,10 @@
     "mortel": true,
     "tuable_des": "dp.z10.tortues",
     "premiere": "dp.z10.tortues",
-    "prenom": "Clébert",
-    "famille": "Ledet"
+    "prenom": "{pecheur_tortues}",
+    "famille": "{pecheur_tortues.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_constructeur_pirogues",
@@ -69,7 +70,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "constructeur_pirogues",
-    "nom": "Aristide Billiot",
+    "nom": "{constructeur_pirogues} {constructeur_pirogues.famille}",
     "sorte": "figurant",
     "zone": 10,
     "role": "Constructeur de pirogues houma de {lieu:h_vieille_rive}, de langue française.",
@@ -77,10 +78,11 @@
     "mortel": true,
     "tuable_des": "dp.z10.bois",
     "premiere": "dp.z10.bois",
-    "prenom": "Aristide",
-    "famille": "Billiot"
+    "prenom": "{constructeur_pirogues}",
+    "famille": "{constructeur_pirogues.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {constructeur_pirogues.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "lieu_z10_ramasseurs_mousse",
@@ -89,7 +91,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z10_ramasseurs_mousse",
-    "nom": "Moss Curing Yard",
+    "nom": "{lieu:z10_ramasseurs_mousse}",
     "zone": 10,
     "carte": "points",
     "sequences": [
@@ -97,7 +99,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z10_magasin_flottant",
@@ -106,14 +108,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z10_magasin_flottant",
-    "nom": "Trading Boat",
+    "nom": "{lieu:z10_magasin_flottant}",
     "zone": 10,
     "carte": "points",
     "sequences": [
      "dp.z10.mousse"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z10_parc_tortues",
@@ -122,14 +124,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z10_parc_tortues",
-    "nom": "Turtle Crawl",
+    "nom": "{lieu:z10_parc_tortues}",
     "zone": 10,
     "carte": "points",
     "sequences": [
      "dp.z10.tortues"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z10_chemins_grumes",
@@ -138,14 +140,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z10_chemins_grumes",
-    "nom": "Notched Stumps",
+    "nom": "{lieu:z10_chemins_grumes}",
     "zone": 10,
     "carte": "points",
     "sequences": [
      "dp.z10.bois"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_by_mousse",
@@ -167,7 +169,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_by_tortues",
@@ -187,7 +189,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_by_bois",
@@ -208,7 +210,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_tortues",
@@ -227,7 +229,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_by_mousse_z14",
@@ -238,7 +240,8 @@
     "a": "dp.z14",
     "quoi": "Selon by_mousse (« bascule », « mouillee », « les_deux ») : une nouvelle entendue deux fois à la halle des maraîchers ou chez un matelassier (voir les issues)."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_by_mousse_z16",
@@ -249,7 +252,8 @@
     "a": "dp.z16",
     "quoi": "Si by_mousse vaut « juste » : au port, un commis jette à l'eau une balle de mousse moisie et maudit les gens du marais."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
    "id": "suite_by_tortues_z14",
@@ -260,7 +264,8 @@
     "a": "dp.z14",
     "quoi": "Si by_tortues vaut « treize » : la vieille tortue en vitrine d'un restaurant avec l'objet {de abel} dans le bec ; « douze » : l'histoire racontée au marché."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_by_bois_z16",
@@ -271,7 +276,8 @@
     "a": "dp.z16",
     "quoi": "Si by_bois vaut « scie » : un contremaître demande qui scie des bouts de billes ; « fond » : la même bille passe à la scierie, repêchée par d'autres."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
    "id": "suite_by_bois_epilogue",
@@ -282,7 +288,8 @@
     "a": "dp.e",
     "quoi": "Si by_bois vaut « entier » : une pirogue longue d'une seule pièce passe au large du marais loué, la proue couverte de toile."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.e."
   }
  ]
 }

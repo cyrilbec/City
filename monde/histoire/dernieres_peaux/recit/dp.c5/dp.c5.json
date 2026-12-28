@@ -23,7 +23,13 @@
  "passe_suivante": [
   "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
   "Écrire les fiches de direction artistique et de son du chapitre.",
-  "Relire contre la bible, section 7."
+  "Relire contre la bible, section 7.",
+  "Suite de dp.z06.jarres à placer en dp.c5.6 : Si tr_jarres vaut « vendues » : une caisse au pochoir d'un musée de l'Est sur le quai. Sinon : rien.",
+  "Suite de dp.z06.os à placer en dp.c5.6 : Un journal punaisé, ou le jeune savant sur sa malle, selon tr_os (entier, le_bout, casse).",
+  "Suite de dp.z08.godets à placer en dp.c5.6 : Si pt_godets vaut « nomme » : un fourgon grillagé de forçats au passage à niveau, une manche cousue entre les barreaux.",
+  "Suite de dp.z09.canardiere à placer en dp.c5.4 : Si pf_canardiere vaut « tiree » : une question à voix basse sur ce qu'il faisait tomber d'un coup. « noyee » : le vieux change de table.",
+  "Suite de dp.z09.juge à placer en dp.c5.6 : Si pf_juge vaut « denonce » : un homme lève un pouce en le montrant, et rit.",
+  "Suite de dp.z12.bain à placer en dp.c5.10 : Si rf_bain vaut « cachee » : sur le ponton, on refoule des vaches, la côte est en quarantaine. Ambiance seulement : le passage {de abel} ne change pas."
  ],
  "relu_par": [],
  "auteur": "ch5",

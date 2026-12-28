@@ -9,17 +9,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "veuve_faubourg",
-    "nom": "Rosalie Lacour",
+    "nom": "{veuve_faubourg} {veuve_faubourg.famille}",
     "sorte": "figurant",
     "zone": 17,
     "role": "Veuve de la rue du faubourg, lessiveuse ; fait la veillée à la porte.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z17.veillee",
-    "prenom": "Rosalie",
-    "famille": "Lacour"
+    "prenom": "{veuve_faubourg}",
+    "famille": "{veuve_faubourg.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {veuve_faubourg.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_tresorier_societe",
@@ -28,17 +29,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "tresorier_societe",
-    "nom": "Oscar Mercadel",
+    "nom": "{tresorier_societe} {tresorier_societe.famille}",
     "sorte": "figurant",
     "zone": 17,
     "role": "Trésorier de la société d'entraide ; tient le cahier des cotisations, correct et sans pitié.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z17.veillee",
-    "prenom": "Oscar",
-    "famille": "Mercadel"
+    "prenom": "{tresorier_societe}",
+    "famille": "{tresorier_societe.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_defunt_faubourg",
@@ -47,17 +48,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "defunt_faubourg",
-    "nom": "Eugène Lacour",
+    "nom": "{defunt_faubourg} {defunt_faubourg.famille}",
     "sorte": "mort_avant",
     "zone": 17,
     "role": "Docker, mort de la fièvre trois jours avant la quête ; cotisations en retard de trois mois.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z17.veillee",
-    "prenom": "Eugène",
-    "famille": "Lacour"
+    "prenom": "{defunt_faubourg}",
+    "famille": "{defunt_faubourg.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_meneuse_billes",
@@ -66,17 +67,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "meneuse_billes",
-    "nom": "Irma Simien",
+    "nom": "{meneuse_billes} {meneuse_billes.famille}",
     "sorte": "figurant",
     "zone": 17,
     "role": "Fillette de dix ans qui tient le compte du rond ; ne rit pas des adultes qui se trompent.",
     "enfant": true,
     "mortel": false,
     "premiere": "dp.z17.billes",
-    "prenom": "Irma",
-    "famille": "Simien"
+    "prenom": "{meneuse_billes}",
+    "famille": "{meneuse_billes.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_veillee",
@@ -97,7 +98,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_billes",
@@ -118,7 +119,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_billes_gagne",
@@ -129,7 +130,8 @@
     "a": "dp.z14",
     "quoi": "À la halle, la fillette du rond vend des billes de verre au cabas ; elle en a une qui a une fêlure, et elle la vend au prix d'une neuve."
    },
-   "etat": "ouverte"
+   "etat": "refusée",
+   "reponse": "la fillette vient de donner la bille fêlée à {abel} : elle ne peut pas la revendre. Suite retirée de la quête."
   },
   {
    "id": "suite_veillee_paye",
@@ -140,7 +142,8 @@
     "a": "dp.z16",
     "quoi": "Au quai, un docker de la rue du faubourg porte une chemise de deuil neuve, achetée avec une cotisation payée d'avance."
    },
-   "etat": "ouverte"
+   "etat": "refusée",
+   "reponse": "une cotisation n'achète pas une chemise : la nouvelle ne se comprend pas. Suite retirée de la quête."
   },
   {
    "id": "suite_veillee_assurance",
@@ -151,7 +154,8 @@
     "a": "dp.z14",
     "quoi": "À la halle, la veuve du faubourg vend des pralines au coin de la place, et dit à voix haute qu'elle a été roulée par une police."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "lieu_z17_jeu_billes",
@@ -160,14 +164,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z17_jeu_billes",
-    "nom": "Marble Ring",
+    "nom": "{lieu:z17_jeu_billes}",
     "zone": 17,
     "carte": "points",
     "sequences": [
      "dp.z17.billes"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z17_veillee_funebre",
@@ -176,14 +180,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z17_veillee_funebre",
-    "nom": "Crape on the Door",
+    "nom": "{lieu:z17_veillee_funebre}",
     "zone": 17,
     "carte": "points",
     "sequences": [
      "dp.z17.veillee"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z17_societe_secours",
@@ -192,14 +196,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z17_societe_secours",
-    "nom": "Benevolent Society Hall",
+    "nom": "{lieu:z17_societe_secours}",
     "zone": 17,
     "carte": "points",
     "sequences": [
      "dp.z17.veillee"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z17_assurance_quartier",
@@ -208,14 +212,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z17_assurance_quartier",
-    "nom": "Burial Insurance Window",
+    "nom": "{lieu:z17_assurance_quartier}",
     "zone": 17,
     "carte": "points",
     "sequences": [
      "dp.z17.veillee"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_19",
@@ -19,7 +18,8 @@
   "z00_bourg_du_bac"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "maraicher_mule"
  ],
  "conditions": [],
  "effets": [],
@@ -101,7 +101,12 @@
     "id": "passe",
     "titre": "Faire passer la mule",
     "comment": "La tenir par la bride et marcher devant le bac.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_mule",
+      "valeur": "passe"
+     }
+    ],
     "prix": "Le bac part avec un retard ; les charretiers grognent, et le maraîcher doit une journée de travail aux passeurs.",
     "suites": []
    },
@@ -109,7 +114,12 @@
     "id": "charrette",
     "titre": "Décharger la charrette",
     "comment": "Vider la charrette sur la rampe et porter les caisses à la main.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_mule",
+      "valeur": "charrette"
+     }
+    ],
     "prix": "Des artichauts écrasés ; la mule passe, mais le maraîcher n'a plus rien à vendre de l'autre côté.",
     "suites": []
    },
@@ -117,7 +127,12 @@
     "id": "attendre",
     "titre": "Laisser partir le bac",
     "comment": "Laisser le bac partir sans la mule.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_mule",
+      "valeur": "attendre"
+     }
+    ],
     "prix": "Le maraîcher manque le marché ; il offre un panier d'artichauts, et le joueur n'a rien gagné.",
     "suites": []
    }

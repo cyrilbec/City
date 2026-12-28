@@ -95,7 +95,7 @@
     "portee_m": 600
    }
   ],
-  "ce_qui_se_passe": "1. Au pied, un abri et un carnet : des dates, et « rien » en face de chacune. Une femme demande son café sans regarder qui est là. {abel} ne sait pas parler aux femmes : il répond au panier.\n2. L'épaule démise, elle ne monte plus. C'est le troisième et dernier été que sa bourse paie : un guillemot marbré, dont personne n'a décrit le nid.\n3. À l'aube, il attend sans remuer, comme au marais ; il suit le cri des yeux, grimpe, trouve sur une branche un lit de mousse, un œuf, l'oiseau dessus.\n4. Elle dit ce qu'il lui faut : l'œuf dans la ouate et l'oiseau. C'est ainsi qu'on fait preuve.\n5. Il choisit : prendre, montrer sans toucher, ou ne rien dire.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "pris",
@@ -166,6 +166,28 @@
     "quoi": "Le joueur sait pour les plumes : sur la branche, les mains {de abel} restent posées sur la mousse un long moment avant que le choix se propose."
    }
   ],
-  "echec": "S'il glisse, la corde le retient et il reprend au pied. L'oiseau revient à l'aube suivante, autant de fois qu'il faut."
+  "echec": "S'il glisse, la corde le retient et il reprend au pied. L'oiseau revient à l'aube suivante, autant de fois qu'il faut.",
+  "etapes_prevues": [
+   {
+    "titre": "Au pied",
+    "quoi": "Au pied, un abri et un carnet : des dates, et « rien » en face de chacune. Une femme demande son café sans regarder qui est là. {abel} ne sait pas parler aux femmes : il répond au panier."
+   },
+   {
+    "titre": "L'épaule démise",
+    "quoi": "L'épaule démise, elle ne monte plus. C'est le troisième et dernier été que sa bourse paie : un guillemot marbré, dont personne n'a décrit le nid."
+   },
+   {
+    "titre": "À l'aube",
+    "quoi": "À l'aube, il attend sans remuer, comme au marais ; il suit le cri des yeux, grimpe, trouve sur une branche un lit de mousse, un œuf, l'oiseau dessus."
+   },
+   {
+    "titre": "Elle dit ce qu'il lui faut",
+    "quoi": "Elle dit ce qu'il lui faut : l'œuf dans la ouate et l'oiseau. C'est ainsi qu'on fait preuve."
+   },
+   {
+    "titre": "Il choisit",
+    "quoi": "Il choisit : prendre, montrer sans toucher, ou ne rien dire."
+   }
+  ]
  }
 }

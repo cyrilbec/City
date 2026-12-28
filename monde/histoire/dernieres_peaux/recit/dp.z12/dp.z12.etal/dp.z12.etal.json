@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_12",
@@ -96,7 +95,7 @@
     "quoi": "La chaleur et la soif."
    }
   ],
-  "ce_qui_se_passe": "1. Prendre un melon et laisser, faute de pièces, ce qu'on a en poche : une cartouche, un bouton de corne, une boîte d'allumettes.\n2. S'éloigner ; au retour l'objet a disparu et un pot de figues attend, avec un papier : « Pour la monnaie. »\n3. Recommencer plus haut ; chaque fois la réponse est plus grosse que le dépôt.\n4. Guetter comme à l'affût et la surprendre une fois : « Vous partez jamais, vous ? »\n5. S'il pose une année avec son étiquette, la retrouver au tour suivant : « Y a une date dessus. C'est à quelqu'un. »\n6. Trouver comment finir.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "doit",
@@ -174,6 +173,32 @@
    {
     "a": "dp.z14",
     "quoi": "Selon rf_etal : la figue, la marche neuve ou la boîte d'allumettes, à la halle des maraîchers."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Prendre un melon et laisser",
+    "quoi": "Prendre un melon et laisser, faute de pièces, ce qu'on a en poche : une cartouche, un bouton de corne, une boîte d'allumettes."
+   },
+   {
+    "titre": "S'éloigner ; au retour l'objet a disparu et un pot",
+    "quoi": "S'éloigner ; au retour l'objet a disparu et un pot de figues attend, avec un papier : « Pour la monnaie. »"
+   },
+   {
+    "titre": "Recommencer plus haut ; chaque fois la réponse est plus",
+    "quoi": "Recommencer plus haut ; chaque fois la réponse est plus grosse que le dépôt."
+   },
+   {
+    "titre": "Guetter comme à l'affût et la surprendre une fois",
+    "quoi": "Guetter comme à l'affût et la surprendre une fois : « Vous partez jamais, vous ? »"
+   },
+   {
+    "titre": "S'il pose une année avec son étiquette",
+    "quoi": "S'il pose une année avec son étiquette, la retrouver au tour suivant : « Y a une date dessus. C'est à quelqu'un. »"
+   },
+   {
+    "titre": "Trouver comment finir",
+    "quoi": "Trouver comment finir."
    }
   ]
  }

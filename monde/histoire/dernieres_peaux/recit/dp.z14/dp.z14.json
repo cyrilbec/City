@@ -14,7 +14,15 @@
  "passe": 2,
  "passe_suivante": [
   "Les 2 quêtes secondaires sont en fiches courtes ; découper leurs étapes et écrire les répliques.",
-  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
+  "Suite de dp.z10.mousse à placer : Selon by_mousse (« bascule », « mouillee », « les_deux ») : une nouvelle entendue deux fois à la halle des maraîchers ou chez un matelassier (voir les issues).",
+  "Suite de dp.z10.tortues à placer : Si by_tortues vaut « treize » : la vieille tortue en vitrine d'un restaurant avec l'objet {de abel} dans le bec ; « douze » : l'histoire racontée au marché.",
+  "Suite de dp.z11.rats à placer : Selon dt_rats : la maraîchère du verger, si elle vit, à la halle des maraîchers (voir les issues).",
+  "Suite de dp.z11.maison à placer : Si dt_maison vaut « rendue » : la femme du sécheur, seule, vend des crevettes sèches à la halle.",
+  "Suite de dp.z12.etal à placer : Selon rf_etal : une charretière du fleuve, à la halle, donne la figue ou les nouvelles de la veuve.",
+  "Suite de dp.z12.roue à placer : Si rf_roue vaut « chapelle » : la place de la métayère est vide à la halle.",
+  "Suite de dp.z13.argenterie à placer : À la halle des maraîchers, une femme en tablier blanc vend des figues sous un linge : elle paie son loyer en fruits.",
+  "Suite de dp.z17.veillee à placer : À la halle, la veuve du faubourg vend des pralines au coin de la place, et dit à voix haute qu'elle a été roulée par une police."
  ],
  "relu_par": [],
  "auteur": "zone_14",

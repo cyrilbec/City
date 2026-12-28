@@ -10,9 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence.",
-  "Une fois professeur_fouilles au registre : variante si le professeur est mort (la fouille a plié ; le chef de gare achète pour elle, au même prix)."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_06",
@@ -217,6 +215,13 @@
      "valeur": "non_fait"
     },
     "quoi": "L'acheteur de la fouille est déjà connu : l'éleveur dit que « le professeur au chapeau » paie comptant."
+   },
+   {
+    "id": "professeur_mort",
+    "si": {
+     "mort": "professeur_fouilles"
+    },
+    "quoi": "La fouille a plié : le chef de gare achète les jarres pour elle, au même prix."
    }
   ],
   "echec": "Aucun. Une jarre lâchée se brise et ne compte plus ; le reste demeure possible.",

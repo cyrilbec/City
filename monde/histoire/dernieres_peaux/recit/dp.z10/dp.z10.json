@@ -15,7 +15,9 @@
  "passe": 2,
  "passe_suivante": [
   "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
-  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
+  "Suite de dp.z12.bain à placer : Si rf_bain vaut « bain » : la propriétaire, si elle vit, achète du lait au marché de {lieu:b_trois_chenes} et ne le salue pas.",
+  "Suite de dp.z12.roue à placer : Si rf_roue vaut « metayere » : à {lieu:b_trois_chenes}, on dit que sur la côte on porte encore les morts à bras."
  ],
  "relu_par": [],
  "auteur": "zone_10",

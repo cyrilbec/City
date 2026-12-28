@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_10",
@@ -104,7 +103,7 @@
     "quoi": "Du tabac : dans le marais, le chaland est seul à en vendre."
    }
   ],
-  "ce_qui_se_passe": "1. Prendre la journée qu'offre la famille et descendre les balles dans le chaland.\n2. Sentir au collier qu'une balle pèse comme du bois vert : le cœur est mouillé et lesté de vase.\n3. Au bord, voir passer sur la bascule un sac du patron, dont le poids est imprimé : il en manque un cinquième.\n4. Le patron, à qui ce vieux a l'air d'un homme qui ne triche pas, lui demande de dire si la bascule est juste ; la femme le regarde.\n5. Répondre avant que la balle suivante soit au crochet.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "bascule",
@@ -205,6 +204,28 @@
    {
     "a": "dp.z16",
     "quoi": "Si by_mousse vaut « juste » : la balle moisie jetée au port."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Prendre la journée qu'offre la famille et descendre",
+    "quoi": "Prendre la journée qu'offre la famille et descendre les balles dans le chaland."
+   },
+   {
+    "titre": "Sentir au collier qu'une balle pèse comme du bois vert",
+    "quoi": "Sentir au collier qu'une balle pèse comme du bois vert : le cœur est mouillé et lesté de vase."
+   },
+   {
+    "titre": "Au bord",
+    "quoi": "Au bord, voir passer sur la bascule un sac du patron, dont le poids est imprimé : il en manque un cinquième."
+   },
+   {
+    "titre": "Le patron",
+    "quoi": "Le patron, à qui ce vieux a l'air d'un homme qui ne triche pas, lui demande de dire si la bascule est juste ; la femme le regarde."
+   },
+   {
+    "titre": "Répondre avant que la balle suivante soit au crochet",
+    "quoi": "Répondre avant que la balle suivante soit au crochet."
    }
   ]
  }

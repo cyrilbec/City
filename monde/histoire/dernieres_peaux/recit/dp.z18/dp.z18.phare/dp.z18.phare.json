@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_18",
@@ -20,7 +19,9 @@
   "ile_phare"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "gardien_phare",
+  "patron_passage"
  ],
  "conditions": [],
  "effets": [],
@@ -101,7 +102,12 @@
     "id": "garder",
     "titre": "Garder l'huile dans la tour",
     "comment": "Monter la barrique et la garder pour la lampe.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_huile",
+      "valeur": "garder"
+     }
+    ],
     "prix": "Le bateau sort de la passe sans lumière, perd une partie de son chargement, et le patron ne revient plus à {lieu:ile_lanterne}.",
     "suites": []
    },
@@ -109,7 +115,12 @@
     "id": "vendre",
     "titre": "Vendre l'huile au bateau",
     "comment": "Descendre la barrique dans le canot.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_huile",
+      "valeur": "vendre"
+     }
+    ],
     "prix": "La lampe baisse vers minuit ; le gardien compte les heures d'huile qui restent et ne dit rien.",
     "suites": []
    },
@@ -117,7 +128,12 @@
     "id": "moitie",
     "titre": "Partager la barrique",
     "comment": "Garder la moitié, donner la moitié.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_huile",
+      "valeur": "moitie"
+     }
+    ],
     "prix": "La lampe tient jusqu'à minuit et le bateau passe la barre, mais la nuit suivante l'huile manque au gardien.",
     "suites": []
    }

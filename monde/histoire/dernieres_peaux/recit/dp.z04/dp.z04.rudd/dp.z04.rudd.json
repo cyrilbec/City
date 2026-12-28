@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_04",
@@ -105,7 +104,7 @@
     "depuis": "{lieu:b_clairebrume}"
    }
   ],
-  "ce_qui_se_passe": "1. Les talons mènent au perron, où une femme d'une quarantaine d'années chauffe du café dans une boîte de conserve.\n2. Elle montre la lettre et demande ce que son père a fait de ses printemps. {abel} répond en parlant de martres.\n3. Elle demande où il gardait ses affaires. {abel} se rappelle « sous la meule fendue ». Elle a les pieds en sang dans ses souliers : il y va seul.\n4. À la carrière, trouver la bonne meule (une seule est fendue et ses coins de fer sont limés) et la soulever au levier.\n5. Dans une boîte rouillée : douze cartouches, un bouton de corne et un mandat de cinq dollars à son nom à elle, daté de {g:annee-15}, jamais posté.\n6. Au retour, choisir ce qu'on lui met dans la main.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "mandat",
@@ -136,9 +135,15 @@
       "valeur": "castor"
      },
      {
-      "objet": "peau_1906",
-      "etat": "donnée",
-      "chez": "fille_rudd"
+      "ajoute": "ballot.annees",
+      "de": -1,
+      "quoi": "castor_donne"
+     },
+     {
+      "peau": "peau_1906",
+      "devient": "donnee",
+      "a": "fille_rudd",
+      "mouvement": "castor_donne"
      }
     ],
     "prix": "Une année de la dot passe à la fille d'un autre ; le camp ne la propose plus.",
@@ -148,7 +153,11 @@
       "quoi": "Au passage suivant à {lieu:b_clairebrume}, le castor est cloué à la porte du magasin, sans étiquette : elle l'a vendu deux dollars pour payer le car."
      }
     ],
-    "phrase_abel": "Il a ri, en la voyant."
+    "phrase_abel": "Il a ri, en la voyant.",
+    "si": {
+     "peau": "peau_1906",
+     "est": "au_ballot"
+    }
    },
    {
     "id": "tu",
@@ -187,23 +196,51 @@
    {
     "id": "castor_parti",
     "si": {
-     "fait": "dp.c2.7"
+     "non": {
+      "peau": "peau_1906",
+      "est": "au_ballot"
+     }
     },
-    "quoi": "Après le grain, si le castor est sorti du ballot ou a pris l'eau : l'issue « La première peau » n'est offerte que s'il est encore là, abîmé ou non. Aucune autre année ne le remplace : c'est celle-là ou rien (le format ne sait pas tester la présence d'une peau : à faire en programme)."
+    "quoi": "Le castor n'est plus au ballot (le grain ou une autre sortie) : l'issue « La première peau » n'est pas offerte. Aucune autre année ne le remplace : c'est celle-là ou rien."
    }
   ],
   "echec": "Aucun. La boîte reste sous la meule tant qu'on ne l'a pas prise.",
   "recompense": "Du café sans sucre. Rien n'entre au ballot.",
   "ce_que_le_monde_retient": [
-   "La variable mb_rudd et l'état de la croix.",
-   "Demande ouverte au lot ch2 : si le castor a été donné, le grain (2.7) ne peut plus le proposer."
+   "La variable mb_rudd et l'état de la croix."
   ],
   "a_transmettre": [
    {
     "a": "dp.c2.7",
-    "quoi": "Si mb_rudd vaut « castor », peau_1906 n'est plus au ballot : la valeur par défaut de grain_annee est à revoir."
+    "quoi": "Si mb_rudd vaut « castor », peau_1906 n'est plus au ballot : le grain prend la plus ancienne année restante."
    }
   ],
-  "sauvegarde": "Deux reprises : au perron, et la boîte en main."
+  "sauvegarde": "Deux reprises : au perron, et la boîte en main.",
+  "etapes_prevues": [
+   {
+    "titre": "Les talons mènent au perron",
+    "quoi": "Les talons mènent au perron, où une femme d'une quarantaine d'années chauffe du café dans une boîte de conserve."
+   },
+   {
+    "titre": "Elle montre la lettre et demande ce que son père a fait",
+    "quoi": "Elle montre la lettre et demande ce que son père a fait de ses printemps. {abel} répond en parlant de martres."
+   },
+   {
+    "titre": "Elle demande où il gardait ses affaires",
+    "quoi": "Elle demande où il gardait ses affaires. {abel} se rappelle « sous la meule fendue ». Elle a les pieds en sang dans ses souliers : il y va seul."
+   },
+   {
+    "titre": "À la carrière",
+    "quoi": "À la carrière, trouver la bonne meule (une seule est fendue et ses coins de fer sont limés) et la soulever au levier."
+   },
+   {
+    "titre": "Dans une boîte rouillée",
+    "quoi": "Dans une boîte rouillée : douze cartouches, un bouton de corne et un mandat de cinq dollars à son nom à elle, daté de {g:annee-15}, jamais posté."
+   },
+   {
+    "titre": "Au retour",
+    "quoi": "Au retour, choisir ce qu'on lui met dans la main."
+   }
+  ]
  }
 }

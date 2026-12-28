@@ -6,7 +6,7 @@
  "parent": "dp.z02",
  "enfants": [],
  "titre": "La roue et le fumoir",
- "resume": "Une roue à poissons prend le saumon à l'embouchure ; au fumoir, plus haut, la vieille n'a plus rien à pendre, ni pour elle ni pour les veuves qu'elle nourrit. La roue est la première chose qui fait baisser la dette d'une famille au magasin.",
+ "resume": "Une roue à poissons prend le saumon à l'embouchure ; au fumoir, plus haut, {gudrun_aasen.complet} n'a plus rien à pendre, ni pour elle ni pour les veuves qu'elle nourrit. La roue est la première chose qui fait baisser la dette d'une famille au magasin.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -98,7 +98,7 @@
     "portee_m": 350
    }
   ],
-  "ce_qui_se_passe": "1. Trois saumons pendus là où il en faudrait cinquante. La vieille ne demande rien ; elle lui tend un morceau et regarde le ru.\n2. En bas, la roue tourne seule et vide tout ce qui monte. L'homme passe à la caisse matin et soir.\n3. Il montre son carnet : sel, lignes, farine, tout est dû au magasin ; c'est la première saison où la colonne descend.\n4. La vieille : « Les aigles, les ours et moi, chacun a son bout du ru. Lui, il a tout. »\n5. {abel} choisit : caler la roue, payer des jours d'arrêt, ou laisser tourner.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "calee",
@@ -135,6 +135,11 @@
      {
       "ecrit": "fj_roue",
       "valeur": "partagee"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -4,
+      "quoi": "jours_arret"
      }
     ],
     "prix": "Quatre peaux, le double de ce que cela valait. La vieille aura moins qu'avant et ne dit pas merci ; l'accord tient ce que tiennent les peaux.",
@@ -166,6 +171,28 @@
    }
   ],
   "variantes": [],
-  "echec": "La roue calée de travers repart au premier courant fort : on recommence, ou on laisse."
+  "echec": "La roue calée de travers repart au premier courant fort : on recommence, ou on laisse.",
+  "etapes_prevues": [
+   {
+    "titre": "Trois saumons pendus là où il en faudrait cinquante",
+    "quoi": "Trois saumons pendus là où il en faudrait cinquante. La vieille ne demande rien ; elle lui tend un morceau et regarde le ru."
+   },
+   {
+    "titre": "En bas",
+    "quoi": "En bas, la roue tourne seule et vide tout ce qui monte. L'homme passe à la caisse matin et soir."
+   },
+   {
+    "titre": "Il montre son carnet",
+    "quoi": "Il montre son carnet : sel, lignes, farine, tout est dû au magasin ; c'est la première saison où la colonne descend."
+   },
+   {
+    "titre": "La vieille",
+    "quoi": "La vieille : « Les aigles, les ours et moi, chacun a son bout du ru. Lui, il a tout. »"
+   },
+   {
+    "titre": "{abel} choisit",
+    "quoi": "{abel} choisit : caler la roue, payer des jours d'arrêt, ou laisser tourner."
+   }
+  ]
  }
 }

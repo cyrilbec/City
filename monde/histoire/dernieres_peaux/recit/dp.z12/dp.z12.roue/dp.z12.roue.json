@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_12",
@@ -99,7 +98,7 @@
     "portee_m": 120
    }
   ],
-  "ce_qui_se_passe": "1. Le charron demande une paire de bras : son aide s'est brûlé la main.\n2. Apprendre qu'il n'y a de fer que pour une roue, et que les deux ont raison.\n3. Le charron le regarde tenir la mule et demande s'il n'a pas fait ferrer ici, une fois : son père avait été payé deux fois.\n4. Dire à qui va la roue, puisque les deux s'en remettent à l'étranger.\n5. Cercler à deux, eau comprise.\n6. Faire avec l'autre le chemin à bras : un coin du cercueil, ou la claie chargée de paniers.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "chapelle",
@@ -162,6 +161,32 @@
    {
     "a": "dp.z10",
     "quoi": "Si rf_roue vaut « metayere » : ce qu'on dit au marché."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Le charron demande une paire de bras",
+    "quoi": "Le charron demande une paire de bras : son aide s'est brûlé la main."
+   },
+   {
+    "titre": "Apprendre qu'il n'y a de fer que pour une roue",
+    "quoi": "Apprendre qu'il n'y a de fer que pour une roue, et que les deux ont raison."
+   },
+   {
+    "titre": "Le charron le regarde tenir la mule et demande s'il n'a",
+    "quoi": "Le charron le regarde tenir la mule et demande s'il n'a pas fait ferrer ici, une fois : son père avait été payé deux fois."
+   },
+   {
+    "titre": "Dire à qui va la roue",
+    "quoi": "Dire à qui va la roue, puisque les deux s'en remettent à l'étranger."
+   },
+   {
+    "titre": "Cercler à deux",
+    "quoi": "Cercler à deux, eau comprise."
+   },
+   {
+    "titre": "Faire avec l'autre le chemin à bras",
+    "quoi": "Faire avec l'autre le chemin à bras : un coin du cercueil, ou la claie chargée de paniers."
    }
   ]
  }

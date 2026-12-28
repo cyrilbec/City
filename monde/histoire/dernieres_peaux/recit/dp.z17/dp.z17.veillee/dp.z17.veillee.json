@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_17",
@@ -130,12 +129,6 @@
      }
     ],
     "prix": "{abel} n'a plus de pièces avant la semaine suivante. La veuve ne le remercie pas ; elle lui rend une part de la lessive, chaque samedi, et il ne refuse pas.",
-    "suites": [
-     {
-      "ou": "dp.z16",
-      "quoi": "Au quai, un docker de la rue du faubourg porte une chemise de deuil neuve, achetée avec une cotisation payée d'avance."
-     }
-    ],
     "phrase_abel": "Ça se paie. La fanfare aussi."
    },
    {
@@ -152,7 +145,7 @@
     "suites": [
      {
       "ou": "dp.z17.veillee",
-      "quoi": "Un an plus tard, la veuve paie la cotisation à la fin de la veillée d'un autre, et le trésorier la salue."
+      "quoi": "Au passage suivant, la veuve paie la cotisation à la fin de la veillée d'un autre, et le trésorier la salue."
      }
     ],
     "phrase_abel": "Pas de musique. C'est pas la fin du monde."

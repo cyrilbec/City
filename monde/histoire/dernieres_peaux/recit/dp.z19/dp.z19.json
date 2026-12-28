@@ -23,7 +23,10 @@
   "z00_bourg_du_bac"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "chef_camp",
+  "inspecteur_parcs",
+  "maraicher_mule"
  ],
  "conditions": [],
  "effets": [],

@@ -83,13 +83,13 @@
     "nom": "Hautes montagnes",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.04,
      "rencontres": 0.27,
      "decouvertes": 0.85,
      "activites_libres": 1.0
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 2,
      "decouvertes": 17
     }
@@ -99,7 +99,7 @@
     "nom": "Fjords",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 1.0,
+     "quetes_secondaires": 1.02,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.8
@@ -115,13 +115,13 @@
     "nom": "Forêt des géants",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.0,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.7
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 3,
      "decouvertes": 17
     }
@@ -195,13 +195,13 @@
     "nom": "Pinèdes et tourbières",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.0,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.5
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 3,
      "decouvertes": 17
     }
@@ -211,13 +211,13 @@
     "nom": "Prairies fleuries",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.0,
      "rencontres": 0.27,
      "decouvertes": 0.85,
      "activites_libres": 0.4
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 2,
      "decouvertes": 17
     }
@@ -243,13 +243,13 @@
     "nom": "Delta",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.0,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.6
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 3,
      "decouvertes": 17
     }
@@ -259,13 +259,13 @@
     "nom": "Route du fleuve",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 1.0,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.3
     },
     "nombre": {
-     "quetes_secondaires": 2,
+     "quetes_secondaires": 3,
      "rencontres": 3,
      "decouvertes": 17
     }
@@ -307,7 +307,7 @@
     "nom": "Plages",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 0.64,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.5
@@ -355,7 +355,7 @@
     "nom": "Îles du large",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 1.0,
+     "quetes_secondaires": 0.98,
      "rencontres": 0.4,
      "decouvertes": 0.85,
      "activites_libres": 0.6
@@ -371,7 +371,7 @@
     "nom": "Rive sud",
     "heures": {
      "fil_principal": 0,
-     "quetes_secondaires": 0.67,
+     "quetes_secondaires": 0.71,
      "rencontres": 0.27,
      "decouvertes": 0.25,
      "activites_libres": 0.3
@@ -385,7 +385,7 @@
   ],
   "methode": [
    "Fil principal : somme des milieux de fourchette des 81 séquences, plus une estimation des liaisons (trajets entre séquences, camps du soir).",
-   "Quêtes secondaires : 45, de vingt minutes, deux ou trois par zone ; trois là où le fil passe peu.",
+   "Quêtes secondaires : les 51 écrites, à leur durée visée (milieu de la fourchette de chaque fiche) ; de deux à quatre par zone.",
    "Mauvaises rencontres : 50, de huit minutes (section 13 de la bible), dont les six de la section 6 qui se trouvent pendant les libertés.",
    "Découvertes : les points de niveau « decouverte » de la carte (douze au plus par zone) et cinq trocs de route par zone, trois minutes chacun ; les feux de {g:annee_montee} en font partie sur la vieille route.",
    "Activités libres : piégeage, chasse, pêche, camp ; comptées à part, et jamais nécessaires pour atteindre cinquante heures."

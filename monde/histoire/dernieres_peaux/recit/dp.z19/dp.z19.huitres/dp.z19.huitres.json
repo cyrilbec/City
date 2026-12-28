@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_19",
@@ -19,7 +18,9 @@
   "z15_camp_ecaillers"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "chef_camp",
+  "inspecteur_parcs"
  ],
  "conditions": [],
  "effets": [],
@@ -100,7 +101,12 @@
     "id": "payer",
     "titre": "Payer l'inspecteur",
     "comment": "Glisser la somme qu'il demande dans son carnet.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_parc",
+      "valeur": "payer"
+     }
+    ],
     "prix": "Quelques dollars en moins pour le camp ; le parc reste ouvert, et l'inspecteur reviendra chaque mois.",
     "suites": []
    },
@@ -108,7 +114,12 @@
     "id": "papier",
     "titre": "Montrer le bail",
     "comment": "Sortir la boîte de fer et lire le papier à l'inspecteur.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_parc",
+      "valeur": "papier"
+     }
+    ],
     "prix": "Une heure de discussion. Le parc reste ouvert si le bail est lisible, mais l'inspecteur note le nom du camp dans son carnet pour l'an prochain.",
     "suites": []
    },
@@ -116,7 +127,12 @@
     "id": "rien",
     "titre": "Laisser faire",
     "comment": "Rentrer sans rien faire.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "rs_parc",
+      "valeur": "rien"
+     }
+    ],
     "prix": "Le parc est fermé pour la saison ; le camp perd l'hiver.",
     "suites": []
    }

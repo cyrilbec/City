@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_04",
@@ -42,7 +41,7 @@
  "marques": [
   "violence_possible"
  ],
- "enfants_ecartes": "La mère a envoyé les petits dormir chez la voisine tant que le cochon rôde ; elle le dit d'entrée.",
+ "enfants_ecartes": "La mère a envoyé les enfants à la ferme voisine avant de parler du coup de feu ; aucun n'est là quand le canoë arrive.",
  "duree": {
   "min": 16,
   "max": 24,
@@ -111,7 +110,7 @@
     "depuis": "{lieu:b_clairebrume}"
    }
   ],
-  "ce_qui_se_passe": "1. La femme dit ce qui reste à payer après la récolte, et montre les deux cartouches.\n2. Suivre le labour jusqu'au vieux chêne : la bête vient au gland quand les dindons montent se percher.\n3. Se placer sous le vent, ou monter un assommoir avec des lisses ; le sanglier charge une fois.\n4. À l'oreille, une plaque de laiton. Le canoë vert est déjà sur le lac ; le garde arrive avec sa pipe et réclame la bête pour le club.\n5. Choisir avant qu'il ait posé la main dessus.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "rendu",
@@ -140,6 +139,11 @@
      {
       "ecrit": "mb_sanglier",
       "valeur": "paye"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -1,
+      "quoi": "garde"
      }
     ],
     "prix": "Une courante, payée pour d'autres ; le garde sait maintenant que le vieux paie.",
@@ -149,7 +153,12 @@
       "quoi": "À {lieu:lac_aux_corbeaux}, il le salue de loin et demande « comme la dernière fois »."
      }
     ],
-    "phrase_abel": "Tu l'as pas vu, ton cochon."
+    "phrase_abel": "Tu l'as pas vu, ton cochon.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 1
+    }
    },
    {
     "id": "cache",
@@ -226,6 +235,28 @@
   "ce_que_le_monde_retient": [
    "La variable mb_sanglier ; la mule de la ferme, présente ou non."
   ],
-  "sauvegarde": "Reprise au champ, puis bête abattue."
+  "sauvegarde": "Reprise au champ, puis bête abattue.",
+  "etapes_prevues": [
+   {
+    "titre": "{mere_broadaxe} dit ce qui reste à payer",
+    "quoi": "{mere_broadaxe} dit ce qui reste à payer après la récolte, et montre les deux cartouches."
+   },
+   {
+    "titre": "Suivre le labour jusqu'au vieux chêne",
+    "quoi": "Suivre le labour jusqu'au vieux chêne : la bête vient au gland quand les dindons montent se percher."
+   },
+   {
+    "titre": "Se placer sous le vent",
+    "quoi": "Se placer sous le vent, ou monter un assommoir avec des lisses ; le sanglier charge une fois."
+   },
+   {
+    "titre": "À l'oreille",
+    "quoi": "À l'oreille, une plaque de laiton. Le canoë vert est déjà sur le lac ; le garde arrive avec sa pipe et réclame la bête pour le club."
+   },
+   {
+    "titre": "Choisir avant qu'il ait posé la main dessus",
+    "quoi": "Choisir avant qu'il ait posé la main dessus."
+   }
+  ]
  }
 }

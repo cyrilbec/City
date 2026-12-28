@@ -103,7 +103,7 @@
     "portee_m": 390
    }
   ],
-  "ce_qui_se_passe": "1. Le charpentier raconte : en {g:annee-18}, un sac de sel sur le dos, {abel} est passé entre deux planches du ponton, et {jonas_rudd} l'a repêché à la gaffe. {abel} dit que la planche était pourrie.\n2. La cloche est fêlée. Celle du caboteur n'a pas été prise : trop lourde, trop bas.\n3. À l'échelle, lire les chiffres et la ligne noire ; attendre au camp que l'eau soit à la marque.\n4. Dans la cale, palan et câble, comme pour lever un piège d'ours ; la cloche monte sur le pont. L'eau revient : qui traîne attend la marée suivante sur la passerelle, sans rien perdre.\n5. Sur le quai, le village la regarde, et l'acheteur du bateau aussi.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "village",
@@ -166,6 +166,28 @@
    }
   ],
   "variantes": [],
-  "echec": "Tombé à l'eau, {abel} se raccroche aux membrures et ressort par la brèche, trempé, sans blessure : le ballot est resté sur la passerelle."
+  "echec": "Tombé à l'eau, {abel} se raccroche aux membrures et ressort par la brèche, trempé, sans blessure : le ballot est resté sur la passerelle.",
+  "etapes_prevues": [
+   {
+    "titre": "Le charpentier raconte",
+    "quoi": "Le charpentier raconte : en {g:annee-18}, un sac de sel sur le dos, {abel} est passé entre deux planches du ponton, et {jonas_rudd} l'a repêché à la gaffe. {abel} dit que la planche était pourrie."
+   },
+   {
+    "titre": "La cloche est fêlée",
+    "quoi": "La cloche est fêlée. Celle du caboteur n'a pas été prise : trop lourde, trop bas."
+   },
+   {
+    "titre": "À l'échelle",
+    "quoi": "À l'échelle, lire les chiffres et la ligne noire ; attendre au camp que l'eau soit à la marque."
+   },
+   {
+    "titre": "Dans la cale",
+    "quoi": "Dans la cale, palan et câble, comme pour lever un piège d'ours ; la cloche monte sur le pont. L'eau revient : qui traîne attend la marée suivante sur la passerelle, sans rien perdre."
+   },
+   {
+    "titre": "Sur le quai",
+    "quoi": "Sur le quai, le village la regarde, et l'acheteur du bateau aussi."
+   }
+  ]
  }
 }

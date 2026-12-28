@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_10",
@@ -105,7 +104,7 @@
     "portee_m": 40
    }
   ],
-  "ce_qui_se_passe": "1. Entendre le marché : tant la pièce, et l'acheteur vient quand on sonne.\n2. Tendre à chaque tortue de quoi mordre et la traîner jusqu'au parc : elle ne lâche qu'à l'eau.\n3. Récupérer son bien en jetant une tête de poisson ; il n'y a que six têtes, après quoi l'objet reste dans le parc.\n4. Caler la trappe avec ce qui reste : sans cale, les premières rentrées ressortent derrière lui.\n5. Compter à voix haute ; si le pêcheur le regarde, recommencer le compte le dos tourné.\n6. Voir arriver au seau une très vieille bête à carapace moussue qui n'a jamais été du parc, et choisir.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "treize",
@@ -115,6 +114,11 @@
      {
       "ecrit": "by_tortues",
       "valeur": "treize"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 1,
+      "quoi": "tortues_paye"
      }
     ],
     "prix": "L'acheteur la prend pour la vitrine. Elle garde jusqu'en ville ce qu'elle avait dans la gueule.",
@@ -134,6 +138,11 @@
      {
       "ecrit": "by_tortues",
       "valeur": "douze"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 1,
+      "quoi": "tortues_paye"
      }
     ],
     "prix": "Le pêcheur voit partir la plus grosse somme de sa semaine et paie le reste sans un mot de trop.",
@@ -155,7 +164,7 @@
   ],
   "variantes": [],
   "echec": "Des tortues échappées dans le chenal ne se reprennent pas : le compte est plus court et la paye aussi. Aucune ne blesse gravement : une morsure à la botte, c'est la botte qu'il perd.",
-  "recompense": "Un dollar et un bol de soupe, qui n'est pas de tortue. Demande de mouvement au registre de l'économie.",
+  "recompense": "Un dollar et un bol de soupe, qui n'est pas de tortue.",
   "ce_que_le_monde_retient": [
    "La variable by_tortues ; la trappe réparée ou non ; l'objet resté dans le parc."
   ],
@@ -164,6 +173,32 @@
    {
     "a": "dp.z14",
     "quoi": "Selon by_tortues : la tortue en vitrine avec l'objet perdu, ou l'histoire racontée au marché."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Entendre le marché",
+    "quoi": "Entendre le marché : tant la pièce, et l'acheteur vient quand on sonne."
+   },
+   {
+    "titre": "Tendre à chaque tortue de quoi mordre et la traîner",
+    "quoi": "Tendre à chaque tortue de quoi mordre et la traîner jusqu'au parc : elle ne lâche qu'à l'eau."
+   },
+   {
+    "titre": "Récupérer son bien en jetant une tête de poisson ; il",
+    "quoi": "Récupérer son bien en jetant une tête de poisson ; il n'y a que six têtes, après quoi l'objet reste dans le parc."
+   },
+   {
+    "titre": "Caler la trappe avec ce qui reste",
+    "quoi": "Caler la trappe avec ce qui reste : sans cale, les premières rentrées ressortent derrière lui."
+   },
+   {
+    "titre": "Compter à voix haute ; si le pêcheur le regarde",
+    "quoi": "Compter à voix haute ; si le pêcheur le regarde, recommencer le compte le dos tourné."
+   },
+   {
+    "titre": "Voir arriver au seau une très vieille bête à carapace",
+    "quoi": "Voir arriver au seau une très vieille bête à carapace moussue qui n'a jamais été du parc, et choisir."
    }
   ]
  }

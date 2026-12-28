@@ -9,17 +9,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "contremaitre_quai",
-    "nom": "Dennis Kearney",
+    "nom": "{contremaitre_quai} {contremaitre_quai.famille}",
     "sorte": "figurant",
     "zone": 14,
     "role": "Contremaître du quai du coton ; tient le carnet d'embauche ; a tenu la liste pendant la grève de {g:annee-3}.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z14.quai",
-    "prenom": "Dennis",
-    "famille": "Kearney"
+    "prenom": "{contremaitre_quai}",
+    "famille": "{contremaitre_quai.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_docker_piquet",
@@ -28,17 +28,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "docker_piquet",
-    "nom": "Alcide Honoré",
+    "nom": "{docker_piquet} {docker_piquet.famille}",
     "sorte": "figurant",
     "zone": 14,
     "role": "Docker du piquet, plus de cinquante ans ; tient la porte depuis l'aube ; sa famille vit de sa paie du coton.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z14.quai",
-    "prenom": "Alcide",
-    "famille": "Honoré"
+    "prenom": "{docker_piquet}",
+    "famille": "{docker_piquet.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {docker_piquet.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_tenancier_soda",
@@ -47,17 +48,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "tenancier_soda",
-    "nom": "Vincent Lamarca",
+    "nom": "{tenancier_soda} {tenancier_soda.famille}",
     "sorte": "figurant",
     "zone": 14,
     "role": "Tenancier du soda-fontaine de la rue Bourbon ; compte les tasses et ne sourit jamais.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z14.bouree",
-    "prenom": "Vincent",
-    "famille": "Lamarca"
+    "prenom": "{tenancier_soda}",
+    "famille": "{tenancier_soda.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_joueur_bouree",
@@ -66,17 +67,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "joueur_bouree",
-    "nom": "Nestor Ledet",
+    "nom": "{joueur_bouree} {joueur_bouree.famille}",
     "sorte": "figurant",
     "zone": 14,
     "role": "Ancien marin, joueur de bouré de la pièce du fond depuis trente ans ; ne parle que pour annoncer une carte.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z14.bouree",
-    "prenom": "Nestor",
-    "famille": "Ledet"
+    "prenom": "{joueur_bouree}",
+    "famille": "{joueur_bouree.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {joueur_bouree.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "var_rf_quai",
@@ -97,7 +99,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_bouree",
@@ -118,7 +120,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_quai_passe",
@@ -129,7 +131,8 @@
     "a": "dp.z16",
     "quoi": "Au triage, un contremaître a une liste de noms de dockers du coton ; le sien est tout en haut, avec une croix."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
    "id": "suite_quai_paye",
@@ -140,7 +143,8 @@
     "a": "dp.z16",
     "quoi": "Un docker du coton porte un crochet neuf à l'entrepôt du sucre ; personne ne lui demande d'où il vient."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
    "id": "lieu_z14_soft_drinks_bourbon",
@@ -149,14 +153,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z14_soft_drinks_bourbon",
-    "nom": "Back Door Soda Parlor",
+    "nom": "{lieu:z14_soft_drinks_bourbon}",
     "zone": 14,
     "carte": "points",
     "sequences": [
      "dp.z14.bouree"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z14_levee_coton",
@@ -165,14 +169,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z14_levee_coton",
-    "nom": "Cotton Wharf",
+    "nom": "{lieu:z14_levee_coton}",
     "zone": 14,
     "carte": "points",
     "sequences": [
      "dp.z14.quai"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

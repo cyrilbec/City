@@ -14,7 +14,13 @@
  "passe": 2,
  "passe_suivante": [
   "Les 2 quêtes secondaires sont en fiches courtes ; découper leurs étapes et écrire les répliques.",
-  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
+  "Suite de dp.z10.mousse à placer : Si by_mousse vaut « juste » : au port, un commis jette à l'eau une balle de mousse moisie et maudit les gens du marais.",
+  "Suite de dp.z10.bois à placer : Si by_bois vaut « scie » : un contremaître demande qui scie des bouts de billes ; « fond » : la même bille passe à la scierie, repêchée par d'autres.",
+  "Suite de dp.z11.conque à placer : Si dt_conque vaut « souper » : au port, l'épicier de la barque, s'il vit, le reconnaît et le présente comme « la conque ».",
+  "Suite de dp.z13.argenterie à placer : Au quai, un chauffeur sans place conduit un camion à bras pour le triage ; il ne parle pas de la maison du paon.",
+  "Suite de dp.z14.quai à placer : Au triage, un contremaître a une liste de noms de dockers du coton ; le sien est tout en haut, avec une croix.",
+  "Suite de dp.z14.quai à placer : Un docker du coton porte un crochet neuf à l'entrepôt du sucre ; personne ne lui demande d'où il vient."
  ],
  "relu_par": [],
  "auteur": "zone_16",

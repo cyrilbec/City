@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_07",
@@ -92,7 +91,7 @@
     "portee_m": 20
    }
   ],
-  "ce_qui_se_passe": "1. Au ponton, entendre le prix.\n2. Reconnaître l'anse : les traces, les nénuphars broutés, un vieux bois de chute contre une souche, une petite empreinte à côté de la grande.\n3. À l'aube, approcher sous le vent avec un homme qui parle.\n4. La femelle sort la tête de l'eau, des tiges à la bouche ; il épaule.\n5. Choisir, sans un mot ou avec un seul.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "tiree",
@@ -173,6 +172,28 @@
   "ce_que_le_monde_retient": [
    "La variable gl_tete ; la femelle à l'anse, ou le petit seul."
   ],
-  "sauvegarde": "Reprise au ponton, puis à l'affût."
+  "sauvegarde": "Reprise au ponton, puis à l'affût.",
+  "etapes_prevues": [
+   {
+    "titre": "Au ponton",
+    "quoi": "Au ponton, entendre le prix."
+   },
+   {
+    "titre": "Reconnaître l'anse",
+    "quoi": "Reconnaître l'anse : les traces, les nénuphars broutés, un vieux bois de chute contre une souche, une petite empreinte à côté de la grande."
+   },
+   {
+    "titre": "À l'aube",
+    "quoi": "À l'aube, approcher sous le vent avec un homme qui parle."
+   },
+   {
+    "titre": "La femelle sort la tête de l'eau",
+    "quoi": "La femelle sort la tête de l'eau, des tiges à la bouche ; il épaule."
+   },
+   {
+    "titre": "Choisir",
+    "quoi": "Choisir, sans un mot ou avec un seul."
+   }
+  ]
  }
 }

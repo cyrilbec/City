@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "vieux_canardiere",
-    "nom": "Alcide Hébert",
+    "nom": "{vieux_canardiere} {vieux_canardiere.famille}",
     "sorte": "figurant",
     "zone": 9,
     "role": "Vieux fermier cadien qui a connu le père {de abel} et l'a vu chasser pour le marché.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z09.canardiere",
     "premiere": "dp.z09.canardiere",
-    "prenom": "Alcide",
-    "famille": "Hébert"
+    "prenom": "{vieux_canardiere}",
+    "famille": "{vieux_canardiere.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_proprietaire_jument",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "proprietaire_jument",
-    "nom": "Vernice Arceneaux",
+    "nom": "{proprietaire_jument} {proprietaire_jument.famille}",
     "sorte": "figurant",
     "zone": 9,
     "role": "Créole noire francophone ; fait courir sa jument le dimanche.",
@@ -37,10 +37,10 @@
     "mortel": true,
     "tuable_des": "dp.z09.juge",
     "premiere": "dp.z09.juge",
-    "prenom": "Vernice",
-    "famille": "Arceneaux"
+    "prenom": "{proprietaire_jument}",
+    "famille": "{proprietaire_jument.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_cavalier_ranch",
@@ -49,7 +49,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "cavalier_ranch",
-    "nom": "Refugio Cantú",
+    "nom": "{cavalier_ranch} {cavalier_ranch.famille}",
     "sorte": "figurant",
     "zone": 9,
     "role": "Vacher mexicain du ranch Lazy Spur ; monte et parie sa paie.",
@@ -57,10 +57,10 @@
     "mortel": true,
     "tuable_des": "dp.z09.juge",
     "premiere": "dp.z09.juge",
-    "prenom": "Refugio",
-    "famille": "Cantú"
+    "prenom": "{cavalier_ranch}",
+    "famille": "{cavalier_ranch.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f09_02",
@@ -69,7 +69,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f09_02",
-    "nom": "Windpump Place",
+    "nom": "{lieu:f09_02}",
     "zone": 9,
     "carte": "villages",
     "sequences": [
@@ -77,7 +77,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z09_platin_canards",
@@ -86,14 +86,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z09_platin_canards",
-    "nom": "Round Duck Slough",
+    "nom": "{lieu:z09_platin_canards}",
     "zone": 9,
     "carte": "points",
     "sequences": [
      "dp.z09.canardiere"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z09_piste_courses",
@@ -102,14 +102,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z09_piste_courses",
-    "nom": "Sunday Straightaway",
+    "nom": "{lieu:z09_piste_courses}",
     "zone": 9,
     "carte": "points",
     "sequences": [
      "dp.z09.juge"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z09_champ_aviateur",
@@ -118,14 +118,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z09_champ_aviateur",
-    "nom": "Canvas Bird Field",
+    "nom": "{lieu:z09_champ_aviateur}",
     "zone": 9,
     "carte": "points",
     "sequences": [
      "dp.z09.aviateur"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pf_canardiere",
@@ -147,7 +147,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pf_juge",
@@ -168,7 +168,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pf_aviateur",
@@ -189,7 +189,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_semence_riz",
@@ -212,7 +212,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_canardiere_bal",
@@ -223,7 +223,8 @@
     "a": "dp.c5.4",
     "quoi": "Si pf_canardiere vaut « tiree » : une question à voix basse sur ce qu'il faisait tomber d'un coup. « noyee » : le vieux change de table."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   },
   {
    "id": "suite_juge_gare",
@@ -234,7 +235,8 @@
     "a": "dp.c5.6",
     "quoi": "Si pf_juge vaut « denonce » : un homme lève un pouce en le montrant, et rit."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   },
   {
    "id": "suite_aviateur_levee",
@@ -245,7 +247,8 @@
     "a": "dp.z12",
     "quoi": "Si pf_aviateur vaut « vol_sans » : le biplan jaune passe bas sur la levée et bat des ailes."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z12."
   }
  ]
 }

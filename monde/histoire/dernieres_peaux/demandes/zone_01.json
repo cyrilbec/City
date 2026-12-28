@@ -11,7 +11,8 @@
     "a": "dp.c1.4",
     "quoi": "Si hm_releve vaut « lu » ou « ecrit_de_sa_main » : le meunier a été prévenu, la moitié des sacs est déjà au grenier, et il a une réplique sur « le gars de la station ». Sinon : rien ne change à la séquence de la bible."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "La réplique est retenue ; le portage à moitié fait est écarté (la séquence 1.4 ne change pas)."
   },
   {
    "id": "perso_muletier",
@@ -29,7 +30,7 @@
     "tuable_des": "dp.z01.releve",
     "premiere": "dp.z01.releve"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z01_glacier",
@@ -38,12 +39,12 @@
    "motif": "Le front du glacier et ses piquets.",
    "entree": {
     "id": "z01_glacier",
-    "nom": "Three Sisters Glacier",
+    "nom": "{lieu:z01_glacier}",
     "zone": 1,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z01_crocs_dent",
@@ -52,12 +53,12 @@
    "motif": "Les trois croix sans nom.",
    "entree": {
     "id": "z01_crocs_dent",
-    "nom": "Foot of the White Tooth",
+    "nom": "{lieu:z01_crocs_dent}",
     "zone": 1,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_b_lantern_meadow",
@@ -66,12 +67,12 @@
    "motif": "Le bourg minier où vit la veuve.",
    "entree": {
     "id": "b_lantern_meadow",
-    "nom": "Lantern Meadow",
+    "nom": "{lieu:b_lantern_meadow}",
     "zone": 1,
     "carte": "villages",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_aili_koskinen",
@@ -80,7 +81,7 @@
    "motif": "La veuve.",
    "entree": {
     "id": "aili_koskinen",
-    "nom": "Aili Koskinen",
+    "nom": "{aili_koskinen} {aili_koskinen.famille}",
     "sorte": "figurant",
     "zone": 1,
     "role": "Buandière au bourg minier ; croit depuis seize ans que son mari a filé avec l'argent des peaux.",
@@ -89,12 +90,12 @@
     "tuable_des": "dp.z01.glacier",
     "premiere": "dp.z01.glacier",
     "lieu": "b_lantern_meadow",
-    "prenom": "Aili",
-    "famille": "Koskinen",
+    "prenom": "{aili_koskinen}",
+    "famille": "{aili_koskinen.famille}",
     "age": 50,
     "veut": "Qu'on ne rouvre pas ce qu'elle a fermé."
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_matti_koskinen",
@@ -103,7 +104,7 @@
    "motif": "Le mort du glacier.",
    "entree": {
     "id": "matti_koskinen",
-    "nom": "Matti Koskinen",
+    "nom": "{matti_koskinen} {matti_koskinen.famille}",
     "sorte": "mort_avant",
     "zone": 1,
     "role": "Trappeur finlandais tombé dans une crevasse il y a seize ans en redescendant vendre.",
@@ -112,10 +113,10 @@
     "tuable_des": null,
     "premiere": "dp.z01.glacier",
     "lieu": "z01_glacier",
-    "prenom": "Matti",
-    "famille": "Koskinen"
+    "prenom": "{matti_koskinen}",
+    "famille": "{matti_koskinen.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_scieurs_glace",
@@ -134,7 +135,7 @@
     "premiere": "dp.z01.carcajou",
     "lieu": "z01_scie_glace"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_hm_glace",
@@ -156,7 +157,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_hm_carcajou",
@@ -177,7 +178,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_glacier",
@@ -195,7 +196,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_carcajou",
@@ -213,7 +214,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

@@ -1178,6 +1178,617 @@
      "pres_de": "faubourg"
     },
     "dans": "faubourg"
+   },
+   {
+    "id": "z01_glacier",
+    "nom": "Three Sisters Glacier",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.glacier"
+    ]
+   },
+   {
+    "id": "z01_crocs_dent",
+    "nom": "Foot of the White Tooth",
+    "zone": 1,
+    "carte": "points",
+    "sequences": [
+     "dp.z01.glacier"
+    ]
+   },
+   {
+    "id": "b_lantern_meadow",
+    "nom": "Lantern Meadow",
+    "zone": 1,
+    "carte": "villages",
+    "sequences": [
+     "dp.z01.glacier"
+    ]
+   },
+   {
+    "id": "z02_roue_poissons",
+    "nom": "Fish Wheel",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.z02.roue"
+    ]
+   },
+   {
+    "id": "z02_fumoir",
+    "nom": "Spruce Smoke Shack",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.z02.roue"
+    ]
+   },
+   {
+    "id": "z02_echelle_marees",
+    "nom": "Tide Ladder",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.z02.cloche"
+    ]
+   },
+   {
+    "id": "z02_epave_caboteur",
+    "nom": "Coaster Wreck",
+    "zone": 2,
+    "carte": "points",
+    "sequences": [
+     "dp.z02.cloche"
+    ]
+   },
+   {
+    "id": "z03_echelle_botaniste",
+    "nom": "Botanist's Stair",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.z03.nid"
+    ]
+   },
+   {
+    "id": "z03_souche_maison",
+    "nom": "Stump House",
+    "zone": 3,
+    "carte": "points",
+    "sequences": [
+     "dp.z03.dette"
+    ]
+   },
+   {
+    "id": "z04_meules_carriere",
+    "nom": "Millstone Quarry",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.rudd"
+    ]
+   },
+   {
+    "id": "z04_passerelle_balancee",
+    "nom": "Swinging Bridge",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   {
+    "id": "z04_boites_lettres",
+    "nom": "Mailbox Row",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   {
+    "id": "z04_chataignier_gris",
+    "nom": "Gray Chestnut",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.passerelle"
+    ]
+   },
+   {
+    "id": "f04_07",
+    "nom": "Broadaxe Farm",
+    "zone": 4,
+    "carte": "villages",
+    "sequences": [
+     "dp.z04.sanglier"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z04_perchoir_dindons",
+    "nom": "Turkey Roost Oak",
+    "zone": 4,
+    "carte": "points",
+    "sequences": [
+     "dp.z04.sanglier"
+    ]
+   },
+   {
+    "id": "z05_dames_coiffees",
+    "nom": "The Hatted Ladies",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   {
+    "id": "f04_03",
+    "nom": "The Ledbetter Smokehouse",
+    "zone": 5,
+    "carte": "villages",
+    "sequences": [
+     "dp.z05.piquets"
+    ]
+   },
+   {
+    "id": "z06_corral_marquage",
+    "nom": "Red Dust Branding Pen",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   {
+    "id": "z05_marmites",
+    "nom": "Round Potholes",
+    "zone": 5,
+    "carte": "points",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   {
+    "id": "f09_09",
+    "nom": "Rusty Share Farm",
+    "zone": 5,
+    "carte": "villages",
+    "sequences": [
+     "dp.z05.longe"
+    ]
+   },
+   {
+    "id": "z06_greniers_anciens",
+    "nom": "Cliff Granaries",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   {
+    "id": "f06_05",
+    "nom": "Pepper Patch Farm",
+    "zone": 6,
+    "carte": "villages",
+    "sequences": [
+     "dp.z06.jarres"
+    ]
+   },
+   {
+    "id": "z06_fouille_os",
+    "nom": "Big Bone Dig",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.os"
+    ]
+   },
+   {
+    "id": "z06_champ_secours",
+    "nom": "White Rock Landing Strip",
+    "zone": 6,
+    "carte": "points",
+    "sequences": [
+     "dp.z06.courrier"
+    ]
+   },
+   {
+    "id": "f06_08",
+    "nom": "Sluice Gate Farm",
+    "zone": 6,
+    "carte": "villages",
+    "sequences": [
+     "dp.z06.courrier"
+    ]
+   },
+   {
+    "id": "z07_filets_de_rive",
+    "nom": "Net Racks",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   {
+    "id": "z07_echelle_des_eaux",
+    "nom": "Lake Stage Gauge",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.filets"
+    ]
+   },
+   {
+    "id": "f08_06",
+    "nom": "Tar Kiln Place",
+    "zone": 7,
+    "carte": "villages",
+    "sequences": [
+     "dp.z07.chevres"
+    ]
+   },
+   {
+    "id": "z07_anse_nenuphars",
+    "nom": "Moose Cove",
+    "zone": 7,
+    "carte": "points",
+    "sequences": [
+     "dp.z07.tete"
+    ]
+   },
+   {
+    "id": "z08_parc_porcs",
+    "nom": "Split-Ear Hog Pen",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.truie"
+    ]
+   },
+   {
+    "id": "z08_perches_sphaigne",
+    "nom": "White Bog Stakes",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.perches"
+    ]
+   },
+   {
+    "id": "z08_pins_a_godets",
+    "nom": "Catface Pines",
+    "zone": 8,
+    "carte": "points",
+    "sequences": [
+     "dp.z08.godets"
+    ]
+   },
+   {
+    "id": "f08_02",
+    "nom": "The Graysand Place",
+    "zone": 8,
+    "carte": "villages",
+    "sequences": [
+     "dp.z08.godets"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "f09_02",
+    "nom": "Windpump Place",
+    "zone": 9,
+    "carte": "villages",
+    "sequences": [
+     "dp.z09.canardiere"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z09_platin_canards",
+    "nom": "Round Duck Slough",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.canardiere"
+    ]
+   },
+   {
+    "id": "z09_piste_courses",
+    "nom": "Sunday Straightaway",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.juge"
+    ]
+   },
+   {
+    "id": "z09_champ_aviateur",
+    "nom": "Canvas Bird Field",
+    "zone": 9,
+    "carte": "points",
+    "sequences": [
+     "dp.z09.aviateur"
+    ]
+   },
+   {
+    "id": "z10_ramasseurs_mousse",
+    "nom": "Moss Curing Yard",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.z10.mousse"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z10_magasin_flottant",
+    "nom": "Trading Boat",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.z10.mousse"
+    ]
+   },
+   {
+    "id": "z10_parc_tortues",
+    "nom": "Turtle Crawl",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.z10.tortues"
+    ]
+   },
+   {
+    "id": "z10_chemins_grumes",
+    "nom": "Notched Stumps",
+    "zone": 10,
+    "carte": "points",
+    "sequences": [
+     "dp.z10.bois"
+    ]
+   },
+   {
+    "id": "z11_passerelle_conque",
+    "nom": "Conch Walkway",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   {
+    "id": "z11_boutique_barque",
+    "nom": "Grocery Boat",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.conque"
+    ]
+   },
+   {
+    "id": "f11_01",
+    "nom": "Salt Orange Grove",
+    "zone": 11,
+    "carte": "villages",
+    "sequences": [
+     "dp.z11.rats"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z11_monticule_coquilles",
+    "nom": "Ancients' Mound",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.rats"
+    ]
+   },
+   {
+    "id": "z11_maison_echouee",
+    "nom": "Storm-Carried House",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   {
+    "id": "z11_citerne_cypres",
+    "nom": "Burnt Camp Cistern",
+    "zone": 11,
+    "carte": "points",
+    "sequences": [
+     "dp.z11.maison"
+    ]
+   },
+   {
+    "id": "z12_bac_tiques",
+    "nom": "Tick Dip",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   {
+    "id": "f12_11",
+    "nom": "Back Row Place",
+    "zone": 12,
+    "carte": "villages",
+    "sequences": [
+     "dp.z12.bain"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z12_batture_saules",
+    "nom": "Willow Batture",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.bain"
+    ]
+   },
+   {
+    "id": "z12_etal_figues",
+    "nom": "Fig and Melon Stand",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.etal"
+    ]
+   },
+   {
+    "id": "z12_forge_route",
+    "nom": "Wheelwright's Forge",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   {
+    "id": "f12_08",
+    "nom": "Narrow Arpent Farm",
+    "zone": 12,
+    "carte": "villages",
+    "sequences": [
+     "dp.z12.roue"
+    ],
+    "enfants_y_vivent": true
+   },
+   {
+    "id": "z12_eglise_champs",
+    "nom": "Cane Cutters' Chapel",
+    "zone": 12,
+    "carte": "points",
+    "sequences": [
+     "dp.z12.roue"
+    ]
+   },
+   {
+    "id": "z13_porte_service",
+    "nom": "Service Gate",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   {
+    "id": "z13_remise_electrique",
+    "nom": "Electric Coupe Carriage House",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   {
+    "id": "z13_maison_paon",
+    "nom": "Peacock House",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.argenterie",
+     "dp.z13.paon"
+    ]
+   },
+   {
+    "id": "z13_jardin_camelias",
+    "nom": "Camellia Gardens",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.paon"
+    ]
+   },
+   {
+    "id": "z14_soft_drinks_bourbon",
+    "nom": "Back Door Soda Parlor",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.bouree"
+    ]
+   },
+   {
+    "id": "z14_levee_coton",
+    "nom": "Cotton Wharf",
+    "zone": 14,
+    "carte": "points",
+    "sequences": [
+     "dp.z14.quai"
+    ]
+   },
+   {
+    "id": "z16_sacs_cafe",
+    "nom": "Coffee Shed",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   {
+    "id": "z16_cantine_docks",
+    "nom": "Stevedores' Pot",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   {
+    "id": "z16_embauche_quai",
+    "nom": "Daybreak Shape-Up",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.pourboire"
+    ]
+   },
+   {
+    "id": "z17_jeu_billes",
+    "nom": "Marble Ring",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.billes"
+    ]
+   },
+   {
+    "id": "z17_veillee_funebre",
+    "nom": "Crape on the Door",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "z17_societe_secours",
+    "nom": "Benevolent Society Hall",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   {
+    "id": "z17_assurance_quartier",
+    "nom": "Burial Insurance Window",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
    }
   ]
  }

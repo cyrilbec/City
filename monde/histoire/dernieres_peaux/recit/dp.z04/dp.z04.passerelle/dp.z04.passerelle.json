@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_04",
@@ -105,7 +104,7 @@
     "portee_m": 150
    }
   ],
-  "ce_qui_se_passe": "1. Trouver le sel qui attend, ou seulement la passerelle.\n2. Le ballot est trop lourd pour ce qui reste de planches : le poser sur la rive, pour la première fois, et traverser une fois aux câbles.\n3. Fendre des planches dans le châtaignier mort, les porter deux par deux, les poser et les ligaturer de l'aller vers l'autre rive.\n4. À la dernière, la femme sort : elle les avait ôtées une à une pour que le révérend ne puisse plus venir lui vendre sa tombe.\n5. Rester sur le pont et choisir ce qu'il devient.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "remise",
@@ -153,6 +152,11 @@
      {
       "ecrit": "mb_passerelle",
       "valeur": "volante"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -1,
+      "quoi": "corde"
      }
     ],
     "prix": "Une courante pour la corde, et un trajet de plus.",
@@ -162,7 +166,12 @@
       "quoi": "Les trois planches sont relevées. Un coup de cloche, et elle décide si elle les descend."
      }
     ],
-    "phrase_abel": "C'est toi qui ouvres."
+    "phrase_abel": "C'est toi qui ouvres.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 1
+    }
    },
    {
     "id": "non_fait",
@@ -186,6 +195,28 @@
   "ce_que_le_monde_retient": [
    "La variable mb_passerelle et l'état du tablier."
   ],
-  "sauvegarde": "Les planches posées sont gardées."
+  "sauvegarde": "Les planches posées sont gardées.",
+  "etapes_prevues": [
+   {
+    "titre": "Trouver le sel qui attend",
+    "quoi": "Trouver le sel qui attend, ou seulement la passerelle."
+   },
+   {
+    "titre": "Le ballot est trop lourd pour ce qui reste de planches",
+    "quoi": "Le ballot est trop lourd pour ce qui reste de planches : le poser sur la rive, pour la première fois, et traverser une fois aux câbles."
+   },
+   {
+    "titre": "Fendre des planches dans le châtaignier mort",
+    "quoi": "Fendre des planches dans le châtaignier mort, les porter deux par deux, les poser et les ligaturer de l'aller vers l'autre rive."
+   },
+   {
+    "titre": "À la dernière",
+    "quoi": "À la dernière, {veuve_passerelle} sort : elle les avait ôtées une à une pour que le révérend ne puisse plus venir lui vendre sa tombe."
+   },
+   {
+    "titre": "Rester sur le pont et choisir ce qu'il devient",
+    "quoi": "Rester sur le pont et choisir ce qu'il devient."
+   }
+  ]
  }
 }

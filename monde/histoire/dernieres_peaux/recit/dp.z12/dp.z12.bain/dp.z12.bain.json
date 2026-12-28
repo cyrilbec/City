@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_12",
@@ -102,7 +101,7 @@
     "quoi": "La femme le rattrape au bout du couloir et demande son pas, pas son nom."
    }
   ],
-  "ce_qui_se_passe": "1. Regarder la bête : le flanc lourd, les jambes faibles.\n2. Entendre le gardien : une seule bête non passée et toute la côte peut être mise en quarantaine, les bêtes des autres comprises.\n3. Choisir avec la femme, qui veut la cacher et demande ce qu'il ferait ; il ne sait pas dire ce qu'il veut à quelqu'un qui le regarde.\n4. Selon le choix : descendre dans la fosse avec la vache, ou la mener de nuit aux saules et effacer le chemin.\n5. Au matin, être là ou non quand le gardien vient recompter.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "bain",
@@ -165,6 +164,28 @@
    {
     "a": "dp.z10",
     "quoi": "Si rf_bain vaut « bain » : la femme au marché."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Regarder la bête",
+    "quoi": "Regarder la bête : le flanc lourd, les jambes faibles."
+   },
+   {
+    "titre": "Entendre le gardien",
+    "quoi": "Entendre le gardien : une seule bête non passée et toute la côte peut être mise en quarantaine, les bêtes des autres comprises."
+   },
+   {
+    "titre": "Choisir avec la femme",
+    "quoi": "Choisir avec la femme, qui veut la cacher et demande ce qu'il ferait ; il ne sait pas dire ce qu'il veut à quelqu'un qui le regarde."
+   },
+   {
+    "titre": "Selon le choix",
+    "quoi": "Selon le choix : descendre dans la fosse avec la vache, ou la mener de nuit aux saules et effacer le chemin."
+   },
+   {
+    "titre": "Au matin",
+    "quoi": "Au matin, être là ou non quand le gardien vient recompter."
    }
   ]
  }

@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "pecheur_filets",
-    "nom": "Cato Brumfield",
+    "nom": "{pecheur_filets} {pecheur_filets.famille}",
     "sorte": "figurant",
     "zone": 7,
     "role": "Pêcheur noir de la rive ; fume ses poissons-chats et les vend au hameau.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z07.filets",
     "premiere": "dp.z07.filets",
-    "prenom": "Cato",
-    "famille": "Brumfield"
+    "prenom": "{pecheur_filets}",
+    "famille": "{pecheur_filets.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_releveur_lac",
@@ -38,7 +38,7 @@
     "tuable_des": "dp.z07.filets",
     "premiere": "dp.z07.filets"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_chevrier",
@@ -47,7 +47,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "chevrier",
-    "nom": "Ambrose Keel",
+    "nom": "{chevrier} {chevrier.famille}",
     "sorte": "figurant",
     "zone": 7,
     "role": "Garde les chèvres du fort ; joue de l'harmonica, ne sait pas nager.",
@@ -55,10 +55,10 @@
     "mortel": true,
     "tuable_des": "dp.z07.chevres",
     "premiere": "dp.z07.chevres",
-    "prenom": "Ambrose",
-    "famille": "Keel"
+    "prenom": "{chevrier}",
+    "famille": "{chevrier.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_monsieur_ville",
@@ -67,7 +67,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "monsieur_ville",
-    "nom": "Clifford Sayre",
+    "nom": "{monsieur_ville} {monsieur_ville.famille}",
     "sorte": "figurant",
     "zone": 7,
     "role": "Citadin descendu au pavillon, qui veut une tête d'orignal.",
@@ -75,10 +75,10 @@
     "mortel": true,
     "tuable_des": "dp.z07.tete",
     "premiere": "dp.z07.tete",
-    "prenom": "Clifford",
-    "famille": "Sayre"
+    "prenom": "{monsieur_ville}",
+    "famille": "{monsieur_ville.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z07_filets_de_rive",
@@ -87,14 +87,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z07_filets_de_rive",
-    "nom": "Net Racks",
+    "nom": "{lieu:z07_filets_de_rive}",
     "zone": 7,
     "carte": "points",
     "sequences": [
      "dp.z07.filets"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z07_echelle_des_eaux",
@@ -103,14 +103,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z07_echelle_des_eaux",
-    "nom": "Lake Stage Gauge",
+    "nom": "{lieu:z07_echelle_des_eaux}",
     "zone": 7,
     "carte": "points",
     "sequences": [
      "dp.z07.filets"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f08_06",
@@ -119,14 +119,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f08_06",
-    "nom": "Tar Kiln Place",
+    "nom": "{lieu:f08_06}",
     "zone": 7,
     "carte": "villages",
     "sequences": [
      "dp.z07.chevres"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z07_anse_nenuphars",
@@ -135,14 +135,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z07_anse_nenuphars",
-    "nom": "Moose Cove",
+    "nom": "{lieu:z07_anse_nenuphars}",
     "zone": 7,
     "carte": "points",
     "sequences": [
      "dp.z07.tete"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_gl_filets",
@@ -163,7 +163,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_gl_chevres",
@@ -184,7 +184,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_gl_tete",
@@ -205,7 +205,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_chevres",
@@ -229,7 +229,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

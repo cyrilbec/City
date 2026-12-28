@@ -23,7 +23,10 @@
   "z15_station_sauvetage"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "acheteur_oeufs",
+  "chef_station",
+  "marin_lougre"
  ],
  "conditions": [],
  "effets": [],

@@ -9,12 +9,12 @@
    "motif": "La roue à l'embouchure du ru.",
    "entree": {
     "id": "z02_roue_poissons",
-    "nom": "Fish Wheel",
+    "nom": "{lieu:z02_roue_poissons}",
     "zone": 2,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z02_fumoir",
@@ -23,12 +23,12 @@
    "motif": "Le fumoir à l'écart des maisons.",
    "entree": {
     "id": "z02_fumoir",
-    "nom": "Spruce Smoke Shack",
+    "nom": "{lieu:z02_fumoir}",
     "zone": 2,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z02_echelle_marees",
@@ -37,12 +37,12 @@
    "motif": "Les chiffres peints et la règle.",
    "entree": {
     "id": "z02_echelle_marees",
-    "nom": "Tide Ladder",
+    "nom": "{lieu:z02_echelle_marees}",
     "zone": 2,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z02_epave_caboteur",
@@ -51,12 +51,12 @@
    "motif": "L'épave et sa cale.",
    "entree": {
     "id": "z02_epave_caboteur",
-    "nom": "Coaster Wreck",
+    "nom": "{lieu:z02_epave_caboteur}",
     "zone": 2,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_gudrun_aasen",
@@ -65,7 +65,7 @@
    "motif": "La vieille au fumoir.",
    "entree": {
     "id": "gudrun_aasen",
-    "nom": "Gudrun Aasen",
+    "nom": "{gudrun_aasen} {gudrun_aasen.famille}",
     "sorte": "figurant",
     "zone": 2,
     "role": "La vieille qui tient le fumoir et nourrit les veuves.",
@@ -74,12 +74,12 @@
     "tuable_des": "dp.z02.roue",
     "premiere": "dp.z02.roue",
     "lieu": "z02_fumoir",
-    "prenom": "Gudrun",
-    "famille": "Aasen",
+    "prenom": "{gudrun_aasen}",
+    "famille": "{gudrun_aasen.famille}",
     "age": 71,
     "veut": "Passer l'hiver sans rien demander."
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_arne_mellum",
@@ -88,7 +88,7 @@
    "motif": "L'homme de la roue.",
    "entree": {
     "id": "arne_mellum",
-    "nom": "Arne Mellum",
+    "nom": "{arne_mellum} {arne_mellum.famille}",
     "sorte": "figurant",
     "zone": 2,
     "role": "Pêcheur endetté au magasin ; a monté la roue.",
@@ -97,12 +97,12 @@
     "tuable_des": "dp.z02.roue",
     "premiere": "dp.z02.roue",
     "lieu": "z02_roue_poissons",
-    "prenom": "Arne",
-    "famille": "Mellum",
+    "prenom": "{arne_mellum}",
+    "famille": "{arne_mellum.famille}",
     "age": 36,
     "veut": "Voir la colonne de son compte descendre à zéro."
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_saleuse_marches",
@@ -121,7 +121,7 @@
     "premiere": "dp.z02.affaire",
     "lieu": "village_fjords"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_vieux_chevre",
@@ -140,7 +140,7 @@
     "premiere": "dp.z02.affaire",
     "lieu": "village_fjords"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_chevre_marches",
@@ -159,7 +159,7 @@
     "premiere": "dp.z02.affaire",
     "lieu": "village_fjords"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_charpentier_marches",
@@ -168,7 +168,7 @@
    "motif": "Quelqu'un qui l'a connu avant.",
    "entree": {
     "id": "charpentier_marches",
-    "nom": "Ivar Solbakken",
+    "nom": "{charpentier_marches} {charpentier_marches.famille}",
     "sorte": "figurant",
     "zone": 2,
     "role": "Charpentier de barques ; a vu {jonas_rudd} repêcher {abel} il y a dix-huit ans.",
@@ -177,11 +177,11 @@
     "tuable_des": "dp.z02.cloche",
     "premiere": "dp.z02.cloche",
     "lieu": "village_fjords",
-    "prenom": "Ivar",
-    "famille": "Solbakken",
+    "prenom": "{charpentier_marches}",
+    "famille": "{charpentier_marches.famille}",
     "age": 64
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fj_roue",
@@ -202,7 +202,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fj_affaire",
@@ -223,7 +223,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fj_cloche",
@@ -244,7 +244,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_quai",
@@ -255,7 +255,8 @@
     "a": "dp.c2.6",
     "quoi": "Si fj_roue vaut « calee » : un paquet de saumon fumé sur le quai au moment d'appareiller, sans personne. Sinon : rien."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c2."
   },
   {
    "id": "eco_roue",
@@ -273,7 +274,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_affaire",
@@ -297,7 +298,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_11",
@@ -103,19 +102,19 @@
     "depuis": "{lieu:z11_sechoirs_crevettes}"
    }
   ],
-  "ce_qui_se_passe": "1. Écouter la veuve décrire sa maison par l'horloge et les rideaux.\n2. La retrouver habitée ; l'homme montre le toit refait, la femme son fourneau.\n3. En menant la perche, s'entendre dire par l'un d'eux qu'il conduit comme quelqu'un qui ne veut pas être entendu.\n4. Lire la laisse sur les roseaux : la prochaine grande eau peut la lever, avec des barriques et de la corde.\n5. Choisir : la tirer, la laisser ou la scier ; puis le faire.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "rendue",
     "titre": "La maison rentre",
-    "comment": "La mettre à flot et la haler jusqu'à la citerne.",
+    "comment": "Tresser la corde pendant deux nuits, la mettre à flot et la haler jusqu'à la citerne.",
     "effets": [
      {
       "ecrit": "dt_maison",
       "valeur": "rendue"
      }
     ],
-    "prix": "La corde coûte une année au chaland, ou deux nuits à tresser ; le couple se retrouve sur la vase avec son fourneau, lui au dortoir des plates-formes, elle chez une cousine.",
+    "prix": "Deux nuits à tresser la corde ; le couple se retrouve sur la vase avec son fourneau, lui au dortoir des plates-formes, elle chez une cousine.",
     "suites": [
      {
       "ou": "dp.z14",
@@ -123,6 +122,35 @@
      }
     ],
     "phrase_abel": "C'est ses rideaux."
+   },
+   {
+    "id": "rendue_annee",
+    "titre": "La maison rendue, une année pour la corde",
+    "comment": "La mettre à flot et la haler jusqu'à la citerne avec la corde du chaland, payée d'une année.",
+    "effets": [
+     {
+      "ecrit": "dt_maison",
+      "valeur": "rendue"
+     },
+     {
+      "ajoute": "ballot.annees",
+      "de": -1,
+      "quoi": "corde_annee"
+     }
+    ],
+    "prix": "Une année laissée au chaland ; le couple se retrouve sur la vase avec son fourneau, lui au dortoir des plates-formes, elle chez une cousine.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, la femme du sécheur vend seule des crevettes sèches ; elle le voit, et range son étal."
+     }
+    ],
+    "phrase_abel": "C'est ses rideaux.",
+    "si": {
+     "var": "ballot.annees",
+     "op": ">",
+     "valeur": 0
+    }
    },
    {
     "id": "laissee",
@@ -185,6 +213,28 @@
    {
     "a": "dp.z12",
     "quoi": "Si dt_maison vaut « laissee » ou « sciee » : la nouvelle sur la levée."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Écouter {veuve_citerne} décrire sa maison par l'horloge",
+    "quoi": "Écouter {veuve_citerne} décrire sa maison par l'horloge et les rideaux."
+   },
+   {
+    "titre": "La retrouver habitée ; l'homme montre le toit refait",
+    "quoi": "La retrouver habitée ; l'homme montre le toit refait, la femme son fourneau."
+   },
+   {
+    "titre": "En menant la perche",
+    "quoi": "En menant la perche, s'entendre dire par l'un d'eux qu'il conduit comme quelqu'un qui ne veut pas être entendu."
+   },
+   {
+    "titre": "Lire la laisse sur les roseaux",
+    "quoi": "Lire la laisse sur les roseaux : la prochaine grande eau peut la lever, avec des barriques et de la corde."
+   },
+   {
+    "titre": "Choisir",
+    "quoi": "Choisir : la tirer, la laisser ou la scier ; puis le faire."
    }
   ]
  }

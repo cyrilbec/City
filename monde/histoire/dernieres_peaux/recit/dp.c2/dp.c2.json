@@ -24,7 +24,8 @@
  "passe_suivante": [
   "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
   "Écrire les fiches de direction artistique et de son du chapitre.",
-  "Relire contre la bible, section 7."
+  "Relire contre la bible, section 7.",
+  "Suite de dp.z02.roue à placer en dp.c2.6 : Si fj_roue vaut « calee » : un paquet de saumon fumé sur le quai au moment d'appareiller, sans personne. Sinon : rien."
  ],
  "relu_par": [],
  "auteur": "ch2",

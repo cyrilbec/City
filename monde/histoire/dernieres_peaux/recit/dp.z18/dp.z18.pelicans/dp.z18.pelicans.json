@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_18",
@@ -19,7 +18,8 @@
   "ile_pelicans"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "charpentier_rive"
  ],
  "conditions": [],
  "effets": [],
@@ -100,7 +100,12 @@
     "id": "plein",
     "titre": "Charger la barque à ras",
     "comment": "Remplir la barque jusqu'au plat-bord.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_bois",
+      "valeur": "plein"
+     }
+    ],
     "prix": "Le retour se fait avec l'eau qui entre ; le bois sec casse en route et le charpentier paie moins.",
     "suites": []
    },
@@ -108,7 +113,12 @@
     "id": "doux",
     "titre": "Charger peu, sans déranger",
     "comment": "Prendre trois brasses de bois et laisser la colonie en paix.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_bois",
+      "valeur": "doux"
+     }
+    ],
     "prix": "Un seul voyage ; la coque attendra un second passage, et le charpentier ne paie qu'à la coque finie.",
     "suites": []
    }

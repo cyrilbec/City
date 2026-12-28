@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_05",
@@ -44,7 +43,7 @@
  ],
  "a_verifier": [
   "Bons de compagnie dans les mines de cuivre vers 1926 : validité, numéro, revente à décote.",
-  "La Sainte-Barbe tombe en décembre ; la carte est en été."
+  "Une procession d'été dans un camp minier : à vérifier (la Sainte-Barbe, en décembre, ne convient pas à la saison de la carte)."
  ],
  "a_produire": [
   {
@@ -76,7 +75,7 @@
   "appats": [
    {
     "moyen": "vient_au_joueur",
-    "quoi": "Un mineur encore blanc de poussière qui veut un col pour sa femme avant la Sainte-Barbe.",
+    "quoi": "Un mineur encore blanc de poussière qui veut un col pour sa femme avant la procession de la paie.",
     "depuis": "la grande rue, un soir de paie"
    },
    {
@@ -86,7 +85,7 @@
     "portee_m": 800
    }
   ],
-  "ce_qui_se_passe": "1. Vendre la peau : six dollars en petits cartons frappés au nom de la compagnie.\n2. Le commis refuse : pas de numéro, pas d'achat ; et les bons de la quinzaine tombent à la sirène de samedi.\n3. Chercher qui en prend, en écoutant : la blanchisseuse à moitié prix, un boiseur contre du savon, les Italiens contre une place à table ; chacun veut autre chose, qu'un autre a.\n4. Au bout de la chaîne, avoir quelque chose d'utile, ou un saucisson et une paire de bretelles.\n5. La sirène sonne.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "troque",
@@ -96,10 +95,20 @@
      {
       "ecrit": "go_bons",
       "valeur": "troque"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -1,
+      "quoi": "peau_au_mineur"
      }
     ],
     "prix": "Une peau et une soirée contre des semelles, un saucisson et des bretelles.",
-    "phrase_abel": "J'ai fait une affaire."
+    "phrase_abel": "J'ai fait une affaire.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 1
+    }
    },
    {
     "id": "rendu",
@@ -109,6 +118,11 @@
      {
       "ecrit": "go_bons",
       "valeur": "rendu"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -1,
+      "quoi": "peau_au_mineur"
      }
     ],
     "prix": "Le col est déjà cousu : il reprend ses cartons, pas sa peau, s'il veut la paix.",
@@ -118,7 +132,12 @@
       "quoi": "La femme porte le col à la procession et le salue de loin, comme un bienfaiteur."
      }
     ],
-    "phrase_abel": "Garde. Les deux."
+    "phrase_abel": "Garde. Les deux.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 1
+    }
    },
    {
     "id": "garde",
@@ -128,6 +147,11 @@
      {
       "ecrit": "go_bons",
       "valeur": "garde"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -1,
+      "quoi": "peau_au_mineur"
      }
     ],
     "prix": "Six dollars qui ne valent plus rien, rangés avec les lettres.",
@@ -137,7 +161,12 @@
       "quoi": "Au camp, en comptant la boîte, il les compte encore."
      }
     ],
-    "phrase_abel": "C'est de l'argent."
+    "phrase_abel": "C'est de l'argent.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 1
+    }
    },
    {
     "id": "non_fait",
@@ -153,6 +182,28 @@
   "ce_que_le_monde_retient": [
    "La variable go_bons ; au magasin on sait que le vieux prend les cartons."
   ],
-  "sauvegarde": "Reprise à chaque troc."
+  "sauvegarde": "Reprise à chaque troc.",
+  "etapes_prevues": [
+   {
+    "titre": "Vendre la peau",
+    "quoi": "Vendre la peau : six dollars en petits cartons frappés au nom de la compagnie."
+   },
+   {
+    "titre": "Le commis refuse",
+    "quoi": "Le commis refuse : pas de numéro, pas d'achat ; et les bons de la quinzaine tombent à la sirène de samedi."
+   },
+   {
+    "titre": "Chercher qui en prend",
+    "quoi": "Chercher qui en prend, en écoutant : la blanchisseuse à moitié prix, un boiseur contre du savon, les Italiens contre une place à table ; chacun veut autre chose, qu'un autre a."
+   },
+   {
+    "titre": "Au bout de la chaîne",
+    "quoi": "Au bout de la chaîne, avoir quelque chose d'utile, ou un saucisson et une paire de bretelles."
+   },
+   {
+    "titre": "La sirène sonne",
+    "quoi": "La sirène sonne."
+   }
+  ]
  }
 }

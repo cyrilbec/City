@@ -94,7 +94,7 @@
     "portee_m": 500
    }
   ],
-  "ce_qui_se_passe": "1. Une porte dans une souche, un chat, un vieux qui fend. Il sait qui est là : le Français {de jonas_rudd}.\n2. En {g:annee-14}, {jonas_rudd} a cassé son départoir et promis une corde de bardeaux au printemps. Des printemps ont passé, puis {jonas_rudd}.\n3. {abel} demande où est la bille. Il fend mal : la lame part de travers. Il compte ses bardeaux à voix haute, les ratés aussi.\n4. Au café, le vieux parle {de jonas_rudd} sans qu'on le lui demande : il ne demandait jamais aux gens d'où ils venaient.\n5. La corde finie, payée ou refusée.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "fendue",
@@ -128,6 +128,11 @@
      {
       "ecrit": "fg_dette",
       "valeur": "payee"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -3,
+      "quoi": "dette_en_peaux"
      }
     ],
     "prix": "Trois peaux, le triple de la corde. « {jonas_rudd} payait pas. Toi, tu paies trop. »",
@@ -167,6 +172,28 @@
    }
   ],
   "recompense": "L'alêne à lacer {de jonas_rudd}, gardée sur une planche : « Il l'avait laissée. Elle est à toi ou à personne. »",
-  "echec": "Un bardeau raté ne coûte que du bois ; le tas se finit à la vitesse qu'il faut."
+  "echec": "Un bardeau raté ne coûte que du bois ; le tas se finit à la vitesse qu'il faut.",
+  "etapes_prevues": [
+   {
+    "titre": "Une porte dans une souche",
+    "quoi": "Une porte dans une souche, un chat, un vieux qui fend. Il sait qui est là : le Français {de jonas_rudd}."
+   },
+   {
+    "titre": "En {g:annee-14}",
+    "quoi": "En {g:annee-14}, {jonas_rudd} a cassé son départoir et promis une corde de bardeaux au printemps. Des printemps ont passé, puis {jonas_rudd}."
+   },
+   {
+    "titre": "{abel} demande où est la bille",
+    "quoi": "{abel} demande où est la bille. Il fend mal : la lame part de travers. Il compte ses bardeaux à voix haute, les ratés aussi."
+   },
+   {
+    "titre": "Au café",
+    "quoi": "Au café, le vieux parle {de jonas_rudd} sans qu'on le lui demande : il ne demandait jamais aux gens d'où ils venaient."
+   },
+   {
+    "titre": "La corde finie",
+    "quoi": "La corde finie, payée ou refusée."
+   }
+  ]
  }
 }

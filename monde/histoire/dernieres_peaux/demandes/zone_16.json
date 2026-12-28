@@ -9,17 +9,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "chef_embauche",
-    "nom": "Frank Dolan",
+    "nom": "{chef_embauche} {chef_embauche.famille}",
     "sorte": "figurant",
     "zone": 16,
     "role": "Chef d'équipe de l'embauche du matin ; tient la liste à la craie et perçoit la part de chacun.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z16.pourboire",
-    "prenom": "Frank",
-    "famille": "Dolan"
+    "prenom": "{chef_embauche}",
+    "famille": "{chef_embauche.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_docker_age",
@@ -28,17 +28,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "docker_age",
-    "nom": "Joseph Lanza",
+    "nom": "{docker_age} {docker_age.famille}",
     "sorte": "figurant",
     "zone": 16,
     "role": "Docker de soixante ans, trente ans de quai, jambe raide ; reste au bout de la file.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z16.pourboire",
-    "prenom": "Joseph",
-    "famille": "Lanza"
+    "prenom": "{docker_age}",
+    "famille": "{docker_age.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {docker_age.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_meneur_diables",
@@ -47,17 +48,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "meneur_diables",
-    "nom": "Lionel Gros",
+    "nom": "{meneur_diables} {meneur_diables.famille}",
     "sorte": "figurant",
     "zone": 16,
     "role": "Meneur des diables au hangar du café ; crie les mises en trois langues.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z16.diables",
-    "prenom": "Lionel",
-    "famille": "Gros"
+    "prenom": "{meneur_diables}",
+    "famille": "{meneur_diables.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {meneur_diables.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_parieurs_docks",
@@ -74,7 +76,7 @@
     "mortel": false,
     "premiere": "dp.z16.diables"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_embauche",
@@ -95,7 +97,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_rf_diables",
@@ -116,7 +118,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z16_sacs_cafe",
@@ -125,14 +127,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z16_sacs_cafe",
-    "nom": "Coffee Shed",
+    "nom": "{lieu:z16_sacs_cafe}",
     "zone": 16,
     "carte": "points",
     "sequences": [
      "dp.z16.diables"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z16_cantine_docks",
@@ -141,14 +143,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z16_cantine_docks",
-    "nom": "Stevedores' Pot",
+    "nom": "{lieu:z16_cantine_docks}",
     "zone": 16,
     "carte": "points",
     "sequences": [
      "dp.z16.diables"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z16_embauche_quai",
@@ -157,14 +159,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z16_embauche_quai",
-    "nom": "Daybreak Shape-Up",
+    "nom": "{lieu:z16_embauche_quai}",
     "zone": 16,
     "carte": "points",
     "sequences": [
      "dp.z16.pourboire"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

@@ -267,7 +267,8 @@
     "sauvegardee": true,
     "ecrite_par": [
      "dp.c2.7"
-    ]
+    ],
+    "note": "Si l'année désignée n'est plus au ballot, c'est la plus ancienne année restante qui prend l'eau (choix provisoire, question Q27)."
    },
    {
     "id": "mackinaw",
@@ -447,6 +448,708 @@
      "tue"
     ],
     "defaut": "non_vu",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "hm_glace",
+    "sorte": "choix",
+    "quoi": "Quête « Ce que la glace rend » : ce qu'il a fait du mort et de son ballot",
+    "valeurs": [
+     "non_fait",
+     "porte",
+     "garde",
+     "enterre",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "hm_carcajou",
+    "sorte": "choix",
+    "quoi": "Quête « Le garde-manger de sciure » : le sort du carcajou",
+    "valeurs": [
+     "non_fait",
+     "cache",
+     "pris",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fj_roue",
+    "sorte": "choix",
+    "quoi": "Quête « La roue et le fumoir » : le sort de la roue",
+    "valeurs": [
+     "non_fait",
+     "calee",
+     "partagee",
+     "tourne"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fj_affaire",
+    "sorte": "choix",
+    "quoi": "Quête « Une bonne affaire » : où finit le marché",
+    "valeurs": [
+     "non_fait",
+     "sel",
+     "chevre",
+     "rien"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fj_cloche",
+    "sorte": "choix",
+    "quoi": "Quête « La cloche du caboteur » : où finit la cloche",
+    "valeurs": [
+     "non_fait",
+     "village",
+     "vendue",
+     "cale"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fg_nid",
+    "sorte": "choix",
+    "quoi": "Quête « Le nid que personne n'a vu » : ce qu'il a fait du nid",
+    "valeurs": [
+     "non_fait",
+     "pris",
+     "montre",
+     "tu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fg_dette",
+    "sorte": "choix",
+    "quoi": "Quête « La corde {de jonas_rudd} » : la dette",
+    "valeurs": [
+     "non_fait",
+     "fendue",
+     "payee",
+     "refusee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "fg_porc",
+    "sorte": "choix",
+    "quoi": "Quête « Les manches » : le sort du porc-épic",
+    "valeurs": [
+     "non_fait",
+     "eloigne",
+     "tue",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "mb_rudd",
+    "sorte": "choix",
+    "quoi": "Quête « La meule fendue » : ce qu'il a mis dans la main de la fille {de jonas_rudd.famille}",
+    "valeurs": [
+     "non_fait",
+     "mandat",
+     "castor",
+     "tu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "mb_passerelle",
+    "sorte": "choix",
+    "quoi": "Quête « Les planches » : ce que devient la passerelle",
+    "valeurs": [
+     "non_fait",
+     "remise",
+     "otee",
+     "volante"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "mb_sanglier",
+    "sorte": "choix",
+    "quoi": "Quête « Le cochon du club » : à qui va la bête",
+    "valeurs": [
+     "non_fait",
+     "rendu",
+     "paye",
+     "cache",
+     "garde_tue"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "go_piquets",
+    "sorte": "choix",
+    "quoi": "Quête « Les piquets » : ce qu'il a dit à l'arpenteur",
+    "valeurs": [
+     "non_fait",
+     "nomme",
+     "tait",
+     "replante"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "go_longe",
+    "sorte": "choix",
+    "quoi": "Quête « La longe » : ce que devient la mule de {g:annee_montee}",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "menee",
+     "abattue",
+     "refusee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "go_bons",
+    "sorte": "choix",
+    "quoi": "Quête « Les bons » : ce que deviennent les bons",
+    "valeurs": [
+     "non_fait",
+     "troque",
+     "rendu",
+     "garde"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "tr_jarres",
+    "sorte": "choix",
+    "quoi": "Quête « Les jarres de la falaise » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "vendues",
+     "scellees",
+     "partagee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "tr_os",
+    "sorte": "choix",
+    "quoi": "Quête « Le mauvais bout » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "entier",
+     "le_bout",
+     "casse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "tr_courrier",
+    "sorte": "choix",
+    "quoi": "Quête « Le sac de la poste » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "rendu",
+     "en_main",
+     "gardee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "gl_filets",
+    "sorte": "choix",
+    "quoi": "Quête « Les filets » : ce qu'est devenu le noyé",
+    "valeurs": [
+     "non_fait",
+     "ile",
+     "echelle",
+     "a_son_compte"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "gl_chevres",
+    "sorte": "choix",
+    "quoi": "Quête « Neuf chèvres » : le troupeau du fort",
+    "valeurs": [
+     "non_fait",
+     "toutes",
+     "une_a_l_ile",
+     "abandon"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "gl_tete",
+    "sorte": "choix",
+    "quoi": "Quête « La tête » : ce qu'il a laissé faire à l'anse",
+    "valeurs": [
+     "non_fait",
+     "tiree",
+     "detournee",
+     "bois"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pt_truie",
+    "sorte": "choix",
+    "quoi": "Quête « La truie aux deux marques » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "chant",
+     "marmite",
+     "suit",
+     "a_personne"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pt_perches",
+    "sorte": "choix",
+    "quoi": "Quête « Les perches blanches » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "sauve",
+     "sac_perdu"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pt_godets",
+    "sorte": "choix",
+    "quoi": "Quête « Les godets vides » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "nomme",
+     "tu",
+     "paye",
+     "averti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pf_canardiere",
+    "sorte": "choix",
+    "quoi": "Quête « Le gros fusil » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "tiree",
+     "bruit",
+     "semence",
+     "noyee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pf_juge",
+    "sorte": "choix",
+    "quoi": "Quête « Le juge du dimanche » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "premier",
+     "denonce",
+     "les_deux"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pf_aviateur",
+    "sorte": "choix",
+    "quoi": "Quête « L'aile recousue » : ce qui s'est passé.",
+    "valeurs": [
+     "non_fait",
+     "vol_sans",
+     "vol_avec",
+     "dollars"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "by_mousse",
+    "sorte": "choix",
+    "quoi": "Quête « Le poids de la mousse » : ce qu'il a dit de la bascule et des balles",
+    "valeurs": [
+     "non_fait",
+     "bascule",
+     "mouillee",
+     "les_deux",
+     "juste"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "by_tortues",
+    "sorte": "choix",
+    "quoi": "Quête « Treize à la douzaine » : ce qu'est devenue la vieille tortue",
+    "valeurs": [
+     "non_fait",
+     "treize",
+     "douze"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "by_bois",
+    "sorte": "choix",
+    "quoi": "Quête « La marque du marteau » : ce que devient le tronc",
+    "valeurs": [
+     "non_fait",
+     "scie",
+     "fond",
+     "entier"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "dt_conque",
+    "sorte": "choix",
+    "quoi": "Quête « Trois coups longs » : comment il s'est tiré de la conque",
+    "valeurs": [
+     "non_fait",
+     "renvoyes",
+     "souper",
+     "parti"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "dt_rats",
+    "sorte": "choix",
+    "quoi": "Quête « Les rats d'été » : comment la levée a été gardée",
+    "valeurs": [
+     "non_fait",
+     "pieges",
+     "ecartes",
+     "coquilles"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "dt_maison",
+    "sorte": "choix",
+    "quoi": "Quête « La maison dans les roseaux » : à qui reste la maison",
+    "valeurs": [
+     "non_fait",
+     "rendue",
+     "laissee",
+     "sciee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_bain",
+    "sorte": "choix",
+    "quoi": "Quête « Le jour du bain » : ce qu'est devenue la vache",
+    "valeurs": [
+     "non_fait",
+     "bain",
+     "cachee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_etal",
+    "sorte": "choix",
+    "quoi": "Quête « Le compte n'y est pas » : comment le compte s'est arrêté",
+    "valeurs": [
+     "non_fait",
+     "doit",
+     "marche",
+     "poches"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_roue",
+    "sorte": "choix",
+    "quoi": "Quête « Une roue pour deux » : quelle charrette a eu la roue",
+    "valeurs": [
+     "non_fait",
+     "chapelle",
+     "metayere"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_argenterie",
+    "sorte": "choix",
+    "quoi": "Quête « Le service d'argent » : ce qui est arrivé à la cuillère",
+    "valeurs": [
+     "non_fait",
+     "dit",
+     "tait",
+     "glissee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_paon",
+    "sorte": "choix",
+    "quoi": "Quête « Le paon qui vole ce qui brille » : comment le paon est rentré",
+    "valeurs": [
+     "non_fait",
+     "cage",
+     "miroir",
+     "libre"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_quai",
+    "sorte": "choix",
+    "quoi": "Quête « Le crochet du quai » : ce que fait le piquet",
+    "valeurs": [
+     "non_fait",
+     "passe",
+     "reste",
+     "paye"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_bouree",
+    "sorte": "choix",
+    "quoi": "Quête « La porte du fond » : comment la partie de bouré s'est finie",
+    "valeurs": [
+     "non_fait",
+     "gagne",
+     "perd",
+     "triche"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_embauche",
+    "sorte": "choix",
+    "quoi": "Quête « Le pourboire du chef » : qui a payé pour le vieux docker",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "refuse",
+     "tous"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_diables",
+    "sorte": "choix",
+    "quoi": "Quête « Le pari des diables » : comment le diable a tenu",
+    "valeurs": [
+     "non_fait",
+     "reussi",
+     "perdu",
+     "refuse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_veillee",
+    "sorte": "choix",
+    "quoi": "Quête « La fanfare du mort » : si la fanfare joue au convoi",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "pauvre",
+     "assurance"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rf_billes",
+    "sorte": "choix",
+    "quoi": "Quête « Le rond des billes » : à qui va la bille fêlée",
+    "valeurs": [
+     "non_fait",
+     "gagne",
+     "perd",
+     "triche"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pl_mortier",
+    "sorte": "choix",
+    "quoi": "Quête « Le mortier de la station » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "ligne",
+     "barque",
+     "recul"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pl_nids",
+    "sorte": "choix",
+    "quoi": "Quête « Les nids du clair de lune » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "vendre",
+     "remettre",
+     "enclos"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "il_betail",
+    "sorte": "choix",
+    "quoi": "Quête « Le bétail des tertres » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "tout",
+     "laisser",
+     "vendre"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "il_bois",
+    "sorte": "choix",
+    "quoi": "Quête « Le bois blanchi » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "plein",
+     "doux"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "il_huile",
+    "sorte": "choix",
+    "quoi": "Quête « L'huile du phare » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "garder",
+     "vendre",
+     "moitie"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rs_mule",
+    "sorte": "choix",
+    "quoi": "Quête « La mule du bac » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "passe",
+     "charrette",
+     "attendre"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "rs_parc",
+    "sorte": "choix",
+    "quoi": "Quête « Le parc du camp » : ce qui a été choisi",
+    "valeurs": [
+     "non_fait",
+     "payer",
+     "papier",
+     "rien"
+    ],
+    "defaut": "non_fait",
     "sauvegardee": true,
     "initiale": true
    }

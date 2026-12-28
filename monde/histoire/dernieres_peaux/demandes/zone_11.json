@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "femme_conque",
-    "nom": "Philonise Guidry",
+    "nom": "{femme_conque} {femme_conque.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Femme des passes qui attend son passeur à la conque avec un sac de farine.",
@@ -17,10 +17,11 @@
     "mortel": true,
     "tuable_des": "dp.z11.conque",
     "premiere": "dp.z11.conque",
-    "prenom": "Philonise",
-    "famille": "Guidry"
+    "prenom": "{femme_conque}",
+    "famille": "{femme_conque.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {femme_conque.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_epicier_barque",
@@ -29,7 +30,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "epicier_barque",
-    "nom": "Onésime Theriot",
+    "nom": "{epicier_barque} {epicier_barque.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Épicier en barque qui fait la tournée des camps sans route.",
@@ -37,10 +38,10 @@
     "mortel": true,
     "tuable_des": "dp.z11.conque",
     "premiere": "dp.z11.conque",
-    "prenom": "Onésime",
-    "famille": "Theriot"
+    "prenom": "{epicier_barque}",
+    "famille": "{epicier_barque.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_maraichere_verger",
@@ -49,7 +50,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "maraichere_verger",
-    "nom": "Rosalia Lo Bianco",
+    "nom": "{maraichere_verger} {maraichere_verger.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Sicilienne ; tient avec les siens un verger sur levée et piège le rat musqué l'hiver.",
@@ -57,10 +58,10 @@
     "mortel": true,
     "tuable_des": "dp.z11.rats",
     "premiere": "dp.z11.rats",
-    "prenom": "Rosalia",
-    "famille": "Lo Bianco"
+    "prenom": "{maraichere_verger}",
+    "famille": "{maraichere_verger.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_veuve_citerne",
@@ -69,7 +70,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "veuve_citerne",
-    "nom": "Eulalie Chauvin",
+    "nom": "{veuve_citerne} {veuve_citerne.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Veuve cadienne du camp brûlé ; sa maison a été emportée par la marée.",
@@ -77,10 +78,10 @@
     "mortel": true,
     "tuable_des": "dp.z11.maison",
     "premiere": "dp.z11.maison",
-    "prenom": "Eulalie",
-    "famille": "Chauvin"
+    "prenom": "{veuve_citerne}",
+    "famille": "{veuve_citerne.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_secheur_maison",
@@ -89,7 +90,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "secheur_maison",
-    "nom": "Benigno Abad",
+    "nom": "{secheur_maison} {secheur_maison.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Sécheur de crevettes venu des Philippines ; a trouvé la maison vide et refait le toit.",
@@ -97,10 +98,10 @@
     "mortel": true,
     "tuable_des": "dp.z11.maison",
     "premiere": "dp.z11.maison",
-    "prenom": "Benigno",
-    "famille": "Abad"
+    "prenom": "{secheur_maison}",
+    "famille": "{secheur_maison.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_femme_secheur",
@@ -109,7 +110,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "femme_secheur",
-    "nom": "Noémie Abad",
+    "nom": "{femme_secheur} {femme_secheur.famille}",
     "sorte": "figurant",
     "zone": 11,
     "role": "Femme du sécheur, née dans le pays.",
@@ -117,10 +118,10 @@
     "mortel": true,
     "tuable_des": "dp.z11.maison",
     "premiere": "dp.z11.maison",
-    "prenom": "Noémie",
-    "famille": "Abad"
+    "prenom": "{femme_secheur}",
+    "famille": "{femme_secheur.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z11_passerelle_conque",
@@ -129,14 +130,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z11_passerelle_conque",
-    "nom": "Conch Walkway",
+    "nom": "{lieu:z11_passerelle_conque}",
     "zone": 11,
     "carte": "points",
     "sequences": [
      "dp.z11.conque"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z11_boutique_barque",
@@ -145,14 +146,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z11_boutique_barque",
-    "nom": "Grocery Boat",
+    "nom": "{lieu:z11_boutique_barque}",
     "zone": 11,
     "carte": "points",
     "sequences": [
      "dp.z11.conque"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f11_01",
@@ -161,7 +162,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f11_01",
-    "nom": "Salt Orange Grove",
+    "nom": "{lieu:f11_01}",
     "zone": 11,
     "carte": "villages",
     "sequences": [
@@ -169,7 +170,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z11_monticule_coquilles",
@@ -178,14 +179,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z11_monticule_coquilles",
-    "nom": "Ancients' Mound",
+    "nom": "{lieu:z11_monticule_coquilles}",
     "zone": 11,
     "carte": "points",
     "sequences": [
      "dp.z11.rats"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z11_maison_echouee",
@@ -194,14 +195,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z11_maison_echouee",
-    "nom": "Storm-Carried House",
+    "nom": "{lieu:z11_maison_echouee}",
     "zone": 11,
     "carte": "points",
     "sequences": [
      "dp.z11.maison"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z11_citerne_cypres",
@@ -210,14 +211,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z11_citerne_cypres",
-    "nom": "Burnt Camp Cistern",
+    "nom": "{lieu:z11_citerne_cypres}",
     "zone": 11,
     "carte": "points",
     "sequences": [
      "dp.z11.maison"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_dt_conque",
@@ -238,7 +239,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_dt_rats",
@@ -259,7 +260,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_dt_maison",
@@ -280,7 +281,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_conque",
@@ -298,7 +299,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_maison",
@@ -316,7 +317,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_dt_conque_z12",
@@ -327,7 +328,8 @@
     "a": "dp.z12",
     "quoi": "Si dt_conque vaut « renvoyes » ou « parti » : sur la levée, deux charretiers parlent d'un vieux qui a fait sortir toute la lagune."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z12."
   },
   {
    "id": "suite_dt_conque_z16",
@@ -338,7 +340,8 @@
     "a": "dp.z16",
     "quoi": "Si dt_conque vaut « souper » : au port, l'épicier de la barque, s'il vit, le reconnaît et le présente comme « la conque »."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z16."
   },
   {
    "id": "suite_dt_rats_z14",
@@ -349,7 +352,8 @@
     "a": "dp.z14",
     "quoi": "Selon dt_rats : la maraîchère du verger, si elle vit, à la halle des maraîchers (voir les issues)."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_dt_maison_z14",
@@ -360,7 +364,8 @@
     "a": "dp.z14",
     "quoi": "Si dt_maison vaut « rendue » : la femme du sécheur, seule, vend des crevettes sèches à la halle."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z14."
   },
   {
    "id": "suite_dt_maison_z12",
@@ -371,7 +376,8 @@
     "a": "dp.z12",
     "quoi": "Si dt_maison vaut « laissee » ou « sciee » : sur la levée, on raconte la veuve dans sa citerne ou la maison sciée."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.z12."
   }
  ]
 }

@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_11",
@@ -101,7 +100,7 @@
     "quoi": "Un toit pour la nuit en pays mouillé."
    }
   ],
-  "ce_qui_se_passe": "1. Demander à coucher ; elle offre le hangar contre une journée à la levée.\n2. Compter les terriers et les bêtes, avec des jeunes dedans.\n3. Entendre ce que l'hiver rapporte : les peaux de ces rats-là paient la farine de l'année.\n4. Aller voir le tertre d'à côté : des coquilles par tombereaux, et une pancarte.\n5. Choisir le travail et le faire jusqu'au soir.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "pieges",
@@ -179,6 +178,28 @@
    {
     "a": "dp.z14",
     "quoi": "Selon dt_rats : la maraîchère à la halle, entendue ou rencontrée."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Demander à coucher ; elle offre le hangar contre",
+    "quoi": "Demander à coucher ; elle offre le hangar contre une journée à la levée."
+   },
+   {
+    "titre": "Compter les terriers et les bêtes",
+    "quoi": "Compter les terriers et les bêtes, avec des jeunes dedans."
+   },
+   {
+    "titre": "Entendre ce que l'hiver rapporte",
+    "quoi": "Entendre ce que l'hiver rapporte : les peaux de ces rats-là paient la farine de l'année."
+   },
+   {
+    "titre": "Aller voir le tertre d'à côté",
+    "quoi": "Aller voir le tertre d'à côté : des coquilles par tombereaux, et une pancarte."
+   },
+   {
+    "titre": "Choisir le travail et le faire jusqu'au soir",
+    "quoi": "Choisir le travail et le faire jusqu'au soir."
    }
   ]
  }

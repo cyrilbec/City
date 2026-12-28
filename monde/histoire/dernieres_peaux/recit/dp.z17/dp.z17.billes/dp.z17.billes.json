@@ -6,12 +6,11 @@
  "parent": "dp.z17",
  "enfants": [],
  "titre": "Le rond des billes",
- "resume": "Après l'école, les enfants du faubourg jouent aux billes dans le rond de terre, sous l'œil d'une fillette qui tient les comptes. {abel} annonce ses coups à voix haute, et il se trompe toujours quand on le regarde.",
+ "resume": "En fin d'après-midi, les enfants du faubourg jouent aux billes dans le rond de terre, sous l'œil d'une fillette qui tient les comptes. {abel} annonce ses coups à voix haute, et il se trompe toujours quand on le regarde.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_17",
@@ -129,12 +128,6 @@
      }
     ],
     "prix": "Le joueur perd sa propre bille au dernier coup. La fillette pose la bille fêlée dans sa main et lui dit qu'il compte toujours mal.",
-    "suites": [
-     {
-      "ou": "dp.z14",
-      "quoi": "À la halle, la fillette du rond vend des billes de verre au cabas ; elle en a une qui a une fêlure, et elle la vend au prix d'une neuve."
-     }
-    ],
     "phrase_abel": "Un. Deux. Trois. Il y en avait quatre."
    },
    {

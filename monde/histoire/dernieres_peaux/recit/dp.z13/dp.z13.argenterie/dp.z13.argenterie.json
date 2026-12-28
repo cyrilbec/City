@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_13",
@@ -116,7 +115,7 @@
     "quoi": "Dire à la maîtresse ce qu'il a vu, se taire, ou glisser la cuillère dans le panier de la cuisinière."
    }
   ],
-  "dilemme": "Dénoncer le chauffeur : la cuisinière est lavée, le chauffeur perd sa place, et sa dette tombe sur sa mère. Se taire : la cuisinière est renvoyée sans le mois et perd sa chambre au toit ; le chauffeur garde sa place. Glisser la cuillère : personne n'est lavé, et la maîtresse continue de compter.",
+  "dilemme": "Dénoncer le chauffeur : la cuisinière est lavée, le chauffeur perd sa place, et sa dette tombe sur sa mère. Se taire : la cuisinière est renvoyée sans le mois et perd sa chambre au toit ; le chauffeur garde sa place. Remettre la cuillère à sa place : personne n'est renvoyé, personne n'est lavé, et la maîtresse continue de compter.",
   "issues": [
    {
     "id": "dit",
@@ -159,20 +158,14 @@
    {
     "id": "glisse",
     "titre": "La cuillère",
-    "comment": "Prendre la cuillère dans le sac et la mettre dans le panier de la cuisinière, sans rien dire.",
+    "comment": "Prendre la cuillère dans le sac et la remettre dans le coffret du service, sans rien dire.",
     "effets": [
      {
       "ecrit": "rf_argenterie",
       "valeur": "glissee"
      }
     ],
-    "prix": "Le service reste incomplet ; la maîtresse compte encore, et la cuisinière ne saura jamais qui l'a aidée. Personne n'est lavé.",
-    "suites": [
-     {
-      "ou": "dp.z14",
-      "quoi": "Une marchande de la halle porte au cou une cuillère d'argent au bout d'une ficelle ; elle ne dit pas d'où elle vient."
-     }
-    ],
+    "prix": "La cuillère reparaît sans coupable : la maîtresse se méfie désormais des deux, et la cuisinière ne saura jamais qui l'a aidée.",
     "phrase_abel": "Compte encore."
    }
   ],

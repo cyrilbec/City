@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "porte_chaine",
-    "nom": "Elmer Bynum",
+    "nom": "{porte_chaine} {porte_chaine.famille}",
     "sorte": "figurant",
     "zone": 5,
     "role": "Porte-chaîne des arpenteurs, payé à la saison ; on le croit coupable.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z05.piquets",
     "premiere": "dp.z05.piquets",
-    "prenom": "Elmer",
-    "famille": "Bynum"
+    "prenom": "{porte_chaine}",
+    "famille": "{porte_chaine.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_fermier_fumoir",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "fermier_fumoir",
-    "nom": "Homer Ledbetter",
+    "nom": "{fermier_fumoir} {fermier_fumoir.famille}",
     "sorte": "figurant",
     "zone": 5,
     "role": "Tient le fumoir ; endetté à la banque, veut que sa terre soit noyée pour qu'on la lui paie.",
@@ -37,10 +37,10 @@
     "mortel": true,
     "tuable_des": "dp.z05.piquets",
     "premiere": "dp.z05.piquets",
-    "prenom": "Homer",
-    "famille": "Ledbetter"
+    "prenom": "{fermier_fumoir}",
+    "famille": "{fermier_fumoir.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_vieux_muletier",
@@ -49,7 +49,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "vieux_muletier",
-    "nom": "Teodoro Salas",
+    "nom": "{vieux_muletier} {vieux_muletier.famille}",
     "sorte": "figurant",
     "zone": 5,
     "role": "Muletier à la retraite ; a acheté la mule {de abel} en {g:annee_montee}.",
@@ -57,10 +57,10 @@
     "mortel": true,
     "tuable_des": "dp.z05.longe",
     "premiere": "dp.z05.longe",
-    "prenom": "Teodoro",
-    "famille": "Salas"
+    "prenom": "{vieux_muletier}",
+    "famille": "{vieux_muletier.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_mule_grise",
@@ -78,7 +78,7 @@
     "tuable_des": "dp.z05.longe",
     "premiere": "dp.z05.longe"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_mineur_bons",
@@ -87,7 +87,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "mineur_bons",
-    "nom": "Nunzio Ferri",
+    "nom": "{mineur_bons} {mineur_bons.famille}",
     "sorte": "figurant",
     "zone": 5,
     "role": "Mineur ; paie en bons de la compagnie un col pour sa femme.",
@@ -95,10 +95,10 @@
     "mortel": true,
     "tuable_des": "dp.z05.bons",
     "premiere": "dp.z05.bons",
-    "prenom": "Nunzio",
-    "famille": "Ferri"
+    "prenom": "{mineur_bons}",
+    "famille": "{mineur_bons.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_commis_magasin",
@@ -116,7 +116,7 @@
     "tuable_des": "dp.z05.bons",
     "premiere": "dp.z05.bons"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z05_dames_coiffees",
@@ -125,14 +125,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z05_dames_coiffees",
-    "nom": "The Hatted Ladies",
+    "nom": "{lieu:z05_dames_coiffees}",
     "zone": 5,
     "carte": "points",
     "sequences": [
      "dp.z05.piquets"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f04_03",
@@ -141,14 +141,14 @@
    "motif": "Ferme de la carte ; son nom porte celui du fermier demandé.",
    "entree": {
     "id": "f04_03",
-    "nom": "The Ledbetter Smokehouse",
+    "nom": "{lieu:f04_03}",
     "zone": 5,
     "carte": "villages",
     "sequences": [
      "dp.z05.piquets"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z06_corral_marquage",
@@ -157,14 +157,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z06_corral_marquage",
-    "nom": "Red Dust Branding Pen",
+    "nom": "{lieu:z06_corral_marquage}",
     "zone": 5,
     "carte": "points",
     "sequences": [
      "dp.z05.longe"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z05_marmites",
@@ -173,14 +173,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z05_marmites",
-    "nom": "Round Potholes",
+    "nom": "{lieu:z05_marmites}",
     "zone": 5,
     "carte": "points",
     "sequences": [
      "dp.z05.longe"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f09_09",
@@ -189,14 +189,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f09_09",
-    "nom": "Rusty Share Farm",
+    "nom": "{lieu:f09_09}",
     "zone": 5,
     "carte": "villages",
     "sequences": [
      "dp.z05.longe"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_go_piquets",
@@ -217,7 +217,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_go_longe",
@@ -239,7 +239,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_go_bons",
@@ -260,7 +260,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_longe",
@@ -278,7 +278,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_bons",
@@ -296,7 +296,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

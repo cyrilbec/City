@@ -102,7 +102,7 @@
     "portee_m": 30
    }
   ],
-  "ce_qui_se_passe": "1. Au front du glacier, {abel} voit dans la glace une sangle et un coude de drap ; les corbeaux l'ont vu avant lui.\n2. Il dégage à la hachette un homme gelé et son ballot : des peaux liées, un couteau, une casquette avec un nom qu'il épelle lettre par lettre.\n3. Les peaux du milieu, roulées dans leur toile, sont encore bonnes. À l'air, elles ne le resteront pas.\n4. Au bourg, à la buanderie, on lui répond : « Le Finlandais qui a filé avec les peaux ? Sa femme est là-derrière. »\n5. La veuve a refait sa vie. Elle dit qu'il est parti quand la petite avait quatre ans, et qu'elle a fait ce qu'il fallait. {abel} ne relève pas le chiffre.\n6. Il choisit : porter, garder les peaux, enterrer sans rien dire, ou ne plus y toucher.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "porte",
@@ -131,6 +131,11 @@
      {
       "ecrit": "hm_glace",
       "valeur": "garde"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": 4,
+      "quoi": "peaux_du_mort"
      }
     ],
     "prix": "Quatre peaux de plus, prises à un homme qui les portait aux siens.",
@@ -173,7 +178,7 @@
     "suites": [
      {
       "ou": "dp.z01",
-      "quoi": "Au chapitre où il remonte, il ne reste dans la moraine qu'une sangle et des poils de martre."
+      "quoi": "Quand il repasse, il ne reste dans la moraine qu'une sangle et des poils de martre."
      }
     ]
    }
@@ -182,11 +187,38 @@
    {
     "id": "apres_le_vol",
     "si": {
-     "fait": "dp.c2.9"
+     "peau": "peau_1921",
+     "est": "volee"
     },
     "quoi": "Il lui manque quatre années : au front du glacier, il compte deux fois les peaux du mort avant de refermer la toile."
    }
   ],
-  "echec": "S'il s'en va avant d'avoir choisi, le corps reste dégagé et le ballot à côté ; rien ne presse et rien ne s'abîme tant qu'il est là."
+  "echec": "S'il s'en va avant d'avoir choisi, le corps reste dégagé et le ballot à côté ; rien ne presse et rien ne s'abîme tant qu'il est là.",
+  "etapes_prevues": [
+   {
+    "titre": "Au front du glacier",
+    "quoi": "Au front du glacier, {abel} voit dans la glace une sangle et un coude de drap ; les corbeaux l'ont vu avant lui."
+   },
+   {
+    "titre": "Il dégage à la hachette un homme gelé et son ballot",
+    "quoi": "Il dégage à la hachette un homme gelé et son ballot : des peaux liées, un couteau, une casquette avec un nom qu'il épelle lettre par lettre."
+   },
+   {
+    "titre": "Les peaux du milieu",
+    "quoi": "Les peaux du milieu, roulées dans leur toile, sont encore bonnes. À l'air, elles ne le resteront pas."
+   },
+   {
+    "titre": "Au bourg",
+    "quoi": "Au bourg, à la buanderie, on lui répond : « Le Finlandais qui a filé avec les peaux ? Sa femme est là-derrière. »"
+   },
+   {
+    "titre": "{aili_koskinen} a refait sa vie",
+    "quoi": "{aili_koskinen} a refait sa vie. Elle dit qu'il est parti quand la petite avait quatre ans, et qu'elle a fait ce qu'il fallait. {abel} ne relève pas le chiffre."
+   },
+   {
+    "titre": "Il choisit",
+    "quoi": "Il choisit : porter, garder les peaux, enterrer sans rien dire, ou ne plus y toucher."
+   }
+  ]
  }
 }

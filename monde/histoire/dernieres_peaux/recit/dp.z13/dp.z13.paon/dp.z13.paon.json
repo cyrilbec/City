@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_13",
@@ -114,7 +113,7 @@
     "lieu": "z13_jardin_camelias"
    }
   ],
-  "dilemme": "Mettre le paon en cage en sacrifiant le morceau de miroir, qu'il garde ensuite dans son perchoir. Ou le laisser voler, et le jardinier paie la maîtresse de sa place.",
+  "dilemme": "Mettre le paon en cage avec un appât qu'on ne reverra pas (une bague, un bouton, ou le morceau de miroir avec lequel il se rase). Ou le laisser voler, et le jardinier le paie de sa place.",
   "issues": [
    {
     "id": "cage",
@@ -127,12 +126,6 @@
      }
     ],
     "prix": "Le joueur donne une bague ou un bouton de nacre, selon ce qu'il a. Le jardinier garde sa place, et le paon chante toute la nuit.",
-    "suites": [
-     {
-      "ou": "dp.z14",
-      "quoi": "À la halle, un marchand dit qu'un paon de l'avenue a été vu chez une marchande de pralines, son plumet dans un cabas."
-     }
-    ],
     "phrase_abel": "Il est en cage. Ça suffit pour un dimanche."
    },
    {

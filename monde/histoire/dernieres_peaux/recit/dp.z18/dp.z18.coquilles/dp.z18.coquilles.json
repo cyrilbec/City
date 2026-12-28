@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_18",
@@ -20,7 +19,8 @@
   "ile_tertres"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "ouvrier_betail"
  ],
  "conditions": [],
  "effets": [],
@@ -101,7 +101,12 @@
     "id": "tout",
     "titre": "Rassembler tout le troupeau",
     "comment": "Descendre les bêtes une à une jusqu'à la grève.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_betail",
+      "valeur": "tout"
+     }
+    ],
     "prix": "Une demi-journée. La barque est pleine et l'eau arrive avant le départ.",
     "suites": []
    },
@@ -109,7 +114,12 @@
     "id": "laisser",
     "titre": "Laisser les bêtes",
     "comment": "Repartir sans les toucher.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_betail",
+      "valeur": "laisser"
+     }
+    ],
     "prix": "Les bêtes restent sur l'île ; l'ouvrier paie quelqu'un d'autre au prochain cours.",
     "suites": []
    },
@@ -117,7 +127,12 @@
     "id": "vendre",
     "titre": "Vendre une vache sur place",
     "comment": "Accepter l'offre de l'ouvrier pour une vache maigre, et la mener sur la grève.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "il_betail",
+      "valeur": "vendre"
+     }
+    ],
     "prix": "Quelques dollars ; le reste du troupeau le suit plus lentement, et le temps manque.",
     "suites": []
    }

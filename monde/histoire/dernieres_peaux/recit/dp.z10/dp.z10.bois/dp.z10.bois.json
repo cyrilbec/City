@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_10",
@@ -105,7 +104,7 @@
     "depuis": "{lieu:pilotis}"
    }
   ],
-  "ce_qui_se_passe": "1. Demander ce qu'il cherche ; on lui tend une seconde perche.\n2. Lire le terrain : les souches entaillées rayonnent vers la saignée, et les billes perdues sont le long des traînes, pas au milieu.\n3. Sonder à l'oreille jusqu'au son plein.\n4. Passer les cordes sous la bille, amarrer deux barriques pleines, les vider à l'écope : le tronc monte.\n5. Au bout, deux lettres frappées au marteau : la compagnie qui a coupé, et qui existe toujours.\n6. Choisir, sur l'eau, avant de rentrer.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "scie",
@@ -187,6 +186,32 @@
    {
     "a": "dp.e",
     "quoi": "Si by_bois vaut « entier » : une pirogue longue au large du marais loué."
+   }
+  ],
+  "etapes_prevues": [
+   {
+    "titre": "Demander ce qu'il cherche ; on lui tend une seconde",
+    "quoi": "Demander ce qu'il cherche ; on lui tend une seconde perche."
+   },
+   {
+    "titre": "Lire le terrain",
+    "quoi": "Lire le terrain : les souches entaillées rayonnent vers la saignée, et les billes perdues sont le long des traînes, pas au milieu."
+   },
+   {
+    "titre": "Sonder à l'oreille jusqu'au son plein",
+    "quoi": "Sonder à l'oreille jusqu'au son plein."
+   },
+   {
+    "titre": "Passer les cordes sous la bille",
+    "quoi": "Passer les cordes sous la bille, amarrer deux barriques pleines, les vider à l'écope : le tronc monte."
+   },
+   {
+    "titre": "Au bout",
+    "quoi": "Au bout, deux lettres frappées au marteau : la compagnie qui a coupé, et qui existe toujours."
+   },
+   {
+    "titre": "Choisir",
+    "quoi": "Choisir, sur l'eau, avant de rentrer."
    }
   ]
  }

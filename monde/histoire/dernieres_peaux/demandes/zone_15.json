@@ -9,17 +9,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "acheteur_oeufs",
-    "nom": "Aristide Fabre",
+    "nom": "{acheteur_oeufs} {acheteur_oeufs.famille}",
     "sorte": "figurant",
     "zone": 15,
     "role": "Acheteur de la ville ; achète les œufs de tortue aux pêcheurs de la pointe pour le marché.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z15.tortues",
-    "prenom": "{lucien_garsaud}",
-    "famille": "Fabre"
+    "prenom": "{acheteur_oeufs}",
+    "famille": "{acheteur_oeufs.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {acheteur_oeufs.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_chef_station",
@@ -28,17 +29,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "chef_station",
-    "nom": "Ambroise Gaudet",
+    "nom": "{chef_station} {chef_station.famille}",
     "sorte": "figurant",
     "zone": 15,
     "role": "Chef de la station de sauvetage ; tire le mortier et commande les rameurs.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z15.mortier",
-    "prenom": "Ambroise",
-    "famille": "Gaudet"
+    "prenom": "{chef_station}",
+    "famille": "{chef_station.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {chef_station.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_marin_lougre",
@@ -47,17 +49,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "marin_lougre",
-    "nom": "Joseph Bilodeau",
+    "nom": "{marin_lougre} {marin_lougre.famille}",
     "sorte": "figurant",
     "zone": 15,
     "role": "Un des trois marins du lougre échoué sur la barre.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z15.mortier",
-    "prenom": "Joseph",
-    "famille": "Bilodeau"
+    "prenom": "{marin_lougre}",
+    "famille": "{marin_lougre.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

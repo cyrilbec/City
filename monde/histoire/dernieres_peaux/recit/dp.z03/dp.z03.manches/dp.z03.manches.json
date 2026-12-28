@@ -89,7 +89,7 @@
     "portee_m": 40
    }
   ],
-  "ce_qui_se_passe": "1. Quinze hommes et pas un manche entier : le Suédois accuse le nouveau, le nouveau accuse le cuisinier.\n2. {abel} passe le pouce sur les marques, deux larges incisives. Il demande qui sue le plus. Personne ne rit.\n3. La nuit, il s'assied dans le noir avec un manche qui a servi posé devant lui. Le porc-épic arrive sans se presser, en claquant des dents.\n4. Il choisit : le tuer, lui donner son sel ailleurs, ou laisser les hommes régler ça.",
+  "ce_qui_se_passe": "En 4 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "eloigne",
@@ -157,6 +157,24 @@
     "quoi": "Les hommes rangent leurs haches quand il approche ; on le laisse veiller parce que personne ne veut le faire, et personne ne lui garde d'assiette."
    }
   ],
-  "echec": "S'il bouge trop tôt, la bête grimpe et revient la nuit suivante."
+  "echec": "S'il bouge trop tôt, la bête grimpe et revient la nuit suivante.",
+  "etapes_prevues": [
+   {
+    "titre": "Quinze hommes et pas un manche entier",
+    "quoi": "Quinze hommes et pas un manche entier : le Suédois accuse le nouveau, le nouveau accuse le cuisinier."
+   },
+   {
+    "titre": "{abel} passe le pouce sur les marques",
+    "quoi": "{abel} passe le pouce sur les marques, deux larges incisives. Il demande qui sue le plus. Personne ne rit."
+   },
+   {
+    "titre": "La nuit",
+    "quoi": "La nuit, il s'assied dans le noir avec un manche qui a servi posé devant lui. Le porc-épic arrive sans se presser, en claquant des dents."
+   },
+   {
+    "titre": "Il choisit",
+    "quoi": "Il choisit : le tuer, lui donner son sel ailleurs, ou laisser les hommes régler ça."
+   }
+  ]
  }
 }

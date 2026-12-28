@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_07",
@@ -91,7 +90,7 @@
     "portee_m": 600
    }
   ],
-  "ce_qui_se_passe": "1. Passer au fort dans la barque du gardien, en écopant.\n2. Aller chercher un seau de goudron à la ferme des résineux, contre du bois fendu ou une courante, et calfater.\n3. Passer les bêtes par deux : deux d'entre elles se battent sans le bouc, le bouc seul fait chavirer. L'ordre se trouve à les regarder.\n4. Décider où reste le ballot : sur la berge les premières arrivées le mangent, dans la barque il se mouille.\n5. Le dernier voyage est pour le bouc, le gardien et l'harmonica.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "toutes",
@@ -156,6 +155,28 @@
   "ce_que_le_monde_retient": [
    "La variable gl_chevres ; les bêtes sur la berge, au fort ou à l'île."
   ],
-  "sauvegarde": "Reprise à chaque traversée."
+  "sauvegarde": "Reprise à chaque traversée.",
+  "etapes_prevues": [
+   {
+    "titre": "Passer au fort dans la barque du gardien",
+    "quoi": "Passer au fort dans la barque du gardien, en écopant."
+   },
+   {
+    "titre": "Aller chercher un seau de goudron à la ferme",
+    "quoi": "Aller chercher un seau de goudron à la ferme des résineux, contre du bois fendu ou une courante, et calfater."
+   },
+   {
+    "titre": "Passer les bêtes par deux",
+    "quoi": "Passer les bêtes par deux : deux d'entre elles se battent sans le bouc, le bouc seul fait chavirer. L'ordre se trouve à les regarder."
+   },
+   {
+    "titre": "Décider où reste le ballot",
+    "quoi": "Décider où reste le ballot : sur la berge les premières arrivées le mangent, dans la barque il se mouille."
+   },
+   {
+    "titre": "Le dernier voyage est pour le bouc",
+    "quoi": "Le dernier voyage est pour le bouc, le gardien et l'harmonica."
+   }
+  ]
  }
 }

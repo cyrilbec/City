@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "berger_greniers",
-    "nom": "Wade Satterfield",
+    "nom": "{berger_greniers} {berger_greniers.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Éleveur anglophone de Pepper Patch, hypothéqué à la banque ; veut vendre les jarres de la falaise.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z06.jarres",
     "premiere": "dp.z06.jarres",
-    "prenom": "Wade",
-    "famille": "Satterfield"
+    "prenom": "{berger_greniers}",
+    "famille": "{berger_greniers.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_vieux_du_canal",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "vieux_du_canal",
-    "nom": "Ysidro Montoya",
+    "nom": "{vieux_du_canal} {vieux_du_canal.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Vieux du bourg d'adobe ; ses grand-mères ont gardé le maïs du grenier.",
@@ -37,10 +37,11 @@
     "mortel": true,
     "tuable_des": "dp.z06.jarres",
     "premiere": "dp.z06.jarres",
-    "prenom": "Ysidro",
-    "famille": "Montoya"
+    "prenom": "{vieux_du_canal}",
+    "famille": "{vieux_du_canal.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {vieux_du_canal.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_professeur_fouilles",
@@ -49,7 +50,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "professeur_fouilles",
-    "nom": "Lionel Ashby",
+    "nom": "{professeur_fouilles} {professeur_fouilles.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Professeur d'un musée de l'Est à la fouille ; commande sans savoir faire.",
@@ -57,10 +58,10 @@
     "mortel": true,
     "tuable_des": "dp.z06.os",
     "premiere": "dp.z06.os",
-    "prenom": "Lionel",
-    "famille": "Ashby"
+    "prenom": "{professeur_fouilles}",
+    "famille": "{professeur_fouilles.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_ouvrier_fouilles",
@@ -69,7 +70,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "ouvrier_fouilles",
-    "nom": "Tiburcio Ruiz",
+    "nom": "{ouvrier_fouilles} {ouvrier_fouilles.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Ouvrier de la fouille ; ne parle qu'espagnol, sait manier les charges.",
@@ -77,10 +78,10 @@
     "mortel": true,
     "tuable_des": "dp.z06.os",
     "premiere": "dp.z06.os",
-    "prenom": "Tiburcio",
-    "famille": "Ruiz"
+    "prenom": "{ouvrier_fouilles}",
+    "famille": "{ouvrier_fouilles.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_aviateur_poste",
@@ -89,7 +90,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "aviateur_poste",
-    "nom": "Wendell Pruett",
+    "nom": "{aviateur_poste} {aviateur_poste.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Jeune aviateur de la poste, plus tard baptêmes de l'air sur la prairie (dp.z09.aviateur).",
@@ -97,10 +98,11 @@
     "mortel": true,
     "tuable_des": "dp.z06.courrier",
     "premiere": "dp.z06.courrier",
-    "prenom": "Wendell",
-    "famille": "Pruett"
+    "prenom": "{aviateur_poste}",
+    "famille": "{aviateur_poste.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {aviateur_poste.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_berger_ecluse",
@@ -109,7 +111,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "berger_ecluse",
-    "nom": "Josip Marić",
+    "nom": "{berger_ecluse} {berger_ecluse.famille}",
     "sorte": "figurant",
     "zone": 6,
     "role": "Berger venu des montagnes d'Europe, seul avec ses chiens à la ferme de l'écluse ; ne lit pas l'anglais.",
@@ -117,10 +119,11 @@
     "mortel": true,
     "tuable_des": "dp.z06.courrier",
     "premiere": "dp.z06.courrier",
-    "prenom": "Josip",
-    "famille": "Marić"
+    "prenom": "{berger_ecluse}",
+    "famille": "{berger_ecluse.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {berger_ecluse.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "lieu_z06_greniers_anciens",
@@ -129,14 +132,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z06_greniers_anciens",
-    "nom": "Cliff Granaries",
+    "nom": "{lieu:z06_greniers_anciens}",
     "zone": 6,
     "carte": "points",
     "sequences": [
      "dp.z06.jarres"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f06_05",
@@ -145,14 +148,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f06_05",
-    "nom": "Pepper Patch Farm",
+    "nom": "{lieu:f06_05}",
     "zone": 6,
     "carte": "villages",
     "sequences": [
      "dp.z06.jarres"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z06_fouille_os",
@@ -161,14 +164,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z06_fouille_os",
-    "nom": "Big Bone Dig",
+    "nom": "{lieu:z06_fouille_os}",
     "zone": 6,
     "carte": "points",
     "sequences": [
      "dp.z06.os"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z06_champ_secours",
@@ -177,14 +180,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z06_champ_secours",
-    "nom": "White Rock Landing Strip",
+    "nom": "{lieu:z06_champ_secours}",
     "zone": 6,
     "carte": "points",
     "sequences": [
      "dp.z06.courrier"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f06_08",
@@ -193,14 +196,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f06_08",
-    "nom": "Sluice Gate Farm",
+    "nom": "{lieu:f06_08}",
     "zone": 6,
     "carte": "villages",
     "sequences": [
      "dp.z06.courrier"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_tr_jarres",
@@ -221,7 +224,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_tr_os",
@@ -242,7 +245,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_tr_courrier",
@@ -263,7 +266,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_jarres_gare",
@@ -274,7 +277,8 @@
     "a": "dp.c5.6",
     "quoi": "Si tr_jarres vaut « vendues » : une caisse au pochoir d'un musée de l'Est sur le quai. Sinon : rien."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   },
   {
    "id": "suite_os_gare",
@@ -285,7 +289,8 @@
     "a": "dp.c5.6",
     "quoi": "Un journal punaisé, ou le jeune savant sur sa malle, selon tr_os (entier, le_bout, casse)."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   }
  ]
 }

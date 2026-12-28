@@ -9,17 +9,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "chef_camp",
-    "nom": "Ivan Matić",
+    "nom": "{chef_camp} {chef_camp.famille}",
     "sorte": "figurant",
     "zone": 19,
     "role": "Chef du camp d'ostréiculteurs ; parle peu français, tient le bail du parc.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z19.huitres",
-    "prenom": "Ivan",
-    "famille": "Matić"
+    "prenom": "{chef_camp}",
+    "famille": "{chef_camp.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {chef_camp.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_inspecteur_parcs",
@@ -28,17 +29,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "inspecteur_parcs",
-    "nom": "Ruffin Dubreuil",
+    "nom": "{inspecteur_parcs} {inspecteur_parcs.famille}",
     "sorte": "figurant",
     "zone": 19,
     "role": "Inspecteur de la compagnie des parcs ; carnet, col dur, des piquets à compter.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z19.huitres",
-    "prenom": "Ruffin",
-    "famille": "Dubreuil"
+    "prenom": "{inspecteur_parcs}",
+    "famille": "{inspecteur_parcs.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_maraicher_mule",
@@ -47,17 +48,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "maraicher_mule",
-    "nom": "Gaetano Russo",
+    "nom": "{maraicher_mule} {maraicher_mule.famille}",
     "sorte": "figurant",
     "zone": 19,
     "role": "Maraîcher italien dont la mule refuse le bac.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z19.bac",
-    "prenom": "Gaetano",
-    "famille": "Russo"
+    "prenom": "{maraicher_mule}",
+    "famille": "{maraicher_mule.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

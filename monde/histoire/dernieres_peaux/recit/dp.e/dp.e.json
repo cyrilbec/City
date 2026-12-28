@@ -16,7 +16,8 @@
  "passe_suivante": [
   "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
   "Écrire les fiches de direction artistique et de son du chapitre.",
-  "Relire contre la bible, section 7."
+  "Relire contre la bible, section 7.",
+  "Suite de dp.z10.bois à placer : Si by_bois vaut « entier » : une pirogue longue d'une seule pièce passe au large du marais loué, la proue couverte de toile."
  ],
  "relu_par": [],
  "auteur": "epilogue",

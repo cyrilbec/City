@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "fille_rudd",
-    "nom": "Nettie {jonas_rudd.famille}",
+    "nom": "{fille_rudd} {fille_rudd.famille}",
     "sorte": "figurant",
     "zone": 4,
     "role": "Fille {de jonas_rudd.complet}, laissée en bas en {g:annee-33} avec la promesse d'un printemps.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z04.rudd",
     "premiere": "dp.z04.rudd",
-    "prenom": "Nettie",
-    "famille": "{jonas_rudd.famille}"
+    "prenom": "{fille_rudd}",
+    "famille": "{fille_rudd.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_veuve_passerelle",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "veuve_passerelle",
-    "nom": "Dorcas Yeary",
+    "nom": "{veuve_passerelle} {veuve_passerelle.famille}",
     "sorte": "figurant",
     "zone": 4,
     "role": "Vieille femme seule de l'autre côté de la gorge ; a ôté elle-même les planches de sa passerelle.",
@@ -37,10 +37,10 @@
     "mortel": true,
     "tuable_des": "dp.z04.passerelle",
     "premiere": "dp.z04.passerelle",
-    "prenom": "Dorcas",
-    "famille": "Yeary"
+    "prenom": "{veuve_passerelle}",
+    "famille": "{veuve_passerelle.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_mere_broadaxe",
@@ -49,7 +49,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "mere_broadaxe",
-    "nom": "Lula Gaines",
+    "nom": "{mere_broadaxe} {mere_broadaxe.famille}",
     "sorte": "figurant",
     "zone": 4,
     "role": "Mère de la ferme en pente ; famille noire propriétaire à crédit depuis deux générations.",
@@ -57,10 +57,10 @@
     "mortel": true,
     "tuable_des": "dp.z04.sanglier",
     "premiere": "dp.z04.sanglier",
-    "prenom": "Lula",
-    "famille": "Gaines"
+    "prenom": "{mere_broadaxe}",
+    "famille": "{mere_broadaxe.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z04_meules_carriere",
@@ -69,14 +69,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z04_meules_carriere",
-    "nom": "Millstone Quarry",
+    "nom": "{lieu:z04_meules_carriere}",
     "zone": 4,
     "carte": "points",
     "sequences": [
      "dp.z04.rudd"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z04_passerelle_balancee",
@@ -85,14 +85,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z04_passerelle_balancee",
-    "nom": "Swinging Bridge",
+    "nom": "{lieu:z04_passerelle_balancee}",
     "zone": 4,
     "carte": "points",
     "sequences": [
      "dp.z04.passerelle"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z04_boites_lettres",
@@ -101,14 +101,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z04_boites_lettres",
-    "nom": "Mailbox Row",
+    "nom": "{lieu:z04_boites_lettres}",
     "zone": 4,
     "carte": "points",
     "sequences": [
      "dp.z04.passerelle"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z04_chataignier_gris",
@@ -117,14 +117,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z04_chataignier_gris",
-    "nom": "Gray Chestnut",
+    "nom": "{lieu:z04_chataignier_gris}",
     "zone": 4,
     "carte": "points",
     "sequences": [
      "dp.z04.passerelle"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f04_07",
@@ -133,7 +133,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f04_07",
-    "nom": "Broadaxe Farm",
+    "nom": "{lieu:f04_07}",
     "zone": 4,
     "carte": "villages",
     "sequences": [
@@ -141,7 +141,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z04_perchoir_dindons",
@@ -150,14 +150,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z04_perchoir_dindons",
-    "nom": "Turkey Roost Oak",
+    "nom": "{lieu:z04_perchoir_dindons}",
     "zone": 4,
     "carte": "points",
     "sequences": [
      "dp.z04.sanglier"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_mb_rudd",
@@ -178,7 +178,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_mb_passerelle",
@@ -199,7 +199,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_mb_sanglier",
@@ -221,7 +221,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_rudd",
@@ -239,7 +239,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_passerelle",
@@ -257,7 +257,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_sanglier",
@@ -275,7 +275,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_castor",
@@ -286,7 +286,8 @@
     "a": "dp.c2.7",
     "quoi": "Si mb_rudd vaut « castor », peau_1906 n'est plus au ballot : grain_annee doit prendre par défaut la plus ancienne année restante."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Réglé au registre de l'économie : le grain prend la plus ancienne année restante (question Q27)."
   }
  ]
 }

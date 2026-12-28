@@ -9,7 +9,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "voisine_chant",
-    "nom": "Ola Tarver",
+    "nom": "{voisine_chant} {voisine_chant.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Fermière des pins ; appelle ses porcs en chantant.",
@@ -17,10 +17,10 @@
     "mortel": true,
     "tuable_des": "dp.z08.truie",
     "premiere": "dp.z08.truie",
-    "prenom": "Ola",
-    "famille": "Tarver"
+    "prenom": "{voisine_chant}",
+    "famille": "{voisine_chant.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_voisine_marmite",
@@ -29,7 +29,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "voisine_marmite",
-    "nom": "Ludie Gaskins",
+    "nom": "{voisine_marmite} {voisine_marmite.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Sa voisine ; appelle les siens en frappant une marmite.",
@@ -37,10 +37,11 @@
     "mortel": true,
     "tuable_des": "dp.z08.truie",
     "premiere": "dp.z08.truie",
-    "prenom": "Ludie",
-    "famille": "Gaskins"
+    "prenom": "{voisine_marmite}",
+    "famille": "{voisine_marmite.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {voisine_marmite.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_colporteur_marais",
@@ -49,7 +50,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "colporteur_marais",
-    "nom": "Elias Haddad",
+    "nom": "{colporteur_marais} {colporteur_marais.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Colporteur à pied, casseroles et coupons pris à crédit.",
@@ -57,10 +58,10 @@
     "mortel": true,
     "tuable_des": "dp.z08.perches",
     "premiere": "dp.z08.perches",
-    "prenom": "Elias",
-    "famille": "Haddad"
+    "prenom": "{colporteur_marais}",
+    "famille": "{colporteur_marais.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_gemmeur",
@@ -69,7 +70,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "gemmeur",
-    "nom": "Cyrus Pettway",
+    "nom": "{gemmeur} {gemmeur.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Résinier et métayer noir de Graysand ; paie au magasin de l'exploitant les barils qui manquent.",
@@ -77,10 +78,11 @@
     "mortel": true,
     "tuable_des": "dp.z08.godets",
     "premiere": "dp.z08.godets",
-    "prenom": "Cyrus",
-    "famille": "Pettway"
+    "prenom": "{gemmeur}",
+    "famille": "{gemmeur.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {gemmeur.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_vieux_manchot",
@@ -89,7 +91,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "vieux_manchot",
-    "nom": "Dub Stringer",
+    "nom": "{vieux_manchot} {vieux_manchot.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Ancien scieur blanc, une main laissée à la scierie ; vide les godets la nuit.",
@@ -97,10 +99,10 @@
     "mortel": true,
     "tuable_des": "dp.z08.godets",
     "premiere": "dp.z08.godets",
-    "prenom": "Dub",
-    "famille": "Stringer"
+    "prenom": "{vieux_manchot}",
+    "famille": "{vieux_manchot.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_chef_gemme",
@@ -109,7 +111,7 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "chef_gemme",
-    "nom": "Floyd Abney",
+    "nom": "{chef_gemme} {chef_gemme.famille}",
     "sorte": "figurant",
     "zone": 8,
     "role": "Contremaître à cheval de l'exploitant de térébenthine ; compte les barils.",
@@ -117,10 +119,10 @@
     "mortel": true,
     "tuable_des": "dp.z08.godets",
     "premiere": "dp.z08.godets",
-    "prenom": "Floyd",
-    "famille": "Abney"
+    "prenom": "{chef_gemme}",
+    "famille": "{chef_gemme.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z08_parc_porcs",
@@ -129,14 +131,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z08_parc_porcs",
-    "nom": "Split-Ear Hog Pen",
+    "nom": "{lieu:z08_parc_porcs}",
     "zone": 8,
     "carte": "points",
     "sequences": [
      "dp.z08.truie"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z08_perches_sphaigne",
@@ -145,14 +147,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z08_perches_sphaigne",
-    "nom": "White Bog Stakes",
+    "nom": "{lieu:z08_perches_sphaigne}",
     "zone": 8,
     "carte": "points",
     "sequences": [
      "dp.z08.perches"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z08_pins_a_godets",
@@ -161,14 +163,14 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "z08_pins_a_godets",
-    "nom": "Catface Pines",
+    "nom": "{lieu:z08_pins_a_godets}",
     "zone": 8,
     "carte": "points",
     "sequences": [
      "dp.z08.godets"
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_f08_02",
@@ -177,7 +179,7 @@
    "motif": "Lieu de la carte absent du registre.",
    "entree": {
     "id": "f08_02",
-    "nom": "The Graysand Place",
+    "nom": "{lieu:f08_02}",
     "zone": 8,
     "carte": "villages",
     "sequences": [
@@ -185,7 +187,7 @@
     ],
     "enfants_y_vivent": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pt_truie",
@@ -207,7 +209,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pt_perches",
@@ -227,7 +229,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_pt_godets",
@@ -249,7 +251,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_page_gemme",
@@ -267,7 +269,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "suite_godets_gare",
@@ -278,7 +280,8 @@
     "a": "dp.c5.6",
     "quoi": "Si pt_godets vaut « nomme » : un fourgon grillagé de forçats au passage à niveau, une manche cousue entre les barreaux."
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "Portée à « passe_suivante » de dp.c5."
   }
  ]
 }

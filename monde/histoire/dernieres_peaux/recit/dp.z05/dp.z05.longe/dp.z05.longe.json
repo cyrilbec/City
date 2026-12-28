@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_05",
@@ -105,7 +104,7 @@
     "portee_m": 80
    }
   ],
-  "ce_qui_se_passe": "1. Regarder la longe. La corde a été changée dix fois, pas le nœud : le muletier l'a appris sur la première.\n2. L'homme le reconnaît avant qu'il parle : « T'avais dit au printemps. » La porte de grange porte une ligne de foin par hiver. {abel} recompte à voix haute et se trompe.\n3. La mule ne le reconnaît pas, et le mord.\n4. Vendredi, la compagnie enlève les bêtes au poids et le vieux n'a plus de quoi la nourrir : la payer, la prendre, ou « fais ça proprement, toi tu sais ».\n5. Si on l'emmène : la mener jusqu'à la ferme du bas ; elle s'arrête aux marmites où elle a bu la première fois et ne repart que lorsqu'elle veut.",
+  "ce_qui_se_passe": "En 5 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "paye",
@@ -115,6 +114,11 @@
      {
       "ecrit": "go_longe",
       "valeur": "paye"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -3,
+      "quoi": "foin"
      }
     ],
     "prix": "Trois courantes pour une bête qui mord et qu'il ne gardera pas ; sous ce soleil le vieux n'en fera rien.",
@@ -124,7 +128,12 @@
       "quoi": "Au passage suivant, elle est à l'enclos, la porte est lavée ; le vieux ne demande plus rien."
      }
     ],
-    "phrase_abel": "Je dois rien à personne."
+    "phrase_abel": "Je dois rien à personne.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 3
+    }
    },
    {
     "id": "menee",
@@ -203,6 +212,28 @@
   "ce_que_le_monde_retient": [
    "La variable go_longe ; l'enclos et la porte de grange."
   ],
-  "sauvegarde": "Reprise à l'enclos, puis aux marmites."
+  "sauvegarde": "Reprise à l'enclos, puis aux marmites.",
+  "etapes_prevues": [
+   {
+    "titre": "Regarder la longe",
+    "quoi": "Regarder la longe. La corde a été changée dix fois, pas le nœud : le muletier l'a appris sur la première."
+   },
+   {
+    "titre": "L'homme le reconnaît avant qu'il parle",
+    "quoi": "L'homme le reconnaît avant qu'il parle : « T'avais dit au printemps. » La porte de grange porte une ligne de foin par hiver. {abel} recompte à voix haute et se trompe."
+   },
+   {
+    "titre": "La mule ne le reconnaît pas",
+    "quoi": "La mule ne le reconnaît pas, et le mord."
+   },
+   {
+    "titre": "Vendredi",
+    "quoi": "Vendredi, la compagnie enlève les bêtes au poids et le vieux n'a plus de quoi la nourrir : la payer, la prendre, ou « fais ça proprement, toi tu sais »."
+   },
+   {
+    "titre": "Si on l'emmène",
+    "quoi": "Si on l'emmène : la mener jusqu'à la ferme du bas ; elle s'arrête aux marmites où elle a bu la première fois et ne repart que lorsqu'elle veut."
+   }
+  ]
  }
 }

@@ -15,7 +15,10 @@
  "passe": 2,
  "passe_suivante": [
   "Écrire les 3 mauvaises rencontres du budget, les trocs, les feux et les nouvelles.",
-  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux).",
+  "Suite de dp.z09.aviateur à placer : Si pf_aviateur vaut « vol_sans » : le biplan jaune passe bas sur la levée et bat des ailes.",
+  "Suite de dp.z11.conque à placer : Si dt_conque vaut « renvoyes » ou « parti » : sur la levée, deux charretiers parlent d'un vieux qui a fait sortir toute la lagune.",
+  "Suite de dp.z11.maison à placer : Si dt_maison vaut « laissee » ou « sciee » : sur la levée, on raconte la veuve dans sa citerne ou la maison sciée."
  ],
  "relu_par": [],
  "auteur": "zone_12",

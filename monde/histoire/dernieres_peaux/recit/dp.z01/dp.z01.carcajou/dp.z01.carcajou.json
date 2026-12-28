@@ -92,7 +92,7 @@
     "portee_m": 40
    }
   ],
-  "ce_qui_se_passe": "1. Trois matins que la viande manque sous la sciure ; chacun des deux scieurs a sa théorie sur l'autre.\n2. {abel} lit la neige : cinq doigts larges, une allure en bonds, la viande traînée. « Carcajou. » Ils n'en ont jamais vu et ne le croient pas.\n3. Il tend trois assommoirs ; la bête prend trois fois l'appât et jamais le coup. Il compte ses échecs à voix haute.\n4. Au camp, il sort la peau de {g:annee-5}, regarde son étiquette et la range.\n5. Il choisit : bâtir une cache en rondins qu'elle n'ouvrira pas, ou l'attendre à la carabine devant son trou, sous les pins couchés.\n6. Les scieurs le paient d'un bloc de glace, en plein hiver.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "cache",
@@ -120,6 +120,11 @@
      {
       "ecrit": "hm_carcajou",
       "valeur": "pris"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": 2,
+      "quoi": "peau_carcajou"
      }
     ],
     "prix": "La peau entre au ballot et vaut deux ordinaires. C'était une femelle : sous les racines, deux petits grognent.",
@@ -154,11 +159,38 @@
    {
     "id": "peau_volee",
     "si": {
-     "fait": "dp.c2.9"
+     "peau": "peau_1921",
+     "est": "volee"
     },
     "quoi": "La peau de {g:annee-5} est partie avec {earl_cobb.famille} : au camp, il ouvre le ballot à sa place, ne trouve rien et ne dit pas le nombre."
    }
   ],
-  "echec": "Un coup manqué fait fuir la bête jusqu'au lendemain ; on peut attendre autant de nuits qu'on veut. S'il s'en va, c'est l'issue « laisse »."
+  "echec": "Un coup manqué fait fuir la bête jusqu'au lendemain ; on peut attendre autant de nuits qu'on veut. S'il s'en va, c'est l'issue « laisse ».",
+  "etapes_prevues": [
+   {
+    "titre": "Trois matins que la viande manque sous la sciure",
+    "quoi": "Trois matins que la viande manque sous la sciure ; chacun des deux scieurs a sa théorie sur l'autre."
+   },
+   {
+    "titre": "{abel} lit la neige",
+    "quoi": "{abel} lit la neige : cinq doigts larges, une allure en bonds, la viande traînée. « Carcajou. » Ils n'en ont jamais vu et ne le croient pas."
+   },
+   {
+    "titre": "Il tend trois assommoirs ; la bête prend trois fois",
+    "quoi": "Il tend trois assommoirs ; la bête prend trois fois l'appât et jamais le coup. Il compte ses échecs à voix haute."
+   },
+   {
+    "titre": "Au camp",
+    "quoi": "Au camp, il sort la peau de {g:annee-5}, regarde son étiquette et la range."
+   },
+   {
+    "titre": "Il choisit",
+    "quoi": "Il choisit : bâtir une cache en rondins qu'elle n'ouvrira pas, ou l'attendre à la carabine devant son trou, sous les pins couchés."
+   },
+   {
+    "titre": "Les scieurs le paient d'un bloc de glace",
+    "quoi": "Les scieurs le paient d'un bloc de glace, en plein hiver."
+   }
+  ]
  }
 }

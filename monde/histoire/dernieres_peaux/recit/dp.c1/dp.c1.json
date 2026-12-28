@@ -22,7 +22,8 @@
  "passe_suivante": [
   "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
   "Écrire les fiches de direction artistique et de son du chapitre.",
-  "Relire contre la bible, section 7."
+  "Relire contre la bible, section 7.",
+  "Suite de dp.z01.releve à placer en dp.c1.4 : Si hm_releve vaut « lu » ou « ecrit_de_sa_main » : le meunier a une réplique sur « le gars de la station ». La séquence de la bible ne change pas."
  ],
  "relu_par": [],
  "auteur": "ch1",

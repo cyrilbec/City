@@ -9,17 +9,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "gardien_phare",
-    "nom": "Edmond Trahan",
+    "nom": "{gardien_phare} {gardien_phare.famille}",
     "sorte": "figurant",
     "zone": 18,
     "role": "Gardien du phare {de lieu:ile_lanterne} ; compte les barriques d'huile.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z18.phare",
-    "prenom": "Edmond",
-    "famille": "Trahan"
+    "prenom": "{gardien_phare}",
+    "famille": "{gardien_phare.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {gardien_phare.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_patron_passage",
@@ -28,17 +29,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "patron_passage",
-    "nom": "Hilaire Bourg",
+    "nom": "{patron_passage} {patron_passage.famille}",
     "sorte": "figurant",
     "zone": 18,
     "role": "Patron d'un bateau de passage qui achète l'huile du phare au double.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z18.phare",
-    "prenom": "Hilaire",
-    "famille": "Bourg"
+    "prenom": "{patron_passage}",
+    "famille": "{patron_passage.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {patron_passage.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_ouvrier_betail",
@@ -47,17 +49,18 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "ouvrier_betail",
-    "nom": "Émile Trosclair",
+    "nom": "{ouvrier_betail} {ouvrier_betail.famille}",
     "sorte": "figurant",
     "zone": 18,
     "role": "Ouvrier de la compagnie resté sur l'île avec le bétail ; vend une vache maigre.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z18.coquilles",
-    "prenom": "Émile",
-    "famille": "Trosclair"
+    "prenom": "{ouvrier_betail}",
+    "famille": "{ouvrier_betail.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée",
+   "reponse": "renommé {ouvrier_betail.complet} pour éviter une confusion de noms avec un autre personnage"
   },
   {
    "id": "perso_charpentier_rive",
@@ -66,17 +69,17 @@
    "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
    "entree": {
     "id": "charpentier_rive",
-    "nom": "Louis Serpas",
+    "nom": "{charpentier_rive} {charpentier_rive.famille}",
     "sorte": "figurant",
     "zone": 18,
     "role": "Charpentier de bateaux de la rive sud ; achète le bois blanchi au poids.",
     "enfant": false,
     "mortel": false,
     "premiere": "dp.z18.pelicans",
-    "prenom": "Louis",
-    "famille": "Serpas"
+    "prenom": "{charpentier_rive}",
+    "famille": "{charpentier_rive.famille}"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

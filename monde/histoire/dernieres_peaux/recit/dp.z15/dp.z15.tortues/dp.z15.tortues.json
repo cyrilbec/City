@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_15",
@@ -19,7 +18,8 @@
   "h_pointe_decima"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "acheteur_oeufs"
  ],
  "conditions": [],
  "effets": [],
@@ -104,7 +104,12 @@
     "id": "vendre",
     "titre": "Le sac de l'acheteur",
     "comment": "Vendre les œufs et laisser le nid.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_nids",
+      "valeur": "vendre"
+     }
+    ],
     "prix": "Quelques dollars. Le nid ne donnera plus de petits sur cette plage l'an prochain.",
     "suites": []
    },
@@ -112,7 +117,12 @@
     "id": "remettre",
     "titre": "Remettre les œufs",
     "comment": "Recreuser le nid au-dessus de la ligne de haute mer et le refermer.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_nids",
+      "valeur": "remettre"
+     }
+    ],
     "prix": "Une demi-journée de sable et de nuit ; l'acheteur crie qu'il reviendra la semaine suivante.",
     "suites": []
    },
@@ -120,7 +130,12 @@
     "id": "enclos",
     "titre": "L'enclos de la station",
     "comment": "Porter les œufs dans l'enclos grillagé derrière le mât de la station.",
-    "effets": [],
+    "effets": [
+     {
+      "ecrit": "pl_nids",
+      "valeur": "enclos"
+     }
+    ],
     "prix": "Il faut attendre la nuit suivante ; les hommes de la station veulent savoir qui a déplacé le piquet, et l'acheteur ne paie plus.",
     "suites": []
    }

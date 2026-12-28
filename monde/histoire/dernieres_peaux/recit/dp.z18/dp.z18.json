@@ -27,7 +27,11 @@
   "ile_pelicans"
  ],
  "personnages": [
-  "abel"
+  "abel",
+  "gardien_phare",
+  "patron_passage",
+  "ouvrier_betail",
+  "charpentier_rive"
  ],
  "conditions": [],
  "effets": [],

@@ -90,7 +90,7 @@
     "portee_m": 150
    }
   ],
-  "ce_qui_se_passe": "1. Le magasin ne vend le sel qu'à crédit, à la saison. {abel} ne doit rien à personne et ne commencera pas ici.\n2. Une saleuse a un sac de côté. Elle le céderait à qui la débarrasserait de la chèvre d'un voisin, qui mange ses filets.\n3. Le voisin veut bien vendre sa chèvre ; pas la corde. {abel} paie la chèvre, puis la corde, et s'en félicite.\n4. La chèvre ne monte pas les marches. Il la porte, et les recompte avec elle sur le dos.\n5. La saleuse : ce n'est pas celle-là.\n6. Il court la bonne, ou garde celle qu'il a, ou plante tout là.",
+  "ce_qui_se_passe": "En 6 temps : voir « etapes_prevues ».",
   "issues": [
    {
     "id": "sel",
@@ -109,6 +109,11 @@
      {
       "ecrit": "fj_affaire",
       "valeur": "sel"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -3,
+      "quoi": "deux_chevres"
      }
     ],
     "prix": "Trois peaux pour un sac de sel qui en vaut une.",
@@ -133,6 +138,11 @@
      {
       "ecrit": "fj_affaire",
       "valeur": "chevre"
+     },
+     {
+      "ajoute": "ballot.courantes",
+      "de": -2,
+      "quoi": "une_chevre"
      }
     ],
     "prix": "Deux peaux, et pas de sel.",
@@ -173,6 +183,32 @@
     "quoi": "La femme de l'homme à la roue est au magasin : le prix du sac monte d'un cran, et personne ne dit pourquoi."
    }
   ],
-  "echec": "La chèvre lâchée rentre chez son maître, qui ne rend rien."
+  "echec": "La chèvre lâchée rentre chez son maître, qui ne rend rien.",
+  "etapes_prevues": [
+   {
+    "titre": "Le magasin ne vend le sel qu'à crédit",
+    "quoi": "Le magasin ne vend le sel qu'à crédit, à la saison. {abel} ne doit rien à personne et ne commencera pas ici."
+   },
+   {
+    "titre": "Une saleuse a un sac de côté",
+    "quoi": "Une saleuse a un sac de côté. Elle le céderait à qui la débarrasserait de la chèvre d'un voisin, qui mange ses filets."
+   },
+   {
+    "titre": "Le voisin veut bien vendre sa chèvre ; pas la corde",
+    "quoi": "Le voisin veut bien vendre sa chèvre ; pas la corde. {abel} paie la chèvre, puis la corde, et s'en félicite."
+   },
+   {
+    "titre": "La chèvre ne monte pas les marches",
+    "quoi": "La chèvre ne monte pas les marches. Il la porte, et les recompte avec elle sur le dos."
+   },
+   {
+    "titre": "La saleuse",
+    "quoi": "La saleuse : ce n'est pas celle-là."
+   },
+   {
+    "titre": "Il court la bonne",
+    "quoi": "Il court la bonne, ou garde celle qu'il a, ou plante tout là."
+   }
+  ]
  }
 }

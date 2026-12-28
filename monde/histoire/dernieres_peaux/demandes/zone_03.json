@@ -9,12 +9,12 @@
    "motif": "Les chevilles, la plate-forme et l'abri.",
    "entree": {
     "id": "z03_echelle_botaniste",
-    "nom": "Botanist's Stair",
+    "nom": "{lieu:z03_echelle_botaniste}",
     "zone": 3,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "lieu_z03_souche_maison",
@@ -23,12 +23,12 @@
    "motif": "La maison du fendeur.",
    "entree": {
     "id": "z03_souche_maison",
-    "nom": "Stump House",
+    "nom": "{lieu:z03_souche_maison}",
     "zone": 3,
     "carte": "points",
     "sequences": []
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_adela_whitcomb",
@@ -37,7 +37,7 @@
    "motif": "La naturaliste.",
    "entree": {
     "id": "adela_whitcomb",
-    "nom": "Adela Whitcomb",
+    "nom": "{adela_whitcomb} {adela_whitcomb.famille}",
     "sorte": "figurant",
     "zone": 3,
     "role": "Naturaliste payée par une bourse de musée ; cherche le nid du guillemot marbré.",
@@ -46,12 +46,12 @@
     "tuable_des": "dp.z03.nid",
     "premiere": "dp.z03.nid",
     "lieu": "z03_echelle_botaniste",
-    "prenom": "Adela",
-    "famille": "Whitcomb",
+    "prenom": "{adela_whitcomb}",
+    "famille": "{adela_whitcomb.famille}",
     "age": 34,
     "veut": "Une pièce à montrer avant la fin de l'été."
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_obed_pettigrew",
@@ -60,7 +60,7 @@
    "motif": "Le créancier.",
    "entree": {
     "id": "obed_pettigrew",
-    "nom": "Obed Pettigrew",
+    "nom": "{obed_pettigrew} {obed_pettigrew.famille}",
     "sorte": "figurant",
     "zone": 3,
     "role": "Fendeur de bardeaux logé dans une souche ; a connu {jonas_rudd} et son élève.",
@@ -69,11 +69,11 @@
     "tuable_des": "dp.z03.dette",
     "premiere": "dp.z03.dette",
     "lieu": "z03_souche_maison",
-    "prenom": "Obed",
-    "famille": "Pettigrew",
+    "prenom": "{obed_pettigrew}",
+    "famille": "{obed_pettigrew.famille}",
     "age": 70
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "perso_bucherons_big_stump",
@@ -92,7 +92,7 @@
     "premiere": "dp.z03.manches",
     "lieu": "z03_camp_bucherons"
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fg_nid",
@@ -113,7 +113,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fg_dette",
@@ -134,7 +134,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "var_fg_porc",
@@ -155,7 +155,7 @@
     "sauvegardee": true,
     "initiale": true
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   },
   {
    "id": "eco_dette",
@@ -173,7 +173,7 @@
      }
     ]
    },
-   "etat": "ouverte"
+   "etat": "intégrée"
   }
  ]
 }

@@ -10,8 +10,7 @@
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
-  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »)."
  ],
  "relu_par": [],
  "auteur": "zone_14",
@@ -158,7 +157,7 @@
    },
    {
     "id": "triche",
-    "titre": "La carte du manchon",
+    "titre": "La carte dans la manche",
     "comment": "Glisser une carte de la manche pendant la donne ; le tenancier le voit.",
     "effets": [
      {
@@ -166,7 +165,7 @@
       "valeur": "triche"
      }
     ],
-    "prix": "On le met à la porte par le perron de service, sans scandale, et le tenancier garde son manchon. Le piano continue derrière le rideau.",
+    "prix": "On le met à la porte par le perron de service, sans scandale, et le tenancier garde la carte. Le piano continue derrière le rideau.",
     "suites": [
      {
       "ou": "dp.z14",
