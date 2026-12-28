@@ -18,7 +18,7 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 | Habitat | 1 bourg, 2 hameaux, 9 fermes |
 | Points d'intérêt | 51 |
 | Contenu dans Unreal | une partie détaillée, le reste provisoire |
-| Migration | à faire |
+| Migration | en cours |
 | Fiche | `monde/zones/10_bayou/zone.json` |
 
 ## Voisines
@@ -42,8 +42,8 @@ Transitions prévues avec des zones qui ne touchent pas ce rectangle : Vieux Car
 - État : posé dans la grande carte
 - Emprise : 1000 x 800 m, cap 0°, centre à (3150, -1950) sur la carte
 - Carte d'essai : `/Game/Bayou/L_Bayou`
-- Fabriqué par : `tools/bayou_plan.py`, `tools/bayou_relief.py`, `tools/bayou_blender.py`, `tools/bayou_export.py`
-- Données : `unreal/VieuxCarre/Data/bayou/plan.json`, `unreal/VieuxCarre/Data/bayou/grille.bin`, `unreal/VieuxCarre/Data/bayou/semis`, `unreal/VieuxCarre/Data/bayou/objets.json`, `unreal/VieuxCarre/Data/bayou/rituel.json`, `unreal/VieuxCarre/Data/bayou/faune.json`
+- Fabriqué par : `tools/bayou_plan.py`, `tools/bayou_relief.py`, `tools/bayou_blender.py`, `tools/bayou_export.py`, `tools/bayou_rituel_plan.py`, `tools/bayou_degage.py`, `tools/bayou_secteur.py`
+- Données : `tools/bayou_branches.json`, `tools/bayou_emprises.npz`, `unreal/VieuxCarre/Data/bayou/grille.bin`, `unreal/VieuxCarre/Data/bayou/vues.json`, `unreal/VieuxCarre/Data/bayou/objets.json`
 - Importé par : `unreal/scripts/bayou.py`, `unreal/scripts/bayou_rituel.py`
 - Greffons : `VCBayou`
 - Documentation : `docs/BAYOU.md`

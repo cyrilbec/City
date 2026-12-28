@@ -45,7 +45,17 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
 - **Visite dans le navigateur** : Prairies et Forêt des géants ajoutées, souris refaite (`docs/APERCU.md`). Capture de la souris à essayer dans un vrai navigateur.
 - **Défauts vus** : au delta, on entre dans le fleuve et l'eau est un polygone gris à bord net ; au lac des monts, paroi grise trop nette et quais collés dessus, maisons sur des socles de terre à pic ;
   au village du bayou, marcher droit fait tomber à l'eau ; un point du bayou est sous un pont noir ; ombres de la Forêt des géants très noires et talus nus.
-- **Non essayés** : voiture, bateaux. **Migration des fichiers des cinq quartiers : à faire** (`docs/STRUCTURE.md`).
+- **Non essayés** : voiture, bateaux. Migration des cinq quartiers : voir ci-dessous.
+
+Migration des quartiers, 28/12 au matin (demandée par l'utilisateur : « enchaîne tous les quartiers » ; `docs/STRUCTURE.md`, « Du plan au jeu ») :
+- **Fait** : fiches communes des quatre quartiers posés, base `VCMonde`, Garden District, route du fleuve, Monts de la Brume et bayou portés dessus ; un seul module d'import FBX ;
+  objets du Vieux Carré au catalogue. Relevés de pose identiques avant et après, hors ce qui bouge ; vues comparées dans chaque carte et dans `L_Monde`, images par seconde à 3 près.
+- **Non essayé en jeu après portage** : touches (F, T, H, R, C), sons à l'oreille, voyage vers les Monts depuis la ville, quartier retiré puis reposé en s'éloignant, troncs qui arrêtent le joueur.
+- **Retiré exprès** : restes d'un ancien Garden District (maisons, arbres, 12 lampes, troncs invisibles) à plus d'un km du village du bayou.
+- **À supprimer après accord de l'utilisateur (M8)** : `Data/garden/garden.json`, `Data/fleuve/fleuve.json`, `Data/montagne/montagne.json` avec `inst/` et `inst_monde/`,
+  `Data/bayou/{plan,ajouts,envol,rituel,faune,branches}.json` et `semis/`, copie de travail `out/migration/m1` (12 Go).
+  Garder `out/migration/m5_fleuve` et `m5_monts` : `tools/import_monde.py` y lit les lots ; à ranger ailleurs avant toute suppression.
+- **Reste** : `Data/bayou/objets.json`, à convertir avec les gestes génériques (non jugés) ; prochain import complet (environ 95 min), qui rejoue matières et niveaux avec le module commun.
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 

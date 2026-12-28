@@ -11,7 +11,7 @@
  ],
  "ambiance": "monde/zones/10_bayou/ambiance.json",
  "contenu": "partiel",
- "migration": "à faire",
+ "migration": "en cours",
  "secteurs": [
   {
    "id": "village",

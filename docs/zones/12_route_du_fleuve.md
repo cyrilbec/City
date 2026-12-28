@@ -4,7 +4,7 @@
 
 ![Plan de la zone Route du fleuve](cartes/12_route_du_fleuve.jpg)
 
-Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L). Bleu : découvertes, par leur numéro. Quadrillage : blocs de 500 m.
+Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L). Bleu : découvertes, par leur numéro. Quadrillage : blocs de 500 m. Cadre doré : partie détaillée et posée.
 
 ## Fiche
 
@@ -18,7 +18,7 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 | Habitat | 1 bourg, 2 hameaux, 11 fermes |
 | Points d'intérêt | 39 |
 | Contenu dans Unreal | une partie détaillée, le reste provisoire |
-| Migration | à faire |
+| Migration | faite |
 | Fiche | `monde/zones/12_route_du_fleuve/zone.json` |
 
 ## Voisines
@@ -35,11 +35,11 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 
 ### Route, digue et maisons de plantation
 
-- État : **pas encore posé** dans la grande carte
-- Taille : 2600 x 1280 m
+- État : posé dans la grande carte
+- Emprise : 2600 x 1280 m, cap 158,173°, centre à (-2200, -4002) sur la carte
 - Carte d'essai : `/Game/Fleuve/L_RouteFleuve`
 - Fabriqué par : `tools/fleuve_plan.py`, `tools/fleuve_export.py`, `tools/fleuve_salon.py`, `tools/fleuve_portraits.py`
-- Données : `unreal/VieuxCarre/Data/fleuve/fleuve.json`
+- Données : `unreal/VieuxCarre/Data/fleuve/vues.json`
 - Importé par : `unreal/scripts/fleuve.py`
 - Greffons : `VCFleuve`
 - Documentation : `docs/FLEUVE.md`

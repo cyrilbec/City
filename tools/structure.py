@@ -263,7 +263,7 @@ def controle_secteurs(Z):
                 e, n = controle_contenu(s.get("cle_unreal"), f, C, assets)
                 err += e
                 note += n
-            elif z["migration"] == "faite":
+            elif z["migration"] == "faite" and z["contenu"] != "ville":          # la ville garde son niveau Unreal et sa chaîne (blender/)
                 err.append("%s : zone migrée sans son contenu %s" % (ou, f.name))
     cles = [s["cle_unreal"] for z in Z for s in z["secteurs"] if s.get("cle_unreal")]
     err += ["« cle_unreal » en double : %s" % c for c in set(cles) if cles.count(c) > 1]

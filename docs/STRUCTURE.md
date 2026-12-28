@@ -73,7 +73,7 @@ python tools/secteurs.py ecrire <cle>   -> monde/zones/<NN>/<secteur>.json (et <
 | Quartier | Atelier (données) |
 |---|---|
 | Garden District | `VC_GARDEN=donnees python unreal/scripts/garden.py` |
-| Route du fleuve | `python tools/fleuve_plan.py` |
+| Route du fleuve | `python tools/fleuve_plan.py --sortie out/migration/m5_fleuve`, puis `tools/import_monde.py` : plan et sol vont ensemble, c'est l'import qui range le lot et écrit la fiche |
 | Monts de la Brume | `python tools/montagne_plan.py`, puis `python tools/monts_monde.py` |
 | Bayou | `VC_BAYOU=donnees python unreal/scripts/bayou.py` (écrit aussi la fiche) |
 

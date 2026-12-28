@@ -24,7 +24,7 @@ Moins bien qu'avant, à revoir en jeu : route en courbes, rive d'en face et lisi
 ## Chaîne
 
 ```bash
-python tools/fleuve_plan.py          # relief, champs, placements, vie : out/secteurs/fleuve/plat.json et out/fleuve/plan/terrain.npz
+python tools/fleuve_plan.py --sortie out/migration/m5_fleuve     # relief, champs, placements, vie : le lot, dont tools/import_monde.py fait la fiche
 blender -b --factory-startup --python-exit-code 1 -P tools/fleuve_export.py          # maillages : out/fleuve/ue (--lots, --seul, --apercu nom image.png)
 # puis, une seule session Unreal à la fois (verrou out/verrous/verrou_ue) :
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/fleuve.py -AllowCommandletRendering

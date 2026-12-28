@@ -1,4 +1,4 @@
-// Le rite de l'îlot des tambours (docs/BAYOU.md, « Rituel ») : pose le décor, les bougies, le feu, les participants et leurs tambours d'après Data/bayou/rituel.json,
+// Le rite de l'îlot des tambours (docs/BAYOU.md, « Rituel ») : pose le décor, les bougies, le feu, les participants et leurs tambours d'après « propre.rituel » de la fiche du bayou,
 // la nuit (19 h 30 à 5 h) ; tout s'arrête et les têtes se tournent quand Camille approche. Repère du plan : mètres, y vers le nord (Unreal : cm, y retourné).
 #pragma once
 

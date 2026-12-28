@@ -4,7 +4,7 @@
 
 ![Plan de la zone Monts de la Brume](cartes/04_monts_de_la_brume.jpg)
 
-Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L). Bleu : découvertes, par leur numéro. Quadrillage : blocs de 500 m.
+Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L). Bleu : découvertes, par leur numéro. Quadrillage : blocs de 500 m. Cadre doré : partie détaillée et posée.
 
 ## Fiche
 
@@ -18,7 +18,7 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 | Habitat | 1 bourg, 1 hameau, 9 fermes |
 | Points d'intérêt | 45 |
 | Contenu dans Unreal | une partie détaillée, le reste provisoire |
-| Migration | à faire |
+| Migration | faite |
 | Fiche | `monde/zones/04_monts_de_la_brume/zone.json` |
 
 ## Voisines
@@ -35,11 +35,11 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 
 ### Sentiers, cabane, chute et lac
 
-- État : **pas encore posé** dans la grande carte
-- Taille : 1411 x 866 m
+- État : posé dans la grande carte
+- Emprise : 1520 x 960 m, cap -21,8268°, centre à (599, 2720) sur la carte
 - Carte d'essai : `/Game/Montagne/L_Montagne`
 - Fabriqué par : `tools/montagne_plan.py`, `tools/montagne_batis.py`, `tools/montagne_export.py`, `tools/montagne_vie.py`
-- Données : `unreal/VieuxCarre/Data/montagne/montagne.json`, `unreal/VieuxCarre/Data/montagne/inst`
+- Données : `unreal/VieuxCarre/Data/montagne/vues.json`
 - Importé par : `unreal/scripts/montagne.py`
 - Greffons : `VCMontagne`
 - Documentation : `docs/MONTAGNE.md`

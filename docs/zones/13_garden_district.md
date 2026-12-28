@@ -18,7 +18,7 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 | Habitat | 1 ferme |
 | Points d'intérêt | 17 |
 | Contenu dans Unreal | une partie détaillée, le reste provisoire |
-| Migration | à faire |
+| Migration | faite |
 | Fiche | `monde/zones/13_garden_district/zone.json` |
 
 ## Voisines
@@ -36,10 +36,10 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 ### Avenue, manoirs et tramway
 
 - État : posé dans la grande carte
-- Emprise : 540 x 261 m, cap -30°, centre à (901, -3155) sur la carte
+- Emprise : 540 x 265 m, cap -21,827°, centre à (1221, -2895) sur la carte
 - Carte d'essai : `/Game/Garden/L_GardenDistrict`
 - Fabriqué par : `tools/gd_export.py`, `tools/gd_manoirs.py`, `tools/gd_lieux.py`, `tools/gd_tram.py`
-- Données : `unreal/VieuxCarre/Data/garden/garden.json`
+- Données : `unreal/VieuxCarre/Data/garden/vues.json`
 - Importé par : `unreal/scripts/garden.py`
 - Greffons : `VCGarden`
 - Documentation : `docs/GARDEN.md`
@@ -223,33 +223,33 @@ habitants aisés de la bourgeoisie (quelques familles noires aisées parmi eux),
 
 | N° | Nom | Bloc | X, y | Rayon (m) | Contenu | Vie | État |
 |---|---|---|---|---|---|---|---|
-| H1 | Streetcar Arbor | S22 | 876, -3260 | 60 | Les chênes du terre-plein se rejoignent au-dessus des deux voies du tramway, devant les grilles et les galeries des manoirs. La voie est venue avec le quartier riche ; elle amène chaque matin ceux qui le font tenir (voûte et tramway déjà construits). | Tramway toutes les 4 à 8 min de 6 h à minuit, nourrices et domestiques le matin, calèches ; second line l'après-midi, bal sous les lampions de 18 h 30 à 23 h 30. | précisé |
+| H1 | Streetcar Arbor | T21 | 1218, -2890 | 60 | Les chênes du terre-plein se rejoignent au-dessus des deux voies du tramway, devant les grilles et les galeries des manoirs. La voie est venue avec le quartier riche ; elle amène chaque matin ceux qui le font tenir (voûte et tramway déjà construits). | Tramway toutes les 4 à 8 min de 6 h à minuit, nourrices et domestiques le matin, calèches ; second line l'après-midi, bal sous les lampions de 18 h 30 à 23 h 30. | précisé |
 
 ## Lieux
 
 | N° | Nom | Bloc | X, y | Rayon (m) | Contenu | Vie | État |
 |---|---|---|---|---|---|---|---|
-| L1 | St. Roseline Cemetery | S22 | 860, -3185 | 40 | Allées de caveaux blancs et rangées de fours dans un mur de brique, grille de fonte, chênes. Déjà construit dans le Garden District : le sol gorgé d'eau oblige à enterrer en hauteur. | Un gardien de 7 h à 18 h, une famille qui fleurit un caveau ; lézards, oiseaux, pas sur les coquilles. Fermé la nuit. | précisé |
+| L1 | St. Roseline Cemetery | T21 | 1197, -2848 | 40 | Allées de caveaux blancs et rangées de fours dans un mur de brique, grille de fonte, chênes. Déjà construit dans le Garden District : le sol gorgé d'eau oblige à enterrer en hauteur. | Un gardien de 7 h à 18 h, une famille qui fleurit un caveau ; lézards, oiseaux, pas sur les coquilles. Fermé la nuit. | précisé |
 
 ## Découvertes
 
 | N° | Nom | Bloc | X, y | Rayon (m) | Contenu | Vie | État |
 |---|---|---|---|---|---|---|---|
-| 1 | Belle Cyprière Hotel | S22 | 785, -3225 | 20 | Grande maison à galeries devenue hôtel, palmiers en caisse, malles sur le perron, bassin de jardin. Déjà construit ; les voyageurs descendent du train et prennent le tramway jusqu'ici. | Chasseur et malles le matin, piano au salon de 18 h à 23 h, grillons du bassin. | précisé |
-| 2 | Belvedere Villa | S22 | 740, -3220 | 15 | Villa claire à tour vitrée, salle de bal derrière de hautes fenêtres. Déjà construite ; du belvédère on guettait les bateaux. | Orchestre répétant le samedi soir, lumières jusqu'à minuit ; de jour, volets clos et geais. | précisé |
-| 3 | Camellia Gardens | S22 | 715, -3180 | 30 | Jardin public : long miroir d'eau, pavillon blanc, parterres et bancs. Déjà construit au nord-ouest du quartier. | Nourrices et enfants le matin, lecteurs à l'après-midi ; colibris, jet d'eau ; désert et parfumé la nuit. | précisé |
+| 1 | Belle Cyprière Hotel | T21 | 1128, -2886 | 20 | Grande maison à galeries devenue hôtel, palmiers en caisse, malles sur le perron, bassin de jardin. Déjà construit ; les voyageurs descendent du train et prennent le tramway jusqu'ici. | Chasseur et malles le matin, piano au salon de 18 h à 23 h, grillons du bassin. | précisé |
+| 2 | Belvedere Villa | T21 | 1083, -2885 | 15 | Villa claire à tour vitrée, salle de bal derrière de hautes fenêtres. Déjà construite ; du belvédère on guettait les bateaux. | Orchestre répétant le samedi soir, lumières jusqu'à minuit ; de jour, volets clos et geais. | précisé |
+| 3 | Camellia Gardens | T21 | 1058, -2845 | 30 | Jardin public : long miroir d'eau, pavillon blanc, parterres et bancs. Déjà construit au nord-ouest du quartier. | Nourrices et enfants le matin, lecteurs à l'après-midi ; colibris, jet d'eau ; désert et parfumé la nuit. | précisé |
 | 4 | Camp Meeting Tent | R21 | 380, -2760 | 35 | Une grande tente rapiécée, bancs de planches, sciure et lampes à pétrole. Des prédicateurs ambulants s'installent aux portes de la ville. | Harmonium et chants de 19 h à 23 h ; de jour, toile qui claque et enfants sous les bancs. | précisé |
-| 5 | Chez Odalie | S22 | 945, -3250 | 15 | Café à galerie, tables de marbre sur le trottoir, ardoise du jour et parfum de café à la chicorée. Déjà construit ; la halte des gens de l'avenue près de l'arrêt du tramway. | De 7 h à 19 h : clientes en chapeau cloche, tasses, cloche du tramway, chat sous les chaises. | précisé |
+| 5 | Chez Odalie | T21 | 1280, -2885 | 15 | Café à galerie, tables de marbre sur le trottoir, ardoise du jour et parfum de café à la chicorée. Déjà construit ; la halte des gens de l'avenue près de l'arrêt du tramway. | De 7 h à 19 h : clientes en chapeau cloche, tasses, cloche du tramway, chat sous les chaises. | précisé |
 | 6 | City View Swing | S24 | 942, -4180 | 14 | Balançoire de planche à un grand chêne de la berge, troncs échoués en bancs, et de l'autre côté de l'eau, toute la ville avec ses clochers et ses cheminées. La grève la plus proche par le bac. | Au soir, des amoureux et des familles regardent les lumières s'allumer ; sirènes des vapeurs ; cloches au loin. | précisé |
-| 7 | Electric Coupe Carriage House | S22 | 910, -3305 | 12 | Au fond d'une allée, une haute auto vitrée branchée à un coffre de bois, vase à fleur à l'intérieur. Les dames du quartier la préfèrent aux autos à manivelle. | Le chauffeur l'astique à 9 h ; sortie silencieuse l'après-midi, seul le gravier crisse. | précisé |
-| 8 | End of the Line | T22 | 1065, -3295 | 15 | Butoir au bout des rails, perche retournée, banc et guérite de bois. Déjà construit : le wattman change de bout ici. | Toutes les 4 à 8 min de 6 h à minuit : cloche, grincement, dossiers qu'on rabat ; à l'aube les gens de maison en descendent, à la nuit ils y attendent. | précisé |
-| 9 | Flower Cart | S22 | 830, -3260 | 10 | Une charrette à bras chargée de seaux de fleurs et de plants, arrêtée devant les grilles. Au printemps les jardins s'achètent à la porte. | Cri chanté de la marchande de 8 h à 12 h ; abeilles sur les seaux. | précisé |
+| 7 | Electric Coupe Carriage House | T21 | 1070, -2860 | 12 | Au fond d'une allée, une haute auto vitrée branchée à un coffre de bois, vase à fleur à l'intérieur. Les dames du quartier la préfèrent aux autos à manivelle. | Le chauffeur l'astique à 9 h ; sortie silencieuse l'après-midi, seul le gravier crisse. | précisé |
+| 8 | End of the Line | T21 | 1412, -2900 | 15 | Butoir au bout des rails, perche retournée, banc et guérite de bois. Déjà construit : le wattman change de bout ici. | Toutes les 4 à 8 min de 6 h à minuit : cloche, grincement, dossiers qu'on rabat ; à l'aube les gens de maison en descendent, à la nuit ils y attendent. | précisé |
+| 9 | Flower Cart | T21 | 1260, -2890 | 10 | Une charrette à bras chargée de seaux de fleurs et de plants, arrêtée devant les grilles. Au printemps les jardins s'achètent à la porte. | Cri chanté de la marchande de 8 h à 12 h ; abeilles sur les seaux. | précisé |
 | 10 | Levee Watchman's Shack | T24 | 1166, -4378 | 12 | Guérite de planches sur la berge, échelle de crue peinte, lanterne, pile de sacs et de pelles. On y surveille le fleuve qui menace la ville d'en face. | En crue, jour et nuit, un homme à ciré qui crie les niveaux ; en été bas, il pêche et somnole. | précisé |
 | 11 | Longhorns on the Levee | S24 | 580, -4480 | 30 | Un petit troupeau aux longues cornes sur le talus, barrière à bascule et abreuvoir. L'herbe de la digue ne coûte rien. | Cloches et meuglements, vacher à mule au soir. | précisé |
-| 12 | Peacock House | T22 | 1040, -3265 | 15 | Manoir à la grille ouvragée, un paon sur la pelouse, salon bleu nuit à arches de brique visible par la porte. Déjà construit sur l'avenue ; tout y brille grâce à une cuisinière, une bonne et un jardinier qui n'y dorment pas tous. | Cri du paon à l'aube et au soir, jardinier dès 6 h, plumeau aux fenêtres le matin, phonographe de 17 h à 22 h pendant que le dîner se sert. | précisé |
-| 13 | Pink Lace House | T22 | 1000, -3255 | 15 | Façade rose aux galeries de fonte fine comme une dentelle, glycines et bougainvillées. Déjà construite ; la fonte dit la fortune d'un négociant. | Une dame et sa broderie sur la galerie de 16 h à 19 h ; bourdons dans les grappes. | précisé |
-| 14 | Service Gate | S22 | 760, -3260 | 8 | Au bout d'une allée de brique, un portillon, une marche usée, des seaux, un tablier blanc qui sèche et une bicyclette appuyée. Cuisinières, bonnes et blanchisseuses, presque toutes noires, entrent par ici dans les belles maisons. | Arrivées par le premier tramway à 6 h, départ après la vaisselle du soir avec un panier ; rires bas sur la marche à la pause de 14 h. | précisé |
-| 15 | Watermelon Stand | S21 | 965, -2915 | 15 | Un étal sous un chêne au bord de la route, pastèques dans un baquet d'eau, banc et charrette. Les maraîchers vendent aux voyageurs. | De 9 h à 18 h, couteau qui claque, guêpes, chevaux à l'ombre. | précisé |
+| 12 | Peacock House | T21 | 1382, -2885 | 15 | Manoir à la grille ouvragée, un paon sur la pelouse, salon bleu nuit à arches de brique visible par la porte. Déjà construit sur l'avenue ; tout y brille grâce à une cuisinière, une bonne et un jardinier qui n'y dorment pas tous. | Cri du paon à l'aube et au soir, jardinier dès 6 h, plumeau aux fenêtres le matin, phonographe de 17 h à 22 h pendant que le dîner se sert. | précisé |
+| 13 | Pink Lace House | T21 | 1357, -2885 | 15 | Façade rose aux galeries de fonte fine comme une dentelle, glycines et bougainvillées. Déjà construite ; la fonte dit la fortune d'un négociant. | Une dame et sa broderie sur la galerie de 16 h à 19 h ; bourdons dans les grappes. | précisé |
+| 14 | Service Gate | T21 | 1370, -2860 | 8 | Au bout d'une allée de brique, un portillon, une marche usée, des seaux, un tablier blanc qui sèche et une bicyclette appuyée. Cuisinières, bonnes et blanchisseuses, presque toutes noires, entrent par ici dans les belles maisons. | Arrivées par le premier tramway à 6 h, départ après la vaisselle du soir avec un panier ; rires bas sur la marche à la pause de 14 h. | précisé |
+| 15 | Watermelon Stand | S21 | 925, -2928 | 15 | Un étal sous un chêne au bord de la route, pastèques dans un baquet d'eau, banc et charrette. Les maraîchers vendent aux voyageurs. | De 9 h à 18 h, couteau qui claque, guêpes, chevaux à l'ombre. | précisé |
 
 ## Blocs
 

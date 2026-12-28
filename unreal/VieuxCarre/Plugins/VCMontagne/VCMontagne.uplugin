@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "VC Montagne",
-	"Description": "Zone montagneuse (carte L_Montagne) : forêt, rochers, bâtiments, vie, sons et heure du jour posés d'après Data/montagne ; départ depuis le Vieux Carré et retour. Voir docs/MONTAGNE.md.",
+	"Description": "Zone montagneuse (carte L_Montagne) : forêt, rochers, bâtiments, vie, sons et heure du jour posés d'après Data/secteurs/montagne.json ; départ depuis le Vieux Carré et retour. Voir docs/MONTAGNE.md.",
 	"Category": "VieuxCarre",
 	"CreatedBy": "CityGame",
 	"EnabledByDefault": true,
@@ -13,6 +13,7 @@
 		{ "Name": "VCMontagne", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
 	],
 	"Plugins": [
+		{ "Name": "VCMonde", "Enabled": true },
 		{ "Name": "VCMeteo", "Enabled": true },
 		{ "Name": "VCCourse", "Enabled": true },
 		{ "Name": "VCMenu", "Enabled": true },

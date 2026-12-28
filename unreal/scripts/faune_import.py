@@ -10,7 +10,7 @@ d'assets/ sont là, sinon la bête procédurale de out/faune/<id>/. Une bête d�
 Variables : VC_FAUNE=id[,id] (défaut : toutes les bêtes du référentiel ; « aucune » : les sons seuls), VC_FORCE=1 (réimporter),
 VC_FAUNE_PROCEDURALE=1 (les bêtes procédurales même si les modèles sont là).
 Distinct de animaux.py (chiens, chats, pigeons et mouettes du Vieux Carré, greffon VCAnimaux), qui n'est pas touché et n'est pas dans la même arborescence.
-En jeu : VCFaune (greffon VCBayou) les place au village d'après Data/bayou/faune.json ; rien n'est posé dans le niveau.
+En jeu : VCFaune (greffon VCBayou) les place au village d'après « vie.faune » de la fiche du bayou ; rien n'est posé dans le niveau.
 """
 import json
 import os

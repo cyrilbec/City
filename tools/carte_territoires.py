@@ -176,7 +176,7 @@ def nom(d, x, y, n, t):
 
 def etat(n, poses):
     if n in poses:
-        return 2, {14: "détaillé et posé (à sa place)", 10: "village détaillé et posé", 13: "avenue détaillée et posée"}[n]
+        return 2, {14: "détaillé et posé (à sa place)", 10: "village détaillé et posé", 13: "avenue détaillée et posée"}.get(n, "une partie détaillée et posée")
     if n in AILLEURS:
         return 1, "une partie détaillée, sur sa propre carte"
     return 0, "relief et formes provisoires"

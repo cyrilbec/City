@@ -18,7 +18,7 @@ Carrés rouges : villages et fermes (V). Or : haut lieu (H). Orange : lieux (L).
 | Habitat | aucun village |
 | Points d'intérêt | 25 |
 | Contenu dans Unreal | ville détaillée |
-| Migration | à faire |
+| Migration | faite |
 | Fiche | `monde/zones/14_vieux_carre/zone.json` |
 
 ## Voisines
