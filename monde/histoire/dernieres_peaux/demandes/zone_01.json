@@ -30,6 +30,190 @@
     "premiere": "dp.z01.releve"
    },
    "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z01_glacier",
+   "registre": "lieux",
+   "pour": "dp.z01.glacier",
+   "motif": "Le front du glacier et ses piquets.",
+   "entree": {
+    "id": "z01_glacier",
+    "nom": "Three Sisters Glacier",
+    "zone": 1,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z01_crocs_dent",
+   "registre": "lieux",
+   "pour": "dp.z01.glacier",
+   "motif": "Les trois croix sans nom.",
+   "entree": {
+    "id": "z01_crocs_dent",
+    "nom": "Foot of the White Tooth",
+    "zone": 1,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_b_lantern_meadow",
+   "registre": "lieux",
+   "pour": "dp.z01.glacier",
+   "motif": "Le bourg minier où vit la veuve.",
+   "entree": {
+    "id": "b_lantern_meadow",
+    "nom": "Lantern Meadow",
+    "zone": 1,
+    "carte": "villages",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_aili_koskinen",
+   "registre": "personnages",
+   "pour": "dp.z01.glacier",
+   "motif": "La veuve.",
+   "entree": {
+    "id": "aili_koskinen",
+    "nom": "Aili Koskinen",
+    "sorte": "figurant",
+    "zone": 1,
+    "role": "Buandière au bourg minier ; croit depuis seize ans que son mari a filé avec l'argent des peaux.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.glacier",
+    "premiere": "dp.z01.glacier",
+    "lieu": "b_lantern_meadow",
+    "prenom": "Aili",
+    "famille": "Koskinen",
+    "age": 50,
+    "veut": "Qu'on ne rouvre pas ce qu'elle a fermé."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_matti_koskinen",
+   "registre": "personnages",
+   "pour": "dp.z01.glacier",
+   "motif": "Le mort du glacier.",
+   "entree": {
+    "id": "matti_koskinen",
+    "nom": "Matti Koskinen",
+    "sorte": "mort_avant",
+    "zone": 1,
+    "role": "Trappeur finlandais tombé dans une crevasse il y a seize ans en redescendant vendre.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.z01.glacier",
+    "lieu": "z01_glacier",
+    "prenom": "Matti",
+    "famille": "Koskinen"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_scieurs_glace",
+   "registre": "personnages",
+   "pour": "dp.z01.carcajou",
+   "motif": "Les gens de la découpe.",
+   "entree": {
+    "id": "scieurs_glace",
+    "nom": "Les deux scieurs de glace",
+    "sorte": "groupe",
+    "zone": 1,
+    "role": "Scient et halent la glace du lac pour le refuge et les maisons d'en bas.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.carcajou",
+    "premiere": "dp.z01.carcajou",
+    "lieu": "z01_scie_glace"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_hm_glace",
+   "registre": "variables",
+   "pour": "dp.z01.glacier",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "hm_glace",
+    "sorte": "choix",
+    "quoi": "Quête « Ce que la glace rend » : ce qu'il a fait du mort et de son ballot",
+    "valeurs": [
+     "non_fait",
+     "porte",
+     "garde",
+     "enterre",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_hm_carcajou",
+   "registre": "variables",
+   "pour": "dp.z01.carcajou",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "hm_carcajou",
+    "sorte": "choix",
+    "quoi": "Quête « Le garde-manger de sciure » : le sort du carcajou",
+    "valeurs": [
+     "non_fait",
+     "cache",
+     "pris",
+     "laisse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_glacier",
+   "registre": "economie",
+   "pour": "dp.z01.glacier",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : la fiche ne l'écrit pas encore en effet. À intégrer, puis ajouter les effets « ajoute » (quoi = l'identifiant du mouvement).",
+   "entree": {
+    "sequence": "dp.z01.glacier",
+    "mouvements": [
+     {
+      "id": "peaux_du_mort",
+      "quoi": "issue « garde » : les peaux bonnes du mort du glacier",
+      "courantes": 4,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_carcajou",
+   "registre": "economie",
+   "pour": "dp.z01.carcajou",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : la fiche ne l'écrit pas encore en effet. À intégrer, puis ajouter les effets « ajoute » (quoi = l'identifiant du mouvement).",
+   "entree": {
+    "sequence": "dp.z01.carcajou",
+    "mouvements": [
+     {
+      "id": "peau_carcajou",
+      "quoi": "issue « pris » : une peau de carcajou, comptée deux",
+      "courantes": 2,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
   }
  ]
 }

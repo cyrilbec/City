@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "id": "dp.z03.nid",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z03",
+ "enfants": [],
+ "titre": "Le nid que personne n'a vu",
+ "resume": "Une naturaliste cherche depuis trois étés le nid d'un oiseau de mer qui niche on ne sait où dans les géants. {abel} l'entend passer à l'aube. Elle veut l'œuf et l'oiseau pour un tiroir de musée, et ne peut plus grimper.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_03",
+ "lieux": [
+  "z03_echelle_botaniste",
+  "z03_camp_bucherons"
+ ],
+ "personnages": [
+  "abel",
+  "adela_whitcomb"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.10"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_d_horloge",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 20,
+  "max": 25,
+  "trajet_pct": 30,
+  "trajet": "à pied, un kilomètre depuis le camp des bûcherons ; puis trente mètres de chevilles de fer"
+ },
+ "sources": [
+  "monde/zones/03_foret_des_geants (échelle du botaniste, oiseaux de la zone)",
+  "bible, section 2 (le passé de chasseur de plumes, que rien ici ne doit dire)"
+ ],
+ "a_verifier": [
+  "Aucun nid de guillemot marbré n'a été décrit avant 1974 : l'issue « pris » ne doit faire de la naturaliste ni une découvreuse reconnue ni une menteuse ; le spécimen reste dans un tiroir.",
+  "La carte nomme le lieu l'échelle « du botaniste » et n'y met qu'un naturaliste : que ce soit une femme est un choix de la fiche.",
+  "Collecte d'œufs et d'oiseaux nicheurs par les musées en 1926, permis et tarifs : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "La naturaliste : culotte de marche, bras en écharpe.",
+   "fait_quand": "Elle ne ressemble à aucune femme du fil."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Grimper sur les chevilles en spirale, prendre un oiseau sur son nid, la hisser à la poulie.",
+   "fait_quand": "Quatre passes au moins ; ni mains ni pieds dans le vide."
+  },
+  {
+   "metier": "son",
+   "quoi": "Le cri de l'aube, d'abord lointain, avec une direction qu'on peut suivre à l'oreille.",
+   "fait_quand": "Un testeur désigne l'arbre sans l'écran."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver l'oiseau de la demoiselle.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z03_echelle_botaniste",
+   "rayon_m": 80,
+   "detail": "Le joueur voit le panier descendre et entend qu'on lui demande du café.",
+   "si": {
+    "fait": "dp.c2.10"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une poulie claire et un panier qui monte le long d'un tronc, à trente mètres.",
+    "depuis": "le sentier du camp",
+    "portee_m": 120
+   },
+   {
+    "moyen": "son",
+    "quoi": "À l'aube, un cri perçant qui traverse le ciel venant de l'ouest : un oiseau de mer là où il n'y a pas de mer.",
+    "depuis": "toute la forêt",
+    "portee_m": 600
+   }
+  ],
+  "ce_qui_se_passe": "1. Au pied, un abri et un carnet : des dates, et « rien » en face de chacune. Une femme demande son café sans regarder qui est là. {abel} ne sait pas parler aux femmes : il répond au panier.\n2. L'épaule démise, elle ne monte plus. C'est le troisième et dernier été que sa bourse paie : un guillemot marbré, dont personne n'a décrit le nid.\n3. À l'aube, il attend sans remuer, comme au marais ; il suit le cri des yeux, grimpe, trouve sur une branche un lit de mousse, un œuf, l'oiseau dessus.\n4. Elle dit ce qu'il lui faut : l'œuf dans la ouate et l'oiseau. C'est ainsi qu'on fait preuve.\n5. Il choisit : prendre, montrer sans toucher, ou ne rien dire.",
+  "issues": [
+   {
+    "id": "pris",
+    "titre": "Prendre l'oiseau et l'œuf",
+    "comment": "Remonter avec la boîte et le lacet.",
+    "effets": [
+     {
+      "ecrit": "fg_nid",
+      "valeur": "pris"
+     },
+     {
+      "ajoute": "ballot.dollars",
+      "de": 15,
+      "quoi": "le prix de la naturaliste"
+     }
+    ],
+    "prix": "L'oiseau et l'œuf, et une chose qu'il fait trop bien : il a pris la mère sur le nid sans un bruit. Elle dit : « Vous avez déjà fait ça. » Il ne répond pas.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Quand il repasse, la plate-forme est démontée, il reste les chevilles. À l'aube le cri passe deux fois au-dessus du même arbre et s'en va."
+     }
+    ]
+   },
+   {
+    "id": "montre",
+    "titre": "Montrer sans toucher",
+    "comment": "La hisser avec la poulie jusqu'où elle voit la branche, et refuser d'aller plus loin.",
+    "effets": [
+     {
+      "ecrit": "fg_nid",
+      "valeur": "montre"
+     }
+    ],
+    "prix": "Pas un dollar. Elle aura vu ; sans pièce à montrer, on ne la croira pas et sa bourse s'arrête là.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Au camp on dit qu'elle est redescendue. Sous l'abri reste un dessin de l'oiseau sur sa branche, avec « vu avec le vieux »."
+     }
+    ]
+   },
+   {
+    "id": "tu",
+    "titre": "Ne rien dire",
+    "comment": "Redescendre, ou ne jamais chercher à l'aube.",
+    "effets": [
+     {
+      "ecrit": "fg_nid",
+      "valeur": "tu"
+     }
+    ],
+    "prix": "Rien pour lui. Elle guette une chose qu'il sait.",
+    "suites": [
+     {
+      "ou": "dp.z03",
+      "quoi": "Elle est toujours là, plus maigre, et demande s'il a entendu quelque chose. Il regarde ses bottes."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "apres_le_coffre",
+    "si": {
+     "fait": "dp.c4.12"
+    },
+    "quoi": "Le joueur sait pour les plumes : sur la branche, les mains {de abel} restent posées sur la mousse un long moment avant que le choix se propose."
+   }
+  ],
+  "echec": "S'il glisse, la corde le retient et il reprend au pied. L'oiseau revient à l'aube suivante, autant de fois qu'il faut."
+ }
+}

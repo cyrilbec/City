@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "id": "dp.z02.affaire",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z02",
+ "enfants": [],
+ "titre": "Une bonne affaire",
+ "resume": "Il faut du sel pour le ballot. Au magasin, on ne le vend qu'au livre et aux familles. {abel}, qui est sûr de savoir marchander, se retrouve à monter les marches avec une chèvre.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Relecture de l'idée par l'auteur, puis fiche détaillée : étapes, paroles, tests."
+ ],
+ "relu_par": [],
+ "auteur": "zone_02",
+ "lieux": [
+  "village_fjords"
+ ],
+ "personnages": [
+  "abel",
+  "saleuse_marches",
+  "vieux_chevre",
+  "chevre_marches"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.c2.1"
+  },
+  {
+   "pas_fait": "dp.c2.6"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 20,
+  "trajet_pct": 40,
+  "trajet": "à pied, du ponton au haut du village par le grand escalier, plusieurs fois"
+ },
+ "sources": [
+  "monde/zones/02_fjords (le village, ses marches, ses chèvres, la dette au magasin)",
+  "bible, section 2 (il ne sait pas marchander)"
+ ],
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Une chèvre qui refuse, qu'on tire, qu'on porte sur les épaules dans un escalier.",
+   "fait_quand": "Quatre passes au moins ; les sabots ne traversent ni le dos ni les marches."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Une saleuse, un vieux voisin, deux chèvres qu'on ne peut confondre qu'une fois.",
+   "fait_quand": "La bonne chèvre se reconnaît après coup."
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le marchandage, sec, où chaque offre {de abel} est pire que la précédente.",
+   "fait_quand": "Le testeur rit sans qu'aucun personnage commente."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "« Il me faut du sel. »",
+  "declencheur": {
+   "sorte": "besoin",
+   "lieu": "village_fjords",
+   "detail": "Au premier camp mouillé, le cuir des peaux du dessus prend l'eau : il faut du sel.",
+   "si": {
+    "fait": "dp.c2.1"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "besoin",
+    "quoi": "Les peaux du dessus sont moites au toucher."
+   },
+   {
+    "moyen": "son",
+    "quoi": "Une chèvre qui bêle sur l'escalier et une femme qui l'insulte dans sa langue.",
+    "depuis": "le ponton",
+    "portee_m": 150
+   }
+  ],
+  "ce_qui_se_passe": "1. Le magasin ne vend le sel qu'à crédit, à la saison. {abel} ne doit rien à personne et ne commencera pas ici.\n2. Une saleuse a un sac de côté. Elle le céderait à qui la débarrasserait de la chèvre d'un voisin, qui mange ses filets.\n3. Le voisin veut bien vendre sa chèvre ; pas la corde. {abel} paie la chèvre, puis la corde, et s'en félicite.\n4. La chèvre ne monte pas les marches. Il la porte, et les recompte avec elle sur le dos.\n5. La saleuse : ce n'est pas celle-là.\n6. Il court la bonne, ou garde celle qu'il a, ou plante tout là.",
+  "issues": [
+   {
+    "id": "sel",
+    "titre": "Aller au bout",
+    "comment": "Acheter aussi la bonne chèvre et rapporter le sac.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 3
+    },
+    "effets": [
+     {
+      "ecrit": "ballot.soin",
+      "valeur": "soigne"
+     },
+     {
+      "ecrit": "fj_affaire",
+      "valeur": "sel"
+     }
+    ],
+    "prix": "Trois peaux pour un sac de sel qui en vaut une.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "La saleuse a les deux chèvres. Elle lui demande s'il n'en voudrait pas une, pour pas cher."
+     }
+    ],
+    "phrase_abel": "Bonne affaire."
+   },
+   {
+    "id": "chevre",
+    "titre": "Laisser la chèvre à une famille",
+    "comment": "La mener à la porte d'une maison qui doit au magasin et partir avant qu'on remercie.",
+    "si": {
+     "var": "ballot.courantes",
+     "op": ">=",
+     "valeur": 2
+    },
+    "effets": [
+     {
+      "ecrit": "fj_affaire",
+      "valeur": "chevre"
+     }
+    ],
+    "prix": "Deux peaux, et pas de sel.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "À chaque passage, on lui glisse un fromage dans le sac. Il ne sait pas refuser, et le paie."
+     }
+    ]
+   },
+   {
+    "id": "rien",
+    "titre": "Renoncer",
+    "comment": "Partir avant d'avoir sorti une peau.",
+    "effets": [
+     {
+      "ecrit": "fj_affaire",
+      "valeur": "rien"
+     }
+    ],
+    "prix": "Le ballot reste au sec comme il peut.",
+    "suites": [
+     {
+      "ou": "dp.z02",
+      "quoi": "La chèvre le suit dans l'escalier jusqu'au dernier palier."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "roue_calee",
+    "si": {
+     "var": "fj_roue",
+     "op": "=",
+     "valeur": "calee"
+    },
+    "quoi": "La femme de l'homme à la roue est au magasin : le prix du sac monte d'un cran, et personne ne dit pourquoi."
+   }
+  ],
+  "echec": "La chèvre lâchée rentre chez son maître, qui ne rend rien."
+ }
+}

@@ -4,20 +4,37 @@
  "niveau": "chapitre",
  "sorte": "zone_libre",
  "parent": "dp",
- "enfants": [],
+ "enfants": [
+  "dp.z02.roue",
+  "dp.z02.affaire",
+  "dp.z02.cloche"
+ ],
  "titre": "Hors du fil : Fjords",
  "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
-  "Écrire les 3 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Faire relire par l'auteur les trois quêtes secondaires.",
+  "Écrire les 3 mauvaises rencontres du budget.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_02",
- "lieux": [],
+ "lieux": [
+  "z02_roue_poissons",
+  "z02_fumoir",
+  "village_fjords",
+  "z02_echelle_marees",
+  "z02_epave_caboteur"
+ ],
  "personnages": [
-  "abel"
+  "abel",
+  "gudrun_aasen",
+  "arne_mellum",
+  "saleuse_marches",
+  "vieux_chevre",
+  "chevre_marches",
+  "charpentier_marches"
  ],
  "conditions": [],
  "effets": [],

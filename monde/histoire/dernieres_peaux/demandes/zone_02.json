@@ -1,0 +1,303 @@
+{
+ "format": 1,
+ "lot": "zone_02",
+ "demandes": [
+  {
+   "id": "lieu_z02_roue_poissons",
+   "registre": "lieux",
+   "pour": "dp.z02.roue",
+   "motif": "La roue à l'embouchure du ru.",
+   "entree": {
+    "id": "z02_roue_poissons",
+    "nom": "Fish Wheel",
+    "zone": 2,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z02_fumoir",
+   "registre": "lieux",
+   "pour": "dp.z02.roue",
+   "motif": "Le fumoir à l'écart des maisons.",
+   "entree": {
+    "id": "z02_fumoir",
+    "nom": "Spruce Smoke Shack",
+    "zone": 2,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z02_echelle_marees",
+   "registre": "lieux",
+   "pour": "dp.z02.cloche",
+   "motif": "Les chiffres peints et la règle.",
+   "entree": {
+    "id": "z02_echelle_marees",
+    "nom": "Tide Ladder",
+    "zone": 2,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z02_epave_caboteur",
+   "registre": "lieux",
+   "pour": "dp.z02.cloche",
+   "motif": "L'épave et sa cale.",
+   "entree": {
+    "id": "z02_epave_caboteur",
+    "nom": "Coaster Wreck",
+    "zone": 2,
+    "carte": "points",
+    "sequences": []
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_gudrun_aasen",
+   "registre": "personnages",
+   "pour": "dp.z02.roue",
+   "motif": "La vieille au fumoir.",
+   "entree": {
+    "id": "gudrun_aasen",
+    "nom": "Gudrun Aasen",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "La vieille qui tient le fumoir et nourrit les veuves.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.roue",
+    "premiere": "dp.z02.roue",
+    "lieu": "z02_fumoir",
+    "prenom": "Gudrun",
+    "famille": "Aasen",
+    "age": 71,
+    "veut": "Passer l'hiver sans rien demander."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_arne_mellum",
+   "registre": "personnages",
+   "pour": "dp.z02.roue",
+   "motif": "L'homme de la roue.",
+   "entree": {
+    "id": "arne_mellum",
+    "nom": "Arne Mellum",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Pêcheur endetté au magasin ; a monté la roue.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.roue",
+    "premiere": "dp.z02.roue",
+    "lieu": "z02_roue_poissons",
+    "prenom": "Arne",
+    "famille": "Mellum",
+    "age": 36,
+    "veut": "Voir la colonne de son compte descendre à zéro."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_saleuse_marches",
+   "registre": "personnages",
+   "pour": "dp.z02.affaire",
+   "motif": "Celle qui cède le sel.",
+   "entree": {
+    "id": "saleuse_marches",
+    "nom": "La saleuse",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Saleuse au village ; a un sac de sel de côté et une rancune contre une chèvre.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.affaire",
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_vieux_chevre",
+   "registre": "personnages",
+   "pour": "dp.z02.affaire",
+   "motif": "L'autre moitié du marché.",
+   "entree": {
+    "id": "vieux_chevre",
+    "nom": "Le voisin aux chèvres",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Vend une chèvre, puis la corde.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.affaire",
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_chevre_marches",
+   "registre": "personnages",
+   "pour": "dp.z02.affaire",
+   "motif": "Elle revient dans les suites.",
+   "entree": {
+    "id": "chevre_marches",
+    "nom": "La chèvre",
+    "sorte": "bete",
+    "zone": 2,
+    "role": "Ne monte pas les marches.",
+    "enfant": false,
+    "mortel": false,
+    "tuable_des": null,
+    "premiere": "dp.z02.affaire",
+    "lieu": "village_fjords"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_charpentier_marches",
+   "registre": "personnages",
+   "pour": "dp.z02.cloche",
+   "motif": "Quelqu'un qui l'a connu avant.",
+   "entree": {
+    "id": "charpentier_marches",
+    "nom": "Ivar Solbakken",
+    "sorte": "figurant",
+    "zone": 2,
+    "role": "Charpentier de barques ; a vu {jonas_rudd} repêcher {abel} il y a dix-huit ans.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z02.cloche",
+    "premiere": "dp.z02.cloche",
+    "lieu": "village_fjords",
+    "prenom": "Ivar",
+    "famille": "Solbakken",
+    "age": 64
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fj_roue",
+   "registre": "variables",
+   "pour": "dp.z02.roue",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fj_roue",
+    "sorte": "choix",
+    "quoi": "Quête « La roue et le fumoir » : le sort de la roue",
+    "valeurs": [
+     "non_fait",
+     "calee",
+     "partagee",
+     "tourne"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fj_affaire",
+   "registre": "variables",
+   "pour": "dp.z02.affaire",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fj_affaire",
+    "sorte": "choix",
+    "quoi": "Quête « Une bonne affaire » : où finit le marché",
+    "valeurs": [
+     "non_fait",
+     "sel",
+     "chevre",
+     "rien"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_fj_cloche",
+   "registre": "variables",
+   "pour": "dp.z02.cloche",
+   "motif": "Retenir l'issue de la quête et ses suites.",
+   "entree": {
+    "id": "fj_cloche",
+    "sorte": "choix",
+    "quoi": "Quête « La cloche du caboteur » : où finit la cloche",
+    "valeurs": [
+     "non_fait",
+     "village",
+     "vendue",
+     "cale"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_quai",
+   "registre": "suite",
+   "pour": "dp.z02.roue",
+   "motif": "La suite de la roue calée se voit au départ, que ce lot ne peut pas écrire.",
+   "entree": {
+    "a": "dp.c2.6",
+    "quoi": "Si fj_roue vaut « calee » : un paquet de saumon fumé sur le quai au moment d'appareiller, sans personne. Sinon : rien."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_roue",
+   "registre": "economie",
+   "pour": "dp.z02.roue",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : la fiche ne l'écrit pas encore en effet. À intégrer, puis ajouter les effets « ajoute » (quoi = l'identifiant du mouvement).",
+   "entree": {
+    "sequence": "dp.z02.roue",
+    "mouvements": [
+     {
+      "id": "jours_arret",
+      "quoi": "issue « partagee » : les jours d'arrêt de la roue",
+      "courantes": -4,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "eco_affaire",
+   "registre": "economie",
+   "pour": "dp.z02.affaire",
+   "motif": "Le contrôle n'accepte un effet sur le ballot que s'il est déclaré au registre : la fiche ne l'écrit pas encore en effet. À intégrer, puis ajouter les effets « ajoute » (quoi = l'identifiant du mouvement).",
+   "entree": {
+    "sequence": "dp.z02.affaire",
+    "mouvements": [
+     {
+      "id": "deux_chevres",
+      "quoi": "issue « sel » : deux chèvres et une corde",
+      "courantes": -3,
+      "annees": 0
+     },
+     {
+      "id": "une_chevre",
+      "quoi": "issue « chevre » : une chèvre et une corde",
+      "courantes": -2,
+      "annees": 0
+     }
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}
