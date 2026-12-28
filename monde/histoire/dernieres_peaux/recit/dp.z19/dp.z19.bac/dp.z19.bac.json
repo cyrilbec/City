@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "id": "dp.z19.bac",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z19",
+ "enfants": [],
+ "titre": "La mule du bac",
+ "resume": "Les maraîchers passent le fleuve à quatre heures. Une mule refuse de monter sur le bac et bloque la charrette des artichauts derrière elle.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_19",
+ "lieux": [
+  "z00_bourg_du_bac"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 22,
+  "trajet_pct": 20,
+  "trajet": "sur la rampe et sur le bac, à pied à côté de la mule"
+ },
+ "sources": [
+  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+ ],
+ "a_verifier": [
+  "Bac à corde et passage des charrettes à quatre heures : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Rampe de planches mouillées, bac à la corde, charrettes d'artichauts, levée dans la brume.",
+   "fait_quand": "La rampe se lit comme une pente."
+  },
+  {
+   "metier": "animation",
+   "quoi": "La mule refuse la rampe, puis suit si on la tient bas et si le bandeau est mis.",
+   "fait_quand": "Le pied de la mule ne passe pas à travers la planche."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Faire passer la mule et la charrette avant le départ du bac.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z00_bourg_du_bac",
+   "rayon_m": 100,
+   "detail": "Sur la rampe du bac, une charrette chargée de légumes et une mule qui pose les pieds de devant et ne bouge plus."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des jurons en italien, puis un coup de sabot sur les planches.",
+    "depuis": "la rampe",
+    "portee_m": 400
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une file de charrettes dans la brume, arrêtées au pied de la rampe.",
+    "depuis": "la levée",
+    "portee_m": 500
+   }
+  ],
+  "ce_qui_se_passe": "Le bac part à quatre heures. La mule est au maraîcher le plus pauvre de la rive : si elle ne passe pas, il perd la vente du jour à l'autre bout du fleuve.",
+  "etapes_prevues": [
+   {
+    "titre": "La rampe",
+    "quoi": "Voir pourquoi la mule refuse : une planche sonne le creux sous le sabot.",
+    "lieu": "z00_bourg_du_bac"
+   },
+   {
+    "titre": "La mule",
+    "quoi": "Lui parler bas, lui mettre un bandeau sur les yeux, la tenir par la bride."
+   },
+   {
+    "titre": "Le bac",
+    "quoi": "Tirer la corde du bac avec les passeurs ; les charrettes ne doivent pas glisser sur la rampe."
+   },
+   {
+    "titre": "L'autre rive",
+    "quoi": "Les passeurs demandent le passage à la barre, avant que le fleuve ne monte."
+   }
+  ],
+  "dilemme": "Faire passer la mule (retard et dette de travail), décharger la charrette (des artichauts perdus, la mule passe), ou laisser partir le bac (le maraîcher manque le marché).",
+  "issues": [
+   {
+    "id": "passe",
+    "titre": "Faire passer la mule",
+    "comment": "La tenir par la bride et marcher devant le bac.",
+    "effets": [],
+    "prix": "Le bac part avec un retard ; les charretiers grognent, et le maraîcher doit une journée de travail aux passeurs.",
+    "suites": []
+   },
+   {
+    "id": "charrette",
+    "titre": "Décharger la charrette",
+    "comment": "Vider la charrette sur la rampe et porter les caisses à la main.",
+    "effets": [],
+    "prix": "Des artichauts écrasés ; la mule passe, mais le maraîcher n'a plus rien à vendre de l'autre côté.",
+    "suites": []
+   },
+   {
+    "id": "attendre",
+    "titre": "Laisser partir le bac",
+    "comment": "Laisser le bac partir sans la mule.",
+    "effets": [],
+    "prix": "Le maraîcher manque le marché ; il offre un panier d'artichauts, et le joueur n'a rien gagné.",
+    "suites": []
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le bac part sans la charrette, le maraîcher reste sur la rive et le marché s'en va sans lui.",
+  "recompense": "Une journée de travail, des artichauts, ou un panier, selon l'issue.",
+  "ce_que_le_monde_retient": [
+   "La mule et la charrette du maraîcher : passées, déchargées, ou restées sur la rampe."
+  ],
+  "sauvegarde": "Reprise sur la rampe, puis avant le choix de la charrette."
+ }
+}

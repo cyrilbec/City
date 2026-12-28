@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "lot": "zone_15",
+ "demandes": [
+  {
+   "id": "perso_acheteur_oeufs",
+   "registre": "personnages",
+   "pour": "dp.z15.tortues",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "acheteur_oeufs",
+    "nom": "Aristide Fabre",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Acheteur de la ville ; achète les œufs de tortue aux pêcheurs de la pointe pour le marché.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z15.tortues",
+    "prenom": "{lucien_garsaud}",
+    "famille": "Fabre"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_chef_station",
+   "registre": "personnages",
+   "pour": "dp.z15.mortier",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chef_station",
+    "nom": "Ambroise Gaudet",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Chef de la station de sauvetage ; tire le mortier et commande les rameurs.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z15.mortier",
+    "prenom": "Ambroise",
+    "famille": "Gaudet"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_marin_lougre",
+   "registre": "personnages",
+   "pour": "dp.z15.mortier",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "marin_lougre",
+    "nom": "Joseph Bilodeau",
+    "sorte": "figurant",
+    "zone": 15,
+    "role": "Un des trois marins du lougre échoué sur la barre.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z15.mortier",
+    "prenom": "Joseph",
+    "famille": "Bilodeau"
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

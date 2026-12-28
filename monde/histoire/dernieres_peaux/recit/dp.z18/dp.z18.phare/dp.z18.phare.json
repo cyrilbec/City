@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "id": "dp.z18.phare",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z18",
+ "enfants": [],
+ "titre": "L'huile du phare",
+ "resume": "Le gardien du phare n'a qu'une barrique d'huile pour la nuit de vent. Le patron d'un bateau de passage la lui achète au double, et la lampe en a besoin.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_18",
+ "lieux": [
+  "ile_lanterne",
+  "ile_phare"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 18,
+  "max": 26,
+  "trajet_pct": 35,
+  "trajet": "en barque jusqu'à {lieu:ile_lanterne}, puis la montée de la tour"
+ },
+ "sources": [
+  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+ ],
+ "a_verifier": [
+  "Mécanisme et huile de la lampe du phare en 1926 : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Tour de pierre blanche, escalier en hélice, mécanisme à poids, lande rase battue par le vent.",
+   "fait_quand": "La tour se voit de loin et la lampe tourne visiblement."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Poids à remonter toutes les quarante minutes ; la lampe ralentit si on oublie.",
+   "fait_quand": "Le rythme est lisible sur la lampe, pas dans un compteur."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Faire tenir la lampe jusqu'à l'aube.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "ile_phare",
+   "rayon_m": 80,
+   "detail": "Au pied de la tour, un gardien qui compte ses barriques ; une barque qui accoste à la nuit tombée."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une lumière qui tourne au sommet de la tour, et une barque sans feu au large.",
+    "depuis": "la lande",
+    "portee_m": 1200
+   },
+   {
+    "moyen": "son",
+    "quoi": "La cloche de brume, un coup toutes les minutes.",
+    "depuis": "la tour",
+    "portee_m": 900
+   }
+  ],
+  "ce_qui_se_passe": "La lampe tourne au mécanisme à poids, qu'il faut remonter toutes les quarante minutes. Le gardien a fait son compte d'huile pour la saison ; la barque de passage offre cinq dollars la barrique.",
+  "etapes_prevues": [
+   {
+    "titre": "La montée",
+    "quoi": "Remonter les poids du mécanisme avant la nuit, un tour toutes les quarante minutes, en comptant à voix haute."
+   },
+   {
+    "titre": "La barrique",
+    "quoi": "La descendre par l'escalier en hélice, sans la renverser ni la cogner."
+   },
+   {
+    "titre": "Le bateau",
+    "quoi": "Le patron dit qu'il a besoin de la lumière pour sortir de la passe, et offre l'huile."
+   },
+   {
+    "titre": "La nuit",
+    "quoi": "La lampe brûle jusqu'à l'aube, ou s'éteint plus tôt selon ce que le joueur a fait."
+   }
+  ],
+  "dilemme": "Garder l'huile pour la lampe (le bateau sort dans le noir), la vendre (la lampe baisse, le gardien le sait), ou partager (la lampe tient une nuit, le bateau manque l'huile du lendemain).",
+  "issues": [
+   {
+    "id": "garder",
+    "titre": "Garder l'huile dans la tour",
+    "comment": "Monter la barrique et la garder pour la lampe.",
+    "effets": [],
+    "prix": "Le bateau sort de la passe sans lumière, perd une partie de son chargement, et le patron ne revient plus à {lieu:ile_lanterne}.",
+    "suites": []
+   },
+   {
+    "id": "vendre",
+    "titre": "Vendre l'huile au bateau",
+    "comment": "Descendre la barrique dans le canot.",
+    "effets": [],
+    "prix": "La lampe baisse vers minuit ; le gardien compte les heures d'huile qui restent et ne dit rien.",
+    "suites": []
+   },
+   {
+    "id": "moitie",
+    "titre": "Partager la barrique",
+    "comment": "Garder la moitié, donner la moitié.",
+    "effets": [],
+    "prix": "La lampe tient jusqu'à minuit et le bateau passe la barre, mais la nuit suivante l'huile manque au gardien.",
+    "suites": []
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur ne remonte pas les poids avant la nuit, la lampe ralentit et s'arrête vers quatre heures.",
+  "recompense": "Cinq dollars la barrique, ou la lumière pour un bateau de passage.",
+  "ce_que_le_monde_retient": [
+   "La barrique d'huile : gardée, vendue ou partagée ; l'état de la lampe au matin."
+  ],
+  "sauvegarde": "Reprise à la montée des poids, puis avant le choix de la barrique."
+ }
+}

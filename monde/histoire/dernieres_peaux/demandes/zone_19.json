@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "lot": "zone_19",
+ "demandes": [
+  {
+   "id": "perso_chef_camp",
+   "registre": "personnages",
+   "pour": "dp.z19.huitres",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chef_camp",
+    "nom": "Ivan Matić",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Chef du camp d'ostréiculteurs ; parle peu français, tient le bail du parc.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z19.huitres",
+    "prenom": "Ivan",
+    "famille": "Matić"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_inspecteur_parcs",
+   "registre": "personnages",
+   "pour": "dp.z19.huitres",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "inspecteur_parcs",
+    "nom": "Ruffin Dubreuil",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Inspecteur de la compagnie des parcs ; carnet, col dur, des piquets à compter.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z19.huitres",
+    "prenom": "Ruffin",
+    "famille": "Dubreuil"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_maraicher_mule",
+   "registre": "personnages",
+   "pour": "dp.z19.bac",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "maraicher_mule",
+    "nom": "Gaetano Russo",
+    "sorte": "figurant",
+    "zone": 19,
+    "role": "Maraîcher italien dont la mule refuse le bac.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z19.bac",
+    "prenom": "Gaetano",
+    "famille": "Russo"
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

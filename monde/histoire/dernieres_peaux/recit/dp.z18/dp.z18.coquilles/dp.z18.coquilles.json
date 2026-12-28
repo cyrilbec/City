@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "id": "dp.z18.coquilles",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z18",
+ "enfants": [],
+ "titre": "Le bétail des tertres",
+ "resume": "Les vaches de la compagnie, laissées sur l'île, ont grandi en liberté. A marée basse, un ouvrier veut les rassembler sur le tertre avant que l'eau couvre l'herbe.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_18",
+ "lieux": [
+  "ile_coquilles",
+  "ile_tertres"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 35,
+  "trajet": "en barque jusqu'à {lieu:ile_coquilles}, puis sur les coquilles"
+ },
+ "sources": [
+  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+ ],
+ "a_verifier": [
+  "Bétail retourné à l'état libre sur les îles, et ce qu'en fait la compagnie : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Tertres de coquilles, herbe haute, marais à l'ouest, barque échouée sur la grève.",
+   "fait_quand": "Les coquilles se lisent comme un sol sous les pieds."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Vaches qui fuient par groupes ; le taureau charge seulement de face, à distance courte.",
+   "fait_quand": "Les bêtes ne traversent pas la barque ni le joueur."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Descendre les bêtes sur la grève avant la marée.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "ile_tertres",
+   "rayon_m": 150,
+   "detail": "Sur le plus haut tertre, un troupeau qui ne se laisse pas approcher ; une barque échouée ; un ouvrier qui crie."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des vaches grises sur les coquilles ; l'une d'elles tourne la tête vers la barque.",
+    "depuis": "la grève",
+    "portee_m": 600
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des cloches de cou, puis un meuglement qui revient de l'autre côté du tertre.",
+    "depuis": "le marais",
+    "portee_m": 800
+   }
+  ],
+  "ce_qui_se_passe": "Le troupeau a grandi sans personne : le taureau charge de face et laisse passer de côté. Un ouvrier de la compagnie veut les envoyer au bac avant la marée haute, qui couvre l'herbe du tertre.",
+  "etapes_prevues": [
+   {
+    "titre": "La barque",
+    "quoi": "Accoster du côté sous le vent, pour que les bêtes ne sentent pas la barque."
+   },
+   {
+    "titre": "Le taureau",
+    "quoi": "Il charge de face ; il faut se coller au tertre et le laisser passer de côté."
+   },
+   {
+    "titre": "Le troupeau",
+    "quoi": "Le faire descendre vers la grève par les coquilles, où les bêtes glissent."
+   },
+   {
+    "titre": "Le compte",
+    "quoi": "Une vache manque ; elle est dans le marais, à retrouver avant la marée."
+   }
+  ],
+  "dilemme": "Rassembler tout le troupeau (le temps et la barque pleine), laisser les bêtes (l'ouvrier n'est pas payé), ou vendre une vache sur place (quelques dollars, le troupeau plus lent).",
+  "issues": [
+   {
+    "id": "tout",
+    "titre": "Rassembler tout le troupeau",
+    "comment": "Descendre les bêtes une à une jusqu'à la grève.",
+    "effets": [],
+    "prix": "Une demi-journée. La barque est pleine et l'eau arrive avant le départ.",
+    "suites": []
+   },
+   {
+    "id": "laisser",
+    "titre": "Laisser les bêtes",
+    "comment": "Repartir sans les toucher.",
+    "effets": [],
+    "prix": "Les bêtes restent sur l'île ; l'ouvrier paie quelqu'un d'autre au prochain cours.",
+    "suites": []
+   },
+   {
+    "id": "vendre",
+    "titre": "Vendre une vache sur place",
+    "comment": "Accepter l'offre de l'ouvrier pour une vache maigre, et la mener sur la grève.",
+    "effets": [],
+    "prix": "Quelques dollars ; le reste du troupeau le suit plus lentement, et le temps manque.",
+    "suites": []
+   }
+  ],
+  "variantes": [],
+  "echec": "Si la marée monte, le troupeau reste sur le tertre ; l'île est déjà à moitié couverte.",
+  "recompense": "Quelques dollars de la compagnie, ou une vache à vendre.",
+  "ce_que_le_monde_retient": [
+   "Le troupeau de {lieu:ile_coquilles} : rassemblé, laissé, ou réduit d'une vache."
+  ],
+  "sauvegarde": "Reprise à la barque, puis avant le choix du troupeau."
+ }
+}

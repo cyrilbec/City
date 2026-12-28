@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "id": "dp.z15.mortier",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z15",
+ "enfants": [],
+ "titre": "Le mortier de la station",
+ "resume": "Un lougre est échoué sur la barre, à quatre cents mètres. La station n'a qu'un mortier pour lancer la ligne, et un vent de travers qui pousse tout vers la plage.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_15",
+ "lieux": [
+  "z15_station_sauvetage"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 15,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "de la station à la dune, puis dans la barque sur le ressac"
+ },
+ "sources": [
+  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+ ],
+ "a_verifier": [
+  "Mortier lance-ligne et câble de sauvetage en 1926 : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Lougre couché sur la barre, mâts en travers, drap et câble, barque de la station sur sa cale.",
+   "fait_quand": "Le navire se lit de la dune sans voir les marins en détail."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le vent et la dérive changent la trajectoire de la ligne ; trois tirs au plus avant la marée qui couvre le pont.",
+   "fait_quand": "Un tir mal réglé ne réussit pas par chance."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Mettre une ligne à bord du lougre, ou aller la chercher à la rame.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z15_station_sauvetage",
+   "rayon_m": 200,
+   "detail": "Un lougre sur la barre, trois hommes sur le pont, la station qui sort ses hommes et son mortier."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un lougre couché sur la barre, un drap agité par deux hommes sur le pont.",
+    "depuis": "la dune de la station",
+    "portee_m": 800
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le sifflet de la station : deux longs coups, puis le craquement du bois.",
+    "depuis": "la station",
+    "portee_m": 900
+   }
+  ],
+  "ce_qui_se_passe": "Le lougre de crevettes a touché la barre à marée descendante. L'eau monte ; le chef de la station n'a ni assez de rameurs pour la barque, ni assez de temps pour trois tentatives au mortier.",
+  "etapes_prevues": [
+   {
+    "titre": "Le mortier",
+    "quoi": "Régler l'angle et la charge, viser en tenant compte du vent de travers, tirer la ligne par-dessus le mât."
+   },
+   {
+    "titre": "La ligne",
+    "quoi": "Le marin prend la ligne, la frappe au mât, et hale le câble de sauvetage à bord."
+   },
+   {
+    "titre": "La barque",
+    "quoi": "Le chef demande un homme de plus pour ramer : {abel} sait tenir une barque dans le ressac."
+   },
+   {
+    "titre": "Le retour",
+    "quoi": "Les marins sont ramenés à la plage par le câble ou dans la barque ; la cargaison reste sur le pont."
+   }
+  ],
+  "dilemme": "Tirer la ligne depuis la dune (sûr, mais la cargaison est perdue), ramer dans le ressac (le joueur paie en fatigue et en réputation de la station), ou rester à regarder (pas de dégât direct, mais le chef s'en souvient).",
+  "issues": [
+   {
+    "id": "ligne",
+    "titre": "Tirer depuis la dune",
+    "comment": "Rester au mortier et tirer la ligne au premier passage du vent.",
+    "effets": [],
+    "prix": "Le second marin reste sur le pont plus longtemps, et la cargaison de crevettes est perdue.",
+    "suites": []
+   },
+   {
+    "id": "barque",
+    "titre": "Ramer dans le ressac",
+    "comment": "Monter dans la barque de la station et ramer jusqu'au lougre.",
+    "effets": [],
+    "prix": "Trempé jusqu'aux os, un bras raide pendant trois jours ; la station compte sur lui au prochain coup de vent.",
+    "suites": []
+   },
+   {
+    "id": "recul",
+    "titre": "Laisser la station faire",
+    "comment": "Rester sur la dune, à regarder la station travailler.",
+    "effets": [],
+    "prix": "La station ramène les hommes sans lui, mais le chef ne lui demande plus jamais rien.",
+    "suites": []
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur part avant le deuxième tir, la barque ne sort pas et le lougre se couche sur le côté.",
+  "recompense": "Trois dollars de la compagnie ou une part de la cargaison, selon l'issue.",
+  "ce_que_le_monde_retient": [
+   "Le lougre et son équipage : sauvés par la ligne, par la barque, ou par la station seule."
+  ],
+  "sauvegarde": "Reprise avant le premier tir, puis avant la barque."
+ }
+}

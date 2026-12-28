@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "id": "dp.z19.huitres",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z19",
+ "enfants": [],
+ "titre": "Le parc du camp",
+ "resume": "Un inspecteur de la compagnie a relevé les piquets d'un parc à huîtres. Le camp a deux jours pour prouver son bail, et l'inspecteur attend une somme pour fermer les yeux.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_19",
+ "lieux": [
+  "z15_camp_ecaillers"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 20,
+  "max": 28,
+  "trajet_pct": 25,
+  "trajet": "à pied sur le ponton et dans la vase, à marée basse"
+ },
+ "sources": [
+  "bible, section 10 (« Les îles hors du fil » ou la zone) et section 13 (les mauvaises rencontres et les nouvelles)"
+ ],
+ "a_verifier": [
+  "Baux de parcs à huîtres et contrôle des concessions en 1926 : à vérifier."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Parc de piquets sous la vase, sacs de coquilles, table d'écaillage, ponton de planches grises.",
+   "fait_quand": "Les piquets se comptent depuis le ponton."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Les sacs se remontent un à un ; la marée couvre le parc à heure fixe.",
+   "fait_quand": "Le temps de marée est lisible sur la vase."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Garder le parc ouvert pour la saison.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z15_camp_ecaillers",
+   "rayon_m": 100,
+   "detail": "Sur la grève, la table d'écaillage, et un homme en col dur qui compte les piquets."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Des sacs de coquilles empilés au bord de l'eau ; un homme avec un carnet qui marche le long des piquets.",
+    "depuis": "la grève",
+    "portee_m": 500
+   },
+   {
+    "moyen": "son",
+    "quoi": "Les écailles qu'on jette sur les tas, et le chœur du soir qui commence trop tôt.",
+    "depuis": "la table d'écaillage",
+    "portee_m": 700
+   }
+  ],
+  "ce_qui_se_passe": "Le bail du parc est au nom de l'ancien chef du camp ; le papier est à moitié mouillé. L'inspecteur demande une somme et une copie du bail avant la marée haute.",
+  "etapes_prevues": [
+   {
+    "titre": "Les piquets",
+    "quoi": "Retrouver les bornes du parc sous la vase, à marée basse, et les compter."
+   },
+   {
+    "titre": "Les sacs",
+    "quoi": "Remonter les sacs au bateau avant que l'eau revienne."
+   },
+   {
+    "titre": "L'inspecteur",
+    "quoi": "Il attend sur le ponton et demande un papier, ou une somme."
+   },
+   {
+    "titre": "Le papier",
+    "quoi": "Un bail dans une boîte de fer, à moitié mouillé, à lire sans le déchirer."
+   }
+  ],
+  "dilemme": "Payer l'inspecteur (argent perdu, parc ouvert), montrer le bail (temps, parc ouvert si le papier tient, mais le camp est noté), ou laisser faire (parc fermé pour la saison).",
+  "issues": [
+   {
+    "id": "payer",
+    "titre": "Payer l'inspecteur",
+    "comment": "Glisser la somme qu'il demande dans son carnet.",
+    "effets": [],
+    "prix": "Quelques dollars en moins pour le camp ; le parc reste ouvert, et l'inspecteur reviendra chaque mois.",
+    "suites": []
+   },
+   {
+    "id": "papier",
+    "titre": "Montrer le bail",
+    "comment": "Sortir la boîte de fer et lire le papier à l'inspecteur.",
+    "effets": [],
+    "prix": "Une heure de discussion. Le parc reste ouvert si le bail est lisible, mais l'inspecteur note le nom du camp dans son carnet pour l'an prochain.",
+    "suites": []
+   },
+   {
+    "id": "rien",
+    "titre": "Laisser faire",
+    "comment": "Rentrer sans rien faire.",
+    "effets": [],
+    "prix": "Le parc est fermé pour la saison ; le camp perd l'hiver.",
+    "suites": []
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur part avant la marée haute, les sacs restent sous l'eau jusqu'au lendemain.",
+  "recompense": "Le parc ouvert pour la saison, à un prix ou à un autre.",
+  "ce_que_le_monde_retient": [
+   "Le parc du camp : ouvert, ouvert contre argent, ou fermé pour la saison."
+  ],
+  "sauvegarde": "Reprise sur le ponton, puis avant le choix avec l'inspecteur."
+ }
+}

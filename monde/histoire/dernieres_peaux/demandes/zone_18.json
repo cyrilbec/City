@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "lot": "zone_18",
+ "demandes": [
+  {
+   "id": "perso_gardien_phare",
+   "registre": "personnages",
+   "pour": "dp.z18.phare",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "gardien_phare",
+    "nom": "Edmond Trahan",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Gardien du phare {de lieu:ile_lanterne} ; compte les barriques d'huile.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z18.phare",
+    "prenom": "Edmond",
+    "famille": "Trahan"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_patron_passage",
+   "registre": "personnages",
+   "pour": "dp.z18.phare",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "patron_passage",
+    "nom": "Hilaire Bourg",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Patron d'un bateau de passage qui achète l'huile du phare au double.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z18.phare",
+    "prenom": "Hilaire",
+    "famille": "Bourg"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_ouvrier_betail",
+   "registre": "personnages",
+   "pour": "dp.z18.coquilles",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "ouvrier_betail",
+    "nom": "Émile Trosclair",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Ouvrier de la compagnie resté sur l'île avec le bétail ; vend une vache maigre.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z18.coquilles",
+    "prenom": "Émile",
+    "famille": "Trosclair"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_charpentier_rive",
+   "registre": "personnages",
+   "pour": "dp.z18.pelicans",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "charpentier_rive",
+    "nom": "Louis Serpas",
+    "sorte": "figurant",
+    "zone": 18,
+    "role": "Charpentier de bateaux de la rive sud ; achète le bois blanchi au poids.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z18.pelicans",
+    "prenom": "Louis",
+    "famille": "Serpas"
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

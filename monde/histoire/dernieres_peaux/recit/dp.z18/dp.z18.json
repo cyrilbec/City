@@ -4,18 +4,28 @@
  "niveau": "chapitre",
  "sorte": "zone_libre",
  "parent": "dp",
- "enfants": [],
+ "enfants": [
+  "dp.z18.phare",
+  "dp.z18.coquilles",
+  "dp.z18.pelicans"
+ ],
  "titre": "Hors du fil : Îles du large",
  "resume": "Ce que la zone offre hors du fil principal : 3 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
  "etat": "fiche courte",
- "passe": 1,
+ "passe": 2,
  "passe_suivante": [
-  "Écrire les 3 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Écrire les mauvaises rencontres du budget et les trocs.",
   "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
  ],
  "relu_par": [],
  "auteur": "zone_18",
- "lieux": [],
+ "lieux": [
+  "ile_lanterne",
+  "ile_phare",
+  "ile_coquilles",
+  "ile_tertres",
+  "ile_pelicans"
+ ],
  "personnages": [
   "abel"
  ],
