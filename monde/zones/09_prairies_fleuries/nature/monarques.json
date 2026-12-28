@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "zone": 9,
+ "secteur": "monarques",
+ "nom": "Le chêne aux papillons monarques",
+ "note": "Coordonnées de la grande carte (x est, y nord, mètres). Lu par python tools/nature_zone.py ; le sol est celui du socle.",
+ "graine": 9091,
+ "boite": [-2430, -1220, -1830, -720],
+ "bord_fondu_m": 45,
+ "marge_fond_m": 80,
+ "sortie": "out/zones/09",
+ "modeles": "monde/commun/nature_modeles.json",
+
+ "retouches_relief": [
+  {"nom": "butte du chêne (ajout local facultatif : 0 = la carte nue, qui fait foi ; 2.8 la rétablit)", "xy": [-2136, -938], "rayon": 46, "plat": 0.16, "hauteur": 0.0}
+ ],
+
+ "arbres": [
+  {"modele": "nat_chene_monarques", "xy": [-2136, -938], "echelle": 1.0, "cap_deg": 205, "tronc_m": 2.6},
+  {"modele": "nat_chene_prairie_a", "xy": [-2008, -902], "echelle": 1.0, "cap_deg": 40},
+  {"modele": "nat_chene_prairie_b", "xy": [-2338, -1152], "echelle": 0.9, "cap_deg": 130}
+ ],
+ "bosquets": [
+  {"xy": [-2366, -792], "rayon": 30, "n": 6, "ecart": 11, "modeles": [["nat_chene_prairie_a", 1], ["nat_chene_prairie_b", 1]], "echelle": [0.75, 1.1]},
+  {"xy": [-1874, -772], "rayon": 34, "n": 6, "ecart": 11, "modeles": [["nat_chene_prairie_a", 1], ["nat_chene_prairie_b", 1]], "echelle": [0.75, 1.15]},
+  {"xy": [-1884, -1152], "rayon": 36, "n": 7, "ecart": 11, "modeles": [["nat_chene_prairie_b", 2], ["nat_chene_prairie_a", 1]], "echelle": [0.7, 1.05]},
+  {"xy": [-2048, -768], "rayon": 17, "n": 5, "ecart": 6, "modeles": [["nat_peuplier_a", 1]], "echelle": [0.7, 1.05]},
+  {"xy": [-2118, -795], "rayon": 10, "n": 3, "ecart": 4, "modeles": [["nat_aubepine_a", 1], ["nat_aubepine_b", 1]], "echelle": [0.8, 1.1]},
+  {"xy": [-2225, -1093], "rayon": 26, "n": 7, "ecart": 4.5, "modeles": [["nat_aubepine_a", 1], ["nat_aubepine_b", 1], ["nat_sumac_a", 1]], "echelle": [0.75, 1.15]},
+  {"xy": [-2302, -870], "rayon": 16, "n": 5, "ecart": 4, "modeles": [["nat_aubepine_b", 1], ["nat_sumac_a", 2]], "echelle": [0.7, 1.05]}
+ ],
+
+ "haies": [
+  {"pts": [[-1866, -1205], [-1852, -1070], [-1868, -960], [-1846, -850], [-1878, -735]], "pas": 4.2, "ecart": 4.0, "trous": 0.3, "echelle": [0.6, 1.15], "modeles": [["nat_aubepine_a", 3], ["nat_sumac_a", 3], ["nat_aubepine_b", 2], ["nat_chene_prairie_b", 1]]},
+  {"pts": [[-2255, -722], [-2150, -736], [-2090, -720], [-1990, -732]], "pas": 4.6, "ecart": 4.0, "trous": 0.38, "echelle": [0.6, 1.1], "modeles": [["nat_aubepine_a", 2], ["nat_sumac_a", 3], ["nat_aubepine_b", 2], ["nat_chene_prairie_a", 1]]}
+ ],
+
+ "zone_boite": [-2500, -2500, 0, -500],
+ "fond": {"rayon_m": 1100, "parcelle_m": 210, "pas_m": 8.0, "trous": 0.3, "haies": 0.34, "bosquets": 0.3, "retrait_m": 20, "echelle": [0.6, 1.15],
+  "modeles_haie": [["nat_aubepine_a", 3], ["nat_sumac_a", 3], ["nat_aubepine_b", 2], ["nat_chene_prairie_b", 1]],
+  "modeles_bosquet": [["nat_chene_prairie_a", 2], ["nat_chene_prairie_b", 3], ["nat_peuplier_a", 1], ["nat_aubepine_a", 2]]},
+
+ "clotures": [
+  {"nom": "clôture ouest de la piste", "pts": [[-2291.5, -1222], [-2291.5, -716]], "pas": 3.2, "fils": [0.45, 0.8, 1.15]},
+  {"nom": "pâture du ranch", "pts": [[-2276.5, -1222], [-2276.5, -1086], [-2238, -1079], [-2196, -1096], [-2184, -1150], [-2176, -1222]], "pas": 3.0, "fils": [0.45, 0.8, 1.15]}
+ ],
+ "mares": [{"nom": "mare à bétail", "xy": [-2096, -808], "rayon": 30, "profondeur": 0.32}],
+ "colonies": [{"espece": "chien de prairie", "xy": [-2074, -1052], "rayon": 34, "buttes": 34, "modeles": [["nat_butte_chiens_a", 2], ["nat_butte_chiens_b", 1]]}],
+ "pistes": {"genres": ["route", "chemin"], "largeur": 5.2, "ornieres": 0.82},
+
+ "aires": {
+  "sous_chene": [{"xy": [-2136, -938], "rayon": 15, "fondu": 9}],
+  "halo_chene": [{"xy": [-2136, -938], "rayon": 30, "fondu": 14}],
+  "colonie": [{"xy": [-2074, -1052], "rayon": 34, "fondu": 12, "ondule": 7}],
+  "pature": [{"pts": [[-2276, -1222], [-2276, -1086], [-2238, -1079], [-2196, -1096], [-2184, -1150], [-2176, -1222]], "ondule": 2}],
+  "boue_mare": [{"xy": [-2085, -803], "rayon": 26, "fondu": 6, "ondule": 6}],
+  "foule": [{"xy": [-2104, -806], "rayon": 9, "fondu": 5, "ondule": 4}, {"xy": [-2074, -822], "rayon": 8, "fondu": 4, "ondule": 4}],
+  "souilles": [{"xy": [-2258, -1134], "rayon": 6, "fondu": 3}, {"xy": [-2250, -1124], "rayon": 4, "fondu": 2}, {"xy": [-2265, -1121], "rayon": 3.5, "fondu": 2}]
+ },
+
+ "taches": {
+  "pas": 66,
+  "proba": 0.8,
+  "rayon": [20, 55],
+  "cap_deg": 12,
+  "couleurs": {"lupin": 0.4, "coreopsis": 0.3, "rudbeckie": 0.24, "marguerite": 0.06},
+  "posees": [
+   {"fleur": "lupin", "xy": [-2214, -972], "rayon": 46, "largeur": 0.42, "cap_deg": 8},
+   {"fleur": "coreopsis", "xy": [-2208, -922], "rayon": 38, "largeur": 0.45, "cap_deg": 16},
+   {"fleur": "rudbeckie", "xy": [-2096, -922], "rayon": 30, "largeur": 0.5, "cap_deg": 65},
+   {"fleur": "lupin", "xy": [-2100, -975], "rayon": 30, "largeur": 0.45, "cap_deg": -20},
+   {"fleur": "coreopsis", "xy": [-2094, -1112], "rayon": 52, "largeur": 0.4, "cap_deg": 20},
+   {"fleur": "lupin", "xy": [-2180, -1052], "rayon": 40, "largeur": 0.4, "cap_deg": 75},
+   {"fleur": "marguerite", "xy": [-2070, -838], "rayon": 24, "largeur": 0.55, "cap_deg": 30},
+   {"fleur": "rudbeckie", "xy": [-2180, -870], "rayon": 48, "largeur": 0.35, "cap_deg": 30}
+  ]
+ },
+
+ "couches": [
+  {"id": "sol", "fond": true, "pas": 1.3, "proba": 0.99, "bruit": [9, -0.56, 0.12], "bruit_de": "plages_nues", "modeles": [["nat_tapis_a", 3], ["nat_tapis_b", 2]], "grappe_m": 6, "rayon": 0.62, "echelle": [0.9, 1.2], "part_chemin": 0.75, "bas_au_bord": 0.55, "bord_m": 1.2, "accotement": 3.0, "enfonce": 0.0,
+   "aires": {"colonie": [0.2, 0.6], "boue_mare": [0.1, 0.6], "souilles": [0.0, 1.0], "pature": [1.0, 0.75], "sous_chene": [0.0, 1.0]}},
+  {"id": "litiere_chene", "pas": 1.25, "proba": 0.97, "seulement": ["sous_chene"], "modeles": [["nat_litiere_a", 1]], "rayon": 0.6, "echelle": [0.9, 1.2], "part_chemin": 0.75, "enfonce": 0.0, "bas_au_bord": 0.7},
+  {"id": "sol_nu", "fond": true, "pas": 1.2, "proba": 0.99, "bruit": [9, -0.40, 0.12, "inverse"], "bruit_de": "plages_nues", "modeles": [["nat_tapis_c", 1]], "rayon": 0.6, "echelle": [0.85, 1.2], "part_chemin": 0.75, "enfonce": 0.0, "bas_au_bord": 0.6,
+   "aires": {"boue_mare": [0.3, 0.6], "souilles": [0.3, 0.8]}},
+  {"id": "sol_nu_foule", "fond": true, "pas": 1.55, "proba": 0.95, "seulement": ["foule"], "modeles": [["nat_tapis_c", 1]], "rayon": 0.6, "echelle": [0.8, 1.15], "part_chemin": 0.75, "enfonce": 0.0, "bas_au_bord": 0.6},
+  {"id": "herbe_moyenne", "fond": true, "pas": 1.9, "proba": 0.86, "bruit": [11, -0.2, 0.3], "modeles": [["nat_herbe_moy_a", 2], ["nat_herbe_moy_b", 2], ["nat_herbe_moy_c", 1]], "rayon": 0.46, "echelle": [0.6, 1.35], "part_chemin": 0.75, "bas_au_bord": 0.4, "sous_fleurs": [0.8, 0.55], "accotement": 3.1,
+   "aires": {"colonie": [0.08, 0.5], "boue_mare": [0.07, 0.6], "souilles": 0.0, "pature": [0.35, 0.65], "sous_chene": [0.25, 0.6]}},
+  {"id": "herbe_haute", "fond": true, "pas": 1.72, "proba": 0.8, "bruit": [19, 0.02, 0.26], "grappe_m": 7, "houle_m": 9, "modeles": [["nat_herbe_haute_a", 3], ["nat_herbe_haute_b", 2]], "rayon": 0.45, "echelle": [0.6, 1.4], "part_chemin": 1.0, "marge_chemin": 0.25, "bas_au_bord": 0.35, "bord_m": 3.5, "sous_fleurs": [0.8, 0.25],
+   "aires": {"colonie": 0.0, "boue_mare": 0.12, "souilles": 0.0, "pature": 0.05, "sous_chene": 0.04, "halo_chene": [0.35, 0.7]}},
+
+  {"id": "lupins", "fond": true, "fleur": "lupin", "epars": 0.008, "pas": 1.02, "proba": 0.9, "bruit": [4.5, -0.35, 0.25], "modeles": [["nat_lupin_a", 2], ["nat_lupin_b", 2], ["nat_lupin_c", 1]], "rayon": 0.34, "echelle": [0.7, 1.3], "part_chemin": 0.85, "aires": {"colonie": 0.0, "boue_mare": 0.02, "souilles": 0.0, "pature": 0.12, "sous_chene": 0.08}},
+  {"id": "coreopsis", "fond": true, "fleur": "coreopsis", "epars": 0.008, "pas": 1.05, "proba": 0.9, "bruit": [4.5, -0.35, 0.25], "modeles": [["nat_coreopsis_a", 1], ["nat_coreopsis_b", 1]], "rayon": 0.35, "echelle": [0.7, 1.3], "part_chemin": 0.85, "aires": {"colonie": 0.03, "boue_mare": 0.02, "souilles": 0.0, "pature": 0.1, "sous_chene": 0.08}},
+  {"id": "rudbeckies", "fond": true, "fleur": "rudbeckie", "epars": 0.006, "pas": 1.05, "proba": 0.88, "bruit": [4.5, -0.35, 0.25], "modeles": [["nat_rudbeckie_a", 1], ["nat_rudbeckie_b", 1]], "rayon": 0.35, "echelle": [0.7, 1.25], "part_chemin": 0.85, "aires": {"colonie": 0.0, "boue_mare": 0.02, "souilles": 0.0, "pature": 0.08, "sous_chene": 0.1}},
+  {"id": "marguerites", "fond": true, "fleur": "marguerite", "epars": 0.02, "pas": 1.1, "proba": 0.85, "modeles": [["nat_marguerite_a", 3], ["nat_onagre_a", 2]], "rayon": 0.28, "echelle": [0.75, 1.2], "part_chemin": 0.8, "aires": {"colonie": 0.05, "souilles": 0.0, "sous_chene": 0.2}},
+  {"id": "asclepiades", "pas": 1.7, "proba": 0.8, "bruit": [3.5, 0.12, 0.15], "seulement": ["halo_chene"], "modeles": [["nat_asclepiade_a", 1]], "rayon": 0.35, "echelle": [0.65, 1.2], "aires": {"sous_chene": 0.35}},
+
+  {"id": "bordure", "pas": 0.56, "proba": 0.8, "bruit": [1.7, -0.22, 0.14], "bandes": {"sentier": [0.04, 0.72], "chemin": [0.05, 0.9], "sente": [0.02, 0.5]}, "modeles": [["nat_bordure_a", 1]], "rayon": 0.3, "echelle": [0.6, 1.2], "bas_au_bord": 1.0, "enfonce": 0.0},
+  {"id": "accotement", "pas": 0.58, "proba": 0.78, "bruit": [2.8, -0.24, 0.22], "bandes": {"route": [-2.75, -1.25]}, "modeles": [["nat_bordure_a", 1]], "rayon": 0.3, "echelle": [0.6, 1.25], "bas_au_bord": 1.0, "enfonce": 0.0},
+  {"id": "sol_colonie", "pas": 1.35, "proba": 0.8, "seulement": ["colonie"], "modeles": [["nat_tapis_c", 1]], "rayon": 0.6, "echelle": [0.8, 1.15], "enfonce": 0.0, "bas_au_bord": 0.6},
+  {"id": "herbe_foulee", "pas": 0.55, "proba": 0.6, "bruit": [3.5, -0.15, 0.3], "bandes": {"sentier": [-0.12, 0.7], "chemin": [-0.2, 0.8], "sente": [-0.1, 0.45], "route": [-2.05, -1.15]}, "modeles": [["nat_couchee_a", 1]], "rayon": 0.3, "echelle": [0.6, 1.25], "bas_au_bord": 1.0, "enfonce": 0.0},
+  {"id": "gravier_bords", "pas": 0.85, "proba": 0.45, "bruit": [2.5, 0.0, 0.3], "bandes": {"sentier": [-0.45, 0.25], "chemin": [-0.6, 0.3], "sente": [-0.3, 0.2], "route": [-2.3, -1.6]}, "modeles": [["nat_gravier_a", 1]], "rayon": 0.3, "echelle": [0.5, 1.2], "bas_au_bord": 1.0, "enfonce": 0.004},
+
+  {"id": "eglantiers", "fond": true, "pas": 4.5, "proba": 0.42, "bruit": [23, 0.18, 0.2], "chemin_max": 7.0, "modeles": [["nat_eglantier_a", 1]], "rayon": 0.7, "echelle": [0.6, 1.2], "part_chemin": 1.0, "marge_chemin": 0.6, "bas_au_bord": 1.0, "aires": {"colonie": 0.0, "sous_chene": 0.0, "halo_chene": 0.0, "boue_mare": 0.0, "pature": 0.3}},
+  {"id": "joncs", "pas": 0.75, "proba": 0.75, "bruit": [6, 0.0, 0.25], "rive": [-0.07, 0.14], "seulement": ["boue_mare"], "modeles": [["nat_jonc_a", 1]], "rayon": 0.25, "echelle": [0.5, 1.1], "bas_au_bord": 1.0},
+  {"id": "cailloux", "pas": 44, "proba": 0.5, "modeles": [["nat_caillou_a", 1]], "rayon": 0.5, "echelle": [0.5, 1.3], "enfonce": 0.09, "bas_au_bord": 1.0},
+  {"id": "bouses", "pas": 8, "proba": 0.45, "seulement": ["pature"], "modeles": [["nat_bouse_a", 1]], "rayon": 0.2, "echelle": [0.7, 1.4], "enfonce": 0.008, "bas_au_bord": 1.0},
+  {"id": "branches", "pas": 6.5, "proba": 0.5, "seulement": ["sous_chene"], "modeles": [["nat_branche_morte_a", 1]], "rayon": 0.9, "echelle": [0.5, 1.4], "enfonce": 0.02, "bas_au_bord": 1.0}
+ ],
+
+ "vues": {
+  "arrivee": {"de": [-2262, -949.3], "vers": [-2137, -938, 7.0], "focale": 40},
+  "sous_le_chene": {"de": [-2160, -962], "vers": [-2137, -938, 6.0], "focale": 24, "exposition": 0.2},
+  "fleurs": {"de": [-2216, -948], "h": 1.45, "vers": [-2209, -960, 0.0], "focale": 40},
+  "haute": {"de": [-2290, -1110], "h": 85, "vers": [-2105, -940, 0.0], "focale": 30},
+  "loin": {"de": [-2284, -1130], "vers": [-2137, -938, 8.0], "focale": 55},
+  "colonie": {"de": [-2126, -1062], "vers": [-2074, -1050, 0.2], "focale": 40},
+  "mare": {"de": [-2127, -838], "vers": [-2090, -804, 0.6], "focale": 28},
+  "piste": {"de": [-2283.2, -1150], "vers": [-2284, -1040, 1.0], "focale": 32},
+  "papillons": {"de": [-2140.6, -942.2], "vers": [-2136.6, -938.8, 2.1], "focale": 55, "exposition": 1.1},
+  "tronc": {"de": [-2147, -949], "vers": [-2136, -937, 3.0], "focale": 28, "exposition": 1.15},
+  "sol": {"de": [-2224, -948.6], "h": 1.25, "vers": [-2219.5, -947.2, 0.0], "focale": 32},
+  "coreopsis": {"de": [-2212, -947.5], "h": 1.1, "vers": [-2209, -942, 0.2], "focale": 45}
+ },
+
+ "animaux": [
+  {"espece": "bison", "nombre": 24, "xy": [-2150, -1150], "rayon": 55, "heures": "6-20", "comportement": "broutent en avançant ; les mâles font face à 30 m", "modele": "M:bison animé"},
+  {"espece": "chien de prairie", "nombre": 60, "xy": [-2074, -1052], "rayon": 34, "heures": "8-18", "comportement": "debout sur les buttes, jappent, plongent à 25 m", "modele": "M:chien de prairie"},
+  {"espece": "cheval en liberté", "nombre": 8, "xy": [-2345, -1105], "rayon": 40, "heures": "6-20", "comportement": "broutent, curieux à 10 m puis au trot", "modele": "models:cheval_ogarigged"},
+  {"espece": "bovins du ranch", "nombre": 30, "xy": [-2230, -1160], "rayon": 40, "heures": "6-20", "comportement": "paissent dans la pâture", "modele": "M:vache"},
+  {"espece": "monarque", "nombre": 220, "xy": [-2136, -938], "rayon": 22, "hauteur": [0.8, 19], "heures": "9-18", "comportement": "en grappes sur quelques branches ; quelques-uns volent, s'envolent à 3 m", "modele": "nat_grappe_monarques et bayou:papillon (orange)"},
+  {"espece": "sturnelle", "nombre": 10, "sur": "piquets", "heures": "5-19", "comportement": "chantent perchées", "modele": "M:petit oiseau animé"},
+  {"espece": "cerf de Virginie", "nombre": 4, "xy": [-1890, -1145], "rayon": 40, "heures": "aube et soir", "modele": "bayou:cerf"},
+  {"espece": "lapin à queue blanche", "nombre": 12, "xy": [-2225, -1090], "rayon": 70, "heures": "aube et soir", "modele": "bayou:lapin"},
+  {"espece": "grenouilles", "nombre": 20, "xy": [-2096, -808], "rayon": 14, "heures": "soir et nuit", "modele": "bayou:ouaouaron"},
+  {"espece": "hirondelles", "nombre": 14, "xy": [-2096, -808], "rayon": 40, "heures": "6-19", "modele": "bayou:hirondelle"},
+  {"espece": "lucioles", "nombre": 250, "xy": [-2085, -815], "rayon": 45, "heures": "20-23", "modele": "bayou:lucioles"},
+  {"espece": "buse à queue rousse", "nombre": 2, "xy": [-2136, -938], "rayon": 180, "hauteur": [35, 80], "heures": "9-17", "modele": "bayou:buse"}
+ ],
+ "sons": [
+  {"son": "vent dans les herbes", "genre": "fond", "heures": "0-24"},
+  {"son": "butineurs", "genre": "localisé", "sur": "taches", "portee": 8, "heures": "9-19"},
+  {"son": "froissement des ailes", "genre": "localisé", "xy": [-2136, -938], "portee": 30, "heures": "9-18"},
+  {"son": "sturnelle", "genre": "ponctuel", "sur": "piquets", "portee": 150, "heures": "5-19"},
+  {"son": "sifflets de chiens de prairie", "genre": "ponctuel", "xy": [-2074, -1052], "portee": 100, "heures": "8-18"},
+  {"son": "grenouilles", "genre": "localisé", "xy": [-2096, -808], "portee": 60, "heures": "18-5"},
+  {"son": "grillons", "genre": "fond", "heures": "19-5"}
+ ]
+}
