@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_marble_bust_01",
+ "nom": "Buste en marbre 01 (copie du Garden District)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.272,
+  0.3,
+  0.515
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_marble_bust_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "buste_en_marbre_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d7ac09ab2c3b240a"
+ }
+}

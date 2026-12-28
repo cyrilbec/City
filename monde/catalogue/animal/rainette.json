@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rainette",
+ "nom": "Rainette",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.059,
+  0.067,
+  0.03
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rainette"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "2675599c2873d1cf"
+ }
+}

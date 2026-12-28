@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_foyer",
+ "nom": "Foyer de camp",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  3.489,
+  3.187,
+  0.41
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_foyer"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b75e1cc561437d3a"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_case0",
+ "nom": "Case d'ouvriers 0",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  6.578,
+  6.839,
+  5.56
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_case0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a94e74846f699fc8"
+ }
+}

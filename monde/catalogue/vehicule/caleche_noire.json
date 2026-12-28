@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "caleche_noire",
+ "nom": "Calèche noire",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.9,
+  7.357,
+  2.51
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_caleche_noire"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/vehicles.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "6400d5ef3aa1cbd1"
+ }
+}

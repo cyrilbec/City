@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "papillon_tigre",
+ "nom": "Papillon tigré",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.105,
+  0.083,
+  0.062
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_papillon_tigre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a9df8ed9434d56df"
+ }
+}

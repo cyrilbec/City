@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "colliers_rail1",
+ "nom": "Colliers de perles sur un garde-corps 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.858,
+  0.089,
+  0.522
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_colliers_rail1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "859b78ab431febca"
+ }
+}

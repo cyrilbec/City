@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "plaque_histo0",
+ "nom": "Plaque historique en bronze 0",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.46,
+  0.026,
+  0.34
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_plaque_histo0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "6dbed6fc1fe19b1e"
+ }
+}

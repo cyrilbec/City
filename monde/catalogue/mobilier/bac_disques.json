@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_disques",
+ "nom": "Bac de disques d'occasion",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.24,
+  0.575,
+  1.02
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_disques"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "989d59e05582d0af"
+ }
+}

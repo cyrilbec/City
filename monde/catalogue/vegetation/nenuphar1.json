@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "nenuphar1",
+ "nom": "Nénuphar 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.238,
+  0.24,
+  0.012
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_nenuphar1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0faafbbf691928e4"
+ }
+}

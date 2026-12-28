@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_arcades_vegetation",
+ "nom": "Jardin du manoir aux arcades, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  27.456,
+  23.85,
+  5.792
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_arcades_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "147c2bf1aa2d0b75"
+ }
+}

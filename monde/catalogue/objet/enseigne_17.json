@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "enseigne_17",
+ "nom": "Enseigne « Praline Queen »",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.052,
+  1.281,
+  1.207
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_enseigne_17"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/signs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "ffa2a5dd97d7e13d"
+ }
+}

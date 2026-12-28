@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "lierre_haut0",
+ "nom": "Lierre retombant du haut d'un mur 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.481,
+  0.125,
+  2.296
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_lierre_haut0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "fc94019cba474f39"
+ }
+}

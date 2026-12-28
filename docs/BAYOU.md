@@ -119,7 +119,9 @@ blender -b --factory-startup -P tools/bayou_export.py -- --maquette <bayou.blend
 python tools/bayou_sons.py                       # sons de synthèse -> assets/sons/bayou
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou.py -AllowCommandletRendering     # VC_BAYOU=donnees,sons,materiaux,maillages,niveau ; VC_BAYOU_MAILLES=nom,nom
 ```
-La maquette assemblée vient de `tools/bayou_blender.py`. Le niveau ne contient que le sol, l'eau, les maisons, les lieux et la lumière. Les plantes, les bêtes, les lampes, les nappes de brume et la barque sont posées au démarrage par le plugin **VCBayou**, d'après `Data/bayou` : changer le semis ne demande donc pas de refaire le niveau.
+La maquette assemblée vient de `tools/bayou_blender.py`. Le niveau ne contient que le sol, l'eau, les maisons, les lieux et la lumière. Les plantes, les bêtes, les lampes, les nappes de brume et la barque sont posées au démarrage par le plugin **VCBayou** (sur la base commune `VCMonde`), d'après la fiche `monde/zones/10_bayou/village.json` et ses binaires `village/`, copiés dans `Data/secteurs/bayou` : changer le semis ne demande donc pas de refaire le niveau.
+
+**Données** : l'étape `donnees` de `bayou.py` (4 s) range le plan, le semis et les ajouts dans `out/secteurs/bayou/`, puis `tools/bayou_secteur.py` et `tools/secteurs.py` écrivent la fiche. C'est là que se calculent les racines, les champignons et `obstacles.bin` (troncs, branches, plantes hautes, couvert des arbres). La faune du village (`vie.faune`) se corrige à la main dans la fiche : l'atelier la garde. Règles d'affichage : `monde/commun/regles_pose.json`.
 
 **Commandes** : F monter dans la barque ou en descendre (à un ponton ou une rive) ; Z Q S D ou la manette pour conduire, Maj plus vite ; T avance l'heure ; N ou « Moment » dans le menu passe du jour à la nuit. Une heure de bayou dure 90 s (`vc.bayou.heure.vitesse`, 0 : arrêtée ; `vc.bayou.heure 18.2` : aller à cette heure). La météo du menu marche aussi ici.
 
@@ -138,12 +140,12 @@ python tools/bayou_plan.py                       # appelle tools/bayou_rituel_pl
 blender -b --factory-startup -P tools/bayou_rituel.py                    # décor -> out/bayou/ue/fbx/rite_*.fbx (--seul, --apercu image.png)
 python tools/bayou_rituel_sons.py                # assets/sons/bayou/rite_tambours.wav, rite_feu.wav
 blender -b --factory-startup -P tools/bayou_export.py -- --maquette <bayou.blend> --lots terrain --seul sol
-python unreal/scripts/bayou_rituel.py            # données -> Data/bayou (plan, semis, rituel.json)
+python unreal/scripts/bayou_rituel.py            # données -> fiche du bayou (plan, semis, rituel)
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou.py ...          # VC_BAYOU=maillages VC_BAYOU_MAILLES=sol_4_5,sol_5_5
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou_rituel.py ...   # matériaux, MPC_Rite, maillages, sons, carte d'eau
 ```
 
-Tout est posé au démarrage par `VCRituel.cpp` (plugin VCBayou, actif dans L_Bayou seulement), d'après `Data/bayou/rituel.json` ; le niveau n'est pas modifié. `vc.rite 0` cache le rite (mesure du coût).
+Tout est posé au démarrage par `VCRituel.cpp` (plugin VCBayou, actif dans L_Bayou seulement), d'après « propre.rituel » de la fiche du bayou ; le niveau n'est pas modifié. `vc.rite 0` cache le rite (mesure du coût).
 - **Horaire** : 19 h 30 à 5 h, avec fondu (feu, bougies, puis les participants un à un). De jour : cendres, bougies éteintes, craie à demi effacée, personne.
 - **Participants** : passants MetaHuman reteints en blanc, jupes, foulards et ceintures fixés aux os ; 12 danseurs en ronde décalée, 3 tambourinaires, la mambo.
 - **Approche** : à moins de 13 m, les tambours se taisent et les têtes se tournent vers Camille ; le rite reprend si elle s'éloigne (plus de 19 m) ou reste immobile une vingtaine de secondes.
@@ -197,7 +199,7 @@ Nouveaux : fonds `bayou_aube_0` et `bayou_eau_0`, pas sur herbe et sur bois, cou
 - `tools/bayou_degage.py` (appelé par `bayou_plan.py` et l'étape `donnees`) retire troncs et plantes pris dans les constructions et en sort les bêtes, d'après `tools/bayou_emprises.npz` (à refaire après un changement de construction : `verif_collisions_bayou.py -- --emprises`).
 - Contrôle : `blender -b --factory-startup --python-exit-code 1 -P tools/verif_collisions_bayou.py` (code 1 s'il reste un cas).
 - Troncs et arbres à terre : capsules du greffon (`UVCBayouSousSysteme::PoserPieds`). Meubles (`village_decor0..2`) : collision complexe, sauf les matières de `SANS_COLLISION` (`unreal/scripts/bayou.py`).
-- Branches basses des chênes : disques lus dans `Data/bayou/branches.json` (refaire avec `blender -b --factory-startup -P tools/bayou_branches.py` si les maillages `chene*` changent) ; seules celles entre genoux et front reçoivent une capsule. Les arbres d'`ajouts.json` n'en ont pas.
+- Branches basses des chênes : disques de `tools/bayou_branches.json`, posés par `tools/bayou_secteur.py` (refaire avec `blender -b --factory-startup -P tools/bayou_branches.py` si les maillages `chene*` changent) ; seules celles entre genoux et front reçoivent une capsule. Les arbres ajoutés à la main (`ajouts`) n'en ont pas.
 
 ## Scènes animées (24/12)
 

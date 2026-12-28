@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_cuves",
+ "nom": "Cuves de la sucrerie",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  10.6,
+  2.3,
+  1.28
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_cuves"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d2b9a4fd60899457"
+ }
+}

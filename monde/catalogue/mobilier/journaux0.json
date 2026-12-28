@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "journaux0",
+ "nom": "Distributeur de journaux gratuits 0",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.4,
+  0.388,
+  1.2
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_journaux0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "aa47d3721e327877"
+ }
+}

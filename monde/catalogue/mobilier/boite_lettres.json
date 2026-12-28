@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "boite_lettres",
+ "nom": "Boîte aux lettres en fonte",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.35,
+  0.13,
+  0.235
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_boite_lettres"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "674624d42eb3d9c3"
+ }
+}

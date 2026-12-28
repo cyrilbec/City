@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_ponton",
+ "nom": "Rite des tambours, ponton",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  1.617,
+  4.754,
+  2.771
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_ponton"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "77edd9d087966ae9"
+ }
+}

@@ -54,8 +54,8 @@ Essayer : `UnrealEditor.exe <projet>/unreal/VieuxCarre/VieuxCarre.uproject /Game
 sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, alligator sur sa berge).
 
 - Code : `VCFaune.cpp` (greffon `VCBayou`, niveau `L_Bayou` seulement : rien n'est posé dans le niveau). Il lit
-  `unreal/VieuxCarre/Data/bayou/faune.json` (qui, où, volume) et le référentiel (`data/faune/`, sinon `Data/bayou/faune/`).
-- Revenir en arrière : lancer avec `-VCFauneNon`, ou la commande `vc.faune 0`, ou retirer `Data/bayou/faune.json`.
+  « vie.faune » de `monde/zones/10_bayou/village.json` (qui, où, volume ; puis `python tools/secteurs.py publier`) et le référentiel (`data/faune/`, sinon `Data/bayou/faune/`).
+- Revenir en arrière : lancer avec `-VCFauneNon`, ou la commande `vc.faune 0`, ou retirer « faune » de la fiche.
   `vc.faune.volume`, `vc.faune.journal 1`, `vc.faune.ordre <bête> <envol|clip:nom|...>`.
 - Réimporter (session Unreal) : `VC_FAUNE=poule` (ou rien pour les quatre, `aucune` pour les seuls sons), `VC_FORCE=1`, puis
   `UnrealEditor-Cmd.exe <projet> -run=pythonscript -script=<racine>/unreal/scripts/faune_import.py`.

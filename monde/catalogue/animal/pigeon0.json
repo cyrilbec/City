@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "pigeon0",
+ "nom": "Pigeon debout",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.156,
+  0.397,
+  0.307
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pigeon0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "962327a389a897fe"
+ }
+}

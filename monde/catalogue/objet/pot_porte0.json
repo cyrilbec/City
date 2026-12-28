@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "pot_porte0",
+ "nom": "Pot fleuri de pas de porte 0",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.5,
+  0.493,
+  1.046
+ ],
+ "matiere": "ceramique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pot_porte0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4983bd71989a4226"
+ }
+}

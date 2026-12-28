@@ -4,25 +4,30 @@
     VC_MONTAGNE=materiaux,maillages,sons,niveau (défaut : tout) ; VC_MONTAGNE_MAILLES=préfixe,préfixe : réimporter ceux-là ; VC_FORCER_MAT=1 (ou M_MSol,...) : refaire les maîtres.
 
 Incrémental : un maillage n'est réimporté que si son FBX a changé (out/montagne/ue/importes.json). Ne touche à rien hors de /Game/Montagne.
-Le décor, la forêt, la vie et les collisions des arbres ne sont pas dans le niveau : le plugin VCMontagne les pose d'après Data/montagne.
+Le décor, la forêt, la vie et les collisions des arbres ne sont pas dans le niveau : le plugin VCMontagne les pose d'après la fiche du secteur
+(Data/secteurs/montagne.json et ses fichiers binaires ; tools/commun/secteur.py).
 Les matières lisent la position « dans le plan du quartier » (repere_zone.py, collection MPC_Montagne) : le quartier peut être déplacé et tourné.
-Les lieux et altitudes du sol (seuil du moulin, gorge, lac) viennent de « matiere_sol » de Data/montagne/montagne.json, sinon de SOL."""
+Les lieux et altitudes du sol (seuil du moulin, gorge, lac) viennent de « matiere_sol » de la fiche du secteur, sinon de SOL."""
 import json
 import math
 import os
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 import unreal
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+sys.path.append(str(RACINE / "tools"))                      # append : tools/ a des noms qui sont aussi ici (sons.py)
+from commun import secteur  # noqa: E402
+import import_maillage as IM  # noqa: E402
+import graphe_mat  # noqa: E402
+from graphe_mat import ECHECS, Graphe, X, fini  # noqa: E402
 from repere_zone import Repere  # noqa: E402
 
 UE = RACINE / "out" / "montagne" / "ue"
-DATA = RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne"
 JEU, MAT, TEX, SM = "/Game/Montagne", "/Game/Montagne/Materiaux", "/Game/Montagne/Textures", "/Game/Montagne/Maillages"
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
 SMO = unreal.MaterialShadingModel
@@ -30,7 +35,7 @@ ENV = os.environ
 PLUIE = "/Game/Meteo/MPC_Meteo"
 VILLE = "/Game/Ville/Materiaux/MPC_Ville"
 MPC = f"{MAT}/MPC_Montagne"                                 # place du quartier (identité sur sa carte ; VCMontagne l'écrit dans la grande carte)
-# lieux et altitudes du plan lus par la matière du sol (m, degrés, sens direct) ; remplacés par « matiere_sol » de montagne.json
+# lieux et altitudes du plan lus par la matière du sol (m, degrés, sens direct) ; remplacés par « matiere_sol » de la fiche
 SOL = dict(bief=dict(x=-548.0, y=-20.0, cap=0.0, amont=54.3, aval=51.5),                    # le seuil du moulin et ses deux niveaux d'eau
            gorge=dict(x=430.0, y=252.0, cap=0.0, rayon=52.0, coeur=26.0, etirement=(.8, 1.0), z_max=52.0),
            altitudes=dict(lac=0.0, resineux=220.0, denude=140.0))
@@ -69,26 +74,7 @@ def photos(**dossiers):
 
 
 # ------------------------------------------------------------------ outils de graphe
-def nouveau(nom, **props):
-    ch = f"{MAT}/{nom}"
-    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
-    # d'abord le modèle par défaut : une eau « Single Layer Water » qu'on refait serait recompilée sans sa sortie et déclarée en échec
-    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
-    MEL.delete_all_material_expressions(m)
-    for k, v in props.items():
-        m.set_editor_property(k, v)
-    return m, Graphe(m)
-
-
-def fini(m, usages=True):
-    for k in (("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels") if usages is True else ("used_with_instanced_static_meshes",) if usages else ()):
-        try:
-            m.set_editor_property(k, True)
-        except Exception as e:
-            log("usage non posé :", k, str(e)[:80])
-    MEL.recompile_material(m)
-    EAL.save_loaded_asset(m)
-    return m
+nouveau = partial(graphe_mat.nouveau, MAT)
 
 
 def pluie(g):
@@ -366,7 +352,7 @@ return saturate((n-.32)*2.4)*saturate(1-v*1.05)*saturate(1-abs(U.x-.5)*1.7);""",
     g.sortie("emis", g.lerp((1.0, .18, .02), (1.0, .62, .15), a) * a * g.sp("Eclat", 22.))
     g.sortie("wpo", R.vers_monde(g.custom(BRUIT + "float k=U.y; return float3((s.n(float2(T*3+WP.x, WP.y*.1))-.5)*7, (s.n(float2(T*3.7, WP.x*.1+WP.y))-.5)*7, (s.n(float2(T*6,WP.x*.3))-.5)*9)*k;",
                                           dict(U=uv, T=T, WP=WP), 3, "danse")))
-    return fini(m, "copies")
+    return fini(m, ("used_with_instanced_static_meshes",))
 
 
 def maitre_vitre():
@@ -626,7 +612,7 @@ return float2(saturate(al), saturate(a*1.15+V.g*.3));""", dict(U=U, T=T, V=vc, T
     g.sortie("rug", .4)
     g.sortie("specular", .35)
     g.sortie("emis", g.k_((.55, .65, .75)) * k.r * g.lerp(1.0, .04, nuit(g)) * g.sp("Lueur", .28))
-    return fini(m, "copies")
+    return fini(m, ("used_with_instanced_static_meshes",))
 
 
 def maitre_mousse():
@@ -651,7 +637,7 @@ return float2(saturate(al), saturate(mo));""", dict(U=U, T=T, V=vc, WP=WP), 2, "
     g.sortie("rug", .55)
     g.sortie("specular", .3)
     g.sortie("emis", g.k_((.55, .65, .72)) * k.r * g.lerp(1.0, .04, nuit(g)) * .03)
-    return fini(m, "copies")
+    return fini(m, ("used_with_instanced_static_meshes",))
 
 
 def maitre_embrun():
@@ -663,7 +649,7 @@ def maitre_embrun():
     df = g.n(unreal.MaterialExpressionDepthFade, fade_distance_default=120.)
     g.sortie("opacite", a * g.sp("Opacite", .095) * X(g, df))
     g.sortie("emis", g.lerp((.62, .70, .80), (.03, .045, .08), nuit(g)) * g.sp("Lueur", 1.3))
-    return fini(m, "copies")
+    return fini(m, ("used_with_instanced_static_meshes",))
 
 
 def maitre_morte():
@@ -698,7 +684,7 @@ def maitre_fumee():
     op = g.n(unreal.MaterialExpressionPerInstanceCustomData, const_default_value=0.0, data_index=0)
     g.sortie("opacite", a * X(g, op) * g.sp("Opacite", .30) * X(g, df))
     g.sortie("emis", g.lerp((.60, .62, .66), (.016, .020, .032), nuit(g)) * g.sp("Lueur", 1.0))
-    return fini(m, "copies")
+    return fini(m, ("used_with_instanced_static_meshes",))
 
 
 MAITRES = dict(mousse=("M_MMousse", maitre_mousse), morte=("M_MMorte", maitre_morte), fumee=("M_MFumee", maitre_fumee), sol=("M_MSol", maitre_sol), tex=("M_MTex", maitre_tex), uni=("M_MUni", maitre_uni), flamme=("M_MFlamme", maitre_flamme), vitre=("M_MVitre", maitre_vitre),
@@ -718,8 +704,7 @@ def materiaux():
     L = json.load(open(UE / "matieres.json", encoding="utf-8"))["matieres"]
     L["mt_embrun"] = dict(genre="embrun")
     L["mt_fumee"] = dict(genre="fumee")
-    f = DATA / "montagne.json"
-    sol = reglages_sol(json.load(open(f, encoding="utf-8")).get("matiere_sol", {}) if f.exists() else {})
+    sol = reglages_sol(secteur.plat("montagne").get("matiere_sol", {}) if secteur.fichier("montagne").exists() else {})
     for n, d in L.items():
         ch = f"{MAT}/MI_{n}"
         mi = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(f"MI_{n}", MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
@@ -767,9 +752,6 @@ COUVERT = ("mt_touffe", "mt_herbe", "mt_fleurs", "mt_jonc", "mt_feuilles", "mt_f
 
 
 def maillages():
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     if EAL.does_asset_exist(f"{SM}/SM_mt_eau_torrent") and not (UE / "fbx" / "mt_eau_torrent.fbx").exists():          # remplacé par des tronçons
         EAL.delete_asset(f"{SM}/SM_mt_eau_torrent")
     marque = UE / "importes.json"
@@ -784,19 +766,8 @@ def maillages():
             fs.append((f, sig))
     log(len(fs), "maillages à importer")
     for i in range(0, len(fs), 10):
-        L = []
-        for f, _ in fs[i:i + 10]:
-            if EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
-                if f.stem.startswith(("mt_sol_", "mt_eau")) and f.stem != "mt_eau_torrent":
-                    esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")          # dans le niveau : réimportés en place
-                else:
-                    EAL.delete_asset(f"{SM}/SM_{f.stem}")
-            t = unreal.AssetImportTask()
-            for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True,
-                             factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
-                setattr(t, k, v)
-            L.append(t)
-        AT.import_asset_tasks(L)
+        # sols et eaux restent dans le niveau : réimportés en place, le reste est refait à neuf
+        IM.importe([(f, SM, "SM_" + f.stem) for f, _ in fs[i:i + 10]], lambda n: n.startswith(("SM_mt_sol_", "SM_mt_eau")) and n != "SM_mt_eau_torrent")
         for f, sig in fs[i:i + 10]:
             if regle_maillage(f.stem):
                 vus[f.stem] = sig
@@ -907,7 +878,7 @@ def niveau():
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         n += 1
     n += alentours(eas)
-    q = json.load(open(DATA / "montagne.json", encoding="utf-8"))["depart"]
+    q = secteur.plat("montagne")["depart"]
     ps = eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(q["p"][0] * 100, -q["p"][1] * 100, q["p"][2] * 100), unreal.Rotator(0, 0, -q["cap"]))
     ps.set_actor_label("Depart")
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

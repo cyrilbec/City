@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_vat",
+ "nom": "Drapeau du Vatican",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.237,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_vat"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b0b8d6294a6917e1"
+ }
+}

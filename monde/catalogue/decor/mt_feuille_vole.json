@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_feuille_vole",
+ "nom": "Feuille morte qui vole",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.122,
+  0.088,
+  0.057
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_feuille_vole"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "033f7fd6f1c65bb9"
+ }
+}

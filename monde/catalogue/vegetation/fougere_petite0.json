@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fougere_petite0",
+ "nom": "Petite fougère de fissure 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.47,
+  0.377,
+  0.13
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_fougere_petite0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "764fe8bf5035bbb9"
+ }
+}

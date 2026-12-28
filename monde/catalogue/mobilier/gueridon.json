@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gueridon",
+ "nom": "Guéridon de bistrot",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.716,
+  0.716,
+  0.731
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_gueridon"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b379c8916e2fcad6"
+ }
+}

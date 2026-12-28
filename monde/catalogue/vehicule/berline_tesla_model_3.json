@@ -15,6 +15,9 @@
   "tesla",
   "car_compact"
  ],
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_compact"
+ },
  "source": {
   "genre": "externe",
   "auteur": "wintrez",

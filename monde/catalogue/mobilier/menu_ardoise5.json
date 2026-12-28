@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "menu_ardoise5",
+ "nom": "Chevalet à ardoises écrites 5",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.58,
+  0.588,
+  1.01
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_menu_ardoise5"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "1ac373dc8d1a16ef"
+ }
+}

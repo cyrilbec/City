@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_dining_table",
+ "nom": "Table de salle à manger (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.256,
+  1.39,
+  0.877
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_dining_table"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "table_de_salle_a_manger"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3b8ac9c365afbff2"
+ }
+}

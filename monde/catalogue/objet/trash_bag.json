@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "trash_bag",
+ "nom": "Sac-poubelle de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.57,
+  0.5,
+  0.62
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_trash_bag"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "sac_poubelle"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "afd479691b45583a"
+ }
+}

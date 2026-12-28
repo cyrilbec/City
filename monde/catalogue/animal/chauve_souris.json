@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chauve_souris",
+ "nom": "Chauve-souris",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.104,
+  0.398,
+  0.044
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_chauve_souris"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3b60ea091cfb8639"
+ }
+}

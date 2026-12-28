@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "caleche_bleue",
+ "nom": "Calèche bleue",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.9,
+  7.357,
+  2.51
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_caleche_bleue"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/vehicles.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "19f3770c3a4e0a78"
+ }
+}

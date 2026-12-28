@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_galerie_vegetation",
+ "nom": "Villa à galerie, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  17.753,
+  26.402,
+  9.062
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_galerie_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "52724d040d0ee293"
+ }
+}

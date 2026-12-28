@@ -21,6 +21,10 @@
 	],
 	"Plugins": [
 		{
+			"Name": "VCMonde",
+			"Enabled": true
+		},
+		{
 			"Name": "VCMeteo",
 			"Enabled": true
 		}

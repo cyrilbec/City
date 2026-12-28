@@ -18,9 +18,13 @@ import json
 import math
 import os
 import re
+import sys
 from pathlib import Path
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from import_maillage import options_fbx  # noqa: E402
 
 PROJET = Path(unreal.Paths.project_dir())
 RACINE = PROJET.parent.parent
@@ -211,20 +215,6 @@ def instance(nom, q):
 
 # ------------------------------------------------------------------ maillages
 
-def options(un_seul):
-    """Mêmes règles que `importer.options_fbx` (recopiées : importer.py lance toute la ville dès qu'on l'importe)."""
-    ui = unreal.FbxImportUI()
-    for k, v in (("import_mesh", True), ("import_textures", False), ("import_materials", False), ("import_as_skeletal", False), ("import_animations", False),
-                 ("automated_import_should_detect_type", False), ("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)):
-        ui.set_editor_property(k, v)
-    for k, v in (("build_nanite", True), ("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE), ("generate_lightmap_u_vs", False),
-                 ("auto_generate_collision", False), ("combine_meshes", un_seul), ("convert_scene", True), ("convert_scene_unit", True), ("force_front_x_axis", False),
-                 ("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS), ("remove_degenerates", True),
-                 ("build_reversed_index_buffer", False), ("import_uniform_scale", 1.0)):
-        ui.static_mesh_import_data.set_editor_property(k, v)
-    return ui
-
-
 def importe(fbx, dossier, nom=None):
     t = unreal.AssetImportTask()
     t.filename = str(fbx)
@@ -234,7 +224,7 @@ def importe(fbx, dossier, nom=None):
     t.automated, t.save = True, False
     t.replace_existing = t.replace_existing_settings = True
     t.factory = unreal.FbxFactory()
-    t.options = options(nom is not None)
+    t.options = options_fbx(nom is not None)
     AT.import_asset_tasks([t])
     return [o for o in t.get_objects() if isinstance(o, unreal.StaticMesh)]
 

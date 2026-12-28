@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "utility_box",
+ "nom": "Coffret électrique de rue",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.52,
+  0.432,
+  1.12
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_utility_box"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "coffret_electrique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "65d1bc2e26fd2cc8"
+ }
+}

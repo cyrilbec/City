@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_porte",
+ "nom": "Vantail de porte du Garden District",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  1.35,
+  0.258,
+  2.9
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_porte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "81e77e29129c78ba"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "couvert4",
+ "nom": "Couvert de guéridon 4",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.502,
+  0.358,
+  0.236
+ ],
+ "matiere": "ceramique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_couvert4"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0a6cbf9d735390b7"
+ }
+}

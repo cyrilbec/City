@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_paroi_loin",
+ "nom": "Paroi rocheuse lointaine",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  14.861,
+  11.482,
+  10.692
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_paroi_loin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "pan_de_rocher_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a5667b66e3fd16e0"
+ }
+}

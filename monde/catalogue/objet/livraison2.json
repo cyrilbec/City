@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "livraison2",
+ "nom": "Livraison : fûts de bière et bidon",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.844,
+  0.444,
+  0.69
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_livraison2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b541592948c4e74d"
+ }
+}

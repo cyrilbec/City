@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_int_manoir_italien",
+ "nom": "Intérieur du manoir italien",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.64,
+  11.14,
+  8.12
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_int_manoir_italien"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d49985225b1f53b2"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_boite2",
+ "nom": "Boîte aux lettres de la route 2",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.239,
+  0.48,
+  1.641
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_boite2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ca384c298eb3582d"
+ }
+}

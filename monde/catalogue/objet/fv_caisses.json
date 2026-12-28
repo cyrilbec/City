@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_caisses",
+ "nom": "Caisses empilées",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.351,
+  0.721,
+  0.89
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_caisses"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "eb94116962ab160f"
+ }
+}

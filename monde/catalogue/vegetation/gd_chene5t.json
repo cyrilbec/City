@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "id": "gd_chene5t",
+ "nom": "Chêne taillé de l'avenue 5",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  20.158,
+  19.795,
+  17.962
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_chene5t"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_abords.py",
+  "derive_de": [
+   "chene5"
+  ]
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3a8273a3d9f04263"
+ }
+}

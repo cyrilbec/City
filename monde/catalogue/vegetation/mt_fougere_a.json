@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_fougere_a",
+ "nom": "Fougères des monts a",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.223,
+  1.325,
+  0.492
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_fougere_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "fougere_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "24dca4203151cdb1"
+ }
+}

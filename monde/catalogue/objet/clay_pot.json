@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "clay_pot",
+ "nom": "Pot en terre cuite de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.266,
+  0.264,
+  0.222
+ ],
+ "matiere": "ceramique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_clay_pot"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "pot_de_terre_cuite"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "310f21c7b2f1b1a5"
+ }
+}

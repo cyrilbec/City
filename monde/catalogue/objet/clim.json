@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "clim",
+ "nom": "Climatiseur posé au sol",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.8,
+  0.374,
+  0.928
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_clim"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "climatiseur_exterieur"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "2ab8846092e193fe"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_mg",
+ "nom": "Drapeau du Mardi gras",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.236,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_mg"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "07960023cd42ddad"
+ }
+}

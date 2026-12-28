@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "interphone",
+ "nom": "Interphone de porte",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.11,
+  0.028,
+  0.22
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_interphone"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "77025861751718ba"
+ }
+}

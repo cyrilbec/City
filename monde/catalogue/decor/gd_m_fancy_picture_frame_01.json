@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_fancy_picture_frame_01",
+ "nom": "Cadre ouvragé 01 (copie du Garden District)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.603,
+  0.02,
+  0.464
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_fancy_picture_frame_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "cadre_ouvrage_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "49890e4a2b5ffded"
+ }
+}

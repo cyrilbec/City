@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mousse_coussin",
+ "nom": "Coussinets de mousse",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.158,
+  0.122,
+  0.064
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_mousse_coussin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "70eda6174735d9d7"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rideau_galerie",
+ "nom": "Rideau de galerie noué",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.62,
+  0.11,
+  2.639
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_rideau_galerie"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "487fca18b787be95"
+ }
+}

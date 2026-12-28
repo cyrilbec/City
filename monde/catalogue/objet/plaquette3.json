@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "plaquette3",
+ "nom": "Petite plaque de façade 3",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.3,
+  0.009,
+  0.15
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_plaquette3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0dc376462c528641"
+ }
+}

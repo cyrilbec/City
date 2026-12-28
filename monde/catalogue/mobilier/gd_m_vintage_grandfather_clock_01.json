@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_vintage_grandfather_clock_01",
+ "nom": "Horloge comtoise ancienne 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.626,
+  0.427,
+  2.191
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_vintage_grandfather_clock_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "horloge_comtoise_ancienne_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d759291a9dbd42dc"
+ }
+}

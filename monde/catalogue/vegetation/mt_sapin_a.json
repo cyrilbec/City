@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_sapin_a",
+ "nom": "Sapin des monts a",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  7.026,
+  6.793,
+  19.096
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_sapin_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "sapin_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "005b276448f51654"
+ }
+}

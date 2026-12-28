@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_maison_tourelle",
+ "nom": "Maison à la tourelle",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  14.438,
+  15.409,
+  14.45
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_maison_tourelle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "50c50a368d3fa2d2"
+ }
+}

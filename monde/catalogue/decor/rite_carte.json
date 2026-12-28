@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "rite_carte",
+ "nom": "Rite des tambours, plan des voiles et de la fumée",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.0,
+  0.0,
+  1.0
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_carte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7c1473530f41ef45"
+ }
+}

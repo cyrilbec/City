@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_monde_jardins_o",
+ "nom": "Bords du Garden District, jardins côté ouest",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  52.051,
+  178.878,
+  1.416
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_monde_jardins_o"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_bords.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "8d72ab411db9c133"
+ }
+}

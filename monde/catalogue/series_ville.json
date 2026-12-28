@@ -1,0 +1,177 @@
+{
+ "note": "Modules du Vieux Carré qui n'ont pas de fiche : pièces de bâtiment en série et poses de personnages. « motif » : expression régulière sur le nom du maillage /Game/Ville/Modules/SM_<nom>.",
+ "series": [
+  {
+   "id": "vitrages",
+   "motif": ".+__verre",
+   "nombre": 62,
+   "raison": "vitrages d'un autre module, séparés pour que le reste garde Nanite ; posés aux mêmes places que lui",
+   "fabrique": "blender/export_unreal.py"
+  },
+  {
+   "id": "passants_en_marche",
+   "motif": "marche_\\d+_\\d+",
+   "nombre": 156,
+   "raison": "pose figée d'un passant : un personnage, pas un objet ; tirée au sort par la vie de rue",
+   "fabrique": "blender/people.py"
+  },
+  {
+   "id": "passants_debout",
+   "motif": "debout_\\d+_\\d+",
+   "nombre": 117,
+   "raison": "pose figée d'un passant : un personnage, pas un objet ; tirée au sort par la vie de rue",
+   "fabrique": "blender/people.py"
+  },
+  {
+   "id": "passants_assis",
+   "motif": "assis_\\d+_\\d+",
+   "nombre": 76,
+   "raison": "pose figée d'un passant : un personnage, pas un objet ; tirée au sort par la vie de rue",
+   "fabrique": "blender/people.py"
+  },
+  {
+   "id": "personnes_de_metier",
+   "motif": "pro_[a-z_]+_\\d+",
+   "nombre": 4,
+   "raison": "pose figée d'une personne de métier, mise en scène par la vie de rue",
+   "fabrique": "blender/people.py"
+  },
+  {
+   "id": "fenetres_a_la_francaise",
+   "motif": "win_french_[0-9_]+_(closed|none|open\\d*)",
+   "nombre": 111,
+   "raison": "pièce de façade à la mesure d'une baie (largeur, hauteur, état des volets), posée par l'assemblage des bâtiments",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "fenetres_a_guillotine",
+   "motif": "win_sash_[0-9_]+_(closed|none|open\\d*)",
+   "nombre": 72,
+   "raison": "pièce de façade à la mesure d'une baie (largeur, hauteur, état des volets), posée par l'assemblage des bâtiments",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "fenetres_a_battants",
+   "motif": "win_casement_[0-9_]+_(closed|none|open\\d*)",
+   "nombre": 1,
+   "raison": "pièce de façade à la mesure d'une baie (largeur, hauteur, état des volets), posée par l'assemblage des bâtiments",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "portes_fenetres_de_galerie",
+   "motif": "porte_fenetre_[0-9_]+_open\\d*",
+   "nombre": 10,
+   "raison": "pièce de façade à la mesure d'une baie (largeur, hauteur, état des volets), posée par l'assemblage des bâtiments",
+   "fabrique": "blender/ouvertures.py"
+  },
+  {
+   "id": "portes",
+   "motif": "(door|arch_door)(_ouverte|_panneaux|_persiennes|_vitree)?|carriageway",
+   "nombre": 8,
+   "raison": "porte ou passage cocher à la mesure d'une baie (variantes de blender/ouvertures.py comprises)",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "devantures_droites",
+   "motif": "shop_\\d+[bc]?",
+   "nombre": 27,
+   "raison": "devanture à la mesure d'une baie, un étalage par genre de commerce",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "devantures_cintrees",
+   "motif": "arch_shop\\d+[bc]?",
+   "nombre": 27,
+   "raison": "devanture cintrée à la mesure d'une baie, un étalage par genre de commerce",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "pieces_napoleon_house",
+   "motif": "nap_(baie|lucarne|porte)[0-9_]*|win_nap_vitrine_[0-9_]+",
+   "nombre": 5,
+   "raison": "pièce propre aux façades de la Napoleon House",
+   "fabrique": "blender/napoleon.py"
+  },
+  {
+   "id": "colonnes_de_galerie",
+   "motif": "column(_{1,2}\\d+_{1,2}\\d+)?",
+   "nombre": 83,
+   "raison": "colonne de galerie, droite (blender/modules.py) ou penchée (les nombres donnent le décalage du sommet)",
+   "fabrique": "blender/quotidien.py"
+  },
+  {
+   "id": "poteaux_de_galerie",
+   "motif": "post(_{1,2}\\d+_{1,2}\\d+)?",
+   "nombre": 25,
+   "raison": "poteau de fonte de galerie, droit (blender/modules.py) ou penché (les nombres donnent le décalage du sommet)",
+   "fabrique": "blender/quotidien.py"
+  },
+  {
+   "id": "garde_corps",
+   "motif": "rail|rail_plain",
+   "nombre": 2,
+   "raison": "travée de garde-corps d'un mètre, répétée le long des balcons",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "clotures_et_portails",
+   "motif": "fence|low_fence|gate_leaf|gate_post",
+   "nombre": 4,
+   "raison": "travée de grille, vantail ou pilier, répétés pour fermer un square",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "elements_de_batiment",
+   "motif": "chimney|dormer|dormer_arch|joist|bracket|console|frieze|store",
+   "nombre": 8,
+   "raison": "élément d'architecture (cheminée, lucarne, solive, support, frise, store de devanture de blender/commerce.py), à l'échelle du bâtiment",
+   "fabrique": "blender/modules.py"
+  },
+  {
+   "id": "numeros_de_rue",
+   "motif": "numero_\\d+",
+   "nombre": 60,
+   "raison": "plaque de numéro, une par adresse",
+   "fabrique": "blender/nature.py"
+  },
+  {
+   "id": "noms_de_rue_plaques",
+   "motif": "plaque_[A-Z]\\w+",
+   "nombre": 22,
+   "raison": "plaque de nom de rue, une par rue du plan",
+   "fabrique": "blender/signs.py"
+  },
+  {
+   "id": "noms_de_rue_carreaux",
+   "motif": "carreaux_[A-Z]\\w+",
+   "nombre": 22,
+   "raison": "nom de rue en carreaux dans le trottoir, un par rue du plan",
+   "fabrique": "blender/signs.py"
+  },
+  {
+   "id": "enseignes_pendues",
+   "motif": "pendu_\\d+_\\d+",
+   "nombre": 43,
+   "raison": "enseigne sous galerie (commerce, longueur des chaînes) accrochée au plafond d'une galerie donnée",
+   "fabrique": "blender/quotidien.py"
+  },
+  {
+   "id": "climatiseurs_de_fenetre",
+   "motif": "clim\\d+_\\d+",
+   "nombre": 8,
+   "raison": "climatiseur ajusté à une fenêtre (modèle, largeur des joues)",
+   "fabrique": "blender/quotidien.py"
+  },
+  {
+   "id": "paraboles_murales",
+   "motif": "parabole_?\\d+",
+   "nombre": 3,
+   "raison": "même parabole, une variante par orientation, posée sur un trumeau",
+   "fabrique": "blender/quotidien.py"
+  }
+ ],
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "a73db2f7319a9d80"
+ }
+}

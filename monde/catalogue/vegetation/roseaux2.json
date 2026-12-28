@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "roseaux2",
+ "nom": "Roseaux 2",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.796,
+  1.019,
+  2.311
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_roseaux2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "740a9b81055c8423"
+ }
+}

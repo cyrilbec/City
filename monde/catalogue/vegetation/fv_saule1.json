@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_saule1",
+ "nom": "Saule du fleuve 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  7.228,
+  8.283,
+  9.361
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_saule1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b23addd46d1f6425"
+ }
+}

@@ -1,7 +1,7 @@
 """Branches basses des chênes du bayou : disques à heurter, dans le repère de chaque modèle.
 
 Lit les FBX exportés (out/bayou/ue/fbx/chene*.fbx), garde le bois (matériaux « ecorce ») à moins de 3,2 m de haut hors du fût, et le résume par cases de 50 cm
-en disques (x, y, rayon, bas, haut), mètres, écrits dans unreal/VieuxCarre/Data/bayou/branches.json. Le jeu (VCBayou::PoserPieds) garde ceux qui sont entre les
+en disques (x, y, rayon, bas, haut), mètres, écrits dans tools/bayou_branches.json. Le jeu (VCBayou::PoserPieds) garde ceux qui sont entre les
 genoux et le front une fois l'arbre posé sur le sol, et y met une capsule. À relancer après un changement de modèle d'arbre :
 
     blender -b --factory-startup -P tools/bayou_branches.py
@@ -51,4 +51,4 @@ for nom, fut in FUT.items():
         D.append([round(float(c[0]), 2), round(float(c[1]), 2), round(min(max(r, .12), .34), 2), round(float(Q[:, 2].min()), 2), round(float(Q[:, 2].max()), 2)])
     res[nom] = D
     print(f"[branches] {nom} : {len(D)} disques, bois bas sur {len(P)} points")
-(RACINE / "unreal" / "VieuxCarre" / "Data" / "bayou" / "branches.json").write_text(json.dumps(res), encoding="utf-8")
+(RACINE / "tools" / "bayou_branches.json").write_text(json.dumps(res), encoding="utf-8")

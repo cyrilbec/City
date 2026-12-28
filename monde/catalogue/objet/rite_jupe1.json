@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_jupe1",
+ "nom": "Rite des tambours, jupe 1",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.194,
+  1.099,
+  0.99
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_jupe1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "97727585a68afaae"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mule",
+ "nom": "Mule d'attelage",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.714,
+  3.264,
+  2.163
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_mule"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/mule_vraie.py",
+  "derive_de": [
+   "cheval_avec_squelette"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Sans assets/, la mule est celle, calculée, de blender/vehicles.py.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "222d1f5cb5f7dab3"
+ }
+}

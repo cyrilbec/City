@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_chaume",
+ "nom": "Chaume de canne",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.852,
+  3.455,
+  0.31
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_chaume"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "36cb566f4f0214c3"
+ }
+}

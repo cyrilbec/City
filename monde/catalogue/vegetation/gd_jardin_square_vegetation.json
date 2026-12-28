@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_square_vegetation",
+ "nom": "Square du Garden District, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  70.483,
+  28.973,
+  6.855
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_square_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_salons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "5802e73a9db95af5"
+ }
+}

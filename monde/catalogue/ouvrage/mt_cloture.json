@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_cloture",
+ "nom": "Clôture à lisses fendues",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.206,
+  0.269,
+  1.504
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_cloture"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "54169c0ae8c55835"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "camera_mur",
+ "nom": "Caméra de surveillance murale",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.173,
+  0.307,
+  0.248
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_camera_mur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0de186cbd691077b"
+ }
+}

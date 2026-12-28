@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bike_rack",
+ "nom": "Arceau à vélos",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.048,
+  0.748,
+  0.872
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bike_rack"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/vehicles.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d2d7efe136a1eb9b"
+ }
+}

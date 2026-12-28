@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bike1",
+ "nom": "Bicyclette de la ville 1",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  0.764,
+  1.78,
+  1.211
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bike1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b8effb9978a46921"
+ }
+}

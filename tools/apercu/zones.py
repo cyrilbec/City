@@ -18,21 +18,24 @@ RACINE = Path(__file__).resolve().parents[2]
 CACHE = RACINE / "out" / "apercu"
 BLOCS = CACHE / "blocs"
 M5 = RACINE / "out" / "migration" / "m5_monts"
+ATELIERS = RACINE / "out" / "secteurs"                     # résultat des ateliers des quartiers (tools/secteurs.py)
+DATA = RACINE / "unreal" / "VieuxCarre" / "Data"           # n'y restent que vues.json et grille.bin
 
 ZONES = {
-    "monts": dict(titre="Monts de la Brume — nouveau quartier (grande carte)", plan=M5 / "sortie" / "plan", data=M5 / "sortie" / "Data", pose=M5 / "place.json"),
-    "monts_jeu": dict(titre="Monts de la Brume — quartier du jeu actuel", plan=RACINE / "out" / "montagne" / "plan", data=RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne", pose=None),
+    "monts": dict(titre="Monts de la Brume — nouveau quartier (grande carte)", plan=M5 / "sortie" / "plan", pose=M5 / "place.json",
+                  decor=M5 / "sortie" / "Data" / "montagne.json", vues=M5 / "sortie" / "Data" / "vues.json", inst=M5 / "sortie" / "Data" / "inst"),
+    "monts_jeu": dict(titre="Monts de la Brume — quartier du jeu actuel", plan=RACINE / "out" / "montagne" / "plan", pose=None,
+                      decor=ATELIERS / "montagne" / "plat.json", vues=DATA / "montagne" / "vues.json", inst=ATELIERS / "montagne" / "inst"),
 }
 # Les zones plates : des copies (json), des maillages posés tels quels, des boîtes de collision ; sol = grille du plan ou plat.
 FLEUVE = RACINE / "out" / "migration" / "m5_fleuve"
-GARDEN = RACINE / "unreal" / "VieuxCarre" / "Data" / "garden"
 BAYOU_UE = RACINE / "out" / "bayou" / "ue"
 BORDS = RACINE / "out" / "migration" / "m4" / "bords"
 ZONES["fleuve"] = dict(titre="Route du fleuve (quartier calé sur la carte)", genre="plate", copies=FLEUVE / "fleuve.json", terrain=FLEUVE / "terrain.npz",
-                       vues=RACINE / "unreal" / "VieuxCarre" / "Data" / "fleuve" / "vues.json", fbx=[FLEUVE / "ue" / "fbx", BAYOU_UE / "fbx"],
+                       vues=DATA / "fleuve" / "vues.json", fbx=[FLEUVE / "ue" / "fbx", BAYOU_UE / "fbx"],
                        matieres=[BAYOU_UE, FLEUVE / "ue"], fixes=("fv_route_",), eau="fv_eau",
                        sol=dict(bas=-60.0, pre=[0.78, 1.04, 0.66]), lumiere=1.5)
-ZONES["garden"] = dict(titre="Garden District et ses bords", genre="plate", copies=GARDEN / "garden.json", vues=GARDEN / "vues.json",
+ZONES["garden"] = dict(titre="Garden District et ses bords", genre="plate", copies=ATELIERS / "garden" / "plat.json", vues=DATA / "garden" / "vues.json",
                        fbx=[BAYOU_UE / "fbx"], matieres=[BAYOU_UE], bords=BORDS,
                        sol=dict(bas=-60.0, pre=[0.70, 1.02, 0.62]), lumiere=2.6, plat=dict(z=-0.55, emprise=(-440, -300, 440, 300)))
 # Les zones naturelles (tools/nature) : ce que l'import d'Unreal lit, out/zones/<nn>/ue ; sol du socle de la grande carte.
@@ -67,7 +70,7 @@ def disponible(nom):
         return (d["ue"] / "pose" / "pose.bin").exists() and (d["ue"] / "manifeste.json").exists()
     if d.get("genre") == "plate":
         return d["copies"].exists() and all(d[k].exists() for k in ("terrain",) if k in d)
-    return (d["plan"] / "terrain.npz").exists() and (d["data"] / "montagne.json").exists()
+    return (d["plan"] / "terrain.npz").exists() and d["decor"].exists()
 
 
 def creer(nom):
@@ -132,8 +135,8 @@ class Zone:
     # ------------------------------------------------------------ sources
     def fichiers(s):
         d = s.def_
-        f = [d["plan"] / n for n in ("terrain.npz", "lac.npz", "socle_8.npz")] + [d["data"] / n for n in ("montagne.json", "vues.json")]
-        f += sorted((d["data"] / "inst").glob("*.bin"))
+        f = [d["plan"] / n for n in ("terrain.npz", "lac.npz", "socle_8.npz")] + [d["decor"], d["vues"]]
+        f += sorted(d["inst"].glob("*.bin"))
         if d["pose"]:
             f.append(d["pose"])
         return [p for p in f if p.exists()]
@@ -324,7 +327,7 @@ class Zone:
     def semis(s, D):
         """{espèce: tableau (n, 8) : x, y, z, lacet (rad), échelle, teinte, inclinaison (rad), allongement}."""
         E = {}
-        for f in sorted((s.def_["data"] / "inst").glob("*.bin")):
+        for f in sorted(s.def_["inst"].glob("*.bin")):
             b = f.read_bytes()
             if len(b) % 28:
                 raise ValueError(f"{f.name} : écriture en cours")
@@ -346,8 +349,8 @@ class Zone:
         """Les sources d'une zone de montagne : terrain (T, pour compter les changements), grilles, eau, copies et le reste du manifeste."""
         d = s.def_
         T = lit_npz(d["plan"] / "terrain.npz")
-        D = lit_json(d["data"] / "montagne.json")
-        V = lit_json(d["data"] / "vues.json")["vues"]
+        D = lit_json(d["decor"])
+        V = lit_json(d["vues"])["vues"]
         pose = lit_json(d["pose"]) if d["pose"] else None
         E = s.semis(D)
         G = s.terrain(T, pose)
@@ -476,7 +479,7 @@ class Zone:
     def cohérent(s):
         """Faux tant qu'un calcul de plan semble en route (le terrain est écrit une dizaine de secondes avant le décor)."""
         d = s.def_
-        t, j = d["plan"] / "terrain.npz", d["data"] / "montagne.json"
+        t, j = d["plan"] / "terrain.npz", d["decor"]
         return t.exists() and j.exists() and j.stat().st_mtime >= t.stat().st_mtime - 0.5
 
 

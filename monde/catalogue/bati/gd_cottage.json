@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cottage",
+ "nom": "Cottage du Garden District",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  11.3,
+  12.63,
+  9.35
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cottage"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f716cea5a1d7c652"
+ }
+}

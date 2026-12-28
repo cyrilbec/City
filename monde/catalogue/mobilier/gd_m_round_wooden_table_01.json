@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_round_wooden_table_01",
+ "nom": "Table ronde en bois 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.399,
+  1.399,
+  1.005
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_round_wooden_table_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "table_ronde_en_bois_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "fd23e43795f867f0"
+ }
+}

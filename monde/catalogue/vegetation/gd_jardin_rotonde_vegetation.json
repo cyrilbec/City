@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_rotonde_vegetation",
+ "nom": "Jardin du manoir à la rotonde, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  27.19,
+  22.979,
+  5.811
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_rotonde_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4e9d881cad59b94c"
+ }
+}

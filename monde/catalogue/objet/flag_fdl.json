@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_fdl",
+ "nom": "Drapeau à fleur de lys",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.278,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_fdl"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "e4a50f07dbb0429f"
+ }
+}

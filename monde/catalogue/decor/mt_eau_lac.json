@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "mt_eau_lac",
+ "nom": "Eau du lac des monts",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  976.0,
+  760.0,
+  0.0
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_eau_lac"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b358729adf8f892f"
+ }
+}

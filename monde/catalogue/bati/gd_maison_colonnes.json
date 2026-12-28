@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_maison_colonnes",
+ "nom": "Maison à colonnes",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  15.473,
+  16.21,
+  12.95
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_maison_colonnes"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7018108a4b0b44ac"
+ }
+}

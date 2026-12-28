@@ -10,10 +10,14 @@ Un réimport de SM_mule ou d'une calèche par l'étape `meshes` (module changé 
 """
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from import_maillage import options_fbx, regle_import_statique  # noqa: E402
 
 T0 = time.time()
 PROJET = Path(unreal.Paths.project_dir())
@@ -228,21 +232,6 @@ def etape_materiau():
     return m
 
 
-def options():
-    ui = unreal.FbxImportUI()
-    regle(ui, import_mesh=True, import_textures=False, import_materials=False, import_as_skeletal=False, import_animations=False, automated_import_should_detect_type=False,
-          mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH)
-    regle_statique(ui.static_mesh_import_data)
-    return ui
-
-
-def regle_statique(sm):
-    """Mêmes réglages que importer.regle_import_statique (importer.py lance son travail à l'import : il ne peut pas servir ici)."""
-    regle(sm, build_nanite=True, vertex_color_import_option=unreal.VertexColorImportOption.REPLACE, generate_lightmap_u_vs=False, auto_generate_collision=False, combine_meshes=True, convert_scene=True,
-          convert_scene_unit=True, force_front_x_axis=False, normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS, remove_degenerates=True, build_reversed_index_buffer=False,
-          import_uniform_scale=1.0)
-
-
 def importe(nom, fbx):
     """Remplace SM_<nom> en place, avec des options d'import FBX neuves (piège V12 de docs/UNREAL.md)."""
     ch = f"{MOD}/SM_{nom}"
@@ -250,12 +239,12 @@ def importe(nom, fbx):
     if vieux is None:
         raise RuntimeError(f"{ch} absent : importer la ville d'abord")
     neuf = unreal.new_object(unreal.FbxStaticMeshImportData, outer=vieux)
-    regle_statique(neuf)
+    regle_import_statique(neuf)
     neuf.scripted_add_filename(str(fbx), 0, "")
     vieux.set_editor_property("asset_import_data", neuf)
     t = unreal.AssetImportTask()
     regle(t, filename=str(fbx), destination_path=MOD, destination_name=f"SM_{nom}", automated=True, save=False, replace_existing=True, replace_existing_settings=True, factory=unreal.FbxFactory(),
-          options=options())
+          options=options_fbx())
     AT.import_asset_tasks([t])
     return unreal.load_asset(ch)
 

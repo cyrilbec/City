@@ -18,16 +18,8 @@
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Dom/JsonObject.h"
-#include "Engine/DirectionalLight.h"
-#include "Engine/Engine.h"
-#include "Engine/ExponentialHeightFog.h"
-#include "Engine/GameViewportClient.h"
 #include "Engine/PostProcessVolume.h"
-#include "Engine/SkyLight.h"
 #include "Engine/StaticMesh.h"
-#include "Engine/StaticMeshActor.h"
-#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -42,21 +34,15 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Modules/ModuleManager.h"
-#include "RHIStats.h"
-#include "RenderTimer.h"
-#include "DynamicRHI.h"
-#include "Serialization/JsonReader.h"
-#include "Serialization/JsonSerializer.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
-#include "UnrealClient.h"
-#include "VCHabillage.h"
 #include "VCInteractionSousSysteme.h"
 #include "VCMeteo.h"
-#include "Widgets/SLeafWidget.h"
 
 IMPLEMENT_MODULE(FDefaultModuleImpl, VCBayou)
 DEFINE_LOG_CATEGORY_STATIC(LogVCBayou, Log, All);
+
+using namespace VCOutils;
 
 static TAutoConsoleVariable<float> CVarVitesse(TEXT("vc.bayou.heure.vitesse"), 90.f, TEXT("Bayou : secondes réelles pour une heure (0 : l'heure est arrêtée)."));
 static TAutoConsoleVariable<float> CVarExpo(TEXT("vc.bayou.expo"), 0.f, TEXT("Bayou : décalage d'exposition (IL)."));
@@ -69,68 +55,17 @@ namespace
 {
 	enum : uint8 { Guet, Nage, Flotte, Saute, Vol, Broute, Repos, Plane };
 	const TMap<FString, uint8> CONDUITES = { { TEXT("guet"), Guet }, { TEXT("nage"), Nage }, { TEXT("flotte"), Flotte }, { TEXT("saute"), Saute }, { TEXT("vol"), Vol }, { TEXT("broute"), Broute }, { TEXT("repos"), Repos }, { TEXT("plane"), Plane } };
-	const TCHAR* SM = TEXT("/Game/Bayou/Maillages/SM_");
 	float Lisse(float A, float B, float X) { return FMath::SmoothStep(A, B, X); }
 	float Tire(uint32 G) { G = (G ^ 61u) ^ (G >> 16); G *= 9u; G ^= G >> 4; G *= 0x27d4eb2du; G ^= G >> 15; return float(G & 0xffffffu) / 16777216.f; }
-	/** Courbe sur 24 h : couples (heure, valeur), en boucle. */
-	float Courbe(std::initializer_list<FVector2f> K, float H)
-	{
-		const FVector2f* A = K.end() - 1; float HA = A->X - 24.f;
-		for (const FVector2f& B : K)
-		{
-			if (H <= B.X) return FMath::Lerp(A->Y, B.Y, Lisse(0.f, 1.f, (H - HA) / FMath::Max(0.01f, B.X - HA)));
-			A = &B; HA = B.X;
-		}
-		return FMath::Lerp(A->Y, K.begin()->Y, Lisse(0.f, 1.f, (H - HA) / FMath::Max(0.01f, K.begin()->X + 24.f - HA)));
-	}
-	TSharedPtr<FJsonObject> Json(const FString& F)
-	{
-		FString S; TSharedPtr<FJsonObject> O;
-		if (FFileHelper::LoadFileToString(S, *F)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), O);
-		return O;
-	}
-	FVector V3(const TArray<TSharedPtr<FJsonValue>>& A) { return FVector(A[0]->AsNumber(), A[1]->AsNumber(), A.Num() > 2 ? A[2]->AsNumber() : 0.0); }
-
-	class SVCBayouEcran : public SLeafWidget
-	{
-	public:
-		SLATE_BEGIN_ARGS(SVCBayouEcran) {}
-		SLATE_END_ARGS()
-		void Construct(const FArguments&, UVCBayouSousSysteme* S) { Moi = S; SetVisibility(EVisibility::HitTestInvisible); FVCHabillage::Obtenir().Charger(); }
-		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
-		virtual bool ComputeVolatility() const override { return true; }
-		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& L, int32 C, const FWidgetStyle&, bool) const override
-		{
-			const UVCBayouSousSysteme* S = Moi.Get();
-			if (!S) return C;
-			// cinématique ou dialogue (la vue n'est plus celle du personnage) : ni titre de lieu ni aide de la barque
-			if (!S->VueDuJoueur()) return C;
-			if (const float A = S->TitreAlpha(); A > 0.01f)
-			{
-				FVCToile T(G, L, C, A);
-				const float X = T.Largeur() * 0.5f;
-				T.Texte(S->Titre, X + 2, 212, 52, FLinearColor(0, 0, 0, 0.75f), 0.5f); T.Suivante();
-				T.Texte(S->Titre, X, 210, 52, VCCouleur::Creme, 0.5f);
-				T.Texte(S->SousTitre, X + 1.5f, 285.5f, 24, FLinearColor(0, 0, 0, 0.8f), 0.5f, true); T.Suivante();
-				T.Texte(S->SousTitre, X, 284, 24, VCCouleur::Creme, 0.5f, true);
-			}
-			if (const FString I = S->Invite(); !I.IsEmpty())
-			{
-				FVCToile T(G, L, C, 1.f);
-				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 1029.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
-				T.Texte(I, T.Largeur() * 0.5f, 1028, 25, VCCouleur::Creme, 0.5f);   // sous les sous-titres
-			}
-			return C + 4;
-		}
-		TWeakObjectPtr<UVCBayouSousSysteme> Moi;
-	};
 }
 
-AVCBayouPorteur::AVCBayouPorteur()
+UVCBayouSousSysteme::UVCBayouSousSysteme()
 {
-	PrimaryActorTick.bCanEverTick = false;
-	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
-	RootComponent->SetMobility(EComponentMobility::Movable);
+	Heure = 7.4f;
+	ProchainCri = 4.f;
+	RayonLieux = 32.f;
+	AttenteEssai = 12.f;
+	VueType.Heure = 9.f; VueType.Champ = 80.f; VueType.Duree = 3.f; VueType.Pas = 0.2f;
 }
 
 bool UVCBayouSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
@@ -171,253 +106,117 @@ bool UVCBayouSousSysteme::Tronc(double X, double Y) const
 	return I < 0 || J < 0 || I >= NX || J >= NY || Obst[int64(J) * NX + I] != 0;
 }
 
-UStaticMeshComponent* UVCBayouSousSysteme::Piece(const TCHAR* Nom, USceneComponent* Parent)
+/** La grille du sol, puis ce qui arrête le marcheur ou la barque : prêts avant toute pose. */
+void UVCBayouSousSysteme::Preparer(const FJsonObject& O)
 {
-	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s%s.SM_%s"), SM, Nom, Nom), nullptr, LOAD_NoWarn);
-	if (!M) { UE_LOG(LogVCBayou, Warning, TEXT("maillage absent : %s"), Nom); return nullptr; }
-	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetStaticMesh(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetupAttachment(Parent);
-	C->RegisterComponent();
-	return C;
+	if (!LireGrille()) UE_LOG(LogVCBayou, Error, TEXT("Data/bayou/grille.bin illisible"));
+	LireObstacles(O);
+	MpcBayou = Actif<UMaterialParameterCollection>(TEXT("/Game/Bayou/Materiaux/MPC_Bayou.MPC_Bayou"));
+	// l'eau lit sa carte des fonds dans le repère du bayou
+	const FVector Or = Zone.T.GetLocation();
+	if (UMaterialParameterCollectionInstance* I = MpcBayou ? GetWorld()->GetParameterCollectionInstance(MpcBayou) : nullptr) I->SetVectorParameterValue(TEXT("Origine"), FLinearColor(Or.X, Or.Y, 0, 0));
 }
 
-UInstancedStaticMeshComponent* UVCBayouSousSysteme::Copies(const FString& Nom, float Loin, bool bOmbre, bool bRayons)
+/** obstacles.bin (tools/bayou_secteur.py) : x, y, rayon, genre. */
+void UVCBayouSousSysteme::LireObstacles(const FJsonObject& O)
 {
-	if (TObjectPtr<UInstancedStaticMeshComponent>* D = Ism.Find(Nom)) return D->Get();
-	UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("%s%s.SM_%s"), SM, *Nom, *Nom), nullptr, LOAD_NoWarn);
-	if (!M) { UE_LOG(LogVCBayou, Warning, TEXT("maillage absent : %s"), *Nom); Ism.Add(Nom, nullptr); return nullptr; }
-	UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetStaticMesh(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->SetCanEverAffectNavigation(false);
-	C->bCastDynamicShadow = C->CastShadow = bOmbre;
-	C->bVisibleInRayTracing = bRayons;
-	C->bAffectDistanceFieldLighting = bRayons;
-	C->WorldPositionOffsetDisableDistance = Nom.StartsWith(TEXT("cypres7")) || Nom.StartsWith(TEXT("cypres8")) ? 1 : Nom.StartsWith(TEXT("c")) ? 9000 : 4500;          // dortoir : branches fixes sous les oiseaux
-	C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Static;
-	if (Loin > 0.f) C->SetCullDistances(int32(Loin * 80.f), int32(Loin * 100.f));
-	C->SetupAttachment(Porteur->GetRootComponent());
-	C->RegisterComponent();
-	Ism.Add(Nom, C);
-	return C;
-}
-
-// ce qui arrête le corps : troncs (rayon à hauteur d'homme mesuré sur chaque modèle, mêmes valeurs que tools/bayou_degage.py)
-// et arbres à terre, en quelques disques le long du bois
-void UVCBayouSousSysteme::PoserPieds(const FString& Nom, float X, float Y, float Cap, float Echelle)
-{
-	struct FTronc { const TCHAR* Debut; float Rayon, Ecart; };          // Ecart : disques à -Ecart, 0, +Ecart le long de l'axe du modèle
-	static const FTronc T[] = { { TEXT("cypres1"), 0.68f, 0 }, { TEXT("cypres2"), 0.55f, 0 }, { TEXT("cypres3"), 0.82f, 0 }, { TEXT("cypres4"), 0.45f, 0 }, { TEXT("cypres5"), 0.74f, 0 },
-		{ TEXT("cypres"), 0.6f, 0 }, { TEXT("chene5"), 0.7f, 0 }, { TEXT("chene6"), 0.65f, 0 }, { TEXT("chene9"), 1.1f, 0 }, { TEXT("fe1"), 0.12f, 0 }, { TEXT("tree_"), 0.6f, 0 },
-		{ TEXT("dead_tree_trunk_02"), 0.45f, 1.4f }, { TEXT("root_"), 0.85f, 0.9f } };
-	const FTronc* R = Algo::FindByPredicate(T, [&](const FTronc& Q) { return Nom.StartsWith(Q.Debut); });
-	if (!R) return;
-	for (int32 k = (R->Ecart > 0 ? -1 : 0); k <= (R->Ecart > 0 ? 1 : 0); ++k)
+	enum { Marcheur, Buste, Couvre, Coque };
+	const auto Lire = [this](const TCHAR* Fichier)
 	{
-		const float U = X + k * R->Ecart * Echelle * FMath::Cos(Cap), V = Y + k * R->Ecart * Echelle * FMath::Sin(Cap);
-		Pieds.Add(int32(V / 10.f) * 1000 + int32(U / 10.f), { FVector2f(U, V), R->Rayon * Echelle });
-	}
-}
-
-void UVCBayouSousSysteme::Semer()
-{
-	struct FReg { const TCHAR* Debut; float Loin; bool bOmbre, bRayons; };
-	const FReg REGLES[] = { { TEXT("cypres"), 0, true, true }, { TEXT("chene"), 0, true, true }, { TEXT("fe1"), 260, true, true }, { TEXT("genou"), 130, true, false }, { TEXT("palmetto"), 210, true, false },
-		{ TEXT("fougere"), 110, true, false }, { TEXT("nenuphar"), 200, false, false }, { TEXT("jacinthes"), 220, true, false }, { TEXT("iris"), 140, true, false }, { TEXT("roseaux"), 260, true, false },
-		{ TEXT("dead_"), 260, true, true }, { TEXT("tree_"), 160, true, true }, { TEXT("dry_"), 90, true, false }, { TEXT("root_"), 160, true, true } };
-	TArray<FString> F;
-	const FString D = FPaths::ProjectDir() / TEXT("Data/bayou/semis");
-	IFileManager::Get().FindFiles(F, *(D / TEXT("*.bin")), true, false);
-	F.Sort();
-	// branches basses des chênes : disques de tools/bayou_branches.py (x, y, rayon, bas, haut dans le repère du modèle), gardés entre les genoux et le front
-	const TSharedPtr<FJsonObject> Branches = Json(FPaths::ProjectDir() / TEXT("Data/bayou/branches.json"));
-	const auto BranchesBasses = [&](const FString& Modele, float X, float Y, float Z, float Cap, float E)
-	{
-		const TArray<TSharedPtr<FJsonValue>>* Disques = nullptr;
-		if (!Modele.StartsWith(TEXT("chene")) || !Branches.IsValid() || !Branches->TryGetArrayField(Modele, Disques)) return;
-		for (const TSharedPtr<FJsonValue>& V : *Disques)
-		{
-			const TArray<TSharedPtr<FJsonValue>>& D = V->AsArray();
-			if (D.Num() < 5) continue;
-			const float Co = FMath::Cos(Cap) * E, Si = FMath::Sin(Cap) * E, Mx = D[0]->AsNumber(), My = D[1]->AsNumber();
-			const float U = X + Mx * Co - My * Si, Vv = Y + Mx * Si + My * Co, S = Sol(U, Vv);
-			if (S < -0.3f || Z + D[4]->AsNumber() * E - S < 0.35f || Z + D[3]->AsNumber() * E - S > 1.75f) continue;
-			Pieds.Add(int32(Vv / 10.f) * 1000 + int32(U / 10.f), { FVector2f(U, Vv), float(D[2]->AsNumber()) * E });
-		}
-	};
-	int32 N = 0;
-	for (const FString& Fichier : F)
-	{
-		const FString Nom = FPaths::GetBaseFilename(Fichier);
-		const FReg* R = Algo::FindByPredicate(REGLES, [&](const FReg& Q) { return Nom.StartsWith(Q.Debut); });
 		TArray<uint8> B;
-		if (!R || !FFileHelper::LoadFileToArray(B, *(D / Fichier))) continue;
-		const int32 K = B.Num() / 28;
+		if (!FFileHelper::LoadFileToArray(B, *(FPaths::ProjectDir() / TEXT("Data/secteurs/bayou") / Fichier))) { UE_LOG(LogVCBayou, Warning, TEXT("obstacles illisibles : %s"), Fichier); return; }
 		const float* L = reinterpret_cast<const float*>(B.GetData());
-		UInstancedStaticMeshComponent* C = Copies(Nom, R->Loin, R->bOmbre, R->bRayons);
-		if (!C) continue;
-		TArray<FTransform> Ts; Ts.Reserve(K);
-		const bool bTouffe = Nom.StartsWith(TEXT("roseaux")) || Nom.StartsWith(TEXT("fougere")) || Nom.StartsWith(TEXT("palmetto")) || Nom.StartsWith(TEXT("fe1")) || Nom.StartsWith(TEXT("iris"));
-		const FBoxSphereBounds Bo = C->GetStaticMesh()->GetBounds();
-		const float HautM = float(Bo.Origin.Z + Bo.BoxExtent.Z) / 100.f, RayM = float(FMath::Min(Bo.BoxExtent.X, Bo.BoxExtent.Y)) / 100.f;
-		for (int32 i = 0; i < K; ++i, L += 7)
+		for (int32 i = 0; i < B.Num() / 16; ++i, L += 4)
 		{
-			// grande carte : les arbres « lointains » des semis (hors de l'emprise) doublent ceux de la carte, et son terrain les enfouit
-			if (VCBayouRepere::Zone.bMonde && !VCBayouRepere::Zone.Emprise.IsInsideOrOn(FVector2D(L[0], L[1]))) continue;
-			// tangage et roulis du plan : symétrie en y, comme les positions
-			const FQuat Q = FQuat(FVector::UpVector, -L[3]) * FQuat(FVector::RightVector, L[6]) * FQuat(FVector::ForwardVector, -L[5]);
-			Ts.Emplace(Q, Ue(FVector(L[0], L[1], L[2])), FVector(L[4]));
-			if (bTouffe && HautM * L[4] > 0.75f) Touffes.FindOrAdd(int32(L[1] * 0.5f) * 1000 + int32(L[0] * 0.5f)).Add({ FVector2f(L[0], L[1]), FMath::Min(RayM * L[4] * 0.8f, 1.6f) });
-			if (Nom.StartsWith(TEXT("chene"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4] * 0.85f));
-			else if (Nom.StartsWith(TEXT("fe1"))) Cimes.Add(FVector3f(L[0], L[1], RayM * L[4]));
-			if (Nom.StartsWith(TEXT("cypres7")) || Nom.StartsWith(TEXT("cypres8")))          // arbres du dortoir, absents de la grille : la barque les contourne
-				for (int32 a = -2; a <= 2; ++a) for (int32 b = -2; b <= 2; ++b)
-					if (const int64 Ob = int64(FMath::RoundToInt(L[1] / Pas) + a) * NX + FMath::RoundToInt(L[0] / Pas) + b; a * a + b * b < 6 && Obst.IsValidIndex(Ob)) Obst[Ob] = 1;
-			PoserPieds(Nom, L[0], L[1], L[3], L[4]);
-			BranchesBasses(Nom, L[0], L[1], L[2], L[3], L[4]);
-		}
-		C->AddInstances(Ts, false, true);
-		N += Ts.Num();
-	}
-	// racines au pied des arbres à terre, champignons près des troncs et du bois mort
-	TArray<FTransform> Rac[3], Cha[2];
-	for (const FString& Fichier : F)
-	{
-		const bool bChene = Fichier.StartsWith(TEXT("chene")), bCypres = Fichier.StartsWith(TEXT("cypres")), bMort = Fichier.StartsWith(TEXT("dead_")) || Fichier.StartsWith(TEXT("tree_"));
-		TArray<uint8> B;
-		if (!(bChene || bCypres || bMort) || !FFileHelper::LoadFileToArray(B, *(D / Fichier))) continue;
-		const float* L = reinterpret_cast<const float*>(B.GetData());
-		for (int32 i = 0; i < B.Num() / 28; ++i, L += 7)
-		{
-			const uint32 G = uint32(L[0] * 977.f) ^ uint32(L[1] * 613.f);
-			const float S = Sol(L[0], L[1]);
-			if (S < 0.06f || UVCRituelSousSysteme::SansHerbe(L[0], L[1])) continue;
-			if (VCBayouRepere::Zone.bMonde && !VCBayouRepere::Zone.Emprise.IsInsideOrOn(FVector2D(L[0], L[1]))) continue;
-			if (bChene || (bCypres && Tire(G) < 0.6f)) Rac[G % 3].Add(FTransform(FRotator(0, Tire(G + 1) * 360.f, 0), Ue(FVector(L[0], L[1], S - 0.03)), FVector((bChene ? 1.25f : 0.9f) * L[4])));
-			if (Tire(G + 2) < (bMort ? 0.9f : 0.3f))
+			const FPied P{ FVector2f(L[0], L[1]), L[2] };
+			const int32 Genre = int32(L[3]);
+			if (Genre == Marcheur) Pieds.Add(int32(L[1] / 10.f) * 1000 + int32(L[0] / 10.f), P);
+			else if (Genre == Buste) Touffes.FindOrAdd(int32(L[1] * 0.5f) * 1000 + int32(L[0] * 0.5f)).Add(P);
+			else if (Genre == Couvre) Cimes.Add(FVector3f(L[0], L[1], L[2]));
+			else          // arbre absent de la grille : la barque le contourne
 			{
-				const float A = Tire(G + 3) * TWO_PI, R = bChene ? 1.1f * L[4] : 0.6f * L[4], X = L[0] + R * FMath::Cos(A), Y = L[1] + R * FMath::Sin(A), Z = Sol(X, Y);
-				if (Z > 0.04f) Cha[G % 2].Add(FTransform(FRotator(0, Tire(G + 4) * 360.f, 0), Ue(FVector(X, Y, Z)), FVector(0.8f + 0.9f * Tire(G + 5))));
+				const int32 I0 = FMath::RoundToInt(L[0] / Pas), J0 = FMath::RoundToInt(L[1] / Pas), R = FMath::CeilToInt(L[2] / Pas);
+				for (int32 a = -R; a <= R; ++a) for (int32 b = -R; b <= R; ++b)
+					if (const int64 Ob = int64(J0 + a) * NX + I0 + b; float(a * a + b * b) * Pas * Pas <= L[2] * L[2] && Obst.IsValidIndex(Ob)) Obst[Ob] = 1;
 			}
 		}
-	}
-	for (int32 k = 0; k < 3; ++k) if (UInstancedStaticMeshComponent* C = Copies(FString::Printf(TEXT("racine%d"), k), 120.f, true, false)) C->AddInstances(Rac[k], false, true);
-	for (int32 k = 0; k < 2; ++k) if (UInstancedStaticMeshComponent* C = Copies(FString::Printf(TEXT("champi%d"), k), 35.f, false, false)) C->AddInstances(Cha[k], false, true);
-	UE_LOG(LogVCBayou, Display, TEXT("%d copies de %d modèles, %d troncs"), N, Ism.Num(), Pieds.Num());
+	};
+	Pieds.Empty(); Touffes.Empty(); Cimes.Empty();
+	Lire(TEXT("obstacles.bin"));
+	if (!Zone.bMonde) Lire(TEXT("hors_carte/obstacles.bin"));
+	UE_LOG(LogVCBayou, Display, TEXT("%d troncs et branches, %d cimes"), Pieds.Num(), Cimes.Num());
 }
 
-bool UVCBayouSousSysteme::LirePlan()
+UInstancedStaticMeshComponent* UVCBayouSousSysteme::Lot(const FString& Nom, float Loin, float Vent, bool bOmbre, const TCHAR* Cache)
 {
-	const FString D = FPaths::ProjectDir() / TEXT("Data/bayou");
-	TSharedPtr<FJsonObject> P = Json(D / TEXT("plan.json")), A = Json(D / TEXT("ajouts.json"));
-	if (!P.IsValid() || !A.IsValid()) return false;
-	for (const auto& V : P->GetArrayField(TEXT("lieux")))
+	if (const TObjectPtr<UInstancedStaticMeshComponent>* D = Ism.Find(Nom)) return D->Get();
+	UInstancedStaticMeshComponent* C = Copies(Chemin(Nom));
+	Ism.Add(Nom, C);
+	if (!C) return nullptr;
+	FVCRegles R;
+	R.CullDebut = Loin * 0.8; R.CullFin = Loin; R.Vent = Vent; R.bOmbre = bOmbre; R.bRayons = R.bChamp = false; R.Cache = Cache;
+	R.Appliquer(*C);
+	C->MarkRenderStateDirty();
+	return C;
+}
+
+void UVCBayouSousSysteme::PoserBetes(const FJsonObject& O)
+{
+	for (const auto& V : Liste(Section(O, TEXT("vie")), TEXT("betes")))
 	{
-		const auto O = V->AsObject();
-		Lieux.Add({ O->GetStringField(TEXT("nom")), O->GetStringField(TEXT("texte")), FVector2D(O->GetNumberField(TEXT("x")), O->GetNumberField(TEXT("y"))), float(O->GetNumberField(TEXT("cap"))) });
-	}
-	for (const auto& V : P->GetArrayField(TEXT("betes")))
-	{
-		const auto O = V->AsObject();
+		const FJsonObject& Q = *V->AsObject();
 		FVCBete B;
-		B.Esp = Especes.AddUnique(O->GetStringField(TEXT("e")));
-		B.Conduite = CONDUITES.FindRef(O->GetStringField(TEXT("c")));
-		B.P0 = B.P = V3(O->GetArrayField(TEXT("p")));
-		B.Cap0 = B.Cap = O->GetNumberField(TEXT("a"));
-		B.Taille = O->GetNumberField(TEXT("t"));
-		B.Groupe = int32(O->GetNumberField(TEXT("g")));
+		B.Esp = Especes.AddUnique(Texte(Q, TEXT("e")));
+		B.Conduite = CONDUITES.FindRef(Texte(Q, TEXT("c")));
+		B.P0 = B.P = V3(Liste(Q, TEXT("p")));
+		B.Cap0 = B.Cap = Nombre(Q, TEXT("a"));
+		B.Taille = Nombre(Q, TEXT("t"));
+		B.Groupe = int32(Nombre(Q, TEXT("g")));
 		B.Phase = Tire(Betes.Num() * 7919 + 3) * 100.f;
 		Betes.Add(B);
 	}
 	for (FVCBete& B : Betes)
 	{
-		UInstancedStaticMeshComponent* C = Copies(Especes[B.Esp], B.Conduite == Plane ? 0.f : 340.f, true, false);
+		UInstancedStaticMeshComponent* C = Lot(Especes[B.Esp], B.Conduite == Plane ? 0.f : 340.f, 0.f, true, TEXT(""));
 		if (!C) { B.Ind = -1; continue; }
-		C->WorldPositionOffsetDisableDistance = 0;
-		C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Auto;
-		B.Ind = C->AddInstance(FTransform(FQuat(FVector::UpVector, -B.Cap), Ue(B.P), FVector(B.Taille)), true);
+		B.Ind = C->AddInstance(FTransform(FQuat(FVector::UpVector, -B.Cap), Monde(B.P), FVector(B.Taille)), true);
 		if (B.Conduite == Vol || B.Conduite == Plane) C->SetHasPerInstancePrevTransforms(true);          // elles volent : vecteurs de vitesse justes
 	}
-	for (const auto& K : A->GetObjectField(TEXT("copies"))->Values)
-	{
-		UInstancedStaticMeshComponent* C = Copies(FString(K.Key), 220.f, true, false);
-		if (!C) continue;
-		for (const auto& V : K.Value->AsArray())
-		{
-			const auto& L = V->AsArray();
-			C->AddInstance(FTransform(FQuat(FVector::UpVector, -L[3]->AsNumber()), Ue(V3(L)), FVector(L[4]->AsNumber())), true);
-			const FString Ajout(K.Key);
-			if (!Ajout.StartsWith(TEXT("fe1"))) { PoserPieds(Ajout, L[0]->AsNumber(), L[1]->AsNumber(), L[3]->AsNumber(), L[4]->AsNumber()); }          // les arbres ajoutés sont solides eux aussi
-		}
-	}
-	const TArray<TSharedPtr<FJsonValue>>* Fum = nullptr;
-	if (A->TryGetArrayField(TEXT("fumees"), Fum))
-		for (const auto& V : *Fum) Cheminees.Add(V3(V->AsArray()));
-	const TArray<TSharedPtr<FJsonValue>>* Piv = nullptr;
-	if (A->TryGetArrayField(TEXT("cloche"), Piv))
-		if (UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Bayou/Maillages/SM_cloche.SM_cloche"), nullptr, LOAD_NoWarn))
-		{
-			PivotCloche = V3(*Piv);
-			Cloche = NewObject<UStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-			Cloche->SetMobility(EComponentMobility::Movable);
-			Cloche->SetStaticMesh(M);
-			Cloche->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-			Cloche->SetupAttachment(Porteur->GetRootComponent());
-			Cloche->SetRelativeLocation(Ue(PivotCloche));
-			Cloche->RegisterComponent();
-		}
-	UStaticMesh* Boule = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-	UMaterialInterface* MF = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Bayou/Materiaux/M_BFumee.M_BFumee"), nullptr, LOAD_NoWarn);
-	if (Boule && MF && Cheminees.Num())
-	{
-		Fumee = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-		Fumee->SetMobility(EComponentMobility::Movable);
-		Fumee->SetStaticMesh(Boule);
-		Fumee->SetMaterial(0, MF);
-		Fumee->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		Fumee->SetCastShadow(false);
-		Fumee->bVisibleInRayTracing = false;
-		Fumee->NumCustomDataFloats = 1;
-		Fumee->SetupAttachment(Porteur->GetRootComponent());
-		Fumee->RegisterComponent();
-		TArray<FTransform> T; T.Init(FTransform(FQuat::Identity, FVector(0, 0, -50000), FVector(0.001)), Cheminees.Num() * 22);
-		Fumee->AddInstances(T, false, true);
-	}
-	for (const auto& V : A->GetArrayField(TEXT("lampes")))
-	{
-		const auto O = V->AsObject();
-		UPointLightComponent* C = NewObject<UPointLightComponent>(Porteur, NAME_None, RF_Transient);
-		C->SetMobility(EComponentMobility::Movable);
-		C->SetupAttachment(Porteur->GetRootComponent());
-		C->SetRelativeLocation(Ue(V3(O->GetArrayField(TEXT("p")))));
-		C->IntensityUnits = ELightUnits::Candelas;
-		C->Intensity = 0.f;
-		C->bUseTemperature = true; C->Temperature = 2150.f;
-		C->SourceRadius = 3.f;
-		C->AttenuationRadius = 1400.f;
-		C->MaxDrawDistance = 14000.f; C->MaxDistanceFadeRange = 3000.f;
-		C->VolumetricScatteringIntensity = 1.6f;
-		C->bAllowMegaLights = true;
-		C->RegisterComponent();
-		Lampes.Add(C); LampesW.Add(O->GetNumberField(TEXT("w")));
-	}
-	// nappes de brume (volumes de brouillard locaux) couchées sur les chenaux
+}
+
+void UVCBayouSousSysteme::PoserFumees(const FJsonObject& O)
+{
+	for (const auto& V : Liste(Section(O, TEXT("effets")), TEXT("fumees"))) Cheminees.Add(V3(V->AsArray()));
+	UStaticMesh* Boule = Actif<UStaticMesh>(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	UMaterialInterface* MF = Actif<UMaterialInterface>(TEXT("/Game/Bayou/Materiaux/M_BFumee.M_BFumee"));
+	if (!Boule || !MF || !Cheminees.Num()) return;
+	Fumee = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
+	Fumee->SetMobility(EComponentMobility::Movable);
+	Fumee->SetStaticMesh(Boule);
+	Fumee->SetMaterial(0, MF);
+	Fumee->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Fumee->SetCastShadow(false);
+	Fumee->bVisibleInRayTracing = false;
+	Fumee->NumCustomDataFloats = 1;
+	Fumee->SetupAttachment(Porteur->GetRootComponent());
+	Fumee->RegisterComponent();
+	TArray<FTransform> T; T.Init(FTransform(FQuat::Identity, FVector(0, 0, -50000), FVector(0.001)), Cheminees.Num() * 22);
+	Fumee->AddInstances(T, false, true);
+}
+
+/** Nappes de brume (volumes de brouillard locaux) couchées sur les chenaux. */
+void UVCBayouSousSysteme::PoserNappes(const FJsonObject& O)
+{
 	int32 K = 0;
-	for (const auto& V : P->GetArrayField(TEXT("chenaux")))
+	for (const auto& V : Liste(Section(O, TEXT("traces")), TEXT("chenaux")))
 	{
-		const TArray<TSharedPtr<FJsonValue>>& L = V->AsObject()->GetArrayField(TEXT("p"));
+		const FVals& L = Liste(*V->AsObject(), TEXT("p"));
 		for (int32 i = 4; i < L.Num(); i += 11, ++K)
 		{
 			ULocalFogVolumeComponent* C = NewObject<ULocalFogVolumeComponent>(Porteur, NAME_None, RF_Transient);
 			C->SetMobility(EComponentMobility::Movable);
 			C->SetupAttachment(Porteur->GetRootComponent());
-			const FVector Q = V3(L[i]->AsArray());
-			C->SetRelativeLocation(Ue(Q + FVector(Tire(K * 13) * 8 - 4, Tire(K * 17) * 8 - 4, 0.2)));
+			C->SetRelativeLocation(Ici(V3(L[i]->AsArray()) + FVector(Tire(K * 13) * 8 - 4, Tire(K * 17) * 8 - 4, 0.2)));
 			C->SetRelativeScale3D(FVector(3.2 + 2.0 * Tire(K * 19), 3.2 + 2.0 * Tire(K * 23), 0.45 + 0.35 * Tire(K * 29)));
 			C->RadialFogExtinction = 0.f; C->HeightFogExtinction = 0.f; C->HeightFogFalloff = 900.f; C->HeightFogOffset = -0.35f; C->FogPhaseG = 0.45f;
 			C->FogAlbedo = FLinearColor(0.93f, 0.95f, 1.f);
@@ -425,51 +224,39 @@ bool UVCBayouSousSysteme::LirePlan()
 			Nappes.Add(C);
 		}
 	}
-	UE_LOG(LogVCBayou, Display, TEXT("%d bêtes, %d lampes, %d nappes, %d lieux"), Betes.Num(), Lampes.Num(), Nappes.Num(), Lieux.Num());
-	return true;
 }
 
-void UVCBayouSousSysteme::OnWorldBeginPlay(UWorld& W)
+/** Insectes et chauves-souris autour de la caméra ; genre 0 jour sur l'eau, 1 jour sur terre, 2 luciole, 3 crépuscule, 4 hirondelle. */
+void UVCBayouSousSysteme::PoserInsectes()
 {
-	Super::OnWorldBeginPlay(W);
-	if (VCBayouRepere::Proche(&W)) Installer(W);          // ailleurs : au Tick
-}
-
-void UVCBayouSousSysteme::Installer(UWorld& W)
-{
-	bInstalle = true;
-	const double D0 = FPlatformTime::Seconds();
-	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-	Porteur = W.SpawnActor<AVCBayouPorteur>(SP);
-	if (!LireGrille()) { UE_LOG(LogVCBayou, Error, TEXT("Data/bayou/grille.bin illisible")); return; }
-	Semer();
-	LirePlan();
-	MpcBayou = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Bayou/Materiaux/MPC_Bayou.MPC_Bayou"));
-	MpcVille = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
-	if (!VCBayouRepere::Zone.bMonde)          // ailleurs qu'ici, le ciel est celui de la grande carte : on n'y touche pas
+	struct { const TCHAR* M; int32 N, G; } INS[] = { { TEXT("libellule"), 16, 0 }, { TEXT("demoiselle"), 8, 0 }, { TEXT("monarque"), 7, 1 }, { TEXT("papillon_tigre"), 6, 1 }, { TEXT("luciole"), 520, 2 }, { TEXT("chauve_souris"), 9, 3 }, { TEXT("hirondelle"), 8, 4 }, { TEXT("lune"), 3, 2 } };
+	for (int32 k = 0; k < UE_ARRAY_COUNT(INS); ++k)
 	{
-		for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
-		for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
-		for (TActorIterator<ASkyAtmosphere> It(&W); It; ++It) Voute = It->GetComponent();
-		for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
-		for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
+		UInstancedStaticMeshComponent* C = Lot(INS[k].M, 0.f, 0.f, INS[k].G != 2, TEXT("statique"));
+		if (!C) continue;
+		for (int32 i = 0; i < INS[k].N; ++i)
+		{
+			FInsecte& I = Insectes.AddDefaulted_GetRef();
+			I.Genre = k * 10 + INS[k].G; I.Phase = Tire(k * 1000 + i) * 60.f; I.T = 0.f; I.P = I.Cible = FVector(0, 0, -80); I.V = FVector::ZeroVector;
+			I.Ind = C->AddInstance(FTransform(FQuat::Identity, FVector(0, 0, -8000), FVector(0.001)), true);
+		}
 	}
-	Etalon = W.SpawnActor<APostProcessVolume>(SP);
-	Etalon->bUnbound = true;
-	W.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; W.InsertPostProcessVolume(Etalon);          // sous l'étalonnage de la météo (0,8)
-	if (VCBayouRepere::Zone.bMonde) Etalon->BlendWeight = 0.f;
-	// l'eau lit sa carte des fonds dans le repère du bayou
-	if (MpcBayou) if (UMaterialParameterCollectionInstance* I = W.GetParameterCollectionInstance(MpcBayou)) I->SetVectorParameterValue(TEXT("Origine"), FLinearColor(VCBayouRepere::O().X, VCBayouRepere::O().Y, 0, 0));
+	for (int32 k = 0; k < 3; ++k) Lot(FString::Printf(TEXT("gazon%d"), k), 38.f, 45.f, false, TEXT("statique"));
+	for (int32 k = 0; k < 3; ++k) Lot(FString::Printf(TEXT("litiere%d"), k), 30.f, 45.f, false, TEXT("statique"));
+}
 
-	// la barque : au plus près du ponton du village où l'eau est assez profonde
+/** La barque, au plus près du ponton du village où l'eau est assez profonde, et les capsules qui rendent les troncs solides. */
+void UVCBayouSousSysteme::PoserBarque()
+{
 	FVector2D C0(456, 150); double Mieux = 1e9;
 	for (double X = 430; X < 480; X += 0.5) for (double Y = 146; Y < 166; Y += 0.5)
 	{
 		const double Q = FVector2D::Distance(FVector2D(X, Y), C0);
 		if (Q < Mieux && Libre(X, Y, 0.f)) { Mieux = Q; BP = FVector2D(X, Y); }
 	}
-	Barque = W.SpawnActor<AVCBayouPorteur>(SP);
-	Piece(TEXT("barque"), Barque->GetRootComponent());
+	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
+	Barque = GetWorld()->SpawnActor<AVCBayouPorteur>(SP);
+	Piece(Chemin(TEXT("barque")), Barque->GetRootComponent());
 	Fanal = NewObject<UPointLightComponent>(Barque, NAME_None, RF_Transient);
 	Fanal->SetMobility(EComponentMobility::Movable);
 	Fanal->SetupAttachment(Barque->GetRootComponent());
@@ -490,96 +277,71 @@ void UVCBayouSousSysteme::Installer(UWorld& W)
 		C->RegisterComponent();
 		Troncs.Add(C);
 	}
-	// insectes et chauves-souris autour de la caméra : (modèle, nombre, genre) ; genre 0 jour sur l'eau, 1 jour sur terre, 2 luciole, 3 crépuscule
-	struct { const TCHAR* M; int32 N, G; } INS[] = { { TEXT("libellule"), 16, 0 }, { TEXT("demoiselle"), 8, 0 }, { TEXT("monarque"), 7, 1 }, { TEXT("papillon_tigre"), 6, 1 }, { TEXT("luciole"), 520, 2 }, { TEXT("chauve_souris"), 9, 3 }, { TEXT("hirondelle"), 8, 4 }, { TEXT("lune"), 3, 2 } };
-	for (int32 k = 0; k < UE_ARRAY_COUNT(INS); ++k)
-	{
-		UInstancedStaticMeshComponent* C = Copies(INS[k].M, 0.f, INS[k].G != 2, false);
-		if (!C) continue;
-		C->WorldPositionOffsetDisableDistance = 0;
-		for (int32 i = 0; i < INS[k].N; ++i)
-		{
-			FInsecte& I = Insectes.AddDefaulted_GetRef();
-			I.Genre = k * 10 + INS[k].G; I.Phase = Tire(k * 1000 + i) * 60.f; I.T = 0.f; I.P = I.Cible = FVector(0, 0, -80); I.V = FVector::ZeroVector;
-			I.Ind = C->AddInstance(FTransform(FQuat::Identity, FVector(0, 0, -8000), FVector(0.001)), true);
-		}
-	}
-	for (int32 k = 0; k < 3; ++k) Copies(FString::Printf(TEXT("gazon%d"), k), 38.f, false, false);
-	for (int32 k = 0; k < 3; ++k) Copies(FString::Printf(TEXT("litiere%d"), k), 30.f, false, false);
-	for (const TCHAR* S : { TEXT("bayou_insectes_jour_0"), TEXT("bayou_insectes_nuit_0"), TEXT("bayou_feuillage_0"), TEXT("bayou_grenouilles_0"), TEXT("bayou_moteur_0"), TEXT("bayou_clapotis_0"), TEXT("bayou_aube_0"), TEXT("bayou_eau_0") })
-	{
-		USoundBase* B = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Sons/%s.%s"), S, S), nullptr, LOAD_NoWarn);
-		if (!B) { UE_LOG(LogVCBayou, Warning, TEXT("son absent : %s"), S); continue; }
-		UAudioComponent* C = NewObject<UAudioComponent>(Porteur, NAME_None, RF_Transient);
-		C->SetSound(B); C->bAutoActivate = false; C->bAllowSpatialization = false; C->bIsUISound = false; C->SetVolumeMultiplier(0.001f);
-		C->RegisterComponent();
-		Boucles.Add(S, C);
-	}
-	if (UGameViewportClient* V = W.GetGameViewport())
-	{
-		SAssignNew(Ecran, SVCBayouEcran, this);
-		V->AddViewportWidgetContent(Ecran.ToSharedRef(), 25);
-	}
-	if (FParse::Value(FCommandLine::Get(), TEXT("VCBayouEssai="), Dossier))
-	{
-		// -VCBayouFichier=<nom> : une autre liste de vues de Data/bayou (vues_assise.json : Camille assise, de près)
-		FString Fichier = TEXT("vues.json");
-		FParse::Value(FCommandLine::Get(), TEXT("VCBayouFichier="), Fichier);
-		if (TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/bayou") / Fichier); O.IsValid())
-			for (const auto& V : O->GetArrayField(TEXT("vues")))
-			{
-				const auto Q = V->AsObject();
-				FVue& X = Vues.AddDefaulted_GetRef();
-				X.Nom = Q->GetStringField(TEXT("nom")); X.P = V3(Q->GetArrayField(TEXT("p")));
-				Q->TryGetStringField(TEXT("action"), X.Action);
-				Q->TryGetStringField(TEXT("console"), X.Console);          // commandes (séparées par « ; ») passées en arrivant sur la vue
-				double D;
-				if (Q->TryGetNumberField(TEXT("cap"), D)) X.Cap = D;
-				if (Q->TryGetNumberField(TEXT("tangage"), D)) X.Tangage = D;
-				if (Q->TryGetNumberField(TEXT("heure"), D)) X.Heure = D;
-				if (Q->TryGetNumberField(TEXT("champ"), D)) X.Champ = D;
-				if (Q->TryGetNumberField(TEXT("duree"), D)) X.Duree = D;
-				if (Q->TryGetNumberField(TEXT("cote"), D)) X.Cote = D;
-				if (Q->TryGetNumberField(TEXT("avant"), D)) X.Avant = D;       // mètres devant le personnage (avec « cote »)
-				if (Q->TryGetNumberField(TEXT("elan"), D)) X.Elan = D;
-				if (Q->TryGetNumberField(TEXT("pas"), D)) X.Pas = D;
-				if (Q->TryGetNumberField(TEXT("images"), D)) X.Images = FMath::Max(1, int32(D));
-			}
-		FString Seules;
-		if (FParse::Value(FCommandLine::Get(), TEXT("VCBayouVues="), Seules, false))
-		{
-			TArray<FString> N; Seules.ParseIntoArray(N, TEXT(","));
-			Vues.RemoveAll([&](const FVue& X) { return !N.Contains(X.Nom); });
-		}
-		CVarVitesse->Set(0.f);
-	}
-	UE_LOG(LogVCBayou, Display, TEXT("bayou posé en %.2f s ; barque en %.1f, %.1f"), FPlatformTime::Seconds() - D0, BP.X, BP.Y);
 }
 
-void UVCBayouSousSysteme::Deinitialize()
+void UVCBayouSousSysteme::PoserPropre(const FJsonObject& O)
 {
-	if (UWorld* W = GetWorld()) if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
-	Ecran.Reset();
-	Super::Deinitialize();
+	const FJsonObject* Tout = &O;          // Donnees le garde tant que la pose dure
+	Etaler([this, Tout] { PoserBetes(*Tout); });
+	Etaler([this] { PoserInsectes(); });
+	Etaler([this, Tout]
+	{
+		PoserFumees(*Tout);
+		if (const FVals& Piv = Liste(Section(*Tout, TEXT("propre")), TEXT("cloche")); Piv.Num() == 3)
+		{
+			PivotCloche = V3(Piv);
+			Cloche = Piece(Chemin(TEXT("cloche")), nullptr, FTransform(Ici(PivotCloche)));
+		}
+		PoserNappes(*Tout);
+		PoserBarque();
+		for (const TCHAR* S : { TEXT("bayou_insectes_jour_0"), TEXT("bayou_insectes_nuit_0"), TEXT("bayou_feuillage_0"), TEXT("bayou_grenouilles_0"), TEXT("bayou_moteur_0"), TEXT("bayou_clapotis_0"), TEXT("bayou_aube_0"), TEXT("bayou_eau_0") })
+		{
+			USoundBase* B = Actif<USoundBase>(CheminSon(S));
+			if (!B) { UE_LOG(LogVCBayou, Warning, TEXT("son absent : %s"), S); continue; }
+			UAudioComponent* C = NewObject<UAudioComponent>(Porteur, NAME_None, RF_Transient);
+			C->SetSound(B); C->bAutoActivate = false; C->bAllowSpatialization = false; C->bIsUISound = false; C->SetVolumeMultiplier(0.001f);
+			C->RegisterComponent();
+			Boucles.Add(S, C);
+		}
+	});
+}
+
+void UVCBayouSousSysteme::ACharger(const FJsonObject& O, TFunctionRef<void(const FString&)> Ajoute)
+{
+	for (const auto& V : Liste(Section(O, TEXT("vie")), TEXT("betes"))) Ajoute(Chemin(Texte(*V->AsObject(), TEXT("e"))));
+	for (const TCHAR* N : { TEXT("barque"), TEXT("cloche"), TEXT("libellule"), TEXT("demoiselle"), TEXT("monarque"), TEXT("papillon_tigre"), TEXT("luciole"), TEXT("chauve_souris"), TEXT("hirondelle"), TEXT("lune"),
+		TEXT("gazon0"), TEXT("gazon1"), TEXT("gazon2"), TEXT("litiere0"), TEXT("litiere1"), TEXT("litiere2") }) Ajoute(Chemin(N));
+}
+
+void UVCBayouSousSysteme::LampePosee(UPointLightComponent* L, const FJsonObject& Q)
+{
+	Lampes.Add(L); LampesW.Add(Nombre(Q, TEXT("w")));
+}
+
+/** Les essais de la faune et des objets se jouent au village, où que le menu ait mis le joueur. */
+bool UVCBayouSousSysteme::Force() const
+{
+	static const bool bAutre = [] { const FString C = FCommandLine::Get(); return C.Contains(TEXT("VCFauneEssai=")) || C.Contains(TEXT("VCObjetsEssai=")); }();
+	return EnEssai() || bAutre;
+}
+
+void UVCBayouSousSysteme::Fini()
+{
+	if (EnEssai()) CVarVitesse->Set(0.f);
+	UE_LOG(LogVCBayou, Display, TEXT("%d bêtes, %d lampes, %d nappes ; barque en %.1f, %.1f"), Betes.Num(), Lampes.Num(), Nappes.Num(), BP.X, BP.Y);
 }
 
 // ------------------------------------------------------------------ boucle
 void UVCBayouSousSysteme::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	UWorld* W = GetWorld();
-	if (!bInstalle) { if (W->HasBegunPlay() && VCBayouRepere::Proche(W)) Installer(*W); return; }
-	if (!Porteur || !NX || !W->HasBegunPlay()) return;
-	if (!VCBayouRepere::Proche(W, 200.0))          // grande carte, loin : rien ne tourne, les fonds sonores se taisent
+	if (!Suivre(Dt) || !NX) return;
+	if (!Force() && Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) >= Zone.Rayon + 200.0)          // grande carte, loin : rien ne tourne, les fonds sonores se taisent
 	{
 		for (const auto& P : Boucles) if (P.Value && P.Value->IsPlaying()) P.Value->Stop();
 		return;
 	}
 	Dt = FMath::Min(Dt, 0.1f);
-	Horloge += Dt;
-	PC = W->GetFirstPlayerController();
-	Perso = PC.IsValid() ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
-	if (!PC.IsValid() || !PC->PlayerCameraManager) return;
 	const double T0 = FPlatformTime::Seconds();
 	TickEssai(Dt);
 	TickHeure(Dt);
@@ -593,12 +355,12 @@ void UVCBayouSousSysteme::Tick(float Dt)
 	TickLieux(Dt);
 	TickSons(Dt);
 	const double T3 = FPlatformTime::Seconds();
-	SommeMs += FVector(T1 - T0, T2 - T1, T3 - T2) * 1000.0;          // coût du bayou, écrit par l'essai
+	SommeMs += FVector(T1 - T0, T2 - T1, T3 - T2) * 1000.0; ++NbMs;
 }
 
 bool UVCBayouSousSysteme::SurPlace() const
 {
-	return !VCBayouRepere::Zone.bMonde || (PC.IsValid() && PC->PlayerCameraManager && VCBayouRepere::Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) <= 0.0);
+	return !Zone.bMonde || (PC.IsValid() && PC->PlayerCameraManager && Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) <= 0.0);
 }
 
 // ------------------------------------------------------------------ heure du jour
@@ -606,20 +368,20 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 {
 	UWorld* W = GetWorld();
 	const float V = CVarVitesse.GetValueOnGameThread();
-	if (V > 1.f) HeureVisee = Heure = FMath::Fmod(Heure + Dt / V, 24.f);
+	if (V > 1.f) Heure = FMath::Fmod(Heure + Dt / V, 24.f);
 	UMaterialParameterCollectionInstance* IV = MpcVille ? W->GetParameterCollectionInstance(MpcVille) : nullptr;
 	// la touche N et l'entrée « Moment » du menu changent le paramètre Nuit : on les suit en changeant d'heure
 	float Lue = 0.f;
 	if (IV) IV->GetScalarParameterValue(TEXT("Nuit"), Lue);
 	if (NuitEcrite >= 0.f && FMath::Abs(Lue - NuitEcrite) > 0.4f && IVue < 0) ReglerHeure(Lue > 0.5f ? 21.6f : 7.6f);
-	if (VCBayouRepere::Zone.bMonde && IVue < 0) Heure = HeureVisee = Lue > 0.5f ? 21.6f : 9.5f;
-	if (!VCBayouRepere::Zone.bMonde && (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)))
+	if (Zone.bMonde && IVue < 0) Heure = Lue > 0.5f ? 21.6f : 9.5f;
+	if (!Zone.bMonde && (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)))
 	{
 		const float PASSAGES[] = { 6.9f, 9.5f, 13.f, 17.6f, 18.7f, 21.6f };
 		float Suivante = 6.9f;
 		for (float P : PASSAGES) if (P > Heure + 0.2f) { Suivante = P; break; }
 		ReglerHeure(Suivante);
-		Dire(FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)), TEXT("Le temps passe sur le bayou."));
+		Annoncer(FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)), TEXT("Le temps passe sur le bayou."));
 	}
 	// soleil : lever à l'est à 6 h 15, coucher à l'ouest à 18 h 45, côté sud ; la nuit, la même lumière devient celle de la lune
 	const float A = (Heure - 6.25f) / 12.5f * PI;
@@ -646,7 +408,7 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 		S->SetIntensity(FMath::Lerp(1.1f, 1.5f, Nuit));
 		S->SetLightColor(FMath::Lerp(FLinearColor(1.f, 0.95f, 0.87f), FLinearColor(0.85f, 0.95f, 1.f), Nuit));
 	}
-	if (USkyAtmosphereComponent* S = Voute.Get(); S && !bMeteo)
+	if (USkyAtmosphereComponent* S = Atmo.Get(); S && !bMeteo)
 	{
 		// après le coucher, le bleu du crépuscule dure ; la nuit, le ciel de lune reste profond
 		const float Crep = Courbe({ { 5.0f, 0.f }, { 5.9f, 1.f }, { 7.f, 0.f }, { 18.1f, 0.f }, { 19.f, 1.f }, { 20.f, 0.f } }, Heure);
@@ -668,7 +430,7 @@ void UVCBayouSousSysteme::TickHeure(float Dt)
 	}
 	if (IV)
 	{
-		if (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f) { if (!VCBayouRepere::Zone.bMonde) IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
+		if (FMath::Abs(Nuit - NuitEcrite) > 0.003f || NuitEcrite < 0.f) { if (!Zone.bMonde) IV->SetScalarParameterValue(TEXT("Nuit"), Nuit); NuitEcrite = Nuit; }
 	}
 	if (UStaticMeshComponent* E = Etoiles.Get())
 	{
@@ -766,10 +528,10 @@ bool UVCBayouSousSysteme::Debarquer()
 	for (float D = 1.3f; D <= 4.6f; D += 0.55f) for (int32 k = 0; k < 16; ++k)
 	{
 		const double A = BLacet + (k + 0.5) * TWO_PI / 16.0;
-		const FVector P = Ue(FVector(BP.X + D * FMath::Cos(A), BP.Y + D * FMath::Sin(A), 0));
+		const FVector P = Monde(FVector(BP.X + D * FMath::Cos(A), BP.Y + D * FMath::Sin(A), 0));
 		FHitResult Hit;
 		if (!W->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 190), P - FVector(0, 0, 160), ECC_Pawn, Q)) continue;
-		const double Z = Hit.ImpactPoint.Z - VCBayouRepere::O().Z;
+		const double Z = Hit.ImpactPoint.Z - Zone.T.GetLocation().Z;
 		if (Z < -62.0 || Hit.ImpactNormal.Z < 0.7) continue;
 		const FVector Centre = FVector(P.X, P.Y, Hit.ImpactPoint.Z + Hc + 6.0);
 		if (W->OverlapBlockingTestByChannel(Centre, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(R, Hc), Q)) continue;
@@ -841,7 +603,7 @@ void UVCBayouSousSysteme::TickBarque(float Dt)
 	BRoulis = FMath::FInterpTo(BRoulis, BW * BV * 2.2f + Clapot * FMath::Sin(Horloge * 1.31f), Dt, 2.5f);
 	BTang = FMath::FInterpTo(BTang, FMath::Clamp(BV, -1.f, 5.f) * 0.75f + 0.45f * Clapot * FMath::Sin(Horloge * 0.97f + 1.f), Dt, 2.f);
 	const float Zb = 1.2f * FMath::Sin(Horloge * 0.83f) + 0.8f * FMath::Sin(Horloge * 1.7f);
-	const FVector U = Ue(FVector(BP.X, BP.Y, 0)) + FVector(0, 0, Zb);
+	const FVector U = Monde(FVector(BP.X, BP.Y, 0)) + FVector(0, 0, Zb);
 	const float Yaw = -FMath::RadiansToDegrees(BLacet);
 	if (Barque) Barque->SetActorLocationAndRotation(U, FRotator(BTang, Yaw, BRoulis));
 	if (bABord)
@@ -890,7 +652,7 @@ void UVCBayouSousSysteme::TickMarche(float Dt)
 	const float Pied = P.Z - C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() / 100.f;
 	const float Eau = FMath::Clamp(-Pied, 0.f, 1.5f);
 	Remous = FMath::FInterpTo(Remous, (Eau > 0.03f && Eau < 1.3f) ? FMath::Clamp(float(M->Velocity.Size2D()) / 160.f, 0.12f, 1.f) : 0.f, Dt, 2.f);
-	const bool bBord = !VCBayouRepere::Zone.bMonde && (P.X < 3 || P.Y < 3 || P.X > (NX - 1) * Pas - 3 || P.Y > (NY - 1) * Pas - 3);
+	const bool bBord = !Zone.bMonde && (P.X < 3 || P.Y < 3 || P.X > (NX - 1) * Pas - 3 || P.Y > (NY - 1) * Pas - 3);
 	if (SurPlace() && (M->MovementMode == MOVE_Walking || M->MovementMode == MOVE_Falling))
 	{
 		if (Eau > 0.92f || bBord)
@@ -918,15 +680,15 @@ void UVCBayouSousSysteme::TickMarche(float Dt)
 	{
 		if (!L.IsValidIndex(k)) { Troncs[k]->SetRelativeLocation(FVector(0, 0, -5000 - k * 600)); continue; }
 		Troncs[k]->SetCapsuleSize(L[k].R * 100.f, 260.f, false);
-		Troncs[k]->SetWorldLocation(Ue(FVector(L[k].P.X, L[k].P.Y, 0.9)));
+		Troncs[k]->SetWorldLocation(Monde(FVector(L[k].P.X, L[k].P.Y, 0.9)));
 	}
 }
 
 // ------------------------------------------------------------------ bêtes
 void UVCBayouSousSysteme::TickBetes(float Dt)
 {
-	const FVector Cam = Plan(PC->PlayerCameraManager->GetCameraLocation());
-	const FVector J = bABord ? FVector(BP.X, BP.Y, 0) : (Perso.IsValid() ? Plan(Perso->GetActorLocation()) : Cam);
+	const FVector Vue = Plan(PC->PlayerCameraManager->GetCameraLocation());
+	const FVector J = bABord ? FVector(BP.X, BP.Y, 0) : (Perso.IsValid() ? Plan(Perso->GetActorLocation()) : Vue);
 	const float Bruit = (bABord ? 1.f + 0.25f * FMath::Abs(BV) : 0.6f + (Perso.IsValid() ? float(Perso->GetVelocity().Size2D()) / 500.f : 0.f));
 	TSet<UInstancedStaticMeshComponent*> Touches;
 	for (int32 i = 0; i < Betes.Num(); ++i)
@@ -935,7 +697,7 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 		if (B.Ind < 0) continue;
 		UInstancedStaticMeshComponent* C = Ism.FindRef(Especes[B.Esp]);
 		if (!C) continue;
-		const double DC = FVector::Dist2D(B.P, Cam), DJ = FVector::Dist2D(B.P, J);
+		const double DC = FVector::Dist2D(B.P, Vue), DJ = FVector::Dist2D(B.P, J);
 		if (DC > 170.0 && B.Conduite != Plane && B.Conduite != Vol && B.Etat == 0) continue;
 		B.T += Dt;
 		const FVector Loin = (B.P - J).GetSafeNormal2D();
@@ -1040,7 +802,7 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 		default: break;
 		}
 		B.P.Z = Z;
-		const FTransform X(FRotator(B.Tangage, -FMath::RadiansToDegrees(B.Cap), B.Roulis), Ue(B.P), FVector(Ech));
+		const FTransform X(FRotator(B.Tangage, -FMath::RadiansToDegrees(B.Cap), B.Roulis), Monde(B.P), FVector(Ech));
 		if (B.Conduite == Vol || B.Conduite == Plane)
 		{
 			FTransform Avant;
@@ -1053,7 +815,7 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 		if (B.Conduite == Guet && B.Etat == 2 && B.T < 0.2f)
 		{
 			FVCBete* D = nullptr; double Max = 90.0;
-			for (FVCBete& V : Betes) if (V.Conduite == Vol && V.Etat == 0) if (const double Q = FVector::Dist2D(V.P, Cam); Q > Max) { Max = Q; D = &V; }
+			for (FVCBete& V : Betes) if (V.Conduite == Vol && V.Etat == 0) if (const double Q = FVector::Dist2D(V.P, Vue); Q > Max) { Max = Q; D = &V; }
 			if (D) { D->P0 = B.P0 + FVector(FMath::Cos(B.Cap), FMath::Sin(B.Cap), 0) * 26.0; D->P0.Z = 6.0; D->P = B.P; }
 		}
 	}
@@ -1062,11 +824,11 @@ void UVCBayouSousSysteme::TickBetes(float Dt)
 
 void UVCBayouSousSysteme::TickInsectes(float Dt)
 {
-	const FVector Cam = Plan(PC->PlayerCameraManager->GetCameraLocation());
+	const FVector Vue = Plan(PC->PlayerCameraManager->GetCameraLocation());
 	static const TCHAR* NOMS[] = { TEXT("libellule"), TEXT("demoiselle"), TEXT("monarque"), TEXT("papillon_tigre"), TEXT("luciole"), TEXT("chauve_souris"), TEXT("hirondelle"), TEXT("lune") };
 	const float Jour = Courbe({ { 6.4f, 0.f }, { 8.f, 1.f }, { 17.2f, 1.f }, { 18.7f, 0.f } }, Heure), Noir = Courbe({ { 5.2f, 1.f }, { 6.2f, 0.f }, { 18.5f, 0.f }, { 19.4f, 1.f } }, Heure);
 	const float Soir = Courbe({ { 5.2f, 0.f }, { 6.f, 1.f }, { 7.f, 0.f }, { 18.f, 0.f }, { 18.8f, 1.f }, { 21.f, 0.5f } }, Heure);
-	const bool bClairiere = FVector2D::Distance(FVector2D(Cam), FVector2D(694, 548)) < 60.0;
+	const bool bClairiere = FVector2D::Distance(FVector2D(Vue), FVector2D(694, 548)) < 60.0;
 	TSet<UInstancedStaticMeshComponent*> Touches;
 	for (int32 i = 0; i < Insectes.Num(); ++i)
 	{
@@ -1078,10 +840,10 @@ void UVCBayouSousSysteme::TickInsectes(float Dt)
 		const float Pres = G == 2 ? Noir : G == 3 ? Soir : Jour;
 		const float Portee = G >= 3 ? 45.f : bLuc ? 32.f : 15.f;
 		I.T -= Dt;
-		if (FVector::Dist2D(I.P, Cam) > Portee * 1.4)          // trop loin : elle reparaît ailleurs autour de la vue
+		if (FVector::Dist2D(I.P, Vue) > Portee * 1.4)          // trop loin : elle reparaît ailleurs autour de la vue
 		{
 			const float A = FMath::FRand() * TWO_PI, R = Portee * FMath::Sqrt(FMath::FRandRange(0.08f, 1.f));
-			I.P = Cam + FVector(R * FMath::Cos(A), R * FMath::Sin(A), 0);
+			I.P = Vue + FVector(R * FMath::Cos(A), R * FMath::Sin(A), 0);
 			I.P.Z = FMath::Max(Sol(I.P.X, I.P.Y), 0.f) + FMath::FRandRange(0.3f, G >= 3 ? 9.f : 2.2f); I.Cible = I.P; I.V = FVector::ZeroVector; I.T = 0.f;
 		}
 		if (I.T <= 0.f)
@@ -1103,10 +865,10 @@ void UVCBayouSousSysteme::TickInsectes(float Dt)
 			const float Onde = FMath::Frac((Horloge - float(I.P.X + I.P.Y) * 0.05f + 0.22f * Tire(i * 59)) / 3.4f);          // dans la clairière elles s'accordent : des vagues de lumière
 			if (!bClairiere && i % 5) E = 0.001f;
 			E = E > 0.5f ? FMath::Max(0.001f, 4.5f * Lisse(0.f, 0.06f, bClairiere ? Onde : F) * (1.f - Lisse(0.16f, 0.34f, bClairiere ? Onde : F))) : E;
-			if (E > 0.001f) E *= FMath::Clamp(float(FVector::Dist2D(I.P, Cam)) / 7.f, 0.2f, 1.f);          // tout près de l'œil, l'éclat grossissait en boule verte
+			if (E > 0.001f) E *= FMath::Clamp(float(FVector::Dist2D(I.P, Vue)) / 7.f, 0.2f, 1.f);          // tout près de l'œil, l'éclat grossissait en boule verte
 		}
 		const float Yaw = I.V.SizeSquared2D() > 0.01 ? -FMath::RadiansToDegrees(FMath::Atan2(I.V.Y, I.V.X)) : I.Phase * 6.f;
-		C->UpdateInstanceTransform(I.Ind, FTransform(FRotator(0, Yaw, 0), Ue(I.P), FVector(E)), true, false, false);
+		C->UpdateInstanceTransform(I.Ind, FTransform(FRotator(0, Yaw, 0), Monde(I.P), FVector(E)), true, false, false);
 		Touches.Add(C);
 	}
 	for (UInstancedStaticMeshComponent* C : Touches) C->MarkRenderTransformDirty(), C->MarkRenderInstancesDirty();
@@ -1115,12 +877,12 @@ void UVCBayouSousSysteme::TickInsectes(float Dt)
 void UVCBayouSousSysteme::TickHerbe()
 {
 	// herbe des levées : tirée case par case autour de la vue, toujours la même au même endroit
-	const FVector2D Cam(Plan(PC->PlayerCameraManager->GetCameraLocation()));
-	if (FVector2D::Distance(Cam, HerbeA) < 7.0) return;
-	HerbeA = Cam;
+	const FVector2D Vue(Plan(PC->PlayerCameraManager->GetCameraLocation()));
+	if (FVector2D::Distance(Vue, HerbeA) < 7.0) return;
+	HerbeA = Vue;
 	TArray<FTransform> L[3];
 	const float M = 0.85f; const int32 R = 44;
-	const int32 I0 = FMath::FloorToInt(Cam.X / M), J0 = FMath::FloorToInt(Cam.Y / M);
+	const int32 I0 = FMath::FloorToInt(Vue.X / M), J0 = FMath::FloorToInt(Vue.Y / M);
 	for (int32 j = -R; j <= R; ++j) for (int32 i = -R; i <= R; ++i)
 	{
 		if (i * i + j * j > R * R) continue;
@@ -1128,16 +890,16 @@ void UVCBayouSousSysteme::TickHerbe()
 		const float X = (I0 + i + Tire(G)) * M, Y = (J0 + j + Tire(G + 1)) * M, S = Sol(X, Y);
 		const float Tache = FMath::PerlinNoise2D(FVector2D(X * 0.09, Y * 0.09)) + 0.5f * FMath::PerlinNoise2D(FVector2D(X * 0.4 + 9, Y * 0.4));
 		if (S < 0.10f || Tache < 0.02f - 0.35f * Lisse(0.1f, 0.5f, S) || Tronc(X, Y) || UVCRituelSousSysteme::SansHerbe(X, Y)) continue;
-		L[G % 3].Add(FTransform(FRotator(0, Tire(G + 2) * 360.f, 0), Ue(FVector(X, Y, S - 0.02)), FVector(0.7f + 0.7f * Tire(G + 3))));
+		L[G % 3].Add(FTransform(FRotator(0, Tire(G + 2) * 360.f, 0), Monde(FVector(X, Y, S - 0.02)), FVector(0.7f + 0.7f * Tire(G + 3))));
 	}
 	for (int32 k = 0; k < 3; ++k) if (UInstancedStaticMeshComponent* C = Ism.FindRef(FString::Printf(TEXT("gazon%d"), k))) { C->ClearInstances(); C->AddInstances(L[k], false, true); }
 
 	// feuilles mortes : partout au sec, serrées sous les chênes, couchées sur la pente
 	for (TArray<FTransform>& T : L) T.Reset();
 	const float Mf = 1.25f; const int32 Rf = 22;
-	const int32 If = FMath::FloorToInt(Cam.X / Mf), Jf = FMath::FloorToInt(Cam.Y / Mf);
+	const int32 If = FMath::FloorToInt(Vue.X / Mf), Jf = FMath::FloorToInt(Vue.Y / Mf);
 	TArray<FVector3f> Sous;
-	for (const FVector3f& C : Cimes) if (FVector2D::Distance(Cam, FVector2D(C.X, C.Y)) < Rf * Mf + C.Z) Sous.Add(C);
+	for (const FVector3f& C : Cimes) if (FVector2D::Distance(Vue, FVector2D(C.X, C.Y)) < Rf * Mf + C.Z) Sous.Add(C);
 	for (int32 j = -Rf; j <= Rf; ++j) for (int32 i = -Rf; i <= Rf; ++i)
 	{
 		if (i * i + j * j > Rf * Rf) continue;
@@ -1148,7 +910,7 @@ void UVCBayouSousSysteme::TickHerbe()
 		if (Tire(G + 4) > (bCime ? 0.95f : 0.42f)) continue;
 		const float Px = (Sol(X + 0.6f, Y) - Sol(X - 0.6f, Y)) / 1.2f, Py = (Sol(X, Y + 0.6f) - Sol(X, Y - 0.6f)) / 1.2f;          // pente du plan
 		const FQuat Q = FQuat::FindBetweenNormals(FVector::UpVector, FVector(-Px, Py, 1.0).GetSafeNormal()) * FQuat(FVector::UpVector, Tire(G + 2) * TWO_PI);
-		L[G % 3].Add(FTransform(Q, Ue(FVector(X, Y, S + 0.004)), FVector(0.75f + 0.55f * Tire(G + 3))));
+		L[G % 3].Add(FTransform(Q, Monde(FVector(X, Y, S + 0.004)), FVector(0.75f + 0.55f * Tire(G + 3))));
 	}
 	for (int32 k = 0; k < 3; ++k) if (UInstancedStaticMeshComponent* C = Ism.FindRef(FString::Printf(TEXT("litiere%d"), k))) { C->ClearInstances(); C->AddInstances(L[k], false, true); }
 }
@@ -1167,7 +929,7 @@ void UVCBayouSousSysteme::TickVieChoses(float Dt)
 				const float G = Tire(i * 7 + 1);
 				const FVector P = Cheminees[c] + FVector(A * A * 3.6f + 0.25f * FMath::Sin(Horloge * 0.7f + i), A * A * 1.2f + 0.2f * FMath::Cos(Horloge * 0.6f + i * 2.f), 0.15f + A * 4.6f);
 				const float R = 0.22f + 1.25f * A + 0.15f * G;
-				Fumee->UpdateInstanceTransform(i, FTransform(FQuat::Identity, Ue(P), FVector(R)), true, false, true);
+				Fumee->UpdateInstanceTransform(i, FTransform(FQuat::Identity, Monde(P), FVector(R)), true, false, true);
 				Fumee->SetCustomDataValue(i, 0, Feu * 0.34f * Lisse(0.f, 0.08f, A) * (1.f - A), false);
 			}
 		Fumee->MarkRenderInstancesDirty();
@@ -1191,20 +953,18 @@ void UVCBayouSousSysteme::TickVieChoses(float Dt)
 						FSoundAttenuationSettings& R = PorteeCloche->Attenuation;
 						R.bAttenuate = R.bSpatialize = true; R.AttenuationShapeExtents = FVector(1500.f, 0, 0); R.FalloffDistance = 45000.f; R.bAttenuateWithLPF = true; R.LPFRadiusMin = 6000.f; R.LPFRadiusMax = 40000.f;
 					}
-					UGameplayStatics::PlaySoundAtLocation(this, B, Ue(PivotCloche), 0.8f * Branle, 1.f, 0.f, PorteeCloche);
+					UGameplayStatics::PlaySoundAtLocation(this, B, Monde(PivotCloche), 0.8f * Branle, 1.f, 0.f, PorteeCloche);
 				}
 		}
 	}
 }
 
 // ------------------------------------------------------------------ lieux, écran, sons
-void UVCBayouSousSysteme::Dire(const FString& A, const FString& B) { Titre = A; SousTitre = B; TTitre = 0.f; }
-bool UVCBayouSousSysteme::VueDuJoueur() const
+bool UVCBayouSousSysteme::EcranVisible() const
 {
 	const APlayerController* C = PC.Get();
 	return !C || IVue >= 0 || (C->GetViewTarget() == C->GetPawn() && !(C->PlayerCameraManager && C->PlayerCameraManager->PendingViewTarget.Target));
 }
-float UVCBayouSousSysteme::TitreAlpha() const { return Lisse(0.f, 1.f, TTitre) * (1.f - Lisse(5.f, 6.5f, TTitre)); }
 
 FString UVCBayouSousSysteme::Invite() const
 {
@@ -1216,20 +976,6 @@ FString UVCBayouSousSysteme::Invite() const
 	return FString();
 }
 
-void UVCBayouSousSysteme::TickLieux(float Dt)
-{
-	TTitre += Dt;
-	if (IVue >= 0) return;
-	const FVector2D J = bABord ? BP : (Perso.IsValid() ? FVector2D(Plan(Perso->GetActorLocation())) : FVector2D(-1e6, 0));
-	for (int32 i = 0; i < Lieux.Num(); ++i)
-	{
-		if (Lieux[i].bVu || i == Dernier || FVector2D::Distance(J, Lieux[i].P) > 32.0 || TTitre < 6.5f) continue;
-		Lieux[i].bVu = true; Dernier = i; ++Trouves;
-		Dire(Lieux[i].Nom, FString::Printf(TEXT("%s   (%d / %d)"), *Lieux[i].Texte, Trouves, Lieux.Num()));
-		break;
-	}
-}
-
 // volume d'ensemble de l'ambiance du bayou (fonds, cris, pas, rame) : 1 = les fichiers tels quels
 static TAutoConsoleVariable<float> CVarVolumeBayou(TEXT("vc.bayou.volume"), 0.45f, TEXT("Volume des sons d'ambiance du bayou (0 à 1)."));
 
@@ -1237,8 +983,8 @@ void UVCBayouSousSysteme::TickSons(float Dt)
 {
 	// les fonds suivent l'heure ; les fichiers sont déjà réglés entre eux (tools/bayou_sons.py), les volumes glissent d'une valeur à l'autre
 	const float Jour = Courbe({ { 6.f, 0.f }, { 7.5f, 1.f }, { 17.8f, 1.f }, { 19.f, 0.f } }, Heure);
-	const float Pres = VCBayouRepere::Zone.bMonde && PC.IsValid() && PC->PlayerCameraManager
-		? 1.f - FMath::Clamp(float(VCBayouRepere::Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) / 80.0), 0.f, 1.f) : 1.f;
+	const float Pres = Zone.bMonde && PC.IsValid() && PC->PlayerCameraManager
+		? 1.f - FMath::Clamp(float(Zone.Distance(PC->PlayerCameraManager->GetCameraLocation()) / 80.0), 0.f, 1.f) : 1.f;
 	auto Volume = [&](const TCHAR* N, float V, float Ton = 1.f)
 	{
 		UAudioComponent* C = Boucles.FindRef(N);
@@ -1330,96 +1076,79 @@ void UVCBayouSousSysteme::TickPas(float Dt)
 	Joue(bBois ? TEXT("bayou_pas_bois") : TEXT("bayou_pas_herbe"), 6, P - FVector(0, 0, 90), 0.8f);
 }
 
-// ------------------------------------------------------------------ essai automatique : vues, promenade, conduite ; images et mesures
-void UVCBayouSousSysteme::TickEssai(float Dt)
+// ------------------------------------------------------------------ essai automatique : ce que le bayou ajoute aux vues communes (docs/BAYOU.md)
+bool UVCBayouSousSysteme::PoserVue(const FVCVue& X)
 {
-	if (Dossier.IsEmpty() || Horloge < 12.0 || !Vues.Num() || !Perso.IsValid()) return;
-	TVue += Dt;
-	auto Pose = [&](int32 k)
+	SommeMs = FVector::ZeroVector; NbMs = 0; bSauteVue = bDiag = false;
+	if (X.Nom.Contains(TEXT("funerailles"))) if (auto* F = GetWorld()->GetSubsystem<UVCFuneraillesSousSysteme>()) F->Placer(X.Elan);
+	Lacher();
+	if (X.Nom.Contains(TEXT("envol")) || X.Nom.Contains(TEXT("dortoir"))) if (auto* E = GetWorld()->GetSubsystem<UVCEnvolSousSysteme>()) E->Reposer();
+	if (X.Action.IsEmpty() || X.Action == TEXT("envol"))          // le promeneur reste où il est : près de la caméra, il ferait fuir les bêtes
 	{
-		IVue = k; TVue = 0.f; NbPris = 0; SommeDt = SommeGpu = 0.f; SommeMs = FVector::ZeroVector; NbDt = 0; bPris = false;
-		const FVue& X = Vues[k];
-		ReglerHeure(X.Heure);
-		if (X.Nom.Contains(TEXT("funerailles"))) if (auto* F = GetWorld()->GetSubsystem<UVCFuneraillesSousSysteme>()) F->Placer(X.Elan);
-		if (bABord) { bABord = false; if (auto* I = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>()) I->QuitterSiege(); }
-		if (X.Nom.Contains(TEXT("envol")) || X.Nom.Contains(TEXT("dortoir"))) if (auto* E = GetWorld()->GetSubsystem<UVCEnvolSousSysteme>()) E->Reposer();
-		if (X.Action.IsEmpty() || X.Action == TEXT("envol"))
-		{
-			if (!Camera.IsValid()) Camera = GetWorld()->SpawnActor<ACameraActor>();
-			ACameraActor* C = Cast<ACameraActor>(Camera.Get());
-			C->GetCameraComponent()->SetFieldOfView(X.Champ); C->GetCameraComponent()->bConstrainAspectRatio = false;
-			C->SetActorLocationAndRotation(Ue(X.P), FRotator(X.Tangage, -X.Cap, 0));
-			PC->SetViewTarget(C);
-			return;
-		}
-		TArray<FString> Cmds; X.Console.ParseIntoArray(Cmds, TEXT(";"));
-		for (const FString& Cmd : Cmds) PC->ConsoleCommand(Cmd.TrimStartAndEnd());
-		PC->SetViewTarget(Perso.Get());
-		PC->SetControlRotation(FRotator(-9.f, -X.Cap, 0));
-		if (X.Action == TEXT("barque")) { if (X.P.Z > -1.0) { BP = FVector2D(X.P); BLacet = FMath::DegreesToRadians(X.Cap); } BV = 0.f; Embarquer(); }
-		else { bSauteVue = false; Perso->TeleportTo(Ue(X.P), FRotator(0, -X.Cap, 0), false, true); DernierBon = FVector::ZeroVector; Perso->LaunchCharacter(FRotator(0, -X.Cap, 0).Vector() * X.Elan, true, false); }
-	};
-	if (IVue < 0) { Pose(0); return; }
-	const FVue& X = Vues[IVue];
-	UVCInteractionSousSysteme* In = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
-	if (In) In->bMarcheEssai = X.Action == TEXT("marche") || X.Action == TEXT("saut");
-	if (In && In->bMarcheEssai) Perso->AddMovementInput(FRotator(0, -X.Cap, 0).Vector(), 1.f);
-	if (X.Action == TEXT("saut") && !bSauteVue && TVue > X.Duree - 0.1f) { bSauteVue = true; if (In) In->Sauter(); }      // saute juste avant la première image
-	// les premières images montrent les oiseaux posés, l'alarme part ensuite (TVue repart à chaque image d'une série)
-	if (X.Action == TEXT("envol") && (NbPris >= 1 || TVue > 1.5f)) if (auto* E = GetWorld()->GetSubsystem<UVCEnvolSousSysteme>(); E && !E->EnVol()) E->Effrayer(X.P);
+		if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
+		Cam->GetCameraComponent()->SetFieldOfView(X.Champ); Cam->GetCameraComponent()->bConstrainAspectRatio = false;
+		Cam->SetActorLocationAndRotation(Monde(X.P), FRotator(X.Tangage, -X.Cap, 0));
+		PC->SetViewTarget(Cam);
+		return true;
+	}
+	PC->SetViewTarget(Perso.Get());
+	PC->SetControlRotation(FRotator(-9.f, -X.Cap, 0));
+	if (X.Action == TEXT("barque")) { if (X.P.Z > -1.0) { BP = FVector2D(X.P); BLacet = FMath::DegreesToRadians(X.Cap); } BV = 0.f; Embarquer(); }
+	else { Perso->TeleportTo(Monde(X.P), FRotator(0, -X.Cap, 0), false, true); DernierBon = FVector::ZeroVector; Perso->LaunchCharacter(FRotator(0, -X.Cap, 0).Vector() * X.Elan, true, false); }
+	return true;
+}
+
+void UVCBayouSousSysteme::SuivreVue(const FVCVue& X, float Dt)
+{
+	if (UVCInteractionSousSysteme* In = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>())
+	{
+		const bool bSaut = X.Action == TEXT("saut");
+		In->bMarcheEssai = bSaut || X.Action == TEXT("marche");
+		if (bSaut) Perso->AddMovementInput(FRotator(0, -X.Cap, 0).Vector(), 1.f);
+		if (bSaut && !bSauteVue && TVue > X.Duree - 0.1f) { bSauteVue = true; In->Sauter(); }      // saute juste avant la première image
+	}
+	// les premières images montrent les oiseaux posés, l'alarme part ensuite
+	if (X.Action == TEXT("envol") && TPose > 1.5f) if (auto* E = GetWorld()->GetSubsystem<UVCEnvolSousSysteme>(); E && !E->EnVol()) E->Effrayer(X.P);
 	if (!X.Action.IsEmpty() && X.Cote != 0.f)      // caméra de profil, qui la suit
 	{
-		if (!Camera.IsValid()) Camera = GetWorld()->SpawnActor<ACameraActor>();
-		ACameraActor* C = Cast<ACameraActor>(Camera.Get());
+		if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
 		const FRotator R(0, -X.Cap, 0);
-		const FVector Va = Perso->GetActorLocation(), O = Va + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * X.Cote * 100.f + R.Vector() * (X.Avant >= 0.f ? X.Avant * 100.f : FMath::Abs(X.Cote) * 25.f) + FVector(0, 0, 35);
-		C->GetCameraComponent()->SetFieldOfView(X.Champ); C->GetCameraComponent()->bConstrainAspectRatio = false;
-		C->SetActorLocationAndRotation(O, (Va - O).Rotation());
-		PC->SetViewTarget(C);
+		const FVector Va = Perso->GetActorLocation(), Oeil = Va + FRotationMatrix(R).GetUnitAxis(EAxis::Y) * X.Cote * 100.f + R.Vector() * (X.Avant >= 0.f ? X.Avant * 100.f : FMath::Abs(X.Cote) * 25.f) + FVector(0, 0, 35);
+		Cam->GetCameraComponent()->SetFieldOfView(X.Champ); Cam->GetCameraComponent()->bConstrainAspectRatio = false;
+		Cam->SetActorLocationAndRotation(Oeil, (Va - Oeil).Rotation());
+		PC->SetViewTarget(Cam);
 	}
-	if (TVue > X.Duree * 0.5f) { SommeDt += FApp::GetDeltaTime(); SommeGpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()); ++NbDt; }
-	if (TVue > X.Duree && !bPris)
+	if (!bDiag && TVue > X.Duree) { bDiag = true; if (FParse::Param(FCommandLine::Get(), TEXT("VCDiagPerso"))) DiagPerso(X); }
+}
+
+FString UVCBayouSousSysteme::Notes() const
+{
+	const FVector M = SommeMs / FMath::Max(1, NbMs);
+	return FString::Printf(TEXT("\tbayou (barque %.2f betes %.2f insectes et herbe %.2f)\tbarque %.1f %.1f v %.2f"), M.X, M.Y, M.Z, BP.X, BP.Y, BV);
+}
+
+/** -VCDiagPerso : où sont les pièces du personnage (cheveux, visage, robe) au moment de l'image. */
+void UVCBayouSousSysteme::DiagPerso(const FVCVue& X) const
+{
+	TArray<AActor*> Ac{ Perso.Get() };
+	Perso->GetAllChildActors(Ac, true);
+	for (const AActor* A : Ac)
 	{
-		bPris = true;
-		// -VCDiagPerso : où sont les pièces du personnage (cheveux, visage, robe) au moment de l'image
-		if (FParse::Param(FCommandLine::Get(), TEXT("VCDiagPerso")))
+		TInlineComponentArray<USceneComponent*> Cs(A);
+		for (const USceneComponent* S : Cs)
 		{
-			TArray<AActor*> Ac{ Perso.Get() };
-			Perso->GetAllChildActors(Ac, true);
-			for (const AActor* A : Ac)
-			{
-				TInlineComponentArray<USceneComponent*> Cs(A);
-				for (const USceneComponent* S : Cs)
-				{
-					UE_LOG(LogVCBayou, Display, TEXT("diag %s %s (%s) sur %s os %s : z %.0f, bornes z %.0f +- %.0f, rel %s%s"), *X.Nom, *S->GetName(), *S->GetClass()->GetName(),
-						S->GetAttachParent() ? *S->GetAttachParent()->GetName() : TEXT("-"), *S->GetAttachSocketName().ToString(), S->GetComponentLocation().Z, S->Bounds.Origin.Z, S->Bounds.BoxExtent.Z, *S->GetRelativeLocation().ToCompactString(), S->IsVisible() ? TEXT("") : TEXT(" (caché)"));
-				}
-				TInlineComponentArray<UPrimitiveComponent*> Ps(A);
-				for (const UPrimitiveComponent* S : Ps)
-				{
-					if (S->GetFName() == TEXT("Hair") || S->GetFName() == TEXT("Face")) UE_LOG(LogVCBayou, Display, TEXT("diag %s boîte de %s : centre %s, demi %s"), *X.Nom, *S->GetName(), *S->Bounds.Origin.ToCompactString(), *S->Bounds.BoxExtent.ToCompactString());
-				}
-				TInlineComponentArray<USkeletalMeshComponent*> Ms(A);
-				for (const USkeletalMeshComponent* M : Ms)
-				{
-					if (M->GetBoneIndex(TEXT("head")) != INDEX_NONE) UE_LOG(LogVCBayou, Display, TEXT("diag %s tête de %s : %s, LOD %d, rot %s"), *X.Nom, *M->GetName(), *M->GetBoneLocation(TEXT("head")).ToCompactString(), M->GetPredictedLODLevel(), *M->GetBoneQuaternion(TEXT("head")).Rotator().ToCompactString());
-				}
-			}
+			UE_LOG(LogVCBayou, Display, TEXT("diag %s %s (%s) sur %s os %s : z %.0f, bornes z %.0f +- %.0f, rel %s%s"), *X.Nom, *S->GetName(), *S->GetClass()->GetName(),
+				S->GetAttachParent() ? *S->GetAttachParent()->GetName() : TEXT("-"), *S->GetAttachSocketName().ToString(), S->GetComponentLocation().Z, S->Bounds.Origin.Z, S->Bounds.BoxExtent.Z, *S->GetRelativeLocation().ToCompactString(), S->IsVisible() ? TEXT("") : TEXT(" (caché)"));
 		}
-		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + (X.Images > 1 ? FString::Printf(TEXT("_%02d"), NbPris) : FString()) + TEXT(".png")), false, false);
-		if (++NbPris < X.Images) { bPris = false; TVue = X.Duree - X.Pas + 1e-3f; return; }
-		FTextureMemoryStats Mem; RHIGetTextureMemoryStats(Mem);
-		const FVector P = Plan(Perso->GetActorLocation());
-		Mesures += FString::Printf(TEXT("%s\t%.1f ms\tGPU %.1f ms\tjeu %.1f rendu %.1f rhi %.1f\tbayou (barque %.2f betes %.2f insectes et herbe %.2f)\tjoueur %.1f %.1f %.2f\tbarque %.1f %.1f v %.2f\n"), *X.Nom, 1000.f * SommeDt / FMath::Max(1, NbDt), SommeGpu / FMath::Max(1, NbDt),
-			FPlatformTime::ToMilliseconds(GGameThreadTime), FPlatformTime::ToMilliseconds(GRenderThreadTime), FPlatformTime::ToMilliseconds(GRHIThreadTime),
-			SommeMs.X / FMath::Max(1, NbDt), SommeMs.Y / FMath::Max(1, NbDt), SommeMs.Z / FMath::Max(1, NbDt), P.X, P.Y, P.Z, BP.X, BP.Y, BV);
-		return;
-	}
-	if (bPris && TVue > X.Duree + 0.5f)
-	{
-		if (IVue + 1 < Vues.Num()) { Pose(IVue + 1); return; }
-		FFileHelper::SaveStringToFile(Mesures, *(Dossier / TEXT("mesures.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
-		UE_LOG(LogVCBayou, Display, TEXT("essai fini"));
-		FPlatformMisc::RequestExit(false, TEXT("VCBayou"));
+		TInlineComponentArray<UPrimitiveComponent*> Ps(A);
+		for (const UPrimitiveComponent* S : Ps)
+		{
+			if (S->GetFName() == TEXT("Hair") || S->GetFName() == TEXT("Face")) UE_LOG(LogVCBayou, Display, TEXT("diag %s boîte de %s : centre %s, demi %s"), *X.Nom, *S->GetName(), *S->Bounds.Origin.ToCompactString(), *S->Bounds.BoxExtent.ToCompactString());
+		}
+		TInlineComponentArray<USkeletalMeshComponent*> Ms(A);
+		for (const USkeletalMeshComponent* M : Ms)
+		{
+			if (M->GetBoneIndex(TEXT("head")) != INDEX_NONE) UE_LOG(LogVCBayou, Display, TEXT("diag %s tête de %s : %s, LOD %d, rot %s"), *X.Nom, *M->GetName(), *M->GetBoneLocation(TEXT("head")).ToCompactString(), M->GetPredictedLODLevel(), *M->GetBoneQuaternion(TEXT("head")).Rotator().ToCompactString());
+		}
 	}
 }

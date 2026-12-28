@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_pompe",
+ "nom": "Pompe à essence du magasin",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.762,
+  0.44,
+  2.491
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_pompe"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e9e577498f62d8af"
+ }
+}

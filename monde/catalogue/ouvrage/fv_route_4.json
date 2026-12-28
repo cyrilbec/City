@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_route_4",
+ "nom": "Chaussée de la route du fleuve, tronçon 4",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  200.864,
+  35.011,
+  0.375
+ ],
+ "matiere": "asphalte",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_route_4"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "413d6b4967c6b49a"
+ }
+}

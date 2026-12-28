@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "jardiniere2",
+ "nom": "Jardinière de fenêtre 2",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.118,
+  0.489,
+  0.718
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_jardiniere2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "db93615b5a1a6933"
+ }
+}

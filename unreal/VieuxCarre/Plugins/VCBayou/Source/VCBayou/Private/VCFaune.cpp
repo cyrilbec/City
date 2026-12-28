@@ -149,8 +149,9 @@ UAnimSequence* UVCFauneSousSysteme::Sequence(int32 Esp, FName Clip)
 
 bool UVCFauneSousSysteme::Charger()
 {
-	const TSharedPtr<FJsonObject> Place = LireJson(FPaths::ProjectDir() / TEXT("Data/bayou/faune.json"));
-	if (!Place.IsValid()) { UE_LOG(LogVCFaune, Display, TEXT("pas de Data/bayou/faune.json : aucune bête")); return false; }
+	const TSharedPtr<FJsonValue> Fiche = VCBayouRepere::Fiche(TEXT("vie"), TEXT("faune"));
+	if (!Fiche.IsValid()) { UE_LOG(LogVCFaune, Display, TEXT("fiche du bayou sans « faune » : aucune bête")); return false; }
+	const TSharedPtr<FJsonObject> Place = Fiche->AsObject();
 	// le référentiel du dépôt d'abord ; une copie dans Data/bayou pour un jeu empaqueté
 	FString Racine = FPaths::ProjectDir() / TEXT("../../data/faune");
 	if (!FPaths::FileExists(Racine / TEXT("referentiel.json"))) Racine = FPaths::ProjectDir() / TEXT("Data/bayou/faune");
@@ -290,7 +291,7 @@ float UVCFauneSousSysteme::Sol(const FVCIndividu& B, double X, double Y, double 
 	UWorld* W = GetWorld();
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCFaune), true);
 	Q.AddIgnoredActor(Porteur);
-	if (Bayou.IsValid()) Q.AddIgnoredActor(Bayou->Porteur);
+	if (Bayou.IsValid()) Q.AddIgnoredActor(Bayou->Acteur());
 	if (const APlayerController* PC = W->GetFirstPlayerController()) Q.AddIgnoredActor(PC->GetPawn());
 	FHitResult H;
 	const float Fond = Bayou.IsValid() ? Bayou->Sol(X, Y) : 0.f;
@@ -325,7 +326,7 @@ bool UVCFauneSousSysteme::Barre(const FVCIndividu& B, const FVector& De, const F
 	const FVector H(0, 0, r + 0.1);
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCFaune), true);
 	Q.AddIgnoredActor(Porteur);
-	if (Bayou.IsValid()) Q.AddIgnoredActor(Bayou->Porteur);
+	if (Bayou.IsValid()) Q.AddIgnoredActor(Bayou->Acteur());
 	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController()) Q.AddIgnoredActor(PC->GetPawn());
 	FHitResult T;
 	return GetWorld()->SweepSingleByChannel(T, Ue(De + H), Ue(FVector(A.X, A.Y, De.Z) + H), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(r * 100.f), Q) && !T.bStartPenetrating;

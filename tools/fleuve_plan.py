@@ -1,12 +1,13 @@
 """Plan de la route du fleuve (Python ordinaire, graine fixe) : relief, route, champs de canne, allée de chênes, lieux, vie.
 
     python tools/fleuve_plan.py --sortie <dossier>   # calé sur la grande carte (out/carte/) : fleuve.json, terrain.npz, calage.npz, grille.bin
-    python tools/fleuve_plan.py --ancien             # le plan à part, comme avant : out/fleuve/plan et unreal/VieuxCarre/Data/fleuve
+    python tools/fleuve_plan.py --ancien             # le plan à part, comme avant : out/fleuve/plan
 
 Repère : mètres, x vers l'est, y vers le fleuve, z vers le haut (Unreal : y retourné, voir VCFleuve). La route longe la digue.
 Calé sur la carte (« Raccords », docs/STRUCTURE.md), le plan est posé cap 180° : la rive est celle de son Mississippi, le sol part
 de ses hauteurs (altitudes de la carte, eau à 0), et ce qui est posé suit ; voir tools/fleuve_carte.py.
-Sans --sortie, le plan calé va dans out/fleuve/carte : rien n'est écrit dans Data/ sans le demander.
+Sans --sortie, le plan calé va dans out/fleuve/carte. Rien n'est écrit dans Data/ : le lot devient la fiche du secteur par
+tools/import_monde.py (out/secteurs/fleuve/plat.json, puis tools/secteurs.py).
 Lieux et personnes inventés. Refaire les poses ne demande ni compilation ni import (voir docs/FLEUVE.md)."""
 import json
 import math
@@ -20,7 +21,6 @@ import fleuve_carte as FC
 
 RACINE = Path(__file__).resolve().parents[1]
 SORTIE = RACINE / "out" / "fleuve" / "plan"
-DATA = RACINE / "unreal" / "VieuxCarre" / "Data" / "fleuve"
 
 T0 = time.time()
 X0, X1, Y0, Y1 = -1300.0, 1300.0, -520.0, 760.0
@@ -1212,7 +1212,7 @@ def main(args=None):
     args = sys.argv[1:] if args is None else args
     ancien = "--ancien" in args
     dossier = Path(args[args.index("--sortie") + 1]).resolve() if "--sortie" in args else None
-    sortie, data = (dossier or SORTIE, dossier or DATA) if ancien else (dossier or RACINE / "out" / "fleuve" / "carte",) * 2
+    sortie = dossier or (SORTIE if ancien else RACINE / "out" / "fleuve" / "carte")
     if not ancien:
         FC.calculer(sortie)
         adapter(sortie)
@@ -1226,8 +1226,8 @@ def main(args=None):
         Q["copies"] = {n: L for n, L in copies.items() if L}
         json.dump(retires, open(sortie / "retires.json", "w", encoding="utf-8"), indent=0)
         print("[fleuve] retirés (eau, chaussée, hors emprise) :", {k: sum(v[k] for v in retires.values()) for k in ("eau", "route", "dehors")})
-    data.mkdir(parents=True, exist_ok=True)
-    json.dump(Q, open(data / "fleuve.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    sortie.mkdir(parents=True, exist_ok=True)
+    json.dump(Q, open(sortie / "fleuve.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     total = {}
     for n, L in copies.items():
         k = n.rstrip("0123456789")

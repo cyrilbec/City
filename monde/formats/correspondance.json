@@ -15,9 +15,9 @@
   "tram": "vehicules",
   "depart": "depart",
   "copies_monde": "poses",
-  "boites_monde": "collisions",
-  "boites_hors_monde": "propre",
-  "degage": "propre"
+  "boites_monde": "collisions_monde",
+  "boites_hors_monde": "collisions_carte",
+  "degage": "poses"
  },
  "unreal/VieuxCarre/Data/fleuve/fleuve.json": {
   "matiere_sol": "propre",
@@ -75,12 +75,20 @@
   "lx": "propre",
   "ly": "propre",
   "village": "propre",
+  "copies": "poses",
+  "copies_carte": "poses",
+  "lampes": "lampes",
   "lieux": "lieux",
+  "betes": "vie",
+  "faune": "vie",
+  "perchoirs": "vie",
   "chenaux": "traces",
   "sentiers": "traces",
   "ponts": "traces",
   "passerelle": "traces",
-  "betes": "vie",
-  "compte": "propre"
+  "fumees": "effets",
+  "cloche": "propre",
+  "port": "propre",
+  "rituel": "propre"
  }
 }

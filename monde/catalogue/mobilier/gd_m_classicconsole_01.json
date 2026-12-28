@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_classicconsole_01",
+ "nom": "Console classique 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.543,
+  0.589,
+  0.949
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_ClassicConsole_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_ClassicConsole_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "console_classique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "baad356c548297d0"
+ }
+}

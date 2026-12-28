@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "carillon",
+ "nom": "Carillon à vent",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.116,
+  0.12,
+  0.6
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_carillon"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c4bc4d04454ecdad"
+ }
+}

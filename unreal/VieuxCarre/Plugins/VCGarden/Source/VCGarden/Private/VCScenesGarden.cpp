@@ -31,8 +31,8 @@ void UVCScenesGardenSousSysteme::Poser()
 {
 	bPose = true;
 	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-	Defile = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
-	Bal = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
+	Defile = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
+	Bal = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
 	const FTransform Place = GetWorld()->GetSubsystem<UVCGardenSousSysteme>()->LaZone().T;
 	Defile->SetActorTransform(Place);
 	Bal->SetActorTransform(Place);

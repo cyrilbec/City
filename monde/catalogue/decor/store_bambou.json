@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "store_bambou",
+ "nom": "Store de bambou à demi déroulé",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.8,
+  0.077,
+  0.976
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_store_bambou"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "a601f8bc9773b431"
+ }
+}

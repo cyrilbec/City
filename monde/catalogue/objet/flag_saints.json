@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_saints",
+ "nom": "Drapeau des Saints",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.256,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_saints"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "3f348c83f8b83cb5"
+ }
+}

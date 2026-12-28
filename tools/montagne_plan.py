@@ -1,7 +1,8 @@
 """Zone montagneuse (région inventée d'allure appalachienne, les « Monts de la Brume ») : relief érodé, lac, torrent, cascade, sentiers, clairières,
 emplacements des bâtiments, de la forêt, des rochers, de la vie. Graine fixe : même carte à chaque fois. Voir docs/MONTAGNE.md.
 
-    python tools/montagne_plan.py            # out/montagne/plan/terrain.npz, Data/montagne/montagne.json et Data/montagne/inst/*.bin
+    python tools/montagne_plan.py            # out/montagne/plan/terrain.npz, out/secteurs/montagne/{plat.json, inst/}, puis la fiche
+                                             # du secteur (tools/secteurs.py) ; Data/montagne/ garde vues.json et grille.bin
     python tools/montagne_plan.py --carte    # en plus : out/montagne/plan/carte.png (relief ombré, eau, sentiers)
 
 Posé sur la grande carte (« place » remplie dans monde/zones/04_monts_de_la_brume/zone.json), le relief, le lac et le cours d'eau viennent
@@ -47,7 +48,9 @@ POSE = _place()
 CARTE = POSE is not None
 SORTIE = Path(_option("--sortie")).resolve() if _option("--sortie") else None
 PLAN = SORTIE / "plan" if SORTIE else RACINE / "out" / "montagne" / "plan"
-DATA = SORTIE / "Data" if SORTIE else RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne"
+DATA = SORTIE / "Data" if SORTIE else RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne"       # vues.json, grille.bin
+ATELIER = SORTIE / "Data" if SORTIE else RACINE / "out" / "secteurs" / "montagne"
+PLAT = ATELIER / ("montagne.json" if SORTIE else "plat.json")                                      # avec --sortie : un lot, comme avant
 UE = SORTIE / "ue" if SORTIE else RACINE / "out" / "montagne" / "ue"
 
 
@@ -1257,6 +1260,7 @@ class Lots:
 def main():
     PLAN.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
+    ATELIER.mkdir(parents=True, exist_ok=True)
     if CARTE:
         loin = milieu = None
         monde, champs = carte_monde()
@@ -1809,7 +1813,7 @@ def main():
     if CARTE:
         decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, marches)
         degage_vues(lots, json.loads((DATA / "vues.json").read_text(encoding="utf-8"))["vues"])
-    total = lots.ecrit(DATA / "inst")
+    total = lots.ecrit(ATELIER / "inst")
     log("copies :", sum(total.values()), {k_: v for k_, v in sorted(total.items())})
 
     if not CARTE:
@@ -2386,7 +2390,7 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, marches):
     """Bâtiments, gens, bêtes, sons, lampes, lieux, départ et retour : tout ce que le greffon pose en plus des semis."""
     import montagne_vie
     d = montagne_vie.decor(pres, zb, dict(sentiers), ponts, torrent, ruisseau_bas, LIEUX, CHUTE, BELVEDERE, marches)
-    (DATA / "montagne.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    PLAT.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     np.savez(PLAN / "decor.npz", ponts=np.array([[*q["p"], q["cap"], q["long"]] for q in ponts] or [[0] * 5]))
     log("décor écrit")
 
@@ -2394,3 +2398,6 @@ def decor(pres, zb, sentiers, ponts, torrent, ruisseau_bas, marches):
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     main()
+    if not SORTIE:                             # dans les dossiers du jeu : la fiche du secteur suit
+        import secteurs
+        secteurs.ecrire("montagne")

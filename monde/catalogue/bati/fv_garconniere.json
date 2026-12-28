@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_garconniere",
+ "nom": "Garçonnière de l'habitation",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  7.49,
+  6.695,
+  8.053
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_garconniere"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "87f859829c0e3e4b"
+ }
+}

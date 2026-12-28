@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "trottoir_mouille0",
+ "nom": "Trottoir encore mouillé 0",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  4.957,
+  1.854,
+  0.001
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_trottoir_mouille0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "df0bb5fe3a2dabe1"
+ }
+}

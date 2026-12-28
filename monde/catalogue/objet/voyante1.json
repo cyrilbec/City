@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "voyante1",
+ "nom": "Voyante : crâne, bougies et pancarte",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.513,
+  0.676,
+  0.519
+ ],
+ "matiere": "cire",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_voyante1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "11cf200a48b5740d"
+ }
+}

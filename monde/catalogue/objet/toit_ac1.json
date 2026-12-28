@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "toit_ac1",
+ "nom": "Groupe de climatisation de toit, deux ventilateurs",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  2.38,
+  0.765,
+  0.89
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_toit_ac1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/toits.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "09aa1551a31830dc"
+ }
+}

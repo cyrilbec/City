@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "lierre0",
+ "nom": "Plante grimpante sans fleurs 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  3.176,
+  0.313,
+  4.095
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_lierre0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "4d4cf7e08bfebfa5"
+ }
+}

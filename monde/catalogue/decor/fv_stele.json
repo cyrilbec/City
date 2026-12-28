@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_stele",
+ "nom": "Stèle du cimetière",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.5,
+  0.95,
+  2.12
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_stele"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b17a7461cedff155"
+ }
+}

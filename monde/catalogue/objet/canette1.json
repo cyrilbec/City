@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "canette1",
+ "nom": "Canette écrasée 1",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.12,
+  0.064,
+  0.052
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_canette1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "ae030f594e011ec6"
+ }
+}

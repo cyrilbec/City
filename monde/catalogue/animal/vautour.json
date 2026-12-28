@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "vautour",
+ "nom": "Vautour en vol",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.757,
+  2.124,
+  0.29
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_vautour"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "9f4efd432deefa06"
+ }
+}

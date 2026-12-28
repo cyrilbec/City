@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_rainbow",
+ "nom": "Drapeau arc-en-ciel",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.261,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_rainbow"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "e67839f7aa0f9657"
+ }
+}

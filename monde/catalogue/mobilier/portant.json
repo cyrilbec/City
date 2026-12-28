@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "portant",
+ "nom": "Portant de vêtements",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.268,
+  0.5,
+  1.497
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_portant"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "02ff4087a2e9fb5e"
+ }
+}

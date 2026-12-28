@@ -43,5 +43,10 @@ __pycache__/
 # montagne : positions de la foret, refaites par tools/montagne_plan.py (26 Mo)
 /unreal/VieuxCarre/Data/montagne/inst/
 /unreal/VieuxCarre/Data/montagne/inst_monde/
+# montagne : lots binaires du secteur, refaits par « python tools/montagne_plan.py » puis « python tools/monts_monde.py »
+/monde/zones/04_monts_de_la_brume/lac_aux_corbeaux/
 # grande carte : vie, sons et cassables par bloc, refaits par unreal/scripts/socle.py
 /unreal/VieuxCarre/Data/monde/
+# copies pour le jeu des fiches de monde/, refaites par « python tools/secteurs.py publier »
+/unreal/VieuxCarre/Data/secteurs/
+/unreal/VieuxCarre/Data/catalogue.json

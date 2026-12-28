@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cim_vegetation",
+ "nom": "Cimetière du Garden District, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  41.067,
+  35.376,
+  6.47
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cim_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_cimetiere.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "69b60cfee90c2437"
+ }
+}

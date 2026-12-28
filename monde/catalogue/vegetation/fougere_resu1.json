@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fougere_resu1",
+ "nom": "Fougère résurrection 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.413,
+  0.256,
+  0.089
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_fougere_resu1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9706a216326c4094"
+ }
+}

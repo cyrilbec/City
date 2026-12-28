@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mouette0",
+ "nom": "Mouette en vol, ailes levées",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.95,
+  0.744,
+  0.475
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_mouette0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "2238e0ad3dbefcef"
+ }
+}

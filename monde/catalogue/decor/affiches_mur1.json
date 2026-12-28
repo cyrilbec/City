@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "affiches_mur1",
+ "nom": "Affichettes collées au mur 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.187,
+  0.029,
+  0.732
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_affiches_mur1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9b975305bdd0b23d"
+ }
+}

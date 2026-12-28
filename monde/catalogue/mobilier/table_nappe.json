@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "table_nappe",
+ "nom": "Table pliante nappée",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.126,
+  0.926,
+  0.7
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_table_nappe"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "fb637fc6b44c201a"
+ }
+}

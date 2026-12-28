@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "railpot0",
+ "nom": "Pot retombant accroché au garde-corps 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.551,
+  0.534,
+  0.528
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_railpot0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9e825734ab2bf3e3"
+ }
+}

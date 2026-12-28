@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_vapeur",
+ "nom": "Bateau à vapeur du fleuve",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  37.735,
+  10.0,
+  16.818
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_vapeur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ca5c4a3c2bebfc01"
+ }
+}

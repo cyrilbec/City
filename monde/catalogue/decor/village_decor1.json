@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "id": "village_decor1",
+ "nom": "Meubles et décor de la maison du bayou 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  11.905,
+  17.961,
+  5.843
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_village_decor1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py",
+  "derive_de": [
+   "canape_02",
+   "chaise_gallinera",
+   "coffre_au_tresor",
+   "console_classique_01",
+   "corbeille_en_osier_01",
+   "fauteuil_01",
+   "fauteuil_a_bascule_01",
+   "horloge_comtoise_ancienne_01",
+   "lampe_a_huile_ancienne",
+   "lustre_01",
+   "lustre_lanterne_01",
+   "meuble_a_tiroirs",
+   "miroir_ouvrage_01",
+   "plante_en_pot_04",
+   "table_basse_01",
+   "table_d_appoint_01",
+   "table_de_chevet_classique_01",
+   "table_ronde_en_bois_01",
+   "tonneau_de_vin_01",
+   "valise_ancienne",
+   "vase_ancien_en_ceramique_01",
+   "vase_en_laiton_02",
+   "vase_en_laiton_03"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d96acba9f104f59e"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_roulant1",
+ "nom": "Bac roulant de recyclage",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.62,
+  0.72,
+  1.13
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_roulant1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9d2dc0ad1138089d"
+ }
+}

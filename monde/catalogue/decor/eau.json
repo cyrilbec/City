@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "eau",
+ "nom": "Nappe d'eau du bayou",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1520.0,
+  1320.0,
+  0.0
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_eau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "050c59e5d0f2fd33"
+ }
+}

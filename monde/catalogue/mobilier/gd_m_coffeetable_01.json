@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_coffeetable_01",
+ "nom": "Table basse 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.54,
+  0.973,
+  0.523
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_CoffeeTable_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_CoffeeTable_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "table_basse_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a72d2672f86b29e5"
+ }
+}

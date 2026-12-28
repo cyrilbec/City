@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_moulin",
+ "nom": "Moulin Varenne",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  9.686,
+  17.739,
+  10.258
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_moulin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "810a55ec819d364f"
+ }
+}

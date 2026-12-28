@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "street_lantern",
+ "nom": "Lampadaire à lanterne",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.72,
+  0.386,
+  3.933
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_street_lantern"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "153f5a976d982799"
+ }
+}

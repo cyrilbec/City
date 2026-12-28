@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "menu",
+ "nom": "Porte-menu de restaurant",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.396,
+  0.396,
+  1.5
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_menu"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "2b7822c5bb9e4a03"
+ }
+}

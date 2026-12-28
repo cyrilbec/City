@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "paillasson0",
+ "nom": "Paillasson 0",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.842,
+  0.54,
+  0.021
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_paillasson0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "985fd1c298ee4943"
+ }
+}

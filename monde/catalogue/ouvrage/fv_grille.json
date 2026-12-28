@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_grille",
+ "nom": "Grille de fer de l'habitation",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.03,
+  0.07,
+  1.5
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_grille"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "faee11d750408688"
+ }
+}

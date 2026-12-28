@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_racine",
+ "nom": "Racine des monts",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.453,
+  1.499,
+  0.132
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_racine"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "racine_isolee"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a2420e6dc41dfb0f"
+ }
+}

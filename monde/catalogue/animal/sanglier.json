@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "sanglier",
+ "nom": "Sanglier",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.542,
+  0.37,
+  0.732
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_sanglier"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c8394fd3cbce10ef"
+ }
+}

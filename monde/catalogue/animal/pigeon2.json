@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "pigeon2",
+ "nom": "Pigeon qui marche",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.156,
+  0.417,
+  0.308
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pigeon2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "e0c1554094373bff"
+ }
+}

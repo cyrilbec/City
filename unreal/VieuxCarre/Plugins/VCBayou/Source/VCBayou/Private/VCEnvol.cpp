@@ -75,14 +75,11 @@ void UVCEnvolSousSysteme::OnWorldBeginPlay(UWorld& W)
 void UVCEnvolSousSysteme::Installer(UWorld& W)
 {
 	bInstalle = true;
-	FString S; TSharedPtr<FJsonObject> J;
-	if (!FFileHelper::LoadFileToString(S, *(FPaths::ProjectDir() / TEXT("Data/bayou/envol.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), J) || !J.IsValid())
-	{
-		UE_LOG(LogVCEnvol, Warning, TEXT("Data/bayou/envol.json illisible : pas de dortoir")); return;
-	}
+	const TSharedPtr<FJsonValue> Fiche = VCBayouRepere::Fiche(TEXT("vie"), TEXT("perchoirs"));
+	if (!Fiche.IsValid()) { UE_LOG(LogVCEnvol, Warning, TEXT("fiche du bayou sans perchoirs : pas de dortoir")); return; }
 	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
 	Porteur = W.SpawnActor<AVCBayouPorteur>(SP);
-	const TArray<TSharedPtr<FJsonValue>>& L = J->GetArrayField(TEXT("perchoirs"));
+	const TArray<TSharedPtr<FJsonValue>>& L = Fiche->AsArray();
 	for (int32 i = 0; i < L.Num(); ++i)
 	{
 		const auto& Q = L[i]->AsArray();

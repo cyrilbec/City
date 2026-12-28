@@ -1,6 +1,7 @@
 """Garden District praticable (chantier M38) : données du greffon VCGarden et niveau /Game/Garden/L_GardenDistrict.
 
-    python unreal/scripts/garden.py                                   # données (après tools/gd_export.py et tools/gd_lieux.py)
+    python unreal/scripts/garden.py                                   # données (après tools/gd_export.py et tools/gd_lieux.py) :
+                                                                      # out/secteurs/garden/plat.json, puis la fiche (tools/secteurs.py)
     VC_GARDEN=niveau UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/garden.py -AllowCommandletRendering
 
 Les matières et maillages gd_* passent par bayou.py (VC_BAYOU=materiaux,maillages VC_BAYOU_MAILLES=gd_...), voir docs/GARDEN.md."""
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
-UE, DATA = RACINE / "out" / "bayou" / "ue", RACINE / "unreal" / "VieuxCarre" / "Data" / "garden"
+UE = RACINE / "out" / "bayou" / "ue"
 
 
 def donnees():
@@ -65,8 +66,13 @@ def donnees():
                     herbe[k % 3].append([round(x + c * px - s * py, 2), round(y + s * px + c * py, 2), round(z + pz - .01, 3), round(a + pa, 2), e])
         for k in range(3):
             Q["copies"][f"gazon{k}"] = herbe[k]
-    DATA.mkdir(parents=True, exist_ok=True)
-    json.dump(Q, open(DATA / "garden.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    sys.path.append(str(RACINE / "tools"))                  # append : tools/ a des noms qui sont aussi ici (sons.py)
+    import secteurs
+    from commun import secteur
+    d = secteur.atelier("garden")
+    d.mkdir(parents=True, exist_ok=True)
+    json.dump(Q, open(d / "plat.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    secteurs.ecrire("garden")
     print("[garden] données :", sum(map(len, Q["copies"].values())), "copies,", len(Q["boites"]), "boîtes,", len(Q["lampes"]), "lampes")
 
 

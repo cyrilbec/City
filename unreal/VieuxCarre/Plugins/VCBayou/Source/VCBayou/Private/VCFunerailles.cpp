@@ -236,6 +236,6 @@ void UVCFuneraillesSousSysteme::Tick(float Dt)
 			if (const APawn* Moi = PC->GetPawn(); Moi && Barques[0] && FVector::Dist2D(Moi->GetActorLocation(), Barques[0]->GetActorLocation()) < 4500.f)
 			{
 				bDit = true;
-				B->Dire(TEXT("Les funérailles sur l'eau"), TEXT("Ils remontent vers la chapelle oubliée."));
+				B->Annoncer(TEXT("Les funérailles sur l'eau"), TEXT("Ils remontent vers la chapelle oubliée."));
 			}
 }

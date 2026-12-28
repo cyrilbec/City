@@ -3,10 +3,13 @@
     python tools/structure.py                contrôle tout ; code 1 s'il y a une erreur
     python tools/structure.py zones          tableau des zones : rectangle, surface, contenu, état
     python tools/structure.py ou 902 1242    zone, bloc et voisines d'un point de la carte (mètres)
+    python tools/structure.py secteurs-unreal
+                                             recopie les fiches des secteurs et le catalogue des maillages dans Data/ (secteurs/, catalogue.json)
     python tools/structure.py zones-unreal [--sortie f.json]
                                              engendre unreal/VieuxCarre/Data/zones.json depuis les fiches (au moment de l'import)
 
-Lecture seule, sauf « zones-unreal ». Un rectangle est fait de blocs entiers de 500 m (tools/carte_blocs.py) : chaque bloc du monde a une zone et une seule.
+Lecture seule, sauf « zones-unreal » et « secteurs-unreal ».
+Un rectangle est fait de blocs entiers de 500 m (tools/carte_blocs.py) : chaque bloc du monde a une zone et une seule.
 """
 import json
 import math
@@ -17,7 +20,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "tools"))
 import carte_blocs as B  # noqa: E402
-from commun import donnees  # noqa: E402
+from commun import catalogue, donnees, secteur  # noqa: E402
 
 MONDE = RACINE / "monde"
 ZONES_UNREAL = RACINE / "unreal/VieuxCarre/Data/zones.json"        # engendré : lu par le jeu (VCZones.h) et unreal/scripts/socle.py
@@ -195,8 +198,33 @@ def controle_lieux(Z, g):
     return err
 
 
+def controle_contenu(cle, f, C, assets):
+    """La fiche d'un secteur : chaque asset a un maillage, les fichiers binaires sont entiers, la copie du jeu est à jour."""
+    err, note, ou = [], [], f.relative_to(MONDE / "zones").as_posix()
+    for n in sorted({p["asset"] for p in C.get("poses", [])}):
+        if n not in assets:
+            err.append("%s : « %s » n'est pas au catalogue" % (ou, n))
+        elif not assets[n].get("fichiers", {}).get("unreal"):
+            err.append("%s : « %s » n'a pas de maillage au catalogue (python tools/catalogue_quartiers.py)" % (ou, n))
+    lots = [p for p in C.get("poses", []) if "fichier" in p]
+    if lots and not f.with_suffix("").is_dir():
+        note.append("%s : fichiers binaires absents de ce disque (hors dépôt, refaits par l'atelier)" % ou)
+    elif lots:
+        for p in lots:
+            b, pas = f.with_suffix("") / p["fichier"], 4 * len(p.get("colonnes", []))
+            if not b.is_file():
+                err.append("%s : fichier absent, %s" % (ou, p["fichier"]))
+            elif not pas or b.stat().st_size % pas:
+                err.append("%s : %s ne fait pas un nombre entier de copies (colonnes : %d)" % (ou, p["fichier"], pas // 4))
+    if cle and secteur.en_retard(cle):
+        note.append("%s : la copie lue par le jeu est en retard (%d fichiers) ; « secteurs-unreal »" % (ou, len(secteur.en_retard(cle))))
+    return err, note
+
+
 def controle_secteurs(Z):
-    err, note = [], []
+    err, note, assets = [], [], catalogue.fiches()
+    if secteur.publier_catalogue(simule=True):
+        note.append("Data/catalogue.json (lu par le jeu) est en retard sur le catalogue ; « secteurs-unreal »")
     monde = (RACINE / "out/carte/monde.json").is_file()
     for z in Z:
         for s in z["secteurs"]:
@@ -230,7 +258,11 @@ def controle_secteurs(Z):
                     note.append("%s : dépasse de %.0f m, prévu" % (ou, d))
             f = z["fichier"].parent / (s["id"] + ".json")
             if f.is_file():
-                err += schema("contenu.schema.json", json.loads(f.read_text(encoding="utf-8")), ou)
+                C = json.loads(f.read_text(encoding="utf-8"))
+                err += schema("contenu.schema.json", C, ou)
+                e, n = controle_contenu(s.get("cle_unreal"), f, C, assets)
+                err += e
+                note += n
             elif z["migration"] == "faite":
                 err.append("%s : zone migrée sans son contenu %s" % (ou, f.name))
     cles = [s["cle_unreal"] for z in Z for s in z["secteurs"] if s.get("cle_unreal")]
@@ -244,13 +276,17 @@ def controle_secteurs(Z):
 
 
 def controle_correspondance():
-    """Chaque clé des anciens fichiers de zone a une section d'arrivée."""
+    """Chaque clé d'un atelier a une section d'arrivée : on lit son résultat (out/secteurs/<cle>/plat.json)."""
     err = []
     sections = set(json.loads((MONDE / "formats/contenu.schema.json").read_text(encoding="utf-8"))["properties"])
     for f, t in json.loads((MONDE / "formats/correspondance.json").read_text(encoding="utf-8")).items():
-        if f == "note" or not (RACINE / f).is_file():
+        if f == "note":
             continue
-        err += ["%s : clé « %s » sans destination" % (f, k) for k in lire(f) if k not in t]
+        cle = f.split("/")[-2]                              # la table garde les noms d'avant : unreal/VieuxCarre/Data/<cle>/…
+        source = secteur.atelier(cle) / "plat.json"
+        if not source.is_file():
+            continue
+        err += ["%s : clé « %s » sans destination" % (source.relative_to(RACINE).as_posix(), k) for k in lire(source) if k not in t]
         err += ["%s : « %s » envoyé vers une section inconnue, %s" % (f, k, v) for k, v in t.items() if v not in sections]
     return err
 
@@ -318,6 +354,9 @@ if __name__ == "__main__":
         ou(float(a[1]), float(a[2]))
     elif a[:1] == ["zones"]:
         tableau()
+    elif a == ["secteurs-unreal"]:
+        import secteurs
+        print("publié : %s ; Data/catalogue.json à jour" % ", ".join(secteurs.publier()))
     elif a[:1] == ["zones-unreal"] and (len(a) == 1 or len(a) == 3 and a[1] == "--sortie"):
         f = Path(a[2]) if len(a) == 3 else ZONES_UNREAL
         f.write_text(texte_zones_unreal(), encoding="utf-8", newline="\n")

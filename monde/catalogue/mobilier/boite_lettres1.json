@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "boite_lettres1",
+ "nom": "Boîte aux lettres à fente et courrier",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.4,
+  0.12,
+  0.39
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_boite_lettres1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "1fc123a66d589c7e"
+ }
+}

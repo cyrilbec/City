@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_touffe",
+ "nom": "Touffe d'herbe des monts",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.625,
+  0.715,
+  0.226
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_touffe"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "365c179ec22d37fd"
+ }
+}

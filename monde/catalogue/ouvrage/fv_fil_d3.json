@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_fil_d3",
+ "nom": "Fils télégraphiques descendant de 0,3 m",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  42.001,
+  1.814,
+  1.273
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_fil_d3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a429dc0a9d7cdfbd"
+ }
+}

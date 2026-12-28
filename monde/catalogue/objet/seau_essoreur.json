@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "seau_essoreur",
+ "nom": "Seau essoreur et balai à franges",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.664,
+  0.432,
+  1.451
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_seau_essoreur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "bb334a05d48c156e"
+ }
+}

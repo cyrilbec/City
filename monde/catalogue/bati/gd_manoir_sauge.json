@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_manoir_sauge",
+ "nom": "Manoir sauge",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.574,
+  15.461,
+  13.85
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_manoir_sauge"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b8896e2b969a6190"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "heron_guet",
+ "nom": "Héron à l'affût",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.088,
+  0.276,
+  1.353
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_heron_guet"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "08a5919c5827b07b"
+ }
+}

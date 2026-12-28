@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_azur",
+ "nom": "Jardin du manoir azur",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  25.5,
+  2.93
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_azur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3fc5099c50ddd1ba"
+ }
+}

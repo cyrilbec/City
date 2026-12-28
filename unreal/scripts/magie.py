@@ -10,6 +10,7 @@ import unreal
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+import import_maillage as IM  # noqa: E402
 from graphe_mat import ECHECS, Graphe  # noqa: E402
 
 JEU = "/Game/Magie"
@@ -55,16 +56,8 @@ def instance(nom, parent, **q):
 def main():
     lueur, peint = matiere("M_Lueur", True), matiere("M_Peint", False)
     ampoule = instance("MI_Ampoule", lueur, Force=95.)
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def import_fbx_propre")], esp)
     for f in sorted((RACINE / "out" / "magie" / "fbx").glob("*.fbx")):
-        o = esp["options_fbx"]()
-        o.static_mesh_import_data.set_editor_property("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)
-        t = unreal.AssetImportTask()
-        for k, v in dict(filename=str(f), destination_path=JEU, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True, factory=unreal.FbxFactory(), options=o).items():
-            setattr(t, k, v)
-        AT.import_asset_tasks([t])
+        IM.importe([(f, JEU, "SM_" + f.stem)])
         m = unreal.load_asset(f"{JEU}/SM_{f.stem}")
         neufs = []
         for s in m.get_editor_property("static_materials"):

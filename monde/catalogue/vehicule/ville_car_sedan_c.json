@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_sedan_c",
+ "nom": "Décapotable Mustang de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.814,
+  4.612,
+  1.229
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_sedan_c"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "decapotable_ford_mustang_1965"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_sedan_c : le nom « car_sedan_c » est porté par la fiche « decapotable_ford_mustang_1965 », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "01251497d70493a2"
+ }
+}

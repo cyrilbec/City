@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "biche",
+ "nom": "Biche qui broute",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.444,
+  0.441,
+  0.971
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_biche"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3a57eace81864364"
+ }
+}

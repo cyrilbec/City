@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "cageot",
+ "nom": "Caisse en plastique de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.298,
+  0.408,
+  0.264
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_cageot"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "caisse_en_plastique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "cb5dea5a4a530768"
+ }
+}

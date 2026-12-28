@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_caillou_a",
+ "nom": "Caillou des monts a",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.633,
+  0.624,
+  0.33
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_caillou_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "rochers_moussus_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "aa77d31e8015d0ce"
+ }
+}

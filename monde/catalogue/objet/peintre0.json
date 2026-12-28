@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "peintre0",
+ "nom": "Bac d'estampes d'un peintre",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.84,
+  0.457,
+  0.947
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_peintre0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c692d02a2ed35ad1"
+ }
+}

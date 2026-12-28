@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "lune",
+ "nom": "Papillon lune",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.096,
+  0.117,
+  0.026
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_lune"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "cf3d3f0d482d2e72"
+ }
+}

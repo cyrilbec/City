@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_16_9",
+ "nom": "Sol de la route du fleuve, carreau 16-9",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  0.741
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_16_9"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c13f7e50fc220910"
+ }
+}

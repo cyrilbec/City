@@ -13,6 +13,9 @@
  "alias": [
   "dry_branches_medium_01"
  ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_dry_branches_medium_01"
+ },
  "source": {
   "genre": "externe",
   "auteur": "Poly Haven",

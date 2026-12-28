@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "megots",
+ "nom": "Mégots et capsules",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.711,
+  0.222,
+  0.007
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_megots"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d5bbc88b31a0a38f"
+ }
+}

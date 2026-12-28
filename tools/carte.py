@@ -5,7 +5,7 @@ rien n'est téléchargé ni copié d'un autre jeu.
     python tools/carte.py ville bayou     seulement ceux-là
 
 Lit out/vieux_carre/city.json, out/bayou/plan/hauteur.npy, unreal/VieuxCarre/Data/bayou/ (plan.json, semis) et
-Data/garden/garden.json, out/bayou/ue/gd_lieux_lots.json. Écrit unreal/VieuxCarre/Data/carte/ : <quartier>.png, <quartier>_petit.png,
+la fiche du Garden District (monde/zones/13_garden_district), out/bayou/ue/gd_lieux_lots.json. Écrit unreal/VieuxCarre/Data/carte/ : <quartier>.png, <quartier>_petit.png,
 <quartier>.json (lieux, noms, zones), i_<pictogramme>.png, fond.png.
 
 Repère : mètres du plan (x, y vers le haut de la carte) ; dans Unreal X = 100 x, Y = -100 y. « nord » : direction du nord dans ce repère.
@@ -18,6 +18,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as ndi
+
+from commun import secteur
 
 RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "unreal" / "VieuxCarre" / "Data"
@@ -403,8 +405,7 @@ def ville():
 
 # ================================================================== bayou
 def bayou():
-    D = DATA / "bayou"
-    P = json.loads((D / "plan.json").read_text(encoding="utf-8"))
+    P = secteur.plat("bayou", monde=False)
     H = np.load(RACINE / "out/bayou/plan/hauteur.npy")[::-1]          # ligne 0 = nord
     t = Toile((-262, -55, 1262, 865), graine=23)
     # ---- terre et eau
@@ -434,8 +435,7 @@ def bayou():
     r = np.random.default_rng(5)
 
     def semis(nom):
-        f = D / "semis" / f"{nom}.bin"
-        return np.fromfile(f, np.float32).reshape(-1, 7)[:, :3] if f.exists() else np.zeros((0, 3))
+        return np.concatenate([np.zeros((0, 3))] + [np.fromfile(f, np.float32).reshape(-1, 7)[:, :3] for f in sorted(secteur.dossier("bayou").rglob(nom + ".bin"))])
 
     def clairseme(noms, ecart):
         pris, grille = [], {}
@@ -508,7 +508,7 @@ def bayou():
             k = dict(r=26, repere=True, secret=True, decouvre=45)
         if q["acces"] == "barque":
             k["barque"] = True
-        lieu(L, ident, q["nom"], q["texte"], q["x"], q["y"], ic, **k)
+        lieu(L, ident, q["nom"], q["texte"], *q["p"], ic, **k)
     lieu(L, "tombes", "Chapel Graveyard", "Quelques tombes à plaque d'ardoise, que l'eau approche.", 270, 341, "cimetiere", r=9, zmin=1.3)
     lieu(L, "ponton", "Skiff Landing", "La barque attend ici.", 470, 150, "barque", zmin=1.3)
     lieu(L, "faisdodo", "The Fais-Do-Do", "Le soir, on danse sur les planches au son du two-step.", 457, 134, "musique", zmin=1.3)
@@ -520,9 +520,9 @@ def bayou():
 
 # ================================================================== Garden District
 def garden():
-    G = json.loads((DATA / "garden" / "garden.json").read_text(encoding="utf-8"))
-    lots = json.loads((RACINE / "out/bayou/ue/gd_lieux_lots.json").read_text(encoding="utf-8"))["lots"]
     sys.path.insert(0, str(RACINE / "tools"))
+    G = secteur.plat("garden", monde=False)                 # la carte à part du quartier
+    lots = json.loads((RACINE / "out/bayou/ue/gd_lieux_lots.json").read_text(encoding="utf-8"))["lots"]
     from gd_lieux_pose import PLACES
     t = Toile((-232, -118, 232, 118), graine=31)
     r = np.random.default_rng(9)

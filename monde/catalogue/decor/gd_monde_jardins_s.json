@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_monde_jardins_s",
+ "nom": "Bords du Garden District, jardins côté sud",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  531.785,
+  51.48,
+  3.229
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_monde_jardins_s"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_bords.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "9ba2ccfb61072522"
+ }
+}

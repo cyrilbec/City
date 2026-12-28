@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "aigrette_vol",
+ "nom": "Aigrette en vol",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.859,
+  1.694,
+  0.132
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_aigrette_vol"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3bdbec325be2be71"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_flamme",
+ "nom": "Rite des tambours, flamme de bougie",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.026,
+  0.026,
+  0.096
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_flamme"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "fbc08dd9c9ac6928"
+ }
+}

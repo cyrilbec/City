@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "journal",
+ "nom": "Journal abandonné",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.56,
+  0.379,
+  0.007
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_journal"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "8a55ab8046c04a50"
+ }
+}

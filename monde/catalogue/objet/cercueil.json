@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "cercueil",
+ "nom": "Cercueil",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  2.17,
+  0.93,
+  0.606
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cercueil"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4669dca7bff4e214"
+ }
+}

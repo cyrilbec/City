@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "suspension0",
+ "nom": "Pothos retombant en corbeille suspendue",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.603,
+  0.615,
+  1.637
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_suspension0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "3e7b855b5ac37f97"
+ }
+}

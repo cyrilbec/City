@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_maison_interieur",
+ "nom": "Maison de l'habitation, intérieur",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  18.3,
+  12.4,
+  4.522
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_maison_interieur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a43af3c11e85dc5e"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_tram_int",
+ "nom": "Tramway, intérieur",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  12.0,
+  2.494,
+  2.66
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_tram_int"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_tram.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0103fcc26ef10ea5"
+ }
+}

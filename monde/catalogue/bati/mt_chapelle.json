@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "mt_chapelle",
+ "nom": "Chapelle des monts",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  6.767,
+  10.585,
+  12.715
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_chapelle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py",
+  "derive_de": [
+   "lustre_02"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "74a195f031cecbae"
+ }
+}

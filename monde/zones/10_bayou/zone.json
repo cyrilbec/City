@@ -36,15 +36,17 @@
      "tools/bayou_plan.py",
      "tools/bayou_relief.py",
      "tools/bayou_blender.py",
-     "tools/bayou_export.py"
+     "tools/bayou_export.py",
+     "tools/bayou_rituel_plan.py",
+     "tools/bayou_degage.py",
+     "tools/bayou_secteur.py"
     ],
     "donnees": [
-     "unreal/VieuxCarre/Data/bayou/plan.json",
+     "tools/bayou_branches.json",
+     "tools/bayou_emprises.npz",
      "unreal/VieuxCarre/Data/bayou/grille.bin",
-     "unreal/VieuxCarre/Data/bayou/semis",
-     "unreal/VieuxCarre/Data/bayou/objets.json",
-     "unreal/VieuxCarre/Data/bayou/rituel.json",
-     "unreal/VieuxCarre/Data/bayou/faune.json"
+     "unreal/VieuxCarre/Data/bayou/vues.json",
+     "unreal/VieuxCarre/Data/bayou/objets.json"
     ],
     "importeur": [
      "unreal/scripts/bayou.py",

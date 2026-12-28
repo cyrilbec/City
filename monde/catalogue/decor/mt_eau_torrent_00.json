@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_eau_torrent_00",
+ "nom": "Torrent, tronçon 00",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  17.439,
+  42.992,
+  14.229
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_eau_torrent_00"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "82905dc21e12f484"
+ }
+}

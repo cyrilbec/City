@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "tapis_rail2",
+ "nom": "Serviettes de plage sur un garde-corps",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.42,
+  0.144,
+  0.684
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tapis_rail2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d4c44fed8078b8e9"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_15_8",
+ "nom": "Sol de la route du fleuve, carreau 15-8",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  3.756
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_15_8"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3b424a7707fa488d"
+ }
+}

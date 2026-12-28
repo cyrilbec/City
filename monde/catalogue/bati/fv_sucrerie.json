@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sucrerie",
+ "nom": "Sucrerie Bellerose",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  32.31,
+  16.964,
+  9.975
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sucrerie"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "97b74b1dbe1c25cd"
+ }
+}

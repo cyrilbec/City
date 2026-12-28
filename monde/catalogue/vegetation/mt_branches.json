@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_branches",
+ "nom": "Branches mortes au sol",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.329,
+  2.41,
+  0.477
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_branches"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "branches_seches_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b3818702a663cdc9"
+ }
+}

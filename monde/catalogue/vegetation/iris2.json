@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "iris2",
+ "nom": "Iris d'eau 2",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.554,
+  0.486,
+  0.794
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_iris2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "06d2ab047f376581"
+ }
+}

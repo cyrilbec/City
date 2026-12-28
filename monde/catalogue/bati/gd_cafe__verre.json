@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cafe__verre",
+ "nom": "Café du Garden District, vitrages",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.8,
+  11.6,
+  6.28
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cafe__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_cafe.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "768c7301c185f7d5"
+ }
+}

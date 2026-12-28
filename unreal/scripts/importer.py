@@ -58,6 +58,7 @@ AVEC_COLLISION = re.compile(r"^(post|column|gate_post|bollard|hydrant|street_lan
 # autres modules solides (tables, chaises, voitures, bacs, palmiers... : forme simple écrite sur le maillage) : voir collisions.py ; AVEC_COLLISION garde sa collision complexe
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
 import collisions
+from import_maillage import import_fbx_propre, options_fbx
 # décor lointain (faubourgs, `blender/alentours.py`) : ses copies sont posées en mobilité « statique », sinon les HLOD l'ignorent (UStaticMeshComponent::IsHLODRelevant
 # refuse les composants mobiles) ; tools/etat_unreal.py (SALE_POSE) ajoute une version de pose à l'empreinte de leurs cases
 STATIQUE_HLOD = re.compile(r"^loin_")
@@ -139,54 +140,6 @@ def etape_materiaux(man):
 
 
 # ------------------------------------------------------------------ maillages
-
-def options_fbx():
-    ui = unreal.FbxImportUI()
-    ui.set_editor_property("import_mesh", True)
-    ui.set_editor_property("import_textures", False)
-    ui.set_editor_property("import_materials", False)
-    ui.set_editor_property("import_as_skeletal", False)
-    ui.set_editor_property("import_animations", False)
-    ui.set_editor_property("automated_import_should_detect_type", False)
-    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
-    regle_import_statique(ui.static_mesh_import_data)
-    return ui
-
-
-def regle_import_statique(sm):
-    sm.set_editor_property("build_nanite", True)
-    sm.set_editor_property("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)
-    sm.set_editor_property("generate_lightmap_u_vs", False)
-    sm.set_editor_property("auto_generate_collision", False)
-    sm.set_editor_property("combine_meshes", True)
-    sm.set_editor_property("convert_scene", True)
-    sm.set_editor_property("convert_scene_unit", True)
-    sm.set_editor_property("force_front_x_axis", False)
-    sm.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
-    sm.set_editor_property("remove_degenerates", True)
-    sm.set_editor_property("build_reversed_index_buffer", False)
-    sm.set_editor_property("import_uniform_scale", 1.0)
-
-
-def import_fbx_propre(chemin):
-    """Avant de réimporter un maillage en place (V12) : lui remet des options d'import FBX « couleurs de sommet : Replace ».
-    Sur un asset existant, Unreal 5.9 ne lit pas `AssetImportTask.options` mais les options mémorisées dans l'asset (`asset_import_data`) :
-    le premier réimport passe par Interchange (qui convertit ces options, couleurs lues) et laisse un `InterchangeAssetImportData` ; les suivants
-    n'y trouvent pas d'options FBX, en recréent par défaut (couleurs : Ignore, celles du fichier ne sont plus lues, les anciennes restent) et les
-    mémorisent. Rend vrai si l'asset a été corrigé."""
-    mesh = unreal.load_asset(chemin)
-    if mesh is None:
-        return False
-    ai = mesh.get_editor_property("asset_import_data")
-    if isinstance(ai, unreal.FbxStaticMeshImportData) and ai.get_editor_property("vertex_color_import_option") == unreal.VertexColorImportOption.REPLACE:
-        return False
-    neuf = unreal.new_object(unreal.FbxStaticMeshImportData, outer=mesh)
-    regle_import_statique(neuf)
-    for i, fichier in enumerate(ai.extract_filenames() if ai else []):   # le fichier source : sans lui le réimport attend qu'on lui désigne un fichier
-        neuf.scripted_add_filename(fichier, i, "")
-    mesh.set_editor_property("asset_import_data", neuf)
-    return True
-
 
 def norm(s):
     return "".join(ch for ch in str(s).lower() if ch.isalnum())

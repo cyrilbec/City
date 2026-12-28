@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "serviette",
+ "nom": "Serviette en papier",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.129,
+  0.127,
+  0.017
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_serviette"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "8fc82dfc6559162e"
+ }
+}

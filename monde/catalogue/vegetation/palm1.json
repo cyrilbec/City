@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "palm1",
+ "nom": "Palmier de la ville 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  3.771,
+  4.091,
+  7.163
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_palm1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "215ebdd4d03ef0b3"
+ }
+}

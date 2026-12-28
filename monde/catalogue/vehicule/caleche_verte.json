@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "caleche_verte",
+ "nom": "Calèche verte",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.9,
+  6.337,
+  2.51
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_caleche_verte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/vehicles.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e6fe09af0d792c1f"
+ }
+}

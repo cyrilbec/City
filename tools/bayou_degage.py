@@ -2,7 +2,7 @@
 plantes en l'air sur un terrain retouché après le semis. Python pur (numpy) ; lit l'emprise `tools/bayou_emprises.npz`, écrite par
 `tools/verif_collisions_bayou.py --emprises` à partir des maillages exportés.
 
-    python tools/bayou_degage.py [--a-blanc]      corrige out/bayou/plan et unreal/VieuxCarre/Data/bayou (rejouable : rien à refaire la 2e fois)
+    python tools/bayou_degage.py [--a-blanc]      corrige out/bayou/plan et out/secteurs/bayou (rejouable : rien à refaire la 2e fois)
 
 Appelé aussi par bayou_plan.py et par l'étape `donnees` de unreal/scripts/bayou.py. Aucun tirage aléatoire : le reste du bayou ne bouge pas.
 """
@@ -15,7 +15,7 @@ import numpy as np
 
 RACINE = Path(__file__).resolve().parent.parent
 EMPRISES = RACINE / "tools" / "bayou_emprises.npz"
-# rayon du tronc à hauteur d'homme (m, échelle 1), mesuré sur les maillages ; repris par VCBayou.cpp pour les capsules
+# rayon du tronc à hauteur d'homme (m, échelle 1), mesuré sur les maillages ; repris par tools/bayou_secteur.py pour les capsules
 TRONCS = dict(cypres1=.68, cypres2=.55, cypres3=.82, cypres4=.45, cypres5=.74, cypres7=.6, cypres8=.6, chene5=.7, chene6=.65, chene9=1.1, tree_stump_01=.6)
 # hauteur des autres plantes (m, échelle 1) : sous un plancher plus haut, elles restent
 PLANTES = dict(palmetto=1.0, fe1=1.6, fougere=.5, roseaux=1.6, iris=.8, root_cluster=1.3, dead_tree=.6, genou=.6, dry_=.4)
@@ -156,7 +156,7 @@ def degage(dossier, ecrire=True):
 
 def main():
     ecrire = "--a-blanc" not in sys.argv
-    for d in (RACINE / "out" / "bayou" / "plan", RACINE / "unreal" / "VieuxCarre" / "Data" / "bayou"):
+    for d in (RACINE / "out" / "bayou" / "plan", RACINE / "out" / "secteurs" / "bayou"):
         if (d / "plan.json").exists():
             print(d.relative_to(RACINE), degage(d, ecrire), "" if ecrire else "(à blanc)")
 

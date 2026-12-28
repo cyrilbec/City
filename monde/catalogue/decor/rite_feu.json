@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_feu",
+ "nom": "Rite des tambours, feu",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.346,
+  2.37,
+  1.434
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_feu"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7ea66fec773aea56"
+ }
+}

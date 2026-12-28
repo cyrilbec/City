@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_panneau_moulin",
+ "nom": "Panneau du moulin Varenne",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.7,
+  0.15,
+  2.152
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_panneau_moulin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "35d64f6fdaa9646e"
+ }
+}

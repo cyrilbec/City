@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_hotel_hall",
+ "nom": "Hôtel du Garden District, hall",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  23.109,
+  13.435,
+  5.86
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_hotel_hall"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_hotel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "95fd7d86466ceb40"
+ }
+}

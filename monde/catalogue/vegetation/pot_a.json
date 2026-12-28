@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "pot_a",
+ "nom": "Grande plante en pot A",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.5,
+  0.54,
+  1.15
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pot_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "plante_en_pot_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f2ee741ef7c27c36"
+ }
+}

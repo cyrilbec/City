@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "anhinga",
+ "nom": "Anhinga perché",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.534,
+  1.369,
+  0.759
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_anhinga"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e6f174a8e999bc70"
+ }
+}

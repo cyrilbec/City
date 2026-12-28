@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_italien",
+ "nom": "Manoir italien, vitrages",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.82,
+  11.41,
+  10.27
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_italien"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4de206e130e58be5"
+ }
+}

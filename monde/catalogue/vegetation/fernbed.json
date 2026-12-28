@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "fernbed",
+ "nom": "Parterre de fougères",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.158,
+  1.044,
+  0.5
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_fernbed"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "fougere_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "8de74699634617f3"
+ }
+}

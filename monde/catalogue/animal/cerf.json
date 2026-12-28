@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "cerf",
+ "nom": "Biche aux aguets",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.249,
+  0.701,
+  1.349
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cerf"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d6e9964e847e6f5e"
+ }
+}

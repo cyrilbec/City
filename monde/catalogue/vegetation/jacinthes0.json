@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "jacinthes0",
+ "nom": "Jacinthes d'eau 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.445,
+  0.458,
+  0.272
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_jacinthes0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "fdaf0f02e87fc2a7"
+ }
+}

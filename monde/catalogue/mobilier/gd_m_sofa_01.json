@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_sofa_01",
+ "nom": "Canapé 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.571,
+  0.658,
+  0.797
+ ],
+ "matiere": "tissu",
+ "alias": [
+  "gd_m_Sofa_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_Sofa_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "canape_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "12103555d2d42d26"
+ }
+}

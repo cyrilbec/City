@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_manoir_paon",
+ "nom": "Manoir au paon",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  16.074,
+  16.961,
+  13.85
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_manoir_paon"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3f7fc8f6a2167576"
+ }
+}

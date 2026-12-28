@@ -17,7 +17,7 @@ sol, eau et forêt viennent du socle ; sur la carte à part `L_Montagne`, l'éta
 
 ```bash
 python tools/montagne_assets.py           # une fois : modèles et matières Poly Haven (CC0) dans assets/montagne/
-python tools/montagne_plan.py --carte     # relief, eaux, sentiers, forêt, décor, vie -> out/montagne/plan/ et unreal/VieuxCarre/Data/montagne/
+python tools/montagne_plan.py --carte     # relief, eaux, sentiers, forêt, décor, vie -> out/montagne/plan/, out/secteurs/montagne/ et la fiche monde/zones/04_monts_de_la_brume/lac_aux_corbeaux.json
 "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/montagne_export.py
                                           # maillages FBX -> out/montagne/ue/ ; -- --lots sol,eau,arbres,couvert,rochers,batis pour n'en refaire qu'une partie
 python tools/montagne_sons.py             # boucles synthétisées : chute, torrent, roue, feu, vent
@@ -26,7 +26,7 @@ UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/script
 python tools/montagne_essai.py v1         # captures des points de vue numérotés et planche de contact -> out/montagne/essais/v1/
 ```
 
-`Data/montagne/inst/` (positions de la forêt, ignoré de git) est refait par `montagne_plan.py` : après un clone, lancer le plan avant de jouer. La même graine donne la même région.
+Les binaires du secteur (`lac_aux_corbeaux/`, positions de la forêt, ignorés de git) sont refaits par `montagne_plan.py` : après un clone, lancer le plan avant de jouer. La même graine donne la même région.
 
 | Fichier | Contenu |
 |---|---|

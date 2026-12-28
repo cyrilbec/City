@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_ceiling_fan",
+ "nom": "Ventilateur de plafond (copie du Garden District)",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.463,
+  1.463,
+  0.516
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_ceiling_fan"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "ventilateur_de_plafond"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7d351ed19b7cc874"
+ }
+}

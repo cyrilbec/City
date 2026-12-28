@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_sol_a_07",
+ "nom": "Sol des monts, carreau 07",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  305.147,
+  321.086,
+  173.478
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_sol_a_07"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "aa17b333a14a707b"
+ }
+}

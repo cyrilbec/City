@@ -1,6 +1,6 @@
 """Rite de l'îlot des tambours (chantier M24) côté Unreal : matériaux, maillages rite_*, sons, carte d'eau et données. Ne refait rien d'autre du bayou.
 
-    python unreal/scripts/bayou_rituel.py                        # données (Python ordinaire) : plan, semis, grille, rituel.json -> Data/bayou
+    python unreal/scripts/bayou_rituel.py                        # données (Python ordinaire) : plan, semis, grille, rituel.json -> fiche du bayou
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou_rituel.py -AllowCommandletRendering
     VC_RITE=materiaux,maillages,sons,carte (défaut : tout)
 
@@ -8,13 +8,13 @@ Le greffon VCBayou (VCRituel.cpp) pose tout en jeu ; le niveau L_Bayou n'est pas
 (tools/bayou_export.py --lots terrain --seul sol, puis VC_BAYOU=maillages VC_BAYOU_MAILLES=sol_4_5,sol_5_5 avec bayou.py).
 """
 import os
-import shutil
 import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 import bayou as BY  # noqa: E402
+import import_maillage as IM  # noqa: E402
 
 unreal, X = BY.unreal, BY.X
 EAL, MEL, AT, MAT, SM, UE, log = BY.EAL, BY.MEL, BY.AT, BY.MAT, BY.SM, BY.UE, BY.log
@@ -178,18 +178,9 @@ NANITE = ("rite_sol", "rite_racines", "rite_feu", "rite_poteau", "rite_tambours"
 
 
 def maillages():
-    src = (ICI / "importer.py").read_text(encoding="utf-8")
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def import_fbx_propre")], esp)
     seuls = [q for q in os.environ.get("VC_RITE_MAILLES", "").split(",") if q]
     fs = [f for f in sorted((UE / "fbx").glob("rite_*.fbx")) if not seuls or f.stem in seuls]
-    L = []
-    for f in fs:
-        t = unreal.AssetImportTask()
-        for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True, factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
-            setattr(t, k, v)
-        L.append(t)
-    AT.import_asset_tasks(L)
+    IM.importe([(f, SM, "SM_" + f.stem) for f in fs])
     for f in fs:
         m = unreal.load_asset(f"{SM}/SM_{f.stem}")
         if not isinstance(m, unreal.StaticMesh):
@@ -237,7 +228,6 @@ def carte():
 
 def donnees():
     BY.donnees()
-    shutil.copy2(BY.PLAN / "rituel.json", BY.DATA / "rituel.json")
 
 
 if __name__ == "__main__":

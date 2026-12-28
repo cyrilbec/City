@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_palis",
+ "nom": "Clôture à piquets blancs",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.09,
+  0.09,
+  1.11
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_palis"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "df7419f2f2c5c263"
+ }
+}

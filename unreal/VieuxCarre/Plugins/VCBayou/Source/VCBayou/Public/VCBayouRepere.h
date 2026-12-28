@@ -9,6 +9,8 @@
 #include "Engine/World.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "VCOutils.h"
 #include "VCZones.h"
 
 namespace VCBayouRepere
@@ -20,6 +22,13 @@ namespace VCBayouRepere
 	inline FVector O() { return Zone.T.GetLocation(); }
 	inline FVector Ue(const FVector& P) { const FVector D = O(); return FVector(P.X * 100.0 + D.X, -P.Y * 100.0 + D.Y, P.Z * 100.0 + D.Z); }
 	inline FVector Plan(const FVector& U) { const FVector V = U - O(); return FVector(V.X / 100.0, -V.Y / 100.0, V.Z / 100.0); }
+
+	/** Une partie de la fiche du bayou (Data/secteurs/bayou.json) : « rituel » de « propre », « faune » de « vie »… Vide si elle manque. */
+	inline TSharedPtr<FJsonValue> Fiche(const TCHAR* Section, const TCHAR* Nom)
+	{
+		const TSharedPtr<FJsonObject> O = VCOutils::Json(FPaths::ProjectDir() / TEXT("Data/secteurs/bayou.json"));
+		return O.IsValid() ? VCOutils::Section(*O, Section).TryGetField(Nom) : nullptr;
+	}
 
 	/** Grande carte : la caméra est à portée (m hors de l'emprise) ? Toujours vrai sur sa propre carte et pendant un essai du bayou. */
 	inline bool Proche(const UWorld* W, double Marge = 0.0)

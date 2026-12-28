@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "fv_magasin_vitres__verre",
+ "nom": "Magasin général de la route, vitres",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  7.407,
+  0.0,
+  1.54
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage. Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f5c6bcd08fc251f8"
+ }
+}

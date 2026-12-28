@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "sol_3_8",
+ "nom": "Sol du bayou, carreau 3-8",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  3.28
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_sol_3_8"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b2c5bfbfba11b6fb"
+ }
+}

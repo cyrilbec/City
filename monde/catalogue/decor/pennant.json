@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "pennant",
+ "nom": "Fanion de carnaval",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.62,
+  0.057,
+  0.7
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pennant"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "3aac39e531a86596"
+ }
+}

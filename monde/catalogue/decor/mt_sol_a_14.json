@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_sol_a_14",
+ "nom": "Sol des monts, carreau 14",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  304.236,
+  320.0,
+  182.473
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_sol_a_14"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a0768f75a0690cec"
+ }
+}

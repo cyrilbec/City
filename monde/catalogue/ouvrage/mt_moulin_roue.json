@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_moulin_roue",
+ "nom": "Roue du moulin Varenne",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  1.32,
+  4.439,
+  4.439
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_moulin_roue"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "14023b7ec808a76c"
+ }
+}

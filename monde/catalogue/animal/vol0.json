@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "vol0",
+ "nom": "Pigeon en vol, ailes levées",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.612,
+  0.48,
+  0.306
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_vol0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f3eeb47976fdaacc"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "toit_dish",
+ "nom": "Parabole de toit sur mât",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.562,
+  0.828,
+  1.392
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_toit_dish"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/toits.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "a55b569e5a702348"
+ }
+}

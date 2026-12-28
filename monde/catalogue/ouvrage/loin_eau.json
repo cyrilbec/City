@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "loin_eau",
+ "nom": "Château d'eau lointain",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  9.08,
+  9.08,
+  27.02
+ ],
+ "matiere": "beton",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_loin_eau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/alentours.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "90a8256d64c2815b"
+ }
+}

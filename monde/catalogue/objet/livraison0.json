@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "livraison0",
+ "nom": "Livraison : casiers de bouteilles",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.946,
+  0.336,
+  0.874
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_livraison0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0d36106f7342ade2"
+ }
+}

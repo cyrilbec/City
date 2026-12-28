@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gal_berceuse0",
+ "nom": "Fauteuil à bascule de galerie 0",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.68,
+  1.138,
+  1.157
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_gal_berceuse0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f04e6314042cbac2"
+ }
+}

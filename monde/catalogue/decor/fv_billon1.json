@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_billon1",
+ "nom": "Billon de champ de canne 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.932,
+  2.699,
+  0.443
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_billon1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "5a3907d6c592992f"
+ }
+}

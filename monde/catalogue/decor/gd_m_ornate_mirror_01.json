@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_ornate_mirror_01",
+ "nom": "Miroir ouvragé 01 (copie du Garden District)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.486,
+  0.026,
+  0.744
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_ornate_mirror_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "miroir_ouvrage_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "70f24ab2e5f74528"
+ }
+}

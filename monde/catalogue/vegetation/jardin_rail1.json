@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "jardin_rail1",
+ "nom": "Bac fleuri de garde-corps 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.869,
+  0.454,
+  0.754
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_jardin_rail1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d40738982a7642c5"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_gazon1",
+ "nom": "Touffe de gazon du fleuve 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.324,
+  1.559,
+  0.149
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_gazon1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ccd53b78bccd191a"
+ }
+}

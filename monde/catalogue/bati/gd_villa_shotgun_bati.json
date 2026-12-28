@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_shotgun_bati",
+ "nom": "Villa en enfilade",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  10.04,
+  27.105,
+  8.55
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_shotgun_bati"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b2e1ca6284228b0d"
+ }
+}

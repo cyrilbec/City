@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_litiere_fougere",
+ "nom": "Litière de fougères",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.067,
+  1.084,
+  0.385
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_litiere_fougere"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "fougere_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "861edb60b443735f"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "tapis_rail1",
+ "nom": "Tapis rayé sur un garde-corps",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.7,
+  0.149,
+  0.883
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tapis_rail1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "6644f2b1c040ea7c"
+ }
+}

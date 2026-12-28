@@ -2,7 +2,8 @@
 
     blender -b --factory-startup --python-exit-code 1 -P tools/gd_controle.py -- [--corrige]
 
-Charge les FBX de out/bayou/ue/fbx aux places de Data/garden/garden.json, puis vérifie : appui des personnages debout et assis, corps à travers un mur ou un
+Charge les FBX de out/bayou/ue/fbx aux places de out/secteurs/garden/plat.json (noms de maillage et rangs que les corrections désignent),
+puis vérifie : appui des personnages debout et assis, corps à travers un mur ou un
 meuble, doublons, trajets (tous les 20 cm), meubles flottants ou dans les murs, géométrie à hauteur de hanche sans boîte de collision. Avec --corrige, écrit
 out/bayou/ue/gd_corrections.json, que unreal/scripts/garden.py applique ; relancer garden.py puis ce contrôle donne les nombres « après »."""
 import json
@@ -17,7 +18,7 @@ from mathutils.bvhtree import BVHTree
 
 RACINE = Path(__file__).resolve().parent.parent
 UE = RACINE / "out" / "bayou" / "ue"
-Q = json.load(open(RACINE / "unreal" / "VieuxCarre" / "Data" / "garden" / "garden.json", encoding="utf-8"))
+Q = json.load(open(RACINE / "out" / "secteurs" / "garden" / "plat.json", encoding="utf-8"))
 CORRIGE = "--corrige" in sys.argv
 SUIT_LE_SOL = CORRIGE or "--apres" in sys.argv      # sans option : comme avant, les promeneurs à la hauteur du trottoir
 

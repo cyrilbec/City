@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_arbuste_a",
+ "nom": "Arbuste des monts a",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.833,
+  0.96,
+  1.13
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_arbuste_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "arbuste_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c573373dfbfddfa6"
+ }
+}

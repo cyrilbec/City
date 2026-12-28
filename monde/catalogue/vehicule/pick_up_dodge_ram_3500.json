@@ -15,6 +15,9 @@
   "ram3500",
   "car_pickup"
  ],
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_pickup"
+ },
  "source": {
   "genre": "externe",
   "auteur": "David_Holiday",

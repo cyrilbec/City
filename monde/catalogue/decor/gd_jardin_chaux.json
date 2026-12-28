@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_chaux",
+ "nom": "Jardin du manoir à la chaux",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  25.7,
+  3.201
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_chaux"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "6af36c99c9ed719a"
+ }
+}

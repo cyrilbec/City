@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "seaux_fleurs",
+ "nom": "Seaux de fleurs coupées",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.081,
+  0.745,
+  0.767
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_seaux_fleurs"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "2bf127e27a1f9805"
+ }
+}

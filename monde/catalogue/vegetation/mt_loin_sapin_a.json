@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_loin_sapin_a",
+ "nom": "Sapin lointain a",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  6.764,
+  7.302,
+  16.459
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_loin_sapin_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3509f686bbd6369e"
+ }
+}

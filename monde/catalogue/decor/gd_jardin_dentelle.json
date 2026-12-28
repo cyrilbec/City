@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_dentelle",
+ "nom": "Jardin du manoir à la dentelle",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  26.3,
+  3.201
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_dentelle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c4ce8edaca5ae7b0"
+ }
+}

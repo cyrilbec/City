@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "autocollants1",
+ "nom": "Grappe d'autocollants 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.34,
+  0.009,
+  0.391
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_autocollants1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "3045070cc8db56d4"
+ }
+}

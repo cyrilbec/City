@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_barbele",
+ "nom": "Clôture de barbelés",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.082,
+  0.141,
+  1.522
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_barbele"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "bb9284b0d29b0ab3"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_manoir_corail",
+ "nom": "Manoir corail",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  15.553,
+  15.361,
+  13.85
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_manoir_corail"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e00afb0bbbbc2157"
+ }
+}

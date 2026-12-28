@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "tuyau_lavage",
+ "nom": "Tuyau de lavage, seau et balai-brosse",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  2.405,
+  0.391,
+  0.676
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tuyau_lavage"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "68a9b727e91e6e47"
+ }
+}

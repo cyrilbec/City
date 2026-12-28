@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "zebra",
+ "nom": "Bande de passage piéton",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.0,
+  0.48,
+  0.0
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_zebra"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "208e72d492130689"
+ }
+}

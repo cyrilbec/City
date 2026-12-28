@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_perron",
+ "nom": "Manoir au perron, vitrages",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  12.82,
+  10.43,
+  6.6
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_perron"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "94f97b25e3ac7e47"
+ }
+}

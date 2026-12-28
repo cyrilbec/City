@@ -3,8 +3,9 @@
 Demandé le 27/12/2026 : « définir des zones rectangulaires », « préparer la structure finale des zones et autres », « ensuite on va tout migrer ».
 État (28/12) :
 - **Dans le nouveau format** : données de la carte (M3, `data/carte/` n'existe plus), catalogue unique (M2 : 718 fiches dans `monde/catalogue/`, lues par `tools/commun/catalogue.py`), fiches des 19 zones, et les deux zones neuves (Prairies fleuries, Forêt des géants : `monde/zones/<nn>/nature/`, générateur et importeur communs).
-- **Posés dans `L_Monde`, mais encore dans leur ancien format** : Garden District, route du fleuve, Monts de la Brume, bayou et Vieux Carré. Leurs scripts (`blender/`, `tools/*_export.py`), leurs données (`unreal/VieuxCarre/Data/{garden,fleuve,montagne,bayou}`) et leurs greffons font toujours foi : c'est la mise en place qui est faite (M4 à M7), pas la conversion des fichiers.
-- **À faire** : M1b (importeur commun aux quartiers, fin des scripts exécutés par morceaux), conversion des cinq quartiers, contenu détaillé des douze autres zones, M8 (rangement).
+- **Quartiers convertis (28/12)** : Garden District, route du fleuve, Monts de la Brume et bayou ont leur fiche (`monde/zones/<NN>/<secteur>.json`, format commun) et sont posés par la base commune `VCMonde` ; leurs greffons ne gardent que ce qui leur est propre. Chemin des données : « Du plan au jeu », plus bas. Le Vieux Carré garde son niveau : son catalogue et son import sont communs.
+- **Catalogue des maillages** : quartiers par `tools/catalogue_quartiers.py` ; Vieux Carré par `tools/catalogue_ville.py` (mêmes options `--blanc`, `--verifier` ; une fiche par objet posable, séries de pièces et de poses dans `monde/catalogue/series_ville.json`).
+- **À faire** : contenu détaillé des douze autres zones, `Data/bayou/objets.json` (avec les gestes génériques), M8 (rangement, après accord de l'utilisateur).
 
 ```bash
 python tools/structure.py                        # contrôle tout ; code 1 s'il y a une erreur
@@ -61,7 +62,28 @@ Les fichiers lourds restent hors du dépôt (`assets/`, `out/`, `Content/`) ; le
 `correspondance.json` donne la section d'arrivée de chacune des clés de `garden.json`, `fleuve.json`, `montagne.json` et `bayou/plan.json` ; une clé oubliée est
 une erreur. Trois fiches d'exemple sont dans `monde/catalogue/` (fabriqué, calculé, externe).
 
-### La place d'un secteur posé dans `L_Monde` (M4a, 27/12)
+#### Du plan au jeu
+
+```
+atelier du quartier -> out/secteurs/<cle>/plat.json (et binaires)
+python tools/secteurs.py ecrire <cle>   -> monde/zones/<NN>/<secteur>.json (et <secteur>/*.bin) : la fiche, qui fait foi
+                                        -> unreal/VieuxCarre/Data/secteurs/ : copie octet pour octet lue par le jeu (hors dépôt)
+```
+
+| Quartier | Atelier (données) |
+|---|---|
+| Garden District | `VC_GARDEN=donnees python unreal/scripts/garden.py` |
+| Route du fleuve | `python tools/fleuve_plan.py` |
+| Monts de la Brume | `python tools/montagne_plan.py`, puis `python tools/monts_monde.py` |
+| Bayou | `VC_BAYOU=donnees python unreal/scripts/bayou.py` (écrit aussi la fiche) |
+
+- Après un clone : `python tools/secteurs.py publier` ; `python tools/structure.py` signale une copie en retard.
+- `Data/catalogue.json` (nom -> chemin Unreal) est engendré par `python tools/structure.py secteurs-unreal`. Distances, ombres et collisions de chaque pose : `monde/commun/regles_pose.json`.
+- Une pose porte « ou » : « monde » (grande carte seulement), « carte » (carte à part seulement) ou rien (les deux).
+- Import des maillages : `unreal/scripts/import_maillage.py`, seul endroit des réglages FBX ; créer et finir un matériau : `graphe_mat.nouveau` et `graphe_mat.fini`.
+- Contrôler qu'un portage ne change rien : `python tools/releve_monde.py prendre <nom>` puis `comparer <avant> <nom>` (places notées par rapport au quartier).
+
+## La place d'un secteur posé dans `L_Monde` (M4a, 27/12)
 
 **La fiche de zone fait foi** : `secteurs[].place` de `monde/zones/<NN>/zone.json` (origine `u`, `v`, `z`, `cap`, emprise, `fondu`, `creux`, maillages,
 raccords…) avec `cle_unreal` (`bayou`, `garden`). Les outils Python la lisent par `donnees.places()`, le numéro de zone vient de la fiche.

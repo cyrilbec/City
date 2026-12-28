@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "feuilles2",
+ "nom": "Feuilles mortes de caniveau 2",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.346,
+  1.073,
+  0.026
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_feuilles2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "12e3836eff0d5186"
+ }
+}

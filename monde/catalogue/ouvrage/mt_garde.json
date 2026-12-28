@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_garde",
+ "nom": "Garde-corps du belvédère",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  2.602,
+  0.203,
+  1.602
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_garde"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c645884b2e62100f"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "boulette0",
+ "nom": "Boulette de papier 0",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.073,
+  0.073,
+  0.064
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_boulette0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "321806bb61ebea5b"
+ }
+}

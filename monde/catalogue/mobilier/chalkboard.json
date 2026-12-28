@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "chalkboard",
+ "nom": "Ardoise de trottoir de la ville",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.67,
+  0.554,
+  1.1
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_chalkboard"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "ardoise_de_trottoir_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "ec67e95aeaa55bbb"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_tambours",
+ "nom": "Rite des tambours, tambours",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.154,
+  3.844,
+  1.001
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_tambours"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3f854d1ff804557a"
+ }
+}

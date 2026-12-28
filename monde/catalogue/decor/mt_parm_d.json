@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_parm_d",
+ "nom": "Pan de rocher des monts d",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  3.472,
+  5.031,
+  1.222
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_parm_d"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "gros_rocher_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c0b1529c67a270b5"
+ }
+}

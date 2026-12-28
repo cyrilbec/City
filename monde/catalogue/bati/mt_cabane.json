@@ -1,0 +1,42 @@
+{
+ "format": 1,
+ "id": "mt_cabane",
+ "nom": "Cabane du trappeur",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  7.653,
+  7.425,
+  5.747
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_cabane"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py",
+  "derive_de": [
+   "chandelier_en_bois",
+   "chandeliers_en_laiton",
+   "coffre_au_tresor",
+   "corbeille_en_osier_01",
+   "encyclopedie_en_volumes_01",
+   "fauteuil_a_bascule_01",
+   "gobelets_en_laiton",
+   "lampe_a_huile_ancienne",
+   "pendulette_de_cheminee_01",
+   "table_en_bois_01",
+   "tabouret_en_bois_01",
+   "valise_ancienne",
+   "vase_en_ceramique_01",
+   "vase_en_laiton_02"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a8f9a6fe96f7a9ee"
+ }
+}

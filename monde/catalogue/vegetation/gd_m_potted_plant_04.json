@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_potted_plant_04",
+ "nom": "Plante en pot 04 (copie du Garden District)",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.168,
+  0.185,
+  0.267
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_potted_plant_04"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "plante_en_pot_04"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f7dc0298593cfa4b"
+ }
+}

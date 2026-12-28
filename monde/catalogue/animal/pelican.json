@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "pelican",
+ "nom": "Pélican",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.169,
+  0.368,
+  0.999
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_pelican"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1ddbf33cb7f491e3"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "perles",
+ "nom": "Colliers de Mardi gras tombés",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.311,
+  0.236,
+  0.018
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_perles"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0667d420323f0af6"
+ }
+}

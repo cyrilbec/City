@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_23_3",
+ "nom": "Sol de la route du fleuve, carreau 23-3",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  5.852
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_23_3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "090fb1326ee266c4"
+ }
+}

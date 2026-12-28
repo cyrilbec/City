@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "stop_post",
+ "nom": "Poteau nu de petit panneau",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.044,
+  0.036,
+  2.42
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_stop_post"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/signs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c365cdb5205afa6a"
+ }
+}

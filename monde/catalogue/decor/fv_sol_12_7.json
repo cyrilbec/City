@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_12_7",
+ "nom": "Sol de la route du fleuve, carreau 12-7",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  6.454
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_12_7"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d2f9b0c39579f01d"
+ }
+}

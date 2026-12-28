@@ -32,7 +32,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from commun.chemins import BLENDER, EDITEUR_CMD, RACINE   # noqa: E402
+import secteurs                                            # noqa: E402
+from commun import catalogue, secteur                      # noqa: E402
+from commun.chemins import BLENDER, EDITEUR_CMD, RACINE    # noqa: E402
 
 PROJET = RACINE / "unreal" / "VieuxCarre"
 CONTENU = PROJET / "Content"
@@ -51,6 +53,7 @@ ZONES = ("garden", "fleuve", "monts", "bayou")
 ETAPES = ("verifications", "captures_avant", "sauvegarde", "garden_export", "carte", "donnees", "vues", "raccords", "zones", "socle_export",
           "matieres", "maillages", "niveaux", "monde", "controles", "captures")
 SCRIPT = {"bayou": "bayou.py", "fleuve": "fleuve.py", "monts": "montagne.py", "garden": "garden.py"}
+CLE = {"garden": "garden", "fleuve": "fleuve", "monts": "montagne", "bayou": "bayou"}          # clé des fiches de secteur
 CARTE_A_PART = {"garden": "garden", "fleuve": "fleuve", "monts": "montagne", "bayou": "bayou"}     # noms de capture.py
 GD_MAILLES = ["gd_rue", "gd_herbe_loin", "gd_monde_sols", "gd_monde_ferronnerie"] + ["gd_monde_jardins_" + k for k in "nsoe"]
 NIVEAU_BAYOU = ("sol_", "eau", "village_", "pont", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane")   # posés par bayou.py
@@ -234,19 +237,25 @@ def differents(src, dst):
 
 
 def lot_donnees(zone):
-    """Tout ce que le lot apporte : {"copier": [(source, destination)], "ecarter": [fichiers], "textes": {destination: texte}}."""
+    """Tout ce que le lot apporte : {"copier": [(source, destination)], "ecarter": [fichiers], "textes": {destination: texte}}.
+    Le résultat d'atelier (plat.json, lots binaires) va dans out/secteurs/<cle>/, d'où tools/secteurs.py fait la fiche ; vues et grille dans Data/."""
     r = {"copier": [], "ecarter": [], "textes": {}}
     if zone == "fleuve":
-        src, ue, data = LOT_FLEUVE / "ue", RACINE / "out/fleuve/ue", DATA / "fleuve"
-        r["copier"] = [(LOT_FLEUVE / n, data / n) for n in ("fleuve.json", "grille.bin", "vues.json")
-                       if (LOT_FLEUVE / n).exists() and not pareil(LOT_FLEUVE / n, data / n)]
+        src, ue, data, atelier = LOT_FLEUVE / "ue", RACINE / "out/fleuve/ue", DATA / "fleuve", secteur.atelier("fleuve")
+        r["copier"] = [(LOT_FLEUVE / n, d) for n, d in (("fleuve.json", atelier / "plat.json"), ("grille.bin", data / "grille.bin"), ("vues.json", data / "vues.json"))
+                       if (LOT_FLEUVE / n).exists() and not pareil(LOT_FLEUVE / n, d)]
         copier, r["ecarter"], fusion = copies_meshes(src, ue, ("fv_sol_", "fv_route", "fv_eau"), ("fv_sol_loin",))
     elif zone == "monts":
         src, ue, data = LOT_MONTS / "sortie" / "ue", RACINE / "out/montagne/ue", DATA / "montagne"
-        r["copier"] = differents(LOT_MONTS / "sortie" / "Data", data) + differents(LOT_MONTS / "sortie" / "plan", RACINE / "out/montagne/plan")
+        atelier, lot = secteur.atelier("montagne"), LOT_MONTS / "sortie" / "Data"
+
+        def place(f):
+            rel = f.relative_to(lot)
+            return atelier / "plat.json" if rel.as_posix() == "montagne.json" else (atelier if rel.parts[0] in ("inst", "inst_monde") else data) / rel
+        r["copier"] = [(f, place(f)) for f in fichiers(lot) if not pareil(f, place(f))] + differents(LOT_MONTS / "sortie" / "plan", RACINE / "out/montagne/plan")
         neufs = {f.name for f in (LOT_MONTS / "sortie/Data/inst").glob("*.bin")}
         copier, r["ecarter"], fusion = copies_meshes(src, ue, ("mt_sol_", "mt_eau"))
-        r["ecarter"] += [f for f in (data / "inst").glob("*.bin") if neufs and f.name not in neufs]
+        r["ecarter"] += [f for f in (atelier / "inst").glob("*.bin") if neufs and f.name not in neufs]
         restent = set(lire(src / "empreintes.json", {}))        # le socle pose tout SM_mt_sol_* et SM_mt_eau_* présent : les périmés s'en vont aussi
         r["ecarter"] += [f for f in sorted((CONTENU / "Montagne/Maillages").glob("SM_mt_*.uasset"))
                          if restent and f.stem[3:].startswith(("mt_sol_", "mt_eau")) and f.stem[3:] not in restent]
@@ -356,6 +365,14 @@ def deplace_vues(f):
 
 
 # ---------------------------------------------------------------- ce qui reste à importer
+def fiche_a_ecrire(zone):
+    """La fiche du secteur (ou la copie du jeu) ne correspond plus au résultat de son atelier."""
+    try:
+        return CLE[zone] in secteur.secteurs() and secteurs.a_ecrire(CLE[zone])
+    except SystemExit as e:                               # objet absent du catalogue, lot binaire manquant
+        raise Echec(str(e))
+
+
 def en_attente(zone, simules=()):
     ue, sm = {"fleuve": (RACINE / "out/fleuve/ue", CONTENU / "Fleuve/Maillages"), "monts": (RACINE / "out/montagne/ue", CONTENU / "Montagne/Maillages")}[zone]
     vus = lire(ue / "importes.json", {})
@@ -551,6 +568,9 @@ def elements(zones):
         r += [CONTENU / "Fleuve", RACINE / "out/fleuve/ue", RACINE / "monde/zones/12_route_du_fleuve/zone.json"]
     if "monts" in zones:
         r += [CONTENU / "Montagne", RACINE / "out/montagne/ue", RACINE / "out/montagne/plan", RACINE / "monde/zones/04_monts_de_la_brume/zone.json"]
+    for z in zones:                                        # résultat d'atelier, fiche du secteur et ses binaires (la copie du jeu est dans DATA)
+        if CLE[z] in secteur.secteurs():
+            r += [secteur.atelier(CLE[z]), secteur.fichier(CLE[z])] + ([secteur.dossier(CLE[z])] if z in ("monts", "bayou") else [])
     return r
 
 
@@ -625,6 +645,7 @@ class Contexte:
     def __init__(s, args):
         s.args, s.zones, s.blanc, s.prevu = args, args.zones, args.a_blanc, set()
         s.etat = lire(ETAT_F, {})
+        s.socle_touche = False                            # une étape prévue écrit-elle ce que l'export du socle lit ?
 
     def note(s):
         if not s.blanc:
@@ -698,13 +719,17 @@ def e_donnees(c):
             continue
         d, fiche = lot_donnees(z), fiche_avec_place(z)
         n = len(d["copier"]) + len(d["ecarter"]) + len(d["textes"]) + (fiche is not None)
-        if not n:
+        # résultat d'atelier neuf : il suivra la copie ; sinon, la fiche est comparée à celui qui est déjà là
+        neuf = any(dst.is_relative_to(secteur.atelier(CLE[z])) for _, dst in d["copier"]) or any(f.is_relative_to(secteur.atelier(CLE[z])) for f in d["ecarter"])
+        refaire = neuf or (fiche is not None and (secteur.atelier(CLE[z]) / "plat.json").is_file()) or fiche_a_ecrire(z)
+        if not n and not refaire:
             continue
+        c.socle_touche |= fiche is not None or any(dst.name == "grille.bin" for _, dst in d["copier"])
 
-        def faire(z=z, d=d, fiche=fiche):
+        def faire(z=z, d=d, fiche=fiche, refaire=refaire):
             for src, dst in d["copier"]:
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dst)
+                (shutil.copyfile if dst.name == "grille.bin" else shutil.copy2)(src, dst)      # grille : sa date dit au socle qu'elle a changé
             for f in d["ecarter"]:                       # déplacés, jamais effacés
                 cote = SORTIE / "ecartes" / z / f.name
                 cote.parent.mkdir(parents=True, exist_ok=True)
@@ -713,16 +738,19 @@ def e_donnees(c):
                 ecrire(f, t)
             if fiche:
                 ecrire(*fiche)
+            if refaire:
+                programme("secteur_" + z, PY + ["tools/secteurs.py", "ecrire", CLE[z]])
+            if fiche or refaire:
                 programme("structure", PY + ["tools/structure.py"])
-        res.append(A("%s : %d fichiers à copier, %d à écarter%s%s" % (z, len(d["copier"]), len(d["ecarter"]),
-                     " (%s)" % ", ".join(f.name for f in d["ecarter"][:4]) if d["ecarter"] else "", ", place à inscrire dans la fiche" if fiche else ""),
-                     30, "supposé", faire, ("verrou",)))
+        res.append(A("%s : %d fichiers à copier, %d à écarter%s%s%s" % (z, len(d["copier"]), len(d["ecarter"]),
+                     " (%s)" % ", ".join(f.name for f in d["ecarter"][:4]) if d["ecarter"] else "", ", place à inscrire dans la fiche" if fiche else "",
+                     ", fiche du secteur à écrire" if refaire else ""), 30, "supposé", faire, ("verrou",)))
     if "bayou" in c.zones or "garden" in c.zones:
-        plan = RACINE / "out/bayou/plan"
+        plan, atelier = RACINE / "out/bayou/plan", secteur.atelier("bayou")
         neufs = [f.name for f in fichiers(plan) if (f.name in ("grille.bin", "plan.json") or f.parent.name == "semis")
-                 and (not (DATA / "bayou" / f.relative_to(plan)).exists() or f.stat().st_mtime > (DATA / "bayou" / f.relative_to(plan)).stat().st_mtime + 1)]
+                 and (not (atelier / f.relative_to(plan)).exists() or f.stat().st_mtime > (atelier / f.relative_to(plan)).stat().st_mtime + 1)]
         if neufs:
-            res.append(A("bayou : plan plus récent que Data/bayou (%s)" % ", ".join(neufs[:3]), 90, "supposé",
+            res.append(A("bayou : plan plus récent que la fiche (%s)" % ", ".join(neufs[:3]), 90, "supposé",
                          lambda: programme("bayou_donnees", PY + ["unreal/scripts/bayou.py"], environnement(VC_BAYOU="donnees")), ("verrou",)))
     return res, "copies et places déjà en place"
 
@@ -792,13 +820,41 @@ def e_zones(c):
     return [A("structure.py zones-unreal (%s)" % (" ; ".join(structure.retard_unreal()) or "places du lot"), 3, "mesuré", faire, ("verrou",))], ""
 
 
+def entrees_socle():
+    """Les fichiers que tools/socle.py lit : fiches de zone et réglages communs (commun/donnees.py), sa chaîne, la carte, les grilles. Ni le contenu
+    des secteurs, ni les fiches brutes du catalogue (le socle n'en voit que catalogue.modeles(), voir sig_socle)."""
+    hors = ("regles_pose", "herbe", "nature_modeles")             # réglages communs lus par d'autres outils seulement
+    return [*(f for n in ("zone", "lieux", "ambiance") for f in RACINE.glob("monde/zones/*/%s.json" % n)),
+            *(f for f in RACINE.glob("monde/commun/**/*.json") if f.stem not in hors),
+            *(RACINE / "tools" / ("socle%s.py" % n) for n in ("", "_export", "_vie", "_controle", "_maillages")),
+            RACINE / "out/carte/monde.json", *DATA.glob("*/grille.bin")]
+
+
 def sig_socle():
-    return empreinte(*RACINE.glob("monde/**/*.json"), *RACINE.glob("tools/socle*.py"), RACINE / "out/carte/monde.json", *DATA.glob("*/grille.bin"))
+    try:
+        modeles = json.dumps(catalogue.modeles(), sort_keys=True, ensure_ascii=False)
+    except ValueError as e:
+        raise Echec(str(e))
+    return "v2:" + hashlib.sha1((empreinte(*entrees_socle()) + modeles).encode()).hexdigest()[:16]
+
+
+def socle_inchange_depuis_export():
+    """Pour reprendre une signature de l'ancienne formule : rien de ce que le socle lit n'a été écrit depuis son dernier export."""
+    t = SOCLE / "dernier_changement.json"                          # récrit à chaque export, même sans changement
+    if not t.exists():
+        return False
+    fiches = [f for f, a in catalogue.fichiers_fiches().items() if "carte" in a] + [catalogue.COMPTES]
+    return all(f.stat().st_mtime <= t.stat().st_mtime for f in entrees_socle() + fiches if f.exists())
 
 
 def e_socle_export(c):
-    if c.deja("socle_export", sig_socle(), "carte", "donnees", "zones"):
-        return [], "fiches, carte, grilles et exporteur inchangés"
+    sig, avant = sig_socle(), c.etat.get("fait", {}).get("socle_export")
+    if not c.args.refaire and not (c.blanc and ("carte" in c.prevu or c.socle_touche)):
+        if avant == sig:
+            return [], "fiches, carte, grilles, catalogue et exporteur inchangés"
+        # signature d'avant : gardée telle quelle tant que rien n'est plus récent que le dernier export (la récrire ferait reprendre les captures)
+        if avant and not avant.startswith("v2:") and socle_inchange_depuis_export():
+            return [], "rien de ce que le socle lit n'a été écrit depuis le dernier export (ancienne signature)"
 
     def faire():
         programme("socle_export", PY + ["tools/socle.py", "--maillages"])
@@ -889,7 +945,7 @@ def entrees_niveau(z):
     dossier, motifs = {"fleuve": ("out/fleuve/ue/fbx", ("fv_sol_", "fv_route", "fv_eau")), "monts": ("out/montagne/ue/fbx", ("mt_sol_", "mt_eau")),
                        "bayou": ("out/bayou/ue/fbx", NIVEAU_BAYOU)}[z]
     noms = [f for f in (RACINE / dossier).glob("*.fbx") if f.stem.startswith(motifs)]
-    donnee = {"fleuve": DATA / "fleuve/fleuve.json", "monts": DATA / "montagne/montagne.json"}.get(z)
+    donnee = secteur.fichier(CLE[z]) if z in ("fleuve", "monts") and CLE[z] in secteur.secteurs() else None
     return noms + ([donnee] if donnee else [])
 
 
@@ -1006,10 +1062,10 @@ def vues_monde(zones):
 def lance_vues(nom, zones):
     import socle_vues as V
     ajout = {}
-    for z, data in (("fleuve", (LOT_FLEUVE / "fleuve.json", DATA / "fleuve/fleuve.json")), ("monts", (LOT_MONTS / "sortie/Data/montagne.json", DATA / "montagne/montagne.json"))):
+    for z, lot in (("fleuve", LOT_FLEUVE / "fleuve.json"), ("monts", LOT_MONTS / "sortie/Data/montagne.json")):
         if z not in zones:
             continue
-        P, d = place_du_lot(z), lire(next(f for f in data if f.exists()))["depart"]
+        P, d = place_du_lot(z), (lire(lot) if lot.exists() else secteur.plat(CLE[z]))["depart"]
         a, b = math.radians(P["cap"]), math.radians(d["cap"])
         for suffixe, recul, haut, tangage in (("", 0, 0.8, -2), ("_haut", 180, 90.0, -18)):
             x, y = d["p"][0] - recul * math.cos(b), d["p"][1] - recul * math.sin(b)

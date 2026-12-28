@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cafe_bati",
+ "nom": "Café du Garden District",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  18.25,
+  20.125,
+  10.4
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cafe_bati"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_cafe.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1d14eb86bdedb52f"
+ }
+}

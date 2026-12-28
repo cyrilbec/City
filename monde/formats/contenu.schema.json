@@ -31,7 +31,8 @@
     "properties": {
      "asset": {
       "type": "string",
-      "pattern": "^[a-z0-9_]+$"
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Identifiant au catalogue."
      },
      "mode": {
       "enum": [
@@ -62,7 +63,89 @@
       "description": "Très nombreuses copies : fichier binaire à côté, à la place de « poses »."
      },
      "regles": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Affichage, écrit depuis monde/commun/regles_pose.json ; distances en mètres.",
+      "properties": {
+       "cull": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Début et fin du fondu au loin."
+       },
+       "des": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Invisible en deçà."
+       },
+       "vent": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Au-delà, ne bouge plus."
+       },
+       "tronc": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Rayon qui arrête le joueur, à l'échelle 1."
+       },
+       "ombre": {
+        "type": "boolean"
+       },
+       "rayons": {
+        "type": "boolean",
+        "description": "Vu par le lancer de rayons."
+       },
+       "champ": {
+        "type": "boolean",
+        "description": "Champ de distance."
+       },
+       "indirect": {
+        "type": "boolean",
+        "description": "Lumière indirecte."
+       },
+       "solide": {
+        "type": "boolean"
+       },
+       "seul": {
+        "type": "boolean",
+        "description": "Un composant par copie : ce qui tourne ou bouge."
+       },
+       "cache": {
+        "enum": [
+         "statique",
+         "rigide"
+        ],
+        "description": "Cache des ombres."
+       }
+      }
+     },
+     "ou": {
+      "enum": [
+       "monde",
+       "carte"
+      ],
+      "description": "Posé seulement dans la grande carte, ou seulement sur la carte à part du quartier ; absent : partout."
+     },
+     "colonnes": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "x",
+        "y",
+        "z",
+        "angle",
+        "angle_deg",
+        "e",
+        "teinte",
+        "tangage_deg",
+        "roulis",
+        "tangage"
+       ]
+      },
+      "description": "Ce que contient chaque copie de « fichier » (réels de 4 octets)."
      }
     }
    }
@@ -76,6 +159,26 @@
     }
    },
    "description": "Boîtes [x, y, z, demi-tailles…, angles]."
+  },
+  "collisions_monde": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    }
+   },
+   "description": "En plus dans la grande carte."
+  },
+  "collisions_carte": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    }
+   },
+   "description": "En plus sur la carte à part (limites du quartier)."
   },
   "lampes": {
    "type": "array",

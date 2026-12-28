@@ -37,7 +37,7 @@
      "tools/gd_tram.py"
     ],
     "donnees": [
-     "unreal/VieuxCarre/Data/garden/garden.json"
+     "unreal/VieuxCarre/Data/garden/vues.json"
     ],
     "importeur": [
      "unreal/scripts/garden.py"

@@ -72,8 +72,9 @@ TStatId UVCRituelSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STA
 
 bool UVCRituelSousSysteme::Lire()
 {
-	FString S;
-	return FFileHelper::LoadFileToString(S, *(FPaths::ProjectDir() / TEXT("Data/bayou/rituel.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), Fiche) && Fiche.IsValid();
+	const TSharedPtr<FJsonValue> V = VCBayouRepere::Fiche(TEXT("propre"), TEXT("rituel"));
+	Fiche = V.IsValid() ? V->AsObject() : nullptr;
+	return Fiche.IsValid();
 }
 
 UStaticMeshComponent* UVCRituelSousSysteme::Piece(const TCHAR* Nom, USceneComponent* Parent, const FVector& Pos, bool bOmbre)
@@ -135,7 +136,7 @@ void UVCRituelSousSysteme::OnWorldBeginPlay(UWorld& W)
 void UVCRituelSousSysteme::Installer(UWorld& W)
 {
 	bInstalle = true;
-	if (!Lire()) { UE_LOG(LogVCRite, Warning, TEXT("Data/bayou/rituel.json illisible : pas de rite")); return; }
+	if (!Lire()) { UE_LOG(LogVCRite, Warning, TEXT("fiche du bayou sans rituel : pas de rite")); return; }
 	const double D0 = FPlatformTime::Seconds();
 	Poser(W);
 	Personnes();

@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_chandelier_03",
+ "nom": "Lustre 03 (copie du Garden District)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.78,
+  0.785,
+  1.041
+ ],
+ "matiere": "metal",
+ "alias": [
+  "gd_m_Chandelier_03"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_Chandelier_03"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "lustre_03"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "5894062d61f4ca29"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_dentelle__verre",
+ "nom": "Manoir à la dentelle, verres",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.82,
+  11.41,
+  6.9
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_dentelle__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e903f8f6cb478c26"
+ }
+}

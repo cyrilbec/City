@@ -1,0 +1,77 @@
+{
+ "note": "Comment chaque famille d'objets s'affiche dans un quartier. tools/commun/secteur.py les écrit dans « regles » de chaque pose ; le jeu n'en devine plus aucune. Les règles qui conviennent s'ajoutent dans l'ordre, la dernière l'emporte. « nom », « debut », « contient » : nom de l'asset au catalogue ; rien : tous. Distances en mètres : cull [début, fin] du fondu, vent (au-delà, la copie ne bouge plus), des (invisible en deçà), tronc (rayon qui arrête le joueur, à l'échelle 1). « sons » : valeurs d'un son qui ne les donne pas. « lampes » : réglages par genre (« g »), « tous » d'abord.",
+ "garden": {
+  "sons": {"vol": 0.5, "rayon": 3, "portee": 15},
+  "poses": [
+   {"cache": "statique"},
+   {"contient": ["chene", "cypres"], "vent": 60},
+   {"contient": ["cypres"], "ombre": false},
+   {"debut": ["gd_int_", "gd_meub_"], "cull": [60, 70]},
+   {"debut": ["gd_m_"], "cull": [38, 45]},
+   {"debut": ["gazon"], "cull": [22, 32], "ombre": false, "champ": false, "rayons": false},
+   {"nom": ["gd_m_ceiling_fan"], "seul": true, "cull": [0, 60]}
+  ],
+  "lampes": {
+   "tous": {"t": 2200, "r": 19, "source": 6, "loin": 120, "fondu": 6},
+   "galerie": {"r": 11},
+   "int": {"t": 2900, "r": 7.5, "source": 8, "loin": 32}
+  }
+ },
+ "fleuve": {
+  "sons": {"vol": 1, "rayon": 4, "portee": 20},
+  "poses": [
+   {"cache": "statique"},
+   {"debut": ["fv_", "car"], "solide": true},
+   {"nom": ["ponton_cabane"], "solide": true},
+   {"contient": ["__verre"], "solide": false}
+  ],
+  "lampes": {
+   "tous": {"t": 2200, "r": 14, "source": 5, "loin": 300, "fondu": 20},
+   "jour": {"ombre": false, "source": 60, "reflet": 0}
+  }
+ },
+ "montagne": {
+  "sons": {"vol": 1, "rayon": 2, "portee": 40},
+  "poses": [
+   {"solide": true},
+   {"debut": ["mt_sapin", "mt_pin", "mt_feuillu", "mt_jeune", "mt_chandelle"], "solide": false, "vent": 90, "cache": "rigide"},
+   {"debut": ["mt_loin", "mt_paroi_loin"], "solide": false, "ombre": false, "rayons": false, "champ": false, "indirect": false},
+   {"debut": ["mt_touffe", "mt_herbe", "mt_fleurs", "mt_jonc", "mt_feuilles", "mt_litiere"], "solide": false, "ombre": false, "rayons": false, "champ": false, "indirect": false, "cull": [90, 110], "vent": 35},
+   {"debut": ["mt_jonc"], "ombre": true},
+   {"debut": ["mt_fougere", "mt_arbuste"], "solide": false, "rayons": false, "cull": [200, 240], "vent": 40, "cache": "rigide"},
+   {"debut": ["mt_caillou", "mt_galet", "mt_branches", "mt_racine"], "solide": false, "rayons": false, "cull": [110, 140]},
+   {"debut": ["mt_caillou_c", "mt_racine"], "cull": [60, 75], "champ": false},
+   {"debut": ["mt_roc"], "cull": [170, 210]},
+   {"debut": ["mt_flume"], "solide": false, "ombre": false, "rayons": false, "champ": false},
+   {"debut": ["mt_panneau", "barque"], "solide": false},
+   {"debut": ["mt_sapin", "mt_pin"], "tronc": 0.28},
+   {"debut": ["mt_feuillu"], "tronc": 0.32},
+   {"debut": ["mt_chandelle"], "tronc": 0.24}
+  ],
+  "lampes": {
+   "tous": {"t": 2200, "r": 10, "source": 7, "loin": 300, "fondu": 20, "halo": 0}
+  }
+ },
+ "bayou": {
+  "poses": [
+   {"cache": "statique", "vent": 45, "cull": [176, 220], "rayons": false, "champ": false},
+   {"debut": ["c"], "vent": 90},
+   {"debut": ["cypres", "chene"], "cull": 0, "rayons": true, "champ": true},
+   {"debut": ["cypres7", "cypres8"], "vent": 0.01},
+   {"debut": ["fe1", "dead_"], "cull": [208, 260], "rayons": true, "champ": true},
+   {"debut": ["tree_", "root_"], "cull": [128, 160], "rayons": true, "champ": true},
+   {"debut": ["genou"], "cull": [104, 130]},
+   {"debut": ["palmetto"], "cull": [168, 210]},
+   {"debut": ["fougere"], "cull": [88, 110]},
+   {"debut": ["nenuphar"], "cull": [160, 200], "ombre": false},
+   {"debut": ["iris"], "cull": [112, 140]},
+   {"debut": ["roseaux"], "cull": [208, 260]},
+   {"debut": ["dry_"], "cull": [72, 90]},
+   {"debut": ["racine"], "cull": [96, 120]},
+   {"debut": ["champi"], "cull": [28, 35], "ombre": false}
+  ],
+  "lampes": {
+   "tous": {"t": 2150, "r": 14, "source": 3, "loin": 140, "fondu": 30, "halo": 1.6}
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "cypres5",
+ "nom": "Cyprès chauve à mousse espagnole 5",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  12.756,
+  10.681,
+  21.966
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cypres5"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b44918f1867318f1"
+ }
+}

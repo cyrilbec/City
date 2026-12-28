@@ -264,3 +264,31 @@ class Graphe:
         x = self.k_(x)
         if not MEL.connect_material_property(x.e, x.o, p):
             ECHECS.append("sortie impossible : " + prop)
+
+
+# ------------------------------------------------------------------ créer et finir un matériau (commun aux quartiers)
+USAGES = ("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels")          # sans le dernier, les feuillages en voxels passent en damier gris
+
+
+def nouveau(dossier, nom, **props):
+    """(matériau vidé ou créé, son graphe)."""
+    EAL = unreal.EditorAssetLibrary
+    ch = f"{dossier}/{nom}"
+    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else unreal.AssetToolsHelpers.get_asset_tools().create_asset(nom, dossier, unreal.Material, unreal.MaterialFactoryNew())
+    # d'abord le modèle par défaut : une eau « Single Layer Water » qu'on refait serait recompilée sans sa sortie et déclarée en échec
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
+    MEL.delete_all_material_expressions(m)
+    for k, v in props.items():
+        m.set_editor_property(k, v)
+    return m, Graphe(m)
+
+
+def fini(m, usages=USAGES):
+    for k in usages:
+        try:
+            m.set_editor_property(k, True)
+        except Exception as e:
+            unreal.log_warning(f"usage non posé : {k} {str(e)[:80]}")
+    MEL.recompile_material(m)
+    unreal.EditorAssetLibrary.save_loaded_asset(m)
+    return m

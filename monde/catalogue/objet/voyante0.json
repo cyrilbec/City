@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "voyante0",
+ "nom": "Voyante : boule de cristal et pancarte",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.548,
+  0.639,
+  0.544
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_voyante0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "36e1e0a5a17f66d7"
+ }
+}

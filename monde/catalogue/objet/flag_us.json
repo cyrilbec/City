@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_us",
+ "nom": "Drapeau des États-Unis",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.26,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_us"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "06a8cd4c2eb26145"
+ }
+}

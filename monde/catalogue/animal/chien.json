@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chien",
+ "nom": "Chien catahoula du bayou",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  1.186,
+  0.274,
+  0.75
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_chien"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f608c9a90b2ed2e9"
+ }
+}

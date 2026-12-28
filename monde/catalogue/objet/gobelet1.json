@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gobelet1",
+ "nom": "Gobelet couché 1",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.216,
+  0.092,
+  0.085
+ ],
+ "matiere": "carton",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_gobelet1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0ec6912cee4c751d"
+ }
+}

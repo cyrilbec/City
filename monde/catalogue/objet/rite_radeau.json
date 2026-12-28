@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_radeau",
+ "nom": "Rite des tambours, radeau de bougies",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.826,
+  0.643,
+  0.116
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_radeau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d4102770c22ab717"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_la",
+ "nom": "Drapeau de la Louisiane",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.246,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_la"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "81bcbbf4f54fdec5"
+ }
+}

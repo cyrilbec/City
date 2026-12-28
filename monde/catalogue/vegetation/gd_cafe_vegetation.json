@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cafe_vegetation",
+ "nom": "Café du Garden District, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  17.935,
+  19.951,
+  5.082
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cafe_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_cafe.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a091dcd1e95fd8ee"
+ }
+}

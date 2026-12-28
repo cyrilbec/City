@@ -2,7 +2,7 @@
 l'anneau entre les maisons et l'emprise. Rien de ceci n'existe sur la carte à part du quartier.
 
 Maillages gd_monde_* : posés par unreal/scripts/socle.py (« maillages » de la fiche de la zone 13), sans collision propre.
-Copies et collisions : « copies_monde » et « boites_monde » de garden.json, lues par VCGarden dans la grande carte seulement ;
+Copies et collisions : « copies_monde » et « boites_monde » de l'atelier (poses et collisions « monde » de la fiche du secteur), pour la grande carte seulement ;
 « degage » y ôte les arbres du quartier qui tomberaient sur la route ou les chemins neufs. Plan du quartier, sol à z = 0, terrain à -0,25.
 """
 import json
@@ -649,7 +649,7 @@ EMPRISE_CARTE = None
 
 
 def bords(T, arbres_du_quartier=()):
-    """Écrit les maillages gd_monde_* ; rend copies_monde, boites_monde et degage pour garden.json."""
+    """Écrit les maillages gd_monde_* ; rend copies_monde, boites_monde et degage pour l'atelier du quartier (unreal/scripts/garden.py)."""
     global EMPRISE_CARTE
     from commun import donnees
     EMPRISE_CARTE = tuple(donnees.places()["garden"]["emprise"])

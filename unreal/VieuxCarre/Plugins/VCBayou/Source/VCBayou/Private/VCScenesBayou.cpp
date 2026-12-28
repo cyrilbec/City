@@ -194,8 +194,8 @@ void UVCScenesBayouSousSysteme::Tick(float Dt)
 	const double Dist = FVector::Dist2D(Oeil, Ue(PISTE.X, PISTE.Y, 0));
 	if (B->Libre())
 	{
-		if (bFete && !bAnnonceFete && Dist < 7000.0) { bAnnonceFete = true; B->Dire(TEXT("Fais-do-do au village"), TEXT("On danse sous les ampoules ; les lanternes partent de la rive à la nuit.")); }
-		if (bAube && !bAnnoncePeche && Dist < 6000.0) { bAnnoncePeche = true; B->Dire(TEXT("Les pêcheurs de l'aube"), TEXT("Trois pirogues attendent sur l'eau lisse.")); }
+		if (bFete && !bAnnonceFete && Dist < 7000.0) { bAnnonceFete = true; B->Annoncer(TEXT("Fais-do-do au village"), TEXT("On danse sous les ampoules ; les lanternes partent de la rive à la nuit.")); }
+		if (bAube && !bAnnoncePeche && Dist < 6000.0) { bAnnoncePeche = true; B->Annoncer(TEXT("Les pêcheurs de l'aube"), TEXT("Trois pirogues attendent sur l'eau lisse.")); }
 	}
 	if (Dist > 40000.0) return;
 

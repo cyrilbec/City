@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_sedan",
+ "nom": "Berline Camry de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  2.052,
+  4.824,
+  1.476
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_sedan"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "berline_toyota_camry"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_sedan : le nom « car_sedan » est porté par la fiche « berline_toyota_camry », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "7aa3432cc53c02dd"
+ }
+}

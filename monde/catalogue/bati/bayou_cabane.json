@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "bayou_cabane",
+ "nom": "Cabane du bayou",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  7.686,
+  9.667,
+  8.34
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cabane"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Maillage SM_cabane : le nom « cabane » est celui d'un autre objet du catalogue (cabane).",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "9a111a16bfeeb55b"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "peintre1",
+ "nom": "Glacière et sac d'un peintre",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.696,
+  0.35,
+  0.37
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_peintre1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "cc6d08a341e332f9"
+ }
+}

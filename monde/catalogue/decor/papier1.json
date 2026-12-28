@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "papier1",
+ "nom": "Papier froissé 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.209,
+  0.288,
+  0.006
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_papier1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "7ad4969ce3745e52"
+ }
+}

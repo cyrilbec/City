@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chaise",
+ "nom": "Chaise pliante",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.44,
+  0.559,
+  0.94
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_chaise"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b9cc0d78c4706e67"
+ }
+}

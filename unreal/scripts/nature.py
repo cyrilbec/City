@@ -14,13 +14,16 @@ import os
 import sys
 import time
 from array import array
+from functools import partial
 from pathlib import Path
 
 import unreal
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+import import_maillage as IM  # noqa: E402
+import graphe_mat  # noqa: E402
+from graphe_mat import ECHECS, Graphe, X, fini  # noqa: E402
 
 ENV = os.environ
 ZONE = f"{int(ENV.get('VC_NATURE_ZONE') or 9):02d}"
@@ -107,25 +110,7 @@ def photos():
 
 
 # ------------------------------------------------------------------ maîtres
-def nouveau(nom, **props):
-    ch = f"{MAT}/{nom}"
-    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
-    MEL.delete_all_material_expressions(m)
-    for k, v in props.items():
-        m.set_editor_property(k, v)
-    return m, Graphe(m)
-
-
-def fini(m):
-    for k in ("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels"):
-        try:
-            m.set_editor_property(k, True)
-        except Exception as e:
-            log("usage non posé :", k, str(e)[:80])
-    MEL.recompile_material(m)
-    EAL.save_loaded_asset(m)
-    return m
-
+nouveau = partial(graphe_mat.nouveau, MAT)
 
 BRUIT = """struct S{ float h(float2 p){p=frac(p*float2(.1031,.1030)); p+=dot(p,p.yx+33.33); return frac((p.x+p.y)*p.y);}
 float n(float2 p){float2 i=floor(p),f=frac(p); f=f*f*(3-2*f); return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}
@@ -385,9 +370,6 @@ def fbx():
 
 
 def maillages():
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     marque = UE / "importes.json"
     vus = lire(marque, {})
     a_faire = []
@@ -397,17 +379,7 @@ def maillages():
             a_faire.append((f, ch, sig))
     log(len(a_faire), "maillages à importer")
     for i in range(0, len(a_faire), 6):
-        L = []
-        for f, ch, _ in a_faire[i:i + 6]:
-            if EAL.does_asset_exist(ch):
-                esp["import_fbx_propre"](ch)
-            dossier, nom = ch.rsplit("/", 1)
-            t = unreal.AssetImportTask()
-            for k, v in dict(filename=str(f), destination_path=dossier, destination_name=nom, automated=True, save=False, replace_existing=True,
-                             replace_existing_settings=True, factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
-                setattr(t, k, v)
-            L.append(t)
-        AT.import_asset_tasks(L)
+        IM.importe([(f, *ch.rsplit("/", 1)) for f, ch, _ in a_faire[i:i + 6]], lambda n: True)
         for f, ch, sig in a_faire[i:i + 6]:
             if regle_maillage(ch):
                 vus[ch] = sig

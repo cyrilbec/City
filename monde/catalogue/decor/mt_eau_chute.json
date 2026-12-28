@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_eau_chute",
+ "nom": "Chute d'eau",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  13.749,
+  14.848,
+  34.153
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_eau_chute"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a0593d86e0331ced"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "figuier0",
+ "nom": "Figuier rampant sur un mur 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.517,
+  0.077,
+  3.277
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_figuier0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d02f43782755816e"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chene9",
+ "nom": "Chêne vert à mousse espagnole 9",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  12.722,
+  12.755,
+  11.329
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_chene9"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3095d8425176576e"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_suv_b",
+ "nom": "4x4 XT6 de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  2.202,
+  5.04,
+  1.802
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_suv_b"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "4x4_cadillac_xt6_2023"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_suv_b : le nom « car_suv_b » est porté par la fiche « 4x4_cadillac_xt6_2023 », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c491f9a1bdac0dcd"
+ }
+}

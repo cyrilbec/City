@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_meub_manoir_paon",
+ "nom": "Aménagement du manoir au paon",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  12.229,
+  10.945,
+  7.11
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_meub_manoir_paon"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ebd47bab6efebcab"
+ }
+}

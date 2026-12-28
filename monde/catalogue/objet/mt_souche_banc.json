@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_souche_banc",
+ "nom": "Billot et bûches",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.434,
+  2.362,
+  0.707
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_souche_banc"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "169f155b9c724bf9"
+ }
+}

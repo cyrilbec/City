@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_jeune_pin",
+ "nom": "Jeune pin des monts",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  4.344,
+  4.328,
+  5.918
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_jeune_pin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "jeune_sapin_moyen"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "09e9dc3287eb2165"
+ }
+}

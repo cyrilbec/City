@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "borne_fonte",
+ "nom": "Grosse borne de fonte de Bourbon Street",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.456,
+  0.456,
+  1.16
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_borne_fonte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/night.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "4aef09d72a80a4c5"
+ }
+}

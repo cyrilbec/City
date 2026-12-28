@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "loin_maison3v",
+ "nom": "Maison lointaine de faubourg vieillie 3",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  10.018,
+  14.109,
+  6.75
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_loin_maison3v"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/alentours.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d0edb44df91c4fc3"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_mantel_clock_01",
+ "nom": "Pendulette de cheminée 01 (copie du Garden District)",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.342,
+  0.126,
+  0.16
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_mantel_clock_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "pendulette_de_cheminee_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0047d7132599381d"
+ }
+}

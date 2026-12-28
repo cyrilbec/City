@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_2_5",
+ "nom": "Sol de la route du fleuve, carreau 2-5",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  4.597
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_2_5"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "de4b5f2d6c2b30e3"
+ }
+}

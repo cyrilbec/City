@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "ville_diable",
+ "nom": "Diable de livraison de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.594,
+  0.692,
+  1.403
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_diable"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "diable"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Maillage SM_diable : le nom « diable » est porté par la fiche « diable », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c569d04425fef170"
+ }
+}

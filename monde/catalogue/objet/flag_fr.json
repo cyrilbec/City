@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "flag_fr",
+ "nom": "Drapeau français",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.246,
+  1.787,
+  1.922
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_flag_fr"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "717f1686d4ef883f"
+ }
+}

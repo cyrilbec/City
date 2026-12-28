@@ -10,7 +10,7 @@ D=$RACINE/out/essais/$NOM
 rm -rf "$D"; mkdir -p "$D"
 prendre verrou_ue 2
 timeout -k 20 ${VC_DELAI:-900} "$UE/Engine/Binaries/Win64/UnrealEditor.exe" "$PROJET/VieuxCarre.uproject" /Game/Bayou/L_Bayou -game -windowed -ResX=1600 -ResY=900 \
-  -unattended -nosplash -VCSansMenu -VCBayouEssai="$D" -VCBayouFichier="$FICHIER" "$@" -ExecCmds=DisableAllScreenMessages -abslog="$D.log" >/dev/null 2>&1
+  -unattended -nosplash -VCSansMenu -VCBayouEssai="$D" -VCBayouVuesFichier="$PROJET/Data/bayou/$FICHIER" "$@" -ExecCmds=DisableAllScreenMessages -abslog="$D.log" >/dev/null 2>&1
 echo "code $?"
 rendre verrou_ue
 ls "$D"

@@ -13,6 +13,9 @@
  "alias": [
   "tree_stump_01"
  ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_tree_stump_01"
+ },
  "source": {
   "genre": "externe",
   "auteur": "Poly Haven",

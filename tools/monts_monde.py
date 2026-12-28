@@ -2,16 +2,18 @@
 
   python tools/monts_monde.py
 
-Data/montagne/inst/mt_loin_*.bin est calé sur le relief de la carte à part ; hors de l'emprise de la zone, celui de la grande carte
+out/secteurs/montagne/inst/mt_loin_*.bin est calé sur le relief de la carte à part ; hors de l'emprise de la zone, celui de la grande carte
 diffère un peu (0,3 m en médiane, 8 m au plus) et porte des parois, des routes et des maisons.
-Écrit Data/montagne/inst_monde/ (hors dépôt), lu par le greffon VCMontagne dans L_Monde seulement : hauteur du socle, rien sur l'eau, les routes, les
-maisons ni la roche raide. À refaire après tools/montagne_plan.py ou un nouvel export du socle.
+Écrit out/secteurs/montagne/inst_monde/, que le greffon VCMontagne ne voit que dans L_Monde : hauteur du socle, rien sur l'eau, les routes, les
+maisons ni la roche raide ; puis la fiche du secteur et sa copie pour le jeu (tools/secteurs.py). À refaire après tools/montagne_plan.py ou un nouvel export du socle.
 """
 import math
 
 import numpy as np
 
 import herbe_monde as H
+import secteurs
+from commun import secteur
 
 
 def main():
@@ -22,9 +24,10 @@ def main():
     cap, taille = math.radians(q["cap"]), man["taille_bloc_m"]
     ct, st = math.cos(R["theta"]), math.sin(R["theta"])
     par_place = {(int(b["boite"][0] // taille), int(b["boite"][1] // taille)): k for k, b in man["blocs"].items()}
-    vus, sortie = {}, H.DATA / "montagne" / "inst_monde"
-    sortie.mkdir(exist_ok=True)
-    for f in sorted((H.DATA / "montagne" / "inst").glob("mt_loin_*.bin")):
+    atelier = secteur.atelier("montagne")
+    vus, sortie = {}, atelier / "inst_monde"
+    sortie.mkdir(parents=True, exist_ok=True)
+    for f in sorted((atelier / "inst").glob("mt_loin_*.bin")):
         A = np.fromfile(f, "<f4").reshape(-1, 7)
         x, y = A[:, 0].astype(float), A[:, 1].astype(float)
         x0, y0, x1, y1 = q["emprise"]
@@ -58,3 +61,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    secteurs.ecrire("montagne")

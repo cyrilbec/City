@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_vapeur_roue",
+ "nom": "Roue à aubes du bateau à vapeur",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  7.2,
+  7.0,
+  7.046
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_vapeur_roue"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b766998a6fc4148a"
+ }
+}

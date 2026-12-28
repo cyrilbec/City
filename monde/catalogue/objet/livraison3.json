@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "livraison3",
+ "nom": "Livraison : sacs de linge de restaurant",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.873,
+  0.425,
+  0.92
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_livraison3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f145e20ee2d0a462"
+ }
+}

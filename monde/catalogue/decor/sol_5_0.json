@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "sol_5_0",
+ "nom": "Sol du bayou, carreau 5-0",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  1.054
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_sol_5_0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b0d62f4b68a07c1b"
+ }
+}

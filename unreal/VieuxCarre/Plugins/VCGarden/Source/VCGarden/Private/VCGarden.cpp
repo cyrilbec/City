@@ -1,59 +1,36 @@
 // Garden District praticable : voir VCGarden.h et docs/GARDEN.md.
 #include "VCGarden.h"
-#include "Engine/OverlapResult.h"
 
 #include "Animation/AnimSequence.h"
-#include "Animation/AnimSingleNodeInstance.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
-#include "Components/CapsuleComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
-#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SkyLightComponent.h"
-#include "RenderTimer.h"
-#include "InputKeyEventArgs.h"
 #include "Components/StaticMeshComponent.h"
-#include "Dom/JsonObject.h"
-#include "Engine/DirectionalLight.h"
-#include "Engine/ExponentialHeightFog.h"
-#include "Engine/GameViewportClient.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/PostProcessVolume.h"
 #include "Engine/SkeletalMesh.h"
-#include "Engine/SkyLight.h"
 #include "Engine/StaticMesh.h"
-#include "Engine/StaticMeshActor.h"
-#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
-#include "Kismet/GameplayStatics.h"
+#include "InputKeyEventArgs.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
 #include "Misc/CommandLine.h"
-#include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
-#include "Misc/Paths.h"
 #include "Modules/ModuleManager.h"
-#include "RHIStats.h"
-#include "DynamicRHI.h"
-#include "Serialization/JsonReader.h"
-#include "Serialization/JsonSerializer.h"
-#include "Sound/SoundAttenuation.h"
-#include "Sound/SoundBase.h"
-#include "Sound/SoundWave.h"
-#include "UnrealClient.h"
-#include "VCHabillage.h"
 #include "VCMeteo.h"
-#include "Widgets/SLeafWidget.h"
 
 IMPLEMENT_MODULE(FDefaultModuleImpl, VCGarden)
 DEFINE_LOG_CATEGORY_STATIC(LogVCGarden, Log, All);
@@ -64,303 +41,95 @@ static FAutoConsoleCommandWithWorldAndArgs CmdHeure(TEXT("vc.garden.heure"), TEX
 	if (UVCGardenSousSysteme* S = W ? W->GetSubsystem<UVCGardenSousSysteme>() : nullptr; S && A.Num()) S->ReglerHeure(FCString::Atof(*A[0]));
 }));
 
+using namespace VCOutils;
+
 namespace
 {
-	float Courbe(std::initializer_list<FVector2f> K, float H)
-	{
-		const FVector2f* A = K.end() - 1; float HA = A->X - 24.f;
-		for (const FVector2f& B : K)
-		{
-			if (H <= B.X) return FMath::Lerp(A->Y, B.Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, B.X - HA)));
-			A = &B; HA = B.X;
-		}
-		return FMath::Lerp(A->Y, K.begin()->Y, FMath::SmoothStep(0.f, 1.f, (H - HA) / FMath::Max(0.01f, K.begin()->X + 24.f - HA)));
-	}
-	TSharedPtr<FJsonObject> Json(const FString& F)
-	{
-		FString S; TSharedPtr<FJsonObject> O;
-		if (FFileHelper::LoadFileToString(S, *F)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S), O);
-		return O;
-	}
-	using FVals = TArray<TSharedPtr<FJsonValue>>;
-	TArray<double> Nombres(const TSharedPtr<FJsonValue>& V) { TArray<double> R; for (const auto& Q : V->AsArray()) R.Add(Q->AsNumber()); return R; }
-	FVector V3(const FVals& A) { return FVector(A[0]->AsNumber(), A[1]->AsNumber(), A.Num() > 2 ? A[2]->AsNumber() : 0.0); }
-	const FVals& Liste(const FJsonObject& O, const TCHAR* N)
-	{
-		static const FVals Vide;
-		const FVals* A;
-		return O.TryGetArrayField(N, A) ? *A : Vide;
-	}
-	FString Texte(const FJsonObject& O, const TCHAR* N) { FString S; O.TryGetStringField(N, S); return S; }
-	double Nombre(const FJsonObject& O, const TCHAR* N, double D = 0.0) { O.TryGetNumberField(N, D); return D; }
-	template <class T> T* Actif(const FString& Chemin) { return LoadObject<T>(nullptr, *Chemin, nullptr, LOAD_NoWarn | LOAD_Quiet); }
-	FString Ressource(const FString& Nom)          // « gd_xxx » ou chemin complet /Game/...
-	{
-		if (Nom.StartsWith(TEXT("/Game/"))) { FString Court = FPaths::GetBaseFilename(Nom); return Nom + TEXT(".") + Court; }
-		return FString::Printf(TEXT("/Game/Bayou/Maillages/SM_%s.SM_%s"), *Nom, *Nom);
-	}
-	/** Lacet Unreal d'un modèle qui regarde +Y pour un cap du plan (radians, 0 vers l'est). */
-	float Regarde(double CapPlan) { return float(-FMath::RadiansToDegrees(CapPlan) - 90.0); }
-
-	class SVCGardenEcran : public SLeafWidget
-	{
-	public:
-		SLATE_BEGIN_ARGS(SVCGardenEcran) {}
-		SLATE_END_ARGS()
-		void Construct(const FArguments&, UVCGardenSousSysteme* S) { Moi = S; SetVisibility(EVisibility::HitTestInvisible); FVCHabillage::Obtenir().Charger(); }
-		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
-		virtual bool ComputeVolatility() const override { return true; }
-		virtual int32 OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& L, int32 C, const FWidgetStyle&, bool) const override
-		{
-			const UVCGardenSousSysteme* S = Moi.Get();
-			if (!S) return C;
-			if (const float A = S->TitreAlpha(); A > 0.01f)
-			{
-				FVCToile T(G, L, C, A);
-				const float X = T.Largeur() * 0.5f;
-				T.Texte(S->Titre, X + 2, 212, 52, FLinearColor(0, 0, 0, 0.75f), 0.5f); T.Suivante();
-				T.Texte(S->Titre, X, 210, 52, VCCouleur::Creme, 0.5f);
-				T.Texte(S->SousTitre, X + 1.5f, 285.5f, 24, FLinearColor(0, 0, 0, 0.8f), 0.5f, true); T.Suivante();
-				T.Texte(S->SousTitre, X, 284, 24, VCCouleur::Creme, 0.5f, true);
-			}
-			if (const FString I = S->Invite(); !I.IsEmpty())
-			{
-				FVCToile T(G, L, C, 1.f);
-				T.Texte(I, T.Largeur() * 0.5f + 1.5f, 931.5f, 25, FLinearColor(0, 0, 0, 0.85f), 0.5f); T.Suivante();
-				T.Texte(I, T.Largeur() * 0.5f, 930, 25, VCCouleur::Creme, 0.5f);
-			}
-			return C + 4;
-		}
-		TWeakObjectPtr<UVCGardenSousSysteme> Moi;
-	};
-}
-
-AVCGardenPorteur::AVCGardenPorteur()
-{
-	PrimaryActorTick.bCanEverTick = false;
-	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
-	RootComponent->SetMobility(EComponentMobility::Movable);
-}
-
-bool UVCGardenSousSysteme::ShouldCreateSubsystem(UObject* Outer) const
-{
-	FVCZone Z;
-	return VCZones::Ici(Cast<UWorld>(Outer), TEXT("garden"), TEXT("L_GardenDistrict"), Z);
+	const TCHAR* const FEMMES[] = { TEXT("Female_Adult_03"), TEXT("Female_Adult_06"), TEXT("Female_Adult_08"), TEXT("Female_Adult_10"), TEXT("Female_Adult_11"), TEXT("Female_Adult_13"), TEXT("Female_Adult_15"), TEXT("Female_Adult_17") };
+	const TCHAR* const HOMMES[] = { TEXT("Male_Adult_02"), TEXT("Male_Adult_04"), TEXT("Male_Adult_06"), TEXT("Male_Adult_07"), TEXT("Male_Adult_10"), TEXT("Male_Adult_12"), TEXT("Male_Adult_14"), TEXT("Male_Adult_15") };
 }
 
 TStatId UVCGardenSousSysteme::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UVCGardenSousSysteme, STATGROUP_Tickables); }
 
-// ------------------------------------------------------------------ briques
-UStaticMeshComponent* UVCGardenSousSysteme::Piece(const FString& Nom, USceneComponent* Parent, const FTransform& T)
+// ------------------------------------------------------------------ pose
+UVCGardenSousSysteme::UVCGardenSousSysteme()
 {
-	UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
-	if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("maillage absent : %s"), *Nom); return nullptr; }
-	UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetStaticMesh(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->SetCanEverAffectNavigation(false);
-	C->SetupAttachment(Parent);
-	C->SetRelativeTransform(T);
-	C->RegisterComponent();
-	return C;
+	Heure = 9.5f;
+	LoinAnimaux = 6000.f; RayonCris = 300.f; RayonLieux = 7.f; AttenteEssai = 14.f;
+	VueType.Champ = 70.f; VueType.Duree = 4.f;
 }
 
-UBoxComponent* UVCGardenSousSysteme::Boite(const TArray<double>& Q, AActor* A)
+void UVCGardenSousSysteme::Preparer(const FJsonObject& O)
 {
-	// Q : centre, demi-tailles, lacet et tangage (repère du plan ou de la voiture, m et radians)
-	UBoxComponent* B = NewObject<UBoxComponent>(A, NAME_None, RF_Transient);
-	B->SetMobility(EComponentMobility::Movable);
-	B->InitBoxExtent(FVector(Q[3], Q[4], Q[5]) * 100.0);
-	B->SetCollisionProfileName(TEXT("BlockAll"));
-	B->SetGenerateOverlapEvents(false);
-	B->SetCanEverAffectNavigation(false);
-	B->CanCharacterStepUpOn = ECB_Yes;
-	B->SetupAttachment(A->GetRootComponent());
-	B->SetRelativeLocationAndRotation(Ue(Q[0], Q[1], Q[2]), FRotator(FMath::RadiansToDegrees(Q.Num() > 7 ? Q[7] : 0.0), -FMath::RadiansToDegrees(Q.Num() > 6 ? Q[6] : 0.0), 0));
-	B->RegisterComponent();
-	return B;
+	VitesseTram = float(Nombre(Section(O, TEXT("vehicules")), TEXT("vitesse_tram"), 6.0));
+	for (const auto& E : Liste(Section(O, TEXT("traces")), TEXT("transversales"))) { const TArray<double> Q = Nombres(E); if (Q.Num() > 1) Transversales.Add(FVector2D(Q[0], Q[1])); }
+	for (const auto& V : Liste(O, TEXT("batiments"))) Maisons.Add(FBox(V3(Liste(*V->AsObject(), TEXT("min"))), V3(Liste(*V->AsObject(), TEXT("max")))));
 }
 
-UAnimSequence* UVCGardenSousSysteme::Clip(const FString& Sexe, const FString& Nom) const
+void UVCGardenSousSysteme::SeulePosee(const FString& Nom, UStaticMeshComponent* C) { Ventilos.Add(C); }
+
+void UVCGardenSousSysteme::LampePosee(UPointLightComponent* L, const FJsonObject& Q)
 {
-	const FString N = FString::Printf(TEXT("A_%s_%s"), *Sexe, *Nom);
-	return Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Passants/Animations/%s/%s.%s"), *Sexe, *N, *N));
+	Lampes.Add(L);
+	LampesInfo.Add({ float(Nombre(Q, TEXT("w"), 10.0)), Texte(Q, TEXT("g")) == TEXT("int") });
 }
 
-void UVCGardenSousSysteme::Jouer(USkeletalMeshComponent* C, UAnimSequence* A, float Depart) const
+void UVCGardenSousSysteme::PoserPropre(const FJsonObject& O)
 {
-	if (!C || !A) return;
-	C->PlayAnimation(A, true);
-	C->SetPosition(Depart >= 0.f ? Depart : FMath::FRand() * A->GetPlayLength(), false);
+	const FJsonObject* Tout = &O;
+	Etaler([this, Tout] { PoserPortes(*Tout); });
+	Etaler([this, Tout] { PoserTram(Section(Section(*Tout, TEXT("vehicules")), TEXT("tram"))); });
+	PoserVie(Section(O, TEXT("vie")));
 }
 
-USkeletalMeshComponent* UVCGardenSousSysteme::Gens(const FString& Nom, USceneComponent* Parent, const FVector& P, float Lacet)
+void UVCGardenSousSysteme::Fini()
 {
-	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Passants/Personnages/%s/SKM_%s_v0.SKM_%s_v0"), *Nom, *Nom, *Nom));
-	if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("personnage absent : %s"), *Nom); return nullptr; }
-	USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(Parent->GetOwner(), NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetSkeletalMeshAsset(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->SetGenerateOverlapEvents(false);
-	C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-	C->bEnableUpdateRateOptimizations = true;
-	C->LDMaxDrawDistance = 9000.f;
-	C->SetupAttachment(Parent);
-	C->SetRelativeLocationAndRotation(P, FRotator(0, Lacet, 0));
-	C->RegisterComponent();
-	for (int32 i = 0; i < 9; ++i) C->SetCustomPrimitiveDataFloat(i, 1.f);          // teintes d'origine
-	return C;
+	for (const FVCLieu& L : Lieux)
+		if (L.Nom.Contains(TEXT("Odalie"))) Son(TEXT("salle_restaurant_0"), Ue(L.P.X + 6.0, L.P.Y + 6.0, 1.6), 0.45f, 4.f, 18.f);
+	// fond sonore
+	Son(TEXT("fond_feuillage_0"), FVector::ZeroVector, 0.4f, 0.f, 0.f);
+	Son(TEXT("fond_rues_0"), FVector::ZeroVector, 0.22f, 0.f, 0.f);
 }
 
-USkeletalMeshComponent* UVCGardenSousSysteme::Animal(const FString& E, const FString& Robe, const FVector& P, float Lacet)
+void UVCGardenSousSysteme::ACharger(const FJsonObject& O, TFunctionRef<void(const FString&)> Ajoute)
 {
-	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Animaux/%s/SK_%s.SK_%s"), *E, *E, *E));
-	if (!M) return nullptr;
-	USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(Porteur, NAME_None, RF_Transient);
-	C->SetMobility(EComponentMobility::Movable);
-	C->SetSkeletalMeshAsset(M);
-	C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-	C->LDMaxDrawDistance = 6000.f;
-	C->SetupAttachment(Porteur->GetRootComponent());
-	C->SetRelativeLocationAndRotation(P, FRotator(0, Lacet, 0));
-	C->RegisterComponent();
-	const FString N = FString::Printf(TEXT("MI_%s_%s"), *E, *Robe);
-	if (UMaterialInterface* Mi = Actif<UMaterialInterface>(FString::Printf(TEXT("/Game/Animaux/Materiaux/%s.%s"), *N, *N))) C->SetMaterial(0, Mi);
-	return C;
+	for (const TCHAR* N : { TEXT("gd_tram"), TEXT("gd_tram_int"), TEXT("gd_tram_vitres__verre"), TEXT("gd_tram_perche"), TEXT("gd_m_Rockingchair_01"), TEXT("ecureuil"), TEXT("hirondelle") }) Ajoute(Ressource(N));
+	for (const TCHAR* E : { TEXT("chat"), TEXT("pigeon"), TEXT("labrador") }) Ajoute(CheminAnimal(E));
+	for (const TCHAR* N : FEMMES) Ajoute(CheminPersonne(N));
+	for (const TCHAR* N : HOMMES) Ajoute(CheminPersonne(N));
+	const FJsonObject& V = Section(O, TEXT("vie"));
+	for (const auto& E : Liste(V, TEXT("vehicules")))
+		for (const TCHAR* K : { TEXT("cocher"), TEXT("cycliste") }) if (const FString P = Texte(*E->AsObject(), K); !P.IsEmpty()) Ajoute(CheminPersonne(P));
+	for (const auto& E : Liste(V, TEXT("berceuses"))) if (const FString P = Texte(*E->AsObject(), TEXT("perso")); !P.IsEmpty()) Ajoute(CheminPersonne(P));
 }
 
-UAudioComponent* UVCGardenSousSysteme::Son(const FString& Nom, const FVector& P, float Volume, float Rayon, float Portee, USceneComponent* Parent)
+void UVCGardenSousSysteme::Vide()
 {
-	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("/Game/Sons/%s.%s"), *Nom, *Nom));
-	if (!S) { UE_LOG(LogVCGarden, Warning, TEXT("son absent : %s"), *Nom); return nullptr; }
-	if (USoundWave* W = Cast<USoundWave>(S)) W->bLooping = true;          // en mémoire seulement
-	USceneComponent* R = Parent ? Parent : Porteur->GetRootComponent();
-	UAudioComponent* C = NewObject<UAudioComponent>(R->GetOwner(), NAME_None, RF_Transient);
-	C->SetSound(S);
-	C->SetupAttachment(R);
-	C->SetRelativeLocation(P);
-	C->SetVolumeMultiplier(Volume);
-	C->bAllowSpatialization = true;
-	C->bOverrideAttenuation = true;
-	FSoundAttenuationSettings& A = C->AttenuationOverrides;
-	A.bAttenuate = A.bSpatialize = true; A.AttenuationShapeExtents = FVector(Rayon * 100.f, 0, 0); A.FalloffDistance = Portee * 100.f;
-	C->bAutoActivate = false;
-	C->RegisterComponent();
-	C->Play();
-	return C;
+	for (FVCGardenTram& T : Trams) ARetirer.Emplace(T.Acteur.Get());
+	for (FVCGardenVehicule& V : Vehicules) ARetirer.Emplace(V.Acteur.Get());
+	Trams.Empty(); Marcheurs.Empty(); Vehicules.Empty(); Ecureuils.Empty(); Pigeons.Empty(); Battants.Empty(); Chaises.Empty(); Ventilos.Empty(); Oiseaux.Empty();
+	Lampes.Empty(); LampesInfo.Empty(); Portes.Empty(); Maisons.Empty(); ChaisesBase.Empty(); Arrets.Empty(); Sieges.Empty(); Transversales.Empty();
+	ABord = INDEX_NONE; bFeteCaleche = bFeteBal = false;
 }
 
-void UVCGardenSousSysteme::Sonner(const TCHAR* Nom, const FVector& P, float Volume, float Portee)
+void UVCGardenSousSysteme::Tick(float Dt)
 {
-	USoundBase* S = Actif<USoundBase>(FString::Printf(TEXT("/Game/Sons/%s.%s"), Nom, Nom));
-	if (!S) return;
-	USoundAttenuation* At = NewObject<USoundAttenuation>(Porteur);
-	FSoundAttenuationSettings& R = At->Attenuation;
-	R.bAttenuate = R.bSpatialize = true; R.AttenuationShapeExtents = FVector(300.f, 0, 0); R.FalloffDistance = Portee * 100.f;
-	UGameplayStatics::PlaySoundAtLocation(this, S, P, Volume, FMath::FRandRange(0.95f, 1.05f), 0.f, At);
+	Super::Tick(Dt);
+	if (!Suivre(Dt)) return;
+	Dt = FMath::Min(Dt, 0.1f);
+	TickEssai(Dt);
+	TickHeure(Dt);
+	TickTram(Dt);
+	Actionner();
+	TickPortes(Dt);
+	TickVie(Dt);
+	TickLieux(Dt);
+	TickSons(Dt);
 }
 
-// ------------------------------------------------------------------ le décor
-void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
+// ------------------------------------------------------------------ les portes
+void UVCGardenSousSysteme::PoserPortes(const FJsonObject& O)
 {
-	// grande carte seulement : « degage » (capsules x0, y0, x1, y1, rayon) ôte les arbres du quartier tombés sur la route et les chemins
-	// neufs ; « copies_monde » et « boites_monde » ajoutent les bords du quartier (tools/gd_bords.py)
-	TArray<TArray<double>> Degage;
-	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("degage"))) Degage.Add(Nombres(V));
-	auto Degagee = [&Degage](const TArray<double>& Q)
-	{
-		const FVector2D P(Q[0], Q[1]);
-		for (const TArray<double>& D : Degage)
-			if (FVector2D::DistSquared(P, FMath::ClosestPointOnSegment2D(P, FVector2D(D[0], D[1]), FVector2D(D[2], D[3]))) < D[4] * D[4]) return true;
-		return false;
-	};
-	TMap<FString, TArray<TSharedPtr<FJsonValue>>> Toutes;
-	auto Ajoute = [&](const TCHAR* Cle)
-	{
-		const TSharedPtr<FJsonObject>* Copies;
-		if (!O.TryGetObjectField(Cle, Copies)) return;
-		for (const auto& Paire : (*Copies)->Values)
-		{
-			const FString Nom(*Paire.Key);
-			const bool bDegageable = FCString::Strcmp(Cle, TEXT("copies")) == 0 && (Nom.Contains(TEXT("chene")) || Nom.Contains(TEXT("cypres")));
-			for (const auto& V : Paire.Value->AsArray())
-				if (!(bDegageable && Degagee(Nombres(V)))) Toutes.FindOrAdd(Nom).Add(V);
-		}
-	};
-	Ajoute(TEXT("copies"));
-	if (Zone.bMonde) Ajoute(TEXT("copies_monde"));
-	for (const auto& Paire : Toutes)
-	{
-		const FString& Nom = Paire.Key;
-		// « _loin » : décor de la seule carte du quartier (dans la grande carte, au-delà de l'emprise, c'est le terrain de la carte)
-		if (Zone.bMonde && Nom.EndsWith(TEXT("_loin"))) continue;
-		UStaticMesh* M = Actif<UStaticMesh>(Ressource(Nom));
-		if (!M) { UE_LOG(LogVCGarden, Warning, TEXT("maillage absent : %s"), *Nom); continue; }
-		if (Nom == TEXT("gd_m_ceiling_fan"))          // ils tournent : composants à part
-		{
-			for (const auto& V : Paire.Value)
-			{
-				const TArray<double> Q = Nombres(V);
-				if (UStaticMeshComponent* C = Piece(Nom, Porteur->GetRootComponent(), FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2])))) { C->LDMaxDrawDistance = 6000.f; C->MarkRenderStateDirty(); Ventilos.Add(C); }
-			}
-			continue;
-		}
-		UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(Porteur, NAME_None, RF_Transient);
-		C->SetMobility(EComponentMobility::Movable);
-		C->SetStaticMesh(M);
-		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		C->SetGenerateOverlapEvents(false);
-		C->SetCanEverAffectNavigation(false);
-		C->ShadowCacheInvalidationBehavior = EShadowCacheInvalidationBehavior::Static;
-		const bool bMeuble = Nom.StartsWith(TEXT("gd_m_")), bDedans = Nom.StartsWith(TEXT("gd_int_")) || Nom.StartsWith(TEXT("gd_meub_"));
-		const bool bArbre = Nom.Contains(TEXT("chene")) || Nom.Contains(TEXT("cypres"));
-		if (bArbre) C->WorldPositionOffsetDisableDistance = 6000;
-		if (Nom.Contains(TEXT("cypres"))) { C->bCastDynamicShadow = C->CastShadow = false; }
-		// les intérieurs et les meubles ne sont dessinés que de près
-		if (bMeuble) C->SetCullDistances(3800, 4500);
-		else if (bDedans) C->SetCullDistances(6000, 7000);
-		if (Nom.StartsWith(TEXT("gazon"))) { C->SetCullDistances(2200, 3200); C->bCastDynamicShadow = C->CastShadow = false; C->bAffectDistanceFieldLighting = false; C->bVisibleInRayTracing = false; }
-		C->SetupAttachment(Porteur->GetRootComponent());
-		C->RegisterComponent();
-		TArray<FTransform> T;
-		for (const auto& V : Paire.Value)
-		{
-			const TArray<double> Q = Nombres(V);
-			T.Add(FTransform(FRotator(0, -FMath::RadiansToDegrees(Q[3]), 0), Ue(Q[0], Q[1], Q[2]), FVector(Q.Num() > 4 ? Q[4] : 1.0)));
-		}
-		C->AddInstances(T, false, false);
-		Ism.Add(Nom, C);
-	}
-	// dans la grande carte, pas de mur en travers de l'avenue : la route y arrive aux deux bouts
-	TSet<int32> Hors;
-	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("boites_hors_monde"))) Hors.Add(int32(V->AsNumber()));
-	int32 Rang = 0;
-	for (const auto& V : Liste(O, TEXT("boites"))) if (!Hors.Contains(Rang++)) Boite(Nombres(V), Porteur);
-	if (Zone.bMonde) for (const auto& V : Liste(O, TEXT("boites_monde"))) Boite(Nombres(V), Porteur);
-	for (const auto& V : Liste(O, TEXT("lampes")))
-	{
-		const auto Q = V->AsObject();
-		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		const FString Genre = Texte(*Q, TEXT("n"));
-		FLampe I; I.W = float(Nombre(*Q, TEXT("w"), 10.0)); I.Genre = Genre == TEXT("int") ? 2 : Genre == TEXT("galerie") ? 1 : 0;
-		UPointLightComponent* L = NewObject<UPointLightComponent>(Porteur, NAME_None, RF_Transient);
-		L->SetMobility(EComponentMobility::Movable);
-		L->SetupAttachment(Porteur->GetRootComponent());
-		L->SetRelativeLocation(Ue(P.X, P.Y, P.Z));
-		L->IntensityUnits = ELightUnits::Candelas; L->Intensity = 0.f; L->bUseTemperature = true;
-		L->Temperature = I.Genre == 2 ? 2900.f : 2200.f;
-		L->AttenuationRadius = I.Genre == 2 ? 750.f : I.Genre == 1 ? 1100.f : 1900.f;
-		L->SourceRadius = I.Genre == 2 ? 8.f : 6.f;
-		L->MaxDrawDistance = I.Genre == 2 ? 3200.f : 12000.f; L->MaxDistanceFadeRange = 600.f;
-		L->CastShadows = true;
-		L->bAllowMegaLights = true;
-		L->RegisterComponent();
-		Lampes.Add(L); LampesInfo.Add(I);
-	}
 	for (const auto& V : Liste(O, TEXT("portes")))
 	{
 		const auto Q = V->AsObject();
@@ -380,32 +149,17 @@ void UVCGardenSousSysteme::PoserDecor(const FJsonObject& O)
 			Battants.Add(C); Portes.Add(P);
 		}
 	}
-	for (const auto& V : Liste(O, TEXT("maisons")))
-	{
-		const auto Q = V->AsObject();
-		const FVector A = V3(Q->GetArrayField(TEXT("min"))), B = V3(Q->GetArrayField(TEXT("max")));
-		Maisons.Add(FBox(A, B));
-	}
-	for (const auto& V : Liste(O, TEXT("lieux")))
-	{
-		if (bLieuxLus) break;          // gardés d'une pose à l'autre : ce qui est découvert le reste
-		const auto Q = V->AsObject();
-		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		Lieux.Add({ Texte(*Q, TEXT("nom")), Texte(*Q, TEXT("texte")), FVector2D(P.X, P.Y) });
-	}
-	bLieuxLus = true;
 }
 
 // ------------------------------------------------------------------ le tramway
-void UVCGardenSousSysteme::PoserTram(const FJsonObject& O)
+void UVCGardenSousSysteme::PoserTram(const FJsonObject& T)
 {
-	const TSharedPtr<FJsonObject>* T;
-	if (!O.TryGetObjectField(TEXT("tram"), T)) return;
-	BoutX = Nombre(**T, TEXT("x"), 96.0);
-	for (const auto& V : Liste(**T, TEXT("arrets"))) Arrets.Add(float(V->AsNumber()));
-	for (const auto& V : Liste(**T, TEXT("sieges"))) Sieges.Add(V3(V->AsArray()));
-	const FVals& Voies = Liste(**T, TEXT("voies"));
-	const FVector PP = V3((*T)->GetArrayField(TEXT("perche")));
+	if (!T.HasField(TEXT("perche"))) return;
+	BoutX = Nombre(T, TEXT("x"), 96.0);
+	for (const auto& V : Liste(T, TEXT("arrets"))) Arrets.Add(float(V->AsNumber()));
+	for (const auto& V : Liste(T, TEXT("sieges"))) Sieges.Add(V3(V->AsArray()));
+	const FVals& Voies = Liste(T, TEXT("voies"));
+	const FVector PP = V3(Liste(T, TEXT("perche")));
 	for (int32 k = 0; k < Voies.Num(); ++k)
 	{
 		FVCGardenTram Q;
@@ -413,13 +167,13 @@ void UVCGardenSousSysteme::PoserTram(const FJsonObject& O)
 		Q.Sens = k ? -1 : 1;
 		Q.X = k ? 38.0 : -44.0;
 		FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-		Q.Acteur = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
+		Q.Acteur = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
 		USceneComponent* R = Q.Acteur->GetRootComponent();
 		Q.Acteur->SetActorLocationAndRotation(Monde(Q.X, Q.Y, 0), Zone.Tourner(FRotator::ZeroRotator));
 		for (const TCHAR* N : { TEXT("gd_tram"), TEXT("gd_tram_int"), TEXT("gd_tram_vitres__verre") }) Piece(N, R);
 		Q.PercheA = Piece(TEXT("gd_tram_perche"), R, FTransform(Ue(PP.X, PP.Y, PP.Z)));
 		Q.PercheB = Piece(TEXT("gd_tram_perche"), R, FTransform(Ue(-PP.X, PP.Y, PP.Z)));
-		for (const auto& V : Liste(**T, TEXT("boites"))) Boite(Nombres(V), Q.Acteur);
+		for (const auto& V : Liste(T, TEXT("boites"))) Boite(Nombres(V), Q.Acteur);
 		for (float X : { -4.2f, 0.f, 4.2f })
 		{
 			UPointLightComponent* L = NewObject<UPointLightComponent>(Q.Acteur, NAME_None, RF_Transient);
@@ -481,7 +235,6 @@ void UVCGardenSousSysteme::TickTram(float Dt)
 		}
 		if (T.Roule) { T.Roule->SetVolumeMultiplier(FMath::Clamp(T.V / 6.f, 0.001f, 1.f) * 0.9f); T.Roule->SetPitchMultiplier(0.8f + 0.05f * T.V); }
 	}
-	if (ABord >= 0 && Camera && Assis >= 0) { /* la caméra est attachée à la voiture */ }
 }
 
 void UVCGardenSousSysteme::Ceder(bool bCaleche, bool bBal)
@@ -502,17 +255,16 @@ void UVCGardenSousSysteme::Ceder(bool bCaleche, bool bBal)
 	}
 }
 
-FString UVCGardenSousSysteme::Invite() const { return IVue >= 0 ? FString() : InviteF; }
 
 void UVCGardenSousSysteme::Asseoir(int32 Tram, int32 Siege)
 {
 	if (!Perso.IsValid() || !Trams.IsValidIndex(Tram) || !Sieges.IsValidIndex(Siege)) return;
 	const FVCGardenTram& T = Trams[Tram];
-	if (!Camera) Camera = GetWorld()->SpawnActor<ACameraActor>();
-	Camera->GetCameraComponent()->SetFieldOfView(82.f);
-	Camera->GetCameraComponent()->bConstrainAspectRatio = false;
-	Camera->AttachToActor(T.Acteur, FAttachmentTransformRules::KeepRelativeTransform);
-	Camera->SetActorRelativeLocation(Ue(Sieges[Siege].X + (T.Sens > 0 ? 0.44 : -0.04), Sieges[Siege].Y, Sieges[Siege].Z + 0.80));          // devant son propre dossier
+	if (!Cam) Cam = GetWorld()->SpawnActor<ACameraActor>();
+	Cam->GetCameraComponent()->SetFieldOfView(82.f);
+	Cam->GetCameraComponent()->bConstrainAspectRatio = false;
+	Cam->AttachToActor(T.Acteur, FAttachmentTransformRules::KeepRelativeTransform);
+	Cam->SetActorRelativeLocation(Ue(Sieges[Siege].X + (T.Sens > 0 ? 0.44 : -0.04), Sieges[Siege].Y, Sieges[Siege].Z + 0.80));          // devant son propre dossier
 	Perso->GetCharacterMovement()->DisableMovement();
 	Perso->SetActorHiddenInGame(true);
 	TArray<AActor*> Enfants; Perso->GetAttachedActors(Enfants, true, true);
@@ -524,7 +276,7 @@ void UVCGardenSousSysteme::Asseoir(int32 Tram, int32 Siege)
 	if (PC.IsValid())
 	{
 		PC->SetControlRotation(FRotator(-4.f, Zone.Lacet(T.Sens > 0 ? 0.f : 180.f), 0));
-		PC->SetViewTargetWithBlend(Camera, 0.4f);
+		PC->SetViewTargetWithBlend(Cam, 0.4f);
 	}
 }
 
@@ -551,7 +303,7 @@ void UVCGardenSousSysteme::Actionner()
 	const bool bF = PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left);
 	if (Assis >= 0)
 	{
-		if (Camera) Camera->SetActorRotation(PC->GetControlRotation());
+		if (Cam) Cam->SetActorRotation(PC->GetControlRotation());
 		InviteF = TEXT("F  Se lever");
 		if (bF) Lever();
 		return;
@@ -623,7 +375,7 @@ static FName OsDe(const USkinnedMeshComponent* M, const TCHAR* Nom)
 
 void UVCGardenSousSysteme::PoserCycliste(AActor* Velo, const FString& Nom)
 {
-	USkeletalMesh* M = Actif<USkeletalMesh>(FString::Printf(TEXT("/Game/Passants/Personnages/%s/SKM_%s_v0.SKM_%s_v0"), *Nom, *Nom, *Nom));
+	USkeletalMesh* M = Actif<USkeletalMesh>(CheminPersonne(Nom));
 	if (!M) return;
 	UPoseableMeshComponent* P = NewObject<UPoseableMeshComponent>(Velo, NAME_None, RF_Transient);
 	P->SetMobility(EComponentMobility::Movable);
@@ -667,19 +419,27 @@ void UVCGardenSousSysteme::PoserCycliste(AActor* Velo, const FString& Nom)
 	Chaine(TEXT("Bip01 R UpperArm"), TEXT("Bip01 R Forearm"), TEXT("Bip01 R Hand"), FVector(-23 * G, 24, 108), FVector(-G, -0.4, -0.6));
 }
 
-void UVCGardenSousSysteme::PoserVie(const FJsonObject& O)
+void UVCGardenSousSysteme::PoserVie(const FJsonObject& V)
 {
-	const TSharedPtr<FJsonObject>* Pv;
-	if (!O.TryGetObjectField(TEXT("vie"), Pv)) return;
-	const FJsonObject& V = **Pv;
-	USceneComponent* R = Porteur->GetRootComponent();
-	FRandomStream Hasard(17);
-	for (const auto& E : Liste(V, TEXT("marcheurs")))
+	// tirages partagés par les étapes, dans l'ordre de la fiche : mêmes gens aux mêmes places à chaque fois
+	struct FSort
+	{
+		FRandomStream Hasard{ 17 };
+		int32 nF = 0, nH = 0, Allee = 0;
+		TMap<FString, int32> Rang;
+		FString Qui(FString& Sexe)
+		{
+			if (Hasard.FRand() < 0.5f) { Sexe = TEXT("F"); return FEMMES[nF++ % 8]; }
+			Sexe = TEXT("M"); return HOMMES[nH++ % 8];
+		}
+	};
+	const TSharedRef<FSort> Sort = MakeShared<FSort>();
+	ParElement(V, TEXT("marcheurs"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		FVCGardenMarcheur M;
 		for (const auto& P : Q->GetArrayField(TEXT("pts"))) M.Pts.Add(V3(P->AsArray()));
-		if (M.Pts.Num() < 2) continue;
+		if (M.Pts.Num() < 2) return;
 		const FString S = Texte(*Q, TEXT("sexe"));
 		M.V = float(Nombre(*Q, TEXT("v"), 1.1));
 		M.bBoucle = !Q->HasField(TEXT("allee"));
@@ -692,8 +452,8 @@ void UVCGardenSousSysteme::PoserVie(const FJsonObject& O)
 		const int32 N = M.Pts.Num();
 		M.Vers = (int32(Dec * N) + 1) % N;
 		M.P = FVector2D(M.Pts[(M.Vers + N - 1) % N]);
-		M.Corps = Gens(Texte(*Q, TEXT("perso")), R, Ue(M.P.X, M.P.Y, 0.02), 0.f);
-		if (!M.Corps) continue;
+		M.Corps = Gens(Texte(*Q, TEXT("perso")), Ue(M.P.X, M.P.Y, 0.02), 0.f);
+		if (!M.Corps) return;
 		M.Marche = Clip(S, NomClip); if (!M.Marche) M.Marche = Clip(S, TEXT("marche"));
 		M.Arret = Clip(S, TEXT("idle_look_around_02")); if (!M.Arret) M.Arret = Clip(S, TEXT("idle_neutral_01"));
 		Jouer(M.Corps, M.Marche);
@@ -710,158 +470,148 @@ void UVCGardenSousSysteme::PoserVie(const FJsonObject& O)
 				M.Laisse->SetStaticMesh(Actif<UStaticMesh>(TEXT("/Engine/BasicShapes/Cylinder.Cylinder")));
 				if (UMaterialInterface* Mi = Actif<UMaterialInterface>(TEXT("/Game/Animaux/Materiaux/MI_collier_cuir.MI_collier_cuir"))) M.Laisse->SetMaterial(0, Mi);
 				M.Laisse->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-				M.Laisse->SetupAttachment(R);
+				M.Laisse->SetupAttachment(Porteur->GetRootComponent());
 				M.Laisse->RegisterComponent();
 			}
 		}
 		Marcheurs.Add(M);
-	}
+	});
 	// habitants dans leurs fauteuils à bascule
-	for (const auto& E : Liste(V, TEXT("berceuses")))
+	ParElement(V, TEXT("berceuses"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
 		const FTransform T(FRotator(0, Regarde(Nombre(*Q, TEXT("cap"))), 0), Ue(P.X, P.Y, P.Z));
-		UStaticMeshComponent* C = Piece(TEXT("gd_m_Rockingchair_01"), R, T);
-		if (!C) continue;
+		UStaticMeshComponent* C = Piece(TEXT("gd_m_Rockingchair_01"), nullptr, T);
+		if (!C) return;
 		C->LDMaxDrawDistance = 7000.f; C->MarkRenderStateDirty();
 		const FString Nom = Texte(*Q, TEXT("perso"));
 		if (!Nom.IsEmpty())
 		{
-			if (USkeletalMeshComponent* G = Gens(Nom, C, FVector(0, -4, 2), 0.f)) Jouer(G, Clip(Texte(*Q, TEXT("sexe")), Texte(*Q, TEXT("clip"))));
+			if (USkeletalMeshComponent* G = Gens(Nom, FVector(0, -4, 2), 0.f, C)) Jouer(G, Clip(Texte(*Q, TEXT("sexe")), Texte(*Q, TEXT("clip"))));
 			Chaises.Add(C); ChaisesBase.Add(T);
 		}
-	}
+	});
 	// ceux qui restent en place : galeries, jardin, piano
-	for (const auto& E : Liste(V, TEXT("gens")))
+	ParElement(V, TEXT("gens"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("perso")), R, Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap")))))
+		if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("perso")), Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap")))))
 			Jouer(G, Clip(Texte(*Q, TEXT("sexe")), Texte(*Q, TEXT("clip"))));
-	}
+	});
 	// café, cimetière, galeries des maisons voisines (lots du second chantier) : assis (hauteur de l'assise), debout, transats
-	const TCHAR* F[] = { TEXT("Female_Adult_03"), TEXT("Female_Adult_06"), TEXT("Female_Adult_08"), TEXT("Female_Adult_10"), TEXT("Female_Adult_11"), TEXT("Female_Adult_13"), TEXT("Female_Adult_15"), TEXT("Female_Adult_17") };
-	const TCHAR* H[] = { TEXT("Male_Adult_02"), TEXT("Male_Adult_04"), TEXT("Male_Adult_06"), TEXT("Male_Adult_07"), TEXT("Male_Adult_10"), TEXT("Male_Adult_12"), TEXT("Male_Adult_14"), TEXT("Male_Adult_15") };
-	int32 nF = 0, nH = 0;
-	auto Qui = [&](FString& Sexe) -> FString
-	{
-		if (Hasard.FRand() < 0.5f) { Sexe = TEXT("F"); return F[nF++ % 8]; }
-		Sexe = TEXT("M"); return H[nH++ % 8];
-	};
-	TMap<FString, int32> Rang;
-	for (const auto& E : Liste(V, TEXT("assis")))
+	ParElement(V, TEXT("assis"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FString Lieu = Texte(*Q, TEXT("lieu"));
-		const int32 k = Rang.FindOrAdd(Lieu)++;
+		const int32 k = Sort->Rang.FindOrAdd(Lieu)++;
 		// les tables et les bancs ne sont pas tous pris
-		if ((Lieu == TEXT("cafe") && k % 5 > 1) || (Lieu == TEXT("galerie") && k % 4 != 0) || (Lieu == TEXT("cimetiere") && k % 3 != 1)) continue;
+		if ((Lieu == TEXT("cafe") && k % 5 > 1) || (Lieu == TEXT("galerie") && k % 4 != 0) || (Lieu == TEXT("cimetiere") && k % 3 != 1)) return;
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
 		const double Cap = Nombre(*Q, TEXT("cap_rad"));
-		FString S; const FString Nom = Qui(S);
-		if (USkeletalMeshComponent* G = Gens(Nom, R, Ue(P.X, P.Y, P.Z - 0.47), Regarde(Cap)))
+		FString S; const FString Nom = Sort->Qui(S);
+		if (USkeletalMeshComponent* G = Gens(Nom, Ue(P.X, P.Y, P.Z - 0.47), Regarde(Cap)))
 		{
 			const TCHAR* Cafe[] = { TEXT("sit_table_idle_relaxed_01"), TEXT("sit_table_idle_neutral_01"), TEXT("sit_table_gestic_thoughtful") };
 			Jouer(G, Clip(S, Lieu == TEXT("cafe") ? Cafe[k % 3] : TEXT("sit_chair_idle_neutral_01")));
 		}
-	}
-	for (const auto& E : Liste(V, TEXT("debout")))
+	});
+	ParElement(V, TEXT("debout"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
 		const FString Lieu = Texte(*Q, TEXT("lieu"));
-		FString S; const FString Nom = Qui(S);
-		if (USkeletalMeshComponent* G = Gens(Nom, R, Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap_rad")))))
+		FString S; const FString Nom = Sort->Qui(S);
+		if (USkeletalMeshComponent* G = Gens(Nom, Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap_rad")))))
 			Jouer(G, Clip(S, Lieu == TEXT("cafe") ? TEXT("range_comptoir") : TEXT("idle_look_around_02")));
-	}
-	for (const auto& E : Liste(V, TEXT("transats")))
+	});
+	ParElement(V, TEXT("transats"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		FString S; const FString Nom = Qui(S);
-		if (USkeletalMeshComponent* G = Gens(Nom, R, Ue(P.X, P.Y, P.Z - 0.40), Regarde(Nombre(*Q, TEXT("cap_rad"))))) Jouer(G, Clip(S, TEXT("sit_chair_idle_neutral_01")));
-	}
+		FString S; const FString Nom = Sort->Qui(S);
+		if (USkeletalMeshComponent* G = Gens(Nom, Ue(P.X, P.Y, P.Z - 0.40), Regarde(Nombre(*Q, TEXT("cap_rad"))))) Jouer(G, Clip(S, TEXT("sit_chair_idle_neutral_01")));
+	});
 	// promeneurs des allées (cimetière, terrasse, jardins) : aller et retour, lentement
-	int32 na = 0;
-	for (const auto& E : Liste(V, TEXT("allees")))
+	ParElement(V, TEXT("allees"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FString Lieu = Texte(*Q, TEXT("lieu"));
-		if (Lieu == TEXT("jardin") && na++ % 3 != 0) continue;
+		if (Lieu == TEXT("jardin") && Sort->Allee++ % 3 != 0) return;
 		FVCGardenMarcheur M;
 		for (const auto& P : Q->GetArrayField(TEXT("pts"))) M.Pts.Add(V3(P->AsArray()));
-		if (M.Pts.Num() < 2) continue;
+		if (M.Pts.Num() < 2) return;
 		M.bBoucle = false; M.V = 0.75f;
 		M.Pts[0].Z = 4.f; M.Pts.Last().Z = 7.f;
 		M.P = FVector2D(M.Pts[0]);
-		FString S; const FString Nom = Qui(S);
-		M.Corps = Gens(Nom, R, Ue(M.P.X, M.P.Y, 0.02), 0.f);
-		if (!M.Corps) continue;
+		FString S; const FString Nom = Sort->Qui(S);
+		M.Corps = Gens(Nom, Ue(M.P.X, M.P.Y, 0.02), 0.f);
+		if (!M.Corps) return;
 		M.Marche = Clip(S, TEXT("walk_stroll_02")); if (!M.Marche) M.Marche = Clip(S, TEXT("marche"));
 		M.Arret = Clip(S, TEXT("idle_look_around_02"));
 		Jouer(M.Corps, M.Marche);
 		Marcheurs.Add(M);
-	}
+	});
 	// chats
-	for (const auto& E : Liste(V, TEXT("chats")))
+	ParElement(V, TEXT("chats"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		const FVector P = V3(Q->GetArrayField(TEXT("p")));
 		const FString C = Texte(*Q, TEXT("clip"));
 		if (USkeletalMeshComponent* G = Animal(TEXT("chat"), Texte(*Q, TEXT("robe")), Ue(P.X, P.Y, P.Z), Regarde(Nombre(*Q, TEXT("cap")))))
 			Jouer(G, Actif<UAnimSequence>(FString::Printf(TEXT("/Game/Animaux/chat/A_chat_%s.A_chat_%s"), *C, *C)));
-	}
-	for (const auto& E : Liste(V, TEXT("pigeons")))
+	});
+	ParElement(V, TEXT("pigeons"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		FVCGardenBete B; B.P = B.P0 = V3(E->AsArray());
-		B.Corps = Animal(TEXT("pigeon"), Hasard.FRand() < 0.7f ? TEXT("biset") : TEXT("sombre"), Ue(B.P.X, B.P.Y, B.P.Z), Hasard.FRandRange(-180.f, 180.f));
-		if (!B.Corps) continue;
+		B.Corps = Animal(TEXT("pigeon"), Sort->Hasard.FRand() < 0.7f ? TEXT("biset") : TEXT("sombre"), Ue(B.P.X, B.P.Y, B.P.Z), Sort->Hasard.FRandRange(-180.f, 180.f));
+		if (!B.Corps) return;
 		B.Pose = Actif<UAnimSequence>(TEXT("/Game/Animaux/pigeon/A_pigeon_picore.A_pigeon_picore"));
 		B.Mouvement = Actif<UAnimSequence>(TEXT("/Game/Animaux/pigeon/A_pigeon_vol.A_pigeon_vol"));
 		Jouer(B.Corps, B.Pose);
 		Pigeons.Add(B);
-	}
-	for (const auto& E : Liste(V, TEXT("ecureuils")))
+	});
+	ParElement(V, TEXT("ecureuils"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		FVCGardenBete B;
 		for (const auto& P : E->AsObject()->GetArrayField(TEXT("pts"))) B.Pts.Add(V3(P->AsArray()));
-		if (B.Pts.Num() < 2) continue;
+		if (B.Pts.Num() < 2) return;
 		B.P = B.Pts[0];
-		B.Statique = Piece(TEXT("ecureuil"), R, FTransform(Ue(B.P.X, B.P.Y, B.P.Z)));
-		if (!B.Statique) continue;
+		B.Statique = Piece(TEXT("ecureuil"), nullptr, FTransform(Ue(B.P.X, B.P.Y, B.P.Z)));
+		if (!B.Statique) return;
 		B.Statique->LDMaxDrawDistance = 3500.f; B.Statique->MarkRenderStateDirty();
-		B.Attente = Hasard.FRandRange(1.f, 4.f);
+		B.Attente = Sort->Hasard.FRandRange(1.f, 4.f);
 		Ecureuils.Add(B);
-	}
-	for (const auto& E : Liste(V, TEXT("oiseaux")))
+	});
+	ParElement(V, TEXT("oiseaux"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const FVector P = V3(E->AsArray());
 		for (int32 i = 0; i < 4; ++i)
-			if (UStaticMeshComponent* C = Piece(TEXT("hirondelle"), R, FTransform(Ue(P.X, P.Y, P.Z))))
+			if (UStaticMeshComponent* C = Piece(TEXT("hirondelle"), nullptr, FTransform(Ue(P.X, P.Y, P.Z))))
 			{
 				C->WorldPositionOffsetDisableDistance = 0;
 				Oiseaux.Add(C);
 			}
-	}
+	});
 	// calèche et bicyclette
-	for (const auto& E : Liste(V, TEXT("vehicules")))
+	ParElement(V, TEXT("vehicules"), [this, Sort](const TSharedPtr<FJsonValue>& E)
 	{
 		const auto Q = E->AsObject();
 		FVCGardenVehicule Vh;
 		for (const auto& P : Q->GetArrayField(TEXT("pts"))) { const FVector A = V3(P->AsArray()); Vh.Pts.Add(FVector2D(A)); }
-		if (Vh.Pts.Num() < 2) continue;
+		if (Vh.Pts.Num() < 2) return;
 		const bool bCaleche = Texte(*Q, TEXT("genre")) == TEXT("caleche");
 		Vh.V = float(Nombre(*Q, TEXT("v"), 2.0)); Vh.Z = float(Nombre(*Q, TEXT("z")));
 		Vh.P = Vh.Pts[0];
 		FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-		Vh.Acteur = GetWorld()->SpawnActor<AVCGardenPorteur>(SP);
+		Vh.Acteur = GetWorld()->SpawnActor<AVCQuartierPorteur>(SP);
 		USceneComponent* Ra = Vh.Acteur->GetRootComponent();
 		if (bCaleche)
 		{
 			Piece(TEXT("/Game/Ville/Modules/SM_caleche_verte"), Ra);
 			Piece(TEXT("/Game/Ville/Modules/SM_mule"), Ra, FTransform(FVector(0, 355, 0)));
-			if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("cocher")), Ra, FVector(0, 72, 82), 0.f)) Jouer(G, Clip(TEXT("M"), TEXT("sit_chair_idle_neutral_01")));
+			if (USkeletalMeshComponent* G = Gens(Texte(*Q, TEXT("cocher")), FVector(0, 72, 82), 0.f, Ra)) Jouer(G, Clip(TEXT("M"), TEXT("sit_chair_idle_neutral_01")));
 			Vh.Son = Son(TEXT("caleche_pas_0"), FVector(0, 300, 40), 0.6f, 3.f, 30.f, Ra);
 		}
 		else
@@ -870,17 +620,7 @@ void UVCGardenSousSysteme::PoserVie(const FJsonObject& O)
 			PoserCycliste(Vh.Acteur, Texte(*Q, TEXT("cycliste")));
 		}
 		Vehicules.Add(Vh);
-	}
-	// sons posés
-	for (const auto& E : Liste(V, TEXT("sons")))
-	{
-		const auto Q = E->AsObject();
-		const FVector P = V3(Q->GetArrayField(TEXT("p")));
-		const float Vol = float(Nombre(*Q, TEXT("vol"), 0.5));
-		if (Vol > 0.f) Son(Texte(*Q, TEXT("nom")), Ue(P.X, P.Y, P.Z), Vol, float(Nombre(*Q, TEXT("rayon"), 3.0)), float(Nombre(*Q, TEXT("portee"), 15.0)));
-	}
-	for (const FLieuG& L : Lieux)
-		if (L.Nom.Contains(TEXT("Odalie"))) Son(TEXT("salle_restaurant_0"), Ue(L.P.X + 6.0, L.P.Y + 6.0, 1.6), 0.45f, 4.f, 18.f);
+	});
 }
 
 void UVCGardenSousSysteme::TickVie(float Dt)
@@ -1006,22 +746,7 @@ void UVCGardenSousSysteme::TickVie(float Dt)
 	}
 }
 
-// ------------------------------------------------------------------ titres, sons
-float UVCGardenSousSysteme::TitreAlpha() const { return FMath::SmoothStep(0.f, 1.f, TTitre) * (1.f - FMath::SmoothStep(5.f, 6.5f, TTitre)); }
-
-void UVCGardenSousSysteme::TickLieux(float Dt)
-{
-	TTitre += Dt;
-	if (IVue >= 0 || !Perso.IsValid() || TTitre < 6.5f) return;
-	const FVector2D J = FVector2D(Plan(Perso->GetActorLocation()));
-	for (FLieuG& L : Lieux)
-		if (!L.bVu && FVector2D::Distance(J, L.P) < 7.0)
-		{
-			L.bVu = true; ++Trouves;
-			Titre = L.Nom; SousTitre = FString::Printf(TEXT("%s   (%d / %d)"), *L.Texte, Trouves, Lieux.Num()); TTitre = 0.f;
-			break;
-		}
-}
+// ------------------------------------------------------------------ sons
 
 void UVCGardenSousSysteme::TickSons(float Dt)
 {
@@ -1047,11 +772,11 @@ void UVCGardenSousSysteme::TickHeure(float Dt)
 	if (NuitEcrite >= 0.f && FMath::Abs(Lue - NuitEcrite) > 0.4f && IVue < 0) ReglerHeure(Lue > 0.5f ? 21.f : 9.5f);          // touche N, menu « Moment »
 	if (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right))
 	{
-		const float Passages[] = { 7.2f, 9.5f, 13.f, 17.4f, 18.7f, 21.f };
+		const float Moments[] = { 7.2f, 9.5f, 13.f, 17.4f, 18.7f, 21.f };
 		float S = 7.2f;
-		for (float P : Passages) if (P > Heure + 0.2f) { S = P; break; }
+		for (float P : Moments) if (P > Heure + 0.2f) { S = P; break; }
 		ReglerHeure(S);
-		Titre = FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)); SousTitre = TEXT("Le temps passe sur le Garden District."); TTitre = 0.f;
+		Annoncer(FString::Printf(TEXT("%d h %02d"), int32(Heure), int32(FMath::Frac(Heure) * 60)), TEXT("Le temps passe sur le Garden District."));
 	}
 	const float A = (Heure - 6.25f) / 12.5f * PI;
 	const FVector DS = FVector(FMath::Cos(A), 0.62f * FMath::Sin(A), 0.80f * FMath::Sin(A)).GetSafeNormal();
@@ -1094,7 +819,7 @@ void UVCGardenSousSysteme::TickHeure(float Dt)
 	{
 		const FLampe& L = LampesInfo[i];
 		// de jour, vues du dehors, les lampes des pièces brûleraient les fenêtres et les portes : elles montent quand on entre
-		Lampes[i]->SetIntensity(L.Genre == 2 ? L.W * FMath::Lerp(FMath::Lerp(1.4f, 5.f, Dedans), 2.6f, Soir) : Soir * L.W * 5.f);
+		Lampes[i]->SetIntensity(L.bInterieur ? L.W * FMath::Lerp(FMath::Lerp(1.4f, 5.f, Dedans), 2.6f, Soir) : Soir * L.W * 5.f);
 	}
 	if (Etalon)
 	{
@@ -1110,7 +835,6 @@ void UVCGardenSousSysteme::TickHeure(float Dt)
 	}
 }
 
-// ------------------------------------------------------------------ départ et boucle
 // Grande carte : le ciel, l'heure et le temps sont ceux de la ville ; le quartier suit (lampes le soir, exposition dans les pièces).
 void UVCGardenSousSysteme::TickHeureMonde(float Nuit)
 {
@@ -1122,7 +846,7 @@ void UVCGardenSousSysteme::TickHeureMonde(float Nuit)
 		&& (PC->WasInputKeyJustPressed(EKeys::T) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right)))
 	{
 		ReglerHeure(Heure < 12.f ? 15.5f : 9.5f);
-		Titre = Heure < 12.f ? TEXT("Le matin") : TEXT("L'après-midi"); SousTitre = TEXT("Le temps passe sur le Garden District."); TTitre = 0.f;
+		Annoncer(Heure < 12.f ? TEXT("Le matin") : TEXT("L'après-midi"), TEXT("Le temps passe sur le Garden District."));
 	}
 	const FVector Oeil = PC->PlayerCameraManager ? Plan(PC->PlayerCameraManager->GetCameraLocation()) : FVector::ZeroVector;
 	bool bDedans = false;
@@ -1131,7 +855,7 @@ void UVCGardenSousSysteme::TickHeureMonde(float Nuit)
 	for (int32 i = 0; i < Lampes.Num(); ++i)
 	{
 		const FLampe& L = LampesInfo[i];
-		Lampes[i]->SetIntensity(L.Genre == 2 ? L.W * FMath::Lerp(FMath::Lerp(1.4f, 5.f, Dedans), 2.6f, Nuit) : Nuit * L.W * 5.f);
+		Lampes[i]->SetIntensity(L.bInterieur ? L.W * FMath::Lerp(FMath::Lerp(1.4f, 5.f, Dedans), 2.6f, Nuit) : Nuit * L.W * 5.f);
 	}
 	if (Etalon)
 	{
@@ -1144,162 +868,29 @@ void UVCGardenSousSysteme::TickHeureMonde(float Nuit)
 	}
 }
 
-void UVCGardenSousSysteme::OnWorldBeginPlay(UWorld& W)
-{
-	Super::OnWorldBeginPlay(W);
-	if (!VCZones::Ici(&W, TEXT("garden"), TEXT("L_GardenDistrict"), Zone)) return;
-	FString Essai;
-	if (!Zone.bMonde || FParse::Value(FCommandLine::Get(), TEXT("VCGardenEssai="), Essai)) Poser();          // grande carte : à l'approche (Tick)
-}
+// ------------------------------------------------------------------ essai automatique : vues propres au quartier
+FString UVCGardenSousSysteme::Notes() const { return Trams.Num() ? FString::Printf(TEXT("\ttram %.1f %.1f\ta bord %d siege %d"), Trams[0].X, Trams[0].V, ABord, Assis) : FString(); }
 
-void UVCGardenSousSysteme::Retirer()
+bool UVCGardenSousSysteme::PoserVue(const FVCVue& X)
 {
-	UWorld* W = GetWorld();
-	if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
-	Ecran.Reset();
-	for (FVCGardenTram& T : Trams) if (T.Acteur) T.Acteur->Destroy();
-	for (FVCGardenVehicule& V : Vehicules) if (V.Acteur) V.Acteur->Destroy();
-	if (Porteur) Porteur->Destroy();
-	if (Etalon) Etalon->Destroy();
-	Porteur = nullptr; Etalon = nullptr;
-	Ism.Empty(); Trams.Empty(); Marcheurs.Empty(); Vehicules.Empty(); Ecureuils.Empty(); Pigeons.Empty(); Battants.Empty(); Chaises.Empty();
-	Ventilos.Empty(); Oiseaux.Empty(); Lampes.Empty(); LampesInfo.Empty(); Portes.Empty(); Maisons.Empty(); ChaisesBase.Empty(); Arrets.Empty(); Sieges.Empty(); Transversales.Empty();
-	NuitEcrite = -1.f; Dedans = 0.f; ABord = INDEX_NONE; InviteF.Reset(); bFeteCaleche = bFeteBal = false;
-	UE_LOG(LogVCGarden, Display, TEXT("quartier retiré (le joueur est loin)"));
-}
-
-void UVCGardenSousSysteme::Poser()
-{
-	UWorld& W = *GetWorld();
-	const double D0 = FPlatformTime::Seconds();
-	FActorSpawnParameters SP; SP.ObjectFlags |= RF_Transient;
-	Porteur = W.SpawnActor<AVCGardenPorteur>(SP);
-	Porteur->SetActorTransform(Zone.T);
-	const TSharedPtr<FJsonObject> O = Json(FPaths::ProjectDir() / TEXT("Data/garden/garden.json"));
-	if (!O.IsValid()) { UE_LOG(LogVCGarden, Error, TEXT("Data/garden/garden.json illisible")); return; }
-	VitesseTram = float(Nombre(*O, TEXT("vitesse_tram"), 6.0));
-	for (const auto& E : Liste(*O, TEXT("transversales"))) { const TArray<double> Q = Nombres(E); if (Q.Num() > 1) Transversales.Add(FVector2D(Q[0], Q[1])); }
-	PoserDecor(*O);
-	PoserTram(*O);
-	PoserVie(*O);
-	MpcVille = Actif<UMaterialParameterCollection>(TEXT("/Game/Ville/Materiaux/MPC_Ville.MPC_Ville"));
-	if (!Zone.bMonde)          // ailleurs, le ciel de la zone ; dans la grande carte, on n'y touche pas
+	NbF = 0;
+	if (FParse::Param(FCommandLine::Get(), TEXT("VCGardenRemy")))          // Rémy le temps de l'essai, sans toucher au réglage enregistré
+		if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"))) C->Set(1, ECVF_SetByConsole);
+	if (Assis >= 0) Lever();
+	if (X.Elan != 0.f && Trams.Num()) { Trams[0].X = X.Elan; Trams[0].V = 0.f; Trams[0].Attente = X.Action == TEXT("tramassis") ? 0.f : 60.f; Trams[0].Sens = 1; Trams[0].Arret = INDEX_NONE; }
+	if (X.Action == TEXT("tramF") && Trams.Num())          // à quai, à côté de la voiture : la suite se fait avec la touche F
 	{
-	for (TActorIterator<ADirectionalLight> It(&W); It; ++It) Soleil = Cast<UDirectionalLightComponent>(It->GetLightComponent());
-	for (TActorIterator<ASkyLight> It(&W); It; ++It) Ciel = It->GetLightComponent();
-	for (TActorIterator<AExponentialHeightFog> It(&W); It; ++It) Brume = It->GetComponent();
-	for (TActorIterator<AStaticMeshActor> It(&W); It; ++It) if (const UMaterialInterface* M = It->GetStaticMeshComponent()->GetMaterial(0); M && M->GetName().Contains(TEXT("CielEtoile"))) Etoiles = It->GetStaticMeshComponent();
+		VueJoueur(X);
+		Perso->TeleportTo(Monde(Trams[0].X + 4.0, Trams[0].Y + 2.3, 0.97), FRotator(0, Zone.Lacet(180), 0), false, true);
+		PC->SetControlRotation(FRotator(-6, Zone.Lacet(180), 0));
+		return true;
 	}
-	Etalon = W.SpawnActor<APostProcessVolume>(SP);
-	Etalon->bUnbound = true;
-	if (Zone.bMonde) Etalon->BlendWeight = 0.f;
-	W.RemovePostProcessVolume(Etalon); Etalon->Priority = 0.7f; W.InsertPostProcessVolume(Etalon);
-	// fond sonore
-	for (const TCHAR* N : { TEXT("fond_feuillage_0"), TEXT("fond_rues_0") })
-		if (UAudioComponent* C = Son(N, FVector::ZeroVector, FCString::Strstr(N, TEXT("rues")) ? 0.22f : 0.4f, 1000.f, 1000.f)) C->bAllowSpatialization = false;
-	if (UGameViewportClient* V = W.GetGameViewport())
-	{
-		SAssignNew(Ecran, SVCGardenEcran, this);
-		V->AddViewportWidgetContent(Ecran.ToSharedRef(), 25);
-	}
-	if (FParse::Value(FCommandLine::Get(), TEXT("VCGardenEssai="), Dossier))
-	{
-		if (TSharedPtr<FJsonObject> Vj = Json(FPaths::ProjectDir() / TEXT("Data/garden/vues.json")); Vj.IsValid())
-			for (const auto& E : Vj->GetArrayField(TEXT("vues")))
-			{
-				const auto Q = E->AsObject();
-				FVue& X = Vues.AddDefaulted_GetRef();
-				X.Nom = Texte(*Q, TEXT("nom")); X.P = V3(Q->GetArrayField(TEXT("p"))); X.Action = Texte(*Q, TEXT("action"));
-				X.Cap = float(Nombre(*Q, TEXT("cap"))); X.Tangage = float(Nombre(*Q, TEXT("tangage"))); X.Heure = float(Nombre(*Q, TEXT("heure"), 10));
-				X.Champ = float(Nombre(*Q, TEXT("champ"), 70)); X.Duree = float(Nombre(*Q, TEXT("duree"), 4)); X.Elan = float(Nombre(*Q, TEXT("tram")));
-				X.Pas = float(Nombre(*Q, TEXT("pas"), 1)); X.Images = FMath::Max(1, int32(Nombre(*Q, TEXT("images"), 1)));
-			}
-		FString Seules;
-		if (FParse::Value(FCommandLine::Get(), TEXT("VCGardenVues="), Seules, false))
-		{
-			TArray<FString> N; Seules.ParseIntoArray(N, TEXT(","));
-			Vues.RemoveAll([&](const FVue& X) { return !N.Contains(X.Nom); });
-		}
-	}
-	UE_LOG(LogVCGarden, Display, TEXT("quartier posé %s"), Zone.bMonde ? TEXT("dans la grande carte") : TEXT("sur sa carte"));
-	UE_LOG(LogVCGarden, Display, TEXT("quartier posé en %.2f s : %d lots, %d marcheurs, %d lampes, %d portes"), FPlatformTime::Seconds() - D0, Ism.Num(), Marcheurs.Num(), Lampes.Num(), Portes.Num());
+	if (X.Action == TEXT("tramassis")) { VueJoueur(X); Asseoir(0, 9); PC->SetControlRotation(FRotator(X.Tangage, Zone.Lacet(-X.Cap), 0)); return true; }
+	return false;
 }
 
-void UVCGardenSousSysteme::Deinitialize()
+void UVCGardenSousSysteme::SuivreVue(const FVCVue& X, float Dt)
 {
-	if (UWorld* W = GetWorld()) if (UGameViewportClient* V = W->GetGameViewport(); V && Ecran.IsValid()) V->RemoveViewportWidgetContent(Ecran.ToSharedRef());
-	Ecran.Reset();
-	Super::Deinitialize();
-}
-
-void UVCGardenSousSysteme::Tick(float Dt)
-{
-	Super::Tick(Dt);
-	UWorld* W = GetWorld();
-	if (!W->HasBegunPlay()) return;
-	if (Zone.bMonde)
-	{
-		const APlayerController* Qui = W->GetFirstPlayerController();
-		const APawn* Pion = Qui ? Qui->GetPawn() : nullptr;
-		if (!Pion) return;
-		const double D = Zone.Distance(Pion->GetActorLocation());
-		if (!Porteur && D < Zone.Rayon) Poser();
-		else if (Porteur && D > Zone.Rayon + 200.0 && Assis < 0 && IVue < 0 && Dossier.IsEmpty()) Retirer();
-	}
-	if (!Porteur) return;
-	Dt = FMath::Min(Dt, 0.1f);
-	Horloge += Dt;
-	PC = W->GetFirstPlayerController();
-	Perso = PC.IsValid() ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
-	if (!PC.IsValid() || !PC->PlayerCameraManager) return;
-	TickEssai(Dt);
-	TickHeure(Dt);
-	TickTram(Dt);
-	Actionner();
-	TickPortes(Dt);
-	TickVie(Dt);
-	TickLieux(Dt);
-	TickSons(Dt);
-}
-
-// ------------------------------------------------------------------ essai automatique
-void UVCGardenSousSysteme::TickEssai(float Dt)
-{
-	if (Dossier.IsEmpty() || Horloge < 14.0 || !Vues.Num() || !Perso.IsValid()) return;
-	TVue += Dt;
-	TPose += Dt;
-	auto Cam = [&](const FVector& P, float Cap, float Tangage, float Champ)
-	{
-		if (!Camera) Camera = GetWorld()->SpawnActor<ACameraActor>();
-		Camera->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
-		Camera->GetCameraComponent()->SetFieldOfView(Champ); Camera->GetCameraComponent()->bConstrainAspectRatio = false;
-		Camera->SetActorLocationAndRotation(Monde(P.X, P.Y, P.Z), FRotator(Tangage, Zone.Lacet(-Cap), 0));
-		PC->SetViewTarget(Camera);
-	};
-	auto Pose = [&](int32 k)
-	{
-		IVue = k; TVue = 0.f; TPose = 0.f; NbPris = 0; NbF = 0; SommeDt = SommeGpu = SommeJeu = SommeRendu = 0.f;
-		if (FParse::Param(FCommandLine::Get(), TEXT("VCGardenRemy")))          // Rémy le temps de l'essai, sans toucher au réglage enregistré
-			if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"))) C->Set(1, ECVF_SetByConsole); NbDt = 0; bPris = false;
-		const FVue& X = Vues[k];
-		ReglerHeure(X.Heure);
-		if (Assis >= 0) Lever();
-		if (X.Elan != 0.f && Trams.Num()) { Trams[0].X = X.Elan; Trams[0].V = 0.f; Trams[0].Attente = X.Action == TEXT("tramassis") ? 0.f : 60.f; Trams[0].Sens = 1; Trams[0].Arret = INDEX_NONE; }
-		if (X.Action == TEXT("tramF") && Trams.Num())          // à quai, à côté de la voiture : la suite se fait avec la touche F
-		{
-			PC->SetViewTarget(Perso.Get());
-			Perso->TeleportTo(Monde(Trams[0].X + 4.0, Trams[0].Y + 2.3, 0.97), FRotator(0, Zone.Lacet(180), 0), false, true);
-			PC->SetControlRotation(FRotator(-6, Zone.Lacet(180), 0));
-			return;
-		}
-		if (X.Action.IsEmpty() || X.Action.StartsWith(TEXT("tramfige")) || X.Action.StartsWith(TEXT("suit"))) { Cam(X.P, X.Cap, X.Tangage, X.Champ); return; }
-		PC->SetViewTarget(Perso.Get());
-		PC->SetControlRotation(FRotator(X.Tangage ? X.Tangage : -9.f, Zone.Lacet(-X.Cap), 0));
-		if (X.Action == TEXT("tramassis")) { Asseoir(0, 9); PC->SetControlRotation(FRotator(X.Tangage, Zone.Lacet(-X.Cap), 0)); return; }
-		Perso->TeleportTo(Monde(X.P.X, X.P.Y, X.P.Z + 0.95), FRotator(0, Zone.Lacet(-X.Cap), 0), false, true);
-	};
-	if (IVue < 0) { Pose(0); return; }
-	const FVue& X = Vues[IVue];
 	if (X.Action.StartsWith(TEXT("suit")))          // « suitV<n> » un véhicule, « suitC » le premier promeneur de chien : vu de trois quarts
 	{
 		USceneComponent* Q = nullptr;
@@ -1308,10 +899,10 @@ void UVCGardenSousSysteme::TickEssai(float Dt)
 		else if (X.Action.StartsWith(TEXT("suitO"))) { const int32 k = FCString::Atoi(*X.Action.Mid(5)); if (Oiseaux.IsValidIndex(k)) Q = Oiseaux[k]; }
 		else if (X.Action.StartsWith(TEXT("suitM"))) { for (const FVCGardenMarcheur& M : Marcheurs) if (M.Corps->GetSkeletalMeshAsset() && M.Corps->GetSkeletalMeshAsset()->GetName().Contains(X.Action.Mid(5))) { Q = M.Corps; break; } }
 		else for (const FVCGardenMarcheur& M : Marcheurs) if (M.Chien) { Q = M.Corps; break; }
-		if (Q && Camera)
+		if (Q && Cam)
 		{
-			const FVector O = Q->GetComponentLocation(), C = O + FRotator(0, Q->GetComponentRotation().Yaw, 0).RotateVector(FVector(X.P.X, X.P.Y, X.P.Z) * 100.0);
-			Camera->SetActorLocationAndRotation(C, (O + FVector(0, 0, X.Action.StartsWith(TEXT("suitE")) || X.Action.StartsWith(TEXT("suitO")) ? 8 : 90) - C).Rotation());
+			const FVector O = Q->GetComponentLocation(), C = O + FRotator(0, Q->GetComponentRotation().Yaw, 0).RotateVector(X.P * 100.0);
+			Cam->SetActorLocationAndRotation(C, (O + FVector(0, 0, X.Action.StartsWith(TEXT("suitE")) || X.Action.StartsWith(TEXT("suitO")) ? 8 : 90) - C).Rotation());
 		}
 	}
 	if (X.Action == TEXT("tramF") && Trams.Num())
@@ -1326,36 +917,14 @@ void UVCGardenSousSysteme::TickEssai(float Dt)
 		}
 		if (TPose > 4.f && TPose < 4.2f && Assis >= 0) Trams[0].Attente = 0.f;
 	}
-	if (X.Action == TEXT("marche"))
+	if (X.Action == TEXT("marche") && int32(TPose * 2.f) != int32((TPose - Dt) * 2.f))          // ce que touche la capsule
 	{
-		Perso->AddMovementInput(FRotator(0, Zone.Lacet(-X.Cap), 0).Vector(), 1.f);
-		if (TPose < 0.1f || int32(TPose * 2.f) != int32((TPose - Dt) * 2.f))          // trace du parcours, avec ce que touche la capsule
-		{
-			const FVector P = Plan(Perso->GetActorLocation());
-			TArray<FOverlapResult> O;
-			FCollisionQueryParams Q; Q.AddIgnoredActor(Perso.Get());
-			GetWorld()->OverlapMultiByChannel(O, Perso->GetActorLocation(), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 85.f), Q);
-			FString Qui;
-			for (const FOverlapResult& R : O) if (R.bBlockingHit && R.GetComponent()) { const FVector C = Plan(R.GetComponent()->GetComponentLocation()); Qui += FString::Printf(TEXT(" %s(%.2f %.2f %.2f)"), *R.GetComponent()->GetClass()->GetName(), C.X, C.Y, C.Z); }
-			UE_LOG(LogVCGarden, Display, TEXT("essai marche %.1f s : joueur %.2f %.2f %.2f%s"), TPose, P.X, P.Y, P.Z, *Qui);
-		}
+		TArray<FOverlapResult> O;
+		FCollisionQueryParams Q; Q.AddIgnoredActor(Perso.Get());
+		GetWorld()->OverlapMultiByChannel(O, Perso->GetActorLocation(), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(30.f, 85.f), Q);
+		FString Qui;
+		for (const FOverlapResult& R : O) if (R.bBlockingHit && R.GetComponent()) { const FVector C = Plan(R.GetComponent()->GetComponentLocation()); Qui += FString::Printf(TEXT(" %s(%.2f %.2f %.2f)"), *R.GetComponent()->GetClass()->GetName(), C.X, C.Y, C.Z); }
+		if (!Qui.IsEmpty()) UE_LOG(LogVCGarden, Display, TEXT("essai marche %.1f s : touche%s"), TPose, *Qui);
 	}
-	if (Assis >= 0 && Camera) Camera->SetActorRotation(PC->GetControlRotation());
-	if (TVue > X.Duree * 0.5f) { SommeDt += FApp::GetDeltaTime(); SommeGpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()); SommeJeu += FPlatformTime::ToMilliseconds(GGameThreadTime); SommeRendu += FPlatformTime::ToMilliseconds(GRenderThreadTime); ++NbDt; }
-	if (TVue > X.Duree && !bPris)
-	{
-		bPris = true;
-		FScreenshotRequest::RequestScreenshot(Dossier / (X.Nom + (X.Images > 1 ? FString::Printf(TEXT("_%02d"), NbPris) : FString()) + TEXT(".png")), false, false);
-		const FVector P = Plan(Perso->GetActorLocation());
-		Mesures += FString::Printf(TEXT("%s\t%.1f ms\tGPU %.1f ms\tjoueur %.2f %.2f %.2f\ttram %.1f %.1f\ta bord %d siege %d\tjeu %.1f ms\trendu %.1f ms\n"), *X.Nom, 1000.f * SommeDt / FMath::Max(1, NbDt), SommeGpu / FMath::Max(1, NbDt), P.X, P.Y, P.Z, Trams.Num() ? Trams[0].X : 0.0, Trams.Num() ? Trams[0].V : 0.f, ABord, Assis, SommeJeu / FMath::Max(1, NbDt), SommeRendu / FMath::Max(1, NbDt));
-		FFileHelper::SaveStringToFile(Mesures, *(Dossier / TEXT("mesures.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
-		if (++NbPris < X.Images) { bPris = false; TVue = X.Duree - X.Pas + 1e-3f; }
-		return;
-	}
-	if (bPris && TVue > X.Duree + 0.5f)
-	{
-		if (IVue + 1 < Vues.Num()) { Pose(IVue + 1); return; }
-		UE_LOG(LogVCGarden, Display, TEXT("essai fini"));
-		FPlatformMisc::RequestExit(false, TEXT("VCGarden"));
-	}
+	if (Assis >= 0 && Cam) Cam->SetActorRotation(PC->GetControlRotation());
 }

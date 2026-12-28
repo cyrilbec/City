@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitre_colonnes__verre",
+ "nom": "Verres de la maison à colonnes",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  14.32,
+  10.91,
+  6.5
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitre_colonnes__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7401c5d3d8bc4605"
+ }
+}

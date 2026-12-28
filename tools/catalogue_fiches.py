@@ -10,6 +10,7 @@ Une fiche engendrée porte « genere » : l'empreinte du reste de la fiche. Le s
 Sans « genere » (fiche écrite à la main) ou avec une empreinte qui ne correspond plus (fiche corrigée), il n'y touche jamais ; il ne crée pas non plus
 de seconde fiche pour un ancien nom déjà pris dans « alias » par une telle fiche. Il ne supprime rien : les fiches orphelines sont signalées.
 La section « carte » d'une fiche appartient à tools/catalogue_modeles.py : elle est conservée telle quelle et ne compte pas dans l'empreinte.
+De même « fichiers.unreal », ajouté par tools/catalogue_quartiers.py.
 Quand un fichier à mesurer est absent de ce disque (assets/, out/), la fiche existante est gardée telle quelle.
 
 Licences, auteurs et adresses : assets/CREDITS.md (lu et vérifié) et les scripts de téléchargement. Une chaîne attendue qui n'y est plus arrête le script.
@@ -839,6 +840,9 @@ def engendrer(blanc):
         a["genere"] = {"par": MOI, "empreinte": empreinte(a)}
         if "carte" in avant.get(f, {}):
             a = range_cles(a | {"carte": avant[f]["carte"]})
+        chemin = avant.get(f, {}).get("fichiers", {}).get("unreal")          # posé par tools/catalogue_quartiers.py
+        if chemin:
+            a = range_cles(a | {"fichiers": a.get("fichiers", {}) | {"unreal": chemin}})
         if f in avant:
             if manque:
                 bilan["gardees_absent"].append(f)

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_paon__verre",
+ "nom": "Manoir au paon, verres",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  14.82,
+  11.41,
+  6.9
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_paon__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4f71333eacf55813"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "affiches_mur3",
+ "nom": "Affichettes collées au mur 3",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.224,
+  0.029,
+  0.798
+ ],
+ "matiere": "papier",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_affiches_mur3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "6976f039da9a8f5e"
+ }
+}

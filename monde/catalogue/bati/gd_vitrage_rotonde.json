@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_rotonde",
+ "nom": "Manoir à la rotonde, vitrages",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  11.82,
+  11.02,
+  9.526
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_rotonde"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3932a90f28d3c72a"
+ }
+}

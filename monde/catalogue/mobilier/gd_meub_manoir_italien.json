@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_meub_manoir_italien",
+ "nom": "Aménagement du manoir italien",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  11.485,
+  10.22,
+  7.108
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_meub_manoir_italien"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e01a96113cf2a967"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "ponton_lucioles",
+ "nom": "Ponton des lucioles",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  7.146,
+  1.613,
+  4.182
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_ponton_lucioles"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "767372839708e107"
+ }
+}

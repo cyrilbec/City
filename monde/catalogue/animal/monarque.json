@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "monarque",
+ "nom": "Papillon monarque",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.07,
+  0.091,
+  0.04
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_monarque"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "afbe747e9b4b2db1"
+ }
+}

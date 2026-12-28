@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "hydrant",
+ "nom": "Borne d'incendie de la ville",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.292,
+  0.338,
+  0.85
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_hydrant"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "borne_d_incendie_numerisee"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "4c84de4331f3ce98"
+ }
+}

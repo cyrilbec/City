@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_int_cottage",
+ "nom": "Intérieur de la maison-cottage",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  10.14,
+  8.64,
+  3.7
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_int_cottage"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f9c30edfe066b2c0"
+ }
+}

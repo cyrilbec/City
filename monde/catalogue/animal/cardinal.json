@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "cardinal",
+ "nom": "Cardinal",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.217,
+  0.061,
+  0.209
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cardinal"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1f35e61445bb8a82"
+ }
+}

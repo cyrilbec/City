@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin3",
+ "nom": "Jardin de parcelle du Garden District 3",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  17.501,
+  21.62,
+  5.011
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_abords.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f620e6b11ec743ee"
+ }
+}

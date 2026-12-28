@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "stop_sign",
+ "nom": "Panneau « Stop »",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.74,
+  0.054,
+  2.95
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_stop_sign"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/signs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "79a7b6a166854bd7"
+ }
+}

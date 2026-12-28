@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fe15",
+ "nom": "Buisson du sous-bois 15",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  3.732,
+  4.511,
+  7.396
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_fe15"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c456f748155ed0e9"
+ }
+}

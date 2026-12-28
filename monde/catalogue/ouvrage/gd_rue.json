@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_rue",
+ "nom": "Rues et trottoirs du Garden District",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  540.0,
+  265.0,
+  7.6
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_rue"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_abords.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a7248ab53e5eb662"
+ }
+}

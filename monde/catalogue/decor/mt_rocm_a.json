@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_rocm_a",
+ "nom": "Bloc de torrent mouillé a",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.705,
+  1.004,
+  0.552
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_rocm_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "gros_rocher_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "aef062639748dd9c"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "nappe_carte",
+ "nom": "Nappe d'eau du bayou arrêtée à son emprise (grande carte)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1000.0,
+  800.0,
+  0.0
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_nappe_carte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/raccords_fbx.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "70bdedd47b4e3bbb"
+ }
+}

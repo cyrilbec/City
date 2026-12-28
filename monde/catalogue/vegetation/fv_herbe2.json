@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_herbe2",
+ "nom": "Herbes hautes du fleuve 2",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.862,
+  1.805,
+  1.161
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_herbe2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1150ee141ca4f5e1"
+ }
+}

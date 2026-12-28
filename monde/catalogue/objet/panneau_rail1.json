@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "panneau_rail1",
+ "nom": "Pancarte de balcon de concert",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.5,
+  0.069,
+  0.641
+ ],
+ "matiere": "carton",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_panneau_rail1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "e2a40d6a63a82189"
+ }
+}

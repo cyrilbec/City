@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_paroi_c",
+ "nom": "Paroi rocheuse des monts c",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  11.741,
+  6.034,
+  12.1
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_paroi_c"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "flanc_de_montagne"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "dd78a2b056570729"
+ }
+}

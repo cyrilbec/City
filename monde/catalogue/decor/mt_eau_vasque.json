@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "mt_eau_vasque",
+ "nom": "Vasque de la chute",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  32.308,
+  35.735,
+  0.0
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_eau_vasque"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e1cafee48bcdb062"
+ }
+}

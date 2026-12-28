@@ -24,7 +24,7 @@ Moins bien qu'avant, à revoir en jeu : route en courbes, rive d'en face et lisi
 ## Chaîne
 
 ```bash
-python tools/fleuve_plan.py          # relief, champs, placements, vie : Data/fleuve/fleuve.json et out/fleuve/plan/terrain.npz
+python tools/fleuve_plan.py          # relief, champs, placements, vie : out/secteurs/fleuve/plat.json et out/fleuve/plan/terrain.npz
 blender -b --factory-startup --python-exit-code 1 -P tools/fleuve_export.py          # maillages : out/fleuve/ue (--lots, --seul, --apercu nom image.png)
 # puis, une seule session Unreal à la fois (verrou out/verrous/verrou_ue) :
 UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/fleuve.py -AllowCommandletRendering
@@ -33,7 +33,7 @@ UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/script
 
 Incrémental : seuls les FBX changés sont réimportés (`out/fleuve/ue/importes.json`) ; les matières maîtresses (sol, route, fleuve, canne, couchant) ne sont créées que si elles manquent (`VC_FORCER_MAT=1` pour les refaire, ou `VC_FORCER_MAT=M_FSol,M_FFleuve` pour certaines). Le premier import de tout le terrain est long (une heure sur une machine chargée). Rien n'est écrit hors de `/Game/Fleuve` : les matières et maillages du bayou, du Garden District et de la ville sont seulement lus.
 
-Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est posé au démarrage par le greffon `VCFleuve` d'après `Data/fleuve/fleuve.json` : changer un placement demande seulement de relancer `fleuve_plan.py`.
+Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est posé au démarrage par le greffon `VCFleuve` d'après la fiche `monde/zones/12_route_du_fleuve/route.json` (copiée dans `Data/secteurs/fleuve.json`) : changer un placement demande seulement de relancer `fleuve_plan.py`, puis `python tools/secteurs.py ecrire fleuve`.
 
 | Fichier | Contenu |
 |---|---|
@@ -51,7 +51,7 @@ Le niveau ne contient que le sol, la route, l'eau et le ciel. Tout le reste est 
 - **Canne** : deux touffes par module, rangs perpendiculaires à la route ; près d'elle, des billons de terre labourée (`fv_billon0` à `2`, en maillage : la grille du terrain, au mètre, ne peut pas les porter). `ENTREES` (`fleuve_plan.py`) : entrées de champ sans fossé, herbe ni barbelé, pour voir le pied des cannes.
 - **Toiles** : paysages peints par le script, portraits par `tools/fleuve_portraits.py` (à lancer avant l'export : `blender -b --factory-startup -P tools/fleuve_portraits.py`), dans `out/fleuve/ue/toiles`. Unreal ne réimporte pas une image dont la texture existe déjà : changer d'image demande un nouveau nom de dossier.
 - **Draps** (`fv_maison_draps`) : simulation de tissu de Blender sur des boîtes à la forme des meubles (une minute à l'export).
-- **Brume du matin** : liste `brumes` de `fleuve.json` (x, y, z, rayon), des `LocalFogVolume` allumés de 4 h à 9 h, blancs et froids.
+- **Brume du matin** : liste « effets.brumes » de la fiche (x, y, z, rayon), des `LocalFogVolume` allumés de 4 h à 9 h, blancs et froids.
 - **Couchant** : de 17 h 36 à 19 h 12, soleil et ciel (`SkyAtmosphere`) rougis par le greffon. Comme cela teignait aussi la terre et les arbres en orange, un post-traitement, `M_FCouchant` (`maitre_couchant`, dosé par la même courbe, nul dedans et par temps couvert), laisse le ciel et l'eau (sous z = -40 cm) et rend au reste sa propre couleur, assombrie, d'autant plus qu'il est loin ; ce qui brille (lampes, fenêtres) reste. Réglages : `Ombre`, `Teinte`, `Reste` ; `VC_FORCER_MAT=M_FCouchant` pour le refaire.
 - **Miroirs** : matière lisse et métallique ; à l'intérieur, les reflets Lumen sont éclairés au point touché, et les lampes d'appoint n'ont pas de reflet propre (sinon de grands disques blancs).
 - **Écorce** : relief modelé (crêtes et gerçures) sur le fût et les charpentières, photo non désaturée.

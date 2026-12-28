@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_borne",
+ "nom": "Borne de la route",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.32,
+  0.32,
+  0.86
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_borne"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f539a69c4c3b752c"
+ }
+}

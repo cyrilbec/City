@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_classicnightstand_01",
+ "nom": "Table de chevet classique 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.568,
+  0.424,
+  0.7
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_ClassicNightstand_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_ClassicNightstand_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "table_de_chevet_classique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e3739e1e070b7c8b"
+ }
+}

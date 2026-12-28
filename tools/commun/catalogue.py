@@ -4,12 +4,14 @@
     catalogue.fiches()          {id: fiche}
     catalogue.par_nom()         {nom: fiche} : par id, ancien nom (« alias ») ou nom logique de la grande carte
     catalogue.modeles()         {nom logique: modèle} des objets posés sur la grande carte
+    catalogue.maillages()       {nom: chemin Unreal} des fiches qui ont « fichiers.unreal » : par id, ancien nom ou nom du maillage
 
     monde/catalogue/<famille>/<id>.json   une fiche par asset ; sa section « carte » porte ce qui est propre à la grande carte
     monde/catalogue/comptes_carte.json    engendré : liste des modèles de la carte et leurs comptes (emplois, priorité, sources, zones)
 
 Dans « carte », dim, matiere, collision, cassable, solidite, etat, pivot, parties et fichier (sinon fichiers.fbx) ne figurent que si la
 carte diffère de la fiche ; ils l'emportent alors. Les fiches et les comptes sont écrits par tools/catalogue_modeles.py.
+Les fiches des maillages des quartiers sont écrites par tools/catalogue_quartiers.py.
 """
 import hashlib
 import json
@@ -19,6 +21,8 @@ CATALOGUE = Path(__file__).resolve().parents[2] / "monde" / "catalogue"
 COMPTES = CATALOGUE / "comptes_carte.json"
 ORDRE = ["format", "id", "nom", "famille", "etat", "dim", "pivot", "matiere", "collision", "cassable", "solidite", "parties", "variantes", "epoque", "alias",
          "fichiers", "source", "note", "carte", "genere"]                    # ordre des clés d'une fiche
+QUARTIERS = "tools/catalogue_quartiers.py"
+VILLE = "tools/catalogue_ville.py"
 HERITES = ("dim", "matiere", "collision", "cassable", "solidite", "etat", "pivot", "parties")
 # ordre des clés d'un modèle ; les dernières sont omises quand elles sont vides
 CLES = ("categorie", "dim", "matiere", "collision", "forme", "cassable", "classe_destruction", "solidite", "etat", "fichier", "pivot", "emplois",
@@ -29,6 +33,11 @@ FACULTATIVES = ("parties", "libelle", "zones", "repli", "variantes", "note")
 def empreinte(d):
     """Empreinte d'une fiche (hors « genere » et « carte ») ou d'une section « carte » (hors « empreinte »)."""
     corps = {k: v for k, v in d.items() if k not in ("genere", "carte", "empreinte")}
+    # « fichiers.unreal » ajouté par catalogue_quartiers.py à la fiche d'un autre script : hors empreinte, comme « carte »
+    if "unreal" in corps.get("fichiers", {}) and d.get("genere", {}).get("par") not in (QUARTIERS, VILLE):
+        reste = {k: v for k, v in corps.pop("fichiers").items() if k != "unreal"}
+        if reste:
+            corps["fichiers"] = reste
     return hashlib.sha1(json.dumps(corps, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -53,6 +62,15 @@ def noms(a):
 
 def par_nom():
     return {n: a for a in fiches().values() for n in noms(a)}
+
+
+def maillages():
+    """{nom: chemin Unreal}. Le nom du maillage (SM_xxx -> xxx) passe devant : c'est celui que les données des quartiers emploient, même
+    quand la fiche a dû prendre un autre id parce que ce nom désigne aussi un autre objet."""
+    avec = [a for a in fiches().values() if a.get("fichiers", {}).get("unreal")]
+    res = {n: a["fichiers"]["unreal"] for a in avec for n in (a["id"], *a.get("alias", []))}
+    res.update({a["fichiers"]["unreal"].rsplit("/", 1)[1].removeprefix("SM_"): a["fichiers"]["unreal"] for a in avec})
+    return res
 
 
 def herite(a):

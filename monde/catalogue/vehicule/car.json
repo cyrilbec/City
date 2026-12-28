@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "car",
+ "nom": "Voiture bâchée de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  1.788,
+  4.38,
+  1.411
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "voiture_bachee"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "2b933eb9ba229cc2"
+ }
+}

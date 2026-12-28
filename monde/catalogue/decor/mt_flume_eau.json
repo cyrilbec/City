@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_flume_eau",
+ "nom": "Eau du bief du moulin",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.63,
+  15.6,
+  2.849
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_flume_eau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "2ab26be20d8bdc17"
+ }
+}

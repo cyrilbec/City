@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_maison_tissus",
+ "nom": "Maison de l'habitation, tissus",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  18.243,
+  11.86,
+  3.756
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_maison_tissus"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "21f6295cd74f2f6a"
+ }
+}

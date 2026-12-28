@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_gothiccommode_01",
+ "nom": "Commode gothique 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.201,
+  0.581,
+  1.212
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_GothicCommode_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_GothicCommode_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "commode_gothique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "de24cc14d0f586b0"
+ }
+}

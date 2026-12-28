@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "village_jardin1",
+ "nom": "Jardin de la maison du bayou 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  19.796,
+  22.135,
+  6.795
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_village_jardin1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c7ae2ed5f2b5b903"
+ }
+}

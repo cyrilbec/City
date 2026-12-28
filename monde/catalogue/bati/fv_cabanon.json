@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_cabanon",
+ "nom": "Cabanon du fleuve",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  4.8,
+  5.96,
+  4.9
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_cabanon"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "da58b6493a730db2"
+ }
+}

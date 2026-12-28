@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitre_tourelle",
+ "nom": "Vitres de la maison à la tourelle",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  11.82,
+  10.41,
+  6.5
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitre_tourelle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "df68d69a9e83ae41"
+ }
+}

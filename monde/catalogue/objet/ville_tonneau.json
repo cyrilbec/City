@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "ville_tonneau",
+ "nom": "Tonneau de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.742,
+  0.756,
+  0.871
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tonneau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "tonneau_de_vin_01"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Maillage SM_tonneau : le nom « tonneau » est porté par la fiche « tonneau », autre objet.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "150de02b62f07ef9"
+ }
+}

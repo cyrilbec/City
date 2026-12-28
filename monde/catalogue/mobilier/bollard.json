@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bollard",
+ "nom": "Borne de fonte à tête ronde",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.294,
+  0.294,
+  1.52
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bollard"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "dc8dddf6b0080737"
+ }
+}

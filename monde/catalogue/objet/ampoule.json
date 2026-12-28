@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "ampoule",
+ "nom": "Ampoule de galerie",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.09,
+  0.09,
+  0.17
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_ampoule"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/night.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "ad9b7eba7d26de87"
+ }
+}

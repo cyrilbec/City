@@ -1,33 +1,21 @@
-// Vie du niveau L_Bayou (docs/BAYOU.md) : pose les plantes, les bêtes et les lampes d'après Data/bayou, fait avancer l'heure, conduit la barque.
+// Vie du niveau L_Bayou (docs/BAYOU.md) : la pose commune (VCQuartier) met en place les plantes et les lampes
+// d'après Data/secteurs/bayou.json ; ici, les bêtes, les insectes, l'herbe, l'heure et la barque.
 // Repère du plan : mètres, x vers l'est, y vers le nord, eau à z = 0. Unreal : cm, y retourné, lacet opposé.
 #pragma once
 
 #include "CoreMinimal.h"
 #include "VCBayouRepere.h"
-#include "Subsystems/WorldSubsystem.h"
+#include "VCQuartier.h"
 #include "VCBayou.generated.h"
 
-class ACharacter;
-class APlayerController;
-class APostProcessVolume;
-class UAudioComponent;
 class UCapsuleComponent;
-class UDirectionalLightComponent;
-class UExponentialHeightFogComponent;
-class UInstancedStaticMeshComponent;
 class ULocalFogVolumeComponent;
-class UMaterialParameterCollection;
-class UPointLightComponent;
-class USkyAtmosphereComponent;
-class USkyLightComponent;
-class UStaticMeshComponent;
 
+/** Acteur vide : la barque, et ce que posent les autres modules du bayou. */
 UCLASS(NotPlaceable, Transient)
-class VCBAYOU_API AVCBayouPorteur : public AActor
+class VCBAYOU_API AVCBayouPorteur : public AVCQuartierPorteur
 {
 	GENERATED_BODY()
-public:
-	AVCBayouPorteur();
 };
 
 struct FVCBete
@@ -40,23 +28,21 @@ struct FVCBete
 };
 
 UCLASS()
-class VCBAYOU_API UVCBayouSousSysteme : public UTickableWorldSubsystem
+class VCBAYOU_API UVCBayouSousSysteme : public UVCQuartierSousSysteme
 {
 	GENERATED_BODY()
 
 public:
+	UVCBayouSousSysteme();
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
-	virtual void OnWorldBeginPlay(UWorld& W) override;
-
-	bool bInstalle = false;          // grande carte : rien n'est posé avant qu'on approche (VCBayouRepere)
-	void Installer(UWorld& W);
-	virtual void Deinitialize() override;
 	virtual void Tick(float Dt) override;
 	virtual TStatId GetStatId() const override;
 
-	void ReglerHeure(float A) { Heure = HeureVisee = FMath::Fmod(A + 24.f, 24.f); }
-	float LireHeure() const { return Heure; }
-	// ---- pour les histoires (VCHistoires)
+	/** Hauteur du sol (m) au point du plan. */
+	float Sol(double X, double Y) const;
+	/** Un tronc ou une construction tient-il ce point ? */
+	bool Tronc(double X, double Y) const;
+	// ---- la barque
 	bool ABord() const { return bABord; }
 	void MonterBarque();
 	/** Fait quitter la barque sans chercher de berge : on est emmené ailleurs (scène d'histoire). */
@@ -71,28 +57,47 @@ public:
 	void Piloter(float Gaz, float Barre) { PiloteGaz = Gaz; PiloteBarre = Barre; PiloteReste = 0.25f; }
 	/** 1 : fanal normal ; 0 : éteint. */
 	void Fanal_Regler(float K) { FanalK = K; }
-	/** Le plan et la grille sont lus : les scènes peuvent se poser. */
-	bool Pret() const { return NX > 0; }
-	/** Personne ne regarde un essai et aucun titre n'est à l'écran. */
-	bool Libre() const { return IVue < 0 && TTitre > 6.5f; }
+	/** Tout est posé : les autres modules du bayou peuvent se mettre en place. */
+	bool Pret() const { return NX > 0 && Posee(); }
+	/** L'acteur qui porte le décor posé, à ignorer dans les sondages. */
+	const AActor* Acteur() const { return Porteur; }
+	using UVCQuartierSousSysteme::Libre;
 	/** Texte au bas de l'écran (F, commandes de la barque). */
-	FString Invite() const;
+	virtual FString Invite() const override;
 	/** Faux quand une caméra de scène (cinématique, dialogue) a la vue : rien de l'écran de jeu ne s'affiche. */
-	bool VueDuJoueur() const;
-	FString Titre, SousTitre;
-	float TitreAlpha() const;
+	virtual bool EcranVisible() const override;
+	virtual float HauteurInvite() const override { return 1028.f; }          // sous les sous-titres
+
+protected:
+	virtual const TCHAR* Cle() const override { return TEXT("bayou"); }
+	virtual const TCHAR* Carte() const override { return TEXT("L_Bayou"); }
+	virtual const TCHAR* Option() const override { return TEXT("VCBayou"); }
+	virtual void Preparer(const FJsonObject& O) override;
+	virtual void PoserPropre(const FJsonObject& O) override;
+	virtual void Fini() override;
+	virtual void ACharger(const FJsonObject& O, TFunctionRef<void(const FString&)> Ajoute) override;
+	virtual bool PeutSeRetirer(const FVector& Joueur) const override { return false; }          // la faune, le rite et les scènes tiennent au bayou
+	virtual bool Force() const override;
+	virtual void LampePosee(UPointLightComponent* L, const FJsonObject& Q) override;
+	virtual bool PoserVue(const FVCVue& X) override;
+	virtual void SuivreVue(const FVCVue& X, float Dt) override;
+	virtual FString Notes() const override;
 
 private:
-	// données
 	bool LireGrille();
-	bool LirePlan();
-	void Semer();
-	float Sol(double X, double Y) const;         // hauteur du sol, m
-	bool Tronc(double X, double Y) const;
-	static FVector Ue(const FVector& P) { return VCBayouRepere::Ue(P); }
-	static FVector Plan(const FVector& U) { return VCBayouRepere::Plan(U); }
-	UStaticMeshComponent* Piece(const TCHAR* Nom, USceneComponent* Parent);
-	UInstancedStaticMeshComponent* Copies(const FString& Nom, float Loin, bool bOmbre, bool bRayons);
+	void LireObstacles(const FJsonObject& O);
+	using UVCQuartierSousSysteme::Monde;
+	FVector Monde(const FVector& P) const { return Monde(P.X, P.Y, P.Z); }
+	static FVector Ici(const FVector& P) { return Ue(P.X, P.Y, P.Z); }          // dans le repère du porteur
+	static FString Chemin(const FString& Nom) { return FString::Printf(TEXT("/Game/Bayou/Maillages/SM_%s.SM_%s"), *Nom, *Nom); }
+	/** Copies que le bayou remue lui-même (bêtes, insectes, herbe) ; Loin et Vent en mètres. */
+	UInstancedStaticMeshComponent* Lot(const FString& Nom, float Loin, float Vent, bool bOmbre, const TCHAR* Cache);
+	void PoserBetes(const FJsonObject& O);
+	void PoserInsectes();
+	void PoserFumees(const FJsonObject& O);
+	void PoserNappes(const FJsonObject& O);
+	void PoserBarque();
+	void DiagPerso(const FVCVue& X) const;
 
 	void TickHeure(float Dt);
 	bool SurPlace() const;              // dans l'emprise (toujours vrai sur sa carte)
@@ -102,28 +107,18 @@ private:
 	void TickInsectes(float Dt);
 	void TickHerbe();
 	void TickVieChoses(float Dt);      // fumée des cheminées, cloche de la chapelle
-	void TickLieux(float Dt);
 	void TickSons(float Dt);
-	void TickEssai(float Dt);
 	void Embarquer();
 	bool Debarquer();
 	bool Libre(double X, double Y, float Lacet) const;
-	void Dire(const FString& T, const FString& S = FString());
-	friend class UVCFuneraillesSousSysteme;          // son titre à l'écran
-	friend class UVCScenesBayouSousSysteme;          // le sol, les troncs, les titres
-	friend class UVCFauneSousSysteme;                // le sol, les troncs (bêtes du village)
-	friend class UVCObjetsSousSysteme;               // le sol, l'heure (objets à saisir du village)
 
 	TArray<int16> Haut;
 	TArray<uint8> Obst;
 	int32 NX = 0, NY = 0;
 	float Pas = 0.5f;
 
-	UPROPERTY(Transient) TObjectPtr<AVCBayouPorteur> Porteur;
 	UPROPERTY(Transient) TMap<FString, TObjectPtr<UInstancedStaticMeshComponent>> Ism;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> MpcBayou;
-	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> MpcVille;
-	UPROPERTY(Transient) TObjectPtr<APostProcessVolume> Etalon;
 	UPROPERTY(Transient) TArray<TObjectPtr<UCapsuleComponent>> Troncs;
 	UPROPERTY(Transient) TMap<FString, TObjectPtr<UAudioComponent>> Boucles;
 	UPROPERTY(Transient) TObjectPtr<AVCBayouPorteur> Barque;
@@ -137,11 +132,6 @@ private:
 	FVector PivotCloche = FVector::ZeroVector;
 	float BattantAvant = 0.f, Branle = 0.f;
 	UPROPERTY(Transient) TObjectPtr<class USoundAttenuation> PorteeCloche;
-	TWeakObjectPtr<UDirectionalLightComponent> Soleil;
-	TWeakObjectPtr<USkyLightComponent> Ciel;
-	TWeakObjectPtr<USkyAtmosphereComponent> Voute;
-	TWeakObjectPtr<UExponentialHeightFogComponent> Brume;
-	TWeakObjectPtr<UStaticMeshComponent> Etoiles;
 
 	struct FPied { FVector2f P; float R; };
 	TMap<int32, TArray<FPied>> Touffes;       // plantes à hauteur de buste, par case de 2 m
@@ -149,12 +139,7 @@ private:
 	TArray<FVector3f> Cimes;                   // grands chênes et bosquets : x, y, rayon (m)
 	float Couvert = 0.f;                       // ombre des arbres au-dessus de la caméra, 0..1, lissée
 	TMultiMap<int32, FPied> Pieds;               // troncs par case de 10 m
-	void PoserPieds(const FString& Nom, float X, float Y, float Cap, float Echelle);
 	float ProchainPied = 0.f;
-
-	// heure
-	float Heure = 7.4f, HeureVisee = 7.4f, NuitEcrite = -1.f;
-	bool bHeureLibre = true;
 
 	// barque
 	FVector2D BP = FVector2D::ZeroVector;
@@ -175,30 +160,11 @@ private:
 	TArray<FInsecte> Insectes;
 	FVector2D HerbeA = FVector2D(-1e6, -1e6);
 
-	struct FLieuB { FString Nom, Texte; FVector2D P; float Cap; bool bVu = false; };
-	TArray<FLieuB> Lieux;
-	int32 Dernier = INDEX_NONE, Trouves = 0;
-	float TTitre = 1e3f;
-	TSharedPtr<class SWidget> Ecran;
-	TWeakObjectPtr<APlayerController> PC;
-	TWeakObjectPtr<ACharacter> Perso;
-	float ProchainCri = 4.f, ProchaineRame = 2.f, Foulee = 0.f;
+	float ProchaineRame = 2.f, Foulee = 0.f;
 	FVector DernierPas = FVector::ZeroVector;
 	void TickPas(float Dt);             // pas sur l'herbe ou sur le bois, rame quand la barque glisse
-	double Horloge = 0.0;
 	FVector Trace = FVector(0, 0, -1e5);
-	FVector SommeMs = FVector::ZeroVector;
-
-	// essai automatique (-VCBayouEssai=<dossier>)
-	struct FVue { FString Console; float Avant = -1.f; float Cote = 0.f, Elan = 0.f, Pas = 0.2f; int32 Images = 1; FString Nom, Action; FVector P; float Cap = 0.f, Tangage = 0.f, Heure = 9.f, Champ = 80.f, Duree = 3.f; };
-	TArray<FVue> Vues;
-	bool bSauteVue = false;
-	int32 NbPris = 0;
-	FString Dossier;
-	int32 IVue = -1;
-	float TVue = 0.f, SommeDt = 0.f, SommeGpu = 0.f;
-	int32 NbDt = 0;
-	bool bPris = false;
-	FString Mesures;
-	TWeakObjectPtr<AActor> Camera;
+	FVector SommeMs = FVector::ZeroVector;          // coût du bayou pendant l'essai
+	int32 NbMs = 0;
+	bool bSauteVue = false, bDiag = false;
 };

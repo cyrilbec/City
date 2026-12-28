@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_double_vegetation",
+ "nom": "Villa double, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  13.377,
+  25.889,
+  4.752
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_double_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e2bbd2abd245a9ff"
+ }
+}

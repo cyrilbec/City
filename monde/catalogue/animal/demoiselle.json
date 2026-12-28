@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "demoiselle",
+ "nom": "Demoiselle",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.05,
+  0.016,
+  0.024
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_demoiselle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "8d1fec3ee1e15f0a"
+ }
+}

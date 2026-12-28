@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "guirlande_led",
+ "nom": "Guirlande lumineuse de garde-corps",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.003,
+  0.107,
+  0.111
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_guirlande_led"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/night.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "dae606604fe5f5bb"
+ }
+}

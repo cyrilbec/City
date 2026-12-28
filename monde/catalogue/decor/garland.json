@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "garland",
+ "nom": "Guirlande de carnaval",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.047,
+  0.225,
+  0.468
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_garland"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "308092a866b9a559"
+ }
+}

@@ -46,9 +46,9 @@ position et cap de la caméra, objet visé, texte). Un piquet orange la montre ;
 | `--zone` | Sources (lues, jamais écrites) |
 |---|---|
 | `monts` | `out/migration/m5_monts/sortie/{plan,Data}` + `place.json` |
-| `monts_jeu` | `out/montagne/plan`, `unreal/VieuxCarre/Data/montagne` |
+| `monts_jeu` | `out/montagne/plan`, `out/secteurs/montagne`, `unreal/VieuxCarre/Data/montagne/vues.json` |
 | `fleuve` | `out/migration/m5_fleuve/{fleuve.json,terrain.npz,ue}`, modèles du bayou `out/bayou/ue` |
-| `garden` | `unreal/VieuxCarre/Data/garden`, `out/bayou/ue`, dernière passe de `out/migration/m4/bords/p*` |
+| `garden` | `out/secteurs/garden`, `unreal/VieuxCarre/Data/garden/vues.json`, `out/bayou/ue`, dernière passe de `out/migration/m4/bords/p*` |
 | `prairies`, `geants` | `out/zones/09/ue` et `out/zones/03/ue` (poses et modèles calculés pour Unreal), sol de `out/carte/socle` |
 
 Modèles : les FBX des ateliers sont lus directement (`fbx.py`, sans Blender). Une zone se met à jour quand un de ses fichiers de données

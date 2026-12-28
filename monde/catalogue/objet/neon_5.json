@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "neon_5",
+ "nom": "Néon « VOODOO »",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.202,
+  1.75,
+  0.946
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_neon_5"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/night.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "dae4fca00ebb0e89"
+ }
+}

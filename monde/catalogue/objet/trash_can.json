@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "trash_can",
+ "nom": "Poubelle en métal de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.652,
+  0.552,
+  0.906
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_trash_can"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "poubelle_en_metal"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "1cf8a765a2a9ca6a"
+ }
+}

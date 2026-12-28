@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "tapis_rail0",
+ "nom": "Tapis rouge sur un garde-corps",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.95,
+  0.149,
+  0.702
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tapis_rail0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "185fd0c7e6940d6e"
+ }
+}

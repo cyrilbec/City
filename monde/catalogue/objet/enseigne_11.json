@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "enseigne_11",
+ "nom": "Enseigne « Vieux Carré Hats »",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.052,
+  1.281,
+  1.207
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_enseigne_11"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/signs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "603ea067fd06892a"
+ }
+}

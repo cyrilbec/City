@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_poteau",
+ "nom": "Poteau télégraphique de la route",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.31,
+  2.0,
+  9.101
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_poteau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "bd85b3b70f38a96e"
+ }
+}

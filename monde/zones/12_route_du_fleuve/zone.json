@@ -43,7 +43,7 @@
      "tools/fleuve_portraits.py"
     ],
     "donnees": [
-     "unreal/VieuxCarre/Data/fleuve/fleuve.json"
+     "unreal/VieuxCarre/Data/fleuve/vues.json"
     ],
     "importeur": [
      "unreal/scripts/fleuve.py"

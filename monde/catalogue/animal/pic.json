@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "pic",
+ "nom": "Grand pic",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.264,
+  0.107,
+  0.522
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_pic"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c7ed9ef7f8387f9a"
+ }
+}

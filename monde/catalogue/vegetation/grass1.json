@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "grass1",
+ "nom": "Touffe d'herbe rase 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.032,
+  1.06,
+  0.085
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_grass1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "e4d0947498c6bb35"
+ }
+}

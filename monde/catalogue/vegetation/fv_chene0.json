@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_chene0",
+ "nom": "Grand chêne vert de l'habitation 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  34.663,
+  33.539,
+  14.777
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_chene0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "6032f76a025989ea"
+ }
+}

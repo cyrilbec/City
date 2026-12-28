@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "ville_bouteille",
+ "nom": "Bouteille couchée",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.24,
+  0.062,
+  0.062
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bouteille"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "note": "Maillage SM_bouteille : le nom « bouteille » est porté par la fiche « bouteille », autre objet.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "76071809f85f5a20"
+ }
+}

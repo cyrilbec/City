@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_double_bati",
+ "nom": "Villa double",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  12.14,
+  27.125,
+  9.1
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_double_bati"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c19ce072d9dff466"
+ }
+}

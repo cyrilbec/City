@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_shotgun_vegetation",
+ "nom": "Villa en enfilade, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  11.556,
+  26.282,
+  4.502
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_shotgun_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "84a761682c829ef9"
+ }
+}

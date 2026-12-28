@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_square",
+ "nom": "Square du Garden District",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  72.2,
+  30.3,
+  7.101
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_square"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_salons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ef0385eddd454af9"
+ }
+}

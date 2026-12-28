@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_sol_13_6",
+ "nom": "Sol de la route du fleuve, carreau 13-6",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  100.0,
+  100.0,
+  12.655
+ ],
+ "matiere": "terre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_sol_13_6"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ce3f41337f330a67"
+ }
+}

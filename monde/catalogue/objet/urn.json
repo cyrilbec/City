@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "urn",
+ "nom": "Vasque de fonte fleurie",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.518,
+  1.194,
+  2.102
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_urn"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "420ff638c45860a5"
+ }
+}

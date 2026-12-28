@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_canne1",
+ "nom": "Canne à sucre 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  2.417,
+  4.385,
+  5.111
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_canne1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0e881a78d157023a"
+ }
+}

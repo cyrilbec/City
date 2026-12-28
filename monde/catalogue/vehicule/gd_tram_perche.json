@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_tram_perche",
+ "nom": "Tramway, perche",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  4.475,
+  0.4,
+  1.563
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_tram_perche"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_tram.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "92a2e72b63568582"
+ }
+}

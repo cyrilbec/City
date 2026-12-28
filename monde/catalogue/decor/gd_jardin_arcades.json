@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_arcades",
+ "nom": "Jardin du manoir aux arcades",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  26.3,
+  2.93
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_arcades"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "bdea91b69a2091e6"
+ }
+}

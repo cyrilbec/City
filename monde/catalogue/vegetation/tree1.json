@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "tree1",
+ "nom": "Chêne de la ville 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  9.481,
+  9.19,
+  9.319
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_tree1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "869728af5de3a13c"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "marque_sol1",
+ "nom": "Marques à la bombe au sol 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.813,
+  0.355,
+  0.0
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_marque_sol1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b485924836bf4e6a"
+ }
+}

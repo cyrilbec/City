@@ -25,7 +25,7 @@ import bayou_degage as BD  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 libres = [a for a in args if not a.startswith("--")]
-D = Path(libres[0]) if libres else R / "unreal" / "VieuxCarre" / "Data" / "bayou"
+D = Path(libres[0]) if libres else R / "out" / "secteurs" / "bayou"          # résultat de l'atelier
 FBX, CACHE = R / "out" / "bayou" / "ue" / "fbx", R / "out" / "bayou" / "ue" / "cache_col"
 CONSTRUIT = ["village_bati0", "village_bati1", "village_bati2", "pont0", "pont1", "passerelle", "chapelle", "tombes", "sucrerie", "epave", "cabane",
              "ponton_cabane", "ponton_chapelle", "ponton_epave", "ponton_lotus", "ponton_lucioles", "ponton_sucrerie"]

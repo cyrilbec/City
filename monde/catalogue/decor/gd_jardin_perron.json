@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_perron",
+ "nom": "Jardin du manoir au perron",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  25.3,
+  2.93
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_perron"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1ff1404aea737301"
+ }
+}

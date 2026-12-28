@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "litiere2",
+ "nom": "Litière de feuilles mortes 2",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.951,
+  1.915,
+  0.067
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_litiere2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c69e950a525900a4"
+ }
+}

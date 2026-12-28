@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "carton",
+ "nom": "Carton de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.388,
+  0.516,
+  0.342
+ ],
+ "matiere": "carton",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_carton"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "carton_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d5d7a99fa852c907"
+ }
+}

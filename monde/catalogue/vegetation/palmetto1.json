@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "palmetto1",
+ "nom": "Palmier nain 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.983,
+  1.92,
+  1.139
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_palmetto1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "da883fb7457cc6e5"
+ }
+}

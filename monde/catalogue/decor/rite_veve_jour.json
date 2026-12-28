@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_veve_jour",
+ "nom": "Rite des tambours, vévé de jour",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  4.91,
+  4.81,
+  0.025
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_veve_jour"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ed798d4f8ce6c63e"
+ }
+}

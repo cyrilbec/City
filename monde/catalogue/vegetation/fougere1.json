@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fougere1",
+ "nom": "Fougère du bayou 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.811,
+  0.778,
+  0.64
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_fougere1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "de7a46e9b18f4cd8"
+ }
+}

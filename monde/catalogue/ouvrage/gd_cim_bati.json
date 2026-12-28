@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_cim_bati",
+ "nom": "Cimetière du Garden District",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  42.62,
+  36.98,
+  5.38
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_cim_bati"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_cimetiere.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "69c336968e686e86"
+ }
+}

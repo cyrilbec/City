@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "toiles3",
+ "nom": "Toiles accrochées à la grille 3",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2.482,
+  0.033,
+  1.522
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_toiles3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "4d47fda23ffb1d34"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_dining_chair_02",
+ "nom": "Chaise de salle à manger 02 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.434,
+  0.576,
+  0.973
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_dining_chair_02"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "chaise_de_salle_a_manger_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d7a6ab6fac2cefe0"
+ }
+}

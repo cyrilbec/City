@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_old_bed_frame",
+ "nom": "Vieux cadre de lit (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.905,
+  2.002,
+  1.201
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_old_bed_frame"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "vieux_cadre_de_lit"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "6e665d2ba857c6ec"
+ }
+}

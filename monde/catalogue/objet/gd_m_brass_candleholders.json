@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_brass_candleholders",
+ "nom": "Chandeliers en laiton (copie du Garden District)",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  1.053,
+  0.365,
+  0.835
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_brass_candleholders"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "chandeliers_en_laiton"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "95155760baf80636"
+ }
+}

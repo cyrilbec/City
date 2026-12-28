@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "racine1",
+ "nom": "Racine affleurante 1",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  3.8,
+  4.752,
+  0.381
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_racine1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "2727a16739703a77"
+ }
+}

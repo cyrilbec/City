@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_corail",
+ "nom": "Jardin du manoir corail",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  25.7,
+  2.93
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_corail"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0c9c97905bc0458d"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_herbe_loin",
+ "nom": "Herbe du pourtour du Garden District",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  660.0,
+  400.0,
+  1.08
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_herbe_loin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_abords.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "106e81d23d3fe97c"
+ }
+}

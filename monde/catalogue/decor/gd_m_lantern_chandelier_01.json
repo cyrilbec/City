@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_lantern_chandelier_01",
+ "nom": "Lustre lanterne 01 (copie du Garden District)",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.579,
+  0.575,
+  0.878
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_lantern_chandelier_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "lustre_lanterne_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "79cd4fcf49a64551"
+ }
+}

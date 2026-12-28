@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_fleurs1",
+ "nom": "Fleurs des bas-côtés 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.885,
+  0.964,
+  0.629
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_fleurs1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "819b5203efef9a53"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "cartes",
+ "nom": "Tourniquet de cartes postales",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.474,
+  0.474,
+  1.72
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_cartes"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "5dd53d55d44b13bb"
+ }
+}

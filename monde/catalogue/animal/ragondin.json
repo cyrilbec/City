@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "ragondin",
+ "nom": "Ragondin",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.836,
+  0.222,
+  0.232
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_ragondin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "755b097c4564a695"
+ }
+}

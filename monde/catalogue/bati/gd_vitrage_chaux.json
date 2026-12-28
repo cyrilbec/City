@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitrage_chaux",
+ "nom": "Manoir à la chaux, vitrages",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  14.82,
+  10.93,
+  6.9
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitrage_chaux"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c5b676a583771181"
+ }
+}

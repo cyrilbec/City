@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_bloc",
+ "nom": "Bloc de roche des monts",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.781,
+  2.562,
+  1.405
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_bloc"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "gros_rocher_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "5c11ef9109418ca9"
+ }
+}

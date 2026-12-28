@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "village_bati1",
+ "nom": "Maison du village du bayou 1",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  22.089,
+  23.924,
+  13.191
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_village_bati1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1ad4a584d4f2bbc4"
+ }
+}

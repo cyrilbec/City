@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "cypres8",
+ "nom": "Cyprès chauve à mousse espagnole 8",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  10.827,
+  8.761,
+  19.315
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cypres8"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "2ed9410ecaa5ca0d"
+ }
+}

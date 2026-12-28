@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_stele_b",
+ "nom": "Stèle des monts b",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.621,
+  0.235,
+  0.87
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_stele_b"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1ef5d1f5d7fef270"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_porte_cottage",
+ "nom": "Vantail de porte du cottage",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  1.0,
+  0.258,
+  2.55
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_porte_cottage"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "26c3d8aff3af4964"
+ }
+}

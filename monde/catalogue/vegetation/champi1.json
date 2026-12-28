@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "champi1",
+ "nom": "Champignons du bayou 1",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.432,
+  0.438,
+  0.103
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_champi1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "09f44c2c7819e0b2"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "sucrerie",
+ "nom": "Sucrerie en ruine du bayou",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  30.474,
+  21.954,
+  15.04
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_sucrerie"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "efb725350afe17cd"
+ }
+}

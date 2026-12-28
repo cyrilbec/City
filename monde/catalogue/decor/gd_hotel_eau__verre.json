@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "gd_hotel_eau__verre",
+ "nom": "Hôtel du Garden District, eau de la piscine",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  11.0,
+  12.5,
+  0.0
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_hotel_eau__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_hotel.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a75303f09ba46101"
+ }
+}

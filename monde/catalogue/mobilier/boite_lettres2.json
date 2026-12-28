@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "boite_lettres2",
+ "nom": "Boîtes aux lettres d'immeuble",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.5,
+  0.108,
+  0.34
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_boite_lettres2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "58c58b7f6f3b6aea"
+ }
+}

@@ -5,24 +5,30 @@
 
 Incrémental : un maillage n'est réimporté que si son FBX a changé (out/fleuve/ue/importes.json), un maître que s'il manque.
 Ne touche à rien hors de /Game/Fleuve : les maîtres et les matières du bayou sont lus, jamais refaits.
-Le décor, la vie et les collisions ne sont pas dans le niveau : le plugin VCFleuve les pose d'après Data/fleuve/fleuve.json.
+Le décor, la vie et les collisions ne sont pas dans le niveau : le plugin VCFleuve les pose d'après la fiche du secteur (Data/secteurs/fleuve.json,
+copie de monde/zones/12_route_du_fleuve ; tools/commun/secteur.py).
 Les matières lisent la position « dans le plan du quartier » (repere_zone.py, collection MPC_Fleuve) : le quartier peut être déplacé et tourné.
-« matiere_sol » de fleuve.json (facultatif) : crete_z, crete_fondu (crête de digue blanchie, m) eau_z (niveau de l'eau, m, lu par VCFleuve) et courant (+1 : vers +x du plan ; -1 : vers -x)."""
+« matiere_sol » de la fiche du secteur (facultatif) : crete_z, crete_fondu (crête de digue blanchie, m),
+eau_z (niveau de l'eau, m, lu par VCFleuve) et courant (+1 : vers +x du plan ; -1 : vers -x)."""
 import json
 import os
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 import unreal
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+sys.path.append(str(RACINE / "tools"))                      # append : tools/ a des noms qui sont aussi ici (sons.py)
+from commun import secteur  # noqa: E402
+import import_maillage as IM  # noqa: E402
+import graphe_mat  # noqa: E402
+from graphe_mat import ECHECS, Graphe, X, fini  # noqa: E402
 from repere_zone import Repere  # noqa: E402
 
 UE = RACINE / "out" / "fleuve" / "ue"
-DATA = RACINE / "unreal" / "VieuxCarre" / "Data" / "fleuve"
 JEU, MAT, TEX, SM = "/Game/Fleuve", "/Game/Fleuve/Materiaux", "/Game/Fleuve/Textures", "/Game/Fleuve/Maillages"
 BAYOU = "/Game/Bayou/Materiaux"
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
@@ -31,7 +37,7 @@ ENV = os.environ
 FORCER = ENV.get("VC_FORCER_MAT") == "1"
 PLUIE = "/Game/Meteo/MPC_Meteo"
 MPC = f"{MAT}/MPC_Fleuve"                                   # place du quartier (identité sur sa carte ; VCFleuve l'écrit dans la grande carte)
-SOL = dict(crete_z=3.3, crete_fondu=.9, courant=1.)         # valeurs de « matiere_sol » quand fleuve.json n'en dit rien
+SOL = dict(crete_z=3.3, crete_fondu=.9, courant=1.)         # valeurs de « matiere_sol » quand la fiche n'en dit rien
 T0 = time.time()
 
 
@@ -46,23 +52,7 @@ float2 g(float2 p){float e=.08; float a=n(p); return float2(n(p+float2(e,0))-a,n
 """
 
 
-def nouveau(nom, **props):
-    ch = f"{MAT}/{nom}"
-    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
-    MEL.delete_all_material_expressions(m)
-    for k, v in props.items():
-        m.set_editor_property(k, v)
-    return m, Graphe(m)
-
-
-def fini(m):
-    for k in ("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels"):
-        try:
-            m.set_editor_property(k, True)
-        except Exception as e:
-            log("usage non posé :", k, str(e)[:80])
-    MEL.recompile_material(m)
-    EAL.save_loaded_asset(m)
+nouveau = partial(graphe_mat.nouveau, MAT)
 
 
 def pluie(g):
@@ -341,7 +331,7 @@ def materiaux():
         log("échecs du graphe :", ECHECS[-12:])
     R.update(tex=unreal.load_asset(f"{BAYOU}/M_BTexture"), uni=unreal.load_asset(f"{BAYOU}/M_BUni"), feuille=unreal.load_asset(f"{BAYOU}/M_BFeuille"))
     L = json.load(open(UE / "matieres.json", encoding="utf-8"))["matieres"]
-    sol = dict(SOL, **json.load(open(DATA / "fleuve.json", encoding="utf-8")).get("matiere_sol", {}))
+    sol = dict(SOL, **secteur.plat("fleuve").get("matiere_sol", {}))
     for n, d in L.items():
         ch = f"{MAT}/MI_{n}"
         mi = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(f"MI_{n}", MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
@@ -387,9 +377,6 @@ AIRE = ("fv_chene", "fv_gazon", "fv_herbe", "fv_fleurs", "fv_chaume", "fv_barbel
 
 
 def maillages():
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")      # importer.py s'exécute à l'import : on n'en prend que les options FBX
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     marque = UE / "importes.json"
     vus = json.load(open(marque)) if marque.exists() else {}
     seuls = [q for q in ENV.get("VC_FLEUVE_MAILLES", "").split(",") if q]
@@ -401,20 +388,9 @@ def maillages():
     log(len(fs), "maillages à importer")
     fs = fs[:int(ENV.get("VC_FLEUVE_MAX") or len(fs))]          # par tranches : rendre le verrou d'Unreal entre deux
     for i in range(0, len(fs), 12):
-        L = []
-        for f, _ in fs[i:i + 12]:
-            # la dalle reste dans le niveau : on la réimporte en place (import_fbx_propre : sinon un 2e réimport perd ses couleurs de sommet).
-            # Les autres sont posées au lancement par leur nom : on les refait à neuf, un réimport garde les emplacements de matière et les mêle
-            if f.stem.startswith(("fv_sol_", "fv_route", "fv_eau")):
-                esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")
-            elif EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
-                EAL.delete_asset(f"{SM}/SM_{f.stem}")
-            t = unreal.AssetImportTask()
-            for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True,
-                             factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
-                setattr(t, k, v)
-            L.append(t)
-        AT.import_asset_tasks(L)
+        # la dalle reste dans le niveau : on la réimporte en place. Les autres sont posées au lancement par leur nom : on les refait à neuf,
+        # un réimport garde les emplacements de matière et les mêle
+        IM.importe([(f, SM, "SM_" + f.stem) for f, _ in fs[i:i + 12]], lambda n: n.startswith(("SM_fv_sol_", "SM_fv_route", "SM_fv_eau")))
         for f, sig in fs[i:i + 12]:
             if regle_maillage(f.stem):
                 vus[f.stem] = sig
@@ -509,7 +485,7 @@ def niveau():
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
             ciel.regle(c, cast_shadow=False)
         n += 1
-    q = json.load(open(DATA / "fleuve.json", encoding="utf-8"))["depart"]
+    q = secteur.plat("fleuve")["depart"]
     ps = eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(q["p"][0] * 100, -q["p"][1] * 100, q["p"][2] * 100), unreal.Rotator(0, 0, -q["cap"]))
     ps.set_actor_label("Depart")
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

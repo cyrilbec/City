@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chouette",
+ "nom": "Chouette rayée",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.262,
+  0.182,
+  0.498
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_chouette"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "94ef0442ec51765b"
+ }
+}

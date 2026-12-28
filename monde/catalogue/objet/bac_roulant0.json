@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_roulant0",
+ "nom": "Bac roulant d'ordures",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.62,
+  0.746,
+  0.972
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_roulant0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f237e15b24454720"
+ }
+}

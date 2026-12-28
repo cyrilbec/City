@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "colvert",
+ "nom": "Canard colvert",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.607,
+  0.223,
+  0.265
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_colvert"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d013c9c6a3970578"
+ }
+}

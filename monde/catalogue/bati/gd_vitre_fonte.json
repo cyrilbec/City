@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_vitre_fonte",
+ "nom": "Vitres de la maison à la fonte",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  12.82,
+  10.91,
+  6.5
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_vitre_fonte"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "dad0b304ffa812f5"
+ }
+}

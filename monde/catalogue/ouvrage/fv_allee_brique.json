@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_allee_brique",
+ "nom": "Allée de briques de l'habitation",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.44,
+  245.0,
+  6.222
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_allee_brique"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "63d60212b4af0d7f"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "poteau_tr2",
+ "nom": "Poteau électrique en bois à transformateur 2",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.7,
+  1.054,
+  11.15
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_poteau_tr2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "5062bc21fa560584"
+ }
+}

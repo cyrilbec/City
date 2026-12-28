@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "genou5",
+ "nom": "Genou de cyprès 5",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.375,
+  0.359,
+  0.839
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_genou5"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "9b87c1bda4d48d14"
+ }
+}

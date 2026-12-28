@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_galet",
+ "nom": "Galet moussu",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.663,
+  0.541,
+  0.291
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_galet"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "rochers_moussus_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c0564442a25f8724"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_banc",
+ "nom": "Banc de la route du fleuve",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.76,
+  0.48,
+  0.97
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_banc"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "a61f60fc4fc9eb25"
+ }
+}

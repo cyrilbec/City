@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_sapin_c",
+ "nom": "Sapin des monts c",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  9.524,
+  9.78,
+  16.489
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_sapin_c"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "jeune_sapin_moyen"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "8e4c833ec44d2069"
+ }
+}

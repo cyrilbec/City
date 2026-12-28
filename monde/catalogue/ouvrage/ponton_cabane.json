@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "ponton_cabane",
+ "nom": "Ponton de la cabane",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  1.613,
+  6.127,
+  4.483
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_ponton_cabane"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d5c766f426a2201d"
+ }
+}

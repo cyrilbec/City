@@ -8,14 +8,14 @@ Niveau à part, `/Game/Garden/L_GardenDistrict`, accessible depuis le menu (six 
 python tools/gd_textures.py                                                  # papiers peints, parquet, tableaux, pelouse (dessinés)
 blender -b --factory-startup --python-exit-code 1 -P tools/gd_export.py     # maisons, intérieurs, tramway, rues, jardins, chênes taillés
 blender -b --factory-startup --python-exit-code 1 -P tools/gd_lieux.py      # cimetière, café, maisons, hôtel
-python unreal/scripts/garden.py                                              # Data/garden/garden.json
+python unreal/scripts/garden.py                                              # monde/zones/13_garden_district/avenue.json
 blender -b --factory-startup --python-exit-code 1 -P tools/gd_extension.py  # agrandissement : manoirs, jardin des Camélias (avant garden.py)
 # puis, une seule session Unreal à la fois :
 #   VC_BAYOU=materiaux,maillages VC_BAYOU_MAILLES=gd_... sur unreal/scripts/bayou.py (matières et maillages gd_*)
 #   VC_GARDEN=niveau sur unreal/scripts/garden.py (seulement pour créer ou refaire le niveau)
 ```
 
-Le décor, la vie et les collisions ne sont pas dans le niveau : le greffon `VCGarden` les pose au démarrage d'après `Data/garden/garden.json`. Refaire la pose ne demande donc ni reconstruction du niveau ni réimport.
+Le décor, la vie et les collisions ne sont pas dans le niveau : le greffon `VCGarden` les pose au démarrage d'après la fiche `monde/zones/13_garden_district/avenue.json` (copiée dans `Data/secteurs/garden.json`). Refaire la pose ne demande donc ni reconstruction du niveau ni réimport.
 
 | Fichier | Contenu |
 |---|---|
@@ -44,7 +44,7 @@ La zone praticable passe de 200 x 146 m à 400 x 146 m (x de -200 à 200, y de -
 | `tools/gd_salons.py` | salon bleu nuit à arches de brique, bar, salle de bal, salon rose, jardin des Camélias |
 | `tools/gd_extension.py` | pose des douze lots, intérieurs, vie des nouveaux secteurs ; écrit `*_garden3.json` |
 
-Après `gd_export.py` et `gd_lieux.py`, lancer `blender ... -P tools/gd_extension.py` puis `python unreal/scripts/garden.py`. Les rues transversales et la vitesse du tramway sont lues dans `garden.json` (`transversales`, `vitesse_tram`). Les chênes d'origine n'ont pas bougé (les nouveaux ont leur propre graine).
+Après `gd_export.py` et `gd_lieux.py`, lancer `blender ... -P tools/gd_extension.py` puis `python unreal/scripts/garden.py`. Les rues transversales et la vitesse du tramway sont lues dans la fiche (`transversales`, `vitesse_tram`). Les chênes d'origine n'ont pas bougé (les nouveaux ont leur propre graine).
 
 Intérieurs visitables : `gd_interieur` avec des papiers par thème (`THEMES` de `gd_extension.py`) et des pièces remplacées (`gd_salons.py`). La porte d'un intérieur regarde forcément vers -y (le greffon ne tourne pas les vantaux) : les maisons visitables sont toutes du côté nord.
 
@@ -62,7 +62,7 @@ Deux voies (y = -10,6 et -14,1). Les chênes sont en bordure du terre-plein et l
 
 ## Contrôle des placements et des collisions
 
-`tools/gd_controle.py` relit les maillages posés d'après `garden.json` : appui des personnages fixes et des bêtes, corps et trajets à travers murs, meubles, grilles ou quelqu'un, pieds hors sol, meubles dans le bâti, parois sans collision. `--corrige` écrit `out/bayou/ue/gd_corrections.json` (places, trajets décalés, boîtes ajoutées) que `garden.py` applique. Après tout changement de géométrie ou de vie, repartir de zéro :
+`tools/gd_controle.py` relit les maillages posés d'après la fiche : appui des personnages fixes et des bêtes, corps et trajets à travers murs, meubles, grilles ou quelqu'un, pieds hors sol, meubles dans le bâti, parois sans collision. `--corrige` écrit `out/bayou/ue/gd_corrections.json` (places, trajets décalés, boîtes ajoutées) que `garden.py` applique. Après tout changement de géométrie ou de vie, repartir de zéro :
 
 ```bash
 rm out/bayou/ue/gd_corrections.json ; python unreal/scripts/garden.py

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "avaloir",
+ "nom": "Avaloir de caniveau",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  1.08,
+  0.535,
+  0.155
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_avaloir"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "7d8a8dbc4d37bf7f"
+ }
+}

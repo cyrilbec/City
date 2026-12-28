@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_cabane_b",
+ "nom": "Cabane de rondins b",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  7.646,
+  7.424,
+  5.622
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_cabane_b"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f41a5d7ac58605db"
+ }
+}

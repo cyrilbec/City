@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "pigeon1",
+ "nom": "Pigeon qui picore",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.156,
+  0.421,
+  0.229
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_pigeon1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "28ab86cfd0f6e434"
+ }
+}

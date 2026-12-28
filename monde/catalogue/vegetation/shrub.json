@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "shrub",
+ "nom": "Petit arbuste de la ville",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.584,
+  0.146,
+  0.219
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_shrub"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "arbuste_04"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "cadf63b8aa4b18e5"
+ }
+}

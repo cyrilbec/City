@@ -6,7 +6,7 @@ public class VCGarden : ModuleRules
 	public VCGarden(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "Slate", "SlateCore", "RHI", "RenderCore", "VCMeteo", "VCChargement" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "VCMonde" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Json", "InputCore", "VCMeteo", "VCChargement" });
 	}
 }

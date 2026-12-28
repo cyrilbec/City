@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_roc_a",
+ "nom": "Bloc de torrent a",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.705,
+  1.004,
+  0.552
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_roc_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "gros_rocher_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "bb22a93e272b0ba2"
+ }
+}

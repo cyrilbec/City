@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "sachet",
+ "nom": "Sachet vide",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.12,
+  0.167,
+  0.017
+ ],
+ "matiere": "plastique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_sachet"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "c616595a1cc1033c"
+ }
+}

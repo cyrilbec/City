@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "enseigne_3",
+ "nom": "Enseigne « Maison Delacroix »",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.052,
+  1.281,
+  1.207
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_enseigne_3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/signs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "494d047cc1fd5a9c"
+ }
+}

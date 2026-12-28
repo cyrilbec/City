@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "jardiniere3",
+ "nom": "Jardinière de fenêtre 3",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.13,
+  0.469,
+  0.724
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_jardiniere3"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "82e3f9148f26d8de"
+ }
+}

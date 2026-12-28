@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "weed_a",
+ "nom": "Mauvaise herbe de trottoir A",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.22,
+  0.29,
+  0.072
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_weed_a"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "mauvaise_herbe_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "083d2fef5c7229e8"
+ }
+}

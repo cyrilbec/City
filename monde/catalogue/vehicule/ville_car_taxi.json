@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_taxi",
+ "nom": "Taxi Crown Victoria de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  2.17,
+  5.38,
+  1.674
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_taxi"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "berline_crown_victoria"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_taxi : le nom « car_taxi » est porté par la fiche « berline_crown_victoria », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "80eb5a223b245b7c"
+ }
+}

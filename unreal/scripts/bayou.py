@@ -3,13 +3,15 @@
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/bayou.py -AllowCommandletRendering
     VC_BAYOU=donnees,materiaux,maillages,niveau (défaut : tout) ; VC_BAYOU_MAILLES=nom,nom : réimporter ceux-là seulement ; VC_BAYOU_MAT=nom,nom : ces matériaux seulement ; VC_FORCER_MAT=1 : refaire les matériaux.
 
-Les plantes (270 000 copies), les bêtes, les lampes et la barque ne sont pas dans le niveau : le plugin VCBayou les pose au démarrage d'après Data/bayou.
+Les plantes (270 000 copies), les bêtes, les lampes et la barque ne sont pas dans le niveau : le plugin VCBayou les pose au démarrage d'après la
+fiche du secteur (monde/zones/10_bayou/village.json, copiée dans Data/secteurs/bayou), écrite par l'étape « donnees ».
 """
 import json
 import os
 import shutil
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 try:
@@ -20,9 +22,12 @@ except ImportError:                                       # étape donnees, en P
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
-from graphe_mat import ECHECS, Graphe, X  # noqa: E402
+import graphe_mat  # noqa: E402
+import import_maillage as IM  # noqa: E402
+from graphe_mat import ECHECS, Graphe, X, fini  # noqa: E402
 
 UE, PLAN, DATA = RACINE / "out" / "bayou" / "ue", RACINE / "out" / "bayou" / "plan", RACINE / "unreal" / "VieuxCarre" / "Data" / "bayou"
+ATELIER = RACINE / "out" / "secteurs" / "bayou"            # ce que tools/bayou_secteur.py et tools/secteurs.py mettent en fiche
 JEU, MAT, TEX, SM = "/Game/Bayou", "/Game/Bayou/Materiaux", "/Game/Bayou/Textures", "/Game/Bayou/Maillages"
 EAL, MEL, AT = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary, unreal.AssetToolsHelpers.get_asset_tools()
 BM, SMO = unreal.BlendMode, unreal.MaterialShadingModel
@@ -66,26 +71,33 @@ def dortoir():
         for i, j in enumerate(g):
             Q.append([*(round(float(v), 3) for v in u[j]), k * 5 + i // 11])
     for n, L in S.items():
-        np.array(L, np.float32).tofile(DATA / "semis" / f"{n}.bin")
-    json.dump(dict(perchoirs=Q), open(DATA / "envol.json", "w"))
+        np.array(L, np.float32).tofile(ATELIER / "semis" / f"{n}.bin")
+    json.dump(dict(perchoirs=Q), open(ATELIER / "envol.json", "w"))
     log("dortoir :", len(ARBRES), "arbres,", len(Q), "aigrettes")
 
 
 def donnees():
     import numpy as np                                    # absents du Python d'Unreal : VC_BAYOU=donnees python unreal/scripts/bayou.py
     from PIL import Image
-    (DATA / "semis").mkdir(parents=True, exist_ok=True)
-    for f in ("grille.bin", "plan.json"):
-        shutil.copy2(PLAN / f, DATA / f)
+    shutil.rmtree(ATELIER / "semis", ignore_errors=True)
+    (ATELIER / "semis").mkdir(parents=True)
+    for f in ("grille.bin", "plan.json", "rituel.json"):
+        shutil.copy2(PLAN / f, ATELIER / f)
     for f in PLAN.glob("semis/*.bin"):
-        shutil.copy2(f, DATA / "semis" / f.name)
+        shutil.copy2(f, ATELIER / "semis" / f.name)
     dortoir()
     sys.path.insert(0, str(RACINE / "tools"))
     import bayou_degage
+    import bayou_secteur
+    import secteurs
     if bayou_degage.EMPRISES.exists():          # arbres, plantes et bêtes sortis des constructions (tools/verif_collisions_bayou.py)
-        log("dégagement :", bayou_degage.degage(DATA))
+        log("dégagement :", bayou_degage.degage(ATELIER))
     v, l = (json.load(open(UE / f"ajouts_{q}.json", encoding="utf-8")) for q in ("village", "lieux"))
-    json.dump(dict(lampes=v["lampes"] + l["lampes"], copies=l["copies"], port=l["port"], cloche=l.get("cloche"), fumees=v.get("fumees", [])), open(DATA / "ajouts.json", "w"))
+    json.dump(dict(lampes=v["lampes"] + l["lampes"], copies=l["copies"], port=l["port"], cloche=l.get("cloche"), fumees=v.get("fumees", [])), open(ATELIER / "ajouts.json", "w"))
+    if not (DATA / "grille.bin").exists() or (DATA / "grille.bin").read_bytes() != (ATELIER / "grille.bin").read_bytes():
+        shutil.copy2(ATELIER / "grille.bin", DATA / "grille.bin")          # le sol, lu par le jeu et par le socle
+    bayou_secteur.prepare(ATELIER)
+    secteurs.ecrire("bayou")
     # carte lue par l'eau et le sol : R profondeur (0 à 2,55 m), V lentilles d'eau, B distance à la rive
     H = np.load(PLAN / "hauteur.npy")
     r = np.random.default_rng(4)
@@ -100,31 +112,7 @@ def donnees():
 
 
 # ------------------------------------------------------------------ matériaux
-def nouveau(nom, **props):
-    ch = f"{MAT}/{nom}"
-    m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
-    # d'abord le modèle par défaut : une eau « Single Layer Water » qu'on refait serait recompilée sans sa sortie et déclarée en échec
-    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
-    MEL.delete_all_material_expressions(m)
-    for k, v in props.items():
-        m.set_editor_property(k, v)
-    for u in ("MATUSAGE_NANITE", "MATUSAGE_INSTANCED_STATIC_MESHES"):
-        try:
-            MEL.set_material_usage(m, getattr(unreal.MaterialUsage, u))
-        except Exception as e:
-            log("usage ignoré", u, str(e)[:60])
-    return m, Graphe(m)
-
-
-def fini(m):
-    for k in ("used_with_nanite", "used_with_instanced_static_meshes", "used_with_voxels"):          # sans le dernier, les feuillages en voxels passent en damier gris
-        try:
-            m.set_editor_property(k, True)
-        except Exception as e:
-            log("usage non posé :", k, str(e)[:80])
-    MEL.recompile_material(m)
-    EAL.save_loaded_asset(m)
-
+nouveau = partial(graphe_mat.nouveau, MAT)
 
 TEINTES = dict(
     f_sousbois=dict(clair=(.055, .092, .022), sombre=(.100, .135, .036)), f_cirier=dict(clair=(.040, .070, .024), sombre=(.072, .105, .038)),
@@ -540,24 +528,14 @@ TAPIS = ("cypres", "chene", "fe1", "palmetto", "roseaux", "iris", "gazon", "nenu
 
 
 def maillages():
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")      # importer.py s'exécute à l'import : on n'en prend que les options FBX
-    esp = {"unreal": unreal}
-    exec(src[src.index("def options_fbx"):src.index("def norm(")], esp)
     seuls = [q for q in ENV.get("VC_BAYOU_MAILLES", "").split(",") if q]
     sans = ENV.get("VC_BAYOU_SANS")                       # préfixe à laisser pour plus tard (chene : 3 min chacun)
     fs = [f for f in sorted((UE / "fbx").glob("*.fbx"), key=lambda f: f.stat().st_size) if (f.stem in seuls if seuls else not EAL.does_asset_exist(f"{SM}/SM_{f.stem}"))]
     fs = [f for f in fs if not (sans and f.stem.startswith(sans))]
     log(len(fs), "maillages à importer")
     for i in range(0, len(fs), 12):
-        L = []
-        for f in fs[i:i + 12]:
-            if EAL.does_asset_exist(f"{SM}/SM_{f.stem}"):
-                esp["import_fbx_propre"](f"{SM}/SM_{f.stem}")     # réimport en place : sans cela les couleurs de sommet se perdent
-            t = unreal.AssetImportTask()
-            for k, v in dict(filename=str(f), destination_path=SM, destination_name="SM_" + f.stem, automated=True, save=False, replace_existing=True, replace_existing_settings=True, factory=unreal.FbxFactory(), options=esp["options_fbx"]()).items():
-                setattr(t, k, v)
-            L.append(t)
-        AT.import_asset_tasks(L)
+        # en place : sans cela les couleurs de sommet se perdent
+        IM.importe([(f, SM, "SM_" + f.stem) for f in fs[i:i + 12]], lambda n: True)
         for f in fs[i:i + 12]:
             regle_maillage(f.stem)
         unreal.SystemLibrary.collect_garbage()

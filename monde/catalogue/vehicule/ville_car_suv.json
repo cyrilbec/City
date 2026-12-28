@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_suv",
+ "nom": "4x4 Tahoe de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  2.464,
+  5.13,
+  1.997
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_suv"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "4x4_chevrolet_tahoe_2007"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_suv : le nom « car_suv » est porté par la fiche « 4x4_chevrolet_tahoe_2007 », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "100f5f5a9a0dc95e"
+ }
+}

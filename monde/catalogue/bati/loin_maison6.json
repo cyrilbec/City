@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "loin_maison6",
+ "nom": "Maison lointaine de faubourg 6",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  8.6,
+  14.25,
+  7.85
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_loin_maison6"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/alentours.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "a21affc40eff8e62"
+ }
+}

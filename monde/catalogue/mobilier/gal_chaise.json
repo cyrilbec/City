@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gal_chaise",
+ "nom": "Fauteuil de galerie en fer",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.49,
+  0.466,
+  0.913
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_gal_chaise"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "70c3010aa4e29cc9"
+ }
+}

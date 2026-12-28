@@ -393,7 +393,8 @@ if __name__ == "__main__":
     DEFAUT, PORT = o.zone, o.port
     if o.copie:
         d = Path(o.copie).resolve()
-        zones.ZONES["copie"] = dict(zones.ZONES["monts"], titre="Copie d'essai", plan=d / "plan", data=d / "Data")
+        zones.ZONES["copie"] = dict(zones.ZONES["monts"], titre="Copie d'essai", plan=d / "plan", decor=d / "Data" / "montagne.json",
+                                    vues=d / "Data" / "vues.json", inst=d / "Data" / "inst")
         DEFAUT = "copie"
     try:
         srv = Serveur(("127.0.0.1", PORT), Requete)

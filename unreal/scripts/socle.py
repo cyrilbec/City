@@ -27,6 +27,8 @@ RACINE = Path(__file__).resolve().parents[2]
 PROJET = RACINE / "unreal" / "VieuxCarre"
 SOCLE = RACINE / "out" / "carte" / "socle"
 sys.path.insert(0, str(RACINE / "tools"))
+sys.path.append(str(RACINE / "unreal" / "scripts"))         # append : des noms y sont aussi dans tools/
+import import_maillage as IM  # noqa: E402
 from commun import catalogue, donnees  # noqa: E402
 JEU, MAT, SM = "/Game/Monde", "/Game/Monde/Materiaux", "/Game/Monde/Maillages"
 NIVEAU = JEU + "/L_Monde"
@@ -327,13 +329,9 @@ def materiau_de(emplacement):
 
 # ------------------------------------------------------------------ import
 def importe(fichier, dossier, nom, nanite=True, sol=False):
-    exec_import = {}
-    src = (RACINE / "unreal" / "scripts" / "importer.py").read_text(encoding="utf-8")
-    exec_import["unreal"] = unreal
-    exec(src[src.index("def options_fbx"):src.index("def norm(")], exec_import)
-    exec_import["import_fbx_propre"](f"{dossier}/{nom}")
+    IM.import_fbx_propre(f"{dossier}/{nom}")
     t = unreal.AssetImportTask()
-    ui = exec_import["options_fbx"]()
+    ui = IM.options_fbx()
     ui.static_mesh_import_data.set_editor_property("build_nanite", nanite)
     for k, v in (("filename", str(fichier)), ("destination_path", dossier), ("destination_name", nom), ("automated", True),
                  ("replace_existing", True), ("save", False), ("options", ui)):

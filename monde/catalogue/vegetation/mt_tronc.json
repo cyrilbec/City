@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_tronc",
+ "nom": "Tronc mort couché des monts",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  6.077,
+  1.584,
+  1.583
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_tronc"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "tronc_mort_02"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f021b1c6f2d1e658"
+ }
+}

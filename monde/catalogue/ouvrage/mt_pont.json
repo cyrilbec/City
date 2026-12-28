@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_pont",
+ "nom": "Pont de bois des monts",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  10.002,
+  2.452,
+  1.462
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_pont"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "cbf199697d23b987"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_jonc",
+ "nom": "Joncs",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.986,
+  0.966,
+  1.281
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_jonc"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b11c7a2c96598627"
+ }
+}

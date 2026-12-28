@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "compteur",
+ "nom": "Compteur électrique de façade",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.51,
+  0.19,
+  3.1
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_compteur"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d5d45994d7de69cc"
+ }
+}

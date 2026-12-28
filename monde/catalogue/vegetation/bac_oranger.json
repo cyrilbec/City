@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_oranger",
+ "nom": "Grand bac d'oranger",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.875,
+  0.866,
+  1.767
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_oranger"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9d20af87519e0fcc"
+ }
+}

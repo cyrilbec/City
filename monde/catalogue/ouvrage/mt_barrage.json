@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "id": "mt_barrage",
+ "nom": "Barrage de pierres",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  5.339,
+  16.925,
+  4.571
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_barrage"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py",
+  "derive_de": [
+   "gros_rocher_01",
+   "pierre_07",
+   "rochers_moussus_01",
+   "rochers_moussus_02"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "36c4d46b3585dce7"
+ }
+}

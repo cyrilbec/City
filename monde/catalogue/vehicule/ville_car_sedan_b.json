@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "ville_car_sedan_b",
+ "nom": "Berline Crown Victoria de la ville",
+ "famille": "vehicule",
+ "etat": "atelier",
+ "dim": [
+  2.17,
+  5.38,
+  1.494
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_car_sedan_b"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/autos.py",
+  "derive_de": [
+   "berline_crown_victoria"
+  ],
+  "licence": "CC BY 4.0",
+  "mention": "marque et modèle réels reproduits par l'auteur : usage personnel, à revoir avant toute diffusion"
+ },
+ "note": "Maillage SM_car_sedan_b : le nom « car_sedan_b » est porté par la fiche « berline_crown_victoria », modèle d'origine.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "5db4fd5dbf4aeee7"
+ }
+}

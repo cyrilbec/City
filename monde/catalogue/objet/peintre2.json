@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "peintre2",
+ "nom": "Table à couleurs d'un peintre",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.56,
+  0.429,
+  0.895
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_peintre2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/objets_vie.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "68540b0ef0939392"
+ }
+}

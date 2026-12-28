@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "basket0",
+ "nom": "Grosse fougère suspendue 0",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.201,
+  1.204,
+  1.572
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_basket0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "35fa5d2d60530356"
+ }
+}

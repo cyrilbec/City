@@ -1,0 +1,29 @@
+{
+ "format": 1,
+ "id": "village_bati0",
+ "nom": "Maison du village du bayou 0",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  32.319,
+  29.665,
+  17.315
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_village_bati0"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py",
+  "derive_de": [
+   "ponton_modulaire_en_bois"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "474c327cd3cfec90"
+ }
+}

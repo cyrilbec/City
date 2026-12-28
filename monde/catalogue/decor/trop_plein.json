@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "trop_plein",
+ "nom": "Trop-plein de poubelle",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  0.434,
+  0.492,
+  0.168
+ ],
+ "matiere": "carton",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_trop_plein"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "9e968b90fe68332b"
+ }
+}

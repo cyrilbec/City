@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_rockingchair_01",
+ "nom": "Fauteuil à bascule 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.708,
+  0.833,
+  0.995
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_Rockingchair_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_Rockingchair_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "fauteuil_a_bascule_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "70417cdd1bbb1786"
+ }
+}

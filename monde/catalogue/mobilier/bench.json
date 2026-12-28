@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bench",
+ "nom": "Banc de la ville",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.742,
+  0.657,
+  0.985
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bench"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "d08b965361abaf8d"
+ }
+}

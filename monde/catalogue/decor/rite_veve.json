@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_veve",
+ "nom": "Rite des tambours, vévé",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  4.91,
+  4.91,
+  0.025
+ ],
+ "matiere": "aucune",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_veve"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "b52ccd8726df001e"
+ }
+}

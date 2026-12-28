@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_int_manoir_dentelle",
+ "nom": "Intérieur du manoir à la dentelle",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  13.64,
+  11.14,
+  8.12
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_int_manoir_dentelle"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "dbe52e2d0bd49ef1"
+ }
+}

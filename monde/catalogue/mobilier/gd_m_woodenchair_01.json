@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_woodenchair_01",
+ "nom": "Chaise en bois 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.688,
+  0.658,
+  2.274
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_WoodenChair_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_WoodenChair_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "chaise_en_bois_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "1dca7909490203bb"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_herbe_seche",
+ "nom": "Herbe sèche",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.952,
+  1.013,
+  0.877
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_herbe_seche"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "971e7f548f0973f0"
+ }
+}

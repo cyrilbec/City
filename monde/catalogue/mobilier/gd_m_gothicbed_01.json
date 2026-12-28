@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "gd_m_gothicbed_01",
+ "nom": "Lit gothique 01 (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.494,
+  2.04,
+  1.534
+ ],
+ "matiere": "bois",
+ "alias": [
+  "gd_m_GothicBed_01"
+ ],
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_GothicBed_01"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "lit_gothique_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "4d795bea48b25c6c"
+ }
+}

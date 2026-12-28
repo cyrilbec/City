@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "mt_panneau_depart",
+ "nom": "Panneau du départ des sentiers",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.7,
+  0.154,
+  2.152
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_panneau_depart"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_batis.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "2f2054200f59105f"
+ }
+}

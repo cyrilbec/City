@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "gd_ecureuil",
+ "nom": "Écureuil du Garden District",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.392,
+  0.124,
+  0.263
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_ecureuil"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_abords.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "5c448678435abc4e"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_villa_creole_vegetation",
+ "nom": "Villa créole, végétation",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  15.938,
+  26.701,
+  5.175
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_villa_creole_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_lieux_maisons.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7dc87cb21bf4eaf8"
+ }
+}

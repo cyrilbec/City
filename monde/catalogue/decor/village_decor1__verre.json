@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "village_decor1__verre",
+ "nom": "Meubles et décor de la maison du bayou 1, verreries",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  6.84,
+  17.375,
+  5.207
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_village_decor1__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py",
+  "derive_de": [
+   "horloge_comtoise_ancienne_01",
+   "lampe_a_huile_ancienne",
+   "lustre_lanterne_01"
+  ],
+  "licence": "CC0"
+ },
+ "note": "Modèles d'origine lus dans les noms des matières du maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "3f1240aeaa1c2e37"
+ }
+}

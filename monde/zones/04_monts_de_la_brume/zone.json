@@ -60,8 +60,7 @@
      "tools/montagne_vie.py"
     ],
     "donnees": [
-     "unreal/VieuxCarre/Data/montagne/montagne.json",
-     "unreal/VieuxCarre/Data/montagne/inst"
+     "unreal/VieuxCarre/Data/montagne/vues.json"
     ],
     "importeur": [
      "unreal/scripts/montagne.py"

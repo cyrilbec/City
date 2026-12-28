@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "chevalet1",
+ "nom": "Chevalet d'artiste et sa toile 1",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  0.72,
+  0.742,
+  1.706
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_chevalet1"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/streetlife.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "76ef61934b647c8a"
+ }
+}

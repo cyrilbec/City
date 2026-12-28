@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_eau",
+ "nom": "Nappe du fleuve",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  2620.0,
+  1278.0,
+  11.969
+ ],
+ "matiere": "eau",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_eau"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "174a8bb2900ad9ef"
+ }
+}

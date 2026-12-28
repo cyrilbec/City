@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_livres",
+ "nom": "Bac de bouquiniste",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.24,
+  0.575,
+  0.962
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_livres"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "55d4cd18cd9ae501"
+ }
+}

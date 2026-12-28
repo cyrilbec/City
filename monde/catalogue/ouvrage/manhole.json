@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "manhole",
+ "nom": "Plaque d'égout de la ville",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  0.69,
+  0.69,
+  0.068
+ ],
+ "matiere": "metal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_manhole"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "plaque_d_egout"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b87a5a513917406d"
+ }
+}

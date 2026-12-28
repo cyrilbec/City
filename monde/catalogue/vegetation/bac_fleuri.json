@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "bac_fleuri",
+ "nom": "Grand bac fleuri",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  1.16,
+  1.144,
+  0.996
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_bac_fleuri"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "137a04bf99915052"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "gd_m_wooden_bookshelf_worn",
+ "nom": "Bibliothèque en bois usée (copie du Garden District)",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  1.374,
+  0.581,
+  2.063
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_m_wooden_bookshelf_worn"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py",
+  "derive_de": [
+   "bibliotheque_en_bois_usee"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e1cc484f2954fac8"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_ponton",
+ "nom": "Ponton sur le fleuve",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  15.371,
+  6.86,
+  6.829
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_ponton"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "e0811477fd82e6ea"
+ }
+}

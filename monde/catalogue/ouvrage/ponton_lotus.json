@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "ponton_lotus",
+ "nom": "Ponton des lotus",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  3.063,
+  6.313,
+  4.164
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_ponton_lotus"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "f8dea3b646d13ca8"
+ }
+}

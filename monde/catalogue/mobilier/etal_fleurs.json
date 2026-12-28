@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "etal_fleurs",
+ "nom": "Étal de fleuriste",
+ "famille": "mobilier",
+ "etat": "atelier",
+ "dim": [
+  2.022,
+  1.071,
+  1.256
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_etal_fleurs"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/commerce.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "eac3801a123935b7"
+ }
+}

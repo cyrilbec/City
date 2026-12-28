@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "fv_maison_vitres__verre",
+ "nom": "Maison de l'habitation, vitres",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  18.6,
+  12.36,
+  9.554
+ ],
+ "matiere": "verre",
+ "fichiers": {
+  "unreal": "/Game/Fleuve/Maillages/SM_fv_maison_vitres__verre"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/fleuve_export.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "7d99dcc2c6eddb50"
+ }
+}

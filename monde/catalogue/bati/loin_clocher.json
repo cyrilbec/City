@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "loin_clocher",
+ "nom": "Clocher lointain",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  9.6,
+  24.84,
+  29.0
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_loin_clocher"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/alentours.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "ebd602c3b7a72339"
+ }
+}

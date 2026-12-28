@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "plant",
+ "nom": "Fougère en pot",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  0.952,
+  1.018,
+  0.638
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_plant"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "8fe663addac6db0d"
+ }
+}

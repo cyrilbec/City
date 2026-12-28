@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "cormoran",
+ "nom": "Cormoran",
+ "famille": "animal",
+ "etat": "atelier",
+ "dim": [
+  0.46,
+  0.196,
+  0.74
+ ],
+ "matiere": "chair",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_cormoran"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_export.py"
+ },
+ "note": "Non posé : ni les données, ni les greffons, ni les scripts de niveau des quartiers ne citent ce maillage.",
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "c700834e775031a1"
+ }
+}

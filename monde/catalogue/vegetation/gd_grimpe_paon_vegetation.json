@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_grimpe_paon_vegetation",
+ "nom": "Plantes grimpantes du manoir au paon",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  3.914,
+  0.504,
+  7.177
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_grimpe_paon_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_extension.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "ed9977fdee2789ef"
+ }
+}

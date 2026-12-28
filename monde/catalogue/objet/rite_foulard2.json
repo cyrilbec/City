@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "rite_foulard2",
+ "nom": "Rite des tambours, foulard 2",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.234,
+  0.249,
+  0.205
+ ],
+ "matiere": "tissu",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_rite_foulard2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/bayou_rituel.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "d5f377e863682e9b"
+ }
+}

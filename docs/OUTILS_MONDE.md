@@ -114,7 +114,7 @@ Rien n'est posé dans le niveau : le greffon sème autour de la caméra, par cas
 ## Arbres de fond des monts, neige et ombres du relief (28/12)
 
 - **Arbres de fond** (`mt_loin_*`, 71 000 dans la grande carte) : dessinés pour être vus de loin depuis la carte à part, on passe à côté d'eux dans `L_Monde`. `python tools/monts_monde.py`
-  (quelques secondes) les replante sur le socle, sans ceux des parois, des routes et des maisons (`Data/montagne/inst_monde`, hors dépôt) ; à moins de 250 m, `VCMontagne` montre les arbres détaillés aux mêmes places.
+  (quelques secondes) les replante sur le socle, sans ceux des parois, des routes et des maisons (`out/secteurs/montagne/inst_monde`, hors dépôt) ; à moins de 250 m, `VCMontagne` montre les arbres détaillés aux mêmes places.
   Piège : `InstanceMinDrawDistance` n'agit que si une distance de fin est donnée aussi. On traverse ces arbres-là (pas de collision).
 - **Neige et roche** (`M_SocleSol`) : la neige tient sur les replats et dans les couloirs, la roche d'altitude est plus sombre, les parois ont des ressauts de 11 et 34 m dans la normale.
 - **Taches d'ombre anguleuses sur les pentes** : pages d'ombre du soleil calculées avant l'arrivée du terrain détaillé, puis gardées. `VCOmbresMonde` (greffon `VCHerbe`) les refait quand la caméra a bougé de 15 m,

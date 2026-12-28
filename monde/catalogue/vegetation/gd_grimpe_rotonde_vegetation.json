@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_grimpe_rotonde_vegetation",
+ "nom": "Plantes grimpantes du manoir à la rotonde",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  25.029,
+  7.286,
+  1.669
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_grimpe_rotonde_vegetation"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_extension.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "768753abf437e388"
+ }
+}

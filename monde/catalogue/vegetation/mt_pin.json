@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "mt_pin",
+ "nom": "Pin des monts",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  8.019,
+  6.989,
+  16.699
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Montagne/Maillages/SM_mt_pin"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/montagne_export.py",
+  "derive_de": [
+   "jeune_pin_moyen"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "0b466ff6b60f49ab"
+ }
+}

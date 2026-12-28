@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_int_colonnes",
+ "nom": "Intérieur de la maison à colonnes",
+ "famille": "bati",
+ "etat": "atelier",
+ "dim": [
+  14.14,
+  10.64,
+  7.92
+ ],
+ "matiere": "platre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_int_colonnes"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_interieur.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "59908c6695e6ae03"
+ }
+}

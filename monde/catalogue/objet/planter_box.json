@@ -1,0 +1,28 @@
+{
+ "format": 1,
+ "id": "planter_box",
+ "nom": "Jardinière vide de la ville",
+ "famille": "objet",
+ "etat": "atelier",
+ "dim": [
+  0.912,
+  0.414,
+  0.425
+ ],
+ "matiere": "bois",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_planter_box"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/photo.py",
+  "derive_de": [
+   "jardiniere_01"
+  ],
+  "licence": "CC0"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "f0c36ea07e8d3cf4"
+ }
+}

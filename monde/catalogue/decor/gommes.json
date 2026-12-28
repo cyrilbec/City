@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "gommes",
+ "nom": "Taches de chewing-gum",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  1.819,
+  1.418,
+  0.0
+ ],
+ "matiere": "caoutchouc",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_gommes"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/nature.py"
+ },
+ "note": "Maillage plat : une dimension nulle.",
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "0781e8b4903f36e6"
+ }
+}

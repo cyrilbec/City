@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "banana2",
+ "nom": "Bananier de la ville 2",
+ "famille": "vegetation",
+ "etat": "atelier",
+ "dim": [
+  3.772,
+  3.66,
+  3.819
+ ],
+ "matiere": "vegetal",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_banana2"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/modules.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "40f12af4efc66e80"
+ }
+}

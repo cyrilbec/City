@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "toit_hatch",
+ "nom": "Trappe d'accès au toit",
+ "famille": "ouvrage",
+ "etat": "atelier",
+ "dim": [
+  1.4,
+  1.2,
+  1.23
+ ],
+ "matiere": "brique",
+ "fichiers": {
+  "unreal": "/Game/Ville/Modules/SM_toit_hatch"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "blender/toits.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_ville.py",
+  "empreinte": "b0525a9223af2ec2"
+ }
+}

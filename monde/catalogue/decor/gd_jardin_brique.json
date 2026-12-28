@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "id": "gd_jardin_brique",
+ "nom": "Jardin du manoir de brique",
+ "famille": "decor",
+ "etat": "atelier",
+ "dim": [
+  24.8,
+  26.8,
+  2.93
+ ],
+ "matiere": "pierre",
+ "fichiers": {
+  "unreal": "/Game/Bayou/Maillages/SM_gd_jardin_brique"
+ },
+ "source": {
+  "genre": "fabriqué",
+  "fabrique": "tools/gd_manoirs.py"
+ },
+ "genere": {
+  "par": "tools/catalogue_quartiers.py",
+  "empreinte": "8cf8ad129af5ec83"
+ }
+}
