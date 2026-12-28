@@ -173,6 +173,7 @@
   "numero": "—",
   "obligation": "libre",
   "objectif_joueur": "Voir qui lit ces perches.",
+  "dilemme": "Laisser descendre des chiffres faux, ou faire le travail d'un autre ; et s'il le fait, le couvrir (la latte) ou laisser sa main dans le registre, ce qui coûte sa place au garçon.",
   "declencheur": {
    "sorte": "geste",
    "lieu": "z01_cairn_registre",

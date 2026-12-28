@@ -577,6 +577,21 @@ class Controle:
                 if (m["sequence"], x["id"]) in mouv:
                     self.defaut("B", "reg.economie", "mouvement %s déclaré deux fois pour %s" % (x["id"], m["sequence"]))
                 mouv[(m["sequence"], x["id"])] = x
+        # mouvements seulement demandés (demande « economie » ouverte) : acceptés en attendant l'intégrateur
+        dem = {}
+        for lot, dd in self.h.demandes.items():
+            for q in dd.get("demandes", []) if "demandes/" + lot in self.renvois else []:
+                e = q["entree"]
+                if q["registre"] == "economie" and q["etat"] == "ouverte" and isinstance(e.get("sequence"), str) and isinstance(e.get("mouvements"), list):
+                    for x in e["mouvements"]:
+                        if isinstance(x, dict) and isinstance(x.get("id"), str) and isinstance(x.get("courantes"), int) and isinstance(x.get("annees"), int):
+                            if (e["sequence"], x["id"]) in mouv:
+                                self.defaut("B", "demandes/" + lot, "%s : le mouvement « %s » est déjà au registre pour %s" % (q["id"], x["id"], e["sequence"]))
+                            else:
+                                dem[(e["sequence"], x["id"])] = dict(x, lot=lot, demande=q["id"])
+                        else:
+                            self.defaut("B", "demandes/" + lot, "%s : un mouvement demandé porte « id », « quoi », « courantes » et « annees »" % q["id"])
+        self.mouv, self.mouv_dem, self.chemins_ref = mouv, dem, c["chemins"]
         annees = {i: e for i, e in self.objets.items() if e["sorte"] == "annee"}
         if len(annees) != c["depart"]["annees"]:
             self.defaut("B", "reg.objets", "%d années au registre des objets, %d au départ du ballot" % (len(annees), c["depart"]["annees"]))
@@ -647,10 +662,150 @@ class Controle:
             for g, o, _ in self.parcours(d):
                 if g == "ecrit" and o.get("ajoute") in ("ballot.courantes", "ballot.annees"):
                     m = mouv.get((self.quete_de(ident), o.get("quoi")))
+                    if m is None and (self.quete_de(ident), o.get("quoi")) in dem:
+                        m = dem[(self.quete_de(ident), o.get("quoi"))]
+                        note = "mouvement « %s » de %s : en attente de la demande %s du lot %s" % (o["quoi"], self.quete_de(ident), m["demande"], m["lot"])
+                        if note not in self.notes:
+                            self.note(note)
                     if m is None:
-                        self.defaut("B", ident, "effet sur le ballot sans mouvement déclaré au registre de l'économie (« quoi » : %s)" % o.get("quoi"))
+                        self.defaut("B", ident, "effet sur le ballot dont le mouvement n'est ni au registre de l'économie ni dans une demande « economie » ouverte pour cette quête (« quoi » : %s)" % o.get("quoi"))
                     elif m["courantes" if o["ajoute"].endswith("courantes") else "annees"] != o["de"]:
                         self.defaut("B", ident, "effet sur le ballot (%+d) qui ne vaut pas le mouvement « %s » du registre" % (o["de"], o["quoi"]))
+
+        self.peaux_etats(annees)
+
+    # ------------------------------------------------------------------ B : une année étiquetée ne sort du ballot qu'une fois
+    SORTIES = ("donnee", "vendue", "volee", "brulee", "perdue")
+
+    def hors_fil(self, noeud):
+        ch = self.h.fiches.get(".".join(noeud.split(".")[:2]))
+        return bool(ch) and ch.get("sorte") == "zone_libre"
+
+    def garde_peau(self, v, peau):
+        """Vrai si la valeur contient la condition « cette peau est au ballot »."""
+        if isinstance(v, dict):
+            if v.get("peau") == peau and "est" in v and "devient" not in v:
+                est = v["est"] if isinstance(v["est"], list) else [v["est"]]
+                return set(est) <= {"au_ballot", "rendue"}
+            return any(self.garde_peau(x, peau) for k, x in v.items() if k in ("si", "conditions", "tous"))
+        if isinstance(v, list):
+            return any(self.garde_peau(x, peau) for x in v)
+        return False
+
+    def peaux_etats(self, annees):
+        h = self.h
+        sorties, usages = {}, []          # peau -> [(quête, où le dire, gardée, en attente, texte)] ; usages : (peau, quête, fichier, gardé)
+        suites = {}                       # séquence -> demande « suite » ouverte qui la vise
+        for lot, dd in h.demandes.items():
+            for q in dd.get("demandes", []) if "demandes/" + lot in self.renvois else []:
+                if q["registre"] == "suite" and q["etat"] == "ouverte" and isinstance(q["entree"].get("a"), str):
+                    suites.setdefault(q["entree"]["a"], "%s du lot %s" % (q["id"], lot))
+        def pose(peau, quete, ou, gardee, texte, attente=None, source="effet"):
+            if peau not in annees:
+                self.defaut("B", ou, "« %s » n'est pas une année étiquetée du ballot" % peau)
+                return
+            l = sorties.setdefault(peau, [])
+            for k, x in enumerate(l):
+                if x[0] == quete:
+                    if x[5] == "mouvement" and source == "effet":      # l'effet écrit remplace la simple déclaration du mouvement
+                        l[k] = (quete, ou, gardee, attente, texte, source)
+                    elif source == x[5]:
+                        l[k] = (quete, x[1], x[2] and gardee, x[3] or attente, x[4], source)
+                    return
+            l.append((quete, ou, gardee, attente, texte, source))
+        # 1. les chemins de référence
+        for ch in self.chemins_ref:
+            for pas in ch["pas"]:
+                m = self.mouv.get((pas["sequence"], pas["mouvement"]))
+                if m and m["annees"] < 0:
+                    for p in pas.get("peaux", []):
+                        pose(p, pas["sequence"], "reg.economie", "si_peau_sortie" in m, "mouvement « %s » de %s" % (pas["mouvement"], pas["sequence"]), suites.get(pas["sequence"]), "pas")
+        de_reference = {(x[0], p) for p, l in sorties.items() for x in l}
+        # 2. les mouvements qui nomment leurs peaux, au registre ou en demande
+        for (seq, ident), m in list(self.mouv.items()) + list(self.mouv_dem.items()):
+            if m["annees"] < 0 and (seq, None) not in de_reference:
+                for p in m.get("peaux", []):
+                    if (seq, p) not in de_reference:
+                        pose(p, seq, "demandes/" + m["lot"] if "lot" in m else "reg.economie", True, "mouvement « %s » de %s" % (ident, seq), None, "mouvement")
+            if m["annees"] < 0 and not m.get("peaux") and self.hors_fil(seq):
+                self.avis.append("B  %s, mouvement « %s » : une année sort du ballot sans que « peaux » dise laquelle" % (seq, ident))
+        # 3. les effets écrits dans les fichiers
+        def va(v, ident, pile):
+            if isinstance(v, dict):
+                if "peau" in v and "devient" in v:
+                    p, quete = v["peau"], self.quete_de(ident)
+                    garde = any(self.garde_peau(x, p) for x in pile + [v]) or any(self.garde_peau(a.get("conditions", []), p) for a in self.ascendants(ident))
+                    if "mouvement" in v and (quete, v["mouvement"]) not in self.mouv and (quete, v["mouvement"]) not in self.mouv_dem:
+                        self.defaut("B", ident, "l'effet sur %s cite le mouvement « %s », qui n'est ni au registre de l'économie ni dans une demande ouverte pour %s" % (p, v["mouvement"], quete))
+                    if v["devient"] in self.SORTIES:
+                        pose(p, quete, ident, garde, "effet « %s » dans %s" % (v["devient"], ident))
+                    elif v["devient"] == "au_ballot":
+                        self.defaut("B", ident, "« au_ballot » est l'état de départ : une peau qui revient devient « rendue »")
+                elif "peau" in v and "est" in v and v["peau"] not in annees:
+                    self.defaut("B", ident, "condition sur « %s », qui n'est pas une année étiquetée du ballot" % v["peau"])
+                elif "objet" in v and "etat" in v and v["objet"] in annees:
+                    p = v["objet"]
+                    garde = any(self.garde_peau(x, p) for x in pile + [v]) or any(self.garde_peau(a.get("conditions", []), p) for a in self.ascendants(ident))
+                    usages.append((p, self.quete_de(ident), ident, garde))
+                for x in v.values():
+                    va(x, ident, pile + [v])
+            elif isinstance(v, list):
+                for x in v:
+                    va(x, ident, pile)
+        for ident, d in h.fiches.items():
+            if d.get("niveau") in ("quete", "etape", "moment") and ident in self.renvois:
+                va(d, ident, [])
+        def peut_preceder(a, b):
+            """La quête a peut-elle se jouer avant la quête b ?"""
+            return a != b and (self.hors_fil(a) or self.hors_fil(b) or self.r(a) < self.r(b))
+        for p, l in sorted(sorties.items()):
+            for quete, ou, gardee, attente, texte, source in l:
+                avant = [x for x in l if peut_preceder(x[0], quete) and not ((x[0], p) in de_reference and (quete, p) in de_reference)]
+                if not avant or gardee:
+                    continue
+                dit = "%s : %s peut déjà être sortie du ballot (%s)" % (texte, p, avant[0][4])
+                if attente:
+                    self.note(dit + " ; en attente de la demande " + attente)
+                elif ou == "reg.economie":
+                    self.defaut("B", ou, dit + " : dire ce qui se passe alors (« si_peau_sortie »)")
+                else:
+                    self.defaut("B", ou, dit + " : garder l'effet par la condition {\"peau\": \"%s\", \"est\": \"au_ballot\"}, ou écrire la variante" % p)
+        for p, quete, ident, garde in usages:
+            avant = [x for x in sorties.get(p, []) if peut_preceder(x[0], quete)]
+            if avant and not garde:
+                dit = "%s est montrée ou changée ici alors qu'elle peut être sortie du ballot (%s) : condition « est au_ballot », ou variante" % (p, avant[0][4])
+                hors_reference = [x for x in avant if (x[0], p) not in de_reference]
+                if hors_reference:
+                    self.defaut("B", ident, dit.replace(avant[0][4], hors_reference[0][4]))
+                else:
+                    self.avis.append("B  %s : %s" % (ident, dit))
+        self.sorties_peaux = sorties
+
+    def ballot_tableau(self):
+        """Les deux chemins de référence, et la fourchette qu'ouvrent les mouvements facultatifs (hors du fil)."""
+        reg = self.h.fiches["reg.economie"]["contenu"]
+        for ch in reg["chemins"]:
+            print("Chemin %s : départ %d courantes, %d années ; %s" % (ch["id"], reg["depart"]["courantes"], reg["depart"]["annees"],
+                  " ; ".join("%s %d / %d" % (a["fin_de"], a["courantes"], a["annees"]) for a in ch["attendu"])))
+        sur_chemin = {pas["sequence"] for ch in reg["chemins"] for pas in ch["pas"]}
+        lignes, moins, plus, ans = [], 0, 0, 0
+        for source, table in (("registre", self.mouv), ("demande", self.mouv_dem)):
+            for (seq, ident), m in sorted(table.items()):
+                if self.hors_fil(seq) and seq not in sur_chemin:
+                    lignes.append("  %-22s %-18s %+3d courantes %+2d années  %-9s %s" % (seq, ident, m["courantes"], m["annees"], source, " ".join(m.get("peaux", []))))
+                    moins, plus, ans = moins + min(m["courantes"], 0), plus + max(m["courantes"], 0), ans + min(m["annees"], 0)
+        print("Mouvements facultatifs (quêtes hors du fil ; jamais comptés dans les deux chemins) : %d" % len(lignes))
+        for l in lignes:
+            print(l)
+        print("Fourchette hors du fil : de %+d à %+d peaux courantes, jusqu'à %d années sorties, si le joueur prend tout d'un côté ou de l'autre." % (moins, plus, -ans))
+        for ch in reg["chemins"]:
+            fin = ch["attendu"][-1]
+            print("  %s, fin de %s : %d courantes et %d années sans rien de facultatif ; avec tout : de %d à %d courantes, de %d à %d années" % (
+                ch["id"], fin["fin_de"], fin["courantes"], fin["annees"], max(fin["courantes"] + moins, 0), fin["courantes"] + plus, max(fin["annees"] + ans, 0), fin["annees"]))
+        print("Un coût facultatif ne s'impose jamais : la quête le propose seulement si le ballot le permet (courantes suffisantes, année encore au ballot).")
+        for p, l in sorted(self.sorties_peaux.items()):
+            if len(l) > 1:
+                print("  %s peut sortir en : %s" % (p, " ; ".join(x[0] for x in l)))
 
     # ------------------------------------------------------------------ E : enfants, limites du jeu
     def limites(self):
@@ -1123,7 +1278,7 @@ class Controle:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("commande", nargs="?", default="tout", choices=["tout", "tableau", "budget", "questions", "demandes"])
+    p.add_argument("commande", nargs="?", default="tout", choices=["tout", "tableau", "budget", "ballot", "questions", "demandes"])
     p.add_argument("--histoire", default="dernieres_peaux")
     p.add_argument("--sans-avis", action="store_true", help="ne pas afficher les avis de budget")
     a = p.parse_args()
@@ -1138,6 +1293,8 @@ def main():
         c.durees(afficher=True)
         for x in c.avis:
             print("avis  " + x)
+    elif a.commande == "ballot":
+        c.ballot_tableau()
     elif a.commande == "questions":
         for q in c.questions.values():
             if q["etat"] == "ouverte":

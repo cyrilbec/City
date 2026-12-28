@@ -349,7 +349,8 @@
       "id": "grain",
       "quoi": "l'année du dessus prend l'eau de mer",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "perdue"
      }
     ]
    },
@@ -360,7 +361,8 @@
       "id": "vol",
       "quoi": "{earl_cobb.famille} emporte les quatre qui tiennent",
       "courantes": 0,
-      "annees": -4
+      "annees": -4,
+      "sort": "volee"
      }
     ]
    },
@@ -399,7 +401,8 @@
       "id": "ardoise_annee",
       "quoi": "l'ardoise des {toby_harlan.famille}, payée d'une année",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "vendue"
      }
     ]
    },
@@ -410,19 +413,22 @@
       "id": "sac_annee",
       "quoi": "le sac de vivres : une année donnée",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "donnee"
      },
      {
       "id": "yoder_rancon",
       "quoi": "la rançon des chevaux chez {dutch_yoder.famille}",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "donnee"
      },
      {
       "id": "doublure",
       "quoi": "une année coupée en doublure",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "perdue"
      }
     ]
    },
@@ -439,7 +445,8 @@
       "id": "redjack_annee",
       "quoi": "pantalon et brodequins, faute de courant",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "vendue"
      }
     ]
    },
@@ -450,7 +457,8 @@
       "id": "kranz_mackinaw",
       "quoi": "le lynx de {g:annee-3} rendu contre le mackinaw",
       "courantes": 0,
-      "annees": 1
+      "annees": 1,
+      "sort": "rendue"
      }
     ]
    },
@@ -461,13 +469,15 @@
       "id": "arche_tout",
       "quoi": "N4 : il reprend les trois années du bât",
       "courantes": 0,
-      "annees": 3
+      "annees": 3,
+      "sort": "rendue"
      },
      {
       "id": "arche_parler",
       "quoi": "N4 « parler » : {earl_cobb.famille} en rend deux",
       "courantes": 0,
-      "annees": 2
+      "annees": 2,
+      "sort": "rendue"
      }
     ]
    },
@@ -478,7 +488,8 @@
       "id": "bac_skiff_annee",
       "quoi": "le premier bac, payé d'une année",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "vendue"
      }
     ]
    },
@@ -501,13 +512,15 @@
       "id": "mites_3",
       "quoi": "trois années mangées, ballot soigné",
       "courantes": 0,
-      "annees": -3
+      "annees": -3,
+      "sort": "perdue"
      },
      {
       "id": "mites_6",
       "quoi": "six années mangées, ballot négligé",
       "courantes": 0,
-      "annees": -6
+      "annees": -6,
+      "sort": "perdue"
      }
     ]
    },
@@ -535,7 +548,8 @@
       "id": "bac_annee",
       "quoi": "le bac {de lieu:z00_bourg_du_bac}, payé d'une année",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "vendue"
      }
     ]
    },
@@ -546,7 +560,8 @@
       "id": "ville_annee",
       "quoi": "la ville : une année",
       "courantes": 0,
-      "annees": -1
+      "annees": -1,
+      "sort": "vendue"
      },
      {
       "id": "lougre",

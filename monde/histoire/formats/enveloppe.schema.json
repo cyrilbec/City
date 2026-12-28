@@ -505,7 +505,7 @@
    }
   },
   "condition": {
-   "description": "Une condition : une seule clé parmi var, vivant, mort, fait, pas_fait, sait, tous, un, non.",
+   "description": "Une condition : une seule clé parmi var, vivant, mort, fait, pas_fait, sait, tous, un, non ; ou « peau » avec « est » pour l'état d'une année étiquetée.",
    "oneOf": [
     {
      "type": "object",
@@ -637,11 +637,39 @@
        "$ref": "enveloppe.schema.json#/definitions/condition"
       }
      }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "peau",
+      "est"
+     ],
+     "properties": {
+      "peau": {
+       "$ref": "enveloppe.schema.json#/definitions/objet"
+      },
+      "est": {
+       "anyOf": [
+        {
+         "$ref": "enveloppe.schema.json#/definitions/etat_peau"
+        },
+        {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/etat_peau"
+         },
+         "minItems": 1
+        }
+       ],
+       "description": "l'état, ou l'un des états ; « au_ballot » est vrai aussi d'une peau rendue"
+      }
+     }
     }
    ]
   },
   "effet": {
-   "description": "Un effet : une seule clé d'action (ecrit, ajoute, tue, apprend, objet), et « si » pour le conditionner.",
+   "description": "Un effet : une seule clé d'action (ecrit, ajoute, tue, apprend, objet, peau), et « si » pour le conditionner. Sur le ballot : « ajoute » ballot.courantes ou ballot.annees, avec « quoi » = identifiant du mouvement ; pour une année étiquetée, y joindre un effet « peau ».",
    "oneOf": [
     {
      "type": "object",
@@ -738,8 +766,51 @@
        "$ref": "enveloppe.schema.json#/definitions/condition"
       }
      }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "peau",
+      "devient"
+     ],
+     "properties": {
+      "peau": {
+       "$ref": "enveloppe.schema.json#/definitions/objet"
+      },
+      "devient": {
+       "$ref": "enveloppe.schema.json#/definitions/etat_peau"
+      },
+      "a": {
+       "$ref": "enveloppe.schema.json#/definitions/perso",
+       "description": "à qui elle va, ou qui la prend"
+      },
+      "ou": {
+       "$ref": "enveloppe.schema.json#/definitions/lieu",
+       "description": "où cela se passe, si ce n'est pas le lieu du nœud"
+      },
+      "mouvement": {
+       "$ref": "enveloppe.schema.json#/definitions/cle",
+       "description": "le mouvement du registre de l'économie (ou d'une demande ouverte) dont cette sortie fait partie"
+      },
+      "si": {
+       "$ref": "enveloppe.schema.json#/definitions/condition"
+      }
+     }
     }
    ]
+  },
+  "etat_peau": {
+   "enum": [
+    "au_ballot",
+    "donnee",
+    "vendue",
+    "volee",
+    "brulee",
+    "perdue",
+    "rendue"
+   ],
+   "description": "État d'une année étiquetée. « au_ballot » au départ ; « rendue » : revenue au ballot après en être sortie ; les cinq autres : sortie du ballot."
   }
  }
 }

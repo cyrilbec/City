@@ -118,6 +118,44 @@ une référence. **Qui écrit un passage qui tient à un nom le marque** :
 `"tient_au_nom": [{"ref": "abel.surnom", "passage": "<extrait exact>", "pourquoi": "…"}]`. La réplique au révérend,
 quand le lot ch5 l'écrira, en est le cas type.
 
+## Le ballot : prix en peaux, état de chaque année
+
+**Un prix en peaux s'écrit dans la fiche, tout de suite.** L'effet cite un mouvement par son identifiant (`quoi`).
+Le mouvement est au registre de l'économie, ou dans une demande « economie » ouverte du lot (même forme que le
+registre : `{"sequence", "mouvements": [{"id", "quoi", "courantes", "annees"}]}`) ; le contrôle l'accepte alors comme
+« en attente » (note) et vérifie que le nombre est celui du mouvement.
+
+```json
+{"id": "volante", "effets": [{"ecrit": "mb_passerelle", "valeur": "volante"},
+                             {"ajoute": "ballot.courantes", "de": -1, "quoi": "corde"}]}
+```
+
+**Chaque année étiquetée a un état** : `au_ballot` (départ), puis `donnee`, `vendue`, `volee`, `brulee`, `perdue`,
+ou `rendue` (revenue au ballot). Une condition le lit, un effet l'écrit, sur la peau désignée par son identifiant :
+
+```json
+{"id": "castor", "si": {"peau": "peau_1906", "est": "au_ballot"},
+ "effets": [{"ajoute": "ballot.annees", "de": -1, "quoi": "castor_donne"},
+            {"peau": "peau_1906", "devient": "donnee", "a": "fille_rudd", "mouvement": "castor_donne"}]}
+```
+
+- `"est"` prend un état ou une liste ; « au_ballot » est vrai aussi d'une peau rendue. L'effet peut dire `a` (à qui),
+  `ou` (où) et `mouvement`. Le mouvement qui sort une année nomme ses `peaux` et leur `sort`.
+- **Une année ne sort qu'une fois.** Si une autre quête peut l'avoir sortie avant (une quête hors du fil peut se
+  jouer à tout moment), l'effet doit être gardé par la condition « est au_ballot » (sur l'effet, l'issue ou le nœud),
+  et la fiche dit la variante. Côté registre, le mouvement d'un chemin qui nomme cette année dit `si_peau_sortie` :
+  ce qui se passe si elle n'y est plus. Qui n'écrit pas le registre le demande par une demande « suite » vers la
+  séquence : le défaut devient une note tant qu'elle est ouverte.
+- **Le compte.** Les deux chemins de la bible (économe, dépensier) restent vérifiés tels quels : aucun mouvement de
+  quête hors du fil n'y entre. Ces mouvements facultatifs forment une fourchette en plus, que montre
+  `python tools/histoire_controle.py ballot` (par quête, puis le total, et les années qui peuvent sortir à deux
+  endroits). Un coût facultatif ne s'impose jamais : la quête ne le propose que si le ballot le permet.
+
+**Fiche courte d'une quête** : `etapes_prevues` (`[{"titre", "quoi"}]`, dans l'ordre, tant que les étapes n'ont pas
+leurs fichiers) et `dilemme` (ce que le joueur choisit et ce que chaque côté coûte) ont leurs champs.
+**Un personnage, un lieu ou un objet seulement demandé se cite déjà** par `{son_id}` ou `{lieu:son_id}` : le nom est
+lu dans la demande ouverte. Le contrôle ne réclame la référence dans les textes qu'une fois l'entrée au registre.
+
 ## Ce qu'on ne recopie jamais
 
 - **Ce que `monde/` décrit déjà** (lieux, matières, saison, bêtes, catalogue) : on cite l'identifiant. Une fiche de lieu ne
@@ -155,6 +193,7 @@ python tools/histoire_controle.py          # code 1 au moindre défaut ; les avi
 python tools/structure.py                  # le reste de monde/
 python tools/histoire_controle.py tableau  # avancement par sorte, par chapitre, par passe ; voix écrites
 python tools/histoire_controle.py budget   # heures de jeu écrites et visées
+python tools/histoire_controle.py ballot   # chemins de référence, mouvements facultatifs, fourchette
 python tools/histoire_controle.py questions
 python tools/histoire_controle.py demandes
 python tools/histoire_texte.py convertir   # doit répondre « 0 chaînes à convertir »
@@ -176,7 +215,7 @@ Chaque défaut porte une lettre.
 | S | personne ne sait avant d'avoir appris ; la fiche d'un personnage dit ce que dit le registre des savoirs |
 | P | chaque préparation a sa pose et son paiement, dans cet ordre, et les fichiers disent ce que dit le registre |
 | H, O, R | le fichier d'une séquence dit ce que dit sa ligne du registre, et écrit les variables annoncées |
-| B | le compte du ballot se rejoue le long des deux chemins de la bible et tombe sur les chiffres attendus |
+| B | le compte du ballot se rejoue le long des deux chemins de la bible et tombe sur les chiffres attendus ; un effet sur le ballot cite un mouvement du registre ou d'une demande ouverte, pour le même nombre ; une année étiquetée ne sort pas deux fois sans garde ni variante |
 | E | aucun enfant dans un nœud marqué violent ; mots des limites du jeu (alarme lexicale) |
 | C | séquence filmée : deux personnages au plus, plans numérotés, durées, toutes les répliques placées ; dialogue : toute réplique atteignable ; automates : états existants ; script : déclencheurs et variables déclarés, issues existantes |
 | X | une contrainte citée porte jusqu'au nœud qui la cite |

@@ -113,6 +113,22 @@
         "reste_courantes": {
          "type": "integer",
          "description": "le mouvement emporte tout le courant sauf ce nombre de peaux"
+        },
+        "sort": {
+         "$ref": "enveloppe.schema.json#/definitions/etat_peau",
+         "description": "ce que deviennent les années que le mouvement fait sortir ou rentrer"
+        },
+        "peaux": {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/objet"
+         },
+         "description": "les années étiquetées que le mouvement désigne, quand il les désigne (hors des chemins de référence, qui les nomment dans leurs pas)"
+        },
+        "si_peau_sortie": {
+         "type": "string",
+         "minLength": 1,
+         "description": "ce qui se passe si une année que le mouvement désigne n'est plus au ballot (donnée dans une quête, par exemple) : laquelle la remplace, ou que rien ne se passe"
         }
        }
       }

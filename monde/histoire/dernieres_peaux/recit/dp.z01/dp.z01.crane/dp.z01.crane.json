@@ -134,6 +134,7 @@
   "numero": "—",
   "obligation": "libre",
   "objectif_joueur": "(à l'arrivée)",
+  "dilemme": "Passer au large d'un homme qui tire, ou reprendre la bête d'un autre ; la reprendre par ruse coûte du temps et une balle dans le bât, la reprendre de force réveille ses mains.",
   "declencheur": {
    "sorte": "arrivee",
    "lieu": "z01_telepherique_minerai",

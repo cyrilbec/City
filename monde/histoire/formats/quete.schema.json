@@ -353,6 +353,48 @@
     "$ref": "enveloppe.schema.json#/definitions/identifiant"
    },
    "description": "fiches de système dont la quête se sert"
+  },
+  "etapes_prevues": {
+   "type": "array",
+   "description": "fiche courte : les étapes prévues, dans l'ordre, avant qu'elles aient leurs fichiers ; à retirer quand « enfants » les porte",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "titre",
+     "quoi"
+    ],
+    "properties": {
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "sorte_de_moment": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "jeu",
+        "script",
+        "sequence_filmee",
+        "dialogue",
+        "comportement"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "dilemme": {
+   "type": "string",
+   "minLength": 1,
+   "description": "en une ou deux phrases : ce que le joueur doit choisir, et ce que chaque côté lui coûte"
   }
  }
 }

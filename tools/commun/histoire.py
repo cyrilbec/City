@@ -182,6 +182,7 @@ class Noms:
             return {e["id"]: e for e in (f.get("contenu") or {}).get("entrees", []) if isinstance(e, dict) and "id" in e}
         self.globales, self.persos, self.lieux, self.objets = entrees("globales"), entrees("personnages"), entrees("lieux"), entrees("objets")
         self.defauts = []             # (fichier, message)
+        self.demandes = set()         # identifiants connus seulement par une demande ouverte
         self.ou = "?"
         self._pile = []
 
@@ -353,6 +354,14 @@ class Histoire:
         # Les fichiers tels qu'écrits (références non résolues) restent dans « brut » ; « fiches » est le texte résolu.
         self.brut, self.demandes_brut = self.fiches, self.demandes
         self.noms = Noms(self.brut)
+        # Un personnage, un lieu ou un objet seulement demandé se cite déjà par {x} : son nom est lu dans la demande ouverte.
+        for d in self.demandes_brut.values():
+            for q in d.get("demandes", []) if isinstance(d, dict) else []:
+                e = q.get("entree") if isinstance(q, dict) else None
+                table = {"personnages": self.noms.persos, "lieux": self.noms.lieux, "objets": self.noms.objets}.get(q.get("registre")) if isinstance(q, dict) else None
+                if table is not None and q.get("etat") == "ouverte" and isinstance(e, dict) and isinstance(e.get("id"), str) and "nom" in e and e["id"] not in table:
+                    table[e["id"]] = e
+                    self.noms.demandes.add(e["id"])
         self.fiches = {i: self.noms.tout(d, i) for i, d in self.brut.items()}
         self.demandes = {l: self.noms.tout(d, "demandes/" + l) for l, d in self.demandes_brut.items()}
 
@@ -388,6 +397,8 @@ def jetons(h):
         if isinstance(texte, str) and len(texte) >= 3 and "⟦" not in texte:
             res.setdefault(texte, []).append((ref, qui))
     for i, e in n.persos.items():
+        if i in n.demandes:
+            continue      # nom pas encore au registre : on ne le réclame pas dans les textes
         try:
             prenom, famille = n._champ(n.persos, i, "prenom"), n._champ(n.persos, i, "famille")
             nom, court = n._champ(n.persos, i, "nom"), n._champ(n.persos, i, "court")
@@ -407,6 +418,8 @@ def jetons(h):
         for k, x in enumerate(surnoms):
             pose(x, "%s.surnom.%d" % (i, k + 1) if k else i + ".surnom", i)
     for i, e in n.lieux.items():
+        if i in n.demandes:
+            continue      # nom pas encore au registre : on ne le réclame pas dans les textes
         try:
             nom, court = n._champ(n.lieux, i, "nom"), n._champ(n.lieux, i, "court")
         except KeyError:
