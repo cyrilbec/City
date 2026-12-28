@@ -42,7 +42,7 @@ Les binaires du secteur (`lac_aux_corbeaux/`, positions de la forêt, ignorés d
 - Menu « Se déplacer » : trois lieux « Monts de la Brume » (départ, lac, Rocher du Guetteur).
 - Retour : « E » près de la camionnette du départ des sentiers.
 - Essai automatique de l'aller-retour : `python tools/montagne_essai.py aller --aller`.
-- Les trois lieux du menu (`VCMenuSousSysteme.cpp`) portent une altitude en dur : la revoir si le relief change, sinon Camille arrive sous terre.
+- Les trois lieux du menu (`VCMenuSousSysteme.cpp`) portent une altitude en dur : la revoir si le relief change, sinon le joueur arrive sous terre.
 - Le temps choisi au menu vaut aussi en montagne : avec « Brouillard », on n'y voit rien des crêtes.
 
 Touches : T change d'heure (6 h 36, 9 h 18, 13 h, 16 h 30, 18 h 15, 19 h, 22 h) ; console `vc.montagne.heure H`, `vc.montagne.expo IL`, `vc.montagne.lot <préfixe> <vis|rt|ombre|vent> <0|1>` (couper une famille de copies pour mesurer ce qu'elle coûte).

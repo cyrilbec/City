@@ -1,4 +1,4 @@
-// Ce que partagent les scènes de rencontre : la classe de base et ses outils (personnages, animaux, accessoires, sons, caméra, Camille).
+// Ce que partagent les scènes de rencontre : la classe de base et ses outils (personnages, animaux, accessoires, sons, caméra, le joueur).
 #pragma once
 
 #include "CoreMinimal.h"
@@ -42,8 +42,8 @@ struct FVCAnimal
 	bool Valide() const { return C.IsValid() && A.IsValid(); }
 };
 
-/** Ce que la scène demande à Camille (monde). */
-struct FVCCamille
+/** Ce que la scène demande au joueur (monde). */
+struct FVCJoueur
 {
 	float Descente = 0.f, Genou = 0.f, Penche = 0.f;
 	FVector Regard = FVector::ZeroVector;
@@ -66,16 +66,16 @@ struct FVCRencontre : public TSharedFromThis<FVCRencontre>
 	TSharedPtr<FJsonObject> Cfg;
 	UVCRencontres* S = nullptr;
 	bool bMontee = false;
-	int32 Phase = 0;                             // 0 rien ; 1 Camille rejoint sa place ; 2 scène ; 3 sortie
+	int32 Phase = 0;                             // 0 rien ; 1 le joueur rejoint sa place ; 2 scène ; 3 sortie
 	float T = 0.f, TPhase = 0.f;
 
 	// ---- à écrire par chaque scène
 	virtual void Monter() {}
 	virtual void Demonter();
 	virtual void Veiller(float Dt) {}                            // personne ne joue : vie propre
-	/** Invite si Camille (en P) peut commencer, vide sinon. */
+	/** Invite si le joueur (en P) peut commencer, vide sinon. */
 	virtual FString Proposer(const FVector& P) { return FString(); }
-	/** Place et sens où Camille doit se mettre avant de commencer. */
+	/** Place et sens où le joueur doit se mettre avant de commencer. */
 	virtual void Place(FVector& P, float& C) { P = Lieu; C = Cap; }
 	virtual void Debut() {}
 	virtual void Jouer(float Dt) {}                              // Phase 2
@@ -89,16 +89,16 @@ struct FVCRencontre : public TSharedFromThis<FVCRencontre>
 	void Arreter();                                              // F ou marche : passe à la sortie
 	bool Avancer(float Dt);                                      // faux quand la rencontre est terminée
 
-	// Camille
-	FVCCamille Cam;
+	// Le joueur
+	FVCJoueur Cam;
 	ACharacter* Perso = nullptr;
 	APlayerController* PC = nullptr;
 	UVCInteractionSousSysteme* In = nullptr;
 	float DemiCapsule = 90.f;
-	FVector SolCamille() const;                                  // sous ses pieds
-	FVector AvantCamille() const;
-	FVector OsCamille(const TCHAR* Os) const;
-	/** Plante Camille en place sans approche (assise). */
+	FVector SolJoueur() const;                                  // sous ses pieds
+	FVector AvantJoueur() const;
+	FVector OsJoueur(const TCHAR* Os) const;
+	/** Plante le joueur en place sans approche (assis). */
 	bool bAssise = false;
 
 	// monde
@@ -141,12 +141,12 @@ struct FVCRencontre : public TSharedFromThis<FVCRencontre>
 
 protected:
 	void TickApproche(float Dt);
-	void AppliquerCamille(float Dt);
-	FVCGeste LisseG;                              // retouches lissées du mannequin de Camille
+	void AppliquerJoueur(float Dt);
+	FVCGeste LisseG;                              // retouches lissées du mannequin du joueur
 	float PoidsBras[2] = { 0.f, 0.f };
 	FVector MainLisse[2] = { FVector::ZeroVector, FVector::ZeroVector };
 	float Estompe = 1.f;                          // 1 pendant la scène, redescend à la sortie
-	TWeakObjectPtr<UVCGesteAnim> AnimCamille;
+	TWeakObjectPtr<UVCGesteAnim> AnimJoueur;
 	UAnimSequence* Repos = nullptr;
 };
 

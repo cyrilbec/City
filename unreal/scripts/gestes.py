@@ -1,4 +1,4 @@
-"""Gestes de conversation Rocketbox (chantier M8) : import pour les passants, transfert sur le mannequin UEFN pour Camille.
+"""Gestes de conversation Rocketbox (chantier M8) : import pour les passants, transfert sur le mannequin UEFN pour le joueur.
 
 Les 109 clips de `assets/people/gestes/` sont d'abord recalés et exportés par Blender avec les autres clips des passants :
     blender -b --factory-startup -P tools/export_passants.py -- out/vieux_carre/passants --ajouter
@@ -6,14 +6,14 @@ Les 109 clips de `assets/people/gestes/` sont d'abord recalés et exportés par 
 (vérifiée par `python tools/verifie_gestes.py`).
 
 Sous-étapes, `VC_GESTES=a,b,c` (défaut `explorer`, qui ne modifie rien) :
-  explorer    écrit dans le journal ce qui manque : clips à importer, rig, retargeter, clips de Camille
+  explorer    écrit dans le journal ce qui manque : clips à importer, rig, retargeter, clips du joueur
   importer    importe dans /Game/Passants/Animations/<F|M>/A_<F|M>_<clip> les gestes absents (fonctions de foule.py, même réglages,
               piste `root` corrigée) ; rien d'autre de la foule n'est touché
   retarget    /Game/Camille/Gestes/IK_Rocketbox_F, IK_UEFN_Gestes et RTG_Rocketbox_UEFN, générés par le moteur
-              (personnage Rocketbox de référence -> SKM_UEFN_Mannequin, qui porte le motion matching de Camille)
+              (personnage Rocketbox de référence -> SKM_UEFN_Mannequin, qui porte le motion matching du joueur)
   transferer  copie transférée de chaque geste F vers /Game/Camille/Gestes/A_C_<clip> (IKRetargetBatchOperation)
 
-Camille ne joue rien tant que le slot de gestes n'est pas ajouté à ABP_Moteur (haut du corps, voir docs/UNREAL.md, M8).
+Le joueur ne joue rien tant que le slot de gestes n'est pas ajouté à ABP_Moteur (haut du corps, voir docs/UNREAL.md, M8).
 
 Lancement (sans interface ; verrou `verrou_ue` gardé pendant toute la commande, une seule session Unreal) :
     UnrealEditor-Cmd.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject -run=pythonscript
@@ -57,7 +57,7 @@ def chemin_passant(g, c):
     return f"{foule.P}/Animations/{g}/A_{g}_{c}"
 
 
-def chemin_camille(c):
+def chemin_joueur(c):
     return f"{DOSSIER}/A_C_{c}"
 
 
@@ -74,8 +74,8 @@ def explorer(inv):
         log(f"passants {g} : {len(inv['clips'][g])} gestes exportés, {len(manque)} à importer", manque[:8])
     log("maillage de référence F :", bool(maillage_reference(inv)), "; mannequin UEFN :", EAL.does_asset_exist(SKM_UEFN))
     log("retargeter :", EAL.does_asset_exist(RTG))
-    manque = [c for c in inv["clips"]["F"] if not EAL.does_asset_exist(chemin_camille(c))]
-    log(f"Camille : {len(manque)} gestes à transférer")
+    manque = [c for c in inv["clips"]["F"] if not EAL.does_asset_exist(chemin_joueur(c))]
+    log(f"le joueur : {len(manque)} gestes à transférer")
 
 
 def importer(inv):
@@ -122,7 +122,7 @@ def transferer(inv):
     if rtg is None:
         raise RuntimeError("retargeter absent : lancer la sous-étape retarget")
     src, dst = maillage_reference(inv), unreal.load_asset(SKM_UEFN)
-    a_faire = [c for c in inv["clips"]["F"] if FORCE or not EAL.does_asset_exist(chemin_camille(c))]
+    a_faire = [c for c in inv["clips"]["F"] if FORCE or not EAL.does_asset_exist(chemin_joueur(c))]
     a_faire = [c for c in a_faire if EAL.does_asset_exist(chemin_passant("F", c))]
     if not a_faire:
         log("rien à transférer")
@@ -141,7 +141,7 @@ def transferer(inv):
             EAL.rename_asset(p, cible)
         EAL.save_asset(cible)
         n += 1
-    log(f"Camille : {n} gestes transférés dans {DOSSIER}")
+    log(f"le joueur : {n} gestes transférés dans {DOSSIER}")
 
 
 def main():

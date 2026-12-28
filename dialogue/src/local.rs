@@ -711,7 +711,7 @@ impl CerveauLocal {
             .chain(echanges.iter().map(|m| {
                 (
                     match m.role {
-                        Role::Camille => "user",
+                        Role::Joueur => "user",
                         Role::Personnage => "assistant",
                     },
                     m.texte.as_str(),
@@ -1221,7 +1221,7 @@ mod tests {
     fn squelette_des_grammaires() {
         let r = crate::moteur::grammaire_reponse(&["a"]);
         let os = squelette(&r).unwrap();
-        assert_eq!(os.first().unwrap(), r#"{"camille": "#);
+        assert_eq!(os.first().unwrap(), r#"{"joueur": "#);
         assert_eq!(os[1], r#", "emotion": "#);
         assert_eq!(os.last().unwrap(), "}");
         assert_eq!(os.len(), 8);
@@ -1231,8 +1231,8 @@ mod tests {
 
     #[test]
     fn texte_d_une_reponse_incomplete() {
-        assert_eq!(texte_partiel(r#"{"camille": "aimable", "emotion": "#), (String::new(), false));
-        assert_eq!(texte_partiel(r#"{"camille": "aimable", "revele": [], "texte": "Bonjour, ch"#), ("Bonjour, ch".into(), false));
+        assert_eq!(texte_partiel(r#"{"joueur": "aimable", "emotion": "#), (String::new(), false));
+        assert_eq!(texte_partiel(r#"{"joueur": "aimable", "revele": [], "texte": "Bonjour, ch"#), ("Bonjour, ch".into(), false));
         assert_eq!(
             texte_partiel(r#"{"texte": "Il a dit \"non\".", "refus": false"#),
             ("Il a dit \"non\".".into(), true)

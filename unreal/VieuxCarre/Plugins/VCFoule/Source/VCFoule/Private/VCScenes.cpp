@@ -442,7 +442,7 @@ void FVCScenes::Programme(FScene& S, FMembre& O, const FProgramme& P, double T, 
 		if (!bVoulu && O.bApplaudit) { O.bApplaudit = false; O.Fin = 0.001; }
 		if (O.bApplaudit) return;
 	}
-	// un signe à Camille qui passe en bas ou devant
+	// un signe au joueur qui passe en bas ou devant
 	if (!P.Salut.IsNone() && Vue.bPion && T >= O.SalutPret)
 	{
 		const FVector D = Vue.Pion - O.Pos;
@@ -506,7 +506,7 @@ void FVCScenes::Tetes(FScene& S, int32 k, const FProgramme& P, double T, const F
 		else if (P.Tete == Sc && S.bVise && O.R.FRand() < 0.8f) O.Regard = S.Vise;
 		else if (P.Tete == Rue || P.Tete == VoisinsRue)
 		{
-			// la rue en contrebas ; Camille si elle est là
+			// la rue en contrebas ; le joueur s'il est là
 			const double D = Vue.bPion ? FVector::Dist2D(Vue.Pion, O.Pos) : 1e9;
 			if (D < 1800.0 && O.R.FRand() < 0.35f) O.Regard = Vue.Pion + FVector(0, 0, 60);
 			else O.Regard = O.Pos + Av * O.R.FRandRange(500.f, 900.f) + Dr * O.R.FRandRange(-1100.f, 1100.f) + FVector(0, 0, S.bSol ? 150 : -250);
@@ -552,11 +552,11 @@ void FVCScenes::TickScene(FScene& S, double Dt, double T, const FVCScenesVue& Vu
 	const bool bMobile = S.Periode > 0.0;
 	if (bMobile)
 	{
-		// quelqu'un devant un marcheur de la scène : toute la scène attend (au plus 6 s pour un passant, qui sait s'écarter ; Camille, tant qu'elle est là)
-		bool bBloque = false, bCamille = false, bSortie = false;
+		// quelqu'un devant un marcheur de la scène : toute la scène attend (au plus 6 s pour un passant, qui sait s'écarter ; le joueur, tant qu'il est là)
+		bool bBloque = false, bJoueur = false, bSortie = false;
 		for (FMembre& O : S.M)
 		{
-			if (Vue.Parle && O.Acteur.Get() == Vue.Parle) { bBloque = bCamille = true; break; }      // en conversation : les autres l'attendent
+			if (Vue.Parle && O.Acteur.Get() == Vue.Parle) { bBloque = bJoueur = true; break; }      // en conversation : les autres l'attendent
 			int32 i;
 			const double t = FMath::Fmod(S.T + O.Decale, S.Periode);
 			const FEtape& E = EtapeA(O, t, i);
@@ -571,11 +571,11 @@ void FVCScenes::TickScene(FScene& S, double Dt, double T, const FVCScenesVue& Vu
 				const double Le = FVector2D::DotProduct(R, Di);
 				return Le > 5.0 && Le < Lo && FMath::Abs(FVector2D::CrossProduct(Di, R)) < La;
 			};
-			if (Vue.bPion && FMath::Abs(Vue.Pion.Z - P.Z) < 250.0 && Devant(FVector2D(Vue.Pion.X, Vue.Pion.Y), 135.0, 62.0)) { bBloque = bCamille = true; break; }
+			if (Vue.bPion && FMath::Abs(Vue.Pion.Z - P.Z) < 250.0 && Devant(FVector2D(Vue.Pion.X, Vue.Pion.Y), 135.0, 62.0)) { bBloque = bJoueur = true; break; }
 			if (S.Ignore <= 0.0) for (const FVCMetierEntite& G : Gens) if (Devant(G.Pos, 105.0, 50.0)) { bBloque = true; break; }
 		}
 		S.Ignore -= Dt;
-		if (bBloque && !bCamille) { S.Bloque += Dt; if (S.Bloque > 6.0) { S.Bloque = 0.0; S.Ignore = 3.0; } }
+		if (bBloque && !bJoueur) { S.Bloque += Dt; if (S.Bloque > 6.0) { S.Bloque = 0.0; S.Ignore = 3.0; } }
 		else S.Bloque = 0.0;
 		if (bBloque || bSortie) ++NbAttentes;
 		S.Allure = FMath::FInterpConstantTo(S.Allure, (bBloque || bSortie) ? 0.f : 1.f, (float)Dt, bBloque ? 3.5f : 1.6f);

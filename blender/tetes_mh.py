@@ -33,7 +33,7 @@ def noms():
     return sorted(p.parent.name for p in MH.glob("*/fiche.json") if p.parent.name != "coiffures")
 
 
-# Personnages inventés d'Epic (MetaHuman Creator Core Data) ; Celeste et Vivian, dont Camille est tirée, ne sont pas données à la foule.
+# Personnages inventés d'Epic (MetaHuman Creator Core Data) ; Celeste et Vivian, dont l'ancienne héroïne est tirée, ne sont pas données à la foule.
 FEMMES = ("Ada", "Aera", "Asha", "Etta", "Grace", "Jelena", "Lani", "Sook-ja", "Sunita", "Tuya", "Zuri")
 HOMMES = ("Aoi", "Bo", "Bruce", "Cameron", "Dominic", "Isaiah", "Jorge", "Kelvin", "Lorenzo", "Mateo", "Mikel", "Omari", "Orlando", "Trey", "Victor", "Walter")
 COIFFES_F = ("Hair_L_MessyClumps", "Hair_L_Straight", "Hair_M_BobBangs", "Hair_M_BobCurly", "Hair_M_BobMessy", "Hair_M_BobStraight", "Hair_S_BobLayered",

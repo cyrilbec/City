@@ -19,10 +19,10 @@ LIGNES = [
     ("Croisement sur un trottoir étroit : ancien", "face_0", 4),
     ("Croisement sur un trottoir étroit : lot 2", "face_1", 4),
     ("Voiture et piéton : lot 2 (freine, s'arrête, repart)", "voiture_1", 4),
-    ("Camille sur la voie : ancien (arrêt net du Blueprint)", "camille_voiture_0", 3),
-    ("Camille sur la voie : lot 2 (ralentit, s'arrête)", "camille_voiture_1", 3),
-    ("Serveur devant Camille : ancien", "serveur_0", 4),
-    ("Serveur devant Camille : lot 2 (s'écarte ou recule)", "serveur_1", 4),
+    ("le joueur sur la voie : ancien (arrêt net du Blueprint)", "joueur_voiture_0", 3),
+    ("le joueur sur la voie : lot 2 (ralentit, s'arrête)", "joueur_voiture_1", 3),
+    ("Serveur devant le joueur : ancien", "serveur_0", 4),
+    ("Serveur devant le joueur : lot 2 (s'écarte ou recule)", "serveur_1", 4),
 ]
 
 
@@ -56,7 +56,7 @@ def main():
         ims = [image(f"lot2_{cle}_{k}") for k in range(n)]
         if any(ims):
             s = seqs.get(cle, {})
-            leg = [c.get("distance_cm") or c.get("dist_camille") or c.get("avant_cm") or c.get("gap_cm") for c in s.get("captures", [])]
+            leg = [c.get("distance_cm") or c.get("dist_joueur") or c.get("avant_cm") or c.get("gap_cm") for c in s.get("captures", [])]
             res = {k: s.get(k) for k in ("distance_min_cm", "debut_ecart_cm", "dist_min_cm", "arret_a_cm", "deceleration_max_cm_s2", "arret", "reculs", "ecart_max") if s.get(k) is not None}
             lignes.append((titre, ims, leg, res))
     bourbon = [image(f"lot2_bourbon_{e}_{k}") for e in ("avant", "apres") for k in range(2)]

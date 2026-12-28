@@ -100,21 +100,21 @@ fn lancer() -> Result<(), String> {
             repliques: &CAUSETTE,
             suite: false,
         },
-        // Mémoire : Camille se présente puis se montre blessante ; deux jours plus tard,
+        // Mémoire : Abel se présente puis se montre blessant ; deux jours plus tard,
         // il se souvient (nom, date, rancune) et la voisine en a entendu parler.
         Scene {
-            titre: "Mémoire 1 : lundi (jour 1), Camille se présente à Earl puis le blesse",
+            titre: "Mémoire 1 : lundi (jour 1), Abel se présente à Earl puis le blesse",
             fiche: fiche_passant(12, "porte", Some("habitant")),
             situation: Situation { jour_de_jeu: 1, lieu: "rue Saint-Pierre, devant sa porte".into(), ..parvis.clone() },
             repliques: &[
-                "Bonjour, je m'appelle Camille, je viens d'arriver.",
+                "Bonjour, je m'appelle Abel, je descends d'en haut.",
                 "Vous avez l'air de vous ennuyer. Vous n'avez rien de mieux à faire de vos journées ?",
                 "Laissez tomber, vous ne servez à rien.",
             ],
             suite: true,
         },
         Scene {
-            titre: "Mémoire 2 : mercredi (jour 3), Camille revient voir Earl",
+            titre: "Mémoire 2 : mercredi (jour 3), Abel revient voir Earl",
             fiche: fiche_passant(12, "porte", Some("habitant")),
             situation: Situation {
                 jour: "mercredi".into(),
@@ -192,7 +192,7 @@ fn lancer() -> Result<(), String> {
         let sauvegarde = s.suite.then(|| dossier.join(format!("{}.json", f.id)));
         let mut conv = Conversation::ouvrir(s.fiche, sauvegarde);
         if preparer {
-            // Comme dans le jeu : la fiche est calculée pendant que Camille s'approche et écrit.
+            // Comme dans le jeu : la fiche est calculée pendant que le joueur s'approche et écrit.
             let t = Instant::now();
             match conv.preparer(&mut cerveau, &s.situation) {
                 Ok(n) => println!("    (préparée : {n} jetons en {:.1} s)", t.elapsed().as_secs_f32()),
@@ -200,7 +200,7 @@ fn lancer() -> Result<(), String> {
             }
         }
         for r in s.repliques {
-            println!("\nCamille : « {r} »");
+            println!("\nAbel : « {r} »");
             let t = Instant::now();
             *debut_tour.lock().unwrap() = Some(t);
             *premier_mot.lock().unwrap() = None;
@@ -224,7 +224,7 @@ fn lancer() -> Result<(), String> {
                             Some(p) => format!("{sec:.1} s, premier mot à {p:.1} s"),
                             None => format!("{sec:.1} s"),
                         },
-                        format!("Camille : {}", tour.camille.libelle()),
+                        format!("Abel : {}", tour.joueur.libelle()),
                     ];
                     if !tour.nouveaux_faits.is_empty() {
                         notes.push(format!("révèle {}", tour.nouveaux_faits.join(", ")));

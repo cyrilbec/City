@@ -13,7 +13,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogVCOiseaux, Log, All);
 
 static TAutoConsoleVariable<int32> CVarOiseaux(TEXT("vc.oiseaux"), 1, TEXT("Oiseaux : 1 trajets vérifiés contre la ville, vitesses et virages bornés, passants évités ; 0 ancienne conduite (lignes droites et cercles), pour comparer."));
-static TAutoConsoleVariable<int32> CVarOiseauxControle(TEXT("vc.oiseaux.controle"), 1, TEXT("Oiseaux : 1 balayages asynchrones des trajets proches de Camille (objets absents de l'export) ; 0 sans."));
+static TAutoConsoleVariable<int32> CVarOiseauxControle(TEXT("vc.oiseaux.controle"), 1, TEXT("Oiseaux : 1 balayages asynchrones des trajets proches du joueur (objets absents de l'export) ; 0 sans."));
 
 namespace
 {
@@ -317,14 +317,14 @@ void FVCOiseaux::Sol(FPigeonVivant& D, int32 i, double Dt, const TArray<FVCOisea
 	const FLieu& L = Lieux[D.Lieu];
 	const FVector2D P(D.P);
 	bool bPart = D.Depart > 0.0 && T >= D.Depart;
-	// ce qui approche : Camille à 3,8 m (5,6 m si elle court), un passant ou une voiture qui va lui passer dessus dans la seconde
+	// ce qui approche : le joueur à 3,8 m (5,6 m s'il court), un passant ou une voiture qui va lui passer dessus dans la seconde
 	for (const FVCOiseauxAgent& G : Agents)
 	{
 		const FVector2D R = P - G.Pos;
 		const double D2 = R.SizeSquared();
 		if (D2 > 800.0 * 800.0) continue;
 		const double Vg = G.Vit.Size(), Dg = FMath::Sqrt(D2);
-		if (G.bCamille)
+		if (G.bJoueur)
 		{
 			if (L.bPerche && L.P.Z > 250.0) continue;                                      // perché au-dessus d'elle : il reste
 			if (Dg < (Vg > 260.0 ? FUITE_COURSE : FUITE)) { bPart = true; D.Menace = G.Pos; break; }
@@ -440,7 +440,7 @@ void FVCOiseaux::Guette(FPigeonVivant& D, const TArray<FVCOiseauxAgent>& Agents)
 		for (const FVCOiseauxAgent& G : Agents)
 		{
 			if (Q.Z - Bas > G.Haut + 30.0) continue;
-			const double R = G.bCamille && X > Tr.L - 100.0 ? 330.0 : G.Rayon + Marge;      // ne se pose pas aux pieds de Camille
+			const double R = G.bJoueur && X > Tr.L - 100.0 ? 330.0 : G.Rayon + Marge;      // ne se pose pas aux pieds du joueur
 			if (FVector2D::DistSquared(G.Pos + G.Vit * Dans, FVector2D(Q)) < R * R) return true;
 		}
 		return false;
@@ -482,7 +482,7 @@ void FVCOiseaux::Vole(FPigeonVivant& D, int32 i, double Dt, const TArray<FVCOise
 			{
 				bool bLibre = true;
 				const FVector2D A(Lieux[D.Lieu].P);
-				for (const FVCOiseauxAgent& G : Agents) bLibre &= FVector2D::DistSquared(G.Pos + G.Vit, A) > FMath::Square(G.bCamille ? 420.0 : G.Rayon + 90.0);
+				for (const FVCOiseauxAgent& G : Agents) bLibre &= FVector2D::DistSquared(G.Pos + G.Vit, A) > FMath::Square(G.bJoueur ? 420.0 : G.Rayon + 90.0);
 				if (bLibre && Lieux[D.Lieu].Qui == i) DemiTour(D, i);
 				else if (D.Attente > 4.0)
 				{
@@ -596,7 +596,7 @@ void FVCOiseaux::Pose(FPigeonVivant& D, FDoubleProperty* PEtat)
 }
 
 // ------------------------------------------------------------------ contrôle en jeu des trajets proches
-void FVCOiseaux::Controle(UWorld* W, const FVector& Camille)
+void FVCOiseaux::Controle(UWorld* W, const FVector& Joueur)
 {
 	for (int32 c = Controles.Num() - 1; c >= 0; --c)
 	{
@@ -621,7 +621,7 @@ void FVCOiseaux::Controle(UWorld* W, const FVector& Camille)
 	for (int32 k = 0; k < FMath::Min(N, 40); ++k)
 	{
 		const FPigeonVivant& D = Oiseaux[Proches[(int32)((Image / 2 * 40 + k) % N)]];
-		if (D.Etat == 2 || !Lieux.IsValidIndex(D.Lieu) || FVector::DistSquared2D(D.P, Camille) > 1400.0 * 1400.0) continue;
+		if (D.Etat == 2 || !Lieux.IsValidIndex(D.Lieu) || FVector::DistSquared2D(D.P, Joueur) > 1400.0 * 1400.0) continue;
 		for (int32 l : Lieux[D.Lieu].Liens)
 		{
 			FLien& E = Liens[l];
@@ -771,7 +771,7 @@ void FVCOiseaux::Range(const TArray<FVCOiseauxAgent>& Agents, const FVector2D& O
 	for (int32 k = 0; k < Agents.Num(); ++k) { const int32 c = Case(Agents[k].Pos); if (c >= 0) Ranges[Ou[c]++] = k; }
 }
 
-/** Loin des yeux : un pigeon entouré de places prises est mis dans un coin où il aura au moins deux issues quand Camille arrivera. */
+/** Loin des yeux : un pigeon entouré de places prises est mis dans un coin où il aura au moins deux issues quand le joueur arrivera. */
 void FVCOiseaux::Reloge(const FVector2D& Oeil, const FVector2D& Reg, double CosChamp)
 {
 	const auto Cache = [&](const FVector& P)
@@ -848,11 +848,11 @@ void FVCOiseaux::Tick(UWorld* W, double Dt, const FVector& Oeil, const FVector& 
 	T = W->GetTimeSeconds();
 	++Image;
 	Essais = 0;
-	const FVCOiseauxAgent* Cam = Agents.FindByPredicate([](const FVCOiseauxAgent& G) { return G.bCamille; });
-	const FVector2D O2(Oeil), Camille = Cam ? Cam->Pos : O2, Reg = FVector2D(Regarde).GetSafeNormal();
+	const FVCOiseauxAgent* Cam = Agents.FindByPredicate([](const FVCOiseauxAgent& G) { return G.bJoueur; });
+	const FVector2D O2(Oeil), Joueur = Cam ? Cam->Pos : O2, Reg = FVector2D(Regarde).GetSafeNormal();
 	OeilPrec = O2;
 	Range(Agents, O2);
-	Controle(W, FVector(Camille, 0.0));
+	Controle(W, FVector(Joueur, 0.0));
 	EnVol = 0;
 	for (int32 i : Proches) EnVol += Oiseaux[i].Etat == 2;
 	for (int32 k = Proches.Num() - 1; k >= 0; --k)

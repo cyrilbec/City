@@ -39,7 +39,7 @@ ajoute un défaut qu'avec l'accord de l'utilisateur.
 - `blender/armes_base.py --fbx` (carabine) : un clip refusé est mis de côté en `.fbx.refuse`.
 - **Pas encore** : `gestes_animer.py`, `objets_gestes_animer.py`, `armes_gestes*.py`. Lancer la commande ci-dessus après tout export.
   Pour brancher : `import controle_anim` puis `controle_anim.controle(fichiers, repos=...)`, qui rend False en cas de refus.
-- **Pas encore en jeu** : les IK de `VCGesteAnim` (Camille) et `VCMetiers` (métiers) orientent la main sans aucune limite de poignet.
+- **Pas encore en jeu** : les IK de `VCGesteAnim` (le joueur) et `VCMetiers` (métiers) orientent la main sans aucune limite de poignet.
 
 ## Corriger : `blender/naturel.py`
 

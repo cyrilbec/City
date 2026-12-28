@@ -8,7 +8,7 @@ use std::path::Path;
 pub struct Situation {
     /// « lundi », « mardi »…
     pub jour: String,
-    /// Jour de jeu, compté depuis l'arrivée de Camille (1 = premier jour) ; 0 : inconnu.
+    /// Jour de jeu, compté depuis l'arrivée du joueur en ville (1 = premier jour) ; 0 : inconnu.
     /// Sert à dater les souvenirs (« hier », « il y a trois jours ») et à faire courir les ragots.
     #[serde(default)]
     pub jour_de_jeu: u32,
@@ -24,9 +24,9 @@ pub struct Situation {
     /// Ce qui se passe autour, en clair (« la fanfare joue devant la grille »).
     #[serde(default)]
     pub autour: Vec<String>,
-    /// Ce qu'on voit de Camille (« trempée par l'orage », « sa caisse à outils à la main », « sort de la sacristie »).
+    /// Ce qu'on voit du joueur (« trempé par l'orage », « son ballot de fourrures sur le dos », « sort de la sacristie »).
     #[serde(default)]
-    pub camille: Vec<String>,
+    pub joueur: Vec<String>,
 }
 
 /// Une conversation passée, du point de vue du personnage.
@@ -39,7 +39,7 @@ pub struct Souvenir {
     pub libelle: String,
     /// Ce qu'il en retient : écrit par le modèle, vérifié (rien qui n'ait été dit).
     pub impression: String,
-    /// Une phrase de Camille gardée mot pour mot, ou vide.
+    /// Une phrase du joueur gardée mot pour mot, ou vide.
     #[serde(default)]
     pub phrase: String,
 }
@@ -48,11 +48,11 @@ pub struct Souvenir {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Constat {
-    /// Elle a dit son nom.
+    /// Il a dit son nom.
     Nom,
-    Blessante,
-    /// Elle a insisté juste après un refus.
-    Insistante,
+    Blessant,
+    /// Il a insisté juste après un refus.
+    Insistant,
     ToucheJuste,
 }
 
@@ -74,13 +74,13 @@ pub struct Memoire {
     pub confiance: i32,
     /// Faits déjà dits au joueur.
     pub reveles: Vec<String>,
-    /// Camille lui a dit son nom : avant, il ne doit pas l'appeler par son nom.
+    /// Le joueur lui a dit son nom : avant, il ne doit pas l'appeler par son nom.
     #[serde(default)]
     pub connait_son_nom: bool,
-    /// Constats du moteur (nom donné, blessante…), le plus récent compte.
+    /// Constats du moteur (nom donné, blessant…), le plus récent compte.
     #[serde(default)]
     pub faits_surs: Vec<FaitSur>,
-    /// Les plus vieux souvenirs, fondus en deux phrases : ce qu'il sait et pense d'elle.
+    /// Les plus vieux souvenirs, fondus en deux phrases : ce qu'il sait et pense de lui.
     #[serde(default)]
     pub portrait: String,
     /// Les dernières conversations, en détail (au plus `SOUVENIRS_GARDES`).
@@ -125,17 +125,17 @@ impl Memoire {
         std::fs::write(chemin, texte).map_err(|e| format!("écriture de {} : {e}", chemin.display()))
     }
 
-    /// Note un constat ; s'il existe déjà, il est daté de nouveau et compté une fois de plus.
-    /// Elle l'a blessé et ne s'est pas encore fait pardonner (pas su le toucher depuis).
+    /// Le joueur l'a blessé et ne s'est pas encore fait pardonner (pas su le toucher depuis).
     pub fn blessure_a_pardonner(&self) -> bool {
         let jour = |c: Constat| self.faits_surs.iter().find(|f| f.constat == c).map(|f| f.jour);
-        match (jour(Constat::Blessante), jour(Constat::ToucheJuste)) {
+        match (jour(Constat::Blessant), jour(Constat::ToucheJuste)) {
             (Some(_), None) => true,
             (Some(b), Some(t)) => b > t,
             _ => false,
         }
     }
 
+    /// Note un constat ; s'il existe déjà, il est daté de nouveau et compté une fois de plus.
     pub fn constater(&mut self, constat: Constat, jour: u32, libelle: &str) {
         match self.faits_surs.iter_mut().find(|f| f.constat == constat) {
             Some(f) => {
@@ -187,8 +187,8 @@ mod tests {
     #[test]
     fn constats_comptes() {
         let mut m = Memoire::neuve("x", 0);
-        m.constater(Constat::Blessante, 1, "lundi");
-        m.constater(Constat::Blessante, 3, "mercredi");
+        m.constater(Constat::Blessant, 1, "lundi");
+        m.constater(Constat::Blessant, 3, "mercredi");
         assert_eq!(m.faits_surs.len(), 1);
         assert_eq!((m.faits_surs[0].jour, m.faits_surs[0].fois), (3, 2));
     }

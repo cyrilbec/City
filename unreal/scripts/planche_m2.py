@@ -2,7 +2,7 @@
 
     python unreal/scripts/planche_m2.py [dossier] [étiquettes, défaut _avant,_apres] [images par ligne, défaut 8]
 Écrit `planche_m2_face.png` et `planche_m2_profil.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m2_departs) : une ligne par
-mouvement et par étiquette, images recadrées sur le personnage ; légende : glissement des pieds de Camille (distance glissée par les pieds posés
+mouvement et par étiquette, images recadrées sur le personnage ; légende : glissement des pieds du joueur (distance glissée par les pieds posés
 pendant la phase, gauche + droit) lu dans `m2_mesures<ETIQ>.json`.
 """
 import json
@@ -31,7 +31,7 @@ def mesures(etiq):
 
 def legende(m, seg):
     ph = (m.get("phases") or {}).get(seg) or {}
-    c = ph.get("camille") or {}
+    c = ph.get("joueur") or {}
     d = [x.get("distance_cm") for x in (c.get("gauche"), c.get("droit")) if x]
     return f"pieds posés : {round(sum(d))} cm glissés" if d else ""
 

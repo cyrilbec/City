@@ -111,7 +111,7 @@ ACTEURS = {"musiciens": {"joue_trompette": {"solo": "solo_trompette", "fanfare":
 FICHIERS = {"pas_bois": ["pas_tinyworlds/wood*.ogg"], "pas_dalle": ["pas_tinyworlds/stone*.ogg"], "pas_gravillon": ["pas_tinyworlds/gravel*.ogg"],
             "pas_herbe": ["pas_tinyworlds/leaves*.ogg"], "pas_mouille": ["pas_tinyworlds/mud*.ogg"]}
 
-# matériau du sol (nom Blender, ou préfixe d'un matériau d'Unreal) -> jeu de pas de Camille
+# matériau du sol (nom Blender, ou préfixe d'un matériau d'Unreal) -> jeu de pas du joueur
 SOLS = {"sidewalk": "pas_brique", "brickpave": "pas_brique", "brick": "pas_brique", "flagstone": "pas_dalle", "curb": "pas_dalle",
         "concrete_pavement": "pas_dalle", "aggregate": "pas_gravillon", "grass": "pas_herbe", "asphalt": "pas_bitume",
         "planks": "pas_bois", "wood": "pas_bois", "woods": "pas_bois", "M_marbre_": "pas_marbre", "M_sol_damier": "pas_marbre",
@@ -261,7 +261,7 @@ def depuis_plan(city, vie):
          "note": "rires, appels, sans paroles nettes ; plus souvent dans les groupes (`vc_groupe`)"},
         {"son": "echafaudage", "objet": "échafaudage du bas-côté ouest (intérieur)", "portee": 25., "heures": [8., 17.]},
         {"son": "trousseau", "objet": "Hippolyte (personnage)", "portee": 8., "declenchement": {"type": "geste", "geste": "ouvrir"}},
-        {"son": "carnet", "objet": "Camille (carnet)", "declenchement": {"type": "jeu", "quand": "ouverture du carnet, indice noté"}},
+        {"son": "carnet", "objet": "le joueur (carnet)", "declenchement": {"type": "jeu", "quand": "ouverture du carnet, indice noté"}},
     ]
     return fonds, sources, groupes, attaches, acoustique
 
@@ -292,7 +292,7 @@ def depuis_scene(pts, sources, groupes, attaches):
         if n >= 4:
             sources.append({"id": f"pigeons_{i}", "son": "pigeons_roucoulement", "x": r2(x), "y": r2(y), "z": r2(z), "portee": 18., "nombre": n, "heures": [6., 20.5],
                             "declenchement": {"type": "hasard", "intervalle_s": [6, 25]},
-                            "envol": {"son": "pigeons_envol", "si_camille_a_moins_de": 2.5, "note": "avec l'envol d'oiseaux.py quand il existe"}})
+                            "envol": {"son": "pigeons_envol", "si_joueur_a_moins_de": 2.5, "note": "avec l'envol d'oiseaux.py quand il existe"}})
     neons = [p for k, a in pts.items() if k.startswith("neon:") for p in a]
     if neons:
         groupes.append({"id": "neons", "son": "neon", "points": [[r2(x), r2(y), r2(z)] for x, y, z, *_ in neons], "portee": 4., "voix_max": 3, "heures": [19., 3.]})
@@ -752,7 +752,7 @@ def build(city, vie, pts=None, scene=None):
             "catalogue": cat, "acteurs": ACTEURS, "fonds": fonds, "sources": sources, "groupes": groupes, "attaches": attaches, "espaces": espaces_plan(city, vie), "densite": densite(), "evenements": evenements_de(city, vie, scene),
             "sorties": sorties_de(city, vie, scene), "points_scene": scene,
             "sols": {"materiaux": SOLS, "par_defaut": "pas_brique", "pluie": "pas_mouille",
-                     "note": "matériau sous les pieds de Camille (nom Blender, ou préfixe d'un matériau de l'intérieur) -> jeu de pas"},
+                     "note": "matériau sous les pieds du joueur (nom Blender, ou préfixe d'un matériau de l'intérieur) -> jeu de pas"},
             "acoustique": {"types": ACOUSTIQUE, "zones": acoustique},
             "profils_horaires": vie["densites"]["profils_horaires"],
             "meteo": {"pluie": ["pluie_legere", "pluie_forte", "pluie_galerie"], "orage": ["tonnerre", "vent", "rafale"],

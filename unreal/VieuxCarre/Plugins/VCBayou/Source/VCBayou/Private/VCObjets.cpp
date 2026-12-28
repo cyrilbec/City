@@ -35,7 +35,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogVCObjets, Log, All);
 
 static TAutoConsoleVariable<int32> CVarObjets(TEXT("vc.objets"), 1, TEXT("Objets à saisir du village (0 : retirés)."));
-static TAutoConsoleVariable<int32> CVarBras(TEXT("vc.bras"), 1, TEXT("Bras de Camille résolus par le nœud VCBras d'ABP_Camille (0 : ancien réglage, TwoBoneIK)."));
+static TAutoConsoleVariable<int32> CVarBras(TEXT("vc.bras"), 1, TEXT("Bras du joueur résolus par le nœud VCBras d'ABP_Camille (0 : ancien réglage, TwoBoneIK)."));
 
 namespace
 {
@@ -139,7 +139,7 @@ void UVCObjetsSousSysteme::Deinitialize()
 	Super::Deinitialize();
 }
 
-ACharacter* UVCObjetsSousSysteme::Camille() const
+ACharacter* UVCObjetsSousSysteme::Joueur() const
 {
 	const APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 	return PC ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
@@ -150,7 +150,7 @@ double UVCObjetsSousSysteme::Sol(double X, double Y) const
 	FCollisionQueryParams Q(SCENE_QUERY_STAT(VCObjets), true);
 	if (Porteur) Q.AddIgnoredActor(Porteur);
 	for (const FVCObjet& O : Objets) if (O.Acteur.IsValid()) Q.AddIgnoredActor(O.Acteur.Get());
-	if (const ACharacter* C = Camille()) Q.AddIgnoredActor(C);
+	if (const ACharacter* C = Joueur()) Q.AddIgnoredActor(C);
 	FHitResult H;
 	const FVector A = Ue(FVector(X, Y, 2.6));
 	if (GetWorld()->LineTraceSingleByObjectType(H, A, A - FVector(0, 0, 600), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) return VCBayouRepere::Plan(H.ImpactPoint).Z;
@@ -464,7 +464,7 @@ FTransform UVCObjetsSousSysteme::ObjetRel(const FVCCatalogue& C) const
 void UVCObjetsSousSysteme::Proposer()
 {
 	Propose = INDEX_NONE;
-	const ACharacter* C = Camille();
+	const ACharacter* C = Joueur();
 	const UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	if (!C || !Inter || Inter->Occupee() || Etat != EEtat::Libre || C->GetCharacterMovement()->MovementMode != MOVE_Walking) return;
 	const FVector P = C->GetActorLocation(), Av = C->GetActorForwardVector();
@@ -575,7 +575,7 @@ bool UVCObjetsSousSysteme::Action(bool bAutre)
 
 bool UVCObjetsSousSysteme::Lancer(int32 I, const FString& Geste, bool bAligner)
 {
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	const FVCCatalogue* C = Objets.IsValidIndex(I) ? Cat(Objets[I]) : nullptr;
 	if (!P || !Inter || !C || !Evaluer(*C, Geste, 0.f)) return false;
@@ -658,7 +658,7 @@ bool UVCObjetsSousSysteme::Lancer(int32 I, const FString& Geste, bool bAligner)
 	}
 	if (O.Genre == TEXT("siege") && O.Acteur.IsValid())
 	{
-		// toute la collision, pas seulement celle de la capsule : sinon la pose des pieds de Camille voit l'assise et la hisse debout dessus
+		// toute la collision, pas seulement celle de la capsule : sinon la pose des pieds du joueur voit l'assise et le hisse debout dessus
 		O.Acteur->SetActorEnableCollision(false);
 		SiegeIgnore = O.Acteur.Get();
 	}
@@ -670,7 +670,7 @@ bool UVCObjetsSousSysteme::Lancer(int32 I, const FString& Geste, bool bAligner)
 
 void UVCObjetsSousSysteme::Commencer()
 {
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	USkeletalMeshComponent* M = P && Inter ? Inter->GesteDebut(UVCGesteAnim::StaticClass()) : nullptr;
 	if (!M) { Noter(TEXT("mannequin occupé")); Lacher(); return; }
@@ -705,8 +705,8 @@ namespace
 
 void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 {
-	// les mains du geste qui sont sur l'objet : Camille y amène les siennes (son mannequin n'a pas les mêmes bras)
-	ACharacter* P = Camille();
+	// les mains du geste qui sont sur l'objet : le joueur y amène les siennes (son mannequin n'a pas les mêmes bras)
+	ACharacter* P = Joueur();
 	UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	const int32 I = Objets.IsValidIndex(Courant) ? Courant : Porte_;
 	if (!P || !Inter || !Objets.IsValidIndex(I)) return;
@@ -729,8 +729,8 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 		Coude[c] = Base.TransformPosition(Co);
 		Pole[c] = Co - (Br + Po) * 0.5;
 	}
-	// le mannequin : ses bras aussi vont aux poignets du geste (le corps de Camille copie sa pose, et le nœud des bras part d'elle)
-	const USkeletalMeshComponent* Abp = Inter->CorpsCamille();
+	// le mannequin : ses bras aussi vont aux poignets du geste (le corps du joueur copie sa pose, et le nœud des bras part d'elle)
+	const USkeletalMeshComponent* Abp = Inter->CorpsJoueur();
 	const bool bNoeud = Abp && CVarBras.GetValueOnGameThread() != 0 && VCBras::ALeNoeud(Abp);
 	if (!bPorte)
 	{
@@ -745,11 +745,11 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 					A->G.PoidsMain[c] = Poids[c];
 				}
 		if (bNoeud) { Bras(Abp, false); return; }
-		// sans le nœud : les bras de Camille par le TwoBoneIK de son ABP, dont les proportions diffèrent encore de celles du mannequin
+		// sans le nœud : les bras du joueur par le TwoBoneIK de son ABP, dont les proportions diffèrent encore de celles du mannequin
 		const float W = FMath::Max(Poids[0], Poids[1]);
 		// Les deux bras sont menés ensemble : celui qui ne tient rien reprend la pose du geste, lue sur le mannequin et reportée à l'épaule de
-		// Camille. Viser la propre main de Camille (déjà retouchée à l'image précédente) la figeait en l'air : le bras partait en arrière, tordu.
-		const USkeletalMeshComponent* Corps = Inter->CorpsCamille();
+		// Le joueur. Viser la propre main du joueur (déjà retouchée à l'image précédente) la figeait en l'air : le bras partait en arrière, tordu.
+		const USkeletalMeshComponent* Corps = Inter->CorpsJoueur();
 		const USkeletalMeshComponent* Ma = Mannequin.Get();
 		FRotator Rp[2] = { FRotator::ZeroRotator, FRotator::ZeroRotator };
 		for (int32 c = 0; c < 2 && Corps; ++c)
@@ -763,7 +763,7 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 			const FVector Ce = Corps->GetBoneLocation(Epaule);
 			const FVector Lc = Ce + (Mc - Me) * (FVector::Dist(Corps->GetBoneLocation(Avant), Ce) / FMath::Max(FVector::Dist(Mc, Me), 1.0));
 			const FVector Lp = Lc + (Mp - Mc) * (FVector::Dist(Corps->GetBoneLocation(Main), Corps->GetBoneLocation(Avant)) / FMath::Max(FVector::Dist(Mp, Mc), 1.0));
-			// La jupe et les hanches de Camille débordent celles du mannequin : la main libre passe un peu plus au large. Au premier tiers de seconde
+			// La jupe et les hanches de l'ancien corps féminin débordent celles du mannequin : la main libre passe un peu plus au large. Au premier tiers de seconde
 			// le mannequin n'a pas encore pris la pose (bras écartés) : la main part de sa place pendante.
 			const FVector Pend = Ce + P->GetActorRightVector() * (c ? 8.0 : -8.0) + P->GetActorForwardVector() * 3.0 - FVector(0, 0, 50.0);
 			const double Debut = Etat == EEtat::Geste ? FMath::SmoothStep(0.f, 0.35f, TGeste) : 1.f;
@@ -775,7 +775,7 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 	}
 	if (bNoeud) { Bras(Abp, true); return; }
 	// portage en marchant : seuls les bras suivent le geste, la marche reste celle du jeu ; la main libre pend sous son épaule et balance un peu
-	const USkeletalMeshComponent* M = Inter->CorpsCamille() ? Inter->CorpsCamille() : P->GetMesh();
+	const USkeletalMeshComponent* M = Inter->CorpsJoueur() ? Inter->CorpsJoueur() : P->GetMesh();
 	const FVector Av = P->GetActorForwardVector();
 	FRotator Rp[2];
 	for (int32 c = 0; c < 2; ++c)
@@ -794,7 +794,7 @@ void UVCObjetsSousSysteme::Mains(const FTransform& Base, float Dt, bool bPorte)
 
 void UVCObjetsSousSysteme::Suivre(const FVCCatalogue& C, const USkeletalMeshComponent* Corps, float Dt)
 {
-	// Le bras qui porte garde la forme du geste, aux longueurs de Camille, et l'objet va dans sa main : tirer la main vers la place que l'objet a sur
+	// Le bras qui porte garde la forme du geste, aux longueurs du joueur, et l'objet va dans sa main : tirer la main vers la place que l'objet a sur
 	// le personnage du geste pliait son coude et cassait son poignet (bras plus longs, épaules plus basses). Deux mains : l'objet va au milieu.
 	const FTransform Obj = ObjetRel(C) * Scene;
 	FVector Somme = FVector::ZeroVector;
@@ -804,11 +804,11 @@ void UVCObjetsSousSysteme::Suivre(const FVCCatalogue& C, const USkeletalMeshComp
 		const FVector Ep = OsSource(c ? TEXT("Bip01-R-UpperArm") : TEXT("Bip01-L-UpperArm")), Co = OsSource(c ? TEXT("Bip01-R-Forearm") : TEXT("Bip01-L-Forearm"));
 		const FVector Po = OsSource(c ? TEXT("Bip01-R-Hand") : TEXT("Bip01-L-Hand")), Do = OsSource(c ? TEXT("Bip01-R-Finger2") : TEXT("Bip01-L-Finger2"));
 		if (!VCTient(C, Obj, Scene.TransformPosition(FMath::Lerp(Po, Do, 0.85)))) continue;
-		// la place qu'aura la base du majeur de Camille, bras tenu comme dans le geste
+		// la place qu'aura la base du majeur du joueur, bras tenu comme dans le geste
 		const FName Haut = c ? TEXT("upperarm_r") : TEXT("upperarm_l"), Bas = c ? TEXT("lowerarm_r") : TEXT("lowerarm_l"), Main = c ? TEXT("hand_r") : TEXT("hand_l");
 		const FVector S = Corps->GetBoneLocation(Haut), Cd = Corps->GetBoneLocation(Bas), M = Corps->GetBoneLocation(Main);
 		const FVector E = S + Scene.TransformVectorNoScale((Co - Ep).GetSafeNormal()) * FVector::Dist(S, Cd);
-		const FVector Wr = E + Scene.TransformVectorNoScale((Po - Co).GetSafeNormal()) * FVector::Dist(Cd, M) + Camille()->GetActorRightVector() * (c ? 3.0 : -3.0);
+		const FVector Wr = E + Scene.TransformVectorNoScale((Po - Co).GetSafeNormal()) * FVector::Dist(Cd, M) + Joueur()->GetActorRightVector() * (c ? 3.0 : -3.0);
 		const FQuat Charn = VCBras::Repere((Po - Co).GetSafeNormal(), VCBras::Charniere(Ep, Co, Po));
 		const FVector F = VCBras::Repere((Wr - E).GetSafeNormal(), VCBras::Charniere(S, E, Wr)).RotateVector(Charn.UnrotateVector((Do - Po).GetSafeNormal()));
 		Somme += Wr + F * FVector::Dist(M, Corps->GetBoneLocation(c ? TEXT("middle_01_r") : TEXT("middle_01_l"))) - Scene.TransformPosition(Do);
@@ -832,8 +832,8 @@ void UVCObjetsSousSysteme::Suivre(const FVCCatalogue& C, const USkeletalMeshComp
 void UVCObjetsSousSysteme::Bras(const USkeletalMeshComponent* Corps, bool bPorte)
 {
 	// consigne du nœud VCBras : chaque main suit le geste comme il est écrit (forme du bras, main tournée par rapport au coude) ; sur une prise,
-	// elle va à la place et dans l'orientation de la main du geste, quelles que soient les longueurs de Camille
-	const ACharacter* P = Camille();
+	// elle va à la place et dans l'orientation de la main du geste, quelles que soient les longueurs du joueur
+	const ACharacter* P = Joueur();
 	static const TCHAR* BIP_[2][6] = {
 		{ TEXT("Bip01-L-UpperArm"), TEXT("Bip01-L-Forearm"), TEXT("Bip01-L-Hand"), TEXT("Bip01-L-Finger2"), TEXT("Bip01-L-Finger1"), TEXT("Bip01-L-Finger4") },
 		{ TEXT("Bip01-R-UpperArm"), TEXT("Bip01-R-Forearm"), TEXT("Bip01-R-Hand"), TEXT("Bip01-R-Finger2"), TEXT("Bip01-R-Finger1"), TEXT("Bip01-R-Finger4") } };
@@ -857,7 +857,7 @@ void UVCObjetsSousSysteme::Bras(const USkeletalMeshComponent* Corps, bool bPorte
 		// poing fermé sur une anse ou une poignée : la première phalange du majeur plie nettement
 		const FVector D1 = OsSource(c ? TEXT("Bip01-R-Finger21") : TEXT("Bip01-L-Finger21"));
 		H.bPoignee = FVector::DotProduct((Do - Po).GetSafeNormal(), (D1 - Do).GetSafeNormal()) < 0.71;
-		// la jupe et les hanches de Camille débordent celles du personnage du geste : la main libre passe un peu plus au large
+		// la jupe et les hanches de l'ancien corps féminin débordent celles du personnage du geste : la main libre passe un peu plus au large
 		H.Ecart = P->GetActorRightVector() * (c ? 3.0 : -3.0);
 		if (!bPorte) continue;
 		// en portant d'une main, le bras garde la forme du geste et l'objet la suit (Suivre) : rien à viser
@@ -884,7 +884,7 @@ void UVCObjetsSousSysteme::SuivreBras(float Dt)
 	const bool bBras = Etat == EEtat::Geste || Etat == EEtat::Boucle || Etat == EEtat::Porte || (Etat == EEtat::Approche && Porte_ != INDEX_NONE);
 	PoidsBras = FMath::FInterpConstantTo(PoidsBras, bBras ? 1.f : 0.f, Dt, 3.f);
 	const UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
-	const USkeletalMeshComponent* Corps = Inter ? Inter->CorpsCamille() : nullptr;
+	const USkeletalMeshComponent* Corps = Inter ? Inter->CorpsJoueur() : nullptr;
 	if (!Corps || PoidsBras <= 0.f || (Etat != EEtat::Approche && Etat != EEtat::Libre)) return;
 	for (FVCMain& H : Consigne.Main)
 	{
@@ -896,7 +896,7 @@ void UVCObjetsSousSysteme::SuivreBras(float Dt)
 
 void UVCObjetsSousSysteme::Lacher()
 {
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	if (UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>())
 	{
 		if (Etat == EEtat::Geste || Etat == EEtat::Boucle) Inter->GesteFin();
@@ -910,7 +910,7 @@ void UVCObjetsSousSysteme::Lacher()
 
 void UVCObjetsSousSysteme::Terminer()
 {
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	UVCInteractionSousSysteme* Inter = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
 	if (!P || !Inter || !Objets.IsValidIndex(Courant)) { Lacher(); return; }
 	FVCObjet& O = Objets[Courant];
@@ -968,7 +968,7 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 	Dt = FMath::Min(Dt, 0.1f);
 	Horloge += Dt;
 	APlayerController* PC = W->GetFirstPlayerController();
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	const UVCBayouSousSysteme* Bayou = W->GetSubsystem<UVCBayouSousSysteme>();
 	if (!bPret)
 	{
@@ -1073,13 +1073,13 @@ void UVCObjetsSousSysteme::Tick(float Dt)
 		TPorte = V > 10.f || bLeve ? FMath::Fmod(TPorte + Dt * (bLeve ? 1.f : FMath::Clamp(V / 120.f, 0.6f, 1.6f)), Ge->Duree) : FMath::FInterpTo(TPorte, 0.f, Dt, 3.f);
 		Evaluer(*C, G, TPorte);
 		Scene = P->GetMesh()->GetComponentTransform();
-		// L'objet suit l'épaule qui le porte, à la longueur du bras près : Camille n'a ni les épaules ni les bras du personnage du geste. Placé sur
+		// L'objet suit l'épaule qui le porte, à la longueur du bras près : le joueur n'a ni les épaules ni les bras du personnage du geste. Placé sur
 		// le repère du geste, il obligeait le coude à partir en arrière (lanterne, nasse) ou passait devant le visage au départ en fente (caisse).
 		const UVCInteractionSousSysteme* Inter_ = W->GetSubsystem<UVCInteractionSousSysteme>();
-		const bool bNoeud = Inter_ && CVarBras.GetValueOnGameThread() != 0 && VCBras::ALeNoeud(Inter_->CorpsCamille());
-		if (bNoeud) Suivre(*C, Inter_->CorpsCamille(), Dt);
+		const bool bNoeud = Inter_ && CVarBras.GetValueOnGameThread() != 0 && VCBras::ALeNoeud(Inter_->CorpsJoueur());
+		if (bNoeud) Suivre(*C, Inter_->CorpsJoueur(), Dt);
 		else if (const UVCInteractionSousSysteme* Inter = Inter_)
-			if (const USkeletalMeshComponent* Corps = Inter->CorpsCamille())
+			if (const USkeletalMeshComponent* Corps = Inter->CorpsJoueur())
 			{
 				const FTransform Obj = ObjetRel(*C) * Scene;
 				FVector Somme = FVector::ZeroVector;
@@ -1121,7 +1121,7 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 	if (Dossier.IsEmpty() || !Vues.Num()) return;
 	UWorld* W = GetWorld();
 	APlayerController* PC = W->GetFirstPlayerController();
-	ACharacter* P = Camille();
+	ACharacter* P = Joueur();
 	double Attente = 30.0;
 	FParse::Value(FCommandLine::Get(), TEXT("VCObjetsAttente="), Attente);
 	if (Horloge < Attente || !P) return;
@@ -1188,7 +1188,7 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 		const FVector D = Ue(But) - P->GetActorLocation();
 		if (D.Size2D() > 25.0) P->AddMovementInput(FVector(D.X, D.Y, 0).GetSafeNormal(), 0.45f);
 	}
-	// caméra autour de Camille ou de l'objet, azimut compté depuis le devant de l'objet à sa place
+	// caméra autour du joueur ou de l'objet, azimut compté depuis le devant de l'objet à sa place
 	if (i != INDEX_NONE)
 	{
 		const FTransform O = Objets[i].Place;
@@ -1199,14 +1199,14 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 		const FVector Vise = Centre + FVector(0, 0, Nombre(V, TEXT("cible"), 0.8) * 100.0);
 		const FVector Ici = Centre + (O.TransformVectorNoScale(FVector(FMath::Cos(Az), FMath::Sin(Az), 0)) * Nombre(V, TEXT("dist"), 3.0) + FVector(0, 0, Nombre(V, TEXT("haut"), 1.4))) * 100.0;
 		Cam->SetActorLocationAndRotation(Ici, (Vise - Ici).Rotation());
-		// gros plan : « vise_main » ("l", "r" ou "2") suit les mains de Camille, la caméra à dist / haut de là
+		// gros plan : « vise_main » ("l", "r" ou "2") suit les mains du joueur, la caméra à dist / haut de là
 		const FString M = Texte(V, TEXT("vise_main"));
 		const UVCInteractionSousSysteme* Inter = W->GetSubsystem<UVCInteractionSousSysteme>();
-		if (const USkeletalMeshComponent* Corps = !M.IsEmpty() && Inter ? Inter->CorpsCamille() : nullptr)
+		if (const USkeletalMeshComponent* Corps = !M.IsEmpty() && Inter ? Inter->CorpsJoueur() : nullptr)
 		{
 			const FVector G = Corps->GetBoneLocation(TEXT("hand_l")), D = Corps->GetBoneLocation(TEXT("hand_r"));
 			const FVector Mains_ = M == TEXT("l") ? G : (M == TEXT("r") ? D : (G + D) * 0.5);
-			// azimut du gros plan compté depuis le devant de Camille (0 : de face, 90 : sa droite)
+			// azimut du gros plan compté depuis le devant du joueur (0 : de face, 90 : sa droite)
 			const FVector Devant = FRotator(0.f, P->GetActorRotation().Yaw + Nombre(V, TEXT("azimut"), 0.0), 0.f).Vector();
 			const FVector La = Mains_ + (Devant * Nombre(V, TEXT("dist"), 0.7) + FVector(0, 0, Nombre(V, TEXT("haut"), 0.25))) * 100.0;
 			Cam->SetActorLocationAndRotation(La, (Mains_ - La).Rotation());
@@ -1216,7 +1216,7 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 	if (Etat == EEtat::Geste || Etat == EEtat::Boucle || Etat == EEtat::Porte)
 	{
 		const UVCInteractionSousSysteme* Inter = W->GetSubsystem<UVCInteractionSousSysteme>();
-		const USkeletalMeshComponent* Trois[3] = { Source.Get(), Etat != EEtat::Porte ? Mannequin.Get() : nullptr, Inter ? Inter->CorpsCamille() : nullptr };
+		const USkeletalMeshComponent* Trois[3] = { Source.Get(), Etat != EEtat::Porte ? Mannequin.Get() : nullptr, Inter ? Inter->CorpsJoueur() : nullptr };
 		static const TCHAR* BIP_[9] = { TEXT("Clavicle"), TEXT("UpperArm"), TEXT("Forearm"), TEXT("Hand"), TEXT("Finger1"), TEXT("Finger2"), TEXT("Finger4"), nullptr, nullptr };
 		static const TCHAR* UE_[9] = { TEXT("clavicle"), TEXT("upperarm"), TEXT("lowerarm"), TEXT("hand"), TEXT("index_01"), TEXT("middle_01"), TEXT("pinky_01"),
 			TEXT("lowerarm_twist_01"), TEXT("lowerarm_twist_02") };
@@ -1254,9 +1254,9 @@ void UVCObjetsSousSysteme::TickEssai(float Dt)
 		FString Mesure;
 		const int32 k = Objets.IsValidIndex(Porte_) ? Porte_ : i;
 		const UVCInteractionSousSysteme* Inter = W->GetSubsystem<UVCInteractionSousSysteme>();
-		if (const USkeletalMeshComponent* Corps = Inter ? Inter->CorpsCamille() : nullptr; Corps && Objets.IsValidIndex(k))
+		if (const USkeletalMeshComponent* Corps = Inter ? Inter->CorpsJoueur() : nullptr; Corps && Objets.IsValidIndex(k))
 		{
-			// écart entre les mains de Camille (milieu de la paume) et la prise la plus proche de l'objet
+			// écart entre les mains du joueur (milieu de la paume) et la prise la plus proche de l'objet
 			const FVCCatalogue* C = Cat(Objets[k]);
 			const FTransform Obj = Objets[k].Racine->GetComponentTransform();
 			for (const TCHAR* Cote : { TEXT("l"), TEXT("r") })

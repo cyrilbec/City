@@ -450,7 +450,7 @@ int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou)
 	UWorld* W = GetWorld();
 	ACharacter* J = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(W, 0));
 	UVCInteractionSousSysteme* Inter = W->GetSubsystem<UVCInteractionSousSysteme>();
-	if (!J || !Inter || !Inter->CorpsCamille()) return INDEX_NONE;
+	if (!J || !Inter || !Inter->CorpsJoueur()) return INDEX_NONE;
 	FVCGPerso P;
 	P.Nom = Perso;
 	P.bJoueur = true;
@@ -460,7 +460,7 @@ int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou)
 	J->TeleportTo(L, J->GetActorRotation(), false, true);
 	J->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	P.Acteur = J;
-	P.Corps = const_cast<USkeletalMeshComponent*>(Inter->CorpsCamille());
+	P.Corps = const_cast<USkeletalMeshComponent*>(Inter->CorpsJoueur());
 	// essai sans rendu : le corps du joueur continue d'être posé même s'il n'est pas dessiné
 	if (!Dossier.IsEmpty()) P.Corps->VisibilityBasedAnimTickOption = J->GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
 	P.Source = CreerSource();
@@ -470,7 +470,7 @@ int32 UVCGeneriqueSousSysteme::CreerJoueur(const FVector& Ou)
 	P.K = Repos(C->GetSkeletalMeshAsset(), TEXT("pelvis")).GetLocation().Z / FMath::Max(1.0, Repos(Ref, Os(P.Source.Get(), TEXT("pelvis"), TEXT("Pelvis"))).GetLocation().Z);
 	if (ModeNatif())
 	{
-		// Camille et Rémy : le retargeter du jeu remplacé par sa copie, IK des bras allumée (nœuds « Retarget Pose From Mesh » de leur ABP)
+		// Le joueur et Rémy : le retargeter du jeu remplacé par sa copie, IK des bras allumée (nœuds « Retarget Pose From Mesh » de leur ABP)
 		// -VCGeneriqueNatifRtgJeu : garder le retargeter du jeu (sans IK des bras), pour séparer les deux effets
 		UIKRetargeter* Copie = FParse::Param(FCommandLine::Get(), TEXT("VCGeneriqueNatifRtgJeu")) ? nullptr : ActifNatif<UIKRetargeter>(FString::Printf(TEXT("RTG_Manny_%s_IK"), *Perso));
 		UAnimInstance* AI = P.Corps->GetAnimInstance();
@@ -1488,7 +1488,7 @@ void UVCGeneriqueSousSysteme::Penetration(int32 k)
 		double Tete = 100.0;       // écart de la tête au plein de l'objet (cm)
 		int32 N = 0, NTissu = 0;
 		const double Echelle = O.Monde.GetScale3D().X;
-		// la tête (un maillage à part chez Camille et Rémy) : une boule de 11 cm autour de son os
+		// la tête (un maillage à part chez le joueur et Rémy) : une boule de 11 cm autour de son os
 		const FName OsTete = Os(Corps, TEXT("head"), TEXT("Head"));
 		if (!OsTete.IsNone())
 			for (const FVCVolume& V : O.Volumes)
@@ -1610,7 +1610,7 @@ void UVCGeneriqueSousSysteme::ChoisirPlan(int32 i, int32 v)
 	const FVector Depart = Plan(FVector(D.X, D.Y, 1.0));
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	ACharacter* J = Cast<ACharacter>(PC->GetPawn());
-	if (Perso == TEXT("Camille") || Perso == TEXT("Remy")) CreerJoueur(Depart);
+	if (Perso == TEXT("Remy")) CreerJoueur(Depart);
 	else
 	{
 		// le joueur est écarté du champ
@@ -1642,11 +1642,11 @@ void UVCGeneriqueSousSysteme::TickEssai(float Dt)
 		if (FParse::Value(FCommandLine::Get(), TEXT("VCGeneriqueVues="), V, false)) V.ParseIntoArray(Vues, TEXT(","));
 		Perso = APasser[0];
 	}
-	// Camille ou Rémy : par la console (les réglages enregistrés du joueur l'emportent sur la ligne de commande), et le temps que le corps change
-	if (IPlan < 0 && (Perso == TEXT("Camille") || Perso == TEXT("Remy")))
+	// Rémy : par la console (les réglages enregistrés du joueur l'emportent sur la ligne de commande), et le temps que le corps change
+	if (IPlan < 0 && Perso == TEXT("Remy"))
 	{
 		IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"));
-		const int32 Voulu = Perso == TEXT("Remy") ? 1 : 0;
+		const int32 Voulu = 1;
 		if (V && V->GetInt() != Voulu) { V->Set(Voulu, ECVF_SetByConsole); Reprise = Horloge + 8.f; }
 		if (Horloge < Reprise) return;
 	}

@@ -29,7 +29,7 @@ struct VCDIALOGUE_API FVCDialogueTour
 	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Emotion;
 	/** hoche_la_tete, sourit… (aucun : pas de geste) */
 	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Geste;
-	/** Comment il a pris la réplique de Camille : touche_juste, aimable, ordinaire, insistant, blessant. */
+	/** Comment il a pris la réplique du joueur : touche_juste, aimable, ordinaire, insistant, blessant. */
 	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") FString Jugement;
 	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") TArray<FString> NouveauxFaits;
 	UPROPERTY(BlueprintReadOnly, Category = "Dialogue") int32 ConfianceAvant = 0;
@@ -53,7 +53,7 @@ enum class EVCDialogueEtat : uint8
 	Libre,        // pas de conversation
 	Chargement,   // ouverture de dialogue.dll et chargement du modèle (première conversation)
 	Ouverture,    // fiche et mémoire du personnage
-	Attente,      // à Camille de parler
+	Attente,      // Au joueur de parler
 	Calcul,       // le personnage réfléchit (« … »)
 	Adieu,        // il a pris congé : dernière réplique affichée, fermeture dans quelques secondes
 };
@@ -71,7 +71,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue", meta = (WorldContext = "Contexte"))
 	static UVCDialogueSousSysteme* Obtenir(const UObject* Contexte);
 
-	/** Touche E : aborde la personne étiquetée la plus proche devant Camille. Faux si personne ou conversation déjà ouverte. */
+	/** Touche E : aborde la personne étiquetée la plus proche devant le joueur. Faux si personne ou conversation déjà ouverte. */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	bool Parler();
 
@@ -83,7 +83,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	bool ParlerPersonnage(const FString& Id, AActor* Acteur = nullptr);
 
-	/** Réplique de Camille (ignorée pendant un calcul ; « fin » ferme). */
+	/** Réplique du joueur (ignorée pendant un calcul ; « fin » ferme). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	void Dire(const FString& Replique);
 
@@ -115,15 +115,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dialogue") int32 GetNombreDeFermetures() const { return NombreDeFermetures; }
 	UFUNCTION(BlueprintPure, Category = "Dialogue") float GetDureeChargement() const { return DureeChargement; }
 	UFUNCTION(BlueprintPure, Category = "Dialogue") bool EstModeleCharge() const { return bModeleCharge; }
-	/** Secondes entre l'envoi de la réplique de Camille et le premier mot affiché (-1 : aucun mot affiché pour la dernière réplique). */
+	/** Secondes entre l'envoi de la réplique du joueur et le premier mot affiché (-1 : aucun mot affiché pour la dernière réplique). */
 	UFUNCTION(BlueprintPure, Category = "Dialogue") float GetDelaiPremierMot() const { return float(DelaiPremierMotMesure); }
 	/** Texte partiel actuellement affiché (vide hors calcul). */
 	UFUNCTION(BlueprintPure, Category = "Dialogue") FString GetTextePartiel() const { return TextePartiel; }
 	/** Situation envoyée avec la prochaine réplique (jour, heure, lieu, météo). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue") FString SituationJson();
-	/** Rue ou place la plus proche de Camille (city.json, lieux.json). */
+	/** Rue ou place la plus proche du joueur (city.json, lieux.json). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue") FString LieuActuel();
-	/** Personne étiquetée à portée devant Camille (nul si aucune). */
+	/** Personne étiquetée à portée devant le joueur (nul si aucune). */
 	UFUNCTION(BlueprintCallable, Category = "Dialogue") AActor* PersonneProche();
 	UFUNCTION(BlueprintPure, Category = "Dialogue") AActor* GetInterlocuteur() const { return Interlocuteur.Get(); }
 
@@ -199,7 +199,7 @@ public:
 	void DonnerLevres(const FString& Qui, const TArray<float>& Env);
 	/** Pour VCRecit et sa fenêtre. */
 	FVCRecit* GetRecit() const { return Recit.Get(); }
-	void JouerReplique(bool bCamille, const FString& Texte, const FString& Emotion, const FString& Geste);
+	void JouerReplique(bool bJoueur, const FString& Texte, const FString& Emotion, const FString& Geste);
 	void SurChoix(bool bOuvert);
 
 	UPROPERTY(BlueprintAssignable, Category = "Dialogue") FVCDialogueSurOuverture SurOuverture;

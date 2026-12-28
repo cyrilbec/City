@@ -1,21 +1,21 @@
 """Chantier M6 (suite) : collision de la promenade de la berge et portes ouvrables, vérifiées EN JEU (jeu dans l'éditeur, deux verrous) ;
-voir docs/UNREAL.md, « Interactions de Camille (chantier M6) », « Portes ouvrables ».
+voir docs/UNREAL.md, « Interactions du joueur (chantier M6) », « Portes ouvrables ».
 
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_berge_portes.py"
 
 Sans plancher d'essai (celui de jeu_m6.py, VC_PLANCHER, n'est plus posé). Déroulé :
   berge     balayage de rayons verticaux sur toute la largeur de la berge (de la bordure de la rue au quai) autour de l'axe du square : premier
-            sol touché, acteur, hauteur ; Camille posée sur la promenade (hauteur des pieds), marche 6 m le long de la promenade, puis
+            sol touché, acteur, hauteur ; le joueur posé sur la promenade (hauteur des pieds), marche 6 m le long de la promenade, puis
             s'accoude à la rambarde la plus proche (F) et se redresse ; passants de la berge : hauteur de leurs pieds au-dessus du sol touché.
   portes    pour chaque baie essayée (VC_BAIES, défaut : le portail de la cathédrale, la porte d'angle et une porte-fenêtre du Napoléon) :
-            fermée d'abord (sans animation), Camille dehors face à la baie, F (`agir`) : main à la poignée, ouverture ; elle entre et
+            fermée d'abord (sans animation), le joueur dehors face à la baie, F (`agir`) : main à la poignée, ouverture ; il entre et
             traverse la baie ; de l'intérieur, F : fermeture. Vues fixes de l'extérieur et de l'intérieur. Mesures : lacets des vantaux, rayon
-            horizontal à 1 m au milieu de la baie (bloqué fermée, libre ouverte), écart main-poignée, passage de Camille (sa capsule a-t-elle
+            horizontal à 1 m au milieu de la baie (bloqué fermée, libre ouverte), écart main-poignée, passage du joueur (sa capsule a-t-elle
             franchi le plan de la baie), passants à moins de 60 cm d'un vantail fermé.
 Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures/berge_portes) : captures PNG (converties en JPEG par planche_berge_portes.py),
 berge_portes_trace.json, berge_portes_mesures.json. VC_PREMIER : attente des shaders (60 s). VC_BERGE=0 : portes seules (par exemple VC_BAIES=porte_com739).
-VC_SALLES=739,555 : à la place, dans ces salles de commerces.json, Camille essaie (F) chaque lampe et jusqu'à trois sièges ; un état et une image par essai.
+VC_SALLES=739,555 : à la place, dans ces salles de commerces.json, le joueur essaie (F) chaque lampe et jusqu'à trois sièges ; un état et une image par essai.
 """
 import json
 import math
@@ -182,7 +182,7 @@ def vue_libre(c, ext, signe, cible):
 
 
 def attendre_sol(q, maxi=40.0):
-    """Tient Camille au-dessus de q tant que la case du décor n'est pas chargée (rayon vers le bas qui touche quelque chose)."""
+    """Tient le joueur au-dessus de q tant que la case du décor n'est pas chargée (rayon vers le bas qui touche quelque chose)."""
     t0 = time.time()
     while time.time() - t0 < maxi:
         r = rayon(q + unreal.Vector(0, 0, 300), q - unreal.Vector(0, 0, 300), [pion()])
@@ -214,7 +214,7 @@ def scenario():
                              "z_par_y": {str(round(BERGE.y + iy * 100.0)): sorted({(b["r"] or {}).get("z") for b in bal if b["y"] == round(BERGE.y + iy * 100.0)} - {None})[:4]
                                          for iy in range(-52, 30, 4)}}
     log("balayage berge :", len(bal), "rayons,", len(defauts), "défauts")
-    # Camille sur la promenade : pieds
+    # Le joueur sur la promenade : pieds
     place(q + unreal.Vector(0, 0, 100), -90.0)
     yield 3.0
     l = trace("berge_pose")
@@ -372,7 +372,7 @@ def scenario_portes(mes):
             t1 = time.time()
             while time.time() - t1 < 120 and "poignee_ext" not in baie(nom)["vantaux"][0]:
                 yield 1.0
-            log(nom, "salle présente après", round(time.time() - t1), "s ; Camille en", pion().get_actor_location().to_tuple())
+            log(nom, "salle présente après", round(time.time() - t1), "s ; le joueur en", pion().get_actor_location().to_tuple())
             yield 1.0
             appel("porte", nom, False, True)
             yield 1.0

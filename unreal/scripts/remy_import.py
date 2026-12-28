@@ -11,7 +11,7 @@ import unreal
 
 from remy import AR, ASSEMBLE, AT, EAL, ENV, MEL, MH, MODELE, OPT, SORTIE, log
 
-MELANINE = float(ENV.get("VC_REMY_MELANINE") or 0.72)          # brun foncé, comme Camille
+MELANINE = float(ENV.get("VC_REMY_MELANINE") or 0.72)          # brun foncé
 ROUGEUR = float(ENV.get("VC_REMY_ROUGEUR") or 0.22)
 MECHES = {"Cheveux": ("Hair", ENV.get("VC_REMY_COIFFURE") or "Hair_S_SideSweptFringe"), "Sourcils": ("Eyebrows", ENV.get("VC_REMY_SOURCILS") or "Eyebrows_M_Thick"),
           "Cils": ("Eyelashes", "Eyelashes_S_Thin"), "Barbe": ("Beards", ENV.get("VC_REMY_BARBE") or "Beard_M_Stubble")}
@@ -272,6 +272,6 @@ def importer():
     for c in cibles:
         EAL.save_asset(c, False)
     abp = heros.fait_abp(corps)
-    heros.anime_corps_de_bp_camille(bp, abp)
+    heros.anime_corps_de_bp_joueur(bp, abp)
     EAL.save_directory(MH, True, True)
     EAL.save_directory("/Game/Remy", True, True)

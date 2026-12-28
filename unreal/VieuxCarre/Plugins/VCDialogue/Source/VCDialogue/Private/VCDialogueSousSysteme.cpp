@@ -174,7 +174,7 @@ namespace
 
 	FAutoConsoleCommandWithWorldAndArgs CmdParler(TEXT("vc.Parler"), TEXT("Aborde la personne la plus proche (comme la touche E)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Parler(); } }));
-	FAutoConsoleCommandWithWorldAndArgs CmdDire(TEXT("vc.Dire"), TEXT("vc.Dire <réplique de Camille>"),
+	FAutoConsoleCommandWithWorldAndArgs CmdDire(TEXT("vc.Dire"), TEXT("vc.Dire <réplique du joueur>"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Dire(FString::Join(A, TEXT(" "))); } }));
 	FAutoConsoleCommandWithWorldAndArgs CmdFin(TEXT("vc.FinDialogue"), TEXT("Termine la conversation (souvenir enregistré)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* W) { if (auto* S = SousSystemeDe(W)) { S->Fermer(); } }));
@@ -531,14 +531,14 @@ bool UVCDialogueSousSysteme::OuvrirRecit(AActor* Acteur, const FString& Id)
 	return true;
 }
 
-void UVCDialogueSousSysteme::JouerReplique(bool bCamille, const FString& Texte, const FString& Emotion, const FString& Geste)
+void UVCDialogueSousSysteme::JouerReplique(bool bJoueur, const FString& Texte, const FString& Emotion, const FString& Geste)
 {
-	if (bCamille)
+	if (bJoueur)
 	{
 		DerniereReplique = Texte;
 		if (Scene.IsValid())
 		{
-			Scene->SurRepliqueCamille(Texte);
+			Scene->SurRepliqueJoueur(Texte);
 		}
 		return;
 	}
@@ -797,7 +797,7 @@ bool UVCDialogueSousSysteme::OuvrirConversation(AActor* Acteur, const FString& I
 			UE_LOG(LogVCDialogue, Log, TEXT("fiche : %s"), *Fiche);
 			S->SurOuverture.Broadcast(Fiche);
 		});
-		// Préparation (fiche, consignes et échanges calculés d'avance) pendant que Camille s'approche et tape : le fil de travail
+		// Préparation (fiche, consignes et échanges calculés d'avance) pendant que le joueur s'approche et tape : le fil de travail
 		// est unique, donc une réplique envoyée avant la fin attend son tour et n'est pas perdue.
 		if (C && Gen == Generation.load())
 		{
@@ -825,7 +825,7 @@ bool UVCDialogueSousSysteme::Saisie(const FString& Texte)
 	}
 	if (!bFin && Scene.IsValid() && Scene->EstActive() && !Scene->EstPrete())
 	{
-		return false;   // Camille n'est pas encore arrivée devant lui : la ligne reste dans le champ
+		return false;   // Le joueur n'est pas encore arrivé devant lui : la ligne reste dans le champ
 	}
 	Dire(R);
 	return true;
@@ -857,7 +857,7 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 	Etat = EVCDialogueEtat::Calcul;
 	if (Scene.IsValid())
 	{
-		Scene->SurRepliqueCamille(R);
+		Scene->SurRepliqueJoueur(R);
 	}
 	if (bEssai)
 	{
@@ -887,7 +887,7 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 	}
 	const FString Sit = SituationJson();
 	const int32 Gen = Generation;
-	UE_LOG(LogVCDialogue, Log, TEXT("Camille : %s | situation %s"), *R, *Sit);
+	UE_LOG(LogVCDialogue, Log, TEXT("Joueur : %s | situation %s"), *R, *Sit);
 	TWeakObjectPtr<UVCDialogueSousSysteme> Moi(this);
 	Envoyer([this, Moi, Gen, Sit, R]()
 	{
@@ -914,7 +914,7 @@ void UVCDialogueSousSysteme::Dire(const FString& Replique)
 			(*T)->TryGetStringField(TEXT("texte"), Tour.Texte);
 			(*T)->TryGetStringField(TEXT("emotion"), Tour.Emotion);
 			(*T)->TryGetStringField(TEXT("geste"), Tour.Geste);
-			(*T)->TryGetStringField(TEXT("camille"), Tour.Jugement);
+			(*T)->TryGetStringField(TEXT("joueur"), Tour.Jugement);
 			(*T)->TryGetStringArrayField(TEXT("nouveaux_faits"), Tour.NouveauxFaits);
 			(*T)->TryGetNumberField(TEXT("confiance_avant"), Tour.ConfianceAvant);
 			(*T)->TryGetNumberField(TEXT("confiance_apres"), Tour.ConfianceApres);
@@ -1069,7 +1069,7 @@ void UVCDialogueSousSysteme::Erreur(const FString& M)
 	SurErreur.Broadcast(M);
 }
 
-// ------------------------------------------------------------------ le passant s'arrête et se tourne vers Camille
+// ------------------------------------------------------------------ le passant s'arrête et se tourne vers le joueur
 
 void UVCDialogueSousSysteme::ArreterInterlocuteur(AActor* A, const FString& Activite)
 {
@@ -1127,7 +1127,7 @@ void UVCDialogueSousSysteme::ArreterInterlocuteur(AActor* A, const FString& Acti
 		}
 		EtatsArret.Add(St);
 	}
-	// Camille s'approche et se tourne vers lui, les passants se tournent vers elle : mise en scène (VCScene)
+	// Le joueur s'approche et se tourne vers lui, les passants se tournent vers lui : mise en scène (VCScene)
 	if (Scene.IsValid())
 	{
 		Scene->Ouvrir(A, Groupe, Activite);
@@ -1183,7 +1183,7 @@ void UVCDialogueSousSysteme::ModeSaisie(bool bActif)
 	}
 	else if (bActif && Fenetre.IsValid())
 	{
-		// tout le clavier va à l'interface : ZQSD s'écrivent dans la réplique au lieu de faire marcher Camille
+		// tout le clavier va à l'interface : ZQSD s'écrivent dans la réplique au lieu de faire marcher le joueur
 		FInputModeUIOnly M;
 		TSharedPtr<SWidget> Cible = Etat == EVCDialogueEtat::Attente ? Fenetre->GetSaisie() : TSharedPtr<SWidget>(Fenetre);
 		M.SetWidgetToFocus(Cible);

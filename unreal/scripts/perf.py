@@ -32,7 +32,7 @@ LIEUX = {
     "bourbon_nuit": dict(lieu=(-6400, 515.95, 190, 180), nuit=1), "jackson_nuit": dict(lieu=(518, 30000, 190, -90), nuit=1),
     # vues des photos de référence (comparaison d'image, chantier graphique)
     "angle": dict(lieu=(5280, 11532, 190, -37.5), tangage=6), "rue": dict(lieu=(-35700, 11352, 190, -1.5), tangage=0), "aerien": dict(lieu=(-5762, 41474, 6200, -70.8), tangage=-15, vitesse=1, cap=-70.8, tour=0), "angle_nuit": dict(lieu=(5280, 11532, 190, -37.5), tangage=6, nuit=1),
-    # gros plans (champ étroit, Camille cachée) : détail de près, chantier graphique
+    # gros plans (champ étroit, le joueur cachée) : détail de près, chantier graphique
     "gp_fanfare": dict(lieu=(-900, 32500, 190, -90), champ=26, tangage=0, tour=0), "gp_mur": dict(lieu=(-6400, 515.95, 190, 215), champ=38, tangage=4, tour=0),
     "gp_brique": dict(lieu=(-6400, 515.95, 190, 128), champ=45, tangage=12, tour=0), "gp_angle": dict(lieu=(5280, 11532, 190, -37.5), champ=22, tangage=0, tour=0),
     "gp_palmier": dict(lieu=(518, 30000, 190, -62), champ=26, tangage=2, tour=0), "gp_passants": dict(lieu=(-6400, 515.95, 190, 180), champ=16, tangage=-2, tour=0),

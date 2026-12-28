@@ -1,4 +1,4 @@
-"""Regard de Camille et des passants (chantier M3 de docs/TODO.md ; voir docs/UNREAL.md, « Regard de Camille et des passants »).
+"""Regard du joueur et des passants (chantier M3 de docs/TODO.md ; voir docs/UNREAL.md, « Regard du joueur et des passants »).
 
 Le choix de la cible, les limites d'angle, le lissage et les traces de visibilité sont en C++ dans le greffon `VCFoule` (`VCRegard.cpp`,
 sous-système `UVCFouleSousSysteme`, qui a déjà la grille des passants). Ce script ne fait que les données et le plan d'animation :

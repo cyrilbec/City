@@ -2,7 +2,7 @@
 
     python unreal/scripts/planche_berge_portes.py [dossier]
 Convertit d'abord les captures PNG du dossier en JPEG (qualité 88, les PNG sont effacés), puis écrit `planche_berge_portes.png` : une ligne
-pour la berge (Camille debout et en marche sur la promenade, accoudée, passants), une ligne par baie (fermée dehors, main, ouverture, ouverte,
+pour la berge (le joueur debout et en marche sur la promenade, accoudé, passants), une ligne par baie (fermée dehors, main, ouverture, ouverte,
 passage, ouverte dedans, fermeture, fermée dedans), légendes lues dans `berge_portes_mesures.json`.
 """
 import json

@@ -143,12 +143,12 @@ void FVCRencontre::Demonter()
 	bMontee = false;
 }
 
-FVector FVCRencontre::SolCamille() const { return Perso ? Perso->GetActorLocation() - FVector(0, 0, DemiCapsule) : FVector::ZeroVector; }
-FVector FVCRencontre::AvantCamille() const { return Perso ? Perso->GetActorForwardVector().GetSafeNormal2D() : FVector::ForwardVector; }
-FVector FVCRencontre::OsCamille(const TCHAR* Os) const
+FVector FVCRencontre::SolJoueur() const { return Perso ? Perso->GetActorLocation() - FVector(0, 0, DemiCapsule) : FVector::ZeroVector; }
+FVector FVCRencontre::AvantJoueur() const { return Perso ? Perso->GetActorForwardVector().GetSafeNormal2D() : FVector::ForwardVector; }
+FVector FVCRencontre::OsJoueur(const TCHAR* Os) const
 {
-	const USkeletalMeshComponent* B = In ? In->CorpsCamille() : nullptr;
-	return B && B->GetBoneIndex(Os) != INDEX_NONE ? B->GetBoneLocation(Os) : SolCamille() + FVector(0, 0, 150);
+	const USkeletalMeshComponent* B = In ? In->CorpsJoueur() : nullptr;
+	return B && B->GetBoneIndex(Os) != INDEX_NONE ? B->GetBoneLocation(Os) : SolJoueur() + FVector(0, 0, 150);
 }
 
 bool FVCRencontre::Sol(const FVector& P, float& Z, float Haut, float Bas) const
@@ -484,7 +484,7 @@ void FVCRencontre::Commencer()
 	Phase = 1;
 	T = TPhase = 0.f;
 	Estompe = 1.f;
-	Cam = FVCCamille();
+	Cam = FVCJoueur();
 	LisseG = FVCGeste();
 	PoidsBras[0] = PoidsBras[1] = 0.f;
 	MainLisse[0] = MainLisse[1] = FVector::ZeroVector;
@@ -526,20 +526,20 @@ void FVCRencontre::TickApproche(float Dt)
 		if (!bAssise)
 		{
 			USkeletalMeshComponent* M = In->GesteDebut(UVCGesteAnim::StaticClass());
-			AnimCamille = M ? Cast<UVCGesteAnim>(M->GetAnimInstance()) : nullptr;
-			if (!AnimCamille.IsValid()) { Arreter(); return; }
+			AnimJoueur = M ? Cast<UVCGesteAnim>(M->GetAnimInstance()) : nullptr;
+			if (!AnimJoueur.IsValid()) { Arreter(); return; }
 			if (!Repos) Repos = Actif<UAnimSequence>(TEXT("/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop.M_Relaxed_Stand_Idle_Loop"));
-			AnimCamille->Jouer(Repos, 0.f);
+			AnimJoueur->Jouer(Repos, 0.f);
 		}
 		Debut();
 	}
 }
 
-/** Retouches lissées sur le mannequin, et bras de Camille par la cinématique inverse d'ABP_Camille. */
-void FVCRencontre::AppliquerCamille(float Dt)
+/** Retouches lissées sur le mannequin, et bras du joueur par la cinématique inverse d'ABP_Camille. */
+void FVCRencontre::AppliquerJoueur(float Dt)
 {
-	USkeletalMeshComponent* B = In->CorpsCamille();
-	USkeletalMeshComponent* M = AnimCamille.IsValid() ? AnimCamille->GetSkelMeshComponent() : nullptr;
+	USkeletalMeshComponent* B = In->CorpsJoueur();
+	USkeletalMeshComponent* M = AnimJoueur.IsValid() ? AnimJoueur->GetSkelMeshComponent() : nullptr;
 	const float K = 3.2f, E = Estompe;
 	LisseG.Descente = FMath::FInterpTo(LisseG.Descente, Cam.Descente * E, Dt, K);
 	LisseG.Genou = FMath::FInterpTo(LisseG.Genou, Cam.Genou * E, Dt, K);
@@ -551,14 +551,14 @@ void FVCRencontre::AppliquerCamille(float Dt)
 	{
 		const FVector R = M->GetComponentTransform().InverseTransformPosition(Cam.Regard);
 		LisseG.Regard = LisseG.Regard.IsZero() ? R : FMath::VInterpTo(LisseG.Regard, R, Dt, 5.f);
-		AnimCamille->G = LisseG;
-		AnimCamille->Avancer(Dt);
+		AnimJoueur->G = LisseG;
+		AnimJoueur->Avancer(Dt);
 	}
 	if (!B) return;
 	FVector Vise[2], Coude[2];
 	FRotator Poignet[2];
 	float Max = 0.f;
-	const FVector Av = AvantCamille(), Dr = Perso->GetActorRightVector();
+	const FVector Av = AvantJoueur(), Dr = Perso->GetActorRightVector();
 	for (int32 c = 0; c < 2; ++c)
 	{
 		const FString Co = c ? TEXT("r") : TEXT("l");
@@ -620,20 +620,20 @@ bool FVCRencontre::Avancer(float Dt)
 	{
 		Jouer(Dt);
 		if (TPhase > 1.2f && In->Marche()) Arreter();
-		else AppliquerCamille(Dt);
+		else AppliquerJoueur(Dt);
 		return true;
 	}
 	// sortie
 	Estompe = FMath::FInterpConstantTo(Estompe, 0.f, Dt, 1.f);
 	const bool bFini = Sortir(Dt);
-	if (AnimCamille.IsValid() || bAssise) AppliquerCamille(Dt);
+	if (AnimJoueur.IsValid() || bAssise) AppliquerJoueur(Dt);
 	if (!bFini) return true;
 	In->Bras(0.f, FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector, FVector::ZeroVector, FRotator::ZeroRotator, FRotator::ZeroRotator);
 	if (!bAssise) In->GesteFin();
 	Fin();
 	CameraRendre();
 	if (Cm && Cm->MovementMode == MOVE_None) Cm->SetMovementMode(MOVE_Walking);
-	AnimCamille.Reset();
+	AnimJoueur.Reset();
 	Phase = 0;
 	return false;
 }
@@ -700,7 +700,7 @@ bool UVCRencontres::Touche()
 	}
 	if (Proposee == INDEX_NONE || CVarRencontres.GetValueOnGameThread() == 0) return false;
 	UVCInteractionSousSysteme* In = GetWorld()->GetSubsystem<UVCInteractionSousSysteme>();
-	if (!In || In->Occupee() || !In->Camille()) return false;
+	if (!In || In->Occupee() || !In->Joueur()) return false;
 	Jouee = Proposee;
 	Proposee = INDEX_NONE;
 	Invite.Reset();
@@ -727,7 +727,7 @@ void UVCRencontres::Tick(float DeltaTime)
 	if (!Scenes.Num()) return;
 	APlayerController* PC = UGameplayStatics::GetPlayerController(W, 0);
 	UVCInteractionSousSysteme* In = W->GetSubsystem<UVCInteractionSousSysteme>();
-	ACharacter* C = In ? In->Camille() : nullptr;
+	ACharacter* C = In ? In->Joueur() : nullptr;
 	if (!PC || !C) return;
 	if (!Porteur)
 	{
@@ -875,7 +875,7 @@ void UVCRencontres::TickEssai(float Dt)
 		if (TEssai > 8.f)
 		{
 			Noter(TEXT("repos"));
-			Mesures += FString::Printf(TEXT("%s avant : %s ; camille %s ; lieu %s\n"), *R.Id, *Etat(this), *C->GetActorLocation().ToCompactString(), *R.Lieu.ToCompactString());
+			Mesures += FString::Printf(TEXT("%s avant : %s ; joueur %s ; lieu %s\n"), *R.Id, *Etat(this), *C->GetActorLocation().ToCompactString(), *R.Lieu.ToCompactString());
 			Capture(R.Id + TEXT("_0"));
 			EtapeEssai = 3; TEssai = 0.f;
 		}
@@ -892,7 +892,7 @@ void UVCRencontres::TickEssai(float Dt)
 		const TArray<float> I = R.Instants();
 		if (R.Phase != 2) TEssai = 0.f;
 		else if (TEssai > 2.f) Mesurer();
-		if (R.Phase == 2 && I.IsValidIndex(IPrise) && R.TPhase >= I[IPrise]) { Capture(FString::Printf(TEXT("%s_%d"), *R.Id, ++IPrise)); Mesures += FString::Printf(TEXT("%s t=%.1f main droite %s camille %s\n"), *R.Id, R.TPhase, *R.OsCamille(TEXT("hand_r")).ToCompactString(), *R.Cam.Main[1].ToCompactString()); }
+		if (R.Phase == 2 && I.IsValidIndex(IPrise) && R.TPhase >= I[IPrise]) { Capture(FString::Printf(TEXT("%s_%d"), *R.Id, ++IPrise)); Mesures += FString::Printf(TEXT("%s t=%.1f main droite %s joueur %s\n"), *R.Id, R.TPhase, *R.OsJoueur(TEXT("hand_r")).ToCompactString(), *R.Cam.Main[1].ToCompactString()); }
 		if (!I.IsValidIndex(IPrise) && TEssai > 0.3f && R.Phase == 2) { Noter(TEXT("scene")); Touche(); EtapeEssai = 5; TEssai = 0.f; }
 		if (Jouee == INDEX_NONE) { Mesures += R.Id + TEXT(" : interrompue\n"); EtapeEssai = 5; TEssai = 0.f; }
 		break;

@@ -78,7 +78,7 @@ void FVCRecit::Charger(const FString& Fichier_, const FString& Prefixe)
 FString FVCRecit::Accorder(const FString& T)
 {
 	const bool bHomme = HerosHomme();
-	FString R = T.Replace(TEXT("{nom}"), bHomme ? TEXT("Rémy") : TEXT("Camille"));
+	FString R = T.Replace(TEXT("{nom}"), TEXT("Rémy"));
 	int32 Debut = 0;
 	while ((Debut = R.Find(TEXT("{"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Debut)) != INDEX_NONE)
 	{
@@ -130,8 +130,6 @@ void FVCRecit::LireFichier(const FString& F, const FString& Prefixe)
 	{
 		for (const auto& K : (*P)->Values) { Noms.Add(Prefixe + FString(K.Key), K.Value->AsString()); }
 	}
-	FString NomH;
-	if (O->TryGetStringField(TEXT("nom_h"), NomH)) { Noms.Add(TEXT("heros_h"), NomH); }
 	const TArray<TSharedPtr<FJsonValue>>* A;
 	if (O->TryGetArrayField(TEXT("rue"), A))
 	{
@@ -273,9 +271,7 @@ void FVCRecit::Commencer(const FString& Id, const AActor* A)
 	Souvenirs.Remove(TEXT("joueur.homme"));
 	Souvenirs.Remove(TEXT("joueur.femme"));
 	Souvenirs.Add(bHomme ? TEXT("joueur.homme") : TEXT("joueur.femme"));
-	FString NomHomme;
-	if (const FString* X = Noms.Find(TEXT("heros_h"))) { NomHomme = *X; }
-	Noms.Add(TEXT("camille"), bHomme && !NomHomme.IsEmpty() ? NomHomme : FString(TEXT("Camille")));
+	Noms.Add(TEXT("joueur"), TEXT("Rémy"));
 	for (auto& K : Conversations.FindChecked(Id).Noeuds)
 	{
 		for (FVCReplique& L : K.Value.Lignes) { L.Texte = Accorder(bHomme && !L.TexteH.IsEmpty() ? L.TexteH : L.TexteF); }
@@ -346,10 +342,10 @@ void FVCRecit::Jouer(int32 k)
 	Taire();
 	iLigne = k;
 	const FVCReplique& R = N->Lignes[k];
-	const bool bJoueur = R.Qui == TEXT("camille") || R.Qui == TEXT("joueur");
+	const bool bJoueur = R.Qui == TEXT("joueur");
 	int32 Deux = INDEX_NONE;
 	const FString Prefixe = IdConv.FindChar(TEXT(':'), Deux) ? IdConv.Left(Deux + 1) : FString();
-	const FString* Nm = bJoueur ? Noms.Find(TEXT("camille")) : Noms.Find(Prefixe + R.Qui);
+	const FString* Nm = bJoueur ? Noms.Find(TEXT("joueur")) : Noms.Find(Prefixe + R.Qui);
 	if (!Nm) { Nm = Noms.Find(R.Qui); }
 	NomQui = Nm && !Nm->IsEmpty() ? *Nm : NomPassant;
 	TexteLigne = R.Texte;
@@ -419,7 +415,7 @@ void FVCRecit::Tick(float Dt)
 	if (!bActif) { return; }
 	if (!bPret)
 	{
-		// la première réplique attend que Camille soit en place, jamais plus de 8 s
+		// la première réplique attend que le joueur soit en place, jamais plus de 8 s
 		Attente += Dt;
 		if (Attente > 0.6f && (S->SceneEstPrete() || Attente > 8.f))
 		{

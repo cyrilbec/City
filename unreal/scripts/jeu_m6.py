@@ -1,11 +1,11 @@
-"""Chantier M6 : interactions de Camille (s'asseoir sur un banc, se relever, s'accouder à la rambarde de la berge) vérifiées EN JEU (jeu dans
-l'éditeur, deux verrous) ; voir docs/UNREAL.md, « Interactions de Camille (chantier M6) ».
+"""Chantier M6 : interactions du joueur (s'asseoir sur un banc, se relever, s'accouder à la rambarde de la berge) vérifiées EN JEU (jeu dans
+l'éditeur, deux verrous) ; voir docs/UNREAL.md, « Interactions du joueur (chantier M6) ».
 
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_m6.py"
 
 Prises (une par vue, caméra fixe de face puis de profil) :
-  banc      Camille est posée à 3 m du point de départ d'un banc libre du square Jackson (le plus proche du centre, VC_BANC : indice imposé),
+  banc      le joueur est posé à 3 m du point de départ d'un banc libre du square Jackson (le plus proche du centre, VC_BANC : indice imposé),
             l'interaction est lancée comme par la touche F (`VCInteractionSousSysteme.viser`) : approche, demi-tour, s'asseoir ; assise 3 s, puis
             F (`agir`) : se relever.
   rambarde  même chose à la rambarde de la berge la plus proche de l'axe du square ; accoudée 3 s, puis F : se redresser.
@@ -211,7 +211,7 @@ def tick_interne():
         cam.tags = ["VC_m6"]
         if PLANCHER:
             # plancher d'essai invisible sous la promenade de la berge (6 m x 3,3 m, dessus à 4,40 m), devant la rambarde la plus proche de l'axe
-            # du square : en jeu, la promenade s'affiche mais n'arrête pas Camille (constaté le 21/12 sur les 54 places de la berge) ; posé
+            # du square : en jeu, la promenade s'affiche mais n'arrête pas le joueur (constaté le 21/12 sur les 54 places de la berge) ; posé
             # dans le monde de l'éditeur, jamais enregistré (l'éditeur quitte sans sauver)
             pl = EAS.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(92.0, 38195.0, 430.0), unreal.Rotator(0, 0, 0))
             pl.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
@@ -251,7 +251,7 @@ def tick_interne():
             r = unreal.SystemLibrary.line_trace_single_for_objects(monde(), q + unreal.Vector(0, 0, 150), q - unreal.Vector(0, 0, 150), OBJETS, True,
                                                                    [pion()], unreal.DrawDebugTrace.NONE, True)
             if not (r[0] if isinstance(r, tuple) else r is not None) and time.time() - t_pose > 10 and e["candidats"].get(e["genre"]):
-                # pas de sol solide sous ce point (vu sur la berge : la promenade s'affiche, Camille passe au travers) : point suivant
+                # pas de sol solide sous ce point (vu sur la berge : la promenade s'affiche, le joueur passe au travers) : point suivant
                 g = e["genre"]
                 e["sans_sol"].append(e["info"][g]["i"])
                 log("pas de sol sous le point", e["info"][g]["i"], ": essai du suivant")

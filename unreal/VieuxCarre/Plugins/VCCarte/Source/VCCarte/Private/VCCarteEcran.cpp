@@ -315,7 +315,7 @@ int32 SVCCarte::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&
 		const FVector2D E = Ecran(*C, Jp);
 		P.Image(K + 7, VCImages::Picto(TEXT("i_cone")), E, 190, 190, 1.f, SurCarteAngle(Regard, C->Nord));
 		P.Image(K + 8, VCImages::Picto(TEXT("i_joueur")), E, 36, 36, 1.f, SurCarteAngle(Corps, C->Nord));
-		P.Ecrire(K + 9, X->Homme() ? TEXT("Rémy") : TEXT("Camille"), E + FVector2D(0, -32), 19.f, ROUGE, PAPIER, true);
+		P.Ecrire(K + 9, TEXT("Rémy"), E + FVector2D(0, -32), 19.f, ROUGE, PAPIER, true);
 	}
 	Liste.PopClip();
 	const int32 H = K + 12;
@@ -369,7 +369,7 @@ int32 SVCCarte::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&
 	}
 	else if (bJ)
 	{
-		Bas = X->Homme() ? TEXT("Rémy") : TEXT("Camille");
+		Bas = TEXT("Rémy");
 		const FVCZone* Z = C->Zones.FindByPredicate([&](const FVCZone& Q) { return (Q.Secret.IsEmpty() || X->Connu(Q.Secret)) && Q.Contient(Jp); });
 		Detail = FString::Printf(TEXT("%s, %s."), *(Z ? Z->Nom : C->QuartierEn(Jp)), *C->Quartier);
 	}

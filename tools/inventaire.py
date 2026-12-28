@@ -25,7 +25,7 @@ CODE = {".py", ".sh", ".ps1", ".cpp", ".h", ".inl", ".cs", ".ini", ".json", ".rs
 ZONES = [      # premier motif trouvé dans le chemin : la zone que sert le fichier
     ("bayou", r"bayou"), ("garden", r"/gd_|garden"), ("fleuve", r"fleuve"), ("montagne", r"montagne"), ("monde", r"/carte|socle|catalogue_modeles"),
     ("histoires", r"histoires|/dur|royal|ecrit_recit"), ("armes", r"armes"), ("faune", r"faune|animaux|oiseaux|mule"),
-    ("personnages", r"heros|remy|camille|robe|visage|mh_|_mh|tetes|personnage|passants|people|regard|posture|pieds|poignets|expressions|os_ik"),
+    ("personnages", r"heros|remy|robe|visage|mh_|_mh|tetes|personnage|passants|people|regard|posture|pieds|poignets|expressions|os_ik"),
     ("modeles", r"kit3d|/modele"), ("references", r"^references")]
 
 

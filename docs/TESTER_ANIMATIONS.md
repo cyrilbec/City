@@ -23,7 +23,7 @@ Demandé par l'utilisateur le 27/12/2026. Règle : **du moins cher au plus cher*
 - **Deux angles et un gros plan des mains**, à chaque passe.
 - **En mouvement** : suite d'images à la vraie cadence. Des images prises de loin en loin montrent les poses, pas les à-coups ni les glissades.
 - **Le geste entier** : approche, prise, levée, marche, pose, lâcher, et le retour au repos. Pas seulement la tenue.
-- **Plusieurs corps** : Camille, Rémy et un passant. **Pas de tests sur des silhouettes extrêmes** (décision de l'utilisateur, 27/12/2026).
+- **Plusieurs corps** : Rémy et un passant. **Pas de tests sur des silhouettes extrêmes** (décision de l'utilisateur, 27/12/2026).
 - **En jeu aussi, toujours.** Les poignets étaient bons dans les fichiers et tordus en jeu (retouche d'`ABP_Camille`, 27/12).
 
 ## Gagner du temps

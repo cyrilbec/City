@@ -1,6 +1,6 @@
 // Pigeons et groupes d'oiseaux en vol (docs/UNREAL.md, « Oiseaux »). Remplace, quand vc.oiseaux vaut 1, la conduite de TickPigeons (ligne droite en 5 s) et
 // les cercles du matériau M_OiseauVol : chaque pigeon va d'un lieu libre à un autre par un trajet vérifié hors jeu contre la ville (Data/oiseaux.json,
-// vols_oiseaux.py) ; ici, on évite ce qui bouge (Camille, passants, voitures) et on contrôle les trajets proches par des balayages asynchrones.
+// vols_oiseaux.py) ; ici, on évite ce qui bouge (le joueur, passants, voitures) et on contrôle les trajets proches par des balayages asynchrones.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -14,7 +14,7 @@ struct FVCOiseauxAgent
 {
 	FVector2D Pos = FVector2D::ZeroVector, Vit = FVector2D::ZeroVector;
 	double Rayon = 30.0, Haut = 185.0;
-	bool bCamille = false, bVoiture = false;
+	bool bJoueur = false, bVoiture = false;
 };
 
 class FVCOiseaux
@@ -70,7 +70,7 @@ private:
 	int32 Issues(int32 Lieu) const;
 	void Ecarte(FPigeonVivant& D, const FVector2D& Menace);
 	void Pose(FPigeonVivant& D, FDoubleProperty* PEtat);
-	void Controle(UWorld* W, const FVector& Camille);
+	void Controle(UWorld* W, const FVector& Joueur);
 	void Groupes(UWorld* W, double Dt, const FVector2D& Oeil, const FVector2D& Reg, double CosChamp);
 	void CreeGroupes(UWorld* W);
 

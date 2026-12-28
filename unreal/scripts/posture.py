@@ -1,6 +1,6 @@
-"""Posture de Camille (chantier M1 de docs/TODO.md) : pieds rapprochés, genoux un peu rentrés, bassin un peu plus mobile, pieds calés au sol.
+"""Posture du joueur (chantier M1 de docs/TODO.md) : pieds rapprochés, genoux un peu rentrés, bassin un peu plus mobile, pieds calés au sol.
 
-Camille copie la pose du mannequin UEFN masqué (motion matching du Game Animation Sample, animations masculines) par le retargeter
+Le joueur copie la pose du mannequin UEFN masqué (motion matching du Game Animation Sample, animations masculines) par le retargeter
 `/Game/Camille/RTG_Manny_Camille` (noeud `RetargetPoseFromMesh` de `ABP_Camille`, voir `heros.py`). Ce script règle la pile d'opérations de ce
 retargeter ; il ne touche ni `ABP_Moteur` (motion matching, futur slot de gestes M8), ni `ABP_Camille`, ni le visage, la robe ou la taille.
 

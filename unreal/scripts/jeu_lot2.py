@@ -1,24 +1,24 @@
 """Vérification EN JEU du lot 2 de l'évitement (voir docs/UNREAL.md, « Évitement, lot 2 ») : croisements face à face, écart anticipé, voitures qui
-voient les piétons et Camille, serveur qui s'écarte, densité de la rue Bourbon, distance minimale à Camille.
+voient les piétons et le joueur, serveur qui s'écarte, densité de la rue Bourbon, distance minimale au joueur.
 
 Jeu dans l'éditeur (deux verrous, éditeur au premier plan, Git Bash avec MSYS_NO_PATHCONV=1) :
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_lot2.py"
 Variables : VC_ETIQ (étiquette des fichiers, « avant » : foule placée avant le lot 2, « apres »), VC_SORTIE (défaut
 out/vieux_carre/unreal/captures/lot2), VC_PREMIER (s de shaders, 45), VC_MESURE (s par segment du profileur, 15), VC_RELEVE (s de relevé, 25),
-VC_SEULEMENT (défaut densite,temps,releve,face,croise,voiture,camille_voiture,serveur,promenade).
+VC_SEULEMENT (défaut densite,temps,releve,face,croise,voiture,joueur_voiture,serveur,promenade).
 Chaque séquence de comportement est jouée deux fois, avec l'ancien comportement (vc.foule.lot2 0) puis le nouveau (1), mêmes acteurs, même départ :
-  densite        rue Bourbon, trois points : marcheurs chargés, à moins de 30 m de Camille ; deux vues (lot2_bourbon_<étiquette>_<k>) ;
+  densite        rue Bourbon, trois points : marcheurs chargés, à moins de 30 m du joueur ; deux vues (lot2_bourbon_<étiquette>_<k>) ;
   temps          temps d'image (profileur CSV) et coût du greffon, rue Bourbon : lot 2, ancien, lot 2 ;
-  releve         rue Bourbon puis rue de Chartres, VC_RELEVE s, Camille immobile à l'écart : traversées entre passants (corps à moins de 40 cm),
+  releve         rue Bourbon puis rue de Chartres, VC_RELEVE s, le joueur immobile à l'écart : traversées entre passants (corps à moins de 40 cm),
                  frôlements (50 cm), distance de début d'écart face à face, sorties de blocage, contacts marcheur-objet (obstacles.py),
                  voitures arrêtées pour un piéton ;
   face           deux marcheurs seuls remis face à face (7 m chacun) là où le trottoir est étroit : distance minimale entre eux, qui cède ;
   croise         la même chose là où il y a de la place : distance à laquelle l'écart commence ;
   voiture        un marcheur qui traverse la chaussée devant une voiture recalée pour arriver 1,2 s après lui ;
-  camille_voiture  Camille debout sur la voie, 25 m devant une voiture ;
-  serveur        Camille marche vers un serveur sur son trajet (comme jeu_m7_metiers.py) ;
-  promenade      Camille marche 40 s rue Bourbon : distance minimale à un marcheur (corps affiché) et sa géométrie.
+  joueur_voiture  le joueur debout sur la voie, 25 m devant une voiture ;
+  serveur        le joueur marche vers un serveur sur son trajet (comme jeu_m7_metiers.py) ;
+  promenade      le joueur marche 40 s rue Bourbon : distance minimale à un marcheur (corps affiché) et sa géométrie.
 Toute la durée, l'état des métiers est relevé deux fois par seconde (lot2_metiers_trace.json, même format que m7m_trace.json :
 python tools/verif_metiers.py <fichier>). Écrit <sortie>/lot2_<séquence>_<passe>_<k>.png, lot2_mesures_<étiquette>.json, lot2_journal_<étiquette>.txt.
 """
@@ -45,7 +45,7 @@ ETIQ = ENV.get("VC_ETIQ") or "apres"
 PREMIER = float(ENV.get("VC_PREMIER") or 45)
 MESURE = float(ENV.get("VC_MESURE") or 15)
 RELEVE = float(ENV.get("VC_RELEVE") or 25)
-SEULEMENT = [e for e in (ENV.get("VC_SEULEMENT") or "densite,temps,releve,face,croise,voiture,camille_voiture,serveur,promenade").split(",") if e]
+SEULEMENT = [e for e in (ENV.get("VC_SEULEMENT") or "densite,temps,releve,face,croise,voiture,joueur_voiture,serveur,promenade").split(",") if e]
 BOURBON = (-6400.0, 515.95, 190.0)
 CHARTRES = None           # trouvé au passage : une rue avec voitures et marcheurs
 CSV_DIR = PROJET / "Saved" / "Profiling" / "CSV"
@@ -277,7 +277,7 @@ def segment(nom, v):
 
 
 def releve(lieu, pos, v):
-    """Camille immobile (cachée) : traversées, frôlements, début d'écart, contacts avec les objets pendant RELEVE s."""
+    """Le joueur immobile (cachée) : traversées, frôlements, début d'écart, contacts avec les objets pendant RELEVE s."""
     va(pos[0], pos[1], pos[2], 90.0, cache=True)
     vue_joueur()
     lot2(v)
@@ -304,7 +304,7 @@ def releve(lieu, pos, v):
     b = bilan()
     r = {"lot2": v, "marcheurs": len(ps), "releves": n, "contacts_objets": contacts, "objets": pires,
          "bilan": {k: b.get(k) for k in ("groupes", "marcheurs", "traversees", "frolements", "dist_min_paire", "debut_ecart_face", "sorties_de_blocage", "gardes", "cedes", "reculs", "profils",
-                                         "impasses", "ms_moyen", "ms_max", "arretes_par", "gap_min_voiture", "voitures", "heurts", "heurts_camille", "exemples_impasses")},
+                                         "impasses", "ms_moyen", "ms_max", "arretes_par", "gap_min_voiture", "voitures", "heurts", "heurts_joueur", "exemples_impasses")},
          "voitures_arretees_pietons_max": max(arr_v or [0])}
     mes["releve"][f"{lieu}_{v}"] = r
     log("relevé", lieu, v, r)
@@ -373,7 +373,7 @@ def joue_paire(nom, r, v, da, db):
 def seq_paire(nom, etroit):
     paires = []
     for dx in (0.0, -5000.0, 5000.0, -10000.0, 10000.0):
-        va(BOURBON[0] + dx, BOURBON[1], BOURBON[2], 180.0, cache=True)      # Camille cachée, au milieu de la rue
+        va(BOURBON[0] + dx, BOURBON[1], BOURBON[2], 180.0, cache=True)      # Le joueur cachée, au milieu de la rue
         lot2(1)
         t0 = time.time()
         while time.time() - t0 < 20.0 and not paires:
@@ -446,7 +446,7 @@ def seq_voiture():
     va(*BOURBON, 180.0, cache=False)
 
 
-def seq_camille_voiture():
+def seq_joueur_voiture():
     va(*BOURBON, 180.0)
     yield 3.0
     p0 = xy(pion().get_actor_location())
@@ -457,7 +457,7 @@ def seq_camille_voiture():
         Lv = spv.get_spline_length()
         for dv in [Lv * j / 12.0 for j in range(12)]:
             dirs = [spv.get_direction_at_distance_along_spline((dv + 100 * k) % Lv, unreal.SplineCoordinateSpace.WORLD) for k in range(0, 34, 3)]
-            pm = au(spv, dv + 1200, Lv)                      # pas d'autre voiture sur les lieux : elle s'arrêterait derrière et non pour Camille
+            pm = au(spv, dv + 1200, Lv)                      # pas d'autre voiture sur les lieux : elle s'arrêterait derrière et non pour le joueur
             if any(o is not v and dist(xy(corps(o).get_world_location()), pm[:2]) < 4500.0 for o in vs):
                 continue
             if all(abs(x.x * dirs[0].x + x.y * dirs[0].y) > 0.97 for x in dirs):
@@ -466,8 +466,8 @@ def seq_camille_voiture():
         if choix:
             break
     if not choix:
-        mes["sequences"]["camille_voiture"] = {"erreur": "aucune voiture en ligne droite"}
-        log("camille_voiture : aucune voiture en ligne droite")
+        mes["sequences"]["joueur_voiture"] = {"erreur": "aucune voiture en ligne droite"}
+        log("joueur_voiture : aucune voiture en ligne droite")
         return
     v, spv, Lv, dv = choix
     ev = js(unreal.VCFouleSousSysteme.etat_voiture, v)
@@ -482,7 +482,7 @@ def seq_camille_voiture():
         regle(v, dv)
         cpos, vise = place_camera(au(spv, dv + 2300, Lv), (f.x, f.y), q[2], 750.0)
         camera(cpos, vise, 62.0)
-        etat["seq"] = f"camille_voiture_{passe}"
+        etat["seq"] = f"joueur_voiture_{passe}"
         mes["sequences"][etat["seq"]] = {"voiture": v.get_actor_label(), "captures": []}
         t0, tr_, kk = time.time(), [], 0
         while time.time() - t0 < 24.0:
@@ -493,7 +493,7 @@ def seq_camille_voiture():
             e = js(unreal.VCFouleSousSysteme.etat_voiture, v)
             tr_.append([round(time.time() - t0, 2), round(av), e.get("vitesse"), e.get("retenue"), e.get("reprend")])
             if kk < 3 and time.time() - t0 > [4.0, 8.0, 20.0][kk]:
-                capture(f"lot2_camille_voiture_{passe}_{kk}", {"avant_cm": round(av), "vitesse": e.get("vitesse")})
+                capture(f"lot2_joueur_voiture_{passe}_{kk}", {"avant_cm": round(av), "vitesse": e.get("vitesse")})
                 kk += 1
             yield 0.0
         arr = [t for t in tr_ if t[2] is not None and t[2] < 20 and any(u[2] and u[2] > 100 for u in tr_ if u[0] < t[0])]   # arrêtée après avoir roulé (0 est une vitesse)
@@ -505,7 +505,7 @@ def seq_camille_voiture():
                     dec = max(dec, ((tr_[i][2] or 0) - (tr_[j][2] or 0)) / (tr_[j][0] - tr_[i][0]))
                     break
         mes["sequences"][etat["seq"]].update({"arret_a_cm": arr[0][1] if arr else None, "deceleration_max_cm_s2": round(dec), "trace": tr_})
-        log("camille_voiture", passe, {k_: v_ for k_, v_ in mes["sequences"][etat["seq"]].items() if k_ not in ("trace", "captures")})
+        log("joueur_voiture", passe, {k_: v_ for k_, v_ in mes["sequences"][etat["seq"]].items() if k_ not in ("trace", "captures")})
         etat["seq"] = None
     lot2(1)
 
@@ -578,7 +578,7 @@ def seq_serveur():
                 l = math.radians(yaw)
                 camera(unreal.Vector(mx - math.sin(l) * 520, my + math.cos(l) * 520, m_["pos"][2] + 190), unreal.Vector(mx, my, m_["pos"][2] + 90), 55.0)
                 yield 0.15
-                capture(f"lot2_serveur_{passe}_{pris}", {"dist_camille": round(dc), "etape": m_["etape"], "ecart": m_["ecart"], "retenue": m_["retenue"], "cede": m_.get("cede")})
+                capture(f"lot2_serveur_{passe}_{pris}", {"dist_joueur": round(dc), "etape": m_["etape"], "ecart": m_["ecart"], "retenue": m_["retenue"], "cede": m_.get("cede")})
                 etat["dern_cap"] = time.time()
                 pris += 1
             yield 0.1
@@ -607,8 +607,8 @@ def seq_promenade():
         yield 40.0
         etat["marche"] = None
         vv, b = js(unreal.VCFouleSousSysteme.etat_vivant), bilan()
-        mes["sequences"][etat["seq"]].update({"vivant": {k_: vv.get(k_) for k_ in ("ecartes_camille", "arretes_camille", "faufiles_camille", "dist_min_camille", "dist_min_qui", "dist_min_detail")},
-                                              "bilan": {k_: b.get(k_) for k_ in ("traversees", "frolements", "dist_min_paire", "gardes", "cedes", "reculs", "debut_ecart_face", "heurts", "heurts_camille")}})
+        mes["sequences"][etat["seq"]].update({"vivant": {k_: vv.get(k_) for k_ in ("ecartes_joueur", "arretes_joueur", "faufiles_joueur", "dist_min_joueur", "dist_min_qui", "dist_min_detail")},
+                                              "bilan": {k_: b.get(k_) for k_ in ("traversees", "frolements", "dist_min_paire", "gardes", "cedes", "reculs", "debut_ecart_face", "heurts", "heurts_joueur")}})
         log("promenade", passe, mes["sequences"][etat["seq"]])
         etat["seq"] = None
     lot2(1)
@@ -656,8 +656,8 @@ def scenario():
         yield from seq_paire("face", True)
     if "croise" in SEULEMENT:
         yield from seq_paire("croise", False)
-    if "camille_voiture" in SEULEMENT:
-        yield from seq_camille_voiture()
+    if "joueur_voiture" in SEULEMENT:
+        yield from seq_joueur_voiture()
     if "serveur" in SEULEMENT:
         yield from seq_serveur()
     if "promenade" in SEULEMENT:
@@ -675,7 +675,7 @@ def tick(dt):
                 etat["releve_m"] = time.time() + 0.5
                 e = js(unreal.VCFouleSousSysteme.etat_metiers)
                 p = pion().get_actor_location()
-                trace_m.append({"t": round(unreal.GameplayStatics.get_time_seconds(monde()), 2), "seq": etat["seq"], "camille": [round(p.x), round(p.y), round(p.z)],
+                trace_m.append({"t": round(unreal.GameplayStatics.get_time_seconds(monde()), 2), "seq": etat["seq"], "joueur": [round(p.x), round(p.y), round(p.z)],
                                 "metiers": [{k: m_[k] for k in ("id", "genre", "etape", "pos", "lacet", "essieu", "inclinaison", "mode", "objets")} for m_ in e.get("metiers", [])]})
         if time.time() >= etat["attente"]:
             if etat["gen"] is None:

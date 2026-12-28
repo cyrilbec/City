@@ -1,6 +1,6 @@
-"""Exporte les courbes faciales des poses MetaHuman d'Epic (Facial_Poses) vers Data/expressions_camille.json.
+"""Exporte les courbes faciales des poses MetaHuman d'Epic (Facial_Poses) vers Data/expressions_visage.json.
 
-Lu par le greffon VCDialogue (VCScene) : pour chaque émotion renvoyée par le moteur, Camille mélange ces poses
+Lu par le greffon VCDialogue (VCScene) : pour chaque émotion renvoyée par le moteur, le joueur mélange ces poses
 (happy, sad, anger, fear, surprise) en courbes CTRL_expressions_*, que le visage MetaHuman recopie du corps.
 Commande : UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/expressions.py -unattended
 """
@@ -10,7 +10,7 @@ import unreal
 
 RACINE = "/MetaHumanCharacter/Optional/Animation/TemplateAnimations/Facial_Poses/"
 POSES = {"anger": "Anger", "fear": "Fear", "happy": "Happy", "sad": "Sad", "surprise": "Surprise"}
-SORTIE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VieuxCarre", "Data", "expressions_camille.json"))
+SORTIE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VieuxCarre", "Data", "expressions_visage.json"))
 
 lib = unreal.AnimationLibrary
 res = {}

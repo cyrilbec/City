@@ -1,4 +1,4 @@
-// Regard de Camille et des passants (chantier M3) : voir VCRegard.h et docs/UNREAL.md, « Regard de Camille et des passants ».
+// Regard du joueur et des passants (chantier M3) : voir VCRegard.h et docs/UNREAL.md, « Regard du joueur et des passants ».
 #include "VCRegard.h"
 
 #include "Animation/AnimInstance.h"
@@ -27,14 +27,14 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCRegard, Log, All);
 
-static TAutoConsoleVariable<int32> CVarRegard(TEXT("vc.regard"), 1, TEXT("Regard de Camille (M3) : 1 actif, 0 coupé (tête et yeux reviennent devant elle)."));
-static TAutoConsoleVariable<int32> CVarRegardPassants(TEXT("vc.regard.passants"), 1, TEXT("Coups d'oeil des passants vers Camille (M3) : 1 actif, 0 coupé."));
-static TAutoConsoleVariable<float> CVarRegardPart(TEXT("vc.regard.part"), 0.3f, TEXT("Part des marcheurs qui regardent Camille en la croisant (0..1, empreinte du nom)."));
+static TAutoConsoleVariable<int32> CVarRegard(TEXT("vc.regard"), 1, TEXT("Regard du joueur (M3) : 1 actif, 0 coupé (tête et yeux reviennent devant lui)."));
+static TAutoConsoleVariable<int32> CVarRegardPassants(TEXT("vc.regard.passants"), 1, TEXT("Coups d'oeil des passants vers Joueur (M3) : 1 actif, 0 coupé."));
+static TAutoConsoleVariable<float> CVarRegardPart(TEXT("vc.regard.part"), 0.3f, TEXT("Part des marcheurs qui regardent Joueur en la croisant (0..1, empreinte du nom)."));
 static TAutoConsoleVariable<int32> CVarRegardJournal(TEXT("vc.regard.journal"), 0, TEXT("Regard (M3) : 1 = chaque cible choisie et chaque fin dans le journal."));
-static TAutoConsoleVariable<int32> CVarSalut(TEXT("vc.salut"), 1, TEXT("Saluts (M7) : un passant qui regarde Camille pendant qu'elle le regarde hoche la tête ou fait un signe de la main ; 0 coupé."));
-static TAutoConsoleVariable<float> CVarSalutHoche(TEXT("vc.salut.hoche"), 0.6f, TEXT("Saluts (M7) : part des passants qui regardent Camille et hochent la tête quand elle les regarde (empreinte du nom)."));
+static TAutoConsoleVariable<int32> CVarSalut(TEXT("vc.salut"), 1, TEXT("Saluts (M7) : un passant qui regarde Joueur pendant qu'il le regarde hoche la tête ou fait un signe de la main ; 0 coupé."));
+static TAutoConsoleVariable<float> CVarSalutHoche(TEXT("vc.salut.hoche"), 0.6f, TEXT("Saluts (M7) : part des passants qui regardent Joueur et hochent la tête quand il les regarde (empreinte du nom)."));
 static TAutoConsoleVariable<float> CVarSalutSigne(TEXT("vc.salut.signe"), 0.25f, TEXT("Saluts (M7) : part qui fait un signe de la main (main libre ; sinon hochement)."));
-static TAutoConsoleVariable<float> CVarSalutMutuel(TEXT("vc.salut.mutuel"), 1.5f, TEXT("Saluts (M7) : bonus de score d'un passant qui regarde Camille (elle lui rend son regard)."));
+static TAutoConsoleVariable<float> CVarSalutMutuel(TEXT("vc.salut.mutuel"), 1.5f, TEXT("Saluts (M7) : bonus de score d'un passant qui regarde Joueur (il lui rend son regard)."));
 static TAutoConsoleVariable<float> CVarSalutFace(TEXT("vc.salut.face"), 22.f, TEXT("Saluts (lot 3) : un passant qui la regarde croise son regard si elle le regarde OU si son regard (corps, tête, yeux) passe à moins de N degrés de lui, à moins de 4,5 m."));
 extern TAutoConsoleVariable<int32> CVarLot3;           // VCVivant.cpp : quartier vivant, lot 3
 
@@ -198,9 +198,9 @@ int32 FVCRegard::OsRB(const USkeletalMeshComponent* M, const TCHAR* N)
 	return I;
 }
 
-// ------------------------------------------------------------------ Camille et données
+// ------------------------------------------------------------------ le joueur et données
 
-bool FVCRegard::TrouverCamille(UWorld* W)
+bool FVCRegard::TrouverJoueur(UWorld* W)
 {
 	APawn* P = UGameplayStatics::GetPlayerPawn(W, 0);
 	if (P && P == Pion.Get() && Corps.IsValid())
@@ -237,7 +237,7 @@ bool FVCRegard::TrouverCamille(UWorld* W)
 	PoigneeCorps = Corps->RegisterOnBoneTransformsFinalizedDelegate(FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateRaw(this, &FVCRegard::SurCorpsFinalise));
 	ClasseAbp = nullptr;
 	const FVector Av = Corps->GetComponentTransform().TransformVectorNoScale(FVector(0, 1, 0));
-	UE_LOG(LogVCRegard, Log, TEXT("Camille trouvée (%s) ; avant du corps (+Y) . avant du pion = %.2f"), *Nom(Enfant.Get()), FVector::DotProduct(Av.GetSafeNormal2D(), P->GetActorForwardVector().GetSafeNormal2D()));
+	UE_LOG(LogVCRegard, Log, TEXT("Joueur trouvé (%s) ; avant du corps (+Y) . avant du pion = %.2f"), *Nom(Enfant.Get()), FVector::DotProduct(Av.GetSafeNormal2D(), P->GetActorForwardVector().GetSafeNormal2D()));
 	return true;
 }
 
@@ -438,8 +438,8 @@ void FVCRegard::Choisir(UWorld* W, const TArray<FVCRegardPersonne>& Marcheurs, c
 				for (int32 i : *Liste)
 				{
 					const FPoint& Pt = Points[i];
-					const FVector2D VersCamille = C2 - FVector2D(Pt.Pos.X, Pt.Pos.Y);
-					if (FVector2D::DotProduct(VersCamille.GetSafeNormal(), Pt.N) < 0.25f) continue;      // derrière la vitrine
+					const FVector2D VersJoueur = C2 - FVector2D(Pt.Pos.X, Pt.Pos.Y);
+					if (FVector2D::DotProduct(VersJoueur.GetSafeNormal(), Pt.N) < 0.25f) continue;      // derrière la vitrine
 					FCible C; C.Genre = EGenre::Vitrine; C.Point = i;
 					C.Nom = FString::Printf(TEXT("v:%d:%d"), (int32)FMath::FloorToInt(Pt.Pos.X / 300.0), (int32)FMath::FloorToInt(Pt.Pos.Y / 300.0));
 					C.Pos = Pt.Pos;
@@ -508,8 +508,8 @@ void FVCRegard::Tick(UWorld* W, float DtIn, const TArray<FVCRegardPersonne>& Mar
 	if (EnConversation(W)) FinConversation = Horloge;
 	bConversation = Horloge - FinConversation < 3.0;          // et 3 s après : la scène D4 rend la tête, la caméra revient
 	const bool bPermis = bActif && !bConversation;
-	const bool bCamille = TrouverCamille(W);
-	if (bCamille)
+	const bool bJoueur = TrouverJoueur(W);
+	if (bJoueur)
 	{
 		ChargerPoints();
 		USkeletalMeshComponent* B = Corps.Get();
@@ -602,10 +602,10 @@ void FVCRegard::Tick(UWorld* W, float DtIn, const TArray<FVCRegardPersonne>& Mar
 		Ressort(Ey, EyV, FMath::Clamp(Gy - Ty - Hy, -YEUX_LACET, YEUX_LACET), 32.f, Dt);
 		Ressort(Ep, EpV, FMath::Clamp(Gp - Hp, -YEUX_TANGAGE, YEUX_TANGAGE), 32.f, Dt);
 		Poids += ((bPermis ? 1.f : 0.f) - Poids) * (1.f - FMath::Exp(-Dt / (bPermis ? 0.35f : 0.15f)));
-		if (HocheCamilleT > -50.f) { HocheCamilleT += Dt; if (HocheCamilleT > 0.65f) HocheCamilleT = -100.f; }
+		if (HocheJoueurT > -50.f) { HocheJoueurT += Dt; if (HocheJoueurT > 0.65f) HocheJoueurT = -100.f; }
 		Ecrire(Poids);
 	}
-	Passants(W, Dt, Marcheurs, bPermis && CVarRegardPassants.GetValueOnGameThread() != 0 && bCamille);
+	Passants(W, Dt, Marcheurs, bPermis && CVarRegardPassants.GetValueOnGameThread() != 0 && bJoueur);
 	const double Duree = FPlatformTime::Seconds() - T0;
 	TempsTotal += Duree;
 	TempsMax = FMath::Max(TempsMax, Duree);
@@ -636,7 +636,7 @@ void FVCRegard::Ecrire(float W)
 	}
 	// (M7) hochement de tête rendu à un passant qui la salue : 0,65 s, 9 degrés vers le bas, tête seule
 	const float AmpC = CVarLot3.GetValueOnGameThread() != 0 ? 14.f : 9.f;          // (lot 3) un peu plus ample
-	const float Hoche = HocheCamilleT >= 0.f && HocheCamilleT < 0.65f ? -AmpC * FMath::Sin(PI * HocheCamilleT / 0.65f) : 0.f;
+	const float Hoche = HocheJoueurT >= 0.f && HocheJoueurT < 0.65f ? -AmpC * FMath::Sin(PI * HocheJoueurT / 0.65f) : 0.f;
 	const float Yt = Ty * W, Yn = Hy * W * 0.35f, Yh = Hy * W * 0.65f, Pn = Hp * W * 0.4f, Ph = Hp * W * 0.6f + Hoche * W;
 	SortieBuste = Rz(Yt * 0.5f).Rotator();                           // spine_04 et spine_05, chacun la moitié
 	SortieCou = Delta(Yt + Yn, Pn, Yt, 0.f).Rotator();
@@ -679,11 +679,11 @@ void FVCRegard::LacherPassant(FCoup& C)
 void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& Marcheurs, bool bPermis)
 {
 	USkeletalMeshComponent* B = Corps.Get();
-	FVector TeteCamille = FVector::ZeroVector;
+	FVector TeteJoueur = FVector::ZeroVector;
 	if (B)
 	{
 		const int32 OT = B->GetBoneIndex(FName(TEXT("head")));
-		TeteCamille = OT != INDEX_NONE ? B->GetBoneLocation(B->GetBoneName(OT)) : B->GetComponentLocation() + FVector(0, 0, 160);
+		TeteJoueur = OT != INDEX_NONE ? B->GetBoneLocation(B->GetBoneName(OT)) : B->GetComponentLocation() + FVector(0, 0, 160);
 	}
 	for (int32 k = Coups.Num() - 1; k >= 0; --k)
 	{
@@ -697,10 +697,10 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 			continue;
 		}
 		C.T += Dt;
-		C.Vise = TeteCamille;
+		C.Vise = TeteJoueur;
 		const TArray<FTransform>& CS = M->GetComponentSpaceTransforms();
 		const FVector TeteCS = (C.Os[1] != INDEX_NONE && C.Os[1] < CS.Num()) ? CS[C.Os[1]].GetLocation() : FVector(0, 0, 160);
-		const FVector2D An = Angles(M->GetComponentTransform(), TeteCS, TeteCamille);
+		const FVector2D An = Angles(M->GetComponentTransform(), TeteCS, TeteJoueur);
 		if (FMath::Abs(An.X) > 80.f) C.T = FMath::Max(C.T, C.Duree);              // elle est passée derrière lui
 		Ressort(C.Poids, C.PoidsV, (bPermis && C.T < C.Duree) ? 1.f : 0.f, 7.f, Dt);
 		Ressort(C.Lacet, C.LacetV, FMath::Clamp(An.X, -60.f, 60.f), 8.f, Dt);
@@ -717,7 +717,7 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 			const FVector TeteLui = (C.Os[1] != INDEX_NONE && C.Os[1] < CS.Num()) ? M->GetComponentTransform().TransformPosition(CS[C.Os[1]].GetLocation()) : M->GetComponentLocation() + FVector(0, 0, 160);
 			const FVector2D AnC = Angles(B->GetComponentTransform(), TeteCSc, TeteLui);
 			const float Regard = (Ty + Hy + Ey) * Poids;              // où vont ses yeux, par rapport à l'avant de son corps
-			const bool bFace = FVector::Dist2D(TeteLui, TeteCamille) < 450.0 && FMath::Abs(FMath::FindDeltaAngleDegrees(Regard, AnC.X)) < CVarSalutFace.GetValueOnGameThread();
+			const bool bFace = FVector::Dist2D(TeteLui, TeteJoueur) < 450.0 && FMath::Abs(FMath::FindDeltaAngleDegrees(Regard, AnC.X)) < CVarSalutFace.GetValueOnGameThread();
 			if (bFace && C.Poids > 0.5f)
 			{
 				bMutuel = true;
@@ -742,7 +742,7 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 		{
 			if (!M.Acteur || !M.Corps) continue;
 			const FVector L = M.Corps->GetComponentLocation();
-			const FVector2D Rel = FVector2D(TeteCamille.X, TeteCamille.Y) - FVector2D(L.X, L.Y);
+			const FVector2D Rel = FVector2D(TeteJoueur.X, TeteJoueur.Y) - FVector2D(L.X, L.Y);
 			const float D = Rel.Size();
 			const float V = M.Vit.Size();
 			if (D < 120.f || D > 450.f || V < 30.f) continue;
@@ -756,14 +756,14 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 	if (Coups.Num() >= 3) return;
 	const APawn* P = Cast<APawn>(Pion.Get());
 	const FVector2D VCam = P ? FVector2D(P->GetVelocity().X, P->GetVelocity().Y) : FVector2D::ZeroVector;
-	const FVector2D C2(TeteCamille.X, TeteCamille.Y);
+	const FVector2D C2(TeteJoueur.X, TeteJoueur.Y);
 	const FVCRegardPersonne* Meilleur = nullptr;
 	float DMeilleur = 1e9f;
 	for (const FVCRegardPersonne& M : Marcheurs)
 	{
 		if (!M.Acteur || !M.Mesh || !M.Corps) continue;
 		const FVector L = M.Corps->GetComponentLocation();
-		const FVector2D Rel = C2 - FVector2D(L.X, L.Y);          // du passant vers Camille
+		const FVector2D Rel = C2 - FVector2D(L.X, L.Y);          // du passant vers le joueur
 		const float D = Rel.Size();
 		if (D < 120.f || D > 450.f || D >= DMeilleur) continue;
 		const float V = M.Vit.Size();
@@ -798,7 +798,7 @@ void FVCRegard::Passants(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& M
 	{
 		C.Duree = FMath::Max(C.Duree, 2.0f + 0.4f * Hasard.FRand());
 	}
-	C.Vise = TeteCamille;
+	C.Vise = TeteJoueur;
 	const int32 Id = C.Id;
 	C.H = Meilleur->Mesh->RegisterOnBoneTransformsFinalizedDelegate(FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateLambda([this, Id]() { SurPassantFinalise(Id); }));
 	Coups.Add(C);
@@ -1013,7 +1013,7 @@ void FVCRegard::Saluer(FCoup& C, float Dt, bool bMutuel)
 					++NbHochements;
 				}
 				C.Duree = FMath::Max(C.Duree, C.T + C.DureeSalut + 0.4f);
-				HocheCamilleT = -0.35f;                                  // elle le lui rend, un peu après
+				HocheJoueurT = -0.35f;                                  // il le lui rend, un peu après
 			}
 			const FString Ligne = FString::Printf(TEXT("%.2f salut %s : %s"), Horloge, *Nom(A), S == 2 ? TEXT("signe de la main") : S == 1 ? TEXT("hochement") : TEXT("aucun (regard seul)"));
 			Saluts.Add(Ligne);
@@ -1090,7 +1090,7 @@ FString FVCRegard::Etat() const
 	FString Sal;
 	for (const FString& H : Saluts) Sal += FString::Printf(TEXT("%s\"%s\""), Sal.IsEmpty() ? TEXT("") : TEXT(", "), *H.ReplaceCharWithEscapedChar());
 	const FString NomCible = Actuelle.Acteur.IsValid() ? Nom(Actuelle.Acteur.Get()) : Actuelle.Nom;
-	return FString::Printf(TEXT("{\"actif\": %d, \"camille\": %d, \"conversation\": %d, \"poids\": %.3f, \"cible\": {\"genre\": \"%s\", \"nom\": \"%s\", \"t\": %.2f, \"reste\": %.2f, \"x\": %.0f, \"y\": %.0f, \"z\": %.0f}, "
+	return FString::Printf(TEXT("{\"actif\": %d, \"joueur\": %d, \"conversation\": %d, \"poids\": %.3f, \"cible\": {\"genre\": \"%s\", \"nom\": \"%s\", \"t\": %.2f, \"reste\": %.2f, \"x\": %.0f, \"y\": %.0f, \"z\": %.0f}, "
 		"\"voulu\": [%.1f, %.1f], \"buste\": %.1f, \"tete\": [%.1f, %.1f], \"yeux\": [%.1f, %.1f], \"sortie_tete\": [%.1f, %.1f, %.1f], \"variables_abp\": %d, "
 		"\"derniere_fin\": \"%s\", \"cibles_fixes\": %d, \"pigeons\": %d, \"nuit\": %.2f, \"passants\": [%s], "
 		"\"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"traces\": %lld, \"choix\": %lld, \"coups_d_oeil\": %lld, \"regards_mutuels\": %lld, \"hochements\": %lld, \"signes\": %lld, \"saluts\": [%s], \"historique\": [%s], "

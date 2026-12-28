@@ -137,7 +137,6 @@ Coût côté Unreal (commande unique incrémentale de `docs/UNREAL.md`) :
 - **Lunettes de soleil, sacs à dos, casquettes de sport** : `blender/people.py`, `passants.py`. *petit · foule*
 - **Téléphones** (marcheurs, selfies, écran) : `foule.py` (`PART_TEL` à 0), `tools/pose_vie.py`, `tools/objets_tenus.py`, `Data/scenes_vie.json`, `gestes_vie.py`. *moyen · foule*
 - **Appareil photo, gobelet** : `objets_tenus.py`. Appareil à soufflet, bouteille de soda. *petit · foule*
-- **Camille** : `unreal/scripts/heros.py` (pantalon, chaussures de marche), `blender/robe2_camille.py`, `robe.py` (robe portefeuille). Robe à taille basse, cloche, cheveux courts au choix. *gros · import du personnage*
 - **Rémy** : `blender/remy_habits.py`, `unreal/scripts/remy.py`. Déjà proche ; ajouter bretelles et casquette. *petit à moyen · import du personnage*
 
 ### Sons
@@ -313,7 +312,7 @@ Pages vues seulement dans les résultats de recherche, pas ouvertes.
 
 **Lot 4 : les gens**
 
-- Camille et Rémy d'abord, puis les passants. Plus de téléphones.
+- Le personnage joué d'abord, puis les passants. Plus de téléphones.
 
 **Lot 5 : le tramway et les métiers de rue**
 

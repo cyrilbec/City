@@ -442,7 +442,7 @@ struct FVCGesteProxy : public FAnimInstanceProxy
 				Composer();
 			}
 		}
-		// os de cinématique inverse du mannequin : ils suivent les mains et les pieds (le retargeter de Camille les lit)
+		// os de cinématique inverse du mannequin : ils suivent les mains et les pieds (le retargeter du joueur les lit)
 		const FReferenceSkeleton& R = Lu->GetRefSkeleton();
 		auto Suivre = [&](const TCHAR* Ik, int32 Vrai)
 		{

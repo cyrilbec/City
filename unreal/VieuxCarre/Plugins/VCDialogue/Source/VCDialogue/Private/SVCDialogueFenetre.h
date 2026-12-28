@@ -1,5 +1,5 @@
 // Interface du dialogue, en Slate (aucun asset) : invite « E  Parler », sous-titres (nom et rôle, réplique, émotion et geste),
-// « … » pendant le calcul, ligne de saisie de Camille. Tout est lu à chaque image dans le sous-système.
+// « … » pendant le calcul, ligne de saisie du joueur. Tout est lu à chaque image dans le sous-système.
 #pragma once
 
 #include "CoreMinimal.h"

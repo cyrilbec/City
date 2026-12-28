@@ -3,7 +3,7 @@
 Étape `portes` de importer.py (après `interieur_nap`, rejouable, environ 30 s) ; seule :
     VC_ETAPES=portes  ou  UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/portes.py -nullrhi -unattended
 Entrée : out/vieux_carre/unreal/portes/ (écrit par blender/export_unreal.py avec la ville : un FBX par vantail, repère local, origine sur l'axe de
-la charnière ; manifest.json). Voir blender/portes.py (modèle) et docs/UNREAL.md, « Interactions de Camille (chantier M6) ».
+la charnière ; manifest.json). Voir blender/portes.py (modèle) et docs/UNREAL.md, « Interactions du joueur (chantier M6) ».
 Sous-étapes VC_PORTES=meshes,placer (défaut : les deux) ; VC_FORCE=1 réimporte les maillages.
 
   - maillages `/Game/Ville/Portes/SM_<vantail>` : matériaux de la ville par nom d'emplacement (`Data/correspondance_materiaux.json`, lu seulement),

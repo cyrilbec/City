@@ -89,9 +89,9 @@ FVCScene::~FVCScene()
 			P.Sup->Detacher();
 		}
 	}
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->Detacher();
+		SupJoueur->Detacher();
 	}
 	DetruireCamera();
 }
@@ -110,12 +110,12 @@ float FVCScene::CapVers(const FVector& De, const FVector& Vers) const
 	return FMath::RadiansToDegrees(FMath::Atan2(Vers.Y - De.Y, Vers.X - De.X));
 }
 
-// ------------------------------------------------------------------ Camille
+// ------------------------------------------------------------------ le joueur
 
-void FVCScene::TrouverCamille()
+void FVCScene::TrouverJoueur()
 {
 	Pion.Reset();
-	MeshCamille.Reset();
+	MeshJoueur.Reset();
 	CorpsMetaHuman.Reset();
 	VisageMetaHuman.Reset();
 	UGameInstance* GI = Sous ? Sous->GetGameInstance() : nullptr;
@@ -129,7 +129,7 @@ void FVCScene::TrouverCamille()
 	Pion = P;
 	if (ACharacter* Ch = Cast<ACharacter>(P))
 	{
-		MeshCamille = Ch->GetMesh();
+		MeshJoueur = Ch->GetMesh();
 	}
 	TInlineComponentArray<UChildActorComponent*> Enfants(P);
 	for (UChildActorComponent* C : Enfants)
@@ -154,10 +154,10 @@ void FVCScene::TrouverCamille()
 	}
 }
 
-FVector FVCScene::TeteCamille() const
+FVector FVCScene::TeteJoueur() const
 {
 	FVector T;
-	if (SupCamille.IsValid() && SupCamille->PositionTete(T))
+	if (SupJoueur.IsValid() && SupJoueur->PositionTete(T))
 	{
 		return T;
 	}
@@ -402,7 +402,7 @@ void FVCScene::CalculerPlacement()
 	}
 	Arrivee = Choix;
 	CapArrivee = CapVers(Choix, Q);
-	UE_LOG(LogVCScene, Log, TEXT("placement : Camille (%.0f, %.0f) vers (%.0f, %.0f), %.0f cm de l'interlocuteur, cap %.0f"), C.X, C.Y, Arrivee.X, Arrivee.Y, FVector::Dist2D(Arrivee, Q), CapArrivee);
+	UE_LOG(LogVCScene, Log, TEXT("placement : le joueur (%.0f, %.0f) vers (%.0f, %.0f), %.0f cm de l'interlocuteur, cap %.0f"), C.X, C.Y, Arrivee.X, Arrivee.Y, FVector::Dist2D(Arrivee, Q), CapArrivee);
 }
 
 // ------------------------------------------------------------------ ouverture
@@ -433,7 +433,7 @@ void FVCScene::Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FS
 	{
 		return;
 	}
-	TrouverCamille();
+	TrouverJoueur();
 	APawn* Pw = Pion.Get();
 	if (!Pw)
 	{
@@ -446,30 +446,30 @@ void FVCScene::Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FS
 	bArriveeCalculee = false;
 	bMarche = true;
 	TempsMarche = 0.f;
-	bCamilleParle = bAttenteReponse = bReponseAffichee = bAdieu = bSalutFait = false;
+	bJoueurParle = bAttenteReponse = bReponseAffichee = bAdieu = bSalutFait = false;
 	PlanMelange = PlanMelangeCible = 0.f;
 	bCameraInit = false;
 	bPlanForce = false;
 	Personnes.Reset();
-	// Camille : surcouche sur le mannequin masqué (les os), puis sur le corps MetaHuman (courbes du visage)
-	SupCamille = MakeShared<FVCSuperposition>();
-	if (!MeshCamille.IsValid() || !SupCamille->Attacher(MeshCamille.Get()))
+	// Le joueur : surcouche sur le mannequin masqué (les os), puis sur le corps MetaHuman (courbes du visage)
+	SupJoueur = MakeShared<FVCSuperposition>();
+	if (!MeshJoueur.IsValid() || !SupJoueur->Attacher(MeshJoueur.Get()))
 	{
-		SupCamille.Reset();
+		SupJoueur.Reset();
 	}
 	else if (CorpsMetaHuman.IsValid())
 	{
-		SupCamille->AttacherVisage(CorpsMetaHuman.Get());
+		SupJoueur->AttacherVisage(CorpsMetaHuman.Get());
 	}
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->FixerEcoute(true);
+		SupJoueur->FixerEcoute(true);
 	}
 	if (!bExpressionsChargees)
 	{
 		bExpressionsChargees = true;
 		FString Txt;
-		if (FFileHelper::LoadFileToString(Txt, *(FPaths::ProjectDir() / TEXT("Data/expressions_camille.json"))))
+		if (FFileHelper::LoadFileToString(Txt, *(FPaths::ProjectDir() / TEXT("Data/expressions_visage.json"))))
 		{
 			TSharedPtr<FJsonObject> O;
 			if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Txt), O) && O.IsValid())
@@ -488,7 +488,7 @@ void FVCScene::Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FS
 				}
 			}
 		}
-		UE_LOG(LogVCScene, Log, TEXT("expressions de Camille : %d poses"), Expressions.Num());
+		UE_LOG(LogVCScene, Log, TEXT("expressions du joueur : %d poses"), Expressions.Num());
 	}
 	// les interlocuteurs
 	TArray<AActor*> Tous;
@@ -563,9 +563,9 @@ void FVCScene::DefinirClip(FPersonne& P, EClip C, const FString& Emotion)
 	}
 }
 
-void FVCScene::ExpressionCamille(const FString& Emotion, const FString& Geste)
+void FVCScene::ExpressionJoueur(const FString& Emotion, const FString& Geste)
 {
-	if (!SupCamille.IsValid())
+	if (!SupJoueur.IsValid())
 	{
 		return;
 	}
@@ -601,26 +601,26 @@ void FVCScene::ExpressionCamille(const FString& Emotion, const FString& Geste)
 	{
 		C.Value = FMath::Clamp(C.Value, -1.f, 1.f);
 	}
-	SupCamille->FixerExpression(Mel, 0.45f);
+	SupJoueur->FixerExpression(Mel, 0.45f);
 	TempsExpression = Temps;
 }
 
-void FVCScene::SurRepliqueCamille(const FString& Texte)
+void FVCScene::SurRepliqueJoueur(const FString& Texte)
 {
 	if (Phase == EPhase::Aucune)
 	{
 		return;
 	}
 	const float D = DureeParole(Texte) * 0.8f;
-	bCamilleParle = true;
-	FinParoleCamille = Temps + D;
+	bJoueurParle = true;
+	FinParoleJoueur = Temps + D;
 	bAttenteReponse = true;
 	bReponseAffichee = false;
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->FixerParle(true);
-		SupCamille->FixerEcoute(false);
-		SupCamille->FixerExpression(TMap<FName, float>(), 0.5f);
+		SupJoueur->FixerParle(true);
+		SupJoueur->FixerEcoute(false);
+		SupJoueur->FixerExpression(TMap<FName, float>(), 0.5f);
 	}
 	for (FPersonne& P : Personnes)
 	{
@@ -701,17 +701,17 @@ void FVCScene::SurTour(const FVCDialogueTour& T)
 			}
 		}
 	}
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->FixerParle(false);
-		SupCamille->FixerEcoute(true);
-		ExpressionCamille(T.Emotion, T.Geste);
+		SupJoueur->FixerParle(false);
+		SupJoueur->FixerEcoute(true);
+		ExpressionJoueur(T.Emotion, T.Geste);
 		if (T.Geste == TEXT("hoche_la_tete") || T.Geste == TEXT("sourit") || T.Geste == TEXT("rit"))
 		{
-			SupCamille->Geste(EVCGeste::HocheLaTete, 0.6f, 1.4f);
+			SupJoueur->Geste(EVCGeste::HocheLaTete, 0.6f, 1.4f);
 		}
 	}
-	bCamilleParle = false;
+	bJoueurParle = false;
 	if (!bPlanForce)
 	{
 		PlanMelangeCible = 0.f;
@@ -728,15 +728,15 @@ void FVCScene::Fermer(bool bAvecSalut)
 	Phase = EPhase::Sortie;
 	TempsSortie = 0.f;
 	bMarche = false;
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->FixerParle(false);
-		SupCamille->FixerEcoute(false);
-		SupCamille->FixerExpression(TMap<FName, float>(), 0.6f);
+		SupJoueur->FixerParle(false);
+		SupJoueur->FixerEcoute(false);
+		SupJoueur->FixerExpression(TMap<FName, float>(), 0.6f);
 		if (bAvecSalut && !bSalutFait)
 		{
-			SupCamille->Geste(EVCGeste::Salut, 0.85f, 2.2f);
-			SupCamille->Geste(EVCGeste::HocheLaTete, 0.7f, 1.2f);
+			SupJoueur->Geste(EVCGeste::Salut, 0.85f, 2.2f);
+			SupJoueur->Geste(EVCGeste::HocheLaTete, 0.7f, 1.2f);
 		}
 	}
 	for (FPersonne& P : Personnes)
@@ -753,7 +753,7 @@ void FVCScene::Fermer(bool bAvecSalut)
 		}
 	}
 	bSalutFait = true;
-	// la caméra revient derrière Camille : la rotation de contrôle regarde dans la direction de l'interlocuteur
+	// la caméra revient derrière le joueur : la rotation de contrôle regarde dans la direction de l'interlocuteur
 	UGameInstance* GI = Sous ? Sous->GetGameInstance() : nullptr;
 	UWorld* W = GI ? GI->GetWorld() : nullptr;
 	APlayerController* PC = (W && GI) ? GI->GetFirstLocalPlayerController(W) : nullptr;
@@ -784,9 +784,9 @@ void FVCScene::Tick(float Dt)
 	if (Phase == EPhase::Sortie)
 	{
 		TempsSortie += Dt;
-		if (SupCamille.IsValid())
+		if (SupJoueur.IsValid())
 		{
-			SupCamille->Tick(Dt);
+			SupJoueur->Tick(Dt);
 		}
 		for (FPersonne& P : Personnes)
 		{
@@ -799,10 +799,10 @@ void FVCScene::Tick(float Dt)
 				RendrePersonne(P);
 			}
 			Personnes.Reset();
-			if (SupCamille.IsValid())
+			if (SupJoueur.IsValid())
 			{
-				SupCamille->Detacher();
-				SupCamille.Reset();
+				SupJoueur->Detacher();
+				SupJoueur.Reset();
 			}
 			Phase = EPhase::Aucune;
 			if (Sous)
@@ -816,23 +816,23 @@ void FVCScene::Tick(float Dt)
 		}
 		return;
 	}
-	TickCamille(Dt);
+	TickJoueur(Dt);
 	for (FPersonne& P : Personnes)
 	{
 		TickPersonne(P, Dt);
 	}
-	if (SupCamille.IsValid())
+	if (SupJoueur.IsValid())
 	{
-		SupCamille->Tick(Dt);
+		SupJoueur->Tick(Dt);
 	}
 	// états de la conversation
-	if (bCamilleParle && Temps > FinParoleCamille)
+	if (bJoueurParle && Temps > FinParoleJoueur)
 	{
-		bCamilleParle = false;
-		if (SupCamille.IsValid())
+		bJoueurParle = false;
+		if (SupJoueur.IsValid())
 		{
-			SupCamille->FixerParle(false);
-			SupCamille->FixerEcoute(bReponseAffichee);
+			SupJoueur->FixerParle(false);
+			SupJoueur->FixerEcoute(bReponseAffichee);
 		}
 		if (bAttenteReponse)
 		{
@@ -857,7 +857,7 @@ void FVCScene::Tick(float Dt)
 			TempsAttente = 0.f;
 		}
 	}
-	if (bAttenteReponse && !bCamilleParle)
+	if (bAttenteReponse && !bJoueurParle)
 	{
 		TempsAttente += Dt;
 		for (FPersonne& P : Personnes)
@@ -872,7 +872,7 @@ void FVCScene::Tick(float Dt)
 		&& Temps > DebutParoleInterlocuteur + 0.6f * (FinParoleInterlocuteur - DebutParoleInterlocuteur))
 	{
 		bReactionFaite = true;
-		PlanMelangeCible = 1.f;   // plan de réaction : le visage de Camille pendant la fin de la réponse
+		PlanMelangeCible = 1.f;   // plan de réaction : le visage du joueur pendant la fin de la réponse
 	}
 	if (bReponseAffichee && Temps > FinParoleInterlocuteur)
 	{
@@ -893,7 +893,7 @@ void FVCScene::Tick(float Dt)
 	TickCamera(Dt);
 }
 
-void FVCScene::TickCamille(float Dt)
+void FVCScene::TickJoueur(float Dt)
 {
 	APawn* Pw = Pion.Get();
 	ACharacter* Ch = Cast<ACharacter>(Pw);
@@ -966,7 +966,7 @@ void FVCScene::TickCamille(float Dt)
 		bPrete = true;
 		Phase = EPhase::Conversation;
 		TempsPhase = 0.f;
-		UE_LOG(LogVCScene, Log, TEXT("Camille en place : %.0f cm de l'interlocuteur"), Personnes.Num() ? FVector::Dist2D(Pw->GetActorLocation(), PositionDe(Personnes[0].Acteur.Get())) : 0.f);
+		UE_LOG(LogVCScene, Log, TEXT("Joueur en place : %.0f cm de l'interlocuteur"), Personnes.Num() ? FVector::Dist2D(Pw->GetActorLocation(), PositionDe(Personnes[0].Acteur.Get())) : 0.f);
 	}
 }
 
@@ -978,13 +978,13 @@ void FVCScene::TickPersonne(FPersonne& P, float Dt)
 	{
 		return;
 	}
-	FVector Vers = TeteCamille();
+	FVector Vers = TeteJoueur();
 	if (Phase != EPhase::Sortie || TempsSortie < 1.6f)
 	{
 		float Poids = 1.f;
 		if (!P.bPrincipal && Personnes.Num() > 0)
 		{
-			// les autres membres du groupe regardent Camille, parfois leur compagnon qui parle
+			// les autres membres du groupe regardent le joueur, parfois leur compagnon qui parle
 			P.RegardAutre -= Dt;
 			if (P.RegardAutre <= 0.f)
 			{
@@ -1008,7 +1008,7 @@ void FVCScene::TickPersonne(FPersonne& P, float Dt)
 	{
 		return;
 	}
-	// corps : il pivote vers Camille par petits pas, la tête a déjà tourné
+	// corps : il pivote vers le joueur par petits pas, la tête a déjà tourné
 	const FVector Q = PositionDe(A);
 	float Cible = CapVers(Q, Pion.IsValid() ? Pion->GetActorLocation() : Q);
 	if (Phase == EPhase::Sortie && TempsSortie > 1.0f)
@@ -1078,9 +1078,9 @@ void FVCScene::DetruireCamera()
 
 FVCScene::FPlan FVCScene::CalculerPlan(int32 Plan) const
 {
-	// Plan 0 : par-dessus l'épaule de Camille, sur l'interlocuteur ; 1 : par-dessus son épaule, sur Camille ; 2 : large.
+	// Plan 0 : par-dessus l'épaule du joueur, sur l'interlocuteur ; 1 : par-dessus son épaule, sur le joueur ; 2 : large.
 	FPlan R;
-	const FVector CH = TeteCamille();
+	const FVector CH = TeteJoueur();
 	const FVector IH = Personnes.Num() ? TetePersonne(Personnes[0]) : CH + FVector(150, 0, 0);
 	FVector U = IH - CH;
 	U.Z = 0.f;
@@ -1108,7 +1108,7 @@ FVCScene::FPlan FVCScene::CalculerPlan(int32 Plan) const
 	}
 	else if (Plan == 3)
 	{
-		// large, du côté de l'interlocuteur : on voit Camille de face
+		// large, du côté de l'interlocuteur : on voit le joueur de face
 		Pos = IH + U * Recul - Dr * Cote + FVector(0, 0, 40.f);
 		Vise = (CH + IH) * 0.5f - FVector(0, 0, 25.f);
 		NdcX = 0.f;
@@ -1230,7 +1230,7 @@ void FVCScene::TickCamera(float Dt)
 		{
 			// quel côté tourner : le plus dégagé
 			const FPlan A = CalculerPlan(0), B = CalculerPlan(1);
-			const FVector Mid = (TeteCamille() + (Personnes.Num() ? TetePersonne(Personnes[0]) : TeteCamille())) * 0.5f;
+			const FVector Mid = (TeteJoueur() + (Personnes.Num() ? TetePersonne(Personnes[0]) : TeteJoueur())) * 0.5f;
 			const float Ph0 = FMath::Atan2(A.Position.Y - Mid.Y, A.Position.X - Mid.X);
 			const float Ph1 = FMath::Atan2(B.Position.Y - Mid.Y, B.Position.X - Mid.X);
 			float Meilleur = -1.f;
@@ -1265,7 +1265,7 @@ void FVCScene::TickCamera(float Dt)
 	}
 	const float E = FMath::SmoothStep(0.f, 1.f, PlanMelange);
 	const FPlan P0 = CalculerPlan(0), P1 = CalculerPlan(1);
-	const FVector CH = TeteCamille();
+	const FVector CH = TeteJoueur();
 	const FVector IH = Personnes.Num() ? TetePersonne(Personnes[0]) : CH + FVector(150, 0, 0);
 	const FVector Mid = (CH + IH) * 0.5f;
 	FVector PosVoulue;
@@ -1299,7 +1299,7 @@ void FVCScene::TickCamera(float Dt)
 	DerivePhase += Dt;
 	const FVector Derive(FMath::Sin(DerivePhase * 0.37f) * 1.6f, FMath::Sin(DerivePhase * 0.29f + 1.f) * 1.6f, FMath::Sin(DerivePhase * 0.43f + 2.f) * 1.1f);
 	float Approche = 0.f;
-	if (bAttenteReponse && !bCamilleParle)
+	if (bAttenteReponse && !bJoueurParle)
 	{
 		Approche = FMath::Clamp(TempsAttente * 0.9f, 0.f, 22.f);
 	}
@@ -1315,7 +1315,7 @@ void FVCScene::TickCamera(float Dt)
 	// obstacles : on part de la tête au premier plan
 	const FVector Pivot = FMath::Lerp(CH, IH, E);
 	FVector Libre = EviterObstacles(Pivot, Voulue);
-	// si le plan est étouffé (mur, poteau derrière Camille), on essaie l'autre côté puis plus haut ; le choix est collant (pas de papillonnement)
+	// si le plan est étouffé (mur, poteau derrière le joueur), on essaie l'autre côté puis plus haut ; le choix est collant (pas de papillonnement)
 	if (FVector::Dist(Libre, Voulue) > 25.f)
 	{
 		const FVector Alt[3] = {
@@ -1399,19 +1399,19 @@ void FVCScene::ForcerPlan(int32 Plan)
 
 void FVCScene::RejouerGeste(const FString& Id0)
 {
-	// « c:salut » : le geste de Camille ; « salut » : celui de l'interlocuteur
+	// « c:salut » : le geste du joueur ; « salut » : celui de l'interlocuteur
 	FString Id = Id0;
-	const bool bCamille = Id.StartsWith(TEXT("c:"));
-	if (bCamille)
+	const bool bJoueur = Id.StartsWith(TEXT("c:"));
+	if (bJoueur)
 	{
 		Id = Id.Mid(2);
 	}
 	const EVCGeste G = VCGesteDepuisId(Id);
-	if (bCamille)
+	if (bJoueur)
 	{
-		if (SupCamille.IsValid())
+		if (SupJoueur.IsValid())
 		{
-			SupCamille->Geste(G, 1.f);
+			SupJoueur->Geste(G, 1.f);
 		}
 		return;
 	}
@@ -1445,12 +1445,12 @@ void FVCScene::EssaiOs(int32 Role, float Lacet, float Tangage, float Roulis)
 
 void FVCScene::ForcerExpression(const FString& Emotion, const FString& Geste)
 {
-	ExpressionCamille(Emotion, Geste);
+	ExpressionJoueur(Emotion, Geste);
 }
 
 FString FVCScene::Resume() const
 {
-	FString S = FString::Printf(TEXT("phase %d prete %d t %.1f marche %d camille %s"), int32(Phase), bPrete ? 1 : 0, Temps, bMarche ? 1 : 0, SupCamille.IsValid() ? *SupCamille->Resume() : TEXT("-"));
+	FString S = FString::Printf(TEXT("phase %d prete %d t %.1f marche %d joueur %s"), int32(Phase), bPrete ? 1 : 0, Temps, bMarche ? 1 : 0, SupJoueur.IsValid() ? *SupJoueur->Resume() : TEXT("-"));
 	for (const FPersonne& P : Personnes)
 	{
 		S += FString::Printf(TEXT(" | %s clip %d tourne %d %s"), P.Acteur.IsValid() ? *P.Acteur->GetName() : TEXT("?"), int32(P.Clip), P.bTourne ? 1 : 0, P.Sup.IsValid() ? *P.Sup->Resume() : TEXT("-"));

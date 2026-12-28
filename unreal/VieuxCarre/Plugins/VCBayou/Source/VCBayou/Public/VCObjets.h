@@ -4,7 +4,7 @@
 // d'après data/modeles/gestes_secteur.json.
 //
 // Un geste est joué par un personnage masqué (le squelette Rocketbox des gestes, os « objet » compris) ; sa pose est reportée sur le
-// mannequin des interactions (VCGesteAnim), que Camille copie, et l'objet suit l'os « objet ». F : s'asseoir, se lever, prendre, poser,
+// mannequin des interactions (VCGesteAnim), que le joueur copie, et l'objet suit l'os « objet ». F : s'asseoir, se lever, prendre, poser,
 // ouvrir. R : l'autre usage (verser, vider, ouvrir la caisse, allumer, lever la lanterne...). vc.objets 0 : tout est retiré.
 #pragma once
 
@@ -85,7 +85,7 @@ private:
 	void Activer(bool b);
 	double Sol(double X, double Y) const;
 	const FVCCatalogue* Cat(const FVCObjet& O) const;
-	ACharacter* Camille() const;
+	ACharacter* Joueur() const;
 	bool Evaluer(const FVCCatalogue& C, const FString& Geste, float T);
 	FTransform ObjetRel(const FVCCatalogue& C) const;       // l'objet (repère du maillage) par rapport au personnage des gestes
 	FVector OsSource(const TCHAR* Nom) const;               // repère du composant
@@ -131,8 +131,8 @@ private:
 	bool bLeve = false;                                     // lanterne tenue haut
 	TWeakObjectPtr<USkeletalMeshComponent> Mannequin;       // le mannequin qui joue le geste en cours
 	TWeakObjectPtr<AActor> SiegeIgnore;                     // siège que la capsule traverse encore
-	FVector Buste = FVector::ZeroVector;                    // écart du buste de Camille à son repos, suivi par l'objet porté
-	FTransform PorteCour = FTransform::Identity;            // objet porté par rapport au maillage de Camille
+	FVector Buste = FVector::ZeroVector;                    // écart du buste du joueur à son repos, suivi par l'objet porté
+	FTransform PorteCour = FTransform::Identity;            // objet porté par rapport au maillage du joueur
 
 	// essai automatique
 	FString Dossier, Journal, JournalOs;

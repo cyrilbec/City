@@ -32,7 +32,7 @@ python tools/armes_base_montage.py unreal
 
 - L'arme s'attache à l'os `ik_hand_gun` (et non à la main droite).
 - Chaque FBX a un `.json` : animations de l'arme à lancer (image de départ), événements (coup, douille, cartouche).
-- `marche` n'a pas de déplacement de racine : la vitesse du personnage doit suivre celle du clip (Camille : 1,4 m/s, voir plus bas).
+- `marche` n'a pas de déplacement de racine : la vitesse du personnage doit suivre celle du clip (le joueur : 1,4 m/s, voir plus bas).
 - Export en centimètres, os `root` à l'échelle 1 : en mètres, Unreal garde l'échelle 100 à la racine et le personnage est géant.
 - Les os gardent les longueurs du squelette (seul le bassin se déplace), comme le fait Unreal.
 
@@ -56,60 +56,12 @@ python tools/armes_base_montage.py unreal
 - Rechargement : la main droite fait jusqu'à 6,4 cm par image, encore vif.
 - Marche : l'arme et les bras bougent très peu par rapport au buste, cela fait raide.
 - Pas de rechargement cartouche à cartouche interruptible, pas de visée haut/bas, pas de transitions entre clips.
-- Personnages du jeu : voir « Camille » ; les passants n'ont pas été essayés.
+- Personnages du jeu : les passants n'ont pas été essayés.
 
-## Camille (le personnage du joueur)
+## Personnage joué
 
-Essai sur une copie isolée ; le jeu n'a pas changé (hors os d'IK, voir plus bas).
-
-- Ses bras sont plus courts que ceux du mannequin : passée par le retargeter du jeu, la main gauche tombe à 20–30 cm de sa prise. « Weapon Goals »
-  n'y change rien (le retargeter du jeu coupe l'IK des bras, et même allumée, avec un solveur par bras, les mains ne bougent pas : non élucidé).
-  Il ne servirait qu'à retargeter des animations d'arme venues d'ailleurs.
-- Nos clips sont donc calculés directement sur elle (`blender/armes_base.py --perso camille`) : épaule gauche qui s'avance, prise sur le fût
-  plus près, cou avancé et tête droite, crosse calée sur sa peau dans la pose, doigts gauches refermés jusqu'au contact de l'arme.
-
-```powershell
-python tools/armes_camille_copie.py
-& "$HOME/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$PWD/out/pilote_carabine/Export/Export.uproject" -run=pythonscript "-script=$PWD/tools/armes_camille_unreal.py" -nullrhi -unattended
-& "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P blender/armes_base.py -- --perso camille --passe 52 --controle --film 8 --fbx
-python tools/armes_base_planche.py 52 camille
-```
-
-Les animations retargetées se mesurent sur le maillage de Camille (`optional_skeletal_mesh`), pas sur le squelette MetaHuman générique, et les
-bases de marche sans avance de racine.
-
-Passes sur Camille (images dans `out/pilote_carabine/camille/passes/`) :
-
-1. Calcul du mannequin appliqué tel quel : mains en place, pas de tête à l'image, main gauche qui glissait sur le fût.
-2. Tête ajoutée, coude écarté. Défaut : marche disloquée (base retargetée avec l'avance de la racine).
-3. Bases de marche sans avance : jambes correctes.
-4. à 6. Crosse qui passait derrière l'épaule (l'arme reculait quand le bras gauche manquait) : l'épaule gauche s'avance, prise plus près.
-7. à 9. Tête baissée vers le sol, crosse dans la poitrine, peau du cou décollée : cou avancé et regard droit, crosse calée dans la pose.
-10. à 12. Doigts de la main gauche refermés au contact du fût. La main droite garde sa forme fixe : ses doigts sont dans la boucle du levier.
-
-13. Export et import dans Unreal : mains à 5–10 cm de la valeur calculée. Unreal ré-étire les os des animations d'un squelette MetaHuman : chaque
-    clip doit avoir le corps de Camille en `retarget_source_asset` (écart nul ensuite).
-14. et 15. Arme qui entrait dans la hanche à la marche (6,5 cm) et dans les côtes au rechargement : arme un peu écartée (0 et 3 cm), coude droit rabattu.
-16. Les os `ik_foot_l/r` suivent les pieds (ils restaient au repos).
-17. à 23. Première fois habillée dans le moteur : épaules ménagées (la clavicule droite montait à 41°), crosse plus bas. Œil à 1,2 cm de la
-    ligne de visée en visée et 2,4 au tir (5,7 avant) ; nouvelle mesure `joue_cm` (1 à 1,6 cm, la peau qui s'écrase).
-24. à 39. Poignets : 80 à 100° entre avant-bras et main, la main faisait la griffe (nouvelle mesure `poignet_d_deg` / `_g_deg`). La main pivote autour
-    de son point de contact jusqu'à la limite (`poignet_d`, `poignet_fut`, `poignet_charge`), doigts gauches en biais sur le fût, pince de la
-    cartouche assouplie : 65° au plus. Les limites ne valent que pour Camille ; le mannequin donne les mêmes mesures qu'avant.
-
-40. à 46. La marche refaite (`allure`, réglage `allure` de `PERSOS`) : la marche d'Epic faisait des pas d'un mètre à 160 par minute, buste fixe.
-    Pieds replacés (pas de 74 cm, 120 par minute, 1,4 m/s comme la marche du jeu), jambes recalculées, pied en vol relevé, bassin remis à la
-    hauteur des genoux ; épaules à l'opposé des hanches, regard droit, carabine qui suit le buste avec du retard. Glissement d'un pied posé : 0,1 cm
-    par image en médiane, 4,2 au plus. Images 40 à 46 et film dans Unreal (sol qui défile).
-
-La vitesse du clip est dans son `.json` (`vitesse_cm_s`) : le personnage doit avancer à cette vitesse, ou le rythme de lecture suivre la sienne.
-
-Restes sur Camille : la pointe de la plaque de couche entre de 3 à 4 cm dans la poitrine (tir, visée, début du rechargement) et l'arme de 3 cm dans
-la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. Jugé sur des images d'éditeur : jupe non simulée, pas en jeu.
-
-47. à 52. Torsion des poignets (`blender/poignets.py`, voir ci-dessous) : jusqu'à 117° à gauche en visée et 180° à droite au rechargement,
-    aujourd'hui 80° au plus (65° en visée et au tir, 72° au rechargement, 69° à la marche). La cartouche se pousse paume vers l'intérieur,
-    l'arme roule un peu dans la main gauche au rechargement, coudes placés par nous à la marche.
+Les clips calés sur l'ancienne héroïne et leurs scripts (copie d'essai, mesures, vues) ont été supprimés le 28/12/2026 (voir l'historique git).
+Les limites de poignet ci-dessous (`poignet_d`, `poignet_fut`, `poignet_charge`) restent disponibles pour un personnage à venir dans `PERSOS` (`blender/armes_base.py`).
 
 ### Les bras : la règle commune (`blender/poignets.py`)
 
@@ -128,16 +80,10 @@ la hanche à la marche ; un doigt gauche à 1 cm du fût sur certaines images. J
     main gauche se tourne sur le côté du fût (`roule_fut` 32), sans quoi elle glissait de 4 cm. Garde-fous sur tous les clips :
     `docs/ANIMATIONS_GARDE_FOUS.md`.
 
-### Voir les gestes habillés dans le moteur
-
-`unreal/scripts/camille_vues.py`, dans la copie d'essai (commandes et pièges de l'éditeur en tête du script) : import avec contrôle des os, puis
-images des quatre gestes sous cinq angles (dont les mains de près), ou film (`VC_FILM=1`, `VC_VUES=mains,trois_quarts`). La copie doit avoir reçu `os_ik.py` comme le jeu. Pour importer un clip dans
-le jeu : mettre le corps de Camille en `retarget_source_asset`.
-
 ## Os d'IK des personnages
 
 `unreal/scripts/os_ik.py` ajoute `ik_hand_root/gun/l/r` et `ik_foot_root/l/r` à tout maillage qui a des mains et pas ces os (MetaHumans, passants).
-De vrais os sans poids de peau : sommets, expressions, matériaux, physique et données MetaHuman inchangés (vérifié sur Camille : 342 → 349 os).
+De vrais os sans poids de peau : sommets, expressions, matériaux, physique et données MetaHuman inchangés (vérifié sur le joueur : 342 → 349 os).
 À relancer après une reconstruction MetaHuman. `Content/` n'est pas versionné : les fichiers d'origine sont copiés dans `Saved/avant_os_ik/`.
 
 Fait sur le projet du jeu le 27/12/2026 : 41 personnages trouvés, 38 sans les os, tous passés de 342 à 349 os sans autre écart

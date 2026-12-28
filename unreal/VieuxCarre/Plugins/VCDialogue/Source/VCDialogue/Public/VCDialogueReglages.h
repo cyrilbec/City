@@ -49,11 +49,11 @@ public:
 	UPROPERTY(config, EditAnywhere, Category = "Modèle")
 	int32 Fils = 2;
 
-	/** Distance maximale (cm) entre Camille et la personne abordée. */
+	/** Distance maximale (cm) entre le joueur et la personne abordée. */
 	UPROPERTY(config, EditAnywhere, Category = "Jeu")
 	float DistanceParler = 250.f;
 
-	/** Jour de la semaine et jour de jeu (1 = lundi, jour d'arrivée de Camille), en attendant l'horloge du jeu. */
+	/** Jour de la semaine et jour de jeu (1 = lundi, jour d'arrivée du joueur), en attendant l'horloge du jeu. */
 	UPROPERTY(config, EditAnywhere, Category = "Jeu")
 	FString Jour = TEXT("lundi");
 

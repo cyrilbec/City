@@ -1,4 +1,4 @@
-"""Héroïne jouable : Camille Arceneaux, un MetaHuman ORIGINAL qui remplace le mannequin du promeneur (chantier 6 de docs/TODO.md).
+"""Héroïne jouable : le joueur, un MetaHuman ORIGINAL qui remplace le mannequin du promeneur (chantier 6 de docs/TODO.md).
 
 ÉCRIT SANS UNREAL (phase 1), JAMAIS LANCÉ : à tester en phase 2, étape par étape, avec les captures de `jeu_heros.py`. Voir docs/UNREAL.md « Héros MetaHuman ».
 Ne passe PAS par la commande incrémentale : l'étape demande l'éditeur AVEC interface (connexion Epic, services en ligne) ; à lancer à la main, deux verrous pris :
@@ -330,7 +330,7 @@ def habille(sub, c):
     cles = {}
     for slot, sd, motifs in choix:
         if slot == "Outfits" and (ENV.get("VC_HEROS_VETEMENT") or "").lower() == "aucun":
-            log("aucun vêtement du Core Data (robe fabriquée : voir robe.py) : le corps reste entier")
+            log("aucun vêtement du Core Data : le corps reste entier")
             continue
         liste = items(sd)
         a = choisit(liste, motifs)
@@ -490,7 +490,7 @@ def construit(sub, c):
 
 
 def actifs_du_build():
-    """Tous les assets sous /Game/MetaHumans dont le chemin contient Camille, plus le dossier commun."""
+    """Tous les assets sous /Game/MetaHumans dont le chemin contient le joueur, plus le dossier commun."""
     res = []
     for a in AR.get_assets_by_path(CIBLE_BUILD, recursive=True):
         res.append(a)
@@ -506,7 +506,7 @@ def trouve_bp():
 
 
 def trouve_corps():
-    """Maillage squelettique du corps de Camille dans le dossier de l'assemblage (nom contenant « body », ni visage ni vêtement)."""
+    """Maillage squelettique du corps du joueur dans le dossier de l'assemblage (nom contenant « body », ni visage ni vêtement)."""
     if ENV.get("VC_HEROS_CORPS"):
         return unreal.load_asset(ENV["VC_HEROS_CORPS"])
     cand = []
@@ -550,7 +550,7 @@ def retarget(corps_mh):
     return r
 
 
-# ------------------------------------------------------------------ Blueprint d'animation de Camille
+# ------------------------------------------------------------------ Blueprint d'animation du joueur
 def dsl_abp():
     """Pose = celle du mannequin masqué (composant `Mesh` du personnage qui porte l'acteur enfant), recopiée par le retargeter ; le composant source est rangé dans la
     variable `SourceMesh` à chaque mise à jour (une expression avec conversion dans la broche empêchait l'enregistrement)."""
@@ -621,9 +621,9 @@ def composants(bp):
     return res, ss, lib
 
 
-def anime_corps_de_bp_camille(bp_camille, abp):
+def anime_corps_de_bp_joueur(bp_joueur, abp):
     """Corps de BP_Camille : joue ABP_Camille (animation par Blueprint), ne bloque ni la capsule ni la caméra, anime même hors champ (le visage et les vêtements suivent)."""
-    comp, _, _ = composants(bp_camille)
+    comp, _, _ = composants(bp_joueur)
     for nom in ("Body", "Face"):
         if nom not in comp:
             log("composant absent de BP_Camille :", nom, "(trouvés :", sorted(comp), ")")
@@ -639,11 +639,11 @@ def anime_corps_de_bp_camille(bp_camille, abp):
         o.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
         o.set_editor_property("anim_class", abp.generated_class())
         log("corps de BP_Camille : ABP_Camille")
-    L.compile_blueprint(bp_camille)
-    EAL.save_loaded_asset(bp_camille)
+    L.compile_blueprint(bp_joueur)
+    EAL.save_loaded_asset(bp_joueur)
 
 
-def branche_promeneur(bp_camille):
+def branche_promeneur(bp_joueur):
     """BP_Promeneur : composant enfant « Camille » (ChildActorComponent) attaché au maillage du mannequin ; le mannequin est masqué mais animé (ABP_Promeneur inchangé)."""
     bp = unreal.load_asset(BP_PROMENEUR)
     comp, ss, lib = composants(bp)
@@ -654,7 +654,7 @@ def branche_promeneur(bp_camille):
         ss.rename_subobject(h, NOM)
         comp, ss, lib = composants(bp)
     cac = comp[NOM][1]
-    cac.set_editor_property("child_actor_class", bp_camille.generated_class())
+    cac.set_editor_property("child_actor_class", bp_joueur.generated_class())
     cac.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
     cac.set_editor_property("relative_rotation", unreal.Rotator(0, 0, LACET))         # même repère que le mannequin (qui regarde +Y dans son composant) : à ajuster sur les captures
     mesh.set_editor_property("hidden_in_game", True)
@@ -665,10 +665,10 @@ def branche_promeneur(bp_camille):
     mesh.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES)
     L.compile_blueprint(bp)
     EAL.save_loaded_asset(bp)
-    log("BP_Promeneur : Camille branchée, mannequin masqué")
+    log("BP_Promeneur : le joueur branchée, mannequin masqué")
 
 
-def retire_camille():
+def retire_joueur():
     """Repli : rend le mannequin."""
     bp = unreal.load_asset(BP_PROMENEUR)
     comp, _, _ = composants(bp)
@@ -685,7 +685,7 @@ def retire_camille():
 # ------------------------------------------------------------------ déroulement (générateur : chaque yield attend une image de l'éditeur)
 def flux():
     if ENV.get("VC_HEROS_RETIRER") == "1":
-        retire_camille()
+        retire_joueur()
         return
     if "lister" in ETAPES:
         lister()
@@ -752,12 +752,12 @@ def flux():
             return
         corps_mh = trouve_corps()
         if corps_mh is None:
-            raise RuntimeError("corps de Camille introuvable : lire le journal et donner le chemin avec VC_HEROS_CORPS")
+            raise RuntimeError("corps du joueur introuvable : lire le journal et donner le chemin avec VC_HEROS_CORPS")
         if "retarget" in ETAPES:
             retarget(corps_mh)
         if "abp" in ETAPES:
             abp = fait_abp(corps_mh)
-            anime_corps_de_bp_camille(bp_c, abp)
+            anime_corps_de_bp_joueur(bp_c, abp)
         if "bp" in ETAPES:
             branche_promeneur(bp_c)
     log("terminé")

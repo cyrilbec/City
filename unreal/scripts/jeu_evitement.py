@@ -1,4 +1,4 @@
-"""Vérification EN JEU du chantier M4 (jeu dans l'éditeur) : les passants ne traversent plus les objets et s'écartent devant Camille.
+"""Vérification EN JEU du chantier M4 (jeu dans l'éditeur) : les passants ne traversent plus les objets et s'écartent devant le joueur.
 Prendre les deux verrous (projet et carte graphique : voir docs/UNREAL.md), puis :
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_evitement.py"
@@ -10,7 +10,7 @@ VC_SURVEILLE (s de relevé des contacts, 20).
 Déroulé : (1) temps d'image rue Bourbon, promeneur immobile, profileur CSV (après : évitement actif puis coupé, `vc.foule.evitement`) ;
 (2) relevé des contacts : toutes les 0,2 s, la place de chaque marcheur chargé est comparée aux objets solides (obstacles.py, mêmes données
 que foule.py) ; (3) vues « table » et « voiture » : avant, un marcheur dont le trajet traverse une table de terrasse (une voiture garée) est
-recalé pour y passer devant une caméra fixe ; après, à la même vue, le marcheur qui passe le plus près du même objet ; (4) vue « camille » :
+recalé pour y passer devant une caméra fixe ; après, à la même vue, le marcheur qui passe le plus près du même objet ; (4) vue « joueur » :
 le promeneur se tient sur le chemin d'un marcheur, une caméra de côté filme le croisement (écart et retenue relevés à chaque image).
 Écrit dans <sortie> : m4_vues.json (choisies au passage « avant »), m4_mesures_<étiquette>.json, m4_journal_<étiquette>.txt,
 m4_<vue>_<étiquette>_<k>.png ; fichiers CSV du profileur dans Saved/Profiling/CSV (m4_<étiquette>_<segment>.csv, dépouillés ici).
@@ -40,7 +40,7 @@ PREMIER = float(ENV.get("VC_PREMIER") or 45)
 ATTENTE = float(ENV.get("VC_ATTENTE") or 25)
 MESURE = float(ENV.get("VC_MESURE") or 15)
 SURVEILLE = float(ENV.get("VC_SURVEILLE") or 20)
-SEULEMENT = [e for e in (ENV.get("VC_SEULEMENT") or "temps,contacts,table,voiture,camille").split(",") if e]
+SEULEMENT = [e for e in (ENV.get("VC_SEULEMENT") or "temps,contacts,table,voiture,joueur").split(",") if e]
 VUES_F = SORTIE / "m4_vues.json"
 CAMS = json.loads((EXPORT / "cameras.json").read_text(encoding="utf-8"))
 SORTIE.mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,7 @@ UES = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 EAS = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 FAMILLES = {"table": re.compile(r"^(gueridon|table_nappe)$"), "voiture": re.compile(r"^car(_[a-z]+)?$")}
-mes = {"etiquette": ETIQ, "temps_image": {}, "contacts": {}, "vues": {}, "camille": {}}
+mes = {"etiquette": ETIQ, "temps_image": {}, "contacts": {}, "vues": {}, "joueur": {}}
 OBS = None
 g = None
 cam = None
@@ -376,7 +376,7 @@ def vue_objet(nom, ref):
     yield from joue_vue(nom, best[1], best[2], vue)
 
 
-def vue_camille(ref):
+def vue_joueur(ref):
     """Le promeneur se tient sur la ligne d'un marcheur seul, 6 m devant lui ; caméra de côté ; écart et retenue relevés."""
     tous = passants()
     choix = None
@@ -396,7 +396,7 @@ def vue_camille(ref):
             choix = a
             break
     if not choix:
-        log("camille : aucun marcheur seul avec de la place sur 8 m tout droit")
+        log("joueur : aucun marcheur seul avec de la place sur 8 m tout droit")
         return
     a = choix
     sp = a.get_component_by_class(unreal.SplineComponent)
@@ -411,7 +411,7 @@ def vue_camille(ref):
     va(pt.x + r.x * cote, pt.y + r.y * cote, pt.z + 100.0, yaw)
     yield from attend(0.3)
     mi = sp.get_location_at_distance_along_spline((d0 + 400) % L, unreal.SplineCoordinateSpace.WORLD)
-    # caméra : derrière Camille (par-dessus son épaule, face au marcheur qui arrive), sinon de côté ; ligne de vue dégagée
+    # caméra : derrière le joueur (par-dessus son épaule, face au marcheur qui arrive), sinon de côté ; ligne de vue dégagée
     pc = p.get_actor_location()
     vise = unreal.Vector(mi.x, mi.y, mi.z + 110)
     c = None
@@ -448,13 +448,13 @@ def vue_camille(ref):
         etat["en_marche"] = bool(prop(a, "EnMarche", True))
         trace.append([round(time.time() - t0, 2), round(dd), round(ecart_de(a), 1), round(retenue, 2), round(dcur), round(do, 2), ob.nom if ob else None, etat])
         if k < len(caps) and time.time() - t0 >= caps[k]:
-            yield from capture(f"m4_camille_{ETIQ}_{k}.png")
+            yield from capture(f"m4_joueur_{ETIQ}_{k}.png")
             k += 1
         yield
     ecarts = [t[2] for t in trace]
-    mes["camille"] = {"acteur": a.get_actor_label(), "distance_min_cm": round(dmin), "ecart_max_cm": round(max(ecarts, key=abs), 1) if ecarts else 0,
+    mes["joueur"] = {"acteur": a.get_actor_label(), "distance_min_cm": round(dmin), "ecart_max_cm": round(max(ecarts, key=abs), 1) if ecarts else 0,
                       "retenue_max": max((t[3] for t in trace), default=0), "objet_le_plus_proche_min_m": min((t[5] for t in trace), default=None), "trace": trace}
-    log("camille", {k_: v for k_, v in mes["camille"].items() if k_ != "trace"})
+    log("joueur", {k_: v for k_, v in mes["joueur"].items() if k_ != "trace"})
 
 
 def scenario():
@@ -504,8 +504,8 @@ def scenario():
             yield from vue_objet(nom, (x, y))
     va(x, y, z, yaw)
     yield from attend(2.0)
-    if "camille" in SEULEMENT:
-        yield from vue_camille((x, y))
+    if "joueur" in SEULEMENT:
+        yield from vue_joueur((x, y))
     ancien = SORTIE / f"m4_mesures_{ETIQ}.json"
     if ancien.exists() and len(SEULEMENT) < 5:            # passage partiel : on complète le relevé précédent
         av = json.loads(ancien.read_text(encoding="utf-8"))

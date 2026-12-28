@@ -2,13 +2,10 @@
 carabine à levier). Les manœuvres que le fusil d'Epic n'a pas (levier, chargement par la fenêtre) sont ajoutées par-dessus.
 
     blender -b --factory-startup --python-exit-code 1 -P blender/armes_base.py -- [--clips visee,tirer,recharger,marche]
-        [--passe 1] [--film 10] [--fbx] [--controle] [--perso camille]
+        [--passe 1] [--film 10] [--fbx] [--controle] [--perso manny]
 
 Entrées : out/pilote_carabine/base/*.fbx (`tools/armes_base_unreal.py`). Sorties : out/pilote_carabine/passes/pN/ et unreal/.
-L'os `ik_hand_gun` porte la trajectoire de l'arme : c'est là qu'il faut l'attacher dans le jeu (la main droite la quitte).
-
-`--perso camille` : les mains sont posées sur son squelette (animations de base retargetées, `tools/armes_camille_unreal.py`). Elle n'a pas
-d'os `ik_hand_gun` : l'arme s'attache à sa main gauche, qui ne la lâche jamais (décalage constant écrit dans le .json)."""
+L'os `ik_hand_gun` porte la trajectoire de l'arme : c'est là qu'il faut l'attacher dans le jeu (la main droite la quitte)."""
 import argparse
 import json
 import math
@@ -69,27 +66,7 @@ def scalaire(cles, t):
 # peau : mesurer aussi l'arme qui entre dans le corps et le visage (seulement pour un personnage à la forme précise)
 PERSOS = {"manny": {"base": "base", "corps": "SKM_Manny.fbx", "oeil": (.092, -.032, .068), "creux": (.078, -.006),
                     "taille": 1.0, "fut": 1.0, "tete": .082, "buste": .10, "sortie": "", "coude_d": (-.30, -.50, -.82),
-                    "hausse_epaule": 5, "regard": None, "plaque": (0,)},
-          "camille": {"base": "base_camille", "corps": "corps.fbx", "oeil": (.0813, -.030, .0595), "creux": (.052, -.035),
-                      "taille": .87, "fut": .65, "tete": .076, "buste": .085, "sortie": "camille",
-                      # coude droit plus écarté (poitrine) ; l'arme portée par la main gauche, qui ne glisse donc jamais dessus
-                      "coude_d": (-.26, -.66, -.70), "porte_gauche": True, "visage": "visage.fbx",
-                      "hausse_epaule": 6, "epaule_g": 9, "regard": 12,      # épaules ménagées : à 15° la clavicule montait à 41° et l'œil ratait la mire
-                       "plaque": (-.05, -.025, 0, .025),
-                      # l'arme un peu écartée (devant, gauche, haut) : sinon la crosse entre dans la hanche et les côtes
-                      "ecart_marche": (.11, -.13, .012), "coude_marche": (-.45, -.80, -.45), "ecart_charge": (.02, -.02, -.04),
-                      # poignets (degrés au plus entre avant-bras et métacarpe) : à 80-100° la main faisait la griffe
-                      "poignet_d": 65, "poignet_charge": 45, "poignet_fut": 55, "doigts_fut": (.75, -.66, .06),
-                      # main gauche tournée sur le côté du fût : à plat dessous, la supination dépassait 80° et la main glissait
-                      "roule_fut": 32,
-                      # la pince qui pousse la cartouche, doigts souples (pouce, index, majeur, annulaire, auriculaire)
-                      "pince": ((6, 14, 10), (18, 28, 20), (26, 36, 24), (32, 42, 28), (38, 46, 30)),
-                      # marche (voir `allure`) : vitesse de marche du jeu (m/s) et images d'un tour de deux foulées (120 pas par minute) ;
-                      # levee / tangage : part gardée de la levée du pied et de son inclinaison ; garde : hauteur (m) sous le pied en plein vol ; hanches : part gardée du lacet du bassin ;
-                      # epaules : contre-rotation du buste (part du lacet du bassin) ; ecart_pieds : distance (m) du milieu à chaque cheville, au moins ;
-                      # genou : la jambe d'appui s'allonge d'autant (m) ; roulis, souffle (tangage au rythme des pas), dos, cou, tete en degrés
-                      "allure": {"vitesse": 1.40, "images": 60, "levee": .55, "garde": .03, "tangage": .6, "genou": .028, "hanches": .7,
-                                 "ecart_pieds": .065, "epaules": .9, "roulis": 3.0, "souffle": 2.2, "dos": -4.0, "cou": -11.0, "tete": -8.0}}}
+                    "hausse_epaule": 5, "regard": None, "plaque": (0,)}}
 
 # ---------------------------------------------------------------- squelette et clips
 

@@ -1,10 +1,10 @@
-"""Pose des pieds de Camille sur le sol : bordures de trottoir, marches, pentes (chantier M5 de docs/TODO.md ; voir docs/UNREAL.md, « Bordures,
+"""Pose des pieds du joueur sur le sol : bordures de trottoir, marches, pentes (chantier M5 de docs/TODO.md ; voir docs/UNREAL.md, « Bordures,
 marches et pentes (chantier M5) »).
 
-Camille copie la pose du mannequin masqué (`ABP_Camille`, `RetargetPoseFromMesh`), qui marche sur un sol plat : sur une marche, un pied
+Le joueur copie la pose du mannequin masqué (`ABP_Camille`, `RetargetPoseFromMesh`), qui marche sur un sol plat : sur une marche, un pied
 traverse la pierre ou flotte. Ce script ajoute à `ABP_Camille`, sans toucher `ABP_Moteur` ni le retargeter :
   - fonction `MajPieds` (appelée par l'évènement de mise à jour de heros.py, `heros.dsl_abp_update`, à chaque image, après le tick du mannequin) :
-    pour chaque pied, deux rayons vers le bas (canal Visibility, Camille et le promeneur ignorés), à l'aplomb de la cheville et de la pointe
+    pour chaque pied, deux rayons vers le bas (canal Visibility, le joueur et le promeneur ignorés), à l'aplomb de la cheville et de la pointe
     (os `foot` et `ball` du mannequin, écart latéral ramené comme le fait le retargeter, x `RAPPROCHE`) ; le sol retenu est le plus haut des deux
     (pied posé sur l'arête : il porte sur la marche), gardé tant que le pied reste posé ; écart au plan du maillage (sol de l'animation, à `SOL`
     cm près), borné à ±45 cm, lissé ;
@@ -33,13 +33,13 @@ ICI = Path(__file__).resolve().parent
 ENV = os.environ
 ETAPES = [e for e in (ENV.get("VC_PIEDS") or "abp").split(",") if e]
 VERSION = "1"
-RAPPROCHE = float(ENV.get("VC_POSTURE_RAPPROCHE") or 0.6)       # écart latéral des pieds de Camille / celui du mannequin (posture.py, M1)
-# Camille par rapport au mannequin (mesuré sur m2_trace_apres.json : 2 075 images, os foot) : 0,5 cm plus en avant, 1,3 cm plus bas
+RAPPROCHE = float(ENV.get("VC_POSTURE_RAPPROCHE") or 0.6)       # écart latéral des pieds du joueur / celui du mannequin (posture.py, M1)
+# Le joueur par rapport au mannequin (mesuré sur m2_trace_apres.json : 2 075 images, os foot) : 0,5 cm plus en avant, 1,3 cm plus bas
 CORR_AV = float(ENV.get("VC_PIEDS_AVANT") or 0.5)
 CORR_Z = float(ENV.get("VC_PIEDS_Z") or -1.3)
 PORTEE = 60.0              # rayons de +60 à -60 cm autour du sol de l'animation
 # Sur sol plat, le plan du maillage (sol de l'animation) est 3,15 cm au-dessus du sol réel (capsule posée à ~2 cm du sol par le mouvement du
-# personnage, maillage 89 cm sous son centre ; mesuré au repos, m5_trace_avant.json) : sans ce décalage, la pose des pieds abaisserait Camille de 3 cm
+# personnage, maillage 89 cm sous son centre ; mesuré au repos, m5_trace_avant.json) : sans ce décalage, la pose des pieds abaisserait le joueur de 3 cm
 # partout. Sur sol plat, l'écart retenu est donc nul et la pose de M1 inchangée.
 SOL = float(ENV.get("VC_PIEDS_SOL") or 3.15)
 BORNE = 45.0               # écart au sol retenu, cm
@@ -90,12 +90,12 @@ def dsl_maj_pieds():
     """Fonction `MajPieds` SANS paramètres (le dialecte refuse de changer la signature d'une fonction d'un Blueprint d'animation) : durée de
     l'image lue par GetWorldDeltaSeconds, calculs écrits en ligne pour les deux pieds."""
     def point(n, os_):
-        # point du mannequin ramené sous le pied de Camille : écart latéral (axe X de l'os racine du mannequin) x RAPPROCHE
+        # point du mannequin ramené sous le pied du joueur : écart latéral (axe X de l'os racine du mannequin) x RAPPROCHE
         return (f"    (bind l{n} (`KismetMathLibrary.InverseTransformLocation` rt (`SceneComponent.GetSocketLocation` src \"{os_}\")))\n"
                 f"    (bind p{n} (`KismetMathLibrary.TransformLocation` rt (`KismetMathLibrary.MakeVector` (* (.x l{n}) {RAPPROCHE}) (.y l{n}) (.z l{n}))))\n")
 
     def sol(n):
-        # hauteur du sol sous le point (rayon de z0 + PORTEE à z0 - PORTEE, canal Visibility, Camille et le promeneur ignorés) ; z0 si rien
+        # hauteur du sol sous le point (rayon de z0 + PORTEE à z0 - PORTEE, canal Visibility, le joueur et le promeneur ignorés) ; z0 si rien
         return (f"    (bind (h{n} t{n}) (`KismetSystemLibrary.LineTraceSingle` :`Start` (`KismetMathLibrary.MakeVector` (.x p{n}) (.y p{n}) (+ z0 {PORTEE})) "
                 f":`End` (`KismetMathLibrary.MakeVector` (.x p{n}) (.y p{n}) (- z0 {PORTEE})) :`bTraceComplex` true :`ActorsToIgnore` ign))\n"
                 f"    (bind (_a{n} _b{n} _c{n} _d{n} _e{n} i{n}) (`GameplayStatics.BreakHitResult` h{n}))\n"

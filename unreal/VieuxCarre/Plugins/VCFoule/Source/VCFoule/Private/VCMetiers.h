@@ -13,7 +13,7 @@
 //    bascule le diable, se retourne sous la poignée, le ramène en le tirant (il suit la main comme une remorque), se retourne, recharge ;
 //  - balayeur : pousse son chariot le long du caniveau, prend le balai, revient en arrière, balaie vers le chariot par poussées (brosse au sol en
 //    avant, relevée au retour) en avançant, range le balai, repousse le chariot.
-// Devant Camille : le serveur s'écarte dans la place libre de son trajet (marges de metiers.py) ; (lot 2) s'il n'y en a pas assez pour
+// Devant le joueur : le serveur s'écarte dans la place libre de son trajet (marges de metiers.py) ; (lot 2) s'il n'y en a pas assez pour
 // 110 cm, il prend tout ce qu'il y a si cela laisse 80 cm entre les axes, sinon il recule (marche à l'envers) jusqu'à une place assez large à
 // moins de 2,2 m derrière lui et y attend sur le côté ; sinon il s'arrête, et recule d'un pas (60 cm au plus) si elle avance encore sur lui.
 // Le livreur et le balayeur s'arrêtent et attendent qu'elle passe. Les autres marcheurs voient les métiers (corps, diable, chariot) dans la sonde de M4.
@@ -98,11 +98,11 @@ private:
 		int32 Table = 0, Sens = 1;
 		double S = 0.0, SCible = 0.0, Vitesse = 0.0;
 		double Ecart = 0.0, Retenue = 0.0, Bloque = 0.0;
-		// (lot 2) serveur devant Camille : 1 recule jusqu'à une place assez large (SCede), 2 y attend sur le côté (CedeCote : +1 droite, -1 gauche)
+		// (lot 2) serveur devant le joueur : 1 recule jusqu'à une place assez large (SCede), 2 y attend sur le côté (CedeCote : +1 droite, -1 gauche)
 		int32 Cede = 0, CedeCote = 0, Reculs = 0;
 		double SCede = 0.0, CedeT = 0.0, ReculPas = 0.0, DistCamPrec = 1e9;
 		bool bRecule = false;
-		uint8 Cause = 0;                            // 1 Camille, 2 passant
+		uint8 Cause = 0;                            // 1 le joueur, 2 passant
 		FVector Pos = FVector::ZeroVector;
 		float Lacet = 0.f, LacetDepart = 0.f, LacetCible = 0.f;
 		bool bEnMarche = false;
@@ -119,7 +119,7 @@ private:
 		float Fondu = 0.f;
 		// objets
 		TArray<FObjet> Objets;
-		TWeakObjectPtr<class UBoxComponent> Boite;  // diable, chariot : arrête Camille                      // serveur : plateau, verre 0, verre 1 ; livreur : diable, cartons ; balayeur : chariot, balai
+		TWeakObjectPtr<class UBoxComponent> Boite;  // diable, chariot : arrête le joueur                      // serveur : plateau, verre 0, verre 1 ; livreur : diable, cartons ; balayeur : chariot, balai
 		// livreur
 		FVector Essieu = FVector::ZeroVector;
 		FVector Cap = FVector::ForwardVector;      // sens du diable à la porte
@@ -132,7 +132,7 @@ private:
 		int32 Passes = 0;
 		FTransform BalaiDe, BalaiVers;
 		// mesures
-		double DistMinCamille = 1e9;
+		double DistMinJoueur = 1e9;
 		int32 Ecartes = 0, Arrets = 0;
 		bool bEcartPrec = false, bArretPrec = false;
 	};
@@ -155,8 +155,8 @@ private:
 	TArray<FOuvrier> Ouvriers;
 	TMap<int32, int32> ParId;
 	TArray<FVCMetierEntite> Gens;
-	FVector Camille = FVector::ZeroVector;
-	bool bCamille = false;
+	FVector Joueur = FVector::ZeroVector;
+	bool bJoueur = false;
 	UWorld* Monde = nullptr;
 	// meubles et clips chargés par nom : sans référence forte, le ramasse-miettes les libère quand la ville se décharge (grande carte) et le
 	// métier qui revient lisait un pointeur mort (plantage dans Prepare)

@@ -54,9 +54,9 @@ TAutoConsoleVariable<int32> CVarSonsEspaces(TEXT("vc.sons.espaces"), 1, TEXT("Ac
 TAutoConsoleVariable<int32> CVarSonsCasque(TEXT("vc.sons.casque"), 0, TEXT("1 : son binaural pour le casque (Resonance Audio), 0 : haut-parleurs."));
 TAutoConsoleVariable<int32> CVarSonsEvenements(TEXT("vc.sons.evenements"), 1, TEXT("Événements brefs de la partition (oiseaux, livraisons, rires...)."));
 TAutoConsoleVariable<int32> CVarSonsVivant(TEXT("vc.sons.vivant"), 1, TEXT("Sons accrochés aux personnages, aux animaux et aux portes."));
-TAutoConsoleVariable<int32> CVarSonsPas(TEXT("vc.sons.pas"), 1, TEXT("Pas de Camille : 1 actifs, 0 coupés."));
+TAutoConsoleVariable<int32> CVarSonsPas(TEXT("vc.sons.pas"), 1, TEXT("Pas du joueur : 1 actifs, 0 coupés."));
 TAutoConsoleVariable<int32> CVarSonsPassants(TEXT("vc.sons.pas.passants"), 5, TEXT("Nombre de passants proches dont on entend les pas (0 à 8)."));
-TAutoConsoleVariable<int32> CVarSonsTalons(TEXT("vc.sons.pas.talons"), 0, TEXT("Chaussures de Camille : 0 semelles plates, 1 talons."));
+TAutoConsoleVariable<int32> CVarSonsTalons(TEXT("vc.sons.pas.talons"), 0, TEXT("Chaussures du joueur : 0 semelles plates, 1 talons."));
 TAutoConsoleVariable<int32> CVarSonsJournal(TEXT("vc.sons.journal"), 0, TEXT("1 : bilan des voix et sol sous les pieds dans le journal."));
 
 static FAutoConsoleCommandWithWorld CmdCloches(TEXT("vc.sons.cloches"), TEXT("Sonne le carillon et l'heure maintenant."),

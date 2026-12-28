@@ -4,7 +4,7 @@
 // Tick coûtait 60 à 75 ms par image (plus de 2 200 acteurs, même hors champ). Ici leur fonction de Tick est retirée du gestionnaire (l'état « activé » de l'acteur,
 // que lisent et changent le dialogue et le regard, reste valable) et les mêmes calculs sont faits en C++ :
 //  - cadence selon la distance et le champ de la caméra ; le temps écoulé est cumulé, donc positions, arrêts et vitesses sont les mêmes à la fin ;
-//  - capsules, caisses et boîtes n'ont de collision que près de Camille ; « voiture devant » : test de rectangles au lieu des recouvrements physiques ;
+//  - capsules, caisses et boîtes n'ont de collision que près du joueur ; « voiture devant » : test de rectangles au lieu des recouvrements physiques ;
 //  - maillages animés : pas de Tick plus espacé au loin.
 // Pigeons : TickPigeons est l'ancienne conduite (vc.oiseaux 0) ; la nouvelle, avec les groupes en vol, est dans VCOiseaux.cpp.
 // vc.natif 0 rend la main aux Blueprints (comparaison). Si un graphe de Tick change dans foule.py ou oiseaux.py, changer aussi ce fichier.
@@ -47,7 +47,7 @@ namespace
 	constexpr double RAYON_FUITE = 380.0, DUREE_VOL = 5.0, HAUT_VOL = 450.0, PAS_SAUT = 22.0, HAUT_SAUT = 6.0;      // oiseaux.py
 	constexpr double PATIENCE = 15.0, PASSE = 3.0;                                                                    // foule.py (voitures)
 	constexpr double FOULEE_MULE = 150.0;
-	constexpr double COLLISION_PRES = 3000.0, COLLISION_LOIN = 3600.0;                                               // cm de Camille
+	constexpr double COLLISION_PRES = 3000.0, COLLISION_LOIN = 3600.0;                                               // cm du joueur
 
 	FVector2D P2(const FVector& V) { return FVector2D(V.X, V.Y); }
 
@@ -134,7 +134,7 @@ float UVCFouleSousSysteme::PasAnimation(const FVector2D& P) const
 	return D < 1500.0 ? 0.f : (D < 4000.0 ? 1.f / 21.f : 0.25f);
 }
 
-/** Collision seulement près de Camille : un corps physique déplacé à chaque image coûte plus que le calcul du passant. */
+/** Collision seulement près du joueur : un corps physique déplacé à chaque image coûte plus que le calcul du passant. */
 void UVCFouleSousSysteme::RegleCollision(UPrimitiveComponent* C, bool& bPres, const FVector2D& P, uint8 Origine) const
 {
 	if (!C || !bPion) return;
@@ -216,7 +216,7 @@ void UVCFouleSousSysteme::AvanceGroupe(FGroupe& G, double Dt)
 	const double L = Ch->GetSplineLength();
 	if (L <= 1.0) return;
 	double D = PDist->GetPropertyValue_InContainer(A0);
-	// (1) Camille devant le groupe (rayon nul quand l'évitement s'en charge)
+	// (1) le joueur devant le groupe (rayon nul quand l'évitement s'en charge)
 	const double Rayon = Lit(PRayonSonde, A0, 0.0);
 	bool bBloque = false;
 	if (Rayon > 0.0 && bPion)
@@ -261,7 +261,7 @@ FVector2D UVCFouleSousSysteme::PoseMembre(const FGroupe& G, FMembre& M, double D
 	const FVector Dir = G.Chemin->GetDirectionAtDistanceAlongSpline(S, ESplineCoordinateSpace::World);
 	const FVector2D F2 = P2(Dir).GetSafeNormal();
 	FVector Pw = P + FVector(-F2.Y, F2.X, 0.0) * (M.Cote + Ecart);
-	// les trajets donnent la hauteur du trottoir partout : près de Camille, le corps descend sur la chaussée là où il la traverse
+	// les trajets donnent la hauteur du trottoir partout : près du joueur, le corps descend sur la chaussée là où il la traverse
 	if (bPion && FVector::DistSquared2D(Pw, Pion) < FMath::Square(3000.0))
 	{
 		double Z = Pw.Z;
@@ -432,7 +432,7 @@ void UVCFouleSousSysteme::TickOiseaux(double Dt, const TArray<FEntite>* Ent)
 			Gens.Add({ E.Pos, E.Vit, E.Rayon, E.Genre == 1 ? 250.0 : 185.0, E.Genre == 2, E.Genre == 1 });
 		}
 	}
-	if (bPion && !Gens.ContainsByPredicate([](const FVCOiseauxAgent& G) { return G.bCamille; })) Gens.Add({ P2(Pion), FVector2D::ZeroVector, 35.0, 185.0, true, false });
+	if (bPion && !Gens.ContainsByPredicate([](const FVCOiseauxAgent& G) { return G.bJoueur; })) Gens.Add({ P2(Pion), FVector2D::ZeroVector, 35.0, 185.0, true, false });
 	Oiseaux->Tick(GetWorld(), Dt, Oeil, Regarde, CosChamp, Gens, PEtatPigeon);
 	if (CVarOiseauxJournal.GetValueOnGameThread() && GetWorld()->GetTimeSeconds() >= ProchainJournalOiseaux)
 	{
@@ -458,7 +458,7 @@ void UVCFouleSousSysteme::TickPigeons()
 		const bool bAtterri = P.Etat > 0.5 && T - P.T0 >= DUREE_VOL;
 		if (bFuite) { P.T0 = T; P.Dep = P.Home; P.Etat = 1.0; }
 		else if (bAtterri) { P.Etat = 0.0; P.Home = P.Autre; P.Autre = P.Dep; }
-		if ((bFuite || bAtterri) && PEtatPigeon) PEtatPigeon->SetPropertyValue_InContainer(A, P.Etat);     // (lu par le regard de Camille)
+		if ((bFuite || bAtterri) && PEtatPigeon) PEtatPigeon->SetPropertyValue_InContainer(A, P.Etat);     // (lu par le regard du joueur)
 		const bool bVole = P.Etat > 0.5;
 		FVector Loc;
 		double Yaw;
@@ -520,7 +520,7 @@ void UVCFouleSousSysteme::TickFigurants()
 		USkeletalMeshComponent* M = MeshFigurants[i].Get();
 		if (!M) continue;
 		Intervalle(M, PasAnimation(P2(M->GetComponentLocation())));
-		// figurant debout posé à hauteur de trottoir sur la chaussée (rue fermée) : on le descend, une fois le sol chargé près de Camille
+		// figurant debout posé à hauteur de trottoir sur la chaussée (rue fermée) : on le descend, une fois le sol chargé près du joueur
 		AActor* A = M->GetOwner();
 		const UCapsuleComponent* C = A ? A->FindComponentByClass<UCapsuleComponent>() : nullptr;
 		if (!bPion || !A || (C && C->GetCollisionEnabled() == ECollisionEnabled::NoCollision)) continue;          // assis : sur leur siège

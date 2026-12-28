@@ -37,7 +37,7 @@ static TAutoConsoleVariable<int32> CVarJournal(TEXT("vc.physique.journal"), 0, T
 
 namespace
 {
-	const TCHAR* PHYS_CAMILLE = TEXT("/Game/Physique/PA_CamillePhysique.PA_CamillePhysique");
+	const TCHAR* PHYS_JOUEUR = TEXT("/Game/Physique/PA_CamillePhysique.PA_CamillePhysique");
 	const TCHAR* PHYS_PASSANT = TEXT("/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.PA_UEFN_Mannequin");
 	const TCHAR* RELEVE_FACE = TEXT("/Game/Characters/UEFN_Mannequin/Animations/Ragdoll/M_ragdoll_getup_stand_F.M_ragdoll_getup_stand_F");
 	const TCHAR* RELEVE_DOS = TEXT("/Game/Characters/UEFN_Mannequin/Animations/Ragdoll/M_ragdoll_getup_stand_B.M_ragdoll_getup_stand_B");
@@ -52,7 +52,7 @@ namespace
 	}
 
 	/** Le mélange physique parallèle échange les tampons d'os avec ceux de l'évaluation d'animation : essai du bayou, le corps de
-	 *  Camille se retrouvait avec 0 os (lue à l'origine au relevé, puis plantage). Mélange sur le fil de jeu tant que le ragdoll est prêt. */
+	 *  Le joueur se retrouvait avec 0 os (lue à l'origine au relevé, puis plantage). Mélange sur le fil de jeu tant que le ragdoll est prêt. */
 	void MelangeParallele(bool bCoupe)
 	{
 		static int32 Avant = -1;
@@ -116,7 +116,7 @@ void UVCPhysiqueSousSysteme::Deinitialize()
 	Super::Deinitialize();
 }
 
-bool UVCPhysiqueSousSysteme::TrouverCamille()
+bool UVCPhysiqueSousSysteme::TrouverJoueur()
 {
 	ACharacter* C = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
 	if (C && C == Perso.Get() && Corps.IsValid()) return true;
@@ -148,7 +148,7 @@ bool UVCPhysiqueSousSysteme::Preparer()
 {
 	if (bPret) return true;
 	USkeletalMeshComponent* B = Corps.Get();
-	if (!Phys) Phys = LoadObject<UPhysicsAsset>(nullptr, PHYS_CAMILLE, nullptr, LOAD_NoWarn);
+	if (!Phys) Phys = LoadObject<UPhysicsAsset>(nullptr, PHYS_JOUEUR, nullptr, LOAD_NoWarn);
 	if (!B || !Phys)
 	{
 		if (Dernier.IsEmpty()) { Dernier = TEXT("PA_CamillePhysique absent : unreal/scripts/physique.py"); UE_LOG(LogVCPhysique, Warning, TEXT("%s"), *Dernier); }
@@ -724,7 +724,7 @@ void UVCPhysiqueSousSysteme::Tick(float DeltaTime)
 		if (Perso.IsValid()) Oublier();
 		return;
 	}
-	if (!TrouverCamille()) return;
+	if (!TrouverJoueur()) return;
 	ACharacter* C = Perso.Get();
 	USkeletalMeshComponent* B = Corps.Get();
 	UCharacterMovementComponent* Cm = C->GetCharacterMovement();
@@ -838,12 +838,12 @@ static UVCPhysiqueSousSysteme* Trouve(const UObject* Contexte)
 
 void UVCPhysiqueSousSysteme::Choc(const UObject* Contexte, FVector Point, FVector Vitesse)
 {
-	if (UVCPhysiqueSousSysteme* S = Trouve(Contexte); S && S->TrouverCamille() && CVarPhys.GetValueOnGameThread()) S->RecevoirChoc(Point, Vitesse);
+	if (UVCPhysiqueSousSysteme* S = Trouve(Contexte); S && S->TrouverJoueur() && CVarPhys.GetValueOnGameThread()) S->RecevoirChoc(Point, Vitesse);
 }
 
 void UVCPhysiqueSousSysteme::Tomber(const UObject* Contexte, FVector Vitesse)
 {
-	if (UVCPhysiqueSousSysteme* S = Trouve(Contexte); S && S->TrouverCamille() && CVarPhys.GetValueOnGameThread()) S->ATerre(Vitesse);
+	if (UVCPhysiqueSousSysteme* S = Trouve(Contexte); S && S->TrouverJoueur() && CVarPhys.GetValueOnGameThread()) S->ATerre(Vitesse);
 }
 
 FString UVCPhysiqueSousSysteme::Etat(const UObject* Contexte)

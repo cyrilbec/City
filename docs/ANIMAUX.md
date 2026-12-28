@@ -72,7 +72,7 @@ sur pilotis (poules dans la cour, deux chiens, héron dans l'eau peu profonde, a
   c'est aussi le repli automatique sans `assets/` ou sans `out/faune/<bête>/photo/`.
 - Gestes du joueur avec les bêtes (`data/faune/gestes.json`, 8 gestes, pas encore animés) : quand ils seront écrits, les exporter
   comme ceux des objets (`blender/objets_gestes_animer.py --fbx --avec-maillage`) et les jouer par le même chemin que
-  `VCObjets.cpp` (personnage source caché, recopié sur Camille), la bête tenant le rôle de l'objet.
+  `VCObjets.cpp` (personnage source caché, recopié sur le joueur), la bête tenant le rôle de l'objet.
 - Objets du secteur et gestes du joueur : voir `docs/GESTES.md`, « Dans le bayou ».
 
 ## Défauts vus en jeu (27/12)

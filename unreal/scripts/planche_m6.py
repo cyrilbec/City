@@ -1,4 +1,4 @@
-"""Planche du chantier M6 (interactions de Camille) : séquences de `jeu_m6.py` (banc de face et de profil, rambarde de face et de profil).
+"""Planche du chantier M6 (interactions du joueur) : séquences de `jeu_m6.py` (banc de face et de profil, rambarde de face et de profil).
 
     python unreal/scripts/planche_m6.py [dossier] [images par ligne, défaut 8]
 Écrit `planche_m6.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m6_interactions) : une ligne par prise, images choisies aux

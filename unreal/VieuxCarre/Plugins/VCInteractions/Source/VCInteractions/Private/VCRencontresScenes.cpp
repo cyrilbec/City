@@ -84,7 +84,7 @@ struct FVCSceneBete : public FVCRencontre
 	virtual void Veiller(float Dt) override
 	{
 		if (!B.Valide() || !Perso) return;
-		const FVector J = SolCamille();
+		const FVector J = SolJoueur();
 		const float D = FVector::Dist2D(J, B.P);
 		const bool bVient = D < 650.f && FVector::Dist2D(J, Maison) < 900.f;
 		B.A->Fretille = 0.f;
@@ -99,7 +99,7 @@ struct FVCSceneBete : public FVCRencontre
 				B.A->Fretille = bChien ? 18.f : 4.f;
 				B.A->Battements = bChien ? 3.2f : 0.5f;
 			}
-			Regarder(OsCamille(TEXT("head")));
+			Regarder(OsJoueur(TEXT("head")));
 			if (B.Clip == TEXT("marche") || B.Clip == TEXT("trot")) B.A->Tangage = 8.f;
 		}
 		else if (Aller(Maison, Dt, 15.f))
@@ -122,7 +122,7 @@ struct FVCSceneBete : public FVCRencontre
 	}
 	virtual void Jouer(float Dt) override
 	{
-		const FVector Av = AvantCamille(), Droite = Perso->GetActorRightVector(), J = SolCamille();
+		const FVector Av = AvantJoueur(), Droite = Perso->GetActorRightVector(), J = SolJoueur();
 		const bool bLa = Aller(Devant, Dt, 5.f);
 		if (bLa)
 		{
@@ -141,7 +141,7 @@ struct FVCSceneBete : public FVCRencontre
 		// la main droite descend sur le sommet du crâne et caresse vers la nuque
 		const float W = Lisse(1.0f, 2.0f, TPhase) * (bLa ? 1.f : 0.f);
 		const float C = 0.5f - 0.5f * FMath::Cos(T * 2.4f);
-		const FVector Vers = Av;                                          // du museau vers la queue : loin de Camille
+		const FVector Vers = Av;                                          // du museau vers la queue : loin du joueur
 		const float Dessus = bChien ? 11.f : 8.f;
 		Cam.Main[1] = Tete + HAUT * (Dessus + 2.f * (1.f - FMath::Sin(C * PI))) + Vers * (-9.f + 11.f * C) + Droite * 3.f;
 		Cam.PoidsMain[1] = W;
@@ -149,7 +149,7 @@ struct FVCSceneBete : public FVCRencontre
 		Cam.Paume[1] = (-HAUT + Vers * 0.2f).GetSafeNormal();
 		Cam.Poing[1] = 0.12f + 0.18f * C;
 		// la main gauche posée sur le genou relevé
-		Cam.Main[0] = OsCamille(TEXT("calf_l")) + HAUT * 8.f - Av * 4.f - Droite * 2.f;
+		Cam.Main[0] = OsJoueur(TEXT("calf_l")) + HAUT * 8.f - Av * 4.f - Droite * 2.f;
 		Cam.PoidsMain[0] = Lisse(0.6f, 1.6f, TPhase) * 0.9f;
 		Cam.Doigts[0] = (Av - HAUT * 0.6f).GetSafeNormal();
 		Cam.Paume[0] = -HAUT;
@@ -157,7 +157,7 @@ struct FVCSceneBete : public FVCRencontre
 		if (B.Valide())
 		{
 			const bool bCaresse = W > 0.7f;
-			Regarder(OsCamille(TEXT("head")), bCaresse ? 9.f * FMath::Sin(T * 0.8f) : 0.f);
+			Regarder(OsJoueur(TEXT("head")), bCaresse ? 9.f * FMath::Sin(T * 0.8f) : 0.f);
 			if (bCaresse) B.A->Tangage += bChien ? 7.f * C : 16.f * FMath::Sin(C * PI) - 6.f;
 			B.A->Fretille = bAssis ? (bChien ? 26.f : 6.f) : 8.f;
 			B.A->Battements = bChien ? 3.6f : 0.6f;
@@ -171,12 +171,12 @@ struct FVCSceneBete : public FVCRencontre
 			Dire(FString(), FString(bChien ? CHIEN[NbPhrases] : CHAT[NbPhrases]).Replace(TEXT("%s"), *Nom), 3.6f);
 			++NbPhrases; Phrase += 5.5f;
 		}
-		const FVector Cible = (Tete + OsCamille(TEXT("head"))) * 0.5f - HAUT * 14.f;
+		const FVector Cible = (Tete + OsJoueur(TEXT("head"))) * 0.5f - HAUT * 14.f;
 		Camera(Cible, TPhase < 9.f ? 105.f : 62.f, TPhase < 9.f ? 215.f : 165.f, TPhase < 9.f ? 30.f : 14.f, 46.f);
 	}
 	void Preparer()
 	{
-		const FVector J = SolCamille();
+		const FVector J = SolJoueur();
 		const FVector U = (B.P - J).GetSafeNormal2D();
 		But = J;
 		ButCap = CapVers(J, B.P);
@@ -198,7 +198,7 @@ struct FVCSceneBete : public FVCRencontre
 	virtual TArray<float> Instants() const override { return { 3.f, 6.f, 11.f }; }
 };
 
-// Commencer est commun ; l'animal fixe la place de Camille au premier appel de Place : on la prépare dans Proposer.
+// Commencer est commun ; l'animal fixe la place du joueur au premier appel de Place : on la prépare dans Proposer.
 struct FVCSceneBetePrete : public FVCSceneBete
 {
 	virtual FString Proposer(const FVector& P) override
@@ -242,12 +242,12 @@ struct FVCSceneDanse : public FVCRencontre
 	virtual void Veiller(float Dt) override
 	{
 		if (!D.Valide()) return;
-		const float Dist = Perso ? FVector::Dist2D(SolCamille(), D.P) : 1e6f;
+		const float Dist = Perso ? FVector::Dist2D(SolJoueur(), D.P) : 1e6f;
 		Musique(Dist < 1800.f ? 0.45f : 0.f);
-		D.CapVoulu = Dist < 500.f ? CapVers(D.P, SolCamille()) : Cap + 180.f;
+		D.CapVoulu = Dist < 500.f ? CapVers(D.P, SolJoueur()) : Cap + 180.f;
 		D.Vise = FVCGeste();
 		D.Vise.PoidsRegard = Dist < 500.f ? 0.9f : 0.f;
-		if (Perso) D.Vise.Regard = OsCamille(TEXT("head"));
+		if (Perso) D.Vise.Regard = OsJoueur(TEXT("head"));
 		JouerClip(D, Dist < 350.f ? TEXT("tape_du_pied") : TEXT("danse_2"), 0.8f);
 		Animer(D, Dt);
 	}
@@ -265,10 +265,10 @@ struct FVCSceneDanse : public FVCRencontre
 	{
 		static const TCHAR* FIGURES[] = { TEXT("danse_1"), TEXT("danse_2"), TEXT("danse_3") };
 		Musique(0.85f);
-		D.CapVoulu = CapVers(D.P, SolCamille());
+		D.CapVoulu = CapVers(D.P, SolJoueur());
 		D.Vise = FVCGeste();
 		D.Vise.PoidsRegard = 0.7f;
-		D.Vise.Regard = OsCamille(TEXT("head"));
+		D.Vise.Regard = OsJoueur(TEXT("head"));
 		const float TD = TPhase - 1.2f;
 		if (TD > 0.f)
 		{
@@ -277,26 +277,26 @@ struct FVCSceneDanse : public FVCRencontre
 		}
 		else JouerClip(D, TEXT("claphands_01"), 0.4f);
 		Animer(D, Dt);
-		if (AnimCamille.IsValid()) AnimCamille->Reporter(D.C.Get(), Lisse(0.2f, 1.6f, TPhase));
+		if (AnimJoueur.IsValid()) AnimJoueur->Reporter(D.C.Get(), Lisse(0.2f, 1.6f, TPhase));
 		Cam.Regard = OsPerso(D, TEXT("Head"));
 		Cam.PoidsRegard = 0.45f;
 		if (Dit == 0 && TPhase > 8.f) { Dire(Nom, TEXT("Laisse les épaules parler... voilà."), 3.5f); ++Dit; }
 		if (Dit == 1 && TPhase > 17.f) { Dire(Nom, TEXT("Ah ! Toi, tu as ça dans le sang."), 3.5f); ++Dit; }
 		const float Tour = 92.f + 42.f * FMath::Sin(TPhase * 0.23f - 0.6f);
-		Camera((SolCamille() + D.P) * 0.5f + HAUT * 108.f, Tour, 335.f - 40.f * Lisse(4.f, 14.f, TPhase), 24.f, 50.f);
+		Camera((SolJoueur() + D.P) * 0.5f + HAUT * 108.f, Tour, 335.f - 40.f * Lisse(4.f, 14.f, TPhase), 24.f, 50.f);
 	}
 	virtual bool Sortir(float Dt) override
 	{
 		if (TPhase < 0.1f) Dire(Nom, TEXT("Reviens quand la fanfare rejoue !"), 3.f);
 		D.Vise.PoidsRegard = 0.8f;
-		D.Vise.Regard = OsCamille(TEXT("head"));
+		D.Vise.Regard = OsJoueur(TEXT("head"));
 		JouerClip(D, TEXT("claphands_01"), 0.6f);
 		Animer(D, Dt);
-		if (AnimCamille.IsValid()) AnimCamille->Reporter(D.C.Get(), Estompe);
+		if (AnimJoueur.IsValid()) AnimJoueur->Reporter(D.C.Get(), Estompe);
 		Musique(0.6f);
 		return TPhase > 2.4f;
 	}
-	virtual void Fin() override { if (AnimCamille.IsValid()) AnimCamille->Reporter(nullptr, 0.f); }
+	virtual void Fin() override { if (AnimJoueur.IsValid()) AnimJoueur->Reporter(nullptr, 0.f); }
 	virtual TArray<float> Instants() const override { return { 4.f, 9.5f, 14.f, 19.f }; }
 };
 
@@ -367,7 +367,7 @@ struct FVCSceneMain : public FVCRencontre
 		return Lieu + FVector(FMath::Cos(F.Phase + H * F.W * 0.6f) * F.R + 18.f * FMath::Sin(H * 1.3f + F.Phase * 3.f),
 			FMath::Sin(F.Phase + H * F.W * 0.6f) * F.R + 18.f * FMath::Cos(H * 1.1f + F.Phase * 5.f), F.H + 22.f * FMath::Sin(H * 0.9f + F.Phase * 2.f));
 	}
-	FVector Paume() const { return OsCamille(TEXT("hand_r")) + AvantCamille() * 6.f + HAUT * 3.f; }
+	FVector Paume() const { return OsJoueur(TEXT("hand_r")) + AvantJoueur() * 6.f + HAUT * 3.f; }
 	void Voler(float Dt, float Attire)
 	{
 		const bool bVisible = bPapillon ? Nuit < 0.5f : Nuit > 0.5f;
@@ -405,7 +405,7 @@ struct FVCSceneMain : public FVCRencontre
 				const float Batt = bSurMain ? 0.55f + 0.45f * FMath::Cos(H * 3.f) * Lisse(-0.3f, 0.6f, FMath::Sin(H * 0.9f)) : 0.6f + 0.4f * FMath::Cos(H * 24.f);
 				const FVector Ech = FVector(F.H) * (FVector(1) - Envergure * (1.f - Batt));
 				const FVector D = F.P - Ancien;
-				const float Yaw = bSurMain ? CapVers(F.P, F.P + AvantCamille()) + 180.f : (D.Size2D() > 0.05f ? float(D.Rotation().Yaw) : C->GetComponentRotation().Yaw);
+				const float Yaw = bSurMain ? CapVers(F.P, F.P + AvantJoueur()) + 180.f : (D.Size2D() > 0.05f ? float(D.Rotation().Yaw) : C->GetComponentRotation().Yaw);
 				const float Axe = Envergure.Y > 0.5f ? 0.f : 90.f;
 				C->SetWorldTransform(FTransform(FRotator(0, Yaw + Axe, 0), F.P, Ech));
 			}
@@ -438,9 +438,9 @@ struct FVCSceneMain : public FVCRencontre
 	virtual void Jouer(float Dt) override
 	{
 		Nuit = EstNuit();
-		const FVector Av = AvantCamille(), Droite = Perso->GetActorRightVector();
+		const FVector Av = AvantJoueur(), Droite = Perso->GetActorRightVector();
 		Voler(Dt, Lisse(0.f, 1.f, (TPhase - 1.2f) / 4.5f) * 1.0f + (TPhase > 5.7f ? 0.001f : 0.f));
-		Cam.Main[1] = SolCamille() + HAUT * (116.f + 2.f * FMath::Sin(T * 1.2f) + (bPosee ? 6.f * Lisse(7.f, 10.f, TPhase) : 0.f)) + Av * 34.f + Droite * 11.f;
+		Cam.Main[1] = SolJoueur() + HAUT * (116.f + 2.f * FMath::Sin(T * 1.2f) + (bPosee ? 6.f * Lisse(7.f, 10.f, TPhase) : 0.f)) + Av * 34.f + Droite * 11.f;
 		Cam.PoidsMain[1] = Lisse(0.f, 1.4f, TPhase);
 		Cam.Doigts[1] = (Av + HAUT * 0.15f - Droite * 0.25f).GetSafeNormal();
 		Cam.Paume[1] = (HAUT + Droite * 0.1f).GetSafeNormal();
@@ -452,7 +452,7 @@ struct FVCSceneMain : public FVCRencontre
 		if (!bPapillon && TPhase > ProchainCarillon) { Son(TEXT("lucioles"), Paume(), 0.5f); ProchainCarillon += 5.5f; }
 		if (Dit == 0 && TPhase > 5.6f) { Dire(FString(), bPapillon ? TEXT("Il se pose, ouvre les ailes et prend le soleil dans ta paume.") : TEXT("Une luciole se pose. Sa lumière bat comme un petit coeur."), 4.f); ++Dit; }
 		if (Dit == 1 && TPhase > 11.f) { Dire(FString(), bPapillon ? TEXT("On dit que les disparus reviennent parfois ainsi dire bonjour.") : TEXT("Les grands-mères disent qu'il faut faire un voeu, sans le dire."), 4.5f); ++Dit; }
-		const FVector Visage = OsCamille(TEXT("head"));
+		const FVector Visage = OsJoueur(TEXT("head"));
 		Camera((Visage + Paume()) * 0.5f, 34.f + 18.f * Lisse(5.f, 16.f, TPhase), 150.f - 25.f * Lisse(4.f, 10.f, TPhase), 6.f, 40.f);
 	}
 	virtual bool Sortir(float Dt) override
@@ -476,7 +476,7 @@ struct FVCScenePeche : public FVCRencontre
 		FVector F = FVector::ZeroVector, Depart = FVector::ZeroVector, Cible = FVector::ZeroVector, Bout = FVector::ZeroVector;
 		bool bALEau = false;
 	};
-	FCanne Ca[2];                      // 0 le pêcheur, 1 Camille
+	FCanne Ca[2];                      // 0 le pêcheur, 1 le joueur
 	TWeakObjectPtr<UStaticMeshComponent> Poisson;
 	float EauZ = 0.f;
 	int32 Dit = 0;
@@ -581,12 +581,12 @@ struct FVCScenePeche : public FVCRencontre
 	virtual void Veiller(float Dt) override
 	{
 		if (!A.Valide()) return;
-		const float D = Perso ? FVector::Dist2D(SolCamille(), A.P) : 1e6f;
+		const float D = Perso ? FVector::Dist2D(SolJoueur(), A.P) : 1e6f;
 		A.Vise = FVCGeste();
 		A.CapVoulu = Cap;
 		MainsPecheur(-1.f);
 		A.Vise.PoidsRegard = D < 450.f ? 0.9f : 0.5f;
-		A.Vise.Regard = D < 450.f ? OsCamille(TEXT("head")) : Ca[0].F;
+		A.Vise.Regard = D < 450.f ? OsJoueur(TEXT("head")) : Ca[0].F;
 		bPlouf[0] = true;
 		Animer(A, Dt);
 		float Angle; FVector M; Geste(-1.f, Angle, M);
@@ -604,7 +604,7 @@ struct FVCScenePeche : public FVCRencontre
 		Dit = 0; bMordu = bRendu = false;
 		bPlouf[0] = bPlouf[1] = bSiffle[0] = bSiffle[1] = false;
 		Ca[1].bALEau = false;
-		Ca[1].Cible = SolCamille() + Dir(Cap) * 540.f - Dir(Cap + 90.f) * 30.f;
+		Ca[1].Cible = SolJoueur() + Dir(Cap) * 540.f - Dir(Cap + 90.f) * 30.f;
 		Ca[1].Cible.Z = EauZ;
 		Dire(Nom, TEXT("Tiens, prends celle-ci. La canne, c'est le prolongement du poignet."), 4.f);
 	}
@@ -617,7 +617,7 @@ struct FVCScenePeche : public FVCRencontre
 		A.CapVoulu = Cap;
 		MainsPecheur(TA);
 		A.Vise.PoidsRegard = 0.9f;
-		A.Vise.Regard = TPhase < 4.f || (TC > -0.5f && TC < 3.f) || TPhase > 22.f ? OsCamille(TEXT("head")) : Ca[TPhase < 11.f ? 0 : 1].F;
+		A.Vise.Regard = TPhase < 4.f || (TC > -0.5f && TC < 3.f) || TPhase > 22.f ? OsJoueur(TEXT("head")) : Ca[TPhase < 11.f ? 0 : 1].F;
 		Animer(A, Dt);
 		float Angle; FVector M;
 		Geste(TA, Angle, M);
@@ -626,7 +626,7 @@ struct FVCScenePeche : public FVCRencontre
 		if (Dit == 1 && TPhase > 10.5f) { Dire(Nom, TEXT("À toi. Tout doux."), 3.f); ++Dit; }
 		if (Dit == 2 && TPhase > 16.f) { Dire(Nom, TEXT("Voilà ! Maintenant on attend. Le bayou n'aime pas les gens pressés."), 4.f); ++Dit; }
 		if (!bMordu && TPhase > 20.f) { bMordu = true; Dire(Nom, TEXT("Ça mord ! Relève, relève !"), 3.f); Son(TEXT("moulinet"), Cam.Main[1], 0.7f); }
-		// Camille
+		// Le joueur
 		FVector Mc; float AngleC;
 		Geste(TCam, AngleC, Mc);
 		if (bMordu)
@@ -635,7 +635,7 @@ struct FVCScenePeche : public FVCRencontre
 			const float k = Lisse(0.6f, 2.2f, TM) * (1.f - Lisse(6.f, 7.f, TM));
 			AngleC = FMath::Lerp(36.f, 84.f, k) + 4.f * FMath::Sin(TM * 11.f) * (1.f - Lisse(2.f, 3.f, TM));
 			Mc = FMath::Lerp(FVector(30, 13, 108), FVector(26, 16, 132), double(k));
-			const FVector Sortie = SolCamille() + Dir(Cap) * 135.f - Dir(Cap + 90.f) * 20.f + HAUT * (96.f + 3.f * FMath::Sin(TM * 6.f));
+			const FVector Sortie = SolJoueur() + Dir(Cap) * 135.f - Dir(Cap + 90.f) * 20.f + HAUT * (96.f + 3.f * FMath::Sin(TM * 6.f));
 			FCanne& C = Ca[1];
 			if (TM < 1.f) C.F = C.Cible - HAUT * (7.f * FMath::Abs(FMath::Sin(TM * 13.f)));
 			else if (TM < 3.f) { C.bALEau = false; C.F = FMath::Lerp(C.Cible, Sortie, double(Lisse(1.f, 3.f, TM))) + HAUT * (60.f * FMath::Sin(PI * Lisse(1.f, 3.f, TM))); }
@@ -657,7 +657,7 @@ struct FVCScenePeche : public FVCRencontre
 		}
 		const float Ra = FMath::DegreesToRadians(AngleC);
 		const FVector U = Dir(Cap) * FMath::Cos(Ra) + HAUT * FMath::Sin(Ra);
-		const FVector Prise = Local(SolCamille(), Cap, Mc);
+		const FVector Prise = Local(SolJoueur(), Cap, Mc);
 		const float W = Lisse(0.f, 1.2f, TPhase);
 		Cam.Main[1] = Prise - Dir(Cap) * 5.f;
 		Cam.PoidsMain[1] = W;
@@ -672,15 +672,15 @@ struct FVCScenePeche : public FVCRencontre
 		Cam.Regard = TPhase < 10.5f ? OsPerso(A, TEXT("R Hand")) : Ca[1].F;
 		Cam.PoidsRegard = 0.9f;
 		Cam.Penche = 3.f;
-		// la canne de Camille part de sa vraie main
+		// la canne du joueur part de sa vraie main
 		for (auto* X : { Ca[1].Manche.Get(), Ca[1].Scion.Get(), Ca[1].Flotteur.Get(), Ca[1].Bouchon.Get() }) if (X) X->SetVisibility(W > 0.5f);
 		for (const auto& X : Ca[1].Fil) if (X.IsValid()) X->SetVisibility(W > 0.5f);
-		const FVector Vraie = OsCamille(TEXT("hand_r")) + Dir(Cap) * 6.f - Dir(Cap + 90.f) * 2.f;
+		const FVector Vraie = OsJoueur(TEXT("hand_r")) + Dir(Cap) * 6.f - Dir(Cap + 90.f) * 2.f;
 		Canne(1, Vraie, Cap, AngleC, TCam, Dt);
-		const FVector Deux = (SolCamille() + A.P) * 0.5f;
+		const FVector Deux = (SolJoueur() + A.P) * 0.5f;
 		if (TPhase < 13.f) Camera(Deux + HAUT * 125.f + Dir(Cap) * 45.f, 128.f, 390.f, 50.f, 52.f);
 		else if (!bMordu) Camera(Deux + HAUT * 90.f + Dir(Cap) * 210.f, 165.f, 520.f, 150.f, 55.f);
-		else if (TPhase < 27.f) Camera(Ca[1].F * 0.45f + (SolCamille() + HAUT * 135.f) * 0.55f, 62.f, 330.f, 45.f, 48.f);
+		else if (TPhase < 27.f) Camera(Ca[1].F * 0.45f + (SolJoueur() + HAUT * 135.f) * 0.55f, 62.f, 330.f, 45.f, 48.f);
 		else Camera(Deux + HAUT * 130.f, 45.f, 300.f, 30.f, 48.f);
 	}
 	virtual bool Sortir(float Dt) override
@@ -689,7 +689,7 @@ struct FVCScenePeche : public FVCRencontre
 		A.Vise = FVCGeste();
 		MainsPecheur(-1.f);
 		A.Vise.PoidsRegard = 1.f;
-		A.Vise.Regard = OsCamille(TEXT("head"));
+		A.Vise.Regard = OsJoueur(TEXT("head"));
 		Animer(A, Dt);
 		Canne(0, PriseA(), A.Cap, 38.f, -1.f, Dt);
 		return TPhase > 1.4f;
@@ -765,10 +765,10 @@ struct FVCSceneCafe : public FVCRencontre
 	virtual void Veiller(float Dt) override
 	{
 		if (!O.Valide()) return;
-		const float D = Perso ? FVector::Dist2D(SolCamille(), Lieu) : 1e6f;
+		const float D = Perso ? FVector::Dist2D(SolJoueur(), Lieu) : 1e6f;
 		O.Vise = FVCGeste();
 		O.Vise.PoidsRegard = D < 450.f ? 0.9f : 0.f;
-		O.Vise.Regard = OsCamille(TEXT("head"));
+		O.Vise.Regard = OsJoueur(TEXT("head"));
 		Animer(O, Dt);
 	}
 	virtual FString Proposer(const FVector& P) override
@@ -790,7 +790,7 @@ struct FVCSceneCafe : public FVCRencontre
 		In->SiegeMobile(FVector(Chaise(-1.f).X, Chaise(-1.f).Y, Lieu.Z + Assise), Cap, Lieu.Z);
 		const FVector Av = Dir(Cap), Dr = Dir(Cap + 90.f);
 		const float C = FMath::Fmod(FMath::Max(0.f, TPhase - 2.5f), 12.f);        // 0..5 : le beignet, 6..11 : le café
-		const FVector Tete = OsCamille(TEXT("head"));
+		const FVector Tete = OsJoueur(TEXT("head"));
 		const FVector PosT = Tasse[1].Base, PosB = Beignet.Base;
 		const FVector Reposee = Lieu + HAUT * (Plateau + 4.f) - Av * 24.f;
 		// main droite : beignet puis tasse ; main gauche : au bord de la table
@@ -816,8 +816,8 @@ struct FVCSceneCafe : public FVCRencontre
 		Cam.Paume[0] = -HAUT;
 		Cam.Poing[0] = 0.25f;
 		// l'objet suit la main quand elle le tient
-		const FVector Vraie = OsCamille(TEXT("hand_r"));
-		const FVector Doigt = OsCamille(TEXT("middle_02_r"));
+		const FVector Vraie = OsJoueur(TEXT("hand_r"));
+		const FVector Doigt = OsJoueur(TEXT("middle_02_r"));
 		const FVector Prise = FMath::Lerp(Vraie, Doigt, 0.7);
 		const bool bTientB = !bCafe && C > 0.95f && C < 4.9f, bTientT = bCafe && C > 6.7f && C < 10.9f;
 		if (Beignet.C.IsValid()) Beignet.C->SetWorldLocation(bTientB ? Prise : PosB);

@@ -6,15 +6,15 @@ Jeu dans l'éditeur (deux verrous, éditeur au premier plan, Git Bash avec MSYS_
 Variables : VC_SORTIE (défaut out/vieux_carre/unreal/captures/m7_vivant), VC_PREMIER (s de shaders, 45), VC_MESURE (s par segment du profileur, 15),
 VC_SEULEMENT (défaut temps,ecart,hoche,signe,conversation,vitrine,groupe,promenade), VC_PAS (s entre deux images d'une séquence, 0,3).
 Séquences (caméra fixe `VCCam_m7`) :
-  ecart         Camille sur la ligne d'un marcheur seul, 6,5 m devant lui ; deux passages, M7 coupé (vc.vivant 0 : comportement de M4) puis actif,
+  ecart         le joueur sur la ligne d'un marcheur seul, 6,5 m devant lui ; deux passages, M7 coupé (vc.vivant 0 : comportement de M4) puis actif,
                 même marcheur remis au même point ; écart, distance minimale, distance où l'écart commence ;
-  hoche, signe  Camille à 1,6 m de la ligne d'un marcheur qui arrive, tournée vers lui ; pour l'essai, tous les marcheurs la regardent
-                (vc.regard.part 1) et le salut est imposé (vc.salut.hoche 1 / vc.salut.signe 1) ; caméra du côté de Camille, face au marcheur ;
+  hoche, signe  le joueur à 1,6 m de la ligne d'un marcheur qui arrive, tourné vers lui ; pour l'essai, tous les marcheurs le regardent
+                (vc.regard.part 1) et le salut est imposé (vc.salut.hoche 1 / vc.salut.signe 1) ; caméra du côté du joueur, face au marcheur ;
   conversation  groupe de figurants en discussion le plus proche (état du greffon) : 24 s filmées, rôles et clips relevés ;
   vitrine       marcheur dont le chemin s'arrête devant une vitrine (zone d'arrêt de la spline, vitrine de regard_cibles.json à moins de 3,8 m),
                 avancé à 4 m de l'arrêt, arrêt allongé à 6,5 s (TempsArret) ; caméra devant la vitrine, puis en plus serré ;
   groupe        groupe de deux ou trois marcheurs arrêté loin des vitrines : face à face, l'un parle ;
-  promenade     Camille marche 40 s rue Bourbon, réglages par défaut : passants qui s'écartent, regards, saluts, distance minimale ;
+  promenade     le joueur marche 40 s rue Bourbon, réglages par défaut : passants qui s'écartent, regards, saluts, distance minimale ;
   temps         temps d'image (profileur CSV, rue Bourbon) : M7 actif, coupé (vc.vivant 0, vc.salut 0), actif.
 Écrit <sortie>/m7_<séquence>_<k>.png, m7_mesures.json, m7_trace.json, m7_journal.txt, et quitte l'éditeur.
 """
@@ -204,7 +204,7 @@ def ecart_de(a):
 
 # ------------------------------------------------------------------ séquences
 def seq_ecart():
-    """Camille sur la ligne d'un marcheur seul : M7 coupé puis actif, même marcheur, même départ."""
+    """Le joueur sur la ligne d'un marcheur seul : M7 coupé puis actif, même marcheur, même départ."""
     p0 = pion().get_actor_location()
     choix = None
     for a in proches((p0.x, p0.y)):
@@ -259,7 +259,7 @@ def seq_ecart():
             if debut is None and abs(e) > 10:
                 debut = dd
             eg = js(unreal.VCFouleSousSysteme.etat_groupe, a)
-            tr.append([round(time.time() - t0, 2), round(dd), round(e, 1), eg.get("retenue"), eg.get("cause"), eg.get("ecarte_camille")])
+            tr.append([round(time.time() - t0, 2), round(dd), round(e, 1), eg.get("retenue"), eg.get("cause"), eg.get("ecarte_joueur")])
             if k < len(caps) and time.time() - t0 >= caps[k]:
                 capture(f"m7_ecart_{passe}_{k}", {"distance_cm": round(dd), "ecart_cm": round(e, 1)})
                 k += 1
@@ -273,7 +273,7 @@ def seq_ecart():
 
 
 def seq_salut(nom):
-    """Un marcheur qui arrive vers Camille, qui le regarde ; le salut (hochement ou signe) est imposé pour l'essai."""
+    """Un marcheur qui arrive vers le joueur, qui le regarde ; le salut (hochement ou signe) est imposé pour l'essai."""
     cmd("vc.regard.part 1")
     cmd(f"vc.salut.hoche {1 if nom == 'hoche' else 0}")
     cmd(f"vc.salut.signe {1 if nom == 'signe' else 0}")
@@ -310,7 +310,7 @@ def seq_salut(nom):
         yaw = math.degrees(math.atan2(amont.y - cy, amont.x - cx))
         va(cx, cy, pt.z + 100.0, yaw)
         yield 0.4
-        # caméra : du côté de Camille, un peu après elle et en retrait, qui suit le marcheur qui arrive (son visage et son bras ; Camille de dos
+        # caméra : du côté du joueur, un peu après lui et en retrait, qui suit le marcheur qui arrive (son visage et son bras ; le joueur de dos
         # au bord du cadre)
         depuis = unreal.Vector(pt.x + f.x * 300 + r.x * (cote + s * 230.0), pt.y + f.y * 300 + r.y * (cote + s * 230.0), pt.z + 170)
         vise = unreal.Vector(pt.x - f.x * 230 + r.x * cote, pt.y - f.y * 230 + r.y * cote, pt.z + 140)
@@ -377,7 +377,7 @@ def seq_conversation():
                 break
         if pos is None:
             continue
-        # Camille derrière la caméra (à 7 m du groupe), cachée : elle ne gêne ni ne détourne personne
+        # Le joueur derrière la caméra (à 7 m du groupe), caché : il ne gêne ni ne détourne personne
         bx, by = cx + (pos.x - cx) * 1.9, cy + (pos.y - cy) * 1.9
         va(bx, by, cz + 100, math.degrees(math.atan2(cy - by, cx - bx)), cache=True)
         yield 2.0
@@ -471,7 +471,7 @@ def seq_arret(nom):
         essais += 1
         if depuis is None or not libre(depuis, vise, g):
             continue
-        # Camille cachée derrière la caméra
+        # Le joueur cachée derrière la caméra
         bx, by = q.x + (depuis.x - q.x) * 2.2, q.y + (depuis.y - q.y) * 2.2
         va(bx, by, q.z + 100, math.degrees(math.atan2(q.y - by, q.x - bx)), cache=True)
         yield 1.0
@@ -532,7 +532,7 @@ def seq_promenade():
         yield 0.2
     etat["marche"] = None
     v, r = vivant(), regard()
-    mes["sequences"]["promenade"]["vivant"] = {k_: v.get(k_) for k_ in ("ecartes_camille", "exemples_ecartes", "arretes_camille", "faufiles_camille", "dist_min_camille", "dist_min_qui",
+    mes["sequences"]["promenade"]["vivant"] = {k_: v.get(k_) for k_ in ("ecartes_joueur", "exemples_ecartes", "arretes_joueur", "faufiles_joueur", "dist_min_joueur", "dist_min_qui",
                                                                        "arrets_vitrine", "arrets_conversation", "conversations_actives", "tours_de_parole", "ms_moyen", "ms_max")}
     mes["sequences"]["promenade"]["regard"] = {k_: r.get(k_) for k_ in ("coups_d_oeil", "regards_mutuels", "hochements", "signes", "saluts", "choix")}
     log("promenade :", mes["sequences"]["promenade"]["vivant"], mes["sequences"]["promenade"]["regard"])

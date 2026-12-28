@@ -13,16 +13,16 @@ Aucun clip par personnage, aucun export Blender pour ajouter un personnage.
 | `-VCGenerique` ou `vc.generique 1` | pose les objets de `essai.json` au village et un passant qui s'en sert de lui-même |
 | `vc.generique 0` | retire tout ce qu'il a posé |
 | `-VCGeneriqueNon` | le sous-système n'est pas créé |
-| `-VCGeneriqueEssai=<dossier> -VCGeneriquePerso=<p> [-VCGeneriquePlans=a,b]` | images et mesures ; `<p>` : `Camille`, `Remy` (avec `-dpcvars=vc.personnage=1`), `passant`, `passante`, `seul` |
+| `-VCGeneriqueEssai=<dossier> -VCGeneriquePerso=<p> [-VCGeneriquePlans=a,b]` | images et mesures ; `<p>` : `Remy`,`passant`, `passante`, `seul` |
 | `-VCGeneriqueEpaisseur=0` | le corps est supposé sans épaisseur (pour comparer ; les mesures restent) |
 | `-VCGeneriqueNatif=1` ou `2` | voie native d'Unreal, pour la comparaison (voir « Comparaison ») |
-| `-VCGeneriqueNatifRtgJeu`, `-VCGeneriqueNatifActif=<passant>` | voie native : garder le reciblage du jeu pour Camille et Rémy ; employer pour ce passant l'actif d'un autre |
+| `-VCGeneriqueNatifRtgJeu`, `-VCGeneriqueNatifActif=<passant>` | voie native : garder le reciblage du jeu pour le personnage joué ; employer pour ce passant l'actif d'un autre |
 | `-VCGeneriqueVues=a,p` ; `-VCGeneriqueDecalage=2000` | vues à sortir ; décale la scène d'essai (m), pour la carte d'essai |
 | `-VCGeneriqueCorrections=0` | sans les corrections de la robe, des avant-bras, de la distance et de la chaise (pour comparer) |
 | `-VCCouAvant`, `-VCTenueAvant` | l'ancien cou, l'ancien dos (pour comparer ; valent aussi système éteint) |
 | `-VCCou=<fichier>` | mesure à chaque image du cou et du dos de tous les corps proches, système allumé ou non |
 
-`<p>` peut être une liste (`passant,Camille,Remy`) : les personnages sont essayés l'un après l'autre dans le même lancement.
+`<p>` peut être une liste (`passant,Remy`) : les personnages sont essayés l'un après l'autre dans le même lancement.
 
 Images d'essai : vues `a` (de loin), `p` (profil, entre le bassin et l'objet), `f` (de face, même cadrage), `g` (la main). Mesures écrites à côté :
 `mains.txt` (cm entre la main et sa prise), `penetration.txt` (profondeur du corps dans chaque objet, à chaque image calculée), `os.txt` (poignets,
@@ -49,7 +49,7 @@ Pour l'essai, ajouter `-VCObjetsNon` (les objets actuels du village ne sont pas 
    (contact, lever, poser, lâcher, assis). Un objet peut remplacer un geste de sa famille par le sien (`gestes`).
 3. **Le jeu, à l'exécution** (`VCGenerique.cpp`, greffon VCInteractions) :
    - il place le personnage devant l'objet comme le corps de référence devant le sien, à sa taille ;
-   - il reporte le geste sur ce corps (`UVCGesteAnim` ; Camille et Rémy passent par leur chaîne habituelle) ;
+   - il reporte le geste sur ce corps (`UVCGesteAnim` ; le personnage joué passent par leur chaîne habituelle) ;
    - il colle les mains aux prises (`VCBras`) : coude en charnière, poignet borné par `data/anim/limites.json` (lu, jamais modifié), le coude
      pivote (40° au plus) et une poignée roule (50° au plus) pour soulager le poignet ;
    - il donne aux doigts la forme de la prise (`repos`, `poing`, `anse`, `plat`, `boule`, `pince`) ;
@@ -89,7 +89,7 @@ tissu se comporte autrement** : ne juger la robe que sur un passage avec images.
 ## Cou et dos (valent aussi pour le jeu actuel, système éteint)
 
 - **Cou tordu en se penchant** : les longueurs d'os ne changeaient pas (0 mm) ; les gestes gardaient la tête relevée sur un buste couché (68°
-  entre buste et tête sur le corps de référence, 77° sur Camille au village) et les clavicules de Rocketbox, enfants du cou, emportaient les
+  entre buste et tête sur le corps de référence, 77° sur l'ancienne héroïne au village) et les clavicules de Rocketbox, enfants du cou, emportaient les
   épaules vers le menton (45°). `UVCGesteAnim::Reports` : clavicules rapportées au buste ; au-delà de 28° entre buste et tête, amorti (44°).
 - **Haut du dos rond** : au repos et en marche, la locomotion reportée sur les MetaHumans arrondissait le haut du dos (haut - bas : +23 à
   +26°, +7° pour le mannequin, +1° pour un passant) ; le nœud `VCBras` le ramène à la pose d'origine (+8°), tête et bras inchangés. Les
@@ -157,7 +157,7 @@ jeu.
 « Avant » : la version de l'essai (commit 27cbcbe), avec la mesure actuelle du volume de la caisse (sans les poignées, qui gonflaient les
 chiffres des avant-bras). Au pire sur toutes les images, en cm.
 
-| | passant | Camille | Rémy |
+| | passant | ancienne héroïne | Rémy |
 |---|---|---|---|
 | jambes et tronc dans la caisse | 4,0 → 3,3 | 2,3 → 2,3 | 6,9 → 6,0 |
 | jambes et tronc dans le seau | 4,3 → 2,1 | 1,4 → 1,4 | 6,0 → 5,7 |
@@ -165,10 +165,10 @@ chiffres des avant-bras). Au pire sur toutes les images, en cm.
 | avant-bras dans la caisse | 5,5 → 2,5 | 6,6 → 4,2 | 5,9 → 4,5 |
 | caisse portée, écartée de | 18,0 → 13,3 | 14,7 → 9,4 | 18,3 → 15,1 |
 
-Robe de Camille (95 % / au pire ; points de tissu dans l'objet au pire) : seau 8,3 / 11,5 (163) → 1,4 / 3,3 (78) ; chaise 4,0 / 4,0 (295) →
+Robe de l'ancienne héroïne (95 % / au pire ; points de tissu dans l'objet au pire) : seau 8,3 / 11,5 (163) → 1,4 / 3,3 (78) ; chaise 4,0 / 4,0 (295) →
 0 / 3,9 (26) ; caisse 2,9 / 8,5 (69) → 5,4 / 6,8 (120) : la caisse est tenue plus près, le ventre de la robe entre par l'arrière, caché.
 
-Mains à la prise : médiane 0 cm, 95 % sous 2,1 cm, au pire 3,0. Poignets de Camille en portant la caisse : pli 56° → 45-49°.
+Mains à la prise : médiane 0 cm, 95 % sous 2,1 cm, au pire 3,0. Poignets de l'ancienne héroïne en portant la caisse : pli 56° → 45-49°.
 
 Planche : `out/anim_generique/avant_apres_defauts.png`. Coût (mesuré avant ces corrections, non repris) : report 0,04 ms, mains 0,26 ms,
 épaisseur 0,2 à 0,45 ms par personnage occupé ; au village en 2560×1440 : 16,2 ms sans, 16,4 ms avec (dans le bruit).
@@ -177,7 +177,7 @@ Planche : `out/anim_generique/avant_apres_defauts.png`. Coût (mesuré avant ces
 
 `VCBras` et `VCGesteAnim` sont communs aux objets du village. Ce qui a changé **système éteint** : le cou et le dos (ci-dessus), rien d'autre.
 Vérifié le 27/12 (`-VCObjetsEssai`, 289 images, avec et sans ces deux corrections) : sur 930 angles de poignets, 812 à moins de 1°, 102 à
-moins de 5°, 16 au-delà (la nasse vidée par le mannequin : pronation 117° → 83-85° ; Camille portant la caisse : pli 53° → 40°) ; aucun
+moins de 5°, 16 au-delà (la nasse vidée par le mannequin : pronation 117° → 83-85° ; l'ancienne héroïne portant la caisse : pli 53° → 40°) ; aucun
 maximum en hausse.
 
 ## Comparaison avec la voie native d'Unreal 5.9
@@ -189,13 +189,13 @@ Images côte à côte : `out/anim_generique/comparaison.png`.
 | Mains à la prise, médiane en cm | maison | natif `=1` | natif `=2` |
 |---|---|---|---|
 | passant : caisse, seau, chaise | 0 | 33, 16, 23 | 5, 5, 8 |
-| Camille | 0 | 48, 24, 47 | 1, 1, 15 |
+| Le joueur | 0 | 48, 24, 47 | 1, 1, 15 |
 | Rémy | 0 | 47, 28, 58 | 1, 1, 15 |
 
 - **Passants (Rocketbox)** : les gestes sont bons à l'œil, presque identiques à la voie maison. Il a fallu écrire les IK Rigs par script (la
   génération automatique ne reconnaît pas ce squelette), contourner deux défauts (les squelettes Rocketbox ont une échelle 100 à la racine que le
   retargeter d'Unreal ignore à l'exécution ; l'opération « Root Motion » ajoutée par défaut envoie le bassin à l'origine).
-- **Camille et Rémy** : la marche et le portage sont bons, les **gestes sont cassés** (accroupi plié en deux la tête en bas, pas assis sur la
+- **Le joueur et Rémy** : la marche et le portage sont bons, les **gestes sont cassés** (accroupi plié en deux la tête en bas, pas assis sur la
   chaise ; pli des poignets jusqu'à 170°). Cause non trouvée : le défaut reste avec le reciblage du jeu sans IK des bras, il est donc dans
   l'étape corps de référence → mannequin (`RTG_VC_mannequin`), dont le bassin descend pourtant à la bonne hauteur. Les mesures « natif » de ces
   deux-là ne valent donc pas pour les gestes.
@@ -211,7 +211,7 @@ Images côte à côte : `out/anim_generique/comparaison.png`.
 
 **Recommandation** : garder la voie maison pour ce système. Elle marche sur les trois corps, borne les poignets et n'a pas d'actif à tenir par
 personnage. Revoir la voie native si l'on a beaucoup de squelettes différents (animaux, personnages achetés) : c'est là que le retargeter fait
-gagner le plus. Incertain : la cause des gestes cassés sur Camille et Rémy (un réglage d'actif suffit peut-être), et la tenue des deux
+gagner le plus. Incertain : la cause des gestes cassés sur les deux héros (un réglage d'actif suffit peut-être), et la tenue des deux
 contournements d'une version d'Unreal à l'autre.
 
 ## Ce qui ne marche pas encore
@@ -219,9 +219,9 @@ contournements d'une version d'Unreal à l'autre.
 - Jambes de Rémy : 6 cm dans la caisse ou le seau au sol pendant moins d'une demi-seconde en s'accroupissant.
 - Chaise : le mollet touche encore le bord de l'assise (2 à 3,5 cm) en s'asseyant et en se levant.
 - Robe : jusqu'à 4 à 7 cm de tissu dans l'objet par moments ; le tissu n'évite pas les mains (la main peut entrer dans la jupe au lâcher).
-- Col montant de Camille : un petit jour à la nuque quand elle se penche (présent avant ; maillage du haut, à reprendre dans
-  `blender/robe2_haut.py`).
-- La tête passe près de la caisse à la prise (Camille : 11 cm entre la tête et le couvercle au plus près).
+- Col montant de l'ancienne héroïne : un petit jour à la nuque quand elle se penche (présent avant ; maillage du haut, à reprendre dans
+  script supprimé depuis, voir l'historique git).
+- La tête passe près de la caisse à la prise (ancienne héroïne : 11 cm entre la tête et le couvercle au plus près).
 - Jeu empaqueté : `VCCorps` lit des données d'éditeur du maillage (nuage de points à enregistrer dans un actif).
 - Non joué au clavier (essais automatiques seulement) ; coût graphique mesuré à un seul point de vue.
 - Armes : format prévu, rien de chargé ni de fait.

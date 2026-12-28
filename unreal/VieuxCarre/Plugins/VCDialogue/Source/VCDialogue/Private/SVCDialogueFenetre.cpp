@@ -79,7 +79,7 @@ void SVCDialogueFenetre::Construct(const FArguments& InArgs)
 						[
 							SNew(STextBlock).Font(Police("Italic", 15)).ColorAndOpacity(FLinearColor(0.72f, 0.76f, 0.82f)).AutoWrapText(true)
 							.Visibility(this, &SVCDialogueFenetre::VisReplique)
-							.Text(Txt([](UVCDialogueSousSysteme* X) { const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage")); return FString::Printf(TEXT("%s : « %s »"), V && V->GetInt() == 1 ? TEXT("Rémy") : TEXT("Camille"), *X->GetDerniereReplique()); }))
+							.Text(Txt([](UVCDialogueSousSysteme* X) { return FString::Printf(TEXT("Rémy : « %s »"), *X->GetDerniereReplique()); }))
 						]
 						+ SVerticalBox::Slot().AutoHeight()
 						[

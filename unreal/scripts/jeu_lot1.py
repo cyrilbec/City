@@ -5,9 +5,9 @@ referme seule, vues lointaines de la cathédrale et de la berge après reconstru
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_lot1.py"
 
 Déroulé :
-  grillage  porte-fenêtre fermée par défaut (VC_BAIE, défaut porte_napoleon_0_74) : vue rapprochée de la rue, fermée ; Camille dehors, F :
+  grillage  porte-fenêtre fermée par défaut (VC_BAIE, défaut porte_napoleon_0_74) : vue rapprochée de la rue, fermée ; le joueur dehors, F :
             ouverture ; vues de la rue et de la salle, vantaux ouverts (le grillage a tourné avec eux).
-  refermer  Camille reste dans l'embrasure au-delà du délai tiré (vc.porte.refermer 20 s + 0 à 10 s) : la porte doit rester ouverte ; elle
+  refermer  le joueur reste dans l'embrasure au-delà du délai tiré (vc.porte.refermer 20 s + 0 à 10 s) : la porte doit rester ouverte ; elle
             s'éloigne de 3 m sur le trottoir : la porte doit se refermer seule, doucement (captures pendant et après). Les autres baies (cathédrale,
             portes ouvertes par défaut) ne doivent pas avoir bougé.
   loin      vues lointaines (pion à plus d'un kilomètre : cathédrale et berge hors de la distance de chargement, donc en HLOD).
@@ -190,14 +190,14 @@ def scenario():
     ext = ext * (1.0 / max(ext.length(), 1e-3))
     lat = unreal.Vector(-ext.y, ext.x, 0.0)
     cap_dedans = math.degrees(math.atan2(-ext.y, -ext.x))
-    # ---------------- grillage, fermée : Camille hors du cadre
+    # ---------------- grillage, fermée : le joueur hors du cadre
     place(c + ext * 500.0 + lat * 600.0 + unreal.Vector(0, 0, 100), cap_dedans)
     yield 2.0
     vue(c + ext * 230.0 + lat * 70.0 + unreal.Vector(0, 0, 150), c + unreal.Vector(0, 0, 150), 55.0)
     yield from cliche("1_grillage_fermee")
     vue(c + ext * 70.0 + lat * 25.0 + unreal.Vector(0, 0, 140), c + unreal.Vector(0, 0, 140), 50.0)
     yield from cliche("2_grillage_fermee_pres")
-    # ---------------- ouverture par Camille
+    # ---------------- ouverture par le joueur
     place(c + ext * 72.0 + unreal.Vector(0, 0, 100), cap_dedans)
     yield 2.5
     vue(c + ext * 330.0 + lat * 140.0 + unreal.Vector(0, 0, 175), c + unreal.Vector(0, 0, 130), 60.0)
@@ -209,14 +209,14 @@ def scenario():
     l = trace("ouverte")
     mes["ouverte"] = l["baie"]
     mes["delai_tire_s"] = l["baie"].get("refermer")
-    # Camille s'écarte (hors du délai : l'embrasure n'est pas encore occupée), vues des vantaux ouverts et de leur grillage
+    # Le joueur s'écarte (hors du délai : l'embrasure n'est pas encore occupée), vues des vantaux ouverts et de leur grillage
     place(c + ext * 420.0 + lat * 380.0 + unreal.Vector(0, 0, 100), 0.0)
     vue(c + ext * 140.0 + lat * 75.0 + unreal.Vector(0, 0, 150), c - ext * 30.0 - lat * 40.0 + unreal.Vector(0, 0, 135), 55.0)
     yield from cliche("3_ouverte_rue", 1.5, 1.5)
     cible = c - ext * 30.0 + unreal.Vector(0, 0, 140)
     vue(vue_libre(c, ext, -1.0, cible, (-150.0, 150.0, -80.0, 80.0)), cible, 60.0)
     yield from cliche("4_ouverte_salle", 1.5, 1.5)
-    # ---------------- Camille dans l'embrasure au-delà du délai
+    # ---------------- le joueur dans l'embrasure au-delà du délai
     place(c + ext * 10.0 + unreal.Vector(0, 0, 100), cap_dedans)
     yield 1.0
     t_emb = tj()

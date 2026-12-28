@@ -15,7 +15,7 @@ from gestes import corps, geste, objet, sur  # noqa: E402
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(RACINE, "data", "modeles")
-# personnage source des gestes : carrure proche de celle de Camille (tête à 1,52 m, épaules à ±17 cm et 1,38 m) ; en jeu ses
+# personnage source des gestes : carrure proche de celle de l'ancien corps féminin (tête à 1,52 m, épaules à ±17 cm et 1,38 m) ; en jeu ses
 # mains sont reportées telles quelles, un homme de 1,82 m lui faisait tendre et écarter les bras
 PERSONNAGE = "Female_Adult_01"
 

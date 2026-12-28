@@ -1,13 +1,13 @@
 // Quartier vivant (chantier M7) : voir VCFouleSousSysteme.h et docs/UNREAL.md, « Quartier vivant (chantier M7) ».
 //
 // Tout se passe ici après l'évitement M4 et le regard M3, sans toucher aux Blueprints :
-//  - arrêts des marcheurs (zones d'arrêt de la spline, BP_Passant à l'arrêt : EnMarche faux) près de Camille : devant une vitrine ou un étal
+//  - arrêts des marcheurs (zones d'arrêt de la spline, BP_Passant à l'arrêt : EnMarche faux) près du joueur : devant une vitrine ou un étal
 //    (Data/regard_cibles.json), chacun tourne le corps vers elle et la parcourt des yeux ; un groupe arrêté ailleurs se met face à face, un
 //    seul parle (clip de parole), les autres écoutent (clip d'écoute) et le regardent ; à la reprise, le corps revient dans l'axe du chemin ;
 //  - figurants debout en discussion (vc_activite=discussion), en groupes de 2 à 4 à moins de 1,8 m les uns des autres : tour de parole,
 //    clips de parole et d'écoute du jeu Rocketbox changés à la fin de chaque boucle (début et fin de ces clips en pose neutre : pas de saut),
 //    têtes tournées vers celui qui parle, et celui qui parle vers l'un ou l'autre ;
-//  - mesures : marcheurs qui s'écartent devant Camille ou s'arrêtent pour elle, distance minimale, temps.
+//  - mesures : marcheurs qui s'écartent devant le joueur ou s'arrêtent pour lui, distance minimale, temps.
 #include "VCFouleSousSysteme.h"
 #include "VCRegard.h"
 #include "VCMetiers.h"
@@ -27,7 +27,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogVCVivant, Log, All);
 
 extern TAutoConsoleVariable<int32> CVarVivant;
-static TAutoConsoleVariable<float> CVarVivantRayon(TEXT("vc.vivant.rayon"), 30.f, TEXT("M7 : rayon (m) autour de Camille où les arrêts et les conversations sont animés."));
+static TAutoConsoleVariable<float> CVarVivantRayon(TEXT("vc.vivant.rayon"), 30.f, TEXT("M7 : rayon (m) autour du joueur où les arrêts et les conversations sont animés."));
 static TAutoConsoleVariable<int32> CVarVivantConv(TEXT("vc.vivant.conversations"), 1, TEXT("M7 : conversations des figurants (tour de parole, gestes, têtes) ; 0 coupé."));
 static TAutoConsoleVariable<int32> CVarVivantArrets(TEXT("vc.vivant.arrets"), 1, TEXT("M7 : arrêts des marcheurs tournés vers la vitrine ou face à face ; 0 coupé."));
 // Lot 3 (docs/UNREAL.md, « Quartier vivant, lot 3 ») : saluts plus fréquents (regard croisé de près), hochement plus ample avec le buste,
@@ -225,7 +225,7 @@ void UVCFouleSousSysteme::Deinitialize()
 
 // ------------------------------------------------------------------ arrêts des marcheurs
 
-void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
+void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Joueur)
 {
 	const bool bOn = CVarVivant.GetValueOnGameThread() != 0 && CVarVivantArrets.GetValueOnGameThread() != 0;
 	const double R = CVarVivantRayon.GetValueOnGameThread() * 100.0;
@@ -238,7 +238,7 @@ void UVCFouleSousSysteme::TickArrets(float Dt, const FVector& Camille)
 		if (L <= 1.0) continue;
 		const double D = PDist->GetPropertyValue_InContainer(A0);
 		const bool bMarche = PEnMarche ? PEnMarche->GetPropertyValue_InContainer(A0) : true;
-		const bool bPres = FVector2D::DistSquared(G.Membres[0].Pos, V2(Camille)) < R * R;
+		const bool bPres = FVector2D::DistSquared(G.Membres[0].Pos, V2(Joueur)) < R * R;
 		const bool bZone = G.Chemin->GetScaleAtDistanceAlongSpline((float)FMath::Fmod(D, L)).X > 0.5f;
 		const bool bArret = bOn && bPres && !bMarche && bZone;
 		if (bArret && !G.bArretM7)
@@ -480,13 +480,13 @@ FString UVCFouleSousSysteme::AnglesGroupes() const
 
 // ------------------------------------------------------------------ conversations des figurants
 
-void UVCFouleSousSysteme::RecenseConversations(const FVector& Camille)
+void UVCFouleSousSysteme::RecenseConversations(const FVector& Joueur)
 {
 	const double R = CVarVivantRayon.GetValueOnGameThread() * 100.0 + 1000.0;
 	TArray<AActor*> Pres;
 	for (const TWeakObjectPtr<AActor>& A : Discutants)
 	{
-		if (A.IsValid() && FVector::DistSquared2D(A->GetActorLocation(), Camille) < R * R) Pres.Add(A.Get());
+		if (A.IsValid() && FVector::DistSquared2D(A->GetActorLocation(), Joueur) < R * R) Pres.Add(A.Get());
 	}
 	Pres.Sort([](const AActor& X, const AActor& Y) { return X.GetName() < Y.GetName(); });
 	// groupes : chaînes de voisins à moins de 1,8 m (au plus 4)
@@ -542,7 +542,7 @@ void UVCFouleSousSysteme::RecenseConversations(const FVector& Camille)
 	for (auto It = Convs.CreateIterator(); It; ++It) if (!It.Value().bVu) It.RemoveCurrent();
 }
 
-void UVCFouleSousSysteme::TickConversations(float Dt, const FVector& Camille)
+void UVCFouleSousSysteme::TickConversations(float Dt, const FVector& Joueur)
 {
 	NbConvActives = NbMembresConv = 0;
 	if (CVarVivant.GetValueOnGameThread() == 0 || CVarVivantConv.GetValueOnGameThread() == 0) return;
@@ -552,7 +552,7 @@ void UVCFouleSousSysteme::TickConversations(float Dt, const FVector& Camille)
 	{
 		FConv& C = Kv.Value;
 		C.Etat = 1;
-		if (FVector::DistSquared2D(C.Centre, Camille) > R * R) continue;
+		if (FVector::DistSquared2D(C.Centre, Joueur) > R * R) continue;
 		bool bOk = true;
 		for (const FConvMembre& M : C.Membres) bOk &= M.Acteur.IsValid() && M.Mesh != nullptr && !M.Acteur->IsHidden();      // (BP_Figurant n'a pas de Tick)
 		C.Etat = bOk ? 3 : 2;
@@ -648,9 +648,9 @@ void UVCFouleSousSysteme::TickVivant(float DtIn)
 	const float Dt = FMath::Clamp(DtIn, 0.f, 0.25f);
 	APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0);
 	if (!Pw) return;
-	const FVector Camille = Pw->GetActorLocation();
-	// distance minimale entre Camille et un marcheur, à toute image : corps affiché (avant le lot 2, M.Pos était la place sur la ligne, sans
-	// l'écart : la mesure de 33 cm de la promenade M7 portait sur elle) ; on garde la géométrie du moment (Camille devant, de côté ou derrière)
+	const FVector Joueur = Pw->GetActorLocation();
+	// distance minimale entre le joueur et un marcheur, à toute image : corps affiché (avant le lot 2, M.Pos était la place sur la ligne, sans
+	// l'écart : la mesure de 33 cm de la promenade M7 portait sur lui) ; on garde la géométrie du moment (le joueur devant, de côté ou derrière)
 	const FVector2D Vc = V2(Pw->GetVelocity());
 	for (const FGroupe& G : Groupes)
 	{
@@ -659,14 +659,14 @@ void UVCFouleSousSysteme::TickVivant(float DtIn)
 		{
 			if (!M.bPosConnue || !M.Corps) continue;
 			const FVector2D P = V2(M.Corps->GetComponentLocation());
-			const double D = FVector2D::Distance(P, V2(Camille));
-			if (D < DistMinCamille)
+			const double D = FVector2D::Distance(P, V2(Joueur));
+			if (D < DistMinJoueur)
 			{
-				DistMinCamille = D;
+				DistMinJoueur = D;
 				DistMinQui = M.Acteur.IsValid() ? M.Acteur->GetName() : FString();
-				const FVector2D Rel = V2(Camille) - P;
+				const FVector2D Rel = V2(Joueur) - P;
 				const double Le = FVector2D::DotProduct(Rel, G.Dir), La = FVector2D::DotProduct(Rel, FVector2D(-G.Dir.Y, G.Dir.X));
-				DistMinCamilleDetail = FString::Printf(TEXT("{\"devant_cm\": %.0f, \"a_droite_cm\": %.0f, \"angle_deg\": %.0f, \"v_camille\": %.0f, \"v_marcheur\": %.0f, \"rapprochement\": %.0f, \"ecart\": %.0f, \"retenue\": %.2f, \"cause\": %d, \"arret_m7\": %d, \"en_marche\": %d}"),
+				DistMinJoueurDetail = FString::Printf(TEXT("{\"devant_cm\": %.0f, \"a_droite_cm\": %.0f, \"angle_deg\": %.0f, \"v_joueur\": %.0f, \"v_marcheur\": %.0f, \"rapprochement\": %.0f, \"ecart\": %.0f, \"retenue\": %.2f, \"cause\": %d, \"arret_m7\": %d, \"en_marche\": %d}"),
 					Le, La, FMath::RadiansToDegrees(FMath::Atan2(La, Le)), Vc.Size(), M.Vit.Size(), -FVector2D::DotProduct(Vc - M.Vit, Rel.GetSafeNormal()), G.Ecart, G.Retenue, (int32)G.Cause,
 					(int32)G.bArretM7, PEnMarche && M.Acteur.IsValid() ? (int32)PEnMarche->GetPropertyValue_InContainer(M.Acteur.Get()) : -1);
 			}
@@ -676,10 +676,10 @@ void UVCFouleSousSysteme::TickVivant(float DtIn)
 	if (Maintenant >= ProchainConv)
 	{
 		ProchainConv = Maintenant + 1.0;
-		RecenseConversations(Camille);
+		RecenseConversations(Joueur);
 	}
-	TickArrets(Dt, Camille);
-	TickConversations(Dt, Camille);
+	TickArrets(Dt, Joueur);
+	TickConversations(Dt, Joueur);
 	TickTetes(Dt);
 	const double Duree = FPlatformTime::Seconds() - T0;
 	TempsVivant += Duree;
@@ -730,11 +730,11 @@ FString UVCFouleSousSysteme::EtatVivant(const UObject* Contexte)
 		}
 		Conv += FString::Printf(TEXT("%s{\"centre\": [%.0f, %.0f, %.0f], \"tours\": %d, \"membres\": [%s]}"), Conv.IsEmpty() ? TEXT("") : TEXT(", "), C.Centre.X, C.Centre.Y, C.Centre.Z, C.Tours, *Roles);
 	}
-	return FString::Printf(TEXT("{\"actif\": %d, \"ecartes_camille\": %d, \"exemples_ecartes\": [%s], \"arretes_camille\": %d, \"faufiles_camille\": %lld, \"dist_min_camille\": %.1f, \"dist_min_qui\": \"%s\", \"dist_min_detail\": %s, "
+	return FString::Printf(TEXT("{\"actif\": %d, \"ecartes_joueur\": %d, \"exemples_ecartes\": [%s], \"arretes_joueur\": %d, \"faufiles_joueur\": %lld, \"dist_min_joueur\": %.1f, \"dist_min_qui\": \"%s\", \"dist_min_detail\": %s, "
 		"\"arrets_vitrine\": %d, \"arrets_conversation\": %d, \"arrets_en_cours\": [%s], \"conversations_suivies\": %d, \"conversations_actives\": %d, \"membres_conv\": %d, "
 		"\"tours_de_parole\": %lld, \"clips_conv\": %lld, \"tetes\": %d, \"clips\": [%d, %d, %d, %d], \"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"conversations\": [%s], "
 		"\"lot3\": %d, \"figurants_tournes\": %lld, \"groupes_angles\": [%s]}"),
-		CVarVivant.GetValueOnGameThread(), S->EcartesCamille.Num(), *Noms(S->EcartesCamille), S->ArretesCamille.Num(), S->NbFaufileCamille, S->DistMinCamille < 1e8 ? S->DistMinCamille : -1.0, *S->DistMinQui, S->DistMinCamilleDetail.IsEmpty() ? TEXT("{}") : *S->DistMinCamilleDetail,
+		CVarVivant.GetValueOnGameThread(), S->EcartesJoueur.Num(), *Noms(S->EcartesJoueur), S->ArretesJoueur.Num(), S->NbFaufileJoueur, S->DistMinJoueur < 1e8 ? S->DistMinJoueur : -1.0, *S->DistMinQui, S->DistMinJoueurDetail.IsEmpty() ? TEXT("{}") : *S->DistMinJoueurDetail,
 		S->ArretsVitrine.Num(), S->ArretsConversation.Num(), *Arrets, S->Convs.Num(), S->NbConvActives, S->NbMembresConv,
 		S->NbToursParole, S->NbClipsConv, S->NbTetes, S->ParleF.Num(), S->ParleM.Num(), S->EcouteF.Num(), S->EcouteM.Num(), S->NbTicksVivant,
 		S->NbTicksVivant ? 1000.0 * S->TempsVivant / S->NbTicksVivant : 0.0, 1000.0 * S->TempsVivantMax, *Conv,
@@ -746,14 +746,14 @@ void UVCFouleSousSysteme::RemiseAZeroVivant(const UObject* Contexte)
 	UWorld* W = Contexte ? Contexte->GetWorld() : nullptr;
 	if (UVCFouleSousSysteme* S = W ? W->GetSubsystem<UVCFouleSousSysteme>() : nullptr)
 	{
-		S->EcartesCamille.Reset();
-		S->ArretesCamille.Reset();
+		S->EcartesJoueur.Reset();
+		S->ArretesJoueur.Reset();
 		S->ArretsVitrine.Reset();
 		S->ArretsConversation.Reset();
-		S->DistMinCamille = 1e9;
+		S->DistMinJoueur = 1e9;
 		S->DistMinQui.Reset();
-		S->DistMinCamilleDetail.Reset();
-		S->NbFaufileCamille = S->NbToursParole = S->NbClipsConv = S->NbFigurantsTournes = 0;
+		S->DistMinJoueurDetail.Reset();
+		S->NbFaufileJoueur = S->NbToursParole = S->NbClipsConv = S->NbFigurantsTournes = 0;
 		S->TempsVivant = S->TempsVivantMax = 0.0;
 		S->NbTicksVivant = 0;
 		if (S->Regard.IsValid()) S->Regard->RemiseAZero();

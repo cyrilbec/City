@@ -1,6 +1,6 @@
-// Choix du personnage jouable (docs/UNREAL.md, « Personnage masculin »). BP_Promeneur porte un composant d'acteur enfant « Camille » : on change la classe
-// de cet acteur (BP_MHC_Camille ou BP_MHC_Remy). Les deux ont le même squelette et les mêmes composants « Body » et « Face » : marche, regard, saut,
-// assises, mains et chutes marchent pour l'un comme pour l'autre, chaque greffon retrouvant le nouveau corps quand l'ancien disparaît.
+// Personnage joué (docs/UNREAL.md, « Personnage masculin ») : Rémy, en attendant le corps d'Abel. BP_Promeneur porte un composant d'acteur enfant « Camille »
+// (nom d'origine, gardé : l'asset le porte) : on met dans cet acteur BP_MHC_Remy. vc.personnage 0 rend la classe posée dans BP_Promeneur. Les deux ont le
+// même squelette et les mêmes composants « Body » et « Face », chaque greffon retrouvant le nouveau corps quand l'ancien disparaît.
 #include "VCPersonnage.h"
 
 #include "Components/ChildActorComponent.h"
@@ -16,7 +16,7 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCPersonnage, Log, All);
 
-static TAutoConsoleVariable<int32> CVarPersonnage(TEXT("vc.personnage"), 0, TEXT("Personnage joué : 0 Camille, 1 Rémy."));
+static TAutoConsoleVariable<int32> CVarPersonnage(TEXT("vc.personnage"), 1, TEXT("Personnage joué : 1 Rémy (défaut) ; 0 le modèle posé dans BP_Promeneur."));
 
 namespace
 {
@@ -43,7 +43,7 @@ namespace
 
 	/** Mèches du MetaHuman. Le blueprint leur donne à la fois une liaison à la peau et un os d'accroche (« AttachmentName ») que le moteur
 	    ajoute par-dessus (UGroomComponent::TickComponent) : le mouvement de la tête comptait deux fois. Et la liaison elle-même perd la moitié
-	    avant de la coiffure quand elle est assise. Résultat : Camille chauve dans la barque.
+	    avant de la coiffure quand elle est assise. Résultat : un personnage chauve dans la barque.
 	    Sourcils et cils gardent la liaison (ils suivent les expressions) sans l'os ; les cheveux perdent la liaison et sont portés d'un bloc par
 	    l'os de la tête. */
 	void CoiffureSurLaTete(AActor* Fils)
@@ -106,7 +106,7 @@ namespace VCPersonnage
 			return;
 		}
 		static const TCHAR* PAQUET_REMY = TEXT("/Game/MetaHumans/MHC_Remy/BP_MHC_Remy");
-		static TStrongObjectPtr<UClass> Camille;
+		static TStrongObjectPtr<UClass> Origine;
 		static TStrongObjectPtr<UClass> Remy;
 		static int32 Absent = -1;
 		TInlineComponentArray<UChildActorComponent*> Enfants(Pion);
@@ -116,11 +116,11 @@ namespace VCPersonnage
 			{
 				continue;
 			}
-			if (!Camille.IsValid() && !C->GetChildActorClass()->GetName().Contains(TEXT("Remy")))
+			if (!Origine.IsValid() && !C->GetChildActorClass()->GetName().Contains(TEXT("Remy")))
 			{
-				Camille.Reset(C->GetChildActorClass().Get());
+				Origine.Reset(C->GetChildActorClass().Get());
 			}
-			UClass* Voulue = Camille.Get();
+			UClass* Voulue = Origine.Get();
 			if (CVarPersonnage.GetValueOnGameThread() == 1)
 			{
 				if (!Remy.IsValid() && Absent < 0)
@@ -132,7 +132,7 @@ namespace VCPersonnage
 					Absent = Remy.IsValid() ? 0 : 1;
 					if (Absent)
 					{
-						UE_LOG(LogVCPersonnage, Warning, TEXT("%s absent : Camille reste (unreal/scripts/heros.py, VC_HEROS_NOM=Remy)"), PAQUET_REMY);
+						UE_LOG(LogVCPersonnage, Warning, TEXT("%s absent : le modèle de BP_Promeneur reste (unreal/scripts/heros.py, VC_HEROS_NOM=Remy)"), PAQUET_REMY);
 					}
 				}
 				if (Remy.IsValid())

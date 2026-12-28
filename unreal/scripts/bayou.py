@@ -139,7 +139,7 @@ def branches(g, r):
     return g.custom(BRANCHES, dict(LP=lp, WP=g.poswm(), T=temps(g), R=r, P=pl, A=g.sp("Arbre", 0.)), 3, "branches")
 
 
-# la végétation s'écarte : Corps (position de Camille), Trace (la même, en retard : les tiges se relèvent après le passage), Barque (coque en long)
+# la végétation s'écarte : Corps (position du joueur), Trace (la même, en retard : les tiges se relèvent après le passage), Barque (coque en long)
 ECARTE = """float3 o=0; float3 P[2]={C.xyz,Q.xyz}; float2 rr=float2(85,70); float2 ff=float2(1,.65);
 for(int i=0;i<2;i++){ float2 d=WP.xy-P[i].xy; float l=length(d)+1; float v=saturate(1-abs(WP.z-P[i].z)/130); float q=saturate(1-l/rr[i]); q=q*q*(3-2*q);
  float3 e=float3(d/l*rr[i]*.62*q, -26*q)*v*ff[i]; if(dot(e,e)>dot(o,o)) o=e; }
@@ -361,7 +361,7 @@ if(x>0&&x<3200&&v>.02){ float w=x*.34; float e=exp(-pow((abs(y)-w)/(26+x*.035),2
  float ph=(x*.8+abs(y))*.055-T*5; n+=(dv*-.5+cv*sign(y)*.86)*cos(ph)*e*am*.22;
  float r=exp(-pow(y/(38+x*.05),2)); n+=s.g(p*.05+T*.8)*r*am*.10; }
 if(x>-420&&x<0){ float r=length(q); n+=(q/max(r,1))*cos(r*.06-T*3)*.03*exp(-r/260.)*(.25+v); }
-// ronds dans l'eau autour de Camille et gouttes de pluie
+// ronds dans l'eau autour du joueur et gouttes de pluie
 float2 j=p-J.xy; float r2=length(j); if(J.z>.01&&r2<420) n+=(j/max(r2,1))*cos(r2*.11-T*7)*.09*J.z*exp(-r2/130.);
 if(PL>.01){ float2 c=floor(p/26.); float2 o=frac(p/26.)-.5; float h=s.h(c); float f=frac(T*1.4+h); float d=length(o)-f*.5; n+=normalize(o+1e-4)*sin(d*40)*exp(-abs(d)*22)*(1-f)*.35*PL*a; }
 return normalize(float3(-n,1));"""

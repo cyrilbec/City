@@ -193,7 +193,7 @@ pub unsafe extern "C" fn vc_dialogue_fiche(c: *const Conversation) -> *mut c_cha
     proteger(|| json!({ "ok": true, "fiche": c.fiche() }))
 }
 
-/// Camille dit `replique` dans `situation_json` (voir `Situation`) : `{"ok": true, "tour": {...}}`.
+/// Le joueur dit `replique` dans `situation_json` (voir `Situation`) : `{"ok": true, "tour": {...}}`.
 ///
 /// # Safety
 /// `cerveau` et `c` valides et non fermés ; chaînes C valides.
@@ -221,7 +221,7 @@ pub unsafe extern "C" fn vc_dialogue_dire(
     })
 }
 
-/// À l'ouverture d'une conversation (ou dès que Camille commence à écrire) : calcule d'avance la fiche,
+/// À l'ouverture d'une conversation (ou dès que le joueur commence à écrire) : calcule d'avance la fiche,
 /// les consignes et ce qui s'est dit, pour que la réponse à `vc_dialogue_dire` ne lise que la réplique
 /// (sur processeur, une fiche entière demande plusieurs dizaines de secondes). Ne change pas la mémoire.
 /// Même règle que `vc_dialogue_dire` : hors du fil du jeu, un appel à la fois par cerveau.
@@ -274,8 +274,8 @@ pub unsafe extern "C" fn vc_dialogue_fermer(cerveau: *mut CerveauLocal, c: *mut 
     proteger(move || json!({ "ok": true, "memoire": conv.terminer(cerveau) }))
 }
 
-/// Le personnage `personnage` (identifiant de fiche, `passant_<graine>` pour un passant) a vu Camille
-/// sans lui parler : `situation_json` dit où et quand, `quoi` ce qu'elle faisait (ou nul). Noté dans
+/// Le personnage `personnage` (identifiant de fiche, `passant_<graine>` pour un passant) a vu le joueur
+/// sans lui parler : `situation_json` dit où et quand, `quoi` ce qu'il faisait (ou nul). Noté dans
 /// `quartier.json`, à côté de `chemin_sauvegarde` (le dossier des sauvegardes de la partie) ; il pourra le lui dire.
 /// Aucun modèle n'est appelé : instantané. → `{"ok": true}`.
 ///

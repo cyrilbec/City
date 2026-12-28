@@ -1,4 +1,4 @@
-// Greffon VCInteractions : interactions de Camille (chantier M6), sous-système du monde de jeu, dépend de VCAnimaux (rencontres) et de VCChargement (habillage des textes).
+// Greffon VCInteractions : interactions du joueur (chantier M6), sous-système du monde de jeu, dépend de VCAnimaux (rencontres) et de VCChargement (habillage des textes).
 using UnrealBuildTool;
 
 public class VCInteractions : ModuleRules

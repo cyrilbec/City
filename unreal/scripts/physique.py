@@ -3,7 +3,7 @@
 Sous-étapes (`VC_PHYSIQUE=a,b`, défaut `asset,anims,passants`) :
   explorer  ne modifie rien : PhysicsAsset du mannequin, du corps MetaHuman, de PA_Camille ; corps, formes, contraintes ; composants de BP_Camille.
   asset     `/Game/Physique/PA_CamillePhysique` : copie de `PA_UEFN_Mannequin` (réglé par le Game Animation Sample pour le ragdoll), aperçu sur le
-            corps de Camille. Les fichiers d'origine ne sont pas modifiés.
+            corps du joueur. Les fichiers d'origine ne sont pas modifiés.
   passants  `PA_Passant_F` et `PA_Passant_M` (squelettes Biped des passants) : créés d'après un personnage de chaque sexe.
   anims     relevés (face et dos) : racine verrouillée, comme les autres animations jouées hors d'ABP_Moteur.
 
@@ -25,7 +25,7 @@ def log(*a):
     unreal.log_warning("[physique] " + " ".join(str(x) for x in a))
 
 
-def corps_camille():
+def corps_joueur():
     """Maillage du composant Body du MetaHuman (dossier /Game/MetaHumans/MHC_Camille/Body)."""
     for a in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/Game/MetaHumans/MHC_Camille/Body", recursive=True):
         if str(a.asset_class_path.asset_name) == "SkeletalMesh":
@@ -62,7 +62,7 @@ def decrit(chemin):
 def explorer():
     decrit(SOURCE)
     decrit("/Game/Camille/PA_Camille")
-    c = corps_camille()
+    c = corps_joueur()
     log("corps MetaHuman :", c.get_path_name() if c else None, "; PhysicsAsset :", c.get_editor_property("physics_asset") if c else None)
     if c:
         pa = c.get_editor_property("physics_asset")
@@ -95,7 +95,7 @@ def asset():
         if EAL.duplicate_asset(SOURCE, CIBLE) is None:
             raise RuntimeError("copie de PA_UEFN_Mannequin impossible")
     pa = unreal.load_asset(CIBLE)
-    c = corps_camille()
+    c = corps_joueur()
     if c:
         for n in ("preview_skeletal_mesh",):
             try:

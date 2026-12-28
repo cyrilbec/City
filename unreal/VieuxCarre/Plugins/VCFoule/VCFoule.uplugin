@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "VC Foule",
-	"Description": "Évitement local des passants du Vieux Carré (chantier M4) : chaque marcheur (BP_Passant) sonde devant lui (Camille, autres passants, figurants, voitures et calèches qui roulent), ralentit, s'écarte de sa ligne dans la place libre que foule.py a inscrite dans sa spline, ou attend, puis la rejoint. Voir docs/UNREAL.md, « Évitement des passants ».",
+	"Description": "Évitement local des passants du Vieux Carré (chantier M4) : chaque marcheur (BP_Passant) sonde devant lui (le joueur, autres passants, figurants, voitures et calèches qui roulent), ralentit, s'écarte de sa ligne dans la place libre que foule.py a inscrite dans sa spline, ou attend, puis la rejoint. Voir docs/UNREAL.md, « Évitement des passants ».",
 	"Category": "VieuxCarre",
 	"CreatedBy": "CityGame",
 	"EnabledByDefault": true,

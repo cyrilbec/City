@@ -1,4 +1,4 @@
-// Greffon VCFoule : évitement local des passants (chantier M4) et regard de Camille et des passants (M3), sous-système du monde de jeu, sans dépendance hors du moteur.
+// Greffon VCFoule : évitement local des passants (chantier M4) et regard du joueur et des passants (M3), sous-système du monde de jeu, sans dépendance hors du moteur.
 using UnrealBuildTool;
 
 public class VCFoule : ModuleRules

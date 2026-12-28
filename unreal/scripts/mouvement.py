@@ -2,7 +2,7 @@
 
 Les animations migrées sont dans `/Game/Characters/UEFN_Mannequin` (marche, course, sprint, repos : 204 Mo, voir `docs/UNREAL.md`).
 Elles sont faites pour le mannequin UEFN (`SK_UEFN_Mannequin`) : ce mannequin, invisible, joue le motion matching ; les corps visibles (le mannequin
-actuel, puis Camille) recopient sa pose par un retarget (`RetargetPoseFromMesh`, comme `BP_Kellan` dans l'exemple d'Epic).
+actuel, puis le joueur) recopient sa pose par un retarget (`RetargetPoseFromMesh`, comme `BP_Kellan` dans l'exemple d'Epic).
 
 Sous-étapes, `VC_MM=a,b,c` (défaut `explorer`) :
   explorer   : ne modifie rien ; écrit dans le journal les bases migrées, leurs schémas et les propriétés des nœuds d'animation utiles (outil `Schema`)
@@ -416,7 +416,7 @@ JEUX_M2 = {
 }
 # racine décalée (`OffsetRootBone`, comme le Game Animation Sample) : le maillage suit le mouvement propre de l'animation (pas posés, rotation
 # d'un virage sur place) et revient vers la capsule ; écarts bornés. Rotation NON bornée à la vitesse de rotation de l'animation : bornée, l'écart
-# de lacet restait à l'arrêt (animation de repos sans rotation : rien ne le résorbait ; vu après un virage, 45 degrés entre Camille et la capsule)
+# de lacet restait à l'arrêt (animation de repos sans rotation : rien ne le résorbait ; vu après un virage, 45 degrés entre le joueur et la capsule)
 OFFSET = {"TranslationHalflife": float(ENV.get("VC_MM_DEMI_T") or 0.2), "RotationHalfLife": float(ENV.get("VC_MM_DEMI_R") or 0.25),
           "MaxTranslationError": float(ENV.get("VC_MM_ERR_T") or 30.0), "MaxRotationError": float(ENV.get("VC_MM_ERR_R") or 60.0)}
 TAG_MM = "MM"

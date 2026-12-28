@@ -19,8 +19,8 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCChute, Log, All);
 
-static TAutoConsoleVariable<int32> CVarSaut(TEXT("vc.saut"), 1, TEXT("Camille : saut, franchissement et réceptions animées (1) ou non (0)."));
-static TAutoConsoleVariable<int32> CVarBroussaille(TEXT("vc.broussaille"), 1, TEXT("Camille écarte la végétation des mains (1) ou non (0)."));
+static TAutoConsoleVariable<int32> CVarSaut(TEXT("vc.saut"), 1, TEXT("Joueur : saut, franchissement et réceptions animées (1) ou non (0)."));
+static TAutoConsoleVariable<int32> CVarBroussaille(TEXT("vc.broussaille"), 1, TEXT("Le joueur écarte la végétation des mains (1) ou non (0)."));
 
 // ------------------------------------------------------------------ lecteur de pose
 struct FVCPoseProxy : public FAnimInstanceProxy
@@ -137,7 +137,7 @@ void UVCInteractionSousSysteme::BloquerMarche(bool bOui)
 // ------------------------------------------------------------------ saut et franchissement
 void UVCInteractionSousSysteme::Sauter()
 {
-	if (CVarSaut.GetValueOnGameThread() == 0 || !TrouverCamille() || EnConversation()) return;
+	if (CVarSaut.GetValueOnGameThread() == 0 || !TrouverJoueur() || EnConversation()) return;
 	if (Etat_ != EEtat::Libre && Etat_ != EEtat::Retour) return;
 	ACharacter* C = Perso.Get();
 	UCharacterMovementComponent* Cm = C->GetCharacterMovement();

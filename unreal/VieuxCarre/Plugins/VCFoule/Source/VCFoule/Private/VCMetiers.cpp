@@ -26,7 +26,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogVCMetiers, Log, All);
 
 static TAutoConsoleVariable<int32> CVarMetiers(TEXT("vc.metiers"), 1, TEXT("M7 : serveurs, livreurs, balayeurs (VCMetiers) ; 0 : figés."));
-static TAutoConsoleVariable<float> CVarMetiersCamille(TEXT("vc.metiers.camille"), 110.f, TEXT("M7 : distance (cm) gardée entre l'axe d'un métier qui marche et Camille (corps compris)."));
+static TAutoConsoleVariable<float> CVarMetiersJoueur(TEXT("vc.metiers.joueur"), 110.f, TEXT("M7 : distance (cm) gardée entre l'axe d'un métier qui marche et Joueur (corps compris)."));
 extern TAutoConsoleVariable<int32> CVarLot2;           // VCFouleSousSysteme.cpp : évitement, lot 2
 extern TAutoConsoleVariable<int32> CVarLot3;           // VCVivant.cpp : quartier vivant, lot 3
 static TAutoConsoleVariable<int32> CVarMetiersIK(TEXT("vc.metiers.ik"), 1, TEXT("M7 : bras des métiers amenés sur les objets tenus (IK) ; 0 : clip seul."));
@@ -248,7 +248,7 @@ void FVCMetiers::Prepare(FOuvrier& O, AActor* A)
 	if (O.Genre == EGenre::Serveur) { Ajoute(SPlateau); Ajoute(SVerre); Ajoute(SVerre); }
 	else if (O.Genre == EGenre::Livreur) { Ajoute(SDiable); Ajoute(SCartons); }
 	else { Ajoute(SChariot); Ajoute(SBalai); }
-	// diable et chariot arrêtent Camille (boîte de collision pour les personnages seulement ; les objets eux-mêmes n'ont pas de collision)
+	// diable et chariot arrêtent le joueur (boîte de collision pour les personnages seulement ; les objets eux-mêmes n'ont pas de collision)
 	if (O.Genre != EGenre::Serveur && O.Objets.Num() && O.Objets[0].C.IsValid())
 	{
 		UBoxComponent* B = NewObject<UBoxComponent>(A);
@@ -330,7 +330,7 @@ void FVCMetiers::Debut(FOuvrier& O, FName E, double Duree)
 	O.bRecule = false;
 }
 
-// ------------------------------------------------------------------ marche sur un trajet (évitement de Camille et des passants)
+// ------------------------------------------------------------------ marche sur un trajet (évitement du joueur et des passants)
 
 bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool bEcart, bool)
 {
@@ -341,18 +341,18 @@ bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool
 	const FVector2D Va = Dir * Sens;
 	const FVector2D Dr(-Va.Y, Va.X);             // droite du sens de marche (Unreal : Y à droite de X)
 	const double Gm = Sens > 0 ? Mg.X : Mg.Y, Dm = Sens > 0 ? Mg.Y : Mg.X;     // place libre ici, à gauche et à droite du sens de marche
-	// menace : Camille près de la ligne devant (2,5 m), ou contre le corps ; un passant juste devant
-	const double R = CVarMetiersCamille.GetValueOnGameThread();
-	constexpr double RMIN = 80.0;                // (lot 2) entre les axes : corps 30 + Camille 35 + jeu
+	// menace : le joueur près de la ligne devant (2,5 m), ou contre le corps ; un passant juste devant
+	const double R = CVarMetiersJoueur.GetValueOnGameThread();
+	constexpr double RMIN = 80.0;                // (lot 2) entre les axes : corps 30 + le joueur 35 + jeu
 	double Cible = 0.0;
 	bool bArret = false;
 	uint8 Cause = 0;
 	double Recul = 0.0;                          // (lot 2) cm/s en arrière
 	double Lent = 0.0;                           // (lot 2) retenue partielle : il passe au large mais doucement
 	const bool bCede = bLot2 && bEcart && O.Cede > 0;
-	if (bCamille)
+	if (bJoueur)
 	{
-		const FVector2D C = V2(Camille);
+		const FVector2D C = V2(Joueur);
 		double Pire = 1e9, Lat = 0.0;
 		for (double a = 0.0; a <= 250.0; a += 25.0)
 		{
@@ -397,7 +397,7 @@ bool FVCMetiers::Avance(FOuvrier& O, const FTrajet& Tr, double V, float Dt, bool
 			else if (Pire < R && bDevant)
 			{
 				// place libre : marges de metiers.py (gauche, droite du sens du trajet)
-				const double E1 = Lat - R, E2 = Lat + R;          // passer à gauche de Camille, ou à droite
+				const double E1 = Lat - R, E2 = Lat + R;          // passer à gauche du joueur, ou à droite
 				const bool b1 = bEcart && E1 >= -Gm, b2 = bEcart && E2 <= Dm;
 				if (b1 || b2) Cible = (b1 && (!b2 || FMath::Abs(E1) <= FMath::Abs(E2))) ? E1 : E2;
 				else if (bLot2 && bEcart)
@@ -530,7 +530,7 @@ FVector FVCMetiers::SolSous(UWorld* W, const FVector& P, const AActor* Ignore) c
 	FHitResult H;
 	FCollisionQueryParams Q(TEXT("VCMetiersSol"), false, Ignore);
 	// le trajet donne la hauteur (trottoir 16 cm, chaussée 0) ; le sol touché ne la corrige que de quelques centimètres (pentes, dalles) :
-	// loin de Camille, certains trottoirs n'ont pas encore leur collision et le rayon tombe sur la chaussée en dessous
+	// loin du joueur, certains trottoirs n'ont pas encore leur collision et le rayon tombe sur la chaussée en dessous
 	if (W && W->LineTraceSingleByObjectType(H, P + FVector(0, 0, 60), P - FVector(0, 0, 90), FCollisionObjectQueryParams(ECC_WorldStatic), Q) && H.ImpactNormal.Z > 0.7
 		&& FMath::Abs(H.ImpactPoint.Z - P.Z) < 8.0)
 	{
@@ -1022,10 +1022,10 @@ void FVCMetiers::Tick(UWorld* W, float Dt, const TArray<FVCMetierEntite>& Person
 	Monde = W;
 	Gens = Personnes;
 	APawn* Pw = UGameplayStatics::GetPlayerPawn(W, 0);
-	bCamille = Pw != nullptr;
-	if (Pw) Camille = Pw->GetActorLocation();
+	bJoueur = Pw != nullptr;
+	if (Pw) Joueur = Pw->GetActorLocation();
 	const bool bOn = CVarMetiers.GetValueOnGameThread() != 0;
-	// en conversation avec Camille (VCDialogue, sans dépendance de module : par réflexion) : il s'arrête, la scène du dialogue le tourne
+	// en conversation avec le joueur (VCDialogue, sans dépendance de module : par réflexion) : il s'arrête, la scène du dialogue le tourne
 	AActor* Inter = nullptr;
 	if (UGameInstance* GI = W ? W->GetGameInstance() : nullptr)
 	{
@@ -1063,10 +1063,10 @@ void FVCMetiers::Tick(UWorld* W, float Dt, const TArray<FVCMetierEntite>& Person
 		}
 		A->SetActorLocationAndRotation(SolSous(W, O.Pos, A), FRotator(0.f, O.Lacet, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
 		Objets(O);
-		if (bCamille)
+		if (bJoueur)
 		{
-			const double D = FVector2D::Distance(V2(O.Pos), V2(Camille));
-			O.DistMinCamille = FMath::Min(O.DistMinCamille, D);
+			const double D = FVector2D::Distance(V2(O.Pos), V2(Joueur));
+			O.DistMinJoueur = FMath::Min(O.DistMinJoueur, D);
 			if (D < DistMin) { DistMin = D; DistMinQui = O.Nom; }
 		}
 	}
@@ -1212,12 +1212,12 @@ FString FVCMetiers::Etat() const
 		}
 		L += FString::Printf(TEXT("%s{\"id\": %d, \"acteur\": \"%s\", \"genre\": %d, \"etape\": \"%s\", \"t\": %.2f, \"pos\": [%.0f, %.0f, %.0f], \"lacet\": %.1f, \"ecart\": %.1f, \"retenue\": %.2f, "
 			"\"cause\": %d, \"penche\": %.1f, \"mains\": [%.2f, %.2f], \"cible_g\": [%.0f, %.0f, %.0f], \"cible_d\": [%.0f, %.0f, %.0f], \"table\": %d, \"verres\": %d, \"faits\": %d, "
-			"\"essieu\": [%.0f, %.0f, %.0f], \"inclinaison\": %.1f, \"mode\": %d, \"coup\": %.2f, \"passes\": %d, \"dist_min_camille\": %.0f, \"ecartes\": %d, \"arrets\": %d, \"reculs\": %d, \"cede\": %d, \"recule\": %d, \"objets\": [%s]}"),
+			"\"essieu\": [%.0f, %.0f, %.0f], \"inclinaison\": %.1f, \"mode\": %d, \"coup\": %.2f, \"passes\": %d, \"dist_min_joueur\": %.0f, \"ecartes\": %d, \"arrets\": %d, \"reculs\": %d, \"cede\": %d, \"recule\": %d, \"objets\": [%s]}"),
 			L.IsEmpty() ? TEXT("") : TEXT(", "), O.Id, *O.Nom, (int32)O.Genre, *O.Etape.ToString(), O.T, O.Pos.X, O.Pos.Y, O.Pos.Z, O.Lacet, O.Ecart, O.Retenue, O.Cause, O.Penche,
 			O.PoidsG, O.PoidsD, O.CibleG.X, O.CibleG.Y, O.CibleG.Z, O.CibleD.X, O.CibleD.Y, O.CibleD.Z, O.Table, O.Verres, O.Faits, O.Essieu.X, O.Essieu.Y, O.Essieu.Z, O.Inclinaison, O.Mode, O.Coup,
-			O.Passes, O.DistMinCamille < 1e8 ? O.DistMinCamille : -1.0, O.Ecartes, O.Arrets, O.Reculs, O.Cede, (int32)O.bRecule, *Obj);
+			O.Passes, O.DistMinJoueur < 1e8 ? O.DistMinJoueur : -1.0, O.Ecartes, O.Arrets, O.Reculs, O.Cede, (int32)O.bRecule, *Obj);
 	}
-	return FString::Printf(TEXT("{\"actif\": %d, \"serveurs\": %d, \"livreurs\": %d, \"balayeurs\": %d, \"charges\": [%d, %d, %d], \"dist_min_camille\": %.0f, \"dist_min_qui\": \"%s\", "
+	return FString::Printf(TEXT("{\"actif\": %d, \"serveurs\": %d, \"livreurs\": %d, \"balayeurs\": %d, \"charges\": [%d, %d, %d], \"dist_min_joueur\": %.0f, \"dist_min_qui\": \"%s\", "
 		"\"ticks\": %lld, \"ms_moyen\": %.4f, \"ms_max\": %.4f, \"metiers\": [%s]}"), CVarMetiers.GetValueOnGameThread(), Nb[0], Nb[1], Nb[2], Actifs[0], Actifs[1], Actifs[2],
 		DistMin < 1e8 ? DistMin : -1.0, *DistMinQui, NbTicks, NbTicks ? 1000.0 * TempsTotal / NbTicks : 0.0, 1000.0 * TempsMax, *L);
 }
@@ -1228,7 +1228,7 @@ void FVCMetiers::RemiseAZero()
 	NbTicks = 0;
 	DistMin = 1e9;
 	DistMinQui.Reset();
-	for (FOuvrier& O : Ouvriers) { O.DistMinCamille = 1e9; O.Ecartes = O.Arrets = O.Reculs = 0; }
+	for (FOuvrier& O : Ouvriers) { O.DistMinJoueur = 1e9; O.Ecartes = O.Arrets = O.Reculs = 0; }
 }
 
 bool FVCMetiers::Commande(int32 Id, const FString& C)

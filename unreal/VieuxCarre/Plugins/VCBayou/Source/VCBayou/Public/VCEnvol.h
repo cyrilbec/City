@@ -1,4 +1,4 @@
-// L'envol des hérons (docs/BAYOU.md) : le dortoir d'aigrettes de l'île. Elles y dorment la nuit, s'envolent toutes quand Camille approche, tournent au-dessus du lac
+// L'envol des hérons (docs/BAYOU.md) : le dortoir d'aigrettes de l'île. Elles y dorment la nuit, s'envolent toutes quand le joueur approche, tournent au-dessus du lac
 // et reviennent se poser ; le matin elles partent par petits groupes, le soir elles rentrent. Repère du plan : mètres, y vers le nord, eau à z = 0.
 #pragma once
 

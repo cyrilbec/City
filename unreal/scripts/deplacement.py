@@ -13,7 +13,7 @@ Ce que l'on obtient (réglages en tête de fichier) :
     d'autant plus large que l'on va vite), rotation du corps plus lente à grande vitesse ; ralentissement dans les escaliers et les montées ;
   - corps : inclinaison dans les virages (roulis) et en avant à l'accélération (tangage) par les os de la colonne, marche sur place quand on pivote à l'arrêt ;
   - marches : le maillage est lissé sur les marches (la capsule monte d'un coup, le corps la rattrape en 0,1 s) ; la caméra aussi, plus lentement
-    (chantier M5, `CAM_LISSE` : environ 0,2 s ; les pieds de Camille sont posés sur la marche par `pieds.py`) ;
+    (chantier M5, `CAM_LISSE` : environ 0,2 s ; les pieds du joueur sont posés sur la marche par `pieds.py`) ;
   - caméra : à l'épaule, retard en position et en rotation, recentrage lent derrière le personnage, balancement accordé aux pas, champ plus large en course.
 """
 import json

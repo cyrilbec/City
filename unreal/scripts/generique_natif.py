@@ -178,7 +178,7 @@ def passant(nom, maillage, ref):
 def main():
     familles = json.loads((DONNEES / "familles.json").read_text(encoding="utf-8"))
     essai = json.loads((DONNEES / "essai.json").read_text(encoding="utf-8"))
-    for nom in ("Camille", "Remy"):
+    for nom in ("Remy",):
         if EAL.does_asset_exist(f"{D}/RTG_Manny_{nom}_IK") and EAL.does_asset_exist(f"{D}/IK_{nom}_Bras"):
             log(nom, ": copies déjà là (supprimer /Game/Essais/AnimGenerique pour les refaire)")
         else:

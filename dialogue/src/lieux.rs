@@ -10,7 +10,7 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-/// Jours de la semaine de jeu : le jour 1 est le lundi de l'arrivée de Camille.
+/// Jours de la semaine de jeu : le jour 1 est le lundi de l'arrivée du joueur en ville.
 pub const JOURS: [&str; 7] = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -3,7 +3,7 @@
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -RenderOffScreen -unattended -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_physique.py"
 
-Prises (VC_PRISES, caméra de côté qui suit Camille) :
+Prises (VC_PRISES, caméra de côté qui suit le joueur) :
   marche   marche puis arrêt net          mur      elle court contre un mur             choc     choc d'épaule (VCPhysique.choc)
   gros     choc fort : déséquilibre       chute    lâchée de 7,5 m : à terre, relevé   dos      projetée en arrière : relevé de l'autre côté
   coupe    même marche avec vc.physique 0

@@ -1,4 +1,4 @@
-"""Planche de contrôle d'une passe de `blender/armes_base.py` : une ligne par geste et par vue (python tools/armes_base_planche.py 1 [camille])."""
+"""Planche de contrôle d'une passe de `blender/armes_base.py` : une ligne par geste et par vue (python tools/armes_base_planche.py 1 [personnage])."""
 import sys
 from collections import defaultdict
 from pathlib import Path

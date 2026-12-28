@@ -1,6 +1,6 @@
 {
  "format": "gestes/1",
- "note": "Chantier M8 : clips Rocketbox joués selon le `geste` et l'`emotion` renvoyés par dialogue.dll. Noms sans sexe : le passant joue /Game/Passants/Animations/<F|M>/A_<F|M>_<clip> (un clip absent pour son sexe est sauté), Camille /Game/Camille/Gestes/A_C_<clip> (clips F transférés sur le mannequin UEFN par unreal/scripts/gestes.py). Une liste : un clip tiré au hasard (graine : identifiant du passant et numéro du tour). Posture : debout, chaise (assis sans table), table (assis à une table). Un geste sans clip pour la posture, ou marqué \"os\", garde les rotations d'os de VCSuperposition (comme sans le dossier assets/). Vérifié par tools/verifie_gestes.py.",
+ "note": "Chantier M8 : clips Rocketbox joués selon le `geste` et l'`emotion` renvoyés par dialogue.dll. Noms sans sexe : le passant joue /Game/Passants/Animations/<F|M>/A_<F|M>_<clip> (un clip absent pour son sexe est sauté), le joueur /Game/Camille/Gestes/A_C_<clip> (clips F transférés sur le mannequin UEFN par unreal/scripts/gestes.py). Une liste : un clip tiré au hasard (graine : identifiant du passant et numéro du tour). Posture : debout, chaise (assis sans table), table (assis à une table). Un geste sans clip pour la posture, ou marqué \"os\", garde les rotations d'os de VCSuperposition (comme sans le dossier assets/). Vérifié par tools/verifie_gestes.py.",
  "fondu_s": {"entree": 0.25, "sortie": 0.4},
  "gestes": {
   "hoche_la_tete": {"debout": ["gestic_listen_accept_01", "gestic_listen_accept_02", "gestic_listen_accept_03", "gestic_listen_accept_04", "gestic_listen_accept_05"]},
@@ -8,7 +8,7 @@
   "hausse_les_epaules": {"debout": ["gestic_shrug_01", "gestic_shrug_02"], "chaise": ["sit_chair_gestic_shrug_01", "sit_chair_gestic_shrug_02"], "table": ["sit_table_gestic_shrug_01", "sit_table_gestic_shrug_02"]},
   "rit": {"debout": ["gestic_laugh_low", "gestic_laugh_loud", "gestic_laugh_extreme"], "intensite": "dans l'ordre de la liste : low si l'émotion n'est pas amuse, loud si amuse, extreme seulement si amuse deux tours de suite"},
   "salut": {"debout": ["wave_01", "wave_02"]},
-  "montre_du_doigt": {"gauche": ["gestic_presentation_left_01"], "droite": ["gestic_presentation_right_01"], "note": "côté de la chose montrée, vue du personnage ; inconnu : du côté de Camille"},
+  "montre_du_doigt": {"gauche": ["gestic_presentation_left_01"], "droite": ["gestic_presentation_right_01"], "note": "côté de la chose montrée, vue du personnage ; inconnu : du côté du joueur"},
   "tousse": {"debout": ["idle_cough_01", "idle_cough_02"], "chaise": ["sit_chair_idle_cough"], "table": ["sit_table_idle_cough"]},
   "se_gratte_la_tete": {"debout": ["idle_scratch_head_01", "idle_scratch_head_02"], "chaise": ["sit_chair_idle_scratch_head"], "table": ["sit_table_idle_scratch_head"]},
   "sourit": "os",

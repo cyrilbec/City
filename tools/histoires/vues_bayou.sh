@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/histoires/vues_bayou.sh <nom> [fichier.json] [options…] : les vues d'une liste de Data/bayou (vues_assise.json par défaut : Camille
+# tools/histoires/vues_bayou.sh <nom> [fichier.json] [options…] : les vues d'une liste de Data/bayou (vues_assise.json par défaut : le joueur
 # assise dans la barque, de près) sans histoire. Sorties : out/essais/<nom>/*.png et out/essais/<nom>.log (lignes « diag » : -VCDiagPerso).
 . "$(dirname "$0")/commun.sh"
 export MSYS_NO_PATHCONV=1

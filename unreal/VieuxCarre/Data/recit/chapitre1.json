@@ -1,12 +1,11 @@
 {
  "_note": "Écrit par tools/ecrit_recit.py : ne pas corriger à la main.",
  "noms": {
-  "camille": "Camille",
+  "joueur": "Rémy",
   "passant": "",
   "musicien": "Le musicien",
   "police": "La police"
  },
- "nom_h": "Rémy",
  "rue": [
   {
    "personnage": "Police",
@@ -79,7 +78,7 @@
      "lignes": [
       {
        "id": "rue_1_manger_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Un bon endroit où manger ?",
        "emotion": "neutre",
        "geste": "",
@@ -109,7 +108,7 @@
      "lignes": [
       {
        "id": "rue_1_vendre_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "C'est à vendre, par ici ?",
        "emotion": "neutre",
        "geste": "",
@@ -139,7 +138,7 @@
      "lignes": [
       {
        "id": "rue_1_vivent_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Et ceux qui y vivent ?",
        "emotion": "neutre",
        "geste": "",
@@ -159,7 +158,7 @@
      "lignes": [
       {
        "id": "rue_1_promene_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Non, je me promène.",
        "emotion": "neutre",
        "geste": "",
@@ -189,7 +188,7 @@
      "lignes": [
       {
        "id": "rue_1_ici_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Vous êtes d'ici ?",
        "emotion": "neutre",
        "geste": "",
@@ -252,7 +251,7 @@
      "lignes": [
       {
        "id": "rue_2_ouragan_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Un orage est annoncé ?",
        "emotion": "inquiet",
        "geste": "",
@@ -282,7 +281,7 @@
      "lignes": [
       {
        "id": "rue_2_partir_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Vous partirez ?",
        "emotion": "neutre",
        "geste": "",
@@ -312,7 +311,7 @@
      "lignes": [
       {
        "id": "rue_2_ou_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Et si l'eau monte ?",
        "emotion": "neutre",
        "geste": "",
@@ -371,7 +370,7 @@
      "lignes": [
       {
        "id": "rue_3_question_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Une seule question, promis.",
        "emotion": "neutre",
        "geste": "",
@@ -401,7 +400,7 @@
      "lignes": [
       {
        "id": "rue_3_fanfare_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "À quelle heure joue la fanfare ?",
        "emotion": "neutre",
        "geste": "",
@@ -421,7 +420,7 @@
      "lignes": [
       {
        "id": "rue_3_fete_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Il y a une fête, ce soir ?",
        "emotion": "neutre",
        "geste": "",
@@ -484,7 +483,7 @@
      "lignes": [
       {
        "id": "rue_revu_oui_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Je me plais bien.",
        "emotion": "neutre",
        "geste": "",
@@ -504,7 +503,7 @@
      "lignes": [
       {
        "id": "rue_revu_bof_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Je ne sais pas encore.",
        "emotion": "neutre",
        "geste": "",
@@ -567,7 +566,7 @@
      "lignes": [
       {
        "id": "rue_musicien_triste_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Un air triste, alors.",
        "emotion": "neutre",
        "geste": "",
@@ -587,7 +586,7 @@
      "lignes": [
       {
        "id": "rue_musicien_gai_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Quelque chose de gai !",
        "emotion": "amuse",
        "geste": "",
@@ -607,7 +606,7 @@
      "lignes": [
       {
        "id": "rue_musicien_jours_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Vous jouez ici tous les jours ?",
        "emotion": "neutre",
        "geste": "",
@@ -633,11 +632,10 @@
       {
        "id": "rue_police_debut_1",
        "qui": "police",
-       "texte": "Bonjour, madame. Tout va bien ?",
+       "texte": "Bonjour, monsieur. Tout va bien ?",
        "emotion": "neutre",
        "geste": "",
-       "jeu": "",
-       "texte_h": "Bonjour, monsieur. Tout va bien ?"
+       "jeu": ""
       }
      ],
      "choix": [
@@ -659,7 +657,7 @@
      "lignes": [
       {
        "id": "rue_police_bien_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Tout va bien, merci.",
        "emotion": "neutre",
        "geste": "",
@@ -679,7 +677,7 @@
      "lignes": [
       {
        "id": "rue_police_nuit_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Le quartier est-il sûr, la nuit ?",
        "emotion": "neutre",
        "geste": "",
@@ -699,7 +697,7 @@
      "lignes": [
       {
        "id": "rue_police_cherche_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Vous cherchez quelqu'un ?",
        "emotion": "neutre",
        "geste": "",
@@ -716,9 +714,8 @@
      ],
      "choix": [
       {
-       "texte": "Non, désolée.",
-       "vers": "menti",
-       "texte_h": "Non, désolé."
+       "texte": "Non, désolé.",
+       "vers": "menti"
       },
       {
        "texte": "Il est parti vers le fleuve.",
@@ -730,12 +727,11 @@
      "lignes": [
       {
        "id": "rue_police_menti_1",
-       "qui": "camille",
-       "texte": "Non, désolée.",
+       "qui": "joueur",
+       "texte": "Non, désolé.",
        "emotion": "neutre",
        "geste": "",
-       "jeu": "",
-       "texte_h": "Non, désolé."
+       "jeu": ""
       },
       {
        "id": "rue_police_menti_2",
@@ -751,7 +747,7 @@
      "lignes": [
       {
        "id": "rue_police_fleuve_1",
-       "qui": "camille",
+       "qui": "joueur",
        "texte": "Il est parti vers le fleuve.",
        "emotion": "neutre",
        "geste": "",

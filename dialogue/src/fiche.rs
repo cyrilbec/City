@@ -52,14 +52,14 @@ pub struct Fiche {
     /// Sa vie de la semaine : ce qui lui arrive tel jour de jeu (1 = lundi de l'arrivée).
     #[serde(default)]
     pub jours: Vec<JourDeVie>,
-    /// Ce qu'il veut en ce moment, de Camille ou de sa journée : il pose des questions, demande, propose.
+    /// Ce qu'il veut en ce moment, du joueur ou de sa journée : il pose des questions, demande, propose.
     #[serde(default)]
     pub envies: Vec<String>,
-    /// Ce qu'il sait de Camille avant de l'avoir rencontrée (quelqu'un l'a annoncée) ;
-    /// vide : rien, sinon ce qu'il voit, ce qu'elle lui dit et les ragots.
+    /// Ce qu'il sait du joueur avant de l'avoir rencontré (quelqu'un l'a annoncé) ;
+    /// vide : rien, sinon ce qu'il voit, ce qu'il lui dit et les ragots.
     #[serde(default)]
-    pub sait_de_camille: Vec<String>,
-    /// Les gens qu'il connaît et ce qu'il en pense : il peut en parler, y envoyer Camille.
+    pub sait_du_joueur: Vec<String>,
+    /// Les gens qu'il connaît et ce qu'il en pense : il peut en parler, y envoyer le joueur.
     #[serde(default)]
     pub connaissances: Vec<Connaissance>,
 }
@@ -228,8 +228,8 @@ pub(crate) mod tests {
     #[test]
     fn le_nom_demande_deux_indices_et_la_confiance() {
         let f = temoin();
-        assert!(!dicibles(&f, &["releve", "reparation_1996"], 1).contains(&"nom_macon".into()));
-        assert!(dicibles(&f, &["releve", "reparation_1996"], 2).contains(&"nom_macon".into()));
+        assert!(!dicibles(&f, &["releve", "reparation_1896"], 1).contains(&"nom_macon".into()));
+        assert!(dicibles(&f, &["releve", "reparation_1896"], 2).contains(&"nom_macon".into()));
         assert!(dicibles(&f, &["cahier_arrache"], 1).contains(&"nom_macon".into()));
     }
 
@@ -281,7 +281,7 @@ pub(crate) mod tests {
             for x in f.faits.iter().filter(|x| !x.conditions.is_empty()) {
                 for n in crate::moteur::noms_propres(&x.texte) {
                     let permis = crate::moteur::NOMS_PERMIS.iter().chain(crate::moteur::LIEUX_PERMIS).any(|p| p.to_lowercase().split(|c: char| !c.is_alphanumeric()).any(|w| w == n));
-                    if n != "camille" && !connus.contains(&n) && !permis {
+                    if n != "abel" && !connus.contains(&n) && !permis {
                         assert!(!mots.contains(&n), "{} : « {n} » (fait caché {}) est visible", f.id, x.id);
                     }
                 }

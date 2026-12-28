@@ -309,12 +309,6 @@ bool UVCCarteSousSysteme::Repere(int32 n, FVector2D& P) const
 void UVCCarteSousSysteme::PoserRepere(int32 n, const FVector2D& P) { Reperes.Add(n, P); Ecrire(); }
 void UVCCarteSousSysteme::OterRepere(int32 n) { Reperes.Remove(n); Ecrire(); }
 
-bool UVCCarteSousSysteme::Homme() const
-{
-	const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"));
-	return V && V->GetInt() == 1;
-}
-
 void UVCCarteSousSysteme::Lire()
 {
 	FString T;

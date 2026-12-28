@@ -7,12 +7,12 @@
    trouve la bordure du square (descente vers la rue de Chartres), celle d'en face (montée) et les marches du portail ; `m5_profil.json`.
    Pentes : grille de rayons (tous les 2 m, 120 m autour du portail) ; inclinaison des surfaces où l'on marche ; `m5_pentes.json`.
 2. Mouvements, chacun filmé deux fois (caméra fixe de profil, puis de face un peu de côté, placée là d'où des rayons voient tout le sol de la
-   fenêtre ; une image toutes les 0,2 s tant que Camille est à moins de 2 m avant et 1,4 m après) : monter la bordure, la descendre, monter les
+   fenêtre ; une image toutes les 0,2 s tant que le joueur est à moins de 2 m avant et 1,4 m après) : monter la bordure, la descendre, monter les
    marches, les descendre. Chaque prise est jouée par passe (VC_PASSES), les passes alternées prise par prise (l'éditeur ralentit au fil de la
    session) : `_avant` (pose des pieds et lissage de la caméra coupés par `bM5Coupe`), `_apres` (tout actif), `_pieds`, `_camera` (l'un seul).
    Un repos au début sur le trottoir plat sert d'étalon (hauteur des os `foot` et `ball` au-dessus du sol, pieds posés).
 3. Trace à chaque image (`m5_trace<ETIQ>.json`) : capsule, caméra de jeu (`FollowCamera`, même quand la vue est ailleurs : son bras à retard
-   tourne toujours), maillages, os des pieds, des genoux et du bassin de Camille, sol sous chaque os (rayons sur le décor statique et dynamique,
+   tourne toujours), maillages, os des pieds, des genoux et du bassin du joueur, sol sous chaque os (rayons sur le décor statique et dynamique,
    pas sur les passants), variables de `ABP_Camille` (pose des pieds M5, si elles existent).
    Mesures (`m5_mesures<ETIQ>.json`) : par mouvement, pénétration la plus forte d'un pied dans le sol ou la marche, écart au sol d'un pied posé
    (médiane, max), saut de la caméra et de la capsule d'une image à l'autre, vitesse verticale de la caméra, flexion du genou.
@@ -96,7 +96,7 @@ def analyse(tr, ref=None):
     for nom, s in par_seg.items():
         if nom == "repos":
             continue
-        w = [l for l in s if l.get("fen")]                 # fenêtre autour de l'arête (là où l'on filme), Camille en marche
+        w = [l for l in s if l.get("fen")]                 # fenêtre autour de l'arête (là où l'on filme), le joueur en marche
         if len(w) < 3:
             continue
         r = {"images": len(w)}
@@ -216,7 +216,7 @@ def sol(x, y, z_haut, z_bas, ignorer=()):
         return None
 
 
-def corps_camille(p):
+def corps_joueur(p):
     if "body" not in etat["info"]:
         body, acteur = None, None
         for cac in p.get_components_by_class(unreal.ChildActorComponent):
@@ -229,7 +229,7 @@ def corps_camille(p):
         etat["info"]["acteur"] = acteur
         cams = [c for c in p.get_components_by_class(unreal.CameraComponent)]
         etat["info"]["cam_jeu"] = cams[0] if cams else None
-        log("corps de Camille :", body, "caméra :", etat["info"]["cam_jeu"])
+        log("corps du joueur :", body, "caméra :", etat["info"]["cam_jeu"])
     return etat["info"]["body"]
 
 
@@ -367,7 +367,7 @@ def enregistre(sg, t_rel, fen):
     cj = etat["info"].get("cam_jeu")
     if cj:
         l["cam"] = pt(cj.get_world_location())
-    b = corps_camille(p)
+    b = corps_joueur(p)
     ign = [p] + ([etat["info"]["acteur"]] if etat["info"].get("acteur") else [])
     if b is not None:
         l["bz"] = round(b.get_world_location().z, 2)
@@ -383,7 +383,7 @@ def enregistre(sg, t_rel, fen):
 
 
 def libre(a, b):
-    """Vrai si rien de solide (décor, pas les passants) ne coupe le segment a-b ; Camille et le promeneur ignorés."""
+    """Vrai si rien de solide (décor, pas les passants) ne coupe le segment a-b ; le joueur et le promeneur ignorés."""
     p = pion()
     ign = [p] + ([etat["info"]["acteur"]] if etat["info"].get("acteur") else [])
     r = unreal.SystemLibrary.line_trace_single_for_objects(monde(), a, b, OBJETS, True, ign, unreal.DrawDebugTrace.NONE, True)
@@ -410,7 +410,7 @@ def choisit_camera(sg):
         h, hc, fov = 110.0, 50.0, 40.0
     meilleur = None
     for r, a in essais:
-        # angle mesuré depuis l'axe de marche (vers l'avant), positif vers la droite de Camille
+        # angle mesuré depuis l'axe de marche (vers l'avant), positif vers la droite du joueur
         th = math.radians(a)
         fx, fy = 0.0, d                                  # avant
         rx, ry = -d, 0.0                                 # droite (cap -90 : +X ; cap +90 : -X)
@@ -480,7 +480,7 @@ def tick_interne():
             for a in unreal.GameplayStatics.get_all_actors_of_class(monde(), unreal.CameraActor):
                 if a.actor_has_tag("VC_m5"):
                     e["cam"] = a
-            corps_camille(p)
+            corps_joueur(p)
             suite("chargement")
     elif ph == "chargement":
         if now - e["t"] > 40:
@@ -502,7 +502,7 @@ def tick_interne():
             # `_avant` : tout coupé ; `_apres` : tout actif ; `_pieds` : pose des pieds seule ; `_camera` : lissage de la caméra seul
             ps = sg["passe"]
             regle(p, "bM5Coupe", ps in ("_avant", "_pieds"))
-            b = corps_camille(p)
+            b = corps_joueur(p)
             if b is not None and b.get_anim_instance() is not None:
                 regle(b.get_anim_instance(), "bM5Coupe", ps in ("_avant", "_camera"))
             if sg["vue"] and IMAGES:

@@ -1,4 +1,4 @@
-// Interactions de Camille (chantier M6) : voir VCInteractionSousSysteme.h et docs/UNREAL.md, « Interactions de Camille ».
+// Interactions du joueur (chantier M6) : voir VCInteractionSousSysteme.h et docs/UNREAL.md, « Interactions du joueur ».
 #include "VCInteractionSousSysteme.h"
 #include "VCRencontres.h"
 
@@ -36,8 +36,8 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogVCInteraction, Log, All);
 
-static TAutoConsoleVariable<int32> CVarInter(TEXT("vc.interaction"), 1, TEXT("Interactions de Camille (M6) : 1 actives (touche F), 0 coupées."));
-static TAutoConsoleVariable<float> CVarBassin(TEXT("vc.interaction.bassin"), 10.f, TEXT("Assise : hauteur du bassin de Camille (os pelvis) au-dessus de l'assise, cm."));
+static TAutoConsoleVariable<int32> CVarInter(TEXT("vc.interaction"), 1, TEXT("Interactions du joueur (M6) : 1 actives (touche F), 0 coupées."));
+static TAutoConsoleVariable<float> CVarBassin(TEXT("vc.interaction.bassin"), 10.f, TEXT("Assise : hauteur du bassin du joueur (os pelvis) au-dessus de l'assise, cm."));
 static TAutoConsoleVariable<float> CVarRecul(TEXT("vc.interaction.recul"), 4.f, TEXT("Assise : bassin en retrait du point du siège (vers le dossier), cm."));
 static TAutoConsoleVariable<float> CVarBanc(TEXT("vc.interaction.banc"), 16.f, TEXT("Banc : bassin en avant de la place de vie.json (ligne du dossier, origine du module bench), cm."));
 static TAutoConsoleVariable<float> CVarDepart(TEXT("vc.interaction.depart"), 2.0f, TEXT("Assise : temps de l'animation d'arrivée où elle commence (s ; avant : marche de 4 m)."));
@@ -46,7 +46,7 @@ static TAutoConsoleVariable<int32> CVarRobe(TEXT("vc.interaction.robe"), 1, TEXT
 static TAutoConsoleVariable<float> CVarRayon(TEXT("vc.interaction.rayon"), 250.f, TEXT("Distance (cm) à laquelle un banc, une chaise ou une rambarde est proposé."));
 static TAutoConsoleVariable<float> CVarPorteRayon(TEXT("vc.porte.rayon"), 200.f, TEXT("Portes : distance (cm) du milieu de la baie à laquelle « F  Ouvrir la porte » est proposé."));
 static TAutoConsoleVariable<float> CVarPorteDuree(TEXT("vc.porte.duree"), 1.6f, TEXT("Portes : durée (s) de l'ouverture ou de la fermeture d'un vantail."));
-static TAutoConsoleVariable<int32> CVarPorteMain(TEXT("vc.porte.main"), 1, TEXT("Portes : Camille porte la main à la poignée (1) ou non (0)."));
+static TAutoConsoleVariable<int32> CVarPorteMain(TEXT("vc.porte.main"), 1, TEXT("Portes : le joueur porte la main à la poignée (1) ou non (0)."));
 static TAutoConsoleVariable<float> CVarPorteRefermer(TEXT("vc.porte.refermer"), 20.f, TEXT("Portes : une porte fermée par défaut (Napoléon) qu'on a ouverte se referme seule au bout de ce délai (s, temps de jeu ; 0 : jamais), plus un tirage de 0 à vc.porte.refermer.alea ; la cathédrale et les portes ouvertes par défaut restent comme elles sont."));
 static TAutoConsoleVariable<float> CVarPorteRefermerAlea(TEXT("vc.porte.refermer.alea"), 10.f, TEXT("Portes : part tirée (graine fixe) ajoutée au délai de vc.porte.refermer, s."));
 
@@ -221,7 +221,7 @@ void UVCInteractionSousSysteme::Brancher()
 	}
 }
 
-bool UVCInteractionSousSysteme::TrouverCamille()
+bool UVCInteractionSousSysteme::TrouverJoueur()
 {
 	ACharacter* C = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
 	if (C && C == Perso.Get() && Corps.IsValid() && MeshMM.IsValid())
@@ -264,7 +264,7 @@ bool UVCInteractionSousSysteme::TrouverCamille()
 		return false;
 	}
 	EnfantRel0 = Enfant->GetRelativeLocation();
-	UE_LOG(LogVCInteraction, Log, TEXT("Camille trouvée ; robe : %s"), Robe.IsValid() ? *Robe->GetClass()->GetName() : TEXT("absente"));
+	UE_LOG(LogVCInteraction, Log, TEXT("Joueur trouvé ; robe : %s"), Robe.IsValid() ? *Robe->GetClass()->GetName() : TEXT("absente"));
 	return true;
 }
 
@@ -304,7 +304,7 @@ bool UVCInteractionSousSysteme::PrepareMeshInter()
 	MeshInter = M;
 	if (Corps.IsValid())
 	{
-		Corps->AddTickPrerequisiteComponent(M);     // le corps de Camille copie la pose de l'image courante
+		Corps->AddTickPrerequisiteComponent(M);     // le corps du joueur copie la pose de l'image courante
 	}
 	UE_LOG(LogVCInteraction, Log, TEXT("mannequin des interactions créé"));
 	return true;
@@ -645,7 +645,7 @@ void UVCInteractionSousSysteme::Poser(const FTransform& CompMonde)
 
 bool UVCInteractionSousSysteme::SiegeMobile(const FVector& Assise, float Lacet, float Plancher)
 {
-	if (!TrouverCamille() || !PrepareMeshInter()) return false;
+	if (!TrouverJoueur() || !PrepareMeshInter()) return false;
 	ACharacter* C = Perso.Get();
 	const FRotator Rel = MeshMM->GetRelativeRotation();
 	const FQuat Qf(FRotator(0.f, Lacet + Rel.Yaw, 0.f));
@@ -735,7 +735,7 @@ TFunction<bool(UWorld*)>& UVCInteractionSousSysteme::RetientExterne() { static T
 void UVCInteractionSousSysteme::Action()
 {
 	if (PriseExterne() && PriseExterne()(GetWorld())) return;
-	if (CVarInter.GetValueOnGameThread() == 0 || !TrouverCamille()) return;
+	if (CVarInter.GetValueOnGameThread() == 0 || !TrouverJoueur()) return;
 	// une rencontre proposée ou en cours a la priorité sur les bancs et les portes
 	if (UVCRencontres* R = GetWorld()->GetSubsystem<UVCRencontres>(); R && R->Touche()) return;
 	ChargerPoints();
@@ -816,7 +816,7 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 	Horloge += Dt;
 	TEtat += Dt;
 	Brancher();
-	if (!TrouverCamille()) return;
+	if (!TrouverJoueur()) return;
 	ChargerPoints();
 	if (CVarInter.GetValueOnGameThread() == 0 && Etat_ != EEtat::Libre && Etat_ != EEtat::Retour)
 	{
@@ -891,7 +891,7 @@ void UVCInteractionSousSysteme::Tick(float DeltaTime)
 			const FVector A = C->GetActorLocation();
 			Ecart = FVector2D(A.X - I0.GetLocation().X, A.Y - I0.GetLocation().Y);
 			EcartLacet = FRotator::NormalizeAxis(C->GetActorRotation().Yaw - I0.Rotator().Yaw);
-			// hauteur du bassin assis prévue d'après le rapport des jambes de Camille et du mannequin (affinée une fois assise)
+			// hauteur du bassin assis prévue d'après le rapport des jambes du joueur et du mannequin (affinée une fois assis)
 			const float Zc = MeshMM->GetComponentLocation().Z;
 			const float Hc = Corps->GetBoneLocation(TEXT("pelvis")).Z - Zc;
 			const float Hm = MeshMM->GetBoneLocation(TEXT("pelvis")).Z - Zc;
@@ -1011,7 +1011,7 @@ void UVCInteractionSousSysteme::TickAssise(float Dt)
 	if (Etat_ == EEtat::Assise)
 	{
 		Poser(Ideal(AnimBoucle, T));
-		// bassin posé sur l'assise : mesuré sur le corps de Camille, rattrapé lentement (respiration de la boucle incluse)
+		// bassin posé sur l'assise : mesuré sur le corps du joueur, rattrapé lentement (respiration de la boucle incluse)
 		const float Brut = Corps->GetBoneLocation(TEXT("pelvis")).Z - OffZ;
 		const float Voulu = Plan.Bassin.Z + CVarBassin.GetValueOnGameThread() - Brut;
 		OffZAssis = bOffZMesure ? FMath::FInterpTo(OffZAssis, Voulu, Dt, 1.5f) : Voulu;
@@ -1052,9 +1052,9 @@ void UVCInteractionSousSysteme::TickAccoude(float Dt)
 {
 	ACharacter* C = Perso.Get();
 	USkeletalMeshComponent* B = Corps.Get();
-	if (!C || !B || !Pts.IsValidIndex(Cible)) { Finir(TEXT("Camille perdue")); return; }
+	if (!C || !B || !Pts.IsValidIndex(Cible)) { Finir(TEXT("joueur perdu")); return; }
 	const FVector F = FRotator(0.f, Pts[Cible].Lacet, 0.f).Vector();
-	const FVector T = FRotator(0.f, Pts[Cible].Lacet + 90.f, 0.f).Vector();      // droite de Camille
+	const FVector T = FRotator(0.f, Pts[Cible].Lacet + 90.f, 0.f).Vector();      // droite du joueur
 	const FVector Z(0, 0, 1);
 	float Err = 0.f;
 	auto Bras = [&](const TCHAR* Cote, float Signe, FVector& Main, FVector& Coude, FRotator& Poignet)
@@ -1106,7 +1106,7 @@ void UVCInteractionSousSysteme::TickAccoude(float Dt)
 	}
 	const float Sg = SignePenche >= 0 ? 1.f : -1.f;
 	const float A = FMath::DegreesToRadians(Penche * Lisse01(AccAlpha)) * Sg;
-	// espace composant de Camille : avant = +Y, rotation autour de X ; une rotation négative fait descendre l'avant
+	// espace composant du joueur : avant = +Y, rotation autour de X ; une rotation négative fait descendre l'avant
 	AccBuste1 = FQuat(FVector(1, 0, 0), -A * 0.55f);
 	AccBuste2 = FQuat(FVector(1, 0, 0), -A * 0.45f);
 	if (Etat_ == EEtat::AccEntree && AccAlpha >= 1.f)
@@ -1252,7 +1252,7 @@ void UVCInteractionSousSysteme::Agir(const UObject* Contexte)
 FString UVCInteractionSousSysteme::Points(const UObject* Contexte, const FString& Genre, FVector Pres, float Rayon)
 {
 	UVCInteractionSousSysteme* S = SousSysteme(Contexte);
-	if (!S || !S->TrouverCamille()) return TEXT("[]");
+	if (!S || !S->TrouverJoueur()) return TEXT("[]");
 	S->ChargerPoints();
 	S->RecenserAssis();
 	TArray<TSharedPtr<FJsonValue>> L;
@@ -1287,7 +1287,7 @@ FString UVCInteractionSousSysteme::Points(const UObject* Contexte, const FString
 bool UVCInteractionSousSysteme::Viser(const UObject* Contexte, int32 Indice)
 {
 	UVCInteractionSousSysteme* S = SousSysteme(Contexte);
-	if (!S || !S->TrouverCamille() || S->Etat_ != EEtat::Libre) return false;
+	if (!S || !S->TrouverJoueur() || S->Etat_ != EEtat::Libre) return false;
 	S->ChargerPoints();
 	const FPlan P = S->Planifier(Indice);
 	if (P.bOk && S->Pts[Indice].Genre == EGenre::Lampe) { S->BasculerLampe(Indice); return true; }
@@ -1402,7 +1402,7 @@ FTransform UVCInteractionSousSysteme::TransformVantail(const FVantail& V, float 
 	return FTransform(FRotator(0.f, L, 0.f), V.Charniere);
 }
 
-bool UVCInteractionSousSysteme::HeurteCamille(const FVantail& V, float P) const
+bool UVCInteractionSousSysteme::HeurteJoueur(const FVantail& V, float P) const
 {
 	if (!Perso.IsValid()) return false;
 	const FVector C = Perso->GetActorLocation();
@@ -1433,8 +1433,8 @@ bool UVCInteractionSousSysteme::GeneRefermer(const FBaie& B) const
 	{
 		const FVantail& V = Vantaux[J];
 		for (float P = V.P; P > 0.f; P -= 0.05f)
-			if (HeurteCamille(V, P)) return true;
-		if (HeurteCamille(V, 0.f)) return true;
+			if (HeurteJoueur(V, P)) return true;
+		if (HeurteJoueur(V, 0.f)) return true;
 	}
 	return false;
 }
@@ -1478,7 +1478,7 @@ int32 UVCInteractionSousSysteme::BaieProche(float* Dist) const
 	return Meilleur;
 }
 
-void UVCInteractionSousSysteme::Basculer(int32 Ib, bool bAvecCamille)
+void UVCInteractionSousSysteme::Basculer(int32 Ib, bool bAvecJoueur)
 {
 	if (!Baies.IsValidIndex(Ib)) return;
 	FBaie& B = Baies[Ib];
@@ -1488,7 +1488,7 @@ void UVCInteractionSousSysteme::Basculer(int32 Ib, bool bAvecCamille)
 	DernierMot = FString::Printf(TEXT("porte %s : %s"), *B.Nom, B.Vise > 0.5f ? TEXT("ouverture") : TEXT("fermeture"));
 	Historique.Add(DernierMot);
 	UE_LOG(LogVCInteraction, Log, TEXT("%s"), *DernierMot);
-	if (!bAvecCamille || !Perso.IsValid() || !Corps.IsValid() || CVarPorteMain.GetValueOnGameThread() == 0) return;
+	if (!bAvecJoueur || !Perso.IsValid() || !Corps.IsValid() || CVarPorteMain.GetValueOnGameThread() == 0) return;
 	// main vers la poignée la plus proche, de son côté de la porte
 	const FVector C = Perso->GetActorLocation();
 	float Meilleur = 125.f;
@@ -1523,7 +1523,7 @@ void UVCInteractionSousSysteme::TickPortes(float Dt)
 	{
 		if (B.Refermer >= 0.0 && B.Vise > 0.5f)
 		{
-			// le délai court une fois les vantaux ouverts ; à l'échéance, on attend que Camille ne soit plus dans le passage
+			// le délai court une fois les vantaux ouverts ; à l'échéance, on attend que le joueur ne soit plus dans le passage
 			bool bOuverte = true;
 			for (int32 J : B.V) bOuverte &= Vantaux[J].P >= 0.999f;
 			if (bOuverte) B.Refermer = FMath::Max(0.0, B.Refermer - Dt);
@@ -1543,7 +1543,7 @@ void UVCInteractionSousSysteme::TickPortes(float Dt)
 			FVantail& V = Vantaux[J];
 			if (FMath::IsNearlyEqual(V.P, B.Vise)) { V.bBloque = false; continue; }
 			const float N = FMath::FInterpConstantTo(V.P, B.Vise, Dt, Vit);
-			V.bBloque = HeurteCamille(V, N) && !HeurteCamille(V, V.P);
+			V.bBloque = HeurteJoueur(V, N) && !HeurteJoueur(V, V.P);
 			if (V.bBloque) continue;                  // attend qu'elle se pousse
 			V.P = N;
 			if (AActor* A = V.A.Get())
@@ -1694,7 +1694,7 @@ bool UVCInteractionSousSysteme::Porte(const UObject* Contexte, const FString& No
 
 USkeletalMeshComponent* UVCInteractionSousSysteme::GesteDebut(UClass* ClasseAnim)
 {
-	if (CVarInter.GetValueOnGameThread() == 0 || Occupee() || !TrouverCamille() || !PrepareMeshInter()) return nullptr;
+	if (CVarInter.GetValueOnGameThread() == 0 || Occupee() || !TrouverJoueur() || !PrepareMeshInter()) return nullptr;
 	USkeletalMeshComponent* M = MeshInter.Get();
 	M->SetAnimInstanceClass(ClasseAnim);
 	Cible = Proposee = BaieProposee = INDEX_NONE;

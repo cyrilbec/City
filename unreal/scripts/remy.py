@@ -9,7 +9,7 @@ VC_REMY : sous-étapes.
   rig      (éditeur avec rendu) rig du visage de /Game/Remy/MHC_Remy par le service d'Epic (envoi du visage, rien d'autre)
   assembler (éditeur avec rendu) tête riggée et ABP_Face dans /Game/Remy/Assemble
   importer (éditeur avec rendu, deux verrous) corps habillé, matériaux, liaisons des mèches, /Game/MetaHumans/MHC_Remy/BP_MHC_Remy
-Ensuite, comme Camille (VC_HEROS_NOM=Remy) : heros.py (VC_HEROS=retarget,abp), regard.py abp, pieds.py abp. Aucun changement de BP_Promeneur :
+Ensuite, comme pour le premier corps (VC_HEROS_NOM=Remy) : heros.py (VC_HEROS=retarget,abp), regard.py abp, pieds.py abp. Aucun changement de BP_Promeneur :
 le greffon VCReglages (VCPersonnage.cpp) échange la classe de l'acteur enfant selon le réglage « Personnage ».
 
     UnrealEditor.exe <projet> -RenderOffScreen -unattended -nosplash "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/remy.py"
@@ -36,7 +36,7 @@ BASE = "/Game/Passants/MH/MHC_Victor"                       # textures haute dé
 PERSO = "/Game/Remy/MHC_Remy"
 MODELE = "/Game/Remy/Modele"
 MH = "/Game/MetaHumans/MHC_Remy"
-ASSEMBLE = "/Game/Remy/Assemble"                              # assemblage à part (dossier commun compris) : rien de Camille n'est touché
+ASSEMBLE = "/Game/Remy/Assemble"                              # assemblage à part (dossier commun compris) : rien du premier personnage n'est touché
 ETAPES = [e for e in (ENV.get("VC_REMY") or "modele").split(",") if e]
 # visage : Victor (35 ans) adouci par deux autres préréglages, pour ne pas le confondre avec le passant qui a le visage de Victor
 VISAGE = ENV.get("VC_REMY_VISAGE") or "Victor:0.6,Mikel:0.25,Lorenzo:0.15"

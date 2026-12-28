@@ -669,7 +669,7 @@ class Fiches:
             genre="externe", auteur="Epic Games", url="inconnu", licence="Licence d'Epic Games pour les MetaHumans", dossier="out/vieux_carre/mh", reprise="à la main",
             mention="À relire avant toute diffusion ; fichiers sources à ne pas redistribuer.", provenance=l), id="tetes_metahuman", matiere="chair",
             note=[note, "Dimensions omises : têtes assemblées dans Unreal."])
-        l = cr.ligne("MetaHuman Creator Core Data » d'Epic Games (contenu facultatif", "Licence MetaHuman d'Epic Games", "Camille Arceneaux")
+        l = cr.ligne("MetaHuman Creator Core Data » d'Epic Games (contenu facultatif", "Licence MetaHuman d'Epic Games", "le personnage joué")
         self.ajoute("MetaHuman Creator Core Data", "personnage", ["MetaHumanCharacter/Content/Optional"], dict(
             genre="externe", auteur="Epic Games", url="inconnu", licence="Licence MetaHuman d'Epic Games", reprise="à la main",
             mention="Contenu réservé à Unreal Engine.", provenance=l), id="metahuman_core_data", matiere="chair",

@@ -1,21 +1,21 @@
-"""Vérification EN JEU du chantier M3 (regard de Camille et des passants ; voir docs/UNREAL.md, « Regard de Camille et des passants »).
+"""Vérification EN JEU du chantier M3 (regard du joueur et des passants ; voir docs/UNREAL.md, « Regard du joueur et des passants »).
 
 Jeu dans l'éditeur (deux verrous, éditeur au premier plan, Git Bash avec MSYS_NO_PATHCONV=1) :
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_regard.py"
 Variables : VC_SORTIE (défaut out/vieux_carre/unreal/captures/m3_regard), VC_PREMIER (s de shaders, 45), VC_MESURE (s par segment du profileur, 15),
 VC_SEULEMENT (défaut temps,passant,regardeur,musicien,vitrine,d4,promenade,pigeon), VC_PAS (s entre deux images d'une séquence, 0,4).
-Séquences (caméra fixe `VCCam_m3`, Camille immobile, rien n'est forcé : le greffon choisit lui-même ce qu'elle regarde) :
-  passant    Camille à 1,6 m de la ligne d'un marcheur, tournée vers sa ligne ; caméra en face d'elle, de l'autre côté de la ligne ;
-  regardeur  idem avec un marcheur de la part qui regarde Camille (VCFouleSousSysteme.est_regardeur), caméra du côté de Camille, tournée vers le marcheur qui arrive ;
-  musicien   Camille à 4 m d'un musicien, qui est à 60 degrés sur sa gauche ;
-  (caméra des séquences de Camille : devant elle, décalée de 30 degrés du côté opposé à la cible, qui est dans le cadre)
-  vitrine    Camille sur le trottoir, une vitrine de vie.json à 50 degrés devant elle ; caméra en face d'elle, puis en gros plan sur le visage ;
-  pigeon     Camille marche vers le pigeon posé le plus proche, qui s'envole à 3,8 m d'elle ;
+Séquences (caméra fixe `VCCam_m3`, le joueur immobile, rien n'est forcé : le greffon choisit lui-même ce qu'il regarde) :
+  passant    le joueur à 1,6 m de la ligne d'un marcheur, tourné vers sa ligne ; caméra en face de lui, de l'autre côté de la ligne ;
+  regardeur  idem avec un marcheur de la part qui regarde le joueur (VCFouleSousSysteme.est_regardeur), caméra du côté du joueur, tournée vers le marcheur qui arrive ;
+  musicien   le joueur à 4 m d'un musicien, qui est à 60 degrés sur sa gauche ;
+  (caméra des séquences du joueur : devant lui, décalée de 30 degrés du côté opposé à la cible, qui est dans le cadre)
+  vitrine    le joueur sur le trottoir, une vitrine de vie.json à 50 degrés devant lui ; caméra en face de lui, puis en gros plan sur le visage ;
+  pigeon     le joueur marche vers le pigeon posé le plus proche, qui s'envole à 3,8 m de lui ;
   d4         conversation d'essai (OuvrirEssai, sans modèle) avec un figurant debout : le regard M3 doit s'effacer (poids 0) pendant toute la scène
              et 3 s après ; images de la scène ;
-  promenade  Camille marche 30 s rue Bourbon : relevé des cibles choisies (genres, durées, fins) ;
-  temps      temps d'image (profileur CSV, Camille immobile rue Bourbon) : regard actif, coupé (vc.regard 0, vc.regard.passants 0), actif.
+  promenade  le joueur marche 30 s rue Bourbon : relevé des cibles choisies (genres, durées, fins) ;
+  temps      temps d'image (profileur CSV, le joueur immobile rue Bourbon) : regard actif, coupé (vc.regard 0, vc.regard.passants 0), actif.
 Écrit <sortie>/m3_<séquence>_<k>.png, m3_trace.json (état du regard à chaque image), m3_mesures.json, m3_journal.txt, et quitte l'éditeur.
 """
 import csv
@@ -86,7 +86,7 @@ def regard():
         return {"erreur": str(e)[:120]}
 
 
-def corps_camille():
+def corps_joueur():
     if "body" not in etat:
         etat["body"] = etat["face"] = None
         for cac in pion().get_components_by_class(unreal.ChildActorComponent):
@@ -97,7 +97,7 @@ def corps_camille():
                         etat["body"] = c
                     elif str(c.get_name()) == "Face":
                         etat["face"] = c
-        log("Camille :", etat["body"], etat["face"])
+        log("le joueur :", etat["body"], etat["face"])
     return etat["body"], etat["face"]
 
 
@@ -117,7 +117,7 @@ def camera(pos, vise, fov=40.0):
 
 
 def cadre(c, x, yaw, fov=60.0, dist=380.0, poids=0.4):
-    """Caméra devant Camille (tête `c`), décalée de 30 degrés du côté opposé à la cible `x`, visant entre elle et la cible : on voit son
+    """Caméra devant le joueur (tête `c`), décalée de 30 degrés du côté opposé à la cible `x`, visant entre lui et la cible : on voit son
     visage se tourner et ce qu'elle regarde dans le même cadre."""
     a0 = math.radians(yaw)
     ax = math.atan2(x.y - c.y, x.x - c.x)
@@ -176,7 +176,7 @@ def seul(a):
 
 def oeil():
     """Rotation de l'oeil gauche du visage (repère du composant) : bouge-t-il avec les courbes ?"""
-    _b, f = corps_camille()
+    _b, f = corps_joueur()
     if f is None:
         return None
     for nom in ("FACIAL_L_Eye", "FACIAL_L_EyeParallel", "FACIAL_L_Eye_none"):
@@ -220,7 +220,7 @@ def marcheur_droit(ref, condition, deja=()):
 
 
 def seq_passant(nom, regardeur):
-    """Camille à 1,6 m de la ligne d'un marcheur, 7 m devant lui, tournée vers sa ligne."""
+    """Le joueur à 1,6 m de la ligne d'un marcheur, 7 m devant lui, tourné vers sa ligne."""
     x0, y0 = pion().get_actor_location().x, pion().get_actor_location().y
     essais = []
     for essai in range(3):
@@ -238,12 +238,12 @@ def seq_passant(nom, regardeur):
         pt = sp.get_location_at_distance_along_spline((d0 + av) % L, unreal.SplineCoordinateSpace.WORLD)
         f = sp.get_direction_at_distance_along_spline((d0 + av) % L, unreal.SplineCoordinateSpace.WORLD)
         r = unreal.Vector(-f.y, f.x, 0.0)
-        # côté libre : à droite ou à gauche de la ligne, celui où Camille n'est pas dans un mur
+        # côté libre : à droite ou à gauche de la ligne, celui où le joueur n'est pas dans un mur
         for s in (1.0, -1.0):
             cx, cy = pt.x + r.x * (cote + s * 160.0), pt.y + r.y * (cote + s * 160.0)
             if libre(unreal.Vector(pt.x, pt.y, pt.z + 120), unreal.Vector(cx, cy, pt.z + 120)):
                 break
-        yaw = math.degrees(math.atan2(-r.y * s, -r.x * s))           # tournée vers la ligne
+        yaw = math.degrees(math.atan2(-r.y * s, -r.x * s))           # tourné vers la ligne
         va(cx, cy, pt.z + 100.0, yaw)
         p = pion()
         yield 0.4
@@ -251,8 +251,8 @@ def seq_passant(nom, regardeur):
         tete = unreal.Vector(pc.x, pc.y, pc.z + 55)
         fw = unreal.Vector(math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0)
         if regardeur:
-            # du côté de Camille, un peu après elle et en retrait de la ligne, tournée vers le marcheur qui arrive : son visage de face,
-            # Camille de trois quarts dos au premier plan
+            # du côté du joueur, un peu après lui et en retrait de la ligne, tourné vers le marcheur qui arrive : son visage de face,
+            # Le joueur de trois quarts dos au premier plan
             depuis = unreal.Vector(pt.x + f.x * 260 + r.x * (cote + s * 240.0), pt.y + f.y * 260 + r.y * (cote + s * 240.0), pt.z + 170)
             vise = unreal.Vector(pt.x - f.x * 250 + r.x * cote, pt.y - f.y * 250 + r.y * cote, pt.z + 150)
             camera(depuis, vise, 40.0)
@@ -261,8 +261,8 @@ def seq_passant(nom, regardeur):
             cadre(tete, unreal.Vector(pt.x - f.x * 300, pt.y - f.y * 300, pt.z + 150), yaw)
         etat["seq"] = f"{nom}{'' if essai == 0 else '_' + str(essai)}"
         mes["sequences"][etat["seq"]] = {"marcheur": a.get_actor_label(), "regardeur": bool(unreal.VCFouleSousSysteme.est_regardeur(a)),
-                                         "camille": [round(pc.x), round(pc.y), round(yaw)], "captures": []}
-        # le marcheur arrive à hauteur de Camille au bout de av / vitesse
+                                         "joueur": [round(pc.x), round(pc.y), round(yaw)], "captures": []}
+        # le marcheur arrive à hauteur du joueur au bout de av / vitesse
         v = prop(a, "Vitesse", 120.0) or 120.0
         duree = av / v + 3.5
         log(etat["seq"], ": marcheur", a.get_actor_label(), "à", round(av / v, 1), "s, regardeur", mes["sequences"][etat["seq"]]["regardeur"])
@@ -275,11 +275,11 @@ def seq_passant(nom, regardeur):
         hist = r_.get("historique") or []
         mes["sequences"][etat["seq"]]["historique"] = hist
         vu = any(a.get_name() in h and ("passant" in h) for h in hist)
-        mes["sequences"][etat["seq"]]["camille_l_a_regarde"] = vu
+        mes["sequences"][etat["seq"]]["joueur_l_a_regarde"] = vu
         mes["sequences"][etat["seq"]]["il_l_a_regardee"] = any(a.get_actor_label() in h and "la regarde" in h for h in hist)
-        log(etat["seq"], ": Camille l'a regardé", vu, "; il l'a regardée", mes["sequences"][etat["seq"]]["il_l_a_regardee"])
+        log(etat["seq"], ": le joueur l'a regardé", vu, "; il l'a regardée", mes["sequences"][etat["seq"]]["il_l_a_regardee"])
         etat["seq"] = None
-        ok = mes["sequences"][f"{nom}{'' if essai == 0 else '_' + str(essai)}"]["il_l_a_regardee" if regardeur else "camille_l_a_regarde"]
+        ok = mes["sequences"][f"{nom}{'' if essai == 0 else '_' + str(essai)}"]["il_l_a_regardee" if regardeur else "joueur_l_a_regarde"]
         if ok:
             return
         yield 1.0
@@ -303,7 +303,7 @@ def seq_musicien():
             continue
         a = cand[0]
         q = a.get_actor_location()
-        # Camille à 4 m, le musicien à 60 degrés sur sa gauche ; on essaie plusieurs directions (ligne de vue dégagée)
+        # Le joueur à 4 m, le musicien à 60 degrés sur sa gauche ; on essaie plusieurs directions (ligne de vue dégagée)
         for k in range(12):
             ang = math.radians(30 * k)
             cx, cy = q.x + 400 * math.cos(ang), q.y + 400 * math.sin(ang)
@@ -325,8 +325,8 @@ def seq_musicien():
         hist = regard().get("historique") or []
         mes["sequences"][etat["seq"]]["historique"] = hist
         vu = any("musicien" in h and "fin" not in h for h in hist[-8:])
-        mes["sequences"][etat["seq"]]["camille_l_a_regarde"] = vu
-        log(etat["seq"], ": Camille a regardé le musicien", vu)
+        mes["sequences"][etat["seq"]]["joueur_l_a_regarde"] = vu
+        log(etat["seq"], ": le joueur a regardé le musicien", vu)
         etat["seq"] = None
         if vu:
             return
@@ -365,7 +365,7 @@ def seq_vitrine():
         hist = regard().get("historique") or []
         mes["sequences"][etat["seq"]]["historique"] = hist
         vu = any(" vitrine " in h for h in hist[-8:])
-        mes["sequences"][etat["seq"]]["camille_l_a_regardee"] = vu
+        mes["sequences"][etat["seq"]]["joueur_l_a_regardee"] = vu
         log(etat["seq"], ": vitrine regardée", vu)
         etat["seq"] = None
         if vu:
@@ -374,7 +374,7 @@ def seq_vitrine():
 
 
 def seq_pigeon():
-    """Camille marche vers le pigeon posé le plus proche (il s'envole à 3,8 m d'elle) ; caméra fixe devant elle."""
+    """Le joueur marche vers le pigeon posé le plus proche (il s'envole à 3,8 m de lui) ; caméra fixe devant lui."""
     yield 1.0
     cls = unreal.load_asset("/Game/Oiseaux/BP_Pigeon").generated_class()
     p = pion().get_actor_location()
@@ -409,7 +409,7 @@ def seq_pigeon():
         mes["sequences"][etat["seq"]]["historique"] = hist
         vu = any(" oiseau " in h for h in hist[-6:])
         mes["sequences"][etat["seq"]]["envol"] = (prop(a, "Etat", 0.0) or 0.0) > 0.5
-        mes["sequences"][etat["seq"]]["camille_l_a_regarde"] = vu
+        mes["sequences"][etat["seq"]]["joueur_l_a_regarde"] = vu
         log(etat["seq"], ": envol", mes["sequences"][etat["seq"]]["envol"], "; regardé", vu)
         etat["seq"] = None
         if vu:
@@ -471,7 +471,7 @@ def seq_d4():
 
 
 def seq_promenade():
-    """Camille marche 30 s rue Bourbon (entrée simulée) : relevé des cibles."""
+    """Le joueur marche 30 s rue Bourbon (entrée simulée) : relevé des cibles."""
     va(*BOURBON, 180.0)
     vue_joueur()
     yield 2.0
@@ -550,7 +550,7 @@ def scenario():
     except Exception as e:
         log("bascule de jour impossible :", str(e)[:120])
     cmd("vc.regard.journal 1")
-    corps_camille()
+    corps_joueur()
     mes["depart"] = regard()
     log("regard au départ :", {k: v for k, v in mes["depart"].items() if k != "historique"})
     if "temps" in SEULEMENT:

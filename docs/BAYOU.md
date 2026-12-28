@@ -148,7 +148,7 @@ UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/script
 Tout est posé au démarrage par `VCRituel.cpp` (plugin VCBayou, actif dans L_Bayou seulement), d'après « propre.rituel » de la fiche du bayou ; le niveau n'est pas modifié. `vc.rite 0` cache le rite (mesure du coût).
 - **Horaire** : 19 h 30 à 5 h, avec fondu (feu, bougies, puis les participants un à un). De jour : cendres, bougies éteintes, craie à demi effacée, personne.
 - **Participants** : passants MetaHuman reteints en blanc, jupes, foulards et ceintures fixés aux os ; 12 danseurs en ronde décalée, 3 tambourinaires, la mambo.
-- **Approche** : à moins de 13 m, les tambours se taisent et les têtes se tournent vers Camille ; le rite reprend si elle s'éloigne (plus de 19 m) ou reste immobile une vingtaine de secondes.
+- **Approche** : à moins de 13 m, les tambours se taisent et les têtes se tournent vers le joueur ; le rite reprend s'il s'éloigne (plus de 19 m) ou reste immobile une vingtaine de secondes.
 - Vues de contrôle : `23_rite_*` à `33_rite_alerte` dans `Data/bayou/vues.json` ; captures dans `out/bayou/ue/essais/rite*`.
 - **Coût mesuré** (1920 x 1080, RTX de la machine, `vc.rite 1` contre `vc.rite 0`) : 1,1 à 1,6 ms de carte graphique (9,5 à 10,5 ms au total) ; les plantes ajoutées autour de l'îlot ne sont pas comptées.
 - **Matières** : sur Unreal, l'import FBX retourne l'axe V des UV (les matériaux du vent et des flammes en tiennent compte).

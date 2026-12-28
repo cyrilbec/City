@@ -176,8 +176,8 @@ private:
 	TMap<int32, int32> EtatsBetes;
 	bool bDialogue = false;
 
-	// pas de Camille
-	FPieds PiedsCamille;
+	// pas du joueur
+	FPieds PiedsJoueur;
 	FName DernierSol;
 
 	TSharedPtr<FStreamableHandle> Chargement;

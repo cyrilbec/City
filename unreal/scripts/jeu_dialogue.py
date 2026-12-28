@@ -1,7 +1,7 @@
 """Vérification EN JEU du dialogue (greffon VCDialogue, dialogue.dll ; voir docs/UNREAL.md, « Dialogue en jeu »).
 
 Jeu dans l'éditeur : le promeneur est posé rue Bourbon, devant un passant étiqueté VC_Dialogue (de préférence un figurant debout, seul) ;
-la touche E est envoyée à Slate comme le clavier (repli : appel direct si elle n'arrive pas), puis deux répliques de Camille sont tapées
+la touche E est envoyée à Slate comme le clavier (repli : appel direct si elle n'arrive pas), puis deux répliques du joueur sont tapées
 caractère par caractère dans la ligne de saisie et validées par Entrée ; « fin » ferme la conversation. Captures de la vue AVEC l'interface
 (CaptureEcran du sous-système : invite, saisie, « … », sous-titres, fermeture) et journal JSON (temps de chargement du modèle et de chaque
 réponse, mémoire graphique par nvidia-smi, fiche du passant, textes, sauvegarde écrite).
@@ -114,7 +114,7 @@ def choisir():
 
 
 def place_devant(a):
-    """Camille à 1,4 m devant le passant (son avant est +X de l'acteur ou de son Corps), tournée vers lui."""
+    """Le joueur à 1,4 m devant le passant (son avant est +X de l'acteur ou de son Corps), tournée vers lui."""
     p = pieds(a)
     corps = None
     for c in a.get_components_by_class(unreal.SceneComponent):
@@ -175,7 +175,7 @@ def tick_interne(dt):
                 return
             e["acteur"] = a
             cap = place_devant(a)
-            J["passant"] = {"acteur": a.get_name(), "etiquettes": [str(t) for t in a.tags], "position": str(pieds(a)), "cap_camille": round(cap, 1)}
+            J["passant"] = {"acteur": a.get_name(), "etiquettes": [str(t) for t in a.tags], "position": str(pieds(a)), "cap_joueur": round(cap, 1)}
             log("passant choisi :", a.get_name(), J["passant"]["etiquettes"])
             suite("approche")
     elif ph == "approche":
@@ -251,7 +251,7 @@ def tick_interne(dt):
             capture("calcul")
         if s.get_nombre_de_tours() > e["tours"]:
             t = s.get_dernier_tour()
-            rep = {"camille": REPLIQUES[e["i"]], "replique_vue": s.get_derniere_replique(), "texte": t.texte, "emotion": t.emotion, "geste": t.geste,
+            rep = {"joueur": REPLIQUES[e["i"]], "replique_vue": s.get_derniere_replique(), "texte": t.texte, "emotion": t.emotion, "geste": t.geste,
                    "jugement": t.jugement, "confiance": [t.confiance_avant, t.confiance_apres], "fin": bool(t.fin), "nouveaux_faits": list(t.nouveaux_faits),
                    "calcul_s": round(t.duree, 2), "attente_jeu_s": round(now - e["t_rep"], 2), "gpu": gpu()}
             J["repliques"].append(rep)

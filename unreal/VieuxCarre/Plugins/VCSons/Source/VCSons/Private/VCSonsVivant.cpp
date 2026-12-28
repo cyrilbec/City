@@ -315,7 +315,7 @@ void UVCSonsSousSysteme::MajPortes(const FVector& Oreille)
 
 void UVCSonsSousSysteme::MajVivant(const FVector& Oreille, float Dt)
 {
-	// ---- dialogue avec Camille : l'ambiance s'efface un peu
+	// ---- dialogue avec le joueur : l'ambiance s'efface un peu
 	bDialogue = false;
 	if (UGameInstance* G = GetWorld()->GetGameInstance())
 	{
@@ -419,7 +419,7 @@ void UVCSonsSousSysteme::MajVivant(const FVector& Oreille, float Dt)
 			const int32 Vol = static_cast<int32>(Nombre(O, TEXT("pigeons_en_vol"), 0));
 			if (Vol >= PigeonsEnVol + 2 && Temps - DernierEnvol > 4.0)
 			{
-				// la grappe la plus proche : c'est elle que Camille vient de lever
+				// la grappe la plus proche : c'est elle que le joueur vient de lever
 				const FSource* S = nullptr;
 				double D = FMath::Square(2500.0);
 				for (const FSource& X : Sources)
@@ -463,7 +463,7 @@ void UVCSonsSousSysteme::MajVivant(const FVector& Oreille, float Dt)
 		}
 		else
 		{
-			// sans VCAnimaux : envol quand Camille passe à moins de 3 m d'une grappe
+			// sans VCAnimaux : envol quand le joueur passe à moins de 3 m d'une grappe
 			const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 			if (const APawn* Perso = PC ? PC->GetPawn() : nullptr)
 			{
@@ -535,7 +535,7 @@ void UVCSonsSousSysteme::MajPas(float Dt)
 	const double Vit = C->GetVelocity().Size2D();
 	const FVector L = C->GetActorLocation();
 	const double Sol = L.Z - (C->GetCapsuleComponent() ? C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 90.f);
-	if (!Pose(PiedsCamille, C->GetMesh(), Os, Sol, Vit, Dt)) return;
+	if (!Pose(PiedsJoueur, C->GetMesh(), Os, Sol, Vit, Dt)) return;
 	DernierSol = SolSous(FVector(L.X, L.Y, Sol), C);
 	if (!NbVariantes(DernierSol)) return;
 	const bool bTalons = CVarSonsTalons.GetValueOnGameThread() != 0;

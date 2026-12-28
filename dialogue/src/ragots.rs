@@ -1,13 +1,13 @@
-//! Ragots : ce que Camille a fait chez l'un finit par se savoir chez les autres.
+//! Ragots : ce que le joueur a fait chez l'un finit par se savoir chez les autres.
 //!
-//! Un ragot part d'un constat du moteur (elle a été blessante, elle a su plaire, elle pose
+//! Un ragot part d'un constat du moteur (il a été blessant, il a su plaire, il pose
 //! beaucoup de questions), jamais d'un texte du modèle : il est vrai. Il est rangé dans
 //! `quartier.json`, à côté des mémoires. Un personnage l'apprend un jour plus tard s'il partage
 //! un cercle avec celui qui le raconte (même rue, même place, la cathédrale), trois jours plus
 //! tard une fois sur trois sinon. Les touristes, sans cercle, n'en racontent ni n'en entendent.
 //!
-//! Le même fichier garde les **aperçus** : le jeu signale qu'un personnage a vu Camille passer
-//! sans lui parler (`apercevoir`) ; il pourra le lui dire (« je vous ai vue ce matin sur la place »).
+//! Le même fichier garde les **aperçus** : le jeu signale qu'un personnage a vu le joueur passer
+//! sans lui parler (`apercevoir`) ; il pourra le lui dire (« je vous ai vu ce matin sur la place »).
 
 use crate::fiche::Fiche;
 use serde::{Deserialize, Serialize};
@@ -17,12 +17,12 @@ use std::path::Path;
 pub struct Quartier {
     #[serde(default)]
     pub ragots: Vec<Ragot>,
-    /// Par personnage, les fois où il a vu Camille sans lui parler (les plus récentes).
+    /// Par personnage, les fois où il a vu le joueur sans lui parler (les plus récentes).
     #[serde(default)]
     pub vues: std::collections::BTreeMap<String, Vec<Apercu>>,
 }
 
-/// Camille vue de loin.
+/// Le joueur vu de loin.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Apercu {
     pub jour: u32,
@@ -31,7 +31,7 @@ pub struct Apercu {
     #[serde(default)]
     pub heure: String,
     pub lieu: String,
-    /// Ce qu'elle faisait (« photographiait la façade »), ou vide.
+    /// Ce qu'il faisait (« regardait la façade »), ou vide.
     #[serde(default)]
     pub quoi: String,
 }
@@ -41,7 +41,7 @@ pub const APERCUS_GARDES: usize = 3;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Ragot {
-    /// « hippolyte/blessante » : un personnage ne répand chaque sorte de ragot qu'une fois.
+    /// « hippolyte/blessant » : un personnage ne répand chaque sorte de ragot qu'une fois.
     pub id: String,
     /// Jour de jeu où c'est arrivé.
     pub jour: u32,
@@ -50,7 +50,7 @@ pub struct Ragot {
     pub source: String,
     #[serde(default)]
     pub cercles: Vec<String>,
-    /// « Alix, le gardien du jardin, raconte qu'une Française… »
+    /// « Alix, le gardien du jardin, raconte qu'un vieux Cadien… »
     pub texte: String,
     /// Effet sur la confiance de qui l'apprend (une fois).
     #[serde(default)]
@@ -59,7 +59,7 @@ pub struct Ragot {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Sorte {
-    Blessante,
+    Blessant,
     Eloge,
     Questions,
 }
@@ -85,7 +85,7 @@ impl Quartier {
         }
     }
 
-    /// Note que `personnage` a vu Camille : `situation` dit où et quand, `quoi` ce qu'elle faisait.
+    /// Note que `personnage` a vu le joueur : `situation` dit où et quand, `quoi` ce qu'il faisait.
     pub fn apercevoir(&mut self, personnage: &str, situation: &crate::Situation, quoi: &str) {
         let v = self.vues.entry(personnage.to_string()).or_default();
         v.push(Apercu {
@@ -118,9 +118,9 @@ pub fn ragot(fiche: &Fiche, sorte: Sorte, jour: u32, libelle: &str) -> Option<Ra
     };
     let lui = if fiche.femme { "elle" } else { "lui" };
     let (nom, texte, effet) = match sorte {
-        Sorte::Blessante => ("blessante", format!("{qui} raconte qu'une Française, qui pose des questions dans le quartier, a été désagréable avec {lui}."), -1),
-        Sorte::Eloge => ("eloge", format!("{qui} dit beaucoup de bien d'une Française de passage : polie, attentive, qui sait écouter."), 1),
-        Sorte::Questions => ("questions", format!("{qui} dit qu'une Française pose beaucoup de questions dans le quartier."), 0),
+        Sorte::Blessant => ("blessant", format!("{qui} raconte qu'un vieux Cadien, qui pose des questions dans le quartier, a été désagréable avec {lui}."), -1),
+        Sorte::Eloge => ("eloge", format!("{qui} dit beaucoup de bien d'un vieux Cadien de passage : poli, attentif, qui sait écouter."), 1),
+        Sorte::Questions => ("questions", format!("{qui} dit qu'un vieux Cadien pose beaucoup de questions dans le quartier."), 0),
     };
     Some(Ragot {
         id: format!("{}/{nom}", fiche.id),
@@ -158,7 +158,7 @@ mod tests {
     #[test]
     fn le_ragot_court_dans_le_cercle() {
         let h = temoin();
-        let r = ragot(&h, Sorte::Blessante, 2, "mardi").unwrap();
+        let r = ragot(&h, Sorte::Blessant, 2, "mardi").unwrap();
         assert!(r.texte.starts_with("Alix, le gardien"));
         let mut voisin = fiche_passant(7, "regarder", Some("peintre"));
         voisin.cercles = vec!["place_jackson".into()];
@@ -169,7 +169,7 @@ mod tests {
 
     #[test]
     fn hors_du_cercle_plus_tard_et_pas_partout() {
-        let r = ragot(&temoin(), Sorte::Blessante, 1, "lundi").unwrap();
+        let r = ragot(&temoin(), Sorte::Blessant, 1, "lundi").unwrap();
         let mut ont_su = 0;
         for g in 0..900 {
             let mut f = fiche_passant(g, "porte", Some("habitant"));
@@ -184,8 +184,8 @@ mod tests {
     fn les_touristes_n_en_savent_rien() {
         let t = fiche_passant(42, "regarder", Some("touriste"));
         assert!(t.cercles.is_empty());
-        assert!(ragot(&t, Sorte::Blessante, 1, "lundi").is_none());
-        let r = ragot(&temoin(), Sorte::Blessante, 1, "lundi").unwrap();
+        assert!(ragot(&t, Sorte::Blessant, 1, "lundi").is_none());
+        let r = ragot(&temoin(), Sorte::Blessant, 1, "lundi").unwrap();
         assert!(!entendu(&t, &r, 10));
     }
 

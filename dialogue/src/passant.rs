@@ -107,7 +107,7 @@ const PRENOMS_H: &[&str] = &[
     "Gérard", "Duc", "Ray", "Jacques", "Kevin", "Terrence", "Luis", "Pierre", "Walter", "Brandon",
 ];
 const NOMS: &[&str] = &[
-    "Broussard", "Landry", "Guidry", "LeBlanc", "Hebert", "Thibodeaux", "Robichaux", "Fontenot", "Batiste",
+    "Broussard", "Landry", "Guidry", "LeBlanc", "Hebert", "Thériot", "Robichaux", "Fontenot", "Batiste",
     "Johnson", "Williams", "Nguyen", "Boudreaux", "Melançon", "Duplantier", "Charbonnet", "Jackson", "Miller",
     "Castillo", "Arnaud", "Picou", "Sonnier", "Washington", "Babineaux",
 ];
@@ -148,14 +148,14 @@ fn exemples(profil: Profil, ville: Option<&str>) -> Vec<String> {
         Cocher => "« Montez, je vous conte le quartier. »",
         Livreur => "« Je suis en retard, là. »",
         Commercant => "« Entrez, regarder coûte rien. »",
-        Etudiant => "« Rue Frenchmen ce soir, trust me. »",
+        Etudiant => "« Il y a bal ce soir, trust me. »",
         Retraite => "« Dans le temps, cher… »",
     });
     v.into_iter().map(String::from).collect()
 }
 
 const QUARTIERS: &[&str] = &[
-    "le Marigny", "le Tremé", "Bywater", "le Vieux Carré même", "Mid-City", "Algiers, de l'autre côté du fleuve",
+    "le Marigny", "le Tremé", "le Neuvième Ward", "le Vieux Carré même", "Mid-City", "Algiers, de l'autre côté du fleuve",
     "le Garden District", "Gentilly", "le Septième (le « 7th Ward »)",
 ];
 /// Humeur du moment (le caractère, lui, vient des axes ci-dessous).
@@ -182,20 +182,19 @@ const DETAILS: &[&str] = &[
 /// par `foule.py`) → ce que la fiche en dit.
 fn objet_vu(objet: &str) -> Option<&'static str> {
     Some(match objet {
-        "lunettes" => "Porte des lunettes de soleil.",
-        "dos" => "Porte un sac à dos.",
+        "lunettes" => "Porte des lunettes fumées.",
+        "dos" => "Porte un sac sur le dos.",
         "paille" => "Porte un chapeau de paille.",
         "casquette" => "Porte une casquette.",
         "feutre" => "Porte un chapeau de feutre.",
         "cabas_toile" => "Porte un cabas de toile, de retour du marché.",
         o if o.starts_with("sac_") => "Porte un sac de courses.",
-        "telephone" => "A son téléphone à la main.",
         "trompette" => "Joue de la trompette.",
         "saxophone" => "Joue du saxophone.",
         "soubassophone" => "Joue du soubassophone, le gros cuivre des fanfares, porté sur l'épaule.",
         "trombone" => "Joue du trombone à coulisse.",
         "grosse_caisse" => "Bat la grosse caisse et la cymbale dans la fanfare.",
-        "micro" => "Chante au micro.",
+        "micro" => "Chante dans un porte-voix.",
         "tambour" => "Joue de la caisse claire.",
         "guitare" => "Joue de la guitare.",
         "palette" | "pinceau" => "Tient sa palette et ses pinceaux, devant son chevalet.",
@@ -254,49 +253,49 @@ type Axe = &'static [(&'static str, &'static str, &'static str)];
 
 const AXES: &[Axe] = &[
     &[
-        ("Bavard[|e] : une question en appelle dix, [il|elle] raconte volontiers sa vie.", "Camille l'écoute raconter sans l'interrompre.", "Camille lui coupe la parole."),
-        ("Taiseu[x|se] : répond en peu de mots et va droit au but.", "Camille va droit au but.", "Camille l'oblige à parler longtemps."),
+        ("Bavard[|e] : une question en appelle dix, [il|elle] raconte volontiers sa vie.", "L'homme l'écoute raconter sans l'interrompre.", "L'homme lui coupe la parole."),
+        ("Taiseu[x|se] : répond en peu de mots et va droit au but.", "L'homme va droit au but.", "L'homme l'oblige à parler longtemps."),
         ("Parle quand on lui parle, sans plus.", "", ""),
     ],
     &[
-        ("Chaleureu[x|se] avec tout le monde, inconnus compris.", "Camille sourit et prend le temps.", "Camille est froide ou pressée."),
-        ("Poli[|e] mais distant[|e] avec les inconnus.", "Camille reste polie et discrète.", "Camille est trop familière."),
-        ("Bourru[|e] au premier abord, [il|elle] se radoucit vite si on reste aimable.", "Camille ne se laisse pas démonter par sa mauvaise humeur.", "Camille se vexe ou lui fait la leçon."),
+        ("Chaleureu[x|se] avec tout le monde, inconnus compris.", "L'homme sourit et prend le temps.", "L'homme est froide ou pressée."),
+        ("Poli[|e] mais distant[|e] avec les inconnus.", "L'homme reste polie et discrète.", "L'homme est trop familière."),
+        ("Bourru[|e] au premier abord, [il|elle] se radoucit vite si on reste aimable.", "L'homme ne se laisse pas démonter par sa mauvaise humeur.", "L'homme se vexe ou lui fait la leçon."),
     ],
     &[
-        ("Humour pince-sans-rire.", "Camille saisit ses plaisanteries.", ""),
-        ("Farceu[r|se], [il|elle] taquine volontiers.", "Camille joue le jeu de ses taquineries.", "Camille prend tout au sérieux."),
-        ("Rit facilement, de tout et [de lui|d'elle]-même.", "Camille rit avec [lui|elle].", ""),
-        ("Sérieu[x|se], ne plaisante guère.", "", "Camille se moque de quelque chose."),
+        ("Humour pince-sans-rire.", "L'homme saisit ses plaisanteries.", ""),
+        ("Farceu[r|se], [il|elle] taquine volontiers.", "L'homme joue le jeu de ses taquineries.", "L'homme prend tout au sérieux."),
+        ("Rit facilement, de tout et [de lui|d'elle]-même.", "L'homme rit avec [lui|elle].", ""),
+        ("Sérieu[x|se], ne plaisante guère.", "", "L'homme se moque de quelque chose."),
     ],
     &[
-        ("Curieu[x|se] des autres : pose des questions en retour.", "Camille lui parle d'elle, d'où elle vient, de son métier.", "Camille élude toutes ses questions."),
-        ("Peu curieu[x|se] : ce que font les autres ne [le|la] regarde pas.", "", "Camille lui demande de se mêler de ce qui ne [le|la] regarde pas."),
-        ("Adore les potins du quartier.", "Camille l'écoute raconter les potins.", ""),
+        ("Curieu[x|se] des autres : pose des questions en retour.", "L'homme lui parle de lui, d'où il vient, de son métier.", "L'homme élude toutes ses questions."),
+        ("Peu curieu[x|se] : ce que font les autres ne [le|la] regarde pas.", "", "L'homme lui demande de se mêler de ce qui ne [le|la] regarde pas."),
+        ("Adore les potins du quartier.", "L'homme l'écoute raconter les potins.", ""),
     ],
     &[
-        ("Fait confiance facilement.", "", "Camille lui ment."),
-        ("Méfiant[|e] envers les inconnus qui posent des questions.", "Camille dit franchement qui elle est et ce qu'elle fait.", "Camille pose des questions sans dire pourquoi."),
-        ("Prudent[|e] avec les gens d'ailleurs, puis fidèle une fois en confiance.", "Camille revient [le|la] voir.", "Camille [le|la] traite comme un guide touristique."),
+        ("Fait confiance facilement.", "", "L'homme lui ment."),
+        ("Méfiant[|e] envers les inconnus qui posent des questions.", "L'homme dit franchement qui il est et ce qu'il fait.", "L'homme pose des questions sans dire pourquoi."),
+        ("Prudent[|e] avec les gens d'ailleurs, puis fidèle une fois en confiance.", "L'homme revient [le|la] voir.", "L'homme [le|la] traite comme un guide touristique."),
     ],
 ];
 
 const HISTOIRES: &[Trait] = &[
-    local("A vécu l'ouragan Katrina en 2005 : [il|elle] a tout perdu et a mis des années à revenir dans le quartier.", 38, 200),
-    local("A vu l'ouragan Katrina enfant ; [il|elle] se souvient de l'eau dans la rue et de l'école fermée des mois.", 27, 37),
+    local("A vécu l'ouragan de 1915 : [il|elle] a tout perdu et a mis des années à revenir dans le quartier.", 29, 200),
+    local("A vu l'ouragan de 1915 enfant ; [il|elle] se souvient de l'eau dans la rue et de l'école fermée des semaines.", 16, 28),
     local("A été docker sur le port avant que le travail ne s'en aille.", 58, 200),
     local("A passé vingt ans à Houston pour le travail, puis est revenu[|e] : « on ne vit qu'icitte ».", 48, 200),
     local("Sa grand-mère ne lui parlait qu'en français ; [il|elle] l'a appris avec elle, sur la galerie.", 0, 200),
     local("A joué de la trompette dans une fanfare de lycée et n'a jamais tout à fait arrêté.", 0, 200),
-    local("A tenu une petite cantine de po-boys qui a fermé pendant l'épidémie de 2020.", 40, 200),
+    local("A tenu une petite cantine qui a fermé pendant la grippe de 1918.", 40, 200),
     local("A grandi dans une famille de huit enfants ; [il|elle] connaît tout le monde par un cousin.", 0, 200),
     local("S'est marié[|e] à la cathédrale, un samedi de juin, sous l'orage.", 30, 200),
     local("Défile chaque année au carnaval avec la même krewe depuis l'adolescence.", 0, 200),
-    local("Parle encore cadien avec sa mère au téléphone, chaque dimanche.", 25, 200),
+    local("Parle encore cadien avec sa mère, chaque dimanche.", 25, 200),
     local("A travaillé trente ans dans le même hôtel de la rue Royale, dont [il|elle] connaît tous les secrets.", 55, 200),
     etudiant("Étudie l'architecture et dessine les galeries de fer forgé dans un carnet."),
     etudiant("Étudie la musique ; joue du saxophone le soir avec des amis."),
-    etudiant("Travaille le soir dans un bar de la rue Frenchmen pour payer ses études."),
+    etudiant("Travaille le soir dans une salle de bal de la rue Frenchmen pour payer ses études."),
     etudiant("Vient d'un petit village du bayou ; c'est sa première année en ville."),
     touriste("Fête un anniversaire important pendant ce voyage.", 25, 200),
     touriste("En voyage de noces.", 22, 40),
@@ -320,16 +319,16 @@ const FAMILLES: &[Trait] = &[
 ];
 
 const SOUCIS: &[Trait] = &[
-    local("Son loyer vient encore d'augmenter : les locations aux touristes font monter les prix.", 0, 200),
+    local("Son loyer vient encore d'augmenter : le propriétaire veut vendre.", 0, 200),
     local("L'ouragan annoncé pour la fin de la semaine l'inquiète : faut-il barricader les fenêtres ?", 0, 200),
     local("Sa mère est à l'hôpital ; [il|elle] y passe tous les soirs.", 30, 70),
-    tous("Les Saints jouent dimanche et [il|elle] ne parle que de ça."),
+    tous("Les Pelicans jouent dimanche et [il|elle] ne parle que de ça."),
     local("Cherche discrètement un autre travail.", 20, 60),
     Trait("A un rendez-vous galant ce soir et ne sait pas quoi mettre.", Qui::Tous, 18, 45),
-    local("La climatisation de son appartement est en panne depuis une semaine.", 0, 200),
+    local("La glacière de son logement fuit depuis une semaine.", 0, 200),
     Trait("Son dos [le|la] fait souffrir depuis l'hiver.", Qui::Tous, 50, 200),
-    touriste("A oublié sa crème solaire : les coups de soleil [le|la] piquent déjà.", 0, 200),
-    touriste("Son vol de retour risque d'être annulé à cause de l'orage annoncé.", 0, 200),
+    touriste("A oublié son chapeau : les coups de soleil [le|la] piquent déjà.", 0, 200),
+    touriste("Son train de retour risque d'être annulé à cause de l'orage annoncé.", 0, 200),
     touriste("Ne sait pas où dîner ce soir et demande conseil à tout le monde.", 0, 200),
     touriste("A trop marché avec des chaussures neuves : ses pieds [le|la] font souffrir.", 0, 200),
     etudiant("A un examen lundi et n'a encore rien révisé."),
@@ -352,8 +351,8 @@ const DESTINATIONS: &[Trait] = &[
 /// Ce qui arrive à un passant tel jour de la semaine (la moitié des jours, rien de notable).
 const NOUVELLES: &[Trait] = &[
     tous("A mal dormi à cause de la chaleur."),
-    tous("A reçu une bonne nouvelle de sa famille au téléphone."),
-    tous("A trouvé un billet de vingt dollars par terre ce matin."),
+    tous("A reçu une bonne nouvelle de sa famille par lettre."),
+    tous("A trouvé un billet d'un dollar par terre ce matin."),
     tous("A suivi la fanfare de la place pendant un bon moment."),
     tous("A mangé trop de beignets au petit déjeuner."),
     local("S'est disputé[|e] avec un voisin pour une histoire de poubelles.", 0, 200),
@@ -380,11 +379,11 @@ const OPINIONS: &[Trait] = &[
     local("Trouve que la ville répare tout trop tard, à commencer par les trottoirs.", 0, 200),
     local("Connaît de vue le sacristain de la cathédrale : bougon, mais brave.", 30, 200),
     touriste("Trouve la chaleur insupportable, mais la musique merveilleuse.", 0, 200),
-    touriste("Trouve la ville plus belle encore que sur les photos.", 0, 200),
+    touriste("Trouve la ville plus belle encore que sur les cartes postales.", 0, 200),
     touriste("Est déçu[|e] par la rue Bourbon, trop bruyante à son goût.", 0, 200),
     touriste("Trouve les gens d'ici plus aimables que partout ailleurs.", 0, 200),
     touriste("Trouve qu'on mange beaucoup trop bien, et beaucoup trop.", 0, 200),
-    tous("Pense qu'il va pleuvoir avant ce soir, quoi qu'en dise la météo."),
+    tous("Pense qu'il va pleuvoir avant ce soir, quoi qu'en dise le journal."),
 ];
 
 const TICS: &[Trait] = &[
@@ -541,14 +540,14 @@ impl Apparence {
         use Profil::*;
         match debut {
             "Police" => (Some(("Polici[er|ère] en patrouille dans le Vieux Carré.", Habitant)), Some("En uniforme de police.")),
-            "Security" => (Some(("Agent de sécurité à l'entrée d'un bar de la rue Bourbon.", Habitant)), Some("En uniforme d'agent de sécurité.")),
+            "Security" => (Some(("Gardien à l'entrée d'une salle de la rue Bourbon.", Habitant)), Some("En uniforme de gardien.")),
             "Construction" => (Some(("Ouvri[er|ère] sur le chantier d'une maison du quartier.", Habitant)), Some("En tenue de chantier, casque à la main.")),
             "Gardener" => (Some(("Jardini[er|ère] qui entretient les cours du quartier.", Habitant)), Some("En tenue de jardinier.")),
             "Chef" => (Some(("Cuisini[er|ère] d'un restaurant du quartier, en pause.", Habitant)), Some("En veste de cuisine.")),
             "Delivery" => (Some(("", Livreur)), Some("En tenue de livreur.")),
             "Business" => (None, Some("En tenue de bureau, chaussures de ville.")),
             "Party" => (None, Some("Habillé[|e] pour sortir le soir.")),
-            "Sports" => (None, Some("En tenue de sport, essoufflé[|e] : court le long du fleuve.")),
+            "Sports" => (None, Some("En tenue de sport, essoufflé[|e] : sort d'une partie de balle.")),
             _ => (None, None),
         }
     }
@@ -693,9 +692,9 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
     personnalite.extend(c.opinions.iter().cloned());
     personnalite.push(format!("En ce moment : {humeur}. La chaleur, l'heure et le temps qu'il fait jouent sur son humeur."));
     let brievete = match c.bavard {
-        Some(true) => "Même avec une inconnue qui l'aborde dans la rue, se laisse aller à raconter, en phrases courtes.",
-        Some(false) => "Répond en très peu de mots : Camille est une inconnue qui l'aborde dans la rue.",
-        None => "Répond brièvement : Camille est une inconnue qui l'aborde dans la rue.",
+        Some(true) => "Même avec un inconnu qui l'aborde dans la rue, se laisse aller à raconter, en phrases courtes.",
+        Some(false) => "Répond en très peu de mots : cet homme est un inconnu qui l'aborde dans la rue.",
+        None => "Répond brièvement : cet homme est un inconnu qui l'aborde dans la rue.",
     };
     let mut quotidien = Vec::new();
     if let Some(tenue) = tenue {
@@ -707,9 +706,9 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
         "Son souci au début de la semaine : {} (la suite, jour après jour, est dans « Aujourd'hui » et « Depuis votre dernière rencontre »).",
         minuscule(&c.souci)
     ));
-    let mut monte = vec![format!("Camille est aimable, s'intéresse à {}.", if femme { "elle" } else { "lui" })];
+    let mut monte = vec![format!("L'homme est aimable, s'intéresse à {}.", if femme { "elle" } else { "lui" })];
     monte.extend(c.monte);
-    let mut baisse = vec!["Camille est insistante ou impolie.".to_string()];
+    let mut baisse = vec!["L'homme est insistant ou impoli.".to_string()];
     baisse.extend(c.baisse);
 
     // Sa journée, sa semaine et ses envies : tirages à part, la suite des autres ne bouge pas.
@@ -755,7 +754,7 @@ pub fn fiche_passant_vu(graine: u64, activite: &str, profil: Option<&str>, appar
         jours,
         envies,
         connaissances: Vec::new(),
-        sait_de_camille: Vec::new(),
+        sait_du_joueur: Vec::new(),
     }
 }
 
@@ -764,13 +763,13 @@ const SUITES: &[(&str, [&str; 3])] = &[
     ("loyer", ["A écrit à son propriétaire pour le loyer ; pas de réponse.", "Le propriétaire veut bien attendre un mois : un peu de répit.", "A visité un appartement moins cher, loin du quartier, et n'arrive pas à se décider."]),
     ("ouragan", ["A acheté des planches pour barricader les fenêtres.", "La météo dit que l'ouragan pourrait passer au large ; [il|elle] n'y croit qu'à moitié.", "La tempête arrive : tout est barricadé chez [lui|elle]."]),
     ("mère est à l'hôpital", ["Sa mère a passé une mauvaise nuit à l'hôpital ; [il|elle] n'a presque pas dormi.", "Les médecins sont plus confiants : sa mère va mieux.", "Sa mère est sortie de l'hôpital ; [il|elle] respire enfin."]),
-    ("Saints", ["A trouvé des places pour le match de dimanche.", "Le meilleur joueur des Saints est blessé : quelle catastrophe.", "Ne pense plus qu'au match de dimanche."]),
-    ("autre travail", ["A envoyé trois candidatures en cachette.", "A un entretien d'embauche demain et n'en dort pas.", "L'entretien s'est bien passé : on doit [le|la] rappeler."]),
-    ("rendez-vous galant", ["Le rendez-vous s'est bien passé : [il|elle] sourit tout seul[|e].", "Attend un message qui ne vient pas.", "Le message est arrivé : un deuxième rendez-vous samedi."]),
-    ("climatisation", ["Le réparateur n'est pas venu pour la climatisation.", "Dort chez un ami à cause de la chaleur.", "La climatisation remarche enfin."]),
+    ("Pelicans", ["A trouvé des places pour le match de dimanche.", "Le meilleur lanceur des Pelicans est blessé : quelle catastrophe.", "Ne pense plus qu'au match de dimanche."]),
+    ("autre travail", ["A écrit à trois patrons en cachette.", "Doit voir un patron demain et n'en dort pas.", "La visite s'est bien passée : on doit [le|la] rappeler."]),
+    ("rendez-vous galant", ["Le rendez-vous s'est bien passé : [il|elle] sourit tout seul[|e].", "Attend un mot qui ne vient pas.", "Le mot est arrivé : un deuxième rendez-vous samedi."]),
+    ("glacière", ["Le marchand de glace n'est pas passé.", "Dort sur la galerie à cause de la chaleur.", "La glacière est réparée."]),
     ("Son dos", ["Son dos va un peu mieux grâce à une pommade de sa voisine.", "S'est bloqué le dos en portant des courses.", "A enfin pris rendez-vous chez le médecin pour son dos."]),
-    ("crème solaire", ["A racheté de la crème solaire, trop tard : ça pèle.", "Ses coups de soleil [le|la] brûlent moins.", "Ne sort plus sans chapeau."]),
-    ("vol de retour", ["La compagnie dit que le vol de retour est maintenu, pour l'instant.", "Le vol de retour est avancé d'un jour à cause de la tempête.", "Fait ses valises en catastrophe."]),
+    ("oublié son chapeau", ["A frotté ses coups de soleil au vinaigre, trop tard : ça pèle.", "Ses coups de soleil [le|la] brûlent moins.", "Ne sort plus sans chapeau."]),
+    ("train de retour", ["La gare dit que le train de retour est maintenu, pour l'instant.", "Le train de retour est avancé d'un jour à cause de la tempête.", "Fait ses valises en catastrophe."]),
     ("où dîner", ["A dîné dans un piège à touristes et le regrette.", "Un serveur lui a conseillé un restaurant de gombo : une merveille.", "Cherche déjà où dîner demain."]),
     ("chaussures neuves", ["A acheté des pansements à la pharmacie pour ses pieds.", "A racheté des sandales.", "Ses pieds vont mieux."]),
     ("examen", ["A ouvert ses cours pour la première fois.", "A révisé toute la nuit avec des amis, ou presque.", "Panique : l'examen approche et rien n'est su."]),
@@ -820,15 +819,15 @@ fn vie(graine: u64, profil: Profil, activite: &str, age: u32, femme: bool, souci
         .collect();
 
     let envies: &[&str] = match profil {
-        Touriste => &["Trouver un bon endroit pour dîner ce soir, loin des pièges à touristes.", "Savoir où écouter du vrai jazz ce soir.", "Qu'on [le|la] prenne en photo sur la place Jackson."],
-        Habitant | Retraite => &["Savoir ce qu'une Française vient faire dans le quartier.", "Parler de l'ouragan annoncé avec qui voudra l'écouter.", "Trouver quelqu'un pour l'aider à monter un meuble chez [lui|elle]."],
+        Touriste => &["Trouver un bon endroit pour dîner ce soir, loin des pièges à touristes.", "Savoir où écouter du vrai jazz ce soir.", "Se faire tirer le portrait sur la place Jackson."],
+        Habitant | Retraite => &["Savoir d'où sort ce vieux avec son ballot de fourrures.", "Parler de l'ouragan annoncé avec qui voudra l'écouter.", "Trouver quelqu'un pour l'aider à monter un meuble chez [lui|elle]."],
         Serveur => &["Que des clients s'installent enfin à sa terrasse.", "Finir son service à l'heure."],
         Musicien => &["Un pourboire dans l'étui, ou au moins qu'on écoute un morceau jusqu'au bout.", "Trouver une salle où jouer ce week-end."],
         Peintre => &["Vendre une toile : le mois a été maigre.", "Qu'on regarde ses tableaux pour de vrai, pas en passant."],
         Cocher => &["Trouver des clients pour une promenade en calèche.", "Que la chaleur ne fatigue pas trop sa mule."],
         Livreur => &["Finir sa tournée avant l'orage."],
         Commercant => &["Faire entrer quelqu'un dans sa boutique."],
-        Etudiant => &["Trouver une fête pour ce soir.", "Pratiquer son français avec quelqu'un de France."],
+        Etudiant => &["Trouver une fête pour ce soir.", "Pratiquer son français avec quelqu'un qui le parle depuis toujours."],
     };
     (journee, jours, vec![a(tirage(2).un(envies))])
 }
@@ -926,7 +925,7 @@ mod tests {
             let bio = f.biographie.join(" ") + &f.personnalite.join(" ") + &f.quotidien.join(" ");
             let touriste = f.role.starts_with("Touriste");
             if touriste {
-                for local in ["Katrina", "sacristain", "loyer", "krewe", "« Ben… »"] {
+                for local in ["ouragan de 1915", "sacristain", "loyer", "krewe", "« Ben… »"] {
                     assert!(!bio.contains(local) && !f.facon_de_parler.join(" ").contains(local), "{} (touriste) : {local}", f.nom);
                 }
             }

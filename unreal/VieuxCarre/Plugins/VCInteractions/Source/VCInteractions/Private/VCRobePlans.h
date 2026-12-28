@@ -1,4 +1,4 @@
-// Banc de contrôle de la tenue de Camille : avec -VCRobePlans=<dossier>, des gros plans sous quatre angles à intervalle régulier, pendant n'importe quel essai.
+// Banc de contrôle de la tenue du joueur : avec -VCRobePlans=<dossier>, des gros plans sous quatre angles à intervalle régulier, pendant n'importe quel essai.
 // -VCRobeDebut=<s> (14), -VCRobePeriode=<s> (1), -VCRobeFin=<s> (0 : jamais, sinon quitte à cette heure).
 // -VCRobeParcours="x,y,z,cap" : depuis ce point dégagé, joue repos, marche, course, arrêt, demi-tour, sauts et roulade, les photographie, puis quitte.
 // Aucun effet sans l'option.

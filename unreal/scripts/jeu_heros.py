@@ -1,4 +1,4 @@
-"""Vérification EN JEU de Camille (héroïne MetaHuman de heros.py) : captures de face, de profil, de trois-quarts dos, en marche, en course, à l'arrêt, au demi-tour,
+"""Vérification EN JEU du joueur (héroïne MetaHuman de heros.py) : captures de face, de profil, de trois-quarts dos, en marche, en course, à l'arrêt, au demi-tour,
 sur les marches du portail, et mesures de ses pieds (glissement, écart au sol par rapport au mannequin masqué qui joue ABP_Promeneur).
 ÉCRIT SANS UNREAL (phase 1), JAMAIS LANCÉ : à corriger lors de la phase 2. Même principe que jeu_deplacement.py (jeu dans l'éditeur ; deux verrous, voir docs/UNREAL.md) :
 
@@ -6,7 +6,7 @@ sur les marches du portail, et mesures de ses pieds (glissement, écart au sol p
         -nosplash -NoLoadingScreen "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_heros.py"
 
 Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures) : `heros_<nom><ETIQ>.png`, `heros_mesures<ETIQ>.json` (composants trouvés, glissement, écarts), `heros_trace<ETIQ>.json`.
-Variables : VC_PERSO (0 Camille, 1 Rémy), VC_PREMIER (s d'attente des shaders, 60), VC_ETIQ, VC_NUIT=1 (touche N après le chargement : tout le parcours de nuit), VC_SEGMENTS (liste), VC_SORTIE.
+Variables : VC_PERSO (0 le joueur, 1 Rémy), VC_PREMIER (s d'attente des shaders, 60), VC_ETIQ, VC_NUIT=1 (touche N après le chargement : tout le parcours de nuit), VC_SEGMENTS (liste), VC_SORTIE.
 Les paires « a » / « b » d'un même nom sont prises à 0,15 s d'écart pour voir bouger cheveux et tissu (arrêt brusque, demi-tour, course).
 """
 import ctypes
@@ -138,7 +138,7 @@ def touche(vk):
     user32.keybd_event(vk, 0, 2, 0)
 
 
-def camille(p):
+def joueur(p):
     """(acteur enfant, composant Body, composant Face) ou None."""
     if "cac" not in etat["info"]:
         cac = None
@@ -165,12 +165,12 @@ def camille(p):
             "groom": [str(c.get_name()) for c in a.get_components_by_class(unreal.GroomComponent)] if hasattr(unreal, "GroomComponent") else None,
             "anim_class_corps": str(smc["Body"].get_editor_property("anim_class")) if "Body" in smc else None,
         }
-        log("Camille :", json.dumps(etat["info"]["composants"]))
+        log("le joueur :", json.dumps(etat["info"]["composants"]))
     return a, etat["info"]["body"], etat["info"]["face"]
 
 
 def tete(p):
-    c = camille(p)
+    c = joueur(p)
     if c and c[1] is not None:
         return c[1].get_socket_location("head")
     return p.get_actor_location() + unreal.Vector(0, 0, 60)
@@ -245,7 +245,7 @@ def enregistre(nom_seg):
     mesh = p.get_editor_property("mesh")
     for nom, os_ in (("m_fl", "foot_l"), ("m_fr", "foot_r"), ("m_pel", "pelvis")):
         ligne[nom] = pt(mesh.get_socket_location(os_))            # mannequin masqué (anime ABP_Promeneur)
-    c = camille(p)
+    c = joueur(p)
     if c and c[1] is not None:
         for nom, os_ in (("c_fl", "foot_l"), ("c_fr", "foot_r"), ("c_pel", "pelvis"), ("c_tete", "head"), ("c_bl", "ball_l"), ("c_br", "ball_r"),
                          ("c_gl", "calf_l"), ("c_gr", "calf_r")):
@@ -292,7 +292,7 @@ def tick_interne(dt):
             p = pion()
             p.set_actor_location_and_rotation(unreal.Vector(*DEPART), unreal.Rotator(0, 0, -90.0), False, True)
             unreal.GameplayStatics.get_player_controller(monde(), 0).set_control_rotation(unreal.Rotator(0, -8, -90.0))
-            camille(p)
+            joueur(p)
             suite("chargement")
     elif ph == "chargement":
         if now - e["t"] > 40:
@@ -437,10 +437,10 @@ def analyse(tr):
         s = [l for l in tr if l["seg"] == seg and "c_fl" in l]
         if len(s) < 8:
             continue
-        r = {"glissement_camille_pied_gauche": glissement(s, "c_fl"), "glissement_mannequin_pied_gauche": glissement(s, "m_fl")}
+        r = {"glissement_joueur_pied_gauche": glissement(s, "c_fl"), "glissement_mannequin_pied_gauche": glissement(s, "m_fl")}
         r["ecart_hauteur_pieds_cm"] = {"moyen": round(sum((l["c_fl"][2] + l["c_fr"][2] - l["m_fl"][2] - l["m_fr"][2]) / 2 for l in s) / len(s), 2),
                                        "max_abs": round(max(abs((l["c_fl"][2] + l["c_fr"][2] - l["m_fl"][2] - l["m_fr"][2]) / 2) for l in s), 2)}
-        r["saut_max_bassin_camille_cm"] = round(max(abs(b["c_pel"][2] - a["c_pel"][2]) for a, b in zip(s, s[1:])), 2)
+        r["saut_max_bassin_joueur_cm"] = round(max(abs(b["c_pel"][2] - a["c_pel"][2]) for a, b in zip(s, s[1:])), 2)
         r["ecart_bassin_cm"] = round(max(math.dist(l["c_pel"], l["m_pel"]) for l in s), 1)
         res[seg] = r
     return res

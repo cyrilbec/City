@@ -78,11 +78,6 @@ namespace
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }
 	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : W && W->GetName().Contains(TEXT("L_RouteFleuve")) ? 3 : W && W->GetName().Contains(TEXT("L_Montagne")) ? 4 : 0; }
 	bool SurLaCarte(const UWorld* W, int32 Carte) { return Carte == 5 ? VCZones::GrandeCarte(W) : Carte == CarteDe(W); }
-	bool HerosHomme()
-	{
-		const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("vc.personnage"));
-		return V && V->GetInt() == 1;
-	}
 	const int32 NLIEUX = UE_ARRAY_COUNT(LIEUX);
 
 	/** Plans lents autour de la place Jackson : tout reste dans les cases déjà chargées. */
@@ -135,7 +130,7 @@ void UVCMenuSousSysteme::SurCarte(UWorld* W)
 {
 	if (bAutreCarte && W && W->IsGameWorld())
 	{
-		Depuis = FPlatformTime::Seconds();          // Tick repart dès que Camille est là
+		Depuis = FPlatformTime::Seconds();          // Tick repart dès que le joueur est là
 		return;
 	}
 	if (Etat != EEtat::Attente || !W || !W->IsGameWorld())
@@ -338,7 +333,7 @@ FString UVCMenuSousSysteme::Aide(int32 E) const
 {
 	switch (E)
 	{
-	case Commencer: return IndexLieu >= 0 ? FString::Printf(TEXT("%s. %s"), LIEUX[IndexLieu].Nom, LIEUX[IndexLieu].Aide) : FString(HerosHomme() ? TEXT("Retrouver Rémy là où il est.") : TEXT("Retrouver Camille là où elle est."));
+	case Commencer: return IndexLieu >= 0 ? FString::Printf(TEXT("%s. %s"), LIEUX[IndexLieu].Nom, LIEUX[IndexLieu].Aide) : FString(TEXT("Retrouver Rémy là où il est."));
 	case Lieu: return IndexLieu >= 0 ? LIEUX[IndexLieu].Aide : TEXT("Choisir un autre lieu du quartier.");
 	case Moment: return TEXT("Le jour, ou le soir à la lueur des lanternes à gaz.");
 	case Temps: { const UVCMeteoSousSysteme* X = Meteo(); return X && X->Nombre() ? X->Aide(X->GetChoix()) : FString(TEXT("Indisponible.")); }
@@ -642,7 +637,7 @@ bool UVCMenuSousSysteme::Tick(float Dt)
 
 namespace
 {
-	/** Essai : pose Camille face à la personne la plus proche à qui l'on peut parler, pour voir « E Parler » en promenade. */
+	/** Essai : pose le joueur face à la personne la plus proche à qui l'on peut parler, pour voir « E Parler » en promenade. */
 	void ApprocherPersonne(ACharacter* C)
 	{
 		if (!C) { return; }
@@ -662,7 +657,7 @@ namespace
 		const FVector But(Q.X - D.X * 150.0, Q.Y - D.Y * 150.0, C->GetActorLocation().Z + 10.0);
 		const bool bOk = C->TeleportTo(But, D.Rotation(), false, true);
 		if (AController* PC = C->GetController()) { PC->SetControlRotation(D.Rotation()); }
-		UE_LOG(LogVCMenu, Display, TEXT("essai : Camille devant %s, qui était à %.0f cm, posée %d"), *Proche->GetName(), Min, bOk ? 1 : 0);
+		UE_LOG(LogVCMenu, Display, TEXT("essai : le joueur devant %s, qui était à %.0f cm, posé %d"), *Proche->GetName(), Min, bOk ? 1 : 0);
 	}
 }
 

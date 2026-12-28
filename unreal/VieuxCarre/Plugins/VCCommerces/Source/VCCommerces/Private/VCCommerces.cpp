@@ -37,7 +37,7 @@ static TAutoConsoleVariable<float> CVarRayon(TEXT("vc.commerces.rayon"), 1500.f,
 
 static FAutoConsoleCommandWithWorld CmdEtat(TEXT("vc.commerces.etat"), TEXT("Intérieurs présents"), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* W)
 	{ if (const UVCCommercesSousSysteme* S = W ? W->GetSubsystem<UVCCommercesSousSysteme>() : nullptr) S->Etat(); }));
-static FAutoConsoleCommandWithWorld CmdEssai(TEXT("vc.commerces.essai"), TEXT("Une capsule de la taille de Camille franchit-elle les portes des intérieurs présents ?"), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* W)
+static FAutoConsoleCommandWithWorld CmdEssai(TEXT("vc.commerces.essai"), TEXT("Une capsule de la taille du joueur franchit-elle les portes des intérieurs présents ?"), FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* W)
 	{ if (UVCCommercesSousSysteme* S = W ? W->GetSubsystem<UVCCommercesSousSysteme>() : nullptr) S->Essai(); }));
 
 bool UVCCommercesSousSysteme::ShouldCreateSubsystem(UObject* Outer) const

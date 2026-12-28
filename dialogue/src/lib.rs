@@ -5,8 +5,8 @@
 //! `personnages/<id>.json` ; aucune n'est écrite pour l'instant) : biographie, personnalité, façon de parler, et des faits
 //! débloqués par des conditions (indices trouvés, confiance). Le modèle ne reçoit
 //! que les faits débloqués, et sa grammaire de réponse n'en autorise pas d'autres.
-//! Chacun se souvient de Camille (constats sûrs, impressions vérifiées, portrait)
-//! et apprend par les ragots ce qu'elle a fait chez les autres.
+//! Chacun se souvient du joueur (constats sûrs, impressions vérifiées, portrait)
+//! et apprend par les ragots ce qu'il a fait chez les autres.
 
 pub mod etat;
 pub mod ffi;

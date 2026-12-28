@@ -1,4 +1,4 @@
-// Lecteur de pose de Camille pendant un saut, une chute ou un franchissement : deux animations fondues l'une dans l'autre, temps conduits par
+// Lecteur de pose du joueur pendant un saut, une chute ou un franchissement : deux animations fondues l'une dans l'autre, temps conduits par
 // VCInteractions (le lecteur ordinaire à une animation passe de l'une à l'autre d'un coup).
 #pragma once
 

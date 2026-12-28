@@ -52,7 +52,7 @@ def _p(*clips, **k):
 
 
 # programmes de clips : c clip (null : garde le sien), p poids, d durée (s), haut : bras d'un autre clip posés par-dessus (assis), cale : au pas de la musique
-# tete : où va le regard (rue, voisins, scene, libre) ; salut : clip joué une fois quand Camille passe
+# tete : où va le regard (rue, voisins, scene, libre) ; salut : clip joué une fois quand le joueur passe
 PROGRAMMES = {
     "accoude": _p(("accoude_balcon_1", 5, (14, 42)), ("accoude_balcon_2", 4, (14, 42)), ("regarde_telephone", .6, (15, 30)), tete="rue", salut="salue_balcon"),
     "accoude_deux": _p(("accoude_balcon_1", 4, (14, 30)), ("accoude_balcon_2", 4, (14, 30)), ("montre_du_doigt", .5, (6, 8)), tete="voisins_rue", salut="salue_balcon"),

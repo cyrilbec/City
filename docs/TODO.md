@@ -214,4 +214,5 @@ Décisions attendues de l'utilisateur : Camille peut-elle mourir (reprise à un 
 
 - [x] moteur d'histoires (`VCHistoires`) retiré le 26/12, avec l'entrée « Histoires » du menu, le carnet et l'étape « course » ; menu et cinq zones rouverts sans plantage.
 - [x] textes, outils, dialogues écrits et personnages des anciennes histoires supprimés le 28/12.
-- [ ] dialogue libre (`dialogue/`, `consignes` de `moteur.rs` et envies des passants) : le cadre est encore contemporain (une Française, Camille, fin août) ; à refaire pour l'époque d'Abel avant de s'en servir dans l'histoire.
+- [x] dialogue libre (`dialogue/`) passé au cadre d'Abel (1926) ; nom de l'ancienne héroïne retiré du jeu, des scripts et des documents, Rémy joué par défaut (28/12). `dialogue.dll` à recompiler avec les greffons ; voix du joueur à produire.
+- [ ] second lot, après accord : assets Unreal qui portent encore son nom (`/Game/Camille`, `MHC_Camille`, `PA_CamillePhysique`, composant « Camille » de `BP_Promeneur`, modèle de robe du catalogue). Rémy dépend de `/Game/Camille` (`ABP_Remy`, `RTG_Manny_Remy`, `IK_Remy`, `IK_Manny_Remy`) : les déplacer avant toute suppression.

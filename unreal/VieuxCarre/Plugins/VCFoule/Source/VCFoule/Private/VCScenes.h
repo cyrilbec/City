@@ -24,7 +24,7 @@ struct FVCScenesVue
 {
 	FVector Oeil = FVector::ZeroVector, Pion = FVector::ZeroVector;
 	bool bPion = false, bNuit = false;
-	const AActor* Parle = nullptr;                                       // celui à qui Camille parle (VCDialogue le tourne et le fait parler : on ne le touche plus)
+	const AActor* Parle = nullptr;                                       // celui à qui le joueur parle (VCDialogue le tourne et le fait parler : on ne le touche plus)
 	TFunction<bool(const FVector2D&, double&)> DansLeChamp;
 	TFunction<void(USkeletalMeshComponent*, float)> Fondu;              // avant de changer de clip
 	TFunction<void(USkeletalMeshComponent*)> Garde;                     // garde la pose relevée d'une image à l'autre (pour le fondu)

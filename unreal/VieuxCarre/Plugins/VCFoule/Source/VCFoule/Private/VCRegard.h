@@ -1,6 +1,6 @@
-// Regard (chantier M3, voir docs/UNREAL.md, « Regard de Camille et des passants »).
+// Regard (chantier M3, voir docs/UNREAL.md, « Regard du joueur et des passants »).
 //
-// Camille : à chaque image, une cible est choisie parmi ce qui l'entoure (passants proches qui la croisent, musiciens, vitrines, étals et
+// Le joueur : à chaque image, une cible est choisie parmi ce qui l'entoure (passants proches qui la croisent, musiciens, vitrines, étals et
 // menus de vie.json, calèches, pigeon qui s'envole), avec une priorité, une durée (1 à 3 s), un repos avant la suivante, une mémoire des
 // cibles déjà regardées et un trace de visibilité au choix puis toutes les 0,5 s (pas de regard à travers un mur). Les yeux partent
 // d'abord (ressort rapide), la tête suit (±70 degrés de lacet), le buste ne s'y met qu'au-delà de 45 degrés. Les rotations (repère du
@@ -9,7 +9,7 @@
 // CTRL_expressions_eyeLook* du corps MetaHuman, que le visage recopie (comme la mise en scène D4). Rien pendant une conversation (D4 commande
 // alors son regard) ni quelques secondes après.
 //
-// Passants : une petite part des marcheurs (empreinte du nom < vc.regard.part) qui croisent Camille de près, face à elle, tournent la tête
+// Passants : une petite part des marcheurs (empreinte du nom < vc.regard.part) qui croisent le joueur de près, face à lui, tournent la tête
 // et les yeux vers elle 0,8 à 1,6 s, une fois par rencontre ; au plus 3 à la fois. Rotation des os du cou, de la tête et des yeux
 // (squelette Rocketbox) ajoutée à la pose finale (OnBoneTransformsFinalized), seulement le temps du coup d'oeil : aucun coût pour les autres.
 #pragma once
@@ -65,18 +65,18 @@ public:
 	void Tick(UWorld* W, float Dt, const TArray<FVCRegardPersonne>& Marcheurs, const TArray<FVCRegardObjet>& Musiciens, const TArray<FVCRegardObjet>& Caleches, double T0 = 0.0);
 	FString Etat() const;
 	void RemiseAZero();
-	/** Vrai si ce marcheur fait partie de la part qui regarde Camille (empreinte du nom). */
+	/** Vrai si ce marcheur fait partie de la part qui regarde le joueur (empreinte du nom). */
 	static bool EstRegardeur(const AActor* A);
-	/** Vrai si vc.regard vaut 1, ou s'il reste quelque chose à ramener au repos (tête de Camille, coups d'œil des passants). */
+	/** Vrai si vc.regard vaut 1, ou s'il reste quelque chose à ramener au repos (tête du joueur, coups d'œil des passants). */
 	bool AFaire() const;
 	/** (M7) Vitrine ou étal (Data/regard_cibles.json, genre 0 ou 1) le plus proche de P à moins de Rayon cm, P étant devant elle ; faux sinon. */
 	bool VitrineProche(const FVector2D& P, double Rayon, FVector& OutPos, FVector2D& OutN);
 	static int32 OsRBPublic(const USkeletalMeshComponent* M, const TCHAR* Nom) { return OsRB(M, Nom); }
-	/** (M7) Acteur que Camille regarde en ce moment (nul si ce n'est pas une personne). */
+	/** (M7) Acteur que le joueur regarde en ce moment (nul si ce n'est pas une personne). */
 	const AActor* CibleActeur() const;
-	/** (M7) Saluts depuis la dernière remise à zéro : hochements de tête, signes de la main, regards rendus par Camille. */
+	/** (M7) Saluts depuis la dernière remise à zéro : hochements de tête, signes de la main, regards rendus par le joueur. */
 	int64 NbHochements = 0, NbSignes = 0, NbRegardsMutuels = 0;
-	/** (lot 3) Marcheurs qui croisent Camille de près, face à elle (même filtre que les coups d'oeil, sans tirer qui regarde), une fois par rencontre ;
+	/** (lot 3) Marcheurs qui croisent le joueur de près, face à lui (même filtre que les coups d'oeil, sans tirer qui regarde), une fois par rencontre ;
 	 *  regards croisés comptés parce qu'elle lui faisait face (sans l'avoir choisi pour cible). */
 	int64 NbCroisements = 0, NbMutuelsFace = 0;
 	TArray<FString> Saluts;              // derniers saluts (essais)
@@ -106,7 +106,7 @@ private:
 		float Lacet = 0.f, LacetV = 0.f, Tangage = 0.f, TangageV = 0.f;
 		FVector Vise = FVector::ZeroVector;
 		FTransform Inv = FTransform::Identity;   // inverse du repère du composant (fil du jeu, au moment du calcul)
-		// (M7) salut quand Camille le regarde aussi : 0 aucun, 1 hochement de tête, 2 signe de la main (clip wave_0x, bras seul)
+		// (M7) salut quand le joueur le regarde aussi : 0 aucun, 1 hochement de tête, 2 signe de la main (clip wave_0x, bras seul)
 		uint8 Salut = 0;
 		bool bSalutFait = false;
 		bool bMutuelFace = false;                 // (lot 3) le regard croisé vient de ce qu'elle lui fait face
@@ -126,9 +126,9 @@ private:
 	bool bClipsSalutLus = false;
 	void ChargerClipsSalut();
 	void Saluer(FCoup& C, float Dt, bool bMutuel);
-	float HocheCamilleT = -100.f;             // s depuis le début du hochement que Camille rend (négatif : à venir ; -100 : aucun)
+	float HocheJoueurT = -100.f;             // s depuis le début du hochement que le joueur rend (négatif : à venir ; -100 : aucun)
 
-	bool TrouverCamille(UWorld* W);
+	bool TrouverJoueur(UWorld* W);
 	void ChargerPoints();
 	bool EnConversation(UWorld* W);
 	FVector PointDe(const FCible& C) const;
@@ -141,7 +141,7 @@ private:
 	void LacherPassant(FCoup& C);
 	static int32 OsRB(const USkeletalMeshComponent* M, const TCHAR* Nom);
 
-	// Camille
+	// Le joueur
 	TWeakObjectPtr<AActor> Pion;
 	TWeakObjectPtr<AActor> Enfant;
 	TWeakObjectPtr<USkeletalMeshComponent> Corps;

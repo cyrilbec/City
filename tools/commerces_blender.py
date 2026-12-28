@@ -1738,7 +1738,7 @@ class Salle:
                 a, (py, pz) = math.radians(rot), {"app_canape0": (.70, .93), "app_canape2": (.70, .70)}[nom]
                 self.pose(f"vie_plaid{r.randrange(2)}", x + .5 * math.cos(a) - py * math.sin(a), y + .5 * math.sin(a) + py * math.cos(a), z + pz, a)
 
-    # -------- vie : clients, vendeur au travail, sièges et lampes que Camille peut utiliser (touche F)
+    # -------- vie : clients, vendeur au travail, sièges et lampes que le joueur peut utiliser (touche F)
     REGARDE = (("com_mur_livres", .42, .0), ("com_table_livres", .36, .3), ("com_rayon", .45, .2), ("com_mur_masques", .8, .3), ("com_pochettes", .6, .3), ("com_bac_vinyles", .34, .3), ("com_tableau", 1.25, .25), ("com_vitrine_gateaux", .5, .3),
                ("com_commode", .5, .2), ("com_vaisselier", .6, .2), ("com_gradins_fleurs", .5, .3), ("com_table_chapeaux", .42, .2), ("com_etabli_fleurs", .45, .2), ("com_socle", .7, .0), ("com_comptoir", .42, .1), ("seaux_fleurs", .5, .2))
     ATTENTES = ("idle_neutral_01", "idle_neutral_02", "idle_look_around_02", "idle_waiting_01", "gestic_thoughtful_01")
@@ -1754,7 +1754,7 @@ class Salle:
         """Clients posés devant ce qu'ils regardent, à une place qu'on atteint en marchant ; chacun compte comme un obstacle : s'il ferme un passage, il s'en va."""
         r, g = random.Random(self.v * 31 + 9), self.genre
         for o in self.obj:
-            # canapés exclus : la table basse gêne l'approche, Camille n'arrive pas à s'y asseoir (essai 739 du 23/12)
+            # canapés exclus : la table basse gêne l'approche, le joueur n'arrive pas à s'y asseoir (essai 739 du 23/12)
             for px, py, h in self.ASSISES.get(o[0], ()) if SOIGNES and "canape" not in o[0] else ():
                 x, y = self.monde(o, px, py)
                 self.sieges.append([round(x, 3), round(y, 3), o[3], o[4], h, "banc" in o[0]])

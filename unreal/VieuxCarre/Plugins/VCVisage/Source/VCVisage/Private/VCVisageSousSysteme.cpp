@@ -222,7 +222,7 @@ void UVCVisageSousSysteme::ToutLacher()
 	Visages.Reset();
 }
 
-// ------------------------------------------------------------------ dialogue avec Camille
+// ------------------------------------------------------------------ dialogue avec le joueur
 
 void UVCVisageSousSysteme::LireDialogue(float Dt)
 {
@@ -293,12 +293,12 @@ void UVCVisageSousSysteme::Tick(float Dt)
 	{
 		ProchainRecensement = Horloge + 4.0;
 		Recenser();
-		CorpsCamille.Reset();
+		CorpsJoueur.Reset();
 		if (const APawn* P = PC->GetPawn())
 		{
 			TArray<USkeletalMeshComponent*> L;
 			P->GetComponents(L);
-			for (USkeletalMeshComponent* M : L) if (M->GetBoneIndex(TEXT("head")) != INDEX_NONE) { CorpsCamille = M; break; }
+			for (USkeletalMeshComponent* M : L) if (M->GetBoneIndex(TEXT("head")) != INDEX_NONE) { CorpsJoueur = M; break; }
 		}
 	}
 	if (Horloge >= ProchainChoix)
@@ -307,9 +307,9 @@ void UVCVisageSousSysteme::Tick(float Dt)
 		Choisir(Camera, Portee);
 	}
 	LireDialogue(Dt);
-	FVector TeteCamille = Camera;
-	const bool bCamille = CorpsCamille.IsValid();
-	if (bCamille) TeteCamille = CorpsCamille->GetBoneLocation(TEXT("head"));
+	FVector TeteJoueur = Camera;
+	const bool bJoueur = CorpsJoueur.IsValid();
+	if (bJoueur) TeteJoueur = CorpsJoueur->GetBoneLocation(TEXT("head"));
 	for (auto It = Visages.CreateIterator(); It; ++It)
 	{
 		FVisage& V = It.Value();
@@ -319,7 +319,7 @@ void UVCVisageSousSysteme::Tick(float Dt)
 			It.RemoveCurrent();
 			continue;
 		}
-		Avancer(V, FMath::Min(Dt, 0.1f), TeteCamille, bCamille);
+		Avancer(V, FMath::Min(Dt, 0.1f), TeteJoueur, bJoueur);
 	}
 	// temps de l'image : ce passage, plus les poses écrites depuis le précédent
 	const double Ms = (FPlatformTime::Seconds() - T0 + TempsPose) * 1000.0;
@@ -329,7 +329,7 @@ void UVCVisageSousSysteme::Tick(float Dt)
 	MsMax = FMath::Max(MsMax, (float)Ms);
 }
 
-void UVCVisageSousSysteme::Avancer(FVisage& V, float Dt, const FVector& TeteCamille, bool bCamille)
+void UVCVisageSousSysteme::Avancer(FVisage& V, float Dt, const FVector& TeteJoueur, bool bJoueur)
 {
 	USkeletalMeshComponent* M = V.Mesh.Get();
 	V.Poids = FMath::FInterpConstantTo(V.Poids, V.bVoulu ? 1.f : 0.f, Dt, 4.f);
@@ -338,15 +338,15 @@ void UVCVisageSousSysteme::Avancer(FVisage& V, float Dt, const FVector& TeteCami
 	V.Vitesse = Lisse(V.Vitesse, (float)FVector2D::Distance(Ici, V.PosPrec) / FMath::Max(Dt, 1e-3f), Dt, .3f);
 	V.PosPrec = Ici;
 
-	// Camille et lui se regardent-ils ? (la tête tournée vers elle, de près) ; main levée au-dessus de l'épaule : il salue
+	// Le joueur et lui se regardent-ils ? (la tête tournée vers lui, de près) ; main levée au-dessus de l'épaule : il salue
 	bool bVersElle = false, bMain = false;
 	const TArray<FTransform>& CS = M->GetComponentSpaceTransforms();
 	const int32 OT = V.G->Os[OTete];
-	if (bCamille && OT < CS.Num())
+	if (bJoueur && OT < CS.Num())
 	{
 		const FTransform CT = M->GetComponentTransform();
 		const FTransform K = V.G->InvTete * CS[OT] * CT;
-		const FVector Avant = K.TransformVectorNoScale(FVector(0, 1, 0)), Vers = TeteCamille - CT.TransformPosition(CS[OT].GetLocation());
+		const FVector Avant = K.TransformVectorNoScale(FVector(0, 1, 0)), Vers = TeteJoueur - CT.TransformPosition(CS[OT].GetLocation());
 		const double D = Vers.Size();
 		bVersElle = D > 40.0 && D < 480.0 && FVector::DotProduct(Avant.GetSafeNormal2D(), Vers.GetSafeNormal2D()) > .955;
 	}
@@ -374,7 +374,7 @@ void UVCVisageSousSysteme::Avancer(FVisage& V, float Dt, const FVector& TeteCami
 		FMemory::Memcpy(V.Depart, V.C, sizeof(V.C));
 		V.Fondu = .3f;
 	}
-	// pendant une conversation avec Camille, ses lèvres ne bougent que lorsqu'il parle, quel que soit son clip
+	// pendant une conversation avec le joueur, ses lèvres ne bougent que lorsqu'il parle, quel que soit son clip
 	const bool bTemps = Clip && !bInter;
 	V.TPiste += Dt;
 	V.PoidsParole = Lisse(V.PoidsParole, !bInter || Horloge < FinParole ? 1.f : 0.f, Dt, .09f);
@@ -402,7 +402,7 @@ void UVCVisageSousSysteme::Avancer(FVisage& V, float Dt, const FVector& TeteCami
 	V.SourireCible = bInter ? SourireDialogue : (bVersElle && V.Mutuel > .35f && (bPart || bMain)) ? (bMain ? .8f : .5f) : FMath::Max(V.Humeur, 0.f);
 	V.Sourire = Lisse(V.Sourire, V.SourireCible, Dt, V.SourireCible > V.Sourire ? .22f : .6f);
 
-	// yeux : petites saccades de fixation, écart plus grand de temps en temps ; vers Camille, le regard tient mieux
+	// yeux : petites saccades de fixation, écart plus grand de temps en temps ; vers le joueur, le regard tient mieux
 	V.ProchaineSaccade -= Dt;
 	V.ProchainEcart -= Dt;
 	float Saut = 0.f;
@@ -527,7 +527,7 @@ void UVCVisageSousSysteme::Poser(TWeakObjectPtr<USkeletalMeshComponent> Cle)
 		const int32 I = G.Os[O];
 		if (I != INDEX_NONE && I < N) CS[I] = G.Repos[O] * D * K;
 	};
-	// interlocuteur de Camille : les déplacements que VCDialogue ajoute (sourire, sourcils) sont gardés
+	// interlocuteur du joueur : les déplacements que VCDialogue ajoute (sourire, sourcils) sont gardés
 	auto Recu = [&](int32 O)
 	{
 		const int32 I = G.Os[O];

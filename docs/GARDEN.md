@@ -1,6 +1,6 @@
 # Garden District praticable (M38)
 
-Niveau à part, `/Game/Garden/L_GardenDistrict`, accessible depuis le menu (six lieux « Garden District ») avec Camille ou Rémy. Maisons inventées ; les photos de `references/garden_district` ne servent qu'à juger.
+Niveau à part, `/Game/Garden/L_GardenDistrict`, accessible depuis le menu (six lieux « Garden District ») avec le joueur ou Rémy. Maisons inventées ; les photos de `references/garden_district` ne servent qu'à juger.
 
 ## Chaîne
 

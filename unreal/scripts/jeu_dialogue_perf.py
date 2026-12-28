@@ -4,15 +4,15 @@
 Jeu dans l'éditeur (deux verrous, éditeur au premier plan, Git Bash avec MSYS_NO_PATHCONV=1) :
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_dialogue_perf.py"
-Scénario « reel » de jeu_scene.py : le policier de la rue Bourbon (sinon une personne debout), Camille à 3,8 m, face à lui, touche E, deux
+Scénario « reel » de jeu_scene.py : le policier de la rue Bourbon (sinon une personne debout), le joueur à 3,8 m, face à lui, touche E, deux
 répliques tapées au clavier simulé. Fenêtres de mesure (temps de trame de chaque image du jeu, hors images où le script lui-même travaille) :
-  base_avant   30 s, sans conversation, Camille et la caméra à la place du départ, le policier immobile
+  base_avant   30 s, sans conversation, le joueur et la caméra à la place du départ, le policier immobile
   chargement   ouverture de la conversation jusqu'à la fiche (modèle chargé)
   preparation  calcul d'avance de la fiche et des consignes, pendant que le joueur « tape »
   repos        20 s conversation ouverte, rien à calculer (témoin : même caméra de scène, même interface)
   calcul_1, calcul_2   de l'envoi de la réplique à la réponse affichée
   fermeture    souvenir calculé à la fermeture
-  base_apres   30 s, sans conversation, Camille là où elle s'est arrêtée
+  base_apres   30 s, sans conversation, le joueur là où il s'est arrêté
 L'éditeur se limite à 8 images/s quand sa fenêtre n'est pas au premier plan (session verrouillée, autre fenêtre) : lancer avec
 -unattended, qui supprime cette limitation (UEditorEngine::ShouldThrottleCPUUsage) sans rien écrire dans les réglages de l'éditeur.
 Variables : VC_SORTIE (défaut out/vieux_carre/unreal/captures/dialogue_gemma), VC_PREMIER (shaders, 45 s), VC_REPLIQUES (séparées par « | »),
@@ -239,7 +239,7 @@ def libre(depart, arrivee):
         return True
 
 
-def placer_camille(a, distance=380.0):
+def placer_joueur(a, distance=380.0):
     p = pieds(a)
     meilleur = None
     for k in range(16):
@@ -288,8 +288,8 @@ def scenario():
         etat["fin"] = True
         return
     J["personne"] = {"acteur": a.get_name(), "etiquettes": [str(t) for t in a.tags], "position": str(pieds(a))}
-    x, y, cap = placer_camille(a, 380.0)
-    J["depart_camille"] = {"x": x, "y": y, "cap": cap}
+    x, y, cap = placer_joueur(a, 380.0)
+    J["depart_joueur"] = {"x": x, "y": y, "cap": cap}
     s = ss()
     s.bloquer_clavier(TEMOIN)
     # le policier reste en place pendant la mesure de départ (même cadrage) ; son pas est rendu juste avant E
@@ -433,7 +433,7 @@ def scenario():
             yield 0.1
         fermer_fenetre()
         t = s.get_dernier_tour()
-        J["repliques"].append({"camille": r, "occupe_a_l_envoi": occupe_avant, "attente_totale_s": round(time.time() - t_env, 2), "calcul_s": round(t.duree, 2),
+        J["repliques"].append({"joueur": r, "occupe_a_l_envoi": occupe_avant, "attente_totale_s": round(time.time() - t_env, 2), "calcul_s": round(t.duree, 2),
                                "premier_mot_s": round(s.get_delai_premier_mot(), 2), "texte": t.texte, "emotion": t.emotion, "geste": t.geste,
                                "fin": bool(t.fin), "partiel": journal})
         log("réponse", k + 1, "attente", J["repliques"][-1]["attente_totale_s"], "s ; premier mot", J["repliques"][-1]["premier_mot_s"], "s :", t.texte)
@@ -456,7 +456,7 @@ def scenario():
             yield 0.25
         fermer_fenetre()
         J["fermeture_s"] = round(time.time() - t_f, 1)
-    # attente de la fin de la scène (Camille et le policier se relâchent), puis mesure de base d'après
+    # attente de la fin de la scène (le joueur et le policier se relâchent), puis mesure de base d'après
     while s.est_occupe():
         yield 0.5
     yield 6.0

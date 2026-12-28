@@ -2,12 +2,12 @@
 //!
 //!   cargo run --release --bin console -- [--fiche F|nom | --passant GRAINE [--activite A] [--profil P] [--apparence JSON]]
 //!       [--jour lundi] [--jour-de-jeu 1] [--heure "17 h"] [--lieu sacristie] [--meteo "..."] [--indices a,b]
-//!       [--camille "trempée par l'orage"] [--modele fichier.gguf] [--gpu 999] [--fils 4] [--neuf] [--fiche-seule]
+//!       [--joueur "trempé par l'orage"] [--modele fichier.gguf] [--gpu 999] [--fils 4] [--neuf] [--fiche-seule]
 //!
 //! `--apparence '{"sexe": "F", "age_min": 60, "personnage": "Business_Female_01"}'` : la fiche
 //! ressemble au personnage de la foule. `--fiche-seule` affiche la fiche sans charger le modèle.
 //!
-//! `--jour-de-jeu` : jour compté depuis l'arrivée de Camille, pour dater les souvenirs et faire courir les ragots.
+//! `--jour-de-jeu` : jour compté depuis l'arrivée du joueur en ville, pour dater les souvenirs et faire courir les ragots.
 //!
 //! Commandes : /indice X, /sans X, /jour J [N], /heure H, /lieu L, /etat, /fiche, /oubli, /fin.
 
@@ -54,7 +54,7 @@ fn lancer() -> Result<(), String> {
                 let v = valeur()?;
                 fiche = Some(if v.contains(['/', '\\', '.']) { PathBuf::from(v) } else { racine.join(format!("personnages/{v}.json")) });
             }
-            "--camille" => situation.camille.push(valeur()?),
+            "--joueur" => situation.joueur.push(valeur()?),
             "--passant" => passant = Some(valeur()?.parse().map_err(|_| "graine invalide")?),
             "--activite" => activite = valeur()?,
             "--profil" => profil = Some(valeur()?),
@@ -97,11 +97,11 @@ fn lancer() -> Result<(), String> {
 
     println!("Conversation avec {}, {} ans. {}", conv.fiche().nom, conv.fiche().age, conv.fiche().role);
     afficher_etat(&conv, &situation);
-    println!("Tapez ce que dit Camille ; /fin pour terminer, /etat pour l'état.\n");
+    println!("Tapez ce que dit Abel ; /fin pour terminer, /etat pour l'état.\n");
 
     let stdin = io::stdin();
     loop {
-        print!("Camille > ");
+        print!("Abel > ");
         io::stdout().flush().ok();
         let mut ligne = String::new();
         if stdin.lock().read_line(&mut ligne).map_err(|e| e.to_string())? == 0 {
@@ -178,7 +178,7 @@ fn afficher_tour(prenom: &str, t: &Tour, secondes: f32) {
         attitude += t.geste.libelle();
     }
     println!("\n{prenom} ({attitude}) : « {} »", t.texte);
-    let mut notes = vec![format!("Camille : {}", t.camille.libelle())];
+    let mut notes = vec![format!("Abel : {}", t.joueur.libelle())];
     if !t.nouveaux_faits.is_empty() {
         notes.push(format!("révèle : {}", t.nouveaux_faits.join(", ")));
     }

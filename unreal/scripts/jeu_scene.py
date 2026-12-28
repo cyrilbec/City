@@ -9,7 +9,7 @@ Variables :
   VC_SORTIE    dossier des captures (défaut out/vieux_carre/unreal/captures/dialogue_scene/<scénario>)
   VC_PREMIER   secondes d'attente des shaders (défaut 45)
   VC_SEQUENCE  1 : une image toutes les VC_PAS secondes (défaut 0,35) dans <sortie>/seq, pour la vidéo
-  VC_REPLIQUES répliques de Camille séparées par « | »
+  VC_REPLIQUES répliques du joueur séparées par « | »
 Les scénarios sans « reel » utilisent le mode d'essai du sous-système (OuvrirEssai : aucun modèle, aucune mémoire graphique) avec des
 réponses programmées (émotion, geste) après un délai ; « reel » passe par E et le vrai moteur (≈ 48 s par réponse).
 Écrit scene_journal.json (états de la scène à chaque capture) et quitte l'éditeur.
@@ -125,8 +125,8 @@ def libre(depart, arrivee):
         return True
 
 
-def placer_camille(a, distance=420.0):
-    """Camille debout à `distance` de la personne, du côté dégagé (là d'où la scène sera la plus lisible), tournée vers elle."""
+def placer_joueur(a, distance=420.0):
+    """Le joueur debout à `distance` de la personne, du côté dégagé (là d'où la scène sera la plus lisible), tourné vers elle."""
     p = pieds(a)
     meilleur = None
     for k in range(16):
@@ -211,7 +211,7 @@ def scenario():
         yield 1.0
     yield 10.0
     pion().set_actor_location_and_rotation(unreal.Vector(*BOURBON), unreal.Rotator(0, 0, 180), False, True)
-    yield 40.0   # chargement du quartier autour de Camille
+    yield 40.0   # chargement du quartier autour du joueur
     if ENV.get("VC_NUIT") == "1":
         unreal.MaterialLibrary.set_scalar_parameter_value(monde(), unreal.load_asset("/Game/Ville/Materiaux/MPC_Ville"), "Nuit", 1.0)
     a = choisir()
@@ -221,9 +221,9 @@ def scenario():
         return
     J["personne"] = {"acteur": a.get_name(), "etiquettes": [str(t) for t in a.tags], "position": str(pieds(a))}
     log("personne :", a.get_name(), J["personne"]["etiquettes"])
-    x, y, cap = placer_camille(a, 380.0 if SCENARIO != "assis" else 330.0)
-    J["depart_camille"] = {"x": x, "y": y, "cap": cap}
-    yield 3.0   # le temps que le monde se pose et que la caméra de Camille se règle
+    x, y, cap = placer_joueur(a, 380.0 if SCENARIO != "assis" else 330.0)
+    J["depart_joueur"] = {"x": x, "y": y, "cap": cap}
+    yield 3.0   # le temps que le monde se pose et que la caméra du joueur se règle
     capture("depart")
     s = ss()
     s.bloquer_clavier(SCENARIO != "reel")   # une frappe égarée ne doit pas ouvrir une vraie conversation pendant l'essai
@@ -299,7 +299,7 @@ def scenario():
         if s.get_etat_texte() in ("libre", "adieu"):
             break
         if SCENARIO == "reel":
-            # le modèle se charge à la première conversation (une minute) : pendant ce temps la saisie est refusée, Camille attend en place
+            # le modèle se charge à la première conversation (une minute) : pendant ce temps la saisie est refusée, le joueur attend en place
             tc = time.time()
             while s.get_etat_texte() in ("chargement", "ouverture") and time.time() - tc < 240:
                 yield 1.0
@@ -319,7 +319,7 @@ def scenario():
         n0 = s.get_nombre_de_tours()
         t1 = time.time()
         yield 1.2
-        capture(f"replique_{k + 1}_camille")
+        capture(f"replique_{k + 1}_joueur")
         yield 2.2
         capture(f"replique_{k + 1}_attente")
         while s.get_nombre_de_tours() == n0 and time.time() - t1 < 400:
@@ -335,7 +335,7 @@ def scenario():
         yield 2.0
         capture(f"replique_{k + 1}_reponse_c")
         yield 2.2
-        capture(f"replique_{k + 1}_reaction")   # plan de réaction sur Camille, fin de la réponse
+        capture(f"replique_{k + 1}_reaction")   # plan de réaction sur le joueur, fin de la réponse
         yield 1.8
     if s.get_etat_texte() not in ("libre",):
         if s.get_etat_texte() == "adieu":

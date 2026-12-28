@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "VC Interactions",
-	"Description": "Interactions de Camille dans le Vieux Carré (chantier M6) : touche F près d'un banc, d'une chaise libre ou d'une rambarde : approche, demi-tour, s'asseoir, rester assise, se relever, s'accouder. Voir docs/UNREAL.md, « Interactions de Camille ».",
+	"Description": "Interactions du joueur dans le Vieux Carré (chantier M6) : touche F près d'un banc, d'une chaise libre ou d'une rambarde : approche, demi-tour, s'asseoir, rester assis, se relever, s'accouder. Voir docs/UNREAL.md, « Interactions du joueur ».",
 	"Category": "VieuxCarre",
 	"CreatedBy": "CityGame",
 	"EnabledByDefault": true,

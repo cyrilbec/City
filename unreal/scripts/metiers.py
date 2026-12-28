@@ -566,7 +566,7 @@ def vers_ue(m):
 
 
 def marges_serveurs(obs, permis, ms):
-    """Place libre latérale (m) le long des trajets des serveurs : l'écart devant Camille (VCMetiers.cpp) ne sort jamais de la place libre."""
+    """Place libre latérale (m) le long des trajets des serveurs : l'écart devant le joueur (VCMetiers.cpp) ne sort jamais de la place libre."""
     for m in ms:
         if m["genre"] == "serveur":
             for t in m["_tables"]:

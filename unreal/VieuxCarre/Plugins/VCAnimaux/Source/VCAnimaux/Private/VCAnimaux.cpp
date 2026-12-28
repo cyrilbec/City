@@ -253,7 +253,7 @@ void UVCAnimauxSousSysteme::Place(FVCBete& B, const FVector& P, double Yaw, doub
 	}
 }
 
-/** Tourne la tête vers le visage de Camille, dans la limite du cou ; Poids 0 : regard au repos. */
+/** Tourne la tête vers le visage du joueur, dans la limite du cou ; Poids 0 : regard au repos. */
 void UVCAnimauxSousSysteme::Regard(FVCBete& B, const FVector& P, double Yaw, double HautTete, double Poids)
 {
 	UVCAnimauxAnim* An = B.An.Get();
@@ -408,7 +408,7 @@ void UVCAnimauxSousSysteme::TickChien(FVCChien& D, float Dt)
 	if (!bArret || Ecart.Size() > (D.Etat == 0 ? 22.0 : 85.0))
 	{
 		Voulu = D.VMaitre + Ecart * 1.5;
-		// contourne Camille
+		// contourne le joueur
 		if (bPion)
 		{
 			const FVector2D E = FVector2D(D.P - Pion);
@@ -486,7 +486,7 @@ void UVCAnimauxSousSysteme::TickChien(FVCChien& D, float Dt)
 // ------------------------------------------------------------------ chats
 void UVCAnimauxSousSysteme::Fuit(FVCChat& D)
 {
-	// le refuge qui l'éloigne le plus de Camille, sans passer devant elle
+	// le refuge qui l'éloigne le plus du joueur, sans passer devant lui
 	int32 Choix = INDEX_NONE;
 	double Mieux = -1e9;
 	for (int32 k = 0; k < D.Fuites.Num(); ++k)
@@ -924,7 +924,7 @@ void UVCAnimauxSousSysteme::TickMouettesGuidees(float Dt)
 			FVCMouette D;
 			D.S = Hasard.FRandRange(0.0, B.Tr.L);
 			D.P = B.Tr.Point(D.S);
-			if (Dist2D(D.P, Cam) < 3000.0) continue;              // n'apparaît pas sous le nez de Camille
+			if (Dist2D(D.P, Cam) < 3000.0) continue;              // n'apparaît pas sous le nez du joueur
 			if (!Cree(D.B, TEXT("mouette"), Robe(k * 5 + 2), .94 + .02 * (k % 6))) return;
 			D.Boucle = k;
 			D.Etat = 1;
@@ -1095,7 +1095,7 @@ void UVCAnimauxSousSysteme::TickMouettes(float Dt)
 		for (int32 k = 0; k < Perchoirs.Num() && Mouettes.Num() < MAX_MOUETTES; ++k)
 		{
 			const double Dc = Dist2D(Perchoirs[k].Key, Cam);
-			if (Dc > PORTEE || Dc < 900.0 || Mouettes.ContainsByPredicate([k](const FVCMouette& D) { return D.Perchoir == k; })) continue;       // jamais créée sous le nez de Camille
+			if (Dc > PORTEE || Dc < 900.0 || Mouettes.ContainsByPredicate([k](const FVCMouette& D) { return D.Perchoir == k; })) continue;       // jamais créée sous le nez du joueur
 			Ajoute(k, INDEX_NONE);
 		}
 	}

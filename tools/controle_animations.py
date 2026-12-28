@@ -25,7 +25,7 @@ GROUPES = {
     "objets": ("out/modeles/gestes/*.glb", None),
     "passantes": ("out/vieux_carre/passants/Animations/F/*.fbx", PASSANT.format("Business_Female_01")),
     "passants": ("out/vieux_carre/passants/Animations/M/*.fbx", PASSANT.format("Business_Male_01")),
-    "carabine": ("out/pilote_carabine/camille/unreal/*.fbx", "out/pilote_carabine/base_camille/corps.fbx"),
+    "carabine": ("out/pilote_carabine/unreal/*.fbx", "out/pilote_carabine/base/SKM_Manny.fbx"),
 }
 
 

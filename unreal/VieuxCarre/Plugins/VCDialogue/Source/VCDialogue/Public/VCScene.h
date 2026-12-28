@@ -1,5 +1,5 @@
 // Mise en scène d'une conversation (voir docs/UNREAL.md, « Mise en scène des conversations »).
-// Camille s'approche de l'interlocuteur (vraies animations de marche du mouvement par appariement), les passants se tournent
+// Le joueur s'approche de l'interlocuteur (vraies animations de marche du mouvement par appariement), les passants se tournent
 // par petits pas, une caméra de cinéma joue le champ / contrechamp au-dessus de l'épaule, les regards, les visages et les gestes
 // suivent ce que renvoie le moteur de dialogue (émotion, geste).
 #pragma once
@@ -27,24 +27,24 @@ public:
 
 	/** Début de conversation : Principal et son groupe (le principal est le premier). Activite : étiquette vc_activite. */
 	void Ouvrir(AActor* Principal, const TArray<AActor*>& Groupe, const FString& Activite);
-	/** Fin de conversation : salut, retour de la caméra derrière Camille, reprise des passants (après un court délai). */
+	/** Fin de conversation : salut, retour de la caméra derrière le joueur, reprise des passants (après un court délai). */
 	void Fermer(bool bAvecSalut = true);
-	/** Camille envoie sa réplique. */
-	void SurRepliqueCamille(const FString& Texte);
+	/** Le joueur envoie sa réplique. */
+	void SurRepliqueJoueur(const FString& Texte);
 	/** La réponse arrive : émotion, geste, texte. */
 	void SurTour(const FVCDialogueTour& Tour);
 	/** Premier texte partiel de la réponse : l'interlocuteur cesse de réfléchir et se met à parler (facultatif). */
 	void SurTextePartiel(const FString& Texte);
 	void Tick(float Dt);
-	/** Dialogue à plusieurs : cette personne du groupe devient l'interlocuteur (caméra, regard de Camille, gestes). */
+	/** Dialogue à plusieurs : cette personne du groupe devient l'interlocuteur (caméra, regard du joueur, gestes). */
 	void DonnerParole(AActor* A);
 	AActor* Principal() const { return Personnes.Num() ? Personnes[0].Acteur.Get() : nullptr; }
 
 	bool EstActive() const { return Phase != EPhase::Aucune; }
-	/** Camille en place et regardant l'interlocuteur. */
+	/** Le joueur en place et regardant l'interlocuteur. */
 	bool EstPrete() const { return bPrete; }
 	FString Resume() const;
-	/** Essais : impose un plan (0 = champ sur l'interlocuteur, 1 = contrechamp sur Camille, 2 = plan large). */
+	/** Essais : impose un plan (0 = champ sur l'interlocuteur, 1 = contrechamp sur le joueur, 2 = plan large). */
 	void ForcerPlan(int32 Plan);
 	void RejouerGeste(const FString& Id);
 	/** Essais : rotation constante d'un rôle de l'interlocuteur (axes du squelette). */
@@ -88,21 +88,21 @@ private:
 		float Distance = 250.f;
 	};
 
-	void TrouverCamille();
+	void TrouverJoueur();
 	bool PreparerPersonne(FPersonne& P, AActor* A, bool bPrincipal, const FString& Activite);
 	void RendrePersonne(FPersonne& P);
 	void CalculerPlacement();
 	bool PointLibre(const FVector& Centre, const TArray<const AActor*>& Ignores) const;
-	void TickCamille(float Dt);
+	void TickJoueur(float Dt);
 	void TickPersonne(FPersonne& P, float Dt);
 	void TickCamera(float Dt);
 	void DefinirClip(FPersonne& P, EClip C, const FString& Emotion = FString());
 	UAnimSequence* ChargerClip(bool bFemme, const TCHAR* Nom);
-	FVector TeteCamille() const;
+	FVector TeteJoueur() const;
 	FVector TetePersonne(const FPersonne& P) const;
 	FPlan CalculerPlan(int32 Plan) const;
 	FVector EviterObstacles(const FVector& Pivot, const FVector& Voulue) const;
-	void ExpressionCamille(const FString& Emotion, const FString& Geste);
+	void ExpressionJoueur(const FString& Emotion, const FString& Geste);
 	float DureeParole(const FString& Texte) const;
 	float CapVers(const FVector& De, const FVector& Vers) const;
 	void DetruireCamera();
@@ -114,10 +114,10 @@ private:
 	float TempsPhase = 0.f;
 	bool bPrete = false;
 
-	// Camille
+	// Le joueur
 	TWeakObjectPtr<APawn> Pion;
-	TWeakObjectPtr<USkeletalMeshComponent> MeshCamille, CorpsMetaHuman, VisageMetaHuman;
-	TSharedPtr<FVCSuperposition> SupCamille;
+	TWeakObjectPtr<USkeletalMeshComponent> MeshJoueur, CorpsMetaHuman, VisageMetaHuman;
+	TSharedPtr<FVCSuperposition> SupJoueur;
 	FVector Arrivee = FVector::ZeroVector;
 	float CapArrivee = 0.f;
 	bool bArriveeCalculee = false;
@@ -132,8 +132,8 @@ private:
 	bool bAssis = false;
 
 	// états de la conversation
-	bool bCamilleParle = false;
-	float FinParoleCamille = 0.f;
+	bool bJoueurParle = false;
+	float FinParoleJoueur = 0.f;
 	bool bAttenteReponse = false;
 	bool bReponseAffichee = false;
 	float FinParoleInterlocuteur = 0.f, DebutParoleInterlocuteur = 0.f;
@@ -147,7 +147,7 @@ private:
 	// caméra
 	TWeakObjectPtr<ACineCameraActor> Camera;
 	int32 PlanVoulu = 0;
-	float PlanMelange = 0.f;       // 0 : champ (épaule de Camille), 1 : contrechamp (épaule de l'interlocuteur)
+	float PlanMelange = 0.f;       // 0 : champ (épaule du joueur), 1 : contrechamp (épaule de l'interlocuteur)
 	float PlanMelangeCible = 0.f;
 	float TempsEntree = 0.f;
 	FVector PosCamera = FVector::ZeroVector;

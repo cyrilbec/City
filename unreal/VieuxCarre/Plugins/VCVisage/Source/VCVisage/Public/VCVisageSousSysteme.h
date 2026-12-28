@@ -6,8 +6,8 @@
 //  - clignements (2 à 7 s, doubles parfois, fermeture 80 ms), aussi lors d'un grand mouvement des yeux ;
 //  - saccades et fixations, paupières qui suivent le regard, yeux tournés autour du vrai centre du globe ;
 //  - parole et rires : lèvres, mâchoire, joues et sourcils du clip en cours, relevés par tools/export_visage.py (Data/visage_clips.json), au temps du clip ;
-//    pour l'interlocuteur de Camille, une piste de parole jouée le temps de sa réplique ;
-//  - sourire léger quand Camille et lui se regardent (salut), plus franc s'il lève la main, ou selon l'émotion du dialogue ;
+//    pour l'interlocuteur du joueur, une piste de parole jouée le temps de sa réplique ;
+//  - sourire léger quand le joueur et lui se regardent (salut), plus franc s'il lève la main, ou selon l'émotion du dialogue ;
 //  - souffle : le haut du buste, à moins de 5 m, pour ceux qui ne marchent pas et ne portent rien.
 // Variables : vc.visage (1/0), vc.visage.distance (12 m), vc.visage.max (24), vc.visage.essai (0 ; 1 yeux fermés, 2 côté, 3 « a », 4 « o », 5 sourire, 6 rire).
 #pragma once
@@ -77,7 +77,7 @@ private:
 		const FPiste* Piste = nullptr;
 		float C[NC] = {}, Depart[NC] = {};
 		float Fondu = 0.f;
-		// parole de l'interlocuteur de Camille
+		// parole de l'interlocuteur du joueur
 		bool bInterlocuteur = false;
 		float TPiste = 0.f, PoidsParole = 0.f;
 		// expression
@@ -92,7 +92,7 @@ private:
 	void Recenser();
 	void Choisir(const FVector& Camera, float Portee);
 	void LireDialogue(float Dt);
-	void Avancer(FVisage& V, float Dt, const FVector& TeteCamille, bool bCamille);
+	void Avancer(FVisage& V, float Dt, const FVector& TeteJoueur, bool bJoueur);
 	void Poser(TWeakObjectPtr<USkeletalMeshComponent> Cle);
 	void Lacher(FVisage& V);
 	void ToutLacher();
@@ -113,7 +113,7 @@ private:
 	double FinParole = 0.0;
 	float SourireDialogue = 0.f;
 
-	TWeakObjectPtr<USkeletalMeshComponent> CorpsCamille;
+	TWeakObjectPtr<USkeletalMeshComponent> CorpsJoueur;
 	double TempsPose = 0.0, Cumul = 0.0;
 	int64 Images = 0;
 	float MsMax = 0.f;

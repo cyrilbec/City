@@ -547,7 +547,7 @@ TETES = ENV.get("VC_TETES") in ("1", "F", "M")                 # réimporte les 
 
 
 def maitre_mh(genre):
-    """Matériaux maîtres des têtes. Peau : profil de diffusion d'Epic (celui de Camille), relief des pores, rugosité tirée du relief et de la couleur ;
+    """Matériaux maîtres des têtes. Peau : profil de diffusion d'Epic (celui du joueur), relief des pores, rugosité tirée du relief et de la couleur ;
     cheveux et cils : modèle « Hair », couverture adoucie par un tramage temporel ; œil : cornée lisse."""
     nom, chemin = {"peau": "M_MH_Peau", "poils": "M_MH_Cheveux", "cils": "M_MH_Cheveux", "oeil": "M_MH_Oeil"}[genre], f"{P}/Materiaux"
     if EAL.does_asset_exist(f"{chemin}/{nom}"):

@@ -9,7 +9,7 @@ La ville est mise dans une grille de 25 cm (hauteur : 64 tranches de 50 cm, un e
     garde-corps, poteaux, mobilier, voitures garées...), échantillonnées tous les 20 cm ;
   - intérieur des bâtiments de city.json, plein.
 Une copie élargie de 25 à 50 cm autour de chaque objet (demi-envergure du pigeon : 33 cm) sert à choisir les trajets ; la grille brute sert à compter les
-traversées. Ne sont pas dedans, donc testés en jeu : passants, Camille, voitures et calèches qui roulent (VCOiseaux.cpp).
+traversées. Ne sont pas dedans, donc testés en jeu : passants, le joueur, voitures et calèches qui roulent (VCOiseaux.cpp).
 
 Fichier (repère d'Unreal, cm) :
   lieux    [x, y, z, rayon de promenade à pied, genre (0 sol, 1 garde-corps)]

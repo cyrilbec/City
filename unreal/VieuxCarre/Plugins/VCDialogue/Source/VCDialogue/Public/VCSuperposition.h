@@ -4,7 +4,7 @@
 //  - regard : les yeux, puis la tête, le cou et le buste suivent un point du monde, avec de petits décrochages et des clignements ;
 //  - gestes : hochement, haussement d'épaules, bras croisés, salut... joués en procédural sur des os nommés par rôle (squelette
 //    UE5/MetaHuman ou Rocketbox des passants) ; pas de clip nécessaire ;
-//  - visage de Camille : courbes CTRL_expressions_* ajoutées à l'instance d'animation du corps, que le visage MetaHuman recopie.
+//  - visage du joueur : courbes CTRL_expressions_* ajoutées à l'instance d'animation du corps, que le visage MetaHuman recopie.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -42,7 +42,7 @@ public:
 
 	/** Branche la surcouche sur ce composant (détecte le squelette : UE5 ou Rocketbox). */
 	bool Attacher(USkeletalMeshComponent* Mesh);
-	/** Visage de Camille : courbes CTRL_expressions_* (expression, regard, clignements) ajoutées à l'instance d'animation de ce composant (le corps MetaHuman), que le visage recopie. */
+	/** Visage du joueur : courbes CTRL_expressions_* (expression, regard, clignements) ajoutées à l'instance d'animation de ce composant (le corps MetaHuman), que le visage recopie. */
 	bool AttacherVisage(USkeletalMeshComponent* Corps);
 	void Detacher();
 	bool EstAttache() const { return Mesh.IsValid() && Poignee.IsValid(); }
@@ -67,7 +67,7 @@ public:
 	bool GesteEnCours(EVCGeste G) const;
 	/** Visage : courbes cibles (noms CTRL_expressions_*), mélangées en douceur. */
 	void FixerExpression(const TMap<FName, float>& Courbes, float Tau = 0.35f);
-	/** Point de mire pour le regard de Camille (aucun clignement tant qu'elle regarde ailleurs...). */
+	/** Point de mire pour le regard du joueur (aucun clignement tant qu'il regarde ailleurs...). */
 	void ActiverClignements(bool b) { bClignements = b; }
 
 	/** À appeler à chaque image du jeu, avant l'évaluation (ressorts, gestes, hasard). */

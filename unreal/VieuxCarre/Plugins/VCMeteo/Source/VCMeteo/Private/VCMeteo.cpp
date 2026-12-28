@@ -459,7 +459,7 @@ void UVCMeteoSousSysteme::Abri(const FVector& Cam)
 		F.SetLumenGlobalIllumination(false); F.SetLumenReflections(false); F.SetPostProcessing(false); F.SetAmbientOcclusion(false); F.SetSkyLighting(false); F.SetDecals(false); F.SetMotionBlur(false); F.SetAntiAliasing(false);
 		Vue->RegisterComponent();
 	}
-	Vue->HiddenActors.Reset();                              // Camille et sa tenue ne s'abritent pas elles-mêmes
+	Vue->HiddenActors.Reset();                              // Le joueur et sa tenue ne s'abritent pas eux-mêmes
 	if (AActor* Pion = UGameplayStatics::GetPlayerPawn(this, 0))
 	{
 		TArray<AActor*> L;

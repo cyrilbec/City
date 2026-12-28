@@ -15,7 +15,7 @@ from pathlib import Path
 SORTIE = Path(__file__).resolve().parent.parent / "unreal" / "VieuxCarre" / "Data" / "recit" / "chapitre1.json"
 GESTES = {"", "hoche_la_tete", "secoue_la_tete", "detourne_le_regard", "croise_les_bras", "montre_du_doigt", "soupire", "sourit", "rit", "signe_de_croix",
           "agite_les_clefs", "hausse_les_epaules", "se_retourne", "salut", "reflechit"}
-QUI = {"camille": "Camille", "passant": "", "musicien": "Le musicien", "police": "La police"}
+QUI = {"joueur": "Rémy", "passant": "", "musicien": "Le musicien", "police": "La police"}
 CONV = {}
 
 
@@ -42,69 +42,47 @@ def conv(ident, *noeuds):
 # ------------------------------------------------------------------ gens de la rue (E devant n'importe qui) ; « passant » n'est ni homme ni femme : les textes conviennent aux deux
 conv("rue_1", n("debut", [l("passant", "Bonjour ! Vous cherchez quelque chose ?", "chaleureux", "sourit")],
                 [c("Un bon endroit où manger ?", "manger"), c("C'est à vendre, par ici ?", "vendre"), c("Non, je me promène.", "promene")]),
-     n("manger", [l("camille", "Un bon endroit où manger ?"), l("passant", "Suivez votre nez. S'il y a la queue et pas de nappe, c'est là.", "amuse", "rit")], [c("Merci !", "merci"), c("Vous êtes d'ici ?", "ici")]),
-     n("vendre", [l("camille", "C'est à vendre, par ici ?"), l("passant", "Tout est à vendre, si on y met le prix. Des maisons entières changent de main, paraît-il.", "mefiant", "hausse_les_epaules")], [c("Et ceux qui y vivent ?", "vivent"), c("Merci.", "merci")]),
-     n("vivent", [l("camille", "Et ceux qui y vivent ?"), l("passant", "Certains pleurent. D'autres signent en courant. Demandez à un toit qui fuit ce qu'il vaut.", "neutre", "reflechit")]),
-     n("promene", [l("camille", "Non, je me promène."), l("passant", "Alors vous avez tout compris à cette ville.", "chaleureux", "hoche_la_tete")], [c("Vous êtes d'ici ?", "ici"), c("Bonne journée.", "merci")]),
-     n("ici", [l("camille", "Vous êtes d'ici ?"), l("passant", "Depuis toujours. L'eau monte, on reste.", "neutre", "hausse_les_epaules")]),
+     n("manger", [l("joueur", "Un bon endroit où manger ?"), l("passant", "Suivez votre nez. S'il y a la queue et pas de nappe, c'est là.", "amuse", "rit")], [c("Merci !", "merci"), c("Vous êtes d'ici ?", "ici")]),
+     n("vendre", [l("joueur", "C'est à vendre, par ici ?"), l("passant", "Tout est à vendre, si on y met le prix. Des maisons entières changent de main, paraît-il.", "mefiant", "hausse_les_epaules")], [c("Et ceux qui y vivent ?", "vivent"), c("Merci.", "merci")]),
+     n("vivent", [l("joueur", "Et ceux qui y vivent ?"), l("passant", "Certains pleurent. D'autres signent en courant. Demandez à un toit qui fuit ce qu'il vaut.", "neutre", "reflechit")]),
+     n("promene", [l("joueur", "Non, je me promène."), l("passant", "Alors vous avez tout compris à cette ville.", "chaleureux", "hoche_la_tete")], [c("Vous êtes d'ici ?", "ici"), c("Bonne journée.", "merci")]),
+     n("ici", [l("joueur", "Vous êtes d'ici ?"), l("passant", "Depuis toujours. L'eau monte, on reste.", "neutre", "hausse_les_epaules")]),
      n("merci", [l("passant", "Bonne promenade !", "chaleureux", "salut")]))
 conv("rue_2", n("debut", [l("passant", "Quelle chaleur. On se croirait déjà dans l'orage.", "neutre", "soupire")],
                 [c("Un orage est annoncé ?", "ouragan"), c("Vous partirez ?", "partir"), c("Courage !", "courage")]),
-     n("ouragan", [l("camille", "Un orage est annoncé ?", "inquiet"), l("passant", "Mes genoux disent que oui. Ils se trompent rarement, et jamais en ma faveur.", "amuse", "secoue_la_tete")], [c("Vous partirez ?", "partir"), c("Prenez soin de vous.", "courage")]),
-     n("partir", [l("camille", "Vous partirez ?"), l("passant", "Partir ? Pour aller où ? J'ai mes volets, une lampe et des voisins.", "neutre", "hausse_les_epaules")],
+     n("ouragan", [l("joueur", "Un orage est annoncé ?", "inquiet"), l("passant", "Mes genoux disent que oui. Ils se trompent rarement, et jamais en ma faveur.", "amuse", "secoue_la_tete")], [c("Vous partirez ?", "partir"), c("Prenez soin de vous.", "courage")]),
+     n("partir", [l("joueur", "Vous partirez ?"), l("passant", "Partir ? Pour aller où ? J'ai mes volets, une lampe et des voisins.", "neutre", "hausse_les_epaules")],
        [c("Et si l'eau monte ?", "ou"), c("Bon courage.", "courage")]),
-     n("ou", [l("camille", "Et si l'eau monte ?"), l("passant", "On monte avec elle, d'un étage. Avec le chat.", "chaleureux", "sourit")]),
+     n("ou", [l("joueur", "Et si l'eau monte ?"), l("passant", "On monte avec elle, d'un étage. Avec le chat.", "chaleureux", "sourit")]),
      n("courage", [l("passant", "Restez à l'ombre !", "chaleureux", "salut")]))
 conv("rue_3", n("debut", [l("passant", "Oui ? Je suis un peu en retard…", "neutre", "")],
                 [c("Une seule question.", "question"), c("Je ne vous retiens pas.", "file")]),
-     n("question", [l("camille", "Une seule question, promis."), l("passant", "Allez-y, mais vite.", "amuse", "hoche_la_tete")], [c("À quelle heure joue la fanfare ?", "fanfare"), c("Il y a une fête, ce soir ?", "fete")]),
-     n("fanfare", [l("camille", "À quelle heure joue la fanfare ?"), l("passant", "Quand elle est réveillée. Et surveillez votre sac : on m'a pris le mien pendant un solo.", "amuse", "montre_du_doigt")]),
-     n("fete", [l("camille", "Il y a une fête, ce soir ?"), l("passant", "Il y en a toujours une. Suivez le bruit, et laissez votre montre chez vous.", "chaleureux", "sourit")]),
+     n("question", [l("joueur", "Une seule question, promis."), l("passant", "Allez-y, mais vite.", "amuse", "hoche_la_tete")], [c("À quelle heure joue la fanfare ?", "fanfare"), c("Il y a une fête, ce soir ?", "fete")]),
+     n("fanfare", [l("joueur", "À quelle heure joue la fanfare ?"), l("passant", "Quand elle est réveillée. Et surveillez votre sac : on m'a pris le mien pendant un solo.", "amuse", "montre_du_doigt")]),
+     n("fete", [l("joueur", "Il y a une fête, ce soir ?"), l("passant", "Il y en a toujours une. Suivez le bruit, et laissez votre montre chez vous.", "chaleureux", "sourit")]),
      n("file", [l("passant", "C'est gentil. Bonne journée !", "chaleureux", "salut")]))
 conv("rue_revu", n("debut", [l("passant", "Tiens, encore vous ! Vous vous plaisez ici ?", "chaleureux", "sourit")],
                    [c("Je me plais bien.", "oui"), c("Je ne sais pas encore.", "bof"), c("À bientôt !", "fin")]),
-     n("oui", [l("camille", "Je me plais bien."), l("passant", "Attention : on vient pour une semaine, et on y vieillit.", "chaleureux", "hoche_la_tete")]),
-     n("bof", [l("camille", "Je ne sais pas encore."), l("passant", "La ville non plus ne sait pas encore, pour vous.", "neutre", "hoche_la_tete")]),
+     n("oui", [l("joueur", "Je me plais bien."), l("passant", "Attention : on vient pour une semaine, et on y vieillit.", "chaleureux", "hoche_la_tete")]),
+     n("bof", [l("joueur", "Je ne sais pas encore."), l("passant", "La ville non plus ne sait pas encore, pour vous.", "neutre", "hoche_la_tete")]),
      n("fin", [l("passant", "À bientôt !", "chaleureux", "salut")]))
 conv("rue_musicien", n("debut", [l("musicien", "Une demande spéciale ? Je joue tout, sauf les airs tristes. Enfin… pas avant la nuit.", "amuse", "")],
                        [c("Un air triste, alors.", "triste"), c("Quelque chose de gai !", "gai"), c("Vous jouez ici tous les jours ?", "jours")]),
-     n("triste", [l("camille", "Un air triste, alors."), l("musicien", "Il y en a un que je tiens de ma mère. Je ne le joue pas à n'importe qui.", "triste", "")]),
-     n("gai", [l("camille", "Quelque chose de gai !", "amuse"), l("musicien", "Ça, c'est mon métier.", "chaleureux", "sourit")]),
-     n("jours", [l("camille", "Vous jouez ici tous les jours ?"), l("musicien", "Tant que le trottoir est à l'ombre et que personne ne me chasse.", "amuse", "")]))
-conv("rue_police", n("debut", [l("police", "Bonjour, madame. Tout va bien ?", "neutre", "")],
+     n("triste", [l("joueur", "Un air triste, alors."), l("musicien", "Il y en a un que je tiens de ma mère. Je ne le joue pas à n'importe qui.", "triste", "")]),
+     n("gai", [l("joueur", "Quelque chose de gai !", "amuse"), l("musicien", "Ça, c'est mon métier.", "chaleureux", "sourit")]),
+     n("jours", [l("joueur", "Vous jouez ici tous les jours ?"), l("musicien", "Tant que le trottoir est à l'ombre et que personne ne me chasse.", "amuse", "")]))
+conv("rue_police", n("debut", [l("police", "Bonjour, monsieur. Tout va bien ?", "neutre", "")],
                      [c("Tout va bien, merci.", "bien"), c("Le quartier est-il sûr, la nuit ?", "nuit"), c("Vous cherchez quelqu'un ?", "cherche")]),
-     n("bien", [l("camille", "Tout va bien, merci.", "neutre", "", "un peu trop aimable"), l("police", "Gardez votre sac devant vous. Bonne journée.", "neutre", "hoche_la_tete")]),
-     n("nuit", [l("camille", "Le quartier est-il sûr, la nuit ?"), l("police", "Là où il y a de la musique, oui. Quand elle s'arrête, rentrez.", "neutre", "")]),
-     n("cherche", [l("camille", "Vous cherchez quelqu'un ?"), l("police", "Un chapeau parti avec le vent, et son propriétaire derrière. Vous n'auriez rien vu ?", "mefiant", "reflechit")], [c("Non, désolée.", "menti"), c("Il est parti vers le fleuve.", "fleuve")]),
-     n("menti", [l("camille", "Non, désolée."), l("police", "Il repassera. Ils repassent toujours.", "neutre", "soupire")]),
-     n("fleuve", [l("camille", "Il est parti vers le fleuve.", "neutre"), l("police", "Alors il est perdu pour tout le monde. Merci quand même.", "chaleureux", "salut")]))
+     n("bien", [l("joueur", "Tout va bien, merci.", "neutre", "", "un peu trop aimable"), l("police", "Gardez votre sac devant vous. Bonne journée.", "neutre", "hoche_la_tete")]),
+     n("nuit", [l("joueur", "Le quartier est-il sûr, la nuit ?"), l("police", "Là où il y a de la musique, oui. Quand elle s'arrête, rentrez.", "neutre", "")]),
+     n("cherche", [l("joueur", "Vous cherchez quelqu'un ?"), l("police", "Un chapeau parti avec le vent, et son propriétaire derrière. Vous n'auriez rien vu ?", "mefiant", "reflechit")], [c("Non, désolé.", "menti"), c("Il est parti vers le fleuve.", "fleuve")]),
+     n("menti", [l("joueur", "Non, désolé."), l("police", "Il repassera. Ils repassent toujours.", "neutre", "soupire")]),
+     n("fleuve", [l("joueur", "Il est parti vers le fleuve.", "neutre"), l("police", "Alors il est perdu pour tout le monde. Merci quand même.", "chaleureux", "salut")]))
 
 # Qui dit quoi dans la rue : première règle qui convient ; « revu » : on lui a déjà parlé.
 RUE = [{"personnage": "Police", "conv": ["rue_police"]}, {"objet": ["saxophone", "trompette", "trombone", "soubassophone", "grosse_caisse", "caisse_claire", "banjo", "guitare", "violon", "accordeon",
                                                                     "clarinette", "washboard", "contrebasse"], "conv": ["rue_musicien"]},
        {"conv": ["rue_1", "rue_2", "rue_3"], "revu": ["rue_revu"]}]
-
-
-# Héros masculin (réglage « Personnage » du menu, vc.personnage = 1) : mêmes répliques, « Rémy » ; le prénom est remplacé partout, les accords par cette table
-# (texte écrit pour Camille -> texte pour Rémy). Le résultat va dans le champ « texte_h », seulement quand il diffère.
-HOMME = "Rémy"
-ACCORDS = {
-    "Bonjour, madame. Tout va bien ?": "Bonjour, monsieur. Tout va bien ?",
-    "Non, désolée.": "Non, désolé.",
-}
-
-
-def pour_homme():
-    """Ajoute « texte_h » aux répliques et aux choix qui changent ; rend les accords de la table restés sans emploi."""
-    pris = set()
-    for v in CONV.values():
-        for d in v["noeuds"].values():
-            for x in list(d["lignes"]) + list(d.get("choix", [])):
-                pris.add(x["texte"])
-                h = ACCORDS.get(x["texte"], x["texte"]).replace("Camille", HOMME)
-                if h != x["texte"]:
-                    x["texte_h"] = h
-    return [t for t in ACCORDS if t not in pris]
 
 
 def controle():
@@ -162,7 +140,6 @@ def controle():
 
 if __name__ == "__main__":
     maux, vus = controle()
-    maux += [f"accord sans réplique : {t}" for t in pour_homme()]
     if "--voix" in sys.argv:
         for r in vus.values():
             print(r["id"], r["qui"], r["jeu"], r["texte"], sep="\t")
@@ -173,4 +150,4 @@ if __name__ == "__main__":
     if maux:
         sys.exit(1)
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
-    SORTIE.write_text(json.dumps({"_note": "Écrit par tools/ecrit_recit.py : ne pas corriger à la main.", "noms": QUI, "nom_h": HOMME, "rue": RUE, "conversations": CONV}, ensure_ascii=False, indent=1), encoding="utf-8")
+    SORTIE.write_text(json.dumps({"_note": "Écrit par tools/ecrit_recit.py : ne pas corriger à la main.", "noms": QUI, "rue": RUE, "conversations": CONV}, ensure_ascii=False, indent=1), encoding="utf-8")

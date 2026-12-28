@@ -26,12 +26,11 @@ sys.path.insert(0, str(RACINE / "tools"))
 
 # description de la voix (en anglais, mieux suivie), extrait de référence, graine
 PERSONNAGES = {
-    "camille": ("A French woman of thirty-three, native Parisian-neutral French accent. Warm, clear mezzo voice, natural and restrained, slightly husky at the end of sentences. "
-                "Film acting, intimate, never like an announcer.",
-                "Je répare des vitraux. On regarde la lumière, et puis un jour on regarde le plomb. C'est là que les gens cachent des choses.", 11),
+    "joueur": ("A French man of thirty-five, neutral French accent. Warm, calm baritone voice, natural and restrained.",
+               "Je suis arrivé ce matin par le bac. On m'avait dit que la ville était bruyante, et on ne m'avait pas menti.", 11),
     "peintre": ("A sixty year old street painter, native French speaker. Drawling, ironic, slightly nasal voice, deadpan humour. Film acting.",
                 "Je peins cette cathédrale depuis quarante ans. Elle ne s'est jamais plainte. Les touristes, si.", 15)}
-ESSAI = {"camille": ("essai_camille", "J'ai le droit de savoir."), "peintre": ("essai_peintre", "Les touristes, si.")}
+ESSAI = {"joueur": ("essai_joueur", "J'ai le droit de savoir."), "peintre": ("essai_peintre", "Les touristes, si.")}
 
 
 def charge(nom):
@@ -62,7 +61,7 @@ JEU_EMOTION = {"neutre": "Natural, spontaneous delivery.", "amuse": "Amused, smi
 
 
 def accorde(t, homme):
-    t = t.replace("{nom}", "Rémy" if homme else "Camille")
+    t = t.replace("{nom}", "Rémy")
     return re.sub(r"\{([^{}|]*)\|([^{}|]*)\}", lambda m: m[2] if homme else m[1], t)
 
 
@@ -120,7 +119,7 @@ def repliques(dossier):
     voix["narrateur"] = (off.get("voix_en"), off.get("graine", 1))
     # le personnage joué n'a de voix que si la scène la décrit (« voix_joueur »)
     jr = h.get("voix_joueur", {})
-    voix["joueur"] = voix["camille"] = (jr.get("voix_en"), jr.get("graine", 1))
+    voix["joueur"] = (jr.get("voix_en"), jr.get("graine", 1))
     return sortie, voix
 
 
@@ -188,7 +187,7 @@ def histoires(o):
     def sexe(d, qui):
         if qui == "narrateur":
             return infos[d].get("voix_off", {}).get("sexe", "M")
-        if qui in ("joueur", "camille"):
+        if qui == "joueur":
             return infos[d].get("voix_joueur", {}).get("sexe", "M")
         return infos[d].get("acteurs", {}).get(qui, {}).get("sexe", "F")
 

@@ -5,7 +5,7 @@
 // acteurs (FTickableGameObject, entre TG_PostPhysics et TG_PostUpdateWork), leur ajoute, sans physique ni navigation et sans toucher
 // au Blueprint :
 //  - une sonde devant chaque groupe (un passant seul est un groupe d'un), espacée (une image sur `vc.foule.pas`, en décalé), qui lit une
-//    grille de 4 m : Camille, les autres marcheurs (position et vitesse), les figurants debout (foule.py les tient à 0,75 m des lignes ;
+//    grille de 4 m : le joueur, les autres marcheurs (position et vitesse), les figurants debout (foule.py les tient à 0,75 m des lignes ;
 //    les assis sont sur des sièges que les trajets contournent), les voitures et calèches qui roulent ;
 //  - un écart latéral (cm, à droite de la ligne) choisi hors des personnes à venir et DANS la place libre que foule.py a inscrite dans la
 //    spline (échelle Y : place à gauche, Z : à droite, en m, calculée contre les objets solides et le bord de la voie, obstacles.py) :
@@ -23,24 +23,24 @@
 //    les deux font le même choix) ; chacun compte sur la moitié de l'écart de l'autre ; sans assez de place, ils se croisent de profil
 //    (épaules effacées : 48 cm entre les axes) ; sinon l'un (empreinte du nom) s'efface sur le côté et recule d'un pas ou plus jusqu'à une
 //    place assez large, l'autre passe ; jamais l'un au travers de l'autre (garde à chaque image : aucun pas qui rapproche deux corps à moins
-//    de 46 cm, ou un corps de Camille à moins de 62 cm) ;
+//    de 46 cm, ou un corps du joueur à moins de 62 cm) ;
 //  - les positions données à la sonde sont celles des corps écartés (avant le lot 2 : celles de la ligne, sans l'écart) ;
-//  - voitures et calèches : elles ralentissent puis s'arrêtent devant un piéton ou Camille sur leur trajectoire (couloir de la caisse,
+//  - voitures et calèches : elles ralentissent puis s'arrêtent devant un piéton ou le joueur sur leur trajectoire (couloir de la caisse,
 //    position prédite à 1,2 s), et repartent ; un piéton n'avance pas devant une voiture proche en mouvement, mais celui pour qui une
 //    voiture s'arrête continue (il est sur la chaussée) ;
-//  - devant Camille : distance personnelle jamais réduite sous le contact (70 cm entre les axes) ; Camille qui arrive de côté ou de dos est
+//  - devant le joueur : distance personnelle jamais réduite sous le contact (70 cm entre les axes) ; le joueur qui arrive de côté ou de dos est
 //    vue à moins de 2 m (le marcheur s'écarte, il ne s'arrête pas pour elle).
 // Variables console : vc.foule.evitement (1/0), vc.foule.pas (sonde toutes les N images, 4), vc.foule.journal (1 : bilan toutes les 5 s),
 // vc.foule.lot2 (1/0), vc.foule.voitures (1 : les voitures voient les piétons).
 //
 // Quartier vivant (chantier M7, VCVivant.cpp, docs/UNREAL.md « Quartier vivant ») :
-//  - devant Camille, les marcheurs gardent une distance personnelle (vc.vivant.camille.rayon) et s'écartent plus tôt (vc.vivant.camille.portee) ;
+//  - devant le joueur, les marcheurs gardent une distance personnelle (vc.vivant.joueur.rayon) et s'écartent plus tôt (vc.vivant.joueur.portee) ;
 //    s'ils restent bloqués par elle, la distance se réduit peu à peu (ils se faufilent au lieu d'attendre sans fin) ;
 //  - arrêts des marcheurs (zones d'arrêt de la spline) : devant une vitrine, le corps se tourne vers elle et la tête la parcourt ; un groupe
 //    arrêté ailleurs se met face à face, un seul parle (gestes de discussion), les autres écoutent et le regardent ;
-//  - figurants debout en discussion (vc_activite=discussion) : groupes de 2 à 4 près de Camille, tour de parole, clips de parole et d'écoute
+//  - figurants debout en discussion (vc_activite=discussion) : groupes de 2 à 4 près du joueur, tour de parole, clips de parole et d'écoute
 //    changés à la fin de chaque boucle, têtes vers celui qui parle.
-// Variables : vc.vivant (1/0), vc.vivant.rayon (m autour de Camille, 30).
+// Variables : vc.vivant (1/0), vc.vivant.rayon (m autour du joueur, 30).
 #pragma once
 
 #include "CoreMinimal.h"
@@ -83,15 +83,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZero(const UObject* Contexte);
 
-	/** Regard de Camille et coups d'oeil des passants (chantier M3, VCRegard.h) en JSON : cible, angles, passants qui la regardent, temps (ms). */
+	/** Regard du joueur et coups d'oeil des passants (chantier M3, VCRegard.h) en JSON : cible, angles, passants qui la regardent, temps (ms). */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatRegard(const UObject* Contexte);
 
-	/** Vrai si ce marcheur fait partie de la part qui regarde Camille en la croisant (vc.regard.part, empreinte du nom). */
+	/** Vrai si ce marcheur fait partie de la part qui regarde le joueur en le croisant (vc.regard.part, empreinte du nom). */
 	UFUNCTION(BlueprintCallable, Category = "Foule")
 	static bool EstRegardeur(const AActor* Acteur);
 
-	/** Quartier vivant (M7) en JSON : marcheurs qui s'écartent devant Camille, distance minimale, arrêts devant les vitrines, conversations, temps (ms). */
+	/** Quartier vivant (M7) en JSON : marcheurs qui s'écartent devant le joueur, distance minimale, arrêts devant les vitrines, conversations, temps (ms). */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatVivant(const UObject* Contexte);
 
@@ -99,7 +99,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static void RemiseAZeroVivant(const UObject* Contexte);
 
-	/** (M7) Serveurs, livreurs, balayeurs (VCMetiers) : nombres, étapes, distances à Camille, coût en millisecondes, en JSON. */
+	/** (M7) Serveurs, livreurs, balayeurs (VCMetiers) : nombres, étapes, distances au joueur, coût en millisecondes, en JSON. */
 	UFUNCTION(BlueprintCallable, Category = "Foule", meta = (WorldContext = "Contexte"))
 	static FString EtatMetiers(const UObject* Contexte);
 
@@ -182,7 +182,7 @@ private:
 		double Le = 0.0, La = 0.0;    // cm devant, à droite (repère de la ligne du groupe), position prédite
 		double Rayon = 0.0;           // somme des rayons + jeu
 		double Rapproche = 0.0;       // cm/s de rapprochement le long de la ligne
-		bool bArriere = false;        // Camille de côté ou de dos : on s'écarte, on ne s'arrête pas pour elle
+		bool bArriere = false;        // Le joueur de côté ou de dos : on s'écarte, on ne s'arrête pas pour lui
 		int32 Groupe = -1;
 		bool bFace = false;           // marcheur qui vient en face
 		bool bCede = false;           // il s'efface pour nous
@@ -200,17 +200,17 @@ private:
 		double PlaceG = 0.0, PlaceD = 0.0;    // cm, dernière sonde
 		int32 Phase = 0;
 		bool bMenace = false;
-		bool bBloqueParGens = false;  // dernière sonde : arrêté par un passant ou un figurant (pas par Camille ni une voiture)
+		bool bBloqueParGens = false;  // dernière sonde : arrêté par un passant ou un figurant (pas par le joueur ni une voiture)
 		double Bloque = 0.0;          // s passées arrêté par des gens
 		double Faufile = 0.0;         // s restantes où le groupe ignore les autres passants (sortie d'un blocage)
 		double DPrec = 0.0;           // Dist écrite à l'image précédente
 		bool bDPrec = false;
 		bool bArretM4 = false;        // joue son AnimArret à cause de la retenue
-		uint8 Cause = 0;              // dernière sonde, retenue > 0,9 : 1 passant ou figurant, 2 Camille, 3 voiture
+		uint8 Cause = 0;              // dernière sonde, retenue > 0,9 : 1 passant ou figurant, 2 le joueur, 3 voiture
 		double CauseDist = 0.0;       // cm devant
 		// M7
-		double BloqueCamille = 0.0;   // s arrêté par Camille
-		bool bEcarteCamille = false;  // dernière sonde : s'écarte à cause d'elle
+		double BloqueJoueur = 0.0;   // s arrêté par le joueur
+		bool bEcarteJoueur = false;  // dernière sonde : s'écarte à cause de lui
 		uint8 ModeArret = 0;          // 0 rien, 1 vitrine, 2 conversation, 3 seul (arrêt au hasard)
 		bool bArretM7 = false;
 		double TArret = 0.0;
@@ -258,7 +258,7 @@ private:
 		FVector2D Vit;
 		float Rayon;
 		int32 Groupe;                 // -1 : pas un marcheur
-		uint8 Genre;                  // 0 personne, 1 voiture, 2 Camille
+		uint8 Genre;                  // 0 personne, 1 voiture, 2 le joueur
 		int32 Voiture = -1;           // (genre 1) indice dans Voitures
 	};
 
@@ -312,15 +312,15 @@ private:
 		int32 Orateur = 0;
 		int32 Tours = 0;
 		bool bVu = false;
-		int32 Etat = 0;                // (essais) 1 : loin de Camille, 2 : un membre caché ou sans maillage, 3 : animée
+		int32 Etat = 0;                // (essais) 1 : loin du joueur, 2 : un membre caché ou sans maillage, 3 : animée
 		double FinTour = 0.0;         // le tour de parole passe à cet instant (les clips de parole durent ~30 s)
 	};
 	TMap<FString, FConv> Convs;       // clé : nom du premier membre
 	double ProchainConv = 0.0;
 	TArray<TWeakObjectPtr<AActor>> Discutants;   // figurants vc_activite=discussion (recensement)
-	void RecenseConversations(const FVector& Camille);
-	void TickConversations(float Dt, const FVector& Camille);
-	void TickArrets(float Dt, const FVector& Camille);
+	void RecenseConversations(const FVector& Joueur);
+	void TickConversations(float Dt, const FVector& Joueur);
+	void TickArrets(float Dt, const FVector& Joueur);
 	void FormeRond(FGroupe& G, double D, double L);       // lot 3 : places du cercle ouvert d'un groupe arrêté de trois ou quatre
 	FString AnglesGroupes() const;                         // lot 3 : écart (degrés) entre le corps et le milieu du groupe, pour les essais
 	void JoueClip(class USkeletalMeshComponent* M, bool bFemme, bool bParle, uint32 Graine, bool bDebutHasard = false);
@@ -332,10 +332,10 @@ private:
 	void ChargeClips();
 	FRandomStream HasardM7{ 4242 };
 	// mesures M7
-	TSet<FString> EcartesCamille, ArretesCamille, ArretsVitrine, ArretsConversation;
-	double DistMinCamille = 1e9;
+	TSet<FString> EcartesJoueur, ArretesJoueur, ArretsVitrine, ArretsConversation;
+	double DistMinJoueur = 1e9;
 	FString DistMinQui;
-	int64 NbFaufileCamille = 0, NbToursParole = 0, NbClipsConv = 0;
+	int64 NbFaufileJoueur = 0, NbToursParole = 0, NbClipsConv = 0;
 	int64 NbFigurantsTournes = 0;     // (lot 3) figurants en discussion tournés vers leur groupe
 	double TempsVivant = 0.0, TempsVivantMax = 0.0;
 	int64 NbTicksVivant = 0;
@@ -349,7 +349,7 @@ private:
 	void TickScenes(float Dt, const TArray<FEntite>* Ent);
 	void TickHeures();
 	double Allure(FGroupe& G);                  // variation lente de l'allure et brèves hésitations d'un marcheur
-	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard de Camille)
+	TArray<TWeakObjectPtr<AActor>> Musiciens;   // figurants vc_activite=musicien (regard du joueur)
 	void Sonde(int32 G, const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	static FIntPoint Case(const FVector2D& P) { return FIntPoint(FMath::FloorToInt(P.X / 400.0), FMath::FloorToInt(P.Y / 400.0)); }
 
@@ -362,13 +362,13 @@ private:
 		USplineComponent* Chemin = nullptr;
 		class UPrimitiveComponent* Mule = nullptr;
 		class UPrimitiveComponent* Sonde = nullptr;  // boîte devant le capot (Blueprint : attendre la voiture de devant)
-		bool bReprend = false;        // le Blueprint l'arrête pour Camille (disque de 4,2 m) : c'est ce greffon qui la conduit
+		bool bReprend = false;        // le Blueprint l'arrête pour le joueur (disque de 4,2 m) : c'est ce greffon qui la conduit
 		FVector2D Vit = FVector2D::ZeroVector;
 		double Retenue = 0.0, RetenueCible = 0.0;
 		double DPrec = 0.0; bool bDPrec = false;
-		bool bPietons = false;        // freine ou arrêtée pour un piéton (ou Camille)
+		bool bPietons = false;        // freine ou arrêtée pour un piéton (ou le joueur)
 		double Gap = 1e9;             // cm entre l'avant et le piéton
-		int32 Qui = -1;               // groupe du piéton (-1 : autre, -2 : Camille)
+		int32 Qui = -1;               // groupe du piéton (-1 : autre, -2 : le joueur)
 		int32 Phase = 0;
 		// P2 (VCNatif.cpp)
 		TWeakObjectPtr<class UPrimitiveComponent> Volume;
@@ -404,18 +404,18 @@ private:
 	void Mesure(const TArray<FEntite>& Ent, const TMap<FIntPoint, TArray<int32>>& Grille);
 	FGroupe* GroupeDe(const AActor* Membre);
 	TMap<const AActor*, int32> ParActeur;     // membre -> indice du groupe (recensement)
-	void RegleRayonSonde(bool bActif);         // arrêt du Blueprint devant Camille : rendu aux marcheurs M4 quand l'évitement est coupé
+	void RegleRayonSonde(bool bActif);         // arrêt du Blueprint devant le joueur : rendu aux marcheurs M4 quand l'évitement est coupé
 	// mesures du lot 2
 	TSet<uint64> PairesProches;       // paires de marcheurs à moins de 40 cm (entrée comptée une fois)
 	int64 NbTraversees = 0, NbFrolements = 0, NbGardes = 0, NbCedes = 0, NbReculs = 0, NbProfils = 0, NbImpasses = 0;
 	TSet<uint64> PairesFrolees;
 	TSet<uint64> PairesHeurts;          // (voiture, marcheur) déjà comptés : une fois par rencontre et par relevé
-	int64 NbHeurts = 0, NbHeurtsCamille = 0;
+	int64 NbHeurts = 0, NbHeurtsJoueur = 0;
 	double DistMinPaire = 1e9;
 	TArray<double> DebutsEcartFace;   // cm devant au début d'un écart pour un marcheur qui vient en face
 	int64 NbVoituresArretees = 0, NbVoituresFreinent = 0;
 	double GapMinVoiture = 1e9;
-	FString DistMinCamilleDetail;
+	FString DistMinJoueurDetail;
 	// UPROPERTY : sans cela le ramasse-miettes décharge la classe sur les cartes qui n'en ont aucun exemplaire (plantage sur la montagne)
 	UPROPERTY()
 	UClass* ClassePassant = nullptr;

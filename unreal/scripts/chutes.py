@@ -1,4 +1,4 @@
-"""Saut, franchissement et chutes de Camille : animations copiées du Game Animation Sample (mêmes chemins). Racine verrouillée et rejouée par le C++
+"""Saut, franchissement et chutes du joueur : animations copiées du Game Animation Sample (mêmes chemins). Racine verrouillée et rejouée par le C++
 (`VCInteractions/VCChute.cpp`), comme celles de banc. Journal : durée, trajectoire de la racine, hauteur du bassin.
 
     UnrealEditor-Cmd.exe VieuxCarre.uproject -run=pythonscript -script=unreal/scripts/chutes.py -nullrhi

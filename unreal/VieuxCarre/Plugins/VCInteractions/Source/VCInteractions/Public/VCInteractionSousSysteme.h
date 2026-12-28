@@ -1,22 +1,22 @@
-// Interactions de Camille (chantier M6, voir docs/UNREAL.md, « Interactions de Camille »).
+// Interactions du joueur (chantier M6, voir docs/UNREAL.md, « Interactions du joueur »).
 //
 // Touche F (manette : bouton gauche de la croix des faces) près d'un point d'intérêt de `Data/interactions.json` (interactions.py points) :
-//  - banc ou chaise libre (pas de figurant assis dessus, place libre devant) : Camille marche jusqu'au point de départ, puis un second
+//  - banc ou chaise libre (pas de figurant assis dessus, place libre devant) : le joueur marche jusqu'au point de départ, puis un second
 //    mannequin UEFN masqué (`VC_MeshInteraction`, créé ici, attaché au maillage du promeneur) joue les animations de banc du Game
 //    Animation Sample (arrivée de face : fin de la marche, demi-tour, s'asseoir ; boucle assise ; se relever) ; `ABP_Camille` mélange sa
 //    copie de pose à celle du mannequin du motion matching (`InterAlpha`). La racine des animations est verrouillée dans la pose et
 //    rejouée ici sur la capsule (mouvement du personnage coupé, MOVE_None), recalée sur le siège pendant le demi-tour (« motion warping »
-//    linéaire) ; le bassin de Camille est posé à `vc.interaction.bassin` cm au-dessus de l'assise (décalage vertical du composant enfant).
+//    linéaire) ; le bassin du joueur est posé à `vc.interaction.bassin` cm au-dessus de l'assise (décalage vertical du composant enfant).
 //    La robe (Chaos Cloth) touche alors l'environnement et une boîte invisible posée sur l'assise.
-//  - rambarde : Camille se place face à la lisse, se penche, pose les coudes dessus (TwoBoneIK des bras dans ABP_Camille, cibles écrites
+//  - rambarde : le joueur se place face à la lisse, se penche, pose les coudes dessus (TwoBoneIK des bras dans ABP_Camille, cibles écrites
 //    ici à chaque image, buste penché jusqu'à ce que le haut du bras atteigne le coude).
 // F de nouveau, ou une touche de marche, la relève (ou la redresse). Pendant une conversation (greffon VCDialogue) elle se relève.
 //  - porte (bâtiments qui ont un intérieur : portail de la cathédrale, porte d'angle et portes-fenêtres du Napoléon ; `Data/portes.json`,
 //    écrit par unreal/scripts/portes.py) : près d'une baie, « F  Ouvrir la porte » ou « F  Fermer la porte » ; les deux vantaux tournent
-//    sur leur charnière (acteurs mobiles, collision en boîte qui suit), vers l'intérieur, en douceur ; Camille porte la main à la poignée
+//    sur leur charnière (acteurs mobiles, collision en boîte qui suit), vers l'intérieur, en douceur ; le joueur porte la main à la poignée
 //    de son côté (TwoBoneIK des bras d'ABP_Camille, ceux de l'accoudoir, l'autre bras gardé à sa place). Un vantail s'arrête s'il allait
-//    heurter Camille. Une porte fermée par défaut qu'on a ouverte (Napoléon) se referme seule au bout de 20 à 30 s (`vc.porte.refermer`),
-//    quand Camille n'est ni dans l'embrasure ni sur la trajectoire d'un vantail ; la cathédrale et les portes ouvertes par défaut ne bougent pas.
+//    heurter le joueur. Une porte fermée par défaut qu'on a ouverte (Napoléon) se referme seule au bout de 20 à 30 s (`vc.porte.refermer`),
+//    quand le joueur n'est ni dans l'embrasure ni sur la trajectoire d'un vantail ; la cathédrale et les portes ouvertes par défaut ne bougent pas.
 //  - intérieurs (greffon VCCommerces) : l'acteur d'une salle présente porte des étiquettes `vc_siege=x,y,z,lacet,hauteur` et `vc_lampe=x,y,z,clé` ;
 //    fauteuils, canapés et bancs s'utilisent comme une chaise, une lampe à pied ou de chevet s'allume et s'éteint (« F  Éteindre la lampe »).
 // La touche E reste au dialogue : F ne parle jamais, E ne fait jamais asseoir.
@@ -74,28 +74,28 @@ public:
 	static TFunction<bool(UWorld*)>& PriseExterne();
 	static TFunction<bool(UWorld*)>& RetientExterne();
 
-	/** Siège qui bouge (barque du bayou) : à rappeler à chaque image ; assied Camille au premier appel. Assise et Plancher : hauteurs du monde (cm). */
+	/** Siège qui bouge (barque du bayou) : à rappeler à chaque image ; assied le joueur au premier appel. Assise et Plancher : hauteurs du monde (cm). */
 	bool SiegeMobile(const FVector& Assise, float Lacet, float Plancher);
 	void QuitterSiege();
 
 	/** Espace : saute, ou franchit le garde-corps ou le muret devant elle (VCChute.cpp). */
 	UFUNCTION(BlueprintCallable, Category = "Interactions")
 	void Sauter();
-	/** Végétation à hauteur de buste devant Camille (0 rien, 1 dense), à rappeler à chaque image : elle l'écarte des mains. */
+	/** Végétation à hauteur de buste devant le joueur (0 rien, 1 dense), à rappeler à chaque image : elle l'écarte des mains. */
 	void Broussaille(float Densite);
 	/** Mains occupées à écarter : poids du geste et positions (monde). */
 	float Mains(FVector& G, FVector& D) const;
 	bool bMarcheEssai = false;               // essais automatiques : comme une touche de marche tenue
 
 	// Rencontres (VCRencontres.h) : elles empruntent le mannequin masqué et les bras d'ABP_Camille le temps d'une scène.
-	/** Met le mannequin sous la classe d'animation donnée et l'affiche sur Camille ; nul si elle est occupée. */
+	/** Met le mannequin sous la classe d'animation donnée et l'affiche sur le joueur ; nul s'il est occupé. */
 	USkeletalMeshComponent* GesteDebut(UClass* ClasseAnim);
 	void GesteFin();
 	bool Occupee() const { return Etat_ != EEtat::Libre && Etat_ != EEtat::Retour; }
 	bool Marche() const { return bMarcheEssai || ToucheMarche(); }
-	ACharacter* Camille() { return TrouverCamille() ? Perso.Get() : nullptr; }
-	USkeletalMeshComponent* CorpsCamille() const { return Corps.Get(); }
-	/** Bras de Camille vers des points du monde : poids, mains et coudes visés, poignets (rotation locale) ; poids 0 : rien. */
+	ACharacter* Joueur() { return TrouverJoueur() ? Perso.Get() : nullptr; }
+	USkeletalMeshComponent* CorpsJoueur() const { return Corps.Get(); }
+	/** Bras du joueur vers des points du monde : poids, mains et coudes visés, poignets (rotation locale) ; poids 0 : rien. */
 	void Bras(float Poids, const FVector& G, const FVector& D, const FVector& CoudeG, const FVector& CoudeD, const FRotator& Pg, const FRotator& Pd)
 	{
 		BrasPoids = Poids; BrasG = G; BrasD = D; BrasCoudeG = CoudeG; BrasCoudeD = CoudeD; BrasPg = Pg; BrasPd = Pd;
@@ -118,11 +118,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
 	static bool Viser(const UObject* Contexte, int32 Indice);
 
-	/** Portes (JSON) : baies, vantaux, ouverture (0 fermé, 1 ouvert), visée, acteur trouvé, lacet actuel, blocage par Camille. */
+	/** Portes (JSON) : baies, vantaux, ouverture (0 fermé, 1 ouvert), visée, acteur trouvé, lacet actuel, blocage par le joueur. */
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
 	static FString Portes(const UObject* Contexte);
 
-	/** Ouvre (vrai) ou ferme une baie (nom de baie ou de vantail) sans Camille ; Immediat : sans animation. Faux si elle est inconnue. */
+	/** Ouvre (vrai) ou ferme une baie (nom de baie ou de vantail) sans le joueur ; Immediat : sans animation. Faux si elle est inconnue. */
 	UFUNCTION(BlueprintCallable, Category = "Interactions", meta = (WorldContext = "Contexte"))
 	static bool Porte(const UObject* Contexte, const FString& Nom, bool bOuvrir, bool bImmediat);
 
@@ -133,7 +133,7 @@ private:
 	{
 		EGenre Genre = EGenre::Banc;
 		FVector Pos = FVector::ZeroVector;    // sol, au droit du bassin (siège) ou de la place debout (rambarde)
-		float Lacet = 0.f;                    // sens où regarde Camille assise ou accoudée
+		float Lacet = 0.f;                    // sens où regarde le joueur assis ou accoudé
 		float Siege = 45.f;                   // hauteur de l'assise au-dessus de Pos
 		bool bTable = false;
 		int32 Cle = 0;                        // lampe : clé de VCCommerces
@@ -151,7 +151,7 @@ private:
 		FVector Lisse = FVector::ZeroVector;  // rambarde : dessus de la lisse, au droit de la place
 	};
 
-	bool TrouverCamille();
+	bool TrouverJoueur();
 	void Brancher();
 	void ChargerPoints();
 	void RecenserAssis();
@@ -203,11 +203,11 @@ private:
 	void ChargerPortes();
 	void TrouverVantaux();
 	int32 BaieProche(float* Dist) const;
-	void Basculer(int32 B, bool bAvecCamille);
+	void Basculer(int32 B, bool bAvecJoueur);
 	void TickPortes(float Dt);
 	FTransform TransformVantail(const FVantail& V, float P) const;
-	bool HeurteCamille(const FVantail& V, float P) const;
-	bool GeneRefermer(const FBaie& B) const;      // Camille dans l'embrasure ou sur la trajectoire d'un vantail
+	bool HeurteJoueur(const FVantail& V, float P) const;
+	bool GeneRefermer(const FBaie& B) const;      // Le joueur dans l'embrasure ou sur la trajectoire d'un vantail
 	void ArmerRefermer(FBaie& B);
 	void TickMain(float Dt);
 
@@ -258,7 +258,7 @@ private:
 	TWeakObjectPtr<USkeletalMeshComponent> MeshMM;     // mannequin du motion matching (Mesh)
 	TWeakObjectPtr<USkeletalMeshComponent> MeshInter;  // mannequin des interactions
 	TWeakObjectPtr<UChildActorComponent> Enfant;       // composant « Camille »
-	TWeakObjectPtr<USkeletalMeshComponent> Corps;      // Body de Camille
+	TWeakObjectPtr<USkeletalMeshComponent> Corps;      // Body du joueur
 	TWeakObjectPtr<UActorComponent> Robe;
 	TWeakObjectPtr<AVCInteractionTouches> Touches;
 	FVector EnfantRel0 = FVector::ZeroVector;

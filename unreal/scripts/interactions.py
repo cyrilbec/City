@@ -1,5 +1,5 @@
-"""Interactions de Camille : s'asseoir sur un banc ou une chaise libre, s'accouder à une rambarde (chantier M6 de docs/TODO.md ; voir
-docs/UNREAL.md, « Interactions de Camille (chantier M6) »).
+"""Interactions du joueur : s'asseoir sur un banc ou une chaise libre, s'accouder à une rambarde (chantier M6 de docs/TODO.md ; voir
+docs/UNREAL.md, « Interactions du joueur (chantier M6) »).
 
 La conduite (touche F, choix du point, approche, demi-tour, assise, relevé, accoudoir) est en C++ dans le greffon `VCInteractions`
 (`UVCInteractionSousSysteme`). Ce script fait les données et les assets :
@@ -81,7 +81,7 @@ def points():
     DATA.parent.mkdir(parents=True, exist_ok=True)
     compte = {g: sum(1 for p in res if p["genre"] == g) for g in ("banc", "chaise", "rambarde")}
     texte = json.dumps({"source": "out/vieux_carre/vie.json (activites banc, chaise, garde_corps) ; unreal/scripts/interactions.py points",
-                        "unites": "cm et degrés, repère d'Unreal ; lacet = sens où regarde Camille une fois assise ou accoudée ; siege = hauteur de l'assise au-dessus de pos",
+                        "unites": "cm et degrés, repère d'Unreal ; lacet = sens où regarde le joueur une fois assis ou accoudé ; siege = hauteur de l'assise au-dessus de pos",
                         "compte": compte, "points": res}, ensure_ascii=False, separators=(",", ":"))
     with open(DATA, "w", encoding="utf-8", newline="") as f:
         f.write(texte + "\n")

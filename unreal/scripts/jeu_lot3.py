@@ -9,7 +9,7 @@ VC_SEULEMENT (défaut temps,saluts,hoche,groupe,figurants,livreur,balayeur,prome
 VC_LIVREUR (rang du livreur, 0).
 Chaque séquence est jouée avec le comportement de M7 (vc.vivant.lot3 0, passe « m7 ») puis le lot 3 (1, passe « lot3 »), mêmes acteurs :
   temps      rue Bourbon : coût du greffon (bilan M4, regard, vivant, métiers) et temps d'image (profileur CSV), lot 3 / M7 / lot 3 ;
-  saluts     série de marcheurs seuls qui arrivent vers Camille (1,6 m de leur ligne, tournée vers eux), réglages par défaut : part qui la
+  saluts     série de marcheurs seuls qui arrivent vers le joueur (1,6 m de leur ligne, tourné vers eux), réglages par défaut : part qui la
              regarde, regards croisés, saluts (taux par croisement) ;
   hoche      le même marcheur, salut imposé (vc.regard.part 1, vc.salut.hoche 1) : caméra serrée sur la tête et les épaules, images avant
              et au plus bas du hochement ; descente des yeux et des épaules mesurée sur les os (cm) ;
@@ -19,7 +19,7 @@ Chaque séquence est jouée avec le comportement de M7 (vc.vivant.lot3 0, passe 
   livreur    un livreur relancé au véhicule : chargement, poussée, livraison à la porte, retour ; pile (cartons) par rapport au flanc du
              véhicule et à la porte ; caméra choisie hors des murs et des objets (obstacles.py), vue dégagée ;
   balayeur   le balayeur ajouté par le lot 3 (trottoir d'une autre rue que Bourbon) : balayage, chariot (passe lot 3 seulement) ;
-  promenade  Camille marche 60 s rue Bourbon : croisements, coups d'oeil, regards croisés, saluts.
+  promenade  le joueur marche 60 s rue Bourbon : croisements, coups d'oeil, regards croisés, saluts.
 Écrit <sortie>/lot3_<séquence>_<passe>_<k>.png, lot3_mesures.json, lot3_journal.txt, et quitte l'éditeur. Puis : python unreal/scripts/planche_lot3.py.
 """
 import csv
@@ -144,7 +144,7 @@ def trace_libre(a, b, ignorer=()):
 
 
 def trace_dist(a, b):
-    """Distance (cm) du premier obstacle du moteur de a vers b (canal de visibilité, Camille ignorée), None si rien."""
+    """Distance (cm) du premier obstacle du moteur de a vers b (canal de visibilité, le joueur ignorée), None si rien."""
     try:
         r = unreal.SystemLibrary.line_trace_single(monde(), a, b, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pion()], unreal.DrawDebugTrace.NONE, True)
         hits = [x for x in (r if isinstance(r, (tuple, list)) else [r]) if isinstance(x, unreal.HitResult)]
@@ -275,7 +275,7 @@ def proches(ref):
 
 # ------------------------------------------------------------------ croisement préparé (série des saluts, hochement)
 def prepare_croisement(a, d0, av=700.0):
-    """Camille à 1,6 m de la ligne du marcheur, `av` cm devant lui, tournée vers l'amont ; renvoie (point de la ligne, direction, droite, côté)."""
+    """Le joueur à 1,6 m de la ligne du marcheur, `av` cm devant lui, tournée vers l'amont ; renvoie (point de la ligne, direction, droite, côté)."""
     sp = a.get_component_by_class(unreal.SplineComponent)
     L = sp.get_spline_length()
     cote = prop(a, "Cote", 0.0) or 0.0
@@ -387,7 +387,7 @@ def seq_hoche():
                 rg = regard()
                 mine = [c for c in rg.get("passants") or [] if c.get("acteur") == a.get_actor_label()]
                 h = tete(sk)
-                # caméra serrée : devant le marcheur, du côté opposé à Camille, à 2,6 m de lui, à hauteur des yeux ; tête et épaules dans le cadre
+                # caméra serrée : devant le marcheur, du côté opposé au joueur, à 2,6 m de lui, à hauteur des yeux ; tête et épaules dans le cadre
                 fw = corps(a).get_forward_vector()
                 lx, ly = -fw.y * (-s), fw.x * (-s)
                 cam = None
@@ -573,7 +573,7 @@ def seq_figurants():
             yield 5.0
             for x in vivant().get("groupes_angles") or []:
                 if x.get("genre") == "figurants" and x.get("etat") == 3 and x["meneur"] not in [y["meneur"] for y in tous]:
-                    tous.append(x)          # (etat 3 : conversation animée, à moins de vc.vivant.rayon de Camille)
+                    tous.append(x)          # (etat 3 : conversation animée, à moins de vc.vivant.rayon du joueur)
         angs = [a_ for x in tous for a_ in x["angles"]]
         res[passe] = {"groupes": len(tous), "membres": len(angs), "plus_de_60": sum(1 for a_ in angs if a_ > 60), "plus_de_120": sum(1 for a_ in angs if a_ > 120),
                       "tournes": vivant().get("figurants_tournes"), "exemples": [x for x in tous if any(a_ > 60 for a_ in x["angles"])][:6]}
@@ -769,7 +769,7 @@ def segment(nom, val):
     fichier = f"lot3_{nom}"
     cmd(f"CsvProfile STARTFILE={fichier}.csv")
     cmd("CsvProfile START")
-    etat["marche"] = unreal.Vector(-1, 0, 0)                     # Camille marche : regards et saluts tournent
+    etat["marche"] = unreal.Vector(-1, 0, 0)                     # Le joueur marche : regards et saluts tournent
     yield MESURE
     etat["marche"] = None
     cmd("CsvProfile STOP")

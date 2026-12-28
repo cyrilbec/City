@@ -150,7 +150,7 @@ void UVCFouleSousSysteme::RecenseTrafic()
 	for (FVoiture* V : Nouveaux) EntreTrafic(*V);
 }
 
-/** Met un véhicule en circulation à sa distance, ou à la première place libre plus loin (à plus de 7 m de Camille) ; caché s'il n'y en a pas. */
+/** Met un véhicule en circulation à sa distance, ou à la première place libre plus loin (à plus de 7 m du joueur) ; caché s'il n'y en a pas. */
 void UVCFouleSousSysteme::EntreTrafic(FVoiture& V)
 {
 	FVCTraficVehicule& S = *V.Suivi;

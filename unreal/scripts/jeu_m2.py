@@ -1,4 +1,4 @@
-"""Chantier M2 : départs, arrêts, virages sur place (90 et 180 degrés), demi-tours de Camille, vérifiés EN JEU (jeu dans l'éditeur, deux verrous).
+"""Chantier M2 : départs, arrêts, virages sur place (90 et 180 degrés), demi-tours du joueur, vérifiés EN JEU (jeu dans l'éditeur, deux verrous).
 
     UnrealEditor.exe E:/Cities/CityGame/unreal/VieuxCarre/VieuxCarre.uproject /Game/Ville/L_VieuxCarre -windowed -ResX=1600 -ResY=900
         -nosplash -NoLoadingScreen -DisablePlugins=VCReglages "-ExecCmds=py E:/Cities/CityGame/unreal/scripts/jeu_m2.py"
@@ -8,7 +8,7 @@ fixés au début du mouvement, la caméra suit le personnage en translation seul
 Suivent 12 cycles marche / arrêt (dont petite course et marche lente) pour compter les arrêts où le mannequin masqué piétine sur place.
 
 Sorties dans VC_SORTIE (défaut out/vieux_carre/unreal/captures/m2_departs) : `m2_<mouvement>_<vue>_<i><ETIQ>.png`, `m2_trace<ETIQ>.json`
-(à chaque image : capsule, pieds du mannequin et de Camille, base de poses active et animation choisie par le motion matching),
+(à chaque image : capsule, pieds du mannequin et du joueur, base de poses active et animation choisie par le motion matching),
 `m2_mesures<ETIQ>.json` (glissement des pieds par phase, piétinement après chaque arrêt). Variables : VC_ETIQ (ex. `_avant`), VC_PREMIER (60 s de
 shaders), VC_SEGMENTS (noms à garder), VC_SANS_IMAGES=1 (mesures seules), VC_CYCLES (12).
 L'analyse se relance hors d'Unreal : `python unreal/scripts/jeu_m2.py --analyse <trace.json>` (écrit le fichier de mesures à côté).
@@ -108,7 +108,7 @@ def analyse(tr):
         for (ph, a, b) in d[5]:
             w = [l for l in s if a <= l["t"] - t0 <= b]
             r = {}
-            for qui, pre in (("camille", "c_"), ("mannequin", "m_")):
+            for qui, pre in (("joueur", "c_"), ("mannequin", "m_")):
                 if w and pre + "fl" in w[0]:
                     r[qui] = {"gauche": glisse(w, pre + "fl"), "droit": glisse(w, pre + "fr")}
             r["bases"] = sorted({l.get("db", "") for l in w})
@@ -124,7 +124,7 @@ def analyse(tr):
             if len(fen) >= 4:
                 ax = _axes(fen[0])
                 ampl = {}
-                for qui, pre in (("mannequin", "m_"), ("camille", "c_")):
+                for qui, pre in (("mannequin", "m_"), ("joueur", "c_")):
                     if pre + "fl" in fen[0]:
                         ampl[qui] = round(max(max(_rel(l, pre + c, ax[0]) for l in fen) - min(_rel(l, pre + c, ax[0]) for l in fen) for c in ("fl", "fr")), 1)
                 vcap = max(math.hypot(l["vx"], l["vy"]) for l in fen)
@@ -190,7 +190,7 @@ def regle(p, nom, v):
     return False
 
 
-def corps_camille(p):
+def corps_joueur(p):
     if "body" not in etat["info"]:
         body = None
         for cac in p.get_components_by_class(unreal.ChildActorComponent):
@@ -200,7 +200,7 @@ def corps_camille(p):
                     if str(c.get_name()) == "Body":
                         body = c
         etat["info"]["body"] = body
-        log("corps de Camille :", body)
+        log("corps du joueur :", body)
     return etat["info"]["body"]
 
 
@@ -231,7 +231,7 @@ def enregistre(nom_seg):
     for nom, os_ in (("m_fl", "foot_l"), ("m_fr", "foot_r"), ("m_bl", "ball_l"), ("m_br", "ball_r"), ("m_pel", "pelvis"), ("m_root", "root")):
         l[nom] = pt(mesh.get_socket_location(os_))
     l.update(lit_anim(mesh))
-    b = corps_camille(p)
+    b = corps_joueur(p)
     if b is not None:
         for nom, os_ in (("c_fl", "foot_l"), ("c_fr", "foot_r"), ("c_bl", "ball_l"), ("c_br", "ball_r"), ("c_pel", "pelvis")):
             l[nom] = pt(b.get_socket_location(os_))
@@ -301,7 +301,7 @@ def tick_interne():
                 if a.actor_has_tag("VC_m2"):
                     e["cam"] = a
             e["cam"].get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", 38.0)
-            corps_camille(p)
+            corps_joueur(p)
             suite("chargement")
     elif ph == "chargement":
         if now - e["t"] > 40:

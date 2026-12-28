@@ -8,7 +8,7 @@
     "place_jackson"
   ],
   "biographie": [
-    "Garde le jardin depuis 1981."
+    "Garde le jardin depuis 1891."
   ],
   "exemples": [
     "(bougon) « Vous espérez quoi ? »"
@@ -87,7 +87,7 @@
   "jours": [
     {
       "jour": 1,
-      "texte": "Une visiteuse est annoncée ce matin."
+      "texte": "Un visiteur est annoncé ce matin."
     },
     {
       "jour": 2,
@@ -112,7 +112,7 @@
   "faits": [
     {
       "id": "role_clefs",
-      "texte": "Il est gardien depuis 1981 et a toutes les clés du jardin."
+      "texte": "Il est gardien depuis 1891 et a toutes les clés du jardin."
     },
     {
       "id": "commande_fontaine",
@@ -123,8 +123,8 @@
       "texte": "La fontaine date de 1850 ; il en connaît chaque fuite."
     },
     {
-      "id": "reparation_1996",
-      "texte": "La fontaine a été refaite pendant l'été 1996 par un maçon venu de France. Alix lui ouvrait le jardin tous les matins.",
+      "id": "reparation_1896",
+      "texte": "La fontaine a été refaite pendant l'été 1896 par un maçon venu de France. Alix lui ouvrait le jardin tous les matins.",
       "conditions": [
         {
           "indices": [
@@ -139,12 +139,12 @@
     },
     {
       "id": "nom_macon",
-      "texte": "Le maçon de 1996 s'appelait Émile Vasseur.",
+      "texte": "Le maçon de 1896 s'appelait Émile Vasseur.",
       "conditions": [
         {
           "indices": [
             "releve",
-            "reparation_1996"
+            "reparation_1896"
           ],
           "confiance_min": 2
         },
@@ -159,7 +159,7 @@
     },
     {
       "id": "reconnait_marque",
-      "texte": "Devant la marque relevée, il dit trop vite qu'elle ressemble au travail d'un atelier français des années 1990.",
+      "texte": "Devant la marque relevée, il dit trop vite qu'elle ressemble au travail d'un atelier français des années 1890.",
       "conditions": [
         {
           "indices": [

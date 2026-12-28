@@ -42,7 +42,6 @@ public:
 	bool Repere(int32 n, FVector2D& P) const;
 	void PoserRepere(int32 n, const FVector2D& P);
 	void OterRepere(int32 n);
-	bool Homme() const;
 	/** Objectif de l'histoire (greffon VCHistoire) : montré sur la boussole et sur la carte du niveau Carte ; non enregistré. */
 	void Objectif(int32 Carte_, const FVector2D& P, const FString& Nom_) { CarteObjectif = Carte_; PObjectif = P; NomObjectif = Nom_; }
 	void SansObjectif() { CarteObjectif = -1; }

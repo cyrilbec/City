@@ -2,7 +2,7 @@
 
     python unreal/scripts/planche_m7_metiers.py [dossier]
 Écrit `planche_m7_metiers.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m7_metiers) : une ligne par métier (travail, puis
-croisement de Camille), légendes tirées de `m7m_mesures.json` et de `m7m_contacts.json` (tools/verif_metiers.py). Convertit ensuite les
+croisement du joueur), légendes tirées de `m7m_mesures.json` et de `m7m_contacts.json` (tools/verif_metiers.py). Convertit ensuite les
 captures PNG en JPEG (qualité 88) et supprime les PNG (la planche reste en PNG).
 """
 import json
@@ -32,7 +32,7 @@ def image(nom):
 
 def legende(c):
     n = Path(c["image"]).stem.replace("m7m_", "")
-    extra = ", ".join(f"{k} {v}" for k, v in c.items() if k in ("dist_camille", "etape", "cause", "inclinaison", "penche", "coup", "verres"))
+    extra = ", ".join(f"{k} {v}" for k, v in c.items() if k in ("dist_joueur", "etape", "cause", "inclinaison", "penche", "coup", "verres"))
     return f"{n} {extra}"[:60]
 
 
@@ -46,7 +46,7 @@ for nom in ("serveur", "livreur", "balayeur"):
     croise = [c for c in caps if "_croise_" in c["image"]]
     choix = (travail[:N - min(2, len(croise))] + croise[-2:])[:N]
     cr = s.get("croisement", {})
-    titre = f"{nom} ({s.get('acteur')}) : Camille à {cr.get('dist_min_cm')} cm au plus près ; écarts {cr.get('ecartes')}, arrêts {cr.get('arrets')}"
+    titre = f"{nom} ({s.get('acteur')}) : le joueur à {cr.get('dist_min_cm')} cm au plus près ; écarts {cr.get('ecartes')}, arrêts {cr.get('arrets')}"
     lignes.append((titre, choix))
 fin = MES.get("fin", {})
 t = MES.get("temps_image", {})

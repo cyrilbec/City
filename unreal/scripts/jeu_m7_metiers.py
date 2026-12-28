@@ -6,9 +6,9 @@ Jeu dans l'éditeur (deux verrous, éditeur au premier plan, Git Bash avec MSYS_
 Variables : VC_SORTIE (défaut out/vieux_carre/unreal/captures/m7_metiers), VC_PREMIER (s de shaders, 45), VC_MESURE (s par segment du profileur, 15),
 VC_SEULEMENT (défaut serveur,livreur,balayeur,temps), VC_SERVEUR, VC_LIVREUR, VC_BALAYEUR (rang du métier choisi, 0).
 Séquences (caméra fixe `VCCam_m7m`) :
-  serveur   un serveur relancé à sa porte : il va à une table, sert (images serrées), revient ; puis Camille marche vers lui sur son trajet ;
-  livreur   un livreur relancé au véhicule : il pousse le diable chargé, livre à la porte, ramène le diable en le tirant ; puis Camille sur son trajet ;
-  balayeur  un balayeur : il balaie (images serrées), range le balai, pousse son chariot ; puis Camille sur sa boucle, devant le chariot ;
+  serveur   un serveur relancé à sa porte : il va à une table, sert (images serrées), revient ; puis le joueur marche vers lui sur son trajet ;
+  livreur   un livreur relancé au véhicule : il pousse le diable chargé, livre à la porte, ramène le diable en le tirant ; puis le joueur sur son trajet ;
+  balayeur  un balayeur : il balaie (images serrées), range le balai, pousse son chariot ; puis le joueur sur sa boucle, devant le chariot ;
   temps     temps d'image rue Bourbon (profileur CSV) : métiers actifs, figés (vc.metiers 0), actifs ; coût du greffon (EtatMetiers).
 Toute la durée, l'état de tous les métiers est relevé deux fois par seconde (corps, objets) : tools/verif_metiers.py y compte les contacts.
 Écrit <sortie>/m7m_<séquence>_<k>.jpg, m7m_mesures.json, m7m_trace.json, m7m_journal.txt, et quitte l'éditeur.
@@ -142,14 +142,14 @@ def choisit(genre, rang):
     return l[min(rang, len(l) - 1)] if l else None
 
 
-def dist_camille(ident):
+def dist_joueur(ident):
     m = un(ident)
     p = pion().get_actor_location()
     return math.hypot(m["pos"][0] - p.x, m["pos"][1] - p.y) if m else None
 
 
 def croise(nom, ident, chemin, k, attente_etape):
-    """Camille sur le trajet devant le métier (point k du trajet), puis elle marche vers lui ; images, distance minimale, écarts et arrêts."""
+    """Le joueur sur le trajet devant le métier (point k du trajet), puis il marche vers lui ; images, distance minimale, écarts et arrêts."""
     unreal.VCFouleSousSysteme.remise_a_zero_metiers(monde())
     k = k % len(chemin)
     x, y, z = chemin[k]
@@ -166,7 +166,7 @@ def croise(nom, ident, chemin, k, attente_etape):
         m = un(ident)
         if not m:
             break
-        dc = dist_camille(ident)
+        dc = dist_joueur(ident)
         p = pion().get_actor_location()
         do = min([math.hypot(o[0] - p.x, o[1] - p.y) for o in (m.get("objets") or [])[:1]] or [1e9])
         dmin, dobj = min(dmin, dc), min(dobj, do)
@@ -181,15 +181,15 @@ def croise(nom, ident, chemin, k, attente_etape):
             l = math.radians(yaw)
             camera(unreal.Vector(mx - math.sin(l) * 520, my + math.cos(l) * 520, m["pos"][2] + 190), unreal.Vector(mx, my, m["pos"][2] + 90), 55.0)
             yield 0.15
-            capture(f"m7m_{nom}_croise_{pris}", {"dist_camille": round(dc), "etape": m["etape"], "ecart": m["ecart"], "retenue": m["retenue"], "cause": m["cause"]})
+            capture(f"m7m_{nom}_croise_{pris}", {"dist_joueur": round(dc), "etape": m["etape"], "ecart": m["ecart"], "retenue": m["retenue"], "cause": m["cause"]})
             etat["dern_cap"] = time.time()
             pris += 1
         yield 0.1
     etat["marche"] = None
     m = un(ident) or {}
-    seq["croisement"] = {"dist_min_cm": round(dmin), "dist_min_objet_cm": round(dobj), "dist_min_greffon_cm": m.get("dist_min_camille"), "ecartes": m.get("ecartes"), "arrets": m.get("arrets")}
+    seq["croisement"] = {"dist_min_cm": round(dmin), "dist_min_objet_cm": round(dobj), "dist_min_greffon_cm": m.get("dist_min_joueur"), "ecartes": m.get("ecartes"), "arrets": m.get("arrets")}
     log(nom, "croisement :", seq["croisement"])
-    va(x + 3000, y, z + 2000, 0, True)                          # Camille loin
+    va(x + 3000, y, z + 2000, 0, True)                          # Le joueur loin
     yield 0.5
 
 
@@ -285,7 +285,7 @@ def seq_balayeur():
     seq = mes["sequences"].setdefault("balayeur", {})
     seq["acteur"] = d["acteur"]
     x, y, z = d["boucle"][0]
-    va(x + 1500, y, z + 300, 0, True)                         # Camille à 15 m : la cellule du balayeur se charge
+    va(x + 1500, y, z + 300, 0, True)                         # Le joueur à 15 m : la cellule du balayeur se charge
     t0 = time.time()
     while un(ident) is None and time.time() - t0 < 30:
         yield 0.5
@@ -311,7 +311,7 @@ def seq_balayeur():
         yield 0.15
         capture("m7m_balayeur_porte_balai")
     yield from attend(ident, "pousse_chariot", 90)
-    # Camille sur la boucle, à 5 m devant le chariot
+    # Le joueur sur la boucle, à 5 m devant le chariot
     m = un(ident)
     b = d["boucle"]
     k = min(range(len(b)), key=lambda i: math.hypot(b[i][0] - m["pos"][0], b[i][1] - m["pos"][1]))
@@ -384,7 +384,7 @@ def scenario():
         yield from segment("fige", False)
         yield from segment("actif_2", True)
     e = etat_metiers()
-    mes["fin"] = {k: e.get(k) for k in ("serveurs", "livreurs", "balayeurs", "charges", "ticks", "ms_moyen", "ms_max", "dist_min_camille", "dist_min_qui")}
+    mes["fin"] = {k: e.get(k) for k in ("serveurs", "livreurs", "balayeurs", "charges", "ticks", "ms_moyen", "ms_max", "dist_min_joueur", "dist_min_qui")}
     mes["fin"]["etapes"] = {m["acteur"]: [m["etape"], m.get("faits")] for m in e.get("metiers", [])}
     etat["fin"] = True
 
@@ -398,7 +398,7 @@ def tick(dt):
                 etat["releve"] = time.time() + 0.5
                 e = etat_metiers()
                 p = pion().get_actor_location()
-                trace.append({"t": round(unreal.GameplayStatics.get_time_seconds(monde()), 2), "seq": etat["seq"], "camille": [round(p.x), round(p.y), round(p.z)],
+                trace.append({"t": round(unreal.GameplayStatics.get_time_seconds(monde()), 2), "seq": etat["seq"], "joueur": [round(p.x), round(p.y), round(p.z)],
                               "metiers": [{k: m[k] for k in ("id", "genre", "etape", "pos", "lacet", "essieu", "inclinaison", "mode", "objets")} for m in e.get("metiers", [])]})
         if time.time() >= etat["attente"]:
             if etat["gen"] is None:

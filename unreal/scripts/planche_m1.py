@@ -1,4 +1,4 @@
-"""Planche du chantier M1 (posture de Camille) : images de `jeu_heros.py` (VC_PLANCHE=m1) avant / après, même cadrage, recadrées sur le personnage.
+"""Planche du chantier M1 (posture du joueur) : images de `jeu_heros.py` (VC_PLANCHE=m1) avant / après, même cadrage, recadrées sur le personnage.
 
     python unreal/scripts/planche_m1.py [dossier] [étiquettes séparées par des virgules, défaut avant,apres]
 Écrit planche_m1.png dans le dossier (défaut out/vieux_carre/unreal/captures/m1_posture), avec l'écart des chevilles lu dans heros_mesures_<étiquette>.json.

@@ -160,9 +160,9 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
   et le personnage part à 80 m en jeu. Après un nouvel export du personnage : `VC_FORCE=1` sans `VC_SEULEMENT`.
 - Images d'essai : `-VCObjetsEssai=<dossier> [-VCObjetsSeules=motif]` (vues dans `Data/bayou/objets_vues.json`, mesures dans
   `objets.txt`) ; passes dans `out/modeles/essai_jeu/passe_N/`.
-- Les gestes sont calés sur `Female_Adult_01` (`objets_gestes.py`, `PERSONNAGE`). Camille (MetaHuman) a les bras plus longs et les
-  épaules plus basses. La collision d'un siège est coupée tant que Camille le touche, sinon la pose des pieds la hisse dessus.
-- **Bras de Camille (27/12)** : les poignets tordus venaient d'Unreal, pas des gestes ni de l'import (mesurés identiques aux fichiers).
+- Les gestes sont calés sur `Female_Adult_01` (`objets_gestes.py`, `PERSONNAGE`). L'ancien corps féminin (MetaHuman) a les bras plus longs et les
+  épaules plus basses. La collision d'un siège est coupée tant que le joueur le touche, sinon la pose des pieds la hisse dessus.
+- **Bras du personnage joué (27/12)** : les poignets tordus venaient d'Unreal, pas des gestes ni de l'import (mesurés identiques aux fichiers).
   L'ancienne retouche d'ABP_Camille (deux TwoBoneIK, puis la rotation locale de la main) faisait pivoter l'avant-bras sans règle de vrille
   (basculer le tonneau : os de l'avant-bras à -30° contre +55° sur le geste), et en portant remettait la main à sa pose de repos.
   Le nœud **VCBras** (greffon `VCInteractions`, `VCBras.cpp` ; module d'éditeur `VCInteractionsEd`) le remplace : coude en charnière,
@@ -171,11 +171,11 @@ Repère : celui du GLB de l'objet, origine dans la main droite, mêmes axes que 
   du geste et c'est l'objet qui suit la main. `vc.bras 0` : ancien calcul. `unreal/scripts/regard.py` pose le nœud dans le graphe
   (`VC_INTER=abp`, `VC_BRAS=non` pour l'ôter) ; sans consigne il ne fait rien (rambarde, banc et portes de la ville inchangés).
 - Mesurer : les images d'essai écrivent `os.txt` ; `python tools/poignets_jeu.py <dossier>` (mêmes définitions que le garde-fou).
-  Vues `vise_main` ("l", "r", "2") : la caméra suit les mains, `azimut` compté depuis le devant de Camille. Action `geste:<nom>` :
+  Vues `vise_main` ("l", "r", "2") : la caméra suit les mains, `azimut` compté depuis le devant du joueur. Action `geste:<nom>` :
   lancer un geste non relié à une touche (`pousser_couche`, `rouler_sur_le_chant`).
 - Défauts qui restent (27/12) : poignets à 68-70° (à la borne) sur `verser`, `allumer`, `pousser_couche`, `rouler_sur_le_chant`,
   `s_appuyer` et au début de `s_asseoir` sur une chaise ; doigts repris tels quels du geste (pas de fermeture sur la forme de l'objet),
-  écartés sur les mains à plat ; en portant la caisse et en courant, Camille se penche et trottine (locomotion du jeu) ; seau versé, main
+  écartés sur les mains à plat ; en portant la caisse et en courant, le joueur se penche et trottine (locomotion du jeu) ; seau versé, main
   d'appui à peine posée ; nasse posée, le casier frôle la jambe droite ; assise, le genou perce un peu la jupe ; debout juste après
   s'être levée d'une chaise, celle-ci traverse le bas de la jupe ; la pirogue et la pagaie ne sont que du décor (leurs gestes ne sont
   jamais joués en jeu) ; petites normales retournées (caisse, nasse, pagaie, pirogue) non corrigées.

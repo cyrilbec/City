@@ -16,9 +16,9 @@ Contrôle sans oreille : `python tools/synthese_sons.py --controle <dossier> --d
 ### Ce que joue `VCSons`
 
 - Fonds en fondu selon le lieu et l'heure : place Jackson (jour, nuit), feuillage, cigales, grillons, rues, rue Bourbon le soir, berge, nef (le dehors y est filtré à 700 Hz).
-- Sources de `sons.json`, les plus proches seulement : cloches (carillon aux quarts, coups d'heure, angélus), fontaine, climatiseurs et gouttes, néons, drapeaux, pigeons (envol quand Camille passe), mules, mouettes, cornes, *Natchez*, circulation, ventilateur du Napoléon.
+- Sources de `sons.json`, les plus proches seulement : cloches (carillon aux quarts, coups d'heure, angélus), fontaine, climatiseurs et gouttes, néons, drapeaux, pigeons (envol quand le joueur passe), mules, mouettes, cornes, *Natchez*, circulation, ventilateur du Napoléon.
 - Sur les acteurs de la foule : sabots et roues des calèches, moteur et roulement des voitures, terrasses (verres et voix), groupes qui causent, musiciens (une piste par instrument, 123,4 à la noire comme leurs clips ; l'animation est recalée sur la musique), applaudissements.
-- Pas de Camille d'après le matériau sous ses pieds ; réverbération de la nef, des rues étroites, de la place.
+- Pas du joueur d'après le matériau sous ses pieds ; réverbération de la nef, des rues étroites, de la place.
 
 Atténuations : créées par le greffon d'après la `portee` de `sons.json` (aucun asset à régler). Volumes : `VOLUMES` de `tools/sons.py`.
 
@@ -42,7 +42,7 @@ Chanteurs, voix ponctuelles (rires, appels), braiement, chien, porte en bois, gr
 - `catalogue` : chaque son de ce document (genre, priorité, variantes voulues, boucle), avec les fichiers déjà présents dans `assets/sons/` et son état (`absent`, `partiel (3/8)`, `complet`) ;
 - `fonds` : zones (cercle de la place, bandes des rues étroites, rectangle de la berge, polygone de la nef, `partout` pour les insectes des villes créoles), heures, fondu, profil horaire de `vie.json` ;
 - `sources` : cloches (au clocher, programme des quarts, heures et angélus), fontaine (même centre que `fontaine.py`), fanfare (devant la grille côté cathédrale, 20 h 45 – 23 h), musiciens de `vie.json`, *Natchez* et cornes sur le fleuve, circulation lointaine le long des grands axes, mules garées, pigeons regroupés par mailles de 20 m ;
-- `groupes` : sources nombreuses jouées seulement près de Camille (`voix_max`) : climatiseurs (1 900 points), néons, drapeaux ;
+- `groupes` : sources nombreuses jouées seulement près du joueur (`voix_max`) : climatiseurs (1 900 points), néons, drapeaux ;
 - `attaches` : sons portés par un acteur (calèches en marche, passants, sacristain, carnet, portail, orgue) ;
 - `sols` : matériau sous les pieds -> jeu de pas ; `acoustique` : réverbération de la nef, des rues étroites, de la place et de la berge.
 
@@ -87,7 +87,7 @@ Priorité : **P1** = prototype du lundi (place, nef, nuit) ; **P2** = reste de l
 | Chien lointain | cours | P3 | 3 |
 | Orgue de la cathédrale | messe du dimanche | P3 | **droits à part** (musique jouée) |
 
-### Camille
+### Le joueur
 
 | Son | Prio | Variantes |
 |---|---|---|
@@ -122,7 +122,7 @@ Freesound demande un compte pour télécharger : l'utilisateur les télécharge 
 | [Horse drawn carriage](https://freesound.org/people/kevp888/sounds/530735/) (kevp888) | calèche | CC BY 4.0 | 32 s, WAV 44,1 kHz, 5,5 Mo | grelots (Megève) : à enlever ou à éviter pour la mule |
 | [Cathedral interior people](https://freesound.org/people/klankbeeld/sounds/827316/) (klankbeeld) | nef vide | CC BY 4.0 | 1 min, WAV 48 kHz, 22 Mo | conditions ajoutées par l'auteur (pas de banque de sons, pas de redistribution des fichiers bruts) : sans effet dans un jeu, mais à garder en tête |
 | [Jazz trio in public garden](https://freesound.org/people/kevp888/sounds/712632/) (kevp888) | musique de jour, lointaine | CC BY 4.0 | 3 min 30, WAV 48 kHz, 58 Mo | tuba et clarinette à Nanterre : esprit proche, pas une fanfare de La Nouvelle-Orléans |
-| [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | pas de Camille | CC0 | taille à lire sur la page | **téléchargé** (77,7 Ko) : 8 sons seulement (bois 3, pierre 1, gravier 1, feuilles 2, boue 1), 0,24 à 0,70 s ; pas de marbre ; trop peu de variantes pour la marche, à compléter |
+| [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) (TinyWorlds) | pas du joueur | CC0 | taille à lire sur la page | **téléchargé** (77,7 Ko) : 8 sons seulement (bois 3, pierre 1, gravier 1, feuilles 2, boue 1), 0,24 à 0,70 s ; pas de marbre ; trop peu de variantes pour la marche, à compléter |
 | [Lot Sonniss GDC 2026](https://bedroomproducersblog.com/2026/03/16/sonniss-gdc-2026-bundle/) | réserve générale | [licence Sonniss](https://sonniss.com/gdc-bundle-license/) : usage commercial sans mention d'auteur | 347 fichiers, 7,47 Go | contenu par catégorie inconnu ; interdit de redistribuer les sons seuls ou de s'en servir pour entraîner une IA |
 
 Total si tout est pris : environ 180 Mo de Freesound et OpenGameArt, plus 7,5 Go pour Sonniss.

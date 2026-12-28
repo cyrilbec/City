@@ -40,9 +40,9 @@ def ligne(titre, noms):
 
 emb, ref = MES.get("dans_embrasure", {}), MES.get("refermee_seule", {})
 lignes = [
-    ligne(f"grillage losange solidaire du vantail : fermée (rue, de près), ouverte par Camille (rue, salle) ; ouverte : p {MES.get('ouverte', {}).get('p')}, "
+    ligne(f"grillage losange solidaire du vantail : fermée (rue, de près), ouverte par le joueur (rue, salle) ; ouverte : p {MES.get('ouverte', {}).get('p')}, "
           f"lacets {MES.get('ouverte', {}).get('lacets')}", ["1_grillage_fermee", "2_grillage_fermee_pres", "3_ouverte_rue", "4_ouverte_salle"]),
-    ligne(f"se referme seule : délai tiré {MES.get('delai_tire_s')} s ; Camille dans l'embrasure {emb.get('duree_s')} s après l'ouverture : vise {emb.get('vise')}, "
+    ligne(f"se referme seule : délai tiré {MES.get('delai_tire_s')} s ; le joueur dans l'embrasure {emb.get('duree_s')} s après l'ouverture : vise {emb.get('vise')}, "
           f"p {emb.get('p')} (gênée : {emb.get('gene_toujours')}) ; elle s'éloigne : fermeture {ref.get('apres_depart_s')} s après, en {ref.get('duree_fermeture_s')} s, "
           f"lacets {ref.get('lacets')} ; autres baies inchangées : {MES.get('autres_baies_ok')}",
           ["5_embrasure_ouverte_36s", "6_se_referme", "7_refermee_seule"]),

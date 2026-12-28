@@ -1,13 +1,13 @@
 // Ragdoll actif (chantier M29, voir docs/UNREAL.md, « Ragdoll actif »).
 //
-// Le corps visible de Camille (composant Body de BP_Camille) garde son animation (ABP_Camille, inchangé) ; des corps Chaos de
+// Le corps visible du joueur (composant Body de BP_Camille) garde son animation (ABP_Camille, inchangé) ; des corps Chaos de
 // PA_CamillePhysique la suivent par les moteurs de leurs articulations (repère du parent). Selon la situation :
 //   léger (permanent)  haut du corps, poids faible, l'accélération de la capsule est ajoutée aux corps ;
 //   choc               impulsion à l'endroit touché, moteurs assouplis, retour en vc.physique.choc.duree ;
 //   déséquilibre       gros choc : moteurs presque lâchés, gravité, bras écartés, puis reprise ;
 //   à terre            grande chute : tous les corps simulés, la capsule suit le bassin ; puis relevé (face ou dos) depuis un mannequin
 //                      masqué (VC_MeshReleve) mis dans ABP_Camille (SourceInter, InterAlpha) juste avant le tick des acteurs.
-// Passants à moins de vc.physique.passants.distance : chocs légers seulement, quand Camille les bouscule.
+// Passants à moins de vc.physique.passants.distance : chocs légers seulement, quand le joueur les bouscule.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -33,11 +33,11 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
 
-	/** Choc sur Camille : Point d'impact (monde), Vitesse = vitesse relative de l'obstacle vers elle (cm/s). */
+	/** Choc sur le joueur : Point d'impact (monde), Vitesse = vitesse relative de l'obstacle vers lui (cm/s). */
 	UFUNCTION(BlueprintCallable, Category = "Physique", meta = (WorldContext = "Contexte"))
 	static void Choc(const UObject* Contexte, FVector Point, FVector Vitesse);
 
-	/** Met Camille en ragdoll avec cette vitesse (cm/s), puis relevé. */
+	/** Met le joueur en ragdoll avec cette vitesse (cm/s), puis relevé. */
 	UFUNCTION(BlueprintCallable, Category = "Physique", meta = (WorldContext = "Contexte"))
 	static void Tomber(const UObject* Contexte, FVector Vitesse);
 
@@ -60,7 +60,7 @@ private:
 		bool bArticulations = false;
 	};
 
-	bool TrouverCamille();
+	bool TrouverJoueur();
 	bool Preparer();
 	void Simuler(bool bOui);
 	void Moteurs(float Force, float Amorti);

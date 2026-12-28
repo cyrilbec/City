@@ -1,7 +1,7 @@
 """Planche du chantier M7 (quartier vivant) : séquences de `jeu_m7.py`.
 
     python unreal/scripts/planche_m7.py [dossier] [images par ligne, défaut 6]
-Écrit `planche_m7.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m7_vivant) : une ligne par séquence (écart devant Camille avant
+Écrit `planche_m7.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m7_vivant) : une ligne par séquence (écart devant le joueur avant
 et après, hochement de tête, signe de la main, conversations, arrêts devant une vitrine, groupe arrêté, promenade), images choisies d'après
 `m7_mesures.json` (autour du salut, pendant l'arrêt...), légende tirée des mêmes mesures. Convertit ensuite les captures PNG en JPEG (qualité 88)
 et supprime les PNG (la planche reste en PNG).
@@ -73,12 +73,12 @@ def legende(nom, s):
         return f"{s.get('membres')} personne(s) ; arrêt vu {s.get('arret_vu')} ; écart du corps à la {'vitrine' if nom.startswith('vitrine') else 'personne en face'} en fin d'arrêt : {a} degrés"
     if nom == "promenade":
         v, r = s.get("vivant") or {}, s.get("regard") or {}
-        return (f"40 s : {v.get('ecartes_camille')} marcheurs écartés devant elle, {v.get('arretes_camille')} retenus, distance min {v.get('dist_min_camille')} cm ;"
+        return (f"40 s : {v.get('ecartes_joueur')} marcheurs écartés devant lui, {v.get('arretes_joueur')} retenus, distance min {v.get('dist_min_joueur')} cm ;"
                 f" {r.get('coups_d_oeil')} regards vers elle, {r.get('regards_mutuels')} mutuels, {r.get('hochements')} hochements, {r.get('signes')} signes")
     return ""
 
 
-TITRES = {"ecart_m4": "devant Camille, avant (M4 seul : vc.vivant 0)", "ecart_m7": "devant Camille, après (M7 : distance personnelle, écart plus tôt)",
+TITRES = {"ecart_m4": "devant le joueur, avant (M4 seul : vc.vivant 0)", "ecart_m7": "devant le joueur, après (M7 : distance personnelle, écart plus tôt)",
           "hoche": "salut : hochement de tête (imposé pour l'essai)", "signe": "salut : signe de la main (imposé pour l'essai)",
           "conversation_0": "conversation de figurants (tour de parole, gestes, têtes)", "conversation_1": "conversation de figurants, autre groupe",
           "vitrine_0": "arrêt devant une vitrine", "vitrine_1": "arrêt devant une vitrine, plus près", "groupe_0": "groupe arrêté hors vitrine : face à face",

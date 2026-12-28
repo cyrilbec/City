@@ -1,10 +1,10 @@
-"""Planche du chantier M3 (regard de Camille et des passants) : séquences de `jeu_regard.py`.
+"""Planche du chantier M3 (regard du joueur et des passants) : séquences de `jeu_regard.py`.
 
     python unreal/scripts/planche_m3.py [dossier] [images par ligne, défaut 7]
 Écrit `planche_m3.png` dans le dossier (défaut out/vieux_carre/unreal/captures/m3_regard) : une ligne par séquence (passant croisé,
 passant qui la regarde, musicien, vitrine, gros plan, pigeon qui s'envole, conversation D4). Pour chaque séquence, les images retenues
 vont de juste avant le premier choix de cible au retour de la tête dans l'axe ; légende sous chaque image : cible, lacet de la tête et des
-yeux de Camille (degrés, + vers sa droite), poids du coup d'œil du passant, lus dans `m3_mesures.json`.
+yeux du joueur (degrés, + vers sa droite), poids du coup d'œil du passant, lus dans `m3_mesures.json`.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ RACINE = Path(__file__).resolve().parents[2]
 DOSSIER = Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE / "out" / "vieux_carre" / "unreal" / "captures" / "m3_regard"
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 7
 TL, TH = 400, 225
-LIGNES = [("passant", "Camille et un passant qui la croise"),
+LIGNES = [("passant", "le joueur et un passant qui la croise"),
           ("regardeur", "un passant de la part qui regarde : il tourne la tête vers elle en la croisant"),
           ("musicien", "un musicien à 60° sur sa gauche"),
           ("vitrine_0", "une vitrine à 50° sur sa droite"),
@@ -69,8 +69,8 @@ seqs = m.get("sequences") or {}
 bandes = []
 for cle, titre in LIGNES:
     s = seqs.get(cle)
-    if cle == "pigeon":          # le premier essai où Camille a regardé l'oiseau
-        cle, s = next(((k, v) for k, v in seqs.items() if k.startswith("pigeon") and v.get("camille_l_a_regarde")), (cle, s))
+    if cle == "pigeon":          # le premier essai où le joueur a regardé l'oiseau
+        cle, s = next(((k, v) for k, v in seqs.items() if k.startswith("pigeon") and v.get("joueur_l_a_regarde")), (cle, s))
     if not s:
         continue
     caps = [c for c in s.get("captures") or [] if (DOSSIER / c["image"]).exists()][1:]   # la 1re image précède souvent le placement de la caméra

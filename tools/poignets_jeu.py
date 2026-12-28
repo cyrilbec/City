@@ -5,15 +5,15 @@
 Mêmes définitions que `blender/controle_anim.py` (docs/ANIMATIONS_GARDE_FOUS.md) : poignet plié = angle avant-bras / doigts au-delà de celui du repos ;
 pronation = torsion de la paume depuis le neutre, zéro pris dans le repère du coude. En plus, pour la peau : « vrille » = torsion de la main par rapport
 à l'os de l'avant-bras, et part que les os de vrille en reprennent. Trois squelettes : S le personnage des gestes (Rocketbox), M le mannequin qui
-recopie sa pose, C Camille telle qu'affichée. Essai du système générique (-VCGeneriqueEssai) : S le passant Rocketbox affiché, M la source du geste,
-C Camille ou Rémy affiché.
+recopie sa pose, C le joueur telle qu'affichée. Essai du système générique (-VCGeneriqueEssai) : S le passant Rocketbox affiché, M la source du geste,
+C le joueur ou Rémy affiché.
 """
 import json
 import math
 import sys
 from pathlib import Path
 
-NOMS = ("S geste", "M mannequin", "C Camille")
+NOMS = ("S geste", "M mannequin", "C le joueur")
 CLAV, BRAS, AVANT, MAIN, INDEX, MAJEUR, PETIT, VRILLE1, VRILLE2 = range(9)
 SANS_PLI = 30.0
 

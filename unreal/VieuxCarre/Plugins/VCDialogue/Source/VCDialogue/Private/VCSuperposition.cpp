@@ -409,7 +409,7 @@ void FVCSuperposition::Contribuer(const FGesteActif& A, float Dt)
 	{
 		const float W = Env(T, D, 0.4f, 0.5f) * I;
 		const float P = FMath::Sin(Tw * T * 2.8f);
-		// main levée à hauteur d'épaule, coude légèrement écarté (le bras tendu de côté traversait Camille)
+		// main levée à hauteur d'épaule, coude légèrement écarté (le bras tendu de côté traversait le joueur)
 		Ajoute(EVCRole::BrasD, 0.f, 20.f, 24.f, W);
 		Ajoute(EVCRole::AvBrasD, 0.f, 100.f, 0.f, W);
 		Ajoute(EVCRole::MainD, 0.f, 0.f, P * 22.f, W);
@@ -580,7 +580,7 @@ void FVCSuperposition::Calculer(float Dt)
 	OeilLacet = Ty * 0.4f;
 	OeilTangage = Tp * 0.35f;
 
-	// clignements (os de paupières des passants ou courbes du visage de Camille)
+	// clignements (os de paupières des passants ou courbes du visage du joueur)
 	if (bClignements)
 	{
 		ProchainClin -= Dt;
@@ -630,7 +630,7 @@ void FVCSuperposition::Calculer(float Dt)
 		Actuel[i].Z = Lisse(Actuel[i].Z, Cible[i].Z, Dt, Tau);
 	}
 
-	// courbes du visage de Camille
+	// courbes du visage du joueur
 	for (TPair<FName, float>& P : CourbesActuelles)
 	{
 		const float* C = CourbesCibles.Find(P.Key);
