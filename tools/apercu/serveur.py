@@ -95,7 +95,7 @@ def purge():
             continue
         try:
             st = f.stat()
-            if time.time() - st.st_mtime > 600:
+            if time.time() - st.st_mtime > 86400:            # un autre serveur peut servir des blocs que celui-ci ne connaît pas
                 f.unlink()
                 n, octets = n + 1, octets + st.st_size
         except OSError:

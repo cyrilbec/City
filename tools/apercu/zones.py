@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import threading
 import time
 from pathlib import Path
@@ -48,6 +49,8 @@ def depot(octets):
         t = BLOCS / (h + ".tmp")
         t.write_bytes(octets)
         t.replace(f)
+    else:
+        os.utime(f)                                        # encore utile : la purge du serveur regarde la date
     return h
 
 
